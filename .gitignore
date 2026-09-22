@@ -1,0 +1,10 @@
+# Lake build output and local state
+.lake/
+*.olean
+*.ilean
+build.log
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

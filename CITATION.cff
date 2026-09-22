@@ -1,0 +1,94 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "Clifford Analysis in Lean"
+type: software
+authors:
+  - family-names: "Brackx"
+    given-names: "Michael"
+abstract: >-
+  A Lean 4 / mathlib formalization of foundational Euclidean Clifford
+  analysis. The library proves the abstract algebraic factorization
+  D^2 = -Laplacian for commuting coordinate operators over a negative
+  orthonormal Clifford frame, builds the canonical Euclidean Clifford frame
+  and the Clifford-valued polynomial calculus over it, and develops the
+  polynomial operator algebra relating the Dirac, position, Euler, Laplace
+  and radial operators. On that base it formalizes the homogeneous harmonic
+  and full homogeneous Fischer decompositions with uniqueness, the harmonic
+  and monogenic projections, the scalar Fischer specialization, a finite
+  polynomial Cauchy-Kovalevskaya extension with boundary recovery,
+  coefficient recurrence and uniqueness, the resulting boundary-data /
+  CK-monogenic linear equivalence with explicit bases and a closed real
+  dimension formula, a transported associative CK/Fueter product, and the
+  classical symmetrized Fueter polynomial V_alpha, identified with the CK
+  extension of the monomial x^alpha for every exponent alpha, by two
+  independent proofs — one by the antisymmetry of the generator commutator,
+  one by positional polarization and inclusion-exclusion — together with the
+  Fueter expansion, the right-module Fueter basis and the multinomial
+  expansion of the directional generating function. Both Fischer
+  decompositions are orthogonal for the scalar Fischer inner product and for
+  a Clifford-valued Fischer form built from Clifford conjugation, and the
+  harmonic and monogenic gradings carry closed real dimension formulas.
+  A smooth Euclidean layer,
+  modelled through the canonical finite real Clifford basis rather than an
+  arbitrary norm, identifies the coordinate derivatives with Frechet
+  derivatives and proves the Dirac-square identity against mathlib's
+  InnerProductSpace.laplacian, so that smooth monogenic functions are
+  harmonic in mathlib's sense; that the model does not depend on the choice
+  of Clifford basis or norm is itself a theorem. A distribution layer
+  defines Clifford-valued distributions and a distributional Dirac operator
+  on mathlib's distribution space and proves it extends the classical one.
+  The build is machine-checked, warning-free, free of sorry and admit, and
+  passes mathlib's environment linter with no findings. The theory is
+  polynomial-centred, local and spherical: monogenicity on an
+  open set implies harmonicity there, restriction to the unit sphere is
+  injective on each homogeneous piece, and there is a right Dirac operator
+  with a left/right duality and a right Fischer decomposition. What is
+  deliberately not claimed is everything analytic on the sphere — surface
+  measure, L^2, completeness, group actions — together with
+  Cauchy-integral results, fundamental solutions and the distributional
+  Laplacian. A theorem/reference audit records, statement by statement, which
+  theorems carry mathematical content, which hold by definition, and which
+  classical statements are absent, and covers every one of the 123 modules. Its
+  part 8 records that five of the nine polarization modules prove a combinatorial
+  cancellation never identified with the Dirac image, so that sub-layer is not a
+  second proof of monogenicity. The audit itself is not distributed with this
+  archive and the source repository is not public, so every conclusion a citing
+  reader needs from it is restated in README.md, which ships here. The
+  literature labels in the sources are attributions by convention: the cited
+  works were not consulted.
+keywords:
+  - Clifford analysis
+  - Clifford algebra
+  - Dirac operator
+  - monogenic functions
+  - Fischer decomposition
+  - Cauchy-Kovalevskaya extension
+  - Fueter variables
+  - spherical monogenics
+  - spherical harmonics
+  - distributions
+  - Lean 4
+  - mathlib
+  - formalized mathematics
+  - interactive theorem proving
+version: 0.0.1
+date-released: 2026-09-22
+doi: "10.5281/zenodo.22814356"
+license: Apache-2.0
+references:
+  - type: software
+    title: "Lean 4"
+    version: "4.34.0"
+    notes: "Toolchain pinned by lean-toolchain as leanprover/lean4:v4.34.0."
+    repository-code: "https://github.com/leanprover/lean4"
+    authors:
+      - name: "The Lean Focused Research Organization and contributors"
+  - type: software
+    title: "mathlib4"
+    notes: >-
+      Pinned by lake-manifest.json and lakefile.lean at revision
+      1e043bcd56469cb8cf2bdcddfd3c943dd691ad6d. This library builds against
+      that revision only; the audit's mathlib citations are relative to it.
+    repository-code: "https://github.com/leanprover-community/mathlib4"
+    authors:
+      - name: "The mathlib Community"

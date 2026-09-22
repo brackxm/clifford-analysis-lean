@@ -1,0 +1,82 @@
+/-
+Copyright (c) 2026 Michael Brackx. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Michael Brackx
+-/
+
+import CliffordAnalysis.Algebra.Frame
+
+/-!
+# The standard Euclidean Clifford frame
+
+This file constructs the canonical negative orthonormal frame on `Fin n → ℝ`.
+The quadratic form is
+
+`Q(x) = -∑ i, x i ^ 2`,
+
+so the standard coordinate vectors have square `-1` and are pairwise orthogonal.
+-/
+
+open scoped BigOperators
+
+namespace CliffordAnalysis
+
+/-- The negative-definite Euclidean quadratic form on `Fin n → ℝ`. -/
+def euclideanQuadraticForm (n : ℕ) : QuadraticForm ℝ (Fin n → ℝ) :=
+  QuadraticMap.weightedSumSquares ℝ (fun _ : Fin n => (-1 : ℝ))
+
+/-- The Euclidean Clifford algebra `Cl_{0,n}`.
+
+Defined here rather than in `Polynomial/Basic.lean`, where it used to live.  It is a statement
+about the quadratic form directly above and says nothing about polynomials; keeping it in the
+polynomial layer forced `Euclidean/Basis.lean` to import that layer, which was the single
+import making `Euclidean` and `Polynomial` mutually dependent. -/
+abbrev EuclideanCliffordAlgebra (n : ℕ) :=
+  CliffordAlgebra (euclideanQuadraticForm n)
+
+/-- The `i`th standard coordinate vector in `Fin n → ℝ`. -/
+def standardBasisVector {n : ℕ} (i : Fin n) : Fin n → ℝ :=
+  Pi.single i 1
+
+@[simp]
+theorem euclideanQuadraticForm_standardBasisVector {n : ℕ} (i : Fin n) :
+    euclideanQuadraticForm n (standardBasisVector i) = -1 := by
+  classical
+  rw [euclideanQuadraticForm, QuadraticMap.weightedSumSquares_apply]
+  rw [Fintype.sum_eq_single i]
+  · simp [standardBasisVector]
+  · intro j hji
+    simp [standardBasisVector, hji]
+
+/-- Distinct standard coordinate vectors are orthogonal for the negative Euclidean form. -/
+theorem euclideanQuadraticForm_polar_standardBasisVector
+    {n : ℕ} {i j : Fin n} (hij : i ≠ j) :
+    QuadraticMap.polar (euclideanQuadraticForm n)
+      (standardBasisVector i) (standardBasisVector j) = 0 := by
+  classical
+  simp only [QuadraticMap.polar, euclideanQuadraticForm,
+    QuadraticMap.weightedSumSquares_apply, smul_eq_mul, Pi.add_apply]
+  rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+  apply Finset.sum_eq_zero
+  intro k hk
+  by_cases hik : i = k
+  · subst k
+    simp [standardBasisVector, hij]
+  · simp [standardBasisVector, Pi.single_apply, hik]
+
+/-- The canonical negative orthonormal Clifford frame indexed by `Fin n`. -/
+def standardCliffordFrame (n : ℕ) :
+    CliffordFrame (euclideanQuadraticForm n) (Fin n) where
+  vec := standardBasisVector
+  sq := euclideanQuadraticForm_standardBasisVector
+  orth := euclideanQuadraticForm_polar_standardBasisVector
+
+/-- The frame vectors of the standard Clifford frame are the standard coordinate vectors.
+True by `rfl`: `vec := standardBasisVector` is how the frame is defined.  The content of
+`standardCliffordFrame` is in its `sq` and `orth` fields. -/
+@[simp]
+theorem standardCliffordFrame_vec {n : ℕ} (i : Fin n) :
+    (standardCliffordFrame n).vec i = standardBasisVector i :=
+  rfl
+
+end CliffordAnalysis
