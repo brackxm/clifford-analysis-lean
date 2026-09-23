@@ -6,6 +6,7 @@ Authors: Michael Brackx
 
 import CliffordAnalysis.Examples.NonVanishing
 import CliffordAnalysis.Polynomial.RightDirac
+import CliffordAnalysis.Smooth.RightDirac
 
 /-!
 # The left and right Dirac operators are different operators
@@ -118,6 +119,15 @@ theorem polynomialRightDirac_rightDiracWitness_ne_zero :
   have hgen : euclideanCliffordGenerator (1 : Fin 2) = 0 := by
     simpa [CliffordPolynomial.tmul] using congrFun this 0
   exact generator_ne_zero 1 hgen
+
+/-- **The smooth Dirac operators differ too.**  The polynomial witness transfers through
+realization, which intertwines both operators with their polynomial counterparts and is
+injective. -/
+theorem smoothDirac_ne_smoothRightDirac :
+    (smoothDirac : (EuclideanPoint 2 → EuclideanCliffordAlgebra 2) → _) ≠ smoothRightDirac := by
+  intro h
+  refine polynomialDirac_ne_polynomialRightDirac (cliffordPolynomialRealize_injective 2 ?_)
+  rw [← smoothDirac_cliffordPolynomialRealize, ← smoothRightDirac_cliffordPolynomialRealize, h]
 
 end Examples
 

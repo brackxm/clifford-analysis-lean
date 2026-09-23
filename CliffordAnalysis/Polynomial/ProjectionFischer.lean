@@ -67,7 +67,7 @@ theorem homogeneousMonogenicProjection_eq_fischerCoefficient_zero
         simpa [homogeneousHarmonicFischerComponent,
           homogeneousHarmonicFischerRemainderChain, raw] using hspec.2.2.2
       have hProjected : h.1 = m.1 + polynomialPosition p.1 := by
-        simpa [m, p] using homogeneousHarmonic_projection_reconstruction hn h
+        simpa [m, p] using homogeneousHarmonic_eq_monogenicProjection_add_position hn h
       have hEq :
           rm.1 + polynomialPosition rp.1 =
             m.1 + polynomialPosition p.1 := hCanonical.symm.trans hProjected

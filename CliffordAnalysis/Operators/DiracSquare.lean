@@ -147,4 +147,19 @@ theorem dirac_sq
   rw [F.contract_symmetric (fun i j => d i (d j f)) (fun i j => hcomm i j f)]
   rfl
 
+/-- The frame contraction with **real** coefficients: for a symmetric real matrix `c`,
+`∑ᵢⱼ cᵢⱼ eᵢeⱼ = −(∑ᵢ cᵢᵢ)`.  This is `contract_symmetric` with `X` the Clifford algebra itself,
+so the Clifford computation is still proved once; it is stated for consumers whose symmetric
+family is a scalar Jacobian rather than a family of operators, the Cauchy kernel
+(`Smooth/CauchyKernel.lean`) being the first. -/
+theorem CliffordFrame.sum_smul_mul_of_symm
+    (F : CliffordFrame Q ι) (c : ι → ι → ℝ) (hc : ∀ i j, c i j = c j i) :
+    ∑ i, ∑ j, c i j • (CliffordAlgebra.ι Q (F.vec i) * CliffordAlgebra.ι Q (F.vec j)) =
+      -algebraMap ℝ (CliffordAlgebra Q) (∑ i, c i i) := by
+  have h := F.contract_symmetric (X := CliffordAlgebra Q)
+    (fun i j => algebraMap ℝ (CliffordAlgebra Q) (c i j)) (fun i j => by rw [hc])
+  rw [map_sum, ← h]
+  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+  rw [smul_eq_mul, Algebra.smul_def, Algebra.commutes]
+
 end CliffordAnalysis

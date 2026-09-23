@@ -24,10 +24,11 @@ For a homogeneous monogenic polynomial, the second term vanishes and therefore
 
 ## References
 
-For the classical Dirac/position-vector and Euler identities in Euclidean Clifford
-analysis, see [BDS82] and [DSS92]. For their role in polynomial and Fischer-decomposition
-arguments, see [BCRS89] and [BDS10]. Full bibliographic data is given in the repository
-README.
+The anticommutator `DX + XD = −2E − n` follows in two lines from [DSS92, II.1.12.1, (1.39)(iv)
+and the Corollary to Proposition 1, pp. 215–217] (`x∂ = −r∂_r − Γ`, `x∂ − ∂x = (m+1) − 2Γ`); it is
+not displayed there as such. Its monogenic case `D(xP_k) = −(2k+m+1)P_k` is [DSS92, II.1.12.1,
+Corollary 1, p. 219] and [BCRS89, p. 299] (`D(x m_{j−1}) = (2−n−2j) m_{j−1}`), both verified with
+`n = m + 1`. See the reference key in the repository README.
 -/
 
 noncomputable section

@@ -19,8 +19,13 @@ the constants satisfy `c_m = -(2(k+m)+n) - c_{m-1}`, which alternates:
 * `D(x^{2j+1} M) = -(2k+n+2j) · x^{2j} M`,
 * `D(x^{2j+2} M) = -(2j+2) · x^{2j+1} M`,
 
-the classical values `[DSS92]`.  Both are proved together by induction on `j`
-(`polynomialDirac_polynomialPositionPower_odd_even`) and then split off.
+the classical values ([DSS92, II.1.12.1, Proposition 3, pp. 218–219], verified, with `n = m + 1`;
+see the reference key in the repository README).  Both are proved together by induction on `j`
+(`polynomialDirac_polynomialPositionPower_odd_even`) and then split off.  Finally
+`positionPowerDiracConstant` packages both parities as `D(x^{t+1} M) = −κ(t+1) x^t M`
+(`polynomialDirac_polynomialPositionPower_succ`), the form that the CK extension of `x^s P_k`
+(`CK/PositionPowerExtension.lean`) and the Clifford–Hermite polynomials
+(`Polynomial/CliffordHermite.lean`) use.
 -/
 
 open scoped BigOperators
@@ -106,5 +111,29 @@ theorem polynomialDirac_polynomialPositionPower_even
     polynomialDirac (polynomialPositionPower (2 * j + 2) M) =
       -(((2 * j + 2 : ℕ) : ℝ) • polynomialPositionPower (2 * j + 1) M) :=
   (polynomialDirac_polynomialPositionPower_odd_even hM hmono j).2
+
+/-- The constant `κ(t)` of `D(x^t M) = −κ(t) x^{t−1} M` for `M` homogeneous monogenic of degree
+`k`: `t` for even `t`, `t + 2k + n − 1` for odd `t`. -/
+def positionPowerDiracConstant (n k t : ℕ) : ℝ :=
+  if Even t then t else (t : ℝ) + 2 * k + n - 1
+
+/-- `D(x^{t+1} M) = −κ(t+1) x^t M`, both parities at once. -/
+theorem polynomialDirac_polynomialPositionPower_succ
+    {k : ℕ} {M : CliffordPolynomial n} (hM : M ∈ homogeneousCliffordSubmodule n k)
+    (hmono : PolynomialMonogenic M) (t : ℕ) :
+    polynomialDirac (polynomialPositionPower (t + 1) M) =
+      -(positionPowerDiracConstant n k (t + 1) • polynomialPositionPower t M) := by
+  rcases Nat.even_or_odd t with ⟨j, rfl⟩ | ⟨j, rfl⟩
+  · have h := polynomialDirac_polynomialPositionPower_odd hM hmono j
+    rw [show j + j + 1 = 2 * j + 1 by ring, h, show j + j = 2 * j by ring]
+    have hodd : ¬ Even (2 * j + 1) := Nat.not_even_iff_odd.mpr (odd_two_mul_add_one j)
+    simp only [positionPowerDiracConstant, hodd, ↓reduceIte]
+    push_cast
+    congr 2
+    ring
+  · have h := polynomialDirac_polynomialPositionPower_even hM hmono j
+    rw [show 2 * j + 1 + 1 = 2 * j + 2 by ring, h]
+    have heven : Even (2 * j + 2) := ⟨j + 1, by ring⟩
+    simp only [positionPowerDiracConstant, heven, ↓reduceIte]
 
 end CliffordAnalysis

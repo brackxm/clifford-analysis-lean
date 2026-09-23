@@ -10,9 +10,8 @@ import CliffordAnalysis.CK.Polarization.FueterPairPrelude
 # Pair contexts for general Fueter words
 
 This module contains the explicit finite list on which the sign-reversing
-pair-context swap acts.  It also keeps the analytic obstruction
-`ckFueterPermutationPairSum` available, but deliberately does **not** identify
-that analytic obstruction with the context sum here.
+pair-context swap acts, and shows the signed context sum vanishes whenever the
+list is swap-invariant.  It does not itself relate that sum to `ckDirac`.
 
 An earlier version tried to prove a left-recursive formula
 
@@ -26,43 +25,15 @@ proved right-product rule gives
 The context tuples below use the correct orientation `C_b(z_a)` for positions
 `a` before `b`.  The purely combinatorial context-swap invariance therefore
 remains meaningful and can be verified independently.  Reconnecting the
-context sum to the analytic Dirac obstruction requires a correctly oriented
-positional expansion and is intentionally left as a separate proof obligation.
+context sum to the analytic Dirac obstruction needs a correctly oriented
+expansion of `ckDirac` on an ordered word; that is done in
+`CK/Polarization/DiracExpansion.lean`, as
+`ckDirac_ckFueterSymmetrizedSum_eq_ckFueterPairContextsSum`.
 -/
 
 noncomputable section
 
 namespace CliffordAnalysis
-
-/-- The analytic obstruction to monogenicity of the unnormalised symmetrized
-Fueter sum.  Keeping this definition directly analytic avoids baking an
-incorrect ordered-word recursion into the API. -/
-def ckFueterPermutationPairSum
-    {n : ℕ} (l : List (Fin n)) : CKPolynomial n :=
-  ckDirac (ckFueterSymmetrizedSum l)
-
-/-- The analytic obstruction depends only on the multiset of letters. -/
-theorem ckFueterPermutationPairSum_of_perm
-    {n : ℕ} {l m : List (Fin n)} (h : l.Perm m) :
-    ckFueterPermutationPairSum l = ckFueterPermutationPairSum m := by
-  apply congrArg ckDirac
-  unfold ckFueterSymmetrizedSum
-  exact (h.permutations.map ckFueterWordProduct).sum_eq
-
-/-- The Dirac image of the unnormalised symmetrization is exactly the analytic
-permutation obstruction, by definition. -/
-theorem ckDirac_ckFueterSymmetrizedSum_eq_permutationPairSum
-    {n : ℕ} (l : List (Fin n)) :
-    ckDirac (ckFueterSymmetrizedSum l) = ckFueterPermutationPairSum l := by
-  rfl
-
-/-- Vanishing of the analytic permutation obstruction is equivalent to
-monogenicity of the unnormalised symmetrization. -/
-theorem ckFueterPermutationPairSum_eq_zero_iff
-    {n : ℕ} (l : List (Fin n)) :
-    ckFueterPermutationPairSum l = 0 ↔
-      ckDirac (ckFueterSymmetrizedSum l) = 0 := by
-  rfl
 
 /-- A concrete recursive enumeration of all ordered pair contexts of a word.
 A tuple `(u,a,v,b,w)` represents the two selected positions in
@@ -128,16 +99,6 @@ theorem ckFueterPairContextObstruction_swap
   simpa [ckFueterPairContextObstruction, ckFueterPairContextSwap] using
     (ckFueterPairObstruction_swap u b v a w)
 
-/-- Compatibility form of the preceding swap identity. -/
-theorem ckFueterPairObstruction_contextSwap
-    {n : ℕ}
-    (q : List (Fin n) × Fin n × List (Fin n) × Fin n × List (Fin n)) :
-    (let r := ckFueterPairContextSwap q
-     ckFueterPairObstruction r.1 r.2.1 r.2.2.1 r.2.2.2.1 r.2.2.2.2) =
-      -ckFueterPairObstruction q.1 q.2.1 q.2.2.1 q.2.2.2.1 q.2.2.2.2 := by
-  simpa [ckFueterPairContextObstruction] using
-    (ckFueterPairContextObstruction_swap q)
-
 /-- Pair-context evaluation changes sign under mapping the context-swap
 involution over a list. -/
 theorem ckFueterPairContextsSum_map_swap
@@ -178,14 +139,6 @@ theorem ckFueterPairContextsSum_eq_zero_of_swap_invariant
 def ckFueterPermutationPairContexts {n : ℕ} (l : List (Fin n)) :
     List (List (Fin n) × Fin n × List (Fin n) × Fin n × List (Fin n)) :=
   l.permutations.flatMap ckFueterPairContexts
-
-/-- The flattened context list depends only on the multiset of letters. -/
-theorem ckFueterPermutationPairContexts_of_perm
-    {n : ℕ} {l m : List (Fin n)} (h : l.Perm m) :
-    List.Perm (ckFueterPermutationPairContexts l)
-      (ckFueterPermutationPairContexts m) := by
-  unfold ckFueterPermutationPairContexts
-  exact h.permutations.flatMap_right ckFueterPairContexts
 
 /-- If the flattened context list is invariant under swapping the selected
 letters, then its correctly oriented context-obstruction sum vanishes.  This is

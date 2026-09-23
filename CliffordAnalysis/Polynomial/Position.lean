@@ -21,9 +21,9 @@ The position operator raises homogeneous degree by one.
 
 ## References
 
-For the classical Euclidean Clifford-analysis formulation of the position vector and
-its interaction with polynomial degree, see [BDS82] and [DSS92]. Full bibliographic
-data is given in the repository README.
+For the vector variable `X = ∑ eₐ Xₐ` and `X² = −‖X‖²` see [BDS10, §2] and [BCRS89, p. 299]. Its
+interaction with polynomial degree is [DSS92, II.1.12.1, (1.39) and Proposition 4, pp. 215–220].
+All verified; see the reference key in the repository README.
 -/
 
 noncomputable section

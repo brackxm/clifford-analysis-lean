@@ -7,12 +7,15 @@ Authors: Michael Brackx
 import CliffordAnalysis.CK.Symmetrized
 
 /-!
-# General Fueter pair-obstruction prelude
+# The Fueter pair obstruction
 
-This file keeps the arbitrary-degree pair-expansion infrastructure separate
-from the stable classical `CK.Symmetrized` API.  In particular it avoids
-putting experimental permutation-recursion code in the core symmetrized file.
-
+`ckFueterPairObstruction u a v b w` is the ordered product `W(u) [e_b, z_a] W(v) W(w)`: the term
+that marking an earlier letter `a` and a later letter `b` contributes to `ckDirac` of the word
+`u ++ a :: v ++ b :: w`.  That reading is a theorem rather than a convention —
+`ckDirac_ckFueterWordProduct` in `CK/Polarization/DiracExpansion.lean` proves that `ckDirac` of an
+ordered word is the sum of these obstructions over its pair contexts.  The one fact proved here
+is antisymmetry under exchanging the two marked letters, which is what the context-swap
+cancellation runs on.
 -/
 
 noncomputable section
@@ -28,39 +31,6 @@ private theorem ckGeneralMulNeg
 private theorem ckGeneralNegMul
     {n : ℕ} (F G : CKPolynomial n) : (-F) * G = -(F * G) :=
   neg_mul F G
-
-/-- Recursive expansion of a generator commutator through a Fueter word. -/
-def ckFueterWordCommutatorExpansion
-    {n : ℕ} (i : Fin n) : List (Fin n) → CKPolynomial n
-  | [] => 0
-  | j :: l =>
-      ckGeneratorCommutator i (ckFueterVariable j) * ckFueterWordProduct l +
-        ckFueterVariable j * ckFueterWordCommutatorExpansion i l
-
-@[simp]
-theorem ckFueterWordCommutatorExpansion_nil
-    {n : ℕ} (i : Fin n) :
-    ckFueterWordCommutatorExpansion i ([] : List (Fin n)) = 0 := rfl
-
-@[simp]
-theorem ckFueterWordCommutatorExpansion_cons
-    {n : ℕ} (i j : Fin n) (l : List (Fin n)) :
-    ckFueterWordCommutatorExpansion i (j :: l) =
-      ckGeneratorCommutator i (ckFueterVariable j) * ckFueterWordProduct l +
-        ckFueterVariable j * ckFueterWordCommutatorExpansion i l := rfl
-
-/-- Arbitrary-degree commutator formula for an ordered Fueter word. -/
-theorem ckGeneratorCommutator_ckFueterWordProduct
-    {n : ℕ} (i : Fin n) (l : List (Fin n)) :
-    ckGeneratorCommutator i (ckFueterWordProduct l) =
-      ckFueterWordCommutatorExpansion i l := by
-  induction l with
-  | nil =>
-      rw [ckFueterWordProduct_nil, ckGeneratorCommutator_one]
-      rfl
-  | cons j l ih =>
-      rw [ckGeneratorCommutator_ckFueterWordProduct_cons, ih]
-      rfl
 
 /-- The contribution of one selected ordered pair of letters. -/
 def ckFueterPairObstruction

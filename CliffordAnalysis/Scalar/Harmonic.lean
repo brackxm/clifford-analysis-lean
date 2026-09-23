@@ -171,6 +171,19 @@ theorem ScalarHarmonic.laplacian_scalarRealizeL2_eq_zero
   funext z
   simp [scalarRealizeL2]
 
+/-- **`ScalarHarmonic` is harmonicity of the evaluation function**: a polynomial is harmonic in
+the formal sense exactly when its evaluation function on `EuclideanSpace ℝ (Fin n)` has vanishing
+mathlib Laplacian.  The converse direction is free because `laplacian_scalarRealizeL2` is an
+equation of functions and a real polynomial is determined by its values. -/
+theorem scalarHarmonic_iff_laplacian_scalarRealizeL2_eq_zero (p : MvPolynomial (Fin n) ℝ) :
+    ScalarHarmonic p ↔ Δ (scalarRealizeL2 n p) = 0 := by
+  refine ⟨ScalarHarmonic.laplacian_scalarRealizeL2_eq_zero, fun h => ?_⟩
+  rw [laplacian_scalarRealizeL2] at h
+  change scalarLaplacian p = 0
+  refine MvPolynomial.funext fun x => ?_
+  have hx := congrFun h ((euclideanSpaceEquiv n).symm x)
+  simpa [scalarRealizeL2] using hx
+
 /-- **A scalar harmonic polynomial is a harmonic function** in mathlib's sense, at every point
 of `EuclideanSpace ℝ (Fin n)`.
 

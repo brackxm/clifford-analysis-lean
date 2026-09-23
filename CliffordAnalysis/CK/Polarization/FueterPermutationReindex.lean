@@ -10,7 +10,13 @@ import Mathlib.Data.List.FinRange
 import Mathlib.Data.List.Permutation
 
 /-!
-# Multiplicity-correct positional permutation enumeration
+# Reindexing the symmetrized sum over finite permutations
+
+"Multiplicity" below means only that nothing is deduplicated: the sums keep all
+`d!` terms, repeated words included, which is exactly what the unnormalised
+`ckFueterSymmetrizedSum` is.  No multinomial coefficient appears — the count
+`d! / ∏ αᵢ!` of *distinct* orderings is neither computed nor related to anything
+here.
 
 The general Fueter polarization argument naturally produces permutations of
 *positions*.  When the coordinate word contains repeated values, converting

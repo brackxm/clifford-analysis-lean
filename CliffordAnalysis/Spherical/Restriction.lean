@@ -52,8 +52,10 @@ monogenics — *defined* here as the image of `homogeneousMonogenicSubmodule n d
 restriction — form a real vector space of dimension `2 ^ n * (n + d - 2).choose d`.
 
 Not proved, and not claimed: nothing about the sphere as a measure space or a manifold.  There
-is no surface measure, no `L²` inner product, no orthogonality, no spherical harmonics and no
-`Spin(n)` action anywhere in this library.  "Spherical monogenic" here means precisely
+is no surface measure, no `L²` inner product and no orthogonality on the sphere anywhere in this
+library.  The spherical harmonics are `Spherical/Harmonics.lean`, defined the same way; the
+`Spin` action acts on polynomials and smooth functions (`Polynomial/SpinAction.lean`,
+`Smooth/LinearSubstitution.lean`), not on the restricted spaces here.  "Spherical monogenic" here means precisely
 "restriction of a homogeneous monogenic polynomial", which is the classical definition, and the
 dimension count is transported from the polynomial side rather than computed on the sphere.
 

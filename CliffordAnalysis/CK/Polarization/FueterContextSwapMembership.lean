@@ -8,22 +8,17 @@ import CliffordAnalysis.CK.Polarization.FueterPairContexts
 import Mathlib.Data.List.Zip
 
 /-!
-# Membership invariance for Fueter pair-context swapping
+# Swap closure of the permutation-context list
 
-The direct sign-reversing involution in `CK.Symmetrized` reduces the full
-permutation-pair cancellation to a list permutation statement for
-`ckFueterPermutationPairContexts`.  The remaining subtlety is multiplicity:
-when the coordinate word has repeated letters, `List.permutations` itself has
-repeated entries.
-
-This file proves the multiplicity-free part of that argument.  Every explicit
-pair context remembers the word from which it came, swapping the two selected
-letters produces a context belonging to another permutation of the same word,
-and therefore the flattened permutation-context list is closed under
-`ckFueterPairContextSwap` for every input word.  Consequently the desired
-`List.Perm` statement follows as soon as the flattened context list is known to
-be duplicate-free.  For repeated letters, the remaining task is now precisely
-to compare multiplicities rather than membership.
+Every explicit pair context remembers the word it came from
+(`ckFueterPairContextWord`), and swapping its two marked letters yields a context
+of another permutation of the same word.  So the flattened permutation-context
+list is closed under `ckFueterPairContextSwap`, for every word.  When that list
+is duplicate-free, closure upgrades to the `List.Perm` invariant
+`ckFueterPermutationPairContexts_map_swap_perm_of_nodup`.
+`CK/Polarization/FueterContextMultiplicity.lean` supplies duplicate-freeness for
+position-labelled words, and `CK/Polarization/FueterContextRelabel.lean` descends
+the result to arbitrary words, repeated letters included.
 -/
 
 noncomputable section
@@ -94,26 +89,11 @@ theorem ckFueterPairContext_mem_pairContexts
       apply List.mem_map.mpr
       exact ⟨(u, a, v, b, w), ih, rfl⟩
 
-/-- Exact support characterization of the local context enumeration: a context
-occurs in `ckFueterPairContexts m` precisely when its reconstructed word is
-`m`.  This packages both directions needed for subsequent multiplicity
-arguments. -/
-theorem ckFueterPairContext_mem_pairContexts_iff
-    {n : ℕ} (m : List (Fin n))
-    (q : List (Fin n) × Fin n × List (Fin n) × Fin n × List (Fin n)) :
-    q ∈ ckFueterPairContexts m ↔ ckFueterPairContextWord q = m := by
-  constructor
-  · exact ckFueterPairContextWord_eq_of_mem
-  · intro h
-    rcases q with ⟨u, a, v, b, w⟩
-    change u ++ a :: v ++ b :: w = m at h
-    subst m
-    exact ckFueterPairContext_mem_pairContexts u a v b w
-
-/-- Context blocks belonging to distinct source words are disjoint.  Thus any
-multiplicity in the flattened permutation-context list can only come from the
-multiplicity with which the same source word occurs in `List.permutations`, not
-from overlap between genuinely different permutation words. -/
+/-- Context blocks belonging to distinct source words are disjoint.  Together
+with duplicate-freeness of each block (`ckFueterPairContexts_nodup`, in
+`CK/Polarization/FueterContextMultiplicity.lean`), any repetition in the
+flattened permutation-context list can then only come from repetition of the
+same source word in `List.permutations`; disjointness alone does not give that. -/
 theorem ckFueterPairContexts_disjoint_of_ne
     {n : ℕ} {l m : List (Fin n)} (h : l ≠ m) :
     List.Disjoint (ckFueterPairContexts l) (ckFueterPairContexts m) := by
@@ -123,22 +103,11 @@ theorem ckFueterPairContexts_disjoint_of_ne
   exact (ckFueterPairContextWord_eq_of_mem hql).symm.trans
     (ckFueterPairContextWord_eq_of_mem hqm)
 
-/-- Swapping a context swaps two letters in its reconstructed source word and
-therefore preserves that word up to permutation. -/
-theorem ckFueterPairContextWord_swap_perm
-    {n : ℕ}
-    (q : List (Fin n) × Fin n × List (Fin n) × Fin n × List (Fin n)) :
-    (ckFueterPairContextWord (ckFueterPairContextSwap q)).Perm
-      (ckFueterPairContextWord q) := by
-  rcases q with ⟨u, a, v, b, w⟩
-  change (u ++ b :: v ++ a :: w).Perm (u ++ a :: v ++ b :: w)
-  have hswap : (b :: v ++ a :: w).Perm (a :: v ++ b :: w) :=
-    List.cons_append_cons_perm.symm
-  simpa only [List.append_assoc] using List.Perm.append_left u hswap
-
 /-- The flattened permutation-context list is closed under swapping the two
-selected letters.  This is the set-level sign-reversing involution; no
-assumption on repeated coordinates is needed. -/
+selected letters, with no assumption on repeated coordinates.  This is a
+one-directional membership statement: it carries no sign and asserts no
+involutivity.  The sign enters in `ckFueterPairContextObstruction_swap`, and
+involutivity is `ckFueterPairContextSwap_involutive`. -/
 theorem ckFueterPermutationPairContexts_swap_mem
     {n : ℕ} (l : List (Fin n))
     {q : List (Fin n) × Fin n × List (Fin n) × Fin n × List (Fin n)}
@@ -164,20 +133,6 @@ theorem ckFueterPermutationPairContexts_swap_mem
   refine ⟨u ++ b :: v ++ a :: w, ?_, ?_⟩
   · exact List.mem_permutations.mpr (hswap.trans horig)
   · exact ckFueterPairContext_mem_pairContexts u b v a w
-
-/-- Membership in the flattened permutation-context list is invariant under
-context swap.  Thus the only missing ingredient for the stronger `List.Perm`
-statement is multiplicity control. -/
-theorem ckFueterPermutationPairContexts_swap_mem_iff
-    {n : ℕ} (l : List (Fin n))
-    (q : List (Fin n) × Fin n × List (Fin n) × Fin n × List (Fin n)) :
-    ckFueterPairContextSwap q ∈ ckFueterPermutationPairContexts l ↔
-      q ∈ ckFueterPermutationPairContexts l := by
-  constructor
-  · intro h
-    have hh := ckFueterPermutationPairContexts_swap_mem l h
-    simpa using hh
-  · exact ckFueterPermutationPairContexts_swap_mem l
 
 /-- If the flattened context enumeration is duplicate-free, the set-level
 swap invariance upgrades to the exact list-permutation invariant required by

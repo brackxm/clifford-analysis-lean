@@ -119,6 +119,31 @@ theorem ckProduct_real_smul_right
 def ckProductOne (n : ℕ) : CKPolynomial n :=
   ckExtension (1 : CliffordPolynomial n)
 
+/-- Boundary evaluation sends the ambient unit to the boundary unit. -/
+@[simp]
+theorem ckBoundaryEval_one {n : ℕ} :
+    ckBoundaryEval (1 : CKPolynomial n) = 1 := by
+  change ckBoundaryEval (CKPolynomial.tmul 1 1) = 1
+  rw [ckBoundaryEval_tmul]
+  simp [ckBoundaryScalarEval, CliffordPolynomial.tmul,
+    Algebra.TensorProduct.one_def]
+
+/-- The ambient unit is CK-monogenic. -/
+@[simp]
+theorem ckDirac_one {n : ℕ} : ckDirac (1 : CKPolynomial n) = 0 := by
+  have h : (1 : CKPolynomial n) = CKPolynomial.tmul 1 1 :=
+    Algebra.TensorProduct.one_def
+  rw [ckDirac, h, ckSpatialDirac_eq_sum, ckTimeDerivative_tmul,
+    MvPolynomial.pderiv_one]
+  simp [CKPolynomial.tmul, ckSpatialPartialDerivative]
+
+/-- **The transported unit is the ambient unit**: `CK(1) = 1`.  The constant `1` is
+CK-monogenic with boundary value `1`, so CK uniqueness identifies it with `ckExtension 1`; the
+CK series of `1` stops at order zero because `D̲ 1 = 0`.  So the unit of the CK/Fueter algebra
+(`ckMonogenicOne`) is not a second semantic trap beside its product. -/
+theorem ckProductOne_eq_one (n : ℕ) : ckProductOne n = (1 : CKPolynomial n) :=
+  (ckExtension_unique 1 1 ckDirac_one ckBoundaryEval_one).symm
+
 /-- The transported unit is a left identity on CK-monogenic polynomials. -/
 theorem ckProductOne_ckProduct_of_monogenic
     {n : ℕ} (F : CKPolynomial n) (hF : ckDirac F = 0) :

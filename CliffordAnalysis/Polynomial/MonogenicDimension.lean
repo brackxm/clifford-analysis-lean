@@ -42,8 +42,8 @@ different ambient dimensions. Neither statement implies the other. This is audit
 only the second one is the classical spherical-monogenic count in ambient dimension `n`.
 
 Nothing here is *spherical*: no sphere, no restriction map and no surface measure occur. The
-classical identification of `homogeneousMonogenicSubmodule n d` with the spherical monogenics of
-degree `d` additionally needs injectivity of restriction to `S^{n-1}`, which is not formalized.
+identification with the spherical monogenics of degree `d` needs injectivity of restriction to
+`S^{n-1}`, which is proved separately, in `CliffordAnalysis.Spherical.Restriction`.
 
 ## Proof outline
 
@@ -82,8 +82,11 @@ checked by hand in low degree rather than read off:
 
 ## References
 
-For the classical dimension of spaces of spherical monogenics see [BDS82] and [DSS92]; full
-bibliographic data is given in the repository README.
+For the count see [BDS10, §7], which obtains it as here, `dim M_k = dim P_k − dim P_{k−1}` from
+the Fischer decomposition, and [DSS92, II.1.2 (3)–(5), pp. 158–159]: `dim M⁺(k; V) = dim V ·
+K(m; k)`, `K(m; k) = C(m+k−1, k)`, obtained there instead by the CK isomorphism
+`P(m; k; V) ≅ M⁺(k; V)`; with `m + 1 = n` and `V = Cl_{0,n}` the value is the same. [DSS92,
+II.1.1, p. 157] calls `M⁺(k; V)` the inner spherical monogenics; see the README reference key.
 -/
 
 noncomputable section
@@ -354,8 +357,8 @@ theorem finrank_homogeneousMonogenic_closedForm {n : ℕ} (hn : 0 < n) (d : ℕ)
 
 /-! ### Low-degree sanity checks
 
-The point of `F1` is that a plausible-looking dimension formula can be the wrong one, so the
-closed form is evaluated against independently known values. -/
+The closed form at values known independently (`F1`: a plausible formula can be the wrong one).
+The proofs only evaluate the closed form; the independent derivations are docstring prose. -/
 
 /-- Every constant is monogenic, so the degree-`0` monogenic space is all of `Cl_{0,n}`. -/
 theorem finrank_homogeneousMonogenic_degree_zero {n : ℕ} (hn : 0 < n) :

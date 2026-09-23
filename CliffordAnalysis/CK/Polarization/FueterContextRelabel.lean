@@ -12,8 +12,10 @@ import Mathlib.Data.List.OfFn
 
 The position-labelled context-swap involution is already an exact `List.Perm`.
 To descend it to a coordinate word with repeated letters, positions must be
-forgotten by a generally non-injective relabelling map.  This file records the
-functorial pieces of that descent and closes the resulting naturality bridge.
+forgotten by a generally non-injective relabelling map.  This file proves the
+naturality squares that descent needs, for the relabelling maps it uses — it
+states no identity or composition law, so "functorial" would overclaim — and
+closes the resulting bridge.
 
 Context relabelling commutes with context swap, local pair-context enumeration
 commutes exactly with relabelling, and `List.permutations` is natural under
@@ -25,8 +27,8 @@ arbitrary words, including repeated coordinates.
 
 The conclusion of this file is deliberately combinatorial: the context list is
 swap-invariant and its signed context-obstruction sum vanishes.  Turning that
-context sum into the analytic Dirac image needs a separately verified ordered
-pair expansion; it is not assumed here.
+context sum into the Dirac image is done in `CK/Polarization/DiracExpansion.lean`,
+as `ckDirac_ckFueterSymmetrizedSum_eq_ckFueterPairContextsSum`.
 -/
 
 noncomputable section
@@ -51,25 +53,6 @@ theorem ckFueterPairContextMap_swap
       ckFueterPairContextSwap (ckFueterPairContextMap f q) := by
   rcases q with ⟨u, a, v, b, w⟩
   rfl
-
-/-- Reconstructing the source word after relabelling a context is the same as
-relabelling its reconstructed source word. -/
-@[simp]
-theorem ckFueterPairContextWord_map
-    {m n : ℕ} (f : Fin m → Fin n)
-    (q : List (Fin m) × Fin m × List (Fin m) × Fin m × List (Fin m)) :
-    ckFueterPairContextWord (ckFueterPairContextMap f q) =
-      (ckFueterPairContextWord q).map f := by
-  rcases q with ⟨u, a, v, b, w⟩
-  simp [ckFueterPairContextMap, ckFueterPairContextWord]
-
-/-- `List.permutations` is exactly natural under relabelling.  This equality,
-rather than merely equality of memberships, is what retains the correct
-multiplicity when `f` identifies several position labels. -/
-theorem ckFueterPermutationWords_map
-    {m n : ℕ} (f : Fin m → Fin n) (l : List (Fin m)) :
-    l.permutations.map (List.map f) = (l.map f).permutations := by
-  simpa using (List.map_permutations f l)
 
 /-- The block of pair contexts selecting the head and one later letter is
 exactly natural under relabelling.  Prefix/suffix lengths retain the selected
@@ -139,7 +122,7 @@ theorem ckFueterPermutationPairContexts_map
   unfold ckFueterPermutationPairContexts
   rw [List.map_flatMap]
   simp_rw [ckFueterPairContexts_map]
-  rw [← ckFueterPermutationWords_map f l, List.flatMap_map]
+  rw [← List.map_permutations f l, List.flatMap_map]
 
 /-- Any relabelling of the position-labelled permutation-context enumeration
 inherits the exact context-swap `List.Perm` invariant.  No injectivity of `f`
@@ -192,32 +175,12 @@ theorem ckFueterPermutationPairContexts_map_swap_perm
   rw [ckFueterForgottenPositionPairContexts_eq l] at h
   exact h
 
-/-- The general list-permutation invariant preserves the multiplicity of every
-individual context under swap.  This is the pointwise count form of the
-repeated-coordinate argument: even when several position-labelled contexts
-collapse to the same coordinate-labelled tuple, the swapped tuple occurs the
-same number of times. -/
-theorem ckFueterPermutationPairContexts_count_swap
-    {n : ℕ} (l : List (Fin n))
-    (q : List (Fin n) × Fin n × List (Fin n) × Fin n × List (Fin n)) :
-    (ckFueterPermutationPairContexts l).count (ckFueterPairContextSwap q) =
-      (ckFueterPermutationPairContexts l).count q := by
-  let L := ckFueterPermutationPairContexts l
-  have hperm : List.Perm (L.map (@ckFueterPairContextSwap n)) L := by
-    simpa [L] using ckFueterPermutationPairContexts_map_swap_perm l
-  calc
-    L.count (ckFueterPairContextSwap q) =
-        (L.map (@ckFueterPairContextSwap n)).count
-          (ckFueterPairContextSwap q) :=
-      (hperm.count_eq (ckFueterPairContextSwap q)).symm
-    _ = L.count q :=
-      List.count_map_of_injective L (@ckFueterPairContextSwap n)
-        ckFueterPairContextSwap_injective q
-
 /-- The exact context-list involution cancels the correctly oriented explicit
 context-obstruction sum for every word.  This is the verified combinatorial
-endpoint of the direct route; an analytic identification with the Dirac image
-is a separate theorem still to be supplied. -/
+endpoint of the direct route.  Its identification with the Dirac image is
+`ckDirac_ckFueterSymmetrizedSum_eq_ckFueterPairContextsSum`
+(`CK/Polarization/DiracExpansion.lean`), and the two together give
+`ckDirac_ckFueterSymmetrizedSum_of_context`. -/
 theorem ckFueterPermutationPairContextsSum_eq_zero_context_general
     {n : ℕ} (l : List (Fin n)) :
     ckFueterPairContextsSum (ckFueterPermutationPairContexts l) = 0 :=

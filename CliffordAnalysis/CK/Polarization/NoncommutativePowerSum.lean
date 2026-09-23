@@ -58,21 +58,6 @@ theorem pow_fintype_sum_eq_orderedFunctionSum
       rcases q with ⟨a, w⟩
       simp [Fin.consEquiv, List.ofFn_succ]
 
-/-- Functions with values in a subtype are the same as ambient functions that
-satisfy the subtype predicate pointwise.  This equivalence is the clean
-reindexing step from selected position words to global position functions. -/
-def piSubtypeEquivSubtypeForall {ι α : Type*} (p : α → Prop) :
-    (ι → {a // p a}) ≃ {f : ι → α // ∀ i, p (f i)} where
-  toFun w := ⟨fun i => (w i).1, fun i => (w i).2⟩
-  invFun w := fun i => ⟨w.1 i, w.2 i⟩
-  left_inv w := by
-    funext i
-    apply Subtype.ext
-    rfl
-  right_inv w := by
-    apply Subtype.ext
-    rfl
-
 /-- Reindex a sum over functions into a subtype as a sum over all ambient
 functions with an indicator for satisfying the subtype predicate pointwise.
 The explicit `Fintype` argument for the subtype is intentional: finite-set
@@ -89,7 +74,7 @@ theorem sum_piSubtype_eq_sum_ite
   classical
   calc
     _ = ∑ w : {f : ι → α // ∀ i, p (f i)}, F w.1 := by
-      exact Fintype.sum_equiv (piSubtypeEquivSubtypeForall p)
+      exact Fintype.sum_equiv (Equiv.subtypePiEquivPi (p := fun _ (a : α) => p a)).symm
         (fun w : ι → {a // p a} => F (fun i => (w i).1))
         (fun w : {f : ι → α // ∀ i, p (f i)} => F w.1)
         (fun _ => rfl)
@@ -104,8 +89,12 @@ theorem sum_piSubtype_eq_sum_ite
 
 /-- **Ordered expansion for a selected finite set.**  A power of a finset sum
 is indexed by words whose letters carry proofs that they lie in that finset.
-This avoids the commutativity bug of finset products and also avoids a later
-indicator-function reindexing step. -/
+Indexing by a subtype keeps the product ordered, which `Finset.prod` would not,
+since it needs commutativity.  It does not remove the indicator form:
+the polarization argument needs a sum over *all* words with
+`if ∀ k, w k ∈ s then … else 0`, and
+`ckFueterPositionSetSum_pow_eq_orderedFunctionSum` converts to it through
+`sum_piSubtype_eq_sum_ite`.  That reindexing is deferred to there, not avoided. -/
 theorem pow_finset_sum_eq_orderedSubtypeFunctionSum
     {R α : Type*} [Semiring R]
     (s : Finset α) (f : α → R) (d : ℕ) :
@@ -115,19 +104,6 @@ theorem pow_finset_sum_eq_orderedSubtypeFunctionSum
   rw [← Finset.sum_coe_sort s f]
   exact pow_fintype_sum_eq_orderedFunctionSum
     (R := R) (α := {a // a ∈ s}) (fun a => f a.1) d
-
-/-- Specialization of the ordered expansion to the Fueter variables attached
-to all positions of a coordinate word.  The word on the right is the honest
-ambient product in the canonical `Fin d` order. -/
-theorem ckFueterPositionSum_pow_eq_orderedFunctionSum
-    {n : ℕ} (l : List (Fin n)) (d : ℕ) :
-    (∑ p : Fin l.length, ckFueterVariable (l.get p)) ^ d =
-      ∑ w : Fin d → Fin l.length,
-        ckFueterWordProduct (List.ofFn (fun k => l.get (w k))) := by
-  simpa [ckFueterWordProduct, List.map_ofFn, Function.comp_def] using
-    (pow_fintype_sum_eq_orderedFunctionSum
-      (R := CKPolynomial n) (α := Fin l.length)
-      (fun p => ckFueterVariable (l.get p)) d)
 
 /-- Polarization-ready specialization: a power of the sum over a selected set
 of positions expands into ordered words entirely contained in that selected

@@ -137,7 +137,7 @@ noncomputable def homogeneousHarmonicPositionCoefficientLinearMap
 
 /-- Reconstruction from the two linear projection coordinates on a harmonic
 homogeneous polynomial. -/
-theorem homogeneousHarmonic_projection_reconstruction
+theorem homogeneousHarmonic_eq_monogenicProjection_add_position
     {n k : ℕ} (hn : 0 < n)
     (h : HomogeneousHarmonicPolynomial n (k + 1)) :
     h.1 =
@@ -151,6 +151,10 @@ theorem homogeneousHarmonic_projection_reconstruction
   rw [hinv] at hforward
   simpa [homogeneousHarmonicMonogenicProjectionLinearMap,
     homogeneousHarmonicPositionCoefficientLinearMap, mp] using hforward
+
+@[deprecated (since := "2026-09-22")]
+alias homogeneousHarmonic_projection_reconstruction :=
+  homogeneousHarmonic_eq_monogenicProjection_add_position
 
 /-- Forget monogenicity while preserving homogeneous degree. -/
 def homogeneousMonogenicToHomogeneousLinearMap

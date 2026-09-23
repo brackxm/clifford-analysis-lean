@@ -103,9 +103,20 @@ theorem mem_scalarHarmonicSubmodule
 /-! ### The scalar retraction of the Clifford tensor model -/
 
 /-- The scalar (grade-zero) coordinate of a Clifford number in the canonical
-Clifford basis. -/
+Clifford basis.  That basis is the Clifford-monomial basis, so this is the classical scalar
+part `⟨·⟩₀`: see `cliffordScalarCoord_euclideanCliffordMonomial`. -/
 def cliffordScalarCoord (n : ℕ) : EuclideanCliffordAlgebra n →ₗ[ℝ] ℝ :=
   (euclideanCliffordBasis n).coord ∅
+
+/-- **`cliffordScalarCoord` is the classical scalar part `⟨·⟩₀`.**  It is `1` on `e_∅ = 1`
+and `0` on every other Clifford monomial `e_S`, which is the classical definition of the scalar
+part; since the monomials form a basis (`euclideanCliffordBasis_eq_monomial`), these values
+determine the functional, so it is not one arbitrary unital functional among many. -/
+theorem cliffordScalarCoord_euclideanCliffordMonomial (n : ℕ) (s : Finset (Fin n)) :
+    cliffordScalarCoord n (euclideanCliffordMonomial n s) = if s = ∅ then 1 else 0 := by
+  classical
+  rw [← euclideanCliffordBasis_eq_monomial, cliffordScalarCoord, Module.Basis.coord_apply,
+    Module.Basis.repr_self, Finsupp.single_apply]
 
 @[simp]
 theorem cliffordScalarCoord_one (n : ℕ) :
@@ -451,6 +462,32 @@ theorem scalarHarmonicFischer_components_unique
       (scalarHarmonicFischerComponent_mem_scalarHarmonicSubmodule hn hp j hj)) ?_
   exact hexp.symm.trans (scalarHarmonicFischer_reconstruction p)
 
+/-- **The Clifford Fischer components of a scalar input are scalar**: for homogeneous `p` of
+degree `d` and `0 < n`, the `j`th harmonic Fischer component of `1 ⊗ p` is `1 ⊗ Hⱼ p`.  So
+`scalarHarmonicFischerComponent`, defined as the scalar part of the Clifford component, loses
+nothing: the other Clifford coordinates of that component are zero.  Proved by Clifford-valued
+uniqueness (`homogeneousHarmonicFischer_expansion_unique`), with the lifted scalar expansion as
+the second candidate. -/
+theorem homogeneousHarmonicFischerComponent_ofMvPolynomial
+    {n d : ℕ} (hn : 0 < n) {p : MvPolynomial (Fin n) ℝ} (hp : p.IsHomogeneous d) :
+    ∀ j ∈ Finset.range (d / 2 + 1),
+      homogeneousHarmonicFischerComponent n d j (CliffordPolynomial.ofMvPolynomial p) =
+        CliffordPolynomial.ofMvPolynomial (scalarHarmonicFischerComponent n d j p) := by
+  have hf : CliffordPolynomial.ofMvPolynomial p ∈ homogeneousCliffordSubmodule n d :=
+    CliffordPolynomial.ofMvPolynomial_mem_homogeneous hp
+  refine homogeneousHarmonicFischer_expansion_unique hn
+    (homogeneousHarmonicFischer_reconstruction_components hn hf)
+    (fun j hj => ?_) ?_
+  · obtain ⟨hhom, hharm⟩ := (mem_scalarHarmonicSubmodule _).mp
+      (scalarHarmonicFischerComponent_mem_scalarHarmonicSubmodule hn hp j hj)
+    exact (mem_homogeneousHarmonicSubmodule _).mpr
+      ⟨CliffordPolynomial.ofMvPolynomial_mem_homogeneous hhom,
+        (polynomialHarmonic_ofMvPolynomial_iff _).mpr hharm⟩
+  · rw [← homogeneousHarmonicFischer_reconstruction]
+    conv_lhs => rw [scalarHarmonicFischer_reconstruction (d := d) p]
+    rw [ofMvPolynomial_sum]
+    exact Finset.sum_congr rfl fun j _ => (polynomialRadiusPower_ofMvPolynomial j _).symm
+
 /-! ### The decomposition is trivial on harmonic input
 
 The operator is a projection onto the harmonic part, so it must act as the
@@ -517,7 +554,9 @@ harmonic polynomial of degree `k ≥ 2` in one variable really is `0`; and for
 `n = 0` the only polynomials are the constants, so the homogeneous submodule of
 any degree `k ≥ 1` is already `⊥` before harmonicity is imposed.  So `1 < n` in
 `scalarHarmonicSubmodule_ne_bot` is necessary rather than decorative.
-(That sharpness claim is stated here as a remark; it is not formalized below.)
+(The sharpness claim is formalized in `Scalar/HarmonicDimension.lean`, where the
+dimension formula makes it a count: `scalarHarmonicSubmodule_one_eq_bot`,
+`scalarHarmonicSubmodule_zero_eq_bot`.)
 
 Note that this is still a *non-vanishing* statement, not a dimension theorem.
 The dimension theorem `dim H_k = C(n+k−1, k) − C(n+k−3, k−2)` is

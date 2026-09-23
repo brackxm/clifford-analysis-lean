@@ -14,7 +14,7 @@ The Dirac operator of this library is `D f = ∑ i, eᵢ • ∂ᵢ f`, with the
 Euclidean frame and **left** Clifford multiplication.  Both ingredients already exist on
 mathlib's distribution space:
 
-* `∂ᵢ` is `Distribution.lineDerivCLM (standardBasisVector i)`, defined by duality;
+* `∂ᵢ` is `Distribution.lineDerivCLM (standardBasisVector i)`, defined by duality [BDS82, 4.4];
 * `eᵢ • ·` is a fixed real-linear endomorphism of a finite-dimensional space, hence continuous,
   and `Distribution.mapCLM` pushes any continuous linear map of the codomain through a
   distribution.
@@ -26,8 +26,7 @@ So the distributional Dirac operator is *assembled*, not built:
 Assembling an operator proves nothing.  The content of this file is
 `distributionalDirac_cliffordOfFun`: for a smooth Clifford-valued function `f`, the
 distribution induced by `smoothDirac f` is the distributional Dirac derivative of the
-distribution induced by `f`.  That is the statement that the distributional operator
-*extends* the classical one, and it is what makes the definition the right one.
+distribution induced by `f`: the distributional operator *extends* the classical one.
 
 The two monogenicity corollaries follow immediately, and together they say that for smooth
 functions distributional monogenicity and classical monogenicity are the same condition.
@@ -57,7 +56,9 @@ def cliffordGeneratorCoordinateMap (n : ℕ) (i : Fin n) :
 
 /-! ## The operator -/
 
-/-- **The distributional Euclidean Dirac operator**, `D = ∑ i, eᵢ • ∂ᵢ`.
+/-- **The distributional Euclidean Dirac operator**, `D = ∑ i, eᵢ • ∂ᵢ`: an instance of the
+hypercomplex constant-coefficient operator `P(D)T = ∑ ∂^α(λ_α T)` of [BDS82, 4.4, p. 27], with
+`λ_{εᵢ} = eᵢ` (not [BDS82]'s own `D`, which lives on `ℝ^{m+1}` with `e₀ = 1`).
 
 It is a genuine continuous linear endomorphism of `CliffordDistribution n`, obtained by
 composing mathlib's `Distribution.mapCLM` with mathlib's `Distribution.lineDerivCLM`; no new
@@ -108,7 +109,8 @@ theorem distributionalDirac_cliffordOfFun
 /-! ## Distributional monogenicity -/
 
 /-- A Clifford-valued distribution is monogenic when it is annihilated by the distributional
-Dirac operator. -/
+Dirac operator: the analogue, for this operator, of a *solution of `D`* in the sense of
+[BDS82, 17.3 (ii), p. 144], whose `D` is the operator on `ℝ^{m+1}` with `e₀ = 1`. -/
 def DistributionalMonogenic (T : CliffordDistribution n) : Prop :=
   distributionalDirac n T = 0
 

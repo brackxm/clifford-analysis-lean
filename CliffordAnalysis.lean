@@ -7,6 +7,7 @@ Authors: Michael Brackx
 import CliffordAnalysis.Algebra.InternalDirectSum
 import CliffordAnalysis.Operators.Monogenic
 import CliffordAnalysis.Euclidean.DiracSquare
+import CliffordAnalysis.Euclidean.MonomialProduct
 import CliffordAnalysis.Polynomial.Monogenic
 import CliffordAnalysis.Polynomial.MonomialBasis
 import CliffordAnalysis.Polynomial.HomogeneousBasis
@@ -16,8 +17,12 @@ import CliffordAnalysis.Polynomial.HomogeneousDirac
 import CliffordAnalysis.Polynomial.DiracIterate
 import CliffordAnalysis.Polynomial.DiracTermination
 import CliffordAnalysis.Polynomial.PositionDirac
+import CliffordAnalysis.Polynomial.HomogeneousComponent
 import CliffordAnalysis.Polynomial.Fischer
 import CliffordAnalysis.Polynomial.OperatorRelations
+import CliffordAnalysis.Polynomial.MonogenicCriterion
+import CliffordAnalysis.Polynomial.LinearSubstitution
+import CliffordAnalysis.Polynomial.SpinAction
 import CliffordAnalysis.Polynomial.Projection
 import CliffordAnalysis.Polynomial.ProjectionFormula
 import CliffordAnalysis.Polynomial.ProjectionStructure
@@ -30,11 +35,17 @@ import CliffordAnalysis.Polynomial.RightDirac
 import CliffordAnalysis.Polynomial.RightFischerDirectSum
 import CliffordAnalysis.Polynomial.TwoSided
 import CliffordAnalysis.Polynomial.PositionPowerDirac
+import CliffordAnalysis.Polynomial.CliffordHermite
+import CliffordAnalysis.Polynomial.Angular
+import CliffordAnalysis.Polynomial.AngularSpectrum
 import CliffordAnalysis.Polynomial.FischerInner
+import CliffordAnalysis.Polynomial.FischerScalarPart
+import CliffordAnalysis.Polynomial.HarmonicScalarPart
 import CliffordAnalysis.Polynomial.FischerRadialOrthogonal
 import CliffordAnalysis.Polynomial.FischerRadialDirectSum
 import CliffordAnalysis.CK.Polynomial
 import CliffordAnalysis.CK.Dirac
+import CliffordAnalysis.CK.ConjugateDirac
 import CliffordAnalysis.CK.ScalarMul
 import CliffordAnalysis.CK.Series
 import CliffordAnalysis.CK.FiniteSeries
@@ -65,14 +76,18 @@ import CliffordAnalysis.CK.FueterExpansion
 import CliffordAnalysis.CK.FueterRightBasis
 import CliffordAnalysis.CK.FueterClassical
 import CliffordAnalysis.CK.GeneratingFunction
+import CliffordAnalysis.CK.HarmonicScalarPart
+import CliffordAnalysis.CK.PositionPowerExtension
+import CliffordAnalysis.CK.Gegenbauer
 import CliffordAnalysis.CK.Polarization.NoncommutativePowerSum
 import CliffordAnalysis.CK.Polarization.FueterPairPrelude
 import CliffordAnalysis.CK.Polarization.FueterPairContexts
 import CliffordAnalysis.CK.Polarization.FueterContextSwapMembership
 import CliffordAnalysis.CK.Polarization.FueterContextMultiplicity
 import CliffordAnalysis.CK.Polarization.FueterContextRelabel
-import CliffordAnalysis.CK.Polarization.FueterPermutationMultiplicity
+import CliffordAnalysis.CK.Polarization.FueterPermutationReindex
 import CliffordAnalysis.CK.Polarization.InclusionExclusion
+import CliffordAnalysis.CK.Polarization.DiracExpansion
 import CliffordAnalysis.CK.Polarization.Monogenicity
 import CliffordAnalysis.Smooth.Basic
 import CliffordAnalysis.Smooth.Derivative
@@ -82,10 +97,22 @@ import CliffordAnalysis.Smooth.FDeriv
 import CliffordAnalysis.Smooth.Laplacian
 import CliffordAnalysis.Smooth.BasisIndependence
 import CliffordAnalysis.Smooth.Local
+import CliffordAnalysis.Smooth.RightDirac
+import CliffordAnalysis.Smooth.TwoSided
+import CliffordAnalysis.Smooth.Position
+import CliffordAnalysis.Smooth.CauchyKernel
+import CliffordAnalysis.Smooth.LinearSubstitution
+import CliffordAnalysis.Smooth.Inversion
+import CliffordAnalysis.Smooth.SphereReflection
+import CliffordAnalysis.Smooth.Rodrigues
+import CliffordAnalysis.Smooth.Euler
+import CliffordAnalysis.Smooth.ScaleInvariantHarmonic
 import CliffordAnalysis.Distribution.Basic
 import CliffordAnalysis.Distribution.Dirac
 import CliffordAnalysis.Spherical.Restriction
 import CliffordAnalysis.Spherical.Harmonics
+import CliffordAnalysis.Spherical.HomogeneousMonogenic
+import CliffordAnalysis.Spherical.OuterMonogenic
 import CliffordAnalysis.Scalar.FischerDirectSum
 import CliffordAnalysis.Scalar.FischerInner
 import CliffordAnalysis.Scalar.FischerOrthogonal
@@ -101,6 +128,10 @@ import CliffordAnalysis.Examples.CliffordFischer
 import CliffordAnalysis.Examples.NonVanishing
 import CliffordAnalysis.Examples.RightDirac
 import CliffordAnalysis.Examples.TwoSided
+import CliffordAnalysis.Examples.CliffordHermite
+import CliffordAnalysis.Examples.MonomialProduct
+import CliffordAnalysis.Examples.Angular
+import CliffordAnalysis.Examples.ConjugateDirac
 
 /-!
 # Clifford Analysis
@@ -192,6 +223,13 @@ packages that grading as `iSupIndep` + `iSup` and as `DirectSum.IsInternal`, rea
 assembly map.  Its scalar part is not extracted and not shown positive definite, and no
 `InnerProductSpace` instance is installed anywhere.
 
+`Euclidean/MonomialProduct.lean` gives the monomial basis its multiplication table
+`e_S e_T = ±e_{S ∆ T}` with an explicit sign, and `Polynomial/FischerScalarPart.lean` draws the
+consequence the forms were missing: the conjugation acts on monomials by a known sign,
+`⟨ē_S e_T⟩₀ = δ_{ST}`, so the scalar part of `ā a` is `∑ a_S²` and the scalar part of the
+Clifford Fischer form is `∑_S ⟨f_S, f_S⟩` over the Clifford coordinates of `f` — a genuine real
+inner product, positive definite.  `Examples/MonomialProduct.lean` checks the sign in `Cl_{0,2}`.
+
 `CK/RightModule.lean` carries the same right module structure to the Cauchy-Kovalevskaya layer,
 where the Fueter monomials live, and proves the CK extension right Clifford-linear:
 `CK(f·a) = CK(f)·a`, hence `F_{a,α} = F_{1,α}·a` -- the coefficient on the right, as the
@@ -235,9 +273,18 @@ homogeneous piece — a homogeneous polynomial vanishing on the sphere is zero, 
 as the image of the homogeneous monogenic polynomials, and inherit the classical dimension
 `2 ^ n * (n + d - 2).choose d`.  `Spherical/Harmonics.lean` does the same for the scalar theory:
 the degree-`k` *spherical harmonics* are the restrictions of the homogeneous harmonic polynomials,
-with the classical dimension and the familiar values `2k+1` on `S²` and `2` on `S¹`.  Nothing
-measure-theoretic about the sphere is formalized: no surface measure, no `L²`, no orthogonality,
-no Laplace-Beltrami operator.
+with the classical dimension and the familiar values `2k+1` on `S²` and `2` on `S¹`.
+`Spherical/OuterMonogenic.lean` obtains the *outer* spherical monogenics — monogenic on
+`ℝⁿ ∖ {0}`, homogeneous of degree `−(k + n − 1)` — as inversions of the inner ones, and for
+`n ≥ 2` shows that every outer one arises so: `I*` is a linear isomorphism `M⁺(k) ≃ M⁻(k)`, and
+`dim M⁻(k) = 2 ^ n * (n + k - 2).choose k`.  The one analytic input is
+`Smooth/ScaleInvariantHarmonic.lean` — a scale-invariant harmonic function on `ℝⁿ ∖ {0}` is
+constant for `n ≥ 2` — proved by a single integration by parts on `ℝⁿ` against a radial cut-off;
+`Spherical/HomogeneousMonogenic.lean` turns it, by induction on the degree through Euler's
+identity, into a removable-singularity theorem for homogeneous monogenics of natural degree.
+For `n = 1` the converse fails, and a witness is proved.  Nothing measure-theoretic about the
+sphere is formalized: no surface measure, no `L²`, no orthogonality, no Laplace-Beltrami
+operator.
 
 `CK/Symmetrized.lean` supplies the *classical* Fueter polynomial — the symmetrized ambient
 product of the degree-one Fueter variables — with the ambient-product Leibniz calculus it needs,

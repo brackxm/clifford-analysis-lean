@@ -63,10 +63,9 @@ and is not repeated.
 | `exists_smooth_not_smoothMonogenic` | `SmoothMonogenic ≡ True` |
 | `exists_not_distributionalMonogenic` | `DistributionalMonogenic ≡ True` |
 
-The `Nontrivial (EuclideanCliffordAlgebra n)` instance is also registered here,
-in every dimension.  The library proved `(1 : EuclideanCliffordAlgebra n) ≠ 0`
-in `Examples/AmbientProduct.lean` but never told typeclass inference about it,
-so every consumer that wanted `one_ne_zero` had to rebuild the fact by hand.
+Where an argument below needs `(1 : EuclideanCliffordAlgebra n) ≠ 0`, it gets it from
+mathlib's `Nontrivial (CliffordAlgebra Q)` instance (any nontrivial base ring in which `2` is
+invertible), so `one_ne_zero` applies with no argument from this library.
 -/
 
 noncomputable section
@@ -75,12 +74,14 @@ namespace CliffordAnalysis
 
 /-! ## Nontriviality of the Euclidean Clifford algebra -/
 
-/-! The nontriviality instance and the nonvanishing of the generators, which this file
-originally proved locally, now live with the rest of the Euclidean basis API in
-`Euclidean/Basis.lean` — `instNontrivialEuclideanCliffordAlgebra` and `generator_ne_zero`.
-They are general API rather than example material.  They sit in `Basis.lean` rather than
-`Frame.lean` because `generator_ne_zero` argues from `eᵢ² = -1` to `1 ≠ 0`, so it needs the
-nontriviality instance, which in turn needs the basis.
+/-! This file originally proved the nontriviality instance and the nonvanishing of the
+generators locally.  The instance is gone: it duplicated mathlib's
+`Nontrivial (CliffordAlgebra Q)` from `Mathlib/LinearAlgebra/CliffordAlgebra/Contraction.lean`.
+The nonvanishing of the generators, `generator_ne_zero`, now lives with the rest of the
+Euclidean basis API in `Euclidean/Basis.lean`, because it is general API rather than example
+material.  It sits there rather than in `Frame.lean` because it argues from `eᵢ² = -1` to
+`1 ≠ 0` and so needs the mathlib instance.  `Basis.lean` imports `Contraction`;
+`Frame.lean` does not.
 
 `CliffordPolynomial.ofClifford_ne_zero` below is deliberately *not* relocated to
 `Polynomial/Basic.lean`.  Its proof here routes through `cliffordPolynomialRealize` and

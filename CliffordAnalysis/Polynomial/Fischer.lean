@@ -19,9 +19,10 @@ decomposition.
 
 ## References
 
-For harmonic and monogenic polynomial decompositions, see [BCRS89]. For
-Fischer decompositions in Euclidean Clifford analysis, see [BDS10]. Full
-bibliographic data is given in the repository README.
+For the Fischer decompositions in Euclidean Clifford analysis see [BDS10, eqs. (2), (3), (6),
+(7)], [BCRS89, §2, p. 299] (`h_j = m_j + x m_{j−1}`; the unique `f_k = ∑ x^s m_{k−s}`, eq. (3)) and
+[DSS92, II.1.10, Theorem 1.10.1 and Corollary 1.10.5, pp. 204–207]. All verified. See the
+reference key in the repository README.
 -/
 
 noncomputable section

@@ -7,6 +7,7 @@ Authors: Michael Brackx
 import CliffordAnalysis.Examples.RightDirac
 import CliffordAnalysis.Polynomial.RightFischerDirectSum
 import CliffordAnalysis.Polynomial.TwoSided
+import CliffordAnalysis.Smooth.TwoSided
 
 /-!
 # Two-sided monogenicity is strictly stronger than left monogenicity
@@ -145,6 +146,28 @@ theorem homogeneousTwoSidedMonogenic_lt_right :
   simp only [hiso, map_polynomialReverse_homogeneousTwoSidedMonogenicSubmodule,
     map_polynomialReverse_homogeneousMonogenicSubmodule] at h
   exact h
+
+/-- **The same at the smooth level**: the realization of the witness is monogenic everywhere but
+not right monogenic at `0`, so it is not two-sided monogenic there.  The polynomial witness
+transports through realization, which intertwines both Dirac operators. -/
+theorem not_smoothTwoSidedMonogenicAt_realize_twoSidedWitness :
+    ¬ SmoothTwoSidedMonogenicAt (cliffordPolynomialRealize 2 twoSidedWitness) 0 := by
+  rintro ⟨-, hright⟩
+  rw [smoothRightDirac_cliffordPolynomialRealize, polynomialRightDirac_twoSidedWitness] at hright
+  have hsum : euclideanCliffordGenerator (0 : Fin 2) + euclideanCliffordGenerator 0 = 0 := by
+    simpa [CliffordPolynomial.tmul] using hright
+  have h2 : (2 : ℝ) • euclideanCliffordGenerator (0 : Fin 2) = 0 := by
+    rw [two_smul]; exact hsum
+  rcases smul_eq_zero.mp h2 with h | h
+  · norm_num at h
+  · exact generator_ne_zero 0 h
+
+/-- …while it *is* monogenic at every point, so the smooth two-sided condition is strictly
+stronger than the smooth one-sided one. -/
+theorem smoothMonogenicAt_realize_twoSidedWitness (x : EuclideanPoint 2) :
+    SmoothMonogenicAt (cliffordPolynomialRealize 2 twoSidedWitness) x :=
+  (polynomialMonogenic_realize_smoothMonogenic
+    polynomialMonogenic_twoSidedWitness).smoothMonogenicAt x
 
 end Examples
 

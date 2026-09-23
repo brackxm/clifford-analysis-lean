@@ -22,7 +22,7 @@ distributions as
 `CliffordDistribution n = 𝓓'(⊤, EuclideanCliffordCoordinates n)`,
 
 and embeds smooth Clifford-valued functions into it through `Distribution.ofFun` applied to
-the canonical coordinate representation `cliffordCoordinates`.
+the canonical coordinate representation `cliffordCoordinates` (the embedding of [BDS82, 4.5]).
 
 The three transport lemmas proved here are what make the embedding usable:
 
@@ -108,9 +108,9 @@ theorem cliffordOfFun_zero :
   rw [cliffordOfFun, cliffordCoordinates_zero]
   exact Distribution.ofFun_zero
 
-/-- Smooth functions that induce the same distribution are equal.  This is the honest
-statement that the embedding loses nothing: it is mathlib's `Distribution.ofFun_injective`
-(which gives almost-everywhere equality) upgraded by continuity. -/
+/-- Smooth functions that induce the same distribution are equal ([Sch66, I §1, p. 18, and I §2,
+Théorème III, p. 25]).  This is the honest statement that the embedding loses nothing: it is
+mathlib's `Distribution.ofFun_injective` (almost-everywhere equality) upgraded by continuity. -/
 theorem cliffordOfFun_injective {f g : EuclideanPoint n → EuclideanCliffordAlgebra n}
     (hf : CliffordSmooth f) (hg : CliffordSmooth g) (h : cliffordOfFun f = cliffordOfFun g) :
     f = g := by
@@ -169,10 +169,10 @@ This is the one place where an analytic theorem is used, namely integration by p
 /-- **Mathlib's distributional line derivative agrees with the smooth layer's coordinate
 derivative.**
 
-`Distribution.lineDerivCLM v` is defined by duality, `(∂_v T) φ = - T (∂_v φ)`; the content
-of this lemma is that for a smooth function the dual derivative is the honest one.  The proof
-is integration by parts in the direction `standardBasisVector i`, using that a test function
-is compactly supported. -/
+`Distribution.lineDerivCLM v` is defined by duality, `(∂_v T) φ = - T (∂_v φ)` [BDS82, 4.4];
+the content here is that for smooth `f` the dual derivative is the honest one ([Sch66, II §1,
+eq. (II, 1; 4), p. 35]).  The proof is integration by parts in the direction
+`standardBasisVector i`, using that a test function is compactly supported. -/
 theorem lineDerivCLM_cliffordOfFun (i : Fin n)
     {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f) :
     Distribution.lineDerivCLM (standardBasisVector i) (cliffordOfFun f) =

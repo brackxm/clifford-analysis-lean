@@ -21,30 +21,32 @@ Combined with `ckFueter_positionalPolarization_eq_symmetrizedSum`, that gives a
 second and independent proof that the symmetrized Fueter sum is monogenic in
 every degree — a statement `CK/SymmetrizedGeneral.lean` already establishes by a
 different argument.  **The value of this layer is the combinatorics, not the
-conclusion**: the reusable results are the ordered noncommutative expansion of a
-power of a finite sum (`pow_fintype_sum_eq_orderedFunctionSum`) and the
-alternating superset cancellation (`alternating_superset_sum_eq_ite_univ`), both
-of which are stated without reference to Clifford analysis.  Those are two
-*theorems*, not two modules: the files carrying them,
-`CK/NoncommutativePowerSum.lean` and `CK/PolarizationInclusionExclusion.lean`,
-each also carry Fueter-specific specializations.  The downstream
+conclusion**: the reusable result is the ordered noncommutative expansion of a
+power of a finite sum (`pow_fintype_sum_eq_orderedFunctionSum`), stated without
+reference to Clifford analysis and absent from mathlib.  The alternating superset
+cancellation (`alternating_superset_sum_eq_ite_univ`) is also Clifford-free, but
+it is mathlib's `Finset.sum_powerset_neg_one_pow_card` reindexed.  Both sit in
+files that also carry Fueter-specific specializations:
+`CK/Polarization/NoncommutativePowerSum.lean` and
+`CK/Polarization/InclusionExclusion.lean`.  The downstream
 identifications — `V_α = CK(x^α)` and its corollaries — are the same
 propositions over the same definitions as in `CK/SymmetrizedGeneral.lean` and
 are deliberately not restated.
 
-Of the three theorems below, only `ckDirac_ckFueterSymmetrizedSum_of_polarization`
-is reached by the polarization route.  The other two are a definitional
-restatement and a verbatim re-export; their docstrings say which.
+The theorem this route reaches is `ckDirac_ckFueterSymmetrizedSum_of_polarization`,
+the last declaration below; the others are the steps to it.
 
-**What this layer does not do.**  The context combinatorics of
-`FueterPairPrelude`, `FueterPairContexts`, `FueterContextSwapMembership`,
+**The context combinatorics is a separate route, closed elsewhere.**  The
+modules `FueterPairPrelude`, `FueterPairContexts`, `FueterContextSwapMembership`,
 `FueterContextMultiplicity` and `FueterContextRelabel` — the majority of the
-layer's lines — is *not* on the path to the monogenicity theorem above.  Those
-modules prove that an explicit context-obstruction sum cancels under a swap
-involution, including for words with repeated coordinates; identifying that sum
-with the Dirac image is a separate theorem still to be supplied.  They stand as
-verified combinatorics without an analytic consumer, and nothing here should be
-read as closing that gap.
+layer's lines — are *not* on the path to the monogenicity theorem above.  They
+prove that an explicit context-obstruction sum cancels under a swap involution,
+including for words with repeated coordinates.  The identification of that sum
+with the Dirac image was for a time missing; it is now
+`ckDirac_ckFueterSymmetrizedSum_eq_ckFueterPairContextsSum` in
+`CK/Polarization/DiracExpansion.lean`, which derives monogenicity by that route
+as `ckDirac_ckFueterSymmetrizedSum_of_context`.  Neither module imports the
+other, so the two routes stay independent.
 -/
 
 noncomputable section
@@ -113,33 +115,5 @@ theorem ckDirac_ckFueterSymmetrizedSum_of_polarization
   rw [ckDirac_sum]
   refine Finset.sum_eq_zero fun s hs => ?_
   rw [ckDirac_real_smul, ckDirac_ckFueterPositionSetSum_pow, smul_zero]
-
-/-- The analytic permutation obstruction vanishes in every degree, as a direct
-consequence of the polarization proof.
-
-**This is not new content.**  `ckFueterPermutationPairSum l` is *defined* as
-`ckDirac (ckFueterSymmetrizedSum l)` in `CK/FueterPairContexts.lean`, so this
-statement is `CK/SymmetrizedGeneral.lean`'s `ckDirac_ckFueterSymmetrizedSum`
-after unfolding one definition — either theorem closes the other by `exact`.
-It is kept only because the pair-sum spelling is the one the context
-combinatorics is phrased in. -/
-theorem ckFueterPermutationPairSum_eq_zero_general
-    {n : ℕ} (l : List (Fin n)) :
-    ckFueterPermutationPairSum l = 0 :=
-  (ckFueterPermutationPairSum_eq_zero_iff l).2
-    (ckDirac_ckFueterSymmetrizedSum_of_polarization l)
-
-/-- Re-export of `ckFueterPermutationPairContextsSum_eq_zero_context_general`
-(`CK/FueterContextRelabel.lean`), whose statement this repeats verbatim: the
-exact context-list swap involution cancels the explicit context-obstruction sum
-for every word, including words with repeated coordinates.
-
-Note what this does **not** say.  The context sum is never identified with the
-Dirac image, so this theorem is not a second route to monogenicity; see the
-module docstring. -/
-theorem ckFueterPermutationPairContextsSum_eq_zero_general
-    {n : ℕ} (l : List (Fin n)) :
-    ckFueterPairContextsSum (ckFueterPermutationPairContexts l) = 0 :=
-  ckFueterPermutationPairContextsSum_eq_zero_context_general l
 
 end CliffordAnalysis

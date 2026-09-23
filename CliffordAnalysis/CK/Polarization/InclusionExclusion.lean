@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 
 import CliffordAnalysis.CK.Polarization.NoncommutativePowerSum
-import CliffordAnalysis.CK.Polarization.FueterPermutationMultiplicity
+import CliffordAnalysis.CK.Polarization.FueterPermutationReindex
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Data.Fintype.BigOperators
@@ -30,86 +30,36 @@ open scoped BigOperators
 namespace CliffordAnalysis
 
 /-- Alternating inclusion-exclusion over all supersets of `u`.  The sum is the
-indicator that `u` already is the whole finite type. -/
+indicator that `u` already is the whole finite type.
+
+This is mathlib's `Finset.sum_powerset_neg_one_pow_card` reindexed by `s ↦ sᶜ`, which turns
+"supersets of `u`" into "subsets of `uᶜ`" and the exponent `card α - s.card` into `s.card`.
+
+Stated over an arbitrary `Ring` rather than over `ℝ`: the cancellation driving it is
+`x * (-1) + x = 0`, which needs no order, no characteristic assumption and no commutativity. -/
 theorem alternating_superset_sum_eq_ite_univ
-    {α : Type*} [Fintype α] [DecidableEq α] (u : Finset α) :
+    {α : Type*} [Fintype α] [DecidableEq α] {R : Type*} [Ring R] (u : Finset α) :
     (∑ s : Finset α,
-      if u ⊆ s then (-1 : ℝ) ^ (Fintype.card α - s.card) else 0) =
+      if u ⊆ s then (-1 : R) ^ (Fintype.card α - s.card) else 0) =
       if u = Finset.univ then 1 else 0 := by
   classical
-  by_cases hu : u = Finset.univ
-  · subst u
-    simp
-  · simp only [hu, ite_false]
-    obtain ⟨a, ha⟩ : ∃ a : α, a ∉ u := by
-      by_contra h
-      push Not at h
-      exact hu (Finset.eq_univ_of_forall h)
-    let T : Finset (Finset α) :=
-      Finset.univ.filter fun s => u ⊆ s ∧ a ∉ s
-    have hdisj : Disjoint T (T.image (insert a)) := by
-      rw [Finset.disjoint_left]
-      intro s hs hs'
-      rcases Finset.mem_image.1 hs' with ⟨t, ht, rfl⟩
-      exact (Finset.mem_filter.1 hs).2.2 (Finset.mem_insert_self a t)
-    have hinj : Set.InjOn (insert a) (↑T : Set (Finset α)) := by
-      intro s hs t ht hst
-      apply Finset.ext
-      intro x
-      by_cases hxa : x = a
-      · subst x
-        simp [(Finset.mem_filter.1 hs).2.2, (Finset.mem_filter.1 ht).2.2]
-      · have hx := congrArg (fun r : Finset α => x ∈ r) hst
-        simpa [hxa] using hx
-    rw [← Finset.sum_filter]
-    have hcover :
-        Finset.univ.filter (fun s : Finset α => u ⊆ s) =
-          T ∪ T.image (insert a) := by
-      ext s
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and,
-        Finset.mem_union, Finset.mem_image, T]
-      constructor
-      · intro hs
-        by_cases has : a ∈ s
-        · right
-          refine ⟨s.erase a, ?_, Finset.insert_erase has⟩
-          constructor
-          · intro x hx
-            exact Finset.mem_erase.2
-              ⟨fun hxa => ha (hxa ▸ hx), hs hx⟩
-          · exact Finset.notMem_erase a s
-        · exact Or.inl ⟨hs, has⟩
-      · rintro (hs | ⟨t, ht, rfl⟩)
-        · exact hs.1
-        · exact ht.1.trans (Finset.subset_insert a t)
-    rw [hcover, Finset.sum_union hdisj, Finset.sum_image hinj]
-    rw [← Finset.sum_add_distrib]
-    apply Finset.sum_eq_zero
-    intro s hs
-    have hsa : a ∉ s := (Finset.mem_filter.1 hs).2.2
-    have hcard : (insert a s).card = s.card + 1 :=
-      Finset.card_insert_of_notMem hsa
-    have hlt : s.card < Fintype.card α := by
-      have hle : s.card ≤ Fintype.card α := by
-        simpa only [Finset.card_univ] using
-          Finset.card_le_card (Finset.subset_univ s)
-      exact lt_of_le_of_ne hle (fun heq => by
-        have hs_univ : s = Finset.univ := Finset.eq_univ_of_card s heq
-        apply hsa
-        rw [hs_univ]
-        exact Finset.mem_univ a)
-    rw [hcard]
-    have hsub :
-        Fintype.card α - (s.card + 1) + 1 =
-          Fintype.card α - s.card := by
-      omega
-    calc
-      (-1 : ℝ) ^ (Fintype.card α - s.card) +
-          (-1 : ℝ) ^ (Fintype.card α - (s.card + 1)) =
-          (-1 : ℝ) ^ (Fintype.card α - (s.card + 1)) * (-1) +
-            (-1 : ℝ) ^ (Fintype.card α - (s.card + 1)) := by
-              rw [← pow_succ, hsub]
-      _ = 0 := by ring
+  have hterm : ∀ s : Finset α,
+      (if u ⊆ sᶜ then (-1 : R) ^ (Fintype.card α - sᶜ.card) else 0) =
+        if s ⊆ uᶜ then (-1 : R) ^ s.card else 0 := by
+    intro s
+    rw [Finset.card_compl, Nat.sub_sub_self (by simpa using Finset.card_le_univ s)]
+    exact if_congr Finset.subset_compl_comm rfl rfl
+  rw [← Equiv.sum_comp (Equiv.mk compl compl compl_compl compl_compl)
+      fun s : Finset α => if u ⊆ s then (-1 : R) ^ (Fintype.card α - s.card) else 0]
+  simp only [Equiv.coe_fn_mk, hterm]
+  rw [← Finset.sum_filter,
+    show Finset.univ.filter (fun s : Finset α => s ⊆ uᶜ) = uᶜ.powerset by
+      ext s; simp [Finset.mem_powerset]]
+  have hcast := congrArg (fun z : ℤ => (z : R))
+    (Finset.sum_powerset_neg_one_pow_card (x := uᶜ))
+  push_cast at hcast
+  rw [hcast]
+  exact if_congr (Finset.compl_eq_empty_iff u) rfl rfl
 
 /-- The same coefficient written for the support of a finite endofunction.
 This is the exact coefficient that appears after expanding positional Fueter

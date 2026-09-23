@@ -33,7 +33,7 @@ theorem homogeneousHarmonicMonogenicProjection_scaled_formula
   let p : HomogeneousMonogenicPolynomial n k :=
     homogeneousHarmonicPositionCoefficientLinearMap hn h
   have hrec : h.1 = m.1 + polynomialPosition p.1 := by
-    simpa [m, p] using homogeneousHarmonic_projection_reconstruction hn h
+    simpa [m, p] using homogeneousHarmonic_eq_monogenicProjection_add_position hn h
   have hmMono : PolynomialMonogenic m.1 :=
     ((mem_homogeneousMonogenicSubmodule m.1).mp m.2).2
   have hmD : polynomialDirac m.1 = 0 := by

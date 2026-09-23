@@ -54,12 +54,11 @@ instance ckMonogenicMul (n : ℕ) : Mul (ckMonogenicSubmodule n) :=
 /-- The CK extension of the boundary unit as the identity of the CK/Fueter
 algebra.
 
-Unlike multiplication (see `ckMonogenicMul`), the unit is not expected to be a
-second semantic trap: `ckProductOne n = ckExtension 1` should coincide with the
-ambient `(1 : CKPolynomial n)`, since `D̲ 1 = 0` makes the CK series terminate
-at order zero.  That coincidence is *not* stated as a lemma anywhere in this
-library, and in any case it would be a fact about this one element rather than a
-property of the instance, so it does not repair the coercion. -/
+Unlike multiplication (see `ckMonogenicMul`), the unit is not a second semantic trap:
+`ckProductOne n = ckExtension 1` coincides with the ambient `(1 : CKPolynomial n)`
+(`ckProductOne_eq_one`), since `D̲ 1 = 0` makes the CK series terminate at order zero, so the
+coercion of this unit is the ambient unit (`ckMonogenic_coe_one_eq_one`).  That is a fact about
+this one element; it does not make the coercion multiplicative. -/
 instance ckMonogenicOne (n : ℕ) : One (ckMonogenicSubmodule n) :=
   ⟨⟨ckProductOne n, mem_ckMonogenicSubmodule.mpr (ckDirac_ckExtension _)⟩⟩
 
@@ -91,13 +90,21 @@ theorem ckMonogenic_coe_mul
       ckProduct F.1 G.1 :=
   rfl
 
-/-- The coercion of the ring unit is `ckProductOne`, by `rfl`.  As with
-`ckMonogenic_coe_mul`, this is the transported unit, not the unit of `CKPolynomial n`. -/
+/-- The coercion of the ring unit is `ckProductOne`, by `rfl`: the transported unit.  Unlike
+`ckMonogenic_coe_mul`, it agrees with the unit of `CKPolynomial n`; see
+`ckMonogenic_coe_one_eq_one`. -/
 @[simp]
 theorem ckMonogenic_coe_one
     (n : ℕ) :
     ((1 : ckMonogenicSubmodule n) : CKPolynomial n) = ckProductOne n :=
   rfl
+
+/-- **The coercion of the CK/Fueter unit is the ambient unit** `1 : CKPolynomial n`.  The
+coercion preserves `1` although it does not preserve `*` (`coe_mul_ne_mul_coe`). -/
+theorem ckMonogenic_coe_one_eq_one
+    (n : ℕ) :
+    ((1 : ckMonogenicSubmodule n) : CKPolynomial n) = 1 :=
+  ckProductOne_eq_one n
 
 /-- The coercion of a transported power.
 

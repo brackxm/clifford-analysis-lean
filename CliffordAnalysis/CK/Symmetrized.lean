@@ -9,7 +9,8 @@ import CliffordAnalysis.CK.RepeatedProduct
 /-!
 # Symmetrized (classical) Fueter polynomials
 
-Classically (`[BDS82]`, `[DSS92]`), the *Fueter polynomial* of a spatial
+Classically ([DSS92, II.1.5, Def. 1.5.1 and Remark 1.5.4 (2), pp. 173–174], which carries an
+extra `1/α!`; see the reference key in the repository README), the *Fueter polynomial* of a spatial
 exponent vector `α` is the **symmetrized ambient product** of degree-one Fueter
 variables
 
@@ -345,14 +346,6 @@ theorem ckBoundaryEval_mul
       | add x y hx hy => simp only [mul_add, map_add, hx, hy]
   | add x y hx hy => simp only [add_mul, map_add, hx, hy]
 
-@[simp]
-theorem ckBoundaryEval_one {n : ℕ} :
-    ckBoundaryEval (1 : CKPolynomial n) = 1 := by
-  change ckBoundaryEval (CKPolynomial.tmul 1 1) = 1
-  rw [ckBoundaryEval_tmul]
-  simp [ckBoundaryScalarEval, CliffordPolynomial.tmul,
-    Algebra.TensorProduct.one_def]
-
 /-! ### The symmetrized product -/
 
 /-- The ordered **ambient** product of degree-one Fueter variables along a word.
@@ -493,14 +486,6 @@ theorem ckFueterSymmetrized_of_perm
   exact (h.permutations.map _).sum_eq
 
 /-! ### A single repeated coordinate -/
-
-@[simp]
-theorem ckDirac_one {n : ℕ} : ckDirac (1 : CKPolynomial n) = 0 := by
-  have h : (1 : CKPolynomial n) = CKPolynomial.tmul 1 1 :=
-    Algebra.TensorProduct.one_def
-  rw [ckDirac, h, ckSpatialDirac_eq_sum, ckTimeDerivative_tmul,
-    MvPolynomial.pderiv_one]
-  simp [CKPolynomial.tmul, ckSpatialPartialDerivative]
 
 /-- Powers of a single Fueter variable commute with the corresponding Clifford
 generator, so all their generator commutators vanish. -/

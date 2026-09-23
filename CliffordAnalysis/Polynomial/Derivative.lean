@@ -39,9 +39,11 @@ theorem polynomialPartialDerivative_tmul
       CliffordPolynomial.tmul a (MvPolynomial.pderiv i p) := by
   rfl
 
-/-- Formal partial derivatives of scalar multivariate polynomials commute. -/
-private theorem mvPolynomial_pderiv_comm
-    {n : ℕ} (i j : Fin n) (p : MvPolynomial (Fin n) ℝ) :
+/-- Formal partial derivatives of scalar multivariate polynomials commute, over any set of
+variables.  Stated for an arbitrary `σ` because the CK layer needs it on `Option (Fin n)`
+(`ckPartialDerivative_comm_apply`); mathlib has no such lemma. -/
+theorem mvPolynomial_pderiv_comm
+    {σ : Type*} (i j : σ) (p : MvPolynomial σ ℝ) :
     MvPolynomial.pderiv i (MvPolynomial.pderiv j p) =
       MvPolynomial.pderiv j (MvPolynomial.pderiv i p) := by
   classical

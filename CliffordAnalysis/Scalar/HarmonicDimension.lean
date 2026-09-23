@@ -296,6 +296,32 @@ theorem finrank_scalarHarmonic_degree_one {n : ℕ} (hn : 0 < n) :
   rw [finrank_scalarHomogeneous_closedForm] at h
   simpa using h.symm
 
+/-- **In one variable there are no harmonics of degree `k ≥ 2`**: the closed form evaluates to
+`C(k, k) − C(k − 2, k − 2) = 0`.  So the hypothesis `1 < n` of `scalarHarmonicSubmodule_ne_bot`
+is necessary, as `Scalar/Fischer.lean` remarks. -/
+theorem scalarHarmonicSubmodule_one_eq_bot {k : ℕ} (hk : 2 ≤ k) :
+    scalarHarmonicSubmodule 1 k = ⊥ := by
+  obtain ⟨d, rfl⟩ : ∃ d, k = d + 2 := ⟨k - 2, by omega⟩
+  have h := finrank_scalarHarmonic_closedForm (n := 1) (by norm_num) d
+  rw [show 1 + d + 1 = d + 2 by omega, show 1 + d - 1 = d by omega, Nat.choose_self,
+    Nat.choose_self] at h
+  exact Submodule.finrank_eq_zero.1 h
+
+/-- **In zero variables there are no harmonics of positive degree**: every polynomial is a
+constant, homogeneous of degree `0` only. -/
+theorem scalarHarmonicSubmodule_zero_eq_bot {k : ℕ} (hk : 1 ≤ k) :
+    scalarHarmonicSubmodule 0 k = ⊥ := by
+  rw [eq_bot_iff]
+  intro p hp
+  rw [mem_scalarHarmonicSubmodule] at hp
+  rw [Submodule.mem_bot]
+  by_contra hne
+  have h0 : p.IsHomogeneous 0 := by
+    rw [MvPolynomial.eq_C_of_isEmpty p]
+    exact MvPolynomial.isHomogeneous_C _ _
+  have := hp.1.inj_right h0 hne
+  omega
+
 /-- Three variables, degree two: the five real spherical harmonics of degree two. -/
 theorem finrank_scalarHarmonic_three_two :
     Module.finrank ℝ ↥(scalarHarmonicSubmodule 3 2) = 5 := by

@@ -20,21 +20,50 @@ abstract: >-
   CK-monogenic linear equivalence with explicit bases and a closed real
   dimension formula, a transported associative CK/Fueter product, and the
   classical symmetrized Fueter polynomial V_alpha, identified with the CK
-  extension of the monomial x^alpha for every exponent alpha, by two
+  extension of the monomial x^alpha for every exponent alpha, by three
   independent proofs — one by the antisymmetry of the generator commutator,
-  one by positional polarization and inclusion-exclusion — together with the
+  one by positional polarization and inclusion-exclusion, one through pair
+  contexts identified with the Dirac image — together with the
   Fueter expansion, the right-module Fueter basis and the multinomial
   expansion of the directional generating function. Both Fischer
   decompositions are orthogonal for the scalar Fischer inner product and for
   a Clifford-valued Fischer form built from Clifford conjugation, and the
-  harmonic and monogenic gradings carry closed real dimension formulas.
+  harmonic and monogenic gradings carry closed real dimension formulas. The
+  canonical basis of the Clifford algebra is identified with the ordered
+  monomials e_S, with their multiplication table e_S e_T = +-e_{S symmetric
+  difference T}, and the scalar part of the Clifford-valued Fischer form is
+  proved positive definite.
   A smooth Euclidean layer,
   modelled through the canonical finite real Clifford basis rather than an
   arbitrary norm, identifies the coordinate derivatives with Frechet
   derivatives and proves the Dirac-square identity against mathlib's
   InnerProductSpace.laplacian, so that smooth monogenic functions are
   harmonic in mathlib's sense; that the model does not depend on the choice
-  of Clifford basis or norm is itself a theorem. A distribution layer
+  of Clifford basis or norm is itself a theorem. On that layer the Cauchy
+  kernel x/|x|^n is left and right monogenic off the origin; the product
+  rule gives Laplacian(x f) = 2 D f + x Laplacian(f) and its monogenicity
+  criterion; reflections and the Spin action of mathlib's spinGroup preserve
+  monogenicity and commute with D and with x; and the inversion
+  x/|x|^n f(x/|x|^2) preserves monogenicity, is its own inverse up to sign,
+  and for n >= 2 is a linear isomorphism from the inner spherical
+  monogenics of order k onto the outer ones, which therefore have dimension
+  2^n C(n+k-2, k). On
+  polynomials the angular operator Gamma = -xD - E is formalized with its
+  eigenvalues on the Fischer pieces and their converse, and D Dbar =
+  Laplacian for the Cauchy-Kovalevskaya operator; conversely, every harmonic
+  polynomial on R^(n+1), n >= 1, is the scalar part of a CK-monogenic one,
+  and every harmonic polynomial on R^n, n /= 1, the scalar part of a
+  monogenic one for D itself.
+  The CK extension of x^s P_k is computed both as a finite series and in
+  closed form through Gegenbauer polynomials, and the homogeneous
+  CK-monogenics decompose as the direct sum of the CK(x^s M_(d-s)). The
+  Clifford-Hermite polynomials (x - D)^s P_k are given in closed form, with
+  their Dirac derivative, their differential equation, Rodrigues' formula
+  and the dimension shift H_(s,n,k) = H_(s,n+2k,0); the closed form corrects
+  a sign in the literature. On smooth functions, also on an open set, the
+  relations DX + XD = -2E - n, [E, X] = X and [E, D] = -D hold, Euler's identity holds for homogeneous functions of any real degree,
+  and inner and outer spherical monogenics of order k are eigenfunctions of
+  Gamma with eigenvalues -k and k + n - 1. A distribution layer
   defines Clifford-valued distributions and a distributional Dirac operator
   on mathlib's distribution space and proves it extends the classical one.
   The build is machine-checked, warning-free, free of sorry and admit, and
@@ -44,18 +73,15 @@ abstract: >-
   injective on each homogeneous piece, and there is a right Dirac operator
   with a left/right duality and a right Fischer decomposition. What is
   deliberately not claimed is everything analytic on the sphere — surface
-  measure, L^2, completeness, group actions — together with
-  Cauchy-integral results, fundamental solutions and the distributional
-  Laplacian. A theorem/reference audit records, statement by statement, which
+  measure, L^2, completeness, a group action on the spherical spaces —
+  together with Cauchy-integral results, the distributional identity
+  D E = delta for the Cauchy kernel, and the distributional Laplacian. A theorem/reference audit records, statement by statement, which
   theorems carry mathematical content, which hold by definition, and which
-  classical statements are absent, and covers every one of the 123 modules. Its
-  part 8 records that five of the nine polarization modules prove a combinatorial
-  cancellation never identified with the Dirac image, so that sub-layer is not a
-  second proof of monogenicity. The audit itself is not distributed with this
+  classical statements are absent, and covers every module. The audit itself is not distributed with this
   archive and the source repository is not public, so every conclusion a citing
   reader needs from it is restated in README.md, which ships here. The
-  literature labels in the sources are attributions by convention: the cited
-  works were not consulted.
+  cited works have been read where the library's statements live, and
+  README.md pins each statement to the item and page that states it.
 keywords:
   - Clifford analysis
   - Clifford algebra
@@ -71,9 +97,9 @@ keywords:
   - mathlib
   - formalized mathematics
   - interactive theorem proving
-version: 0.0.1
-date-released: 2026-09-22
-doi: "10.5281/zenodo.22814356"
+version: 0.0.2
+date-released: 2026-09-23
+doi: "10.5281/zenodo.22814355"
 license: Apache-2.0
 references:
   - type: software
