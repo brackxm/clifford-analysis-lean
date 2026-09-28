@@ -14,7 +14,7 @@ import CliffordAnalysis.Smooth.Local
 who knows what `D` is.  It exists because the formalization did not say it, and
 a formalization that does not say it does not mean what it appears to mean.
 
-This is finding `N2` of `docs/AUDIT-DISTRIBUTION-FUETER.md`.  Before this file, nothing
+This is finding `N2` of `docs/audit-distribution-fueter.md`.  Before this file, nothing
 in the library ruled out
 
 `polynomialDirac = 0`,  `smoothDirac = 0`,  `distributionalDirac n = 0`.
@@ -198,7 +198,7 @@ theorem distributionalDirac_coordinateFunction_ne_zero {n : ℕ} (i : Fin n) :
     (SmoothMonogenic.of_distributionalMonogenic (cliffordSmooth_coordinateFunction i) hzero)
 
 /-- **The distributional Dirac operator is not the zero map** in positive
-dimension.  This is the statement finding `N2` of `docs/AUDIT-DISTRIBUTION-FUETER.md`
+dimension.  This is the statement finding `N2` of `docs/audit-distribution-fueter.md`
 asks for. -/
 theorem distributionalDirac_ne_zero {n : ℕ} (hn : 0 < n) :
     distributionalDirac n ≠ 0 := by

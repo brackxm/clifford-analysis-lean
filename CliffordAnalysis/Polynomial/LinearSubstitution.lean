@@ -12,8 +12,8 @@ import CliffordAnalysis.Euclidean.Basis
 # Linear changes of variables, and the chain rule
 
 Precomposition of a polynomial with a linear change of variables `x ↦ A x` is what a group
-action on polynomials is built from, and the library has none: no module composes a
-`CliffordPolynomial` with anything.  This file supplies the substitution and the one fact that
+action on polynomials is built from: this file builds the reflections on it, and
+`Polynomial/SpinAction.lean` the `Spin` action.  This file supplies the substitution and the one fact that
 makes it useful, the chain rule
 
 `∂ᵢ (p ∘ A) = ∑ⱼ Aⱼᵢ (∂ⱼ p) ∘ A`.

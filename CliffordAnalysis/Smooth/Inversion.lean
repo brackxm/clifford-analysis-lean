@@ -26,7 +26,7 @@ which with `m + 1 = n` is `E(x) f(x/|x|²)` for the Cauchy kernel `E` of
 `Smooth/CauchyKernel.lean` (`smoothInversion`).  For `I*` the source says only that it preserves
 monogenicity "just as in Theorem 0.2.14" (p. 202): the theorem of p. 155 on the conjugated
 inversion `(0.23)`, `I f(x) = x̄ / |x|^{m+1} f(x̄ / |x|²)` (with `I² = 1`), proved by the Kelvin transform of `Δ` and the criterion
-`Df = 0 ⟺ Δf = 0 ∧ Δ(xf) = 0`, and mathlib has no Kelvin transform.  The proof here is direct
+`Df = 0 ⟺ Δf = 0 ∧ Δ(xf) = 0` (Kelvin's formula: `Spherical/Kelvin.lean`).  The proof here is direct
 and needs neither: by the product rule,
 
 `D (E g) = (D E) g + ∑ᵢ eᵢ E ∂ᵢ g`,

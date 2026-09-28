@@ -180,22 +180,6 @@ theorem cliffordScalarCoord_cliffordConj_mul_self_pos {a : EuclideanCliffordAlge
 
 /-! ### Clifford-valued polynomials -/
 
-/-- The `S`-th **Clifford coordinate** of a Clifford-valued polynomial: the coefficient polynomial
-`f_S` of `e_S` in `f = ∑_S e_S ⊗ f_S`.  For `S = ∅` this is `polynomialScalarPart`. -/
-def cliffordCoordinate (n : ℕ) (S : Finset (Fin n)) :
-    CliffordPolynomial n →ₗ[ℝ] MvPolynomial (Fin n) ℝ :=
-  TensorProduct.lift
-    (((euclideanCliffordBasis n).coord S).smulRight
-      (LinearMap.id : MvPolynomial (Fin n) ℝ →ₗ[ℝ] MvPolynomial (Fin n) ℝ))
-
-/-- Value on a pure tensor; true by `rfl`. -/
-@[simp]
-theorem cliffordCoordinate_tmul (S : Finset (Fin n)) (a : EuclideanCliffordAlgebra n)
-    (p : MvPolynomial (Fin n) ℝ) :
-    cliffordCoordinate n S (CliffordPolynomial.tmul a p) =
-      (euclideanCliffordBasis n).repr a S • p :=
-  rfl
-
 /-- **Every Clifford-valued polynomial expands along the monomial basis**:
 `f = ∑_S e_S ⊗ f_S` with `f_S = cliffordCoordinate n S f`. -/
 theorem sum_tmul_cliffordCoordinate (f : CliffordPolynomial n) :

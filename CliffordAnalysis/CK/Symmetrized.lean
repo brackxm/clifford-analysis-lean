@@ -24,7 +24,7 @@ the transported product `ckProduct`, which is commutative monomial
 multiplication on the boundary.  Neither is the classical object.  This file
 supplies the symmetrized product and proves the identification `V_α = CK(x^α)`
 in the cases listed below; `CK/SymmetrizedGeneral.lean` proves it for every `α`.
-This is finding `R2` of `docs/AUDIT-POLYNOMIAL-CK.md`.
+This is finding `R2` of `docs/audit-polynomial-ck.md`.
 
 The subtlety is real: the ambient product does **not** preserve CK-monogenicity
 (`Examples/AmbientProduct.lean` exhibits `z₀ z₁` in two spatial variables), and

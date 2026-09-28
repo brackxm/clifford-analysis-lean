@@ -53,10 +53,12 @@ to its transpose. Adding the two forms introduces the factor
 `eᵢeⱼ + eⱼeᵢ`; this is zero when `i ≠ j`, while the diagonal is `-2`.
 Cancelling the scalar `2 : ℝ` gives the result.
 
-This is the Clifford-algebra half of the Dirac-square identity, and it is private: every
-consumer, including the smooth layer, reaches it through `dirac_sq`.
+This is the Clifford-algebra half of the Dirac-square identity, proved once.  `dirac_sq`
+applies it to a commuting family of Clifford-linear endomorphisms.  It is public for the one
+consumer that has no such family: the `C²` Dirac square `smoothDirac_sq_of_cliffordContDiff`,
+where `∂ᵢ` sends `C²` to `C¹` and so is not an endomorphism of any module of `C²` functions.
 -/
-private theorem CliffordFrame.contract_symmetric
+theorem CliffordFrame.contract_symmetric
     (F : CliffordFrame Q ι)
     (h : ι → ι → X)
     (hsymm : ∀ i j, h i j = h j i) :

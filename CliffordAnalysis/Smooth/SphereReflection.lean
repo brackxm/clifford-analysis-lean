@@ -35,7 +35,10 @@ and monogenicity transfers through each step (`SmoothMonogenicAt.smoothHyperplan
 The source's limit (p. 202) is here too: the reflections in the spheres of radius `R` and centre
 `−R w` tend, as `R → ∞`, to the reflection in `w^⊥` (`tendsto_smoothSphereReflection_atTop`),
 pointwise and coordinatewise, since the kernel factor tends to `w` and the reflected point to
-`w x w`.  What is not here: the single `(p, w)`-parametrized formula that follows it.
+`w x w`.  The single `(p, w)`-parametrized formula that follows it is here too
+(`smoothSphericalReflection`): `p = 0` is the hyperplane, `p > 0` the sphere, `(−p, −w)` the
+opposite orientation, every one preserves monogenicity, and the formula is continuous through
+`p = 0` (`tendsto_smoothSphericalReflection_zero`).
 -/
 
 noncomputable section
@@ -367,5 +370,220 @@ theorem tendsto_smoothSphereReflection_atTop {w : EuclideanPoint n} (hw : ∑ k,
   rw [← smul_mul_assoc, hker, hcoef]
   simp only [B, LinearMap.coe_toContinuousLinearMap', cliffordCoordinates_apply,
     cliffordCoordinateMul_apply]
+
+/-! ## One formula for spheres and hyperplanes
+
+[DSS92, II.1.9.2, p. 202] closes by parametrizing oriented spheres and hyperplanes together by
+pairs `(p, w)`, `p = 1/R`, `w` a unit vector: the sphere of radius `R` with centre `−R w` and the
+hyperplane `w^⊥` at `p = 0`.  One formula then covers every case,
+
+`R_(p,w) f (x) = (p x + w)/|p x + w|ⁿ · f((w x w − p |x|² w)/|p x + w|²)`   (`m + 1 = n`).
+
+The sign of the `|x|²` term is that of the source's own `T x`, displayed on the same page for the
+sphere of centre `−R w`; the printed single formula has `+ |x|² p w`, which differs from `T x` at
+every `x ≠ 0` when `p ≠ 0`.  The sign used here is the one that reduces to `R_S`
+(`smoothSphericalReflection_eq_smoothSphereReflection`).
+-/
+
+/-- The point map of the `(p, w)` reflection: `x ↦ (w x w − p |x|² w)/|p x + w|²`. -/
+def sphericalReflectionMap (p : ℝ) (w x : EuclideanPoint n) : EuclideanPoint n :=
+  (euclideanNormSq (p • x + w))⁻¹ •
+    (linearSubstMap (reflectionMatrix w) x - (p * euclideanNormSq x) • w)
+
+/-- **The general spherical reflection** of [DSS92, II.1.9.2, p. 202], with `m + 1 = n`:
+`R_(p,w) f (x) = E(p x + w) · f((w x w − p |x|² w)/|p x + w|²)`, `E` the Cauchy kernel. -/
+def smoothSphericalReflection (p : ℝ) (w : EuclideanPoint n)
+    (f : EuclideanPoint n → EuclideanCliffordAlgebra n) :
+    EuclideanPoint n → EuclideanCliffordAlgebra n :=
+  fun x => cauchyKernel n (p • x + w) * f (sphericalReflectionMap p w x)
+
+/-- On the unit sphere the Cauchy kernel is the vector itself. -/
+theorem cauchyKernel_eq_ι_of_normSq_eq_one {w : EuclideanPoint n} (hw : ∑ k, w k ^ 2 = 1) :
+    cauchyKernel n w = CliffordAlgebra.ι (euclideanQuadraticForm n) w := by
+  rw [cauchyKernel_eq_smul_ι, show euclideanNormSq w = 1 from hw, Real.one_rpow, one_smul]
+
+@[simp]
+theorem cauchyKernel_zero : cauchyKernel n 0 = 0 := by
+  simp [cauchyKernel, cauchyKernelCoeff]
+
+/-- The Cauchy kernel is odd. -/
+theorem cauchyKernel_neg (y : EuclideanPoint n) : cauchyKernel n (-y) = -cauchyKernel n y := by
+  rw [cauchyKernel_eq_smul_ι, cauchyKernel_eq_smul_ι, map_neg, smul_neg]
+  congr 2
+  simp [euclideanNormSq]
+
+/-- At `p = 0` the point map is the reflection `x ↦ w x w`. -/
+theorem sphericalReflectionMap_zero {w : EuclideanPoint n} (hw : ∑ k, w k ^ 2 = 1)
+    (x : EuclideanPoint n) :
+    sphericalReflectionMap 0 w x = linearSubstMap (reflectionMatrix w) x := by
+  simp [sphericalReflectionMap, show euclideanNormSq w = 1 from hw]
+
+/-- **`p = 0` is the hyperplane**: `R_(0,w) = R_w`, the reflection in `w^⊥`. -/
+theorem smoothSphericalReflection_zero {w : EuclideanPoint n} (hw : ∑ k, w k ^ 2 = 1) :
+    smoothSphericalReflection 0 w f = smoothReflection w f := by
+  funext x
+  simp only [smoothSphericalReflection, smoothReflection, zero_smul, zero_add,
+    sphericalReflectionMap_zero hw, cauchyKernel_eq_ι_of_normSq_eq_one hw]
+
+/-- The point map sees `(p, w)` and `(−p, −w)` alike. -/
+theorem sphericalReflectionMap_neg (p : ℝ) (w x : EuclideanPoint n) :
+    sphericalReflectionMap (-p) (-w) x = sphericalReflectionMap p w x := by
+  have hA : reflectionMatrix (-w) = reflectionMatrix w := by
+    funext j k
+    simp [reflectionMatrix]
+  have hy : (-p) • x + -w = -(p • x + w) := by module
+  have hN : euclideanNormSq (-(p • x + w)) = euclideanNormSq (p • x + w) := by
+    simp only [euclideanNormSq, Pi.neg_apply, neg_sq]
+  simp only [sphericalReflectionMap, hA, hy, hN]
+  congr 2
+  module
+
+/-- **Orientation** ([DSS92, II.1.9.2, p. 202]): `(p, w) ↦ (−p, −w)` reverses the orientation, and
+`R_(−p,−w) f = −R_(p,w) f`. -/
+theorem smoothSphericalReflection_neg (p : ℝ) (w : EuclideanPoint n) :
+    smoothSphericalReflection (-p) (-w) f = -smoothSphericalReflection p w f := by
+  funext x
+  simp only [smoothSphericalReflection, sphericalReflectionMap_neg, Pi.neg_apply]
+  rw [show (-p) • x + -w = -(p • x + w) by module, cauchyKernel_neg, neg_mul]
+
+/-- The reflected point of `R_S`, for the sphere of radius `1/p` and centre `−w/p`, is the point
+map of `R_(p,w)`. -/
+theorem smoothSphereReflection_point_eq {p : ℝ} {w : EuclideanPoint n} (hw : ∑ k, w k ^ 2 = 1)
+    (hp : 0 < p) (hy : p • x + w ≠ 0) :
+    -(p⁻¹ • w) + p⁻¹ ^ 2 • inversionMap (x - -(p⁻¹ • w)) = sphericalReflectionMap p w x := by
+  have hxu : x - -(p⁻¹ • w) = p⁻¹ • (p • x + w) := by
+    rw [smul_add, smul_smul, inv_mul_cancel₀ hp.ne', one_smul, sub_neg_eq_add]
+  set a : ℝ := ∑ k, x k * w k with ha
+  have hN : euclideanNormSq (p • x + w) = p ^ 2 * euclideanNormSq x + 2 * p * a + 1 := by
+    have h : ∑ k, (p * x k + w k) ^ 2 =
+        p ^ 2 * ∑ k, x k ^ 2 + 2 * p * ∑ k, x k * w k + ∑ k, w k ^ 2 := by
+      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun k _ => by ring
+    simp only [euclideanNormSq, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    rw [h, hw]
+  have hN0 : euclideanNormSq (p • x + w) ≠ 0 := euclideanNormSq_ne_zero hy
+  set N := euclideanNormSq (p • x + w) with hNdef
+  rw [hxu, inversionMap_smul (inv_ne_zero hp.ne'), inv_inv]
+  funext j
+  have hAx : linearSubstMap (reflectionMatrix w) x j = x j - 2 * a * w j := by
+    rw [linearSubstMap_apply]
+    simp only [reflectionMatrix, sub_mul, Finset.sum_sub_distrib, ite_mul, one_mul, zero_mul,
+      Finset.sum_ite_eq, Finset.mem_univ, ite_true, ha, Finset.mul_sum]
+    congr 1
+    rw [Finset.sum_mul]
+    exact Finset.sum_congr rfl fun k _ => by ring
+  simp only [sphericalReflectionMap, inversionMap, Pi.add_apply, Pi.neg_apply, Pi.smul_apply,
+    Pi.sub_apply, smul_eq_mul, hAx, ← hNdef]
+  field_simp
+  linear_combination (-(w j)) * hN
+
+/-- **`p > 0` is the sphere** of radius `1/p` and centre `−w/p`, with the outer normal:
+`R_(p,w) = R_S`. -/
+theorem smoothSphericalReflection_eq_smoothSphereReflection {p : ℝ} {w : EuclideanPoint n}
+    (hw : ∑ k, w k ^ 2 = 1) (hp : 0 < p) :
+    smoothSphericalReflection p w f = smoothSphereReflection (-(p⁻¹ • w)) p⁻¹ f := by
+  funext x
+  have hxu : x - -(p⁻¹ • w) = p⁻¹ • (p • x + w) := by
+    rw [smul_add, smul_smul, inv_mul_cancel₀ hp.ne', one_smul, sub_neg_eq_add]
+  by_cases hy : p • x + w = 0
+  · simp only [smoothSphericalReflection, smoothSphereReflection, hxu, hy, smul_zero,
+      cauchyKernel_zero, zero_mul]
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp [smoothSphericalReflection, smoothSphereReflection, cauchyKernel]
+  have hK : p⁻¹ ^ (n - 1) • cauchyKernel n (p⁻¹ • (p • x + w)) = cauchyKernel n (p • x + w) := by
+    rw [cauchyKernel_smul (inv_pos.mpr hp), smul_smul, ← Real.rpow_natCast,
+      Nat.cast_sub (Nat.one_le_iff_ne_zero.mpr hn.ne'), Nat.cast_one,
+      ← Real.rpow_add (inv_pos.mpr hp)]
+    simp
+  simp only [smoothSphericalReflection, smoothSphereReflection]
+  rw [smoothSphereReflection_point_eq hw hp hy, hxu, ← smul_mul_assoc, hK]
+
+/-- **The general spherical reflection preserves monogenicity at a point**
+([DSS92, II.1.9.2, pp. 201–202]), for every `p`: if `p x + w ≠ 0` and `f` is monogenic at the
+reflected point, then `R_(p,w) f` is monogenic at `x`. -/
+theorem SmoothMonogenicAt.smoothSphericalReflection {p : ℝ} {w : EuclideanPoint n}
+    (hw : ∑ k, w k ^ 2 = 1) (hx : p • x + w ≠ 0)
+    (hf : SmoothMonogenicAt f (sphericalReflectionMap p w x)) :
+    SmoothMonogenicAt (smoothSphericalReflection p w f) x := by
+  have key : ∀ q : ℝ, 0 < q → ∀ v : EuclideanPoint n, ∑ k, v k ^ 2 = 1 → q • x + v ≠ 0 →
+      SmoothMonogenicAt f (sphericalReflectionMap q v x) →
+      SmoothMonogenicAt (CliffordAnalysis.smoothSphericalReflection q v f) x := by
+    intro q hq v hv hxv hfv
+    rw [smoothSphericalReflection_eq_smoothSphereReflection hv hq]
+    refine SmoothMonogenicAt.smoothSphereReflection ?_ ?_
+    · intro h
+      apply hxv
+      rw [h, smul_neg, smul_smul, mul_inv_cancel₀ hq.ne', one_smul, neg_add_cancel]
+    · rwa [smoothSphereReflection_point_eq hv hq hxv]
+  rcases lt_trichotomy p 0 with hp | rfl | hp
+  · have hw' : ∑ k, (-w) k ^ 2 = 1 := by simpa using hw
+    have hx' : (-p) • x + -w ≠ 0 := by
+      rw [show (-p) • x + -w = -(p • x + w) by module]
+      exact neg_ne_zero.mpr hx
+    have h := (key (-p) (neg_pos.mpr hp) (-w) hw' hx'
+      (by rwa [sphericalReflectionMap_neg])).real_smul (-1)
+    rw [smoothSphericalReflection_neg] at h
+    convert h using 1
+    funext y
+    simp
+  · rw [smoothSphericalReflection_zero hw]
+    exact SmoothMonogenicAt.smoothReflection hw (by rwa [sphericalReflectionMap_zero hw] at hf)
+  · exact key p hp w hw hx hf
+
+/-- **The general spherical reflection preserves monogenicity on a neighbourhood.** -/
+theorem SmoothMonogenicOnNhd.smoothSphericalReflection {p : ℝ} {w : EuclideanPoint n}
+    (hw : ∑ k, w k ^ 2 = 1) (hf : SmoothMonogenicOnNhd f Ω) :
+    SmoothMonogenicOnNhd (smoothSphericalReflection p w f)
+      ({x | p • x + w ≠ 0} ∩ sphericalReflectionMap p w ⁻¹' Ω) :=
+  fun _ hy => (hf _ hy.2).smoothSphericalReflection hw hy.1
+
+open Filter Topology in
+/-- **The formula is continuous through `p = 0`**: as `p → 0` from either side — spheres of
+either orientation — `R_(p,w) f (x)` tends to the hyperplane reflection `R_w f (x)`, coordinatewise,
+wherever `f` is continuous at `w x w`.  This is `tendsto_smoothSphereReflection_atTop` for both
+orientations at once, and it is why one formula suffices. -/
+theorem tendsto_smoothSphericalReflection_zero {w : EuclideanPoint n} (hw : ∑ k, w k ^ 2 = 1)
+    (hf : ContinuousAt (cliffordCoordinates f) (linearSubstMap (reflectionMatrix w) x)) :
+    Tendsto (fun p : ℝ => cliffordCoordinates (smoothSphericalReflection p w f) x) (𝓝 0)
+      (𝓝 (cliffordCoordinates (smoothReflection w f) x)) := by
+  have hw0 : w ≠ 0 := by
+    rintro rfl
+    simp at hw
+  rw [← smoothSphericalReflection_zero hw (f := f)]
+  have hK : ContinuousAt (fun p : ℝ => cliffordCoordinates (cauchyKernel n) (p • x + w)) 0 := by
+    have h1 : ContinuousAt (cliffordCoordinates (cauchyKernel n)) ((0 : ℝ) • x + w) := by
+      rw [zero_smul, zero_add]
+      exact (cliffordSmoothAt_cauchyKernel hw0).continuousAt
+    have hlin : ContinuousAt (fun p : ℝ => p • x + w) 0 := by fun_prop
+    exact ContinuousAt.comp (g := cliffordCoordinates (cauchyKernel n)) h1 hlin
+  have hT : ContinuousAt (fun p : ℝ => sphericalReflectionMap p w x) 0 := by
+    have hlin : ContinuousAt (fun p : ℝ => p • x + w) 0 := by fun_prop
+    have hN : ContinuousAt (fun p : ℝ => euclideanNormSq (p • x + w)) 0 :=
+      ContinuousAt.comp (g := euclideanNormSq) contDiff_euclideanNormSq.continuous.continuousAt
+        hlin
+    have hinv : ContinuousAt (fun p : ℝ => (euclideanNormSq (p • x + w))⁻¹) 0 :=
+      hN.inv₀ (by simp [show euclideanNormSq w = 1 from hw])
+    have hnum : ContinuousAt (fun p : ℝ =>
+        linearSubstMap (reflectionMatrix w) x - (p * euclideanNormSq x) • w) 0 := by
+      fun_prop
+    exact hinv.smul hnum
+  have hF : ContinuousAt (fun p : ℝ => cliffordCoordinates f (sphericalReflectionMap p w x)) 0 := by
+    have h0 : ContinuousAt (cliffordCoordinates f) (sphericalReflectionMap 0 w x) := by
+      rwa [sphericalReflectionMap_zero hw]
+    exact ContinuousAt.comp (g := cliffordCoordinates f) h0 hT
+  set B := LinearMap.toContinuousLinearMap (cliffordCoordinateMul (n := n))
+  have hBa : ContinuousAt (fun p : ℝ => B (cliffordCoordinates (cauchyKernel n) (p • x + w))) 0 :=
+    ContinuousAt.comp (g := B) B.continuous.continuousAt hK
+  have hB : ContinuousAt (fun p : ℝ => B (cliffordCoordinates (cauchyKernel n) (p • x + w))
+      (cliffordCoordinates f (sphericalReflectionMap p w x))) 0 :=
+    hBa.clm_apply hF
+  have hc : ContinuousAt
+      (fun p : ℝ => cliffordCoordinates (smoothSphericalReflection p w f) x) 0 := by
+    refine hB.congr (Filter.Eventually.of_forall fun p => ?_)
+    change _ = euclideanCliffordCoordinateEquiv n
+      (cauchyKernel n (p • x + w) * f (sphericalReflectionMap p w x))
+    simp only [B, LinearMap.coe_toContinuousLinearMap', cliffordCoordinates_apply,
+      cliffordCoordinateMul_apply]
+  exact hc.tendsto
 
 end CliffordAnalysis

@@ -325,4 +325,16 @@ theorem cliffordPolynomialRealize_injective (n : ℕ) :
   rw [← euclideanCliffordCoordinateEquiv_cliffordPolynomialRealize,
     ← euclideanCliffordCoordinateEquiv_cliffordPolynomialRealize, h]
 
+/-- **The two coordinate maps agree**: `cliffordPolynomialCoordinate` (the family) and
+`cliffordCoordinate` (`Polynomial/Basic.lean`, one coordinate at a time) take the same
+coefficient polynomial of `e_S`. -/
+theorem cliffordPolynomialCoordinate_apply {n : ℕ} (P : CliffordPolynomial n)
+    (S : Finset (Fin n)) :
+    cliffordPolynomialCoordinate n P S = cliffordCoordinate n S P := by
+  induction P using TensorProduct.inductionOn with
+  | tmul a p =>
+      rw [cliffordPolynomialCoordinate_tmul]
+      exact (cliffordCoordinate_tmul S a p).symm
+  | add P Q hP hQ => simp [hP, hQ]
+
 end CliffordAnalysis

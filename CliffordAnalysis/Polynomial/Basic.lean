@@ -5,6 +5,7 @@ Authors: Michael Brackx
 -/
 
 import CliffordAnalysis.Euclidean.Frame
+import CliffordAnalysis.Euclidean.Basis
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 
@@ -72,4 +73,23 @@ theorem ofClifford_zero {n : ℕ} :
   simp [ofClifford]
 
 end CliffordPolynomial
+
+/-- The `S`-th **Clifford coordinate** of a Clifford-valued polynomial: the coefficient polynomial
+`f_S` of `e_S` in `f = ∑_S e_S ⊗ f_S`.  For `S = ∅` this is `polynomialScalarPart`.  The same
+coordinates, as a family, are `cliffordPolynomialCoordinate` (`Smooth/PolynomialRealization.lean`,
+where the two are proved equal). -/
+def cliffordCoordinate (n : ℕ) (S : Finset (Fin n)) :
+    CliffordPolynomial n →ₗ[ℝ] MvPolynomial (Fin n) ℝ :=
+  TensorProduct.lift
+    (((euclideanCliffordBasis n).coord S).smulRight
+      (LinearMap.id : MvPolynomial (Fin n) ℝ →ₗ[ℝ] MvPolynomial (Fin n) ℝ))
+
+/-- Value on a pure tensor; true by `rfl`. -/
+@[simp]
+theorem cliffordCoordinate_tmul {n : ℕ} (S : Finset (Fin n)) (a : EuclideanCliffordAlgebra n)
+    (p : MvPolynomial (Fin n) ℝ) :
+    cliffordCoordinate n S (CliffordPolynomial.tmul a p) =
+      (euclideanCliffordBasis n).repr a S • p :=
+  rfl
+
 end CliffordAnalysis

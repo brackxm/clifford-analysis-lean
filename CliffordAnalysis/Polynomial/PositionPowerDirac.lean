@@ -24,8 +24,10 @@ see the reference key in the repository README).  Both are proved together by in
 (`polynomialDirac_polynomialPositionPower_odd_even`) and then split off.  Finally
 `positionPowerDiracConstant` packages both parities as `D(x^{t+1} M) = −κ(t+1) x^t M`
 (`polynomialDirac_polynomialPositionPower_succ`), the form that the CK extension of `x^s P_k`
-(`CK/PositionPowerExtension.lean`) and the Clifford–Hermite polynomials
-(`Polynomial/CliffordHermite.lean`) use.
+(`CK/PositionPowerExtension.lean`), the Clifford–Hermite polynomials
+(`Polynomial/CliffordHermite.lean`), the Almansi decomposition (`Polynomial/Almansi.lean`), the
+surjectivity of `D` (`CK/ConjugateHarmonic.lean`) and, at `M = 1`, the Fueter–Sce theorem
+(`CK/FueterSce.lean`) use.
 -/
 
 open scoped BigOperators

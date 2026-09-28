@@ -32,7 +32,7 @@ consequences are recorded:
 * `ckProduct_ne_ambient_mul` — the CK/Fueter product is genuinely different from
   the ambient one, so `CK.Product` is not redundant;
 * `coe_mul_ne_mul_coe` — the coercion `↥(ckMonogenicSubmodule n) → CKPolynomial n`
-  is *not* multiplicative, which is finding `R3` of `docs/AUDIT.md` exhibited
+  is *not* multiplicative, which is finding `R3` of `docs/audit.md` exhibited
   concretely.  A consumer who writes `↑(F * G)` expecting `↑F * ↑G` is wrong,
   and no elaboration error warns them.
 
@@ -177,7 +177,7 @@ theorem ckProduct_ne_ambient_mul :
 
 /-! ### The coercion out of `ckMonogenicSubmodule` is not multiplicative
 
-Finding `R3` of `docs/AUDIT.md`, from the consumer's side. -/
+Finding `R3` of `docs/audit.md`, from the consumer's side. -/
 
 /-- The first Fueter variable as an element of the CK/Fueter algebra. -/
 def fueterElt (i : Fin 2) : ckMonogenicSubmodule 2 :=

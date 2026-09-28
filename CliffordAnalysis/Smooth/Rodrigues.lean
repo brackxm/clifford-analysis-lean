@@ -62,13 +62,6 @@ theorem cliffordPolynomialRealize_polynomialPosition (P : CliffordPolynomial n) 
 
 /-! ### The Gaussian `e^{x²/2} = e^{−|x|²/2}` -/
 
-/-- The Gaussian `γ(x) = e^{−|x|²/2}`; with `x² = −|x|²` this is the source's `e^{x²/2}`. -/
-def gaussian (x : EuclideanPoint n) : ℝ :=
-  Real.exp (-euclideanNormSq x / 2)
-
-/-- The Gaussian is positive. -/
-theorem gaussian_pos (x : EuclideanPoint n) : 0 < gaussian x := Real.exp_pos _
-
 /-- `|x|²` is smooth. -/
 theorem contDiff_euclideanNormSq : ContDiff ℝ ∞ (euclideanNormSq (n := n)) := by
   unfold euclideanNormSq

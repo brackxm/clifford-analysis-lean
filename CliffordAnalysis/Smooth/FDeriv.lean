@@ -20,10 +20,19 @@ Fréchet derivative of the coordinate representation,
 
 where `f♭ = cliffordCoordinates f` is the finite real coordinate map of `f`.
 
-Everything the smooth layer needs about coordinate derivatives follows: they preserve
-smoothness, they commute with real-linear operations on the Clifford coefficient — in
+Everything the smooth layer needs about coordinate derivatives follows: they lower the
+regularity by one, they commute with real-linear operations on the Clifford coefficient — in
 particular with left Clifford multiplication — and, by the symmetry of the second Fréchet
 derivative, they commute with each other.
+
+## Regularity
+
+Each of these facts is proved at the regularity it classically needs, through
+`CliffordContDiff k`: linearity of `∂ᵢ` for `C¹` functions, and Clairaut's theorem
+`∂ᵢ∂ⱼ f = ∂ⱼ∂ᵢ f` for `C²` functions (`smoothPartial_comm_of_cliffordContDiff`), which is what
+mathlib's `ContDiffAt.isSymmSndFDerivAt` needs.  The `CliffordSmooth` (`C^∞`) statements the
+rest of the library uses keep their names and are the special case.  This closes the
+derivative half of finding `F5` of `docs/audit-smooth.md`.
 -/
 
 open scoped ContDiff
@@ -53,6 +62,21 @@ theorem cliffordCoordinates_apply
 theorem cliffordSmooth_iff {f : EuclideanPoint n → EuclideanCliffordAlgebra n} :
     CliffordSmooth f ↔ ContDiff ℝ ∞ (cliffordCoordinates f) :=
   Iff.rfl
+
+/-- `C^k` regularity is `C^k` regularity of the coordinate representation, by definition. -/
+theorem cliffordContDiff_iff {k : ℕ} {f : EuclideanPoint n → EuclideanCliffordAlgebra n} :
+    CliffordContDiff k f ↔ ContDiff ℝ k (cliffordCoordinates f) :=
+  Iff.rfl
+
+/-- `C^k` regularity is monotone in `k`. -/
+theorem CliffordContDiff.of_le {k m : ℕ} {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hf : CliffordContDiff k f) (hmk : m ≤ k) : CliffordContDiff m f :=
+  ContDiff.of_le hf (by exact_mod_cast hmk)
+
+/-- A smooth function is `C^k` for every finite `k`. -/
+theorem CliffordSmooth.cliffordContDiff {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hf : CliffordSmooth f) (k : ℕ) : CliffordContDiff k f :=
+  ContDiff.of_le hf (by exact_mod_cast le_top)
 
 /-- A Clifford-valued function is determined by its coordinate representation. -/
 theorem cliffordCoordinates_injective :
@@ -88,7 +112,7 @@ theorem cliffordCoordinates_comp_linearMap
   funext x
   simp
 
-/-! ## Smoothness is preserved by the pointwise algebraic operations -/
+/-! ## Regularity is preserved by the pointwise algebraic operations -/
 
 /-- The coordinate representation of a pointwise sum. -/
 theorem cliffordCoordinates_add
@@ -97,6 +121,33 @@ theorem cliffordCoordinates_add
       cliffordCoordinates f + cliffordCoordinates g := by
   funext x
   simp
+
+/-- Constant functions are `C^k`. -/
+theorem cliffordContDiff_const (k : ℕ) (a : EuclideanCliffordAlgebra n) :
+    CliffordContDiff k (fun _ : EuclideanPoint n => a) :=
+  contDiff_const
+
+/-- `C^k` regularity is preserved by pointwise addition. -/
+theorem CliffordContDiff.add {k : ℕ} {f g : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hf : CliffordContDiff k f) (hg : CliffordContDiff k g) :
+    CliffordContDiff k (fun x => f x + g x) := by
+  rw [cliffordContDiff_iff, cliffordCoordinates_add]
+  exact ContDiff.add hf hg
+
+/-- `C^k` regularity is preserved by a real-linear map of the Clifford coefficient. -/
+theorem CliffordContDiff.comp_linearMap {k : ℕ}
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff k f)
+    (L : EuclideanCliffordAlgebra n →ₗ[ℝ] EuclideanCliffordAlgebra n) :
+    CliffordContDiff k (fun x => L (f x)) := by
+  rw [cliffordContDiff_iff, cliffordCoordinates_comp_linearMap]
+  exact (cliffordCoordinateMap L).contDiff.comp hf
+
+/-- Left Clifford multiplication by a constant preserves `C^k` regularity. -/
+theorem CliffordContDiff.clifford_smul {k : ℕ}
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff k f)
+    (a : EuclideanCliffordAlgebra n) :
+    CliffordContDiff k (fun x => a • f x) :=
+  hf.comp_linearMap (LinearMap.mulLeft ℝ a)
 
 /-- Constant functions are smooth. -/
 theorem cliffordSmooth_const (a : EuclideanCliffordAlgebra n) :
@@ -124,6 +175,23 @@ theorem CliffordSmooth.clifford_smul
     (a : EuclideanCliffordAlgebra n) :
     CliffordSmooth (fun x => a • f x) :=
   hf.comp_linearMap (LinearMap.mulLeft ℝ a)
+
+/-- `C^k` regularity is preserved by finite pointwise sums. -/
+theorem CliffordContDiff.sum {k : ℕ} {ι : Type*} (s : Finset ι)
+    {g : ι → EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hg : ∀ j ∈ s, CliffordContDiff k (g j)) :
+    CliffordContDiff k (fun x => ∑ j ∈ s, g j x) := by
+  classical
+  induction s using Finset.induction with
+  | empty => simpa using cliffordContDiff_const k (0 : EuclideanCliffordAlgebra n)
+  | insert j s hj ih =>
+      have hsum : (fun x => ∑ k ∈ insert j s, g k x) =
+          fun x => g j x + ∑ k ∈ s, g k x := by
+        funext x
+        rw [Finset.sum_insert hj]
+      rw [hsum]
+      exact (hg j (Finset.mem_insert_self j s)).add
+        (ih fun k hk => hg k (Finset.mem_insert_of_mem hk))
 
 /-- Smoothness is preserved by finite pointwise sums. -/
 theorem CliffordSmooth.sum {ι : Type*} (s : Finset ι)
@@ -174,11 +242,17 @@ theorem cliffordCoordinates_smoothPartial_apply (i : Fin n)
   simp only [cliffordCoordinates_apply, smoothPartial, LinearEquiv.apply_symm_apply]
   exact hs.deriv
 
+/-- The coordinate representation of a `C¹` Clifford-valued function is differentiable. -/
+theorem CliffordContDiff.differentiable_cliffordCoordinates
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff 1 f) :
+    Differentiable ℝ (cliffordCoordinates f) :=
+  ContDiff.differentiable hf one_ne_zero
+
 /-- The coordinate representation of a smooth Clifford-valued function is differentiable. -/
 theorem CliffordSmooth.differentiable_cliffordCoordinates
     {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f) :
     Differentiable ℝ (cliffordCoordinates f) :=
-  ContDiff.differentiable hf (by simp)
+  (hf.cliffordContDiff 1).differentiable_cliffordCoordinates
 
 /-- The Fréchet derivative of the coordinate representation of a smooth function is smooth. -/
 theorem CliffordSmooth.contDiff_fderiv_cliffordCoordinates
@@ -186,13 +260,31 @@ theorem CliffordSmooth.contDiff_fderiv_cliffordCoordinates
     ContDiff ℝ ∞ (fderiv ℝ (cliffordCoordinates f)) :=
   ContDiff.fderiv_right hf (by simp)
 
-theorem cliffordCoordinates_smoothPartial (i : Fin n)
-    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f) :
+theorem cliffordCoordinates_smoothPartial_of_cliffordContDiff (i : Fin n)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff 1 f) :
     cliffordCoordinates (smoothPartial i f) =
       fun x => fderiv ℝ (cliffordCoordinates f) x (standardBasisVector i) := by
   funext x
   exact cliffordCoordinates_smoothPartial_apply i f x
     (hf.differentiable_cliffordCoordinates x)
+
+theorem cliffordCoordinates_smoothPartial (i : Fin n)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f) :
+    cliffordCoordinates (smoothPartial i f) =
+      fun x => fderiv ℝ (cliffordCoordinates f) x (standardBasisVector i) :=
+  cliffordCoordinates_smoothPartial_of_cliffordContDiff i (hf.cliffordContDiff 1)
+
+/-- Coordinate differentiation lowers the regularity by one: it sends `C^(k+1)` functions to
+`C^k` functions. -/
+theorem CliffordContDiff.smoothPartial {k : ℕ}
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff (k + 1) f)
+    (i : Fin n) : CliffordContDiff k (smoothPartial i f) := by
+  rw [cliffordContDiff_iff, cliffordCoordinates_smoothPartial_of_cliffordContDiff i
+    (hf.of_le (by omega))]
+  have hfd : ContDiff ℝ k (fderiv ℝ (cliffordCoordinates f)) :=
+    ContDiff.fderiv_right hf (by push_cast; exact le_rfl)
+  exact (ContinuousLinearMap.apply ℝ (EuclideanCliffordCoordinates n)
+    (standardBasisVector i)).contDiff.comp hfd
 
 /-- Coordinate differentiation preserves smoothness. -/
 theorem CliffordSmooth.smoothPartial
@@ -211,14 +303,14 @@ theorem smoothPartial_const (i : Fin n) (a : EuclideanCliffordAlgebra n) :
   simp only [smoothPartial, deriv_const]
   exact map_zero _
 
-theorem smoothPartial_comp_linearMap (i : Fin n)
-    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f)
+theorem smoothPartial_comp_linearMap_of_cliffordContDiff (i : Fin n)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff 1 f)
     (L : EuclideanCliffordAlgebra n →ₗ[ℝ] EuclideanCliffordAlgebra n) :
     smoothPartial i (fun x => L (f x)) = fun x => L (smoothPartial i f x) := by
   apply cliffordCoordinates_injective
-  rw [cliffordCoordinates_smoothPartial i (hf.comp_linearMap L),
+  rw [cliffordCoordinates_smoothPartial_of_cliffordContDiff i (hf.comp_linearMap L),
     cliffordCoordinates_comp_linearMap, cliffordCoordinates_comp_linearMap,
-    cliffordCoordinates_smoothPartial i hf]
+    cliffordCoordinates_smoothPartial_of_cliffordContDiff i hf]
   funext x
   have hchain :
       fderiv ℝ (fun y => cliffordCoordinateMap L (cliffordCoordinates f y)) x =
@@ -228,63 +320,92 @@ theorem smoothPartial_comp_linearMap (i : Fin n)
   rw [hchain]
   rfl
 
+theorem smoothPartial_comp_linearMap (i : Fin n)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f)
+    (L : EuclideanCliffordAlgebra n →ₗ[ℝ] EuclideanCliffordAlgebra n) :
+    smoothPartial i (fun x => L (f x)) = fun x => L (smoothPartial i f x) :=
+  smoothPartial_comp_linearMap_of_cliffordContDiff i (hf.cliffordContDiff 1) L
+
+/-- Coordinate differentiation commutes with left Clifford multiplication by a constant, for
+`C¹` functions. -/
+theorem smoothPartial_clifford_smul_of_cliffordContDiff (i : Fin n)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff 1 f)
+    (a : EuclideanCliffordAlgebra n) :
+    smoothPartial i (fun x => a • f x) = fun x => a • smoothPartial i f x :=
+  smoothPartial_comp_linearMap_of_cliffordContDiff i hf (LinearMap.mulLeft ℝ a)
+
 /-- Coordinate differentiation commutes with left Clifford multiplication by a constant. -/
 theorem smoothPartial_clifford_smul (i : Fin n)
     {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f)
     (a : EuclideanCliffordAlgebra n) :
     smoothPartial i (fun x => a • f x) = fun x => a • smoothPartial i f x :=
-  smoothPartial_comp_linearMap i hf (LinearMap.mulLeft ℝ a)
+  smoothPartial_clifford_smul_of_cliffordContDiff i (hf.cliffordContDiff 1) a
+
+/-- Coordinate differentiation is additive on `C¹` functions. -/
+theorem smoothPartial_add_of_cliffordContDiff (i : Fin n)
+    {f g : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hf : CliffordContDiff 1 f) (hg : CliffordContDiff 1 g) :
+    smoothPartial i (fun x => f x + g x) =
+      fun x => smoothPartial i f x + smoothPartial i g x := by
+  apply cliffordCoordinates_injective
+  rw [cliffordCoordinates_smoothPartial_of_cliffordContDiff i (hf.add hg),
+    cliffordCoordinates_add]
+  funext x
+  rw [fderiv_add (hf.differentiable_cliffordCoordinates x)
+    (hg.differentiable_cliffordCoordinates x)]
+  have hfp := congrFun (cliffordCoordinates_smoothPartial_of_cliffordContDiff i hf) x
+  have hgp := congrFun (cliffordCoordinates_smoothPartial_of_cliffordContDiff i hg) x
+  simp only [cliffordCoordinates_apply] at hfp hgp
+  simp [hfp, hgp]
 
 /-- Coordinate differentiation is additive on smooth functions. -/
 theorem smoothPartial_add (i : Fin n)
     {f g : EuclideanPoint n → EuclideanCliffordAlgebra n}
     (hf : CliffordSmooth f) (hg : CliffordSmooth g) :
     smoothPartial i (fun x => f x + g x) =
-      fun x => smoothPartial i f x + smoothPartial i g x := by
-  apply cliffordCoordinates_injective
-  rw [cliffordCoordinates_smoothPartial i (hf.add hg), cliffordCoordinates_add]
-  funext x
-  rw [fderiv_add (hf.differentiable_cliffordCoordinates x)
-    (hg.differentiable_cliffordCoordinates x)]
-  have hfp := congrFun (cliffordCoordinates_smoothPartial i hf) x
-  have hgp := congrFun (cliffordCoordinates_smoothPartial i hg) x
-  simp only [cliffordCoordinates_apply] at hfp hgp
-  simp [hfp, hgp]
+      fun x => smoothPartial i f x + smoothPartial i g x :=
+  smoothPartial_add_of_cliffordContDiff i (hf.cliffordContDiff 1) (hg.cliffordContDiff 1)
 
-/-- Coordinate differentiation commutes with finite pointwise sums of smooth functions. -/
-theorem smoothPartial_sum (i : Fin n) {ι : Type*} (s : Finset ι)
+/-- Coordinate differentiation commutes with finite pointwise sums of `C¹` functions. -/
+theorem smoothPartial_sum_of_cliffordContDiff (i : Fin n) {ι : Type*} (s : Finset ι)
     {g : ι → EuclideanPoint n → EuclideanCliffordAlgebra n}
-    (hg : ∀ j ∈ s, CliffordSmooth (g j)) :
+    (hg : ∀ j ∈ s, CliffordContDiff 1 (g j)) :
     smoothPartial i (fun x => ∑ j ∈ s, g j x) =
       fun x => ∑ j ∈ s, smoothPartial i (g j) x := by
   classical
   induction s using Finset.induction with
   | empty => simp
   | insert j s hj ih =>
-      have hjs : CliffordSmooth (g j) := hg j (Finset.mem_insert_self j s)
-      have hrest : CliffordSmooth (fun x => ∑ k ∈ s, g k x) :=
-        CliffordSmooth.sum s fun k hk => hg k (Finset.mem_insert_of_mem hk)
       have hsum : (fun x => ∑ k ∈ insert j s, g k x) =
           fun x => g j x + ∑ k ∈ s, g k x := by
         funext x
         rw [Finset.sum_insert hj]
-      rw [hsum, smoothPartial_add i hjs hrest,
+      rw [hsum, smoothPartial_add_of_cliffordContDiff i (hg j (Finset.mem_insert_self j s))
+          (CliffordContDiff.sum s fun k hk => hg k (Finset.mem_insert_of_mem hk)),
         ih fun k hk => hg k (Finset.mem_insert_of_mem hk)]
       funext x
       rw [Finset.sum_insert hj]
 
+/-- Coordinate differentiation commutes with finite pointwise sums of smooth functions. -/
+theorem smoothPartial_sum (i : Fin n) {ι : Type*} (s : Finset ι)
+    {g : ι → EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hg : ∀ j ∈ s, CliffordSmooth (g j)) :
+    smoothPartial i (fun x => ∑ j ∈ s, g j x) =
+      fun x => ∑ j ∈ s, smoothPartial i (g j) x :=
+  smoothPartial_sum_of_cliffordContDiff i s fun j hj => (hg j hj).cliffordContDiff 1
+
 /-! ## The second coordinate derivative -/
 
-/-- Iterating the identification: two coordinate derivatives are the second Fréchet
-derivative evaluated at the two corresponding basis directions. -/
-theorem cliffordCoordinates_smoothPartial_smoothPartial (i j : Fin n)
-    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f)
+/-- Iterating the identification: for a `C²` function, two coordinate derivatives are the
+second Fréchet derivative evaluated at the two corresponding basis directions. -/
+theorem cliffordCoordinates_smoothPartial_smoothPartial_of_cliffordContDiff (i j : Fin n)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff 2 f)
     (x : EuclideanPoint n) :
     cliffordCoordinates (smoothPartial i (smoothPartial j f)) x =
       fderiv ℝ (fderiv ℝ (cliffordCoordinates f)) x
         (standardBasisVector i) (standardBasisVector j) := by
   have hfderiv : DifferentiableAt ℝ (fderiv ℝ (cliffordCoordinates f)) x :=
-    (hf.contDiff_fderiv_cliffordCoordinates.differentiable (by simp)) x
+    ((ContDiff.fderiv_right (m := 1) hf (by norm_num)).differentiable one_ne_zero) x
   have hchain :
       fderiv ℝ (fun y => fderiv ℝ (cliffordCoordinates f) y (standardBasisVector j)) x =
         (ContinuousLinearMap.apply ℝ (EuclideanCliffordCoordinates n)
@@ -293,22 +414,41 @@ theorem cliffordCoordinates_smoothPartial_smoothPartial (i j : Fin n)
     ((ContinuousLinearMap.apply ℝ (EuclideanCliffordCoordinates n)
       (standardBasisVector j)).hasFDerivAt.comp x hfderiv.hasFDerivAt).fderiv
   rw [cliffordCoordinates_smoothPartial_apply i _ x
-      ((hf.smoothPartial j).differentiable_cliffordCoordinates x),
-    cliffordCoordinates_smoothPartial j hf, hchain]
+      ((CliffordContDiff.smoothPartial (k := 1) hf j).differentiable_cliffordCoordinates x),
+    cliffordCoordinates_smoothPartial_of_cliffordContDiff j (hf.of_le (by norm_num)), hchain]
   rfl
 
-/-- Coordinate derivatives commute on smooth functions: the symmetry of the second Fréchet
-derivative. -/
-theorem smoothPartial_comm (i j : Fin n)
-    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f) :
+/-- Iterating the identification: two coordinate derivatives are the second Fréchet
+derivative evaluated at the two corresponding basis directions. -/
+theorem cliffordCoordinates_smoothPartial_smoothPartial (i j : Fin n)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f)
+    (x : EuclideanPoint n) :
+    cliffordCoordinates (smoothPartial i (smoothPartial j f)) x =
+      fderiv ℝ (fderiv ℝ (cliffordCoordinates f)) x
+        (standardBasisVector i) (standardBasisVector j) :=
+  cliffordCoordinates_smoothPartial_smoothPartial_of_cliffordContDiff i j
+    (hf.cliffordContDiff 2) x
+
+/-- **Clairaut's theorem at its classical regularity**: coordinate derivatives commute on `C²`
+functions.  This is the symmetry of the second Fréchet derivative,
+`ContDiffAt.isSymmSndFDerivAt`, which needs exactly `C²` over `ℝ`. -/
+theorem smoothPartial_comm_of_cliffordContDiff (i j : Fin n)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff 2 f) :
     smoothPartial i (smoothPartial j f) = smoothPartial j (smoothPartial i f) := by
   apply cliffordCoordinates_injective
   funext x
-  have hfc : ContDiff ℝ ∞ (cliffordCoordinates f) := hf
+  have hfc : ContDiff ℝ 2 (cliffordCoordinates f) := hf
   have hsymm : IsSymmSndFDerivAt ℝ (cliffordCoordinates f) x :=
     hfc.contDiffAt.isSymmSndFDerivAt (by simp)
-  rw [cliffordCoordinates_smoothPartial_smoothPartial i j hf x,
-    cliffordCoordinates_smoothPartial_smoothPartial j i hf x]
+  rw [cliffordCoordinates_smoothPartial_smoothPartial_of_cliffordContDiff i j hf x,
+    cliffordCoordinates_smoothPartial_smoothPartial_of_cliffordContDiff j i hf x]
   exact hsymm.eq _ _
+
+/-- Coordinate derivatives commute on smooth functions: the `C^∞` case of
+`smoothPartial_comm_of_cliffordContDiff`. -/
+theorem smoothPartial_comm (i j : Fin n)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f) :
+    smoothPartial i (smoothPartial j f) = smoothPartial j (smoothPartial i f) :=
+  smoothPartial_comm_of_cliffordContDiff i j (hf.cliffordContDiff 2)
 
 end CliffordAnalysis

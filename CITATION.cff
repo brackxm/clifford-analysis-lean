@@ -25,7 +25,9 @@ abstract: >-
   one by positional polarization and inclusion-exclusion, one through pair
   contexts identified with the Dirac image — together with the
   Fueter expansion, the right-module Fueter basis and the multinomial
-  expansion of the directional generating function. Both Fischer
+  expansion of the directional generating function, whose powers, the plane
+  waves, span the homogeneous CK-monogenics over the right Clifford action
+  since powers of linear forms span the homogeneous polynomials. Both Fischer
   decompositions are orthogonal for the scalar Fischer inner product and for
   a Clifford-valued Fischer form built from Clifford conjugation, and the
   harmonic and monogenic gradings carry closed real dimension formulas. The
@@ -49,37 +51,150 @@ abstract: >-
   monogenics of order k onto the outer ones, which therefore have dimension
   2^n C(n+k-2, k). On
   polynomials the angular operator Gamma = -xD - E is formalized with its
-  eigenvalues on the Fischer pieces and their converse, and D Dbar =
+  eigenvalues on the Fischer pieces and their converse, the
+  Laplace-Beltrami operator |x|^2 Laplacian - E(E + n - 2) with the
+  factorization ((n - 2) - Gamma) Gamma, its commutation with |x|^2, E and
+  O(n), and its eigenvalue -k(k + n - 2) on |x|^(2j) times the harmonics of
+  degree k and on the spherical harmonics of degree k, well defined on the
+  restrictions of polynomials to the sphere, where it is symmetric and
+  nonpositive and, for n >= 2, has the restricted harmonics of degree k as
+  its eigenspaces, and D Dbar =
   Laplacian for the Cauchy-Kovalevskaya operator; conversely, every harmonic
   polynomial on R^(n+1), n >= 1, is the scalar part of a CK-monogenic one,
   and every harmonic polynomial on R^n, n /= 1, the scalar part of a
   monogenic one for D itself.
   The CK extension of x^s P_k is computed both as a finite series and in
-  closed form through Gegenbauer polynomials, and the homogeneous
+  closed form through the Gegenbauer polynomials C_k^mu, defined here by
+  their recurrence with the explicit sum, derivative and differential
+  equation, correcting a sign in the literature's form of that equation,
+  and proved orthogonal on [-1, 1] for the weight (1 - t^2)^(mu - 1/2),
+  with their closed-form norms, and complete: for mu > -1/2, mu != 0, the
+  normalized C_k^mu are a Hilbert basis of the weighted L^2, and C_k^(1/2)
+  is the Legendre polynomial, through mathlib's shifted Legendre
+  polynomials; Rodrigues' formula (-2)^k (mu + 1/2)_k k! (1 - t^2)^(mu - 1/2)
+  C_k^mu = (2 mu)_k d^k/dt^k (1 - t^2)^(k + mu - 1/2) holds on (-1, 1) for
+  every real mu, with the Legendre and Chebyshev cases, and so do the
+  Rodrigues and derivative formulas of the classical normalized form,
+  correcting two misprints in the literature's Rodrigues formula; the
+  homogeneous
   CK-monogenics decompose as the direct sum of the CK(x^s M_(d-s)). The
   Clifford-Hermite polynomials (x - D)^s P_k are given in closed form, with
   their Dirac derivative, their differential equation, Rodrigues' formula
   and the dimension shift H_(s,n,k) = H_(s,n+2k,0); the closed form corrects
-  a sign in the literature. On smooth functions, also on an open set, the
-  relations DX + XD = -2E - n, [E, X] = X and [E, D] = -D hold, Euler's identity holds for homogeneous functions of any real degree,
-  and inner and outer spherical monogenics of order k are eigenfunctions of
-  Gamma with eigenvalues -k and k + n - 1. A distribution layer
-  defines Clifford-valued distributions and a distributional Dirac operator
-  on mathlib's distribution space and proves it extends the classical one.
+  a sign in the literature; they are orthogonal in L^2(R^n; exp(-|x|^2/2)),
+  with the adjointness of D - x and D, and their norms are given in closed
+  form, as Gamma values times the L^2 norm of P_k on the sphere. The
+  Clifford-Gegenbauer polynomials of the unit ball are given in closed form,
+  as Jacobi polynomials in x^2 times P_k with the dimension shift, correcting
+  a sign in the literature; for the weight (1 - |x|^2)^alpha, alpha > -1,
+  their defining operator is adjoint to D without a divergence theorem, and
+  they are orthogonal with closed-form norms and complete: the weighted L^2
+  space of the ball is their Hilbert sum. On smooth
+  functions, also on an open set, the relations DX + XD = -2E - n,
+  [E, X] = X and [E, D] = -D hold, Euler's identity holds for homogeneous
+  functions of any real degree, and inner and outer spherical monogenics of
+  order k are eigenfunctions of Gamma with eigenvalues -k and k + n - 1;
+  the Kelvin transform |x|^(2-n) u(x/|x|^2) is an involution off the origin
+  with Laplacian(K u) = |x|^(-4) K(Laplacian u), so it preserves
+  harmonicity on open sets, and |x|^(2-n-2k) h_k is harmonic off the origin
+  for every homogeneous harmonic polynomial h_k, these outer spherical
+  harmonics of degree k forming a space of the dimension of H_k;
+  D^2 = -Laplacian and "monogenic implies harmonic" hold at C^2 regularity,
+  and reflections in oriented spheres and hyperplanes are given by one
+  formula that preserves monogenicity.
+  On polynomials the library further proves Almansi's theorem,
+  ker D^m = sum_(j<m) x^j ker D and ker Laplacian^m = sum_(j<m) |x|^(2j)
+  ker Laplacian as direct sums; Fischer's theorem R[x] = (f_1, ..., f_k) +
+  intersection of the ker f_i(d), orthogonally, for homogeneous forms f_i;
+  an explicit basis of the scalar spherical harmonics H_k; the Fueter-Sce
+  theorem, that Laplacian^((n-1)/2) (x_0 + x)^k is monogenic in odd n, with
+  its closed form as a multiple of CK(x^s), and Sommen's generalization to
+  Laplacian^(k+(n-1)/2) [(x_0 + x)^j P_k] for an inner spherical monogenic
+  P_k, together with, on smooth functions, the axial functions
+  a(x_0, |x|^2) + x b(x_0, |x|^2) on R^(n+1), smooth across the axis, the
+  action of d_0 + D and of the Laplacian on them, and the Fueter-Sce
+  theorem for them: for odd n = 2m + 1 and smooth a, b with
+  a(x_0, r^2) + i r b(x_0, r^2) holomorphic, Laplacian^m of the axial
+  function is monogenic on all of R^(n+1) and equals
+  4^m m! (d_s^m a + x d_s^m b), with Sommen's generalization for them,
+  Laplacian^(k+m) [(a + x b) P_k] monogenic and equal to
+  4^(k+m) (k+m)! (d_s^(k+m) a + x d_s^(k+m) b) P_k, and both theorems on
+  the axially symmetric open sets {(x_0, x) : (x_0, |x|^2) in U} for a, b
+  smooth on an open U with the Cauchy-Riemann equations on U only, these
+  being exactly the open sets invariant under O(n) acting on x, and for
+  n != 1 those invariant under SO(n), and the realization of CK
+  polynomials as functions on R^(n+1), smooth, injective and intertwining
+  d_0, D, d_0 +- D and the Laplacian with their smooth counterparts,
+  through which the polynomial Fueter-Sce and Sommen theorems follow from
+  the smooth ones;
+  conjugate harmonics, by two constructions, every harmonic polynomial
+  on R^(n+1), n >= 1, being the scalar part of a monogenic paravector and
+  every Cl_(0,n)-valued one the x_0-derivative of a harmonic H with D-bar H
+  monogenic; and the equivalence of monogenic paravectors with the Riesz
+  system, with D-bar an isomorphism from the solid harmonics of degree k + 1
+  onto the paravector-valued homogeneous monogenics of degree k. On R^n the
+  surface measure of the unit sphere is defined, with its total mass
+  2 pi^(n/2) / Gamma(n/2), together with the polar integration formula and
+  its radial and homogeneous-times-radial cases; Clifford-valued functions
+  are integrated over it, with the L^2 pairings on the sphere and the
+  reduction of the Gaussian inner product of homogeneous polynomials to
+  them; the spherical harmonics, and the spherical monogenics with their
+  position images, are complete: their span is dense in the continuous
+  functions and in L^2 of the surface measure; spherical monogenics and
+  spherical harmonics of different degrees are orthogonal in L^2(S^(n-1)),
+  which is therefore the Hilbert sum of the spherical harmonics; the
+  surface measure is rotation invariant, the orthogonal group acts on the
+  spherical harmonics of each degree and unitarily on L^2(S^(n-1)), and the
+  Spin action preserves the spherical monogenics of each degree and is
+  unitary for the sphere pairings; Parseval's identity holds, and with the
+  Euclidean norm on the Clifford coordinates L^2(S^(n-1); Cl_{0,n}) is the
+  Hilbert sum of the inner spherical monogenics and their inversions, the
+  outer ones; the reproducing kernel of the spherical harmonics of degree k
+  depends only on the inner product, and for n >= 3 the addition theorem
+  gives it as (2k+n-2)/((n-2) |S^(n-1)|) times the Gegenbauer polynomial
+  C_k^((n-2)/2), and for n = 2 the invariant harmonics are the multiples of
+  the Chebyshev polynomial T_k; the Funk-Hecke formula holds for every F
+  continuous on [-1, 1], with the constants in one-variable form, through
+  the pushforward of the surface measure under the inner product with a
+  pole, which for n >= 2 is |S^(n-2)| (1-t^2)^((n-3)/2) dt on [-1, 1];
+  the moments of the sphere are computed,
+  harmonic and monogenic polynomials have the mean-value property on
+  spheres of every centre and over balls, and Pizzetti's formula holds for
+  every real polynomial; for n >= 1 every polynomial agrees on the unit
+  sphere with exactly one harmonic polynomial, of no larger degree, so the
+  Dirichlet problem on the unit ball with polynomial data is uniquely
+  solvable, and harmonic polynomials satisfy the maximum principle there;
+  Spin acts unitarily on L^2(S^(n-1); Cl_{0,n}), the
+  Clifford-valued Parseval identity holds, and on restricted polynomials
+  the projections onto the spherical monogenics are given by the angular
+  Dirac operator, P(k) = (k + m - 1 - Gamma)/(2k + m - 1) S(k), while
+  multiplication by omega is a unitary operator Omega with Omega^2 = -1
+  and Q(k) = -Omega P(k) Omega. A
+  distribution layer
+  defines Clifford-valued distributions and distributional Dirac operators,
+  left and right, on mathlib's distribution space, proves they extend the
+  classical ones, and proves that the Cauchy kernel, normalized by the area
+  of the unit sphere, is a fundamental solution: D E = E D = delta.
   The build is machine-checked, warning-free, free of sorry and admit, and
   passes mathlib's environment linter with no findings. The theory is
   polynomial-centred, local and spherical: monogenicity on an
   open set implies harmonicity there, restriction to the unit sphere is
   injective on each homogeneous piece, and there is a right Dirac operator
   with a left/right duality and a right Fischer decomposition. What is
-  deliberately not claimed is everything analytic on the sphere — surface
-  measure, L^2, completeness, a group action on the spherical spaces —
-  together with Cauchy-integral results, the distributional identity
-  D E = delta for the Cauchy kernel, and the distributional Laplacian. A theorem/reference audit records, statement by statement, which
+  deliberately not claimed is the analysis on the sphere beyond the surface
+  measure, polar integration, the L^2 pairings, orthogonality across
+  degrees, completeness, these Hilbert sums, the zonal harmonics and the
+  Funk-Hecke formula, the rotation and Spin actions and these polynomial
+  integrals — the spherical Dirac and Laplace-Beltrami operators on
+  L^2(S^(n-1)) (both act on polynomials, the latter also on their
+  restrictions to the sphere), the L^2(S^n)
+  orthogonality of the CK-monogenic Fischer pieces, the Casimir operators
+  and any representation theory of those actions, and the
+  identification of the surface measure with Hausdorff measure —
+  together with Cauchy-integral results and the distributional Laplacian. A theorem/reference audit records, statement by statement, which
   theorems carry mathematical content, which hold by definition, and which
-  classical statements are absent, and covers every module. The audit itself is not distributed with this
-  archive and the source repository is not public, so every conclusion a citing
-  reader needs from it is restated in README.md, which ships here. The
+  classical statements are absent, and covers every module. Every conclusion a citing reader needs from it is
+  stated in README.md. The
   cited works have been read where the library's statements live, and
   README.md pins each statement to the item and page that states it.
 keywords:
@@ -90,6 +205,7 @@ keywords:
   - Fischer decomposition
   - Cauchy-Kovalevskaya extension
   - Fueter variables
+  - Fueter-Sce theorem
   - spherical monogenics
   - spherical harmonics
   - distributions
@@ -97,8 +213,8 @@ keywords:
   - mathlib
   - formalized mathematics
   - interactive theorem proving
-version: 0.0.2
-date-released: 2026-09-23
+version: 0.0.3
+date-released: 2026-09-28
 doi: "10.5281/zenodo.22814355"
 license: Apache-2.0
 references:

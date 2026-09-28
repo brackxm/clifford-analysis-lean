@@ -36,7 +36,7 @@ uses both below, under "The complementarity statement, now reachable".  The
 graded direct sum itself is `cliffordFischer_internal_directSum`
 (`Polynomial/FischerDirectSum.lean`), with the `DirectSum.IsInternal`
 repackaging `cliffordFischer_isInternal` beside it.  This paragraph recorded
-finding `R7` of `docs/AUDIT.md` from the consumer side; `R7` is now closed and
+finding `R7` of `docs/audit.md` from the consumer side; `R7` is now closed and
 the paragraph is kept only so the record shows when it stopped being true.
 -/
 

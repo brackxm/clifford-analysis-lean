@@ -27,6 +27,12 @@ representation, and the identity `Δ = ∑ i, ∂ᵢ ∂ᵢ` becomes a theorem r
 
 As a consequence, smooth monogenic functions are harmonic in mathlib's sense
 (`InnerProductSpace.HarmonicAt`).
+
+`Δ = ∑ i, ∂ᵢ ∂ᵢ` and `D (D f) = -Δ f` are also proved for `C²` functions, the regularity at which
+they are classically stated (`smoothLaplacian_eq_sum_of_cliffordContDiff`,
+`smoothDirac_sq_of_cliffordContDiff`); this closes finding `F5` of `docs/audit-smooth.md`.  The
+`C^∞` statement `smoothDirac_sq` keeps its own proof as an instance of the abstract `dirac_sq`,
+which the `C²` statement cannot be.
 -/
 
 open scoped BigOperators ContDiff
@@ -105,6 +111,13 @@ theorem cliffordCoordinatesL2_eq_comp
         EuclideanPoint n) :=
   rfl
 
+/-- `C^k` regularity transfers to the inner product model. -/
+theorem CliffordContDiff.contDiff_cliffordCoordinatesL2 {k : ℕ}
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff k f) :
+    ContDiff ℝ k (cliffordCoordinatesL2 f) :=
+  ContDiff.comp hf (euclideanSpaceEquiv n : EuclideanSpace ℝ (Fin n) →L[ℝ]
+    EuclideanPoint n).contDiff
+
 /-- Smoothness transfers to the inner product model. -/
 theorem CliffordSmooth.contDiff_cliffordCoordinatesL2
     {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f) :
@@ -124,14 +137,15 @@ def smoothLaplacian (f : EuclideanPoint n → EuclideanCliffordAlgebra n) :
       (Δ (cliffordCoordinatesL2 f) ((euclideanSpaceEquiv n).symm x))
 
 /-- Mathlib's Laplacian of the coordinate representation is the coordinate trace of the second
-Fréchet derivative along the standard coordinate directions. -/
-theorem laplacian_cliffordCoordinatesL2
-    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f)
+Fréchet derivative along the standard coordinate directions.  Needs `C²`, the regularity at
+which the identity is classically stated. -/
+theorem laplacian_cliffordCoordinatesL2_of_cliffordContDiff
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff 2 f)
     (x : EuclideanPoint n) :
     Δ (cliffordCoordinatesL2 f) ((euclideanSpaceEquiv n).symm x) =
       ∑ i, fderiv ℝ (fderiv ℝ (cliffordCoordinates f)) x
         (standardBasisVector i) (standardBasisVector i) := by
-  have hG : ContDiff ℝ ∞ (cliffordCoordinates f) := hf
+  have hG : ContDiff ℝ 2 (cliffordCoordinates f) := hf
   rw [InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis (cliffordCoordinatesL2 f)
     (EuclideanSpace.basisFun (Fin n) ℝ)]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -151,6 +165,15 @@ theorem laplacian_cliffordCoordinatesL2
     iteratedFDeriv_two_apply]
   rfl
 
+/-- The `C^∞` case of `laplacian_cliffordCoordinatesL2_of_cliffordContDiff`. -/
+theorem laplacian_cliffordCoordinatesL2
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f)
+    (x : EuclideanPoint n) :
+    Δ (cliffordCoordinatesL2 f) ((euclideanSpaceEquiv n).symm x) =
+      ∑ i, fderiv ℝ (fderiv ℝ (cliffordCoordinates f)) x
+        (standardBasisVector i) (standardBasisVector i) :=
+  laplacian_cliffordCoordinatesL2_of_cliffordContDiff (hf.cliffordContDiff 2) x
+
 /-- The Laplacian is the sum of the second coordinate derivatives: the classical coordinate
 formula `Δ = ∑ i, ∂ᵢ ∂ᵢ`.
 
@@ -160,20 +183,27 @@ formula `Δ = ∑ i, ∂ᵢ ∂ᵢ`.
 orthonormal-basis formula for `Δ` (`laplacian_cliffordCoordinatesL2`), the metric
 identification of the two models of Euclidean space (via
 `laplacian_cliffordCoordinatesL2`, which consumes `euclideanSpaceEquiv_basisFun`) and
-the smoothness hypothesis `hf`.  None of that is definitional, and `rfl` does not prove
-it.
+the regularity hypothesis `hf`, which is `C²`.  None of that is definitional, and `rfl`
+does not prove it.
 
 The polynomial-layer namesakes `polynomialLaplacian_eq_sum`, `polynomialDirac_eq_sum` and
 `ckSpatialDirac_eq_sum` have the same shape but are `rfl`: there the coordinate sum *is*
 the definition.  The distinction is the point — a green build does not make it. -/
-theorem smoothLaplacian_eq_sum
-    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f) :
+theorem smoothLaplacian_eq_sum_of_cliffordContDiff
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff 2 f) :
     smoothLaplacian f = fun x => ∑ i, smoothPartial i (smoothPartial i f) x := by
   funext x
   apply (euclideanCliffordCoordinateEquiv n).injective
-  rw [smoothLaplacian, LinearEquiv.apply_symm_apply, laplacian_cliffordCoordinatesL2 hf, map_sum]
+  rw [smoothLaplacian, LinearEquiv.apply_symm_apply,
+    laplacian_cliffordCoordinatesL2_of_cliffordContDiff hf, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
-  exact (cliffordCoordinates_smoothPartial_smoothPartial i i hf x).symm
+  exact (cliffordCoordinates_smoothPartial_smoothPartial_of_cliffordContDiff i i hf x).symm
+
+/-- The `C^∞` case of `smoothLaplacian_eq_sum_of_cliffordContDiff`. -/
+theorem smoothLaplacian_eq_sum
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f) :
+    smoothLaplacian f = fun x => ∑ i, smoothPartial i (smoothPartial i f) x :=
+  smoothLaplacian_eq_sum_of_cliffordContDiff (hf.cliffordContDiff 2)
 
 /-! ## The Dirac square -/
 
@@ -183,22 +213,31 @@ theorem smoothDirac_zero :
   funext x
   simp [smoothDirac, show (0 : EuclideanPoint n → EuclideanCliffordAlgebra n) = fun _ => 0 from rfl]
 
+/-- Coordinate differentiation of the Dirac operator of a `C²` function, expanded over the
+frame. -/
+theorem smoothPartial_smoothDirac_of_cliffordContDiff (i : Fin n)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff 2 f) :
+    smoothPartial i (smoothDirac f) =
+      fun x =>
+        ∑ j, CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector j) •
+          smoothPartial i (smoothPartial j f) x := by
+  have hpartial : ∀ j : Fin n, CliffordContDiff 1 (smoothPartial j f) := fun j =>
+    CliffordContDiff.smoothPartial (k := 1) hf j
+  rw [show smoothDirac f = fun x => ∑ j, CliffordAlgebra.ι (euclideanQuadraticForm n)
+      (standardBasisVector j) • smoothPartial j f x from rfl,
+    smoothPartial_sum_of_cliffordContDiff i Finset.univ fun j _ => (hpartial j).clifford_smul _]
+  funext x
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [smoothPartial_clifford_smul_of_cliffordContDiff i (hpartial j)]
+
 /-- Coordinate differentiation of the smooth Dirac operator, expanded over the frame. -/
 theorem smoothPartial_smoothDirac (i : Fin n)
     {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f) :
     smoothPartial i (smoothDirac f) =
       fun x =>
         ∑ j, CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector j) •
-          smoothPartial i (smoothPartial j f) x := by
-  have hsmul : ∀ j : Fin n, CliffordSmooth (fun x =>
-      CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector j) •
-        smoothPartial j f x) := fun j => (hf.smoothPartial j).clifford_smul _
-  rw [show smoothDirac f = fun x => ∑ j, CliffordAlgebra.ι (euclideanQuadraticForm n)
-      (standardBasisVector j) • smoothPartial j f x from rfl,
-    smoothPartial_sum i Finset.univ fun j _ => hsmul j]
-  funext x
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [smoothPartial_clifford_smul i (hf.smoothPartial j)]
+          smoothPartial i (smoothPartial j f) x :=
+  smoothPartial_smoothDirac_of_cliffordContDiff i (hf.cliffordContDiff 2)
 
 /-! ### The smooth functions as a Clifford module
 
@@ -297,6 +336,34 @@ theorem smoothDirac_sq
   simpa only [coe_dirac_smoothPartialLinear, coe_coordinateLaplacian_smoothPartialLinear,
     Submodule.coe_neg] using hsq
 
+/-- **The Dirac operator squares to minus the Laplacian on `C²` functions** — the classical
+statement, at its classical regularity.  This closes finding `F5` of `docs/audit-smooth.md`
+for the Dirac square.
+
+`dirac_sq` cannot be instantiated here: `∂ᵢ` sends `C²` functions to `C¹` functions, so it is
+not an endomorphism of any module of `C²` functions.  The proof therefore expands `D (D f)` into
+the double sum `∑ᵢⱼ eᵢeⱼ • ∂ᵢ∂ⱼ f` (linearity of `∂ᵢ` on the `C¹` functions `eⱼ • ∂ⱼ f`) and
+applies `CliffordFrame.contract_symmetric` — the same, single Clifford-algebra computation that
+`dirac_sq` consumes — with symmetry supplied by Clairaut at `C²`,
+`smoothPartial_comm_of_cliffordContDiff`.  `smoothDirac_sq` is the `C^∞` case, proved
+independently as an instance of `dirac_sq`. -/
+theorem smoothDirac_sq_of_cliffordContDiff
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff 2 f) :
+    smoothDirac (smoothDirac f) = -smoothLaplacian f := by
+  have hexpand : smoothDirac (smoothDirac f) =
+      ∑ i, ∑ j,
+        (CliffordAlgebra.ι (euclideanQuadraticForm n) ((standardCliffordFrame n).vec i) *
+          CliffordAlgebra.ι (euclideanQuadraticForm n) ((standardCliffordFrame n).vec j)) •
+            smoothPartial i (smoothPartial j f) := by
+    funext x
+    simp only [smoothDirac.eq_1 (smoothDirac f), smoothPartial_smoothDirac_of_cliffordContDiff _ hf,
+      standardCliffordFrame_vec, Finset.smul_sum, mul_smul, Finset.sum_apply, Pi.smul_apply]
+  rw [hexpand, (standardCliffordFrame n).contract_symmetric _
+      (fun i j => smoothPartial_comm_of_cliffordContDiff i j hf),
+    smoothLaplacian_eq_sum_of_cliffordContDiff hf]
+  funext x
+  simp [Finset.sum_apply]
+
 /-- The polynomial layer's own coordinate Laplacian is mathlib's Laplacian: realization
 intertwines `polynomialLaplacian` with `smoothLaplacian`. -/
 theorem smoothLaplacian_cliffordPolynomialRealize (P : CliffordPolynomial n) :
@@ -315,13 +382,20 @@ theorem smoothLaplacian_cliffordPolynomialRealize (P : CliffordPolynomial n) :
 
 /-! ## Monogenic implies harmonic -/
 
+/-- A `C²` function annihilated by the Dirac operator is annihilated by the Laplacian. -/
+theorem smoothLaplacian_eq_zero_of_cliffordContDiff
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff 2 f)
+    (hD : smoothDirac f = 0) :
+    smoothLaplacian f = 0 := by
+  have h : smoothDirac (smoothDirac f) = 0 := by rw [hD, smoothDirac_zero]
+  rw [smoothDirac_sq_of_cliffordContDiff hf] at h
+  simpa using congrArg Neg.neg h
+
 /-- A smooth monogenic function is annihilated by the Laplacian. -/
 theorem SmoothMonogenic.smoothLaplacian_eq_zero
     {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : SmoothMonogenic f) :
-    smoothLaplacian f = 0 := by
-  have h : smoothDirac (smoothDirac f) = 0 := by rw [hf.2, smoothDirac_zero]
-  rw [smoothDirac_sq hf.1] at h
-  simpa using congrArg Neg.neg h
+    smoothLaplacian f = 0 :=
+  smoothLaplacian_eq_zero_of_cliffordContDiff (hf.1.cliffordContDiff 2) hf.2
 
 /-- The coordinate representation of a smooth monogenic function has vanishing mathlib
 Laplacian. -/

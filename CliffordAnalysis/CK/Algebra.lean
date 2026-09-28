@@ -192,9 +192,9 @@ theorem ckMonogenic_mul_def
   rfl
 
 /-- The ring unit of polynomial CK-monogenic solutions is the CK extension of the boundary
-unit.  True by `rfl`: `ckMonogenicOne` is *defined* by this formula.  Whether it agrees
-with the ambient `(1 : CKPolynomial n)` is a separate question, discussed in the
-docstring of `ckMonogenicOne` and not settled anywhere in this library. -/
+unit.  True by `rfl`: `ckMonogenicOne` is *defined* by this formula.  That it agrees with
+the ambient `(1 : CKPolynomial n)` is `ckMonogenic_coe_one_eq_one`, from `ckProductOne_eq_one`;
+see the docstring of `ckMonogenicOne`. -/
 theorem ckMonogenic_one_def
     (n : ℕ) :
     (1 : ckMonogenicSubmodule n) =

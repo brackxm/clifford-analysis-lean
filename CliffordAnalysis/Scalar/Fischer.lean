@@ -44,8 +44,8 @@ without recomputing the Fischer components of `1 ⊗ p`.
 The final section shows that the harmonic submodules appearing in the
 decomposition are not the zero module: `scalarHarmonicSubmodule n k ≠ ⊥` for
 `k ≤ n` (with the explicit witness `scalarSquarefreeMonomial`) and, without any
-bound on `k`, whenever `1 < n`.  Both are non-vanishing statements only; no
-dimension formula for `H_k` is proved anywhere in this repository.
+bound on `k`, whenever `1 < n`.  Both are non-vanishing statements; the dimension formula
+for `H_k` is `finrank_scalarHarmonic_closedForm_of_two_le` in `Scalar/HarmonicDimension.lean`.
 -/
 
 noncomputable section

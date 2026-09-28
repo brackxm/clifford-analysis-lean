@@ -38,11 +38,12 @@ Proved: restriction to `S^{n-1}` is injective on the homogeneous harmonic polyno
 spherical harmonics — *defined* here as the image of `scalarHarmonicSubmodule n k` under
 restriction — form a real vector space of the classical dimension.
 
-Not proved, and not claimed: nothing analytic on the sphere.  There is no surface measure, no
-`L²(S^{n-1})`, no orthogonality of distinct degrees, no completeness, no Laplace–Beltrami
-operator and no eigenvalue statement.  In particular this file does **not** say that spherical
-harmonics are eigenfunctions of the spherical Laplacian; that is a different theorem requiring
-a Riemannian structure the library does not have.
+Not proved here: nothing analytic on the sphere.  Measure: `Spherical/Polar.lean`; completeness:
+`Spherical/Completeness.lean`; orthogonality of distinct degrees and `L² = ⨁̂ H_k`:
+`Spherical/Orthogonality.lean`; nothing here uses them.  The eigenvalue statement is not here
+either: the Laplace–Beltrami operator `Δ_S = |x|² Δ − E(E + n − 2)` on polynomials, and
+`(Δ_S h)|_S = −k(k + n − 2) h|_S` for `h` of degree `k`, are `Spherical/LaplaceBeltrami.lean`;
+there is no Laplace–Beltrami operator on `L²(σ)`, and no Riemannian structure on the sphere.
 -/
 
 open scoped BigOperators

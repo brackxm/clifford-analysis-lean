@@ -16,7 +16,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 `E(x) = x̄ / (A_{m+1} |x|^{m+1})`, is left and right monogenic on `ℝ^{m+1} ∖ {0}`, property (1).
 With `m + 1 = n` this is the library's `ℝⁿ` and its Dirac operator `smoothDirac`.  For a vector
 `x̄ = −x`, so the kernel here, `x / |x|ⁿ`, is `−A_n · E`: the constant and the sign are
-irrelevant to monogenicity, but not to `D E = δ` (property (4)), which would pick up both:
+irrelevant to monogenicity, but not to `D E = δ` (property (4)), which picks up both:
 
 `cauchyKernel n x = ∑ⱼ xⱼ |x|⁻ⁿ eⱼ`,  and  `SmoothMonogenicOnNhd (cauchyKernel n) {0}ᶜ`.
 
@@ -44,10 +44,10 @@ a **symmetric** matrix, so `D E = ∑ᵢⱼ ∂ᵢφⱼ eᵢeⱼ = −∑ᵢ ∂
 fixes the generators, hence fixes `E` (`smoothReverse_cauchyKernel`), and reversion exchanges
 left and right monogenicity (`Smooth/RightDirac.lean`).
 
-## What is not here
+## The distributional statement
 
-The distributional statement `D E = δ` (property (4), `[BDS82, 8.8 (ii)]`) needs integration by
-parts and is not attempted.
+`D E = δ` (property (4), `[BDS82, 8.8 (ii)]`) is `Distribution/FundamentalSolution.lean`, for the
+kernel normalized by `−σ(S^{n−1})⁻¹`.
 -/
 
 noncomputable section
@@ -57,10 +57,6 @@ open scoped BigOperators ContDiff
 namespace CliffordAnalysis
 
 variable {n : ℕ}
-
-/-- `∑ᵢ xᵢ²`, the squared Euclidean norm in coordinates. -/
-def euclideanNormSq (x : EuclideanPoint n) : ℝ :=
-  ∑ i, x i ^ 2
 
 theorem euclideanNormSq_ne_zero {x : EuclideanPoint n} (hx : x ≠ 0) : euclideanNormSq x ≠ 0 := by
   intro h

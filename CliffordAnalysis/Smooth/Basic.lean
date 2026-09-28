@@ -6,6 +6,7 @@ Authors: Michael Brackx
 
 import CliffordAnalysis.Euclidean.Basis
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.LinearAlgebra.Finsupp.Pi
 
 /-!
@@ -17,7 +18,8 @@ real basis `euclideanCliffordBasis` to the finite Pi-space
 `Finset (Fin n) → ℝ`, which has its canonical normed-space structure.
 
 Thus a Clifford-valued map is called smooth precisely when its coordinate map in this
-basis is `C^∞`.  No arbitrary norm is introduced on the Clifford algebra itself.
+basis is `C^∞`, and `C^k` precisely when that coordinate map is `C^k`.  No arbitrary norm is
+introduced on the Clifford algebra itself.
 -/
 
 open scoped ContDiff
@@ -44,9 +46,32 @@ def CliffordSmooth {n : ℕ}
     (f : EuclideanPoint n → EuclideanCliffordAlgebra n) : Prop :=
   ContDiff ℝ ∞ (fun x => euclideanCliffordCoordinateEquiv n (f x))
 
+/-- A Clifford-valued Euclidean function is `C^k` when its canonical finite coordinate
+representation is `C^k`.  This is `CliffordSmooth` at finite regularity: the classical
+statements of Clairaut's theorem and of `D² = -Δ` are `C²` statements, and they are proved at
+that regularity (`smoothPartial_comm_of_cliffordContDiff`, `smoothDirac_sq_of_cliffordContDiff`). -/
+def CliffordContDiff {n : ℕ} (k : ℕ)
+    (f : EuclideanPoint n → EuclideanCliffordAlgebra n) : Prop :=
+  ContDiff ℝ k (fun x => euclideanCliffordCoordinateEquiv n (f x))
+
 /-- The type of smooth Euclidean Clifford-valued functions, with smoothness understood
 through the canonical finite Clifford basis. -/
 def SmoothCliffordFunction (n : ℕ) :=
   {f : EuclideanPoint n → EuclideanCliffordAlgebra n // CliffordSmooth f}
+
+/-- `∑ᵢ xᵢ²`, the squared Euclidean norm in coordinates.  `EuclideanPoint n` carries the sup norm,
+so this is not `‖x‖ ^ 2`.  The one definition of `|x|²` on `EuclideanPoint n`: the smooth layer,
+the axial calculus (`euclideanSqNorm`, an alias) and the sphere all use it. -/
+def euclideanNormSq {n : ℕ} (x : EuclideanPoint n) : ℝ :=
+  ∑ i, x i ^ 2
+
+/-- The Gaussian `γ(x) = e^{−|x|²/2}`; with `x² = −|x|²` this is the source's `e^{x²/2}`.
+Defined here, with `|x|²`, so that integration on `ℝⁿ` does not depend on the Clifford–Hermite
+layer that introduced it (`Smooth/Rodrigues.lean`). -/
+def gaussian {n : ℕ} (x : EuclideanPoint n) : ℝ :=
+  Real.exp (-euclideanNormSq x / 2)
+
+/-- The Gaussian is positive. -/
+theorem gaussian_pos {n : ℕ} (x : EuclideanPoint n) : 0 < gaussian x := Real.exp_pos _
 
 end CliffordAnalysis

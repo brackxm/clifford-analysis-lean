@@ -20,7 +20,7 @@ and that sentence could not even be *stated* in the library.  This file supplies
 layer and proves the theorem.  It reaches **rung 3** of the planned ladder: local
 definitions and their agreement with the global ones, the local Dirac square `D² = -Δ` on
 `Ω`, and monogenic on `Ω` implies harmonic on `Ω` in mathlib's sense
-(`InnerProductSpace.HarmonicOnNhd`).  This closes finding `F8` of `docs/AUDIT-SMOOTH.md`.
+(`InnerProductSpace.HarmonicOnNhd`).  This closes finding `F8` of `docs/audit-smooth.md`.
 
 ## Why `Set` and not `Opens`
 
@@ -88,10 +88,20 @@ lemma
   function,
 
 this reduces every local statement to its already-proved global counterpart.  No analytic
-argument is repeated, and in particular the Clifford-algebra content of the Dirac square is
-still used exactly once, in `smoothDirac_sq`.  The extension is the usual bump-function
-cut-off, `Set.indicator Ω (fun y => φ y • f♭ y)` for a `ContDiffBump` `φ` centred at the
-point and supported inside `Ω`.
+argument is repeated, and this file does no Clifford algebra: the Dirac square reaches it
+through the global `smoothDirac_sq` and `smoothDirac_sq_of_cliffordContDiff`, whose
+Clifford-algebra content is proved once, in `CliffordFrame.contract_symmetric`.  The extension
+is the usual bump-function cut-off, `Set.indicator Ω (fun y => φ y • f♭ y)` for a
+`ContDiffBump` `φ` centred at the point and supported inside `Ω`; it works at every
+regularity (`exists_contDiff_cliffordCoordinates_eventuallyEq`).
+
+## Finite regularity
+
+`CliffordContDiffOn k f Ω` is `C^k` on `Ω`, and the classical theorems are also proved at their
+classical regularity, `C²` (finding `F5` of `docs/audit-smooth.md`):
+`CliffordContDiffOn.smoothDirac_smoothDirac_eqOn` and `CliffordContDiffOn.harmonicOnNhd`.  The
+monogenicity predicates `SmoothMonogenicAt` and `SmoothMonogenicOnNhd` remain the `C^∞` notions;
+the `C²` theorems state their hypothesis, `D f = 0` on `Ω`, explicitly.
 
 ## Main results
 
@@ -106,7 +116,9 @@ point and supported inside `Ω`.
 * `SmoothMonogenicOnNhd.smoothLaplacian_eqOn_zero` — monogenic on `Ω` implies Laplacian zero
   on `Ω`, in the library's own Clifford-valued terms;
 * `SmoothMonogenicOnNhd.harmonicOnNhd` — **monogenic on `Ω` implies harmonic on `Ω`**,
-  against mathlib's `InnerProductSpace.HarmonicOnNhd`.
+  against mathlib's `InnerProductSpace.HarmonicOnNhd`;
+* `CliffordContDiffOn.smoothDirac_smoothDirac_eqOn`, `CliffordContDiffOn.harmonicOnNhd`,
+  `harmonicAt_of_cliffordContDiff` — the same at `C²`.
 -/
 
 open scoped ContDiff Topology
@@ -135,6 +147,24 @@ place of `ContDiff`, through the very same coordinate representation. -/
 def CliffordSmoothOn (f : EuclideanPoint n → EuclideanCliffordAlgebra n)
     (Ω : Set (EuclideanPoint n)) : Prop :=
   ContDiffOn ℝ ∞ (cliffordCoordinates f) Ω
+
+/-- A Clifford-valued Euclidean function is `C^k` on `Ω` when its canonical finite coordinate
+representation is `C^k` on `Ω`: `CliffordContDiff` with `ContDiffOn` in place of `ContDiff`, and
+`CliffordSmoothOn` at finite regularity. -/
+def CliffordContDiffOn (k : ℕ) (f : EuclideanPoint n → EuclideanCliffordAlgebra n)
+    (Ω : Set (EuclideanPoint n)) : Prop :=
+  ContDiffOn ℝ k (cliffordCoordinates f) Ω
+
+/-- Local `C^k` regularity on `Set.univ` is global `C^k` regularity. -/
+@[simp]
+theorem cliffordContDiffOn_univ {k : ℕ} :
+    CliffordContDiffOn k f Set.univ ↔ CliffordContDiff k f := by
+  rw [CliffordContDiffOn, contDiffOn_univ, cliffordContDiff_iff]
+
+/-- A function smooth on `Ω` is `C^k` on `Ω` for every finite `k`. -/
+theorem CliffordSmoothOn.cliffordContDiffOn (hf : CliffordSmoothOn f Ω) (k : ℕ) :
+    CliffordContDiffOn k f Ω :=
+  ContDiffOn.of_le hf (by exact_mod_cast le_top)
 
 /-- Unfolding lemma, `Iff.rfl`: `CliffordSmoothAt` *is* `ContDiffAt` of the coordinate
 representation. -/
@@ -189,7 +219,7 @@ vacuously true.
 This is stated rather than merely remarked on because it is the reason local monogenicity is
 *not* defined as `CliffordSmoothOn f Ω ∧ Set.EqOn (smoothDirac f) 0 Ω`: on a singleton such a
 conjunction carries no smoothness whatever, and the `CliffordSmooth` conjunct that finding
-`F4` of `docs/AUDIT-SMOOTH.md` installed to keep `SmoothMonogenic` honest would buy
+`F4` of `docs/audit-smooth.md` installed to keep `SmoothMonogenic` honest would buy
 nothing. -/
 theorem cliffordSmoothOn_singleton (h : EuclideanPoint n → EuclideanCliffordAlgebra n)
     (z : EuclideanPoint n) : CliffordSmoothOn h {z} := by
@@ -251,7 +281,7 @@ germs, `SmoothMonogenicAt.congr_of_eventuallyEq`, and never depends on the singl
 `f x`.
 
 As in the global `SmoothMonogenic`, the smoothness conjunct is load-bearing: `smoothDirac`
-is a total operator (finding `F4` of `docs/AUDIT-SMOOTH.md`), so the equation alone is
+is a total operator (finding `F4` of `docs/audit-smooth.md`), so the equation alone is
 satisfied vacuously by nowhere-differentiable functions.  Unlike a `CliffordSmoothOn`-based
 conjunction it stays load-bearing however small the set gets, `CliffordSmoothAt` being a real
 condition at every point whereas `CliffordSmoothOn` is vacuous on a singleton
@@ -401,15 +431,17 @@ to extend it *near each point*, which a bump-function cut-off does.  Since the t
 operators are local, every global identity then transfers to `Ω` pointwise.
 -/
 
-/-- **A function smooth on an open set agrees near each of its points with a globally
-smooth function.**
+/-- The extension lemma at any regularity `m`, stated on coordinate representations: a
+function whose coordinate representation is `C^m` on an open `Ω` agrees near each point of `Ω`
+with one whose coordinate representation is globally `C^m`.
 
 The extension is `Set.indicator Ω (fun y => φ y • f♭ y)` for a `ContDiffBump` `φ` centred
-at `x` whose support is contained in a ball inside `Ω`: on `Ω` it is smooth because `f♭` is,
+at `x` whose support is contained in a ball inside `Ω`: on `Ω` it is `C^m` because `f♭` is,
 and off the support of `φ` it vanishes identically. -/
-theorem CliffordSmoothOn.exists_cliffordSmooth_eventuallyEq (hf : CliffordSmoothOn f Ω)
-    (hΩ : IsOpen Ω) (hx : x ∈ Ω) :
-    ∃ g : EuclideanPoint n → EuclideanCliffordAlgebra n, CliffordSmooth g ∧ f =ᶠ[𝓝 x] g := by
+theorem exists_contDiff_cliffordCoordinates_eventuallyEq {m : ℕ∞}
+    (hf : ContDiffOn ℝ m (cliffordCoordinates f) Ω) (hΩ : IsOpen Ω) (hx : x ∈ Ω) :
+    ∃ g : EuclideanPoint n → EuclideanCliffordAlgebra n,
+      ContDiff ℝ m (cliffordCoordinates g) ∧ f =ᶠ[𝓝 x] g := by
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 hΩ x hx
   set φ : ContDiffBump x :=
     { rIn := r / 4
@@ -418,14 +450,14 @@ theorem CliffordSmoothOn.exists_cliffordSmooth_eventuallyEq (hf : CliffordSmooth
       rIn_lt_rOut := by linarith } with hφ
   set G : EuclideanPoint n → EuclideanCliffordCoordinates n :=
     Set.indicator Ω (fun y => φ y • cliffordCoordinates f y) with hG
-  have hGsmooth : ContDiff ℝ ∞ G := by
+  have hGsmooth : ContDiff ℝ m G := by
     rw [contDiff_iff_contDiffAt]
     intro y
     by_cases hy : y ∈ Ω
     · have hlocal : G =ᶠ[𝓝 y] fun z => φ z • cliffordCoordinates f z :=
         Filter.eventuallyEq_of_mem (hΩ.mem_nhds hy) fun z hz => Set.indicator_of_mem hz _
       exact ContDiffAt.congr_of_eventuallyEq
-        (φ.contDiff.contDiffAt.smul (hf.cliffordSmoothAt hΩ hy)) hlocal
+        (φ.contDiff.contDiffAt.smul (hf.contDiffAt (hΩ.mem_nhds hy))) hlocal
     · have hout : ∀ z ∉ Metric.closedBall x φ.rOut, G z = 0 := by
         intro z hz
         have hdist : φ.rOut ≤ dist z x := by
@@ -449,11 +481,25 @@ theorem CliffordSmoothOn.exists_cliffordSmooth_eventuallyEq (hf : CliffordSmooth
         (fun y => (euclideanCliffordCoordinateEquiv n).symm (G y)) = G := by
       funext y
       simp
-    rw [cliffordSmooth_iff, hcoord]
+    rw [hcoord]
     exact hGsmooth
   · filter_upwards [φ.eventuallyEq_one, hΩ.mem_nhds hx] with y hy1 hyΩ
     rw [hG, Set.indicator_of_mem hyΩ]
     simp [hy1]
+
+/-- **A function smooth on an open set agrees near each of its points with a globally
+smooth function**: the `C^∞` case of `exists_contDiff_cliffordCoordinates_eventuallyEq`. -/
+theorem CliffordSmoothOn.exists_cliffordSmooth_eventuallyEq (hf : CliffordSmoothOn f Ω)
+    (hΩ : IsOpen Ω) (hx : x ∈ Ω) :
+    ∃ g : EuclideanPoint n → EuclideanCliffordAlgebra n, CliffordSmooth g ∧ f =ᶠ[𝓝 x] g :=
+  exists_contDiff_cliffordCoordinates_eventuallyEq hf hΩ hx
+
+/-- **A function `C^k` on an open set agrees near each of its points with a globally `C^k`
+function**: the finite-regularity case of `exists_contDiff_cliffordCoordinates_eventuallyEq`. -/
+theorem CliffordContDiffOn.exists_cliffordContDiff_eventuallyEq {k : ℕ}
+    (hf : CliffordContDiffOn k f Ω) (hΩ : IsOpen Ω) (hx : x ∈ Ω) :
+    ∃ g : EuclideanPoint n → EuclideanCliffordAlgebra n, CliffordContDiff k g ∧ f =ᶠ[𝓝 x] g :=
+  exists_contDiff_cliffordCoordinates_eventuallyEq hf hΩ hx
 
 /-! ## Local smoothness of the coordinate derivatives -/
 
@@ -493,6 +539,24 @@ theorem CliffordSmoothOn.smoothDirac_smoothDirac_eqOn (hf : CliffordSmoothOn f �
     _ = (-smoothLaplacian f) x := by
         rw [Pi.neg_apply, smoothLaplacian_congr_of_eventuallyEq hfg]
 
+/-- **The Dirac square on an open set at `C²`**: `D² f = -Δ f` on `Ω` for a function only `C²`
+on `Ω` — the classical statement at its classical regularity.  The global
+`smoothDirac_sq_of_cliffordContDiff` is applied to a local `C²` extension and transported back
+by locality. -/
+theorem CliffordContDiffOn.smoothDirac_smoothDirac_eqOn (hf : CliffordContDiffOn 2 f Ω)
+    (hΩ : IsOpen Ω) :
+    Set.EqOn (smoothDirac (smoothDirac f)) (-smoothLaplacian f) Ω := by
+  intro x hx
+  obtain ⟨g, hg, hfg⟩ := hf.exists_cliffordContDiff_eventuallyEq hΩ hx
+  have hdirac : smoothDirac f =ᶠ[𝓝 x] smoothDirac g := by
+    filter_upwards [Filter.Eventually.eventually_nhds hfg] with y hy
+    exact smoothDirac_congr_of_eventuallyEq hy
+  calc smoothDirac (smoothDirac f) x
+      = smoothDirac (smoothDirac g) x := smoothDirac_congr_of_eventuallyEq hdirac
+    _ = -smoothLaplacian g x := by rw [smoothDirac_sq_of_cliffordContDiff hg]; rfl
+    _ = (-smoothLaplacian f) x := by
+        rw [Pi.neg_apply, smoothLaplacian_congr_of_eventuallyEq hfg]
+
 /-! ## Monogenic on `Ω` implies harmonic on `Ω` -/
 
 /-- A function monogenic on an open set has vanishing Laplacian there.  This is the
@@ -516,18 +580,16 @@ theorem SmoothMonogenicOnNhd.smoothLaplacian_eqOn_zero (hf : SmoothMonogenicOnNh
 Harmonicity is stated for the coordinate representation read on mathlib's Euclidean inner
 product space, so the point `y` lives there and the hypothesis is that it corresponds to a
 point of `Ω`. -/
-theorem harmonicAt_of_smoothLaplacian_eqOn_zero (hsmooth : CliffordSmoothOn f Ω)
+theorem harmonicAt_of_smoothLaplacian_eqOn_zero (hf : CliffordContDiffOn 2 f Ω)
     (hΩ : IsOpen Ω) (hlap : Set.EqOn (smoothLaplacian f) 0 Ω)
     {y : EuclideanSpace ℝ (Fin n)} (hy : euclideanSpaceEquiv n y ∈ Ω) :
     InnerProductSpace.HarmonicAt (cliffordCoordinatesL2 f) y := by
   have hpre : IsOpen ((euclideanSpaceEquiv n) ⁻¹' Ω) :=
     hΩ.preimage (euclideanSpaceEquiv n).continuous
   refine ⟨?_, ?_⟩
-  · have hcomp : ContDiffAt ℝ ∞ (cliffordCoordinatesL2 f) y :=
-      ContDiffAt.comp y (hsmooth.cliffordSmoothAt hΩ hy)
-        ((euclideanSpaceEquiv n : EuclideanSpace ℝ (Fin n) →L[ℝ]
-          EuclideanPoint n).contDiff.contDiffAt)
-    exact hcomp.of_le (by simp)
+  · exact ContDiffAt.comp y (ContDiffOn.contDiffAt hf (hΩ.mem_nhds hy))
+      ((euclideanSpaceEquiv n : EuclideanSpace ℝ (Fin n) →L[ℝ]
+        EuclideanPoint n).contDiff.contDiffAt)
   · refine Filter.eventuallyEq_of_mem (hpre.mem_nhds hy) fun z hz => ?_
     have hz' : euclideanSpaceEquiv n z ∈ Ω := hz
     have hlz := hlap hz'
@@ -539,13 +601,14 @@ theorem harmonicAt_of_smoothLaplacian_eqOn_zero (hsmooth : CliffordSmoothOn f Ω
 theorem SmoothMonogenicOnNhd.harmonicAt (hf : SmoothMonogenicOnNhd f Ω) (hΩ : IsOpen Ω)
     {y : EuclideanSpace ℝ (Fin n)} (hy : euclideanSpaceEquiv n y ∈ Ω) :
     InnerProductSpace.HarmonicAt (cliffordCoordinatesL2 f) y :=
-  harmonicAt_of_smoothLaplacian_eqOn_zero ((smoothMonogenicOnNhd_iff_of_isOpen hΩ).1 hf).1 hΩ
+  harmonicAt_of_smoothLaplacian_eqOn_zero
+    (((smoothMonogenicOnNhd_iff_of_isOpen hΩ).1 hf).1.cliffordContDiffOn 2) hΩ
     (hf.smoothLaplacian_eqOn_zero hΩ) hy
 
 /-- **If `f` is monogenic on an open set `Ω`, then `f` is harmonic on `Ω`.**
 
 This is the first theorem of Clifford analysis, and the statement finding `F8` of
-`docs/AUDIT-SMOOTH.md` records the library as having been unable to make.  Harmonicity is
+`docs/audit-smooth.md` records the library as having been unable to make.  Harmonicity is
 mathlib's `InnerProductSpace.HarmonicOnNhd`, applied to the finite real coordinate
 representation of `f` read on `EuclideanSpace ℝ (Fin n)`; the set is the copy of `Ω` in
 that model.
@@ -558,6 +621,35 @@ theorem SmoothMonogenicOnNhd.harmonicOnNhd (hf : SmoothMonogenicOnNhd f Ω) (hΩ
     InnerProductSpace.HarmonicOnNhd (cliffordCoordinatesL2 f)
       ((euclideanSpaceEquiv n) ⁻¹' Ω) :=
   fun _ hy => hf.harmonicAt hΩ hy
+
+/-- **If `f` is `C²` on an open set `Ω` and `D f = 0` there, then `f` is harmonic on `Ω`** —
+the first theorem of Clifford analysis at the regularity mathlib's `HarmonicOnNhd` itself
+requires, closing the local half of finding `F5` of `docs/audit-smooth.md`.  The hypothesis is
+the classical one written out, not a new monogenicity predicate: `SmoothMonogenicOnNhd` stays
+the `C^∞` notion. -/
+theorem CliffordContDiffOn.harmonicOnNhd (hf : CliffordContDiffOn 2 f Ω) (hΩ : IsOpen Ω)
+    (hD : Set.EqOn (smoothDirac f) 0 Ω) :
+    InnerProductSpace.HarmonicOnNhd (cliffordCoordinatesL2 f)
+      ((euclideanSpaceEquiv n) ⁻¹' Ω) := by
+  have hlap : Set.EqOn (smoothLaplacian f) 0 Ω := by
+    intro x hx
+    have hzero : smoothDirac (smoothDirac f) x = 0 := by
+      have hdirac : smoothDirac f =ᶠ[𝓝 x] 0 :=
+        Filter.eventuallyEq_of_mem (hΩ.mem_nhds hx) hD
+      rw [smoothDirac_congr_of_eventuallyEq hdirac, smoothDirac_zero, Pi.zero_apply]
+    have hsq := hf.smoothDirac_smoothDirac_eqOn hΩ hx
+    rw [hzero, Pi.neg_apply, eq_comm, neg_eq_zero] at hsq
+    simpa using hsq
+  exact fun _ hy => harmonicAt_of_smoothLaplacian_eqOn_zero hf hΩ hlap hy
+
+/-- **Monogenic implies harmonic at `C²`, globally**: a `C²` function annihilated by the Dirac
+operator has a harmonic coordinate representation.  The `Ω = Set.univ` case of
+`CliffordContDiffOn.harmonicOnNhd`. -/
+theorem harmonicAt_of_cliffordContDiff (hf : CliffordContDiff 2 f) (hD : smoothDirac f = 0)
+    (y : EuclideanSpace ℝ (Fin n)) :
+    InnerProductSpace.HarmonicAt (cliffordCoordinatesL2 f) y :=
+  CliffordContDiffOn.harmonicOnNhd (cliffordContDiffOn_univ.2 hf) isOpen_univ
+    (fun x _ => congrFun hD x) y (Set.mem_univ _)
 
 /-- The global theorem is the `Ω = Set.univ` case of the local one: nothing was lost in
 passing to the local layer. -/

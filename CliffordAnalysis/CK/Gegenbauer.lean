@@ -9,6 +9,7 @@ import CliffordAnalysis.Polynomial.CliffordHermite
 import CliffordAnalysis.CK.TimeCoefficient
 import CliffordAnalysis.CK.CoefficientDirac
 import CliffordAnalysis.CK.ConjugateDirac
+import CliffordAnalysis.Scalar.Fischer
 
 /-!
 # The CK extension of `x^s P_k` through Gegenbauer polynomials
@@ -277,8 +278,8 @@ theorem gegenbauerNorm_succ {μ : ℝ} (hμ : 0 < μ) (s : ℕ) :
 
 /-! ### Boundary values -/
 
-/-- The spatial squared norm `ρ = ∑ᵢ xᵢ²`. -/
-abbrev spatialRadiusSq (n : ℕ) : MvPolynomial (Fin n) ℝ := ∑ i : Fin n, X i ^ 2
+/-- The spatial squared norm `ρ = ∑ᵢ xᵢ²`: a reducible alias of `scalarRadiusSquared`. -/
+abbrev spatialRadiusSq (n : ℕ) : MvPolynomial (Fin n) ℝ := scalarRadiusSquared n
 
 /-- `G_s^μ` at `x₀ = 0`, term by term. -/
 theorem ckBoundaryScalarEval_ckGegenbauer (μ : ℝ) (s : ℕ) :
@@ -292,7 +293,7 @@ theorem ckBoundaryScalarEval_ckGegenbauer (μ : ℝ) (s : ℕ) :
     Fintype.sum_option, algebraMap_eq]
   refine sum_congr rfl fun l _ => ?_
   rw [map_add, map_sum, map_pow, aeval_X, h0]
-  simp only [map_pow, aeval_X, hs, spatialRadiusSq]
+  simp only [map_pow, aeval_X, hs, spatialRadiusSq, scalarRadiusSquared]
   ring
 
 /-- `G_{2p}^μ(0, ρ) = c_p ρ^p` with `c_p = (−1)^p (μ)_p / p!`. -/
@@ -360,7 +361,7 @@ theorem polynomialRadiusPower_tmul (p : ℕ) (a : EuclideanCliffordAlgebra n)
   | succ p ih =>
       rw [polynomialRadiusPower_succ, ih, polynomialRadiusSquared_tmul]
       congr 1
-      ring
+      simp only [spatialRadiusSq, scalarRadiusSquared]; ring
 
 /-- If the scalar factor is `c ρ^p` at `x₀ = 0`, boundary evaluation multiplies lifted data by
 `c |x|^{2p}`. -/

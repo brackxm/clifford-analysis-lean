@@ -1,0 +1,417 @@
+/-
+Copyright (c) 2026 Michael Brackx. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Michael Brackx
+-/
+
+import Mathlib.RingTheory.Polynomial.Pochhammer
+import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Algebra.Polynomial.Degree.Lemmas
+import Mathlib.Basic.Real.Basic
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Algebra.CharZero.Infinite
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.LinearCombination
+
+/-!
+# The Gegenbauer polynomials `C_k^μ` on the real line
+
+[DSS92, III.1.1, p. 282] starts from the Gegenbauer polynomials on the real line, which it does
+not define, and [DSS92, III.2.2, p. 312] writes the CK extension of `x^s P_k` through them.
+Mathlib has no Gegenbauer polynomials.  This file defines `C_k^μ ∈ ℝ[X]`, for every real `μ`,
+by the three-term recurrence [DLMF, (18.9.1) and Table 18.9.1]
+
+`k C_k^μ = 2(k + μ − 1) X C_{k−1}^μ − (k + 2μ − 2) C_{k−2}^μ`,  `C_0^μ = 1`,  `C_1^μ = 2μ X`
+
+(`gegenbauerPolynomial`, `gegenbauerPolynomial_recurrence`), and proves:
+
+* the coefficients: the coefficient of `t^i` in `C_{i+2j}^μ` is
+  `(−1)^j (μ)_{i+j} 2^i / (j! i!)` and all others vanish (`coeff_gegenbauerPolynomial`), hence
+  the explicit sum [DLMF, (18.5.10)]
+  `C_k^μ(t) = ∑_{j ≤ k/2} (−1)^j (μ)_{k−j} / (j! (k−2j)!) (2t)^{k−2j}`
+  (`gegenbauerPolynomial_eq_sum`), `(μ)_n` being mathlib's `ascPochhammer`;
+* degree at most `k`, leading coefficient `2^k (μ)_k / k!` [DLMF, Table 18.3.1], and degree
+  exactly `k` when `(μ)_k ≠ 0`, e.g. for `μ > 0` (`natDegree_gegenbauerPolynomial`);
+* the parity `C_k^μ(−t) = (−1)^k C_k^μ(t)` [DLMF, Table 18.6.1];
+* the derivative `d/dt C_{k+1}^μ = 2μ C_k^{μ+1}` [DLMF, (18.9.19)];
+* the Gegenbauer differential equation `(1 − t²) y'' − (2μ + 1) t y' + k(k + 2μ) y = 0`
+  [DLMF, Table 18.8.1].
+
+Everything is proved on coefficients, with no hypothesis on `μ`.  The generating function
+is not formalized; orthogonality on `(−1, 1)` is in `Gegenbauer/Orthogonality.lean`.
+
+**The equation in [DSS92, III.2.2, proof of Theorem 2.2.1, p. 313] has a sign error.**  With
+`μ = (m − 1)/2 + k`, so that `2μ + 1 = 2k + m`, the source eliminates to
+`(1 − t²)A'' − (2k + m)tA' − s(2k + s + m − 1)A = 0` and concludes `A = λ C_s^μ`.  The last term
+must be `+ s(s + 2μ) A`: `C_1^μ` does not satisfy the printed equation unless `μ = 0` or
+`μ = −1/2` (`gegenbauerPolynomial_one_not_printedEquation`).  The source's conclusion is
+nevertheless right; it is `ckExtension_polynomialPositionPower_eq_ckGegenbauerExtension`
+(`CK/Gegenbauer.lean`), proved there without the equation.
+
+`CK/GegenbauerClassical.lean` identifies the explicit sum `gegenbauer` of `CK/Gegenbauer.lean`
+with `gegenbauerPolynomial`.
+
+See the reference key in the repository README.
+-/
+
+noncomputable section
+
+open scoped BigOperators
+
+namespace CliffordAnalysis
+
+open Polynomial
+
+/-- **The Gegenbauer polynomial** `C_k^μ ∈ ℝ[X]`, by the three-term recurrence
+`(k + 2) C_{k+2}^μ = 2(k + 1 + μ) X C_{k+1}^μ − (k + 2μ) C_k^μ`, `C_0^μ = 1`, `C_1^μ = 2μ X`
+[DLMF, (18.9.1) and Table 18.9.1]. -/
+def gegenbauerPolynomial (μ : ℝ) : ℕ → ℝ[X]
+  | 0 => 1
+  | 1 => C (2 * μ) * X
+  | k + 2 => C (((k : ℝ) + 2)⁻¹) *
+      (C (2 * ((k : ℝ) + 1 + μ)) * X * gegenbauerPolynomial μ (k + 1) -
+        C ((k : ℝ) + 2 * μ) * gegenbauerPolynomial μ k)
+
+/-- `C_0^μ = 1`. -/
+@[simp]
+theorem gegenbauerPolynomial_zero (μ : ℝ) : gegenbauerPolynomial μ 0 = 1 := rfl
+
+/-- `C_1^μ = 2μ X`. -/
+@[simp]
+theorem gegenbauerPolynomial_one (μ : ℝ) : gegenbauerPolynomial μ 1 = C (2 * μ) * X := rfl
+
+/-- The defining step of the recurrence. -/
+theorem gegenbauerPolynomial_add_two (μ : ℝ) (k : ℕ) :
+    gegenbauerPolynomial μ (k + 2) = C (((k : ℝ) + 2)⁻¹) *
+      (C (2 * ((k : ℝ) + 1 + μ)) * X * gegenbauerPolynomial μ (k + 1) -
+        C ((k : ℝ) + 2 * μ) * gegenbauerPolynomial μ k) := rfl
+
+/-- **The three-term recurrence** [DLMF, (18.9.1) and Table 18.9.1], with `k + 2` for `k`:
+`k C_k^μ = 2(k + μ − 1) X C_{k−1}^μ − (k + 2μ − 2) C_{k−2}^μ`. -/
+theorem gegenbauerPolynomial_recurrence (μ : ℝ) (k : ℕ) :
+    C ((k : ℝ) + 2) * gegenbauerPolynomial μ (k + 2) =
+      C (2 * ((k : ℝ) + 1 + μ)) * X * gegenbauerPolynomial μ (k + 1) -
+        C ((k : ℝ) + 2 * μ) * gegenbauerPolynomial μ k := by
+  rw [gegenbauerPolynomial_add_two, ← mul_assoc, ← C_mul,
+    mul_inv_cancel₀ (by positivity : (k : ℝ) + 2 ≠ 0), C_1, one_mul]
+
+/-! ### Coefficients -/
+
+/-- The recurrence at the constant coefficient. -/
+theorem coeff_gegenbauerPolynomial_add_two_zero (μ : ℝ) (k : ℕ) :
+    (gegenbauerPolynomial μ (k + 2)).coeff 0 =
+      ((k : ℝ) + 2)⁻¹ * (-((k : ℝ) + 2 * μ) * (gegenbauerPolynomial μ k).coeff 0) := by
+  simp only [gegenbauerPolynomial_add_two, coeff_C_mul, coeff_sub, mul_assoc, coeff_X_mul_zero]
+  ring
+
+/-- The recurrence at the coefficient of `t^{i+1}`. -/
+theorem coeff_gegenbauerPolynomial_add_two_succ (μ : ℝ) (k i : ℕ) :
+    (gegenbauerPolynomial μ (k + 2)).coeff (i + 1) =
+      ((k : ℝ) + 2)⁻¹ * (2 * ((k : ℝ) + 1 + μ) * (gegenbauerPolynomial μ (k + 1)).coeff i -
+        ((k : ℝ) + 2 * μ) * (gegenbauerPolynomial μ k).coeff (i + 1)) := by
+  simp only [gegenbauerPolynomial_add_two, coeff_C_mul, coeff_sub, mul_assoc, coeff_X_mul]
+
+/-- **Degree at most `k`**: the coefficients of `C_k^μ` past `t^k` vanish. -/
+theorem coeff_gegenbauerPolynomial_of_lt (μ : ℝ) :
+    ∀ {k i : ℕ}, k < i → (gegenbauerPolynomial μ k).coeff i = 0
+  | 0, i, h => by
+      obtain ⟨i, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
+      simp [coeff_one]
+  | 1, i, h => by
+      obtain ⟨i, rfl⟩ : ∃ j, i = j + 2 := ⟨i - 2, by omega⟩
+      simp
+  | k + 2, i, h => by
+      obtain ⟨i, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩
+      rw [coeff_gegenbauerPolynomial_add_two_succ,
+        coeff_gegenbauerPolynomial_of_lt μ (k := k + 1) (by omega),
+        coeff_gegenbauerPolynomial_of_lt μ (k := k) (by omega)]
+      ring
+
+/-- `C_k^μ` has degree at most `k`. -/
+theorem natDegree_gegenbauerPolynomial_le (μ : ℝ) (k : ℕ) :
+    (gegenbauerPolynomial μ k).natDegree ≤ k :=
+  natDegree_le_iff_coeff_eq_zero.mpr fun _ h => coeff_gegenbauerPolynomial_of_lt μ h
+
+/-- The coefficient of `t^i` in `C_{i+2j}^μ`: `(−1)^j (μ)_{i+j} 2^i / (j! i!)`. -/
+def gegenbauerPolynomialCoeff (μ : ℝ) (i j : ℕ) : ℝ :=
+  (-1) ^ j * (ascPochhammer ℝ (i + j)).eval μ * 2 ^ i / ((j.factorial : ℝ) * (i.factorial : ℝ))
+
+/-- `(μ)_{n+1} = μ (μ + 1)_n`. -/
+theorem eval_ascPochhammer_succ_eq_mul_eval_add_one (n : ℕ) (μ : ℝ) :
+    (ascPochhammer ℝ (n + 1)).eval μ = μ * (ascPochhammer ℝ n).eval (μ + 1) := by
+  rw [ascPochhammer_succ_left, eval_mul, eval_X, eval_comp, eval_add, eval_X, eval_one]
+
+/-- **The coefficient of `t^i` in `C_{i+2j}^μ`** is `(−1)^j (μ)_{i+j} 2^i / (j! i!)`. -/
+theorem coeff_gegenbauerPolynomial_add_two_mul (μ : ℝ) (i j : ℕ) :
+    (gegenbauerPolynomial μ (i + 2 * j)).coeff i = gegenbauerPolynomialCoeff μ i j := by
+  suffices h : ∀ k, ∀ i j, i + 2 * j = k →
+      (gegenbauerPolynomial μ k).coeff i = gegenbauerPolynomialCoeff μ i j from h _ i j rfl
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+  intro i j hk
+  subst hk
+  rcases i with _ | i
+  · rcases j with _ | j
+    · simp [gegenbauerPolynomialCoeff]
+    · rw [show 0 + 2 * (j + 1) = 2 * j + 2 by ring, coeff_gegenbauerPolynomial_add_two_zero,
+        ih (2 * j) (by omega) 0 j (by ring)]
+      simp only [gegenbauerPolynomialCoeff, zero_add, Nat.factorial_zero, Nat.cast_one, mul_one,
+        pow_zero, pow_succ, ascPochhammer_succ_eval, Nat.factorial_succ]
+      push_cast
+      have : (0 : ℝ) < j.factorial := by positivity
+      field_simp
+      ring
+  · rcases j with _ | j
+    · rcases i with _ | i
+      · simp [gegenbauerPolynomialCoeff, mul_comm]
+      · rw [show i + 1 + 1 + 2 * 0 = i + 2 by ring, coeff_gegenbauerPolynomial_add_two_succ,
+          ih (i + 1) (by omega) (i + 1) 0 (by ring),
+          coeff_gegenbauerPolynomial_of_lt μ (k := i) (by omega)]
+        simp only [gegenbauerPolynomialCoeff, add_zero, pow_zero, Nat.factorial_zero,
+          Nat.cast_one, one_mul, pow_succ, ascPochhammer_succ_eval, Nat.factorial_succ]
+        push_cast
+        have : (0 : ℝ) < i.factorial := by positivity
+        field_simp
+        ring
+    · rw [show i + 1 + 2 * (j + 1) = (i + 1 + 2 * j) + 2 by ring,
+        coeff_gegenbauerPolynomial_add_two_succ,
+        ih (i + 1 + 2 * j + 1) (by omega) i (j + 1) (by ring),
+        ih (i + 1 + 2 * j) (by omega) (i + 1) j (by ring)]
+      simp only [gegenbauerPolynomialCoeff]
+      rw [show i + 1 + (j + 1) = (i + j + 1) + 1 by ring, show i + (j + 1) = i + j + 1 by ring,
+        show i + 1 + j = i + j + 1 by ring, ascPochhammer_succ_eval (i + j + 1),
+        Nat.factorial_succ i, Nat.factorial_succ j, pow_succ, pow_succ]
+      push_cast
+      have : (0 : ℝ) < i.factorial := by positivity
+      have : (0 : ℝ) < j.factorial := by positivity
+      field_simp
+      ring
+
+/-- The coefficients of `C_{i+2j+1}^μ` at `t^i` vanish: `C_k^μ` has the parity of `k`. -/
+theorem coeff_gegenbauerPolynomial_add_two_mul_add_one (μ : ℝ) (i j : ℕ) :
+    (gegenbauerPolynomial μ (i + 2 * j + 1)).coeff i = 0 := by
+  suffices h : ∀ k, ∀ i j, i + 2 * j + 1 = k → (gegenbauerPolynomial μ k).coeff i = 0 from
+    h _ i j rfl
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+  intro i j hk
+  subst hk
+  rcases i with _ | i
+  · rcases j with _ | j
+    · simp
+    · rw [show 0 + 2 * (j + 1) + 1 = (2 * j + 1) + 2 by ring,
+        coeff_gegenbauerPolynomial_add_two_zero, ih (2 * j + 1) (by omega) 0 j (by ring)]
+      ring
+  · rw [show i + 1 + 2 * j + 1 = (i + 2 * j) + 2 by ring, coeff_gegenbauerPolynomial_add_two_succ,
+      ih (i + 2 * j + 1) (by omega) i j rfl]
+    rcases j with _ | j
+    · rw [coeff_gegenbauerPolynomial_of_lt μ (k := i + 2 * 0) (by omega)]
+      ring
+    · rw [ih (i + 2 * (j + 1)) (by omega) (i + 1) j (by ring)]
+      ring
+
+/-- **The coefficients of `C_k^μ`**: the coefficient of `t^i` is
+`(−1)^j (μ)_{i+j} 2^i / (j! i!)` when `k = i + 2j`, and `0` otherwise. -/
+theorem coeff_gegenbauerPolynomial (μ : ℝ) (k i : ℕ) :
+    (gegenbauerPolynomial μ k).coeff i =
+      if i ≤ k ∧ Even (k - i) then gegenbauerPolynomialCoeff μ i ((k - i) / 2) else 0 := by
+  rcases lt_or_ge k i with h | h
+  · rw [coeff_gegenbauerPolynomial_of_lt μ h, ite_eq_right (by omega)]
+  obtain ⟨d, rfl⟩ : ∃ d, k = i + d := ⟨k - i, by omega⟩
+  rcases Nat.even_or_odd d with ⟨j, rfl⟩ | ⟨j, rfl⟩
+  · rw [show i + (j + j) = i + 2 * j by ring, coeff_gegenbauerPolynomial_add_two_mul,
+      ite_eq_left ⟨by omega, ⟨j, by omega⟩⟩, show (i + 2 * j - i) / 2 = j by omega]
+  · rw [← add_assoc, coeff_gegenbauerPolynomial_add_two_mul_add_one, ite_eq_right]
+    rintro ⟨-, he⟩
+    rw [show i + 2 * j + 1 - i = 2 * j + 1 by omega] at he
+    exact Nat.not_even_iff_odd.mpr (odd_two_mul_add_one j) he
+
+/-- **The explicit sum** [DLMF, (18.5.10)]:
+`C_k^μ(t) = ∑_{j ≤ k/2} (−1)^j (μ)_{k−j} / (j! (k−2j)!) (2t)^{k−2j}`. -/
+theorem gegenbauerPolynomial_eq_sum (μ : ℝ) (k : ℕ) :
+    gegenbauerPolynomial μ k =
+      ∑ j ∈ Finset.range (k / 2 + 1),
+        C ((-1) ^ j * (ascPochhammer ℝ (k - j)).eval μ /
+            ((j.factorial : ℝ) * ((k - 2 * j).factorial : ℝ))) * (C 2 * X) ^ (k - 2 * j) := by
+  ext i
+  have hterm : ∀ j, (C ((-1) ^ j * (ascPochhammer ℝ (k - j)).eval μ /
+      ((j.factorial : ℝ) * ((k - 2 * j).factorial : ℝ))) * (C 2 * X) ^ (k - 2 * j)).coeff i =
+      if i = k - 2 * j then (-1) ^ j * (ascPochhammer ℝ (k - j)).eval μ /
+        ((j.factorial : ℝ) * ((k - 2 * j).factorial : ℝ)) * 2 ^ (k - 2 * j) else 0 := by
+    intro j
+    rw [mul_pow, ← C_pow, ← mul_assoc, ← C_mul, coeff_C_mul_X_pow]
+  rw [finsetSum_coeff, coeff_gegenbauerPolynomial]
+  simp_rw [hterm]
+  split_ifs with h
+  · obtain ⟨hi, j, hj⟩ := h
+    rw [Finset.sum_eq_single j]
+    · rw [ite_eq_left (by omega), gegenbauerPolynomialCoeff, show (k - i) / 2 = j by omega,
+        show k - j = i + j by omega, show k - 2 * j = i by omega]
+      ring
+    · intro l hl hlj
+      rw [Finset.mem_range] at hl
+      rw [ite_eq_right (by omega)]
+    · intro hj'
+      exact absurd (Finset.mem_range.mpr (by omega)) hj'
+  · refine (Finset.sum_eq_zero fun l hl => ?_).symm
+    rw [Finset.mem_range] at hl
+    rw [ite_eq_right]
+    intro hil
+    exact h ⟨by omega, ⟨l, by omega⟩⟩
+
+/-- **The leading coefficient** [DLMF, Table 18.3.1]: the coefficient of `t^k` in `C_k^μ` is
+`2^k (μ)_k / k!`. -/
+theorem coeff_gegenbauerPolynomial_self (μ : ℝ) (k : ℕ) :
+    (gegenbauerPolynomial μ k).coeff k =
+      2 ^ k * (ascPochhammer ℝ k).eval μ / (k.factorial : ℝ) := by
+  have h := coeff_gegenbauerPolynomial_add_two_mul μ k 0
+  rw [mul_zero, add_zero] at h
+  rw [h, gegenbauerPolynomialCoeff]
+  simp only [pow_zero, one_mul, add_zero, Nat.factorial_zero, Nat.cast_one]
+  ring
+
+/-- **`C_k^μ` has degree exactly `k`** when `(μ)_k ≠ 0`. -/
+theorem natDegree_gegenbauerPolynomial {μ : ℝ} {k : ℕ} (h : (ascPochhammer ℝ k).eval μ ≠ 0) :
+    (gegenbauerPolynomial μ k).natDegree = k := by
+  refine natDegree_eq_of_le_of_coeff_ne_zero (natDegree_gegenbauerPolynomial_le μ k) ?_
+  rw [coeff_gegenbauerPolynomial_self]
+  have : (k.factorial : ℝ) ≠ 0 := by positivity
+  exact div_ne_zero (mul_ne_zero (pow_ne_zero _ two_ne_zero) h) this
+
+/-- The leading coefficient of `C_k^μ` is `2^k (μ)_k / k!` when `(μ)_k ≠ 0`. -/
+theorem leadingCoeff_gegenbauerPolynomial {μ : ℝ} {k : ℕ} (h : (ascPochhammer ℝ k).eval μ ≠ 0) :
+    (gegenbauerPolynomial μ k).leadingCoeff =
+      2 ^ k * (ascPochhammer ℝ k).eval μ / (k.factorial : ℝ) := by
+  rw [leadingCoeff, natDegree_gegenbauerPolynomial h, coeff_gegenbauerPolynomial_self]
+
+/-- For `μ > 0`, `C_k^μ` has degree exactly `k`. -/
+theorem natDegree_gegenbauerPolynomial_of_pos {μ : ℝ} (hμ : 0 < μ) (k : ℕ) :
+    (gegenbauerPolynomial μ k).natDegree = k :=
+  natDegree_gegenbauerPolynomial (ascPochhammer_pos k μ hμ).ne'
+
+/-! ### Parity -/
+
+/-- **Parity** [DLMF, Table 18.6.1]: `C_k^μ(−t) = (−1)^k C_k^μ(t)`. -/
+theorem gegenbauerPolynomial_eval_neg (μ : ℝ) : ∀ (k : ℕ) (t : ℝ),
+    (gegenbauerPolynomial μ k).eval (-t) = (-1) ^ k * (gegenbauerPolynomial μ k).eval t
+  | 0, t => by simp
+  | 1, t => by simp
+  | k + 2, t => by
+      simp only [gegenbauerPolynomial_add_two, eval_mul, eval_sub, eval_C, eval_X]
+      rw [gegenbauerPolynomial_eval_neg μ (k + 1) t, gegenbauerPolynomial_eval_neg μ k t]
+      ring
+
+/-- Parity as a polynomial identity: `C_k^μ(−X) = (−1)^k C_k^μ(X)`. -/
+theorem gegenbauerPolynomial_comp_neg_X (μ : ℝ) (k : ℕ) :
+    (gegenbauerPolynomial μ k).comp (-X) = C ((-1) ^ k) * gegenbauerPolynomial μ k := by
+  refine Polynomial.funext fun t => ?_
+  rw [eval_comp, eval_neg, eval_X, gegenbauerPolynomial_eval_neg, eval_mul, eval_C]
+
+/-! ### The derivative and the differential equation -/
+
+/-- **The derivative** [DLMF, (18.9.19)]: `d/dt C_{k+1}^μ = 2μ C_k^{μ+1}`. -/
+theorem derivative_gegenbauerPolynomial (μ : ℝ) (k : ℕ) :
+    derivative (gegenbauerPolynomial μ (k + 1)) = C (2 * μ) * gegenbauerPolynomial (μ + 1) k := by
+  ext i
+  rw [coeff_derivative, coeff_C_mul, coeff_gegenbauerPolynomial, coeff_gegenbauerPolynomial,
+    show k + 1 - (i + 1) = k - i by omega]
+  by_cases h : i ≤ k ∧ Even (k - i)
+  · rw [ite_eq_left ⟨by omega, h.2⟩, ite_eq_left h]
+    simp only [gegenbauerPolynomialCoeff]
+    rw [show i + 1 + (k - i) / 2 = (i + (k - i) / 2) + 1 by ring,
+      eval_ascPochhammer_succ_eq_mul_eval_add_one, Nat.factorial_succ i, pow_succ]
+    push_cast
+    have : (0 : ℝ) < i.factorial := by positivity
+    have : (0 : ℝ) < ((k - i) / 2).factorial := by positivity
+    field_simp
+  · rw [ite_eq_right (fun h' => h ⟨by omega, h'.2⟩), ite_eq_right h]
+    simp
+
+/-- The coefficient of `t^i` in `(1 − t²) p'' − a t p' + c p` is
+`(i + 2)(i + 1) p_{i+2} + (c − i(i − 1) − a i) p_i`. -/
+theorem coeff_gegenbauerOperator (p : ℝ[X]) (a c : ℝ) (i : ℕ) :
+    ((1 - X ^ 2) * derivative (derivative p) - C a * X * derivative p + C c * p).coeff i =
+      ((i : ℝ) + 2) * ((i : ℝ) + 1) * p.coeff (i + 2) +
+        (c - (i : ℝ) * ((i : ℝ) - 1) - a * i) * p.coeff i := by
+  rw [sub_mul, one_mul, coeff_add, coeff_sub, coeff_sub, mul_assoc, coeff_C_mul, coeff_C_mul,
+    coeff_derivative, coeff_derivative]
+  rcases i with _ | _ | i
+  · simp
+    ring
+  · simp [coeff_X_pow_mul', coeff_derivative]
+    ring
+  · rw [coeff_X_pow_mul', ite_eq_left (by omega), coeff_X_mul, coeff_derivative, coeff_derivative,
+      coeff_derivative, show i + 2 - 2 = i by omega]
+    push_cast
+    ring
+
+/-- **The Gegenbauer differential equation** [DLMF, Table 18.8.1]:
+`(1 − t²) y'' − (2μ + 1) t y' + k(k + 2μ) y = 0` for `y = C_k^μ`. -/
+theorem gegenbauerPolynomial_differentialEquation (μ : ℝ) (k : ℕ) :
+    (1 - X ^ 2) * derivative (derivative (gegenbauerPolynomial μ k)) -
+        C (2 * μ + 1) * X * derivative (gegenbauerPolynomial μ k) +
+        C ((k : ℝ) * (k + 2 * μ)) * gegenbauerPolynomial μ k = 0 := by
+  ext i
+  rw [coeff_gegenbauerOperator, coeff_zero]
+  rcases lt_or_ge k i with h | h
+  · rw [coeff_gegenbauerPolynomial_of_lt μ h, coeff_gegenbauerPolynomial_of_lt μ (by omega)]
+    ring
+  obtain ⟨d, rfl⟩ : ∃ d, k = i + d := ⟨k - i, by omega⟩
+  rcases Nat.even_or_odd d with ⟨j, rfl⟩ | ⟨j, rfl⟩
+  · rw [show i + (j + j) = i + 2 * j by ring, coeff_gegenbauerPolynomial_add_two_mul]
+    rcases j with _ | j
+    · rw [coeff_gegenbauerPolynomial_of_lt μ (by omega)]
+      push_cast
+      ring
+    · rw [show i + 2 * (j + 1) = (i + 2) + 2 * j by ring, coeff_gegenbauerPolynomial_add_two_mul]
+      simp only [gegenbauerPolynomialCoeff]
+      rw [show i + 2 + j = (i + j + 1) + 1 by ring, show i + (j + 1) = i + j + 1 by ring,
+        ascPochhammer_succ_eval (i + j + 1), Nat.factorial_succ (i + 1), Nat.factorial_succ i,
+        Nat.factorial_succ j, pow_succ, pow_succ]
+      push_cast
+      have : (0 : ℝ) < i.factorial := by positivity
+      have : (0 : ℝ) < j.factorial := by positivity
+      field_simp
+      ring
+  · rw [← add_assoc, coeff_gegenbauerPolynomial_add_two_mul_add_one]
+    rcases j with _ | j
+    · rw [coeff_gegenbauerPolynomial_of_lt μ (by omega)]
+      ring
+    · rw [show i + 2 * (j + 1) + 1 = (i + 2) + 2 * j + 1 by ring,
+        coeff_gegenbauerPolynomial_add_two_mul_add_one]
+      ring
+
+/-- The differential equation at a point: `(1 − t²) y''(t) − (2μ + 1) t y'(t) + k(k + 2μ) y(t) = 0`
+for `y = C_k^μ`. -/
+theorem gegenbauerPolynomial_differentialEquation_eval (μ : ℝ) (k : ℕ) (t : ℝ) :
+    (1 - t ^ 2) * (derivative (derivative (gegenbauerPolynomial μ k))).eval t -
+        (2 * μ + 1) * t * (derivative (gegenbauerPolynomial μ k)).eval t +
+        (k : ℝ) * (k + 2 * μ) * (gegenbauerPolynomial μ k).eval t = 0 := by
+  have h := congrArg (eval t) (gegenbauerPolynomial_differentialEquation μ k)
+  simpa only [eval_add, eval_sub, eval_mul, eval_one, eval_pow, eval_X, eval_C, eval_zero] using h
+
+/-- **The sign in [DSS92, III.2.2, proof of Theorem 2.2.1, p. 313].**  The source's equation
+`(1 − t²)A'' − (2k + m)tA' − s(2k + s + m − 1)A = 0`, in terms of `μ = (m − 1)/2 + k`, is
+`(1 − t²)A'' − (2μ + 1)tA' − s(s + 2μ)A = 0`; for `s = 1` it is not satisfied by `A = C_1^μ`
+unless `μ = 0` or `2μ + 1 = 0`. -/
+theorem gegenbauerPolynomial_one_not_printedEquation {μ : ℝ} (hμ : μ ≠ 0)
+    (hμ' : 2 * μ + 1 ≠ 0) :
+    (1 - X ^ 2) * derivative (derivative (gegenbauerPolynomial μ 1)) -
+        C (2 * μ + 1) * X * derivative (gegenbauerPolynomial μ 1) -
+        C ((1 : ℝ) * (1 + 2 * μ)) * gegenbauerPolynomial μ 1 ≠ 0 := by
+  intro h
+  have h1 := congrArg (fun p => p.coeff 1) h
+  simp only [gegenbauerPolynomial_one, derivative_C_mul_X, derivative_C, mul_zero,
+    coeff_sub, coeff_zero] at h1
+  rw [mul_assoc, coeff_C_mul, coeff_X_mul, coeff_C_zero, ← mul_assoc, coeff_C_mul,
+    coeff_C_mul_X] at h1
+  simp only [↓reduceIte] at h1
+  have : μ * (2 * μ + 1) = 0 := by linarith
+  rcases mul_eq_zero.mp this with h0 | h0
+  · exact hμ h0
+  · exact hμ' h0
+
+end CliffordAnalysis

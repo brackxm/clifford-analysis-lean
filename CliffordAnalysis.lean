@@ -5,6 +5,7 @@ Authors: Michael Brackx
 -/
 
 import CliffordAnalysis.Algebra.InternalDirectSum
+import CliffordAnalysis.Analysis.Auxiliary
 import CliffordAnalysis.Operators.Monogenic
 import CliffordAnalysis.Euclidean.DiracSquare
 import CliffordAnalysis.Euclidean.MonomialProduct
@@ -29,6 +30,7 @@ import CliffordAnalysis.Polynomial.ProjectionStructure
 import CliffordAnalysis.Polynomial.ProjectionFischer
 import CliffordAnalysis.Polynomial.MonogenicDimension
 import CliffordAnalysis.Polynomial.FischerDirectSum
+import CliffordAnalysis.Polynomial.Almansi
 import CliffordAnalysis.Polynomial.HarmonicDimension
 import CliffordAnalysis.Polynomial.RightModule
 import CliffordAnalysis.Polynomial.RightDirac
@@ -36,6 +38,7 @@ import CliffordAnalysis.Polynomial.RightFischerDirectSum
 import CliffordAnalysis.Polynomial.TwoSided
 import CliffordAnalysis.Polynomial.PositionPowerDirac
 import CliffordAnalysis.Polynomial.CliffordHermite
+import CliffordAnalysis.Polynomial.CliffordGegenbauer
 import CliffordAnalysis.Polynomial.Angular
 import CliffordAnalysis.Polynomial.AngularSpectrum
 import CliffordAnalysis.Polynomial.FischerInner
@@ -76,9 +79,18 @@ import CliffordAnalysis.CK.FueterExpansion
 import CliffordAnalysis.CK.FueterRightBasis
 import CliffordAnalysis.CK.FueterClassical
 import CliffordAnalysis.CK.GeneratingFunction
+import CliffordAnalysis.CK.PlaneWave
 import CliffordAnalysis.CK.HarmonicScalarPart
 import CliffordAnalysis.CK.PositionPowerExtension
 import CliffordAnalysis.CK.Gegenbauer
+import CliffordAnalysis.CK.GegenbauerClassical
+import CliffordAnalysis.CK.FueterSce
+import CliffordAnalysis.CK.Sommen
+import CliffordAnalysis.Axial.Realization
+import CliffordAnalysis.Axial.RealizationIntertwining
+import CliffordAnalysis.CK.ConjugateHarmonic
+import CliffordAnalysis.CK.ConjugatePotential
+import CliffordAnalysis.CK.RieszSystem
 import CliffordAnalysis.CK.Polarization.NoncommutativePowerSum
 import CliffordAnalysis.CK.Polarization.FueterPairPrelude
 import CliffordAnalysis.CK.Polarization.FueterPairContexts
@@ -105,20 +117,59 @@ import CliffordAnalysis.Smooth.LinearSubstitution
 import CliffordAnalysis.Smooth.Inversion
 import CliffordAnalysis.Smooth.SphereReflection
 import CliffordAnalysis.Smooth.Rodrigues
+import CliffordAnalysis.Smooth.HermiteOrthogonality
 import CliffordAnalysis.Smooth.Euler
 import CliffordAnalysis.Smooth.ScaleInvariantHarmonic
+import CliffordAnalysis.Axial.Basic
+import CliffordAnalysis.Axial.FueterSce
+import CliffordAnalysis.Axial.Sommen
+import CliffordAnalysis.Axial.FueterSceLocal
+import CliffordAnalysis.Axial.Domain
+import CliffordAnalysis.Axial.SpecialOrthogonal
 import CliffordAnalysis.Distribution.Basic
 import CliffordAnalysis.Distribution.Dirac
+import CliffordAnalysis.Distribution.RightDirac
+import CliffordAnalysis.Distribution.FundamentalSolution
 import CliffordAnalysis.Spherical.Restriction
 import CliffordAnalysis.Spherical.Harmonics
 import CliffordAnalysis.Spherical.HomogeneousMonogenic
 import CliffordAnalysis.Spherical.OuterMonogenic
+import CliffordAnalysis.Spherical.Kelvin
+import CliffordAnalysis.Spherical.Polar
+import CliffordAnalysis.Spherical.SphereIntegral
+import CliffordAnalysis.Spherical.RadialIntegrability
+import CliffordAnalysis.Spherical.HermiteNorm
+import CliffordAnalysis.Spherical.Completeness
+import CliffordAnalysis.Spherical.Orthogonality
+import CliffordAnalysis.Spherical.Rotation
+import CliffordAnalysis.Spherical.HilbertSum
+import CliffordAnalysis.Spherical.HilbertSumActions
+import CliffordAnalysis.Spherical.OmegaMultiplication
+import CliffordAnalysis.Spherical.Zonal
+import CliffordAnalysis.Spherical.Moments
+import CliffordAnalysis.Spherical.MeanValue
+import CliffordAnalysis.Spherical.ZonalCircle
+import CliffordAnalysis.Spherical.Dirichlet
+import CliffordAnalysis.Spherical.LaplaceBeltrami
+import CliffordAnalysis.Spherical.LaplaceBeltramiSphere
+import CliffordAnalysis.Spherical.FunkHecke
+import CliffordAnalysis.Spherical.FunkHeckeContinuous
 import CliffordAnalysis.Scalar.FischerDirectSum
 import CliffordAnalysis.Scalar.FischerInner
 import CliffordAnalysis.Scalar.FischerOrthogonal
 import CliffordAnalysis.Scalar.FischerOperator
 import CliffordAnalysis.Scalar.Fischer
-import CliffordAnalysis.Scalar.Harmonic
+import CliffordAnalysis.Smooth.ScalarHarmonic
+import CliffordAnalysis.Scalar.HarmonicBasis
+import CliffordAnalysis.Scalar.Almansi
+import CliffordAnalysis.Scalar.FischerTheorem
+import CliffordAnalysis.Scalar.LaplacianSurjective
+import CliffordAnalysis.Gegenbauer.Basic
+import CliffordAnalysis.Gegenbauer.Orthogonality
+import CliffordAnalysis.Ball.CliffordGegenbauerOrthogonality
+import CliffordAnalysis.Gegenbauer.Completeness
+import CliffordAnalysis.Gegenbauer.Rodrigues
+import CliffordAnalysis.Ball.CliffordGegenbauerCompleteness
 import CliffordAnalysis.Examples.Dimension
 import CliffordAnalysis.Examples.Fueter
 import CliffordAnalysis.Examples.ScalarFischer
@@ -132,6 +183,10 @@ import CliffordAnalysis.Examples.CliffordHermite
 import CliffordAnalysis.Examples.MonomialProduct
 import CliffordAnalysis.Examples.Angular
 import CliffordAnalysis.Examples.ConjugateDirac
+import CliffordAnalysis.Examples.FueterSce
+import CliffordAnalysis.Examples.Sommen
+import CliffordAnalysis.Examples.HermiteNorm
+import CliffordAnalysis.Examples.CliffordGegenbauer
 
 /-!
 # Clifford Analysis
@@ -206,7 +261,9 @@ Laplacian, hence a harmonic polynomial is orthogonal to every multiple of `|x|^2
 iterating the adjointness against the radial Laplacian identity `Δ(|x|^{2(m+1)}H) = c·|x|^{2m}H`
 makes the radial-harmonic pieces pairwise orthogonal; `Scalar/FischerOperator.lean` constructs
 `p(d)` by substituting the coordinate derivations for the variables in the commutative algebra
-they generate, and proves `<p,q> = (p(d)q)(0)`.  `Polynomial/FischerInner.lean` then builds
+they generate, and proves `<p,q> = (p(d)q)(0)`.  `Scalar/FischerTheorem.lean` makes `p ↦ p(d)` adjoint to
+multiplication by `p` and proves Fischer's theorem: for `p ≠ 0` homogeneous, every polynomial is
+uniquely `p q + h` with `p(d)h = 0`, the scalar Fischer splitting being the case `p = |x|^2`.  `Polynomial/FischerInner.lean` then builds
 the Clifford-valued form `<a⊗p, b⊗q> = <p,q>·(conj a)b` from the Clifford conjugation: it is
 sesquilinear for the right module structure, conjugate-symmetric, `X_i` is adjoint to `d_i` and
 each generator is skew-adjoint, so the position operator is adjoint to `-D` and a monogenic
@@ -265,6 +322,10 @@ non-triviality results did not cover.
 `Polynomial/FischerDirectSum.lean` states the classical Fischer decomposition as one of
 *submodules*: the pieces `Xˢ M_{d-s}` are independent and span the degree-`d` homogeneous
 polynomials, which is the graded direct sum the one-step splitting did not give.
+`Polynomial/Almansi.lean` reads that decomposition through `D(x^{t+1}M) = -κ(t+1) x^t M` to get
+Almansi's theorem for the Dirac operator: `D^m f = 0` exactly when `f = ∑_{j<m} x^j g_j` with
+every `g_j` monogenic, uniquely, i.e. `ker D^m = ⨁_{j<m} x^j · ker D`; `Scalar/Almansi.lean` does
+the same for the Laplacian, `ker Δ^m = ⨁_{j<m} |x|^{2j} · ker Δ`.
 
 `Spherical/Restriction.lean` restricts Clifford polynomials to the unit sphere `S^{n-1}` of
 mathlib's Euclidean inner-product model and proves that restriction is injective on each
@@ -282,9 +343,153 @@ with the classical dimension and the familiar values `2k+1` on `S²` and `2` on 
 constant for `n ≥ 2` — proved by a single integration by parts on `ℝⁿ` against a radial cut-off;
 `Spherical/HomogeneousMonogenic.lean` turns it, by induction on the degree through Euler's
 identity, into a removable-singularity theorem for homogeneous monogenics of natural degree.
-For `n = 1` the converse fails, and a witness is proved.  Nothing measure-theoretic about the
-sphere is formalized: no surface measure, no `L²`, no orthogonality, no Laplace-Beltrami
-operator.
+For `n = 1` the converse fails, and a witness is proved.  `Spherical/Kelvin.lean` does the harmonic
+side: `Δ(|x|^a h) = |x|^a Δh + a(a + n − 2 + 2k)|x|^{a−2} h` for `h` homogeneous of real degree
+`k`, so the *outer spherical harmonics* `|x|^{2−n−2k} h_k` are harmonic off the origin, with the
+dimension of `H_k` for `n ≥ 1`; and the Kelvin transform `K[u](x) = |x|^{2−n} u(x/|x|²)`, an
+involution with `Δ(K u) = |x|⁻⁴ K(Δu)` in every dimension, preserves harmonicity on open sets off
+the origin and satisfies `I* f = (x/|x|²) K[f]`.  `Spherical/Polar.lean` puts mathlib's
+surface measure on that sphere, with its area `2π^{n/2}/Γ(n/2)`, and proves polar integration
+on `ℝⁿ`, `∫ f = ∫₀^∞ r^{n−1} ∫_{S^{n−1}} f(rω) dσ(ω) dr`, with the factorization of a homogeneous
+function against a radial weight.  `Spherical/SphereIntegral.lean` integrates Clifford-valued
+functions against that measure, defines the `L²(σ)` pairings `∫ f̄ g dσ` and `∫ [f̄ g]₀ dσ` (the
+real one positive definite on continuous functions), and shows that the Gaussian inner product
+of homogeneous polynomials of degrees `k`, `l` is `2^{(n+k+l)/2−1} Γ((n+k+l)/2)` times their
+sphere pairing; `Spherical/HermiteNorm.lean` reads the Clifford–Hermite norm recursion through it:
+`⟨H_s M, H_s M⟩ = 2^{s+a−1} ⌊s/2⌋! Γ(⌈s/2⌉ + a) ∫ M̄ M dσ` for `M ∈ M⁺(k)`, `a = k + n/2`.
+`Spherical/RadialIntegrability.lean` adds the ball-restricted radial integrability criterion
+and the local integrability of `|x|^s` for `s > −n`, and the fundamental solution below is built
+on it and on polar integration.  `Spherical/Completeness.lean` proves completeness: by
+Stone–Weierstrass and the Fischer decomposition with `|x|² = 1` on the sphere, finite sums of
+spherical harmonics are dense in `C(S^{n−1})` and in `L²(σ)`, and finite sums of spherical
+monogenics `M_k` and their position images `ω M_k` are dense in the Clifford-valued
+(coordinatewise) `C(S^{n−1})` and `L²(σ)`, for every `n`.  `Spherical/Orthogonality.lean` reads
+Gaussian orthogonality through the bridge: spherical monogenics, Clifford-valued spherical
+harmonics and classical real spherical harmonics of different degrees are orthogonal in
+`L²(S^{n−1})`, and so are the two pieces `M_k` and `x M_{k−1}` of `H_k`; with completeness,
+`L²(S^{n−1}) = ⨁̂ H_k` as a Hilbert sum.  `Spherical/Rotation.lean` proves `σ` invariant under
+`O(n)` and lets `O(n)` act on polynomials by `p ↦ p ∘ A⁻¹`, preserving each `H_k` since `Δ`
+commutes with orthogonal changes of variables, and on `L²(σ)` unitarily, preserving each
+`H_k`; the `Spin` action `s f(s̄ x s)` preserves `M_k` and is unitary for the sphere pairings.
+`Spherical/HilbertSum.lean` draws the consequences of the Hilbert sum: Parseval and the unique
+expansion `f = ∑ S(k) f` in `L²(σ)`; the Clifford-valued `L²(σ; Cl_{0,n})` with the Euclidean
+coordinate norm, whose inner product is `∫ [f̄ g]₀ dσ`, as the Hilbert sums `⨁̂ (M_k ⊕ ω M_k)` and
+`⨁̂ (M_k ⊕ ω M_{k−1})`, with Parseval for the monogenic projections; and, through
+`I* f(ω) = ω f(ω)` on the sphere, `ω M_k` as the restrictions of the outer spherical monogenics
+for `n ≥ 2`.  `Spherical/Zonal.lean` builds the reproducing kernel `Z_k(ω, η)` of `H_k`
+(`∑ⱼ Yⱼ(ω) Yⱼ(η)` for any orthonormal basis, `∫ Z_k(ω, η) f(η) dσ(η) = (S(k) f)(ω)`, rotation
+invariant, `Z_k(ω, ω) = dim H_k / σ(S^{n−1})`), proves that it depends only on `⟨ω, η⟩`, and for
+`n ≥ 3` the addition theorem `Z_k(ω, η) = (2k + n − 2)/((n − 2) σ(S^{n−1})) C_k^{(n−2)/2}(⟨ω, η⟩)`
+(Chebyshev for `n = 2`), through the Gegenbauer differential equation;
+`Spherical/ZonalCircle.lean` proves the uniqueness of the zonal harmonic `T_k(⟨ω, ξ⟩)` on `S¹`.
+`Spherical/FunkHecke.lean` proves the Funk–Hecke formula `∫ F(⟨ω, η⟩) Y(ω) dσ(ω) = λ_k(F) Y(η)`
+for continuous `F` and `Y ∈ H_k`, every `n`, the expansion `F(⟨ω, η⟩) = ∑ λ_k(F) Z_k(ω, η)` for
+polynomial `F`, and, for `n ≥ 3` (Chebyshev for `n = 2`), `λ_k(F)` as a sphere integral against
+`C_k^μ(⟨ω, η⟩)` and, for polynomial `F`, as
+`σ(S^{n−2}) ∫_{−1}^{1} F(t) C_k^μ(t)/C_k^μ(1) (1 − t²)^{(n−3)/2} dt` through the pushforward of `σ`
+under `ω ↦ ⟨ω, η⟩`.
+`Spherical/FunkHeckeContinuous.lean` extends the pushforward to continuous functions by
+Weierstrass and proves it as an identity of measures: for `n ≥ 2` the image of `σ` under
+`ω ↦ ⟨ω, η⟩` is `σ(S^{n−2}) (1 − t²)^{(n−3)/2} dt` on `[−1, 1]`; hence the one-variable form of
+`λ_k(F)` for every `F` continuous on `[−1, 1]`.
+`Spherical/Moments.lean` integrates polynomials over the sphere: the moments
+`∫ ω^α dσ = 2 ∏ Γ((αᵢ+1)/2) / Γ((|α|+n)/2)` (all `αᵢ` even; `0` otherwise), from Gaussian integrals
+computed by Fubini and by polar coordinates; the mean-value property `∫ h(rω) dσ = σ(S^{n−1}) h(0)`
+for real, Clifford-valued harmonic and monogenic polynomials; and Pizzetti's formula
+`∫ p dσ = σ(S^{n−1}) ∑ Δʲp(0) / (2ʲ j! n(n+2)⋯(n+2j−2))`.  `Spherical/MeanValue.lean` translates:
+`∫ h(c + rω) dσ(ω) = σ(S^{n−1}) h(c)` at every centre, and `∫_{B(c,r)} h = vol B(c, r) · h(c)` over
+Euclidean balls by polar coordinates, for real, Clifford-valued harmonic and monogenic polynomials.
+`Spherical/Dirichlet.lean` solves the Dirichlet problem for harmonic polynomials on the unit ball:
+restriction to `S^{n−1}` is a linear isomorphism from the harmonic polynomials onto the
+restrictions of all polynomials (`0 < n`), the solution has degree at most that of the data and
+its degree-`k` component is the degree-`k` harmonic Fischer part of the data; and a real harmonic
+polynomial attains its maximum and minimum over the closed ball on the sphere.
+`Spherical/HilbertSumActions.lean` lets `Spin` and `O(n)` act unitarily on `L²(σ; Cl_{0,n})`,
+`Spin` commuting with `P(k)` and `Q(k)`; proves the Clifford-valued Parseval identity; and shows
+that on restricted polynomials the projections are the polynomial Fischer pieces, so that
+`P(k) = (k + m − 1 − Γ)/(2k + m − 1) S(k)` there.  `Spherical/OmegaMultiplication.lean` builds
+multiplication by `ω` as a unitary operator `Ω` of `L²(σ; Cl_{0,n})`, with `Ω² = −1`, exchanging
+`M_k` and `ω M_k`, so that `Q(k) = −Ω P(k) Ω`.  `Spherical/LaplaceBeltrami.lean` defines the
+Laplace–Beltrami operator on real and Clifford-valued polynomials by `|x|² Δ = E(E + n − 2) + Δ_S`,
+proves `Δ_S = ((n − 2) − Γ) Γ` from the operator relations, and shows `Δ_S` commutes with `|x|²`,
+`E` and `O(n)`, is diagonal in the scalar Fischer decomposition with eigenvalue `−k(k + n − 2)` on
+`|x|^{2j} H_k`, and so makes the spherical harmonics of degree `k` eigenfunctions after
+restriction.  `Spherical/LaplaceBeltramiSphere.lean` shows that `(Δ_S p)|_S` depends only on
+`p|_S`, so `Δ_S` is a linear operator on the restrictions of polynomials to `S^{n−1}`; there it has
+eigenvalue `−k(k + n − 2)` on the spherical harmonics of degree `k`, whose restrictions are for
+`n ≥ 2` exactly its eigenspaces, commutes with `O(n)`, and is symmetric and nonpositive for the
+sphere pairing.  There is no Laplace–Beltrami or spherical Dirac operator on `L²(σ)`; `Γ` acts
+on polynomials and `Δ_S` on polynomials and their restrictions.
+
+`Gegenbauer/Basic.lean` defines the one-variable Gegenbauer polynomials `C_k^μ`, which mathlib
+lacks, by their three-term recurrence for every real `μ`, and proves the explicit sum, the degree
+and leading coefficient, the parity, `d/dt C_{k+1}^μ = 2μ C_k^{μ+1}` and the Gegenbauer
+differential equation; `CK/GegenbauerClassical.lean` identifies them with the explicit sum through
+which `CK/Gegenbauer.lean` writes `CK(x^s P_k)`.  `Gegenbauer/Orthogonality.lean` proves,
+for `μ > −1/2`, their orthogonality on `[−1, 1]` for the weight `(1 − t²)^{μ − 1/2}` and, for
+`μ ≠ 0`, the closed-form norms `2^{1−2μ} π Γ(k + 2μ)/((k + μ) Γ(μ)² k!)`.
+`Polynomial/CliffordGegenbauer.lean` defines the Clifford–Gegenbauer polynomials of [DSS92,
+III.1.1] algebraically, `C^α_{s+1}(f) = D_α C^{α+1}_s(f)` with `D_α = −2(α + 1) x + (1 + x²) ∂`,
+and proves, for `M ∈ M⁺(k)`, their closed form as polynomials in `x` times `M` with coefficients
+depending on `n + 2k` only (the dimension shift), and `∂ C^α_{s+1}(M) = K_α(s + 1) C^{α+1}_s(M)`.
+`Ball/CliffordGegenbauerOrthogonality.lean` puts the weight `(1 − |x|²)^α`, `α > −1`, on the
+unit ball: the pairing of homogeneous polynomials is `(1/2) B((n + k + l)/2, α + 1)` times their
+sphere pairing, `D_α` is adjoint to `∂` for all polynomials — with no divergence theorem, through
+the Gaussian pairing — and the `C^α_s(M_k)` are orthogonal, with closed-form norms.
+`Gegenbauer/Completeness.lean` proves that the one-variable `C_k^μ` are complete: for
+`μ > −1/2`, `μ ≠ 0`, the normalized `C_k^μ` form a Hilbert basis of
+`L²([−1, 1], (1 − t²)^{μ − 1/2} dt)`, by Weierstrass and the density of continuous functions;
+and `C_k^{1/2}(t)` is mathlib's shifted Legendre polynomial at `(1 − t)/2`.
+`Gegenbauer/Rodrigues.lean` proves Rodrigues' formula
+`(−2)^k (μ + 1/2)_k k! (1 − t²)^{μ−1/2} C_k^μ(t) = (2μ)_k d^k/dt^k (1 − t²)^{k+μ−1/2}` on
+`(−1, 1)` for every real `μ`, divided out wherever `(μ + 1/2)_k ≠ 0`; its polynomial form for
+`μ = m + 1/2`, Legendre's `P_k = (2^k k!)⁻¹ d^k/dt^k (t² − 1)^k` and the Chebyshev case
+`d^k/dt^k (1 − t²)^{k−1/2} = (−2)^k (1/2)_k (1 − t²)^{−1/2} T_k`; `d^j/dt^j C_{k+j}^μ = 2^j (μ)_j
+C_k^{μ+j}`; and the Rodrigues and derivative formulas of [BDS82, 11.1.2].
+`Ball/CliffordGegenbauerCompleteness.lean` builds `L²(B(1); (1 − |x|²)^α; Cl_{0,n})` as a Hilbert
+space, whose inner product on polynomials is the scalar part of the ball pairing, proves the
+polynomials dense in it and, by the Fischer decomposition and the triangular closed form, that the
+`C^α_s(M_k)` span them; so for `0 < n`, `α > −1` the spaces `C^α_s(M_k)` form a Hilbert sum
+[DSS92, III.1.1.5, Theorem 1].
+
+`CK/ConjugateHarmonic.lean` shows that `D` is onto the Clifford polynomials for `0 < n`, gives
+monogenic and harmonic `x₀`-primitives, and so makes every harmonic polynomial on `ℝ^{n+1}`,
+`n ≥ 1`, the scalar part of a monogenic *paravector-valued* polynomial `D̄h`.
+
+`CK/FueterSce.lean` proves Sce's form of Fueter's theorem for the powers `(x₀ + x)^k`: for odd
+`n = 2m + 1`, `Δ_{n+1}^m (x₀ + x)^k` is CK-monogenic, by Sce's radial recursion carried out on the
+coefficient arrays of the axial monomials `x₀^a x^b`; `Examples/FueterSce.lean` shows
+`Δ(x₀ + x)^3 ≠ 0` for `n = 3`.  `CK/Sommen.lean` proves Sommen's generalization [Som00,
+Theorem 1]: for `P_k` homogeneous monogenic of degree `k`, `Δ_{n+1}^{k+m} [(x₀ + x)^j P_k]` is
+CK-monogenic, since on the arrays of `x₀^a x^b P_k` the Laplacian is the axial one of dimension
+`n + 2k`; in closed form it is a nonzero multiple of `CK(x^s P_k)`, and
+`Examples/Sommen.lean` exhibits a nonzero instance with `k = 1`, `n = 3`.
+`Axial/Basic.lean` begins the analytic form: on `ℝ × ℝⁿ` it defines the smooth operators
+`∂₀ ± D` and `Δ_{n+1}`, and the axial functions `a(x₀, |x|²) + x b(x₀, |x|²)`, smooth across the
+axis whenever `a` and `b` are, on which the operators act by explicit formulas in `a`, `b` and
+their partial derivatives; `Axial/Realization.lean` checks the formulas for `∂₀ + D` and
+`Δ_{n+1}` against the index shifts of `CK/FueterSce.lean` on the axial monomials.
+`Axial/FueterSce.lean` proves the analytic Fueter–Sce theorem on them [DDG23, Theorem 3.2]: for
+odd `n = 2m + 1` and smooth `a`, `b` with `a(x₀, r²) + i r b(x₀, r²)` holomorphic in `x₀ + ir`,
+`Δ_{n+1}^m (a(x₀, |x|²) + x b(x₀, |x|²))` is monogenic on all of `ℝ^{n+1}`, and equals
+`4^m m! (∂_s^m a + x ∂_s^m b)`, by Sce's recursion run on the coefficient pair: `∂_s` raises the
+weight of an axial Cauchy–Riemann system by two, and weight `n` is monogenicity.
+`Axial/Sommen.lean` carries a right factor along: for `Q` smooth monogenic with
+`E Q = k Q`, the operators act on `(a + x b) Q` as on axial functions in dimension `n + 2k`, so
+`Δ_{n+1}^{k+m} [(a + x b) P_k]` is monogenic and equals `4^{k+m} (k+m)! (∂_s^{k+m} a +
+x ∂_s^{k+m} b) P_k` — Sommen's theorem [Som00, Theorem 1] for smooth axial data.
+`Axial/FueterSceLocal.lean` proves both theorems on the axially symmetric open sets
+`{(x₀, x) : (x₀, |x|²) ∈ U}`, for `a`, `b` smooth on the open set `U` with the Cauchy–Riemann
+equations on `U` only, with local monogenicity in `ℝ^{n+1}` (`SmoothCKMonogenicOnNhd`) defined
+as `Smooth/Local.lean` defines it in `ℝⁿ`.  `Axial/Domain.lean` shows that these sets are
+exactly the open sets invariant under `O(n)` acting on `x` — `O(n)` is transitive on spheres —
+and restates both theorems on every such set; `Axial/SpecialOrthogonal.lean` shows that
+`SO(n)` suffices for `n ≠ 1`, and not for `n = 1`.
+`Axial/RealizationIntertwining.lean` connects the two sides on all of `ℝ^{n+1}`: the realization
+of every CK polynomial is smooth, carries `∂₀`, `D`, `∂₀ ± D` and `Δ_{n+1}` to their smooth
+counterparts, and is injective, so smooth monogenicity of the realization is CK-monogenicity;
+realizing `(x₀ + x)^k` as the axial function of the holomorphic `z^k`, the polynomial Fueter–Sce
+and Sommen theorems follow again from the smooth ones.
 
 `CK/Symmetrized.lean` supplies the *classical* Fueter polynomial — the symmetrized ambient
 product of the degree-one Fueter variables — with the ambient-product Leibniz calculus it needs,
@@ -297,11 +502,28 @@ positions that the antisymmetry of the generator commutators cancels.  `CK/Fuete
 then restates the Fueter expansion and the right-module basis in terms of the `V_α`, and
 `CK/GeneratingFunction.lean` expands the directional generating function,
 `(<t,x> - x_0 e_t)^d = ∑_{|k|=d} (d!/k!) t^k V_k`, by the commutative multinomial theorem on the
-boundary, since both sides are CK extensions.
+boundary, since both sides are CK extensions.  `CK/PlaneWave.lean` proves plane-wave spanning
+[Som88]: the powers `<t,x>^d` span the real homogeneous polynomials of degree `d` (by duality and
+`MvPolynomial.funext`, with the Fischer identity `<p, <t,x>^d> = d! p(t)`), so the directional
+Fueter powers `(<t,x> - x_0 e_t)^d` span the degree-`d` CK-monogenics over the right Clifford
+action, finitely many directions sufficing.
+
+`CK/ConjugatePotential.lean` constructs conjugate harmonics [BDS02, Theorem 1]: for `n ≥ 1` every
+`Cl_{0,n}`-valued harmonic polynomial `U` in the `n + 1` CK variables is `∂₀H` for a harmonic `H`,
+and `V = −D̲H` solves the generalized Cauchy–Riemann system `∂₀V + D̲U = 0`, `D̲V + ∂₀U = 0`, so
+`U + V = D̄H` is monogenic; it rests on `Scalar/LaplacianSurjective.lean`, the Laplacian being onto
+on real polynomials in `n ≥ 1` variables.  `CK/RieszSystem.lean` proves Riesz's observation that a
+paravector-valued `f₀ + ∑ eⱼfⱼ` is monogenic exactly when `(f₀, −f₁, …, −fₙ)` solves the Riesz
+system `div = 0`, `curl = 0` [Del07, (1.4)], and that `D̄` is a linear isomorphism from the solid
+harmonics of degree `k + 1` onto the paravector-valued homogeneous monogenics of degree `k`
+[Del07, Lemma 2.1].
 
 `Distribution/` is the first step beyond the smooth theory: Clifford-valued distributions built
-on mathlib's `Distribution`, the distributional Dirac operator, and the theorem that it agrees
-with the smooth Dirac operator on smooth functions.
+on mathlib's `Distribution`, the distributional Dirac operator, left and right, and the theorem
+that each agrees with the smooth one on smooth functions.  `Distribution/FundamentalSolution.lean`
+proves that the Cauchy kernel is a fundamental solution: `E(x) = −x / (σ(S^{n−1}) |x|ⁿ)` is
+locally integrable and `D E = E D = δ` for `n ≥ 1` [DSS92, II.0.2.2, (3)–(4)], by regularizing
+the kernel rather than by a divergence theorem.
 
 In both the abstract and polynomial settings, monogenic vectors are harmonic.
 -/

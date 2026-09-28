@@ -46,7 +46,7 @@ The consequences, which are presentational rather than mathematical:
   is false as stated about this definition; the smoothness hypothesis must stay
   visible.
 
-This is finding `F4` of `docs/AUDIT-SMOOTH.md`.  The resolution adopted here is
+This is finding `F4` of `docs/audit-smooth.md`.  The resolution adopted here is
 to document the limitation rather than to restrict the operator: making
 `smoothDirac` partial, or bundling differentiability into its type, would
 propagate a hypothesis through every downstream statement in order to rule out
@@ -75,7 +75,7 @@ canonical basis-coordinate sense and is annihilated by the smooth Dirac operator
 
 The `CliffordSmooth` conjunct is load-bearing and must not be dropped: because
 `smoothDirac` is total (see its docstring, and finding `F4` of
-`docs/AUDIT-SMOOTH.md`), the second conjunct alone is satisfied vacuously by
+`docs/audit-smooth.md`), the second conjunct alone is satisfied vacuously by
 non-differentiable functions. -/
 def SmoothMonogenic {n : ℕ}
     (f : EuclideanPoint n → EuclideanCliffordAlgebra n) : Prop :=
@@ -118,7 +118,7 @@ what makes `P♯` smooth has over-read it.  Its real content is exactly
 `polynomialMonogenic_iff_smoothDirac_realize_eq_zero`, from which it is derived
 below by pairing with that unconditional smoothness.
 
-This is finding `F6` of `docs/AUDIT-SMOOTH.md`.  The resolution adopted here is
+This is finding `F6` of `docs/audit-smooth.md`.  The resolution adopted here is
 to keep the statement — it is the convenient form for producing a
 `SmoothMonogenic`, and `SmoothMonogenic` is the right notion because
 `smoothDirac` is total (finding `F4`) — and to add the sharper equivalence

@@ -23,8 +23,10 @@ This is the one analytic input of the converse for outer spherical monogenics
 (`Spherical/OuterMonogenic.lean`).  The classical route goes through the sphere: a
 degree-zero function is a function on `S^{n-1}`, harmonic becomes annihilated by the
 Laplace–Beltrami operator, and integrating against the function itself on the sphere
-kills its gradient.  Mathlib has no surface measure in usable form, so the proof here
-integrates over `E` instead, against a radial cut-off supported in an annulus.
+kills its gradient.  That needs a Laplace–Beltrami operator and Green's formula on the
+sphere, which neither mathlib nor the library has (the library's surface measure,
+`Spherical/Polar.lean`, came later and carries neither), so the proof here integrates over `E`
+instead, against a radial cut-off supported in an annulus.
 
 **The argument.**  Fix `x₀ ≠ 0`, and let `φ x = ψ (‖x‖²)` for a bump `ψ` equal to `1` at
 `‖x₀‖²` and vanishing on `(−∞, ‖x₀‖²/2]`, so that `φ` is smooth, compactly supported and zero
