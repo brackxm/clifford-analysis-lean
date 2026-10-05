@@ -55,7 +55,7 @@ only on some other open `U` with `Ω ⊆ axialDomain n U`, the theorems of
 `Ω₂ × S^{m−1} = {(x₀, x) : (x₀, |x|) ∈ Ω₂}`; this file shows that the open ones are exactly the
 open sets invariant under the orthogonal group of the `x`-variables, which is not in the source.
 
-See the reference key in the repository README.
+See the reference key in `references.md`.
 -/
 
 open scoped BigOperators ContDiff

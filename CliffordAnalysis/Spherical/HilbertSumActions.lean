@@ -25,7 +25,8 @@ the two together, after [DSS92, II.1.3, pp. 163–166, and II.1.11.1, pp. 208–
 * `cliffordMulLeftIsometry`, `cliffordMulRightIsometry` — multiplication on either side by a
   unitary Clifford number (`ū u = u ū = 1`: an element of `Spin`, `spinUnitary`, or a monomial
   `e_T`, `monomialUnitary`) is an isometry of the Euclidean coordinates; on the right because the
-  scalar part is a trace, `[a b]₀ = [b a]₀` (`cliffordScalarCoord_mul_comm`).
+  scalar part is a trace, `[a b]₀ = [b a]₀` (`cliffordScalarCoord_mul_comm`, in
+  `Polynomial/FischerScalarPart.lean`).
 * `sphereSpinL2` — **`Spin` acts unitarily on `L²(S^{n−1}; Cl_{0,n})`**,
   `L(s) f(ω) = s f(s̄ ω s)`, as linear isometry equivalences (`inner_sphereSpinL2`), a left
   action (`sphereSpinL2_mul`, `_one`), extending the polynomial action
@@ -75,8 +76,8 @@ needs `n ≥ 1`.  The identification of `ω M_{k−1}` with the source's `M⁻(k
 
 ## What is not here
 
-`Γ` is applied to polynomials, not defined on `L²(σ)`: no closure, no self-adjointness, no
-spectral family [DSS92, II.1.3, pp. 166–167].  `Q(k) = −Ω P(k) Ω` (`Ω f = ω f`) is proved in
+`Γ` is applied to polynomials here; on `L²(σ; Cl_{0,n})`, self-adjoint with its spectral
+decomposition [DSS92, II.1.3, pp. 166–167], it is `Spherical/SphericalDiracL2.lean`.  `Q(k) = −Ω P(k) Ω` (`Ω f = ω f`) is proved in
 `Spherical/OmegaMultiplication.lean`.  The Clifford-valued Parseval identity
 converges in coordinates because `Cl_{0,n}` carries no norm in this library.
 -/
@@ -91,25 +92,6 @@ namespace CliffordAnalysis
 variable {n : ℕ}
 
 /-! ## Unitary Clifford numbers act isometrically on the Euclidean coordinates -/
-
-/-- **The scalar part is a trace**: `[a b]₀ = [b a]₀`, from `[e_S e_T]₀ = 0` for `S ≠ T`
-(`cliffordScalarCoord_euclideanCliffordMonomial_mul`). -/
-theorem cliffordScalarCoord_mul_comm (a b : EuclideanCliffordAlgebra n) :
-    cliffordScalarCoord n (a * b) = cliffordScalarCoord n (b * a) := by
-  classical
-  have hexp : ∀ c : EuclideanCliffordAlgebra n,
-      c = ∑ S, (euclideanCliffordBasis n).repr c S • euclideanCliffordMonomial n S := by
-    intro c
-    conv_lhs => rw [← (euclideanCliffordBasis n).sum_repr c]
-    simp only [euclideanCliffordBasis_eq_monomial]
-  rw [hexp a, hexp b]
-  simp only [Finset.sum_mul_sum, map_sum, smul_mul_smul_comm, map_smul,
-    cliffordScalarCoord_euclideanCliffordMonomial_mul, smul_eq_mul]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun S _ => Finset.sum_congr rfl fun T _ => ?_
-  by_cases h : T = S
-  · subst h; ring
-  · simp [h, Ne.symm h]
 
 /-- The coordinates of `Cl_{0,n}` in the monomial basis, with the Euclidean norm: the codomain of
 `CliffordSphereL2 n`. -/
@@ -206,25 +188,6 @@ theorem coe_spinUnitary (s : spinGroup (euclideanQuadraticForm n)) :
     (spinUnitary s : EuclideanCliffordAlgebra n) = s :=
   rfl
 
-/-- `ē_T e_T = 1`: the monomials are units with inverse their conjugate. -/
-theorem cliffordConj_euclideanCliffordMonomial_mul_self (T : Finset (Fin n)) :
-    cliffordConj (euclideanCliffordMonomial n T) * euclideanCliffordMonomial n T = 1 := by
-  have key : cliffordConj (euclideanCliffordMonomial n T) * euclideanCliffordMonomial n T =
-      ((-1 : ℝ) ^ (T.card + T.card.choose 2) * euclideanMonomialSign T T) •
-        (1 : EuclideanCliffordAlgebra n) := by
-    rw [cliffordConj_euclideanCliffordMonomial, smul_mul_assoc, euclideanCliffordMonomial_mul,
-      symmDiff_self, Finset.bot_eq_empty, euclideanCliffordMonomial_empty, smul_smul]
-  have h := cliffordScalarCoord_cliffordConj_euclideanCliffordMonomial_mul (n := n) T T
-  have if_T : (if T = T then (1 : ℝ) else 0) = 1 := by simp
-  rw [key, map_smul, cliffordScalarCoord_one, smul_eq_mul, mul_one, if_T] at h
-  rw [key, h, one_smul]
-
-/-- `e_T ē_T = 1`. -/
-theorem euclideanCliffordMonomial_mul_cliffordConj_self (T : Finset (Fin n)) :
-    euclideanCliffordMonomial n T * cliffordConj (euclideanCliffordMonomial n T) = 1 := by
-  rw [← cliffordConj_euclideanCliffordMonomial_mul_self T, cliffordConj_euclideanCliffordMonomial,
-    mul_smul_comm, smul_mul_assoc]
-
 /-- The monomial `e_T` as a unitary Clifford number. -/
 def monomialUnitary (T : Finset (Fin n)) : unitary (EuclideanCliffordAlgebra n) :=
   ⟨euclideanCliffordMonomial n T, Unitary.mem_iff.2
@@ -237,15 +200,13 @@ theorem coe_monomialUnitary (T : Finset (Fin n)) :
     (monomialUnitary T : EuclideanCliffordAlgebra n) = euclideanCliffordMonomial n T :=
   rfl
 
-/-- **The `e_T`-coordinate of `c` is `[ē_T c]₀`.** -/
+/-- **The `e_T`-coordinate of `c` is `[ē_T c]₀`**: `euclideanCliffordBasis_repr_eq_cliffordScalarCoord`
+in the coordinates `euclideanCliffordCoordinateEquiv`. -/
 theorem euclideanCliffordCoordinateEquiv_apply_eq_cliffordScalarCoord
     (c : EuclideanCliffordAlgebra n) (T : Finset (Fin n)) :
     euclideanCliffordCoordinateEquiv n c T =
-      cliffordScalarCoord n (cliffordConj (euclideanCliffordMonomial n T) * c) := by
-  classical
-  rw [cliffordScalarCoord_cliffordConj_mul, ← euclideanCliffordBasis_eq_monomial,
-    Module.Basis.repr_self]
-  simp [Finsupp.single_apply, euclideanCliffordCoordinateEquiv]
+      cliffordScalarCoord n (cliffordConj (euclideanCliffordMonomial n T) * c) :=
+  euclideanCliffordBasis_repr_eq_cliffordScalarCoord c T
 
 /-! ## Composition in `L²` with isometries of the codomain and of the sphere -/
 

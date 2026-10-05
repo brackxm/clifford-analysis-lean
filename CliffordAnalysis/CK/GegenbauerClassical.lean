@@ -25,7 +25,7 @@ differential equation of `Gegenbauer/Basic.lean`.  The derivative, `d/dt C_{s+1}
 source's proof between its two coefficient functions `A = λ C_s^μ` and
 `B = λ (2μ/(s + 2μ)) C_{s−1}^{μ+1}`, `2μ = 2k + m − 1`.
 
-See the reference key in the repository README.
+See the reference key in `references.md`.
 -/
 
 noncomputable section

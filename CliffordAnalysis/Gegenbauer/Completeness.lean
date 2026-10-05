@@ -38,7 +38,8 @@ polynomials of mathlib.
 * `gegenbauerPolynomial_half_eq_shiftedLegendre` — **Legendre** [DLMF, (18.7.9), (18.7.10)]:
   `C_k^{1/2}(t) = P̃_k((1 − t)/2)` for mathlib's `Polynomial.shiftedLegendre k`
   `= ∑ᵢ (−1)ⁱ (k choose i) (k+i choose k) xⁱ`; equivalently
-  `C_k^{1/2}(t) = (−1)^k P̃_k((1 + t)/2)` (`gegenbauerPolynomial_half_eval_one_add`).
+  `C_k^{1/2}(t) = (−1)^k P̃_k((1 + t)/2)` (`gegenbauerPolynomial_half_eval_one_add`).  Mathlib's
+  `P̃_k` is `(−1)^k` times the `P*_k` of [DLMF, (18.7.10)], a sign convention.
 
 ## Conventions
 
@@ -56,7 +57,7 @@ Legendre equation `x(1 − x) y'' + (1 − 2x) y' + k(k + 1) y = 0`, checked on 
 coefficients, to the Gegenbauer equation at `μ = 1/2`, and the leading coefficients agree,
 `(−1)^k (2k choose k) (−1/2)^k = 2^k (1/2)_k / k!`.
 
-See the reference key in the repository README.
+See the reference key in `references.md`.
 -/
 
 noncomputable section

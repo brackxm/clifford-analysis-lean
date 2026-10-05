@@ -23,7 +23,7 @@ proves the statement for polynomials on `Ω = ℝ^{n+1}`, `x₀* = 0`, in the li
 
 The library has no `e₀`: `CKPolynomial n` is `Cl_{0,n}`-valued and `ckDirac = ∂₀ + D̲` is the
 source's `e₀ ∂_x = ∂₀ + e₀ ∂_x` with `e₀` read as `1` (`R9`/`F10`).  What survives the reading is
-the system [BDS02, (7)] that defines conjugacy,
+the system [BDS02, (7), p. 1558] that defines conjugacy,
 
 `∂₀V + D̲U = 0`,   `D̲V + ∂₀U = 0`,
 
@@ -47,7 +47,7 @@ sign; here the same computation is an identity valid for *every* `U`,
 from `∂₀ ∫₀^{x₀} = id`, `∫₀^{x₀} ∂₀ p = p − p(0, ·)` (`rename_timeRestriction`) and the
 commutation of `∫₀^{x₀}` with the spatial derivatives.  Because it is an identity of linear
 maps, it passes to the Clifford-valued case by the tensor product.  Then `∂₀ H = U`, and `V = −D̲H`
-satisfies [BDS02, (7)] through `D̲² = −∑ᵢ ∂ᵢ²`.
+satisfies [BDS02, (7), p. 1558] through `D̲² = −∑ᵢ ∂ᵢ²`.
 
 The source takes `h` from the surjectivity of `Δ_x` on `C^∞(Ω̃)` (Trèves); here it is
 `scalarLaplacian_surjective` (`Scalar/LaplacianSurjective.lean`), which needs `n ≥ 1`.
@@ -58,9 +58,10 @@ Polynomials, `Ω = ℝ^{n+1}`, `x₀* = 0`.  The hypothesis `n ≥ 1` (the sourc
 on `ℝ¹` the harmonic `x₀` has no conjugate (`not_exists_ckConjugateHarmonic_timeCoordinate`).  The
 conjugate is not unique — any `W(x)` with `D̲W = 0` can be added [BDS02, p. 1558] — and the
 construction depends on the choice of `G`.  The Riesz system and the isomorphism of [Del07] built
-on this are `CK/RieszSystem.lean`.
+on this are `CK/RieszSystem.lean`; smooth conjugates on normal domains are
+`Hardy/ConjugateHarmonic.lean`.
 
-See the reference key in the repository README.
+See the reference key in `references.md`.
 -/
 
 noncomputable section
@@ -306,7 +307,7 @@ theorem add_ckConjugateHarmonic (G : MvPolynomial (Fin n) ℝ →ₗ[ℝ] MvPoly
   rw [ckConjugateHarmonic, ckConjugateDirac, ckTimeDerivative_ckConjugatePotential,
     sub_eq_add_neg]
 
-/-- The first equation of the system [BDS02, (7)], `∂₀V + D̲U = 0`, for every `U`. -/
+/-- The first equation of the system [BDS02, (7), p. 1558], `∂₀V + D̲U = 0`, for every `U`. -/
 theorem ckTimeDerivative_ckConjugateHarmonic_add
     (G : MvPolynomial (Fin n) ℝ →ₗ[ℝ] MvPolynomial (Fin n) ℝ) (U : CKPolynomial n) :
     ckTimeDerivative (ckConjugateHarmonic G U) + ckSpatialDirac U = 0 := by
@@ -328,7 +329,7 @@ theorem ckDirac_add_ckConjugateHarmonic : ckDirac (U + ckConjugateHarmonic G U) 
   rw [add_ckConjugateHarmonic, ckDirac_ckConjugateDirac,
     ckLaplacian_ckConjugatePotential_eq_zero hG hU]
 
-/-- The second equation of the system [BDS02, (7)], `D̲V + ∂₀U = 0`. -/
+/-- The second equation of the system [BDS02, (7), p. 1558], `D̲V + ∂₀U = 0`. -/
 theorem ckSpatialDirac_ckConjugateHarmonic_add :
     ckSpatialDirac (ckConjugateHarmonic G U) + ckTimeDerivative U = 0 := by
   have hΔ := ckLaplacian_ckConjugatePotential_eq_zero hG hU
@@ -367,7 +368,8 @@ theorem exists_ckConjugatePotential (hn : 1 ≤ n) {U : CKPolynomial n}
 
 /-- **[BDS02, Theorem 1] on polynomials, the conjugate**: every `Cl_{0,n}`-valued harmonic
 polynomial `U` in `n + 1 ≥ 2` variables has a harmonic conjugate `V`, solving the generalized
-Cauchy–Riemann system [BDS02, (7)] `∂₀V + D̲U = 0`, `D̲V + ∂₀U = 0`, so that `U + V` is monogenic. -/
+Cauchy–Riemann system [BDS02, (7), p. 1558] `∂₀V + D̲U = 0`, `D̲V + ∂₀U = 0`, so that `U + V` is
+monogenic. -/
 theorem exists_ckConjugateHarmonic (hn : 1 ≤ n) {U : CKPolynomial n} (hU : ckLaplacian U = 0) :
     ∃ V : CKPolynomial n,
       ckLaplacian V = 0 ∧ ckTimeDerivative V + ckSpatialDirac U = 0 ∧
@@ -397,7 +399,7 @@ theorem exists_harmonic_pderiv_none_eq_conjugatePotential (hn : 1 ≤ n) {u : Mv
   simp [CKPolynomial.ofMvPolynomial]
 
 /-- **For `n = 0` the theorem fails**: on `ℝ¹`, `x₀` is harmonic and has no conjugate, because
-`D̲ = 0` and the second equation of [BDS02, (7)] would force `∂₀ x₀ = 0`. -/
+`D̲ = 0` and the second equation of [BDS02, (7), p. 1558] would force `∂₀ x₀ = 0`. -/
 theorem not_exists_ckConjugateHarmonic_timeCoordinate :
     ckLaplacian (CKPolynomial.timeCoordinate (n := 0)) = 0 ∧
       ¬ ∃ V : CKPolynomial 0, ckSpatialDirac V + ckTimeDerivative CKPolynomial.timeCoordinate = 0 := by

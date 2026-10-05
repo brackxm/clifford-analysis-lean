@@ -126,6 +126,16 @@ theorem SmoothMonogenicAt.add {g : EuclideanPoint n → EuclideanCliffordAlgebra
       show (∑ i, CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) •
         smoothPartial i g x) = 0 from hg.2, add_zero]
 
+/-- The sum of two functions right monogenic at `x` is right monogenic at `x`. -/
+theorem SmoothRightMonogenicAt.add {f g : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {x : EuclideanPoint n} (hf : SmoothRightMonogenicAt f x) (hg : SmoothRightMonogenicAt g x) :
+    SmoothRightMonogenicAt (fun y => f y + g y) x := by
+  rw [smoothRightMonogenicAt_iff_smoothMonogenicAt_smoothReverse] at hf hg ⊢
+  have h : smoothReverse (fun y => f y + g y) = fun y => smoothReverse f y + smoothReverse g y :=
+    funext fun y => by simp only [smoothReverse, map_add]
+  rw [h]
+  exact hf.add hg
+
 /-- The zero function is monogenic everywhere. -/
 theorem smoothMonogenicAt_zero : SmoothMonogenicAt (fun _ : EuclideanPoint n =>
     (0 : EuclideanCliffordAlgebra n)) x :=

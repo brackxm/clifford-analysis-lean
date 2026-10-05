@@ -19,13 +19,6 @@ open scoped BigOperators
 
 namespace CliffordAnalysis
 
-/-- The spatial CK Dirac operator is additive. -/
-theorem ckSpatialDirac_add
-    {n : ℕ} (F G : CKPolynomial n) :
-    ckSpatialDirac (F + G) = ckSpatialDirac F + ckSpatialDirac G := by
-  simp only [ckSpatialDirac_eq_sum, map_add, smul_add,
-    Finset.sum_add_distrib]
-
 /-- The full CK operator is additive. -/
 theorem ckDirac_add
     {n : ℕ} (F G : CKPolynomial n) :

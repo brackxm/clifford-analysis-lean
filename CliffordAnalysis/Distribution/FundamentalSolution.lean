@@ -79,16 +79,6 @@ namespace CliffordAnalysis
 
 variable {n : ℕ}
 
-/-! ## The kernel as a scalar multiple of the position vector -/
-
-/-- `x / |x|ⁿ = |x|⁻ⁿ · x`, with `x` read in the Clifford algebra through `ι`. -/
-theorem cauchyKernel_eq_smul (x : EuclideanPoint n) :
-    cauchyKernel n x = euclideanNormSq x ^ (-(n : ℝ) / 2) •
-      CliffordAlgebra.ι (euclideanQuadraticForm n) x := by
-  rw [cauchyKernel, ι_eq_sum_smul, Finset.smul_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [cauchyKernelCoeff, smul_smul, mul_comm]
-
 /-! ## Local integrability of the kernel -/
 
 /-- The coordinates of the position vector grow at most linearly in `|x|`. -/
@@ -112,7 +102,7 @@ theorem exists_norm_cliffordCoordinates_cauchyKernel_le (n : ℕ) :
       ‖cliffordCoordinates (cauchyKernel n) x‖ ≤ C * euclideanNorm x ^ (1 - (n : ℝ)) := by
   obtain ⟨C, hC, hle⟩ := exists_norm_coordinates_ι_le n
   refine ⟨C, hC, fun x => ?_⟩
-  rw [cliffordCoordinates_apply, cauchyKernel_eq_smul, map_smul, norm_smul]
+  rw [cliffordCoordinates_apply, cauchyKernel_eq_smul_ι, map_smul, norm_smul]
   rcases eq_or_ne x 0 with rfl | hx
   · simp only [map_zero, norm_zero, mul_zero]
     exact mul_nonneg hC (Real.rpow_nonneg (euclideanNorm_nonneg 0) _)
@@ -139,7 +129,7 @@ theorem measurable_cliffordCoordinates_cauchyKernel :
       euclideanNormSq x ^ (-(n : ℝ) / 2) • euclideanCliffordCoordinateEquiv n
         (CliffordAlgebra.ι (euclideanQuadraticForm n) x) := by
     funext x
-    rw [cliffordCoordinates_apply, cauchyKernel_eq_smul, map_smul]
+    rw [cliffordCoordinates_apply, cauchyKernel_eq_smul_ι, map_smul]
   have hρ : Continuous (euclideanNormSq (n := n)) :=
     continuous_finsetSum _ fun i _ => (continuous_apply i).pow 2
   have hι : Continuous fun x : EuclideanPoint n => euclideanCliffordCoordinateEquiv n
@@ -184,7 +174,7 @@ def regularizedCauchyKernel (n : ℕ) (ε : ℝ) (x : EuclideanPoint n) : Euclid
 theorem regularizedCauchyKernel_eq_smul (ε : ℝ) (x : EuclideanPoint n) :
     regularizedCauchyKernel n ε x = (euclideanNormSq x + ε ^ 2) ^ (-(n : ℝ) / 2) •
       CliffordAlgebra.ι (euclideanQuadraticForm n) x := by
-  rw [regularizedCauchyKernel, ι_eq_sum_smul, Finset.smul_sum]
+  rw [regularizedCauchyKernel, ι_eq_sum_smul_generator, Finset.smul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [regularizedCauchyKernelCoeff, smul_smul, mul_comm]
 
@@ -470,7 +460,7 @@ theorem tendsto_cliffordOfFun_regularizedCauchyKernel (ψ : 𝓓(euclideanOpens 
     euclideanCliffordCoordinateEquiv n (CliffordAlgebra.ι (euclideanQuadraticForm n) x) with hv
   have hKv : ∀ x, cliffordCoordinates (cauchyKernel n) x =
       euclideanNormSq x ^ (-(n : ℝ) / 2) • v x := fun x => by
-    rw [cliffordCoordinates_apply, cauchyKernel_eq_smul, map_smul]
+    rw [cliffordCoordinates_apply, cauchyKernel_eq_smul_ι, map_smul]
   have hKεv : ∀ ε x, cliffordCoordinates (regularizedCauchyKernel n ε) x =
       (euclideanNormSq x + ε ^ 2) ^ (-(n : ℝ) / 2) • v x := fun ε x => by
     rw [cliffordCoordinates_apply, regularizedCauchyKernel_eq_smul, map_smul]
@@ -486,7 +476,7 @@ theorem tendsto_cliffordOfFun_regularizedCauchyKernel (ψ : 𝓓(euclideanOpens 
         (ne_of_gt hε)).continuous_cliffordCoordinates).aestronglyMeasurable
     · refine Eventually.of_forall fun ε => Eventually.of_forall fun x => ?_
       rcases eq_or_ne x 0 with rfl | hx
-      · simp [cauchyKernel_eq_smul, regularizedCauchyKernel_eq_smul]
+      · simp [cauchyKernel_eq_smul_ι, regularizedCauchyKernel_eq_smul]
       have hρ : 0 < euclideanNormSq x :=
         lt_of_le_of_ne (euclideanNormSq_nonneg x) (euclideanNormSq_ne_zero hx).symm
       rw [hKεv, hKv, norm_smul, norm_smul, norm_smul, norm_smul]
@@ -497,7 +487,7 @@ theorem tendsto_cliffordOfFun_regularizedCauchyKernel (ψ : 𝓓(euclideanOpens 
       exact Real.rpow_le_rpow_of_nonpos hρ (le_add_of_nonneg_right (sq_nonneg ε))
         (by have := (Nat.cast_nonneg n : (0 : ℝ) ≤ n); linarith)
     · rcases eq_or_ne x 0 with rfl | hx
-      · simp [cauchyKernel_eq_smul, regularizedCauchyKernel_eq_smul]
+      · simp [cauchyKernel_eq_smul_ι, regularizedCauchyKernel_eq_smul]
       have hρ : 0 < euclideanNormSq x :=
         lt_of_le_of_ne (euclideanNormSq_nonneg x) (euclideanNormSq_ne_zero hx).symm
       have h1 : Tendsto (fun ε : ℝ => euclideanNormSq x + ε ^ 2) (𝓝 0)
@@ -590,12 +580,6 @@ theorem cliffordOfFun_const_smul_cauchyKernel (c : ℝ) :
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
   simp only [Pi.smul_apply]
   rw [smul_comm]
-
-theorem sphereMeasure_real_univ_pos (hn : 0 < n) : 0 < (sphereMeasure n).real univ := by
-  rw [sphereMeasure_real_univ_eq_two_mul]
-  have : 0 < Real.Gamma ((n : ℝ) / 2) := Real.Gamma_pos_of_pos (by positivity)
-  have : 0 < Real.sqrt Real.pi := Real.sqrt_pos.2 Real.pi_pos
-  positivity
 
 /-- **`D E = δ`** ([DSS92, II.0.2.2, (4), p. 146]; the analogue of [BDS82, 8.8 (ii),
 pp. 50–51] for this library's Dirac operator): for `n ≥ 1` the normalized Cauchy kernel

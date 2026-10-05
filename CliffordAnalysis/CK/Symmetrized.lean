@@ -9,10 +9,10 @@ import CliffordAnalysis.CK.RepeatedProduct
 /-!
 # Symmetrized (classical) Fueter polynomials
 
-Classically ([DSS92, II.1.5, Def. 1.5.1 and Remark 1.5.4 (2), pp. 173–174], which carries an
-extra `1/α!`; see the reference key in the repository README), the *Fueter polynomial* of a spatial
-exponent vector `α` is the **symmetrized ambient product** of degree-one Fueter
-variables
+Classically ([DSS92, II.1.5, Def. 1.5.1 and Remark 1.5.4 (2), pp. 173–174] and
+[BDS82, 11.2.2, p. 68], both of which carry an extra `1/α!`; see the reference key in
+`references.md`), the *Fueter polynomial* of a spatial exponent vector `α` is the
+**symmetrized ambient product** of degree-one Fueter variables
 
 `V_α = (1/|α|!) ∑_σ z_{i_{σ 1}} ⋯ z_{i_{σ |α|}}`,
 

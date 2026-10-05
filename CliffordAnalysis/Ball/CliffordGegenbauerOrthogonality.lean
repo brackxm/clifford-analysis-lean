@@ -87,10 +87,9 @@ recursion (1.25) is stated "for `n > 1`" and holds from index `1`, as its own it
 
 Completeness — [DSS92, III.1.1.5, Theorem 1, p. 299], that the `C^α_s(M_k)` span a dense
 subspace of `L²(B(1); (1 − |x|²)^α)` and so form a Hilbert sum of it — is proved in
-`Ball/CliffordGegenbauerCompleteness.lean`.  The smooth form of `D_α`,
-`(1 − |x|²)^{−α} ∂((1 − |x|²)^{α+1} f)`, and Rodrigues' formula (1.9) on the open ball are not
-formalized; the algebraic `D_α` of (1.6) is the definition, and Rodrigues' formula is not needed
-for anything here.
+`Ball/CliffordGegenbauerCompleteness.lean`.  The algebraic `D_α` of (1.6) is the definition;
+its smooth form `(1 − |x|²)^{−α} ∂((1 − |x|²)^{α+1} f)` and Rodrigues' formula (1.9) on the open
+ball are `Ball/CliffordGegenbauerRodrigues.lean`, and neither is needed here.
 -/
 
 noncomputable section

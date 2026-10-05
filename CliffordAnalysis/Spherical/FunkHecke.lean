@@ -82,8 +82,9 @@ The Funk–Hecke formula is classical; nothing here is pinned to a page of the s
 
 ## What is not here
 
-A Funk–Hecke formula for the spherical monogenics.  The pushforward and the one-variable form for
-continuous `F`, and the pushforward as a measure, are in `Spherical/FunkHeckeContinuous.lean`.
+The pushforward and the one-variable form for continuous `F`, and the pushforward as a measure,
+are in `Spherical/FunkHeckeContinuous.lean`; the Funk–Hecke formula for spherical monogenics is
+`Spherical/MonogenicFunkHecke.lean`.
 -/
 
 noncomputable section

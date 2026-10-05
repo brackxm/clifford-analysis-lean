@@ -49,7 +49,7 @@ The hypothesis `n + 2k ≥ 2`, i.e. `μ > 0`, excludes exactly `k = 0` with `n �
 `μ = 0`, `C_s^0 = 0` for `s > 0` and the source's normalization is undefined, and `n = 0`, where
 `μ = −1/2`.  The series form of `CK/PositionPowerExtension.lean` covers both.
 
-See the reference key in the repository README.
+See the reference key in `references.md`.
 -/
 
 noncomputable section

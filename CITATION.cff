@@ -175,28 +175,49 @@ abstract: >-
   left and right, on mathlib's distribution space, proves they extend the
   classical ones, and proves that the Cauchy kernel, normalized by the area
   of the unit sphere, is a fundamental solution: D E = E D = delta.
+  On the algebraic side the library identifies Cl_{0,2}, Cl_{0,4},
+  Cl_{0,5}, Cl_{0,6}, Cl_{0,7} and Cl_{0,8} with matrix algebras and proves
+  the periodicity Cl_{0,8k+r} = Cl_{0,r}(16^k); it develops p-vectors, the
+  centre and the even subalgebra, simplicity, the Clifford group as the
+  Lipschitz group, Pin(n) -> O(n) and Spin(n) -> SO(n) onto with kernel
+  {+-1}, the bivectors as so(n), Spin(3) = Sp(1), Spin(4) = Sp(1) x Sp(1)
+  and Spin(5) = Sp(2); the complex Clifford algebras, Dirac and Weyl
+  spinors, the Fock space with its Hermitian structure, pure spinors and
+  maximal isotropic subspaces, complex structures and Majorana spinors; and
+  Hilbert Cl_{0,n}-modules with Bessel's and the Cauchy-Schwarz inequality,
+  orthogonal projections and the Riesz representation theorem.
+  On the function-theoretic side it proves, for harmonic functions, the
+  mean-value characterization, real analyticity, Harnack's principle,
+  interior estimates, Liouville theorems and the Dirichlet problem on the
+  ball with continuous data; and for monogenic functions of x in R^n and of
+  (x_0, x) in R^(n+1): real analyticity, Taylor and Laurent series, the
+  divergence theorem on balls, Cauchy's theorem and integral formula on
+  balls, annuli and boxes, Morera's theorem, residues, Mittag-Leffler's,
+  Runge's and Painleve's theorems, removable singularities, Liouville,
+  Weierstrass and Montel theorems, unique continuation, the maximum modulus
+  theorem and Schwarz reflection; the Cauchy and Teodorescu transforms and
+  the solution of D f = g; the Bergman space of an open set and the
+  Bergman reproducing formula of the ball; the Hardy spaces of the sphere
+  as boundary values, the Szego kernel and the Hilbert-Riesz transform.
+  On the sphere the spherical Dirac and Laplace-Beltrami operators and the
+  Casimir operators of Spin(n) are self-adjoint operators on L^2 of the
+  surface measure, diagonal along the Hilbert sums with their eigenvalues,
+  with the commutation relations and the generators of the Spin(n)
+  actions; the reproducing kernel of the spherical monogenics is given in
+  closed form, and the Clifford-Hermite polynomials are complete.
   The build is machine-checked, warning-free, free of sorry and admit, and
-  passes mathlib's environment linter with no findings. The theory is
-  polynomial-centred, local and spherical: monogenicity on an
-  open set implies harmonicity there, restriction to the unit sphere is
-  injective on each homogeneous piece, and there is a right Dirac operator
-  with a left/right duality and a right Fischer decomposition. What is
-  deliberately not claimed is the analysis on the sphere beyond the surface
-  measure, polar integration, the L^2 pairings, orthogonality across
-  degrees, completeness, these Hilbert sums, the zonal harmonics and the
-  Funk-Hecke formula, the rotation and Spin actions and these polynomial
-  integrals — the spherical Dirac and Laplace-Beltrami operators on
-  L^2(S^(n-1)) (both act on polynomials, the latter also on their
-  restrictions to the sphere), the L^2(S^n)
-  orthogonality of the CK-monogenic Fischer pieces, the Casimir operators
-  and any representation theory of those actions, and the
-  identification of the surface measure with Hausdorff measure —
-  together with Cauchy-integral results and the distributional Laplacian. A theorem/reference audit records, statement by statement, which
+  passes mathlib's environment linter with no findings. What is not
+  claimed: the surface measure is mathlib's cone measure, not identified
+  with Hausdorff measure; the operators on L^2 of the sphere are defined
+  spectrally, without a Sobolev description of their domains; the
+  irreducibility of the Spin action on the spherical monogenics, and the
+  Fueter-Sce theorem in even dimension, are not formalized.
+  A theorem/reference audit records, statement by statement, which
   theorems carry mathematical content, which hold by definition, and which
-  classical statements are absent, and covers every module. Every conclusion a citing reader needs from it is
-  stated in README.md. The
+  classical statements are absent, and covers every module. Every
+  conclusion a citing reader needs from it is stated in README.md. The
   cited works have been read where the library's statements live, and
-  README.md pins each statement to the item and page that states it.
+  references.md pins each statement to the item and page that states it.
 keywords:
   - Clifford analysis
   - Clifford algebra
@@ -213,8 +234,8 @@ keywords:
   - mathlib
   - formalized mathematics
   - interactive theorem proving
-version: 0.0.3
-date-released: 2026-09-28
+version: 0.0.4
+date-released: 2026-10-05
 doi: "10.5281/zenodo.22814355"
 license: Apache-2.0
 references:

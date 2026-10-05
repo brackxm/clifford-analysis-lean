@@ -62,7 +62,8 @@ Gegenbauer form of `CK/Gegenbauer.lean` with `μ = m`
 `Δᵐ = Δ^{m−1} D̄ D`, the recursion above already computes the array of `Δ^{m−1} D (x₀ + x)ᵏ`,
 and `D̄` of it has boundary value `c · xˢ`; the polynomial is then the CK extension of that value.
 [DDG23, Theorem 4.2] expresses the same polynomial through the *generalized* CK extension from
-the real line, which this library does not have.
+the real line; for the powers `x₀ᵏ` that extension is the Appell polynomial `Q_k` of
+`Axial/AppellPolynomial.lean`, a multiple of `CK(xᵏ)`.
 
 ## Scope
 

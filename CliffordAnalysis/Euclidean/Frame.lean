@@ -48,6 +48,18 @@ theorem euclideanQuadraticForm_standardBasisVector {n : ℕ} (i : Fin n) :
   · intro j hji
     simp [standardBasisVector, hji]
 
+/-- A vector is the sum of its coordinates against the generators. -/
+theorem ι_eq_sum_smul_generator {n : ℕ} (v : Fin n → ℝ) :
+    CliffordAlgebra.ι (euclideanQuadraticForm n) v =
+      ∑ i, v i • CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) := by
+  classical
+  have hbasis : v = ∑ i, v i • standardBasisVector (n := n) i := by
+    funext k
+    simp [standardBasisVector, Pi.single_apply, Finset.sum_ite_eq]
+  conv_lhs => rw [hbasis]
+  rw [map_sum]
+  exact Finset.sum_congr rfl fun i _ => map_smul _ _ _
+
 /-- Distinct standard coordinate vectors are orthogonal for the negative Euclidean form. -/
 theorem euclideanQuadraticForm_polar_standardBasisVector
     {n : ℕ} {i j : Fin n} (hij : i ≠ j) :

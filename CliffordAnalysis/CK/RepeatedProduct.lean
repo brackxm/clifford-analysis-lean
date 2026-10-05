@@ -14,7 +14,7 @@ The CK product makes the degree-one Fueter variables into constructive
 generators for all unit-coefficient Fueter monomials.  Powers are defined by
 actual repeated CK multiplication, and an arbitrary exponent vector is obtained
 by multiplying the corresponding coordinate powers in the canonical order on
-`Fin n`.
+`Fin n`. The repeated products of the `zᵢ` are computed in [BDS82, 14.13.2, p. 113].
 -/
 
 noncomputable section

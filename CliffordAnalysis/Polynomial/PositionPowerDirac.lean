@@ -20,7 +20,7 @@ the constants satisfy `c_m = -(2(k+m)+n) - c_{m-1}`, which alternates:
 * `D(x^{2j+2} M) = -(2j+2) · x^{2j+1} M`,
 
 the classical values ([DSS92, II.1.12.1, Proposition 3, pp. 218–219], verified, with `n = m + 1`;
-see the reference key in the repository README).  Both are proved together by induction on `j`
+see the reference key in `references.md`).  Both are proved together by induction on `j`
 (`polynomialDirac_polynomialPositionPower_odd_even`) and then split off.  Finally
 `positionPowerDiracConstant` packages both parities as `D(x^{t+1} M) = −κ(t+1) x^t M`
 (`polynomialDirac_polynomialPositionPower_succ`), the form that the CK extension of `x^s P_k`

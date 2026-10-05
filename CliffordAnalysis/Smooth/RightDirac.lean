@@ -64,6 +64,16 @@ theorem smoothPartial_comp_linearMap_apply (i : Fin n)
   rw [hchain]
   rfl
 
+/-- `D (f c) = (D f) c` for a constant `c`, at a point where the coordinates are differentiable. -/
+theorem smoothDirac_mul_const_apply {m : ℕ} {f : EuclideanPoint m → EuclideanCliffordAlgebra m}
+    {x : EuclideanPoint m} (hf : DifferentiableAt ℝ (cliffordCoordinates f) x)
+    (c : EuclideanCliffordAlgebra m) :
+    smoothDirac (fun z => f z * c) x = smoothDirac f x * c := by
+  simp only [smoothDirac, Finset.sum_mul, smul_eq_mul]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [show (fun z => f z * c) = fun z => LinearMap.mulRight ℝ c (f z) from rfl,
+    smoothPartial_comp_linearMap_apply i _ hf, LinearMap.mulRight_apply, mul_assoc]
+
 /-- The smooth right Dirac operator `D_r f = ∑ᵢ (∂ᵢ f) eᵢ`, generators on the right. -/
 def smoothRightDirac (f : EuclideanPoint n → EuclideanCliffordAlgebra n) :
     EuclideanPoint n → EuclideanCliffordAlgebra n :=

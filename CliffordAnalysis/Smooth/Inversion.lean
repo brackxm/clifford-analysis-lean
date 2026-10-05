@@ -104,9 +104,6 @@ def inversionMap (x : EuclideanPoint n) : EuclideanPoint n :=
 theorem euclideanNormSq_nonneg (x : EuclideanPoint n) : 0 ≤ euclideanNormSq x :=
   Finset.sum_nonneg fun i _ => sq_nonneg (x i)
 
-theorem contDiff_euclideanNormSq : ContDiff ℝ ∞ (euclideanNormSq (n := n)) :=
-  ContDiff.sum fun k _ => (contDiff_apply ℝ ℝ k).pow 2
-
 theorem contDiffAt_inversionMap (hx : x ≠ 0) : ContDiffAt ℝ ∞ inversionMap x :=
   contDiffAt_pi.mpr fun j => (contDiff_apply ℝ ℝ j).contDiffAt.mul
     (contDiff_euclideanNormSq.contDiffAt.inv (euclideanNormSq_ne_zero hx))

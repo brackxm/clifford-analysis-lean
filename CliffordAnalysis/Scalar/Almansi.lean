@@ -18,7 +18,8 @@ order `m`, `Δᵐ p = 0`, exactly when
 and the `hⱼ` are unique (`scalarLaplacian_iterate_eq_zero_iff_exists_almansi`,
 `scalarAlmansi_unique`).  This is Almansi's classical decomposition of polyharmonic
 functions, as [MR02, p. 1542] states it and eq. (7), p. 1545, derives it from the Clifford
-form, here on polynomials; the Clifford counterpart for `Dᵐ` is
+form (it prints the exponent `|x|^{2(k−1)}` for `|x|^{2(m−1)}`), here on polynomials; the
+Clifford counterpart for `Dᵐ` is
 `CliffordAnalysis.Polynomial.Almansi`.
 
 ## The argument

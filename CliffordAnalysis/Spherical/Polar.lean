@@ -172,6 +172,13 @@ theorem sphereMeasure_real_univ_eq_two_mul :
   rw [sphereMeasure_real_univ, Real.Gamma_add_one h]
   field_simp
 
+/-- For `n ≥ 1` the sphere has positive area. -/
+theorem sphereMeasure_real_univ_pos (hn : 0 < n) : 0 < (sphereMeasure n).real univ := by
+  rw [sphereMeasure_real_univ_eq_two_mul]
+  have : 0 < Real.Gamma ((n : ℝ) / 2) := Real.Gamma_pos_of_pos (by positivity)
+  have : 0 < Real.sqrt Real.pi := Real.sqrt_pos.2 Real.pi_pos
+  positivity
+
 /-! ## Polar integration -/
 
 section Polar

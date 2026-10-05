@@ -1,0 +1,234 @@
+/-
+Copyright (c) 2026 Michael Brackx. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Michael Brackx
+-/
+import CliffordAnalysis.Euclidean.Grade
+import CliffordAnalysis.Euclidean.Centre
+import Mathlib.Tactic.NoncommRing
+
+/-!
+# Inner and outer products with a vector
+
+[DSS92, I.1.7.1, p. 62], the fundamental formulas: for a vector `u` and an `r`-vector `v`,
+`u · v = [u v]_{r−1} = ½(u v − (−1)^r v u)` and `u ∧ v = [u v]_{r+1} = ½(u v + (−1)^r v u)`. Here
+with the main involution in place of `(−1)^r` (`involute_eq_neg_one_pow_smul`):
+`u · a = ½(u a − â u)` (`vectorInner`) and `u ∧ a = ½(u a + â u)` (`vectorOuter`), defined for every
+`a`, with `u a = u · a + u ∧ a` (`vectorInner_add_vectorOuter`); for `a ∈ C^r` they are an
+`(r − 1)`- and an `(r + 1)`-vector (`vectorInner_mem_euclideanGrade`,
+`vectorOuter_mem_euclideanGrade`), so they are the `(r − 1)`- and `(r + 1)`-vector parts of `u a`,
+and the only such splitting (`eq_vectorInner_of_add_eq`). Both are nilpotent, `u · (u · a) = 0` and
+`u ∧ (u ∧ a) = 0` (`vectorInner_vectorInner`, `vectorOuter_vectorOuter`), `u² = −|u|²` being scalar.
+
+On monomials: `ê_A eᵢ = eᵢ e_A` for `i ∉ A` and `−eᵢ e_A` for `i ∈ A`, while
+`eᵢ e_A = ± e_{A ∆ {i}}`.
+
+See the reference key in `references.md`.
+-/
+
+noncomputable section
+
+open CliffordAlgebra
+open scoped symmDiff
+
+namespace CliffordAnalysis
+
+variable {n : ℕ}
+
+local notation "ιₙ" => CliffordAlgebra.ι (euclideanQuadraticForm n)
+
+/-- The inner product `u · a = ½(u a − â u)` of a vector and a multivector. -/
+def vectorInner (u : Fin n → ℝ) (a : EuclideanCliffordAlgebra n) : EuclideanCliffordAlgebra n :=
+  (2⁻¹ : ℝ) • (ιₙ u * a - involute a * ιₙ u)
+
+/-- The outer product `u ∧ a = ½(u a + â u)` of a vector and a multivector. -/
+def vectorOuter (u : Fin n → ℝ) (a : EuclideanCliffordAlgebra n) : EuclideanCliffordAlgebra n :=
+  (2⁻¹ : ℝ) • (ιₙ u * a + involute a * ιₙ u)
+
+/-- `u a = u · a + u ∧ a`. -/
+theorem vectorInner_add_vectorOuter (u : Fin n → ℝ) (a : EuclideanCliffordAlgebra n) :
+    vectorInner u a + vectorOuter u a = ιₙ u * a := by
+  rw [vectorInner, vectorOuter, ← smul_add]
+  module
+
+/-- The main involution on an `r`-vector is `(−1)^r`. -/
+theorem involute_eq_neg_one_pow_smul {r : ℕ} {a : EuclideanCliffordAlgebra n}
+    (ha : a ∈ euclideanGrade n r) : involute a = ((-1 : ℝ) ^ r) • a := by
+  induction ha using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨s, hs, rfl⟩ := hx
+    rw [euclideanCliffordBasis_eq_monomial, involute_euclideanCliffordMonomial,
+      show s.card = r from hs]
+  | zero => simp
+  | add x y _ _ hx hy => rw [map_add, hx, hy, smul_add]
+  | smul c x _ hx => rw [map_smul, hx, smul_comm]
+
+theorem involute_monomial_mul_gen_of_notMem {s : Finset (Fin n)} {i : Fin n} (hi : i ∉ s) :
+    involute (euclideanCliffordMonomial n s) * ιₙ (standardBasisVector i) =
+      ιₙ (standardBasisVector i) * euclideanCliffordMonomial n s := by
+  rw [involute_euclideanCliffordMonomial, gen_mul_euclideanCliffordMonomial_eq,
+    Finset.erase_eq_of_notMem hi, smul_mul_assoc]
+
+theorem involute_monomial_mul_gen_of_mem {s : Finset (Fin n)} {i : Fin n} (hi : i ∈ s) :
+    involute (euclideanCliffordMonomial n s) * ιₙ (standardBasisVector i) =
+      -(ιₙ (standardBasisVector i) * euclideanCliffordMonomial n s) := by
+  rw [involute_euclideanCliffordMonomial, gen_mul_euclideanCliffordMonomial_eq,
+    Finset.card_erase_of_mem hi, smul_mul_assoc, ← neg_smul]
+  congr 1
+  have h1 : 1 ≤ s.card := Finset.card_pos.mpr ⟨i, hi⟩
+  obtain ⟨k, hk⟩ : ∃ k, s.card = k + 1 := ⟨s.card - 1, by omega⟩
+  rw [hk, Nat.add_sub_cancel, pow_succ]
+  ring
+
+theorem vectorInner_gen_monomial (i : Fin n) (s : Finset (Fin n)) :
+    vectorInner (standardBasisVector i) (euclideanCliffordMonomial n s) =
+      if i ∈ s then ιₙ (standardBasisVector i) * euclideanCliffordMonomial n s else 0 := by
+  split_ifs with hi
+  · rw [vectorInner, involute_monomial_mul_gen_of_mem hi, sub_neg_eq_add, ← two_smul ℝ, smul_smul]
+    norm_num
+  · rw [vectorInner, involute_monomial_mul_gen_of_notMem hi, sub_self, smul_zero]
+
+theorem vectorOuter_gen_monomial (i : Fin n) (s : Finset (Fin n)) :
+    vectorOuter (standardBasisVector i) (euclideanCliffordMonomial n s) =
+      if i ∈ s then 0 else ιₙ (standardBasisVector i) * euclideanCliffordMonomial n s := by
+  split_ifs with hi
+  · rw [vectorOuter, involute_monomial_mul_gen_of_mem hi, add_neg_cancel, smul_zero]
+  · rw [vectorOuter, involute_monomial_mul_gen_of_notMem hi, ← two_smul ℝ, smul_smul]
+    norm_num
+
+theorem vectorInner_eq_sum (u : Fin n → ℝ) (a : EuclideanCliffordAlgebra n) :
+    vectorInner u a = ∑ i, u i • vectorInner (standardBasisVector i) a := by
+  have hv : u = ∑ i, u i • standardBasisVector i := by
+    funext k
+    simp [standardBasisVector, Finset.sum_apply, Pi.single_apply]
+  conv_lhs => rw [hv]
+  simp only [vectorInner, map_sum, map_smul, Finset.sum_mul, Finset.mul_sum, smul_mul_assoc,
+    mul_smul_comm, ← Finset.sum_sub_distrib, ← smul_sub, Finset.smul_sum]
+  exact Finset.sum_congr rfl fun i _ => smul_comm _ _ _
+
+theorem vectorOuter_eq_sum (u : Fin n → ℝ) (a : EuclideanCliffordAlgebra n) :
+    vectorOuter u a = ∑ i, u i • vectorOuter (standardBasisVector i) a := by
+  have hv : u = ∑ i, u i • standardBasisVector i := by
+    funext k
+    simp [standardBasisVector, Finset.sum_apply, Pi.single_apply]
+  conv_lhs => rw [hv]
+  simp only [vectorOuter, map_sum, map_smul, Finset.sum_mul, Finset.mul_sum, smul_mul_assoc,
+    mul_smul_comm, ← Finset.sum_add_distrib, ← smul_add, Finset.smul_sum]
+  exact Finset.sum_congr rfl fun i _ => smul_comm _ _ _
+
+/-- **`u · a` is an `(r − 1)`-vector** for `a ∈ C^r` [DSS92, I.1.7.1, p. 62]. -/
+theorem vectorInner_mem_euclideanGrade (u : Fin n → ℝ) {r : ℕ} {a : EuclideanCliffordAlgebra n}
+    (ha : a ∈ euclideanGrade n r) : vectorInner u a ∈ euclideanGrade n (r - 1) := by
+  rw [vectorInner_eq_sum]
+  refine Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ ?_
+  induction ha using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨s, hs, rfl⟩ := hx
+    rw [euclideanCliffordBasis_eq_monomial, vectorInner_gen_monomial]
+    split_ifs with hi
+    · rw [gen_mul_euclideanCliffordMonomial]
+      refine Submodule.smul_mem _ _ ?_
+      simp only [symmDiff_singleton_eq, hi, ↓reduceIte]
+      have := euclideanCliffordMonomial_mem_euclideanGrade (n := n) (s.erase i)
+      rwa [Finset.card_erase_of_mem hi, show s.card = r from hs] at this
+    · exact Submodule.zero_mem _
+  | zero => simp [vectorInner]
+  | add x y _ _ hx hy =>
+    rw [show vectorInner (standardBasisVector i) (x + y) =
+      vectorInner (standardBasisVector i) x + vectorInner (standardBasisVector i) y by
+        simp only [vectorInner, map_add, mul_add, add_mul]; module]
+    exact Submodule.add_mem _ hx hy
+  | smul c x _ hx =>
+    rw [show vectorInner (standardBasisVector i) (c • x) =
+      c • vectorInner (standardBasisVector i) x by
+        simp only [vectorInner, map_smul, mul_smul_comm, smul_mul_assoc]; module]
+    exact Submodule.smul_mem _ _ hx
+
+/-- **`u ∧ a` is an `(r + 1)`-vector** for `a ∈ C^r` [DSS92, I.1.7.1, p. 62]. -/
+theorem vectorOuter_mem_euclideanGrade (u : Fin n → ℝ) {r : ℕ} {a : EuclideanCliffordAlgebra n}
+    (ha : a ∈ euclideanGrade n r) : vectorOuter u a ∈ euclideanGrade n (r + 1) := by
+  rw [vectorOuter_eq_sum]
+  refine Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ ?_
+  induction ha using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨s, hs, rfl⟩ := hx
+    rw [euclideanCliffordBasis_eq_monomial, vectorOuter_gen_monomial]
+    split_ifs with hi
+    · exact Submodule.zero_mem _
+    · rw [gen_mul_euclideanCliffordMonomial]
+      refine Submodule.smul_mem _ _ ?_
+      simp only [symmDiff_singleton_eq, hi, ↓reduceIte]
+      have := euclideanCliffordMonomial_mem_euclideanGrade (n := n) (insert i s)
+      rwa [Finset.card_insert_of_notMem hi, show s.card = r from hs] at this
+  | zero => simp [vectorOuter]
+  | add x y _ _ hx hy =>
+    rw [show vectorOuter (standardBasisVector i) (x + y) =
+      vectorOuter (standardBasisVector i) x + vectorOuter (standardBasisVector i) y by
+        simp only [vectorOuter, map_add, mul_add, add_mul]; module]
+    exact Submodule.add_mem _ hx hy
+  | smul c x _ hx =>
+    rw [show vectorOuter (standardBasisVector i) (c • x) =
+      c • vectorOuter (standardBasisVector i) x by
+        simp only [vectorOuter, map_smul, mul_smul_comm, smul_mul_assoc]; module]
+    exact Submodule.smul_mem _ _ hx
+
+/-- `C^p ∩ C^q = 0` for `p ≠ q`. -/
+theorem eq_zero_of_mem_euclideanGrade_of_mem {p q : ℕ} (hpq : p ≠ q)
+    {x : EuclideanCliffordAlgebra n} (hp : x ∈ euclideanGrade n p) (hq : x ∈ euclideanGrade n q) : x = 0 := by
+  refine (euclideanCliffordBasis n).ext_elem fun s => ?_
+  rw [map_zero, Finsupp.zero_apply]
+  by_contra hs
+  exact hpq (((mem_euclideanGrade_iff x).mp hp s hs).symm.trans
+    ((mem_euclideanGrade_iff x).mp hq s hs))
+
+/-- **The splitting is unique**: `u a = b + c` with `b ∈ C^{r−1}`, `c ∈ C^{r+1}`, `a ∈ C^r`, forces
+`b = u · a` and `c = u ∧ a`, the `(r − 1)`- and `(r + 1)`-vector parts of `u a`. -/
+theorem eq_vectorInner_of_add_eq (u : Fin n → ℝ) {r : ℕ} {a b c : EuclideanCliffordAlgebra n}
+    (ha : a ∈ euclideanGrade n r) (hb : b ∈ euclideanGrade n (r - 1))
+    (hc : c ∈ euclideanGrade n (r + 1)) (h : ιₙ u * a = b + c) :
+    b = vectorInner u a ∧ c = vectorOuter u a := by
+  have hd : b - vectorInner u a = vectorOuter u a - c := by
+    rw [sub_eq_sub_iff_add_eq_add, ← h, add_comm, vectorInner_add_vectorOuter]
+  have h0 : b - vectorInner u a = 0 := by
+    refine eq_zero_of_mem_euclideanGrade_of_mem (p := r - 1) (q := r + 1) (by omega)
+      (Submodule.sub_mem _ hb (vectorInner_mem_euclideanGrade u ha)) ?_
+    rw [hd]
+    exact Submodule.sub_mem _ (vectorOuter_mem_euclideanGrade u ha) hc
+  refine ⟨sub_eq_zero.mp h0, ?_⟩
+  rw [h0, eq_comm, sub_eq_zero] at hd
+  exact hd.symm
+
+/-- **`u · (u · a) = 0`**. -/
+theorem vectorInner_vectorInner (u : Fin n → ℝ) (a : EuclideanCliffordAlgebra n) :
+    vectorInner u (vectorInner u a) = 0 := by
+  have hu := ι_sq_scalar (euclideanQuadraticForm n) u
+  simp only [vectorInner, map_smul, map_sub, map_mul, involute_involute, involute_ι]
+  have hc := Algebra.commutes (euclideanQuadraticForm n u) a
+  have hc' := Algebra.commutes (euclideanQuadraticForm n u) (involute a)
+  rw [← smul_zero (2⁻¹ : ℝ)]
+  congr 1
+  calc ιₙ u * ((2⁻¹ : ℝ) • (ιₙ u * a - involute a * ιₙ u)) -
+        (2⁻¹ : ℝ) • (-ιₙ u * involute a - a * -ιₙ u) * ιₙ u
+      = (2⁻¹ : ℝ) • (ιₙ u * ιₙ u * a - a * (ιₙ u * ιₙ u)) := by
+        simp only [mul_smul_comm, smul_mul_assoc, ← smul_sub]
+        congr 1
+        noncomm_ring
+    _ = 0 := by rw [hu, hc, sub_self, smul_zero]
+
+/-- **`u ∧ (u ∧ a) = 0`**. -/
+theorem vectorOuter_vectorOuter (u : Fin n → ℝ) (a : EuclideanCliffordAlgebra n) :
+    vectorOuter u (vectorOuter u a) = 0 := by
+  have hu := ι_sq_scalar (euclideanQuadraticForm n) u
+  simp only [vectorOuter, map_smul, map_add, map_mul, involute_involute, involute_ι]
+  have hc := Algebra.commutes (euclideanQuadraticForm n u) a
+  rw [← smul_zero (2⁻¹ : ℝ)]
+  congr 1
+  calc ιₙ u * ((2⁻¹ : ℝ) • (ιₙ u * a + involute a * ιₙ u)) +
+        (2⁻¹ : ℝ) • (-ιₙ u * involute a + a * -ιₙ u) * ιₙ u
+      = (2⁻¹ : ℝ) • (ιₙ u * ιₙ u * a - a * (ιₙ u * ιₙ u)) := by
+        simp only [mul_smul_comm, smul_mul_assoc, ← smul_add]
+        congr 1
+        noncomm_ring
+    _ = 0 := by rw [hu, hc, sub_self, smul_zero]
+
+end CliffordAnalysis

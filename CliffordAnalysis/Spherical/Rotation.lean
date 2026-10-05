@@ -87,8 +87,9 @@ other lines is meant (p. 209).  The source works on `S^m ⊂ ℝ^{m+1}` (`n = m 
 
 ## What is not here
 
-No Casimir operators and no eigenspace characterization of `M⁺(k)`, `M⁻(k)` [DSS92, II.1.11];
-no irreducibility (zonal harmonics and Funk–Hecke: `Zonal.lean`, `FunkHecke.lean`); `p ↦ p ∘ A⁻¹`
+The Casimir operators [DSS92, II.1.11] are `Spherical/Casimir.lean`, built from their generators;
+the irreducibility of `O(n)` on `H_k` is `Spherical/Irreducibility.lean`, and that of `Spin(n)` on
+`M_k` is not proved; `p ↦ p ∘ A⁻¹`
 is not stated to preserve `M_k` (the `Spin` action does, through `s`), and the reflections, which
 the library lets act by `w f(w x w)` on polynomials, are not transported to the sphere.  That `σ`
 is the Hausdorff measure is not proved (`Spherical/Polar.lean`); its rotation invariance comes
@@ -273,17 +274,30 @@ theorem orthogonalIsometry_one (y : EuclideanSpace ℝ (Fin n)) :
   apply (euclideanSpaceEquiv n).injective
   rw [euclideanSpaceEquiv_orthogonalIsometry, orthogonalMatrix_one, linearSubstMap_idMatrix]
 
-/-- The action of `A ∈ O(n)` on the unit sphere `S^{n−1}`, `ω ↦ A ω`, as a homeomorphism. -/
-def orthogonalSphereHomeomorph (A : Matrix.orthogonalGroup (Fin n) ℝ) :
+/-- The action of a linear isometry `e` of `ℝⁿ` on the unit sphere, `ω ↦ e ω`, as a
+homeomorphism. -/
+def linearIsometrySphereHomeomorph (e : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) :
     unitSphere n ≃ₜ unitSphere n where
-  toFun ω := ⟨orthogonalIsometry A ω, mem_unitSphere_iff.2
+  toFun ω := ⟨e ω, mem_unitSphere_iff.2
     ((LinearIsometryEquiv.norm_map _ _).trans (mem_unitSphere_iff.1 ω.2))⟩
-  invFun ω := ⟨(orthogonalIsometry A).symm ω, mem_unitSphere_iff.2
+  invFun ω := ⟨e.symm ω, mem_unitSphere_iff.2
     ((LinearIsometryEquiv.norm_map _ _).trans (mem_unitSphere_iff.1 ω.2))⟩
-  left_inv ω := Subtype.ext ((orthogonalIsometry A).symm_apply_apply ω.1)
-  right_inv ω := Subtype.ext ((orthogonalIsometry A).apply_symm_apply ω.1)
+  left_inv ω := Subtype.ext (e.symm_apply_apply ω.1)
+  right_inv ω := Subtype.ext (e.apply_symm_apply ω.1)
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
+
+/-- The point `e ω`; true by `rfl`. -/
+@[simp]
+theorem coe_linearIsometrySphereHomeomorph
+    (e : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) (ω : unitSphere n) :
+    (linearIsometrySphereHomeomorph e ω : EuclideanSpace ℝ (Fin n)) = e ω :=
+  rfl
+
+/-- The action of `A ∈ O(n)` on the unit sphere `S^{n−1}`, `ω ↦ A ω`, as a homeomorphism. -/
+def orthogonalSphereHomeomorph (A : Matrix.orthogonalGroup (Fin n) ℝ) :
+    unitSphere n ≃ₜ unitSphere n :=
+  linearIsometrySphereHomeomorph (orthogonalIsometry A)
 
 /-- The point `A ω`; true by `rfl`. -/
 @[simp]
@@ -313,14 +327,14 @@ theorem orthogonalSphereHomeomorph_one (ω : unitSphere n) :
 
 /-! ## Rotation invariance of the surface measure -/
 
-/-- **The surface measure is rotation invariant**: every `A ∈ O(n)` preserves `σ`.  From
-`σ(E) = n · vol((0, 1) · E)` (`sphereMeasure_apply`): the cone over `A⁻¹ E` is the preimage under
-the isometry `A` of the cone over `E`, and mathlib's `LinearIsometryEquiv.measurePreserving`
-says that Lebesgue measure is invariant under linear isometries. -/
-theorem measurePreserving_orthogonalSphereHomeomorph (A : Matrix.orthogonalGroup (Fin n) ℝ) :
-    MeasurePreserving (orthogonalSphereHomeomorph A) (sphereMeasure n) (sphereMeasure n) := by
-  set g := orthogonalSphereHomeomorph A
-  set e := orthogonalIsometry A
+/-- **The surface measure is invariant under linear isometries**.  From
+`σ(E) = n · vol((0, 1) · E)` (`sphereMeasure_apply`): the cone over `e⁻¹ E` is the preimage under
+`e` of the cone over `E`, and mathlib's `LinearIsometryEquiv.measurePreserving` says that Lebesgue
+measure is invariant under linear isometries. -/
+theorem measurePreserving_linearIsometrySphereHomeomorph
+    (e : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) :
+    MeasurePreserving (linearIsometrySphereHomeomorph e) (sphereMeasure n) (sphereMeasure n) := by
+  set g := linearIsometrySphereHomeomorph e
   have hg : Measurable g := g.continuous.measurable
   refine ⟨hg, ?_⟩
   ext s hs
@@ -343,6 +357,20 @@ theorem measurePreserving_orthogonalSphereHomeomorph (A : Matrix.orthogonalGroup
   have hmp : MeasurePreserving e.toHomeomorph.toMeasurableEquiv volume volume :=
     e.measurePreserving
   exact hmp.measure_preimage_equiv _
+
+/-- **Invariance of the sphere integral under linear isometries**:
+`∫_{S^{n−1}} f(e ω) dσ = ∫_{S^{n−1}} f dσ`; no integrability is needed. -/
+theorem integral_comp_linearIsometrySphereHomeomorph {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (e : EuclideanSpace ℝ (Fin n) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
+    (f : unitSphere n → E) :
+    ∫ ω, f (linearIsometrySphereHomeomorph e ω) ∂sphereMeasure n = ∫ ω, f ω ∂sphereMeasure n :=
+  (measurePreserving_linearIsometrySphereHomeomorph e).integral_comp
+    (linearIsometrySphereHomeomorph e).measurableEmbedding f
+
+/-- **The surface measure is rotation invariant**: every `A ∈ O(n)` preserves `σ`. -/
+theorem measurePreserving_orthogonalSphereHomeomorph (A : Matrix.orthogonalGroup (Fin n) ℝ) :
+    MeasurePreserving (orthogonalSphereHomeomorph A) (sphereMeasure n) (sphereMeasure n) :=
+  measurePreserving_linearIsometrySphereHomeomorph (orthogonalIsometry A)
 
 /-- The rotation `ω ↦ A ω` is a measurable embedding of the sphere. -/
 theorem measurableEmbedding_orthogonalSphereHomeomorph (A : Matrix.orthogonalGroup (Fin n) ℝ) :

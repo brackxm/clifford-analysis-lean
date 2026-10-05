@@ -23,7 +23,7 @@ The position operator raises homogeneous degree by one.
 
 For the vector variable `X = ∑ eₐ Xₐ` and `X² = −‖X‖²` see [BDS10, §2] and [BCRS89, p. 299]. Its
 interaction with polynomial degree is [DSS92, II.1.12.1, (1.39) and Proposition 4, pp. 215–220].
-All verified; see the reference key in the repository README.
+All verified; see the reference key in `references.md`.
 -/
 
 noncomputable section

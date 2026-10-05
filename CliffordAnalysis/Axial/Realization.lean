@@ -76,7 +76,7 @@ theorem ckRealize_tmul (c : EuclideanCliffordAlgebra n) (q : MvPolynomial (Optio
 /-- The spatial position vector realizes to `x`. -/
 theorem ckRealize_ckSpatialPosition (p : ℝ × EuclideanPoint n) :
     ckRealize n (ckSpatialPosition n) p = CliffordAlgebra.ι (euclideanQuadraticForm n) p.2 := by
-  rw [ckSpatialPosition, map_sum, Finset.sum_apply, ι_eq_sum_smul]
+  rw [ckSpatialPosition, map_sum, Finset.sum_apply, ι_eq_sum_smul_generator]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [ckRealize_tmul, MvPolynomial.eval_X]
   rfl

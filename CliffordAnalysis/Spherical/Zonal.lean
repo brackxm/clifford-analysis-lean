@@ -96,8 +96,8 @@ the orthogonal maps fixing `ω*`, and `|L_{k,m+1}| ≤ 1` on `[−1, 1]`; here `
 
 The Funk–Hecke formula and the pushforward are `Spherical/FunkHecke.lean`; the Laplace–Beltrami
 eigenvalue [BDS82, 11.1.3] is `Spherical/LaplaceBeltrami.lean`, on polynomials; the Rodrigues and
-derivative formulas of [BDS82, 11.1.2] are `Gegenbauer/Rodrigues.lean`.  Not here: the zonal
-kernels of the spherical monogenics.  The `n = 2` case of [BDS82, 11.1.2] is `ZonalCircle.lean`.
+derivative formulas of [BDS82, 11.1.2] are `Gegenbauer/Rodrigues.lean`.  The kernels of the spherical
+monogenics are `Spherical/MonogenicKernel.lean`.  The `n = 2` case of [BDS82, 11.1.2] is `ZonalCircle.lean`.
 -/
 
 noncomputable section
@@ -1091,12 +1091,6 @@ theorem exists_zonalProfile (hn : 2 ≤ n) (k : ℕ) :
   obtain ⟨ω', hω'⟩ := exists_planeSpherePoint hn (sq_inner_unitSphere_le_one ω η)
   rw [zonalKernel_eq_of_inner_eq k (ω' := ω') (η' := zonalPole hn)
     (by rw [inner_zonalPole, hω']), hv, hZ, hω']
-
-/-- For `n ≥ 1` the sphere has positive area. -/
-theorem sphereMeasure_real_univ_pos (hn : 0 < n) : 0 < (sphereMeasure n).real Set.univ := by
-  obtain ⟨u, hu⟩ := unitSphere_nonempty hn
-  have : Nonempty (unitSphere n) := ⟨⟨u, hu⟩⟩
-  exact ENNReal.toReal_pos (isOpen_univ.measure_ne_zero _ Set.univ_nonempty) (measure_ne_top _ _)
 
 /-- The pole is a unit vector: `⟨e₀, e₀⟩ = 1`. -/
 theorem inner_zonalPole_self (hn : 2 ≤ n) :

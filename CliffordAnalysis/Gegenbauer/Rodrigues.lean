@@ -86,7 +86,7 @@ here are the corrected forms, and read as typeset the exponent fails already at 
 (`gegenbauerPolynomial_div_eval_one_ne_printedRodrigues`).  The derivative formula is right as
 printed.
 
-See the reference key in the repository README.
+See the reference key in `references.md`.
 -/
 
 noncomputable section

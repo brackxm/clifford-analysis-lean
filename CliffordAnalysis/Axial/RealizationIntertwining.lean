@@ -14,7 +14,7 @@ import CliffordAnalysis.Axial.FueterSceLocal
 `Axial/Realization.lean` realizes a CK polynomial `f` as the function `ckRealize n f` of
 `(x₀, x) ∈ ℝ × ℝⁿ` and checks the two computations of `∂₀ + D` and `Δ_{n+1}` against each other
 on the axial monomials `x₀ᵃ xᵇ`.  This file proves the intertwining on every CK polynomial, and
-reads the polynomial Fueter–Sce and Sommen theorems off the smooth ones.
+realizes the polynomial Fueter–Sce and Sommen polynomials through the smooth closed forms.
 
 * **Intertwining.**  `ckRealize n f` is `C^∞` (`ckRealize_ckSmooth`), and
   `∂₀`, `D`, `∂₀ + D`, `∂₀ − D` and `Δ_{n+1}` of the realization are the realizations of the
@@ -30,19 +30,15 @@ reads the polynomial Fueter–Sce and Sommen theorems off the smooth ones.
   on `ℝ^{n+1}` is zero (`MvPolynomial.funext`), coordinate by coordinate.  Hence `ckRealize n f` is
   smooth monogenic exactly when `f` is CK-monogenic
   (`ckSmooth_and_smoothCKDirac_ckRealize_eq_zero_iff`, `smoothCKMonogenicOnNhd_univ_ckRealize_iff`).
-* **Fueter–Sce and Sommen from the smooth theorems.**  `(x₀ + x)ᵏ` realizes to the axial function
-  `aₖ(x₀, |x|²) + x bₖ(x₀, |x|²)` with polynomial coefficients from
+* **The Fueter–Sce and Sommen polynomials, realized.**  `(x₀ + x)ᵏ` realizes to the axial
+  function `aₖ(x₀, |x|²) + x bₖ(x₀, |x|²)` with polynomial coefficients from
   `(x₀ + x)ᵏ⁺¹ = (x₀ + x)(x₀ + x)ᵏ`
   and `x² = −|x|²` (`paravectorPowAxial`, `ckRealize_ckPosition_pow`); `(aₖ, bₖ)` satisfies the
   axial Cauchy–Riemann equations of `axial_cauchyRiemann` (`paravectorPowAxial_cauchyRiemann`), as
-  the coefficients of the holomorphic `zᵏ` should.  Realizing, the smooth Fueter–Sce theorem
-  `smoothCKDirac_smoothCKLaplacian_iterate_smoothAxial` and the injectivity give the polynomial one
-  (`ckDirac_ckLaplacian_iterate_ckPosition_pow_of_smooth`), a proof independent of Sce's recursion
-  on coefficient arrays in `CK/FueterSce.lean`; likewise Sommen's theorem
-  (`ckDirac_ckLaplacian_iterate_ckPosition_pow_mul_boundaryLift_of_smooth`) from
-  `smoothCKDirac_smoothCKLaplacian_iterate_smoothAxialMul_polynomial`.  The smooth closed forms
-  give the realizations of the two polynomials (`ckRealize_ckLaplacian_iterate_ckPosition_pow`,
-  `ckRealize_ckLaplacian_iterate_ckPosition_pow_mul_boundaryLift`).
+  the coefficients of the holomorphic `zᵏ` should.  The smooth closed forms give the realizations
+  of the two polynomials (`ckRealize_ckLaplacian_iterate_ckPosition_pow`,
+  `ckRealize_ckLaplacian_iterate_ckPosition_pow_mul_boundaryLift`); the second proof of the
+  polynomial theorems they allow is `IndependentProofs/FueterSceFromSmooth.lean`.
 -/
 
 open scoped BigOperators ContDiff
@@ -376,19 +372,7 @@ theorem ckRealize_ckPosition_pow_mul_boundaryLift (j : ℕ) (P : CliffordPolynom
   rw [map_mul, Pi.mul_apply, ckRealize_ckPosition_pow, ckRealize_ckBoundaryLift]
   rfl
 
-/-! ### Fueter–Sce and Sommen from the smooth theorems -/
-
-/-- **The Fueter–Sce theorem on polynomials, from the smooth one**, for odd `n = 2m + 1`:
-`Δ_{n+1}^{(n−1)/2} (x₀ + x)ᵏ` is monogenic.  The statement of
-`ckDirac_ckLaplacian_iterate_ckPosition_pow`, proved by realizing and applying
-`smoothCKDirac_smoothCKLaplacian_iterate_smoothAxial`. -/
-theorem ckDirac_ckLaplacian_iterate_ckPosition_pow_of_smooth (m k : ℕ) :
-    ckDirac (ckLaplacian^[m] (ckPosition (2 * m + 1) ^ k)) = 0 := by
-  obtain ⟨ha, hb, h₀, h₁⟩ := paravectorPowAxial_cauchyRiemann k
-  apply ckRealize_injective
-  rw [map_zero, ← smoothCKDirac_ckRealize, ← smoothCKLaplacian_iterate_ckRealize,
-    ckRealize_ckPosition_pow]
-  exact smoothCKDirac_smoothCKLaplacian_iterate_smoothAxial m ha hb h₀ h₁
+/-! ### The Fueter–Sce and Sommen polynomials, realized -/
 
 /-- **The realization of the Fueter–Sce polynomial**, from the smooth closed form:
 `(Δ_{n+1}ᵐ (x₀ + x)ᵏ)♯ = 4ᵐ m! (∂_sᵐ aₖ(x₀, |x|²) + x ∂_sᵐ bₖ(x₀, |x|²))` for `n = 2m + 1`. -/
@@ -400,20 +384,6 @@ theorem ckRealize_ckLaplacian_iterate_ckPosition_pow (m k : ℕ) :
   obtain ⟨ha, hb, h₀, h₁⟩ := paravectorPowAxial_cauchyRiemann k
   rw [← smoothCKLaplacian_iterate_ckRealize, ckRealize_ckPosition_pow]
   exact smoothCKLaplacian_iterate_smoothAxial_odd m ha hb h₀ h₁
-
-/-- **Sommen's theorem on polynomials, from the smooth one**, for odd `n = 2m + 1` and `Pₖ`
-homogeneous monogenic of degree `k`: `Δ_{n+1}^{k+(n−1)/2} [(x₀ + x)ʲ Pₖ]` is monogenic.  The
-statement of `ckDirac_ckLaplacian_iterate_ckPosition_pow_mul_boundaryLift`, proved by realizing
-and applying `smoothCKDirac_smoothCKLaplacian_iterate_smoothAxialMul_polynomial`. -/
-theorem ckDirac_ckLaplacian_iterate_ckPosition_pow_mul_boundaryLift_of_smooth (m : ℕ) {k : ℕ}
-    {P : CliffordPolynomial (2 * m + 1)} (hP : P ∈ homogeneousCliffordSubmodule (2 * m + 1) k)
-    (hmono : PolynomialMonogenic P) (j : ℕ) :
-    ckDirac (ckLaplacian^[k + m] (ckPosition (2 * m + 1) ^ j * ckBoundaryLift P)) = 0 := by
-  obtain ⟨ha, hb, h₀, h₁⟩ := paravectorPowAxial_cauchyRiemann j
-  apply ckRealize_injective
-  rw [map_zero, ← smoothCKDirac_ckRealize, ← smoothCKLaplacian_iterate_ckRealize,
-    ckRealize_ckPosition_pow_mul_boundaryLift]
-  exact smoothCKDirac_smoothCKLaplacian_iterate_smoothAxialMul_polynomial m ha hb h₀ h₁ hP hmono
 
 /-- **The realization of Sommen's polynomial**, from the smooth closed form:
 `(Δ_{n+1}^{k+m} [(x₀ + x)ʲ Pₖ])♯ = 4^{k+m} (k+m)! (∂_s^{k+m} aⱼ + x ∂_s^{k+m} bⱼ) Pₖ` for

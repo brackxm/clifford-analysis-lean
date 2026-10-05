@@ -43,9 +43,9 @@ live.
 
 ## What is not here
 
-Completeness — that the normalized `H_s(M_k^{(i)})` form an orthonormal *basis* of
-`L²(ℝⁿ; e^{−|x|²/2})` ([DSS92, III.1.2.3, Theorems 5 and 6]) — needs the density of polynomials
-times the Gaussian in `L²`, which mathlib does not have.  The closed-form norms are not derived
+Completeness — that the `H_s(M_k)` span a dense subspace of `L²(ℝⁿ; e^{−|x|²/2})`
+([DSS92, III.1.2.3, Theorem 5]) — is `Spherical/HermiteCompleteness.lean`, through the density of
+polynomials of `Smooth/GaussianDensity.lean`.  The closed-form norms are not derived
 in this file, which proves only the recursion: they are in `Spherical/HermiteNorm.lean`, through the
 factorization of a Gaussian integral of a homogeneous function, `integral_gaussian_smul_homogeneous`
 (`Spherical/Polar.lean`), into a sphere integral and `Γ` [DSS92, III.1.2.3, Theorem 6].
@@ -341,7 +341,7 @@ theorem cliffordConj_realize_dirac_sub_position (P : CliffordPolynomial n) (x : 
   rw [map_sub, Pi.sub_apply, ← smoothDirac_cliffordPolynomialRealize,
     cliffordPolynomialRealize_polynomialPosition]
   simp only [smoothDirac, smoothPosition, smoothPartial_cliffordPolynomialRealize]
-  rw [ι_eq_sum_smul x, Finset.sum_mul, ← Finset.sum_sub_distrib, map_sum]
+  rw [ι_eq_sum_smul_generator x, Finset.sum_mul, ← Finset.sum_sub_distrib, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_sub, smul_eq_mul, cliffordConj_mul, smul_mul_assoc, map_smul, cliffordConj_mul]
   simp only [cliffordConj_ι, euclideanCliffordGenerator, mul_neg, sub_eq_add_neg, smul_neg,

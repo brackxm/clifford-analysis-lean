@@ -43,10 +43,14 @@ real coordinate:
   `ℝ^{m+1}`, as `Δₓu(x) = |x'|^{m+3} Δ_{x'}[|x'|^{1−m} u(x'/|x'|²)]`; here it holds for every `n`.
   Hence `K` preserves harmonicity: `C²` and harmonic on an open `Ω` gives harmonic on
   `{x ≠ 0 : x / |x|² ∈ Ω}` (`kelvinTransform_smoothLaplacian_eqOn_zero`, and against mathlib's
-  `HarmonicOnNhd`, `kelvinTransform_harmonicOnNhd`).  For a harmonic polynomial
+  `HarmonicOnNhd`, `kelvinTransform_harmonicOnNhd`).  The source derives from its formula that
+  `u` is harmonic in a ball exactly when `K[u]` is harmonic outside the inverted ball and tends to
+  `0` at infinity; the statement here is local.  For a harmonic polynomial
   `h = ∑ₖ hₖ`, `K[h] = ∑ₖ |x|^{2−n−2k} hₖ` is harmonic off the origin
   (`smoothLaplacian_kelvinTransform_realize`, `kelvinTransform_realize_eq_sum`), and `K` carries
   `H_k` onto the outer spherical harmonics of degree `k` (`mem_outerSphericalHarmonic_iff`).
+  Conversely, for `n ≥ 2` every function harmonic on `ℝⁿ ∖ {0}` and homogeneous of degree
+  `2 − n − k` is one, with Clifford-valued `h_k` (`Spherical/OuterHarmonic.lean`).
 * **the monogenic inversion** of `Smooth/Inversion.lean` is `K` followed by left multiplication by
   `x / |x|²`: `I* f (x) = (x / |x|²) K[f](x)` (`smoothInversion_eq_ι_mul_kelvinTransform`).
 

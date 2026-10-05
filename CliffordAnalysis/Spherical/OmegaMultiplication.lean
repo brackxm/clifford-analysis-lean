@@ -43,7 +43,7 @@ operator `v ↦ ω v` on the coordinates depends linearly, hence continuously, o
 (`spherePointMulCLM`), which gives the measurability; its pointwise isometry gives square
 integrability and `‖Ω f‖ = ‖f‖`.
 
-See the reference key in the repository README.
+See the reference key in `references.md`.
 -/
 
 noncomputable section

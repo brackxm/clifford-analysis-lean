@@ -70,7 +70,8 @@ is a point.
 The Clifford-valued polarized identity, the `Spin` and `O(n)` actions on `L²(σ; Cl_{0,n})` and
 `P(k) = (k + m − 1 − Γ) / (2k + m − 1) · S(k)` on restricted polynomials are in
 `Spherical/HilbertSumActions.lean`, `Q(k) = −Ω P(k) Ω` in `Spherical/OmegaMultiplication.lean`.
-Not here: `Γ` on `L²(σ)` and its spectral theory; and [DSS92, III.2.2, Theorem 2.2.3 (ii)].
+`Γ` on `L²(σ; Cl_{0,n})` and its spectral decomposition are `Spherical/SphericalDiracL2.lean`;
+[DSS92, III.2.2, Theorem 2.2.3 (ii)] is `Axial/CKFischerOrthogonality.lean`.
 -/
 
 noncomputable section

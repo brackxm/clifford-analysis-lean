@@ -157,7 +157,7 @@ theorem smoothEuler_smoothPosition {f : EuclideanPoint n → EuclideanCliffordAl
   simp only [smoothEuler, smoothPartial_smoothPosition _ hf, smul_add, Finset.sum_add_distrib,
     Finset.mul_sum, mul_smul_comm]
   congr 1
-  rw [ι_eq_sum_smul x, Finset.sum_mul]
+  rw [ι_eq_sum_smul_generator x, Finset.sum_mul]
   simp_rw [smul_mul_assoc]
 
 /-! ### The angular operator -/
@@ -340,6 +340,37 @@ theorem SmoothMonogenicOnNhd.smoothDirac_smoothPosition_eqOn (hf : SmoothMonogen
     Set.EqOn (smoothDirac (smoothPosition f)) (-((2 * lam + n) • f)) Ω := fun _ hx =>
   smoothDirac_smoothPosition_of_eventually_homogeneous
     (eventually_homogeneous_of_homogeneousOn hΩ hhom hx) (hf _ hx)
+
+/-- `D f` is smooth on an open set where `f` is. -/
+theorem CliffordSmoothOn.smoothDirac' {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {Ω : Set (EuclideanPoint n)} (hf : CliffordSmoothOn f Ω) (hΩ : IsOpen Ω) :
+    CliffordSmoothOn (smoothDirac f) Ω := by
+  have h : ∀ s : Finset (Fin n), CliffordSmoothOn (fun x => ∑ i ∈ s,
+      CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) •
+        CliffordAnalysis.smoothPartial i f x) Ω := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty => simpa using cliffordSmoothOn_const (0 : EuclideanCliffordAlgebra n) Ω
+    | insert i s hi ih =>
+        simp only [Finset.sum_insert hi]
+        exact ((hf.smoothPartial hΩ i).clifford_smul _).add ih
+  exact h Finset.univ
+
+/-- A function smooth on an open set is differentiable there. -/
+theorem CliffordSmoothOn.differentiableAt {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {Ω : Set (EuclideanPoint n)} (hf : CliffordSmoothOn f Ω) (hΩ : IsOpen Ω) {x : EuclideanPoint n}
+    (hx : x ∈ Ω) : DifferentiableAt ℝ (cliffordCoordinates f) x :=
+  ((hf.cliffordSmoothAt hΩ hx).differentiableAt (by simp))
+
+/-- Real multiples keep smoothness. -/
+theorem CliffordSmoothOn.real_smul {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {Ω : Set (EuclideanPoint n)} (hf : CliffordSmoothOn f Ω) (c : ℝ) :
+    CliffordSmoothOn (fun y => c • f y) Ω := by
+  rw [cliffordSmoothOn_iff] at hf ⊢
+  have hc : cliffordCoordinates (fun y => c • f y) = fun y => c • cliffordCoordinates f y := by
+    funext y; simp [cliffordCoordinates_apply, map_smul]
+  rw [hc]
+  exact hf.const_smul c
 
 end OpenSet
 

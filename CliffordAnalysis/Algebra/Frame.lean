@@ -23,7 +23,7 @@ The second relation is derived from the polarization identity already available 
 
 The sign convention `eₐ² = −1` and the anticommutation of distinct generators are those of
 [BDS10, §2], [BCRS89, p. 299], [DSS92, II.0.1.2, p. 134] and [BDS82, 1.10, p. 7]; all
-verified. See the reference key in the repository README.
+verified. See the reference key in `references.md`.
 -/
 
 namespace CliffordAnalysis

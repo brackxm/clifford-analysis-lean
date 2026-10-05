@@ -49,9 +49,8 @@ are the ones about norms.  The source's `n` is the Hermite index, the library's 
 
 ## What is not here
 
-Completeness ([DSS92, III.1.2.3, Theorem 5]), and hence that the normalized `H_s(M_k^{(i)})` form
-an orthonormal *basis*, needs the density of polynomials times the Gaussian in
-`L²(ℝⁿ; e^{−|x|²/2})`; `docs/plan.md` §4, item 4.  The sphere integral `∫ M̄ M dσ` is not
+Completeness ([DSS92, III.1.2.3, Theorem 5]) is `Spherical/HermiteCompleteness.lean`; the
+normalized `H_s(M_k^{(i)})` are not assembled into an explicit orthonormal basis.  The sphere integral `∫ M̄ M dσ` is not
 evaluated further: for a general `M` it is what the norm of `M` in `L²(σ)` is.
 -/
 

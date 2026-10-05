@@ -21,6 +21,7 @@ distributions as
 
 `CliffordDistribution n = 𝓓'(⊤, EuclideanCliffordCoordinates n)`,
 
+the left `A`-distributions of [BDS82, 4.1–4.3] restricted to real-valued test functions,
 and embeds smooth Clifford-valued functions into it through `Distribution.ofFun` applied to
 the canonical coordinate representation `cliffordCoordinates` (the embedding of [BDS82, 4.5]).
 
@@ -38,6 +39,11 @@ The last one is the only analytic input: it is integration by parts,
 Together they reduce every identity between distributional operators built from `mapCLM` and
 `lineDerivCLM` to the corresponding identity between smooth functions.  The distributional
 Dirac operator in `CliffordAnalysis.Distribution.Dirac` is exactly such an operator.
+
+The two classical facts, injectivity (`cliffordOfFun_injective`) and the derivative
+(`lineDerivCLM_cliffordOfFun`), are cited from [Sch66], the reference [BDS82, 4.7] gives, stated
+there for complex-valued functions; the passage from almost-everywhere to pointwise equality is
+proved here.
 -/
 
 open MeasureTheory TopologicalSpace
@@ -61,7 +67,8 @@ abbrev euclideanOpens (n : ℕ) : Opens (EuclideanPoint n) := ⊤
 finite real coordinate space of the Clifford basis.
 
 Using the coordinate codomain rather than the Clifford algebra itself matches the smooth
-layer's convention exactly, and keeps the Clifford algebra free of any chosen norm. -/
+layer's convention exactly, and keeps the Clifford algebra free of any chosen norm.  These are the
+left `A`-distributions of [BDS82, 4.1–4.3] restricted to real-valued test functions. -/
 abbrev CliffordDistribution (n : ℕ) :=
   𝓓'(euclideanOpens n, EuclideanCliffordCoordinates n)
 

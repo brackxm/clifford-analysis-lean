@@ -50,7 +50,7 @@ theorem cliffordPolynomialRealize_polynomialPosition (P : CliffordPolynomial n) 
       change cliffordPolynomialRealize n (polynomialPosition (CliffordPolynomial.tmul a p)) x =
         smoothPosition (cliffordPolynomialRealize n (CliffordPolynomial.tmul a p)) x
       rw [polynomialPosition_tmul, map_sum, smoothPosition, cliffordPolynomialRealize_tmul,
-        ι_eq_sum_smul, Finset.sum_mul, Finset.sum_apply]
+        ι_eq_sum_smul_generator, Finset.sum_mul, Finset.sum_apply]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [cliffordPolynomialRealize_tmul, MvPolynomial.eval_mul, MvPolynomial.eval_X,
         euclideanCliffordGenerator, mul_smul, smul_mul_assoc, mul_smul_comm]
@@ -62,10 +62,16 @@ theorem cliffordPolynomialRealize_polynomialPosition (P : CliffordPolynomial n) 
 
 /-! ### The Gaussian `e^{x²/2} = e^{−|x|²/2}` -/
 
-/-- `|x|²` is smooth. -/
-theorem contDiff_euclideanNormSq : ContDiff ℝ ∞ (euclideanNormSq (n := n)) := by
-  unfold euclideanNormSq
-  fun_prop
+/-- `xʲ P` realized: `xʲ P(x)`. -/
+theorem cliffordPolynomialRealize_polynomialPositionPower (j : ℕ) (P : CliffordPolynomial n)
+    (x : EuclideanPoint n) :
+    cliffordPolynomialRealize n (polynomialPositionPower j P) x =
+      CliffordAlgebra.ι (euclideanQuadraticForm n) x ^ j * cliffordPolynomialRealize n P x := by
+  induction j with
+  | zero => simp [polynomialPositionPower]
+  | succ j ih =>
+    rw [polynomialPositionPower_succ, cliffordPolynomialRealize_polynomialPosition, smoothPosition,
+      ih, pow_succ', mul_assoc]
 
 /-- The Gaussian is smooth. -/
 theorem contDiff_gaussian : ContDiff ℝ ∞ (gaussian (n := n)) := by
@@ -122,7 +128,7 @@ theorem smoothDirac_gaussian_smul {f : EuclideanPoint n → EuclideanCliffordAlg
     smoothDirac (fun y => gaussian y • f y) x =
       gaussian x • (smoothDirac f x - CliffordAlgebra.ι (euclideanQuadraticForm n) x * f x) := by
   simp only [smoothDirac, smoothPartial_gaussian_smul _ hf, smul_add, Finset.sum_add_distrib]
-  rw [ι_eq_sum_smul x, Finset.sum_mul, smul_sub, Finset.smul_sum, Finset.smul_sum,
+  rw [ι_eq_sum_smul_generator x, Finset.sum_mul, smul_sub, Finset.smul_sum, Finset.smul_sum,
     sub_eq_add_neg, add_comm (∑ i, gaussian x • _), ← Finset.sum_neg_distrib]
   congr 1
   all_goals

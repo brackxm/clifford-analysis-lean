@@ -20,6 +20,10 @@ boundary evaluation upgrades to an algebra equivalence
 The multiplication installed here is the CK/Fueter product `ckProduct`, *not*
 the ambient pointwise product of `CKPolynomial n`; the latter does not preserve
 monogenicity, which is precisely why the transported product is needed.
+
+The product is not commutative, but it commutes on two solutions whose restrictions to
+`x₀ = 0` commute (`ckProduct_comm_of_commute`, [BDS82, 14.12 (ii)]); so the Fueter variables
+`zᵢ = CK(xᵢ)` commute (`ckProduct_ckFueterVariable_comm`, [BDS82, 14.13.2]).
 -/
 
 noncomputable section
@@ -246,5 +250,23 @@ theorem ckExtensionAlgEquiv_apply
     {n : ℕ} (f : CliffordPolynomial n) :
     (ckExtensionAlgEquiv n f : CKPolynomial n) = ckExtension f :=
   ckExtensionLinearEquiv_apply f
+
+/-- **The CK product commutes when the restrictions commute** [BDS82, 14.12 (ii)]: if
+`F(0, ·)` and `G(0, ·)` commute, then `F ⊙ G = G ⊙ F`. -/
+theorem ckProduct_comm_of_commute {n : ℕ} {F G : CKPolynomial n}
+    (h : Commute (ckBoundaryEval F) (ckBoundaryEval G)) : ckProduct F G = ckProduct G F := by
+  rw [ckProduct, ckProduct, h.eq]
+
+/-- **The Fueter variables commute under the CK product** [BDS82, 14.13.2]: `zᵢ ⊙ zⱼ = zⱼ ⊙ zᵢ`,
+their restrictions `xᵢ`, `xⱼ` being real. -/
+theorem ckProduct_ckFueterVariable_comm {n : ℕ} (i j : Fin n) :
+    ckProduct (ckFueterVariable i) (ckFueterVariable j) =
+      ckProduct (ckFueterVariable j) (ckFueterVariable i) := by
+  refine ckProduct_comm_of_commute ?_
+  rw [ckBoundaryEval_ckFueterVariable, ckBoundaryEval_ckFueterVariable]
+  change (1 : EuclideanCliffordAlgebra n) ⊗ₜ[ℝ] MvPolynomial.X i * 1 ⊗ₜ[ℝ] MvPolynomial.X j =
+    (1 : EuclideanCliffordAlgebra n) ⊗ₜ[ℝ] MvPolynomial.X j * 1 ⊗ₜ[ℝ] MvPolynomial.X i
+  rw [Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul,
+    mul_comm (MvPolynomial.X i)]
 
 end CliffordAnalysis

@@ -45,6 +45,18 @@ forces `⟨pq, pq⟩ = 0`, so `pq = 0`, so `q = 0`.  For `p` homogeneous of degr
 `coeff_fischerOperator`), so `q ↦ p(∂)(p q)` is an injective endomorphism of the
 finite-dimensional `P_j`, hence surjective: given `f`, solve `p(∂)(p q) = p(∂) f` and put
 `h = f − p q`.  No orthogonal complement and no `InnerProductSpace` instance is used.
+
+## Fischer's normalized representation
+
+For forms `f₁, …, f_k`, `R = ∑ᵢ fᵢ fᵢ(∂)` [Fis18, (42), p. 32] (`fischerNormalOperator`) has
+`⟨R F, F⟩ = ∑ᵢ ⟨fᵢ(∂) F, fᵢ(∂) F⟩` [Fis18, (25)] (`fischerInner_fischerNormalOperator_self`), so the
+coefficients `fᵢ(∂) F` of `R F` are determined by `R F`
+(`fischerOperator_eq_of_fischerNormalOperator_eq`) and `R` is injective on the ideal. Preserving each
+degree, `R` is a bijection of each finite-dimensional degree of the ideal onto itself [Fis18, p. 40]
+(`existsUnique_fischerNormalOperator_eq_of_isHomogeneous`), and every `M` in the ideal is
+`∑ᵢ fᵢ fᵢ(∂) F` [Fis18, (1), (46)] (`exists_fischerNormalOperator_eq`). The Euler operator is
+self-adjoint and the angular operators `xᵢ ∂ⱼ − xⱼ ∂ᵢ` skew-adjoint for the Fischer form, cases of
+[Fis18, Satz 23, (58), p. 47] (`fischerInner_euler_left`, `fischerInner_angular_left`).
 -/
 
 open scoped BigOperators IsMulCommutative
@@ -129,7 +141,7 @@ theorem coeff_fischerOperator {n : ℕ} (p h : MvPolynomial (Fin n) ℝ) (β : F
     Module.End.one_apply, MvPolynomial.coeff_smul, coeff_derivationPow, smul_eq_mul]
 
 /-- A nonzero coefficient of `p(∂) h` comes from a monomial of `p` and a monomial of `h`. -/
-private theorem exists_of_coeff_fischerOperator_ne_zero {n : ℕ} {p h : MvPolynomial (Fin n) ℝ}
+theorem exists_of_coeff_fischerOperator_ne_zero {n : ℕ} {p h : MvPolynomial (Fin n) ℝ}
     {β : Fin n →₀ ℕ} (hβ : (fischerOperator n p h).coeff β ≠ 0) :
     ∃ α, p.coeff α ≠ 0 ∧ h.coeff (β + α) ≠ 0 := by
   rw [coeff_fischerOperator] at hβ
@@ -469,5 +481,235 @@ theorem isCompl_span_iInf_ker_fischerOperator [Fintype ι]
     exact Submodule.add_mem_sup hM (Submodule.mem_iInf _ |>.mpr fun i => LinearMap.mem_ker.mpr (hΦ i))
 
 end Forms
+
+/-! ### `p(∂)` is onto [Fis18, §6 III, eq. (50), p. 42] -/
+
+section Surjective
+
+variable {n : ℕ}
+
+/-- For `p ≠ 0` homogeneous of degree `k`, `p(∂)` maps `P_{j+k}` onto `P_j`: every `g` of degree `j`
+is `p(∂)(p q)` (`fischerGram_surjective`). -/
+theorem exists_fischerOperator_eq_of_isHomogeneous {k j : ℕ} {p g : MvPolynomial (Fin n) ℝ}
+    (hp : p.IsHomogeneous k) (hp0 : p ≠ 0) (hg : g.IsHomogeneous j) :
+    ∃ h, h.IsHomogeneous (j + k) ∧ fischerOperator n p h = g := by
+  obtain ⟨q, hq⟩ := fischerGram_surjective hp hp0 j ⟨g, (mem_homogeneousSubmodule _ _).mpr hg⟩
+  have hqj : (q : MvPolynomial (Fin n) ℝ).IsHomogeneous j := (mem_homogeneousSubmodule _ _).mp q.2
+  exact ⟨p * q, by simpa [add_comm k j] using hp.mul hqj, congrArg Subtype.val hq⟩
+
+/-- **`p(∂)` is onto `ℝ[x]` for every real polynomial `p ≠ 0`** [Fis18, §6 III, eq. (50), p. 42].
+With `p_m` the lowest nonzero homogeneous component of `p`, `p_m(∂)` reaches the top component `g_D` of
+`g` from degree `D + m` (`exists_fischerOperator_eq_of_isHomogeneous`), while the higher components
+of `p` land in degrees below `D`; induction on the degree. -/
+theorem fischerOperator_surjective {p : MvPolynomial (Fin n) ℝ} (hp0 : p ≠ 0) :
+    Function.Surjective (fischerOperator n p) := by
+  classical
+  have hex : ∃ m, homogeneousComponent m p ≠ 0 := by
+    by_contra h
+    simp only [not_exists, not_not] at h
+    exact hp0 (by rw [← sum_homogeneousComponent p]; simp [h])
+  obtain ⟨m, hm⟩ : ∃ m, m = Nat.find hex := ⟨_, rfl⟩
+  have hm0 : homogeneousComponent m p ≠ 0 := hm ▸ Nat.find_spec hex
+  have hlow : ∀ i < m, homogeneousComponent i p = 0 := fun i hi => by
+    have := Nat.find_min hex (hm ▸ hi)
+    simpa using this
+  have hmdeg : m ≤ p.totalDegree := by
+    by_contra h
+    exact hm0 (homogeneousComponent_eq_zero _ _ (by omega))
+  -- the component of degree `j` of `p(∂) h₁`, for `h₁` homogeneous of degree `D + m`
+  have hcomp : ∀ (D : ℕ) (h₁ : MvPolynomial (Fin n) ℝ), h₁.IsHomogeneous (D + m) → ∀ j, D ≤ j →
+      homogeneousComponent j (fischerOperator n p h₁) =
+        if j = D then fischerOperator n (homogeneousComponent m p) h₁ else 0 := by
+    intro D h₁ hh j hj
+    conv_lhs => rw [← sum_homogeneousComponent p, fischerOperator_sum_apply, map_sum]
+    rw [Finset.sum_eq_single m]
+    · have hhom := (homogeneousComponent_isHomogeneous m p).fischerOperator hh
+      rw [Nat.add_sub_cancel] at hhom
+      rw [homogeneousComponent_of_mem ((mem_homogeneousSubmodule _ _).mpr hhom)]
+    · intro i _ hi
+      rcases lt_or_gt_of_ne hi with hi | hi
+      · rw [hlow i hi]
+        simp [fischerOperator]
+      · by_cases hiD : D + m < i
+        · rw [fischerOperator_eq_zero_of_lt (homogeneousComponent_isHomogeneous i p) hh hiD,
+            map_zero]
+        · have hhom := (homogeneousComponent_isHomogeneous i p).fischerOperator hh
+          rw [homogeneousComponent_of_mem ((mem_homogeneousSubmodule _ _).mpr hhom)]
+          split_ifs with h
+          · omega
+          · rfl
+    · intro h
+      exact absurd (Finset.mem_range.mpr (by omega)) h
+  have key : ∀ D (g : MvPolynomial (Fin n) ℝ), (∀ j, D ≤ j → homogeneousComponent j g = 0) →
+      ∃ h, fischerOperator n p h = g := by
+    intro D
+    induction D with
+    | zero =>
+        intro g hg
+        refine ⟨0, ?_⟩
+        rw [map_zero, ← sum_homogeneousComponent g]
+        exact (Finset.sum_eq_zero fun j _ => hg j (Nat.zero_le j)).symm
+    | succ D ih =>
+        intro g hg
+        obtain ⟨h₁, hh₁, he⟩ := exists_fischerOperator_eq_of_isHomogeneous
+          (homogeneousComponent_isHomogeneous m p) hm0 (homogeneousComponent_isHomogeneous D g)
+        obtain ⟨h', hh'⟩ := ih (g - fischerOperator n p h₁) fun j hj => by
+          rw [map_sub, hcomp D h₁ hh₁ j hj, he]
+          split_ifs with hjD
+          · rw [hjD, sub_self]
+          · rw [hg j (by omega), sub_zero]
+        exact ⟨h₁ + h', by rw [map_add, hh', add_sub_cancel]⟩
+  intro g
+  exact key (g.totalDegree + 1) g fun j hj => homogeneousComponent_eq_zero _ _ (by omega)
+
+end Surjective
+
+/-! ### Fischer's normalized representation [Fis18, (1), p. 3; (42), p. 32; (46)–(49), pp. 39–41] -/
+
+section Normalized
+
+variable {n : ℕ} {ι : Type*} [Fintype ι]
+
+/-- **Fischer's operator** `R = ∑ᵢ fᵢ fᵢ(∂)` [Fis18, eq. (42), p. 32]. -/
+def fischerNormalOperator (f : ι → MvPolynomial (Fin n) ℝ) :
+    Module.End ℝ (MvPolynomial (Fin n) ℝ) :=
+  ∑ i, LinearMap.mulLeft ℝ (f i) ∘ₗ fischerOperator n (f i)
+
+theorem fischerNormalOperator_apply (f : ι → MvPolynomial (Fin n) ℝ) (h : MvPolynomial (Fin n) ℝ) :
+    fischerNormalOperator f h = ∑ i, f i * fischerOperator n (f i) h := by
+  simp [fischerNormalOperator]
+
+/-- **`⟨R F, F⟩ = ∑ᵢ ⟨fᵢ(∂) F, fᵢ(∂) F⟩`** [Fis18, eq. (25), in the footnote to p. 32]. -/
+theorem fischerInner_fischerNormalOperator_self (f : ι → MvPolynomial (Fin n) ℝ)
+    (h : MvPolynomial (Fin n) ℝ) :
+    fischerInner (fischerNormalOperator f h) h =
+      ∑ i, fischerInner (fischerOperator n (f i) h) (fischerOperator n (f i) h) := by
+  rw [fischerNormalOperator_apply, fischerInner_sum_left]
+  exact Finset.sum_congr rfl fun i _ => fischerInner_mul_left_eq_fischerOperator _ _ _
+
+/-- **The normalized coefficients are unique** [Fis18, (46), p. 39]: `∑ᵢ fᵢ fᵢ(∂) F = ∑ᵢ fᵢ fᵢ(∂) G`
+forces `fᵢ(∂) F = fᵢ(∂) G` for every `i`. -/
+theorem fischerOperator_eq_of_fischerNormalOperator_eq {f : ι → MvPolynomial (Fin n) ℝ}
+    {F G : MvPolynomial (Fin n) ℝ} (h : fischerNormalOperator f F = fischerNormalOperator f G)
+    (i : ι) : fischerOperator n (f i) F = fischerOperator n (f i) G := by
+  have h0 : fischerNormalOperator f (F - G) = 0 := by rw [map_sub, h, sub_self]
+  have hsum := fischerInner_fischerNormalOperator_self f (F - G)
+  rw [h0, fischerInner_zero_left] at hsum
+  have hi := (Finset.sum_eq_zero_iff_of_nonneg fun j _ => fischerInner_self_nonneg _).mp
+    hsum.symm i (Finset.mem_univ i)
+  rw [fischerInner_self_eq_zero_iff, map_sub, sub_eq_zero] at hi
+  exact hi
+
+/-- `R` maps into the ideal `(f₁, …, f_k)`. -/
+theorem fischerNormalOperator_mem_span (f : ι → MvPolynomial (Fin n) ℝ)
+    (h : MvPolynomial (Fin n) ℝ) : fischerNormalOperator f h ∈ Ideal.span (Set.range f) := by
+  rw [fischerNormalOperator_apply]
+  exact Ideal.sum_mem _ fun i _ => Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨i, rfl⟩)
+
+/-- **`R` is injective on the ideal** [Fis18, p. 33]: `R M = 0` for `M ≡ 0 mod f₁, …, f_k` gives
+`fᵢ(∂) M = 0` for all `i`, and so `M = 0`. -/
+theorem eq_zero_of_mem_span_of_fischerNormalOperator_eq_zero {f : ι → MvPolynomial (Fin n) ℝ}
+    {M : MvPolynomial (Fin n) ℝ} (hM : M ∈ Ideal.span (Set.range f))
+    (h : fischerNormalOperator f M = 0) : M = 0 :=
+  eq_zero_of_mem_span_of_forall_fischerOperator_eq_zero hM fun i => by
+    simpa using fischerOperator_eq_of_fischerNormalOperator_eq (G := 0) (by rw [h, map_zero]) i
+
+/-- For homogeneous forms, `R` preserves degree. -/
+theorem isHomogeneous_fischerNormalOperator {f : ι → MvPolynomial (Fin n) ℝ} {deg : ι → ℕ}
+    (hf : ∀ i, (f i).IsHomogeneous (deg i)) {d : ℕ} {h : MvPolynomial (Fin n) ℝ}
+    (hh : h.IsHomogeneous d) : (fischerNormalOperator f h).IsHomogeneous d := by
+  rw [fischerNormalOperator_apply]
+  refine IsHomogeneous.sum _ _ _ fun i _ => ?_
+  by_cases hd : d < deg i
+  · rw [fischerOperator_eq_zero_of_lt (hf i) hh hd, mul_zero]
+    exact isHomogeneous_zero _ _ _
+  · simpa [Nat.add_sub_cancel' (not_lt.mp hd)] using (hf i).mul ((hf i).fischerOperator hh)
+
+/-- **`R` is a bijection of each degree of the ideal onto itself** [Fis18, p. 40, after (47)]:
+for `M ∈ (f₁, …, f_k)` homogeneous of degree `d` there is exactly one `F` in the ideal, homogeneous
+of degree `d`, with `R F = M`. -/
+theorem existsUnique_fischerNormalOperator_eq_of_isHomogeneous {f : ι → MvPolynomial (Fin n) ℝ}
+    {deg : ι → ℕ} (hf : ∀ i, (f i).IsHomogeneous (deg i)) {d : ℕ} {M : MvPolynomial (Fin n) ℝ}
+    (hM : M ∈ Ideal.span (Set.range f)) (hMd : M.IsHomogeneous d) :
+    ∃! F, F ∈ Ideal.span (Set.range f) ∧ F.IsHomogeneous d ∧ fischerNormalOperator f F = M := by
+  obtain ⟨S, hS⟩ : ∃ S : Submodule ℝ (MvPolynomial (Fin n) ℝ),
+      S = (Ideal.span (Set.range f)).restrictScalars ℝ ⊓ homogeneousSubmodule (Fin n) ℝ d :=
+    ⟨_, rfl⟩
+  have hmem : ∀ x, x ∈ S ↔ x ∈ Ideal.span (Set.range f) ∧ x.IsHomogeneous d := fun x => by
+    rw [hS, Submodule.mem_inf, Submodule.restrictScalars_mem, mem_homogeneousSubmodule]
+  have : FiniteDimensional ℝ S :=
+    Submodule.finiteDimensional_of_le (S₂ := homogeneousSubmodule (Fin n) ℝ d)
+      (hS ▸ inf_le_right)
+  have hmaps : ∀ x ∈ S, fischerNormalOperator f x ∈ S := fun x hx =>
+    (hmem _).mpr ⟨fischerNormalOperator_mem_span f x,
+      isHomogeneous_fischerNormalOperator hf ((hmem x).mp hx).2⟩
+  obtain ⟨T, hT⟩ : ∃ T : S →ₗ[ℝ] S, T = (fischerNormalOperator f).restrict hmaps := ⟨_, rfl⟩
+  have hTinj : Function.Injective T := by
+    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    intro x hx
+    apply Subtype.ext
+    have h := congrArg Subtype.val hx
+    rw [hT, LinearMap.coe_restrict_apply] at h
+    exact eq_zero_of_mem_span_of_fischerNormalOperator_eq_zero ((hmem x).mp x.2).1 h
+  obtain ⟨F, hF⟩ := LinearMap.injective_iff_surjective.mp hTinj ⟨M, (hmem M).mpr ⟨hM, hMd⟩⟩
+  have hFv : fischerNormalOperator f F = M := by
+    have h := congrArg Subtype.val hF
+    rwa [hT, LinearMap.coe_restrict_apply] at h
+  refine ⟨F, ⟨((hmem F).mp F.2).1, ((hmem F).mp F.2).2, hFv⟩, fun G ⟨hG, hGd, hGv⟩ => ?_⟩
+  have h := hTinj (a₁ := ⟨G, (hmem G).mpr ⟨hG, hGd⟩⟩) (a₂ := F) (by
+    apply Subtype.ext
+    rw [hT, LinearMap.coe_restrict_apply, LinearMap.coe_restrict_apply, hGv, hFv])
+  exact congrArg Subtype.val h
+
+/-- **Fischer's normalized representation** [Fis18, (1), p. 3; (46), p. 39]: for forms
+`f₁, …, f_k`, every `M` in the ideal `(f₁, …, f_k)` is `∑ᵢ fᵢ Nᵢ` with `Nᵢ = fᵢ(∂) F` for one and the
+same `F`, and the `Nᵢ` are unique (`fischerOperator_eq_of_fischerNormalOperator_eq`). -/
+theorem exists_fischerNormalOperator_eq {f : ι → MvPolynomial (Fin n) ℝ} {deg : ι → ℕ}
+    (hf : ∀ i, (f i).IsHomogeneous (deg i)) {M : MvPolynomial (Fin n) ℝ}
+    (hM : M ∈ Ideal.span (Set.range f)) : ∃ F, fischerNormalOperator f F = M := by
+  classical
+  obtain ⟨c, rfl⟩ := (Ideal.mem_span_range_iff_exists_fun).mp hM
+  suffices h : ∀ i (e : ℕ), homogeneousComponent e (c i) * f i ∈
+      LinearMap.range (fischerNormalOperator f) by
+    have hsum : ∑ i, c i * f i =
+        ∑ i, ∑ e ∈ Finset.range ((c i).totalDegree + 1), homogeneousComponent e (c i) * f i := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [← Finset.sum_mul, sum_homogeneousComponent]
+    rw [hsum]
+    exact Submodule.sum_mem _ fun i _ => Submodule.sum_mem _ fun e _ => h i e
+  intro i e
+  obtain ⟨F, ⟨-, -, hF⟩, -⟩ := existsUnique_fischerNormalOperator_eq_of_isHomogeneous hf
+    (Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, rfl⟩))
+    ((homogeneousComponent_isHomogeneous e (c i)).mul (hf i))
+  exact ⟨F, hF⟩
+
+/-! ### The special cases of [Fis18, Satz 23, eq. (58), p. 47] -/
+
+/-- **The Euler operator `E = ∑ᵢ xᵢ ∂ᵢ` is self-adjoint** for the Fischer form, a case of
+[Fis18, Satz 23, eq. (58), p. 47]. -/
+theorem fischerInner_euler_left (p q : MvPolynomial (Fin n) ℝ) :
+    fischerInner (∑ i, X i * pderiv i p) q = fischerInner p (∑ i, X i * pderiv i q) := by
+  rw [fischerInner_sum_left, fischerInner_sum_right]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [fischerInner_X_mul, fischerInner_comm p, fischerInner_X_mul, fischerInner_comm]
+
+/-- **The angular operators `Lᵢⱼ = xᵢ ∂ⱼ − xⱼ ∂ᵢ` are skew-adjoint** for the Fischer form, a case of
+[Fis18, Satz 23, eq. (58), p. 47]. -/
+theorem fischerInner_angular_left (i j : Fin n) (p q : MvPolynomial (Fin n) ℝ) :
+    fischerInner (X i * pderiv j p - X j * pderiv i p) q =
+      -fischerInner p (X i * pderiv j q - X j * pderiv i q) := by
+  have hsubl : ∀ a b c : MvPolynomial (Fin n) ℝ,
+      fischerInner (a - b) c = fischerInner a c - fischerInner b c := fun a b c => by
+    rw [sub_eq_add_neg, fischerInner_add_left, ← neg_one_smul ℝ b, fischerInner_smul_left]
+    ring
+  have hsubr : ∀ a b c : MvPolynomial (Fin n) ℝ,
+      fischerInner a (b - c) = fischerInner a b - fischerInner a c := fun a b c => by
+    rw [fischerInner_comm, hsubl, fischerInner_comm b, fischerInner_comm c]
+  rw [hsubl, hsubr, fischerInner_X_mul, fischerInner_X_mul, fischerInner_comm p,
+    fischerInner_comm p, fischerInner_X_mul, fischerInner_X_mul, fischerInner_comm (pderiv j q),
+    fischerInner_comm (pderiv i q)]
+  ring
+
+end Normalized
 
 end CliffordAnalysis

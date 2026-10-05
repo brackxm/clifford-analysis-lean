@@ -39,7 +39,7 @@ with `n = 1` here.
 The generator identities `[eᵢ]₀ = 0`, `[eᵢ e_j]₀ = −δᵢⱼ` and the homogeneous-component lemmas
 are stated here and used by the CK version too.
 
-See the reference key in the repository README.
+See the reference key in `references.md`.
 -/
 
 noncomputable section

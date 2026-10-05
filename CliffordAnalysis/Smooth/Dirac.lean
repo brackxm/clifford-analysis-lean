@@ -6,6 +6,7 @@ Authors: Michael Brackx
 
 import CliffordAnalysis.Polynomial.Monogenic
 import CliffordAnalysis.Smooth.PolynomialRealization
+import Mathlib.Analysis.Calculus.Deriv.Shift
 
 /-!
 # The smooth Euclidean Dirac operator
@@ -17,7 +18,7 @@ the polynomial theory and, crucially, the same **left** Clifford multiplication 
 
 The main theorem of this file states that polynomial realization intertwines the polynomial
 and smooth Dirac operators.  Consequently every polynomial monogenic becomes an honest
-smooth monogenic function.
+smooth monogenic function.  `D` commutes with translations (`smoothDirac_comp_add`).
 -/
 
 noncomputable section
@@ -72,6 +73,11 @@ theorem smoothDirac_cliffordPolynomialRealize
 
 /-- A Clifford-valued Euclidean function is smooth monogenic when it is smooth in the
 canonical basis-coordinate sense and is annihilated by the smooth Dirac operator.
+
+[BDS82, 8.3, p. 46] defines monogenicity for `C¹` functions, equivalent since these are `C^∞`
+[BDS82, 8.4, p. 47].  For `C²` functions this regularity is proved via the Poisson integral
+(`smoothMonogenicOnNhd_of_cliffordContDiffOn`, `Harmonic/HarmonicRegularity.lean`), and for `C¹` ones
+via Morera's theorem (`smoothMonogenicOnNhd_of_cliffordContDiffOn_one`, `Harmonic/Morera.lean`).
 
 The `CliffordSmooth` conjunct is load-bearing and must not be dropped: because
 `smoothDirac` is total (see its docstring, and finding `F4` of
@@ -145,5 +151,23 @@ theorem realizePolynomialMonogenic_injective {n : ℕ} :
     Function.Injective (realizePolynomialMonogenic (n := n)) := fun _ _ h =>
   Subtype.ext
     (cliffordPolynomialRealize_injective n (congrArg Subtype.val h))
+
+/-- `D` commutes with translations. -/
+theorem smoothDirac_comp_add (a : EuclideanPoint n)
+    (f : EuclideanPoint n → EuclideanCliffordAlgebra n) (x : EuclideanPoint n) :
+    smoothDirac (fun y => f (y + a)) x = smoothDirac f (x + a) := by
+  simp only [smoothDirac, smoothPartial]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  congr 2
+  funext s
+  have hupd : ∀ t : ℝ, Function.update x i t + a = Function.update (x + a) i (t + a i) := fun t => by
+    funext j
+    by_cases hj : j = i
+    · subst hj; simp
+    · simp [Function.update_of_ne hj]
+  simp only [hupd]
+  rw [deriv_comp_add_const (f := fun t => euclideanCliffordCoordinateEquiv n
+    (f (Function.update (x + a) i t)) s)]
+  rfl
 
 end CliffordAnalysis

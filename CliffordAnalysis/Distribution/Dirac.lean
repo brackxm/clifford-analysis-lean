@@ -88,7 +88,9 @@ distribution induced by `f` is the distribution induced by `smoothDirac f`.
 The proof is entirely transport: `lineDerivCLM_cliffordOfFun` identifies the dual derivative
 with `smoothPartial` (this is where integration by parts is used), `mapCLM_cliffordOfFun`
 identifies `mapCLM` with left Clifford multiplication, and `cliffordOfFun_sum` splits the
-frame sum.  No new analysis happens here. -/
+frame sum.  No new analysis happens here.  The minus sign of mathlib's `lineDerivCLM` cancels that
+of integration by parts, so the operator extends the classical one, not its negative, as in
+[BDS82, 17.4.1]. -/
 theorem distributionalDirac_cliffordOfFun
     {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmooth f) :
     distributionalDirac n (cliffordOfFun f) = cliffordOfFun (smoothDirac f) := by

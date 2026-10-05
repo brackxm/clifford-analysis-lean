@@ -65,6 +65,10 @@ the axial calculus (`euclideanSqNorm`, an alias) and the sphere all use it. -/
 def euclideanNormSq {n : ℕ} (x : EuclideanPoint n) : ℝ :=
   ∑ i, x i ^ 2
 
+/-- `|x|²` is smooth. -/
+theorem contDiff_euclideanNormSq {n : ℕ} : ContDiff ℝ ∞ (euclideanNormSq (n := n)) :=
+  ContDiff.sum fun k _ => (contDiff_apply ℝ ℝ k).pow 2
+
 /-- The Gaussian `γ(x) = e^{−|x|²/2}`; with `x² = −|x|²` this is the source's `e^{x²/2}`.
 Defined here, with `|x|²`, so that integration on `ℝⁿ` does not depend on the Clifford–Hermite
 layer that introduced it (`Smooth/Rodrigues.lean`). -/

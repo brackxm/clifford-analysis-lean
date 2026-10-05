@@ -410,7 +410,7 @@ theorem smoothCKSpatialDirac_smoothAxial {a b : ℝ × ℝ → ℝ} (ha : Differ
   set Ra := axialRadialDeriv a (t, euclideanSqNorm x)
   set Rb := axialRadialDeriv b (t, euclideanSqNorm x)
   set B := b (t, euclideanSqNorm x)
-  have hX : X = ∑ i, x i • e i := ι_eq_sum_smul x
+  have hX : X = ∑ i, x i • e i := ι_eq_sum_smul_generator x
   have h1 : ∑ i, e i • ((2 * x i * Ra) • (1 : EuclideanCliffordAlgebra n)) = (2 * Ra) • X := by
     rw [hX, Finset.smul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_

@@ -115,7 +115,7 @@ theorem polynomialHarmonic_fischerHarmonicPart (hn : 0 < n) (m : ℕ) (P : Cliff
 
 /-- `(R ∘ L) P` summed over the harmonic Fischer decompositions of the components of `P`: for a
 real-linear `L` with `R (L (|x|^{2j} Q)) = R (L Q)`, `R (L P) = R (L G)`. -/
-private theorem fischerHarmonicPart_aux {V : Type*} [AddCommGroup V] [Module ℝ V]
+theorem fischerHarmonicPart_aux {V : Type*} [AddCommGroup V] [Module ℝ V]
     (T : CliffordPolynomial n →ₗ[ℝ] V)
     (hT : ∀ j Q, T (polynomialRadiusPower j Q) = T Q) {m : ℕ} {P : CliffordPolynomial n}
     (hP : ∀ k, m < k → cliffordHomogeneousComponent k P = 0) :
@@ -406,7 +406,7 @@ theorem sphereLaplaceBeltrami_comp_orthogonal (A : Matrix.orthogonalGroup (Fin n
 /-! ## Symmetry and nonpositivity -/
 
 /-- The sphere pairing of restrictions, as a real bilinear map on polynomials. -/
-private def sphereInnerBilin (n : ℕ) :
+def sphereInnerBilin (n : ℕ) :
     CliffordPolynomial n →ₗ[ℝ] CliffordPolynomial n →ₗ[ℝ] EuclideanCliffordAlgebra n :=
   LinearMap.mk₂ ℝ (fun P Q => sphereInner (sphereRestrict n P) (sphereRestrict n Q))
     (fun P P' Q => by

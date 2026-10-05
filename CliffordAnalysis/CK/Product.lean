@@ -17,6 +17,12 @@ again.  This product is associative and gives the expected constructive rule
 on Fueter monomials:
 
 `F_{a,α} ⋆ F_{b,β} = F_{ab,α+β}`.
+
+This is the Cauchy–Kowalewski product of [BDS82, 14.11]; [BDS82, 14.12] lists associativity
+(`ckProduct_assoc`), the unit (`ckProductOne_ckProduct_of_monogenic`) and the algebra structure
+(`ckMonogenicAlgebra` in `CliffordAnalysis/CK/Algebra.lean`). It is not commutative
+([BDS82, 14.12 (ii)] needs commuting restrictions). The monomial rule with Clifford
+coefficients and the algebra isomorphism `ckExtensionAlgEquiv` are not in [BDS82].
 -/
 
 noncomputable section

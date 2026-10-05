@@ -86,7 +86,7 @@ For the count see [BDS10, §7], which obtains it as here, `dim M_k = dim P_k −
 the Fischer decomposition, and [DSS92, II.1.2 (3)–(5), pp. 158–159]: `dim M⁺(k; V) = dim V ·
 K(m; k)`, `K(m; k) = C(m+k−1, k)`, obtained there instead by the CK isomorphism
 `P(m; k; V) ≅ M⁺(k; V)`; with `m + 1 = n` and `V = Cl_{0,n}` the value is the same. [DSS92,
-II.1.1, p. 157] calls `M⁺(k; V)` the inner spherical monogenics; see the README reference key.
+II.1.1, p. 157] calls `M⁺(k; V)` the inner spherical monogenics; see `references.md`.
 -/
 
 noncomputable section

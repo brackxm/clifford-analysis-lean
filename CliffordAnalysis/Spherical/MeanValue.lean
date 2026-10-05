@@ -196,12 +196,12 @@ theorem euclideanNorm_smul_euclideanSpaceEquiv {ρ : ℝ} (hρ : 0 ≤ ρ) (ω :
   rw [← map_smul, euclideanNorm_euclideanSpaceEquiv, norm_smul, mem_unitSphere_iff.1 ω.2,
     mul_one, Real.norm_of_nonneg hρ]
 
-/-- **Polar coordinates on a ball.**  For `0 < n`, a continuous `f`, a centre `c` and a radius
-`r`, `∫_{B(c, r)} f = ∫₀^r ρ^{n−1} ∫_{S^{n−1}} f(c + ρω) dσ(ω) dρ`: translate to the origin
-and cut off the polar integration formula `integral_eq_integral_Ioi_integral_unitSphere` at
-`ρ = r`. -/
-theorem setIntegral_euclideanBall {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (hn : 0 < n) {f : EuclideanPoint n → F} (hf : Continuous f) (c : EuclideanPoint n) (r : ℝ) :
+/-- **Polar coordinates on a ball.**  For `0 < n`, `f` integrable on the ball `B(c, r)`,
+`∫_{B(c, r)} f = ∫₀^r ρ^{n−1} ∫_{S^{n−1}} f(c + ρω) dσ(ω) dρ`: translate to the origin and cut
+off the polar integration formula `integral_eq_integral_Ioi_integral_unitSphere` at `ρ = r`. -/
+theorem setIntegral_euclideanBall_of_integrableOn {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] (hn : 0 < n) {f : EuclideanPoint n → F} {c : EuclideanPoint n} {r : ℝ}
+    (hf : IntegrableOn f (euclideanBall c r)) :
     ∫ x in euclideanBall c r, f x =
       ∫ ρ in Ioo (0 : ℝ) r, ρ ^ (n - 1) • ∫ ω, f (c + ρ • euclideanSpaceEquiv n ω)
         ∂sphereMeasure n := by
@@ -209,8 +209,8 @@ theorem setIntegral_euclideanBall {F : Type*} [NormedAddCommGroup F] [NormedSpac
   have hg : ∀ x, (euclideanBall c r).indicator f (c + x) = g x := fun x => by
     simp only [g, indicator, euclideanBall, mem_ofPred_eq, add_sub_cancel_left, sub_zero]
   have hgi : Integrable g := by
-    exact (integrableOn_euclideanBall (hf.comp (continuous_const.add continuous_id)) 0
-      r).integrable_indicator (measurableSet_euclideanBall 0 r)
+    have := (hf.integrable_indicator (measurableSet_euclideanBall c r)).comp_add_left c
+    simpa only [hg] using this
   rw [← integral_indicator (measurableSet_euclideanBall c r),
     ← integral_add_left_eq_self (G := EuclideanPoint n) (μ := volume)
       ((euclideanBall c r).indicator f) c, funext hg, integral_eq_integral_Ioi_integral_unitSphere hn hgi,
@@ -224,6 +224,15 @@ theorem setIntegral_euclideanBall {F : Type*} [NormedAddCommGroup F] [NormedSpac
   by_cases hρr : ρ < r
   · simp [hρr]
   · simp [hρr]
+
+/-- **Polar coordinates on a ball** for continuous `f`
+(`setIntegral_euclideanBall_of_integrableOn`). -/
+theorem setIntegral_euclideanBall {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (hn : 0 < n) {f : EuclideanPoint n → F} (hf : Continuous f) (c : EuclideanPoint n) (r : ℝ) :
+    ∫ x in euclideanBall c r, f x =
+      ∫ ρ in Ioo (0 : ℝ) r, ρ ^ (n - 1) • ∫ ω, f (c + ρ • euclideanSpaceEquiv n ω)
+        ∂sphereMeasure n :=
+  setIntegral_euclideanBall_of_integrableOn hn (integrableOn_euclideanBall hf c r)
 
 /-- **The volume of a Euclidean ball** in polar form: `vol B(c, r) = σ(S^{n−1}) r^n / n` for
 `0 < n` and `0 ≤ r`. -/
@@ -309,12 +318,7 @@ theorem cliffordPolynomialRealize_eq_smul_cliffordIntegral_of_polynomialMonogeni
     cliffordPolynomialRealize n P c =
       (r ^ n * ((sphereMeasure n).real univ / n))⁻¹ •
         cliffordIntegral ((euclideanBall c r).indicator (cliffordPolynomialRealize n P)) := by
-  have hσ : 0 < (sphereMeasure n).real univ := by
-    rw [sphereMeasure_real_univ]
-    have := Real.Gamma_pos_of_pos (show (0 : ℝ) < n / 2 + 1 by positivity)
-    have := Real.sqrt_pos.2 Real.pi_pos
-    have : (0 : ℝ) < n := by exact_mod_cast hn
-    positivity
+  have hσ := sphereMeasure_real_univ_pos hn
   have hV : r ^ n * ((sphereMeasure n).real univ / n) ≠ 0 := by
     have : (0 : ℝ) < n := by exact_mod_cast hn
     positivity

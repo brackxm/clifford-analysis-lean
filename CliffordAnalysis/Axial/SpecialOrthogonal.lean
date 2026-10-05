@@ -27,7 +27,7 @@ axially symmetric ones.  This file shows that the rotations suffice.
   `SO(1) = {1}`, so the open half-space `{(x₀, x) : x > 0}` is `SO(1)`-invariant but not axially
   symmetric.
 
-See the reference key in the repository README.
+See the reference key in `references.md`.
 -/
 
 open scoped BigOperators

@@ -19,7 +19,7 @@ partial derivatives.
 For the Euclidean Dirac operator `∂ = ∑ eₐ ∂ₐ` and left monogenicity `∂f = 0` see [BDS10, §2],
 [BCRS89, p. 299] and [DSS92, II.0.1.2–0.1.3, pp. 134–138]; all verified. [BDS82, 8.3,
 pp. 45–46]'s `D` is a different operator, `∑_{i=0}^m eᵢ∂ᵢ` on `ℝ^{m+1}` with `e₀ = 1`: this
-library's CK operator (`CK/ConjugateDirac.lean`), not this one. See the README reference key.
+library's CK operator (`CK/ConjugateDirac.lean`), not this one. See `references.md`.
 -/
 
 open scoped BigOperators

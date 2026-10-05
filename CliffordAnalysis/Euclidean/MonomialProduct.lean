@@ -17,8 +17,8 @@ multiply:
 
 (`euclideanCliffordMonomial_mul`).  One sign per generator of `S` that has to move past a
 smaller generator of `T`, and one per `eᵢ² = -1`.  This is the classical definition of the
-product on the basis `e_A`: Brackx–Delanghe–Sommen, *Clifford Analysis* (1982), item 1.3,
-eq. (1.1), p. 2, define `e_A e_B = (-1)^{n(A ∩ B)} (-1)^{p(A,B)} e_{A △ B}` with
+product on the basis `e_A` [BDS82, 1.3, eq. (1.1), p. 2]:
+`e_A e_B = (-1)^{n(A ∩ B)} (-1)^{p(A,B)} e_{A △ B}` with
 `p(A, B) = ∑_{j ∈ B} #{i ∈ A : i > j}` (for the negative-definite case `s = 0`), which is the
 exponent here written as a sum over `S`.
 
@@ -26,8 +26,8 @@ Consequences proved here:
 
 * `euclideanCliffordMonomial_mul_self`: `e_S * e_S = (-1) ^ (|S| + C(|S|, 2))`, so every
   monomial is invertible with inverse `± e_S`;
-* `euclideanCliffordMonomial_sq_sign`: the exponent is `|S| (|S| + 1) / 2`, the sign the same
-  book gives for the conjugation `ē_A = (-1)^{n(A)(n(A)+1)/2} e_A` (item 1.10, p. 7);
+* `euclideanCliffordMonomial_sq_sign`: the exponent is `|S| (|S| + 1) / 2`, the sign
+  given for the conjugation `ē_A = (-1)^{n(A)(n(A)+1)/2} e_A` [BDS82, 1.10, p. 7];
 * `gen_mul_euclideanCliffordMonomial`: a single generator toggles its index in or out of
   `S`, with the sign counting the smaller indices it passes.
 
@@ -277,5 +277,20 @@ theorem euclideanMonomialSign_mul_self (s t : Finset (Fin n)) :
     euclideanMonomialSign s t * euclideanMonomialSign s t = 1 := by
   unfold euclideanMonomialSign
   rw [← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow]
+
+/-- **The main involution on a monomial** [BDS82, 1.8, pp. 6–7]: `e_A' = (−1)^{#A} e_A`. -/
+theorem involute_euclideanCliffordMonomial (s : Finset (Fin n)) :
+    CliffordAlgebra.involute (euclideanCliffordMonomial n s) =
+      ((-1 : ℝ) ^ s.card) • euclideanCliffordMonomial n s := by
+  unfold euclideanCliffordMonomial
+  rw [map_list_prod, List.map_map]
+  have h : (CliffordAlgebra.involute ∘ fun i : Fin n =>
+      CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i)) =
+      Neg.neg ∘ fun i : Fin n =>
+        CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) := by
+    funext i
+    simp [CliffordAlgebra.involute_ι]
+  rw [h, ← List.map_map, List.prod_map_neg, List.length_map, Finset.length_sort,
+    Algebra.smul_def, map_pow, map_neg, map_one]
 
 end CliffordAnalysis

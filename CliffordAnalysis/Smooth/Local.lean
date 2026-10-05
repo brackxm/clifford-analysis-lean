@@ -166,6 +166,12 @@ theorem CliffordSmoothOn.cliffordContDiffOn (hf : CliffordSmoothOn f Ω) (k : �
     CliffordContDiffOn k f Ω :=
   ContDiffOn.of_le hf (by exact_mod_cast le_top)
 
+/-- On an open set, `C¹` coordinates are differentiable at each point. -/
+theorem CliffordContDiffOn.differentiableAt (hf : CliffordContDiffOn 1 f Ω) (hΩ : IsOpen Ω)
+    (hx : x ∈ Ω) : DifferentiableAt ℝ (cliffordCoordinates f) x :=
+  ((show ContDiffOn ℝ 1 (cliffordCoordinates f) Ω from hf).differentiableOn
+    one_ne_zero).differentiableAt (hΩ.mem_nhds hx)
+
 /-- Unfolding lemma, `Iff.rfl`: `CliffordSmoothAt` *is* `ContDiffAt` of the coordinate
 representation. -/
 theorem cliffordSmoothAt_iff :

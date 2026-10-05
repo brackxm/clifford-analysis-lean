@@ -47,7 +47,7 @@ Legendre's duplication formula.
 [DSS92, III.1.1, p. 282] uses the Gegenbauer polynomials on the line without stating their
 orthogonality; the table entries above were checked against DLMF §18.3.
 
-See the reference key in the repository README.
+See the reference key in `references.md`.
 -/
 
 noncomputable section

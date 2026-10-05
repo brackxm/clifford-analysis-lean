@@ -19,7 +19,7 @@ submodule of the full Clifford polynomial space.
 
 For the Fischer decompositions in Euclidean Clifford analysis see [BDS10, eqs. (1)–(4), (6),
 (7)], [BCRS89, §1 eq. (1), §2 Proposition and eq. (3)] and [DSS92, II.1.10, pp. 204–207], all
-verified. See the reference key in the repository README.
+verified. See the reference key in `references.md`.
 -/
 
 noncomputable section

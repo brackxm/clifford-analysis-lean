@@ -39,7 +39,8 @@ by the three-term recurrence [DLMF, (18.9.1) and Table 18.9.1]
   [DLMF, Table 18.8.1].
 
 Everything is proved on coefficients, with no hypothesis on `μ`.  The generating function
-is not formalized; orthogonality on `(−1, 1)` is in `Gegenbauer/Orthogonality.lean`.
+is in `Gegenbauer/GeneratingFunction.lean`; orthogonality on `(−1, 1)` is in
+`Gegenbauer/Orthogonality.lean`.
 
 **The equation in [DSS92, III.2.2, proof of Theorem 2.2.1, p. 313] has a sign error.**  With
 `μ = (m − 1)/2 + k`, so that `2μ + 1 = 2k + m`, the source eliminates to
@@ -52,7 +53,7 @@ nevertheless right; it is `ckExtension_polynomialPositionPower_eq_ckGegenbauerEx
 `CK/GegenbauerClassical.lean` identifies the explicit sum `gegenbauer` of `CK/Gegenbauer.lean`
 with `gegenbauerPolynomial`.
 
-See the reference key in the repository README.
+See the reference key in `references.md`.
 -/
 
 noncomputable section

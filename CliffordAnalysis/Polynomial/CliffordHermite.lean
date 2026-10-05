@@ -46,8 +46,10 @@ What is proved, for `M` homogeneous monogenic of degree `k`:
 Corollary (ii) additionally writes the Laguerre argument as `x²/2` where Theorem 2 has
 `−x²/2`.  The closed form here is derived from the definition, not transcribed.
 
-Orthogonality (Theorem 3), completeness (Theorem 5) and the norms (Theorem 6) are statements
-about `L²(ℝ^m; e^{x²/2})` and are not formalized.
+Orthogonality (Theorem 3) and the norms (Theorem 6), statements about `L²(ℝ^m; e^{x²/2})`, are
+proved in `Smooth/HermiteOrthogonality.lean` (`hermiteInner_cliffordHermite_eq_zero`) and
+`Spherical/HermiteNorm.lean` (`hermiteInner_cliffordHermite_self_eq_smul_sphereInner`).
+Completeness (Theorem 5) is `Spherical/HermiteCompleteness.lean` (`cliffordHermiteL2_isHilbertSum`).
 
 The proof is coefficient bookkeeping: `x − D` sends `x^{2i} M` to `x^{2i+1} M + 2i x^{2i−1} M`
 and `x^{2i+1} M` to `x^{2i+2} M + (2i + 2k + n) x^{2i} M` (the position-power constants of

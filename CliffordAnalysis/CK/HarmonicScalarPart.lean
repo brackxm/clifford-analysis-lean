@@ -47,7 +47,7 @@ as `polynomialScalarPart` is on `CliffordPolynomial n`.  The analogue for `D = �
 which no source states, is `Polynomial/HarmonicScalarPart.lean`; the generator identities
 `[eᵢ]₀ = 0`, `[eᵢ e_j]₀ = −δᵢⱼ` and the homogeneous-component lemmas used here live there.
 
-See the reference key in the repository README.
+See the reference key in `references.md`.
 -/
 
 noncomputable section

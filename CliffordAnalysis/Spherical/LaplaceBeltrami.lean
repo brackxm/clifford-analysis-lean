@@ -77,7 +77,7 @@ monogenics [BDS82, 11.1.3 and 11.2.1, p. 67]; all verified on the page images wi
 Two misprints, neither affecting a stated result: the last line of the computation before
 (0.16), p. 139, has `2/r²` for `1/r²` (the line above it and `(1 + ξΓ_ξξ)Γ_ξ = −Δ_ξ` on p. 140
 both have `1/r²`), and the prose of [BDS82, 11.1.3] gives the eigenvalue as `(−k)(k + m + 1)`,
-against the displayed `(−k)(k + m − 1)`.  See the reference key in the repository README.
+against the displayed `(−k)(k + m − 1)`.  See the reference key in `references.md`.
 -/
 
 noncomputable section

@@ -36,7 +36,7 @@ homogeneous monogenic polynomials of degree `k`: `solidHarmonicEquivParavectorMo
   (`ckConjugateDirac_ofMvPolynomial_eq_ckParavectorField`), and it is monogenic iff `H` is harmonic,
   since `D D̄ = Δ`.
 * Onto: a solution `F` of the Riesz system, homogeneous of degree `k`, is the gradient of its
-  potential `(k + 1)⁻¹ ∑_v x_v F_v` [Del07, (2.2)] by `curl F = 0` and Euler's identity
+  potential `(k + 1)⁻¹ ∑_v x_v F_v` [Del07, (2.2), p. 1051] by `curl F = 0` and Euler's identity
   (`ckGradient_rieszPotential`), and the potential is harmonic by `div F = 0`.  [Del07] proves
   Lemma 2.1 by induction on the dimension, through a primitive in `x₀` (its (2.3), the shape of
   `CK/ConjugatePotential.lean`'s potential); the formula (2.2), which the source states just
@@ -47,10 +47,10 @@ homogeneous monogenic polynomials of degree `k`: `solidHarmonicEquivParavectorMo
 
 ## Scope
 
-Polynomials.  The dimension count [Del07, (2.1)] that the isomorphism implies is not derived, and
-neither are the explicit bases of [Del07, §§2–3].
+Polynomials.  The dimension count [Del07, (2.1)] and the bases of [Del07, Theorems 3.4–3.5] are
+`CK/RieszBasis.lean` (`finrank_paravectorMonogenicSubmodule`, `rieszBasis`).
 
-See the reference key in the repository README.
+See the reference key in `references.md`.
 -/
 
 noncomputable section
@@ -186,7 +186,7 @@ def RieszSystem (F : Option (Fin n) → MvPolynomial (Option (Fin n)) ℝ) : Pro
   ∑ v, pderiv v (F v) = 0 ∧ ∀ v w, pderiv w (F v) = pderiv v (F w)
 
 /-- The vector field `(f₀, −f₁, …, −fₙ)` attached to the paravector `f₀ + ∑ⱼ eⱼ fⱼ`
-[BDS02, p. 1557], [Del07, (1.4)]. -/
+[BDS02, p. 1557], [Del07, (1.4), p. 1049]. -/
 def rieszField (f : Option (Fin n) → MvPolynomial (Option (Fin n)) ℝ) :
     Option (Fin n) → MvPolynomial (Option (Fin n)) ℝ :=
   fun v => Option.elim v (f none) fun j => -f (some j)
@@ -281,9 +281,9 @@ theorem ckCoord_pair_ckDirac_ckParavectorField {a b : Fin n} (hab : a < b) :
 
 end Coordinates
 
-/-! ### [Del07, (1.4)]: monogenic paravectors are solutions of the Riesz system -/
+/-! ### [Del07, (1.4), p. 1049]: monogenic paravectors are solutions of the Riesz system -/
 
-/-- **Riesz's observation** [Del07, (1.4)], [BDS02, p. 1557]: the paravector-valued
+/-- **Riesz's observation** [Del07, (1.4), p. 1049], [BDS02, p. 1557]: the paravector-valued
 `f₀ + ∑ⱼ eⱼ fⱼ` is monogenic exactly when `(f₀, −f₁, …, −fₙ)` solves the Riesz system. -/
 theorem ckDirac_ckParavectorField_eq_zero_iff
     (f : Option (Fin n) → MvPolynomial (Option (Fin n)) ℝ) :
@@ -351,13 +351,13 @@ theorem rieszSystem_ckGradient {H : MvPolynomial (Option (Fin n)) ℝ}
     (hH : ∑ v, pderiv v (pderiv v H) = 0) : RieszSystem (ckGradient H) :=
   ⟨hH, fun v w => mvPolynomial_pderiv_comm w v H⟩
 
-/-- The potential `(k + 1)⁻¹ ∑_v x_v F_v` of a field `F` [Del07, (2.2)]. -/
+/-- The potential `(k + 1)⁻¹ ∑_v x_v F_v` of a field `F` [Del07, (2.2), p. 1051]. -/
 def rieszPotential (k : ℕ) (F : Option (Fin n) → MvPolynomial (Option (Fin n)) ℝ) :
     MvPolynomial (Option (Fin n)) ℝ :=
   ((k : ℝ) + 1)⁻¹ • ∑ v, X v * F v
 
 /-- **A homogeneous solution of the Riesz system of degree `k` is the gradient of its potential
-[Del07, (2.2)]**, by Euler's identity. -/
+[Del07, (2.2), p. 1051]**, by Euler's identity. -/
 theorem ckGradient_rieszPotential {k : ℕ} {F : Option (Fin n) → MvPolynomial (Option (Fin n)) ℝ}
     (hF : RieszSystem F) (hk : ∀ v, (F v).IsHomogeneous k) :
     ckGradient (rieszPotential k F) = F := by
@@ -383,7 +383,7 @@ theorem isHomogeneous_rieszPotential {k : ℕ} {F : Option (Fin n) → MvPolynom
 
 /-- **[Del07, Lemma 2.1], existence**: a homogeneous paravector-valued monogenic polynomial
 `f₀ + ∑ⱼ eⱼ fⱼ` of degree `k` is `D̄ H` for a real harmonic `H`, homogeneous of degree `k + 1`,
-namely `H = (k + 1)⁻¹ (x₀ f₀ − ∑ⱼ xⱼ fⱼ)` [Del07, (2.2)]. -/
+namely `H = (k + 1)⁻¹ (x₀ f₀ − ∑ⱼ xⱼ fⱼ)` [Del07, (2.2), p. 1051]. -/
 theorem exists_ckConjugateDirac_eq_ckParavectorField {k : ℕ}
     {f : Option (Fin n) → MvPolynomial (Option (Fin n)) ℝ} (hk : ∀ v, (f v).IsHomogeneous k)
     (hD : ckDirac (ckParavectorField f) = 0) :

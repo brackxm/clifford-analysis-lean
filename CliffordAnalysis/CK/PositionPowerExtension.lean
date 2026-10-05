@@ -21,7 +21,12 @@ the spatial dimension of `CKPolynomial n`).  Two of its results are proved here.
   `iSup_ckPositionMonogenicPiece`).  The source's proof is the one given: CK is an isomorphism
   from `P_d` onto the degree-`d` CK-monogenics, and `P_d = ⨁_s x^s M_{d−s}` is the Fischer
   decomposition (`Polynomial/FischerDirectSum.lean`).  Part (ii), orthogonality in
-  `L²(S^m)`, needs a pairing on `S^m` for realized CK polynomials and is not formalized.
+  `L²(S^m)`, is proved in `Axial/CKFischerOrthogonality.lean`
+  (`ckSphereInner_ckExtension_polynomialPositionPower_eq_zero_of_ne`).
+  Together, (i) and (ii) are the Clifford-algebra-valued branching decomposition of monogenics,
+  stated in this library's coefficient convention by transporting the Fischer direct sum along
+  the degree-wise CK isomorphism, with its pieces orthogonal on the sphere; its classical
+  `Cl_{0,m}`-valued form needs coefficients independent of the number of variables.
 * **Theorem 2.2.1** (p. 312), **in series form**: for `M` homogeneous monogenic of degree `k`,
 
   `CK(x^s M) = ∑_{j ≤ s} (κ(s) κ(s−1) ⋯ κ(s−j+1) / j!) x₀^j x^{s−j} M`

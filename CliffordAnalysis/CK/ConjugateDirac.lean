@@ -29,7 +29,7 @@ CK-monogenic polynomials are harmonic in `n + 1` variables.
 This does not identify `ckDirac` with the Dirac operator of `Cl_{0,n+1}` (`R9`/`F10`): `D̄` here
 is defined in the CK coordinates, with coefficients in the spatial algebra `Cl_{0,n}`.
 
-See the reference key in the repository README.
+See the reference key in `references.md`.
 -/
 
 noncomputable section
@@ -74,11 +74,6 @@ theorem ckSpatialDirac_zero {n : ℕ} : ckSpatialDirac (0 : CKPolynomial n) = 0 
 theorem ckSpatialDirac_sub {n : ℕ} (f g : CKPolynomial n) :
     ckSpatialDirac (f - g) = ckSpatialDirac f - ckSpatialDirac g := by
   simp only [ckSpatialDirac_eq_sum, map_sub, smul_sub, Finset.sum_sub_distrib]
-
-/-- The spatial CK Dirac operator is additive. -/
-theorem ckSpatialDirac_add {n : ℕ} (f g : CKPolynomial n) :
-    ckSpatialDirac (f + g) = ckSpatialDirac f + ckSpatialDirac g := by
-  simp only [ckSpatialDirac_eq_sum, map_add, smul_add, Finset.sum_add_distrib]
 
 /-- `D̲² = −∑ᵢ ∂ᵢ²` on CK polynomials: the abstract Dirac square on the spatial derivatives. -/
 theorem ckSpatialDirac_sq {n : ℕ} (f : CKPolynomial n) :

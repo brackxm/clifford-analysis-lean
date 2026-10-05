@@ -44,7 +44,7 @@ theorem polynomialPositionPower_succ
   rfl
 
 /-- Position powers compose by addition of exponents. -/
-private theorem polynomialPositionPower_add
+theorem polynomialPositionPower_add
     {n : ℕ} (a b : ℕ) (f : CliffordPolynomial n) :
     polynomialPositionPower (a + b) f =
       polynomialPositionPower a (polynomialPositionPower b f) := by

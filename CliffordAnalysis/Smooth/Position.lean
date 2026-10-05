@@ -166,16 +166,6 @@ theorem smoothPartial_linearMul_apply (i : Fin n)
 
 /-! ## The position operator -/
 
-/-- `x = ∑ᵢ xᵢ eᵢ` in the Clifford algebra. -/
-theorem ι_eq_sum_smul (x : EuclideanPoint n) :
-    CliffordAlgebra.ι (euclideanQuadraticForm n) x =
-      ∑ i, x i • CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) := by
-  simp_rw [← map_smul]
-  rw [← map_sum]
-  congr 1
-  funext j
-  simp [standardBasisVector, Pi.single_apply]
-
 
 /-- The position operator on smooth functions: `X f (x) = x · f(x)`, with `x` read in the
 Clifford algebra through `ι`. -/

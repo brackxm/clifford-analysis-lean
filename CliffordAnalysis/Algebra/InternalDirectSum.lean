@@ -22,6 +22,8 @@ supremum is the degree-`d` homogeneous piece, not `⊤`.
 Nothing here is Clifford-specific, and nothing here is new mathematics: it is
 `Submodule.map_comap_subtype` and injectivity of `Submodule.map` along an injective map, arranged
 so that the two Fischer files can state `DirectSum.IsInternal` without repeating the argument.
+Also here, for the regrouped Fischer decompositions: grouping an independent finite family along
+the fibres of a map keeps it independent in a modular lattice (`iSupIndep.iSup_fiber`).
 -/
 
 namespace CliffordAnalysis
@@ -73,5 +75,30 @@ theorem directSum_isInternal_comap_subtype
     DirectSum.IsInternal fun i => (A i).comap p.subtype :=
   (DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top _).mpr
     ⟨iSupIndep_comap_subtype hindep, iSup_comap_subtype_eq_top hsup⟩
+
+/-- Grouping an independent finite family along the fibres of a map gives an independent family:
+the fibre suprema `⨆_{φ i = k} t i` are independent.  Needs modularity. -/
+theorem iSupIndep.iSup_fiber {ι κ α : Type*} [CompleteLattice α] [IsModularLattice α]
+    [Fintype ι] [Fintype κ] {t : ι → α} (ht : iSupIndep t) (φ : ι → κ) :
+    iSupIndep fun k => ⨆ (i) (_ : φ i = k), t i := by
+  classical
+  have hsup : ∀ (p : ι → Prop) [DecidablePred p],
+      ⨆ (i) (_ : p i), t i = (Finset.univ.filter p).sup t := by
+    intro p _
+    simp [Finset.sup_eq_iSup]
+  rw [iSupIndep_iff_supIndep_univ, Finset.supIndep_iff_disjoint_erase]
+  intro k _
+  have hrest : (Finset.univ.erase k).sup (fun k => ⨆ (i) (_ : φ i = k), t i) ≤
+      (Finset.univ.filter fun i => φ i ≠ k).sup t := by
+    refine Finset.sup_le fun k' hk' => ?_
+    rw [hsup]
+    refine Finset.sup_mono fun i hi => ?_
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_erase] at hi hk' ⊢
+    rw [hi]
+    exact hk'.1
+  refine Disjoint.mono_right hrest ?_
+  rw [hsup]
+  exact (ht.supIndep' Finset.univ).disjoint_sup_sup (Finset.subset_univ _)
+    (Finset.subset_univ _) (Finset.disjoint_filter.mpr fun _ _ h h' => h' h)
 
 end CliffordAnalysis

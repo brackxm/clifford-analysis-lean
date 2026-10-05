@@ -35,7 +35,7 @@ which the Euler operator separates, so it does not obstruct the converse — a j
 of `E` and `Γ` is a single `X^s M` — which `Polynomial/AngularSpectrum.lean` proves for every
 `n ≥ 1`.  `Examples/Angular.lean` witnesses both facts.
 
-See the reference key in the repository README.
+See the reference key in `references.md`.
 -/
 
 noncomputable section

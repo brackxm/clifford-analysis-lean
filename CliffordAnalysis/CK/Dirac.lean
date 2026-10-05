@@ -41,6 +41,11 @@ theorem ckSpatialDirac_eq_sum
           ckSpatialPartialDerivative i f := by
   rfl
 
+/-- The spatial CK Dirac operator is additive. -/
+theorem ckSpatialDirac_add {n : ℕ} (f g : CKPolynomial n) :
+    ckSpatialDirac (f + g) = ckSpatialDirac f + ckSpatialDirac g := by
+  simp only [ckSpatialDirac_eq_sum, map_add, smul_add, Finset.sum_add_distrib]
+
 /-- Spatial CK Dirac differentiation commutes with lifting boundary data. -/
 theorem ckSpatialDirac_boundaryLift
     {n : ℕ} (f : CliffordPolynomial n) :

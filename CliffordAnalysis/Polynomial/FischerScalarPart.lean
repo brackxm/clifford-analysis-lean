@@ -27,6 +27,9 @@ This file draws the consequences at the level of the algebra:
   product on `Cl_{0,n}` (the same book, item 1.11, p. 8, writes `(a, b)₀ = 2ⁿ [a b̄]₀`; the
   normalisation and the side of the conjugation are conventions), hence nonnegative and zero
   only at `a = 0`.
+* `cliffordScalarCoord_mul_comm`: the scalar part is a trace, `⟨a b⟩₀ = ⟨b a⟩₀`;
+  `cliffordConj_euclideanCliffordMonomial_mul_self`, `euclideanCliffordMonomial_mul_cliffordConj_self`:
+  `ē_S e_S = e_S ē_S = 1`; `euclideanCliffordBasis_repr_eq_cliffordScalarCoord`: `a_S = ⟨ē_S a⟩₀`.
 
 Then on Clifford-valued polynomials: every `f` expands as `∑_S e_S ⊗ f_S` along the monomial
 basis of its Clifford factor (`sum_tmul_cliffordCoordinate`, with `f_S = cliffordCoordinate n S f`),
@@ -115,7 +118,7 @@ theorem cliffordConj_list_prod_gen (l : List (Fin n)) :
         smul_mul_assoc, List.length_cons, pow_succ, mul_neg_one, neg_smul]
 
 /-- **The conjugation on monomials**: `ē_S = (-1)^{|S| + C(|S|, 2)} e_S`, i.e. the classical
-sign `(-1)^{k(k+1)/2}` (`euclideanCliffordMonomial_sq_sign`). -/
+sign `(-1)^{k(k+1)/2}` of [BDS82, 1.10, p. 7] (`euclideanCliffordMonomial_sq_sign`). -/
 theorem cliffordConj_euclideanCliffordMonomial (s : Finset (Fin n)) :
     cliffordConj (euclideanCliffordMonomial n s) =
       ((-1 : ℝ) ^ (s.card + s.card.choose 2)) • euclideanCliffordMonomial n s := by
@@ -242,5 +245,56 @@ theorem cliffordScalarCoord_cliffordFischerInner_self_pos {f : CliffordPolynomia
     0 < cliffordScalarCoord n (cliffordFischerInner f f) :=
   lt_of_le_of_ne (cliffordScalarCoord_cliffordFischerInner_self_nonneg f)
     fun h => hf ((cliffordScalarCoord_cliffordFischerInner_self_eq_zero_iff f).1 h.symm)
+
+/-! ### The scalar part as a trace -/
+
+/-- **The scalar part is a trace**: `[a b]₀ = [b a]₀`, from `[e_S e_T]₀ = 0` for `S ≠ T`
+(`cliffordScalarCoord_euclideanCliffordMonomial_mul`). -/
+theorem cliffordScalarCoord_mul_comm (a b : EuclideanCliffordAlgebra n) :
+    cliffordScalarCoord n (a * b) = cliffordScalarCoord n (b * a) := by
+  classical
+  have hexp : ∀ c : EuclideanCliffordAlgebra n,
+      c = ∑ S, (euclideanCliffordBasis n).repr c S • euclideanCliffordMonomial n S := by
+    intro c
+    conv_lhs => rw [← (euclideanCliffordBasis n).sum_repr c]
+    simp only [euclideanCliffordBasis_eq_monomial]
+  rw [hexp a, hexp b]
+  simp only [Finset.sum_mul_sum, map_sum, smul_mul_smul_comm, map_smul,
+    cliffordScalarCoord_euclideanCliffordMonomial_mul, smul_eq_mul]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun S _ => Finset.sum_congr rfl fun T _ => ?_
+  by_cases h : T = S
+  · subst h; ring
+  · simp [h, Ne.symm h]
+
+/-- `ē_T e_T = 1`: the monomials are units with inverse their conjugate. -/
+theorem cliffordConj_euclideanCliffordMonomial_mul_self (T : Finset (Fin n)) :
+    cliffordConj (euclideanCliffordMonomial n T) * euclideanCliffordMonomial n T = 1 := by
+  have key : cliffordConj (euclideanCliffordMonomial n T) * euclideanCliffordMonomial n T =
+      ((-1 : ℝ) ^ (T.card + T.card.choose 2) * euclideanMonomialSign T T) •
+        (1 : EuclideanCliffordAlgebra n) := by
+    rw [cliffordConj_euclideanCliffordMonomial, smul_mul_assoc, euclideanCliffordMonomial_mul,
+      symmDiff_self, Finset.bot_eq_empty, euclideanCliffordMonomial_empty, smul_smul]
+  have h := cliffordScalarCoord_cliffordConj_euclideanCliffordMonomial_mul (n := n) T T
+  have if_T : (if T = T then (1 : ℝ) else 0) = 1 := by simp
+  rw [key, map_smul, cliffordScalarCoord_one, smul_eq_mul, mul_one, if_T] at h
+  rw [key, h, one_smul]
+
+/-- `e_T ē_T = 1`. -/
+theorem euclideanCliffordMonomial_mul_cliffordConj_self (T : Finset (Fin n)) :
+    euclideanCliffordMonomial n T * cliffordConj (euclideanCliffordMonomial n T) = 1 := by
+  rw [← cliffordConj_euclideanCliffordMonomial_mul_self T, cliffordConj_euclideanCliffordMonomial,
+    mul_smul_comm, smul_mul_assoc]
+
+/-- **The coordinates through the scalar part**: `a_S = [ē_S a]₀`. -/
+theorem euclideanCliffordBasis_repr_eq_cliffordScalarCoord (a : EuclideanCliffordAlgebra n)
+    (s : Finset (Fin n)) :
+    (euclideanCliffordBasis n).repr a s =
+      cliffordScalarCoord n (cliffordConj (euclideanCliffordMonomial n s) * a) := by
+  classical
+  conv_rhs => rw [← (euclideanCliffordBasis n).sum_repr a]
+  simp only [Finset.mul_sum, mul_smul_comm, map_sum, map_smul, euclideanCliffordBasis_eq_monomial,
+    cliffordScalarCoord_cliffordConj_euclideanCliffordMonomial_mul, smul_eq_mul, mul_ite, mul_one,
+    mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 end CliffordAnalysis

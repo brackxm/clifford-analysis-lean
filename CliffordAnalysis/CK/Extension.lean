@@ -13,6 +13,12 @@ import CliffordAnalysis.Polynomial.DiracTermination
 The polynomial CK extension is the finite partial series truncated at a
 Dirac-nilpotence index.  Termination makes the construction entirely algebraic:
 there is no convergence or infinite-series machinery.
+
+The index is chosen with `Nat.find` (`polynomialDiracNilpotenceIndex`), so the truncation is the
+least `N` with `D^{N+1} f = 0`. The explicit finite formula (`ckExtension_eq_sum`) and the
+linear-map face of CK (`ckExtensionLinearEquiv`) are connected through uniqueness
+(`ckExtension_unique`, used in `ckExtensionLinearEquiv_apply`), not definitionally; in particular
+additivity (`ckExtension_add`) is recovered that way.
 -/
 
 noncomputable section

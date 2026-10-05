@@ -60,18 +60,6 @@ namespace CliffordAnalysis
 
 variable {n : ℕ}
 
-/-- A vector is the sum of its coordinates against the generators. -/
-theorem ι_eq_sum_smul_generator (v : Fin n → ℝ) :
-    CliffordAlgebra.ι (euclideanQuadraticForm n) v =
-      ∑ i, v i • CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) := by
-  classical
-  have hbasis : v = ∑ i, v i • standardBasisVector (n := n) i := by
-    funext k
-    simp [standardBasisVector, Pi.single_apply, Finset.sum_ite_eq]
-  conv_lhs => rw [hbasis]
-  rw [map_sum]
-  exact Finset.sum_congr rfl fun i _ => map_smul _ _ _
-
 /-- The contraction the action needs, one row at a time: `∑ᵢ Aⱼᵢ eᵢ s = s eⱼ`, given `s̄ s = 1`
 and rows `s eⱼ s̄`.  It is the whole Clifford-algebra content of `[D, L(s)] = 0`, on polynomials
 and on smooth functions alike. -/
