@@ -41,11 +41,12 @@ theorem planeWaveCoord_smul (ω η : unitSphere n) (x₀ r : ℝ) :
   ring
 
 /-- **Plane-wave integrals against spherical monogenics are axial** [DSS92, III.4.1, p. 338,
-after (4.5)]: for `f` continuous and `P_k ∈ M_k`, at `x = r ξ`,
+after (4.5)]: for `f` continuous along `r t + i x₀` and `P_k ∈ M_k`, at `x = r ξ`,
 `∫ ψ_ω(f(r ⟨ξ, ω⟩ + i x₀)) P_k(ω) dσ(ω) = λ_k(f₁) P_k(ξ) − λ_{k+1}(f₂) ξ P_k(ξ)`,
 `f₁ + i f₂ = f(r · + i x₀)`. -/
-theorem sphereIntegral_planeWave_mul_sphereRestrict {f : ℂ → ℂ} (hf : Continuous f) {k : ℕ}
-    {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) (x₀ r : ℝ)
+theorem sphereIntegral_planeWave_mul_sphereRestrict_of_continuous {f : ℂ → ℂ} {x₀ r : ℝ}
+    (hc : Continuous fun t : ℝ => f ((r * t : ℝ) + x₀ * I)) {k : ℕ}
+    {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k)
     (η : unitSphere n) :
     sphereIntegral (fun ω =>
         planeWaveHom ω (f (planeWaveCoord ω (x₀, r • euclideanSpaceEquiv n η))) *
@@ -56,8 +57,6 @@ theorem sphereIntegral_planeWave_mul_sphereRestrict {f : ℂ → ℂ} (hf : Cont
             sphereRestrict n M η) := by
   obtain ⟨F₁, hF₁⟩ : ∃ F₁ : ℝ → ℝ, F₁ = fun t => (f ((r * t : ℝ) + x₀ * I)).re := ⟨_, rfl⟩
   obtain ⟨F₂, hF₂⟩ : ∃ F₂ : ℝ → ℝ, F₂ = fun t => (f ((r * t : ℝ) + x₀ * I)).im := ⟨_, rfl⟩
-  have hc : Continuous fun t : ℝ => f ((r * t : ℝ) + x₀ * I) :=
-    hf.comp ((continuous_ofReal.comp (continuous_const.mul continuous_id)).add continuous_const)
   have hF₁c : Continuous F₁ := hF₁ ▸ continuous_re.comp hc
   have hF₂c : Continuous F₂ := hF₂ ▸ continuous_im.comp hc
   have hinner : Continuous fun ω : unitSphere n => inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η :=
@@ -85,5 +84,23 @@ theorem sphereIntegral_planeWave_mul_sphereRestrict {f : ℂ → ℂ} (hf : Cont
   · simp_rw [hpos]
     exact integrable_sphereCoordinates
       (continuous_sphereCoordinates_smul_sphereRestrict (hF₂c.comp hinner) _)
+
+/-- **Plane-wave integrals against spherical monogenics are axial** [DSS92, III.4.1, p. 338,
+after (4.5)]: for `f` continuous and `P_k ∈ M_k`, at `x = r ξ`,
+`∫ ψ_ω(f(r ⟨ξ, ω⟩ + i x₀)) P_k(ω) dσ(ω) = λ_k(f₁) P_k(ξ) − λ_{k+1}(f₂) ξ P_k(ξ)`,
+`f₁ + i f₂ = f(r · + i x₀)`. -/
+theorem sphereIntegral_planeWave_mul_sphereRestrict {f : ℂ → ℂ} (hf : Continuous f) {k : ℕ}
+    {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) (x₀ r : ℝ)
+    (η : unitSphere n) :
+    sphereIntegral (fun ω =>
+        planeWaveHom ω (f (planeWaveCoord ω (x₀, r • euclideanSpaceEquiv n η))) *
+          sphereRestrict n M ω) =
+      funkHeckeCoefficient n k (fun t => (f ((r * t : ℝ) + x₀ * I)).re) • sphereRestrict n M η -
+        funkHeckeCoefficient n (k + 1) (fun t => (f ((r * t : ℝ) + x₀ * I)).im) •
+          (CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n η) *
+            sphereRestrict n M η) :=
+  sphereIntegral_planeWave_mul_sphereRestrict_of_continuous
+    (hf.comp ((continuous_ofReal.comp (continuous_const.mul continuous_id)).add continuous_const))
+    hM η
 
 end CliffordAnalysis

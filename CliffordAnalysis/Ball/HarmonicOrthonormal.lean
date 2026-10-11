@@ -31,7 +31,7 @@ With `n = m + 1` and `d = k + 1` the source prints the factors `√(2k + m + 1) 
 `√((2k + m + 1)/(k + 1)) = √((n + 2d − 2)/d)`; they give squared norms `(n + 2d − 2)/(n + 2d)` and
 `n + 2d − 2` (`cliffordScalarCoord_gegenbauerInner_zero_printed_harmonic`,
 `cliffordScalarCoord_gegenbauerInner_zero_printed_dirac`). The basis property, which the source
-takes from its reference [15], is not formalized here.
+takes from its reference [15], and (iii) are in `Ball/HarmonicOrthonormalBasis.lean`.
 -/
 
 noncomputable section

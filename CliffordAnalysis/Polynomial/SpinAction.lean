@@ -33,7 +33,7 @@ Cartan–Dieudonné: the matrix comes from the conjugation, not from a factoriza
 reflections.
 
 The second half of the file makes it an action in the technical sense as well.  `ι` is injective
-(`ι_injective`, from the monomial basis), so the conjugation matrix is *determined*, not merely
+(`ι_euclidean_injective`, from the monomial basis), so the conjugation matrix is *determined*, not merely
 chosen; `spinMatrix` names it, `spinMatrix_one` and `spinMatrix_mul` are its identity and
 multiplicativity, and
 
@@ -250,35 +250,12 @@ theorem spinMatrix_ι_mul_ι {v w : Fin n → ℝ} (hv : ∑ k, v k ^ 2 = 1) (hw
 
 /-! ## The action as a monoid homomorphism -/
 
-/-- **`ι` is injective** on `ℝⁿ`: the generators are the basis vectors indexed by the singletons.
-Stated here because this file is its first consumer; it is a fact about `Euclidean/Basis.lean`. -/
-theorem ι_injective : Function.Injective (CliffordAlgebra.ι (euclideanQuadraticForm n)) := by
-  classical
-  have hcoord : ∀ (v : Fin n → ℝ) (j : Fin n),
-      (euclideanCliffordBasis n).repr
-        (CliffordAlgebra.ι (euclideanQuadraticForm n) v) {j} = v j := by
-    intro v j
-    rw [ι_eq_sum_smul_generator, map_sum]
-    have hb : ∀ i : Fin n, CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) =
-        euclideanCliffordBasis n {i} := fun i => by
-      rw [euclideanCliffordBasis_eq_monomial, euclideanCliffordMonomial_singleton]
-    simp only [hb, map_smul, Module.Basis.repr_self, Finsupp.coe_finsetSum,
-      Finset.sum_apply, Finsupp.smul_single, smul_eq_mul, mul_one]
-    rw [Finset.sum_eq_single j]
-    · simp
-    · intro i _ hij
-      simp [Finset.singleton_inj, hij]
-    · simp
-  intro v w hvw
-  funext j
-  rw [← hcoord v j, ← hcoord w j, hvw]
-
 /-- Rows are determined by the vector they represent, since `ι` is injective. -/
 theorem row_eq_of_sum_eq {A B : Fin n → Fin n → ℝ} {j : Fin n}
     (h : (∑ i, A j i • CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i)) =
       ∑ i, B j i • CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i)) :
     A j = B j := by
-  apply ι_injective
+  apply ι_euclidean_injective
   rw [ι_eq_sum_smul_generator, ι_eq_sum_smul_generator, h]
 
 /-- The conjugation matrix of `s ∈ spinGroup`: its `j`-th row is the coordinate vector of
@@ -406,18 +383,6 @@ theorem polynomialMonogenic_spinActionLinear (s : spinGroup (euclideanQuadraticF
 
 /-! ## The conjugation matrix is orthogonal, and `[X, L(s)] = 0` -/
 
-/-- The polar form of the Euclidean quadratic form: `polar Q u v = −2 ∑ᵢ uᵢ vᵢ`. -/
-theorem polar_euclideanQuadraticForm (u v : Fin n → ℝ) :
-    QuadraticMap.polar (euclideanQuadraticForm n) u v = -2 * ∑ i, u i * v i := by
-  have h : ∑ i, (u i + v i) ^ 2 = ∑ i, u i ^ 2 + ∑ i, v i ^ 2 + 2 * ∑ i, u i * v i := by
-    rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-    exact Finset.sum_congr rfl fun i _ => by ring
-  rw [QuadraticMap.polar, euclideanQuadraticForm_apply', euclideanQuadraticForm_apply',
-    euclideanQuadraticForm_apply']
-  simp only [Pi.add_apply]
-  rw [h]
-  ring
-
 /-- **The rows of the conjugation matrix are orthonormal**: conjugation by `s` preserves the
 anticommutators `eⱼ eₖ + eₖ eⱼ = −2δⱼₖ`, and the anticommutator of two vectors is their polar
 form. -/
@@ -443,7 +408,7 @@ theorem spinRow_orthonormal {s : EuclideanCliffordAlgebra n}
   rw [hr, hr, hsand, hsand, ← add_mul, ← mul_add, h2, ← Algebra.commutes, mul_assoc, hs',
     mul_one] at h1
   have h3 := (algebraMap ℝ (EuclideanCliffordAlgebra n)).injective h1
-  rw [polar_euclideanQuadraticForm, polar_euclideanQuadraticForm] at h3
+  rw [polar_euclideanQuadraticForm_eq_sum, polar_euclideanQuadraticForm_eq_sum] at h3
   have h4 : ∑ i, standardBasisVector (n := n) j i * standardBasisVector k i =
       if j = k then 1 else 0 := by
     by_cases hjk : j = k

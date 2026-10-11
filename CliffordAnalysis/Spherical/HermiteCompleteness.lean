@@ -35,8 +35,8 @@ their orthogonality (`Smooth/HermiteOrthogonality.lean`) this is the Hilbert sum
 
 ## What is not here
 
-`D` itself as a closed operator on `L²` with adjoint extending `D₊`, from which the source obtains
-`D₊ D`.
+`D` itself as a closable operator on `L²` with adjoint extending `D₊`, from which the source obtains
+`D₊ D`, is `Ball/CliffordHermiteOperator.lean`.
 
 The normalized `H_s(M_k^{(i)})` as an explicit orthonormal basis (the norms are in
 `Spherical/HermiteNorm.lean`); the source's right Hilbert `Cl_{0,n}`-module structure — here the
@@ -255,7 +255,7 @@ theorem positionPowerDiracConstant_nonneg (n k s : ℕ) : 0 ≤ positionPowerDir
     linarith
 
 /-- **The operator `D₊ D` on `L²(ℝⁿ; e^{−|x|²/2} dx; Cl_{0,n})`**, `D₊ = D − x`: the diagonal operator
-with eigenvalue `C(s)` on `H_s(M_k)` [DSS92, III.1.2.3, Remark to Theorem 6, pp. 307–308]. -/
+with eigenvalue `C(s)` on `H_s(M_k)` [DSS92, III.1.2.3, Remark to Theorem 6, p. 307]. -/
 def hermiteOperatorL2 (n : ℕ) : CliffordGaussianL2 n →ₗ.[ℝ] CliffordGaussianL2 n :=
   diagonalOperator (cliffordHermiteL2_orthogonalFamily (n := n))
     fun i => positionPowerDiracConstant n i.2 i.1

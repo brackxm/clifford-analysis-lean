@@ -44,8 +44,8 @@ def polarRight (d : Fin n ⊕ Fin n →₀ ℕ) : Fin n →₀ ℕ :=
 def polarMonomialOperator (d : Fin n ⊕ Fin n →₀ ℕ) : Module.End ℝ (MvPolynomial (Fin n) ℝ) :=
   LinearMap.mulLeft ℝ (monomial (polarLeft d) 1) ∘ₗ fischerOperator n (monomial (polarRight d) 1)
 
-/-- **Fischer's polar processes** `f(x; ∂)` [Fis18, §7, (54)–(57), pp. 46–47], in normal order:
-`∑ c_{αβ} x^α ξ^β ↦ ∑ c_{αβ} x^α ∂^β`. -/
+/-- **Fischer's polar processes** `f(x; ∂)` [Fis18, §7 I, (52), pp. 43–44], in normal order:
+`∑ c_{αβ} x^α ξ^β ↦ ∑ c_{αβ} x^α ∂^β`; examples in (54)–(57), pp. 46–47. -/
 def polarOperator (f : MvPolynomial (Fin n ⊕ Fin n) ℝ) : Module.End ℝ (MvPolynomial (Fin n) ℝ) :=
   ∑ d ∈ f.support, f.coeff d • polarMonomialOperator d
 

@@ -146,7 +146,7 @@ def SpinInvariantFun (F : EuclideanPoint n → EuclideanCliffordAlgebra n) : Pro
 theorem linearSubstMap_spinMatrix_eq {s : spinGroup (euclideanQuadraticForm n)} {y z : Fin n → ℝ}
     (h : star (s : EuclideanCliffordAlgebra n) * ιₙ y * s = ιₙ z) :
     linearSubstMap (spinMatrix s) y = z :=
-  ι_injective (by rw [ι_linearSubstMap_spinMatrix, h])
+  ι_euclidean_injective (by rw [ι_linearSubstMap_spinMatrix, h])
 
 /-- An invariant `F` transports along `s`: if `s̄ y s = z` then `F(z) = s̄ F(y) s`. -/
 theorem SpinInvariantFun.apply_eq {F : EuclideanPoint n → EuclideanCliffordAlgebra n}

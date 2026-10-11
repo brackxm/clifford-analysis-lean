@@ -182,4 +182,9 @@ theorem generator_ne_zero {n : ℕ} (i : Fin n) :
   rw [hzero, mul_zero] at hsq
   exact one_ne_zero (neg_eq_zero.mp hsq.symm)
 
+/-- `1 = e_∅` has the coordinates `δ_{A,∅}`. -/
+theorem euclideanCliffordBasis_repr_one_eq_single {n : ℕ} :
+    (euclideanCliffordBasis n).repr 1 = Finsupp.single ∅ 1 := by
+  rw [← euclideanCliffordBasis_empty n, Module.Basis.repr_self]
+
 end CliffordAnalysis

@@ -35,8 +35,9 @@ extension of its value on `x₀ = 0`, hence `∑_{|α| = k} V_α a_α`.
 
 ## What is not here
 
-The coefficients `a_α` are those of the boundary value, not identified with `∂^α F(p₀)/α!`; no
-normal-convergence bound is stated in this model.
+The coefficients `a_α` are those of the boundary value; their identification with the spatial
+derivatives, in sequence form, is `CKSmooth/TaylorSpatial.lean`. No normal-convergence bound is
+stated in this model.
 
 See the reference key in `references.md`.
 -/

@@ -46,7 +46,7 @@ local notation "𝕄" => cliffordMulCoord (n + 1)
 local notation "𝔈" => euclideanCliffordCoordinateEquiv (n + 1)
 local notation "𝔢" => euclideanSpaceEquiv (n + 1)
 
-/-- **`D f = g` is solvable on the whole space, with `f` as regular as `g`** [BDS82, 19.6, p. 164], `n + 1 ≥ 2`: for
+/-- **`D f = g` is solvable on the whole space, with `f` as regular as `g`** [BDS82, 19.6, p. 165], `n + 1 ≥ 2`: for
 `g` of class `C¹` on `ℝ^{n+1}` there is `f` with `D f = g` which is of class `C^m` whenever `g` is, as
 `∑_k (T_k − Z_k)` for the Teodorescu transforms `T_k` of the pieces of `g` cut off by annuli and monogenic polynomials
 `Z_k` within `2^{−k}` of them on `|x| ≤ k/2`. -/
@@ -279,7 +279,7 @@ theorem exists_smoothDirac_eq_regular (hn : 2 ≤ n + 1)
     rw [smoothDirac_congr_of_eventuallyEq hev, smoothDirac_add_apply (hdiff (hAc 1 hg) x) hdB, hAD x hxN, hBD hxN]
     simp
 
-/-- **`D f = g` is solvable on the whole space, in `C^m`** [BDS82, 19.6, p. 164], `n + 1 ≥ 2`, `m ≥ 1`: for `g` of
+/-- **`D f = g` is solvable on the whole space, in `C^m`** [BDS82, 19.6, p. 165], `n + 1 ≥ 2`, `m ≥ 1`: for `g` of
 class `C^m` on `ℝ^{n+1}` there is `f` of class `C^m` with `D f = g` (`exists_smoothDirac_eq_regular`). -/
 theorem exists_smoothDirac_eq_of_cliffordContDiffOn (hn : 2 ≤ n + 1) {m : ℕ} (hm : 1 ≤ m)
     {g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} (hg : CliffordContDiffOn m g univ) :
@@ -289,7 +289,7 @@ theorem exists_smoothDirac_eq_of_cliffordContDiffOn (hn : 2 ≤ n + 1) {m : ℕ}
     ((show ContDiffOn ℝ m _ univ from hg).of_le (by exact_mod_cast hm))
   exact ⟨f, hf m hg, hfD⟩
 
-/-- **`D f = g` is solvable in smooth functions on the whole space** [BDS82, 19.6, p. 164], `n + 1 ≥ 2`: for `g`
+/-- **`D f = g` is solvable in smooth functions on the whole space** [BDS82, 19.6, p. 165], `n + 1 ≥ 2`: for `g`
 smooth on `ℝ^{n+1}` there is `f` smooth with `D f = g`: `D` maps the smooth functions onto themselves. -/
 theorem exists_smoothDirac_eq_of_cliffordSmoothOn (hn : 2 ≤ n + 1)
     {g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} (hg : CliffordSmoothOn g univ) :
@@ -298,7 +298,7 @@ theorem exists_smoothDirac_eq_of_cliffordSmoothOn (hn : 2 ≤ n + 1)
   obtain ⟨f, hf, hfD⟩ := exists_smoothDirac_eq_regular hn (hg.cliffordContDiffOn 1)
   exact ⟨f, contDiffOn_infty.2 fun m => hf m (hg.cliffordContDiffOn m), hfD⟩
 
-/-- **`D f = g` is solvable on the whole space** [BDS82, 19.6, p. 164], `n + 1 ≥ 2`: for `g` of class `C¹` on
+/-- **`D f = g` is solvable on the whole space** [BDS82, 19.6, p. 165], `n + 1 ≥ 2`: for `g` of class `C¹` on
 `ℝ^{n+1}` there is `f` of class `C¹` on `ℝ^{n+1}` with `D f = g`; the case `m = 1` of
 `exists_smoothDirac_eq_of_cliffordContDiffOn`. -/
 theorem exists_smoothDirac_eq (hn : 2 ≤ n + 1) {g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
@@ -307,7 +307,7 @@ theorem exists_smoothDirac_eq (hn : 2 ≤ n + 1) {g : EuclideanPoint (n + 1) →
       ∀ x, smoothDirac f x = g x :=
   exists_smoothDirac_eq_of_cliffordContDiffOn hn le_rfl hg
 
-/-- **`f D = g` is solvable on the whole space** [BDS82, 19.6, p. 164], `n + 1 ≥ 2`: for `g` of class `C¹` on
+/-- **`f D = g` is solvable on the whole space** [BDS82, 19.6, p. 165], `n + 1 ≥ 2`: for `g` of class `C¹` on
 `ℝ^{n+1}` there is `f` of class `C¹` with right Dirac derivative `g`; by reversion from `exists_smoothDirac_eq`,
 `f D = (D f̃)~`. -/
 theorem exists_smoothRightDirac_eq (hn : 2 ≤ n + 1) {g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
@@ -329,7 +329,7 @@ theorem exists_smoothRightDirac_eq (hn : 2 ≤ n + 1) {g : EuclideanPoint (n + 1
   rw [smoothRightDirac_apply_eq_reverse hd, smoothReverse_smoothReverse, hfD x]
   exact CliffordAlgebra.reverse_reverse _
 
-/-- **`f D = g` on the whole space, with `f` as regular as `g`** [BDS82, 19.6, p. 164], `n + 1 ≥ 2`: for `g` of
+/-- **`f D = g` on the whole space, with `f` as regular as `g`** [BDS82, 19.6, p. 165], `n + 1 ≥ 2`: for `g` of
 class `C¹` on `ℝ^{n+1}`, some `f` with `f D = g` is of class `C^m` whenever `g` is; by reversion from
 `exists_smoothDirac_eq_regular`, reversion preserving `C^m`. -/
 theorem exists_smoothRightDirac_eq_regular (hn : 2 ≤ n + 1)

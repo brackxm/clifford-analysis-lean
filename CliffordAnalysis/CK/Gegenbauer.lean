@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
+import CliffordAnalysis.Gegenbauer.Basic
 import CliffordAnalysis.CK.PositionPowerExtension
 import CliffordAnalysis.Polynomial.CliffordHermite
 import CliffordAnalysis.CK.TimeCoefficient
@@ -235,12 +236,6 @@ def gegenbauerNorm (μ : ℝ) (s : ℕ) : ℝ :=
 def gegenbauerKappa (μ : ℝ) (t : ℕ) : ℝ :=
   if Even t then t else t + 2 * μ
 
-/-- `(μ)_{p+1} = μ (μ + 1)_p`. -/
-theorem ascPochhammer_eval_succ_left (p : ℕ) (μ : ℝ) :
-    (ascPochhammer ℝ (p + 1)).eval μ = μ * (ascPochhammer ℝ p).eval (μ + 1) := by
-  rw [ascPochhammer_succ_left, Polynomial.eval_mul, Polynomial.eval_X, Polynomial.eval_comp,
-    Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_one]
-
 /-- `A^0 = 1`. -/
 @[simp]
 theorem gegenbauerNorm_zero (μ : ℝ) : gegenbauerNorm μ 0 = 1 := by
@@ -258,7 +253,7 @@ theorem gegenbauerNorm_succ {μ : ℝ} (hμ : 0 < μ) (s : ℕ) :
     have h1 : (p + p + 1) / 2 = p := by omega
     have h2 : (p + p) / 2 = p := by omega
     simp only [gegenbauerNorm, gegenbauerKappa, hodd, heven, ↓reduceIte, h1, h2]
-    have hl := ascPochhammer_eval_succ_left p μ
+    have hl := eval_ascPochhammer_succ_eq_mul_eval_add_one p μ
     rw [ascPochhammer_succ_eval] at hl
     have := hpos p; have := hpos1 p
     field_simp
@@ -269,7 +264,7 @@ theorem gegenbauerNorm_succ {μ : ℝ} (hμ : 0 < μ) (s : ℕ) :
     have h1 : (2 * p + 1 + 1) / 2 = p + 1 := by omega
     have h2 : (2 * p + 1) / 2 = p := by omega
     simp only [gegenbauerNorm, gegenbauerKappa, hodd, heven, ↓reduceIte, h1, h2]
-    have hl := ascPochhammer_eval_succ_left p μ
+    have hl := eval_ascPochhammer_succ_eq_mul_eval_add_one p μ
     have := hpos p; have := hpos1 p; have := hpos (p + 1)
     rw [hl, Nat.factorial_succ]
     field_simp

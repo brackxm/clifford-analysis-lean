@@ -55,15 +55,20 @@ theorem integral_unitInterval_smul_comp_mul {V : Type*} [NormedAddCommGroup V] [
   rw [intervalIntegral.integral_smul, intervalIntegral.integral_comp_mul_left (fun s => g s) ht, mul_zero, mul_one,
     smul_inv_smul₀ ht]
 
-/-- **Monogenic primitives** [BDS82, 20.3, p. 166], `n + 1 ≥ 2`: for `Ω ⊆ ℝ × ℝ^{n+1}` open, containing with each
-`(t, x)` the segment from `(0, x)`, and `G` monogenic for `∂₀ + D` on `Ω`, some `F` monogenic on `Ω` has `∂₀ F = G`:
-`F(t, x) = ∫₀ᵗ G(s, x) ds + ψ(x)`, `D ψ = −G(0, ·)`. -/
-theorem exists_smoothCKMonogenicOnNhd_smoothCKTimeDerivative_eq (hn : 2 ≤ n + 1)
+/-- **The monogenic primitive with a given `ψ`**: for `Ω ⊆ ℝ × ℝ^{n+1}` open, containing with each
+`(t, x)` the segment from `(0, x)`, `G` monogenic for `∂₀ + D` on `Ω` and `ψ` smooth on the slice `{x : (0, x) ∈ Ω}`
+with `D ψ = −G(0, ·)` there, `F(t, x) = ∫₀ᵗ G(s, x) ds + ψ(x)` is monogenic on `Ω` with `∂₀ F = G`. -/
+theorem smoothCKMonogenicOnNhd_integral_add
     {Ω : Set (ℝ × EuclideanPoint (n + 1))} (hΩ : IsOpen Ω)
     (hseg : ∀ p ∈ Ω, ∀ s ∈ uIcc (0 : ℝ) p.1, (s, p.2) ∈ Ω)
-    {G : ℝ × EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} (hG : SmoothCKMonogenicOnNhd G Ω) :
-    ∃ F : ℝ × EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
-      SmoothCKMonogenicOnNhd F Ω ∧ ∀ p ∈ Ω, smoothCKTimeDerivative F p = G p := by
+    {G : ℝ × EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} (hG : SmoothCKMonogenicOnNhd G Ω)
+    {ψ : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
+    (hψs : CliffordSmoothOn ψ ((fun x => ((0 : ℝ), x)) ⁻¹' Ω))
+    (hψD : ∀ x ∈ (fun x => ((0 : ℝ), x)) ⁻¹' Ω, smoothDirac ψ x = -G ((0 : ℝ), x)) :
+    SmoothCKMonogenicOnNhd (fun p => (𝔈).symm ((∫ s in (0 : ℝ)..p.1, ckCoordinates G (s, p.2)) +
+        cliffordCoordinates ψ p.2)) Ω ∧
+      ∀ p ∈ Ω, smoothCKTimeDerivative (fun p => (𝔈).symm ((∫ s in (0 : ℝ)..p.1, ckCoordinates G (s, p.2)) +
+        cliffordCoordinates ψ p.2)) p = G p := by
   obtain ⟨hGs, hGD⟩ := (smoothCKMonogenicOnNhd_iff_of_isOpen hΩ).1 hG
   obtain ⟨Gc, hGcdef⟩ : ∃ Gc : ℝ × EuclideanPoint (n + 1) → EuclideanCliffordCoordinates (n + 1),
       Gc = ckCoordinates G := ⟨_, rfl⟩
@@ -84,11 +89,7 @@ theorem exists_smoothCKMonogenicOnNhd_smoothCKTimeDerivative_eq (hn : 2 ≤ n + 
   obtain ⟨Ω₀, hΩ₀def⟩ : ∃ Ω₀ : Set (EuclideanPoint (n + 1)), Ω₀ = (fun x => ((0 : ℝ), x)) ⁻¹' Ω := ⟨_, rfl⟩
   have hΩ₀ : IsOpen Ω₀ := hΩ₀def ▸ hΩ.preimage (continuous_const.prodMk continuous_id)
   have hpΩ₀ : ∀ p ∈ Ω, p.2 ∈ Ω₀ := fun p hp => by rw [hΩ₀def]; exact hseg p hp 0 left_mem_uIcc
-  have hg₀ : CliffordSmoothOn (fun x => -G ((0 : ℝ), x)) Ω₀ := by
-    rw [cliffordSmoothOn_iff, show cliffordCoordinates (fun x => -G ((0 : ℝ), x)) = fun x => -Gc ((0 : ℝ), x) by
-      funext x; simp [cliffordCoordinates_apply, hGcdef, ckCoordinates]]
-    exact (hGs.comp (contDiffOn_const.prodMk contDiffOn_id) fun x hx => by rw [hΩ₀def] at hx; exact hx).neg
-  obtain ⟨ψ, hψs, hψD⟩ := exists_smoothDirac_eqOn_of_cliffordSmoothOn hn hΩ₀ hg₀
+  rw [← hΩ₀def] at hψs hψD
   -- the integral `Φ(t, x) = ∫₀ᵗ G(s, x) ds`
   obtain ⟨Φ, hΦdef⟩ : ∃ Φ : ℝ × EuclideanPoint (n + 1) → EuclideanCliffordCoordinates (n + 1),
       Φ = fun p => ∫ s in (0 : ℝ)..p.1, Gc (s, p.2) := ⟨_, rfl⟩
@@ -193,7 +194,11 @@ theorem exists_smoothCKMonogenicOnNhd_smoothCKTimeDerivative_eq (hn : 2 ≤ n + 
     have hl : HasDerivAt (fun t : ℝ => (t, p.2)) ((1 : ℝ), (0 : EuclideanPoint (n + 1))) p.1 :=
       (hasDerivAt_id p.1).prodMk (hasDerivAt_const p.1 p.2)
     exact (hΦd'.comp_hasDerivAt p.1 hl).unique (hΦt p hp)
-  refine ⟨fun p => (𝔈).symm (Fc p), ?_, fun p hp => ?_⟩
+  have hFeq : (fun p => (𝔈).symm ((∫ s in (0 : ℝ)..p.1, ckCoordinates G (s, p.2)) +
+      cliffordCoordinates ψ p.2)) = fun p => (𝔈).symm (Fc p) := by
+    funext p; rw [hFcdef, hΦdef, hψcdef, hGcdef]
+  rw [hFeq]
+  refine ⟨?_, fun p hp => ?_⟩
   · rw [smoothCKMonogenicOnNhd_iff_of_isOpen hΩ, hck]
     refine ⟨hFcs, fun p hp => ?_⟩
     apply (𝔈).injective
@@ -251,6 +256,25 @@ theorem exists_smoothCKMonogenicOnNhd_smoothCKTimeDerivative_eq (hn : 2 ≤ n + 
     simp only [LinearEquiv.apply_symm_apply]
     exact ((ContinuousLinearMap.proj s : EuclideanCliffordCoordinates (n + 1) →L[ℝ] ℝ).hasFDerivAt.comp_hasDerivAt
       p.1 hd).deriv
+
+/-- **Monogenic primitives** [BDS82, 20.3, p. 166], `n + 1 ≥ 2`: for `Ω ⊆ ℝ × ℝ^{n+1}` open, containing with each
+`(t, x)` the segment from `(0, x)`, and `G` monogenic for `∂₀ + D` on `Ω`, some `F` monogenic on `Ω` has `∂₀ F = G`:
+`F(t, x) = ∫₀ᵗ G(s, x) ds + ψ(x)`, `D ψ = −G(0, ·)` (`exists_smoothDirac_eqOn_of_cliffordSmoothOn`). -/
+theorem exists_smoothCKMonogenicOnNhd_smoothCKTimeDerivative_eq (hn : 2 ≤ n + 1)
+    {Ω : Set (ℝ × EuclideanPoint (n + 1))} (hΩ : IsOpen Ω)
+    (hseg : ∀ p ∈ Ω, ∀ s ∈ uIcc (0 : ℝ) p.1, (s, p.2) ∈ Ω)
+    {G : ℝ × EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} (hG : SmoothCKMonogenicOnNhd G Ω) :
+    ∃ F : ℝ × EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+      SmoothCKMonogenicOnNhd F Ω ∧ ∀ p ∈ Ω, smoothCKTimeDerivative F p = G p := by
+  obtain ⟨hGs, -⟩ := (smoothCKMonogenicOnNhd_iff_of_isOpen hΩ).1 hG
+  have hΩ₀ : IsOpen ((fun x => ((0 : ℝ), x)) ⁻¹' Ω) := hΩ.preimage (continuous_const.prodMk continuous_id)
+  have hg₀ : CliffordSmoothOn (fun x => -G ((0 : ℝ), x)) ((fun x => ((0 : ℝ), x)) ⁻¹' Ω) := by
+    rw [cliffordSmoothOn_iff, show cliffordCoordinates (fun x => -G ((0 : ℝ), x)) =
+      fun x => -ckCoordinates G ((0 : ℝ), x) by funext x; simp [cliffordCoordinates_apply, ckCoordinates]]
+    exact (hGs.comp (contDiffOn_const.prodMk contDiffOn_id) fun x hx => hx).neg
+  obtain ⟨ψ, hψs, hψD⟩ := exists_smoothDirac_eqOn_of_cliffordSmoothOn hn hΩ₀ hg₀
+  have h := smoothCKMonogenicOnNhd_integral_add hΩ hseg hG hψs (fun x hx => hψD x hx)
+  exact ⟨_, h.1, h.2⟩
 
 /-! ## Harmonic functions split into a monogenic and a conjugate-monogenic part [BDS82, 28.2] -/
 

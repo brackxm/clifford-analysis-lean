@@ -73,7 +73,7 @@ theorem ckCoord_singleton_ckFueterMonomial_one_of_eq_zero {α : Fin n →₀ ℕ
   obtain ⟨d, hd⟩ : ∃ d, Finsupp.degree α = d := ⟨_, rfl⟩
   rcases d with _ | m
   · obtain rfl : α = 0 := (Finsupp.degree_eq_zero_iff α).mp hd
-    rw [ckFueterMonomial_one_zero, ckCoord_tmul, euclideanCliffordBasis_repr_one,
+    rw [ckFueterMonomial_one_zero, ckCoord_tmul, euclideanCliffordBasis_repr_one_eq_single,
       Finsupp.single_apply, ite_eq_right (by simp), zero_smul]
   · obtain ⟨H, hHdef⟩ : ∃ H, H = (solidHarmonicEquivParavectorMonogenic n (m + 1)).symm
         ⟨_, ckFueterMonomial_one_mem_paravectorMonogenicSubmodule (⟨α, hd⟩ :
@@ -279,7 +279,7 @@ theorem linearIndependent_quaternionicFueterFamily (k : ℕ) :
     have := congrArg (ckBoundaryCoeff S β) hg
     simpa [map_sum, map_smul] using this
   have r1 : ∀ S, (euclideanCliffordBasis 2).repr 1 S = if S = ∅ then 1 else 0 := fun S => by
-    rw [euclideanCliffordBasis_repr_one, Finsupp.single_apply]
+    rw [euclideanCliffordBasis_repr_one_eq_single, Finsupp.single_apply]
     by_cases h : S = ∅ <;> simp [h, eq_comm]
   have rg : ∀ (j : Fin 2) S, (euclideanCliffordBasis 2).repr (euclideanCliffordGenerator j) S =
       if S = {j} then 1 else 0 := fun j S => by

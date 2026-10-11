@@ -24,8 +24,8 @@ realizes the polynomial Fueter–Sce and Sommen polynomials through the smooth c
   evaluation of the coordinate polynomial `ckCoord S f`
   (`euclideanCliffordCoordinateEquiv_ckRealize`),
   and along a coordinate line a real polynomial has the derivative of `MvPolynomial.pderiv`
-  (`mvPolynomial_hasDerivAt_update`), the `n + 1`-variable form of
-  `mvPolynomial_hasDerivAt_coordinate`.
+  (`mvPolynomial_hasDerivAt_update`, `Smooth/PolynomialRealization.lean`), here in the `n + 1`
+  variables `Option (Fin n)`.
 * **Faithfulness.**  `ckRealize` is injective (`ckRealize_injective`): a real polynomial vanishing
   on `ℝ^{n+1}` is zero (`MvPolynomial.funext`), coordinate by coordinate.  Hence `ckRealize n f` is
   smooth monogenic exactly when `f` is CK-monogenic
@@ -52,32 +52,6 @@ open MvPolynomial
 variable {n : ℕ}
 
 /-! ### Real polynomials along coordinate lines -/
-
-/-- Along the `v`-th coordinate line, evaluation of a real polynomial in any set of variables has
-the derivative obtained by evaluating the formal partial derivative. -/
-theorem mvPolynomial_hasDerivAt_update {σ : Type*} [DecidableEq σ] (q : MvPolynomial σ ℝ)
-    (v : σ) (y : σ → ℝ) :
-    HasDerivAt (fun t : ℝ => MvPolynomial.eval (Function.update y v t) q)
-      (MvPolynomial.eval y (MvPolynomial.pderiv v q)) (y v) := by
-  induction q using MvPolynomial.induction_on with
-  | C a =>
-      convert! (hasDerivAt_const (y v) a) using 1 <;> simp
-  | add p q hp hq =>
-      convert! hp.add hq using 1
-      · funext t
-        simp
-      · simp
-  | mul_X p w hp =>
-      by_cases hwv : w = v
-      · subst w
-        convert! hp.mul (hasDerivAt_id (𝕜 := ℝ) (y v)) using 1
-        · funext t
-          simp
-        · simp [add_comm, mul_comm]
-      · convert! hp.mul (hasDerivAt_const (y v) (y w)) using 1
-        · funext t
-          simp [hwv]
-        · simp [hwv, mul_comm]
 
 /-- Moving `x₀` is updating the `none` variable. -/
 theorem ckEvalPoint_update_none (t : ℝ) (p : ℝ × EuclideanPoint n) :

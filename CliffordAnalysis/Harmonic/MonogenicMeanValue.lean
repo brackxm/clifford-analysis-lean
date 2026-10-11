@@ -24,7 +24,8 @@ The sphere mean comes from the Poisson representation of harmonic functions
 (`Harmonic/PoissonRepresentation.lean`), the ball mean from it in polar coordinates
 (`setIntegral_euclideanBall_of_integrableOn`); on mathlib's `ℝⁿ` itself, for values in any real Banach
 space, `∫_{B(c, r)} u = vol B(c, r) · u(c)` (`setIntegral_ball_eq_of_harmonicOnNhd`).  The source derives the theorem from Cauchy's
-integral formula; no divergence theorem is used here.
+integral formula; no divergence theorem is used here. The source's route, for `C¹` functions, is
+`Harmonic/CauchyMeanValue.lean`.
 
 See the reference key in `references.md`.
 -/

@@ -52,7 +52,7 @@ local notation "𝔼" => EuclideanSpace ℝ (Fin n)
 theorem ι_mul_ι_mul_ι (a b : EuclideanPoint n) :
     ιₙ a * ιₙ b * ιₙ a = ιₙ ((∑ k, a k ^ 2) • b - (2 * ∑ k, a k * b k) • a) := by
   have hpol := CliffordAlgebra.ι_mul_ι_add_swap (Q := euclideanQuadraticForm n) a b
-  rw [polar_euclideanQuadraticForm] at hpol
+  rw [polar_euclideanQuadraticForm_eq_sum] at hpol
   have hsq := CliffordAlgebra.ι_sq_scalar (Q := euclideanQuadraticForm n) a
   rw [euclideanQuadraticForm_apply'] at hsq
   have h1 : ιₙ a * ιₙ b = algebraMap ℝ _ (-2 * ∑ i, a i * b i) - ιₙ b * ιₙ a := by
@@ -238,13 +238,6 @@ theorem det_reflectionMatrix {w : Fin n → ℝ} (hw : ∑ k, w k ^ 2 = 1) :
   rw [this, hw]
   norm_num
 
-/-- An orthogonal matrix has determinant `±1`. -/
-theorem det_eq_one_or_neg_one (A : Matrix.orthogonalGroup (Fin n) ℝ) :
-    (A : Matrix (Fin n) (Fin n) ℝ).det = 1 ∨ (A : Matrix (Fin n) (Fin n) ℝ).det = -1 := by
-  have h := congrArg Matrix.det ((Matrix.mem_orthogonalGroup_iff' _ _).1 A.2)
-  rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h
-  rcases mul_self_eq_one_iff.1 h with h | h <;> simp [h]
-
 /-- **An odd element anticommuting with every generator vanishes**, `n ≥ 1`: it commutes with the
 bivectors, so it is `a + b e_N` (`exists_eq_of_forall_commute_gen_mul_gen`); for even `n`, `e_N` is
 even and parity forces `v = 0`; for odd `n`, `e_N` is odd, so `a = 0`, and the central `e_N` commutes
@@ -345,7 +338,7 @@ theorem det_spinOrthogonal (s : spinGroup (euclideanQuadraticForm n)) :
     ((spinOrthogonal s : Matrix.orthogonalGroup (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ).det = 1 := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · simp [Matrix.det_isEmpty]
-  rcases det_eq_one_or_neg_one (spinOrthogonal s) with h | h
+  rcases det_orthogonalGroup_eq_one_or (spinOrthogonal s) with h | h
   · exact h
   exfalso
   set j₀ : Fin n := ⟨0, hn⟩

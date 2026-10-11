@@ -335,17 +335,6 @@ theorem expPlaneWaveCoeff_succ_smul (hn : 0 < n) {k : ℕ} {P : CliffordPolynomi
 
 /-! ### The coefficients -/
 
-theorem positionPowerDiracConstant_pos (hn : 0 < n) (k t : ℕ) :
-    0 < positionPowerDiracConstant n k (t + 1) := by
-  have h1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
-  have h2 : (0 : ℝ) ≤ t := Nat.cast_nonneg t
-  have h3 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-  unfold positionPowerDiracConstant
-  split_ifs
-  · positivity
-  · push_cast
-    linarith
-
 /-- Cancel a nonzero scalar factor on both sides. -/
 theorem smul_eq_smul_of_mul_smul {V : Type*} [AddCommGroup V] [Module ℝ V] {c a b : ℝ} (hc : c ≠ 0)
     {v : V} (h : (c * a) • v = (c * b) • v) : a • v = b • v := by
@@ -364,7 +353,7 @@ theorem expPlaneWaveCoeff_div_factorial_succ (hn : 0 < n) {k : ℕ} {P : Cliffor
         cliffordPolynomialRealize n (polynomialPositionPower (j + 1) P) x =
       (w / positionPowerDiracConstant n k (j + 1)) •
         cliffordPolynomialRealize n (polynomialPositionPower (j + 1) P) x := by
-  have hκ := (positionPowerDiracConstant_pos hn k j).ne'
+  have hκ := (positionPowerDiracConstant_succ_pos hn k j).ne'
   have hF : ((k + j + 1).factorial : ℝ) ≠ 0 := by positivity
   have hF' : ((k + j).factorial : ℝ) ≠ 0 := by positivity
   have hstep : ∀ y, (expPlaneWaveCoeff n k (j + 1) / (k + j + 1).factorial) •

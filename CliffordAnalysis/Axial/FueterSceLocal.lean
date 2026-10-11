@@ -829,4 +829,19 @@ theorem smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_smoothAxial (m : ℕ) (
 
 end FueterSce
 
+open Set in
+/-- `∂₀` iterated only sees the germ: functions equal on an open set have equal iterated
+derivatives there. -/
+theorem iterate_smoothCKTimeDerivative_congr_of_eqOn {n : ℕ}
+    {F G : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {U : Set (ℝ × EuclideanPoint n)}
+    (hU : IsOpen U) (h : EqOn F G U) (j : ℕ) :
+    EqOn (smoothCKTimeDerivative^[j] F) (smoothCKTimeDerivative^[j] G) U := by
+  induction j with
+  | zero => exact h
+  | succ j ih =>
+    intro p hp
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
+    exact smoothCKTimeDerivative_congr_of_eventuallyEq
+      (Filter.eventuallyEq_of_mem (hU.mem_nhds hp) ih)
+
 end CliffordAnalysis

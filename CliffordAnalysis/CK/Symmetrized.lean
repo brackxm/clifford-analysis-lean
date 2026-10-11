@@ -1032,4 +1032,12 @@ theorem ckFueterPolynomial_triple_eq_ckFueterMonomial
     ckFueterSymmetrized_of_perm (ckFueterExponentWord_triple_perm a b c),
     ckFueterSymmetrized_triple_eq_ckFueterMonomial]
 
+/-- The product over the word of `α` is `∏ᵢ sᵢ^{αᵢ}`. -/
+theorem prod_map_ckFueterExponentWord {n : ℕ} (α : Fin n →₀ ℕ) (s : Fin n → ℝ) :
+    ((ckFueterExponentWord α).map s).prod = α.prod fun i e => s i ^ e := by
+  classical
+  rw [ckFueterExponentWord, ← Multiset.prod_coe, ← Multiset.map_coe, Multiset.coe_toList,
+    Finsupp.toMultiset_map, Finsupp.prod_toMultiset,
+    Finsupp.prod_mapDomain_index (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _)]
+
 end CliffordAnalysis

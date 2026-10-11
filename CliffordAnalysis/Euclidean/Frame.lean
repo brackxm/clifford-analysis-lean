@@ -91,4 +91,11 @@ theorem standardCliffordFrame_vec {n : ℕ} (i : Fin n) :
     (standardCliffordFrame n).vec i = standardBasisVector i :=
   rfl
 
+/-- The polar form of `Cl_{0,n}`: `polar(u, w) = −2 ∑ uᵢ wᵢ`. -/
+theorem polar_euclideanQuadraticForm_eq_sum {n : ℕ} (u w : Fin n → ℝ) :
+    QuadraticMap.polar (euclideanQuadraticForm n) u w = -2 * ∑ i, u i * w i := by
+  simp only [QuadraticMap.polar, euclideanQuadraticForm, QuadraticMap.weightedSumSquares_apply,
+    Pi.add_apply, smul_eq_mul, Finset.mul_sum, ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
 end CliffordAnalysis

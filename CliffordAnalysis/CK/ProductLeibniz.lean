@@ -18,7 +18,8 @@ boundary values.
 
 ## Main results
 
-* `polynomialPartialDerivative_mul` — the product rule for Clifford-valued polynomials.
+* the product rule for Clifford-valued polynomials, `polynomialPartialDerivative_mul`, is in
+  `Polynomial/Derivative.lean`.
 * `ckBoundaryEval_ckSpatialPartialDerivative`, `ckDirac_ckSpatialPartialDerivative` — `∂ⱼ` commutes
   with `x₀ = 0` and with `∂₀ + D`.
 * `ckSpatialPartialDerivative_ckExtension` — `∂ⱼ CK(f) = CK(∂ⱼ f)`.
@@ -33,34 +34,6 @@ noncomputable section
 namespace CliffordAnalysis
 
 variable {n : ℕ}
-
-/-- **The product rule for Clifford-valued polynomials**. -/
-theorem polynomialPartialDerivative_mul (j : Fin n) (f g : CliffordPolynomial n) :
-    polynomialPartialDerivative j (f * g) =
-      polynomialPartialDerivative j f * g + f * polynomialPartialDerivative j g := by
-  induction f using TensorProduct.inductionOn with
-  | tmul a p =>
-      induction g using TensorProduct.inductionOn with
-      | tmul b q =>
-          change polynomialPartialDerivative j
-              (CliffordPolynomial.tmul a p * CliffordPolynomial.tmul b q) =
-            polynomialPartialDerivative j (CliffordPolynomial.tmul a p) * CliffordPolynomial.tmul b q +
-              CliffordPolynomial.tmul a p * polynomialPartialDerivative j (CliffordPolynomial.tmul b q)
-          rw [polynomialPartialDerivative_tmul, polynomialPartialDerivative_tmul]
-          change polynomialPartialDerivative j ((a ⊗ₜ[ℝ] p) * (b ⊗ₜ[ℝ] q)) =
-            (a ⊗ₜ[ℝ] MvPolynomial.pderiv j p) * (b ⊗ₜ[ℝ] q) +
-              (a ⊗ₜ[ℝ] p) * (b ⊗ₜ[ℝ] MvPolynomial.pderiv j q)
-          rw [Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul,
-            Algebra.TensorProduct.tmul_mul_tmul]
-          change polynomialPartialDerivative j (CliffordPolynomial.tmul (a * b) (p * q)) = _
-          rw [polynomialPartialDerivative_tmul, MvPolynomial.pderiv_mul]
-          exact TensorProduct.tmul_add _ _ _
-      | add x y hx hy =>
-          simp only [mul_add, map_add, hx, hy]
-          abel
-  | add x y hx hy =>
-      simp only [add_mul, map_add, hx, hy]
-      abel
 
 /-- Setting `x₀ = 0` commutes with the spatial derivatives, for scalar polynomials. -/
 theorem ckBoundaryScalarEval_pderiv (j : Fin n) (p : MvPolynomial (Option (Fin n)) ℝ) :

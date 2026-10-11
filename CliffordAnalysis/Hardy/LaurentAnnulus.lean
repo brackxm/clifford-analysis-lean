@@ -948,7 +948,8 @@ theorem exists_laurent_finite_of_growth (hn : 2 ≤ n)
 
 /-- **Poles** [BDS82, 12.3.2, p. 94]: if `|f(x)| ≤ C |x|^{−e}` on the punctured ball `0 < |x| < R`, the second
 Laurent series of `f` about `0` breaks off, `B_k = 0` for `n + k > e`: with `e = n + s` the singular point is a
-pole of order at most `s`; with `e = 0`, `f` bounded, there is no singular part, as in the removability
+pole of order `s + 1` in the source's indexing (`B_k = 0` for `k ≥ s + 1`); with `e = 0`, `f`
+bounded, there is no singular part, as in the removability
 criterion [BDS82, 12.3.9, p. 98]. -/
 theorem laurent_outer_eq_zero_of_norm_le (hn : 2 ≤ n)
     {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} {R : ℝ} (hR : 0 < R)

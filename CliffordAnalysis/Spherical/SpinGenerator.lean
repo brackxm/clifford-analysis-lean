@@ -106,7 +106,7 @@ theorem ι_mul_generator (x : Fin n → ℝ) (m : Fin n) :
       -(euclideanCliffordGenerator m * ι x) - (2 * x m) • (1 : EuclideanCliffordAlgebra n) := by
   have h := CliffordAlgebra.ι_mul_ι_add_swap (Q := euclideanQuadraticForm n) x
     (standardBasisVector m)
-  rw [polar_euclideanQuadraticForm, Fintype.sum_eq_single m fun k hk => by
+  rw [polar_euclideanQuadraticForm_eq_sum, Fintype.sum_eq_single m fun k hk => by
     simp [standardBasisVector, hk], Algebra.algebraMap_eq_smul_one] at h
   change ι x * euclideanCliffordGenerator m + euclideanCliffordGenerator m * ι x = _ at h
   simp only [standardBasisVector, Pi.single_eq_same, mul_one] at h
@@ -168,7 +168,7 @@ def planeRotation (i j : Fin n) (t : ℝ) (x : EuclideanPoint n) : EuclideanPoin
 `(eᵢ, eⱼ)`-plane. -/
 theorem linearSubstMap_spinMatrix_spinRotor (hij : i ≠ j) (t : ℝ) (x : EuclideanPoint n) :
     linearSubstMap (spinMatrix (spinRotor hij t)) x = planeRotation i j t x := by
-  apply ι_injective
+  apply ι_euclidean_injective
   set c := Real.cos (t / 2)
   set S := Real.sin (t / 2)
   set B := euclideanCliffordGenerator i * euclideanCliffordGenerator j

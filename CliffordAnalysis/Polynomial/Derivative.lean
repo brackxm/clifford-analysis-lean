@@ -106,4 +106,25 @@ theorem polynomialPartialDerivative_coordinate_of_ne
     polynomialPartialDerivative i (CliffordPolynomial.coordinate j) = 0 := by
   simp [CliffordPolynomial.coordinate, MvPolynomial.pderiv_X_of_ne hji]
 
+/-- The product rule for `∂ᵢ`. -/
+theorem polynomialPartialDerivative_mul {n : ℕ} (j : Fin n) (f g : CliffordPolynomial n) :
+    polynomialPartialDerivative j (f * g) =
+      polynomialPartialDerivative j f * g + f * polynomialPartialDerivative j g := by
+  induction f using TensorProduct.inductionOn with
+  | add x y hx hy => simp only [add_mul, map_add, hx, hy]; abel
+  | tmul a p =>
+      induction g using TensorProduct.inductionOn with
+      | add x y hx hy => simp only [mul_add, map_add, hx, hy]; abel
+      | tmul b q =>
+          change polynomialPartialDerivative j ((a ⊗ₜ[ℝ] p) * (b ⊗ₜ[ℝ] q)) =
+            polynomialPartialDerivative j (CliffordPolynomial.tmul a p) * (b ⊗ₜ[ℝ] q) +
+              (a ⊗ₜ[ℝ] p) * polynomialPartialDerivative j (CliffordPolynomial.tmul b q)
+          rw [polynomialPartialDerivative_tmul, polynomialPartialDerivative_tmul,
+            Algebra.TensorProduct.tmul_mul_tmul]
+          change polynomialPartialDerivative j (CliffordPolynomial.tmul (a * b) (p * q)) = _
+          rw [polynomialPartialDerivative_tmul, MvPolynomial.pderiv_mul]
+          change _ = (a ⊗ₜ[ℝ] _) * (b ⊗ₜ[ℝ] q) + (a ⊗ₜ[ℝ] p) * (b ⊗ₜ[ℝ] _)
+          rw [Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul]
+          exact TensorProduct.tmul_add _ _ _
+
 end CliffordAnalysis

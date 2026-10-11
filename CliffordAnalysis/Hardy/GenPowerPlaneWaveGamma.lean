@@ -1,0 +1,209 @@
+/-
+Copyright (c) 2026 Michael Brackx. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Michael Brackx
+-/
+import CliffordAnalysis.Hardy.GenPowerPlaneWaveConstants
+
+/-!
+# The plane-wave constants as Gamma quotients
+
+[Som88, p. 109]; [DSS92, III.4.3, (4.17), p. 344]. The products of
+`Hardy/GenPowerPlaneWaveConstants.lean` are Gamma quotients,
+`∏_{i<k} (a + i) = Γ(a + k)/Γ(a)` (`prod_add_eq_Gamma_div`), and Legendre's duplication formula
+`Γ(s) Γ(s + 1/2) = 2^{1−2s} √π Γ(2s)` removes the half-integer shifts. For `n ≥ 2`, `α > 0` and
+`α > k − 1`, with `σ = σ(S^{n−2})`, this gives the source's final formulae
+
+`λ_k(Re t^α) = σ (1 + cos π(α − k))/2^{k+1} ·
+  Γ(α+1) Γ((α−k+1)/2) Γ((n−1)/2) / (Γ(α−k+1) Γ((α+k+n)/2))`
+  (`funkHeckeCoefficient_re_cpow_eq_Gamma`),
+`λ_{k+1}(Im t^α) = σ sin π(k − α)/2^{k+1} ·
+  Γ(α+1) Γ((α−k)/2+1) Γ((n−1)/2) / (Γ(α−k+1) Γ((α+k+n+1)/2))`
+  (`funkHeckeCoefficient_im_cpow_eq_Gamma`),
+
+Sommen's `C_k(α)` and `S_k(α)` times `σ = ω_{m−1}`. The condition `α > k − 1` keeps `Γ(α − k + 1)`
+off its poles. With the reflection formula, for `k − 1 < α < k`, Sommen's ratio
+`σ(η + 1) λ_{k+1}(Im t^α) = σ(η) λ_k(Re t^α)`, `η = α + k + n − 1`, `σ` the Beta constants of the
+generalized power integrals (`betaHalf_mul_funkHeckeCoefficient_im_cpow`, [DSS92, (4.15)]).
+
+See the reference key in `references.md`.
+-/
+
+noncomputable section
+
+open Real Set
+
+namespace CliffordAnalysis
+
+variable {n : ℕ}
+
+/-- `∏_{i<k} (a + i) = Γ(a + k)/Γ(a)` for `a > 0`. -/
+theorem prod_add_eq_Gamma_div {a : ℝ} (ha : 0 < a) (k : ℕ) :
+    ∏ i ∈ Finset.range k, (a + i) = Real.Gamma (a + k) / Real.Gamma a := by
+  induction k with
+  | zero => simp [(Real.Gamma_pos_of_pos ha).ne']
+  | succ k ih =>
+    rw [Finset.prod_range_succ, ih, show a + ((k + 1 : ℕ) : ℝ) = (a + k) + 1 by push_cast; ring,
+      Real.Gamma_add_one (by positivity)]
+    ring
+
+/-- **`λ_k(Re t^α)` as a Gamma quotient** [Som88, p. 109, `C_k(α)`; DSS92, III.4.3, (4.17), p. 344],
+`n ≥ 2`, `α > 0`, `α > k − 1`. -/
+theorem funkHeckeCoefficient_re_cpow_eq_Gamma (hn : 2 ≤ n) (k : ℕ) {α : ℝ} (hα : 0 < α)
+    (hαk : (k : ℝ) - 1 < α) :
+    funkHeckeCoefficient n k (fun t => ((t : ℂ) ^ (α : ℂ)).re) =
+      (sphereMeasure (n - 1)).real univ *
+        ((1 + Real.cos (π * (α - k))) / 2 ^ (k + 1) *
+          (Real.Gamma (α + 1) * Real.Gamma ((α - k + 1) / 2) * Real.Gamma (((n : ℝ) - 1) / 2) /
+            (Real.Gamma (α - k + 1) * Real.Gamma ((α + k + n) / 2)))) := by
+  rw [funkHeckeCoefficient_re_cpow_closedForm hn k hα]
+  have hnum : ∏ i ∈ Finset.range k, (α + 2 + 2 * i - k) =
+      2 ^ k * (Real.Gamma ((α + k) / 2 + 1) / Real.Gamma ((α - k) / 2 + 1)) := by
+    rw [Finset.prod_congr rfl (g := fun i : ℕ => 2 * ((α - k) / 2 + 1 + i)) fun i _ => by ring,
+      Finset.prod_mul_distrib, Finset.prod_const, Finset.card_range,
+      prod_add_eq_Gamma_div (by linarith) k]
+    congr 3; ring
+  have hden : ∏ i ∈ Finset.range k, (α + 1 + i) = Real.Gamma (α + k + 1) / Real.Gamma (α + 1) := by
+    rw [prod_add_eq_Gamma_div (by linarith) k]; congr 2; ring
+  rw [Finset.prod_div_distrib, hnum, hden]
+  have hcos : Real.cos (π * (α + k)) = Real.cos (π * (α - k)) := by
+    rw [show π * (α + k) = π * (α - k) + k * (2 * π) by ring, Real.cos_add_nat_mul_two_pi]
+  rw [hcos]
+  have d1 := Real.Gamma_mul_Gamma_add_half ((α + k + 1) / 2)
+  have d2 := Real.Gamma_mul_Gamma_add_half ((α - k + 1) / 2)
+  rw [show (α + k + 1) / 2 + 1 / 2 = (α + k) / 2 + 1 by ring,
+    show 2 * ((α + k + 1) / 2) = α + k + 1 by ring,
+    show (1 : ℝ) - (α + k + 1) = -α + -(k : ℝ) by ring] at d1
+  rw [show (α - k + 1) / 2 + 1 / 2 = (α - k) / 2 + 1 by ring,
+    show 2 * ((α - k + 1) / 2) = α - k + 1 by ring,
+    show (1 : ℝ) - (α - k + 1) = -α + (k : ℝ) by ring] at d2
+  have h2 : (0 : ℝ) < 2 := by norm_num
+  rw [Real.rpow_add h2, Real.rpow_neg h2.le (k : ℝ), Real.rpow_natCast] at d1
+  rw [Real.rpow_add h2, Real.rpow_natCast] at d2
+  have hP : 0 < (2 : ℝ) ^ (-α) := Real.rpow_pos_of_pos h2 _
+  have hQ : 0 < (2 : ℝ) ^ k := by positivity
+  have g1 := Real.Gamma_pos_of_pos (show 0 < (α + k + 1) / 2 by positivity)
+  have g3 := Real.Gamma_pos_of_pos (show 0 < (α - k) / 2 + 1 by linarith)
+  have g4 := Real.Gamma_pos_of_pos (show 0 < (α - k + 1) / 2 by linarith)
+  have gk := Real.Gamma_pos_of_pos (show 0 < α + k + 1 by positivity)
+  have gαk := Real.Gamma_pos_of_pos (show 0 < α - k + 1 by linarith)
+  have ga := Real.Gamma_pos_of_pos (show 0 < α + 1 by linarith)
+  have gd := Real.Gamma_pos_of_pos (show 0 < (α + k + n) / 2 by positivity)
+  have hs : 0 < √π := Real.sqrt_pos.2 Real.pi_pos
+  have e2 : Real.Gamma ((α + k) / 2 + 1) =
+      Real.Gamma (α + k + 1) * (2 ^ (-α) * (2 ^ k)⁻¹) * √π / Real.Gamma ((α + k + 1) / 2) := by
+    rw [eq_div_iff g1.ne', mul_comm, d1]
+  have e4 : Real.Gamma ((α - k + 1) / 2) =
+      Real.Gamma (α - k + 1) * (2 ^ (-α) * 2 ^ k) * √π / Real.Gamma ((α - k) / 2 + 1) := by
+    rw [eq_div_iff g3.ne', d2]
+  rw [e2, e4]
+  field_simp
+  ring
+
+/-- **`λ_{k+1}(Im t^α)` as a Gamma quotient** [Som88, p. 109, `S_k(α)`; DSS92, III.4.3, (4.17),
+p. 344], `n ≥ 2`, `α > 0`, `α > k − 1`. -/
+theorem funkHeckeCoefficient_im_cpow_eq_Gamma (hn : 2 ≤ n) (k : ℕ) {α : ℝ} (hα : 0 < α)
+    (hαk : (k : ℝ) - 1 < α) :
+    funkHeckeCoefficient n (k + 1) (fun t => ((t : ℂ) ^ (α : ℂ)).im) =
+      (sphereMeasure (n - 1)).real univ *
+        (Real.sin (π * (k - α)) / 2 ^ (k + 1) *
+          (Real.Gamma (α + 1) * Real.Gamma ((α - k) / 2 + 1) * Real.Gamma (((n : ℝ) - 1) / 2) /
+            (Real.Gamma (α - k + 1) * Real.Gamma ((α + k + n + 1) / 2)))) := by
+  rw [funkHeckeCoefficient_im_cpow_closedForm hn k hα]
+  have hnum : ∏ i ∈ Finset.range k, (α + 1 + 2 * i - k) =
+      2 ^ k * (Real.Gamma ((α + k + 1) / 2) / Real.Gamma ((α - k + 1) / 2)) := by
+    rw [Finset.prod_congr rfl (g := fun i : ℕ => 2 * ((α - k + 1) / 2 + i)) fun i _ => by ring,
+      Finset.prod_mul_distrib, Finset.prod_const, Finset.card_range,
+      prod_add_eq_Gamma_div (by linarith) k]
+    congr 3; ring
+  have hden : ∏ i ∈ Finset.range k, (α + 1 + i) = Real.Gamma (α + k + 1) / Real.Gamma (α + 1) := by
+    rw [prod_add_eq_Gamma_div (by linarith) k]; congr 2; ring
+  rw [Finset.prod_div_distrib, hnum, hden]
+  have hsin : Real.sin (π * (k - α)) = -Real.sin (π * (α + k)) := by
+    rw [show π * (k - α) = -(π * (α + k)) + k * (2 * π) by ring, Real.sin_add_nat_mul_two_pi,
+      Real.sin_neg]
+  rw [hsin, show (α + k + 2) / 2 = (α + k) / 2 + 1 by ring]
+  have d1 := Real.Gamma_mul_Gamma_add_half ((α + k + 1) / 2)
+  have d2 := Real.Gamma_mul_Gamma_add_half ((α - k + 1) / 2)
+  rw [show (α + k + 1) / 2 + 1 / 2 = (α + k) / 2 + 1 by ring,
+    show 2 * ((α + k + 1) / 2) = α + k + 1 by ring,
+    show (1 : ℝ) - (α + k + 1) = -α + -(k : ℝ) by ring] at d1
+  rw [show (α - k + 1) / 2 + 1 / 2 = (α - k) / 2 + 1 by ring,
+    show 2 * ((α - k + 1) / 2) = α - k + 1 by ring,
+    show (1 : ℝ) - (α - k + 1) = -α + (k : ℝ) by ring] at d2
+  have h2 : (0 : ℝ) < 2 := by norm_num
+  rw [Real.rpow_add h2, Real.rpow_neg h2.le (k : ℝ), Real.rpow_natCast] at d1
+  rw [Real.rpow_add h2, Real.rpow_natCast] at d2
+  have hP : 0 < (2 : ℝ) ^ (-α) := Real.rpow_pos_of_pos h2 _
+  have hQ : 0 < (2 : ℝ) ^ k := by positivity
+  have g1 := Real.Gamma_pos_of_pos (show 0 < (α + k + 1) / 2 by positivity)
+  have g3 := Real.Gamma_pos_of_pos (show 0 < (α - k) / 2 + 1 by linarith)
+  have g4 := Real.Gamma_pos_of_pos (show 0 < (α - k + 1) / 2 by linarith)
+  have gk := Real.Gamma_pos_of_pos (show 0 < α + k + 1 by positivity)
+  have gαk := Real.Gamma_pos_of_pos (show 0 < α - k + 1 by linarith)
+  have ga := Real.Gamma_pos_of_pos (show 0 < α + 1 by linarith)
+  have gd := Real.Gamma_pos_of_pos (show 0 < (α + k + n + 1) / 2 by positivity)
+  have hs : 0 < √π := Real.sqrt_pos.2 Real.pi_pos
+  have e2 : Real.Gamma ((α + k) / 2 + 1) =
+      Real.Gamma (α + k + 1) * (2 ^ (-α) * (2 ^ k)⁻¹) * √π / Real.Gamma ((α + k + 1) / 2) := by
+    rw [eq_div_iff g1.ne', mul_comm, d1]
+  have e4 : Real.Gamma ((α - k) / 2 + 1) =
+      Real.Gamma (α - k + 1) * (2 ^ (-α) * 2 ^ k) * √π / Real.Gamma ((α - k + 1) / 2) := by
+    rw [eq_div_iff g4.ne', mul_comm, d2]
+  rw [e2, e4]
+  field_simp
+  ring
+
+/-- **Sommen's ratio of the plane-wave constants** [Som88, p. 109; DSS92, III.4.3, Remarks 4.3.2
+(1), (4.15), pp. 343, 345], `n ≥ 2`, `0 < α`, `k − 1 < α < k`: with `η = α + k + n − 1` and the
+Beta constants `σ(β) = Γ((β+1)/2) Γ(a − (β+1)/2)/(2Γ(a))`, `a = (n + 1)/2 + k`, of
+`Hardy/GenPowerIntegral.lean`, `σ(η + 1) λ_{k+1}(Im t^α) = σ(η) λ_k(Re t^α)`, the source's
+`C_k(α)/S_k(α) = σ_{m,k}(η + 1)/σ_{m,k}(η)`: the Gamma quotients and the reflection formula
+`Γ(z) Γ(1 − z) = π/sin πz`. -/
+theorem betaHalf_mul_funkHeckeCoefficient_im_cpow (hn : 2 ≤ n) (k : ℕ) {α : ℝ} (hα : 0 < α)
+    (hαk : (k : ℝ) - 1 < α) (hαk' : α < k) :
+    betaHalf (α + k + n) (((n : ℝ) + 1) / 2 + k) *
+        funkHeckeCoefficient n (k + 1) (fun t => ((t : ℂ) ^ (α : ℂ)).im) =
+      betaHalf (α + k + n - 1) (((n : ℝ) + 1) / 2 + k) *
+        funkHeckeCoefficient n k (fun t => ((t : ℂ) ^ (α : ℂ)).re) := by
+  rw [funkHeckeCoefficient_im_cpow_eq_Gamma hn k hα hαk,
+    funkHeckeCoefficient_re_cpow_eq_Gamma hn k hα hαk]
+  simp only [betaHalf]
+  rw [show ((n : ℝ) + 1) / 2 + k - (α + k + n + 1) / 2 = (k - α) / 2 by ring,
+    show (α + k + n - 1 + 1) / 2 = (α + k + n) / 2 by ring,
+    show ((n : ℝ) + 1) / 2 + k - (α + k + n) / 2 = (k - α + 1) / 2 by ring]
+  set z : ℝ := (k - α) / 2 with hz
+  have hz0 : 0 < z := by simp only [z]; linarith
+  have hz1 : z < 1 / 2 := by simp only [z]; linarith
+  have r1 := Real.Gamma_mul_Gamma_one_sub z
+  have r2 := Real.Gamma_mul_Gamma_one_sub (z + 1 / 2)
+  rw [show 1 - z = (α - k) / 2 + 1 by simp only [z]; ring] at r1
+  rw [show 1 - (z + 1 / 2) = (α - k + 1) / 2 by simp only [z]; ring,
+    show π * (z + 1 / 2) = π * z + π / 2 by ring, Real.sin_add_pi_div_two] at r2
+  rw [show (k - α + 1) / 2 = z + 1 / 2 by simp only [z]; ring]
+  have hs : 0 < Real.sin (π * z) :=
+    Real.sin_pos_of_pos_of_lt_pi (by positivity) (by nlinarith [Real.pi_pos])
+  have hc : 0 < Real.cos (π * z) :=
+    Real.cos_pos_of_mem_Ioo ⟨by nlinarith [Real.pi_pos], by nlinarith [Real.pi_pos]⟩
+  have hsin : Real.sin (π * (k - α)) = 2 * Real.sin (π * z) * Real.cos (π * z) := by
+    rw [show π * (k - α) = 2 * (π * z) by simp only [z]; ring, Real.sin_two_mul]
+  have hcos : 1 + Real.cos (π * (α - k)) = 2 * Real.cos (π * z) ^ 2 := by
+    rw [show π * (α - k) = -(2 * (π * z)) by simp only [z]; ring, Real.cos_neg, Real.cos_two_mul]
+    ring
+  rw [hsin, hcos]
+  have g1 := Real.Gamma_pos_of_pos hz0
+  have g2 := Real.Gamma_pos_of_pos (show 0 < z + 1 / 2 by linarith)
+  have g3 := Real.Gamma_pos_of_pos (show 0 < (α - k) / 2 + 1 by linarith)
+  have g4 := Real.Gamma_pos_of_pos (show 0 < (α - k + 1) / 2 by linarith)
+  have e3 : Real.Gamma ((α - k) / 2 + 1) = π / Real.sin (π * z) / Real.Gamma z := by
+    rw [eq_div_iff g1.ne', mul_comm, r1]
+  have e4 : Real.Gamma ((α - k + 1) / 2) = π / Real.cos (π * z) / Real.Gamma (z + 1 / 2) := by
+    rw [eq_div_iff g2.ne', mul_comm, r2]
+  rw [e3, e4]
+  have ga := Real.Gamma_pos_of_pos (show 0 < ((n : ℝ) + 1) / 2 + k by positivity)
+  have gαk := Real.Gamma_pos_of_pos (show 0 < α - k + 1 by linarith)
+  have gd := Real.Gamma_pos_of_pos (show 0 < (α + k + n) / 2 by positivity)
+  have gd' := Real.Gamma_pos_of_pos (show 0 < (α + k + n + 1) / 2 by positivity)
+  field_simp
+
+end CliffordAnalysis

@@ -763,7 +763,8 @@ theorem exists_sub_eq_of_cocycle (hn : 2 ≤ n + 1) {ι : Type*} {U : ι → Set
 /-- **Mittag-Leffler's theorem on an open set** [BDS82, 21.5, p. 168], `n + 1 ≥ 2`: for `S ⊆ Ω` without accumulation
 point in the open `Ω` and `Gₐ` monogenic off `a ∈ S`, some `f` monogenic on `Ω ∖ S` has `f = Gₐ + hₐ` near each `a`,
 `hₐ` monogenic on a ball about `a`: the cocycle `g₀ₐ = −Gₐ` on the cover of `Ω` by `Ω ∖ S` and disjoint balls about the
-points of `S` (`exists_sub_eq_of_cocycle`). The source takes `Ω = ℝ^{n+1}`, done as `exists_mittagLeffler`. -/
+points of `S` (`exists_sub_eq_of_cocycle`). The source takes `Ω = ℝ^{n+1}`, done as
+`exists_smoothMonogenicOnNhd_eq_add_of_forall_not_accPt`. -/
 theorem exists_smoothMonogenicOnNhd_eq_add_of_discrete (hn : 2 ≤ n + 1) {Ω S : Set (EuclideanPoint (n + 1))}
     (hΩ : IsOpen Ω) (hSΩ : S ⊆ Ω) (hS : ∀ x ∈ Ω, ∃ r > 0, ball x r ∩ S ⊆ {x})
     {G : EuclideanPoint (n + 1) → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}

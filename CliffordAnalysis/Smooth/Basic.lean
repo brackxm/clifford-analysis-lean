@@ -78,4 +78,20 @@ def gaussian {n : ℕ} (x : EuclideanPoint n) : ℝ :=
 /-- The Gaussian is positive. -/
 theorem gaussian_pos {n : ℕ} (x : EuclideanPoint n) : 0 < gaussian x := Real.exp_pos _
 
+open Filter Topology Set in
+theorem nhdsWithin_fst_pos_neBot {n : ℕ} (x : EuclideanPoint n) :
+    (𝓝[{p : ℝ × EuclideanPoint n | 0 < p.1}] (0, x)).NeBot := by
+  refine mem_closure_iff_nhdsWithin_neBot.1 ?_
+  have : {p : ℝ × EuclideanPoint n | 0 < p.1} = Ioi 0 ×ˢ univ := by ext; simp
+  rw [this, closure_prod_eq, closure_Ioi, closure_univ]
+  exact ⟨Set.mem_Ici.2 le_rfl, mem_univ _⟩
+
+open Filter Topology Set in
+theorem nhdsWithin_fst_neg_neBot {n : ℕ} (x : EuclideanPoint n) :
+    (𝓝[{p : ℝ × EuclideanPoint n | p.1 < 0}] (0, x)).NeBot := by
+  refine mem_closure_iff_nhdsWithin_neBot.1 ?_
+  have : {p : ℝ × EuclideanPoint n | p.1 < 0} = Iio 0 ×ˢ univ := by ext; simp
+  rw [this, closure_prod_eq, closure_Iio, closure_univ]
+  exact ⟨Set.mem_Iic.2 le_rfl, mem_univ _⟩
+
 end CliffordAnalysis

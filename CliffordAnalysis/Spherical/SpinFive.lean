@@ -124,7 +124,7 @@ theorem mem_spinGroup_five_iff (x : EuclideanCliffordAlgebra 5) :
     rintro rfl
     rw [mul_zero] at hss
     exact zero_ne_one hss
-  rcases det_eq_one_or_neg_one B with hdet | hdet
+  rcases det_orthogonalGroup_eq_one_or B with hdet | hdet
   · -- a rotation: `x = ±t`, `t ∈ Spin(5)`
     obtain ⟨t, ht⟩ := exists_spinOrthogonal_eq B hdet
     have hrowt : ∀ j, (t : EuclideanCliffordAlgebra 5) * 𝔢 j * star (t : EuclideanCliffordAlgebra 5) =

@@ -24,9 +24,10 @@ the Weierstrass theorem for series (`smoothDirac_eqOn_zero_of_tendstoLocallyUnif
 terms being inversions of monogenic polynomials (`outerTerm_eq_smoothInversion`), and the outer
 sum vanishes at infinity like `|x|^{−n}` (`exists_laurent_split`).
 
-With the splitting, the adjoint `f̃` of 13.12 is right monogenic in the inverted annulus
-`1/R₂ < |u| < 1/R₁` without further hypotheses (`exists_hasSum_adjoint_annulus`, through
-`exists_hasSum_adjoint`).
+With the splitting, the weighted sum of `exists_hasSum_adjoint`, a variant of the adjoint `f̃` of
+13.12 with the weights on `(I* ·)‾`, is right monogenic in the inverted annulus
+`1/R₂ < |u| < 1/R₁` without further hypotheses (`exists_hasSum_adjoint_annulus`); the source's
+`f̃` itself is `(I* f)‾` (`Hardy/SphericalTransformAdjoint.lean`).
 -/
 
 noncomputable section
@@ -264,9 +265,10 @@ theorem exists_laurent_split (hn : 2 ≤ n)
 
 /-- **The adjoint of a monogenic function in an annulus** [BDS82, 13.12, Definition and the remark
 after it, pp. 107–108], `n + 1 ≥ 3`: for `f` monogenic of class `C¹` in `R₁ < |x| < R₂`, split
-`f = f₁ + f₂` into its Laurent parts (`exists_laurent_split`); the adjoint
-`f̃ = ∑ₖ (n − 1)/(n + 2k − 1) s(Pₖ f₁) + ∑ₖ (n − 1)/(n + 2k − 1) s(I* Bₖ)` converges on the inverted
-annulus `1/R₂ < |u| < 1/R₁` to a right monogenic function (`exists_hasSum_adjoint`). -/
+`f = f₁ + f₂` into its Laurent parts (`exists_laurent_split`); the weighted sum
+`∑ₖ (n − 1)/(n + 2k − 1) s(Pₖ f₁) + ∑ₖ (n − 1)/(n + 2k − 1) s(I* Bₖ)`, `s = (I* ·)‾`, a variant of
+the source's `f̃` (which is `(I* f)‾`), converges on the inverted annulus `1/R₂ < |u| < 1/R₁` to a
+right monogenic function (`exists_hasSum_adjoint`). -/
 theorem exists_hasSum_adjoint_annulus (hn : 2 ≤ n)
     {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} {R₁ R₂ : ℝ} (h1 : 0 < R₁)
     (h12 : R₁ < R₂) (hf : CliffordContDiffOn 1 f (euclideanAnnulus 0 R₁ R₂))

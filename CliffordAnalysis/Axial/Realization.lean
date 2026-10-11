@@ -87,12 +87,6 @@ theorem ckRealize_timePow (a : ℕ) (p : ℝ × EuclideanPoint n) :
   rw [ckRealize_tmul, map_pow, MvPolynomial.eval_X]
   rfl
 
-/-- `x²ᵏ = (−|x|²)ᵏ`. -/
-theorem ι_pow_even (x : EuclideanPoint n) (k : ℕ) :
-    CliffordAlgebra.ι (euclideanQuadraticForm n) x ^ (2 * k) =
-      (-euclideanSqNorm x) ^ k • (1 : EuclideanCliffordAlgebra n) := by
-  rw [pow_mul, sq, ι_mul_ι_self, smul_pow, one_pow]
-
 /-- `x²ᵏ⁺¹ = (−|x|²)ᵏ x`. -/
 theorem ι_pow_odd (x : EuclideanPoint n) (k : ℕ) :
     CliffordAlgebra.ι (euclideanQuadraticForm n) x ^ (2 * k + 1) =

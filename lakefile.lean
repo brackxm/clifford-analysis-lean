@@ -11,7 +11,7 @@ package «clifford-analysis-lean» where
 
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @
-    "1e043bcd56469cb8cf2bdcddfd3c943dd691ad6d"
+    "d13f23b723b8a846827a245b89c10fc7d3f11612"
 
 @[default_target]
 lean_lib CliffordAnalysis where

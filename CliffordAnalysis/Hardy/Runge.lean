@@ -44,7 +44,9 @@ functions monogenic off finitely many points of any set meeting each bounded com
 * `exists_norm_sub_lt_of_isOpen_of_mem_connectedComponentIn` — **Runge (iv)** [BDS82, 18.12]: on an open `Ω`, poles in
   the bounded components of `ℝ^{n+1} ∖ Ω`; `exists_polynomialMonogenic_norm_sub_lt_of_isOpen`,
   `…_of_isPreconnected` — the monogenic polynomials are dense in `M(Ω)` when `ℝ^{n+1} ∖ Ω` has no bounded component,
-  in particular when it is connected and unbounded [BDS82, 18.13–18.14].
+  in particular when it is connected and unbounded [BDS82, 18.13–18.14];
+  `exists_polynomialMonogenic_norm_sub_lt_of_exhaustion` — and for `Ω` simply connected, an increasing union of
+  compact sets with connected complements [BDS82, 18.15].
 
 ## The argument
 
@@ -1302,5 +1304,33 @@ theorem exists_norm_sub_lt_of_tendsto (hn : 2 ≤ n + 1) {K : Set 𝔼} (hK : Is
           norm_sub_le_norm_sub_add_norm_sub _ _ _
     _ < ε / 2 + ε / 2 := add_lt_add h1 h2
     _ = ε := add_halves ε
+
+/-- **The monogenic polynomials are dense in `M(Ω)` for `Ω` simply connected** [BDS82, 18.15,
+p. 157], `n + 1 ≥ 2`, in the source's sense: `Ω = ⋃ⱼ Hⱼ` with `Hⱼ` compact, `ℝ^{n+1} ∖ Hⱼ`
+connected and `Hⱼ` inside the interior of `Hⱼ₊₁`. A compact `K ⊆ Ω` lies in some `Hⱼ₊₁`, and
+Runge's theorem applies there
+(`exists_polynomialMonogenic_norm_sub_lt_of_isPreconnected_compl`). -/
+theorem exists_polynomialMonogenic_norm_sub_lt_of_exhaustion (hn : 2 ≤ n + 1) {H : ℕ → Set 𝔼}
+    (hH : ∀ j, IsCompact (H j)) (hHc : ∀ j, IsPreconnected (H j)ᶜ)
+    (hHi : ∀ j, H j ⊆ interior (H (j + 1)))
+    {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
+    (hf : CliffordContDiffOn 1 f (𝔢 '' ⋃ j, H j)) (hD : EqOn (smoothDirac f) 0 (𝔢 '' ⋃ j, H j))
+    {K : Set 𝔼} (hK : IsCompact K) (hKΩ : K ⊆ ⋃ j, H j) {ε : ℝ} (hε : 0 < ε) :
+    ∃ P : CliffordPolynomial (n + 1), PolynomialMonogenic P ∧ ∀ x ∈ K,
+      ‖cliffordCoordinatesL2 f x - cliffordCoordinatesL2 (cliffordPolynomialRealize (n + 1) P) x‖ < ε := by
+  have hmono : Monotone fun j => interior (H (j + 1)) := by
+    refine monotone_nat_of_le_succ fun j => interior_mono ?_
+    exact (hHi (j + 1)).trans interior_subset
+  have hU : (⋃ j, H j) = ⋃ j, interior (H (j + 1)) := by
+    refine Subset.antisymm (iUnion_subset fun j => (hHi j).trans (subset_iUnion
+      (fun j => interior (H (j + 1))) j)) (iUnion_subset fun j => ?_)
+    exact interior_subset.trans (subset_iUnion H (j + 1))
+  have hΩ : IsOpen (⋃ j, H j) := by rw [hU]; exact isOpen_iUnion fun j => isOpen_interior
+  obtain ⟨j, hj⟩ := hK.elim_directed_cover _ (fun j => isOpen_interior) (hU ▸ hKΩ)
+    hmono.directed_le
+  obtain ⟨P, hP, hPK⟩ := exists_polynomialMonogenic_norm_sub_lt_of_isPreconnected_compl hn
+    (hH (j + 1)) (hHc (j + 1)) ((𝔢).toHomeomorph.isOpenMap _ hΩ)
+    (fun x hx => mem_image_of_mem _ (subset_iUnion H (j + 1) hx)) hf hD hε
+  exact ⟨P, hP, fun x hx => hPK x (interior_subset (hj hx))⟩
 
 end CliffordAnalysis

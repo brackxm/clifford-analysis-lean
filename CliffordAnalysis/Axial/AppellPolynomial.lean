@@ -39,8 +39,9 @@ For `n ≥ 1`:
   `CK/FueterSce.lean`.
 
 The source writes `Q_k = ∑_j T_j^k x̄^{k−j} xʲ` in the paravector `x = x₀ + x` and its conjugate,
-with Pochhammer coefficients `T_j^k`; that form, and the identity `∑_j T_j^k = 1`, are not
-formalized. The polynomial is the same: both are axial, monogenic and `x₀ᵏ` on the axis.
+with Pochhammer coefficients `T_j^k`; as printed it is not monogenic for any `k ≥ 1`, and with the
+bars exchanged it is this `Q_k` (`Axial/AppellPrinted.lean` for `k = 1`,
+`Axial/AppellPochhammer.lean` for every `k`).
 -/
 
 noncomputable section

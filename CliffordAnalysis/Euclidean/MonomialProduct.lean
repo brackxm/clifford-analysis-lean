@@ -293,4 +293,26 @@ theorem involute_euclideanCliffordMonomial (s : Finset (Fin n)) :
   rw [h, ← List.map_map, List.prod_map_neg, List.length_map, Finset.length_sort,
     Algebra.smul_def, map_pow, map_neg, map_one]
 
+/-- **`ι` is injective** on `ℝⁿ`: the generators are the basis vectors indexed by the singletons. -/
+theorem ι_euclidean_injective {n : ℕ} : Function.Injective (CliffordAlgebra.ι (euclideanQuadraticForm n)) := by
+  classical
+  have hcoord : ∀ (v : Fin n → ℝ) (j : Fin n),
+      (euclideanCliffordBasis n).repr
+        (CliffordAlgebra.ι (euclideanQuadraticForm n) v) {j} = v j := by
+    intro v j
+    rw [ι_eq_sum_smul_generator, map_sum]
+    have hb : ∀ i : Fin n, CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) =
+        euclideanCliffordBasis n {i} := fun i => by
+      rw [euclideanCliffordBasis_eq_monomial, euclideanCliffordMonomial_singleton]
+    simp only [hb, map_smul, Module.Basis.repr_self, Finsupp.coe_finsetSum,
+      Finset.sum_apply, Finsupp.smul_single, smul_eq_mul, mul_one]
+    rw [Finset.sum_eq_single j]
+    · simp
+    · intro i _ hij
+      simp [Finset.singleton_inj, hij]
+    · simp
+  intro v w hvw
+  funext j
+  rw [← hcoord v j, ← hcoord w j, hvw]
+
 end CliffordAnalysis

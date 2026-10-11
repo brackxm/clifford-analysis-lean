@@ -20,7 +20,7 @@ derivatives `∂_{i₁} ⋯ ∂_{iₖ} E`.
 * `tendsto_cliffordCoordinates_cocompact_of_isOuterSphericalMonogenic` — outer spherical monogenics vanish at infinity.
 * `laurentKernel_eq_sum_iteratedFDeriv` — `qₖ(u, y) = ∑ᵢ (∏ⱼ −u_{iⱼ})/k! ∂_{i₁} ⋯ ∂_{iₖ} E(y)`.
 * `isOuterSphericalMonogenic_cauchyKernelPartial` — conversely the `∂_{i₁} ⋯ ∂_{iₖ} E c` are outer spherical monogenics
-  of order `k` [BDS82, 12.1.5], through `SmoothMonogenicOnNhd.smoothPartial` (derivatives of monogenic functions are
+  of order `k` [BDS82, 12.1.5], through `smoothMonogenicOnNhd_smoothPartial` (derivatives of monogenic functions are
   monogenic) and the homogeneity `iteratedFDeriv_cliffordCoordinatesL2_cauchyKernel_smul`; so
   `outerSphericalMonogenicSubmodule_eq_span_cauchyKernelPartial`: `M⁻(k) = span {∂_{i₁} ⋯ ∂_{iₖ} E c}`.
 * `smoothRightMonogenicOnNhd_cauchyKernelPartial_one` — the `∂_{i₁} ⋯ ∂_{iₖ} E` are right monogenic too, by reversion
@@ -397,31 +397,6 @@ theorem exists_eq_sum_cauchyKernelPartial_of_isOuterSphericalMonogenic (hn : 1 �
 
 /-! ### The derivatives of the Cauchy kernel are outer spherical monogenics -/
 
-/-- **Coordinate derivatives of monogenic functions are monogenic** on an open set: `D ∂ᵢ f = ∂ᵢ D f = 0`, through a
-globally smooth function agreeing with `f` near each point (`CliffordSmoothOn.exists_cliffordSmooth_eventuallyEq`). -/
-theorem SmoothMonogenicOnNhd.smoothPartial {m : ℕ} {f : EuclideanPoint m → EuclideanCliffordAlgebra m}
-    {Ω : Set (EuclideanPoint m)} (hf : SmoothMonogenicOnNhd f Ω) (hΩ : IsOpen Ω) (i : Fin m) :
-    SmoothMonogenicOnNhd (CliffordAnalysis.smoothPartial i f) Ω := by
-  obtain ⟨hs, hD⟩ := (smoothMonogenicOnNhd_iff_of_isOpen hΩ).1 hf
-  refine (smoothMonogenicOnNhd_iff_of_isOpen hΩ).2 ⟨hs.smoothPartial hΩ i, fun x hx => ?_⟩
-  obtain ⟨g, hg, hfg⟩ := hs.exists_cliffordSmooth_eventuallyEq hΩ hx
-  have hpart : CliffordAnalysis.smoothPartial i f =ᶠ[𝓝 x] CliffordAnalysis.smoothPartial i g := by
-    filter_upwards [hfg.eventuallyEq_nhds] with y hy using smoothPartial_congr_of_eventuallyEq i hy
-  have hDg : smoothDirac g =ᶠ[𝓝 x] fun _ => 0 := by
-    filter_upwards [hfg.eventuallyEq_nhds, hΩ.mem_nhds hx] with y hy hyΩ
-    rw [← smoothDirac_congr_of_eventuallyEq hy]
-    exact hD hyΩ
-  rw [smoothDirac_congr_of_eventuallyEq hpart]
-  have h1 : smoothDirac (CliffordAnalysis.smoothPartial i g) = CliffordAnalysis.smoothPartial i (smoothDirac g) := by
-    rw [smoothPartial_smoothDirac i hg]
-    funext y
-    simp only [smoothDirac]
-    exact Finset.sum_congr rfl fun j _ => by rw [smoothPartial_comm j i hg]
-  rw [h1, smoothPartial_congr_of_eventuallyEq i hDg]
-  simp [CliffordAnalysis.smoothPartial]
-  rfl
-
-
 /-- Iterated coordinate derivatives `∂_{i₀} ∂_{i₁} ⋯ ∂_{i_{k−1}} f`. -/
 def smoothPartialIter {m : ℕ} : {k : ℕ} → (Fin k → Fin m) → (EuclideanPoint m → EuclideanCliffordAlgebra m) →
     EuclideanPoint m → EuclideanCliffordAlgebra m
@@ -440,7 +415,7 @@ theorem SmoothMonogenicOnNhd.smoothPartialIter {m k : ℕ} {f : EuclideanPoint m
     ∀ i : Fin k → Fin m, SmoothMonogenicOnNhd (CliffordAnalysis.smoothPartialIter i f) Ω := by
   induction k with
   | zero => intro i; exact hf
-  | succ k ih => intro i; exact (ih (Fin.tail i)).smoothPartial hΩ (i 0)
+  | succ k ih => intro i; exact smoothMonogenicOnNhd_smoothPartial (ih (Fin.tail i)) hΩ (i 0)
 
 /-- **Iterated coordinate derivatives are the iterated derivative on the basis vectors**, on an open set where `f` is
 smooth. -/

@@ -1047,7 +1047,7 @@ theorem exists_sum_fundamentalSolution_mul_approx {K : Set (EuclideanPoint (n + 
 
 /-! ## The Teodorescu transform -/
 
-/-- **The Teodorescu transform solves `D f = g`** [BDS82, 19.6, p. 164]: for `g` of class `C¹` with compact support,
+/-- **The Teodorescu transform solves `D f = g`** [BDS82, 19.6, p. 165]: for `g` of class `C¹` with compact support,
 `T g(x) = ∫ E(t) g(x − t) dt` is of class `C¹` and `D (T g) = g`. Tested against a smooth scalar `φ`: integration by
 parts, `φ = (φ D) ⋆ E` (`cliffordCoordinates_eq_integral_smoothRightDirac_mul_fundamentalSolution`) and Fubini give
 `∫ φ D(T g) = ∫ φ g`. -/
@@ -1357,7 +1357,7 @@ theorem smoothDirac_teodorescu {g : EuclideanPoint (n + 1) → EuclideanClifford
   simp only [smul_sub]
   rw [integral_sub hintφD hintφG, hlhs, hrhs, neg_neg, sub_self]
 
-/-- **The right Teodorescu transform solves `f D = g`** [BDS82, 19.6, p. 164]: for `g` of class `C¹` with compact
+/-- **The right Teodorescu transform solves `f D = g`** [BDS82, 19.6, p. 165]: for `g` of class `C¹` with compact
 support, `x ↦ ∫ g(x − t) E(t) dt` is of class `C¹` and its right Dirac derivative is `g`; by reversion from
 `smoothDirac_teodorescu`, `Ẽ = E`. -/
 theorem smoothRightDirac_teodorescu {g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
@@ -1412,7 +1412,7 @@ theorem smoothRightDirac_teodorescu {g : EuclideanPoint (n + 1) → EuclideanCli
   rw [smoothRightDirac_apply_eq_reverse hd, hu, smoothReverse_smoothReverse, hTD x]
   exact CliffordAlgebra.reverse_reverse _
 
-/-- **`D f = g` is solvable near a compact set** [BDS82, 19.6, p. 164]: for `g` of class `C¹` on an open `U ⊇ K`,
+/-- **`D f = g` is solvable near a compact set** [BDS82, 19.6, p. 165]: for `g` of class `C¹` on an open `U ⊇ K`,
 `K` compact, there are an open `V` with `K ⊆ V ⊆ U` and `f` of class `C¹` on the whole space with `D f = g` on `V`:
 the Teodorescu transform (`smoothDirac_teodorescu`) of `φ g`, for a cutoff `φ` equal to `1` on `V`. -/
 theorem exists_smoothDirac_eq_of_compact {K : Set (EuclideanPoint (n + 1))} (hK : IsCompact K)
@@ -2026,7 +2026,7 @@ theorem eq_zero_of_integral_mul_fundamentalSolution_eq_zero
 
 /-! ## The Teodorescu transform over a domain -/
 
-/-- **The Teodorescu transform over a domain, as regular as the data** [BDS82, 19.6, p. 164], `n + 1 ≥ 2`: for `g`
+/-- **The Teodorescu transform over a domain, as regular as the data** [BDS82, 19.6, p. 165], `n + 1 ≥ 2`: for `g`
 of class `C¹` on an open `Ω` and integrable there, `f(x) = ∫_Ω E(x − y) g(y) dy` has `D f = g` on `Ω`, and is of class
 `C^m` on `Ω` whenever `g` is. Near `x₀ ∈ Ω`, a cutoff `φ`, `1` near `x₀` and supported in `Ω`, splits `f` into the
 transform of `φ g` (`smoothDirac_teodorescu`, `cliffordContDiffOn_teodorescu`) and the Cauchy integral of
@@ -2178,7 +2178,7 @@ theorem smoothDirac_integral_fundamentalSolution_mul_indicator_regular (hn : 2 �
     rw [smoothDirac_congr_of_eventuallyEq hev, smoothDirac_add_apply hdA hdB, hAD x₀ hxW, hBD hxW]
     simp
 
-/-- **The Teodorescu transform over a domain** [BDS82, 19.6, p. 164], `n + 1 ≥ 2`: for `g` of class `C¹` on an open
+/-- **The Teodorescu transform over a domain** [BDS82, 19.6, p. 165], `n + 1 ≥ 2`: for `g` of class `C¹` on an open
 `Ω` and integrable there, `f(x) = ∫_Ω E(x − y) g(y) dy` is of class `C¹` on `Ω` with `D f = g` there
 (`smoothDirac_integral_fundamentalSolution_mul_indicator_regular` with `m = 1`). -/
 theorem smoothDirac_integral_fundamentalSolution_mul_indicator (hn : 2 ≤ n + 1) {Ω : Set (EuclideanPoint (n + 1))}
@@ -2212,7 +2212,7 @@ theorem smoothMonogenicOnNhd_integral_fundamentalSolution_mul_indicator (hn : 2 
   exact tendsto_integral_fundamentalSolution_mul_cocompact hn hi
     (hΩb.subset Set.support_indicator_subset)
 
-/-- **The right Teodorescu transform over a domain** [BDS82, 19.6, p. 164], `n + 1 ≥ 2`: for `g` of class `C¹` on an
+/-- **The right Teodorescu transform over a domain** [BDS82, 19.6, p. 165], `n + 1 ≥ 2`: for `g` of class `C¹` on an
 open `Ω` and integrable there, `f(x) = ∫_Ω g(y) E(x − y) dy` is of class `C¹` on `Ω` with `f D = g` there; by
 reversion from `smoothDirac_integral_fundamentalSolution_mul_indicator`, `Ẽ = E`. -/
 theorem smoothRightDirac_integral_mul_fundamentalSolution_indicator (hn : 2 ≤ n + 1)

@@ -265,7 +265,7 @@ anticommute with every generator, hence vanish (`eq_zero_of_involute_eq_neg_of_a
 theorem det_pinOrthogonal_of_odd (hn : 0 < n) (s : pinGroup (euclideanQuadraticForm n))
     (h : (s : EuclideanCliffordAlgebra n) ∈ evenOdd (euclideanQuadraticForm n) 1) :
     ((pinOrthogonal s : Matrix.orthogonalGroup (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ).det = -1 := by
-  rcases det_eq_one_or_neg_one (pinOrthogonal s) with hdet | hdet
+  rcases det_orthogonalGroup_eq_one_or (pinOrthogonal s) with hdet | hdet
   swap
   · exact hdet
   exfalso

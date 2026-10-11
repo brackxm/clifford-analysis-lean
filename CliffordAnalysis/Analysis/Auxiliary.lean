@@ -139,4 +139,17 @@ theorem exists_continuous_eqOn_Icc {F : ℝ → ℝ} (hF : ContinuousOn F (Icc (
   ⟨IccExtend (by norm_num : (-1 : ℝ) ≤ 1) ((Icc (-1 : ℝ) 1).domRestrict F),
     hF.domRestrict.comp continuous_projIcc, fun t ht => by rw [IccExtend_of_mem _ _ ht]; rfl⟩
 
+/-- `∏ᵢ sᵢ^{αᵢ} ≤ ∏ᵢ rᵢ^{αᵢ}` for `0 ≤ sᵢ ≤ rᵢ`. -/
+theorem finsupp_prod_pow_le_prod_pow {n : ℕ} (α : Fin n →₀ ℕ) {s r : Fin n → ℝ} (hs : ∀ i, 0 ≤ s i)
+    (hsr : ∀ i, s i ≤ r i) : (α.prod fun i e => s i ^ e) ≤ α.prod fun i e => r i ^ e :=
+  Finset.prod_le_prod₀ (fun i _ => pow_nonneg (hs i) _)
+    fun i _ => pow_le_pow_left₀ (hs i) (hsr i) _
+
+/-- An orthogonal matrix has determinant `±1`. -/
+theorem det_orthogonalGroup_eq_one_or {n : ℕ} (A : Matrix.orthogonalGroup (Fin n) ℝ) :
+    (A : Matrix (Fin n) (Fin n) ℝ).det = 1 ∨ (A : Matrix (Fin n) (Fin n) ℝ).det = -1 := by
+  have h := congrArg Matrix.det ((Matrix.mem_orthogonalGroup_iff (Fin n) ℝ).1 A.2)
+  rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h
+  exact mul_self_eq_one_iff.1 h
+
 end CliffordAnalysis

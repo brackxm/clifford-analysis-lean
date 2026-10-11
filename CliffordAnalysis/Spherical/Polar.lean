@@ -382,4 +382,10 @@ theorem integral_gaussian_eq_sqrt_two_pi_pow (hn : 0 < n) :
 
 end Polar
 
+/-- `x ≠ 0` has positive Euclidean norm. -/
+theorem euclideanNorm_pos_of_ne_zero {x : EuclideanPoint (n + 1)} (hx : x ≠ 0) :
+    0 < euclideanNorm x := by
+  rw [← norm_euclideanSpaceEquiv_symm]
+  exact norm_pos_iff.2 fun h => hx (by simpa using congrArg (euclideanSpaceEquiv (n + 1)) h)
+
 end CliffordAnalysis

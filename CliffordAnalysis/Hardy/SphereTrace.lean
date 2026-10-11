@@ -27,7 +27,7 @@ import CliffordAnalysis.Hardy.LaurentSplitting
 The source reaches the sphere through its analytic Cauchy–Kowalewski theorem 28.4 for analytic
 functions on `S`, which this library does not have (`decisions.md` D4); here the representing
 monogenic function is the hypothesis or the conclusion, and the analytic functions on `S` are not
-named.
+named. The uniqueness half of 28.4 is `Harmonic/SphereUniqueness.lean`.
 -/
 
 noncomputable section

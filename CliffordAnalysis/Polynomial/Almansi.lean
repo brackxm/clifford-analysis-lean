@@ -126,11 +126,6 @@ theorem polynomialDiracIterate_polynomialPositionPower_eq_zero
     ← polynomialDiracLinearMap_apply, map_smul, polynomialDiracLinearMap_apply, hmono,
     smul_zero]
 
-/-- The position power of zero is zero. -/
-theorem polynomialPositionPower_zero_right {n : ℕ} (s : ℕ) :
-    polynomialPositionPower s (0 : CliffordPolynomial n) = 0 := by
-  rw [← polynomialPositionPowerLinearMap_apply, map_zero]
-
 /-- `Dᵐ` kills every degree-`d` homogeneous polynomial when `d < m`. -/
 theorem polynomialDiracIterate_eq_zero_of_mem_homogeneous_of_lt
     {n d m : ℕ} {f : CliffordPolynomial n} (hf : f ∈ homogeneousCliffordSubmodule n d)
@@ -208,7 +203,7 @@ theorem polynomialDiracIterate_eq_zero_iff_mem_iSup_positionMonogenicPiece
         (mem_positionMonogenicPiece.mpr
           ⟨M s, hM s (Finset.mem_range.mpr s.2), rfl⟩))
     · rw [homogeneousCliffordFischer_coeff_eq_zero_of_polynomialDiracIterate hn hM hD
-        (Nat.lt_succ_iff.mp s.2) (not_lt.mp hsm), polynomialPositionPower_zero_right]
+        (Nat.lt_succ_iff.mp s.2) (not_lt.mp hsm), polynomialPositionPower_zero_value]
       exact Submodule.zero_mem _
   · intro hmem
     have hle : (⨆ (s : Fin (d + 1)) (_ : (s : ℕ) < m), positionMonogenicPiece n d s) ≤
@@ -266,7 +261,7 @@ theorem exists_almansi_of_mem_homogeneous
       ∑ s ∈ Finset.range (d + 1 + m),
         polynomialPositionPower s (if s < d + 1 then M s else 0) := by
     rw [← Finset.sum_subset (Finset.range_subset_range.mpr (Nat.le_add_right (d + 1) m))
-      fun s _ hs => by rw [ite_eq_right (by simpa using hs), polynomialPositionPower_zero_right]]
+      fun s _ hs => by rw [ite_eq_right (by simpa using hs), polynomialPositionPower_zero_value]]
     refine Finset.sum_congr rfl fun s hs => ?_
     rw [ite_eq_left (Finset.mem_range.mp hs)]
   have hR : ∑ s ∈ Finset.range m,
@@ -277,8 +272,8 @@ theorem exists_almansi_of_mem_homogeneous
     intro s _ hs
     have hms : m ≤ s := by simpa using hs
     split_ifs with h
-    · rw [hzero s hms h, polynomialPositionPower_zero_right]
-    · exact polynomialPositionPower_zero_right s
+    · rw [hzero s hms h, polynomialPositionPower_zero_value]
+    · exact polynomialPositionPower_zero_value s
   rw [hR, ← hL, ← hsum]
 
 /-! ### Homogeneous components against `D` and `x` -/

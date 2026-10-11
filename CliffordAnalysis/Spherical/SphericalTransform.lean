@@ -11,10 +11,13 @@ import CliffordAnalysis.Smooth.Rodrigues
 /-!
 # The spherical transform
 
-[BDS82, 13.1–13.6, pp. 102–105]: the spherical transform `s f(u) = f̄(1/u) D̄_u(|u|^{1−m})/(1 − m)`
-turns left monogenic functions in `B(0, R)` into right monogenic ones in `|u| > 1/R`, vanishing at
-infinity, and conversely. In the Euclidean model here, `ℝⁿ` with `Cl_{0,n}`, it is the conjugate of
-the inversion `I* f(u) = u/|u|ⁿ f(u/|u|²)` (`Smooth/Inversion.lean`), up to the constant.
+[BDS82, 13.1–13.6, pp. 102–105]: the spherical transform turns left monogenic functions in
+`B(0, R)` into right monogenic ones in `|u| > 1/R`, vanishing at infinity, and conversely. Here, in
+`ℝⁿ` with `Cl_{0,n}`, `sphericalTransform` is the conjugate of the inversion
+`I* f(u) = u/|u|ⁿ f(u/|u|²)` (`Smooth/Inversion.lean`). The source's
+`s f(u) = (f̄(1/ū) |u|^{1−m}) D̄_u/(1 − m)`, `D̄_u` acting on the whole product, is
+`(I*(f + 2 E f/(m − 1)))‾`: on homogeneous `f` of degree `a` it is `1 + 2a/(m − 1)` times this one
+(`Harmonic/SphericalTransformIntegral.lean`), and the examples below hold up to that factor.
 
 ## The argument
 

@@ -45,35 +45,31 @@ theorem scalarPolynomialRealize_apply
     scalarPolynomialRealize n p x = MvPolynomial.eval x p :=
   rfl
 
-/-- Along a coordinate line, evaluation of a multivariate polynomial has derivative
-obtained by evaluating the formal partial derivative. -/
-theorem mvPolynomial_hasDerivAt_coordinate
-    {n : ℕ} (p : MvPolynomial (Fin n) ℝ) (i : Fin n) (x : EuclideanPoint n) :
-    HasDerivAt
-      (fun t : ℝ => MvPolynomial.eval (Function.update x i t) p)
-      (MvPolynomial.eval x (MvPolynomial.pderiv i p))
-      (x i) := by
-  induction p using MvPolynomial.induction_on with
+/-- Along the `v`-th coordinate line, evaluation of a real polynomial in any set of variables has
+the derivative obtained by evaluating the formal partial derivative. -/
+theorem mvPolynomial_hasDerivAt_update {σ : Type*} [DecidableEq σ] (q : MvPolynomial σ ℝ)
+    (v : σ) (y : σ → ℝ) :
+    HasDerivAt (fun t : ℝ => MvPolynomial.eval (Function.update y v t) q)
+      (MvPolynomial.eval y (MvPolynomial.pderiv v q)) (y v) := by
+  induction q using MvPolynomial.induction_on with
   | C a =>
-      convert! (hasDerivAt_const (x i) a) using 1 <;> simp
+      convert! (hasDerivAt_const (y v) a) using 1 <;> simp
   | add p q hp hq =>
       convert! hp.add hq using 1
       · funext t
         simp
       · simp
-  | mul_X p j hp =>
-      by_cases hji : j = i
-      · subst j
-        have hcoord := hasDerivAt_id (𝕜 := ℝ) (x i)
-        convert! hp.mul hcoord using 1
+  | mul_X p w hp =>
+      by_cases hwv : w = v
+      · subst w
+        convert! hp.mul (hasDerivAt_id (𝕜 := ℝ) (y v)) using 1
         · funext t
           simp
         · simp [add_comm, mul_comm]
-      · have hcoord := hasDerivAt_const (x i) (x j)
-        convert! hp.mul hcoord using 1
+      · convert! hp.mul (hasDerivAt_const (y v) (y w)) using 1
         · funext t
-          simp [hji]
-        · simp [hji, mul_comm]
+          simp [hwv]
+        · simp [hwv, mul_comm]
 
 /-- Coordinate differentiation commutes with scalar polynomial realization. -/
 theorem smoothScalarPartial_scalarPolynomialRealize
@@ -81,7 +77,7 @@ theorem smoothScalarPartial_scalarPolynomialRealize
     smoothScalarPartial i (scalarPolynomialRealize n p) =
       scalarPolynomialRealize n (MvPolynomial.pderiv i p) := by
   funext x
-  exact (mvPolynomial_hasDerivAt_coordinate p i x).deriv
+  exact (mvPolynomial_hasDerivAt_update p i x).deriv
 
 /-- Every scalar polynomial realization is smooth. -/
 theorem scalarPolynomialRealize_contDiff
@@ -128,7 +124,7 @@ def cliffordPolynomialRealize (n : ℕ) :
 
 /-- Value of Clifford polynomial realization on a pure tensor.  True by `rfl`: the
 realization is *defined* as the `TensorProduct.lift` of this bilinear assignment.  The
-analytic content of this file is `mvPolynomial_hasDerivAt_coordinate` and what is built
+analytic content of this file is `mvPolynomial_hasDerivAt_update` and what is built
 on it, not this lemma. -/
 @[simp]
 theorem cliffordPolynomialRealize_tmul
@@ -178,7 +174,7 @@ theorem cliffordPolynomialRealize_hasDerivAt_coordinate
       (x i) := by
   induction P using TensorProduct.inductionOn with
   | tmul a p =>
-      have hp := mvPolynomial_hasDerivAt_coordinate p i x
+      have hp := mvPolynomial_hasDerivAt_update p i x
       have hfun :
           (fun t : ℝ =>
             euclideanCliffordCoordinateEquiv n

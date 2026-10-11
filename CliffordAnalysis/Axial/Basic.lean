@@ -571,4 +571,10 @@ theorem smoothCKDirac_smoothAxial_of_cauchyRiemann {a b : ℝ × ℝ → ℝ} (h
   simp only [smoothAxial, h₀, h₁]
   congr 2 <;> ring
 
+/-- `x²ᵏ = (−|x|²)ᵏ`. -/
+theorem ι_pow_even (x : EuclideanPoint n) (k : ℕ) :
+    CliffordAlgebra.ι (euclideanQuadraticForm n) x ^ (2 * k) =
+      (-euclideanSqNorm x) ^ k • (1 : EuclideanCliffordAlgebra n) := by
+  rw [pow_mul, sq, ι_mul_ι_self, smul_pow, one_pow]
+
 end CliffordAnalysis

@@ -33,7 +33,9 @@ integration, and the coefficient of `tᵏ` (`eq_of_hasSum_pow_smul`), `V(t x) = 
 Part (ii), `∫ W dσ W = 0`, is `ballFluxMul_cauchyKernelPartial_eq_zero` (`Hardy/OuterBasis.lean`),
 and `∫ V dσ V = 0` for entire two-sided monogenics is `ballFluxMul_eq_zero_of_entire`. The basis
 `V_α` of the source's Cauchy–Kovalevskaya model is not transported to this model, so the `δ_{αβ}`
-form itself is not stated.
+form itself is not stated; in kernel form, `−σ⁻¹ ∫ qₜ dσ V = δₜₗ V`, it is
+`ballFluxMul_laurentKernel_eq_ite` in `Hardy/CauchyKernelPartialHarmonic.lean`, and in derivative
+form `ballFluxMul_cauchyKernelPartial_eq_ite` in `Hardy/TaylorCoefficientFlux.lean`.
 -/
 
 noncomputable section

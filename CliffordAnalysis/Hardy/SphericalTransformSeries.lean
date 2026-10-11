@@ -24,9 +24,15 @@ monogenic in `B(0, R)`, `n ≥ 3`, the weighted series `∑ₖ (n − 2)/(n + 2k
 (`exists_hasSum_weighted_sphericalTransform_outer`), `Bₖ(x) = −K(x) (I* Bₖ)(x/|x|²)` carrying the
 bounds of the Laurent series inside. Together [BDS82, 13.12, pp. 107–108]: for `f = f₁ + f₂` split
 into a part monogenic in `B(0, R₂)` and one monogenic outside `B(0, R₁)` vanishing at infinity, the
-adjoint `f̃`, the sum of the two weighted series, is right monogenic in `1/R₂ < |u| < 1/R₁`
-(`exists_hasSum_adjoint`).  That the Laurent series of a monogenic function in the annulus gives
-such a splitting is not shown here.
+sum of the two weighted series is right monogenic in `1/R₂ < |u| < 1/R₁`
+(`exists_hasSum_adjoint`). These weights are applied to `(I* ·)‾`; the source applies them to its
+printed transform, `1 + 2a/(m − 1)` times this one on degree `a`, where they cancel exactly
+(`Hardy/SphericalTransformDirac.lean`), and its adjoint `f̃` is `(I* f)‾`
+(`Hardy/SphericalTransformAdjoint.lean`); the sum here is a weighted variant of it.
+That the Laurent series of a monogenic function in the annulus give
+such a splitting is in `Hardy/LaurentSplitting.lean`. For `f` monogenic in `B(0, R)` itself [BDS82, 13.5, pp. 104–105],
+`s f = ∑ₖ s(Pₖ f)` on `|u| > 1/R`, the Laurent series of `s f` in right outer spherical monogenics
+(`hasSum_sphericalTransform_cliffordTaylorTerm`): `s` acts pointwise on the Taylor series.
 
 See the reference key in `references.md`.
 -/
@@ -369,8 +375,10 @@ theorem exists_hasSum_weighted_sphericalTransform_outer (hn : 3 ≤ n)
 
 /-- **The adjoint in an annulus** [BDS82, 13.12, Definition, pp. 107–108], `n ≥ 3`, given the
 splitting `f = f₁ + f₂` of a monogenic function in `R₁ < |x| < R₂` into a part `f₁` monogenic in
-`B(0, R₂)` and a part `f₂` monogenic outside `B(0, R₁)` vanishing at infinity: the adjoint
-`f̃ = ∑ₖ (n − 2)/(n + 2k − 2) s(Pₖ f₁) + ∑ₖ (n − 2)/(n + 2k − 2) s(I* Bₖ)`, `f₂ = ∑ₖ I* Bₖ`,
+`B(0, R₂)` and a part `f₂` monogenic outside `B(0, R₁)` vanishing at infinity: the weighted sum
+`∑ₖ (n − 2)/(n + 2k − 2) s(Pₖ f₁) + ∑ₖ (n − 2)/(n + 2k − 2) s(I* Bₖ)`, `f₂ = ∑ₖ I* Bₖ`, with
+`s = (I* ·)‾` — a variant of the source's adjoint `f̃`, which is `(I* f)‾`
+(`exists_hasSum_adjoint_sphericalTransformDirac`) —
 converges on the inverted annulus `1/R₂ < |u| < 1/R₁` to a right monogenic function — by 13.10 and 13.11, as in
 the source. -/
 theorem exists_hasSum_adjoint (hn : 3 ≤ n)
@@ -408,5 +416,50 @@ theorem exists_hasSum_adjoint (hn : 3 ≤ n)
   · exact (hg u ⟨hne u hu.1, hu.1⟩).add (hh u hu.2)
   · simp only [map_add]
     exact (hgsum u (hne u hu₂) hu₂).add (hhsum u (hne u hu₂) hu₁)
+
+/-- **The Laurent series of a spherical transform** [BDS82, 13.5, pp. 104–105], `n ≥ 2`: for `f`
+monogenic of class `C²` on an open set containing `B(0, R)`, `s f(u) = ∑ₖ s(Pₖ f)(u)` for `|u| > 1/R`,
+`Pₖ f = T_k/k!` the Taylor terms of `f` at `0`; each `s(Pₖ f)` is a right outer spherical monogenic of
+order `k` (`sphericalTransform_of_mem_homogeneousMonogenic`), `Pₖ f` being an inner one
+(`exists_homogeneousMonogenic_realize_eq_cliffordTaylorTerm`). The spherical transform acts pointwise,
+`s g(u) = (E(u) g(u/|u|²))‾`, linearly in `g(u/|u|²)`, on the Taylor series at `u/|u|²`. -/
+theorem hasSum_sphericalTransform_cliffordTaylorTerm (hn : 2 ≤ n)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω)
+    (hf : CliffordContDiffOn 2 f Ω) (hD : Set.EqOn (smoothDirac f) 0 Ω) {R : ℝ}
+    (hR : 0 < R) (hB : ball (0 : 𝔼) R ⊆ euclideanSpaceEquiv n ⁻¹' Ω) {u : EuclideanPoint n}
+    (hu : u ≠ 0) (huR : R⁻¹ < euclideanNorm u) :
+    HasSum (fun k => ((k.factorial : ℝ))⁻¹ •
+        cliffordCoordinates (sphericalTransform (cliffordTaylorTerm f 0 k)) u)
+      (cliffordCoordinates (sphericalTransform f) u) := by
+  set e := euclideanCliffordCoordinateEquiv n
+  set x : 𝔼 := (euclideanSpaceEquiv n).symm (inversionMap u)
+  have hu0 : 0 < euclideanNorm u := by
+    rw [euclideanNorm]
+    refine Real.sqrt_pos.2 ?_
+    by_contra h
+    exact hu (funext fun i => by
+      have h0 := Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg (u j)) |>.1
+        (le_antisymm (not_lt.1 h) (Finset.sum_nonneg fun j _ => sq_nonneg (u j))) i
+        (Finset.mem_univ i)
+      simpa using h0)
+  have hx : x ∈ ball (0 : 𝔼) R := by
+    rw [mem_ball_zero_iff, ← euclideanNorm_euclideanSpaceEquiv]
+    simp only [x, ContinuousLinearEquiv.apply_symm_apply, euclideanNorm_inversionMap]
+    rw [inv_lt_comm₀ hu0 hR]
+    exact huR
+  have h := hasSum_cliffordTaylorTerm_of_ball_subset hn hΩ hf hD hB hx
+  rw [sub_zero] at h
+  set L : EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n :=
+    LinearMap.toContinuousLinearMap (e.toLinearMap ∘ₗ cliffordConj ∘ₗ
+      (LinearMap.mulLeft ℝ (cauchyKernel n u)) ∘ₗ e.symm.toLinearMap)
+  have hL := L.hasSum h
+  have hLg : ∀ g : EuclideanPoint n → EuclideanCliffordAlgebra n,
+      L (cliffordCoordinatesL2 g x) = cliffordCoordinates (sphericalTransform g) u := fun g => by
+    simp [L, e, cliffordCoordinatesL2, cliffordCoordinates_apply, sphericalTransform, smoothConj,
+      smoothInversion, x]
+  rw [hLg] at hL
+  convert hL using 1
+  funext k
+  rw [map_smul, hLg]
 
 end CliffordAnalysis

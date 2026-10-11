@@ -83,10 +83,6 @@ theorem eq_zero_of_ckCoord_eq_zero {f : CKPolynomial n} (h : ∀ S, ckCoord S f 
   rw [Finsupp.zero_apply]
   exact h S
 
-theorem euclideanCliffordBasis_repr_one :
-    (euclideanCliffordBasis n).repr 1 = Finsupp.single ∅ 1 := by
-  rw [← euclideanCliffordBasis_empty, Module.Basis.repr_self]
-
 theorem euclideanCliffordBasis_repr_generator (j : Fin n) :
     (euclideanCliffordBasis n).repr (euclideanCliffordGenerator j) = Finsupp.single {j} 1 := by
   rw [euclideanCliffordGenerator, ← euclideanCliffordBasis_singleton, Module.Basis.repr_self]
@@ -109,7 +105,7 @@ theorem euclideanCliffordBasis_repr_generator_mul (i j : Fin n) :
   · simp only [h.ne, h, ↓reduceIte]
     rw [euclideanCliffordGenerator_mul_of_lt h, Module.Basis.repr_self]
   · simp only [↓reduceIte]
-    rw [euclideanCliffordGenerator_sq, map_neg, euclideanCliffordBasis_repr_one]
+    rw [euclideanCliffordGenerator_sq, map_neg, euclideanCliffordBasis_repr_one_eq_single]
   · simp only [h.ne', not_lt.mpr h.le, ↓reduceIte]
     rw [eq_neg_of_add_eq_zero_left (euclideanCliffordGenerator_anticommute h.ne'),
       euclideanCliffordGenerator_mul_of_lt h, map_neg, Module.Basis.repr_self, Finset.pair_comm]
@@ -251,7 +247,7 @@ theorem ckCoord_empty_ckDirac_ckParavectorField :
     ckCoord ∅ (ckDirac (ckParavectorField f)) =
       pderiv none (f none) - ∑ j, pderiv (some j) (f (some j)) := by
   simp only [ckDirac_ckParavectorField, map_add, map_sum, CKPolynomial.ofMvPolynomial,
-    ckCoord_tmul, euclideanCliffordBasis_repr_one, euclideanCliffordBasis_repr_generator,
+    ckCoord_tmul, euclideanCliffordBasis_repr_one_eq_single, euclideanCliffordBasis_repr_generator,
     euclideanCliffordBasis_repr_generator_mul_empty, Finsupp.single_apply,
     Finset.singleton_ne_empty, ↓reduceIte, one_smul, zero_smul, Finset.sum_const_zero, add_zero,
     ite_smul, neg_smul, Finset.sum_ite_eq, Finset.mem_univ, Finset.sum_neg_distrib, sub_eq_add_neg]
@@ -260,7 +256,7 @@ theorem ckCoord_singleton_ckDirac_ckParavectorField (k : Fin n) :
     ckCoord {k} (ckDirac (ckParavectorField f)) =
       pderiv (some k) (f none) + pderiv none (f (some k)) := by
   simp only [ckDirac_ckParavectorField, map_add, map_sum, CKPolynomial.ofMvPolynomial,
-    ckCoord_tmul, euclideanCliffordBasis_repr_one, euclideanCliffordBasis_repr_generator,
+    ckCoord_tmul, euclideanCliffordBasis_repr_one_eq_single, euclideanCliffordBasis_repr_generator,
     euclideanCliffordBasis_repr_generator_mul_singleton, Finsupp.single_apply,
     (Finset.singleton_ne_empty k).symm, Finset.singleton_inj, ↓reduceIte, ite_smul, one_smul,
     zero_smul, Finset.sum_const_zero, add_zero, zero_add, Finset.sum_ite_eq', Finset.mem_univ]
@@ -273,7 +269,7 @@ theorem ckCoord_pair_ckDirac_ckParavectorField {a b : Fin n} (hab : a < b) :
     rw [Finset.card_pair hab.ne, Finset.card_singleton] at this
     omega
   simp only [ckDirac_ckParavectorField, map_add, map_sum, CKPolynomial.ofMvPolynomial,
-    ckCoord_tmul, euclideanCliffordBasis_repr_one, euclideanCliffordBasis_repr_generator,
+    ckCoord_tmul, euclideanCliffordBasis_repr_one_eq_single, euclideanCliffordBasis_repr_generator,
     euclideanCliffordBasis_repr_generator_mul_pair _ _ hab, Finsupp.single_apply, hne,
     (Finset.insert_ne_empty a {b}).symm, ↓reduceIte, zero_smul, Finset.sum_const_zero,
     zero_add, sub_smul, Finset.sum_sub_distrib, ite_smul, one_smul, ite_and,
@@ -408,14 +404,14 @@ theorem exists_ckConjugateDirac_eq_ckParavectorField {k : ℕ}
 theorem ckCoord_empty_ckParavectorField (f : Option (Fin n) → MvPolynomial (Option (Fin n)) ℝ) :
     ckCoord ∅ (ckParavectorField f) = f none := by
   simp [ckParavectorField, CKPolynomial.ofMvPolynomial, ckCoord_tmul,
-    euclideanCliffordBasis_repr_one, euclideanCliffordBasis_repr_generator]
+    euclideanCliffordBasis_repr_one_eq_single, euclideanCliffordBasis_repr_generator]
 
 /-- The coordinates of a paravector field: `[f₀ + ∑ⱼ eⱼ fⱼ]_{{k}} = f_k`. -/
 theorem ckCoord_singleton_ckParavectorField
     (f : Option (Fin n) → MvPolynomial (Option (Fin n)) ℝ) (k : Fin n) :
     ckCoord {k} (ckParavectorField f) = f (some k) := by
   simp [ckParavectorField, CKPolynomial.ofMvPolynomial, ckCoord_tmul,
-    euclideanCliffordBasis_repr_one, euclideanCliffordBasis_repr_generator, Finsupp.single_apply]
+    euclideanCliffordBasis_repr_one_eq_single, euclideanCliffordBasis_repr_generator, Finsupp.single_apply]
 
 /-- **[Del07, Lemma 2.1], uniqueness**: a real polynomial, homogeneous of degree `k + 1`, with
 `D̄ H = 0` is zero.  So `D̄` is injective on the solid harmonics of degree `k + 1`. -/

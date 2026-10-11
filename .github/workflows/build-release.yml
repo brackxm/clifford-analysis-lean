@@ -1,8 +1,8 @@
 name: Build release
-run-name: Build release 0.0.4
+run-name: Build release 0.0.5
 
 # Manual only: Actions → "Build release" → Run workflow, with "Use workflow from" set to the tag
-# v0.0.4.  Builds this release's sources as deposited on Zenodo; each release tag carries
+# v0.0.5.  Builds this release's sources as deposited on Zenodo; each release tag carries
 # its own version of this file.
 on:
   workflow_dispatch:
@@ -63,6 +63,10 @@ jobs:
           status=0
           if grep -n "declaration uses .sorry." build.log; then
             echo "::error::The build contains declarations that use 'sorry'."
+            status=1
+          fi
+          if ! python3 scripts/find_sorry.py CliffordAnalysis; then
+            echo "::error::'sorry'/'admit' found in the sources of CliffordAnalysis."
             status=1
           fi
           exit "$status"

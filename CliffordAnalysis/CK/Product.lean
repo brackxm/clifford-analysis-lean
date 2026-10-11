@@ -21,8 +21,10 @@ on Fueter monomials:
 This is the Cauchy–Kowalewski product of [BDS82, 14.11]; [BDS82, 14.12] lists associativity
 (`ckProduct_assoc`), the unit (`ckProductOne_ckProduct_of_monogenic`) and the algebra structure
 (`ckMonogenicAlgebra` in `CliffordAnalysis/CK/Algebra.lean`). It is not commutative
-([BDS82, 14.12 (ii)] needs commuting restrictions). The monomial rule with Clifford
-coefficients and the algebra isomorphism `ckExtensionAlgEquiv` are not in [BDS82].
+([BDS82, 14.12 (ii)] needs commuting restrictions). The monomial rule is [BDS82, 14.13.3–14.13.4]
+in the book's normalization `V_α = CK(x^α/α!)` with right coefficients
+(`CliffordAnalysis/CK/ProductExpansion.lean`); in the form above and the algebra isomorphism
+`ckExtensionAlgEquiv` it is not in [BDS82].
 -/
 
 noncomputable section

@@ -88,13 +88,6 @@ theorem cliffordCoordinateMulι_zero_ckIdentificationCoordinates_eq_zero {w : Eu
   simp only [← mul_assoc, ckE0_mul_ckE0, neg_one_mul, neg_eq_zero, mul_zero] at h'
   rw [ckIdentification_injective (h'.trans (map_zero _).symm), map_zero]
 
-/-- The coordinates of `ψ ∘ F ∘ split` are `ψ` applied to those of `F ∘ split`. -/
-theorem cliffordCoordinates_ckIdentification_ckSplitCLM (F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n) :
-    cliffordCoordinates (fun z => ckIdentification n (F (ckSplitCLM n z))) =
-      ckIdentificationCoordinates n ∘ (ckCoordinates F ∘ ckSplitCLM n) := by
-  funext z
-  simp [ckIdentificationCoordinates, cliffordCoordinates, ckCoordinates]
-
 /-- **Cauchy's theorem on a box** [DSS92, II.0.2.1, Corollary 2, p. 145]: for `F` solving `(∂₀ + D) F = 0` on an open
 `O` and a box `[a, b]` inside it, `∫_{∂[a, b]} dσ F = 0` — [BDS82, 9.4] for `ψ ∘ F ∘ split`
 (`boxFlux_ckIdentificationCoordinates`). -/
@@ -108,7 +101,7 @@ theorem ckBoxFlux_eq_zero {a b : EuclideanPoint (n + 1)} (hab : a ≤ b)
   have h := boxFlux_eq_zero hab hU hsub (hs.cliffordContDiffOn 1) hD
   have hc : ContinuousOn (ckCoordinates F ∘ ckSplitCLM n) (Icc a b) := fun y hy =>
     ((hF _ (hsub hy)).1.continuousAt.comp (ckSplitCLM n).continuous.continuousAt).continuousWithinAt
-  rw [cliffordCoordinates_ckIdentification_ckSplitCLM, boxFlux_ckIdentificationCoordinates hab hc] at h
+  rw [cliffordCoordinates_ckIdentification_comp, boxFlux_ckIdentificationCoordinates hab hc] at h
   exact cliffordCoordinateMulι_zero_ckIdentificationCoordinates_eq_zero h
 
 /-- **Morera's theorem** [DSS92, II.0.2.3, Theorem 1, p. 150], `n ≥ 1`: `F` with coordinates continuous on an open `O`
@@ -124,9 +117,9 @@ theorem smoothCKMonogenicOnNhd_of_ckBoxFlux_eq_zero (hn : 1 ≤ n)
   rw [smoothCKMonogenicOnNhd_iff_smoothMonogenicOnNhd_ckIdentification]
   refine smoothMonogenicOnNhd_of_boxFlux_eq_zero (by omega) (hO.preimage (ckSplitCLM n).continuous) ?_
     fun a b hab hsub => ?_
-  · rw [cliffordCoordinates_ckIdentification_ckSplitCLM]
+  · rw [cliffordCoordinates_ckIdentification_comp]
     exact (ckIdentificationCoordinates n).continuous.comp_continuousOn hc
-  · rw [cliffordCoordinates_ckIdentification_ckSplitCLM, boxFlux_ckIdentificationCoordinates hab (hc.mono hsub),
+  · rw [cliffordCoordinates_ckIdentification_comp, boxFlux_ckIdentificationCoordinates hab (hc.mono hsub),
       hflux a b hab hsub, map_zero, map_zero]
 
 /-- **Morera's theorem** [DSS92, II.0.2.1, Corollary 2, p. 145; II.0.2.3, Theorem 1, p. 150], `n ≥ 1`: `F` solves

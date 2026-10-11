@@ -205,13 +205,39 @@ abstract: >-
   with the commutation relations and the generators of the Spin(n)
   actions; the reproducing kernel of the spherical monogenics is given in
   closed form, and the Clifford-Hermite polynomials are complete.
+  Following the monographs of Brackx-Delanghe-Sommen (1982) and
+  Delanghe-Sommen-Soucek (1992) item by item, the library further proves:
+  analytic functionals as Fantappie indicatrices, every one of the form
+  T_f, with their measure representation and bidual; the Fourier-Borel
+  transform, the hypercomplex Fourier transform with its inversion, its
+  calculation rules and the Paley-Wiener characterization, and the
+  generalized Laplace and Radon transforms; the boundary values and jump
+  of the Cauchy transform; regularity at infinity, left meromorphic and
+  left entire functions, poles and essential singularities, and multiple
+  Taylor and Laurent series; the CK extension on pyramids and on
+  x_0-normal neighbourhoods, the exponential function and the Gaussians;
+  the Hardy spaces ML_2 and H^h of the ball; Runge's theorem on simply
+  connected open sets and monogenic primitives; the generalized powers,
+  Cauchy type integrals with their continuation in alpha and their
+  residues, and the plane-wave decomposition of the Cauchy kernel with
+  Sommen's constants; the generalized CK extension, the Fueter-Sce map as
+  one, and Qian's map for every n from its values on powers; the
+  Clifford-Hermite and Clifford-Gegenbauer operators; polyaxial and
+  toroidal Laurent equations, the block Fischer decomposition, the L_2
+  decomposition on products of spheres, and separately monogenic functions
+  with Cauchy's formula on products of balls; Fischer's polar processes,
+  kernels, reciprocal pairs, isobaric relations and rank (1918);
+  pseudo-Euclidean and pseudo-monogenic decompositions; harmonic potentials
+  of the Fueter polynomials; and the invariant right submodules of the
+  spherical monogenics under Spin(n).
   The build is machine-checked, warning-free, free of sorry and admit, and
   passes mathlib's environment linter with no findings. What is not
   claimed: the surface measure is mathlib's cone measure, not identified
   with Hausdorff measure; the operators on L^2 of the sphere are defined
   spectrally, without a Sobolev description of their domains; the
-  irreducibility of the Spin action on the spherical monogenics, and the
-  Fueter-Sce theorem in even dimension, are not formalized.
+  irreducibility of the Spin action on the spherical monogenics is not
+  formalized, and the Fueter-Sce theorem in even dimension is formalized
+  through its values on powers, not as a Fourier multiplier.
   A theorem/reference audit records, statement by statement, which
   theorems carry mathematical content, which hold by definition, and which
   classical statements are absent, and covers every module. Every
@@ -234,15 +260,15 @@ keywords:
   - mathlib
   - formalized mathematics
   - interactive theorem proving
-version: 0.0.4
-date-released: 2026-10-05
+version: 0.0.5
+date-released: 2026-10-11
 doi: "10.5281/zenodo.22814355"
 license: Apache-2.0
 references:
   - type: software
     title: "Lean 4"
-    version: "4.34.0"
-    notes: "Toolchain pinned by lean-toolchain as leanprover/lean4:v4.34.0."
+    version: "4.34.1"
+    notes: "Toolchain pinned by lean-toolchain as leanprover/lean4:v4.34.1."
     repository-code: "https://github.com/leanprover/lean4"
     authors:
       - name: "The Lean Focused Research Organization and contributors"
@@ -250,8 +276,8 @@ references:
     title: "mathlib4"
     notes: >-
       Pinned by lake-manifest.json and lakefile.lean at revision
-      1e043bcd56469cb8cf2bdcddfd3c943dd691ad6d. This library builds against
-      that revision only; the audit's mathlib citations are relative to it.
+      d13f23b723b8a846827a245b89c10fc7d3f11612 (the v4.34.1 tag). This library builds against that
+      revision only; the audit's mathlib citations were read at 1e043bcd56.
     repository-code: "https://github.com/leanprover-community/mathlib4"
     authors:
       - name: "The mathlib Community"

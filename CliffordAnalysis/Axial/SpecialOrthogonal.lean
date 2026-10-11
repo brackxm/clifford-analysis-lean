@@ -47,13 +47,6 @@ theorem OrthogonalInvariant.specialOrthogonalInvariant {Ω : Set (ℝ × Euclide
     (h : OrthogonalInvariant Ω) : SpecialOrthogonalInvariant Ω :=
   fun A _ => h A
 
-/-- An orthogonal matrix has determinant `±1`. -/
-theorem det_orthogonalGroup_eq_one_or (A : Matrix.orthogonalGroup (Fin n) ℝ) :
-    (A : Matrix (Fin n) (Fin n) ℝ).det = 1 ∨ (A : Matrix (Fin n) (Fin n) ℝ).det = -1 := by
-  have h := congrArg Matrix.det ((Matrix.mem_orthogonalGroup_iff (Fin n) ℝ).1 A.2)
-  rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h
-  exact mul_self_eq_one_iff.1 h
-
 /-- **A reflection has determinant `−1`**: `det (1 − 2 w wᵀ) = 1 − 2 |w|²`. -/
 theorem det_reflectionOrthogonal {w : Fin n → ℝ} (hw : ∑ k, w k ^ 2 = 1) :
     ((reflectionOrthogonal hw : Matrix.orthogonalGroup (Fin n) ℝ) :

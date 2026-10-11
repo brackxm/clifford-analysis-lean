@@ -14,16 +14,15 @@ import Mathlib.LinearAlgebra.CliffordAlgebra.Grading
 `e_A`, `#A = p` (`euclideanGrade`, `finrank_euclideanGrade`); `x` is a `p`-vector exactly when its
 coefficients live on `#A = p` (`mem_euclideanGrade_iff`), and `Cl_{0,n} = ⨁_{p ≤ n} C^p`
 (`isInternal_euclideanGrade`); the part of parity `i` is spanned by the `e_A` with `#A ≡ i (mod 2)`,
-so `C⁺ = ⨁_{p even} C^p` [BDS82, 1.7, p. 5] (`mem_evenOdd_iff`). By [BDS82, 1.6, p. 5] the
-product of a `1`-vector and a `p`-vector is the sum of a `(p − 1)`-vector and a `(p + 1)`-vector
-(`ι_mul_mem_euclideanGrade_sup`): `eᵢ e_A = ± e_{A ∆ {i}}`, and `#(A ∆ {i}) = p ∓ 1`; more
-generally a `p`-vector times a `q`-vector lies in `⨁_{k ≤ min(p, q)} C^{p+q−2k}`
-(`mul_mem_iSup_euclideanGrade`). The outer
-product `v ∧ w = (vw − wv)/2` of [BDS82, 1.4, p. 4] vanishes exactly for collinear vectors
-(`commute_ι_iff`); `ι` is injective, reading `v` off the coefficients of the `eᵢ`
-(`repr_ι_singleton`, `ι_euclidean_injective`). By dimension, `C⁰ = ℝ`, `C¹` is the space of
-vectors and `Cⁿ = ℝ e_N` (`euclideanGrade_zero`, `range_ι_eq_euclideanGrade_one`,
-`euclideanGrade_self`).
+so `C⁺ = ⨁_{p even} C^p` [BDS82, 1.7, p. 5] (`mem_evenOdd_iff`). By [BDS82, 1.6, p. 5] the product
+of a `1`-vector and a `p`-vector is the sum of a `(p − 1)`-vector and a `(p + 1)`-vector
+(`ι_mul_mem_euclideanGrade_sup`): `eᵢ e_A = ± e_{A ∆ {i}}`, and `#(A ∆ {i}) = p ∓ 1`; more generally
+a `p`-vector times a `q`-vector lies in `⨁_{k ≤ min(p, q)} C^{p+q−2k}`
+(`mul_mem_iSup_euclideanGrade`). The outer product `v ∧ w = (vw − wv)/2` of [BDS82, 1.4, p. 4]
+vanishes exactly for collinear vectors (`commute_ι_iff`); `ι` is injective, reading `v` off the
+coefficients of the `eᵢ` (`repr_ι_singleton`; `ι_euclidean_injective` is in
+`Euclidean/MonomialProduct.lean`). By dimension, `C⁰ = ℝ`, `C¹` is the space of vectors and
+`Cⁿ = ℝ e_N` (`euclideanGrade_zero`, `range_ι_eq_euclideanGrade_one`, `euclideanGrade_self`).
 -/
 
 open Finset
@@ -115,12 +114,6 @@ theorem repr_ι_singleton (v : Fin n → ℝ) (i : Fin n) :
     ← euclideanCliffordBasis_eq_monomial, Module.Basis.repr_self, Finsupp.finsetSum_apply,
     Finsupp.smul_apply, Finsupp.single_apply, singleton_inj, smul_eq_mul, mul_ite, mul_one,
     mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-
-/-- `ι` is injective on `ℝⁿ`. -/
-theorem ι_euclidean_injective :
-    Function.Injective (CliffordAlgebra.ι (euclideanQuadraticForm n)) := fun v w h => by
-  funext i
-  simpa [repr_ι_singleton] using congrArg (fun x => (euclideanCliffordBasis n).repr x {i}) h
 
 /-- **Two vectors commute exactly when they are collinear** [BDS82, 1.4, p. 4]: the outer product
 `v ∧ w = (vw − wv)/2` vanishes exactly for linearly dependent `v`, `w`. If `vw = wv` then
