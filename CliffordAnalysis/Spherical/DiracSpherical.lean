@@ -33,8 +33,8 @@ variable {n : ℕ}
 theorem ι_mul_ι_self_eq_neg_sq_euclideanNorm (x : EuclideanPoint n) :
     CliffordAlgebra.ι (euclideanQuadraticForm n) x * CliffordAlgebra.ι (euclideanQuadraticForm n) x =
       -(euclideanNorm x ^ 2) • (1 : EuclideanCliffordAlgebra n) := by
-  rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_apply', sq_euclideanNorm, euclideanNormSq,
-    Algebra.algebraMap_eq_smul_one]
+  rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_eq_neg_sum, sq_euclideanNorm,
+    euclideanNormSq, Algebra.algebraMap_eq_smul_one]
 
 /-- `D f = |x|^{−2} x (E + Γ) f` off the origin: `Γ = −x D − E` by definition and `x² = −|x|²`. -/
 theorem smoothDirac_eq_ι_mul_add (x : EuclideanPoint n) (hx : x ≠ 0)

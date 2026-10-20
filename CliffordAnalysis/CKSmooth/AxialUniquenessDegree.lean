@@ -18,20 +18,26 @@ import CliffordAnalysis.Axial.AxialExponential
 monogenic on a connected `axialDomain n U` meeting the axis, with `a(x₀, 0) = 0` there, vanishes
 (`eqOn_zero_of_smoothAxialMul_axis`): the source's `T_k(f) = A₀ = 0` forces `f = 0`, the uniqueness
 in Theorem 5.1.3 (ii), and two such functions with the same leading coefficient coincide
-(`eqOn_smoothAxialMul_of_axis`). For `k = 0` this is `eqOn_zero_of_smoothAxial_axis`
-(`CKSmooth/AxialUniqueness.lean`). The leading coefficient is the source's generalized Taylor
+(`eqOn_smoothAxialMul_of_axis`). For `Q = 1`, `k = 0` this is
+`eqOn_zero_of_smoothAxial_axis` [DDG23, Theorem 2.10, p. 7, used in the proof of Theorem 4.2,
+p. 10, and in §4.2, pp. 10–12]: an axially monogenic `a(x₀, |x|²) + x b(x₀, |x|²)` is determined
+by its restriction to the real axis; the source cites the generalized CK extension [14]. The
+leading coefficient is the source's generalized Taylor
 coefficient, `ρ^{−k} F(t, ρξ) → a(t, 0) Q(ξ)` (`tendsto_smoothAxialMul_div_pow`, Theorem 5.1.3 (i)),
 so `F` is determined by it (`eqOn_smoothAxialMul_of_tendsto`).
 
 ## The argument
 
-The proof of the case `k = 0` goes through with the weight `n + 2k`:
-
 * monogenicity gives the axial Cauchy–Riemann system of weight `n + 2k` on `s ≥ 0`
-  (`axialCauchyRiemann_of_smoothCKMonogenicOnNhd_smoothAxialMul`): `(∂₀ + D) F = (V₁ + x V₂) Q(x)`
+  (`axialCauchyRiemann_of_smoothCKMonogenicOnNhd_smoothAxialMul`, for `k = 0`
+  `axialCauchyRiemann_of_smoothCKMonogenicOnNhd`): `(∂₀ + D) F = (V₁ + x V₂) Q(x)`
   (`smoothCKDirac_smoothAxialMul`), and `(V₁ − x V₂)(V₁ + x V₂) = V₁² + |x|² V₂²` is a real number,
-  so `V₁ = V₂ = 0` wherever `Q(x) ≠ 0`, which on every sphere `|x|² = s > 0` happens;
-* in `r` with `r² = s` every `∂_r^j α`, `∂_r^j γ` vanishes on the axis, as for `k = 0`;
+  so `V₁ = V₂ = 0` wherever `Q(x) ≠ 0`, which on every sphere `|x|² = s > 0` happens, and at
+  `s = 0` by continuity;
+* in `r` with `r² = s`, `α(t, r) = a(t, r²)` and `γ(t, r) = b(t, r²)` satisfy
+  `∂_r α = −r ∂_t γ` and `∂_t α = (n + 2k) γ + r ∂_r γ`, and, with Leibniz for `r f` and Clairaut
+  (`CKSmooth/AxialUniqueness.lean`), every `∂_r^j α`, `∂_r^j γ` vanishes on the axis, by
+  induction from `α(t, 0) = 0`;
 * along a ray `r e` with `Q(e) ≠ 0`, `F(t, r e) = r^k α(t, r) Q(e) + r^{k+1} γ(t, r) e Q(e)` is
   analytic in `r` with all derivatives zero at `0`, hence zero; with `−e`, `α(t, r) Q(e) = 0` and
   `γ(t, r) e Q(e) = 0`, so `a = b = 0` near the axis point, and the identity theorem does the rest.
@@ -148,36 +154,22 @@ theorem axialCauchyRiemann_of_smoothCKMonogenicOnNhd_smoothAxialMul (hn : 1 ≤ 
       rw [(axialTimeDeriv_eventuallyEq hbb').eq_of_nhds,
         (axialRadialDeriv_eventuallyEq haa').eq_of_nhds]
       exact hB
-  rcases hs.lt_or_eq with hs' | hs'
-  · exact hpos q hq hs'
-  -- the boundary `s = 0`, by continuity
-  have hcont₁ : ContinuousOn V₁ U :=
-    ((contDiffOn_axialTimeDeriv_of_isOpen ha hU).continuousOn.sub
-      (continuousOn_const.mul hb.continuousOn)).sub
-      ((continuousOn_const.mul continuous_snd.continuousOn).mul
-        (contDiffOn_axialRadialDeriv_of_isOpen hb hU).continuousOn)
-  have hcont₂ : ContinuousOn V₂ U :=
-    (contDiffOn_axialTimeDeriv_of_isOpen hb hU).continuousOn.add
-      (continuousOn_const.mul (contDiffOn_axialRadialDeriv_of_isOpen ha hU).continuousOn)
-  have hcl : q ∈ closure (U ∩ {q : ℝ × ℝ | 0 < q.2}) := by
-    rw [mem_closure_iff_nhds]
-    intro N hN
-    obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (Filter.inter_mem hN (hU.mem_nhds hq))
-    have hmem : (q.1, q.2 + ε / 2) ∈ Metric.ball q ε := by
-      simp [Prod.dist_eq, abs_of_pos hε, half_lt_self hε, hε]
-    refine ⟨(q.1, q.2 + ε / 2), (hball hmem).1, (hball hmem).2, ?_⟩
-    show 0 < q.2 + ε / 2
-    linarith
-  have hzero : ∀ V : ℝ × ℝ → ℝ, ContinuousOn V U → (∀ q ∈ U, 0 < q.2 → V q = 0) → V q = 0 :=
-    fun V hV hVz => by
-      have h := ((hV.continuousAt (hU.mem_nhds hq)).continuousWithinAt
-        (s := U ∩ {q : ℝ × ℝ | 0 < q.2})).mem_closure_image hcl
-      have hsub : V '' (U ∩ {q : ℝ × ℝ | 0 < q.2}) ⊆ {0} := by
-        rintro _ ⟨q', hq', rfl⟩
-        exact hVz q' hq'.1 hq'.2
-      simpa using closure_mono hsub h
-  exact ⟨hzero V₁ hcont₁ fun q hq hs => (hpos q hq hs).1,
-    hzero V₂ hcont₂ fun q hq hs => (hpos q hq hs).2⟩
+  exact axialCauchyRiemann_of_pos hU ha hb _ hpos hq hs
+
+/-- **Monogenicity gives the axial Cauchy–Riemann system on `s ≥ 0`**: for `F = a(x₀, |x|²) +
+x b(x₀, |x|²)` monogenic on `axialDomain n U`, `∂₀ a = n b + 2s ∂_s b` and `∂₀ b = −2 ∂_s a` at the
+points of `U` with `s ≥ 0`. The case `Q = 1`, `k = 0` of
+`axialCauchyRiemann_of_smoothCKMonogenicOnNhd_smoothAxialMul`. -/
+theorem axialCauchyRiemann_of_smoothCKMonogenicOnNhd (hn : 1 ≤ n) {U : Set (ℝ × ℝ)} (hU : IsOpen U)
+    {a b : ℝ × ℝ → ℝ} (ha : ContDiffOn ℝ ∞ a U) (hb : ContDiffOn ℝ ∞ b U)
+    (hF : SmoothCKMonogenicOnNhd (smoothAxial n a b) (axialDomain n U)) {q : ℝ × ℝ} (hq : q ∈ U)
+    (hs : 0 ≤ q.2) :
+    axialTimeDeriv a q - n * b q - 2 * q.2 * axialRadialDeriv b q = 0 ∧
+      axialTimeDeriv b q + 2 * axialRadialDeriv a q = 0 := by
+  rw [← smoothAxialMul_one] at hF
+  simpa only [Nat.cast_zero, mul_zero, add_zero] using
+    axialCauchyRiemann_of_smoothCKMonogenicOnNhd_smoothAxialMul hn smoothMonogenic_one
+      smoothEuler_one (by simp) ⟨0, one_ne_zero⟩ hU ha hb hF hq hs
 
 /-! ### Flatness on the axis -/
 
@@ -457,6 +449,20 @@ theorem eqOn_zero_of_smoothAxialMul_axis (hn : 1 ≤ n) {k : ℕ}
   exact eqOn_of_smoothCKMonogenicOnNhd_of_eventuallyEq hn hΩo hUc hF smoothCKMonogenicOnNhd_zero
     (p₀ := ((t₀, 0) : ℝ × EuclideanPoint n))
     (by rw [mem_axialDomain]; simpa [euclideanSqNorm, euclideanNormSq] using ht₀) hloc hp
+
+/-- **An axial monogenic function vanishing on the axis vanishes** ([DDG23, Theorem 2.10, p. 7],
+used in the proof of Theorem 4.2, p. 10), `n ≥ 1`: if `F = a(x₀, |x|²) + x b(x₀, |x|²)`, `a`, `b`
+smooth on an open `U`, is monogenic on the connected `axialDomain n U`, which meets the axis, and
+`F(x₀, 0) = a(x₀, 0) = 0` there, then `F = 0`. The case `Q = 1`, `k = 0` of
+`eqOn_zero_of_smoothAxialMul_axis`. -/
+theorem eqOn_zero_of_smoothAxial_axis (hn : 1 ≤ n) {U : Set (ℝ × ℝ)} (hU : IsOpen U)
+    (hUc : IsPreconnected (axialDomain n U)) {a b : ℝ × ℝ → ℝ} (ha : ContDiffOn ℝ ∞ a U)
+    (hb : ContDiffOn ℝ ∞ b U) (hF : SmoothCKMonogenicOnNhd (smoothAxial n a b) (axialDomain n U))
+    {t₀ : ℝ} (ht₀ : (t₀, (0 : ℝ)) ∈ U) (h0 : ∀ t, (t, (0 : ℝ)) ∈ U → a (t, 0) = 0) :
+    EqOn (smoothAxial n a b) 0 (axialDomain n U) := by
+  rw [← smoothAxialMul_one] at hF ⊢
+  exact eqOn_zero_of_smoothAxialMul_axis hn smoothMonogenic_one smoothEuler_one (by simp)
+    ⟨0, one_ne_zero⟩ hU hUc ha hb hF ht₀ h0
 
 /-- **Axial monogenic functions of degree `k` with the same leading coefficient coincide**
 [DSS92, II.5.1, Theorem 5.1.3 (ii), p. 268, one-dimensional axis], `n ≥ 1`. -/

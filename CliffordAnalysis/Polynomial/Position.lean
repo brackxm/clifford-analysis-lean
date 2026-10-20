@@ -170,10 +170,4 @@ theorem polynomialPosition_mem_homogeneous
   exact (homogeneousCliffordSubmodule n (k + 1)).smul_mem _
     (polynomialCoordinateMultiplication_mem_homogeneous i hf)
 
-/-- The position operator between consecutive homogeneous Clifford pieces. -/
-def homogeneousPolynomialPosition
-    {n k : ℕ} :
-    HomogeneousCliffordPolynomial n k → HomogeneousCliffordPolynomial n (k + 1) :=
-  fun f => ⟨polynomialPosition f.1, polynomialPosition_mem_homogeneous f.2⟩
-
 end CliffordAnalysis

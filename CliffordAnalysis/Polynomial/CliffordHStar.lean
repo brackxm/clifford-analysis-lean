@@ -97,6 +97,12 @@ theorem cliffordInnerZero_self (a : EuclideanCliffordAlgebra n) :
     cliffordInnerZero n a a = 2 ^ n * ∑ s, ((euclideanCliffordBasis n).repr a s) ^ 2 := by
   rw [cliffordInnerZero, cliffordScalarCoord_mul_comm, cliffordScalarCoord_cliffordConj_mul_self]
 
+/-- `(a, a)₀ ≥ 0`. -/
+theorem cliffordInnerZero_self_nonneg (a : EuclideanCliffordAlgebra n) :
+    0 ≤ cliffordInnerZero n a a := by
+  rw [cliffordInnerZero_self]
+  exact mul_nonneg (by positivity) (sum_nonneg fun _ _ => sq_nonneg _)
+
 /-- **[BDS82, 1.13, Proposition, pp. 10–11]: `Cl_{0,n}` is an `H*`-algebra**, the conjugation
 being adjoint to left and to right multiplication: `(a b, c)₀ = (b, ā c)₀ = (a, c b̄)₀`. -/
 theorem cliffordInnerZero_mul_left (a b c : EuclideanCliffordAlgebra n) :

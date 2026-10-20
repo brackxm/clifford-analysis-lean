@@ -62,15 +62,15 @@ monogenicity statements assume that they cover the coordinates. The source works
 the restriction of `f` to each product of spheres (`starProjection_biSphereRadialRestrictL2`, for
 two blocks). `∂_{r_j}`, `R_j` and `Ω_j` do not act on polynomials; they enter through the
 polynomial operators `r_j ∂_{r_j} = E_j`, `R_j² = r_j²` and `R_j Ω_j = x_j`, and the source's
-proof of 2.3.3 through `∂_{x_j}` itself. The `L₂(Ω; V)` decomposition of 2.3.1 and the locally
-uniform convergence of 2.3.3 (via [DSS92, Theorem 0.2.10]) are vacuous for polynomials, whose
-expansion is finite, and are not formalized for general `f`.
+proof of 2.3.3 through `∂_{x_j}` itself. The `L₂(Ω; V)` decomposition of 2.3.1 is vacuous for
+polynomials, whose expansion is finite, and is not formalized for general `f`; the locally uniform
+convergence of 2.3.3 is `Polyaxial/Expansion.lean`, for two blocks on a ball about `0`.
 
 ## What is not here
 
-`Π_{(k)}` on `L₂(Ω; V)` and on smooth or monogenic functions in an invariant domain `Ω`; the
-measurability argument of 2.3.1 (p. 235); the locally uniform convergence of Theorem 2.3.3;
-more than two blocks in the `L₂` statement.
+`Π_{(k)}` on `L₂(Ω; V)` and on smooth or monogenic functions in an invariant domain `Ω` other
+than a ball about `0` (`Polyaxial/Expansion.lean`, two blocks); the measurability argument of
+2.3.1 (p. 235); more than two blocks in the `L₂` statement.
 
 See the reference key in `references.md`.
 -/

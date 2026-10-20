@@ -18,8 +18,9 @@ Cauchy–Riemann system, has
 off the axis. The library writes axial functions in `s = |x|²`, `F = a(x₀, s) + x b(x₀, s)`, with
 `α(x₀, r) = a(x₀, r²)` and `β(x₀, r) = r b(x₀, r²)`, and has `Δᵐ F = 4ᵐ m! (∂_sᵐ a + x ∂_sᵐ b)`
 (`smoothCKLaplacian_iterate_smoothAxial_eqOn_odd`); in `r` the two operators of the source are
-`(1/r) ∂_r [g(x₀, r²)] = 2 ∂_s g` (`sliceRadialOp_iterate_comp_sq`) and
-`∂_r [(1/r) r g(x₀, r²)] = 2r ∂_s g` (`sliceRadialOp'_iterate_comp_sq`), and `(2m)‼ = 2ᵐ m!`.
+`(1/r) ∂_r [g(x₀, r²)] = 2 ∂_s g` (`sliceInvMulRadialDeriv_iterate_comp_sq`) and
+`∂_r [(1/r) r g(x₀, r²)] = 2r ∂_s g` (`sliceRadialDerivInvMul_iterate_comp_sq`), and
+`(2m)‼ = 2ᵐ m!`.
 
 See the reference key in `references.md`.
 -/
@@ -34,10 +35,10 @@ namespace CliffordAnalysis
 variable {n : ℕ}
 
 /-- The operator `(1/r) ∂_r` in `(x₀, r)`. -/
-def sliceRadialOp (α : ℝ × ℝ → ℝ) : ℝ × ℝ → ℝ := fun q => q.2⁻¹ * axialRadialDeriv α q
+def sliceInvMulRadialDeriv (α : ℝ × ℝ → ℝ) : ℝ × ℝ → ℝ := fun q => q.2⁻¹ * axialRadialDeriv α q
 
 /-- The operator `∂_r (1/r)` in `(x₀, r)`. -/
-def sliceRadialOp' (β : ℝ × ℝ → ℝ) : ℝ × ℝ → ℝ := axialRadialDeriv fun q => q.2⁻¹ * β q
+def sliceRadialDerivInvMul (β : ℝ × ℝ → ℝ) : ℝ × ℝ → ℝ := axialRadialDeriv fun q => q.2⁻¹ * β q
 
 section Radial
 
@@ -51,8 +52,8 @@ theorem isOpen_sliceDomain (hU : IsOpen U) : IsOpen (sliceDomain U) :=
     (hU.preimage (continuous_fst.prodMk (continuous_snd.pow 2)))
 
 /-- `((1/r) ∂_r)ᵏ [a(x₀, r²)] = 2ᵏ (∂_sᵏ a)(x₀, r²)` off `r = 0`. -/
-theorem sliceRadialOp_iterate_comp_sq (hU : IsOpen U) (ha : ContDiffOn ℝ ∞ a U) (k : ℕ) :
-    EqOn (sliceRadialOp^[k] fun q => a (q.1, q.2 ^ 2))
+theorem sliceInvMulRadialDeriv_iterate_comp_sq (hU : IsOpen U) (ha : ContDiffOn ℝ ∞ a U) (k : ℕ) :
+    EqOn (sliceInvMulRadialDeriv^[k] fun q => a (q.1, q.2 ^ 2))
       (fun q => 2 ^ k * axialRadialDeriv^[k] a (q.1, q.2 ^ 2)) (sliceDomain U) := by
   induction k with
   | zero => intro q _; simp
@@ -61,7 +62,7 @@ theorem sliceRadialOp_iterate_comp_sq (hU : IsOpen U) (ha : ContDiffOn ℝ ∞ a
     have hk := contDiffOn_axialRadialDeriv_iterate_of_isOpen ha hU k
     have hd : DifferentiableAt ℝ (axialRadialDeriv^[k] a) (q.1, q.2 ^ 2) :=
       (hk.contDiffAt (hU.mem_nhds hq.2)).differentiableAt (by simp)
-    rw [Function.iterate_succ_apply', sliceRadialOp,
+    rw [Function.iterate_succ_apply', sliceInvMulRadialDeriv,
       axialRadialDeriv_eqOn (isOpen_sliceDomain hU) ih hq]
     have h := axialRadialDeriv_comp_sq (a := fun q => 2 ^ k * axialRadialDeriv^[k] a q)
       (q := q) (hd.const_mul _)
@@ -70,8 +71,8 @@ theorem sliceRadialOp_iterate_comp_sq (hU : IsOpen U) (ha : ContDiffOn ℝ ∞ a
     ring
 
 /-- `(∂_r (1/r))ᵏ [r b(x₀, r²)] = r 2ᵏ (∂_sᵏ b)(x₀, r²)` off `r = 0`. -/
-theorem sliceRadialOp'_iterate_comp_sq (hU : IsOpen U) (hb : ContDiffOn ℝ ∞ b U) (k : ℕ) :
-    EqOn (sliceRadialOp'^[k] fun q => q.2 * b (q.1, q.2 ^ 2))
+theorem sliceRadialDerivInvMul_iterate_comp_sq (hU : IsOpen U) (hb : ContDiffOn ℝ ∞ b U) (k : ℕ) :
+    EqOn (sliceRadialDerivInvMul^[k] fun q => q.2 * b (q.1, q.2 ^ 2))
       (fun q => q.2 * (2 ^ k * axialRadialDeriv^[k] b (q.1, q.2 ^ 2))) (sliceDomain U) := by
   induction k with
   | zero => intro q _; simp
@@ -82,13 +83,13 @@ theorem sliceRadialOp'_iterate_comp_sq (hU : IsOpen U) (hb : ContDiffOn ℝ ∞ 
       (hk.contDiffAt (hU.mem_nhds hq.2)).differentiableAt (by simp)
     have hW := isOpen_sliceDomain hU
     have heq : EqOn
-        (fun q' : ℝ × ℝ => q'.2⁻¹ * (sliceRadialOp'^[k] fun q => q.2 * b (q.1, q.2 ^ 2)) q')
+        (fun q' : ℝ × ℝ => q'.2⁻¹ * (sliceRadialDerivInvMul^[k] fun q => q.2 * b (q.1, q.2 ^ 2)) q')
         (fun q' => 2 ^ k * axialRadialDeriv^[k] b (q'.1, q'.2 ^ 2)) (sliceDomain U) := by
       intro q' hq'
       simp only
       rw [ih hq']
       field_simp [hq'.1]
-    rw [Function.iterate_succ_apply', sliceRadialOp', axialRadialDeriv_eqOn hW heq hq]
+    rw [Function.iterate_succ_apply', sliceRadialDerivInvMul, axialRadialDeriv_eqOn hW heq hq]
     have h := axialRadialDeriv_comp_sq (a := fun q => 2 ^ k * axialRadialDeriv^[k] b q)
       (q := q) (hd.const_mul _)
     rw [h, axialRadialDeriv_const_mul_apply hd, Function.iterate_succ_apply' axialRadialDeriv]
@@ -106,9 +107,9 @@ theorem smoothCKLaplacian_iterate_slice (m : ℕ) {U : Set (ℝ × ℝ)} (hU : I
     (h₁ : ∀ q ∈ U, axialTimeDeriv b q = -(2 * axialRadialDeriv a q))
     {p : ℝ × EuclideanPoint (2 * m + 1)} (hp : p ∈ axialDomain (2 * m + 1) U) (hp2 : p.2 ≠ 0) :
     smoothCKLaplacian^[m] (smoothAxial (2 * m + 1) a b) p =
-      ((2 * m)‼ * (sliceRadialOp^[m] fun q => a (q.1, q.2 ^ 2))
+      ((2 * m)‼ * (sliceInvMulRadialDeriv^[m] fun q => a (q.1, q.2 ^ 2))
           (p.1, Real.sqrt (euclideanSqNorm p.2))) • (1 : EuclideanCliffordAlgebra (2 * m + 1)) +
-        ((2 * m)‼ * (sliceRadialOp'^[m] fun q => q.2 * b (q.1, q.2 ^ 2))
+        ((2 * m)‼ * (sliceRadialDerivInvMul^[m] fun q => q.2 * b (q.1, q.2 ^ 2))
           (p.1, Real.sqrt (euclideanSqNorm p.2))) •
           CliffordAlgebra.ι (euclideanQuadraticForm (2 * m + 1))
             ((Real.sqrt (euclideanSqNorm p.2))⁻¹ • p.2) := by
@@ -122,7 +123,8 @@ theorem smoothCKLaplacian_iterate_slice (m : ℕ) {U : Set (ℝ × ℝ)} (hU : I
     rw [hr2]
     exact hp⟩
   rw [smoothCKLaplacian_iterate_smoothAxial_eqOn_odd m hU ha hb h₀ h₁ hp,
-    sliceRadialOp_iterate_comp_sq hU ha m hq, sliceRadialOp'_iterate_comp_sq hU hb m hq]
+    sliceInvMulRadialDeriv_iterate_comp_sq hU ha m hq,
+    sliceRadialDerivInvMul_iterate_comp_sq hU hb m hq]
   simp only [smoothAxial, hr2, map_smul, smul_smul, Nat.doubleFactorial_two_mul]
   have h4 : (4 : ℝ) ^ m = 2 ^ m * 2 ^ m := by rw [← mul_pow]; norm_num
   congr 2

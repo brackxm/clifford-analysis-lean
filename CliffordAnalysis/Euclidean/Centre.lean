@@ -21,10 +21,10 @@ annihilating and sum to `1`
 
 For even `n` the roles pass to the even subalgebra [DSS92, I.1.8.2, I.1.9.1]: `e_N` is even
 (`euclideanPseudoscalar_mem_even`) and anticommutes with every vector
-(`ι_mul_euclideanPseudoscalar_of_even`), hence commutes with `Cl⁺_{0,n}`
-(`commute_euclideanPseudoscalar_of_mem_even`). The commutant of the bivectors `eᵢ eⱼ` is
-`ℝ ⊕ ℝ e_N` (`exists_eq_of_forall_commute_gen_mul_gen`), so the centre of `Cl⁺_{0,n}` is
-`ℝ ⊕ ℝ e_N` for even `n` (`forall_commute_even_iff_of_even`) and `ℝ` for odd `n`, `e_N` being odd
+(`ι_mul_euclideanPseudoscalar_of_even`), hence commutes with `Cl⁺_{0,n}`, as it does for odd `n`,
+being central (`commute_euclideanPseudoscalar_of_mem_even`). The commutant of the bivectors
+`eᵢ eⱼ` is `ℝ ⊕ ℝ e_N` (`exists_eq_of_forall_commute_gen_mul_gen`), so the centre of `Cl⁺_{0,n}` is
+`ℝ ⊕ ℝ e_N` for even `n` (`forall_commute_even_iff`) and `ℝ` for odd `n`, `e_N` being odd
 (`forall_commute_even_iff_of_odd`). `e_N² = 1` for `n ≡ 0 (mod 4)` and `-1` for
 `n ≡ 2 (mod 4)`, and in the first case `(1 ± e_N)/2` are central idempotents of `Cl⁺_{0,n}`
 (`euclideanPseudoscalar_evenIdempotents`).
@@ -112,11 +112,6 @@ theorem gen_mul_euclideanCliffordMonomial_eq (i : Fin n) (s : Finset (Fin n)) :
       ((if i ∈ s then 1 else 0) + (s.filter (i < ·)).card) =
       ((s.filter (· < i)).card + if i ∈ s then 1 else 0) + 2 * (s.filter (i < ·)).card by ring,
     pow_add _ (_ + _) (2 * _), pow_mul, neg_one_sq, one_pow, mul_one]
-
-/-- `eᵢ² = -1`. -/
-theorem gen_mul_gen_self (i : Fin n) : (𝔢 i) * (𝔢 i) = -1 := by
-  rw [← euclideanCliffordMonomial_singleton, euclideanCliffordMonomial_mul_self, card_singleton]
-  norm_num
 
 /-- `eᵢ` and `e_S` commute exactly when `|S ∖ {i}|` is even. -/
 theorem commute_gen_euclideanCliffordMonomial_iff (i : Fin n) (s : Finset (Fin n)) :
@@ -419,11 +414,15 @@ theorem ι_mul_euclideanPseudoscalar_of_even (hn : Even n) (v : Fin n → ℝ) :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_smul, smul_mul_assoc, hgen i, mul_smul_comm, smul_neg]
 
-/-- **For even `n`, `e_N` lies in the centre of the even subalgebra** [DSS92, I.1.8.2 (1), p. 67]:
-it commutes with every product of two vectors, hence with all of `Cl⁺_{0,n}`. -/
-theorem commute_euclideanPseudoscalar_of_mem_even (hn : Even n) {x : EuclideanCliffordAlgebra n}
+/-- **`e_N` commutes with the even subalgebra** [DSS92, I.1.8.2 (1), p. 67]: for even `n` it
+commutes with every product of two vectors, hence with all of `Cl⁺_{0,n}`; for odd `n` it is
+central (`euclideanPseudoscalar_mem_center`). -/
+theorem commute_euclideanPseudoscalar_of_mem_even {x : EuclideanCliffordAlgebra n}
     (hx : x ∈ CliffordAlgebra.even (euclideanQuadraticForm n)) :
     Commute (euclideanPseudoscalar n) x := by
+  rcases Nat.even_or_odd n with hn | hn
+  swap
+  · exact ((Subalgebra.mem_center_iff.mp (euclideanPseudoscalar_mem_center hn)) x).symm
   rw [← SetLike.mem_coe, ← Subalgebra.coe_toSubmodule, even_toSubmodule] at hx
   induction x, hx using even_induction with
   | algebraMap r => exact Algebra.commutes r _ |>.symm
@@ -529,8 +528,9 @@ theorem gen_mul_gen_mem_even (i j : Fin n) :
   exact ι_mul_ι_mem_evenOdd_zero _ _ _
 
 /-- **The centre of `Cl⁺_{0,n}` for even `n` is `ℝ ⊕ ℝ e_N`** [DSS92, I.1.8.2 (1), p. 67]:
-an element commutes with all of `Cl⁺_{0,n}` exactly when it is `a + b e_N`. -/
-theorem forall_commute_even_iff_of_even (hn : Even n) (hn0 : n ≠ 0)
+an element commutes with all of `Cl⁺_{0,n}` exactly when it is `a + b e_N`. Stated for every
+`n ≥ 1`, as the commutant of `Cl⁺_{0,n}` in `Cl_{0,n}`; for even `n`, `e_N` is even. -/
+theorem forall_commute_even_iff (hn0 : n ≠ 0)
     (x : EuclideanCliffordAlgebra n) :
     (∀ y ∈ CliffordAlgebra.even (euclideanQuadraticForm n), Commute x y) ↔
       ∃ a b : ℝ, x = algebraMap ℝ _ a + b • euclideanPseudoscalar n := by
@@ -539,7 +539,7 @@ theorem forall_commute_even_iff_of_even (hn : Even n) (hn0 : n ≠ 0)
       (h _ (gen_mul_gen_mem_even i j)).symm
   · rintro ⟨a, b, rfl⟩ y hy
     exact (Algebra.commute_algebraMap_left a y).add_left
-      ((commute_euclideanPseudoscalar_of_mem_even hn hy).smul_left b)
+      ((commute_euclideanPseudoscalar_of_mem_even hy).smul_left b)
 
 /-- **The centre of `Cl⁺_{0,n}` for odd `n` is `ℝ`** [DSS92, I.1.8.2 (2), p. 67]: an even
 element commuting with all of `Cl⁺_{0,n}` is a scalar. The commutant `ℝ ⊕ ℝ e_N` of the
@@ -610,7 +610,7 @@ theorem euclideanPseudoscalar_evenIdempotents (hn : n % 4 = 0) :
   have hmem := euclideanPseudoscalar_mem_even he
   refine ⟨Subalgebra.smul_mem _ (add_mem (one_mem _) hmem) _,
     Subalgebra.smul_mem _ (sub_mem (one_mem _) hmem) _, fun x hx => ?_, ?_, ?_, ?_, ?_⟩
-  · have hc := commute_euclideanPseudoscalar_of_mem_even he hx
+  · have hc := commute_euclideanPseudoscalar_of_mem_even hx
     exact ⟨((Commute.one_left x).add_left hc).smul_left _,
       ((Commute.one_left x).sub_left hc).smul_left _⟩
   · simp only [p, smul_mul_smul_comm, add_mul, mul_add, one_mul, mul_one, h2]

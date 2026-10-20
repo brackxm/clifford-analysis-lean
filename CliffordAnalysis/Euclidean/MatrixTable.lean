@@ -42,14 +42,14 @@ def complexFourGen : Fin 5 → Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=
 theorem complexFourGen_mul_self (i : Fin 5) : complexFourGen i * complexFourGen i = -1 := by
   fin_cases i <;>
     simp [complexFourGen, ← mul_kronecker_mul, smul_smul, pauliX_mul_self, pauliZ_mul_self,
-      pauliJ_mul_self, neg_kronecker', kronecker_neg']
+      pauliJ_mul_self, neg_kronecker, kronecker_neg]
 
 theorem complexFourGen_anticommute (i j : Fin 5) (h : i ≠ j) :
     complexFourGen i * complexFourGen j = -(complexFourGen j * complexFourGen i) := by
   fin_cases i <;> fin_cases j <;> first | exact absurd rfl h |
     simp [complexFourGen, ← mul_kronecker_mul, pauliX_mul_self, pauliX_mul_pauliZ,
       pauliZ_mul_pauliX, pauliX_mul_pauliJ, pauliJ_mul_pauliX, pauliZ_mul_pauliJ, pauliJ_mul_pauliZ,
-      neg_kronecker', kronecker_neg']
+      neg_kronecker, kronecker_neg]
 
 /-- `Cl_{0,5} → ℂ(4)`, `eᵢ ↦` the `i`th of `complexFourGen`. -/
 def cliffordFiveHom :

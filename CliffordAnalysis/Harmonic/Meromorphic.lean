@@ -89,40 +89,6 @@ theorem mem_euclideanNorm_sub_lt_self (y : EuclideanPoint n) {r : ℝ} (hr : 0 <
     simp [euclideanNorm, euclideanNormSq]]
   exact hr
 
-local notation "𝔼" => EuclideanSpace ℝ (Fin n)
-local notation "𝔢" => euclideanSpaceEquiv n
-
-/-- Points `aₖ` with `|aₖ| → ∞` are separated from any `y`: for a set `E` of indices containing
-those with `aₖ = y`, a closed ball around `y` misses every `aₖ`, `k ∉ E`. -/
-theorem exists_pos_forall_ne_of_tendsto {a : ℕ → EuclideanPoint n}
-    (hlim : Tendsto (fun i => euclideanNorm (a i)) atTop atTop) (y : EuclideanPoint n)
-    (E : Set ℕ) (hE : ∀ k ∉ E, a k ≠ y) :
-    ∃ r, 0 < r ∧ ∀ k ∉ E, ∀ x, euclideanNorm (x - y) ≤ r → x ≠ a k := by
-  obtain ⟨N, hN⟩ := eventually_atTop.1
-    (hlim.eventually (eventually_ge_atTop (2 * (euclideanNorm y + 1))))
-  obtain ⟨S, hSdef⟩ : ∃ S : Set 𝔼,
-      S = (fun k => (𝔢).symm (a k)) '' ((Finset.range N : Set ℕ) \ E) := ⟨_, rfl⟩
-  have hS : IsClosed S := by
-    rw [hSdef]; exact ((Finset.range N).finite_toSet.sdiff.image _).isClosed
-  have hyS : (𝔢).symm y ∉ S := by
-    rw [hSdef]
-    rintro ⟨k, hk, hky⟩
-    exact hE k hk.2 (by simpa using congrArg 𝔢 hky)
-  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hS.isOpen_compl _ hyS
-  refine ⟨min (ε / 2) 1, by positivity, fun k hk x hx hxa => ?_⟩
-  by_cases hkN : k < N
-  · refine hball (show dist ((𝔢).symm x) ((𝔢).symm y) < ε from ?_) ?_
-    · rw [dist_eq_norm, ← map_sub, norm_euclideanSpaceEquiv_symm]
-      exact hx.trans_lt ((min_le_left _ _).trans_lt (by linarith))
-    · rw [hSdef, hxa]
-      exact ⟨k, ⟨Finset.mem_coe.2 (Finset.mem_range.2 hkN), hk⟩, rfl⟩
-  · have h1 := hN k (not_lt.1 hkN)
-    have h2 := euclideanNorm_le_sub_add x y
-    have h3 : euclideanNorm (x - y) ≤ 1 := hx.trans (min_le_right _ _)
-    have h4 := euclideanNorm_nonneg y
-    rw [← hxa] at h1
-    linarith
-
 /-- Points `aᵢ` with `|aᵢ| → ∞` form a closed set. -/
 theorem isOpen_compl_range_of_tendsto {a : ℕ → EuclideanPoint n}
     (hlim : Tendsto (fun i => euclideanNorm (a i)) atTop atTop) : IsOpen (range a)ᶜ := by

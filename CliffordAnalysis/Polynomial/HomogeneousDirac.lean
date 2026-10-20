@@ -77,18 +77,6 @@ theorem polynomialLaplacian_mem_homogeneous
   have h₂ := polynomialPartialDerivative_mem_homogeneous (k := k - 1) i h₁
   simpa [Nat.sub_sub] using h₂
 
-/-- The Dirac operator as a map between consecutive homogeneous pieces. -/
-def homogeneousPolynomialDirac
-    {n k : ℕ} :
-    HomogeneousCliffordPolynomial n k → HomogeneousCliffordPolynomial n (k - 1) :=
-  fun f => ⟨polynomialDirac f.1, polynomialDirac_mem_homogeneous f.2⟩
-
-/-- The Laplacian as a map from degree `k` to degree `k - 2`. -/
-def homogeneousPolynomialLaplacian
-    {n k : ℕ} :
-    HomogeneousCliffordPolynomial n k → HomogeneousCliffordPolynomial n (k - 2) :=
-  fun f => ⟨polynomialLaplacian f.1, polynomialLaplacian_mem_homogeneous f.2⟩
-
 /-- The real submodule of degree-`k` homogeneous monogenic Clifford polynomials. -/
 def homogeneousMonogenicSubmodule (n k : ℕ) :
     Submodule ℝ (CliffordPolynomial n) :=

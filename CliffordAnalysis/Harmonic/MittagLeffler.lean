@@ -18,7 +18,8 @@ import CliffordAnalysis.Harmonic.DerivativeConvergence
 The source's: on `|x| < |aᵢ|`, `Gᵢ` is monogenic, so its Taylor polynomials approximate it uniformly on
 `|x| ≤ |aᵢ|/2` (`exists_polynomialMonogenic_norm_sub_lt`, from `Harmonic/SphericalExpansion.lean`); with
 `Zᵢ` within `2⁻ⁱ`, `∑ (Gᵢ − Zᵢ)` converges uniformly on every ball, all but finitely many terms being
-bounded by `2⁻ⁱ` there. On a ball that misses the poles of the terms it keeps, the sum is monogenic, as
+bounded by `2⁻ⁱ` there. On a ball that misses the poles of the terms it keeps
+(`exists_pos_forall_ne_of_tendsto`), the sum is monogenic, as
 a locally uniform limit of monogenic partial sums (`smoothDirac_eqOn_zero_of_tendstoLocallyUniformlyOn_sum`,
 `monogenicOn_tsum`); near `aⱼ` the sum is `Gⱼ − Zⱼ` plus the sum without the `j`-th term.
 
@@ -113,6 +114,37 @@ theorem isCompact_euclideanNorm_sub_le (c : EuclideanPoint n) (r : ℝ) :
   rw [h]
   exact (isCompact_closedBall _ _).image (𝔢).continuous
 
+/-- Points `aₖ` with `|aₖ| → ∞` are separated from any `y`: for a set `E` of indices containing
+those with `aₖ = y`, a closed ball around `y` misses every `aₖ`, `k ∉ E`. -/
+theorem exists_pos_forall_ne_of_tendsto {a : ℕ → EuclideanPoint n}
+    (hlim : Tendsto (fun i => euclideanNorm (a i)) atTop atTop) (y : EuclideanPoint n)
+    (E : Set ℕ) (hE : ∀ k ∉ E, a k ≠ y) :
+    ∃ r, 0 < r ∧ ∀ k ∉ E, ∀ x, euclideanNorm (x - y) ≤ r → x ≠ a k := by
+  obtain ⟨N, hN⟩ := eventually_atTop.1
+    (hlim.eventually (eventually_ge_atTop (2 * (euclideanNorm y + 1))))
+  obtain ⟨S, hSdef⟩ : ∃ S : Set 𝔼,
+      S = (fun k => (𝔢).symm (a k)) '' ((Finset.range N : Set ℕ) \ E) := ⟨_, rfl⟩
+  have hS : IsClosed S := by
+    rw [hSdef]; exact ((Finset.range N).finite_toSet.sdiff.image _).isClosed
+  have hyS : (𝔢).symm y ∉ S := by
+    rw [hSdef]
+    rintro ⟨k, hk, hky⟩
+    exact hE k hk.2 (by simpa using congrArg 𝔢 hky)
+  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hS.isOpen_compl _ hyS
+  refine ⟨min (ε / 2) 1, by positivity, fun k hk x hx hxa => ?_⟩
+  by_cases hkN : k < N
+  · refine hball (show dist ((𝔢).symm x) ((𝔢).symm y) < ε from ?_) ?_
+    · rw [dist_eq_norm, ← map_sub, norm_euclideanSpaceEquiv_symm]
+      exact hx.trans_lt ((min_le_left _ _).trans_lt (by linarith))
+    · rw [hSdef, hxa]
+      exact ⟨k, ⟨Finset.mem_coe.2 (Finset.mem_range.2 hkN), hk⟩, rfl⟩
+  · have h1 := hN k (not_lt.1 hkN)
+    have h2 := euclideanNorm_le_sub_add x y
+    have h3 : euclideanNorm (x - y) ≤ 1 := hx.trans (min_le_right _ _)
+    have h4 := euclideanNorm_nonneg y
+    rw [← hxa] at h1
+    linarith
+
 /-- **Mittag-Leffler's theorem** [BDS82, 12.3.6, pp. 95–97], `n ≥ 2`: for distinct points `aᵢ` of `ℝⁿ` with
 `|aᵢ| → ∞` and functions `Gᵢ`, `C²` with `D Gᵢ = 0` off `aᵢ`, there is `f`, `C²` with `D f = 0` off the `aᵢ`, such that
 near each `aᵢ`, `f = g + Gᵢ` with `g` `C²` and `D g = 0` on a ball around `aᵢ`: `f` has the prescribed singular parts. -/
@@ -189,31 +221,7 @@ theorem exists_mittagLeffler (hn : 2 ≤ n) (a : ℕ → EuclideanPoint n) (ha :
     simp only [cliffordCoordinates_apply, map_add, map_neg, Pi.neg_apply] at this ⊢
     rwa [← sub_eq_add_neg]
   -- a ball around `y` missing every pole outside `E`
-  have hsep : ∀ (y : EuclideanPoint n) (E : Set ℕ), (∀ k ∉ E, a k ≠ y) →
-      ∃ r, 0 < r ∧ ∀ k ∉ E, ∀ x, euclideanNorm (x - y) ≤ r → x ≠ a k := by
-    intro y E hE
-    obtain ⟨N, hN⟩ := eventually_atTop.1 (hlim.eventually (eventually_ge_atTop (2 * (euclideanNorm y + 1))))
-    obtain ⟨S, hSdef⟩ : ∃ S : Set 𝔼, S = (fun k => (𝔢).symm (a k)) '' ((Finset.range N : Set ℕ) \ E) := ⟨_, rfl⟩
-    have hS : IsClosed S := by
-      rw [hSdef]; exact ((Finset.range N).finite_toSet.sdiff.image _).isClosed
-    have hyS : (𝔢).symm y ∉ S := by
-      rw [hSdef]
-      rintro ⟨k, hk, hky⟩
-      exact hE k hk.2 (by simpa using congrArg 𝔢 hky)
-    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hS.isOpen_compl _ hyS
-    refine ⟨min (ε / 2) 1, by positivity, fun k hk x hx hxa => ?_⟩
-    by_cases hkN : k < N
-    · refine hball (show dist ((𝔢).symm x) ((𝔢).symm y) < ε from ?_) ?_
-      · rw [dist_eq_norm, ← map_sub, norm_euclideanSpaceEquiv_symm]
-        exact hx.trans_lt ((min_le_left _ _).trans_lt (by linarith))
-      · rw [hSdef, hxa]
-        exact ⟨k, ⟨Finset.mem_coe.2 (Finset.mem_range.2 hkN), hk⟩, rfl⟩
-    · have h1 := hN k (not_lt.1 hkN)
-      have h2 := euclideanNorm_le_sub_add x y
-      have h3 : euclideanNorm (x - y) ≤ 1 := hx.trans (min_le_right _ _)
-      have h4 := euclideanNorm_nonneg y
-      rw [← hxa] at h1
-      linarith
+  have hsep := fun y E hE => exists_pos_forall_ne_of_tendsto (a := a) hlim y E hE
   obtain ⟨F, hFdef⟩ : ∃ F : Set ℕ → ℕ → EuclideanPoint n → EuclideanCliffordAlgebra n,
       F = fun S k y => if k ∈ S then H k y else 0 := ⟨_, rfl⟩
   -- uniform bounds on closed balls missing the poles that are kept

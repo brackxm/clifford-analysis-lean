@@ -5,6 +5,7 @@ Authors: Michael Brackx
 -/
 import CliffordAnalysis.Harmonic.DerivativeConvergence
 import CliffordAnalysis.Analysis.TaylorPolynomial
+import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
 /-!
 # Interior estimates for the derivatives of harmonic functions
@@ -12,14 +13,14 @@ import CliffordAnalysis.Analysis.TaylorPolynomial
 For `n ≥ 2`, a harmonic `u` bounded by `M` on `B̄(x, R)` satisfies
 `|∂_{v₁} ⋯ ∂_{vₘ} u(x)| ≤ (n m / R)^m |v₁| ⋯ |vₘ| M` (`abs_iteratedDirDeriv_le`): the gradient
 estimate (`Harmonic/Liouville.lean`) applied on nested balls of radius `R/m`, derivatives of harmonic
-functions being harmonic.  Hence a harmonic function on `ℝⁿ` of growth `|u(y)| ≤ C (1 + |y|)^k` has
-all derivatives of order `k + 1` equal to `0` (`iteratedDirDeriv_eq_zero_of_growth`), the estimate on
-`B(x, R)` being `O(1/R)`; restricted to the lines `t ↦ t x` (`iteratedDeriv_comp_smul`,
-`iteratedDirDeriv_replicate`) it is then its Taylor polynomial of degree `k` at `0`
-(`eq_sum_iteratedFDeriv_of_growth`) — Liouville's theorem for polynomial growth
-[DSS92, II.1.6.3, Theorem 2 (i)].  Growth `o(|y|^{k+1})` suffices: with `|u| ≤ ε|y|^{k+1} + C` the
-estimate is `O(ε) + O(1/R^{k+1})` (`iteratedDirDeriv_eq_zero_of_isLittleO`,
-`eq_sum_iteratedFDeriv_of_isLittleO`), also coordinatewise and for monogenic functions
+functions being harmonic.  Hence a harmonic function on `ℝⁿ` with `u(y) = o(|y|^{k+1})` has all
+derivatives of order `k + 1` equal to `0`: with `|u| ≤ ε|y|^{k+1} + C` the estimate on `B(x, R)` is
+`O(ε) + O(1/R^{k+1})` (`iteratedDirDeriv_eq_zero_of_isLittleO`); restricted to the lines `t ↦ t x`
+(`iteratedDeriv_comp_smul`, `iteratedDirDeriv_replicate`) it is then its Taylor polynomial of
+degree `k` at `0` (`eq_sum_iteratedFDeriv_of_isLittleO`).  Growth `|u(y)| ≤ C (1 + |y|)^k` is such
+(`isLittleO_of_abs_le_mul_one_add_pow`, `iteratedDirDeriv_eq_zero_of_growth`,
+`eq_sum_iteratedFDeriv_of_growth`) — Liouville's theorem for polynomial growth
+[DSS92, II.1.6.3, Theorem 2 (i)] — also coordinatewise and for monogenic functions
 (`eq_sum_iteratedFDeriv_of_smoothDirac_eq_zero_of_isLittleO`).  The Taylor polynomial is a
 polynomial in the coordinates of total degree at most `k` (`exists_mvPolynomial_eq_diagonal`), so
 the theorem holds as the source states it (`exists_mvPolynomial_of_growth`,
@@ -100,50 +101,6 @@ theorem abs_iteratedDirDeriv_le (hn : 2 ≤ n) {u : 𝔼 → ℝ} {Ω : Set 𝔼
       rw [pow_succ]
       field_simp
 
-/-- **Liouville's theorem for polynomial growth, the derivatives**: a harmonic function on `ℝⁿ` with
-`|u(y)| ≤ C (1 + |y|)^k` has all iterated directional derivatives of order `k + 1` equal to `0`,
-`n ≥ 2`.  The interior estimate on `B(x, R)` is `O(1/R)`. -/
-theorem iteratedDirDeriv_eq_zero_of_growth (hn : 2 ≤ n) {u : 𝔼 → ℝ}
-    (hu : HarmonicOnNhd u Set.univ) {C : ℝ} {k : ℕ} (hC : ∀ y, |u y| ≤ C * (1 + ‖y‖) ^ k)
-    (vs : List 𝔼) (hvs : vs.length = k + 1) (x : 𝔼) : iteratedDirDeriv vs u x = 0 := by
-  have hC0 : 0 ≤ C := by
-    have := (abs_nonneg _).trans (hC 0)
-    simpa using this
-  set P : ℝ := (vs.map (fun v => ‖v‖)).prod
-  have hP : 0 ≤ P := List.prod_nonneg fun a ha => by
-    obtain ⟨v, -, rfl⟩ := List.mem_map.1 ha; exact norm_nonneg v
-  set A : ℝ := ((n : ℝ) * (k + 1)) ^ (k + 1) * P * C * 2 ^ k
-  have hA : 0 ≤ A := by positivity
-  -- for `R ≥ 1 + |x|`, `|∂u(x)| ≤ A / R`
-  have hbound : ∀ R, 1 + ‖x‖ ≤ R → |iteratedDirDeriv vs u x| ≤ A / R := by
-    intro R hRx
-    have hR : 0 < R := by linarith [norm_nonneg x]
-    have h := abs_iteratedDirDeriv_le hn hu vs hR (Set.subset_univ _)
-      (M := C * (2 * R) ^ k) fun y hy => by
-        refine (hC y).trans (mul_le_mul_of_nonneg_left
-          (pow_le_pow_left₀ (by positivity) ?_ k) hC0)
-        have : ‖y‖ ≤ ‖x‖ + R := by
-          have := norm_le_norm_add_norm_sub' y x
-          rw [mem_closedBall, dist_eq_norm] at hy
-          linarith
-        linarith
-    refine h.trans (le_of_eq ?_)
-    rw [hvs]
-    simp only [A, P]
-    push_cast
-    rw [mul_pow, div_pow]
-    field_simp
-    ring
-  refine abs_nonpos_iff.1 (le_of_forall_pos_le_add fun ε hε => ?_)
-  set R : ℝ := max (1 + ‖x‖) (A / ε + 1)
-  have hR1 : 1 + ‖x‖ ≤ R := le_max_left _ _
-  have hR2 : A / ε + 1 ≤ R := le_max_right _ _
-  have hRpos : 0 < R := by linarith [norm_nonneg x]
-  refine (hbound R hR1).trans ?_
-  rw [zero_add, div_le_iff₀ hRpos]
-  have : A ≤ ε * (A / ε) := by rw [mul_div_cancel₀ _ hε.ne']
-  nlinarith
-
 /-! ## Polynomial growth -/
 
 /-- `∂_x^j u(y) = D^j u(y)(x, …, x)` for smooth `u`. -/
@@ -190,16 +147,6 @@ theorem eq_sum_iteratedFDeriv_of_iteratedDirDeriv_eq_zero (hn : 2 ≤ n) {u : �
   rw [h]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [iteratedDeriv_comp_smul hsm, zero_smul, iteratedDirDeriv_replicate hsm]
-
-/-- **Liouville's theorem for polynomial growth** [DSS92, II.1.6.3, Theorem 2 (i)], for harmonic
-functions, `n ≥ 2`: a harmonic function on `ℝⁿ` with `|u(y)| ≤ C (1 + |y|)^k` is its Taylor
-polynomial of degree `k` at `0`, `u(x) = ∑_{j ≤ k} D^j u(0)(x, …, x)/j!`. -/
-theorem eq_sum_iteratedFDeriv_of_growth (hn : 2 ≤ n) {u : 𝔼 → ℝ}
-    (hu : HarmonicOnNhd u Set.univ) {C : ℝ} {k : ℕ} (hC : ∀ y, |u y| ≤ C * (1 + ‖y‖) ^ k)
-    (x : 𝔼) :
-    u x = ∑ j ∈ Finset.range (k + 1), iteratedFDeriv ℝ j u 0 (fun _ => x) / j.factorial :=
-  eq_sum_iteratedFDeriv_of_iteratedDirDeriv_eq_zero hn hu
-    (fun vs hvs y => iteratedDirDeriv_eq_zero_of_growth hn hu hC vs hvs y) x
 
 /-- **Liouville's theorem for growth `o(|y|^{k+1})`, the derivatives**: a harmonic function on `ℝⁿ`
 with `u(y) = o(|y|^{k+1})` at infinity has all iterated directional derivatives of order `k + 1`
@@ -260,6 +207,41 @@ theorem eq_sum_iteratedFDeriv_of_isLittleO (hn : 2 ≤ n) {u : 𝔼 → ℝ}
     u x = ∑ j ∈ Finset.range (k + 1), iteratedFDeriv ℝ j u 0 (fun _ => x) / j.factorial :=
   eq_sum_iteratedFDeriv_of_iteratedDirDeriv_eq_zero hn hu
     (fun vs hvs y => iteratedDirDeriv_eq_zero_of_isLittleO hn hu ho vs hvs y) x
+
+/-- A growth bound `|u(y)| ≤ C (1 + |y|)^k` makes `u = o(|y|^{k+1})` at infinity. -/
+theorem isLittleO_of_abs_le_mul_one_add_pow {u : 𝔼 → ℝ} {C : ℝ} {k : ℕ}
+    (hC : ∀ y, |u y| ≤ C * (1 + ‖y‖) ^ k) : u =o[cocompact 𝔼] fun y => ‖y‖ ^ (k + 1) := by
+  have h1 : u =O[cocompact 𝔼] fun y => (1 + ‖y‖) ^ k :=
+    Asymptotics.IsBigO.of_bound C (Eventually.of_forall fun y => by
+      rw [Real.norm_eq_abs, Real.norm_eq_abs,
+        abs_of_nonneg (a := (1 + ‖y‖) ^ k) (by positivity)]
+      exact hC y)
+  have h3 : (fun t : ℝ => 1 + t) =O[atTop] fun t => t :=
+    Asymptotics.IsBigO.of_bound 2 (by
+      filter_upwards [eventually_ge_atTop 1] with t ht
+      rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (by linarith),
+        abs_of_nonneg (by linarith)]
+      linarith)
+  have h2 : (fun t : ℝ => (1 + t) ^ k) =o[atTop] fun t => t ^ (k + 1) :=
+    (h3.pow k).trans_isLittleO (Asymptotics.isLittleO_pow_pow_atTop_of_lt (Nat.lt_succ_self k))
+  exact h1.trans_isLittleO (h2.comp_tendsto tendsto_norm_cocompact_atTop)
+
+/-- **Liouville's theorem for polynomial growth, the derivatives**: a harmonic function on `ℝⁿ` with
+`|u(y)| ≤ C (1 + |y|)^k` has all iterated directional derivatives of order `k + 1` equal to `0`,
+`n ≥ 2`: the growth is `o(|y|^{k+1})` (`iteratedDirDeriv_eq_zero_of_isLittleO`). -/
+theorem iteratedDirDeriv_eq_zero_of_growth (hn : 2 ≤ n) {u : 𝔼 → ℝ}
+    (hu : HarmonicOnNhd u Set.univ) {C : ℝ} {k : ℕ} (hC : ∀ y, |u y| ≤ C * (1 + ‖y‖) ^ k)
+    (vs : List 𝔼) (hvs : vs.length = k + 1) (x : 𝔼) : iteratedDirDeriv vs u x = 0 :=
+  iteratedDirDeriv_eq_zero_of_isLittleO hn hu (isLittleO_of_abs_le_mul_one_add_pow hC) vs hvs x
+
+/-- **Liouville's theorem for polynomial growth** [DSS92, II.1.6.3, Theorem 2 (i)], for harmonic
+functions, `n ≥ 2`: a harmonic function on `ℝⁿ` with `|u(y)| ≤ C (1 + |y|)^k` is its Taylor
+polynomial of degree `k` at `0`, `u(x) = ∑_{j ≤ k} D^j u(0)(x, …, x)/j!`. -/
+theorem eq_sum_iteratedFDeriv_of_growth (hn : 2 ≤ n) {u : 𝔼 → ℝ}
+    (hu : HarmonicOnNhd u Set.univ) {C : ℝ} {k : ℕ} (hC : ∀ y, |u y| ≤ C * (1 + ‖y‖) ^ k)
+    (x : 𝔼) :
+    u x = ∑ j ∈ Finset.range (k + 1), iteratedFDeriv ℝ j u 0 (fun _ => x) / j.factorial :=
+  eq_sum_iteratedFDeriv_of_isLittleO hn hu (isLittleO_of_abs_le_mul_one_add_pow hC) x
 
 /-- A harmonic `u` with values in `ι → ℝ` whose coordinates are their Taylor polynomials of degree
 `k` at `0` is its Taylor polynomial of degree `k` at `0`: the `j`-th derivative of a coordinate is

@@ -38,15 +38,16 @@ first: `e^{−|x|²/2} M = ∑ᵢ x^{2i} M/(2ⁱ i!)` (`x² = −|x|²`), and it
 
 * With `CK(xˢ M) = ∑_j ∏_{l<j} κ(s − l)/j! x₀ʲ x^{s−j} M`, `F_m` is a double series with terms
   `a(i, m + j)/j! x₀ʲ x^{2i−m−j} M(x)`, dominated by
-  `C R^{2i} (2i + 2k + n)^{m+j} Tʲ/(2ⁱ i! j!)` on compact sets (`summable_hermiteGenMajorant`).
-  So `F_m` converges locally uniformly and is monogenic (Weierstrass,
-  `smoothCKMonogenicOnNhd_hermiteGenSeries`), and summing by columns,
-  `F_m(x₀, x) = ∑_j x₀ʲ/j! c_{m+j}(x)` with `c_m = F_m(0, ·)` (`hasSum_hermiteGenSeries_pow`).
+  `C R^{2i} (2i + 2k + n)^{m+j} Tʲ/(2ⁱ i! j!)` on compact sets
+  (`summable_hermiteGeneratingMajorant`). So `F_m` converges locally uniformly and is monogenic
+  (Weierstrass, `smoothCKMonogenicOnNhd_hermiteGeneratingSeries`), and summing by columns,
+  `F_m(x₀, x) = ∑_j x₀ʲ/j! c_{m+j}(x)` with `c_m = F_m(0, ·)`
+  (`hasSum_hermiteGeneratingSeries_pow`).
 * So `∂₀ F_m = c_{m+1}` on `x₀ = 0`, an entire power series being differentiated termwise, and
-  `(∂₀ + D) F_m = 0` gives `D c_m = −c_{m+1}` (`smoothDirac_hermiteGenSlice`): termwise
+  `(∂₀ + D) F_m = 0` gives `D c_m = −c_{m+1}` (`smoothDirac_hermiteGeneratingSlice`): termwise
   differentiation in `x` without estimating a derivative.
 * `c_0 = e^{−|x|²/2} M` by the exponential series, and `−D(e^{−|x|²/2} f) = e^{−|x|²/2}(x − D) f`
-  (`smoothDirac_gaussian_smul`), so `c_m = e^{−|x|²/2} H_m(M)` (`hermiteGenSlice_eq`).
+  (`smoothDirac_gaussian_smul`), so `c_m = e^{−|x|²/2} H_m(M)` (`hermiteGeneratingSlice_eq`).
 * Uniqueness is that of monogenic functions agreeing on `x₀ = 0`
   (`eqOn_of_smoothCKMonogenicOnNhd`).
 
@@ -68,7 +69,7 @@ local notation "ιₙ" => CliffordAlgebra.ι (euclideanQuadraticForm n)
 
 /-- `a(i, m) = ∏_{l<m} κ(2i − l)/(2ⁱ i!)`: the coefficient of `x₀^j/j! · x^{2i−m−j} M` in
 `(−D)^m` of the `i`-th term of `e^{−|x|²/2} M = ∑ᵢ x^{2i} M/(2ⁱ i!)`, `m + j` in place of `m`. -/
-def hermiteGenCoeff (n k i m : ℕ) : ℝ :=
+def hermiteGeneratingCoeff (n k i m : ℕ) : ℝ :=
   (∏ l ∈ Finset.range m, positionPowerDiracConstant n k (2 * i - l)) / (2 ^ i * i.factorial)
 
 theorem positionPowerDiracConstant_zero (n k : ℕ) : positionPowerDiracConstant n k 0 = 0 := by
@@ -89,13 +90,14 @@ theorem abs_positionPowerDiracConstant_le (n k s : ℕ) :
     linarith
 
 /-- `a(i, m) = 0` for `m > 2i`: the factor `κ(0) = 0`. -/
-theorem hermiteGenCoeff_eq_zero {k i m : ℕ} (h : 2 * i < m) : hermiteGenCoeff n k i m = 0 := by
-  rw [hermiteGenCoeff, Finset.prod_eq_zero (i := 2 * i) (Finset.mem_range.2 h)
+theorem hermiteGeneratingCoeff_eq_zero {k i m : ℕ} (h : 2 * i < m) :
+    hermiteGeneratingCoeff n k i m = 0 := by
+  rw [hermiteGeneratingCoeff, Finset.prod_eq_zero (i := 2 * i) (Finset.mem_range.2 h)
     (by rw [Nat.sub_self, positionPowerDiracConstant_zero]), zero_div]
 
-theorem abs_hermiteGenCoeff_le (n k i m : ℕ) :
-    |hermiteGenCoeff n k i m| ≤ (2 * i + 2 * k + n : ℝ) ^ m / (2 ^ i * i.factorial) := by
-  rw [hermiteGenCoeff, abs_div, abs_of_pos (by positivity : (0 : ℝ) < 2 ^ i * i.factorial),
+theorem abs_hermiteGeneratingCoeff_le (n k i m : ℕ) :
+    |hermiteGeneratingCoeff n k i m| ≤ (2 * i + 2 * k + n : ℝ) ^ m / (2 ^ i * i.factorial) := by
+  rw [hermiteGeneratingCoeff, abs_div, abs_of_pos (by positivity : (0 : ℝ) < 2 ^ i * i.factorial),
     Finset.abs_prod]
   gcongr
   calc ∏ l ∈ Finset.range m, |positionPowerDiracConstant n k (2 * i - l)|
@@ -107,10 +109,11 @@ theorem abs_hermiteGenCoeff_le (n k i m : ℕ) :
     _ = _ := by rw [Finset.prod_const, Finset.card_range]
 
 /-- `a(i, m) ∏_{l<j} κ(2i − m − l) = a(i, m + j)`. -/
-theorem hermiteGenCoeff_mul_prod (n k i m j : ℕ) :
-    hermiteGenCoeff n k i m * ∏ l ∈ Finset.range j, positionPowerDiracConstant n k (2 * i - m - l) =
-      hermiteGenCoeff n k i (m + j) := by
-  simp only [hermiteGenCoeff, Finset.prod_range_add, Nat.sub_sub]
+theorem hermiteGeneratingCoeff_mul_prod (n k i m j : ℕ) :
+    hermiteGeneratingCoeff n k i m * ∏ l ∈ Finset.range j,
+        positionPowerDiracConstant n k (2 * i - m - l) =
+      hermiteGeneratingCoeff n k i (m + j) := by
+  simp only [hermiteGeneratingCoeff, Finset.prod_range_add, Nat.sub_sub]
   ring
 
 /-! ### The terms -/
@@ -141,39 +144,40 @@ theorem norm_positionPower_le {M : CliffordPolynomial n} {x : EuclideanPoint n} 
 
 /-- The `i`-th piece of `(−D)^m` of the CK extension of `e^{−|x|²/2} M`:
 `a(i, m) CK(x^{2i−m} M)`, a monogenic polynomial. -/
-def hermiteGenTerm (n k m i : ℕ) (M : CliffordPolynomial n) :
+def hermiteGeneratingTerm (n k m i : ℕ) (M : CliffordPolynomial n) :
     ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n :=
-  ckRealize n (hermiteGenCoeff n k i m • ckExtension (polynomialPositionPower (2 * i - m) M))
+  ckRealize n (hermiteGeneratingCoeff n k i m • ckExtension (polynomialPositionPower (2 * i - m) M))
 
 /-- The terms of the double series: `a(i, m + j)/j! · x₀ʲ · x^{2i−m−j} M(x)`. -/
-def hermiteGenDouble (n k m : ℕ) (M : CliffordPolynomial n) (p : ℝ × EuclideanPoint n)
+def hermiteGeneratingDouble (n k m : ℕ) (M : CliffordPolynomial n) (p : ℝ × EuclideanPoint n)
     (q : ℕ × ℕ) : EuclideanCliffordAlgebra n :=
-  (hermiteGenCoeff n k q.1 (m + q.2) / q.2.factorial * p.1 ^ q.2) •
+  (hermiteGeneratingCoeff n k q.1 (m + q.2) / q.2.factorial * p.1 ^ q.2) •
     cliffordPolynomialRealize n (polynomialPositionPower (2 * q.1 - m - q.2) M) p.2
 
-theorem smoothCKMonogenicOnNhd_hermiteGenTerm {k : ℕ} (m i : ℕ) (M : CliffordPolynomial n) :
-    SmoothCKMonogenicOnNhd (hermiteGenTerm n k m i M) univ :=
+theorem smoothCKMonogenicOnNhd_hermiteGeneratingTerm {k : ℕ} (m i : ℕ) (M : CliffordPolynomial n) :
+    SmoothCKMonogenicOnNhd (hermiteGeneratingTerm n k m i M) univ :=
   (smoothCKMonogenicOnNhd_univ_ckRealize_iff _).2 (Submodule.smul_mem _ _
     (mem_ckMonogenicSubmodule.2 (ckDirac_ckExtension _)))
 
 /-- **The pieces as polynomials in `x₀`**: `a(i, m) CK(x^{2i−m} M) = ∑_j a(i, m + j)/j! x₀ʲ x^{2i−m−j} M`. -/
-theorem hasSum_hermiteGenDouble {k : ℕ} {M : CliffordPolynomial n}
+theorem hasSum_hermiteGeneratingDouble {k : ℕ} {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousMonogenicSubmodule n k) (m i : ℕ) (p : ℝ × EuclideanPoint n) :
-    HasSum (fun j => euclideanCliffordCoordinateEquiv n (hermiteGenDouble n k m M p (i, j)))
-      (euclideanCliffordCoordinateEquiv n (hermiteGenTerm n k m i M p)) := by
+    HasSum (fun j => euclideanCliffordCoordinateEquiv n (hermiteGeneratingDouble n k m M p (i, j)))
+      (euclideanCliffordCoordinateEquiv n (hermiteGeneratingTerm n k m i M p)) := by
   obtain ⟨hMh, hMm⟩ := (mem_homogeneousMonogenicSubmodule M).1 hM
-  have heq : hermiteGenTerm n k m i M p =
-      ∑ j ∈ Finset.range (2 * i - m + 1), hermiteGenDouble n k m M p (i, j) := by
-    rw [hermiteGenTerm, map_smul, Pi.smul_apply, ckRealize_ckExtension_polynomialPositionPower hMh hMm,
+  have heq : hermiteGeneratingTerm n k m i M p =
+      ∑ j ∈ Finset.range (2 * i - m + 1), hermiteGeneratingDouble n k m M p (i, j) := by
+    rw [hermiteGeneratingTerm, map_smul, Pi.smul_apply, ckRealize_ckExtension_polynomialPositionPower hMh hMm,
       Finset.smul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [hermiteGenDouble, smul_smul, ← hermiteGenCoeff_mul_prod]
+    rw [hermiteGeneratingDouble, smul_smul, ← hermiteGeneratingCoeff_mul_prod]
     congr 1
     ring
   rw [heq, map_sum]
   refine hasSum_sum_of_ne_finset_zero fun j hj => ?_
   rw [Finset.mem_range] at hj
-  rw [hermiteGenDouble, hermiteGenCoeff_eq_zero (by omega), zero_div, zero_mul, zero_smul,
+  rw [hermiteGeneratingDouble, hermiteGeneratingCoeff_eq_zero (by omega), zero_div, zero_mul,
+      zero_smul,
     map_zero]
 
 /-- `∑ⱼ xʲ/j! = eˣ`. -/
@@ -183,56 +187,58 @@ theorem hasSum_pow_div_factorial_exp (x : ℝ) :
   exact NormedSpace.expSeries_div_hasSum_exp x
 
 /-- The majorant of the double series: `C R^{2i} (2i + 2k + n)^{m+j} Tʲ/(2ⁱ i! j!)`. -/
-def hermiteGenMajorant (n k m : ℕ) (C R T : ℝ) (q : ℕ × ℕ) : ℝ :=
+def hermiteGeneratingMajorant (n k m : ℕ) (C R T : ℝ) (q : ℕ × ℕ) : ℝ :=
   C * R ^ (2 * q.1) * ((2 * q.1 + 2 * k + n : ℝ) ^ (m + q.2) / (2 ^ q.1 * q.1.factorial)) *
     (T ^ q.2 / q.2.factorial)
 
-theorem norm_hermiteGenDouble_le {k m : ℕ} {M : CliffordPolynomial n} {p : ℝ × EuclideanPoint n}
+theorem norm_hermiteGeneratingDouble_le {k m : ℕ} {M : CliffordPolynomial n}
+    {p : ℝ × EuclideanPoint n}
     {C R T : ℝ} (hR : 1 ≤ R) (hx : p.2 ⬝ᵥ p.2 ≤ R ^ 2) (ht : |p.1| ≤ T)
     (hC₁ : ‖euclideanCliffordCoordinateEquiv n (cliffordPolynomialRealize n M p.2)‖ ≤ C)
     (hC₂ : ‖euclideanCliffordCoordinateEquiv n (ιₙ p.2 * cliffordPolynomialRealize n M p.2)‖ ≤ C)
     (q : ℕ × ℕ) :
-    ‖euclideanCliffordCoordinateEquiv n (hermiteGenDouble n k m M p q)‖ ≤
-      hermiteGenMajorant n k m C R T q := by
+    ‖euclideanCliffordCoordinateEquiv n (hermiteGeneratingDouble n k m M p q)‖ ≤
+      hermiteGeneratingMajorant n k m C R T q := by
   have hC : 0 ≤ C := (norm_nonneg _).trans hC₁
   have hT : 0 ≤ T := (abs_nonneg _).trans ht
-  rw [hermiteGenDouble, map_smul, norm_smul, Real.norm_eq_abs, abs_mul, abs_div, Nat.abs_cast,
+  rw [hermiteGeneratingDouble, map_smul, norm_smul, Real.norm_eq_abs, abs_mul, abs_div,
+      Nat.abs_cast,
     abs_pow]
-  have h1 := abs_hermiteGenCoeff_le n k q.1 (m + q.2)
+  have h1 := abs_hermiteGeneratingCoeff_le n k q.1 (m + q.2)
   have h2 := norm_positionPower_le (M := M) hR hx hC₁ hC₂ (2 * q.1 - m - q.2)
   have h3 : R ^ (2 * q.1 - m - q.2) ≤ R ^ (2 * q.1) := pow_le_pow_right₀ hR (by omega)
   have h4 : |p.1| ^ q.2 ≤ T ^ q.2 := pow_le_pow_left₀ (abs_nonneg _) ht _
-  calc |hermiteGenCoeff n k q.1 (m + q.2)| / q.2.factorial * |p.1| ^ q.2 *
+  calc |hermiteGeneratingCoeff n k q.1 (m + q.2)| / q.2.factorial * |p.1| ^ q.2 *
         ‖euclideanCliffordCoordinateEquiv n
           (cliffordPolynomialRealize n (polynomialPositionPower (2 * q.1 - m - q.2) M) p.2)‖
       ≤ (2 * q.1 + 2 * k + n : ℝ) ^ (m + q.2) / (2 ^ q.1 * q.1.factorial) / q.2.factorial *
           T ^ q.2 * (R ^ (2 * q.1) * C) := by
         gcongr
         exact h2.trans (mul_le_mul_of_nonneg_right h3 hC)
-    _ = hermiteGenMajorant n k m C R T q := by
-        rw [hermiteGenMajorant]
+    _ = hermiteGeneratingMajorant n k m C R T q := by
+        rw [hermiteGeneratingMajorant]
         ring
 
-theorem summable_hermiteGenMajorant (n k m : ℕ) {C R T : ℝ} (hC : 0 ≤ C) (hR : 0 ≤ R)
-    (hT : 0 ≤ T) : Summable (hermiteGenMajorant n k m C R T) := by
+theorem summable_hermiteGeneratingMajorant (n k m : ℕ) {C R T : ℝ} (hC : 0 ≤ C) (hR : 0 ≤ R)
+    (hT : 0 ≤ T) : Summable (hermiteGeneratingMajorant n k m C R T) := by
   set B : ℝ := 2 * k + n
   have hB : 0 ≤ B := by positivity
-  have hnn : 0 ≤ hermiteGenMajorant n k m C R T := fun q => by
-    simp only [hermiteGenMajorant, Pi.zero_apply]; positivity
+  have hnn : 0 ≤ hermiteGeneratingMajorant n k m C R T := fun q => by
+    simp only [hermiteGeneratingMajorant, Pi.zero_apply]; positivity
   refine (summable_prod_of_nonneg hnn).2 ⟨fun i => ?_, ?_⟩
   · have := (Real.summable_pow_div_factorial ((2 * i + B) * T)).mul_left
       (C * R ^ (2 * i) * ((2 * i + B) ^ m / (2 ^ i * i.factorial)))
     refine this.congr fun j => ?_
-    simp only [hermiteGenMajorant, B]
+    simp only [hermiteGeneratingMajorant, B]
     rw [pow_add, mul_pow]
     ring
-  · have hrow : ∀ i, ∑' j, hermiteGenMajorant n k m C R T (i, j) =
+  · have hrow : ∀ i, ∑' j, hermiteGeneratingMajorant n k m C R T (i, j) =
         C * R ^ (2 * i) * ((2 * i + B) ^ m / (2 ^ i * i.factorial)) * Real.exp ((2 * i + B) * T) :=
       fun i => by
       rw [← ((hasSum_pow_div_factorial_exp ((2 * i + B) * T)).mul_left
         (C * R ^ (2 * i) * ((2 * i + B) ^ m / (2 ^ i * i.factorial)))).tsum_eq]
       refine tsum_congr fun j => ?_
-      simp only [hermiteGenMajorant, B]
+      simp only [hermiteGeneratingMajorant, B]
       rw [pow_add, mul_pow]
       ring
     simp_rw [hrow]
@@ -260,16 +266,16 @@ theorem summable_hermiteGenMajorant (n k m : ℕ) {C R T : ℝ} (hC : 0 ≤ C) (
 /-! ### The series -/
 
 /-- `F_m = ∑ᵢ a(i, m) CK(x^{2i−m} M)`; `F_0` is the CK extension of `e^{−|x|²/2} M`. -/
-def hermiteGenSeries (n k m : ℕ) (M : CliffordPolynomial n) (p : ℝ × EuclideanPoint n) :
+def hermiteGeneratingSeries (n k m : ℕ) (M : CliffordPolynomial n) (p : ℝ × EuclideanPoint n) :
     EuclideanCliffordAlgebra n :=
   (euclideanCliffordCoordinateEquiv n).symm
-    (∑' i, euclideanCliffordCoordinateEquiv n (hermiteGenTerm n k m i M p))
+    (∑' i, euclideanCliffordCoordinateEquiv n (hermiteGeneratingTerm n k m i M p))
 
 /-- `c_m(x) = ∑ᵢ a(i, m) x^{2i−m} M(x)`, the restriction of `F_m` to `x₀ = 0`. -/
-def hermiteGenSlice (n k m : ℕ) (M : CliffordPolynomial n) (x : EuclideanPoint n) :
+def hermiteGeneratingSlice (n k m : ℕ) (M : CliffordPolynomial n) (x : EuclideanPoint n) :
     EuclideanCliffordAlgebra n :=
   (euclideanCliffordCoordinateEquiv n).symm (∑' i, euclideanCliffordCoordinateEquiv n
-    (hermiteGenCoeff n k i m • cliffordPolynomialRealize n (polynomialPositionPower (2 * i - m) M) x))
+    (hermiteGeneratingCoeff n k i m • cliffordPolynomialRealize n (polynomialPositionPower (2 * i - m) M) x))
 
 theorem continuous_coord_realize (P : CliffordPolynomial n) :
     Continuous fun x => euclideanCliffordCoordinateEquiv n (cliffordPolynomialRealize n P x) :=
@@ -282,7 +288,7 @@ theorem coord_ι_mul_realize (M : CliffordPolynomial n) (x : EuclideanPoint n) :
   rfl
 
 /-- Bounds for the majorant on a compact set. -/
-theorem exists_hermiteGen_bound (M : CliffordPolynomial n) {K : Set (ℝ × EuclideanPoint n)}
+theorem exists_hermiteGenerating_bound (M : CliffordPolynomial n) {K : Set (ℝ × EuclideanPoint n)}
     (hK : IsCompact K) :
     ∃ C R T : ℝ, 1 ≤ R ∧ ∀ p ∈ K, p.2 ⬝ᵥ p.2 ≤ R ^ 2 ∧ |p.1| ≤ T ∧
       ‖euclideanCliffordCoordinateEquiv n (cliffordPolynomialRealize n M p.2)‖ ≤ C ∧
@@ -307,80 +313,83 @@ theorem exists_hermiteGen_bound (M : CliffordPolynomial n) {K : Set (ℝ × Eucl
   · rw [coord_ι_mul_realize]
     exact (hC₂ p hp).trans (le_max_right _ _)
 
-theorem summable_norm_hermiteGenDouble {k : ℕ} (m : ℕ) (M : CliffordPolynomial n)
+theorem summable_norm_hermiteGeneratingDouble {k : ℕ} (m : ℕ) (M : CliffordPolynomial n)
     (p : ℝ × EuclideanPoint n) :
-    Summable fun q => ‖euclideanCliffordCoordinateEquiv n (hermiteGenDouble n k m M p q)‖ := by
-  obtain ⟨C, R, T, hR, h⟩ := exists_hermiteGen_bound M (isCompact_singleton (x := p))
+    Summable fun q => ‖euclideanCliffordCoordinateEquiv n
+        (hermiteGeneratingDouble n k m M p q)‖ := by
+  obtain ⟨C, R, T, hR, h⟩ := exists_hermiteGenerating_bound M (isCompact_singleton (x := p))
   obtain ⟨h1, h2, h3, h4⟩ := h p rfl
-  exact (summable_hermiteGenMajorant n k m (R := R) (T := T) ((norm_nonneg _).trans h3) (by linarith)
+  exact (summable_hermiteGeneratingMajorant n k m (R := R) (T := T) ((norm_nonneg _).trans h3) (by linarith)
     ((abs_nonneg _).trans h2)).of_nonneg_of_le (fun _ => norm_nonneg _)
-      (norm_hermiteGenDouble_le hR h1 h2 h3 h4)
+      (norm_hermiteGeneratingDouble_le hR h1 h2 h3 h4)
 
 /-- **The double series**, summed by rows: `F_m = ∑_{i,j} a(i, m + j)/j! x₀ʲ x^{2i−m−j} M`. -/
-theorem hasSum_hermiteGenSeries {k : ℕ} {M : CliffordPolynomial n}
+theorem hasSum_hermiteGeneratingSeries {k : ℕ} {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousMonogenicSubmodule n k) (m : ℕ) (p : ℝ × EuclideanPoint n) :
-    HasSum (fun q => euclideanCliffordCoordinateEquiv n (hermiteGenDouble n k m M p q))
-      (euclideanCliffordCoordinateEquiv n (hermiteGenSeries n k m M p)) := by
-  have hf := (summable_norm_hermiteGenDouble (k := k) m M p).of_norm.hasSum
-  have hrow := hf.prod_fiberwise fun i => hasSum_hermiteGenDouble hM m i p
-  rw [hermiteGenSeries, LinearEquiv.apply_symm_apply, hrow.tsum_eq]
+    HasSum (fun q => euclideanCliffordCoordinateEquiv n (hermiteGeneratingDouble n k m M p q))
+      (euclideanCliffordCoordinateEquiv n (hermiteGeneratingSeries n k m M p)) := by
+  have hf := (summable_norm_hermiteGeneratingDouble (k := k) m M p).of_norm.hasSum
+  have hrow := hf.prod_fiberwise fun i => hasSum_hermiteGeneratingDouble hM m i p
+  rw [hermiteGeneratingSeries, LinearEquiv.apply_symm_apply, hrow.tsum_eq]
   exact hf
 
 /-- The column sums: `c_m(x) = ∑ᵢ a(i, m) x^{2i−m} M(x)`. -/
-theorem hasSum_hermiteGenSlice {k : ℕ} (m : ℕ) (M : CliffordPolynomial n) (x : EuclideanPoint n) :
-    HasSum (fun i => euclideanCliffordCoordinateEquiv n (hermiteGenCoeff n k i m •
+theorem hasSum_hermiteGeneratingSlice {k : ℕ} (m : ℕ) (M : CliffordPolynomial n)
+    (x : EuclideanPoint n) :
+    HasSum (fun i => euclideanCliffordCoordinateEquiv n (hermiteGeneratingCoeff n k i m •
         cliffordPolynomialRealize n (polynomialPositionPower (2 * i - m) M) x))
-      (euclideanCliffordCoordinateEquiv n (hermiteGenSlice n k m M x)) := by
-  have hs := ((summable_norm_hermiteGenDouble (k := k) m M (0, x)).of_norm.comp_injective
+      (euclideanCliffordCoordinateEquiv n (hermiteGeneratingSlice n k m M x)) := by
+  have hs := ((summable_norm_hermiteGeneratingDouble (k := k) m M (0, x)).of_norm.comp_injective
     (i := fun i => (i, 0)) fun a b h => (Prod.mk.inj h).1)
-  rw [hermiteGenSlice, LinearEquiv.apply_symm_apply]
+  rw [hermiteGeneratingSlice, LinearEquiv.apply_symm_apply]
   refine Summable.hasSum ?_
   refine hs.congr fun i => ?_
-  simp [hermiteGenDouble]
+  simp [hermiteGeneratingDouble]
 
 /-- The columns: `∑ᵢ a(i, m + j)/j! x₀ʲ x^{2i−m−j} M(x) = x₀ʲ/j! c_{m+j}(x)`. -/
-theorem hasSum_hermiteGenDouble_column {k : ℕ} (m : ℕ) (M : CliffordPolynomial n)
+theorem hasSum_hermiteGeneratingDouble_column {k : ℕ} (m : ℕ) (M : CliffordPolynomial n)
     (p : ℝ × EuclideanPoint n) (j : ℕ) :
-    HasSum (fun i => euclideanCliffordCoordinateEquiv n (hermiteGenDouble n k m M p (i, j)))
+    HasSum (fun i => euclideanCliffordCoordinateEquiv n (hermiteGeneratingDouble n k m M p (i, j)))
       ((p.1 ^ j / j.factorial) •
-        euclideanCliffordCoordinateEquiv n (hermiteGenSlice n k (m + j) M p.2)) := by
-  refine ((hasSum_hermiteGenSlice (k := k) (m + j) M p.2).const_smul (p.1 ^ j / j.factorial)).congr_fun
+        euclideanCliffordCoordinateEquiv n (hermiteGeneratingSlice n k (m + j) M p.2)) := by
+  refine ((hasSum_hermiteGeneratingSlice (k := k) (m + j) M p.2).const_smul (p.1 ^ j / j.factorial)).congr_fun
     fun i => ?_
-  simp only [hermiteGenDouble, ← map_smul, smul_smul, Nat.sub_sub]
+  simp only [hermiteGeneratingDouble, ← map_smul, smul_smul, Nat.sub_sub]
   congr 2
   ring
 
 /-- **The expansion in `x₀`**: `F_m(x₀, x) = ∑_j x₀ʲ/j! c_{m+j}(x)`, the double series summed by
 columns. -/
-theorem hasSum_hermiteGenSeries_pow {k : ℕ} {M : CliffordPolynomial n}
+theorem hasSum_hermiteGeneratingSeries_pow {k : ℕ} {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousMonogenicSubmodule n k) (m : ℕ) (p : ℝ × EuclideanPoint n) :
     HasSum (fun j => (p.1 ^ j / j.factorial) •
-        euclideanCliffordCoordinateEquiv n (hermiteGenSlice n k (m + j) M p.2))
-      (euclideanCliffordCoordinateEquiv n (hermiteGenSeries n k m M p)) := by
-  have hswap := (Equiv.prodComm ℕ ℕ).hasSum_iff.2 (hasSum_hermiteGenSeries hM m p)
-  exact hswap.prod_fiberwise fun j => hasSum_hermiteGenDouble_column m M p j
+        euclideanCliffordCoordinateEquiv n (hermiteGeneratingSlice n k (m + j) M p.2))
+      (euclideanCliffordCoordinateEquiv n (hermiteGeneratingSeries n k m M p)) := by
+  have hswap := (Equiv.prodComm ℕ ℕ).hasSum_iff.2 (hasSum_hermiteGeneratingSeries hM m p)
+  exact hswap.prod_fiberwise fun j => hasSum_hermiteGeneratingDouble_column m M p j
 
 /-- `F_m(0, x) = c_m(x)`. -/
-theorem hermiteGenSeries_zero_fst {k : ℕ} {M : CliffordPolynomial n}
+theorem hermiteGeneratingSeries_zero_fst {k : ℕ} {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousMonogenicSubmodule n k) (m : ℕ) (x : EuclideanPoint n) :
-    hermiteGenSeries n k m M (0, x) = hermiteGenSlice n k m M x := by
+    hermiteGeneratingSeries n k m M (0, x) = hermiteGeneratingSlice n k m M x := by
   apply (euclideanCliffordCoordinateEquiv n).injective
-  refine (hasSum_hermiteGenSeries_pow hM m (0, x)).unique ?_
+  refine (hasSum_hermiteGeneratingSeries_pow hM m (0, x)).unique ?_
   have h := hasSum_single (f := fun j => ((0 : ℝ) ^ j / j.factorial) •
-    euclideanCliffordCoordinateEquiv n (hermiteGenSlice n k (m + j) M x)) 0
+    euclideanCliffordCoordinateEquiv n (hermiteGeneratingSlice n k (m + j) M x)) 0
     fun j hj => by simp [zero_pow hj]
   simpa using h
 
 /-- **`F_m` is monogenic** on `ℝ^{n+1}`, `n ≥ 1`: a locally uniformly convergent series of the
 monogenic polynomials `a(i, m) CK(x^{2i−m} M)` (Weierstrass). -/
-theorem smoothCKMonogenicOnNhd_hermiteGenSeries (hn : 1 ≤ n) {k : ℕ} {M : CliffordPolynomial n}
+theorem smoothCKMonogenicOnNhd_hermiteGeneratingSeries (hn : 1 ≤ n) {k : ℕ}
+    {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousMonogenicSubmodule n k) (m : ℕ) :
-    SmoothCKMonogenicOnNhd (hermiteGenSeries n k m M) univ := by
+    SmoothCKMonogenicOnNhd (hermiteGeneratingSeries n k m M) univ := by
   refine (smoothCKMonogenicOnNhd_of_tendstoLocallyUniformlyOn_sum hn isOpen_univ
-    (fun i => smoothCKMonogenicOnNhd_hermiteGenTerm (k := k) m i M) ?_).1
+    (fun i => smoothCKMonogenicOnNhd_hermiteGeneratingTerm (k := k) m i M) ?_).1
   rw [tendstoLocallyUniformlyOn_iff_forall_isCompact isOpen_univ]
   intro K _ hK
-  obtain ⟨C, R, T, hR, h⟩ := exists_hermiteGen_bound M hK
+  obtain ⟨C, R, T, hR, h⟩ := exists_hermiteGenerating_bound M hK
   by_cases hKe : K.Nonempty
   swap
   · rw [Set.not_nonempty_iff_eq_empty] at hKe
@@ -389,99 +398,104 @@ theorem smoothCKMonogenicOnNhd_hermiteGenSeries (hn : 1 ≤ n) {k : ℕ} {M : Cl
   obtain ⟨p₀, hp₀⟩ := hKe
   have hC : 0 ≤ C := (norm_nonneg _).trans (h p₀ hp₀).2.2.1
   have hT : 0 ≤ T := (abs_nonneg _).trans (h p₀ hp₀).2.1
-  have hsum := summable_hermiteGenMajorant n k m (R := R) (T := T) hC (by linarith) hT
+  have hsum := summable_hermiteGeneratingMajorant n k m (R := R) (T := T) hC (by linarith) hT
   have hrows := (summable_prod_of_nonneg (fun q => by
-    simp only [hermiteGenMajorant, Pi.zero_apply]; positivity)).1 hsum
+    simp only [hermiteGeneratingMajorant, Pi.zero_apply]; positivity)).1 hsum
   have hu := tendstoUniformlyOn_tsum_nat (f := fun i p =>
-      euclideanCliffordCoordinateEquiv n (hermiteGenTerm n k m i M p)) hrows.2 (s := K)
+      euclideanCliffordCoordinateEquiv n (hermiteGeneratingTerm n k m i M p)) hrows.2 (s := K)
     fun i p hp => by
       obtain ⟨h1, h2, h3, h4⟩ := h p hp
-      exact (hasSum_hermiteGenDouble hM m i p).norm_le_of_bounded (hrows.1 i).hasSum
-        fun j => norm_hermiteGenDouble_le hR h1 h2 h3 h4 (i, j)
+      exact (hasSum_hermiteGeneratingDouble hM m i p).norm_le_of_bounded (hrows.1 i).hasSum
+        fun j => norm_hermiteGeneratingDouble_le hR h1 h2 h3 h4 (i, j)
   refine hu.congr_right (fun p _ => ?_) |>.congr (Eventually.of_forall fun N p _ => ?_)
-  · simp [ckCoordinates, hermiteGenSeries]
+  · simp [ckCoordinates, hermiteGeneratingSeries]
   · simp [ckCoordinates, map_sum]
 
 /-! ### The Taylor coefficients in `x₀` -/
 
 /-- **`∂₀ F_m = c_{m+1}` on `x₀ = 0`**: `x₀ ↦ F_m(x₀, x)` is the entire power series
 `∑_j c_{m+j}(x) x₀ʲ/j!`, coordinatewise. -/
-theorem smoothCKTimeDerivative_hermiteGenSeries_zero {k : ℕ} {M : CliffordPolynomial n}
+theorem smoothCKTimeDerivative_hermiteGeneratingSeries_zero {k : ℕ} {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousMonogenicSubmodule n k) (m : ℕ) (x : EuclideanPoint n) :
-    smoothCKTimeDerivative (hermiteGenSeries n k m M) (0, x) = hermiteGenSlice n k (m + 1) M x := by
+    smoothCKTimeDerivative (hermiteGeneratingSeries n k m M) (0, x) =
+        hermiteGeneratingSlice n k (m + 1) M x := by
   apply (euclideanCliffordCoordinateEquiv n).injective
   rw [smoothCKTimeDerivative, LinearEquiv.apply_symm_apply]
   funext s
   set c : ℕ → ℝ := fun j =>
-    euclideanCliffordCoordinateEquiv n (hermiteGenSlice n k (m + j) M x) s / j.factorial with hc
-  have hfun : (fun t : ℝ => euclideanCliffordCoordinateEquiv n (hermiteGenSeries n k m M (t, x)) s) =
+    euclideanCliffordCoordinateEquiv n (hermiteGeneratingSlice n k (m + j) M x) s /
+        j.factorial with hc
+  have hfun : (fun t : ℝ => euclideanCliffordCoordinateEquiv n (hermiteGeneratingSeries n k m M (t, x)) s) =
       entirePowerSeries c := by
     funext t
-    have h := Pi.hasSum.1 (hasSum_hermiteGenSeries_pow hM m (t, x)) s
+    have h := Pi.hasSum.1 (hasSum_hermiteGeneratingSeries_pow hM m (t, x)) s
     rw [entirePowerSeries, ← h.tsum_eq]
     refine tsum_congr fun j => ?_
     simp only [Pi.smul_apply, smul_eq_mul, hc]
     ring
   have hentire : EntireCoeffs c := by
     intro R hR
-    obtain ⟨C, R', T, hR', h⟩ := exists_hermiteGen_bound M (isCompact_singleton (x := ((R, x) :
+    obtain ⟨C, R', T, hR', h⟩ := exists_hermiteGenerating_bound M
+        (isCompact_singleton (x := ((R, x) :
       ℝ × EuclideanPoint n)))
     obtain ⟨h1, h2, h3, h4⟩ := h _ rfl
     have hC : 0 ≤ C := (norm_nonneg _).trans h3
-    have hmaj := summable_hermiteGenMajorant n k m (R := R') (T := R) hC (by linarith) hR
-    have hcols := (summable_prod_of_nonneg (f := hermiteGenMajorant n k m C R' R ∘ Prod.swap)
-      (fun q => by simp only [hermiteGenMajorant, Function.comp_apply, Pi.zero_apply]; positivity)).1
+    have hmaj := summable_hermiteGeneratingMajorant n k m (R := R') (T := R) hC (by linarith) hR
+    have hcols := (summable_prod_of_nonneg (f := hermiteGeneratingMajorant n k m C R' R ∘ Prod.swap)
+      (fun q => by simp only [hermiteGeneratingMajorant, Function.comp_apply, Pi.zero_apply]; positivity)).1
       ((Equiv.prodComm ℕ ℕ).summable_iff.2 hmaj)
     refine hcols.2.of_nonneg_of_le (fun j => by positivity) fun j => ?_
-    have hcol := (hasSum_hermiteGenDouble_column (k := k) m M ((R, x) : ℝ × EuclideanPoint n) j)
+    have hcol := (hasSum_hermiteGeneratingDouble_column (k := k) m M
+        ((R, x) : ℝ × EuclideanPoint n) j)
     have hle := hcol.norm_le_of_bounded (hcols.1 j).hasSum fun i => by
-      simpa using norm_hermiteGenDouble_le (k := k) (m := m) hR' h1 (abs_of_nonneg hR).le h3 h4 (i, j)
+      simpa using norm_hermiteGeneratingDouble_le (k := k) (m := m) hR' h1 (abs_of_nonneg hR).le h3 h4 (i, j)
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity)] at hle
-    have hs : |euclideanCliffordCoordinateEquiv n (hermiteGenSlice n k (m + j) M x) s| ≤
-        ‖euclideanCliffordCoordinateEquiv n (hermiteGenSlice n k (m + j) M x)‖ := by
+    have hs : |euclideanCliffordCoordinateEquiv n (hermiteGeneratingSlice n k (m + j) M x) s| ≤
+        ‖euclideanCliffordCoordinateEquiv n (hermiteGeneratingSlice n k (m + j) M x)‖ := by
       rw [← Real.norm_eq_abs]; exact norm_le_pi_norm _ s
     simp only [Function.comp_apply, Prod.swap_prod_mk] at hle
     calc |c j| * R ^ j
         = R ^ j / j.factorial *
-            |euclideanCliffordCoordinateEquiv n (hermiteGenSlice n k (m + j) M x) s| := by
+            |euclideanCliffordCoordinateEquiv n (hermiteGeneratingSlice n k (m + j) M x) s| := by
           rw [hc, abs_div, Nat.abs_cast]; ring
       _ ≤ R ^ j / j.factorial *
-            ‖euclideanCliffordCoordinateEquiv n (hermiteGenSlice n k (m + j) M x)‖ := by gcongr
+            ‖euclideanCliffordCoordinateEquiv n (hermiteGeneratingSlice n k (m + j) M x)‖ :=
+                by gcongr
       _ ≤ _ := hle
   rw [hfun, (hasDerivAt_entirePowerSeries hentire 0).deriv, entirePowerSeries,
     tsum_eq_single 0 fun j hj => by simp [zero_pow hj]]
   simp [derivCoeffs, hc]
 
 /-- **`D c_m = −c_{m+1}`**, from `(∂₀ + D) F_m = 0` on `x₀ = 0`. -/
-theorem smoothDirac_hermiteGenSlice (hn : 1 ≤ n) {k : ℕ} {M : CliffordPolynomial n}
+theorem smoothDirac_hermiteGeneratingSlice (hn : 1 ≤ n) {k : ℕ} {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousMonogenicSubmodule n k) (m : ℕ) (x : EuclideanPoint n) :
-    smoothDirac (hermiteGenSlice n k m M) x = -hermiteGenSlice n k (m + 1) M x := by
+    smoothDirac (hermiteGeneratingSlice n k m M) x = -hermiteGeneratingSlice n k (m + 1) M x := by
   have h := ((smoothCKMonogenicOnNhd_iff_of_isOpen isOpen_univ).1
-    (smoothCKMonogenicOnNhd_hermiteGenSeries hn hM m)).2 (mem_univ ((0 : ℝ), x))
-  rw [smoothCKDirac, smoothCKTimeDerivative_hermiteGenSeries_zero hM, smoothCKSpatialDirac,
+    (smoothCKMonogenicOnNhd_hermiteGeneratingSeries hn hM m)).2 (mem_univ ((0 : ℝ), x))
+  rw [smoothCKDirac, smoothCKTimeDerivative_hermiteGeneratingSeries_zero hM, smoothCKSpatialDirac,
     Pi.zero_apply] at h
   simp only at h
-  rw [show (fun y => hermiteGenSeries n k m M (0, y)) = hermiteGenSlice n k m M from
-    funext fun y => hermiteGenSeries_zero_fst hM m y] at h
+  rw [show (fun y => hermiteGeneratingSeries n k m M (0, y)) = hermiteGeneratingSlice n k m M from
+    funext fun y => hermiteGeneratingSeries_zero_fst hM m y] at h
   exact eq_neg_of_add_eq_zero_right h
 
 /-- **The slices are the Hermite functions**: `c_m = e^{−|x|²/2} H_m(M)` [DSS92, III.2.5], by
 `c_0 = e^{−|x|²/2} M`, `c_{m+1} = −D c_m` and `−D(e^{−|x|²/2} f) = e^{−|x|²/2}(x − D) f`. -/
-theorem hermiteGenSlice_eq (hn : 1 ≤ n) {k : ℕ} {M : CliffordPolynomial n}
+theorem hermiteGeneratingSlice_eq (hn : 1 ≤ n) {k : ℕ} {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousMonogenicSubmodule n k) (m : ℕ) :
-    hermiteGenSlice n k m M = fun x => gaussian x • cliffordPolynomialRealize n (cliffordHermite m M) x := by
+    hermiteGeneratingSlice n k m M = fun x => gaussian x • cliffordPolynomialRealize n (cliffordHermite m M) x := by
   induction m with
   | zero =>
     funext x
     apply (euclideanCliffordCoordinateEquiv n).injective
-    refine (hasSum_hermiteGenSlice (k := k) 0 M x).unique ?_
+    refine (hasSum_hermiteGeneratingSlice (k := k) 0 M x).unique ?_
     have hsq : euclideanNormSq x = x ⬝ᵥ x := by simp [euclideanNormSq, dotProduct, sq]
     have h := ((hasSum_pow_div_factorial_exp (-(x ⬝ᵥ x) / 2)).smul_const
       (euclideanCliffordCoordinateEquiv n (cliffordPolynomialRealize n M x)))
     rw [cliffordHermite_zero, map_smul, gaussian, hsq, neg_div]
     rw [neg_div] at h
     refine h.congr_fun fun i => ?_
-    rw [hermiteGenCoeff, Finset.prod_range_zero, Nat.sub_zero,
+    rw [hermiteGeneratingCoeff, Finset.prod_range_zero, Nat.sub_zero,
       cliffordPolynomialRealize_polynomialPositionPower, ι_pow_eq_parity, ite_eq_left (even_two_mul i),
       show 2 * i / 2 = i by omega, smul_mul_assoc, one_mul, smul_smul, map_smul]
     congr 1
@@ -489,7 +503,7 @@ theorem hermiteGenSlice_eq (hn : 1 ≤ n) {k : ℕ} {M : CliffordPolynomial n}
     field_simp
   | succ m ih =>
     funext x
-    have h := smoothDirac_hermiteGenSlice hn hM m x
+    have h := smoothDirac_hermiteGeneratingSlice hn hM m x
     rw [ih] at h
     have hd : DifferentiableAt ℝ (cliffordCoordinates (cliffordPolynomialRealize n (cliffordHermite m M))) x :=
       ((cliffordPolynomialRealize_smooth _).differentiable (by simp)).differentiableAt
@@ -503,10 +517,10 @@ theorem hermiteGenSlice_eq (hn : 1 ≤ n) {k : ℕ} {M : CliffordPolynomial n}
 /-! ### The generating function -/
 
 /-- **The CK extension of the generalized Gaussian restricts to it**: `F_0(0, x) = e^{−|x|²/2} M(x)`. -/
-theorem hermiteGenSeries_zero_zero_fst (hn : 1 ≤ n) {k : ℕ} {M : CliffordPolynomial n}
+theorem hermiteGeneratingSeries_zero_zero_fst (hn : 1 ≤ n) {k : ℕ} {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousMonogenicSubmodule n k) (x : EuclideanPoint n) :
-    hermiteGenSeries n k 0 M (0, x) = gaussian x • cliffordPolynomialRealize n M x := by
-  rw [hermiteGenSeries_zero_fst hM, hermiteGenSlice_eq hn hM, cliffordHermite_zero]
+    hermiteGeneratingSeries n k 0 M (0, x) = gaussian x • cliffordPolynomialRealize n M x := by
+  rw [hermiteGeneratingSeries_zero_fst hM, hermiteGeneratingSlice_eq hn hM, cliffordHermite_zero]
 
 /-- **The Hermite generating function** [DSS92, III.2.5, pp. 327–332]: for `M ∈ M_k`, `n ≥ 1`,
 the CK extension of `e^{−|x|²/2} M(x)` is `e^{−|x|²/2} ∑_s x₀ˢ/s! H_s(M)(x)`, the series
@@ -515,24 +529,25 @@ theorem hasSum_hermiteGenerating (hn : 1 ≤ n) {k : ℕ} {M : CliffordPolynomia
     (hM : M ∈ homogeneousMonogenicSubmodule n k) (p : ℝ × EuclideanPoint n) :
     HasSum (fun s => (p.1 ^ s / s.factorial) • euclideanCliffordCoordinateEquiv n
         (gaussian p.2 • cliffordPolynomialRealize n (cliffordHermite s M) p.2))
-      (euclideanCliffordCoordinateEquiv n (hermiteGenSeries n k 0 M p)) := by
-  have h := hasSum_hermiteGenSeries_pow hM 0 p
-  simp only [zero_add, hermiteGenSlice_eq hn hM] at h
+      (euclideanCliffordCoordinateEquiv n (hermiteGeneratingSeries n k 0 M p)) := by
+  have h := hasSum_hermiteGeneratingSeries_pow hM 0 p
+  simp only [zero_add, hermiteGeneratingSlice_eq hn hM] at h
   exact h
 
 /-- **The CK extension of `e^{−|x|²/2} M` is unique** among the smooth monogenic functions on
 `ℝ^{n+1}` with that restriction to `x₀ = 0`. -/
-theorem eq_hermiteGenSeries (hn : 1 ≤ n) {k : ℕ} {M : CliffordPolynomial n}
+theorem eq_hermiteGeneratingSeries (hn : 1 ≤ n) {k : ℕ} {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousMonogenicSubmodule n k)
     {G : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} (hG : SmoothCKMonogenicOnNhd G univ)
     (h0 : ∀ x, G (0, x) = gaussian x • cliffordPolynomialRealize n M x) :
-    G = hermiteGenSeries n k 0 M := by
+    G = hermiteGeneratingSeries n k 0 M := by
   funext p
   exact eqOn_of_smoothCKMonogenicOnNhd hn isOpen_univ isPreconnected_univ hG
-    (smoothCKMonogenicOnNhd_hermiteGenSeries hn hM 0) isOpen_univ subset_rfl
+    (smoothCKMonogenicOnNhd_hermiteGeneratingSeries hn hM 0) isOpen_univ subset_rfl
     (p₀ := ((0 : ℝ), 0)) (mem_univ _) rfl
     (fun q _ hq => by
-      rw [show q = ((0 : ℝ), q.2) from Prod.ext hq rfl, h0, hermiteGenSeries_zero_zero_fst hn hM])
+      rw [show q = ((0 : ℝ), q.2) from Prod.ext hq rfl, h0,
+          hermiteGeneratingSeries_zero_zero_fst hn hM])
     (mem_univ p)
 
 /-- **The Hermite generating function, packaged** [DSS92, III.2.5]: the generalized Gaussian
@@ -546,23 +561,23 @@ theorem existsUnique_ckExtension_gaussian (hn : 1 ≤ n) {k : ℕ} {M : Clifford
         euclideanCliffordCoordinateEquiv n
           (gaussian p.2 • cliffordPolynomialRealize n (cliffordHermite s M) p.2))
         (euclideanCliffordCoordinateEquiv n (F p)) :=
-  ⟨hermiteGenSeries n k 0 M, ⟨smoothCKMonogenicOnNhd_hermiteGenSeries hn hM 0,
-    hermiteGenSeries_zero_zero_fst hn hM, hasSum_hermiteGenerating hn hM⟩,
-    fun _ hG => eq_hermiteGenSeries hn hM hG.1 hG.2.1⟩
+  ⟨hermiteGeneratingSeries n k 0 M, ⟨smoothCKMonogenicOnNhd_hermiteGeneratingSeries hn hM 0,
+    hermiteGeneratingSeries_zero_zero_fst hn hM, hasSum_hermiteGenerating hn hM⟩,
+    fun _ hG => eq_hermiteGeneratingSeries hn hM hG.1 hG.2.1⟩
 
 /-! ### The Laguerre form -/
 
 /-- **The generalized Laguerre polynomial** `L_p^α(t) = ∑_{i ≤ p} (−1)ⁱ C(p + α, p − i) tⁱ/i!`, with
 `C(p + α, p − i) = ∏_{i ≤ l < p}(α + l + 1)/(p − i)!` for real `α`. -/
-def genLaguerre (α : ℝ) (p : ℕ) : Polynomial ℝ :=
+def generalizedLaguerre (α : ℝ) (p : ℕ) : Polynomial ℝ :=
   ∑ i ∈ Finset.range (p + 1), Polynomial.C ((-1) ^ i * (∏ l ∈ Finset.Ico i p, (α + l + 1)) /
     ((p - i).factorial * i.factorial)) * Polynomial.X ^ i
 
 /-- `∑ᵢ c_K(p, i) (−s)ⁱ = 2ᵖ p! L_p^{K + n/2 − 1}(s/2)`. -/
 theorem sum_hermiteCoeff_mul_neg_pow (n K p : ℕ) (s : ℝ) :
     ∑ i ∈ Finset.range (p + 1), hermiteCoeff n K p i * (-s) ^ i =
-      2 ^ p * p.factorial * (genLaguerre (K + n / 2 - 1) p).eval (s / 2) := by
-  rw [genLaguerre, Polynomial.eval_finsetSum, Finset.mul_sum]
+      2 ^ p * p.factorial * (generalizedLaguerre (K + n / 2 - 1) p).eval (s / 2) := by
+  rw [generalizedLaguerre, Polynomial.eval_finsetSum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i hi => ?_
   have hip : i ≤ p := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
   have hprod : ∏ l ∈ Finset.Ico i p, ((K : ℝ) + n / 2 - 1 + l + 1) =
@@ -583,7 +598,7 @@ corrected: `H_{2p}(M) = 2ᵖ p! L_p^{k + n/2 − 1}(|x|²/2) M`. The source prin
 theorem cliffordPolynomialRealize_cliffordHermite_two_mul {k : ℕ} {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousMonogenicSubmodule n k) (p : ℕ) (x : EuclideanPoint n) :
     cliffordPolynomialRealize n (cliffordHermite (2 * p) M) x =
-      (2 ^ p * p.factorial * (genLaguerre (k + n / 2 - 1) p).eval (euclideanNormSq x / 2)) •
+      (2 ^ p * p.factorial * (generalizedLaguerre (k + n / 2 - 1) p).eval (euclideanNormSq x / 2)) •
         cliffordPolynomialRealize n M x := by
   obtain ⟨hMh, hMm⟩ := (mem_homogeneousMonogenicSubmodule M).1 hM
   have hsq : x ⬝ᵥ x = euclideanNormSq x := by simp [euclideanNormSq, dotProduct, sq]
@@ -600,7 +615,7 @@ theorem cliffordPolynomialRealize_cliffordHermite_two_mul_add_one {k : ℕ}
     {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) (p : ℕ)
     (x : EuclideanPoint n) :
     cliffordPolynomialRealize n (cliffordHermite (2 * p + 1) M) x =
-      (2 ^ p * p.factorial * (genLaguerre (k + n / 2) p).eval (euclideanNormSq x / 2)) •
+      (2 ^ p * p.factorial * (generalizedLaguerre (k + n / 2) p).eval (euclideanNormSq x / 2)) •
         (ιₙ x * cliffordPolynomialRealize n M x) := by
   obtain ⟨hMh, hMm⟩ := (mem_homogeneousMonogenicSubmodule M).1 hM
   have hsq : x ⬝ᵥ x = euclideanNormSq x := by simp [euclideanNormSq, dotProduct, sq]
@@ -617,7 +632,8 @@ theorem cliffordPolynomialRealize_cliffordHermite_two_mul_add_one {k : ℕ}
 theorem cliffordHermite_two_ne_printedLaguerre (hn : 1 ≤ n) :
     cliffordPolynomialRealize n (cliffordHermite (2 * 1) (CliffordPolynomial.ofClifford 1)) 0 ≠
       ((-2) ^ 1 * (1 : ℕ).factorial *
-          (genLaguerre ((0 : ℕ) + n / 2 - 1) 1).eval (euclideanNormSq (0 : EuclideanPoint n) / 2)) •
+          (generalizedLaguerre ((0 : ℕ) + n / 2 - 1) 1).eval
+              (euclideanNormSq (0 : EuclideanPoint n) / 2)) •
         cliffordPolynomialRealize n (CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra n)) 0 := by
   have h1 : CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra n) ∈
       homogeneousMonogenicSubmodule n 0 :=
@@ -627,9 +643,9 @@ theorem cliffordHermite_two_ne_printedLaguerre (hn : 1 ≤ n) :
       0 = 1 := by
     rw [CliffordPolynomial.ofClifford, cliffordPolynomialRealize_tmul]
     simp
-  have hl : (genLaguerre ((0 : ℕ) + n / 2 - 1) 1).eval (euclideanNormSq (0 : EuclideanPoint n) / 2) =
+  have hl : (generalizedLaguerre ((0 : ℕ) + n / 2 - 1) 1).eval (euclideanNormSq (0 : EuclideanPoint n) / 2) =
       n / 2 := by
-    simp [genLaguerre, Finset.sum_range_succ, euclideanNormSq]
+    simp [generalizedLaguerre, Finset.sum_range_succ, euclideanNormSq]
   rw [cliffordPolynomialRealize_cliffordHermite_two_mul h1, hr, hl]
   intro h
   have := smul_left_injective ℝ (one_ne_zero : (1 : EuclideanCliffordAlgebra n) ≠ 0) h
@@ -644,11 +660,12 @@ theorem hasSum_hermiteGenerating_laguerre (hn : 1 ≤ n) {k : ℕ} {M : Clifford
     (hM : M ∈ homogeneousMonogenicSubmodule n k) (p : ℝ × EuclideanPoint n) :
     HasSum (fun l => euclideanCliffordCoordinateEquiv n (gaussian p.2 •
         ((2 * p.1 ^ 2) ^ l * l.factorial / (2 * l).factorial) •
-          ((genLaguerre (k + n / 2 - 1) l).eval (euclideanNormSq p.2 / 2) •
+          ((generalizedLaguerre (k + n / 2 - 1) l).eval (euclideanNormSq p.2 / 2) •
               cliffordPolynomialRealize n M p.2 +
-            (p.1 / (2 * l + 1) * (genLaguerre (k + n / 2) l).eval (euclideanNormSq p.2 / 2)) •
+            (p.1 / (2 * l + 1) * (generalizedLaguerre (k + n / 2) l).eval
+                (euclideanNormSq p.2 / 2)) •
               (ιₙ p.2 * cliffordPolynomialRealize n M p.2))))
-      (euclideanCliffordCoordinateEquiv n (hermiteGenSeries n k 0 M p)) := by
+      (euclideanCliffordCoordinateEquiv n (hermiteGeneratingSeries n k 0 M p)) := by
   have hf := hasSum_hermiteGenerating hn hM p
   obtain ⟨f, hfdef⟩ : ∃ f : ℕ → EuclideanCliffordCoordinates n, f = fun s =>
       (p.1 ^ s / s.factorial) • euclideanCliffordCoordinateEquiv n

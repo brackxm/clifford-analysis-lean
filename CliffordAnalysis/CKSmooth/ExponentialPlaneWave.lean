@@ -259,7 +259,7 @@ theorem planeWaveIntegral_polyPlaneWave (k b : ℕ) (P : CliffordPolynomial n) (
     congr 1
   rw [planeWaveIntegral]
   simp_rw [hpt]
-  rw [sphereIntegral_finset_sum_of_integrable _ fun c _ => integrable_sphereCoordinates_smul
+  rw [sphereIntegral_finset_sum _ fun c _ => integrable_sphereCoordinates_smul
     continuous_const (integrable_dotProduct_pow_smul_sphereRestrict x c _)]
   exact Finset.sum_congr rfl fun c _ => sphereIntegral_smul _ _
 

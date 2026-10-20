@@ -39,6 +39,8 @@ definition (`sphericalTransformDirac`) and kernel (`sphericalKernel`) in `ℝⁿ
   [BDS82, 13.2, p. 103] in closed form,
   `s(y, u) = −|u|^{−n}(E(y − x) + 2 (E_x E(y − x))/(m − 1)) u` at `x = u/|u|²`, `E` the fundamental
   solution and `E_x` the Euler operator in `x`.
+* `ballFluxMul_sphericalKernel_of_flux` — the flux of `f̄` against `s(·, u)` from the fluxes of
+  `E(y − x)` and `∂_x E(y − x)` against `f`, inside or outside the ball.
 * `ballFluxMul_sphericalKernel`, `ballFluxMul_sphericalKernel_of_inv_lt` — **the integral form of
   the spherical transform** [BDS82, 13.3, p. 104]: for `f` monogenic near the closed ball `|y| ≤ R`
   and `|u| > 1/R`, `s f(u) = ∫_{|y|=R} f̄(y) dσ_y s(y, u)`. The flux of `f̄` against `E(y − x)` and
@@ -57,15 +59,16 @@ definition (`sphericalTransformDirac`) and kernel (`sphericalKernel`) in `ℝⁿ
 
 ## Not covered
 The forms (13.1) and (13.3) of the expansions through the kernels `K_{k,m+1,y}` are
-`Hardy/SphericalKernelGegenbauer.lean`; the normal convergence of the expansions and the first
-formula of 13.2, `s(y, u)` from the harmonic function `||u| y − ū/|u||^{1−m}`, are
+`AnalyticFunctional/SphericalKernelGegenbauer.lean`; the normal convergence of the expansions and
+the first formula of 13.2, `s(y, u)` from the harmonic function `||u| y − ū/|u||^{1−m}`, are
 `Harmonic/SphericalKernelPotential.lean`; the monogenicity of `s(y, u)` in both variables, the right
 monogenicity of the printed `s f` with its limit at infinity, and the integral form outside a ball
-of 13.6 are `Hardy/SphericalTransformDirac.lean`. The library's ε: the source integrates over
-`|y| = R − ε` for `f` monogenic in `|y| < R`; here `f` is monogenic near `|y| ≤ R`. The examples
-outside a ball come out with `m − 1` where 13.7.1 and 13.7.2 print `1 − m`; the printed signs hold
-in the source's own paravector model (for 13.7.1, `(u/ω) D̄_u = (m + 1)/ω`), and the difference is
-the translation to this vector model, `D̄_u` read as `−D_r` so that 13.4.1 holds as printed.
+of 13.6 are `AnalyticFunctional/SphericalTransformDirac.lean`. The library's ε: the source
+integrates over `|y| = R − ε` for `f` monogenic in `|y| < R`; here `f` is monogenic near `|y| ≤ R`.
+The examples outside a ball come out with `m − 1` where 13.7.1 and 13.7.2 print `1 − m`; the printed
+signs hold in the source's own paravector model (for 13.7.1, `(u/ω) D̄_u = (m + 1)/ω`), and the
+difference is the translation to this vector model, `D̄_u` read as `−D_r` so that 13.4.1 holds as
+printed.
 
 See the reference key in `references.md`.
 -/
@@ -540,18 +543,27 @@ theorem ballFluxMul_add_smul_mul_const {c : EuclideanPoint (n + 1)} {R : ℝ} (h
   congr 1
   exact integral_smul a _
 
-/-- **The integral form of the spherical transform** [BDS82, 13.3, p. 104], `m = n ≥ 2` in
-`ℝ^{n+1}`: for `f` monogenic of class `C¹` near the closed ball `|y| ≤ R` and `u` with
-`u/|u|²` inside the ball, that is `|u| > 1/R`,
-`s f(u) = ∫_{|y|=R} f̄(y) dσ_y s(y, u)`, in coordinates. The source integrates over `|y| = R − ε`
-for `f` monogenic in `|y| < R`. -/
-theorem ballFluxMul_sphericalKernel (hn : 2 ≤ n) {R : ℝ}
+/-- **The spherical transform from the two Cauchy fluxes** [BDS82, 13.3, p. 104; 13.6, p. 105],
+`m = n ≥ 2` in `ℝ^{n+1}`: with `x = u/|u|²` off the sphere `|y| = R`, `f` continuous on it and
+differentiable and monogenic at `x`, if the fluxes of `E(· − x)` and `∂_x E(· − x)` against `f`
+are `ε f(x)` and `ε σ Df(x) x`, then `∫_{|y|=R} f̄(y) dσ_y s(y, u) = ε s f(u)`: the closed form
+of `s(y, u)` (`sphericalKernel_eq`) splits the flux into the two. -/
+theorem ballFluxMul_sphericalKernel_of_flux (hn : 2 ≤ n) {R : ℝ} (hR : 0 ≤ R)
     {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
-    {U : Set (EuclideanPoint (n + 1))} (hU : IsOpen U) (hsub : euclideanClosedBall 0 R ⊆ U)
-    (hf : CliffordContDiffOn 1 f U) (hD : EqOn (smoothDirac f) 0 U)
-    {u : EuclideanPoint (n + 1)} (hu : u ≠ 0) (huR : inversionMap u ∈ euclideanBall 0 R) :
+    {u : EuclideanPoint (n + 1)} (hu : u ≠ 0)
+    (hSx : ∀ y ∈ {y : EuclideanPoint (n + 1) | euclideanNorm (y - 0) = R}, y ≠ inversionMap u)
+    (hfS : ContinuousOn (cliffordCoordinates f) {y | euclideanNorm (y - 0) = R})
+    (hdx : DifferentiableAt ℝ (cliffordCoordinates f) (inversionMap u))
+    (hDx : smoothDirac f (inversionMap u) = 0) (ε : ℝ)
+    (hA : ballFluxMul 0 R (fun y => fundamentalSolution (n + 1) (y - inversionMap u)) f =
+      ε • cliffordCoordinates f (inversionMap u))
+    (hB : ballFluxMul 0 R (fun y => (euclideanCliffordCoordinateEquiv (n + 1)).symm
+        (fderiv ℝ (cliffordCoordinates (cauchyKernel (n + 1))) (y - inversionMap u)
+          (inversionMap u))) f =
+      (ε * (sphereMeasure (n + 1)).real univ) •
+        fderiv ℝ (cliffordCoordinates f) (inversionMap u) (inversionMap u)) :
     ballFluxMul 0 R (smoothConj f) (fun y => sphericalKernel (n + 1) y u) =
-      cliffordCoordinates (sphericalTransformDirac f) u := by
+      ε • cliffordCoordinates (sphericalTransformDirac f) u := by
   set x := inversionMap u with hxdef
   set area := (sphereMeasure (n + 1)).real univ with hareadef
   have harea : 0 < area := sphereMeasure_real_univ_pos (Nat.succ_pos n)
@@ -559,17 +571,6 @@ theorem ballFluxMul_sphericalKernel (hn : 2 ≤ n) {R : ℝ}
     have : (2 : ℝ) ≤ n := by exact_mod_cast hn
     push_cast
     linarith
-  have hR : 0 ≤ R := (euclideanNorm_nonneg _).trans (le_of_lt huR)
-  have hS : {y | euclideanNorm (y - 0) = R} ⊆ U := fun y hy => hsub (le_of_eq hy)
-  have hSx : ∀ y ∈ {y : EuclideanPoint (n + 1) | euclideanNorm (y - 0) = R}, y ≠ x :=
-    fun y hy hyx => by
-      have h1 : euclideanNorm (x - 0) < R := huR
-      rw [← hyx, hy] at h1
-      exact lt_irrefl _ h1
-  have hfc : ContDiffOn ℝ 1 (cliffordCoordinates f) U := hf
-  have hdiff : ∀ z ∈ U, DifferentiableAt ℝ (cliffordCoordinates f) z := fun z hz =>
-    (hfc.differentiableOn (by simp)).differentiableAt (hU.mem_nhds hz)
-  have hxU : x ∈ U := hsub (euclideanBall_subset_euclideanClosedBall 0 R huR)
   -- the constants
   set c₀ : ℝ := 2 / (((n + 1 : ℕ) : ℝ) - 2)
   set V : EuclideanCliffordAlgebra (n + 1) :=
@@ -592,7 +593,7 @@ theorem ballFluxMul_sphericalKernel (hn : 2 ≤ n) {R : ℝ}
   have hcK : ContinuousOn (fun z => fderiv ℝ (cliffordCoordinates (cauchyKernel (n + 1))) z)
       {0}ᶜ :=
     hKon.continuousOn_fderiv_of_isOpen isOpen_compl_singleton (by simp)
-  have hA : ContinuousOn (cliffordCoordinates A) {y | euclideanNorm (y - 0) = R} := by
+  have hAc : ContinuousOn (cliffordCoordinates A) {y | euclideanNorm (y - 0) = R} := by
     have : cliffordCoordinates A =
         fun y => (-area⁻¹) • cliffordCoordinates (cauchyKernel (n + 1)) (y - x) := by
       funext y
@@ -603,7 +604,7 @@ theorem ballFluxMul_sphericalKernel (hn : 2 ≤ n) {R : ℝ}
       (cliffordSmoothAt_cauchyKernel (sub_ne_zero.2 (hSx y hy))).continuousAt.comp
         (f := fun y => y - x) (continuousAt_id.sub continuousAt_const)
     exact (hc.const_smul (-area⁻¹)).continuousWithinAt
-  have hB : ContinuousOn (cliffordCoordinates B) {y | euclideanNorm (y - 0) = R} := by
+  have hBc : ContinuousOn (cliffordCoordinates B) {y | euclideanNorm (y - 0) = R} := by
     have : cliffordCoordinates B =
         fun y => fderiv ℝ (cliffordCoordinates (cauchyKernel (n + 1))) (y - x) x := by
       funext y
@@ -620,41 +621,66 @@ theorem ballFluxMul_sphericalKernel (hn : 2 ≤ n) {R : ℝ}
   have hg : ContinuousOn (cliffordCoordinates (smoothConj f))
       {y | euclideanNorm (y - 0) = R} := by
     rw [hconj]
-    exact (cliffordConjCoordinates (n + 1)).continuous.comp_continuousOn (hfc.continuousOn.mono hS)
+    exact (cliffordConjCoordinates (n + 1)).continuous.comp_continuousOn hfS
   -- the two fluxes
-  have hfluxA : ballFluxMul 0 R (smoothConj f) A = cliffordCoordinates (smoothConj f) x := by
+  have hfluxA : ballFluxMul 0 R (smoothConj f) A =
+      ε • euclideanCliffordCoordinateEquiv (n + 1) (smoothConj f x) := by
     rw [ballFluxMul_smoothConj_of_cliffordConj_eq_neg fun y => cliffordConj_fundamentalSolution _,
-      ballFluxMul_fundamentalSolution_sub huR hU hsub hf hD, hconj, Function.comp_apply]
-  have hball : euclideanBall (0 : EuclideanPoint (n + 1)) R ⊆ U :=
-    (euclideanBall_subset_euclideanClosedBall 0 R).trans hsub
+      hA, map_smul, ← Function.comp_apply (f := cliffordConjCoordinates (n + 1)), ← hconj]
+    rfl
   have hfluxB : ballFluxMul 0 R (smoothConj f) B =
-      area • euclideanCliffordCoordinateEquiv (n + 1) (smoothEuler (smoothConj f) x) := by
+      (ε * area) • euclideanCliffordCoordinateEquiv (n + 1) (smoothEuler (smoothConj f) x) := by
     rw [ballFluxMul_smoothConj_of_cliffordConj_eq_neg fun y =>
-      cliffordConj_symm_fderiv_cauchyKernel _ _]
-    have hd := fderiv_cliffordCoordinates_eq_ballFluxMul huR (hf.mono hball)
-      (hD.mono hball) (hfc.continuousOn.mono hsub) x
-    rw [← hareadef] at hd
-    have hB' : ballFluxMul 0 R B f = area • fderiv ℝ (cliffordCoordinates f) x x := by
-      rw [hd, smul_smul, mul_inv_cancel₀ harea.ne', one_smul]
-    rw [hB', map_smul, cliffordCoordinates_smoothEuler_apply
-      (differentiableAt_cliffordCoordinates_smoothConj (hdiff x hxU)), hconj,
-      ContinuousLinearEquiv.comp_fderiv]
+      cliffordConj_symm_fderiv_cauchyKernel _ _, hB, map_smul,
+      cliffordCoordinates_smoothEuler_apply (differentiableAt_cliffordCoordinates_smoothConj hdx),
+      hconj, ContinuousLinearEquiv.comp_fderiv]
     rfl
   -- assemble
+  have hcoef : c₀ * area⁻¹ * (ε * area) = ε * c₀ := by field_simp
   rw [ballFluxMul_congr (g₂ := smoothConj f) (f₂ := fun y => (A y + (c₀ * area⁻¹) • B y) * V)
       fun w => ⟨rfl, hker _ (euclideanNorm_sphere_point hR w)⟩,
-    ballFluxMul_add_smul_mul_const hR hg hA hB, hfluxA, hfluxB, smul_smul,
-    mul_assoc, inv_mul_cancel₀ harea.ne', mul_one]
+    ballFluxMul_add_smul_mul_const hR hg hAc hBc, hfluxA, hfluxB, smul_smul, hcoef, mul_smul,
+    ← smul_add, map_smul, smul_apply]
+  congr 1
   have hD' : smoothRightDirac (smoothConj f) x = 0 := by
-    rw [smoothRightDirac_smoothConj_apply (hdiff x hxU), hD hxU, Pi.zero_apply, map_zero,
-      neg_zero]
+    rw [smoothRightDirac_smoothConj_apply hdx, hDx, map_zero, neg_zero]
   rw [cliffordCoordinates_apply (sphericalTransformDirac f), sphericalTransformDirac,
     smul_smoothRightDirac_kelvinTransform_apply hn' hu
-      (differentiableAt_cliffordCoordinates_smoothConj (hdiff x hxU)) hD',
-    cliffordCoordinates_apply, ← map_smul, ← map_add, cliffordMulCoord_apply]
+      (differentiableAt_cliffordCoordinates_smoothConj hdx) hD',
+    ← map_smul, ← map_add, cliffordMulCoord_apply]
   congr 1
   simp only [V, mul_neg, mul_smul_comm]
   rfl
+
+/-- **The integral form of the spherical transform** [BDS82, 13.3, p. 104], `m = n ≥ 2` in
+`ℝ^{n+1}`: for `f` monogenic of class `C¹` near the closed ball `|y| ≤ R` and `u` with
+`u/|u|²` inside the ball, that is `|u| > 1/R`,
+`s f(u) = ∫_{|y|=R} f̄(y) dσ_y s(y, u)`, in coordinates. The source integrates over `|y| = R − ε`
+for `f` monogenic in `|y| < R`. -/
+theorem ballFluxMul_sphericalKernel (hn : 2 ≤ n) {R : ℝ}
+    {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
+    {U : Set (EuclideanPoint (n + 1))} (hU : IsOpen U) (hsub : euclideanClosedBall 0 R ⊆ U)
+    (hf : CliffordContDiffOn 1 f U) (hD : EqOn (smoothDirac f) 0 U)
+    {u : EuclideanPoint (n + 1)} (hu : u ≠ 0) (huR : inversionMap u ∈ euclideanBall 0 R) :
+    ballFluxMul 0 R (smoothConj f) (fun y => sphericalKernel (n + 1) y u) =
+      cliffordCoordinates (sphericalTransformDirac f) u := by
+  have hR : 0 ≤ R := (euclideanNorm_nonneg _).trans (le_of_lt huR)
+  have hfc : ContDiffOn ℝ 1 (cliffordCoordinates f) U := hf
+  have hxU : inversionMap u ∈ U := hsub (euclideanBall_subset_euclideanClosedBall 0 R huR)
+  have hball : euclideanBall (0 : EuclideanPoint (n + 1)) R ⊆ U :=
+    (euclideanBall_subset_euclideanClosedBall 0 R).trans hsub
+  have hd := fderiv_cliffordCoordinates_eq_ballFluxMul huR (hf.mono hball) (hD.mono hball)
+    (hfc.continuousOn.mono hsub) (inversionMap u)
+  have harea := (sphereMeasure_real_univ_pos (Nat.succ_pos n) (n := n + 1)).ne'
+  rw [← one_smul ℝ (cliffordCoordinates (sphericalTransformDirac f) u)]
+  refine ballFluxMul_sphericalKernel_of_flux hn hR hu (fun y hy hyx => ?_)
+    (hfc.continuousOn.mono fun y hy => hsub (le_of_eq hy))
+    ((hfc.differentiableOn (by simp)).differentiableAt (hU.mem_nhds hxU)) (hD hxU) 1
+    (by rw [one_smul]; exact ballFluxMul_fundamentalSolution_sub huR hU hsub hf hD)
+    (by rw [hd, one_mul, smul_smul, mul_inv_cancel₀ harea, one_smul])
+  have h1 : euclideanNorm (inversionMap u - 0) < R := huR
+  rw [← hyx, hy] at h1
+  exact lt_irrefl _ h1
 
 /-- **The integral form of the spherical transform** [BDS82, 13.3, p. 104], `m = n ≥ 2` in
 `ℝ^{n+1}`, for `|u| > 1/R`: `s f(u) = ∫_{|y|=R} f̄(y) dσ_y s(y, u)` for `f` monogenic of class `C¹`
@@ -782,13 +808,7 @@ theorem hasSum_fundamentalSolution_sub_laurentKernel (hn : 2 ≤ n) {y x : Eucli
   -- the derivative along the ray through the Euler operator
   have hG := (cliffordSmoothAt_fundamentalSolution_sub (y := y) hxy_ne).differentiableAt
     (by simp)
-  have hchain : HasDerivAt (fun s : ℝ => cliffordCoordinates
-      (fun x => fundamentalSolution n (y - x)) (s • x))
-      (fderiv ℝ (cliffordCoordinates (fun x => fundamentalSolution n (y - x))) x x) 1 := by
-    have hl : HasDerivAt (fun s : ℝ => s • x) ((1 : ℝ) • x) 1 :=
-      (hasDerivAt_id (1 : ℝ)).smul_const x
-    rw [one_smul] at hl
-    exact hG.hasFDerivAt.comp_hasDerivAt_of_eq 1 hl (by rw [one_smul])
+  have hchain := DifferentiableAt.hasDerivAt_comp_smul_one hG
   have hev : (fun s : ℝ => cliffordCoordinates (fun x => fundamentalSolution n (y - x)) (s • x)) =ᶠ[
       𝓝 1] fun s => ∑' k, s ^ k • (c • laurentKernel n k x' y') := by
     have hopen : IsOpen {s : ℝ | ‖s • x'‖ < ‖y'‖} :=
@@ -872,13 +892,7 @@ theorem hasSum_fundamentalSolution_sub_laurentKernel_outer (hn : 2 ≤ n) {y x :
   simp only [Real.one_rpow, one_pow, inv_one, mul_one, one_smul, Function.comp_apply] at hΦ
   have hG := (cliffordSmoothAt_fundamentalSolution_sub (y := y) hxy_ne).differentiableAt
     (by simp)
-  have hchain : HasDerivAt (fun s : ℝ => cliffordCoordinates
-      (fun x => fundamentalSolution n (y - x)) (s • x))
-      (fderiv ℝ (cliffordCoordinates (fun x => fundamentalSolution n (y - x))) x x) 1 := by
-    have hl : HasDerivAt (fun s : ℝ => s • x) ((1 : ℝ) • x) 1 :=
-      (hasDerivAt_id (1 : ℝ)).smul_const x
-    rw [one_smul] at hl
-    exact hG.hasFDerivAt.comp_hasDerivAt_of_eq 1 hl (by rw [one_smul])
+  have hchain := DifferentiableAt.hasDerivAt_comp_smul_one hG
   have hev : (fun s : ℝ => cliffordCoordinates (fun x => fundamentalSolution n (y - x)) (s • x)) =ᶠ[
       𝓝 1] fun s => s ^ p • ∑' k, (s⁻¹) ^ k • b k := by
     have hopen : IsOpen {s : ℝ | 0 < s ∧ ‖y'‖ < ‖s • x'‖} :=

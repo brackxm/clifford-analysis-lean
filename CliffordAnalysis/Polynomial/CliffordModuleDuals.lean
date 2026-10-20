@@ -92,11 +92,6 @@ theorem cliffordNormZero_eq (a : EuclideanCliffordAlgebra n) :
 theorem cliffordNormZero_nonneg (a : EuclideanCliffordAlgebra n) : 0 ≤ cliffordNormZero n a :=
   Real.sqrt_nonneg _
 
-theorem cliffordInnerZero_self_nonneg (a : EuclideanCliffordAlgebra n) :
-    0 ≤ cliffordInnerZero n a a := by
-  rw [cliffordInnerZero_self]
-  exact mul_nonneg (by positivity) (sum_nonneg fun _ _ => sq_nonneg _)
-
 theorem cliffordNormZero_sq (a : EuclideanCliffordAlgebra n) :
     cliffordNormZero n a ^ 2 = cliffordInnerZero n a a :=
   Real.sq_sqrt (cliffordInnerZero_self_nonneg a)

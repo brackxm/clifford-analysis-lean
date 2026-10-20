@@ -37,11 +37,6 @@ theorem ckAxialSum_eq_single {n N : ℕ} {c : ℕ → ℕ → ℝ} {a₀ b₀ : 
   · intro h
     exact absurd (Finset.mem_range.mpr ha) h
 
-/-- `x₀⁰ x⁰ = 1`. -/
-theorem ckAxialMonomial_zero_zero {n : ℕ} : ckAxialMonomial n 0 0 = 1 := by
-  rw [ckAxialMonomial, pow_zero, pow_zero, mul_one, CKPolynomial.tmul,
-    Algebra.TensorProduct.one_def]
-
 /-- The constant `1` is a nonzero CK polynomial: its boundary value is the constant `1`. -/
 theorem ckPolynomial_one_ne_zero : (1 : CKPolynomial 3) ≠ 0 := by
   intro h

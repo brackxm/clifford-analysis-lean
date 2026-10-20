@@ -270,7 +270,8 @@ theorem cliffordInnerZero_planeWavePoly (t : EuclideanSpace ℝ (Fin n))
   set c := ∑ j, p.2 j * euclideanSpaceEquiv n t j
   set v := CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n t)
   have hv : v * v = (-‖t‖ ^ 2) • (1 : EuclideanCliffordAlgebra n) := by
-    rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_apply', Algebra.algebraMap_eq_smul_one,
+    rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_eq_neg_sum,
+      Algebra.algebraMap_eq_smul_one,
       EuclideanSpace.norm_eq, Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
     simp [euclideanSpaceEquiv]
   have hp : planeWavePoly t p = c • (1 : EuclideanCliffordAlgebra n) - p.1 • v := rfl

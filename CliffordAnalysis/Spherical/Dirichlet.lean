@@ -95,14 +95,6 @@ theorem mem_harmonicPolynomialSubmodule (P : CliffordPolynomial n) :
     P ∈ harmonicPolynomialSubmodule n ↔ PolynomialHarmonic P := by
   simp [harmonicPolynomialSubmodule, PolynomialHarmonic]
 
-/-- The Laplacian acts on the scalar factor of a pure tensor: `Δ (a ⊗ p) = a ⊗ Δp`. -/
-theorem polynomialLaplacian_tmul (a : EuclideanCliffordAlgebra n) (p : MvPolynomial (Fin n) ℝ) :
-    polynomialLaplacian (CliffordPolynomial.tmul a p) =
-      CliffordPolynomial.tmul a (scalarLaplacian p) := by
-  rw [polynomialLaplacian_eq_sum, scalarLaplacian_apply]
-  simp only [polynomialPartialDerivative_tmul]
-  exact (TensorProduct.tmul_sum _ _ _).symm
-
 /-- **Components commute with `Δ`**: `(Δ P)_k = Δ(P_{k+2})`, from the scalar
 `homogeneousComponent_scalarLaplacian`. -/
 theorem cliffordHomogeneousComponent_polynomialLaplacian (k : ℕ) (P : CliffordPolynomial n) :
@@ -118,24 +110,13 @@ theorem cliffordHomogeneousComponent_polynomialLaplacian (k : ℕ) (P : Clifford
   | add P Q hP hQ =>
       rw [polynomialLaplacian_add, map_add, map_add, polynomialLaplacian_add, hP, hQ]
 
-/-- The components of degree `0` and `1` are harmonic. -/
-theorem polynomialLaplacian_cliffordHomogeneousComponent_of_lt_two {k : ℕ} (hk : k < 2)
-    (P : CliffordPolynomial n) : polynomialLaplacian (cliffordHomogeneousComponent k P) = 0 := by
-  induction P using TensorProduct.inductionOn with
-  | tmul a p =>
-      change polynomialLaplacian (cliffordHomogeneousComponent k (CliffordPolynomial.tmul a p)) = 0
-      rw [cliffordHomogeneousComponent_tmul, polynomialLaplacian_tmul,
-        scalarLaplacian_eq_zero_of_isHomogeneous_lt_two (homogeneousComponent_isHomogeneous k p) hk,
-        CliffordPolynomial.tmul_zero]
-  | add P Q hP hQ => rw [map_add, polynomialLaplacian_add, hP, hQ, add_zero]
-
 /-- **Every homogeneous component of a harmonic polynomial is harmonic.** -/
 theorem cliffordHomogeneousComponent_mem_homogeneousHarmonicSubmodule {P : CliffordPolynomial n}
     (hP : PolynomialHarmonic P) (k : ℕ) :
     cliffordHomogeneousComponent k P ∈ homogeneousHarmonicSubmodule n k := by
   refine (mem_homogeneousHarmonicSubmodule _).2 ⟨cliffordHomogeneousComponent_mem k P, ?_⟩
   by_cases hk : k < 2
-  · exact polynomialLaplacian_cliffordHomogeneousComponent_of_lt_two hk P
+  · exact polynomialLaplacian_cliffordHomogeneousComponent_eq_zero_of_lt_two hk P
   · obtain ⟨k', rfl⟩ : ∃ k', k = k' + 2 := ⟨k - 2, by omega⟩
     rw [PolynomialHarmonic, ← cliffordHomogeneousComponent_polynomialLaplacian,
       show polynomialLaplacian P = 0 from hP, map_zero]

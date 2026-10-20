@@ -3,7 +3,7 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.CauchyTransform
+import CliffordAnalysis.Harmonic.TaylorLaurentSplit
 
 /-!
 # Functions monogenic outside a compact set
@@ -33,107 +33,21 @@ local notation "𝕄" => cliffordMulCoord (n + 1)
 local notation "𝔈" => euclideanCliffordCoordinateEquiv (n + 1)
 local notation "𝔢" => euclideanSpaceEquiv (n + 1)
 
-/-- **A function monogenic outside a compact set is an entire monogenic function plus one vanishing at infinity**,
-`n + 1 ≥ 2`: for `K` compact and `f` monogenic off `K`, `f = u + v` off `K` with `u` entire monogenic and `v`
-monogenic off `K` with `v → 0` at infinity — the analogue of the principal part of a Laurent series. With a cutoff
-`ψ`, `0` near `K` and `1` off a compact `H`, `u = ψ f − T(D(ψ f))`, `T` the Teodorescu transform
-(`smoothDirac_teodorescu`), and `v = f − u` is `T(D(ψ f))` off `H`. -/
+/-- **A function monogenic outside a compact set is an entire monogenic function plus one vanishing
+at infinity**, `n + 1 ≥ 2`: for `K` compact and `f` monogenic off `K`, `f = u + v` off `K` with `u`
+entire monogenic and `v` monogenic off `K` with `v → 0` at infinity — the analogue of the principal
+part of a Laurent series. The case `Ω = ℝ^{n+1}` of `exists_add_of_isCompact_subset`: with a cutoff
+`ψ`, `0` near `K` and `1` off a compact `H`, `u = ψ f − T(D(ψ f))`, `T` the Teodorescu transform. -/
 theorem exists_smoothMonogenic_add_of_isCompact (hn : 2 ≤ n + 1) {K : Set (EuclideanPoint (n + 1))}
     (hK : IsCompact K) {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
     (hf : SmoothMonogenicOnNhd f Kᶜ) :
     ∃ u v : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1), SmoothMonogenic u ∧
       SmoothMonogenicOnNhd v Kᶜ ∧ Tendsto (cliffordCoordinates v) (cocompact _) (𝓝 0) ∧
       ∀ x ∉ K, f x = u x + v x := by
-  have hKo : IsOpen Kᶜ := hK.isClosed.isOpen_compl
-  obtain ⟨hfs, hfD⟩ := (smoothMonogenicOnNhd_iff_of_isOpen hKo).1 hf
-  have hfs' : ContDiffOn ℝ ∞ (cliffordCoordinates f) Kᶜ := hfs
-  -- the cutoff `ψ = 1 − φ`
-  obtain ⟨φ, hφc, -, hφs, hφ1⟩ := exists_contDiff_support_eq_eq_one_iff (n := (⊤ : ℕ∞))
-    (isOpen_thickening (δ := 2) (E := K)) (isClosed_cthickening (δ := 1) (E := K))
-    (cthickening_subset_thickening' (by norm_num) (by norm_num) K)
-  obtain ⟨H, hHdef⟩ : ∃ H : Set (EuclideanPoint (n + 1)), H = cthickening 2 K := ⟨_, rfl⟩
-  have hH : IsCompact H := hHdef ▸
-    Metric.isCompact_of_isClosed_isBounded isClosed_cthickening hK.isBounded.cthickening
-  have hKH : K ⊆ H := hHdef ▸ self_subset_cthickening K
-  have hφ0 : ∀ y ∉ H, φ y = 0 := fun y hy => Function.notMem_support.1 fun h => by
-    rw [hφs] at h; exact hy (hHdef ▸ thickening_subset_cthickening _ _ h)
-  have hφK : ∀ y ∈ thickening 1 K, φ y = 1 := fun y hy => (hφ1 y).1 (thickening_subset_cthickening _ _ hy)
-  have hKW : K ⊆ thickening 1 K := self_subset_thickening (by norm_num) K
-  -- `h = (1 − φ) f`, smooth everywhere
-  obtain ⟨h, hhdef⟩ : ∃ h : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
-      h = fun x => (1 - φ x) • f x := ⟨_, rfl⟩
-  have hhc : cliffordCoordinates h = fun x => (1 - φ x) • cliffordCoordinates f x := by
-    funext x; rw [hhdef, cliffordCoordinates_apply, cliffordCoordinates_apply, map_smul]
-  have hhs : CliffordSmoothOn h univ := by
-    rw [cliffordSmoothOn_iff]
-    refine contDiffOn_of_locally_contDiffOn fun x _ => ?_
-    by_cases hx : x ∈ thickening 1 K
-    · refine ⟨thickening 1 K, isOpen_thickening, hx,
-        (contDiffOn_const (c := (0 : EuclideanCliffordCoordinates (n + 1)))).congr fun y hy => ?_⟩
-      rw [hhc]; simp [hφK y hy.2]
-    · refine ⟨Kᶜ, hKo, fun h' => hx (hKW h'), ?_⟩
-      rw [hhc]
-      exact ((contDiffOn_const.sub hφc.contDiffOn).smul hfs').mono inter_subset_right
-  -- `g = D h`, smooth with compact support
-  obtain ⟨g, hgdef⟩ : ∃ g, g = CliffordAnalysis.smoothDirac h := ⟨_, rfl⟩
-  have hgs : CliffordSmoothOn g univ := hgdef ▸ hhs.smoothDirac isOpen_univ
-  have hg0 : ∀ y ∉ H, g y = 0 := fun y hy => by
-    have hev : h =ᶠ[𝓝 y] f := Filter.eventually_of_mem (hH.isClosed.isOpen_compl.mem_nhds hy) fun z hz => by
-      rw [hhdef]; simp only; rw [hφ0 z hz, sub_zero, one_smul]
-    rw [hgdef, smoothDirac_congr_of_eventuallyEq hev]
-    exact hfD (fun h' => hy (hKH h'))
-  have hgc : HasCompactSupport g := HasCompactSupport.intro hH hg0
-  -- its Teodorescu transform
-  obtain ⟨hTc, hTD⟩ := smoothDirac_teodorescu (hgs.cliffordContDiffOn 1) hgc
-  obtain ⟨T, hTdef⟩ : ∃ T : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1), T = fun x => (𝔈).symm
-      (∫ t, cliffordCoordinates (fun t => fundamentalSolution (n + 1) t * g (x - t)) t) := ⟨_, rfl⟩
-  rw [← hTdef] at hTc hTD
-  have hTs : CliffordSmoothOn T univ := by
-    rw [cliffordSmoothOn_iff]
-    refine contDiffOn_infty.2 fun m => ?_
-    rw [hTdef]; exact cliffordContDiffOn_teodorescu (hgs.cliffordContDiffOn m) hgc
-  -- `u = h − T`, entire monogenic
-  obtain ⟨u, hudef⟩ : ∃ u : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1), u = fun x => h x + -T x :=
-    ⟨_, rfl⟩
-  have hus : CliffordSmoothOn u univ := hudef ▸ hhs.add hTs.neg
-  have huD : ∀ x, CliffordAnalysis.smoothDirac u x = 0 := fun x => by
-    rw [hudef, smoothDirac_add_apply (hhs.differentiableAt isOpen_univ (mem_univ x))
-      (hTs.neg.differentiableAt isOpen_univ (mem_univ x)),
-      smoothDirac_neg_apply (hTs.differentiableAt isOpen_univ (mem_univ x)), hTD x, ← hgdef,
-      add_neg_cancel]
-  -- `v = f − u`
-  obtain ⟨v, hvdef⟩ : ∃ v : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1), v = fun x => f x + -u x :=
-    ⟨_, rfl⟩
-  have hvs : CliffordSmoothOn v Kᶜ := hvdef ▸ hfs.add (hus.neg.mono (subset_univ _))
-  refine ⟨u, v, smoothMonogenicOnNhd_univ.1 ((smoothMonogenicOnNhd_iff_of_isOpen isOpen_univ).2
-    ⟨hus, fun x _ => huD x⟩), (smoothMonogenicOnNhd_iff_of_isOpen hKo).2 ⟨hvs, fun x hx => ?_⟩, ?_,
-    fun x _ => by rw [hvdef]; simp only; abel⟩
-  · rw [hvdef, smoothDirac_add_apply (hfs.differentiableAt hKo hx)
-      (hus.neg.differentiableAt isOpen_univ (mem_univ x)),
-      smoothDirac_neg_apply (hus.differentiableAt isOpen_univ (mem_univ x)), huD x, hfD hx]
-    simp
-  -- `v = T` off `H`, and `T → 0`
-  have hvT : cliffordCoordinates v =ᶠ[cocompact _] cliffordCoordinates T :=
-    Filter.eventually_of_mem hH.compl_mem_cocompact fun x hx => by
-      rw [cliffordCoordinates_apply, cliffordCoordinates_apply, hvdef, hudef, hhdef]
-      simp only
-      rw [hφ0 x hx, sub_zero, one_smul, neg_add, add_neg_cancel_left, neg_neg]
-  refine Tendsto.congr' hvT.symm ?_
-  have hTy : cliffordCoordinates T = fun x =>
-      ∫ y, cliffordCoordinates (fun y => fundamentalSolution (n + 1) (x - y) * g y) y := by
-    funext x
-    rw [hTdef, cliffordCoordinates_apply, LinearEquiv.apply_symm_apply,
-      ← MeasureTheory.integral_sub_left_eq_self
-        (fun y => cliffordCoordinates (fun y => fundamentalSolution (n + 1) (x - y) * g y) y) _ x]
-    refine MeasureTheory.integral_congr_ae (Eventually.of_forall fun t => ?_)
-    simp only [cliffordCoordinates_apply, sub_sub_cancel]
-  rw [hTy]
-  exact tendsto_integral_fundamentalSolution_mul_cocompact hn
-    ((show ContDiffOn ℝ 0 _ _ from hgs.cliffordContDiffOn 0).continuousOn |> continuousOn_univ.1 |>
-      fun hc => hc.integrable_of_hasCompactSupport (hgc.mono fun y hy => by
-        simp only [Function.mem_support, cliffordCoordinates_apply] at hy ⊢
-        exact fun h' => hy (by rw [h', map_zero])))
-    (hH.isBounded.subset fun y hy => by_contra fun h' => hy (hg0 y h'))
+  obtain ⟨v, u, hv, hvl, hu, hfvu⟩ := exists_add_of_isCompact_subset hn isOpen_univ hK
+    (subset_univ K) (by rwa [← compl_eq_univ_sdiff])
+  exact ⟨u, v, smoothMonogenicOnNhd_univ.1 hu, hv, hvl, fun x hx =>
+    (hfvu x ⟨mem_univ x, hx⟩).trans (add_comm _ _)⟩
 
 /-- **The decomposition outside a compact set is unique**, `n + 1 ≥ 2`: if `u + v = u' + v'` off a compact `K`, with
 `u`, `u'` entire monogenic and `v`, `v'` vanishing at infinity, then `u = u'` and `v = v'` off `K`: `u − u'` is entire
@@ -168,16 +82,8 @@ theorem eq_of_add_eq_of_isCompact (hn : 2 ≤ n + 1) {K : Set (EuclideanPoint (n
     calc v' x - v x = (u' x + v' x) - u' x - v x := by abel
       _ = (u x + v x) - u' x - v x := by rw [this]
       _ = u x + -u' x := by abel
-  have hconst := eq_const_of_smoothDirac_eq_zero_of_tendsto hn
-    (cliffordSmoothOn_univ.1 hws |>.cliffordContDiff 2) hwD hwl
-  have hw0 : ∀ x, w x = 0 := fun x => by
-    have hlimx : Tendsto (cliffordCoordinates w) (cocompact _) (𝓝 (cliffordCoordinates w x)) := by
-      rw [show cliffordCoordinates w = fun _ => cliffordCoordinates w x from
-        funext fun y => by rw [cliffordCoordinates_apply, cliffordCoordinates_apply, hconst y x]]
-      exact tendsto_const_nhds
-    have h0 := tendsto_nhds_unique hlimx hwl
-    rw [cliffordCoordinates_apply] at h0
-    exact (𝔈).map_eq_zero_iff.1 h0
+  have hw0 : ∀ x, w x = 0 := congrFun (eq_zero_of_smoothDirac_eq_zero_of_tendsto hn
+    (cliffordSmoothOn_univ.1 hws |>.cliffordContDiff 2) hwD hwl)
   have huu : u = u' := funext fun x => by
     have := hw0 x
     rw [hwdef] at this

@@ -59,7 +59,7 @@ on `ℝ¹` the harmonic `x₀` has no conjugate (`not_exists_ckConjugateHarmonic
 conjugate is not unique — any `W(x)` with `D̲W = 0` can be added [BDS02, p. 1558] — and the
 construction depends on the choice of `G`.  The Riesz system and the isomorphism of [Del07] built
 on this are `CK/RieszSystem.lean`; smooth conjugates on normal domains are
-`Hardy/ConjugateHarmonic.lean`.
+`FunctionTheory/ConjugateHarmonic.lean`.
 
 See the reference key in `references.md`.
 -/

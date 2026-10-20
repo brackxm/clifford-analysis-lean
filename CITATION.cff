@@ -229,7 +229,20 @@ abstract: >-
   kernels, reciprocal pairs, isobaric relations and rank (1918);
   pseudo-Euclidean and pseudo-monogenic decompositions; harmonic potentials
   of the Fueter polynomials; and the invariant right submodules of the
-  spherical monogenics under Spin(n).
+  spherical monogenics under Spin(n). Further: polyaxial and toroidal
+  Laurent series on invariant domains, and separately monogenic functions
+  on products of N balls with their Cauchy formula, Taylor series and
+  Fueter coefficients; the generalized Taylor and Laurent series about an
+  axis with their coefficients and the Cauchy transform of order k,
+  through Theorem 5.4.2 on tubes about the axis; the Riesz symbol and the
+  distributions x_+^lambda and rho^alpha with their residues and values at
+  the poles; functions of the spherical Dirac operator and the Funk-Hecke
+  operator on L^2; the Laplace transform of tempered distributions with its
+  boundary values; the real Clifford algebras R_{p,q} of every signature
+  with Pin(p,q), Spin(p,q) and the Cartan-Dieudonne theorem; spinor-valued
+  differential forms and the complex of monogenic forms; and function-level
+  forms of the distributional sections 17, 19 and 25-28 of
+  Brackx-Delanghe-Sommen.
   The build is machine-checked, warning-free, free of sorry and admit, and
   passes mathlib's environment linter with no findings. What is not
   claimed: the surface measure is mathlib's cone measure, not identified
@@ -260,8 +273,8 @@ keywords:
   - mathlib
   - formalized mathematics
   - interactive theorem proving
-version: 0.0.5
-date-released: 2026-10-11
+version: 0.0.6
+date-released: 2026-10-20
 doi: "10.5281/zenodo.22814355"
 license: Apache-2.0
 references:

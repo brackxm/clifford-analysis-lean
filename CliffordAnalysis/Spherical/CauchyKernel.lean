@@ -56,6 +56,8 @@ same generating functions at `t = 1`, `r ↦ |r|`.
   [DLMF, (18.9.8)], and **the kernel `K_{k+1} = (C_{k+1}^{n/2}(t) + C_k^{n/2}(t) ω η)/σ`** with the
   integral formula for `P(k + 1)` on `L²` [DSS92, II.1.7, Theorem 1.7.2];
   `sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half` — the same for `Q(k + 1)`.
+* `cliffordMulCoord`, `CliffordSmooth.mul` — the product of `Cl_{0,n}` in coordinates, a
+  continuous bilinear map, so products of smooth functions are smooth.
 
 ## What is not here
 
@@ -172,6 +174,23 @@ theorem cliffordMulCoord_apply (a b : EuclideanCliffordAlgebra n) :
     cliffordMulCoord n (euclideanCliffordCoordinateEquiv n a) (euclideanCliffordCoordinateEquiv n b) =
       euclideanCliffordCoordinateEquiv n (a * b) := by
   simp [cliffordMulCoord]
+
+/-- The coordinate product is associative. -/
+theorem cliffordMulCoord_assoc (a b c : EuclideanCliffordCoordinates n) :
+    cliffordMulCoord n (cliffordMulCoord n a b) c =
+      cliffordMulCoord n a (cliffordMulCoord n b c) := by
+  rw [← (euclideanCliffordCoordinateEquiv n).apply_symm_apply a,
+    ← (euclideanCliffordCoordinateEquiv n).apply_symm_apply b,
+    ← (euclideanCliffordCoordinateEquiv n).apply_symm_apply c]
+  simp only [cliffordMulCoord_apply, mul_assoc]
+
+/-- **Smoothness is preserved by products**: the multiplication of `Cl_{0,n}` is bilinear on
+coordinates (`cliffordMulCoord`). -/
+theorem CliffordSmooth.mul {u f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hu : CliffordSmooth u) (hf : CliffordSmooth f) : CliffordSmooth (fun x => u x * f x) := by
+  unfold CliffordSmooth at *
+  simp_rw [← cliffordMulCoord_apply]
+  exact ((cliffordMulCoord n).contDiff.comp hu).clm_apply hf
 
 /-- `|C_k^μ'(t)| ≤ C_k^μ'(1)` on `[−1, 1]`, `μ = (n − 2)/2`, `n ≥ 3`: `C_{k+1}^μ' = 2μ C_k^{μ+1}`
 and `μ + 1 = ((n + 2) − 2)/2`. -/
@@ -456,7 +475,7 @@ theorem sphereIntegral_cauchyKernel_mul_eq_of_polynomialMonogenic (hn : 3 ≤ n)
     exact ((cliffordMulCoord n).continuous.comp hC).clm_apply hM
   conv_lhs => rw [← hsum]
   simp_rw [map_sum, Finset.sum_apply, Finset.mul_sum]
-  rw [sphereIntegral_finset_sum_of_integrable _ fun k _ => hint k]
+  rw [sphereIntegral_finset_sum _ fun k _ => hint k]
   conv_rhs => rw [← hsum]
   simp only [map_sum, Finset.sum_apply]
   refine Finset.sum_congr rfl fun k _ => ?_

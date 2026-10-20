@@ -149,16 +149,6 @@ theorem axialRadialDeriv_neg_two_mul {g : ℝ × ℝ → ℝ} (hg : Differentiab
   simp only [neg_mul] at h
   exact h
 
-private theorem axialTimeDeriv_zero_fun :
-    axialTimeDeriv (fun _ : ℝ × ℝ => (0 : ℝ)) = fun _ => 0 := by
-  funext q
-  simp [axialTimeDeriv]
-
-private theorem axialRadialDeriv_zero_fun :
-    axialRadialDeriv (fun _ : ℝ × ℝ => (0 : ℝ)) = fun _ => 0 := by
-  funext q
-  simp [axialRadialDeriv]
-
 private theorem differentiable_weighted {f g : ℝ × ℝ → ℝ} (hf : Differentiable ℝ f)
     (hg : Differentiable ℝ g) (ν : ℝ) :
     Differentiable ℝ (fun q : ℝ × ℝ => ν * f q + 2 * q.2 * g q) :=
@@ -437,7 +427,7 @@ theorem smoothCKLaplacian_iterate_smoothAxial_scalar {m : ℕ} (hm : m ≠ 0) {a
     | succ j ih =>
         rw [Function.iterate_succ_apply', ih]
         funext q
-        simp [axialRadialLaplacian, axialTimeDeriv_zero_fun, axialRadialDeriv_zero_fun]
+        simp [axialRadialLaplacian, axialTimeDeriv_zero, axialRadialDeriv_zero]
   rw [smoothCKLaplacian_iterate_smoothAxial hb contDiff_const, hzero,
     axialRadialLaplacian_iterate_snd_self hm ha hb h₀ h₁]
   funext p

@@ -184,6 +184,15 @@ theorem cliffordConjCoordinates_apply (a : EuclideanCliffordAlgebra n) :
   simp [cliffordConjCoordinates]
   rfl
 
+/-- The scalar part `[·]₀` on coordinates, as a continuous functional. -/
+def scalarCoordL (n : ℕ) : EuclideanCliffordCoordinates n →L[ℝ] ℝ :=
+  LinearMap.toContinuousLinearMap
+    (cliffordScalarCoord n ∘ₗ (euclideanCliffordCoordinateEquiv n).symm.toLinearMap)
+
+theorem scalarCoordL_apply (a : EuclideanCliffordAlgebra n) :
+    scalarCoordL n (euclideanCliffordCoordinateEquiv n a) = cliffordScalarCoord n a := by
+  simp [scalarCoordL]
+
 /-- Conjugation commutes with the Clifford-valued integral. -/
 theorem cliffordConj_cliffordIntegral (F : EuclideanPoint n → EuclideanCliffordAlgebra n) :
     cliffordConj (cliffordIntegral F) = cliffordIntegral fun x => cliffordConj (F x) := by

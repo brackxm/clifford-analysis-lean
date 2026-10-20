@@ -413,93 +413,14 @@ theorem exists_smoothDirac_eq_of_norm_le (hn : 2 ≤ n + 1)
   obtain ⟨A, hAdef⟩ : ∃ A : ℝ, A = ((n + 1 : ℕ) : ℝ) * Real.exp 1 := ⟨_, rfl⟩
   have hA : 0 < A := hAdef ▸ by positivity
   obtain ⟨L, hLdef⟩ : ∃ L : ℕ, L = l + 2 := ⟨_, rfl⟩
-  -- the cutoffs
-  have hcut : ∀ k : ℕ, ∃ φ : EuclideanPoint (n + 1) → ℝ, ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧
-      (∀ x, φ x ∈ Icc (0 : ℝ) 1) ∧ (∀ x, euclideanNorm x ≤ k + 1 → φ x = 1) ∧
-      ∀ x, k + 2 ≤ euclideanNorm x → φ x = 0 := by
-    intro k
-    have hK : IsCompact {x : EuclideanPoint (n + 1) | euclideanNorm x ≤ k + 1} := by
-      simpa using isCompact_euclideanNorm_sub_le (0 : EuclideanPoint (n + 1)) (k + 1)
-    obtain ⟨δ, hδ, -, φ, hφc, hφs, hφU, hφr, hφ1⟩ := exists_contDiff_cutoff hK
-      (isOpen_lt continuous_euclideanNorm continuous_const) (fun x (hx : euclideanNorm x ≤ k + 1) =>
-        show euclideanNorm x < k + 2 by linarith)
-    refine ⟨φ, hφc, hφs, hφr, fun x hx => hφ1 x (self_subset_thickening hδ _ hx), fun x hx => ?_⟩
-    by_contra h
-    have := hφU (subset_tsupport φ h)
-    exact absurd hx (not_le.2 this)
-  choose φ hφc hφs hφr hφ1 hφ0 using hcut
-  obtain ⟨χ, hχdef⟩ : ∃ χ : ℕ → EuclideanPoint (n + 1) → ℝ, χ = fun k => if k = 0 then 0 else φ (k - 1) :=
-    ⟨_, rfl⟩
-  have hχ0 : χ 0 = 0 := by rw [hχdef]; simp
-  have hχs : ∀ k, χ (k + 1) = φ k := fun k => by rw [hχdef]; simp
-  have hχc : ∀ k, ContDiff ℝ ∞ (χ k) := fun k => by
-    cases k with
-    | zero => rw [hχ0]; exact contDiff_const
-    | succ k => rw [hχs]; exact hφc k
-  have hχcs : ∀ k, HasCompactSupport (χ k) := fun k => by
-    cases k with
-    | zero => rw [hχ0]; exact HasCompactSupport.zero
-    | succ k => rw [hχs]; exact hφs k
-  have hχr : ∀ k x, χ k x ∈ Icc (0 : ℝ) 1 := fun k x => by
-    cases k with
-    | zero => rw [hχ0]; simp
-    | succ k => rw [hχs]; exact hφr k x
-  have hχ1 : ∀ (k : ℕ) x, 1 ≤ k → euclideanNorm x ≤ k → χ k x = 1 := fun k x hk hx => by
-    obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
-    rw [hχs]; exact hφ1 j x (by push_cast at hx; linarith)
-  have hχz : ∀ (k : ℕ) x, (k : ℝ) + 1 ≤ euclideanNorm x → χ k x = 0 := fun k x hx => by
-    cases k with
-    | zero => rw [hχ0]; rfl
-    | succ k => rw [hχs]; exact hφ0 k x (by push_cast at hx; linarith)
-  -- the pieces
-  obtain ⟨G, hGdef⟩ : ∃ G : ℕ → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
-      G = fun k x => (χ (k + 1) x - χ k x) • g x := ⟨_, rfl⟩
-  have hGcoord : ∀ k, cliffordCoordinates (G k) = fun x => (χ (k + 1) x - χ k x) • cliffordCoordinates g x :=
-    fun k => by funext x; rw [hGdef, cliffordCoordinates_apply, cliffordCoordinates_apply, map_smul]
-  have hGc : ∀ m : ℕ, CliffordContDiffOn m g univ → ∀ k, CliffordContDiffOn m (G k) univ := fun m hgm k => by
-    unfold CliffordContDiffOn; rw [hGcoord]
-    exact ((((hχc (k + 1)).sub (hχc k)).of_le (by exact_mod_cast le_top)).smul
-      (contDiffOn_univ.1 (show ContDiffOn ℝ m _ univ from hgm))).contDiffOn
-  have hGc1 : ∀ k, CliffordContDiffOn 1 (G k) univ := hGc 1 hg
-  have hGs : ∀ k, HasCompactSupport (G k) := fun k => by
-    refine ((hχcs (k + 1)).sub (hχcs k)).mono fun x hx => ?_
-    simp only [Function.mem_support, hGdef, Pi.sub_apply] at hx ⊢
-    exact fun h => hx (by rw [h, zero_smul])
-  have hGD0 : ∀ (k : ℕ) x, 1 ≤ k → euclideanNorm x ≤ k → G k x = 0 := fun k x hk hx => by
-    rw [hGdef]
-    simp only
-    rw [hχ1 (k + 1) x (by omega) (by push_cast; linarith), hχ1 k x hk hx, sub_self, zero_smul]
-  have hGz : ∀ (k : ℕ) y, (k : ℝ) + 2 < euclideanNorm y → G k y = 0 := fun k y hy => by
-    rw [hGdef]
-    simp only
-    rw [hχz (k + 1) y (by push_cast; linarith), hχz k y (by linarith), sub_self, zero_smul]
+  -- the pieces and their Teodorescu transforms
+  obtain ⟨G, T, hGc1, hTc, hTc1, hTD, hTcoord, hGD0, hGz, hGle, hGsum, hTm⟩ :=
+    exists_teodorescu_pieces hn hg
   have hGb : ∀ k y, ‖cliffordCoordinates (G k) y‖ ≤ c * ((k : ℝ) + 3) ^ l := fun k y => by
     by_cases hy : (k : ℝ) + 2 < euclideanNorm y
     · rw [cliffordCoordinates_apply, hGz k y hy, map_zero, norm_zero]; positivity
-    · rw [hGcoord, norm_smul, Real.norm_eq_abs]
-      have h1 : |χ (k + 1) y - χ k y| ≤ 1 := by
-        have := hχr (k + 1) y; have := hχr k y
-        rw [abs_le]; constructor <;> linarith [(hχr (k + 1) y).1, (hχr (k + 1) y).2, (hχr k y).1, (hχr k y).2]
-      calc |χ (k + 1) y - χ k y| * ‖cliffordCoordinates g y‖ ≤ 1 * (c * (1 + euclideanNorm y) ^ l) :=
-            mul_le_mul h1 (hgb y) (norm_nonneg _) zero_le_one
-        _ ≤ c * ((k : ℝ) + 3) ^ l := by
-            rw [one_mul]
-            exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by linarith [euclideanNorm_nonneg y])
-              (by linarith [not_lt.1 hy]) l) hc0
-  have hGsum : ∀ N x, ∑ k ∈ Finset.range N, G k x = χ N x • g x := fun N x => by
-    rw [hGdef]
-    simp only
-    rw [← Finset.sum_smul, Finset.sum_range_sub (fun k => χ k x), hχ0, Pi.zero_apply, sub_zero]
-  -- their Teodorescu transforms
-  obtain ⟨T, hTdef⟩ : ∃ T : ℕ → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
-      T = fun k x => (𝔈).symm (∫ t, cliffordCoordinates (fun t => fundamentalSolution (n + 1) t * G k (x - t)) t) :=
-    ⟨_, rfl⟩
-  have hTc : ∀ m : ℕ, CliffordContDiffOn m g univ → ∀ k, CliffordContDiffOn m (T k) univ := fun m hgm k => by
-    rw [hTdef]; exact cliffordContDiffOn_teodorescu (hGc m hgm k) (hGs k)
-  have hTc1 : ∀ k, CliffordContDiffOn 1 (T k) univ := fun k => by
-    rw [hTdef]; exact (smoothDirac_teodorescu (hGc1 k) (hGs k)).1
-  have hTD : ∀ k x, smoothDirac (T k) x = G k x := fun k => by
-    rw [hTdef]; exact (smoothDirac_teodorescu (hGc1 k) (hGs k)).2
+    · exact (hGle k y).trans ((hgb y).trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀
+        (by linarith [euclideanNorm_nonneg y]) (by linarith [not_lt.1 hy]) l) hc0))
   obtain ⟨M, hMdef⟩ : ∃ M : ℕ → ℝ, M = fun k : ℕ => K₀ * c * ((k : ℝ) + 3) ^ (l + 1) := ⟨_, rfl⟩
   have hM0 : ∀ k, 0 ≤ M k := fun k => by rw [hMdef]; positivity
   have hMmono : ∀ {j k : ℕ}, j ≤ k → M j ≤ M k := fun {j k} hjk => by
@@ -510,8 +431,7 @@ theorem exists_smoothDirac_eq_of_norm_le (hn : 2 ≤ n + 1)
     have h := hTeo (G := G k) (ρ := (k : ℝ) + 2) (M := c * ((k : ℝ) + 3) ^ l) (by positivity)
       (continuousOn_univ.1 (show ContDiffOn ℝ 1 _ univ from hGc1 k).continuousOn) (fun y hy => hGz k y hy)
       (hGb k) x
-    rw [hTdef]
-    simp only [cliffordCoordinates_apply, LinearEquiv.apply_symm_apply]
+    rw [hTcoord]
     refine h.trans ?_
     rw [hMdef]
     have h1 : (k : ℝ) + 2 ≤ (k : ℝ) + 3 := by linarith
@@ -523,13 +443,6 @@ theorem exists_smoothDirac_eq_of_norm_le (hn : 2 ≤ n + 1)
   have hdiff : ∀ {u : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)},
       CliffordContDiffOn 1 u univ → ∀ y, DifferentiableAt ℝ (cliffordCoordinates u) y :=
     fun hu y => CliffordContDiffOn.differentiableAt hu isOpen_univ (mem_univ y)
-  have hTm : ∀ k : ℕ, 1 ≤ k → CliffordContDiffOn 2 (T k) {x | euclideanNorm x < k} ∧
-      EqOn (smoothDirac (T k)) 0 {x | euclideanNorm x < k} := by
-    intro k hk
-    have hD0 : EqOn (smoothDirac (T k)) 0 {x | euclideanNorm x < k} := fun x hx => by
-      rw [hTD, hGD0 k x hk (le_of_lt hx)]; rfl
-    have hsm := smoothMonogenicOnNhd_of_cliffordContDiffOn_one hn (hopen k) ((hTc1 k).mono (subset_univ _)) hD0
-    exact ⟨((smoothMonogenicOnNhd_iff_of_isOpen (hopen k)).1 hsm).1.cliffordContDiffOn 2, hD0⟩
   -- the Taylor data
   have hBk : ∀ k : ℕ, 2 ≤ k → closedBall (0 : 𝔼) ((k : ℝ) - 1) ⊆ 𝔢 ⁻¹' {x | euclideanNorm x < k} :=
     fun k _ y hy => by
@@ -756,7 +669,7 @@ theorem exists_smoothDirac_eq_of_norm_le (hn : 2 ≤ n + 1)
       have hxK : euclideanNorm x ≤ Kp p := by linarith [hKpp p, show euclideanNorm x < p from hx]
       rw [smoothDirac_finset_sum_apply _ isOpen_univ (fun k _ => hHc1 k) (mem_univ x)]
       simp only [hHD]
-      rw [hGsum, hχ1 (Kp p) x hKp1 hxK, one_smul]
+      rw [hGsum (Kp p) x hKp1 hxK]
     · apply (𝔈).injective
       rw [hfdef]
       simp only [LinearEquiv.apply_symm_apply, map_add]

@@ -85,19 +85,6 @@ theorem polynomialEuler_eq_nsmul_of_mem_homogeneous
     (polynomialEuler_comp_homogeneousCliffordInclusion (n := n) (k := k))
   simpa [polynomialEuler, LinearMap.comp_apply] using h
 
-/-- Scalar product rule for differentiating a coordinate times a polynomial. -/
-private theorem mvPolynomial_pderiv_X_mul
-    {n : ℕ} (i j : Fin n) (p : MvPolynomial (Fin n) ℝ) :
-    MvPolynomial.pderiv i (MvPolynomial.X j * p) =
-      MvPolynomial.X j * MvPolynomial.pderiv i p + (if i = j then p else 0) := by
-  classical
-  by_cases hij : i = j
-  · subst j
-    rw [ite_eq_left rfl, MvPolynomial.pderiv_mul, MvPolynomial.pderiv_X_self, one_mul]
-    ac_rfl
-  · rw [ite_eq_right hij, MvPolynomial.pderiv_mul,
-      MvPolynomial.pderiv_X_of_ne (Ne.symm hij), zero_mul, zero_add, add_zero]
-
 /-- Scalar linear-map form of the diagonal coordinate product rule. -/
 private theorem mvPolynomial_pderiv_comp_mulLeft_self
     {n : ℕ} (i : Fin n) :

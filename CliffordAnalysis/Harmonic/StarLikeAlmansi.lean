@@ -38,7 +38,7 @@ For `h` monogenic, `D x + x D = −2E − n` and `[E, x] = x` give `D(x^{2m} h) 
 `D(x^{j+1} h)` with `h = −g/(j + 1)` or `h = J_{n+j−1}(−g/2)` (`exists_monogenic_smoothDirac_posPow`),
 which gives existence by induction on `k`. Uniqueness: `D` of `∑ xʲ g_j` is
 `−∑ xʲ(α_j g_{j+1} + β_j E g_{j+1})` with monogenic coefficients, and `(s + E) g = 0` forces
-`g = J_p 0 = 0`.
+`g = J_p 0 = 0`. The source's `Q_k` and formulas (4) are in `Harmonic/AlmansiFormulas.lean`.
 
 See the reference key in `references.md`.
 -/
@@ -483,7 +483,7 @@ theorem exists_eq_sum_posPow (hn : 0 < n) (hΩo : IsOpen Ω) (hΩ : StarConvex �
   induction k generalizing f with
   | zero => exact ⟨fun _ => 0, fun j hj => absurd hj (Nat.not_lt_zero _), fun y hy => by simpa using hk y hy⟩
   | succ k ih =>
-    obtain ⟨g, hg, hDf⟩ := ih (hf.smoothDirac' hΩo) (fun y hy => by
+    obtain ⟨g, hg, hDf⟩ := ih (hf.smoothDirac hΩo) (fun y hy => by
       rw [← Function.iterate_succ_apply]; exact hk y hy)
     have hsol : ∀ j, ∃ h : EuclideanPoint n → EuclideanCliffordAlgebra n,
         j < k → CliffordSmoothOn h Ω ∧ (∀ y ∈ Ω, smoothDirac h y = 0) ∧
@@ -623,10 +623,10 @@ theorem smoothDirac_iterate_eqOn (hΩo : IsOpen Ω) {F G : EuclideanPoint n → 
 
 theorem CliffordSmoothOn.smoothDirac_iterate (hΩo : IsOpen Ω)
     {F : EuclideanPoint n → EuclideanCliffordAlgebra n} (hF : CliffordSmoothOn F Ω) (m : ℕ) :
-    CliffordSmoothOn (smoothDirac^[m] F) Ω := by
+    CliffordSmoothOn (CliffordAnalysis.smoothDirac^[m] F) Ω := by
   induction m with
   | zero => simpa using hF
-  | succ m ih => rw [Function.iterate_succ_apply']; exact ih.smoothDirac' hΩo
+  | succ m ih => rw [Function.iterate_succ_apply']; exact ih.smoothDirac hΩo
 
 /-- `D^{j+1}(xʲ g) = 0` for `g` monogenic. -/
 theorem smoothDirac_iterate_posPow (hΩo : IsOpen Ω) (j : ℕ)

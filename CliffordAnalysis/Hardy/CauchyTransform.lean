@@ -3,7 +3,7 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Hardy.CliffordLaplace
+import CliffordAnalysis.Transform.Laplace
 
 /-!
 # The Cauchy transform of a density on `x₀ = 0`
@@ -26,8 +26,8 @@ kernel of the half space: after `u = x − x₀ z` the jump is
 `∫ 2 (1 + |z|²)^{−(n+1)/2} φ(x − x₀ z) dz` (`cliffordCauchyTransform_sub_neg`), and dominated
 convergence applies; weakly, `∫ ψ(x)(T̂(x₀, x) − T̂(−x₀, x)) dx → c_n ∫ ψ φ` for `ψ` integrable
 (`tendsto_integral_mul_cliffordCauchyTransform_sub_neg`), the source's form of the jump. The
-monogenicity is `smoothCKMonogenicOnNhd_integral_kernel_of_mem`: integrals of a kernel smooth and
-monogenic on an open set containing `U × supp φ`.
+monogenicity is `smoothCKMonogenicOnNhd_integral_kernel_of_mem` (`Transform/Laplace.lean`):
+integrals of a kernel smooth and monogenic on an open set containing `U × supp φ`.
 Near the support, `‖T̂(x)‖ ≤ C d(x)^{−n}`, `d(x)` the distance to `{0} × supp φ`
 (`exists_norm_cliffordCauchyTransform_le_infDist`), from `‖E(q)‖ ≤ C' ‖q‖^{−n}`; so the source's
 estimate holds with `k = n`, off every set containing the support, with one constant
@@ -47,71 +47,11 @@ variable {n : ℕ}
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 
-/-- **Integrals of a monogenic kernel against a density are monogenic**, on an open `U` such that
-`(x, t)` lies, for `x ∈ U` and `t` in the support, in an open `W` on which the kernel `G(t, x)` is
-smooth in `(x, t)` and monogenic in `x`. -/
-theorem smoothCKMonogenicOnNhd_integral_kernel_of_mem
-    {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : Continuous u)
-    (huc : HasCompactSupport u) {G : EuclideanPoint n → ℝ × EuclideanPoint n →
-      EuclideanCliffordAlgebra n} {W : Set ((ℝ × EuclideanPoint n) × EuclideanPoint n)}
-    (hW : IsOpen W) {U : Set (ℝ × EuclideanPoint n)} (hU : IsOpen U)
-    (hUW : ∀ p ∈ U, ∀ t ∈ tsupport u, (p, t) ∈ W)
-    (hG : ContDiffOn ℝ ∞ (fun q : (ℝ × EuclideanPoint n) × EuclideanPoint n => 𝔈 (G q.2 q.1)) W)
-    (hmono : ∀ q ∈ W, SmoothCKMonogenicAt (G q.2) q.1) :
-    SmoothCKMonogenicOnNhd
-      (fun p => (𝔈).symm (∫ t, cliffordCoordMulCLM n (𝔈 (G t p)) (u t))) U := by
-  set s : Set (EuclideanPoint n) := tsupport u
-  have hs : MeasurableSet s := (isClosed_tsupport u).measurableSet
-  have : CompactSpace s := isCompact_iff_compactSpace.1 huc.isCompact
-  set μ : Measure s := Measure.comap ((↑) : s → EuclideanPoint n) volume
-  have : IsFiniteMeasure μ := by
-    refine ⟨?_⟩
-    rw [(MeasurableEmbedding.subtype_coe hs).comap_apply, Set.image_univ, Subtype.range_coe]
-    exact huc.isCompact.measure_lt_top
-  have h0 : ∀ t ∉ s, u t = 0 := fun t ht => image_eq_zero_of_notMem_tsupport ht
-  set K : (ℝ × EuclideanPoint n) × (EuclideanPoint n × EuclideanCliffordCoordinates n) →
-      EuclideanCliffordCoordinates n :=
-    fun q => cliffordCoordMulCLM n (𝔈 (G q.2.1 q.1)) q.2.2 with hKdef
-  have hp : ContDiff ℝ ∞ fun q : (ℝ × EuclideanPoint n) ×
-      (EuclideanPoint n × EuclideanCliffordCoordinates n) => (q.1, q.2.1) := by fun_prop
-  set W' : Set ((ℝ × EuclideanPoint n) × (EuclideanPoint n × EuclideanCliffordCoordinates n)) :=
-    (fun q => (q.1, q.2.1)) ⁻¹' W
-  have hW' : IsOpen W' := hW.preimage hp.continuous
-  have hK : ContDiffOn ℝ ∞ K W' := by
-    have h1 : ContDiffOn ℝ ∞ (fun q : (ℝ × EuclideanPoint n) ×
-        (EuclideanPoint n × EuclideanCliffordCoordinates n) => 𝔈 (G q.2.1 q.1)) W' := by
-      have h := hG.comp hp.contDiffOn (fun q hq => hq)
-      exact h
-    exact ((cliffordCoordMulCLM n).contDiff.comp_contDiffOn h1).clm_apply
-      contDiff_snd.snd.contDiffOn
-  have hj : Continuous fun a : s => ((a : EuclideanPoint n), u a) :=
-    continuous_subtype_val.prodMk (hu.comp continuous_subtype_val)
-  have hmain := smoothCKMonogenicOnNhd_integral_param (μ := μ) hW' hK hj
-    (c := fun _ => (1 : ℝ)) continuous_const hU (fun p hp a => hUW p hp a a.2)
-    (fun a p hp => by
-      have hm := (hmono (p, a) (hUW p hp a a.2)).mul_const ((𝔈).symm (u a))
-      have hfun : (fun q => (𝔈).symm (K (q, (a : EuclideanPoint n), u a))) =
-          fun q => G (a : EuclideanPoint n) q * (𝔈).symm (u a) := by
-        funext q
-        rw [hKdef]
-        simp only [cliffordCoordMulCLM_apply, LinearEquiv.symm_apply_apply]
-      rw [hfun]
-      exact hm.2)
-  have hfeq : (fun p => (𝔈).symm (∫ t, cliffordCoordMulCLM n (𝔈 (G t p)) (u t))) =
-      fun p => (𝔈).symm (∫ a : s, (1 : ℝ) • K (p, (a : EuclideanPoint n), u a) ∂μ) := by
-    funext p
-    simp only [one_smul, hKdef]
-    congr 1
-    rw [integral_subtype_comap hs (f := fun t => cliffordCoordMulCLM n (𝔈 (G t p)) (u t)),
-      setIntegral_eq_integral_of_forall_compl_eq_zero fun t ht => by rw [h0 t ht, map_zero]]
-  rw [hfeq]
-  exact hmain
-
 /-- **The Cauchy transform** `T̂(x) = ∫_{ℝⁿ} E(x − u) φ(u) du` of a density on `x₀ = 0`
 [BDS82, 27.6, p. 211], `E(x) = x̄/|x|^{n+1}` without the factor `1/ω_{n+1}`. -/
 def cliffordCauchyTransform (u : EuclideanPoint n → EuclideanCliffordCoordinates n)
     (p : ℝ × EuclideanPoint n) : EuclideanCliffordAlgebra n :=
-  (𝔈).symm (∫ t, cliffordCoordMulCLM n (𝔈 (ckCauchyKernel n (p - (0, t)))) (u t))
+  (𝔈).symm (∫ t, cliffordMulCoord n (𝔈 (ckCauchyKernel n (p - (0, t)))) (u t))
 
 /-- **The Cauchy transform is monogenic off the support** [BDS82, 27.7, p. 212]: for `φ` continuous
 with compact support, `T̂` is monogenic on `ℝ^{n+1} ∖ supp φ`. -/
@@ -217,21 +157,21 @@ theorem cliffordCauchyTransform_sub_neg {u : EuclideanPoint n → EuclideanCliff
     𝔈 (cliffordCauchyTransform u (x₀, x)) - 𝔈 (cliffordCauchyTransform u (-x₀, x)) =
       ∫ z, (2 * (1 + euclideanSqNorm z) ^ (-((n : ℝ) + 1) / 2)) • u (x - x₀ • z) := by
   have hint : ∀ c : ℝ, c ≠ 0 → Integrable fun t =>
-      cliffordCoordMulCLM n (𝔈 (ckCauchyKernel n ((c, x) - (0, t)))) (u t) := fun c hc => by
+      cliffordMulCoord n (𝔈 (ckCauchyKernel n ((c, x) - (0, t)))) (u t) := fun c hc => by
     refine Continuous.integrable_of_hasCompactSupport ?_ ?_
     · have hk : Continuous fun t : EuclideanPoint n => 𝔈 (ckCauchyKernel n ((c, x) - (0, t))) := by
         refine continuousOn_ckCauchyKernel.comp_continuous (by fun_prop) fun t h => hc ?_
         have := congrArg Prod.fst h
         simpa using this
-      exact ((cliffordCoordMulCLM n).continuous.comp hk).clm_apply hu
+      exact ((cliffordMulCoord n).continuous.comp hk).clm_apply hu
     · exact huc.mono fun t ht h => ht (by simp only [h, map_zero])
   simp only [cliffordCauchyTransform, LinearEquiv.apply_symm_apply]
   rw [← integral_sub (hint x₀ hx₀.ne') (hint (-x₀) (by linarith))]
-  have hpt : ∀ t, cliffordCoordMulCLM n (𝔈 (ckCauchyKernel n ((x₀, x) - (0, t)))) (u t) -
-      cliffordCoordMulCLM n (𝔈 (ckCauchyKernel n ((-x₀, x) - (0, t)))) (u t) =
+  have hpt : ∀ t, cliffordMulCoord n (𝔈 (ckCauchyKernel n ((x₀, x) - (0, t)))) (u t) -
+      cliffordMulCoord n (𝔈 (ckCauchyKernel n ((-x₀, x) - (0, t)))) (u t) =
       (2 * x₀ * (x₀ ^ 2 + euclideanSqNorm (x - t)) ^ (-((n : ℝ) + 1) / 2)) • u t := fun t => by
     rw [← sub_apply, ← map_sub, ← map_sub, Prod.mk_sub_mk, Prod.mk_sub_mk, sub_zero, sub_zero,
-      ckCauchyKernel_sub_neg, map_smul, map_smul, smul_apply, cliffordCoordMulCLM_apply,
+      ckCauchyKernel_sub_neg, map_smul, map_smul, smul_apply, cliffordMulCoord_apply_coords,
       LinearEquiv.symm_apply_apply, one_mul, LinearEquiv.apply_symm_apply]
   simp only [hpt]
   rw [← integral_sub_left_eq_self _ volume x]
@@ -350,7 +290,7 @@ theorem tendsto_cliffordCauchyTransform_cocompact (hn : 1 ≤ n)
   have hR : tsupport u ⊆ Metric.closedBall 0 R :=
     hR₀.trans (Metric.closedBall_subset_closedBall (le_max_left _ _))
   obtain ⟨C, hC0, hC⟩ := exists_norm_ckCauchyKernel_le (n := n)
-  set M := ‖cliffordCoordMulCLM n‖
+  set M := ‖cliffordMulCoord n‖
   set I := ∫ t, ‖u t‖
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hbound : ∀ p : ℝ × EuclideanPoint n, R < ‖p‖ →
@@ -373,10 +313,10 @@ theorem tendsto_cliffordCauchyTransform_cocompact (hn : 1 ≤ n)
     have hk := hC _ hne
     have hk' : ‖p - (0, t)‖ ^ (-(n : ℝ)) ≤ (‖p‖ - R) ^ (-(n : ℝ)) :=
       Real.rpow_le_rpow_of_nonpos hpos hd (by linarith)
-    calc ‖cliffordCoordMulCLM n (𝔈 (ckCauchyKernel n (p - (0, t)))) (u t)‖
+    calc ‖cliffordMulCoord n (𝔈 (ckCauchyKernel n (p - (0, t)))) (u t)‖
         ≤ M * ‖𝔈 (ckCauchyKernel n (p - (0, t)))‖ * ‖u t‖ :=
-          ((cliffordCoordMulCLM n) _).le_opNorm _ |>.trans
-            (mul_le_mul_of_nonneg_right ((cliffordCoordMulCLM n).le_opNorm _) (norm_nonneg _))
+          ((cliffordMulCoord n) _).le_opNorm _ |>.trans
+            (mul_le_mul_of_nonneg_right ((cliffordMulCoord n).le_opNorm _) (norm_nonneg _))
       _ ≤ M * (C * (‖p‖ - R) ^ (-(n : ℝ))) * ‖u t‖ := by
           gcongr
           exact hk.trans (mul_le_mul_of_nonneg_left hk' hC0)
@@ -457,7 +397,7 @@ theorem exists_norm_cliffordCauchyTransform_le_infDist
       ‖𝔈 (cliffordCauchyTransform u p)‖ ≤
         C * Metric.infDist p ((fun t => ((0 : ℝ), t)) '' tsupport u) ^ (-(n : ℝ)) := by
   obtain ⟨C, hC0, hC⟩ := exists_norm_ckCauchyKernel_le (n := n)
-  set M := ‖cliffordCoordMulCLM n‖
+  set M := ‖cliffordMulCoord n‖
   set I := ∫ t, ‖u t‖
   set S := (fun t => ((0 : ℝ), t)) '' tsupport u
   have hSc : IsClosed S := (huc.isCompact.image (by fun_prop)).isClosed
@@ -485,10 +425,10 @@ theorem exists_norm_cliffordCauchyTransform_le_infDist
     rw [h, norm_zero] at hd; linarith
   have hk' : ‖p - (0, t)‖ ^ (-(n : ℝ)) ≤ Metric.infDist p S ^ (-(n : ℝ)) :=
     Real.rpow_le_rpow_of_nonpos hdpos hd (by simp)
-  calc ‖cliffordCoordMulCLM n (𝔈 (ckCauchyKernel n (p - (0, t)))) (u t)‖
+  calc ‖cliffordMulCoord n (𝔈 (ckCauchyKernel n (p - (0, t)))) (u t)‖
       ≤ M * ‖𝔈 (ckCauchyKernel n (p - (0, t)))‖ * ‖u t‖ :=
-        ((cliffordCoordMulCLM n) _).le_opNorm _ |>.trans
-          (mul_le_mul_of_nonneg_right ((cliffordCoordMulCLM n).le_opNorm _) (norm_nonneg _))
+        ((cliffordMulCoord n) _).le_opNorm _ |>.trans
+          (mul_le_mul_of_nonneg_right ((cliffordMulCoord n).le_opNorm _) (norm_nonneg _))
     _ ≤ M * (C * Metric.infDist p S ^ (-(n : ℝ))) * ‖u t‖ := by
         gcongr
         exact (hC _ hne).trans (mul_le_mul_of_nonneg_left hk' hC0)

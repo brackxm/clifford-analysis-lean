@@ -254,15 +254,11 @@ theorem ckExtension_sum_eq_sum_ckBookFueterPolynomial {n : ℕ} (s : Finset (Fin
     ckExtension (∑ α ∈ s, CliffordPolynomial.tmul (c α)
         (MvPolynomial.monomial α ((ckExponentFactorial α : ℝ))⁻¹)) =
       ∑ α ∈ s, ckRightMul (c α) (ckBookFueterPolynomial α) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [ckExtension_zero]
-  | insert γ s hγ ih =>
-    rw [Finset.sum_insert hγ, Finset.sum_insert hγ, ckExtension_add, ih]
-    congr 1
-    rw [ckBookFueterPolynomial_eq_ckExtension, ← ckExtension_ckRightMul]
-    congr 1
-    rw [polynomialRightMul_tmul, one_mul]
+  rw [ckExtension_finset_sum]
+  refine Finset.sum_congr rfl fun γ _ => ?_
+  rw [ckBookFueterPolynomial_eq_ckExtension, ← ckExtension_ckRightMul]
+  congr 1
+  rw [polynomialRightMul_tmul, one_mul]
 
 /-- **The expansion of the CK extension in CK products** [BDS82, 14.14, p. 115], its last
 line: `∑_α V_α λ_α = ∑_α (α!)⁻¹ z₁^{⊙α₁} ⊙ ⋯ ⊙ zₘ^{⊙αₘ} λ_α`. -/

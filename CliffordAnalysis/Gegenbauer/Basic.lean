@@ -34,6 +34,8 @@ by the three-term recurrence [DLMF, (18.9.1) and Table 18.9.1]
 * degree at most `k`, leading coefficient `2^k (μ)_k / k!` [DLMF, Table 18.3.1], and degree
   exactly `k` when `(μ)_k ≠ 0`, e.g. for `μ > 0` (`natDegree_gegenbauerPolynomial`);
 * the parity `C_k^μ(−t) = (−1)^k C_k^μ(t)` [DLMF, Table 18.6.1];
+* the value at `1`, `C_k^μ(1) = (2μ)_k / k!` [DLMF, Table 18.6.1]
+  (`gegenbauerPolynomial_eval_one`);
 * the derivative `d/dt C_{k+1}^μ = 2μ C_k^{μ+1}` [DLMF, (18.9.19)];
 * the Gegenbauer differential equation `(1 − t²) y'' − (2μ + 1) t y' + k(k + 2μ) y = 0`
   [DLMF, Table 18.8.1].
@@ -414,5 +416,30 @@ theorem gegenbauerPolynomial_one_not_printedEquation {μ : ℝ} (hμ : μ ≠ 0)
   rcases mul_eq_zero.mp this with h0 | h0
   · exact hμ h0
   · exact hμ' h0
+
+/-- **The value at `1`** [DLMF, Table 18.6.1]: `C_k^μ(1) = (2μ)_k / k!`. -/
+theorem gegenbauerPolynomial_eval_one (μ : ℝ) :
+    ∀ k : ℕ, (gegenbauerPolynomial μ k).eval 1 =
+      (ascPochhammer ℝ k).eval (2 * μ) / (k.factorial : ℝ)
+  | 0 => by simp
+  | 1 => by simp
+  | k + 2 => by
+      have h1 : (ascPochhammer ℝ (k + 1)).eval (2 * μ) =
+          (ascPochhammer ℝ k).eval (2 * μ) * (2 * μ + k) := ascPochhammer_succ_eval _ _
+      have h2 : (ascPochhammer ℝ (k + 2)).eval (2 * μ) =
+          (ascPochhammer ℝ k).eval (2 * μ) * (2 * μ + k) * (2 * μ + (k + 1 : ℕ)) := by
+        rw [ascPochhammer_succ_eval, h1]
+      rw [gegenbauerPolynomial_add_two, eval_mul, eval_sub, eval_mul, eval_mul, eval_mul, eval_C,
+        eval_C, eval_C, eval_X, gegenbauerPolynomial_eval_one μ (k + 1),
+        gegenbauerPolynomial_eval_one μ k, h1, h2]
+      have f1 : ((k + 1).factorial : ℝ) = (k + 1) * k.factorial := by
+        push_cast [Nat.factorial_succ]; ring
+      have f2 : ((k + 2).factorial : ℝ) = (k + 2) * (k + 1) * k.factorial := by
+        push_cast [Nat.factorial_succ]; ring
+      rw [f1, f2]
+      push_cast
+      have : (0 : ℝ) < k.factorial := by positivity
+      field_simp
+      ring
 
 end CliffordAnalysis

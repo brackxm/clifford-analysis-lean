@@ -498,13 +498,13 @@ theorem blockEuler_add_sum (hST : Disjoint S T) (hf : f ∈ separatelyMonogenicS
   module
 
 /-- `E (x_S w) = x_S (E w) + x_S w` for `E = E_S + E_T`. -/
-theorem blockEuler_add_blockPosition_left' (hST : Disjoint S T) (w : CliffordPolynomial n) :
+theorem blockEuler_add_apply_blockPosition_left (hST : Disjoint S T) (w : CliffordPolynomial n) :
     (blockEuler S + blockEuler T) (blockPosition S w) =
       blockPosition S ((blockEuler S + blockEuler T) w) + blockPosition S w := by
   simp only [LinearMap.add_apply, blockEuler_add_blockPosition_left hST]
 
 /-- `E (x_T w) = x_T (E w) + x_T w` for `E = E_S + E_T`. -/
-theorem blockEuler_add_blockPosition_right' (hST : Disjoint S T) (w : CliffordPolynomial n) :
+theorem blockEuler_add_apply_blockPosition_right (hST : Disjoint S T) (w : CliffordPolynomial n) :
     (blockEuler S + blockEuler T) (blockPosition T w) =
       blockPosition T ((blockEuler S + blockEuler T) w) + blockPosition T w := by
   simp only [LinearMap.add_apply, blockEuler_add_blockPosition_right hST]
@@ -515,17 +515,17 @@ private theorem smul_add_smul_eq_zero {c₁ c₂ : ℝ} (v w : CliffordPolynomia
   rw [h₁, h₂, zero_smul, zero_smul, add_zero]
 
 /-- `(x − r) (x choose r) = x (y choose r)` for `y = x − 1`. -/
-private theorem sub_mul_realChoose' {x y : ℝ} (r : ℕ) (h : y = x - 1) :
+private theorem sub_mul_realChoose_of_eq {x y : ℝ} (r : ℕ) (h : y = x - 1) :
     (x - r) * realChoose x r = x * realChoose y r := by
   rw [h, sub_mul_realChoose]
 
 /-- `(r + 1) (x choose r + 1) = x (y choose r)` for `y = x − 1`. -/
-private theorem succ_mul_realChoose_succ_eq_mul' {x y : ℝ} (r : ℕ) (h : y = x - 1) :
+private theorem succ_mul_realChoose_succ_eq_mul_of_eq {x y : ℝ} (r : ℕ) (h : y = x - 1) :
     ((r : ℝ) + 1) * realChoose x (r + 1) = x * realChoose y r := by
   rw [h, succ_mul_realChoose_succ_eq_mul]
 
 /-- `(r + 1) (x choose r + 1) = (x − r) (y choose r)` for `y = x`. -/
-private theorem succ_mul_realChoose_succ' {x y : ℝ} (r : ℕ) (h : y = x) :
+private theorem succ_mul_realChoose_succ_of_eq {x y : ℝ} (r : ℕ) (h : y = x) :
     ((r : ℝ) + 1) * realChoose x (r + 1) = (x - r) * realChoose y r := by
   rw [h, succ_mul_realChoose_succ]
 
@@ -553,7 +553,7 @@ theorem jacobiFactorEven_mem (hST : Disjoint S T) (hcov : S ∪ T = univ)
     rw [mem_antidiagonal] at hq
     subst hq
     refine smul_add_smul_eq_zero _ _ ?_ ?_
-    · have h1 := succ_mul_realChoose_succ' (x := (i : ℝ) + j + 1 + ((l : ℝ) + T.card / 2 - 1))
+    · have h1 := succ_mul_realChoose_succ_of_eq (x := (i : ℝ) + j + 1 + ((l : ℝ) + T.card / 2 - 1))
         (y := (i : ℝ) + j + ((l : ℝ) + T.card / 2)) i (by ring)
       have hy : realChoose ((i : ℝ) + j + ((k : ℝ) + S.card / 2)) j =
           realChoose ((i : ℝ) + j + 1 + ((k : ℝ) + S.card / 2 - 1)) j := by congr 1; ring
@@ -562,7 +562,7 @@ theorem jacobiFactorEven_mem (hST : Disjoint S T) (hcov : S ∪ T = univ)
         2 * realChoose ((i : ℝ) + j + 1 + ((k : ℝ) + S.card / 2 - 1)) j * (-1) ^ j * h1 -
           (2 * j + 2 * l + T.card) * realChoose ((i : ℝ) + j + ((l : ℝ) + T.card / 2)) i *
             (-1) ^ j * hy
-    · have h2 := succ_mul_realChoose_succ' (x := (i : ℝ) + j + 1 + ((k : ℝ) + S.card / 2 - 1))
+    · have h2 := succ_mul_realChoose_succ_of_eq (x := (i : ℝ) + j + 1 + ((k : ℝ) + S.card / 2 - 1))
         (y := (i : ℝ) + j + ((k : ℝ) + S.card / 2)) j (by ring)
       have hx : realChoose ((i : ℝ) + j + ((l : ℝ) + T.card / 2)) i =
           realChoose ((i : ℝ) + j + 1 + ((l : ℝ) + T.card / 2 - 1)) i := by congr 1; ring
@@ -572,7 +572,7 @@ theorem jacobiFactorEven_mem (hST : Disjoint S T) (hcov : S ∪ T = univ)
           (2 * i + 2 * k + S.card) * realChoose ((i : ℝ) + j + ((k : ℝ) + S.card / 2)) j *
             (-1) ^ j * hx
   · rw [← LinearMap.add_apply, map_sub, blockEuler_add_sum hST hf,
-      blockEuler_add_blockPosition_left' hST, blockEuler_add_blockPosition_right' hST,
+      blockEuler_add_apply_blockPosition_left hST, blockEuler_add_apply_blockPosition_right hST,
       blockEuler_add_sum hST hf, hs]
     simp only [map_add, map_smul]
     push_cast
@@ -625,9 +625,9 @@ theorem jacobiFactorOdd_mem (hST : Disjoint S T) (hcov : S ∪ T = univ)
     · rintro ⟨i, j⟩ hq
       rw [mem_antidiagonal] at hq
       subst hq
-      have hE := sub_mul_realChoose' (x := (i : ℝ) + j + ((l : ℝ) + T.card / 2))
+      have hE := sub_mul_realChoose_of_eq (x := (i : ℝ) + j + ((l : ℝ) + T.card / 2))
         (y := (i : ℝ) + j + ((l : ℝ) + T.card / 2 - 1)) i (by ring)
-      have hF := sub_mul_realChoose' (x := (i : ℝ) + j + ((k : ℝ) + S.card / 2))
+      have hF := sub_mul_realChoose_of_eq (x := (i : ℝ) + j + ((k : ℝ) + S.card / 2))
         (y := (i : ℝ) + j + ((k : ℝ) + S.card / 2 - 1)) j (by ring)
       push_cast
       linear_combination
@@ -636,10 +636,10 @@ theorem jacobiFactorOdd_mem (hST : Disjoint S T) (hcov : S ∪ T = univ)
           (4 * ((i : ℝ) + j + ((k : ℝ) + S.card / 2)) *
             realChoose ((i : ℝ) + j + ((k : ℝ) + S.card / 2 - 1)) j * (-1) ^ j) * hE
     · rintro i j rfl
-      have hE := succ_mul_realChoose_succ_eq_mul'
+      have hE := succ_mul_realChoose_succ_eq_mul_of_eq
         (x := (i : ℝ) + j + 1 + ((l : ℝ) + T.card / 2))
         (y := (i : ℝ) + j + 1 + ((l : ℝ) + T.card / 2 - 1)) i (by ring)
-      have hF := succ_mul_realChoose_succ_eq_mul'
+      have hF := succ_mul_realChoose_succ_eq_mul_of_eq
         (x := (i : ℝ) + j + 1 + ((k : ℝ) + S.card / 2))
         (y := (i : ℝ) + j + 1 + ((k : ℝ) + S.card / 2 - 1)) j (by ring)
       push_cast
@@ -649,7 +649,7 @@ theorem jacobiFactorOdd_mem (hST : Disjoint S T) (hcov : S ∪ T = univ)
           (2 * ((k : ℝ) - l - T.card + 1 - (k + l + 2 * (i + j + 1) + 1)) *
             realChoose ((i : ℝ) + j + 1 + ((l : ℝ) + T.card / 2 - 1)) i * (-1) ^ (j + 1)) * hF
   · rw [← LinearMap.add_apply, map_sub, map_smul, map_smul,
-      blockEuler_add_blockPosition_right' hST, blockEuler_add_blockPosition_left' hST,
+      blockEuler_add_apply_blockPosition_right hST, blockEuler_add_apply_blockPosition_left hST,
       blockEuler_add_sum hST hf, blockEuler_add_sum hST hf, hs]
     simp only [map_smul]
     push_cast

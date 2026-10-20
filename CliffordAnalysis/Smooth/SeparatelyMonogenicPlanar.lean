@@ -61,11 +61,14 @@ equations (3.6) and (3.8) are solved in one variable, the other variables held f
 source's `x_{2j−1}, x_{2j}` are the coordinates `2j, 2j + 1` of `Fin (2n)`, as in
 `Smooth/SeparatelyMonogenic.lean`.
 
-Not formalized: the regularity Theorem 3.2.1 (it rests on Siciak's theorem on separately
-analytic functions), the Cauchy formula on product domains 3.2.2 (manifolds with boundary in
-each factor), the general decompositions `ℝ^{m_1} × ⋯ × ℝ^{m_n}` of §3.3 (the Fueter basis of
-Theorem 3.3.1 (ii), the Taylor series 3.3.2, the biaxial decomposition 3.3.3) and the system
-(3.4) of §3.4.1, which rest on the expansion in spherical monogenics of §2.
+Not formalized: the regularity Theorem 3.2.1 (it rests on Siciak's theorem on separately analytic
+functions), the Cauchy formula on product domains 3.2.2 (manifolds with boundary in each factor; for
+two balls it is `Harmonic/SeparatelyMonogenicCauchy.lean`), the general decompositions `ℝ^{m_1} × ⋯
+× ℝ^{m_n}` of §3.3 (the Fueter basis of Theorem 3.3.1 (ii); the Taylor series 3.3.2 is
+`Polyaxial/SeparatelyMonogenicTaylor.lean` for two blocks of dimension at least `2`, the biaxial
+decomposition 3.3.3 is `Spherical/BiaxialDecomposition.lean`), which rest on the expansion in
+spherical monogenics of §2; the system (3.4) of §3.4.1 is
+`Spherical/SeparatelyMonogenicLaurent.lean`, in its polynomial form.
 
 See the reference key in `references.md`.
 -/
@@ -168,91 +171,101 @@ theorem pairComplexHom_polar_zpow (j : Fin n) (r t : ℝ) (γ : ℤ) :
   push_cast
   ring
 
-theorem pairBivector_mul_euclideanGen_pairFst (j : Fin n) :
-    pairBivector j * euclideanGen (pairFst j) = -euclideanGen (pairSnd j) := by
-  have h := euclideanGen_mul_comm_of_ne (pairFst_ne_pairSnd j)
+theorem pairBivector_mul_euclideanCliffordGenerator_pairFst (j : Fin n) :
+    pairBivector j * euclideanCliffordGenerator (pairFst j) =
+      -euclideanCliffordGenerator (pairSnd j) := by
+  have h := euclideanCliffordGenerator_mul_comm_of_ne (pairFst_ne_pairSnd j j)
   unfold pairBivector
-  calc -(euclideanGen (pairFst j) * euclideanGen (pairSnd j)) * euclideanGen (pairFst j)
-      = -(euclideanGen (pairFst j) * (euclideanGen (pairSnd j) * euclideanGen (pairFst j))) := by
+  calc -(euclideanCliffordGenerator (pairFst j) * euclideanCliffordGenerator (pairSnd j)) *
+      euclideanCliffordGenerator (pairFst j)
+      = -(euclideanCliffordGenerator (pairFst j) * (euclideanCliffordGenerator (pairSnd j) *
+          euclideanCliffordGenerator (pairFst j))) := by
         noncomm_ring
-    _ = (euclideanGen (pairFst j) * euclideanGen (pairFst j)) * euclideanGen (pairSnd j) := by
+    _ = (euclideanCliffordGenerator (pairFst j) * euclideanCliffordGenerator (pairFst j)) *
+        euclideanCliffordGenerator (pairSnd j) := by
         rw [h]; noncomm_ring
-    _ = -euclideanGen (pairSnd j) := by rw [euclideanGen_mul_self]; noncomm_ring
+    _ = -euclideanCliffordGenerator (pairSnd j) := by
+        rw [euclideanCliffordGenerator_sq]; noncomm_ring
 
-theorem euclideanGen_pairSnd_mul_pairBivector (j : Fin n) :
-    euclideanGen (pairSnd j) * pairBivector j = -euclideanGen (pairFst j) := by
-  rw [← euclideanGen_mul_pairBivector, mul_assoc, pairBivector_mul_self]
+theorem euclideanCliffordGenerator_pairSnd_mul_pairBivector (j : Fin n) :
+    euclideanCliffordGenerator (pairSnd j) * pairBivector j =
+      -euclideanCliffordGenerator (pairFst j) := by
+  rw [← euclideanCliffordGenerator_mul_pairBivector, mul_assoc, pairBivector_mul_self]
   noncomm_ring
 
-theorem pairBivector_mul_euclideanGen_pairSnd (j : Fin n) :
-    pairBivector j * euclideanGen (pairSnd j) = euclideanGen (pairFst j) := by
-  rw [← euclideanGen_mul_pairBivector, ← mul_assoc, pairBivector_mul_euclideanGen_pairFst,
-    neg_mul, euclideanGen_pairSnd_mul_pairBivector, neg_neg]
+theorem pairBivector_mul_euclideanCliffordGenerator_pairSnd (j : Fin n) :
+    pairBivector j * euclideanCliffordGenerator (pairSnd j) =
+      euclideanCliffordGenerator (pairFst j) := by
+  rw [← euclideanCliffordGenerator_mul_pairBivector, ← mul_assoc,
+      pairBivector_mul_euclideanCliffordGenerator_pairFst,
+    neg_mul, euclideanCliffordGenerator_pairSnd_mul_pairBivector, neg_neg]
 
-theorem pairUnit_mul_complexGen_pairFst (j : Fin n) :
-    pairUnit j * complexGen (pairFst j) = -complexGen (pairSnd j) := by
-  rw [← map_mul, pairBivector_mul_euclideanGen_pairFst, map_neg]
+theorem pairUnit_mul_complexGenerator_pairFst (j : Fin n) :
+    pairUnit j * complexGenerator (pairFst j) = -complexGenerator (pairSnd j) := by
+  rw [← map_mul, pairBivector_mul_euclideanCliffordGenerator_pairFst, map_neg]
 
-theorem complexGen_pairSnd_mul_pairUnit (j : Fin n) :
-    complexGen (pairSnd j) * pairUnit j = -complexGen (pairFst j) := by
-  rw [← map_mul, euclideanGen_pairSnd_mul_pairBivector, map_neg]
+theorem complexGenerator_pairSnd_mul_pairUnit (j : Fin n) :
+    complexGenerator (pairSnd j) * pairUnit j = -complexGenerator (pairFst j) := by
+  rw [← map_mul, euclideanCliffordGenerator_pairSnd_mul_pairBivector, map_neg]
 
-theorem pairUnit_mul_complexGen_pairSnd (j : Fin n) :
-    pairUnit j * complexGen (pairSnd j) = complexGen (pairFst j) := by
-  rw [← map_mul, pairBivector_mul_euclideanGen_pairSnd]
+theorem pairUnit_mul_complexGenerator_pairSnd (j : Fin n) :
+    pairUnit j * complexGenerator (pairSnd j) = complexGenerator (pairFst j) := by
+  rw [← map_mul, pairBivector_mul_euclideanCliffordGenerator_pairSnd]
 
 /-- `e_{2j−1} ψ_j(c) = ψ_j(c̄) e_{2j−1}`: `e_{2j−1}` anticommutes with `i_j`. -/
-theorem complexGen_pairFst_mul_pairComplexHom (j : Fin n) (c : ℂ) :
-    complexGen (pairFst j) * pairComplexHom j c =
-      pairComplexHom j ((starRingEnd ℂ) c) * complexGen (pairFst j) := by
+theorem complexGenerator_pairFst_mul_pairComplexHom (j : Fin n) (c : ℂ) :
+    complexGenerator (pairFst j) * pairComplexHom j c =
+      pairComplexHom j ((starRingEnd ℂ) c) * complexGenerator (pairFst j) := by
   simp only [pairComplexHom_apply, Complex.conj_re, Complex.conj_im,
     Algebra.algebraMap_eq_smul_one, mul_add, add_mul, mul_smul_comm, smul_mul_assoc, mul_one,
-    one_mul, complexGen_mul_pairUnit, pairUnit_mul_complexGen_pairFst]
+    one_mul, complexGenerator_mul_pairUnit, pairUnit_mul_complexGenerator_pairFst]
   simp only [neg_smul, smul_neg, neg_neg]
 
 /-- The unit vector `ω_j = e_{2j−1} cos θ + e_{2j} sin θ` of the `j`-th plane
 [DSS92, II.3.4.2, p. 250]. -/
 def pairDirection (j : Fin n) (t : ℝ) : ComplexEuclideanClifford (2 * n) :=
-  Real.cos t • complexGen (pairFst j) + Real.sin t • complexGen (pairSnd j)
+  Real.cos t • complexGenerator (pairFst j) + Real.sin t • complexGenerator (pairSnd j)
 
 /-- **`ω_j = e^{−i_j θ} e_{2j−1}`** [DSS92, II.3.4.2, p. 250]. -/
 theorem pairDirection_eq (j : Fin n) (t : ℝ) :
     pairDirection j t =
-      pairComplexHom j (Complex.exp (((-t : ℝ) : ℂ) * Complex.I)) * complexGen (pairFst j) := by
+      pairComplexHom j (Complex.exp (((-t : ℝ) : ℂ) * Complex.I)) *
+          complexGenerator (pairFst j) := by
   simp only [pairComplexHom_exp, pairDirection, Real.cos_neg, Real.sin_neg,
     Algebra.algebraMap_eq_smul_one, add_mul, smul_mul_assoc, one_mul,
-    pairUnit_mul_complexGen_pairFst]
+    pairUnit_mul_complexGenerator_pairFst]
   simp only [neg_smul, smul_neg, neg_neg]
 
 /-- **`ω_j` anticommutes with `i_j`** [DSS92, II.3.4.2, p. 250]. -/
 theorem pairDirection_mul_pairUnit (j : Fin n) (t : ℝ) :
     pairDirection j t * pairUnit j = -(pairUnit j * pairDirection j t) := by
   simp only [pairDirection, add_mul, mul_add, smul_mul_assoc, mul_smul_comm,
-    complexGen_mul_pairUnit, complexGen_pairSnd_mul_pairUnit, pairUnit_mul_complexGen_pairFst,
-    pairUnit_mul_complexGen_pairSnd, smul_neg, neg_add, neg_neg]
+    complexGenerator_mul_pairUnit, complexGenerator_pairSnd_mul_pairUnit,
+        pairUnit_mul_complexGenerator_pairFst,
+    pairUnit_mul_complexGenerator_pairSnd, smul_neg, neg_add, neg_neg]
 
 /-- **`ω_j e^{i_j θ k} = e^{−(k+1) i_j θ} e_{2j−1}`** [DSS92, II.3.4.2, p. 250]. -/
 theorem pairDirection_mul_pairComplexHom_exp (j : Fin n) (t k : ℝ) :
     pairDirection j t * pairComplexHom j (Complex.exp (((k * t : ℝ) : ℂ) * Complex.I)) =
       pairComplexHom j (Complex.exp (((-((k + 1) * t) : ℝ) : ℂ) * Complex.I)) *
-        complexGen (pairFst j) := by
-  rw [pairDirection_eq, mul_assoc, complexGen_pairFst_mul_pairComplexHom, ← mul_assoc,
+        complexGenerator (pairFst j) := by
+  rw [pairDirection_eq, mul_assoc, complexGenerator_pairFst_mul_pairComplexHom, ← mul_assoc,
     ← map_mul, ← Complex.exp_conj, ← Complex.exp_add]
   congr 3
   simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]
   push_cast
   ring
 
-theorem complexGen_pairFst_commute_pairComplexHom {a k : Fin n} (h : k ≠ a) (c : ℂ) :
-    Commute (complexGen (pairFst a)) (pairComplexHom k c) := by
+theorem complexGenerator_pairFst_commute_pairComplexHom {a k : Fin n} (h : k ≠ a) (c : ℂ) :
+    Commute (complexGenerator (pairFst a)) (pairComplexHom k c) := by
   rw [pairComplexHom_apply]
   refine Commute.add_right (Algebra.commutes _ _).symm (Commute.smul_right ?_ _)
-  exact complexGen_commute_pairUnit (pairFst_ne_pairFst h.symm) (pairFst_ne_pairSnd' a k)
+  exact complexGenerator_commute_pairUnit (pairFst_ne_pairFst h.symm) (pairFst_ne_pairSnd a k)
 
-theorem complexGen_pairFst_commute_pairProdRest (c : Fin n → ℂ) (a : Fin n) :
-    Commute (complexGen (pairFst a)) (pairProdRest c a) := by
+theorem complexGenerator_pairFst_commute_pairProdRest (c : Fin n → ℂ) (a : Fin n) :
+    Commute (complexGenerator (pairFst a)) (pairProdRest c a) := by
   have key : ∀ u : Finset (Fin n), a ∉ u →
-      Commute (complexGen (pairFst a))
+      Commute (complexGenerator (pairFst a))
         ((∏ k ∈ u, pairFactor c k : pairSubalgebra n) : ComplexEuclideanClifford (2 * n)) := by
     intro u
     induction u using Finset.induction_on with
@@ -260,7 +273,7 @@ theorem complexGen_pairFst_commute_pairProdRest (c : Fin n → ℂ) (a : Fin n) 
     | insert b u hb ih =>
       intro ha
       rw [Finset.prod_insert hb, Subalgebra.coe_mul]
-      exact (complexGen_pairFst_commute_pairComplexHom
+      exact (complexGenerator_pairFst_commute_pairComplexHom
         (fun e => ha (by subst e; exact Finset.mem_insert_self _ u)) (c b)).mul_right
         (ih fun h => ha (Finset.mem_insert_of_mem h))
   exact key _ (Finset.notMem_erase a _)
@@ -271,15 +284,15 @@ theorem pairDirection_mul_pairProd (a : Fin n) (t : ℝ) (c : Fin n → ℂ) :
     pairDirection a t * pairProd c =
       pairProd (Function.update c a
         (Complex.exp (((-t : ℝ) : ℂ) * Complex.I) * (starRingEnd ℂ) (c a))) *
-        complexGen (pairFst a) := by
+        complexGenerator (pairFst a) := by
   have hr : pairProdRest (Function.update c a
       (Complex.exp (((-t : ℝ) : ℂ) * Complex.I) * (starRingEnd ℂ) (c a))) a =
       pairProdRest c a :=
     pairProdRest_congr fun k hk => Function.update_of_ne hk _ _
   rw [pairProd_eq_mul _ a, pairProd_eq_mul _ a, Function.update_self, hr, pairDirection_eq,
-    mul_assoc, mul_assoc, ← mul_assoc (complexGen (pairFst a)),
-    complexGen_pairFst_mul_pairComplexHom, mul_assoc,
-    (complexGen_pairFst_commute_pairProdRest c a).eq, ← mul_assoc, ← mul_assoc, ← map_mul,
+    mul_assoc, mul_assoc, ← mul_assoc (complexGenerator (pairFst a)),
+    complexGenerator_pairFst_mul_pairComplexHom, mul_assoc,
+    (complexGenerator_pairFst_commute_pairProdRest c a).eq, ← mul_assoc, ← mul_assoc, ← map_mul,
     mul_assoc]
 
 /-- The ordered product `ω_1^{σ_1} ⋯ ω_n^{σ_n}` [DSS92, II.3.4.2, p. 250]. -/
@@ -288,14 +301,14 @@ def pairDirectionProd (s : Fin n → Bool) (t : Fin n → ℝ) : ComplexEuclidea
 
 /-- The ordered product `e_1^{σ_1} e_3^{σ_2} ⋯ e_{2n−1}^{σ_n}` [DSS92, II.3.4.2, p. 250]. -/
 def pairOddProd (s : Fin n → Bool) : ComplexEuclideanClifford (2 * n) :=
-  (((List.finRange n).filter s).map fun j => complexGen (pairFst j)).prod
+  (((List.finRange n).filter s).map fun j => complexGenerator (pairFst j)).prod
 
 theorem list_prod_pairDirection_mul_pairProd (t : Fin n → ℝ) :
     ∀ (l : List (Fin n)), l.Nodup → ∀ c : Fin n → ℂ,
       (l.map fun j => pairDirection j (t j)).prod * pairProd c =
         pairProd (fun j => if j ∈ l then
             Complex.exp (((-t j : ℝ) : ℂ) * Complex.I) * (starRingEnd ℂ) (c j) else c j) *
-          (l.map fun j => complexGen (pairFst j)).prod
+          (l.map fun j => complexGenerator (pairFst j)).prod
   | [], _, c => by simp
   | a :: l, hl, c => by
     rw [List.nodup_cons] at hl
@@ -340,21 +353,21 @@ def pairCoord (j : Fin n) (x : EuclideanPoint (2 * n)) : ℂ :=
 
 theorem pairCoord_update_pairFst (j : Fin n) (x : EuclideanPoint (2 * n)) (t : ℝ) :
     pairCoord j (Function.update x (pairFst j) t) = ⟨t, x (pairSnd j)⟩ := by
-  simp [pairCoord, Function.update_of_ne (pairFst_ne_pairSnd j).symm]
+  simp [pairCoord, Function.update_of_ne (pairFst_ne_pairSnd j j).symm]
 
 theorem pairCoord_update_pairSnd (j : Fin n) (x : EuclideanPoint (2 * n)) (t : ℝ) :
     pairCoord j (Function.update x (pairSnd j) t) = ⟨x (pairFst j), t⟩ := by
-  simp [pairCoord, Function.update_of_ne (pairFst_ne_pairSnd j)]
+  simp [pairCoord, Function.update_of_ne (pairFst_ne_pairSnd j j)]
 
 theorem pairCoord_update_pairFst_of_ne {j k : Fin n} (h : k ≠ j) (x : EuclideanPoint (2 * n))
     (t : ℝ) : pairCoord k (Function.update x (pairFst j) t) = pairCoord k x := by
   simp [pairCoord, Function.update_of_ne (pairFst_ne_pairFst h),
-    Function.update_of_ne (pairFst_ne_pairSnd' j k).symm]
+    Function.update_of_ne (pairFst_ne_pairSnd j k).symm]
 
 theorem pairCoord_update_pairSnd_of_ne {j k : Fin n} (h : k ≠ j) (x : EuclideanPoint (2 * n))
     (t : ℝ) : pairCoord k (Function.update x (pairSnd j) t) = pairCoord k x := by
   simp [pairCoord, Function.update_of_ne (pairSnd_ne_pairSnd h),
-    Function.update_of_ne (pairFst_ne_pairSnd' k j)]
+    Function.update_of_ne (pairFst_ne_pairSnd k j)]
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [Module (ComplexEuclideanClifford (2 * n)) V]
@@ -528,8 +541,8 @@ theorem pairProd_zpow_eq_polar {x : EuclideanPoint (2 * n)} {r t : Fin n → ℝ
 theorem pairComplexHom_fueter (j : Fin n) (x : EuclideanPoint (2 * n)) :
     pairComplexHom j (-Complex.I * pairCoord j x) =
       algebraMap ℝ _ (x (pairSnd j)) -
-        x (pairFst j) • (complexGen (pairSnd j) * complexGen (pairFst j)) := by
-  rw [pairComplexHom_apply, complexGen_mul_comm_of_ne (pairFst_ne_pairSnd j), ← pairUnit_eq]
+        x (pairFst j) • (complexGenerator (pairSnd j) * complexGenerator (pairFst j)) := by
+  rw [pairComplexHom_apply, complexGenerator_mul_comm_of_ne (pairFst_ne_pairSnd j j), ← pairUnit_eq]
   simp [pairCoord, sub_eq_add_neg]
 
 /-- **Products of powers of the Fueter variables are separately monogenic**

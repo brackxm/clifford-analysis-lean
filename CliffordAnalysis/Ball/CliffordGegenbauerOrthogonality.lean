@@ -749,13 +749,13 @@ theorem gegenbauerDiracProduct_two_mul (α : ℝ) (k p : ℕ) :
         gegenbauerRise_succ _ _
       have e2 : gegenbauerRise (2 * α + 2 * ((p + 1 : ℕ) : ℝ) + 2) (p + 1) =
           (2 * α + 2 * p + 4) * gegenbauerRise (2 * (α + 1 + 1) + 2 * p + 2) p := by
-        rw [gegenbauerRise_succ']; congr 1
+        rw [gegenbauerRise_succ_left]; congr 1
         · push_cast; ring
         · congr 1; push_cast; ring
       have e3 : gegenbauerRise (2 * α + 2 * ((p + 1 : ℕ) : ℝ) + ((n + 2 * k : ℕ) : ℝ)) (p + 1) =
           (2 * α + 2 * p + 2 + ((n + 2 * k : ℕ) : ℝ)) *
             gegenbauerRise (2 * (α + 1 + 1) + 2 * p + ((n + 2 * k : ℕ) : ℝ)) p := by
-        rw [gegenbauerRise_succ']; congr 1
+        rw [gegenbauerRise_succ_left]; congr 1
         · push_cast; ring
         · congr 1; push_cast; ring
       rw [e1, e2, e3, Nat.factorial_succ]

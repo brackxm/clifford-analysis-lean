@@ -3,7 +3,7 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Hardy.LaurentAnnulus
+import CliffordAnalysis.FunctionTheory.LaurentAnnulus
 
 /-!
 # The inner product of `L²` on the sphere as a flux
@@ -40,11 +40,12 @@ normal, and the pairing `(f, g)` of `L²(S^n; Cl_{0,n+1})` is `cliffordSphereInn
 
 ## Deviations
 
-The source's normalization `1/ω_{m+1}` is dropped on both sides, as in `Hardy/TracePairing.lean`.
-The flux needs functions defined on the sphere pointwise, so an `L²` class enters through any
-function `f` on `ℝ^{n+1}` whose restriction to the sphere represents it; the identity does not
-depend on the choice. The source's identity is on the unit sphere; the spheres `|y| = R` about the
-origin are added, with the same `f̃(y) = f̄(y) ȳ`, which brings the factor `R^{n+1}`.
+The source's normalization `1/ω_{m+1}` is dropped on both sides, as in
+`AnalyticFunctional/TracePairing.lean`. The flux needs functions defined on the sphere pointwise, so
+an `L²` class enters through any function `f` on `ℝ^{n+1}` whose restriction to the sphere
+represents it; the identity does not depend on the choice. The source's identity is on the unit
+sphere; the spheres `|y| = R` about the origin are added, with the same `f̃(y) = f̄(y) ȳ`, which
+brings the factor `R^{n+1}`.
 
 See the reference key in `references.md`.
 -/
@@ -110,7 +111,7 @@ theorem cliffordConj_ι_smul_mul_ι (R : ℝ) (u : unitSphere (n + 1)) :
     exact mem_unitSphere_iff.1 u.2
   have hsq : ι (𝔢 u) * ι (𝔢 u) =
       -(euclideanNorm (𝔢 u) ^ 2) • (1 : EuclideanCliffordAlgebra (n + 1)) := by
-    rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_apply', sq_euclideanNorm,
+    rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_eq_neg_sum, sq_euclideanNorm,
       euclideanNormSq, Algebra.algebraMap_eq_smul_one]
   rw [map_smul, map_smul, cliffordConj_ι, smul_mul_assoc, neg_mul, hsq, hu]
   simp

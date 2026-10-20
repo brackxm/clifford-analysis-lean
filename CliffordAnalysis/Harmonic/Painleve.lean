@@ -140,8 +140,8 @@ theorem smoothMonogenicOnNhd_of_smoothMonogenicOnNhd_diff_affineHyperplane (hn :
   have hneg : smoothReflection w (smoothReflection w f) = fun x => (-1 : ℝ) • f x := by
     funext x
     simp only [smoothReflection, ← hRdef, hRinv (x)]
-    rw [← mul_assoc, CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_apply', Algebra.algebraMap_eq_smul_one,
-      smul_mul_assoc, one_mul]
+    rw [← mul_assoc, CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_eq_neg_sum,
+      Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
     congr 1
     rw [show ∑ k, w k ^ 2 = 1 from hw]
   rw [hneg] at hgg
@@ -816,13 +816,6 @@ theorem smoothMonogenicOnNhd_of_smoothMonogenicOnNhd_diff_biUnion_zeroSet (hn : 
 /-! ## Right monogenic functions -/
 
 section Right
-
-/-- `f` continuous on `U` has its reverse continuous on `U`. -/
-theorem continuousOn_cliffordCoordinates_smoothReverse {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
-    {U : Set (EuclideanPoint (n + 1))} (hf : ContinuousOn (cliffordCoordinates f) U) :
-    ContinuousOn (cliffordCoordinates (smoothReverse f)) U := by
-  rw [cliffordCoordinates_smoothReverse]
-  exact (reverseCoordEquiv (n + 1)).continuous.comp_continuousOn hf
 
 /-- **Painlevé's theorem across any hyperplane, right-handed**, `n ≥ 2`: by reversion
 (`smoothMonogenicOnNhd_of_smoothMonogenicOnNhd_diff_affineHyperplane`). -/

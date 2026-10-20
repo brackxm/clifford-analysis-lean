@@ -23,11 +23,15 @@ import CliffordAnalysis.Harmonic.Liouville
   of compact support in it [BDS82, 17.12] (`…_smul`); on the right `f = (f D) ⋆ E`; `f = E ⋆ D(ψ f)` outside a ball and outside any
   compact set [BDS82, 17.14] (`…_cutoff`, `…_of_isCompact`), and `f = E ⋆ D f` for `f` of class `C¹` monogenic outside a
   compact set and vanishing at infinity [BDS82, 17.17] (`…_of_tendsto`).
+* `exists_cliffordCoordinates_eq_integral_fundamentalSolution_mul` — the cutoff of 17.14
+  chosen: `f = E ⋆ Ψ` off a compact `H ⊆ U`, `Ψ` continuous with support in `H`.
 * `eq_zero_of_integral_fundamentalSolution_mul_eq_zero`, `ae_eq_zero_of_integral_fundamentalSolution_mul_eq_zero`,
   `eq_zero_of_integral_mul_fundamentalSolution_eq_zero` — a density of compact support is determined by its Cauchy
   transform [BDS82, 17.11].
 * `integral_mul_eq_zero_iff_integral_mul_fundamentalSolution_eq_zero` — the annihilator of the functions monogenic near a
-  compact set [BDS82, 18.3]; `exists_sum_fundamentalSolution_mul_approx` — approximation by Cauchy kernels [BDS82, 18.1],
+  compact set [BDS82, 18.3], by Fubini for a Cauchy integral
+  (`integral_mul_eq_zero_of_eq_integral_fundamentalSolution`);
+  `exists_sum_fundamentalSolution_mul_approx` — approximation by Cauchy kernels [BDS82, 18.1],
   through the Riemann sums of a Cauchy integral (`exists_sum_fundamentalSolution_mul_approx_of_integral`).
 
 ## The Teodorescu transform
@@ -60,6 +64,9 @@ local notation "𝔼" => EuclideanSpace ℝ (Fin (n + 1))
 local notation "𝕄" => cliffordMulCoord (n + 1)
 local notation "𝔈" => euclideanCliffordCoordinateEquiv (n + 1)
 local notation "𝔢" => euclideanSpaceEquiv (n + 1)
+local notation "𝕏" => EuclideanPoint (n + 1)
+local notation "𝔸" => EuclideanCliffordAlgebra (n + 1)
+local notation "ℭ" => EuclideanCliffordCoordinates (n + 1)
 
 /-! ## The fundamental solution in coordinates -/
 
@@ -117,10 +124,6 @@ theorem exists_norm_fundamentalSolution_le {δ : ℝ} (hδ : 0 < δ) :
 
 /-! ## Helpers: distances, cutoffs, smoothness -/
 
-/-- `|a − b| = |b − a|` in the coordinate model. -/
-theorem euclideanNorm_sub_comm (a b : EuclideanPoint (n + 1)) : euclideanNorm (a - b) = euclideanNorm (b - a) := by
-  rw [← norm_euclideanSpaceEquiv_symm, ← norm_euclideanSpaceEquiv_symm, map_sub, map_sub, norm_sub_rev]
-
 /-- A compact `K` inside an open `V` keeps a positive Euclidean distance from the complement of `V`. -/
 theorem exists_le_euclideanNorm_sub_of_isCompact {K V : Set (EuclideanPoint (n + 1))} (hK : IsCompact K)
     (hV : IsOpen V) (hKV : K ⊆ V) : ∃ δ, 0 < δ ∧ ∀ x ∈ K, ∀ y ∉ V, δ ≤ euclideanNorm (x - y) := by
@@ -174,41 +177,6 @@ theorem hasCompactSupport_smul_of_hasCompactSupport {φ : EuclideanPoint n → �
   hφ.mono fun y hy => by
     simp only [Function.mem_support] at hy ⊢
     exact fun h' => hy (by rw [h', zero_smul])
-
-/-- `D` preserves smoothness on an open set. -/
-theorem CliffordSmoothOn.smoothDirac {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
-    {Ω : Set (EuclideanPoint (n + 1))} (hf : CliffordSmoothOn f Ω) (hΩ : IsOpen Ω) :
-    CliffordSmoothOn (CliffordAnalysis.smoothDirac f) Ω := by
-  rw [cliffordSmoothOn_iff]
-  show ContDiffOn ℝ ∞ (cliffordCoordinates fun x => ∑ i ∈ Finset.univ,
-    (fun i x => CliffordAlgebra.ι (euclideanQuadraticForm (n + 1)) (standardBasisVector i) •
-      CliffordAnalysis.smoothPartial i f x) i x) Ω
-  rw [cliffordCoordinates_finset_sum, Finset.sum_fn]
-  exact ContDiffOn.sum fun i _ => (hf.smoothPartial hΩ i).clifford_smul _
-
-/-- Negation preserves smoothness on a set. -/
-theorem CliffordSmoothOn.neg {h : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
-    {Ω : Set (EuclideanPoint (n + 1))} (hh : CliffordSmoothOn h Ω) : CliffordSmoothOn (fun x => -h x) Ω := by
-  rw [cliffordSmoothOn_iff, show cliffordCoordinates (fun x => -h x) = -cliffordCoordinates h by
-    funext y; simp [cliffordCoordinates_apply]]
-  exact (show ContDiffOn ℝ ∞ _ _ from hh).neg
-
-/-- `D(−h) = −D h` where `h` is differentiable. -/
-theorem smoothDirac_neg_apply {h : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
-    {x : EuclideanPoint (n + 1)} (hd : DifferentiableAt ℝ (cliffordCoordinates h) x) :
-    CliffordAnalysis.smoothDirac (fun y => -h y) x = -CliffordAnalysis.smoothDirac h x := by
-  have hdn : DifferentiableAt ℝ (cliffordCoordinates fun y => -h y) x := by
-    rw [show cliffordCoordinates (fun y => -h y) = -cliffordCoordinates h by
-      funext y; simp [cliffordCoordinates_apply]]
-    exact hd.neg
-  have h0 := smoothDirac_add_apply hd hdn
-  rw [show (fun y => h y + -h y) = fun _ => (0 : EuclideanCliffordAlgebra (n + 1)) from
-    funext fun y => add_neg_cancel _] at h0
-  have hz : CliffordAnalysis.smoothDirac (fun _ => (0 : EuclideanCliffordAlgebra (n + 1))) x = 0 := by
-    simp [CliffordAnalysis.smoothDirac, smoothPartial_const]
-  rw [hz] at h0
-  rw [eq_neg_iff_add_eq_zero]
-  exact (add_comm _ _).trans h0.symm
 
 /-! ## `f = E ⋆ D f`, uniqueness of densities, and approximation by Cauchy kernels -/
 
@@ -350,10 +318,8 @@ theorem cliffordCoordinates_eq_integral_smoothRightDirac_mul_fundamentalSolution
     cliffordCoordinates f x =
       ∫ y, cliffordCoordinates (fun y => smoothRightDirac f y * fundamentalSolution (n + 1) (x - y)) y := by
   have hfc : ContDiffOn ℝ 1 (cliffordCoordinates f) univ := hf
-  have hg : CliffordContDiffOn 1 (smoothReverse f) univ := by
-    unfold CliffordContDiffOn
-    rw [cliffordCoordinates_smoothReverse]
-    exact (reverseCoordEquiv (n + 1)).contDiff.comp_contDiffOn hfc
+  have hg : CliffordContDiffOn 1 (smoothReverse f) univ :=
+    CliffordContDiffOn.smoothReverse hfc
   have hgs : HasCompactSupport (smoothReverse f) := by
     refine hfs.mono fun y hy => ?_
     simp only [Function.mem_support, smoothReverse] at hy ⊢
@@ -380,246 +346,6 @@ theorem cliffordCoordinates_eq_integral_smoothRightDirac_mul_fundamentalSolution
     rw [LinearEquiv.symm_apply_apply]
   rw [hrev]
   rw [CliffordAlgebra.reverse.map_mul, hE, ← h2]
-
-/-- **A continuous function of compact support is determined by its Cauchy transform** [BDS82, 17.11, p. 147], for
-functions: if `∫ E(y − x) g(x) dx = 0` for almost every `y`, then `g = 0`. Paired with a scalar test function `φ`,
-written as `φ = (φ D) ⋆ E` (`cliffordCoordinates_eq_integral_smoothRightDirac_mul_fundamentalSolution`),
-`∫ φ g = −∫ (φ D)(y) (E ⋆ g)(y) dy` by Fubini. -/
-theorem eq_zero_of_integral_fundamentalSolution_mul_eq_zero
-    {g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} (hg : Continuous (cliffordCoordinates g))
-    (hgs : HasCompactSupport g)
-    (h0 : ∀ᵐ y, ∫ x, cliffordCoordinates (fun x => fundamentalSolution (n + 1) (y - x) * g x) x = 0) :
-    g = 0 := by
-  -- it suffices to test against smooth scalar functions
-  suffices hint : ∀ φ : EuclideanPoint (n + 1) → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
-      ∫ x, φ x • cliffordCoordinates g x = 0 by
-    have hae := ae_eq_zero_of_integral_contDiff_smul_eq_zero hg.locallyIntegrable hint
-    have heq : cliffordCoordinates g = 0 :=
-      (Continuous.ae_eq_iff_eq volume hg continuous_const).1 (hae.mono fun x hx => by rw [hx]; rfl)
-    funext x
-    have := congrFun heq x
-    rw [cliffordCoordinates_apply, Pi.zero_apply] at this
-    simpa using this
-  intro φ hφ hφs
-  -- the scalar function `φ` as a Clifford-valued one
-  obtain ⟨Φ, hΦdef⟩ : ∃ Φ : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
-      Φ = fun y => φ y • (1 : EuclideanCliffordAlgebra (n + 1)) := ⟨_, rfl⟩
-  have hΦcoord : cliffordCoordinates Φ = fun y => φ y • 𝔈 1 := by
-    funext y; rw [hΦdef, cliffordCoordinates_apply, map_smul]
-  have hΦc : ContDiff ℝ 1 (cliffordCoordinates Φ) := by
-    rw [hΦcoord]; exact (hφ.of_le (by norm_cast)).smul contDiff_const
-  have hΦ : CliffordContDiffOn 1 Φ univ := hΦc.contDiffOn
-  have hΦs : HasCompactSupport Φ := hφs.mono fun y hy => by
-    simp only [Function.mem_support, hΦdef] at hy ⊢
-    exact fun h => hy (by rw [h, zero_smul])
-  -- its right Dirac derivative in coordinates
-  obtain ⟨Ψ, hΨdef⟩ : ∃ Ψ : EuclideanPoint (n + 1) → EuclideanCliffordCoordinates (n + 1),
-      Ψ = cliffordCoordinates (smoothRightDirac Φ) := ⟨_, rfl⟩
-  have hΨeq : Ψ = fun y => ∑ i, 𝕄 (fderiv ℝ (cliffordCoordinates Φ) y (standardBasisVector i))
-      (𝔈 (CliffordAlgebra.ι (euclideanQuadraticForm (n + 1)) (standardBasisVector i))) := by
-    rw [hΨdef]
-    funext y
-    simp only [smoothRightDirac, cliffordCoordinates_apply, map_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [← cliffordMulCoord_apply, ← cliffordCoordinates_apply,
-      cliffordCoordinates_smoothPartial_apply i Φ y (hΦc.differentiable one_ne_zero y)]
-  have hΨc : Continuous Ψ := by
-    rw [hΨeq]
-    exact continuous_finsetSum _ fun i _ =>
-      ((𝕄).continuous.comp ((hΦc.continuous_fderiv one_ne_zero).clm_apply continuous_const)).clm_apply
-        continuous_const
-  have hΨ0 : ∀ y, y ∉ tsupport φ → Ψ y = 0 := fun y hy => by
-    have hev : cliffordCoordinates Φ =ᶠ[𝓝 y] fun _ => 0 := by
-      filter_upwards [notMem_tsupport_iff_eventuallyEq.1 hy] with z hz
-      rw [hΦcoord]; simp only [hz, Pi.zero_apply, zero_smul]
-    rw [hΨeq]
-    simp only [hev.fderiv_eq]
-    simp
-  -- the kernel
-  obtain ⟨Ek, hEkdef⟩ : ∃ Ek : EuclideanPoint (n + 1) → EuclideanCliffordCoordinates (n + 1),
-      Ek = cliffordCoordinates (fundamentalSolution (n + 1)) := ⟨_, rfl⟩
-  have hEkm : Measurable Ek := hEkdef ▸ measurable_cliffordCoordinates_fundamentalSolution
-  have hEkli : LocallyIntegrable Ek := hEkdef ▸ locallyIntegrable_cliffordCoordinates_fundamentalSolution
-  have hEkodd : ∀ z, Ek (-z) = -Ek z := hEkdef ▸ cliffordCoordinates_fundamentalSolution_neg
-  -- bounds
-  obtain ⟨CΨ₀, hCΨ₀⟩ := hφs.isCompact.exists_bound_of_continuousOn hΨc.continuousOn
-  have hCΨ : ∀ y, ‖Ψ y‖ ≤ max CΨ₀ 0 := fun y => by
-    by_cases hy : y ∈ tsupport φ
-    · exact (hCΨ₀ y hy).trans (le_max_left _ _)
-    · rw [hΨ0 y hy, norm_zero]; exact le_max_right _ _
-  obtain ⟨Cg₀, hCg₀⟩ := hgs.isCompact.exists_bound_of_continuousOn hg.continuousOn
-  have hCg : ∀ x, ‖cliffordCoordinates g x‖ ≤ max Cg₀ 0 := fun x => by
-    by_cases hx : x ∈ tsupport g
-    · exact (hCg₀ x hx).trans (le_max_left _ _)
-    · rw [cliffordCoordinates_apply, image_eq_zero_of_notMem_tsupport hx, map_zero, norm_zero]
-      exact le_max_right _ _
-  obtain ⟨MK, hMK⟩ := hφs.isCompact.exists_bound_of_continuousOn continuous_euclideanNorm.continuousOn
-  obtain ⟨ML, hML⟩ := hgs.isCompact.exists_bound_of_continuousOn continuous_euclideanNorm.continuousOn
-  have hnormneg : ∀ z : EuclideanPoint (n + 1), euclideanNorm (-z) = euclideanNorm z := fun z => by
-    simp [euclideanNorm, euclideanNormSq]
-  have hM : ∀ x ∈ tsupport g, ∀ y ∈ tsupport φ, euclideanNorm (x - y - 0) ≤ ML + MK := fun x hx y hy => by
-    rw [sub_zero, sub_eq_add_neg]
-    refine (euclideanNorm_add_le' x (-y)).trans ?_
-    rw [hnormneg]
-    have h1 := hML x hx
-    have h2 := hMK y hy
-    rw [Real.norm_of_nonneg (euclideanNorm_nonneg _)] at h1 h2
-    linarith
-  -- the dominating function
-  obtain ⟨Dm, hDmdef⟩ : ∃ Dm : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) → ℝ,
-      Dm = fun p => (tsupport φ).indicator (fun _ => (1 : ℝ)) p.2 *
-        (euclideanClosedBall 0 (ML + MK)).indicator (fun z => ‖Ek z‖) (p.1 - p.2) := ⟨_, rfl⟩
-  have hDm : Integrable Dm (volume.prod volume) := by
-    have hK1 : Integrable ((tsupport φ).indicator fun _ : EuclideanPoint (n + 1) => (1 : ℝ)) :=
-      (integrableOn_const (hφs.isCompact.measure_lt_top.ne)).integrable_indicator
-        (isClosed_tsupport φ).measurableSet
-    have hB : Integrable ((euclideanClosedBall (0 : EuclideanPoint (n + 1)) (ML + MK)).indicator
-        fun z => ‖Ek z‖) :=
-      (show IntegrableOn (fun z => ‖Ek z‖) (euclideanClosedBall 0 (ML + MK)) volume from
-        (hEkli.integrableOn_isCompact (isCompact_euclideanClosedBall 0 (ML + MK))).norm).integrable_indicator
-        (isCompact_euclideanClosedBall 0 (ML + MK)).isClosed.measurableSet
-    rw [hDmdef]
-    exact hK1.convolution_integrand (ContinuousLinearMap.mul ℝ ℝ) hB
-  have hDm0 : ∀ p, 0 ≤ Dm p := fun p => by
-    rw [hDmdef]
-    exact mul_nonneg (indicator_nonneg (fun _ _ => zero_le_one) _) (indicator_nonneg (fun _ _ => norm_nonneg _) _)
-  have hDmval : ∀ x ∈ tsupport g, ∀ y ∈ tsupport φ, Dm (x, y) = ‖Ek (x - y)‖ := fun x hx y hy => by
-    rw [hDmdef]
-    simp only
-    rw [indicator_of_mem hy (fun _ => (1 : ℝ)), one_mul]
-    exact indicator_of_mem (show x - y ∈ euclideanClosedBall (0 : EuclideanPoint (n + 1)) (ML + MK) from hM x hx y hy)
-      (fun z => ‖Ek z‖)
-  -- Clifford products in coordinates
-  have hassoc : ∀ a b c, 𝕄 (𝕄 a b) c = 𝕄 a (𝕄 b c) := fun a b c => by
-    rw [← (𝔈).apply_symm_apply a, ← (𝔈).apply_symm_apply b, ← (𝔈).apply_symm_apply c]
-    simp only [cliffordMulCoord_apply, mul_assoc]
-  have hmeas2 : ∀ {A B : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) → EuclideanCliffordCoordinates (n + 1)},
-      AEStronglyMeasurable A (volume.prod volume) → AEStronglyMeasurable B (volume.prod volume) →
-      AEStronglyMeasurable (fun p => 𝕄 (A p) (B p)) (volume.prod volume) := fun hA hB =>
-    (𝕄).aestronglyMeasurable_comp₂ hA hB
-  have hΨm : AEStronglyMeasurable (fun p : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) => Ψ p.2)
-      (volume.prod volume) := (hΨc.comp continuous_snd).aestronglyMeasurable
-  have hgm : AEStronglyMeasurable (fun p : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) =>
-      cliffordCoordinates g p.1) (volume.prod volume) := (hg.comp continuous_fst).aestronglyMeasurable
-  have hEm : AEStronglyMeasurable (fun p : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) => Ek (p.1 - p.2))
-      (volume.prod volume) := (hEkm.comp (measurable_fst.sub measurable_snd)).aestronglyMeasurable
-  have hgnorm : ∀ x, x ∉ tsupport g → cliffordCoordinates g x = 0 := fun x hx => by
-    rw [cliffordCoordinates_apply, image_eq_zero_of_notMem_tsupport hx, map_zero]
-  obtain ⟨CΨ, hCΨdef⟩ : ∃ C, C = max CΨ₀ 0 := ⟨_, rfl⟩
-  obtain ⟨Cg, hCgdef⟩ : ∃ C, C = max Cg₀ 0 := ⟨_, rfl⟩
-  rw [← hCΨdef] at hCΨ
-  rw [← hCgdef] at hCg
-  have hCΨ0 : 0 ≤ CΨ := hCΨdef ▸ le_max_right _ _
-  have hCg0 : 0 ≤ Cg := hCgdef ▸ le_max_right _ _
-  have hM0 : 0 ≤ ‖𝕄‖ := (𝕄).opNorm_nonneg
-  have hb : ∀ a b : EuclideanCliffordCoordinates (n + 1), ‖𝕄 a b‖ ≤ ‖𝕄‖ * ‖a‖ * ‖b‖ := fun a b =>
-    (𝕄).le_opNorm₂ a b
-  -- the three double integrands are dominated by `Dm`
-  have hF : Integrable (fun p : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) =>
-      𝕄 (𝕄 (Ψ p.2) (Ek (p.1 - p.2))) (cliffordCoordinates g p.1)) (volume.prod volume) := by
-    refine (hDm.const_mul (‖𝕄‖ * ‖𝕄‖ * CΨ * Cg)).mono' (hmeas2 (hmeas2 hΨm hEm) hgm)
-      (Eventually.of_forall fun p => ?_)
-    obtain ⟨x, y⟩ := p
-    dsimp only
-    by_cases hy : y ∈ tsupport φ
-    · by_cases hx : x ∈ tsupport g
-      · rw [hDmval x hx y hy]
-        calc ‖𝕄 (𝕄 (Ψ y) (Ek (x - y))) (cliffordCoordinates g x)‖
-            ≤ ‖𝕄‖ * (‖𝕄‖ * ‖Ψ y‖ * ‖Ek (x - y)‖) * ‖cliffordCoordinates g x‖ :=
-              (hb _ _).trans (mul_le_mul_of_nonneg_right
-                (mul_le_mul_of_nonneg_left (hb _ _) hM0) (norm_nonneg _))
-          _ ≤ ‖𝕄‖ * (‖𝕄‖ * CΨ * ‖Ek (x - y)‖) * Cg := by
-              gcongr
-              · exact hCΨ y
-              · exact hCg x
-          _ = ‖𝕄‖ * ‖𝕄‖ * CΨ * Cg * ‖Ek (x - y)‖ := by ring
-      · rw [hgnorm x hx, map_zero, norm_zero]
-        exact mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hM0 hM0) hCΨ0) hCg0) (hDm0 _)
-    · rw [hΨ0 y hy, map_zero, zero_apply, map_zero, zero_apply,
-        norm_zero]
-      exact mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hM0 hM0) hCΨ0) hCg0) (hDm0 _)
-  have hG : Integrable (fun p : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) =>
-      (tsupport g).indicator (fun _ => (1 : ℝ)) p.1 • 𝕄 (Ψ p.2) (Ek (p.1 - p.2))) (volume.prod volume) := by
-    refine (hDm.const_mul (‖𝕄‖ * CΨ)).mono' ((((measurable_const (a := (1 : ℝ))).indicator
-      (isClosed_tsupport g).measurableSet).comp measurable_fst).aestronglyMeasurable.smul (hmeas2 hΨm hEm))
-      (Eventually.of_forall fun p => ?_)
-    obtain ⟨x, y⟩ := p
-    dsimp only
-    by_cases hx : x ∈ tsupport g
-    · rw [indicator_of_mem hx (fun _ => (1 : ℝ)), one_smul]
-      by_cases hy : y ∈ tsupport φ
-      · rw [hDmval x hx y hy]
-        calc ‖𝕄 (Ψ y) (Ek (x - y))‖ ≤ ‖𝕄‖ * ‖Ψ y‖ * ‖Ek (x - y)‖ := hb _ _
-          _ ≤ ‖𝕄‖ * CΨ * ‖Ek (x - y)‖ := by gcongr; exact hCΨ y
-      · rw [hΨ0 y hy, map_zero, zero_apply, norm_zero]
-        exact mul_nonneg (mul_nonneg hM0 (by assumption)) (hDm0 _)
-    · rw [indicator_of_notMem hx (fun _ => (1 : ℝ)), zero_smul, norm_zero]
-      exact mul_nonneg (mul_nonneg hM0 (by assumption)) (hDm0 _)
-  have hH : Integrable (fun p : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) =>
-      (tsupport φ).indicator (fun _ => (1 : ℝ)) p.2 • 𝕄 (Ek (p.1 - p.2)) (cliffordCoordinates g p.1))
-      (volume.prod volume) := by
-    refine (hDm.const_mul (‖𝕄‖ * Cg)).mono' ((((measurable_const (a := (1 : ℝ))).indicator
-      (isClosed_tsupport φ).measurableSet).comp measurable_snd).aestronglyMeasurable.smul (hmeas2 hEm hgm))
-      (Eventually.of_forall fun p => ?_)
-    obtain ⟨x, y⟩ := p
-    dsimp only
-    by_cases hy : y ∈ tsupport φ
-    · rw [indicator_of_mem hy (fun _ => (1 : ℝ)), one_smul]
-      by_cases hx : x ∈ tsupport g
-      · rw [hDmval x hx y hy]
-        calc ‖𝕄 (Ek (x - y)) (cliffordCoordinates g x)‖
-            ≤ ‖𝕄‖ * ‖Ek (x - y)‖ * ‖cliffordCoordinates g x‖ := hb _ _
-          _ ≤ ‖𝕄‖ * ‖Ek (x - y)‖ * Cg := by gcongr; exact hCg x
-          _ = _ := by ring
-      · rw [hgnorm x hx, map_zero, norm_zero]
-        exact mul_nonneg (mul_nonneg hM0 (by assumption)) (hDm0 _)
-    · rw [indicator_of_notMem hy (fun _ => (1 : ℝ)), zero_smul, norm_zero]
-      exact mul_nonneg (mul_nonneg hM0 (by assumption)) (hDm0 _)
-  -- the pairing with `φ`
-  have hrep : ∀ x, cliffordCoordinates Φ x = ∫ y, 𝕄 (Ψ y) (Ek (x - y)) := fun x => by
-    rw [cliffordCoordinates_eq_integral_smoothRightDirac_mul_fundamentalSolution hΦ hΦs x]
-    refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-    rw [hΨdef, hEkdef]
-    simp only [cliffordCoordinates_apply]
-    rw [cliffordMulCoord_apply]
-  have hpair : ∀ x, φ x • cliffordCoordinates g x = 𝕄 (cliffordCoordinates Φ x) (cliffordCoordinates g x) :=
-    fun x => by
-      rw [hΦcoord]
-      simp only [map_smul, FunLike.coe_smul, Pi.smul_apply]
-      rw [cliffordCoordinates_apply, cliffordMulCoord_apply, one_mul]
-  calc ∫ x, φ x • cliffordCoordinates g x
-      = ∫ x, ∫ y, 𝕄 (𝕄 (Ψ y) (Ek (x - y))) (cliffordCoordinates g x) := by
-        refine integral_congr_ae (hG.prod_right_ae.mono fun x hx => ?_)
-        dsimp only
-        by_cases hxL : x ∈ tsupport g
-        · have hint : Integrable fun y => 𝕄 (Ψ y) (Ek (x - y)) :=
-            hx.congr (Eventually.of_forall fun y => by
-              simp only [indicator_of_mem hxL (fun _ => (1 : ℝ)), one_smul])
-          rw [hpair, hrep]
-          exact (((𝕄).flip (cliffordCoordinates g x)).integral_comp_comm hint).symm
-        · rw [hgnorm x hxL]; simp
-    _ = ∫ y, ∫ x, 𝕄 (𝕄 (Ψ y) (Ek (x - y))) (cliffordCoordinates g x) :=
-        integral_integral_swap (f := fun x y => 𝕄 (𝕄 (Ψ y) (Ek (x - y))) (cliffordCoordinates g x)) hF
-    _ = 0 := by
-        refine integral_eq_zero_of_ae ((hH.prod_left_ae.and h0).mono fun y hy => ?_)
-        obtain ⟨hyint, hy0⟩ := hy
-        dsimp only
-        by_cases hyK : y ∈ tsupport φ
-        · have hint : Integrable fun x => 𝕄 (Ek (x - y)) (cliffordCoordinates g x) :=
-            hyint.congr (Eventually.of_forall fun x => by
-              simp only [indicator_of_mem hyK (fun _ => (1 : ℝ)), one_smul])
-          have hneg : ∫ x, 𝕄 (Ek (x - y)) (cliffordCoordinates g x) =
-              -∫ x, cliffordCoordinates (fun x => fundamentalSolution (n + 1) (y - x) * g x) x := by
-            rw [← integral_neg]
-            refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-            dsimp only
-            rw [show x - y = -(y - x) by abel, hEkodd, map_neg, neg_apply, hEkdef]
-            simp only [cliffordCoordinates_apply]
-            rw [cliffordMulCoord_apply]
-          simp only [hassoc]
-          rw [(𝕄 (Ψ y)).integral_comp_comm hint, hneg, hy0, neg_zero, map_zero]
-          rfl
-        · simp [hΨ0 y hyK]
 
 /-- **A function monogenic near a compact set is a Cauchy integral over a shell** (the step of [BDS82, 18.3–18.4]):
 for `f` monogenic of class `C¹` on an open `U ⊇ K`, `K` compact, there are `δ > 0` and `Ψ` continuous with compact
@@ -683,30 +409,30 @@ theorem exists_cliffordCoordinates_eq_integral_fundamentalSolution_of_compact {K
     simp only [cliffordCoordinates_apply]
     rw [cliffordMulCoord_apply]
 
-/-- **The annihilator of the functions monogenic near a compact set** [BDS82, 18.3, Lemma, p. 151], sufficiency, for a
-continuous density: if `g` is continuous with support in the compact `K` and `∫ g(x) E(a − x) dx = 0` for every `a ∉ K`,
-then `∫ g f = 0` for every `f` monogenic of class `C¹` on an open `U ⊇ K`. With a cutoff `φ`, `1` near `K` and
-supported in `U`, `φ f = E ⋆ D(φ f)` (`cliffordCoordinates_eq_integral_fundamentalSolution_mul_smoothDirac`), and
-`D(φ f)` vanishes near `K`; Fubini. -/
-theorem integral_mul_eq_zero_of_integral_mul_fundamentalSolution_eq_zero {K : Set (EuclideanPoint (n + 1))}
-    (hK : IsCompact K) {g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
-    (hg : Continuous (cliffordCoordinates g)) (hgK : tsupport g ⊆ K)
-    (hE : ∀ a ∉ K, ∫ x, cliffordCoordinates (fun x => g x * fundamentalSolution (n + 1) (a - x)) x = 0)
-    {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} {U : Set (EuclideanPoint (n + 1))}
-    (hU : IsOpen U) (hKU : K ⊆ U) (hf : CliffordContDiffOn 1 f U) (hD : EqOn (smoothDirac f) 0 U) :
+/-- **Fubini for a Cauchy integral against a density** (the computation of [BDS82, 18.3, Lemma,
+p. 151] and [BDS82, 18.19, Lemma, p. 158]): for `g` and `Ψ` continuous with compact support, if
+`f(x) = ∫ E(x − y) Ψ(y) dy` for `x` in the support of `g` and `∫ g(x) E(y − x) dx = 0` for `y` in
+the support of `Ψ`, then `∫ g f = 0`; `E` is odd. -/
+theorem integral_mul_eq_zero_of_eq_integral_fundamentalSolution
+    {g : 𝕏 → 𝔸}
+    (hg : Continuous (cliffordCoordinates g)) (hgs : HasCompactSupport g)
+    {Ψ : 𝕏 → ℭ} (hΨc : Continuous Ψ)
+    (hΨs : HasCompactSupport Ψ)
+    (hE : ∀ y ∈ tsupport Ψ,
+      ∫ x, cliffordCoordinates (fun x => g x * fundamentalSolution (n + 1) (y - x)) x = 0)
+    {f : 𝕏 → 𝔸}
+    (hrep : ∀ x ∈ tsupport g, cliffordCoordinates f x =
+      ∫ y, 𝕄 (cliffordCoordinates (fundamentalSolution (n + 1)) (x - y)) (Ψ y)) :
     ∫ x, cliffordCoordinates (fun x => g x * f x) x = 0 := by
-  obtain ⟨δ, hδ, Ψ, hΨc, hΨs, hΨK, hrepK⟩ :=
-    exists_cliffordCoordinates_eq_integral_fundamentalSolution_of_compact hK hU hKU hf hD
-  have hKth : K ⊆ thickening δ K := self_subset_thickening hδ K
   have hΨ0 : ∀ y, y ∉ tsupport Ψ → Ψ y = 0 := fun y hy => image_eq_zero_of_notMem_tsupport hy
   -- the kernel
-  obtain ⟨Ek, hEkdef⟩ : ∃ Ek : EuclideanPoint (n + 1) → EuclideanCliffordCoordinates (n + 1),
+  obtain ⟨Ek, hEkdef⟩ : ∃ Ek : 𝕏 → ℭ,
       Ek = cliffordCoordinates (fundamentalSolution (n + 1)) := ⟨_, rfl⟩
   have hEkm : Measurable Ek := hEkdef ▸ measurable_cliffordCoordinates_fundamentalSolution
-  have hEkli : LocallyIntegrable Ek := hEkdef ▸ locallyIntegrable_cliffordCoordinates_fundamentalSolution
+  have hEkli : LocallyIntegrable Ek :=
+    hEkdef ▸ locallyIntegrable_cliffordCoordinates_fundamentalSolution
   have hEkodd : ∀ z, Ek (-z) = -Ek z := hEkdef ▸ cliffordCoordinates_fundamentalSolution_neg
   -- bounds
-  have hgs : HasCompactSupport g := hK.of_isClosed_subset (isClosed_tsupport g) hgK
   obtain ⟨CΨ₀, hCΨ₀⟩ := hΨs.isCompact.exists_bound_of_continuousOn hΨc.continuousOn
   obtain ⟨CΨ, hCΨdef⟩ : ∃ C, C = max CΨ₀ 0 := ⟨_, rfl⟩
   have hCΨ : ∀ y, ‖Ψ y‖ ≤ CΨ := fun y => by
@@ -725,59 +451,62 @@ theorem integral_mul_eq_zero_of_integral_mul_fundamentalSolution_eq_zero {K : Se
     · rw [hgnorm x hx, norm_zero]; exact le_max_right _ _
   have hCΨ0 : 0 ≤ CΨ := hCΨdef ▸ le_max_right _ _
   have hCg0 : 0 ≤ Cg := hCgdef ▸ le_max_right _ _
-  obtain ⟨MK, hMK⟩ := hΨs.isCompact.exists_bound_of_continuousOn continuous_euclideanNorm.continuousOn
-  obtain ⟨ML, hML⟩ := hgs.isCompact.exists_bound_of_continuousOn continuous_euclideanNorm.continuousOn
-  have hnormneg : ∀ z : EuclideanPoint (n + 1), euclideanNorm (-z) = euclideanNorm z := fun z => by
+  obtain ⟨MK, hMK⟩ :=
+    hΨs.isCompact.exists_bound_of_continuousOn continuous_euclideanNorm.continuousOn
+  obtain ⟨ML, hML⟩ :=
+    hgs.isCompact.exists_bound_of_continuousOn continuous_euclideanNorm.continuousOn
+  have hnormneg : ∀ z : 𝕏, euclideanNorm (-z) = euclideanNorm z := fun z => by
     simp [euclideanNorm, euclideanNormSq]
-  have hM : ∀ x ∈ tsupport g, ∀ y ∈ tsupport Ψ, euclideanNorm (x - y - 0) ≤ ML + MK := fun x hx y hy => by
+  have hM : ∀ x ∈ tsupport g, ∀ y ∈ tsupport Ψ, euclideanNorm (x - y - 0) ≤ ML + MK :=
+    fun x hx y hy => by
     rw [sub_zero, sub_eq_add_neg]
-    refine (euclideanNorm_add_le' x (-y)).trans ?_
+    refine (euclideanNorm_add_le x (-y)).trans ?_
     rw [hnormneg]
     have h1 := hML x hx
     have h2 := hMK y hy
     rw [Real.norm_of_nonneg (euclideanNorm_nonneg _)] at h1 h2
     linarith
   -- the dominating function
-  obtain ⟨Dm, hDmdef⟩ : ∃ Dm : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) → ℝ,
+  obtain ⟨Dm, hDmdef⟩ : ∃ Dm : 𝕏 × 𝕏 → ℝ,
       Dm = fun p => (tsupport Ψ).indicator (fun _ => (1 : ℝ)) p.2 *
         (euclideanClosedBall 0 (ML + MK)).indicator (fun z => ‖Ek z‖) (p.1 - p.2) := ⟨_, rfl⟩
   have hDm : Integrable Dm (volume.prod volume) := by
-    have hK1 : Integrable ((tsupport Ψ).indicator fun _ : EuclideanPoint (n + 1) => (1 : ℝ)) :=
+    have hK1 : Integrable ((tsupport Ψ).indicator fun _ : 𝕏 => (1 : ℝ)) :=
       (integrableOn_const (hΨs.isCompact.measure_lt_top.ne)).integrable_indicator
         (isClosed_tsupport Ψ).measurableSet
-    have hB : Integrable ((euclideanClosedBall (0 : EuclideanPoint (n + 1)) (ML + MK)).indicator
+    have hB : Integrable ((euclideanClosedBall (0 : 𝕏) (ML + MK)).indicator
         fun z => ‖Ek z‖) :=
       (show IntegrableOn (fun z => ‖Ek z‖) (euclideanClosedBall 0 (ML + MK)) volume from
-        (hEkli.integrableOn_isCompact (isCompact_euclideanClosedBall 0 (ML + MK))).norm).integrable_indicator
+        (hEkli.integrableOn_isCompact (isCompact_euclideanClosedBall 0 (ML + MK))).norm)
+        |>.integrable_indicator
         (isCompact_euclideanClosedBall 0 (ML + MK)).isClosed.measurableSet
     rw [hDmdef]
     exact hK1.convolution_integrand (ContinuousLinearMap.mul ℝ ℝ) hB
   have hDm0 : ∀ p, 0 ≤ Dm p := fun p => by
     rw [hDmdef]
-    exact mul_nonneg (indicator_nonneg (fun _ _ => zero_le_one) _) (indicator_nonneg (fun _ _ => norm_nonneg _) _)
+    exact mul_nonneg (indicator_nonneg (fun _ _ => zero_le_one) _)
+      (indicator_nonneg (fun _ _ => norm_nonneg _) _)
   have hDmval : ∀ x ∈ tsupport g, ∀ y ∈ tsupport Ψ, Dm (x, y) = ‖Ek (x - y)‖ := fun x hx y hy => by
     rw [hDmdef]
     simp only
     rw [indicator_of_mem hy (fun _ => (1 : ℝ)), one_mul]
-    exact indicator_of_mem (show x - y ∈ euclideanClosedBall (0 : EuclideanPoint (n + 1)) (ML + MK) from hM x hx y hy)
+    exact indicator_of_mem (show x - y ∈ euclideanClosedBall (0 : 𝕏) (ML + MK) from hM x hx y hy)
       (fun z => ‖Ek z‖)
-  have hassoc : ∀ a b c, 𝕄 (𝕄 a b) c = 𝕄 a (𝕄 b c) := fun a b c => by
-    rw [← (𝔈).apply_symm_apply a, ← (𝔈).apply_symm_apply b, ← (𝔈).apply_symm_apply c]
-    simp only [cliffordMulCoord_apply, mul_assoc]
-  have hmeas2 : ∀ {A B : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) → EuclideanCliffordCoordinates (n + 1)},
+  have hmeas2 : ∀ {A B : 𝕏 × 𝕏 → ℭ},
       AEStronglyMeasurable A (volume.prod volume) → AEStronglyMeasurable B (volume.prod volume) →
       AEStronglyMeasurable (fun p => 𝕄 (A p) (B p)) (volume.prod volume) := fun hA hB =>
     (𝕄).aestronglyMeasurable_comp₂ hA hB
-  have hΨm : AEStronglyMeasurable (fun p : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) => Ψ p.2)
+  have hΨm : AEStronglyMeasurable (fun p : 𝕏 × 𝕏 => Ψ p.2)
       (volume.prod volume) := (hΨc.comp continuous_snd).aestronglyMeasurable
-  have hgm : AEStronglyMeasurable (fun p : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) =>
-      cliffordCoordinates g p.1) (volume.prod volume) := (hg.comp continuous_fst).aestronglyMeasurable
-  have hEm : AEStronglyMeasurable (fun p : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) => Ek (p.1 - p.2))
+  have hgm : AEStronglyMeasurable (fun p : 𝕏 × 𝕏 =>
+      cliffordCoordinates g p.1) (volume.prod volume) :=
+    (hg.comp continuous_fst).aestronglyMeasurable
+  have hEm : AEStronglyMeasurable (fun p : 𝕏 × 𝕏 => Ek (p.1 - p.2))
       (volume.prod volume) := (hEkm.comp (measurable_fst.sub measurable_snd)).aestronglyMeasurable
   have hM0 : 0 ≤ ‖𝕄‖ := (𝕄).opNorm_nonneg
-  have hb : ∀ a b : EuclideanCliffordCoordinates (n + 1), ‖𝕄 a b‖ ≤ ‖𝕄‖ * ‖a‖ * ‖b‖ := fun a b =>
+  have hb : ∀ a b : ℭ, ‖𝕄 a b‖ ≤ ‖𝕄‖ * ‖a‖ * ‖b‖ := fun a b =>
     (𝕄).le_opNorm₂ a b
-  have hF : Integrable (fun p : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) =>
+  have hF : Integrable (fun p : 𝕏 × 𝕏 =>
       𝕄 (𝕄 (cliffordCoordinates g p.1) (Ek (p.1 - p.2))) (Ψ p.2)) (volume.prod volume) := by
     refine (hDm.const_mul (‖𝕄‖ * ‖𝕄‖ * Cg * CΨ)).mono' (hmeas2 (hmeas2 hgm hEm) hΨm)
       (Eventually.of_forall fun p => ?_)
@@ -788,7 +517,8 @@ theorem integral_mul_eq_zero_of_integral_mul_fundamentalSolution_eq_zero {K : Se
       · rw [hDmval x hx y hy]
         calc ‖𝕄 (𝕄 (cliffordCoordinates g x) (Ek (x - y))) (Ψ y)‖
             ≤ ‖𝕄‖ * (‖𝕄‖ * ‖cliffordCoordinates g x‖ * ‖Ek (x - y)‖) * ‖Ψ y‖ :=
-              (hb _ _).trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hb _ _) hM0) (norm_nonneg _))
+              (hb _ _).trans (mul_le_mul_of_nonneg_right
+                (mul_le_mul_of_nonneg_left (hb _ _) hM0) (norm_nonneg _))
           _ ≤ ‖𝕄‖ * (‖𝕄‖ * Cg * ‖Ek (x - y)‖) * CΨ := by
               gcongr
               · exact hCg x
@@ -798,10 +528,12 @@ theorem integral_mul_eq_zero_of_integral_mul_fundamentalSolution_eq_zero {K : Se
         exact mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hM0 hM0) hCg0) hCΨ0) (hDm0 _)
     · rw [hΨ0 y hy, map_zero, norm_zero]
       exact mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hM0 hM0) hCg0) hCΨ0) (hDm0 _)
-  have hG : Integrable (fun p : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) =>
-      (tsupport g).indicator (fun _ => (1 : ℝ)) p.1 • 𝕄 (Ek (p.1 - p.2)) (Ψ p.2)) (volume.prod volume) := by
+  have hG : Integrable (fun p : 𝕏 × 𝕏 =>
+      (tsupport g).indicator (fun _ => (1 : ℝ)) p.1 • 𝕄 (Ek (p.1 - p.2)) (Ψ p.2))
+      (volume.prod volume) := by
     refine (hDm.const_mul (‖𝕄‖ * CΨ)).mono' ((((measurable_const (a := (1 : ℝ))).indicator
-      (isClosed_tsupport g).measurableSet).comp measurable_fst).aestronglyMeasurable.smul (hmeas2 hEm hΨm))
+      (isClosed_tsupport g).measurableSet).comp measurable_fst).aestronglyMeasurable.smul
+      (hmeas2 hEm hΨm))
       (Eventually.of_forall fun p => ?_)
     obtain ⟨x, y⟩ := p
     dsimp only
@@ -816,11 +548,13 @@ theorem integral_mul_eq_zero_of_integral_mul_fundamentalSolution_eq_zero {K : Se
         exact mul_nonneg (mul_nonneg hM0 hCΨ0) (hDm0 _)
     · rw [indicator_of_notMem hx (fun _ => (1 : ℝ)), zero_smul, norm_zero]
       exact mul_nonneg (mul_nonneg hM0 hCΨ0) (hDm0 _)
-  have hH : Integrable (fun p : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) =>
-      (tsupport Ψ).indicator (fun _ => (1 : ℝ)) p.2 • 𝕄 (cliffordCoordinates g p.1) (Ek (p.1 - p.2)))
+  have hH : Integrable (fun p : 𝕏 × 𝕏 =>
+      (tsupport Ψ).indicator (fun _ => (1 : ℝ)) p.2 •
+        𝕄 (cliffordCoordinates g p.1) (Ek (p.1 - p.2)))
       (volume.prod volume) := by
     refine (hDm.const_mul (‖𝕄‖ * Cg)).mono' ((((measurable_const (a := (1 : ℝ))).indicator
-      (isClosed_tsupport Ψ).measurableSet).comp measurable_snd).aestronglyMeasurable.smul (hmeas2 hgm hEm))
+      (isClosed_tsupport Ψ).measurableSet).comp measurable_snd).aestronglyMeasurable.smul
+      (hmeas2 hgm hEm))
       (Eventually.of_forall fun p => ?_)
     obtain ⟨x, y⟩ := p
     dsimp only
@@ -844,35 +578,57 @@ theorem integral_mul_eq_zero_of_integral_mul_fundamentalSolution_eq_zero {K : Se
             hx.congr (Eventually.of_forall fun y => by
               simp only [indicator_of_mem hxL (fun _ => (1 : ℝ)), one_smul])
           rw [cliffordCoordinates_apply, ← cliffordMulCoord_apply, ← cliffordCoordinates_apply,
-            ← cliffordCoordinates_apply, hrepK x (hgK hxL), ← hEkdef,
+            ← cliffordCoordinates_apply, hrep x hxL, ← hEkdef,
             ← (𝕄 (cliffordCoordinates g x)).integral_comp_comm hint]
-          simp only [hassoc]
-        · rw [cliffordCoordinates_apply, image_eq_zero_of_notMem_tsupport hxL, zero_mul, map_zero, hgnorm x hxL]
+          simp only [cliffordMulCoord_assoc]
+        · rw [cliffordCoordinates_apply, image_eq_zero_of_notMem_tsupport hxL, zero_mul, map_zero,
+            hgnorm x hxL]
           simp
     _ = ∫ y, ∫ x, 𝕄 (𝕄 (cliffordCoordinates g x) (Ek (x - y))) (Ψ y) :=
-        integral_integral_swap (f := fun x y => 𝕄 (𝕄 (cliffordCoordinates g x) (Ek (x - y))) (Ψ y)) hF
+        integral_integral_swap
+          (f := fun x y => 𝕄 (𝕄 (cliffordCoordinates g x) (Ek (x - y))) (Ψ y)) hF
     _ = 0 := by
         refine integral_eq_zero_of_ae (hH.prod_left_ae.mono fun y hyint => ?_)
         dsimp only
-        by_cases hyK : y ∈ thickening δ K
-        · simp [hΨK y hyK]
-        · by_cases hyΨ : y ∈ tsupport Ψ
-          · have hint : Integrable fun x => 𝕄 (cliffordCoordinates g x) (Ek (x - y)) :=
-              hyint.congr (Eventually.of_forall fun x => by
-                simp only [indicator_of_mem hyΨ (fun _ => (1 : ℝ)), one_smul])
-            have hneg : ∫ x, 𝕄 (cliffordCoordinates g x) (Ek (x - y)) =
-                -∫ x, cliffordCoordinates (fun x => g x * fundamentalSolution (n + 1) (y - x)) x := by
-              rw [← integral_neg]
-              refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-              dsimp only
-              rw [show x - y = -(y - x) by abel, hEkodd, map_neg, hEkdef]
-              simp only [cliffordCoordinates_apply]
-              rw [cliffordMulCoord_apply]
-            rw [show (fun x => 𝕄 (𝕄 (cliffordCoordinates g x) (Ek (x - y))) (Ψ y)) =
-                fun x => ((𝕄).flip (Ψ y)) (𝕄 (cliffordCoordinates g x) (Ek (x - y))) from rfl,
-              ((𝕄).flip (Ψ y)).integral_comp_comm hint, hneg, hE y (fun h' => hyK (hKth h')), neg_zero, map_zero]
-            rfl
-          · simp [hΨ0 y hyΨ]
+        by_cases hyΨ : y ∈ tsupport Ψ
+        · have hint : Integrable fun x => 𝕄 (cliffordCoordinates g x) (Ek (x - y)) :=
+            hyint.congr (Eventually.of_forall fun x => by
+              simp only [indicator_of_mem hyΨ (fun _ => (1 : ℝ)), one_smul])
+          have hneg : ∫ x, 𝕄 (cliffordCoordinates g x) (Ek (x - y)) =
+              -∫ x, cliffordCoordinates (fun x => g x * fundamentalSolution (n + 1) (y - x)) x := by
+            rw [← integral_neg]
+            refine integral_congr_ae (Eventually.of_forall fun x => ?_)
+            dsimp only
+            rw [show x - y = -(y - x) by abel, hEkodd, map_neg, hEkdef]
+            simp only [cliffordCoordinates_apply]
+            rw [cliffordMulCoord_apply]
+          rw [show (fun x => 𝕄 (𝕄 (cliffordCoordinates g x) (Ek (x - y))) (Ψ y)) =
+              fun x => ((𝕄).flip (Ψ y)) (𝕄 (cliffordCoordinates g x) (Ek (x - y))) from rfl,
+            ((𝕄).flip (Ψ y)).integral_comp_comm hint, hneg, hE y hyΨ, neg_zero, map_zero]
+          rfl
+        · simp [hΨ0 y hyΨ]
+
+/-- **The annihilator of the functions monogenic near a compact set** [BDS82, 18.3, Lemma,
+p. 151], sufficiency, for a continuous density: if `g` is continuous with support in the compact
+`K` and `∫ g(x) E(a − x) dx = 0` for every `a ∉ K`, then `∫ g f = 0` for every `f` monogenic of
+class `C¹` on an open `U ⊇ K`. With a cutoff `φ`, `1` near `K` and supported in `U`,
+`φ f = E ⋆ D(φ f)` (`exists_cliffordCoordinates_eq_integral_fundamentalSolution_of_compact`), and
+`D(φ f)` vanishes near `K`; Fubini (`integral_mul_eq_zero_of_eq_integral_fundamentalSolution`). -/
+theorem integral_mul_eq_zero_of_integral_mul_fundamentalSolution_eq_zero {K : Set 𝕏}
+    (hK : IsCompact K) {g : 𝕏 → 𝔸}
+    (hg : Continuous (cliffordCoordinates g)) (hgK : tsupport g ⊆ K)
+    (hE : ∀ a ∉ K,
+      ∫ x, cliffordCoordinates (fun x => g x * fundamentalSolution (n + 1) (a - x)) x = 0)
+    {f : 𝕏 → 𝔸} {U : Set 𝕏}
+    (hU : IsOpen U) (hKU : K ⊆ U) (hf : CliffordContDiffOn 1 f U) (hD : EqOn (smoothDirac f) 0 U) :
+    ∫ x, cliffordCoordinates (fun x => g x * f x) x = 0 := by
+  obtain ⟨δ, hδ, Ψ, hΨc, hΨs, hΨK, hrepK⟩ :=
+    exists_cliffordCoordinates_eq_integral_fundamentalSolution_of_compact hK hU hKU hf hD
+  refine integral_mul_eq_zero_of_eq_integral_fundamentalSolution hg
+    (hK.of_isClosed_subset (isClosed_tsupport g) hgK) hΨc hΨs
+    (fun y hy => hE y fun hyK => ?_) fun x hx => hrepK x (hgK hx)
+  exact notMem_tsupport_iff_eventuallyEq.2 (eventually_of_mem
+    (isOpen_thickening.mem_nhds (self_subset_thickening hδ K hyK)) hΨK) hy
 
 /-- **The annihilator of the functions monogenic near a compact set** [BDS82, 18.3, Lemma, p. 151], for a continuous
 density `g` supported in the compact `K`: `∫ g f = 0` for every `f` monogenic of class `C¹` near `K` iff
@@ -1211,7 +967,7 @@ theorem smoothDirac_teodorescu {g : EuclideanPoint (n + 1) → EuclideanClifford
     simp [euclideanNorm, euclideanNormSq]
   have hM : ∀ y ∈ tsupport G, ∀ x ∈ tsupport Ψ, euclideanNorm (y - x - 0) ≤ MG + MΨ := fun y hy x hx => by
     rw [sub_zero, sub_eq_add_neg]
-    refine (euclideanNorm_add_le' y (-x)).trans ?_
+    refine (euclideanNorm_add_le y (-x)).trans ?_
     rw [hnormneg]
     have h1 := hMG y hy
     have h2 := hMΨ x hx
@@ -1242,9 +998,6 @@ theorem smoothDirac_teodorescu {g : EuclideanPoint (n + 1) → EuclideanClifford
     rw [indicator_of_mem hx (fun _ => (1 : ℝ)), one_mul,
       indicator_of_mem (show y - x ∈ euclideanClosedBall (0 : EuclideanPoint (n + 1)) (MG + MΨ) from hM y hy x hx)
         (fun z => ‖Ek z‖), ← hEkn, neg_sub]
-  have hassoc : ∀ a b c, 𝕄 (𝕄 a b) c = 𝕄 a (𝕄 b c) := fun a b c => by
-    rw [← (𝔈).apply_symm_apply a, ← (𝔈).apply_symm_apply b, ← (𝔈).apply_symm_apply c]
-    simp only [cliffordMulCoord_apply, mul_assoc]
   have hmeas2 : ∀ {A B : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) → EuclideanCliffordCoordinates (n + 1)},
       AEStronglyMeasurable A (volume.prod volume) → AEStronglyMeasurable B (volume.prod volume) →
       AEStronglyMeasurable (fun p => 𝕄 (A p) (B p)) (volume.prod volume) := fun hA hB =>
@@ -1326,7 +1079,7 @@ theorem smoothDirac_teodorescu {g : EuclideanPoint (n + 1) → EuclideanClifford
               hx.congr (Eventually.of_forall fun y => by
                 simp only [indicator_of_mem hxΨ (fun _ => (1 : ℝ)), one_smul])
             rw [hU, ← (𝕄 (Ψ x)).integral_comp_comm hint]
-            simp only [hassoc]
+            simp only [cliffordMulCoord_assoc]
           · rw [hΨ0 x hxΨ]; simp
       _ = ∫ y, ∫ x, 𝕄 (𝕄 (Ψ x) (Ek (x - y))) (G y) :=
           (integral_integral_swap (f := fun y x => 𝕄 (𝕄 (Ψ x) (Ek (x - y))) (G y)) hF).symm
@@ -1367,10 +1120,8 @@ theorem smoothRightDirac_teodorescu {g : EuclideanPoint (n + 1) → EuclideanCli
       ∀ x, smoothRightDirac (fun x => (𝔈).symm
         (∫ t, cliffordCoordinates (fun t => g (x - t) * fundamentalSolution (n + 1) t) t)) x = g x := by
   have hgc : ContDiffOn ℝ 1 (cliffordCoordinates g) univ := hg
-  have hrg : CliffordContDiffOn 1 (smoothReverse g) univ := by
-    unfold CliffordContDiffOn
-    rw [cliffordCoordinates_smoothReverse]
-    exact (reverseCoordEquiv (n + 1)).contDiff.comp_contDiffOn hgc
+  have hrg : CliffordContDiffOn 1 (smoothReverse g) univ :=
+    CliffordContDiffOn.smoothReverse hgc
   have hrgs : HasCompactSupport (smoothReverse g) := by
     refine hgs.mono fun y hy => ?_
     simp only [Function.mem_support, smoothReverse] at hy ⊢
@@ -1403,9 +1154,7 @@ theorem smoothRightDirac_teodorescu {g : EuclideanPoint (n + 1) → EuclideanCli
     rw [hpt, CliffordAlgebra.reverse_reverse]
   have huc : CliffordContDiffOn 1 u univ := by
     rw [hu]
-    unfold CliffordContDiffOn
-    rw [cliffordCoordinates_smoothReverse]
-    exact (reverseCoordEquiv (n + 1)).contDiff.comp_contDiffOn hTc
+    exact CliffordContDiffOn.smoothReverse hTc
   refine ⟨huc, fun x => ?_⟩
   have hd : DifferentiableAt ℝ (cliffordCoordinates u) x :=
     CliffordContDiffOn.differentiableAt huc isOpen_univ (mem_univ x)
@@ -1576,15 +1325,8 @@ theorem eq_teodorescu_of_tendsto (hn : 2 ≤ n + 1) {g : EuclideanPoint (n + 1) 
     have := hlim.sub hTlim
     rw [sub_zero] at this
     rw [hhcoord]; exact this
-  have hconst := eq_const_of_smoothDirac_eq_zero_of_tendsto hn (hsm.1.cliffordContDiff 2) hsm.2 hlimh
-  have hlimx : Tendsto (cliffordCoordinates h) (cocompact _) (𝓝 (cliffordCoordinates h x)) := by
-    have : cliffordCoordinates h = fun _ => cliffordCoordinates h x :=
-      funext fun y => by rw [cliffordCoordinates_apply, cliffordCoordinates_apply, hconst y x]
-    rw [this]; exact tendsto_const_nhds
-  have h0 : h x = 0 := by
-    have := tendsto_nhds_unique hlimx hlimh
-    rw [cliffordCoordinates_apply] at this
-    exact (𝔈).map_eq_zero_iff.1 this
+  have h0 : h x = 0 := congrFun (eq_zero_of_smoothDirac_eq_zero_of_tendsto hn
+    (hsm.1.cliffordContDiff 2) hsm.2 hlimh) x
   have hfT : f x = T x := by
     rw [hhdef] at h0; exact sub_eq_zero.1 h0
   rw [hfT, hTdef]
@@ -1855,9 +1597,6 @@ theorem ae_eq_zero_of_integral_fundamentalSolution_mul_eq_zero
   have hEkli : MeasureTheory.LocallyIntegrable Ek := hEkdef ▸ locallyIntegrable_cliffordCoordinates_fundamentalSolution
   have hEkodd : ∀ z, Ek (-z) = -Ek z := hEkdef ▸ cliffordCoordinates_fundamentalSolution_neg
   have hb : ∀ a b, ‖𝕄 a b‖ ≤ ‖𝕄‖ * ‖a‖ * ‖b‖ := fun a b => (𝕄).le_opNorm₂ a b
-  have hassoc : ∀ a b c, 𝕄 (𝕄 a b) c = 𝕄 a (𝕄 b c) := fun a b c => by
-    rw [← (𝔈).apply_symm_apply a, ← (𝔈).apply_symm_apply b, ← (𝔈).apply_symm_apply c]
-    simp only [cliffordMulCoord_apply, mul_assoc]
   -- bounds and supports
   obtain ⟨CΨ₀, hCΨ₀⟩ := hφs.isCompact.exists_bound_of_continuousOn hΨc.continuousOn
   obtain ⟨CΨ, hCΨdef⟩ : ∃ C, C = max CΨ₀ 0 := ⟨_, rfl⟩
@@ -1968,7 +1707,7 @@ theorem ae_eq_zero_of_integral_fundamentalSolution_mul_eq_zero
             · rw [hgx x hx, map_zero, norm_zero]
               rw [hDomdef]; dsimp only; rw [hgx x hx, norm_zero, zero_mul, mul_zero]
           have hK : (fun x => K (y, x)) = fun x => 𝕄 (Ψ y) (𝕄 (Ek (x - y)) (G x)) := by
-            funext x; rw [hKdef]; dsimp only; exact hassoc _ _ _
+            funext x; rw [hKdef]; dsimp only; exact cliffordMulCoord_assoc _ _ _
           obtain ⟨L, hLdef⟩ : ∃ L : EuclideanCliffordCoordinates (n + 1) →L[ℝ] EuclideanCliffordCoordinates (n + 1),
               L = 𝕄 (Ψ y) := ⟨_, rfl⟩
           have hL := L.integral_comp_comm hint
@@ -1989,6 +1728,23 @@ theorem ae_eq_zero_of_integral_fundamentalSolution_mul_eq_zero
             funext x; rw [hKdef]; dsimp only
             rw [hΨ0 y hyφ, map_zero, zero_apply, map_zero, zero_apply]
           rw [hK, MeasureTheory.integral_zero]
+
+/-- **A continuous function of compact support is determined by its Cauchy transform** [BDS82,
+17.11, p. 147], for functions: if `∫ E(y − x) g(x) dx = 0` for almost every `y`, then `g = 0`;
+the integrable case `ae_eq_zero_of_integral_fundamentalSolution_mul_eq_zero`, and continuity. -/
+theorem eq_zero_of_integral_fundamentalSolution_mul_eq_zero
+    {g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
+    (hg : Continuous (cliffordCoordinates g)) (hgs : HasCompactSupport g)
+    (h0 : ∀ᵐ y, ∫ x, cliffordCoordinates (fun x => fundamentalSolution (n + 1) (y - x) * g x) x =
+      0) :
+    g = 0 := by
+  have hae := ae_eq_zero_of_integral_fundamentalSolution_mul_eq_zero
+    (hg.integrable_of_hasCompactSupport (hgs.comp_left (map_zero 𝔈))) hgs h0
+  have heq : cliffordCoordinates g = 0 := (Continuous.ae_eq_iff_eq volume hg continuous_const).1 hae
+  funext x
+  have := congrFun heq x
+  rw [cliffordCoordinates_apply, Pi.zero_apply] at this
+  simpa using this
 
 /-- **A continuous function of compact support is determined by its right Cauchy transform** [BDS82, 17.11, p. 147],
 the case `μ ⋆ E = 0`: if `∫ g(x) E(y − x) dx = 0` for almost every `y`, then `g = 0`; by reversion from
@@ -2223,10 +1979,8 @@ theorem smoothRightDirac_integral_mul_fundamentalSolution_indicator (hn : 2 ≤ 
       ∀ x ∈ Ω, smoothRightDirac (fun x => (𝔈).symm
         (∫ y, cliffordCoordinates (fun y => Ω.indicator g y * fundamentalSolution (n + 1) (x - y)) y)) x = g x := by
   have hgc : ContDiffOn ℝ 1 (cliffordCoordinates g) Ω := hg
-  have hrg : CliffordContDiffOn 1 (smoothReverse g) Ω := by
-    unfold CliffordContDiffOn
-    rw [cliffordCoordinates_smoothReverse]
-    exact (reverseCoordEquiv (n + 1)).contDiff.comp_contDiffOn hgc
+  have hrg : CliffordContDiffOn 1 (smoothReverse g) Ω :=
+    CliffordContDiffOn.smoothReverse hgc
   have hrgi : MeasureTheory.Integrable (Ω.indicator (cliffordCoordinates (smoothReverse g))) := by
     have : Ω.indicator (cliffordCoordinates (smoothReverse g)) =
         fun y => (reverseCoordEquiv (n + 1) : EuclideanCliffordCoordinates (n + 1) →L[ℝ] _)
@@ -2268,9 +2022,7 @@ theorem smoothRightDirac_integral_mul_fundamentalSolution_indicator (hn : 2 ≤ 
     rw [hpt, CliffordAlgebra.reverse_reverse]
   have huc : CliffordContDiffOn 1 u Ω := by
     rw [hu]
-    unfold CliffordContDiffOn
-    rw [cliffordCoordinates_smoothReverse]
-    exact (reverseCoordEquiv (n + 1)).contDiff.comp_contDiffOn hTc
+    exact CliffordContDiffOn.smoothReverse hTc
   refine ⟨huc, fun x hx => ?_⟩
   have hd : DifferentiableAt ℝ (cliffordCoordinates u) x :=
     CliffordContDiffOn.differentiableAt huc hΩ hx
@@ -2353,6 +2105,53 @@ theorem cliffordCoordinates_eq_integral_fundamentalSolution_mul_smoothDirac_of_i
   simp only [cliffordCoordinates_apply, ← map_neg, ← neg_mul]
   congr 2
   rw [fundamentalSolution, fundamentalSolution, ← neg_sub x y, cauchyKernel_neg, smul_neg, neg_neg]
+
+/-- **The representation outside a compact set, with the cutoff chosen** [BDS82, 17.14, p. 149]:
+for `K ⊆ U` compact in open and `f` monogenic of class `C¹` off `K` with `f → 0` at infinity,
+there are a compact `H ⊆ U` and `Ψ = D((1 − φ) f)` continuous with support in `H`, `φ` a
+cutoff `1` near `K`, such that `f(x) = ∫ E(x − y) Ψ(y) dy` for `x ∉ H`. -/
+theorem exists_cliffordCoordinates_eq_integral_fundamentalSolution_mul (hn : 2 ≤ n + 1)
+    {K U : Set 𝕏} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) {f : 𝕏 → 𝔸}
+    (hf : CliffordContDiffOn 1 f Kᶜ) (hD : EqOn (CliffordAnalysis.smoothDirac f) 0 Kᶜ)
+    (hlim : Tendsto (cliffordCoordinates f) (cocompact _) (𝓝 0)) :
+    ∃ (H : Set 𝕏) (Ψ : 𝕏 → ℭ), IsCompact H ∧ H ⊆ U ∧ Continuous Ψ ∧ tsupport Ψ ⊆ H ∧
+      ∀ x ∉ H, cliffordCoordinates f x =
+        ∫ y, 𝕄 (cliffordCoordinates (fundamentalSolution (n + 1)) (x - y)) (Ψ y) := by
+  have hKo : IsOpen Kᶜ := hK.isClosed.isOpen_compl
+  -- the cutoff `ψ = 1 − φ`
+  obtain ⟨δ₁, hδ₁, -, φ, hφc, hφcpt, hφU, -, hφ1⟩ := exists_contDiff_cutoff hK hU hKU
+  set H := tsupport φ
+  have hH : IsCompact H := hφcpt.isCompact
+  have hKH : K ⊆ H := fun y hy => subset_tsupport φ (by
+    rw [Function.mem_support, hφ1 y (self_subset_thickening hδ₁ K hy)]; exact one_ne_zero)
+  have hψc := (contDiff_const (c := (1 : ℝ))).sub hφc
+  have hψ0 : ∀ y ∈ thickening δ₁ K, 1 - φ y = 0 := fun y hy => by rw [hφ1 y hy, sub_self]
+  have hψ1 : ∀ y ∉ H, 1 - φ y = 1 := fun y hy => by
+    rw [image_eq_zero_of_notMem_tsupport hy, sub_zero]
+  have hψK : tsupport (fun y => 1 - φ y) ⊆ Kᶜ := fun y hy hyK => by
+    refine (notMem_tsupport_iff_eventuallyEq.2 ?_) hy
+    filter_upwards [isOpen_thickening.mem_nhds (self_subset_thickening hδ₁ K hyK)] with z hz
+      using hψ0 z hz
+  -- `f` is smooth off `K`, and `ψ f` everywhere
+  obtain ⟨hfs, -⟩ := (smoothMonogenicOnNhd_iff_of_isOpen hKo).1
+    (smoothMonogenicOnNhd_of_cliffordContDiffOn_one hn hKo hf hD)
+  have hψf : CliffordSmoothOn (fun y => (1 - φ y) • f y) univ := by
+    rw [cliffordSmoothOn_iff]
+    exact (contDiff_infty.2 fun m => contDiff_cliffordCoordinates_smul_of_tsupport_subset hψc
+      hKo hψK (hfs.cliffordContDiffOn m)).contDiffOn
+  refine ⟨H, cliffordCoordinates (CliffordAnalysis.smoothDirac fun y => (1 - φ y) • f y), hH, hφU,
+    ?_, closure_minimal (fun y hy => by_contra fun hyH => hy ?_) hH.isClosed, fun x hx => ?_⟩
+  · rw [← continuousOn_univ]
+    exact (cliffordSmoothOn_iff.1 (hψf.smoothDirac isOpen_univ)).continuousOn
+  · have hev : (fun y => (1 - φ y) • f y) =ᶠ[𝓝 y] f := by
+      filter_upwards [hH.isClosed.isOpen_compl.mem_nhds hyH] with z hz
+      rw [hψ1 z hz, one_smul]
+    rw [cliffordCoordinates_apply, smoothDirac_congr_of_eventuallyEq hev,
+      hD (fun h => hyH (hKH h)), Pi.zero_apply, map_zero]
+  rw [cliffordCoordinates_eq_integral_fundamentalSolution_mul_smoothDirac_of_isCompact hK hH
+    isOpen_thickening (self_subset_thickening hδ₁ K) (hψc.of_le (by simp)) hψ0 hψ1 hf hD hlim hx]
+  refine integral_congr_ae (Eventually.of_forall fun y => ?_)
+  simp only [cliffordCoordinates_apply, cliffordMulCoord_apply]
 
 /-- **A `C¹` function monogenic outside a compact set and vanishing at infinity is `E ⋆ D f`** [BDS82, 17.17, p. 149]:
 for `f` of class `C¹` on `ℝ^{n+1}` with `D f = 0` off a compact `H` and `f → 0` at infinity,

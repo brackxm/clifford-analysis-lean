@@ -41,14 +41,14 @@ Here `zⱼ^{2k}` is the ambient power, which is also the CK power `zⱼ^{⊙2k} 
   [BDS82, 14.11]: the monogenic function whose restriction is the product of theirs; it is the
   only one (`eq_ckGaussian_of_zero_fst`), and so is each factor (`eq_ckGaussianFactor_of_zero_fst`).
 
-The source's `λ ∈ ℝ₀` and sign `±` are the real `c = ±λ²` here, which may be any real number
-(`c = 0` included). The library's CK product is defined on polynomials only (`ckProduct`); for the
-entire functions of 15.1 the product is taken in the sense of its definition [BDS82, 14.11], the
-CK extension of the product of the restrictions, and the identity
-`∏^⊙ⱼ exp(c zⱼ²) = ∑ₖ (cᵏ/k!) (∑ zⱼ²)^{k⊙}` holds term by term in the CK powers; the infinite CK
-product of the series is not formed. The remark that the function generalizes `e^{±λ²z²}`,
-`z ∈ ℂ`, and the right extensions are `Hardy/ElementaryFunctionsComplements.lean`. The CK extension of `e^{−|x|²/2} M` for an inner spherical monogenic
-`M` is in `CKSmooth/HermiteGenerating.lean` [DSS92, III.2.5].
+The source's `λ ∈ ℝ₀` and sign `±` are the real `c = ±λ²` here, which may be any real number (`c =
+0` included). The library's CK product is defined on polynomials only (`ckProduct`); for the entire
+functions of 15.1 the product is taken in the sense of its definition [BDS82, 14.11], the CK
+extension of the product of the restrictions, and the identity `∏^⊙ⱼ exp(c zⱼ²) = ∑ₖ (cᵏ/k!) (∑
+zⱼ²)^{k⊙}` holds term by term in the CK powers; the infinite CK product of the series is not formed.
+The remark that the function generalizes `e^{±λ²z²}`, `z ∈ ℂ`, and the right extensions are
+`Transform/ElementaryFunctionsComplements.lean`. The CK extension of `e^{−|x|²/2} M` for an inner
+spherical monogenic `M` is in `CKSmooth/HermiteGenerating.lean` [DSS92, III.2.5].
 
 See the reference key in `references.md`.
 -/
@@ -74,15 +74,6 @@ theorem ckProductPow_ckExtension {n : ℕ} (f : CliffordPolynomial n) (k : ℕ) 
   | zero => rw [ckProductPow, ckProductOne, pow_zero]
   | succ k ih => rw [ckProductPow, ih, ckProduct_ckExtension, pow_succ]
 
-/-- The CK extension commutes with finite sums (also in `CKSmooth/TaylorSpatial.lean`). -/
-private theorem ckExtension_finset_sum' {n : ℕ} {ι : Type*} (s : Finset ι)
-    (f : ι → CliffordPolynomial n) :
-    ckExtension (∑ i ∈ s, f i) = ∑ i ∈ s, ckExtension (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [ckExtension_zero]
-  | insert i s hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, ckExtension_add, ih]
-
 /-- **The sum of squares** `z₁^{⊙2} + ⋯ + zₙ^{⊙2}` [BDS82, 15.1, p. 116]. -/
 def ckSquareSum (n : ℕ) : CKPolynomial n :=
   ∑ j, ckFueterGeneratorPower j 2
@@ -91,7 +82,7 @@ def ckSquareSum (n : ℕ) : CKPolynomial n :=
 theorem ckSquareSum_eq_ckExtension (n : ℕ) :
     ckSquareSum n =
       ckExtension (CliffordPolynomial.tmul 1 (∑ j, MvPolynomial.X j ^ 2)) := by
-  rw [ckSquareSum, CliffordPolynomial.tmul, TensorProduct.tmul_sum, ckExtension_finset_sum']
+  rw [ckSquareSum, CliffordPolynomial.tmul, TensorProduct.tmul_sum, ckExtension_finset_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [ckFueterGeneratorPower_eq_monomial, ckFueterMonomial, MvPolynomial.X_pow_eq_monomial]
 
@@ -125,7 +116,7 @@ theorem ckProductPow_ckSquareSum (n k : ℕ) :
       ∑ β ∈ Finset.piAntidiag Finset.univ k,
         (Nat.multinomial Finset.univ β : ℝ) • ckFueterMonomial 1 (ckDoubleExponent β) := by
   rw [ckProductPow_ckSquareSum_eq_ckExtension, Finset.sum_pow_eq_sum_piAntidiag,
-    CliffordPolynomial.tmul, TensorProduct.tmul_sum, ckExtension_finset_sum']
+    CliffordPolynomial.tmul, TensorProduct.tmul_sum, ckExtension_finset_sum]
   refine Finset.sum_congr rfl fun β _ => ?_
   have hm : ∏ i, (MvPolynomial.X i ^ 2 : MvPolynomial (Fin n) ℝ) ^ β i =
       MvPolynomial.monomial (ckDoubleExponent β) 1 := by

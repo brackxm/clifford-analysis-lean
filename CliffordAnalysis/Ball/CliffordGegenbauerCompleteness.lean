@@ -302,14 +302,10 @@ theorem cliffordScalarCoord_gegenbauerInner (hn : 0 < n) {α : ℝ} (hα : -1 < 
       ∫ x, ballWeight α (euclideanNorm x) •
         cliffordScalarCoord n
           (cliffordConj (cliffordPolynomialRealize n P x) * cliffordPolynomialRealize n Q x) := by
-  set L' : EuclideanCliffordCoordinates n →L[ℝ] ℝ := LinearMap.toContinuousLinearMap
-    (cliffordScalarCoord n ∘ₗ (euclideanCliffordCoordinateEquiv n).symm.toLinearMap)
-  have h := L'.integral_comp_comm (integrable_ballTerm hn hα P Q)
-  rw [gegenbauerInner_eq]
-  change L' (∫ x, ballTerm α P Q x) = _
-  rw [← h]
+  have h := (scalarCoordL n).integral_comp_comm (integrable_ballTerm hn hα P Q)
+  rw [gegenbauerInner_eq, ← scalarCoordL_apply, LinearEquiv.apply_symm_apply, ← h]
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  simp [L', ballTerm]
+  simp [scalarCoordL, ballTerm]
 
 /-- **The inner product of `L²_α` on polynomials is the scalar part of the ball pairing**:
 `⟪P, Q⟫ = [⟨P, Q⟩_α]₀ = ∫_{B(1)} [P̄ Q]₀ (1 − |x|²)^α dx`. -/

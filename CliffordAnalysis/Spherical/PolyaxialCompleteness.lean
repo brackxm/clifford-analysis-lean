@@ -261,11 +261,6 @@ Clifford-valued pairing**: `⟪P|_S, Q|_S⟫ = [(P|_S, Q|_S)]₀ = ∫_S [P̄(ω
 theorem inner_biSphereRestrictL2 (P Q : CliffordPolynomial (a + b)) :
     inner ℝ (biSphereRestrictL2 a b P) (biSphereRestrictL2 a b Q) =
       cliffordScalarCoord (a + b) (biSphereInner (biSphereRestrict P) (biSphereRestrict Q)) := by
-  set L : EuclideanCliffordCoordinates (a + b) →L[ℝ] ℝ := LinearMap.toContinuousLinearMap
-    (cliffordScalarCoord (a + b) ∘ₗ (euclideanCliffordCoordinateEquiv (a + b)).symm.toLinearMap)
-    with hLdef
-  have hL : ∀ c, L (euclideanCliffordCoordinateEquiv (a + b) c) = cliffordScalarCoord (a + b) c :=
-    fun c => by simp [L]
   have hint : Integrable (fun q => euclideanCliffordCoordinateEquiv (a + b)
       (cliffordConj (biSphereRestrict P q) * biSphereRestrict Q q)) (biSphereMeasure a b) :=
     (continuous_biSphere_conjMul P Q).integrable_of_hasCompactSupport
@@ -273,19 +268,20 @@ theorem inner_biSphereRestrictL2 (P Q : CliffordPolynomial (a + b)) :
   rw [L2.inner_def]
   calc ∫ q, inner ℝ (biSphereRestrictL2 a b P q) (biSphereRestrictL2 a b Q q)
           ∂biSphereMeasure a b
-      = ∫ q, L (euclideanCliffordCoordinateEquiv (a + b)
+      = ∫ q, scalarCoordL (a + b) (euclideanCliffordCoordinateEquiv (a + b)
           (cliffordConj (biSphereRestrict P q) * biSphereRestrict Q q)) ∂biSphereMeasure a b := by
         refine integral_congr_ae ?_
         filter_upwards [biSphereContinuousL2_ae_eq (biSphereRestrictCoord a b P),
           biSphereContinuousL2_ae_eq (biSphereRestrictCoord a b Q)] with q h₁ h₂
         change inner ℝ (biSphereContinuousL2 a b (biSphereRestrictCoord a b P) q)
           (biSphereContinuousL2 a b (biSphereRestrictCoord a b Q) q) = _
-        rw [h₁, h₂, hL, biSphereRestrictCoord_apply, biSphereRestrictCoord_apply]
+        rw [h₁, h₂, scalarCoordL_apply, biSphereRestrictCoord_apply,
+          biSphereRestrictCoord_apply]
         exact inner_cliffordCoordinatesEuclideanEquiv_euclideanCliffordCoordinateEquiv _ _
-    _ = L (∫ q, euclideanCliffordCoordinateEquiv (a + b)
+    _ = scalarCoordL (a + b) (∫ q, euclideanCliffordCoordinateEquiv (a + b)
           (cliffordConj (biSphereRestrict P q) * biSphereRestrict Q q) ∂biSphereMeasure a b) :=
-        L.integral_comp_comm hint
-    _ = _ := by simp [L, biSphereInner]
+        (scalarCoordL (a + b)).integral_comp_comm hint
+    _ = _ := by simp [scalarCoordL, biSphereInner]
 
 /-! ## On `S` the radial factors are `1` -/
 

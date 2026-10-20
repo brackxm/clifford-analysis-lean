@@ -92,12 +92,12 @@ theorem spinActionLinear_smul_of_commute (s : spinGroup (euclideanQuadraticForm 
     spinActionLinear s (a • f) = a • spinActionLinear s f := by
   rw [spinActionLinear_apply, spinActionLinear_apply, map_smul, smul_smul, ha.eq, mul_smul]
 
-/-- For even `n`, every `s ∈ Spin(n)` commutes with `(1 + ε e_N)/2`. -/
-theorem commute_spinGroup_half_one_add_smul_euclideanPseudoscalar (hn : Even n)
+/-- Every `s ∈ Spin(n)` commutes with `(1 + ε e_N)/2`. -/
+theorem commute_spinGroup_half_one_add_smul_euclideanPseudoscalar
     (s : spinGroup (euclideanQuadraticForm n)) (ε : ℝ) :
     Commute (s : EuclideanCliffordAlgebra n) ((1 / 2 : ℝ) • (1 + ε • euclideanPseudoscalar n)) :=
   ((Commute.one_right _).add_right
-    ((commute_euclideanPseudoscalar_of_mem_even hn (spinGroup.mem_even s.2)).symm.smul_right
+    ((commute_euclideanPseudoscalar_of_mem_even (spinGroup.mem_even s.2)).symm.smul_right
       ε)).smul_right _
 
 /-- For even `n`, left multiplication by `(1 + ε e_N)/2` maps `M_k` into itself:
@@ -154,24 +154,16 @@ theorem exists_spin_invariant_rightSubmodule_ne_of_mod_four_eq_zero (hn : n % 4 
       smul_mem' := fun a f hf => ⟨(homogeneousMonogenicRightSubmodule n k).smul_mem a hf.1, by
         change q • polynomialRightMul a.unop f = 0
         rw [← polynomialRightMul_smul, hf.2, map_zero]⟩ }
-  have hη : (EuclideanSpace.single (⟨0, hnpos⟩ : Fin n) (1 : ℝ)) ∈ unitSphere n :=
-    mem_unitSphere_iff.2 (by simp)
-  set η : unitSphere n := ⟨_, hη⟩
-  obtain ⟨M, hM, hMK⟩ := exists_sphericalMonogenicKernel_eq hnpos k η
-  set c : ℝ := (Module.finrank ℝ (homogeneousMonogenicSubmodule n k) : ℝ) /
-    (2 ^ n * (sphereMeasure n).real Set.univ) with hcdef
-  have hc : c ≠ 0 := fun hc0 => sphericalMonogenicKernel_self_ne_zero hn3 k η (by
-    rw [sphericalMonogenicKernel_self hn3, ← hcdef, hc0, zero_smul])
+  obtain ⟨M, hM, η, c, hc, hMη⟩ := exists_mem_homogeneousMonogenic_sphereRestrict_eq_smul_one hn3 k
   have hLx : ∀ x : EuclideanCliffordAlgebra n, x ≠ 0 → x • M ≠ 0 :=
     fun x hx h0 => by
       have h := congrFun (congrArg (sphereRestrict n) h0) η
-      rw [sphereRestrict_smul_clifford, ← hMK, sphericalMonogenicKernel_self hn3, ← hcdef,
-        map_zero, Pi.zero_apply, mul_smul_comm, mul_one] at h
+      rw [sphereRestrict_smul_clifford, hMη, map_zero, Pi.zero_apply, mul_smul_comm, mul_one] at h
       exact hx ((smul_eq_zero.1 h).resolve_left hc)
   refine ⟨V, fun f hf => hf.1, fun s f hf =>
     ⟨spinActionLinear_mem_homogeneousMonogenicSubmodule s hf.1, by
       rw [← spinActionLinear_smul_of_commute s
-        (commute_spinGroup_half_one_add_smul_euclideanPseudoscalar he s (-1)), hf.2,
+        (commute_spinGroup_half_one_add_smul_euclideanPseudoscalar s (-1)), hf.2,
         map_zero]⟩, ?_, ?_⟩
   · intro hbot
     have hmem : p • M ∈ V :=

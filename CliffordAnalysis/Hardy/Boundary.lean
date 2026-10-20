@@ -605,7 +605,7 @@ theorem exists_monogenic_tendsto_of_mem_hardyOuterL2 (hn : 3 ≤ n) {f : Cliffor
     ((mem_homogeneousMonogenicSubmodule _).1 (hB k)).1
   have hhar : ∀ k, polynomialPosition (B k) ∈ homogeneousHarmonicSubmodule n (k + 1) := fun k =>
     (mem_homogeneousHarmonicSubmodule _).2 ⟨polynomialPosition_mem_homogeneous (hhomB k),
-      polynomialPosition_of_homogeneous_monogenic_harmonic (hB k)⟩
+      polynomialHarmonic_polynomialPosition (hB k)⟩
   set c : ℕ → ℝ := fun k => sphericalHarmonicSupConst n (k + 1) * ‖f‖
   have hc0 : ∀ k, 0 ≤ c k := fun k => mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)
   set T : ℕ → EuclideanPoint n → EuclideanCliffordAlgebra n := fun k y =>

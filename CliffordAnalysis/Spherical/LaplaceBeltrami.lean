@@ -232,11 +232,6 @@ private theorem polynomialAngular_smul (c : ℝ) (f : CliffordPolynomial n) :
     polynomialAngular (c • f) = c • polynomialAngular f := by
   rw [← polynomialAngularLinearMap_apply, ← polynomialAngularLinearMap_apply, map_smul]
 
-private theorem polynomialAngular_sub (f g : CliffordPolynomial n) :
-    polynomialAngular (f - g) = polynomialAngular f - polynomialAngular g := by
-  rw [← polynomialAngularLinearMap_apply, ← polynomialAngularLinearMap_apply,
-    ← polynomialAngularLinearMap_apply, map_sub]
-
 private theorem polynomialEuler_smul (c : ℝ) (f : CliffordPolynomial n) :
     polynomialEuler (c • f) = c • polynomialEuler f :=
   LinearMap.map_smul_of_tower polynomialEulerLinearMap c f

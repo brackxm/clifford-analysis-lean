@@ -34,7 +34,7 @@ theorem homogeneousMonogenicProjection_eq_fischerCoefficient_zero
   cases d with
   | zero =>
       have hfMono : f.1 ∈ homogeneousMonogenicSubmodule n 0 :=
-        homogeneous_degree_zero_monogenic f.2
+        mem_homogeneousMonogenicSubmodule_zero f.2
       let m : HomogeneousMonogenicPolynomial n 0 := ⟨f.1, hfMono⟩
       have hfHarm : PolynomialHarmonic f.1 := homogeneousMonogenic_harmonic m
       have hproj : homogeneousHarmonicProjection n 0 f.1 = f.1 :=

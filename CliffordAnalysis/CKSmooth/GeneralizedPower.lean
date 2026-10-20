@@ -11,38 +11,44 @@ import Mathlib.Analysis.Analytic.OfScalars
 /-!
 # Generalized powers
 
-For `α ∈ ℝ` and `Pₖ` a homogeneous monogenic polynomial of degree `k` in `x ∈ ℝⁿ`, the CK extensions of `|x|^α Pₖ(x)`,
-of `x |x|^α Pₖ(x)` and of `ω^α Pₖ(x)`, `ω^α = |x|^α (cos(πα/2) + ω sin(πα/2))`, `ω = x/|x|`, to `{(x₀, x) : |x₀| < |x|}`
-[DSS92, III.2.3, pp. 317–325]: the generalized power functions, monogenic for `∂₀ + D` and unique.
+For `α ∈ ℝ` and `Pₖ` a homogeneous monogenic polynomial of degree `k` in `x ∈ ℝⁿ`, the CK extensions
+of `|x|^α Pₖ(x)`, of `x |x|^α Pₖ(x)` and of `ω^α Pₖ(x)`, `ω^α = |x|^α (cos(πα/2) + ω sin(πα/2))`,
+`ω = x/|x|`, to `{(x₀, x) : |x₀| < |x|}` [DSS92, III.2.3, pp. 317–325]: the generalized power
+functions, monogenic for `∂₀ + D` and unique.
 
-* `AbsSummableOnUnit.hasDerivAt`, `AbsSummableOnUnit.contDiffOn` — real power series absolutely convergent on
-  `[0, 1)` are differentiated termwise and smooth on `(−1, 1)`.
-* `genPowCoeff`, `absSummableOnUnit_genPowCoeff` — the coefficients `Aₗ₊₁ = −(α − 2l)(ν + α − 2l − 2)/((2l + 1)(2l + 2)) Aₗ`,
-  by their recursion those of the hypergeometric series `₂F₁(−α/2, 1 − (ν + α)/2; 1/2; −t)`; the ratio test.
-* `genPow_ode_one`, `genPow_ode_two`, `genPow_ode_three`, `genPow_ode_four` — the equations they satisfy.
-* `axialCauchyRiemannOn_genPow`, `axialCauchyRiemannOn_genPowOuter` — **the inner and outer coefficient pairs satisfy
-  the axial Cauchy–Riemann system** `∂₀a = ν b + 2s ∂_s b`, `∂₀b = −2 ∂_s a` on `{0 < s, x₀² < s}`.
-* `smoothCKMonogenicOnNhd_innerGenPower`, `innerGenPower_zero_fst`, `eqOn_innerGenPower` — **the CK extension of
-  `|x|^α Pₖ(x)`** [DSS92, III.2.3, (2.9)], monogenic and unique; `…outerGenPower` — of `x |x|^α Pₖ(x)` [(2.10)].
-* `smoothCKMonogenicOnNhd_generalizedPower`, `generalizedPower_zero_fst`, `eqOn_generalizedPower` — **the
-  generalized power function `X_k^α Pₖ`, the CK extension of `ω^α Pₖ`** [DSS92, III.2.3, Theorem 2.3.1];
-  `eqOn_generalizedPower_axialDomain` — on the whole of `{|x₀| < |x|}` for `n ≥ 2`, connected
-  (`isPreconnected_axialDomain_genPowDomain`).
+* `AbsSummableOnUnit.hasDerivAt`, `AbsSummableOnUnit.contDiffOn` — real power series absolutely
+  convergent on `[0, 1)` are differentiated termwise and smooth on `(−1, 1)`.
+* `generalizedPowerCoeff`, `absSummableOnUnit_generalizedPowerCoeff` — the coefficients
+  `Aₗ₊₁ = −(α − 2l)(ν + α − 2l − 2)/((2l + 1)(2l + 2)) Aₗ`, by their recursion those of the
+  hypergeometric series `₂F₁(−α/2, 1 − (ν + α)/2; 1/2; −t)`; the ratio test.
+* `generalizedPower_ode_one`, `generalizedPower_ode_two`, `generalizedPower_ode_three`,
+  `generalizedPower_ode_four` — the equations they satisfy.
+* `axialCauchyRiemannOn_generalizedPower`, `axialCauchyRiemannOn_generalizedPowerOuter` — **the
+  inner and outer coefficient pairs satisfy the axial Cauchy–Riemann system**
+  `∂₀a = ν b + 2s ∂_s b`, `∂₀b = −2 ∂_s a` on `{0 < s, x₀² < s}`.
+* `smoothCKMonogenicOnNhd_innerGeneralizedPower`, `innerGeneralizedPower_zero_fst`,
+  `eqOn_innerGeneralizedPower` — **the CK extension of `|x|^α Pₖ(x)`** [DSS92, III.2.3, (2.9)],
+  monogenic and unique; `…outerGeneralizedPower` — of `x |x|^α Pₖ(x)` [(2.10)].
+* `smoothCKMonogenicOnNhd_generalizedPower`, `generalizedPower_zero_fst`, `eqOn_generalizedPower` —
+  **the generalized power function `X_k^α Pₖ`, the CK extension of `ω^α Pₖ`** [DSS92, III.2.3,
+  Theorem 2.3.1]; `eqOn_generalizedPower_axialDomain` — on the whole of `{|x₀| < |x|}` for `n ≥ 2`,
+  connected (`isPreconnected_axialDomain_generalizedPowerDomain`).
 
 ## The argument
 
-With `F = (a(x₀, |x|²) + x b(x₀, |x|²)) Pₖ`, monogenicity is the axial Cauchy–Riemann system of weight `n + 2k` for
-`(a, b)` (`smoothCKMonogenicOnNhd_smoothAxialMul`, `Axial/FueterSceLocal.lean`). For the inner functions,
-`a = s^{α/2} g(x₀²/s)`, `b = x₀ s^{α/2 − 1} h(x₀²/s)`, the system becomes `h + 2t h' = −α g + 2t g'` and
-`2g' = (ν + α − 2) h − 2t h'`, solved by power series with `g(0) = 1`; for the outer ones,
-`a = x₀ s^{α/2} C(x₀²/s)`, `b = s^{α/2} g(x₀²/s)`, with the parameters shifted. Both series converge for `|t| < 1`,
-that is `|x₀| < |x|`. The extension is unique by harmonic unique continuation from `x₀ = 0` (`CKSmooth/Harmonic.lean`).
+With `F = (a(x₀, |x|²) + x b(x₀, |x|²)) Pₖ`, monogenicity is the axial Cauchy–Riemann system of
+weight `n + 2k` for `(a, b)` (`smoothCKMonogenicOnNhd_smoothAxialMul`, `Axial/FueterSceLocal.lean`).
+For the inner functions, `a = s^{α/2} g(x₀²/s)`, `b = x₀ s^{α/2 − 1} h(x₀²/s)`, the system becomes
+`h + 2t h' = −α g + 2t g'` and `2g' = (ν + α − 2) h − 2t h'`, solved by power series with
+`g(0) = 1`; for the outer ones, `a = x₀ s^{α/2} C(x₀²/s)`, `b = s^{α/2} g(x₀²/s)`, with the
+parameters shifted. Both series converge for `|t| < 1`, that is `|x₀| < |x|`. The extension is
+unique by harmonic unique continuation from `x₀ = 0` (`CKSmooth/Harmonic.lean`).
 
-The recursion has no poles, so `α` is unrestricted; the source's closed form through Γ-functions excludes the
-parameters for which the hypergeometric series breaks off, and treats them separately. The source's `Pₖ` is
-complex-valued; here `Pₖ` is `Cl_{0,n}`-valued and `ω^α` the real branch (2.7). Theorem 2.3.3 (the monogenic functions
-homogeneous of degree `α` generated by these): `Hardy/GenPowerExpansion.lean`; Remarks 2.3.2 (3)–(4):
-`Hardy/GenPowerKelvin.lean`.
+The recursion has no poles, so `α` is unrestricted; the source's closed form through Γ-functions
+excludes the parameters for which the hypergeometric series breaks off, and treats them separately.
+The source's `Pₖ` is complex-valued; here `Pₖ` is `Cl_{0,n}`-valued and `ω^α` the real branch (2.7).
+Theorem 2.3.3 (the monogenic functions homogeneous of degree `α` generated by these):
+`GeneralizedPower/Expansion.lean`; Remarks 2.3.2 (3)–(4): `GeneralizedPower/Kelvin.lean`.
 
 See the reference key in `references.md`.
 -/
@@ -91,7 +97,8 @@ theorem AbsSummableOnUnit.summable_natCast_mul (hc : AbsSummableOnUnit c) {r : �
         mul_le_mul_of_nonneg_right hle (by positivity)
 
 /-- The termwise derivative is summable inside the unit interval. -/
-theorem AbsSummableOnUnit.summable_deriv (hc : AbsSummableOnUnit c) {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) :
+theorem AbsSummableOnUnit.summable_deriv (hc : AbsSummableOnUnit c) {r : ℝ} (hr0 : 0 < r)
+    (hr1 : r < 1) :
     Summable fun l : ℕ => (l : ℝ) * |c l| * r ^ (l - 1) := by
   refine ((hc.summable_natCast_mul hr0.le hr1).div_const r).congr fun l => ?_
   rcases l with _ | m
@@ -106,7 +113,8 @@ theorem AbsSummableOnUnit.hasDerivAt (hc : AbsSummableOnUnit c) {t : ℝ} (ht : 
   have hr1 : r < 1 := by rw [hr]; linarith
   have htr : |t| < r := by rw [hr]; linarith
   refine hasDerivAt_tsum_of_isPreconnected (hc.summable_deriv hr0 hr1) isOpen_Ioo isPreconnected_Ioo
-    (g := fun l y => c l * y ^ l) (g' := fun (l : ℕ) y => (l : ℝ) * c l * y ^ (l - 1)) (t := Ioo (-r) r)
+    (g := fun l y => c l * y ^ l) (g' := fun (l : ℕ) y => (l : ℝ) * c l * y ^ (l - 1))
+        (t := Ioo (-r) r)
     (fun l y _ => by
       have := (hasDerivAt_pow l y).const_mul (c l)
       convert this using 1; ring)
@@ -140,7 +148,8 @@ theorem mul_tsum_natCast_mul_pow_sub_one (c : ℕ → ℝ) (t : ℝ) :
   · rw [Nat.add_sub_cancel, pow_succ]; ring
 
 /-- The sum is smooth on `(−1, 1)`: it is the sum of a power series of radius at least `1`. -/
-theorem AbsSummableOnUnit.contDiffOn (hc : AbsSummableOnUnit c) : ContDiffOn ℝ ∞ (realPowerSeries c) (Ioo (-1) 1) := by
+theorem AbsSummableOnUnit.contDiffOn (hc : AbsSummableOnUnit c) : ContDiffOn ℝ ∞ (realPowerSeries c)
+    (Ioo (-1) 1) := by
   set p := FormalMultilinearSeries.ofScalars ℝ c
   have hrad : (1 : ℝ≥0∞) ≤ p.radius := by
     refine ENNReal.le_of_forall_nnreal_lt fun r hr => p.le_radius_of_summable_norm ?_
@@ -149,7 +158,8 @@ theorem AbsSummableOnUnit.contDiffOn (hc : AbsSummableOnUnit c) : ContDiffOn ℝ
   have hp := p.hasFPowerSeriesOnBall (lt_of_lt_of_le one_pos hrad)
   have heq : realPowerSeries c = p.sum := by
     funext t
-    rw [realPowerSeries, ← FormalMultilinearSeries.ofScalarsSum, FormalMultilinearSeries.ofScalars_sum_eq]
+    rw [realPowerSeries, ← FormalMultilinearSeries.ofScalarsSum,
+        FormalMultilinearSeries.ofScalars_sum_eq]
     rfl
   intro t ht
   refine (ContDiffAt.contDiffWithinAt ?_)
@@ -157,7 +167,8 @@ theorem AbsSummableOnUnit.contDiffOn (hc : AbsSummableOnUnit c) : ContDiffOn ℝ
   refine (hp.analyticAt_of_mem ?_).contDiffAt
   rw [Metric.mem_eball, edist_zero_right]
   refine lt_of_lt_of_le ?_ hrad
-  rw [enorm_eq_nnnorm, ENNReal.coe_lt_one_iff, ← NNReal.coe_lt_coe, coe_nnnorm, Real.norm_eq_abs, NNReal.coe_one]
+  rw [enorm_eq_nnnorm, ENNReal.coe_lt_one_iff, ← NNReal.coe_lt_coe, coe_nnnorm, Real.norm_eq_abs,
+      NNReal.coe_one]
   exact abs_lt.2 ⟨ht.1, ht.2⟩
 
 end PowerSeries
@@ -170,29 +181,34 @@ variable (α ν : ℝ)
 
 /-- The coefficients `Aₗ` of `a(x₀, s) = s^{α/2} ∑ₗ Aₗ (x₀²/s)ˡ`: `A₀ = 1`,
 `Aₗ₊₁ = −(α − 2l)(ν + α − 2l − 2)/((2l + 1)(2l + 2)) Aₗ`, a hypergeometric series in `−x₀²/s`. -/
-def genPowCoeff : ℕ → ℝ
+def generalizedPowerCoeff : ℕ → ℝ
   | 0 => 1
-  | l + 1 => -((α - 2 * l) * (ν + α - 2 * l - 2)) / ((2 * l + 1) * (2 * l + 2)) * genPowCoeff l
+  | l + 1 => -((α - 2 * l) * (ν + α - 2 * l - 2)) / ((2 * l + 1) * (2 * l + 2)) *
+      generalizedPowerCoeff l
 
 /-- The coefficients `Bₗ = −(α − 2l)/(2l + 1) Aₗ` of `b(x₀, s) = x₀ s^{α/2 − 1} ∑ₗ Bₗ (x₀²/s)ˡ`. -/
-def genPowCoeffB (l : ℕ) : ℝ := -(α - 2 * l) / (2 * l + 1) * genPowCoeff α ν l
+def generalizedPowerCoeffB (l : ℕ) : ℝ := -(α - 2 * l) / (2 * l + 1) * generalizedPowerCoeff α ν l
 
 /-- `A₀ = 1`. -/
-theorem genPowCoeff_zero : genPowCoeff α ν 0 = 1 := rfl
+theorem generalizedPowerCoeff_zero : generalizedPowerCoeff α ν 0 = 1 := rfl
 
 /-- The recursion of the `Aₗ`. -/
-theorem genPowCoeff_succ (l : ℕ) : genPowCoeff α ν (l + 1) =
-    -((α - 2 * l) * (ν + α - 2 * l - 2)) / ((2 * l + 1) * (2 * l + 2)) * genPowCoeff α ν l := rfl
+theorem generalizedPowerCoeff_succ (l : ℕ) : generalizedPowerCoeff α ν (l + 1) =
+    -((α - 2 * l) * (ν + α - 2 * l - 2)) / ((2 * l + 1) * (2 * l + 2)) *
+        generalizedPowerCoeff α ν l := rfl
 
-/-- **The ratio test**: `|Aₗ₊₁| s ≤ (1 + s)/2 · |Aₗ|` for large `l`, so `∑ₗ |Aₗ| sˡ < ∞` for `0 ≤ s < 1`. -/
-theorem absSummableOnUnit_genPowCoeff : AbsSummableOnUnit (genPowCoeff α ν) := by
+/-- **The ratio test**: `|Aₗ₊₁| s ≤ (1 + s)/2 · |Aₗ|` for large `l`, so `∑ₗ |Aₗ| sˡ < ∞` for
+`0 ≤ s < 1`. -/
+theorem absSummableOnUnit_generalizedPowerCoeff : AbsSummableOnUnit
+    (generalizedPowerCoeff α ν) := by
   intro s hs0 hs1
   set A := |α|
   set B := |ν + α - 2|
   set d := (1 - s) / 2
   have hd : 0 < d := by simp only [d]; linarith
   obtain ⟨N, hN⟩ : ∃ N : ℕ, (2 * (A + B) + A * B + 1) / (4 * d) + 1 ≤ N :=
-    ⟨⌈(2 * (A + B) + A * B + 1) / (4 * d)⌉₊ + 1, by push_cast; linarith [Nat.le_ceil ((2 * (A + B) + A * B + 1) / (4 * d))]⟩
+    ⟨⌈(2 * (A + B) + A * B + 1) / (4 * d)⌉₊ + 1,
+        by push_cast; linarith [Nat.le_ceil ((2 * (A + B) + A * B + 1) / (4 * d))]⟩
   refine summable_of_ratio_norm_eventually_le (r := (1 + s) / 2) (by linarith) ?_
   rw [eventually_atTop]
   refine ⟨N, fun l hl => ?_⟩
@@ -203,7 +219,8 @@ theorem absSummableOnUnit_genPowCoeff : AbsSummableOnUnit (genPowCoeff α ν) :=
     have : (0 : ℝ) ≤ (2 * (A + B) + A * B + 1) / (4 * d) := by positivity
     linarith
   have h4 : 2 * (A + B) + A * B + 1 ≤ 4 * d * l := by
-    have := (div_le_iff₀ (by positivity : (0 : ℝ) < 4 * d)).1 (show (2 * (A + B) + A * B + 1) / (4 * d) ≤ l by linarith)
+    have := (div_le_iff₀ (by positivity : (0 : ℝ) < 4 * d)).1
+        (show (2 * (A + B) + A * B + 1) / (4 * d) ≤ l by linarith)
     linarith
   have hα : |α - 2 * l| ≤ 2 * l + A := by
     refine (abs_sub _ _).trans ?_
@@ -226,20 +243,23 @@ theorem absSummableOnUnit_genPowCoeff : AbsSummableOnUnit (genPowCoeff α ν) :=
     nlinarith
   have hden : (0 : ℝ) < (2 * l + 1) * (2 * l + 2) := by positivity
   rw [Real.norm_of_nonneg (by positivity), Real.norm_of_nonneg (by positivity),
-    genPowCoeff_succ, abs_mul, abs_div, abs_neg, abs_mul, abs_of_pos hden, pow_succ]
-  have hc0 := abs_nonneg (genPowCoeff α ν l)
+    generalizedPowerCoeff_succ, abs_mul, abs_div, abs_neg, abs_mul, abs_of_pos hden, pow_succ]
+  have hc0 := abs_nonneg (generalizedPowerCoeff α ν l)
   have hsl := pow_nonneg hs0 l
-  calc |α - 2 * ↑l| * |ν + α - 2 * ↑l - 2| / ((2 * ↑l + 1) * (2 * ↑l + 2)) * |genPowCoeff α ν l| * (s ^ l * s)
+  calc |α - 2 * ↑l| * |ν + α - 2 * ↑l - 2| / ((2 * ↑l + 1) * (2 * ↑l + 2)) *
+      |generalizedPowerCoeff α ν l| * (s ^ l * s)
       = (|α - 2 * ↑l| * |ν + α - 2 * ↑l - 2| * s) / ((2 * ↑l + 1) * (2 * ↑l + 2)) *
-          (|genPowCoeff α ν l| * s ^ l) := by ring
-    _ ≤ (1 + s) / 2 * (|genPowCoeff α ν l| * s ^ l) := by
+          (|generalizedPowerCoeff α ν l| * s ^ l) := by ring
+    _ ≤ (1 + s) / 2 * (|generalizedPowerCoeff α ν l| * s ^ l) := by
       refine mul_le_mul_of_nonneg_right ?_ (by positivity)
       rw [div_le_iff₀ hden]
       exact (mul_le_mul_of_nonneg_right hprod hs0).trans hpoly
 
 /-- `|Bₗ| ≤ (|α| + 1)|Aₗ|`. -/
-theorem abs_genPowCoeffB_le (l : ℕ) : |genPowCoeffB α ν l| ≤ (|α| + 1) * |genPowCoeff α ν l| := by
-  rw [genPowCoeffB, abs_mul, abs_div, abs_neg, abs_of_pos (by positivity : (0 : ℝ) < 2 * l + 1)]
+theorem abs_generalizedPowerCoeffB_le (l : ℕ) : |generalizedPowerCoeffB α ν l| ≤
+    (|α| + 1) * |generalizedPowerCoeff α ν l| := by
+  rw [generalizedPowerCoeffB, abs_mul, abs_div, abs_neg,
+      abs_of_pos (by positivity : (0 : ℝ) < 2 * l + 1)]
   refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
   rw [div_le_iff₀ (by positivity)]
   have : |α - 2 * l| ≤ |α| + 2 * l := by
@@ -247,16 +267,16 @@ theorem abs_genPowCoeffB_le (l : ℕ) : |genPowCoeffB α ν l| ≤ (|α| + 1) * 
   nlinarith [abs_nonneg α, (Nat.cast_nonneg l : (0 : ℝ) ≤ l)]
 
 /-- `∑ₗ |Bₗ| sˡ < ∞` for `0 ≤ s < 1`. -/
-theorem absSummableOnUnit_genPowCoeffB : AbsSummableOnUnit (genPowCoeffB α ν) := fun s hs0 hs1 =>
+theorem absSummableOnUnit_generalizedPowerCoeffB : AbsSummableOnUnit (generalizedPowerCoeffB α ν) :=
+    fun s hs0 hs1 =>
   Summable.of_nonneg_of_le (fun l => by positivity)
-    (fun l => mul_le_mul_of_nonneg_right (abs_genPowCoeffB_le α ν l) (pow_nonneg hs0 l))
-    (((absSummableOnUnit_genPowCoeff α ν) s hs0 hs1).mul_left (|α| + 1) |>.congr fun l => by ring)
+    (fun l => mul_le_mul_of_nonneg_right (abs_generalizedPowerCoeffB_le α ν l) (pow_nonneg hs0 l))
+    (((absSummableOnUnit_generalizedPowerCoeff α ν) s hs0 hs1).mul_left (|α| + 1) |>.congr fun l =>
+        by ring)
 
-/-- The derivative of `g = ∑ Aₗ tˡ`. -/
-abbrev genPowG' (t : ℝ) : ℝ := ∑' l : ℕ, (l : ℝ) * genPowCoeff α ν l * t ^ (l - 1)
-
-/-- The derivative of `h = ∑ Bₗ tˡ`. -/
-abbrev genPowH' (t : ℝ) : ℝ := ∑' l : ℕ, (l : ℝ) * genPowCoeffB α ν l * t ^ (l - 1)
+/-- The termwise derivative `∑ₗ l cₗ tˡ⁻¹` of `realPowerSeries c`: `g'` for `c = Aₗ`, `h'` for
+`c = Bₗ`, `C'` for `c = Cₗ`. -/
+abbrev realPowerSeriesDeriv (c : ℕ → ℝ) (t : ℝ) : ℝ := ∑' l : ℕ, (l : ℝ) * c l * t ^ (l - 1)
 
 /-- `∑ₗ l cₗ tˡ` converges on `(−1, 1)`. -/
 theorem summable_natCast_mul_pow {c : ℕ → ℝ} (hc : AbsSummableOnUnit c) {t : ℝ} (ht : |t| < 1) :
@@ -265,39 +285,47 @@ theorem summable_natCast_mul_pow {c : ℕ → ℝ} (hc : AbsSummableOnUnit c) {t
     rw [Real.norm_eq_abs, abs_mul, abs_mul, Nat.abs_cast, abs_pow]
 
 /-- **The first equation**, `h + 2t h' = −α g + 2t g'`. -/
-theorem genPow_ode_one {t : ℝ} (ht : |t| < 1) :
-    realPowerSeries (genPowCoeffB α ν) t + 2 * (t * genPowH' α ν t) =
-      -α * realPowerSeries (genPowCoeff α ν) t + 2 * (t * genPowG' α ν t) := by
-  have hA := absSummableOnUnit_genPowCoeff α ν
-  have hB := absSummableOnUnit_genPowCoeffB α ν
-  simp only [genPowG', genPowH', mul_tsum_natCast_mul_pow_sub_one, realPowerSeries]
+theorem generalizedPower_ode_one {t : ℝ} (ht : |t| < 1) :
+    realPowerSeries (generalizedPowerCoeffB α ν) t + 2 *
+        (t * realPowerSeriesDeriv (generalizedPowerCoeffB α ν) t) =
+      -α * realPowerSeries (generalizedPowerCoeff α ν) t + 2 *
+          (t * realPowerSeriesDeriv (generalizedPowerCoeff α ν) t) := by
+  have hA := absSummableOnUnit_generalizedPowerCoeff α ν
+  have hB := absSummableOnUnit_generalizedPowerCoeffB α ν
+  simp only [realPowerSeriesDeriv, mul_tsum_natCast_mul_pow_sub_one, realPowerSeries]
   rw [← tsum_mul_left, ← tsum_mul_left, ← tsum_mul_left, ← (hB.summable ht).tsum_add
     ((summable_natCast_mul_pow hB ht).mul_left 2), ← ((hA.summable ht).mul_left (-α)).tsum_add
     ((summable_natCast_mul_pow hA ht).mul_left 2)]
   refine tsum_congr fun l => ?_
-  rw [genPowCoeffB]
+  rw [generalizedPowerCoeffB]
   field_simp
   ring
 
 /-- **The second equation**, `2g' = (ν + α − 2) h − 2t h'`. -/
-theorem genPow_ode_two {t : ℝ} (ht : |t| < 1) :
-    2 * genPowG' α ν t = (ν + α - 2) * realPowerSeries (genPowCoeffB α ν) t - 2 * (t * genPowH' α ν t) := by
-  have hA := absSummableOnUnit_genPowCoeff α ν
-  have hB := absSummableOnUnit_genPowCoeffB α ν
-  simp only [genPowG', genPowH', mul_tsum_natCast_mul_pow_sub_one, realPowerSeries]
+theorem generalizedPower_ode_two {t : ℝ} (ht : |t| < 1) :
+    2 * realPowerSeriesDeriv (generalizedPowerCoeff α ν) t = (ν + α - 2) *
+        realPowerSeries (generalizedPowerCoeffB α ν) t - 2 *
+            (t * realPowerSeriesDeriv (generalizedPowerCoeffB α ν) t) := by
+  have hA := absSummableOnUnit_generalizedPowerCoeff α ν
+  have hB := absSummableOnUnit_generalizedPowerCoeffB α ν
+  simp only [realPowerSeriesDeriv, mul_tsum_natCast_mul_pow_sub_one, realPowerSeries]
   rw [hA.tsum_deriv_eq ht, ← tsum_mul_left, ← tsum_mul_left, ← tsum_mul_left,
-    ← ((hB.summable ht).mul_left (ν + α - 2)).tsum_sub ((summable_natCast_mul_pow hB ht).mul_left 2)]
+    ← ((hB.summable ht).mul_left (ν + α - 2)).tsum_sub
+        ((summable_natCast_mul_pow hB ht).mul_left 2)]
   refine tsum_congr fun l => ?_
-  rw [genPowCoeff_succ, genPowCoeffB]
+  rw [generalizedPowerCoeff_succ, generalizedPowerCoeffB]
   field_simp
   ring
 
-/-- The coefficients `Cₗ = (ν + α − 2 − 2l)/(2l + 1) Aₗ` of the odd part of the outer power functions. -/
-def genPowCoeffC (l : ℕ) : ℝ := (ν + α - 2 - 2 * l) / (2 * l + 1) * genPowCoeff α ν l
+/-- The coefficients `Cₗ = (ν + α − 2 − 2l)/(2l + 1) Aₗ` of the odd part of the outer power
+functions. -/
+def generalizedPowerCoeffC (l : ℕ) : ℝ := (ν + α - 2 - 2 * l) / (2 * l + 1) *
+    generalizedPowerCoeff α ν l
 
 /-- `|Cₗ| ≤ (|ν + α − 2| + 1)|Aₗ|`. -/
-theorem abs_genPowCoeffC_le (l : ℕ) : |genPowCoeffC α ν l| ≤ (|ν + α - 2| + 1) * |genPowCoeff α ν l| := by
-  rw [genPowCoeffC, abs_mul, abs_div, abs_of_pos (by positivity : (0 : ℝ) < 2 * l + 1)]
+theorem abs_generalizedPowerCoeffC_le (l : ℕ) : |generalizedPowerCoeffC α ν l| ≤ (|ν + α - 2| + 1) *
+    |generalizedPowerCoeff α ν l| := by
+  rw [generalizedPowerCoeffC, abs_mul, abs_div, abs_of_pos (by positivity : (0 : ℝ) < 2 * l + 1)]
   refine mul_le_mul_of_nonneg_right ?_ (abs_nonneg _)
   rw [div_le_iff₀ (by positivity)]
   have : |ν + α - 2 - 2 * l| ≤ |ν + α - 2| + 2 * l := by
@@ -305,39 +333,43 @@ theorem abs_genPowCoeffC_le (l : ℕ) : |genPowCoeffC α ν l| ≤ (|ν + α - 2
   nlinarith [abs_nonneg (ν + α - 2), (Nat.cast_nonneg l : (0 : ℝ) ≤ l)]
 
 /-- `∑ₗ |Cₗ| sˡ < ∞` for `0 ≤ s < 1`. -/
-theorem absSummableOnUnit_genPowCoeffC : AbsSummableOnUnit (genPowCoeffC α ν) := fun s hs0 hs1 =>
+theorem absSummableOnUnit_generalizedPowerCoeffC : AbsSummableOnUnit (generalizedPowerCoeffC α ν) :=
+    fun s hs0 hs1 =>
   Summable.of_nonneg_of_le (fun l => by positivity)
-    (fun l => mul_le_mul_of_nonneg_right (abs_genPowCoeffC_le α ν l) (pow_nonneg hs0 l))
-    (((absSummableOnUnit_genPowCoeff α ν) s hs0 hs1).mul_left (|ν + α - 2| + 1) |>.congr fun l => by ring)
-
-/-- The derivative of `C = ∑ Cₗ tˡ`. -/
-abbrev genPowC' (t : ℝ) : ℝ := ∑' l : ℕ, (l : ℝ) * genPowCoeffC α ν l * t ^ (l - 1)
+    (fun l => mul_le_mul_of_nonneg_right (abs_generalizedPowerCoeffC_le α ν l) (pow_nonneg hs0 l))
+    (((absSummableOnUnit_generalizedPowerCoeff α ν) s hs0 hs1).mul_left (|ν + α - 2| + 1)
+        |>.congr fun l => by ring)
 
 /-- **The first equation of the outer functions**, `C + 2t C' = (ν + α − 2) g − 2t g'`. -/
-theorem genPow_ode_three {t : ℝ} (ht : |t| < 1) :
-    realPowerSeries (genPowCoeffC α ν) t + 2 * (t * genPowC' α ν t) =
-      (ν + α - 2) * realPowerSeries (genPowCoeff α ν) t - 2 * (t * genPowG' α ν t) := by
-  have hA := absSummableOnUnit_genPowCoeff α ν
-  have hC := absSummableOnUnit_genPowCoeffC α ν
-  simp only [genPowG', genPowC', mul_tsum_natCast_mul_pow_sub_one, realPowerSeries]
+theorem generalizedPower_ode_three {t : ℝ} (ht : |t| < 1) :
+    realPowerSeries (generalizedPowerCoeffC α ν) t + 2 *
+        (t * realPowerSeriesDeriv (generalizedPowerCoeffC α ν) t) =
+      (ν + α - 2) * realPowerSeries (generalizedPowerCoeff α ν) t - 2 *
+          (t * realPowerSeriesDeriv (generalizedPowerCoeff α ν) t) := by
+  have hA := absSummableOnUnit_generalizedPowerCoeff α ν
+  have hC := absSummableOnUnit_generalizedPowerCoeffC α ν
+  simp only [realPowerSeriesDeriv, mul_tsum_natCast_mul_pow_sub_one, realPowerSeries]
   rw [← tsum_mul_left, ← tsum_mul_left, ← tsum_mul_left, ← (hC.summable ht).tsum_add
-    ((summable_natCast_mul_pow hC ht).mul_left 2), ← ((hA.summable ht).mul_left (ν + α - 2)).tsum_sub
+    ((summable_natCast_mul_pow hC ht).mul_left 2), ←
+        ((hA.summable ht).mul_left (ν + α - 2)).tsum_sub
     ((summable_natCast_mul_pow hA ht).mul_left 2)]
   refine tsum_congr fun l => ?_
-  rw [genPowCoeffC]
+  rw [generalizedPowerCoeffC]
   field_simp
   ring
 
 /-- **The second equation of the outer functions**, `2g' = −α C + 2t C'`. -/
-theorem genPow_ode_four {t : ℝ} (ht : |t| < 1) :
-    2 * genPowG' α ν t = -α * realPowerSeries (genPowCoeffC α ν) t + 2 * (t * genPowC' α ν t) := by
-  have hA := absSummableOnUnit_genPowCoeff α ν
-  have hC := absSummableOnUnit_genPowCoeffC α ν
-  simp only [genPowG', genPowC', mul_tsum_natCast_mul_pow_sub_one, realPowerSeries]
+theorem generalizedPower_ode_four {t : ℝ} (ht : |t| < 1) :
+    2 * realPowerSeriesDeriv (generalizedPowerCoeff α ν) t = -α *
+        realPowerSeries (generalizedPowerCoeffC α ν) t + 2 *
+            (t * realPowerSeriesDeriv (generalizedPowerCoeffC α ν) t) := by
+  have hA := absSummableOnUnit_generalizedPowerCoeff α ν
+  have hC := absSummableOnUnit_generalizedPowerCoeffC α ν
+  simp only [realPowerSeriesDeriv, mul_tsum_natCast_mul_pow_sub_one, realPowerSeries]
   rw [hA.tsum_deriv_eq ht, ← tsum_mul_left, ← tsum_mul_left, ← tsum_mul_left,
     ← ((hC.summable ht).mul_left (-α)).tsum_add ((summable_natCast_mul_pow hC ht).mul_left 2)]
   refine tsum_congr fun l => ?_
-  rw [genPowCoeff_succ, genPowCoeffC]
+  rw [generalizedPowerCoeff_succ, generalizedPowerCoeffC]
   field_simp
   ring
 
@@ -350,204 +382,229 @@ section CoefficientFunctions
 variable (α ν : ℝ)
 
 /-- The domain `{(x₀, s) : 0 < s, x₀² < s}` of the coefficients: `|x₀| < |x|` off the axis. -/
-def genPowDomain : Set (ℝ × ℝ) := {q | 0 < q.2 ∧ q.1 ^ 2 < q.2}
+def generalizedPowerDomain : Set (ℝ × ℝ) := {q | 0 < q.2 ∧ q.1 ^ 2 < q.2}
 
 /-- `a(x₀, s) = s^{α/2} ∑ₗ Aₗ (x₀²/s)ˡ`. -/
-def genPowA (q : ℝ × ℝ) : ℝ := q.2 ^ (α / 2) * realPowerSeries (genPowCoeff α ν) (q.1 ^ 2 / q.2)
+def generalizedPowerA (q : ℝ × ℝ) : ℝ := q.2 ^ (α / 2) *
+    realPowerSeries (generalizedPowerCoeff α ν) (q.1 ^ 2 / q.2)
 
 /-- `b(x₀, s) = x₀ s^{α/2 − 1} ∑ₗ Bₗ (x₀²/s)ˡ`. -/
-def genPowB (q : ℝ × ℝ) : ℝ := q.1 * q.2 ^ (α / 2 - 1) * realPowerSeries (genPowCoeffB α ν) (q.1 ^ 2 / q.2)
+def generalizedPowerB (q : ℝ × ℝ) : ℝ := q.1 * q.2 ^ (α / 2 - 1) * realPowerSeries
+    (generalizedPowerCoeffB α ν) (q.1 ^ 2 / q.2)
 
 /-- The domain is open. -/
-theorem isOpen_genPowDomain : IsOpen genPowDomain :=
-  (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt (continuous_fst.pow 2) continuous_snd)
+theorem isOpen_generalizedPowerDomain : IsOpen generalizedPowerDomain :=
+  (isOpen_lt continuous_const continuous_snd).inter
+      (isOpen_lt (continuous_fst.pow 2) continuous_snd)
 
 /-- On the domain, `0 ≤ x₀²/s < 1`. -/
-theorem abs_div_lt_one_of_mem_genPowDomain {q : ℝ × ℝ} (hq : q ∈ genPowDomain) : |q.1 ^ 2 / q.2| < 1 := by
+theorem abs_div_lt_one_of_mem_generalizedPowerDomain {q : ℝ × ℝ}
+    (hq : q ∈ generalizedPowerDomain) : |q.1 ^ 2 / q.2| < 1 := by
   rw [abs_of_nonneg (div_nonneg (sq_nonneg _) hq.1.le), div_lt_one hq.1]
   exact hq.2
 
 /-- `(x₀, s) ↦ ∑ₗ cₗ (x₀²/s)ˡ` is smooth on the domain. -/
 theorem contDiffOn_realPowerSeries_comp {c : ℕ → ℝ} (hc : AbsSummableOnUnit c) :
-    ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => realPowerSeries c (q.1 ^ 2 / q.2)) genPowDomain :=
+    ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => realPowerSeries c (q.1 ^ 2 / q.2)) generalizedPowerDomain :=
   hc.contDiffOn.comp ((contDiffOn_fst.pow 2).div contDiffOn_snd fun _ hq => hq.1.ne') fun _ hq =>
-    abs_lt.1 (abs_div_lt_one_of_mem_genPowDomain hq)
+    abs_lt.1 (abs_div_lt_one_of_mem_generalizedPowerDomain hq)
 
 /-- `(x₀, s) ↦ sᵖ` is smooth on the domain. -/
-theorem contDiffOn_snd_rpow (p : ℝ) : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => q.2 ^ p) genPowDomain :=
+theorem contDiffOn_snd_rpow (p : ℝ) : ContDiffOn ℝ ∞ (fun q : ℝ × ℝ => q.2 ^ p)
+    generalizedPowerDomain :=
   fun q hq => ((Real.contDiffAt_rpow_const_of_ne hq.1.ne').comp q contDiffAt_snd).contDiffWithinAt
 
 /-- `a` is smooth on the domain. -/
-theorem contDiffOn_genPowA : ContDiffOn ℝ ∞ (genPowA α ν) genPowDomain :=
-  (contDiffOn_snd_rpow _).mul (contDiffOn_realPowerSeries_comp (absSummableOnUnit_genPowCoeff α ν))
+theorem contDiffOn_generalizedPowerA : ContDiffOn ℝ ∞ (generalizedPowerA α ν)
+    generalizedPowerDomain :=
+  (contDiffOn_snd_rpow _).mul (contDiffOn_realPowerSeries_comp
+      (absSummableOnUnit_generalizedPowerCoeff α ν))
 
 /-- `b` is smooth on the domain. -/
-theorem contDiffOn_genPowB : ContDiffOn ℝ ∞ (genPowB α ν) genPowDomain :=
+theorem contDiffOn_generalizedPowerB : ContDiffOn ℝ ∞ (generalizedPowerB α ν)
+    generalizedPowerDomain :=
   (contDiffOn_fst.mul (contDiffOn_snd_rpow _)).mul
-    (contDiffOn_realPowerSeries_comp (absSummableOnUnit_genPowCoeffB α ν))
+    (contDiffOn_realPowerSeries_comp (absSummableOnUnit_generalizedPowerCoeffB α ν))
+
+/-- `∂ₓ (x²/s) = 2x/s`. -/
+theorem hasDerivAt_sq_div_const (x₀ s : ℝ) :
+    HasDerivAt (fun x : ℝ => x ^ 2 / s) (2 * x₀ / s) x₀ := by
+  have := (hasDerivAt_pow 2 x₀).div_const s
+  convert this using 1; push_cast; ring
+
+/-- `∂ₛ (x₀²/s) = −x₀²/s²`, `s ≠ 0`. -/
+theorem hasDerivAt_const_sq_div (x₀ : ℝ) {s : ℝ} (hs : s ≠ 0) :
+    HasDerivAt (fun s' : ℝ => x₀ ^ 2 / s') (-(x₀ ^ 2 / s ^ 2)) s := by
+  have := (hasDerivAt_inv hs).const_mul (x₀ ^ 2)
+  convert this using 1
+  · funext s'; rw [div_eq_mul_inv]
+  · rw [div_eq_mul_inv, mul_neg]
 
 /-- **`a + x b` satisfies the axial Cauchy–Riemann system of weight `ν`** on its domain. -/
-theorem axialCauchyRiemannOn_genPow : AxialCauchyRiemannOn ν (genPowA α ν) (genPowB α ν) genPowDomain := by
-  have hA := absSummableOnUnit_genPowCoeff α ν
-  have hB := absSummableOnUnit_genPowCoeffB α ν
-  have hdA : ∀ q ∈ genPowDomain, DifferentiableAt ℝ (genPowA α ν) q := fun q hq =>
-    ((contDiffOn_genPowA α ν).contDiffAt (isOpen_genPowDomain.mem_nhds hq)).differentiableAt (by simp)
-  have hdB : ∀ q ∈ genPowDomain, DifferentiableAt ℝ (genPowB α ν) q := fun q hq =>
-    ((contDiffOn_genPowB α ν).contDiffAt (isOpen_genPowDomain.mem_nhds hq)).differentiableAt (by simp)
-  -- the one-variable derivatives
-  have hτ0 : ∀ x₀ s : ℝ, s ≠ 0 → HasDerivAt (fun x : ℝ => x ^ 2 / s) (2 * x₀ / s) x₀ := fun x₀ s hs => by
-    have := (hasDerivAt_pow 2 x₀).div_const s
-    convert this using 1; push_cast; ring
-  have hτs : ∀ x₀ s : ℝ, s ≠ 0 → HasDerivAt (fun s' : ℝ => x₀ ^ 2 / s') (-(x₀ ^ 2 / s ^ 2)) s := fun x₀ s hs => by
-    have := (hasDerivAt_inv hs).const_mul (x₀ ^ 2)
-    convert this using 1
-    · funext s'; rw [div_eq_mul_inv]
-    · rw [div_eq_mul_inv, mul_neg]
-  have hrp : ∀ (s p : ℝ), 0 < s → HasDerivAt (fun s' : ℝ => s' ^ p) (p * s ^ (p - 1)) s := fun s p hs =>
-    Real.hasDerivAt_rpow_const (Or.inl hs.ne')
+theorem axialCauchyRiemannOn_generalizedPower : AxialCauchyRiemannOn ν (generalizedPowerA α ν)
+    (generalizedPowerB α ν) generalizedPowerDomain := by
+  have hA := absSummableOnUnit_generalizedPowerCoeff α ν
+  have hB := absSummableOnUnit_generalizedPowerCoeffB α ν
+  have hdA : ∀ q ∈ generalizedPowerDomain, DifferentiableAt ℝ (generalizedPowerA α ν) q :=
+      fun q hq =>
+    ((contDiffOn_generalizedPowerA α ν).contDiffAt
+        (isOpen_generalizedPowerDomain.mem_nhds hq)).differentiableAt (by simp)
+  have hdB : ∀ q ∈ generalizedPowerDomain, DifferentiableAt ℝ (generalizedPowerB α ν) q :=
+      fun q hq =>
+    ((contDiffOn_generalizedPowerB α ν).contDiffAt
+        (isOpen_generalizedPowerDomain.mem_nhds hq)).differentiableAt (by simp)
   refine ⟨fun q hq => ?_, fun q hq => ?_⟩
   all_goals
     obtain ⟨x₀, s⟩ := q
     have hs : 0 < s := hq.1
     have hs' : s ≠ 0 := hs.ne'
-    have ht := abs_div_lt_one_of_mem_genPowDomain hq
+    have ht := abs_div_lt_one_of_mem_generalizedPowerDomain hq
     simp only at ht
     have hG := (hA.hasDerivAt ht)
     have hH := (hB.hasDerivAt ht)
-    have h1 := genPow_ode_one α ν ht
-    have h2 := genPow_ode_two α ν ht
-    simp only [genPowG', genPowH'] at h1 h2
+    have h1 := generalizedPower_ode_one α ν ht
+    have h2 := generalizedPower_ode_two α ν ht
+    simp only [realPowerSeriesDeriv] at h1 h2
     have hK : s ^ (α / 2) = s ^ (α / 2 - 1) * s := by rw [Real.rpow_sub_one hs']; field_simp
     have hK2 : s ^ (α / 2 - 1 - 1) = s ^ (α / 2 - 1) / s := Real.rpow_sub_one hs' _
     have hK3 : s ^ (α / 2 - 1) = s ^ (α / 2) / s := Real.rpow_sub_one hs' _
-    obtain ⟨G, hGd⟩ : ∃ G, G = realPowerSeries (genPowCoeff α ν) (x₀ ^ 2 / s) := ⟨_, rfl⟩
-    obtain ⟨H, hHd⟩ : ∃ H, H = realPowerSeries (genPowCoeffB α ν) (x₀ ^ 2 / s) := ⟨_, rfl⟩
-    obtain ⟨G', hG'd⟩ : ∃ G', G' = ∑' l : ℕ, (l : ℝ) * genPowCoeff α ν l * (x₀ ^ 2 / s) ^ (l - 1) := ⟨_, rfl⟩
-    obtain ⟨H', hH'd⟩ : ∃ H', H' = ∑' l : ℕ, (l : ℝ) * genPowCoeffB α ν l * (x₀ ^ 2 / s) ^ (l - 1) := ⟨_, rfl⟩
+    obtain ⟨G, hGd⟩ : ∃ G, G = realPowerSeries (generalizedPowerCoeff α ν) (x₀ ^ 2 / s) := ⟨_, rfl⟩
+    obtain ⟨H, hHd⟩ : ∃ H, H = realPowerSeries (generalizedPowerCoeffB α ν) (x₀ ^ 2 / s) := ⟨_, rfl⟩
+    obtain ⟨G', hG'd⟩ : ∃ G', G' = ∑' l : ℕ, (l : ℝ) * generalizedPowerCoeff α ν l * (x₀ ^ 2 / s) ^
+        (l - 1) := ⟨_, rfl⟩
+    obtain ⟨H', hH'd⟩ : ∃ H', H' = ∑' l : ℕ, (l : ℝ) * generalizedPowerCoeffB α ν l * (x₀ ^ 2 / s) ^
+        (l - 1) := ⟨_, rfl⟩
     obtain ⟨K, hKd⟩ : ∃ K, K = s ^ (α / 2 - 1) := ⟨_, rfl⟩
     simp only [← hGd, ← hHd, ← hG'd, ← hH'd] at h1 h2
     rw [← hG'd] at hG
     rw [← hH'd] at hH
   · -- `∂₀a = ν b + 2s ∂_s b`
-    have ea : HasDerivAt (fun t' => genPowA α ν (t', s)) (s ^ (α / 2) * (G' * (2 * x₀ / s))) x₀ :=
-      (hG.comp x₀ (hτ0 x₀ s hs')).const_mul (s ^ (α / 2))
-    have eb : HasDerivAt (fun s' => genPowB α ν (x₀, s'))
-        (x₀ * ((α / 2 - 1) * s ^ (α / 2 - 1 - 1)) * H + x₀ * s ^ (α / 2 - 1) * (H' * -(x₀ ^ 2 / s ^ 2))) s := by
-      have := ((hrp s (α / 2 - 1) hs).const_mul x₀).mul (hH.comp s (hτs x₀ s hs'))
+    have ea : HasDerivAt (fun t' => generalizedPowerA α ν (t', s))
+        (s ^ (α / 2) * (G' * (2 * x₀ / s))) x₀ :=
+      (hG.comp x₀ (hasDerivAt_sq_div_const x₀ s)).const_mul (s ^ (α / 2))
+    have eb : HasDerivAt (fun s' => generalizedPowerB α ν (x₀, s'))
+        (x₀ * ((α / 2 - 1) * s ^ (α / 2 - 1 - 1)) * H + x₀ * s ^ (α / 2 - 1) *
+            (H' * -(x₀ ^ 2 / s ^ 2))) s := by
+      have := ((Real.hasDerivAt_rpow_const (p := α / 2 - 1) (Or.inl hs')).const_mul x₀).mul
+          (hH.comp s (hasDerivAt_const_sq_div x₀ hs'))
       convert this using 1
-      · funext y; simp [genPowB, Pi.mul_apply]
+      · funext y; simp [generalizedPowerB, Pi.mul_apply]
       · simp [hHd]
-    rw [axialTimeDeriv_eq_of_hasDerivAt (hdA _ hq) ea, axialRadialDeriv_eq_of_hasDerivAt (hdB _ hq) eb]
-    simp only [genPowB]
+    rw [axialTimeDeriv_eq_of_hasDerivAt (hdA _ hq) ea, axialRadialDeriv_eq_of_hasDerivAt
+        (hdB _ hq) eb]
+    simp only [generalizedPowerB]
     rw [← hHd, hK2, hK, ← hKd]
     field_simp
     field_simp at h2
     linear_combination (x₀ * K) * h2
   · -- `∂₀b = −2 ∂_s a`
-    have eb : HasDerivAt (fun t' => genPowB α ν (t', s))
+    have eb : HasDerivAt (fun t' => generalizedPowerB α ν (t', s))
         (1 * s ^ (α / 2 - 1) * H + x₀ * s ^ (α / 2 - 1) * (H' * (2 * x₀ / s))) x₀ := by
-      have := ((hasDerivAt_id x₀).mul_const (s ^ (α / 2 - 1))).mul (hH.comp x₀ (hτ0 x₀ s hs'))
+      have := ((hasDerivAt_id x₀).mul_const (s ^ (α / 2 - 1))).mul
+          (hH.comp x₀ (hasDerivAt_sq_div_const x₀ s))
       convert this using 1
-      · funext y; simp [genPowB, Pi.mul_apply]
+      · funext y; simp [generalizedPowerB, Pi.mul_apply]
       · simp [hHd]
-    have ea : HasDerivAt (fun s' => genPowA α ν (x₀, s'))
+    have ea : HasDerivAt (fun s' => generalizedPowerA α ν (x₀, s'))
         (α / 2 * s ^ (α / 2 - 1) * G + s ^ (α / 2) * (G' * -(x₀ ^ 2 / s ^ 2))) s := by
-      have := (hrp s (α / 2) hs).mul (hG.comp s (hτs x₀ s hs'))
+      have := (Real.hasDerivAt_rpow_const (p := α / 2) (Or.inl hs')).mul
+          (hG.comp s (hasDerivAt_const_sq_div x₀ hs'))
       convert this using 1
-      · funext y; simp [genPowA, Pi.mul_apply]
+      · funext y; simp [generalizedPowerA, Pi.mul_apply]
       · simp [hGd]
-    rw [axialTimeDeriv_eq_of_hasDerivAt (hdB _ hq) eb, axialRadialDeriv_eq_of_hasDerivAt (hdA _ hq) ea]
+    rw [axialTimeDeriv_eq_of_hasDerivAt (hdB _ hq) eb, axialRadialDeriv_eq_of_hasDerivAt
+        (hdA _ hq) ea]
     rw [hK, ← hKd]
     field_simp
     field_simp at h1
     linear_combination K * h1
 
-/-- The even part of the outer power functions, `b(x₀, s) = s^{α/2} ∑ₗ Aₗ (x₀²/s)ˡ`. -/
-def genPowOuterB (q : ℝ × ℝ) : ℝ := q.2 ^ (α / 2) * realPowerSeries (genPowCoeff α ν) (q.1 ^ 2 / q.2)
-
-/-- The odd part of the outer power functions, `a(x₀, s) = x₀ s^{α/2} ∑ₗ Cₗ (x₀²/s)ˡ`. -/
-def genPowOuterA (q : ℝ × ℝ) : ℝ := q.1 * q.2 ^ (α / 2) * realPowerSeries (genPowCoeffC α ν) (q.1 ^ 2 / q.2)
+/-- The odd part of the outer power functions, `a(x₀, s) = x₀ s^{α/2} ∑ₗ Cₗ (x₀²/s)ˡ`; the even
+part `b(x₀, s) = s^{α/2} ∑ₗ Aₗ (x₀²/s)ˡ` is the even part `generalizedPowerA` of the inner ones. -/
+def generalizedPowerOuterA (q : ℝ × ℝ) : ℝ := q.1 * q.2 ^ (α / 2) * realPowerSeries
+    (generalizedPowerCoeffC α ν) (q.1 ^ 2 / q.2)
 
 /-- The odd outer coefficient is smooth on the domain. -/
-theorem contDiffOn_genPowOuterA : ContDiffOn ℝ ∞ (genPowOuterA α ν) genPowDomain :=
+theorem contDiffOn_generalizedPowerOuterA : ContDiffOn ℝ ∞ (generalizedPowerOuterA α ν)
+    generalizedPowerDomain :=
   (contDiffOn_fst.mul (contDiffOn_snd_rpow _)).mul
-    (contDiffOn_realPowerSeries_comp (absSummableOnUnit_genPowCoeffC α ν))
-
-/-- The even outer coefficient is smooth on the domain. -/
-theorem contDiffOn_genPowOuterB : ContDiffOn ℝ ∞ (genPowOuterB α ν) genPowDomain :=
-  (contDiffOn_snd_rpow _).mul (contDiffOn_realPowerSeries_comp (absSummableOnUnit_genPowCoeff α ν))
+    (contDiffOn_realPowerSeries_comp (absSummableOnUnit_generalizedPowerCoeffC α ν))
 
 /-- **The outer pair satisfies the axial Cauchy–Riemann system of weight `ν − 2`** on its domain. -/
-theorem axialCauchyRiemannOn_genPowOuter :
-    AxialCauchyRiemannOn (ν - 2) (genPowOuterA α ν) (genPowOuterB α ν) genPowDomain := by
-  have hA := absSummableOnUnit_genPowCoeff α ν
-  have hC := absSummableOnUnit_genPowCoeffC α ν
-  have hdA : ∀ q ∈ genPowDomain, DifferentiableAt ℝ (genPowOuterA α ν) q := fun q hq =>
-    ((contDiffOn_genPowOuterA α ν).contDiffAt (isOpen_genPowDomain.mem_nhds hq)).differentiableAt (by simp)
-  have hdB : ∀ q ∈ genPowDomain, DifferentiableAt ℝ (genPowOuterB α ν) q := fun q hq =>
-    ((contDiffOn_genPowOuterB α ν).contDiffAt (isOpen_genPowDomain.mem_nhds hq)).differentiableAt (by simp)
-  have hτ0 : ∀ x₀ s : ℝ, s ≠ 0 → HasDerivAt (fun x : ℝ => x ^ 2 / s) (2 * x₀ / s) x₀ := fun x₀ s hs => by
-    have := (hasDerivAt_pow 2 x₀).div_const s
-    convert this using 1; push_cast; ring
-  have hτs : ∀ x₀ s : ℝ, s ≠ 0 → HasDerivAt (fun s' : ℝ => x₀ ^ 2 / s') (-(x₀ ^ 2 / s ^ 2)) s := fun x₀ s hs => by
-    have := (hasDerivAt_inv hs).const_mul (x₀ ^ 2)
-    convert this using 1
-    · funext s'; rw [div_eq_mul_inv]
-    · rw [div_eq_mul_inv, mul_neg]
-  have hrp : ∀ (s p : ℝ), 0 < s → HasDerivAt (fun s' : ℝ => s' ^ p) (p * s ^ (p - 1)) s := fun s p hs =>
-    Real.hasDerivAt_rpow_const (Or.inl hs.ne')
+theorem axialCauchyRiemannOn_generalizedPowerOuter :
+    AxialCauchyRiemannOn (ν - 2) (generalizedPowerOuterA α ν) (generalizedPowerA α ν)
+        generalizedPowerDomain := by
+  have hA := absSummableOnUnit_generalizedPowerCoeff α ν
+  have hC := absSummableOnUnit_generalizedPowerCoeffC α ν
+  have hdA : ∀ q ∈ generalizedPowerDomain, DifferentiableAt ℝ (generalizedPowerOuterA α ν) q :=
+      fun q hq =>
+    ((contDiffOn_generalizedPowerOuterA α ν).contDiffAt
+        (isOpen_generalizedPowerDomain.mem_nhds hq)).differentiableAt (by simp)
+  have hdB : ∀ q ∈ generalizedPowerDomain, DifferentiableAt ℝ (generalizedPowerA α ν) q :=
+      fun q hq =>
+    ((contDiffOn_generalizedPowerA α ν).contDiffAt
+      (isOpen_generalizedPowerDomain.mem_nhds hq)).differentiableAt (by simp)
   refine ⟨fun q hq => ?_, fun q hq => ?_⟩
   all_goals
     obtain ⟨x₀, s⟩ := q
     have hs : 0 < s := hq.1
     have hs' : s ≠ 0 := hs.ne'
-    have ht := abs_div_lt_one_of_mem_genPowDomain hq
+    have ht := abs_div_lt_one_of_mem_generalizedPowerDomain hq
     simp only at ht
     have hG := (hA.hasDerivAt ht)
     have hCd := (hC.hasDerivAt ht)
-    have h3 := genPow_ode_three α ν ht
-    have h4 := genPow_ode_four α ν ht
-    simp only [genPowG', genPowC'] at h3 h4
+    have h3 := generalizedPower_ode_three α ν ht
+    have h4 := generalizedPower_ode_four α ν ht
+    simp only [realPowerSeriesDeriv] at h3 h4
     have hK : s ^ (α / 2 - 1) = s ^ (α / 2) / s := Real.rpow_sub_one hs' _
-    obtain ⟨G, hGd⟩ : ∃ G, G = realPowerSeries (genPowCoeff α ν) (x₀ ^ 2 / s) := ⟨_, rfl⟩
-    obtain ⟨C, hCdd⟩ : ∃ C, C = realPowerSeries (genPowCoeffC α ν) (x₀ ^ 2 / s) := ⟨_, rfl⟩
-    obtain ⟨G', hG'd⟩ : ∃ G', G' = ∑' l : ℕ, (l : ℝ) * genPowCoeff α ν l * (x₀ ^ 2 / s) ^ (l - 1) := ⟨_, rfl⟩
-    obtain ⟨C', hC'd⟩ : ∃ C', C' = ∑' l : ℕ, (l : ℝ) * genPowCoeffC α ν l * (x₀ ^ 2 / s) ^ (l - 1) := ⟨_, rfl⟩
+    obtain ⟨G, hGd⟩ : ∃ G, G = realPowerSeries (generalizedPowerCoeff α ν) (x₀ ^ 2 / s) := ⟨_, rfl⟩
+    obtain ⟨C, hCdd⟩ : ∃ C, C = realPowerSeries (generalizedPowerCoeffC α ν) (x₀ ^ 2 / s) :=
+        ⟨_, rfl⟩
+    obtain ⟨G', hG'd⟩ : ∃ G', G' = ∑' l : ℕ, (l : ℝ) * generalizedPowerCoeff α ν l * (x₀ ^ 2 / s) ^
+        (l - 1) := ⟨_, rfl⟩
+    obtain ⟨C', hC'd⟩ : ∃ C', C' = ∑' l : ℕ, (l : ℝ) * generalizedPowerCoeffC α ν l * (x₀ ^ 2 / s) ^
+        (l - 1) := ⟨_, rfl⟩
     obtain ⟨K, hKd⟩ : ∃ K, K = s ^ (α / 2) := ⟨_, rfl⟩
     simp only [← hGd, ← hCdd, ← hG'd, ← hC'd] at h3 h4
     rw [← hG'd] at hG
     rw [← hC'd] at hCd
   · -- `∂₀a = ν b + 2s ∂_s b`
-    have ea : HasDerivAt (fun t' => genPowOuterA α ν (t', s))
+    have ea : HasDerivAt (fun t' => generalizedPowerOuterA α ν (t', s))
         (1 * s ^ (α / 2) * C + x₀ * s ^ (α / 2) * (C' * (2 * x₀ / s))) x₀ := by
-      have := ((hasDerivAt_id x₀).mul_const (s ^ (α / 2))).mul (hCd.comp x₀ (hτ0 x₀ s hs'))
+      have := ((hasDerivAt_id x₀).mul_const (s ^ (α / 2))).mul
+          (hCd.comp x₀ (hasDerivAt_sq_div_const x₀ s))
       convert this using 1
-      · funext y; simp [genPowOuterA, Pi.mul_apply]
+      · funext y; simp [generalizedPowerOuterA, Pi.mul_apply]
       · simp [hCdd]
-    have eb : HasDerivAt (fun s' => genPowOuterB α ν (x₀, s'))
+    have eb : HasDerivAt (fun s' => generalizedPowerA α ν (x₀, s'))
         (α / 2 * s ^ (α / 2 - 1) * G + s ^ (α / 2) * (G' * -(x₀ ^ 2 / s ^ 2))) s := by
-      have := (hrp s (α / 2) hs).mul (hG.comp s (hτs x₀ s hs'))
+      have := (Real.hasDerivAt_rpow_const (p := α / 2) (Or.inl hs')).mul
+          (hG.comp s (hasDerivAt_const_sq_div x₀ hs'))
       convert this using 1
-      · funext y; simp [genPowOuterB, Pi.mul_apply]
+      · funext y; simp [generalizedPowerA, Pi.mul_apply]
       · simp [hGd]
-    rw [axialTimeDeriv_eq_of_hasDerivAt (hdA _ hq) ea, axialRadialDeriv_eq_of_hasDerivAt (hdB _ hq) eb]
-    simp only [genPowOuterB]
+    rw [axialTimeDeriv_eq_of_hasDerivAt (hdA _ hq) ea, axialRadialDeriv_eq_of_hasDerivAt
+        (hdB _ hq) eb]
+    simp only [generalizedPowerA]
     rw [← hGd, hK, ← hKd]
     field_simp
     field_simp at h3
     linear_combination K * h3
   · -- `∂₀b = −2 ∂_s a`
-    have eb : HasDerivAt (fun t' => genPowOuterB α ν (t', s)) (s ^ (α / 2) * (G' * (2 * x₀ / s))) x₀ := by
-      have := (hG.comp x₀ (hτ0 x₀ s hs')).const_mul (s ^ (α / 2))
+    have eb : HasDerivAt (fun t' => generalizedPowerA α ν (t', s))
+        (s ^ (α / 2) * (G' * (2 * x₀ / s))) x₀ := by
+      have := (hG.comp x₀ (hasDerivAt_sq_div_const x₀ s)).const_mul (s ^ (α / 2))
       convert this using 1
-      funext y; simp [genPowOuterB]
-    have ea : HasDerivAt (fun s' => genPowOuterA α ν (x₀, s'))
+      funext y; simp [generalizedPowerA]
+    have ea : HasDerivAt (fun s' => generalizedPowerOuterA α ν (x₀, s'))
         (x₀ * (α / 2 * s ^ (α / 2 - 1)) * C + x₀ * s ^ (α / 2) * (C' * -(x₀ ^ 2 / s ^ 2))) s := by
-      have := ((hrp s (α / 2) hs).const_mul x₀).mul (hCd.comp s (hτs x₀ s hs'))
+      have := ((Real.hasDerivAt_rpow_const (p := α / 2) (Or.inl hs')).const_mul x₀).mul
+          (hCd.comp s (hasDerivAt_const_sq_div x₀ hs'))
       convert this using 1
-      · funext y; simp [genPowOuterA, Pi.mul_apply]
+      · funext y; simp [generalizedPowerOuterA, Pi.mul_apply]
       · simp [hCdd]
-    rw [axialTimeDeriv_eq_of_hasDerivAt (hdB _ hq) eb, axialRadialDeriv_eq_of_hasDerivAt (hdA _ hq) ea]
+    rw [axialTimeDeriv_eq_of_hasDerivAt (hdB _ hq) eb, axialRadialDeriv_eq_of_hasDerivAt
+        (hdA _ hq) ea]
     rw [hK, ← hKd]
     field_simp
     field_simp at h4
@@ -566,172 +623,208 @@ theorem realPowerSeries_zero (c : ℕ → ℝ) : realPowerSeries c 0 = c 0 := by
   rw [realPowerSeries, tsum_eq_single 0 fun l hl => by simp [zero_pow hl]]
   simp
 
-/-- **The inner generalized power** `(a(x₀, |x|²) + x b(x₀, |x|²)) Pₖ(x)`, `a`, `b` the coefficient functions of
-weight `n + 2k`: the CK extension of `|x|^α Pₖ(x)` [DSS92, III.2.3, (2.9)]. -/
-def innerGenPower (α : ℝ) (k : ℕ) (P : CliffordPolynomial n) : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n :=
-  smoothAxialMul n (genPowA α ((n : ℝ) + 2 * (k : ℝ))) (genPowB α ((n : ℝ) + 2 * (k : ℝ)))
+/-- **The inner generalized power** `(a(x₀, |x|²) + x b(x₀, |x|²)) Pₖ(x)`, `a`, `b` the coefficient
+functions of weight `n + 2k`: the CK extension of `|x|^α Pₖ(x)` [DSS92, III.2.3, (2.9)]. -/
+def innerGeneralizedPower (α : ℝ) (k : ℕ) (P : CliffordPolynomial n) : ℝ × EuclideanPoint n →
+    EuclideanCliffordAlgebra n :=
+  smoothAxialMul n (generalizedPowerA α ((n : ℝ) + 2 * (k : ℝ)))
+      (generalizedPowerB α ((n : ℝ) + 2 * (k : ℝ)))
     (cliffordPolynomialRealize n P)
 
 /-- The domain in `ℝ^{n+1}` is `{(x₀, x) : 0 < |x|², x₀² < |x|²}`. -/
-theorem mem_axialDomain_genPowDomain {p : ℝ × EuclideanPoint n} :
-    p ∈ axialDomain n genPowDomain ↔ 0 < euclideanSqNorm p.2 ∧ p.1 ^ 2 < euclideanSqNorm p.2 :=
+theorem mem_axialDomain_generalizedPowerDomain {p : ℝ × EuclideanPoint n} :
+    p ∈ axialDomain n generalizedPowerDomain ↔ 0 < euclideanSqNorm p.2 ∧ p.1 ^ 2 <
+        euclideanSqNorm p.2 :=
   Iff.rfl
 
-/-- **The inner generalized power is monogenic** on `{(x₀, x) : |x₀| < |x|}` [DSS92, III.2.3, (2.9)]. -/
-theorem smoothCKMonogenicOnNhd_innerGenPower (α : ℝ) {k : ℕ} {P : CliffordPolynomial n}
+/-- **The inner generalized power is monogenic** on `{(x₀, x) : |x₀| < |x|}` [DSS92, III.2.3,
+(2.9)]. -/
+theorem smoothCKMonogenicOnNhd_innerGeneralizedPower (α : ℝ) {k : ℕ} {P : CliffordPolynomial n}
     (hP : P ∈ homogeneousMonogenicSubmodule n k) :
-    SmoothCKMonogenicOnNhd (innerGenPower α k P) (axialDomain n genPowDomain) := by
+    SmoothCKMonogenicOnNhd (innerGeneralizedPower α k P)
+        (axialDomain n generalizedPowerDomain) := by
   obtain ⟨hhom, hmono⟩ := (mem_homogeneousMonogenicSubmodule P).1 hP
-  exact smoothCKMonogenicOnNhd_smoothAxialMul (lam := (k : ℝ)) (axialCauchyRiemannOn_genPow α _)
-    isOpen_genPowDomain (contDiffOn_genPowA _ _) (contDiffOn_genPowB _ _)
+  exact smoothCKMonogenicOnNhd_smoothAxialMul (lam := (k : ℝ))
+      (axialCauchyRiemannOn_generalizedPower α _)
+    isOpen_generalizedPowerDomain (contDiffOn_generalizedPowerA _ _)
+        (contDiffOn_generalizedPowerB _ _)
     (polynomialMonogenic_realize_smoothMonogenic hmono)
     (smoothEuler_cliffordPolynomialRealize_of_mem_homogeneous hhom)
 
 /-- **On `x₀ = 0` the inner generalized power is `|x|^α Pₖ(x)`.** -/
-theorem innerGenPower_zero_fst (α : ℝ) (k : ℕ) (P : CliffordPolynomial n) (x : EuclideanPoint n) :
-    innerGenPower α k P (0, x) = euclideanSqNorm x ^ (α / 2) • cliffordPolynomialRealize n P x := by
-  simp only [innerGenPower, smoothAxialMul_apply, genPowA, genPowB]
-  simp [realPowerSeries_zero, genPowCoeff_zero]
+theorem innerGeneralizedPower_zero_fst (α : ℝ) (k : ℕ) (P : CliffordPolynomial n)
+    (x : EuclideanPoint n) :
+    innerGeneralizedPower α k P (0, x) = euclideanSqNorm x ^ (α / 2) •
+        cliffordPolynomialRealize n P x := by
+  simp only [innerGeneralizedPower, smoothAxialMul_apply, generalizedPowerA, generalizedPowerB]
+  simp [realPowerSeries_zero, generalizedPowerCoeff_zero]
 
-/-- **The CK extension of `|x|^α Pₖ(x)` is unique** [DSS92, III.2.3, Theorem 2.3.1], `n ≥ 1`: a smooth solution of
-`(∂₀ + D) G = 0` on a connected open `Ω ⊆ {|x₀| < |x|}` meeting `x₀ = 0` with `G(0, x) = |x|^α Pₖ(x)` there is the inner
-generalized power. -/
-theorem eqOn_innerGenPower (hn : 1 ≤ n) (α : ℝ) {k : ℕ} {P : CliffordPolynomial n}
+/-- **The CK extension of `|x|^α Pₖ(x)` is unique** [DSS92, III.2.3, Theorem 2.3.1], `n ≥ 1`: a
+smooth solution of `(∂₀ + D) G = 0` on a connected open `Ω ⊆ {|x₀| < |x|}` meeting `x₀ = 0` with
+`G(0, x) = |x|^α Pₖ(x)` there is the inner generalized power. -/
+theorem eqOn_innerGeneralizedPower (hn : 1 ≤ n) (α : ℝ) {k : ℕ} {P : CliffordPolynomial n}
     (hP : P ∈ homogeneousMonogenicSubmodule n k) {Ω : Set (ℝ × EuclideanPoint n)} (hΩ : IsOpen Ω)
-    (hΩc : IsPreconnected Ω) (hΩD : Ω ⊆ axialDomain n genPowDomain)
+    (hΩc : IsPreconnected Ω) (hΩD : Ω ⊆ axialDomain n generalizedPowerDomain)
     {G : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} (hG : SmoothCKMonogenicOnNhd G Ω)
     {p₀ : ℝ × EuclideanPoint n} (hp₀ : p₀ ∈ Ω) (hp₀0 : p₀.1 = 0)
-    (hbd : ∀ p ∈ Ω, p.1 = 0 → G p = euclideanSqNorm p.2 ^ (α / 2) • cliffordPolynomialRealize n P p.2) :
-    EqOn G (innerGenPower α k P) Ω :=
-  eqOn_of_smoothCKMonogenicOnNhd hn hΩ hΩc hG ((smoothCKMonogenicOnNhd_innerGenPower α hP).mono hΩD) hΩ
+    (hbd : ∀ p ∈ Ω, p.1 = 0 → G p = euclideanSqNorm p.2 ^ (α / 2) •
+        cliffordPolynomialRealize n P p.2) :
+    EqOn G (innerGeneralizedPower α k P) Ω :=
+  eqOn_of_smoothCKMonogenicOnNhd hn hΩ hΩc hG
+      ((smoothCKMonogenicOnNhd_innerGeneralizedPower α hP).mono hΩD) hΩ
     subset_rfl hp₀ hp₀0 fun p hp hp0 => by
       rw [hbd p hp hp0]
       obtain ⟨t, x⟩ := p
       simp only at hp0
       subst hp0
-      rw [innerGenPower_zero_fst]
+      rw [innerGeneralizedPower_zero_fst]
 
-/-- **The outer generalized power** `(a(x₀, |x|²) + x b(x₀, |x|²)) Pₖ(x)` with the outer coefficient functions of
-weight `n + 2k`: the CK extension of `x |x|^α Pₖ(x) = ω |x|^{α+1} Pₖ(x)` [DSS92, III.2.3, (2.10)]. -/
-def outerGenPower (α : ℝ) (k : ℕ) (P : CliffordPolynomial n) : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n :=
-  smoothAxialMul n (genPowOuterA α ((n : ℝ) + 2 * (k : ℝ) + 2)) (genPowOuterB α ((n : ℝ) + 2 * (k : ℝ) + 2))
+/-- **The outer generalized power** `(a(x₀, |x|²) + x b(x₀, |x|²)) Pₖ(x)` with the outer coefficient
+functions of weight `n + 2k`: the CK extension of `x |x|^α Pₖ(x) = ω |x|^{α+1} Pₖ(x)` [DSS92,
+III.2.3, (2.10)]. -/
+def outerGeneralizedPower (α : ℝ) (k : ℕ) (P : CliffordPolynomial n) : ℝ × EuclideanPoint n →
+    EuclideanCliffordAlgebra n :=
+  smoothAxialMul n (generalizedPowerOuterA α ((n : ℝ) + 2 * (k : ℝ) + 2))
+    (generalizedPowerA α ((n : ℝ) + 2 * (k : ℝ) + 2))
     (cliffordPolynomialRealize n P)
 
-/-- **The outer generalized power is monogenic** on `{(x₀, x) : |x₀| < |x|}` [DSS92, III.2.3, (2.10)]. -/
-theorem smoothCKMonogenicOnNhd_outerGenPower (α : ℝ) {k : ℕ} {P : CliffordPolynomial n}
+/-- **The outer generalized power is monogenic** on `{(x₀, x) : |x₀| < |x|}` [DSS92, III.2.3,
+(2.10)]. -/
+theorem smoothCKMonogenicOnNhd_outerGeneralizedPower (α : ℝ) {k : ℕ} {P : CliffordPolynomial n}
     (hP : P ∈ homogeneousMonogenicSubmodule n k) :
-    SmoothCKMonogenicOnNhd (outerGenPower α k P) (axialDomain n genPowDomain) := by
+    SmoothCKMonogenicOnNhd (outerGeneralizedPower α k P)
+        (axialDomain n generalizedPowerDomain) := by
   obtain ⟨hhom, hmono⟩ := (mem_homogeneousMonogenicSubmodule P).1 hP
-  have h := axialCauchyRiemannOn_genPowOuter α ((n : ℝ) + 2 * (k : ℝ) + 2)
+  have h := axialCauchyRiemannOn_generalizedPowerOuter α ((n : ℝ) + 2 * (k : ℝ) + 2)
   rw [add_sub_cancel_right] at h
   exact smoothCKMonogenicOnNhd_smoothAxialMul (lam := (k : ℝ)) h
-    isOpen_genPowDomain (contDiffOn_genPowOuterA _ _) (contDiffOn_genPowOuterB _ _)
+    isOpen_generalizedPowerDomain (contDiffOn_generalizedPowerOuterA _ _)
+        (contDiffOn_generalizedPowerA _ _)
     (polynomialMonogenic_realize_smoothMonogenic hmono)
     (smoothEuler_cliffordPolynomialRealize_of_mem_homogeneous hhom)
 
 /-- **On `x₀ = 0` the outer generalized power is `x |x|^α Pₖ(x)`.** -/
-theorem outerGenPower_zero_fst (α : ℝ) (k : ℕ) (P : CliffordPolynomial n) (x : EuclideanPoint n) :
-    outerGenPower α k P (0, x) = euclideanSqNorm x ^ (α / 2) •
+theorem outerGeneralizedPower_zero_fst (α : ℝ) (k : ℕ) (P : CliffordPolynomial n)
+    (x : EuclideanPoint n) :
+    outerGeneralizedPower α k P (0, x) = euclideanSqNorm x ^ (α / 2) •
       (CliffordAlgebra.ι (euclideanQuadraticForm n) x * cliffordPolynomialRealize n P x) := by
-  simp only [outerGenPower, smoothAxialMul_apply, genPowOuterA, genPowOuterB]
-  simp [realPowerSeries_zero, genPowCoeff_zero]
+  simp only [outerGeneralizedPower, smoothAxialMul_apply, generalizedPowerOuterA,
+      generalizedPowerA]
+  simp [realPowerSeries_zero, generalizedPowerCoeff_zero]
 
 /-- **The CK extension of `x |x|^α Pₖ(x)` is unique**, `n ≥ 1`. -/
-theorem eqOn_outerGenPower (hn : 1 ≤ n) (α : ℝ) {k : ℕ} {P : CliffordPolynomial n}
+theorem eqOn_outerGeneralizedPower (hn : 1 ≤ n) (α : ℝ) {k : ℕ} {P : CliffordPolynomial n}
     (hP : P ∈ homogeneousMonogenicSubmodule n k) {Ω : Set (ℝ × EuclideanPoint n)} (hΩ : IsOpen Ω)
-    (hΩc : IsPreconnected Ω) (hΩD : Ω ⊆ axialDomain n genPowDomain)
+    (hΩc : IsPreconnected Ω) (hΩD : Ω ⊆ axialDomain n generalizedPowerDomain)
     {G : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} (hG : SmoothCKMonogenicOnNhd G Ω)
     {p₀ : ℝ × EuclideanPoint n} (hp₀ : p₀ ∈ Ω) (hp₀0 : p₀.1 = 0)
     (hbd : ∀ p ∈ Ω, p.1 = 0 → G p = euclideanSqNorm p.2 ^ (α / 2) •
       (CliffordAlgebra.ι (euclideanQuadraticForm n) p.2 * cliffordPolynomialRealize n P p.2)) :
-    EqOn G (outerGenPower α k P) Ω :=
-  eqOn_of_smoothCKMonogenicOnNhd hn hΩ hΩc hG ((smoothCKMonogenicOnNhd_outerGenPower α hP).mono hΩD) hΩ
+    EqOn G (outerGeneralizedPower α k P) Ω :=
+  eqOn_of_smoothCKMonogenicOnNhd hn hΩ hΩc hG
+      ((smoothCKMonogenicOnNhd_outerGeneralizedPower α hP).mono hΩD) hΩ
     subset_rfl hp₀ hp₀0 fun p hp hp0 => by
       rw [hbd p hp hp0]
       obtain ⟨t, x⟩ := p
       simp only at hp0
       subst hp0
-      rw [outerGenPower_zero_fst]
+      rw [outerGeneralizedPower_zero_fst]
 
 /-- Scaling both coefficients scales the axial function. -/
-theorem smoothAxialMul_const_mul (c : ℝ) (a b : ℝ × ℝ → ℝ) (Q : EuclideanPoint n → EuclideanCliffordAlgebra n)
+theorem smoothAxialMul_const_mul (c : ℝ) (a b : ℝ × ℝ → ℝ)
+    (Q : EuclideanPoint n → EuclideanCliffordAlgebra n)
     (p : ℝ × EuclideanPoint n) :
     smoothAxialMul n (fun q => c * a q) (fun q => c * b q) Q p = c • smoothAxialMul n a b Q p := by
   simp only [smoothAxialMul_apply, mul_smul, ← smul_add]
 
 /-- **The generalized power function** `X_k^α(x) Pₖ`, the CK extension of `ω^α Pₖ`,
 `ω^α = |x|^α (cos(πα/2) + ω sin(πα/2))`, `ω = x/|x|` [DSS92, III.2.3, (2.7), Theorem 2.3.1]:
-`cos(πα/2)` times the inner generalized power of `|x|^α Pₖ` plus `sin(πα/2)` times the outer one of `x |x|^{α−1} Pₖ`. -/
+`cos(πα/2)` times the inner generalized power of `|x|^α Pₖ` plus `sin(πα/2)` times the outer one of
+`x |x|^{α−1} Pₖ`. -/
 def generalizedPower (α : ℝ) (k : ℕ) (P : CliffordPolynomial n) (p : ℝ × EuclideanPoint n) :
     EuclideanCliffordAlgebra n :=
-  Real.cos (Real.pi * α / 2) • innerGenPower α k P p + Real.sin (Real.pi * α / 2) • outerGenPower (α - 1) k P p
+  Real.cos (Real.pi * α / 2) • innerGeneralizedPower α k P p + Real.sin (Real.pi * α / 2) •
+      outerGeneralizedPower (α - 1) k P p
 
-/-- **The generalized power function is monogenic** on `{(x₀, x) : |x₀| < |x|}` [DSS92, III.2.3, Theorem 2.3.1]. -/
+/-- **The generalized power function is monogenic** on `{(x₀, x) : |x₀| < |x|}` [DSS92, III.2.3,
+Theorem 2.3.1]. -/
 theorem smoothCKMonogenicOnNhd_generalizedPower (α : ℝ) {k : ℕ} {P : CliffordPolynomial n}
     (hP : P ∈ homogeneousMonogenicSubmodule n k) :
-    SmoothCKMonogenicOnNhd (generalizedPower α k P) (axialDomain n genPowDomain) := by
+    SmoothCKMonogenicOnNhd (generalizedPower α k P) (axialDomain n generalizedPowerDomain) := by
   obtain ⟨hhom, hmono⟩ := (mem_homogeneousMonogenicSubmodule P).1 hP
   have hQ := polynomialMonogenic_realize_smoothMonogenic hmono
   have hE := smoothEuler_cliffordPolynomialRealize_of_mem_homogeneous hhom
   have h₁ := smoothCKMonogenicOnNhd_smoothAxialMul (lam := (k : ℝ))
-    ((axialCauchyRiemannOn_genPow α ((n : ℝ) + 2 * (k : ℝ))).const_mul isOpen_genPowDomain
-      (contDiffOn_genPowA _ _) (contDiffOn_genPowB _ _) (Real.cos (Real.pi * α / 2)))
-    isOpen_genPowDomain (contDiffOn_const.mul (contDiffOn_genPowA _ _))
-    (contDiffOn_const.mul (contDiffOn_genPowB _ _)) hQ hE
-  have h := axialCauchyRiemannOn_genPowOuter (α - 1) ((n : ℝ) + 2 * (k : ℝ) + 2)
+    ((axialCauchyRiemannOn_generalizedPower α ((n : ℝ) + 2 * (k : ℝ))).const_mul
+        isOpen_generalizedPowerDomain
+      (contDiffOn_generalizedPowerA _ _) (contDiffOn_generalizedPowerB _ _)
+          (Real.cos (Real.pi * α / 2)))
+    isOpen_generalizedPowerDomain (contDiffOn_const.mul (contDiffOn_generalizedPowerA _ _))
+    (contDiffOn_const.mul (contDiffOn_generalizedPowerB _ _)) hQ hE
+  have h := axialCauchyRiemannOn_generalizedPowerOuter (α - 1) ((n : ℝ) + 2 * (k : ℝ) + 2)
   rw [add_sub_cancel_right] at h
   have h₂ := smoothCKMonogenicOnNhd_smoothAxialMul (lam := (k : ℝ))
-    (h.const_mul isOpen_genPowDomain (contDiffOn_genPowOuterA _ _) (contDiffOn_genPowOuterB _ _)
+    (h.const_mul isOpen_generalizedPowerDomain (contDiffOn_generalizedPowerOuterA _ _)
+        (contDiffOn_generalizedPowerA _ _)
       (Real.sin (Real.pi * α / 2)))
-    isOpen_genPowDomain (contDiffOn_const.mul (contDiffOn_genPowOuterA _ _))
-    (contDiffOn_const.mul (contDiffOn_genPowOuterB _ _)) hQ hE
-  have hsum := h₁.add (isOpen_axialDomain isOpen_genPowDomain) h₂
+    isOpen_generalizedPowerDomain (contDiffOn_const.mul (contDiffOn_generalizedPowerOuterA _ _))
+    (contDiffOn_const.mul (contDiffOn_generalizedPowerA _ _)) hQ hE
+  have hsum := h₁.add (isOpen_axialDomain isOpen_generalizedPowerDomain) h₂
   convert hsum using 1
   funext p
-  rw [generalizedPower, smoothAxialMul_const_mul, smoothAxialMul_const_mul, innerGenPower, outerGenPower]
+  rw [generalizedPower, smoothAxialMul_const_mul, smoothAxialMul_const_mul, innerGeneralizedPower,
+      outerGeneralizedPower]
 
-/-- **On `x₀ = 0` the generalized power function is `ω^α Pₖ`**: `|x|^α (cos(πα/2) + ω sin(πα/2)) Pₖ(x)`, written
+/-- **On `x₀ = 0` the generalized power function is `ω^α Pₖ`**:
+`|x|^α (cos(πα/2) + ω sin(πα/2)) Pₖ(x)`, written
 `cos(πα/2) |x|^α Pₖ(x) + sin(πα/2) |x|^{α−1} x Pₖ(x)`. -/
-theorem generalizedPower_zero_fst (α : ℝ) (k : ℕ) (P : CliffordPolynomial n) (x : EuclideanPoint n) :
+theorem generalizedPower_zero_fst (α : ℝ) (k : ℕ) (P : CliffordPolynomial n)
+    (x : EuclideanPoint n) :
     generalizedPower α k P (0, x) =
       (Real.cos (Real.pi * α / 2) * euclideanSqNorm x ^ (α / 2)) • cliffordPolynomialRealize n P x +
         (Real.sin (Real.pi * α / 2) * euclideanSqNorm x ^ ((α - 1) / 2)) •
           (CliffordAlgebra.ι (euclideanQuadraticForm n) x * cliffordPolynomialRealize n P x) := by
-  rw [generalizedPower, innerGenPower_zero_fst, outerGenPower_zero_fst, mul_smul, mul_smul]
+  rw [generalizedPower, innerGeneralizedPower_zero_fst, outerGeneralizedPower_zero_fst, mul_smul,
+      mul_smul]
 
-/-- **The CK extension of `ω^α Pₖ` is the generalized power function** [DSS92, III.2.3, Theorem 2.3.1], `n ≥ 1`:
-a smooth solution of `(∂₀ + D) G = 0` on a connected open `Ω ⊆ {|x₀| < |x|}` meeting `x₀ = 0` with `G(0, x) = ω^α Pₖ(x)`
-there is `X_k^α Pₖ`. -/
+/-- **The CK extension of `ω^α Pₖ` is the generalized power function** [DSS92, III.2.3, Theorem
+2.3.1], `n ≥ 1`: a smooth solution of `(∂₀ + D) G = 0` on a connected open `Ω ⊆ {|x₀| < |x|}`
+meeting `x₀ = 0` with `G(0, x) = ω^α Pₖ(x)` there is `X_k^α Pₖ`. -/
 theorem eqOn_generalizedPower (hn : 1 ≤ n) (α : ℝ) {k : ℕ} {P : CliffordPolynomial n}
     (hP : P ∈ homogeneousMonogenicSubmodule n k) {Ω : Set (ℝ × EuclideanPoint n)} (hΩ : IsOpen Ω)
-    (hΩc : IsPreconnected Ω) (hΩD : Ω ⊆ axialDomain n genPowDomain)
+    (hΩc : IsPreconnected Ω) (hΩD : Ω ⊆ axialDomain n generalizedPowerDomain)
     {G : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} (hG : SmoothCKMonogenicOnNhd G Ω)
     {p₀ : ℝ × EuclideanPoint n} (hp₀ : p₀ ∈ Ω) (hp₀0 : p₀.1 = 0)
     (hbd : ∀ p ∈ Ω, p.1 = 0 → G p = generalizedPower α k P (0, p.2)) :
     EqOn G (generalizedPower α k P) Ω :=
-  eqOn_of_smoothCKMonogenicOnNhd hn hΩ hΩc hG ((smoothCKMonogenicOnNhd_generalizedPower α hP).mono hΩD) hΩ
+  eqOn_of_smoothCKMonogenicOnNhd hn hΩ hΩc hG
+      ((smoothCKMonogenicOnNhd_generalizedPower α hP).mono hΩD) hΩ
     subset_rfl hp₀ hp₀0 fun p hp hp0 => by
       rw [hbd p hp hp0]
       obtain ⟨t, x⟩ := p
       simp only at hp0
       rw [hp0]
 
-/-- **The domain `{|x₀| < |x|}` is connected** for `n ≥ 2`: it is the image of `(−1, 1) × (ℝⁿ ∖ {0})` under
-`(s, x) ↦ (s |x|, x)`. -/
-theorem isPreconnected_axialDomain_genPowDomain (hn : 2 ≤ n) : IsPreconnected (axialDomain n genPowDomain) := by
+/-- **The domain `{|x₀| < |x|}` is connected** for `n ≥ 2`: it is the image of
+`(−1, 1) × (ℝⁿ ∖ {0})` under `(s, x) ↦ (s |x|, x)`. -/
+theorem isPreconnected_axialDomain_generalizedPowerDomain (hn : 2 ≤ n) : IsPreconnected
+    (axialDomain n generalizedPowerDomain) := by
   have hrank : 1 < Module.rank ℝ (EuclideanPoint n) := by
     rw [rank_fin_fun]; exact_mod_cast hn
   have hS : IsPreconnected (Ioo (-1 : ℝ) 1 ×ˢ {x : EuclideanPoint n | x ≠ 0}) :=
     isPreconnected_Ioo.prod (isConnected_compl_singleton_of_one_lt_rank hrank 0).isPreconnected
-  have himg : axialDomain n genPowDomain = (fun q : ℝ × EuclideanPoint n =>
-      (q.1 * Real.sqrt (euclideanSqNorm q.2), q.2)) '' (Ioo (-1 : ℝ) 1 ×ˢ {x : EuclideanPoint n | x ≠ 0}) := by
+  have himg : axialDomain n generalizedPowerDomain = (fun q : ℝ × EuclideanPoint n =>
+      (q.1 * Real.sqrt (euclideanSqNorm q.2), q.2)) ''
+          (Ioo (-1 : ℝ) 1 ×ˢ {x : EuclideanPoint n | x ≠ 0}) := by
     ext ⟨t, x⟩
-    simp only [mem_axialDomain_genPowDomain, mem_image, mem_prod, mem_Ioo, Set.mem_ofPred_eq, Prod.mk.injEq,
+    simp only [mem_axialDomain_generalizedPowerDomain, mem_image, mem_prod, mem_Ioo,
+        Set.mem_ofPred_eq, Prod.mk.injEq,
       Prod.exists]
     constructor
     · rintro ⟨hx, ht⟩
       have hsq : 0 < Real.sqrt (euclideanSqNorm x) := Real.sqrt_pos.2 hx
-      refine ⟨t / Real.sqrt (euclideanSqNorm x), x, ⟨?_, fun h => by subst h; exact absurd hx (by simp [euclideanNormSq])⟩, ?_, rfl⟩
+      refine ⟨t / Real.sqrt (euclideanSqNorm x), x,
+          ⟨?_, fun h => by subst h; exact absurd hx (by simp [euclideanNormSq])⟩, ?_, rfl⟩
       · have h1 : |t| < Real.sqrt (euclideanSqNorm x) := by
           rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_lt_sqrt (sq_nonneg _) ht
         rw [lt_div_iff₀ hsq, div_lt_one hsq]
@@ -752,13 +845,14 @@ theorem isPreconnected_axialDomain_genPowDomain (hn : 2 ≤ n) : IsPreconnected 
   exact hS.image _ ((continuous_fst.mul (Real.continuous_sqrt.comp (hc.comp continuous_snd))).prodMk
     continuous_snd).continuousOn
 
-/-- **The generalized power function is the CK extension of `ω^α Pₖ` to the whole of `{|x₀| < |x|}`**, `n ≥ 2`
-[DSS92, III.2.3, Theorem 2.3.1]: a smooth solution there with `G(0, x) = ω^α Pₖ(x)` for `x ≠ 0` is `X_k^α Pₖ`. -/
-theorem eqOn_generalizedPower_axialDomain (hn : 2 ≤ n) (α : ℝ) {k : ℕ} {P : CliffordPolynomial n}
-    (hP : P ∈ homogeneousMonogenicSubmodule n k) {G : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
-    (hG : SmoothCKMonogenicOnNhd G (axialDomain n genPowDomain))
-    (hbd : ∀ x : EuclideanPoint n, x ≠ 0 → G (0, x) = generalizedPower α k P (0, x)) :
-    EqOn G (generalizedPower α k P) (axialDomain n genPowDomain) := by
+/-- **The identity theorem on `{|x₀| < |x|}`**, `n ≥ 2`: two smooth solutions of `(∂₀ + D) F = 0`
+there that agree on `x₀ = 0` agree on all of it. -/
+theorem eqOn_axialDomain_generalizedPowerDomain (hn : 2 ≤ n)
+    {F₁ F₂ : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (h₁ : SmoothCKMonogenicOnNhd F₁ (axialDomain n generalizedPowerDomain))
+    (h₂ : SmoothCKMonogenicOnNhd F₂ (axialDomain n generalizedPowerDomain))
+    (h : ∀ p ∈ axialDomain n generalizedPowerDomain, p.1 = 0 → F₁ p = F₂ p) :
+    EqOn F₁ F₂ (axialDomain n generalizedPowerDomain) := by
   obtain ⟨i⟩ : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
   have hx : (Pi.single i 1 : EuclideanPoint n) ≠ 0 := by
     intro h; have := congrFun h i; simp at this
@@ -766,9 +860,23 @@ theorem eqOn_generalizedPower_axialDomain (hn : 2 ≤ n) (α : ℝ) {k : ℕ} {P
     rcases (euclideanSqNorm_nonneg (Pi.single i 1 : EuclideanPoint n)).lt_or_eq with h | h
     · exact h
     · exact absurd (euclideanSqNorm_eq_zero_iff.1 h.symm) hx
-  refine eqOn_generalizedPower (by omega) α hP (isOpen_axialDomain isOpen_genPowDomain)
-    (isPreconnected_axialDomain_genPowDomain hn) subset_rfl hG (p₀ := (0, Pi.single i 1))
-    ⟨hS, by simpa using hS⟩ rfl fun p hp hp0 => ?_
+  have hO := isOpen_axialDomain (n := n) isOpen_generalizedPowerDomain
+  exact eqOn_of_smoothCKMonogenicOnNhd (by omega) hO
+    (isPreconnected_axialDomain_generalizedPowerDomain hn) h₁ h₂ hO subset_rfl
+    (p₀ := (0, Pi.single i 1)) ⟨hS, by simpa using hS⟩ rfl h
+
+/-- **The generalized power function is the CK extension of `ω^α Pₖ` to the whole of
+`{|x₀| < |x|}`**, `n ≥ 2` [DSS92, III.2.3, Theorem 2.3.1]: a smooth solution there with
+`G(0, x) = ω^α Pₖ(x)` for `x ≠ 0` is `X_k^α Pₖ`. -/
+theorem eqOn_generalizedPower_axialDomain (hn : 2 ≤ n) (α : ℝ) {k : ℕ} {P : CliffordPolynomial n}
+    (hP : P ∈ homogeneousMonogenicSubmodule n k)
+        {G : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hG : SmoothCKMonogenicOnNhd G (axialDomain n generalizedPowerDomain))
+    (hbd : ∀ x : EuclideanPoint n, x ≠ 0 → G (0, x) = generalizedPower α k P (0, x)) :
+    EqOn G (generalizedPower α k P) (axialDomain n generalizedPowerDomain) := by
+  refine eqOn_axialDomain_generalizedPowerDomain hn hG
+      (smoothCKMonogenicOnNhd_generalizedPower α hP)
+    fun p hp hp0 => ?_
   obtain ⟨t, x⟩ := p
   simp only at hp0
   subst hp0

@@ -244,7 +244,8 @@ theorem cliffordPolynomialRealize_polynomialReflection (w : Fin n → ℝ)
 
 /-- The row identity of a reflection, in the shape `smoothDirac_mul_comp_linearSubstMap_apply`
 takes. -/
-theorem sum_reflectionMatrix_smul_ι_mul' {w : Fin n → ℝ} (hw : ∑ k, w k ^ 2 = 1) (j : Fin n) :
+theorem sum_reflectionMatrix_smul_ι_mul_eq_neg_mul {w : Fin n → ℝ} (hw : ∑ k, w k ^ 2 = 1)
+    (j : Fin n) :
     (∑ i, reflectionMatrix w j i •
         (CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) *
           CliffordAlgebra.ι (euclideanQuadraticForm n) w)) =
@@ -261,7 +262,7 @@ theorem smoothDirac_smoothReflection_apply {w : Fin n → ℝ} (hw : ∑ k, w k 
     smoothDirac (smoothReflection w f) x = -smoothReflection w (smoothDirac f) x := by
   change smoothDirac (fun y => CliffordAlgebra.ι (euclideanQuadraticForm n) w *
     f (linearSubstMap (reflectionMatrix w) y)) x = _
-  rw [smoothDirac_mul_comp_linearSubstMap_apply (sum_reflectionMatrix_smul_ι_mul' hw) hf,
+  rw [smoothDirac_mul_comp_linearSubstMap_apply (sum_reflectionMatrix_smul_ι_mul_eq_neg_mul hw) hf,
     neg_mul]
   rfl
 
@@ -280,14 +281,14 @@ at `w x w` makes `R_w f` monogenic at `x`. -/
 theorem SmoothMonogenicAt.smoothReflection {w : Fin n → ℝ} (hw : ∑ k, w k ^ 2 = 1)
     (hf : SmoothMonogenicAt f (linearSubstMap (reflectionMatrix w) x)) :
     SmoothMonogenicAt (smoothReflection w f) x :=
-  hf.mul_comp_linearSubstMap (sum_reflectionMatrix_smul_ι_mul' hw)
+  hf.mul_comp_linearSubstMap (sum_reflectionMatrix_smul_ι_mul_eq_neg_mul hw)
 
 /-- **Reflections preserve monogenicity on a neighbourhood**: `f` monogenic near `Ω` makes
 `R_w f` monogenic near the reflected set. -/
 theorem SmoothMonogenicOnNhd.smoothReflection {w : Fin n → ℝ} (hw : ∑ k, w k ^ 2 = 1)
     (hf : SmoothMonogenicOnNhd f Ω) :
     SmoothMonogenicOnNhd (smoothReflection w f) (linearSubstMap (reflectionMatrix w) ⁻¹' Ω) :=
-  hf.mul_comp_linearSubstMap (sum_reflectionMatrix_smul_ι_mul' hw)
+  hf.mul_comp_linearSubstMap (sum_reflectionMatrix_smul_ι_mul_eq_neg_mul hw)
 
 /-- **A reflection is an involution**: `x ↦ x − 2⟨x, w⟩ w` applied twice is the identity for a
 unit `w`. -/
@@ -329,7 +330,7 @@ theorem SmoothMonogenicOnNhd.smoothReflection_image {w : Fin n → ℝ} (hw : �
 /-- **Reflections preserve smooth monogenicity.** -/
 theorem SmoothMonogenic.smoothReflection {w : Fin n → ℝ} (hw : ∑ k, w k ^ 2 = 1)
     (hf : SmoothMonogenic f) : SmoothMonogenic (smoothReflection w f) :=
-  hf.mul_comp_linearSubstMap (sum_reflectionMatrix_smul_ι_mul' hw)
+  hf.mul_comp_linearSubstMap (sum_reflectionMatrix_smul_ι_mul_eq_neg_mul hw)
 
 /-- The reflection of the constant `a` is the constant `w a`: with `ι_ne_zero_of_unit`, the
 reflection is neither zero nor the identity on the monogenic constant `1`. -/

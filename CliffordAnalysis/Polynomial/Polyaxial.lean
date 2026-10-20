@@ -53,9 +53,10 @@ The statements proved, with `m_j = #M_j`:
 The source's `ω^σ P(ω)` on the product of spheres `S = ∏ S^{m_j − 1}` is read through its
 homogeneous extension `x^σ P(x) = (∏ⱼ r_j^{σ_j + k_j}) ω^σ P(ω)`; `Γ_{ω_j}` is angular in the `j`-th
 block, so the eigenvalue is the same. The decomposition of `L²(S; V)` (Theorem 2.2.1, which the book
-prints as "Theorem 1.2.1"), beyond its orthogonality in `Spherical/PolyaxialOrthogonality.lean`, and
-the Laurent expansion of 2.3 are not formalized here; the Laurent equations of 2.3.4 and 2.4.1–2.4.2
-are `Polynomial/PolyaxialLaurent.lean`. The block anticommutator
+prints as "Theorem 1.2.1") is `Spherical/PolyaxialCompleteness.lean` for two blocks and
+`Spherical/PolyaxialHilbertSum.lean` for any number, the Laurent expansion of 2.3.3 on a ball about
+the origin `Polyaxial/Expansion.lean`; the Laurent equations of 2.3.4 and 2.4.1–2.4.2 are
+`Polynomial/PolyaxialLaurent.lean`. The block anticommutator
 `∂_{x_j} x_j + x_j ∂_{x_j} = −2E_j − m_j` (`blockDirac_blockPosition_anticomm`) and
 `[E_j, x_j] = x_j` (`blockEuler_blockPosition_self`) are the one-block forms of
 `Polynomial/PositionDirac.lean` and `Polynomial/OperatorRelations.lean`.
@@ -144,11 +145,11 @@ theorem blockAngular_univ {n : ℕ} (f : CliffordPolynomial n) :
   rw [blockAngular_apply, polynomialAngular, blockDirac_univ, blockPosition_univ,
     blockEuler_univ]
 
-/-- A sum over all coordinates regrouped along a splitting into disjoint blocks. -/
-private theorem sum_univ_eq_sum_blocks {n N : ℕ} (M : Fin N → Finset (Fin n))
+/-- `∑_i g i = ∑_j ∑_{i ∈ M_j} g i`: a sum over all coordinates regrouped along a splitting into
+disjoint blocks. -/
+theorem sum_eq_sum_blocks {n N : ℕ} {α : Type*} [AddCommMonoid α] (M : Fin N → Finset (Fin n))
     (hdisj : ∀ j j', j ≠ j' → Disjoint (M j) (M j')) (hcover : ∀ i, ∃ j, i ∈ M j)
-    (g : Fin n → CliffordPolynomial n) :
-    ∑ i, g i = ∑ j, ∑ i ∈ M j, g i := by
+    (g : Fin n → α) : ∑ i, g i = ∑ j, ∑ i ∈ M j, g i := by
   classical
   have hu : (Finset.univ : Finset (Fin n)) = Finset.univ.biUnion M := by
     ext i
@@ -163,7 +164,7 @@ theorem polynomialDirac_eq_sum_blockDirac {n N : ℕ} (M : Fin N → Finset (Fin
     (hdisj : ∀ j j', j ≠ j' → Disjoint (M j) (M j')) (hcover : ∀ i, ∃ j, i ∈ M j)
     (f : CliffordPolynomial n) :
     polynomialDirac f = ∑ j, blockDirac (M j) f := by
-  rw [← blockDirac_univ, blockDirac_apply, sum_univ_eq_sum_blocks M hdisj hcover]
+  rw [← blockDirac_univ, blockDirac_apply, sum_eq_sum_blocks M hdisj hcover]
   simp only [blockDirac_apply]
 
 /-- **`x = ∑ⱼ x_j`** for a splitting of the coordinates into disjoint blocks
@@ -172,7 +173,7 @@ theorem polynomialPosition_eq_sum_blockPosition {n N : ℕ} (M : Fin N → Finse
     (hdisj : ∀ j j', j ≠ j' → Disjoint (M j) (M j')) (hcover : ∀ i, ∃ j, i ∈ M j)
     (f : CliffordPolynomial n) :
     polynomialPosition f = ∑ j, blockPosition (M j) f := by
-  rw [← blockPosition_univ, blockPosition_apply, sum_univ_eq_sum_blocks M hdisj hcover]
+  rw [← blockPosition_univ, blockPosition_apply, sum_eq_sum_blocks M hdisj hcover]
   simp only [blockPosition_apply]
 
 /-- A polynomial annihilated by every block Dirac operator is monogenic. -/
@@ -439,7 +440,7 @@ theorem blockPosition_blockPosition_iterate {n : ℕ} {S T : Finset (Fin n)} (h 
       module
 
 /-- A block Dirac operator killing `f` kills `x_T^e f` for a disjoint block `T`. -/
-private theorem blockDirac_blockPosition_iterate {n : ℕ} {S T : Finset (Fin n)}
+theorem blockDirac_blockPosition_iterate_eq_zero {n : ℕ} {S T : Finset (Fin n)}
     (h : Disjoint S T) {f : CliffordPolynomial n} (hD : blockDirac S f = 0) (e : ℕ) :
     blockDirac S ((blockPosition T)^[e] f) = 0 := by
   induction e with
@@ -449,7 +450,7 @@ private theorem blockDirac_blockPosition_iterate {n : ℕ} {S T : Finset (Fin n)
         (blockDirac_blockPosition_anticomm_of_disjoint h _), ih, map_zero, neg_zero]
 
 /-- `E_S x_T^e = x_T^e E_S` for disjoint blocks. -/
-private theorem blockEuler_blockPosition_iterate {n : ℕ} {S T : Finset (Fin n)}
+theorem blockEuler_blockPosition_iterate_of_disjoint {n : ℕ} {S T : Finset (Fin n)}
     (h : Disjoint S T) (f : CliffordPolynomial n) (e : ℕ) :
     blockEuler S ((blockPosition T)^[e] f) = (blockPosition T)^[e] (blockEuler S f) := by
   induction e with
@@ -479,7 +480,7 @@ private theorem blockDirac_blockPositionProd {n N : ℕ} {M : Fin N → Finset (
     ∀ l : List (Fin N), j ∉ l → blockDirac (M j) (blockPositionProd M e l f) = 0
   | [], _ => hD
   | i :: l, hj =>
-      blockDirac_blockPosition_iterate (hdisj j i fun h => hj (h ▸ List.mem_cons_self ..))
+      blockDirac_blockPosition_iterate_eq_zero (hdisj j i fun h => hj (h ▸ List.mem_cons_self ..))
         (blockDirac_blockPositionProd hdisj e hD l fun h => hj (List.mem_cons_of_mem _ h)) _
 
 /-- The Euler operator of a block outside the list passes through `x_{l₁}^{e(l₁)} ⋯`. -/
@@ -490,7 +491,7 @@ private theorem blockEuler_blockPositionProd {n N : ℕ} {M : Fin N → Finset (
       blockEuler (M j) (blockPositionProd M e l f) = c • blockPositionProd M e l f
   | [], _ => hE
   | i :: l, hj => by
-      rw [blockPositionProd, blockEuler_blockPosition_iterate
+      rw [blockPositionProd, blockEuler_blockPosition_iterate_of_disjoint
         (hdisj j i fun h => hj (h ▸ List.mem_cons_self ..)),
         blockEuler_blockPositionProd hdisj e hE l fun h => hj (List.mem_cons_of_mem _ h),
         iterate_map_smul]

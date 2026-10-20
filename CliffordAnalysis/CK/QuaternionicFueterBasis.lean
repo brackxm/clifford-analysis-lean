@@ -340,19 +340,14 @@ theorem card_quaternionicFueterIndex (k : ℕ) :
     show 2 + k - 1 = k + 1 by omega, show 2 + (k + 1) - 1 = k + 1 + 1 by omega,
     Nat.choose_succ_self_right, Nat.choose_succ_self_right]
 
-/-- The family is independent in the submodule. -/
-theorem linearIndependent_quaternionicFueterFamily' (k : ℕ) :
-    LinearIndependent ℝ (quaternionicFueterFamily k) :=
-  LinearIndependent.of_comp (paravectorMonogenicSubmodule 2 k).subtype
-    (linearIndependent_quaternionicFueterFamily k)
-
 /-- **[Del07, Remark 6, p. 1059]**: the Fueter polynomials `F^l`, `l ≤ k`, and the
 `F^l e₀ + F^{l−1} e₁`, `l ≤ k + 1`, are a basis of the paravector-valued homogeneous monogenic
 polynomials of degree `k` on `ℝ³`. -/
 def quaternionicFueterBasis (k : ℕ) :
     Module.Basis (Fin (k + 1) ⊕ Fin (k + 2)) ℝ (paravectorMonogenicSubmodule 2 k) :=
   basisOfLinearIndependentOfCardEqFinrank (b := quaternionicFueterFamily k)
-    (linearIndependent_quaternionicFueterFamily' k) (card_quaternionicFueterIndex k)
+    (.of_comp (paravectorMonogenicSubmodule 2 k).subtype
+      (linearIndependent_quaternionicFueterFamily k)) (card_quaternionicFueterIndex k)
 
 theorem quaternionicFueterBasis_apply (k : ℕ) (i) :
     quaternionicFueterBasis k i = quaternionicFueterFamily k i := by

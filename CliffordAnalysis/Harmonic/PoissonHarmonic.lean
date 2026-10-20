@@ -61,6 +61,22 @@ theorem poissonIntegral_smul (f : unitSphere n → ℝ) (r : ℝ) (η : unitSphe
   rw [hswap, hpow _ (norm_nonneg _), div_eq_mul_inv, mul_inv]
   ring
 
+/-- A point of the open unit ball is off the unit sphere. -/
+theorem ne_of_mem_ball_unitSphere {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ Metric.ball 0 1)
+    (ω : unitSphere n) : x ≠ ω := by
+  rintro rfl
+  simp at hx
+
+/-- A function continuous off the diagonal, read at `(x, ω)`, is continuous on
+`B(0, 1) × S^{n−1}`. -/
+theorem continuousOn_ball_prod_unitSphere {β : Type*} [TopologicalSpace β]
+    {g : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) → β}
+    (hg : ContinuousOn g {q | q.1 ≠ q.2}) :
+    ContinuousOn (fun p : EuclideanSpace ℝ (Fin n) × unitSphere n => g (p.1, p.2))
+      (Metric.ball 0 1 ×ˢ Set.univ) :=
+  hg.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)).continuousOn
+    fun p hp => ne_of_mem_ball_unitSphere hp.1 p.2
+
 /-- **The derivative of the Poisson integral** in the open unit ball:
 `Du(x) = ∫ σ⁻¹ f(ω) ⟨∇ₓ(kernel)(ω, x), ·⟩ dσ(ω)`, differentiating under the integral. -/
 theorem hasFDerivAt_poissonIntegral {f : unitSphere n → ℝ} (hf : Continuous f)
@@ -70,25 +86,10 @@ theorem hasFDerivAt_poissonIntegral {f : unitSphere n → ℝ} (hf : Continuous 
         innerSL ℝ (poissonKernelGrad n (ω : EuclideanSpace ℝ (Fin n)) x) ∂sphereMeasure n) x := by
   set σ := (sphereMeasure n).real Set.univ
   set U : Set (EuclideanSpace ℝ (Fin n)) := Metric.ball 0 1
-  have hne : ∀ x ∈ U, ∀ ω : unitSphere n, x ≠ (ω : EuclideanSpace ℝ (Fin n)) := by
-    intro x hx ω h
-    have h1 : ‖x‖ < 1 := by simpa [U] using hx
-    have h2 : ‖(ω : EuclideanSpace ℝ (Fin n))‖ = 1 := by simp
-    rw [h] at h1
-    linarith
-  have hmap : ∀ p ∈ U ×ˢ (Set.univ : Set (unitSphere n)),
-      (p.1, (p.2 : EuclideanSpace ℝ (Fin n))) ∈
-        {q : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) | q.1 ≠ q.2} :=
-    fun p hp => hne p.1 hp.1 p.2
-  have hcm : Continuous fun p : EuclideanSpace ℝ (Fin n) × unitSphere n =>
-      (p.1, (p.2 : EuclideanSpace ℝ (Fin n))) :=
-    continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
   set c : unitSphere n → ℝ := fun ω => σ⁻¹ * f ω
   have hc : Continuous c := continuous_const.mul hf
-  have hK := (continuousOn_poissonKernelFun (E := EuclideanSpace ℝ (Fin n)) n).comp
-    hcm.continuousOn hmap
-  have hGr := (continuousOn_poissonKernelGrad (E := EuclideanSpace ℝ (Fin n)) n).comp
-    hcm.continuousOn hmap
+  have hK := continuousOn_ball_prod_unitSphere (n := n) (continuousOn_poissonKernelFun n)
+  have hGr := continuousOn_ball_prod_unitSphere (n := n) (continuousOn_poissonKernelGrad n)
   have hFc : ContinuousOn (fun p : EuclideanSpace ℝ (Fin n) × unitSphere n =>
       c p.2 * poissonKernelFun n (p.2 : EuclideanSpace ℝ (Fin n)) p.1) (U ×ˢ Set.univ) :=
     (hc.comp continuous_snd).continuousOn.mul hK
@@ -102,7 +103,7 @@ theorem hasFDerivAt_poissonIntegral {f : unitSphere n → ℝ} (hf : Continuous 
   have hd1 : ∀ x ∈ U, ∀ ω : unitSphere n,
       HasFDerivAt (fun y => c ω * poissonKernelFun n (ω : EuclideanSpace ℝ (Fin n)) y)
         (c ω • innerSL ℝ (poissonKernelGrad n (ω : EuclideanSpace ℝ (Fin n)) x)) x :=
-    fun x hx ω => (hasFDerivAt_poissonKernelFun (n : ℝ) (hne x hx ω)).const_mul (c ω)
+    fun x hx ω => (hasFDerivAt_poissonKernelFun (n : ℝ) (ne_of_mem_ball_unitSphere hx ω)).const_mul (c ω)
   exact hasFDerivAt_integral_of_continuousOn Metric.isOpen_ball hFs hF'c hd1 hx
 
 /-- **The Poisson integral of a continuous function is harmonic in the open unit ball**, in
@@ -112,19 +113,6 @@ theorem harmonicOnNhd_poissonIntegral {f : unitSphere n → ℝ} (hf : Continuou
   set σ := (sphereMeasure n).real Set.univ
   set U : Set (EuclideanSpace ℝ (Fin n)) := Metric.ball 0 1
   have hU : IsOpen U := Metric.isOpen_ball
-  have hne : ∀ x ∈ U, ∀ ω : unitSphere n, x ≠ (ω : EuclideanSpace ℝ (Fin n)) := by
-    intro x hx ω h
-    have h1 : ‖x‖ < 1 := by simpa [U] using hx
-    have h2 : ‖(ω : EuclideanSpace ℝ (Fin n))‖ = 1 := by simp
-    rw [h] at h1
-    linarith
-  have hmap : ∀ p ∈ U ×ˢ (Set.univ : Set (unitSphere n)),
-      (p.1, (p.2 : EuclideanSpace ℝ (Fin n))) ∈
-        {q : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n) | q.1 ≠ q.2} :=
-    fun p hp => hne p.1 hp.1 p.2
-  have hcm : Continuous fun p : EuclideanSpace ℝ (Fin n) × unitSphere n =>
-      (p.1, (p.2 : EuclideanSpace ℝ (Fin n))) :=
-    continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
   set c : unitSphere n → ℝ := fun ω => σ⁻¹ * f ω
   have hc : Continuous c := continuous_const.mul hf
   set F' : EuclideanSpace ℝ (Fin n) → unitSphere n → EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ :=
@@ -132,10 +120,8 @@ theorem harmonicOnNhd_poissonIntegral {f : unitSphere n → ℝ} (hf : Continuou
   set G' : EuclideanSpace ℝ (Fin n) → unitSphere n →
       EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ :=
     fun x ω => c ω • (innerSL ℝ).comp (poissonKernelHess n (ω : EuclideanSpace ℝ (Fin n)) x)
-  have hGr := (continuousOn_poissonKernelGrad (E := EuclideanSpace ℝ (Fin n)) n).comp
-    hcm.continuousOn hmap
-  have hHe := (continuousOn_poissonKernelHess (E := EuclideanSpace ℝ (Fin n)) n).comp
-    hcm.continuousOn hmap
+  have hGr := continuousOn_ball_prod_unitSphere (n := n) (continuousOn_poissonKernelGrad n)
+  have hHe := continuousOn_ball_prod_unitSphere (n := n) (continuousOn_poissonKernelHess n)
   have hF'c : ContinuousOn (fun p : EuclideanSpace ℝ (Fin n) × unitSphere n => F' p.1 p.2)
       (U ×ˢ Set.univ) :=
     (hc.comp continuous_snd).continuousOn.smul ((innerSL ℝ).continuous.comp_continuousOn hGr)
@@ -149,7 +135,7 @@ theorem harmonicOnNhd_poissonIntegral {f : unitSphere n → ℝ} (hf : Continuou
   have hG's : ∀ x ∈ U, Continuous (G' x) := fun x hx =>
     hG'c.comp_continuous (continuous_const.prodMk continuous_id) fun ω => ⟨hx, trivial⟩
   have hd2 : ∀ x ∈ U, ∀ ω, HasFDerivAt (F' · ω) (G' x ω) x := fun x hx ω =>
-    ((innerSL ℝ).hasFDerivAt.comp x (hasFDerivAt_poissonKernelGrad (n : ℝ) (hne x hx ω))).const_smul
+    ((innerSL ℝ).hasFDerivAt.comp x (hasFDerivAt_poissonKernelGrad (n : ℝ) (ne_of_mem_ball_unitSphere hx ω))).const_smul
       (c ω)
   have hD1 : ∀ x ∈ U, HasFDerivAt (poissonIntegral n f)
       (∫ ω, F' x ω ∂sphereMeasure n) x := fun x hx => hasFDerivAt_poissonIntegral hf hx
@@ -163,7 +149,7 @@ theorem harmonicOnNhd_poissonIntegral {f : unitSphere n → ℝ} (hf : Continuou
         (stdOrthonormalBasis ℝ (EuclideanSpace ℝ (Fin n)) i))
         (stdOrthonormalBasis ℝ (EuclideanSpace ℝ (Fin n)) i) = 0 := fun x hx ω => by
     exact sum_inner_poissonKernelHess_eq_zero (stdOrthonormalBasis ℝ (EuclideanSpace ℝ (Fin n)))
-      (by simp) (by simp) (hne x hx ω)
+      (by simp) (by simp) (ne_of_mem_ball_unitSphere hx ω)
   intro x hx
   refine ⟨?_, ?_⟩
   · have h : ContDiffAt ℝ ((1 : ℕ) + 1) (poissonIntegral n f) x := by

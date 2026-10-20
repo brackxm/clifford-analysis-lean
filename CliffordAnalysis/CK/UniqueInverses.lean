@@ -94,23 +94,6 @@ theorem existsUnique_polynomialDirac_eq (hn : 0 < n) (f : CliffordPolynomial n) 
     rw [polynomialPosition, map_sub, sub_eq_zero] at h0
     exact h0
 
-/-- The homogeneous components of degree `0` and `1` are harmonic. -/
-theorem polynomialLaplacian_cliffordHomogeneousComponent_eq_zero_of_lt_two {k : ℕ} (hk : k < 2)
-    (P : CliffordPolynomial n) : polynomialLaplacian (cliffordHomogeneousComponent k P) = 0 := by
-  have htm : ∀ (a : EuclideanCliffordAlgebra n) (p : MvPolynomial (Fin n) ℝ),
-      polynomialLaplacian (CliffordPolynomial.tmul a p) = CliffordPolynomial.tmul a (scalarLaplacian p) :=
-    fun a p => by
-      rw [polynomialLaplacian_eq_sum, scalarLaplacian_apply]
-      simp only [polynomialPartialDerivative_tmul]
-      exact (TensorProduct.tmul_sum _ _ _).symm
-  induction P using TensorProduct.inductionOn with
-  | tmul a p =>
-      change polynomialLaplacian (cliffordHomogeneousComponent k (CliffordPolynomial.tmul a p)) = 0
-      rw [cliffordHomogeneousComponent_tmul, htm,
-        scalarLaplacian_eq_zero_of_isHomogeneous_lt_two (MvPolynomial.homogeneousComponent_isHomogeneous k p) hk,
-        CliffordPolynomial.tmul_zero]
-  | add P Q hP hQ => rw [map_add, polynomialLaplacian_add, hP, hQ, add_zero]
-
 /-- **Every polynomial is a harmonic polynomial plus an `|x|²`-multiple**, `n ≥ 1`: each homogeneous component of degree
 at least `2` splits (`homogeneous_exists_harmonic_add_radiusSquared`), and those of degree `0`, `1` are harmonic. -/
 theorem exists_polynomialHarmonic_add_polynomialRadiusSquared (hn : 0 < n) (g : CliffordPolynomial n) :

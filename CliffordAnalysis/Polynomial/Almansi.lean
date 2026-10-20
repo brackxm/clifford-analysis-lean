@@ -9,6 +9,7 @@ import CliffordAnalysis.Polynomial.DiracTermination
 import CliffordAnalysis.Polynomial.FischerDirectSum
 import CliffordAnalysis.Polynomial.HomogeneousComponent
 import CliffordAnalysis.Polynomial.PositionPowerDirac
+import CliffordAnalysis.Scalar.Almansi
 
 /-!
 # The Almansi decomposition of `ker Dᵐ`
@@ -21,8 +22,8 @@ Almansi's theorem for the Dirac operator: for `0 < n`, a Clifford polynomial `f`
 and the `gⱼ` are unique (`polynomialDiracIterate_eq_zero_iff_exists_almansi`, `almansi_unique`).
 As submodules, `ker Dᵐ = ⨁_{j<m} xʲ · ker D` (`iSup_almansiPiece`, `almansiPiece_iSupIndep`,
 `almansi_isInternal`).  This is [MR02, Theorem 2.1 and eq. (5), p. 1544] for polynomials; the
-source proves it for smooth functions on a star-like domain, with explicit formulas (4) for the
-`gⱼ` through radial integral operators, which are not formalized here.  The proof below goes
+source proves it for smooth functions on a star-like domain (`Harmonic/StarLikeAlmansi.lean`), with
+explicit formulas (4) for the `gⱼ` through radial integral operators (`Harmonic/AlmansiFormulas.lean`).  The proof below goes
 through the Fischer decomposition instead.
 
 ## The argument
@@ -354,6 +355,26 @@ theorem cliffordHomogeneousComponent_polynomialPositionPower {n : ℕ} (k j : �
   · simp only [hjk, and_true]
     rw [Finset.sum_ite_eq, ite_eq_left (Finset.mem_range.mpr (by omega))]
   · simp [hjk]
+
+/-- The Laplacian acts on the scalar factor of a pure tensor: `Δ (a ⊗ p) = a ⊗ Δp`. -/
+theorem polynomialLaplacian_tmul {n : ℕ} (a : EuclideanCliffordAlgebra n)
+    (p : MvPolynomial (Fin n) ℝ) :
+    polynomialLaplacian (CliffordPolynomial.tmul a p) =
+      CliffordPolynomial.tmul a (scalarLaplacian p) := by
+  rw [polynomialLaplacian_eq_sum, scalarLaplacian_apply]
+  simp only [polynomialPartialDerivative_tmul]
+  exact (TensorProduct.tmul_sum _ _ _).symm
+
+/-- The components of degree `0` and `1` are harmonic. -/
+theorem polynomialLaplacian_cliffordHomogeneousComponent_eq_zero_of_lt_two {n k : ℕ}
+    (hk : k < 2) (P : CliffordPolynomial n) : polynomialLaplacian (cliffordHomogeneousComponent k P) = 0 := by
+  induction P using TensorProduct.inductionOn with
+  | tmul a p =>
+      change polynomialLaplacian (cliffordHomogeneousComponent k (CliffordPolynomial.tmul a p)) = 0
+      rw [cliffordHomogeneousComponent_tmul, polynomialLaplacian_tmul,
+        scalarLaplacian_eq_zero_of_isHomogeneous_lt_two (MvPolynomial.homogeneousComponent_isHomogeneous k p) hk,
+        CliffordPolynomial.tmul_zero]
+  | add P Q hP hQ => rw [map_add, polynomialLaplacian_add, hP, hQ, add_zero]
 
 /-- Every homogeneous component of a monogenic polynomial is monogenic. -/
 theorem PolynomialMonogenic.cliffordHomogeneousComponent {n : ℕ} {f : CliffordPolynomial n}

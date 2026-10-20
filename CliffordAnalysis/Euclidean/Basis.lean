@@ -81,6 +81,11 @@ theorem euclideanCliffordBasis_empty (n : ℕ) :
   classical
   simp [euclideanCliffordBasis, ExteriorAlgebra.basis_apply]
 
+/-- `1 ≠ 0` in `Cl_{0,n}`: `1` is the basis vector `e_∅`. -/
+theorem euclideanClifford_one_ne_zero {n : ℕ} : (1 : EuclideanCliffordAlgebra n) ≠ 0 := by
+  rw [← euclideanCliffordBasis_empty]
+  exact (euclideanCliffordBasis n).ne_zero ∅
+
 /-! ### Identification with the Clifford monomials -/
 
 section ChangeForm

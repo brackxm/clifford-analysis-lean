@@ -179,7 +179,7 @@ theorem sum_inversionJacobian_smul_mul (hx : x ≠ 0) (j : Fin n) :
   set e : Fin n → EuclideanCliffordAlgebra n := fun i =>
     CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) with he
   have hsq : X * X = algebraMap ℝ (EuclideanCliffordAlgebra n) (-ρ) := by
-    rw [hX, CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_apply']
+    rw [hX, CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_eq_neg_sum]
     rfl
   have hswap : e j * X = algebraMap ℝ (EuclideanCliffordAlgebra n) (-2 * x j) - X * e j := by
     have h := CliffordAlgebra.ι_mul_ι_add_swap (Q := euclideanQuadraticForm n) x
@@ -346,7 +346,7 @@ theorem cauchyKernel_mul_cauchyKernel_inversionMap (hx : x ≠ 0) :
   have hsq : CliffordAlgebra.ι (euclideanQuadraticForm n) x *
       CliffordAlgebra.ι (euclideanQuadraticForm n) x =
       algebraMap ℝ (EuclideanCliffordAlgebra n) (-euclideanNormSq x) := by
-    rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_apply']
+    rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_eq_neg_sum]
     rfl
   have hpow : euclideanNormSq x ^ (-(n : ℝ) / 2) *
       ((euclideanNormSq x)⁻¹ ^ (-(n : ℝ) / 2) * (euclideanNormSq x)⁻¹) * -euclideanNormSq x =

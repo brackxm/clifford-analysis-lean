@@ -30,11 +30,12 @@ monogenic about a sphere is determined by its values on the sphere; `n + 1 ≥ 2
   monogenic in an annulus about the sphere is the only monogenic extension of its trace there
   [BDS82, 28.5, p. 216].
 
-The source proves uniqueness inside its existence proof, through the Cauchy–Kowalewski theorem
-for the Laplacian; here it is Painlevé's theorem across the sphere and the identity theorem.
-The existence half of 28.4 and the space `a(S^m; A)` of analytic functions on the sphere are not
-formalized, the analytic functionals of 28.6 only through `Harmonic/AnalyticFunctionalsSphere.lean`
-(the analytic functions on `S` are not named, as in `Hardy/SphereTrace.lean`).
+The source proves uniqueness inside its existence proof, through the Cauchy–Kowalewski theorem for
+the Laplacian; here it is Painlevé's theorem across the sphere and the identity theorem. The
+existence half of 28.4 is `CKSmooth/SphereCKExtension.lean`, for analyticity read in stereographic
+charts, and `AnalyticFunctional/SphereAnalyticRestriction.lean`, for functions analytic at the
+points of `S`; the topology of 28.5 is not formalized, and the analytic functionals of 28.6 are
+reached only through `Harmonic/AnalyticFunctionalsSphere.lean`.
 
 See the reference key in `references.md`.
 -/

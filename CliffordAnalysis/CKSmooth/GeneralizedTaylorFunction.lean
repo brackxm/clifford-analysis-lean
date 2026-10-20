@@ -13,21 +13,22 @@ import CliffordAnalysis.Spherical.Restriction
 model. For `Pₖ` homogeneous monogenic of degree `k` and a real power series `A₀(x₀) = ∑ₛ cₛ (x₀ − t₀)ˢ`,
 the generalized CK extension of `A₀(x₀) Pₖ(x)` is
 
-`f(x₀, x) = ∑ₛ cₛ (s!/Pₖ(s)) CK(xˢ Pₖ)(x₀ − t₀, x)`   (`gtfSeries`),
+`f(x₀, x) = ∑ₛ cₛ (s!/Pₖ(s)) CK(xˢ Pₖ)(x₀ − t₀, x)`   (`generalizedTaylorFunctionSeries`),
 
 `Pₖ(s) = κ(1) ⋯ κ(s)`: the CK extension of `xˢ Pₖ` from `x₀ = 0` has the term `x₀ˢ Pₖ(x)` with
 coefficient `Pₖ(s)/s!` (`abelCoeff_self_ge_one`), so `(s!/Pₖ(s)) CK(xˢ Pₖ) = x₀ˢ Pₖ + x(⋯)` is the
 generalized CK extension of `x₀ˢ Pₖ`. For `n ≥ 1` and `∑ₛ |cₛ| rˢ < ∞` whenever `r < R`, `f` is
-monogenic on `|x₀ − t₀| + |x| < R` (`smoothCKMonogenicOnNhd_gtfSeries`, by Abel's lemma, the
-factors `s!/Pₖ(s)` being at most `1`), and `A₀` is its Taylor coefficient:
-`lim_{ρ → 0+} ρ^{−k} f(x₀, ρξ) = A₀(x₀) Pₖ(ξ)` (`tendsto_gtfSeries`), the source's
-`Pₖ(ξ) A₀(y) = lim_{ρ→0} ρ^{−k} f(ρξ, y)`.
+monogenic on `|x₀ − t₀| + |x| < R` (`smoothCKMonogenicOnNhd_generalizedTaylorFunctionSeries`, by
+Abel's lemma, the factors `s!/Pₖ(s)` being at most `1`), and `A₀` is its Taylor coefficient:
+`lim_{ρ → 0+} ρ^{−k} f(x₀, ρξ) = A₀(x₀) Pₖ(ξ)` (`tendsto_generalizedTaylorFunctionSeries`), the
+source's `Pₖ(ξ) A₀(y) = lim_{ρ→0} ρ^{−k} f(ρξ, y)`.
 
 The source works in `ℝ^m = ℝ^p × ℝ^q` with the Dirac operator `∂_x + ∂_y` and Clifford-valued
 coefficients, and writes the series as `∑ₗ xˡ Pₖ(x) Aₗ(y)` with `Aₗ` derived from `A₀` by `∂_y`, and
-its sum through Bessel functions of `|x| Δ_y^{1/2}` (`CKSmooth/GTFBessel.lean`); here `q = 1`, the
-operator is `∂₀ + D`, `cₛ` are real, and the series is summed over `s` rather than `l`. The
-uniqueness of the sequence `(Aₗ)` is not formalized.
+its sum through Bessel functions of `|x| Δ_y^{1/2}`
+(`CKSmooth/GeneralizedTaylorFunctionBessel.lean`); here `q = 1`, the operator is `∂₀ + D`, `cₛ` are
+real, and the series is summed over `s` rather than `l`. The uniqueness of `(Aₗ)` is, for
+polynomials, `sum_eq_generalizedCKExtension` (`Polynomial/GeneralizedCK.lean`).
 
 See the reference key in `references.md`.
 -/
@@ -59,35 +60,41 @@ theorem abelCoeff_self_ge_one (hn : n ≠ 0) (k s : ℕ) : 1 ≤ abelCoeff n k s
     fun i _ => le_positionPowerDiracConstant hn k (s - i)
 
 /-- The coefficients `cₛ s!/Pₖ(s)` of the series. -/
-def gtfCoeff (n k : ℕ) (c : ℕ → ℝ) (s : ℕ) : ℝ := c s / abelCoeff n k s s
+def generalizedTaylorFunctionCoeff (n k : ℕ) (c : ℕ → ℝ) (s : ℕ) : ℝ := c s / abelCoeff n k s s
 
-theorem abs_gtfCoeff_le (hn : n ≠ 0) (k : ℕ) (c : ℕ → ℝ) (s : ℕ) :
-    |gtfCoeff n k c s| ≤ |c s| := by
+theorem abs_generalizedTaylorFunctionCoeff_le (hn : n ≠ 0) (k : ℕ) (c : ℕ → ℝ) (s : ℕ) :
+    |generalizedTaylorFunctionCoeff n k c s| ≤ |c s| := by
   have h := abelCoeff_self_ge_one hn k s
-  rw [gtfCoeff, abs_div, abs_of_pos (show 0 < abelCoeff n k s s by linarith)]
+  rw [generalizedTaylorFunctionCoeff, abs_div, abs_of_pos (show 0 < abelCoeff n k s s by linarith)]
   exact div_le_self (abs_nonneg _) h
 
 /-- **The generalized CK extension of `A₀(x₀) M(x)`**, `A₀(x₀) = ∑ₛ cₛ (x₀ − t₀)ˢ`:
 `∑ₛ cₛ (s!/Pₖ(s)) CK(xˢ M)(x₀ − t₀, x)`. -/
-def gtfSeries (k : ℕ) (M : CliffordPolynomial n) (t₀ : ℝ) (c : ℕ → ℝ) (p : ℝ × EuclideanPoint n) :
+def generalizedTaylorFunctionSeries (k : ℕ) (M : CliffordPolynomial n) (t₀ : ℝ) (c : ℕ → ℝ)
+    (p : ℝ × EuclideanPoint n) :
     EuclideanCliffordAlgebra n :=
-  abelSeries M (gtfCoeff n k c) (p.1 - t₀, p.2)
+  abelSeries M (generalizedTaylorFunctionCoeff n k c) (p.1 - t₀, p.2)
 
 /-- **The generalized CK extension of `A₀(x₀) Pₖ(x)` is monogenic** [DSS92, II.5.1, Theorem 5.1.1,
 p. 265], `n ≥ 1`: on `|x₀ − t₀| + |x| < R` when `∑ₛ |cₛ| rˢ < ∞` for every `r < R`. -/
-theorem smoothCKMonogenicOnNhd_gtfSeries (hn : n ≠ 0) {k : ℕ} {M : CliffordPolynomial n}
+theorem smoothCKMonogenicOnNhd_generalizedTaylorFunctionSeries (hn : n ≠ 0) {k : ℕ}
+    {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousCliffordSubmodule n k) (hmono : PolynomialMonogenic M) (t₀ : ℝ) {R : ℝ}
     {c : ℕ → ℝ} (hc : ∀ r, 0 ≤ r → r < R → Summable fun s => |c s| * r ^ s) :
-    SmoothCKMonogenicOnNhd (gtfSeries k M t₀ c) {p | |p.1 - t₀| + euclideanNorm p.2 < R} := by
-  have hd : ∀ r, 0 ≤ r → r < R → Summable fun s => |gtfCoeff n k c s| * r ^ s :=
+    SmoothCKMonogenicOnNhd (generalizedTaylorFunctionSeries k M t₀ c)
+        {p | |p.1 - t₀| + euclideanNorm p.2 < R} := by
+  have hd : ∀ r, 0 ≤ r → r < R → Summable fun s => |generalizedTaylorFunctionCoeff n k c s| *
+      r ^ s :=
     fun r hr hrR => Summable.of_nonneg_of_le (fun s => by positivity)
-      (fun s => mul_le_mul_of_nonneg_right (abs_gtfCoeff_le hn k c s) (pow_nonneg hr _))
+      (fun s => mul_le_mul_of_nonneg_right (abs_generalizedTaylorFunctionCoeff_le hn k c s)
+          (pow_nonneg hr _))
       (hc r hr hrR)
   have hA := smoothCKMonogenicOnNhd_abelSeries hn hM hmono hd
   intro p hp
   have h := (hA (p - (t₀, 0)) (by simpa using hp)).comp_sub (a := (t₀, 0))
   convert h using 2 with q
-  rw [gtfSeries, show q - ((t₀, 0) : ℝ × EuclideanPoint n) = (q.1 - t₀, q.2) from
+  rw [generalizedTaylorFunctionSeries, show q - ((t₀, 0) : ℝ × EuclideanPoint n) =
+      (q.1 - t₀, q.2) from
     Prod.ext rfl (sub_zero _)]
 
 /-- `CK(xˢ M)` at `(u, ρξ)`: `ρᵏ ∑ᵢ (coefficient) uⁱ ρ^{s−i} ξ^{s−i} M(ξ)`. -/
@@ -106,16 +113,17 @@ theorem abelTerm_smul {k : ℕ} {M : CliffordPolynomial n} (hM : M ∈ homogeneo
 /-- **`A₀` is the Taylor coefficient of its generalized CK extension** [DSS92, II.5.1,
 Theorem 5.1.1, p. 265], `n ≥ 1`: for `|x₀ − t₀| < R` and every `ξ`,
 `ρ^{−k} f(x₀, ρξ) → A₀(x₀) M(ξ)` as `ρ → 0+`, in coordinates. -/
-theorem tendsto_gtfSeries (hn : n ≠ 0) {k : ℕ} {M : CliffordPolynomial n}
+theorem tendsto_generalizedTaylorFunctionSeries (hn : n ≠ 0) {k : ℕ} {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousCliffordSubmodule n k) (hmono : PolynomialMonogenic M) (t₀ : ℝ) {R : ℝ}
     {c : ℕ → ℝ} (hc : ∀ r, 0 ≤ r → r < R → Summable fun s => |c s| * r ^ s) {x₀ : ℝ}
     (hx₀ : |x₀ - t₀| < R) (ξ : EuclideanPoint n) :
-    Tendsto (fun ρ : ℝ => (ρ ^ k)⁻¹ • 𝔈 (gtfSeries k M t₀ c (x₀, ρ • ξ))) (𝓝[>] 0)
+    Tendsto (fun ρ : ℝ => (ρ ^ k)⁻¹ • 𝔈 (generalizedTaylorFunctionSeries k M t₀ c (x₀, ρ • ξ)))
+        (𝓝[>] 0)
       (𝓝 ((∑' s, c s * (x₀ - t₀) ^ s) • 𝔈 (cliffordPolynomialRealize n M ξ))) := by
   obtain ⟨K, hK, hKx⟩ := exists_norm_ι_mul_le (n := n)
   set u := x₀ - t₀
   set v := cliffordPolynomialRealize n M ξ
-  set d := gtfCoeff n k c
+  set d := generalizedTaylorFunctionCoeff n k c
   set cc := 2 * k + n - 1
   set w : ℕ → EuclideanCliffordCoordinates n := fun b =>
     𝔈 (CliffordAlgebra.ι (euclideanQuadraticForm n) ξ ^ b * v)
@@ -142,7 +150,7 @@ theorem tendsto_gtfSeries (hn : n ≠ 0) {k : ℕ} {M : CliffordPolynomial n}
   have hbound : ∀ s, ∀ ρ ∈ Set.Icc (-ρ₀) ρ₀, ‖T s ρ‖ ≤ B s := by
     intro s ρ hρ
     have hρa : |ρ| ≤ ρ₀ := abs_le.2 hρ
-    have hds := abs_gtfCoeff_le hn k c s
+    have hds := abs_generalizedTaylorFunctionCoeff_le hn k c s
     have hKv : 0 ≤ K * ‖𝔈 v‖ := mul_nonneg (by linarith) (norm_nonneg _)
     have hterm : ∀ i ∈ Finset.range (s + 1),
         ‖(d s * abelCoeff n k s i * u ^ i * ρ ^ (s - i)) • w (s - i)‖ ≤
@@ -197,7 +205,7 @@ theorem tendsto_gtfSeries (hn : n ≠ 0) {k : ℕ} {M : CliffordPolynomial n}
     simp only [T]
     rw [Finset.sum_eq_single s]
     · have h := abelCoeff_self_ge_one hn k s
-      simp only [Nat.sub_self, pow_zero, mul_one, w, one_mul, d, gtfCoeff]
+      simp only [Nat.sub_self, pow_zero, mul_one, w, one_mul, d, generalizedTaylorFunctionCoeff]
       congr 1
       field_simp
     · intro i hi his
@@ -208,7 +216,7 @@ theorem tendsto_gtfSeries (hn : n ≠ 0) {k : ℕ} {M : CliffordPolynomial n}
   refine (tendsto_nhdsWithin_of_tendsto_nhds hat.tendsto).congr' ?_
   filter_upwards [self_mem_nhdsWithin] with ρ hρ
   have hρ' : ρ ≠ 0 := (Set.mem_Ioi.mp hρ).ne'
-  simp only [gtfSeries, abelSeries, LinearEquiv.apply_symm_apply]
+  simp only [generalizedTaylorFunctionSeries, abelSeries, LinearEquiv.apply_symm_apply]
   rw [← tsum_const_smul'']
   refine tsum_congr fun s => ?_
   simp only [T, w]

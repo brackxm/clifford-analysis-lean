@@ -127,13 +127,6 @@ theorem axialRadialDeriv_monomial (a k : ℕ) (q : ℝ × ℝ) :
   convert ((hasDerivAt_neg s).pow k).const_mul (t ^ a) using 1
   ring
 
-theorem axialTimeDeriv_zero (q : ℝ × ℝ) : axialTimeDeriv (fun _ : ℝ × ℝ => (0 : ℝ)) q = 0 := by
-  simp [axialTimeDeriv]
-
-theorem axialRadialDeriv_zero (q : ℝ × ℝ) :
-    axialRadialDeriv (fun _ : ℝ × ℝ => (0 : ℝ)) q = 0 := by
-  simp [axialRadialDeriv]
-
 /-- `∂₀ (c x₀ᵃ (−s)ᵏ) = c a x₀ᵃ⁻¹ (−s)ᵏ`, as functions. -/
 theorem axialTimeDeriv_const_mul_monomial (c : ℝ) (a k : ℕ) :
     axialTimeDeriv (fun q : ℝ × ℝ => c * (q.1 ^ a * (-q.2) ^ k)) =
@@ -161,12 +154,6 @@ theorem axialRadialDeriv_monomial_eq (a k : ℕ) :
     axialRadialDeriv (fun q : ℝ × ℝ => q.1 ^ a * (-q.2) ^ k) =
       fun q => -(k : ℝ) * (q.1 ^ a * (-q.2) ^ (k - 1)) := by
   simpa only [one_mul] using axialRadialDeriv_const_mul_monomial 1 a k
-
-theorem axialTimeDeriv_zero_eq : axialTimeDeriv (fun _ : ℝ × ℝ => (0 : ℝ)) = fun _ => 0 :=
-  funext axialTimeDeriv_zero
-
-theorem axialRadialDeriv_zero_eq : axialRadialDeriv (fun _ : ℝ × ℝ => (0 : ℝ)) = fun _ => 0 :=
-  funext axialRadialDeriv_zero
 
 /-! ### The two computations of `∂₀ + D` agree -/
 
@@ -243,7 +230,7 @@ theorem smoothCKLaplacian_ckRealize_ckAxialMonomial (a b : ℕ) :
       funext p
       simp only [smoothAxial, axialTimeDeriv_monomial_eq, axialRadialDeriv_monomial_eq,
         axialTimeDeriv_const_mul_monomial, axialRadialDeriv_const_mul_monomial,
-        axialTimeDeriv_zero_eq, axialRadialDeriv_zero_eq, Pi.smul_apply, smul_add, smul_smul]
+        axialTimeDeriv_zero, axialRadialDeriv_zero, Pi.smul_apply, smul_add, smul_smul]
       push_cast
       module
     · have hκ₂ : positionPowerDiracConstant n 0 (2 * j + 1 + 1) = 2 * j + 2 := by
@@ -262,7 +249,7 @@ theorem smoothCKLaplacian_ckRealize_ckAxialMonomial (a b : ℕ) :
       funext p
       simp only [smoothAxial, axialTimeDeriv_monomial_eq, axialRadialDeriv_monomial_eq,
         axialTimeDeriv_const_mul_monomial, axialRadialDeriv_const_mul_monomial,
-        axialTimeDeriv_zero_eq, axialRadialDeriv_zero_eq, Pi.add_apply, Pi.smul_apply, smul_add,
+        axialTimeDeriv_zero, axialRadialDeriv_zero, Pi.add_apply, Pi.smul_apply, smul_add,
         smul_smul, Nat.add_sub_cancel]
       rcases j with _ | i
       · push_cast
@@ -283,7 +270,7 @@ theorem smoothCKLaplacian_ckRealize_ckAxialMonomial (a b : ℕ) :
       funext p
       simp only [smoothAxial, axialTimeDeriv_monomial_eq, axialRadialDeriv_monomial_eq,
         axialTimeDeriv_const_mul_monomial, axialRadialDeriv_const_mul_monomial,
-        axialTimeDeriv_zero_eq, axialRadialDeriv_zero_eq, Pi.smul_apply, smul_add, smul_smul]
+        axialTimeDeriv_zero, axialRadialDeriv_zero, Pi.smul_apply, smul_add, smul_smul]
       push_cast
       module
     · have hκ₂ : positionPowerDiracConstant n 0 (2 * j + 1 + 1) = 2 * j + 2 := by
@@ -296,7 +283,7 @@ theorem smoothCKLaplacian_ckRealize_ckAxialMonomial (a b : ℕ) :
       funext p
       simp only [smoothAxial, axialTimeDeriv_monomial_eq, axialRadialDeriv_monomial_eq,
         axialTimeDeriv_const_mul_monomial, axialRadialDeriv_const_mul_monomial,
-        axialTimeDeriv_zero_eq, axialRadialDeriv_zero_eq, Pi.add_apply, Pi.smul_apply, smul_add,
+        axialTimeDeriv_zero, axialRadialDeriv_zero, Pi.add_apply, Pi.smul_apply, smul_add,
         smul_smul, Nat.add_sub_cancel]
       rcases j with _ | i
       · push_cast

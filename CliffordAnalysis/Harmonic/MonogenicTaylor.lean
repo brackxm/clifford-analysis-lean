@@ -22,11 +22,12 @@ spherical monogenics.
 
 * `hasFDerivAt_diagonal_of_symm` — `d/dh A(h, …, h) v = (k + 1) A(h, …, h, v)` for a symmetric
   multilinear `A`.
-* `smoothDirac_cliffordTaylorTerm` — **each Taylor term is monogenic**: by symmetry of the iterated
-  derivative (`ContDiffAt.iteratedFDeriv_comp_perm`, `f` being analytic), `D` of the `k`-th term is
-  `k D^{k−1}(D f)(y₀)(h, …, h) = 0`.
+* `smoothDirac_cliffordTaylorTerm_succ`, `smoothDirac_cliffordTaylorTerm` — **each Taylor term is
+  monogenic**: by symmetry of the iterated derivative (`ContDiffAt.iteratedFDeriv_comp_perm`, `f`
+  being analytic), `D` of the `k`-th term is `k D^{k−1}(D f)(y₀)(h, …, h) = 0`.
 * `cliffordTaylorTerm_smul`, `eventually_hasSum_cliffordTaylorTerm` — the terms are homogeneous of
-  degree `k`, and `f(y₀ + h) = ∑ₖ D^k f(y₀)(h, …, h)/k!` near `0`, in coordinates.
+  degree `k`, and `f(y₀ + h) = ∑ₖ D^k f(y₀)(h, …, h)/k!` near `0`, in coordinates; for any `f`
+  with analytic coordinates at `y₀`, `eventually_hasSum_cliffordTaylorTerm_of_analyticAt`.
 * `exists_homogeneousMonogenic_realize_eq_cliffordTaylorTerm` — **each Taylor term is the realization
   of an element of `M_k`**: a monogenic polynomial of degree `≤ k` by Liouville for polynomial growth,
   whose degree-`k` component realizes it by homogeneity
@@ -98,63 +99,104 @@ theorem contDiff_cliffordTaylorTerm (f : EuclideanPoint n → EuclideanCliffordA
   exact ((iteratedFDeriv ℝ k (cliffordCoordinatesL2 f) y₀).contDiff.comp
     (contDiff_pi.2 fun _ => contDiff_id)).comp (euclideanSpaceEquiv n).symm.contDiff
 
+/-- **`D` of a Taylor term is the Taylor term of `D`**: for `f` with analytic coordinates at `y₀`,
+`D (D^{k+1} f(y₀)(h, …, h)) = (k + 1) D^k(D f)(y₀)(h, …, h)`, by symmetry of the iterated
+derivative. -/
+theorem smoothDirac_cliffordTaylorTerm_succ {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {y₀ : 𝔼} (hω : ContDiffAt ℝ ω (cliffordCoordinatesL2 f) y₀) (k : ℕ) :
+    smoothDirac (cliffordTaylorTerm f y₀ (k + 1)) =
+      ((k + 1 : ℕ) : ℝ) • cliffordTaylorTerm (smoothDirac f) y₀ k := by
+  classical
+  set e := euclideanSpaceEquiv n
+  set u := cliffordCoordinatesL2 f
+  funext x
+  apply (euclideanCliffordCoordinateEquiv n).injective
+  have hdiff : DifferentiableAt ℝ (cliffordCoordinates (cliffordTaylorTerm f y₀ (k + 1))) x :=
+    (contDiff_cliffordTaylorTerm f y₀ (k + 1)).differentiable (by simp) x
+  rw [euclideanCliffordCoordinateEquiv_smoothDirac hdiff, cliffordCoordinatesL2_cliffordTaylorTerm,
+    Pi.smul_apply, map_smul]
+  set A := iteratedFDeriv ℝ (k + 1) u y₀
+  set B := iteratedFDeriv ℝ k (fun y => fderiv ℝ u y) y₀
+  have hsymm : ∀ (v : Fin (k + 1) → 𝔼) (σ : Equiv.Perm (Fin (k + 1))), A (v ∘ σ) = A v :=
+    fun v σ => hω.iteratedFDeriv_comp_perm v σ
+  have hstep : ∀ (h v : 𝔼), fderiv ℝ (fun h => A (fun _ => h)) h v = (k + 1) • B (fun _ => h) v := by
+    intro h v
+    rw [hasFDerivAt_diagonal_of_symm A hsymm h v, iteratedFDeriv_succ_apply_right,
+      Fin.init_update_last, Function.update_self]
+    rfl
+  set Λ : (𝔼 →L[ℝ] EuclideanCliffordCoordinates n) →L[ℝ] EuclideanCliffordCoordinates n :=
+    ∑ i, (cliffordCoordinateMulι i).comp
+      (ContinuousLinearMap.apply ℝ _ (e.symm (standardBasisVector i)))
+  have hΛ : ∀ L : 𝔼 →L[ℝ] EuclideanCliffordCoordinates n,
+      Λ L = ∑ i, cliffordCoordinateMulι i (L (e.symm (standardBasisVector i))) := fun L => by
+    simp [Λ]
+  have hcoordD : (fun y => Λ (fderiv ℝ u y)) =ᶠ[𝓝 y₀] cliffordCoordinatesL2 (smoothDirac f) := by
+    filter_upwards [hω.eventually (by simp)] with y hy
+    have hdy : DifferentiableAt ℝ (cliffordCoordinates f) (e y) := by
+      have h1 : DifferentiableAt ℝ u y := hy.differentiableAt (by simp)
+      have h2 : cliffordCoordinates f = u ∘ e.symm := by
+        funext z; simp [u, cliffordCoordinatesL2, e]
+      rw [h2]
+      exact h1.comp _ (by simpa using e.symm.differentiableAt)
+    have h := euclideanCliffordCoordinateEquiv_smoothDirac hdy
+    rw [hΛ]
+    simp only [cliffordCoordinatesL2, cliffordCoordinates_apply]
+    exact h.symm
+  have hB : ∀ w, Λ (B w) = iteratedFDeriv ℝ k (cliffordCoordinatesL2 (smoothDirac f)) y₀ w :=
+      fun w => by
+    have h1 := Λ.iteratedFDeriv_comp_left (hω.fderiv_right (m := ω) (by simp)) (i := k) (by simp)
+    have h2 := (hcoordD.iteratedFDeriv ℝ k).eq_of_nhds
+    simp only [Function.comp_def] at h1
+    rw [h2] at h1
+    have h3 := congrArg (fun L => L w) h1
+    simpa using h3.symm
+  have hterm : ∀ i, cliffordCoordinateMulι i (fderiv ℝ (fun h => A (fun _ => h)) (e.symm x)
+      (e.symm (standardBasisVector i))) = (k + 1) • cliffordCoordinateMulι i
+        (B (fun _ => e.symm x) (e.symm (standardBasisVector i))) := fun i => by
+    rw [hstep, map_nsmul]
+  rw [Finset.sum_congr rfl fun i _ => hterm i, ← Finset.smul_sum, ← hΛ, hB, cliffordTaylorTerm,
+    LinearEquiv.apply_symm_apply, Nat.cast_smul_eq_nsmul]
+
 /-- **The Taylor terms of a monogenic function are monogenic**, `n ≥ 2`: for `f` `C²` with
-`D f = 0` near `x₀ = y₀`, every `h ↦ D^k f(y₀)(h, …, h)` satisfies `D = 0` everywhere. Route: by
-symmetry of the iterated derivative, `∂ᵢ` of the Taylor term is `k D^{k−1}(∂ᵢ f)(y₀)(h, …, h)`,
-so `D` of it is `k D^{k−1}(D f)(y₀)(h, …, h) = 0`. -/
+`D f = 0` near `x₀ = y₀`, every `h ↦ D^k f(y₀)(h, …, h)` satisfies `D = 0` everywhere: `D` of the
+term is `k D^{k−1}(D f)(y₀)(h, …, h) = 0` (`smoothDirac_cliffordTaylorTerm_succ`). -/
 theorem smoothDirac_cliffordTaylorTerm (hn : 2 ≤ n) {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
     {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω) (hf : CliffordContDiffOn 2 f Ω)
     (hD : Set.EqOn (smoothDirac f) 0 Ω) {y₀ : 𝔼} (hy₀ : euclideanSpaceEquiv n y₀ ∈ Ω) (k : ℕ) :
     smoothDirac (cliffordTaylorTerm f y₀ k) = 0 := by
-  classical
-  set e := euclideanSpaceEquiv n
-  set u := cliffordCoordinatesL2 f
-  have hω : ContDiffAt ℝ ω u y₀ :=
-    (analyticOnNhd_cliffordCoordinatesL2_of_smoothDirac hn hΩ hf hD y₀ hy₀).contDiffAt
-  funext x
-  apply (euclideanCliffordCoordinateEquiv n).injective
-  have hdiff : DifferentiableAt ℝ (cliffordCoordinates (cliffordTaylorTerm f y₀ k)) x :=
-    (contDiff_cliffordTaylorTerm f y₀ k).differentiable (by simp) x
-  rw [euclideanCliffordCoordinateEquiv_smoothDirac hdiff, cliffordCoordinatesL2_cliffordTaylorTerm,
-    Pi.zero_apply, map_zero]
   cases k with
-  | zero => simp
+  | zero =>
+    funext x
+    apply (euclideanCliffordCoordinateEquiv n).injective
+    rw [euclideanCliffordCoordinateEquiv_smoothDirac
+      ((contDiff_cliffordTaylorTerm f y₀ 0).differentiable (by simp) x),
+      cliffordCoordinatesL2_cliffordTaylorTerm, Pi.zero_apply, map_zero]
+    simp
   | succ k =>
-    set A := iteratedFDeriv ℝ (k + 1) u y₀
-    set B := iteratedFDeriv ℝ k (fun y => fderiv ℝ u y) y₀
-    have hsymm : ∀ (v : Fin (k + 1) → 𝔼) (σ : Equiv.Perm (Fin (k + 1))), A (v ∘ σ) = A v :=
-      fun v σ => hω.iteratedFDeriv_comp_perm v σ
-    have hstep : ∀ (h v : 𝔼), fderiv ℝ (fun h => A (fun _ => h)) h v = (k + 1) • B (fun _ => h) v := by
-      intro h v
-      rw [hasFDerivAt_diagonal_of_symm A hsymm h v, iteratedFDeriv_succ_apply_right,
-        Fin.init_update_last, Function.update_self]
-      rfl
-    set Λ : (𝔼 →L[ℝ] EuclideanCliffordCoordinates n) →L[ℝ] EuclideanCliffordCoordinates n :=
-      ∑ i, (cliffordCoordinateMulι i).comp
-        (ContinuousLinearMap.apply ℝ _ (e.symm (standardBasisVector i)))
-    have hΛ : ∀ L : 𝔼 →L[ℝ] EuclideanCliffordCoordinates n,
-        Λ L = ∑ i, cliffordCoordinateMulι i (L (e.symm (standardBasisVector i))) := fun L => by
-      simp [Λ]
-    have hzero : (fun y => Λ (fderiv ℝ u y)) =ᶠ[𝓝 y₀] fun _ => 0 := by
-      have hU : e ⁻¹' Ω ∈ 𝓝 y₀ := (hΩ.preimage e.continuous).mem_nhds hy₀
-      filter_upwards [hU] with y hy
-      have hdy : DifferentiableAt ℝ (cliffordCoordinates f) (e y) :=
-        (hf.contDiffAt (hΩ.mem_nhds hy)).differentiableAt (by norm_num)
-      have h := euclideanCliffordCoordinateEquiv_smoothDirac hdy
-      rw [hD hy, Pi.zero_apply, map_zero, ContinuousLinearEquiv.symm_apply_apply] at h
-      rw [hΛ, ← h]
-    have hB : ∀ w, Λ (B w) = 0 := fun w => by
-      have h1 := Λ.iteratedFDeriv_comp_left (hω.fderiv_right (m := ω) (by simp)) (i := k) (by simp)
-      have h2 := (hzero.iteratedFDeriv ℝ k).eq_of_nhds
-      simp only [Function.comp_def] at h1
-      rw [h2, iteratedFDeriv_fun_zero] at h1
-      have h3 := congrArg (fun L => L w) h1
-      simpa using h3.symm
-    have hterm : ∀ i, cliffordCoordinateMulι i (fderiv ℝ (fun h => A (fun _ => h)) (e.symm x)
-        (e.symm (standardBasisVector i))) = (k + 1) • cliffordCoordinateMulι i
-          (B (fun _ => e.symm x) (e.symm (standardBasisVector i))) := fun i => by
-      rw [hstep, map_nsmul]
-    rw [Finset.sum_congr rfl fun i _ => hterm i, ← Finset.smul_sum, ← hΛ, hB, smul_zero]
+    have hzero : cliffordCoordinatesL2 (smoothDirac f) =ᶠ[𝓝 y₀] fun _ => 0 := by
+      filter_upwards [((hΩ.preimage (euclideanSpaceEquiv n).continuous).mem_nhds hy₀)] with y hy
+      simp [cliffordCoordinatesL2, cliffordCoordinates_apply, hD hy]
+    rw [smoothDirac_cliffordTaylorTerm_succ
+      (analyticOnNhd_cliffordCoordinatesL2_of_smoothDirac hn hΩ hf hD y₀ hy₀).contDiffAt k]
+    funext x
+    simp [cliffordTaylorTerm, (hzero.iteratedFDeriv ℝ k).eq_of_nhds]
+
+/-- **The Taylor expansion of a function with analytic coordinates**, in coordinates: near `0`,
+`f(y₀ + h) = ∑ₖ D^k f(y₀)(h, …, h)/k!`, the power series of `f` at `y₀`
+(`HasFPowerSeriesOnBall.factorial_smul`). -/
+theorem eventually_hasSum_cliffordTaylorTerm_of_analyticAt
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} {y₀ : 𝔼}
+    (hω : AnalyticAt ℝ (cliffordCoordinatesL2 f) y₀) :
+    ∀ᶠ h in 𝓝 (0 : 𝔼), HasSum (fun k => ((k.factorial : ℝ))⁻¹ •
+        cliffordCoordinatesL2 (cliffordTaylorTerm f y₀ k) h) (cliffordCoordinatesL2 f (y₀ + h)) := by
+  obtain ⟨p, r, hp⟩ := hω
+  filter_upwards [hp.hasFPowerSeriesAt.eventually_hasSum] with h hh
+  refine hh.congr_fun fun k => ?_
+  rw [cliffordCoordinatesL2_cliffordTaylorTerm]
+  show ((k.factorial : ℝ))⁻¹ • iteratedFDeriv ℝ k (cliffordCoordinatesL2 f) y₀ (fun _ => h) =
+    p k (fun _ => h)
+  rw [← hp.factorial_smul h k, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul,
+    inv_mul_cancel₀ (by positivity), one_smul]
 
 /-- **The Taylor expansion of a monogenic function into monogenic terms**, `n ≥ 2`, in
 coordinates: near `0`, `f(y₀ + h) = ∑ₖ D^k f(y₀)(h, …, h)/k!`, each term monogenic
@@ -164,15 +206,9 @@ theorem eventually_hasSum_cliffordTaylorTerm (hn : 2 ≤ n) {f : EuclideanPoint 
     (hD : Set.EqOn (smoothDirac f) 0 Ω) {y₀ : 𝔼} (hy₀ : euclideanSpaceEquiv n y₀ ∈ Ω) :
     ∀ᶠ h in 𝓝 (0 : 𝔼), HasSum (fun k => ((k.factorial : ℝ))⁻¹ •
         cliffordCoordinatesL2 (cliffordTaylorTerm f y₀ k) h)
-      (cliffordCoordinatesL2 f (y₀ + h)) := by
-  obtain ⟨p, r, hp⟩ :=
-    analyticOnNhd_cliffordCoordinatesL2_of_smoothDirac hn hΩ hf hD y₀ hy₀
-  filter_upwards [hp.hasFPowerSeriesAt.eventually_hasSum] with h hh
-  refine hh.congr_fun fun k => ?_
-  rw [cliffordCoordinatesL2_cliffordTaylorTerm]
-  show ((k.factorial : ℝ))⁻¹ • iteratedFDeriv ℝ k (cliffordCoordinatesL2 f) y₀ (fun _ => h) = p k (fun _ => h)
-  rw [← hp.factorial_smul h k, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, inv_mul_cancel₀ (by positivity),
-    one_smul]
+      (cliffordCoordinatesL2 f (y₀ + h)) :=
+  eventually_hasSum_cliffordTaylorTerm_of_analyticAt
+    (analyticOnNhd_cliffordCoordinatesL2_of_smoothDirac hn hΩ hf hD y₀ hy₀)
 
 /-- The `k`-th Taylor term is homogeneous of degree `k`. -/
 theorem cliffordTaylorTerm_smul (f : EuclideanPoint n → EuclideanCliffordAlgebra n) (y₀ : 𝔼) (k : ℕ)

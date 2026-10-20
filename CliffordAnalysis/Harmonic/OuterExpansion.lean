@@ -35,8 +35,9 @@ carrying a constant term.
   — for monogenic `g` the corrected Kelvin transform `H` satisfies `D(x H) = −2 H` near `0`: off the
   origin `I* g = |x|⁻² x H` is monogenic (`smoothDirac_smoothInversion_apply`), at the origin by
   continuity.
-* `smoothDirac_cliffordTaylorTerm_succ`, `cliffordTaylorTerm_smoothPosition_succ` — `D` and `x` pass
-  through Taylor terms: `D T_{k+1}(f) = (k + 1) T_k(D f)`, `T_{k+1}(x f) = (k + 1) x T_k(f)` at `0`.
+* `cliffordTaylorTerm_smoothPosition_succ` — `x` passes through Taylor terms,
+  `T_{k+1}(x f) = (k + 1) x T_k(f)` at `0`, as `D` does (`smoothDirac_cliffordTaylorTerm_succ`,
+  `Harmonic/MonogenicTaylor.lean`).
 * `exists_hasSum_outerMonogenic` — **the Laurent expansion outside a ball**, `n ≥ 3`: `g` `C²`
   with `D g = 0` on `|y| > ρ` and `g → 0` at infinity is `∑ⱼ y |y|^{−n−2j} Bⱼ(y)`, `Bⱼ ∈ M_j`, for
   `|y| > ρ`, in coordinates, normally convergent on `|y| ≥ ρ'` for every `ρ' > ρ`. The Taylor terms `Pₖ` of `H` satisfy `D(x Pₖ) = −2 Pₖ`, which in the
@@ -172,6 +173,32 @@ theorem exists_homogeneousHarmonic_eq_iteratedFDeriv (hn : 2 ≤ n) {u : 𝔼 �
   rw [h]
   ring
 
+/-- `K[K[g]]` is `C²` and harmonic on `|y| > ρ = (ρ⁻¹)⁻¹` when `g` is, `K[K[g]] = g` off the
+origin: the hypotheses of `exists_update_harmonicOnNhd_of_kelvinTransform{,_two}` for `u = K[g]`,
+`R = ρ⁻¹`. -/
+theorem kelvinTransform_kelvinTransform_harmonic_of_outer
+    {g : EuclideanPoint n → EuclideanCliffordAlgebra n} {ρ : ℝ} (hρ : 0 < ρ)
+    (hg : CliffordContDiffOn 2 g {y | ρ < euclideanNorm y})
+    (hΔ : Set.EqOn (smoothLaplacian g) 0 {y | ρ < euclideanNorm y}) :
+    CliffordContDiffOn 2 (kelvinTransform (kelvinTransform g)) {y | ρ⁻¹⁻¹ < euclideanNorm y} ∧
+      Set.EqOn (smoothLaplacian (kelvinTransform (kelvinTransform g))) 0
+        {y | ρ⁻¹⁻¹ < euclideanNorm y} := by
+  set Ω := {y : EuclideanPoint n | ρ < euclideanNorm y}
+  have hΩo : IsOpen Ω := isOpen_lt continuous_const continuous_euclideanNorm
+  have hne : ∀ y ∈ Ω, y ≠ 0 := fun y hy h0 => by
+    subst h0
+    have : euclideanNorm (0 : EuclideanPoint n) = 0 := by simp [euclideanNorm, euclideanNormSq]
+    simp only [Ω, Set.mem_ofPred_eq, this] at hy
+    linarith
+  have hEq : ∀ y, y ≠ 0 → kelvinTransform (kelvinTransform g) y = g y := fun y hy =>
+    kelvinTransform_kelvinTransform hy
+  have hΩ' : {y : EuclideanPoint n | ρ⁻¹⁻¹ < euclideanNorm y} = Ω := by simp [Ω, inv_inv]
+  rw [hΩ']
+  refine ⟨ContDiffOn.congr hg fun y hy => ?_, fun y hy => ?_⟩
+  · simp only [cliffordCoordinates_apply, hEq y (hne y hy)]
+  · rw [smoothLaplacian_congr_of_eventuallyEq (g := g) ?_, hΔ hy]
+    filter_upwards [hΩo.mem_nhds hy] with z hz using hEq z (hne z hz)
+
 /-- **A function harmonic outside a ball and vanishing at infinity has a Kelvin transform harmonic
 at the origin**, `n ≥ 3`: for `g` `C²` and harmonic on `|y| > ρ` with `g → 0` at infinity,
 `K[g]`, corrected at `0`, is harmonic in `B(0, 1/ρ)` (`exists_update_harmonicOnNhd_of_kelvinTransform`
@@ -183,28 +210,10 @@ theorem exists_harmonicOnNhd_update_kelvinTransform (hn : 3 ≤ n)
     (hlim : Tendsto (cliffordCoordinates g) (cocompact _) (𝓝 0)) :
     ∃ a, InnerProductSpace.HarmonicOnNhd
       (cliffordCoordinatesL2 (Function.update (kelvinTransform g) 0 a)) (ball 0 ρ⁻¹) := by
-  set Ω := {y : EuclideanPoint n | ρ < euclideanNorm y}
-  have hΩo : IsOpen Ω := isOpen_lt continuous_const continuous_euclideanNorm
-  have hne : ∀ y ∈ Ω, y ≠ 0 := fun y hy h0 => by
-    subst h0
-    have : euclideanNorm (0 : EuclideanPoint n) = 0 := by simp [euclideanNorm, euclideanNormSq]
-    simp only [Ω, Set.mem_ofPred_eq, this] at hy
-    linarith
-  have hEq : ∀ y, y ≠ 0 → kelvinTransform (kelvinTransform g) y = g y := fun y hy =>
-    kelvinTransform_kelvinTransform hy
-  have hΩ' : {y : EuclideanPoint n | ρ⁻¹⁻¹ < euclideanNorm y} = Ω := by simp [Ω, inv_inv]
-  refine exists_update_harmonicOnNhd_of_kelvinTransform hn (u := kelvinTransform g) (R := ρ⁻¹)
-    ?_ ?_ ?_
-  · rw [hΩ']
-    refine ContDiffOn.congr hg fun y hy => ?_
-    simp only [cliffordCoordinates_apply, hEq y (hne y hy)]
-  · rw [hΩ']
-    intro y hy
-    rw [smoothLaplacian_congr_of_eventuallyEq (g := g) ?_, hΔ hy]
-    filter_upwards [hΩo.mem_nhds hy] with z hz using hEq z (hne z hz)
-  · refine hlim.congr' ?_
-    filter_upwards [(isCompact_singleton (x := (0 : EuclideanPoint n))).compl_mem_cocompact] with y hy
-    simp only [cliffordCoordinates_apply, hEq y hy]
+  obtain ⟨hK, hKΔ⟩ := kelvinTransform_kelvinTransform_harmonic_of_outer hρ hg hΔ
+  refine exists_update_harmonicOnNhd_of_kelvinTransform hn hK hKΔ (hlim.congr' ?_)
+  filter_upwards [(isCompact_singleton (x := (0 : EuclideanPoint n))).compl_mem_cocompact] with y hy
+  simp only [cliffordCoordinates_apply, kelvinTransform_kelvinTransform hy]
 
 /-- `((r²)⁻¹)^((2 − n)/2) = r^{n−2}` for `r > 0`, `n ≥ 2`. -/
 theorem inv_sq_rpow_eq_pow (hn : 2 ≤ n) {r : ℝ} (hr : 0 < r) :
@@ -294,7 +303,7 @@ theorem exists_summable_bound_outer_of_harmonicOnNhd_update (hn : 2 ≤ n)
     (hHs w (hsub hw)).1.continuousAt.continuousWithinAt
   have hu' : InnerProductSpace.HarmonicOnNhd (fun w => H w s) (ball 0 R₁) := fun w hw =>
     hHs w (hsub (ball_subset_closedBall hw))
-  obtain ⟨p, hp, hsum, hbd⟩ := exists_hasSum_homogeneousHarmonic_ball (by omega) hR₁ hc hu'
+  obtain ⟨p, hp, hsum, hbd, -⟩ := exists_hasSum_homogeneousHarmonic_ball (by omega) hR₁ hc hu'
   obtain ⟨C, hC, hCb⟩ := hbd ρ'⁻¹ hR₁ρ'
   refine ⟨fun k => (ρ' ^ (n - 2))⁻¹ * C k, hC.mul_left _, fun k y hy => ?_⟩
   set r := euclideanNorm y
@@ -409,7 +418,8 @@ theorem smoothDirac_smoothPosition_add_two_smul_eq_zero
       simpa using h
     rw [hmul, smoothPartial_mul_apply i hu hFd, hG, smul_mul_assoc, one_mul, smul_mul_assoc, one_mul]
   have hXX : X * X = (-ρ) • (1 : EuclideanCliffordAlgebra n) := by
-    rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_apply', Algebra.algebraMap_eq_smul_one]
+    rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_eq_neg_sum,
+        Algebra.algebraMap_eq_smul_one]
     rfl
   have hsum : ∑ i, (-(2 * x i) / ρ ^ 2) • e i = (-2 / ρ ^ 2) • X := by
     simp only [X]
@@ -435,78 +445,6 @@ theorem smoothDirac_smoothPosition_add_two_smul_eq_zero
     congr 1
     field_simp
   exact (smul_eq_zero.1 key).resolve_left (inv_ne_zero hρ)
-
-/-- **`D` of a Taylor term is the Taylor term of `D`**: for `f` with analytic coordinates at `y₀`,
-`D (D^{k+1} f(y₀)(h, …, h)) = (k + 1) D^k(D f)(y₀)(h, …, h)`, by symmetry of the iterated
-derivative (as in `smoothDirac_cliffordTaylorTerm`). -/
-theorem smoothDirac_cliffordTaylorTerm_succ {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
-    {y₀ : 𝔼} (hω : ContDiffAt ℝ ω (cliffordCoordinatesL2 f) y₀) (k : ℕ) :
-    smoothDirac (cliffordTaylorTerm f y₀ (k + 1)) =
-      ((k + 1 : ℕ) : ℝ) • cliffordTaylorTerm (smoothDirac f) y₀ k := by
-  classical
-  set e := euclideanSpaceEquiv n
-  set u := cliffordCoordinatesL2 f
-  funext x
-  apply (euclideanCliffordCoordinateEquiv n).injective
-  have hdiff : DifferentiableAt ℝ (cliffordCoordinates (cliffordTaylorTerm f y₀ (k + 1))) x :=
-    (contDiff_cliffordTaylorTerm f y₀ (k + 1)).differentiable (by simp) x
-  rw [euclideanCliffordCoordinateEquiv_smoothDirac hdiff, cliffordCoordinatesL2_cliffordTaylorTerm,
-    Pi.smul_apply, map_smul]
-  set A := iteratedFDeriv ℝ (k + 1) u y₀
-  set B := iteratedFDeriv ℝ k (fun y => fderiv ℝ u y) y₀
-  have hsymm : ∀ (v : Fin (k + 1) → 𝔼) (σ : Equiv.Perm (Fin (k + 1))), A (v ∘ σ) = A v :=
-    fun v σ => hω.iteratedFDeriv_comp_perm v σ
-  have hstep : ∀ (h v : 𝔼), fderiv ℝ (fun h => A (fun _ => h)) h v = (k + 1) • B (fun _ => h) v := by
-    intro h v
-    rw [hasFDerivAt_diagonal_of_symm A hsymm h v, iteratedFDeriv_succ_apply_right,
-      Fin.init_update_last, Function.update_self]
-    rfl
-  set Λ : (𝔼 →L[ℝ] EuclideanCliffordCoordinates n) →L[ℝ] EuclideanCliffordCoordinates n :=
-    ∑ i, (cliffordCoordinateMulι i).comp
-      (ContinuousLinearMap.apply ℝ _ (e.symm (standardBasisVector i)))
-  have hΛ : ∀ L : 𝔼 →L[ℝ] EuclideanCliffordCoordinates n,
-      Λ L = ∑ i, cliffordCoordinateMulι i (L (e.symm (standardBasisVector i))) := fun L => by
-    simp [Λ]
-  have hcoordD : (fun y => Λ (fderiv ℝ u y)) =ᶠ[𝓝 y₀] cliffordCoordinatesL2 (smoothDirac f) := by
-    filter_upwards [hω.eventually (by simp)] with y hy
-    have hdy : DifferentiableAt ℝ (cliffordCoordinates f) (e y) := by
-      have h1 : DifferentiableAt ℝ u y := hy.differentiableAt (by simp)
-      have h2 : cliffordCoordinates f = u ∘ e.symm := by
-        funext z; simp [u, cliffordCoordinatesL2, e]
-      rw [h2]
-      exact h1.comp _ (by simpa using e.symm.differentiableAt)
-    have h := euclideanCliffordCoordinateEquiv_smoothDirac hdy
-    rw [hΛ]
-    simp only [cliffordCoordinatesL2, cliffordCoordinates_apply]
-    exact h.symm
-  have hB : ∀ w, Λ (B w) = iteratedFDeriv ℝ k (cliffordCoordinatesL2 (smoothDirac f)) y₀ w := fun w => by
-    have h1 := Λ.iteratedFDeriv_comp_left (hω.fderiv_right (m := ω) (by simp)) (i := k) (by simp)
-    have h2 := (hcoordD.iteratedFDeriv ℝ k).eq_of_nhds
-    simp only [Function.comp_def] at h1
-    rw [h2] at h1
-    have h3 := congrArg (fun L => L w) h1
-    simpa using h3.symm
-  have hterm : ∀ i, cliffordCoordinateMulι i (fderiv ℝ (fun h => A (fun _ => h)) (e.symm x)
-      (e.symm (standardBasisVector i))) = (k + 1) • cliffordCoordinateMulι i
-        (B (fun _ => e.symm x) (e.symm (standardBasisVector i))) := fun i => by
-    rw [hstep, map_nsmul]
-  rw [Finset.sum_congr rfl fun i _ => hterm i, ← Finset.smul_sum, ← hΛ, hB, cliffordTaylorTerm,
-    LinearEquiv.apply_symm_apply, Nat.cast_smul_eq_nsmul]
-
-/-- The Taylor expansion of a function with analytic coordinates, in coordinates. -/
-theorem eventually_hasSum_cliffordTaylorTerm_of_contDiffAt
-    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} {y₀ : 𝔼}
-    (hω : ContDiffAt ℝ ω (cliffordCoordinatesL2 f) y₀) :
-    ∀ᶠ h in 𝓝 (0 : 𝔼), HasSum (fun k => ((k.factorial : ℝ))⁻¹ •
-        cliffordCoordinatesL2 (cliffordTaylorTerm f y₀ k) h) (cliffordCoordinatesL2 f (y₀ + h)) := by
-  obtain ⟨p, r, hp⟩ := hω.analyticAt
-  filter_upwards [hp.hasFPowerSeriesAt.eventually_hasSum] with h hh
-  refine hh.congr_fun fun k => ?_
-  rw [cliffordCoordinatesL2_cliffordTaylorTerm]
-  show ((k.factorial : ℝ))⁻¹ • iteratedFDeriv ℝ k (cliffordCoordinatesL2 f) y₀ (fun _ => h) =
-    p k (fun _ => h)
-  rw [← hp.factorial_smul h k, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, inv_mul_cancel₀ (by positivity),
-    one_smul]
 
 /-- `x f` in coordinates: the coordinate multiplication by the coordinates of `x`. -/
 theorem cliffordCoordinatesL2_smoothPosition (H : EuclideanPoint n → EuclideanCliffordAlgebra n)
@@ -546,9 +484,9 @@ theorem cliffordTaylorTerm_smoothPosition_succ {H : EuclideanPoint n → Euclide
       ((k + 1 : ℕ) : ℝ) • smoothPosition (cliffordTaylorTerm H 0 k) := by
   set e := euclideanSpaceEquiv n
   set M := LinearMap.toContinuousLinearMap (cliffordCoordinateMul (n := n))
-  have hA := eventually_hasSum_cliffordTaylorTerm_of_contDiffAt hω
-  have hV := eventually_hasSum_cliffordTaylorTerm_of_contDiffAt
-    (contDiffAt_cliffordCoordinatesL2_smoothPosition hω)
+  have hA := eventually_hasSum_cliffordTaylorTerm_of_analyticAt hω.analyticAt
+  have hV := eventually_hasSum_cliffordTaylorTerm_of_analyticAt
+    (contDiffAt_cliffordCoordinatesL2_smoothPosition hω).analyticAt
   have hhom : ∀ (F : EuclideanPoint n → EuclideanCliffordAlgebra n) (m : ℕ) (t : ℝ) (h : 𝔼),
       cliffordCoordinatesL2 (cliffordTaylorTerm F 0 m) (t • h) =
         t ^ m • cliffordCoordinatesL2 (cliffordTaylorTerm F 0 m) h := fun F m t h => by
@@ -1002,28 +940,10 @@ theorem exists_harmonicOnNhd_update_kelvinTransform_two
       (cocompact _) (𝓝 0)) :
     ∃ a, InnerProductSpace.HarmonicOnNhd
       (cliffordCoordinatesL2 (Function.update (kelvinTransform g) 0 a)) (ball 0 ρ⁻¹) := by
-  set Ω := {y : EuclideanPoint 2 | ρ < euclideanNorm y}
-  have hΩo : IsOpen Ω := isOpen_lt continuous_const continuous_euclideanNorm
-  have hne : ∀ y ∈ Ω, y ≠ 0 := fun y hy h0 => by
-    subst h0
-    have : euclideanNorm (0 : EuclideanPoint 2) = 0 := by simp [euclideanNorm, euclideanNormSq]
-    simp only [Ω, Set.mem_ofPred_eq, this] at hy
-    linarith
-  have hEq : ∀ y, y ≠ 0 → kelvinTransform (kelvinTransform g) y = g y := fun y hy =>
-    kelvinTransform_kelvinTransform hy
-  have hΩ' : {y : EuclideanPoint 2 | ρ⁻¹⁻¹ < euclideanNorm y} = Ω := by simp [Ω, inv_inv]
-  refine exists_update_harmonicOnNhd_of_kelvinTransform_two (u := kelvinTransform g) (R := ρ⁻¹)
-    ?_ ?_ ?_
-  · rw [hΩ']
-    refine ContDiffOn.congr hg fun y hy => ?_
-    simp only [cliffordCoordinates_apply, hEq y (hne y hy)]
-  · rw [hΩ']
-    intro y hy
-    rw [smoothLaplacian_congr_of_eventuallyEq (g := g) ?_, hΔ hy]
-    filter_upwards [hΩo.mem_nhds hy] with z hz using hEq z (hne z hz)
-  · refine hlim.congr' ?_
-    filter_upwards [(isCompact_singleton (x := (0 : EuclideanPoint 2))).compl_mem_cocompact] with y hy
-    simp only [cliffordCoordinates_apply, hEq y hy]
+  obtain ⟨hK, hKΔ⟩ := kelvinTransform_kelvinTransform_harmonic_of_outer hρ hg hΔ
+  refine exists_update_harmonicOnNhd_of_kelvinTransform_two hK hKΔ (hlim.congr' ?_)
+  filter_upwards [(isCompact_singleton (x := (0 : EuclideanPoint 2))).compl_mem_cocompact] with y hy
+  simp only [cliffordCoordinates_apply, kelvinTransform_kelvinTransform hy]
 
 /-- **The expansion of a harmonic function outside a disc**, `n = 2`: for `g` `C²` and harmonic on
 `|y| > ρ` with `g(y)/log |y| → 0` at infinity, there is `H` harmonic in `B(0, 1/ρ)` (the Kelvin

@@ -448,32 +448,6 @@ theorem rodriguesPolynomial_chebyshev_T (k : ℕ) :
 
 /-! ### The formulas of [BDS82, 11.1.2] -/
 
-/-- `C_k^μ(1) = (2μ)_k/k!` [DLMF, Table 18.6.1] (also `gegenbauerPolynomial_eval_one` of
-`Spherical/Zonal.lean`, which this file does not import). -/
-private theorem gegenbauerPolynomial_eval_one_aux (μ : ℝ) :
-    ∀ k : ℕ, (gegenbauerPolynomial μ k).eval 1 =
-      (ascPochhammer ℝ k).eval (2 * μ) / (k.factorial : ℝ)
-  | 0 => by simp
-  | 1 => by simp
-  | k + 2 => by
-      have h1 : (ascPochhammer ℝ (k + 1)).eval (2 * μ) =
-          (ascPochhammer ℝ k).eval (2 * μ) * (2 * μ + k) := ascPochhammer_succ_eval _ _
-      have h2 : (ascPochhammer ℝ (k + 2)).eval (2 * μ) =
-          (ascPochhammer ℝ k).eval (2 * μ) * (2 * μ + k) * (2 * μ + (k + 1 : ℕ)) := by
-        rw [ascPochhammer_succ_eval, h1]
-      rw [gegenbauerPolynomial_add_two, eval_mul, eval_sub, eval_mul, eval_mul, eval_mul, eval_C,
-        eval_C, eval_C, eval_X, gegenbauerPolynomial_eval_one_aux μ (k + 1),
-        gegenbauerPolynomial_eval_one_aux μ k, h1, h2]
-      have f1 : ((k + 1).factorial : ℝ) = (k + 1) * k.factorial := by
-        push_cast [Nat.factorial_succ]; ring
-      have f2 : ((k + 2).factorial : ℝ) = (k + 2) * (k + 1) * k.factorial := by
-        push_cast [Nat.factorial_succ]; ring
-      rw [f1, f2]
-      push_cast
-      have : (0 : ℝ) < k.factorial := by positivity
-      field_simp
-      ring
-
 /-- `Γ(x + n) = (x)_n Γ(x)` for `x > 0`. -/
 theorem Gamma_add_nat_eq_ascPochhammer_mul {x : ℝ} (hx : 0 < x) :
     ∀ n : ℕ, Real.Gamma (x + n) = (ascPochhammer ℝ n).eval x * Real.Gamma x
@@ -496,7 +470,7 @@ def harmonicDimensionFormula (n k : ℕ) : ℝ :=
 theorem sub_two_mul_harmonicDimensionFormula {n : ℕ} (hn : 3 ≤ n) (k : ℕ) :
     ((n : ℝ) - 2) * harmonicDimensionFormula n k =
       (2 * k + n - 2) * (gegenbauerPolynomial (((n : ℝ) - 2) / 2) k).eval 1 := by
-  rw [gegenbauerPolynomial_eval_one_aux, show 2 * (((n : ℝ) - 2) / 2) = (n : ℝ) - 2 by ring,
+  rw [gegenbauerPolynomial_eval_one, show 2 * (((n : ℝ) - 2) / 2) = (n : ℝ) - 2 by ring,
     harmonicDimensionFormula]
   have hx : (0 : ℝ) < (n : ℝ) - 2 := by
     have : (3 : ℝ) ≤ n := by exact_mod_cast hn
@@ -527,7 +501,7 @@ theorem gegenbauerPolynomial_div_eval_one_eq_rodrigues {m : ℕ} (hm : 2 ≤ m) 
   have hμm : μ = ((m : ℝ) - 1) / 2 := by rw [hμ]; push_cast; ring
   have hA : 0 < (ascPochhammer ℝ k).eval (μ + 1 / 2) := ascPochhammer_pos k _ (by linarith)
   have hB : 0 < (ascPochhammer ℝ k).eval (2 * μ) := ascPochhammer_pos k _ (by linarith)
-  rw [gegenbauerPolynomial_eq_rodrigues hA.ne' ht, gegenbauerPolynomial_eval_one_aux,
+  rw [gegenbauerPolynomial_eq_rodrigues hA.ne' ht, gegenbauerPolynomial_eval_one,
     show (k : ℝ) + ((m : ℝ) - 2) / 2 = (k : ℝ) + μ - 1 / 2 by rw [hμm]; ring,
     show (2 - (m : ℝ)) / 2 = 1 / 2 - μ by rw [hμm]; ring,
     show (k : ℝ) + (m : ℝ) / 2 = (m : ℝ) / 2 + k by ring,
@@ -613,10 +587,10 @@ theorem gegenbauerPolynomial_div_eval_one_eq_iterate_derivative {m j k : ℕ} (h
   have hP : (ascPochhammer ℝ j).eval μ * (μ + j) = μ * (ascPochhammer ℝ j).eval (μ + 1) := by
     rw [← ascPochhammer_succ_eval, eval_ascPochhammer_succ_eq_mul_eval_add_one]
   have hA : 0 < (gegenbauerPolynomial μ (l + j)).eval 1 := by
-    rw [gegenbauerPolynomial_eval_one_aux]
+    rw [gegenbauerPolynomial_eval_one]
     exact div_pos (ascPochhammer_pos _ _ (by linarith)) (by positivity)
   have hB : 0 < (gegenbauerPolynomial (μ + j) l).eval 1 := by
-    rw [gegenbauerPolynomial_eval_one_aux]
+    rw [gegenbauerPolynomial_eval_one]
     exact div_pos (ascPochhammer_pos _ _
       (by have : (0 : ℝ) ≤ j := j.cast_nonneg; linarith)) (by positivity)
   have hQ : 0 < (ascPochhammer ℝ j).eval (μ + 1) := ascPochhammer_pos _ _ (by linarith)
@@ -692,7 +666,7 @@ theorem gegenbauerPolynomial_div_eval_one_eq_iterate_derivative_chebyshev_T {j k
     field_simp
     ring
   have hB : 0 < (gegenbauerPolynomial (1 + (i : ℝ)) l).eval 1 := by
-    rw [gegenbauerPolynomial_eval_one_aux]
+    rw [gegenbauerPolynomial_eval_one]
     exact div_pos (ascPochhammer_pos _ _ (by positivity)) (by positivity)
   push_cast at hN2
   have hN2' : harmonicDimensionFormula (2 * (i + 1) + 1 + 1) l =

@@ -23,7 +23,8 @@ last of which the source states with "the proof of which is omitted here".
   (`mem_range_ι_of_odd_of_star_eq_neg_four`). Thus `v ↦ s v s̄` is orthogonal; were it an
   antirotation, `p̄ s` for an odd `p ∈ Pin(4)` acting alike would anticommute with every generator
   (`eq_zero_of_involute_eq_neg_of_anticommute`); being a rotation `x ↦ t x t̄`, `t ∈ Spin(4)`, the even
-  `t̄ s` commutes with every generator, so is a real scalar of square `1`.
+  `t̄ s` commutes with every generator, so is a real scalar of square `1`; this last part holds
+  in every dimension where the even central elements are real (`mem_spinGroup_of_sum_smul_eq`).
 * **The block form.** Under `Φ : Cl_{0,4} ≅ ℍ(2)` (`Euclidean/QuaternionMatrix.lean`),
   `Φ(e_N) = [[0, −1], [−1, 0]]`, and `x ↦ P Φ(x) P / 2`, `P = [[1, 1], [1, −1]]`, sends it to
   `diag(−1, 1)` (`spinFourBlock_euclideanPseudoscalar`). Even elements commute with `e_N` and odd ones
@@ -80,6 +81,125 @@ theorem mem_range_ι_of_odd_of_star_eq_neg_four {x : EuclideanCliffordAlgebra 4}
     exact absurd (by linarith : (euclideanCliffordBasis 4).repr x s = 0) hxs
   · rw [h] at hodd; exact absurd hodd (by decide)
 
+local notation "𝔸ₙ" => EuclideanCliffordAlgebra n
+local notation "𝔢ₙ" i:max => ι (euclideanQuadraticForm n) (standardBasisVector (n := n) i)
+
+/-- **An even unit acting on vectors is in `Spin(n)`** when the even central elements are real,
+the common core of `mem_spinGroup_four_iff` and `mem_spinGroup_five_iff`: for `x` even with
+`x̄ x = 1` and `x eⱼ x̄ = ∑ᵢ Aⱼᵢ eᵢ`, `y ↦ x y x̄` is orthogonal; an antirotation is excluded by
+parity, and for a rotation `x ↦ t x t̄`, `t ∈ Spin(n)`, the even `t̄ x` commutes with every `eⱼ`,
+hence is `±1`. -/
+theorem mem_spinGroup_of_sum_smul_eq (hn : 0 < n) {x : 𝔸ₙ}
+    (heven : x ∈ evenOdd (euclideanQuadraticForm n) 0) (hss : star x * x = 1)
+    {A : Fin n → Fin n → ℝ} (hA' : ∀ j, (∑ i, A j i • 𝔢ₙ i) = x * 𝔢ₙ j * star x)
+    (hcen : ∀ u ∈ evenOdd (euclideanQuadraticForm n) 0, (∀ j, Commute (𝔢ₙ j) u) →
+      ∃ a : ℝ, algebraMap ℝ 𝔸ₙ a = u) :
+    x ∈ spinGroup (euclideanQuadraticForm n) := by
+  have : Module.Finite ℝ 𝔸ₙ := Module.Finite.of_basis (euclideanCliffordBasis n)
+  have : IsArtinianRing 𝔸ₙ := IsArtinianRing.of_finite ℝ 𝔸ₙ
+  have hss' : x * star x = 1 := mul_eq_one_comm.mp hss
+  have horth : Matrix.of A ∈ Matrix.orthogonalGroup (Fin n) ℝ :=
+    of_mem_orthogonalGroup_iff.2 (spinRow_orthonormal hss hss' hA')
+  set B : Matrix.orthogonalGroup (Fin n) ℝ := ⟨Matrix.of A, horth⟩ with hBdef
+  have hx0 : x ≠ 0 := by
+    rintro rfl
+    rw [mul_zero] at hss
+    exact zero_ne_one hss
+  rcases det_orthogonalGroup_eq_one_or B with hdet | hdet
+  · -- a rotation: `x = ±t`, `t ∈ Spin(n)`
+    obtain ⟨t, ht⟩ := exists_spinOrthogonal_eq B hdet
+    have hrowt : ∀ j, (t : 𝔸ₙ) * 𝔢ₙ j * star (t : 𝔸ₙ) =
+        x * 𝔢ₙ j * star x := fun j => by
+      have hji : ∀ i, spinMatrix t j i = A j i := fun i =>
+        congrArg (fun C : Matrix.orthogonalGroup (Fin n) ℝ => (C : Matrix (Fin n) (Fin n) ℝ) j i)
+          ht
+      have h1 := spinMatrix_spec t j
+      rw [spinGroup.coe_star] at h1
+      rw [← h1, ← hA' j]
+      exact Finset.sum_congr rfl fun i _ => by rw [hji i]
+    have hts : star (t : 𝔸ₙ) * t = 1 := spinGroup.coe_star_mul_self t
+    have htt : (t : 𝔸ₙ) * star (t : 𝔸ₙ) = 1 :=
+      spinGroup.mul_star_self_of_mem t.2
+    set u := star (t : 𝔸ₙ) * x with hudef
+    have hcomm : ∀ j, Commute (𝔢ₙ j) u := fun j => by
+      have hxe : x * 𝔢ₙ j =
+          (t : 𝔸ₙ) * 𝔢ₙ j * star (t : 𝔸ₙ) * x := by
+        rw [hrowt j, mul_assoc _ (star x), hss, mul_one]
+      refine (?_ : u * 𝔢ₙ j = 𝔢ₙ j * u).symm
+      calc u * 𝔢ₙ j = star (t : 𝔸ₙ) * (x * 𝔢ₙ j) := by rw [hudef, mul_assoc]
+        _ = star (t : 𝔸ₙ) *
+            ((t : 𝔸ₙ) * 𝔢ₙ j * star (t : 𝔸ₙ) * x) := by
+          rw [hxe]
+        _ = (star (t : 𝔸ₙ) * t) * 𝔢ₙ j * u := by rw [hudef]; noncomm_ring
+        _ = 𝔢ₙ j * u := by rw [hts, one_mul]
+    have hts_even : star (t : 𝔸ₙ) ∈ evenOdd (euclideanQuadraticForm n) 0 := by
+      rw [CliffordAlgebra.star_def, reverse_mem_evenOdd_iff, involute_mem_evenOdd_iff]
+      have := spinGroup.mem_even t.2
+      rwa [← SetLike.mem_coe, ← Subalgebra.coe_toSubmodule, even_toSubmodule,
+        SetLike.mem_coe] at this
+    have hu_even : u ∈ evenOdd (euclideanQuadraticForm n) 0 := by
+      simpa using evenOdd_mul_le (euclideanQuadraticForm n) 0 0
+        (Submodule.mul_mem_mul hts_even heven)
+    obtain ⟨a, ha⟩ := hcen u hu_even hcomm
+    have hxu : x = (t : 𝔸ₙ) * u := by
+      rw [hudef, ← mul_assoc, htt, one_mul]
+    have ha2 : a * a = 1 := by
+      have h := hss
+      rw [hxu, star_mul, ← ha, CliffordAlgebra.star_algebraMap, mul_assoc, ← mul_assoc (star _),
+        hts, one_mul, ← map_mul] at h
+      exact (algebraMap ℝ (𝔸ₙ)).injective (by rw [h, map_one])
+    rcases mul_self_eq_one_iff.mp ha2 with rfl | rfl
+    · rw [hxu, ← ha, map_one, mul_one]
+      exact t.2
+    · rw [hxu, ← ha, map_neg, map_one, mul_neg_one]
+      have hm : (-1 : 𝔸ₙ) ∈ spinGroup (euclideanQuadraticForm n) := by
+        have h1 : ∑ k, standardBasisVector (⟨0, hn⟩ : Fin n) k ^ 2 = 1 := by
+          simp [standardBasisVector, Pi.single_apply, ite_pow]
+        have := ι_mul_ι_mem_spinGroup h1 h1
+        rwa [gen_mul_gen_self] at this
+      simpa using Submonoid.mul_mem _ hm t.2
+  · -- an antirotation is impossible
+    exfalso
+    obtain ⟨p, m, hpar, hdetm, hp, -⟩ := exists_pinOrthogonal_eq B
+    rw [hdet] at hdetm
+    have hm : Odd m := (neg_one_pow_eq_neg_one_iff_odd (by norm_num : (-1 : ℝ) ≠ 1)).1 hdetm.symm
+    rw [(ZMod.natCast_eq_one_iff_odd).mpr hm] at hpar
+    have hrowp : ∀ j, x * 𝔢ₙ j * star x =
+        -((p : 𝔸ₙ) * 𝔢ₙ j * star (p : 𝔸ₙ)) := fun j => by
+      have hji : ∀ i, pinMatrix p j i = A j i := fun i =>
+        congrArg (fun C : Matrix.orthogonalGroup (Fin n) ℝ => (C : Matrix (Fin n) (Fin n) ℝ) j i)
+          hp
+      have h2 := pinMatrix_spec p j
+      rw [pinGroup.coe_star, involute_eq_of_mem_odd hpar, neg_mul, neg_mul] at h2
+      rw [← hA' j, ← h2]
+      exact Finset.sum_congr rfl fun i _ => by rw [hji i]
+    have hps : star (p : 𝔸ₙ) * p = 1 := pinGroup.star_mul_self_of_mem p.2
+    have hpp : (p : 𝔸ₙ) * star (p : 𝔸ₙ) = 1 :=
+      pinGroup.mul_star_self_of_mem p.2
+    set u := star (p : 𝔸ₙ) * x with hudef
+    have hpstar_odd : star (p : 𝔸ₙ) ∈ evenOdd (euclideanQuadraticForm n) 1 := by
+      rw [CliffordAlgebra.star_def, reverse_mem_evenOdd_iff, involute_mem_evenOdd_iff]
+      exact hpar
+    have hinv : involute u = -u := by
+      have hu : u ∈ evenOdd (euclideanQuadraticForm n) 1 := by
+        have := evenOdd_mul_le (euclideanQuadraticForm n) 1 0
+          (Submodule.mul_mem_mul hpstar_odd heven)
+        simpa using this
+      exact involute_eq_of_mem_odd hu
+    have hanti : ∀ j, u * 𝔢ₙ j = -(𝔢ₙ j * u) := fun j => by
+      have hxe : x * 𝔢ₙ j =
+          -((p : 𝔸ₙ) * 𝔢ₙ j * star (p : 𝔸ₙ) * x) := by
+        rw [← neg_mul, ← hrowp j, mul_assoc _ (star x), hss, mul_one]
+      calc u * 𝔢ₙ j = star (p : 𝔸ₙ) * (x * 𝔢ₙ j) := by rw [hudef, mul_assoc]
+        _ = star (p : 𝔸ₙ) *
+            -((p : 𝔸ₙ) * 𝔢ₙ j * star (p : 𝔸ₙ) * x) := by
+          rw [hxe]
+        _ = -((star (p : 𝔸ₙ) * p) * 𝔢ₙ j * u) := by rw [hudef]; noncomm_ring
+        _ = -(𝔢ₙ j * u) := by rw [hps, one_mul]
+    have hu0 := eq_zero_of_involute_eq_neg_of_anticommute hinv hanti
+    apply hx0
+    rw [← one_mul x, ← hpp, mul_assoc, ← hudef, hu0, mul_zero]
+
 local notation "ι₄" => ι (euclideanQuadraticForm 4)
 local notation "𝔢" i:max => ι (euclideanQuadraticForm 4) (standardBasisVector (n := 4) i)
 
@@ -95,11 +215,6 @@ theorem mem_spinGroup_four_iff (x : EuclideanCliffordAlgebra 4) :
     rw [← SetLike.mem_coe, ← Subalgebra.coe_toSubmodule, even_toSubmodule, SetLike.mem_coe]
   refine ⟨fun h => ⟨(hev x).mp (spinGroup.mem_even h), spinGroup.star_mul_self_of_mem h⟩,
     fun ⟨heven, hss⟩ => ?_⟩
-  have : Module.Finite ℝ (EuclideanCliffordAlgebra 4) :=
-    Module.Finite.of_basis (euclideanCliffordBasis 4)
-  have : IsArtinianRing (EuclideanCliffordAlgebra 4) :=
-    IsArtinianRing.of_finite ℝ (EuclideanCliffordAlgebra 4)
-  have hss' : x * star x = 1 := mul_eq_one_comm.mp hss
   have hstar_even : star x ∈ evenOdd (euclideanQuadraticForm 4) 0 := by
     rw [CliffordAlgebra.star_def, reverse_mem_evenOdd_iff, involute_mem_evenOdd_iff]
     exact heven
@@ -113,99 +228,10 @@ theorem mem_spinGroup_four_iff (x : EuclideanCliffordAlgebra 4) :
     · rw [star_mul, star_mul, star_star, CliffordAlgebra.star_def, involute_ι, map_neg,
         reverse_ι, neg_mul, mul_neg, ← mul_assoc]
   choose A hA using hrow
-  have hA' : ∀ j, (∑ i, A j i • 𝔢 i) = x * 𝔢 j * star x := fun j => by
-    rw [← ι_eq_sum_smul_generator]; exact hA j
-  have horth : Matrix.of A ∈ Matrix.orthogonalGroup (Fin 4) ℝ :=
-    of_mem_orthogonalGroup_iff.2 (spinRow_orthonormal hss hss' hA')
-  set B : Matrix.orthogonalGroup (Fin 4) ℝ := ⟨Matrix.of A, horth⟩ with hBdef
-  have hx0 : x ≠ 0 := by
-    rintro rfl
-    rw [mul_zero] at hss
-    exact zero_ne_one hss
-  rcases det_orthogonalGroup_eq_one_or B with hdet | hdet
-  · -- a rotation: `x = ±t`, `t ∈ Spin(4)`
-    obtain ⟨t, ht⟩ := exists_spinOrthogonal_eq B hdet
-    have hrowt : ∀ j, (t : EuclideanCliffordAlgebra 4) * 𝔢 j * star (t : EuclideanCliffordAlgebra 4) =
-        x * 𝔢 j * star x := fun j => by
-      have hji : ∀ i, spinMatrix t j i = A j i := fun i =>
-        congrArg (fun C : Matrix.orthogonalGroup (Fin 4) ℝ => (C : Matrix (Fin 4) (Fin 4) ℝ) j i) ht
-      have h1 := spinMatrix_spec t j
-      rw [spinGroup.coe_star] at h1
-      rw [← h1, ← hA' j]
-      exact Finset.sum_congr rfl fun i _ => by rw [hji i]
-    have hts : star (t : EuclideanCliffordAlgebra 4) * t = 1 := spinGroup.coe_star_mul_self t
-    have htt : (t : EuclideanCliffordAlgebra 4) * star (t : EuclideanCliffordAlgebra 4) = 1 :=
-      spinGroup.mul_star_self_of_mem t.2
-    set u := star (t : EuclideanCliffordAlgebra 4) * x with hudef
-    have hcomm : ∀ j, Commute (𝔢 j) u := fun j => by
-      have hxe : x * 𝔢 j =
-          (t : EuclideanCliffordAlgebra 4) * 𝔢 j * star (t : EuclideanCliffordAlgebra 4) * x := by
-        rw [hrowt j, mul_assoc _ (star x), hss, mul_one]
-      refine (?_ : u * 𝔢 j = 𝔢 j * u).symm
-      calc u * 𝔢 j = star (t : EuclideanCliffordAlgebra 4) * (x * 𝔢 j) := by rw [hudef, mul_assoc]
-        _ = star (t : EuclideanCliffordAlgebra 4) *
-            ((t : EuclideanCliffordAlgebra 4) * 𝔢 j * star (t : EuclideanCliffordAlgebra 4) * x) := by
-          rw [hxe]
-        _ = (star (t : EuclideanCliffordAlgebra 4) * t) * 𝔢 j * u := by rw [hudef]; noncomm_ring
-        _ = 𝔢 j * u := by rw [hts, one_mul]
-    obtain ⟨a, ha⟩ := Algebra.mem_bot.mp
-      ((center_eq_bot_of_even (by decide : Even 4)) ▸ mem_center_of_forall_commute_gen hcomm)
-    have hxu : x = (t : EuclideanCliffordAlgebra 4) * u := by
-      rw [hudef, ← mul_assoc, htt, one_mul]
-    have ha2 : a * a = 1 := by
-      have h := hss
-      rw [hxu, star_mul, ← ha, CliffordAlgebra.star_algebraMap, mul_assoc, ← mul_assoc (star _),
-        hts, one_mul, ← map_mul] at h
-      exact (algebraMap ℝ (EuclideanCliffordAlgebra 4)).injective (by rw [h, map_one])
-    rcases mul_self_eq_one_iff.mp ha2 with rfl | rfl
-    · rw [hxu, ← ha, map_one, mul_one]
-      exact t.2
-    · rw [hxu, ← ha, map_neg, map_one, mul_neg_one]
-      have hm : (-1 : EuclideanCliffordAlgebra 4) ∈ spinGroup (euclideanQuadraticForm 4) := by
-        have := ι_mul_ι_mem_spinGroup (n := 4) (v := standardBasisVector 0)
-          (w := standardBasisVector 0) (by simp [standardBasisVector, Fin.sum_univ_four])
-          (by simp [standardBasisVector, Fin.sum_univ_four])
-        rwa [gen_mul_gen_self] at this
-      simpa using Submonoid.mul_mem _ hm t.2
-  · -- an antirotation is impossible
-    exfalso
-    obtain ⟨p, m, hpar, hdetm, hp, -⟩ := exists_pinOrthogonal_eq B
-    rw [hdet] at hdetm
-    have hm : Odd m := (neg_one_pow_eq_neg_one_iff_odd (by norm_num : (-1 : ℝ) ≠ 1)).1 hdetm.symm
-    rw [(ZMod.natCast_eq_one_iff_odd).mpr hm] at hpar
-    have hrowp : ∀ j, x * 𝔢 j * star x =
-        -((p : EuclideanCliffordAlgebra 4) * 𝔢 j * star (p : EuclideanCliffordAlgebra 4)) := fun j => by
-      have hji : ∀ i, pinMatrix p j i = A j i := fun i =>
-        congrArg (fun C : Matrix.orthogonalGroup (Fin 4) ℝ => (C : Matrix (Fin 4) (Fin 4) ℝ) j i) hp
-      have h2 := pinMatrix_spec p j
-      rw [pinGroup.coe_star, involute_eq_of_mem_odd hpar, neg_mul, neg_mul] at h2
-      rw [← hA' j, ← h2]
-      exact Finset.sum_congr rfl fun i _ => by rw [hji i]
-    have hps : star (p : EuclideanCliffordAlgebra 4) * p = 1 := pinGroup.star_mul_self_of_mem p.2
-    have hpp : (p : EuclideanCliffordAlgebra 4) * star (p : EuclideanCliffordAlgebra 4) = 1 :=
-      pinGroup.mul_star_self_of_mem p.2
-    set u := star (p : EuclideanCliffordAlgebra 4) * x with hudef
-    have hpstar_odd : star (p : EuclideanCliffordAlgebra 4) ∈ evenOdd (euclideanQuadraticForm 4) 1 := by
-      rw [CliffordAlgebra.star_def, reverse_mem_evenOdd_iff, involute_mem_evenOdd_iff]
-      exact hpar
-    have hinv : involute u = -u := by
-      have hu : u ∈ evenOdd (euclideanQuadraticForm 4) 1 := by
-        have := evenOdd_mul_le (euclideanQuadraticForm 4) 1 0 (Submodule.mul_mem_mul hpstar_odd heven)
-        simpa using this
-      exact involute_eq_of_mem_odd hu
-    have hanti : ∀ j, u * 𝔢 j = -(𝔢 j * u) := fun j => by
-      have hxe : x * 𝔢 j =
-          -((p : EuclideanCliffordAlgebra 4) * 𝔢 j * star (p : EuclideanCliffordAlgebra 4) * x) := by
-        rw [← neg_mul, ← hrowp j, mul_assoc _ (star x), hss, mul_one]
-      calc u * 𝔢 j = star (p : EuclideanCliffordAlgebra 4) * (x * 𝔢 j) := by rw [hudef, mul_assoc]
-        _ = star (p : EuclideanCliffordAlgebra 4) *
-            -((p : EuclideanCliffordAlgebra 4) * 𝔢 j * star (p : EuclideanCliffordAlgebra 4) * x) := by
-          rw [hxe]
-        _ = -((star (p : EuclideanCliffordAlgebra 4) * p) * 𝔢 j * u) := by rw [hudef]; noncomm_ring
-        _ = -(𝔢 j * u) := by rw [hps, one_mul]
-    have hu0 := eq_zero_of_involute_eq_neg_of_anticommute (by norm_num) hinv hanti
-    apply hx0
-    rw [← one_mul x, ← hpp, mul_assoc, ← hudef, hu0, mul_zero]
+  exact mem_spinGroup_of_sum_smul_eq (by norm_num) heven hss
+    (fun j => by rw [← ι_eq_sum_smul_generator]; exact hA j) fun u _ hcomm =>
+    Algebra.mem_bot.mp ((center_eq_bot_of_even (by decide : Even 4)) ▸
+      mem_center_of_forall_commute_gen hcomm)
 
 /-! ### `Cl⁺_{0,4}` inside `ℍ(2)` -/
 
@@ -272,7 +298,7 @@ theorem spinFourBlock_offDiag_of_even {x : EuclideanCliffordAlgebra 4}
   have hx' : x ∈ CliffordAlgebra.even (euclideanQuadraticForm 4) := by
     rw [← SetLike.mem_coe, ← Subalgebra.coe_toSubmodule, even_toSubmodule, SetLike.mem_coe]
     exact hx
-  have hc := (commute_euclideanPseudoscalar_of_mem_even (by decide : Even 4) hx').eq
+  have hc := (commute_euclideanPseudoscalar_of_mem_even hx').eq
   have hb := congrArg spinFourBlock hc
   rw [spinFourBlock_mul, spinFourBlock_mul, spinFourBlock_euclideanPseudoscalar] at hb
   have h01 := congrFun (congrFun hb 0) 1
@@ -293,7 +319,7 @@ theorem euclideanPseudoscalar_mul_of_odd {x : EuclideanCliffordAlgebra 4}
   | add x y _ _ hx hy => rw [mul_add, hx, hy, add_mul, neg_add]
   | ι_mul_ι_mul a b x _ hx =>
     have hab : Commute (euclideanPseudoscalar 4) (ι₄ a * ι₄ b) :=
-      commute_euclideanPseudoscalar_of_mem_even (by decide) (by
+      commute_euclideanPseudoscalar_of_mem_even (by
         rw [← SetLike.mem_coe, ← Subalgebra.coe_toSubmodule, even_toSubmodule, SetLike.mem_coe]
         exact ι_mul_ι_mem_evenOdd_zero _ _ _)
     rw [← mul_assoc, hab.eq, mul_assoc, hx, mul_neg, ← mul_assoc]

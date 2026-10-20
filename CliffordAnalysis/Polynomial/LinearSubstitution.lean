@@ -258,7 +258,7 @@ def reflectionMatrix (w : Fin n → ℝ) : Fin n → Fin n → ℝ :=
   fun j k => (if j = k then (1 : ℝ) else 0) - 2 * w j * w k
 
 /-- The Euclidean quadratic form in coordinates: `Q(v) = −∑ vₖ²`. -/
-theorem euclideanQuadraticForm_apply' (v : Fin n → ℝ) :
+theorem euclideanQuadraticForm_eq_neg_sum (v : Fin n → ℝ) :
     euclideanQuadraticForm n v = -∑ k, v k ^ 2 := by
   rw [euclideanQuadraticForm, QuadraticMap.weightedSumSquares_apply, ← Finset.sum_neg_distrib]
   exact Finset.sum_congr rfl fun k _ => by ring
@@ -267,7 +267,7 @@ theorem euclideanQuadraticForm_apply' (v : Fin n → ℝ) :
 theorem ι_mul_ι_self_of_unit {w : Fin n → ℝ} (hw : ∑ k, w k ^ 2 = 1) :
     CliffordAlgebra.ι (euclideanQuadraticForm n) w *
       CliffordAlgebra.ι (euclideanQuadraticForm n) w = -1 := by
-  rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_apply', hw, map_neg, map_one]
+  rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_eq_neg_sum, hw, map_neg, map_one]
 
 /-- The polar form against a basis vector: `polar Q w eⱼ = −2wⱼ`. -/
 theorem polar_euclideanQuadraticForm_standardBasisVector (w : Fin n → ℝ) (j : Fin n) :
@@ -288,8 +288,8 @@ theorem polar_euclideanQuadraticForm_standardBasisVector (w : Fin n → ℝ) (j 
         ring
     rw [Finset.sum_congr rfl hstep, Finset.sum_add_distrib, Finset.sum_add_distrib]
     simp [Finset.sum_ite_eq, mul_comm, eq_comm]
-  rw [QuadraticMap.polar, euclideanQuadraticForm_apply', euclideanQuadraticForm_apply',
-    euclideanQuadraticForm_apply', hsum]
+  rw [QuadraticMap.polar, euclideanQuadraticForm_eq_neg_sum, euclideanQuadraticForm_eq_neg_sum,
+    euclideanQuadraticForm_eq_neg_sum, hsum]
   have hj : ∑ k, standardBasisVector (n := n) j k ^ 2 = 1 := by
     simp [standardBasisVector, Pi.single_apply]
   rw [hj]

@@ -78,16 +78,6 @@ private theorem harmonicProjectionCoefficient_mul_denominator
   rw [harmonicProjectionCoefficient_succ]
   exact div_mul_cancel₀ _ hReal
 
-/-- Adjacent coefficients in the harmonic-projector sum cancel. -/
-private theorem harmonicProjectionCoefficient_add_next
-    {n : ℕ} (hn : 0 < n) (d j : ℕ) :
-    harmonicProjectionCoefficient n d j +
-        harmonicProjectionCoefficient n d (j + 1) *
-          (harmonicProjectionDenominator n d j : ℝ) =
-      0 := by
-  rw [harmonicProjectionCoefficient_mul_denominator hn d j]
-  abel
-
 
 /-- The `j`th radial-Laplacian summand in the degree-`d` harmonic
 projector. -/
@@ -221,59 +211,6 @@ theorem homogeneousHarmonicProjection_harmonic
   unfold harmonicProjectionRemainder
   rw [polynomialLaplacianPower_half_add_one_eq_zero hf,
     polynomialRadiusPower_zero_value, smul_zero]
-
-/-- Iterating the radial Laplacian identity on a degree-`d` homogeneous
-harmonic polynomial gives the classical closed coefficient. -/
-private theorem polynomialLaplacian_radiusPower_succ_of_harmonic
-    {n d : ℕ} (j : ℕ) {f : CliffordPolynomial n}
-    (hf : f ∈ homogeneousCliffordSubmodule n d)
-    (hHarmonic : PolynomialHarmonic f) :
-    polynomialLaplacian (polynomialRadiusPower (j + 1) f) =
-      (2 * (j + 1) * (2 * d + n + 2 * j)) •
-        polynomialRadiusPower j f := by
-  induction j with
-  | zero =>
-      rw [polynomialRadiusPower_succ, polynomialRadiusPower_zero,
-        polynomialLaplacian_radiusSquared_of_homogeneous hf, hHarmonic]
-      have hzero : polynomialRadiusSquared (n := n) 0 = 0 := by
-        change polynomialRadiusSquaredLinearMap 0 = 0
-        rw [map_zero]
-      rw [hzero, zero_add, ← mul_nsmul']
-      congr 1
-  | succ j ih =>
-      rw [polynomialRadiusPower_succ]
-      have hDegree :
-          polynomialRadiusPower (j + 1) f ∈
-            homogeneousCliffordSubmodule n (d + 2 * (j + 1)) :=
-        polynomialRadiusPower_mem_homogeneous (j + 1) hf
-      rw [polynomialLaplacian_radiusSquared_of_homogeneous hDegree, ih]
-      have hMap :
-          polynomialRadiusSquared
-              ((2 * (j + 1) * (2 * d + n + 2 * j)) •
-                polynomialRadiusPower j f) =
-            (2 * (j + 1) * (2 * d + n + 2 * j)) •
-              polynomialRadiusPower (j + 1) f := by
-        change polynomialRadiusSquaredLinearMap
-            ((2 * (j + 1) * (2 * d + n + 2 * j)) •
-              polynomialRadiusPower j f) = _
-        rw [map_nsmul]
-        rfl
-      rw [hMap]
-      change
-        (2 * (j + 1) * (2 * d + n + 2 * j)) •
-            polynomialRadiusPower (j + 1) f +
-          2 •
-            ((2 * (d + 2 * (j + 1)) + n) •
-              polynomialRadiusPower (j + 1) f) =
-        (2 * (j + 1 + 1) * (2 * d + n + 2 * (j + 1))) •
-          polynomialRadiusPower (j + 1) f
-      rw [← mul_nsmul', ← add_nsmul]
-      have hCoefficient :
-          2 * (j + 1) * (2 * d + n + 2 * j) +
-              2 * (2 * (d + 2 * (j + 1)) + n) =
-            2 * (j + 1 + 1) * (2 * d + n + 2 * (j + 1)) := by
-        ring
-      rw [hCoefficient]
 
 /-! ### Homogeneous harmonic polynomials -/
 

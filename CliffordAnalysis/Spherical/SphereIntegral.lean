@@ -227,23 +227,6 @@ theorem integrable_sphereCoordinates_sphereRestrict (P : CliffordPolynomial n) :
     Integrable (sphereCoordinates (sphereRestrict n P)) (sphereMeasure n) :=
   integrable_sphereCoordinates (continuous_sphereCoordinates_sphereRestrict P)
 
-/-- Sums of continuous Clifford-valued functions are continuous. -/
-theorem continuous_sphereCoordinates_add {F G : unitSphere n → EuclideanCliffordAlgebra n}
-    (hF : Continuous (sphereCoordinates F)) (hG : Continuous (sphereCoordinates G)) :
-    Continuous (sphereCoordinates fun ω => F ω + G ω) := by
-  have h : sphereCoordinates (fun ω => F ω + G ω) =
-      fun ω => sphereCoordinates F ω + sphereCoordinates G ω := by
-    funext ω; simp
-  rw [h]; exact hF.add hG
-
-/-- Real multiples of continuous Clifford-valued functions are continuous. -/
-theorem continuous_sphereCoordinates_smul (c : ℝ) {F : unitSphere n → EuclideanCliffordAlgebra n}
-    (hF : Continuous (sphereCoordinates F)) :
-    Continuous (sphereCoordinates fun ω => c • F ω) := by
-  have h : sphereCoordinates (fun ω => c • F ω) = fun ω => c • sphereCoordinates F ω := by
-    funext ω; simp
-  rw [h]; exact hF.const_smul c
-
 /-- Products of continuous Clifford-valued functions are continuous: the product is the
 bilinear map `cliffordCoordinateMul` of finite-dimensional spaces. -/
 theorem continuous_sphereCoordinates_mul {F G : unitSphere n → EuclideanCliffordAlgebra n}
@@ -269,11 +252,8 @@ theorem continuous_sphereCoordinates_cliffordConj
 theorem continuous_cliffordScalarCoord {F : unitSphere n → EuclideanCliffordAlgebra n}
     (hF : Continuous (sphereCoordinates F)) :
     Continuous fun ω => cliffordScalarCoord n (F ω) := by
-  have hL : Continuous (cliffordScalarCoord n ∘ₗ
-      (euclideanCliffordCoordinateEquiv n).symm.toLinearMap) :=
-    LinearMap.continuous_of_finiteDimensional _
-  refine (hL.comp hF).congr fun ω => ?_
-  simp
+  refine ((scalarCoordL n).continuous.comp hF).congr fun ω => ?_
+  simp [scalarCoordL]
 
 /-! ## The Clifford-valued pairing -/
 

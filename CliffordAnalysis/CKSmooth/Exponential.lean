@@ -47,7 +47,7 @@ Each factor depends on one coordinate, and `∂ⱼ² exp(tⱼ xⱼ eⱼ) = −t�
   [BDS82, 15.7]: `p(x, t)ᵏ` is monogenic, and for `f = ∑ cₖ ζᵏ` holomorphic in `|ζ| < ρ` the series
   `∑ cₖ p(x, t)ᵏ` converges to a monogenic function in `⟨x, t⟩² + x₀² |t|² < ρ²`: `p(x, t)` is the
   plane wave `ψ_{t/|t|}(⟨x, t⟩ + i x₀ |t|)`.
-* `CliffordSmooth.mul`, `CliffordSmooth.real_smul` — smoothness of products and real multiples.
+* `CliffordSmooth.real_smul` — smoothness of real multiples.
 
 See the reference key in `references.md`.
 -/
@@ -62,23 +62,6 @@ namespace CliffordAnalysis
 variable {n : ℕ}
 
 local notation "𝔼" => EuclideanSpace ℝ (Fin n)
-
-/-- **Smoothness is preserved by products**: the multiplication of `Cl_{0,n}` is bilinear on
-coordinates (`cliffordMulCoord`). -/
-theorem CliffordSmooth.mul {u f : EuclideanPoint n → EuclideanCliffordAlgebra n}
-    (hu : CliffordSmooth u) (hf : CliffordSmooth f) : CliffordSmooth (fun x => u x * f x) := by
-  have hu' : ContDiff ℝ ∞ (fun x => euclideanCliffordCoordinateEquiv n (u x)) := hu
-  have hf' : ContDiff ℝ ∞ (fun x => euclideanCliffordCoordinateEquiv n (f x)) := hf
-  have hc : ContDiff ℝ ∞ (fun x => cliffordMulCoord n (euclideanCliffordCoordinateEquiv n (u x))
-      (euclideanCliffordCoordinateEquiv n (f x))) :=
-    ((cliffordMulCoord n).contDiff.comp hu').clm_apply hf'
-  have he : (fun x => cliffordMulCoord n (euclideanCliffordCoordinateEquiv n (u x))
-      (euclideanCliffordCoordinateEquiv n (f x))) =
-      fun x => euclideanCliffordCoordinateEquiv n (u x * f x) :=
-    funext fun x => cliffordMulCoord_apply (u x) (f x)
-  show ContDiff ℝ ∞ (fun x => euclideanCliffordCoordinateEquiv n (u x * f x))
-  rw [← he]
-  exact hc
 
 /-- Smoothness is preserved by real scalars. -/
 theorem CliffordSmooth.real_smul {f : EuclideanPoint n → EuclideanCliffordAlgebra n}

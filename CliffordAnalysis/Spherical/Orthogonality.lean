@@ -69,11 +69,9 @@ statements carry no hypothesis on `n`.  On `ℝⁿ`:
 Parseval and the Clifford-valued Hilbert sum (`Spherical/HilbertSum.lean`); the norms of
 spherical harmonics or monogenics.  The orthogonality of the
 CK-monogenic Fischer pieces `CK(x^s M_{k−s})` in `L²(Sⁿ)`
-([DSS92, III.2.2, Theorem 2.2.3 (ii), p. 315]) is not proved: its proof reduces, on each slice
-`S^{n−1}` of `Sⁿ`, to exactly `M_k ⊥ M_l` (`k ≠ l`) and `M_k ⊥ ω M_l` proved here; CK polynomials
-are realized on `ℝ × ℝⁿ` (`ckRealize`, `Axial/Realization.lean`), but there is no pairing on
-`Sⁿ` for the `Cl_{0,n}`-valued functions they give (`sphereInner` pairs `Cl_{0,m}`-valued
-functions on `S^{m−1}` only), and no Fubini step for the Gaussian on `ℝ × ℝⁿ`.
+([DSS92, III.2.2, Theorem 2.2.3 (ii), p. 315]) is `Axial/CKFischerOrthogonality.lean`, in
+`L²(Sⁿ)` and in the Gaussian pairing on `ℝ × ℝⁿ`; its proof reduces, on each slice `S^{n−1}` of
+`Sⁿ`, to exactly `M_k ⊥ M_l` (`k ≠ l`) and `M_k ⊥ ω M_l` proved here.
 -/
 
 noncomputable section
@@ -286,7 +284,8 @@ theorem sphereInner_polynomialPositionPower_eq_zero_of_ne {k l : ℕ} {M N : Cli
       (sphereRestrict n (polynomialPositionPower b N)) = 0 := by
   rw [mem_homogeneousMonogenicSubmodule] at hM hN
   exact sphereInner_sphereRestrict_eq_zero_of_hermiteInner_eq_zero
-    (polynomialPositionPower_mem_homogeneous a hM.1) (polynomialPositionPower_mem_homogeneous b hN.1)
+    (polynomialPositionPower_mem_homogeneous a hM.1)
+    (polynomialPositionPower_mem_homogeneous b hN.1)
     (hermiteInner_polynomialPositionPower_eq_zero_of_ne hM.1 hM.2 hN.1 hN.2 hkl a b)
 
 /-! ## Spherical harmonics -/
@@ -304,7 +303,7 @@ theorem exists_homogeneousMonogenic_add_polynomialPosition (hn : 0 < n) {k : ℕ
 /-- A homogeneous harmonic polynomial of degree `0` is monogenic. -/
 theorem mem_homogeneousMonogenic_of_mem_homogeneousHarmonic_zero {P : CliffordPolynomial n}
     (hP : P ∈ homogeneousHarmonicSubmodule n 0) : P ∈ homogeneousMonogenicSubmodule n 0 :=
-  homogeneous_degree_zero_monogenic ((mem_homogeneousHarmonicSubmodule P).1 hP).1
+  mem_homogeneousMonogenicSubmodule_zero ((mem_homogeneousHarmonicSubmodule P).1 hP).1
 
 /-- A harmonic `P` of degree `k` is Gaussian-orthogonal to a monogenic `N` of degree `l ≠ k`. -/
 theorem hermiteInner_homogeneousHarmonic_homogeneousMonogenic_eq_zero (hn : 0 < n) {k l : ℕ}

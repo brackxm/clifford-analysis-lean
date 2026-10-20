@@ -233,10 +233,6 @@ theorem ckAxialMonomial_mul (a b a' b' : ℕ) :
     ← mul_assoc, CKPolynomial.tmul, CKPolynomial.tmul, Algebra.TensorProduct.tmul_mul_tmul,
     one_mul, ← pow_add, ← pow_add]
 
-theorem ckAxialMonomial_zero_zero : ckAxialMonomial n 0 0 = 1 := by
-  simp only [ckAxialMonomial, pow_zero, mul_one]
-  rfl
-
 /-- The axial model: `T^a V^b ↦ x₀ᵃ xᵇ`, `ℝ`-linear. -/
 def axialModelLinear (n : ℕ) : MvPolynomial (Fin 2) ℝ →ₗ[ℝ] CKPolynomial n :=
   (MvPolynomial.basisMonomials (Fin 2) ℝ).constr ℝ fun s => ckAxialMonomial n (s 0) (s 1)

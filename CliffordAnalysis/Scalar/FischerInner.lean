@@ -310,4 +310,10 @@ theorem fischerInner_radialHarmonicPiece_eq_zero
   rw [hR]
   exact fischerInner_eq_zero_of_scalarHarmonic hh _
 
+/-- The first `n` and the last `r` indices of `Fin (n + r)` are disjoint. -/
+theorem castAdd_ne_natAdd {n r : ℕ} (a : Fin n) (u : Fin r) :
+    Fin.castAdd r a ≠ Fin.natAdd n u := by
+  simp only [Ne, Fin.ext_iff, Fin.val_castAdd, Fin.val_natAdd]
+  omega
+
 end CliffordAnalysis

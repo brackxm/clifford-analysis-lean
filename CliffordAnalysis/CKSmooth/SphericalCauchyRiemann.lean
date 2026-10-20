@@ -285,30 +285,11 @@ theorem ckIdentificationPolynomial_ckLaplacian (F : CKPolynomial n) :
   exact sum_ckVariableEmbedding fun i =>
     polynomialPartialDerivative i (polynomialPartialDerivative i (ckIdentificationPolynomial n F))
 
-/-- `|x|² = ∑ᵢ xᵢ xᵢ` on Clifford polynomials. -/
-theorem polynomialRadiusSquared_eq_sum_coordinateMultiplication (f : CliffordPolynomial n) :
-    polynomialRadiusSquared f =
-      ∑ i, polynomialCoordinateMultiplication i (polynomialCoordinateMultiplication i f) := by
-  induction f using TensorProduct.inductionOn with
-  | tmul a p =>
-    change polynomialRadiusSquared (CliffordPolynomial.tmul a p) = _
-    rw [polynomialRadiusSquared_tmul]
-    simp only [polynomialCoordinateMultiplication_tmul, CliffordPolynomial.tmul]
-    rw [← TensorProduct.tmul_sum, Finset.sum_mul]
-    congr 1
-    exact Finset.sum_congr rfl fun i _ => by ring
-  | add f g hf hg =>
-    rw [show polynomialRadiusSquared (f + g) = polynomialRadiusSquaredLinearMap (f + g) from rfl,
-      map_add]
-    change polynomialRadiusSquared f + polynomialRadiusSquared g = _
-    rw [hf, hg, ← Finset.sum_add_distrib]
-    simp only [map_add]
-
 /-- `Φ |x|² = |x|² Φ`. -/
 theorem ckIdentificationPolynomial_ckRadiusSquared (F : CKPolynomial n) :
     ckIdentificationPolynomial n (ckRadiusSquared F) =
       polynomialRadiusSquared (ckIdentificationPolynomial n F) := by
-  rw [ckRadiusSquared, map_sum, polynomialRadiusSquared_eq_sum_coordinateMultiplication]
+  rw [ckRadiusSquared, map_sum, polynomialRadiusSquared_eq_sum]
   simp only [ckIdentificationPolynomial_ckCoordinateMultiplication]
   exact sum_ckVariableEmbedding fun i =>
     polynomialCoordinateMultiplication i

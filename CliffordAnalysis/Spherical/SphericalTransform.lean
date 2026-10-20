@@ -116,6 +116,20 @@ def sphericalTransform (f : EuclideanPoint n → EuclideanCliffordAlgebra n) :
     EuclideanPoint n → EuclideanCliffordAlgebra n :=
   smoothConj (smoothInversion f)
 
+/-- The spherical transform at `u` acting on a value, in coordinates: `a ↦ 𝔈(conj(E(u) 𝔈⁻¹ a))`, so that
+`sphericalTransform g u` is this map applied to `g` at `u/|u|²` (as a continuous linear map). -/
+def sphericalTransformCoordCLM (n : ℕ) (u : EuclideanPoint n) :
+    EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n :=
+  LinearMap.toContinuousLinearMap ((euclideanCliffordCoordinateEquiv n).toLinearMap ∘ₗ
+    cliffordConj ∘ₗ LinearMap.mulLeft ℝ (cauchyKernel n u) ∘ₗ
+      (euclideanCliffordCoordinateEquiv n).symm.toLinearMap)
+
+@[simp]
+theorem sphericalTransformCoordCLM_apply (u : EuclideanPoint n)
+    (a : EuclideanCliffordCoordinates n) :
+    sphericalTransformCoordCLM n u a = euclideanCliffordCoordinateEquiv n
+      (cliffordConj (cauchyKernel n u * (euclideanCliffordCoordinateEquiv n).symm a)) := rfl
+
 /-- **The spherical transform of a left monogenic function is right monogenic** [BDS82, 13.3, 13.6,
 pp. 103, 105], off the origin, on the inverse image of the domain: monogenic in `B(0, R)` gives right
 monogenic in `|u| > 1/R`, and conversely. -/
@@ -176,7 +190,7 @@ theorem exists_homogeneousHarmonic_eq_of_isOuterSphericalMonogenic (hn : 2 ≤ n
     exact this.symm
   refine ⟨polynomialPosition P, (mem_homogeneousHarmonicSubmodule _).2
     ⟨polynomialPosition_mem_homogeneous ((mem_homogeneousMonogenicSubmodule _).1 P.2).1,
-      polynomialPosition_of_homogeneous_monogenic_harmonic P.2⟩, fun y hy1 => ?_⟩
+      polynomialHarmonic_polynomialPosition P.2⟩, fun y hy1 => ?_⟩
   have hinv : inversionMap y = y := by funext j; simp [inversionMap, hy1]
   rw [hQeq, cliffordPolynomialRealize_polynomialPosition]
   simp only [smoothInversion, smoothPosition, hinv]

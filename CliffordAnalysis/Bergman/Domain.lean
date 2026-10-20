@@ -49,49 +49,8 @@ local notation "𝔼" => EuclideanSpace ℝ (Fin n)
 /-- **The Bergman space of an open set** [BDS82, 24.5, p. 186]: the classes in `L²(Ω; Cl_{0,n})` equal almost
 everywhere to a `C²` function with `D g = 0` in `Ω`. -/
 def bergmanSpaceOn (Ω : Set (EuclideanPoint n)) (hΩ : IsOpen Ω) :
-    Submodule ℝ (CliffordL2On n (euclideanSpaceEquiv n ⁻¹' Ω)) where
-  carrier := {f | ∃ g : EuclideanPoint n → EuclideanCliffordAlgebra n,
-    (CliffordContDiffOn 2 g Ω ∧ Set.EqOn (smoothDirac g) 0 Ω) ∧
-      (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Finset (Fin n))) =ᵐ[volume.restrict
-        (euclideanSpaceEquiv n ⁻¹' Ω)] ballCoordinates g}
-  zero_mem' := by
-    refine ⟨0, ⟨?_, ?_⟩, ?_⟩
-    · have : cliffordCoordinates (0 : EuclideanPoint n → EuclideanCliffordAlgebra n) = fun _ => 0 := by
-        funext x; simp [cliffordCoordinates]
-      rw [CliffordContDiffOn, this]
-      exact contDiffOn_const
-    · rw [smoothDirac_zero]
-      exact fun _ _ => rfl
-    · filter_upwards [Lp.coeFn_zero (EuclideanSpace ℝ (Finset (Fin n))) 2
-        (volume.restrict (euclideanSpaceEquiv n ⁻¹' Ω))] with y hy
-      rw [hy]
-      simp [ballCoordinates, cliffordCoordinatesL2, cliffordCoordinates_apply]
-  add_mem' := by
-    rintro f₁ f₂ ⟨g₁, ⟨hg₁, hD₁⟩, h₁⟩ ⟨g₂, ⟨hg₂, hD₂⟩, h₂⟩
-    refine ⟨fun x => g₁ x + g₂ x, ⟨?_, fun x hx => ?_⟩, ?_⟩
-    · rw [CliffordContDiffOn, cliffordCoordinates_add]
-      exact hg₁.add hg₂
-    · have d₁ := (hg₁.contDiffAt (hΩ.mem_nhds hx)).differentiableAt (by norm_num)
-      have d₂ := (hg₂.contDiffAt (hΩ.mem_nhds hx)).differentiableAt (by norm_num)
-      rw [smoothDirac_add_apply d₁ d₂, hD₁ hx, hD₂ hx]
-      simp
-    · filter_upwards [Lp.coeFn_add f₁ f₂, h₁, h₂] with y hy hy₁ hy₂
-      rw [hy, Pi.add_apply, hy₁, hy₂]
-      simp only [ballCoordinates, cliffordCoordinatesL2, cliffordCoordinates_add, Pi.add_apply,
-        map_add]
-  smul_mem' := by
-    rintro c f ⟨g, ⟨hg, hD⟩, h⟩
-    refine ⟨fun x => c • g x, ⟨?_, fun x hx => ?_⟩, ?_⟩
-    · have hc : cliffordCoordinates (fun x => c • g x) = c • cliffordCoordinates g := by
-        funext x; simp [cliffordCoordinates]
-      rw [CliffordContDiffOn, hc]
-      exact hg.const_smul c
-    · have d := (hg.contDiffAt (hΩ.mem_nhds hx)).differentiableAt (by norm_num)
-      rw [smoothDirac_const_smul_apply d, hD hx]
-      simp
-    · filter_upwards [Lp.coeFn_smul c f, h] with y hy hy'
-      rw [hy, Pi.smul_apply, hy']
-      simp [ballCoordinates, cliffordCoordinatesL2, cliffordCoordinates_apply]
+    Submodule ℝ (CliffordL2On n (euclideanSpaceEquiv n ⁻¹' Ω)) :=
+  monogenicL2Submodule Ω hΩ _
 
 /-- **The Bergman space of an open set is closed** in `L²(Ω; Cl_{0,n})` [BDS82, 24.9, p. 188], `n ≥ 2`: as for the
 ball (`isClosed_bergmanSpace`), `L²` convergence of monogenic functions is locally uniform, with a monogenic limit

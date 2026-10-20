@@ -247,7 +247,7 @@ theorem det_pinFockMatrix (s : pinGroup (euclideanQuadraticForm (2 * m))) :
 /-- **The annihilators of even pure spinors form one `SO(2m)`-orbit, those of odd ones the other
 coset** [DSS92, I.4.9.2, p. 128]: for a pure spinor `a` of parity `(−1)^k`, `W_a = R_ℂ W_1` with
 `R` orthogonal of determinant `(−1)^k`. -/
-theorem exists_det_of_isPureSpinor {a : FockSpace m} (ha : IsPureSpinor a) (hm : 0 < m) :
+theorem exists_det_of_isPureSpinor {a : FockSpace m} (ha : IsPureSpinor a) :
     (fockParity m a = a → ∃ R : Matrix (Fin 2 × Fin m) (Fin 2 × Fin m) ℝ, Rᵀ * R = 1 ∧
       R.det = 1 ∧ fockAnnihilator a =
         (LinearMap.ker (vacuumConstraint (m := m))).map (Matrix.toLin' (complexify R))) ∧
@@ -278,7 +278,7 @@ theorem exists_det_of_isPureSpinor {a : FockSpace m} (ha : IsPureSpinor a) (hm :
     · exfalso
       rw [hpar, involute_eq_of_mem_even he, eq_neg_iff_add_eq_zero, ← two_smul ℂ] at hpa
       exact hne ((smul_eq_zero.mp hpa).resolve_left two_ne_zero)
-    · exact det_pinOrthogonal_of_odd (by omega) ⟨s, hs⟩ ho
+    · exact det_pinOrthogonal_of_odd ⟨s, hs⟩ ho
 
 /-- **The two components are disjoint** [DSS92, I.4.9.2, p. 128]: the vacuum's annihilator is not
 moved to one subspace both by a rotation and by an antirotation. Otherwise an antirotation `Q`

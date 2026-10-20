@@ -157,16 +157,10 @@ theorem mem_graph_sphereSqrtL2_casimirH_iff (hn : 2 ≤ n) {f g : CliffordSphere
       ∃ h, (f, h) ∈ (sphereAngularL2 n).graph ∧
         g = hilbertRiesz n (h - (((n : ℝ) - 2) / 2) • f) := by
   have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
-  refine mem_graph_sphereSqrtL2_iff fun i => ?_
-  cases i with
-  | inl k =>
-    have hk : (0 : ℝ) ≤ k := k.cast_nonneg
-    refine sqrt_eq_sign_mul_of_sq ?_ (Or.inr rfl) ?_ <;>
-      simp only [casimirHEigenvalue, sphericalDiracEigenvalue, hilbertRieszSign] <;> nlinarith
-  | inr k =>
-    have hk : (0 : ℝ) ≤ k := k.cast_nonneg
-    refine sqrt_eq_sign_mul_of_sq ?_ (Or.inl rfl) ?_ <;>
-      simp only [casimirHEigenvalue, sphericalDiracEigenvalue, hilbertRieszSign] <;> nlinarith
+  refine mem_graph_sphereSqrtL2_iff fun i => sqrt_eq_sign_mul_of_sq ?_
+    (by cases i <;> simp [hilbertRieszSign]) ?_ <;> rcases i with k | k <;>
+    have hk : (0 : ℝ) ≤ k := k.cast_nonneg <;>
+    simp only [casimirHEigenvalue, sphericalDiracEigenvalue, hilbertRieszSign] <;> nlinarith
 
 /-- **`√(((n − 1)/2)² − (Δ_S + Γ)) = H (Γ − (n − 1)/2)`** [DSS92, II.1.11.4, Theorem (ii), p. 213],
 `n ≥ 1`: `Δ_S + Γ = C_B(L) + n(n − 1)/8` has eigenvalue `−k(k + n − 1)` on `M_k` and on `ω M_k`, and
@@ -177,15 +171,9 @@ theorem mem_graph_sphereSqrtL2_casimirL_iff (hn : 1 ≤ n) {f g : CliffordSphere
       ∃ h, (f, h) ∈ (sphereAngularL2 n).graph ∧
         g = hilbertRiesz n (h - (((n : ℝ) - 1) / 2) • f) := by
   have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
-  refine mem_graph_sphereSqrtL2_iff fun i => ?_
-  cases i with
-  | inl k =>
-    have hk : (0 : ℝ) ≤ k := k.cast_nonneg
-    refine sqrt_eq_sign_mul_of_sq ?_ (Or.inr rfl) ?_ <;>
-      simp only [casimirHEigenvalue, sphericalDiracEigenvalue, hilbertRieszSign] <;> nlinarith
-  | inr k =>
-    have hk : (0 : ℝ) ≤ k := k.cast_nonneg
-    refine sqrt_eq_sign_mul_of_sq ?_ (Or.inl rfl) ?_ <;>
-      simp only [casimirHEigenvalue, sphericalDiracEigenvalue, hilbertRieszSign] <;> nlinarith
+  refine mem_graph_sphereSqrtL2_iff fun i => sqrt_eq_sign_mul_of_sq ?_
+    (by cases i <;> simp [hilbertRieszSign]) ?_ <;> rcases i with k | k <;>
+    have hk : (0 : ℝ) ≤ k := k.cast_nonneg <;>
+    simp only [casimirHEigenvalue, sphericalDiracEigenvalue, hilbertRieszSign] <;> nlinarith
 
 end CliffordAnalysis

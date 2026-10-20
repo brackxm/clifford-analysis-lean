@@ -43,10 +43,11 @@ for odd `t`), put `aₖ,₀ = 1`, `aₖ,ₛ₊₁ = −aₖ,ₛ / κₖ(s + 1)` 
   point `x` where the double series `∑ₖ,ₛ aₖ,ₛ λˢ xˢ Pₖ(x)` is summable.
 
 The passage from a real analytic `f` to its homogeneous components, and the summability of the
-double series near `0`, are not formalized: the expansion holds degree by degree and, under the
-summability hypothesis, pointwise. The source's `λ ∈ ℂ \ {0}` and complex `Pₖ` are a real
-`λ ≠ 0` and `Cl_{0,n}`-valued `Pₖ` here (as in `Axial/VectorPowerEigen.lean`); the
-degree-by-degree statements hold for every real `λ`, `λ = 0` giving `fⱼ = Pⱼ`.
+double series near `0`, are `GeneralizedTaylor/EigenTaylor.lean`, where the expansion holds
+pointwise near `0`; here it holds degree by degree and, under the summability hypothesis, pointwise.
+The source's `λ ∈ ℂ \ {0}` and complex `Pₖ` are a real `λ ≠ 0` and `Cl_{0,n}`-valued `Pₖ` here (as
+in `Axial/VectorPowerEigen.lean`); the degree-by-degree statements hold for every real `λ`, `λ = 0`
+giving `fⱼ = Pⱼ`.
 
 See the reference key in `references.md`.
 -/
@@ -301,7 +302,7 @@ theorem eigenMonogenicPart_mem (hn : 0 < n) {lam : ℝ} {f : ℕ → CliffordPol
         ((mem_homogeneousMonogenicSubmodule _).1 (ih k hk)).1 (j - k)
       rwa [Nat.add_sub_cancel' hk.le] at h
     rcases j with _ | j
-    · exact homogeneous_degree_zero_monogenic hhom
+    · exact mem_homogeneousMonogenicSubmodule_zero hhom
     refine (mem_homogeneousMonogenicSubmodule _).2 ⟨hhom, ?_⟩
     have hP : ∀ k < j + 1, eigenMonogenicPart lam f k ∈ homogeneousCliffordSubmodule n k ∧
         PolynomialMonogenic (eigenMonogenicPart lam f k) := fun k hk =>

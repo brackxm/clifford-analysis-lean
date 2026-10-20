@@ -152,6 +152,26 @@ theorem inner_cliffordCoordinatesEuclideanEquiv_euclideanCliffordCoordinateEquiv
   rw [inner_cliffordCoordinatesEuclideanEquiv, cliffordScalarCoord_cliffordConj_mul]
   rfl
 
+/-- The sup norm of Clifford coordinates is at most their Euclidean norm. -/
+theorem norm_le_norm_cliffordCoordinatesEuclideanEquiv (v : EuclideanCliffordCoordinates n) :
+    ‖v‖ ≤ ‖cliffordCoordinatesEuclideanEquiv n v‖ :=
+  (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun S =>
+    PiLp.norm_apply_le (cliffordCoordinatesEuclideanEquiv n v) S
+
+/-- The Euclidean norm of the coordinates is at most `√(2ⁿ)` times their sup norm. -/
+theorem norm_cliffordCoordinatesEuclideanEquiv_le (c : EuclideanCliffordCoordinates n) :
+    ‖cliffordCoordinatesEuclideanEquiv n c‖ ≤ Real.sqrt (2 ^ n) * ‖c‖ := by
+  rw [← Real.sqrt_sq (norm_nonneg (cliffordCoordinatesEuclideanEquiv n c)),
+    ← Real.sqrt_sq (norm_nonneg c), ← Real.sqrt_mul (by positivity),
+    ← real_inner_self_eq_norm_sq, inner_cliffordCoordinatesEuclideanEquiv]
+  refine Real.sqrt_le_sqrt ?_
+  calc ∑ S, c S * c S ≤ ∑ _S : Finset (Fin n), ‖c‖ ^ 2 := Finset.sum_le_sum fun S _ => by
+        rw [← sq, ← sq_abs, ← Real.norm_eq_abs]
+        exact pow_le_pow_left₀ (norm_nonneg _) (norm_le_pi_norm c S) 2
+    _ = 2 ^ n * ‖c‖ ^ 2 := by
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_finset, Fintype.card_fin, nsmul_eq_mul]
+        push_cast; ring
+
 /-- **`L²(S^{n−1}; Cl_{0,n})`**, the Hilbert space of the real pairing `∫ [f̄ g]₀ dσ`: square-
 integrable functions on the sphere with values in the monomial coordinates of `Cl_{0,n}`, taken
 with the Euclidean norm. -/
@@ -680,25 +700,13 @@ theorem mem_sphericalMonogenicPositionL2_iff (hn : 2 ≤ n) {k : ℕ} {G : Cliff
 
 /-! ## Density in `Lᵖ(S^{n−1})`, `1 ≤ p < ∞` -/
 
-/-- A uniformly dense submodule of `C(S^{n−1}, E)` has dense image in `Lᵖ(σ; E)` for every
-`1 ≤ p < ∞`: continuous functions are dense there (`ContinuousMap.toLp_denseRange`). -/
-theorem topologicalClosure_map_toLp_eq_top_of_ne_top {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {W : Submodule ℝ C(unitSphere n, E)}
-    (hW : W.topologicalClosure = ⊤) :
-    (W.map (ContinuousMap.toLp (E := E) p (sphereMeasure n) ℝ).toLinearMap).topologicalClosure =
-      ⊤ := by
-  rw [← Submodule.dense_iff_topologicalClosure_eq_top] at hW ⊢
-  rw [Submodule.map_coe]
-  exact (ContinuousMap.toLp_denseRange E (sphereMeasure n) ℝ hp).dense_image
-    (ContinuousMap.toLp (E := E) p (sphereMeasure n) ℝ).continuous hW
-
 /-- **Completeness of the spherical harmonics in `Lᵖ(S^{n−1})`**, `1 ≤ p < ∞`: finite sums of
 spherical harmonics are dense.  No hypothesis on `n`. -/
 theorem iSup_sphericalHarmonic_toLp_topologicalClosure {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞) :
     (⨆ k, (sphericalHarmonicContinuous n k).map
       (ContinuousMap.toLp (E := ℝ) p (sphereMeasure n) ℝ).toLinearMap).topologicalClosure = ⊤ := by
   rw [← Submodule.map_iSup]
-  exact topologicalClosure_map_toLp_eq_top_of_ne_top hp
+  exact topologicalClosure_map_toLp_eq_top hp
     iSup_sphericalHarmonicContinuous_topologicalClosure
 
 /-- **Completeness of the spherical monogenics in `Lᵖ(S^{n−1}; Cl_{0,n})`**, `1 ≤ p < ∞`: finite
@@ -710,7 +718,7 @@ theorem iSup_sphericalMonogenic_toLp_topologicalClosure {p : ℝ≥0∞} [Fact (
       (ContinuousMap.toLp (E := EuclideanCliffordCoordinates n) p (sphereMeasure n)
         ℝ).toLinearMap).topologicalClosure = ⊤ := by
   rw [← Submodule.map_iSup]
-  exact topologicalClosure_map_toLp_eq_top_of_ne_top hp
+  exact topologicalClosure_map_toLp_eq_top hp
     iSup_sphericalMonogenicContinuous_topologicalClosure
 
 end CliffordAnalysis

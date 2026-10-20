@@ -40,10 +40,10 @@ The boundedness of `T_u` (22.5), 22.6 for one derivative and the Cauchy-type int
 of 22.8 are `Harmonic/AnalyticFunctionalsCauchy.lean`, 22.6 for every `β` and 22.7 for `β ≠ 0`
 `Harmonic/AnalyticFunctionalsDerivatives.lean`. The measure representation and Fubini step of
 22.2–22.3 are `Harmonic/AnalyticFunctionalsMeasure.lean`. The direction "only if" of 22.10 is
-`Hardy/AnalyticFunctionalsZero.lean`. Not formalized: the topologies and the isomorphism `J` of
-22.11–22.15. The pairing is stated for any `u` of class `C¹` right monogenic off `K`; the source's
-`u ∈ M̃_(l)(ℝ^{m+1} ∖ K_j)` also asks regularity at infinity, which 22.4 and the "if" direction of
-22.10 do not use.
+`AnalyticFunctional/AnalyticFunctionalsZero.lean`. Not formalized: the topologies and the
+isomorphism `J` of 22.11–22.15. The pairing is stated for any `u` of class `C¹` right monogenic off
+`K`; the source's `u ∈ M̃_(l)(ℝ^{m+1} ∖ K_j)` also asks regularity at infinity, which 22.4 and the
+"if" direction of 22.10 do not use.
 
 Source notes: 22.9 asks the vanishing "for all `f ∈ M_(r)(K; A)`", where the remark after it
 and the proof of 22.10 read `f ∈ M_(r)(Ω; A)`, which is what is used here. The last line of 22.7,

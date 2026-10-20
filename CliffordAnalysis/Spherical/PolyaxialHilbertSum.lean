@@ -74,9 +74,11 @@ identification of the two settings is not formalized.
 
 ## What is not here
 
-The integral representation of `P^σ_{(k)}` through the kernels `C⁺_{m_j,k_j}` ((2.2), p. 232),
-`Π_{(k)} = Π(k_n) ⋯ Π(k_1)` (Remarks 2.2.2 (2), p. 235), and the Lemma of 2.3.1
-(`L₂(Ω; V) = ∑ Π_{(k)}` on a `Spin(m_1) × ⋯ × Spin(m_n)`-invariant domain, p. 235).
+The integral representation of `P^σ_{(k)}` through the kernels `C⁺_{m_j,k_j}` ((2.2), p. 232) is
+`Harmonic/PolySphereSignKernel.lean`, on restrictions of polynomials, and
+`Π_{(k)} = Π(k_n) ⋯ Π(k_1)` (Remarks 2.2.2 (2), p. 235) is `Spherical/PolyaxialProjectionProduct.lean`;
+the Lemma of 2.3.1 (`L₂(Ω; V) = ∑ Π_{(k)}`, p. 235) is `Harmonic/PolyaxialDomainL2.lean`, on a domain
+given by its block radii.
 
 See the reference key in `references.md`.
 -/
@@ -481,21 +483,6 @@ def polySphereInner (f g : PolySphere m → EuclideanCliffordAlgebra (polyDim m)
     (∫ p, euclideanCliffordCoordinateEquiv (polyDim m) (cliffordConj (f p) * g p)
       ∂polySphereMeasure m)
 
-/-- The coordinates of `x ↦ P̄(x) Q(x)` are continuous. -/
-theorem continuous_coordinates_conj_mul_realize {n : ℕ} (P Q : CliffordPolynomial n) :
-    Continuous fun x => euclideanCliffordCoordinateEquiv n
-      (cliffordConj (cliffordPolynomialRealize n P x) * cliffordPolynomialRealize n Q x) := by
-  have hmul : Continuous (cliffordCoordinateMul (n := n)) :=
-    LinearMap.continuous_of_finiteDimensional _
-  have hP := (cliffordPolynomialRealize_smooth P).continuous
-  have hQ := (cliffordPolynomialRealize_smooth Q).continuous
-  have hconj : Continuous fun x => euclideanCliffordCoordinateEquiv n
-      (cliffordConj (cliffordPolynomialRealize n P x)) := by
-    refine ((cliffordConjCoordinates n).continuous.comp hP).congr fun x => ?_
-    simp [cliffordConjCoordinates_apply]
-  refine ((hmul.comp hconj).clm_apply hQ).congr fun x => ?_
-  simp
-
 /-- **The Gaussian inner product on `ℝ^m` is a pairing on `S = ∏_j S^{m_j−1}`.**  For `P`, `Q`
 homogeneous of degrees `k_j`, `l_j` in the block `x_j` (`E_j P = k_j P`, `E_j Q = l_j Q`) and
 `m_j ≥ 1`,
@@ -733,11 +720,6 @@ theorem inner_polySphereRestrictL2 (P Q : CliffordPolynomial (polyDim m)) :
     inner ℝ (polySphereRestrictL2 m P) (polySphereRestrictL2 m Q) =
       cliffordScalarCoord (polyDim m)
         (polySphereInner (polySphereRestrict P) (polySphereRestrict Q)) := by
-  set L : EuclideanCliffordCoordinates (polyDim m) →L[ℝ] ℝ := LinearMap.toContinuousLinearMap
-    (cliffordScalarCoord (polyDim m) ∘ₗ
-      (euclideanCliffordCoordinateEquiv (polyDim m)).symm.toLinearMap) with hLdef
-  have hL : ∀ c, L (euclideanCliffordCoordinateEquiv (polyDim m) c) =
-      cliffordScalarCoord (polyDim m) c := fun c => by simp [L]
   have hint : Integrable (fun q => euclideanCliffordCoordinateEquiv (polyDim m)
       (cliffordConj (polySphereRestrict P q) * polySphereRestrict Q q)) (polySphereMeasure m) :=
     (continuous_polySphere_conjMul P Q).integrable_of_hasCompactSupport
@@ -745,7 +727,7 @@ theorem inner_polySphereRestrictL2 (P Q : CliffordPolynomial (polyDim m)) :
   rw [L2.inner_def]
   calc ∫ q, inner ℝ (polySphereRestrictL2 m P q) (polySphereRestrictL2 m Q q)
           ∂polySphereMeasure m
-      = ∫ q, L (euclideanCliffordCoordinateEquiv (polyDim m)
+      = ∫ q, scalarCoordL (polyDim m) (euclideanCliffordCoordinateEquiv (polyDim m)
           (cliffordConj (polySphereRestrict P q) * polySphereRestrict Q q))
             ∂polySphereMeasure m := by
         refine integral_congr_ae ?_
@@ -753,13 +735,14 @@ theorem inner_polySphereRestrictL2 (P Q : CliffordPolynomial (polyDim m)) :
           polySphereContinuousL2_ae_eq (polySphereRestrictCoord m Q)] with q h₁ h₂
         change inner ℝ (polySphereContinuousL2 m (polySphereRestrictCoord m P) q)
           (polySphereContinuousL2 m (polySphereRestrictCoord m Q) q) = _
-        rw [h₁, h₂, hL, polySphereRestrictCoord_apply, polySphereRestrictCoord_apply]
+        rw [h₁, h₂, scalarCoordL_apply, polySphereRestrictCoord_apply,
+          polySphereRestrictCoord_apply]
         exact inner_cliffordCoordinatesEuclideanEquiv_euclideanCliffordCoordinateEquiv _ _
-    _ = L (∫ q, euclideanCliffordCoordinateEquiv (polyDim m)
+    _ = scalarCoordL (polyDim m) (∫ q, euclideanCliffordCoordinateEquiv (polyDim m)
           (cliffordConj (polySphereRestrict P q) * polySphereRestrict Q q)
             ∂polySphereMeasure m) :=
-        L.integral_comp_comm hint
-    _ = _ := by simp [L, polySphereInner]
+        (scalarCoordL (polyDim m)).integral_comp_comm hint
+    _ = _ := by simp [scalarCoordL, polySphereInner]
 
 /-! ## On `S` the radial factors are `1` -/
 

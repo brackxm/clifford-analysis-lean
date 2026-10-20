@@ -15,12 +15,14 @@ rotation is all of `H_k` (`eq_top_of_orthogonal_invariant` for `n ≥ 3`,
 ## The argument
 
 Let `V ≠ 0` be invariant and `P` the orthogonal projection onto it; `P` commutes with the unitary
-action (`starProjection_sphericalHarmonicOrthogonal`).  `W_ω = P Z_ω` represents evaluation at `ω`
+action (`starProjection_sphericalHarmonicOrthogonal`, for any `G ⊆ O(n)` closed under inverses
+`starProjection_sphericalHarmonicOrthogonal_of_mem`).  `W_ω = P Z_ω` represents evaluation at `ω`
 on `V` and satisfies `A W_ω = W_{Aω}`, so it is invariant under the rotations fixing `ω`.  The
 harmonics invariant about `ω` are the multiples of one profile of `⟨·, ω⟩` —
 `C_k^μ/C_k^μ(1)` for `n ≥ 3` (`eq_gegenbauerPolynomial_of_invariant`), `T_k` on the circle
 (`eq_chebyshev_T_of_invariant`) — and `Z_ω` is one of them, so `W_ω` is a multiple of `Z_ω`
-(`eq_top_of_orthogonal_invariant_of_profile`).
+(`eq_top_of_orthogonal_invariant_of_profile`; for a transitive `G ⊆ O(n)` closed under inverses,
+`eq_top_of_invariant_of_profile`).
 Some `W_ω` is nonzero, since `V ≠ 0`; then `Z_ω ∈ V`, so every `Z_η = A Z_ω` lies in `V`, and a
 harmonic orthogonal to every `Z_η` vanishes at every point.
 
@@ -69,36 +71,52 @@ theorem sphericalHarmonicOrthogonal_inv (k : ℕ) (A : Matrix.orthogonalGroup (F
     change sphereOrthogonalLp A (sphereOrthogonalLp A⁻¹ f) = (f : Lp ℝ 2 (sphereMeasure n))
     rw [← sphereOrthogonalLp_mul, mul_inv_cancel, sphereOrthogonalLp_one])
 
+/-- The orthogonal projection onto a subspace invariant under a set `G ⊆ O(n)` closed under
+inverses commutes with the action of `G`. -/
+theorem starProjection_sphericalHarmonicOrthogonal_of_mem {k : ℕ}
+    {G : Matrix.orthogonalGroup (Fin n) ℝ → Prop} (hGinv : ∀ A, G A → G A⁻¹)
+    (V : Submodule ℝ (sphericalHarmonicLp n k)) [V.HasOrthogonalProjection]
+    (hV : ∀ A, G A → ∀ f ∈ V, sphericalHarmonicOrthogonal k A f ∈ V)
+    {A : Matrix.orthogonalGroup (Fin n) ℝ} (hA : G A) (x : sphericalHarmonicLp n k) :
+    V.starProjection (sphericalHarmonicOrthogonal k A x) =
+      sphericalHarmonicOrthogonal k A (V.starProjection x) := by
+  refine Submodule.eq_starProjection_of_mem_of_inner_eq_zero
+    (hV A hA _ (V.starProjection_apply_mem x)) fun w hw => ?_
+  rw [← sphericalHarmonicOrthogonal_sub, ← sphericalHarmonicOrthogonal_inv k A w,
+    inner_sphericalHarmonicOrthogonal]
+  exact Submodule.starProjection_inner_eq_zero x _ (hV A⁻¹ (hGinv A hA) w hw)
+
 /-- The orthogonal projection onto an invariant subspace commutes with the action. -/
 theorem starProjection_sphericalHarmonicOrthogonal {k : ℕ}
     (V : Submodule ℝ (sphericalHarmonicLp n k)) [V.HasOrthogonalProjection]
     (hV : ∀ (A : Matrix.orthogonalGroup (Fin n) ℝ) f, f ∈ V → sphericalHarmonicOrthogonal k A f ∈ V)
     (A : Matrix.orthogonalGroup (Fin n) ℝ) (x : sphericalHarmonicLp n k) :
     V.starProjection (sphericalHarmonicOrthogonal k A x) =
-      sphericalHarmonicOrthogonal k A (V.starProjection x) := by
-  refine Submodule.eq_starProjection_of_mem_of_inner_eq_zero
-    (hV A _ (V.starProjection_apply_mem x)) fun w hw => ?_
-  rw [← sphericalHarmonicOrthogonal_sub, ← sphericalHarmonicOrthogonal_inv k A w,
-    inner_sphericalHarmonicOrthogonal]
-  exact Submodule.starProjection_inner_eq_zero x _ (hV A⁻¹ w hw)
+      sphericalHarmonicOrthogonal k A (V.starProjection x) :=
+  starProjection_sphericalHarmonicOrthogonal_of_mem (G := fun _ => True) (fun _ _ => trivial) V
+    (fun A _ => hV A) trivial x
 
-/-- **Irreducibility from the uniqueness of the zonal profile**: if, for every pole `ω`, the
-spherical harmonics of degree `k` invariant under the rotations fixing `ω` are all
-`ζ ↦ Y(ω) P(⟨ζ, ω⟩)` for one function `P`, then a nonzero `O(n)`-invariant subspace of `H_k` is
-all of `H_k`. -/
-theorem eq_top_of_orthogonal_invariant_of_profile {k : ℕ}
+/-- **Irreducibility from the uniqueness of the zonal profile, for a transitive `G ⊆ O(n)`**: for
+`G` closed under inverses and transitive on the sphere, if, for every pole `ω`, the spherical
+harmonics of degree `k` invariant under the elements of `G` fixing `ω` are all
+`ζ ↦ Y(ω) P(⟨ζ, ω⟩)` for one function `P`, then a nonzero `G`-invariant subspace of `H_k` is all
+of `H_k`. -/
+theorem eq_top_of_invariant_of_profile {k : ℕ} {G : Matrix.orthogonalGroup (Fin n) ℝ → Prop}
+    (hGinv : ∀ A, G A → G A⁻¹)
+    (hGtrans : ∀ ω η : unitSphere n, ∃ A, G A ∧ orthogonalSphereHomeomorph A ω = η)
     (hP : ∀ ω : unitSphere n, ∃ P : ℝ → ℝ, ∀ Y ∈ sphericalHarmonicSubmodule n k,
-      (∀ A : Matrix.orthogonalGroup (Fin n) ℝ, orthogonalSphereHomeomorph A ω = ω →
+      (∀ A, G A → orthogonalSphereHomeomorph A ω = ω →
         ∀ ζ, Y (orthogonalSphereHomeomorph A ζ) = Y ζ) →
       ∀ ζ, Y ζ = Y ω * P (inner ℝ (ζ : EuclideanSpace ℝ (Fin n)) ω))
     (V : Submodule ℝ (sphericalHarmonicLp n k))
-    (hV : ∀ (A : Matrix.orthogonalGroup (Fin n) ℝ) f, f ∈ V → sphericalHarmonicOrthogonal k A f ∈ V)
+    (hV : ∀ A, G A → ∀ f ∈ V, sphericalHarmonicOrthogonal k A f ∈ V)
     (hV0 : V ≠ ⊥) : V = ⊤ := by
   set W : unitSphere n → sphericalHarmonicLp n k := fun ω => V.starProjection (zonalHarmonic n k ω)
-  have hW : ∀ A ω, sphericalHarmonicOrthogonal k A (W ω) = W (orthogonalSphereHomeomorph A ω) :=
-    fun A ω => by
+  have hW : ∀ A, G A → ∀ ω,
+      sphericalHarmonicOrthogonal k A (W ω) = W (orthogonalSphereHomeomorph A ω) :=
+    fun A hA ω => by
       simp only [W]
-      rw [← starProjection_sphericalHarmonicOrthogonal V hV,
+      rw [← starProjection_sphericalHarmonicOrthogonal_of_mem hGinv V hV hA,
         sphericalHarmonicOrthogonal_zonalHarmonic]
   -- the reproducing property in `V`
   have hrep : ∀ ω, ∀ f ∈ V, sphericalHarmonicEval n k ω f = inner ℝ (W ω) f := fun ω f hf => by
@@ -122,17 +140,18 @@ theorem eq_top_of_orthogonal_invariant_of_profile {k : ℕ}
   -- `W ω` follows the profile
   set Y : unitSphere n → ℝ := fun ζ => sphericalHarmonicEval n k ζ (W ω)
   have hY : ∀ ζ, Y ζ = Y ω * P (inner ℝ (ζ : EuclideanSpace ℝ (Fin n)) ω) := by
-    refine hPω Y ?_ fun A hA ζ => ?_
+    refine hPω Y ?_ fun A hG hA ζ => ?_
     · obtain ⟨p, hp, hpY⟩ := exists_sphericalHarmonicEval_eq k (W ω)
       exact ⟨p, hp, funext fun ζ => (hpY ζ).symm⟩
-    · have h1 : sphericalHarmonicOrthogonal k A⁻¹ (W ω) = W ω := by rw [hW, hstab A hA]
+    · have h1 : sphericalHarmonicOrthogonal k A⁻¹ (W ω) = W ω := by
+        rw [hW _ (hGinv A hG), hstab A hA]
       simp only [Y]
       conv_rhs => rw [← h1]
       rw [sphericalHarmonicEval_sphericalHarmonicOrthogonal, inv_inv]
   -- and so does `Z_ω`
   set Z : unitSphere n → ℝ := fun ζ => zonalKernel n k ω ζ
   have hZ : ∀ ζ, Z ζ = Z ω * P (inner ℝ (ζ : EuclideanSpace ℝ (Fin n)) ω) := by
-    refine hPω Z ?_ fun A hA ζ => ?_
+    refine hPω Z ?_ fun A _ hA ζ => ?_
     · obtain ⟨p, hp, hpY⟩ := exists_sphericalHarmonicEval_eq k (zonalHarmonic n k ω)
       exact ⟨p, hp, funext fun ζ => (hpY ζ).symm⟩
     · simp only [Z]
@@ -162,9 +181,9 @@ theorem eq_top_of_orthogonal_invariant_of_profile {k : ℕ}
     rw [this]
     exact V.smul_mem _ (V.starProjection_apply_mem _)
   have hZall : ∀ η, zonalHarmonic n k η ∈ V := fun η => by
-    obtain ⟨A, hA, -⟩ := exists_orthogonal_apply_eq ω η
+    obtain ⟨A, hG, hA⟩ := hGtrans ω η
     rw [← hA, ← sphericalHarmonicOrthogonal_zonalHarmonic]
-    exact hV A _ hZmem
+    exact hV A hG _ hZmem
   rw [eq_top_iff]
   intro f _
   have hg : f - V.starProjection f = 0 := eq_zero_of_sphericalHarmonicEval_eq_zero fun η => by
@@ -173,6 +192,23 @@ theorem eq_top_of_orthogonal_invariant_of_profile {k : ℕ}
   rw [sub_eq_zero] at hg
   rw [hg]
   exact V.starProjection_apply_mem f
+
+/-- **Irreducibility from the uniqueness of the zonal profile**: if, for every pole `ω`, the
+spherical harmonics of degree `k` invariant under the rotations fixing `ω` are all
+`ζ ↦ Y(ω) P(⟨ζ, ω⟩)` for one function `P`, then a nonzero `O(n)`-invariant subspace of `H_k` is
+all of `H_k`. -/
+theorem eq_top_of_orthogonal_invariant_of_profile {k : ℕ}
+    (hP : ∀ ω : unitSphere n, ∃ P : ℝ → ℝ, ∀ Y ∈ sphericalHarmonicSubmodule n k,
+      (∀ A : Matrix.orthogonalGroup (Fin n) ℝ, orthogonalSphereHomeomorph A ω = ω →
+        ∀ ζ, Y (orthogonalSphereHomeomorph A ζ) = Y ζ) →
+      ∀ ζ, Y ζ = Y ω * P (inner ℝ (ζ : EuclideanSpace ℝ (Fin n)) ω))
+    (V : Submodule ℝ (sphericalHarmonicLp n k))
+    (hV : ∀ (A : Matrix.orthogonalGroup (Fin n) ℝ) f, f ∈ V → sphericalHarmonicOrthogonal k A f ∈ V)
+    (hV0 : V ≠ ⊥) : V = ⊤ :=
+  eq_top_of_invariant_of_profile (G := fun _ => True) (fun _ _ => trivial)
+    (fun ω η => (exists_orthogonal_apply_eq ω η).imp fun _ h => ⟨trivial, h.1⟩)
+    (fun ω => (hP ω).imp fun _ hPω Y hY hinv => hPω Y hY fun A => hinv A trivial) V
+    (fun A _ => hV A) hV0
 
 /-- **The spherical harmonics of degree `k` are an irreducible representation of `O(n)`**, `n ≥ 3`:
 a nonzero subspace of `H_k` invariant under every rotation is all of `H_k`.  The profile is

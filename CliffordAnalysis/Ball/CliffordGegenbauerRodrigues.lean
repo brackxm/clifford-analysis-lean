@@ -139,7 +139,7 @@ theorem cliffordPolynomialRealize_cliffordGegenbauerStep (β : ℝ) (P : Cliffor
     cliffordPolynomialRealize_polynomialPosition, cliffordPolynomialRealize_polynomialPosition,
     ← smoothDirac_cliffordPolynomialRealize]
   simp only [smoothPosition]
-  rw [← mul_assoc, CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_apply',
+  rw [← mul_assoc, CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_eq_neg_sum,
     Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul,
     show euclideanNormSq x = ∑ k, x k ^ 2 from rfl]
   module

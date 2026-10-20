@@ -93,12 +93,6 @@ theorem twoRowSpecLeft_twoRowRep {ι : Type*} [Fintype ι] (Q : ι → MvPolynom
     twoRowSpecLeft (twoRowRep Q P) q = ∑ k, eval q (P k) • Q k := by
   rw [← twoRowSpecRight_rename_sumComm, rename_sumComm_twoRowRep, twoRowSpecRight_twoRowRep]
 
-/-- Re-indexing a representation (65) by an equivalence does not change `A`. -/
-theorem twoRowRep_comp_equiv {ι κ : Type*} [Fintype ι] [Fintype κ] (e : κ ≃ ι)
-    (Q : ι → MvPolynomial (Fin ν) ℝ) (P : ι → MvPolynomial (Fin n) ℝ) :
-    twoRowRep (Q ∘ e) (P ∘ e) = twoRowRep Q P :=
-  Fintype.sum_equiv e _ _ fun _ => rfl
-
 /-- Substituting `P'ₖ = ∑ⱼ cₖⱼ Pⱼ` into a representation (65): `∑ₖ Qₖ P'ₖ = ∑ⱼ (∑ₖ cₖⱼ Qₖ) Pⱼ`. -/
 theorem twoRowRep_eq_of_eq_sum {ι κ : Type*} [Fintype ι] [Fintype κ]
     (Q : ι → MvPolynomial (Fin ν) ℝ) (P' : ι → MvPolynomial (Fin n) ℝ)

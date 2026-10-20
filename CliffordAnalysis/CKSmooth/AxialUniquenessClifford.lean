@@ -3,7 +3,7 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.AxialUniqueness
+import CliffordAnalysis.CKSmooth.AxialUniquenessDegree
 import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
 import CliffordAnalysis.Axial.FueterSceLocal
 
@@ -182,36 +182,7 @@ theorem axialCauchyRiemann_of_smoothCKMonogenicOnNhd_sum (hn : 1 ≤ n) {U : Set
     rw [show (∑ S, V₁ S q • euclideanCliffordBasis n S) = α from rfl, hα, map_zero] at hcα
     rw [show (∑ S, V₂ S q • euclideanCliffordBasis n S) = β from rfl, hβ, map_zero] at hcβ
     exact ⟨hcα.symm, hcβ.symm⟩
-  rcases hs.lt_or_eq with hs' | hs'
-  · exact hpos q hq hs' S
-  -- the boundary `s = 0`, by continuity
-  have hcont₁ : ContinuousOn (V₁ S) U :=
-    ((contDiffOn_axialTimeDeriv_of_isOpen (ha S) hU).continuousOn.sub
-      (continuousOn_const.mul (hb S).continuousOn)).sub
-      ((continuousOn_const.mul continuous_snd.continuousOn).mul
-        (contDiffOn_axialRadialDeriv_of_isOpen (hb S) hU).continuousOn)
-  have hcont₂ : ContinuousOn (V₂ S) U :=
-    (contDiffOn_axialTimeDeriv_of_isOpen (hb S) hU).continuousOn.add
-      (continuousOn_const.mul (contDiffOn_axialRadialDeriv_of_isOpen (ha S) hU).continuousOn)
-  have hcl : q ∈ closure (U ∩ {q : ℝ × ℝ | 0 < q.2}) := by
-    rw [mem_closure_iff_nhds]
-    intro N hN
-    obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 (Filter.inter_mem hN (hU.mem_nhds hq))
-    have hmem : (q.1, q.2 + ε / 2) ∈ Metric.ball q ε := by
-      simp [Prod.dist_eq, abs_of_pos hε, half_lt_self hε, hε]
-    refine ⟨(q.1, q.2 + ε / 2), (hball hmem).1, (hball hmem).2, ?_⟩
-    show 0 < q.2 + ε / 2
-    linarith
-  have hzero : ∀ V : ℝ × ℝ → ℝ, ContinuousOn V U → (∀ q ∈ U, 0 < q.2 → V q = 0) → V q = 0 :=
-    fun V hV hVz => by
-      have h := ((hV.continuousAt (hU.mem_nhds hq)).continuousWithinAt
-        (s := U ∩ {q : ℝ × ℝ | 0 < q.2})).mem_closure_image hcl
-      have hsub : V '' (U ∩ {q : ℝ × ℝ | 0 < q.2}) ⊆ {0} := by
-        rintro _ ⟨q', hq', rfl⟩
-        exact hVz q' hq'.1 hq'.2
-      simpa using closure_mono hsub h
-  exact ⟨hzero (V₁ S) hcont₁ fun q hq hs => (hpos q hq hs S).1,
-    hzero (V₂ S) hcont₂ fun q hq hs => (hpos q hq hs S).2⟩
+  exact axialCauchyRiemann_of_pos hU (ha S) (hb S) _ (fun q hq hs => hpos q hq hs S) hq hs
 
 /-- **An axial monogenic function with Clifford-valued coefficients vanishing on the axis
 vanishes** [DDG23, Theorem 2.10, p. 7 (uniqueness half); Definition 2.8, p. 7], every `n ≥ 1`:

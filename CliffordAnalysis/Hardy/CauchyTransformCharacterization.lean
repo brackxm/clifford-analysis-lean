@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 import CliffordAnalysis.Hardy.CauchyTransformJump
-import CliffordAnalysis.Hardy.CKPrimitive
-import CliffordAnalysis.Hardy.ConjugateHarmonic
+import CliffordAnalysis.FunctionTheory.CKPrimitive
+import CliffordAnalysis.FunctionTheory.ConjugateHarmonic
 import CliffordAnalysis.CKSmooth.Painleve
 import CliffordAnalysis.CKSmooth.Classical
 
@@ -267,8 +267,8 @@ theorem eqOn_inv_smul_cliffordCauchyTransform (hn : 1 ≤ n) {K : Set (Euclidean
     ((smoothCKMonogenicOnNhd_cliffordCauchyTransform hu huc).mono
       (compl_subset_compl.2 (image_mono huK))).const_smul hZc.isClosed.isOpen_compl s
   have hcT : ckCoordinates (fun q => s • cliffordCauchyTransform u q) =
-      fun q => s • 𝔈 (cliffordCauchyTransform u q) := by
-    funext q; simp [ckCoordinates]
+      fun q => s • 𝔈 (cliffordCauchyTransform u q) :=
+    ckCoordinates_smul _ _
   set F := fun q => f q - s • cliffordCauchyTransform u q with hFdef
   have hcF : ckCoordinates F =
       fun q => ckCoordinates f q - s • 𝔈 (cliffordCauchyTransform u q) := by

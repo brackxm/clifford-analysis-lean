@@ -114,11 +114,11 @@ theorem pauliZ_mul_pauliJ : pauliZ * pauliJ = (pauliX : Matrix (Fin 2) (Fin 2) R
 theorem pauliJ_mul_pauliZ : pauliJ * pauliZ = (-pauliX : Matrix (Fin 2) (Fin 2) R) := by
   apply fin_two_ext <;> simp [pauliX, pauliZ, pauliJ, Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem neg_kronecker' {l m l' m' : Type*} (A : Matrix l m R) (B : Matrix l' m' R) :
+theorem neg_kronecker {l m l' m' : Type*} (A : Matrix l m R) (B : Matrix l' m' R) :
     (-A) ⊗ₖ B = -(A ⊗ₖ B) := by
   ext ⟨i, j⟩ ⟨k, l⟩; simp [kroneckerMap_apply]
 
-theorem kronecker_neg' {l m l' m' : Type*} (A : Matrix l m R) (B : Matrix l' m' R) :
+theorem kronecker_neg {l m l' m' : Type*} (A : Matrix l m R) (B : Matrix l' m' R) :
     A ⊗ₖ (-B) = -(A ⊗ₖ B) := by
   ext ⟨i, j⟩ ⟨k, l⟩; simp [kroneckerMap_apply]
 
@@ -141,26 +141,26 @@ def realSixteenGen :
 theorem realEightGen_mul_self (i : Fin 6) : realEightGen i * realEightGen i = -1 := by
   fin_cases i <;>
     simp [realEightGen, ← mul_kronecker_mul, pauliX_mul_self, pauliZ_mul_self, pauliJ_mul_self,
-      neg_kronecker', kronecker_neg']
+      neg_kronecker, kronecker_neg]
 
 theorem realEightGen_anticommute (i j : Fin 6) (h : i ≠ j) :
     realEightGen i * realEightGen j = -(realEightGen j * realEightGen i) := by
   fin_cases i <;> fin_cases j <;> first | exact absurd rfl h |
     simp [realEightGen, ← mul_kronecker_mul, pauliX_mul_self, pauliZ_mul_self, pauliJ_mul_self,
       pauliX_mul_pauliZ, pauliZ_mul_pauliX, pauliX_mul_pauliJ, pauliJ_mul_pauliX, pauliZ_mul_pauliJ,
-      pauliJ_mul_pauliZ, neg_kronecker', kronecker_neg']
+      pauliJ_mul_pauliZ, neg_kronecker, kronecker_neg]
 
 theorem realSixteenGen_mul_self (i : Fin 8) : realSixteenGen i * realSixteenGen i = -1 := by
   fin_cases i <;>
     simp [realSixteenGen, ← mul_kronecker_mul, pauliX_mul_self, pauliZ_mul_self, pauliJ_mul_self,
-      neg_kronecker', kronecker_neg']
+      neg_kronecker, kronecker_neg]
 
 theorem realSixteenGen_anticommute (i j : Fin 8) (h : i ≠ j) :
     realSixteenGen i * realSixteenGen j = -(realSixteenGen j * realSixteenGen i) := by
   fin_cases i <;> fin_cases j <;> first | exact absurd rfl h |
     simp [realSixteenGen, ← mul_kronecker_mul, pauliX_mul_self, pauliZ_mul_self, pauliJ_mul_self,
       pauliX_mul_pauliZ, pauliZ_mul_pauliX, pauliX_mul_pauliJ, pauliJ_mul_pauliX, pauliZ_mul_pauliJ,
-      pauliJ_mul_pauliZ, neg_kronecker', kronecker_neg']
+      pauliJ_mul_pauliZ, neg_kronecker, kronecker_neg]
 
 /-- `Cl_{0,6} → ℝ(8)`, `eᵢ ↦` the `i`th word of `realEightGen`. -/
 def cliffordSixHom :

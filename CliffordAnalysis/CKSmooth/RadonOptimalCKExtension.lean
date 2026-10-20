@@ -330,14 +330,6 @@ theorem norm_ckCoeffEval_le (p : ℝ × EuclideanPoint n) (P : CKCoeffPoly n) :
 
 /-! ### The CK extension on `Π̃(R)` -/
 
-/-- `Π̃(R)` is open, for any `R` (`isOpen_radonDomainTilde` of `Hardy/RadonTransformDomains.lean`
-assumes `Rⱼ > 0`). -/
-theorem isOpen_radonDomainTilde' (R : EuclideanPoint n) : IsOpen (radonDomainTilde R) := by
-  have : radonDomainTilde R = ⋂ j, {p : ℝ × EuclideanPoint n | |p.1| + |p.2 j| < R j} := by
-    ext p; simp [radonDomainTilde]
-  rw [this]
-  exact isOpen_iInter_of_finite fun j => isOpen_lt (by fun_prop) continuous_const
-
 theorem convex_radonDomainTilde (R : EuclideanPoint n) : Convex ℝ (radonDomainTilde R) := by
   intro p hp q hq s t hs ht hst j
   have key : ∀ a b : ℝ, |s * a + t * b| ≤ s * |a| + t * |b| := fun a b =>
@@ -386,12 +378,12 @@ theorem smoothCKMonogenicOnNhd_ckAnalyticSeries_radonDomainTilde (hn : n ≠ 0)
       fun j => ?_⟩, fun ⟨r, ⟨_, hr⟩, hp⟩ j => (hp j).trans (hr j)⟩ <;>
     linarith [hp j, abs_nonneg p.1, abs_nonneg (p.2 j)]
   refine smoothCKMonogenicOnNhd_of_tendstoLocallyUniformlyOn (Nat.one_le_iff_ne_zero.mpr hn)
-    (isOpen_radonDomainTilde' R) (l := atTop)
+    (isOpen_radonDomainTilde R) (l := atTop)
     (F := fun s p => ∑ α ∈ s, ckAnalyticTerm 0 (a α) α p)
     (Eventually.of_forall fun s => smoothCKMonogenicOnNhd_finset_sum _
-      (isOpen_radonDomainTilde' R) fun α _ p _ => smoothCKMonogenicAt_ckAnalyticTerm 0 (a α) α p) ?_
+      (isOpen_radonDomainTilde R) fun α _ p _ => smoothCKMonogenicAt_ckAnalyticTerm 0 (a α) α p) ?_
   rw [hΩ]
-  refine tendstoLocallyUniformlyOn_biUnion (fun r _ => isOpen_radonDomainTilde' r) fun r hr => ?_
+  refine tendstoLocallyUniformlyOn_biUnion (fun r _ => isOpen_radonDomainTilde r) fun r hr => ?_
   have hT := tendstoUniformlyOn_tsum (ha r hr.1 hr.2)
     (f := fun α p => 𝔈 (ckAnalyticTerm 0 (a α) α p)) (s := radonDomainTilde r) fun α p hp => by
       refine (norm_ckAnalyticTerm_le_prod p α (a α)).trans
@@ -507,9 +499,9 @@ theorem eqOn_ckAnalyticSeries_radonDomainTilde (hn : n ≠ 0) {R : EuclideanPoin
       G (0, x) = (𝔈).symm (∑' α, (α.prod fun j k => x j ^ k) • 𝔈 (a α))) :
     Set.EqOn (ckAnalyticSeries 0 a) G (radonDomainTilde R) := by
   refine eqOn_of_smoothCKMonogenicOnNhd (Nat.one_le_iff_ne_zero.mpr hn)
-    (isOpen_radonDomainTilde' R) (convex_radonDomainTilde R).isPreconnected
+    (isOpen_radonDomainTilde R) (convex_radonDomainTilde R).isPreconnected
     (smoothCKMonogenicOnNhd_ckAnalyticSeries_radonDomainTilde hn ha) hG
-    (isOpen_radonDomainTilde' R) subset_rfl (zero_mem_radonDomainTilde hR) rfl ?_
+    (isOpen_radonDomainTilde R) subset_rfl (zero_mem_radonDomainTilde hR) rfl ?_
   rintro ⟨t, x⟩ hp (rfl : t = 0)
   rw [h0 x hp]
   simp [ckAnalyticSeries_zero_fst]

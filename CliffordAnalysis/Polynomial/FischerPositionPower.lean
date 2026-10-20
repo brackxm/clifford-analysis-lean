@@ -61,33 +61,13 @@ private theorem polynomialPositionPower_real_smul
       c • polynomialPositionPower s f := by
   induction s with
   | zero => rfl
-  | succ s ih =>
-      rw [polynomialPositionPower_succ,
-        polynomialPositionPower_succ, ih]
-      change polynomialPositionLinearMap
-          (c • polynomialPositionPower s f) =
-        c • polynomialPositionLinearMap (polynomialPositionPower s f)
-      rw [map_smul]
+  | succ s ih => exact (congrArg polynomialPositionLinearMap ih).trans (map_smul _ _ _)
 
 /-- Two position operators are minus one squared-radius multiplication. -/
 private theorem polynomialPositionPower_two
     {n : ℕ} (f : CliffordPolynomial n) :
     polynomialPositionPower 2 f = -polynomialRadiusSquared f := by
   simp [polynomialPositionPower, polynomialRadiusSquared_apply]
-
-/-- One squared-radius multiplication after an even position power is minus
-the next even position power. -/
-private theorem polynomialRadiusSquared_polynomialPositionPower_even
-    {n : ℕ} (j : ℕ) (f : CliffordPolynomial n) :
-    polynomialRadiusSquared (polynomialPositionPower (2 * j) f) =
-      -polynomialPositionPower (2 * (j + 1)) f := by
-  rw [polynomialRadiusSquared_apply]
-  have hcomp := polynomialPositionPower_add 2 (2 * j) f
-  change
-    -polynomialPositionPower 2 (polynomialPositionPower (2 * j) f) =
-      -polynomialPositionPower (2 * (j + 1)) f
-  rw [← hcomp]
-  congr 1
 
 /-- Radial powers are even position powers, with the sign coming from
 `X² = -|x|²`. -/
@@ -99,19 +79,10 @@ theorem polynomialRadiusPower_eq_sign_polynomialPositionPower
   | zero => simp
   | succ j ih =>
       rw [polynomialRadiusPower_succ, ih]
-      change polynomialRadiusSquaredLinearMap
-          (((-1 : ℝ) ^ j) • polynomialPositionPower (2 * j) f) = _
-      rw [map_smul]
-      change
-        ((-1 : ℝ) ^ j) •
-            polynomialRadiusSquared (polynomialPositionPower (2 * j) f) =
-          ((-1 : ℝ) ^ (j + 1)) •
-            polynomialPositionPower (2 * (j + 1)) f
-      rw [polynomialRadiusSquared_polynomialPositionPower_even]
-      rw [pow_succ, mul_neg, mul_one]
-      simpa only [smul_neg] using
-        (neg_smul (((-1 : ℝ) ^ j))
-          (polynomialPositionPower (2 * (j + 1)) f)).symm
+      change polynomialRadiusSquaredLinearMap _ = _
+      rw [map_smul, show 2 * (j + 1) = 2 + 2 * j by ring, polynomialPositionPower_add,
+        polynomialPositionPower_two, smul_neg, pow_succ, mul_neg_one, neg_smul, neg_neg]
+      rfl
 
 /-- Radial powers of a single position factor are odd position powers, with
 the same parity sign. -/
@@ -119,13 +90,8 @@ theorem polynomialRadiusPower_polynomialPosition
     {n : ℕ} (j : ℕ) (f : CliffordPolynomial n) :
     polynomialRadiusPower j (polynomialPosition f) =
       ((-1 : ℝ) ^ j) • polynomialPositionPower (2 * j + 1) f := by
-  rw [polynomialRadiusPower_eq_sign_polynomialPositionPower]
-  have hcomp := polynomialPositionPower_add (2 * j) 1 f
-  change
-    ((-1 : ℝ) ^ j) •
-        polynomialPositionPower (2 * j) (polynomialPosition f) = _
-  have hOne : polynomialPositionPower 1 f = polynomialPosition f := rfl
-  rw [← hOne, ← hcomp]
+  rw [polynomialRadiusPower_eq_sign_polynomialPositionPower, polynomialPositionPower_add]
+  rfl
 
 /-- The signed monogenic pair that converts the radial-power Fischer expansion
 into the classical consecutive position-power form. -/
@@ -147,19 +113,10 @@ theorem homogeneousCliffordFischerPositionPair_spec
       (d - 2 * j = 0 → mp.2 = 0) ∧
       (0 < d - 2 * j →
         mp.2 ∈ homogeneousMonogenicSubmodule n (d - 2 * j - 1)) := by
-  let raw := homogeneousCliffordFischerMonogenicPair hn f j
   have hraw := homogeneousCliffordFischerMonogenicPair_spec hn f hj
-  dsimp [homogeneousCliffordFischerPositionPair, raw] at hraw ⊢
-  constructor
-  · exact (homogeneousMonogenicSubmodule n (d - 2 * j)).smul_mem
-      (((-1 : ℝ) ^ j)) hraw.1
-  constructor
-  · intro hz
-    rw [hraw.2.1 hz]
-    simp
-  · intro hp
-    exact (homogeneousMonogenicSubmodule n (d - 2 * j - 1)).smul_mem
-      (((-1 : ℝ) ^ j)) (hraw.2.2.1 hp)
+  exact ⟨Submodule.smul_mem _ _ hraw.1, fun hz => by
+    simp [homogeneousCliffordFischerPositionPair, hraw.2.1 hz],
+    fun hp => Submodule.smul_mem _ _ (hraw.2.2.1 hp)⟩
 
 /-- Classical paired position-power form of the homogeneous Clifford Fischer
 expansion. The summands are consecutive powers `X^(2j)` and `X^(2j+1)` of
@@ -173,45 +130,11 @@ theorem homogeneousCliffordFischer_reconstruction_polynomialPositionPower
           let mp := homogeneousCliffordFischerPositionPair hn f j
           polynomialPositionPower (2 * j) mp.1 +
             polynomialPositionPower (2 * j + 1) mp.2) := by
-  calc
-    f.1 =
-        Finset.sum (Finset.range (d / 2 + 1))
-          (fun j =>
-            let mp := homogeneousCliffordFischerMonogenicPair hn f j
-            polynomialRadiusPower j
-              (mp.1 + polynomialPosition mp.2)) :=
-      homogeneousCliffordFischer_reconstruction hn f
-    _ =
-        Finset.sum (Finset.range (d / 2 + 1))
-          (fun j =>
-            let mp := homogeneousCliffordFischerPositionPair hn f j
-            polynomialPositionPower (2 * j) mp.1 +
-              polynomialPositionPower (2 * j + 1) mp.2) := by
-      apply Finset.sum_congr rfl
-      intro j hj
-      let raw := homogeneousCliffordFischerMonogenicPair hn f j
-      dsimp [homogeneousCliffordFischerPositionPair, raw]
-      rw [polynomialRadiusPower_add,
-        polynomialRadiusPower_eq_sign_polynomialPositionPower,
-        polynomialRadiusPower_polynomialPosition,
-        polynomialPositionPower_real_smul,
-        polynomialPositionPower_real_smul]
-      rw [polynomialPositionPower_succ]
-      change
-        ((-1 : ℝ) ^ j) •
-              polynomialPositionPower (2 * j)
-                (homogeneousCliffordFischerMonogenicPair hn f j).1 +
-            ((-1 : ℝ) ^ j) •
-              polynomialPositionLinearMap
-                (polynomialPositionPower (2 * j)
-                  (homogeneousCliffordFischerMonogenicPair hn f j).2) =
-          ((-1 : ℝ) ^ j) •
-              polynomialPositionPower (2 * j)
-                (homogeneousCliffordFischerMonogenicPair hn f j).1 +
-            polynomialPositionLinearMap
-              (((-1 : ℝ) ^ j) •
-                polynomialPositionPower (2 * j)
-                  (homogeneousCliffordFischerMonogenicPair hn f j).2)
-      rw [map_smul]
+  refine (homogeneousCliffordFischer_reconstruction hn f).trans
+    (Finset.sum_congr rfl fun j _ => ?_)
+  dsimp only [homogeneousCliffordFischerPositionPair]
+  rw [polynomialRadiusPower_add, polynomialRadiusPower_eq_sign_polynomialPositionPower,
+    polynomialRadiusPower_polynomialPosition, polynomialPositionPower_real_smul,
+    polynomialPositionPower_real_smul]
 
 end CliffordAnalysis

@@ -161,12 +161,10 @@ theorem starProjection_sphericalHarmonicOrthogonal_of_det {k : ℕ}
     {A : Matrix.orthogonalGroup (Fin n) ℝ} (hA : (A : Matrix (Fin n) (Fin n) ℝ).det = 1)
     (x : sphericalHarmonicLp n k) :
     V.starProjection (sphericalHarmonicOrthogonal k A x) =
-      sphericalHarmonicOrthogonal k A (V.starProjection x) := by
-  refine Submodule.eq_starProjection_of_mem_of_inner_eq_zero
-    (hV A hA _ (V.starProjection_apply_mem x)) fun w hw => ?_
-  rw [← sphericalHarmonicOrthogonal_sub, ← sphericalHarmonicOrthogonal_inv k A w,
-    inner_sphericalHarmonicOrthogonal]
-  exact Submodule.starProjection_inner_eq_zero x _ (hV A⁻¹ (det_inv_orthogonal_eq_one hA) w hw)
+      sphericalHarmonicOrthogonal k A (V.starProjection x) :=
+  starProjection_sphericalHarmonicOrthogonal_of_mem
+    (G := fun A => (A : Matrix (Fin n) (Fin n) ℝ).det = 1) (fun _ => det_inv_orthogonal_eq_one)
+    V hV hA x
 
 /-- **Invariance about a pole under `SO(n)` is invariance under `O(n)`**, `n ≥ 3`: a function on
 the sphere invariant under the rotations of determinant `1` fixing `ξ` is invariant under every
@@ -182,100 +180,20 @@ theorem invariant_of_det_one_invariant (hn : 3 ≤ n) {Y : unitSphere n → ℝ}
 
 /-- **The spherical harmonics of degree `k` are an irreducible representation of `SO(n)`**,
 `n ≥ 3`: a nonzero subspace of `H_k` invariant under every rotation of determinant `1` is all of
-`H_k`.  The argument of `eq_top_of_orthogonal_invariant_of_profile`, with `SO(n)` transitive on
+`H_k`.  The argument of `eq_top_of_invariant_of_profile`, with `SO(n)` transitive on
 the sphere (`exists_det_one_apply_eq`) and its stabilizers giving the same invariant harmonics as
 those of `O(n)` (`invariant_of_det_one_invariant`). -/
 theorem eq_top_of_specialOrthogonal_invariant (hn : 3 ≤ n) {k : ℕ}
     (V : Submodule ℝ (sphericalHarmonicLp n k))
     (hV : ∀ A : Matrix.orthogonalGroup (Fin n) ℝ, (A : Matrix (Fin n) (Fin n) ℝ).det = 1 →
       ∀ f ∈ V, sphericalHarmonicOrthogonal k A f ∈ V)
-    (hV0 : V ≠ ⊥) : V = ⊤ := by
-  set P : ℝ → ℝ := fun t => (gegenbauerPolynomial (((n : ℝ) - 2) / 2) k).eval t /
-    (gegenbauerPolynomial (((n : ℝ) - 2) / 2) k).eval 1
-  have hP : ∀ ω : unitSphere n, ∀ Y ∈ sphericalHarmonicSubmodule n k,
-      (∀ A : Matrix.orthogonalGroup (Fin n) ℝ, (A : Matrix (Fin n) (Fin n) ℝ).det = 1 →
-        orthogonalSphereHomeomorph A ω = ω → ∀ ζ, Y (orthogonalSphereHomeomorph A ζ) = Y ζ) →
-      ∀ ζ, Y ζ = Y ω * P (inner ℝ (ζ : EuclideanSpace ℝ (Fin n)) ω) := fun ω Y hY hinv ζ => by
-    rw [eq_gegenbauerPolynomial_of_invariant hn hY ω
-      (invariant_of_det_one_invariant hn hinv) ζ]
-  set W : unitSphere n → sphericalHarmonicLp n k := fun ω => V.starProjection (zonalHarmonic n k ω)
-  have hW : ∀ A : Matrix.orthogonalGroup (Fin n) ℝ, (A : Matrix (Fin n) (Fin n) ℝ).det = 1 →
-      ∀ ω,
-      sphericalHarmonicOrthogonal k A (W ω) = W (orthogonalSphereHomeomorph A ω) :=
-    fun A hA ω => by
-      simp only [W]
-      rw [← starProjection_sphericalHarmonicOrthogonal_of_det V hV hA,
-        sphericalHarmonicOrthogonal_zonalHarmonic]
-  have hrep : ∀ ω, ∀ f ∈ V, sphericalHarmonicEval n k ω f = inner ℝ (W ω) f := fun ω f hf => by
-    rw [← inner_zonalHarmonic]
-    have h0 := Submodule.starProjection_inner_eq_zero (zonalHarmonic n k ω) f hf
-    rw [inner_sub_left] at h0
-    linarith
-  obtain ⟨ω, hω⟩ : ∃ ω, W ω ≠ 0 := by
-    by_contra hall
-    push Not at hall
-    apply hV0
-    rw [Submodule.eq_bot_iff]
-    intro f hf
-    exact eq_zero_of_sphericalHarmonicEval_eq_zero fun ζ => by
-      rw [hrep ζ f hf, hall ζ, inner_zero_left]
-  set Y : unitSphere n → ℝ := fun ζ => sphericalHarmonicEval n k ζ (W ω)
-  have hY : ∀ ζ, Y ζ = Y ω * P (inner ℝ (ζ : EuclideanSpace ℝ (Fin n)) ω) := by
-    refine hP ω Y ?_ fun A hA hAω ζ => ?_
-    · obtain ⟨p, hp, hpY⟩ := exists_sphericalHarmonicEval_eq k (W ω)
-      exact ⟨p, hp, funext fun ζ => (hpY ζ).symm⟩
-    · have hstab : orthogonalSphereHomeomorph A⁻¹ ω = ω := by
-        conv_lhs => rw [← hAω]
-        rw [← orthogonalSphereHomeomorph_mul, inv_mul_cancel, orthogonalSphereHomeomorph_one]
-      have h1 : sphericalHarmonicOrthogonal k A⁻¹ (W ω) = W ω := by
-        rw [hW _ (det_inv_orthogonal_eq_one hA), hstab]
-      simp only [Y]
-      conv_rhs => rw [← h1]
-      rw [sphericalHarmonicEval_sphericalHarmonicOrthogonal, inv_inv]
-  set Z : unitSphere n → ℝ := fun ζ => zonalKernel n k ω ζ
-  have hZ : ∀ ζ, Z ζ = Z ω * P (inner ℝ (ζ : EuclideanSpace ℝ (Fin n)) ω) := by
-    refine hP ω Z ?_ fun A _ hA ζ => ?_
-    · obtain ⟨p, hp, hpY⟩ := exists_sphericalHarmonicEval_eq k (zonalHarmonic n k ω)
-      exact ⟨p, hp, funext fun ζ => (hpY ζ).symm⟩
-    · simp only [Z]
-      conv_lhs => rw [← hA]
-      exact zonalKernel_orthogonalSphereHomeomorph k A ω ζ
-  have hZω : Z ω ≠ 0 := by
-    intro h0
-    apply hω
-    have hZ0 : zonalHarmonic n k ω = 0 :=
-      eq_zero_of_sphericalHarmonicEval_eq_zero fun ζ => by
-        change Z ζ = 0
-        rw [hZ ζ, h0, zero_mul]
-    simp only [W, hZ0, map_zero]
-  set t : ℝ := Y ω / Z ω
-  have hWZ : W ω = t • zonalHarmonic n k ω := by
-    rw [← sub_eq_zero]
-    refine eq_zero_of_sphericalHarmonicEval_eq_zero fun ζ => ?_
-    rw [map_sub, map_smul, smul_eq_mul]
-    change Y ζ - t * Z ζ = 0
-    rw [hY ζ, hZ ζ]
-    simp only [t]
-    field_simp
-    ring
-  have ht : t ≠ 0 := fun h0 => hω (by rw [hWZ, h0, zero_smul])
-  have hZmem : zonalHarmonic n k ω ∈ V := by
-    have : zonalHarmonic n k ω = t⁻¹ • W ω := by
-      rw [hWZ, smul_smul, inv_mul_cancel₀ ht, one_smul]
-    rw [this]
-    exact V.smul_mem _ (V.starProjection_apply_mem _)
-  have hZall : ∀ η, zonalHarmonic n k η ∈ V := fun η => by
-    obtain ⟨A, hA, hAη⟩ := exists_det_one_apply_eq hn ω η
-    rw [← hAη, ← sphericalHarmonicOrthogonal_zonalHarmonic]
-    exact hV A hA _ hZmem
-  rw [eq_top_iff]
-  intro f _
-  have hg : f - V.starProjection f = 0 := eq_zero_of_sphericalHarmonicEval_eq_zero fun η => by
-    rw [← inner_zonalHarmonic, real_inner_comm]
-    exact Submodule.starProjection_inner_eq_zero f _ (hZall η)
-  rw [sub_eq_zero] at hg
-  rw [hg]
-  exact V.starProjection_apply_mem f
+    (hV0 : V ≠ ⊥) : V = ⊤ :=
+  eq_top_of_invariant_of_profile (G := fun A => (A : Matrix (Fin n) (Fin n) ℝ).det = 1)
+    (fun _ => det_inv_orthogonal_eq_one) (exists_det_one_apply_eq hn)
+    (fun ω => ⟨fun t => (gegenbauerPolynomial (((n : ℝ) - 2) / 2) k).eval t /
+      (gegenbauerPolynomial (((n : ℝ) - 2) / 2) k).eval 1, fun _ hY hinv ζ => by
+        rw [eq_gegenbauerPolynomial_of_invariant hn hY ω
+          (invariant_of_det_one_invariant hn hinv) ζ]⟩) V hV hV0
 
 /-! ## The `Spin` action on the monogenic parts of scalar harmonics -/
 
@@ -425,11 +343,6 @@ theorem eq_homogeneousMonogenicSubmodule_of_spin_invariant (hn : 3 ≤ n) {k : �
   have := V.smul_mem ((2 * k + n - 2 : ℝ))⁻¹ hmemV
   rwa [smul_smul, inv_mul_cancel₀ hc, one_smul] at this
 
-/-- `1 ≠ 0` in `Cl_{0,n}`. -/
-theorem euclideanClifford_one_ne_zero : (1 : EuclideanCliffordAlgebra n) ≠ 0 := by
-  rw [← euclideanCliffordBasis_empty]
-  exact (euclideanCliffordBasis n).ne_zero ∅
-
 /-- **The diagonal of the monogenic kernel does not vanish**, `n ≥ 3`:
 `K_k(η, η) = dim M_k / (2ⁿ σ(S^{n−1})) ≠ 0` (`sphericalMonogenicKernel_self`). -/
 theorem sphericalMonogenicKernel_self_ne_zero (hn : 3 ≤ n) (k : ℕ) (η : unitSphere n) :
@@ -441,6 +354,21 @@ theorem sphericalMonogenicKernel_self_ne_zero (hn : 3 ≤ n) (k : ℕ) (η : uni
     exact_mod_cast Nat.mul_pos (Nat.pow_pos two_pos) (Nat.choose_pos (by omega))
   have hσ : 0 < (sphereMeasure n).real Set.univ := sphereMeasure_real_univ_pos hn0
   exact smul_ne_zero (by positivity) euclideanClifford_one_ne_zero
+
+/-- **Some `M ∈ M_k` is a nonzero real multiple of `1` at a point of the sphere**, `n ≥ 3`: the
+monogenic zonal kernel at its pole (`sphericalMonogenicKernel_self_ne_zero`). -/
+theorem exists_mem_homogeneousMonogenic_sphereRestrict_eq_smul_one (hn : 3 ≤ n) (k : ℕ) :
+    ∃ M ∈ homogeneousMonogenicSubmodule n k, ∃ η : unitSphere n, ∃ c : ℝ, c ≠ 0 ∧
+      sphereRestrict n M η = c • 1 := by
+  have hn0 : 0 < n := by omega
+  have hη : (EuclideanSpace.single (⟨0, hn0⟩ : Fin n) (1 : ℝ)) ∈ unitSphere n :=
+    mem_unitSphere_iff.2 (by simp)
+  obtain ⟨M, hM, hMK⟩ := exists_sphericalMonogenicKernel_eq hn0 k ⟨_, hη⟩
+  set c : ℝ := (Module.finrank ℝ (homogeneousMonogenicSubmodule n k) : ℝ) /
+    (2 ^ n * (sphereMeasure n).real Set.univ) with hcdef
+  refine ⟨M, hM, ⟨_, hη⟩, c, fun hc0 => sphericalMonogenicKernel_self_ne_zero hn k ⟨_, hη⟩ ?_, ?_⟩
+  · rw [sphericalMonogenicKernel_self hn, ← hcdef, hc0, zero_smul]
+  · rw [← hMK, sphericalMonogenicKernel_self hn]
 
 /-- **`M_k` is generated by the monogenic zonal kernel**, `n ≥ 3`: an invariant right submodule
 of `M_k`, as in `eq_homogeneousMonogenicSubmodule_of_spin_invariant`, containing the spherical
@@ -590,19 +518,11 @@ theorem exists_spin_invariant_rightSubmodule_ne_of_mod_four_eq_three (hn : n % 4
       smul_mem' := fun a f hf => ⟨(homogeneousMonogenicRightSubmodule n k).smul_mem a hf.1, by
         change polynomialRightMul v (polynomialRightMul a.unop f) = 0
         rw [← polynomialRightMul_mul, hvcomm, polynomialRightMul_mul, hf.2, map_zero]⟩ }
-  have hη : (EuclideanSpace.single (⟨0, hn0⟩ : Fin n) (1 : ℝ)) ∈ unitSphere n :=
-    mem_unitSphere_iff.2 (by simp)
-  set η : unitSphere n := ⟨_, hη⟩
-  obtain ⟨M, hM, hMK⟩ := exists_sphericalMonogenicKernel_eq hn0 k η
-  set c : ℝ := (Module.finrank ℝ (homogeneousMonogenicSubmodule n k) : ℝ) /
-    (2 ^ n * (sphereMeasure n).real Set.univ) with hcdef
-  have hc : c ≠ 0 := fun hc0 => sphericalMonogenicKernel_self_ne_zero hn3 k η (by
-    rw [sphericalMonogenicKernel_self hn3, ← hcdef, hc0, zero_smul])
+  obtain ⟨M, hM, η, c, hc, hMη⟩ := exists_mem_homogeneousMonogenic_sphereRestrict_eq_smul_one hn3 k
   have hRx : ∀ x : EuclideanCliffordAlgebra n, x ≠ 0 → polynomialRightMul x M ≠ 0 :=
     fun x hx h0 => by
       have h := congrFun (congrArg (sphereRestrict n) h0) η
-      rw [sphereRestrict_polynomialRightMul, ← hMK, sphericalMonogenicKernel_self hn3, ← hcdef,
-        map_zero, Pi.zero_apply, smul_one_mul] at h
+      rw [sphereRestrict_polynomialRightMul, hMη, map_zero, Pi.zero_apply, smul_one_mul] at h
       exact hx ((smul_eq_zero.1 h).resolve_left hc)
   refine ⟨V, fun f hf => hf.1, fun s f hf =>
     ⟨spinActionLinear_mem_homogeneousMonogenicSubmodule s hf.1,

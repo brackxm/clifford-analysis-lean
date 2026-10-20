@@ -61,18 +61,6 @@ theorem cliffordPolynomialRealize_eq_zero_of_eqOn_compl_zero (hn : 1 ≤ n)
       fun x hx => by simp [cliffordCoordinates_apply, hP hx]
   exact cliffordPolynomialRealize_injective n (cliffordCoordinates_injective hcoord)
 
-/-- Realization turns coordinate multiplication into multiplication by the coordinate. -/
-theorem cliffordPolynomialRealize_polynomialCoordinateMultiplication (i : Fin n)
-    (P : CliffordPolynomial n) (x : EuclideanPoint n) :
-    cliffordPolynomialRealize n (polynomialCoordinateMultiplication i P) x =
-      x i • cliffordPolynomialRealize n P x := by
-  induction P using TensorProduct.inductionOn with
-  | tmul a p =>
-      rw [show (a ⊗ₜ[ℝ] p : CliffordPolynomial n) = CliffordPolynomial.tmul a p from rfl,
-        polynomialCoordinateMultiplication_tmul, cliffordPolynomialRealize_tmul,
-        cliffordPolynomialRealize_tmul, MvPolynomial.eval_mul, MvPolynomial.eval_X, mul_smul]
-  | add P Q hP hQ => simp only [map_add, Pi.add_apply, hP, hQ, smul_add]
-
 /-! ## Coordinate derivatives on the punctured space -/
 
 /-- Coordinate derivatives of a function monogenic on an open set are monogenic there. -/
@@ -135,18 +123,15 @@ theorem smoothPartial_homogeneous {g : EuclideanPoint n → EuclideanCliffordAlg
 
 /-! ## Degree zero -/
 
-/-- **Degree zero: a scale-invariant function monogenic on `ℝⁿ ∖ {0}` is constant there**, for
-`n ≥ 2`.  Each real coordinate is harmonic and scale-invariant on the punctured Euclidean space,
+/-- **A scale-invariant function with harmonic coordinates on `ℝⁿ ∖ {0}` is constant there**, for
+`n ≥ 2`: each real coordinate is harmonic and scale-invariant on the punctured Euclidean space,
 hence constant (`exists_const_of_harmonicOnNhd_of_scaleInvariant`). -/
-theorem SmoothMonogenicOnNhd.exists_const_of_scaleInvariant (hn : 2 ≤ n)
-    {g : EuclideanPoint n → EuclideanCliffordAlgebra n} (hg : SmoothMonogenicOnNhd g {0}ᶜ)
+theorem exists_const_of_harmonicOnNhd_cliffordCoordinatesL2_of_scaleInvariant (hn : 2 ≤ n)
+    {g : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hharm : InnerProductSpace.HarmonicOnNhd (cliffordCoordinatesL2 g)
+      ({0}ᶜ : Set (EuclideanSpace ℝ (Fin n))))
     (hscale : ∀ y : EuclideanPoint n, y ≠ 0 → ∀ t : ℝ, 0 < t → g (t • y) = g y) :
     ∃ a : EuclideanCliffordAlgebra n, ∀ y : EuclideanPoint n, y ≠ 0 → g y = a := by
-  have hpre : (euclideanSpaceEquiv n) ⁻¹' ({0}ᶜ : Set (EuclideanPoint n)) = {0}ᶜ := by
-    ext z
-    simp
-  have hharm := hg.harmonicOnNhd isOpen_compl_singleton
-  rw [hpre] at hharm
   have hdim : 1 < Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) := by
     rw [finrank_euclideanSpace_fin]
     omega
@@ -166,6 +151,20 @@ theorem SmoothMonogenicOnNhd.exists_const_of_scaleInvariant (hn : 2 ≤ n)
   funext s
   have := ha s ((euclideanSpaceEquiv n).symm y) (by simpa using hy)
   simpa [cliffordCoordinatesL2] using this
+
+/-- **Degree zero: a scale-invariant function monogenic on `ℝⁿ ∖ {0}` is constant there**, for
+`n ≥ 2`: its coordinates are harmonic
+(`exists_const_of_harmonicOnNhd_cliffordCoordinatesL2_of_scaleInvariant`). -/
+theorem SmoothMonogenicOnNhd.exists_const_of_scaleInvariant (hn : 2 ≤ n)
+    {g : EuclideanPoint n → EuclideanCliffordAlgebra n} (hg : SmoothMonogenicOnNhd g {0}ᶜ)
+    (hscale : ∀ y : EuclideanPoint n, y ≠ 0 → ∀ t : ℝ, 0 < t → g (t • y) = g y) :
+    ∃ a : EuclideanCliffordAlgebra n, ∀ y : EuclideanPoint n, y ≠ 0 → g y = a := by
+  have hpre : (euclideanSpaceEquiv n) ⁻¹' ({0}ᶜ : Set (EuclideanPoint n)) = {0}ᶜ := by
+    ext z
+    simp
+  have hharm := hg.harmonicOnNhd isOpen_compl_singleton
+  rw [hpre] at hharm
+  exact exists_const_of_harmonicOnNhd_cliffordCoordinatesL2_of_scaleInvariant hn hharm hscale
 
 /-! ## The induction on the degree -/
 

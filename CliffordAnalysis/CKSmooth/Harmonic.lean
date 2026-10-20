@@ -84,7 +84,7 @@ theorem ckSpaceEquiv_single_succ (j : Fin n) :
 
 /-- `D` in coordinates at a point where the coordinates are differentiable:
 `D g(x) = ∑ᵢ Mᵢ ∂ᵢ g(x)`. -/
-theorem euclideanCliffordCoordinateEquiv_smoothDirac'
+theorem euclideanCliffordCoordinateEquiv_smoothDirac_eq_sum_fderiv
     {g : EuclideanPoint n → EuclideanCliffordAlgebra n} {x : EuclideanPoint n}
     (hg : DifferentiableAt ℝ (cliffordCoordinates g) x) :
     euclideanCliffordCoordinateEquiv n (smoothDirac g x) =
@@ -122,7 +122,7 @@ theorem euclideanCliffordCoordinateEquiv_smoothCKDirac
     have hc := hG'.comp p.2 hr
     have hd : DifferentiableAt ℝ (cliffordCoordinates fun x => F (p.1, x)) p.2 :=
       hc.differentiableAt
-    rw [smoothCKSpatialDirac, euclideanCliffordCoordinateEquiv_smoothDirac' hd]
+    rw [smoothCKSpatialDirac, euclideanCliffordCoordinateEquiv_smoothDirac_eq_sum_fderiv hd]
     refine Finset.sum_congr rfl fun j _ => ?_
     have : fderiv ℝ (cliffordCoordinates fun x => F (p.1, x)) p.2 =
         (fderiv ℝ (ckCoordinates F) p).comp (ContinuousLinearMap.inr ℝ ℝ (EuclideanPoint n)) :=

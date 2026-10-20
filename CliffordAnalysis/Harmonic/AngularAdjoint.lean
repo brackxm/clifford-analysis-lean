@@ -211,7 +211,7 @@ theorem exists_eq_rpow_smul_homogeneousHarmonic_of_isOuterSphericalMonogenic (hn
   have hPh := (mem_homogeneousMonogenicSubmodule P).1 hP
   refine ⟨polynomialPosition P, (mem_homogeneousHarmonicSubmodule _).2
     ⟨polynomialPosition_mem_homogeneous hPh.1,
-      polynomialPosition_of_homogeneous_monogenic_harmonic hP⟩, fun y hy => ?_, fun y => ?_⟩
+      polynomialHarmonic_polynomialPosition hP⟩, fun y hy => ?_, fun y => ?_⟩
   · rw [hQP y hy, cliffordPolynomialRealize_polynomialPosition]
     rfl
   · have hhom : ∀ t : ℝ, 0 < t → cliffordPolynomialRealize n P (t • y) =

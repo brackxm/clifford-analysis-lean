@@ -24,7 +24,8 @@ to the cases `m = 1` and `m = 2`. This file proves two pieces of it.
   dimensions are the multiset numbers `(m − 1) multichoose s` and so on
   (`sum_multichoose_mul_multichoose`, a Vandermonde identity, `sum_antidiagonal_multichoose`);
   counted over `ℝ` with values in `Cl_{0,m}`, `Cl_{0,m₁}` and `Cl_{0,m₂}`, the identity holds as
-  stated, since `2^m = 2^{m₁} 2^{m₂}` (`finrank_homogeneousMonogenic_add_eq_sum`).
+  stated, since `2^m = 2^{m₁} 2^{m₂}` (`finrank_homogeneousMonogenic_add_eq_sum`). Lemma 4.1 for
+  the space `M⁺_{(k,ℓ)}` itself is `Spherical/SeparatelyMonogenicDimension.lean`.
 * **The plane** [DSS92, II.4 (II), p. 264]: with `z₁ = x₂ + x₁ e₁e₂` (`planeVariable`),
   `z₁ = (−x₂e₂ + x₁e₁) e₂` (`planeVariable_eq`), each `z₁^ℓ a` is homogeneous monogenic of degree
   `ℓ` (`planeVariable_pow_mul_mem`), and every element of `M⁺(2; ℓ)` is `z₁^ℓ a` for exactly one

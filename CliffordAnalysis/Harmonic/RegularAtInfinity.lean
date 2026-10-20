@@ -24,9 +24,8 @@ at infinity, `f → 0` along the cocompact filter: for monogenic functions the t
 * `tendsto_cocompact_of_tendstoLocallyUniformlyOn` — **`M̃(Ω)` is closed in `M(Ω)`**
   [BDS82, 17.8, p. 146], `n + 1 ≥ 2`: a limit, uniform on the compact subsets of `Ω = ℝ^{n+1} ∖ K`,
   of `C²` monogenic functions on `Ω` vanishing at infinity vanishes at infinity.
-* `eq_zero_of_smoothDirac_eq_zero_of_tendsto` — **the only entire monogenic function regular at
-  infinity is zero** [BDS82, 17.9, p. 147], `M̃(ℝ^{n+1}) = {0}`, from Liouville's theorem
-  [BDS82, 12.3.12, p. 99].
+* **the only entire monogenic function regular at infinity is zero** [BDS82, 17.9, p. 147],
+  `M̃(ℝ^{n+1}) = {0}`, is `eq_zero_of_smoothDirac_eq_zero_of_tendsto` of `Harmonic/Liouville.lean`.
 
 ## Deviations from the source
 
@@ -226,23 +225,5 @@ theorem tendsto_cocompact_of_tendstoLocallyUniformlyOn (hn : 2 ≤ n + 1)
   have h3 : (√c + 1) * δ = ε / 2 := by
     rw [hδdef]; field_simp
   nlinarith [Real.sqrt_nonneg c]
-
-/-- **The only entire monogenic function regular at infinity is zero** [BDS82, 17.9, p. 147],
-`M̃(ℝ^{n+1}) = {0}`, `n + 1 ≥ 2`: a `C²` function on `ℝ^{n+1}` with `D f = 0` and `f → 0` at
-infinity vanishes, by Liouville's theorem [BDS82, 12.3.12, p. 99]
-(`eq_const_of_smoothDirac_eq_zero_of_tendsto`). -/
-theorem eq_zero_of_smoothDirac_eq_zero_of_tendsto (hn : 2 ≤ n + 1)
-    {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} (hf : CliffordContDiff 2 f)
-    (hD : smoothDirac f = 0) (hlim : Tendsto (cliffordCoordinates f) (cocompact _) (𝓝 0)) :
-    f = 0 := by
-  funext x
-  have hc : cliffordCoordinates f = fun _ => cliffordCoordinates f x := funext fun y => by
-    simp only [cliffordCoordinates_apply,
-      eq_const_of_smoothDirac_eq_zero_of_tendsto hn hf hD hlim y x]
-  have h0 : cliffordCoordinates f x = 0 := by
-    rw [hc] at hlim
-    exact tendsto_nhds_unique tendsto_const_nhds hlim
-  rw [cliffordCoordinates_apply] at h0
-  exact (euclideanCliffordCoordinateEquiv (n + 1)).injective (by simpa using h0)
 
 end CliffordAnalysis

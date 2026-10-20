@@ -48,7 +48,7 @@ of lowest codegree `s − k − ℓ ≤ 3`, for which the Jacobi polynomials are
 * **The polar form of `z₁^ℓ`** ([DSS92, II.4 (II), p. 264]): at `(x₁, x₂) = (r cos θ, r sin θ)`,
   `z₁ = r e^{−e₁e₂θ} e₁e₂` and `z₁^ℓ = (r e^{−e₁e₂θ})^ℓ (e₁e₂)^ℓ`
   (`planeEvalAt_planeVariable_polar`, `planeEvalAt_planeVariable_pow_polar`), with
-  `(r e^{−e₁e₂θ})^ℓ = r^ℓ e^{−e₁e₂ℓθ}` (`planeEvalAt_planeVariable_pow_polar'`).
+  `(r e^{−e₁e₂θ})^ℓ = r^ℓ e^{−e₁e₂ℓθ}` (`planeEvalAt_planeVariable_pow_polar_deMoivre`).
 
 ## Conventions and deviations
 
@@ -375,7 +375,7 @@ theorem planeEvalAt_planeVariable_pow_polar (r θ : ℝ) (l : ℕ) :
 
 /-- `z₁^ℓ = r^ℓ e^{−e₁e₂ℓθ} (e₁e₂)^ℓ` at `(x₁, x₂) = (r cos θ, r sin θ)`
 ([DSS92, II.4 (II), p. 264], with de Moivre). -/
-theorem planeEvalAt_planeVariable_pow_polar' (r θ : ℝ) (l : ℕ) :
+theorem planeEvalAt_planeVariable_pow_polar_deMoivre (r θ : ℝ) (l : ℕ) :
     planeEvalAt ![r * cos θ, r * sin θ] (planeVariable ^ l) =
       (r ^ l • (algebraMap ℝ _ (cos (l * θ)) + (-sin (l * θ)) • (𝐞 0 * 𝐞 1))) *
         (𝐞 0 * 𝐞 1) ^ l := by

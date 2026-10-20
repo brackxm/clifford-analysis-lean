@@ -7,6 +7,7 @@ Authors: Michael Brackx
 import CliffordAnalysis.Scalar.PseudoHarmonicFischer
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.Flat.Basic
+import Mathlib.RingTheory.Flat.Equalizer
 
 /-!
 # The pseudo-monogenic decompositions and the inverses of `Δ̃` and `D̃`
@@ -29,6 +30,8 @@ for non-zero `βᵢ`, `n ≥ 1`, `x = ∑ xᵢ eᵢ` and `D̃ = ∑ eᵢ⁻¹ �
   (`existsUnique_pseudoLaplacian_eq`);
 * **§5 (c)** for every `R_{p,q}`-valued polynomial `f` exactly one `g = x g'` with `D̃ g = f`
   (`existsUnique_pseudoDirac_eq`).
+* **the degrees of §5**: for `f` homogeneous of degree `m` these `g` are homogeneous of degree `m + 2`,
+  resp. `m + 1` (`isHomogeneous_of_pseudoLaplacian_eq`, `mem_pseudoHomogeneous_of_pseudoDirac_eq`).
 
 ## The argument
 
@@ -56,8 +59,8 @@ expansion.  The Laplacian case is Fischer's theorem for the signed form `q = T r
   `R_{p,q}`-valued polynomials are `R_{p,q} ⊗ ℝ[x₁, …, xₙ]`; homogeneity of degree `k` is
   membership in `R_{p,q} ⊗ P_k` (`pseudoHomogeneous`).
 * The source names REDUCE procedures (`HGMD`, `GMD`, `HPGMD`, `PGMD`, `IGL`, `IGD`) and states
-  their outputs; what is proved here is the existence and uniqueness of those outputs.  The degree
-  claims of §5 (`ğ` of degree `m + 2`, resp. `m + 1`) are not stated; they follow from uniqueness.
+  their outputs; what is proved here is the existence and uniqueness of those outputs, and the
+  degree claims of §5 (`ğ` of degree `m + 2`, resp. `m + 1`), from uniqueness and the Euler operator.
 * In (c)–(d), and in [BCRS89, §3, eq. (4), p. 300], the source prints `ṽ_k + xˡ ṽ_{k−1} + ⋯`;
   for `ṽ_j` homogeneous of degree `j` the second term must be `xˡ ṽ_{k−l}` (as in its
   Example 4.2, `x²` times a polynomial of degree `1` for `k = 3`, `l = 2`), which is what is
@@ -917,6 +920,103 @@ theorem pseudoPolymonogenic_expansion_unique (hβ : ∀ i, β i ≠ 0) (hn : 0 <
     (v := fun t => v t - v' t) (fun t => by rw [map_sub, hv, hv', sub_zero]) ?_ t ht)
   simp only [mul_sub, Finset.sum_sub_distrib, h, sub_self]
 
+/-! ### The degrees of §5 (b)–(c) -/
+
+/-- **`E p = k p` forces `p` homogeneous of degree `k`**: the component of degree `d ≠ k` satisfies
+`d p_d = k p_d`. -/
+theorem isHomogeneous_of_mvEuler_eq {k : ℕ} {p : MvPolynomial (Fin n) ℝ}
+    (h : mvEuler n p = (k : ℝ) • p) : p.IsHomogeneous k := by
+  classical
+  have hcomp : ∀ d, d ≠ k → homogeneousComponent d p = 0 := fun d hd => by
+    have := congrArg (homogeneousComponent d) h
+    rw [homogeneousComponent_mvEuler, map_smul, ← sub_eq_zero, ← sub_smul] at this
+    exact (smul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr (by exact_mod_cast hd))
+  have hp : p = homogeneousComponent k p := by
+    conv_lhs => rw [← sum_homogeneousComponent p]
+    rw [Finset.sum_eq_single k (fun d _ hd => hcomp d hd)]
+    intro hk
+    exact homogeneousComponent_eq_zero k p (by simpa using hk)
+  rw [hp]
+  exact homogeneousComponent_isHomogeneous k p
+
+/-- **`E f = k f` forces `f ∈ R_{p,q} ⊗ P_k`**: by flatness the kernel of `1 ⊗ (E − k)` is
+`R_{p,q} ⊗ ker (E − k)`, and `ker (E − k) = P_k`. -/
+theorem mem_pseudoHomogeneous_of_pseudoEuler_eq {k : ℕ} {f : PseudoCliffordPolynomial β}
+    (h : pseudoEuler β f = (k : ℝ) • f) : f ∈ pseudoHomogeneous β k := by
+  set L : Module.End ℝ (MvPolynomial (Fin n) ℝ) := mvEuler n - (k : ℝ) • LinearMap.id with hL
+  have hker : LinearMap.ker L = homogeneousSubmodule (Fin n) ℝ k := by
+    ext p
+    rw [LinearMap.mem_ker, mem_homogeneousSubmodule, hL, LinearMap.sub_apply, LinearMap.smul_apply,
+      LinearMap.id_apply, sub_eq_zero]
+    exact ⟨isHomogeneous_of_mvEuler_eq, mvEuler_of_isHomogeneous⟩
+  have hf : f ∈ LinearMap.ker (TensorProduct.AlgebraTensorModule.lTensor ℝ
+      (CliffordAlgebra (pseudoQuadraticForm β)) L) := by
+    rw [LinearMap.mem_ker]
+    change LinearMap.lTensor _ L f = 0
+    rw [hL, LinearMap.lTensor_sub, LinearMap.sub_apply, ← pseudoEuler, h, LinearMap.lTensor_smul,
+      LinearMap.smul_apply, LinearMap.lTensor_id, LinearMap.id_apply, sub_self]
+  rw [Module.Flat.ker_lTensor_eq, hker] at hf
+  exact hf
+
+/-- **The degree of the inverse of `D̃` (§5 (c))** [BCRS89, §5, (c), p. 302], `n ≥ 1`: for `f` homogeneous
+of degree `m`, the unique `g = x g'` with `D̃ g = f` is homogeneous of degree `m + 1`. `g₂ = E g − (m + 1) g`
+is again `x (E g' − m g')` and `D̃ g₂ = E f + f − (m + 1) f = 0`, so `g₂ = 0` by uniqueness. -/
+theorem mem_pseudoHomogeneous_of_pseudoDirac_eq (hβ : ∀ i, β i ≠ 0) (hn : 0 < n) {m : ℕ}
+    {f : PseudoCliffordPolynomial β} (hf : f ∈ pseudoHomogeneous β m) {g g' : PseudoCliffordPolynomial β}
+    (hg : g = pseudoPosition β * g') (hD : pseudoDirac β g = f) : g ∈ pseudoHomogeneous β (m + 1) := by
+  set g₂ := pseudoEuler β g - ((m + 1 : ℕ) : ℝ) • g with hg₂
+  have hform : g₂ = pseudoPosition β * (pseudoEuler β g' - (m : ℝ) • g') := by
+    rw [hg₂, hg, pseudoEuler_pseudoPosition_mul, mul_sub, mul_smul_comm]
+    push_cast
+    module
+  have hD₂ : pseudoDirac β g₂ = 0 := by
+    rw [hg₂, map_sub, map_smul, pseudoDirac_pseudoEuler, hD, pseudoEuler_of_mem hf, Nat.cast_succ]
+    module
+  have h0 := (existsUnique_pseudoDirac_eq hβ hn 0).unique ⟨⟨_, hform⟩, hD₂⟩
+    ⟨⟨0, (mul_zero _).symm⟩, map_zero _⟩
+  refine mem_pseudoHomogeneous_of_pseudoEuler_eq ?_
+  rw [hg₂, sub_eq_zero] at h0
+  exact h0
+
 end Clifford
+
+/-- `E (r̃² p) = r̃² (2 p + E p)`. -/
+theorem mvEuler_pseudoRadiusSquared_mul {n : ℕ} (β : Fin n → ℝ) (p : MvPolynomial (Fin n) ℝ) :
+    mvEuler n (pseudoRadiusSquared β * p) = pseudoRadiusSquared β * ((2 : ℝ) • p + mvEuler n p) := by
+  simp only [pseudoRadiusSquared, Finset.sum_mul, map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have h : C (β i) * X i ^ 2 * p = (β i) • (X i * (X i * p)) := by
+    rw [MvPolynomial.smul_eq_C_mul]; ring
+  rw [h, map_smul, mvEuler_X_mul, mvEuler_X_mul, MvPolynomial.smul_eq_C_mul, two_smul]
+  ring
+
+/-- `Δ̃ E p = E Δ̃ p + 2 Δ̃ p`. -/
+theorem pseudoLaplacian_mvEuler {n : ℕ} (β : Fin n → ℝ) (p : MvPolynomial (Fin n) ℝ) :
+    pseudoLaplacian β (mvEuler n p) = mvEuler n (pseudoLaplacian β p) + (2 : ℝ) • pseudoLaplacian β p := by
+  simp only [pseudoLaplacian_apply, map_sum, map_smul, Finset.smul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [pderiv_mvEuler, map_add, pderiv_mvEuler]
+  module
+
+/-- **The degree of the inverse of `Δ̃` (§5 (b))** [BCRS89, §5, (b), p. 302], `n ≥ 1`: for `f` homogeneous of
+degree `m`, the unique `g = r̃² g'` with `Δ̃ g = f` is homogeneous of degree `m + 2`. -/
+theorem isHomogeneous_of_pseudoLaplacian_eq {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0) (hn : 0 < n)
+    {m : ℕ} {f : MvPolynomial (Fin n) ℝ} (hf : f.IsHomogeneous m) {g g' : MvPolynomial (Fin n) ℝ}
+    (hg : g = pseudoRadiusSquared β * g') (hD : pseudoLaplacian β g = f) : g.IsHomogeneous (m + 2) := by
+  set g₂ := mvEuler n g - ((m + 2 : ℕ) : ℝ) • g with hg₂
+  have hform : g₂ = pseudoRadiusSquared β * (mvEuler n g' - (m : ℝ) • g') := by
+    rw [hg₂, hg, mvEuler_pseudoRadiusSquared_mul, mul_sub, mul_add]
+    simp only [mul_smul_comm]
+    push_cast
+    module
+  have hD₂ : pseudoLaplacian β g₂ = 0 := by
+    rw [hg₂, map_sub, map_smul, pseudoLaplacian_mvEuler, hD, mvEuler_of_isHomogeneous hf]
+    push_cast
+    module
+  have h0 := (existsUnique_pseudoLaplacian_eq hβ hn 0).unique ⟨⟨_, hform⟩, hD₂⟩
+    ⟨⟨0, (mul_zero _).symm⟩, map_zero _⟩
+  refine isHomogeneous_of_mvEuler_eq ?_
+  rw [hg₂, sub_eq_zero] at h0
+  exact h0
 
 end CliffordAnalysis

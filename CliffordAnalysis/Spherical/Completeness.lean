@@ -270,15 +270,17 @@ theorem denseRange_toLp_sphereMeasure (E : Type*) [NormedAddCommGroup E] [Normed
     DenseRange (ContinuousMap.toLp (E := E) 2 (sphereMeasure n) ℝ) :=
   ContinuousMap.toLp_denseRange E (sphereMeasure n) ℝ ENNReal.ofNat_ne_top
 
-/-- A dense submodule of `C(S^{n−1}, E)` has dense image in `L²(σ; E)`. -/
-theorem topologicalClosure_map_toLp_eq_top {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {W : Submodule ℝ C(unitSphere n, E)} (hW : W.topologicalClosure = ⊤) :
-    (W.map (ContinuousMap.toLp (E := E) 2 (sphereMeasure n) ℝ).toLinearMap).topologicalClosure =
+/-- A dense submodule of `C(S^{n−1}, E)` has dense image in `Lᵖ(σ; E)` for every `1 ≤ p < ∞`:
+continuous functions are dense there (`ContinuousMap.toLp_denseRange`). -/
+theorem topologicalClosure_map_toLp_eq_top {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p ≠ ∞)
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {W : Submodule ℝ C(unitSphere n, E)}
+    (hW : W.topologicalClosure = ⊤) :
+    (W.map (ContinuousMap.toLp (E := E) p (sphereMeasure n) ℝ).toLinearMap).topologicalClosure =
       ⊤ := by
   rw [← Submodule.dense_iff_topologicalClosure_eq_top] at hW ⊢
   rw [Submodule.map_coe]
-  exact (denseRange_toLp_sphereMeasure E).dense_image
-    (ContinuousMap.toLp (E := E) 2 (sphereMeasure n) ℝ).continuous hW
+  exact (ContinuousMap.toLp_denseRange E (sphereMeasure n) ℝ hp).dense_image
+    (ContinuousMap.toLp (E := E) p (sphereMeasure n) ℝ).continuous hW
 
 /-- Restriction of real polynomials to the sphere, as classes in `L²(σ)`. -/
 def sphereRestrictLp (n : ℕ) : MvPolynomial (Fin n) ℝ →ₗ[ℝ] Lp ℝ 2 (sphereMeasure n) :=
@@ -299,7 +301,7 @@ def sphericalHarmonicLp (n k : ℕ) : Submodule ℝ (Lp ℝ 2 (sphereMeasure n))
 spherical harmonics of all degrees is dense in `L²(σ)`.  No hypothesis on `n`. -/
 theorem iSup_sphericalHarmonicLp_topologicalClosure :
     (⨆ k, sphericalHarmonicLp n k).topologicalClosure = ⊤ := by
-  have h := topologicalClosure_map_toLp_eq_top
+  have h := topologicalClosure_map_toLp_eq_top (p := 2) ENNReal.ofNat_ne_top
     (iSup_sphericalHarmonicContinuous_topologicalClosure (n := n))
   rw [Submodule.map_iSup] at h
   convert h using 3
@@ -368,7 +370,7 @@ theorem homogeneousHarmonicSubmodule_le_iSup_monogenic_sup_position (hn : 0 < n)
   | zero =>
       intro f hf
       exact Submodule.mem_iSup_of_mem (p := F) 0 (Submodule.mem_sup_left
-        (homogeneous_degree_zero_monogenic ((mem_homogeneousHarmonicSubmodule f).mp hf).1))
+        (mem_homogeneousMonogenicSubmodule_zero ((mem_homogeneousHarmonicSubmodule f).mp hf).1))
   | succ k =>
       rw [homogeneousHarmonicSubmodule_eq_sup_monogenic_position hn]
       exact sup_le (le_sup_left.trans (le_iSup F (k + 1))) (le_sup_right.trans (le_iSup F k))
@@ -573,7 +575,7 @@ span of the spherical monogenics `M_k` and their position images `ω M_k`, over 
 theorem iSup_sphericalMonogenicLp_topologicalClosure :
     (⨆ k, (sphericalMonogenicLp n k ⊔ sphericalMonogenicPositionLp n k)).topologicalClosure =
       ⊤ := by
-  have h := topologicalClosure_map_toLp_eq_top
+  have h := topologicalClosure_map_toLp_eq_top (p := 2) ENNReal.ofNat_ne_top
     (iSup_sphericalMonogenicContinuous_topologicalClosure (n := n))
   simp only [Submodule.map_iSup, Submodule.map_sup, sphericalMonogenicContinuous,
     sphericalMonogenicPositionContinuous, ← Submodule.map_comp] at h

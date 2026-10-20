@@ -134,6 +134,13 @@ theorem isAbsConvOptimal_radonDomain {R : 𝔼} (hR : ∀ j, 0 ≤ euclideanSpac
 def radonDomainTilde (R : EuclideanPoint n) : Set (ℝ × EuclideanPoint n) :=
   {p | ∀ j, |p.1| + |p.2 j| < R j}
 
+/-- `Π̃(R)` is open, for any `R`. -/
+theorem isOpen_radonDomainTilde (R : EuclideanPoint n) : IsOpen (radonDomainTilde R) := by
+  have : radonDomainTilde R = ⋂ j, {p : ℝ × EuclideanPoint n | |p.1| + |p.2 j| < R j} := by
+    ext p; simp [radonDomainTilde]
+  rw [this]
+  exact isOpen_iInter_of_finite fun j => isOpen_lt (by fun_prop) continuous_const
+
 /-- `Πⱼ(Rⱼ) = Π(Rⱼ⁻¹ eⱼ)`, so `Π̃(R) = ⋂ⱼ Π(Rⱼ⁻¹ eⱼ)`. -/
 theorem radonDomainTilde_eq_iInter {R : EuclideanPoint n} (hR : ∀ j, 0 < R j) :
     radonDomainTilde R = ⋂ j, radonDomain (EuclideanSpace.single j (R j)⁻¹) := by

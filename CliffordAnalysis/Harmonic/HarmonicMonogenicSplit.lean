@@ -112,7 +112,7 @@ variable {Ω : Set (EuclideanPoint n)} {f : EuclideanPoint n → EuclideanCliffo
 
 theorem CliffordSmoothOn.harmonicSplitH (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
     (hf : CliffordSmoothOn f Ω) : CliffordSmoothOn (harmonicSplitH f) Ω :=
-  ((hf.smoothDirac' hΩo).real_smul _).rayIntegral hΩo hΩ _
+  ((hf.smoothDirac hΩo).real_smul _).rayIntegral hΩo hΩ _
 
 theorem CliffordSmoothOn.harmonicSplitG (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
     (hf : CliffordSmoothOn f Ω) : CliffordSmoothOn (harmonicSplitG f) Ω := by
@@ -125,9 +125,9 @@ theorem smoothDirac_harmonicSplitH (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω
     (hy : y ∈ Ω) : smoothDirac (harmonicSplitH f) y = 0 := by
   have hDD : ∀ z ∈ Ω, smoothDirac (smoothDirac f) z = 0 := fun z hz => by
     rw [hf.smoothDirac_smoothDirac_eqOn hΩo hz, Pi.neg_apply, hΔ z hz, neg_zero]
-  rw [harmonicSplitH, smoothDirac_rayIntegral hΩo hΩ ((hf.smoothDirac' hΩo).real_smul _) _ hy]
+  rw [harmonicSplitH, smoothDirac_rayIntegral hΩo hΩ ((hf.smoothDirac hΩo).real_smul _) _ hy]
   refine rayIntegral_eq_zero hΩ (fun z hz => ?_) _ hy
-  rw [smoothDirac_const_smul_apply ((hf.smoothDirac' hΩo).differentiableAt hΩo hz), hDD z hz,
+  rw [smoothDirac_const_smul_apply ((hf.smoothDirac hΩo).differentiableAt hΩo hz), hDD z hz,
     smul_zero]
 
 /-- **`D(x h) = D f`** on `Ω`, `n ≥ 1`: `D(x h) = −2(n/2 + E) h` ([MR02, (19), p. 1548]) and
@@ -139,7 +139,7 @@ theorem smoothDirac_smoothPosition_harmonicSplitH (hn : 0 < n) (hΩo : IsOpen Ω
   have h0 := (hf.harmonicSplitH hΩo hΩ).smoothDirac_smoothPosition_add_eqOn hΩo hy
   simp only at h0
   rw [smoothDirac_harmonicSplitH hΩo hΩ hf hΔ hy, mul_zero, add_zero] at h0
-  have hE := smul_rayIntegral_add_smoothEuler hΩo hΩ ((hf.smoothDirac' hΩo).real_smul (-1 / 2 : ℝ))
+  have hE := smul_rayIntegral_add_smoothEuler hΩo hΩ ((hf.smoothDirac hΩo).real_smul (-1 / 2 : ℝ))
     (n - 1) hy
   change ((((n - 1 : ℕ) : ℝ) + 1) / 2) • harmonicSplitH f y + smoothEuler (harmonicSplitH f) y =
     (-1 / 2 : ℝ) • smoothDirac f y at hE
@@ -241,13 +241,13 @@ theorem harmonicSplitH_eqOn_of_smoothEuler (hn : 0 < n) (hΩo : IsOpen Ω) (hΩ 
     harmonicSplitH f y = (-1 / ((n : ℝ) + 2 * k - 2)) • smoothDirac f y := by
   set F : EuclideanPoint n → EuclideanCliffordAlgebra n := fun z => (-1 / 2 : ℝ) • smoothDirac f z
     with hFdef
-  have hF : CliffordSmoothOn F Ω := (hf.smoothDirac' hΩo).real_smul _
+  have hF : CliffordSmoothOn F Ω := (hf.smoothDirac hΩo).real_smul _
   set p := n - 1
   have hp : (p : ℝ) + 1 = n := by
     simp only [p]; push_cast [Nat.cast_sub (Nat.succ_le_of_lt hn)]; ring
   set c : ℝ := ((p : ℝ) + 1) / 2 + (k - 1) with hc
   have hEF : ∀ z ∈ Ω, smoothEuler F z = (k - 1) • F z := fun z hz => by
-    rw [hFdef, smoothEuler_fun_const_smul_apply ((hf.smoothDirac' hΩo).differentiableAt hΩo hz),
+    rw [hFdef, smoothEuler_fun_const_smul_apply ((hf.smoothDirac hΩo).differentiableAt hΩo hz),
       smoothEuler_smoothDirac_of_smoothEuler hΩo hf hE hz, smul_comm]
   set G : EuclideanPoint n → EuclideanCliffordAlgebra n :=
     fun z => (((p : ℝ) + 1) / 2) • F z + smoothEuler F z with hGdef
@@ -276,7 +276,7 @@ theorem smoothEuler_harmonicSplitH (hn : 0 < n) (hΩo : IsOpen Ω) (hΩ : StarCo
     Filter.eventually_of_mem (hΩo.mem_nhds hy) fun z hz =>
       harmonicSplitH_eqOn_of_smoothEuler hn hΩo hΩ hf hk hE hz
   rw [smoothEuler_congr_of_eventuallyEq hev,
-    smoothEuler_fun_const_smul_apply ((hf.smoothDirac' hΩo).differentiableAt hΩo hy),
+    smoothEuler_fun_const_smul_apply ((hf.smoothDirac hΩo).differentiableAt hΩo hy),
     smoothEuler_smoothDirac_of_smoothEuler hΩo hf hE hy,
     harmonicSplitH_eqOn_of_smoothEuler hn hΩo hΩ hf hk hE hy, smul_comm]
 

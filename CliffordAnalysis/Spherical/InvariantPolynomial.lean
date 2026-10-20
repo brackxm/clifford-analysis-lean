@@ -101,7 +101,7 @@ theorem coeff_eq_zero_of_eval_neg {q : Polynomial ℝ} {ε : ℝ} (h : ∀ t, q.
 theorem ι_pow_eq_parity (v : Fin n → ℝ) (b : ℕ) :
     ιₙ v ^ b = (-(v ⬝ᵥ v)) ^ (b / 2) • (if Even b then 1 else ιₙ v) := by
   have hsq : ιₙ v ^ 2 = (-(v ⬝ᵥ v)) • (1 : EuclideanCliffordAlgebra n) := by
-    rw [sq, CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_apply',
+    rw [sq, CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_eq_neg_sum,
       Algebra.algebraMap_eq_smul_one]
     congr 1
     simp [dotProduct, sq]

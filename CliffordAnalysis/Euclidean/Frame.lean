@@ -98,4 +98,18 @@ theorem polar_euclideanQuadraticForm_eq_sum {n : ℕ} (u w : Fin n → ℝ) :
     Pi.add_apply, smul_eq_mul, Finset.mul_sum, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun i _ => by ring
 
+/-- `eᵢ² = -1`. -/
+theorem gen_mul_gen_self {n : ℕ} (i : Fin n) :
+    CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) *
+      CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) = -1 :=
+  (standardCliffordFrame n).gen_sq i
+
+/-- `eₖ eₗ = −eₗ eₖ`, `k ≠ l`. -/
+theorem ι_standardBasisVector_mul_comm {n : ℕ} {k l : Fin n} (h : k ≠ l) :
+    CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector k) *
+        CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector l) =
+      -(CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector l) *
+        CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector k)) :=
+  eq_neg_of_add_eq_zero_left ((standardCliffordFrame n).gen_anticommute h)
+
 end CliffordAnalysis

@@ -163,43 +163,6 @@ theorem ckExtensionLinearEquiv_apply
     change ckBoundaryLinearEquiv n ((ckBoundaryLinearEquiv n).symm f) = f
     exact (ckBoundaryLinearEquiv n).apply_symm_apply f
 
-/-- The canonical finite CK extension is additive. -/
-theorem ckExtension_add
-    {n : ℕ} (f g : CliffordPolynomial n) :
-    ckExtension (f + g) = ckExtension f + ckExtension g := by
-  calc
-    ckExtension (f + g) = (ckExtensionLinearEquiv n (f + g)).1 :=
-      (ckExtensionLinearEquiv_apply (n := n) (f + g)).symm
-    _ = ((ckExtensionLinearEquiv n f) + (ckExtensionLinearEquiv n g)).1 :=
-      congrArg Subtype.val ((ckExtensionLinearEquiv n).map_add f g)
-    _ = (ckExtensionLinearEquiv n f).1 + (ckExtensionLinearEquiv n g).1 := rfl
-    _ = ckExtension f + ckExtension g := by
-      rw [ckExtensionLinearEquiv_apply, ckExtensionLinearEquiv_apply]
-
-/-- The canonical finite CK extension of the zero boundary datum vanishes. -/
-@[simp]
-theorem ckExtension_zero
-    (n : ℕ) :
-    ckExtension (0 : CliffordPolynomial n) = 0 := by
-  calc
-    ckExtension (0 : CliffordPolynomial n) = (ckExtensionLinearEquiv n 0).1 :=
-      (ckExtensionLinearEquiv_apply (n := n) 0).symm
-    _ = ((0 : ckMonogenicSubmodule n) : CKPolynomial n) :=
-      congrArg Subtype.val (map_zero (ckExtensionLinearEquiv n))
-    _ = 0 := rfl
-
-/-- The canonical finite CK extension commutes with real scalar multiplication. -/
-theorem ckExtension_real_smul
-    {n : ℕ} (c : ℝ) (f : CliffordPolynomial n) :
-    ckExtension (c • f) = c • ckExtension f := by
-  calc
-    ckExtension (c • f) = (ckExtensionLinearEquiv n (c • f)).1 :=
-      (ckExtensionLinearEquiv_apply (n := n) (c • f)).symm
-    _ = (c • ckExtensionLinearEquiv n f).1 :=
-      congrArg Subtype.val ((ckExtensionLinearEquiv n).map_smul c f)
-    _ = c • (ckExtensionLinearEquiv n f).1 := rfl
-    _ = c • ckExtension f := by rw [ckExtensionLinearEquiv_apply]
-
 /-- The finite CK extension as a real-linear map into the ambient CK
 polynomial space. -/
 def ckExtensionRealLinearMap {n : ℕ} :
@@ -211,6 +174,33 @@ theorem ckExtensionRealLinearMap_apply
     {n : ℕ} (f : CliffordPolynomial n) :
     ckExtensionRealLinearMap f = ckExtension f := by
   exact ckExtensionLinearEquiv_apply f
+
+/-- The canonical finite CK extension is additive. -/
+theorem ckExtension_add
+    {n : ℕ} (f g : CliffordPolynomial n) :
+    ckExtension (f + g) = ckExtension f + ckExtension g := by
+  rw [← ckExtensionRealLinearMap_apply, map_add]
+  simp only [ckExtensionRealLinearMap_apply]
+
+/-- The canonical finite CK extension of the zero boundary datum vanishes. -/
+@[simp]
+theorem ckExtension_zero
+    (n : ℕ) :
+    ckExtension (0 : CliffordPolynomial n) = 0 := by
+  rw [← ckExtensionRealLinearMap_apply, map_zero]
+
+/-- The canonical finite CK extension commutes with real scalar multiplication. -/
+theorem ckExtension_real_smul
+    {n : ℕ} (c : ℝ) (f : CliffordPolynomial n) :
+    ckExtension (c • f) = c • ckExtension f := by
+  rw [← ckExtensionRealLinearMap_apply, map_smul, ckExtensionRealLinearMap_apply]
+
+/-- The canonical finite CK extension commutes with finite sums. -/
+theorem ckExtension_finset_sum
+    {n : ℕ} {ι : Type*} (s : Finset ι) (g : ι → CliffordPolynomial n) :
+    ckExtension (∑ i ∈ s, g i) = ∑ i ∈ s, ckExtension (g i) := by
+  rw [← ckExtensionRealLinearMap_apply, map_sum]
+  simp only [ckExtensionRealLinearMap_apply]
 
 /-- The finite CK extension is injective. -/
 theorem ckExtensionRealLinearMap_injective

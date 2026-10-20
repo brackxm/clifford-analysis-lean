@@ -6,6 +6,7 @@ Authors: Michael Brackx
 import CliffordAnalysis.Spherical.MonogenicInvariantSubmodule
 import CliffordAnalysis.Spherical.SpinInvariantPolynomial
 import CliffordAnalysis.Spherical.Casimir
+import CliffordAnalysis.CK.RieszSystem
 
 /-!
 # `Spin(n)`-equivariant maps `H_k → M_k`
@@ -248,13 +249,13 @@ theorem spinConj_scalarMonogenicPartMul (k : ℕ) (s : spinGroup (euclideanQuadr
     | rw [← mul_assoc]; exact key
 
 /-- **`a + b e_N` commutes with `Spin(n)`**, for every `n`: `e_N` commutes with the even
-subalgebra (`commute_euclideanPseudoscalar_of_mem_even'`). -/
+subalgebra (`commute_euclideanPseudoscalar_of_mem_even`). -/
 theorem commute_spinGroup_add_smul_euclideanPseudoscalar
     (s : spinGroup (euclideanQuadraticForm n)) (a b : ℝ) :
     Commute (s : EuclideanCliffordAlgebra n)
       (algebraMap ℝ (EuclideanCliffordAlgebra n) a + b • euclideanPseudoscalar n) :=
   (Algebra.commute_algebraMap_right a _).add_right
-    ((commute_euclideanPseudoscalar_of_mem_even' (spinGroup.mem_even s.2)).symm.smul_right b)
+    ((commute_euclideanPseudoscalar_of_mem_even (spinGroup.mem_even s.2)).symm.smul_right b)
 
 /-- `Ψ_c` maps the real harmonics of degree `k` into `M_k`, `n ≥ 1`. -/
 theorem scalarMonogenicPartMul_mem (hn : 0 < n) {k : ℕ} (c : EuclideanCliffordAlgebra n)
@@ -281,15 +282,6 @@ theorem euclideanCliffordCoordinateEquiv_basis_apply (S T : Finset (Fin n)) :
     euclideanCliffordCoordinateEquiv n (euclideanCliffordBasis n S) T =
       if S = T then 1 else 0 := by
   simp [euclideanCliffordCoordinateEquiv, Finsupp.single_apply]
-
-/-- `eᵢ eⱼ = e_{{i,j}}` for `i < j`. -/
-theorem euclideanCliffordGenerator_mul_eq_basis {i j : Fin n} (h : i < j) :
-    euclideanCliffordGenerator i * euclideanCliffordGenerator j =
-      euclideanCliffordBasis n {i, j} := by
-  rw [euclideanCliffordBasis_eq_monomial,
-    euclideanCliffordMonomial_insert_of_lt (by simpa using h) (by simpa using h.ne),
-    euclideanCliffordMonomial_singleton]
-  rfl
 
 /-- **`Ψ p` is scalar plus bivector** ([DSS92, II.1.3, Remark (1) after Corollary 1.3.3,
 p. 164]): `((k + n − 2) − Γ) p = (k + n − 2) p + ∑_{i<j} eᵢ eⱼ L_{ij} p`. -/
@@ -321,7 +313,7 @@ theorem cliffordPolynomialCoordinate_scalarMonogenicPart (k : ℕ) (p : MvPolyno
     refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j hj => ?_
     have hij : i < j := Finset.mem_Ioi.1 hj
     change cliffordPolynomialCoordinate n (_ ⊗ₜ[ℝ] _) T = 0
-    rw [cliffordPolynomialCoordinate_tmul, euclideanCliffordGenerator_mul_eq_basis hij,
+    rw [cliffordPolynomialCoordinate_tmul, euclideanCliffordGenerator_mul_of_lt hij,
       euclideanCliffordCoordinateEquiv_basis_apply, ite_eq_right, zero_smul]
     rintro rfl
     exact hT (Finset.card_pair hij.ne)
@@ -499,7 +491,7 @@ theorem cliffordPolynomialCoordinate_spinConj_univ (s : spinGroup (euclideanQuad
     rw [cliffordConj_euclideanPseudoscalar]
     refine Commute.smul_right ?_ _
     rw [← spinGroup.coe_star]
-    exact (commute_euclideanPseudoscalar_of_mem_even' (spinGroup.mem_even (star s).2)).symm
+    exact (commute_euclideanPseudoscalar_of_mem_even (spinGroup.mem_even (star s).2)).symm
   rw [← cliffordPolynomialCoordinate_polynomialRightMul_cliffordConj_empty, spinConj_apply,
     ← polynomialRightMul_mul, hcomm.eq, polynomialRightMul_mul,
     ← spinActionLinear_polynomialRightMul, cliffordPolynomialCoordinate_spinConj_empty,
@@ -623,7 +615,7 @@ theorem euclideanPseudoscalar_smul_scalarMonogenicPart (k : ℕ) (p : MvPolynomi
       euclideanPseudoscalar n • CliffordPolynomial.tmul x q =
         polynomialRightMul (euclideanPseudoscalar n) (CliffordPolynomial.tmul x q) := by
     intro x q hx
-    rw [polynomialRightMul_tmul, ← (commute_euclideanPseudoscalar_of_mem_even' hx).eq]
+    rw [polynomialRightMul_tmul, ← (commute_euclideanPseudoscalar_of_mem_even hx).eq]
     exact TensorProduct.smul_tmul' _ _ _
   rw [scalarMonogenicPart_eq_sum, smul_add, map_add, map_smul, Finset.smul_sum, map_sum]
   congr 1

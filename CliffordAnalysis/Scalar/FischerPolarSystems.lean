@@ -30,28 +30,28 @@ is a submodule of `ℝ[x]`, its *Faltung* here always the Fischer form, Fischer'
 * §7 III, (61)–(62), p. 49: for polar processes `A_{ij} = f_{ij}(x; ∂)`, `B_{ij} = f_{ij}(∂; x)`,
   the operations (26), (27) are on `(F)`, `(G)` the reciprocal polar processes
   `f(x; μ; ∂_x; ∂_λ)` and `f(∂_x; ∂_μ; x; λ)` of `f(ξ; μ; x; λ) = ∑ f_{ij}(ξ; x) λᵢ μⱼ` (61)
-  (`polarSymbol61`, `polarOperator_polarSymbol61_extraSum`,
-  `polarOperator_polarSymbol61_transpose_extraSum`), and these are a reciprocal pair for `(F)`,
-  `(G)` (`polarSymbol61_isFischerReciprocal`). The computation rests on two rules for a letter
+  (`systemPolarSymbol`, `polarOperator_systemPolarSymbol_extraSum`,
+  `polarOperator_systemPolarSymbol_transpose_extraSum`), and these are a reciprocal pair for `(F)`,
+  `(G)` (`systemPolarSymbol_isFischerReciprocal`). The computation rests on two rules for a letter
   adjoined to `f(y; z)`: `(g y_a)(x; ∂) = x_a g(x; ∂)` and `(g z_b)(x; ∂) = g(x; ∂) ∂_b`
   (`polarOperator_mul_X_inl`, `polarOperator_mul_X_inr`), and on adjoined variables not
   disturbing `p(∂)` and `f(x; ∂)` (`fischerOperator_rename`, `polarOperator_rename`).
-* §7 III, (63)–(64), p. 49, with the operations (41) of §4 V, p. 32 (`op41A`, `op41B`): `A`, `B`
-  are the processes `f(μ; ∂_x)`, `f(∂_μ; x)` of `f(μ; x) = ∑ μⱼ fⱼ(x)` (63) on the functions of
-  `x` alone and on `(G)` (`polarSymbol63`, `polarOperator_polarSymbol63_rename`,
-  `polarOperator_polarSymbol63_transpose_extraSum`), and Satz 20 follows from Satz 24 by the
-  transfer of §3 IV (`op41_isFischerReciprocal`).
+* §7 III, (63)–(64), p. 49, with the operations (41) of §4 V, p. 32 (`idealOpA`, `idealOpB`): `A`,
+  `B` are the processes `f(μ; ∂_x)`, `f(∂_μ; x)` of `f(μ; x) = ∑ μⱼ fⱼ(x)` (63) on the functions of
+  `x` alone and on `(G)` (`idealPolarSymbol`, `polarOperator_idealPolarSymbol_rename`,
+  `polarOperator_idealPolarSymbol_transpose_extraSum`), and Satz 20 follows from Satz 24 by the
+  transfer of §3 IV (`idealOp_isFischerReciprocal`).
 * §8 III, pp. 51–52: for isobaric `f_{ij}` with `f_{ij}(∂; x)` of weight `l_{ij} = sᵢ − tⱼ`,
   `(F^{(i)})`, `(G^{(j)})` the isobaric functions of weights `sᵢ`, `tⱼ`, and the weights `s − sᵢ`
   on `λᵢ`, `t − tⱼ` on `μⱼ` (`systemWeights`): `(F)`, `(G)` are isobaric of weights `s`, `t`, the
   processes (62) of weights `t − s`, `s − t`, and they form a reciprocal pair
-  (`systemSchar_le_weightedHomogeneousSubmodule`, `isWeightedHomogeneous_polarSymbol61`,
+  (`systemSchar_le_weightedHomogeneousSubmodule`, `isWeightedHomogeneous_systemPolarSymbol`,
   `isobaricSystem_isFischerReciprocal`); for `h_a > 0`, `s > sᵢ`, `t > tⱼ` the Scharen are
   finite (`finiteDimensional_systemSchar`). Likewise for `fⱼ` of weights `lⱼ`, `(F)` of weight
-  `s` and the weights `lⱼ + 1` on `μⱼ` (`weights63`): `(G*)` of §6 II is isobaric of weight
+  `s` and the weights `lⱼ + 1` on `μⱼ` (`idealWeights`): `(G*)` of §6 II is isobaric of weight
   `s + 1`, the processes (64) of weights `1`, `−1`, and they are a reciprocal pair for `(F)` and
-  `(G*)`, so §6 II falls under Satz 25 (`isobaric63_isFischerReciprocal`); for `h_a > 0`,
-  `lⱼ ≥ 0`, `(G*)` is finite (`finiteDimensional_scharG41`).
+  `(G*)`, so §6 II falls under Satz 25 (`isobaricIdeal_isFischerReciprocal`); for `h_a > 0`,
+  `lⱼ ≥ 0`, `(G*)` is finite (`finiteDimensional_idealSchar`).
 
 Fischer's coefficients are complex, with `Ā_{ij}`, `f̄` in one member of each pair; here they are
 real. Fischer allows any Faltungen of the `(F^{(i)})`, `(G^{(j)})` in §3 V; here they are the
@@ -253,10 +253,6 @@ theorem xPart_rename (F : MvPolynomial (Fin n) ℝ) :
   funext a
   simp
 
-theorem castAdd_ne_natAdd (a : Fin n) (u : Fin r) : Fin.castAdd r a ≠ Fin.natAdd n u := by
-  simp only [Ne, Fin.ext_iff, Fin.val_castAdd, Fin.val_natAdd]
-  omega
-
 theorem pderiv_natAdd_rename (u : Fin r) (F : MvPolynomial (Fin n) ℝ) :
     pderiv (Fin.natAdd n u) (rename (Fin.castAdd r) F) = 0 := by
   refine pderiv_eq_zero_of_notMem_vars fun h => ?_
@@ -411,7 +407,7 @@ end System
 
 /-! ### §7 III, (61)–(62): the system realized by one pair of polar processes -/
 
-section Polar61
+section SystemPolar
 
 variable {n h k : ℕ}
 
@@ -420,17 +416,17 @@ from `f(ξ; μ; x; λ) = ∑_{i,j} f_{ij}(ξ; x) λᵢ μⱼ`, the polar process
 `f(x; μ; ∂_x; ∂_λ) = ∑_{i,j} f_{ij}(x; ∂_x) μⱼ ∂_{λᵢ}` in the `n + h + k` variables; in the
 library's encoding the letters `μⱼ` multiply (`Sum.inl`) and the `λᵢ` differentiate
 (`Sum.inr`). -/
-def polarSymbol61 (f : Fin h → Fin k → MvPolynomial (Fin n ⊕ Fin n) ℝ) :
+def systemPolarSymbol (f : Fin h → Fin k → MvPolynomial (Fin n ⊕ Fin n) ℝ) :
     MvPolynomial (Fin (n + (h + k)) ⊕ Fin (n + (h + k))) ℝ :=
   ∑ i, ∑ j, rename (Sum.map (Fin.castAdd (h + k)) (Fin.castAdd (h + k))) (f i j) *
     X (Sum.inl (Fin.natAdd n (muIdx j))) * X (Sum.inr (Fin.natAdd n (lamIdx i)))
 
-theorem rename_sumComm_polarSymbol61 (f : Fin h → Fin k → MvPolynomial (Fin n ⊕ Fin n) ℝ) :
-    rename (Equiv.sumComm _ _) (polarSymbol61 f) =
+theorem rename_sumComm_systemPolarSymbol (f : Fin h → Fin k → MvPolynomial (Fin n ⊕ Fin n) ℝ) :
+    rename (Equiv.sumComm _ _) (systemPolarSymbol f) =
       ∑ i, ∑ j, rename (Sum.map (Fin.castAdd (h + k)) (Fin.castAdd (h + k)))
           (rename (Equiv.sumComm (Fin n) (Fin n)) (f i j)) *
         X (Sum.inr (Fin.natAdd n (muIdx j))) * X (Sum.inl (Fin.natAdd n (lamIdx i))) := by
-  simp only [polarSymbol61, map_sum, map_mul, rename_X, rename_rename]
+  simp only [systemPolarSymbol, map_sum, map_mul, rename_X, rename_rename]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   congr 4
   funext x
@@ -439,11 +435,11 @@ theorem rename_sumComm_polarSymbol61 (f : Fin h → Fin k → MvPolynomial (Fin 
 /-- **(62), first process, on `(F)`** [Fis18, §7 III, (61)–(62), p. 49]:
 `f(x; μ; ∂_x; ∂_λ) (∑ᵢ λᵢ Fᵢ) = ∑ⱼ μⱼ ∑ᵢ f_{ij}(x; ∂) Fᵢ`, the operation `A` of (26) for
 `A_{ij} = f_{ij}(x; ∂)`. -/
-theorem polarOperator_polarSymbol61_extraSum (f : Fin h → Fin k → MvPolynomial (Fin n ⊕ Fin n) ℝ)
-    (F : Fin h → MvPolynomial (Fin n) ℝ) :
-    polarOperator (polarSymbol61 f) (extraSum lamIdx F) =
+theorem polarOperator_systemPolarSymbol_extraSum
+    (f : Fin h → Fin k → MvPolynomial (Fin n ⊕ Fin n) ℝ) (F : Fin h → MvPolynomial (Fin n) ℝ) :
+    polarOperator (systemPolarSymbol f) (extraSum lamIdx F) =
       extraSum muIdx fun j => ∑ i, polarOperator (f i j) (F i) := by
-  rw [polarSymbol61, polarOperator_sum, LinearMap.sum_apply]
+  rw [systemPolarSymbol, polarOperator_sum, LinearMap.sum_apply]
   simp_rw [polarOperator_sum, LinearMap.sum_apply, polarOperator_mul_X_inr,
     polarOperator_mul_X_inl, pderiv_extraSum lamIdx_injective,
     polarOperator_rename (Fin.castAdd_injective n (h + k))]
@@ -454,11 +450,11 @@ theorem polarOperator_polarSymbol61_extraSum (f : Fin h → Fin k → MvPolynomi
 /-- **(62), second process, on `(G)`** [Fis18, §7 III, (61)–(62), p. 49]:
 `f(∂_x; ∂_μ; x; λ) (∑ⱼ μⱼ Gⱼ) = ∑ᵢ λᵢ ∑ⱼ f_{ij}(∂; x) Gⱼ`, the operation `B` of (27) for
 `B_{ij} = f_{ij}(∂; x)`. -/
-theorem polarOperator_polarSymbol61_transpose_extraSum
+theorem polarOperator_systemPolarSymbol_transpose_extraSum
     (f : Fin h → Fin k → MvPolynomial (Fin n ⊕ Fin n) ℝ) (G : Fin k → MvPolynomial (Fin n) ℝ) :
-    polarOperator (rename (Equiv.sumComm _ _) (polarSymbol61 f)) (extraSum muIdx G) =
+    polarOperator (rename (Equiv.sumComm _ _) (systemPolarSymbol f)) (extraSum muIdx G) =
       extraSum lamIdx fun i => ∑ j, polarOperator (rename (Equiv.sumComm _ _) (f i j)) (G j) := by
-  rw [rename_sumComm_polarSymbol61, polarOperator_sum, LinearMap.sum_apply]
+  rw [rename_sumComm_systemPolarSymbol, polarOperator_sum, LinearMap.sum_apply]
   simp_rw [polarOperator_sum, LinearMap.sum_apply, polarOperator_mul_X_inl,
     polarOperator_mul_X_inr, pderiv_extraSum muIdx_injective,
     polarOperator_rename (Fin.castAdd_injective n (h + k))]
@@ -471,79 +467,80 @@ the reciprocal polar processes (62) built from (61) are the operations `A`, `B` 
 for `A_{ij} = f_{ij}(x; ∂)`, `B_{ij} = f_{ij}(∂; x)`, and they form a reciprocal pair for
 `(F)`, `(G)` and the Hauptfaltungen in the `n + h + k` variables, by Satz 24 there. Fischer's
 case is `(F^{(i)}) = (G^{(j)}) = (Ω)`. -/
-theorem polarSymbol61_isFischerReciprocal
+theorem systemPolarSymbol_isFischerReciprocal
     (f : Fin h → Fin k → MvPolynomial (Fin n ⊕ Fin n) ℝ)
     {Fs : Fin h → Submodule ℝ (MvPolynomial (Fin n) ℝ)}
     {Gs : Fin k → Submodule ℝ (MvPolynomial (Fin n) ℝ)}
     (hA : ∀ i j, ∀ F ∈ Fs i, polarOperator (f i j) F ∈ Gs j)
     (hB : ∀ i j, ∀ G ∈ Gs j, polarOperator (rename (Equiv.sumComm _ _) (f i j)) G ∈ Fs i) :
     IsFischerReciprocal (systemScharF (k := k) Fs) (systemScharG (h := h) Gs)
-        (polarOperator (polarSymbol61 f))
-        (polarOperator (rename (Equiv.sumComm _ _) (polarSymbol61 f))) ∧
-      (∀ P ∈ systemScharF (k := k) Fs, polarOperator (polarSymbol61 f) P =
+        (polarOperator (systemPolarSymbol f))
+        (polarOperator (rename (Equiv.sumComm _ _) (systemPolarSymbol f))) ∧
+      (∀ P ∈ systemScharF (k := k) Fs, polarOperator (systemPolarSymbol f) P =
         systemOpA (fun i j => polarOperator (f i j)) P) ∧
       ∀ Q ∈ systemScharG (h := h) Gs,
-        polarOperator (rename (Equiv.sumComm _ _) (polarSymbol61 f)) Q =
+        polarOperator (rename (Equiv.sumComm _ _) (systemPolarSymbol f)) Q =
           systemOpB (fun i j => polarOperator (rename (Equiv.sumComm _ _) (f i j))) Q := by
   refine ⟨(isFischerReciprocal_polarOperator _).restrict le_top le_top
     (fun P hP => ?_) (fun Q hQ => ?_), fun P hP => ?_, fun Q hQ => ?_⟩
   · obtain ⟨F, hF, rfl⟩ := mem_extraSchar.mp hP
-    rw [polarOperator_polarSymbol61_extraSum]
+    rw [polarOperator_systemPolarSymbol_extraSum]
     exact extraSum_mem_extraSchar fun j =>
       Submodule.sum_mem _ fun i _ => hA i j _ (hF i)
   · obtain ⟨G, hG, rfl⟩ := mem_extraSchar.mp hQ
-    rw [polarOperator_polarSymbol61_transpose_extraSum]
+    rw [polarOperator_systemPolarSymbol_transpose_extraSum]
     exact extraSum_mem_extraSchar fun i =>
       Submodule.sum_mem _ fun j _ => hB i j _ (hG j)
   · obtain ⟨F, -, rfl⟩ := mem_extraSchar.mp hP
-    rw [polarOperator_polarSymbol61_extraSum, systemOpA_extraSum]
+    rw [polarOperator_systemPolarSymbol_extraSum, systemOpA_extraSum]
   · obtain ⟨G, -, rfl⟩ := mem_extraSchar.mp hQ
-    rw [polarOperator_polarSymbol61_transpose_extraSum, systemOpB_extraSum]
+    rw [polarOperator_systemPolarSymbol_transpose_extraSum, systemOpB_extraSum]
 
-end Polar61
+end SystemPolar
 
 /-! ### §7 III, (63)–(64): the operations (41) of §4 V -/
 
-section Polar63
+section IdealPolar
 
 variable {n k : ℕ}
 
 /-- **Fischer's operation `A` of (41)** [Fis18, §4 V, (41), p. 32]:
 `A F = μ₁ f₁(∂) F + ⋯ + μ_k f_k(∂) F`, from `(Ω)` in `n` variables to the functions of the
 `n + k` variables `x; μ`. -/
-def op41A (f : Fin k → MvPolynomial (Fin n) ℝ) :
+def idealOpA (f : Fin k → MvPolynomial (Fin n) ℝ) :
     MvPolynomial (Fin n) ℝ →ₗ[ℝ] MvPolynomial (Fin (n + k)) ℝ :=
   extraSum id ∘ₗ LinearMap.pi fun j => fischerOperator n (f j)
 
 /-- **Fischer's operation `B` of (41)** [Fis18, §4 V, (41), p. 32]:
 `B (μ₁ G₁ + ⋯ + μ_k G_k) = f₁ G₁ + ⋯ + f_k G_k`, extended through the coefficients `Gⱼ` of
 `μⱼ` (`extraCoeff`). -/
-def op41B (f : Fin k → MvPolynomial (Fin n) ℝ) :
+def idealOpB (f : Fin k → MvPolynomial (Fin n) ℝ) :
     MvPolynomial (Fin (n + k)) ℝ →ₗ[ℝ] MvPolynomial (Fin n) ℝ :=
   ∑ j, LinearMap.mulLeft ℝ (f j) ∘ₗ extraCoeff j
 
-theorem op41A_apply (f : Fin k → MvPolynomial (Fin n) ℝ) (F : MvPolynomial (Fin n) ℝ) :
-    op41A f F = extraSum id fun j => fischerOperator n (f j) F := rfl
+theorem idealOpA_apply (f : Fin k → MvPolynomial (Fin n) ℝ) (F : MvPolynomial (Fin n) ℝ) :
+    idealOpA f F = extraSum id fun j => fischerOperator n (f j) F := rfl
 
-theorem op41B_extraSum (f : Fin k → MvPolynomial (Fin n) ℝ) (G : Fin k → MvPolynomial (Fin n) ℝ) :
-    op41B f (extraSum id G) = ∑ j, f j * G j := by
-  simp only [op41B, LinearMap.sum_apply, LinearMap.comp_apply, LinearMap.mulLeft_apply]
+theorem idealOpB_extraSum (f : Fin k → MvPolynomial (Fin n) ℝ)
+    (G : Fin k → MvPolynomial (Fin n) ℝ) :
+    idealOpB f (extraSum id G) = ∑ j, f j * G j := by
+  simp only [idealOpB, LinearMap.sum_apply, LinearMap.comp_apply, LinearMap.mulLeft_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [show extraCoeff j (extraSum id G) = G j from extraCoeff_extraSum Function.injective_id G j]
 
 /-- **Fischer's (63)** [Fis18, §7 III, (63), p. 49], as the symbol of the first process (64):
 from `f(μ; x) = μ₁ f₁(x) + ⋯ + μ_k f_k(x)`, the process `f(μ; ∂_x) = ∑ⱼ μⱼ fⱼ(∂)` in the
 `n + k` variables. -/
-def polarSymbol63 (f : Fin k → MvPolynomial (Fin n) ℝ) :
+def idealPolarSymbol (f : Fin k → MvPolynomial (Fin n) ℝ) :
     MvPolynomial (Fin (n + k) ⊕ Fin (n + k)) ℝ :=
   ∑ j, rename (Sum.inr ∘ Fin.castAdd k) (f j) * X (Sum.inl (Fin.natAdd n j))
 
 /-- **(64), first process** [Fis18, §7 III, (63)–(64), p. 49]: on the functions of `x` alone,
 `f(μ; ∂_x)` is the operation `A` of (41). -/
-theorem polarOperator_polarSymbol63_rename (f : Fin k → MvPolynomial (Fin n) ℝ)
+theorem polarOperator_idealPolarSymbol_rename (f : Fin k → MvPolynomial (Fin n) ℝ)
     (F : MvPolynomial (Fin n) ℝ) :
-    polarOperator (polarSymbol63 f) (rename (Fin.castAdd k) F) = op41A f F := by
-  rw [polarSymbol63, polarOperator_sum, LinearMap.sum_apply, op41A_apply, extraSum_apply]
+    polarOperator (idealPolarSymbol f) (rename (Fin.castAdd k) F) = idealOpA f F := by
+  rw [idealPolarSymbol, polarOperator_sum, LinearMap.sum_apply, idealOpA_apply, extraSum_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [polarOperator_mul_X_inl, ← rename_rename, polarOperator_rename_inr,
     fischerOperator_rename (Fin.castAdd_injective n k)]
@@ -551,11 +548,11 @@ theorem polarOperator_polarSymbol63_rename (f : Fin k → MvPolynomial (Fin n) �
 
 /-- **(64), second process** [Fis18, §7 III, (63)–(64), p. 49]: on `(G)`,
 `f(∂_μ; x) (∑ⱼ μⱼ Gⱼ) = ∑ⱼ fⱼ(x) Gⱼ(x)`, the operation `B` of (41). -/
-theorem polarOperator_polarSymbol63_transpose_extraSum (f : Fin k → MvPolynomial (Fin n) ℝ)
+theorem polarOperator_idealPolarSymbol_transpose_extraSum (f : Fin k → MvPolynomial (Fin n) ℝ)
     (G : Fin k → MvPolynomial (Fin n) ℝ) :
-    polarOperator (rename (Equiv.sumComm _ _) (polarSymbol63 f)) (extraSum id G) =
-      rename (Fin.castAdd k) (op41B f (extraSum id G)) := by
-  rw [op41B_extraSum, polarSymbol63, map_sum, polarOperator_sum, LinearMap.sum_apply, map_sum]
+    polarOperator (rename (Equiv.sumComm _ _) (idealPolarSymbol f)) (extraSum id G) =
+      rename (Fin.castAdd k) (idealOpB f (extraSum id G)) := by
+  rw [idealOpB_extraSum, idealPolarSymbol, map_sum, polarOperator_sum, LinearMap.sum_apply, map_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [map_mul, rename_X, rename_rename, Equiv.sumComm_apply, Sum.swap_inl,
     polarOperator_mul_X_inr, show Fin.natAdd n j = Fin.natAdd n (id j) from rfl,
@@ -566,7 +563,7 @@ theorem polarOperator_polarSymbol63_transpose_extraSum (f : Fin k → MvPolynomi
 
 /-- The Schar `(G)` of §4 V: all `μ₁ G₁ + ⋯ + μ_k G_k`, `Gⱼ` in `(Gⱼ)` [Fis18, §4 V, p. 31;
 §6 II, p. 39, as `(G*)`]. -/
-abbrev scharG41 (Gs : Fin k → Submodule ℝ (MvPolynomial (Fin n) ℝ)) :
+abbrev idealSchar (Gs : Fin k → Submodule ℝ (MvPolynomial (Fin n) ℝ)) :
     Submodule ℝ (MvPolynomial (Fin (n + k)) ℝ) :=
   extraSchar id Gs
 
@@ -575,34 +572,34 @@ the processes (64) are a reciprocal pair for `(Ω)`, `(Ω)` in the `n + k` varia
 so by the transfer to subschars (§3 IV) for the functions of `x` alone and `(G)`; read back in
 the `n` variables of `x`, the operations `A`, `B` of (41) form a reciprocal pair for `(Ω)`,
 `(G)` and the Hauptfaltungen. -/
-theorem op41_isFischerReciprocal (f : Fin k → MvPolynomial (Fin n) ℝ) :
+theorem idealOp_isFischerReciprocal (f : Fin k → MvPolynomial (Fin n) ℝ) :
     IsFischerReciprocal (LinearMap.range (rename (Fin.castAdd k) :
         MvPolynomial (Fin n) ℝ →ₐ[ℝ] MvPolynomial (Fin (n + k)) ℝ).toLinearMap)
-        (scharG41 fun _ => ⊤) (polarOperator (polarSymbol63 f))
-        (polarOperator (rename (Equiv.sumComm _ _) (polarSymbol63 f))) ∧
-      IsFischerReciprocal ⊤ (scharG41 fun _ => ⊤) (op41A f) (op41B f) := by
+        (idealSchar fun _ => ⊤) (polarOperator (idealPolarSymbol f))
+        (polarOperator (rename (Equiv.sumComm _ _) (idealPolarSymbol f))) ∧
+      IsFischerReciprocal ⊤ (idealSchar fun _ => ⊤) (idealOpA f) (idealOpB f) := by
   have h1 : IsFischerReciprocal (LinearMap.range (rename (Fin.castAdd k) :
         MvPolynomial (Fin n) ℝ →ₐ[ℝ] MvPolynomial (Fin (n + k)) ℝ).toLinearMap)
-        (scharG41 fun _ => ⊤) (polarOperator (polarSymbol63 f))
-        (polarOperator (rename (Equiv.sumComm _ _) (polarSymbol63 f))) := by
+        (idealSchar fun _ => ⊤) (polarOperator (idealPolarSymbol f))
+        (polarOperator (rename (Equiv.sumComm _ _) (idealPolarSymbol f))) := by
     refine (isFischerReciprocal_polarOperator _).restrict le_top le_top
       (fun P hP => ?_) (fun Q hQ => ?_)
     · obtain ⟨F, rfl⟩ := hP
-      rw [AlgHom.toLinearMap_apply, polarOperator_polarSymbol63_rename, op41A_apply]
+      rw [AlgHom.toLinearMap_apply, polarOperator_idealPolarSymbol_rename, idealOpA_apply]
       exact extraSum_mem_extraSchar fun _ => Submodule.mem_top
     · obtain ⟨G, -, rfl⟩ := mem_extraSchar.mp hQ
-      rw [polarOperator_polarSymbol63_transpose_extraSum]
+      rw [polarOperator_idealPolarSymbol_transpose_extraSum]
       exact ⟨_, rfl⟩
   refine ⟨h1, fun _ _ => ?_, fun _ _ => Submodule.mem_top, fun F _ Q hQ => ?_⟩
-  · rw [op41A_apply]
+  · rw [idealOpA_apply]
     exact extraSum_mem_extraSchar fun _ => Submodule.mem_top
   · obtain ⟨G, -, rfl⟩ := mem_extraSchar.mp hQ
     have := h1.2.2 (rename (Fin.castAdd k) F) ⟨F, rfl⟩ (extraSum id G)
       (extraSum_mem_extraSchar fun _ => Submodule.mem_top)
-    rwa [polarOperator_polarSymbol63_rename, polarOperator_polarSymbol63_transpose_extraSum,
+    rwa [polarOperator_idealPolarSymbol_rename, polarOperator_idealPolarSymbol_transpose_extraSum,
       fischerInner_rename (Fin.castAdd_injective n k)] at this
 
-end Polar63
+end IdealPolar
 
 /-! ### §8 III: the isobaric case -/
 
@@ -694,13 +691,13 @@ theorem finiteDimensional_systemSchar {w : Fin n → ℝ} (hw : ∀ a, 0 < w a) 
 /-- **§8 III, the processes** [Fis18, §8 III, p. 51]: if every `f_{ij}(x; ∂)` is isobaric of
 weight `tⱼ − sᵢ`, that is `f_{ij}(∂; x)` of weight `l_{ij} = sᵢ − tⱼ`, the first process (62)
 is isobaric of weight `t − s`, and the second of weight `s − t`. -/
-theorem isWeightedHomogeneous_polarSymbol61 {w : Fin n → ℝ} {s t : ℝ} {sv : Fin h → ℝ}
+theorem isWeightedHomogeneous_systemPolarSymbol {w : Fin n → ℝ} {s t : ℝ} {sv : Fin h → ℝ}
     {tv : Fin k → ℝ} {f : Fin h → Fin k → MvPolynomial (Fin n ⊕ Fin n) ℝ}
     (hf : ∀ i j, (f i j).IsWeightedHomogeneous (polarWeights w) (tv j - sv i)) :
-    (polarSymbol61 f).IsWeightedHomogeneous (polarWeights (systemWeights w s sv t tv)) (t - s) ∧
-      (rename (Equiv.sumComm _ _) (polarSymbol61 f)).IsWeightedHomogeneous
+    (systemPolarSymbol f).IsWeightedHomogeneous (polarWeights (systemWeights w s sv t tv)) (t - s) ∧
+      (rename (Equiv.sumComm _ _) (systemPolarSymbol f)).IsWeightedHomogeneous
         (polarWeights (systemWeights w s sv t tv)) (s - t) := by
-  have h1 : (polarSymbol61 f).IsWeightedHomogeneous
+  have h1 : (systemPolarSymbol f).IsWeightedHomogeneous
       (polarWeights (systemWeights w s sv t tv)) (t - s) := by
     refine (mem_weightedHomogeneousSubmodule _ _ _ _).mp
       (Submodule.sum_mem _ fun i _ => Submodule.sum_mem _ fun j _ => ?_)
@@ -717,7 +714,7 @@ theorem isWeightedHomogeneous_polarSymbol61 {w : Fin n → ℝ} {s t : ℝ} {sv 
 `f_{ij}(x; ∂)` be isobaric of weight `tⱼ − sᵢ` (so `f_{ij}(∂; x)` of weight
 `l_{ij} = sᵢ − tⱼ`), `(F^{(i)})`, `(G^{(j)})` the isobaric functions of weights `sᵢ`, `tⱼ`.
 By §3 V and §7 III the processes (62) are a reciprocal pair for `(F)`, `(G)` in the
-`n + h + k` variables and the Hauptfaltungen (`polarSymbol61_isFischerReciprocal`); with the
+`n + h + k` variables and the Hauptfaltungen (`systemPolarSymbol_isFischerReciprocal`); with the
 weights `s − sᵢ` on `λᵢ` and `t − tⱼ` on `μⱼ`, `(F)` and `(G)` are isobaric Scharen of weights
 `s`, `t` and the processes isobaric of weights `t − s`, `s − t`; for positive weights they are
 finite (`finiteDimensional_systemSchar`). -/
@@ -727,19 +724,20 @@ theorem isobaricSystem_isFischerReciprocal {w : Fin n → ℝ} (s t : ℝ) {sv :
     IsFischerReciprocal
         (systemScharF (k := k) fun i => weightedHomogeneousSubmodule ℝ w (sv i))
         (systemScharG (h := h) fun j => weightedHomogeneousSubmodule ℝ w (tv j))
-        (polarOperator (polarSymbol61 f))
-        (polarOperator (rename (Equiv.sumComm _ _) (polarSymbol61 f))) ∧
+        (polarOperator (systemPolarSymbol f))
+        (polarOperator (rename (Equiv.sumComm _ _) (systemPolarSymbol f))) ∧
       systemScharF (k := k) (fun i => weightedHomogeneousSubmodule ℝ w (sv i)) ≤
         weightedHomogeneousSubmodule ℝ (systemWeights w s sv t tv) s ∧
       systemScharG (h := h) (fun j => weightedHomogeneousSubmodule ℝ w (tv j)) ≤
         weightedHomogeneousSubmodule ℝ (systemWeights w s sv t tv) t ∧
-      (polarSymbol61 f).IsWeightedHomogeneous (polarWeights (systemWeights w s sv t tv)) (t - s) ∧
-      (rename (Equiv.sumComm _ _) (polarSymbol61 f)).IsWeightedHomogeneous
+      (systemPolarSymbol f).IsWeightedHomogeneous (polarWeights (systemWeights w s sv t tv))
+        (t - s) ∧
+      (rename (Equiv.sumComm _ _) (systemPolarSymbol f)).IsWeightedHomogeneous
         (polarWeights (systemWeights w s sv t tv)) (s - t) := by
-  refine ⟨(polarSymbol61_isFischerReciprocal f (fun i j F hF => ?_) (fun i j G hG => ?_)).1,
+  refine ⟨(systemPolarSymbol_isFischerReciprocal f (fun i j F hF => ?_) (fun i j G hG => ?_)).1,
     systemSchar_le_weightedHomogeneousSubmodule w s sv t tv |>.1,
     systemSchar_le_weightedHomogeneousSubmodule w s sv t tv |>.2,
-    isWeightedHomogeneous_polarSymbol61 hf⟩
+    isWeightedHomogeneous_systemPolarSymbol hf⟩
   · rw [mem_weightedHomogeneousSubmodule] at hF ⊢
     have := (hf i j).polarOperator hF
     rwa [add_sub_cancel] at this
@@ -749,18 +747,18 @@ theorem isobaricSystem_isFischerReciprocal {w : Fin n → ℝ} (s t : ℝ) {sv :
 
 /-- The weights of §8 III for (63)–(64) [Fis18, §8 III, pp. 51–52]: `h_a` on `x_a`, `lⱼ + 1` on
 `μⱼ`. -/
-def weights63 (w : Fin n → ℝ) (l : Fin k → ℝ) : Fin (n + k) → ℝ :=
+def idealWeights (w : Fin n → ℝ) (l : Fin k → ℝ) : Fin (n + k) → ℝ :=
   Fin.addCases w fun j => l j + 1
 
 /-- `(G*)` is isobaric of weight `s + 1` for the weights `lⱼ + 1` on `μⱼ`. -/
-private theorem scharG41_le_weightedHomogeneousSubmodule {w : Fin n → ℝ} {l : Fin k → ℝ}
-    (s : ℝ) : scharG41 (fun j => weightedHomogeneousSubmodule ℝ w (s - l j)) ≤
-      weightedHomogeneousSubmodule ℝ (weights63 w l) (s + 1) := by
+private theorem idealSchar_le_weightedHomogeneousSubmodule {w : Fin n → ℝ} {l : Fin k → ℝ}
+    (s : ℝ) : idealSchar (fun j => weightedHomogeneousSubmodule ℝ w (s - l j)) ≤
+      weightedHomogeneousSubmodule ℝ (idealWeights w l) (s + 1) := by
   intro Q hQ
   obtain ⟨G, hG, rfl⟩ := mem_extraSchar.mp hQ
-  exact isWeightedHomogeneous_extraSum (w := w) (by funext a; simp [weights63])
+  exact isWeightedHomogeneous_extraSum (w := w) (by funext a; simp [idealWeights])
     (fun j => (mem_weightedHomogeneousSubmodule _ _ _ _).mp (hG j))
-    fun j => by simp [weights63]; ring
+    fun j => by simp [idealWeights]; ring
 
 /-- **§8 III, (63)–(64)** [Fis18, §8 III, pp. 51–52], with real coefficients: for `fⱼ`
 isobaric of weights `lⱼ`, `(F)` the isobaric functions of weight `s`, and the weights `lⱼ + 1`
@@ -768,36 +766,36 @@ on `μⱼ`, the Schar `(G*)` of the `∑ⱼ μⱼ Gⱼ`, `Gⱼ` of weight `s −
 `s + 1`; the processes (64) are isobaric of weights `1`, `−1`, and on the functions of weight
 `s` of `x` alone and `(G*)` they form a reciprocal pair: §6 II falls under Satz 25 by the
 transfer of §3 IV to subschars. For positive weights and `lⱼ ≥ 0`, `(G*)` is finite. -/
-theorem isobaric63_isFischerReciprocal {w : Fin n → ℝ} {l : Fin k → ℝ}
+theorem isobaricIdeal_isFischerReciprocal {w : Fin n → ℝ} {l : Fin k → ℝ}
     {f : Fin k → MvPolynomial (Fin n) ℝ} (hf : ∀ j, (f j).IsWeightedHomogeneous w (l j)) (s : ℝ) :
     IsFischerReciprocal ((weightedHomogeneousSubmodule ℝ w s).map (rename (Fin.castAdd k) :
         MvPolynomial (Fin n) ℝ →ₐ[ℝ] MvPolynomial (Fin (n + k)) ℝ).toLinearMap)
-        (scharG41 fun j => weightedHomogeneousSubmodule ℝ w (s - l j))
-        (polarOperator (polarSymbol63 f))
-        (polarOperator (rename (Equiv.sumComm _ _) (polarSymbol63 f))) ∧
-      scharG41 (fun j => weightedHomogeneousSubmodule ℝ w (s - l j)) ≤
-        weightedHomogeneousSubmodule ℝ (weights63 w l) (s + 1) ∧
-      (polarSymbol63 f).IsWeightedHomogeneous (polarWeights (weights63 w l)) 1 ∧
-      (rename (Equiv.sumComm _ _) (polarSymbol63 f)).IsWeightedHomogeneous
-        (polarWeights (weights63 w l)) (-1) := by
-  have hsym : (polarSymbol63 f).IsWeightedHomogeneous (polarWeights (weights63 w l)) 1 := by
+        (idealSchar fun j => weightedHomogeneousSubmodule ℝ w (s - l j))
+        (polarOperator (idealPolarSymbol f))
+        (polarOperator (rename (Equiv.sumComm _ _) (idealPolarSymbol f))) ∧
+      idealSchar (fun j => weightedHomogeneousSubmodule ℝ w (s - l j)) ≤
+        weightedHomogeneousSubmodule ℝ (idealWeights w l) (s + 1) ∧
+      (idealPolarSymbol f).IsWeightedHomogeneous (polarWeights (idealWeights w l)) 1 ∧
+      (rename (Equiv.sumComm _ _) (idealPolarSymbol f)).IsWeightedHomogeneous
+        (polarWeights (idealWeights w l)) (-1) := by
+  have hsym : (idealPolarSymbol f).IsWeightedHomogeneous (polarWeights (idealWeights w l)) 1 := by
     refine (mem_weightedHomogeneousSubmodule _ _ _ _).mp (Submodule.sum_mem _ fun j _ => ?_)
     rw [mem_weightedHomogeneousSubmodule]
-    have hc : polarWeights (weights63 w l) ∘ (Sum.inr ∘ Fin.castAdd k) = fun a => -w a := by
-      funext a; simp [polarWeights, weights63]
+    have hc : polarWeights (idealWeights w l) ∘ (Sum.inr ∘ Fin.castAdd k) = fun a => -w a := by
+      funext a; simp [polarWeights, idealWeights]
     have hr := isWeightedHomogeneous_rename_of_comp (c := Sum.inr ∘ Fin.castAdd k)
       (hc.symm ▸ isWeightedHomogeneous_neg_weights (hf j))
     convert hr.mul (isWeightedHomogeneous_X ℝ _ _) using 1
-    simp [polarWeights, weights63]
+    simp [polarWeights, idealWeights]
   refine ⟨(isFischerReciprocal_polarOperator _).restrict le_top le_top
-    (fun P hP => ?_) (fun Q hQ => ?_), scharG41_le_weightedHomogeneousSubmodule s, hsym, ?_⟩
+    (fun P hP => ?_) (fun Q hQ => ?_), idealSchar_le_weightedHomogeneousSubmodule s, hsym, ?_⟩
   · obtain ⟨F, hF, rfl⟩ := Submodule.mem_map.mp hP
-    rw [AlgHom.toLinearMap_apply, polarOperator_polarSymbol63_rename, op41A_apply]
+    rw [AlgHom.toLinearMap_apply, polarOperator_idealPolarSymbol_rename, idealOpA_apply]
     refine extraSum_mem_extraSchar fun j => ?_
     rw [mem_weightedHomogeneousSubmodule] at hF ⊢
     exact (hf j).fischerOperator hF
   · obtain ⟨G, hG, rfl⟩ := mem_extraSchar.mp hQ
-    rw [polarOperator_polarSymbol63_transpose_extraSum, op41B_extraSum]
+    rw [polarOperator_idealPolarSymbol_transpose_extraSum, idealOpB_extraSum]
     refine Submodule.mem_map_of_mem (Submodule.sum_mem _ fun j _ => ?_)
     have hGj := (mem_weightedHomogeneousSubmodule _ _ _ _).mp (hG j)
     rw [mem_weightedHomogeneousSubmodule]
@@ -807,15 +805,15 @@ theorem isobaric63_isFischerReciprocal {w : Fin n → ℝ} {l : Fin k → ℝ}
 
 /-- **§8 III, (63)–(64), finiteness** [Fis18, §8 III, pp. 51–52]: for `h_a > 0` and
 `lⱼ ≥ 0`, so that the weights `lⱼ + 1` of the `μⱼ` are positive, `(G*)` is finite. -/
-theorem finiteDimensional_scharG41 {w : Fin n → ℝ} (hw : ∀ a, 0 < w a) {l : Fin k → ℝ}
+theorem finiteDimensional_idealSchar {w : Fin n → ℝ} (hw : ∀ a, 0 < w a) {l : Fin k → ℝ}
     (hl : ∀ j, 0 ≤ l j) (s : ℝ) :
-    FiniteDimensional ℝ (scharG41 fun j => weightedHomogeneousSubmodule ℝ w (s - l j)) := by
-  have hW : ∀ a, 0 < weights63 w l a := by
-    refine Fin.addCases (fun a => by simp [weights63, hw a]) fun j => ?_
-    simp only [weights63, Fin.addCases_right]
+    FiniteDimensional ℝ (idealSchar fun j => weightedHomogeneousSubmodule ℝ w (s - l j)) := by
+  have hW : ∀ a, 0 < idealWeights w l a := by
+    refine Fin.addCases (fun a => by simp [idealWeights, hw a]) fun j => ?_
+    simp only [idealWeights, Fin.addCases_right]
     linarith [hl j]
   have := finiteDimensional_weightedHomogeneousSubmodule hW (s + 1)
-  exact Submodule.finiteDimensional_of_le (scharG41_le_weightedHomogeneousSubmodule s)
+  exact Submodule.finiteDimensional_of_le (idealSchar_le_weightedHomogeneousSubmodule s)
 
 end Isobaric
 

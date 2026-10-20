@@ -54,12 +54,6 @@ theorem integral_norm_le_norm_mul_sqrt (F : CliffordUnitBallL2 n) :
   norm_num
   all_goals first | exact Or.inl rfl | exact Lp.aestronglyMeasurable F
 
-/-- The sup norm of Clifford coordinates is at most their Euclidean norm. -/
-theorem norm_le_norm_cliffordCoordinatesEuclideanEquiv (v : EuclideanCliffordCoordinates n) :
-    ‖v‖ ≤ ‖cliffordCoordinatesEuclideanEquiv n v‖ :=
-  (pi_norm_le_iff_of_nonneg (norm_nonneg _)).2 fun S =>
-    PiLp.norm_apply_le (cliffordCoordinatesEuclideanEquiv n v) S
-
 /-- **The Bergman kernel is continuous and bounded on the closed ball**, `n ≥ 3`, `0 ≤ s < 1`. -/
 theorem exists_bound_bergmanKernel (hn : 3 ≤ n) (ω₀ : unitSphere n)
     {M : ℕ → CliffordPolynomial n} (hM : ∀ k, M k ∈ homogeneousMonogenicSubmodule n k)

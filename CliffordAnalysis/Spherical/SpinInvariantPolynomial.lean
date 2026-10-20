@@ -19,7 +19,7 @@ invariant exactly when it is `∑_p xᵖ (a_p + b_p e_N)` with real `a_p`, `b_p`
 (`spinInvariantFun_iff`, `n ≥ 2`). The source states the analogue for `Pin(m)` acting on
 `End(S)`-valued polynomials by `s f(ŝ⁻¹ X s) ŝ⁻¹`, with basis `1, X, X², …`; for `Spin` the
 pseudoscalar `e_N` is invariant too, since it commutes with the even subalgebra
-(`commute_euclideanPseudoscalar_of_mem_even'`).
+(`commute_euclideanPseudoscalar_of_mem_even`).
 
 The proof:
 
@@ -300,14 +300,6 @@ theorem eq_of_forall_commute_gen_mul_gen_ne (hn : 2 ≤ n) {x : EuclideanCliffor
     Finset.sum_insert (by simp [hne3]), Finset.sum_singleton]
   abel
 
-/-- `e_N` commutes with the even subalgebra, for every `n`. -/
-theorem commute_euclideanPseudoscalar_of_mem_even' {x : EuclideanCliffordAlgebra n}
-    (hx : x ∈ CliffordAlgebra.even (euclideanQuadraticForm n)) :
-    Commute (euclideanPseudoscalar n) x := by
-  rcases Nat.even_or_odd n with hn | hn
-  · exact commute_euclideanPseudoscalar_of_mem_even hn hx
-  · exact ((Subalgebra.mem_center_iff.mp (euclideanPseudoscalar_mem_center hn)) x).symm
-
 /-- `e₂ ⋯ eₙ = −e₁ e_N`. -/
 theorem euclideanCliffordBasis_univ_erase_zero (hn : 1 ≤ n) :
     euclideanCliffordBasis n (Finset.univ.erase ⟨0, by omega⟩) =
@@ -344,7 +336,7 @@ theorem SpinInvariantFun.apply_smul_unit {F : EuclideanPoint n → EuclideanClif
   conv_lhs => rw [hdec]
   have hss : star s * s = 1 := spinGroup.star_mul_self_of_mem hs
   have hN : star s * euclideanPseudoscalar n * s = euclideanPseudoscalar n := by
-    rw [(commute_euclideanPseudoscalar_of_mem_even'
+    rw [(commute_euclideanPseudoscalar_of_mem_even
       (spinGroup.mem_even (spinGroup.star_mem hs))).eq.symm,
       mul_assoc, hss, mul_one]
   simp only [mul_add, add_mul, mul_smul_comm, smul_mul_assoc]
@@ -545,7 +537,8 @@ theorem spinInvariantFun_sum (N : ℕ) (a b : ℕ → ℝ) :
   have hcomm : ∀ p : ℕ, Commute (s : EuclideanCliffordAlgebra n)
       (algebraMap ℝ _ (a p) + b p • euclideanPseudoscalar n) := fun p =>
     (Algebra.commute_algebraMap_right (a p) _).add_right
-      ((commute_euclideanPseudoscalar_of_mem_even' (spinGroup.mem_even s.2)).symm.smul_right _)
+      ((commute_euclideanPseudoscalar_of_mem_even (spinGroup.mem_even s.2)).symm.smul_right
+        _)
   simp only [map_sum, Finset.sum_apply,
     cliffordPolynomialRealize_polynomialPositionPower_ofClifford,
     ι_linearSubstMap_spinMatrix, hpow, Finset.mul_sum, Finset.sum_mul]

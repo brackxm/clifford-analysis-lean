@@ -14,7 +14,9 @@ import CliffordAnalysis.Gegenbauer.Rodrigues
 For `n ≥ 2`, `ω, η ∈ S^{n−1}` and `|r| < 1`:
 
 * **the Poisson kernel as a series of zonal harmonics** (`hasSum_pow_mul_zonalKernel`):
-  `∑_k rᵏ Z_k(ω, η) = (1 − r²) / (σ(S^{n−1}) |rω − η|ⁿ)`;
+  `∑_k rᵏ Z_k(ω, η) = (1 − r²) / (σ(S^{n−1}) |rω − η|ⁿ)`, and so, for `f` continuous, the
+  Poisson integral `∫ P_r(ω, η) f(ω) dσ(ω) = ∑ₖ rᵏ ∫ Z_k(ω, η) f(ω) dσ(ω)`
+  (`hasSum_integral_zonalKernel_mul`);
 * **the Poisson integral of a harmonic polynomial** (`integral_poissonKernel_mul_eval`):
   `∫ (1 − r²) / (σ(S^{n−1}) |rω − η|ⁿ) h(ω) dσ(ω) = h(rη)` for every real harmonic polynomial
   `h`, and in particular the kernel has integral `1` (`integral_poissonKernel`);
@@ -217,31 +219,29 @@ theorem integral_zonalKernel_mul_of_scalarHarmonic (k : ℕ) {p : MvPolynomial (
   · rw [MvPolynomial.homogeneousComponent_eq_zero k p (by simp at hk; omega), map_zero,
       Pi.zero_apply]
 
-/-- **The Poisson integral of a harmonic polynomial** (`n ≥ 2`): for a real harmonic polynomial
-`h`, `η ∈ S^{n−1}` and `|r| < 1`,
-`∫ (1 − r²)/(σ(S^{n−1}) |rω − η|ⁿ) h(ω) dσ(ω) = h(rη)`.  The kernel is `∑_k rᵏ Z_k(ω, η)`,
-dominated by `∑_k |r|ᵏ Z_k(η, η) sup |h|`, and `Z_k` picks out `h_k`, with `h_k(rη) = rᵏ h_k(η)`. -/
-theorem integral_poissonKernel_mul_eval (hn : 2 ≤ n) {p : MvPolynomial (Fin n) ℝ}
-    (hp : ScalarHarmonic p) (η : unitSphere n) {r : ℝ} (hr : |r| < 1) :
-    ∫ ω, poissonKernel n r ω η * scalarSphereRestrict n p ω ∂sphereMeasure n =
-      MvPolynomial.eval (r • euclideanSpaceEquiv n η) p := by
+/-- **The Poisson integral of a continuous function as a series of zonal projections**: for `f`
+continuous on `S^{n−1}`, `|r| < 1`, `∫ P_r(ω, η) f(ω) dσ(ω) = ∑ₖ rᵏ ∫ Z_k(ω, η) f(ω) dσ(ω)`,
+`n ≥ 2`. -/
+theorem hasSum_integral_zonalKernel_mul (hn : 2 ≤ n) {f : unitSphere n → ℝ} (hf : Continuous f)
+    (η : unitSphere n) {r : ℝ} (hr : |r| < 1) :
+    HasSum (fun k => r ^ k * ∫ ω, zonalKernel n k ω η * f ω ∂sphereMeasure n)
+      (∫ ω, poissonKernel n r ω η * f ω ∂sphereMeasure n) := by
   classical
-  unfold poissonKernel
-  set F : ℕ → unitSphere n → ℝ := fun k ω => r ^ k * zonalKernel n k ω η * scalarSphereRestrict n p ω
-  have hpt : ∀ ω, HasSum (fun k => F k ω) ((1 - r ^ 2) / ((sphereMeasure n).real Set.univ *
-      ‖r • (ω : EuclideanSpace ℝ (Fin n)) - η‖ ^ n) * scalarSphereRestrict n p ω) := fun ω =>
-    (hasSum_pow_mul_zonalKernel hn ω η hr).mul_right _
+  set F : ℕ → unitSphere n → ℝ := fun k ω => r ^ k * zonalKernel n k ω η * f ω
+  have hpt : ∀ ω, HasSum (fun k => F k ω) (poissonKernel n r ω η * f ω) := fun ω => by
+    unfold poissonKernel
+    exact (hasSum_pow_mul_zonalKernel hn ω η hr).mul_right _
   have hcont : ∀ k, Continuous (F k) := fun k =>
-    (continuous_const.mul (continuous_zonalKernel_left k η)).mul (continuous_scalarSphereRestrict p)
+    (continuous_const.mul (continuous_zonalKernel_left k η)).mul hf
   have hint : ∀ k, Integrable (F k) (sphereMeasure n) := fun k =>
     integrable_sphereMeasure_of_continuous (hcont k)
-  obtain ⟨M, hM⟩ := isCompact_univ.exists_bound_of_continuousOn
-    (continuous_scalarSphereRestrict (n := n) p).continuousOn
+  obtain ⟨M, hM⟩ := isCompact_univ.exists_bound_of_continuousOn hf.continuousOn
   have hdiag : Summable fun k => |r| ^ k * zonalKernel n k η η :=
     (hasSum_pow_mul_zonalKernel hn η η (r := |r|) (by rwa [abs_abs])).summable
   have hbound : ∀ k, ∫ ω, ‖F k ω‖ ∂sphereMeasure n ≤
       (|r| ^ k * zonalKernel n k η η) * (M * (sphereMeasure n).real Set.univ) := fun k => by
-    calc ∫ ω, ‖F k ω‖ ∂sphereMeasure n ≤ ∫ _ω, |r| ^ k * zonalKernel n k η η * M ∂sphereMeasure n := by
+    calc ∫ ω, ‖F k ω‖ ∂sphereMeasure n
+          ≤ ∫ _ω, |r| ^ k * zonalKernel n k η η * M ∂sphereMeasure n := by
           refine integral_mono (hint k).norm (integrable_const _) fun ω => ?_
           simp only [F, norm_mul, norm_pow, Real.norm_eq_abs]
           have h1 := abs_zonalKernel_le k ω η
@@ -254,15 +254,31 @@ theorem integral_poissonKernel_mul_eval (hn : 2 ≤ n) {p : MvPolynomial (Fin n)
     Summable.of_nonneg_of_le (fun k => integral_nonneg fun ω => norm_nonneg _) hbound
       (hdiag.mul_right _)
   have key := integral_tsum_of_summable_integral_norm hint hsum
-  have hleft : ∫ ω, (∑' k, F k ω) ∂sphereMeasure n = ∫ ω, (1 - r ^ 2) /
-      ((sphereMeasure n).real Set.univ * ‖r • (ω : EuclideanSpace ℝ (Fin n)) - η‖ ^ n) *
-        scalarSphereRestrict n p ω ∂sphereMeasure n :=
+  have hleft : ∫ ω, (∑' k, F k ω) ∂sphereMeasure n =
+      ∫ ω, poissonKernel n r ω η * f ω ∂sphereMeasure n :=
     integral_congr_ae (Filter.Eventually.of_forall fun ω => (hpt ω).tsum_eq)
   have hterm : ∀ k, ∫ ω, F k ω ∂sphereMeasure n =
-      r ^ k * scalarSphereRestrict n (MvPolynomial.homogeneousComponent k p) η := fun k => by
+      r ^ k * ∫ ω, zonalKernel n k ω η * f ω ∂sphereMeasure n := fun k => by
     simp only [F, mul_assoc]
-    rw [integral_const_mul, integral_zonalKernel_mul_of_scalarHarmonic k hp η]
+    rw [integral_const_mul]
+  have hs : Summable fun k => ∫ ω, F k ω ∂sphereMeasure n :=
+    Summable.of_norm_bounded hsum fun k => norm_integral_le_integral_norm _
   rw [← hleft, ← key]
+  simp_rw [← hterm]
+  exact hs.hasSum
+
+/-- **The Poisson integral of a harmonic polynomial** (`n ≥ 2`): for a real harmonic polynomial
+`h`, `η ∈ S^{n−1}` and `|r| < 1`,
+`∫ (1 − r²)/(σ(S^{n−1}) |rω − η|ⁿ) h(ω) dσ(ω) = h(rη)`.  The kernel is `∑_k rᵏ Z_k(ω, η)`,
+dominated by `∑_k |r|ᵏ Z_k(η, η) sup |h|`, and `Z_k` picks out `h_k`, with `h_k(rη) = rᵏ h_k(η)`. -/
+theorem integral_poissonKernel_mul_eval (hn : 2 ≤ n) {p : MvPolynomial (Fin n) ℝ}
+    (hp : ScalarHarmonic p) (η : unitSphere n) {r : ℝ} (hr : |r| < 1) :
+    ∫ ω, poissonKernel n r ω η * scalarSphereRestrict n p ω ∂sphereMeasure n =
+      MvPolynomial.eval (r • euclideanSpaceEquiv n η) p := by
+  have hterm : ∀ k, ∫ ω, zonalKernel n k ω η * scalarSphereRestrict n p ω ∂sphereMeasure n =
+      scalarSphereRestrict n (MvPolynomial.homogeneousComponent k p) η := fun k =>
+    integral_zonalKernel_mul_of_scalarHarmonic k hp η
+  rw [← (hasSum_integral_zonalKernel_mul hn (continuous_scalarSphereRestrict p) η hr).tsum_eq]
   simp_rw [hterm]
   rw [tsum_eq_sum (s := Finset.range (p.totalDegree + 1)) fun k hk => by
     rw [MvPolynomial.homogeneousComponent_eq_zero k p (by simp at hk; omega), map_zero,

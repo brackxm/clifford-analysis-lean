@@ -46,7 +46,8 @@ reading `A^σ_{(k)} = r^{σ + k} G_σ(r²) P(ω)` with real polynomials `G_σ`; 
 notation the exponent `σ_j + k_j` is `|γ_j|`. The source does not say what `sgn 0` is; (2.14) is
 (2.9) only with `sgn 0 = 1` (`γ_j = 0` is `σ_j = 0`, `k_j = 0`, where the sign of (2.9) is `+1`),
 and `toroidalSign` uses that convention, not `Int.sign 0 = 0`. Section 2.4.3 ends with (2.14): it
-gives no solutions of the equations, and the subsection 3.4.2 it points to is not formalized here.
+gives no solutions of the equations; the subsection 3.4.2 it points to is
+`Smooth/SeparatelyMonogenicPlanar.lean`.
 
 See the reference key in `references.md`.
 -/

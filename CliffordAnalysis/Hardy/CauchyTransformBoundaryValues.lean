@@ -61,8 +61,8 @@ dominated convergence makes `S` continuous on all of `ℝ^{n+1}`
 condition are not in the source, which works with distributional boundary values.
 
 [BDS82, 27.3, p. 210] (`F` with `DF = δ(x₀) ⊗ T` is the canonical extension of `f = F|Ω ∖ Ω̃` and
-`BV f = T`) is not formalized: it concerns distributional solutions on `ℝ^{n+1}` of an equation in
-the operator `D = ∂₀ + ∂ₓ`, and the distribution layer of the library is on `ℝⁿ`.
+`BV f = T`) is, for `F` locally integrable and `T = e_k φ` continuous,
+`Harmonic/BoundaryValueJump.lean`; the distributional statement is not formalized.
 
 See the reference key in `references.md`.
 -/
@@ -79,16 +79,6 @@ variable {n : ℕ}
 local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 
 /-! ### The kernel -/
-
-/-- The vector `y ∈ ℝⁿ` as an element of the Clifford algebra, in coordinates, as a continuous
-linear map. -/
-def ckVectorCoordCLM (n : ℕ) : EuclideanPoint n →L[ℝ] EuclideanCliffordCoordinates n :=
-  LinearMap.toContinuousLinearMap
-    ((euclideanCliffordCoordinateEquiv n).toLinearMap ∘ₗ
-      CliffordAlgebra.ι (euclideanQuadraticForm n))
-
-theorem ckVectorCoordCLM_apply (y : EuclideanPoint n) :
-    ckVectorCoordCLM n y = 𝔈 (CliffordAlgebra.ι (euclideanQuadraticForm n) y) := rfl
 
 /-- `E(x₀, y) + E(−x₀, y) = −2 (x₀² + |y|²)^{−(n+1)/2} y`. -/
 theorem ckCauchyKernel_add_neg (x₀ : ℝ) (y : EuclideanPoint n) :
@@ -129,7 +119,7 @@ theorem ckSqNorm_rpow_le {x₀ : ℝ} {y : EuclideanPoint n} (hy : y ≠ 0) :
 def cauchySingularIntegrand (u : EuclideanPoint n → EuclideanCliffordCoordinates n)
     (p : ℝ × EuclideanPoint n) (y : EuclideanPoint n) : EuclideanCliffordCoordinates n :=
   ckSqNorm ((p.1, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) •
-    cliffordCoordMulCLM n (ckVectorCoordCLM n y)
+    cliffordMulCoord n (ckVectorCoordCLM n y)
       (u (p.2 - y) - (ball (0 : EuclideanPoint n) 1).indicator (fun _ => u p.2) y)
 
 /-- **The singular part of the Cauchy transform**
@@ -144,17 +134,17 @@ def cliffordCauchySingular (u : EuclideanPoint n → EuclideanCliffordCoordinate
 theorem norm_cauchySingularIntegrand_le (u : EuclideanPoint n → EuclideanCliffordCoordinates n)
     (p : ℝ × EuclideanPoint n) {y : EuclideanPoint n} (hy : y ≠ 0) :
     ‖cauchySingularIntegrand u p y‖ ≤
-      ‖cliffordCoordMulCLM n‖ * ‖ckVectorCoordCLM n‖ * ‖y‖ ^ (-(n : ℝ)) *
+      ‖cliffordMulCoord n‖ * ‖ckVectorCoordCLM n‖ * ‖y‖ ^ (-(n : ℝ)) *
         ‖u (p.2 - y) - (ball (0 : EuclideanPoint n) 1).indicator (fun _ => u p.2) y‖ := by
   set v := u (p.2 - y) - (ball (0 : EuclideanPoint n) 1).indicator (fun _ => u p.2) y
   have hy' : 0 < ‖y‖ := norm_pos_iff.2 hy
   have hr0 : 0 ≤ ckSqNorm ((p.1, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) :=
     Real.rpow_nonneg (ckSqNorm_nonneg _) _
   rw [cauchySingularIntegrand, norm_smul, Real.norm_eq_abs, abs_of_nonneg hr0]
-  have hM : ‖cliffordCoordMulCLM n (ckVectorCoordCLM n y) v‖ ≤
-      ‖cliffordCoordMulCLM n‖ * (‖ckVectorCoordCLM n‖ * ‖y‖) * ‖v‖ :=
-    ((cliffordCoordMulCLM n) _).le_opNorm _ |>.trans (mul_le_mul_of_nonneg_right
-      (((cliffordCoordMulCLM n).le_opNorm _).trans
+  have hM : ‖cliffordMulCoord n (ckVectorCoordCLM n y) v‖ ≤
+      ‖cliffordMulCoord n‖ * (‖ckVectorCoordCLM n‖ * ‖y‖) * ‖v‖ :=
+    ((cliffordMulCoord n) _).le_opNorm _ |>.trans (mul_le_mul_of_nonneg_right
+      (((cliffordMulCoord n).le_opNorm _).trans
         (mul_le_mul_of_nonneg_left ((ckVectorCoordCLM n).le_opNorm _) (norm_nonneg _)))
       (norm_nonneg _))
   have hpow : ‖y‖ ^ (-((n : ℝ) + 1)) * ‖y‖ = ‖y‖ ^ (-(n : ℝ)) := by
@@ -162,10 +152,10 @@ theorem norm_cauchySingularIntegrand_le (u : EuclideanPoint n → EuclideanCliff
     congr 1
     ring
   calc ckSqNorm ((p.1, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) *
-        ‖cliffordCoordMulCLM n (ckVectorCoordCLM n y) v‖
-      ≤ ‖y‖ ^ (-((n : ℝ) + 1)) * (‖cliffordCoordMulCLM n‖ * (‖ckVectorCoordCLM n‖ * ‖y‖) * ‖v‖) :=
+        ‖cliffordMulCoord n (ckVectorCoordCLM n y) v‖
+      ≤ ‖y‖ ^ (-((n : ℝ) + 1)) * (‖cliffordMulCoord n‖ * (‖ckVectorCoordCLM n‖ * ‖y‖) * ‖v‖) :=
         mul_le_mul (ckSqNorm_rpow_le hy) hM (norm_nonneg _) (by positivity)
-    _ = ‖cliffordCoordMulCLM n‖ * ‖ckVectorCoordCLM n‖ * (‖y‖ ^ (-((n : ℝ) + 1)) * ‖y‖) *
+    _ = ‖cliffordMulCoord n‖ * ‖ckVectorCoordCLM n‖ * (‖y‖ ^ (-((n : ℝ) + 1)) * ‖y‖) *
           ‖v‖ := by ring
     _ = _ := by rw [hpow]
 
@@ -178,9 +168,9 @@ theorem norm_cauchySingularIntegrand_le_indicator {C r : ℝ≥0}
     {p : ℝ × EuclideanPoint n} (hp : ‖p.2 - x₁‖ ≤ 1) (y : EuclideanPoint n) :
     ‖cauchySingularIntegrand u p y‖ ≤
       (closedBall (0 : EuclideanPoint n) (max R 0 + ‖x₁‖ + 2)).indicator
-        (fun y => ‖cliffordCoordMulCLM n‖ * ‖ckVectorCoordCLM n‖ *
+        (fun y => ‖cliffordMulCoord n‖ * ‖ckVectorCoordCLM n‖ *
           (C * ‖y‖ ^ ((r : ℝ) - n) + B)) y := by
-  set K := ‖cliffordCoordMulCLM n‖ * ‖ckVectorCoordCLM n‖
+  set K := ‖cliffordMulCoord n‖ * ‖ckVectorCoordCLM n‖
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0)
   have hbd0 : 0 ≤ (closedBall (0 : EuclideanPoint n) (max R 0 + ‖x₁‖ + 2)).indicator
       (fun y => K * (C * ‖y‖ ^ ((r : ℝ) - n) + B)) y :=
@@ -263,16 +253,14 @@ theorem aestronglyMeasurable_cauchySingularIntegrand
     (p : ℝ × EuclideanPoint n) : AEStronglyMeasurable (cauchySingularIntegrand u p) := by
   have h1 : Measurable fun y : EuclideanPoint n =>
       ckSqNorm ((p.1, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) := by
-    have : Continuous fun y : EuclideanPoint n => ckSqNorm ((p.1, y) : ℝ × EuclideanPoint n) := by
-      unfold ckSqNorm euclideanSqNorm euclideanNormSq
-      fun_prop
-    exact this.measurable.pow_const _
+    exact (continuous_ckSqNorm.comp (by fun_prop : Continuous fun y : EuclideanPoint n =>
+      ((p.1, y) : ℝ × EuclideanPoint n))).measurable.pow_const _
   have h2 : Measurable fun y : EuclideanPoint n =>
       u (p.2 - y) - (ball (0 : EuclideanPoint n) 1).indicator (fun _ => u p.2) y :=
     (hu.comp (by fun_prop)).measurable.sub (measurable_const.indicator measurableSet_ball)
   have h3 : Continuous fun q : EuclideanPoint n × EuclideanCliffordCoordinates n =>
-      cliffordCoordMulCLM n (ckVectorCoordCLM n q.1) q.2 :=
-    ((cliffordCoordMulCLM n).continuous.comp
+      cliffordMulCoord n (ckVectorCoordCLM n q.1) q.2 :=
+    ((cliffordMulCoord n).continuous.comp
       ((ckVectorCoordCLM n).continuous.comp continuous_fst)).clm_apply continuous_snd
   exact (h1.smul (h3.measurable.comp (measurable_id.prodMk h2))).aestronglyMeasurable
 
@@ -289,11 +277,8 @@ theorem continuous_cauchySingularIntegrand_left
     fun p => ckSqNorm_pos fun h => hy (congrArg Prod.snd h)
   have hr : Continuous fun p : ℝ × EuclideanPoint n =>
       ckSqNorm ((p.1, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) := by
-    have : Continuous fun p : ℝ × EuclideanPoint n =>
-        ckSqNorm ((p.1, y) : ℝ × EuclideanPoint n) := by
-      unfold ckSqNorm euclideanSqNorm euclideanNormSq
-      fun_prop
-    exact this.rpow_const fun p => Or.inl (hpos p).ne'
+    exact (continuous_ckSqNorm.comp (by fun_prop : Continuous fun p : ℝ × EuclideanPoint n =>
+      ((p.1, y) : ℝ × EuclideanPoint n))).rpow_const fun p => Or.inl (hpos p).ne'
   have hind : Continuous fun p : ℝ × EuclideanPoint n =>
       (ball (0 : EuclideanPoint n) 1).indicator (fun _ => u p.2) y := by
     by_cases hb : y ∈ ball (0 : EuclideanPoint n) 1
@@ -331,7 +316,7 @@ theorem continuous_cliffordCauchySingular (hn : 1 ≤ n) {C r : ℝ≥0}
   refine continuousAt_of_dominated
     (Eventually.of_forall fun p =>
       aestronglyMeasurable_cauchySingularIntegrand (hu.continuous hr) p)
-    ?_ (integrable_cauchySingularBound hn hr (‖cliffordCoordMulCLM n‖ * ‖ckVectorCoordCLM n‖) C B
+    ?_ (integrable_cauchySingularBound hn hr (‖cliffordMulCoord n‖ * ‖ckVectorCoordCLM n‖) C B
       (max R 0 + ‖p₀.2‖ + 2))
     (Eventually.of_forall fun y =>
       (continuous_cauchySingularIntegrand_left (hu.continuous hr) y).continuousAt)
@@ -343,7 +328,7 @@ theorem integrable_cauchySingularIntegrand (hn : 1 ≤ n) {C r : ℝ≥0}
     (hr : 0 < r) (huc : HasCompactSupport u) (p : ℝ × EuclideanPoint n) :
     Integrable (cauchySingularIntegrand u p) := by
   obtain ⟨R, B, hR, hB⟩ := exists_radius_bound_of_holderWith hu hr huc
-  exact (integrable_cauchySingularBound hn hr (‖cliffordCoordMulCLM n‖ * ‖ckVectorCoordCLM n‖) C B
+  exact (integrable_cauchySingularBound hn hr (‖cliffordMulCoord n‖ * ‖ckVectorCoordCLM n‖) C B
     (max R 0 + ‖p.2‖ + 2)).mono'
     (aestronglyMeasurable_cauchySingularIntegrand (hu.continuous hr) p)
     (Eventually.of_forall (norm_cauchySingularIntegrand_le_indicator hu hR hB p.2
@@ -358,22 +343,22 @@ theorem cliffordCauchyTransform_add_neg (hn : 1 ≤ n) {C r : ℝ≥0}
       (-2 : ℝ) • cliffordCauchySingular u (x₀, x) := by
   have huc' := hu.continuous hr
   have hint : ∀ c : ℝ, c ≠ 0 → Integrable fun t =>
-      cliffordCoordMulCLM n (𝔈 (ckCauchyKernel n ((c, x) - (0, t)))) (u t) := fun c hc => by
+      cliffordMulCoord n (𝔈 (ckCauchyKernel n ((c, x) - (0, t)))) (u t) := fun c hc => by
     refine Continuous.integrable_of_hasCompactSupport ?_ ?_
     · have hk : Continuous fun t : EuclideanPoint n => 𝔈 (ckCauchyKernel n ((c, x) - (0, t))) := by
         refine continuousOn_ckCauchyKernel.comp_continuous (by fun_prop) fun t h => hc ?_
         have := congrArg Prod.fst h
         simpa using this
-      exact ((cliffordCoordMulCLM n).continuous.comp hk).clm_apply huc'
+      exact ((cliffordMulCoord n).continuous.comp hk).clm_apply huc'
     · exact huc.mono fun t ht h => ht (by simp only [h, map_zero])
   simp only [cliffordCauchyTransform, LinearEquiv.apply_symm_apply]
   rw [← integral_add (hint x₀ hx₀) (hint (-x₀) (neg_ne_zero.2 hx₀))]
   set rr : EuclideanPoint n → ℝ := fun y =>
     ckSqNorm ((x₀, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) with hrr
   set g : EuclideanPoint n → EuclideanCliffordCoordinates n := fun y =>
-    rr y • cliffordCoordMulCLM n (ckVectorCoordCLM n y) (u (x - y)) with hg
-  have hpt : ∀ t, cliffordCoordMulCLM n (𝔈 (ckCauchyKernel n ((x₀, x) - (0, t)))) (u t) +
-      cliffordCoordMulCLM n (𝔈 (ckCauchyKernel n ((-x₀, x) - (0, t)))) (u t) =
+    rr y • cliffordMulCoord n (ckVectorCoordCLM n y) (u (x - y)) with hg
+  have hpt : ∀ t, cliffordMulCoord n (𝔈 (ckCauchyKernel n ((x₀, x) - (0, t)))) (u t) +
+      cliffordMulCoord n (𝔈 (ckCauchyKernel n ((-x₀, x) - (0, t)))) (u t) =
       (-2 : ℝ) • g (x - t) := fun t => by
     rw [← add_apply, ← map_add, ← map_add, Prod.mk_sub_mk, Prod.mk_sub_mk,
       sub_zero, sub_zero, ckCauchyKernel_add_neg, map_smul, map_smul,
@@ -383,12 +368,11 @@ theorem cliffordCauchyTransform_add_neg (hn : 1 ≤ n) {C r : ℝ≥0}
   rw [integral_smul, integral_sub_left_eq_self (fun y => g y) volume x]
   congr 1
   have hrc : Continuous rr := by
-    have : Continuous fun y : EuclideanPoint n => ckSqNorm ((x₀, y) : ℝ × EuclideanPoint n) := by
-      unfold ckSqNorm euclideanSqNorm euclideanNormSq
-      fun_prop
-    exact this.rpow_const fun y => Or.inl (ckSqNorm_pos fun h => hx₀ (congrArg Prod.fst h)).ne'
+    exact (continuous_ckSqNorm.comp (by fun_prop : Continuous fun y : EuclideanPoint n =>
+      ((x₀, y) : ℝ × EuclideanPoint n))).rpow_const
+        fun y => Or.inl (ckSqNorm_pos fun h => hx₀ (congrArg Prod.fst h)).ne'
   set h : EuclideanPoint n → EuclideanCliffordCoordinates n := fun y =>
-    rr y • cliffordCoordMulCLM n (ckVectorCoordCLM n y) (u x) with hh
+    rr y • cliffordMulCoord n (ckVectorCoordCLM n y) (u x) with hh
   have hsplit : g = fun y => cauchySingularIntegrand u (x₀, x) y +
       (ball (0 : EuclideanPoint n) 1).indicator h y := by
     funext y
@@ -397,7 +381,7 @@ theorem cliffordCauchyTransform_add_neg (hn : 1 ≤ n) {C r : ℝ≥0}
       abel
     · simp only [g, h, cauchySingularIntegrand, indicator_of_notMem hb, sub_zero, add_zero, rr]
   have hhc : Continuous h :=
-    hrc.smul (((cliffordCoordMulCLM n).continuous.comp (ckVectorCoordCLM n).continuous).clm_apply
+    hrc.smul (((cliffordMulCoord n).continuous.comp (ckVectorCoordCLM n).continuous).clm_apply
       continuous_const)
   have hI2 : Integrable ((ball (0 : EuclideanPoint n) 1).indicator h) :=
     (integrable_indicator_iff measurableSet_ball).2
@@ -559,8 +543,8 @@ theorem exists_jump_inv_smul_cliffordCauchyTransform (hn : 1 ≤ n) {C r : ℝ�
   set c := (sphereMeasure (n + 1)).real univ
   have hc : c ≠ 0 := (sphereMeasure_real_univ_pos n.succ_pos).ne'
   have hco : ckCoordinates (fun q => c⁻¹ • cliffordCauchyTransform u q) =
-      fun q => c⁻¹ • ckCoordinates (cliffordCauchyTransform u) q := by
-    funext q; simp [ckCoordinates]
+      fun q => c⁻¹ • ckCoordinates (cliffordCauchyTransform u) q :=
+    ckCoordinates_smul _ _
   refine ⟨fun t => c⁻¹ • ((2⁻¹ * c) • u t - cliffordCauchySingular u ((0 : ℝ), t)),
     fun t => c⁻¹ • (-cliffordCauchySingular u ((0 : ℝ), t) - (2⁻¹ * c) • u t),
     fun t => ?_, fun t => ?_, fun t => ?_⟩
@@ -599,8 +583,8 @@ theorem eqOn_inv_smul_cliffordCauchyTransform_of_jump_eq (hn : 1 ≤ n)
     ((smoothCKMonogenicOnNhd_cliffordCauchyTransform huc' huc).mono
       (compl_subset_compl.2 (image_mono huK))).const_smul hZc.isClosed.isOpen_compl s
   have hco : ckCoordinates (fun q => s • cliffordCauchyTransform u q) =
-      fun q => s • ckCoordinates (cliffordCauchyTransform u) q := by
-    funext q; simp [ckCoordinates]
+      fun q => s • ckCoordinates (cliffordCauchyTransform u) q :=
+    ckCoordinates_smul _ _
   have hglim : Tendsto (ckCoordinates fun q => s • cliffordCauchyTransform u q)
       (cocompact _) (𝓝 0) := by
     have h := (tendsto_cliffordCauchyTransform_cocompact hn huc' huc).const_smul s
@@ -706,12 +690,9 @@ theorem exists_norm_cliffordCauchyTransform_le_one_add
     have := hC p hp
     rw [inv_pow, ← div_eq_mul_inv, le_div_iff₀ (pow_pos ha n), mul_comm]
     exact this
-  have h2 : (|p.1|⁻¹) ^ n ≤ (1 + ‖p‖) ^ n * (1 + |p.1|⁻¹) ^ n := by
-    have h3 : (|p.1|⁻¹) ^ n ≤ (1 + |p.1|⁻¹) ^ n :=
-      pow_le_pow_left₀ (by positivity) (by linarith) n
-    have h4 : 1 ≤ (1 + ‖p‖) ^ n := one_le_pow₀ (by linarith [norm_nonneg p])
-    calc (|p.1|⁻¹) ^ n ≤ 1 * (1 + |p.1|⁻¹) ^ n := by rw [one_mul]; exact h3
-      _ ≤ (1 + ‖p‖) ^ n * (1 + |p.1|⁻¹) ^ n := by gcongr
+  have h2 : (|p.1|⁻¹) ^ n ≤ (1 + ‖p‖) ^ n * (1 + |p.1|⁻¹) ^ n :=
+    (pow_le_pow_left₀ (by positivity) (by linarith) n).trans
+      (le_mul_of_one_le_left (by positivity) (one_le_pow₀ (by linarith [norm_nonneg p])))
   calc ‖𝔈 (cliffordCauchyTransform u p)‖ ≤ C * (|p.1|⁻¹) ^ n := h1
     _ ≤ C * ((1 + ‖p‖) ^ n * (1 + |p.1|⁻¹) ^ n) := mul_le_mul_of_nonneg_left h2 hC0
     _ = C * (1 + ‖p‖) ^ n * (1 + |p.1|⁻¹) ^ n := by ring

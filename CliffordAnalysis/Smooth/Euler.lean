@@ -22,7 +22,8 @@ The polynomial layer has `E = ∑ xᵢ ∂ᵢ`, `DX + XD = −2E − n`, `[E, X]
 * **Euler's identity** `E f(x) = λ f(x)` for `f` differentiable at `x` and positively
   homogeneous of real degree `λ` along the ray through `x` (`smoothEuler_eq_smul_of_homogeneous`)
   — the step the polynomial layer gets for free from `MvPolynomial.IsHomogeneous`, here for any
-  real, in particular negative, degree;
+  real, in particular negative, degree, through the derivative of `t ↦ g(t x)` at `t = 1`
+  (`DifferentiableAt.hasDerivAt_comp_smul_one`);
 * hence, for `f` monogenic at `x` and homogeneous of degree `λ`, `Γ f = −λ f` and
   `D(x f) = −(2λ + n) f` (`smoothAngular_eq_of_homogeneous`,
   `smoothDirac_smoothPosition_of_homogeneous`).
@@ -107,6 +108,14 @@ theorem cliffordCoordinates_smoothEuler_apply {f : EuclideanPoint n → Euclidea
   rw [map_smul, map_smul, ← cliffordCoordinates_apply,
     cliffordCoordinates_smoothPartial_apply i f x hf]
 
+/-- **The derivative along the ray**: for `g` differentiable at `x`, `t ↦ g(t x)` has derivative
+`Dg(x) x` at `t = 1`. -/
+theorem DifferentiableAt.hasDerivAt_comp_smul_one {E F : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {g : E → F} {x : E}
+    (hg : DifferentiableAt ℝ g x) : HasDerivAt (fun t : ℝ => g (t • x)) (fderiv ℝ g x x) 1 :=
+  hg.hasFDerivAt.comp_hasDerivAt_of_eq 1
+    (((hasDerivAt_id (1 : ℝ)).smul_const x).congr_deriv (one_smul ℝ x)) (by rw [one_smul])
+
 /-- **Euler's identity, locally**: if `f (t x) = t^λ f (x)` for `t` near `1` and `f` is
 differentiable at `x`, then `E f (x) = λ f (x)`.  Only the germ of `t ↦ f (t x)` at `t = 1` is
 used, so this is the form that applies on an open set. -/
@@ -118,12 +127,8 @@ theorem smoothEuler_eq_smul_of_eventually_homogeneous
   apply (euclideanCliffordCoordinateEquiv n).injective
   rw [cliffordCoordinates_smoothEuler_apply hf, map_smul]
   set c := cliffordCoordinates f
-  have hray : HasDerivAt (fun t : ℝ => t • x) x 1 := by
-    simpa using (hasDerivAt_id (1 : ℝ)).smul_const x
-  have h1 : HasDerivAt (fun t : ℝ => c (t • x)) (fderiv ℝ c x x) 1 := by
-    have hc : HasFDerivAt c (fderiv ℝ c x) ((1 : ℝ) • x) := by
-      rw [one_smul]; exact hf.hasFDerivAt
-    exact hc.comp_hasDerivAt (1 : ℝ) hray
+  have h1 : HasDerivAt (fun t : ℝ => c (t • x)) (fderiv ℝ c x x) 1 :=
+    DifferentiableAt.hasDerivAt_comp_smul_one hf
   have h2 : HasDerivAt (fun t : ℝ => t ^ lam • c x) ((lam * 1 ^ (lam - 1)) • c x) 1 :=
     (Real.hasDerivAt_rpow_const (Or.inl one_ne_zero)).smul_const (c x)
   have heq : (fun t : ℝ => c (t • x)) =ᶠ[nhds 1] fun t => t ^ lam • c x := by
@@ -342,9 +347,9 @@ theorem SmoothMonogenicOnNhd.smoothDirac_smoothPosition_eqOn (hf : SmoothMonogen
     (eventually_homogeneous_of_homogeneousOn hΩ hhom hx) (hf _ hx)
 
 /-- `D f` is smooth on an open set where `f` is. -/
-theorem CliffordSmoothOn.smoothDirac' {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+theorem CliffordSmoothOn.smoothDirac {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
     {Ω : Set (EuclideanPoint n)} (hf : CliffordSmoothOn f Ω) (hΩ : IsOpen Ω) :
-    CliffordSmoothOn (smoothDirac f) Ω := by
+    CliffordSmoothOn (CliffordAnalysis.smoothDirac f) Ω := by
   have h : ∀ s : Finset (Fin n), CliffordSmoothOn (fun x => ∑ i ∈ s,
       CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) •
         CliffordAnalysis.smoothPartial i f x) Ω := by

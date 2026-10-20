@@ -104,61 +104,18 @@ theorem exists_sum_fundamentalSolution_mul_approx_of_tendsto (hn : 2 ≤ n + 1) 
     ∃ (N : ℕ) (a : ℕ → 𝕏) (c : ℕ → 𝔸), (∀ k < N, a k ∈ U) ∧ ∀ x ∈ Q,
       ‖cliffordCoordinates f x -
         𝔈 (∑ k ∈ Finset.range N, fundamentalSolution (n + 1) (x - a k) * c k)‖ < ε := by
-  have hKo : IsOpen Kᶜ := hK.isClosed.isOpen_compl
-  -- the cutoff `ψ = 1 − φ`
-  obtain ⟨δ₁, hδ₁, -, φ, hφc, hφcpt, hφU, -, hφ1⟩ := exists_contDiff_cutoff hK hU hKU
-  set H := tsupport φ
-  have hH : IsCompact H := hφcpt.isCompact
-  have hKH : K ⊆ H := fun y hy => subset_tsupport φ (by
-    rw [Function.mem_support, hφ1 y (self_subset_thickening hδ₁ K hy)]; exact one_ne_zero)
-  have hψc := (contDiff_const (c := (1 : ℝ))).sub hφc
-  have hψ0 : ∀ y ∈ thickening δ₁ K, 1 - φ y = 0 := fun y hy => by rw [hφ1 y hy, sub_self]
-  have hψ1 : ∀ y ∉ H, 1 - φ y = 1 := fun y hy => by
-    rw [image_eq_zero_of_notMem_tsupport hy, sub_zero]
-  have hψK : tsupport (fun y => 1 - φ y) ⊆ Kᶜ := fun y hy hyK => by
-    refine (notMem_tsupport_iff_eventuallyEq.2 ?_) hy
-    filter_upwards [isOpen_thickening.mem_nhds (self_subset_thickening hδ₁ K hyK)] with z hz
-      using hψ0 z hz
-  -- `f` is smooth off `K`, and `ψ f` everywhere
-  obtain ⟨hfs, -⟩ := (smoothMonogenicOnNhd_iff_of_isOpen hKo).1
-    (smoothMonogenicOnNhd_of_cliffordContDiffOn_one hn hKo hf hD)
-  have hψf : CliffordSmoothOn (fun y => (1 - φ y) • f y) univ := by
-    rw [cliffordSmoothOn_iff]
-    exact (contDiff_infty.2 fun m => contDiff_cliffordCoordinates_smul_of_tsupport_subset hψc
-      hKo hψK (hfs.cliffordContDiffOn m)).contDiffOn
-  obtain ⟨Ψ, hΨdef⟩ : ∃ Ψ : 𝕏 → ℭ,
-      Ψ = cliffordCoordinates (smoothDirac fun y => (1 - φ y) • f y) := ⟨_, rfl⟩
-  have hΨc : Continuous Ψ := by
-    rw [hΨdef, ← continuousOn_univ]
-    exact (cliffordSmoothOn_iff.1 (hψf.smoothDirac isOpen_univ)).continuousOn
-  have hΨH : ∀ y ∉ H, Ψ y = 0 := fun y hy => by
-    have hev : (fun y => (1 - φ y) • f y) =ᶠ[𝓝 y] f := by
-      filter_upwards [hH.isClosed.isOpen_compl.mem_nhds hy] with z hz
-      rw [hψ1 z hz, one_smul]
-    rw [hΨdef, cliffordCoordinates_apply, smoothDirac_congr_of_eventuallyEq hev,
-      hD (fun h => hy (hKH h)), Pi.zero_apply, map_zero]
-  have hΨs : HasCompactSupport Ψ := HasCompactSupport.intro hH fun y hy => hΨH y hy
+  obtain ⟨H, Ψ, hH, hHU, hΨc, hΨH, hrep⟩ :=
+    exists_cliffordCoordinates_eq_integral_fundamentalSolution_mul hn hK hU hKU hf hD hlim
   -- `Q` is at a positive distance from `H ⊆ U`
-  have hQH : Q ⊆ Hᶜ := fun y hy hyH => hQU.ne_of_mem hy (hφU hyH) rfl
+  have hQH : Q ⊆ Hᶜ := fun y hy hyH => hQU.ne_of_mem hy (hHU hyH) rfl
   obtain ⟨δ, hδ, hδQ⟩ := hQ.exists_cthickening_subset_open hH.isClosed.isOpen_compl hQH
-  have hΨQ : ∀ y ∈ thickening δ Q, Ψ y = 0 := fun y hy =>
-    hΨH y (hδQ (thickening_subset_cthickening δ Q hy))
-  -- the representation on `Q`
-  have hrep : ∀ x ∈ Q, cliffordCoordinates f x =
-      ∫ y, 𝕄 (cliffordCoordinates (fundamentalSolution (n + 1)) (x - y)) (Ψ y) := fun x hx => by
-    rw [cliffordCoordinates_eq_integral_fundamentalSolution_mul_smoothDirac_of_isCompact hK hH
-      isOpen_thickening (self_subset_thickening hδ₁ K) (hψc.of_le (by simp)) hψ0 hψ1 hf hD hlim
-      (hQH hx)]
-    refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-    simp only [hΨdef, cliffordCoordinates_apply, cliffordMulCoord_apply]
+  have hΨQ : ∀ y ∈ thickening δ Q, Ψ y = 0 := fun y hy => image_eq_zero_of_notMem_tsupport
+    fun h => hδQ (thickening_subset_cthickening δ Q hy) (hΨH h)
   -- Riemann sums
-  obtain ⟨N, a, c, -, haS, happ⟩ :=
-    exists_sum_fundamentalSolution_mul_approx_of_integral hQ hδ hΨc hΨs hΨQ hε
-  have haH : ∀ k < N, a k ∈ H := fun k hk =>
-    closure_minimal (s := Function.support Ψ)
-      (fun y hy => by_contra fun hy' => (Function.mem_support.1 hy) (hΨH y hy')) hH.isClosed
-      (haS k hk)
-  exact ⟨N, a, c, fun k hk => hφU (haH k hk), fun x hx => by rw [hrep x hx]; exact happ x hx⟩
+  obtain ⟨N, a, c, -, haS, happ⟩ := exists_sum_fundamentalSolution_mul_approx_of_integral hQ hδ
+    hΨc (hH.of_isClosed_subset (isClosed_tsupport Ψ) hΨH) hΨQ hε
+  exact ⟨N, a, c, fun k hk => hHU (hΨH (haS k hk)), fun x hx => by
+    rw [hrep x fun h => hQH hx h]; exact happ x hx⟩
 
 /-- **Cauchy kernels approximate an indicatrix**, the right-hand version: for `K ⊆ U` compact in
 open, `Q` compact off `U`, and `u` right monogenic of class `C¹` off `K` with `u → 0` at

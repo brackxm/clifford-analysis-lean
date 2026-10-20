@@ -15,7 +15,7 @@ The twisted action composes in reverse in the row convention, `A_{st} = A_t A_s`
 (`pinMatrix_mul`, `pinOrthogonal_mul`), so `s ↦ A_s⁻¹` is a homomorphism (`pinHom`, `spinHom`). It is
 onto `O(n)` (`pinHom_surjective`, from `exists_pinOrthogonal_eq`), its restriction to `Spin(n)` has
 image the matrices of determinant `1` (`mem_range_spinHom`), and both kernels are `{±1}`
-(`mem_ker_pinHom`, `n ≥ 1`, and `mem_ker_spinHom`), from `Spherical/PinSurjective.lean` and
+(`mem_ker_pinHom`, `mem_ker_spinHom`), from `Spherical/PinSurjective.lean` and
 `Spherical/SpinKernel.lean`.
 
 See the reference key in `references.md`.
@@ -86,12 +86,12 @@ theorem pinHom_surjective : Function.Surjective (pinHom (n := n)) := fun A => by
   obtain ⟨s, -, -, -, hs, -⟩ := exists_pinOrthogonal_eq A⁻¹
   exact ⟨s, by rw [pinHom_apply, hs, inv_inv]⟩
 
-/-- The kernel of `Pin(n) → O(n)` is `{±1}`, `n ≥ 1`. -/
-theorem mem_ker_pinHom (hn : 0 < n) (s : pinGroup (euclideanQuadraticForm n)) :
+/-- The kernel of `Pin(n) → O(n)` is `{±1}`. -/
+theorem mem_ker_pinHom (s : pinGroup (euclideanQuadraticForm n)) :
     s ∈ (pinHom (n := n)).ker ↔
       (s : EuclideanCliffordAlgebra n) = 1 ∨ (s : EuclideanCliffordAlgebra n) = -1 := by
   rw [MonoidHom.mem_ker, pinHom_apply, inv_eq_one,
-    pinOrthogonal_eq_one_iff hn]
+    pinOrthogonal_eq_one_iff]
 
 /-- **`Pin(n)/{±1} ≅ O(n)`** [DSS92, I.1.10.2, p. 73] (`ker` is `{±1}` by `mem_ker_pinHom`). -/
 def pinQuotientEquiv :

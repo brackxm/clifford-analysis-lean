@@ -54,11 +54,11 @@ turns `|y − x|^{1−m}/(1 − m)` into `ω_{m+1} E(y − x)`, `E(x) = x̄/(ω_
 
 ## Not covered
 
-The normal convergence is proved in one variable at a time, in the variable that enters `qₖ` as
-its first argument: `u` for (13.2), `y` for (13.4). The source asserts it in `|u| |y| > 1`
-(resp. `< 1`) without naming the variables; the bound of `qₖ(v, w)` uniform in `w` on compact sets
-that the other variable needs is not in the library. The forms (13.1) and (13.3) through the
-Gegenbauer polynomials are not formalized.
+The normal convergence is proved here in one variable at a time, in the variable that enters `qₖ` as
+its first argument: `u` for (13.2), `y` for (13.4). The source asserts it in `|u| |y| > 1` (resp. `<
+1`) without naming the variables; jointly in `(y, u)`, through the bound of `qₖ(v, w)` uniform in
+`w`, it is `AnalyticFunctional/SphericalKernelConvergence.lean`. The forms (13.1) and (13.3) through
+the Gegenbauer polynomials are `AnalyticFunctional/SphericalKernelGegenbauer.lean`.
 
 See the reference key in `references.md`.
 -/

@@ -67,10 +67,11 @@ from the Gaussian pairing, where `∂_{x_j} − x_j` is adjoint to `∂_{x_j}`, 
 The decomposition `f = ∑_{(k)} Π_{(k)} f` of Theorem 2.2.1, the completeness of the `M_{(k)}` in
 `L₂(S; V)`, is `Spherical/PolyaxialCompleteness.lean` for two blocks and
 `Spherical/PolyaxialHilbertSum.lean` for any number; the integral representation (2.2)–(2.5) of the
-projections `P^σ_{(k)}`, `Π_{(k)}` is not formalized here. Lemma 2.3.1 (`L₂(Ω; V) = ∑ Π_{(k)}`),
-Lemma 2.3.2 (`Π_{(k)}` commuting with `∂_{r_j}`, `R_j`, `Γ_{ω_j}`, `Ω_j`) and Theorem 2.3.3 (the
-locally uniformly convergent Laurent expansion of a polyaxially monogenic function, pp. 235–238) are
-built on those projections and are not formalized.
+projections `P^σ_{(k)}`, `Π_{(k)}` is `Harmonic/PolySphereSignKernel.lean`. Lemma 2.3.1 (`L₂(Ω; V) = ∑ Π_{(k)}`),
+Lemma 2.3.2 (`Π_{(k)}` commuting with `∂_{r_j}`, `R_j`, `Γ_{ω_j}`, `Ω_j`) are
+`Spherical/PolyaxialProjection.lean` and `Spherical/PolySphereRadialProjection.lean` for
+polynomials, and Theorem 2.3.3 (pp. 237–238) on a ball about the origin is
+`Polyaxial/Expansion.lean`.
 
 See the reference key in `references.md`.
 -/
@@ -86,17 +87,6 @@ variable {n : ℕ}
 
 /-! ## The Gaussian pairing, one block at a time -/
 
-/-- Realization turns coordinate multiplication into multiplication by the coordinate. -/
-private theorem realize_coordMul (i : Fin n) (P : CliffordPolynomial n) (x : EuclideanPoint n) :
-    cliffordPolynomialRealize n (polynomialCoordinateMultiplication i P) x =
-      x i • cliffordPolynomialRealize n P x := by
-  induction P using TensorProduct.inductionOn with
-  | tmul a p =>
-      rw [show (a ⊗ₜ[ℝ] p : CliffordPolynomial n) = CliffordPolynomial.tmul a p from rfl,
-        polynomialCoordinateMultiplication_tmul, cliffordPolynomialRealize_tmul,
-        cliffordPolynomialRealize_tmul, MvPolynomial.eval_mul, MvPolynomial.eval_X, mul_smul]
-  | add P Q hP hQ => simp only [map_add, Pi.add_apply, hP, hQ, smul_add]
-
 /-- Conjugating `(∂_{x_S} − x_S) P` pointwise, one coordinate of the block at a time. -/
 theorem cliffordConj_realize_blockDirac_sub_blockPosition (S : Finset (Fin n))
     (P : CliffordPolynomial n) (x : EuclideanPoint n) :
@@ -108,7 +98,7 @@ theorem cliffordConj_realize_blockDirac_sub_blockPosition (S : Finset (Fin n))
     Finset.sum_apply, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_sub, Pi.sub_apply, cliffordPolynomialRealize_clifford_smul,
-    cliffordPolynomialRealize_clifford_smul, Pi.smul_apply, Pi.smul_apply, realize_coordMul,
+    cliffordPolynomialRealize_clifford_smul, Pi.smul_apply, Pi.smul_apply, cliffordPolynomialRealize_polynomialCoordinateMultiplication,
     smul_eq_mul, smul_eq_mul, map_sub, cliffordConj_mul, cliffordConj_mul, cliffordConj_generator,
     map_smul, mul_neg, mul_neg, smul_mul_assoc, sub_eq_add_neg, neg_neg]
 
@@ -287,7 +277,7 @@ end Pieces
 /-! ## Definiteness, and `M^σ_{(k)} ∩ M^τ_{(k)} = {0}` -/
 
 /-- The coordinates of `x ↦ P̄(x) Q(x)` are continuous. -/
-private theorem continuous_conjMul (P Q : CliffordPolynomial n) :
+theorem continuous_coordinates_conj_mul_realize (P Q : CliffordPolynomial n) :
     Continuous fun x => euclideanCliffordCoordinateEquiv n
       (cliffordConj (cliffordPolynomialRealize n P x) * cliffordPolynomialRealize n Q x) := by
   have hmul : Continuous (cliffordCoordinateMul (n := n)) :=
@@ -301,42 +291,33 @@ private theorem continuous_conjMul (P Q : CliffordPolynomial n) :
   refine ((hmul.comp hconj).clm_apply hQ).congr fun x => ?_
   simp
 
-/-- The scalar part, on coordinates, as a continuous functional. -/
-private def scalarCoordCLM (n : ℕ) : EuclideanCliffordCoordinates n →L[ℝ] ℝ :=
-  LinearMap.toContinuousLinearMap
-    (cliffordScalarCoord n ∘ₗ (euclideanCliffordCoordinateEquiv n).symm.toLinearMap)
-
-private theorem scalarCoordCLM_apply (a : EuclideanCliffordAlgebra n) :
-    scalarCoordCLM n (euclideanCliffordCoordinateEquiv n a) = cliffordScalarCoord n a := by
-  simp [scalarCoordCLM]
-
 /-- The scalar part of `⟨F, F⟩` is `∫ [F̄ F]₀ e^{−|x|²/2} dx`. -/
 theorem cliffordScalarCoord_hermiteInner_self_eq_integral (F : CliffordPolynomial n) :
     cliffordScalarCoord n (hermiteInner F F) =
       ∫ x, gaussian x * cliffordScalarCoord n
         (cliffordConj (cliffordPolynomialRealize n F x) * cliffordPolynomialRealize n F x) := by
-  have h := (scalarCoordCLM n).integral_comp_comm (integrable_gaussianTerm 1 F 1 F)
-  rw [hermiteInner_eq, ← scalarCoordCLM_apply, LinearEquiv.apply_symm_apply, ← h]
+  have h := (scalarCoordL n).integral_comp_comm (integrable_gaussianTerm 1 F 1 F)
+  rw [hermiteInner_eq, ← scalarCoordL_apply, LinearEquiv.apply_symm_apply, ← h]
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  simp [gaussianTerm, scalarCoordCLM_apply, map_smul, smul_eq_mul]
+  simp [gaussianTerm, scalarCoordL_apply, map_smul, smul_eq_mul]
 
 /-- **The Gaussian pairing is definite**: `[⟨F, F⟩]₀ = 0` only for `F = 0`. -/
 theorem eq_zero_of_cliffordScalarCoord_hermiteInner_self {F : CliffordPolynomial n}
     (h : cliffordScalarCoord n (hermiteInner F F) = 0) : F = 0 := by
   set g : EuclideanPoint n → ℝ := fun x => gaussian x * cliffordScalarCoord n
     (cliffordConj (cliffordPolynomialRealize n F x) * cliffordPolynomialRealize n F x) with hg
-  have hgL : ∀ x, g x = scalarCoordCLM n (gaussianTerm 1 F 1 F x) := by
+  have hgL : ∀ x, g x = scalarCoordL n (gaussianTerm 1 F 1 F x) := by
     intro x
-    simp [hg, gaussianTerm, scalarCoordCLM_apply, map_smul, smul_eq_mul]
+    simp [hg, gaussianTerm, scalarCoordL_apply, map_smul, smul_eq_mul]
   have hnn : ∀ x, 0 ≤ g x := fun x =>
     mul_nonneg (gaussian_pos x).le (cliffordScalarCoord_cliffordConj_mul_self_nonneg _)
-  have hint : Integrable g := ((scalarCoordCLM n).integrable_comp
+  have hint : Integrable g := ((scalarCoordL n).integrable_comp
     (integrable_gaussianTerm 1 F 1 F)).congr (ae_of_all _ fun x => (hgL x).symm)
   have hcont : Continuous g := by
     have hs : Continuous fun x => cliffordScalarCoord n
         (cliffordConj (cliffordPolynomialRealize n F x) * cliffordPolynomialRealize n F x) :=
-      ((scalarCoordCLM n).continuous.comp (continuous_conjMul F F)).congr fun x => by
-        simp [scalarCoordCLM_apply]
+      ((scalarCoordL n).continuous.comp (continuous_coordinates_conj_mul_realize F F)).congr
+        fun x => by simp [scalarCoordL_apply]
     exact (contDiff_gaussian.continuous).mul hs
   rw [cliffordScalarCoord_hermiteInner_self_eq_integral] at h
   have hae := (integral_eq_zero_iff_of_nonneg hnn hint).1 h
@@ -369,7 +350,7 @@ def blockScale (S : Finset (Fin n)) (t : ℝ) (x : EuclideanPoint n) : Euclidean
 
 /-- The coefficients of the scalar block Euler operator `∑_{i ∈ S} xᵢ ∂ᵢ`:
 the coefficient of `x^α` is multiplied by `∑_{i ∈ S} αᵢ`. -/
-private theorem coeff_sum_X_mul_pderiv (S : Finset (Fin n)) (p : MvPolynomial (Fin n) ℝ)
+theorem coeff_sum_X_mul_pderiv (S : Finset (Fin n)) (p : MvPolynomial (Fin n) ℝ)
     (α : Fin n →₀ ℕ) :
     (∑ i ∈ S, MvPolynomial.X i * MvPolynomial.pderiv i p).coeff α =
       (∑ i ∈ S, (α i : ℝ)) * p.coeff α := by
@@ -405,7 +386,7 @@ private theorem eval_blockScale_of_support (S : Finset (Fin n)) {p : MvPolynomia
   ring
 
 /-- The coordinate polynomials of `E_S F` are the scalar `∑_{i ∈ S} xᵢ ∂ᵢ` of those of `F`. -/
-private theorem coordinate_blockEuler (S : Finset (Fin n)) (F : CliffordPolynomial n)
+theorem cliffordPolynomialCoordinate_blockEuler (S : Finset (Fin n)) (F : CliffordPolynomial n)
     (s : Finset (Fin n)) :
     cliffordPolynomialCoordinate n (blockEuler S F) s =
       ∑ i ∈ S, MvPolynomial.X i * MvPolynomial.pderiv i (cliffordPolynomialCoordinate n F s) := by
@@ -435,7 +416,7 @@ theorem cliffordPolynomialRealize_blockScale_of_blockEuler (S : Finset (Fin n))
     euclideanCliffordCoordinateEquiv_cliffordPolynomialRealize, smul_eq_mul]
   have hs : ∑ i ∈ S, MvPolynomial.X i * MvPolynomial.pderiv i
       (cliffordPolynomialCoordinate n F s) = (d : ℝ) • cliffordPolynomialCoordinate n F s := by
-    rw [← coordinate_blockEuler, hE, map_smul, Pi.smul_apply]
+    rw [← cliffordPolynomialCoordinate_blockEuler, hE, map_smul, Pi.smul_apply]
   refine eval_blockScale_of_support S (fun α hα => ?_) t x
   have hc := congrArg (fun q : MvPolynomial (Fin n) ℝ => q.coeff α) hs
   rw [coeff_sum_X_mul_pderiv, MvPolynomial.coeff_smul, smul_eq_mul] at hc
@@ -664,7 +645,7 @@ theorem hermiteInner_eq_smul_biSphereInner (ha : 0 < a) (hb : 0 < b)
     rwa [gaussianRadialFactor_add_add] at h
   -- Fubini on the product of spheres
   have hcont : Continuous fun p : unitSphere a × unitSphere b => H (biSpherePoint p) :=
-    (continuous_conjMul P Q).comp continuous_biSpherePoint
+    (continuous_coordinates_conj_mul_realize P Q).comp continuous_biSpherePoint
   have h4 : ∫ p, H (biSpherePoint p) ∂biSphereMeasure a b =
       ∫ ω₁, G (euclideanSpaceEquiv a ω₁) ∂sphereMeasure a := by
     rw [biSphereMeasure, integral_prod _ (hcont.integrable_of_hasCompactSupport
@@ -724,7 +705,7 @@ theorem biSphereInner_biSphereRestrict_sum {ι κ : Type*} (I : Finset ι) (K : 
       ∑ i ∈ I, ∑ j ∈ K, biSphereInner (biSphereRestrict (F i)) (biSphereRestrict (G j)) := by
   have hint : ∀ i j, Integrable (fun p => euclideanCliffordCoordinateEquiv (a + b)
       (cliffordConj (biSphereRestrict (F i) p) * biSphereRestrict (G j) p)) (biSphereMeasure a b) :=
-    fun i j => ((continuous_conjMul (F i) (G j)).comp
+    fun i j => ((continuous_coordinates_conj_mul_realize (F i) (G j)).comp
       continuous_biSpherePoint).integrable_of_hasCompactSupport
         (HasCompactSupport.of_compactSpace _)
   have hpt : ∀ p, euclideanCliffordCoordinateEquiv (a + b)
@@ -763,14 +744,15 @@ theorem biSphereRestrict_eq_zero_of_biSphereInner_self {F : CliffordPolynomial (
     biSphereRestrict F = 0 := by
   set g : unitSphere a × unitSphere b → ℝ := fun p => cliffordScalarCoord (a + b)
     (cliffordConj (biSphereRestrict F p) * biSphereRestrict F p) with hg
-  have hcF := (continuous_conjMul F F).comp (continuous_biSpherePoint (a := a) (b := b))
-  have hgL : g = fun p => scalarCoordCLM (a + b) (euclideanCliffordCoordinateEquiv (a + b)
+  have hcF := (continuous_coordinates_conj_mul_realize F F).comp
+    (continuous_biSpherePoint (a := a) (b := b))
+  have hgL : g = fun p => scalarCoordL (a + b) (euclideanCliffordCoordinateEquiv (a + b)
       (cliffordConj (biSphereRestrict F p) * biSphereRestrict F p)) := by
     funext p
-    rw [scalarCoordCLM_apply]
+    rw [scalarCoordL_apply]
   have hcont : Continuous g := by
     rw [hgL]
-    exact (scalarCoordCLM (a + b)).continuous.comp hcF
+    exact (scalarCoordL (a + b)).continuous.comp hcF
   have hint : Integrable g (biSphereMeasure a b) :=
     hcont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hnn : ∀ p, 0 ≤ g p := fun p => cliffordScalarCoord_cliffordConj_mul_self_nonneg _
@@ -779,8 +761,8 @@ theorem biSphereRestrict_eq_zero_of_biSphereInner_self {F : CliffordPolynomial (
     have hi : Integrable (fun p => euclideanCliffordCoordinateEquiv (a + b)
         (cliffordConj (biSphereRestrict F p) * biSphereRestrict F p)) (biSphereMeasure a b) :=
       hcF.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-    rw [biSphereInner, ← scalarCoordCLM_apply, LinearEquiv.apply_symm_apply, hgL]
-    exact ((scalarCoordCLM (a + b)).integral_comp_comm hi).symm
+    rw [biSphereInner, ← scalarCoordL_apply, LinearEquiv.apply_symm_apply, hgL]
+    exact ((scalarCoordL (a + b)).integral_comp_comm hi).symm
   rw [hI] at h
   have hae := (integral_eq_zero_iff_of_nonneg hnn hint).1 h
   have heq := (hcont.ae_eq_iff_eq (biSphereMeasure a b) continuous_const).1 hae

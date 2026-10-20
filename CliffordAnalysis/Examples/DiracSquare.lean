@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
+import CliffordAnalysis.Polynomial.Position
 import CliffordAnalysis.Smooth.Laplacian
 
 /-!
@@ -36,32 +37,23 @@ namespace CliffordAnalysis
 
 namespace Examples
 
-/-- The `i`th Euclidean Clifford generator `eᵢ` in `n` spatial variables. -/
-abbrev gen' (n : ℕ) (i : Fin n) : EuclideanCliffordAlgebra n :=
-  CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i)
-
 /-- The degree-one Clifford polynomial `e₁ x₀ + e₀ x₁` in two spatial
 variables. -/
 def mixedDegreeOne : CliffordPolynomial 2 :=
-  CliffordPolynomial.tmul (gen' 2 1) (MvPolynomial.X 0) +
-    CliffordPolynomial.tmul (gen' 2 0) (MvPolynomial.X 1)
+  CliffordPolynomial.tmul (euclideanCliffordGenerator (1 : Fin 2)) (MvPolynomial.X 0) +
+    CliffordPolynomial.tmul (euclideanCliffordGenerator (0 : Fin 2)) (MvPolynomial.X 1)
 
 /-- **`e₁ x₀ + e₀ x₁` is monogenic.**  The Dirac derivative is
 `e₀ e₁ + e₁ e₀`, which vanishes because distinct Euclidean Clifford generators
 anticommute.  Unlike the constant monogenics this is not a `rfl` fact: the
-proof consumes `CliffordFrame.gen_anticommute`. -/
+proof consumes `euclideanCliffordGenerator_anticommute`. -/
 theorem polynomialMonogenic_mixedDegreeOne :
     PolynomialMonogenic mixedDegreeOne := by
-  rw [PolynomialMonogenic, mixedDegreeOne, polynomialDirac_add,
-    polynomialDirac_tmul_X, polynomialDirac_tmul_X,
-    show CliffordPolynomial.ofClifford (gen' 2 0 * gen' 2 1) +
-        CliffordPolynomial.ofClifford (gen' 2 1 * gen' 2 0) =
-        CliffordPolynomial.ofClifford
-          (gen' 2 0 * gen' 2 1 + gen' 2 1 * gen' 2 0) from
-      (TensorProduct.add_tmul _ _ _).symm,
-    show gen' 2 0 * gen' 2 1 + gen' 2 1 * gen' 2 0 = 0 from
-      (standardCliffordFrame 2).gen_anticommute (by decide)]
-  exact CliffordPolynomial.ofClifford_zero
+  rw [PolynomialMonogenic, mixedDegreeOne, polynomialDirac_add, polynomialDirac_tmul_X,
+    polynomialDirac_tmul_X, CliffordPolynomial.ofClifford, CliffordPolynomial.ofClifford,
+    CliffordPolynomial.tmul, CliffordPolynomial.tmul, ← TensorProduct.add_tmul]
+  exact (congrArg (TensorProduct.tmul ℝ · (1 : MvPolynomial (Fin 2) ℝ))
+    (euclideanCliffordGenerator_anticommute (by decide))).trans (TensorProduct.zero_tmul _ _)
 
 /-- Monogenic implies harmonic, in the polynomial layer. -/
 theorem polynomialHarmonic_mixedDegreeOne :

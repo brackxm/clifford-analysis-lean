@@ -99,7 +99,7 @@ theorem gegenbauerRise_succ (y : ℝ) (j : ℕ) :
   rw [gegenbauerRise, prod_range_succ]; rfl
 
 /-- `ρ(y, j + 1) = y ρ(y + 2, j)`. -/
-theorem gegenbauerRise_succ' (y : ℝ) (j : ℕ) :
+theorem gegenbauerRise_succ_left (y : ℝ) (j : ℕ) :
     gegenbauerRise y (j + 1) = y * gegenbauerRise (y + 2) j := by
   rw [gegenbauerRise, prod_range_succ', gegenbauerRise]
   simp only [CharP.cast_eq_zero, mul_zero, add_zero]
@@ -160,7 +160,7 @@ theorem gegenbauerOddCoeff_eq (α : ℝ) (N p i : ℕ) :
   simp only [gegenbauerOddCoeff, gegenbauerEvenCoeff]
   have e1 : gegenbauerRise (2 * α + 2 * p + 2) (p + 1) =
       (2 * α + 2 * p + 2) * gegenbauerRise (2 * (α + 1) + 2 * p + 2) p := by
-    rw [gegenbauerRise_succ']; congr 2; ring
+    rw [gegenbauerRise_succ_left]; congr 2; ring
   have e2 : gegenbauerRise (2 * (α + 1) + 2 * p + N) (i + 1) =
       gegenbauerRise (2 * α + 2 * p + N + 2) i * (2 * α + 2 * p + N + 2 + 2 * i) := by
     rw [gegenbauerRise_succ]; congr 2 <;> ring
@@ -193,7 +193,7 @@ theorem gegenbauerEvenCoeff_succ_succ (α : ℝ) (N p i : ℕ) :
       gegenbauerRise (2 * (α + 1) + 2 * p + 2) (p + 1) := by congr 1; push_cast; ring
   have e2 : gegenbauerRise (2 * α + 2 * ((p + 1 : ℕ) : ℝ) + N) (i + 1) =
       (2 * α + 2 * p + 2 + N) * gegenbauerRise (2 * (α + 1) + 2 * p + N + 2) i := by
-    rw [gegenbauerRise_succ']; congr 1
+    rw [gegenbauerRise_succ_left]; congr 1
     · push_cast; ring
     · congr 1; push_cast; ring
   have e3 : gegenbauerRise (2 * (α + 1) + 2 * p + N + 2) (i + 1) =
@@ -543,7 +543,7 @@ theorem polynomialDirac_gegenbauerOddSum (α : ℝ) (p : ℕ) :
   simp only [gegenbauerOddCoeff, gegenbauerEvenCoeff]
   have e1 : gegenbauerRise (2 * α + 2 * p + 2) (p + 1) =
       (2 * α + 2 * p + 2) * gegenbauerRise (2 * (α + 1) + 2 * p + 2) p := by
-    rw [gegenbauerRise_succ']; congr 2; ring
+    rw [gegenbauerRise_succ_left]; congr 2; ring
   have e3 : gegenbauerRise (2 * (α + 1) + 2 * p + ((n + 2 * k : ℕ) : ℝ)) i =
       gegenbauerRise (2 * α + 2 * p + ((n + 2 * k : ℕ) : ℝ) + 2) i := by congr 1; ring
   have hc := hermiteCoeff_succ_k_mul_hermiteFactor (n + 2 * k) 0 p i
@@ -575,7 +575,7 @@ theorem polynomialDirac_gegenbauerEvenSum_succ (α : ℝ) (p : ℕ) :
   have e2 : gegenbauerRise (2 * α + 2 * ((p + 1 : ℕ) : ℝ) + ((n + 2 * k : ℕ) : ℝ)) (i + 1) =
       (2 * α + 2 * p + 2 + ((n + 2 * k : ℕ) : ℝ)) *
         gegenbauerRise (2 * (α + 1) + 2 * p + ((n + 2 * k : ℕ) : ℝ) + 2) i := by
-    rw [gegenbauerRise_succ']; congr 1
+    rw [gegenbauerRise_succ_left]; congr 1
     · push_cast; ring
     · congr 1; push_cast; ring
   have hc := hermiteCoeff_succ_succ_mul (n + 2 * k) 0 p i

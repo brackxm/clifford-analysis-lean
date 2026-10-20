@@ -17,12 +17,14 @@ convolution with `R^{(α)} = F⁻¹(−iy)^α` (5.4), and the distribution `(−
 
 with `ρ = |y|`, `1^α = e^{2lπiα}` and `(−1)^α = e^{(2l'+1)πiα}`, `l, l' ∈ ℤ` (p. 349). This module
 treats the symbol pointwise, at `y ≠ 0`, in the complexified Clifford algebra `ℂ ⊗ Cl_{0,n}`; the
-distributions `ρ^α`, their residues (5.8), (5.10) and the continuation through the poles are not
-formalized.
+distributions `ρ^α`, their continuation and residues (5.8), (5.10) are
+`Spherical/RadialPowerResidues.lean`, `Spherical/RadialPowerResidueLaplacianIterate.lean` and
+`Harmonic/RieszSymbolResidues.lean`.
 
 * `rieszF_add`, `rieszG_add` — the source's computation on pp. 352–353:
   `F(α)F(β) + G(α)G(β) = ½(1^α 1^β + (−1)^α (−1)^β) = F(α + β)` and
-  `F(α)G(β) + G(α)F(β) = G(α + β)` (`rieszF_mul_add_rieszG_mul`, `rieszF_mul_add_rieszG_mul'`).
+  `F(α)G(β) + G(α)F(β) = G(α + β)` (`rieszF_mul_add_rieszG_mul`,
+  `rieszF_mul_rieszG_add_rieszG_mul_rieszF`).
 * `rieszF_eq_zero_iff`, `rieszG_eq_zero_iff` — for one branch `l = l'`, `F(α) = 0` exactly at the
   odd integers and `G(α) = 0` exactly at the even ones [DSS92, III.5.2, p. 351].
 * `rieszSymbol_mul` — **the law (5.5)** `(−iy)^α (−iy)^β = (−iy)^{α+β}` at `y ≠ 0`
@@ -114,7 +116,7 @@ theorem rieszF_mul_add_rieszG_mul (a b : ℤ) (α β : ℂ) :
   ring
 
 /-- **`F(α)G(β) + G(α)F(β) = ½(1^α 1^β − (−1)^α (−1)^β)`** [DSS92, III.5.2, p. 353]. -/
-theorem rieszF_mul_add_rieszG_mul' (a b : ℤ) (α β : ℂ) :
+theorem rieszF_mul_rieszG_add_rieszG_mul_rieszF (a b : ℤ) (α β : ℂ) :
     rieszF a b α * rieszG a b β + rieszG a b α * rieszF a b β =
       (branchOnePow a α * branchOnePow a β - branchNegOnePow b α * branchNegOnePow b β) / 2 := by
   unfold rieszF rieszG
@@ -130,7 +132,7 @@ theorem rieszF_add (a b : ℤ) (α β : ℂ) :
 branches for all exponents. -/
 theorem rieszG_add (a b : ℤ) (α β : ℂ) :
     rieszG a b (α + β) = rieszF a b α * rieszG a b β + rieszG a b α * rieszF a b β := by
-  rw [rieszF_mul_add_rieszG_mul', rieszG, branchOnePow_add, branchNegOnePow_add]
+  rw [rieszF_mul_rieszG_add_rieszG_mul_rieszF, rieszG, branchOnePow_add, branchNegOnePow_add]
 
 @[simp] theorem rieszF_zero (a b : ℤ) : rieszF a b 0 = 1 := by
   simp [rieszF, branchOnePow_zero, branchNegOnePow_zero]

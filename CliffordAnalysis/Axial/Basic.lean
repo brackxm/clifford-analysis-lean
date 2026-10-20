@@ -186,6 +186,14 @@ theorem axialRadialDeriv_eq_of_hasDerivAt {g : ℝ × ℝ → ℝ} {t s v : ℝ}
     axialRadialDeriv g (t, s) = v :=
   (hasDerivAt_axialRadialDeriv hg).unique h
 
+theorem axialTimeDeriv_zero : axialTimeDeriv (fun _ : ℝ × ℝ => (0 : ℝ)) = fun _ => 0 := by
+  funext q
+  simp [axialTimeDeriv]
+
+theorem axialRadialDeriv_zero : axialRadialDeriv (fun _ : ℝ × ℝ => (0 : ℝ)) = fun _ => 0 := by
+  funext q
+  simp [axialRadialDeriv]
+
 /-! ### The smooth `(n+1)`-variable model -/
 
 /-- The coordinate representation of a Clifford-valued function of `(x₀, x)`. -/

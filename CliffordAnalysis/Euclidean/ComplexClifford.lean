@@ -199,11 +199,11 @@ theorem exists_complexCliffordGen (m : ℕ) :
       intro i
       induction i using Fin.addCases with
       | left i =>
-        simp [G, Fin.append_left, ← mul_kronecker_mul, hsq, pauliZ_mul_self, neg_kronecker']
+        simp [G, Fin.append_left, ← mul_kronecker_mul, hsq, pauliZ_mul_self, neg_kronecker]
       | right i =>
         fin_cases i <;>
           simp [G, Fin.append_right, ← mul_kronecker_mul, pauliX_mul_self, pauliJ_mul_self,
-            kronecker_neg', smul_smul]
+            kronecker_neg, smul_smul]
     have hGanti : ∀ i j, i ≠ j → G i * G j = -(G j * G i) := by
       intro i j hij
       induction i using Fin.addCases with
@@ -212,31 +212,31 @@ theorem exists_complexCliffordGen (m : ℕ) :
         | left j =>
           have hij' : i ≠ j := fun h => hij (by rw [h])
           simp [G, Fin.append_left, ← mul_kronecker_mul, hanti i j hij', pauliZ_mul_self,
-            neg_kronecker']
+            neg_kronecker]
         | right j =>
           fin_cases j <;>
             simp [G, Fin.append_left, Fin.append_right, ← mul_kronecker_mul, pauliZ_mul_pauliX,
-              pauliX_mul_pauliZ, pauliZ_mul_pauliJ, pauliJ_mul_pauliZ, kronecker_neg']
+              pauliX_mul_pauliZ, pauliZ_mul_pauliJ, pauliJ_mul_pauliZ, kronecker_neg]
       | right i =>
         induction j using Fin.addCases with
         | left j =>
           fin_cases i <;>
             simp [G, Fin.append_left, Fin.append_right, ← mul_kronecker_mul, pauliZ_mul_pauliX,
-              pauliX_mul_pauliZ, pauliZ_mul_pauliJ, pauliJ_mul_pauliZ, kronecker_neg']
+              pauliX_mul_pauliZ, pauliZ_mul_pauliJ, pauliJ_mul_pauliZ, kronecker_neg]
         | right j =>
           fin_cases i <;> fin_cases j <;> first | exact absurd rfl hij |
             simp [G, Fin.append_right, ← mul_kronecker_mul, pauliX_mul_pauliJ, pauliJ_mul_pauliX,
-              kronecker_neg']
+              kronecker_neg]
     have hGskew : ∀ i, (G i)ᴴ = -G i := by
       intro i
       induction i using Fin.addCases with
       | left i =>
         simp [G, Fin.append_left, conjTranspose_kronecker, hskew, pauliZ_conjTranspose,
-          neg_kronecker']
+          neg_kronecker]
       | right i =>
         fin_cases i <;>
           simp [G, Fin.append_right, conjTranspose_kronecker, pauliX_conjTranspose,
-            pauliJ_conjTranspose, kronecker_neg', conjTranspose_smul]
+            pauliJ_conjTranspose, kronecker_neg, conjTranspose_smul]
     let e : Fin (2 ^ m) × Fin 2 ≃ Fin (2 ^ (m + 1)) :=
       Fintype.equivFinOfCardEq (by simp [pow_succ])
     refine ⟨fun i => Matrix.reindexAlgEquiv ℂ ℂ e (G i), fun i => ?_, fun i j hij => ?_,

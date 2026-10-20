@@ -60,13 +60,6 @@ abbrev gen₂ (i : Fin 2) : EuclideanCliffordAlgebra 2 :=
 
 /-! ### Nontriviality of `Cl_{0,2}` and of `e₀ e₁` -/
 
-/-- The Euclidean Clifford algebra is nontrivial: its canonical basis has an
-`∅` vector, equal to `1`. -/
-theorem euclideanCliffordAlgebra_one_ne_zero (n : ℕ) :
-    (1 : EuclideanCliffordAlgebra n) ≠ 0 := by
-  rw [← euclideanCliffordBasis_empty n]
-  exact (euclideanCliffordBasis n).ne_zero ∅
-
 /-- The bivector `e₀ e₁` is nonzero.  If it vanished then multiplying by `e₀`
 would force `e₁ = 0`, and then `e₁² = -1` would collapse the algebra. -/
 theorem gen₂_mul_gen₂_ne_zero : gen₂ 0 * gen₂ 1 ≠ 0 := by
@@ -77,7 +70,7 @@ theorem gen₂_mul_gen₂_ne_zero : gen₂ 0 * gen₂ 1 ≠ 0 := by
     neg_one_mul, neg_eq_zero] at h1
   have h2 : gen₂ 1 * gen₂ 1 = -1 := (standardCliffordFrame 2).gen_sq 1
   rw [h1, mul_zero] at h2
-  exact euclideanCliffordAlgebra_one_ne_zero 2 (neg_eq_zero.mp h2.symm)
+  exact euclideanClifford_one_ne_zero (neg_eq_zero.mp h2.symm)
 
 /-! ### Evaluation of CK polynomials at a point -/
 

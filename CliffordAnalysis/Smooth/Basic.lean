@@ -8,6 +8,7 @@ import CliffordAnalysis.Euclidean.Basis
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.LinearAlgebra.Finsupp.Pi
+import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # Smooth Euclidean Clifford-valued functions
@@ -39,6 +40,17 @@ def euclideanCliffordCoordinateEquiv (n : ℕ) :
     EuclideanCliffordAlgebra n ≃ₗ[ℝ] EuclideanCliffordCoordinates n :=
   (euclideanCliffordBasis n).repr ≪≫ₗ
     Finsupp.linearEquivFunOnFinite ℝ ℝ (Finset (Fin n))
+
+/-- The vector `y ∈ ℝⁿ` as an element of the Clifford algebra, in coordinates, as a continuous
+linear map. -/
+def ckVectorCoordCLM (n : ℕ) : EuclideanPoint n →L[ℝ] EuclideanCliffordCoordinates n :=
+  LinearMap.toContinuousLinearMap
+    ((euclideanCliffordCoordinateEquiv n).toLinearMap ∘ₗ
+      CliffordAlgebra.ι (euclideanQuadraticForm n))
+
+theorem ckVectorCoordCLM_apply {n : ℕ} (y : EuclideanPoint n) :
+    ckVectorCoordCLM n y =
+      euclideanCliffordCoordinateEquiv n (CliffordAlgebra.ι (euclideanQuadraticForm n) y) := rfl
 
 /-- A Clifford-valued Euclidean function is smooth when its canonical finite coordinate
 representation is smooth. -/

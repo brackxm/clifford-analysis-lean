@@ -44,10 +44,6 @@ def homogeneousCKSubmodule (n d : ℕ) :
     Submodule (EuclideanCliffordAlgebra n) (CKPolynomial n) :=
   LinearMap.range (homogeneousCKInclusion n d)
 
-/-- Clifford-valued CK polynomials homogeneous of total degree `d`. -/
-abbrev HomogeneousCKPolynomial (n d : ℕ) :=
-  ↥(homogeneousCKSubmodule n d)
-
 /-- Value of the homogeneous CK inclusion on a pure tensor.  True by `rfl`: the inclusion
 is *defined* as `lTensor` of the submodule coercion, which only forgets the homogeneity
 proof. -/

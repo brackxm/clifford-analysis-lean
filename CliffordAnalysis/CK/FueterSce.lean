@@ -124,6 +124,11 @@ theorem ckSpatialPosition_pow_eq_boundaryLift (b : ℕ) :
 def ckAxialMonomial (n a b : ℕ) : CKPolynomial n :=
   CKPolynomial.tmul 1 (X none ^ a) * ckSpatialPosition n ^ b
 
+/-- `x₀⁰ x⁰ = 1`. -/
+theorem ckAxialMonomial_zero_zero : ckAxialMonomial n 0 0 = 1 := by
+  simp only [ckAxialMonomial, pow_zero, mul_one]
+  rfl
+
 /-- `x₀ᵃ` is central: it commutes with every constant Clifford coefficient. -/
 theorem ckTimePow_mul_comm (a : ℕ) (F : CKPolynomial n) :
     CKPolynomial.tmul 1 (X none ^ a) * F = F * CKPolynomial.tmul 1 (X none ^ a) := by

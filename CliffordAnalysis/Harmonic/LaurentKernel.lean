@@ -28,7 +28,8 @@ estimate used. Monogenicity of the sums is Weierstrass' theorem.
 * `laurentKernel`, `exists_laurentKernel_eq_realize`, `hasSum_laurentKernel` — **`qₖ`**, inner
   spherical monogenics in `u`, summing to `E(y − u)`.
 * `exists_norm_laurentKernel_le` — `|qₖ(u, y)| ≤ M (|u|/ρ)ᵏ`, `ρ < |y|`.
-* `summable_smul_laurentKernel`, `laurentSeries_monogenic` — **the Proposition 15.8.2**.
+* `summable_smul_laurentKernel`, `laurentSeries_monogenic` — **the Proposition 15.8.2**, through
+  `exists_laurentSeries_partialSum`.
 * `laurentExpKernel`, `laurentSeries_inv_factorial_monogenic`, `laurentExpKernel_zero_left` —
   **`H(u, y)`**, monogenic in `u`, `H(0, y) = E(y)`.
 * `isOuterSphericalMonogenic_laurentKernelFun` — **`qₖ(u, ·)` is an outer spherical monogenic of
@@ -200,19 +201,15 @@ theorem summable_smul_laurentKernel (hn : 2 ≤ n) {c : ℕ → ℝ} {R : ℝ}
         mul_le_mul_of_nonneg_left (hM k u) (abs_nonneg _)
     _ = M * (|c k| * (‖u‖ / ρ) ^ k) := by ring
 
-/-- **and its sum is monogenic in `u` there** [BDS82, 15.8.2, Proposition, p. 133]: the partial sums are
-realizations of monogenic polynomials and converge locally uniformly (Weierstrass,
-`smoothDirac_eqOn_zero_of_tendstoLocallyUniformlyOn`). -/
-theorem laurentSeries_monogenic (hn : 2 ≤ n) {c : ℕ → ℝ} {R : ℝ}
+/-- **The partial sums of `∑ₖ cₖ qₖ(·, y)`** are realizations of monogenic polynomials converging
+locally uniformly on `|u| < R |y|`, `n ≥ 2`, `y ≠ 0`, when `∑ |cₖ| rᵏ` converges for every `r < R`. -/
+theorem exists_laurentSeries_partialSum (hn : 2 ≤ n) {c : ℕ → ℝ} {R : ℝ}
     (hc : ∀ r, 0 ≤ r → r < R → Summable fun k => |c k| * r ^ k) {y : 𝔼} (hy : y ≠ 0) :
-    CliffordContDiffOn 2 (laurentSeries n c y)
-        ((euclideanSpaceEquiv n).symm ⁻¹' Metric.ball 0 (R * ‖y‖)) ∧
-      Set.EqOn (smoothDirac (laurentSeries n c y)) 0
-        ((euclideanSpaceEquiv n).symm ⁻¹' Metric.ball 0 (R * ‖y‖)) := by
-  set e := euclideanSpaceEquiv n
-  set Ω : Set (EuclideanPoint n) := e.symm ⁻¹' Metric.ball 0 (R * ‖y‖)
-  have hΩ : IsOpen Ω := isOpen_ball.preimage e.symm.continuous
-  have hΩe : e ⁻¹' Ω = Metric.ball 0 (R * ‖y‖) := by ext u; simp [Ω]
+    ∃ F : ℕ → EuclideanPoint n → EuclideanCliffordAlgebra n,
+      (∀ N, CliffordContDiffOn 2 (F N) Set.univ ∧ ∀ x, smoothDirac (F N) x = 0) ∧
+      (∀ N u, cliffordCoordinatesL2 (F N) u = ∑ k ∈ Finset.range N, c k • laurentKernel n k u y) ∧
+      TendstoLocallyUniformlyOn (fun N => cliffordCoordinatesL2 (F N))
+        (cliffordCoordinatesL2 (laurentSeries n c y)) atTop (Metric.ball 0 (R * ‖y‖)) := by
   choose Q hQ hQu using exists_laurentKernel_eq_realize hn hy
   set F : ℕ → EuclideanPoint n → EuclideanCliffordAlgebra n := fun N =>
     cliffordPolynomialRealize n (∑ k ∈ Finset.range N, c k • Q k)
@@ -220,20 +217,17 @@ theorem laurentSeries_monogenic (hn : 2 ≤ n) {c : ℕ → ℝ} {R : ℝ}
       ∑ k ∈ Finset.range N, c k • laurentKernel n k u y := fun N u => by
     simp only [F, hQu, cliffordCoordinatesL2, cliffordCoordinates, map_sum, map_smul,
       Finset.sum_apply, Pi.smul_apply]
-  have hFm : ∀ N, CliffordContDiffOn 2 (F N) Ω ∧ Set.EqOn (smoothDirac (F N)) 0 Ω := fun N => by
-    have hP : PolynomialMonogenic (∑ k ∈ Finset.range N, c k • Q k) := by
+  refine ⟨F, fun N => ?_, hFc, ?_⟩
+  · have hP : PolynomialMonogenic (∑ k ∈ Finset.range N, c k • Q k) := by
       unfold PolynomialMonogenic
       rw [← polynomialDiracLinearMap_apply, map_sum]
       refine Finset.sum_eq_zero fun k _ => ?_
       rw [LinearMap.map_smul_of_tower, polynomialDiracLinearMap_apply,
         ((mem_homogeneousMonogenicSubmodule _).1 (hQ k)).2, smul_zero]
     obtain ⟨hs, hd⟩ := polynomialMonogenic_realize_smoothMonogenic hP
-    exact ⟨(hs.cliffordContDiff 2).contDiffOn, fun x _ => by
-      change smoothDirac (F N) x = 0
+    exact ⟨(hs.cliffordContDiff 2).contDiffOn, fun x => by
       rw [show F N = _ from rfl, hd]; rfl⟩
-  refine smoothDirac_eqOn_zero_of_tendstoLocallyUniformlyOn hn hΩ (l := atTop)
-    (Eventually.of_forall hFm) ?_
-  rw [hΩe, tendstoLocallyUniformlyOn_iff_forall_isCompact isOpen_ball]
+  rw [tendstoLocallyUniformlyOn_iff_forall_isCompact isOpen_ball]
   intro K hKB hK
   have hy0 : 0 < ‖y‖ := norm_pos_iff.2 hy
   obtain ⟨r', hr'1, hKr'⟩ := exists_lt_subset_ball hK.isClosed hKB
@@ -258,6 +252,23 @@ theorem laurentSeries_monogenic (hn : 2 ≤ n) {c : ℕ → ℝ} {R : ℝ}
   · exact Eventually.of_forall fun N u _ => (hFc N u).symm
   · intro u _
     exact (cliffordCoordinatesL2_laurentSeries c y u).symm
+
+/-- **and its sum is monogenic in `u` there** [BDS82, 15.8.2, Proposition, p. 133]: the partial sums are
+realizations of monogenic polynomials and converge locally uniformly (Weierstrass,
+`smoothDirac_eqOn_zero_of_tendstoLocallyUniformlyOn`). -/
+theorem laurentSeries_monogenic (hn : 2 ≤ n) {c : ℕ → ℝ} {R : ℝ}
+    (hc : ∀ r, 0 ≤ r → r < R → Summable fun k => |c k| * r ^ k) {y : 𝔼} (hy : y ≠ 0) :
+    CliffordContDiffOn 2 (laurentSeries n c y)
+        ((euclideanSpaceEquiv n).symm ⁻¹' Metric.ball 0 (R * ‖y‖)) ∧
+      Set.EqOn (smoothDirac (laurentSeries n c y)) 0
+        ((euclideanSpaceEquiv n).symm ⁻¹' Metric.ball 0 (R * ‖y‖)) := by
+  obtain ⟨F, hFm, -, hlim⟩ := exists_laurentSeries_partialSum hn hc hy
+  refine smoothDirac_eqOn_zero_of_tendstoLocallyUniformlyOn hn
+    (isOpen_ball.preimage (euclideanSpaceEquiv n).symm.continuous) (l := atTop)
+    (Eventually.of_forall fun N => ⟨ContDiffOn.mono (hFm N).1 (Set.subset_univ _),
+      fun x _ => (hFm N).2 x⟩) ?_
+  convert hlim using 1
+  ext u; simp
 
 /-- `H(·, y)` is the series with `cₖ = 1/k!`. -/
 theorem cliffordCoordinatesL2_laurentSeries_inv_factorial (y u : 𝔼) :
@@ -292,6 +303,19 @@ def reverseCoordEquiv (n : ℕ) : EuclideanCliffordCoordinates n ≃L[ℝ] Eucli
     LinearEquiv.ofInvolutive (CliffordAlgebra.reverse (Q := euclideanQuadraticForm n))
       (fun a => CliffordAlgebra.reverse_reverse a) ≪≫ₗ
     euclideanCliffordCoordinateEquiv n).toContinuousLinearEquiv
+
+theorem reverseCoordEquiv_euclideanCliffordCoordinateEquiv (a : EuclideanCliffordAlgebra n) :
+    reverseCoordEquiv n (euclideanCliffordCoordinateEquiv n a) =
+      euclideanCliffordCoordinateEquiv n (CliffordAlgebra.reverse a) := by
+  show euclideanCliffordCoordinateEquiv n (CliffordAlgebra.reverse
+    ((euclideanCliffordCoordinateEquiv n).symm (euclideanCliffordCoordinateEquiv n a))) = _
+  rw [LinearEquiv.symm_apply_apply]
+
+theorem reverseCoordEquiv_reverseCoordEquiv (a : EuclideanCliffordCoordinates n) :
+    reverseCoordEquiv n (reverseCoordEquiv n a) = a := by
+  obtain ⟨a, rfl⟩ := (euclideanCliffordCoordinateEquiv n).surjective a
+  rw [reverseCoordEquiv_euclideanCliffordCoordinateEquiv,
+    reverseCoordEquiv_euclideanCliffordCoordinateEquiv, CliffordAlgebra.reverse_reverse]
 
 /-- **Taylor terms commute with reversion**: iterated derivatives commute with a continuous linear
 equivalence on the left, without smoothness (`ContinuousLinearEquiv.iteratedFDeriv_comp_left`). -/

@@ -211,35 +211,10 @@ theorem exists_pinOrthogonal_eq (A : Matrix.orthogonalGroup (Fin n) ℝ) :
       (A : Matrix (Fin n) (Fin n) ℝ).det = (-1) ^ m ∧ pinOrthogonal s = A ∧
       ∃ w : List (Fin n → ℝ), (∀ u ∈ w, ∑ k, u k ^ 2 = 1) ∧
         (s : EuclideanCliffordAlgebra n) = (w.map ιₙ).prod := by
-  classical
-  set B : Matrix.orthogonalGroup (Fin n) ℝ := star A with hBdef
-  have hB : ∀ i j, (B : Matrix (Fin n) (Fin n) ℝ) i j = (A : Matrix (Fin n) (Fin n) ℝ) j i :=
-    fun i j => by simp [hBdef, Matrix.star_apply]
-  have hBdet : (B : Matrix (Fin n) (Fin n) ℝ).det = (A : Matrix (Fin n) (Fin n) ℝ).det := by
-    have : (B : Matrix (Fin n) (Fin n) ℝ) = (A : Matrix (Fin n) (Fin n) ℝ).transpose :=
-      Matrix.ext fun i j => hB i j
-    rw [this, Matrix.det_transpose]
-  obtain ⟨l, -, hl⟩ := (orthogonalIsometry B).reflections_generate_dim
-  rw [prod_reflections_filter] at hl
-  set l' := l.filter fun v => v ≠ 0 with hl'def
-  have h0 : ∀ v ∈ l', v ≠ 0 := fun v hv => by simpa [hl'def] using (List.mem_filter.1 hv).2
-  have hdet := det_prod_reflections l' h0
-  rw [← hl, det_orthogonalIsometry, hBdet] at hdet
-  obtain ⟨s, hspar, hs, hw⟩ := exists_pinGroup_reflections l' h0
-  refine ⟨s, l'.length, hspar, hdet, Subtype.ext (Matrix.ext fun j i => ?_), hw⟩
-  have hrow : pinMatrix s j = fun i => (A : Matrix (Fin n) (Fin n) ℝ) j i := by
-    refine row_eq_of_sum_eq (B := fun j i => (A : Matrix (Fin n) (Fin n) ℝ) j i) ?_
-    rw [pinMatrix_spec, ← ι_eq_sum_smul_generator]
-    have h := hs ((euclideanSpaceEquiv n).symm (standardBasisVector j))
-    rw [ContinuousLinearEquiv.apply_symm_apply, ← hl, euclideanSpaceEquiv_orthogonalIsometry,
-      ContinuousLinearEquiv.apply_symm_apply] at h
-    rw [← h]
-    congr 1
-    funext i
-    rw [linearSubstMap_apply, Finset.sum_eq_single j (fun k _ hk => by
-      simp [standardBasisVector, hk]) (by simp)]
-    simp [standardBasisVector, orthogonalMatrix, hB]
-  exact congrFun hrow i
+  obtain ⟨l, h0, hdet, hl⟩ := exists_prod_reflections_eq_orthogonalIsometry_star A
+  obtain ⟨s, hspar, hs, hw⟩ := exists_pinGroup_reflections l h0
+  exact ⟨s, l.length, hspar, hdet, Subtype.ext (Matrix.ext
+    (eq_of_sum_smul_eq_of_orthogonalIsometry_star (pinMatrix_spec s) (hl ▸ hs))), hw⟩
 
 /-- An even element of `Pin(n)`, as an element of `Spin(n)`. -/
 def pinGroup.toSpinGroup (s : pinGroup (euclideanQuadraticForm n))
@@ -259,10 +234,10 @@ theorem det_pinOrthogonal_of_even (s : pinGroup (euclideanQuadraticForm n))
   rw [pinOrthogonal_eq_spinOrthogonal_toSpinGroup s h]
   exact det_spinOrthogonal _
 
-/-- **Odd elements of `Pin(n)` act as antirotations** [DSS92, I.1.10.1 (2), p. 71], `n ≥ 1`: if
+/-- **Odd elements of `Pin(n)` act as antirotations** [DSS92, I.1.10.1 (2), p. 71]: if
 `x ↦ ŝ x s̄ = −s x s̄` were a rotation `x ↦ t x t̄`, `t ∈ Spin(n)`, then `u = t̄ s` would be odd and
 anticommute with every generator, hence vanish (`eq_zero_of_involute_eq_neg_of_anticommute`). -/
-theorem det_pinOrthogonal_of_odd (hn : 0 < n) (s : pinGroup (euclideanQuadraticForm n))
+theorem det_pinOrthogonal_of_odd (s : pinGroup (euclideanQuadraticForm n))
     (h : (s : EuclideanCliffordAlgebra n) ∈ evenOdd (euclideanQuadraticForm n) 1) :
     ((pinOrthogonal s : Matrix.orthogonalGroup (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ).det = -1 := by
   rcases det_orthogonalGroup_eq_one_or (pinOrthogonal s) with hdet | hdet
@@ -296,7 +271,7 @@ theorem det_pinOrthogonal_of_odd (hn : 0 < n) (s : pinGroup (euclideanQuadraticF
       rw [hrow j, neg_mul, neg_neg, mul_assoc _ (star _), hss, mul_one]
     rw [hudef, mul_assoc, hse, mul_neg, ← mul_assoc, ← mul_assoc, ← mul_assoc, hts, one_mul]
     noncomm_ring
-  have hu0 := eq_zero_of_involute_eq_neg_of_anticommute hn hinv hanti
+  have hu0 := eq_zero_of_involute_eq_neg_of_anticommute hinv hanti
   have : (1 : EuclideanCliffordAlgebra n) = 0 := by
     calc (1 : EuclideanCliffordAlgebra n) = star (s : EuclideanCliffordAlgebra n) * (t * u) := by
           rw [hudef, ← mul_assoc (t : EuclideanCliffordAlgebra n),
@@ -316,16 +291,16 @@ theorem not_mem_evenOdd_one_of_eq_one_or_eq_neg_one {s : EuclideanCliffordAlgebr
   · exact one_ne_zero h4
   · exact one_ne_zero (neg_eq_zero.1 h4)
 
-/-- **The kernel of `Pin(n) → O(n)` is `{±1}`** [DSS92, I.1.10.2, p. 73], `n ≥ 1`: an odd element
+/-- **The kernel of `Pin(n) → O(n)` is `{±1}`** [DSS92, I.1.10.2, p. 73]: an odd element
 acts with determinant `−1`, and an even one lies in `Spin(n)`, whose kernel is `{±1}`. -/
-theorem pinOrthogonal_eq_one_iff (hn : 0 < n) (s : pinGroup (euclideanQuadraticForm n)) :
+theorem pinOrthogonal_eq_one_iff (s : pinGroup (euclideanQuadraticForm n)) :
     pinOrthogonal s = 1 ↔
       (s : EuclideanCliffordAlgebra n) = 1 ∨ (s : EuclideanCliffordAlgebra n) = -1 := by
   rcases mem_evenOdd_of_mem_pinGroup s.2 with heven | hodd
   · rw [pinOrthogonal_eq_spinOrthogonal_toSpinGroup s heven]
     exact spinOrthogonal_eq_one_iff_eq_one_or_eq_neg_one (pinGroup.toSpinGroup s heven)
   · refine ⟨fun h1 => ?_, fun h => absurd hodd (not_mem_evenOdd_one_of_eq_one_or_eq_neg_one h)⟩
-    have := det_pinOrthogonal_of_odd hn s hodd
+    have := det_pinOrthogonal_of_odd s hodd
     rw [h1, Submonoid.coe_one, Matrix.det_one] at this
     norm_num at this
 
@@ -390,7 +365,7 @@ theorem exists_eq_prod_of_mem_pinGroup (hn : 0 < n) (s : pinGroup (euclideanQuad
   have he₀ : ∑ k, e₀ k ^ 2 = 1 := by
     rw [Finset.sum_eq_single ⟨0, hn⟩ (fun k _ hk => by simp [e₀, standardBasisVector, hk]) (by simp)]
     simp [e₀, standardBasisVector]
-  rcases (pinOrthogonal_eq_one_iff hn t).mp ht1 with h | h
+  rcases (pinOrthogonal_eq_one_iff t).mp ht1 with h | h
   · exact ⟨w, hw, by rw [hsu, h, mul_one, huw]⟩
   · refine ⟨w ++ [e₀, e₀], fun v hv => ?_, ?_⟩
     · rcases List.mem_append.mp hv with hv | hv

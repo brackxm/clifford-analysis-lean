@@ -22,7 +22,9 @@ The map `Cl_{0,4+n} → Cl_{0,4} ⊗ Cl_{0,n}` sends `v = (a, b)` to `a ⊗ 1 + 
 sends `a ⊗ 1 ↦ a` and `1 ⊗ b ↦ e_Y b`, the two images commuting. The two facts about `e_Y` are read
 off in the matrix model `Cl_{0,4} ≅ ℍ(2)` (`Euclidean/QuaternionMatrix.lean`), where `e_Y` is
 `[[0, −1], [−1, 0]]`. The source proves the theorem for any even-dimensional nondegenerate `Y` and
-any signature; in `Cl_{0,·}` only `dim Y ≡ 0 (mod 4)` keeps the form on `Y⊥` negative definite.
+any signature; in `Cl_{0,·}` only `dim Y ≡ 0 (mod 4)` keeps the form on `Y⊥` negative definite. The
+general form is `Algebra/CliffordTensorReduction.lean`, every signature
+`Euclidean/SignatureClifford.lean`.
 
 See the reference key in `references.md`.
 -/

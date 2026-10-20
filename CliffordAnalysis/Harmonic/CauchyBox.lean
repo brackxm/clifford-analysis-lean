@@ -82,16 +82,25 @@ theorem smoothRightDirac_comp_add (a : EuclideanPoint n)
     (f (Function.update (x + a) i t)) s)]
   rfl
 
-/-- The flux `∫_{∂[a, b]} g dσ f` depends only on the values of `f` on the box. -/
-theorem boxFluxMul_congr {a b : EuclideanPoint (n + 1)} (hab : a ≤ b)
+/-- The flux `∫_{∂[a, b]} g dσ f` depends only on the values of `f` on the boundary of the box. -/
+theorem boxFluxMul_congr_boundary {a b : EuclideanPoint (n + 1)} (hab : a ≤ b)
     {g f₁ f₂ : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
-    (h : EqOn f₁ f₂ (Icc a b)) : boxFluxMul a b g f₁ = boxFluxMul a b g f₂ := by
+    (h : ∀ y ∈ Icc a b, (∃ i, y i = a i ∨ y i = b i) → f₁ y = f₂ y) :
+    boxFluxMul a b g f₁ = boxFluxMul a b g f₂ := by
   refine Finset.sum_congr rfl fun i _ => ?_
   congr 1
   · refine setIntegral_congr_fun measurableSet_Icc fun w hw => ?_
-    simp only [cliffordCoordinates_apply, h (insertNth_mem_Icc i ⟨hab i, le_rfl⟩ hw)]
+    simp only [cliffordCoordinates_apply,
+      h _ (insertNth_mem_Icc i ⟨hab i, le_rfl⟩ hw) ⟨i, Or.inr (by simp)⟩]
   · refine setIntegral_congr_fun measurableSet_Icc fun w hw => ?_
-    simp only [cliffordCoordinates_apply, h (insertNth_mem_Icc i ⟨le_rfl, hab i⟩ hw)]
+    simp only [cliffordCoordinates_apply,
+      h _ (insertNth_mem_Icc i ⟨le_rfl, hab i⟩ hw) ⟨i, Or.inl (by simp)⟩]
+
+/-- The flux `∫_{∂[a, b]} g dσ f` depends only on the values of `f` on the box. -/
+theorem boxFluxMul_congr {a b : EuclideanPoint (n + 1)} (hab : a ≤ b)
+    {g f₁ f₂ : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
+    (h : EqOn f₁ f₂ (Icc a b)) : boxFluxMul a b g f₁ = boxFluxMul a b g f₂ :=
+  boxFluxMul_congr_boundary hab fun _ hy _ => h hy
 
 /-- The flux `∫_{∂[a, b]} g dσ f` is real linear in `g`. -/
 theorem boxFluxMul_smul_left (a b : EuclideanPoint (n + 1)) (r : ℝ)
@@ -486,6 +495,16 @@ theorem boxFluxMul_cauchyKernel_sub_eq {a b x : EuclideanPoint (n + 1)} (hax : �
     (fun g hg => (boxFluxMul_eq_integral hab hU hsub hg hf).trans (setIntegral_congr_set hae).symm)
     hcont
 
+/-- The kernel `E(y − x) = −σ⁻¹ K(y − x)` comes out of an integral against `g`. -/
+theorem integral_fundamentalSolution_sub_mul (μ : Measure (EuclideanPoint (n + 1)))
+    (x : EuclideanPoint (n + 1)) (g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)) :
+    ∫ y, cliffordCoordinates (fun y => fundamentalSolution (n + 1) (y - x) * g y) y ∂μ =
+      (-((sphereMeasure (n + 1)).real univ)⁻¹) •
+        ∫ y, cliffordCoordinates (fun y => cauchyKernel (n + 1) (y - x) * g y) y ∂μ := by
+  rw [← integral_smul]
+  refine integral_congr_ae (Eventually.of_forall fun y => ?_)
+  simp [cliffordCoordinates_apply, fundamentalSolution]
+
 /-- **The Cauchy–Pompeiu formula on a box** [BDS82, 9.5, p. 53]:
 `f(x) = ∫_{∂[a, b]} E(y − x) dσ_y f(y) − ∫_{[a, b]} E(y − x) D f(y) dy` for `x` inside the box and `f`
 of class `C¹` near it, `E = −x/(σ(S^{n−1}) |x|ⁿ)` the fundamental solution. -/
@@ -496,19 +515,10 @@ theorem cliffordCoordinates_eq_boxFluxMul_fundamentalSolution_sub {a b x : Eucli
     cliffordCoordinates f x = boxFluxMul a b (fun y => fundamentalSolution (n + 1) (y - x)) f -
       ∫ y in Icc a b,
         cliffordCoordinates (fun y => fundamentalSolution (n + 1) (y - x) * smoothDirac f y) y := by
-  set σ := (sphereMeasure (n + 1)).real univ
-  have hσ : 0 < σ := sphereMeasure_real_univ_pos (Nat.succ_pos n)
-  have h : (fun y => fundamentalSolution (n + 1) (y - x)) =
-      fun y => (-σ⁻¹) • cauchyKernel (n + 1) (y - x) := by
-    funext y; rfl
-  have hint : ∫ y in Icc a b,
-      cliffordCoordinates (fun y => fundamentalSolution (n + 1) (y - x) * smoothDirac f y) y =
-      (-σ⁻¹) • ∫ y in Icc a b,
-        cliffordCoordinates (fun y => cauchyKernel (n + 1) (y - x) * smoothDirac f y) y := by
-    rw [← integral_smul]
-    refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-    simp [cliffordCoordinates_apply, fundamentalSolution, σ]
-  rw [hint, h, boxFluxMul_smul_left, boxFluxMul_cauchyKernel_sub_eq hax hxb hU hsub hf, smul_add,
+  have hσ : 0 < (sphereMeasure (n + 1)).real univ := sphereMeasure_real_univ_pos (Nat.succ_pos n)
+  rw [integral_fundamentalSolution_sub_mul]
+  unfold fundamentalSolution
+  rw [boxFluxMul_smul_left, boxFluxMul_cauchyKernel_sub_eq hax hxb hU hsub hf, smul_add,
     smul_neg, neg_smul, neg_neg, smul_smul, inv_mul_cancel₀ hσ.ne', one_smul, add_sub_cancel_right]
 
 /-- The Cauchy integral formula on a box, unnormalized:
@@ -552,6 +562,36 @@ theorem boxFluxMul_fundamentalSolution_sub_of_boxFlux_eq_zero (hn : 2 ≤ n + 1)
     (smoothMonogenicOnNhd_of_boxFlux_eq_zero hn hU hf hflux)
   exact boxFluxMul_fundamentalSolution_sub hax hxb hU hsub (hs.cliffordContDiffOn 1) hD
 
+/-- The Cauchy kernel `y ↦ K(y − x)` is of class `C¹` and right monogenic off `x`. -/
+theorem cliffordContDiffOn_cauchyKernel_sub (x : EuclideanPoint (n + 1)) :
+    CliffordContDiffOn 1 (fun y => cauchyKernel (n + 1) (y - x)) {x}ᶜ := by
+  unfold CliffordContDiffOn
+  have : cliffordCoordinates (fun y => cauchyKernel (n + 1) (y - x)) =
+      cliffordCoordinates (cauchyKernel (n + 1)) ∘ fun y => y - x := rfl
+  rw [this]
+  exact fun y hy => (((cliffordSmoothAt_iff.1 (cliffordSmoothAt_cauchyKernel
+    (sub_ne_zero.2 hy))).comp y (contDiffAt_id.sub contDiffAt_const)).of_le
+    (by simp)).contDiffWithinAt
+
+theorem smoothRightDirac_cauchyKernel_sub (x : EuclideanPoint (n + 1)) :
+    EqOn (smoothRightDirac fun y => cauchyKernel (n + 1) (y - x)) 0 {x}ᶜ := fun y hy => by
+  have : (fun y => cauchyKernel (n + 1) (y - x)) = fun y => cauchyKernel (n + 1) (y + -x) := by
+    funext y; rw [sub_eq_add_neg]
+  rw [this, smoothRightDirac_comp_add, ← sub_eq_add_neg]
+  exact (smoothRightMonogenicOnNhd_cauchyKernel (y - x) (sub_ne_zero.2 hy)).2
+
+/-- `y ↦ E(y − x)` is of class `C¹` off `x`. -/
+theorem cliffordContDiffOn_fundamentalSolution_sub_const (x : EuclideanPoint (n + 1)) :
+    CliffordContDiffOn 1 (fun y => fundamentalSolution (n + 1) (y - x)) {x}ᶜ := by
+  unfold CliffordContDiffOn
+  have h : cliffordCoordinates (fun y => fundamentalSolution (n + 1) (y - x)) =
+      (-((sphereMeasure (n + 1)).real univ)⁻¹) •
+        cliffordCoordinates (fun y => cauchyKernel (n + 1) (y - x)) := by
+    funext y; simp [cliffordCoordinates_apply, fundamentalSolution]
+  rw [h]
+  exact (show ContDiffOn ℝ 1 _ _ from cliffordContDiffOn_cauchyKernel_sub x).const_smul
+    (-((sphereMeasure (n + 1)).real univ)⁻¹)
+
 /-- Outside the box, unnormalized: `∫_{∂[a, b]} K(y − x) dσ_y f(y) = ∫_{[a, b]} K(y − x) D f(y) dy`,
 `K(z) = z/|z|ⁿ`, for `x ∉ [a, b]` and `f` of class `C¹` near the box. -/
 theorem boxFluxMul_cauchyKernel_sub_of_notMem {a b x : EuclideanPoint (n + 1)} (hab : a ≤ b)
@@ -560,26 +600,12 @@ theorem boxFluxMul_cauchyKernel_sub_of_notMem {a b x : EuclideanPoint (n + 1)} (
     (hf : CliffordContDiffOn 1 f U) :
     boxFluxMul a b (fun y => cauchyKernel (n + 1) (y - x)) f =
       ∫ y in Icc a b, cliffordCoordinates (fun y => cauchyKernel (n + 1) (y - x) * smoothDirac f y) y := by
-  set V := U ∩ {x}ᶜ
-  have hV : IsOpen V := hU.inter isOpen_compl_singleton
-  have hsubV : Icc a b ⊆ V := fun y hy => ⟨hsub hy, fun h => hx (h ▸ hy)⟩
-  have hK : CliffordContDiffOn 1 (fun y => cauchyKernel (n + 1) (y - x)) V := by
-    unfold CliffordContDiffOn
-    have : cliffordCoordinates (fun y => cauchyKernel (n + 1) (y - x)) =
-        cliffordCoordinates (cauchyKernel (n + 1)) ∘ fun y => y - x := rfl
-    rw [this]
-    exact fun y hy => (((cliffordSmoothAt_iff.1 (cliffordSmoothAt_cauchyKernel
-      (sub_ne_zero.2 hy.2))).comp y (contDiffAt_id.sub contDiffAt_const)).of_le
-      (by simp)).contDiffWithinAt
-  have hDr : EqOn (smoothRightDirac fun y => cauchyKernel (n + 1) (y - x)) 0 V := fun y hy => by
-    have : (fun y => cauchyKernel (n + 1) (y - x)) = fun y => cauchyKernel (n + 1) (y + -x) := by
-      funext y; rw [sub_eq_add_neg]
-    rw [this, smoothRightDirac_comp_add, ← sub_eq_add_neg]
-    exact (smoothRightMonogenicOnNhd_cauchyKernel (y - x) (sub_ne_zero.2 hy.2)).2
-  rw [boxFluxMul_eq_integral hab hV hsubV hK
+  have hsubV : Icc a b ⊆ U ∩ {x}ᶜ := fun y hy => ⟨hsub hy, fun h => hx (h ▸ hy)⟩
+  rw [boxFluxMul_eq_integral hab (hU.inter isOpen_compl_singleton) hsubV
+    ((show ContDiffOn ℝ 1 _ _ from cliffordContDiffOn_cauchyKernel_sub x).mono inter_subset_right)
     ((show ContDiffOn ℝ 1 (cliffordCoordinates f) U from hf).mono inter_subset_left)]
   refine setIntegral_congr_fun measurableSet_Icc fun y hy => ?_
-  simp [cliffordCoordinates_apply, hDr (hsubV hy)]
+  simp [cliffordCoordinates_apply, smoothRightDirac_cauchyKernel_sub x (hsubV hy).2]
 
 /-- **The Cauchy–Pompeiu formula outside the box** [BDS82, 9.5, p. 53]:
 `∫_{∂[a, b]} E(y − x) dσ_y f(y) − ∫_{[a, b]} E(y − x) D f(y) dy = 0` for `x ∉ [a, b]` and `f` of class
@@ -591,18 +617,9 @@ theorem boxFluxMul_fundamentalSolution_sub_of_notMem {a b x : EuclideanPoint (n 
     boxFluxMul a b (fun y => fundamentalSolution (n + 1) (y - x)) f -
       ∫ y in Icc a b,
         cliffordCoordinates (fun y => fundamentalSolution (n + 1) (y - x) * smoothDirac f y) y = 0 := by
-  set σ := (sphereMeasure (n + 1)).real univ
-  have h : (fun y => fundamentalSolution (n + 1) (y - x)) =
-      fun y => (-σ⁻¹) • cauchyKernel (n + 1) (y - x) := by
-    funext y; rfl
-  have hint : ∫ y in Icc a b,
-      cliffordCoordinates (fun y => fundamentalSolution (n + 1) (y - x) * smoothDirac f y) y =
-      (-σ⁻¹) • ∫ y in Icc a b,
-        cliffordCoordinates (fun y => cauchyKernel (n + 1) (y - x) * smoothDirac f y) y := by
-    rw [← integral_smul]
-    refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-    simp [cliffordCoordinates_apply, fundamentalSolution, σ]
-  rw [hint, h, boxFluxMul_smul_left, boxFluxMul_cauchyKernel_sub_of_notMem hab hx hU hsub hf, sub_self]
+  rw [integral_fundamentalSolution_sub_mul]
+  unfold fundamentalSolution
+  rw [boxFluxMul_smul_left, boxFluxMul_cauchyKernel_sub_of_notMem hab hx hU hsub hf, sub_self]
 
 /-- **Right monogenic weights under Morera's hypotheses** [BDS82, 10.2, p. 60], `n ≥ 2`: for `f`
 continuous on an open `U` with vanishing flux through every box in `U`, `∫_{∂[a, b]} h dσ f = 0` for
@@ -619,20 +636,6 @@ theorem boxFluxMul_eq_zero_of_boxFlux_eq_zero (hn : 2 ≤ n + 1) {a b : Euclidea
   exact boxFluxMul_eq_zero hab hU hsub hh (hs.cliffordContDiffOn 1) hDh hD
 
 /-! ## Between two boxes -/
-
-/-- The flux `∫_{∂[a, b]} g dσ f` depends only on the values of `f` on the boundary of the box. -/
-theorem boxFluxMul_congr_boundary {a b : EuclideanPoint (n + 1)} (hab : a ≤ b)
-    {g f₁ f₂ : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
-    (h : ∀ y ∈ Icc a b, (∃ i, y i = a i ∨ y i = b i) → f₁ y = f₂ y) :
-    boxFluxMul a b g f₁ = boxFluxMul a b g f₂ := by
-  refine Finset.sum_congr rfl fun i _ => ?_
-  congr 1
-  · refine setIntegral_congr_fun measurableSet_Icc fun w hw => ?_
-    simp only [cliffordCoordinates_apply,
-      h _ (insertNth_mem_Icc i ⟨hab i, le_rfl⟩ hw) ⟨i, Or.inr (by simp)⟩]
-  · refine setIntegral_congr_fun measurableSet_Icc fun w hw => ?_
-    simp only [cliffordCoordinates_apply,
-      h _ (insertNth_mem_Icc i ⟨le_rfl, hab i⟩ hw) ⟨i, Or.inl (by simp)⟩]
 
 /-- A smooth cutoff for the box `[c, d]`: `0` at depth `δ` inside it, `1` off its interior. -/
 def boxCutoff (c d : EuclideanPoint n) (δ : ℝ) (y : EuclideanPoint n) : ℝ :=
@@ -665,6 +668,42 @@ theorem boxCutoff_eq_one {c d y : EuclideanPoint n} {δ : ℝ} (hδ : 0 < δ)
       by_contra h'; exact hi ⟨h, lt_of_not_ge h'⟩
     rw [Real.smoothTransition.zero_of_nonpos (x := (d i - y i) / δ)
       (div_nonpos_of_nonpos_of_nonneg (by linarith) hδ.le), mul_zero]
+
+/-- A smooth cutoff `χ` vanishing on an open `V` makes `χ h` of class `C¹` on `U ∪ V` for `h` of
+class `C¹` on an open `U`. -/
+theorem CliffordContDiffOn.cutoff_smul {h : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {U V : Set (EuclideanPoint n)} (hh : CliffordContDiffOn 1 h U) {χ : EuclideanPoint n → ℝ}
+    (hχ : ContDiff ℝ ∞ χ) (hU : IsOpen U) (hV : IsOpen V) (hχ0 : ∀ y ∈ V, χ y = 0) :
+    CliffordContDiffOn 1 (fun y => χ y • h y) (U ∪ V) := by
+  unfold CliffordContDiffOn
+  have hcc : cliffordCoordinates (fun y => χ y • h y) = fun y => χ y • cliffordCoordinates h y := by
+    funext y; simp [cliffordCoordinates_apply]
+  rw [hcc]
+  rintro y (hyU | hyV)
+  · exact ((hχ.contDiffAt.of_le (by simp)).smul
+      ((show ContDiffOn ℝ 1 (cliffordCoordinates h) U from hh).contDiffAt
+        (hU.mem_nhds hyU))).contDiffWithinAt
+  · have hev : (fun y => χ y • cliffordCoordinates h y) =ᶠ[𝓝 y] fun _ => 0 := by
+      filter_upwards [hV.mem_nhds hyV] with z hz
+      simp [hχ0 z hz]
+    exact (contDiffAt_const.congr_of_eventuallyEq hev).contDiffWithinAt
+
+/-- Where a cutoff `χ` is `1` near `y`, the Stokes integrand of `χ g` and `χ f` vanishes at `y` for
+`g` right and `f` left monogenic at `y`. -/
+theorem cliffordCoordinates_stokesIntegrand_cutoff_eq_zero {χ : EuclideanPoint n → ℝ}
+    {g f : EuclideanPoint n → EuclideanCliffordAlgebra n} {y : EuclideanPoint n}
+    (hχ : ∀ᶠ z in 𝓝 y, χ z = 1) (hDg : smoothRightDirac g y = 0) (hDf : smoothDirac f y = 0) :
+    cliffordCoordinates (fun y => smoothRightDirac (fun y => χ y • g y) y * (χ y • f y) +
+      (χ y • g y) * smoothDirac (fun y => χ y • f y) y) y = 0 := by
+  have hev_g : (fun y => χ y • g y) =ᶠ[𝓝 y] g := hχ.mono fun z hz => by simp [hz]
+  have hev_f : (fun y => χ y • f y) =ᶠ[𝓝 y] f := hχ.mono fun z hz => by simp [hz]
+  have h1 : smoothRightDirac (fun y => χ y • g y) y = 0 := by
+    simp only [smoothRightDirac] at hDg ⊢
+    rw [← hDg]
+    simp only [smoothPartial_congr_of_eventuallyEq _ hev_g]
+  have h2 : smoothDirac (fun y => χ y • f y) y = 0 := by
+    rw [smoothDirac_congr_of_eventuallyEq hev_f, hDf]
+  simp [cliffordCoordinates_apply, h1, h2]
 
 /-- A smooth cutoff between two boxes: `χ = 1` off the interior of `[c, d]`, and `χ h` is `C¹` near
 `[a, b]` for every `h` of class `C¹` on a neighbourhood `U` of `[a, b]` minus the interior of `[c, d]`. -/
@@ -725,19 +764,8 @@ theorem exists_boxCutoff_between {a b c d : EuclideanPoint (n + 1)} (hac : a ≤
   have hχ1 : ∀ y ∉ O, χ y = 1 := fun y hy => boxCutoff_eq_one hδ' hy
   have hχ0 : ∀ y ∈ O', χ y = 0 := fun y hy =>
     boxCutoff_eq_zero hδ' fun i => ⟨(hy i trivial).1.le, (hy i trivial).2.le⟩
-  refine ⟨χ, W, contDiff_boxCutoff c d δ', hχ1, hW, hIW, fun h hh => ?_⟩
-  unfold CliffordContDiffOn
-  have hcc : cliffordCoordinates (fun y => χ y • h y) = fun y => χ y • cliffordCoordinates h y := by
-    funext y; simp [cliffordCoordinates_apply]
-  rw [hcc]
-  rintro y (hyU | hyO')
-  · exact ((((contDiff_boxCutoff c d δ').contDiffAt).of_le (by simp)).smul
-      ((show ContDiffOn ℝ 1 (cliffordCoordinates h) U from hh).contDiffAt
-        (hU.mem_nhds hyU))).contDiffWithinAt
-  · have hev : (fun y => χ y • cliffordCoordinates h y) =ᶠ[𝓝 y] fun _ => 0 := by
-      filter_upwards [hO'o.mem_nhds hyO'] with z hz
-      simp [hχ0 z hz]
-    exact (contDiffAt_const.congr_of_eventuallyEq hev).contDiffWithinAt
+  exact ⟨χ, W, contDiff_boxCutoff c d δ', hχ1, hW, hIW, fun h hh =>
+    hh.cutoff_smul (contDiff_boxCutoff c d δ') hU hO'o hχ0⟩
 
 /-- **The Cauchy integral formula between two boxes** [BDS82, 9.6, p. 54]:
 `f(x) = ∫_{∂[a, b]} E(y − x) dσ_y f(y) − ∫_{∂[c, d]} E(y − x) dσ_y f(y)` for `[c, d] ⊆ [a, b]`, `f`
@@ -833,20 +861,10 @@ theorem boxFluxMul_eq_boxFluxMul_of_between {a b c d : EuclideanPoint (n + 1)} (
   have hzero : ∀ y ∈ Icc a b, y ∉ Icc c d → cliffordCoordinates
       (fun y => smoothRightDirac g' y * f' y + g' y * smoothDirac f' y) y = 0 := by
     intro y hyI hyJ
-    have hnear : ∀ᶠ z in 𝓝 y, χ z = 1 := by
-      filter_upwards [isClosed_Icc.isOpen_compl.mem_nhds hyJ] with z hz
-      exact hχ1 z fun hzO => hz (hOJ hzO)
-    have hev_g : g' =ᶠ[𝓝 y] g := hnear.mono fun z hz => by simp [g', hz]
-    have hev_f : f' =ᶠ[𝓝 y] f := hnear.mono fun z hz => by simp [f', hz]
     have hyU : y ∈ U := hsub ⟨hyI, fun hyO => hyJ (hOJ hyO)⟩
-    have h1 : smoothRightDirac g' y = 0 := by
-      have := hDg hyU
-      simp only [smoothRightDirac, Pi.zero_apply] at this ⊢
-      rw [← this]
-      simp only [smoothPartial_congr_of_eventuallyEq _ hev_g]
-    have h2 : smoothDirac f' y = 0 := by
-      rw [smoothDirac_congr_of_eventuallyEq hev_f]; exact hDf hyU
-    simp [cliffordCoordinates_apply, h1, h2]
+    refine cliffordCoordinates_stokesIntegrand_cutoff_eq_zero ?_ (hDg hyU) (hDf hyU)
+    filter_upwards [isClosed_Icc.isOpen_compl.mem_nhds hyJ] with z hz
+    exact hχ1 z fun hzO => hz (hOJ hzO)
   have hbd : ∀ {p q : EuclideanPoint (n + 1)}, p ≤ c → d ≤ q → ∀ y ∈ Icc p q,
       (∃ i, y i = p i ∨ y i = q i) → g y = g' y ∧ f y = f' y := by
     intro p q hp hq y _ ⟨i, hi⟩
@@ -986,21 +1004,10 @@ theorem boxFluxMul_eq_sum_boxFluxMul {k : ℕ} {a b : EuclideanPoint (n + 1)}
       obtain ⟨j, hj⟩ := mem_iUnion.1 hy'
       exact h j hj⟩)
   have hmul : ∀ h : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
-      CliffordContDiffOn 1 h U → CliffordContDiffOn 1 (fun y => χ y • h y) W := by
-    intro h hh
-    unfold CliffordContDiffOn
-    have hcc : cliffordCoordinates (fun y => χ y • h y) = fun y => χ y • cliffordCoordinates h y := by
-      funext y; simp [cliffordCoordinates_apply]
-    rw [hcc]
-    rintro y (hyU | hyO')
-    · exact (((hχs.contDiffAt).of_le (by simp)).smul
-        ((show ContDiffOn ℝ 1 (cliffordCoordinates h) U from hh).contDiffAt
-          (hU.mem_nhds hyU))).contDiffWithinAt
-    · obtain ⟨j, hj⟩ := mem_iUnion.1 hyO'
-      have hev : (fun y => χ y • cliffordCoordinates h y) =ᶠ[𝓝 y] fun _ => 0 := by
-        filter_upwards [(hO'o j).mem_nhds hj] with z hz
-        simp [hχ0 j z hz]
-      exact (contDiffAt_const.congr_of_eventuallyEq hev).contDiffWithinAt
+      CliffordContDiffOn 1 h U → CliffordContDiffOn 1 (fun y => χ y • h y) W := fun h hh =>
+    hh.cutoff_smul hχs hU (isOpen_iUnion hO'o) fun y hy => by
+      obtain ⟨j, hj⟩ := mem_iUnion.1 hy
+      exact hχ0 j y hj
   set g' : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1) := fun y => χ y • g y
   set f' : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1) := fun y => χ y • f y
   have hg' := hmul g hg
@@ -1010,22 +1017,12 @@ theorem boxFluxMul_eq_sum_boxFluxMul {k : ℕ} {a b : EuclideanPoint (n + 1)}
   have hJclosed : IsClosed (⋃ j, Icc (c j) (d j)) := isClosed_iUnion_of_finite fun _ => isClosed_Icc
   have hzero : ∀ y ∈ Icc a b, y ∉ ⋃ j, Icc (c j) (d j) → F y = 0 := by
     intro y hyI hyJ
-    have hnear : ∀ᶠ z in 𝓝 y, χ z = 1 := by
-      filter_upwards [hJclosed.isOpen_compl.mem_nhds hyJ] with z hz
-      exact hχ1 z fun j hzO => hz (mem_iUnion.2 ⟨j, hOJ j hzO⟩)
-    have hev_g : g' =ᶠ[𝓝 y] g := hnear.mono fun z hz => by simp [g', hz]
-    have hev_f : f' =ᶠ[𝓝 y] f := hnear.mono fun z hz => by simp [f', hz]
     have hyU : y ∈ U := hsub ⟨hyI, fun hyO => by
       obtain ⟨j, hj⟩ := mem_iUnion.1 hyO
       exact hyJ (mem_iUnion.2 ⟨j, hOJ j hj⟩)⟩
-    have h1 : smoothRightDirac g' y = 0 := by
-      have := hDg hyU
-      simp only [smoothRightDirac, Pi.zero_apply] at this ⊢
-      rw [← this]
-      simp only [smoothPartial_congr_of_eventuallyEq _ hev_g]
-    have h2 : smoothDirac f' y = 0 := by
-      rw [smoothDirac_congr_of_eventuallyEq hev_f]; exact hDf hyU
-    simp [F, cliffordCoordinates_apply, h1, h2]
+    refine cliffordCoordinates_stokesIntegrand_cutoff_eq_zero ?_ (hDg hyU) (hDf hyU)
+    filter_upwards [hJclosed.isOpen_compl.mem_nhds hyJ] with z hz
+    exact hχ1 z fun j hzO => hz (mem_iUnion.2 ⟨j, hOJ j hzO⟩)
   have hbI : ∀ y ∈ Icc a b, (∃ i, y i = a i ∨ y i = b i) → g y = g' y ∧ f y = f' y := by
     intro y _ ⟨i, hi⟩
     have : ∀ j, y ∉ O j := fun j hyO => by
@@ -1284,15 +1281,10 @@ theorem cliffordCoordinates_eq_sub_boxFluxMul_of_tendsto {c d x : EuclideanPoint
     (eventually_gt_atTop R).mono fun L hL => by rw [hann L hL]; abel
   have h0 := tendsto_nhds_unique (tendsto_const_nhds.congr' (hev.mono fun L h => h.symm)) hto
   set O := univ.pi fun i => Ioo (c i) (d i)
-  have hEc : ContinuousOn (cliffordCoordinates E) (Icc c d \ O) := fun y hy => by
-    have hyx : y - x ≠ 0 := sub_ne_zero.2 fun h => hxJ (h ▸ hy.1)
-    have h1 : ContinuousAt (cliffordCoordinates (cauchyKernel (n + 1))) (y - x) :=
-      (cliffordSmoothAt_iff.1 (cliffordSmoothAt_cauchyKernel hyx)).continuousAt
-    rw [show cliffordCoordinates E = fun y =>
-      (-σ⁻¹) • cliffordCoordinates (cauchyKernel (n + 1)) (y - x) from funext hEK]
-    have h2 : ContinuousAt (fun z : EuclideanPoint (n + 1) => z - x) y :=
-      continuousAt_id.sub continuousAt_const
-    exact ((h1.comp_of_eq h2 rfl).const_smul (-σ⁻¹ : ℝ)).continuousWithinAt
+  have hEc : ContinuousOn (cliffordCoordinates E) (Icc c d \ O) :=
+    (show ContDiffOn ℝ 1 _ _ from
+      cliffordContDiffOn_fundamentalSolution_sub_const x).continuousOn.mono
+        fun y hy h => hxJ (h ▸ hy.1)
   have hsplit := boxFluxMul_sub_right hcd hEc (hfc.mono fun y hy => hsub hy.2)
     (continuousOn_const (c := 𝔈 A))
   have hA : boxFluxMul c d E (fun _ => A) = 0 := by
@@ -1316,15 +1308,31 @@ theorem cliffordCoordinates_smoothReverse (f : EuclideanPoint n → EuclideanCli
   simp [reverseCoordEquiv, smoothReverse, cliffordCoordinates_apply]
   rfl
 
+/-- `f` continuous on `U` has its reverse continuous on `U`. -/
+theorem continuousOn_cliffordCoordinates_smoothReverse
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} {U : Set (EuclideanPoint n)}
+    (hf : ContinuousOn (cliffordCoordinates f) U) :
+    ContinuousOn (cliffordCoordinates (smoothReverse f)) U := by
+  rw [cliffordCoordinates_smoothReverse]
+  exact (reverseCoordEquiv n).continuous.comp_continuousOn hf
+
+/-- `f` of class `C^k` on `U` has its reverse of class `C^k` on `U`. -/
+theorem CliffordContDiffOn.smoothReverse {k : ℕ}
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} {U : Set (EuclideanPoint n)}
+    (hf : CliffordContDiffOn k f U) :
+    CliffordContDiffOn k (CliffordAnalysis.smoothReverse f) U := by
+  unfold CliffordContDiffOn
+  rw [cliffordCoordinates_smoothReverse]
+  exact (reverseCoordEquiv n).contDiff.comp_contDiffOn hf
+
 /-- Reversion turns the flux `∫_{∂[a, b]} f dσ` into `∫_{∂[a, b]} dσ f̃`, `f̃` the reverse of `f`. -/
 theorem boxFlux_smoothReverse {a b : EuclideanPoint (n + 1)} (hab : a ≤ b)
     {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
     (hf : ContinuousOn (cliffordCoordinates f) (Icc a b)) :
     boxFlux a b (cliffordCoordinates (smoothReverse f)) =
       reverseCoordEquiv (n + 1) (boxFluxMul a b f fun _ => 1) := by
-  have hR : ContinuousOn (cliffordCoordinates (smoothReverse f)) (Icc a b) := by
-    rw [cliffordCoordinates_smoothReverse]
-    exact (reverseCoordEquiv (n + 1)).continuous.comp_continuousOn hf
+  have hR : ContinuousOn (cliffordCoordinates (smoothReverse f)) (Icc a b) :=
+    continuousOn_cliffordCoordinates_smoothReverse hf
   simp only [boxFlux, boxFluxMul, map_sum, map_sub]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [← (cliffordCoordinateMulι i).integral_comp_comm (integrableOn_face hR i ⟨hab i, le_rfl⟩),
@@ -1343,10 +1351,9 @@ theorem smoothRightMonogenicOnNhd_of_boxFluxMul_eq_zero (hn : 2 ≤ n + 1)
     (hflux : ∀ a b, a ≤ b → Icc a b ⊆ U → boxFluxMul a b f (fun _ => 1) = 0) :
     SmoothRightMonogenicOnNhd f U := by
   rw [smoothRightMonogenicOnNhd_iff_smoothMonogenicOnNhd_smoothReverse]
-  refine smoothMonogenicOnNhd_of_boxFlux_eq_zero hn hU ?_ fun a b hab hsub => ?_
-  · rw [cliffordCoordinates_smoothReverse]
-    exact (reverseCoordEquiv (n + 1)).continuous.comp_continuousOn hf
-  · rw [boxFlux_smoothReverse hab (hf.mono hsub), hflux a b hab hsub, map_zero]
+  refine smoothMonogenicOnNhd_of_boxFlux_eq_zero hn hU
+    (continuousOn_cliffordCoordinates_smoothReverse hf) fun a b hab hsub => ?_
+  rw [boxFlux_smoothReverse hab (hf.mono hsub), hflux a b hab hsub, map_zero]
 
 /-- **Painlevé's theorem for right monogenic functions** [BDS82, 10.6, p. 64], `n ≥ 2`: a function
 continuous on an open `U` and right monogenic off the hyperplane `xₖ = c` is right monogenic on `U`. -/
@@ -1356,9 +1363,8 @@ theorem smoothRightMonogenicOnNhd_of_smoothRightMonogenicOnNhd_diff_hyperplane (
     (hm : SmoothRightMonogenicOnNhd f (U \ {x | x k = c})) :
     SmoothRightMonogenicOnNhd f U := by
   rw [smoothRightMonogenicOnNhd_iff_smoothMonogenicOnNhd_smoothReverse] at hm ⊢
-  refine smoothMonogenicOnNhd_of_smoothMonogenicOnNhd_diff_hyperplane hn hU k c ?_ hm
-  rw [cliffordCoordinates_smoothReverse]
-  exact (reverseCoordEquiv (n + 1)).continuous.comp_continuousOn hf
+  exact smoothMonogenicOnNhd_of_smoothMonogenicOnNhd_diff_hyperplane hn hU k c
+    (continuousOn_cliffordCoordinates_smoothReverse hf) hm
 
 /-! ## Cauchy's formula for the derivatives -/
 

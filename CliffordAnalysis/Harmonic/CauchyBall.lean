@@ -46,7 +46,9 @@ For the ball `|y − c| < R` of `ℝ^{n+1}` (`euclideanBall`) and its sphere, wi
 * **the derivatives** [BDS82, 12.1.2 (ii), p. 85],
   `∂ᵥ f(x) = σ(S^{n−1})⁻¹ ∫_{|y−c|=R} (∂ᵥ K)(y − x) dσ_y f(y)` for `f` monogenic in the open ball and continuous on
   its closure (`fderiv_cliffordCoordinates_eq_ballFluxMul`), differentiating under the integral
-  (`hasFDerivAt_ballFluxMul_cauchyKernel_sub`);
+  (`hasFDerivAt_ballFluxMul_cauchyKernel_sub`, from `…_of_ne`, any point off the sphere), for any
+  kernel smooth off the origin (`hasFDerivAt_ballFluxMul_kernel_sub_of_ne`,
+  `fderiv_ballFluxMul_kernel_sub_of_ne`);
 * **the Cauchy integral formula on a ball with holes** [BDS82, 9.6, p. 54],
   `f(x) = ∫_{|y−c|=R} E(y − x) dσ_y f(y) − ∑_j ∫_{|y−a_j|=r_j} E(y − x) dσ_y f(y)`
   (`ballFluxMul_sub_sum_ballFluxMul_fundamentalSolution_sub`), by the residue theorem with `x` as one more point;
@@ -353,19 +355,10 @@ theorem cliffordCoordinates_eq_ballFluxMul_fundamentalSolution_sub {c x : Euclid
     cliffordCoordinates f x = ballFluxMul c R (fun y => fundamentalSolution (n + 1) (y - x)) f -
       ∫ y in euclideanBall c R,
         cliffordCoordinates (fun y => fundamentalSolution (n + 1) (y - x) * smoothDirac f y) y := by
-  set σ := (sphereMeasure (n + 1)).real univ
-  have hσ : 0 < σ := sphereMeasure_real_univ_pos (Nat.succ_pos n)
-  have h : (fun y => fundamentalSolution (n + 1) (y - x)) =
-      fun y => (-σ⁻¹) • cauchyKernel (n + 1) (y - x) := by
-    funext y; rfl
-  have hint : ∫ y in euclideanBall c R,
-      cliffordCoordinates (fun y => fundamentalSolution (n + 1) (y - x) * smoothDirac f y) y =
-      (-σ⁻¹) • ∫ y in euclideanBall c R,
-        cliffordCoordinates (fun y => cauchyKernel (n + 1) (y - x) * smoothDirac f y) y := by
-    rw [← integral_smul]
-    refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-    simp [cliffordCoordinates_apply, fundamentalSolution, σ]
-  rw [hint, h, ballFluxMul_smul_left, ballFluxMul_cauchyKernel_sub_eq hx hU hsub hf, smul_add,
+  have hσ : 0 < (sphereMeasure (n + 1)).real univ := sphereMeasure_real_univ_pos (Nat.succ_pos n)
+  rw [integral_fundamentalSolution_sub_mul]
+  unfold fundamentalSolution
+  rw [ballFluxMul_smul_left, ballFluxMul_cauchyKernel_sub_eq hx hU hsub hf, smul_add,
     smul_neg, neg_smul, neg_neg, smul_smul, inv_mul_cancel₀ hσ.ne', one_smul, add_sub_cancel_right]
 
 /-- **The Cauchy integral formula on a ball** [BDS82, 9.6, p. 54]: `f(x) = ∫_{|y − c| = R} E(y − x) dσ_y f(y)`
@@ -379,6 +372,41 @@ theorem ballFluxMul_fundamentalSolution_sub {c x : EuclideanPoint (n + 1)} {R : 
     setIntegral_congr_fun (measurableSet_euclideanBall c R) (g := fun _ => 0) fun y hy => by
       simp [cliffordCoordinates_apply, hD (hsub (euclideanBall_subset_euclideanClosedBall c R hy))]]
   simp
+
+/-! ## Outside the ball -/
+
+/-- `∫_{|y−c|=R} K(y − x) dσ_y f(y) = ∫_{|y−c|<R} K(y − x) D f(y) dy` for `x` outside the closed
+ball and `f` of class `C¹` near it. -/
+theorem ballFluxMul_cauchyKernel_sub_of_notMem {c x : EuclideanPoint (n + 1)} {R : ℝ} (hR : 0 < R)
+    (hx : x ∉ euclideanClosedBall c R)
+    {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
+    {U : Set (EuclideanPoint (n + 1))} (hU : IsOpen U) (hsub : euclideanClosedBall c R ⊆ U)
+    (hf : CliffordContDiffOn 1 f U) :
+    ballFluxMul c R (fun y => cauchyKernel (n + 1) (y - x)) f =
+      ∫ y in euclideanBall c R,
+        cliffordCoordinates (fun y => cauchyKernel (n + 1) (y - x) * smoothDirac f y) y := by
+  have hsubV : euclideanClosedBall c R ⊆ U ∩ {x}ᶜ := fun y hy => ⟨hsub hy, fun h => hx (h ▸ hy)⟩
+  rw [ballFluxMul_eq_integral hR (hU.inter isOpen_compl_singleton) hsubV
+    ((show ContDiffOn ℝ 1 _ _ from cliffordContDiffOn_cauchyKernel_sub x).mono inter_subset_right)
+    ((show ContDiffOn ℝ 1 (cliffordCoordinates f) U from hf).mono inter_subset_left)]
+  refine setIntegral_congr_fun (measurableSet_euclideanBall c R) fun y hy => ?_
+  simp [cliffordCoordinates_apply,
+    smoothRightDirac_cauchyKernel_sub x (hsubV (euclideanBall_subset_euclideanClosedBall c R hy)).2]
+
+/-- **The Cauchy–Pompeiu formula outside the ball** [BDS82, 9.5, p. 53]:
+`∫_{|y−c|=R} E(y − x) dσ_y f(y) − ∫_{|y−c|<R} E(y − x) D f(y) dy = 0` for `x` outside the closed
+ball and `f` of class `C¹` near it; `0` for `f` monogenic. -/
+theorem ballFluxMul_fundamentalSolution_sub_of_notMem {c x : EuclideanPoint (n + 1)} {R : ℝ}
+    (hR : 0 < R) (hx : x ∉ euclideanClosedBall c R)
+    {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
+    {U : Set (EuclideanPoint (n + 1))} (hU : IsOpen U) (hsub : euclideanClosedBall c R ⊆ U)
+    (hf : CliffordContDiffOn 1 f U) :
+    ballFluxMul c R (fun y => fundamentalSolution (n + 1) (y - x)) f -
+      ∫ y in euclideanBall c R, cliffordCoordinates
+        (fun y => fundamentalSolution (n + 1) (y - x) * smoothDirac f y) y = 0 := by
+  rw [integral_fundamentalSolution_sub_mul]
+  unfold fundamentalSolution
+  rw [ballFluxMul_smul_left, ballFluxMul_cauchyKernel_sub_of_notMem hR hx hU hsub hf, sub_self]
 
 /-! ## Annuli -/
 
@@ -585,11 +613,17 @@ theorem norm_ballFluxMul_le {c : EuclideanPoint (n + 1)} {R : ℝ}
   · rw [norm_smul]; exact mul_le_mul_of_nonneg_left (hM u) (norm_nonneg _)
   · rw [mul_comm, measureReal_def]
 
-theorem euclideanNorm_add_le' (a b : EuclideanPoint n) :
+theorem euclideanNorm_add_le (a b : EuclideanPoint n) :
     euclideanNorm (a + b) ≤ euclideanNorm a + euclideanNorm b := by
   rw [← norm_euclideanSpaceEquiv_symm, ← norm_euclideanSpaceEquiv_symm, ← norm_euclideanSpaceEquiv_symm,
     map_add]
   exact norm_add_le _ _
+
+/-- `|a − b| = |b − a|` in the coordinate model. -/
+theorem euclideanNorm_sub_comm (a b : EuclideanPoint n) :
+    euclideanNorm (a - b) = euclideanNorm (b - a) := by
+  rw [← norm_euclideanSpaceEquiv_symm, ← norm_euclideanSpaceEquiv_symm, map_sub, map_sub,
+    norm_sub_rev]
 
 theorem norm_le_euclideanNorm (z : EuclideanPoint n) : ‖z‖ ≤ euclideanNorm z := by
   rw [euclideanNorm, ← Real.sqrt_sq (norm_nonneg z)]
@@ -646,7 +680,7 @@ theorem tendsto_ballFluxMul_fundamentalSolution_atTop (c x : EuclideanPoint (n +
     have hyc : euclideanNorm (y - c) = ρ := by
       simp only [y, add_sub_cancel_left, euclideanNorm_smul_euclideanSpaceEquiv hρ0.le]
     have hdist : ρ / 2 ≤ euclideanNorm (y - x) := by
-      have htri := euclideanNorm_add_le' (y - x) (x - c)
+      have htri := euclideanNorm_add_le (y - x) (x - c)
       rw [show y - x + (x - c) = y - c by abel, hyc] at htri
       linarith
     have hEy : ‖cliffordCoordinates E y‖ ≤ σ⁻¹ * CE * (ρ / 2) ^ (1 - ((n + 1 : ℕ) : ℝ)) := by
@@ -720,10 +754,6 @@ theorem cliffordCoordinates_eq_sub_ballFluxMul_of_tendsto {c x : EuclideanPoint 
     rw [hEdef]
     exact (ballFluxMul_sub_ballFluxMul_fundamentalSolution_sub hR ⟨hxR, hρ⟩ hU
       (fun y hy => hsub hy.1) hf₀ hD₀).symm
-  obtain ⟨σ, hσdef⟩ : ∃ σ, σ = (sphereMeasure (n + 1)).real univ := ⟨_, rfl⟩
-  have hEK : ∀ y, cliffordCoordinates E y =
-      (-σ⁻¹) • cliffordCoordinates (cauchyKernel (n + 1)) (y - x) := fun y => by
-    simp [hEdef, cliffordCoordinates_apply, fundamentalSolution, hσdef]
   -- the flux through the large spheres tends to `0`
   have hlim₀ : Tendsto (cliffordCoordinates f₀) (cocompact _) (𝓝 0) := by
     rw [hcc₀, ← sub_self (𝔈 A)]
@@ -735,43 +765,22 @@ theorem cliffordCoordinates_eq_sub_ballFluxMul_of_tendsto {c x : EuclideanPoint 
     (eventually_gt_atTop d).mono fun ρ hρ => by rw [hann ρ hρ]; abel
   have h0 := tendsto_nhds_unique (tendsto_const_nhds.congr' (hev.mono fun ρ h => h.symm)) hto
   have hsph : {y | euclideanNorm (y - c) = R} ⊆ U := fun y hy => hsub (le_of_eq hy.symm)
-  have hEc : ContinuousOn (cliffordCoordinates E) {y | euclideanNorm (y - c) = R} := fun y hy => by
-    have hyx : y - x ≠ 0 := sub_ne_zero.2 fun h => by
-      have := hy; simp only [mem_ofPred_eq] at this; rw [h] at this; linarith
-    have h1 : ContinuousAt (cliffordCoordinates (cauchyKernel (n + 1))) (y - x) :=
-      (cliffordSmoothAt_iff.1 (cliffordSmoothAt_cauchyKernel hyx)).continuousAt
-    rw [show cliffordCoordinates E = fun y =>
-      (-σ⁻¹) • cliffordCoordinates (cauchyKernel (n + 1)) (y - x) from funext hEK]
-    have h2 : ContinuousAt (fun z : EuclideanPoint (n + 1) => z - x) y :=
-      continuousAt_id.sub continuousAt_const
-    exact ((h1.comp_of_eq h2 rfl).const_smul (-σ⁻¹ : ℝ)).continuousWithinAt
+  have hEc : ContinuousOn (cliffordCoordinates E) {y | euclideanNorm (y - c) = R} := by
+    rw [hEdef]
+    refine (show ContDiffOn ℝ 1 _ _ from
+      cliffordContDiffOn_fundamentalSolution_sub_const x).continuousOn.mono fun y hy h => ?_
+    have : euclideanNorm (y - c) = R := hy
+    rw [show y = x from h] at this; linarith
   have hsplit := ballFluxMul_sub_right hR.le hEc (hfc.mono hsph) (continuousOn_const (c := 𝔈 A))
   have hA : ballFluxMul c R E (fun _ => A) = 0 := by
-    have hKE : E = fun y => (-σ⁻¹) • cauchyKernel (n + 1) (y - x) := by
-      rw [hEdef]; funext y; simp [fundamentalSolution, hσdef]
-    rw [hKE, ballFluxMul_smul_left]
-    set V : Set (EuclideanPoint (n + 1)) := {x}ᶜ
-    have hsubV : euclideanClosedBall c R ⊆ V := fun y hy h => by
-      have : euclideanNorm (y - c) ≤ R := hy
-      rw [show y = x from h] at this; linarith
-    have hK : CliffordContDiffOn 1 (fun y => cauchyKernel (n + 1) (y - x)) V := by
-      unfold CliffordContDiffOn
-      have : cliffordCoordinates (fun y => cauchyKernel (n + 1) (y - x)) =
-          cliffordCoordinates (cauchyKernel (n + 1)) ∘ fun y => y - x := rfl
-      rw [this]
-      exact fun y hy => (((cliffordSmoothAt_iff.1 (cliffordSmoothAt_cauchyKernel
-        (sub_ne_zero.2 hy))).comp y (contDiffAt_id.sub contDiffAt_const)).of_le
-        (by simp)).contDiffWithinAt
-    have hDr : EqOn (smoothRightDirac fun y => cauchyKernel (n + 1) (y - x)) 0 V := fun y hy => by
-      have : (fun y => cauchyKernel (n + 1) (y - x)) = fun y => cauchyKernel (n + 1) (y + -x) := by
-        funext y; rw [sub_eq_add_neg]
-      rw [this, smoothRightDirac_comp_add, ← sub_eq_add_neg]
-      exact (smoothRightMonogenicOnNhd_cauchyKernel (y - x) (sub_ne_zero.2 hy)).2
+    have h := ballFluxMul_fundamentalSolution_sub_of_notMem hR (x := x) (fun h => by
+      have : euclideanNorm (x - c) ≤ R := h
+      linarith) isOpen_univ (subset_univ _) (f := fun _ => A)
+      (by unfold CliffordContDiffOn; exact contDiffOn_const)
     have hDc : smoothDirac (fun _ : EuclideanPoint (n + 1) => A) = 0 := by
       funext y; simp [smoothDirac, smoothPartial_const]
-    rw [ballFluxMul_eq_zero hR isOpen_compl_singleton hsubV hK
-      (by unfold CliffordContDiffOn; exact contDiffOn_const) hDr (by rw [hDc]; exact fun _ _ => rfl),
-      smul_zero]
+    rw [hDc] at h
+    simpa [hEdef] using h
   rw [show (fun y => f y - A) = f₀ from rfl, hA, sub_zero] at hsplit
   have hx₀ : cliffordCoordinates f₀ x = cliffordCoordinates f x - 𝔈 A := by rw [hcc₀]
   rw [hsplit, hx₀] at h0
@@ -854,22 +863,10 @@ theorem ballFluxMul_eq_sum_ballFluxMul {ι : Type*} (s : Finset ι) {c : Euclide
       linarith [hr j hj]
     · exact Or.inl (hsub ⟨hy, hya⟩)
   have hmul : ∀ h : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
-      CliffordContDiffOn 1 h U → CliffordContDiffOn 1 (fun y => χ y • h y) W := by
-    intro h hh
-    have hcoord : cliffordCoordinates (fun y => χ y • h y) = fun y => χ y • cliffordCoordinates h y := by
-      funext y; simp [cliffordCoordinates_apply]
-    unfold CliffordContDiffOn
-    rw [hcoord]
-    intro y hy
-    rcases hy with hyU | hyB
-    · exact ((hχs.contDiffAt.of_le (by simp)).smul
-        ((show ContDiffOn ℝ 1 (cliffordCoordinates h) U from hh).contDiffAt
-          (hU.mem_nhds hyU))).contDiffWithinAt
-    · obtain ⟨j, hj, hyj⟩ := mem_iUnion₂.1 hyB
-      have hev : (fun y => χ y • cliffordCoordinates h y) =ᶠ[𝓝 y] fun _ => 0 := by
-        filter_upwards [(isOpen_euclideanBall (a j) (r j / 3)).mem_nhds hyj] with z hz
-        rw [hχ0 j hj z hz, zero_smul]
-      exact (contDiffAt_const.congr_of_eventuallyEq hev).contDiffWithinAt
+      CliffordContDiffOn 1 h U → CliffordContDiffOn 1 (fun y => χ y • h y) W := fun h hh =>
+    hh.cutoff_smul hχs hU (isOpen_biUnion fun j _ => isOpen_euclideanBall _ _) fun y hy => by
+      obtain ⟨j, hj, hyj⟩ := mem_iUnion₂.1 hy
+      exact hχ0 j hj y hyj
   set g' := fun y => χ y • g y
   set f' := fun y => χ y • f y
   have hg' := hmul g hg
@@ -883,23 +880,13 @@ theorem ballFluxMul_eq_sum_ballFluxMul {ι : Type*} (s : Finset ι) {c : Euclide
       exact hy.2 (mem_iUnion₂.2 ⟨j, hj, lt_of_not_ge h'⟩)
     have hyFar : y ∈ Far := mem_iInter₂.2 fun j hj => by
       show 2 * r j / 3 < euclideanNorm (y - a j); linarith [hfar j hj, hr j hj]
-    have hnear : ∀ᶠ z in 𝓝 y, χ z = 1 := by
-      filter_upwards [hFar.mem_nhds hyFar] with z hz using hχ1 z hz
-    have hev_g : g' =ᶠ[𝓝 y] g := hnear.mono fun z hz => by simp [g', hz]
-    have hev_f : f' =ᶠ[𝓝 y] f := hnear.mono fun z hz => by simp [f', hz]
     have hyU : y ∈ U := hsub ⟨euclideanBall_subset_euclideanClosedBall c R hy.1, fun ⟨j, hj, hja⟩ => by
       have := hfar j hj
       rw [← hja, sub_self, show euclideanNorm (0 : EuclideanPoint (n + 1)) = 0 by
         simp [euclideanNorm, euclideanNormSq]] at this
       linarith [hr j hj]⟩
-    have h1 : smoothRightDirac g' y = 0 := by
-      have := hDg hyU
-      simp only [smoothRightDirac, Pi.zero_apply] at this ⊢
-      rw [← this]
-      simp only [smoothPartial_congr_of_eventuallyEq _ hev_g]
-    have h2 : smoothDirac f' y = 0 := by
-      rw [smoothDirac_congr_of_eventuallyEq hev_f]; exact hDf hyU
-    simp [cliffordCoordinates_apply, h1, h2]
+    exact cliffordCoordinates_stokesIntegrand_cutoff_eq_zero
+      (Filter.mem_of_superset (hFar.mem_nhds hyFar) hχ1) (hDg hyU) (hDf hyU)
   -- `χ = 1` on all the spheres
   have hbig : ∀ u : unitSphere (n + 1), χ (c + R • 𝔢 u) = 1 := fun u => by
     refine hχ1 _ (mem_iInter₂.2 fun j hj => ?_)
@@ -1274,27 +1261,28 @@ def sphereMulCoord (v F : EuclideanCliffordCoordinates (n + 1)) :
 theorem sphereMulCoord_apply (v F w : EuclideanCliffordCoordinates (n + 1)) :
     sphereMulCoord v F w = 𝕄 (𝕄 w v) F := rfl
 
-/-- **Differentiation under the Cauchy integral on a sphere**: for `x₀` inside the ball and `f` continuous
-on the sphere, `x ↦ ∫_{|y−c|=R} K(y − x) dσ_y f(y)` is differentiable at `x₀`, the kernel differentiated
-under the integral. -/
-theorem hasFDerivAt_ballFluxMul_cauchyKernel_sub {c x₀ : EuclideanPoint (n + 1)} {R : ℝ}
-    (hx₀ : x₀ ∈ euclideanBall c R) {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
+/-- **Differentiation under the flux**: for a kernel `K` smooth off the origin, `x₀` not on
+`|y − c| = R` and `f` continuous on the sphere, `x ↦ ∫_{|y−c|=R} K(y − x) dσ_y f(y)` is
+differentiable at `x₀`, the kernel differentiated under the integral: the integrand and its
+derivative are continuous on `B̄(x₀, ε) × S`, `ε = |R − |x₀ − c||/2`, and so dominated. -/
+theorem hasFDerivAt_ballFluxMul_kernel_sub_of_ne {c x₀ : EuclideanPoint (n + 1)} {R : ℝ}
+    (hR : 0 ≤ R) (hx₀ : euclideanNorm (x₀ - c) ≠ R)
+    {K f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
+    (hK : ContDiffOn ℝ ∞ (cliffordCoordinates K) {0}ᶜ)
     (hf : ContinuousOn (cliffordCoordinates f) {y | euclideanNorm (y - c) = R}) :
-    HasFDerivAt (fun x => ballFluxMul c R (fun y => cauchyKernel (n + 1) (y - x)) f)
+    HasFDerivAt (fun x => ballFluxMul c R (fun y => K (y - x)) f)
       (∫ u, R ^ n • (sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u))
         (cliffordCoordinates f (c + R • 𝔢 u))).comp
-          ((fderiv ℝ (cliffordCoordinates (cauchyKernel (n + 1))) (c + R • 𝔢 u - x₀)).comp
+          ((fderiv ℝ (cliffordCoordinates K) (c + R • 𝔢 u - x₀)).comp
             (-ContinuousLinearMap.id ℝ (EuclideanPoint (n + 1)))) ∂sphereMeasure (n + 1)) x₀ := by
-  obtain ⟨G, hGdef⟩ : ∃ G, G = cliffordCoordinates (cauchyKernel (n + 1)) := ⟨_, rfl⟩
+  obtain ⟨G, hGdef⟩ : ∃ G, G = cliffordCoordinates K := ⟨_, rfl⟩
   rw [← hGdef]
-  have hR : 0 ≤ R := (euclideanNorm_nonneg _).trans (le_of_lt hx₀)
-  have hG : ContDiffOn ℝ ∞ G {0}ᶜ := fun z hz => by
-    rw [hGdef]; exact (cliffordSmoothAt_iff.1 (cliffordSmoothAt_cauchyKernel hz)).contDiffWithinAt
+  have hG : ContDiffOn ℝ ∞ G {0}ᶜ := hGdef ▸ hK
   have hG' : ContinuousOn (fderiv ℝ G) {0}ᶜ :=
     hG.continuousOn_fderiv_of_isOpen isOpen_compl_singleton (by simp)
   obtain ⟨d, hd⟩ : ∃ d, d = euclideanNorm (x₀ - c) := ⟨_, rfl⟩
-  have hdR : d < R := hd ▸ hx₀
-  obtain ⟨ε, hεdef⟩ : ∃ ε, ε = (R - d) / 2 := ⟨_, rfl⟩
+  obtain ⟨ε, hεdef⟩ : ∃ ε, ε = |R - d| / 2 := ⟨_, rfl⟩
+  have hRd : 0 < |R - d| := abs_pos.2 (sub_ne_zero.2 (by rw [hd]; exact Ne.symm hx₀))
   have hε : 0 < ε := by rw [hεdef]; linarith
   have hp : Continuous fun u : unitSphere (n + 1) => c + R • 𝔢 u := by fun_prop
   have hpS : ∀ u : unitSphere (n + 1), c + R • 𝔢 u ∈ {y | euclideanNorm (y - c) = R} := fun u =>
@@ -1304,12 +1292,14 @@ theorem hasFDerivAt_ballFluxMul_cauchyKernel_sub {c x₀ : EuclideanPoint (n + 1
       have h1 := euclideanNorm_sphere_point (c := c) hR u
       rw [sub_eq_zero.1 h] at h1
       have hxx : euclideanNorm (x - x₀) ≤ ε := hx
-      have htri := euclideanNorm_add_le' (x - x₀) (x₀ - c)
-      rw [show x - x₀ + (x₀ - c) = x - c by abel, h1] at htri
-      rw [hεdef] at hxx
-      rw [← hd] at htri
+      have ht1 := euclideanNorm_add_le (x - x₀) (x₀ - c)
+      have ht2 := euclideanNorm_add_le (x₀ - x) (x - c)
+      rw [show x - x₀ + (x₀ - c) = x - c by abel, h1, ← hd] at ht1
+      rw [show x₀ - x + (x - c) = x₀ - c by abel, h1, ← hd, euclideanNorm_sub_comm] at ht2
+      have : |R - d| ≤ ε := abs_le.2 ⟨by linarith, by linarith⟩
+      rw [hεdef] at this
       linarith
-  have hK : IsCompact (euclideanClosedBall x₀ ε) := isCompact_euclideanClosedBall x₀ ε
+  have hKc : IsCompact (euclideanClosedBall x₀ ε) := isCompact_euclideanClosedBall x₀ ε
   have hBn : euclideanBall x₀ ε ∈ 𝓝 x₀ := (isOpen_euclideanBall x₀ ε).mem_nhds (by
     show euclideanNorm (x₀ - x₀) < ε
     rw [sub_self, show euclideanNorm (0 : EuclideanPoint (n + 1)) = 0 by
@@ -1319,59 +1309,70 @@ theorem hasFDerivAt_ballFluxMul_cauchyKernel_sub {c x₀ : EuclideanPoint (n + 1
   have hfy : Continuous fun u : unitSphere (n + 1) => cliffordCoordinates f (c + R • 𝔢 u) :=
     hf.comp_continuous hp hpS
   have hSc : Continuous fun u : unitSphere (n + 1) =>
-      sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u)) (cliffordCoordinates f (c + R • 𝔢 u)) := by
-    have h1 : Continuous fun u : unitSphere (n + 1) => (𝕄).flip (cliffordCoordinates f (c + R • 𝔢 u)) :=
+      sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u))
+        (cliffordCoordinates f (c + R • 𝔢 u)) := by
+    have h1 : Continuous fun u : unitSphere (n + 1) =>
+        (𝕄).flip (cliffordCoordinates f (c + R • 𝔢 u)) :=
       (𝕄).flip.continuous.comp hfy
-    have h2 : Continuous fun u : unitSphere (n + 1) => (𝕄).flip (cliffordVectorCoord (n + 1) (𝔢 u)) :=
+    have h2 : Continuous fun u : unitSphere (n + 1) =>
+        (𝕄).flip (cliffordVectorCoord (n + 1) (𝔢 u)) :=
       (𝕄).flip.continuous.comp hv
     exact h1.clm_comp h2
   obtain ⟨F', hF'def⟩ : ∃ F' : EuclideanPoint (n + 1) → unitSphere (n + 1) →
-      EuclideanPoint (n + 1) →L[ℝ] EuclideanCliffordCoordinates (n + 1), F' = fun x (u : unitSphere (n + 1)) =>
-    R ^ n • (sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u)) (cliffordCoordinates f (c + R • 𝔢 u))).comp
+      EuclideanPoint (n + 1) →L[ℝ] EuclideanCliffordCoordinates (n + 1),
+      F' = fun x (u : unitSphere (n + 1)) =>
+    R ^ n • (sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u))
+      (cliffordCoordinates f (c + R • 𝔢 u))).comp
       ((fderiv ℝ G (c + R • 𝔢 u - x)).comp (-ContinuousLinearMap.id ℝ (EuclideanPoint (n + 1)))) :=
     ⟨_, rfl⟩
   have hF'c : ContinuousOn (fun q : EuclideanPoint (n + 1) × unitSphere (n + 1) => F' q.1 q.2)
       (euclideanClosedBall x₀ ε ×ˢ univ) := by
     have h2 : ContinuousOn (fun q : EuclideanPoint (n + 1) × unitSphere (n + 1) =>
         fderiv ℝ G (c + R • 𝔢 q.2 - q.1)) (euclideanClosedBall x₀ ε ×ˢ univ) :=
-      hG'.comp ((hp.comp continuous_snd).sub continuous_fst).continuousOn fun q hq => hne q.1 hq.1 q.2
+      hG'.comp ((hp.comp continuous_snd).sub continuous_fst).continuousOn
+        fun q hq => hne q.1 hq.1 q.2
     have h3 : ContinuousOn (fun q : EuclideanPoint (n + 1) × unitSphere (n + 1) =>
-        (fderiv ℝ G (c + R • 𝔢 q.2 - q.1)).comp (-ContinuousLinearMap.id ℝ (EuclideanPoint (n + 1))))
+        (fderiv ℝ G (c + R • 𝔢 q.2 - q.1)).comp
+          (-ContinuousLinearMap.id ℝ (EuclideanPoint (n + 1))))
         (euclideanClosedBall x₀ ε ×ˢ univ) := h2.clm_comp continuousOn_const
     have h4 : ContinuousOn (fun q : EuclideanPoint (n + 1) × unitSphere (n + 1) =>
-        sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 q.2)) (cliffordCoordinates f (c + R • 𝔢 q.2)))
+        sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 q.2))
+          (cliffordCoordinates f (c + R • 𝔢 q.2)))
         (euclideanClosedBall x₀ ε ×ˢ univ) := (hSc.comp continuous_snd).continuousOn
     rw [hF'def]
     beta_reduce
     exact (continuousOn_const (c := R ^ n)).smul (h4.clm_comp h3)
-  obtain ⟨B, hB⟩ := (hK.prod isCompact_univ).exists_bound_of_continuousOn hF'c
+  obtain ⟨B, hB⟩ := (hKc.prod isCompact_univ).exists_bound_of_continuousOn hF'c
   have hrep : ∀ x (u : unitSphere (n + 1)), R ^ n • cliffordCoordinates
-      (fun y => cauchyKernel (n + 1) (y - x) * CliffordAlgebra.ι (euclideanQuadraticForm (n + 1)) (𝔢 u) *
-        f y) (c + R • 𝔢 u) =
-      R ^ n • sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u)) (cliffordCoordinates f (c + R • 𝔢 u))
-        (G (c + R • 𝔢 u - x)) := fun x u => by
+      (fun y => K (y - x) * CliffordAlgebra.ι (euclideanQuadraticForm (n + 1)) (𝔢 u) * f y)
+        (c + R • 𝔢 u) =
+      R ^ n • sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u))
+        (cliffordCoordinates f (c + R • 𝔢 u)) (G (c + R • 𝔢 u - x)) := fun x u => by
     simp [sphereMulCoord_apply, hGdef, cliffordCoordinates_apply, cliffordMulCoord_apply,
       cliffordVectorCoord_apply]
-  have hfun : (fun x => ballFluxMul c R (fun y => cauchyKernel (n + 1) (y - x)) f) = fun x =>
-      ∫ u, R ^ n • sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u)) (cliffordCoordinates f (c + R • 𝔢 u))
-        (G (c + R • 𝔢 u - x)) ∂sphereMeasure (n + 1) := by
+  have hfun : (fun x => ballFluxMul c R (fun y => K (y - x)) f) = fun x =>
+      ∫ u, R ^ n • sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u))
+        (cliffordCoordinates f (c + R • 𝔢 u)) (G (c + R • 𝔢 u - x)) ∂sphereMeasure (n + 1) := by
     funext x
     unfold ballFluxMul
     exact integral_congr_ae (Eventually.of_forall fun u => hrep x u)
   have hFc : ∀ x ∈ euclideanClosedBall x₀ ε, Continuous fun u : unitSphere (n + 1) =>
-      R ^ n • sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u)) (cliffordCoordinates f (c + R • 𝔢 u))
-        (G (c + R • 𝔢 u - x)) := by
+      R ^ n • sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u))
+        (cliffordCoordinates f (c + R • 𝔢 u)) (G (c + R • 𝔢 u - x)) := by
     intro x hx
     have h1 : Continuous fun u : unitSphere (n + 1) => G (c + R • 𝔢 u - x) :=
       hG.continuousOn.comp_continuous (hp.sub continuous_const) fun u => hne x hx u
     exact (hSc.clm_apply h1).const_smul (R ^ n)
-  have hx₀K : x₀ ∈ euclideanClosedBall x₀ ε := euclideanBall_subset_euclideanClosedBall x₀ ε (mem_of_mem_nhds hBn)
+  have hx₀K : x₀ ∈ euclideanClosedBall x₀ ε :=
+    euclideanBall_subset_euclideanClosedBall x₀ ε (mem_of_mem_nhds hBn)
   rw [hfun]
-  suffices h : HasFDerivAt _ (∫ u, F' x₀ u ∂sphereMeasure (n + 1)) x₀ by rw [hF'def] at h; exact h
+  suffices h : HasFDerivAt _ (∫ u, F' x₀ u ∂sphereMeasure (n + 1)) x₀ by
+    rw [hF'def] at h; exact h
   refine hasFDerivAt_integral_of_dominated_of_fderiv_le (bound := fun _ => B)
-    (F := fun x (u : unitSphere (n + 1)) => R ^ n • sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u))
-      (cliffordCoordinates f (c + R • 𝔢 u)) (G (c + R • 𝔢 u - x))) (F' := F') hBn ?_ (integrable_sphereMeasure_of_continuous (hFc x₀ hx₀K)) ?_ ?_
-    (integrable_const B) ?_
+    (F := fun x (u : unitSphere (n + 1)) => R ^ n •
+      sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u))
+      (cliffordCoordinates f (c + R • 𝔢 u)) (G (c + R • 𝔢 u - x))) (F' := F') hBn ?_
+    (integrable_sphereMeasure_of_continuous (hFc x₀ hx₀K)) ?_ ?_ (integrable_const B) ?_
   · filter_upwards [hBn] with x hx
     exact (hFc x (euclideanBall_subset_euclideanClosedBall x₀ ε hx)).aestronglyMeasurable
   · have h : Continuous fun u : unitSphere (n + 1) => F' x₀ u :=
@@ -1383,12 +1384,15 @@ theorem hasFDerivAt_ballFluxMul_cauchyKernel_sub {c x₀ : EuclideanPoint (n + 1
   · refine Eventually.of_forall fun u x hx => ?_
     have hz := hne x (euclideanBall_subset_euclideanClosedBall x₀ ε hx) u
     have hd : HasFDerivAt G (fderiv ℝ G (c + R • 𝔢 u - x)) (c + R • 𝔢 u - x) :=
-      ((hG.contDiffAt (isOpen_compl_singleton.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
+      ((hG.contDiffAt (isOpen_compl_singleton.mem_nhds hz)).differentiableAt
+        (by simp)).hasFDerivAt
     have hsub : HasFDerivAt (fun x' : EuclideanPoint (n + 1) => c + R • 𝔢 u - x')
         (-ContinuousLinearMap.id ℝ (EuclideanPoint (n + 1))) x := (hasFDerivAt_id x).const_sub _
     have hGc := hd.comp x hsub
-    obtain ⟨L, hL⟩ : ∃ L : EuclideanCliffordCoordinates (n + 1) →L[ℝ] EuclideanCliffordCoordinates (n + 1),
-        L = R ^ n • sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u)) (cliffordCoordinates f (c + R • 𝔢 u)) :=
+    obtain ⟨L, hL⟩ : ∃ L : EuclideanCliffordCoordinates (n + 1) →L[ℝ]
+        EuclideanCliffordCoordinates (n + 1),
+        L = R ^ n • sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u))
+          (cliffordCoordinates f (c + R • 𝔢 u)) :=
       ⟨_, rfl⟩
     have hcomp := L.hasFDerivAt.comp x hGc
     subst hL
@@ -1397,6 +1401,83 @@ theorem hasFDerivAt_ballFluxMul_cauchyKernel_sub {c x₀ : EuclideanPoint (n + 1
     · rw [hF'def]
       ext w
       simp [ContinuousLinearMap.comp_apply]
+
+/-- **The derivative of the flux in a direction**: for `K` smooth off the origin, `x₀` not on
+`|y − c| = R` and `f` continuous on the sphere, the derivative of
+`x ↦ ∫_{|y−c|=R} K(y − x) dσ_y f(y)` at `x₀` in the direction `v` is
+`−∫_{|y−c|=R} (∂ᵥ K)(y − x₀) dσ_y f(y)`. -/
+theorem fderiv_ballFluxMul_kernel_sub_of_ne {c x₀ : EuclideanPoint (n + 1)} {R : ℝ}
+    (hR : 0 ≤ R) (hx₀ : euclideanNorm (x₀ - c) ≠ R)
+    {K f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
+    (hK : ContDiffOn ℝ ∞ (cliffordCoordinates K) {0}ᶜ)
+    (hf : ContinuousOn (cliffordCoordinates f) {y | euclideanNorm (y - c) = R})
+    (v : EuclideanPoint (n + 1)) :
+    fderiv ℝ (fun x => ballFluxMul c R (fun y => K (y - x)) f) x₀ v =
+      -ballFluxMul c R (fun y => (𝔈).symm (fderiv ℝ (cliffordCoordinates K) (y - x₀) v)) f := by
+  rw [(hasFDerivAt_ballFluxMul_kernel_sub_of_ne hR hx₀ hK hf).fderiv]
+  obtain ⟨G, hGdef⟩ : ∃ G, G = cliffordCoordinates K := ⟨_, rfl⟩
+  rw [← hGdef]
+  have hG : ContDiffOn ℝ ∞ G {0}ᶜ := hGdef ▸ hK
+  have hG' : ContinuousOn (fderiv ℝ G) {0}ᶜ :=
+    hG.continuousOn_fderiv_of_isOpen isOpen_compl_singleton (by simp)
+  have hp : Continuous fun u : unitSphere (n + 1) => c + R • 𝔢 u := by fun_prop
+  have hne : ∀ u : unitSphere (n + 1), c + R • 𝔢 u - x₀ ≠ 0 := fun u h => by
+    have h1 := euclideanNorm_sphere_point (c := c) hR u
+    rw [sub_eq_zero.1 h] at h1
+    exact hx₀ h1
+  have hv : Continuous fun u : unitSphere (n + 1) => cliffordVectorCoord (n + 1) (𝔢 u) :=
+    (cliffordVectorCoord (n + 1)).continuous.comp ((𝔢).continuous.comp continuous_subtype_val)
+  have hfy : Continuous fun u : unitSphere (n + 1) => cliffordCoordinates f (c + R • 𝔢 u) :=
+    hf.comp_continuous hp fun u => euclideanNorm_sphere_point hR u
+  have hSc : Continuous fun u : unitSphere (n + 1) =>
+      sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u)) (cliffordCoordinates f (c + R • 𝔢 u)) :=
+    ((𝕄).flip.continuous.comp hfy).clm_comp ((𝕄).flip.continuous.comp hv)
+  have h2 : Continuous fun u : unitSphere (n + 1) => fderiv ℝ G (c + R • 𝔢 u - x₀) :=
+    hG'.comp_continuous (hp.sub continuous_const) hne
+  have hint : Integrable (fun u : unitSphere (n + 1) => R ^ n •
+      (sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u))
+        (cliffordCoordinates f (c + R • 𝔢 u))).comp
+        ((fderiv ℝ G (c + R • 𝔢 u - x₀)).comp
+          (-ContinuousLinearMap.id ℝ (EuclideanPoint (n + 1)))))
+      (sphereMeasure (n + 1)) :=
+    integrable_sphereMeasure_of_continuous
+      ((continuous_const (y := R ^ n)).smul (hSc.clm_comp (h2.clm_comp continuous_const)))
+  rw [ContinuousLinearMap.integral_apply hint, ballFluxMul, ← integral_neg]
+  refine integral_congr_ae (Eventually.of_forall fun u => ?_)
+  simp only [FunLike.coe_smul, Pi.smul_apply, ContinuousLinearMap.comp_apply, neg_apply,
+    ContinuousLinearMap.id_apply, map_neg, sphereMulCoord_apply, cliffordCoordinates_apply,
+    smul_neg]
+  rw [← cliffordMulCoord_apply, ← cliffordMulCoord_apply, LinearEquiv.apply_symm_apply,
+    cliffordVectorCoord_apply]
+
+/-- **Differentiation under the Cauchy integral on a sphere**: for `x₀` not on `|y − c| = R`
+and `f` continuous on the sphere, `x ↦ ∫_{|y−c|=R} K(y − x) dσ_y f(y)` is differentiable at
+`x₀`, the kernel differentiated under the integral. -/
+theorem hasFDerivAt_ballFluxMul_cauchyKernel_sub_of_ne {c x₀ : EuclideanPoint (n + 1)} {R : ℝ}
+    (hR : 0 ≤ R) (hx₀ : euclideanNorm (x₀ - c) ≠ R)
+    {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
+    (hf : ContinuousOn (cliffordCoordinates f) {y | euclideanNorm (y - c) = R}) :
+    HasFDerivAt (fun x => ballFluxMul c R (fun y => cauchyKernel (n + 1) (y - x)) f)
+      (∫ u, R ^ n • (sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u))
+        (cliffordCoordinates f (c + R • 𝔢 u))).comp
+          ((fderiv ℝ (cliffordCoordinates (cauchyKernel (n + 1))) (c + R • 𝔢 u - x₀)).comp
+            (-ContinuousLinearMap.id ℝ (EuclideanPoint (n + 1)))) ∂sphereMeasure (n + 1)) x₀ :=
+  hasFDerivAt_ballFluxMul_kernel_sub_of_ne hR hx₀
+    (fun _ hz => (cliffordSmoothAt_iff.1 (cliffordSmoothAt_cauchyKernel hz)).contDiffWithinAt) hf
+
+/-- **Differentiation under the Cauchy integral on a sphere**: for `x₀` inside the ball and `f` continuous
+on the sphere, `x ↦ ∫_{|y−c|=R} K(y − x) dσ_y f(y)` is differentiable at `x₀`, the kernel differentiated
+under the integral. -/
+theorem hasFDerivAt_ballFluxMul_cauchyKernel_sub {c x₀ : EuclideanPoint (n + 1)} {R : ℝ}
+    (hx₀ : x₀ ∈ euclideanBall c R) {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
+    (hf : ContinuousOn (cliffordCoordinates f) {y | euclideanNorm (y - c) = R}) :
+    HasFDerivAt (fun x => ballFluxMul c R (fun y => cauchyKernel (n + 1) (y - x)) f)
+      (∫ u, R ^ n • (sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u))
+        (cliffordCoordinates f (c + R • 𝔢 u))).comp
+          ((fderiv ℝ (cliffordCoordinates (cauchyKernel (n + 1))) (c + R • 𝔢 u - x₀)).comp
+            (-ContinuousLinearMap.id ℝ (EuclideanPoint (n + 1)))) ∂sphereMeasure (n + 1)) x₀ :=
+  hasFDerivAt_ballFluxMul_cauchyKernel_sub_of_ne ((euclideanNorm_nonneg _).trans (le_of_lt hx₀))
+    (ne_of_lt hx₀) hf
 
 
 /-- **Cauchy's formula for the derivatives on a ball**: for `f` monogenic of class `C¹` in the open ball
@@ -1420,41 +1501,11 @@ theorem fderiv_cliffordCoordinates_eq_ballFluxMul {c x₀ : EuclideanPoint (n + 
     rw [← ballFluxMul_fundamentalSolution_sub_of_continuousOn hx hf hD hc, ← ballFluxMul_smul_left]
     rfl
   have hder := ((hasFDerivAt_ballFluxMul_cauchyKernel_sub hx₀ hfs).const_smul (-σ⁻¹)).congr_of_eventuallyEq hev
-  rw [hder.fderiv]
-  obtain ⟨G, hGdef⟩ : ∃ G, G = cliffordCoordinates (cauchyKernel (n + 1)) := ⟨_, rfl⟩
-  rw [← hGdef]
-  have hG : ContDiffOn ℝ ∞ G {0}ᶜ := fun z hz => by
-    rw [hGdef]; exact (cliffordSmoothAt_iff.1 (cliffordSmoothAt_cauchyKernel hz)).contDiffWithinAt
-  have hG' : ContinuousOn (fderiv ℝ G) {0}ᶜ :=
-    hG.continuousOn_fderiv_of_isOpen isOpen_compl_singleton (by simp)
-  have hp : Continuous fun u : unitSphere (n + 1) => c + R • 𝔢 u := by fun_prop
-  have hne : ∀ u : unitSphere (n + 1), c + R • 𝔢 u - x₀ ≠ 0 := fun u h => by
-    have h1 := euclideanNorm_sphere_point (c := c) hR u
-    rw [sub_eq_zero.1 h] at h1
-    exact (ne_of_lt hx₀) h1
-  have hv : Continuous fun u : unitSphere (n + 1) => cliffordVectorCoord (n + 1) (𝔢 u) :=
-    (cliffordVectorCoord (n + 1)).continuous.comp ((𝔢).continuous.comp continuous_subtype_val)
-  have hfy : Continuous fun u : unitSphere (n + 1) => cliffordCoordinates f (c + R • 𝔢 u) :=
-    hfs.comp_continuous hp fun u => euclideanNorm_sphere_point hR u
-  have hSc : Continuous fun u : unitSphere (n + 1) =>
-      sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u)) (cliffordCoordinates f (c + R • 𝔢 u)) :=
-    ((𝕄).flip.continuous.comp hfy).clm_comp ((𝕄).flip.continuous.comp hv)
-  have h2 : Continuous fun u : unitSphere (n + 1) => fderiv ℝ G (c + R • 𝔢 u - x₀) :=
-    hG'.comp_continuous (hp.sub continuous_const) hne
-  have hint : Integrable (fun u : unitSphere (n + 1) => R ^ n •
-      (sphereMulCoord (cliffordVectorCoord (n + 1) (𝔢 u)) (cliffordCoordinates f (c + R • 𝔢 u))).comp
-        ((fderiv ℝ G (c + R • 𝔢 u - x₀)).comp (-ContinuousLinearMap.id ℝ (EuclideanPoint (n + 1)))))
-      (sphereMeasure (n + 1)) :=
-    integrable_sphereMeasure_of_continuous
-      ((continuous_const (y := R ^ n)).smul (hSc.clm_comp (h2.clm_comp continuous_const)))
-  rw [FunLike.coe_smul, Pi.smul_apply, ContinuousLinearMap.integral_apply hint, ballFluxMul, neg_smul,
-    ← smul_neg, ← integral_neg]
-  congr 1
-  refine integral_congr_ae (Eventually.of_forall fun u => ?_)
-  simp only [FunLike.coe_smul, Pi.smul_apply, ContinuousLinearMap.comp_apply, neg_apply,
-    ContinuousLinearMap.id_apply, map_neg, sphereMulCoord_apply, cliffordCoordinates_apply, smul_neg, neg_neg]
-  rw [← cliffordMulCoord_apply, ← cliffordMulCoord_apply, LinearEquiv.apply_symm_apply,
-    cliffordVectorCoord_apply]
+  rw [hder.fderiv, FunLike.coe_smul, Pi.smul_apply,
+    ← (hasFDerivAt_ballFluxMul_cauchyKernel_sub hx₀ hfs).fderiv,
+    fderiv_ballFluxMul_kernel_sub_of_ne hR (ne_of_lt hx₀)
+      (fun _ hz => (cliffordSmoothAt_iff.1 (cliffordSmoothAt_cauchyKernel hz)).contDiffWithinAt)
+      hfs v, neg_smul, smul_neg, neg_neg]
 
 
 /-! ## Balls with holes -/
@@ -1471,24 +1522,6 @@ theorem exists_euclideanClosedBall_subset {V : Set (EuclideanPoint (n + 1))} (hV
 theorem isClosed_euclideanClosedBall (c : EuclideanPoint (n + 1)) (R : ℝ) :
     IsClosed (euclideanClosedBall c R) :=
   isClosed_le (continuous_euclideanNorm.comp (continuous_id.sub continuous_const)) continuous_const
-
-/-- The Cauchy kernel `y ↦ K(y − x)` is of class `C¹` and right monogenic off `x`. -/
-theorem cliffordContDiffOn_cauchyKernel_sub (x : EuclideanPoint (n + 1)) :
-    CliffordContDiffOn 1 (fun y => cauchyKernel (n + 1) (y - x)) {x}ᶜ := by
-  unfold CliffordContDiffOn
-  have : cliffordCoordinates (fun y => cauchyKernel (n + 1) (y - x)) =
-      cliffordCoordinates (cauchyKernel (n + 1)) ∘ fun y => y - x := rfl
-  rw [this]
-  exact fun y hy => (((cliffordSmoothAt_iff.1 (cliffordSmoothAt_cauchyKernel
-    (sub_ne_zero.2 hy))).comp y (contDiffAt_id.sub contDiffAt_const)).of_le
-    (by simp)).contDiffWithinAt
-
-theorem smoothRightDirac_cauchyKernel_sub (x : EuclideanPoint (n + 1)) :
-    EqOn (smoothRightDirac fun y => cauchyKernel (n + 1) (y - x)) 0 {x}ᶜ := fun y hy => by
-  have : (fun y => cauchyKernel (n + 1) (y - x)) = fun y => cauchyKernel (n + 1) (y + -x) := by
-    funext y; rw [sub_eq_add_neg]
-  rw [this, smoothRightDirac_comp_add, ← sub_eq_add_neg]
-  exact (smoothRightMonogenicOnNhd_cauchyKernel (y - x) (sub_ne_zero.2 hy)).2
 
 /-- **The Cauchy integral formula on a ball with holes** [BDS82, 9.6, p. 54]: for `f` monogenic of class `C¹` on a
 neighbourhood of the closed ball `|y − c| ≤ R` minus finitely many points `a_j`, surrounded by disjoint closed balls
@@ -1583,48 +1616,6 @@ theorem ballFluxMul_sub_sum_ballFluxMul_fundamentalSolution_sub {κ : Type*} (s 
   rw [← smul_sub, add_sub_cancel_right]
 
 
-/-! ## Outside the ball -/
-
-/-- `∫_{|y−c|=R} K(y − x) dσ_y f(y) = ∫_{|y−c|<R} K(y − x) D f(y) dy` for `x` outside the closed ball and `f` of
-class `C¹` near it. -/
-theorem ballFluxMul_cauchyKernel_sub_of_notMem {c x : EuclideanPoint (n + 1)} {R : ℝ} (hR : 0 < R)
-    (hx : x ∉ euclideanClosedBall c R) {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
-    {U : Set (EuclideanPoint (n + 1))} (hU : IsOpen U) (hsub : euclideanClosedBall c R ⊆ U)
-    (hf : CliffordContDiffOn 1 f U) :
-    ballFluxMul c R (fun y => cauchyKernel (n + 1) (y - x)) f =
-      ∫ y in euclideanBall c R, cliffordCoordinates (fun y => cauchyKernel (n + 1) (y - x) * smoothDirac f y) y := by
-  have hsubV : euclideanClosedBall c R ⊆ U ∩ {x}ᶜ := fun y hy => ⟨hsub hy, fun h => hx (h ▸ hy)⟩
-  rw [ballFluxMul_eq_integral hR (hU.inter isOpen_compl_singleton) hsubV
-    ((show ContDiffOn ℝ 1 _ _ from cliffordContDiffOn_cauchyKernel_sub x).mono inter_subset_right)
-    ((show ContDiffOn ℝ 1 (cliffordCoordinates f) U from hf).mono inter_subset_left)]
-  refine setIntegral_congr_fun (measurableSet_euclideanBall c R) fun y hy => ?_
-  simp [cliffordCoordinates_apply,
-    smoothRightDirac_cauchyKernel_sub x (hsubV (euclideanBall_subset_euclideanClosedBall c R hy)).2]
-
-/-- **The Cauchy–Pompeiu formula outside the ball** [BDS82, 9.5, p. 53]:
-`∫_{|y−c|=R} E(y − x) dσ_y f(y) − ∫_{|y−c|<R} E(y − x) D f(y) dy = 0` for `x` outside the closed ball and `f` of
-class `C¹` near it; `0` for `f` monogenic. -/
-theorem ballFluxMul_fundamentalSolution_sub_of_notMem {c x : EuclideanPoint (n + 1)} {R : ℝ} (hR : 0 < R)
-    (hx : x ∉ euclideanClosedBall c R) {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
-    {U : Set (EuclideanPoint (n + 1))} (hU : IsOpen U) (hsub : euclideanClosedBall c R ⊆ U)
-    (hf : CliffordContDiffOn 1 f U) :
-    ballFluxMul c R (fun y => fundamentalSolution (n + 1) (y - x)) f -
-      ∫ y in euclideanBall c R,
-        cliffordCoordinates (fun y => fundamentalSolution (n + 1) (y - x) * smoothDirac f y) y = 0 := by
-  set σ := (sphereMeasure (n + 1)).real univ
-  have h : (fun y => fundamentalSolution (n + 1) (y - x)) =
-      fun y => (-σ⁻¹) • cauchyKernel (n + 1) (y - x) := by
-    funext y; rfl
-  have hint : ∫ y in euclideanBall c R,
-      cliffordCoordinates (fun y => fundamentalSolution (n + 1) (y - x) * smoothDirac f y) y =
-      (-σ⁻¹) • ∫ y in euclideanBall c R,
-        cliffordCoordinates (fun y => cauchyKernel (n + 1) (y - x) * smoothDirac f y) y := by
-    rw [← integral_smul]
-    refine integral_congr_ae (Eventually.of_forall fun y => ?_)
-    simp [cliffordCoordinates_apply, fundamentalSolution, σ]
-  rw [hint, h, ballFluxMul_smul_left, ballFluxMul_cauchyKernel_sub_of_notMem hR hx hU hsub hf, sub_self]
-
-
 /-! ## Right monogenic functions -/
 
 /-- Reversion turns the flux `∫_{|y−c|=R} f dσ` into `∫_{|y−c|=R} dσ f̃`, `f̃` the reverse of `f`. -/
@@ -1646,10 +1637,9 @@ theorem smoothRightMonogenicOnNhd_of_ballFluxMul_eq_zero (hn : 2 ≤ n + 1)
     (hflux : ∀ c ρ, 0 < ρ → euclideanClosedBall c ρ ⊆ U → ballFluxMul c ρ f (fun _ => 1) = 0) :
     SmoothRightMonogenicOnNhd f U := by
   rw [smoothRightMonogenicOnNhd_iff_smoothMonogenicOnNhd_smoothReverse]
-  refine smoothMonogenicOnNhd_of_ballFluxMul_eq_zero hn hU ?_ fun c ρ hρ hsub => ?_
-  · rw [cliffordCoordinates_smoothReverse]
-    exact (reverseCoordEquiv (n + 1)).continuous.comp_continuousOn hf
-  · rw [ballFluxMul_smoothReverse, hflux c ρ hρ hsub, map_zero]
+  refine smoothMonogenicOnNhd_of_ballFluxMul_eq_zero hn hU
+    (continuousOn_cliffordCoordinates_smoothReverse hf) fun c ρ hρ hsub => ?_
+  rw [ballFluxMul_smoothReverse, hflux c ρ hρ hsub, map_zero]
 
 
 /-! ## Under Morera's hypotheses -/
@@ -1860,8 +1850,8 @@ theorem tendsto_ballFluxMul_fundamentalSolution_cocompact (hn : 2 ≤ n + 1) {c 
     intro x hx
     have ht : 0 < ‖x‖ - e := by linarith
     have hdist : ∀ u : unitSphere (n + 1), ‖x‖ - e ≤ euclideanNorm (c + R • 𝔢 u - x) := fun u => by
-      have h1 := euclideanNorm_add_le' (x - (c + R • 𝔢 u)) (c + R • 𝔢 u - c)
-      have h2 := euclideanNorm_add_le' (x - c) c
+      have h1 := euclideanNorm_add_le (x - (c + R • 𝔢 u)) (c + R • 𝔢 u - c)
+      have h2 := euclideanNorm_add_le (x - c) c
       rw [show x - (c + R • 𝔢 u) + (c + R • 𝔢 u - c) = x - c by abel, euclideanNorm_sphere_point hR u] at h1
       rw [sub_add_cancel] at h2
       have h3 : euclideanNorm (x - (c + R • 𝔢 u)) = euclideanNorm (c + R • 𝔢 u - x) := by
@@ -1924,10 +1914,8 @@ theorem ballFluxMul_fundamentalSolution_sub_right {c x : EuclideanPoint (n + 1)}
     (hf : CliffordContDiffOn 1 f U) (hD : EqOn (smoothRightDirac f) 0 U) :
     ballFluxMul c R f (fun y => fundamentalSolution (n + 1) (y - x)) = cliffordCoordinates f x := by
   have hfc : ContDiffOn ℝ 1 (cliffordCoordinates f) U := hf
-  have hg : CliffordContDiffOn 1 (smoothReverse f) U := by
-    unfold CliffordContDiffOn
-    rw [cliffordCoordinates_smoothReverse]
-    exact (reverseCoordEquiv (n + 1)).contDiff.comp_contDiffOn hfc
+  have hg : CliffordContDiffOn 1 (smoothReverse f) U :=
+    CliffordContDiffOn.smoothReverse hfc
   have hDg : EqOn (smoothDirac (smoothReverse f)) 0 U := fun y hy => by
     have hd : DifferentiableAt ℝ (cliffordCoordinates f) y :=
       (hfc.differentiableOn (by simp)).differentiableAt (hU.mem_nhds hy)

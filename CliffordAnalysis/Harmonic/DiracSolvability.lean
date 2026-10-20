@@ -18,7 +18,12 @@ import CliffordAnalysis.Harmonic.CauchyTransform
   space by `D² = −Δ`, its solution vanishing at infinity unique (`eq_of_smoothLaplacian_eq_of_tendsto`); on a bounded
   domain for bounded data, by the Teodorescu transform over the domain twice (`exists_smoothLaplacian_eqOn_of_isBounded`,
   `…_of_cliffordSmoothOn`), unique for given values on the frontier (`eqOn_closure_of_smoothLaplacian_eqOn`).
-* `exists_add_eq_of_union_eq_univ` — the additive Cousin problem for two open sets covering `ℝ^{n+1}` [BDS82, 21.3].
+* `exists_add_eq_of_union_eq_univ` — the additive Cousin problem for two open sets covering
+  `ℝ^{n+1}` [BDS82, 21.3], from `exists_add_eq_of_cutoff`, the problem for any two open sets
+  given a cutoff and a solver for `D`.
+* `exists_euclideanNorm_cutoffs`, `exists_teodorescu_pieces` — the cutoffs `χ_k`, the pieces
+  `G_k` of `g` and their Teodorescu transforms, shared with `D f = g` with slow growth
+  [BDS82, 19.4] (`Harmonic/DiracSolvabilityGrowth.lean`).
 
 ## The argument on the whole space
 
@@ -46,51 +51,77 @@ local notation "𝕄" => cliffordMulCoord (n + 1)
 local notation "𝔈" => euclideanCliffordCoordinateEquiv (n + 1)
 local notation "𝔢" => euclideanSpaceEquiv (n + 1)
 
-/-- **`D f = g` is solvable on the whole space, with `f` as regular as `g`** [BDS82, 19.6, p. 165], `n + 1 ≥ 2`: for
-`g` of class `C¹` on `ℝ^{n+1}` there is `f` with `D f = g` which is of class `C^m` whenever `g` is, as
-`∑_k (T_k − Z_k)` for the Teodorescu transforms `T_k` of the pieces of `g` cut off by annuli and monogenic polynomials
-`Z_k` within `2^{−k}` of them on `|x| ≤ k/2`. -/
-theorem exists_smoothDirac_eq_regular (hn : 2 ≤ n + 1)
-    {g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} (hg : CliffordContDiffOn 1 g univ) :
-    ∃ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
-      (∀ m : ℕ, CliffordContDiffOn m g univ → CliffordContDiffOn m f univ) ∧ ∀ x, smoothDirac f x = g x := by
+/-- **Cutoffs exhausting the space**: smooth `χₖ` of compact support with values in `[0, 1]`,
+`χ₀ = 0`, `χₖ = 1` on `|x| ≤ k` for `k ≥ 1` and `χₖ = 0` on `|x| ≥ k + 1`. -/
+theorem exists_euclideanNorm_cutoffs :
+    ∃ χ : ℕ → EuclideanPoint (n + 1) → ℝ, χ 0 = 0 ∧ (∀ k, ContDiff ℝ ∞ (χ k)) ∧
+      (∀ k, HasCompactSupport (χ k)) ∧ (∀ k x, χ k x ∈ Icc (0 : ℝ) 1) ∧
+      (∀ (k : ℕ) x, 1 ≤ k → euclideanNorm x ≤ k → χ k x = 1) ∧
+      ∀ (k : ℕ) x, (k : ℝ) + 1 ≤ euclideanNorm x → χ k x = 0 := by
   classical
-  -- the cutoffs
   have hcut : ∀ k : ℕ, ∃ φ : EuclideanPoint (n + 1) → ℝ, ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧
-      ∀ x, euclideanNorm x ≤ k + 1 → φ x = 1 := by
+      (∀ x, φ x ∈ Icc (0 : ℝ) 1) ∧ (∀ x, euclideanNorm x ≤ k + 1 → φ x = 1) ∧
+      ∀ x, k + 2 ≤ euclideanNorm x → φ x = 0 := by
     intro k
-    obtain ⟨K, hKdef⟩ : ∃ K : Set (EuclideanPoint (n + 1)), K = {x | euclideanNorm (x - 0) ≤ k + 1} := ⟨_, rfl⟩
-    have hK : IsCompact K := hKdef ▸ isCompact_euclideanNorm_sub_le 0 _
-    obtain ⟨φ, hφc, -, hφs, hφ1⟩ := exists_contDiff_support_eq_eq_one_iff (n := (⊤ : ℕ∞))
-      (isOpen_thickening (δ := 2) (E := K)) (isClosed_cthickening (δ := 1) (E := K))
-      (cthickening_subset_thickening' (by norm_num) (by norm_num) K)
-    refine ⟨φ, hφc, ?_, fun x hx => (hφ1 x).1 (self_subset_cthickening K (by rw [hKdef]; simpa using hx))⟩
-    have hts : tsupport φ ⊆ cthickening 2 K := by
-      rw [tsupport, hφs]; exact closure_thickening_subset_cthickening _ _
-    exact (Metric.isCompact_of_isClosed_isBounded isClosed_cthickening hK.isBounded.cthickening).of_isClosed_subset
-      (isClosed_tsupport φ) hts
-  choose φ hφc hφs hφ1 using hcut
-  obtain ⟨χ, hχdef⟩ : ∃ χ : ℕ → EuclideanPoint (n + 1) → ℝ, χ = fun k => if k = 0 then 0 else φ (k - 1) :=
-    ⟨_, rfl⟩
+    have hK : IsCompact {x : EuclideanPoint (n + 1) | euclideanNorm x ≤ k + 1} := by
+      simpa using isCompact_euclideanNorm_sub_le (0 : EuclideanPoint (n + 1)) (k + 1)
+    obtain ⟨δ, hδ, -, φ, hφc, hφs, hφU, hφr, hφ1⟩ := exists_contDiff_cutoff hK
+      (isOpen_lt continuous_euclideanNorm continuous_const) (fun x (hx : euclideanNorm x ≤ k + 1) =>
+        show euclideanNorm x < k + 2 by linarith)
+    refine ⟨φ, hφc, hφs, hφr, fun x hx => hφ1 x (self_subset_thickening hδ _ hx), fun x hx => ?_⟩
+    by_contra h
+    exact absurd hx (not_le.2 (hφU (subset_tsupport φ h)))
+  choose φ hφc hφs hφr hφ1 hφ0 using hcut
+  obtain ⟨χ, hχdef⟩ : ∃ χ : ℕ → EuclideanPoint (n + 1) → ℝ,
+      χ = fun k => if k = 0 then 0 else φ (k - 1) := ⟨_, rfl⟩
   have hχ0 : χ 0 = 0 := by rw [hχdef]; simp
   have hχs : ∀ k, χ (k + 1) = φ k := fun k => by rw [hχdef]; simp
-  have hχc : ∀ k, ContDiff ℝ ∞ (χ k) := fun k => by
-    cases k with
+  refine ⟨χ, hχ0, fun k => ?_, fun k => ?_, fun k x => ?_, fun k x hk hx => ?_, fun k x hx => ?_⟩
+  · cases k with
     | zero => rw [hχ0]; exact contDiff_const
     | succ k => rw [hχs]; exact hφc k
-  have hχcs : ∀ k, HasCompactSupport (χ k) := fun k => by
-    cases k with
+  · cases k with
     | zero => rw [hχ0]; exact HasCompactSupport.zero
     | succ k => rw [hχs]; exact hφs k
-  have hχ1 : ∀ (k : ℕ) x, 1 ≤ k → euclideanNorm x ≤ k → χ k x = 1 := fun k x hk hx => by
-    obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+  · cases k with
+    | zero => rw [hχ0]; simp
+    | succ k => rw [hχs]; exact hφr k x
+  · obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
     rw [hχs]; exact hφ1 j x (by push_cast at hx; linarith)
-  -- the pieces
+  · cases k with
+    | zero => rw [hχ0]; rfl
+    | succ k => rw [hχs]; exact hφ0 k x (by push_cast at hx; linarith)
+
+/-- **The pieces of `g` and their Teodorescu transforms** (the first steps of [BDS82, 19.6,
+p. 165] and [BDS82, 19.4, p. 162]), `n + 1 ≥ 2`: for `g` of class `C¹` on `ℝ^{n+1}`, the pieces
+`G_k = (χ_{k+1} − χ_k) g` (`exists_euclideanNorm_cutoffs`) have compact support, vanish on
+`|x| ≤ k` (`k ≥ 1`) and on `|x| > k + 2`, are bounded by `g` and sum to `g` on `|x| ≤ N`; their
+Teodorescu transforms `T_k` are as regular as `g`, solve `D T_k = G_k`, and are monogenic of
+class `C²` on `|x| < k` (`k ≥ 1`). -/
+theorem exists_teodorescu_pieces (hn : 2 ≤ n + 1)
+    {g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
+    (hg : CliffordContDiffOn 1 g univ) :
+    ∃ G T : ℕ → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+      (∀ k, CliffordContDiffOn 1 (G k) univ) ∧
+      (∀ m : ℕ, CliffordContDiffOn m g univ → ∀ k, CliffordContDiffOn m (T k) univ) ∧
+      (∀ k, CliffordContDiffOn 1 (T k) univ) ∧ (∀ k x, smoothDirac (T k) x = G k x) ∧
+      (∀ k x, cliffordCoordinates (T k) x =
+        ∫ t, cliffordCoordinates (fun t => fundamentalSolution (n + 1) t * G k (x - t)) t) ∧
+      (∀ (k : ℕ) x, 1 ≤ k → euclideanNorm x ≤ k → G k x = 0) ∧
+      (∀ (k : ℕ) y, (k : ℝ) + 2 < euclideanNorm y → G k y = 0) ∧
+      (∀ k y, ‖cliffordCoordinates (G k) y‖ ≤ ‖cliffordCoordinates g y‖) ∧
+      (∀ (N : ℕ) x, 1 ≤ N → euclideanNorm x ≤ N → ∑ k ∈ Finset.range N, G k x = g x) ∧
+      ∀ k : ℕ, 1 ≤ k → CliffordContDiffOn 2 (T k) {x | euclideanNorm x < k} ∧
+        EqOn (smoothDirac (T k)) 0 {x | euclideanNorm x < k} := by
+  classical
+  obtain ⟨χ, hχ0, hχc, hχcs, hχr, hχ1, hχz⟩ := exists_euclideanNorm_cutoffs (n := n)
   obtain ⟨G, hGdef⟩ : ∃ G : ℕ → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
       G = fun k x => (χ (k + 1) x - χ k x) • g x := ⟨_, rfl⟩
-  have hGcoord : ∀ k, cliffordCoordinates (G k) = fun x => (χ (k + 1) x - χ k x) • cliffordCoordinates g x :=
+  have hGcoord : ∀ k, cliffordCoordinates (G k) =
+      fun x => (χ (k + 1) x - χ k x) • cliffordCoordinates g x :=
     fun k => by funext x; rw [hGdef, cliffordCoordinates_apply, cliffordCoordinates_apply, map_smul]
-  have hGc : ∀ m : ℕ, CliffordContDiffOn m g univ → ∀ k, CliffordContDiffOn m (G k) univ := fun m hgm k => by
+  have hGc : ∀ m : ℕ, CliffordContDiffOn m g univ → ∀ k, CliffordContDiffOn m (G k) univ :=
+    fun m hgm k => by
     unfold CliffordContDiffOn; rw [hGcoord]
     exact ((((hχc (k + 1)).sub (hχc k)).of_le (by exact_mod_cast le_top)).smul
       (contDiffOn_univ.1 (show ContDiffOn ℝ m _ univ from hgm))).contDiffOn
@@ -103,32 +134,54 @@ theorem exists_smoothDirac_eq_regular (hn : 2 ≤ n + 1)
     rw [hGdef]
     simp only
     rw [hχ1 (k + 1) x (by omega) (by push_cast; linarith), hχ1 k x hk hx, sub_self, zero_smul]
-  have hGsum : ∀ N x, ∑ k ∈ Finset.range N, G k x = χ N x • g x := fun N x => by
-    rw [hGdef]
-    simp only
-    rw [← Finset.sum_smul, Finset.sum_range_sub (fun k => χ k x), hχ0, Pi.zero_apply, sub_zero]
-  -- their Teodorescu transforms
   obtain ⟨T, hTdef⟩ : ∃ T : ℕ → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
-      T = fun k x => (𝔈).symm (∫ t, cliffordCoordinates (fun t => fundamentalSolution (n + 1) t * G k (x - t)) t) :=
+      T = fun k x => (𝔈).symm
+        (∫ t, cliffordCoordinates (fun t => fundamentalSolution (n + 1) t * G k (x - t)) t) :=
     ⟨_, rfl⟩
-  have hTc : ∀ m : ℕ, CliffordContDiffOn m g univ → ∀ k, CliffordContDiffOn m (T k) univ := fun m hgm k => by
-    rw [hTdef]; exact cliffordContDiffOn_teodorescu (hGc m hgm k) (hGs k)
   have hTc1 : ∀ k, CliffordContDiffOn 1 (T k) univ := fun k => by
     rw [hTdef]; exact (smoothDirac_teodorescu (hGc1 k) (hGs k)).1
   have hTD : ∀ k x, smoothDirac (T k) x = G k x := fun k => by
     rw [hTdef]; exact (smoothDirac_teodorescu (hGc1 k) (hGs k)).2
+  refine ⟨G, T, hGc1, fun m hgm k => ?_, hTc1, hTD, fun k x => ?_, hGD0, fun k y hy => ?_,
+    fun k y => ?_, fun N x hN hx => ?_, fun k hk => ?_⟩
+  · rw [hTdef]; exact cliffordContDiffOn_teodorescu (hGc m hgm k) (hGs k)
+  · rw [hTdef]; simp only [cliffordCoordinates_apply, LinearEquiv.apply_symm_apply]
+  · rw [hGdef]
+    simp only
+    rw [hχz (k + 1) y (by push_cast; linarith), hχz k y (by linarith), sub_self, zero_smul]
+  · rw [hGcoord, norm_smul, Real.norm_eq_abs]
+    have h1 : |χ (k + 1) y - χ k y| ≤ 1 := by
+      rw [abs_le]
+      constructor <;> linarith [(hχr (k + 1) y).1, (hχr (k + 1) y).2, (hχr k y).1, (hχr k y).2]
+    simpa using mul_le_mul_of_nonneg_right h1 (norm_nonneg (cliffordCoordinates g y))
+  · rw [hGdef]
+    simp only
+    rw [← Finset.sum_smul, Finset.sum_range_sub (fun k => χ k x), hχ0, Pi.zero_apply, sub_zero,
+      hχ1 N x hN hx, one_smul]
+  · have hopen : IsOpen {x : EuclideanPoint (n + 1) | euclideanNorm x < k} :=
+      isOpen_lt continuous_euclideanNorm continuous_const
+    have hD0 : EqOn (smoothDirac (T k)) 0 {x | euclideanNorm x < k} := fun x hx => by
+      rw [hTD, hGD0 k x hk (le_of_lt hx)]; rfl
+    have hsm := smoothMonogenicOnNhd_of_cliffordContDiffOn_one hn hopen
+      ((hTc1 k).mono (subset_univ _)) hD0
+    exact ⟨((smoothMonogenicOnNhd_iff_of_isOpen hopen).1 hsm).1.cliffordContDiffOn 2, hD0⟩
+
+/-- **`D f = g` is solvable on the whole space, with `f` as regular as `g`** [BDS82, 19.6, p. 165], `n + 1 ≥ 2`: for
+`g` of class `C¹` on `ℝ^{n+1}` there is `f` with `D f = g` which is of class `C^m` whenever `g` is, as
+`∑_k (T_k − Z_k)` for the Teodorescu transforms `T_k` of the pieces of `g` cut off by annuli and monogenic polynomials
+`Z_k` within `2^{−k}` of them on `|x| ≤ k/2`. -/
+theorem exists_smoothDirac_eq_regular (hn : 2 ≤ n + 1)
+    {g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} (hg : CliffordContDiffOn 1 g univ) :
+    ∃ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+      (∀ m : ℕ, CliffordContDiffOn m g univ → CliffordContDiffOn m f univ) ∧ ∀ x, smoothDirac f x = g x := by
+  classical
+  -- the pieces and their Teodorescu transforms
+  obtain ⟨G, T, -, hTc, hTc1, hTD, -, hGD0, -, -, hGsum, hTm⟩ := exists_teodorescu_pieces hn hg
   have hopen : ∀ r : ℝ, IsOpen {x : EuclideanPoint (n + 1) | euclideanNorm x < r} := fun r =>
     isOpen_lt continuous_euclideanNorm continuous_const
   have hdiff : ∀ {u : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)},
       CliffordContDiffOn 1 u univ → ∀ y, DifferentiableAt ℝ (cliffordCoordinates u) y :=
     fun hu y => CliffordContDiffOn.differentiableAt hu isOpen_univ (mem_univ y)
-  have hTm : ∀ k : ℕ, 1 ≤ k → CliffordContDiffOn 2 (T k) {x | euclideanNorm x < k} ∧
-      EqOn (smoothDirac (T k)) 0 {x | euclideanNorm x < k} := by
-    intro k hk
-    have hD0 : EqOn (smoothDirac (T k)) 0 {x | euclideanNorm x < k} := fun x hx => by
-      rw [hTD, hGD0 k x hk (le_of_lt hx)]; rfl
-    have hsm := smoothMonogenicOnNhd_of_cliffordContDiffOn_one hn (hopen k) ((hTc1 k).mono (subset_univ _)) hD0
-    exact ⟨((smoothMonogenicOnNhd_iff_of_isOpen (hopen k)).1 hsm).1.cliffordContDiffOn 2, hD0⟩
   -- the polynomial corrections
   have happrox : ∀ k : ℕ, ∃ Z : CliffordPolynomial (n + 1), PolynomialMonogenic Z ∧ (1 ≤ k → ∀ x,
       euclideanNorm x ≤ k / 2 →
@@ -235,7 +288,7 @@ theorem exists_smoothDirac_eq_regular (hn : 2 ≤ n + 1)
       simp only [Finset.sum_apply]
     · rw [smoothDirac_finset_sum_apply _ isOpen_univ (fun k _ => hHc1 k) (mem_univ x)]
       simp only [hHD]
-      rw [hGsum, hχ1 (2 * N) x (by omega) (by push_cast; linarith), one_smul]
+      rw [hGsum (2 * N) x (by omega) (by push_cast; linarith)]
     · have hsum : Summable fun k => cliffordCoordinates (F k) x :=
         Summable.of_norm_bounded (summable_geometric_of_lt_one (by norm_num) (by norm_num)) fun k => hFb k x hx
       have hsplit : ∀ k, cliffordCoordinates (H k) x =
@@ -314,15 +367,11 @@ theorem exists_smoothRightDirac_eq (hn : 2 ≤ n + 1) {g : EuclideanPoint (n + 1
     (hg : CliffordContDiffOn 1 g univ) :
     ∃ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1), CliffordContDiffOn 1 f univ ∧
       ∀ x, smoothRightDirac f x = g x := by
-  have hrg : CliffordContDiffOn 1 (smoothReverse g) univ := by
-    unfold CliffordContDiffOn
-    rw [cliffordCoordinates_smoothReverse]
-    exact (reverseCoordEquiv (n + 1)).contDiff.comp_contDiffOn hg
+  have hrg : CliffordContDiffOn 1 (smoothReverse g) univ :=
+    CliffordContDiffOn.smoothReverse hg
   obtain ⟨f, hfc, hfD⟩ := exists_smoothDirac_eq hn hrg
-  have hrf : CliffordContDiffOn 1 (smoothReverse f) univ := by
-    unfold CliffordContDiffOn
-    rw [cliffordCoordinates_smoothReverse]
-    exact (reverseCoordEquiv (n + 1)).contDiff.comp_contDiffOn hfc
+  have hrf : CliffordContDiffOn 1 (smoothReverse f) univ :=
+    CliffordContDiffOn.smoothReverse hfc
   refine ⟨smoothReverse f, hrf, fun x => ?_⟩
   have hd : DifferentiableAt ℝ (cliffordCoordinates (smoothReverse f)) x :=
     CliffordContDiffOn.differentiableAt hrf isOpen_univ (mem_univ x)
@@ -337,10 +386,8 @@ theorem exists_smoothRightDirac_eq_regular (hn : 2 ≤ n + 1)
     ∃ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
       (∀ m : ℕ, CliffordContDiffOn m g univ → CliffordContDiffOn m f univ) ∧ ∀ x, smoothRightDirac f x = g x := by
   have hrev : ∀ {m : ℕ} {h : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)},
-      CliffordContDiffOn m h univ → CliffordContDiffOn m (smoothReverse h) univ := fun {m} {h} hh => by
-    unfold CliffordContDiffOn
-    rw [cliffordCoordinates_smoothReverse]
-    exact (reverseCoordEquiv (n + 1)).contDiff.comp_contDiffOn hh
+      CliffordContDiffOn m h univ → CliffordContDiffOn m (smoothReverse h) univ := fun hh =>
+    hh.smoothReverse
   obtain ⟨f, hfreg, hfD⟩ := exists_smoothDirac_eq_regular hn (hrev hg)
   refine ⟨smoothReverse f, fun m hgm => ?_, fun x => ?_⟩
   · exact hrev (hfreg m (hrev hgm))
@@ -650,34 +697,28 @@ theorem smoothDirac_eq_neg_of_add_eq {Ω₁ Ω₂ : Set (EuclideanPoint (n + 1))
   rw [smoothDirac_congr_of_eventuallyEq hev, hfD hx, Pi.zero_apply] at h0
   exact eq_neg_of_add_eq_zero_left h0.symm
 
-/-- **The additive Cousin problem for two open sets covering the whole space** [BDS82, 21.3, p. 168], `n + 1 ≥ 2`:
-for `Ω₁ ∪ Ω₂ = ℝ^{n+1}` and `f` monogenic on `Ω₁ ∩ Ω₂`, `f = f₁ + f₂` there with `fᵢ` monogenic on `Ωᵢ`. A smooth
-`φ`, `0` near `Ω₂ᶜ` and `1` near `Ω₁ᶜ`, gives `h₁ = φ f` on `Ω₁` and `h₂ = −(1 − φ) f` on `Ω₂`, with `h₁ − h₂ = f`
-and so `D h₁ = D h₂` on the overlap; with `D u` equal to both (`exists_smoothDirac_eq_of_cliffordSmoothOn`),
-`f₁ = h₁ − u` and `f₂ = u − h₂`. -/
-theorem exists_add_eq_of_union_eq_univ (hn : 2 ≤ n + 1) {Ω₁ Ω₂ : Set (EuclideanPoint (n + 1))}
-    (hΩ₁ : IsOpen Ω₁) (hΩ₂ : IsOpen Ω₂) (hU : Ω₁ ∪ Ω₂ = univ)
-    {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} (hf : SmoothMonogenicOnNhd f (Ω₁ ∩ Ω₂)) :
+/-- **The additive Cousin problem for two open sets, given a cutoff and a solver for `D`**:
+for `f` monogenic on `Ω₁ ∩ Ω₂`, `φ` smooth on `Ω₁ ∩ Ω₂`, `0` near each point of `Ω₁ ∖ Ω₂`
+and `1` near each point of `Ω₂ ∖ Ω₁`, and `D u = H` solvable in smooth functions on
+`Ω₁ ∪ Ω₂`, `f = f₁ + f₂` on `Ω₁ ∩ Ω₂` with `fᵢ` monogenic on `Ωᵢ`. `h₁ = φ f` on `Ω₁` and
+`h₂ = (1 − φ) f` on `Ω₂` are smooth with `h₁ + h₂ = f`, so `D h₁ = −D h₂` on the overlap;
+with `D u` equal to `D h₁` on `Ω₁` and to `−D h₂` on `Ω₂`, `f₁ = h₁ − u` and `f₂ = h₂ + u`. -/
+theorem exists_add_eq_of_cutoff {Ω₁ Ω₂ : Set (EuclideanPoint (n + 1))} (hΩ₁ : IsOpen Ω₁)
+    (hΩ₂ : IsOpen Ω₂) {φ : EuclideanPoint (n + 1) → ℝ} (hφ : ContDiffOn ℝ ∞ φ (Ω₁ ∩ Ω₂))
+    (hφ0 : ∀ x ∈ Ω₁, x ∉ Ω₂ → ∃ V, IsOpen V ∧ x ∈ V ∧ ∀ y ∈ V, φ y = 0)
+    (hφ1 : ∀ x ∈ Ω₂, x ∉ Ω₁ → ∃ V, IsOpen V ∧ x ∈ V ∧ ∀ y ∈ V, φ y = 1)
+    (hsolve : ∀ H : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+      CliffordSmoothOn H (Ω₁ ∪ Ω₂) →
+        ∃ u : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+          CliffordSmoothOn u (Ω₁ ∪ Ω₂) ∧ ∀ x ∈ Ω₁ ∪ Ω₂, smoothDirac u x = H x)
+    {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
+    (hf : SmoothMonogenicOnNhd f (Ω₁ ∩ Ω₂)) :
     ∃ f₁ f₂ : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1), SmoothMonogenicOnNhd f₁ Ω₁ ∧
       SmoothMonogenicOnNhd f₂ Ω₂ ∧ ∀ x ∈ Ω₁ ∩ Ω₂, f x = f₁ x + f₂ x := by
   classical
   have hO : IsOpen (Ω₁ ∩ Ω₂) := hΩ₁.inter hΩ₂
+  have hΩ : IsOpen (Ω₁ ∪ Ω₂) := hΩ₁.union hΩ₂
   obtain ⟨hfs, hfD⟩ := (smoothMonogenicOnNhd_iff_of_isOpen hO).1 hf
-  have hmem : ∀ x, x ∉ Ω₂ → x ∈ Ω₁ := fun x hx => by
-    have := hU ▸ mem_univ x
-    rcases this with h | h
-    · exact h
-    · exact absurd h hx
-  -- the cutoff
-  obtain ⟨U₀, hU₀o, hAU₀, hcU₀⟩ := normal_exists_closure_subset hΩ₂.isClosed_compl hΩ₁ fun x hx => hmem x hx
-  obtain ⟨V₀, hV₀o, hBV₀, hcV₀⟩ := normal_exists_closure_subset hΩ₁.isClosed_compl isClosed_closure.isOpen_compl
-    fun x hx hxc => hx (hcU₀ hxc)
-  obtain ⟨φ, hφc, -, hφs, hφ1⟩ := exists_contDiff_support_eq_eq_one_iff (n := (⊤ : ℕ∞))
-    isClosed_closure.isOpen_compl isClosed_closure hcV₀
-  have hφ0 : ∀ x ∈ U₀, φ x = 0 := fun x hx =>
-    Function.notMem_support.1 (by rw [hφs]; exact fun h => h (subset_closure hx))
-  have hφ1' : ∀ x ∈ V₀, φ x = 1 := fun x hx => (hφ1 x).1 (subset_closure hx)
-  have hφc' : ContDiffOn ℝ ∞ φ univ := hφc.contDiffOn
   -- the two pieces
   obtain ⟨h₁, hh₁⟩ : ∃ h₁ : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
       h₁ = fun x => φ x • f x := ⟨_, rfl⟩
@@ -694,59 +735,94 @@ theorem exists_add_eq_of_union_eq_univ (hn : 2 ≤ n + 1) {Ω₁ Ω₂ : Set (Eu
     by_cases hx₂ : x ∈ Ω₂
     · refine ⟨Ω₁ ∩ Ω₂, hO, ⟨hx, hx₂⟩, ?_⟩
       rw [hc₁]
-      exact ((hφc'.mono (subset_univ _)).smul hfs').mono inter_subset_right
-    · refine ⟨U₀, hU₀o, hAU₀ hx₂, (contDiffOn_const (c := (0 : EuclideanCliffordCoordinates (n + 1)))).congr
-        fun y hy => ?_⟩
-      rw [hc₁]; simp [hφ0 y hy.2]
+      exact (hφ.smul hfs').mono inter_subset_right
+    · obtain ⟨V, hVo, hxV, hV⟩ := hφ0 x hx hx₂
+      refine ⟨V, hVo, hxV,
+        (contDiffOn_const (c := (0 : EuclideanCliffordCoordinates (n + 1)))).congr fun y hy => ?_⟩
+      rw [hc₁]; simp [hV y hy.2]
   have hs₂ : CliffordSmoothOn h₂ Ω₂ := by
     rw [cliffordSmoothOn_iff]
     refine contDiffOn_of_locally_contDiffOn fun x hx => ?_
     by_cases hx₁ : x ∈ Ω₁
     · refine ⟨Ω₁ ∩ Ω₂, hO, ⟨hx₁, hx⟩, ?_⟩
       rw [hc₂]
-      exact ((((contDiffOn_const (c := (1 : ℝ))).sub (hφc'.mono (subset_univ _))).smul hfs')).mono
-        inter_subset_right
-    · refine ⟨V₀, hV₀o, hBV₀ hx₁, (contDiffOn_const (c := (0 : EuclideanCliffordCoordinates (n + 1)))).congr
-        fun y hy => ?_⟩
-      rw [hc₂]; simp [hφ1' y hy.2]
+      exact (((contDiffOn_const (c := (1 : ℝ))).sub hφ).smul hfs').mono inter_subset_right
+    · obtain ⟨V, hVo, hxV, hV⟩ := hφ1 x hx hx₁
+      refine ⟨V, hVo, hxV,
+        (contDiffOn_const (c := (0 : EuclideanCliffordCoordinates (n + 1)))).congr fun y hy => ?_⟩
+      rw [hc₂]; simp [hV y hy.2]
   -- `D h₁ = −D h₂` on the overlap
   have hDeq :=
     smoothDirac_eq_neg_of_add_eq hΩ₁ hΩ₂ hs₁ hs₂ (fun y _ => by rw [hh₁, hh₂]; module) hfD
-  -- the global right-hand side
+  -- the right-hand side on `Ω₁ ∪ Ω₂`
   obtain ⟨H, hHdef⟩ : ∃ H : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
-      H = fun x => if x ∈ Ω₁ then CliffordAnalysis.smoothDirac h₁ x else -CliffordAnalysis.smoothDirac h₂ x :=
-    ⟨_, rfl⟩
-  have hH₁ : EqOn H (CliffordAnalysis.smoothDirac h₁) Ω₁ := fun x hx => by rw [hHdef]; simp only [hx, ↓reduceIte]
+      H = fun x => if x ∈ Ω₁ then CliffordAnalysis.smoothDirac h₁ x
+        else -CliffordAnalysis.smoothDirac h₂ x := ⟨_, rfl⟩
+  have hH₁ : EqOn H (CliffordAnalysis.smoothDirac h₁) Ω₁ := fun x hx => by
+    rw [hHdef]; simp only [hx, ↓reduceIte]
   have hH₂ : EqOn H (fun x => -CliffordAnalysis.smoothDirac h₂ x) Ω₂ := fun x hx => by
     rw [hHdef]
     by_cases h : x ∈ Ω₁
     · simp only [h, ↓reduceIte]; exact hDeq x ⟨h, hx⟩
     · simp only [h, ↓reduceIte]
-  have hHs : CliffordSmoothOn H univ := by
+  have hHs : CliffordSmoothOn H (Ω₁ ∪ Ω₂) := by
     rw [cliffordSmoothOn_iff]
-    refine contDiffOn_of_locally_contDiffOn fun x _ => ?_
-    by_cases hx : x ∈ Ω₁
-    · refine ⟨Ω₁, hΩ₁, hx, ?_⟩
-      exact ((show ContDiffOn ℝ ∞ _ _ from (hs₁.smoothDirac hΩ₁).congr fun y hy => (hH₁ hy).symm)).mono
-        inter_subset_right
-    · refine ⟨Ω₂, hΩ₂, ?_, ?_⟩
-      · by_contra h; exact hx (hmem x h)
-      exact ((show ContDiffOn ℝ ∞ _ _ from (hs₂.smoothDirac hΩ₂).neg.congr fun y hy => (hH₂ hy).symm)).mono
-        inter_subset_right
-  obtain ⟨u, hus, huD⟩ := exists_smoothDirac_eq_of_cliffordSmoothOn hn hHs
-  have hdu : ∀ x, DifferentiableAt ℝ (cliffordCoordinates u) x := fun x =>
-    hus.differentiableAt isOpen_univ (mem_univ x)
-  have hdnu : ∀ x, DifferentiableAt ℝ (cliffordCoordinates fun y => -u y) x := fun x =>
-    hus.neg.differentiableAt isOpen_univ (mem_univ x)
+    refine contDiffOn_of_locally_contDiffOn fun x hx => ?_
+    by_cases hx₁ : x ∈ Ω₁
+    · refine ⟨Ω₁, hΩ₁, hx₁, ?_⟩
+      exact ((show ContDiffOn ℝ ∞ _ _ from
+        (hs₁.smoothDirac hΩ₁).congr fun y hy => (hH₁ hy).symm)).mono inter_subset_right
+    · refine ⟨Ω₂, hΩ₂, hx.resolve_left hx₁, ?_⟩
+      exact ((show ContDiffOn ℝ ∞ _ _ from
+        (hs₂.smoothDirac hΩ₂).neg.congr fun y hy => (hH₂ hy).symm)).mono inter_subset_right
+  obtain ⟨u, hus, huD⟩ := hsolve H hHs
   -- the decomposition `f₁ = h₁ − u`, `f₂ = h₂ + u`
   refine ⟨fun x => h₁ x + -u x, fun x => h₂ x + u x, ?_, ?_, fun x hx => ?_⟩
-  · refine (smoothMonogenicOnNhd_iff_of_isOpen hΩ₁).2 ⟨hs₁.add (hus.neg.mono (subset_univ _)), fun x hx => ?_⟩
-    rw [smoothDirac_add_apply (hs₁.differentiableAt hΩ₁ hx) (hdnu x), smoothDirac_neg_apply (hdu x),
-      huD x, hH₁ hx, Pi.zero_apply,
-      add_neg_cancel]
-  · refine (smoothMonogenicOnNhd_iff_of_isOpen hΩ₂).2 ⟨hs₂.add (hus.mono (subset_univ _)), fun x hx => ?_⟩
-    rw [smoothDirac_add_apply (hs₂.differentiableAt hΩ₂ hx) (hdu x), huD x, hH₂ hx, Pi.zero_apply,
+  · refine (smoothMonogenicOnNhd_iff_of_isOpen hΩ₁).2
+      ⟨hs₁.add (hus.neg.mono subset_union_left), fun x hx => ?_⟩
+    rw [smoothDirac_add_apply (hs₁.differentiableAt hΩ₁ hx)
+      (hus.neg.differentiableAt hΩ (Or.inl hx)),
+      smoothDirac_neg_apply (hus.differentiableAt hΩ (Or.inl hx)),
+      huD x (Or.inl hx), hH₁ hx, Pi.zero_apply, add_neg_cancel]
+  · refine (smoothMonogenicOnNhd_iff_of_isOpen hΩ₂).2
+      ⟨hs₂.add (hus.mono subset_union_right), fun x hx => ?_⟩
+    rw [smoothDirac_add_apply (hs₂.differentiableAt hΩ₂ hx)
+      (hus.differentiableAt hΩ (Or.inr hx)), huD x (Or.inr hx), hH₂ hx, Pi.zero_apply,
       add_neg_cancel]
   · rw [hh₁, hh₂]; simp only; module
+
+/-- **The additive Cousin problem for two open sets covering the whole space** [BDS82, 21.3,
+p. 168], `n + 1 ≥ 2`: for `Ω₁ ∪ Ω₂ = ℝ^{n+1}` and `f` monogenic on `Ω₁ ∩ Ω₂`, `f = f₁ + f₂`
+there with `fᵢ` monogenic on `Ωᵢ` (`exists_add_eq_of_cutoff`): a smooth `φ`, `0` near `Ω₂ᶜ`
+and `1` near `Ω₁ᶜ`, by normality, and `D u = H` solved on the whole space
+(`exists_smoothDirac_eq_of_cliffordSmoothOn`). -/
+theorem exists_add_eq_of_union_eq_univ (hn : 2 ≤ n + 1) {Ω₁ Ω₂ : Set (EuclideanPoint (n + 1))}
+    (hΩ₁ : IsOpen Ω₁) (hΩ₂ : IsOpen Ω₂) (hU : Ω₁ ∪ Ω₂ = univ)
+    {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
+    (hf : SmoothMonogenicOnNhd f (Ω₁ ∩ Ω₂)) :
+    ∃ f₁ f₂ : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+      SmoothMonogenicOnNhd f₁ Ω₁ ∧ SmoothMonogenicOnNhd f₂ Ω₂ ∧
+        ∀ x ∈ Ω₁ ∩ Ω₂, f x = f₁ x + f₂ x := by
+  have hmem : ∀ x, x ∉ Ω₂ → x ∈ Ω₁ := fun x hx => by
+    have := hU ▸ mem_univ x
+    rcases this with h | h
+    · exact h
+    · exact absurd h hx
+  -- the cutoff
+  obtain ⟨U₀, hU₀o, hAU₀, hcU₀⟩ :=
+    normal_exists_closure_subset hΩ₂.isClosed_compl hΩ₁ fun x hx => hmem x hx
+  obtain ⟨V₀, hV₀o, hBV₀, hcV₀⟩ := normal_exists_closure_subset hΩ₁.isClosed_compl
+    isClosed_closure.isOpen_compl fun x hx hxc => hx (hcU₀ hxc)
+  obtain ⟨φ, hφc, -, hφs, hφ1⟩ := exists_contDiff_support_eq_eq_one_iff (n := (⊤ : ℕ∞))
+    isClosed_closure.isOpen_compl isClosed_closure hcV₀
+  have hφ0 : ∀ x ∈ U₀, φ x = 0 := fun x hx =>
+    Function.notMem_support.1 (by rw [hφs]; exact fun h => h (subset_closure hx))
+  have hφ1' : ∀ x ∈ V₀, φ x = 1 := fun x hx => (hφ1 x).1 (subset_closure hx)
+  refine exists_add_eq_of_cutoff hΩ₁ hΩ₂ hφc.contDiffOn
+    (fun x _ hx₂ => ⟨U₀, hU₀o, hAU₀ hx₂, hφ0⟩) (fun x _ hx₁ => ⟨V₀, hV₀o, hBV₀ hx₁, hφ1'⟩)
+    (fun H hH => ?_) hf
+  rw [hU] at hH ⊢
+  obtain ⟨u, hus, huD⟩ := exists_smoothDirac_eq_of_cliffordSmoothOn hn hH
+  exact ⟨u, hus, fun x _ => huD x⟩
 
 end CliffordAnalysis

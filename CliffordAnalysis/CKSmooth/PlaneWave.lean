@@ -31,6 +31,7 @@ sphere (`hasFDerivAt_integral_of_continuousOn`).
 * `planeWaveHom`, `planeWaveCoord` — `ψ_t` and `z = ⟨x, t⟩ + i x₀`.
 * `smoothCKDirac_monogenicPlaneWave`, `smoothCKDirac_monogenicPlaneWave_of_ne_zero` — **monogenic
   plane waves**, for unit `t` and for any `t ≠ 0` (`unitSphereNormalize`).
+* `exists_eq_smul_euclideanSpaceEquiv` — the polar form `x = r η`, `r > 0`, `|η| = 1`, of `x ≠ 0`.
 * `smoothCKDirac_cosPlaneWave` — the cosine plane wave `cosh(x₀) cos⟨x, t⟩ + sinh(x₀) sin⟨x, t⟩ t`, the
   CK extension of `cos⟨x, t⟩` [DSS92, III.4.2, (4.6)].
 * `planeWaveIntegral`, `smoothCKDirac_planeWaveIntegral` — **monogenic plane-wave integrals**.
@@ -135,6 +136,16 @@ theorem smoothCKDirac_monogenicPlaneWave (ω : unitSphere n) {f : ℂ → ℂ}
 /-- `t/|t|` on the sphere, for `t ≠ 0`. -/
 def unitSphereNormalize {t : 𝔼} (ht : t ≠ 0) : unitSphere n :=
   ⟨‖t‖⁻¹ • t, by simp [unitSphere, norm_smul, inv_mul_cancel₀ (norm_ne_zero_iff.2 ht)]⟩
+
+/-- **Polar form**: every `x ≠ 0` is `r η` with `r > 0` and `η` on the unit sphere. -/
+theorem exists_eq_smul_euclideanSpaceEquiv {x : EuclideanPoint n} (hx : x ≠ 0) :
+    ∃ r : ℝ, 0 < r ∧ ∃ η : unitSphere n, x = r • euclideanSpaceEquiv n η := by
+  set t : 𝔼 := (euclideanSpaceEquiv n).symm x
+  have ht : t ≠ 0 := fun h => hx (by simpa [t] using congrArg (euclideanSpaceEquiv n) h)
+  have hr : 0 < ‖t‖ := norm_pos_iff.2 ht
+  refine ⟨‖t‖, hr, unitSphereNormalize ht, ?_⟩
+  simp only [unitSphereNormalize, map_smul, smul_smul, mul_inv_cancel₀ hr.ne', one_smul, t,
+    ContinuousLinearEquiv.apply_symm_apply]
 
 /-- `|t| z_{t/|t|} = ⟨x, t⟩ + i x₀ |t|`. -/
 theorem norm_mul_planeWaveCoord_unitSphereNormalize {t : 𝔼} (ht : t ≠ 0) (p : ℝ × EuclideanPoint n) :

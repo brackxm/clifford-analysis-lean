@@ -50,7 +50,8 @@ is `Spherical/PolyaxialOrthogonality.lean`. The `L²` decomposition on the produ
 `Spherical/PolyaxialHilbertSum.lean`, the projections `Π_{(k)}` on polynomials with Lemmas
 2.3.1–2.3.2 `Spherical/PolyaxialProjection.lean`, and the toroidal form (2.14) of §2.4.3
 `Spherical/ToroidalLaurent.lean`; the integral representation (2.2)–(2.5) through the kernels
-`C⁺_{m_j,k_j}` and the locally uniform convergence of Theorem 2.3.3 are not formalized.
+`C⁺_{m_j,k_j}` is `Harmonic/PolySphereSignKernel.lean`; the locally uniform convergence of Theorem 2.3.3 on a ball about
+the origin is `Polyaxial/Expansion.lean`.
 
 See the reference key in `references.md`.
 -/
@@ -252,16 +253,6 @@ theorem polynomialScalarMul_neg {n : ℕ} (g : MvPolynomial (Fin n) ℝ) (F : Cl
   exact neg_one_smul ℝ (polynomialScalarMul g F)
 
 /-! ### The block Dirac operators on `x^σ P` -/
-
-/-- A block Dirac operator killing `f` kills `x_T^e f` for a disjoint block `T`. -/
-theorem blockDirac_blockPosition_iterate_eq_zero {n : ℕ} {S T : Finset (Fin n)}
-    (h : Disjoint S T) {f : CliffordPolynomial n} (hD : blockDirac S f = 0) (e : ℕ) :
-    blockDirac S ((blockPosition T)^[e] f) = 0 := by
-  induction e with
-  | zero => exact hD
-  | succ e ih =>
-      rw [Function.iterate_succ_apply', eq_neg_of_add_eq_zero_left
-        (blockDirac_blockPosition_anticomm_of_disjoint h _), ih, map_zero, neg_zero]
 
 /-- An eigenfunction of `E_S` stays one, with the same eigenvalue, under `x_T^e` for a disjoint
 block `T`. -/

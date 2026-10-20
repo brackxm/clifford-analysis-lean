@@ -27,11 +27,17 @@ restriction (`sphereRestrict_smul_sub_polynomialAngular_eq`).
 * `sphereIntegral_zonalKernel_smul_sphereRestrict` — `Z_k` reproduces Clifford-valued spherical
   harmonics: `∫ Z_k(ω, η) H(η) dσ(η) = H(ω)` for `H` homogeneous harmonic of degree `k`.
 * `polynomialRightMul_polynomialAngular` — `Γ` is right Clifford-linear.
+* `sphericalMonogenicKernel_eq_sum` — in an orthonormal basis `Yᵢ` of `H_k`,
+  `K_k(ω, η) = ∑ᵢ Yᵢ(η) ((k + n − 2) − Γ) Yᵢ(ω) / (2k + n − 2)`.
+* `sphereIntegral_sphericalMonogenicKernel_mul_eq` — the kernel integral through the zonal
+  projection: for `F` integrable and `G` a polynomial restricting to `∫ Z_k(·, η) F(η) dσ(η)`,
+  `∫ K_k(ω, η) F(η) dσ(η) = ((k + n − 2) − Γ) G (ω) / (2k + n − 2)`. Route: by the expansion of
+  `K_k` (`sphericalMonogenicKernel_eq_sum`), the integral is `((k + n − 2) − Γ)` applied to
+  `H = ∑ᵢ Yᵢ ∫ Yᵢ F`, and `H|_S = G|_S`.
 * `sphereIntegral_sphericalMonogenicKernel_mul` — **the reproducing property**: for `M`
   homogeneous monogenic of degree `k` and `2k + n − 2 ≠ 0`,
-  `∫ K_k(ω, η) M(η) dσ(η) = M(ω)`, the Clifford product with the kernel on the left. Route: in an
-  orthonormal basis `Yᵢ` of `H_k`, `K_k(ω, η) = ∑ᵢ Yᵢ(η) ((k + n − 2) − Γ) Yᵢ(ω) / (2k + n − 2)`;
-  the integral is `((k + n − 2) − Γ)` applied to `H = ∑ᵢ Yᵢ ∫ Yᵢ M`, and `H|_S = M|_S`.
+  `∫ K_k(ω, η) M(η) dσ(η) = M(ω)`, the Clifford product with the kernel on the left: the zonal
+  projection of `M` is `M`, and `((k + n − 2) − Γ) M = (2k + n − 2) M`.
 * `polynomialAngularShift_mem_homogeneousMonogenic`, `exists_sphericalMonogenicKernel_eq` —
   `(k + n − 2) − Γ` maps `H_k` into `M_k`, so `K_k(·, η)` is a spherical monogenic of degree `k`.
 * `cliffordPolynomialRealize_polynomialAngular_ofMvPolynomial_aeval` — `Γ Q(⟨x, v⟩) =
@@ -149,17 +155,17 @@ theorem polynomialRightMul_polynomialAngular (a : EuclideanCliffordAlgebra n)
 
 /-! ### The Clifford-valued integral of a finite sum -/
 
-/-- The integral of a finite sum of continuous Clifford-valued functions is the sum of the
+/-- The integral of a finite sum of integrable Clifford-valued functions is the sum of the
 integrals. -/
 theorem sphereIntegral_finset_sum {ι : Type*} (t : Finset ι)
     {F : ι → unitSphere n → EuclideanCliffordAlgebra n}
-    (hF : ∀ i ∈ t, Continuous (sphereCoordinates (F i))) :
+    (hF : ∀ i ∈ t, Integrable (sphereCoordinates (F i)) (sphereMeasure n)) :
     sphereIntegral (fun η => ∑ i ∈ t, F i η) = ∑ i ∈ t, sphereIntegral (F i) := by
   apply (euclideanCliffordCoordinateEquiv n).injective
   rw [euclideanCliffordCoordinateEquiv_sphereIntegral, map_sum]
   have h : sphereCoordinates (fun η => ∑ i ∈ t, F i η) = fun η => ∑ i ∈ t, sphereCoordinates (F i) η := by
     funext η; simp [sphereCoordinates_apply]
-  rw [h, integral_finsetSum _ fun i hi => integrable_sphereCoordinates (hF i hi)]
+  rw [h, integral_finsetSum _ hF]
   exact Finset.sum_congr rfl fun i _ => (euclideanCliffordCoordinateEquiv_sphereIntegral _).symm
 
 /-- A continuous real function times a Clifford restriction has continuous coordinates. -/
@@ -233,18 +239,72 @@ theorem polynomialAngularShift_polynomialRightMul (c : ℝ) (a : EuclideanCliffo
   rw [polynomialAngularShift_apply, polynomialAngularShift_apply, map_sub, map_smul,
     polynomialRightMul_polynomialAngular]
 
-/-- **The reproducing property of `K_k`** [DSS92, II.1.3, pp. 164–165], the kernel of `P(k)`: for
-`M` homogeneous monogenic of degree `k` and `2k + n − 2 ≠ 0`, `∫ K_k(ω, η) M(η) dσ(η) = M(ω)`. -/
-theorem sphereIntegral_sphericalMonogenicKernel_mul {k : ℕ} {M : CliffordPolynomial n}
-    (hM : M ∈ homogeneousMonogenicSubmodule n k) (hc : (2 * k + n - 2 : ℝ) ≠ 0)
+/-- The coordinates of a real multiple. -/
+theorem sphereCoordinates_smul (g : unitSphere n → ℝ)
+    (F : unitSphere n → EuclideanCliffordAlgebra n) :
+    sphereCoordinates (fun η => g η • F η) = fun η => g η • sphereCoordinates F η := by
+  funext η; simp [sphereCoordinates_apply]
+
+/-- A continuous real function times an integrable Clifford-valued function is integrable. -/
+theorem integrable_sphereCoordinates_smul {g : unitSphere n → ℝ} (hg : Continuous g)
+    {F : unitSphere n → EuclideanCliffordAlgebra n}
+    (hF : Integrable (sphereCoordinates F) (sphereMeasure n)) :
+    Integrable (sphereCoordinates fun η => g η • F η) (sphereMeasure n) := by
+  rw [sphereCoordinates_smul]
+  exact hF.bdd_smul ‖(⟨g, hg⟩ : C(unitSphere n, ℝ))‖ hg.aestronglyMeasurable
+    (Filter.Eventually.of_forall fun η => (⟨g, hg⟩ : C(unitSphere n, ℝ)).norm_coe_le_norm η)
+
+/-- A constant on the left times an integrable function is integrable. -/
+theorem integrable_sphereCoordinates_mul_left (a : EuclideanCliffordAlgebra n)
+    {F : unitSphere n → EuclideanCliffordAlgebra n}
+    (hF : Integrable (sphereCoordinates F) (sphereMeasure n)) :
+    Integrable (sphereCoordinates fun η => a * F η) (sphereMeasure n) := by
+  have h : sphereCoordinates (fun η => a * F η) =
+      fun η => cliffordCoordinateMap (LinearMap.mulLeft ℝ a) (sphereCoordinates F η) := by
+    funext η; simp [sphereCoordinates_apply, cliffordCoordinateMap_apply]
+  rw [h]
+  exact (cliffordCoordinateMap (LinearMap.mulLeft ℝ a)).integrable_comp hF
+
+/-- **The expansion of `K_k` in an orthonormal basis**: for an orthonormal basis `bᵢ` of `H_k`
+whose restrictions `Yᵢ` are those of polynomials `Pᵢ`,
+`K_k(ω, η) = (2k + n − 2)⁻¹ ∑ᵢ Yᵢ(η) ((k + n − 2) − Γ) Pᵢ (ω)`, by the choice-independence
+(`sphereRestrict_smul_sub_polynomialAngular_eq`) applied to `Z_k(·, η) = ∑ᵢ Yᵢ(η) Yᵢ`. -/
+theorem sphericalMonogenicKernel_eq_sum {k : ℕ} {ι : Type*} [Fintype ι]
+    (b : OrthonormalBasis ι ℝ (sphericalHarmonicLp n k)) {P : ι → CliffordPolynomial n}
+    (hPY : ∀ i η, sphereRestrict n (P i) η = algebraMap ℝ _ (sphericalHarmonicEval n k η (b i)))
+    (ω η : unitSphere n) :
+    sphericalMonogenicKernel n k ω η = ((2 * k + n - 2 : ℝ))⁻¹ •
+      ∑ i, sphericalHarmonicEval n k η (b i) •
+        sphereRestrict n (polynomialAngularShift n (k + n - 2) (P i)) ω := by
+  have hA : sphereRestrict n (CliffordPolynomial.ofMvPolynomial (zonalPolynomial n k η)) =
+      sphereRestrict n (∑ i, sphericalHarmonicEval n k η (b i) • P i) := by
+    funext ω'
+    rw [sphereRestrict_ofMvPolynomial, scalarSphereRestrict_zonalPolynomial, map_sum,
+      Finset.sum_apply, zonalKernel_eq_sum b ω' η, map_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [map_smul, Pi.smul_apply, hPY, Algebra.algebraMap_eq_smul_one,
+      Algebra.algebraMap_eq_smul_one, smul_smul, mul_comm]
+  have h := sphereRestrict_smul_sub_polynomialAngular_eq hA (k + n - 2 : ℝ)
+  rw [← polynomialAngularShift_apply, ← polynomialAngularShift_apply] at h
+  rw [sphericalMonogenicKernel, ← polynomialAngularShift_apply, h, map_sum, map_sum,
+    Finset.sum_apply]
+  congr 1
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [map_smul, map_smul, Pi.smul_apply]
+
+/-- **The kernel integral through the zonal projection**: for `F` with integrable coordinates and
+`G` a polynomial restricting to `∫ Z_k(·, η) F(η) dσ(η)`,
+`∫ K_k(ω, η) F(η) dσ(η) = ((k + n − 2) − Γ) G (ω) / (2k + n − 2)`. -/
+theorem sphereIntegral_sphericalMonogenicKernel_mul_eq {k : ℕ}
+    {F : unitSphere n → EuclideanCliffordAlgebra n}
+    (hF : Integrable (sphereCoordinates F) (sphereMeasure n)) {G : CliffordPolynomial n}
+    (hG : ∀ ω', sphereIntegral (fun η => zonalKernel n k ω' η • F η) = sphereRestrict n G ω')
     (ω : unitSphere n) :
-    sphereIntegral (fun η => sphericalMonogenicKernel n k ω η * sphereRestrict n M η) =
-      sphereRestrict n M ω := by
+    sphereIntegral (fun η => sphericalMonogenicKernel n k ω η * F η) =
+      ((2 * k + n - 2 : ℝ))⁻¹ • sphereRestrict n (polynomialAngularShift n (k + n - 2) G) ω := by
   classical
-  obtain ⟨hMh, hMm⟩ := (mem_homogeneousMonogenicSubmodule M).1 hM
   set a : ℝ := k + n - 2
   set c : ℝ := 2 * k + n - 2
-  set F := sphereRestrict n M
   obtain ⟨b⟩ : Nonempty (OrthonormalBasis (Fin (Module.finrank ℝ (sphericalHarmonicLp n k))) ℝ
       (sphericalHarmonicLp n k)) := ⟨stdOrthonormalBasis ℝ _⟩
   choose q hq hqY using fun i => exists_sphericalHarmonicEval_eq k (b i)
@@ -253,27 +313,11 @@ theorem sphereIntegral_sphericalMonogenicKernel_mul {k : ℕ} {M : CliffordPolyn
   have hYc : ∀ i, Continuous (Y i) := fun i => continuous_sphericalHarmonicEval k (b i)
   have hPY : ∀ i η, sphereRestrict n (P i) η = algebraMap ℝ _ (Y i η) := fun i η => by
     rw [sphereRestrict_ofMvPolynomial, ← hqY]
-  -- the kernel in the basis
   have hK : ∀ η, sphericalMonogenicKernel n k ω η =
-      c⁻¹ • ∑ i, Y i η • sphereRestrict n (polynomialAngularShift n a (P i)) ω := fun η => by
-    have hA : sphereRestrict n (CliffordPolynomial.ofMvPolynomial (zonalPolynomial n k η)) =
-        sphereRestrict n (∑ i, Y i η • P i) := by
-      funext ω'
-      rw [sphereRestrict_ofMvPolynomial, scalarSphereRestrict_zonalPolynomial, map_sum,
-        Finset.sum_apply, zonalKernel_eq_sum b ω' η, map_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [map_smul, Pi.smul_apply, hPY, Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one,
-        smul_smul, mul_comm]
-    have h := sphereRestrict_smul_sub_polynomialAngular_eq hA a
-    rw [← polynomialAngularShift_apply, ← polynomialAngularShift_apply] at h
-    rw [sphericalMonogenicKernel, ← polynomialAngularShift_apply, h, map_sum, map_sum,
-      Finset.sum_apply]
-    congr 1
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [map_smul, map_smul, Pi.smul_apply]
-  -- pulling the finite sum out of the integral
-  have hYF : ∀ i, Continuous (sphereCoordinates fun η => Y i η • F η) := fun i =>
-    continuous_sphereCoordinates_smul_sphereRestrict (hYc i) M
+      c⁻¹ • ∑ i, Y i η • sphereRestrict n (polynomialAngularShift n a (P i)) ω :=
+    sphericalMonogenicKernel_eq_sum b hPY ω
+  have hYF : ∀ i, Integrable (sphereCoordinates fun η => Y i η • F η) (sphereMeasure n) :=
+    fun i => integrable_sphereCoordinates_smul (hYc i) hF
   set C := fun i => sphereIntegral (fun η => Y i η • F η)
   have hB : sphereIntegral (fun η => sphericalMonogenicKernel n k ω η * F η) =
       c⁻¹ • ∑ i, sphereRestrict n (polynomialAngularShift n a (P i)) ω * C i := by
@@ -285,14 +329,14 @@ theorem sphereIntegral_sphericalMonogenicKernel_mul {k : ℕ} {M : CliffordPolyn
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [smul_mul_assoc, mul_smul_comm]
     rw [hfun, sphereIntegral_smul,
-      sphereIntegral_finset_sum _ fun i _ => continuous_sphereCoordinates_mul_left _ (hYF i)]
+      sphereIntegral_finset_sum _ fun i _ =>
+        integrable_sphereCoordinates_mul_left _ (hYF i)]
     congr 1
-    exact Finset.sum_congr rfl fun i _ => sphereIntegral_mul_left _ (integrable_sphereCoordinates (hYF i))
-  -- the harmonic polynomial `H = ∑ᵢ Pᵢ Cᵢ` restricts to `M`
+    exact Finset.sum_congr rfl fun i _ => sphereIntegral_mul_left _ (hYF i)
   set H := ∑ i, polynomialRightMul (C i) (P i)
-  have hD : sphereRestrict n H = F := by
+  have hD : sphereRestrict n H = sphereRestrict n G := by
     funext η'
-    rw [map_sum, Finset.sum_apply]
+    rw [← hG, map_sum, Finset.sum_apply]
     have hterm : ∀ i, sphereRestrict n (polynomialRightMul (C i) (P i)) η' =
         sphereIntegral (fun η => (Y i η' * Y i η) • F η) := fun i => by
       rw [sphereRestrict_polynomialRightMul, hPY, ← Algebra.smul_def, ← sphereIntegral_smul]
@@ -300,29 +344,37 @@ theorem sphereIntegral_sphericalMonogenicKernel_mul {k : ℕ} {M : CliffordPolyn
       funext η
       rw [smul_smul]
     simp_rw [hterm]
-    rw [← sphereIntegral_finset_sum (F := fun i η => (Y i η' * Y i η) • F η) _ fun i _ =>
-      continuous_sphereCoordinates_smul_sphereRestrict (g := fun η => Y i η' * Y i η)
-        (continuous_const.mul (hYc i)) M]
+    rw [← sphereIntegral_finset_sum (F := fun i η => (Y i η' * Y i η) • F η) _
+      fun i _ => integrable_sphereCoordinates_smul (continuous_const.mul (hYc i)) hF]
     have hZ : ∀ η, (∑ i, (Y i η' * Y i η) • F η) = zonalKernel n k η' η • F η := fun η => by
       rw [← Finset.sum_smul, zonalKernel_eq_sum b η' η]
     simp_rw [hZ]
-    exact sphereIntegral_zonalKernel_smul_sphereRestrict
-      ((mem_homogeneousHarmonicSubmodule M).2 ⟨hMh, hMm.polynomialHarmonic⟩) η'
   have hC : ∑ i, sphereRestrict n (polynomialAngularShift n a (P i)) ω * C i =
       sphereRestrict n (polynomialAngularShift n a H) ω := by
     rw [map_sum, map_sum, Finset.sum_apply]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [polynomialAngularShift_polynomialRightMul, sphereRestrict_polynomialRightMul]
-  have hE : sphereRestrict n (polynomialAngularShift n a H) = c • F := by
-    have h := sphereRestrict_smul_sub_polynomialAngular_eq (hD.trans rfl : sphereRestrict n H =
-      sphereRestrict n M) a
-    rw [← polynomialAngularShift_apply, ← polynomialAngularShift_apply] at h
-    rw [h, polynomialAngularShift_apply, polynomialAngular_of_homogeneous_monogenic hMh hMm]
-    have hlin : a • M - -(k : ℝ) • M = c • M := by
-      simp only [a, c]
-      module
-    rw [hlin, map_smul]
-  rw [hB, hC, hE, Pi.smul_apply, smul_smul, inv_mul_cancel₀ hc, one_smul]
+  have hE : sphereRestrict n (polynomialAngularShift n a H) =
+      sphereRestrict n (polynomialAngularShift n a G) := by
+    have h := sphereRestrict_smul_sub_polynomialAngular_eq hD a
+    rwa [← polynomialAngularShift_apply, ← polynomialAngularShift_apply] at h
+  rw [hB, hC, hE]
+
+/-- **The reproducing property of `K_k`** [DSS92, II.1.3, pp. 164–165], the kernel of `P(k)`: for
+`M` homogeneous monogenic of degree `k` and `2k + n − 2 ≠ 0`, `∫ K_k(ω, η) M(η) dσ(η) = M(ω)`. -/
+theorem sphereIntegral_sphericalMonogenicKernel_mul {k : ℕ} {M : CliffordPolynomial n}
+    (hM : M ∈ homogeneousMonogenicSubmodule n k) (hc : (2 * k + n - 2 : ℝ) ≠ 0)
+    (ω : unitSphere n) :
+    sphereIntegral (fun η => sphericalMonogenicKernel n k ω η * sphereRestrict n M η) =
+      sphereRestrict n M ω := by
+  obtain ⟨hMh, hMm⟩ := (mem_homogeneousMonogenicSubmodule M).1 hM
+  rw [sphereIntegral_sphericalMonogenicKernel_mul_eq
+    (integrable_sphereCoordinates (continuous_sphereCoordinates_sphereRestrict M))
+    (sphereIntegral_zonalKernel_smul_sphereRestrict
+      ((mem_homogeneousHarmonicSubmodule M).2 ⟨hMh, hMm.polynomialHarmonic⟩)),
+    polynomialAngularShift_apply, polynomialAngular_of_homogeneous_monogenic hMh hMm,
+    show ((k + n - 2 : ℝ)) • M - -(k : ℝ) • M = (2 * k + n - 2 : ℝ) • M by module, map_smul,
+    Pi.smul_apply, smul_smul, inv_mul_cancel₀ hc, one_smul]
 
 /-- **`(k + n − 2) − Γ` maps `H_k` into `M_k`**: for `h = A + x B`, `A ∈ M_k`, `B ∈ M_{k−1}`, it is
 `(2k + n − 2) A` — the projection formula `P(k) = ((k + n − 2) − Γ)/(2k + n − 2)` on `H_k`

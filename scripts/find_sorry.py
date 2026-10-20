@@ -2,7 +2,7 @@
 """Find `sorry`, `sorryAx` and `admit` in the *code* of the Lean sources.
 
 A plain `grep -w` over the sources also matches prose: on 2026-10-07 CI failed on a docstring of
-`Hardy/PlaneWaveBoundaryValue.lean` quoting [DSS92, III.4.3, p. 341], "admit distributional
+`GeneralizedPower/PlaneWaveBoundaryValue.lean` quoting [DSS92, III.4.3, p. 341], "admit distributional
 boundary values".  Comments (`--` and nested `/- ... -/`, docstrings included) and string
 literals are blanked first, keeping line numbers, and only what is left is searched.
 

@@ -15,9 +15,11 @@ the centre the gradient of the kernel is `n ω` (`poissonKernelGrad_zero`); if `
 gives `|Du(x) v| ≤ n u(x) |v| / R` (`abs_fderiv_apply_le_of_harmonicOnNhd_of_nonneg`).  Letting `R → ∞`, **a bounded harmonic function on `ℝⁿ` is constant**
 (`eq_const_of_harmonicOnNhd_univ`, coordinatewise `eq_const_of_harmonicOnNhd_univ_pi`), and so is a
 bounded `C²` function with `D f = 0` (`eq_const_of_smoothDirac_eq_zero`)
-[DSS92, II.1.6.3, Theorem 2 (ii), p. 187], [BDS82, 12.3.11, p. 99].  Boundedness can be weakened to
-`u(y) = o(|y|)` at infinity (`eq_const_of_harmonicOnNhd_univ_of_isLittleO`), also for monogenic
-functions (`eq_const_of_smoothDirac_eq_zero_of_isLittleO`).
+[DSS92, II.1.6.3, Theorem 2 (ii), p. 187], [BDS82, 12.3.11, p. 99]; with a limit at infinity it is
+constant (`eq_const_of_smoothDirac_eq_zero_of_tendsto`), and `0` if the limit is
+(`eq_zero_of_smoothDirac_eq_zero_of_tendsto`) [BDS82, 12.3.12, p. 99; 17.9, p. 147].  Boundedness
+can be weakened to `u(y) = o(|y|)` at infinity (`eq_const_of_harmonicOnNhd_univ_of_isLittleO`),
+also for monogenic functions (`eq_const_of_smoothDirac_eq_zero_of_isLittleO`).
 
 See the reference key in `references.md`.
 -/
@@ -254,6 +256,24 @@ theorem eq_const_of_smoothDirac_eq_zero_of_tendsto (hn : 2 ≤ n)
     have := norm_le_norm_add_norm_sub' (cliffordCoordinates f z) c
     rw [← dist_eq_norm] at this
     exact le_max_of_le_right (by linarith)
+
+/-- **The only entire monogenic function regular at infinity is zero** [BDS82, 17.9, p. 147],
+`M̃(ℝ^{n+1}) = {0}`, `n + 1 ≥ 2`: a `C²` function on `ℝ^{n+1}` with `D f = 0` and `f → 0` at
+infinity vanishes, by Liouville's theorem [BDS82, 12.3.12, p. 99]
+(`eq_const_of_smoothDirac_eq_zero_of_tendsto`). -/
+theorem eq_zero_of_smoothDirac_eq_zero_of_tendsto (hn : 2 ≤ n + 1)
+    {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} (hf : CliffordContDiff 2 f)
+    (hD : smoothDirac f = 0) (hlim : Tendsto (cliffordCoordinates f) (cocompact _) (𝓝 0)) :
+    f = 0 := by
+  funext x
+  have hc : cliffordCoordinates f = fun _ => cliffordCoordinates f x := funext fun y => by
+    simp only [cliffordCoordinates_apply,
+      eq_const_of_smoothDirac_eq_zero_of_tendsto hn hf hD hlim y x]
+  have h0 : cliffordCoordinates f x = 0 := by
+    rw [hc] at hlim
+    exact tendsto_nhds_unique tendsto_const_nhds hlim
+  rw [cliffordCoordinates_apply] at h0
+  exact (euclideanCliffordCoordinateEquiv (n + 1)).injective (by simpa using h0)
 
 /-- **Liouville's theorem for sublinear growth**, for values in `ι → ℝ`, coordinatewise. -/
 theorem eq_const_of_harmonicOnNhd_univ_of_isLittleO_pi (hn : 2 ≤ n) {ι : Type*} [Fintype ι]

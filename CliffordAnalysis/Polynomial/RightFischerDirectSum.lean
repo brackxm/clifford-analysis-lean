@@ -192,15 +192,6 @@ theorem iSup_rightPositionMonogenicPiece {n : ℕ} (hn : 0 < n) (d : ℕ) :
   rw [← Submodule.map_iSup, iSup_positionMonogenicPiece hn d,
     map_polynomialReverse_homogeneousCliffordSubmodule]
 
-/-- Each right piece consists of polynomials homogeneous of degree `d`. -/
-theorem rightPositionMonogenicPiece_le (n d : ℕ) (s : Fin (d + 1)) :
-    rightPositionMonogenicPiece n d s ≤
-      (homogeneousCliffordSubmodule n d).restrictScalars ℝ := by
-  intro f hf
-  rw [rightPositionMonogenicPiece_eq_map, Submodule.mem_map] at hf
-  obtain ⟨g, hg, rfl⟩ := hf
-  exact polynomialReverse_mem_homogeneous (positionMonogenicPiece_le n d s hg)
-
 /-- **The right Fischer decomposition** `P_d = ⨁_s M^r_{d-s} x^s`: the right pieces are
 independent and span the degree-`d` homogeneous Clifford polynomials. -/
 theorem rightCliffordFischer_internal_directSum {n : ℕ} (hn : 0 < n) (d : ℕ) :

@@ -20,7 +20,9 @@ and locally `L²`-convergent monogenic functions converge locally uniformly to a
 ## Main results
 
 * `CliffordUnitBallL2` — `L²(B(0,1); Cl_{0,n})`, the coordinates taken with the Euclidean norm.
-* `bergmanSpace` — the classes of monogenic functions in the ball, a subspace.
+* `CliffordL2On`, `monogenicL2Submodule` — `L²(V; Cl_{0,n})` and its classes of functions
+  monogenic in an open `Ω`, a subspace.
+* `bergmanSpace` — the classes of monogenic functions in the ball.
 * `exists_ae_eq_ballCoordinates_of_tendsto` — **`L²` limits of monogenic functions are monogenic**, on
   any open set (`CliffordL2On`), exhausted by compact sets (`exists_iUnion_isCompact_eq_of_isOpen`).
 * `isClosed_bergmanSpace` — **it is closed**, `n ≥ 2`; so it is a Hilbert space
@@ -63,13 +65,20 @@ def ballCoordinates (g : EuclideanPoint n → EuclideanCliffordAlgebra n) :
     𝔼 → EuclideanSpace ℝ (Finset (Fin n)) :=
   fun y => cliffordCoordinatesEuclideanEquiv n (cliffordCoordinatesL2 g y)
 
-/-- **The Bergman space of the unit ball** [BDS82, 29.7.1, p. 231]: the classes in
-`L²(B(0,1); Cl_{0,n})` equal almost everywhere to a `C²` function with `D g = 0` in the ball. -/
-def bergmanSpace (n : ℕ) : Submodule ℝ (CliffordUnitBallL2 n) where
+/-- **`L²(Ω; Cl_{0,n})`**, for `Ω` given in `ℝⁿ`: square-integrable functions with values in the monomial
+coordinates of `Cl_{0,n}`, taken with the Euclidean norm. -/
+abbrev CliffordL2On (n : ℕ) (V : Set (EuclideanSpace ℝ (Fin n))) :=
+  Lp (EuclideanSpace ℝ (Finset (Fin n))) 2 (volume.restrict V)
+
+/-- **Monogenic classes in `L²`**: the classes in `L²(V; Cl_{0,n})` equal almost everywhere on
+`V` to a `C²` function with `D g = 0` in the open set `Ω`; the Bergman spaces `bergmanSpace` and
+`bergmanSpaceOn` are the cases `V = B(0, 1)` and `V = Ω`. -/
+def monogenicL2Submodule (Ω : Set (EuclideanPoint n)) (hΩ : IsOpen Ω) (V : Set 𝔼) :
+    Submodule ℝ (CliffordL2On n V) where
   carrier := {f | ∃ g : EuclideanPoint n → EuclideanCliffordAlgebra n,
-    (CliffordContDiffOn 2 g (unitBallPoint n) ∧ Set.EqOn (smoothDirac g) 0 (unitBallPoint n)) ∧
-      (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Finset (Fin n))) =ᵐ[volume.restrict
-        (ball (0 : EuclideanSpace ℝ (Fin n)) 1)] ballCoordinates g}
+    (CliffordContDiffOn 2 g Ω ∧ Set.EqOn (smoothDirac g) 0 Ω) ∧
+      (f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Finset (Fin n))) =ᵐ[volume.restrict V]
+        ballCoordinates g}
   zero_mem' := by
     refine ⟨0, ⟨?_, ?_⟩, ?_⟩
     · have : cliffordCoordinates (0 : EuclideanPoint n → EuclideanCliffordAlgebra n) = fun _ => 0 := by
@@ -78,8 +87,8 @@ def bergmanSpace (n : ℕ) : Submodule ℝ (CliffordUnitBallL2 n) where
       exact contDiffOn_const
     · rw [smoothDirac_zero]
       exact fun _ _ => rfl
-    · filter_upwards [Lp.coeFn_zero (EuclideanSpace ℝ (Finset (Fin n))) 2
-        (volume.restrict (ball (0 : EuclideanSpace ℝ (Fin n)) 1))] with y hy
+    · filter_upwards [Lp.coeFn_zero (EuclideanSpace ℝ (Finset (Fin n))) 2 (volume.restrict V)]
+        with y hy
       rw [hy]
       simp [ballCoordinates, cliffordCoordinatesL2, cliffordCoordinates_apply]
   add_mem' := by
@@ -87,8 +96,8 @@ def bergmanSpace (n : ℕ) : Submodule ℝ (CliffordUnitBallL2 n) where
     refine ⟨fun x => g₁ x + g₂ x, ⟨?_, fun x hx => ?_⟩, ?_⟩
     · rw [CliffordContDiffOn, cliffordCoordinates_add]
       exact hg₁.add hg₂
-    · have d₁ := (hg₁.contDiffAt (isOpen_unitBallPoint.mem_nhds hx)).differentiableAt (by norm_num)
-      have d₂ := (hg₂.contDiffAt (isOpen_unitBallPoint.mem_nhds hx)).differentiableAt (by norm_num)
+    · have d₁ := (hg₁.contDiffAt (hΩ.mem_nhds hx)).differentiableAt (by norm_num)
+      have d₂ := (hg₂.contDiffAt (hΩ.mem_nhds hx)).differentiableAt (by norm_num)
       rw [smoothDirac_add_apply d₁ d₂, hD₁ hx, hD₂ hx]
       simp
     · filter_upwards [Lp.coeFn_add f₁ f₂, h₁, h₂] with y hy hy₁ hy₂
@@ -102,17 +111,17 @@ def bergmanSpace (n : ℕ) : Submodule ℝ (CliffordUnitBallL2 n) where
         funext x; simp [cliffordCoordinates]
       rw [CliffordContDiffOn, hc]
       exact hg.const_smul c
-    · have d := (hg.contDiffAt (isOpen_unitBallPoint.mem_nhds hx)).differentiableAt (by norm_num)
+    · have d := (hg.contDiffAt (hΩ.mem_nhds hx)).differentiableAt (by norm_num)
       rw [smoothDirac_const_smul_apply d, hD hx]
       simp
     · filter_upwards [Lp.coeFn_smul c f, h] with y hy hy'
       rw [hy, Pi.smul_apply, hy']
       simp [ballCoordinates, cliffordCoordinatesL2, cliffordCoordinates_apply]
 
-/-- **`L²(Ω; Cl_{0,n})`**, for `Ω` given in `ℝⁿ`: square-integrable functions with values in the monomial
-coordinates of `Cl_{0,n}`, taken with the Euclidean norm. -/
-abbrev CliffordL2On (n : ℕ) (V : Set (EuclideanSpace ℝ (Fin n))) :=
-  Lp (EuclideanSpace ℝ (Finset (Fin n))) 2 (volume.restrict V)
+/-- **The Bergman space of the unit ball** [BDS82, 29.7.1, p. 231]: the classes in
+`L²(B(0,1); Cl_{0,n})` equal almost everywhere to a `C²` function with `D g = 0` in the ball. -/
+def bergmanSpace (n : ℕ) : Submodule ℝ (CliffordUnitBallL2 n) :=
+  monogenicL2Submodule (unitBallPoint n) isOpen_unitBallPoint _
 
 /-- An open subset of `ℝⁿ` is a countable union of compact subsets: `|y| ≤ m` minus the `1/(m + 1)`-thickening
 of the complement. -/

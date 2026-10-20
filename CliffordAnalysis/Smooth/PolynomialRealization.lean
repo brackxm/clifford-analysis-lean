@@ -5,6 +5,7 @@ Authors: Michael Brackx
 -/
 
 import CliffordAnalysis.Polynomial.Derivative
+import CliffordAnalysis.Polynomial.Position
 import CliffordAnalysis.Smooth.Derivative
 import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.Analysis.Calculus.ContDiff.Operations
@@ -133,6 +134,18 @@ theorem cliffordPolynomialRealize_tmul
     cliffordPolynomialRealize n (CliffordPolynomial.tmul a p) x =
       MvPolynomial.eval x p • a := by
   rfl
+
+/-- Realization turns coordinate multiplication into multiplication by the coordinate. -/
+theorem cliffordPolynomialRealize_polynomialCoordinateMultiplication {n : ℕ} (i : Fin n)
+    (P : CliffordPolynomial n) (x : EuclideanPoint n) :
+    cliffordPolynomialRealize n (polynomialCoordinateMultiplication i P) x =
+      x i • cliffordPolynomialRealize n P x := by
+  induction P using TensorProduct.inductionOn with
+  | tmul a p =>
+      rw [show (a ⊗ₜ[ℝ] p : CliffordPolynomial n) = CliffordPolynomial.tmul a p from rfl,
+        polynomialCoordinateMultiplication_tmul, cliffordPolynomialRealize_tmul,
+        cliffordPolynomialRealize_tmul, MvPolynomial.eval_mul, MvPolynomial.eval_X, mul_smul]
+  | add P Q hP hQ => simp only [map_add, Pi.add_apply, hP, hQ, smul_add]
 
 /-- Coordinate form of the realization formula for a pure tensor. -/
 theorem euclideanCliffordCoordinateEquiv_realize_tmul

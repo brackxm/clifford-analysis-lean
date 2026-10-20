@@ -6,6 +6,7 @@ Authors: Michael Brackx
 import CliffordAnalysis.Spherical.PinSurjective
 import CliffordAnalysis.Euclidean.VectorAlgebraThree
 import CliffordAnalysis.Euclidean.Grade
+import CliffordAnalysis.Euclidean.SignatureLipschitz
 
 /-!
 # The Clifford group
@@ -17,10 +18,11 @@ the invertible vectors, and mathlib shows one inclusion only. Here the other, fo
 and `r ∈ ℝ ∖ {0}` (`exists_eq_mul_algebraMap_of_mem_lipschitzGroup`), its spinorial norm `s̄ s` a
 nonzero scalar (`exists_star_mul_self_eq_algebraMap`).
 
-The kernel of the twisted action is `ℝ` (`eq_algebraMap_of_involute_mul_ι`): `ŝ x = x s` for all
-`x` splits into an even part commuting with the vectors, central and even, hence real, and an odd
-part anticommuting with them, hence `0` (`eq_zero_of_involute_eq_neg_of_anticommute`). Reversing
-`ŝ x s⁻¹ = (ŝ x s⁻¹)~` puts `N = s̄ s` in the kernel, so `N = r`; then
+The kernel of the twisted action is `ℝ` (`eq_algebraMap_of_involute_mul_ι`), the case `p = 0` of
+`exists_eq_algebraMap_of_involute_mul_ι_sigQuadraticForm` through `ℝ_{0,n} ≅ Cl_{0,n}`:
+`ŝ x = x s` for all `x` splits into an even part commuting with the vectors, central and even,
+hence real, and an odd part anticommuting with them, hence `0`. Reversing `ŝ x s⁻¹ = (ŝ x s⁻¹)~`
+puts `N = s̄ s` in the kernel, so `N = r`; then
 `⟨ŝ x s⁻¹, ŝ y s⁻¹⟩ = ⟨x, y⟩`, the twisted action is orthogonal, it is that of some `w ∈ Pin(n)`
 (`exists_pinOrthogonal_eq`), and `w̄ s` is in the kernel.
 
@@ -44,45 +46,17 @@ theorem involute_euclideanPseudoscalar_of_odd (hn : Odd n) :
   have := euclideanCliffordMonomial_mem_evenOdd (n := n) Finset.univ
   rwa [Finset.card_univ, Fintype.card_fin, (ZMod.natCast_eq_one_iff_odd).mpr hn] at this
 
-/-- **The kernel of the twisted action is `ℝ`**, `n ≥ 1`: if `â x = x a` for every vector `x`, then
-`a` is real. -/
-theorem eq_algebraMap_of_involute_mul_ι (hn : 0 < n) {a : EuclideanCliffordAlgebra n}
+/-- **The kernel of the twisted action is `ℝ`**: if `â x = x a` for every vector `x`, then `a` is
+real; the case `p = 0` of `exists_eq_algebraMap_of_involute_mul_ι_sigQuadraticForm`, through
+`ℝ_{0,n} ≅ Cl_{0,n}` (`sigZeroEquivEuclidean`). -/
+theorem eq_algebraMap_of_involute_mul_ι {a : EuclideanCliffordAlgebra n}
     (h : ∀ x : Fin n → ℝ, involute a * ιₙ x = ιₙ x * a) : ∃ r : ℝ, a = algebraMap ℝ _ r := by
-  have h' : ∀ x, a * ιₙ x = ιₙ x * involute a := fun x => by
-    have := congrArg involute (h x)
-    simp only [map_mul, involute_involute, involute_ι, mul_neg, neg_mul, neg_inj] at this
-    exact this
-  set a₀ := (2⁻¹ : ℝ) • (a + involute a) with ha₀
-  set a₁ := (2⁻¹ : ℝ) • (a - involute a) with ha₁
-  have ha : a = a₀ + a₁ := by rw [ha₀, ha₁]; module
-  have h1inv : involute a₁ = -a₁ := by
-    rw [ha₁, map_smul, map_sub, involute_involute, ← smul_neg, neg_sub]
-  have h1anti : ∀ j : Fin n, a₁ * ιₙ (standardBasisVector j) = -(ιₙ (standardBasisVector j) * a₁) :=
-    fun j => by
-      rw [ha₁, smul_mul_assoc, mul_smul_comm, ← smul_neg, sub_mul, mul_sub, h', h]
-      congr 1
-      abel
-  have ha1 : a₁ = 0 := eq_zero_of_involute_eq_neg_of_anticommute hn h1inv h1anti
-  have h0comm : ∀ i : Fin n, Commute (ιₙ (standardBasisVector i)) a₀ := fun i => by
-    rw [Commute, SemiconjBy, ha₀, smul_mul_assoc, mul_smul_comm, add_mul, mul_add, h', h, add_comm]
-  have hc := mem_center_of_forall_commute_gen h0comm
-  have h0inv : involute a₀ = a₀ := by
-    rw [ha₀, map_smul, map_add, involute_involute, add_comm]
-  rw [ha, ha1, add_zero]
-  rcases Nat.even_or_odd n with he | ho
-  · rw [center_eq_bot_of_even he, Algebra.mem_bot] at hc
-    obtain ⟨r, hr⟩ := hc
-    exact ⟨r, hr.symm⟩
-  · obtain ⟨α, β, hab⟩ := (mem_center_iff_of_odd ho a₀).mp hc
-    have hβ : β • euclideanPseudoscalar n = 0 := by
-      have := h0inv
-      rw [hab, map_add, AlgHom.commutes, map_smul, involute_euclideanPseudoscalar_of_odd ho,
-        add_right_inj, smul_neg, neg_eq_iff_add_eq_zero, ← two_smul ℝ, smul_smul] at this
-      have h2 : (2 * β) • euclideanPseudoscalar n = (2 : ℝ) • (β • euclideanPseudoscalar n) := by
-        rw [smul_smul]
-      rw [h2, smul_eq_zero] at this
-      exact this.resolve_left two_ne_zero
-    exact ⟨α, by rw [hab, hβ, add_zero]⟩
+  set e := sigZeroEquivEuclidean n
+  obtain ⟨r, hr⟩ := exists_eq_algebraMap_of_involute_mul_ι_sigQuadraticForm (a := e.symm a)
+    fun v => e.injective (by
+      rw [map_mul, map_mul, sigZeroEquivEuclidean_involute, sigZeroEquivEuclidean_ι,
+        e.apply_symm_apply, h])
+  exact ⟨r, by rw [← e.apply_symm_apply a, hr, AlgEquiv.commutes]⟩
 
 section Twisted
 
@@ -94,10 +68,10 @@ theorem involute_reverse_involute (a : EuclideanCliffordAlgebra n) :
 
 /-- **The spinorial norm `s̄ s` is real** for `s` whose twisted action keeps vectors as vectors:
 reversing `ŝ x s⁻¹ = v` gives `s̄ s` in the kernel. -/
-theorem exists_reverse_involute_mul_eq_algebraMap (hn : 0 < n) (hTS : T * S = 1)
+theorem exists_reverse_involute_mul_eq_algebraMap (hTS : T * S = 1)
     (h : ∀ x : Fin n → ℝ, ∃ v, ιₙ v = involute S * ιₙ x * T) :
     ∃ r : ℝ, reverse (involute S) * S = algebraMap ℝ _ r := by
-  refine eq_algebraMap_of_involute_mul_ι hn fun x => ?_
+  refine eq_algebraMap_of_involute_mul_ι fun x => ?_
   obtain ⟨v, hv⟩ := h x
   have hrev : ιₙ v = reverse T * ιₙ x * reverse (involute S) := by
     have := congrArg reverse hv
@@ -207,11 +181,11 @@ theorem mem_lipschitzGroup_of_coe_eq_algebraMap (hn : 0 < n) {u : (EuclideanClif
 
 /-- **An element of the Clifford group is `w r`**, `w ∈ Pin(n)`, `r` real: its twisted action is
 orthogonal, the action of some `w ∈ Pin(n)`, and `w̄ s` lies in the kernel. -/
-theorem exists_eq_mul_algebraMap_of_twisted (hn : 0 < n) (s : (EuclideanCliffordAlgebra n)ˣ)
+theorem exists_eq_mul_algebraMap_of_twisted (s : (EuclideanCliffordAlgebra n)ˣ)
     (h : ∀ x : Fin n → ℝ, ∃ v, ιₙ v = involute (s : EuclideanCliffordAlgebra n) * ιₙ x * ↑s⁻¹) :
     ∃ (w : pinGroup (euclideanQuadraticForm n)) (r : ℝ),
       (s : EuclideanCliffordAlgebra n) = w * algebraMap ℝ _ r := by
-  obtain ⟨r, hr⟩ := exists_reverse_involute_mul_eq_algebraMap hn s.inv_mul h
+  obtain ⟨r, hr⟩ := exists_reverse_involute_mul_eq_algebraMap s.inv_mul h
   choose f hf using h
   have horth : Matrix.of (fun j i => f (standardBasisVector j) i) ∈
       Matrix.orthogonalGroup (Fin n) ℝ := by
@@ -257,7 +231,7 @@ theorem exists_eq_mul_algebraMap_of_twisted (hn : 0 < n) (s : (EuclideanClifford
       _ = ιₙ (standardBasisVector j) * c := by
           rw [hcdef, ← mul_assoc (involute _), ← mul_assoc (involute _), hww, one_mul]
           simp only [mul_assoc]
-  obtain ⟨r', hr'⟩ := eq_algebraMap_of_involute_mul_ι hn hc
+  obtain ⟨r', hr'⟩ := eq_algebraMap_of_involute_mul_ι hc
   refine ⟨w, r', ?_⟩
   rw [← hr', hcdef, ← mul_assoc, pinGroup.mul_star_self_of_mem w.2, one_mul]
 
@@ -268,7 +242,7 @@ theorem mem_lipschitzGroup_iff (hn : 0 < n) (s : (EuclideanCliffordAlgebra n)ˣ)
       ∀ x : Fin n → ℝ,
         involute (s : EuclideanCliffordAlgebra n) * ιₙ x * ↑s⁻¹ ∈ LinearMap.range ιₙ := by
   refine ⟨fun hs x => lipschitzGroup.involute_act_ι_mem_range_ι hs x, fun h => ?_⟩
-  obtain ⟨w, r, hs⟩ := exists_eq_mul_algebraMap_of_twisted hn s fun x => h x
+  obtain ⟨w, r, hs⟩ := exists_eq_mul_algebraMap_of_twisted s fun x => h x
   let uw : (EuclideanCliffordAlgebra n)ˣ :=
     ⟨w, star (w : EuclideanCliffordAlgebra n), pinGroup.mul_star_self_of_mem w.2,
       pinGroup.star_mul_self_of_mem w.2⟩
@@ -284,21 +258,21 @@ theorem mem_lipschitzGroup_iff (hn : 0 < n) (s : (EuclideanCliffordAlgebra n)ˣ)
 
 /-- **`Γ(n) = Pin(n) · ℝ*`**: every element of the Lipschitz group is `w r`, `w ∈ Pin(n)`,
 `r ≠ 0`. -/
-theorem exists_eq_mul_algebraMap_of_mem_lipschitzGroup (hn : 0 < n)
+theorem exists_eq_mul_algebraMap_of_mem_lipschitzGroup
     {s : (EuclideanCliffordAlgebra n)ˣ} (hs : s ∈ lipschitzGroup (euclideanQuadraticForm n)) :
     ∃ (w : pinGroup (euclideanQuadraticForm n)) (r : ℝ), r ≠ 0 ∧
       (s : EuclideanCliffordAlgebra n) = w * algebraMap ℝ _ r := by
-  obtain ⟨w, r, h⟩ := exists_eq_mul_algebraMap_of_twisted hn s fun x =>
+  obtain ⟨w, r, h⟩ := exists_eq_mul_algebraMap_of_twisted s fun x =>
     lipschitzGroup.involute_act_ι_mem_range_ι hs x
   refine ⟨w, r, fun hr => ?_, h⟩
   rw [hr, map_zero, mul_zero] at h
   exact s.ne_zero h
 
 /-- **The spinorial norm `s̄ s` of `s ∈ Γ(n)` is a nonzero real** [DSS92, I.1.10.2, p. 72]. -/
-theorem exists_star_mul_self_eq_algebraMap (hn : 0 < n) {s : (EuclideanCliffordAlgebra n)ˣ}
+theorem exists_star_mul_self_eq_algebraMap {s : (EuclideanCliffordAlgebra n)ˣ}
     (hs : s ∈ lipschitzGroup (euclideanQuadraticForm n)) :
     ∃ r : ℝ, r ≠ 0 ∧ star (s : EuclideanCliffordAlgebra n) * s = algebraMap ℝ _ r := by
-  obtain ⟨r, hr⟩ := exists_reverse_involute_mul_eq_algebraMap hn s.inv_mul fun x =>
+  obtain ⟨r, hr⟩ := exists_reverse_involute_mul_eq_algebraMap s.inv_mul fun x =>
     lipschitzGroup.involute_act_ι_mem_range_ι hs x
   refine ⟨r, fun h0 => ?_, by rw [star_def, hr]⟩
   rw [h0, map_zero] at hr

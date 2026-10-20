@@ -52,7 +52,7 @@ theorem mulLeft_ι_sq (ξ : Fin n → ℝ) :
   ext a
   simp only [LinearMap.comp_apply, LinearMap.mulLeft_apply, ← mul_assoc,
     CliffordAlgebra.ι_sq_scalar,
-    euclideanQuadraticForm_apply', LinearMap.smul_apply, LinearMap.id_apply,
+    euclideanQuadraticForm_eq_neg_sum, LinearMap.smul_apply, LinearMap.id_apply,
     Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
 
 /-- **`(det θ(ξ))² = |ξ|^{2·2ⁿ}`** [BDS82, 8.5, pp. 47–48], `θ(ξ)` left multiplication by `ξ` on
@@ -91,8 +91,8 @@ theorem det_mulLeft_ι_of_unit (hn : 0 < n) {u : Fin n → ℝ} (hu : ∑ k, u k
     rw [← LinearMap.det_toMatrix (euclideanCliffordBasis n)]
     rfl
   have hMM : M * M = -1 := by
-    rw [← map_mul, CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_apply', hu, AlgHom.commutes,
-      map_neg, map_one]
+    rw [← map_mul, CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_eq_neg_sum, hu,
+      AlgHom.commutes, map_neg, map_one]
   have hMt : Mᵀ * M = 1 := by
     rw [← leftMulMatrix_cliffordConj, cliffordConj_ι, map_neg, neg_mul, hMM, neg_neg]
   have hcard : Fintype.card (Finset (Fin n)) = Fintype.card (Fin 2 × Fin (2 ^ (n - 1))) := by

@@ -57,9 +57,11 @@ This file proves its classical properties and identifies it with a Gegenbauer po
 * `zonalKernel_two_eq_chebyshev`, `zonalKernel_two_eq_cos` — `n = 2`, `k ≥ 1`:
   `Z_k(ω, η) = T_k(⟨ω, η⟩)/π = cos(kθ)/π`; `zonalKernel_one` — `n = 1`:
   `Z_k(ω, η) = (dim H_k / 2) ⟨ω, η⟩^k`.
-* Auxiliary: `gegenbauerPolynomial_eval_one` (`C_k^μ(1) = (2μ)_k/k!`, [DLMF, Table 18.6.1]),
-  `finrank_scalarHarmonic_mul_eq` (`(n − 2) dim H_k = (2k + n − 2) C_k^{(n−2)/2}(1)`), the
-  operator `zonalOperator` and the uniqueness of its polynomial solutions
+* `zonalOperator_chebyshev_T`, `eq_C_mul_chebyshev_T` — the zonal equation of the circle and
+  its polynomial solutions, `F = F(1) T_k`.
+* Auxiliary: `finrank_scalarHarmonic_mul_eq`
+  (`(n − 2) dim H_k = (2k + n − 2) C_k^{(n−2)/2}(1)`), the operator `zonalOperator` and the
+  uniqueness of its polynomial solutions
   (`eq_C_mul_of_zonalOperator_eq_zero`), and the Laplacian of the axial polynomials
   `x₀ᵃ (|x|² − x₀²)ᵇ` (`scalarLaplacian_X_pow_mul_axialRadiusSquared_pow`).
 
@@ -549,31 +551,6 @@ theorem eq_C_mul_of_zonalOperator_eq_zero {a c : ℝ} {k : ℕ}
   · rw [map_sub, ← smul_eq_C_mul, map_smul, hF, hG, smul_zero, sub_zero]
   · exact (natDegree_sub_le _ _).trans (max_le hFdeg ((natDegree_C_mul_le _ _).trans hGdeg))
   · rw [coeff_sub, coeff_C_mul, div_mul_cancel₀ _ hGk, sub_self]
-
-/-- **The value at `1`** [DLMF, Table 18.6.1]: `C_k^μ(1) = (2μ)_k / k!`. -/
-theorem gegenbauerPolynomial_eval_one (μ : ℝ) :
-    ∀ k : ℕ, (gegenbauerPolynomial μ k).eval 1 =
-      (ascPochhammer ℝ k).eval (2 * μ) / (k.factorial : ℝ)
-  | 0 => by simp
-  | 1 => by simp
-  | k + 2 => by
-      have h1 : (ascPochhammer ℝ (k + 1)).eval (2 * μ) =
-          (ascPochhammer ℝ k).eval (2 * μ) * (2 * μ + k) := ascPochhammer_succ_eval _ _
-      have h2 : (ascPochhammer ℝ (k + 2)).eval (2 * μ) =
-          (ascPochhammer ℝ k).eval (2 * μ) * (2 * μ + k) * (2 * μ + (k + 1 : ℕ)) := by
-        rw [ascPochhammer_succ_eval, h1]
-      rw [gegenbauerPolynomial_add_two, eval_mul, eval_sub, eval_mul, eval_mul, eval_mul, eval_C,
-        eval_C, eval_C, eval_X, gegenbauerPolynomial_eval_one μ (k + 1),
-        gegenbauerPolynomial_eval_one μ k, h1, h2]
-      have f1 : ((k + 1).factorial : ℝ) = (k + 1) * k.factorial := by
-        push_cast [Nat.factorial_succ]; ring
-      have f2 : ((k + 2).factorial : ℝ) = (k + 2) * (k + 1) * k.factorial := by
-        push_cast [Nat.factorial_succ]; ring
-      rw [f1, f2]
-      push_cast
-      have : (0 : ℝ) < k.factorial := by positivity
-      field_simp
-      ring
 
 /-- **The dimension of `H_k` against `C_k^{(n−2)/2}(1)`**: for `n ≥ 3`,
 `(n − 2) dim H_k = (2k + n − 2) C_k^{(n−2)/2}(1)`. -/
@@ -1328,23 +1305,27 @@ theorem sphereMeasure_real_univ_two : (sphereMeasure 2).real Set.univ = 2 * Real
   rw [sphereMeasure_real_univ]
   norm_num [Real.sq_sqrt Real.pi_pos.le, Real.Gamma_two]
 
-/-- **The zonal harmonics of the circle** (`n = 2`, the Chebyshev case `μ = 0`): for `k ≥ 1`,
-`Z_k(ω, η) = T_k(⟨ω, η⟩) / π`, `T_k` the Chebyshev polynomial of the first kind. -/
-theorem zonalKernel_two_eq_chebyshev {k : ℕ} (hk : 1 ≤ k) (ω η : unitSphere 2) :
-    zonalKernel 2 k ω η =
-      (Polynomial.Chebyshev.T ℝ k).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin 2)) η) / Real.pi := by
-  obtain ⟨F, hdeg, hL, hZ⟩ := exists_zonalProfile le_rfl k
+/-- `T_k` solves the zonal equation of the circle, `(1 − t²) y'' − t y' + k² y = 0`, in the
+form `zonalOperator (n − 1) (k(k + n − 2))` at `n = 2`. -/
+theorem zonalOperator_chebyshev_T (k : ℕ) :
+    zonalOperator (((2 : ℕ) : ℝ) - 1) ((k : ℝ) * (k + (2 : ℕ) - 2))
+      (Polynomial.Chebyshev.T ℝ k) = 0 := by
+  have h := Polynomial.Chebyshev.one_sub_X_sq_mul_derivative_derivative_T_eq_poly_in_T
+    (R := ℝ) (k : ℤ)
+  rw [zonalOperator_apply]
+  simp only [Function.iterate_succ, Function.iterate_zero, Function.comp_apply,
+    Function.id_def] at h
+  rw [h]
+  simp only [Nat.cast_ofNat, Int.cast_natCast]
+  rw [show ((2 : ℝ) - 1) = 1 by norm_num, show (k : ℝ) * (k + 2 - 2) = k ^ 2 by ring]
+  simp [map_pow]
+
+/-- **The polynomial solutions of the zonal equation of the circle are the multiples of `T_k`**:
+every solution `F` of degree at most `k` is `F = F(1) T_k`; `T_k(1) = 1`. -/
+theorem eq_C_mul_chebyshev_T {k : ℕ} {F : Polynomial ℝ} (hdeg : F.natDegree ≤ k)
+    (hL : zonalOperator (((2 : ℕ) : ℝ) - 1) ((k : ℝ) * (k + (2 : ℕ) - 2)) F = 0) :
+    F = Polynomial.C (F.eval 1) * Polynomial.Chebyshev.T ℝ k := by
   set G := Polynomial.Chebyshev.T ℝ k with hGdef
-  have hG : zonalOperator (((2 : ℕ) : ℝ) - 1) ((k : ℝ) * (k + (2 : ℕ) - 2)) G = 0 := by
-    have h := Polynomial.Chebyshev.one_sub_X_sq_mul_derivative_derivative_T_eq_poly_in_T
-      (R := ℝ) (k : ℤ)
-    rw [zonalOperator_apply]
-    simp only [Function.iterate_succ, Function.iterate_zero, Function.comp_apply,
-      Function.id_def] at h
-    rw [hGdef, h]
-    simp only [Nat.cast_ofNat, Int.cast_natCast]
-    rw [show ((2 : ℝ) - 1) = 1 by norm_num, show (k : ℝ) * (k + 2 - 2) = k ^ 2 by ring]
-    simp [map_pow]
   have hdegG : G.natDegree = k := by
     rw [Polynomial.Chebyshev.natDegree_T]
     simp
@@ -1359,7 +1340,21 @@ theorem zonalKernel_two_eq_chebyshev {k : ℕ} (hk : 1 ≤ k) (ω η : unitSpher
     rw [show (k : ℝ) * (k + (2 : ℕ) - 2) - (i : ℝ) * ((i : ℝ) - 1) - (((2 : ℕ) : ℝ) - 1) * i =
       (k - i) * (k + i) by push_cast; ring]
     exact mul_ne_zero (by linarith) (by linarith)
-  have hFG := eq_C_mul_of_zonalOperator_eq_zero hc hL hG hdeg hdegG.le hGk
+  have hFG := eq_C_mul_of_zonalOperator_eq_zero hc hL (zonalOperator_chebyshev_T k) hdeg
+    hdegG.le hGk
+  have h1 : F.eval 1 = F.coeff k / G.coeff k := by
+    conv_lhs => rw [hFG]
+    rw [Polynomial.eval_mul, Polynomial.eval_C, hGdef, Polynomial.Chebyshev.T_eval_one, mul_one]
+  rw [h1]
+  exact hFG
+
+/-- **The zonal harmonics of the circle** (`n = 2`, the Chebyshev case `μ = 0`): for `k ≥ 1`,
+`Z_k(ω, η) = T_k(⟨ω, η⟩) / π`, `T_k` the Chebyshev polynomial of the first kind. -/
+theorem zonalKernel_two_eq_chebyshev {k : ℕ} (hk : 1 ≤ k) (ω η : unitSphere 2) :
+    zonalKernel 2 k ω η =
+      (Polynomial.Chebyshev.T ℝ k).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin 2)) η) / Real.pi := by
+  obtain ⟨F, hdeg, hL, hZ⟩ := exists_zonalProfile le_rfl k
+  have hFG := eq_C_mul_chebyshev_T hdeg hL
   have hdim : Module.finrank ℝ (scalarHarmonicSubmodule 2 k) = 2 := by
     obtain ⟨d, rfl⟩ | ⟨d, rfl⟩ : k = 1 ∨ ∃ d, k = d + 2 := by
       rcases k with _ | _ | d
@@ -1369,8 +1364,7 @@ theorem zonalKernel_two_eq_chebyshev {k : ℕ} (hk : 1 ≤ k) (ω η : unitSpher
     · exact finrank_scalarHarmonic_degree_one (by norm_num)
     · exact finrank_scalarHarmonic_two_dim d
   have hc1 := hZ (zonalPole le_rfl) (zonalPole le_rfl)
-  rw [inner_zonalPole_self, hFG, Polynomial.eval_mul, Polynomial.eval_C,
-    Polynomial.Chebyshev.T_eval_one, mul_one, zonalKernel_self_eq_finrank_div (by norm_num), hdim,
+  rw [inner_zonalPole_self, zonalKernel_self_eq_finrank_div (by norm_num), hdim,
     sphereMeasure_real_univ_two] at hc1
   rw [hZ, hFG, Polynomial.eval_mul, Polynomial.eval_C, ← hc1]
   have := Real.pi_pos

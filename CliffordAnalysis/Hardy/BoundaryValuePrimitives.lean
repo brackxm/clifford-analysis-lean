@@ -3,8 +3,8 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Hardy.CKPrimitive
-import CliffordAnalysis.Hardy.FueterSceGlobal
+import CliffordAnalysis.FunctionTheory.CKPrimitive
+import CliffordAnalysis.GeneralizedPower.FueterSceGlobal
 import CliffordAnalysis.Analysis.HarmonicConstructions
 
 /-!
@@ -43,9 +43,11 @@ turns `D` into `−D̄`: `D̄ [f(−x₀, x)] = −(D f)(−x₀, x)` (`smoothCK
 The source states these on `Ω₊` and `Ω*₊ = Ω* ∩ {x₀ > 0}`; the identities are pointwise, so
 they are stated on `Ω` and `Ω*`, and restrict. The distributional statements of §26 (the
 boundary values `∂±f` in `𝒟*_{(1)s}(Ω̃; A)`, 26.2, 26.4–26.10) are not formalized: the library's
-distributions live on all of `ℝⁿ` (`Distribution/Basic.lean`), not on open subsets. Nor is the
-continuity of `f_{l₀}` up to `x₀ = 0` under the growth condition of 26.2 (iii). Theorem 26.11
-(`M(ℝ^{m+1}) ∩ 𝒮*_{(1)} = 𝒫`, printed "Theorem 8", p. 210) is, in its growth form, already
+distributions live on all of `ℝⁿ` (`Distribution/Basic.lean`), not on open subsets. Their growth
+forms are `Hardy/BoundaryValueContinuity.lean` (the continuity of `f_{l₀}` up to `x₀ = 0` under 26.2
+(iii)), `Hardy/ReflectedDifferenceGrowth.lean` (26.6), `Hardy/BoundaryValueTempered.lean` (26.8) and
+`Harmonic/CanonicalExtension.lean` (26.4–26.5). Theorem 26.11 (`M(ℝ^{m+1}) ∩ 𝒮*_{(1)} = 𝒫`,
+printed "Theorem 8", p. 210) is `Harmonic/MonogenicSlowGrowth.lean`, through
 `Harmonic/InteriorEstimates.lean`.
 
 See the reference key in `references.md`.

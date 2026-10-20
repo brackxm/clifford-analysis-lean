@@ -29,7 +29,9 @@ and the Cauchy–Riemann equations on `U` only:
   `axialDomain n U`;
 * both with the closed forms of the global files, now as equalities on `axialDomain n U`
   (`smoothCKLaplacian_iterate_smoothAxial_eqOn_odd`,
-  `smoothCKLaplacian_iterate_smoothAxialMul_eqOn_odd`).
+  `smoothCKLaplacian_iterate_smoothAxialMul_eqOn_odd`), the first the case `Pₖ = 1` of the
+  second: the constant `1` is monogenic and homogeneous of degree `0`
+  (`smoothMonogenic_one`, `smoothEuler_one`).
 
 `axialDomain n U` is open and invariant under the rotations of `x`, and meets the axis exactly
 where `U` meets `s = 0`; `U` may avoid the axis altogether.  Every open set `Ω` invariant under
@@ -578,9 +580,11 @@ theorem contDiffOn_ckCoordinates_smoothAxialMul (ha : ContDiffOn ℝ ∞ a U)
         (CliffordAlgebra.ι (euclideanQuadraticForm n))).comp contDiff_snd).contDiffOn)
   exact contDiffOn_euclideanCliffordCoordinateEquiv_mul hu (hQ.comp contDiff_snd).contDiffOn
 
-/-- Coefficients agreeing near `(x₀, |x|²)` give germ-equal functions near `(x₀, x)`. -/
-private theorem smoothAxialMul_eventuallyEq {a' b' : ℝ × ℝ → ℝ} {p : ℝ × EuclideanPoint n}
-    (ha : a =ᶠ[𝓝 (p.1, euclideanSqNorm p.2)] a') (hb : b =ᶠ[𝓝 (p.1, euclideanSqNorm p.2)] b') :
+/-- Coefficients agreeing near `(x₀, |x|²)` give germ-equal functions `(a + x b) Q` near
+`(x₀, x)`. -/
+theorem smoothAxialMul_eventuallyEq_of_eventuallyEq {a' b' : ℝ × ℝ → ℝ}
+    {p : ℝ × EuclideanPoint n} (ha : a =ᶠ[𝓝 (p.1, euclideanSqNorm p.2)] a')
+    (hb : b =ᶠ[𝓝 (p.1, euclideanSqNorm p.2)] b') :
     smoothAxialMul n a b Q =ᶠ[𝓝 p] smoothAxialMul n a' b' Q := by
   have ht : Filter.Tendsto (fun p : ℝ × EuclideanPoint n => (p.1, euclideanSqNorm p.2)) (𝓝 p)
       (𝓝 (p.1, euclideanSqNorm p.2)) :=
@@ -598,7 +602,7 @@ theorem smoothCKLaplacian_smoothAxialMul_eqOn (hU : IsOpen U) (ha : ContDiffOn �
   intro p hp
   obtain ⟨a', ha', haa'⟩ := exists_contDiff_eventuallyEq_of_contDiffOn ha hU hp
   obtain ⟨b', hb', hbb'⟩ := exists_contDiff_eventuallyEq_of_contDiffOn hb hU hp
-  rw [smoothCKLaplacian_congr_of_eventuallyEq (smoothAxialMul_eventuallyEq haa' hbb'),
+  rw [smoothCKLaplacian_congr_of_eventuallyEq (smoothAxialMul_eventuallyEq_of_eventuallyEq haa' hbb'),
     smoothCKLaplacian_smoothAxialMul (ha'.of_le (by simp)) (hb'.of_le (by simp)) hQ hE]
   exact smoothAxialMul_congr_apply Q (axialRadialLaplacian_eventuallyEq _ haa').eq_of_nhds.symm
     (axialRadialLaplacian_eventuallyEq _ hbb').eq_of_nhds.symm
@@ -613,7 +617,7 @@ theorem smoothCKDirac_smoothAxialMul_eqOn {ν : ℝ} (h : AxialCauchyRiemannOn �
   intro p hp
   obtain ⟨a', ha', haa'⟩ := exists_contDiff_eventuallyEq_of_contDiffOn ha hU hp
   obtain ⟨b', hb', hbb'⟩ := exists_contDiff_eventuallyEq_of_contDiffOn hb hU hp
-  rw [smoothCKDirac_congr_of_eventuallyEq (smoothAxialMul_eventuallyEq haa' hbb'),
+  rw [smoothCKDirac_congr_of_eventuallyEq (smoothAxialMul_eventuallyEq_of_eventuallyEq haa' hbb'),
     smoothCKDirac_smoothAxialMul (ha'.of_le (by simp)) (hb'.of_le (by simp)) hQ hE]
   have hq : (p.1, euclideanSqNorm p.2) ∈ U := hp
   refine smoothAxialMul_congr_apply Q ?_ ?_
@@ -786,11 +790,12 @@ section FueterSce
 variable {U : Set (ℝ × ℝ)} {a b : ℝ × ℝ → ℝ}
 
 /-- The constant `1` is smooth monogenic, homogeneous of degree `0`. -/
-private theorem smoothMonogenic_one : SmoothMonogenic (fun _ : EuclideanPoint n =>
+theorem smoothMonogenic_one : SmoothMonogenic (fun _ : EuclideanPoint n =>
     (1 : EuclideanCliffordAlgebra n)) :=
   ⟨cliffordSmooth_const _, by funext x; simp [smoothDirac, smoothPartial_const]⟩
 
-private theorem smoothEuler_one (x : EuclideanPoint n) :
+/-- The constant `1` is homogeneous of degree `0`: its Euler operator vanishes. -/
+theorem smoothEuler_one (x : EuclideanPoint n) :
     smoothEuler (fun _ : EuclideanPoint n => (1 : EuclideanCliffordAlgebra n)) x =
       ((0 : ℕ) : ℝ) • (1 : EuclideanCliffordAlgebra n) := by
   simp [smoothEuler, smoothPartial_const]

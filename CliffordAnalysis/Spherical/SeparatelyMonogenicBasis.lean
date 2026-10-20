@@ -51,11 +51,15 @@ every `f ∈ M⁺_{(k,ℓ)}` rather than on the products `P_k^{(i)} P_ℓ^{(j)}`
 `Cl_{0,a+b}` itself. The source's Lemma 4.2 (p. 255, a dimension count;
 `Polynomial/BasisConstruction`) is replaced by the block Fischer decomposition of
 `Polynomial/PolyaxialFischer.lean`: the spanning argument needs no dimension of `M⁺_{(k,ℓ)}`. The
-basis claim is stated as spanning, independence of the blocks and injectivity of each `S_{s,k,ℓ}`.
-Not formalized: the orthogonality of `M^{(i,j)}_{k,ℓ}` and `M^{(i',j')}_{k,ℓ}` for the same
-`(k, ℓ)` (which rests on the orthogonal basis `{P_k^{(i)} P_ℓ^{(j)}}` of `M^{00}_{(k,ℓ)}` from
-Lemma 4.1, p. 263), the `Γ(0, m) ∪ {0}`-valuedness, and the reduction to `M⁺(1; k)`, `M⁺(2; ℓ)`
-(p. 263).
+basis claim is stated as spanning, independence of the blocks and injectivity of each `S_{s,k,ℓ}`;
+the basis itself, with the products, is `Harmonic/JacobiProductBasis.lean`.
+The orthogonality of `M^{(i,j)}_{k,ℓ}` and `M^{(i',j')}_{k,ℓ}` for the same `(k, ℓ)` is
+`Spherical/JacobiFactorOrthogonality.lean`, and the dimension count of Lemma 4.1
+`Spherical/SeparatelyMonogenicDimension.lean`, and the products `P_k^{(i)}(x₁) P_ℓ^{(j)}(x₂)` in
+`M⁺_{(k,ℓ)}`, with the `Γ`-valuedness used as realness only,
+`Harmonic/SeparatelyMonogenicProducts.lean`, and that the products of bases form a basis of
+`M⁺_{(k,ℓ)}` `Harmonic/SeparatelyMonogenicProductBasis.lean`. Not formalized: the reduction to
+`M⁺(1; k)`, `M⁺(2; ℓ)` (p. 263).
 
 See the reference key in `references.md`.
 -/
@@ -1084,22 +1088,26 @@ theorem jacobiFactorLinearMap_apply {n : ℕ} (S T : Finset (Fin n)) (s k l : �
     (f : CliffordPolynomial n) : jacobiFactorLinearMap S T s k l f = jacobiFactor S T s k l f :=
   rfl
 
-/-- A piece of the block Fischer decomposition of `ℝ^{a+b}` lies in `W_{k,ℓ,c}` for its indices. -/
-theorem polyaxialFischerPiece_mem_sepSpan (t : (Fin 2 →₀ ℕ) × (Fin 2 → Bool) × (Fin 2 → ℕ))
-    {Q : CliffordPolynomial (a + b)} (hQ : Q ∈ blockMonogenicSubmodule (twoBlocks a b) t.2.2) :
-    polyaxialFischerPiece (twoBlocks a b) t.1 t.2.1 Q ∈
-      sepSpan a b (t.2.2 0) (t.2.2 1)
-        (2 * t.1 0 + 2 * t.1 1 + (t.2.1 0).toNat + (t.2.1 1).toNat) := by
+/-- A piece of the block Fischer decomposition of `ℝ^{a+b}`, in the notation of `sepPiece`. -/
+theorem polyaxialFischerPiece_twoBlocks (t : (Fin 2 →₀ ℕ) × (Fin 2 → Bool) × (Fin 2 → ℕ))
+    (Q : CliffordPolynomial (a + b)) :
+    polyaxialFischerPiece (twoBlocks a b) t.1 t.2.1 Q =
+      sepPiece a b (t.1 0) (t.1 1) (t.2.1 0) (t.2.1 1) Q := by
   have ht1 : t.1 = Finsupp.single 0 (t.1 0) + Finsupp.single 1 (t.1 1) := by
     ext j
     fin_cases j <;> simp
   have ht2 : t.2.1 = ![t.2.1 0, t.2.1 1] := by
     ext j
     fin_cases j <;> rfl
-  have h : polyaxialFischerPiece (twoBlocks a b) t.1 t.2.1 Q =
-      sepPiece a b (t.1 0) (t.1 1) (t.2.1 0) (t.2.1 1) Q := by
-    rw [sepPiece, ← ht1, ← ht2]
-  rw [h]
+  rw [sepPiece, ← ht1, ← ht2]
+
+/-- A piece of the block Fischer decomposition of `ℝ^{a+b}` lies in `W_{k,ℓ,c}` for its indices. -/
+theorem polyaxialFischerPiece_mem_sepSpan (t : (Fin 2 →₀ ℕ) × (Fin 2 → Bool) × (Fin 2 → ℕ))
+    {Q : CliffordPolynomial (a + b)} (hQ : Q ∈ blockMonogenicSubmodule (twoBlocks a b) t.2.2) :
+    polyaxialFischerPiece (twoBlocks a b) t.1 t.2.1 Q ∈
+      sepSpan a b (t.2.2 0) (t.2.2 1)
+        (2 * t.1 0 + 2 * t.1 1 + (t.2.1 0).toNat + (t.2.1 1).toNat) := by
+  rw [polyaxialFischerPiece_twoBlocks]
   exact sepPiece_mem_sepSpan (mem_separatelyMonogenicSubmodule_of_mem hQ) rfl
 
 /-- **Theorem 4.5, the pieces span** ([DSS92, II.4, Theorem 4.5 and its proof, pp. 262–263,

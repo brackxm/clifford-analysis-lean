@@ -43,6 +43,23 @@ variable {n : ℕ}
 
 local notation "𝔼" => EuclideanSpace ℝ (Fin n)
 
+/-- `r ω` lies on the punctured closed ball of radius `r > 0`, for `ω` on the unit sphere. -/
+theorem smul_mem_closedBall_diff_zero {r : ℝ} (hr : 0 < r) (ω : unitSphere n) :
+    r • (ω : 𝔼) ∈ closedBall (0 : 𝔼) r \ {0} := by
+  have hω : ‖(ω : 𝔼)‖ = 1 := mem_unitSphere_iff.1 ω.2
+  refine ⟨by simp [norm_smul, hω, abs_of_pos hr], fun h0 => ?_⟩
+  have := congrArg norm (Set.mem_singleton_iff.1 h0)
+  simp [norm_smul, hω, abs_of_pos hr] at this; linarith
+
+/-- `|y|^{n−2} (|y|²)^{(2−n)/2} = 1` for `y ≠ 0`, `n ≥ 2`. -/
+theorem norm_pow_mul_norm_sq_rpow_eq_one (hn : 2 ≤ n) {y : 𝔼} (hy : y ≠ 0) :
+    ‖y‖ ^ (n - 2) * (‖y‖ ^ 2) ^ ((2 - (n : ℝ)) / 2) = 1 := by
+  rw [← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_mul (norm_nonneg y),
+    ← Real.rpow_add (norm_pos_iff.2 hy), Nat.cast_sub hn]
+  push_cast
+  ring_nf
+  simp
+
 /-- **A harmonic function on the punctured closed ball, small against a radial barrier at the
 centre, is the Poisson integral of its values on the sphere of radius `r`**, off the centre, `n ≥ 2`.
 The barrier `φ(|y|)` is harmonic and nonnegative on the punctured ball and tends to `∞` at `0`.
@@ -58,13 +75,8 @@ theorem eq_poissonIntegral_of_punctured_of_barrier (hn : 2 ≤ n) {u : 𝔼 → 
     {x : 𝔼} (hx0 : x ≠ 0) (hxr : ‖x‖ < r) :
     u x = poissonIntegral n (fun ω => u (r • (ω : 𝔼))) (r⁻¹ • x) := by
   set f : unitSphere n → ℝ := fun ω => u (r • (ω : 𝔼))
-  have hsph : ∀ ω : unitSphere n, r • (ω : 𝔼) ∈ closedBall (0 : 𝔼) r \ {0} := fun ω => by
-    have hω : ‖(ω : 𝔼)‖ = 1 := mem_unitSphere_iff.1 ω.2
-    refine ⟨by simp [norm_smul, hω, abs_of_pos hr], fun h0 => ?_⟩
-    have := congrArg norm (Set.mem_singleton_iff.1 h0)
-    simp [norm_smul, hω, abs_of_pos hr] at this; linarith
   have hf : Continuous f :=
-    hu.continuousOn.comp_continuous (by fun_prop) hsph
+    hu.continuousOn.comp_continuous (by fun_prop) (smul_mem_closedBall_diff_zero hr)
   set P : 𝔼 → ℝ := fun y => poissonIntegral n f (r⁻¹ • y)
   have hP : HarmonicOnNhd P (ball 0 r) := by simpa using harmonicOnNhd_poissonIntegral_ball hf 0 hr
   set h : 𝔼 → ℝ := u - P
@@ -130,13 +142,8 @@ theorem eq_poissonIntegral_of_punctured (hn : 3 ≤ n) {u : 𝔼 → ℝ} {r : �
   have hu' := (hsmall.abs).eventually (gt_mem_nhds (show |(0 : ℝ)| < ε by simpa using hε))
   filter_upwards [hu', self_mem_nhdsWithin] with y huy (hy : y ≠ 0)
   have hny : 0 < ‖y‖ := norm_pos_iff.2 hy
-  have hΦeq : ‖y‖ ^ (n - 2) * (‖y‖ ^ 2) ^ a = 1 := by
-    simp only [a]
-    rw [← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_mul (norm_nonneg y),
-      ← Real.rpow_add hny, Nat.cast_sub (by omega : 2 ≤ n)]
-    push_cast
-    ring_nf
-    simp
+  have hΦeq : ‖y‖ ^ (n - 2) * (‖y‖ ^ 2) ^ a = 1 :=
+    norm_pow_mul_norm_sq_rpow_eq_one (by omega) hy
   have hΦpos : 0 < (‖y‖ ^ 2) ^ a := Real.rpow_pos_of_pos (by positivity) _
   have hupos : 0 < ‖y‖ ^ (n - 2) := by positivity
   rw [abs_mul, abs_of_pos hupos] at huy
@@ -156,12 +163,8 @@ theorem exists_harmonicOnNhd_update_of_eq_poissonIntegral {u : 𝔼 → ℝ} {r 
   have hu' : HarmonicOnNhd u (closedBall 0 r \ {0}) :=
     hu.mono (Set.sdiff_subset_sdiff_left (closedBall_subset_ball hrR))
   set f : unitSphere n → ℝ := fun ω => u (r • (ω : 𝔼))
-  have hf : Continuous f := by
-    refine hu'.continuousOn.comp_continuous (by fun_prop) fun ω => ?_
-    have hω : ‖(ω : 𝔼)‖ = 1 := mem_unitSphere_iff.1 ω.2
-    refine ⟨by simp [norm_smul, hω, abs_of_pos hr], fun h0 => ?_⟩
-    have := congrArg norm (Set.mem_singleton_iff.1 h0)
-    simp [norm_smul, hω, abs_of_pos hr] at this; linarith
+  have hf : Continuous f :=
+    hu'.continuousOn.comp_continuous (by fun_prop) (smul_mem_closedBall_diff_zero hr)
   set P : 𝔼 → ℝ := fun y => poissonIntegral n f (r⁻¹ • y)
   have hP := by simpa using harmonicOnNhd_poissonIntegral_ball hf 0 hr
   refine ⟨P 0, fun x hx => ?_⟩
@@ -185,9 +188,7 @@ theorem exists_harmonicOnNhd_update_of_punctured (hn : 3 ≤ n) {u : 𝔼 → �
     (hsmall : Tendsto (fun x : 𝔼 => ‖x‖ ^ (n - 2) * u x) (𝓝[≠] 0) (𝓝 0)) :
     ∃ c, HarmonicOnNhd (Function.update u 0 c) (ball 0 R) := by
   rcases le_or_gt R 0 with hR | hR
-  · refine ⟨0, fun x hx => ?_⟩
-    have := mem_ball_zero_iff.1 hx
-    linarith [norm_nonneg x]
+  · exact ⟨0, fun x hx => absurd (mem_ball_zero_iff.1 hx) (not_lt.2 (hR.trans (norm_nonneg x)))⟩
   have hu' : HarmonicOnNhd u (closedBall 0 (R / 2) \ {0}) :=
     hu.mono (Set.sdiff_subset_sdiff_left (closedBall_subset_ball (half_lt_self hR)))
   exact exists_harmonicOnNhd_update_of_eq_poissonIntegral (half_pos hR) (half_lt_self hR) hu
@@ -225,9 +226,7 @@ theorem exists_harmonicOnNhd_update_of_punctured_two {u : EuclideanSpace ℝ (Fi
     (hsmall : Tendsto (fun x : EuclideanSpace ℝ (Fin 2) => u x / Real.log ‖x‖) (𝓝[≠] 0) (𝓝 0)) :
     ∃ c, HarmonicOnNhd (Function.update u 0 c) (ball 0 R) := by
   rcases le_or_gt R 0 with hR | hR
-  · refine ⟨0, fun x hx => ?_⟩
-    have := mem_ball_zero_iff.1 hx
-    linarith [norm_nonneg x]
+  · exact ⟨0, fun x hx => absurd (mem_ball_zero_iff.1 hx) (not_lt.2 (hR.trans (norm_nonneg x)))⟩
   set r := min (R / 2) (1 / 2)
   have hr : 0 < r := lt_min (half_pos hR) (by norm_num)
   have hrR : r < R := lt_of_le_of_lt (min_le_left _ _) (half_lt_self hR)
@@ -358,20 +357,13 @@ theorem exists_update_harmonicOnNhd_of_kelvinTransform (hn : 3 ≤ n)
       (𝓝[≠] 0) (𝓝 0) := by
     refine (hlim.comp tendsto_inversionMap_nhdsNE).congr' ?_
     filter_upwards [self_mem_nhdsWithin] with x (hx : x ≠ 0)
-    have hnx : 0 < ‖x‖ := norm_pos_iff.2 hx
     have hux : u (e x) = kelvinTransform (kelvinTransform u) (e x) :=
       (kelvinTransform_kelvinTransform (by simpa using hx)).symm
     simp only [Function.comp_apply, cliffordCoordinatesL2, cliffordCoordinates_apply]
     rw [hux]
     conv_rhs => rw [kelvinTransform]
     rw [map_smul, smul_smul, euclideanNormSq_euclideanSpaceEquiv_apply]
-    have hone : ‖x‖ ^ (n - 2) * (‖x‖ ^ 2) ^ ((2 - (n : ℝ)) / 2) = 1 := by
-      rw [← Real.rpow_natCast, ← Real.rpow_natCast, ← Real.rpow_mul (norm_nonneg x),
-        ← Real.rpow_add hnx, Nat.cast_sub (by omega : 2 ≤ n)]
-      push_cast
-      ring_nf
-      simp
-    rw [hone, one_smul]
+    rw [norm_pow_mul_norm_sq_rpow_eq_one (by omega) hx, one_smul]
   exact exists_update_cliffordCoordinatesL2 (exists_harmonicOnNhd_update_of_punctured_pi hn
     (harmonicOnNhd_punctured_of_kelvinTransform hK hΔ) hsmall)
 

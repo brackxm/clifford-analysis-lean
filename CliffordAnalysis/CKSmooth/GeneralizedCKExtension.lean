@@ -15,27 +15,28 @@ import Mathlib.Analysis.Analytic.Basic
 on the real axis extends to a monogenic function of `(x₀, x)`: since the generalized CK extension of
 `x₀ᵏ` is the Appell polynomial `Q_k` (`Axial/AppellPolynomial.lean`), the extension is the series
 
-`GCK[f₀](x₀, x) = ∑ₖ Q_k(x₀ − t₀, x) cₖ`   (`gckSeries`),
+`GCK[f₀](x₀, x) = ∑ₖ Q_k(x₀ − t₀, x) cₖ`   (`generalizedCKSeries`),
 
 and it converges and is monogenic on `|x₀ − t₀| + |x| < R` whenever `∑ₖ ‖cₖ‖ rᵏ` converges for
-every `r < R` (`smoothCKMonogenicOnNhd_gckSeries`), in particular on the whole of `ℝ^{n+1}` for an
-entire series (`smoothCKMonogenicOnNhd_univ_gckSeries`), and on the axis it is `f₀`
-(`gckSeries_axis`). So every real-analytic `f₀`, given by its power series on `|x₀ − t₀| < R`,
-has a monogenic extension to the axially symmetric neighbourhood `|x₀ − t₀| + |x| < R` of that
-interval (`exists_smoothCKMonogenicOnNhd_eq_of_hasFPowerSeriesOnBall`).
+every `r < R` (`smoothCKMonogenicOnNhd_generalizedCKSeries`), in particular on the whole of
+`ℝ^{n+1}` for an entire series (`smoothCKMonogenicOnNhd_univ_generalizedCKSeries`), and on the axis
+it is `f₀` (`generalizedCKSeries_axis`). So every real-analytic `f₀`, given by its power series on
+`|x₀ − t₀| < R`, has a monogenic extension to the axially symmetric neighbourhood
+`|x₀ − t₀| + |x| < R` of that interval
+(`exists_smoothCKMonogenicOnNhd_eq_of_hasFPowerSeriesOnBall`).
 
 The bound is elementary: `Q_k = ∑_{a+b=k} k!/(a! P(b)) x₀ᵃ xᵇ` with `P(b) ≥ b!`
 (`factorial_le_appellDenominator`), and `|xᵇ c| ≤ K |x|ᵇ |c|` in coordinates, so
-`|Q_k(x₀, x) c| ≤ K (|x₀| + |x|)ᵏ |c|` (`norm_gckTerm_le`); monogenicity then follows from
+`|Q_k(x₀, x) c| ≤ K (|x₀| + |x|)ᵏ |c|` (`norm_generalizedCKTerm_le`); monogenicity then follows from
 Weierstrass' theorem (`smoothCKMonogenicOnNhd_of_tendstoLocallyUniformlyOn_sum`), translation
 in `x₀` and right multiplication by a constant preserving monogenicity
 (`SmoothCKMonogenicAt.comp_sub`, `SmoothCKMonogenicAt.mul_const`), which, like smoothness, only sees
 the germ (`SmoothCKMonogenicAt.congr_of_eventuallyEq`).
 
 The source writes the extension as `∑ⱼ xʲ fⱼ(x₀)`, which with the extension of every real-analytic
-`f₀` is `CKSmooth/GCKAxisSeries.lean`, and in closed form through Bessel functions of `|x| ∂_{x₀}`,
-`CKSmooth/GCKBessel.lean`. The uniqueness half of the theorem, for axial functions
-with real coefficient functions, is `eqOn_zero_of_smoothAxial_axis`.
+`f₀` is `CKSmooth/GeneralizedCKAxisSeries.lean`, and in closed form through Bessel functions of `|x|
+∂_{x₀}`, `CKSmooth/GeneralizedCKBessel.lean`. The uniqueness half of the theorem, for axial
+functions with real coefficient functions, is `eqOn_zero_of_smoothAxial_axis`.
 
 See the reference key in `references.md`.
 -/
@@ -212,32 +213,33 @@ theorem norm_ι_pow_mul_le {K : ℝ} (hK : 1 ≤ K)
       _ = _ := by ring
 
 /-- The term `Q_k(x₀ − t₀, x) c` of the generalized CK extension of `∑ₖ (x₀ − t₀)ᵏ cₖ`. -/
-def gckTerm (t₀ : ℝ) (c : EuclideanCliffordAlgebra n) (k : ℕ) (p : ℝ × EuclideanPoint n) :
+def generalizedCKTerm (t₀ : ℝ) (c : EuclideanCliffordAlgebra n) (k : ℕ) (p : ℝ × EuclideanPoint n) :
     EuclideanCliffordAlgebra n :=
   ckRealize n (ckAppellPolynomial n k) (p.1 - t₀, p.2) * c
 
 /-- `Q_k(x₀ − t₀, x) c` is monogenic on `ℝ^{n+1}`, `n ≥ 1`. -/
-theorem smoothCKMonogenicAt_gckTerm (hn : n ≠ 0) (t₀ : ℝ) (c : EuclideanCliffordAlgebra n) (k : ℕ)
-    (p : ℝ × EuclideanPoint n) : SmoothCKMonogenicAt (gckTerm t₀ c k) p := by
+theorem smoothCKMonogenicAt_generalizedCKTerm (hn : n ≠ 0) (t₀ : ℝ)
+    (c : EuclideanCliffordAlgebra n) (k : ℕ)
+    (p : ℝ × EuclideanPoint n) : SmoothCKMonogenicAt (generalizedCKTerm t₀ c k) p := by
   have hQ : SmoothCKMonogenicOnNhd (ckRealize n (ckAppellPolynomial n k)) Set.univ :=
     (smoothCKMonogenicOnNhd_univ_ckRealize_iff _).2
       (mem_ckMonogenicSubmodule.2 (ckDirac_ckAppellPolynomial hn k))
   have h := ((hQ (p - (t₀, 0)) trivial).comp_sub (a := (t₀, 0))).mul_const c
   convert h using 2 with q
-  rw [gckTerm, show q - ((t₀, 0) : ℝ × EuclideanPoint n) = (q.1 - t₀, q.2) from
+  rw [generalizedCKTerm, show q - ((t₀, 0) : ℝ × EuclideanPoint n) = (q.1 - t₀, q.2) from
     Prod.ext rfl (sub_zero _)]
 
 /-- `Q_k(x₀ − t₀, x) c` on the axis: `(x₀ − t₀)ᵏ c`. -/
-theorem gckTerm_axis (t₀ : ℝ) (c : EuclideanCliffordAlgebra n) (k : ℕ) (t : ℝ) :
-    gckTerm t₀ c k (t, 0) = (t - t₀) ^ k • c := by
-  rw [gckTerm, ckRealize_ckAppellPolynomial_axis, smul_mul_assoc, one_mul]
+theorem generalizedCKTerm_axis (t₀ : ℝ) (c : EuclideanCliffordAlgebra n) (k : ℕ) (t : ℝ) :
+    generalizedCKTerm t₀ c k (t, 0) = (t - t₀) ^ k • c := by
+  rw [generalizedCKTerm, ckRealize_ckAppellPolynomial_axis, smul_mul_assoc, one_mul]
 
 /-- **`|Q_k(x₀ − t₀, x) c| ≤ K (|x₀ − t₀| + |x|)ᵏ |c|`** in coordinates, `n ≥ 1`. -/
-theorem norm_gckTerm_le (hn : n ≠ 0) {K : ℝ} (hK : 1 ≤ K)
+theorem norm_generalizedCKTerm_le (hn : n ≠ 0) {K : ℝ} (hK : 1 ≤ K)
     (hKx : ∀ (x : EuclideanPoint n) (c : EuclideanCliffordAlgebra n),
       ‖𝔈 (CliffordAlgebra.ι (euclideanQuadraticForm n) x * c)‖ ≤ K * euclideanNorm x * ‖𝔈 c‖)
     (t₀ : ℝ) (c : EuclideanCliffordAlgebra n) (k : ℕ) (p : ℝ × EuclideanPoint n) :
-    ‖𝔈 (gckTerm t₀ c k p)‖ ≤ K * ‖𝔈 c‖ * (|p.1 - t₀| + euclideanNorm p.2) ^ k := by
+    ‖𝔈 (generalizedCKTerm t₀ c k p)‖ ≤ K * ‖𝔈 c‖ * (|p.1 - t₀| + euclideanNorm p.2) ^ k := by
   set t := p.1 - t₀
   set x := p.2
   have hQ : ckRealize n (ckAppellPolynomial n k) (t, x) = ∑ j ∈ Finset.range (k + 1),
@@ -247,7 +249,7 @@ theorem norm_gckTerm_le (hn : n ≠ 0) {K : ℝ} (hK : 1 ≤ K)
       map_sum, Finset.sum_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [map_smul, Pi.smul_apply, ckRealize_ckAxialMonomial]
-  rw [gckTerm, hQ, Finset.sum_mul, map_sum, add_pow, Finset.mul_sum]
+  rw [generalizedCKTerm, hQ, Finset.sum_mul, map_sum, add_pow, Finset.mul_sum]
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j hj => ?_)
   have hjk : j ≤ k := Nat.lt_succ_iff.mp (Finset.mem_range.mp hj)
   rw [smul_mul_assoc, smul_mul_assoc, map_smul, map_smul, norm_smul, norm_smul, Real.norm_eq_abs,
@@ -269,23 +271,23 @@ theorem norm_gckTerm_le (hn : n ≠ 0) {K : ℝ} (hK : 1 ≤ K)
 
 /-- **The generalized CK extension of `∑ₖ (x₀ − t₀)ᵏ cₖ`**: `∑ₖ Q_k(x₀ − t₀, x) cₖ`, summed in
 coordinates. -/
-def gckSeries (t₀ : ℝ) (c : ℕ → EuclideanCliffordAlgebra n) (p : ℝ × EuclideanPoint n) :
+def generalizedCKSeries (t₀ : ℝ) (c : ℕ → EuclideanCliffordAlgebra n) (p : ℝ × EuclideanPoint n) :
     EuclideanCliffordAlgebra n :=
-  (𝔈).symm (∑' k, 𝔈 (gckTerm t₀ (c k) k p))
+  (𝔈).symm (∑' k, 𝔈 (generalizedCKTerm t₀ (c k) k p))
 
 /-- **On the axis the generalized CK extension is `f₀`**: `∑ₖ (x₀ − t₀)ᵏ cₖ`. -/
-theorem gckSeries_axis (t₀ : ℝ) (c : ℕ → EuclideanCliffordAlgebra n) (t : ℝ) :
-    gckSeries t₀ c (t, 0) = (𝔈).symm (∑' k, (t - t₀) ^ k • 𝔈 (c k)) := by
-  simp only [gckSeries, gckTerm_axis, map_smul]
+theorem generalizedCKSeries_axis (t₀ : ℝ) (c : ℕ → EuclideanCliffordAlgebra n) (t : ℝ) :
+    generalizedCKSeries t₀ c (t, 0) = (𝔈).symm (∑' k, (t - t₀) ^ k • 𝔈 (c k)) := by
+  simp only [generalizedCKSeries, generalizedCKTerm_axis, map_smul]
 
 /-- **The generalized CK extension** [DDG23, Theorem 2.10, p. 7], existence, `n ≥ 1`: if
 `∑ₖ ‖cₖ‖ rᵏ` converges for every `r < R`, then `∑ₖ Q_k(x₀ − t₀, x) cₖ` converges and is monogenic
-on `|x₀ − t₀| + |x| < R`, and is `∑ₖ (x₀ − t₀)ᵏ cₖ` on the axis (`gckSeries_axis`). For `R = ∞`
-it is monogenic on `ℝ^{n+1}`. -/
-theorem smoothCKMonogenicOnNhd_gckSeries (hn : n ≠ 0) (t₀ : ℝ) {R : ℝ≥0∞}
+on `|x₀ − t₀| + |x| < R`, and is `∑ₖ (x₀ − t₀)ᵏ cₖ` on the axis (`generalizedCKSeries_axis`). For
+`R = ∞` it is monogenic on `ℝ^{n+1}`. -/
+theorem smoothCKMonogenicOnNhd_generalizedCKSeries (hn : n ≠ 0) (t₀ : ℝ) {R : ℝ≥0∞}
     {c : ℕ → EuclideanCliffordAlgebra n}
     (hc : ∀ r : ℝ≥0, (r : ℝ≥0∞) < R → Summable fun k => ‖𝔈 (c k)‖ * (r : ℝ) ^ k) :
-    SmoothCKMonogenicOnNhd (gckSeries t₀ c)
+    SmoothCKMonogenicOnNhd (generalizedCKSeries t₀ c)
       {p | ENNReal.ofReal (|p.1 - t₀| + euclideanNorm p.2) < R} := by
   obtain ⟨K, hK, hKx⟩ := exists_norm_ι_mul_le (n := n)
   set ρ : ℝ × EuclideanPoint n → ℝ := fun p => |p.1 - t₀| + euclideanNorm p.2
@@ -311,28 +313,28 @@ theorem smoothCKMonogenicOnNhd_gckSeries (hn : n ≠ 0) (t₀ : ℝ) {R : ℝ≥
   have hopen : IsOpen {p | ENNReal.ofReal (ρ p) < R} := by
     rw [hΩ]; exact isOpen_biUnion fun r _ => hSo r
   refine (smoothCKMonogenicOnNhd_of_tendstoLocallyUniformlyOn_sum (Nat.one_le_iff_ne_zero.mpr hn)
-    hopen (fun k p _ => smoothCKMonogenicAt_gckTerm hn t₀ (c k) k p) ?_).1
+    hopen (fun k p _ => smoothCKMonogenicAt_generalizedCKTerm hn t₀ (c k) k p) ?_).1
   rw [hΩ]
   refine tendstoLocallyUniformlyOn_biUnion (fun r _ => hSo r) fun r hr => ?_
   have hT := tendstoUniformlyOn_tsum_nat ((hc r hr).mul_left K)
-    (f := fun k p => 𝔈 (gckTerm t₀ (c k) k p)) (s := S r) fun k p hp => by
-      refine (norm_gckTerm_le hn hK hKx t₀ (c k) k p).trans ?_
+    (f := fun k p => 𝔈 (generalizedCKTerm t₀ (c k) k p)) (s := S r) fun k p hp => by
+      refine (norm_generalizedCKTerm_le hn hK hKx t₀ (c k) k p).trans ?_
       rw [mul_assoc]
       exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
         (pow_le_pow_left₀ (hρ0 p) (le_of_lt hp) k) (norm_nonneg _)) (by linarith)
   refine hT.tendstoLocallyUniformlyOn.congr_right ?_ |>.congr ?_
   · intro p _
-    simp [ckCoordinates, gckSeries]
+    simp [ckCoordinates, generalizedCKSeries]
   · intro N p _
     simp [ckCoordinates, map_sum]
 
 /-- **The generalized CK extension of an entire series is monogenic on `ℝ^{n+1}`**, `n ≥ 1`: if
 `∑ₖ ‖cₖ‖ rᵏ` converges for every `r`. -/
-theorem smoothCKMonogenicOnNhd_univ_gckSeries (hn : n ≠ 0) (t₀ : ℝ)
+theorem smoothCKMonogenicOnNhd_univ_generalizedCKSeries (hn : n ≠ 0) (t₀ : ℝ)
     {c : ℕ → EuclideanCliffordAlgebra n}
     (hc : ∀ r : ℝ≥0, Summable fun k => ‖𝔈 (c k)‖ * (r : ℝ) ^ k) :
-    SmoothCKMonogenicOnNhd (gckSeries t₀ c) Set.univ := by
-  simpa using smoothCKMonogenicOnNhd_gckSeries hn t₀ (R := ⊤) fun r _ => hc r
+    SmoothCKMonogenicOnNhd (generalizedCKSeries t₀ c) Set.univ := by
+  simpa using smoothCKMonogenicOnNhd_generalizedCKSeries hn t₀ (R := ⊤) fun r _ => hc r
 
 /-- **Every real-analytic function on the axis has a monogenic extension** [DDG23, Theorem 2.10,
 p. 7], `n ≥ 1`: if `f₀` has the power series `P` on `|x₀ − t₀| < R`, then a monogenic function on
@@ -344,11 +346,12 @@ theorem exists_smoothCKMonogenicOnNhd_eq_of_hasFPowerSeriesOnBall (hn : n ≠ 0)
     ∃ F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n,
       SmoothCKMonogenicOnNhd F {p | ENNReal.ofReal (|p.1 - t₀| + euclideanNorm p.2) < R} ∧
         ∀ t, ENNReal.ofReal |t - t₀| < R → 𝔈 (F (t, 0)) = f₀ t := by
-  refine ⟨gckSeries t₀ fun k => (𝔈).symm (P.coeff k), smoothCKMonogenicOnNhd_gckSeries hn t₀
+  refine ⟨generalizedCKSeries t₀ fun k => (𝔈).symm (P.coeff k),
+      smoothCKMonogenicOnNhd_generalizedCKSeries hn t₀
     fun r hr => ?_, fun t ht => ?_⟩
   · simpa [← FormalMultilinearSeries.norm_apply_eq_norm_coef] using
       P.summable_norm_mul_pow (hr.trans_le hf.r_le)
-  · rw [gckSeries_axis, LinearEquiv.apply_symm_apply]
+  · rw [generalizedCKSeries_axis, LinearEquiv.apply_symm_apply]
     have hy : t - t₀ ∈ Metric.eball (0 : ℝ) R := by
       rwa [Metric.mem_eball, edist_zero_right, ← Real.norm_eq_abs, ← ofReal_norm] at *
     have h := hf.hasSum hy

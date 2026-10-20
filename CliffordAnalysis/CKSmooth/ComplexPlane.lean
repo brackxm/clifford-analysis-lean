@@ -51,7 +51,7 @@ namespace CliffordAnalysis
 def cliffordComplexHom : EuclideanCliffordAlgebra 1 →ₐ[ℝ] ℂ :=
   CliffordAlgebra.lift (euclideanQuadraticForm 1)
     ⟨(LinearMap.proj (R := ℝ) (φ := fun _ : Fin 1 => ℝ) 0).smulRight I, fun v => by
-      simp only [LinearMap.smulRight_apply, LinearMap.proj_apply, euclideanQuadraticForm_apply',
+      simp only [LinearMap.smulRight_apply, LinearMap.proj_apply, euclideanQuadraticForm_eq_neg_sum,
         Fin.sum_univ_one, Complex.real_smul]
       rw [mul_mul_mul_comm, I_mul_I, Complex.coe_algebraMap]
       push_cast

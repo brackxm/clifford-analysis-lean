@@ -188,7 +188,7 @@ noncomputable def homogeneousMonogenicProjectionLinearMap
     (d : ℕ) → HomogeneousCliffordPolynomial n d →ₗ[ℝ]
       HomogeneousMonogenicPolynomial n d
   | 0 =>
-      { toFun := fun f => ⟨f.1, homogeneous_degree_zero_monogenic f.2⟩
+      { toFun := fun f => ⟨f.1, mem_homogeneousMonogenicSubmodule_zero f.2⟩
         map_add' := by
           intro f g
           rfl

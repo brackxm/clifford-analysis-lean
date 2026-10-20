@@ -39,7 +39,7 @@ which is `CK(x^α)` for the exponent `α` of `l` (`ckFueterSymmetrized_eq_ckFuet
 source sums over combinations with repetition, its `V_α = CK(x^α)/α!` (`ckBookFueterPolynomial`,
 [BDS82, 11.2.2, p. 68]); the `k!/α!` sequences with exponent `α` turn `(1/k!) ∑_l CK(x^{α(l)}) ∂_l`
 into the source's `∑_α V_α ∂^α` (the count is `card_filter_ckWordExponent_mul` in
-`Hardy/FueterSeriesCoefficients.lean`). In 11.2.5 the source's `P_k`
+`FunctionTheory/FueterSeriesCoefficients.lean`). In 11.2.5 the source's `P_k`
 is a homogeneous polynomial; here it is any function monogenic on `ℝ^{n+1}` with
 `P(t q) = tᵏ P(q)`. In 11.3.9 the index `k` runs over `k ≥ 0` (for `k = 0` the condition is
 `f(a) = 0`); without it the statement fails for constants.
@@ -97,14 +97,6 @@ theorem prod_X_eq_monomial_ckWordExponent {k : ℕ} (l : Fin k → Fin n) :
       MvPolynomial.monomial (ckWordExponent (List.ofFn l)) 1 := by
   rw [ckWordExponent, List.map_ofFn, List.sum_ofFn, MvPolynomial.monomial_sum_one]
   rfl
-
-/-- The CK extension commutes with finite sums. -/
-theorem ckExtension_finset_sum {ι : Type*} (s : Finset ι) (g : ι → CliffordPolynomial n) :
-    ckExtension (∑ i ∈ s, g i) = ∑ i ∈ s, ckExtension (g i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert i s hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, ckExtension_add, ih]
 
 /-- **The Taylor terms of a monogenic function in its spatial derivatives**, `n ≥ 1`
 [BDS82, 11.3.4, (11.4), p. 73; 11.3.8, p. 76]: the `k`-th Taylor term at `a` is

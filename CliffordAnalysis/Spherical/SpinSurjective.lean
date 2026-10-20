@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 import CliffordAnalysis.Spherical.SpinKernel
+import CliffordAnalysis.Euclidean.SignatureLipschitz
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 /-!
@@ -28,11 +29,14 @@ isometry of `ℝⁿ` is a product of at most `n` reflections `ρ_v` in hyperplan
 * Paired, `g₁g₂ ⋯ g₂ₖ₋₁g₂ₖ` is a product of the elements `g g'` of `Spin(n)`
   (`ι_mul_ι_mem_spinGroup`), and `ρ_{v₁} ⋯ ρ_{v₂ₖ}(y) = s y s̄` with `s̄ = g₂ₖ ⋯ g₁`
   (`exists_spinGroup_reflections`).
+* For `A` orthogonal, `y ↦ Aᵀ y` is such a product, of `m` reflections with `det A = (−1)ᵐ`
+  (`exists_prod_reflections_eq_orthogonalIsometry_star`), and a map `y ↦ a y b` equal to it has
+  matrix `A` (`eq_of_sum_smul_eq_of_orthogonalIsometry_star`).
 
 Conversely, if `x ↦ s x s̄` had determinant `−1`, composing with a rotation would give `u ∈ Spin(n)`
 acting as the reflection in `e₁^⊥`; then `u e₁` is an odd unit anticommuting with every generator,
-so commuting with the bivectors, so `a + b e_N` (`exists_eq_of_forall_commute_gen_mul_gen`), and
-parity and the centrality of `e_N` for odd `n` force it to vanish (`not_spinGroup_reflection`).
+which vanishes (`eq_zero_of_involute_eq_neg_of_anticommute`, read from `ℝ_{0,n}`), so no such `u`
+exists (`not_spinGroup_reflection`).
 
 See the reference key in `references.md`.
 -/
@@ -54,7 +58,7 @@ theorem ι_mul_ι_mul_ι (a b : EuclideanPoint n) :
   have hpol := CliffordAlgebra.ι_mul_ι_add_swap (Q := euclideanQuadraticForm n) a b
   rw [polar_euclideanQuadraticForm_eq_sum] at hpol
   have hsq := CliffordAlgebra.ι_sq_scalar (Q := euclideanQuadraticForm n) a
-  rw [euclideanQuadraticForm_apply'] at hsq
+  rw [euclideanQuadraticForm_eq_neg_sum] at hsq
   have h1 : ιₙ a * ιₙ b = algebraMap ℝ _ (-2 * ∑ i, a i * b i) - ιₙ b * ιₙ a := by
     rw [← hpol]; abel
   rw [h1, sub_mul, mul_assoc, hsq, map_sub, map_smul, map_smul, Algebra.algebraMap_eq_smul_one,
@@ -183,6 +187,42 @@ theorem det_orthogonalIsometry (A : Matrix.orthogonalGroup (Fin n) ℝ) :
           ((euclideanSpaceEquiv n).symm.toLinearEquiv.symm : 𝔼 →ₗ[ℝ] EuclideanPoint n) := rfl
   rw [h, LinearMap.det_conj, LinearMap.det_toLin']
 
+/-- **Cartan–Dieudonné for `Aᵀ`** (`LinearIsometryEquiv.reflections_generate_dim`): `y ↦ Aᵀ y` is
+a product of reflections in nonzero vectors, as many as `det A = (−1)ᵐ` says. -/
+theorem exists_prod_reflections_eq_orthogonalIsometry_star (A : Matrix.orthogonalGroup (Fin n) ℝ) :
+    ∃ l : List 𝔼, (∀ v ∈ l, v ≠ 0) ∧ (A : Matrix (Fin n) (Fin n) ℝ).det = (-1) ^ l.length ∧
+      orthogonalIsometry (star A) = (l.map fun v => Submodule.reflection (ℝ ∙ v)ᗮ).prod := by
+  classical
+  obtain ⟨l, -, hl⟩ := (orthogonalIsometry (star A)).reflections_generate_dim
+  rw [prod_reflections_filter] at hl
+  have h0 : ∀ v ∈ l.filter fun v => v ≠ 0, v ≠ 0 := fun v hv => by
+    simpa using (List.mem_filter.1 hv).2
+  refine ⟨_, h0, ?_, hl⟩
+  rw [← det_prod_reflections _ h0, ← hl, det_orthogonalIsometry, Unitary.coe_star,
+    Matrix.star_eq_conjTranspose, Matrix.det_conjTranspose, star_trivial]
+
+/-- **The matrix of `y ↦ a y b` is `A`** when this map is `y ↦ Aᵀ y`: if the rows `Mⱼ` are the
+coordinates of `a eⱼ b`, then `M = A`. -/
+theorem eq_of_sum_smul_eq_of_orthogonalIsometry_star {A : Matrix.orthogonalGroup (Fin n) ℝ}
+    {a b : EuclideanCliffordAlgebra n} {M : Fin n → Fin n → ℝ}
+    (hM : ∀ j, ∑ i, M j i • ιₙ (standardBasisVector i) = a * ιₙ (standardBasisVector j) * b)
+    (hs : ∀ y : 𝔼, ιₙ (euclideanSpaceEquiv n (orthogonalIsometry (star A) y)) =
+      a * ιₙ (euclideanSpaceEquiv n y) * b) (j i : Fin n) :
+    M j i = (A : Matrix (Fin n) (Fin n) ℝ) j i := by
+  have hrow : M j = fun i => (A : Matrix (Fin n) (Fin n) ℝ) j i := by
+    refine row_eq_of_sum_eq (B := fun j i => (A : Matrix (Fin n) (Fin n) ℝ) j i) ?_
+    rw [hM, ← ι_eq_sum_smul_generator]
+    have h := hs ((euclideanSpaceEquiv n).symm (standardBasisVector j))
+    rw [ContinuousLinearEquiv.apply_symm_apply, euclideanSpaceEquiv_orthogonalIsometry,
+      ContinuousLinearEquiv.apply_symm_apply] at h
+    rw [← h]
+    congr 1
+    funext i
+    rw [linearSubstMap_apply, Finset.sum_eq_single j (fun k _ hk => by
+      simp [standardBasisVector, hk]) (by simp)]
+    simp [standardBasisVector, orthogonalMatrix, Matrix.star_apply]
+  exact congrFun hrow i
+
 /-- **`Spin(n) → SO(n)` is onto** [DSS92, I.1.10.2, p. 73]: every orthogonal matrix of
 determinant `1` is `x ↦ s x s̄` for some `s ∈ Spin(n)`. By the Cartan–Dieudonné theorem
 (`LinearIsometryEquiv.reflections_generate_dim`) the rotation is a product of reflections, an even
@@ -190,36 +230,11 @@ number of them in nonzero vectors as the determinant is `1`, and each reflection
 theorem exists_spinOrthogonal_eq (A : Matrix.orthogonalGroup (Fin n) ℝ)
     (hA : (A : Matrix (Fin n) (Fin n) ℝ).det = 1) :
     ∃ s : spinGroup (euclideanQuadraticForm n), spinOrthogonal s = A := by
-  classical
-  set B : Matrix.orthogonalGroup (Fin n) ℝ := star A with hBdef
-  have hB : ∀ i j, (B : Matrix (Fin n) (Fin n) ℝ) i j = (A : Matrix (Fin n) (Fin n) ℝ) j i :=
-    fun i j => by simp [hBdef, Matrix.star_apply]
-  have hBdet : (B : Matrix (Fin n) (Fin n) ℝ).det = 1 := by
-    have : (B : Matrix (Fin n) (Fin n) ℝ) = (A : Matrix (Fin n) (Fin n) ℝ).transpose :=
-      Matrix.ext fun i j => hB i j
-    rw [this, Matrix.det_transpose, hA]
-  obtain ⟨l, -, hl⟩ := (orthogonalIsometry B).reflections_generate_dim
-  rw [prod_reflections_filter] at hl
-  set l' := l.filter fun v => v ≠ 0 with hl'def
-  have h0 : ∀ v ∈ l', v ≠ 0 := fun v hv => by simpa [hl'def] using (List.mem_filter.1 hv).2
-  have hdet := det_prod_reflections l' h0
-  rw [← hl, det_orthogonalIsometry, hBdet] at hdet
-  obtain ⟨k, hk⟩ := (neg_one_pow_eq_one_iff_even (by norm_num : (-1 : ℝ) ≠ 1)).1 hdet.symm
-  obtain ⟨s, hs⟩ := exists_spinGroup_reflections k l' (by omega) h0
-  refine ⟨s, Subtype.ext (Matrix.ext fun j i => ?_)⟩
-  have hrow : spinMatrix s j = fun i => (A : Matrix (Fin n) (Fin n) ℝ) j i := by
-    refine row_eq_of_sum_eq (B := fun j i => (A : Matrix (Fin n) (Fin n) ℝ) j i) ?_
-    rw [spinMatrix_spec, ← ι_eq_sum_smul_generator]
-    have h := hs ((euclideanSpaceEquiv n).symm (standardBasisVector j))
-    rw [ContinuousLinearEquiv.apply_symm_apply, ← hl, euclideanSpaceEquiv_orthogonalIsometry,
-      ContinuousLinearEquiv.apply_symm_apply] at h
-    rw [← h]
-    congr 1
-    funext i
-    rw [linearSubstMap_apply, Finset.sum_eq_single j (fun k _ hk => by
-      simp [standardBasisVector, hk]) (by simp)]
-    simp [standardBasisVector, orthogonalMatrix, hB]
-  exact congrFun hrow i
+  obtain ⟨l, h0, hdet, hl⟩ := exists_prod_reflections_eq_orthogonalIsometry_star A
+  obtain ⟨k, hk⟩ := (neg_one_pow_eq_one_iff_even (by norm_num : (-1 : ℝ) ≠ 1)).1 (hA ▸ hdet).symm
+  obtain ⟨s, hs⟩ := exists_spinGroup_reflections k l (by omega) h0
+  exact ⟨s, Subtype.ext (Matrix.ext
+    (eq_of_sum_smul_eq_of_orthogonalIsometry_star (spinMatrix_spec s) (hl ▸ hs)))⟩
 
 /-! ### The image lies in `SO(n)` -/
 
@@ -238,57 +253,19 @@ theorem det_reflectionMatrix {w : Fin n → ℝ} (hw : ∑ k, w k ^ 2 = 1) :
   rw [this, hw]
   norm_num
 
-/-- **An odd element anticommuting with every generator vanishes**, `n ≥ 1`: it commutes with the
-bivectors, so it is `a + b e_N` (`exists_eq_of_forall_commute_gen_mul_gen`); for even `n`, `e_N` is
-even and parity forces `v = 0`; for odd `n`, `e_N` is odd, so `a = 0`, and the central `e_N` commutes
-with `e₁`. -/
-theorem eq_zero_of_involute_eq_neg_of_anticommute (hn : 0 < n) {v : EuclideanCliffordAlgebra n}
+/-- **An odd element anticommuting with every generator vanishes**: the case `p = 0` of
+`eq_zero_of_involute_eq_neg_of_anticommute_sigVec`, through `ℝ_{0,n} ≅ Cl_{0,n}`. -/
+theorem eq_zero_of_involute_eq_neg_of_anticommute {v : EuclideanCliffordAlgebra n}
     (hinv : involute v = -v)
     (hanti : ∀ j : Fin n, v * ιₙ (standardBasisVector j) = -(ιₙ (standardBasisVector j) * v)) :
     v = 0 := by
-  set e : Fin n → EuclideanCliffordAlgebra n := fun j => ιₙ (standardBasisVector j) with hedef
-  set j₀ : Fin n := ⟨0, hn⟩
-  have hbiv : ∀ i j, Commute (ιₙ (standardBasisVector i) * ιₙ (standardBasisVector j)) v :=
-    fun i j => by
-      change e i * e j * v = v * (e i * e j)
-      rw [mul_assoc, ← neg_neg (e j * v), ← hanti j, mul_neg, ← mul_assoc, ← neg_mul, ← hanti i,
-        mul_assoc]
-  obtain ⟨a, b, hab⟩ := exists_eq_of_forall_commute_gen_mul_gen (by omega) hbiv
-  have hj₀ : e j₀ * e j₀ = -1 := by
-    simp only [hedef]
-    exact gen_mul_gen_self j₀
-  rcases Nat.even_or_odd n with hev | hod
-  · have hN : involute (euclideanPseudoscalar n) = euclideanPseudoscalar n :=
-      involute_eq_of_mem_even (by
-        have := euclideanPseudoscalar_mem_evenOdd (n := n)
-        rwa [(ZMod.natCast_eq_zero_iff_even).mpr hev] at this)
-    have : involute v = v := by
-      rw [hab, map_add, map_smul, hN, AlgHom.commutes]
-    have h2 : (2 : ℝ) • v = 0 := by rw [two_smul]; nth_rewrite 1 [← this]; rw [hinv, neg_add_cancel]
-    exact (smul_eq_zero.1 h2).resolve_left two_ne_zero
-  · have hN : involute (euclideanPseudoscalar n) = -euclideanPseudoscalar n :=
-      involute_eq_of_mem_odd (by
-        have := euclideanPseudoscalar_mem_evenOdd (n := n)
-        rwa [(ZMod.natCast_eq_one_iff_odd).mpr hod] at this)
-    have ha : algebraMap ℝ (EuclideanCliffordAlgebra n) a = 0 := by
-      have h1 := hinv
-      rw [hab, map_add, map_smul, hN, AlgHom.commutes] at h1
-      have h2 : (2 : ℝ) • algebraMap ℝ (EuclideanCliffordAlgebra n) a = 0 := by
-        calc (2 : ℝ) • algebraMap ℝ (EuclideanCliffordAlgebra n) a
-            = (algebraMap ℝ _ a + b • -euclideanPseudoscalar n) +
-                (algebraMap ℝ _ a + b • euclideanPseudoscalar n) := by module
-          _ = 0 := by rw [h1, neg_add_cancel]
-      exact (smul_eq_zero.1 h2).resolve_left two_ne_zero
-    rw [ha, zero_add] at hab
-    have hc : v * e j₀ = e j₀ * v := by
-      rw [hab, smul_mul_assoc, mul_smul_comm]
-      congr 1
-      exact ((Subalgebra.mem_center_iff.1 (euclideanPseudoscalar_mem_center hod)) (e j₀)).symm
-    have h3 : (2 : ℝ) • (v * e j₀) = 0 := by
-      rw [two_smul]; nth_rewrite 2 [hc]; rw [hanti j₀, neg_add_cancel]
-    have h4 : v * e j₀ = 0 := (smul_eq_zero.1 h3).resolve_left two_ne_zero
-    calc v = -(v * e j₀ * e j₀) := by rw [mul_assoc, hj₀]; noncomm_ring
-      _ = 0 := by rw [h4]; simp
+  set e := sigZeroEquivEuclidean n
+  have h := eq_zero_of_involute_eq_neg_of_anticommute_sigVec (a := e.symm v)
+    (e.injective (by rw [sigZeroEquivEuclidean_involute, map_neg, e.apply_symm_apply, hinv]))
+    fun i => e.injective (by
+      rw [map_mul, map_neg, map_mul, sigZeroEquivEuclidean_ι, e.apply_symm_apply,
+        sigZeroIsometryEquiv_sigVec, hanti, neg_neg])
+  rw [← e.apply_symm_apply v, h, map_zero]
 
 /-- No even `u` acts as a reflection: `u e₀ ū = −e₀` and `u eⱼ ū = eⱼ` otherwise is impossible.
 `v = u e₀` would be an odd unit anticommuting with every generator, so zero
@@ -323,7 +300,7 @@ theorem not_spinGroup_reflection (hn : 0 < n) (u : spinGroup (euclideanQuadratic
   have hj₀ : e j₀ * e j₀ = -1 := by
     simp only [hedef]
     exact gen_mul_gen_self j₀
-  have hv0 : v = 0 := eq_zero_of_involute_eq_neg_of_anticommute hn hinv hanti
+  have hv0 : v = 0 := eq_zero_of_involute_eq_neg_of_anticommute hinv hanti
   have he0 : e j₀ = 0 := by
     have := congrArg (star (u : EuclideanCliffordAlgebra n) * ·) hv0
     simp only [hvdef, ← mul_assoc, hsu, one_mul, mul_zero] at this

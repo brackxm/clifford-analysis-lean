@@ -400,10 +400,6 @@ private theorem shiftedLegendreReal_differentialEquation (k : ℕ) :
 /-- The affine change `x = (1 − t)/2`. -/
 private abbrev legendreSubst : ℝ[X] := C (-1 / 2) * X + C (1 / 2)
 
-private theorem eval_legendreSubst (t : ℝ) : legendreSubst.eval t = (1 - t) / 2 := by
-  simp only [eval_add, eval_mul, eval_C, eval_X]
-  ring
-
 /-- `P̃_k((1 − t)/2)` solves the Gegenbauer equation at `μ = 1/2`, the Legendre equation
 `(1 − t²) y'' − 2t y' + k(k + 1) y = 0`. -/
 private theorem shiftedLegendreReal_comp_differentialEquation (k : ℕ) :

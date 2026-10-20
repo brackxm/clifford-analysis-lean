@@ -40,21 +40,23 @@ elements of `a_(l)(S^m; A)` [BDS82, 28.5, p. 216]) the pairing
 
 ## Deviations from the source
 
-The source's `E(x − ω) = (x̄ − ω̄)/(ω_{m+1} |x − ω|^{m+1})` is the library's
-`fundamentalSolution`. The spaces `a_(l)(S^m; A)`, `a*_(l)(S^m; A)`, their topologies and the
-inductive limit of 28.5 are not formalized: `φ` enters through a function right monogenic in an
-annulus about `S^n` (its Cauchy–Kowalewski extension), and an analytic functional through the
-pairing `sphereAnalyticPairing` of a function `f`. So only the direction "conversely, if
-`f ∈ M(ℝ^{m+1} ∖ S^m; A)_{→0}` then `T_f` … and `T̂_f = f`" of 28.6 is formalized, with the
-injectivity of `f ↦ T_f`; not formalized are: the Cauchy transform `T̂` of an abstract
-`T ∈ a*_(l)(S^m)`, its monogenicity and limit `0`, the representation
-`⟨T, φ⟩ = ∫_{∂B(0,1+η)} φ dσ T̂ − ∫_{∂B(0,1−η)} φ dσ T̂`, the Laurent decomposition of `T̂` through
-the kernels `K_{k,m+1,ω}` of (28.2), the surjectivity of `f ↦ T_f`, and the continuity of the
-isomorphism for the strong topology. The sphere is `S^n ⊂ ℝ^{n+1}` (the source's `m` is `n`),
-with `Cl_{0,n+1}` for `A`; `|x|` is the Euclidean norm. The pairing is defined for every `f` (it is
-a difference of two fluxes); its properties ask `f` left monogenic off `S^n`, and the Cauchy
-transform asks `f → 0` at infinity. The independence of `η` asks `ε ≤ 1` (the inner sphere is
-`|x| = 1 − η`); the restriction statement asks `n + 1 ≥ 2`, as 28.4–28.5 in the library.
+The source's `E(x − ω) = (x̄ − ω̄)/(ω_{m+1} |x − ω|^{m+1})` is the library's `fundamentalSolution`.
+The spaces `a_(l)(S^m; A)`, `a*_(l)(S^m; A)`, their topologies and the inductive limit of 28.5 are
+not formalized: `φ` enters through a function right monogenic in an annulus about `S^n` (its
+Cauchy–Kowalewski extension), and an analytic functional through the pairing `sphereAnalyticPairing`
+of a function `f`. So only the direction "conversely, if `f ∈ M(ℝ^{m+1} ∖ S^m; A)_{→0}` then `T_f` …
+and `T̂_f = f`" of 28.6 is formalized here, with the injectivity of `f ↦ T_f`. The Cauchy transform
+`T̂` of an abstract functional on germs, its monogenicity and limit `0`, and the representation `⟨T,
+φ⟩ = ∫_{∂B(0,1+η)} φ dσ T̂ − ∫_{∂B(0,1−η)} φ dσ T̂`, so the surjectivity of `f ↦ T_f`, are
+`Harmonic/SphereAnalyticFunctionals.lean` and
+`AnalyticFunctional/SphereAnalyticFunctionalsRepresentation.lean`, and the Laurent decomposition of
+`T̂` through the kernels `K_{k,m+1,ω}` of (28.2) is
+`AnalyticFunctional/SphereAnalyticFunctionalsLaurent.lean`; not formalized is the continuity of the
+isomorphism for the strong topology. The sphere is `S^n ⊂ ℝ^{n+1}` (the source's `m` is `n`), with
+`Cl_{0,n+1}` for `A`; `|x|` is the Euclidean norm. The pairing is defined for every `f` (it is a
+difference of two fluxes); its properties ask `f` left monogenic off `S^n`, and the Cauchy transform
+asks `f → 0` at infinity. The independence of `η` asks `ε ≤ 1` (the inner sphere is `|x| = 1 − η`);
+the restriction statement asks `n + 1 ≥ 2`, as 28.4–28.5 in the library.
 
 Source notes: the space of `f` is printed `M_(r)(ℝ^{m+1} ∖ S^m; A)_{→0}`, "the right `A`-module
 of all left monogenic functions", in the first and last sentences of 28.6, but
@@ -118,11 +120,6 @@ theorem ballFluxMul_eq_ballFluxMul_of_monogenicOnNhd {c : EuclideanPoint (n + 1)
       have hx' := hsub (euclideanAnnulus_subset c R₁ R₂ hx)
       simp [cliffordCoordinates_apply, hDφ hx', hDf hx'], integral_zero] at h
   exact sub_eq_zero.1 h
-
-/-- The complement of the unit sphere, `|x| ≠ 1`, is open. -/
-theorem isOpen_setOf_euclideanNorm_ne_one :
-    IsOpen {x : EuclideanPoint (n + 1) | euclideanNorm x ≠ 1} :=
-  isOpen_ne_fun continuous_euclideanNorm continuous_const
 
 /-- **`⟨T_f, φ⟩` does not depend on `η`** [BDS82, 28.6, p. 217]: for `f` left monogenic off the
 unit sphere and `φ` right monogenic in the annulus `1 − ε < |x| < 1 + ε`, `0 < ε ≤ 1`, the

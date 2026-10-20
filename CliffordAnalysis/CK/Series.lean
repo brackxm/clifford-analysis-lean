@@ -190,7 +190,7 @@ private theorem mvPolynomial_pderiv_some_ckSeriesScalar
   simp [ckSeriesScalar]
 
 /-- Distinguished differentiation of consecutive CK scalar coefficients. -/
-private theorem mvPolynomial_pderiv_none_ckSeriesScalar_succ
+theorem pderiv_none_ckSeriesScalar_succ
     {n : ℕ} (j : ℕ) :
     MvPolynomial.pderiv none (ckSeriesScalar (n := n) (j + 1)) =
       -ckSeriesScalar (n := n) j := by
@@ -229,7 +229,7 @@ theorem ckTimeDerivative_seriesTerm_succ
     ckTimeDerivative (ckSeriesTerm (j + 1) f) =
       -ckSpatialDirac (ckSeriesTerm j f) := by
   rw [ckSeriesTerm, ckTimeDerivative_scalarPolynomialMul_boundaryLift,
-    mvPolynomial_pderiv_none_ckSeriesScalar_succ,
+    pderiv_none_ckSeriesScalar_succ,
     ckScalarPolynomialMul_neg, ckSpatialDirac_seriesTerm]
 
 end CliffordAnalysis

@@ -108,13 +108,14 @@ def weightedDirac (α : ℝ) (f : EuclideanPoint n → EuclideanCliffordAlgebra 
 theorem CliffordSmoothOn.weightedDirac {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
     {Ω : Set (EuclideanPoint n)} (hf : CliffordSmoothOn f Ω) (hΩ : IsOpen Ω)
     (hΩ0 : ∀ x ∈ Ω, x ≠ 0) (α : ℝ) : CliffordSmoothOn (weightedDirac α f) Ω :=
-  (cliffordSmoothOn_smoothPosition (hf.smoothDirac' hΩ)).rpow_smul hΩ0 _
+  (cliffordSmoothOn_smoothPosition (hf.smoothDirac hΩ)).rpow_smul hΩ0 _
 
 /-- `x x = −|x|²`. -/
 theorem ι_mul_ι_eq_neg_euclideanNormSq (x : EuclideanPoint n) :
     CliffordAlgebra.ι (euclideanQuadraticForm n) x * CliffordAlgebra.ι (euclideanQuadraticForm n) x =
       (-euclideanNormSq x) • (1 : EuclideanCliffordAlgebra n) := by
-  rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_apply', Algebra.algebraMap_eq_smul_one]
+  rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_eq_neg_sum,
+      Algebra.algebraMap_eq_smul_one]
   rfl
 
 /-- **[MR02, Lemma 4.1, corrected step]**: for `g` monogenic at `x ≠ 0`,

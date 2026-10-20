@@ -19,9 +19,9 @@ and [BDS82, 11.3, p. 71].
 
 ## Main results
 
-* `hasSum_integral_zonalKernel_mul`, `exists_integral_zonalKernel_mul_eq` — the Poisson integral of
-  a continuous `f` is `∑ₖ rᵏ ∫ Z_k(ω, η) f(ω) dσ(ω)`, and the `k`-th term is the restriction of a
-  homogeneous harmonic polynomial of degree `k`.
+* `exists_integral_zonalKernel_mul_eq` — the Poisson integral of a continuous `f` is
+  `∑ₖ rᵏ ∫ Z_k(ω, η) f(ω) dσ(ω)` (`hasSum_integral_zonalKernel_mul`, `Spherical/Poisson.lean`), and
+  the `k`-th term is the restriction of a homogeneous harmonic polynomial of degree `k`.
 * `exists_hasSum_homogeneousHarmonic`, `exists_hasSum_homogeneousHarmonic_ball` — **expansion in
   spherical harmonics**: `u` harmonic in `B(c, R)` and continuous on its closure is `∑ₖ pₖ(x − c)`
   there, `pₖ ∈ H_k`, normally convergent on every smaller closed ball.
@@ -37,7 +37,8 @@ and [BDS82, 11.3, p. 71].
 * `exists_summable_norm_cliffordTaylorTerm_le` — **normal convergence**: on `B̄(y₀, ρ)`, `ρ < R`, the
   terms are bounded by a summable sequence.
 * `tendstoLocallyUniformlyOn_cliffordTaylorTerm` — the partial sums converge locally uniformly on
-  `B(y₀, R)`: monogenic polynomials are dense in the monogenic functions on a ball.
+  `B(y₀, R)`: monogenic polynomials are dense in the monogenic functions on a ball
+  (`exists_polynomialMonogenic_norm_sub_lt_of_ball`, about the origin) [BDS82, 16.5].
 * `tendstoLocallyUniformly_cliffordTaylorTerm_of_entire`, `exists_polynomialMonogenic_norm_sub_lt_of_entire`
   — **for an entire monogenic function, on all of `ℝⁿ`** [BDS82, 16.4–16.5]: the monogenic polynomials
   approximate it uniformly on every compact set.
@@ -58,52 +59,6 @@ namespace CliffordAnalysis
 variable {n : ℕ}
 
 local notation "𝔼" => EuclideanSpace ℝ (Fin n)
-
-/-- **The Poisson integral of a continuous function as a series of zonal projections**: for `f`
-continuous on `S^{n−1}`, `|r| < 1`, `∫ P_r(ω, η) f(ω) dσ(ω) = ∑ₖ rᵏ ∫ Z_k(ω, η) f(ω) dσ(ω)`,
-`n ≥ 2`. -/
-theorem hasSum_integral_zonalKernel_mul (hn : 2 ≤ n) {f : unitSphere n → ℝ} (hf : Continuous f)
-    (η : unitSphere n) {r : ℝ} (hr : |r| < 1) :
-    HasSum (fun k => r ^ k * ∫ ω, zonalKernel n k ω η * f ω ∂sphereMeasure n)
-      (∫ ω, poissonKernel n r ω η * f ω ∂sphereMeasure n) := by
-  classical
-  set F : ℕ → unitSphere n → ℝ := fun k ω => r ^ k * zonalKernel n k ω η * f ω
-  have hpt : ∀ ω, HasSum (fun k => F k ω) (poissonKernel n r ω η * f ω) := fun ω => by
-    unfold poissonKernel
-    exact (hasSum_pow_mul_zonalKernel hn ω η hr).mul_right _
-  have hcont : ∀ k, Continuous (F k) := fun k =>
-    (continuous_const.mul (continuous_zonalKernel_left k η)).mul hf
-  have hint : ∀ k, Integrable (F k) (sphereMeasure n) := fun k =>
-    integrable_sphereMeasure_of_continuous (hcont k)
-  obtain ⟨M, hM⟩ := isCompact_univ.exists_bound_of_continuousOn hf.continuousOn
-  have hdiag : Summable fun k => |r| ^ k * zonalKernel n k η η :=
-    (hasSum_pow_mul_zonalKernel hn η η (r := |r|) (by rwa [abs_abs])).summable
-  have hbound : ∀ k, ∫ ω, ‖F k ω‖ ∂sphereMeasure n ≤
-      (|r| ^ k * zonalKernel n k η η) * (M * (sphereMeasure n).real Set.univ) := fun k => by
-    calc ∫ ω, ‖F k ω‖ ∂sphereMeasure n ≤ ∫ _ω, |r| ^ k * zonalKernel n k η η * M ∂sphereMeasure n := by
-          refine integral_mono (hint k).norm (integrable_const _) fun ω => ?_
-          simp only [F, norm_mul, norm_pow, Real.norm_eq_abs]
-          have h1 := abs_zonalKernel_le k ω η
-          have h2 := hM ω (Set.mem_univ _)
-          rw [Real.norm_eq_abs] at h2
-          have h0 : 0 ≤ zonalKernel n k η η := (abs_nonneg _).trans h1
-          gcongr
-      _ = _ := by rw [integral_const, smul_eq_mul]; ring
-  have hsum : Summable fun k => ∫ ω, ‖F k ω‖ ∂sphereMeasure n :=
-    Summable.of_nonneg_of_le (fun k => integral_nonneg fun ω => norm_nonneg _) hbound
-      (hdiag.mul_right _)
-  have key := integral_tsum_of_summable_integral_norm hint hsum
-  have hleft : ∫ ω, (∑' k, F k ω) ∂sphereMeasure n = ∫ ω, poissonKernel n r ω η * f ω ∂sphereMeasure n :=
-    integral_congr_ae (Filter.Eventually.of_forall fun ω => (hpt ω).tsum_eq)
-  have hterm : ∀ k, ∫ ω, F k ω ∂sphereMeasure n =
-      r ^ k * ∫ ω, zonalKernel n k ω η * f ω ∂sphereMeasure n := fun k => by
-    simp only [F, mul_assoc]
-    rw [integral_const_mul]
-  have hs : Summable fun k => ∫ ω, F k ω ∂sphereMeasure n :=
-    Summable.of_norm_bounded hsum fun k => norm_integral_le_integral_norm _
-  rw [← hleft, ← key]
-  simp_rw [← hterm]
-  exact hs.hasSum
 
 /-- The zonal projection `η ↦ ∫ Z_k(ω, η) f(ω) dσ(ω)` of a continuous `f` is the restriction of a
 homogeneous harmonic polynomial of degree `k`. -/
@@ -141,8 +96,11 @@ theorem exists_hasSum_homogeneousHarmonic (hn : 2 ≤ n) {u : 𝔼 → ℝ}
     ∃ p : ℕ → MvPolynomial (Fin n) ℝ, (∀ k, p k ∈ scalarHarmonicSubmodule n k) ∧
       (∀ x ∈ ball (0 : 𝔼) 1,
         HasSum (fun k => MvPolynomial.eval (euclideanSpaceEquiv n x) (p k)) (u x)) ∧
-      ∀ ρ < 1, ∃ C : ℕ → ℝ, Summable C ∧ ∀ k, ∀ x ∈ closedBall (0 : 𝔼) ρ,
-        |MvPolynomial.eval (euclideanSpaceEquiv n x) (p k)| ≤ C k := by
+      (∀ ρ < 1, ∃ C : ℕ → ℝ, Summable C ∧ ∀ k, ∀ x ∈ closedBall (0 : 𝔼) ρ,
+        |MvPolynomial.eval (euclideanSpaceEquiv n x) (p k)| ≤ C k) ∧
+      ∀ M, (∀ ω : unitSphere n, |u ω| ≤ M) → ∀ k (x : 𝔼),
+        |MvPolynomial.eval (euclideanSpaceEquiv n x) (p k)| ≤
+          ‖x‖ ^ k * (Module.finrank ℝ (sphericalHarmonicLp n k) * M) := by
   set f : unitSphere n → ℝ := fun ω => u ω
   have hf : Continuous f := hc.comp_continuous continuous_subtype_val fun ω => sphere_subset_closedBall ω.2
   choose p hp hpY using fun k => exists_integral_zonalKernel_mul_eq k hf
@@ -154,7 +112,7 @@ theorem exists_hasSum_homogeneousHarmonic (hn : 2 ≤ n) {u : 𝔼 → ℝ}
       rw [map_smul]
     rw [hpY, scalarSphereRestrict_apply, hex,
       mvPolynomial_eval_smul_of_isHomogeneous ((mem_scalarHarmonicSubmodule _).1 (hp k)).1]
-  refine ⟨p, hp, fun x hx => ?_, fun ρ hρ => ?_⟩
+  refine ⟨p, hp, fun x hx => ?_, fun ρ hρ => ?_, fun M hM k x => ?_⟩
   · obtain ⟨η, hxη⟩ := exists_eq_norm_smul_unitSphere (by omega) x
     have hr : |‖x‖| < 1 := by rw [abs_norm]; simpa using hx
     have h := hasSum_integral_zonalKernel_mul hn hf η hr
@@ -182,6 +140,23 @@ theorem exists_hasSum_homogeneousHarmonic (hn : 2 ≤ n) {u : 𝔼 → ℝ}
           mul_le_mul (pow_le_pow_left₀ (norm_nonneg _) hxρ k) hint (abs_nonneg _)
             (pow_nonneg (le_max_right _ _) k)
       _ = ρ' ^ k * zonalKernel n k η₀ η₀ * (M * (sphereMeasure n).real Set.univ) := by ring
+  · obtain ⟨η, hxη⟩ := exists_eq_norm_smul_unitSphere (by omega) x
+    rw [hpolar x η hxη k, abs_mul, abs_pow, abs_norm]
+    have h0 : 0 ≤ zonalKernel n k η η := (abs_nonneg _).trans (abs_zonalKernel_le k η η)
+    have hint : |∫ ω, zonalKernel n k ω η * f ω ∂sphereMeasure n| ≤
+        zonalKernel n k η η * M * (sphereMeasure n).real Set.univ := by
+      rw [← Real.norm_eq_abs]
+      refine norm_integral_le_of_norm_le_const (Filter.Eventually.of_forall fun ω => ?_)
+      rw [norm_mul, Real.norm_eq_abs, Real.norm_eq_abs]
+      exact mul_le_mul (abs_zonalKernel_le k ω η) (hM ω) (abs_nonneg _) h0
+    have hσ : 0 < (sphereMeasure n).real Set.univ := by
+      have : Nonempty (unitSphere n) := ⟨η⟩
+      exact sphereMeasure_real_univ_pos (by omega)
+    have hZ : zonalKernel n k η η * M * (sphereMeasure n).real Set.univ =
+        Module.finrank ℝ (sphericalHarmonicLp n k) * M := by
+      rw [zonalKernel_self]
+      field_simp
+    exact mul_le_mul_of_nonneg_left (hint.trans hZ.le) (pow_nonneg (norm_nonneg _) k)
 
 /-- **Expansion in spherical harmonics on a ball**, `n ≥ 2`: a function harmonic in `B(c, R)` and
 continuous on its closure is `∑ₖ pₖ(x − c)` there, `pₖ ∈ H_k`, normally convergent on every smaller
@@ -192,8 +167,11 @@ theorem exists_hasSum_homogeneousHarmonic_ball (hn : 2 ≤ n) {c : 𝔼} {R : �
     ∃ p : ℕ → MvPolynomial (Fin n) ℝ, (∀ k, p k ∈ scalarHarmonicSubmodule n k) ∧
       (∀ x ∈ ball c R,
         HasSum (fun k => MvPolynomial.eval (euclideanSpaceEquiv n (x - c)) (p k)) (u x)) ∧
-      ∀ ρ < R, ∃ C : ℕ → ℝ, Summable C ∧ ∀ k, ∀ x ∈ closedBall c ρ,
-        |MvPolynomial.eval (euclideanSpaceEquiv n (x - c)) (p k)| ≤ C k := by
+      (∀ ρ < R, ∃ C : ℕ → ℝ, Summable C ∧ ∀ k, ∀ x ∈ closedBall c ρ,
+        |MvPolynomial.eval (euclideanSpaceEquiv n (x - c)) (p k)| ≤ C k) ∧
+      ∀ M, (∀ z ∈ Metric.sphere c R, |u z| ≤ M) → ∀ k (x : 𝔼),
+        |MvPolynomial.eval (euclideanSpaceEquiv n (x - c)) (p k)| ≤
+          (‖x - c‖ / R) ^ k * (Module.finrank ℝ (sphericalHarmonicLp n k) * M) := by
   have hdist : ∀ z : 𝔼, dist (c + R • z) c = R * ‖z‖ := fun z => by
     rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg hR.le]
   have hvc : ContinuousOn (fun z => u (c + R • z)) (closedBall 0 1) :=
@@ -206,7 +184,7 @@ theorem exists_hasSum_homogeneousHarmonic_ball (hn : 2 ≤ n) {c : 𝔼} {R : �
       rw [mem_ball_zero_iff] at hz
       rw [mem_ball, hdist]
       nlinarith))
-  obtain ⟨q, hq, hsum, hbound⟩ := exists_hasSum_homogeneousHarmonic hn hvc hvu
+  obtain ⟨q, hq, hsum, hbound, hcauchy⟩ := exists_hasSum_homogeneousHarmonic hn hvc hvu
   have heval : ∀ k (y : 𝔼), MvPolynomial.eval (euclideanSpaceEquiv n y) ((R⁻¹) ^ k • q k) =
       MvPolynomial.eval (euclideanSpaceEquiv n (R⁻¹ • y)) (q k) := fun k y => by
     rw [MvPolynomial.smul_eval, map_smul,
@@ -214,7 +192,7 @@ theorem exists_hasSum_homogeneousHarmonic_ball (hn : 2 ≤ n) {c : 𝔼} {R : �
   have hnorm : ∀ y : 𝔼, ‖R⁻¹ • y‖ = ‖y‖ / R := fun y => by
     rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.2 hR.le), inv_mul_eq_div]
   refine ⟨fun k => (R⁻¹) ^ k • q k, fun k => Submodule.smul_mem _ _ (hq k), fun x hx => ?_,
-    fun ρ hρ => ?_⟩
+    fun ρ hρ => ?_, fun M hM k x => ?_⟩
   · have hz : R⁻¹ • (x - c) ∈ ball (0 : 𝔼) 1 := by
       rw [mem_ball, dist_eq_norm] at hx
       rw [mem_ball_zero_iff, hnorm, div_lt_one hR]
@@ -229,6 +207,10 @@ theorem exists_hasSum_homogeneousHarmonic_ball (hn : 2 ≤ n) {c : 𝔼} {R : �
     rw [mem_closedBall, dist_eq_norm] at hx
     rw [mem_closedBall_zero_iff, hnorm]
     exact div_le_div_of_nonneg_right hx hR.le
+  · have hv : ∀ ω : unitSphere n, |u (c + R • (ω : 𝔼))| ≤ M := fun ω => hM _ (by
+      rw [mem_sphere, hdist, norm_eq_of_mem_sphere ω, mul_one])
+    rw [heval, ← hnorm]
+    exact hcauchy M hv k _
 
 /-- **Coefficients of a convergent power series in one variable are unique**: if `∑ aₖ tᵏ` and
 `∑ bₖ tᵏ` have the same sum for all `t` near `0`, then `a = b`. -/
@@ -291,8 +273,11 @@ theorem exists_homogeneousHarmonic_eq_cliffordTaylorTerm (hn : 2 ≤ n)
         (cliffordCoordinatesL2 f x s)) ∧
       (∀ x ∈ ball y₀ R, ∀ k, MvPolynomial.eval (euclideanSpaceEquiv n (x - y₀)) (p k) =
         ((k.factorial : ℝ))⁻¹ * cliffordCoordinatesL2 (cliffordTaylorTerm f y₀ k) (x - y₀) s) ∧
-      ∀ ρ < R, ∃ C : ℕ → ℝ, Summable C ∧ ∀ k, ∀ x ∈ closedBall y₀ ρ,
-        |MvPolynomial.eval (euclideanSpaceEquiv n (x - y₀)) (p k)| ≤ C k := by
+      (∀ ρ < R, ∃ C : ℕ → ℝ, Summable C ∧ ∀ k, ∀ x ∈ closedBall y₀ ρ,
+        |MvPolynomial.eval (euclideanSpaceEquiv n (x - y₀)) (p k)| ≤ C k) ∧
+      ∀ M, (∀ z ∈ Metric.sphere y₀ R, |cliffordCoordinatesL2 f z s| ≤ M) → ∀ k (v : 𝔼),
+        |((k.factorial : ℝ))⁻¹ * cliffordCoordinatesL2 (cliffordTaylorTerm f y₀ k) v s| ≤
+          (‖v‖ / R) ^ k * (Module.finrank ℝ (sphericalHarmonicLp n k) * M) := by
   set e := euclideanSpaceEquiv n
   have hH := hf.harmonicOnNhd hΩ hD
   have hT := eventually_hasSum_cliffordTaylorTerm hn hΩ hf hD (hB (mem_closedBall_self hR.le))
@@ -301,35 +286,56 @@ theorem exists_homogeneousHarmonic_eq_cliffordTaylorTerm (hn : 2 ≤ n)
     (hH y (hB (ball_subset_closedBall hy))).comp_CLM (ContinuousLinearMap.proj s)
   have hc : ContinuousOn u (closedBall y₀ R) := fun y hy =>
     ((continuous_apply s).continuousAt.comp (hH y (hB hy)).1.continuousAt).continuousWithinAt
-  obtain ⟨p, hp, hsum, hbound⟩ := exists_hasSum_homogeneousHarmonic_ball hn hR hc hu
-  refine ⟨p, hp, hsum, fun x hx => ?_, hbound⟩
-  set a : ℕ → ℝ := fun k => MvPolynomial.eval (e (x - y₀)) (p k)
-  set b : ℕ → ℝ := fun k =>
-    ((k.factorial : ℝ))⁻¹ * cliffordCoordinatesL2 (cliffordTaylorTerm f y₀ k) (x - y₀) s
-  have hray : ∀ (t : ℝ) (k : ℕ), cliffordCoordinatesL2 (cliffordTaylorTerm f y₀ k) (t • (x - y₀)) s =
-      t ^ k * cliffordCoordinatesL2 (cliffordTaylorTerm f y₀ k) (x - y₀) s := fun t k => by
+  obtain ⟨p, hp, hsum, hbound, hcauchy⟩ := exists_hasSum_homogeneousHarmonic_ball hn hR hc hu
+  have hid : ∀ x ∈ ball y₀ R, ∀ k, MvPolynomial.eval (e (x - y₀)) (p k) =
+      ((k.factorial : ℝ))⁻¹ * cliffordCoordinatesL2 (cliffordTaylorTerm f y₀ k) (x - y₀) s := by
+    intro x hx
+    set a : ℕ → ℝ := fun k => MvPolynomial.eval (e (x - y₀)) (p k)
+    set b : ℕ → ℝ := fun k =>
+      ((k.factorial : ℝ))⁻¹ * cliffordCoordinatesL2 (cliffordTaylorTerm f y₀ k) (x - y₀) s
+    have hray : ∀ (t : ℝ) (k : ℕ), cliffordCoordinatesL2 (cliffordTaylorTerm f y₀ k) (t • (x - y₀)) s =
+        t ^ k * cliffordCoordinatesL2 (cliffordTaylorTerm f y₀ k) (x - y₀) s := fun t k => by
+      simp [cliffordCoordinatesL2, cliffordCoordinates_apply, cliffordTaylorTerm_smul]
+    suffices hab : a = b from fun k => congrFun hab k
+    refine eq_of_eventually_hasSum_pow_mul ?_
+    have hcont : Tendsto (fun t : ℝ => t • (x - y₀)) (𝓝 0) (𝓝 0) := by
+      have h : Continuous fun t : ℝ => t • (x - y₀) := continuous_id.smul continuous_const
+      simpa using h.tendsto 0
+    filter_upwards [hcont.eventually hT, Metric.ball_mem_nhds (0 : ℝ) one_pos] with t ht ht1
+    refine ⟨u (y₀ + t • (x - y₀)), ?_, ?_⟩
+    · have htx : y₀ + t • (x - y₀) ∈ ball y₀ R := by
+        rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul]
+        rw [mem_ball, Real.dist_eq, sub_zero] at ht1
+        rw [mem_ball, dist_eq_norm] at hx
+        calc ‖t‖ * ‖x - y₀‖ ≤ 1 * ‖x - y₀‖ := by
+              gcongr; rw [Real.norm_eq_abs]; exact ht1.le
+          _ < R := by rw [one_mul]; exact hx
+      refine (hsum _ htx).congr_fun fun k => ?_
+      simp only [a, add_sub_cancel_left, map_smul, mvPolynomial_eval_smul_of_isHomogeneous
+        ((mem_scalarHarmonicSubmodule _).1 (hp k)).1]
+      ring
+    · refine (Pi.hasSum.1 ht s).congr_fun fun k => ?_
+      simp only [b, Pi.smul_apply, smul_eq_mul, hray]
+      ring
+  refine ⟨p, hp, hsum, hid, hbound, fun M hM k v => ?_⟩
+  -- the identity at `y₀ + t v` for small `t > 0`, then homogeneity
+  set t : ℝ := R / (2 * (‖v‖ + 1))
+  have ht : 0 < t := by positivity
+  have htv : y₀ + t • v ∈ ball y₀ R := by
+    rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg ht.le]
+    have h1 : t * ‖v‖ ≤ t * (‖v‖ + 1) := by nlinarith [norm_nonneg v]
+    have h2 : t * (‖v‖ + 1) = R / 2 := by simp only [t]; field_simp
+    linarith
+  have h := hid _ htv k
+  rw [add_sub_cancel_left, map_smul, mvPolynomial_eval_smul_of_isHomogeneous
+    ((mem_scalarHarmonicSubmodule _).1 (hp k)).1] at h
+  have hray : cliffordCoordinatesL2 (cliffordTaylorTerm f y₀ k) (t • v) s =
+      t ^ k * cliffordCoordinatesL2 (cliffordTaylorTerm f y₀ k) v s := by
     simp [cliffordCoordinatesL2, cliffordCoordinates_apply, cliffordTaylorTerm_smul]
-  suffices hab : a = b from fun k => congrFun hab k
-  refine eq_of_eventually_hasSum_pow_mul ?_
-  have hcont : Tendsto (fun t : ℝ => t • (x - y₀)) (𝓝 0) (𝓝 0) := by
-    have h : Continuous fun t : ℝ => t • (x - y₀) := continuous_id.smul continuous_const
-    simpa using h.tendsto 0
-  filter_upwards [hcont.eventually hT, Metric.ball_mem_nhds (0 : ℝ) one_pos] with t ht ht1
-  refine ⟨u (y₀ + t • (x - y₀)), ?_, ?_⟩
-  · have htx : y₀ + t • (x - y₀) ∈ ball y₀ R := by
-      rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul]
-      rw [mem_ball, Real.dist_eq, sub_zero] at ht1
-      rw [mem_ball, dist_eq_norm] at hx
-      calc ‖t‖ * ‖x - y₀‖ ≤ 1 * ‖x - y₀‖ := by
-            gcongr; rw [Real.norm_eq_abs]; exact ht1.le
-        _ < R := by rw [one_mul]; exact hx
-    refine (hsum _ htx).congr_fun fun k => ?_
-    simp only [a, add_sub_cancel_left, map_smul, mvPolynomial_eval_smul_of_isHomogeneous
-      ((mem_scalarHarmonicSubmodule _).1 (hp k)).1]
-    ring
-  · refine (Pi.hasSum.1 ht s).congr_fun fun k => ?_
-    simp only [b, Pi.smul_apply, smul_eq_mul, hray]
-    ring
+  rw [hray, mul_left_comm] at h
+  have hv := mul_left_cancel₀ (pow_ne_zero k ht.ne') h
+  rw [← hv]
+  simpa using hcauchy M hM k (y₀ + v)
 
 /-- **The Taylor series of a monogenic function converges on every ball in its domain**, `n ≥ 2`:
 if `f` is `C²` and monogenic on an open `Ω` containing `B̄(y₀, R)`, then
@@ -387,7 +393,7 @@ theorem exists_summable_norm_cliffordTaylorTerm_le (hn : 2 ≤ n)
     (closedBall_subset_ball (by linarith)).trans hB
   choose p hp hsum heq hbd using fun s =>
     exists_homogeneousHarmonic_eq_cliffordTaylorTerm hn hΩ hf hD hR' hB' s
-  choose C hC hCb using fun s => hbd s ρ (by linarith)
+  choose C hC hCb using fun s => (hbd s).1 ρ (by linarith)
   refine ⟨fun k => ∑ s, C s k, summable_sum fun s _ => hC s, fun k x hx => ?_⟩
   have hxR : x ∈ ball y₀ ((ρ + R) / 2) := closedBall_subset_ball (by linarith) hx
   have h0 : ∀ s, 0 ≤ C s k := fun s => (abs_nonneg _).trans (hCb s k x hx)
@@ -429,20 +435,22 @@ theorem tendstoLocallyUniformly_cliffordTaylorTerm_of_entire (hn : 2 ≤ n)
   rw [isOpen_ball.nhdsWithin_eq (mem_ball_zero_iff.2 (by linarith))] at ht
   exact ⟨t, by rw [nhdsWithin_univ]; exact ht, hev⟩
 
-/-- **The monogenic polynomials are dense in the entire monogenic functions** [BDS82, 16.5, p. 143],
-`n ≥ 2`: on each compact set an entire monogenic function is a uniform limit of sums of inner
-spherical monogenics, its Taylor partial sums
-(`exists_homogeneousMonogenic_realize_eq_cliffordTaylorTerm`). -/
-theorem exists_polynomialMonogenic_norm_sub_lt_of_entire (hn : 2 ≤ n)
-    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiffOn 2 f Set.univ)
-    (hD : Set.EqOn (smoothDirac f) 0 Set.univ) {K : Set 𝔼} (hK : IsCompact K) {ε : ℝ} (hε : 0 < ε) :
-    ∃ P : CliffordPolynomial n, PolynomialMonogenic P ∧
-      ∀ x ∈ K, ‖cliffordCoordinatesL2 f x - cliffordCoordinatesL2 (cliffordPolynomialRealize n P) x‖ < ε := by
-  have hU := (tendstoLocallyUniformly_iff_forall_isCompact.1
-    (tendstoLocallyUniformly_cliffordTaylorTerm_of_entire hn hf hD)) K hK
+/-- **A function monogenic on a ball about the origin is a uniform limit of monogenic polynomials**
+on each compact subset [BDS82, 16.5, p. 143], `n ≥ 2`: its Taylor partial sums, sums of inner
+spherical monogenics (`exists_homogeneousMonogenic_realize_eq_cliffordTaylorTerm`), converge
+uniformly there (`tendstoLocallyUniformlyOn_cliffordTaylorTerm`). -/
+theorem exists_polynomialMonogenic_norm_sub_lt_of_ball (hn : 2 ≤ n)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω)
+    (hf : CliffordContDiffOn 2 f Ω) (hD : Set.EqOn (smoothDirac f) 0 Ω) {R : ℝ} (hR : 0 < R)
+    (hB : ball (0 : 𝔼) R ⊆ euclideanSpaceEquiv n ⁻¹' Ω) {K : Set 𝔼} (hK : IsCompact K)
+    (hKR : K ⊆ ball 0 R) {ε : ℝ} (hε : 0 < ε) :
+    ∃ P : CliffordPolynomial n, PolynomialMonogenic P ∧ ∀ x ∈ K,
+      ‖cliffordCoordinatesL2 f x - cliffordCoordinatesL2 (cliffordPolynomialRealize n P) x‖ < ε := by
+  have hU := (tendstoLocallyUniformlyOn_iff_forall_isCompact isOpen_ball).1
+    (tendstoLocallyUniformlyOn_cliffordTaylorTerm hn hΩ hf hD hB) K hKR hK
   obtain ⟨N, hN⟩ := (Metric.tendstoUniformlyOn_iff.1 hU ε hε).exists
   choose Q hQ hQf using fun k => exists_homogeneousMonogenic_realize_eq_cliffordTaylorTerm hn
-    isOpen_univ hf hD (y₀ := 0) (Set.mem_univ _) k
+    hΩ hf hD (y₀ := 0) (hB (mem_ball_self hR)) k
   refine ⟨∑ k ∈ Finset.range N, ((k.factorial : ℝ))⁻¹ • Q k, ?_, fun x hx => ?_⟩
   · unfold PolynomialMonogenic
     rw [← polynomialDiracLinearMap_apply, map_sum]
@@ -454,5 +462,20 @@ theorem exists_polynomialMonogenic_norm_sub_lt_of_entire (hn : 2 ≤ n)
     convert h using 2
     simp only [cliffordCoordinatesL2, cliffordCoordinates, map_sum, map_smul, Finset.sum_apply,
       Pi.smul_apply, hQf, sub_zero]
+
+/-- **The monogenic polynomials are dense in the entire monogenic functions** [BDS82, 16.5, p. 143],
+`n ≥ 2`: on each compact set an entire monogenic function is a uniform limit of sums of inner
+spherical monogenics, its Taylor partial sums (`exists_polynomialMonogenic_norm_sub_lt_of_ball` on
+a ball containing the compact set). -/
+theorem exists_polynomialMonogenic_norm_sub_lt_of_entire (hn : 2 ≤ n)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiffOn 2 f Set.univ)
+    (hD : Set.EqOn (smoothDirac f) 0 Set.univ) {K : Set 𝔼} (hK : IsCompact K) {ε : ℝ}
+    (hε : 0 < ε) :
+    ∃ P : CliffordPolynomial n, PolynomialMonogenic P ∧ ∀ x ∈ K,
+      ‖cliffordCoordinatesL2 f x - cliffordCoordinatesL2 (cliffordPolynomialRealize n P) x‖ < ε := by
+  obtain ⟨R, hKR⟩ := hK.isBounded.subset_ball 0
+  exact exists_polynomialMonogenic_norm_sub_lt_of_ball hn isOpen_univ hf hD
+    (lt_of_lt_of_le one_pos (le_max_right R 1)) (fun _ _ => Set.mem_univ _) hK
+    (hKR.trans (ball_subset_ball (le_max_left R 1))) hε
 
 end CliffordAnalysis

@@ -139,7 +139,7 @@ private theorem polynomialPosition_sq_eq_neg_sum
 
 /-- Coordinate-sum formula for radial multiplication: `-X²` really is multiplication
 by `∑ i, xᵢ²`. -/
-private theorem polynomialRadiusSquared_eq_sum
+theorem polynomialRadiusSquared_eq_sum
     {n : ℕ} (f : CliffordPolynomial n) :
     polynomialRadiusSquared f =
       ∑ i, polynomialCoordinateMultiplication i

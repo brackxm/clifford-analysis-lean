@@ -97,24 +97,7 @@ theorem exists_const_of_smoothLaplacian_eqOn_zero_of_scaleInvariant (hn : 2 ≤ 
   have hharm : InnerProductSpace.HarmonicOnNhd (cliffordCoordinatesL2 g)
       ({0}ᶜ : Set (EuclideanSpace ℝ (Fin n))) := fun z hz =>
     harmonicAt_of_smoothLaplacian_eqOn_zero hC2 hU hΔ (by simpa using hz)
-  have hdim : 1 < Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) := by
-    rw [finrank_euclideanSpace_fin]
-    omega
-  have hcoord : ∀ s : Finset (Fin n), ∃ a : ℝ, ∀ z : EuclideanSpace ℝ (Fin n), z ≠ 0 →
-      cliffordCoordinatesL2 g z s = a := by
-    intro s
-    refine exists_const_of_harmonicOnNhd_of_scaleInvariant hdim
-      (hharm.comp_CLM (ContinuousLinearMap.proj (R := ℝ)
-        (φ := fun _ : Finset (Fin n) => ℝ) s)) fun t ht z hz => ?_
-    have hz' : euclideanSpaceEquiv n z ≠ 0 := by simpa using hz
-    simp only [cliffordCoordinatesL2, cliffordCoordinates_apply, map_smul, hscale _ hz' t ht]
-  choose a ha using hcoord
-  refine ⟨(euclideanCliffordCoordinateEquiv n).symm a, fun y hy => ?_⟩
-  apply (euclideanCliffordCoordinateEquiv n).injective
-  rw [LinearEquiv.apply_symm_apply]
-  funext s
-  have := ha s ((euclideanSpaceEquiv n).symm y) (by simpa using hy)
-  simpa [cliffordCoordinatesL2] using this
+  exact exists_const_of_harmonicOnNhd_cliffordCoordinatesL2_of_scaleInvariant hn hharm hscale
 
 /-! ## The induction on the degree -/
 

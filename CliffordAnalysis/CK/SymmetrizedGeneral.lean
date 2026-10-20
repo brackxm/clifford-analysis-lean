@@ -156,16 +156,8 @@ theorem finset_sum_list_sum_comm
   | nil => simp
   | cons c L ih => simp only [List.map_cons, List.sum_cons, Finset.sum_add_distrib, ih]
 
-/-- Pulling a left factor out of a list sum. -/
-theorem list_sum_map_mul_left'
-    {α R : Type*} [NonUnitalNonAssocSemiring R] (L : List α) (r : R) (f : α → R) :
-    (L.map fun c => r * f c).sum = r * (L.map f).sum := by
-  induction L with
-  | nil => simp
-  | cons c L ih => simp only [List.map_cons, List.sum_cons, mul_add, ih]
-
 /-- Pulling a natural scalar out of a list sum. -/
-theorem list_sum_map_nsmul'
+theorem list_sum_map_nsmul
     {α β : Type*} [AddCommMonoid β] (L : List α) (k : ℕ) (f : α → β) :
     (L.map fun c => k • f c).sum = k • (L.map f).sum := by
   induction L with
@@ -173,7 +165,7 @@ theorem list_sum_map_nsmul'
   | cons c L ih => simp only [List.map_cons, List.sum_cons, smul_add, ih]
 
 /-- Pulling a negation out of a list sum. -/
-theorem list_sum_map_neg'
+theorem list_sum_map_neg
     {α β : Type*} [AddCommGroup β] (L : List α) (f : α → β) :
     (L.map fun c => -f c).sum = -(L.map f).sum := by
   induction L with
@@ -181,7 +173,7 @@ theorem list_sum_map_neg'
   | cons c L ih => simp only [List.map_cons, List.sum_cons, neg_add, ih]
 
 /-- Pulling a condition out of a list sum. -/
-theorem list_sum_map_ite'
+theorem list_sum_map_ite
     {α β : Type*} [AddCommMonoid β] (L : List α) (p : Prop) [Decidable p] (f : α → β) :
     (L.map fun c => if p then f c else 0).sum = if p then (L.map f).sum else 0 := by
   split_ifs <;> simp
@@ -276,7 +268,7 @@ theorem ckPartialDerivative_ckFueterSymmetrizedSum
     intro c hc
     rw [Function.comp_apply, ckPartialDerivative_mul, ckPartialDerivative_ckFueterVariable,
       hih c hc, mul_smul_comm, ite_mul, one_mul, zero_mul]
-  rw [List.map_congr_left hterm, List.sum_map_add, list_sum_map_nsmul']
+  rw [List.map_congr_left hterm, List.sum_map_add, list_sum_map_nsmul]
   -- the second summand is again the erasure sum, by exchanging the two erased positions
   have hswap : (L.map fun c => ckFueterVariable c * ckFueterErasureSum i (L.erase c)).sum =
       ckFueterErasureSum i L := by
@@ -288,7 +280,7 @@ theorem ckPartialDerivative_ckFueterSymmetrizedSum
           if i = e then ckFueterVariable c * ckFueterSymmetrizedSum ((L.erase c).erase e)
           else 0).sum := by
       intro c
-      rw [← list_sum_map_mul_left']
+      rw [← List.sum_map_mul_left]
       congr 1
       exact List.map_congr_left fun e _ => by rw [mul_ite, mul_zero]
     simp only [h1]
@@ -296,7 +288,7 @@ theorem ckPartialDerivative_ckFueterSymmetrizedSum
       if i = e then ckFueterVariable c * ckFueterSymmetrizedSum ((L.erase c).erase e) else 0]
     congr 1
     refine List.map_congr_left fun e he => ?_
-    rw [list_sum_map_ite']
+    rw [list_sum_map_ite]
     split_ifs with hie
     · rw [ckFueterSymmetrizedSum_eq_of_ne_nil (hne e he)]
       congr 1
@@ -363,7 +355,7 @@ theorem ckDirac_ckFueterSymmetrizedSum {n : ℕ} (l : List (Fin n)) :
             ckFueterSymmetrizedSum ((L.erase c).erase e) else 0).sum := by
       intro i
       rw [ckPartialDerivative_ckFueterSymmetrizedSum, hlen c hc, ckFueterErasureSum,
-        mul_smul_comm, ← list_sum_map_mul_left']
+        mul_smul_comm, ← List.sum_map_mul_left]
       congr 2
       exact List.map_congr_left fun e _ => by rw [mul_ite, mul_zero]
     simp only [h1]
@@ -372,17 +364,17 @@ theorem ckDirac_ckFueterSymmetrizedSum {n : ℕ} (l : List (Fin n)) :
     refine List.map_congr_left fun e _ => ?_
     rw [Finset.sum_ite_eq']
     simp
-  rw [List.map_congr_left hterm, list_sum_map_nsmul']
+  rw [List.map_congr_left hterm, list_sum_map_nsmul]
   -- the double sum over ordered pairs of distinct positions is its own negative
   set Y := (L.map fun c => ((L.erase c).map fun e =>
     ckGeneratorCommutator e (ckFueterVariable c) *
       ckFueterSymmetrizedSum ((L.erase c).erase e)).sum).sum with hY
   have hneg : Y = -Y := by
     conv_lhs => rw [hY, list_sum_erase_comm]
-    rw [hY, ← list_sum_map_neg']
+    rw [hY, ← list_sum_map_neg]
     congr 1
     refine List.map_congr_left fun c _ => ?_
-    rw [← list_sum_map_neg']
+    rw [← list_sum_map_neg]
     congr 1
     refine List.map_congr_left fun e _ => ?_
     rw [ckGeneratorCommutator_ckFueterVariable_swap, List.erase_comm, ckNegMul']

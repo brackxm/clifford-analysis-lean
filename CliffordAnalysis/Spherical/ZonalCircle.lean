@@ -14,14 +14,13 @@ p. 66] for `n ≥ 3`, through the Gegenbauer polynomial `C_k^{(n−2)/2}`, which
 for `k ≥ 1`.  On the circle `S¹` the Chebyshev polynomial `T_k` of the first kind takes its
 place: it solves the zonal equation `(1 − t²) y'' − t y' + k² y = 0` (mathlib's
 `one_sub_X_sq_mul_derivative_derivative_T_eq_poly_in_T`), its polynomial solutions of degree at
-most `k` are the multiples of `T_k` (`eq_C_mul_of_zonalOperator_eq_zero`), and `T_k(1) = 1`.
+most `k` are the multiples of `T_k`, and `T_k(1) = 1` (`eq_C_mul_chebyshev_T`, in
+`Spherical/Zonal.lean`).
 The rest of the argument is that of `eq_gegenbauerPolynomial_of_invariant`: rotate the pole to
 `e₀`, and the invariant harmonic becomes a profile in `ω₀` (`exists_profile_of_invariant`).
 
 ## Main results
 
-* `zonalOperator_chebyshev_T`, `eq_C_mul_chebyshev_T` — the zonal equation of the circle and
-  its polynomial solutions, `F = F(1) T_k`.
 * `chebyshev_T_inner_mem_sphericalHarmonicSubmodule` — `ω ↦ T_k(⟨ω, ξ⟩)` is a spherical
   harmonic of degree `k` on `S¹`.
 * `eq_chebyshev_T_of_invariant` — **uniqueness**: a spherical harmonic `Y` of degree `k` on `S¹`
@@ -43,49 +42,6 @@ open scoped BigOperators
 open MeasureTheory
 
 namespace CliffordAnalysis
-
-/-- `T_k` solves the zonal equation of the circle, `(1 − t²) y'' − t y' + k² y = 0`, in the
-form `zonalOperator (n − 1) (k(k + n − 2))` at `n = 2`. -/
-theorem zonalOperator_chebyshev_T (k : ℕ) :
-    zonalOperator (((2 : ℕ) : ℝ) - 1) ((k : ℝ) * (k + (2 : ℕ) - 2))
-      (Polynomial.Chebyshev.T ℝ k) = 0 := by
-  have h := Polynomial.Chebyshev.one_sub_X_sq_mul_derivative_derivative_T_eq_poly_in_T
-    (R := ℝ) (k : ℤ)
-  rw [zonalOperator_apply]
-  simp only [Function.iterate_succ, Function.iterate_zero, Function.comp_apply,
-    Function.id_def] at h
-  rw [h]
-  simp only [Nat.cast_ofNat, Int.cast_natCast]
-  rw [show ((2 : ℝ) - 1) = 1 by norm_num, show (k : ℝ) * (k + 2 - 2) = k ^ 2 by ring]
-  simp [map_pow]
-
-/-- **The polynomial solutions of the zonal equation of the circle are the multiples of `T_k`**:
-every solution `F` of degree at most `k` is `F = F(1) T_k`; `T_k(1) = 1`. -/
-theorem eq_C_mul_chebyshev_T {k : ℕ} {F : Polynomial ℝ} (hdeg : F.natDegree ≤ k)
-    (hL : zonalOperator (((2 : ℕ) : ℝ) - 1) ((k : ℝ) * (k + (2 : ℕ) - 2)) F = 0) :
-    F = Polynomial.C (F.eval 1) * Polynomial.Chebyshev.T ℝ k := by
-  set G := Polynomial.Chebyshev.T ℝ k with hGdef
-  have hdegG : G.natDegree = k := by
-    rw [Polynomial.Chebyshev.natDegree_T]
-    simp
-  have hGk : G.coeff k ≠ 0 := by
-    rw [← hdegG, Polynomial.coeff_natDegree, Polynomial.Chebyshev.leadingCoeff_T]
-    positivity
-  have hc : ∀ i < k, (k : ℝ) * (k + (2 : ℕ) - 2) - (i : ℝ) * ((i : ℝ) - 1) -
-      (((2 : ℕ) : ℝ) - 1) * i ≠ 0 := by
-    intro i hi
-    have hik : (i : ℝ) + 1 ≤ k := by exact_mod_cast hi
-    have : (0 : ℝ) ≤ i := Nat.cast_nonneg i
-    rw [show (k : ℝ) * (k + (2 : ℕ) - 2) - (i : ℝ) * ((i : ℝ) - 1) - (((2 : ℕ) : ℝ) - 1) * i =
-      (k - i) * (k + i) by push_cast; ring]
-    exact mul_ne_zero (by linarith) (by linarith)
-  have hFG := eq_C_mul_of_zonalOperator_eq_zero hc hL (zonalOperator_chebyshev_T k) hdeg
-    hdegG.le hGk
-  have h1 : F.eval 1 = F.coeff k / G.coeff k := by
-    conv_lhs => rw [hFG]
-    rw [Polynomial.eval_mul, Polynomial.eval_C, hGdef, Polynomial.Chebyshev.T_eval_one, mul_one]
-  rw [h1]
-  exact hFG
 
 /-- **The zonal harmonic of the circle exists**, the `n = 2` analogue of
 `gegenbauerPolynomial_inner_mem_sphericalHarmonicSubmodule`: for every `k` and every pole `ξ`,
