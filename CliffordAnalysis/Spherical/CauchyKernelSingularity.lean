@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Smooth.Inversion
-import CliffordAnalysis.Spherical.DiracSpherical
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+
+public import CliffordAnalysis.Smooth.Inversion
+public import CliffordAnalysis.Spherical.DiracSpherical
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
 # The Cauchy kernel at a boundary point is not square integrable
@@ -31,6 +33,8 @@ since `rⱼ^{2−n} ≥ 1`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

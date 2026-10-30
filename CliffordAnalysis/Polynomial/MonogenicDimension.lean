@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.FischerClassicalUnique
-import CliffordAnalysis.Polynomial.HomogeneousDimension
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.LinearAlgebra.Dimension.Constructions
+module
+
+public import CliffordAnalysis.Polynomial.FischerClassicalUnique
+public import CliffordAnalysis.Polynomial.HomogeneousDimension
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
 # Dimension of the homogeneous monogenic polynomials
@@ -88,6 +90,8 @@ K(m; k)`, `K(m; k) = C(m+k−1, k)`, obtained there instead by the CK isomorphis
 `P(m; k; V) ≅ M⁺(k; V)`; with `m + 1 = n` and `V = Cl_{0,n}` the value is the same. [DSS92,
 II.1.1, p. 157] calls `M⁺(k; V)` the inner spherical monogenics; see `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.MultiPowerSeriesOfAnalytic
-import CliffordAnalysis.CKSmooth.SphereCKExtension
-import CliffordAnalysis.CKSmooth.Classical
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.MultiPowerSeriesOfAnalytic
+public import CliffordAnalysis.CKSmooth.SphereCKExtension
+public import CliffordAnalysis.CKSmooth.Classical
 
 /-!
 # Analytic functions on the sphere are the traces of monogenic functions
@@ -41,6 +43,8 @@ the topology is formalized.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

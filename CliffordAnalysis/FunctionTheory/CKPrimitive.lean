@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.DiracSolvabilityOpen
-import CliffordAnalysis.CKSmooth.Harmonic
-import Mathlib.MeasureTheory.Constructions.UnitInterval
+module
+
+public import CliffordAnalysis.FunctionTheory.DiracSolvabilityOpen
+public import CliffordAnalysis.CKSmooth.Harmonic
+public import Mathlib.MeasureTheory.Constructions.UnitInterval
 
 /-!
 # Primitives of monogenic functions
@@ -31,6 +33,8 @@ parameter space: it is smooth (`contDiffOn_integral_of_contDiffOn`) and differen
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

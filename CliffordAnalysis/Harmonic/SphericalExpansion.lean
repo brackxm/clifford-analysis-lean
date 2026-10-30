@@ -4,8 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Harmonic.PoissonRepresentation
-import CliffordAnalysis.Harmonic.MonogenicTaylor
+module
+
+public import CliffordAnalysis.Harmonic.PoissonRepresentation
+public import CliffordAnalysis.Harmonic.MonogenicTaylor
+public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
 /-!
 # Expansion in spherical harmonics and monogenics on the whole ball
@@ -49,6 +52,8 @@ The Laurent expansion outside a ball, in outer spherical monogenics, is `Harmoni
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

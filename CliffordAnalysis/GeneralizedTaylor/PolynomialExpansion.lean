@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.PolynomialFunction
-import CliffordAnalysis.GeneralizedTaylor.PolynomialBasis
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.PolynomialFunction
+public import CliffordAnalysis.GeneralizedTaylor.PolynomialBasis
 
 /-!
 # The closing expansion of Theorem 5.2.4 for a monogenic polynomial
@@ -33,6 +35,8 @@ of the slices and real coefficients, as in `GeneralizedTaylor/Basis.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

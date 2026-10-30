@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.HermiteNorm
-import CliffordAnalysis.Examples.Angular
+module
+
+public import CliffordAnalysis.Spherical.HermiteNorm
+public import CliffordAnalysis.Examples.Angular
 
 /-!
 # The Clifford–Hermite norms in the smallest cases
@@ -22,6 +24,8 @@ import CliffordAnalysis.Examples.Angular
 These are also the values of [DSS92, III.1.2.3, Theorem 6, p. 306] at `k = 0`, `m = n`:
 `γ_{2,1,0} = 2^{5/2} π^{1/2} Γ(3/2)/Γ(1/2) = 2√(2π)` and `γ_{2,2,0} = 2³ π Γ(2)/Γ(1) = 8π`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

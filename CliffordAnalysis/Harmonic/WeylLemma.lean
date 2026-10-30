@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.WeaklyMonogenic
-import CliffordAnalysis.Harmonic.RadialMeanValue
-import CliffordAnalysis.Harmonic.CauchyBall
+module
+
+public import CliffordAnalysis.Harmonic.WeaklyMonogenic
+public import CliffordAnalysis.Harmonic.RadialMeanValue
+public import CliffordAnalysis.Harmonic.CauchyBall
 
 /-!
 # Locally integrable distributional solutions of `D f = 0` are monogenic
@@ -46,6 +48,8 @@ those of the sup norm of `EuclideanPoint (n + 1)`, except the support of the rad
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

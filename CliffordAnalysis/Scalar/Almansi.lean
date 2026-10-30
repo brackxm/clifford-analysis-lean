@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Scalar.FischerDirectSum
-import CliffordAnalysis.Scalar.FischerOrthogonal
+module
+
+public import CliffordAnalysis.Scalar.FischerDirectSum
+public import CliffordAnalysis.Scalar.FischerOrthogonal
 
 /-!
 # The Almansi decomposition of `ker Δᵐ`
@@ -35,6 +37,8 @@ Iterated, it gives `Δᵐ(|x|^{2(t+m)} H) = C · |x|^{2t} H` with the explicit c
 mathlib's `MvPolynomial.homogeneousComponent`, which commutes with `Δ` up to the shift by two
 (`homogeneousComponent_scalarLaplacian`), carries it to arbitrary polynomials.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -382,6 +386,24 @@ theorem scalarLaplacian_iterate_eq_zero_iff_exists_almansi
       rw [scalarLaplacian_pow_apply]
       exact scalarLaplacian_iterate_scalarRadiusSquared_pow_mul_eq_zero_of_harmonic (hh j)
         (Finset.mem_range.mp hj)
+
+/-- **The printed (7) fails** [MR02, (7), p. 1545]: with `k = 2m`, as the line before it takes,
+`G_m = G₁ ⊕ |x|² G₁ ⊕ ⋯ ⊕ |x|^{2(k−1)} G₁` would make every `∑_{j<2m} |x|^{2j} hⱼ`, `hⱼ` harmonic,
+polyharmonic of degree `m`; at `m = 1` already on polynomials, `|x|²` is not harmonic,
+`Δ|x|² = 2n ≠ 0`. -/
+theorem not_forall_scalarLaplacian_iterate_eq_zero_iff_printed {n : ℕ} (hn : 0 < n) :
+    ¬ ∀ (m : ℕ) (p : MvPolynomial (Fin n) ℝ), scalarLaplacian^[m] p = 0 ↔
+      ∃ h : ℕ → MvPolynomial (Fin n) ℝ, (∀ j, ScalarHarmonic (h j)) ∧
+        p = ∑ j ∈ Finset.range (2 * m), scalarRadiusSquared n ^ j * h j := by
+  intro H
+  have h1 : ScalarHarmonic (1 : MvPolynomial (Fin n) ℝ) :=
+    scalarLaplacian_eq_zero_of_isHomogeneous_lt_two (isHomogeneous_one _ _) (by norm_num)
+  have hΔ := (H 1 (scalarRadiusSquared n)).2 ⟨fun j => if j = 1 then 1 else 0,
+    fun j => by dsimp only; split_ifs; exacts [h1, map_zero _], by simp⟩
+  have hC := scalarLaplacian_iterate_scalarRadiusSquared_pow_add_mul
+    ((mem_scalarHarmonicSubmodule 1).2 ⟨isHomogeneous_one _ _, h1⟩) 0 1
+  rw [zero_add, pow_one, mul_one, hΔ, pow_zero, mul_one, eq_comm, smul_eq_zero] at hC
+  exact hC.elim (radialLaplacianIterateConstant_ne_zero hn 0 0 1) one_ne_zero
 
 /-- **Uniqueness in Almansi's theorem for the Laplacian**: if `∑_{j<m} |x|^{2j} hⱼ = 0` with
 every `hⱼ` harmonic, then every `hⱼ` vanishes. -/

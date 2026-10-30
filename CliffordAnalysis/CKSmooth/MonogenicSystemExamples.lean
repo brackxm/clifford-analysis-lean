@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.FueterSceLocal
-import CliffordAnalysis.CK.RieszSystem
-import CliffordAnalysis.Smooth.CauchyKernel
+module
+
+public import CliffordAnalysis.Axial.FueterSceLocal
+public import CliffordAnalysis.CK.RieszSystem
+public import CliffordAnalysis.Smooth.CauchyKernel
 
 /-!
 # The monogenicity system in special cases: Cauchy–Riemann, and `div f = curl f = 0`
@@ -49,6 +51,8 @@ index `0 : Fin 1` is the source's `e₁` in the case `n = m = 1`. "`curl f = 0`"
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

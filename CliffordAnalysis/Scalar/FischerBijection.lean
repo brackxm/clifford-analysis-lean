@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Scalar.IsobaricFischer
+module
+
+public import CliffordAnalysis.Scalar.IsobaricFischer
 
 /-!
 # Fischer's bijection (50)
@@ -34,6 +36,8 @@ The source's coefficients are complex with `f̄`; here they are real.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

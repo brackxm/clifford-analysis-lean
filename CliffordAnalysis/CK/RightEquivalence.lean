@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.HomogeneousEquivalence
-import CliffordAnalysis.CK.RightModule
+module
+
+public import CliffordAnalysis.CK.HomogeneousEquivalence
+public import CliffordAnalysis.CK.RightModule
 
 /-!
 # The Cauchy–Kovalevskaya correspondence as a right-module isomorphism
@@ -29,6 +31,8 @@ why the classical statements put the Clifford coefficients on the right.  The re
 equivalences already in the library are therefore the largest *symmetric* statement available,
 and these are the largest statement, full stop.
 -/
+
+@[expose] public section
 
 noncomputable section
 

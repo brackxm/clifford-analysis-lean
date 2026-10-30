@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.UniqueContinuation
-import CliffordAnalysis.Axial.FueterSceLocal
-import CliffordAnalysis.Axial.RealizationIntertwining
-import CliffordAnalysis.CK.Extension
-import CliffordAnalysis.CK.LinearEquivalence
+module
+
+public import CliffordAnalysis.Harmonic.UniqueContinuation
+public import CliffordAnalysis.Axial.FueterSceLocal
+public import CliffordAnalysis.Axial.RealizationIntertwining
+public import CliffordAnalysis.CK.Extension
+public import CliffordAnalysis.CK.LinearEquivalence
 
 /-!
 # Monogenic functions of `(x₀, x)` are harmonic; uniqueness of CK extensions
@@ -37,6 +39,8 @@ functions and their derivatives, Weierstrass' theorem holds in this model
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

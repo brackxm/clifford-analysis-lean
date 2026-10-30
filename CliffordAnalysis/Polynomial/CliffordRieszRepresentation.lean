@@ -3,14 +3,16 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polynomial.CliffordMeasures
-import CliffordAnalysis.Polynomial.CliffordModuleDuals
-import Mathlib.Topology.TietzeExtension
-import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.NNReal
-import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
-import Mathlib.MeasureTheory.VectorMeasure.Integral
-import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
-import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
+module
+
+public import CliffordAnalysis.Polynomial.CliffordMeasures
+public import CliffordAnalysis.Polynomial.CliffordModuleDuals
+public import Mathlib.Topology.TietzeExtension
+public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.NNReal
+public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+public import Mathlib.MeasureTheory.VectorMeasure.Integral
+public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
+public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 
 
 /-!
@@ -69,6 +71,8 @@ written in coordinates. In 3.4 the source extends `T` from `C⁰(Ω;A)` to `C⁰
 Hahn–Banach theorem, although `C⁰(Ω;A)` is not a submodule of `C⁰(K_s;A)`; here the functional is
 passed through the restriction map, onto by Tietze's theorem, so no extension is needed.
 -/
+
+@[expose] public section
 
 open MeasureTheory CompactlySupportedContinuousMap
 open scoped NNReal ENNReal CompactlySupported

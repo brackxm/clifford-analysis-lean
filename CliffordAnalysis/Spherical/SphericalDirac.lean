@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.LaplaceBeltramiSphere
+module
+
+public import CliffordAnalysis.Spherical.LaplaceBeltramiSphere
 
 /-!
 # The spherical Dirac operator on the sphere
@@ -48,6 +50,8 @@ polynomials to `S^{n−1}`, as `Spherical/LaplaceBeltramiSphere.lean` does for `
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

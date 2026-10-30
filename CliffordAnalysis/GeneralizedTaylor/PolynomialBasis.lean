@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.Existence
-import CliffordAnalysis.GeneralizedTaylor.BasisAnalytic
-import CliffordAnalysis.GeneralizedTaylor.BasisSlice
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.Existence
+public import CliffordAnalysis.GeneralizedTaylor.BasisAnalytic
+public import CliffordAnalysis.GeneralizedTaylor.BasisSlice
 
 /-!
 # The generalized Taylor expansion of a polynomial along a basis
@@ -39,6 +41,8 @@ coefficients `B_α`, as in `GeneralizedTaylor/Basis.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

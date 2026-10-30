@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierBorelConverse
+module
+
+public import CliffordAnalysis.Transform.FourierBorelConverse
 
 /-!
 # The Fourier–Borel transform on an annulus
@@ -65,6 +67,8 @@ through the source's term-by-term computation. Values are in coordinates, as for
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

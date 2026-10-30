@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.LaplaceDistributionMonogenic
+module
+
+public import CliffordAnalysis.Transform.LaplaceDistributionMonogenic
 
 /-!
 # The Laplace transform of a tempered distribution without support condition
@@ -47,6 +49,8 @@ satisfying `|LT(x)| ≤ C (1 + |x₀|^{−r}) (1 + |x|²)^k e^{R |x₀|}` (31.2)
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

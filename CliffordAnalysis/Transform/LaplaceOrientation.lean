@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.Laplace
-import CliffordAnalysis.Transform.FourierDecay
+module
+
+public import CliffordAnalysis.Transform.Laplace
+public import CliffordAnalysis.Transform.FourierDecay
 
 /-!
 # The orientation operators of the generalized Laplace transform
@@ -49,6 +51,8 @@ self-adjoint for `∫ G(t) φ(t) dt` (`integral_orientationOp_comm`), by the cha
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

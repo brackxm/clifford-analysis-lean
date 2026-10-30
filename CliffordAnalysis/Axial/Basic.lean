@@ -4,12 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.Position
+module
+
+public import CliffordAnalysis.Smooth.Position
 
 /-!
 # Smooth axial functions and the Dirac operator on them
 
-The analytic Fueter–Sce theorem [DDG23, Theorems 3.2–3.3, p. 8] is about *axial* functions
+The analytic Fueter–Sce theorem [DDG23, Theorems 3.2–3.3, pp. 8–9] is about *axial* functions
 `A(x₀, r) + ω B(x₀, r)` on `ℝ^{n+1}`, with `r = |x|` and `ω = x/r`.  The one delicate point is
 the axis `r = 0`, where `ω` is undefined.  This file sidesteps it by writing the same functions
 as
@@ -72,6 +74,8 @@ here needs it: the axial functions are *defined* through `a` and `b`.  Nor is th
 Fueter–Sce theorem itself — `Δ_{n+1}^{(n−1)/2} F` monogenic — is not formalized here.
 -/
 
+@[expose] public section
+
 open scoped BigOperators ContDiff
 
 noncomputable section
@@ -102,7 +106,7 @@ theorem euclideanSqNorm_eq_zero_iff {x : EuclideanPoint n} : euclideanSqNorm x =
 theorem contDiff_euclideanSqNorm {k : WithTop ℕ∞} :
     ContDiff ℝ k (euclideanSqNorm : EuclideanPoint n → ℝ) := by
   unfold euclideanSqNorm
-  exact ContDiff.sum fun i _ => (contDiff_apply ℝ ℝ i).pow 2
+  exact ContDiff.sum fun i _ => (contDiff_apply ℝ (fun _ => ℝ) i).pow 2
 
 /-- `|x|²` along the `i`th coordinate line has derivative `2 xᵢ`. -/
 theorem hasDerivAt_euclideanSqNorm_update (x : EuclideanPoint n) (i : Fin n) :

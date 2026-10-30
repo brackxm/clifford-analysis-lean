@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Dirac
+module
+
+public import CliffordAnalysis.Polynomial.Dirac
 
 /-!
 # Iterated polynomial Dirac differentiation
@@ -12,6 +14,8 @@ import CliffordAnalysis.Polynomial.Dirac
 Repeated application of the polynomial Dirac operator, together with the
 computation rules that evaluate the low iterates on concrete data.
 -/
+
+@[expose] public section
 
 noncomputable section
 

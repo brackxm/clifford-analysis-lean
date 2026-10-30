@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.FockHermitian
+module
+
+public import CliffordAnalysis.Euclidean.FockHermitian
 
 /-!
 # Pure spinors under `Pin(2m)`
@@ -32,6 +34,8 @@ act; here they are taken among all spinors and only the real `Pin(2m)` acts.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

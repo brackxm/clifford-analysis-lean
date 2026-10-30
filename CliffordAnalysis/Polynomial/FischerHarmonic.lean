@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.HarmonicDirectness
+module
+
+public import CliffordAnalysis.Polynomial.HarmonicDirectness
 
 /-!
 # The iterated harmonic Fischer decomposition
@@ -13,6 +15,8 @@ Iterating the harmonic/radial splitting terminates after `d / 2 + 1` stages and
 yields the finite reconstruction `f = ∑ j, |x|^(2j) Hⱼ f`, whose components are
 harmonic of degree `d - 2j` for homogeneous `f`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

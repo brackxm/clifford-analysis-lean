@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.FiniteSeries
+module
+
+public import CliffordAnalysis.CK.FiniteSeries
 
 /-!
 # Boundary evaluation for polynomial Cauchy–Kovalevskaya extension
@@ -13,6 +15,8 @@ Boundary evaluation sets the distinguished scalar variable `x₀` to zero and
 retains the spatial variables.  It maps CK polynomials back to ordinary spatial
 Clifford-valued polynomials and is a left inverse to `ckBoundaryLift`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

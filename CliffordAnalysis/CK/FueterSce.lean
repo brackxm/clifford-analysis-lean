@@ -4,19 +4,21 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.ConjugateDirac
-import CliffordAnalysis.CK.Gegenbauer
-import CliffordAnalysis.CK.HarmonicScalarPart
-import CliffordAnalysis.CK.Symmetrized
-import CliffordAnalysis.CK.Uniqueness
-import CliffordAnalysis.Polynomial.PositionPowerDirac
-import Mathlib.Data.Nat.Factorial.BigOperators
-import Mathlib.Tactic.LinearCombination
+module
+
+public import CliffordAnalysis.CK.ConjugateDirac
+public import CliffordAnalysis.CK.Gegenbauer
+public import CliffordAnalysis.CK.HarmonicScalarPart
+public import CliffordAnalysis.CK.Symmetrized
+public import CliffordAnalysis.CK.Uniqueness
+public import CliffordAnalysis.Polynomial.PositionPowerDirac
+public import Mathlib.Data.Nat.Factorial.BigOperators
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # The Fueter–Sce theorem on polynomials
 
-Sce's form of Fueter's theorem [DDG23, (1.2), p. 2, and Theorems 3.2–3.3, p. 8] for the
+Sce's form of Fueter's theorem [DDG23, (1.2), p. 2, and Theorems 3.2–3.3, pp. 8–9] for the
 holomorphic function `z ↦ zᵏ`: for odd `n = 2m + 1`,
 
 `(∂₀ + D) Δ_{n+1}ᵐ (x₀ + x)ᵏ = 0`,
@@ -71,6 +73,8 @@ Odd `n`, the power functions `zᵏ`, polynomials.  By linearity this covers ever
 intrinsic function.  The analytic statement and the even-dimensional case of Qian (a Fourier
 multiplier) are not formalized.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.OuterBasis
+module
+
+public import CliffordAnalysis.FunctionTheory.OuterBasis
 
 /-!
 # The Taylor coefficients of a homogeneous monogenic are fluxes against `∂ᵢ E`
@@ -38,6 +40,8 @@ V = δₜₗ V`, it is `ballFluxMul_laurentKernel_eq_ite` in
 `FunctionTheory/CauchyKernelPartialHarmonic.lean`, and in derivative form
 `ballFluxMul_cauchyKernelPartial_eq_ite` in `FunctionTheory/TaylorCoefficientFlux.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

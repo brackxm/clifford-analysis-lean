@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Operators.DiracSquare
-import CliffordAnalysis.Smooth.Dirac
-import CliffordAnalysis.Smooth.FDeriv
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+module
+
+public import CliffordAnalysis.Euclidean.FrameDiracSquare
+public import CliffordAnalysis.Smooth.Dirac
+public import CliffordAnalysis.Smooth.FDeriv
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 
 /-!
 # The smooth Dirac square and mathlib's Laplacian
@@ -34,6 +36,8 @@ they are classically stated (`smoothLaplacian_eq_sum_of_cliffordContDiff`,
 `C^∞` statement `smoothDirac_sq` keeps its own proof as an instance of the abstract `dirac_sq`,
 which the `C²` statement cannot be.
 -/
+
+@[expose] public section
 
 open scoped BigOperators ContDiff
 open Laplacian

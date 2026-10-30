@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.SphericalTransformIntegral
-import CliffordAnalysis.Harmonic.StarLikeAlmansi
-import CliffordAnalysis.FunctionTheory.OuterBasis
-import CliffordAnalysis.AnalyticFunctional.SphericalTransformSeries
+module
+
+public import CliffordAnalysis.Harmonic.SphericalTransformIntegral
+public import CliffordAnalysis.Harmonic.StarLikeAlmansi
+public import CliffordAnalysis.FunctionTheory.OuterBasis
+public import CliffordAnalysis.AnalyticFunctional.SphericalTransformSeries
 
 /-!
 # The printed spherical transform: monogenicity, the kernel, outside a ball, the series
@@ -65,6 +67,8 @@ here `f` is monogenic near the closed ball, resp. near `|y| ≥ R`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

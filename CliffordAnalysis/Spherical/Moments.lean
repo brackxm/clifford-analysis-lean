@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.Orthogonality
-import CliffordAnalysis.Scalar.Almansi
-import Mathlib.Topology.Algebra.MvPolynomial
+module
+
+public import CliffordAnalysis.Spherical.Orthogonality
+public import CliffordAnalysis.Scalar.Almansi
+public import Mathlib.Topology.Algebra.MvPolynomial
 
 /-!
 # Moments of the sphere and the mean-value property
@@ -70,6 +72,8 @@ through the harmonic translate `h(· + c)`.  The mean-value property for harmoni
 are not polynomials is not stated.  Pizzetti's formula is proved for polynomials only, where
 the series is a finite sum.
 -/
+
+@[expose] public section
 
 noncomputable section
 

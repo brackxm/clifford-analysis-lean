@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Analysis.HalfLinePowerResidues
-import CliffordAnalysis.Analysis.ParametricSmooth
-import CliffordAnalysis.Spherical.RadialIntegrability
-import CliffordAnalysis.Spherical.Rotation
+module
+
+public import CliffordAnalysis.Analysis.HalfLinePowerResidues
+public import CliffordAnalysis.Analysis.ParametricSmooth
+public import CliffordAnalysis.Spherical.RadialIntegrability
+public import CliffordAnalysis.Spherical.Spin.Rotation
 
 /-!
 # The distribution `ρ^α = |y|^α` on `ℝ^m`: continuation and residues
@@ -45,6 +47,8 @@ polynomials) and is not derived here.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

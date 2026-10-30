@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Scalar.FischerKernel
+module
+
+public import CliffordAnalysis.Scalar.FischerKernel
 
 /-!
 # Fischer's algebraic relations between given functions: the Scharen `(M)`, `(N)`
@@ -48,6 +50,8 @@ form (76) (Clebsch's language). The operations `R = BA`, `S = AB` with the const
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

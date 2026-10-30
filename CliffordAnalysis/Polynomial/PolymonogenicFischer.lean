@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Almansi
-import CliffordAnalysis.Polynomial.Laplacian
-import CliffordAnalysis.Scalar.Almansi
+module
+
+public import CliffordAnalysis.Polynomial.Almansi
+public import CliffordAnalysis.Polynomial.Laplacian
+public import CliffordAnalysis.Scalar.Almansi
 
 /-!
 # The polymonogenic Fischer decomposition
@@ -42,6 +44,8 @@ here for real polynomials, `P_d = ⨁_{i ≤ d / 2m} |x|^{2 m i} (ker Δᵐ ∩ 
 `|x|^{2j} H_{d-2j}` and scalar Almansi (`ker_scalarLaplacian_pow_inf_homogeneous`).  For `m = 2`
 it is the biharmonic decomposition.
 -/
+
+@[expose] public section
 
 noncomputable section
 

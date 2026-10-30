@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Reflections of a quadratic module and products of reflections
@@ -40,6 +42,8 @@ Source pin: [DSS92, I.1.10.1, p. 70].
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open QuadraticMap
 

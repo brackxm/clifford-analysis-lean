@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Projection
+module
+
+public import CliffordAnalysis.Polynomial.Projection
 
 /-!
 # Operator formulas for the homogeneous monogenic projection
@@ -13,6 +15,8 @@ The harmonic Fischer projection can be written directly using the Dirac and
 position operators.  This module records a division-free identity first and
 then the normalized real-scalar formula.
 -/
+
+@[expose] public section
 
 noncomputable section
 

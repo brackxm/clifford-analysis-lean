@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Distribution.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basic
+module
+
+public import CliffordAnalysis.Distribution.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Basic
 
 /-!
 # Clifford-valued distributions are families of real distributions
@@ -22,6 +24,8 @@ real-linear `l : Y → Cl_{0,n}` (`eq_cliffordLeftExtension`), and the family `T
 unique (`existsUnique_cliffordLeftExtension_family`). Continuity, the source's boundedness, is the
 topological statement of the first paragraph for `Y` the real test functions.
 -/
+
+@[expose] public section
 
 noncomputable section
 

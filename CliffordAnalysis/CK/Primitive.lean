@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CK.ConjugateHarmonic
-import CliffordAnalysis.CK.ProductLeibniz
-import CliffordAnalysis.Algebra.PderivSurjective
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+module
+
+public import CliffordAnalysis.CK.ConjugateHarmonic
+public import CliffordAnalysis.CK.ProductLeibniz
+public import CliffordAnalysis.Algebra.PderivSurjective
+public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
 /-!
 # Primitives of monogenic polynomials
@@ -35,6 +37,8 @@ being onto the polynomials for `0 < n`). Iterating gives any word in the partial
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

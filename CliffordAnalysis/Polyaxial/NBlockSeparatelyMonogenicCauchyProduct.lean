@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polyaxial.NBlockSeparatelyMonogenicTaylor
+module
+
+public import CliffordAnalysis.Polyaxial.NBlockSeparatelyMonogenicTaylor
 
 /-!
 # Cauchy's integral formula on products of `N` balls as one integral over the product of spheres
@@ -12,7 +14,7 @@ import CliffordAnalysis.Polyaxial.NBlockSeparatelyMonogenicTaylor
 source's form: one integral over the product `∏ⱼ ∂Σⱼ` of the spheres,
 `f(x) = ∫_{∏ⱼ S^{a_j}} (∏ⱼ R_j^{a_j} ρⱼ(Eⱼ(yⱼ − xⱼ) ωⱼ)) f(y) dσ(ω₀) ⋯ dσ(ω_{N−1})`,
 `yⱼ = cⱼ + Rⱼ ωⱼ`, the operators composed in the order of the blocks. The iterated form is
-`iteratedActFlux_fundamentalSolution_sub` (`Harmonic/PolySeparatelyMonogenicCauchy.lean`); two
+`iteratedActFlux_fundamentalSolution_sub` (`Harmonic/Polyaxial/PolySeparatelyMonogenicCauchy.lean`); two
 blocks are `eq_integral_prod_fundamentalSolution_sub`.
 
 * `measurePreserving_finCons` — `(ω₀, ω') ↦ (ω₀, ω'₀, …)` carries `μ₀ × ∏ⱼ μⱼ₊₁` to `∏ⱼ μⱼ`
@@ -35,6 +37,8 @@ element `dσ_{yⱼ} = ωⱼ Rⱼ^{a_j} dσ(ωⱼ)` is the parametrization of `ac
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

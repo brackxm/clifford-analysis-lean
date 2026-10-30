@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Algebra.InternalDirectSum
-import CliffordAnalysis.Scalar.HarmonicDimension
-import Mathlib.LinearAlgebra.DFinsupp
+module
+
+public import CliffordAnalysis.Algebra.InternalDirectSum
+public import CliffordAnalysis.Scalar.HarmonicDimension
+public import Mathlib.LinearAlgebra.DFinsupp
 
 /-!
 # The scalar Fischer decomposition as an internal direct sum
@@ -51,6 +53,8 @@ product and `Scalar/FischerOrthogonal.lean` proves the pieces pairwise orthogona
 (`fischerInner_radialHarmonicPiece_eq_zero_of_ne`), so the decomposition is an orthogonal direct
 sum; here it is a direct sum of submodules and nothing more.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

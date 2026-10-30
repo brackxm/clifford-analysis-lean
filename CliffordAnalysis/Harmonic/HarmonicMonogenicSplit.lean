@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.StarLikeAlmansi
-import CliffordAnalysis.Harmonic.WeightedAlmansi
+module
+
+public import CliffordAnalysis.Harmonic.StarLikeAlmansi
+public import CliffordAnalysis.Harmonic.WeightedAlmansi
 
 /-!
 # A harmonic function as `g + x h`, and the outer extension `|x|^{−n−2(k−1)} x h`
@@ -15,7 +17,8 @@ a smooth harmonic `f` is
 `f = g + x h`,  `g = (I + ½ x I_{n/2} D) f`,  `h = −½ I_{n/2} D f`,
 
 with `g` and `h` monogenic on `Ω` (`harmonicSplit`), and these are the only monogenic `g`, `h` with
-`f = g + x h` on `Ω` (`harmonicSplit_unique`). The source's `I_{n/2}` is the ray integral
+`f = g + x h` on `Ω` (`harmonicSplit_unique`); in the source's form, with `I_{n/2} D f` as written,
+on `Ω` and on the unit ball (`harmonicSplit_rayIntegral`, `harmonicSplit_rayIntegral_unitBall`). The source's `I_{n/2}` is the ray integral
 `J_{n−1}` of `Harmonic/StarLikeAlmansi.lean` (`I_s = J_{2s−1}`), so `h = J_{n−1}(−½ D f)`
 (`harmonicSplitH`) and `g = f − x h` (`harmonicSplitG`).
 
@@ -30,7 +33,8 @@ is monogenic off the origin (`SmoothMonogenicOnNhd.outerExtension`), positively 
 degree `−n − k + 2` (`outerExtension_smul`), equal to `ζ h(ζ)` on the unit sphere
 (`outerExtension_of_euclideanNormSq_eq_one`), so that `f(ζ) = g(ζ) + p(ζ)` there: the
 decomposition of a spherical harmonic into an inner and an outer spherical monogenic
-(`harmonicSplit_inner_outer`). The source's remark that `x h` is not monogenic unless `h = 0` is
+(`harmonicSplit_inner_outer`). For a polynomial `h ∈ H(k − 1)`, `p` is monogenic on `ℝⁿ ∖ {0}` and
+`p(λx) = λ^{−n−k+2} p(x)`, `λ > 0` (`outerExtension_cliffordPolynomialRealize`). The source's remark that `x h` is not monogenic unless `h = 0` is
 `eqOn_zero_of_smoothDirac_smoothPosition`.
 
 ## The argument
@@ -54,6 +58,8 @@ is not monogenic, `D(x h) = D h = 0` forcing `h = 0`, is made precise by `D(x h)
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -172,6 +178,56 @@ theorem harmonicSplit (hn : 0 < n) (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω
       smoothDirac_harmonicSplitG hn hΩo hΩ hf hΔ hy⟩,
     (smoothMonogenicOnNhd_iff_of_isOpen hΩo).2 ⟨hf.harmonicSplitH hΩo hΩ, fun y hy =>
       smoothDirac_harmonicSplitH hΩo hΩ hf hΔ hy⟩, fun y => (harmonicSplitG_add f y).symm⟩
+
+/-- **[MR02, (9)–(10)], p. 1545**, in the source's form: for `f` harmonic on a star-like open `Ω`,
+`n ≥ 1`, `g = (I + ½ x I_{n/2} D) f` and `h = −½ I_{n/2} D f` are monogenic on `Ω` and `f = g + x h`,
+`I_{n/2} = J_{n−1}` (`harmonicSplit`, read through `rayIntegral_const_smul`). -/
+theorem harmonicSplit_rayIntegral (hn : 0 < n) (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
+    (hf : CliffordSmoothOn f Ω) (hΔ : ∀ y ∈ Ω, smoothLaplacian f y = 0) :
+    SmoothMonogenicOnNhd
+        (fun y => f y + (1 / 2 : ℝ) • posPow 1 (rayIntegral (n - 1) (smoothDirac f)) y) Ω ∧
+      SmoothMonogenicOnNhd (fun y => (-1 / 2 : ℝ) • rayIntegral (n - 1) (smoothDirac f) y) Ω ∧
+      ∀ y ∈ Ω, f y = (f y + (1 / 2 : ℝ) • posPow 1 (rayIntegral (n - 1) (smoothDirac f)) y) +
+          posPow 1 (fun z => (-1 / 2 : ℝ) • rayIntegral (n - 1) (smoothDirac f) z) y := by
+  obtain ⟨hg, hh, -⟩ := harmonicSplit hn hΩo hΩ hf hΔ
+  have hH : (fun y => (-1 / 2 : ℝ) • rayIntegral (n - 1) (smoothDirac f) y) = harmonicSplitH f :=
+    funext fun y => (rayIntegral_const_smul _ _ _ y).symm
+  have hG : (fun y => f y + (1 / 2 : ℝ) • posPow 1 (rayIntegral (n - 1) (smoothDirac f)) y) =
+      harmonicSplitG f := by
+    funext y
+    rw [harmonicSplitG, ← hH]
+    simp only [posPow, pow_one, mul_smul_comm]
+    module
+  refine ⟨hG ▸ hg, hH ▸ hh, fun y _ => ?_⟩
+  simp only [posPow, pow_one, mul_smul_comm]
+  module
+
+/-- The open unit ball `{|y|² < 1}` is open and star-like with centre `0`. -/
+theorem isOpen_starConvex_unitBall :
+    IsOpen {y : EuclideanPoint n | euclideanNormSq y < 1} ∧
+      StarConvex ℝ 0 {y : EuclideanPoint n | euclideanNormSq y < 1} := by
+  refine ⟨isOpen_lt contDiff_euclideanNormSq.continuous continuous_const, ?_⟩
+  intro y hy a b ha hb hab
+  simp only [mem_ofPred_eq, smul_zero, zero_add, euclideanNormSq_smul] at hy ⊢
+  have h0 := euclideanNormSq_nonneg y
+  have hb1 : b ≤ 1 := by linarith
+  nlinarith [mul_nonneg hb h0, mul_le_mul_of_nonneg_right hb1 (mul_nonneg hb h0)]
+
+/-- **[MR02, (9)–(10)], p. 1545**, on the unit ball `B` as the source states it: for `f` harmonic in
+`B`, `n ≥ 1`, `g = (I + ½ x I_{n/2} D) f` and `h = −½ I_{n/2} D f` are monogenic in `B` and
+`f = g + x h`. -/
+theorem harmonicSplit_rayIntegral_unitBall (hn : 0 < n)
+    (hf : CliffordSmoothOn f {y | euclideanNormSq y < 1})
+    (hΔ : ∀ y ∈ {y : EuclideanPoint n | euclideanNormSq y < 1}, smoothLaplacian f y = 0) :
+    SmoothMonogenicOnNhd
+        (fun y => f y + (1 / 2 : ℝ) • posPow 1 (rayIntegral (n - 1) (smoothDirac f)) y)
+        {y | euclideanNormSq y < 1} ∧
+      SmoothMonogenicOnNhd (fun y => (-1 / 2 : ℝ) • rayIntegral (n - 1) (smoothDirac f) y)
+        {y | euclideanNormSq y < 1} ∧
+      ∀ y ∈ {y : EuclideanPoint n | euclideanNormSq y < 1},
+        f y = (f y + (1 / 2 : ℝ) • posPow 1 (rayIntegral (n - 1) (smoothDirac f)) y) +
+          posPow 1 (fun z => (-1 / 2 : ℝ) • rayIntegral (n - 1) (smoothDirac f) z) y :=
+  harmonicSplit_rayIntegral hn isOpen_starConvex_unitBall.1 isOpen_starConvex_unitBall.2 hf hΔ
 
 /-- `u − v` is smooth and monogenic on an open set where `u` and `v` are. -/
 theorem smoothMonogenic_sub_aux (hΩo : IsOpen Ω)
@@ -338,6 +394,66 @@ theorem outerExtension_smul {h : EuclideanPoint n → EuclideanCliffordAlgebra n
   rw [show (1 : ℝ) - n - d = ((2 : ℕ) : ℝ) * (-((n : ℝ) + 2 * d) / 2) + 1 + d by push_cast; ring,
     Real.rpow_add ht, Real.rpow_add ht, Real.rpow_one]
   ring
+
+/-- **[MR02, p. 1546]**, for a polynomial: for `h ∈ H(k − 1)`, `k ≥ 1`,
+`p(x) = |x|^{−n−2(k−1)} x h(x)` is monogenic in `ℝⁿ ∖ {0}` and `p(λx) = λ^{−n−k+2} p(x)` for
+`λ > 0` (`SmoothMonogenicOnNhd.outerExtension`, `outerExtension_smul`). -/
+theorem outerExtension_cliffordPolynomialRealize {k : ℕ} (hk : 1 ≤ k) {h : CliffordPolynomial n}
+    (hh : h ∈ homogeneousMonogenicSubmodule n (k - 1)) :
+    SmoothMonogenicOnNhd
+        (fun y => euclideanNormSq y ^ ((-(n : ℝ) - 2 * ((k : ℝ) - 1)) / 2) •
+          posPow 1 (cliffordPolynomialRealize n h) y) {y | y ≠ 0} ∧
+      ∀ (t : ℝ), 0 < t → ∀ y : EuclideanPoint n, y ≠ 0 →
+        euclideanNormSq (t • y) ^ ((-(n : ℝ) - 2 * ((k : ℝ) - 1)) / 2) •
+            posPow 1 (cliffordPolynomialRealize n h) (t • y) =
+          t ^ (2 - (n : ℝ) - k) • (euclideanNormSq y ^ ((-(n : ℝ) - 2 * ((k : ℝ) - 1)) / 2) •
+            posPow 1 (cliffordPolynomialRealize n h) y) := by
+  obtain ⟨hhom, hmono⟩ := (mem_homogeneousMonogenicSubmodule h).1 hh
+  have hcast : ((k - 1 : ℕ) : ℝ) = (k : ℝ) - 1 := by rw [Nat.cast_sub hk, Nat.cast_one]
+  have hfun : (fun y => euclideanNormSq y ^ ((-(n : ℝ) - 2 * ((k : ℝ) - 1)) / 2) •
+      posPow 1 (cliffordPolynomialRealize n h) y) =
+      outerExtension ((k : ℝ) - 1) (cliffordPolynomialRealize n h) := by
+    funext y
+    rw [outerExtension, show (-(n : ℝ) - 2 * ((k : ℝ) - 1)) / 2 = -((n : ℝ) + 2 * ((k : ℝ) - 1)) / 2
+      by ring]
+    simp [posPow, smoothPosition]
+  have hhom' : ∀ (t : ℝ), 0 < t → ∀ y, cliffordPolynomialRealize n h (t • y) =
+      t ^ ((k : ℝ) - 1) • cliffordPolynomialRealize n h y := fun t _ y => by
+    rw [cliffordPolynomialRealize_smul_of_mem_homogeneous hhom, ← hcast, Real.rpow_natCast]
+  have hs : CliffordSmoothOn (cliffordPolynomialRealize n h) {y : EuclideanPoint n | y ≠ 0} :=
+    (cliffordPolynomialRealize_smooth h).contDiffOn
+  rw [hfun]
+  refine ⟨SmoothMonogenicOnNhd.outerExtension isOpen_compl_singleton (fun y hy => hy)
+    ((smoothMonogenicOnNhd_iff_of_isOpen isOpen_compl_singleton).2 ⟨hs, fun y _ => ?_⟩)
+    fun y _ => smoothEuler_eq_smul_of_homogeneous (fun t ht => hhom' t ht y)
+      (((cliffordPolynomialRealize_smooth h).differentiable (by simp)) y), fun t ht y _ => ?_⟩
+  · rw [smoothDirac_cliffordPolynomialRealize, hmono, map_zero, Pi.zero_apply]
+  · have e := congrFun hfun
+    rw [e, e, outerExtension_smul ht (hhom' t ht y)]
+    congr 1
+    ring_nf
+
+/-- **The printed homogeneity "for any `λ ∈ ℝ`" fails** [MR02, p. 1546]: for odd `n`, `k = 1` and
+`h = 1`, `p(x) = |x|^{−n} x` has `p(−x) = −p(x)`, while `λ^{−n−k+2}` at `λ = −1` is `1`; so
+`p(−x) ≠ (−1)^{−n−k+2} p(x)` at every `x ≠ 0`. -/
+theorem outerExtension_neg_one_smul_ne_printed (hn : Odd n) {y : EuclideanPoint n} (hy : y ≠ 0) :
+    outerExtension (((1 : ℕ) : ℝ) - 1) (fun _ => (1 : EuclideanCliffordAlgebra n)) ((-1 : ℝ) • y) ≠
+      (-1 : ℝ) ^ (-(n : ℤ) - (1 : ℕ) + 2) •
+        outerExtension (((1 : ℕ) : ℝ) - 1) (fun _ => (1 : EuclideanCliffordAlgebra n)) y := by
+  have he : Even (-(n : ℤ) - (1 : ℕ) + 2) := by
+    obtain ⟨k, rfl⟩ := hn; exact ⟨-(k : ℤ), by push_cast; ring⟩
+  have hι : ιₙ y ≠ 0 := fun h0 => by
+    have := ι_mul_ι_eq_neg_euclideanNormSq y
+    rw [h0, zero_mul, eq_comm, smul_eq_zero, neg_eq_zero] at this
+    exact this.elim (euclideanNormSq_ne_zero hy) one_ne_zero
+  have hρ : euclideanNormSq y ^ (-(n : ℝ) / 2) ≠ 0 :=
+    (Real.rpow_pos_of_pos (lt_of_le_of_ne (euclideanNormSq_nonneg y)
+      (Ne.symm (euclideanNormSq_ne_zero hy))) _).ne'
+  simp only [outerExtension, smoothPosition, euclideanNormSq_smul, he.neg_one_zpow, one_smul,
+    map_smul, mul_one]
+  rw [neg_one_sq, one_mul, smul_smul, mul_neg_one, neg_smul, ne_eq, neg_eq_iff_add_eq_zero,
+    ← two_smul ℝ, smul_eq_zero, smul_eq_zero]
+  simp [hρ, hι]
 
 /-- **`p(ζ) = ζ h(ζ)` on the unit sphere** [MR02, p. 1546]. -/
 theorem outerExtension_of_euclideanNormSq_eq_one

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.SphereDecay
-import CliffordAnalysis.Spherical.BiSphereSupBound
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.SphereDecay
+public import CliffordAnalysis.Spherical.Polyaxial.BiSphereSupBound
 
 /-!
 # A pointwise bound for the space of degree `k` on `S^{a−1}`
@@ -12,7 +14,7 @@ import CliffordAnalysis.Spherical.BiSphereSupBound
 For `ℝ^{a+b} = ℝ^a × ℝ^b`: the continuous functions of degree `k` on `S^{a−1}` (the restrictions
 to `S^{a−1} × {0}` of the polynomials of `T_k`) are bounded pointwise by their norm in
 `L₂(S^{a−1}; Cl_{0,a+b})`, with a constant polynomial in `k` — the single-sphere case of the
-estimate behind [DSS92, II.2.3, p. 237] (`Spherical/BiSphereSupBound.lean` for two spheres).
+estimate behind [DSS92, II.2.3, p. 237] (`Spherical/Polyaxial/BiSphereSupBound.lean` for two spheres).
 
 * `inner_xSphereContinuousL2_eq_integral` — the inner product, coordinatewise.
 * `xPiece`, `exists_xSphereRestrictCoord_blockProjection` — on `S^{a−1} × {0}`,
@@ -31,6 +33,8 @@ spheres, here it is stated for the one sphere `S^{a−1}` with `y` frozen at `0`
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

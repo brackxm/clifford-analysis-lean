@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.ZonalCircle
+module
+
+public import CliffordAnalysis.Spherical.ZonalCircle
 
 /-!
 # `H_k` is an irreducible representation of `O(n)`
@@ -28,6 +30,8 @@ harmonic orthogonal to every `Z_η` vanishes at every point.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

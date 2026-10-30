@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polyaxial.NBlockSeparatelyMonogenicTaylor
-import CliffordAnalysis.Polyaxial.BlockFueterExpansion
-import CliffordAnalysis.FunctionTheory.MonogenicFueterTaylor
+module
+
+public import CliffordAnalysis.Polyaxial.NBlockSeparatelyMonogenicTaylor
+public import CliffordAnalysis.Polyaxial.Block.BlockFueterExpansion
+public import CliffordAnalysis.FunctionTheory.MonogenicFueterTaylor
 
 /-!
 # The terms of the separately monogenic Taylor series of `N` blocks in the Fueter bases
@@ -50,10 +52,12 @@ derivatives at the origin of the term `P_{(k)} f`, read iterated block by block
 f(0)` of `f` itself, which needs the termwise differentiation of the series,
 `Polyaxial/NBlockSeparatelyMonogenicTaylorDerivatives.lean`. Combinations are read as words with
 weights `1/kⱼ!` and coefficient families symmetric in each word, as in
-`Polyaxial/BlockFueterExpansion.lean`.
+`Polyaxial/Block/BlockFueterExpansion.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

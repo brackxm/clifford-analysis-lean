@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Axial.FueterSce
-import CliffordAnalysis.Smooth.Euler
-import CliffordAnalysis.Spherical.Restriction
+module
+
+public import CliffordAnalysis.Axial.FueterSce
+public import CliffordAnalysis.Smooth.Euler
+public import CliffordAnalysis.Spherical.Restriction
 
 /-!
 # Sommen's generalization of the Fueter–Sce theorem for smooth axial functions
@@ -56,6 +58,8 @@ All of `ℝ^{n+1}`, coefficients `C^∞` on `ℝ × ℝ` with the Cauchy–Riema
 symmetric open sets.  The even-dimensional case, which [Som00, p. 900] expects, is not
 formalized.
 -/
+
+@[expose] public section
 
 open scoped BigOperators ContDiff
 

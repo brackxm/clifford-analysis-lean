@@ -3,12 +3,14 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Hardy.Boundary
-import CliffordAnalysis.GeneralizedTaylor.EigenTaylor
-import CliffordAnalysis.Spherical.BiSphereSupBound
-import CliffordAnalysis.Harmonic.SphericalExpansion
-import CliffordAnalysis.Harmonic.SphericalMonogenicSeries
-import CliffordAnalysis.Harmonic.DerivativeConvergence
+module
+
+public import CliffordAnalysis.Hardy.Boundary
+public import CliffordAnalysis.GeneralizedTaylor.EigenTaylor
+public import CliffordAnalysis.Spherical.Polyaxial.BiSphereSupBound
+public import CliffordAnalysis.Harmonic.SphericalExpansion
+public import CliffordAnalysis.Harmonic.SphericalMonogenicSeries
+public import CliffordAnalysis.Harmonic.DerivativeConvergence
 
 /-!
 # The polyaxial expansion of a monogenic function on a ball
@@ -24,7 +26,7 @@ Theorem 0.2.10. Here the double series `∑_{d, (k)} Π_{(k)} f_d` is shown to c
 locally uniformly instead:
 
 * `polyaxialSupConst_le` — the constant of the pointwise bound for `Π_{(k)}`
-  (`Spherical/BiSphereSupBound.lean`) grows like `(k₁ + k₂ + 2)^{a+b}`, through
+  (`Spherical/Polyaxial/BiSphereSupBound.lean`) grows like `(k₁ + k₂ + 2)^{a+b}`, through
   `dim H_j(n) ≤ (j + 1)ⁿ`.
 * `exists_eq_biSphereRadialPoint`, `norm_cliffordCoordinatesL2_polyaxialProjection_le` — every
   `x ∈ ℝ^{a+b}` is `(ρ₁ω₁, ρ₂ω₂)` with all `(ρ₁η₁, ρ₂η₂)` of norm `|x|`, so
@@ -45,6 +47,8 @@ Values are compared through their coordinates (`cliffordCoordinatesL2`), with th
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

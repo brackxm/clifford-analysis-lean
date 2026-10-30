@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.LaurentOrder
-import CliffordAnalysis.GeneralizedTaylor.LaurentOrderPolynomial
-import CliffordAnalysis.GeneralizedTaylor.SphereDegreeSpace
-import CliffordAnalysis.GeneralizedTaylor.LaurentSeriesCKSphere
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.LaurentOrder
+public import CliffordAnalysis.GeneralizedTaylor.LaurentOrderPolynomial
+public import CliffordAnalysis.GeneralizedTaylor.SphereDegreeSpace
+public import CliffordAnalysis.GeneralizedTaylor.LaurentSeriesCKSphere
 
 /-!
 # The terms of the generalized Laurent series are of order `k` in the `(x₀, x)` model
@@ -49,6 +51,8 @@ definition of `L_{l,k}`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

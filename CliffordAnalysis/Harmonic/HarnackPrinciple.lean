@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.Harnack
-import CliffordAnalysis.Harmonic.HarmonicConvergence
+module
+
+public import CliffordAnalysis.Harmonic.Harnack
+public import CliffordAnalysis.Harmonic.HarmonicConvergence
 
 /-!
 # Harnack's principle
@@ -18,6 +20,8 @@ Weierstrass' theorem (`Harmonic/HarmonicConvergence.lean`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

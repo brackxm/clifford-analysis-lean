@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.Basis
-import Mathlib.RingTheory.Artinian.Module
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.Basis
+public import Mathlib.RingTheory.Artinian.Module
 
 /-!
 # The coefficients of the generalized Taylor coefficient along a basis are real analytic
@@ -41,6 +43,8 @@ Values are compared through their coordinates.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -167,7 +171,7 @@ theorem contDiffOn_generalizedTaylorCoefficient (k : ℕ) (x : EuclideanPoint a)
     refine (euclideanSpaceEquiv (a + b)).symm.contDiff.comp (contDiff_pi.2 fun i => ?_)
     refine Fin.addCases (fun i => ?_) (fun j => ?_) i
     · simp only [Fin.append_left]; exact contDiff_const
-    · simp only [Fin.append_right]; exact contDiff_apply ℝ ℝ j
+    · simp only [Fin.append_right]; exact contDiff_apply ℝ (fun _ => ℝ) j
   have h := ((contDiffOn_iteratedDirDeriv isOpen_ball
     (contDiffOn_generalizedTaylorFunction_coord ha hb hΩ hf hD hB k s)
     (List.replicate k ((euclideanSpaceEquiv (a + b)).symm (Fin.append x 0)))).comp

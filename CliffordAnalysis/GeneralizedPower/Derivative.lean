@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.FueterSceGlobal
-import CliffordAnalysis.GeneralizedPower.Kelvin
-import CliffordAnalysis.Harmonic.WeightedAlmansi
-import CliffordAnalysis.CKSmooth.GeneralizedPowerPolynomial
+module
+
+public import CliffordAnalysis.GeneralizedPower.FueterSceGlobal
+public import CliffordAnalysis.GeneralizedPower.Kelvin
+public import CliffordAnalysis.Harmonic.WeightedAlmansi
+public import CliffordAnalysis.CKSmooth.GeneralizedPowerPolynomial
 
 /-!
 # The derivatives of the generalized powers
@@ -27,6 +29,8 @@ the source's `∂ₓ` acting on `(Iω)^α Pₖ` by the factors `G_k(α)`, read t
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

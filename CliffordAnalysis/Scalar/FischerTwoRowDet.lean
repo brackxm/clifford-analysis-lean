@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Scalar.FischerTwoRowRank
+module
+
+public import CliffordAnalysis.Scalar.FischerTwoRowRank
 
 /-!
 # The rank of a system of functions and of a two-row function by determinants
@@ -40,6 +42,8 @@ determinant polynomial itself.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -131,7 +135,7 @@ theorem exists_det_evalMatrix_ne_zero {m : ℕ} {Q : Fin m → MvPolynomial (Fin
   obtain ⟨p, hp⟩ := exists_linearIndependent_comp_of_le_finrank g (m := m)
     (by rw [hspan, finrank_top, Module.finrank_fin_fun])
   refine ⟨p, ?_⟩
-  have hu : IsUnit (evalMatrix Q p) := Matrix.linearIndependent_rows_iff_isUnit.mp hp
+  have hu : IsUnit (evalMatrix Q p) := Matrix.linearIndependent_row_iff_isUnit.mp hp
   exact ((Matrix.isUnit_iff_isUnit_det _).mp hu).ne_zero
 
 /-- Points with `|Q_β(ξ^(α))| ≠ 0` make `Q₁, …, Q_m` linearly independent: a vanishing

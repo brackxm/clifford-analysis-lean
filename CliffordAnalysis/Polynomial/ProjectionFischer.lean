@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.ProjectionStructure
+module
+
+public import CliffordAnalysis.Polynomial.ProjectionStructure
 
 /-!
 # Fischer compatibility of the homogeneous monogenic projection
@@ -12,6 +14,8 @@ import CliffordAnalysis.Polynomial.ProjectionStructure
 The degree-wise monogenic projector is exactly the leading (`s = 0`)
 monogenic coefficient in the classical homogeneous Fischer expansion.
 -/
+
+@[expose] public section
 
 noncomputable section
 

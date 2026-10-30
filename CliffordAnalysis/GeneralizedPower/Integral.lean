@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.CauchyTypeIntegral
-import CliffordAnalysis.GeneralizedPower.Kelvin
-import CliffordAnalysis.GeneralizedPower.PlaneWaveGlobal
-import CliffordAnalysis.GeneralizedPower.Derivative
-import CliffordAnalysis.FunctionTheory.ConjugateHarmonic
+module
+
+public import CliffordAnalysis.GeneralizedPower.CauchyTypeIntegral
+public import CliffordAnalysis.GeneralizedPower.Kelvin
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveGlobal
+public import CliffordAnalysis.GeneralizedPower.Derivative
+public import CliffordAnalysis.FunctionTheory.ConjugateHarmonic
 
 /-!
 # Integral representation of the generalized powers
@@ -48,6 +50,8 @@ from the representation, the derivative relations of the generalized powers
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

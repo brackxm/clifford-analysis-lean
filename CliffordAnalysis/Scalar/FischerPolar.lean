@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Scalar.FischerTheorem
+module
+
+public import CliffordAnalysis.Scalar.FischerTheorem
 
 /-!
 # Fischer's Satz 23: transposed polar processes are adjoint
@@ -23,6 +25,8 @@ coefficients are complex, with `f̄` in place of `f`; here they are real.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

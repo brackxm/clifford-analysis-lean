@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Uniqueness
+module
+
+public import CliffordAnalysis.CK.Uniqueness
 
 /-!
 # Degree-one Fueter variables
@@ -14,6 +16,8 @@ the degree-one Fueter variables. For the `i`th spatial coordinate their
 boundary value is `xᵢ`, and the CK equation gives the explicit polynomial
 `xᵢ - x₀ eᵢ`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

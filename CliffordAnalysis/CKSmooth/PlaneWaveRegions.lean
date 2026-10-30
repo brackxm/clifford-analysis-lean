@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.PlaneWavePolyOptimal
-import CliffordAnalysis.CKSmooth.GaussianCKExtension
-import CliffordAnalysis.CKSmooth.PlaneWaveCK
-import Mathlib.Analysis.Convex.Combination
+module
+
+public import CliffordAnalysis.CKSmooth.PlaneWavePolyOptimal
+public import CliffordAnalysis.CKSmooth.GaussianCKExtension
+public import CliffordAnalysis.CKSmooth.PlaneWaveCK
+public import Mathlib.Analysis.Convex.Combination
 
 /-!
 # The regions (A) and (B) as a cylinder and a pyramid, and `p(x, t)ᵏ = p(x, t)^{k⊙}`
@@ -54,6 +56,8 @@ library's coordinates `ℝ × EuclideanPoint n`, `tⱼ` the coordinates of `t`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.RightDirac
-import CliffordAnalysis.Polynomial.TwoSided
+module
+
+public import CliffordAnalysis.Smooth.RightDirac
+public import CliffordAnalysis.Polynomial.TwoSided
 
 /-!
 # Two-sided monogenic functions, locally
@@ -34,6 +36,8 @@ layer through realization.
 As in the polynomial case: no decomposition, dimension count or basis for the two-sided
 functions.  The definition and its invariances, so that later work has a name to attach to.
 -/
+
+@[expose] public section
 
 noncomputable section
 

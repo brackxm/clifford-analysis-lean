@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Gegenbauer.GeneratingFunction
+module
+
+public import CliffordAnalysis.Gegenbauer.GeneratingFunction
 
 /-!
 # `C_k^μ(1)` from the generating function
@@ -14,6 +16,8 @@ generating function of `Gegenbauer/GeneratingFunction.lean` is `(1 − 2z + z²)
 whose Taylor coefficients are mathlib's binomial ones, and power-series coefficients at `0` are
 unique.  It checks the generating function against a value computed without it.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.MonogenicMeanValue
-import CliffordAnalysis.Harmonic.HarmonicConvergence
+module
+
+public import CliffordAnalysis.Harmonic.MonogenicMeanValue
+public import CliffordAnalysis.Harmonic.HarmonicConvergence
 
 /-!
 # Locally integrable convergence of harmonic functions is locally uniform
@@ -21,6 +23,8 @@ the limit has `D g = 0` (`exists_smoothDirac_tendstoLocallyUniformlyOn_of_sq`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

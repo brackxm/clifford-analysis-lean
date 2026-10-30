@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.CauchyKernelTerms
-import CliffordAnalysis.FunctionTheory.LaurentKernelEstimate
-import CliffordAnalysis.Harmonic.SphericalTransformIntegral
+module
+
+public import CliffordAnalysis.FunctionTheory.CauchyKernelTerms
+public import CliffordAnalysis.FunctionTheory.LaurentKernelEstimate
+public import CliffordAnalysis.Harmonic.SphericalTransformIntegral
 
 /-!
 # The expansions (13.1) and (13.3) of the spherical kernel
@@ -73,6 +75,8 @@ form here is through `C^{(m+1)/2}` of the monogenic reproducing kernel, not thro
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

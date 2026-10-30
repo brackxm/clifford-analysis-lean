@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.FueterScePositivePower
+module
+
+public import CliffordAnalysis.GeneralizedPower.FueterScePositivePower
 
 /-!
 # The plane wave decomposition of the monogenic monomials of negative order
@@ -27,6 +29,8 @@ intrinsic function being real on the real axis (`im_iteratedDeriv_eq_zero_of_int
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -159,7 +163,28 @@ theorem im_iteratedDeriv_eq_zero_of_intrinsic {f : ℂ → ℂ} {D : Set ℂ} (h
         (Filter.eventually_of_mem (hO.mem_nhds ht) fun y hy => ih hy)
     exact h2.unique h3
 
-/-- **The plane wave form of the Fueter–Sce map** [DDG23, Theorem 5.3, p. 15], `n = 2m + 1`: for
+/-- **The derivatives of the real restriction**: for `F` holomorphic on an open `D`,
+`∂ʲ [Re F|_ℝ](t) = Re F⁽ʲ⁾(t)` at the real points of `D`. -/
+theorem iteratedDeriv_re_ofReal {F : ℂ → ℂ} {D : Set ℂ} (hD : IsOpen D)
+    (hF : DifferentiableOn ℂ F D) (k : ℕ) {t : ℝ} (ht : (t : ℂ) ∈ D) :
+    iteratedDeriv k (fun s : ℝ => (F s).re) t = (iteratedDeriv k F t).re := by
+  have han : AnalyticOnNhd ℂ F D := hF.analyticOnNhd hD
+  have hO : IsOpen {y : ℝ | (y : ℂ) ∈ D} := hD.preimage Complex.continuous_ofReal
+  induction k generalizing t with
+  | zero => simp
+  | succ k ih =>
+    rw [iteratedDeriv_succ, iteratedDeriv_succ]
+    have hG : DifferentiableAt ℂ (iteratedDeriv k F) t := by
+      have := han.iterated_deriv k
+      rw [← iteratedDeriv_eq_iterate] at this
+      exact (this _ ht).differentiableAt
+    have hev : iteratedDeriv k (fun s : ℝ => (F s).re) =ᶠ[𝓝 t]
+        fun s : ℝ => (iteratedDeriv k F s).re :=
+      Filter.eventually_of_mem (hO.mem_nhds ht) fun y hy => ih hy
+    rw [hev.deriv_eq]
+    exact hG.hasDerivAt.real_of_complex.deriv
+
+/-- **The plane wave form of the Fueter–Sce map** [DDG23, Theorem 5.3, p. 16], `n = 2m + 1`: for
 `f` holomorphic on an open `D` with `f(z̄) = f(z)‾`, near every real point `t₀` of `D`,
 `γ_m ∫ ψ_ω(f⁽²ᵐ⁾(x₀ − i⟨x, ω⟩)) dσ(ω) = σ(S^{n−1}) Δᵐ [f(x₀ + x)]`, in coordinates, with
 `ψ_ω(f⁽²ᵐ⁾(x₀ − i⟨x, ω⟩)) = f⁽²ᵐ⁾(x₀ + ⟨x, ω⟩ ω)`. -/

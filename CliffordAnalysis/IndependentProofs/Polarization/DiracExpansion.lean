@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.IndependentProofs.Polarization.FueterContextRelabel
+module
+
+public import CliffordAnalysis.IndependentProofs.Polarization.FueterContextRelabel
 
 /-!
 # The positional expansion of the Dirac operator on a Fueter word
@@ -73,6 +75,8 @@ is proved by `cons` induction directly against `ckGeneratorCommutator_ckFueterWo
 `ckGeneratorCommutator_ckFueterWordProduct_expansion` is kept because it is what audit part 8
 records as promised-but-never-written at `CK/Symmetrized.lean`, and it stands on that merit.
 -/
+
+@[expose] public section
 
 noncomputable section
 

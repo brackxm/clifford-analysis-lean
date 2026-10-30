@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.HarmonicConvergence
+module
+
+public import CliffordAnalysis.Harmonic.HarmonicConvergence
 
 /-!
 # The gradient estimate and Liouville's theorem
@@ -23,6 +25,8 @@ also for monogenic functions (`eq_const_of_smoothDirac_eq_zero_of_isLittleO`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

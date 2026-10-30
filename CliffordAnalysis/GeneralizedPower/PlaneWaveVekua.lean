@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.PolarAxialMonogenic
-import CliffordAnalysis.CKSmooth.PlaneWaveFunkHecke
-import CliffordAnalysis.GeneralizedPower.PlaneWaveGlobal
+module
+
+public import CliffordAnalysis.Axial.PolarAxialMonogenic
+public import CliffordAnalysis.CKSmooth.PlaneWaveFunkHecke
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveGlobal
 
 /-!
 # Monogenic plane-wave integrals solve the Vekua system
@@ -36,6 +38,8 @@ granted, is derived from that of the integral (`contDiffOn_of_eqOn_axialPolarMul
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

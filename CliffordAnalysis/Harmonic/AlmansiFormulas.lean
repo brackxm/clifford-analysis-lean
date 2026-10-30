@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.HarmonicMonogenicSplit
-import CliffordAnalysis.Harmonic.PolyharmonicAlmansi
+module
+
+public import CliffordAnalysis.Harmonic.HarmonicMonogenicSplit
+public import CliffordAnalysis.Harmonic.PolyharmonicAlmansi
 
 /-!
 # The formulas for the Almansi components
@@ -24,7 +26,8 @@ integral `J_p` of `Harmonic/StarLikeAlmansi.lean` (`I_s = J_{2s−1}`):
 * `almansiConst`, `almansiQ` — `c_k` and `Q_k`, so `Q_0 = I` and `Q_1 = −½ I_{n/2}`.
 * `smoothDirac_iterate_posPow_almansiQ` — **`D^k x^k Q_k g = g`** for `g` monogenic (Lemma 3.3).
 * `almansiQ_smoothDirac_iterate_posPow` — **`Q_k D^k x^k g = g`** for `g` monogenic: `Q_k` inverts
-  `D^k x^k` on both sides.
+  `D^k x^k` on both sides, so `Q_k` maps the monogenic functions onto themselves (`exists_almansiQ_eqOn`,
+  [MR02, (15)]).
 * `almansiQ_smoothDirac_iterate_sum` — `Q_k D^k (∑_{j≤k} xʲ g_j) = g_k`.
 * `almansiProj`, `almansiRest`, `almansiPart` — `I − xʲ Q_j D^j`, the products in (4), and the
   right-hand sides of (4), indexed from `0`: `almansiPart n k j f` is the source's `f_{j+1}`.
@@ -51,6 +54,8 @@ integrals in `rayProduct` are composed in the source's order, `I_{n/2}` outermos
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -119,7 +124,7 @@ theorem smul_rayProduct_add_smoothEuler (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ
     rw [ih (hf.rayIntegral hΩo hΩ _)]
     refine rayProduct_congr hΩ j (fun z hz => ?_) hy
     rw [smoothEuler_rayIntegral hΩo hΩ hf _ hz,
-      ← rayIntegral_smul_add hΩ hf.continuousOn (continuousOn_smoothEuler hΩo hf) s _ hz]
+      ← rayIntegral_smul_add hΩ hf.continuousOn (continuousOn_smoothEuler hΩo (hf.cliffordContDiffOn 1)) s _ hz]
 
 /-! ### The operators `Q_k` -/
 
@@ -306,6 +311,19 @@ theorem almansiQ_smoothDirac_iterate_posPow (hn : 0 < n) (hΩo : IsOpen Ω) (hΩ
   have h0 := eqOn_zero_of_sum_posPow hn hΩo hΩ (k + 1) hreg hsum k (by omega) y hy
   rw [hg''k] at h0
   exact (add_neg_eq_zero.1 h0)
+
+/-- **`Q_k H₁ = H₁`** [MR02, (15), p. 1547]: on a star-like open `Ω`, `n ≥ 1`, `Q_k` maps the
+monogenic functions onto themselves, `g = Q_k f` for the monogenic `f = D^k xᵏ g`
+(`almansiQ_smoothDirac_iterate_posPow`, `smoothDirac_iterate_posPow`). -/
+theorem exists_almansiQ_eqOn (hn : 0 < n) (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω) (k : ℕ)
+    (g : EuclideanPoint n → EuclideanCliffordAlgebra n) (hg : CliffordSmoothOn g Ω)
+    (hgD : ∀ y ∈ Ω, smoothDirac g y = 0) :
+    ∃ f : EuclideanPoint n → EuclideanCliffordAlgebra n, CliffordSmoothOn f Ω ∧
+      (∀ y ∈ Ω, smoothDirac f y = 0) ∧ EqOn (almansiQ n k f) g Ω :=
+  ⟨smoothDirac^[k] (posPow k g), (hg.posPow k).smoothDirac_iterate hΩo k, fun y hy => by
+    rw [← Function.iterate_succ_apply' smoothDirac]
+    exact smoothDirac_iterate_posPow hΩo k hg hgD y hy,
+    almansiQ_smoothDirac_iterate_posPow hn hΩo hΩ k hg hgD⟩
 
 /-- **`Q_k D^k (∑_{j≤k} xʲ g_j) = g_k`** for `g_j` monogenic on a star-like `Ω`, `n ≥ 1`: the lower
 terms are annihilated by `D^k`. -/

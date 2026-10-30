@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.Exponential
+module
+
+public import CliffordAnalysis.CKSmooth.Exponential
 
 /-!
 # The lower and upper parts of the conjugate exponential function
@@ -23,6 +25,8 @@ For `t ≠ 0` both parts are right entire (`smoothCKRightDirac_cliffordExpConjUp
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

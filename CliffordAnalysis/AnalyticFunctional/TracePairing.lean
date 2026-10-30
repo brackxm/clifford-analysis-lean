@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.TraceBound
+module
+
+public import CliffordAnalysis.AnalyticFunctional.TraceBound
 
 /-!
 # The pairing of `ML²` through the traces, and the ball pairing in polar coordinates
@@ -51,6 +53,8 @@ integrable on the ball, monogenic or not.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

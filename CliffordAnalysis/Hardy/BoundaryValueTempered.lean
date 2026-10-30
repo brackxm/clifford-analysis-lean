@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Hardy.BoundaryValueContinuity
-import CliffordAnalysis.Harmonic.DiracSolvabilityGrowth
+module
+
+public import CliffordAnalysis.Hardy.BoundaryValueContinuity
+public import CliffordAnalysis.Harmonic.DiracSolvabilityGrowth
 
 /-!
 # Tempered boundary values of monogenic functions of weak slow growth
@@ -44,6 +46,8 @@ first choice for this item, rests on [BDS82, 5.6 (ii)] (a stereographic transfer
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

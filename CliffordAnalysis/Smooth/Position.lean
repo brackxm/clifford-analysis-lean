@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.Local
-import Mathlib.Analysis.Calculus.Deriv.Prod
+module
+
+public import CliffordAnalysis.Smooth.Local
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 
 /-!
 # The position operator on smooth functions, and `Δ(x f) = 2 D f + x Δ f`
@@ -29,6 +31,8 @@ at any point where both factors are differentiable in coordinates; the linear-le
 `smoothPartial_linearMul_apply` is the corollary the position operator `X f (x) = x · f(x)`
 needs.
 -/
+
+@[expose] public section
 
 noncomputable section
 

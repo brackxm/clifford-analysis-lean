@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.BasisSlice
-import CliffordAnalysis.GeneralizedTaylor.AxisPolynomial
-import CliffordAnalysis.Spherical.SeparatelyMonogenicBasis
-import CliffordAnalysis.Spherical.PolyaxialHilbertSum
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.BasisSlice
+public import CliffordAnalysis.GeneralizedTaylor.AxisPolynomial
+public import CliffordAnalysis.Spherical.Polyaxial.SeparatelyMonogenicBasis
+public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialHilbertSum
 
 /-!
 # `Π(k)` acts for `y` fixed, and its degrees are orthogonal on the spheres `{(ρω, y)}`
@@ -42,6 +44,8 @@ Gaussian pairing on `ℝ^{a+b}`. The integral is Clifford-valued, in coordinates
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

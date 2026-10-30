@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.PlaneWave
-import CliffordAnalysis.Spherical.MonogenicFunkHecke
+module
+
+public import CliffordAnalysis.CKSmooth.PlaneWave
+public import CliffordAnalysis.Spherical.MonogenicFunkHecke
 
 /-!
 # Plane-wave integrals against spherical monogenics are axial
@@ -19,6 +21,8 @@ an axial function `(A + ξ B) P_k(ξ)` with the Funk–Hecke constants `A`, `B`
 formulas for `P_k` and `ω P_k` (`Spherical/MonogenicFunkHecke.lean`), applied to the real and
 imaginary parts of `f`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

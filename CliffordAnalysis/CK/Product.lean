@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.FueterMonomial
-import Mathlib.RingTheory.TensorProduct.Basic
+module
+
+public import CliffordAnalysis.CK.FueterMonomial
+public import Mathlib.RingTheory.TensorProduct.Basic
 
 /-!
 # CK/Fueter product
@@ -26,6 +28,8 @@ in the book's normalization `V_α = CK(x^α/α!)` with right coefficients
 (`CliffordAnalysis/CK/ProductExpansion.lean`); in the form above and the algebra isomorphism
 `ckExtensionAlgEquiv` it is not in [BDS82].
 -/
+
+@[expose] public section
 
 noncomputable section
 

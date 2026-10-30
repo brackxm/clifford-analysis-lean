@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Analysis.ParametricSmooth
-import CliffordAnalysis.Harmonic.MonogenicSpace
-import CliffordAnalysis.Smooth.Euler
-import Mathlib.MeasureTheory.Constructions.UnitInterval
+module
+
+public import CliffordAnalysis.Analysis.ParametricSmooth
+public import CliffordAnalysis.Harmonic.MonogenicSpace
+public import CliffordAnalysis.Smooth.Euler
+public import Mathlib.MeasureTheory.Constructions.UnitInterval
 
 /-!
 # Almansi's theorem for `D^k` on star-like domains
@@ -31,6 +33,13 @@ differentiated under the integral (`hasFDerivAt_rayIntegral`), so
   `(s + E) J_p f = f` (`rayIntegral_smul_add_smoothEuler`, `smul_rayIntegral_add_smoothEuler`;
   [MR02, Lemma 3.1]).
 
+These need only `f ∈ C¹(Ω)` (the `_of_cliffordContDiffOn` forms), and only the segment `[0, x]`
+in `Ω`: on the open star-like set `{y : [0, y] ⊆ Ω}` (`isOpen_setOf_segment_subset`, the tube
+lemma) they give [MR02, Lemma 3.1 and (14)] at `x` as the source states them
+(`rayIntegral_smul_add_smoothEuler_of_segment_subset`, `rayIntegral_smoothDirac_of_segment_subset`).
+[MR02, Lemma 3.2], `D R_s = R_{s+1} D` for `R_s = s + E`, is `[E, D] = −D` for `f ∈ C²(Ω)`
+(`smoothDirac_smul_add_smoothEuler`).
+
 For `h` monogenic, `D x + x D = −2E − n` and `[E, x] = x` give `D(x^{2m} h) = −2m x^{2m−1} h` and
 `D(x^{2m+1} h) = −x^{2m}(n + 2m + 2E) h` (`smoothDirac_posPow_succ`). The source inverts
 `D^k x^k` on monogenic functions at once, `D^k x^k Q_k = I` with `Q_k` a product of `I_s`
@@ -42,6 +51,8 @@ which gives existence by induction on `k`. Uniqueness: `D` of `∑ xʲ g_j` is
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -127,7 +138,7 @@ theorem CliffordSmoothOn.rayIntegral (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 
 
 /-- **Differentiation under the ray integral**: `d(J_p f)(x) = ∫ 2uᵖ df(u² x) ∘ (u² ·) du`. -/
 theorem hasFDerivAt_rayIntegral (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
-    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmoothOn f Ω) (p : ℕ)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiffOn 1 f Ω) (p : ℕ)
     {x : EuclideanPoint n} (hx : x ∈ Ω) :
     HasFDerivAt (cliffordCoordinates (rayIntegral p f))
       (∫ u : I, (2 * (u : ℝ) ^ p) • ((fderiv ℝ (cliffordCoordinates f) ((u : ℝ) ^ 2 • x)).comp
@@ -159,13 +170,13 @@ theorem hasFDerivAt_rayIntegral (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
     exact (h1.comp y h2).const_smul (2 * (u : ℝ) ^ p)
 
 theorem differentiableAt_rayIntegral (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
-    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmoothOn f Ω) (p : ℕ)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiffOn 1 f Ω) (p : ℕ)
     {x : EuclideanPoint n} (hx : x ∈ Ω) :
     DifferentiableAt ℝ (cliffordCoordinates (rayIntegral p f)) x :=
   (hasFDerivAt_rayIntegral hΩo hΩ hf p hx).differentiableAt
 
 theorem integrable_rayIntegral_fderiv (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
-    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmoothOn f Ω) (p : ℕ)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiffOn 1 f Ω) (p : ℕ)
     {x : EuclideanPoint n} (hx : x ∈ Ω) :
     Integrable fun u : I => (2 * (u : ℝ) ^ p) •
       ((fderiv ℝ (cliffordCoordinates f) ((u : ℝ) ^ 2 • x)).comp
@@ -177,8 +188,8 @@ theorem integrable_rayIntegral_fderiv (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0
   exact (hdf.comp_continuous (by fun_prop) fun u => starConvex_sq_smul_mem hΩ hx u).clm_comp (by fun_prop)
 
 /-- **`∂ᵢ J_p f = J_{p+2} ∂ᵢ f`**. -/
-theorem smoothPartial_rayIntegral (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
-    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmoothOn f Ω) (p : ℕ)
+theorem smoothPartial_rayIntegral_of_cliffordContDiffOn (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiffOn 1 f Ω) (p : ℕ)
     (i : Fin n) {x : EuclideanPoint n} (hx : x ∈ Ω) :
     smoothPartial i (rayIntegral p f) x = rayIntegral (p + 2) (smoothPartial i f) x := by
   apply (euclideanCliffordCoordinateEquiv n).injective
@@ -197,8 +208,8 @@ theorem smoothPartial_rayIntegral (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
   ring
 
 /-- **`E J_p f = J_p E f`**. -/
-theorem smoothEuler_rayIntegral (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
-    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmoothOn f Ω) (p : ℕ)
+theorem smoothEuler_rayIntegral_of_cliffordContDiffOn (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiffOn 1 f Ω) (p : ℕ)
     {x : EuclideanPoint n} (hx : x ∈ Ω) :
     smoothEuler (rayIntegral p f) x = rayIntegral p (smoothEuler f) x := by
   apply (euclideanCliffordCoordinateEquiv n).injective
@@ -230,6 +241,16 @@ theorem rayIntegral_smul_add (hΩ : StarConvex ℝ 0 Ω)
   simp only [cliffordCoordinates_apply, map_add, map_smul, smul_add]
   rw [smul_comm]
 
+/-- `J_p (c f) = c J_p f`, at every point. -/
+theorem rayIntegral_const_smul (c : ℝ) (p : ℕ) (f : EuclideanPoint n → EuclideanCliffordAlgebra n)
+    (x : EuclideanPoint n) : rayIntegral p (fun y => c • f y) x = c • rayIntegral p f x := by
+  unfold rayIntegral
+  rw [← LinearEquiv.map_smul, ← integral_smul]
+  congr 1
+  refine integral_congr_ae (Eventually.of_forall fun u => ?_)
+  simp only [cliffordCoordinates_apply, map_smul]
+  exact smul_comm _ _ _
+
 /-- `J_p` commutes with left multiplications. -/
 theorem rayIntegral_sum_clifford_smul (hΩ : StarConvex ℝ 0 Ω) {ι : Type*} (t : Finset ι)
     (a : ι → EuclideanCliffordAlgebra n) {g : ι → EuclideanPoint n → EuclideanCliffordAlgebra n}
@@ -258,22 +279,33 @@ theorem rayIntegral_sum_clifford_smul (hΩ : StarConvex ℝ 0 Ω) {ι : Type*} (
         rw [hL, ← cliffordCoordinates_apply, cliffordCoordinates_rayIntegral,
           ContinuousLinearMap.integral_comp_comm _ (integrable_rayIntegrand hΩ (hg i) p hx)]
 
+/-- The coordinate derivatives of a `C¹` function on an open set are continuous there. -/
+theorem continuousOn_smoothPartial_of_cliffordContDiffOn (hΩo : IsOpen Ω)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiffOn 1 f Ω) (i : Fin n) :
+    ContinuousOn (cliffordCoordinates (smoothPartial i f)) Ω := by
+  have hdf : ContinuousOn (fderiv ℝ (cliffordCoordinates f)) Ω :=
+    hf.continuousOn_fderiv_of_isOpen hΩo (by simp)
+  refine (hdf.clm_apply (continuousOn_const (c := standardBasisVector i))).congr fun y hy => ?_
+  exact cliffordCoordinates_smoothPartial_apply i f y
+    ((hf.contDiffAt (hΩo.mem_nhds hy)).differentiableAt (by simp))
+
 /-- **`D J_p f = J_{p+2} D f`**: the Dirac operator passes through the ray integral, raising the
 weight ([MR02, (14), p. 1547], `I_{s+1} D = D I_s`). -/
-theorem smoothDirac_rayIntegral (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
-    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmoothOn f Ω) (p : ℕ)
+theorem smoothDirac_rayIntegral_of_cliffordContDiffOn (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiffOn 1 f Ω) (p : ℕ)
     {x : EuclideanPoint n} (hx : x ∈ Ω) :
     smoothDirac (rayIntegral p f) x = rayIntegral (p + 2) (smoothDirac f) x := by
   rw [show smoothDirac f = fun y => ∑ i, ιₙ (standardBasisVector i) • smoothPartial i f y from rfl,
     show smoothDirac (rayIntegral p f) x =
       ∑ i, ιₙ (standardBasisVector i) • smoothPartial i (rayIntegral p f) x from rfl,
     rayIntegral_sum_clifford_smul hΩ _ _
-    (fun i => (hf.smoothPartial hΩo i).continuousOn) _ hx]
-  exact Finset.sum_congr rfl fun i _ => by rw [smoothPartial_rayIntegral hΩo hΩ hf p i hx]
+    (fun i => continuousOn_smoothPartial_of_cliffordContDiffOn hΩo hf i) _ hx]
+  exact Finset.sum_congr rfl fun i _ => by
+    rw [smoothPartial_rayIntegral_of_cliffordContDiffOn hΩo hΩ hf p i hx]
 
-/-- The Euler operator of a function smooth on an open set is continuous there. -/
+/-- The Euler operator of a function `C¹` on an open set is continuous there. -/
 theorem continuousOn_smoothEuler (hΩo : IsOpen Ω) {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
-    (hf : CliffordSmoothOn f Ω) : ContinuousOn (cliffordCoordinates (smoothEuler f)) Ω := by
+    (hf : CliffordContDiffOn 1 f Ω) : ContinuousOn (cliffordCoordinates (smoothEuler f)) Ω := by
   have hdf : ContinuousOn (fderiv ℝ (cliffordCoordinates f)) Ω :=
     hf.continuousOn_fderiv_of_isOpen hΩo (by simp)
   refine (hdf.clm_apply continuousOn_id).congr fun y hy => ?_
@@ -283,8 +315,8 @@ theorem continuousOn_smoothEuler (hΩo : IsOpen Ω) {f : EuclideanPoint n → Eu
 
 /-- **`J_p (s + E) f = f`**, `s = (p + 1)/2`: the fundamental theorem of calculus for
 `u ↦ u^{p+1} f(u² x)` ([MR02, Lemma 3.1, p. 1546], `I_s R_s = I`). -/
-theorem rayIntegral_smul_add_smoothEuler (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
-    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmoothOn f Ω) (p : ℕ)
+theorem rayIntegral_smul_add_smoothEuler_of_cliffordContDiffOn (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiffOn 1 f Ω) (p : ℕ)
     {x : EuclideanPoint n} (hx : x ∈ Ω) :
     rayIntegral p (fun y => (((p : ℝ) + 1) / 2) • f y + smoothEuler f y) x = f x := by
   apply (euclideanCliffordCoordinateEquiv n).injective
@@ -323,12 +355,128 @@ theorem rayIntegral_smul_add_smoothEuler (hΩo : IsOpen Ω) (hΩ : StarConvex �
   simp [cliffordCoordinates_apply]
 
 /-- **`(s + E) J_p f = f`**, `s = (p + 1)/2` ([MR02, Lemma 3.1, p. 1546], `R_s I_s = I`). -/
+theorem smul_rayIntegral_add_smoothEuler_of_cliffordContDiffOn (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiffOn 1 f Ω) (p : ℕ)
+    {x : EuclideanPoint n} (hx : x ∈ Ω) :
+    (((p : ℝ) + 1) / 2) • rayIntegral p f x + smoothEuler (rayIntegral p f) x = f x := by
+  rw [smoothEuler_rayIntegral_of_cliffordContDiffOn hΩo hΩ hf p hx, ← rayIntegral_smul_add hΩ
+    hf.continuousOn (continuousOn_smoothEuler hΩo hf) _ p hx,
+    rayIntegral_smul_add_smoothEuler_of_cliffordContDiffOn hΩo hΩ hf p hx]
+
+/-- `∂ᵢ J_p f = J_{p+2} ∂ᵢ f`, `f` smooth. -/
+theorem smoothPartial_rayIntegral (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmoothOn f Ω) (p : ℕ)
+    (i : Fin n) {x : EuclideanPoint n} (hx : x ∈ Ω) :
+    smoothPartial i (rayIntegral p f) x = rayIntegral (p + 2) (smoothPartial i f) x :=
+  smoothPartial_rayIntegral_of_cliffordContDiffOn hΩo hΩ (hf.cliffordContDiffOn 1) p i hx
+
+/-- `E J_p f = J_p E f`, `f` smooth. -/
+theorem smoothEuler_rayIntegral (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmoothOn f Ω) (p : ℕ)
+    {x : EuclideanPoint n} (hx : x ∈ Ω) :
+    smoothEuler (rayIntegral p f) x = rayIntegral p (smoothEuler f) x :=
+  smoothEuler_rayIntegral_of_cliffordContDiffOn hΩo hΩ (hf.cliffordContDiffOn 1) p hx
+
+/-- `D J_p f = J_{p+2} D f`, `f` smooth ([MR02, (14), p. 1547]). -/
+theorem smoothDirac_rayIntegral (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmoothOn f Ω) (p : ℕ)
+    {x : EuclideanPoint n} (hx : x ∈ Ω) :
+    smoothDirac (rayIntegral p f) x = rayIntegral (p + 2) (smoothDirac f) x :=
+  smoothDirac_rayIntegral_of_cliffordContDiffOn hΩo hΩ (hf.cliffordContDiffOn 1) p hx
+
+/-- `J_p (s + E) f = f`, `f` smooth ([MR02, Lemma 3.1, p. 1546]). -/
+theorem rayIntegral_smul_add_smoothEuler (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmoothOn f Ω) (p : ℕ)
+    {x : EuclideanPoint n} (hx : x ∈ Ω) :
+    rayIntegral p (fun y => (((p : ℝ) + 1) / 2) • f y + smoothEuler f y) x = f x :=
+  rayIntegral_smul_add_smoothEuler_of_cliffordContDiffOn hΩo hΩ (hf.cliffordContDiffOn 1) p hx
+
+/-- `(s + E) J_p f = f`, `f` smooth ([MR02, Lemma 3.1, p. 1546]). -/
 theorem smul_rayIntegral_add_smoothEuler (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
     {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordSmoothOn f Ω) (p : ℕ)
     {x : EuclideanPoint n} (hx : x ∈ Ω) :
-    (((p : ℝ) + 1) / 2) • rayIntegral p f x + smoothEuler (rayIntegral p f) x = f x := by
-  rw [smoothEuler_rayIntegral hΩo hΩ hf p hx, ← rayIntegral_smul_add hΩ hf.continuousOn
-    (continuousOn_smoothEuler hΩo hf) _ p hx, rayIntegral_smul_add_smoothEuler hΩo hΩ hf p hx]
+    (((p : ℝ) + 1) / 2) • rayIntegral p f x + smoothEuler (rayIntegral p f) x = f x :=
+  smul_rayIntegral_add_smoothEuler_of_cliffordContDiffOn hΩo hΩ (hf.cliffordContDiffOn 1) p hx
+
+/-! ### Along one segment, at `C¹` and `C²`: [MR02, Lemmas 3.1–3.2 and (14)] -/
+
+/-- `[0, y] ⊆ Ω` iff `t y ∈ Ω` for `t ∈ [0, 1]`. -/
+theorem segment_zero_subset_iff {y : EuclideanPoint n} :
+    segment ℝ 0 y ⊆ Ω ↔ ∀ t ∈ Icc (0 : ℝ) 1, t • y ∈ Ω := by
+  simp only [segment_eq_image, smul_zero, zero_add, image_subset_iff]
+  exact Iff.rfl
+
+/-- The points `y` with `[0, y] ⊆ Ω` form an open set when `Ω` is open: the tube lemma over the
+compact `[0, 1]`. -/
+theorem isOpen_setOf_segment_subset (hΩo : IsOpen Ω) :
+    IsOpen {y : EuclideanPoint n | segment ℝ 0 y ⊆ Ω} := by
+  simp_rw [segment_zero_subset_iff]
+  refine isOpen_iff_mem_nhds.2 fun y hy => ?_
+  exact isCompact_Icc.eventually_forall_of_forall_eventually fun t ht =>
+    ((continuous_snd.smul continuous_fst).continuousAt (x := (y, t))).preimage_mem_nhds
+      (hΩo.mem_nhds (hy t ht))
+
+/-- The points `y` with `[0, y] ⊆ Ω` form a set star-like with centre `0`. -/
+theorem starConvex_setOf_segment_subset :
+    StarConvex ℝ 0 {y : EuclideanPoint n | segment ℝ 0 y ⊆ Ω} := by
+  intro y hy a b ha hb hab
+  simp only [mem_ofPred_eq, smul_zero, zero_add, segment_zero_subset_iff] at hy ⊢
+  intro t ht
+  rw [smul_smul]
+  exact hy _ ⟨mul_nonneg ht.1 hb, by nlinarith [ht.1, ht.2]⟩
+
+theorem setOf_segment_subset_subset : {y : EuclideanPoint n | segment ℝ 0 y ⊆ Ω} ⊆ Ω :=
+  fun y hy => hy (right_mem_segment ℝ 0 y)
+
+/-- **[MR02, Lemma 3.1], p. 1546**, for `s = (p + 1)/2`: if `Ω ⊇ [0, x]` is open and `f ∈ C¹(Ω)`,
+then `f(x) = I_s R_s f(x) = R_s I_s f(x)`, `R_s = s + E`: the lemmas on the star-like
+`{y : [0, y] ⊆ Ω}`. -/
+theorem rayIntegral_smul_add_smoothEuler_of_segment_subset (hΩo : IsOpen Ω) {x : EuclideanPoint n}
+    (hx : segment ℝ 0 x ⊆ Ω) {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hf : CliffordContDiffOn 1 f Ω) (p : ℕ) :
+    rayIntegral p (fun y => (((p : ℝ) + 1) / 2) • f y + smoothEuler f y) x = f x ∧
+      (((p : ℝ) + 1) / 2) • rayIntegral p f x + smoothEuler (rayIntegral p f) x = f x :=
+  ⟨rayIntegral_smul_add_smoothEuler_of_cliffordContDiffOn (isOpen_setOf_segment_subset hΩo)
+      starConvex_setOf_segment_subset (hf.mono setOf_segment_subset_subset) p hx,
+    smul_rayIntegral_add_smoothEuler_of_cliffordContDiffOn (isOpen_setOf_segment_subset hΩo)
+      starConvex_setOf_segment_subset (hf.mono setOf_segment_subset_subset) p hx⟩
+
+/-- **[MR02, (14)], p. 1547**, for `s = (p + 1)/2`: if `Ω ⊇ [0, x]` is open and `f ∈ C¹(Ω)`, then
+`I_{s+1} D f(x) = D I_s f(x)`. -/
+theorem rayIntegral_smoothDirac_of_segment_subset (hΩo : IsOpen Ω) {x : EuclideanPoint n}
+    (hx : segment ℝ 0 x ⊆ Ω) {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hf : CliffordContDiffOn 1 f Ω) (p : ℕ) :
+    rayIntegral (p + 2) (smoothDirac f) x = smoothDirac (rayIntegral p f) x :=
+  (smoothDirac_rayIntegral_of_cliffordContDiffOn (isOpen_setOf_segment_subset hΩo)
+    starConvex_setOf_segment_subset (hf.mono setOf_segment_subset_subset) p hx).symm
+
+/-- **[MR02, Lemma 3.2, (13)], p. 1547**: `D R_s f = R_{s+1} D f`, `R_s = s + E`, for `f` `C²` on an
+open `Ω` — from `[E, D] = −D` (`CliffordContDiffOn.smoothEuler_smoothDirac_eqOn`). -/
+theorem smoothDirac_smul_add_smoothEuler (hΩo : IsOpen Ω)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiffOn 2 f Ω) (s : ℝ)
+    {x : EuclideanPoint n} (hx : x ∈ Ω) :
+    smoothDirac (fun y => s • f y + smoothEuler f y) x =
+      (s + 1) • smoothDirac f x + smoothEuler (smoothDirac f) x := by
+  obtain ⟨g, hg, hfg⟩ := hf.exists_cliffordContDiff_eventuallyEq hΩo hx
+  have hR : (fun y => s • f y + smoothEuler f y) =ᶠ[𝓝 x] fun y => s • g y + smoothEuler g y := by
+    filter_upwards [Filter.Eventually.eventually_nhds hfg] with y hy
+    rw [Filter.EventuallyEq.eq_of_nhds hy, smoothEuler_congr_of_eventuallyEq hy]
+  have hD : smoothDirac f =ᶠ[𝓝 x] smoothDirac g := by
+    filter_upwards [Filter.Eventually.eventually_nhds hfg] with y hy
+    exact smoothDirac_congr_of_eventuallyEq hy
+  have hg1 : DifferentiableAt ℝ (cliffordCoordinates g) x :=
+    (show ContDiff ℝ 2 (cliffordCoordinates g) from hg).differentiable (by simp) x
+  have hE1 : DifferentiableAt ℝ (cliffordCoordinates (smoothEuler g)) x :=
+    (show ContDiff ℝ 1 (cliffordCoordinates (smoothEuler g)) from
+      CliffordContDiff.smoothEuler (k := 1) hg).differentiable (by simp) x
+  have hsg : DifferentiableAt ℝ (cliffordCoordinates fun y => s • g y) x := by
+    have : cliffordCoordinates (fun y => s • g y) = s • cliffordCoordinates g := by
+      funext y; simp [cliffordCoordinates_apply]
+    rw [this]; exact hg1.const_smul s
+  rw [smoothDirac_congr_of_eventuallyEq hR, smoothDirac_add_apply hsg hE1,
+    smoothDirac_const_smul_apply hg1, smoothEuler_congr_of_eventuallyEq hD,
+    smoothDirac_congr_of_eventuallyEq hfg, smoothEuler_smoothDirac_of_cliffordContDiff hg x]
+  module
 
 /-! ### `D` on `xʲ h`, `h` monogenic -/
 
@@ -417,7 +565,7 @@ theorem cliffordSmoothOn_smoothEuler (hΩo : IsOpen Ω) {f : EuclideanPoint n �
       fun y => ∑ i, y i • cliffordCoordinates (smoothPartial i f) y := by
     funext y; simp [smoothEuler, cliffordCoordinates_apply, map_sum, map_smul]
   rw [h]
-  exact ContDiffOn.sum fun i _ => ((contDiff_apply ℝ ℝ i).contDiffOn).smul (hf.smoothPartial hΩo i)
+  exact ContDiffOn.sum fun i _ => ((contDiff_apply ℝ (fun _ => ℝ) i).contDiffOn).smul (hf.smoothPartial hΩo i)
 
 /-- A function vanishing on an open set has `D` and `E` vanishing there. -/
 theorem smoothDirac_eq_zero_of_eqOn_zero (hΩo : IsOpen Ω)

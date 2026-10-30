@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.LaurentAnnulus
-import CliffordAnalysis.CKSmooth.HermiteGenerating
-import Mathlib.Analysis.SpecialFunctions.Stirling
+module
+
+public import CliffordAnalysis.FunctionTheory.LaurentAnnulus
+public import CliffordAnalysis.CKSmooth.HermiteGenerating
+public import Mathlib.Analysis.SpecialFunctions.Stirling
 
 /-!
 # Laurent coefficients of monogenic functions of exponential type on the punctured space
@@ -39,6 +41,8 @@ Stirling's bound `(e/k)ᵏ ≤ e √k/k!` (`exp_one_div_pow_le`, from the monoto
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

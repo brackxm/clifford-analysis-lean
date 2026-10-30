@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.AppellPolynomial
-import CliffordAnalysis.Spherical.InvariantPolynomial
-import CliffordAnalysis.Spherical.Moments
-import CliffordAnalysis.Spherical.PlaneWaveIntegral
-import CliffordAnalysis.Spherical.Zonal
+module
+
+public import CliffordAnalysis.Axial.AppellPolynomial
+public import CliffordAnalysis.Spherical.InvariantPolynomial
+public import CliffordAnalysis.Spherical.Moments
+public import CliffordAnalysis.Spherical.PlaneWaveIntegral
+public import CliffordAnalysis.Spherical.Zonal
 
 /-!
 # `Q_k` as the mean of the plane waves `(x₀ + ⟨x, ω⟩ ω)ᵏ`
@@ -35,6 +37,8 @@ formulas (5.2). Here it is a computation of moments:
 The coefficient of `x₀^{k−b} xᵇ` is then `C(k, b) M_{2⌈b/2⌉} = M₀ k!/((k − b)! P(b))`, that of
 `σ(S^{n−1}) Q_k`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

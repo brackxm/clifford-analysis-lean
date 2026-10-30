@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Hardy.Boundary
-import CliffordAnalysis.Spherical.CauchyKernel
+module
+
+public import CliffordAnalysis.Hardy.Boundary
+public import CliffordAnalysis.Spherical.CauchyKernel
 
 /-!
 # The Cauchy integral formula for monogenic functions with `L²` boundary values
@@ -69,6 +71,8 @@ homogeneous of degree `k`, at `rω`; and `∑ (rᵏ/k!) Qₖ(ω)` is the Taylor 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

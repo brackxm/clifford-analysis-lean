@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.FueterScePositivePower
+module
+
+public import CliffordAnalysis.GeneralizedPower.FueterScePositivePower
 
 /-!
 # The Fueter–Sce–Qian map on powers as a generalized CK extension, every dimension
@@ -65,6 +67,8 @@ and (4.7), common to both sides and, for even `n`, not a real number.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

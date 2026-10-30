@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polyaxial.UniformConvergence
-import CliffordAnalysis.Axial.SpecialOrthogonal
+module
+
+public import CliffordAnalysis.Polyaxial.UniformConvergence
+public import CliffordAnalysis.Axial.SpecialOrthogonal
 
 /-!
 # Invariant domains are described by their radii
@@ -34,6 +36,8 @@ removed, as the source assumes `Ω ∩ ℝ^{m_j} = ∅`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

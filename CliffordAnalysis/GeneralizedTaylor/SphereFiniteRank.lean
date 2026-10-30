@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.SphereL2
-import CliffordAnalysis.GeneralizedTaylor.AxialDomain
-import CliffordAnalysis.Analysis.ParametricSmooth
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.SphereL2
+public import CliffordAnalysis.GeneralizedTaylor.AxialDomain
+public import CliffordAnalysis.Analysis.ParametricSmooth
 
 /-!
 # `D(k)` has finite rank, and `f_k` as a function off the axis
@@ -52,6 +54,8 @@ Corollary 2) — is not proved.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -506,9 +510,9 @@ theorem contDiff_appendSmul :
       (Fin.append (q.1.1 • q.2) q.1.2 : EuclideanPoint (a + b)) := by
   refine contDiff_pi.2 fun i => Fin.addCases (fun i => ?_) (fun j => ?_) i
   · simp only [Fin.append_left, Pi.smul_apply, smul_eq_mul]
-    exact (contDiff_fst.comp contDiff_fst).mul ((contDiff_apply ℝ ℝ i).comp contDiff_snd)
+    exact (contDiff_fst.comp contDiff_fst).mul ((contDiff_apply ℝ (fun _ => ℝ) i).comp contDiff_snd)
   · simp only [Fin.append_right]
-    exact (contDiff_apply ℝ ℝ j).comp (contDiff_snd.comp contDiff_fst)
+    exact (contDiff_apply ℝ (fun _ => ℝ) j).comp (contDiff_snd.comp contDiff_fst)
 
 /-- **The coefficients are smooth in `(ρ, y)`**: `(ρ, y) ↦ ∫ φᵢ(η)ₛ f(ρη, y)ₛ dσ(η)` is `C^∞` on the
 parameters whose spheres lie in `Ω`, for `f` with `C^∞` coordinates on `Ω` — the derivatives pass
@@ -551,9 +555,9 @@ theorem contDiffOn_offAxisGeneralizedTaylorFunction (ha : 0 < a) (hb : 0 < b)
   set dir : EuclideanPoint (a + b) → EuclideanPoint (a + b) := fun z =>
     Fin.append (euclideanSpaceEquiv a (‖axialXPart z‖⁻¹ • axialXPart z)) 0 with hdir
   have haxialXPart : ContDiff ℝ ∞' (axialXPart (a := a) (b := b)) :=
-    (euclideanSpaceEquiv a).symm.contDiff.comp (contDiff_pi.2 fun _ => contDiff_apply ℝ ℝ _)
+    (euclideanSpaceEquiv a).symm.contDiff.comp (contDiff_pi.2 fun _ => contDiff_apply ℝ (fun _ => ℝ) _)
   have haxialYPart : ContDiff ℝ ∞' (axialYPart (a := a) (b := b)) :=
-    contDiff_pi.2 fun _ => contDiff_apply ℝ ℝ _
+    contDiff_pi.2 fun _ => contDiff_apply ℝ (fun _ => ℝ) _
   have hnorm : ∀ z, ‖axialXPart z‖ ≠ 0 →
       ContDiffAt ℝ ∞' (fun z : EuclideanPoint (a + b) => ‖axialXPart z‖) z := fun z hz =>
     (contDiffAt_norm ℝ (norm_ne_zero_iff.1 hz)).comp z haxialXPart.contDiffAt

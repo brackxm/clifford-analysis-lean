@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.CauchyTransform
+module
+
+public import CliffordAnalysis.Harmonic.CauchyTransform
 
 /-!
 # The Taylor and Laurent parts of a function monogenic on `Ω ∖ K`
@@ -30,6 +32,8 @@ the Teodorescu transform, which needs no such exhaustion.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

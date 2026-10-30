@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.MonogenicDimension
-import CliffordAnalysis.Polynomial.FischerHarmonicUnique
+module
+
+public import CliffordAnalysis.Polynomial.MonogenicDimension
+public import CliffordAnalysis.Polynomial.FischerHarmonicUnique
 
 /-!
 # Dimension of the homogeneous harmonic Clifford polynomials
@@ -44,6 +46,8 @@ only homogeneous monogenic polynomials of positive degree are zero
 (`finrank_homogeneousMonogenic_one_dim`), and the only harmonic ones are the polynomials of
 degree at most one.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Scalar.FischerOrthogonal
+module
+
+public import CliffordAnalysis.Scalar.FischerOrthogonal
 
 /-!
 # The Laplacian is onto on real polynomials
@@ -27,6 +29,8 @@ A general polynomial is the sum of its homogeneous components.
 
 For `n = 0` the Laplacian is the zero map on the constants, and the statement fails.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

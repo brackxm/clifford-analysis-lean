@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Axial.Sommen
-import CliffordAnalysis.Smooth.Local
+module
+
+public import CliffordAnalysis.Axial.Sommen
+public import CliffordAnalysis.Smooth.Local
 
 /-!
 # The Fueter–Sce and Sommen theorems on axially symmetric open sets
@@ -78,6 +80,8 @@ monogenic right factor `Q` with `E Q = k Q`
 `Q` is smooth on all of `ℝⁿ`.  The entry point from `α + iβ` itself on a complex domain `Ω₂`
 (Whitney, as in `Axial/FueterSce.lean`) is not formalized, nor is the even-dimensional case.
 -/
+
+@[expose] public section
 
 open scoped BigOperators ContDiff Topology
 

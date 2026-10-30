@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Symmetrized
-import CliffordAnalysis.CK.ConjugateDirac
-import CliffordAnalysis.CK.LinearEquivalence
-import CliffordAnalysis.Polynomial.HarmonicScalarPart
+module
+
+public import CliffordAnalysis.CK.Symmetrized
+public import CliffordAnalysis.CK.ConjugateDirac
+public import CliffordAnalysis.CK.LinearEquivalence
+public import CliffordAnalysis.Polynomial.HarmonicScalarPart
 
 /-!
 # Every harmonic polynomial is the scalar part of a CK-monogenic one
@@ -49,6 +51,8 @@ which no source states, is `Polynomial/HarmonicScalarPart.lean`; the generator i
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

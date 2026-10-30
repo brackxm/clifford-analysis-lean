@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierInverse
+module
+
+public import CliffordAnalysis.Transform.FourierInverse
 
 /-!
 # The hypercomplex Fourier transform inverts its inverse
@@ -51,6 +53,8 @@ the decay of `F⁻¹ψ` is that of `F` (`exists_prod_abs_mul_norm_boundaryFourie
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

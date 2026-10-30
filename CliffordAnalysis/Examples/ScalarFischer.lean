@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Scalar.Fischer
+module
+
+public import CliffordAnalysis.Scalar.Fischer
 
 /-!
 # Worked example: the harmonic Fischer decomposition of `x₀²` in two variables
@@ -26,6 +28,8 @@ A second example takes an already-harmonic input `x₀ x₁` and checks that the
 decomposition is trivial — leading component equal to the input, everything
 below it zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 

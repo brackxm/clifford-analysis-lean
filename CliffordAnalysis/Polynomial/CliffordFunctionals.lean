@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polynomial.CliffordHStar
-import Mathlib.Analysis.Convex.Cone.Extension
-import Mathlib.Analysis.LocallyConvex.Separation
-import Mathlib.Analysis.Normed.Module.Seminorm.Basic
-import Mathlib.Analysis.Real.Sqrt
+module
+
+public import CliffordAnalysis.Polynomial.CliffordHStar
+public import Mathlib.Analysis.Convex.Cone.Extension
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
+public import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # `Cl_{0,n}`-linear against real-linear functionals
@@ -53,6 +55,8 @@ left-linear functional with a continuous trace that vanishes on it vanishes
 separating functional must vanish, and its `Cl_{0,n}`-linear functional vanishes on the submodule
 because each trace is `G(e_A ·)`.
 -/
+
+@[expose] public section
 
 open Finset
 

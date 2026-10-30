@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.PlaneWaveCK
+module
+
+public import CliffordAnalysis.CKSmooth.PlaneWaveCK
 
 /-!
 # The CK extension of the Fourier kernel
@@ -28,6 +30,8 @@ for `t = r ω`. Both come from the CK extension of a plane wave (`CKSmooth/Plane
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

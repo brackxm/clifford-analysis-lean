@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.GeneralizedPower
+module
+
+public import CliffordAnalysis.CKSmooth.GeneralizedPower
 
 /-!
 # The generalized powers are homogeneous
@@ -20,6 +22,8 @@ with `(x₀, s) ↦ (t x₀, t² s)` and `Pₖ` is homogeneous of degree `k`. In
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

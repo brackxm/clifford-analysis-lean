@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.InnerFlux
-import CliffordAnalysis.Scalar.Fischer
+module
+
+public import CliffordAnalysis.FunctionTheory.InnerFlux
+public import CliffordAnalysis.Scalar.Fischer
 
 /-!
 # The derivatives of the Cauchy kernel through harmonic polynomials
@@ -72,6 +74,8 @@ lines above it has `m + 2k − 1`, used here.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -420,6 +424,57 @@ theorem smoothPartialIter_cauchyKernel_eq_dirac (hn : 3 ≤ n) {k : ℕ} (i : Fi
   simp only [radialFn, map_mul, eval_C, cauchyKernelOuterPoly]
   field_simp
   ring_nf
+
+/-- **The printed summary of [BDS82, 11.4.4, p. 80] fails**, `n ≥ 3`: with the exponent of
+`W = D̄[H/|x|^{m+2−1}]`, `∂_{i₀} ⋯ ∂_{i_{k−1}} E = −(n − 2)⁻¹ D[Hᵢ/|x|ⁿ]` fails at `k = 2`,
+`i₀ = i₁` the first coordinate and `x` its unit vector, where the coordinates of the two sides along
+that generator differ by `2(n − 2)⁻¹ H(x) = 2(n − 1)`; the exponent is
+`|x|^{m+2k−1} = |x|^{n+2k−2}`, as in `smoothPartialIter_cauchyKernel_eq_dirac`. -/
+theorem exists_smoothPartialIter_cauchyKernel_ne_printed (hn : 3 ≤ n) :
+    ∃ (i : Fin 2 → Fin n) (x : EuclideanPoint n), x ≠ 0 ∧
+      smoothPartialIter i (cauchyKernel n) x ≠ (-((n : ℝ) - 2)⁻¹) • ∑ j,
+        smoothScalarPartial j (fun y => eval y (cauchyKernelHarmonicPoly n i) *
+          euclideanNormSq y ^ (-(n : ℝ) / 2)) x •
+            CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector j) := by
+  set i₀ : Fin n := ⟨0, by omega⟩
+  set x : EuclideanPoint n := standardBasisVector i₀
+  have hx : x ≠ 0 := fun h => by simpa [x, standardBasisVector] using congrFun h i₀
+  have hN : euclideanNormSq x = 1 := by
+    simp [x, euclideanNormSq, standardBasisVector, Pi.single_apply]
+  refine ⟨fun _ => i₀, x, hx, fun h => ?_⟩
+  set H := cauchyKernelHarmonicPoly n (fun _ : Fin 2 => i₀)
+  have hn2 : (n : ℝ) - 2 ≠ 0 := by
+    have : (3 : ℝ) ≤ n := by exact_mod_cast hn
+    linarith
+  rw [smoothPartialIter_cauchyKernel_eq_dirac hn _ hx] at h
+  have h' := smul_right_injective _ (neg_ne_zero.mpr (inv_ne_zero hn2)) h
+  simp only [← map_smul, ← map_sum] at h'
+  have h0 := congrFun (ι_euclidean_injective h') i₀
+  simp only [Finset.sum_apply, Pi.smul_apply, standardBasisVector, Pi.single_apply, smul_eq_mul,
+    mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true] at h0
+  have hg : (fun y => eval y H * euclideanNormSq y ^ (-((n : ℝ) + 2 * ((2 : ℕ) : ℝ) - 2) / 2)) =
+      radialFn H ((n : ℝ) + 2) := by
+    funext y
+    rw [radialFn]
+    congr 2
+    push_cast
+    ring
+  rw [hg, smoothScalarPartial, (hasDerivAt_radialFn_update _ _ hx i₀).deriv,
+    show (fun y => eval y H * euclideanNormSq y ^ (-(n : ℝ) / 2)) = radialFn H n from rfl,
+    smoothScalarPartial, (hasDerivAt_radialFn_update _ _ hx i₀).deriv] at h0
+  simp only [radialFn, hN, Real.one_rpow, mul_one, radialPartialStep, map_sub, map_mul, eval_C,
+    eval_X] at h0
+  have hxi : x i₀ = 1 := by simp [x, standardBasisVector]
+  have hH : eval x H = ((n : ℝ) - 2) * ((n : ℝ) - 1) := by
+    simp only [H, cauchyKernelHarmonicPoly, radialPartialIter, radialPartialStep, Fin.tail,
+      mul_one, mul_zero, map_mul, pderiv_C, pderiv_X_self, map_sub,
+      eval_C, eval_X, eval_normSqPoly, hN, hxi, Derivation.leibniz, smul_eq_mul]
+    simp only [Derivation.map_one_eq_zero, map_zero, mul_zero, add_zero, map_add, eval_C]
+    simp only [zero_mul, map_zero]
+    ring
+  rw [hxi, hH] at h0
+  have h3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
+  nlinarith
 
 /-! ### `D H_{k+1} = (n + 2k) x H_{k+1}/|x|²` -/
 

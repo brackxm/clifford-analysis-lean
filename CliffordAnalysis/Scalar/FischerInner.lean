@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Scalar.FischerDirectSum
+module
+
+public import CliffordAnalysis.Scalar.FischerDirectSum
 
 /-!
 # The Fischer inner product on real polynomials
@@ -37,6 +39,8 @@ None of that is done here, and no `InnerProductSpace` instance is installed anyw
 supplies a bilinear form and the orthogonality statements that follow from adjointness, nothing
 more.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

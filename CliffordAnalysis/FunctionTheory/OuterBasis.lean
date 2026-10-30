@@ -3,9 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.Runge
-import CliffordAnalysis.FunctionTheory.LaurentAnnulus
-import CliffordAnalysis.Harmonic.Analyticity
+module
+
+public import CliffordAnalysis.FunctionTheory.Runge
+public import CliffordAnalysis.FunctionTheory.LaurentAnnulus
+public import CliffordAnalysis.Harmonic.Analyticity
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-!
 # Outer spherical monogenics are spanned by derivatives of the Cauchy kernel
@@ -38,6 +42,8 @@ derivatives `∂_{i₁} ⋯ ∂_{iₖ} E`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

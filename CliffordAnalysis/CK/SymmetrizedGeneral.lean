@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Symmetrized
+module
+
+public import CliffordAnalysis.CK.Symmetrized
 
 /-!
 # The general classical Fueter theorem: `D V_α = 0`
@@ -48,6 +50,8 @@ needed: the cancellation is the antisymmetry `[eᵢ, z_j] = -[e_j, zᵢ]`, exact
 Nothing here is specific to the Cauchy–Kovalevskaya setting beyond the three identities named
 above; the combinatorial lemmas are stated for arbitrary lists.
 -/
+
+@[expose] public section
 
 noncomputable section
 

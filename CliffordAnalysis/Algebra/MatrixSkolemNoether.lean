@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.Data.Matrix.Basis
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Basic.Complex.Basic
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+module
+
+public import Mathlib.Data.Matrix.Basis
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # The Skolemâ€“Noether theorem for complex matrix algebras
@@ -22,6 +24,8 @@ is injective because its kernel is invariant under every matrix, the column `jâ‚
 It is Clifford-free, used for the spinor representations (`Euclidean/OddSpinorEquivalence.lean`,
 `Euclidean/FockHermitian.lean`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

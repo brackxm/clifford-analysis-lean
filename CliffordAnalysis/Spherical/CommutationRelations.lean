@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.Casimir
-import CliffordAnalysis.Spherical.Antipodal
+module
+
+public import CliffordAnalysis.Spherical.Casimir
+public import CliffordAnalysis.Spherical.Antipodal
 
 /-!
 # Commutation relations of `Γ` and the Casimir operators
@@ -39,6 +41,8 @@ on polynomials; and `[D, Π(k)] = 0`, `D` not acting on `L²` of the sphere.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

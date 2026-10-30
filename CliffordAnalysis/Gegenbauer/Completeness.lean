@@ -4,12 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Gegenbauer.Orthogonality
-import Mathlib.Topology.ContinuousMap.Weierstrass
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.RingTheory.Polynomial.ShiftedLegendre
+module
+
+public import CliffordAnalysis.Gegenbauer.Orthogonality
+public import Mathlib.Topology.ContinuousMap.Weierstrass
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.RingTheory.Polynomial.ShiftedLegendre
 
 /-!
 # Completeness of the Gegenbauer polynomials, and the Legendre polynomials
@@ -59,6 +61,8 @@ coefficients, to the Gegenbauer equation at `μ = 1/2`, and the leading coeffici
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

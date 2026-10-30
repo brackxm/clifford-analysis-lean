@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Examples.RightDirac
-import CliffordAnalysis.Polynomial.RightFischerDirectSum
-import CliffordAnalysis.Polynomial.TwoSided
-import CliffordAnalysis.Smooth.TwoSided
+module
+
+public import CliffordAnalysis.Examples.RightDirac
+public import CliffordAnalysis.Polynomial.RightFischerDirectSum
+public import CliffordAnalysis.Polynomial.TwoSided
+public import CliffordAnalysis.Smooth.TwoSided
 
 /-!
 # Two-sided monogenicity is strictly stronger than left monogenicity
@@ -20,6 +22,8 @@ separates the two *operators*, on a polynomial killed by neither.  This file sep
 `D_r(x₀ + x₁e₁e₀) = e₀ + e₁e₀e₁ = e₀ + e₀ = 2e₀ ≠ 0`.  Hence in degree one the two-sided space is
 a proper subspace of the left monogenic space (`homogeneousTwoSidedMonogenic_lt_left`).
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -125,7 +129,7 @@ theorem not_polynomialTwoSidedMonogenic_twoSidedWitness :
 left monogenics.** -/
 theorem homogeneousTwoSidedMonogenic_lt_left :
     homogeneousTwoSidedMonogenicSubmodule 2 1 < homogeneousMonogenicSubmodule 2 1 := by
-  refine SetLike.lt_iff_le_and_exists.mpr
+  refine IsConcreteLE.lt_iff_le_and_exists.mpr
     ⟨homogeneousTwoSidedMonogenicSubmodule_le_left 2 1, twoSidedWitness, ?_, ?_⟩
   · exact (mem_homogeneousMonogenicSubmodule _).mpr
       ⟨twoSidedWitness_mem_homogeneous, polynomialMonogenic_twoSidedWitness⟩

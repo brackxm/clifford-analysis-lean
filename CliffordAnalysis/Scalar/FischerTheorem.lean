@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Scalar.FischerOperator
-import CliffordAnalysis.Scalar.HarmonicDimension
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+module
+
+public import CliffordAnalysis.Scalar.FischerOperator
+public import CliffordAnalysis.Scalar.HarmonicDimension
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 
 /-!
 # Fischer's theorem for an arbitrary homogeneous polynomial
@@ -53,11 +55,14 @@ For forms `f₁, …, f_k`, `R = ∑ᵢ fᵢ fᵢ(∂)` [Fis18, (42), p. 32] (`f
 coefficients `fᵢ(∂) F` of `R F` are determined by `R F`
 (`fischerOperator_eq_of_fischerNormalOperator_eq`) and `R` is injective on the ideal. Preserving each
 degree, `R` is a bijection of each finite-dimensional degree of the ideal onto itself [Fis18, p. 40]
-(`existsUnique_fischerNormalOperator_eq_of_isHomogeneous`), and every `M` in the ideal is
-`∑ᵢ fᵢ fᵢ(∂) F` [Fis18, (1), (46)] (`exists_fischerNormalOperator_eq`). The Euler operator is
+(`existsUnique_fischerNormalOperator_eq_of_isHomogeneous`; for any `R`-invariant finite-dimensional
+space, `existsUnique_fischerNormalOperator_eq_of_mem`), and every `M` in the ideal is
+`∑ᵢ fᵢ fᵢ(∂) F` [Fis18, Einleitung I, Satz, p. 3; (46)] (`exists_fischerNormalOperator_eq`). The Euler operator is
 self-adjoint and the angular operators `xᵢ ∂ⱼ − xⱼ ∂ᵢ` skew-adjoint for the Fischer form, cases of
 [Fis18, Satz 23, (58), p. 47] (`fischerInner_euler_left`, `fischerInner_angular_left`).
 -/
+
+@[expose] public section
 
 open scoped BigOperators IsMulCommutative
 
@@ -564,7 +569,7 @@ theorem fischerOperator_surjective {p : MvPolynomial (Fin n) ℝ} (hp0 : p ≠ 0
 
 end Surjective
 
-/-! ### Fischer's normalized representation [Fis18, (1), p. 3; (42), p. 32; (46)–(49), pp. 39–41] -/
+/-! ### Fischer's normalized representation [Fis18, Einleitung I, Satz, p. 3; (42), p. 32; (46)–(49), pp. 39–41] -/
 
 section Normalized
 
@@ -625,24 +630,22 @@ theorem isHomogeneous_fischerNormalOperator {f : ι → MvPolynomial (Fin n) ℝ
     exact isHomogeneous_zero _ _ _
   · simpa [Nat.add_sub_cancel' (not_lt.mp hd)] using (hf i).mul ((hf i).fischerOperator hh)
 
-/-- **`R` is a bijection of each degree of the ideal onto itself** [Fis18, p. 40, after (47)]:
-for `M ∈ (f₁, …, f_k)` homogeneous of degree `d` there is exactly one `F` in the ideal, homogeneous
-of degree `d`, with `R F = M`. -/
-theorem existsUnique_fischerNormalOperator_eq_of_isHomogeneous {f : ι → MvPolynomial (Fin n) ℝ}
-    {deg : ι → ℕ} (hf : ∀ i, (f i).IsHomogeneous (deg i)) {d : ℕ} {M : MvPolynomial (Fin n) ℝ}
-    (hM : M ∈ Ideal.span (Set.range f)) (hMd : M.IsHomogeneous d) :
-    ∃! F, F ∈ Ideal.span (Set.range f) ∧ F.IsHomogeneous d ∧ fischerNormalOperator f F = M := by
+/-- **`R` is a bijection of the ideal's part in an invariant finite-dimensional space onto
+itself** [Fis18, p. 40, after (47)]: for a finite-dimensional `P` with `R P ⊆ P` and `M` in the ideal
+and in `P`, there is exactly one `F` in the ideal and in `P` with `R F = M`, since `R` is injective
+on the ideal (`eq_zero_of_mem_span_of_fischerNormalOperator_eq_zero`). -/
+theorem existsUnique_fischerNormalOperator_eq_of_mem {f : ι → MvPolynomial (Fin n) ℝ}
+    (P : Submodule ℝ (MvPolynomial (Fin n) ℝ)) [FiniteDimensional ℝ P]
+    (hP : ∀ x ∈ P, fischerNormalOperator f x ∈ P) {M : MvPolynomial (Fin n) ℝ}
+    (hM : M ∈ Ideal.span (Set.range f)) (hMP : M ∈ P) :
+    ∃! F, F ∈ Ideal.span (Set.range f) ∧ F ∈ P ∧ fischerNormalOperator f F = M := by
   obtain ⟨S, hS⟩ : ∃ S : Submodule ℝ (MvPolynomial (Fin n) ℝ),
-      S = (Ideal.span (Set.range f)).restrictScalars ℝ ⊓ homogeneousSubmodule (Fin n) ℝ d :=
-    ⟨_, rfl⟩
-  have hmem : ∀ x, x ∈ S ↔ x ∈ Ideal.span (Set.range f) ∧ x.IsHomogeneous d := fun x => by
-    rw [hS, Submodule.mem_inf, Submodule.restrictScalars_mem, mem_homogeneousSubmodule]
-  have : FiniteDimensional ℝ S :=
-    Submodule.finiteDimensional_of_le (S₂ := homogeneousSubmodule (Fin n) ℝ d)
-      (hS ▸ inf_le_right)
+      S = (Ideal.span (Set.range f)).restrictScalars ℝ ⊓ P := ⟨_, rfl⟩
+  have hmem : ∀ x, x ∈ S ↔ x ∈ Ideal.span (Set.range f) ∧ x ∈ P := fun x => by
+    rw [hS, Submodule.mem_inf, Submodule.restrictScalars_mem]
+  have : FiniteDimensional ℝ S := Submodule.finiteDimensional_of_le (S₂ := P) (hS ▸ inf_le_right)
   have hmaps : ∀ x ∈ S, fischerNormalOperator f x ∈ S := fun x hx =>
-    (hmem _).mpr ⟨fischerNormalOperator_mem_span f x,
-      isHomogeneous_fischerNormalOperator hf ((hmem x).mp hx).2⟩
+    (hmem _).mpr ⟨fischerNormalOperator_mem_span f x, hP x ((hmem x).mp hx).2⟩
   obtain ⟨T, hT⟩ : ∃ T : S →ₗ[ℝ] S, T = (fischerNormalOperator f).restrict hmaps := ⟨_, rfl⟩
   have hTinj : Function.Injective T := by
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
@@ -651,17 +654,29 @@ theorem existsUnique_fischerNormalOperator_eq_of_isHomogeneous {f : ι → MvPol
     have h := congrArg Subtype.val hx
     rw [hT, LinearMap.coe_restrict_apply] at h
     exact eq_zero_of_mem_span_of_fischerNormalOperator_eq_zero ((hmem x).mp x.2).1 h
-  obtain ⟨F, hF⟩ := LinearMap.injective_iff_surjective.mp hTinj ⟨M, (hmem M).mpr ⟨hM, hMd⟩⟩
+  obtain ⟨F, hF⟩ := LinearMap.injective_iff_surjective.mp hTinj ⟨M, (hmem M).mpr ⟨hM, hMP⟩⟩
   have hFv : fischerNormalOperator f F = M := by
     have h := congrArg Subtype.val hF
     rwa [hT, LinearMap.coe_restrict_apply] at h
-  refine ⟨F, ⟨((hmem F).mp F.2).1, ((hmem F).mp F.2).2, hFv⟩, fun G ⟨hG, hGd, hGv⟩ => ?_⟩
-  have h := hTinj (a₁ := ⟨G, (hmem G).mpr ⟨hG, hGd⟩⟩) (a₂ := F) (by
+  refine ⟨F, ⟨((hmem F).mp F.2).1, ((hmem F).mp F.2).2, hFv⟩, fun G ⟨hG, hGP, hGv⟩ => ?_⟩
+  have h := hTinj (a₁ := ⟨G, (hmem G).mpr ⟨hG, hGP⟩⟩) (a₂ := F) (by
     apply Subtype.ext
     rw [hT, LinearMap.coe_restrict_apply, LinearMap.coe_restrict_apply, hGv, hFv])
   exact congrArg Subtype.val h
 
-/-- **Fischer's normalized representation** [Fis18, (1), p. 3; (46), p. 39]: for forms
+/-- **`R` is a bijection of each degree of the ideal onto itself** [Fis18, p. 40, after (47)]:
+for `M ∈ (f₁, …, f_k)` homogeneous of degree `d` there is exactly one `F` in the ideal, homogeneous
+of degree `d`, with `R F = M`; `existsUnique_fischerNormalOperator_eq_of_mem` on `P_d`. -/
+theorem existsUnique_fischerNormalOperator_eq_of_isHomogeneous {f : ι → MvPolynomial (Fin n) ℝ}
+    {deg : ι → ℕ} (hf : ∀ i, (f i).IsHomogeneous (deg i)) {d : ℕ} {M : MvPolynomial (Fin n) ℝ}
+    (hM : M ∈ Ideal.span (Set.range f)) (hMd : M.IsHomogeneous d) :
+    ∃! F, F ∈ Ideal.span (Set.range f) ∧ F.IsHomogeneous d ∧ fischerNormalOperator f F = M := by
+  simpa only [mem_homogeneousSubmodule] using existsUnique_fischerNormalOperator_eq_of_mem
+    (homogeneousSubmodule (Fin n) ℝ d) (fun x hx => (mem_homogeneousSubmodule _ _).mpr
+      (isHomogeneous_fischerNormalOperator hf ((mem_homogeneousSubmodule _ _).mp hx))) hM
+    ((mem_homogeneousSubmodule _ _).mpr hMd)
+
+/-- **Fischer's normalized representation** [Fis18, Einleitung I, Satz, p. 3; (46), p. 39]: for forms
 `f₁, …, f_k`, every `M` in the ideal `(f₁, …, f_k)` is `∑ᵢ fᵢ Nᵢ` with `Nᵢ = fᵢ(∂) F` for one and the
 same `F`, and the `Nᵢ` are unique (`fischerOperator_eq_of_fischerNormalOperator_eq`). -/
 theorem exists_fischerNormalOperator_eq {f : ι → MvPolynomial (Fin n) ℝ} {deg : ι → ℕ}

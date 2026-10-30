@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Angular
-import CliffordAnalysis.Examples.NonVanishing
+module
+
+public import CliffordAnalysis.Polynomial.Angular
+public import CliffordAnalysis.Examples.NonVanishing
 
 /-!
 # The two `Γ`-eigenvalues differ for `n = 2` and coincide for `n = 1`
@@ -25,6 +27,8 @@ is the smallest honest one: `M = 1`, of degree `0`, and `X · 1`, which is nonze
   even and an odd one agree only if `−(d − s) = (d − t) + n − 1`, forcing `s = t = d`
   (`angularEigenvalue_injOn`; the converse is `Polynomial/AngularSpectrum.lean`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.NormalNeighbourhood
-import CliffordAnalysis.Polynomial.CliffordModuleDuals
+module
+
+public import CliffordAnalysis.CKSmooth.NormalNeighbourhood
+public import CliffordAnalysis.Polynomial.CliffordModuleDuals
 
 /-!
 # The CK extension on the pyramid, and the maximal `x₀`-normal neighbourhood
@@ -45,6 +47,8 @@ extension (`exists_isX0NormalNhd_smoothCKMonogenicOnNhd_eq`) is used.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

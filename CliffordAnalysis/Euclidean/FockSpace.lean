@@ -3,13 +3,15 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.ComplexClifford
-import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
-import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
-import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
-import Mathlib.Algebra.Central.End
-import Mathlib.LinearAlgebra.Matrix.BilinearForm
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+module
+
+public import CliffordAnalysis.Euclidean.ComplexClifford
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
+public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+public import Mathlib.Algebra.Central.End
+public import Mathlib.LinearAlgebra.Matrix.BilinearForm
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 
 /-!
 # The Fock space realization of the spinors
@@ -38,6 +40,8 @@ spinor (`vacuum_isPure`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

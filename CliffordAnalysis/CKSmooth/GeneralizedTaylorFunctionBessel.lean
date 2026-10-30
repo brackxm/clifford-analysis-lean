@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.AxialExponential
-import CliffordAnalysis.CK.Sommen
-import CliffordAnalysis.CKSmooth.GeneralizedCKBessel
-import CliffordAnalysis.CKSmooth.GeneralizedTaylorFunction
-import Mathlib.Analysis.LocallyConvex.SeparatingDual
+module
+
+public import CliffordAnalysis.Axial.AxialExponential
+public import CliffordAnalysis.CK.Sommen
+public import CliffordAnalysis.CKSmooth.GeneralizedCKBessel
+public import CliffordAnalysis.CKSmooth.GeneralizedTaylorFunction
+public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
 /-!
 # Bessel forms: generalized Taylor functions and axially exponential functions
@@ -47,13 +49,15 @@ The source works in `ℝ^m = ℝ^p × ℝ^q` with `∂_x + ∂_y` and `√Δ_y`;
 `(x₀, x)` model with `∂₀ + D`, the source's `p` being `n`, `√Δ_y` becoming `∂₀`, and `cₛ` real.
 Its expansion on p. 267, `∑ₗ α^{2l}/(2^{2l} l! Γ(l + k + p/2)) = Γ(p/2)(α/2)^{−k−p/2+1}
 J_{k+p/2−1}(α)`, lacks the sign `(−1)ˡ` on the left and has a spurious factor `Γ(p/2)` on the
-right; the theorem's formula on p. 266 is the corrected identity, which is what is used here
-(`generalizedCKBesselEven_eq_tsum` of weight `n + 2k`). The uniqueness of the sequence `(Aₗ)`, the
+right (`besselExpansion_coeff_ne_printed`); the theorem's formula on p. 266 is the corrected
+identity, which is what is used here (`generalizedCKBesselEven_eq_tsum` of weight `n + 2k`). The uniqueness of the sequence `(Aₗ)`, the
 convergence argument through Stirling's inequality, and the source's derivation of `Eₖ` from the
 Vekua system and Bessel's equation are not formalized: `Eₖ` is identified through its series.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -386,6 +390,28 @@ theorem generalizedTaylorFunctionSeries_exp_eq_bessel (hn : n ≠ 0) {k : ℕ}
     rw [generalizedCKBesselOdd_eq_tsum hN hz, ← tsum_mul_left, ← tsum_mul_left]
     exact tsum_congr fun l => by rw [mul_pow, pow_succ]; ring
   rw [hE, hO, smul_add, smul_smul, smul_smul]
+
+/-- **The printed expansion of p. 267 fails** [DSS92, II.5.1, proof of Theorem 5.1.1, p. 267]: the
+identity of power series in an indeterminate `α`,
+`∑ₗ α^{2l}/(2^{2l} l! Γ(l + k + n/2)) = Γ(n/2)(α/2)^{−ν} J_ν(α)`, `ν = k + n/2 − 1`, whose right
+side is `Γ(n/2) ∑ₗ (−1)ˡ α^{2l}/(2^{2l} l! Γ(l + ν + 1))` (`besselJ`), fails at `α²`: the left
+coefficient is positive, the right one is not. -/
+theorem besselExpansion_coeff_ne_printed (k : ℕ) :
+    ¬ ∀ l : ℕ, 1 / (2 ^ (2 * l) * (l.factorial : ℝ) * Gamma (l + k + n / 2)) =
+      Gamma (n / 2) * ((-1) ^ l / (2 ^ (2 * l) * (l.factorial : ℝ) *
+        Gamma (l + ((k : ℝ) + n / 2 - 1) + 1))) := by
+  intro h
+  have h1 := h 1
+  rw [show ((1 : ℕ) : ℝ) + ((k : ℝ) + n / 2 - 1) + 1 = (1 : ℕ) + k + n / 2 by ring] at h1
+  have hG : 0 < Gamma ((1 : ℕ) + k + n / 2) := Gamma_pos_of_pos (by positivity)
+  have hG' : 0 ≤ Gamma (n / 2) := Gamma_nonneg_of_nonneg (by positivity)
+  have hL : 0 < 1 / (2 ^ (2 * 1) * ((1 : ℕ).factorial : ℝ) * Gamma ((1 : ℕ) + k + n / 2)) := by
+    positivity
+  have hR : Gamma (n / 2) * ((-1) ^ 1 / (2 ^ (2 * 1) * ((1 : ℕ).factorial : ℝ) *
+      Gamma ((1 : ℕ) + k + n / 2))) ≤ 0 :=
+    mul_nonpos_of_nonneg_of_nonpos hG'
+      (div_nonpos_of_nonpos_of_nonneg (by norm_num) (by positivity))
+  linarith
 
 /-! ## Axially exponential functions -/
 

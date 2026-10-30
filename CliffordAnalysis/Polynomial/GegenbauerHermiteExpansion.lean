@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polynomial.CliffordGegenbauer
-import CliffordAnalysis.Polynomial.Angular
-import CliffordAnalysis.Polynomial.OperatorRelations
+module
+
+public import CliffordAnalysis.Polynomial.CliffordGegenbauer
+public import CliffordAnalysis.Polynomial.Angular
+public import CliffordAnalysis.Polynomial.OperatorRelations
 
 /-!
 # Expansions in Clifford–Gegenbauer and Clifford–Hermite polynomials, and the operator `∂ D_{α−1}`
@@ -60,6 +62,8 @@ their algebraic content on polynomials is.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

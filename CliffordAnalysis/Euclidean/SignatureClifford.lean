@@ -3,12 +3,14 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Algebra.CliffordTensorReduction
-import CliffordAnalysis.Algebra.CliffordOrthogonalProduct
-import CliffordAnalysis.Euclidean.Periodicity
-import CliffordAnalysis.Euclidean.Quaternion
-import Mathlib.LinearAlgebra.CliffordAlgebra.Equivs
-import Mathlib.RingTheory.MatrixAlgebra
+module
+
+public import CliffordAnalysis.Algebra.CliffordTensorReduction
+public import CliffordAnalysis.Algebra.CliffordOrthogonalProduct
+public import CliffordAnalysis.Euclidean.Periodicity
+public import CliffordAnalysis.Euclidean.Quaternion
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Equivs
+public import Mathlib.RingTheory.MatrixAlgebra
 
 /-!
 # The real Clifford algebras `ℝ_{p,q}` of every signature: reduction and periodicity
@@ -55,6 +57,8 @@ models of `ℝ_{2,0}`, `ℝ_{1,1}`, `ℝ_{1,0}` (I.2.2) are `Euclidean/Signature
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

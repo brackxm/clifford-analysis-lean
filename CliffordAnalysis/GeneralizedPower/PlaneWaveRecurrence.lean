@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWaveCK
-import CliffordAnalysis.GeneralizedPower.Integral
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveCK
+public import CliffordAnalysis.GeneralizedPower.Integral
 
 /-!
 # The recurrences of the plane-wave constants
@@ -31,6 +33,8 @@ the source's `C_{k+1}(α) = (α + 1 − k)/(α + 1) C_k(α + 1)` and its compani
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

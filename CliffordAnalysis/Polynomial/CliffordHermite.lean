@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.PositionPowerDirac
-import Mathlib.RingTheory.Polynomial.Pochhammer
-import Mathlib.Tactic.LinearCombination
+module
+
+public import CliffordAnalysis.Polynomial.PositionPowerDirac
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Clifford–Hermite polynomials
@@ -56,6 +58,8 @@ and `x^{2i+1} M` to `x^{2i+2} M + (2i + 2k + n) x^{2i} M` (the position-power co
 `Polynomial/PositionPowerDirac.lean`), and the coefficients satisfy the matching Pascal-type
 identities (`hermiteCoeff_succ_k`, `hermiteCoeff_succ_succ`, `hermiteCoeff_succ_zero`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

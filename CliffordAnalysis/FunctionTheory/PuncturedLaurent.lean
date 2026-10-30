@@ -3,14 +3,16 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.LaurentAnnulus
-import CliffordAnalysis.Harmonic.SphericalMonogenicSeries
-import CliffordAnalysis.GeneralizedPower.PlaneWaveGlobal
-import CliffordAnalysis.Spherical.DiracSpherical
-import CliffordAnalysis.Harmonic.StarLikeAlmansi
-import CliffordAnalysis.Harmonic.Analyticity
-import CliffordAnalysis.Smooth.SphereReflection
-import CliffordAnalysis.Harmonic.Liouville
+module
+
+public import CliffordAnalysis.FunctionTheory.LaurentAnnulus
+public import CliffordAnalysis.Harmonic.SphericalMonogenicSeries
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveGlobal
+public import CliffordAnalysis.Spherical.DiracSpherical
+public import CliffordAnalysis.Harmonic.StarLikeAlmansi
+public import CliffordAnalysis.Harmonic.Analyticity
+public import CliffordAnalysis.Smooth.SphereReflection
+public import CliffordAnalysis.Harmonic.Liouville
 
 /-!
 # Monogenic functions on the punctured space
@@ -43,6 +45,8 @@ matching traces is the source's bijection between the two classes.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

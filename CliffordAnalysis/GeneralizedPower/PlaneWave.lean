@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWaveGlobal
-import CliffordAnalysis.CKSmooth.PlaneWaveFunkHecke
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveGlobal
+public import CliffordAnalysis.CKSmooth.PlaneWaveFunkHecke
 
 /-!
 # The generalized power plane-wave integrals on `x₀ = 0`
@@ -23,6 +25,8 @@ continuous along the real line (`sphereIntegral_planeWave_mul_sphereRestrict_of_
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

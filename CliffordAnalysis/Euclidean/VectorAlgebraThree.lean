@@ -3,12 +3,14 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.Basis
-import CliffordAnalysis.Euclidean.Centre
-import Mathlib.Algebra.Quaternion
-import Mathlib.LinearAlgebra.CrossProduct
-import Mathlib.LinearAlgebra.CliffordAlgebra.Star
-import Mathlib.Tactic.NoncommRing
+module
+
+public import CliffordAnalysis.Euclidean.Basis
+public import CliffordAnalysis.Euclidean.Centre
+public import Mathlib.Algebra.Quaternion
+public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
+public import Mathlib.Tactic.NoncommRing
 
 /-!
 # Vector algebra in `Cl_{0,3}`
@@ -35,6 +37,8 @@ quaternion components. Proposition 1 rests only on the anticommutation of a vect
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

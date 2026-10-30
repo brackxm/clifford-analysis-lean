@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Euclidean.Basis
-import CliffordAnalysis.Polynomial.FischerHarmonicUnique
-import Mathlib.LinearAlgebra.Complex.Module
+module
+
+public import CliffordAnalysis.Euclidean.Basis
+public import CliffordAnalysis.Polynomial.FischerHarmonicUnique
+public import Mathlib.LinearAlgebra.Complex.Module
 
 /-!
 # The scalar harmonic Fischer decomposition
@@ -47,6 +49,8 @@ decomposition are not the zero module: `scalarHarmonicSubmodule n k ≠ ⊥` for
 bound on `k`, whenever `1 < n`.  Both are non-vanishing statements; the dimension formula
 for `H_k` is `finrank_scalarHarmonic_closedForm_of_two_le` in `Scalar/HarmonicDimension.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -566,7 +570,7 @@ are downstream of this file. -/
 
 /-- The exponent vector of the squarefree monomial `x₀x₁⋯x_{k-1}`: the indicator
 of the first `k` coordinates. -/
-private def scalarSquarefreeExponent (n k : ℕ) : Fin n →₀ ℕ :=
+def scalarSquarefreeExponent (n k : ℕ) : Fin n →₀ ℕ :=
   Finsupp.equivFunOnFinite.symm fun i => if (i : ℕ) < k then 1 else 0
 
 /-- Value of the squarefree exponent vector at a coordinate; true by `rfl`, since

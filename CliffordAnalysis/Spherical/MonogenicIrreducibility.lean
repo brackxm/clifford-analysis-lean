@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.Irreducibility
-import CliffordAnalysis.Spherical.SpinSurjective
-import CliffordAnalysis.Spherical.MonogenicKernel
-import CliffordAnalysis.Spherical.HilbertSumActions
-import CliffordAnalysis.Euclidean.Centre
+module
+
+public import CliffordAnalysis.Spherical.Irreducibility
+public import CliffordAnalysis.Spherical.Spin.SpinSurjective
+public import CliffordAnalysis.Spherical.MonogenicKernel
+public import CliffordAnalysis.Spherical.HilbertSumActions
+public import CliffordAnalysis.Euclidean.Centre
 
 /-!
 # The `Spin(n)`-module `M_k`: generation by the monogenic part of any harmonic
@@ -52,13 +54,15 @@ both images, which exists for `n ≥ 3`).
 
 ## What is not here
 
-Irreducibility itself: the step from a nonzero invariant `V` to some `Ψ h ∈ V`, which can hold at
-most for `n ≡ 1, 2 (mod 4)` (for `n ≡ 0` the idempotents `(1 ± e_N)/2` commute with `Spin(n)`).  Nor
-the spinor-valued `M_k(S)`, the reflections of `Pin(n)`, the inequivalence of the `M_k` for
+Irreducibility itself, for `n ≡ 1, 2 (mod 4)` (for `n ≡ 0, 3` the idempotents `(1 ± e_N)/2`
+commute with `Spin(n)`), which `Spherical/MonogenicInvariantClassification.lean` proves through the
+commutant rather than by finding some `Ψ h ∈ V`.  Nor the spinor-valued `M_k(S)`, the reflections of `Pin(n)`, the inequivalence of the `M_k` for
 different `k`, or `n ≤ 2`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

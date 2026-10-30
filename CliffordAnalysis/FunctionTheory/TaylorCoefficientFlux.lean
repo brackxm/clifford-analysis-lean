@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.InnerFlux
-import CliffordAnalysis.Harmonic.Morera
+module
+
+public import CliffordAnalysis.FunctionTheory.InnerFlux
+public import CliffordAnalysis.Harmonic.Morera
 
 /-!
 # The Taylor coefficients as fluxes against the derivatives of the Cauchy kernel
@@ -54,6 +56,8 @@ monogenic, and the source's (12.6) in its `L²` form is `laurent_coeff_norm_le`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Product
+module
+
+public import CliffordAnalysis.CK.Product
 
 /-!
 # The CK/Fueter algebra of polynomial monogenics
@@ -25,6 +27,8 @@ The product is not commutative, but it commutes on two solutions whose restricti
 `x₀ = 0` commute (`ckProduct_comm_of_commute`, [BDS82, 14.12 (ii)]); so the Fueter variables
 `zᵢ = CK(xᵢ)` commute (`ckProduct_ckFueterVariable_comm`, [BDS82, 14.13.2]).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -151,11 +155,11 @@ theorem ckMonogenic_coe_intCast
 /-- Boundary evaluation of polynomial CK-monogenic solutions, as a bare
 function.  This is the injection along which the boundary ring structure is
 pulled back. -/
-private def ckMonogenicBoundary (n : ℕ) :
+def ckMonogenicBoundary (n : ℕ) :
     ckMonogenicSubmodule n → CliffordPolynomial n :=
   fun F => ckBoundaryEval F.1
 
-private theorem ckMonogenicBoundary_injective (n : ℕ) :
+theorem ckMonogenicBoundary_injective (n : ℕ) :
     Function.Injective (ckMonogenicBoundary n) :=
   ckBoundaryEvalMonogenicLinearMap_injective n
 

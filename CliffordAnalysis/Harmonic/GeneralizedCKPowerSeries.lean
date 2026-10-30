@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polynomial.GeneralizedCK
-import CliffordAnalysis.Harmonic.HarmonicConvergence
-import CliffordAnalysis.Spherical.CauchyKernel
+module
+
+public import CliffordAnalysis.Polynomial.GeneralizedCK
+public import CliffordAnalysis.Harmonic.HarmonicConvergence
+public import CliffordAnalysis.Spherical.CauchyKernel
 
 /-!
 # The generalized CK extension of a power series, axis of any dimension
@@ -38,6 +40,8 @@ polynomial extension of `Polynomial/GeneralizedCK.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

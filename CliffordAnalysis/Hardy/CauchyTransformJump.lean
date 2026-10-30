@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Hardy.CauchyTransform
-import CliffordAnalysis.Spherical.Polar
+module
+
+public import CliffordAnalysis.Hardy.CauchyTransform
+public import CliffordAnalysis.Spherical.Polar
 
 /-!
 # The jump constant of the Cauchy transform
@@ -31,6 +33,8 @@ half the area `2 π^{(n+1)/2}/Γ((n+1)/2)` of `Sⁿ` (`sphereMeasure_real_univ_e
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

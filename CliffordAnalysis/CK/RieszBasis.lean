@@ -4,11 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.FueterExpansion
-import CliffordAnalysis.CK.Gegenbauer
-import CliffordAnalysis.CK.ParavectorExtension
-import CliffordAnalysis.Polynomial.HomogeneousDimension
-import CliffordAnalysis.Scalar.HarmonicDimension
+module
+
+public import CliffordAnalysis.CK.FueterExpansion
+public import CliffordAnalysis.CK.Gegenbauer
+public import CliffordAnalysis.CK.ParavectorExtension
+public import CliffordAnalysis.Polynomial.HomogeneousDimension
+public import CliffordAnalysis.Scalar.HarmonicDimension
 
 /-!
 # Bases of the Riesz system
@@ -42,6 +44,8 @@ are a basis of the solid harmonics `H(ℝ^{n+1}; k + 1)` (`rieszHarmonicBasis`,
 The basis is built on the solid-harmonic side, where the instances are cheap, and carried across
 by `D̄`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

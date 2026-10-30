@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWaveNegative
-import CliffordAnalysis.GeneralizedPower.PlaneWaveLower
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveNegative
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveLower
 
 /-!
 # (4.11) below the hyperplane for `−1 < α ≤ 0`
@@ -26,8 +28,21 @@ identity theorem (`eqOn_of_zero_fst_of_continuousOn_lowerClamp`) gives, for `n �
 `eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_neg_one_lt`). With
 `GeneralizedPower/PlaneWaveLower.lean`, (4.11) holds with both signs for every real `α > −1`.
 
+On `x₀ = 0` itself, at `x = ρξ`, the profiles `t^α`, `\overline{t^α}` and their products with `−i`
+(the weight `ω Pₖ`, `ψ_ω(z) ω = ψ_ω(−iz)`) reduce by the Funk–Hecke formula for integrable profiles
+(`planeWaveIntegral_smul_sphere_of_rpow_profile`), for every `α > −1`, to the remaining three
+cases of [Som88, Proposition 2, p. 106]:
+`𝒮^+_α(Pₖ) = ρ^α (λ_{k+1}(Re t^α) ξ + λ_k(Im t^α)) Pₖ(ξ)`,
+`𝒞^−_α(Pₖ) = ρ^α (λ_k(Re t^α) + λ_{k+1}(Im t^α) ξ) Pₖ(ξ)` and
+`𝒮^−_α(Pₖ) = ρ^α (λ_{k+1}(Re t^α) ξ − λ_k(Im t^α)) Pₖ(ξ)`
+(`planeWaveIntegral_cpow_sphereMulWeight_smul_sphere_of_neg_one_lt`,
+`planeWaveIntegral_lowerPow_smul_sphere_of_neg_one_lt`,
+`planeWaveIntegral_lowerPow_sphereMulWeight_smul_sphere_of_neg_one_lt`).
+
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -298,5 +313,113 @@ theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_neg_
     (((smoothCKMonogenicOnNhd_outerGeneralizedPower (α - k - 1) hM).const_smul hO _).sub hO
       ((smoothCKMonogenicOnNhd_innerGeneralizedPower (α - k) hM).const_smul hO _))
     fun x hx => planeWaveIntegral_lowerPow_sphereMulWeight_zero_fst_of_neg_one_lt hn hα hα0 hM hx
+
+/-! ## On `R^m`, for every `α > −1` -/
+
+/-- The plane-wave integral against `Pₖ` on `x₀ = 0`, at `x = ρξ`, for a profile with
+`f(ρ t) = ρ^α G(t)`, `|G(t)| ≤ |t|^α`, `α > −1`, `n ≥ 2`:
+`ρ^α (λ_k(Re G) Pₖ(ξ) − λ_{k+1}(Im G) ξ Pₖ(ξ))`. -/
+theorem planeWaveIntegral_smul_sphere_of_rpow_profile (hn : 2 ≤ n) {α : ℝ}
+    (hα : -1 < α) {f : ℂ → ℂ} {G : ℝ → ℂ} (hGm : Measurable G) (hG : ∀ t, ‖G t‖ ≤ |t| ^ α)
+    {ρ : ℝ} (hρ : 0 < ρ)
+    (hf : ∀ t : ℝ, f ((ρ * t : ℝ) + (0 : ℝ) * Complex.I) = ((ρ ^ α : ℝ) : ℂ) * G t)
+    {k : ℕ} {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k)
+    (ξ : unitSphere n) :
+    planeWaveIntegral n f (sphereRestrictCoord n M) (0, ρ • euclideanSpaceEquiv n ξ) =
+      ρ ^ α • (funkHeckeCoefficient n k (fun t => (G t).re) • sphereRestrict n M ξ -
+        funkHeckeCoefficient n (k + 1) (fun t => (G t).im) •
+          (CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n ξ) *
+            sphereRestrict n M ξ)) := by
+  simp only [planeWaveIntegral, sphereRestrictCoord_apply, sphereCoordinates_apply,
+    LinearEquiv.symm_apply_apply]
+  exact sphereIntegral_planeWave_mul_sphereRestrict_of_rpow_profile hn hα hGm hG hρ hf hM ξ
+
+/-- `|t^α| ≤ |t|^α` for the principal power of a real `t`. -/
+theorem norm_ofReal_cpow_ofReal_le (α t : ℝ) : ‖(t : ℂ) ^ (α : ℂ)‖ ≤ |t| ^ α := by
+  rw [Complex.norm_cpow_real, Complex.norm_real, Real.norm_eq_abs]
+
+/-- `(ρ t + 0 i)^α = ρ^α t^α`, `ρ > 0`. -/
+theorem ofReal_mul_add_zero_mul_I_cpow {α ρ : ℝ} (hρ : 0 < ρ) (t : ℝ) :
+    ((ρ * t : ℝ) + (0 : ℝ) * Complex.I : ℂ) ^ (α : ℂ) =
+      ((ρ ^ α : ℝ) : ℂ) * (t : ℂ) ^ (α : ℂ) := by
+  rw [Complex.ofReal_zero, zero_mul, add_zero, Complex.ofReal_mul, ofReal_mul_cpow hρ,
+    Complex.ofReal_cpow hρ.le]
+
+/-- **`𝒮^+_α(Pₖ)` on `R^m`** [Som88, Proposition 2, p. 106; DSS92, III.4.3, (4.9), p. 341],
+`n ≥ 2`, `α > −1`: at `x = ρξ`, `ρ > 0`,
+`∫ ψ_ω(⟨x, ω⟩^α) ω Pₖ(ω) dσ(ω) = ρ^α (λ_{k+1}(Re t^α) ξ Pₖ(ξ) + λ_k(Im t^α) Pₖ(ξ))`, the source's
+`ω_{m−1}(C_{k+1}(α) ξ ρ^α + S_{k−1}(α) ρ^α) Pₖ(ξ)`; `ψ_ω(z) ω = ψ_ω(−iz)`. -/
+theorem planeWaveIntegral_cpow_sphereMulWeight_smul_sphere_of_neg_one_lt (hn : 2 ≤ n) {α : ℝ}
+    (hα : -1 < α) {k : ℕ}
+    {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) {ρ : ℝ} (hρ : 0 < ρ)
+    (ξ : unitSphere n) :
+    planeWaveIntegral n (fun z => z ^ (α : ℂ)) (sphereMulWeight (sphereRestrictCoord n M))
+        (0, ρ • euclideanSpaceEquiv n ξ) =
+      ρ ^ α • (funkHeckeCoefficient n (k + 1) (fun t => ((t : ℂ) ^ (α : ℂ)).re) •
+          (CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n ξ) *
+            sphereRestrict n M ξ) +
+        funkHeckeCoefficient n k (fun t => ((t : ℂ) ^ (α : ℂ)).im) • sphereRestrict n M ξ) := by
+  rw [← planeWaveIntegral_neg_I_mul, planeWaveIntegral_smul_sphere_of_rpow_profile hn hα
+    (G := fun t => -I * (t : ℂ) ^ (α : ℂ)) (by fun_prop)
+    (fun t => by rw [norm_mul, norm_neg, Complex.norm_I, one_mul]; exact norm_ofReal_cpow_ofReal_le α t) hρ
+    (fun t => by rw [ofReal_mul_add_zero_mul_I_cpow hρ]; ring) hM ξ]
+  have hre : (fun t : ℝ => (-I * (t : ℂ) ^ (α : ℂ)).re) = fun t : ℝ => ((t : ℂ) ^ (α : ℂ)).im :=
+    funext fun t => by simp [Complex.mul_re]
+  have him : (fun t : ℝ => (-I * (t : ℂ) ^ (α : ℂ)).im) =
+      fun t : ℝ => (-1) * ((t : ℂ) ^ (α : ℂ)).re :=
+    funext fun t => by simp [Complex.mul_im]
+  rw [hre, him, funkHeckeCoefficient_const_mul]
+  module
+
+/-- **`𝒞^−_α(Pₖ)` on `R^m`** [Som88, Proposition 2, p. 106; DSS92, III.4.3, (4.9), p. 341,
+lower sign], `n ≥ 2`, `α > −1`: at `x = ρξ`, `ρ > 0`, the lower boundary value
+`\overline{⟨x, ω⟩^α}` gives
+`∫ ψ_ω(\overline{⟨x, ω⟩^α}) Pₖ(ω) dσ(ω) = ρ^α (λ_k(Re t^α) Pₖ(ξ) + λ_{k+1}(Im t^α) ξ Pₖ(ξ))`. -/
+theorem planeWaveIntegral_lowerPow_smul_sphere_of_neg_one_lt (hn : 2 ≤ n) {α : ℝ} (hα : -1 < α)
+    {k : ℕ}
+    {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) {ρ : ℝ} (hρ : 0 < ρ)
+    (ξ : unitSphere n) :
+    planeWaveIntegral n (lowerPow α) (sphereRestrictCoord n M) (0, ρ • euclideanSpaceEquiv n ξ) =
+      ρ ^ α • (funkHeckeCoefficient n k (fun t => ((t : ℂ) ^ (α : ℂ)).re) • sphereRestrict n M ξ +
+        funkHeckeCoefficient n (k + 1) (fun t => ((t : ℂ) ^ (α : ℂ)).im) •
+          (CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n ξ) *
+            sphereRestrict n M ξ)) := by
+  rw [planeWaveIntegral_smul_sphere_of_rpow_profile hn hα
+    (G := fun t => conj ((t : ℂ) ^ (α : ℂ))) (by fun_prop)
+    (fun t => by rw [Complex.norm_conj]; exact norm_ofReal_cpow_ofReal_le α t) hρ
+    (fun t => by rw [lowerPow_mul_add_zero_mul_I hρ, map_mul, Complex.conj_ofReal]) hM ξ]
+  have him : (fun t : ℝ => (conj ((t : ℂ) ^ (α : ℂ))).im) =
+      fun t : ℝ => (-1) * ((t : ℂ) ^ (α : ℂ)).im :=
+    funext fun t => by simp
+  simp only [Complex.conj_re]
+  rw [him, funkHeckeCoefficient_const_mul]
+  module
+
+/-- **`𝒮^−_α(Pₖ)` on `R^m`** [Som88, Proposition 2, p. 106], `n ≥ 2`, `α > −1`: at `x = ρξ`,
+`ρ > 0`, `∫ ψ_ω(\overline{⟨x, ω⟩^α}) ω Pₖ(ω) dσ(ω) =
+ρ^α (λ_{k+1}(Re t^α) ξ Pₖ(ξ) − λ_k(Im t^α) Pₖ(ξ))`. -/
+theorem planeWaveIntegral_lowerPow_sphereMulWeight_smul_sphere_of_neg_one_lt (hn : 2 ≤ n) {α : ℝ}
+    (hα : -1 < α) {k : ℕ}
+    {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) {ρ : ℝ} (hρ : 0 < ρ)
+    (ξ : unitSphere n) :
+    planeWaveIntegral n (lowerPow α) (sphereMulWeight (sphereRestrictCoord n M))
+        (0, ρ • euclideanSpaceEquiv n ξ) =
+      ρ ^ α • (funkHeckeCoefficient n (k + 1) (fun t => ((t : ℂ) ^ (α : ℂ)).re) •
+          (CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n ξ) *
+            sphereRestrict n M ξ) -
+        funkHeckeCoefficient n k (fun t => ((t : ℂ) ^ (α : ℂ)).im) • sphereRestrict n M ξ) := by
+  rw [← planeWaveIntegral_neg_I_mul, planeWaveIntegral_smul_sphere_of_rpow_profile hn hα
+    (G := fun t => -I * conj ((t : ℂ) ^ (α : ℂ))) (by fun_prop)
+    (fun t => by
+      rw [norm_mul, norm_neg, Complex.norm_I, one_mul, Complex.norm_conj]; exact norm_ofReal_cpow_ofReal_le α t)
+    hρ (fun t => by rw [lowerPow_mul_add_zero_mul_I hρ, map_mul, Complex.conj_ofReal]; ring) hM ξ]
+  have hre : (fun t : ℝ => (-I * conj ((t : ℂ) ^ (α : ℂ))).re) =
+      fun t : ℝ => (-1) * ((t : ℂ) ^ (α : ℂ)).im :=
+    funext fun t => by simp [Complex.mul_re]
+  have him : (fun t : ℝ => (-I * conj ((t : ℂ) ^ (α : ℂ))).im) =
+      fun t : ℝ => (-1) * ((t : ℂ) ^ (α : ℂ)).re :=
+    funext fun t => by simp [Complex.mul_im]
+  rw [hre, him, funkHeckeCoefficient_const_mul, funkHeckeCoefficient_const_mul]
+  module
 
 end CliffordAnalysis

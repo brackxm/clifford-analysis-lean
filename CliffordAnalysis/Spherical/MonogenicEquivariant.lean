@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.MonogenicInvariantSubmodule
-import CliffordAnalysis.Spherical.SpinInvariantPolynomial
-import CliffordAnalysis.Spherical.Casimir
-import CliffordAnalysis.CK.RieszSystem
+module
+
+public import CliffordAnalysis.Spherical.MonogenicInvariantSubmodule
+public import CliffordAnalysis.Spherical.Spin.SpinInvariantPolynomial
+public import CliffordAnalysis.Spherical.Casimir
+public import CliffordAnalysis.CK.RieszSystem
 
 /-!
 # `Spin(n)`-equivariant maps `H_k → M_k`
@@ -46,15 +48,16 @@ that on a scalar harmonic its values are scalar plus bivector.  This file (plan 
 ## What is not here
 
 That the family `Ψ_{a + b e_N}` exhausts the equivariant maps `H_k → M_k`, and so that the
-commutant of the action on `M_k` is `{f ↦ (a + b e_N) f}`, `k ≥ 1`: the step from the scalar and
-`e_N` coordinates to all coordinates.  The other coordinates mix under the conjugation action
-(as `Λ(ℝⁿ)` under `SO(n)`), so Schur's lemma for `H_k` alone does not reach them; a multiplicity
-count of `H_k` in `M_k` would, and that needs the highest-weight theory of `Spin(n)`, which the
-library does not have.  Nor the spinor-valued `M_k(S)`, the reflections of `Pin(m)`, or `n ≤ 2`
-in the coordinate statements.
+commutant of the action on `M_k` is `{f ↦ (a + b e_N) f}`: the step from the scalar and `e_N`
+coordinates to all coordinates, which mix under the conjugation action (as `Λ(ℝⁿ)` under `SO(n)`),
+so that Schur's lemma for `H_k` alone does not reach them.  It is taken, without highest weights,
+through the zonal harmonic in `Spherical/MonogenicCommutant.lean`.  Nor the spinor-valued
+`M_k(S)`, the reflections of `Pin(m)`, or `n ≤ 2` in the coordinate statements.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -244,9 +247,7 @@ theorem spinConj_scalarMonogenicPartMul (k : ℕ) (s : spinGroup (euclideanQuadr
     spinActionLinear_scalarMonogenicPart, ← polynomialRightMul_mul, ← polynomialRightMul_mul,
     scalarMonogenicPartMul_apply]
   congr 2
-  first
-    | exact key
-    | rw [← mul_assoc]; exact key
+  rw [← mul_assoc]; exact key
 
 /-- **`a + b e_N` commutes with `Spin(n)`**, for every `n`: `e_N` commutes with the even
 subalgebra (`commute_euclideanPseudoscalar_of_mem_even`). -/

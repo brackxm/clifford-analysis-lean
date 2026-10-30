@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.SphereAnalyticModule
-import Mathlib.Algebra.Colimit.Module
+module
+
+public import CliffordAnalysis.AnalyticFunctional.SphereAnalyticModule
+public import Mathlib.Algebra.Colimit.Module
 
 /-!
 # The inductive limit of monogenic germs about the sphere
@@ -38,6 +40,8 @@ formalized.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

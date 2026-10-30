@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Dirac
+module
+
+public import CliffordAnalysis.CK.Dirac
 
 /-!
 # Scalar multiplication for polynomial CK extension
@@ -20,6 +22,8 @@ this file was named `TimePower.lean` until 2026-09-22, which audit part 8
 recorded as `P16`, because the name described the consumer rather than the
 contents.
 -/
+
+@[expose] public section
 
 noncomputable section
 

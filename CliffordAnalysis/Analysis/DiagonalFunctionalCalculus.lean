@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Analysis.DiagonalSpectralFamily
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.MeasureTheory.Measure.Dirac.Basic
-import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
-import Mathlib.MeasureTheory.Integral.IntegrableOn
+module
+
+public import CliffordAnalysis.Analysis.DiagonalSpectralFamily
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Dirac.Basic
+public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+public import Mathlib.MeasureTheory.Integral.IntegrableOn
 
 /-!
 # The functional calculus and spectral measures of a diagonal operator
@@ -33,6 +35,8 @@ Free of Clifford analysis; the spherical Dirac operator is the case of
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

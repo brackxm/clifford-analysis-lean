@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Bergman.Density
+module
+
+public import CliffordAnalysis.Bergman.Density
 
 /-!
 # The Bergman space as a Hilbert sum of spherical monogenics
@@ -21,6 +23,8 @@ The classes of the inner spherical monogenics `M_k` on the unit ball are mutuall
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

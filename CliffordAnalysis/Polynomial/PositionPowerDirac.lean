@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.MonogenicDimension
-import CliffordAnalysis.Polynomial.PositionDirac
+module
+
+public import CliffordAnalysis.Polynomial.MonogenicDimension
+public import CliffordAnalysis.Polynomial.PositionDirac
 
 /-!
 # The Dirac operator on position powers of monogenics: the closed constants
@@ -29,6 +31,8 @@ see the reference key in `references.md`).  Both are proved together by inductio
 surjectivity of `D` (`CK/ConjugateHarmonic.lean`) and, at `M = 1`, the Fueter–Sce theorem
 (`CK/FueterSce.lean`) use.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

@@ -4,11 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.IndependentProofs.Polarization.FueterPowerSum
-import CliffordAnalysis.IndependentProofs.Polarization.FueterPermutationReindex
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import CliffordAnalysis.IndependentProofs.Polarization.FueterPowerSum
+public import CliffordAnalysis.IndependentProofs.Polarization.FueterPermutationReindex
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.BigOperators
 
 /-!
 # Inclusion-exclusion for positional Fueter polarization
@@ -22,6 +24,8 @@ positions and `0` otherwise.
 Keeping this lemma independent of Fueter products makes the remaining
 polarization proof a reindexing problem rather than another algebraic one.
 -/
+
+@[expose] public section
 
 noncomputable section
 

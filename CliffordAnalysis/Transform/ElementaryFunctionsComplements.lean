@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.GaussianCKExtension
-import CliffordAnalysis.Transform.ExponentialExpansion
-import CliffordAnalysis.Transform.Laplace
-import CliffordAnalysis.FunctionTheory.CauchyKernelTerms
+module
+
+public import CliffordAnalysis.CKSmooth.GaussianCKExtension
+public import CliffordAnalysis.Transform.ExponentialExpansion
+public import CliffordAnalysis.Transform.Laplace
+public import CliffordAnalysis.FunctionTheory.CauchyKernelTerms
 
 /-!
 # The right Gaussian extensions and the bounded factors of the exponential function
@@ -58,6 +60,8 @@ source's analyticity of `A` and `B`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

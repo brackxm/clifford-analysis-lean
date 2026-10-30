@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.AnalyticFunctionalsSurjective
-import CliffordAnalysis.FunctionTheory.Runge
+module
+
+public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsSurjective
+public import CliffordAnalysis.FunctionTheory.Runge
 
 /-!
 # The indicatrices of the zero functional
@@ -13,7 +15,7 @@ The direction "only if" of [BDS82, 22.10, pp. 174–176], in the model `ℝ^{n+1
 `Cl_{0,n+1}`, `n + 1 ≥ 2`: an indicatrix `u` off `K` — right monogenic of class `C¹` off the
 compact `K` and regular at infinity — with `∫ u D(φ f) = 0` for one cutoff `φ ∈ Φ(K)` and every
 `f` monogenic in `Ω` (the source's `u ∈ L^j_(1)` [BDS82, 22.9, p. 174]) vanishes outside a
-compact subset of `Ω`. With the direction "if" (`Harmonic/AnalyticFunctionals.lean`) this is the
+compact subset of `Ω`. With the direction "if" (`AnalyticFunctional/AnalyticFunctionals.lean`) this is the
 characterization of the representatives of the zero functional.
 
 ## Main results
@@ -49,13 +51,15 @@ single function `E(a − ·)`, by Runge's theorem with poles in `ℝ^{n+1} ∖ �
 convergence on `supp φ` is used — `D(φ h) = (D φ) h` for `h` monogenic, so no derivatives of
 the approximants enter. The source pairs with `E(t − a)`, here with `E(a − t) = −E(t − a)`.
 Regularity at infinity is read as vanishing at infinity (`IsFantappieIndicatrix`), as in
-`Harmonic/AnalyticFunctionalsSurjective.lean`; the source's Green's identity and asymptotic
+`AnalyticFunctional/AnalyticFunctionalsSurjective.lean`; the source's Green's identity and asymptotic
 extension `u ψ` give way to the representation formula outside a compact set [BDS82, 17.14,
 p. 149] for `(1 − φ) u`, of class `C¹` on `ℝ^{n+1}` with `((1 − φ) u) D = −u (D φ)`, so
 that no second cutoff `ψ` is needed.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

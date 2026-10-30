@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.Painleve
-import CliffordAnalysis.Harmonic.Analyticity
-import CliffordAnalysis.Harmonic.CauchyBall
+module
+
+public import CliffordAnalysis.Harmonic.Painleve
+public import CliffordAnalysis.Harmonic.Analyticity
+public import CliffordAnalysis.Harmonic.CauchyBall
 
 /-!
 # Uniqueness of the monogenic extension of a function on a sphere
@@ -35,10 +37,12 @@ the Laplacian; here it is Painlevé's theorem across the sphere and the identity
 existence half of 28.4 is `CKSmooth/SphereCKExtension.lean`, for analyticity read in stereographic
 charts, and `AnalyticFunctional/SphereAnalyticRestriction.lean`, for functions analytic at the
 points of `S`; the topology of 28.5 is not formalized, and the analytic functionals of 28.6 are
-reached only through `Harmonic/AnalyticFunctionalsSphere.lean`.
+reached only through `AnalyticFunctional/AnalyticFunctionalsSphere.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

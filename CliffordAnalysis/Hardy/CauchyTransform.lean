@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.Laplace
+module
+
+public import CliffordAnalysis.Transform.Laplace
 
 /-!
 # The Cauchy transform of a density on `x₀ = 0`
@@ -35,6 +37,8 @@ estimate holds with `k = n`, off every set containing the support, with one cons
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

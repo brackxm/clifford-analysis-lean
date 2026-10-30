@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.SphericalTransformAdjoint
+module
+
+public import CliffordAnalysis.AnalyticFunctional.SphericalTransformAdjoint
 
 /-!
 # Normal convergence of the series of the printed spherical transform
@@ -51,6 +53,8 @@ are on the punctured balls. The series `∑ₖ s Pₖ f` of the proof of 13.10 w
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.LaurentOrderUnique
-import CliffordAnalysis.GeneralizedTaylor.DomainUniform
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.LaurentOrderUnique
+public import CliffordAnalysis.GeneralizedTaylor.DomainUniform
 
 /-!
 # The generalized Laurent series in the `(x₀, x)` model converges locally uniformly
@@ -47,6 +49,8 @@ sphere about the axis).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Analysis.DiagonalOperator
-import CliffordAnalysis.Ball.CliffordGegenbauerCompleteness
-import CliffordAnalysis.Polynomial.GegenbauerHermiteExpansion
-import CliffordAnalysis.Polynomial.MonogenicDimension
+module
+
+public import CliffordAnalysis.Analysis.DiagonalOperator
+public import CliffordAnalysis.Ball.CliffordGegenbauerCompleteness
+public import CliffordAnalysis.Polynomial.GegenbauerHermiteExpansion
+public import CliffordAnalysis.Polynomial.MonogenicDimension
 
 /-!
 # `∂`, `D_α ∂` and `∂ D_{α−1}` as operators on `L²(B(1); (1 − |x|²)^α)`
@@ -79,6 +81,8 @@ and is not treated. For the eigenvalue `0` the source identifies the eigenspace 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

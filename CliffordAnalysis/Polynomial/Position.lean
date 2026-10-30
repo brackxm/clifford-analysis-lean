@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.HomogeneousDirac
+module
+
+public import CliffordAnalysis.Polynomial.HomogeneousDirac
 
 /-!
 # The polynomial position-vector operator
@@ -25,6 +27,8 @@ For the vector variable `X = ∑ eₐ Xₐ` and `X² = −‖X‖²` see [BDS10,
 interaction with polynomial degree is [DSS92, II.1.12.1, (1.39) and Proposition 4, pp. 215–220].
 All verified; see the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

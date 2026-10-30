@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.FischerScalarPart
-import CliffordAnalysis.Polynomial.PolyaxialLaurent
-import Mathlib.RingTheory.Flat.Basic
+module
+
+public import CliffordAnalysis.Polynomial.FischerScalarPart
+public import CliffordAnalysis.Polynomial.PolyaxialLaurent
+public import Mathlib.RingTheory.Flat.Basic
 
 /-!
 # The block Fischer decomposition into separately monogenic pieces
@@ -52,20 +54,22 @@ polynomials are the internal direct sum of the spaces `r^{2i} x^σ M⁺_{(k)}`.
 
 ## Conventions and deviations
 
-`V` is `Cl_{0,m}` itself, as in `Spherical/PolyaxialOrthogonality.lean`. The source states the
+`V` is `Cl_{0,m}` itself, as in `Spherical/Polyaxial/PolyaxialOrthogonality.lean`. The source states the
 decomposition on `L₂(S; V)` with the projections `P^σ_{(k)}`, `Π_{(k)}` built from the reproducing
 kernels `C⁺_{m_j,k_j}` ((2.2)–(2.3), p. 232); here it is the algebraic statement on polynomials,
 whose restriction to `S` (where `r_j = 1`) is the polynomial part of `∑_{(k)} M_{(k)}`. The
 separately monogenic factor is recovered without projections: the directness comes from the Clifford
 Fischer form (`Polynomial/FischerInner.lean`, with its definite scalar part from
 `Polynomial/FischerScalarPart.lean`), not from the Gaussian pairing of
-`Spherical/PolyaxialOrthogonality.lean`, which separates `σ` and `(k)` but not the radial powers
+`Spherical/Polyaxial/PolyaxialOrthogonality.lean`, which separates `σ` and `(k)` but not the radial powers
 `r^{2i}`. The blocks need not cover all coordinates; uncovered coordinates are parameters. The `L₂`
-completeness of Theorem 2.2.1 is `Spherical/PolyaxialCompleteness.lean` (two blocks) and
-`Spherical/PolyaxialHilbertSum.lean`.
+completeness of Theorem 2.2.1 is `Spherical/Polyaxial/PolyaxialCompleteness.lean` (two blocks) and
+`Spherical/Polyaxial/PolyaxialHilbertSum.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

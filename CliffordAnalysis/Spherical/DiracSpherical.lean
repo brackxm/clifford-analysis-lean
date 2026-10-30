@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.Polar
-import CliffordAnalysis.Smooth.Euler
-import CliffordAnalysis.Polynomial.LinearSubstitution
+module
+
+public import CliffordAnalysis.Spherical.Polar
+public import CliffordAnalysis.Smooth.Euler
+public import CliffordAnalysis.Polynomial.LinearSubstitution
 
 /-!
 # The spherical form of the Dirac operator
@@ -22,6 +24,8 @@ source's form.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

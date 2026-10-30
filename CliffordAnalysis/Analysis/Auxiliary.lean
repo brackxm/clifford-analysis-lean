@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.Topology.ContinuousMap.StoneWeierstrass
-import Mathlib.Topology.Order.ProjIcc
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
+public import Mathlib.Topology.Order.ProjIcc
 
 /-!
 # General lemmas, free of Clifford analysis
@@ -28,6 +30,8 @@ so that they are proved once and can be offered to mathlib as they stand.
 * `real_inner_euclideanSpace_eq_sum`, `exists_continuous_eqOn_Icc` — the inner product of `ℝⁿ` in
   coordinates, and the continuous extension of a function continuous on `[−1, 1]`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

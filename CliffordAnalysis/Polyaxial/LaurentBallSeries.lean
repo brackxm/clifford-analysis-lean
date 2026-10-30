@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polyaxial.ToroidalLaurentBallSeriesC1
+module
+
+public import CliffordAnalysis.Polyaxial.Toroidal.ToroidalLaurentBallSeriesC1
 
 /-!
 # Polyaxially monogenic functions on a ball as Laurent series
@@ -15,8 +17,8 @@ coefficients, differentiable where all `s_j > 0`, is monogenic on the whole ball
 blocks `r^{σ+k} G_{σ,i}(r²)` satisfy (2.9) at positive radii; a locally uniform limit of finite sums
 of such radial sums over the orders is monogenic; and every monogenic function on the ball is such a
 series, through the radial coefficients `G̃` of its pieces. Blocks of size 2 and (2.14) are
-`Polyaxial/ToroidalLaurentBallCharacterization.lean` and
-`Polyaxial/ToroidalLaurentBallSeriesC1.lean`.
+`Polyaxial/Toroidal/ToroidalLaurentBallCharacterization.lean` and
+`Polyaxial/Toroidal/ToroidalLaurentBallSeriesC1.lean`.
 
 * `smoothDirac_polyRadialSum_eq_zero_on_ball_iff_laurentRadial` — **monogenic on the ball iff
   (2.9)**, for radially regular coefficients differentiable at positive radii.
@@ -35,6 +37,8 @@ regularity is `RadialRegular` together with differentiability where all `s_j > 0
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

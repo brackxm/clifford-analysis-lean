@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CK.Extension
-import CliffordAnalysis.CK.ConjugateDirac
-import CliffordAnalysis.CK.LinearEquivalence
-import CliffordAnalysis.Polynomial.PolymonogenicFischer
+module
+
+public import CliffordAnalysis.CK.Extension
+public import CliffordAnalysis.CK.ConjugateDirac
+public import CliffordAnalysis.CK.LinearEquivalence
+public import CliffordAnalysis.Polynomial.PolymonogenicFischer
 
 /-!
 # The CK extension through the conjugate Dirac operator
@@ -20,6 +22,8 @@ the summands `c_j x₀ʲ Dʲ f` of the CK series (`ckSeriesTerm`) pair up as
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

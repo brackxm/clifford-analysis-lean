@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.TemperedFunctional
-import CliffordAnalysis.Harmonic.Morera
-import CliffordAnalysis.Harmonic.DiracSolvabilityGrowth
+module
+
+public import CliffordAnalysis.Transform.TemperedFunctional
+public import CliffordAnalysis.Harmonic.Morera
+public import CliffordAnalysis.Harmonic.DiracSolvabilityGrowth
 
 /-!
 # `D S = T` for tempered Clifford functionals `T = ∂^α g`
@@ -47,6 +49,8 @@ of slow growth (19.4) and takes `S = ∂^α f`. Here, for `T = ∂^α g` on the 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

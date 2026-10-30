@@ -4,11 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Euclidean.Frame
-import Mathlib.Algebra.CharP.Invertible
-import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
-import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
-import Mathlib.LinearAlgebra.StdBasis
+module
+
+public import CliffordAnalysis.Euclidean.Frame
+public import Mathlib.Algebra.CharP.Invertible
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
+public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
+public import Mathlib.LinearAlgebra.StdBasis
 
 /-!
 # The canonical real basis of the Euclidean Clifford algebra
@@ -39,6 +41,8 @@ pairwise orthogonal for the Euclidean form, and mathlib's exterior basis lists t
 indices of `S` in increasing order.  The two general lemmas mention no Euclidean
 structure and are candidates for mathlib.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -170,11 +174,25 @@ instance euclideanCliffordAlgebraModuleFinite (n : ℕ) :
     Module.Finite ℝ (EuclideanCliffordAlgebra n) :=
   Module.Finite.of_basis (euclideanCliffordBasis n)
 
+/-- **Chevalley's theorem** [DSS92, I.3.1, p. 84]: over a field in which `2` is invertible, a basis of
+`V` indexed by a linearly ordered `ι` gives a basis of the Clifford algebra `C(V, Q)` indexed by the
+finite subsets of `ι`, for any quadratic form `Q`, through `C(V, Q) ≅ ΛV` as vector spaces. -/
+def cliffordAlgebraBasis {F V ι : Type*} [Field F] [Invertible (2 : F)] [AddCommGroup V] [Module F V]
+    [LinearOrder ι] (Q : QuadraticForm F V) (b : Module.Basis ι F V) :
+    Module.Basis (Finset ι) F (CliffordAlgebra Q) :=
+  b.ExteriorAlgebra.map (CliffordAlgebra.equivExterior Q).symm
+
+/-- **`dim C(V, Q) = 2^{dim V}`** [DSS92, I.3.1, p. 84], over any field of characteristic `≠ 2`. -/
+theorem finrank_cliffordAlgebra {F V : Type*} [Field F] [Invertible (2 : F)] [AddCommGroup V]
+    [Module F V] [FiniteDimensional F V] (Q : QuadraticForm F V) :
+    Module.finrank F (CliffordAlgebra Q) = 2 ^ Module.finrank F V := by
+  rw [Module.finrank_eq_card_basis (cliffordAlgebraBasis Q (Module.finBasis F V)),
+    Fintype.card_finset, Fintype.card_fin]
+
 /-- `dim_ℝ Cl_{0,n} = 2 ^ n`: the canonical basis is indexed by the subsets of `Fin n`. -/
 theorem finrank_euclideanCliffordAlgebra (n : ℕ) :
     Module.finrank ℝ (EuclideanCliffordAlgebra n) = 2 ^ n := by
-  rw [Module.finrank_eq_card_basis (euclideanCliffordBasis n), Fintype.card_finset,
-    Fintype.card_fin]
+  rw [finrank_cliffordAlgebra, Module.finrank_fin_fun]
 
 /-- The Euclidean Clifford generators are nonzero.  If `eᵢ` vanished then
 `eᵢ² = -1` would force `1 = 0`. -/

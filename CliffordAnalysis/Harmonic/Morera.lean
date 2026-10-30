@@ -3,13 +3,15 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.HarmonicConvergence
-import CliffordAnalysis.Harmonic.HarmonicRegularity
-import CliffordAnalysis.Spherical.CauchyKernel
-import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-import Mathlib.Analysis.Calculus.ContDiff.Convolution
-import Mathlib.MeasureTheory.Integral.DivergenceTheorem
+module
+
+public import CliffordAnalysis.Harmonic.HarmonicConvergence
+public import CliffordAnalysis.Harmonic.HarmonicRegularity
+public import CliffordAnalysis.Spherical.CauchyKernel
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+public import Mathlib.Analysis.Calculus.ContDiff.Convolution
+public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 
 /-!
 # Cauchy's theorem on boxes and Morera's theorem
@@ -50,6 +52,8 @@ the flux step is `smoothMonogenicOnNhd_of_convolution`, which the version with s
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

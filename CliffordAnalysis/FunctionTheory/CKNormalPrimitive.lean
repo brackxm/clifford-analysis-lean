@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.CKSpatialPrimitive
-import CliffordAnalysis.CKSmooth.NormalNeighbourhood
+module
+
+public import CliffordAnalysis.FunctionTheory.CKSpatialPrimitive
+public import CliffordAnalysis.CKSmooth.NormalNeighbourhood
 
 /-!
 # Open sets normal with respect to the origin, and primitives on them
@@ -46,6 +48,8 @@ are taken in the order of `ckMultiIndexList`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

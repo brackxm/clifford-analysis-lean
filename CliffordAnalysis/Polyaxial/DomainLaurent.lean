@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polyaxial.InvariantDomain
-import CliffordAnalysis.Polyaxial.ToroidalLaurentSmooth
-import CliffordAnalysis.Polyaxial.BiaxialLaurentRadial
+module
+
+public import CliffordAnalysis.Polyaxial.InvariantDomain
+public import CliffordAnalysis.Polyaxial.Toroidal.ToroidalLaurentSmooth
+public import CliffordAnalysis.Polyaxial.BiaxialLaurentRadial
 
 /-!
 # The Laurent equations on polyaxial and invariant domains
@@ -14,7 +16,7 @@ import CliffordAnalysis.Polyaxial.BiaxialLaurentRadial
 open `Ω` invariant under `Spin(m_1) × ⋯ × Spin(m_n)`, the Laurent equations (2.9) for the building
 blocks `A^σ_{(k)}` of the components `Π_{(k)} f`, and writes them out in the biaxial (2.4.1), axial
 ((2.10)–(2.13), 2.4.2) and toroidal ((2.14), 2.4.3) cases. The library had these on balls about the
-origin (`Polyaxial/BiaxialLaurentRadial.lean`, `Polyaxial/ToroidalLaurentFamily.lean`); this file
+origin (`Polyaxial/BiaxialLaurentRadial.lean`, `Polyaxial/Toroidal/ToroidalLaurentFamily.lean`); this file
 proves them on every region `Ω_W` of an open set of radii `W ⊆ (0, ∞)ᴺ`, hence on every open
 invariant `Ω` off the block axes, with the building blocks the radial profiles `A_{σ,i}(ρ) =
 c_{σ,i}(ρ)` of `P^σ_{(k)} f|_ρ = ∑_i c_{σ,i}(ρ) ω^σ P_i` (`polyComponentCoeff`).
@@ -47,6 +49,8 @@ library's sense; the building blocks are taken after a basis `P_i` of `M⁺_{(k)
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.PowerSeries
-import CliffordAnalysis.GeneralizedTaylor.BasisSplit
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.PowerSeries
+public import CliffordAnalysis.GeneralizedTaylor.BasisSplit
 
 /-!
 # The generalized CK extension of an analytic coefficient
@@ -51,6 +53,8 @@ coefficient `A` is given in coordinates, with values `𝔈⁻¹(A(y))` in `Cl_{0
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

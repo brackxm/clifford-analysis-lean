@@ -4,11 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Scalar.Almansi
-import CliffordAnalysis.Smooth.ScalarHarmonic
-import CliffordAnalysis.Smooth.Inversion
-import CliffordAnalysis.Spherical.HomogeneousMonogenic
-import CliffordAnalysis.Spherical.Restriction
+module
+
+public import CliffordAnalysis.Scalar.Almansi
+public import CliffordAnalysis.Smooth.ScalarHarmonic
+public import CliffordAnalysis.Smooth.Inversion
+public import CliffordAnalysis.Spherical.HomogeneousMonogenic
+public import CliffordAnalysis.Spherical.Restriction
 
 /-!
 # The Kelvin transform and the outer spherical harmonics
@@ -70,6 +72,8 @@ the coordinate line (`euclideanCliffordCoordinateEquiv_smoothPartial_smoothParti
 `Δ(u ∘ σ) = ρ⁻² (Δu) ∘ σ + ((4 − 2n)/ρ) (E u) ∘ σ` (`smoothLaplacian_comp_inversionMap_apply`)
 and `E(u ∘ σ) = −(E u) ∘ σ`; the radial factor `ρ^((2−n)/2)` cancels the Euler term exactly.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -256,7 +260,7 @@ theorem smoothLaplacian_rpow_smul_apply {h : EuclideanPoint n → EuclideanCliff
       rw [Function.update_eq_self]; exact hh
     have hc : ContDiffAt ℝ 2 (fun t : ℝ =>
         euclideanCliffordCoordinateEquiv n (h (Function.update x i t)) s) (x i) :=
-      (contDiff_apply ℝ ℝ s).contDiffAt.comp (x i)
+      (contDiff_apply ℝ (fun _ => ℝ) s).contDiffAt.comp (x i)
         (hh'.comp (x i) (contDiff_update 2 x i).contDiffAt)
     rw [euclideanCliffordCoordinateEquiv_smoothPartial_smoothPartial,
       euclideanCliffordCoordinateEquiv_smoothPartial_smoothPartial,

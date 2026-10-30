@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.Runge
-import CliffordAnalysis.Harmonic.DiracSolvability
+module
+
+public import CliffordAnalysis.FunctionTheory.Runge
+public import CliffordAnalysis.Harmonic.DiracSolvability
 
 /-!
 # `D f = g` on an open set
@@ -37,6 +39,8 @@ many points of `Ωᶜ`, by Runge's theorem with poles (`exists_norm_sub_lt_of_me
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

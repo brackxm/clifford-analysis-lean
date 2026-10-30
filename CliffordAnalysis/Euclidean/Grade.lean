@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Algebra.InternalDirectSum
-import CliffordAnalysis.Euclidean.MonomialProduct
-import Mathlib.LinearAlgebra.CliffordAlgebra.Grading
+module
+
+public import CliffordAnalysis.Algebra.InternalDirectSum
+public import CliffordAnalysis.Euclidean.MonomialProduct
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Grading
 
 /-!
 # The `p`-vectors of `Cl_{0,n}`
@@ -24,6 +26,8 @@ coefficients of the `eᵢ` (`repr_ι_singleton`; `ι_euclidean_injective` is in
 `Euclidean/MonomialProduct.lean`). By dimension, `C⁰ = ℝ`, `C¹` is the space of vectors and
 `Cⁿ = ℝ e_N` (`euclideanGrade_zero`, `range_ι_eq_euclideanGrade_one`, `euclideanGrade_self`).
 -/
+
+@[expose] public section
 
 open Finset
 open scoped symmDiff

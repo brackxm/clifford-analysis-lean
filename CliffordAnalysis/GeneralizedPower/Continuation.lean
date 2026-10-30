@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.IntegralInversion
+module
+
+public import CliffordAnalysis.GeneralizedPower.IntegralInversion
 
 /-!
 # The generalized powers as Cauchy type integrals, off the axis
@@ -37,6 +39,8 @@ every inner power off `{−n − 2k − 2i} ∪ {2i + 1}` and every outer power 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

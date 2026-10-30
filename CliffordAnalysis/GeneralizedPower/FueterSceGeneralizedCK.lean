@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.GeneralizedCKAppell
-import CliffordAnalysis.CKSmooth.AxialUniqueness
-import CliffordAnalysis.Axial.FueterSceHolomorphic
-import CliffordAnalysis.CKSmooth.GeneralizedCKPlaneWave
+module
+
+public import CliffordAnalysis.GeneralizedPower.GeneralizedCKAppell
+public import CliffordAnalysis.CKSmooth.AxialUniqueness
+public import CliffordAnalysis.Axial.FueterSceHolomorphic
+public import CliffordAnalysis.CKSmooth.GeneralizedCKPlaneWave
 
 /-!
 # The Fueter–Sce map is a multiple of the generalized CK extension of `f⁽ⁿ⁻¹⁾`
@@ -30,16 +32,23 @@ so `∂ₜ² ∂_sʲ a = −(4j + 2) ∂_s^{j+1} a − 4s ∂_s^{j+2} a`
 `a(t, 0) = Re f(t)`. So the values are `γ_m f⁽²ᵐ⁾`, and an axial monogenic function is the
 generalized CK extension of its values on the axis (`eqOn_generalizedCKAnalytic_of_axial`).
 
+The source's first equality is in `((1/r) ∂_r)ᵐ α`, `α(x₀, r) = Re f(x₀ + ir) = a(x₀, r²)`: off
+`r = 0`, `((1/r)∂_r)ʲ α = 2ʲ ∂_sʲ a(x₀, r²)` (`iterate_inv_mul_deriv_holRe`), so the limit at
+`r → 0` is `2ᵐ ∂_sᵐ a(x₀, 0)` and `(2m)!! = 2ᵐ m!` turns `γ_m GCK[f⁽²ᵐ⁾]` into
+`(2m)!! GCK[lim ((1/r)∂_r)ᵐ α]` (`exists_tendsto_iterate_inv_mul_deriv_holRe_eqOn`).
+
 The source proves the theorem through Lemma 4.1 on `((1/r) ∂_r)ᵏ`; Theorem 4.7 for even `n`,
 from the values of Theorem 4.4, is `GeneralizedPower/FueterSceQianGeneralizedCK.lean`.
 
 See the reference key in `references.md`.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open Filter Topology Set Complex ComplexConjugate
-open scoped ContDiff
+open scoped ContDiff Nat
 
 namespace CliffordAnalysis
 
@@ -278,6 +287,27 @@ theorem fueterSceConst_eq (m : ℕ) :
     show (-4 : ℝ) ^ m = (-1) ^ m * 4 ^ m by rw [← mul_pow]; norm_num]
   field_simp
 
+/-- **`γ_m` through double factorials** [DDG23, Theorem 4.2, pp. 9–10]: for `n = 2m + 1`,
+`γ_m = (−1)^{(n−1)/2} (n − 1)!!/(n − 2)!!`, here `(−1)ᵐ (2m)!!/(2m − 1)!!`. -/
+theorem fueterSceConst_eq_doubleFactorial (m : ℕ) :
+    fueterSceConst m = (-1) ^ m * ((Nat.doubleFactorial (2 * m) : ℕ) : ℝ) /
+      ((Nat.doubleFactorial (2 * m - 1) : ℕ) : ℝ) := by
+  rw [fueterSceConst_eq]
+  rcases m with _ | m
+  · simp
+  have h1 := Nat.doubleFactorial_two_mul (m + 1)
+  have h2 := Nat.factorial_eq_mul_doubleFactorial (2 * m + 1)
+  rw [show 2 * m + 1 + 1 = 2 * (m + 1) by ring] at h2
+  rw [show 2 * (m + 1) - 1 = 2 * m + 1 by omega, h2, h1]
+  have h3 : ((Nat.doubleFactorial (2 * m + 1) : ℕ) : ℝ) ≠ 0 := by
+    exact_mod_cast (Nat.doubleFactorial_pos _).ne'
+  have h4 : ((m + 1).factorial : ℝ) ≠ 0 := by positivity
+  push_cast
+  field_simp
+  rw [show (-4 : ℝ) ^ (m + 1) = (-1) ^ (m + 1) * 2 ^ (m + 1) * 2 ^ (m + 1) by
+    rw [← mul_pow, ← mul_pow]; norm_num]
+  ring
+
 /-- **`γ_m` through the Γ-function** [DDG23, Remark 4.8, p. 13]: for `n = 2m + 1`,
 `γ_m = (−1)^{(1−n)/2} 2^{n−1}/(n − 1)! Γ((n + 1)/2)²`, the constant of Theorem 4.7 in all
 dimensions, here `(−1)ᵐ 2^{2m}/(2m)! Γ(m + 1)²`. -/
@@ -377,7 +407,7 @@ theorem eqOn_smoothCKLaplacian_iterate_holomorphic_generalizedCKAnalytic (m : �
   rw [show G p = G' p by rw [hEq hpU, hsum]]
   exact (hE hpε).trans (generalizedCKAnalytic_congr hfg)
 
-/-- **The plane wave decomposition of the Fueter–Sce map** [DDG23, Theorem 5.3, p. 15], odd
+/-- **The plane wave decomposition of the Fueter–Sce map** [DDG23, Theorem 5.3, p. 16], odd
 `n = 2m + 1`: near a real point `t₀` of `D`, with `g = γ_m f⁽²ᵐ⁾` on the real axis given by its
 power series `∑ₖ (t − t₀)ᵏ cₖ` and `g(q) = ∑ₖ (q − t₀)ᵏ cₖ` its slice extension,
 `σ(S^{n−1}) Δᵐ [f(x₀ + x)] = ∫_{S^{n−1}} g(x₀ + ⟨x, ω⟩ ω) dσ(ω)`, in coordinates. -/
@@ -416,5 +446,130 @@ theorem integral_planeWave_eq_smoothCKLaplacian_iterate_holomorphic (m : ℕ) {f
   have hpR := abs_add_euclideanNorm_lt_of_mem hR (min_le_right _ _) hp
   rw [integral_sliceSeries_planeWave (by omega) t₀ hc hpR, hE hpε,
     generalizedCKSeries_eq_generalizedCKAnalytic (by omega) hc hfc hpR]
+
+/-! ## The first equality, through `(1/r)∂_r` -/
+
+/-- `Re f(t + ir) = a(t, r²)` for an intrinsic `f`, where `t + i|r| ∈ D`. -/
+theorem holRe_eq_holA_sq {f : ℂ → ℂ} {D : Set ℂ} (hint : ∀ z ∈ D, f (conj z) = conj (f z)) {t r : ℝ}
+    (h : (t : ℂ) + |r| * I ∈ D) : holRe f (t, r) = holA f (t, r ^ 2) := by
+  have hW : holW (r ^ 2) = |r| * I := by
+    simp [holW, sq_nonneg r, Real.sqrt_sq_eq_abs]
+  have hc : (t : ℂ) - |r| * I = conj ((t : ℂ) + |r| * I) := by
+    simp [map_add, map_mul, Complex.conj_ofReal]
+    ring
+  have hre : (f ((t : ℂ) + r * I)).re = (f ((t : ℂ) + |r| * I)).re := by
+    rcases le_or_gt 0 r with hr | hr
+    · rw [abs_of_nonneg hr]
+    · have : (t : ℂ) + r * I = conj ((t : ℂ) + |r| * I) := by
+        rw [abs_of_neg hr]; simp [map_add, map_mul, Complex.conj_ofReal]
+      rw [this, hint _ h, Complex.conj_re]
+  simp only [holRe, holA, hW]
+  rw [hre, hc, hint _ h, Complex.div_ofNat_re, Complex.add_re, Complex.conj_re]
+  ring
+
+/-- **The operator `(1/r)∂_r` on functions of `r²`**: on `0 < |r| < δ`, where `(t, r²)` stays in
+`holDomain D` and `t + i|r|` in `D`, `((1/r)∂_r)ʲ [Re f(t + i·)](r) = 2ʲ ∂_sʲ a(t, r²)`. -/
+theorem iterate_inv_mul_deriv_holRe {f : ℂ → ℂ} {D : Set ℂ} (hD : IsOpen D) (hf : DifferentiableOn ℂ f D)
+    (hint : ∀ z ∈ D, f (conj z) = conj (f z)) {t δ : ℝ}
+    (hδ : ∀ r : ℝ, |r| < δ → (t, r ^ 2) ∈ holDomain D ∧ (t : ℂ) + |r| * I ∈ D) (j : ℕ) {r : ℝ}
+    (hr0 : r ≠ 0) (hr : |r| < δ) :
+    ((fun g : ℝ → ℝ => fun s => s⁻¹ * deriv g s)^[j] (fun s => holRe f (t, s))) r =
+      2 ^ j * axialRadialDeriv^[j] (holA f) (t, r ^ 2) := by
+  have hU := isOpen_holDomain hD
+  have ha := (contDiffOn_holA_holB hD hf).1
+  have hO : IsOpen {s : ℝ | s ≠ 0 ∧ |s| < δ} :=
+    isOpen_ne.inter (isOpen_lt continuous_abs continuous_const)
+  induction j generalizing r with
+  | zero => simpa using holRe_eq_holA_sq hint (hδ r hr).2
+  | succ j ih =>
+    rw [Function.iterate_succ_apply']
+    have hev : ((fun g : ℝ → ℝ => fun s => s⁻¹ * deriv g s)^[j] (fun s => holRe f (t, s))) =ᶠ[𝓝 r]
+        fun s => 2 ^ j * axialRadialDeriv^[j] (holA f) (t, s ^ 2) := by
+      filter_upwards [hO.mem_nhds ⟨hr0, hr⟩] with s hs
+      exact ih hs.1 hs.2
+    have hA : DifferentiableAt ℝ (axialRadialDeriv^[j] (holA f)) (t, r ^ 2) :=
+      ((contDiffOn_axialRadialDeriv_iterate_of_isOpen ha hU j).contDiffAt
+        (hU.mem_nhds (hδ r hr).1)).differentiableAt (by simp)
+    have hpath : HasDerivAt (fun s : ℝ => ((t, s ^ 2) : ℝ × ℝ)) ((0 : ℝ), 2 * r) r := by
+      have h := (hasDerivAt_const r t).prodMk (hasDerivAt_pow 2 r)
+      simpa using h
+    have hd : HasDerivAt (fun s => 2 ^ j * axialRadialDeriv^[j] (holA f) (t, s ^ 2))
+        (2 ^ j * fderiv ℝ (axialRadialDeriv^[j] (holA f)) (t, r ^ 2) ((0 : ℝ), 2 * r)) r :=
+      (hA.hasFDerivAt.comp_hasDerivAt r hpath).const_mul (2 ^ j : ℝ)
+    rw [hev.deriv_eq, hd.deriv, Function.iterate_succ_apply' axialRadialDeriv]
+    have hv : ((0 : ℝ), 2 * r) = (2 * r) • ((0 : ℝ), (1 : ℝ)) := by simp
+    rw [hv, map_smul, smul_eq_mul, axialRadialDeriv]
+    field_simp
+    ring
+
+/-- **The Fueter–Sce map through `(1/r)∂_r`** [DDG23, Theorem 4.2, p. 9, the first equality],
+`n = 2m + 1`:
+`Δᵐ [f(x₀ + x)] = (2m)!! GCK[L]`, `L(x₀) = lim_{r→0} ((1/r)∂_r)ᵐ α(x₀, r)` for `α(x₀, r) = Re f(x₀ + ir)`,
+near every real point of `D`; the limit is `2ᵐ ∂_sᵐ a(x₀, 0)`, `a(x₀, r²) = α(x₀, r)`. -/
+theorem exists_tendsto_iterate_inv_mul_deriv_holRe_eqOn (m : ℕ) {f : ℂ → ℂ} {D : Set ℂ} (hD : IsOpen D)
+    (hf : DifferentiableOn ℂ f D) (hint : ∀ z ∈ D, f (conj z) = conj (f z))
+    {t₀ : ℝ} (ht₀ : (t₀ : ℂ) ∈ D) :
+    ∃ ε > 0, ∃ L : ℝ → ℝ,
+      (∀ t, |t - t₀| < ε → Tendsto (fun r =>
+        ((fun g : ℝ → ℝ => fun s => s⁻¹ * deriv g s)^[m] (fun s => holRe f (t, s))) r)
+          (𝓝[≠] 0) (𝓝 (L t))) ∧
+      EqOn (smoothCKLaplacian^[m] (smoothAxial (2 * m + 1) (holA f) (holB f)))
+        (generalizedCKAnalytic fun t =>
+          (((2 * m)‼ : ℝ) * L t) • euclideanCliffordCoordinateEquiv (2 * m + 1) 1)
+        (axialDomain (2 * m + 1) (Metric.ball (t₀, 0) ε)) := by
+  have hU := isOpen_holDomain hD
+  have ha := (contDiffOn_holA_holB hD hf).1
+  obtain ⟨ε₁, hε₁, hE⟩ :=
+    eqOn_smoothCKLaplacian_iterate_holomorphic_generalizedCKAnalytic m hD hf hint ht₀
+  obtain ⟨ε₂, hε₂, hball⟩ := Metric.isOpen_iff.1 hD _ ht₀
+  set L : ℝ → ℝ := fun t => 2 ^ m * (fueterAxisConst m * (iteratedDeriv (2 * m) f t).re)
+  refine ⟨min ε₁ ε₂, lt_min hε₁ hε₂, L, fun t ht => ?_, fun p hp => ?_⟩
+  · have htD : (t : ℂ) ∈ D := hball (by
+      rw [Metric.mem_ball, Complex.dist_eq, ← Complex.ofReal_sub, Complex.norm_real,
+        Real.norm_eq_abs]
+      exact ht.trans_le (min_le_right _ _))
+    have ht0 : (t, (0 : ℝ)) ∈ holDomain D := mem_holDomain_axis.2 htD
+    obtain ⟨δ₁, hδ₁, hb₁⟩ := Metric.isOpen_iff.1 hU _ ht0
+    obtain ⟨δ₂, hδ₂, hb₂⟩ := Metric.isOpen_iff.1 hD _ htD
+    set δ := min 1 (min δ₁ δ₂)
+    have hδ : 0 < δ := lt_min one_pos (lt_min hδ₁ hδ₂)
+    have hδr : ∀ r : ℝ, |r| < δ → (t, r ^ 2) ∈ holDomain D ∧ (t : ℂ) + |r| * I ∈ D := by
+      intro r hr
+      have hr1 : |r| < 1 := hr.trans_le (min_le_left _ _)
+      have hr2 : |r| < δ₁ := hr.trans_le ((min_le_right _ _).trans (min_le_left _ _))
+      have hr3 : |r| < δ₂ := hr.trans_le ((min_le_right _ _).trans (min_le_right _ _))
+      refine ⟨hb₁ ?_, hb₂ ?_⟩
+      · rw [Metric.mem_ball, Prod.dist_eq, dist_self, Real.dist_eq, sub_zero,
+          max_eq_right (abs_nonneg _), abs_of_nonneg (sq_nonneg r)]
+        calc r ^ 2 = |r| * |r| := by rw [abs_mul_abs_self, sq]
+          _ ≤ |r| * 1 := mul_le_mul_of_nonneg_left hr1.le (abs_nonneg _)
+          _ < δ₁ := by linarith
+      · rw [Metric.mem_ball, Complex.dist_eq, add_sub_cancel_left, norm_mul, Complex.norm_I,
+          mul_one, Complex.norm_real, Real.norm_eq_abs, abs_abs]
+        exact hr3
+    have hc : ContinuousAt (fun r : ℝ => 2 ^ m * axialRadialDeriv^[m] (holA f) (t, r ^ 2)) 0 := by
+      have hA := ((contDiffOn_axialRadialDeriv_iterate_of_isOpen ha hU m).contDiffAt
+        (hU.mem_nhds (by simpa using ht0))).continuousAt
+      have h0 : ((t, (0 : ℝ) ^ 2) : ℝ × ℝ) = (t, 0) := by simp
+      exact continuousAt_const.mul
+        ((h0 ▸ hA).comp (f := fun r : ℝ => ((t, r ^ 2) : ℝ × ℝ)) (by fun_prop))
+    have hlim := hc.tendsto.mono_left (nhdsWithin_le_nhds (s := {0}ᶜ))
+    simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow] at hlim
+    rw [axialRadialDeriv_iterate_holA_axis hD hf hint m htD] at hlim
+    refine hlim.congr' ?_
+    have hO : {s : ℝ | |s| < δ} ∈ 𝓝 (0 : ℝ) :=
+      (isOpen_lt continuous_abs continuous_const).mem_nhds (by simpa using hδ)
+    filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds hO] with r hr0 hr
+    exact (iterate_inv_mul_deriv_holRe hD hf hint hδr m hr0 hr).symm
+  · have hp1 : p ∈ axialDomain (2 * m + 1) (Metric.ball (t₀, 0) ε₁) :=
+      Metric.ball_subset_ball (min_le_left _ _) hp
+    rw [hE hp1]
+    congr 1
+    funext t
+    congr 1
+    simp only [L, fueterSceConst, Nat.doubleFactorial_two_mul]
+    push_cast
+    rw [show (4 : ℝ) ^ m = 2 ^ m * 2 ^ m by rw [← mul_pow]; norm_num]
+    ring
 
 end CliffordAnalysis

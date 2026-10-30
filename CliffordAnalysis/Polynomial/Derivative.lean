@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Basic
+module
+
+public import CliffordAnalysis.Polynomial.Basic
 
 /-!
 # Coordinate derivatives of Clifford-valued polynomials
@@ -13,6 +15,8 @@ The partial derivative acts on the scalar polynomial tensor factor and leaves th
 Clifford coefficient unchanged. Mathlib's heterobasic tensor-product `lTensor`
 packages this directly as a Clifford-linear endomorphism.
 -/
+
+@[expose] public section
 
 noncomputable section
 

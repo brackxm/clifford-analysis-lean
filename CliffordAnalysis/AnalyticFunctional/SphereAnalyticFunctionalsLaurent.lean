@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.SphereAnalyticFunctionalsRepresentation
-import CliffordAnalysis.FunctionTheory.LaurentKernelEstimate
-import CliffordAnalysis.AnalyticFunctional.SphericalKernelGegenbauer
+module
+
+public import CliffordAnalysis.AnalyticFunctional.SphereAnalyticFunctionalsRepresentation
+public import CliffordAnalysis.FunctionTheory.LaurentKernelEstimate
+public import CliffordAnalysis.AnalyticFunctional.SphericalKernelGegenbauer
 
 /-!
 # The Laurent decomposition of the Cauchy transform of an analytic functional on the sphere
@@ -14,7 +16,7 @@ import CliffordAnalysis.AnalyticFunctional.SphericalKernelGegenbauer
 `T̂ = ∑ₖ χ_{ℝ^{m+1} ∖ B̄(0,1)} Q_k T̂ − ∑ₖ χ_{B(0,1)} (−P_k T̂)`, with
 `−P_k T̂(x) = ω_{m+1}⁻¹ C(k+m−1, k+1) ⟨T_ω, K_{k,m+1,ω}(x)⟩` and
 `Q_k T̂(x) = ω_{m+1}⁻¹ C(k+m−1, k+1) ⟨T_ω, K_{k,m+1,x}(ω)/|x|^{m+k}⟩`. Here, in the model
-`ℝ^{n+1}` with `Cl_{0,n+1}`, for the functionals of `Harmonic/SphereAnalyticFunctionals.lean`:
+`ℝ^{n+1}` with `Cl_{0,n+1}`, for the functionals of `AnalyticFunctional/SphereAnalyticFunctionals.lean`:
 
 * `IsSphereAnalyticFunctional.map_finset_sum`, `IsSphereAnalyticFunctional.map_smul_germ` — `T` on
   finite sums of germs and real multiples;
@@ -47,6 +49,8 @@ characteristic functions express the two regions.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

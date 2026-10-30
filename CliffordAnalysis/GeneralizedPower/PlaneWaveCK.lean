@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWave
-import CliffordAnalysis.CKSmooth.Painleve
-import CliffordAnalysis.CKSmooth.GeneralizedPower
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWave
+public import CliffordAnalysis.CKSmooth.Painleve
+public import CliffordAnalysis.CKSmooth.GeneralizedPower
 
 /-!
 # The generalized power plane-wave integrals are generalized powers
@@ -39,6 +41,8 @@ the source's `S_α(Pₖ)`: on `x₀ = 0`, by `ω² = −1`, they are
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

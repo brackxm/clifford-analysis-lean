@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Scalar.FischerPolarUnique
-import CliffordAnalysis.Scalar.IsobaricFischer
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Matrix.Rank
+module
+
+public import CliffordAnalysis.Scalar.FischerPolarUnique
+public import CliffordAnalysis.Scalar.IsobaricFischer
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!
 # Fischer's isobaric polar processes, functions of two rows, kernels
@@ -59,6 +61,8 @@ of §11 I (`A(F) = (N)`, `B(G) = (M)`, (77)–(79)) are `Scalar/FischerRelations
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Scalar.Fischer
-import CliffordAnalysis.Smooth.Laplacian
+module
+
+public import CliffordAnalysis.Scalar.Fischer
+public import CliffordAnalysis.Smooth.Laplacian
 
 /-!
 # The scalar harmonic polynomials are harmonic functions
@@ -33,6 +35,8 @@ The real-valued statements are obtained from the Clifford-valued ones by post-co
 grade-zero coordinate functional, which is continuous because the Clifford algebra is
 finite-dimensional.
 -/
+
+@[expose] public section
 
 noncomputable section
 

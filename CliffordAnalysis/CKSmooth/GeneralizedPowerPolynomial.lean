@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.GeneralizedPower
-import CliffordAnalysis.Smooth.Rodrigues
-import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
+module
+
+public import CliffordAnalysis.CKSmooth.GeneralizedPower
+public import CliffordAnalysis.Smooth.Rodrigues
+public import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
 
 /-!
 # The generalized powers at even integers are polynomial
@@ -22,6 +24,8 @@ uniqueness of the CK extension from `x₀ = 0`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

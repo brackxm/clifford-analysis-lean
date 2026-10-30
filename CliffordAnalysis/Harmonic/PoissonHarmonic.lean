@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.Poisson
-import CliffordAnalysis.Analysis.PoissonKernel
+module
+
+public import CliffordAnalysis.Spherical.Poisson
+public import CliffordAnalysis.Analysis.PoissonKernel
 
 /-!
 # The Poisson integral is harmonic in the ball
@@ -25,6 +27,8 @@ the kernel, jointly continuous off the diagonal: `u` is `C²`, and each second d
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -196,7 +200,7 @@ theorem harmonicOnNhd_poissonIntegral {f : unitSphere n → ℝ} (hf : Continuou
           simpa using h
       have hder := hasFDerivAt_integral_of_continuousOn (μ := sphereMeasure n) hU hFv hGv hdv hy
       have hGvy : Continuous fun ω => (G' y ω).flip v :=
-        hGv.comp_continuous (continuous_const.prodMk continuous_id) fun ω => ⟨hy, trivial⟩
+        (hGv.comp_continuous (continuous_const.prodMk continuous_id) fun _ => ⟨hy, trivial⟩ :)
       rw [h1, (hder.congr_of_eventuallyEq hgv).fderiv,
         ContinuousLinearMap.integral_apply (integrable_sphereMeasure_of_continuous hGvy)]
       refine integral_congr_ae (Eventually.of_forall fun ω => ?_)

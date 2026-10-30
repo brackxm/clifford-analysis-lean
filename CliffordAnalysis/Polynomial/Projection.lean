@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Fischer
+module
+
+public import CliffordAnalysis.Polynomial.Fischer
 
 /-!
 # Homogeneous harmonic and monogenic projections
@@ -14,6 +16,8 @@ milestone.  The finite harmonic projector from `Fischer.lean` is bundled as a
 real-linear map on each homogeneous degree, and the harmonic Fischer linear
 equivalence is used to extract the monogenic summand linearly.
 -/
+
+@[expose] public section
 
 noncomputable section
 

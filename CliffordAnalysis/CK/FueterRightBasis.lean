@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.FueterExpansion
-import CliffordAnalysis.CK.RightEquivalence
+module
+
+public import CliffordAnalysis.CK.FueterExpansion
+public import CliffordAnalysis.CK.RightEquivalence
 
 /-!
 # The Fueter monomials as a basis over the right Clifford action
@@ -33,6 +35,8 @@ orthogonality statement: the Clifford-valued Fischer form of `Polynomial/Fischer
 on the polynomial side and nothing transports it to the CK side, so "basis" means basis, not
 orthogonal basis.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

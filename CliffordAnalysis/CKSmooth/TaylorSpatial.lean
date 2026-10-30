@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.Taylor
+module
+
+public import CliffordAnalysis.CKSmooth.Taylor
 
 /-!
 # The Taylor coefficients of a monogenic function are its spatial derivatives
@@ -52,6 +54,8 @@ of 11.2.5 is not the source's induction on `k` with Euler's formula, but the exp
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.CauchyTransform
-import CliffordAnalysis.GeneralizedTaylor.LaurentCoefficientLimit
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.CauchyTransform
+public import CliffordAnalysis.GeneralizedTaylor.LaurentCoefficientLimit
 
 /-!
 # The weak limits of the two parts of the Cauchy transform of order `k`
@@ -53,6 +55,8 @@ the pairing of Theorem 5.4.2 and along `ρ → 0+` for the integrals.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

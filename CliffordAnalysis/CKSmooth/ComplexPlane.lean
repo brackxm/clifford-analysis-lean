@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.Harmonic
-import Mathlib.Analysis.Complex.Conformal
+module
+
+public import CliffordAnalysis.CKSmooth.Harmonic
+public import Mathlib.Analysis.Complex.Conformal
 
 /-!
 # From Clifford analysis in `ℝ²` to complex analysis in the plane
@@ -40,6 +42,8 @@ The rest of the source's dictionary: the Cauchy kernel `1/(2π z)`, the spherica
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

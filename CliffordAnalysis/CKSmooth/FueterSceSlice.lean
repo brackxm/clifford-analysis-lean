@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.AxialUniqueness
-import Mathlib.Data.Nat.Factorial.DoubleFactorial
+module
+
+public import CliffordAnalysis.CKSmooth.AxialUniqueness
+public import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
 /-!
 # The Fueter–Sce map on slice functions in the radius
@@ -24,6 +26,8 @@ off the axis. The library writes axial functions in `s = |x|²`, `F = a(x₀, s)
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

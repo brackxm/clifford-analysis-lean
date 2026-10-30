@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Smooth.LinearSubstitution
+module
+
+public import CliffordAnalysis.Smooth.LinearSubstitution
 
 /-!
 # Permuting the coordinates of a monogenic function
@@ -32,6 +34,8 @@ Only permutations of the coordinates, by a direct chain rule; the general orthog
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

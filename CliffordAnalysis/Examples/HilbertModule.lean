@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polynomial.CliffordL2Module
+module
+
+public import CliffordAnalysis.Polynomial.CliffordL2Module
 
 /-!
 # `Cl_{0,n}` as a Hilbert module over itself
@@ -20,6 +22,8 @@ hypotheses there are not vacuous.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

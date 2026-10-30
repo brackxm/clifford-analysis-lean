@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.MonogenicFunkHecke
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import CliffordAnalysis.GeneralizedPower.PlaneWaveConstants
+module
+
+public import CliffordAnalysis.Spherical.MonogenicFunkHecke
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveConstants
 
 /-!
 # The Funk–Hecke formula for integrable profiles
@@ -24,12 +26,16 @@ continuous profiles. Here:
   its Clifford-valued forms for harmonics, spherical monogenics and their position images;
 * `integrable_abs_inner_rpow` — `|⟨·, η⟩|^α` is integrable on the sphere for `α > −1`, `n ≥ 2`,
   its integral being a positive Beta value through the image measure;
+* `sphereIntegral_planeWave_mul_sphereRestrict_of_rpow_profile` — the reduction on `x₀ = 0` for a
+  profile `f(r t) = r^α G(t)`, `|G(t)| ≤ |t|^α`, `α > −1`;
 * `sphereIntegral_planeWave_cpow_mul_sphereRestrict_of_neg_one_lt` — **(4.9) for `α > −1`**:
   `∫ ψ_ω(⟨x, ω⟩^α) P_k(ω) dσ(ω) = r^α (λ_k(Re t^α) P_k(ξ) − λ_{k+1}(Im t^α) ξ P_k(ξ))`, `x = r ξ`,
   the source's range; `GeneralizedPower/PlaneWave.lean` has `α > 0`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -320,6 +326,49 @@ theorem sphereIntegral_planeWave_mul_sphereRestrict_of_integrable {f : ℂ → �
   · simp_rw [hpos]
     exact hint F₂ _ hi₂'
 
+/-- **Plane-wave integrals against spherical monogenics on `x₀ = 0`, a profile of order `α > −1`**:
+if `f(r t) = r^α G(t)` on the real line, `r > 0`, with `G` measurable and `|G(t)| ≤ |t|^α`, then for
+`x = r η`, `∫ ψ_ω(f(⟨x, ω⟩)) P_k(ω) dσ(ω) = r^α (λ_k(Re G) P_k(η) − λ_{k+1}(Im G) η P_k(η))`,
+`n ≥ 2`; `G(t) = t^α` is [DSS92, III.4.3, (4.9), p. 341], `G(t) = \overline{t^α}` its lower sign. -/
+theorem sphereIntegral_planeWave_mul_sphereRestrict_of_rpow_profile (hn : 2 ≤ n) {α : ℝ}
+    (hα : -1 < α) {f : ℂ → ℂ} {G : ℝ → ℂ} (hGm : Measurable G) (hG : ∀ t, ‖G t‖ ≤ |t| ^ α)
+    {r : ℝ} (hr : 0 < r)
+    (hf : ∀ t : ℝ, f ((r * t : ℝ) + (0 : ℝ) * Complex.I) = ((r ^ α : ℝ) : ℂ) * G t)
+    {k : ℕ} {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k)
+    (η : unitSphere n) :
+    sphereIntegral (fun ω =>
+        planeWaveHom ω (f (planeWaveCoord ω (0, r • euclideanSpaceEquiv n η))) *
+          sphereRestrict n M ω) =
+      r ^ α • (funkHeckeCoefficient n k (fun t => (G t).re) • sphereRestrict n M η -
+        funkHeckeCoefficient n (k + 1) (fun t => (G t).im) •
+          (CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n η) *
+            sphereRestrict n M η)) := by
+  have hmeas : Measurable fun t : ℝ => f ((r * t : ℝ) + (0 : ℝ) * Complex.I) := by
+    simp only [hf]
+    exact measurable_const.mul hGm
+  have hbound : ∀ t : ℝ, ‖f ((r * t : ℝ) + (0 : ℝ) * Complex.I)‖ ≤ r ^ α * |t| ^ α :=
+    fun t => by
+      rw [hf, norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.rpow_nonneg hr.le α)]
+      exact mul_le_mul_of_nonneg_left (hG t) (Real.rpow_nonneg hr.le α)
+  have hdom := (integrable_abs_inner_rpow hn hα η).const_mul (r ^ α)
+  have hcm : Continuous fun ω : unitSphere n => inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η :=
+    continuous_subtype_val.inner continuous_const
+  have hi : ∀ g : ℂ → ℝ, Measurable g → (∀ z, |g z| ≤ ‖z‖) →
+      Integrable (fun ω : unitSphere n =>
+        g (f ((r * inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η : ℝ) + (0 : ℝ) * Complex.I)))
+        (sphereMeasure n) := fun g hg hgz =>
+    hdom.mono' ((hg.comp (hmeas.comp hcm.measurable)).aestronglyMeasurable)
+      (Filter.Eventually.of_forall fun ω => by
+        rw [Real.norm_eq_abs]
+        exact (hgz _).trans (hbound _))
+  rw [sphereIntegral_planeWave_mul_sphereRestrict_of_integrable
+    (Complex.measurable_re.comp hmeas) (Complex.measurable_im.comp hmeas)
+    (hi _ Complex.measurable_re fun z => Complex.abs_re_le_norm z)
+    (hi _ Complex.measurable_im fun z => Complex.abs_im_le_norm z) hM]
+  simp only [hf, Complex.re_ofReal_mul, Complex.im_ofReal_mul]
+  rw [funkHeckeCoefficient_const_mul, funkHeckeCoefficient_const_mul, smul_sub, smul_smul,
+    smul_smul]
+
 /-- **The generalized power plane-wave integrals on `x₀ = 0`, `α > −1`** [DSS92, III.4.3,
 (4.8)–(4.9), p. 341], `n ≥ 2`: for `P_k ∈ M_k` and `x = r ξ`, `r > 0`,
 `∫ ψ_ω(⟨x, ω⟩^α) P_k(ω) dσ(ω) = r^α (λ_k(Re t^α) P_k(ξ) − λ_{k+1}(Im t^α) ξ P_k(ξ))`,
@@ -334,33 +383,11 @@ theorem sphereIntegral_planeWave_cpow_mul_sphereRestrict_of_neg_one_lt (hn : 2 �
         funkHeckeCoefficient n (k + 1) (fun t => ((t : ℂ) ^ (α : ℂ)).im) •
           (CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n η) *
             sphereRestrict n M η)) := by
-  have hpow : ∀ t : ℝ, ((r * t : ℝ) + (0 : ℝ) * Complex.I : ℂ) ^ (α : ℂ) =
-      ((r ^ α : ℝ) : ℂ) * (t : ℂ) ^ (α : ℂ) := fun t => by
-    rw [Complex.ofReal_zero, zero_mul, add_zero, Complex.ofReal_mul, ofReal_mul_cpow hr,
+  refine sphereIntegral_planeWave_mul_sphereRestrict_of_rpow_profile (f := fun z => z ^ (α : ℂ))
+    (G := fun t => (t : ℂ) ^ (α : ℂ)) hn hα (Complex.measurable_ofReal.pow_const _) (fun t => ?_)
+    hr (fun t => ?_) hM η
+  · rw [Complex.norm_cpow_real, Complex.norm_real, Real.norm_eq_abs]
+  · rw [Complex.ofReal_zero, zero_mul, add_zero, Complex.ofReal_mul, ofReal_mul_cpow hr,
       Complex.ofReal_cpow hr.le]
-  have hmeas : Measurable fun t : ℝ => ((r * t : ℝ) + (0 : ℝ) * Complex.I : ℂ) ^ (α : ℂ) := by
-    simp only [hpow]
-    exact measurable_const.mul (Complex.measurable_ofReal.pow_const _)
-  have hbound : ∀ t : ℝ, ‖((r * t : ℝ) + (0 : ℝ) * Complex.I : ℂ) ^ (α : ℂ)‖ ≤ r ^ α * |t| ^ α :=
-    fun t => by
-      rw [hpow, norm_mul, Complex.norm_cpow_real, Complex.norm_real, Complex.norm_real,
-        Real.norm_of_nonneg (Real.rpow_nonneg hr.le α), Real.norm_eq_abs]
-  have hdom := (integrable_abs_inner_rpow hn hα η).const_mul (r ^ α)
-  have hcm : Continuous fun ω : unitSphere n => inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η :=
-    continuous_subtype_val.inner continuous_const
-  have hi : ∀ g : ℂ → ℝ, Measurable g → (∀ z, |g z| ≤ ‖z‖) →
-      Integrable (fun ω : unitSphere n => g (((r * inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η : ℝ) +
-        (0 : ℝ) * Complex.I : ℂ) ^ (α : ℂ))) (sphereMeasure n) := fun g hg hgz =>
-    hdom.mono' ((hg.comp (hmeas.comp hcm.measurable)).aestronglyMeasurable)
-      (Filter.Eventually.of_forall fun ω => by
-        rw [Real.norm_eq_abs]
-        exact (hgz _).trans (hbound _))
-  rw [sphereIntegral_planeWave_mul_sphereRestrict_of_integrable (f := fun z => z ^ (α : ℂ))
-    (Complex.measurable_re.comp hmeas) (Complex.measurable_im.comp hmeas)
-    (hi _ Complex.measurable_re fun z => Complex.abs_re_le_norm z)
-    (hi _ Complex.measurable_im fun z => Complex.abs_im_le_norm z) hM]
-  simp only [hpow, Complex.re_ofReal_mul, Complex.im_ofReal_mul]
-  rw [funkHeckeCoefficient_const_mul, funkHeckeCoefficient_const_mul, smul_sub, smul_smul,
-    smul_smul]
 
 end CliffordAnalysis

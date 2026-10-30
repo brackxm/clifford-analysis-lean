@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polynomial.CliffordFunctionals
-import CliffordAnalysis.Polynomial.CliffordModuleDuals
+module
+
+public import CliffordAnalysis.Polynomial.CliffordFunctionals
+public import CliffordAnalysis.Polynomial.CliffordModuleDuals
 
 /-!
 # The quadratic space `V_{n,s}` and the real dual `X'`
@@ -37,6 +39,8 @@ giving the positive definite form, and the indices run over `Fin n` from `0`, so
 standard vectors `Pi.single i 1`. The real dual is stated, as `X*` in
 `CliffordAnalysis.Polynomial.CliffordModuleDuals`, as a subspace cut out by the bound.
 -/
+
+@[expose] public section
 
 open Finset
 

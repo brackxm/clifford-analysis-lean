@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.LocalL1Convergence
-import CliffordAnalysis.Spherical.HilbertSum
-import CliffordAnalysis.Harmonic.MonogenicSpace
+module
+
+public import CliffordAnalysis.Harmonic.LocalL1Convergence
+public import CliffordAnalysis.Spherical.HilbertSum
+public import CliffordAnalysis.Harmonic.MonogenicSpace
 
 /-!
 # The Bergman space of the unit ball
@@ -33,6 +35,8 @@ and locally `L²`-convergent monogenic functions converge locally uniformly to a
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

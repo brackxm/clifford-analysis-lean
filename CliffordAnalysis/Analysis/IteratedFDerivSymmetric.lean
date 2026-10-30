@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.GroupTheory.Perm.Sign
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.GroupTheory.Perm.Sign
 
 /-!
 # The iterated derivatives of a smooth function are symmetric
@@ -36,6 +38,8 @@ here for functions of class `C^∞` on the whole space, which covers the test fu
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open Set Function Equiv
 open scoped ContDiff

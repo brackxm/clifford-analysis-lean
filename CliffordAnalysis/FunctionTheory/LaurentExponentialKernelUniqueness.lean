@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.LaurentExponentialKernelEquations
+module
+
+public import CliffordAnalysis.FunctionTheory.LaurentExponentialKernelEquations
 
 /-!
 # Uniqueness for the equations of `H(u, y)`
@@ -38,6 +40,8 @@ the identity theorem gives `f(u, y) = H(u, y)` at `t = 1`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

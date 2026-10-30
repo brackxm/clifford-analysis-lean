@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Gegenbauer
-import CliffordAnalysis.Gegenbauer.Basic
+module
+
+public import CliffordAnalysis.CK.Gegenbauer
+public import CliffordAnalysis.Gegenbauer.Basic
 
 /-!
 # The Gegenbauer form of `CK(x^s P_k)` through the classical `C_s^μ`
@@ -27,6 +29,8 @@ source's proof between its two coefficient functions `A = λ C_s^μ` and
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

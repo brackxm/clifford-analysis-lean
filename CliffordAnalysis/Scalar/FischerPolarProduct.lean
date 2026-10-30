@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Scalar.FischerKernel
+module
+
+public import CliffordAnalysis.Scalar.FischerKernel
 
 /-!
 # Fischer's polar processes: (59)–(60) and products of nonzero processes
@@ -49,6 +51,8 @@ Hauptfaltung, and §7 III with (61)–(64), p. 49, which represents the operatio
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

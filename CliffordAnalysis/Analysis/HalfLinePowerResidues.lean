@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.Calculus.Taylor
+module
+
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.Calculus.Taylor
 
 /-!
 # The distribution `x₊^λ`: continuation and residues
@@ -46,6 +48,8 @@ and the decay hypothesis replaces the Schwartz class.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

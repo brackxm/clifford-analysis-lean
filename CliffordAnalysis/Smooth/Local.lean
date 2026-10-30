@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.Laplacian
-import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+module
+
+public import CliffordAnalysis.Smooth.Laplacian
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 /-!
 # Monogenic and harmonic functions on an open set
@@ -120,6 +122,8 @@ the `C²` theorems state their hypothesis, `D f = 0` on `Ω`, explicitly.
 * `CliffordContDiffOn.smoothDirac_smoothDirac_eqOn`, `CliffordContDiffOn.harmonicOnNhd`,
   `harmonicAt_of_cliffordContDiff` — the same at `C²`.
 -/
+
+@[expose] public section
 
 open scoped ContDiff Topology
 

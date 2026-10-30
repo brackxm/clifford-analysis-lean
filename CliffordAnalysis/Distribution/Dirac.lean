@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Distribution.Basic
-import CliffordAnalysis.Smooth.Dirac
+module
+
+public import CliffordAnalysis.Distribution.Basic
+public import CliffordAnalysis.Smooth.Dirac
 
 /-!
 # The distributional Euclidean Dirac operator
@@ -31,6 +33,8 @@ distribution induced by `f`: the distributional operator *extends* the classical
 The two monogenicity corollaries follow immediately, and together they say that for smooth
 functions distributional monogenicity and classical monogenicity are the same condition.
 -/
+
+@[expose] public section
 
 open TopologicalSpace
 open scoped Distributions

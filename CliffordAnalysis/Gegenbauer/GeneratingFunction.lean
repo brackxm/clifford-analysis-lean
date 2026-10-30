@@ -3,8 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Gegenbauer.Basic
-import Mathlib.Analysis.Analytic.Binomial
+module
+
+public import CliffordAnalysis.Gegenbauer.Basic
+public import Mathlib.Analysis.Analytic.Binomial
+public import Mathlib.Data.Nat.Choose.Cast
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-!
 # The generating function of the Gegenbauer polynomials
@@ -43,6 +47,8 @@ series on every closed disc of radius `R < 1` is, by uniqueness of power-series 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.SpinAction
-import CliffordAnalysis.Smooth.Position
-import CliffordAnalysis.Smooth.RightDirac
+module
+
+public import CliffordAnalysis.Polynomial.SpinAction
+public import CliffordAnalysis.Smooth.Position
+public import CliffordAnalysis.Smooth.RightDirac
 
 /-!
 # Linear changes of variables on smooth functions: reflections and the `Spin` action
@@ -45,6 +47,8 @@ commutes with `L(s)` (`smoothPosition_smoothSpinAction`).  The `Spin` action is 
 `smoothSpinActionHom`, as `spinActionHom` is on polynomials, and realization carries the
 polynomial action to it.
 -/
+
+@[expose] public section
 
 open scoped BigOperators ContDiff
 

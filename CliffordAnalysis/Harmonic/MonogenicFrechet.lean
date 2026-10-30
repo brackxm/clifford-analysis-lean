@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Harmonic.MonogenicMontel
-import Mathlib.Topology.Algebra.Module.UniformConvergence
-import Mathlib.Topology.Algebra.Module.LocallyConvex
-import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+module
+
+public import CliffordAnalysis.Harmonic.MonogenicMontel
+public import Mathlib.Topology.Algebra.Module.UniformConvergence
+public import Mathlib.Topology.Algebra.Module.LocallyConvex
+public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
 /-!
 # The space of monogenic functions is a Fréchet space
@@ -32,6 +34,8 @@ continuous on `M(Ω)` because monogenic functions are bounded on compacts.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

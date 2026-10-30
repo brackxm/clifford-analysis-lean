@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Derivative
-import Mathlib.Algebra.MvPolynomial.Rename
+module
+
+public import CliffordAnalysis.Polynomial.Derivative
+public import Mathlib.Algebra.MvPolynomial.Rename
 
 /-!
 # Polynomial Cauchy–Kovalevskaya coordinate splitting
@@ -20,6 +22,8 @@ This file only builds the coordinate-splitting API: the ambient polynomial
 space, the lift of spatial boundary data, and the distinguished/spatial
 partial derivatives. The finite CK extension itself is constructed later.
 -/
+
+@[expose] public section
 
 noncomputable section
 

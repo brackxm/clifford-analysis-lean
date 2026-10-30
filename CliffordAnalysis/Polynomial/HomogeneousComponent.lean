@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.PositionDirac
+module
+
+public import CliffordAnalysis.Polynomial.PositionDirac
 
 /-!
 # Homogeneous components of Clifford polynomials, and eigenvectors of `E`
@@ -21,6 +23,8 @@ The payoff is the step [DSS92, II.1.12.1, p. 220] opens the proof of Proposition
 nonzero eigenvector of `E` is homogeneous, of degree its eigenvalue
 (`exists_mem_homogeneous_of_polynomialEuler_eq_smul`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

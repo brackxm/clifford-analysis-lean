@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Bergman.Reproducing
-import CliffordAnalysis.CKSmooth.Identification
+module
+
+public import CliffordAnalysis.Bergman.Reproducing
+public import CliffordAnalysis.CKSmooth.Identification
 
 /-!
 # The Bergman projection
@@ -30,6 +32,8 @@ Bergman projection formula; [BDS82, §24, §29.7] state the reproducing property
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

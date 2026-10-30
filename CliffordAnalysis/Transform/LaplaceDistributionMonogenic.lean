@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.LaplaceDistribution
-import CliffordAnalysis.CKSmooth.MonogenicC1
+module
+
+public import CliffordAnalysis.Transform.LaplaceDistribution
+public import CliffordAnalysis.CKSmooth.MonogenicC1
 
 /-!
 # The Laplace transform of a tempered distribution is left monogenic
@@ -90,6 +92,8 @@ partial derivatives `T(∂_v (α E₂)(·, x))` of `LT` are continuous by the sa
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -940,7 +944,7 @@ theorem exists_weighted_norm_iteratedFDeriv_cutoff_update_cliffordExpLower_le
           Real.exp (-(ρ * |x₀|)) := by
   set σ : Finset (Fin n) → ℝ := fun S => if i ∈ symmDiff S {i} then 1 else -1
   have hgi : ContDiffOn ℝ ∞ (fun t : EuclideanPoint n => t i) {t | t ≠ 0} :=
-    (contDiff_apply ℝ ℝ i).contDiffOn
+    (contDiff_apply ℝ (fun _ => ℝ) i).contDiffOn
   have hb : ∀ S : Finset (Fin n), ContDiffOn ℝ ∞
       (fun t => (σ S * t i) • cliffordExpLowerCoeffCoord (symmDiff S {i}) t) {t | t ≠ 0} :=
     fun S => (contDiffOn_const.mul hgi).smul (contDiffOn_cliffordExpLowerCoeffCoord _)

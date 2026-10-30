@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Distribution.Dirac
-import CliffordAnalysis.Smooth.Local
+module
+
+public import CliffordAnalysis.Distribution.Dirac
+public import CliffordAnalysis.Smooth.Local
 
 /-!
 # The Dirac operators are not the zero map
@@ -67,6 +69,8 @@ Where an argument below needs `(1 : EuclideanCliffordAlgebra n) ≠ 0`, it gets 
 mathlib's `Nontrivial (CliffordAlgebra Q)` instance (any nontrivial base ring in which `2` is
 invertible), so `one_ne_zero` applies with no argument from this library.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.GeneralizedCKAppell
+module
+
+public import CliffordAnalysis.GeneralizedPower.GeneralizedCKAppell
 
 /-!
 # The Cauchy kernel and the monogenic monomials as generalized CK extensions
@@ -25,6 +27,8 @@ derivatives, `x₀^{−k−m+1}` up to constants and signs, is not written out.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

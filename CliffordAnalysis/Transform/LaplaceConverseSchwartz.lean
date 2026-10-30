@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.LaplaceConverse
-import CliffordAnalysis.Transform.FourierSchwartzContinuity
+module
+
+public import CliffordAnalysis.Transform.LaplaceConverse
+public import CliffordAnalysis.Transform.FourierSchwartzContinuity
 
 /-!
 # The converse of the Laplace estimates: the jump is rapidly decreasing
@@ -46,6 +48,8 @@ left monogenic counterpart, with `u` on the right.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

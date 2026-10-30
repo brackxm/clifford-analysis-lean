@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.PolarAxialMonogenic
-import Mathlib.Analysis.Calculus.SmoothSeries
+module
+
+public import CliffordAnalysis.Axial.PolarAxialMonogenic
+public import Mathlib.Analysis.Calculus.SmoothSeries
 
 /-!
 # Axially monogenic functions of degree `k` as power series in `x₀`
@@ -48,6 +50,8 @@ stated multiplied out, `(l + 1) aₗ₊₁ = bₗ' + μ/ρ bₗ`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open scoped ContDiff Topology
 open Filter

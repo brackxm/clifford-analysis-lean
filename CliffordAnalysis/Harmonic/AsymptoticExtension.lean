@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.RegularAtInfinity
-import CliffordAnalysis.Harmonic.MonogenicSpace
+module
+
+public import CliffordAnalysis.Harmonic.RegularAtInfinity
+public import CliffordAnalysis.Harmonic.MonogenicSpace
 
 /-!
 # Regularity at infinity through asymptotic extensions
@@ -63,6 +65,8 @@ mirror image.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

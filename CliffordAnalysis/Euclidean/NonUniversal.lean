@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.Grade
-import CliffordAnalysis.Euclidean.Ideals
-import Mathlib.Algebra.Quaternion
+module
+
+public import CliffordAnalysis.Euclidean.Grade
+public import CliffordAnalysis.Euclidean.Ideals
+public import Mathlib.Algebra.Quaternion
 
 /-!
 # Universal and non-universal Clifford algebras for `ℝ^{0,n}`
@@ -41,6 +43,8 @@ so `f` is injective; for `n ≡ 3 (mod 4)` the kernel is `0` or one of the eigen
 and then `f(e_N) = ∓1`. In case (iii), `f` is injective on the simple `Cl⁺_{0,n}`, and onto `A`,
 an odd `x` being `e_N (e_N x)` with `e_N x` even; so `A ≅ Cl⁺_{0,n}` as vector spaces.
 -/
+
+@[expose] public section
 
 open CliffordAlgebra
 

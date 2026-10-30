@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.SphereTrace
-import CliffordAnalysis.CKSmooth.GeneralizedPower
-import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
-import CliffordAnalysis.Harmonic.WeightedAlmansi
+module
+
+public import CliffordAnalysis.AnalyticFunctional.SphereTrace
+public import CliffordAnalysis.CKSmooth.GeneralizedPower
+public import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
+public import CliffordAnalysis.Harmonic.WeightedAlmansi
 
 /-!
 # Homogeneous functions as series of generalized powers
@@ -61,6 +63,8 @@ of `{|x₀| < |x|}`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

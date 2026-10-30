@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Axial.Realization
-import CliffordAnalysis.CK.RieszSystem
-import CliffordAnalysis.Axial.FueterSceLocal
+module
+
+public import CliffordAnalysis.Axial.Realization
+public import CliffordAnalysis.CK.RieszSystem
+public import CliffordAnalysis.Axial.FueterSceLocal
 
 /-!
 # The realization intertwines the polynomial and the smooth CK operators
@@ -40,6 +42,8 @@ realizes the polynomial Fueter–Sce and Sommen polynomials through the smooth c
   `ckRealize_ckLaplacian_iterate_ckPosition_pow_mul_boundaryLift`); the second proof of the
   polynomial theorems they allow is `IndependentProofs/FueterSceFromSmooth.lean`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators ContDiff
 
@@ -103,7 +107,7 @@ theorem contDiff_eval_ckEvalPoint (q : MvPolynomial (Option (Fin n)) ℝ) :
       refine hq.mul ?_
       cases o with
       | none => exact contDiff_fst
-      | some i => exact (contDiff_apply ℝ ℝ i).comp contDiff_snd
+      | some i => exact (contDiff_apply ℝ (fun _ => ℝ) i).comp contDiff_snd
 
 /-- **Realized CK polynomials are `C^∞`.** -/
 theorem ckRealize_ckSmooth (f : CKPolynomial n) : CKSmooth (ckRealize n f) := by

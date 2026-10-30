@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Analysis.SimplePoleCircleAverage
-import Mathlib.Analysis.Complex.MeanValue
+module
+
+public import CliffordAnalysis.Analysis.SimplePoleCircleAverage
+public import Mathlib.Analysis.Complex.MeanValue
 
 /-!
 # Iterated circle averages at a simple pole
@@ -34,6 +36,8 @@ orders `ε < η`, `ε > η` are treated, which the source covers by its choice `
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open Set Filter Topology Metric Function Complex Real
 

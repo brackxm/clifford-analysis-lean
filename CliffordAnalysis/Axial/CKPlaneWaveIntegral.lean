@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.Realization
-import CliffordAnalysis.Spherical.PlaneWaveIntegral
+module
+
+public import CliffordAnalysis.Axial.Realization
+public import CliffordAnalysis.Spherical.PlaneWaveIntegral
 
 /-!
 # The CK extension as an integral of monogenic plane waves
@@ -32,6 +34,8 @@ The source's closed form for `Q` through the Funk–Hecke constants; Clifford-va
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

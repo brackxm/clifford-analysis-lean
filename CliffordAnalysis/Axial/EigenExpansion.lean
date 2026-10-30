@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.VectorPowerEigen
-import CliffordAnalysis.Polynomial.FischerFull
-import CliffordAnalysis.Polynomial.PositionPowerDirac
-import CliffordAnalysis.Smooth.Rodrigues
+module
+
+public import CliffordAnalysis.Axial.VectorPowerEigen
+public import CliffordAnalysis.Polynomial.FischerFull
+public import CliffordAnalysis.Polynomial.PositionPowerDirac
+public import CliffordAnalysis.Smooth.Rodrigues
 
 /-!
 # Eigenfunctions of `∂ₓ` as series `∑ₖ Eₖ(−λx) Pₖ(x)`, degree by degree
@@ -51,6 +53,8 @@ giving `fⱼ = Pⱼ`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

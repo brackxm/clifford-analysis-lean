@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.MonogenicDimension
-import CliffordAnalysis.Polynomial.RightModule
-import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
+module
+
+public import CliffordAnalysis.Polynomial.MonogenicDimension
+public import CliffordAnalysis.Polynomial.RightModule
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
 
 /-!
 # The right Dirac operator, and left/right duality
@@ -47,6 +49,8 @@ decompositions of the library remain statements about *left* monogenics.  Revers
 anti-automorphism, so the duality is an isomorphism of real vector spaces, **not** of Clifford
 modules; it exchanges the left and right module structures.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

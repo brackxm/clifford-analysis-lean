@@ -4,12 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.Restriction
-import CliffordAnalysis.Smooth.Basic
-import Mathlib.MeasureTheory.Constructions.HaarToSphere
-import Mathlib.MeasureTheory.Integral.Gamma
-import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+module
+
+public import CliffordAnalysis.Spherical.Restriction
+public import CliffordAnalysis.Smooth.Basic
+public import Mathlib.MeasureTheory.Constructions.HaarToSphere
+public import Mathlib.MeasureTheory.Integral.Gamma
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 /-!
 # Polar integration on `ℝⁿ` and the surface measure of `S^{n−1}`
@@ -73,6 +75,8 @@ Clifford–Hermite norms: this module is the integration those items share (`doc
 items 1–4).  The hypothesis `0 < n` of the integration formulas is genuine: for `n = 0`, `ℝ⁰` is
 a point of mass `1` while the sphere `S^{−1}` is empty.
 -/
+
+@[expose] public section
 
 noncomputable section
 

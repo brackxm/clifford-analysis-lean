@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polynomial.CliffordFunctionals
-import Mathlib.Analysis.InnerProductSpace.Dual
+module
+
+public import CliffordAnalysis.Polynomial.CliffordFunctionals
+public import Mathlib.Analysis.InnerProductSpace.Dual
 
 /-!
 # Hilbert `Cl_{0,n}`-modules: Riesz representation, projections, Bessel's inequality
@@ -43,6 +45,8 @@ mirror image.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

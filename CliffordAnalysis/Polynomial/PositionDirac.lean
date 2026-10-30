@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Position
+module
+
+public import CliffordAnalysis.Polynomial.Position
 
 /-!
 # Dirac-position identities on Clifford polynomials
@@ -30,6 +32,8 @@ not displayed there as such. Its monogenic case `D(xP_k) = −(2k+m+1)P_k` is [D
 Corollary 1, p. 219] and [BCRS89, p. 299] (`D(x m_{j−1}) = (2−n−2j) m_{j−1}`), both verified with
 `n = m + 1`. See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

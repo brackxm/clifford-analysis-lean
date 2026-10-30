@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.Continuation
+module
+
+public import CliffordAnalysis.GeneralizedPower.Continuation
 
 /-!
 # The inversion of the continuations off the axis
@@ -20,6 +22,8 @@ same relations hold on `{x ≠ 0}` between any continuations `G_I`, `G_O` of the
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

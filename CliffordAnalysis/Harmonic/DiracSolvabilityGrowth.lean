@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.DiracSolvability
-import CliffordAnalysis.Harmonic.MonogenicSpace
-import Mathlib.Analysis.PSeries
+module
+
+public import CliffordAnalysis.Harmonic.DiracSolvability
+public import CliffordAnalysis.Harmonic.MonogenicSpace
+public import Mathlib.Analysis.PSeries
 
 /-!
 # `D f = g` with slow growth
@@ -35,6 +37,8 @@ like `p^{2l+4}`. The source's `g` is continuous and the equation distributional;
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -523,8 +527,7 @@ theorem exists_smoothDirac_eq_of_norm_le (hn : 2 ≤ n + 1)
         calc M k = 1 * M k * 1 := by ring
           _ ≤ ((L : ℝ) + 2) * M k * (1 + A * euclideanNorm x) ^ L := by
               gcongr
-              all_goals first | linarith | exact hpow | exact hM0 k |
-                exact mul_nonneg (by positivity) (hM0 k)
+              all_goals first | linarith | exact hM0 k | exact mul_nonneg (by positivity) (hM0 k)
   have hHb2 : ∀ k : ℕ, 2 ≤ k → ∀ x, 2 * (A * euclideanNorm x / ((k : ℝ) - 1)) ≤ 1 →
       ‖cliffordCoordinates (H k) x‖ ≤ 2 * M k * (A * euclideanNorm x / ((k : ℝ) - 1)) ^ (L + 1) := by
     intro k hk x hx

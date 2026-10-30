@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.WeakSlowGrowth
-import CliffordAnalysis.Harmonic.InteriorEstimates
+module
+
+public import CliffordAnalysis.Harmonic.WeakSlowGrowth
+public import CliffordAnalysis.Harmonic.InteriorEstimates
 
 /-!
 # Entire monogenic functions of slow growth are polynomials
@@ -38,6 +40,8 @@ degree bound `2m` is not in the source.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.ComplexClifford
-import CliffordAnalysis.Euclidean.Grade
-import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
-import Mathlib.LinearAlgebra.UnitaryGroup
+module
+
+public import CliffordAnalysis.Euclidean.ComplexClifford
+public import CliffordAnalysis.Euclidean.Grade
+public import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
+public import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
 # Dirac and Weyl spinors
@@ -38,6 +40,8 @@ of the standard one (`exists_eq_smul_one_of_pinGroup_invariant`,
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

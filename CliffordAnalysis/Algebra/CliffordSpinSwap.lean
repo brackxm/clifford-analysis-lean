@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Algebra.CliffordSpinSigned
-import Mathlib.LinearAlgebra.CliffordAlgebra.EvenEquiv
+module
+
+public import CliffordAnalysis.Algebra.CliffordSpinSigned
+public import Mathlib.LinearAlgebra.CliffordAlgebra.EvenEquiv
 
 /-!
 # `Spin(Q) ≅ Spin(−Q)`, and `Spin` under isometries
@@ -31,6 +33,8 @@ products of an even number of vectors.  The forms `Q` and `Q'` are on the same m
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open CliffordAlgebra
 
@@ -101,7 +105,7 @@ theorem units_map_mem_spinSigned (e : Q.IsometryEquiv Q₂) {x : (CliffordAlgebr
     rw [e.map_app]
     exact hl v hv
   · simpa only [List.map_map, Function.comp_def, e.map_app] using hN
-  · rw [Units.coe_map, MonoidHom.coe_coe, hX, map_list_prod, List.map_map, List.map_map]
+  · rw [Units.coe_map, MonoidHom.coe_ofClass, hX, map_list_prod, List.map_map, List.map_map]
     congr 1
     refine List.map_congr_left fun v _ => ?_
     exact map_apply_ι _ v

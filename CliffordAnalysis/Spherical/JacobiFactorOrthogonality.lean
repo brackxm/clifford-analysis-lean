@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.SeparatelyMonogenicBasis
-import CliffordAnalysis.Spherical.CauchyKernel
+module
+
+public import CliffordAnalysis.Spherical.Polyaxial.SeparatelyMonogenicBasis
+public import CliffordAnalysis.Spherical.CauchyKernel
 
 /-!
 # Theorem 4.5: orthogonality of `M^{(i,j)}_{k,ℓ}` for the same `(k, ℓ)`
@@ -12,7 +14,7 @@ import CliffordAnalysis.Spherical.CauchyKernel
 Theorem 4.5 of [DSS92, II.4, pp. 262–263] builds an orthogonal basis of `M⁺(m; s; C)` from
 orthogonal bases `{P_k^{(i)}}` of `M⁺(m₁; k; C)` and `{P_ℓ^{(j)}}` of `M⁺(m₂; ℓ; C)`, all
 `Γ(0, m_j) ∪ {0}`-valued: `M^{(i,j)}_{k,ℓ} = S_{s,k,ℓ} P_k^{(i)}(x₁) P_ℓ^{(j)}(x₂)`, `k + ℓ ≤ s`.
-`Spherical/SeparatelyMonogenicBasis.lean` proves the spanning, the independence and the
+`Spherical/Polyaxial/SeparatelyMonogenicBasis.lean` proves the spanning, the independence and the
 orthogonality for different `(k, ℓ)`; this file proves the orthogonality for the same `(k, ℓ)`,
 which the source takes from the orthogonality of the products on `S^{m₁−1} × S^{m₂−1}` (p. 263).
 
@@ -34,18 +36,20 @@ which the source takes from the orthogonality of the products on `S^{m₁−1} �
 
 ## Conventions and deviations
 
-As in `Spherical/SeparatelyMonogenicBasis.lean`, `ℝ^{a+b} = ℝ^a × ℝ^b`, values in `Cl_{0,a+b}`, and
+As in `Spherical/Polyaxial/SeparatelyMonogenicBasis.lean`, `ℝ^{a+b} = ℝ^a × ℝ^b`, values in `Cl_{0,a+b}`, and
 `S_{s,k,ℓ}` acts on every `f ∈ M⁺_{(k,ℓ)}`. The products `P_k^{(i)}(x₁) P_ℓ^{(j)}(x₂)` enter through
 their restrictions `φ(ω₁) ψ(ω₂)` to `S^{a−1} × S^{b−1}`; that the products lie in `M⁺_{(k,ℓ)}`
 (p. 263), and the theorem with the products themselves, are
-`Harmonic/SeparatelyMonogenicProducts.lean`; that the products of bases form a basis of `M⁺_{(k,ℓ)}`
-(with Lemma 4.1, p. 254) is `Harmonic/SeparatelyMonogenicProductBasis.lean`. The source's
+`Harmonic/Polyaxial/SeparatelyMonogenicProducts.lean`; that the products of bases form a basis of `M⁺_{(k,ℓ)}`
+(with Lemma 4.1, p. 254) is `Harmonic/Polyaxial/SeparatelyMonogenicProductBasis.lean`. The source's
 `Γ`-valuedness is used only through
 its consequence that `∫ P̄_k^{(i)} P_k^{(i)}` is real, which the case `i = i'`, `j ≠ j'` needs: for a
 Clifford-valued `A`, `∫ ψ̄ A ψ'` need not vanish when `∫ ψ̄ ψ'` does.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

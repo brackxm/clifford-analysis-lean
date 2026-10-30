@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.Completeness
-import Mathlib.Analysis.InnerProductSpace.l2Space
-import Mathlib.MeasureTheory.Function.L2Space
+module
+
+public import CliffordAnalysis.Spherical.Completeness
+public import Mathlib.Analysis.InnerProductSpace.l2Space
+public import Mathlib.MeasureTheory.Function.L2Space
 
 /-!
 # `L²(S^{n−1})`-orthogonality of spherical monogenics and spherical harmonics
@@ -73,6 +75,8 @@ CK-monogenic Fischer pieces `CK(x^s M_{k−s})` in `L²(Sⁿ)`
 `L²(Sⁿ)` and in the Gaussian pairing on `ℝ × ℝⁿ`; its proof reduces, on each slice `S^{n−1}` of
 `Sⁿ`, to exactly `M_k ⊥ M_l` (`k ≠ l`) and `M_k ⊥ ω M_l` proved here.
 -/
+
+@[expose] public section
 
 noncomputable section
 

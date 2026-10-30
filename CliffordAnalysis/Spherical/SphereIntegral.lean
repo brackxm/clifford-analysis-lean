@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.Polar
-import CliffordAnalysis.Smooth.HermiteOrthogonality
-import CliffordAnalysis.Polynomial.FischerScalarPart
+module
+
+public import CliffordAnalysis.Spherical.Polar
+public import CliffordAnalysis.Smooth.HermiteOrthogonality
+public import CliffordAnalysis.Polynomial.FischerScalarPart
 
 /-!
 # Clifford-valued integration and the `L²` pairing on `S^{n−1}`
@@ -59,6 +61,8 @@ and is left to the modules that need it.  No completeness, no `L²(σ)` as a Hil
 polynomial theory needs.  The hypothesis `0 < n` of the bridge is genuine: for `n = 0` the sphere
 is empty while `ℝ⁰` is a point.
 -/
+
+@[expose] public section
 
 noncomputable section
 

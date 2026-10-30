@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylor
-import CliffordAnalysis.Harmonic.PolySeparatelyMonogenicCauchy
+module
+
+public import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylor
+public import CliffordAnalysis.Harmonic.Polyaxial.PolySeparatelyMonogenicCauchy
 
 /-!
 # The Taylor series of a separately monogenic function on a product of `N` balls
@@ -14,7 +16,7 @@ function `f` separately monogenic near `B̄(0, R₀) × ⋯ × B̄(0, R_{N−1})
 on the open product, with `P_{(k)} f` the iterated flux of the homogeneous Taylor terms of the
 Cauchy kernels, and the series is dominated by a product of geometric series. The source
 obtains it from Cauchy's formula on product domains (Theorem 3.2.2,
-`Harmonic/PolySeparatelyMonogenicCauchy.lean`) by expanding each kernel; two blocks are
+`Harmonic/Polyaxial/PolySeparatelyMonogenicCauchy.lean`) by expanding each kernel; two blocks are
 `Polyaxial/SeparatelyMonogenicTaylor.lean`, whose one-block estimates this file iterates.
 
 * `sphereProdPoint c R u` — the point `(cⱼ + Rⱼ ωⱼ)ⱼ` of the product of the spheres.
@@ -52,6 +54,8 @@ coefficients in the Fueter bases and the uniqueness are
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

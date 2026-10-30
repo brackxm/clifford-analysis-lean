@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.MatrixTable
-import Mathlib.Data.Matrix.Composition
-import Mathlib.RingTheory.MatrixAlgebra
+module
+
+public import CliffordAnalysis.Euclidean.MatrixTable
+public import Mathlib.Data.Matrix.Composition
+public import Mathlib.RingTheory.MatrixAlgebra
 
 /-!
 # `Cl_{0,8k+r} ≅ Cl_{0,r}(16ᵏ)`
@@ -20,6 +22,8 @@ matrix algebra of size `16^⌊n/8⌋` over `Cl_{0,n mod 8}` (`cliffordMatrixEqui
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

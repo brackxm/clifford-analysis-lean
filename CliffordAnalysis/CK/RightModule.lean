@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.FueterMonomial
-import CliffordAnalysis.CK.HomogeneousExtension
-import CliffordAnalysis.CK.Uniqueness
-import CliffordAnalysis.Polynomial.RightModule
+module
+
+public import CliffordAnalysis.CK.FueterMonomial
+public import CliffordAnalysis.CK.HomogeneousExtension
+public import CliffordAnalysis.CK.Uniqueness
+public import CliffordAnalysis.Polynomial.RightModule
 
 /-!
 # The right Clifford-module structure on CK-monogenic polynomials
@@ -36,6 +38,8 @@ As in the spatial case, `∂₀ + D̲` multiplies by the generators on the left,
 the right action preserves its kernel.  No right CK operator and no right-monogenic theory is
 defined here, and "CK-monogenic" continues to mean left.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

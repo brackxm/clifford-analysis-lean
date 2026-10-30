@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.SphericalExpansion
-import CliffordAnalysis.Harmonic.DerivativeConvergence
+module
+
+public import CliffordAnalysis.Harmonic.SphericalExpansion
+public import CliffordAnalysis.Harmonic.DerivativeConvergence
 
 /-!
 # Mittag-Leffler's theorem
@@ -27,6 +29,8 @@ All functions are `C²` with `D f = 0`, the library's form of monogenicity for l
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

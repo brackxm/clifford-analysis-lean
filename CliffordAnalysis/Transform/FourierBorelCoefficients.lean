@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierBorelGrowth
-import CliffordAnalysis.FunctionTheory.MultipleTaylor
+module
+
+public import CliffordAnalysis.Transform.FourierBorelGrowth
+public import CliffordAnalysis.FunctionTheory.MultipleTaylor
 
 /-!
 # The Laurent coefficients of the Fourier–Borel transform `σ(T)`
@@ -72,6 +74,8 @@ coefficient sequences, with an exterior part vanishing at infinity; at the level
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

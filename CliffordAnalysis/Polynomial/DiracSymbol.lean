@@ -3,14 +3,16 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.Basis
-import CliffordAnalysis.Polynomial.LinearSubstitution
-import Mathlib.LinearAlgebra.Determinant
-import CliffordAnalysis.Euclidean.ComplexStructure
-import CliffordAnalysis.Polynomial.CliffordHStar
-import CliffordAnalysis.Polynomial.SpinAction
-import CliffordAnalysis.Scalar.FischerTheorem
-import Mathlib.Algebra.MvPolynomial.Funext
+module
+
+public import CliffordAnalysis.Euclidean.Basis
+public import CliffordAnalysis.Polynomial.LinearSubstitution
+public import Mathlib.LinearAlgebra.Determinant
+public import CliffordAnalysis.Euclidean.ComplexStructure
+public import CliffordAnalysis.Polynomial.CliffordHStar
+public import CliffordAnalysis.Polynomial.SpinAction
+public import CliffordAnalysis.Scalar.FischerTheorem
+public import Mathlib.Algebra.MvPolynomial.Funext
 
 /-!
 # The symbol of the Dirac operator
@@ -35,6 +37,8 @@ invertible for `ξ ≠ 0`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

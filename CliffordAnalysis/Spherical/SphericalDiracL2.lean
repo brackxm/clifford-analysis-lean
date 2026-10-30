@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Analysis.DiagonalOperator
-import CliffordAnalysis.Spherical.HilbertSum
-import CliffordAnalysis.Spherical.SphericalDirac
+module
+
+public import CliffordAnalysis.Analysis.DiagonalOperator
+public import CliffordAnalysis.Spherical.HilbertSum
+public import CliffordAnalysis.Spherical.SphericalDirac
 
 /-!
 # The spherical Dirac operator on `L²(σ; Cl_{0,n})`
@@ -36,6 +38,8 @@ included, is `mem_graph_sphereCasimirHL2_iff` in `Spherical/Casimir.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

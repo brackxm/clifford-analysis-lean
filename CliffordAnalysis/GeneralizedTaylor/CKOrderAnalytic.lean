@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.CKOrderEntire
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.CKOrderEntire
 
 /-!
 # The generalized CK extension of order `k` of an analytic function
@@ -40,6 +42,8 @@ on overlaps, which is `GeneralizedTaylor/CKOrderSeries.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

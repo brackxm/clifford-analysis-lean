@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.MonogenicIrreducibility
-import CliffordAnalysis.Euclidean.Ideals
+module
+
+public import CliffordAnalysis.Spherical.MonogenicIrreducibility
+public import CliffordAnalysis.Euclidean.Ideals
 
 /-!
 # Invariant right submodules of `M_k`: `n ≡ 0 (mod 4)`, scalar parts, degree `0`
@@ -44,16 +46,16 @@ irreducible under `L(s) P(X) = s P(ŝ⁻¹ X s)`, `s ∈ Pin(m)`.  This file pro
 ## What is not here
 
 The step from a nonzero invariant right submodule `V` to some `Ψ h ∈ V`: the scalar parts of `V`
-are all of `H_k`, but an `f ∈ V` with `[f]₀ = h` need not be `Ψ h / (k + n − 2)`.  What is
-missing is the commutant, that every `Spin`-equivariant map `H_k → M_k`,
-`T(h(s̄ · s)) = s T(h)(s̄ · s) s̄`, is `h ↦ Ψ h (a + b e_N)`; Schur's lemma pins down its
-scalar and `e_N` coordinates (`Spherical/MonogenicEquivariant.lean`), not the others.  Hence, for `k ≥ 1`, irreducibility for
-`n ≡ 1, 2 (mod 4)` and the irreducibility of the pieces `p± M_k` for `n ≡ 0, 3 (mod 4)` are open
-here, and for `k = 0` the even `n`; so are the spinor-valued `M_k(S)`, the reflections of
-`Pin(n)`, and `n ≤ 2` (outside `k = 0`).
+are all of `H_k`, but an `f ∈ V` with `[f]₀ = h` need not be `Ψ h / (k + n − 2)`.  The
+classification of the invariant right submodules, `0`, `M_k` and the pieces `p± M_k`, is taken
+instead through the commutant (`Spherical/MonogenicCommutant.lean`) and an invariant projection
+in `Spherical/MonogenicInvariantClassification.lean`.  Not here either: the spinor-valued
+`M_k(S)`, the reflections of `Pin(n)`, and `n ≤ 2` (outside `k = 0`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

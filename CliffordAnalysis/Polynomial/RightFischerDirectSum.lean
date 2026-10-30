@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.FischerDirectSum
-import CliffordAnalysis.Polynomial.RightDirac
+module
+
+public import CliffordAnalysis.Polynomial.FischerDirectSum
+public import CliffordAnalysis.Polynomial.RightDirac
 
 /-!
 # The Fischer decomposition for right monogenics
@@ -38,6 +40,8 @@ interact with the left Dirac operator.  No orthogonality statement is made for t
 either; the Clifford-valued Fischer form of `Polynomial/FischerInner.lean` is set up for the left
 theory.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

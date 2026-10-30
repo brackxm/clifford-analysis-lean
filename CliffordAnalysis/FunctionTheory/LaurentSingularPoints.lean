@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.LaurentAnnulus
+module
+
+public import CliffordAnalysis.FunctionTheory.LaurentAnnulus
 
 /-!
 # Poles and essential singular points
@@ -53,6 +55,8 @@ estimate (12.6) for the coefficients is `laurent_coeff_norm_le` (in `L²` norms 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

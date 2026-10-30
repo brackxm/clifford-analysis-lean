@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.ZonalCircle
-import CliffordAnalysis.Spherical.Moments
-import CliffordAnalysis.Gegenbauer.Completeness
+module
+
+public import CliffordAnalysis.Spherical.ZonalCircle
+public import CliffordAnalysis.Spherical.Moments
+public import CliffordAnalysis.Gegenbauer.Completeness
 
 /-!
 # The Funk–Hecke formula
@@ -86,6 +88,8 @@ The pushforward and the one-variable form for continuous `F`, and the pushforwar
 are in `Spherical/FunkHeckeContinuous.lean`; the Funk–Hecke formula for spherical monogenics is
 `Spherical/MonogenicFunkHecke.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

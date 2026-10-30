@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.SphericalExpansion
+module
+
+public import CliffordAnalysis.Harmonic.SphericalExpansion
 
 /-!
 # The kernels `qₖ(u, y)` and `H(u, y)`
@@ -42,6 +44,8 @@ estimate used. Monogenicity of the sums is Weierstrass' theorem.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Distribution.RightDirac
-import CliffordAnalysis.Smooth.Inversion
-import CliffordAnalysis.Spherical.RadialIntegrability
+module
+
+public import CliffordAnalysis.Distribution.RightDirac
+public import CliffordAnalysis.Smooth.Inversion
+public import CliffordAnalysis.Spherical.RadialIntegrability
 
 /-!
 # `D E = E D = δ`: the Cauchy kernel is a fundamental solution
@@ -69,6 +71,8 @@ same argument: reversion fixes `E_ε`, so `E_ε D = D E_ε`.
 No Cauchy integral formula and no Cauchy theorem on domains: those need a divergence theorem on
 domains (`docs/decisions.md`, D3), which this proof avoids.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -255,9 +259,9 @@ theorem smoothDirac_regularizedCauchyKernel {ε : ℝ} (hε : ε ≠ 0) (x : Euc
 theorem cliffordSmooth_regularizedCauchyKernel {ε : ℝ} (hε : ε ≠ 0) :
     CliffordSmooth (regularizedCauchyKernel n ε) := by
   have hρ : ContDiff ℝ ∞ (fun x : EuclideanPoint n => euclideanNormSq x + ε ^ 2) :=
-    (ContDiff.sum fun k _ => (contDiff_apply ℝ ℝ k).pow 2).add contDiff_const
+    (ContDiff.sum fun k _ => (contDiff_apply ℝ (fun _ => ℝ) k).pow 2).add contDiff_const
   have hcoeff : ∀ j, ContDiff ℝ ∞ (regularizedCauchyKernelCoeff n ε j) := fun j =>
-    (contDiff_apply ℝ ℝ j).mul
+    (contDiff_apply ℝ (fun _ => ℝ) j).mul
       (hρ.rpow_const_of_ne fun x => (euclideanNormSq_add_sq_pos hε x).ne')
   have hcoord : (fun x => euclideanCliffordCoordinateEquiv n (regularizedCauchyKernel n ε x)) =
       fun y => ∑ j, regularizedCauchyKernelCoeff n ε j y • euclideanCliffordCoordinateEquiv n

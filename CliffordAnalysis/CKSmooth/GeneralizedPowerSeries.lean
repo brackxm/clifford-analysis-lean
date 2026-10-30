@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.GeneralizedPower
-import CliffordAnalysis.Harmonic.WeightedAlmansi
-import CliffordAnalysis.Harmonic.DerivativeConvergence
+module
+
+public import CliffordAnalysis.CKSmooth.GeneralizedPower
+public import CliffordAnalysis.Harmonic.WeightedAlmansi
+public import CliffordAnalysis.Harmonic.DerivativeConvergence
 
 /-!
 # The generalized powers as series in `x₀`
@@ -49,6 +51,8 @@ algebra carrying no topology of its own. The source's `Pₖ` is complex-valued; 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,11 +3,14 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.AppellPlaneWave
-import CliffordAnalysis.Axial.AxialExponential
-import CliffordAnalysis.CKSmooth.PlaneWaveFunkHecke
-import CliffordAnalysis.Polynomial.PositionPowerDirac
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+module
+
+public import CliffordAnalysis.Axial.AppellPlaneWave
+public import CliffordAnalysis.Axial.AxialExponential
+public import CliffordAnalysis.CKSmooth.PlaneWaveFunkHecke
+public import CliffordAnalysis.Polynomial.PositionPowerDirac
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.RingTheory.Flat.Basic
 
 /-!
 # Exponential plane waves give the axial exponentials
@@ -50,6 +53,8 @@ monogenic, and `E_+` carries the `e^{x₀}` of `E_k`. The real form above is the
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -675,5 +680,73 @@ theorem planeWaveIntegral_exp_eq_smul_axialExponential (hn : 0 < n) {k : ℕ}
   rw [← hc, key]
   exact HasSum.even_add_odd (f := fun j => euclideanCliffordCoordinateEquiv n
     ((Real.exp x₀ / (j + k).factorial) • expPlaneWaveMoment k (j + k) P x)) he ho
+
+/-! ### The printed halves `E_±` -/
+
+section PrintedHalves
+
+open TensorProduct
+
+/-- **The printed halves of the exponential plane wave fail** [DSS92, III.4.2, p. 339]: in
+`ℂ ⊗ Cl_{0,n}`, with the exponents `i⟨x, t⟩ ∓ x₀|t|` as printed,
+`E_± = ½(1 ∓ i t/|t|) e^{i⟨x, t⟩ ∓ x₀|t|}` do not sum to (4.6),
+`Exp = e^{i⟨x, t⟩}(ch(x₀|t|) − i (t/|t|) sh(x₀|t|))`, at any `x₀ ≠ 0`, `t ≠ 0`: the difference is
+`2 e^{i⟨x, t⟩} sh(x₀|t|) i t/|t|`, and `(1 ⊗ t)² = −|t|² ≠ 0`. -/
+theorem printedExpPlaneWaveHalves_add_ne {t : EuclideanPoint n} (ht : t ≠ 0) {x₀ : ℝ}
+    (hx₀ : x₀ ≠ 0) (x : EuclideanPoint n) :
+    (1 / 2 : ℂ) • Complex.exp (I * ((∑ j, x j * t j : ℝ) : ℂ) - x₀ * euclideanNorm t) •
+          (1 - (I / euclideanNorm t) •
+            ((1 : ℂ) ⊗ₜ[ℝ] CliffordAlgebra.ι (euclideanQuadraticForm n) t)) +
+        (1 / 2 : ℂ) • Complex.exp (I * ((∑ j, x j * t j : ℝ) : ℂ) + x₀ * euclideanNorm t) •
+          (1 + (I / euclideanNorm t) •
+            ((1 : ℂ) ⊗ₜ[ℝ] CliffordAlgebra.ι (euclideanQuadraticForm n) t)) ≠
+      Complex.exp (I * ((∑ j, x j * t j : ℝ) : ℂ)) •
+        ((Real.cosh (x₀ * euclideanNorm t) : ℂ) • (1 : ℂ ⊗[ℝ] EuclideanCliffordAlgebra n) -
+          (I / euclideanNorm t * Real.sinh (x₀ * euclideanNorm t)) •
+            ((1 : ℂ) ⊗ₜ[ℝ] CliffordAlgebra.ι (euclideanQuadraticForm n) t)) := by
+  set w := (1 : ℂ) ⊗ₜ[ℝ] CliffordAlgebra.ι (euclideanQuadraticForm n) t with hw
+  set r := euclideanNorm t with hr
+  have hr0 : r ≠ 0 := fun h => by
+    have h2 := sq_euclideanNorm t
+    rw [← hr, h, zero_pow two_ne_zero, eq_comm] at h2
+    exact ht (euclideanSqNorm_eq_zero_iff.1 h2)
+  have h1 : (1 : ℂ ⊗[ℝ] EuclideanCliffordAlgebra n) ≠ 0 := by
+    rw [← map_one (Algebra.TensorProduct.includeLeft (R := ℝ) (S := ℂ) (A := ℂ)
+      (B := EuclideanCliffordAlgebra n))]
+    exact fun h => one_ne_zero ((Algebra.TensorProduct.includeLeft_injective
+      (algebraMap ℝ (EuclideanCliffordAlgebra n)).injective) (h.trans (map_zero _).symm))
+  have hww : w * w = ((-euclideanSqNorm t : ℝ) : ℂ) • 1 := by
+    rw [hw, Algebra.TensorProduct.tmul_mul_tmul, ι_mul_ι_self, tmul_smul,
+      Algebra.TensorProduct.one_def, smul_tmul', smul_tmul', mul_one, Complex.real_smul, mul_one, smul_eq_mul, mul_one]
+  have hsh : Real.sinh (x₀ * r) ≠ 0 := by
+    intro h0
+    rw [Real.sinh_eq] at h0
+    have he := Real.exp_injective (show Real.exp (x₀ * r) = Real.exp (-(x₀ * r)) by linarith)
+    exact mul_ne_zero hx₀ hr0 (by linarith)
+  intro h
+  have hE : ∀ s : ℂ, Complex.exp (I * ((∑ j, x j * t j : ℝ) : ℂ) + s) =
+      Complex.exp (I * ((∑ j, x j * t j : ℝ) : ℂ)) * (Complex.cosh s + Complex.sinh s) :=
+    fun s => by rw [Complex.exp_add, Complex.cosh_add_sinh]
+  have hE' : ∀ s : ℂ, Complex.exp (I * ((∑ j, x j * t j : ℝ) : ℂ) - s) =
+      Complex.exp (I * ((∑ j, x j * t j : ℝ) : ℂ)) * (Complex.cosh s - Complex.sinh s) :=
+    fun s => by rw [sub_eq_add_neg, Complex.exp_add, ← Complex.cosh_sub_sinh]
+  rw [hE, hE', Complex.ofReal_cosh, Complex.ofReal_sinh, Complex.ofReal_mul] at h
+  have h0 : (2 * Complex.exp (I * ((∑ j, x j * t j : ℝ) : ℂ)) * (I / r) *
+      Complex.sinh (x₀ * r)) • w = 0 := by
+    linear_combination (norm := module) h
+  have hc : 2 * Complex.exp (I * ((∑ j, x j * t j : ℝ) : ℂ)) * (I / r) *
+      Complex.sinh (x₀ * r) ≠ 0 := by
+    refine mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero (Complex.exp_ne_zero _))
+      (div_ne_zero I_ne_zero (Complex.ofReal_ne_zero.2 hr0))) ?_
+    rw [← Complex.ofReal_mul, ← Complex.ofReal_sinh]
+    exact Complex.ofReal_ne_zero.2 hsh
+  have hw0 : w = 0 := (smul_eq_zero.1 h0).resolve_left hc
+  rw [hw0, zero_mul, eq_comm, smul_eq_zero] at hww
+  rcases hww with h2 | h2
+  · rw [Complex.ofReal_eq_zero, neg_eq_zero, euclideanSqNorm_eq_zero_iff] at h2
+    exact ht h2
+  · exact h1 h2
+
+end PrintedHalves
 
 end CliffordAnalysis

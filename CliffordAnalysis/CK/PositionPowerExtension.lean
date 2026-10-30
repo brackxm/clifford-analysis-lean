@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.HomogeneousEquivalence
-import CliffordAnalysis.CK.Uniqueness
-import CliffordAnalysis.Polynomial.FischerDirectSum
-import CliffordAnalysis.Polynomial.PositionPowerDirac
+module
+
+public import CliffordAnalysis.CK.HomogeneousEquivalence
+public import CliffordAnalysis.CK.Uniqueness
+public import CliffordAnalysis.Polynomial.FischerDirectSum
+public import CliffordAnalysis.Polynomial.PositionPowerDirac
 
 /-!
 # The CK extension of `x^s P_k`, and the Fischer decomposition of the CK-monogenics
@@ -45,6 +47,8 @@ form is proved in `CK/Gegenbauer.lean`
 (`ckExtension_polynomialPositionPower_eq_ckGegenbauerExtension`), for `n + 2k ≥ 2`; the series
 form here has no such restriction.
 -/
+
+@[expose] public section
 
 noncomputable section
 

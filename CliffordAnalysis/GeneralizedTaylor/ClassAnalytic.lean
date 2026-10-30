@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.FinsetSum
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.FinsetSum
 
 /-!
 # `T_k` and the `W_k`-valued analytic coefficients
@@ -37,6 +39,8 @@ Taylor polynomials at `0`. Values in coordinates.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

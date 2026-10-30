@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Derivative
-import Mathlib.RingTheory.MvPolynomial.EulerIdentity
+module
+
+public import CliffordAnalysis.Polynomial.Derivative
+public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 
 /-!
 # Homogeneous Clifford-valued polynomials
@@ -16,6 +18,8 @@ Clifford algebra gives the corresponding Clifford-valued homogeneous piece.
 
 Formal coordinate differentiation lowers degree by one.
 -/
+
+@[expose] public section
 
 noncomputable section
 

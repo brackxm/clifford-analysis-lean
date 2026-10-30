@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.Linear
-import CliffordAnalysis.GeneralizedTaylor.BasisExtension
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.Linear
+public import CliffordAnalysis.GeneralizedTaylor.BasisExtension
 
 /-!
 # Finite sums of functions of `T_k`
@@ -29,6 +31,8 @@ the sum `f = ∑_α f_{k,α}` of the proof of Theorem 5.1.3 (ii), p. 268. The tw
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

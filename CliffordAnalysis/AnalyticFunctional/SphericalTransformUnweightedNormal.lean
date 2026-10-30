@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.SphericalTransformNormal
+module
+
+public import CliffordAnalysis.AnalyticFunctional.SphericalTransformNormal
 
 /-!
 # Normal convergence of the Laurent series of the printed spherical transform
@@ -36,6 +38,8 @@ geometrically on `|u| ≥ r`: `u/|u|²` lies in `B̄(0, 1/r) = q B̄(0, 1/r')` f
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

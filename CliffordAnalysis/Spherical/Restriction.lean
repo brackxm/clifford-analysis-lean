@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.MonogenicDimension
-import CliffordAnalysis.Smooth.Laplacian
+module
+
+public import CliffordAnalysis.Polynomial.MonogenicDimension
+public import CliffordAnalysis.Smooth.Laplacian
 
 /-!
 # Restriction to the unit sphere, and spherical monogenics
@@ -55,13 +57,15 @@ Not proved, and not claimed: nothing about the sphere as a measure space or a ma
 The surface measure of `unitSphere n` and polar integration are `Spherical/Polar.lean`, the
 `L²(σ)` pairings `Spherical/SphereIntegral.lean`, orthogonality of degrees `Spherical/Orthogonality.lean`.  The spherical harmonics are `Spherical/Harmonics.lean`, defined the same way; the
 `Spin` action acts on polynomials and smooth functions (`Polynomial/SpinAction.lean`,
-`Smooth/LinearSubstitution.lean`), and on the sphere in `Spherical/Rotation.lean`.  "Spherical monogenic" here means precisely
+`Smooth/LinearSubstitution.lean`), and on the sphere in `Spherical/Spin/Rotation.lean`.  "Spherical monogenic" here means precisely
 "restriction of a homogeneous monogenic polynomial", which is the classical definition, and the
 dimension count is transported from the polynomial side rather than computed on the sphere.
 
 The hypothesis `0 < n` is genuine: `S^{-1} = ∅`, and over an empty sphere every polynomial
 restricts to the same (unique) function.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

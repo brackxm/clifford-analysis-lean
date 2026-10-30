@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierSchwartzContinuity
-import CliffordAnalysis.Transform.FourierIterated
-import CliffordAnalysis.Harmonic.LaurentKernel
+module
+
+public import CliffordAnalysis.Transform.FourierSchwartzContinuity
+public import CliffordAnalysis.Transform.FourierIterated
+public import CliffordAnalysis.Harmonic.LaurentKernel
 
 /-!
 # The right hypercomplex Fourier transform
@@ -66,6 +68,8 @@ kernel on `x₀ = 0`, the second one transported by `R`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

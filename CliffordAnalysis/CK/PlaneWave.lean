@@ -4,11 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.GeneratingFunction
-import CliffordAnalysis.CK.FueterRightBasis
-import CliffordAnalysis.Scalar.FischerInner
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.LinearAlgebra.Dual.Lemmas
+module
+
+public import CliffordAnalysis.CK.GeneratingFunction
+public import CliffordAnalysis.CK.FueterRightBasis
+public import CliffordAnalysis.Scalar.FischerInner
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 /-!
 # Plane-wave spanning of the CK-monogenic polynomials
@@ -70,6 +72,8 @@ solution and hyperfunction boundary values; none of that is formalized.  Here th
 a finite sum and the degree is a natural number.  [Som88] works with complex `C_m`; the library's
 coefficients are the real `Cl_{0,n}`, with the same `eⱼ² = -1` and operator `∂₀ + D`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

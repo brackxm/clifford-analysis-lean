@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.GeneralizedCKPowerSeries
-import CliffordAnalysis.Spherical.GeneralizedTaylor
-import CliffordAnalysis.Spherical.PolyaxialOrthogonality
-import Mathlib.Analysis.Normed.Group.Tannery
+module
+
+public import CliffordAnalysis.Harmonic.GeneralizedCKPowerSeries
+public import CliffordAnalysis.Spherical.GeneralizedTaylor
+public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialOrthogonality
+public import Mathlib.Analysis.Normed.Group.Tannery
 
 /-!
 # The Taylor coefficient of the generalized CK extension of a power series
@@ -35,6 +37,8 @@ in the variables of `S` (`blockScale`). `A₀` is one power series around `0`
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

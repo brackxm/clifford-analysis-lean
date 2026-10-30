@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Analysis.FibreHilbertSum
+module
+
+public import CliffordAnalysis.Analysis.FibreHilbertSum
 
 /-!
 # Operators commuting with a fibrewise projection
@@ -35,6 +37,8 @@ through the hypothesis that both `F` and `r_j F` are square integrable.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.FunkHecke
-import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
+module
+
+public import CliffordAnalysis.Spherical.FunkHecke
+public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 
 /-!
 # The pushforward of `σ` along `⟨·, η⟩`, and Funk–Hecke for continuous `F`
@@ -56,6 +58,8 @@ Gegenbauer form of `λ_k` needs `n ≥ 3` (`C_k^0 = 0` for `k ≥ 1`), the Cheby
 
 Classical; nothing here is pinned to a page of the sources.
 -/
+
+@[expose] public section
 
 noncomputable section
 

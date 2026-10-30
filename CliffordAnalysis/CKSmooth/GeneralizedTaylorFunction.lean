@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.AbelLemma
-import CliffordAnalysis.Spherical.Restriction
+module
+
+public import CliffordAnalysis.CKSmooth.AbelLemma
+public import CliffordAnalysis.Spherical.Restriction
 
 /-!
 # The generalized CK extension of `A₀(x₀) Pₖ(x)`
@@ -32,6 +34,8 @@ polynomials, `sum_eq_generalizedCKExtension` (`Polynomial/GeneralizedCK.lean`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

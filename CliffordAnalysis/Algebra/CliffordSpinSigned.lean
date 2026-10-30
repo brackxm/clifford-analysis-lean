@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Algebra.CliffordCartanDieudonne
-import CliffordAnalysis.Algebra.CliffordPinSigned
+module
+
+public import CliffordAnalysis.Algebra.CliffordCartanDieudonne
+public import CliffordAnalysis.Algebra.CliffordPinSigned
 
 /-!
 # `Spin` with norm `±1`, and the twisted action onto `O(Q)` and `SO(Q)`
@@ -36,6 +38,8 @@ Source pin: [DSS92, I.1.10.2, pp. 71–73].
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open CliffordAlgebra QuadraticMap
 

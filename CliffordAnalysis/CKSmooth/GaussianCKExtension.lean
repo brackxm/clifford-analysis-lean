@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.AnalyticCKExtension
-import CliffordAnalysis.CK.ProductExpansion
-import Mathlib.Data.Nat.Choose.Multinomial
+module
+
+public import CliffordAnalysis.CKSmooth.AnalyticCKExtension
+public import CliffordAnalysis.CK.ProductExpansion
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The CK extensions of the Gaussians `e^{±λ²xⱼ²}` and their CK product
@@ -52,6 +54,8 @@ spherical monogenic `M` is in `CKSmooth/HermiteGenerating.lean` [DSS92, III.2.5]
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Polynomial
-import CliffordAnalysis.Polynomial.Homogeneous
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
+module
+
+public import CliffordAnalysis.CK.Polynomial
+public import CliffordAnalysis.Polynomial.Homogeneous
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
 /-!
 # Homogeneous CK polynomials
@@ -17,6 +19,8 @@ lifting preserves total degree, providing the graded setting needed to show
 that the finite CK extension of homogeneous boundary data is homogeneous of the
 same total degree.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Euclidean.MonomialProduct
-import CliffordAnalysis.Polynomial.FischerInner
-import CliffordAnalysis.Scalar.Fischer
+module
+
+public import CliffordAnalysis.Euclidean.MonomialProduct
+public import CliffordAnalysis.Polynomial.FischerInner
+public import CliffordAnalysis.Scalar.Fischer
 
 /-!
 # The scalar part of `ā a` is positive definite
@@ -39,6 +41,8 @@ scalar Fischer norms: nonnegative, and zero only at `f = 0`.  This is the real p
 form `W14` asked for, and it turns every `Cl_{0,n}`-valued orthogonality of
 `Polynomial/FischerInner.lean` into an orthogonality for a genuine inner product.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -125,6 +129,13 @@ theorem cliffordConj_euclideanCliffordMonomial (s : Finset (Fin n)) :
   unfold euclideanCliffordMonomial
   rw [cliffordConj_list_prod_gen, list_prod_gen_reverse_of_nodup _ (Finset.sort_nodup _ _),
     smul_smul, ← pow_add, Finset.length_sort]
+
+/-- **The conjugation of the monomials in the form of [BDS82, 1.10, p. 7]**:
+`ē_A = (−1)^{n(A)(n(A)+1)/2} e_A`. -/
+theorem cliffordConj_euclideanCliffordMonomial_eq_neg_one_pow (s : Finset (Fin n)) :
+    cliffordConj (euclideanCliffordMonomial n s) =
+      ((-1 : ℝ) ^ (s.card * (s.card + 1) / 2)) • euclideanCliffordMonomial n s := by
+  rw [cliffordConj_euclideanCliffordMonomial, euclideanCliffordMonomial_sq_sign]
 
 /-- `⟨ē_S e_T⟩₀ = δ_{ST}`: the monomials are orthonormal for the scalar part of `ā b`. -/
 theorem cliffordScalarCoord_cliffordConj_euclideanCliffordMonomial_mul (s t : Finset (Fin n)) :

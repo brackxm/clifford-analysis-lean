@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.LaplaceSplitConverse
-import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
+module
+
+public import CliffordAnalysis.Transform.LaplaceSplitConverse
+public import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
 
 /-!
 # The cut-off kernels of 31.7–31.8 and the modules of 31.14: `ker BV = Ψ`
@@ -72,6 +74,8 @@ without a statement of its own.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

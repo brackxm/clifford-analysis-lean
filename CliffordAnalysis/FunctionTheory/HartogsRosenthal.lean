@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.Runge
+module
+
+public import CliffordAnalysis.FunctionTheory.Runge
 
 /-!
 # The Hartogs–Rosenthal theorem
@@ -33,6 +35,8 @@ on `K` (`mem_of_not_isBounded`), so `φ` is.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -154,7 +158,7 @@ theorem contDiff_mvPolynomial_eval (p : MvPolynomial (Fin (n + 1)) ℝ) :
   | add p q hp hq => simpa using hp.add hq
   | mul_X p i hp =>
       simp only [map_mul, MvPolynomial.eval_X]
-      exact hp.mul (contDiff_apply ℝ ℝ i)
+      exact hp.mul (contDiff_apply ℝ (fun _ => ℝ) i)
 
 /-- **Smooth functions of compact support are dense in `C(K)`**: a function continuous on a compact `K` is, uniformly
 on `K`, within `ε` of the coordinates of a smooth Clifford-valued function of compact support — in each coordinate a

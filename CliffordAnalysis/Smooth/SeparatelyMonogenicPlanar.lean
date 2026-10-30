@@ -4,12 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.SeparatelyMonogenic
-import Mathlib.Analysis.Calculus.Deriv.ZPow
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+module
+
+public import CliffordAnalysis.Smooth.SeparatelyMonogenic
+public import Mathlib.Analysis.Calculus.Deriv.ZPow
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.FDeriv.Pow
 
 /-!
 # Separately monogenic functions in `Spin(2) × ⋯ × Spin(2)`-invariant domains
@@ -63,15 +67,17 @@ source's `x_{2j−1}, x_{2j}` are the coordinates `2j, 2j + 1` of `Fin (2n)`, as
 
 Not formalized: the regularity Theorem 3.2.1 (it rests on Siciak's theorem on separately analytic
 functions), the Cauchy formula on product domains 3.2.2 (manifolds with boundary in each factor; for
-two balls it is `Harmonic/SeparatelyMonogenicCauchy.lean`), the general decompositions `ℝ^{m_1} × ⋯
+two balls it is `Harmonic/Polyaxial/SeparatelyMonogenicCauchy.lean`), the general decompositions `ℝ^{m_1} × ⋯
 × ℝ^{m_n}` of §3.3 (the Fueter basis of Theorem 3.3.1 (ii); the Taylor series 3.3.2 is
 `Polyaxial/SeparatelyMonogenicTaylor.lean` for two blocks of dimension at least `2`, the biaxial
-decomposition 3.3.3 is `Spherical/BiaxialDecomposition.lean`), which rest on the expansion in
+decomposition 3.3.3 is `Spherical/Polyaxial/BiaxialDecomposition.lean`), which rest on the expansion in
 spherical monogenics of §2; the system (3.4) of §3.4.1 is
-`Spherical/SeparatelyMonogenicLaurent.lean`, in its polynomial form.
+`Spherical/Polyaxial/SeparatelyMonogenicLaurent.lean`, in its polynomial form.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

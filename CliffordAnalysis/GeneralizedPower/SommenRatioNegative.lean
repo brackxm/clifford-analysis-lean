@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWaveCauchyTypeNegative
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveCauchyTypeNegative
 
 /-!
 # Theorem 4.3.1 of DSS92 in its own range
@@ -27,8 +29,15 @@ for `k ≥ 2`. Here, for real `−1 < α < 0` and every `k`:
   `C_α(Pₖ) = ±λ_k(Re t^α)/σ(η + 1) · Λ^±_η` on `±x₀ > 0`, by the proof of the windows
   (`planeWaveIntegral_cpow_eq_generalizedPowerIntegral_of_eqOn`).
 
+[Som88, Theorem 1, p. 107] prints the lower sign without the minus, its `Λ^−` of Definition 1 (iii)
+lacking the factor `−1`: as printed it fails for `P₀ = 1`, where the scalar part of the
+plane-wave integral at `(−1, 0)` is `σ(S^{n−1}) cos(πα/2) > 0`
+(`planeWaveIntegral_cpow_ne_printedGeneralizedPowerIntegralNeg`).
+
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -204,5 +213,51 @@ theorem planeWaveIntegral_cpow_eq_generalizedPowerIntegralNeg_of_neg (hn : 2 ≤
     (by have := k.cast_nonneg (α := ℝ); linarith)
     (betaHalf_mul_funkHeckeCoefficient_im_cpow_of_neg hn k hα hα0)
     (eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_gt_neg_one hn hα hM)
+
+/-- `Re (−i)^α = cos(πα/2)`. -/
+theorem re_neg_I_cpow (α : ℝ) :
+    ((((-1 : ℝ) : ℂ) * Complex.I) ^ (α : ℂ)).re = Real.cos (π * α / 2) := by
+  have h : ((-1 : ℝ) : ℂ) * Complex.I = -Complex.I := by push_cast; ring
+  rw [h, Complex.cpow_def_of_ne_zero (neg_ne_zero.2 Complex.I_ne_zero), Complex.log_neg_I,
+    Complex.exp_re]
+  simp only [Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im, Complex.ofReal_re,
+    Complex.ofReal_im, Complex.I_re, Complex.I_im]
+  simp
+  rw [← Real.cos_neg]
+  ring_nf
+  rw [show π * α * (-1 / 2) = -(π * α * (1 / 2)) by ring, Real.cos_neg]
+
+/-- **Theorem 1 with `Λ^−` as printed fails** [Som88, Definition 1 (iii), p. 106; Theorem 1,
+p. 107]: for `−1 < α < 0` and `P₀ = 1`, the lower sign of Theorem 1 without the minus,
+`∫ ψ_ω((⟨x, ω⟩ + i x₀)^α) dσ(ω) = λ_0(Re t^α)/σ(η + 1) · ∫₀^∞ t^η E₀(x₀ − t, x) dt`, fails on
+`x₀ < 0`: the true value is its negative
+(`planeWaveIntegral_cpow_eq_generalizedPowerIntegralNeg_of_neg`), and at `(−1, 0)` the scalar part
+of the integral is `σ(S^{n−1}) cos(πα/2) > 0` (`cliffordScalarCoord_planeWaveIntegral_one_axis`). -/
+theorem planeWaveIntegral_cpow_ne_printedGeneralizedPowerIntegralNeg (hn : 2 ≤ n) {α : ℝ}
+    (hα : -1 < α) (hα0 : α < 0) :
+    ¬EqOn (planeWaveIntegral n (fun z => z ^ (α : ℂ)) (sphereRestrictCoord n 1))
+      (fun p => (funkHeckeCoefficient n 0 (fun t => ((t : ℂ) ^ (α : ℂ)).re) /
+          betaHalf (α + n) (((n : ℝ) + 1) / 2)) •
+        generalizedPowerIntegralNeg (α + n - 1) 0 1 p)
+      {p | p.1 < 0} := by
+  intro h
+  have h1 : (1 : CliffordPolynomial n) ∈ homogeneousMonogenicSubmodule n 0 :=
+    mem_homogeneousMonogenicSubmodule_zero ⟨(1 : EuclideanCliffordAlgebra n) ⊗ₜ[ℝ]
+      ⟨1, (MvPolynomial.mem_homogeneousSubmodule _ _).2 (MvPolynomial.isHomogeneous_one _ _)⟩, rfl⟩
+  have hp : ((-1 : ℝ), (0 : EuclideanPoint n)) ∈ {p : ℝ × EuclideanPoint n | p.1 < 0} := by
+    show (-1 : ℝ) < 0; norm_num
+  have h2 := planeWaveIntegral_cpow_eq_generalizedPowerIntegralNeg_of_neg hn h1 hα hα0 hp
+  have h3 := h hp
+  simp only [Nat.cast_zero, add_zero] at h2 h3
+  have h4 : (2 : ℝ) • planeWaveIntegral n (fun z => z ^ (α : ℂ)) (sphereRestrictCoord n 1)
+      (-1, 0) = 0 := by
+    rw [two_smul]; nth_rewrite 1 [h2]; rw [h3, neg_smul, neg_add_cancel]
+  have h5 := congrArg (cliffordScalarCoord n) h4
+  rw [map_smul, cliffordScalarCoord_planeWaveIntegral_one_axis, re_neg_I_cpow, map_zero,
+    smul_eq_mul] at h5
+  have hcos : 0 < Real.cos (π * α / 2) := Real.cos_pos_of_mem_Ioo ⟨by nlinarith [pi_pos],
+    by nlinarith [pi_pos]⟩
+  exact mul_ne_zero two_ne_zero (mul_ne_zero (sphereMeasure_real_univ_pos (by omega)).ne'
+    hcos.ne') h5
 
 end CliffordAnalysis

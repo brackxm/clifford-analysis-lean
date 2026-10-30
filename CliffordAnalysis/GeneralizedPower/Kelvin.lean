@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.CKInversion
-import CliffordAnalysis.CKSmooth.GeneralizedPower
+module
+
+public import CliffordAnalysis.FunctionTheory.CKInversion
+public import CliffordAnalysis.CKSmooth.GeneralizedPower
 
 /-!
 # The inversion of the generalized powers
@@ -27,6 +29,8 @@ extension of `(−ω)^α Pₖ` is `(−1)ᵏ X_k^α(−x) Pₖ` (`eqOn_generaliz
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.PoissonRepresentation
-import CliffordAnalysis.Spherical.MeanValue
-import CliffordAnalysis.Smooth.Local
+module
+
+public import CliffordAnalysis.Harmonic.PoissonRepresentation
+public import CliffordAnalysis.Spherical.MeanValue
+public import CliffordAnalysis.Smooth.Local
 
 /-!
 # The mean-value theorem for harmonic and monogenic functions
@@ -18,7 +20,8 @@ For `n ≥ 2`, a `Cl_{0,n}`-valued `f` harmonic on an open `Ω` containing the c
 is harmonic (`CliffordContDiffOn.harmonicOnNhd`), which gives the mean-value theorem of
 [BDS82, 9.7, p. 54], [DSS92, II.0.2.2, Theorem 3, p. 149] for monogenic functions,
 `f(c) = (rⁿ V_n)⁻¹ ∫_{B(c, r)} f`, `V_n = σ(S^{n−1})/n`
-(`eq_smul_cliffordIntegral_of_smoothDirac_eqOn_zero`).
+(`eq_smul_cliffordIntegral_of_smoothDirac_eqOn_zero`), that is
+`f(c) = n/(rⁿ σ(S^{n−1})) ∫_{B(c, r)} f` (`eq_div_smul_cliffordIntegral_of_smoothDirac_eqOn_zero`).
 
 The sphere mean comes from the Poisson representation of harmonic functions
 (`Harmonic/PoissonRepresentation.lean`), the ball mean from it in polar coordinates
@@ -29,6 +32,8 @@ integral formula; no divergence theorem is used here. The source's route, for `C
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -137,6 +142,18 @@ theorem eq_smul_cliffordIntegral_of_smoothDirac_eqOn_zero (hn : 2 ≤ n) (hΩ : 
     volume_real_euclideanBall hn0 c hr.le, smul_smul,
     show (sphereMeasure n).real univ * r ^ n / n = r ^ n * ((sphereMeasure n).real univ / n) by
       ring, inv_mul_cancel₀ hV, one_smul]
+
+/-- **The mean-value theorem with the constant of [DSS92, II.0.2.2, Theorem 3, p. 149]**:
+`f(c) = n/(rⁿ A_n) ∫_{B(c, r)} f`, `A_n = σ(S^{n−1})`, for `f` `C²` with `D f = 0` on an open
+`Ω ⊇ B̄(c, r)`, `n ≥ 2`; the form `(rⁿ V_n)⁻¹` rewritten. -/
+theorem eq_div_smul_cliffordIntegral_of_smoothDirac_eqOn_zero (hn : 2 ≤ n) (hΩ : IsOpen Ω)
+    (hf : CliffordContDiffOn 2 f Ω) (hD : Set.EqOn (smoothDirac f) 0 Ω) (hr : 0 < r)
+    (hc : ∀ x, euclideanNorm (x - c) ≤ r → x ∈ Ω) :
+    f c = ((n : ℝ) / (r ^ n * (sphereMeasure n).real univ)) •
+      cliffordIntegral ((euclideanBall c r).indicator f) := by
+  rw [eq_smul_cliffordIntegral_of_smoothDirac_eqOn_zero hn hΩ hf hD hr hc]
+  congr 1
+  field_simp
 
 /-- **The mean-value property on balls for harmonic functions**, `n ≥ 2`: for `u` harmonic on the
 open ball `B(c, r)` of mathlib's `ℝⁿ` and continuous on its closure,

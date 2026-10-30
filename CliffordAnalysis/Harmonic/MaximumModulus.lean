@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.Harnack
-import CliffordAnalysis.Smooth.Local
+module
+
+public import CliffordAnalysis.Harmonic.Harnack
+public import CliffordAnalysis.Smooth.Local
 
 /-!
 # The maximum modulus theorem for monogenic functions
@@ -24,6 +26,8 @@ functions (`eqOn_closure_of_eqOn_frontier_of_smoothDirac`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

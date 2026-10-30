@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.DerivativeConvergence
-import CliffordAnalysis.Analysis.TaylorPolynomial
-import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+module
+
+public import CliffordAnalysis.Harmonic.DerivativeConvergence
+public import CliffordAnalysis.Analysis.TaylorPolynomial
+public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
 /-!
 # Interior estimates for the derivatives of harmonic functions
@@ -29,6 +31,8 @@ growth is a realized monogenic Clifford polynomial (`exists_polynomialMonogenic_
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

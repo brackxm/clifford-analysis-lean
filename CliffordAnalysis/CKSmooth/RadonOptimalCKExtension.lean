@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.RadonDomainsOptimal
-import CliffordAnalysis.CKSmooth.AnalyticCKExtension
+module
+
+public import CliffordAnalysis.CKSmooth.RadonDomainsOptimal
+public import CliffordAnalysis.CKSmooth.AnalyticCKExtension
 
 /-!
 # An optimal Cauchy–Kowalewski extension: the polydisc and `Π̃(R)`
@@ -46,6 +48,8 @@ source's proof goes through the Radon kernel of 33.7–33.12.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

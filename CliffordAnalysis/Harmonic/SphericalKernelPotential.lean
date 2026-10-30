@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.SphericalTransformIntegral
-import CliffordAnalysis.Analysis.NewtonianPotential
-import CliffordAnalysis.Analysis.HarmonicConstructions
+module
+
+public import CliffordAnalysis.Harmonic.SphericalTransformIntegral
+public import CliffordAnalysis.Analysis.NewtonianPotential
+public import CliffordAnalysis.Analysis.HarmonicConstructions
 
 /-!
 # The harmonic potential of the spherical kernel, and the normal convergence of its expansions
@@ -62,6 +64,8 @@ the Gegenbauer polynomials are `AnalyticFunctional/SphericalKernelGegenbauer.lea
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

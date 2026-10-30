@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Algebra.CliffordSpinSigned
-import CliffordAnalysis.Euclidean.SignatureLipschitz
+module
+
+public import CliffordAnalysis.Algebra.CliffordSpinSigned
+public import CliffordAnalysis.Euclidean.SignatureLipschitz
 
 /-!
 # `Pin(p, q) → O(p, q)` and `Spin(p, q) → SO(p, q)` are onto with kernel `{±1}`
@@ -35,6 +37,8 @@ Source pin: [DSS92, I.1.10.1–I.1.10.2, pp. 70–73].
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open CliffordAlgebra QuadraticMap
 

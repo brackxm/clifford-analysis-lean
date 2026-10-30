@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Partial derivatives of polynomials are onto
@@ -14,6 +16,8 @@ Over a field of characteristic zero, every polynomial is a partial derivative in
 `MvPolynomial.pderiv` but no antiderivative; `pderiv_surjective` is a candidate for mathlib as it
 stands. Its consumer is the construction of monogenic primitives (`CK/Primitive.lean`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

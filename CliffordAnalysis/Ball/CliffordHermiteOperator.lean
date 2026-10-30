@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Ball.CliffordGegenbauerOperator
-import CliffordAnalysis.Spherical.HermiteCompleteness
-import CliffordAnalysis.Spherical.HermiteNorm
+module
+
+public import CliffordAnalysis.Ball.CliffordGegenbauerOperator
+public import CliffordAnalysis.Spherical.HermiteCompleteness
+public import CliffordAnalysis.Spherical.HermiteNorm
 
 /-!
 # `∂`, `D₊ ∂` and `∂ D₊` as operators on `L²(ℝⁿ; e^{−|x|²/2} dx)`
@@ -65,6 +67,8 @@ asserts unique coefficients; here they are given by the inner product, which pro
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,11 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+module
+
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 /-!
 # A scale-invariant harmonic function on `E ∖ {0}` is constant
@@ -45,6 +47,8 @@ away from `0`, where `u` need not even be defined sensibly.
 on each half-line is harmonic and scale-invariant; the derivative statement still holds, but
 the two constants are unrelated.
 -/
+
+@[expose] public section
 
 open MeasureTheory Filter Set Topology
 open scoped ContDiff InnerProductSpace Laplacian

@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Algebra.MatrixSkolemNoether
-import CliffordAnalysis.Euclidean.FockSpace
-import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
-import Mathlib.LinearAlgebra.UnitaryGroup
+module
+
+public import CliffordAnalysis.Algebra.MatrixSkolemNoether
+public import CliffordAnalysis.Euclidean.FockSpace
+public import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
+public import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
 # A Hermitian structure on the Fock space
@@ -43,6 +45,8 @@ vacuum expectation value; here it is the coordinate product of the exterior alge
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

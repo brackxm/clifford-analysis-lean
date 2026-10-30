@@ -3,12 +3,14 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.PlaneWave
-import CliffordAnalysis.Harmonic.MonogenicSpace
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import Mathlib.Analysis.Complex.TaylorSeries
-import CliffordAnalysis.Spherical.SphericalTransform
+module
+
+public import CliffordAnalysis.CKSmooth.PlaneWave
+public import CliffordAnalysis.Harmonic.MonogenicSpace
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Mathlib.Analysis.Complex.TaylorSeries
+public import CliffordAnalysis.Spherical.SphericalTransform
 
 /-!
 # The Clifford exponential function and series in `p(x, t)`
@@ -52,6 +54,8 @@ Each factor depends on one coordinate, and `∂ⱼ² exp(tⱼ xⱼ eⱼ) = −t�
 See the reference key in `references.md`.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open Complex
@@ -88,7 +92,7 @@ theorem smoothPartial_comp_apply_smul (i j : Fin n) {g : ℝ → ℝ} (hg : Diff
 theorem cliffordSmooth_comp_apply_smul (j : Fin n) {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g)
     (v : EuclideanCliffordAlgebra n) : CliffordSmooth (fun y => g (y j) • v) := by
   have h : ContDiff ℝ ∞ (fun y : EuclideanPoint n => g (y j) • euclideanCliffordCoordinateEquiv n v) :=
-    (hg.comp (contDiff_apply ℝ ℝ j)).smul contDiff_const
+    (hg.comp (contDiff_apply ℝ (fun _ => ℝ) j)).smul contDiff_const
   have he : cliffordCoordinates (fun y : EuclideanPoint n => g (y j) • v) =
       fun y => g (y j) • euclideanCliffordCoordinateEquiv n v :=
     funext fun y => by rw [cliffordCoordinates_apply, map_smul]

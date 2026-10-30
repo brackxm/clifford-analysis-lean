@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.InvariantDomain
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.InvariantDomain
 
 /-!
 # The generalized Laurent series off a closed piece of the axis
@@ -48,6 +50,8 @@ spheres with `M⁺(n, k) ⊕ ξ M⁺(n, k)` of `GeneralizedTaylor/LaurentOrder.l
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

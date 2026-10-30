@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.SphericalTransformNormal
+module
+
+public import CliffordAnalysis.AnalyticFunctional.SphericalTransformNormal
 
 /-!
 # Normal convergence of the Taylor series of the printed transform of an outer function
@@ -39,6 +41,8 @@ of the outer terms is taken at `u ≠ 0` only.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

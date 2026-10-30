@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierGrowth
-import CliffordAnalysis.Transform.FourierInverse
+module
+
+public import CliffordAnalysis.Transform.FourierGrowth
+public import CliffordAnalysis.Transform.FourierInverse
 
 /-!
 # The support of a test function from the growth of its generalized Fourier transform
@@ -46,6 +48,8 @@ and the inversion of 30.4 on `ℝⁿ`, with `|x^β Fφ| ≤ C e^{(R+ε)|x₀|}` 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

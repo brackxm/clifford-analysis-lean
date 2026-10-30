@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Euclidean.Frame
-import CliffordAnalysis.Operators.Dirac
+module
+
+public import CliffordAnalysis.Euclidean.Frame
+public import CliffordAnalysis.Euclidean.FrameDirac
 
 /-!
 # The Euclidean Dirac operator
@@ -16,6 +18,8 @@ negative orthonormal Clifford frame on `Fin n → ℝ`.
 The coordinate operators remain abstract. Concrete realizations, such as polynomial partial
 derivatives, can instantiate this API later without changing the Clifford-algebra calculation.
 -/
+
+@[expose] public section
 
 namespace CliffordAnalysis
 

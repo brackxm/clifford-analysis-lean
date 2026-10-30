@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.SphereIntegral
+module
+
+public import CliffordAnalysis.Spherical.SphereIntegral
 
 /-!
 # The closed-form norms of the Clifford–Hermite polynomials
@@ -53,6 +55,8 @@ Completeness ([DSS92, III.1.2.3, Theorem 5]) is `Spherical/HermiteCompleteness.l
 normalized `H_s(M_k^{(i)})` are not assembled into an explicit orthonormal basis.  The sphere integral `∫ M̄ M dσ` is not
 evaluated further: for a general `M` it is what the norm of `M` in `L²(σ)` is.
 -/
+
+@[expose] public section
 
 noncomputable section
 

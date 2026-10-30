@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.SphereDerivative
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.SphereDerivative
 
 /-!
 # `D(k)` commutes with the `y`-vectors, and `∂_y f_k = (∂_y f)_k`
@@ -36,6 +38,8 @@ Derivatives through the coordinates; only the `y` half of the commutation with t
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

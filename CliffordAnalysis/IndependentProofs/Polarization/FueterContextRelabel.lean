@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.IndependentProofs.Polarization.FueterContextMultiplicity
-import Mathlib.Data.List.OfFn
+module
+
+public import CliffordAnalysis.IndependentProofs.Polarization.FueterContextMultiplicity
+public import Mathlib.Data.List.OfFn
 
 /-!
 # Relabelling Fueter pair contexts
@@ -30,6 +32,8 @@ swap-invariant and its signed context-obstruction sum vanishes.  Turning that
 context sum into the Dirac image is done in `IndependentProofs/Polarization/DiracExpansion.lean`,
 as `ckDirac_ckFueterSymmetrizedSum_eq_ckFueterPairContextsSum`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

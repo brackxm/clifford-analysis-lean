@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Equivalence
-import Mathlib.LinearAlgebra.Basis.Basic
+module
+
+public import CliffordAnalysis.CK.Equivalence
+public import Mathlib.LinearAlgebra.Basis.Basic
 
 /-!
 # Linear Cauchy–Kovalevskaya equivalence
@@ -16,6 +18,8 @@ isomorphism from that subspace to the boundary-polynomial space. Its inverse
 therefore gives the linear form of the CK extension theorem and allows bases to
 be transported to polynomial monogenic solutions.
 -/
+
+@[expose] public section
 
 noncomputable section
 

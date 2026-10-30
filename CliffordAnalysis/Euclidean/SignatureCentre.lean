@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.SignatureMatrix
-import CliffordAnalysis.Euclidean.Centre
+module
+
+public import CliffordAnalysis.Euclidean.SignatureMatrix
+public import CliffordAnalysis.Euclidean.Centre
 
 /-!
 # The monomial basis and the centre of `ℝ_{p,q}`
@@ -34,6 +36,8 @@ equals `sigPseudoscalar p q` (the same product over a differently built list) is
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

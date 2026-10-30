@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+module
+
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
 # Primitives of functions growing like a negative power at an endpoint
@@ -32,6 +34,8 @@ exponent drops by `1/2` per integration, so that `2k + 1` integrations suffice f
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

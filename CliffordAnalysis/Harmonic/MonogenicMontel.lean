@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Harmonic.MonogenicSpace
-import Mathlib.Topology.UniformSpace.Ascoli
+module
+
+public import CliffordAnalysis.Harmonic.MonogenicSpace
+public import Mathlib.Topology.UniformSpace.Ascoli
 
 /-!
 # Montel's theorem for monogenic functions
@@ -29,6 +31,8 @@ metrizable, and bounded sets in it are relatively compact.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

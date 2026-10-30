@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.Basic
-import Mathlib.Analysis.Calculus.Deriv.Basic
+module
+
+public import CliffordAnalysis.Smooth.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 
 /-!
 # Coordinate derivatives of Euclidean Clifford-valued functions
@@ -18,6 +20,8 @@ For a smooth map this is the usual coordinate partial derivative.  Defining it t
 keeps all analytic differentiation in real normed spaces and introduces no norm on the
 Clifford algebra itself.
 -/
+
+@[expose] public section
 
 noncomputable section
 

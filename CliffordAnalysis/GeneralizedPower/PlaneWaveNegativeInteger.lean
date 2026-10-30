@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWaveConstantsEntire
-import CliffordAnalysis.GeneralizedPower.PlaneWaveHalfSpace
-import CliffordAnalysis.GeneralizedPower.OuterSpherical
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveConstantsEntire
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveHalfSpace
+public import CliffordAnalysis.GeneralizedPower.OuterSpherical
 
 /-!
 # The plane-wave integrals at negative integer exponents
@@ -51,10 +53,13 @@ degree `−n − 2s − k` and `−n − 2s − 1 − k`, monogenic off the orig
 The source states the first and last for `m` even (its (i)) and the middle two for `m` odd (its
 (ii)); the four hold for every `n ≥ 2`, the other parity making the right side `0` by Lemma 4.3.7
 (i). In (i) the source prints `S^±_{−ℓ−1}(Pₖ) = A_{m−1} S_{k−1}(−ℓ−1) p_{−ℓ−1,k,m} Pₖ(ξ)` without
-the sign `±` that (4.11) carries.
+the sign `±` that (4.11) carries. As printed it fails on `x₀ < 0` for `P₀ = 1`, where the integral at
+`(−1, 0)` is `(−1)^{ℓ/2} σ(S^{n−1}) ≠ 0` (`planeWaveIntegral_zpow_neg_succ_sphereMulWeight_ne_printed`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -773,5 +778,49 @@ theorem planeWaveIntegral_zpow_neg_succ_sphereMulWeight_eq (hn : 2 ≤ n)
       (show (-1 / 2 : ℝ) ∈ Iio 0 by norm_num) (by norm_num) (l + 1) _ _ hP h
 
 end Theorem438
+
+/-- `(−i)^{−(2j+1)} = (−1)ʲ i`. -/
+theorem neg_I_zpow_neg_two_mul_add_one (j : ℕ) :
+    (((-1 : ℝ) : ℂ) * I) ^ (-((2 * j + 1 : ℕ) : ℤ)) = (((-1 : ℝ) ^ j : ℝ) : ℂ) * I := by
+  have h : (((-1 : ℝ) : ℂ) * I) ^ (2 * j + 1) = (-1) ^ j * (-I) := by
+    rw [pow_succ, pow_mul, show (((-1 : ℝ) : ℂ) * I) ^ 2 = -1 by push_cast; ring_nf; rw [I_sq]]
+    push_cast; ring
+  rw [zpow_neg, zpow_natCast, h, mul_inv, inv_neg, inv_I, neg_neg, ← inv_pow, inv_neg, inv_one]
+  push_cast; ring
+
+/-- **The printed Theorem 4.3.8 (i), `S^±_{−ℓ−1}`, fails** [DSS92, III.4.3, Theorem 4.3.8 (i),
+p. 347; Som88, Theorem 3 (i), p. 111]: for `n ≥ 2` even, `P₀ = 1` and `ℓ = n + 2s`, the formula
+`∫ ψ_ω((⟨x, ω⟩ + i x₀)^{−ℓ−1}) ω dσ = σ S_0(−ℓ−1) P`, printed without the sign `±`, fails on
+`x₀ < 0`: there the integral is `−σ S_0(−ℓ−1) P` (`planeWaveIntegral_zpow_neg_succ_sphereMulWeight_eq`),
+and at `(−1, 0)` it is `(−1)^{ℓ/2} σ(S^{n−1}) ≠ 0` (`planeWaveIntegral_sphereMulWeight_one_axis`). -/
+theorem planeWaveIntegral_zpow_neg_succ_sphereMulWeight_ne_printed (hn : 2 ≤ n) (he : Even n)
+    (s : ℕ) {l : ℕ} (hl : l = n + 2 * s) :
+    ¬EqOn (planeWaveIntegral n (fun z => z ^ (-((l + 1 : ℕ) : ℤ)))
+          (sphereMulWeight (sphereRestrictCoord n 1)))
+        (fun p => ((sphereMeasure (n - 1)).real univ * planeWaveConstIm n 0 (-(l + 1 : ℕ))) •
+          planeWaveInnerNeg n s 1 p) {p | p.1 < 0} := by
+  intro h
+  have h1 : (1 : CliffordPolynomial n) ∈ homogeneousMonogenicSubmodule n 0 :=
+    mem_homogeneousMonogenicSubmodule_zero ⟨(1 : EuclideanCliffordAlgebra n) ⊗ₜ[ℝ]
+      ⟨1, (MvPolynomial.mem_homogeneousSubmodule _ _).2 (MvPolynomial.isHomogeneous_one _ _)⟩, rfl⟩
+  have hp : ((-1 : ℝ), (0 : EuclideanPoint n)) ∈ {p : ℝ × EuclideanPoint n | p.1 < 0} := by
+    show (-1 : ℝ) < 0; norm_num
+  have h2 := (planeWaveIntegral_zpow_neg_succ_sphereMulWeight_eq hn h1 s (l := l) (by omega)).2 hp
+  have h3 := h hp
+  dsimp only at h2 h3
+  have h4 : (2 : ℝ) • planeWaveIntegral n (fun z => z ^ (-((l + 1 : ℕ) : ℤ)))
+      (sphereMulWeight (sphereRestrictCoord n 1)) (-1, 0) = 0 := by
+    rw [two_smul]; nth_rewrite 1 [h2]; rw [h3, neg_smul, neg_add_cancel]
+  obtain ⟨j, hj⟩ : ∃ j, l + 1 = 2 * j + 1 := by
+    obtain ⟨m, hm⟩ := he; exact ⟨m + s, by omega⟩
+  have hz := neg_I_zpow_neg_two_mul_add_one j
+  rw [← hj] at hz
+  rw [planeWaveIntegral_sphereMulWeight_one_axis
+    (by rw [hz, Complex.mul_I_re, Complex.ofReal_im, neg_zero]), hz, Complex.mul_I_im,
+    Complex.ofReal_re] at h4
+  have h5 := congrArg (cliffordScalarCoord n) h4
+  simp only [map_smul, cliffordScalarCoord_one, map_zero, smul_eq_mul, mul_one] at h5
+  exact mul_ne_zero two_ne_zero (mul_ne_zero (sphereMeasure_real_univ_pos (by omega)).ne'
+    (pow_ne_zero _ (by norm_num))) h5
 
 end CliffordAnalysis

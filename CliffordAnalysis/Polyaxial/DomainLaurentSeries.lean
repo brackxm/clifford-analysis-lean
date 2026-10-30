@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polyaxial.DomainLaurent
-import CliffordAnalysis.Harmonic.MonogenicLimitC1
+module
+
+public import CliffordAnalysis.Polyaxial.DomainLaurent
+public import CliffordAnalysis.Harmonic.MonogenicLimitC1
 
 /-!
 # Monogenic functions on polyaxial and invariant domains as Laurent series
@@ -40,6 +42,8 @@ the block axes are removed (`Polyaxial/InvariantDomain.lean`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

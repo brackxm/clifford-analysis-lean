@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.InnerOuter
-import Mathlib.LinearAlgebra.Alternating.Basic
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
+module
+
+public import CliffordAnalysis.Euclidean.InnerOuter
+public import Mathlib.LinearAlgebra.Alternating.Basic
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 
 /-!
 # The outer product of a `p`-vector and a `q`-vector
@@ -43,6 +45,8 @@ Clifford product `u v⁽ᵖ⁾`, as in the `2`-vector case printed just above it
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -331,6 +335,19 @@ theorem cliffordOuter_ι_ι (v w : Fin n → ℝ) :
     cliffordOuter (ιₙ v) (ιₙ w) = (2⁻¹ : ℝ) • (ιₙ v * ιₙ w - ιₙ w * ιₙ v) := by
   rw [cliffordOuter_ι_of_mem v (range_ι_eq_euclideanGrade_one ▸ LinearMap.mem_range_self _ w),
     pow_one, neg_one_smul, ← sub_eq_add_neg]
+
+/-- **The printed formula of [BDS82, 1.5, p. 4] fails**: `u ∧ v⁽ᵖ⁾ = ½(u ∧ v⁽ᵖ⁾ + (−1)ᵖ v⁽ᵖ⁾ u)`,
+with `u ∧ v⁽ᵖ⁾` again on the right, fails for `p = 1` and `u = v⁽¹⁾ = e₁`: the left side is
+`e₁ ∧ e₁ = 0`, the right `−½ e₁² = ½`. -/
+theorem exists_cliffordOuter_ι_ne_printed (hn : 0 < n) :
+    ∃ (u : Fin n → ℝ) (p : ℕ) (a : EuclideanCliffordAlgebra n), a ∈ euclideanGrade n p ∧
+      cliffordOuter (ιₙ u) a ≠
+        (2⁻¹ : ℝ) • (cliffordOuter (ιₙ u) a + ((-1 : ℝ) ^ p) • (a * ιₙ u)) := by
+  set e := standardBasisVector (⟨0, hn⟩ : Fin n)
+  refine ⟨e, 1, ιₙ e, range_ι_eq_euclideanGrade_one ▸ LinearMap.mem_range_self _ e, ?_⟩
+  have hsq : ιₙ e * ιₙ e = -1 := (standardCliffordFrame n).gen_sq _
+  rw [cliffordOuter_ι_ι, sub_self, smul_zero, zero_add, pow_one, hsq, neg_one_smul, neg_neg]
+  exact (smul_ne_zero (by norm_num) one_ne_zero).symm
 
 /-- **The Leibniz rule** `u · (v ∧ a) + v ∧ (u · a) = ½ polar(u, v) a`: the inner product with `u`
 is an antiderivation of the outer product. -/

@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Algebra.InternalDirectSum
-import CliffordAnalysis.Polynomial.FischerRadialOrthogonal
-import Mathlib.LinearAlgebra.DFinsupp
+module
+
+public import CliffordAnalysis.Algebra.InternalDirectSum
+public import CliffordAnalysis.Polynomial.FischerRadialOrthogonal
+public import Mathlib.LinearAlgebra.DFinsupp
 
 /-!
 # The Clifford-valued harmonic grading as an internal direct sum
@@ -24,6 +26,8 @@ Both facts are read off the assembly map: independence from its injectivity
 (`harmonicFischerAssembly_injective`), spanning from its surjectivity
 (`harmonicFischerAssembly_surjective`).  Nothing is re-proved.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

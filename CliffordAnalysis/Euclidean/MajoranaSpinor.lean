@@ -3,12 +3,15 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Algebra.MatrixSkolemNoether
-import CliffordAnalysis.Euclidean.WeylSpinor
-import CliffordAnalysis.Euclidean.Periodicity
-import CliffordAnalysis.Euclidean.QuaternionMatrix
-import CliffordAnalysis.Euclidean.Quaternion
-import Mathlib.Algebra.Star.Pi
+module
+
+public import CliffordAnalysis.Algebra.MatrixSkolemNoether
+public import CliffordAnalysis.Euclidean.WeylSpinor
+public import CliffordAnalysis.Euclidean.Periodicity
+public import CliffordAnalysis.Euclidean.QuaternionMatrix
+public import CliffordAnalysis.Euclidean.Quaternion
+public import Mathlib.Algebra.Star.Pi
+public import CliffordAnalysis.Algebra.RealQuaternionicStructure
 
 /-!
 # Majorana spinors
@@ -46,8 +49,16 @@ then `S⁺` carries no real or quaternionic structure commuting with the even pa
 (`not_exists_weylSpinor_structure`) [DSS92, I.4.5.2, (iii)]: composed with a structure of `S_{2m}`
 it would be a nonzero intertwiner `S⁺ → S⁻` of the even part.
 
+Through the general theory of `Algebra/RealQuaternionicStructure.lean` [DSS92, I.4.1]: the Majorana
+spinors `Re S_{2m} = {Jv = v}` are a real form of `S_{2m}`, of real dimension `2^m`
+(`finrank_majoranaSpinor`), stable under `Cl_{0,2m}` (`cliffordComplexGenHom_mulVec_mem_majoranaSpinor`);
+a quaternionic structure makes `S_{2m}` a vector space over `ℍ`, so `m ≥ 1`
+(`ne_zero_of_isSpinorQuaternionicStructure`).
+
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -442,5 +453,40 @@ theorem not_exists_weylSpinor_structure (hm : Odd m) {σ : ℂ} (hσ : σ ≠ 0)
   have := hd_sq v hv
   rw [hdv, hd0] at this
   exact hv0' ((smul_eq_zero.mp this.symm).resolve_left hσ)
+
+/-! ## The structures as real and quaternionic structures -/
+
+theorem IsSpinorRealStructure.isRealStructure {J : (Fin (2 ^ m) → ℂ) → Fin (2 ^ m) → ℂ}
+    (hJ : IsSpinorRealStructure J) : IsRealStructure J :=
+  { map_add := hJ.map_add, map_smul := hJ.map_smul, involutive := hJ.involutive }
+
+theorem IsSpinorQuaternionicStructure.isQuaternionicStructure
+    {J : (Fin (2 ^ m) → ℂ) → Fin (2 ^ m) → ℂ} (hJ : IsSpinorQuaternionicStructure J) :
+    IsQuaternionicStructure J :=
+  { map_add := hJ.map_add, map_smul := hJ.map_smul, square := hJ.square }
+
+/-- **The Majorana spinors** [DSS92, I.4.1.2, I.4.5.1]: for a real structure `J` on `S_{2m}`
+commuting with `Cl_{0,2m}`, `Re S_{2m} = {Jv = v}` is a real form of `S_{2m}`, of real dimension
+`2^m`, and is stable under `Cl_{0,2m}`: a real representation of `Cl_{0,2m}`. -/
+theorem finrank_majoranaSpinor {J : (Fin (2 ^ m) → ℂ) → Fin (2 ^ m) → ℂ}
+    (hJ : IsSpinorRealStructure J) :
+    Module.finrank ℝ (realPart hJ.isRealStructure.toIsAntilinear) = 2 ^ m := by
+  rw [finrank_realPart hJ.isRealStructure, Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
+
+theorem cliffordComplexGenHom_mulVec_mem_majoranaSpinor {J : (Fin (2 ^ m) → ℂ) → Fin (2 ^ m) → ℂ}
+    (hJ : IsSpinorRealStructure J) (x : EuclideanCliffordAlgebra (2 * m)) {v : Fin (2 ^ m) → ℂ}
+    (hv : v ∈ realPart hJ.isRealStructure.toIsAntilinear) :
+    cliffordComplexGenHom m x *ᵥ v ∈ realPart hJ.isRealStructure.toIsAntilinear := by
+  rw [mem_realPart] at hv ⊢
+  rw [hJ.commute, hv]
+
+/-- **A quaternionic structure on `S_{2m}` makes it a vector space over `ℍ`, so `2^m` is even and
+`m ≥ 1`** [DSS92, I.4.1.3, I.4.5.1]. -/
+theorem ne_zero_of_isSpinorQuaternionicStructure {J : (Fin (2 ^ m) → ℂ) → Fin (2 ^ m) → ℂ}
+    (hJ : IsSpinorQuaternionicStructure J) : m ≠ 0 := by
+  have h := even_finrank_of_isQuaternionicStructure hJ.isQuaternionicStructure
+  rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at h
+  rintro rfl
+  simp at h
 
 end CliffordAnalysis

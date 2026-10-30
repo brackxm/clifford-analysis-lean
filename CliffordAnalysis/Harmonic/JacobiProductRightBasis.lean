@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.JacobiProductBasis
+module
+
+public import CliffordAnalysis.Harmonic.JacobiProductBasis
 
 /-!
 # Theorem 4.5 over the Clifford algebra: the right basis `M^{(i,j)}_{k,ℓ}` of `M⁺(a + b; s)`
@@ -21,7 +23,7 @@ a family `(Pᵢ)` being a basis over `Cl_{0,a}` when `(i, A) ↦ Pᵢ e_A` is a 
 * `separatelyMonogenicRightBasis`, `separatelyMonogenicRightBasis_apply` — the products of bases
   over `Cl_{0,a}` and `Cl_{0,b}`, the second of pure parity, are a basis of `M⁺_{(k,ℓ)}` over
   `Cl_{0,a+b}` ([DSS92, II.4, proof of Theorem 4.5, p. 263]), from the real basis of
-  `Harmonic/SeparatelyMonogenicProductBasis.lean` by the signs above and `finsetSplit`,
+  `Harmonic/Polyaxial/SeparatelyMonogenicProductBasis.lean` by the signs above and `finsetSplit`,
   `Finset (Fin a) × Finset (Fin b) ≃ Finset (Fin (a + b))`.
 * `jacobiProductRightBasis`, `jacobiProductRightBasis_apply` — **Theorem 4.5, the basis over the
   Clifford algebra**: the `M^{(i,j)}_{k,ℓ} = S_{s,k,ℓ} P_k^{(i)}(x₁) P_ℓ^{(j)}(x₂)`, `k + ℓ ≤ s`, are a
@@ -40,6 +42,8 @@ formalized; the recursion to `M⁺(1; k)` (p. 263), one coordinate at a time, is
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

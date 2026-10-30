@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Bergman.Projection
-import Mathlib.MeasureTheory.Measure.SeparableMeasure
-import Mathlib.MeasureTheory.SpecificCodomains.Pi
+module
+
+public import CliffordAnalysis.Bergman.Projection
+public import Mathlib.MeasureTheory.Measure.SeparableMeasure
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 
 /-!
 # The Bergman space as a right Clifford module
@@ -33,6 +35,8 @@ product. The reproducing formula then takes the source's form.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

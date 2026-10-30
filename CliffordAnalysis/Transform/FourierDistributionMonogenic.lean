@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierCompactDistribution
+module
+
+public import CliffordAnalysis.Transform.FourierCompactDistribution
 
 /-!
 # The generalized Fourier transform of a distribution is left entire
@@ -64,6 +66,8 @@ and the commutation of `T` with the left multiplications `eⱼ ·`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

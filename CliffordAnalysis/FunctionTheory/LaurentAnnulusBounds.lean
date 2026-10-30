@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.LaurentSplitting
-import CliffordAnalysis.FunctionTheory.PuncturedLaurentGrowth
+module
+
+public import CliffordAnalysis.FunctionTheory.LaurentSplitting
+public import CliffordAnalysis.FunctionTheory.PuncturedLaurentGrowth
 
 /-!
 # Growth of the Laurent coefficients in an annulus
@@ -56,6 +58,8 @@ polynomials, its surface spherical monogenics being `Aₖ|_S` and `(x Bₖ)|_S`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

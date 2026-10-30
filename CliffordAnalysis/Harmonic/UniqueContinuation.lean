@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.Reflection
-import CliffordAnalysis.Harmonic.Analyticity
-import CliffordAnalysis.Harmonic.HarmonicConvergence
+module
+
+public import CliffordAnalysis.Harmonic.Reflection
+public import CliffordAnalysis.Harmonic.Analyticity
+public import CliffordAnalysis.Harmonic.HarmonicConvergence
 
 /-!
 # Unique continuation from Cauchy data on a hyperplane
@@ -26,6 +28,8 @@ translation for any hyperplane `{xⱼ = c}` (`eqOn_zero_of_hyperplane_of_smoothD
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

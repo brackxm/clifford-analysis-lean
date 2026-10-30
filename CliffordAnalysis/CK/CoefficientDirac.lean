@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.TimeCoefficient
+module
+
+public import CliffordAnalysis.CK.TimeCoefficient
 
 /-!
 # CK Dirac operator on distinguished-variable coefficients
@@ -14,6 +16,8 @@ Dirac operator.  Time differentiation shifts distinguished-variable
 coefficients by one with the expected scalar factor, while spatial
 partial differentiation and the spatial Dirac operator act coefficientwise.
 -/
+
+@[expose] public section
 
 noncomputable section
 

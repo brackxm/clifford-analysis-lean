@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.ConjugateDirac
-import CliffordAnalysis.CK.Boundary
-import CliffordAnalysis.Examples.NonVanishing
+module
+
+public import CliffordAnalysis.CK.ConjugateDirac
+public import CliffordAnalysis.CK.Boundary
+public import CliffordAnalysis.Examples.NonVanishing
 
 /-!
 # `Δ_{n+1}` is not the zero map, and `D̄ ≠ D`
@@ -21,6 +23,8 @@ The witnesses:
 * on the spatial coordinate `x_i`, `D x_i = eᵢ` and `D̄ x_i = −eᵢ`, which differ because
   `eᵢ ≠ 0` (`ckConjugateDirac_ne_ckDirac`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

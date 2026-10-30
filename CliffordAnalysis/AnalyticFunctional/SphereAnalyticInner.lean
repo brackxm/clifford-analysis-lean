@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Hardy.SphereFluxPairing
-import CliffordAnalysis.Harmonic.AnalyticFunctionalsSphere
-import CliffordAnalysis.AnalyticFunctional.SphereGermLimit
+module
+
+public import CliffordAnalysis.Hardy.SphereFluxPairing
+public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsSphere
+public import CliffordAnalysis.AnalyticFunctional.SphereGermLimit
 
 /-!
 # The inner product on the analytic functions on the sphere
@@ -43,6 +45,8 @@ over large spheres. The constant `−1/ω_{m+1}` is dropped throughout, as in
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

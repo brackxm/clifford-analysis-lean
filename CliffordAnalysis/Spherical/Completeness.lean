@@ -4,13 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.SphereIntegral
-import CliffordAnalysis.Spherical.Harmonics
-import CliffordAnalysis.Polynomial.FischerFull
-import CliffordAnalysis.Polynomial.FischerMonogenic
-import CliffordAnalysis.Polynomial.HomogeneousComponent
-import Mathlib.MeasureTheory.Function.ContinuousMapDense
-import CliffordAnalysis.Analysis.Auxiliary
+module
+
+public import CliffordAnalysis.Spherical.SphereIntegral
+public import CliffordAnalysis.Spherical.Harmonics
+public import CliffordAnalysis.Polynomial.FischerFull
+public import CliffordAnalysis.Polynomial.FischerMonogenic
+public import CliffordAnalysis.Polynomial.HomogeneousComponent
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import CliffordAnalysis.Analysis.Auxiliary
 
 /-!
 # Completeness of spherical harmonics and spherical monogenics on `S^{n−1}`
@@ -85,6 +87,8 @@ real `L²(σ)` the Hilbert sum `⨁̂ H_k` (`sphericalHarmonicLp_isHilbertSum`);
 is constructed here.  The projections, Parseval, uniqueness of expansions, the Clifford-valued
 Hilbert sum and the `Lᵖ` density (`1 ≤ p < ∞`) are `Spherical/HilbertSum.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

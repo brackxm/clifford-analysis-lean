@@ -3,16 +3,18 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.SphereTrace
-import CliffordAnalysis.Harmonic.OuterExpansion
-import CliffordAnalysis.Harmonic.SphericalExpansion
+module
+
+public import CliffordAnalysis.AnalyticFunctional.SphereTrace
+public import CliffordAnalysis.Harmonic.OuterExpansion
+public import CliffordAnalysis.Harmonic.SphericalExpansion
 
 /-!
 # The expansions of a function monogenic off the sphere
 
 [BDS82, 28.9 (iv′), p. 222], at the level of functions: an analytic functional `T` on the unit
 sphere is represented by its Cauchy transform `T̂`, monogenic on `ℝ^{n+1} ∖ S^n` and vanishing at
-infinity (28.6, `Harmonic/AnalyticFunctionalsSphere.lean`), and (iv′) describes `T` by the
+infinity (28.6, `AnalyticFunctional/AnalyticFunctionalsSphere.lean`), and (iv′) describes `T` by the
 surface spherical monogenics `Pₖ T`, `Qₖ T` of the expansions of `T̂` inside and outside the sphere
 (28.2), with `sup_S |Pₖ T|, sup_S |Qₖ T| ≤ C_ε e^{εk}` for every `ε > 0`. Here, `n + 1 ≥ 3`:
 
@@ -45,6 +47,8 @@ inner and outer expansions stated in coordinates.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

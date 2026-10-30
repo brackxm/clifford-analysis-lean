@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.FueterMonomial
-import CliffordAnalysis.CK.RieszSystem
-import CliffordAnalysis.Polynomial.PolymonogenicFischer
+module
+
+public import CliffordAnalysis.CK.FueterMonomial
+public import CliffordAnalysis.CK.RieszSystem
+public import CliffordAnalysis.Polynomial.PolymonogenicFischer
 
 /-!
 # The CK extension of real data is paravector-valued
@@ -27,6 +29,8 @@ The CK series is `∑ⱼ cⱼ x₀ʲ Dʲ p`.  Since `D² = −Δ` and `Δ` prese
 factor `cⱼ x₀ʲ` act on the polynomial factor only, so every term of the series, and hence the sum, is paravector-valued
 (`ckSeriesTerm_ofMvPolynomial_mem_range`).
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

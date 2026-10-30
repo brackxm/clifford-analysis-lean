@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Fueter
-import CliffordAnalysis.CK.HomogeneousBasis
+module
+
+public import CliffordAnalysis.CK.Fueter
+public import CliffordAnalysis.CK.HomogeneousBasis
 
 /-!
 # Higher CK/Fueter monomials
@@ -16,6 +18,8 @@ identifies the explicit homogeneous CK basis with these Fueter monomials. The
 boundary Dirac lowering rule that makes the construction recursive is
 `polynomialDirac_tmul_monomial`, in `Polynomial/Dirac.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

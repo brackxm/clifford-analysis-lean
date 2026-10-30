@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.HilbertSumActions
-import CliffordAnalysis.Spherical.MeanValue
-import CliffordAnalysis.Scalar.Almansi
-import CliffordAnalysis.Polynomial.Almansi
+module
+
+public import CliffordAnalysis.Spherical.HilbertSumActions
+public import CliffordAnalysis.Spherical.MeanValue
+public import CliffordAnalysis.Scalar.Almansi
+public import CliffordAnalysis.Polynomial.Almansi
 
 /-!
 # The Dirichlet problem for harmonic polynomials on the unit ball
@@ -63,6 +65,8 @@ Classical; not attributed to the Clifford-analysis sources, none of which states
 
 Boundary data that are not restrictions of polynomials: no Poisson kernel, no continuous data.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -272,16 +276,20 @@ theorem map_harmonicPolynomialSubmodule_sphereRestrict :
 harmonic Clifford polynomials onto the restrictions of all Clifford polynomials (`0 < n`). -/
 def harmonicDirichletEquiv (hn : 0 < n) :
     harmonicPolynomialSubmodule n ≃ₗ[ℝ] LinearMap.range (sphereRestrict n) :=
-  (LinearEquiv.ofInjective _ (Set.injOn_iff_injective.1 (sphereRestrict_injOn_harmonic hn))).trans
+  (LinearEquiv.ofInjective ((sphereRestrict n).domRestrict (harmonicPolynomialSubmodule n))
+      (show Function.Injective ((sphereRestrict n).domRestrict (harmonicPolynomialSubmodule n)) from
+        fun a b h => Subtype.ext (sphereRestrict_injOn_harmonic hn a.2 b.2
+          (by simpa only [LinearMap.domRestrict_apply] using h)))).trans
     (LinearEquiv.ofEq _ _ (by rw [LinearMap.range_domRestrict,
       map_harmonicPolynomialSubmodule_sphereRestrict]))
 
-/-- The isomorphism is restriction; true by `rfl`. -/
+/-- The isomorphism is restriction. -/
 @[simp]
 theorem harmonicDirichletEquiv_apply (hn : 0 < n) (H : harmonicPolynomialSubmodule n) :
     (harmonicDirichletEquiv hn H : unitSphere n → EuclideanCliffordAlgebra n) =
-      sphereRestrict n H :=
-  rfl
+      sphereRestrict n H := by
+  simp only [harmonicDirichletEquiv, LinearEquiv.trans_apply, LinearEquiv.coe_ofEq_apply]
+  rw [LinearEquiv.ofInjective_apply, LinearMap.domRestrict_apply]
 
 /-- **The solution operator of the polynomial Dirichlet problem**, `P ↦ H`: the harmonic
 polynomial with the boundary values of `P`, as a linear map on polynomials. -/
@@ -402,16 +410,21 @@ theorem map_scalarHarmonicPolynomialSubmodule_scalarSphereRestrict :
 the real harmonic polynomials onto the restrictions of all real polynomials (`0 < n`). -/
 def scalarHarmonicDirichletEquiv (hn : 0 < n) :
     scalarHarmonicPolynomialSubmodule n ≃ₗ[ℝ] LinearMap.range (scalarSphereRestrict n) :=
-  (LinearEquiv.ofInjective _
-      (Set.injOn_iff_injective.1 (scalarSphereRestrict_injOn_scalarHarmonic hn))).trans
+  (LinearEquiv.ofInjective
+      ((scalarSphereRestrict n).domRestrict (scalarHarmonicPolynomialSubmodule n))
+      (show Function.Injective
+          ((scalarSphereRestrict n).domRestrict (scalarHarmonicPolynomialSubmodule n)) from
+        fun a b h => Subtype.ext (scalarSphereRestrict_injOn_scalarHarmonic hn a.2 b.2
+          (by simpa only [LinearMap.domRestrict_apply] using h)))).trans
     (LinearEquiv.ofEq _ _ (by rw [LinearMap.range_domRestrict,
       map_scalarHarmonicPolynomialSubmodule_scalarSphereRestrict]))
 
-/-- The isomorphism is restriction; true by `rfl`. -/
+/-- The isomorphism is restriction. -/
 @[simp]
 theorem scalarHarmonicDirichletEquiv_apply (hn : 0 < n) (h : scalarHarmonicPolynomialSubmodule n) :
-    (scalarHarmonicDirichletEquiv hn h : unitSphere n → ℝ) = scalarSphereRestrict n h :=
-  rfl
+    (scalarHarmonicDirichletEquiv hn h : unitSphere n → ℝ) = scalarSphereRestrict n h := by
+  simp only [scalarHarmonicDirichletEquiv, LinearEquiv.trans_apply, LinearEquiv.coe_ofEq_apply]
+  rw [LinearEquiv.ofInjective_apply, LinearMap.domRestrict_apply]
 
 /-- **The scalar solution operator**, `p ↦ h`, as a linear map on real polynomials. -/
 def scalarDirichletSolution (hn : 0 < n) : MvPolynomial (Fin n) ℝ →ₗ[ℝ] MvPolynomial (Fin n) ℝ :=

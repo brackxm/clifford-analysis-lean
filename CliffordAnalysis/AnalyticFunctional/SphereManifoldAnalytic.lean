@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.SphereAnalyticExpansion
-import Mathlib.Geometry.Manifold.Instances.Sphere
+module
+
+public import CliffordAnalysis.AnalyticFunctional.SphereAnalyticExpansion
+public import Mathlib.Geometry.Manifold.Instances.Sphere
 
 /-!
 # Analytic functions on the sphere manifold
@@ -42,6 +44,8 @@ the sphere is mathlib's. The module structure and the topology of 28.5 are not f
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

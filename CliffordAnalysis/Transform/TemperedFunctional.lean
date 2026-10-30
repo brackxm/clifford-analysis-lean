@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.LaplaceDistributionUniqueness
+module
+
+public import CliffordAnalysis.Transform.LaplaceDistributionUniqueness
 
 /-!
 # Tempered Clifford functionals on the rapidly decreasing functions
@@ -39,6 +41,8 @@ with the seminorms `p_k` (`rapidlyDecreasingSeminorm`):
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

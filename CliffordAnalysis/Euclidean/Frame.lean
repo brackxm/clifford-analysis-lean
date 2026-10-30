@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Algebra.Frame
+module
+
+public import CliffordAnalysis.Algebra.Frame
 
 /-!
 # The standard Euclidean Clifford frame
@@ -16,6 +18,8 @@ The quadratic form is
 
 so the standard coordinate vectors have square `-1` and are pairwise orthogonal.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -30,7 +34,7 @@ def euclideanQuadraticForm (n : ℕ) : QuadraticForm ℝ (Fin n → ℝ) :=
 Defined here rather than in `Polynomial/Basic.lean`, where it used to live.  It is a statement
 about the quadratic form directly above and says nothing about polynomials; keeping it in the
 polynomial layer forced `Euclidean/Basis.lean` to import that layer, which was the single
-import making `Euclidean` and `Polynomial` mutually dependent. -/
+public import making `Euclidean` and `Polynomial` mutually dependent. -/
 abbrev EuclideanCliffordAlgebra (n : ℕ) :=
   CliffordAlgebra (euclideanQuadraticForm n)
 

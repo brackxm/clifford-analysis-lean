@@ -2,12 +2,14 @@
 Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under the Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.LinearAlgebra.CliffordAlgebra.EvenEquiv
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Prod
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import CliffordAnalysis.CKSmooth.Harmonic
-import CliffordAnalysis.CK.HomogeneousDimension
+module
+
+public import Mathlib.LinearAlgebra.CliffordAlgebra.EvenEquiv
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Prod
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import CliffordAnalysis.CKSmooth.Harmonic
+public import CliffordAnalysis.CK.HomogeneousDimension
 
 /-!
 # The `e₀` identification
@@ -57,6 +59,8 @@ of `ℝ^{n+1}` with values in `Cl_{0,n+1}`.
   (`smoothMonogenicOnNhd_ckIdentification_fueterSce`, `smoothMonogenicOnNhd_ckIdentification_sommen`),
   [DDG23, Theorem 3.2] and [Som00, Theorem 1] carried through `ψ`.
 -/
+
+@[expose] public section
 
 open Filter Topology
 

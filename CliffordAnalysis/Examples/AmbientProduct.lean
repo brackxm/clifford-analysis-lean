@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Algebra
+module
+
+public import CliffordAnalysis.CK.Algebra
 
 /-!
 # Worked example: the ambient product does not preserve CK-monogenicity
@@ -45,6 +47,8 @@ turns the CK polynomial into the Clifford number `2 e₀ e₁`; `e₀ e₁ ≠ 0
 follows from `Cl_{0,2}` being nontrivial, which the canonical basis of
 `Euclidean.Basis` supplies.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWaveCK
-import CliffordAnalysis.CKSmooth.GeneralizedPowerPolynomial
-import CliffordAnalysis.CKSmooth.ExponentialPlaneWave
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveCK
+public import CliffordAnalysis.CKSmooth.GeneralizedPowerPolynomial
+public import CliffordAnalysis.CKSmooth.ExponentialPlaneWave
 
 /-!
 # The plane-wave integrals at natural exponents
@@ -28,9 +30,15 @@ CK extensions of `x^{2s} Pₖ` and `x^{2s+1} Pₖ` as plane-wave integrals. For 
 (`planeWaveIntegral_pow_eq_zero_of_lt`); the Funk–Hecke constants have the parity of `k`,
 `λ_k(F(−·)) = (−1)ᵏ λ_k(F)` (`funkHeckeCoefficient_comp_neg`), so `C_j(Pₖ) = 0` also for `k + j`
 odd (`planeWaveIntegral_pow_eq_zero_of_odd`, the source's `C_k(t) = 0` for `k + t` odd).
+Together, with `j = 0` read off the Funk–Hecke formula for the constant profile, `C_l(Pₖ) = 0` for
+every `l ∈ ℕ` not of the form `k + 2s` and `S_l(Pₖ) = 0` for every `l` not of the form `k + 2s + 1`
+(`planeWaveIntegral_pow_eq_zero_of_ne`, `planeWaveIntegral_pow_sphereMulWeight_eq_zero_of_ne`):
+the vanishing in [Som88, Proposition 4, p. 110].
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -233,5 +241,90 @@ theorem planeWaveIntegral_pow_eq_zero_of_odd (hn : 2 ≤ n) {k j : ℕ} {M : Cli
     planeWaveIntegral n (fun z => z ^ j) (sphereRestrictCoord n M) = 0 :=
   planeWaveIntegral_pow_eq_zero_of_funkHecke hn hM hj
     (funkHeckeCoefficient_pow_eq_zero_of_odd hn hkj)
+
+/-! ## The vanishing of [Som88, Proposition 4] -/
+
+/-- **`C_0(Pₖ) = 0` for `k ≥ 1`**, `n ≥ 1`: `∫ Pₖ dσ = λ_k(1) Pₖ(η) = 0`. -/
+theorem planeWaveIntegral_pow_zero_eq_zero (hn : 1 ≤ n) {k : ℕ} (hk : 0 < k)
+    {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) :
+    planeWaveIntegral n (fun z => z ^ 0) (sphereRestrictCoord n M) = 0 := by
+  obtain ⟨η⟩ : Nonempty (unitSphere n) := ⟨⟨EuclideanSpace.single ⟨0, by omega⟩ 1, by simp⟩⟩
+  have h := sphereIntegral_comp_inner_smul_of_mem_homogeneousMonogenic
+    (F := fun t => t ^ 0) continuousOn_const hM η
+  rw [funkHeckeCoefficient_pow_eq_zero hk, zero_smul] at h
+  funext p
+  simp only [planeWaveIntegral, pow_zero, map_one, one_mul, sphereRestrictCoord_apply,
+    sphereCoordinates_apply, LinearEquiv.symm_apply_apply, Pi.zero_apply]
+  simpa using h
+
+/-- **`S_0(Pₖ) = 0`**, `n ≥ 1`: `∫ ω Pₖ(ω) dσ(ω) = λ_{k+1}(1) η Pₖ(η) = 0`. -/
+theorem planeWaveIntegral_pow_zero_sphereMulWeight_eq_zero (hn : 1 ≤ n) {k : ℕ}
+    {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) :
+    planeWaveIntegral n (fun z => z ^ 0) (sphereMulWeight (sphereRestrictCoord n M)) = 0 := by
+  obtain ⟨η⟩ : Nonempty (unitSphere n) := ⟨⟨EuclideanSpace.single ⟨0, by omega⟩ 1, by simp⟩⟩
+  have h := sphereIntegral_comp_inner_smul_position_of_mem_homogeneousMonogenic
+    (F := fun t => t ^ 0) continuousOn_const hM η
+  rw [funkHeckeCoefficient_pow_eq_zero (Nat.succ_pos k), zero_smul] at h
+  funext p
+  simp only [planeWaveIntegral, pow_zero, map_one, one_mul, sphereMulWeight, ContinuousMap.coe_mk,
+    cliffordMulCoord_apply_coords, LinearEquiv.symm_apply_apply, spherePoint,
+    sphereRestrictCoord_apply, sphereCoordinates_apply, Pi.zero_apply]
+  simpa using h
+
+/-- If `λ_{k+1}(tʲ) = 0`, `0 < j`, then `∫ ψ_ω((⟨x, ω⟩ + i x₀)ʲ) ω Pₖ(ω) dσ(ω)` vanishes on all of
+`ℝ^{n+1}`, `n ≥ 2`. -/
+theorem planeWaveIntegral_pow_sphereMulWeight_eq_zero_of_funkHecke (hn : 2 ≤ n) {k j : ℕ}
+    {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) (hj : 0 < j)
+    (hlam : funkHeckeCoefficient n (k + 1) (fun t => t ^ j) = 0) :
+    planeWaveIntegral n (fun z => z ^ j) (sphereMulWeight (sphereRestrictCoord n M)) = 0 := by
+  have hα : (0 : ℝ) < (j : ℝ) := by exact_mod_cast hj
+  have hrep := eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower hn hα hM
+  have hfun : (fun z : ℂ => z ^ ((j : ℝ) : ℂ)) = fun z => z ^ j := by
+    funext z; rw [ofReal_natCast, cpow_natCast]
+  rw [hfun] at hrep
+  simp only [re_ofReal_cpow_natCast, funkHeckeCoefficient_im_pow, zero_smul, add_zero, hlam]
+    at hrep
+  have h0 : SmoothCKMonogenicOnNhd (fun p => (0 : ℝ) • planeWaveIntegral n (fun z => z ^ j)
+      (sphereMulWeight (sphereRestrictCoord n M)) p) univ :=
+    (smoothCKMonogenicOnNhd_planeWaveIntegral_pow j _).const_smul isOpen_univ 0
+  have := eq_of_smoothCKMonogenicOnNhd_univ_of_eqOn hn
+    (smoothCKMonogenicOnNhd_planeWaveIntegral_pow j _) h0 fun p hp => by
+      rw [hrep hp, zero_smul]
+  rw [this]
+  funext p
+  simp
+
+/-- `λ_k(tˡ) = 0` unless `l = k + 2s`, `n ≥ 2`. -/
+theorem funkHeckeCoefficient_pow_eq_zero_of_ne (hn : 2 ≤ n) {k l : ℕ}
+    (hl : ∀ s : ℕ, l ≠ k + 2 * s) : funkHeckeCoefficient n k (fun t => t ^ l) = 0 := by
+  rcases lt_or_ge l k with h | h
+  · exact funkHeckeCoefficient_pow_eq_zero h
+  · refine funkHeckeCoefficient_pow_eq_zero_of_odd hn ?_
+    rcases Nat.even_or_odd (l - k) with ⟨s, hs⟩ | ho
+    · exact absurd (by omega) (hl s)
+    · obtain ⟨s, hs⟩ := ho
+      exact ⟨k + s, by omega⟩
+
+/-- **`C_l(Pₖ) = 0` unless `l = k + 2s`** [Som88, Proposition 4, p. 110; DSS92, III.4.3,
+Lemma 4.3.5 (ii)–(iii), p. 345], `n ≥ 2`: on all of `ℝ^{n+1}`. -/
+theorem planeWaveIntegral_pow_eq_zero_of_ne (hn : 2 ≤ n) {k : ℕ} {M : CliffordPolynomial n}
+    (hM : M ∈ homogeneousMonogenicSubmodule n k) {l : ℕ} (hl : ∀ s : ℕ, l ≠ k + 2 * s) :
+    planeWaveIntegral n (fun z => z ^ l) (sphereRestrictCoord n M) = 0 := by
+  rcases Nat.eq_zero_or_pos l with rfl | hl0
+  · exact planeWaveIntegral_pow_zero_eq_zero (by omega)
+      (Nat.pos_of_ne_zero fun hk => hl 0 (by omega)) hM
+  · exact planeWaveIntegral_pow_eq_zero_of_funkHecke hn hM hl0
+      (funkHeckeCoefficient_pow_eq_zero_of_ne hn hl)
+
+/-- **`S_l(Pₖ) = 0` unless `l = k + 2s + 1`** [Som88, Proposition 4, p. 110], `n ≥ 2`: on all of
+`ℝ^{n+1}`. -/
+theorem planeWaveIntegral_pow_sphereMulWeight_eq_zero_of_ne (hn : 2 ≤ n) {k : ℕ}
+    {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) {l : ℕ}
+    (hl : ∀ s : ℕ, l ≠ k + 2 * s + 1) :
+    planeWaveIntegral n (fun z => z ^ l) (sphereMulWeight (sphereRestrictCoord n M)) = 0 := by
+  rcases Nat.eq_zero_or_pos l with rfl | hl0
+  · exact planeWaveIntegral_pow_zero_sphereMulWeight_eq_zero (by omega) hM
+  · exact planeWaveIntegral_pow_sphereMulWeight_eq_zero_of_funkHecke hn hM hl0
+      (funkHeckeCoefficient_pow_eq_zero_of_ne hn fun s h => hl s (by omega))
 
 end CliffordAnalysis

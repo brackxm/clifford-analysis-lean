@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.Morera
+module
+
+public import CliffordAnalysis.CKSmooth.Morera
 
 /-!
 # `C¹` solutions of `(∂₀ + D) F = 0` are monogenic
@@ -30,6 +32,8 @@ needs `n ≥ 1`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

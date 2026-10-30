@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.HomogeneousBasis
-import Mathlib.LinearAlgebra.Basis.Submodule
+module
+
+public import CliffordAnalysis.Polynomial.HomogeneousBasis
+public import Mathlib.LinearAlgebra.Basis.Submodule
 
 /-!
 # Explicit degree-one bases of Clifford-valued polynomials
@@ -19,6 +21,8 @@ Nothing here mentions the Cauchy–Kovalevskaya extension.  The CK layer
 transports this basis to the degree-one Fueter basis in
 `CliffordAnalysis.CK.FueterBasis`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

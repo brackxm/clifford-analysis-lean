@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.SignatureCentre
-import CliffordAnalysis.Euclidean.SignatureEven
+module
+
+public import CliffordAnalysis.Euclidean.SignatureCentre
+public import CliffordAnalysis.Euclidean.SignatureEven
 
 /-!
 # `ℝ_{p,q} ≅ ℝ⁺_{p,q} × ℝ⁺_{p,q}` for `p − q ≡ 1 (mod 4)`
@@ -32,6 +34,8 @@ of `ℝ⁺_{p,q}` from `ℝ⁺_{p,q} ≅ ℝ_{p,q−1}` or `ℝ_{0,p−1}`.  The
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWaveConstantsNegative
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveConstantsNegative
 
 /-!
 # The plane-wave constants as entire functions
@@ -33,7 +35,8 @@ indexed by the Funk–Hecke degree `j`: with `σ = σ(S^{n−2})`, the source's 
 * `differentiable_planeWaveConstReEntire`, `planeWaveConstReEntire_ofReal`,
   `eq_planeWaveConstReEntire` (and the `Im` companions) — the same formulas over `ℂ` are entire,
   restrict to `C_j`, `S_j` on `ℝ`, and are the only entire functions equal to `λ_j(g(t^α))/σ` on
-  `α > −1`: they are the source's entire functions, and `C_j(−ℓ)`, `S_j(−ℓ)` their values;
+  `α > −1`: they are the source's entire functions, and `C_j(−ℓ)`, `S_j(−ℓ)` their values
+  (`exists_differentiable_funkHeckeCoefficient_cpow`, [Som88, §2, p. 109]);
 * `planeWaveConst_neg_natCast_of_odd`, `planeWaveConstIm_neg_natCast_of_odd_dim`,
   `planeWaveConstRe_neg_natCast_of_even_dim` — **Lemma 4.3.7**: for `ℓ ∈ ℕ`,
   (i) `S_k(−ℓ) = C_k(−ℓ) = 0` for `k + ℓ` odd; (ii) `S_k(−ℓ) = 0` for `k + ℓ` even, `m` odd and
@@ -46,6 +49,8 @@ source's proof reads the same zeros off its form of (4.17) at `α = −λ`, `λ 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -375,6 +380,23 @@ theorem eq_planeWaveConstImEntire (hn : 2 ≤ n) (k : ℕ) {F : ℂ → ℂ} (hF
   rw [h α hα, funkHeckeCoefficient_im_cpow_eq_planeWaveConstIm hn k hα,
     planeWaveConstImEntire_ofReal, Complex.ofReal_mul,
     mul_div_cancel_left₀ _ (Complex.ofReal_ne_zero.2 hσ)]
+
+/-- **The constants are entire** [Som88, §2, p. 109; DSS92, III.4.3, p. 345], `n ≥ 2`: there are
+entire `C`, `S` with `σ C(α) = λ_k(Re t^α)` and `σ S(α) = λ_{k+1}(Im t^α)` for real `α > −1`, the
+source's `C_k(α)`, `S_k(α)`; here `C_k` and `S_{k+1}` over `ℂ`. -/
+theorem exists_differentiable_funkHeckeCoefficient_cpow (hn : 2 ≤ n) (k : ℕ) :
+    ∃ C S : ℂ → ℂ, Differentiable ℂ C ∧ Differentiable ℂ S ∧
+      ∀ α : ℝ, -1 < α →
+        ((sphereMeasure (n - 1)).real univ : ℂ) * C α =
+            (funkHeckeCoefficient n k (fun t => ((t : ℂ) ^ (α : ℂ)).re) : ℂ) ∧
+          ((sphereMeasure (n - 1)).real univ : ℂ) * S α =
+            (funkHeckeCoefficient n (k + 1) (fun t => ((t : ℂ) ^ (α : ℂ)).im) : ℂ) :=
+  ⟨planeWaveConstReEntire n k, planeWaveConstImEntire n (k + 1),
+    differentiable_planeWaveConstReEntire n k, differentiable_planeWaveConstImEntire n (k + 1),
+    fun α hα => ⟨by rw [planeWaveConstReEntire_ofReal, ← Complex.ofReal_mul,
+        funkHeckeCoefficient_re_cpow_eq_planeWaveConstRe hn k hα],
+      by rw [planeWaveConstImEntire_ofReal, ← Complex.ofReal_mul,
+        funkHeckeCoefficient_im_cpow_eq_planeWaveConstIm hn (k + 1) hα]⟩⟩
 
 /-! ## Lemma 4.3.7 -/
 

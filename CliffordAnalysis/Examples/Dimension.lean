@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.HomogeneousDimension
+module
+
+public import CliffordAnalysis.CK.HomogeneousDimension
 
 /-!
 # Worked examples: dimension counts at small `n` and `d`
@@ -24,6 +26,8 @@ spherical monogenics. It is the real dimension of the degree-`d` homogeneous
 the CK isomorphism. The ambient dimension of the CK picture is `n + 1`, and the
 values lie in `Cl_{0,n}`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

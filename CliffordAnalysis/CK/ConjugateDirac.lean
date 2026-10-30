@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Dirac
+module
+
+public import CliffordAnalysis.CK.Dirac
 
 /-!
 # The conjugate CK operator and `D D̄ = D̄ D = Δ_{n+1}`
@@ -31,6 +33,8 @@ is defined in the CK coordinates, with coefficients in the spatial algebra `Cl_{
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

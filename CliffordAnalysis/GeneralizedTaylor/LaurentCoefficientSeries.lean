@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.CKOrderSeries
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.CKOrderSeries
 
 /-!
 # Theorem 5.4.2 for test functions analytic about several centres
@@ -43,6 +45,8 @@ power series, and finitely many centres cover a compact `K`; the cover is taken 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

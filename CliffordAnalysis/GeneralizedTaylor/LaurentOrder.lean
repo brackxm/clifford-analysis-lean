@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.CauchyTransformParts
-import CliffordAnalysis.Spherical.Dirichlet
-import CliffordAnalysis.Harmonic.RemovableSingularity
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.CauchyTransformParts
+public import CliffordAnalysis.Spherical.Dirichlet
+public import CliffordAnalysis.Harmonic.RemovableSingularity
 
 /-!
 # Generalized Laurent functions of order `k` on the spheres about the axis
@@ -55,6 +57,8 @@ needs Theorem 5.3.2 and is not formalized.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

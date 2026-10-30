@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.SphereIntegral
-import CliffordAnalysis.Spherical.Harmonics
-import CliffordAnalysis.CK.PlaneWave
-import Mathlib.Topology.Algebra.MvPolynomial
+module
+
+public import CliffordAnalysis.Spherical.SphereIntegral
+public import CliffordAnalysis.Spherical.Harmonics
+public import CliffordAnalysis.CK.PlaneWave
+public import Mathlib.Topology.Algebra.MvPolynomial
 
 /-!
 # Homogeneous polynomials as integrals of plane waves
@@ -35,6 +37,8 @@ injective — if `T Q = 0` then `Q` is `σ`-orthogonal to every `⟨·, t⟩^d`,
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

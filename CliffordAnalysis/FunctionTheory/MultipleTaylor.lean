@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.Analysis.Analytic.Binomial
-import CliffordAnalysis.Harmonic.CauchyBall
-import CliffordAnalysis.Harmonic.OuterExpansion
-import CliffordAnalysis.FunctionTheory.OuterBasis
+module
+
+public import Mathlib.Analysis.Analytic.Binomial
+public import CliffordAnalysis.Harmonic.CauchyBall
+public import CliffordAnalysis.Harmonic.OuterExpansion
+public import CliffordAnalysis.FunctionTheory.OuterBasis
 
 /-!
 # Multiple Taylor series of monogenic functions
@@ -49,6 +51,8 @@ that comparison is not formalized.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.SphereXCommute
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.SphereXCommute
 
 /-!
 # The generalized Taylor functions on an invariant domain
@@ -37,6 +39,8 @@ sphere `{(ρω, y)}` of `Ω`; pointwise convergence at every point of `Ω`, thro
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

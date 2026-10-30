@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Scalar.HarmonicDimension
-import CliffordAnalysis.Spherical.Restriction
+module
+
+public import CliffordAnalysis.Scalar.HarmonicDimension
+public import CliffordAnalysis.Spherical.Restriction
 
 /-!
 # Spherical harmonics
@@ -45,6 +47,8 @@ either: the Laplace–Beltrami operator `Δ_S = |x|² Δ − E(E + n − 2)` on 
 `(Δ_S h)|_S = −k(k + n − 2) h|_S` for `h` of degree `k`, are `Spherical/LaplaceBeltrami.lean`;
 there is no Laplace–Beltrami operator on `L²(σ)`, and no Riemannian structure on the sphere.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

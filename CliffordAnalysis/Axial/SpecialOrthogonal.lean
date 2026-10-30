@@ -4,7 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Axial.Domain
+module
+
+public import CliffordAnalysis.Axial.Domain
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 /-!
 # Invariance under `SO(n)` already gives axial symmetry, for `n ≠ 1`
@@ -29,6 +32,8 @@ axially symmetric ones.  This file shows that the rotations suffice.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.Fourier
-import CliffordAnalysis.FunctionTheory.CKSpatialPrimitive
+module
+
+public import CliffordAnalysis.Transform.Fourier
+public import CliffordAnalysis.FunctionTheory.CKSpatialPrimitive
 
 /-!
 # Calculation rules for the hypercomplex Fourier transform
@@ -33,6 +35,8 @@ and the reflections `Sⱼ φ(x) = φ(x₁, …, −xⱼ, …, xₙ)` (`coordRefl
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

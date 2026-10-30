@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Symmetrized
+module
+
+public import CliffordAnalysis.CK.Symmetrized
 
 /-!
 # The Fueter pair obstruction
@@ -17,6 +19,8 @@ ordered word is the sum of these obstructions over its pair contexts.  The one f
 is antisymmetry under exchanging the two marked letters, which is what the context-swap
 cancellation runs on.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Euclidean.Basis
+module
+
+public import CliffordAnalysis.Euclidean.Basis
 
 /-!
 # The multiplication table of the Clifford monomials
@@ -24,6 +26,8 @@ exponent here written as a sum over `S`.
 
 Consequences proved here:
 
+* `euclideanCliffordMonomial_mul_eq_neg_one_pow`: the rule in the book's form, with `p(A, B)`
+  summed over `B`;
 * `euclideanCliffordMonomial_mul_self`: `e_S * e_S = (-1) ^ (|S| + C(|S|, 2))`, so every
   monomial is invertible with inverse `± e_S`;
 * `euclideanCliffordMonomial_sq_sign`: the exponent is `|S| (|S| + 1) / 2`, the sign
@@ -40,6 +44,8 @@ Everything is induction on the *smallest* element, by mathlib's `Finset.inductio
 The key step is `euclideanCliffordMonomial_insert_of_lt`: inserting an element below all of `S`
 prepends its generator, because `Finset.sort_insert` prepends the index.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -237,6 +243,18 @@ theorem euclideanCliffordMonomial_mul (s t : Finset (Fin n)) :
         omega
       · rw [insert_inter_of_notMem hat, ite_eq_right hat]
         omega
+
+/-- **The product rule (1.1) of [BDS82, 1.3, p. 2] in the book's form**, `s = 0`:
+`e_A e_B = (−1)^{n(A∩B)} (−1)^{p(A,B)} e_{A△B}`, `p(A, B) = ∑_{j∈B} #{i ∈ A : i > j}`; the
+anticommutations counted index by index of `B`, where `euclideanMonomialSign` counts them by `A`. -/
+theorem euclideanCliffordMonomial_mul_eq_neg_one_pow (A B : Finset (Fin n)) :
+    euclideanCliffordMonomial n A * euclideanCliffordMonomial n B =
+      ((-1 : ℝ) ^ (A ∩ B).card * (-1) ^ ∑ j ∈ B, (A.filter (fun i => j < i)).card) •
+        euclideanCliffordMonomial n (A ∆ B) := by
+  rw [euclideanCliffordMonomial_mul, euclideanMonomialSign, pow_add]
+  congr 3
+  simp only [card_filter]
+  exact sum_comm
 
 /-- `e_S * e_S` is the scalar `(-1) ^ (|S| + C(|S|, 2))`. -/
 theorem euclideanCliffordMonomial_mul_self (s : Finset (Fin n)) :

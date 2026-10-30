@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Sommen
-import CliffordAnalysis.Polynomial.MonogenicDimension
+module
+
+public import CliffordAnalysis.CK.Sommen
+public import CliffordAnalysis.Polynomial.MonogenicDimension
 
 /-!
 # A nonzero Sommen polynomial
@@ -16,6 +18,8 @@ nonzero `Pₖ` with `k ≥ 1`.  Here, for `n = 3` and `k = 1`, there is one — 
 monogenics have dimension `2³ · 2 = 16` (`finrank_homogeneousMonogenic_degree_one`) — and for
 each such `P₁`, `Δ²[(x₀ + x)⁴ P₁] = 64 · CK(P₁)` is a nonzero monogenic polynomial.
 -/
+
+@[expose] public section
 
 noncomputable section
 

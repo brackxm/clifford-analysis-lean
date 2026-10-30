@@ -4,18 +4,20 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.HilbertSum
-import CliffordAnalysis.Spherical.Rotation
-import CliffordAnalysis.Polynomial.AngularSpectrum
-import CliffordAnalysis.Polynomial.Projection
-import CliffordAnalysis.Polynomial.RightModule
+module
+
+public import CliffordAnalysis.Spherical.HilbertSum
+public import CliffordAnalysis.Spherical.Spin.Rotation
+public import CliffordAnalysis.Polynomial.AngularSpectrum
+public import CliffordAnalysis.Polynomial.Projection
+public import CliffordAnalysis.Polynomial.RightModule
 
 /-!
 # Spin, `O(n)`, the Clifford-valued Parseval identity, and the projections on polynomials
 
 `Spherical/HilbertSum.lean` builds `L²(S^{n−1}; Cl_{0,n})` as `CliffordSphereL2 n`, with the real
 pairing `∫ [f̄ g]₀ dσ` as inner product, and its Hilbert sums into spherical monogenics, with the
-projections `P(k)`, `Q(k)` onto `M_k`, `ω M_k`.  `Spherical/Rotation.lean` lets `O(n)` act on the
+projections `P(k)`, `Q(k)` onto `M_k`, `ω M_k`.  `Spherical/Spin/Rotation.lean` lets `O(n)` act on the
 real `L²(σ)` and `Spin` on functions on the sphere, unitarily for the pairings.  This file puts
 the two together, after [DSS92, II.1.3, pp. 163–166, and II.1.11.1, pp. 208–209], on
 `S^m ⊂ ℝ^{m+1}` (`m + 1 = n` here).
@@ -81,6 +83,8 @@ decomposition [DSS92, II.1.3, pp. 166–167], it is `Spherical/SphericalDiracL2.
 `Spherical/OmegaMultiplication.lean`.  The Clifford-valued Parseval identity
 converges in coordinates because `Cl_{0,n}` carries no norm in this library.
 -/
+
+@[expose] public section
 
 noncomputable section
 

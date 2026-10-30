@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.PolynomialBasis
-import CliffordAnalysis.Harmonic.GeneralizedCKPowerSeries
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.PolynomialBasis
+public import CliffordAnalysis.Harmonic.GeneralizedCKPowerSeries
 
 /-!
 # Splitting the polynomials of `T_k` along a basis, with bounds
@@ -42,6 +44,8 @@ through the coefficients `T_{k,α}(f)` as analytic functions; a real basis of th
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

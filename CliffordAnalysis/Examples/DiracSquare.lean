@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Position
-import CliffordAnalysis.Smooth.Laplacian
+module
+
+public import CliffordAnalysis.Polynomial.Position
+public import CliffordAnalysis.Smooth.Laplacian
 
 /-!
 # Worked example: a concrete monogenic polynomial is harmonic
@@ -30,6 +32,8 @@ From there the whole vertical stack of the library is exercised on one object:
 The last two are the payoff of the smooth layer, since they are statements about
 mathlib objects that never mention this library's own Laplacian.
 -/
+
+@[expose] public section
 
 noncomputable section
 

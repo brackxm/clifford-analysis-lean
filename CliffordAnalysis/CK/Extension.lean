@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Boundary
-import CliffordAnalysis.Polynomial.DiracTermination
+module
+
+public import CliffordAnalysis.CK.Boundary
+public import CliffordAnalysis.Polynomial.DiracTermination
 
 /-!
 # Finite polynomial Cauchy–Kovalevskaya extension
@@ -20,6 +22,8 @@ linear-map face of CK (`ckExtensionLinearEquiv`) are connected through uniquenes
 (`ckExtension_unique`, used in `ckExtensionLinearEquiv_apply`), not definitionally; in particular
 additivity (`ckExtension_add`) is recovered that way.
 -/
+
+@[expose] public section
 
 noncomputable section
 

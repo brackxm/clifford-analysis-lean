@@ -4,11 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Euclidean.Basis
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.LinearAlgebra.Finsupp.Pi
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import CliffordAnalysis.Euclidean.Basis
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.LinearAlgebra.Finsupp.Pi
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # Smooth Euclidean Clifford-valued functions
@@ -22,6 +24,8 @@ Thus a Clifford-valued map is called smooth precisely when its coordinate map in
 basis is `C^∞`, and `C^k` precisely when that coordinate map is `C^k`.  No arbitrary norm is
 introduced on the Clifford algebra itself.
 -/
+
+@[expose] public section
 
 open scoped ContDiff
 
@@ -79,7 +83,7 @@ def euclideanNormSq {n : ℕ} (x : EuclideanPoint n) : ℝ :=
 
 /-- `|x|²` is smooth. -/
 theorem contDiff_euclideanNormSq {n : ℕ} : ContDiff ℝ ∞ (euclideanNormSq (n := n)) :=
-  ContDiff.sum fun k _ => (contDiff_apply ℝ ℝ k).pow 2
+  ContDiff.sum fun k _ => (contDiff_apply ℝ (fun _ => ℝ) k).pow 2
 
 /-- The Gaussian `γ(x) = e^{−|x|²/2}`; with `x² = −|x|²` this is the source's `e^{x²/2}`.
 Defined here, with `|x|²`, so that integration on `ℝⁿ` does not depend on the Clifford–Hermite

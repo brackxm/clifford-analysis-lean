@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.LinearSubstitution
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+module
+
+public import CliffordAnalysis.Smooth.LinearSubstitution
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-!
 # The Euler operator on smooth functions, and the smooth `D, X, E, Γ` relations
@@ -17,8 +19,8 @@ The polynomial layer has `E = ∑ xᵢ ∂ᵢ`, `DX + XD = −2E − n`, `[E, X]
 
 * `D(x f) + x D f = −2 E f − n f` (`smoothDirac_smoothPosition_add`) and `E(x f) = x f + x E f`
   (`smoothEuler_smoothPosition`) wherever `f` is differentiable;
-* `E(D f) = D(E f) − D f` for smooth `f` (`smoothEuler_smoothDirac`), which needs the symmetry of
-  second derivatives;
+* `E(D f) = D(E f) − D f` for `C²` `f` (`smoothEuler_smoothDirac_of_cliffordContDiff`), which needs
+  the symmetry of second derivatives;
 * **Euler's identity** `E f(x) = λ f(x)` for `f` differentiable at `x` and positively
   homogeneous of real degree `λ` along the ray through `x` (`smoothEuler_eq_smul_of_homogeneous`)
   — the step the polynomial layer gets for free from `MvPolynomial.IsHomogeneous`, here for any
@@ -31,8 +33,9 @@ The polynomial layer has `E = ∑ xᵢ ∂ᵢ`, `DX + XD = −2E − n`, `[E, X]
 Euler's identity and its two consequences use homogeneity only for `t` near `1`
 (`smoothEuler_eq_smul_of_eventually_homogeneous` and its companions).  The last section states
 every relation on an open set `Ω` for `f` smooth only on `Ω` and homogeneous only as far as `Ω`
-reaches: `[E, D] = −D` on `Ω` (`CliffordSmoothOn.smoothEuler_smoothDirac_eqOn`) through a local
-smooth extension, and `E f = λ f`, `Γ f = −λ f`, `D(x f) = −(2λ + n) f` on `Ω`
+reaches: `[E, D] = −D` on `Ω` (`CliffordSmoothOn.smoothEuler_smoothDirac_eqOn`, and at `C²`
+`CliffordContDiffOn.smoothEuler_smoothDirac_eqOn`) through a local extension, and `E f = λ f`,
+`Γ f = −λ f`, `D(x f) = −(2λ + n) f` on `Ω`
 (`CliffordSmoothOn.smoothEuler_eqOn_smul`, `SmoothMonogenicOnNhd.smoothAngular_eqOn`,
 `SmoothMonogenicOnNhd.smoothDirac_smoothPosition_eqOn`).
 
@@ -40,6 +43,8 @@ The homogeneous consequences are what `Spherical/OuterMonogenic.lean` applies to
 whose degree `−(k + n − 1)` is negative.  References: the relations are [DSS92, II.1.12.1,
 (1.39) and Proposition 1, pp. 215–216], read as in the polynomial files.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -211,6 +216,16 @@ theorem smoothDirac_smoothPosition_of_homogeneous
 
 /-! ### `[E, D] = −D` -/
 
+/-- `y ↦ yᵢ g(y)` is `C^k` when `g` is. -/
+theorem CliffordContDiff.coord_smul {k : ℕ} (i : Fin n)
+    {g : EuclideanPoint n → EuclideanCliffordAlgebra n} (hg : CliffordContDiff k g) :
+    CliffordContDiff k (fun y => y i • g y) := by
+  rw [cliffordContDiff_iff] at hg ⊢
+  have h : cliffordCoordinates (fun y => y i • g y) = fun y => y i • cliffordCoordinates g y := by
+    funext y; simp [cliffordCoordinates_apply, map_smul]
+  rw [h]
+  exact (contDiff_apply ℝ (fun _ => ℝ) i).smul hg
+
 /-- `y ↦ yᵢ g(y)` is smooth when `g` is. -/
 theorem CliffordSmooth.coord_smul (i : Fin n) {g : EuclideanPoint n → EuclideanCliffordAlgebra n}
     (hg : CliffordSmooth g) : CliffordSmooth (fun y => y i • g y) := by
@@ -218,7 +233,7 @@ theorem CliffordSmooth.coord_smul (i : Fin n) {g : EuclideanPoint n → Euclidea
   have h : cliffordCoordinates (fun y => y i • g y) = fun y => y i • cliffordCoordinates g y := by
     funext y; simp [cliffordCoordinates_apply, map_smul]
   rw [h]
-  exact (contDiff_apply ℝ ℝ i).smul hg
+  exact (contDiff_apply ℝ (fun _ => ℝ) i).smul hg
 
 /-- `∂ⱼ (yᵢ g) = δᵢⱼ g + xᵢ ∂ⱼ g`. -/
 theorem smoothPartial_coord_smul_apply (i j : Fin n)
@@ -233,18 +248,34 @@ theorem smoothPartial_coord_smul_apply (i j : Fin n)
   rw [hT, smoothPartial_linearMul_apply j T hg]
   simp [T]
 
-/-- **`[E, D] = −D`** on smooth functions: `E(D f) = D(E f) − D f`. -/
-theorem smoothEuler_smoothDirac {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
-    (hf : CliffordSmooth f) (x : EuclideanPoint n) :
+/-- The Euler operator lowers the regularity by one: `E f` is `C^k` for `f` `C^(k+1)`. -/
+theorem CliffordContDiff.smoothEuler {k : ℕ} {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hf : CliffordContDiff (k + 1) f) : CliffordContDiff k (CliffordAnalysis.smoothEuler f) := by
+  have h : CliffordAnalysis.smoothEuler f =
+      fun y => ∑ i, y i • CliffordAnalysis.smoothPartial i f y := rfl
+  rw [h, cliffordContDiff_iff]
+  have hc : cliffordCoordinates (fun y => ∑ i, y i • CliffordAnalysis.smoothPartial i f y) =
+      fun y => ∑ i, cliffordCoordinates (fun z => z i • CliffordAnalysis.smoothPartial i f z) y := by
+    funext y; simp [cliffordCoordinates_apply, map_sum]
+  rw [hc]
+  exact ContDiff.sum fun i _ => ((hf.smoothPartial i).coord_smul i : _)
+
+/-- **`[E, D] = −D`** on `C²` functions: `E(D f) = D(E f) − D f`, by the symmetry of the second
+derivatives (`smoothPartial_comm_of_cliffordContDiff`). -/
+theorem smoothEuler_smoothDirac_of_cliffordContDiff
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff 2 f)
+    (x : EuclideanPoint n) :
     smoothEuler (smoothDirac f) x = smoothDirac (smoothEuler f) x - smoothDirac f x := by
   have hE : smoothEuler f = fun y => ∑ i, y i • smoothPartial i f y := rfl
+  have hf1 : ∀ i, CliffordContDiff 1 (smoothPartial i f) := fun i =>
+    CliffordContDiff.smoothPartial (k := 1) hf i
   have hDE : ∀ j, smoothPartial j (smoothEuler f) x =
       smoothPartial j f x + ∑ i, x i • smoothPartial i (smoothPartial j f) x := by
     intro j
-    have hsum := smoothPartial_sum j Finset.univ
-      (g := fun i y => y i • smoothPartial i f y) fun i _ => (hf.smoothPartial i).coord_smul i
+    have hsum := smoothPartial_sum_of_cliffordContDiff j Finset.univ
+      (g := fun i y => y i • smoothPartial i f y) fun i _ => (hf1 i).coord_smul i
     rw [hE, hsum]
-    have hd := fun i => (hf.smoothPartial i).differentiable_cliffordCoordinates x
+    have hd := fun i => ((hf1 i : ContDiff ℝ 1 _).differentiable (by simp)) x
     simp only [smoothPartial_coord_smul_apply _ _ (hd _), Finset.sum_add_distrib]
     have h1 : ∑ i, standardBasisVector j i • smoothPartial i f x = smoothPartial j f x := by
       rw [Finset.sum_eq_single j (fun b _ hb => by simp [standardBasisVector, hb])
@@ -252,13 +283,19 @@ theorem smoothEuler_smoothDirac {f : EuclideanPoint n → EuclideanCliffordAlgeb
       simp [standardBasisVector]
     have h2 : ∑ i, x i • smoothPartial j (smoothPartial i f) x =
         ∑ i, x i • smoothPartial i (smoothPartial j f) x :=
-      Finset.sum_congr rfl fun i _ => by rw [smoothPartial_comm j i hf]
+      Finset.sum_congr rfl fun i _ => by rw [smoothPartial_comm_of_cliffordContDiff j i hf]
     rw [h1, h2]
-  simp only [smoothEuler, smoothPartial_smoothDirac _ hf, smoothDirac, hDE, smul_add,
-    Finset.sum_add_distrib, add_sub_cancel_left, Finset.smul_sum]
+  simp only [smoothEuler, smoothPartial_smoothDirac_of_cliffordContDiff _ hf, smoothDirac, hDE,
+    smul_add, Finset.sum_add_distrib, add_sub_cancel_left, Finset.smul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   rw [smul_comm]
+
+/-- **`[E, D] = −D`** on smooth functions: `E(D f) = D(E f) − D f`. -/
+theorem smoothEuler_smoothDirac {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hf : CliffordSmooth f) (x : EuclideanPoint n) :
+    smoothEuler (smoothDirac f) x = smoothDirac (smoothEuler f) x - smoothDirac f x :=
+  smoothEuler_smoothDirac_of_cliffordContDiff (hf.cliffordContDiff 2) x
 
 /-! ### On an open set
 
@@ -308,6 +345,24 @@ theorem CliffordSmoothOn.smoothEuler_smoothDirac_eqOn (hf : CliffordSmoothOn f �
   change smoothEuler (smoothDirac f) x = smoothDirac (smoothEuler f) x - smoothDirac f x
   rw [smoothEuler_congr_of_eventuallyEq hD, smoothDirac_congr_of_eventuallyEq hE,
     smoothDirac_congr_of_eventuallyEq hfg, smoothEuler_smoothDirac hg x]
+
+/-- **`[E, D] = −D` on `Ω` at `C²`**: `E(D f) = D(E f) − D f` for `f` only `C²` on the open set
+`Ω`, transported from a local `C²` extension. -/
+theorem CliffordContDiffOn.smoothEuler_smoothDirac_eqOn (hf : CliffordContDiffOn 2 f Ω)
+    (hΩ : IsOpen Ω) :
+    Set.EqOn (smoothEuler (smoothDirac f))
+      (fun x => smoothDirac (smoothEuler f) x - smoothDirac f x) Ω := by
+  intro x hx
+  obtain ⟨g, hg, hfg⟩ := hf.exists_cliffordContDiff_eventuallyEq hΩ hx
+  have hD : smoothDirac f =ᶠ[nhds x] smoothDirac g := by
+    filter_upwards [Filter.Eventually.eventually_nhds hfg] with y hy
+    exact smoothDirac_congr_of_eventuallyEq hy
+  have hE : smoothEuler f =ᶠ[nhds x] smoothEuler g := by
+    filter_upwards [Filter.Eventually.eventually_nhds hfg] with y hy
+    exact smoothEuler_congr_of_eventuallyEq hy
+  change smoothEuler (smoothDirac f) x = smoothDirac (smoothEuler f) x - smoothDirac f x
+  rw [smoothEuler_congr_of_eventuallyEq hD, smoothDirac_congr_of_eventuallyEq hE,
+    smoothDirac_congr_of_eventuallyEq hfg, smoothEuler_smoothDirac_of_cliffordContDiff hg x]
 
 /-- Homogeneity within an open set holds near `t = 1`: if `f (t y) = t^λ f (y)` whenever `y` and
 `t y` lie in `Ω`, then for `x ∈ Ω` the identity holds for all `t` near `1`. -/

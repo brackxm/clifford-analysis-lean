@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Scalar.FischerInner
-import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+module
+
+public import CliffordAnalysis.Scalar.FischerInner
+public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 
 /-!
 # The Fischer inner product is `(p(∂)q)(0)`
@@ -32,6 +34,8 @@ On a monomial `aeval` produces `∏ᵢ ∂ᵢ^{αᵢ}`, and the coefficient of a
 factor is `α!`.  Summing over the support of `p` gives `(p(∂)q)(0) = ∑_α α! (coeff α p)(coeff α q)`,
 which is `fischerInner p q` by definition (`coeff_zero_fischerOperator`).
 -/
+
+@[expose] public section
 
 open scoped BigOperators IsMulCommutative
 

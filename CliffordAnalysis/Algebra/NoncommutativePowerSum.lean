@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Fin
 
 /-!
 # Ordered expansion of powers of finite sums
@@ -23,6 +25,8 @@ the polarization proof of `V_α = CK(x^α)`
 The induction deliberately uses `pow_succ'`, not `pow_succ`: separating the first letter of a
 word gives `f a * tail`, so the new finite-sum factor must be on the left.
 -/
+
+@[expose] public section
 
 noncomputable section
 

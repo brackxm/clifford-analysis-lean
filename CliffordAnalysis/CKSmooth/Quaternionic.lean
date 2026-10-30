@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.Harmonic
-import CliffordAnalysis.Euclidean.Quaternion
-import Mathlib.Analysis.Quaternion
+module
+
+public import CliffordAnalysis.CKSmooth.Harmonic
+public import CliffordAnalysis.Euclidean.Quaternion
+public import Mathlib.Analysis.Quaternion
 
 /-!
 # The quaternionic Fueter operator as the case `n = 2`
@@ -17,6 +19,8 @@ the smooth CK operator `∂₀ + e₁ ∂₁ + e₂ ∂₂`: through `Cl_{0,2} �
 (`cliffordQuaternionEquiv_smoothCKDirac`), so `F` is monogenic exactly where `G` is Fueter-regular
 (`smoothCKDirac_eq_zero_iff_quaternionFueter_eq_zero`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Ball.CliffordGegenbauerOrthogonality
-import CliffordAnalysis.Spherical.HilbertSum
-import CliffordAnalysis.Polynomial.FischerDirectSum
+module
+
+public import CliffordAnalysis.Ball.CliffordGegenbauerOrthogonality
+public import CliffordAnalysis.Spherical.HilbertSum
+public import CliffordAnalysis.Polynomial.FischerDirectSum
 
 /-!
 # Completeness of the Clifford–Gegenbauer polynomials in `L²(B(1); (1 − |x|²)^α)`
@@ -67,6 +69,8 @@ measure finite and every leading coefficient nonzero (all factors `2α + 2 + 2j`
 `2α + N + 2j` with `j ≥ 1` are positive).  Both fail at `α = −1`: the weight is not integrable,
 and `C^{−1}_1(M) = −(2α + 2) x M = 0`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

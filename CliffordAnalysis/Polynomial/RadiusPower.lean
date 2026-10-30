@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Laplacian
+module
+
+public import CliffordAnalysis.Polynomial.Laplacian
 
 /-!
 # Iterated radial multiplication and iterated Laplacians
@@ -13,6 +15,8 @@ Powers of radial multiplication and of the Laplacian, their homogeneous degree
 bookkeeping, and the vanishing of a high enough Laplacian power on a fixed
 homogeneous degree.
 -/
+
+@[expose] public section
 
 noncomputable section
 

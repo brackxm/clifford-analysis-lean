@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.Morera
-import CliffordAnalysis.Harmonic.LaurentKernel
-import CliffordAnalysis.Distribution.FundamentalSolution
-import Mathlib.MeasureTheory.Integral.PeakFunction
+module
+
+public import CliffordAnalysis.Harmonic.Morera
+public import CliffordAnalysis.Harmonic.LaurentKernel
+public import CliffordAnalysis.Distribution.FundamentalSolution
+public import Mathlib.MeasureTheory.Integral.PeakFunction
 
 /-!
 # The Cauchy integral formula on a box
@@ -54,6 +56,8 @@ compact closure on which Stokes' theorem holds (`cauchyPompeiu_of_stokes`); the 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -644,8 +648,8 @@ def boxCutoff (c d : EuclideanPoint n) (δ : ℝ) (y : EuclideanPoint n) : ℝ :
 theorem contDiff_boxCutoff (c d : EuclideanPoint n) (δ : ℝ) :
     ContDiff ℝ ∞ (boxCutoff c d δ) :=
   contDiff_const.sub (contDiff_prod fun i _ =>
-    (Real.smoothTransition.contDiff.comp (((contDiff_apply ℝ ℝ i).sub contDiff_const).div_const δ)).mul
-      (Real.smoothTransition.contDiff.comp ((contDiff_const.sub (contDiff_apply ℝ ℝ i)).div_const δ)))
+    (Real.smoothTransition.contDiff.comp (((contDiff_apply ℝ (fun _ => ℝ) i).sub contDiff_const).div_const δ)).mul
+      (Real.smoothTransition.contDiff.comp ((contDiff_const.sub (contDiff_apply ℝ (fun _ => ℝ) i)).div_const δ)))
 
 theorem boxCutoff_eq_zero {c d y : EuclideanPoint n} {δ : ℝ} (hδ : 0 < δ)
     (hy : ∀ i, c i + δ ≤ y i ∧ y i ≤ d i - δ) : boxCutoff c d δ y = 0 := by

@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Algebra.CliffordLipschitz
-import CliffordAnalysis.Algebra.QuadraticReflection
-import Mathlib.LinearAlgebra.Transvection.Basic
+module
+
+public import CliffordAnalysis.Algebra.CliffordLipschitz
+public import CliffordAnalysis.Algebra.QuadraticReflection
+public import Mathlib.LinearAlgebra.Transvection.Basic
 
 /-!
 # The twisted adjoint action of the Lipschitz group is onto the isometries
@@ -39,6 +41,8 @@ Source pin: [DSS92, I.1.10.1, pp. 70–71].
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open CliffordAlgebra QuadraticMap
 

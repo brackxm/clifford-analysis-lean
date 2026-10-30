@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.SphereProjection
-import CliffordAnalysis.Spherical.HilbertSum
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.SphereProjection
+public import CliffordAnalysis.Spherical.HilbertSum
 
 /-!
 # The projection `D(k)` on the spheres `{(ρω, y)}`
@@ -55,6 +57,8 @@ the single projection.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

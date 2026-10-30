@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.CKOrderTest
-import CliffordAnalysis.CKSmooth.Harmonic
-import CliffordAnalysis.FunctionTheory.CKPrimitive
-import CliffordAnalysis.Harmonic.GeneralizedCKPowerSeries
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.CKOrderTest
+public import CliffordAnalysis.CKSmooth.Harmonic
+public import CliffordAnalysis.FunctionTheory.CKPrimitive
+public import CliffordAnalysis.Harmonic.GeneralizedCKPowerSeries
 
 /-!
 # The generalized CK extension of order `k` of an entire function
@@ -46,6 +48,8 @@ series about several centres and their agreement on overlaps, which is
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

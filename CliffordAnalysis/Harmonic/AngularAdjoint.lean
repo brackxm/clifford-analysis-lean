@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.DiracSpherical
-import CliffordAnalysis.Spherical.SphericalTransform
-import CliffordAnalysis.Harmonic.WeightedAlmansi
+module
+
+public import CliffordAnalysis.Spherical.DiracSpherical
+public import CliffordAnalysis.Spherical.SphericalTransform
+public import CliffordAnalysis.Harmonic.WeightedAlmansi
 
 /-!
 # The adjoint spherical Cauchy–Riemann operator `Γ̃`, and outer spherical monogenics
@@ -56,6 +58,8 @@ restriction to the unit sphere of the second form is
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

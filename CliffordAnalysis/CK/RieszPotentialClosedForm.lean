@@ -3,8 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CK.RieszPotential
-import CliffordAnalysis.Scalar.Almansi
+module
+
+public import CliffordAnalysis.CK.HarmonicScalarPart
+public import CliffordAnalysis.CK.RieszPotential
+public import CliffordAnalysis.Scalar.Almansi
 
 /-!
 # The harmonic potentials of the Fueter polynomials in closed form
@@ -22,7 +25,9 @@ import CliffordAnalysis.Scalar.Almansi
   `−∑ₗ x₀^{2l+1}/(2l+1)! ∂ⱼ (−Δ_x)ˡ x^α`.
 
 (3.5) is printed with `x^{2l+1}`, the subscript of `x₀` missing: `x` is the paravector
-`x₀ + x̲` there, and `H̃_α` is real-valued, as (3.4) and (3.6) show; `x₀^{2l+1}` is meant.
+`x₀ + x̲` there, and `H̃_α` is real-valued, as (3.4) and (3.6) show; `x₀^{2l+1}` is meant. As
+printed it fails already at `k = 0`, where the sum is `x` itself, whose `e₁`-coordinate `x₁` no
+real polynomial has (`ofMvPolynomial_ne_printedRieszPotential`).
 
 ## The argument
 
@@ -36,6 +41,8 @@ harmonics `H̃` is the potential. (3.4) and (3.6) are then the coordinates of `D
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -197,6 +204,29 @@ theorem rieszPotentialFamily_inl_eq_closedForm {k : ℕ} (α : HomogeneousExpone
   solidHarmonicEquivParavectorMonogenic_symm_eq _
     (rieszPotentialClosedForm_mem_solidHarmonicSubmodule α)
     (ckConjugateDirac_rieszPotentialClosedForm α)
+
+/-- **The printed (3.5) fails** [Del07, (3.5), p. 1055]: with `x = x₀ + x̲` the paravector, as
+printed, `∑ₗ x^{2l+1}/(2l+1)! (−Δ_x)ˡ x^α` is, for `|α| = 0` and `n ≥ 1`, not a real polynomial
+(in particular not `H̃_α`): at `k = 0` it is `x`, whose `e₁`-coordinate is `x₁ ≠ 0`. -/
+theorem ofMvPolynomial_ne_printedRieszPotential (hn : 0 < n) (α : HomogeneousExponent n 0)
+    (H : MvPolynomial (Option (Fin n)) ℝ) :
+    CKPolynomial.ofMvPolynomial H ≠
+      ∑ l ∈ Finset.range (0 + 1), CKPolynomial.ofMvPolynomial
+        (C ((-1) ^ l / ((2 * l + 1).factorial : ℝ))) * ckPosition n ^ (2 * l + 1) *
+          CKPolynomial.ofMvPolynomial (rename some (scalarLaplacian^[l] (monomial α.1 1))) := by
+  classical
+  intro h
+  have hα : α.1 = 0 := (Finsupp.degree_eq_zero_iff _).1 α.2
+  have h1 := congrArg (ckCoord {(⟨0, hn⟩ : Fin n)}) h
+  have hone : CKPolynomial.ofMvPolynomial (1 : MvPolynomial (Option (Fin n)) ℝ) = 1 := rfl
+  simp only [zero_add, Finset.sum_range_one, Function.iterate_zero, id, hα, mul_zero, pow_one,
+    Nat.factorial_one, Nat.cast_one, pow_zero, div_one, map_one, one_mul, mul_one, ← C_apply,
+    hone] at h1
+  rw [CKPolynomial.ofMvPolynomial, ckCoord_tmul, euclideanCliffordBasis_repr_one_eq_single,
+    ckPosition, map_add, CKPolynomial.ofMvPolynomial, ckCoord_tmul,
+    euclideanCliffordBasis_repr_one_eq_single, map_sum] at h1
+  simp [ckCoord_tmul, euclideanCliffordBasis_repr_generator, Finsupp.single_apply] at h1
+  exact X_ne_zero _ h1.symm
 
 /-- **The scalar part of `V_α`** [Del07, (3.4), p. 1055]: `u_α = ∑ₗ x₀^{2l}/(2l)! (−Δ_x)ˡ x^α`. -/
 theorem ckCoord_empty_ckFueterMonomial {k : ℕ} (α : HomogeneousExponent n k) :

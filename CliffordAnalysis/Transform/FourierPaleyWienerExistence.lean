@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierSchwartz
+module
+
+public import CliffordAnalysis.Transform.FourierSchwartz
 
 /-!
 # The existence half of the characterization of `Z_(r)(m; A)`
@@ -37,6 +39,8 @@ at `x₀ = 0`, `∂₀`, `∂₀²`, `∂ⱼ` and `∂ⱼ²`; the source's `R > 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

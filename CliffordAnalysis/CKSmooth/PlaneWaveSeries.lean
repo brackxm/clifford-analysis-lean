@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.Exponential
-import CliffordAnalysis.Polynomial.CliffordHStar
+module
+
+public import CliffordAnalysis.CKSmooth.Exponential
+public import CliffordAnalysis.Polynomial.CliffordHStar
 
 /-!
 # The exponential and the geometric series as monogenic plane waves; right monogenicity
@@ -31,6 +33,8 @@ So are the plane-wave powers `p^α_θ = ψ_u(e^{iαθ} (e^{−iθ} w)^α)` off t
 (`planeWavePow`, `smoothCKDirac_planeWavePow`), which for integer exponents are `ζᵏ`
 (`planeWavePow_natCast`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.FischerScalarPart
-import CliffordAnalysis.Polynomial.Angular
-import CliffordAnalysis.Polynomial.OperatorRelations
+module
+
+public import CliffordAnalysis.Polynomial.FischerScalarPart
+public import CliffordAnalysis.Polynomial.Angular
+public import CliffordAnalysis.Polynomial.OperatorRelations
 
 /-!
 # Harmonic scalar parts for the Dirac operator on `ℝⁿ`
@@ -41,6 +43,8 @@ are stated here and used by the CK version too.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

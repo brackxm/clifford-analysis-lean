@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.CauchyBall
-import CliffordAnalysis.Ball.CliffordGegenbauerRodrigues
-import CliffordAnalysis.Ball.CliffordGegenbauerOrthogonality
-import CliffordAnalysis.Spherical.SphericalTransform
+module
+
+public import CliffordAnalysis.Harmonic.CauchyBall
+public import CliffordAnalysis.Ball.CliffordGegenbauerRodrigues
+public import CliffordAnalysis.Ball.CliffordGegenbauerOrthogonality
+public import CliffordAnalysis.Spherical.SphericalTransform
 
 /-!
 # `D_α` is adjoint to `∂` on smooth functions
@@ -29,6 +31,8 @@ integrands are integrable (`integrable_ballWeight_smul`) and the unit sphere is 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

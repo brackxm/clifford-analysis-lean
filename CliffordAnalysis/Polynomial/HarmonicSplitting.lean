@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.HarmonicProjection
+module
+
+public import CliffordAnalysis.Polynomial.HarmonicProjection
 
 /-!
 # Harmonic/radial splitting of a homogeneous piece
@@ -12,6 +14,8 @@ import CliffordAnalysis.Polynomial.HarmonicProjection
 Every homogeneous Clifford polynomial is the sum of its harmonic projection and a
 radial multiple of a lower homogeneous piece.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -23,7 +27,7 @@ namespace CliffordAnalysis
 
 /-- The tail summand obtained after factoring one squared-radius operator out
 of the `(j+1)`st harmonic-projection term. -/
-private def harmonicProjectionTailTerm
+def harmonicProjectionTailTerm
     (n d j : ℕ) (f : CliffordPolynomial n) : CliffordPolynomial n :=
   harmonicProjectionCoefficient n d (j + 1) •
     polynomialRadiusPower j (polynomialLaplacianPower (j + 1) f)

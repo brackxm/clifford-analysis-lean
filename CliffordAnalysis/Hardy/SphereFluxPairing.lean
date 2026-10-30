@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.LaurentAnnulus
+module
+
+public import CliffordAnalysis.FunctionTheory.LaurentAnnulus
 
 /-!
 # The inner product of `L²` on the sphere as a flux
@@ -49,6 +51,8 @@ brings the factor `R^{n+1}`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

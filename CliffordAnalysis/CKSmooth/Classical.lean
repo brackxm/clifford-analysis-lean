@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.Harmonic
-import CliffordAnalysis.Harmonic.MaximumModulus
-import CliffordAnalysis.Harmonic.MonogenicSingularity
-import CliffordAnalysis.Harmonic.LocalL1Convergence
+module
+
+public import CliffordAnalysis.CKSmooth.Harmonic
+public import CliffordAnalysis.Harmonic.MaximumModulus
+public import CliffordAnalysis.Harmonic.MonogenicSingularity
+public import CliffordAnalysis.Harmonic.LocalL1Convergence
 
 /-!
 # Classical theorems for monogenic functions of `(x₀, x)`
@@ -23,7 +25,9 @@ model (`Axial/Basic.lean`).  The coordinates of a smooth solution are harmonic o
 * **the maximum modulus theorem** [BDS82, 9.9]: a solution on a connected open set whose
   Euclidean norm `|F|₀² = ∑_A F_A²` attains its maximum there is constant
   (`eqOn_of_isMaxOn_sum_sq_of_smoothCKMonogenicOnNhd`);
-* **the mean-value property** on spheres of `ℝ^{n+1}` (`ckCoordinates_eq_inv_smul_integral`);
+* **the mean-value property** on spheres of `ℝ^{n+1}` (`ckCoordinates_eq_inv_smul_integral`), and
+  on balls with the constant `(R^{n+1}V_{n+1})⁻¹` of [BDS82, 9.7]
+  (`ckCoordinates_eq_inv_smul_setIntegral_ball`);
 * **the removable singularity theorem** [BDS82, 12.3.9]: a solution bounded near an isolated
   singularity extends across it (`exists_update_smoothCKMonogenicOnNhd_of_bounded`);
 * **real analyticity** of the coordinates (`analyticOnNhd_ckCoordinates`) and **the maximum modulus
@@ -33,6 +37,8 @@ model (`Axial/Basic.lean`).  The coordinates of a smooth solution are harmonic o
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -284,6 +290,29 @@ theorem setIntegral_ball_ckCoordinates (hn : 1 ≤ n)
   have hH := harmonicOnNhd_ckCoordinates_comp hΩ hF
   exact setIntegral_ball_eq_of_harmonicOnNhd (by omega) hr (hH.continuousOn.mono hB)
     (hH.mono (ball_subset_closedBall.trans hB))
+
+/-- **The mean-value theorem of [BDS82, 9.7, p. 54] with the book's constant**, `n ≥ 1`: for a
+smooth solution of `(∂₀ + D) F = 0` on an open `Ω` containing the closed ball `B̄(a, R)` of
+`ℝ^{n+1}`, `F(a) = (R^{n+1} V_{n+1})⁻¹ ∫_{B(a, R)} F`, `V_{n+1} = σ(Sⁿ)/(n + 1)`, in coordinates. -/
+theorem ckCoordinates_eq_inv_smul_setIntegral_ball (hn : 1 ≤ n)
+    {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
+    (hΩ : IsOpen Ω) (hF : SmoothCKMonogenicOnNhd F Ω) {a : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
+    (hR : 0 < R) (hB : closedBall a R ⊆ ckSpaceEquiv n ⁻¹' Ω) :
+    (ckCoordinates F ∘ ckSpaceEquiv n) a =
+      (R ^ (n + 1) * ((sphereMeasure (n + 1)).real Set.univ / (n + 1 : ℕ)))⁻¹ •
+        ∫ z in ball a R, (ckCoordinates F ∘ ckSpaceEquiv n) z := by
+  have hV : MeasureTheory.volume.real (ball a R) =
+      R ^ (n + 1) * ((sphereMeasure (n + 1)).real Set.univ / (n + 1 : ℕ)) := by
+    rw [sphereMeasure_real_univ, MeasureTheory.measureReal_def, EuclideanSpace.volume_ball,
+      ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_ofReal hR.le,
+      ENNReal.toReal_ofReal (by positivity), Fintype.card_fin]
+    field_simp
+  have hV0 : MeasureTheory.volume.real (ball a R) ≠ 0 := by
+    rw [hV]
+    have := sphereMeasure_real_univ_pos (Nat.succ_pos n)
+    positivity
+  rw [setIntegral_ball_ckCoordinates hn hΩ hF hR hB, ← hV, smul_smul, inv_mul_cancel₀ hV0,
+    one_smul]
 
 /-- **Locally `L²`-convergent monogenic functions of `(x₀, x)` converge locally uniformly**
 [DSS92, II.0.2.2, Theorem 4, p. 150], `n ≥ 1`: if smooth solutions `Fₖ` of `(∂₀ + D) Fₖ = 0` on an

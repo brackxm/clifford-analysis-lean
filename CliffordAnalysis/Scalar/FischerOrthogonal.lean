@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Scalar.FischerInner
+module
+
+public import CliffordAnalysis.Scalar.FischerInner
 
 /-!
 # Pairwise orthogonality of the radial-harmonic pieces
@@ -38,6 +40,8 @@ Fischer decomposition an orthogonal direct sum in full.  No `InnerProductSpace` 
 involved, so mathlib's `OrthogonalFamily` is not the spelling used; the statement is the
 elementwise one.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

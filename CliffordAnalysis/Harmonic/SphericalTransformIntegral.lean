@@ -3,10 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.CauchyBall
-import CliffordAnalysis.Harmonic.WeightedAlmansi
-import CliffordAnalysis.Spherical.Kelvin
-import CliffordAnalysis.Spherical.SphericalTransform
+module
+
+public import CliffordAnalysis.Harmonic.CauchyBall
+public import CliffordAnalysis.Harmonic.WeightedAlmansi
+public import CliffordAnalysis.Spherical.Kelvin
+public import CliffordAnalysis.Spherical.SphericalTransform
+public import Mathlib.Analysis.Calculus.SmoothSeries
 
 /-!
 # The spherical transform as printed, and its integral form
@@ -72,6 +75,8 @@ printed.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

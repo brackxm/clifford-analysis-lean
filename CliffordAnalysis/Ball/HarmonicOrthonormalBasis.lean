@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Ball.HarmonicOrthonormal
-import CliffordAnalysis.CK.RieszSystem
-import CliffordAnalysis.Spherical.Harmonics
+module
+
+public import CliffordAnalysis.Ball.HarmonicOrthonormal
+public import CliffordAnalysis.CK.RieszSystem
+public import CliffordAnalysis.Spherical.Harmonics
 
 /-!
 # Orthonormal bases of solid harmonics and of vector- and paravector-valued monogenics
@@ -58,6 +60,8 @@ the proofs here are independent of it. "Orthonormal basis" is read as a `Module.
 real vector space together with orthonormality for the real part `[·]₀` of the ball pairing
 `(f, g)_B = ∫_B f̄ g` (`gegenbauerInner 0`); no inner-product-space structure is built.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -167,6 +171,24 @@ theorem eq_zero_of_polynomialDirac_ofMvPolynomial_eq_zero {k : ℕ} {h : MvPolyn
   simp only [hgrad, mul_zero, Finset.sum_const_zero] at hE
   exact (smul_eq_zero.mp hE.symm).resolve_left (Nat.succ_ne_zero k)
 
+/-- **[Del07, (2.2), p. 1051] in the `ℝⁿ` model**: for a vector-valued monogenic polynomial
+`∑ᵢ eᵢ Fᵢ`, homogeneous of degree `k`, the potential `h = (k + 1)⁻¹ ∑ᵢ xᵢ Fᵢ` is a real solid
+harmonic of degree `k + 1` with `D h = ∑ᵢ eᵢ Fᵢ`. -/
+theorem vectorFieldPotential_mem_and_polynomialDirac {k : ℕ}
+    {F : Fin n → MvPolynomial (Fin n) ℝ} (hk : ∀ i, (F i).IsHomogeneous k)
+    (hD : polynomialDirac (cliffordVectorField F) = 0) :
+    vectorFieldPotential k F ∈ scalarHarmonicSubmodule n (k + 1) ∧
+      polynomialDirac (CliffordPolynomial.ofMvPolynomial (vectorFieldPotential k F)) =
+        cliffordVectorField F := by
+  obtain ⟨hdiv, hcurl⟩ := div_curl_of_polynomialDirac_cliffordVectorField_eq_zero hD
+  have hG := pderiv_vectorFieldPotential hcurl hk
+  refine ⟨(mem_scalarHarmonicSubmodule _).mpr
+    ⟨isHomogeneous_vectorFieldPotential hk, ?_⟩, ?_⟩
+  · change scalarLaplacian _ = 0
+    simp only [scalarLaplacian_apply, hG, hdiv]
+  · rw [polynomialDirac_ofMvPolynomial_eq_cliffordVectorField]
+    simp only [hG]
+
 /-- **[Del07, Lemma 2.1] in the `ℝⁿ` model, existence**: a vector-valued monogenic polynomial
 `∑ᵢ eᵢ Fᵢ`, homogeneous of degree `k`, is `D h` for the real harmonic
 `h = (k + 1)⁻¹ ∑ᵢ xᵢ Fᵢ`, homogeneous of degree `k + 1` [Del07, (2.2), p. 1051]. -/
@@ -174,15 +196,8 @@ theorem exists_polynomialDirac_ofMvPolynomial_eq_cliffordVectorField {k : ℕ}
     {F : Fin n → MvPolynomial (Fin n) ℝ} (hk : ∀ i, (F i).IsHomogeneous k)
     (hD : polynomialDirac (cliffordVectorField F) = 0) :
     ∃ h ∈ scalarHarmonicSubmodule n (k + 1),
-      polynomialDirac (CliffordPolynomial.ofMvPolynomial h) = cliffordVectorField F := by
-  obtain ⟨hdiv, hcurl⟩ := div_curl_of_polynomialDirac_cliffordVectorField_eq_zero hD
-  have hG := pderiv_vectorFieldPotential hcurl hk
-  refine ⟨vectorFieldPotential k F, (mem_scalarHarmonicSubmodule _).mpr
-    ⟨isHomogeneous_vectorFieldPotential hk, ?_⟩, ?_⟩
-  · change scalarLaplacian _ = 0
-    simp only [scalarLaplacian_apply, hG, hdiv]
-  · rw [polynomialDirac_ofMvPolynomial_eq_cliffordVectorField]
-    simp only [hG]
+      polynomialDirac (CliffordPolynomial.ofMvPolynomial h) = cliffordVectorField F :=
+  ⟨_, vectorFieldPotential_mem_and_polynomialDirac hk hD⟩
 
 /-- `F ↦ ∑ᵢ eᵢ Fᵢ`, bundled as a real-linear map. -/
 def cliffordVectorLinearMap (n : ℕ) :
@@ -256,6 +271,21 @@ theorem scalarHarmonicEquivVectorMonogenic_apply (k : ℕ) (h : scalarHarmonicSu
   rw [scalarHarmonicEquivVectorMonogenic, LinearEquiv.ofBijective_apply,
     LinearMap.restrict_apply]
   exact scalarDiracLinearMap_apply _
+
+/-- **[Del07, Lemma 2.1], p. 1052, in the `ℝⁿ` model**: every vector-valued homogeneous monogenic
+polynomial `P` of degree `k` is `D h` for a unique real solid harmonic `h` of degree `k + 1`. -/
+theorem existsUnique_polynomialDirac_ofMvPolynomial_eq {k : ℕ} {P : CliffordPolynomial n}
+    (hP : P ∈ vectorMonogenicSubmodule n k) :
+    ∃! h, h ∈ scalarHarmonicSubmodule n (k + 1) ∧
+      polynomialDirac (CliffordPolynomial.ofMvPolynomial h) = P := by
+  refine ⟨((scalarHarmonicEquivVectorMonogenic n k).symm ⟨P, hP⟩ : MvPolynomial (Fin n) ℝ),
+    ⟨Submodule.coe_mem _, ?_⟩, ?_⟩
+  · rw [← scalarHarmonicEquivVectorMonogenic_apply, LinearEquiv.apply_symm_apply]
+  · rintro h ⟨hh, hD⟩
+    refine congrArg Subtype.val ((scalarHarmonicEquivVectorMonogenic n k).injective
+      (a₁ := ⟨h, hh⟩) (Subtype.ext ?_))
+    rw [LinearEquiv.apply_symm_apply, scalarHarmonicEquivVectorMonogenic_apply]
+    exact hD
 
 /-! ### Right multiplication by a constant -/
 

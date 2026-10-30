@@ -1,8 +1,8 @@
 name: Build release
-run-name: Build release 0.0.6
+run-name: Build release 0.1.0
 
 # Manual only: Actions → "Build release" → Run workflow, with "Use workflow from" set to the tag
-# v0.0.6.  Builds this release's sources as deposited on Zenodo; each release tag carries
+# v0.1.0.  Builds this release's sources as deposited on Zenodo; each release tag carries
 # its own version of this file.
 on:
   workflow_dispatch:
@@ -30,7 +30,7 @@ jobs:
           sudo docker image prune --all --force >/dev/null 2>&1 || true
           df -h /
 
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5.1.0
 
       - name: Install the Lean toolchain of lean-toolchain
         shell: bash
@@ -75,3 +75,8 @@ jobs:
       # release tag; they are not part of the Zenodo archive.
       - name: Check the axioms of every theorem
         run: lake env lean scripts/check_axioms.lean
+
+      # Comparator/Challenge states the headline theorems with `sorry` by design; Open/ holds the literature statements not yet proved.
+      # Built to show that every statement elaborates; their `sorry`s are expected.
+      - name: Build Comparator and Open
+        run: lake build Comparator Open

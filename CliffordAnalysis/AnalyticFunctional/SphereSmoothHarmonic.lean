@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.SphereSmoothConverse
+module
+
+public import CliffordAnalysis.AnalyticFunctional.SphereSmoothConverse
 
 /-!
 # Smooth functions on the sphere as series of spherical harmonics
@@ -31,6 +33,8 @@ rather than `k^s sup ≤ C_s`, the same condition.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

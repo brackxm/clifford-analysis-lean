@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.RieszSymbolPoles
-import CliffordAnalysis.GeneralizedPower.IntegralPoles
-import CliffordAnalysis.Analysis.SimplePoleCircleAverage
+module
+
+public import CliffordAnalysis.Harmonic.Riesz.RieszSymbolPoles
+public import CliffordAnalysis.GeneralizedPower.IntegralPoles
+public import CliffordAnalysis.Analysis.SimplePoleCircleAverage
 
 /-!
 # The Riesz kernel `R^{(α)}` through its singularities
@@ -41,6 +43,8 @@ there; the theorems name the extended value.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

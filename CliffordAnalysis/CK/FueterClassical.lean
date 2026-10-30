@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.FueterRightBasis
-import CliffordAnalysis.CK.SymmetrizedGeneral
+module
+
+public import CliffordAnalysis.CK.FueterRightBasis
+public import CliffordAnalysis.CK.SymmetrizedGeneral
 
 /-!
 # The Fueter expansion in the classical Fueter polynomials
@@ -26,6 +28,8 @@ statements can be quoted verbatim:
 Every proof is a rewrite along `ckFueterPolynomial_eq_ckFueterMonomial`; nothing new is
 computed here.
 -/
+
+@[expose] public section
 
 noncomputable section
 

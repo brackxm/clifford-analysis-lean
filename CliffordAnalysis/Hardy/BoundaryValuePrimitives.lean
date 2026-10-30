@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.CKPrimitive
-import CliffordAnalysis.GeneralizedPower.FueterSceGlobal
-import CliffordAnalysis.Analysis.HarmonicConstructions
+module
+
+public import CliffordAnalysis.FunctionTheory.CKPrimitive
+public import CliffordAnalysis.GeneralizedPower.FueterSceGlobal
+public import CliffordAnalysis.Analysis.HarmonicConstructions
 
 /-!
 # Iterated `x₀`-primitives and the reflected difference
@@ -52,6 +54,8 @@ printed "Theorem 8", p. 210) is `Harmonic/MonogenicSlowGrowth.lean`, through
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

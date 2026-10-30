@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.SphereAnalyticRestriction
-import CliffordAnalysis.AnalyticFunctional.SphereTrace
+module
+
+public import CliffordAnalysis.AnalyticFunctional.SphereAnalyticRestriction
+public import CliffordAnalysis.AnalyticFunctional.SphereTrace
 
 /-!
 # Analytic functions on the sphere as series of surface spherical monogenics
@@ -44,6 +46,8 @@ and its convergence in a neighbourhood of `S` to the Cauchy–Kowalewski extensi
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

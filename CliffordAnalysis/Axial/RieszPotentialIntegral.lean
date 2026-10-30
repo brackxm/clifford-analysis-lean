@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.RealizationIntertwining
-import CliffordAnalysis.CK.RieszPotentialClosedForm
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import CliffordAnalysis.Axial.RealizationIntertwining
+public import CliffordAnalysis.CK.RieszPotentialClosedForm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # The Riesz bases of [Del07, §3] as printed, and the potential as an integral
@@ -21,6 +23,8 @@ Here the remaining statements of [Del07, §3, pp. 1054–1058] about these objec
   are linearly independent;
 * `ckConjugateDirac_eq_two_smul_ckTimeDerivative` — the first line of the proof of Lemma 3.3,
   p. 1056: `D̄ V_β = 2 ∂₀ V_β`, for every CK-monogenic polynomial;
+* `linearIndependent_ckConjugateDirac_ckFueterMonomial` — Lemma 3.3, p. 1056: the `D̄ V_β`,
+  `|β| = k + 1`, are linearly independent;
 * `rieszPrintedBasis` — Theorem 3.4, p. 1057, as printed: `B_k ∪ D̄ B_{k+1}` is a basis of the
   paravector-valued homogeneous monogenics of degree `k`;
 * `ckConjugateDirac_two_smul_ckCoord_empty` — p. 1057: `H*_β = 2 u_β` is the harmonic potential
@@ -47,6 +51,8 @@ second family rescaled by the unit `2`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -149,6 +155,17 @@ theorem rieszPrintedBasis_apply {n : ℕ} (hn : 0 < n) (k : ℕ) (i) :
   rcases i with α | β
   · simp [rieszPrintedUnit, rieszFamily]
   · simp [rieszPrintedUnit, rieszFamily, ckConjugateDirac_ckFueterMonomial]
+
+/-- **[Del07, Lemma 3.3], p. 1056**: the `D̄ V_β = 2 ∂₀ V_β`, `|β| = k + 1`, are linearly
+independent. -/
+theorem linearIndependent_ckConjugateDirac_ckFueterMonomial (k : ℕ) :
+    LinearIndependent ℝ fun β : HomogeneousExponent n (k + 1) =>
+      ckConjugateDirac (ckFueterMonomial 1 β.1) := by
+  have h := ((linearIndependent_rieszFamily (n := n) k).comp Sum.inr Sum.inr_injective).units_smul
+    fun _ => Units.mk0 (2 : ℝ) two_ne_zero
+  convert h using 1
+  funext β
+  exact ckConjugateDirac_ckFueterMonomial β.1
 
 /-! ### Theorem 3.5 explicitly -/
 

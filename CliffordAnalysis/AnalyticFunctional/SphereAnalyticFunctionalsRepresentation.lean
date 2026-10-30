@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.SphereAnalyticFunctionals
-import CliffordAnalysis.FunctionTheory.OuterTermFlux
+module
+
+public import CliffordAnalysis.AnalyticFunctional.SphereAnalyticFunctionals
+public import CliffordAnalysis.FunctionTheory.OuterTermFlux
 
 /-!
 # Analytic functionals on the unit sphere are represented by their Cauchy transform
@@ -12,8 +14,8 @@ import CliffordAnalysis.FunctionTheory.OuterTermFlux
 [BDS82, 28.6, pp. 217–218]: a left analytic functional `T` on `S^m` is represented by its Cauchy
 transform: for `φ ∈ a_(l)(S^m; A)`, extended to an annulus `1 − ε < |y| < 1 + ε`, and `0 < η < ε`,
 `⟨T, φ⟩ = ∫_{∂B(0, 1+η)} φ dσ T̂ − ∫_{∂B(0, 1−η)} φ dσ T̂`. With
-`Harmonic/SphereAnalyticFunctionals.lean` (`T̂` monogenic off `S^m`, `→ 0` at infinity) and
-`Harmonic/AnalyticFunctionalsSphere.lean` (`T̂_f = f`, injectivity), this gives the source's
+`AnalyticFunctional/SphereAnalyticFunctionals.lean` (`T̂` monogenic off `S^m`, `→ 0` at infinity) and
+`AnalyticFunctional/AnalyticFunctionalsSphere.lean` (`T̂_f = f`, injectivity), this gives the source's
 isomorphism `a*_(l)(S^m; A) ≅ M_(r)(ℝ^{m+1} ∖ S^m; A)_{→0}` at the level of functions.
 
 * `ballFluxMul_add_mul_left`, `ballFluxMul_zero_left`, `sphereAnalyticPairing_sub_left`,
@@ -39,7 +41,7 @@ annulus — so `|⟨T, φ⟩ − ⟨T_{T̂}, φ⟩| ≤ L δ` for every `δ > 0`
 
 ## Deviations from the source
 
-As in `Harmonic/SphereAnalyticFunctionals.lean`: the functional is a map on germs with the
+As in `AnalyticFunctional/SphereAnalyticFunctionals.lean`: the functional is a map on germs with the
 linearity and the bound of continuity on the inductive limit, not an element of the strong dual,
 and the continuity of the isomorphism for the strong topology is not formalized. The radius is
 `η < ε/4` rather than any `η < ε`: the pairing does not depend on `η` (`sphereAnalyticPairing_eq`),
@@ -48,6 +50,8 @@ so this is no loss. The source's Laurent decomposition of `T̂` through the kern
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

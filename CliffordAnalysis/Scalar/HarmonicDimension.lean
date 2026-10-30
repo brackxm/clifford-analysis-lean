@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.HarmonicDimension
-import CliffordAnalysis.Polynomial.HomogeneousDimension
-import CliffordAnalysis.Scalar.Fischer
-import Mathlib.LinearAlgebra.Dimension.Constructions
+module
+
+public import CliffordAnalysis.Polynomial.HarmonicDimension
+public import CliffordAnalysis.Polynomial.HomogeneousDimension
+public import CliffordAnalysis.Scalar.Fischer
+public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
 # Dimension of the homogeneous harmonic polynomials
@@ -48,6 +50,8 @@ Nothing here is *spherical*: no sphere, no restriction map and no surface measur
 identification of `scalarHarmonicSubmodule n k` with the spherical harmonics of degree `k` is
 `CliffordAnalysis.Spherical.Harmonics`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

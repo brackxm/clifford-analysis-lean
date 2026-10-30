@@ -4,13 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Gegenbauer.Basic
-import CliffordAnalysis.CK.PositionPowerExtension
-import CliffordAnalysis.Polynomial.CliffordHermite
-import CliffordAnalysis.CK.TimeCoefficient
-import CliffordAnalysis.CK.CoefficientDirac
-import CliffordAnalysis.CK.ConjugateDirac
-import CliffordAnalysis.Scalar.Fischer
+module
+
+public import CliffordAnalysis.Gegenbauer.Basic
+public import CliffordAnalysis.CK.PositionPowerExtension
+public import CliffordAnalysis.Polynomial.CliffordHermite
+public import CliffordAnalysis.CK.TimeCoefficient
+public import CliffordAnalysis.CK.CoefficientDirac
+public import CliffordAnalysis.CK.ConjugateDirac
+public import CliffordAnalysis.Scalar.Fischer
 
 /-!
 # The CK extension of `x^s P_k` through Gegenbauer polynomials
@@ -52,6 +54,8 @@ The hypothesis `n + 2k ≥ 2`, i.e. `μ > 0`, excludes exactly `k = 0` with `n �
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

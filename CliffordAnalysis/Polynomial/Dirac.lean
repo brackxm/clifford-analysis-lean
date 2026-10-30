@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Euclidean.DiracSquare
-import CliffordAnalysis.Polynomial.Derivative
+module
+
+public import CliffordAnalysis.Euclidean.DiracSquare
+public import CliffordAnalysis.Polynomial.Derivative
 
 /-!
 # Dirac and Laplace operators on Clifford-valued polynomials
@@ -13,6 +15,8 @@ import CliffordAnalysis.Polynomial.Derivative
 This file instantiates the Euclidean operator API with formal partial derivatives on
 Clifford-valued multivariate polynomials.
 -/
+
+@[expose] public section
 
 noncomputable section
 

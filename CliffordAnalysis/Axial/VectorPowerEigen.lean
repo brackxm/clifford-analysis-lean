@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.AxialExponential
-import CliffordAnalysis.Smooth.SphereReflection
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+module
+
+public import CliffordAnalysis.Axial.AxialExponential
+public import CliffordAnalysis.Smooth.SphereReflection
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # The power functions `x^α` and the eigenfunctions `Eₖ(−λx) Pₖ(x)` of `∂ₓ`
@@ -57,6 +59,8 @@ The source's `λ` is complex and its `Pₖ` complex-valued; here `λ` is real an
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

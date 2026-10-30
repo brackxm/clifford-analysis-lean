@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.CKInversion
-import CliffordAnalysis.GeneralizedPower.FueterSceNegativePower
+module
+
+public import CliffordAnalysis.FunctionTheory.CKInversion
+public import CliffordAnalysis.GeneralizedPower.FueterSceNegativePower
 
 /-!
 # The Kelvin inversion of a generalized CK extension
@@ -31,6 +33,8 @@ The source's normalizations `λ_m`, `σ_{m+1}` are left out.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

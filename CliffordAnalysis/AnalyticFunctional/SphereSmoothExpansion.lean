@@ -3,12 +3,14 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.SphereManifoldAnalytic
-import CliffordAnalysis.Polyaxial.BlockLaurentEquations
-import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-import Mathlib.Analysis.Calculus.SmoothSeries
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.PSeries
+module
+
+public import CliffordAnalysis.AnalyticFunctional.SphereManifoldAnalytic
+public import CliffordAnalysis.Polyaxial.Block.BlockLaurentEquations
+public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+public import Mathlib.Analysis.Calculus.SmoothSeries
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.PSeries
 
 /-!
 # Smooth functions on the sphere from rapidly decreasing spherical monogenics
@@ -43,6 +45,8 @@ from the interior estimates, not through spherical harmonics. The decay is writt
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

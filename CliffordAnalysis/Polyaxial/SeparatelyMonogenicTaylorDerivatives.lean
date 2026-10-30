@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.Analysis.SpecialFunctions.Exponential
-import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylorCoefficients
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylorCoefficients
 
 /-!
 # The coefficients of the separately monogenic Taylor series are the derivatives of `f`
@@ -39,7 +41,7 @@ derivatives of `P_{(k,l)} f`; this file identifies them with those of `f`, for t
 ## Deviations from the source
 
 Two blocks, each of dimension at least `2`, as in `Polyaxial/SeparatelyMonogenicTaylor.lean`; sums
-over words with weights `1/k!`, `1/l!` (`Harmonic/BlockFueterExpansion.lean`). The source's `∏ⱼ
+over words with weights `1/k!`, `1/l!` (`Harmonic/Polyaxial/BlockFueterExpansion.lean`). The source's `∏ⱼ
 ∂^{(l)_j}/∂x_j^{(l)_j} f(0)` is read as iterated: the `k`-th derivative in `x₁` of `x₁ ↦ f(x₁, x₂)`
 at `x₁ = 0` for each `x₂` (`blockTaylorCoeff`), then the `l`-th derivative of the result in `x₂` at
 `x₂ = 0` (`sepTaylorCoeff`); `f` being only `C¹` in each block, their existence is part of the
@@ -49,6 +51,8 @@ here they come from the double series alone.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

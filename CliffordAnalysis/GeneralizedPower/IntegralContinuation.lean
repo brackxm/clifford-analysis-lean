@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWaveNegativeInteger
-import CliffordAnalysis.GeneralizedPower.Continuation
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveNegativeInteger
+public import CliffordAnalysis.GeneralizedPower.Continuation
 
 /-!
 # The continuation in `α` of the Cauchy type integrals of the generalized powers
@@ -64,6 +66,8 @@ the last two hold with the opposite sign. The holomorphy in complex `α` is
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.BlockFueterBasis
-import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylorDerivatives
+module
+
+public import CliffordAnalysis.Harmonic.Polyaxial.BlockFueterBasis
+public import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylorDerivatives
 
 /-!
 # Uniqueness of the coefficients of the separately monogenic Taylor series
@@ -16,7 +18,7 @@ polynomial in them is unique, and the coefficients of the Taylor series of a sep
 function in them are determined by `f`: they are the mixed derivatives at the origin. The existence
 of these expansions is `Polyaxial/SeparatelyMonogenicTaylorCoefficients.lean` and
 `Polyaxial/SeparatelyMonogenicTaylorDerivatives.lean`; one block is
-`Harmonic/BlockFueterBasis.lean`.
+`Harmonic/Polyaxial/BlockFueterBasis.lean`.
 
 * `sepTaylorCoeff_sum_blockFueterPolynomial_mul` — for `c` symmetric in each word,
   `(∂^t_{x₂} ∂^s_{x₁} [∑_{s',t'} V_{s'}(x₁) V_{t'}(x₂) c_{s',t'}])(0) = k! l! c_{s,t}`.
@@ -32,11 +34,13 @@ of these expansions is `Polyaxial/SeparatelyMonogenicTaylorCoefficients.lean` an
 ## Deviations from the source
 
 Two blocks, each of dimension at least `2` for the Taylor series, not `n` (the algebraic
-statements for `N` blocks are `Polyaxial/BlockFueterExpansion.lean`); combinations are read as
-words with coefficient families symmetric in each word, as in `Harmonic/BlockFueterBasis.lean`.
+statements for `N` blocks are `Polyaxial/Block/BlockFueterExpansion.lean`); combinations are read as
+words with coefficient families symmetric in each word, as in `Harmonic/Polyaxial/BlockFueterBasis.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

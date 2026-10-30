@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWaveConstantsNegative
-import CliffordAnalysis.GeneralizedPower.PlaneWaveNegativeLower
-import CliffordAnalysis.GeneralizedPower.PlaneWaveCauchyType
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveConstantsNegative
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveNegativeLower
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveCauchyType
 
 /-!
 # The plane-wave integrals as Cauchy type integrals, `α > −1`
@@ -23,6 +25,8 @@ the same proof gives every window `k − 1 < α < k`, `α > −1`
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

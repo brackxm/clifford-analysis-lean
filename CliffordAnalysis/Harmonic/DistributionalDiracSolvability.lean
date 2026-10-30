@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.DiracSolvabilityGrowth
-import CliffordAnalysis.Distribution.Dirac
+module
+
+public import CliffordAnalysis.Harmonic.DiracSolvabilityGrowth
+public import CliffordAnalysis.Distribution.Dirac
 
 /-!
 # `D S = T` for distributions given as derivatives of functions
@@ -41,6 +43,8 @@ library's Clifford-valued distributions on the whole space (`CliffordDistributio
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open scoped Distributions ContDiff
 

@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.IndependentProofs.Polarization.FueterPairPrelude
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Data.List.FinRange
-import Mathlib.Data.List.Permutation
+module
+
+public import CliffordAnalysis.IndependentProofs.Polarization.FueterPairPrelude
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Data.List.Permutation
 
 /-!
 # Reindexing the symmetrized sum over finite permutations
@@ -37,6 +39,8 @@ list and has the same factorial cardinality; hence the two finite sets are
 identical.  This avoids constructing a bespoke equivalence between permutation
 functions and permutation lists.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
-import CliffordAnalysis.CK.SymmetrizedGeneral
+module
+
+public import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
+public import CliffordAnalysis.CK.SymmetrizedGeneral
 
 /-!
 # The CK extension of a convergent multiple power series
@@ -36,6 +38,8 @@ with half-edges `ρᵢ`. The neighbourhood of `{0} × Ω` is the union of the ba
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

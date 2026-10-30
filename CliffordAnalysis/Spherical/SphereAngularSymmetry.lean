@@ -3,12 +3,14 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.BallDivergence
-import CliffordAnalysis.Spherical.SphericalDiracL2
-import CliffordAnalysis.Smooth.Euler
-import CliffordAnalysis.Smooth.Position
-import CliffordAnalysis.Spherical.CauchyKernel
-import CliffordAnalysis.Spherical.ProjectionKernel
+module
+
+public import CliffordAnalysis.Spherical.BallDivergence
+public import CliffordAnalysis.Spherical.SphericalDiracL2
+public import CliffordAnalysis.Smooth.Euler
+public import CliffordAnalysis.Smooth.Position
+public import CliffordAnalysis.Spherical.CauchyKernel
+public import CliffordAnalysis.Spherical.ProjectionKernel
 
 /-!
 # The spherical Dirac operator on smooth functions: symmetry and the `L²` domain
@@ -47,6 +49,8 @@ sum rather than through the adjoint of `Γ` restricted to polynomials.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

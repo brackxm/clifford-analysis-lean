@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
-import CliffordAnalysis.CK.PositionPowerExtension
-import CliffordAnalysis.Axial.CKFischerOrthogonality
-import CliffordAnalysis.Smooth.Rodrigues
-import CliffordAnalysis.Spherical.HermiteCompleteness
+module
+
+public import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
+public import CliffordAnalysis.CK.PositionPowerExtension
+public import CliffordAnalysis.Axial.CKFischerOrthogonality
+public import CliffordAnalysis.Smooth.Rodrigues
+public import CliffordAnalysis.Spherical.HermiteCompleteness
 
 /-!
 # Abel's lemma: the CK extension of `F(x) Pₖ(x)` for a power series `F` in `x`
@@ -32,6 +34,8 @@ domain is the axially symmetric `|x₀| + |x| < R` inside that ball.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

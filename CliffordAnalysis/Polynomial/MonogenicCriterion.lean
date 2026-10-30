@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.OperatorRelations
+module
+
+public import CliffordAnalysis.Polynomial.OperatorRelations
 
 /-!
 # `Δ(X f) = X Δf + 2 D f`, and monogenic ⇔ harmonic together with `X f`
@@ -27,6 +29,8 @@ The smooth-level statement, which is the source's, is `Smooth/Position.lean`, th
 product rule for `x f`; the inversion, which the source reaches through this criterion and the
 Kelvin transform, is proved directly in `Smooth/Inversion.lean`.  See `docs/decisions.md` D5.
 -/
+
+@[expose] public section
 
 noncomputable section
 

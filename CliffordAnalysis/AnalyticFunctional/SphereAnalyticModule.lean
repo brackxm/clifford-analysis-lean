@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.SphereManifoldAnalytic
-import CliffordAnalysis.AnalyticFunctional.SphericalTransformDirac
+module
+
+public import CliffordAnalysis.AnalyticFunctional.SphereManifoldAnalytic
+public import CliffordAnalysis.AnalyticFunctional.SphericalTransformDirac
 
 /-!
 # The modules of 28.5: analytic functions on the sphere and monogenic germs
@@ -40,6 +42,8 @@ inductive-limit topology and the topology carried to `a(S^n)` are not formalized
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

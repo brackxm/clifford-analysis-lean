@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.FueterSeriesCoefficients
+module
+
+public import CliffordAnalysis.FunctionTheory.FueterSeriesCoefficients
 
 /-!
 # Analytic functions are given by multiple power series
@@ -34,6 +36,8 @@ The source does not distinguish the two notions of real analyticity. The radius 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

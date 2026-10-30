@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.FueterClassical
-import Mathlib.Data.Nat.Choose.Multinomial
+module
+
+public import CliffordAnalysis.CK.FueterClassical
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # The generating function of the Fueter polynomials
@@ -30,6 +32,8 @@ expansion of `(∑ tᵢ zᵢ)^d` into words — the route the docstring of `CK/S
 sketched — is never needed.  The multinomial coefficient is `Nat.multinomial Finset.univ k`
 for `k : Fin n → ℕ` with `∑ k = d`, i.e. `d!/∏ kᵢ!`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

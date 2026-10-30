@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.SphereGluing
-import CliffordAnalysis.CKSmooth.AnalyticCKExtension
-import CliffordAnalysis.CKSmooth.Identification
+module
+
+public import CliffordAnalysis.Harmonic.SphereGluing
+public import CliffordAnalysis.CKSmooth.AnalyticCKExtension
+public import CliffordAnalysis.CKSmooth.Identification
 
 /-!
 # The Cauchy–Kowalewski extension of an analytic function on the unit sphere
@@ -56,6 +58,8 @@ with independent radii; the two are the same up to shrinking.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

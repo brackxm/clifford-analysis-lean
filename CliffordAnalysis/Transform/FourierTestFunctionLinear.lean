@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierRightLinear
-import CliffordAnalysis.Transform.FourierLeftLinear
+module
+
+public import CliffordAnalysis.Transform.FourierRightLinear
+public import CliffordAnalysis.Transform.FourierLeftLinear
 
 /-!
 # `A`-linearity of the hypercomplex Fourier transforms on test functions
@@ -36,6 +38,8 @@ Test functions are, as in the other §30 modules, `w` with `ContDiff ℝ ∞ w` 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

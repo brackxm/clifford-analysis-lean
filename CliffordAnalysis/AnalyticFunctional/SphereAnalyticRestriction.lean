@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.SphereAnalyticTrace
-import CliffordAnalysis.Spherical.CauchyKernelSingularity
+module
+
+public import CliffordAnalysis.AnalyticFunctional.SphereAnalyticTrace
+public import CliffordAnalysis.Spherical.CauchyKernelSingularity
 
 /-!
 # The Cauchy–Kowalewski extension for functions analytic at the points of the sphere
@@ -47,6 +49,8 @@ f(x/|x|)`, is `AnalyticFunctional/SphereManifoldAnalytic.lean`. The two readings
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

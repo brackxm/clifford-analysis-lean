@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.QuaternionMatrix
-import CliffordAnalysis.Euclidean.VectorAlgebraThree
-import Mathlib.RingTheory.TensorProduct.Maps
+module
+
+public import CliffordAnalysis.Euclidean.QuaternionMatrix
+public import CliffordAnalysis.Euclidean.VectorAlgebraThree
+public import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # `Cl_{0,4+n} ≅ Cl_{0,4} ⊗ Cl_{0,n}` and periodicity modulo `8`
@@ -28,6 +30,8 @@ general form is `Algebra/CliffordTensorReduction.lean`, every signature
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

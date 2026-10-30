@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.Linear
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.Linear
 
 /-!
 # The polyaxial classes are linearly independent
@@ -25,6 +27,8 @@ through their coordinates.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

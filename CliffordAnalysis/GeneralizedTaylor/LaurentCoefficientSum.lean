@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.LaurentOrder
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.LaurentOrder
 
 /-!
 # Theorem 5.4.5 for finite sums of Cauchy transforms of order `k`
@@ -41,6 +43,8 @@ analytic functionals; here `f` is such a sum by hypothesis.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

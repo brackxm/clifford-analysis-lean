@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.HarmonicScalarPart
-import CliffordAnalysis.Scalar.LaplacianSurjective
+module
+
+public import CliffordAnalysis.CK.HarmonicScalarPart
+public import CliffordAnalysis.Scalar.LaplacianSurjective
 
 /-!
 # Conjugate harmonic polynomials
@@ -63,6 +65,8 @@ on this are `CK/RieszSystem.lean`; smooth conjugates on normal domains are
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

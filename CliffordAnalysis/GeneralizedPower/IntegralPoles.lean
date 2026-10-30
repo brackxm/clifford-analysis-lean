@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.Analysis.Meromorphic.Complex
-import CliffordAnalysis.GeneralizedPower.IntegralContinuation
+module
+
+public import Mathlib.Analysis.Meromorphic.Complex
+public import CliffordAnalysis.GeneralizedPower.IntegralContinuation
 
 /-!
 # The Beta constants in complex `α`: holomorphy and the order of the poles
@@ -29,6 +31,8 @@ read over `ℂ` through Mathlib's complex `Γ`, meromorphic on `ℂ` with `1/Γ`
   `(α + 2l + 1) σ(α) → ρₗ` and `(α − (2a − 1 + 2l)) σ(α) → −ρₗ` over punctured complex
   neighbourhoods, `ρₗ = (−1)ˡ Γ(a + l)/(l! Γ(a)) ≠ 0` (`betaHalfResidue`), from the residues
   `(s + l) Γ(s) → (−1)ˡ/l!` of the complex `Γ` (`tendsto_add_mul_complexGamma_nhdsNE`);
+* `not_tendsto_mul_betaHalf_neg_and_upper` — **the printed `σₗ` fails**: no number is both
+  residues of `σ`, which the source's definition of `σₗ` (III.3.2, p. 335) requires;
 * `meromorphicOrderAt_betaHalfComplex` — **the pole order**: `σ` has order `−1`, a first order
   pole, at every point of `betaHalfPoles a` (`meromorphicOrderAt_eq_neg_one_of_tendsto`);
 * `analyticOnNhd_betaHalfComplex_generalizedPower`,
@@ -51,6 +55,8 @@ the cone are `GeneralizedPower/IntegralContinuation.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -305,6 +311,22 @@ theorem betaHalfResidue_ne_zero (l : ℕ) {a : ℝ} (ha : 0 < a) : betaHalfResid
   have h3 : (l.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero l)
   simp only [betaHalfResidue]
   exact div_ne_zero (mul_ne_zero (div_ne_zero (pow_ne_zero _ (by norm_num)) h3) h1) h2
+
+/-- **The printed residues fail** [DSS92, III.3.2, p. 335]: the source defines
+`σₗ = Res(σ_{m,k}(α), −2l − 1) = Res(σ_{m,k}(α), 2(k + l) + m)`, but the two residues of
+`σ(β) = Γ((β+1)/2) Γ(a − (β+1)/2)/(2 Γ(a))`, `a = (m + 1)/2 + k`, are `ρₗ` and `−ρₗ`, `ρₗ ≠ 0`
+(`tendsto_mul_betaHalf_neg`, `tendsto_mul_betaHalf_upper`), so no `σₗ` is both. -/
+theorem not_tendsto_mul_betaHalf_neg_and_upper (l k m : ℕ) (c : ℝ) :
+    ¬ (Tendsto (fun β => (β + (2 * l + 1)) * betaHalf β (((m : ℝ) + 1) / 2 + k))
+          (𝓝[≠] (-(2 * l + 1 : ℝ))) (𝓝 c) ∧
+        Tendsto (fun β => (β - (2 * (k + l) + m)) * betaHalf β (((m : ℝ) + 1) / 2 + k))
+          (𝓝[≠] (2 * (k + l) + m : ℝ)) (𝓝 c)) := by
+  rintro ⟨h₁, h₂⟩
+  have ha : (0 : ℝ) < ((m : ℝ) + 1) / 2 + k := by positivity
+  rw [show (2 * (k + l) + m : ℝ) = 2 * (((m : ℝ) + 1) / 2 + k) - 1 + 2 * l by ring] at h₂
+  have e₁ := tendsto_nhds_unique h₁ (tendsto_mul_betaHalf_neg l ha)
+  have e₂ := tendsto_nhds_unique h₂ (tendsto_mul_betaHalf_upper l ha)
+  exact betaHalfResidue_ne_zero l ha (by linarith)
 
 /-- **`σ` has first order poles at `betaHalfPoles a`** [DSS92, III.3.2, p. 335]: for `a > 0`
 and `p ∈ {−2l − 1} ∪ {2a − 1 + 2l}`, the order of `σ` at `p` is `−1`. -/

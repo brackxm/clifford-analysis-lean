@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWaveGlobal
-import CliffordAnalysis.CKSmooth.Exponential
-import Mathlib.Analysis.Analytic.OfScalars
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveGlobal
+public import CliffordAnalysis.CKSmooth.Exponential
+public import Mathlib.Analysis.Analytic.OfScalars
 
 /-!
 # The generalized Fourier transform
@@ -34,6 +36,8 @@ the integral over the compact support is then monogenic by `smoothCKMonogenicOnN
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

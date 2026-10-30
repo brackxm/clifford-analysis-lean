@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Analysis.Auxiliary
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.MeasureTheory.Integral.Prod
+module
+
+public import CliffordAnalysis.Analysis.Auxiliary
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
 # Hilbert sums of `L₂(ν; E)` lifted fibrewise to `L₂(μ × ν; E)`
@@ -48,6 +50,8 @@ fibrewise projections.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -168,7 +172,7 @@ section Tensor
 
 variable [InnerProductSpace ℝ E]
 
-omit [SFinite μ] in
+omit [SFinite μ] [SFinite ν] in
 theorem memLp_tensor (c : Lp ℝ 2 μ) (v : Lp E 2 ν) :
     MemLp (fun z : X × Y => c z.1 • v z.2) 2 (μ.prod ν) := by
   have hm : AEStronglyMeasurable (fun z : X × Y => c z.1 • v z.2) (μ.prod ν) :=
@@ -249,12 +253,12 @@ def fibreLift (V : Submodule ℝ (Lp E 2 ν)) : Submodule ℝ (Lp E 2 (μ.prod �
   (Submodule.span ℝ
     {F | ∃ (c : Lp ℝ 2 μ) (v : Lp E 2 ν), v ∈ V ∧ l2Tensor c v = F}).topologicalClosure
 
-omit [SFinite μ] in
+omit [SFinite μ] [SFinite ν] in
 theorem l2Tensor_mem_fibreLift {V : Submodule ℝ (Lp E 2 ν)} (c : Lp ℝ 2 μ) {v : Lp E 2 ν}
     (hv : v ∈ V) : l2Tensor c v ∈ fibreLift μ V :=
   Submodule.le_topologicalClosure _ (Submodule.subset_span ⟨c, v, hv, rfl⟩)
 
-omit [SFinite μ] in
+omit [SFinite μ] [SFinite ν] in
 /-- To be orthogonal to `Ṽ` it suffices to be orthogonal to the tensors `c ⊗ v`, `v ∈ V`. -/
 theorem inner_eq_zero_of_mem_fibreLift {V : Submodule ℝ (Lp E 2 ν)} {F : Lp E 2 (μ.prod ν)}
     (h : ∀ (c : Lp ℝ 2 μ), ∀ v ∈ V, ⟪F, l2Tensor c v⟫ = 0) {G : Lp E 2 (μ.prod ν)}

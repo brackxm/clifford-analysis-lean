@@ -3,15 +3,17 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.SignatureCentre
-import CliffordAnalysis.Algebra.CliffordLipschitz
+module
+
+public import CliffordAnalysis.Euclidean.SignatureCentre
+public import CliffordAnalysis.Algebra.CliffordLipschitz
 
 /-!
 # The kernel of the twisted action on `ℝ_{p,q}`
 
 [DSS92, I.1.10.1, p. 71]: the kernel of the twisted adjoint action `v ↦ ŝ v s⁻¹` of the Clifford
 group of `ℝ_{p,q}` is `ℝ ∖ {0}`, for every signature, through the monomial basis of
-`Euclidean/SignatureCentre.lean`; `Spherical/CliffordGroup.lean` reads it for `Cl_{0,n}`
+`Euclidean/SignatureCentre.lean`; `Spherical/Spin/CliffordGroup.lean` reads it for `Cl_{0,n}`
 (`eq_algebraMap_of_involute_mul_ι`):
 
 * `involute_sigMonomial`, `sigRepr_involute` — `ê_S = (−1)^{|S|} e_S`, coefficientwise.
@@ -36,6 +38,8 @@ Lipschitz group, which it contains; they agree by Cartan–Dieudonné
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

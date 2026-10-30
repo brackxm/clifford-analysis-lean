@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.RadiusPower
+module
+
+public import CliffordAnalysis.Polynomial.RadiusPower
 
 /-!
 # The homogeneous harmonic projection
@@ -13,6 +15,8 @@ The harmonic projection of a homogeneous Clifford polynomial is built from the
 explicit coefficient recursion `2(j+1)(2(d - 2(j+1)) + n + 2j)`.  This file also
 fixes the submodule of homogeneous harmonic polynomials.
 -/
+
+@[expose] public section
 
 noncomputable section
 

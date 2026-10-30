@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierRight
+module
+
+public import CliffordAnalysis.Transform.FourierRight
 
 /-!
 # Left `A`-linearity of the right hypercomplex Fourier transforms
@@ -31,6 +33,8 @@ zero divisor `c w` can be integrable when `w` is not.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

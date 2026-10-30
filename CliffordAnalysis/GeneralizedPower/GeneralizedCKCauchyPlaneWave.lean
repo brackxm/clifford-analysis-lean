@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.GeneralizedCKCauchyKernel
-import CliffordAnalysis.CKSmooth.GeneralizedCKPlaneWave
-import CliffordAnalysis.CKSmooth.PlaneWaveCK
+module
+
+public import CliffordAnalysis.GeneralizedPower.GeneralizedCKCauchyKernel
+public import CliffordAnalysis.CKSmooth.GeneralizedCKPlaneWave
+public import CliffordAnalysis.CKSmooth.PlaneWaveCK
 
 /-!
 # The plane wave decomposition of the Cauchy kernel
@@ -29,6 +31,8 @@ near every axis point `t₀ ≠ 0`, `ψ_ω(z^{−n})` being the inverse of `(x�
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -137,7 +141,7 @@ theorem sliceSeries_holTaylorCoeff_planeWavePoint {f : ℂ → ℂ} {t₀ R : �
   rw [map_mul, map_pow, map_sub, hzw, hc, hc, holTaylorCoeff]
 
 /-- **The plane wave decomposition of the generalized CK extension of the restriction of a
-holomorphic function** [DDG23, Theorem 5.2, pp. 14–15], `n ≥ 1`: for `f` holomorphic on the disc
+holomorphic function** [DDG23, Theorem 5.2, pp. 15–16], `n ≥ 1`: for `f` holomorphic on the disc
 of radius `R` about `t₀` with real derivatives at `t₀` and `|x₀ − t₀| + |x| < R`,
 `∫_{S^{n−1}} ψ_ω(f(x₀ − i⟨x, ω⟩)) dσ(ω) = σ(S^{n−1}) GCK[Re f|_ℝ](x₀, x)`, in coordinates. -/
 theorem integral_planeWave_holomorphic_eq_generalizedCKAnalytic (hn : n ≠ 0) {f : ℂ → ℂ} {t₀ R : ℝ}

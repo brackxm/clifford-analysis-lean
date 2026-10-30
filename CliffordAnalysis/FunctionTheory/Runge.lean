@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.CauchyTransform
-import CliffordAnalysis.Harmonic.MeanValueConverse
-import CliffordAnalysis.Harmonic.Analyticity
-import CliffordAnalysis.FunctionTheory.LaurentKernelEstimate
+module
+
+public import CliffordAnalysis.Harmonic.CauchyTransform
+public import CliffordAnalysis.Harmonic.MeanValueConverse
+public import CliffordAnalysis.Harmonic.Analyticity
+public import CliffordAnalysis.FunctionTheory.LaurentKernelEstimate
 
 /-!
 # Runge's theorem
@@ -60,6 +62,8 @@ of the partial sums `∑ₖ qₖ(b − s, x − s) c` of its Laurent series, mon
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 noncomputable section
 
 open MeasureTheory Filter Topology Metric Set

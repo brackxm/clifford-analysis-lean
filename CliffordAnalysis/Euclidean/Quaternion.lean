@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.Ideals
-import Mathlib.LinearAlgebra.CliffordAlgebra.Equivs
+module
+
+public import CliffordAnalysis.Euclidean.Ideals
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Equivs
 
 /-!
 # Low dimensions: `Cl_{0,2} ≅ ℍ`, `Cl⁺_{0,2} ≅ ℂ`, `Cl_{0,3} ≅ ℍ × ℍ`
@@ -22,6 +24,8 @@ The other small cases follow. `Cl_{0,1} ≅ ℂ` through mathlib's `CliffordAlge
 `Euclidean/Ideals.lean` gives `Cl_{0,3} ≅ ℍ × ℍ` (`cliffordQuaternionProdEquiv`); then
 `Cl⁺_{0,4} ≅ ℍ × ℍ` [DSS92, 0.5.2, p. 38] (`evenQuaternionProdEquiv`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

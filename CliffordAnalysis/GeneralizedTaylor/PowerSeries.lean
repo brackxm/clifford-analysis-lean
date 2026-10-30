@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.PolynomialFunction
-import CliffordAnalysis.Harmonic.GeneralizedCKPowerSeries
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.PolynomialFunction
+public import CliffordAnalysis.Harmonic.GeneralizedCKPowerSeries
 
 /-!
 # The generalized CK extension of an analytic coefficient lies in `T_k`
@@ -57,6 +59,8 @@ the values of `T_k(F)` are compared in coordinates.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Scalar.FischerPolar
-import Mathlib.Combinatorics.Nullstellensatz
-import Mathlib.RingTheory.Polynomial.Pochhammer
+module
+
+public import CliffordAnalysis.Scalar.FischerPolar
+public import Mathlib.Combinatorics.Nullstellensatz
+public import Mathlib.RingTheory.Polynomial.Pochhammer
 
 /-!
 # Fischer's polar processes: normal form, uniqueness, transposition, the unit kernel
@@ -46,6 +48,8 @@ nonzero polar processes is nonzero, is `Scalar/FischerPolarProduct.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

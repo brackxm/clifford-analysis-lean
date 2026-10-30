@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.SignatureMatrix
-import CliffordAnalysis.Euclidean.Ideals
-import CliffordAnalysis.Euclidean.SignatureEven
-import Mathlib.RingTheory.SimpleRing.Matrix
+module
+
+public import CliffordAnalysis.Euclidean.SignatureMatrix
+public import CliffordAnalysis.Euclidean.Ideals
+public import CliffordAnalysis.Euclidean.SignatureEven
+public import Mathlib.RingTheory.SimpleRing.Matrix
 
 /-!
 # `ℝ_{p,q}` is simple for `p + q` even
@@ -31,6 +33,8 @@ classification isomorphisms.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

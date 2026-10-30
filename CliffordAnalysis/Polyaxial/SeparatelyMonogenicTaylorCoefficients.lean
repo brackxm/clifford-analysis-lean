@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.BlockFueterExpansion
-import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylor
+module
+
+public import CliffordAnalysis.Harmonic.Polyaxial.BlockFueterExpansion
+public import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylor
 
 /-!
 # The coefficients of the Taylor series of a separately monogenic function
@@ -38,14 +40,14 @@ derivatives of `f` is `Polyaxial/SeparatelyMonogenicTaylorDerivatives.lean`.
 
 In the source's setting `W = Cl_{0,m}`, `m = (a + 1) + (b + 1)`, with `ρ₁`, `ρ₂` left multiplication
 through the block embeddings (`blockLeftAction`, `blockRightAction` of
-`Harmonic/SeparatelyMonogenicCauchy.lean`), `ρ₁(V_s(x₁)) ρ₂(V_t(x₂)) a` is the product
+`Harmonic/Polyaxial/SeparatelyMonogenicCauchy.lean`), `ρ₁(V_s(x₁)) ρ₂(V_t(x₂)) a` is the product
 `V_s(x₁) V_t(x₂) a` of the source.
 
 ## Deviations from the source
 
 Two blocks, each of dimension at least `2`, as in `Polyaxial/SeparatelyMonogenicTaylor.lean`. The
 sums run over words with weights `1/k!`, `1/l!` rather than over combinations, as in
-`Harmonic/BlockFueterExpansion.lean`. The coefficients are the mixed derivatives at the origin of
+`Harmonic/Polyaxial/BlockFueterExpansion.lean`. The coefficients are the mixed derivatives at the origin of
 `P_{(k,l)} f` here; their identification with those of `f`, by termwise differentiation of the
 double series, is `sepTaylorCoeff_sepTaylorTerm` in
 `Polyaxial/SeparatelyMonogenicTaylorDerivatives.lean`. The uniqueness of the coefficients (Theorem
@@ -54,6 +56,8 @@ double series, is `sepTaylorCoeff_sepTaylorTerm` in
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

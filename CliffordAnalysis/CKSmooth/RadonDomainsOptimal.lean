@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.PlaneWavePolyOptimal
+module
+
+public import CliffordAnalysis.CKSmooth.PlaneWavePolyOptimal
 
 /-!
 # The domains `Π(R)`, `Π̃(R)` and `Π*(R)` are optimal
@@ -41,6 +43,8 @@ The source's complex parameter `z ∈ ℂⁿ` is not formalized; of 33.16, the c
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

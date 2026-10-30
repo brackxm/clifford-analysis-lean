@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Hardy.Cauchy
-import CliffordAnalysis.Harmonic.SphericalMonogenicSeries
-import CliffordAnalysis.Distribution.FundamentalSolution
-import CliffordAnalysis.Spherical.SphericalTransform
+module
+
+public import CliffordAnalysis.Hardy.Cauchy
+public import CliffordAnalysis.Harmonic.SphericalMonogenicSeries
+public import CliffordAnalysis.Distribution.FundamentalSolution
+public import CliffordAnalysis.Spherical.SphericalTransform
 
 /-!
 # The Taylor series of a spherical transform
@@ -39,6 +41,8 @@ series.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

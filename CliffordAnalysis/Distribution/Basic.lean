@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.FDeriv
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.Distribution.Distribution
+module
+
+public import CliffordAnalysis.Smooth.FDeriv
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Distribution.Distribution
 
 /-!
 # Clifford-valued distributions on Euclidean space
@@ -45,6 +47,8 @@ The two classical facts, injectivity (`cliffordOfFun_injective`) and the derivat
 there for complex-valued functions; the passage from almost-everywhere to pointwise equality is
 proved here.
 -/
+
+@[expose] public section
 
 open MeasureTheory TopologicalSpace
 open scoped Distributions

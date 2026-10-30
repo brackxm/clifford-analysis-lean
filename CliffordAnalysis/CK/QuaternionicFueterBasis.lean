@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CK.RieszPotential
+module
+
+public import CliffordAnalysis.CK.RieszPotential
 
 /-!
 # A basis of the paravector monogenics in `ℝ³` from Fueter polynomials
@@ -38,6 +40,8 @@ its `zᵢ = xᵢ − x₀ē₀eᵢ` this library's `xᵢ − x₀eᵢ`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.DomainBasis
-import CliffordAnalysis.GeneralizedTaylor.BasisExtension
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.DomainBasis
+public import CliffordAnalysis.GeneralizedTaylor.BasisExtension
 
 /-!
 # The closing expansion of Theorem 5.2.4 near the axis points of the invariant domain
@@ -31,6 +33,8 @@ and real coefficients, as on balls (`GeneralizedTaylor/BasisExtension.lean`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

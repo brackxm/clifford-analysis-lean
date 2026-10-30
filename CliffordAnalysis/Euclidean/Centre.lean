@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.MonomialProduct
-import Mathlib.LinearAlgebra.CliffordAlgebra.EvenEquiv
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Module
+module
+
+public import CliffordAnalysis.Euclidean.MonomialProduct
+public import Mathlib.LinearAlgebra.CliffordAlgebra.EvenEquiv
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Module
 
 /-!
 # The centre and the even subalgebra of `Cl_{0,n}`
@@ -53,6 +55,8 @@ carries even parts onto even parts (`evenOdd_map_equivOfIsometry`).  A generator
 up to order. So the even and the odd part of `Cl_{0,m+1}` both have dimension `2^m` [BDS82, 1.7]
 (`finrank_even_euclideanQuadraticForm`, `finrank_evenOdd_one_euclideanQuadraticForm`).
 -/
+
+@[expose] public section
 
 open Finset
 open scoped symmDiff
@@ -622,6 +626,43 @@ theorem euclideanPseudoscalar_evenIdempotents (hn : n % 4 = 0) :
     module
   · simp only [p, q]
     module
+
+/-- **The printed I.1.8.2 (1) fails** [DSS92, I.1.8.2 (1), p. 67]: it gives `Z⁺ ≅ 2ℝ = ℝ ⊕ ℝ` for
+`p − q ≡ 2 (mod 4)`, but for `p = 0`, `q = n ≡ 2 (mod 4)` the centre `Z⁺ = ℝ ⊕ ℝ e_N` of `Cl⁺_{0,n}`
+has no idempotent besides `0` and `1`, `e_N² = −1` making it `ℂ`. -/
+theorem not_exists_evenCentre_idempotent_of_mod_four_eq_two (hn : n % 4 = 2) :
+    ¬ ∃ z : EuclideanCliffordAlgebra n,
+      (∀ y ∈ CliffordAlgebra.even (euclideanQuadraticForm n), Commute z y) ∧
+        z * z = z ∧ z ≠ 0 ∧ z ≠ 1 := by
+  rintro ⟨z, hz, hzz, h0, h1⟩
+  have hne : (1 : EuclideanCliffordAlgebra n) ≠ 0 := by
+    rw [← euclideanCliffordBasis_empty]
+    exact (euclideanCliffordBasis n).ne_zero ∅
+  have hs : ∀ c : ℝ, c • (1 : EuclideanCliffordAlgebra n) = 0 → c = 0 := fun c h =>
+    (smul_eq_zero.mp h).resolve_right hne
+  obtain ⟨a, b, rfl⟩ := (forall_commute_even_iff (by omega) z).mp hz
+  have he := euclideanPseudoscalar_mul_self_of_mod_four_eq_two hn
+  set e := euclideanPseudoscalar n
+  rw [Algebra.algebraMap_eq_smul_one] at hzz h0 h1
+  have hzz' : (a ^ 2 - b ^ 2 - a) • (1 : EuclideanCliffordAlgebra n) + (2 * a * b - b) • e = 0 := by
+    rw [← sub_eq_zero.mpr hzz]
+    simp only [add_mul, mul_add, smul_mul_smul_comm, one_mul, mul_one, he]
+    module
+  by_cases hc : 2 * a * b - b = 0
+  · rw [hc, zero_smul, add_zero] at hzz'
+    have ha := hs _ hzz'
+    rcases mul_eq_zero.mp (show b * (2 * a - 1) = 0 by linear_combination hc) with hb | ha'
+    · rcases mul_eq_zero.mp (show a * (a - 1) = 0 by linear_combination ha + b * hb) with h | h
+      · exact h0 (by rw [h, hb, zero_smul, zero_smul, add_zero])
+      · exact h1 (by rw [sub_eq_zero.mp h, hb, zero_smul, add_zero, one_smul])
+    · nlinarith [sq_nonneg b]
+  · have hce : (2 * a * b - b) • e = (-(a ^ 2 - b ^ 2 - a)) • (1 : EuclideanCliffordAlgebra n) := by
+      linear_combination (norm := module) hzz'
+    set d := (2 * a * b - b)⁻¹ * -(a ^ 2 - b ^ 2 - a)
+    have hed : e = d • 1 := by rw [mul_smul, ← hce, inv_smul_smul₀ hc]
+    rw [hed, smul_mul_smul_comm, one_mul] at he
+    have := hs (d * d + 1) (by rw [add_smul, he, one_smul, neg_add_cancel])
+    nlinarith [mul_self_nonneg d]
 
 end EvenCentre
 

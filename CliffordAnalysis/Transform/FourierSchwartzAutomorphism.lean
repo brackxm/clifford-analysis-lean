@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierSchwartz
+module
+
+public import CliffordAnalysis.Transform.FourierSchwartz
 
 /-!
 # The hypercomplex Fourier transform is a bijection of the rapidly decreasing functions
@@ -38,6 +40,8 @@ bounded by 30.7 (i), p. 247 (`exists_prod_abs_mul_norm_boundaryFourier_le_of_isR
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -154,7 +158,7 @@ theorem exists_iterLineDeriv_coord_smul_eq (i : Fin n) : ∀ (A : List (Fin n))
 /-- **`tᵢ w` is rapidly decreasing with `w`.** -/
 theorem IsRapidlyDecreasing.coord_smul {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : IsRapidlyDecreasing w) (i : Fin n) : IsRapidlyDecreasing fun t => t i • w t := by
-  refine ⟨(contDiff_apply ℝ ℝ i).smul hw.1, fun A L => ?_⟩
+  refine ⟨(contDiff_apply ℝ (fun _ => ℝ) i).smul hw.1, fun A L => ?_⟩
   obtain ⟨v, hv, hA⟩ := exists_iterLineDeriv_coord_smul_eq i A hw
   obtain ⟨C₁, h₁⟩ := hw.2 A (i :: L)
   obtain ⟨C₂, h₂⟩ := hv.2 [] L

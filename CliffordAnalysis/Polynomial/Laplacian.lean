@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.RadiusSquared
+module
+
+public import CliffordAnalysis.Polynomial.RadiusSquared
 
 /-!
 # The polynomial Laplacian and the radial commutation identity
@@ -13,6 +15,8 @@ The Laplacian is packaged as a Clifford-linear map, and commuted through one and
 two position operators on a homogeneous piece.  The resulting identity
 `Δ(|x|² f) = |x|² Δf + 2(2k + n) f` is the engine of the harmonic projection.
 -/
+
+@[expose] public section
 
 noncomputable section
 

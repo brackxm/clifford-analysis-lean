@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierIterated
+module
+
+public import CliffordAnalysis.Transform.FourierIterated
 
 /-!
 # Inversion of the hypercomplex Fourier transform
@@ -37,6 +39,8 @@ each step being `Fₖ₊₁⁻¹ Fₖ₊₁ = id` on the line through the point 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

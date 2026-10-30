@@ -3,8 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.LaurentCoefficientTube
-import Mathlib.Analysis.Calculus.ContDiff.Polynomial
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.LaurentCoefficientTube
+public import Mathlib.Analysis.Calculus.ContDiff.Polynomial
+public import Mathlib.Analysis.LocallyConvex.Barrelled
 
 /-!
 # Theorem 5.4.2 for continuous test functions
@@ -35,6 +38,8 @@ coefficient `Pₖ` is fixed, as in `GeneralizedTaylor/LaurentCoefficientTube.lea
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

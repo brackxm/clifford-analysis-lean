@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.RepeatedProduct
+module
+
+public import CliffordAnalysis.CK.RepeatedProduct
 
 /-!
 # Symmetrized (classical) Fueter polynomials
@@ -95,6 +97,8 @@ multinomial expansion is *not* the one taken; that expansion is proved afterward
 `CK/GeneratingFunction.lean`, *from* the identification and the commutative multinomial theorem
 on the boundary.
 -/
+
+@[expose] public section
 
 noncomputable section
 

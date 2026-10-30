@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.LaurentSeriesCKTerms
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.LaurentSeriesCKTerms
 
 /-!
 # The generalized Laurent series on the spheres of the `(x₀, x)` model
@@ -32,6 +34,8 @@ sphere (and pointwise on the axis region, `hasSum_ckGeneralizedLaurentTerm`). Th
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

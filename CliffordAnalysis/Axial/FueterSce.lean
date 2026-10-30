@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Axial.Basic
-import Mathlib.Data.Nat.Factorial.BigOperators
+module
+
+public import CliffordAnalysis.Axial.Basic
+public import Mathlib.Data.Nat.Factorial.BigOperators
 
 /-!
 # The Fueter–Sce theorem for smooth axial functions
@@ -64,6 +66,8 @@ All of `ℝ^{n+1}`, coefficients `C^∞` on `ℝ × ℝ` and the Cauchy–Rieman
 `Axial/FueterSceLocal.lean` has axially symmetric open sets, `Axial/Sommen.lean` Sommen's.
 The even-dimensional case (Qian, a Fourier multiplier) is not formalized.
 -/
+
+@[expose] public section
 
 open scoped BigOperators ContDiff
 

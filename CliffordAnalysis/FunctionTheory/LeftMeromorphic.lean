@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.LaurentSingularPoints
-import CliffordAnalysis.Harmonic.Meromorphic
-import CliffordAnalysis.Harmonic.SphericalExpansion
+module
+
+public import CliffordAnalysis.FunctionTheory.LaurentSingularPoints
+public import CliffordAnalysis.Harmonic.Meromorphic
+public import CliffordAnalysis.Harmonic.SphericalExpansion
 
 /-!
 # Left meromorphic and left entire functions, removable singularities
@@ -48,6 +50,8 @@ a| < R`, which need not lie in `Ω`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

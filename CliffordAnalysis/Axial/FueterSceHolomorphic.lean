@@ -3,17 +3,21 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.FueterSceSlice
-import Mathlib.Analysis.Complex.RealDeriv
-import Mathlib.Analysis.Complex.CauchyIntegral
-import CliffordAnalysis.Analysis.ParametricSmooth
+module
+
+public import CliffordAnalysis.Axial.FueterSceSlice
+public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import CliffordAnalysis.Analysis.ParametricSmooth
 
 /-!
 # Fueter–Sce for intrinsic holomorphic functions
 
 [DDG23, Theorems 3.2–3.3]: for `f` holomorphic on an open `D ⊆ ℂ` with `f(z̄) = f(z)‾`, odd
 `n = 2m + 1`, `Δᵐ F` is monogenic on `Ω_D = {x₀ + x : x₀ ± i|x| ∈ D}`, axis included, `F` the slice
-function of `f` (`smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_holomorphic`).
+function of `f` (`smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_holomorphic`); and Sommen's
+generalization [Som00, Theorem 1], `Δ^{k+m} [F Pₖ]` monogenic there for `Pₖ` spherical monogenic
+of degree `k` (`smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_holomorphicMul_polynomial`).
 
 The coefficients of `F`, as functions of `(t, s) = (x₀, |x|²)`, are `a(t, s) = Re (f(t + w) + f(t − w))/2`
 and `b(t, s) = Re (f(t + w) − f(t − w))/(2w)` with `w² = −s` (`holA`, `holB`): for `s > 0`, `w = i√s`,
@@ -26,6 +30,8 @@ chain rule, and on `s = 0` by continuity (`holA_holB_cauchyRiemann`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -757,5 +763,35 @@ theorem smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_holomorphic (m : ℕ) {
     (contDiffOn_holA_holB hD hf).1 (contDiffOn_holA_holB hD hf).2
     (fun _ hq => (holA_holB_cauchyRiemann hD hf hint hq).1)
     (fun _ hq => (holA_holB_cauchyRiemann hD hf hint hq).2)
+
+/-- **The Fueter–Sce function of an intrinsic holomorphic function is axial** [DDG23, Theorem 3.2,
+p. 8], odd `n = 2m + 1`: on `Ω_D = {x₀ + x : x₀ ± i|x| ∈ D}`, `Δᵐ F = A(x₀, |x|²) + x B(x₀, |x|²)`
+with `A = 4ᵐ m! ∂_sᵐ a`, `B = 4ᵐ m! ∂_sᵐ b` for the axial coefficients `a`, `b` of `F`. -/
+theorem eqOn_smoothCKLaplacian_iterate_holomorphic (m : ℕ) {f : ℂ → ℂ} {D : Set ℂ}
+    (hD : IsOpen D) (hf : DifferentiableOn ℂ f D) (hint : ∀ z ∈ D, f (conj z) = conj (f z)) :
+    Set.EqOn (smoothCKLaplacian^[m] (smoothAxial (2 * m + 1) (holA f) (holB f)))
+      (smoothAxial (2 * m + 1) (fun q => 4 ^ m * m.factorial * axialRadialDeriv^[m] (holA f) q)
+        (fun q => 4 ^ m * m.factorial * axialRadialDeriv^[m] (holB f) q))
+      (axialDomain (2 * m + 1) (holDomain D)) :=
+  smoothCKLaplacian_iterate_smoothAxial_eqOn_odd m (isOpen_holDomain hD)
+    (contDiffOn_holA_holB hD hf).1 (contDiffOn_holA_holB hD hf).2
+    (fun _ hq => (holA_holB_cauchyRiemann hD hf hint hq).1)
+    (fun _ hq => (holA_holB_cauchyRiemann hD hf hint hq).2)
+
+/-- **Sommen's generalization for holomorphic functions** [Som00, Theorem 1], odd `n = 2m + 1`: for
+`f` holomorphic on an open `D ⊆ ℂ` with `f(z̄) = f(z)‾` and `Pₖ` a spherical monogenic of degree
+`k`, `Δ^{k+m} [F Pₖ]` is monogenic on `Ω_D = {x₀ + x : x₀ ± i|x| ∈ D}`, axis included, `F` the slice
+function of `f`; `k = 0` is `smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_holomorphic`. -/
+theorem smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_holomorphicMul_polynomial (m : ℕ)
+    {k : ℕ} {f : ℂ → ℂ} {D : Set ℂ} (hD : IsOpen D) (hf : DifferentiableOn ℂ f D)
+    (hint : ∀ z ∈ D, f (conj z) = conj (f z)) {P : CliffordPolynomial (2 * m + 1)}
+    (hP : P ∈ homogeneousCliffordSubmodule (2 * m + 1) k) (hmono : PolynomialMonogenic P) :
+    SmoothCKMonogenicOnNhd (smoothCKLaplacian^[k + m]
+      (smoothAxialMul (2 * m + 1) (holA f) (holB f) (cliffordPolynomialRealize (2 * m + 1) P)))
+      (axialDomain (2 * m + 1) (holDomain D)) :=
+  smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_smoothAxialMul_polynomial m (isOpen_holDomain hD)
+    (contDiffOn_holA_holB hD hf).1 (contDiffOn_holA_holB hD hf).2
+    (fun _ hq => (holA_holB_cauchyRiemann hD hf hint hq).1)
+    (fun _ hq => (holA_holB_cauchyRiemann hD hf hint hq).2) hP hmono
 
 end CliffordAnalysis

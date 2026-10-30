@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.Analysis.InnerProductSpace.LinearPMap
-import Mathlib.Topology.Algebra.Module.LinearPMap
-import CliffordAnalysis.Analysis.Auxiliary
+module
+
+public import Mathlib.Analysis.InnerProductSpace.LinearPMap
+public import Mathlib.Topology.Algebra.Module.LinearPMap
+public import CliffordAnalysis.Analysis.Auxiliary
 
 /-!
 # Diagonal operators along an internal Hilbert sum
@@ -38,6 +40,8 @@ every `Vₖ`. Free of Clifford analysis; the Laplace–Beltrami operator of the 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

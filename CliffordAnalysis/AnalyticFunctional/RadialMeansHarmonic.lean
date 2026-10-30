@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.RadialMeansPairing
-import CliffordAnalysis.Harmonic.SphericalExpansion
-import CliffordAnalysis.Spherical.Orthogonality
-import CliffordAnalysis.Spherical.Moments
+module
+
+public import CliffordAnalysis.AnalyticFunctional.RadialMeansPairing
+public import CliffordAnalysis.Harmonic.SphericalExpansion
+public import CliffordAnalysis.Spherical.Orthogonality
+public import CliffordAnalysis.Spherical.Moments
 
 /-!
 # The space `H^h(∂B)` of real harmonic functions with bounded sphere integrals
@@ -57,6 +59,8 @@ module property being
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

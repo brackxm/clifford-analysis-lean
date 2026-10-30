@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Scalar.FischerRelations
-import CliffordAnalysis.Scalar.FischerProjection
+module
+
+public import CliffordAnalysis.Scalar.FischerRelations
+public import CliffordAnalysis.Scalar.FischerProjection
 
 /-!
 # Fischer's relations between given functions: the constants of `R = BA` and the isobaric case
@@ -48,6 +50,8 @@ of isobaric functions with that property. Fischer's closing remark on the Clebsc
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

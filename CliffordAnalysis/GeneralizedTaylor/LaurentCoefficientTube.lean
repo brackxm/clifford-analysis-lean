@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.TubeCauchy
-import CliffordAnalysis.GeneralizedTaylor.CKOrderTest
-import CliffordAnalysis.GeneralizedTaylor.LaurentCoefficientLimit
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.TubeCauchy
+public import CliffordAnalysis.GeneralizedTaylor.CKOrderTest
+public import CliffordAnalysis.GeneralizedTaylor.LaurentCoefficientLimit
 
 /-!
 # Theorem 5.4.2 through the tubes about the axis, for polynomial test functions
@@ -52,6 +54,8 @@ source's `L_k(f)` itself, defined through the duality of Theorem 5.3.2, is read 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

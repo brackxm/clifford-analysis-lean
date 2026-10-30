@@ -3,7 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.CKPrimitive
+module
+
+public import CliffordAnalysis.FunctionTheory.CKPrimitive
+public import CliffordAnalysis.Harmonic.PolymonogenicRegularity
 
 /-!
 # Smooth conjugate harmonic functions
@@ -24,9 +27,17 @@ remark on p. 1558.
 The proof is not the source's. It splits `U = F₁ + F₂` with `(∂₀ + D) F₁ = 0` and `(∂₀ − D) F₂ = 0`
 [BDS82, 28.2] (`exists_eq_add_smoothCKMonogenicOnNhd_smoothCKConjugateDirac_eq_zero`) and takes
 `V = F₁ − F₂`: then `∂₀ V + D U = (∂₀ + D) F₁ − (∂₀ − D) F₂` and `D V + ∂₀ U = (∂₀ + D) F₁ + (∂₀ − D) F₂`.
-The source's potential `H = ∫_{x₀*}^{x₀} U − h` with `Δ_x h = ∂₀ U(x₀*, ·)` is not constructed; the
-solvability on open sets it needs enters through the splitting, which rests on `D f = g` on open
-sets (`FunctionTheory/DiracSolvabilityOpen.lean`).
+The source's potential is constructed too, on its normal domains with any `x₀*` (every slice
+`{t : (t, x) ∈ Ω}` connected and containing `x₀*`), given `h` with `Δₓh = ∂₀U(x₀*, ·)`:
+`H = ∫_{x₀*}^{x₀} U − h` is smooth, `∂₀H = U` and `∂_vH = ∫ ∂_vU − ∂_vh` (`ckTimePotential_fderiv`,
+through `contDiffOn_intervalIntegral_ckTime`), so `ΔₓH = −∫_{x₀*}^{x₀} ∂₀²U − ∂₀U(x₀*, ·) = −∂₀U` and
+`H` is harmonic (`harmonicOnNhd_ckTimePotential`, [BDS02, Theorem 1 (i)]); `V = −DH` solves (7), and
+smooth solutions of (7) are harmonic with `U + V` monogenic, `U + V` being monogenic and `U − V`
+conjugate-monogenic (`harmonicOnNhd_of_conjugateSystem`, [BDS02, §2]), whence Theorem 1 (ii)–(iii)
+(`ckTimePotential_conjugate`) and, for `U = u` real, Corollary 1 with `V` a vector
+(`ckTimePotential_real`). `V + W(x)` is again conjugate for `W` monogenic in `x`
+(`harmonicOnNhd_add_snd_of_conjugate`), and the examples of Definition 2 hold as corrected
+(`isPreconnected_slice_Ioo_prod_and_convex`).
 
 For `U = u` real, [BDS02, Corollary 1, p. 1560] gives a conjugate that is a vector at every point
 (`exists_conjugateHarmonic_smooth_vector`), `V = P − u` for the monogenic primitive `P` of `(∂₀ − D) u` built with
@@ -34,6 +45,8 @@ For `U = u` real, [BDS02, Corollary 1, p. 1560] gives a conjugate that is a vect
 `∫₀ᵗ ∂₀ u + u(0, ·) = u`, and `(∂₀ − D) u`, `u` and `D φ` have no part of grade above `1`. This is the source's
 potential `H = ∫ u − φ` in the form `V = −D H` takes on the primitive.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -94,6 +107,213 @@ theorem smoothCKSpatialDirac_sub_apply {F G : ℝ × EuclideanPoint n → Euclid
     ckCoordinates_sub, fderiv_sub hF hG]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [sub_apply, map_sub]
+
+/-- Coordinates of a sum. -/
+theorem ckCoordinates_add (F G : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n) :
+    ckCoordinates (fun q => F q + G q) = ckCoordinates F + ckCoordinates G := by
+  funext q; simp [ckCoordinates]
+
+/-- `∂₀` of a sum, at points of differentiability. -/
+theorem smoothCKTimeDerivative_add_apply {F G : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {p : ℝ × EuclideanPoint n} (hF : DifferentiableAt ℝ (ckCoordinates F) p)
+    (hG : DifferentiableAt ℝ (ckCoordinates G) p) :
+    smoothCKTimeDerivative (fun q => F q + G q) p =
+      smoothCKTimeDerivative F p + smoothCKTimeDerivative G p := by
+  have hFG : DifferentiableAt ℝ (ckCoordinates (fun q => F q + G q)) p := by
+    rw [ckCoordinates_add]; exact hF.add hG
+  apply (euclideanCliffordCoordinateEquiv n).injective
+  rw [map_add, euclideanCliffordCoordinateEquiv_smoothCKTimeDerivative hFG,
+    euclideanCliffordCoordinateEquiv_smoothCKTimeDerivative hF,
+    euclideanCliffordCoordinateEquiv_smoothCKTimeDerivative hG, ckCoordinates_add,
+    fderiv_add hF hG]
+  rfl
+
+/-- `D` of the slices of a sum, at points of differentiability. -/
+theorem smoothCKSpatialDirac_add_apply {F G : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {p : ℝ × EuclideanPoint n} (hF : DifferentiableAt ℝ (ckCoordinates F) p)
+    (hG : DifferentiableAt ℝ (ckCoordinates G) p) :
+    smoothCKSpatialDirac (fun q => F q + G q) p =
+      smoothCKSpatialDirac F p + smoothCKSpatialDirac G p := by
+  have hFG : DifferentiableAt ℝ (ckCoordinates (fun q => F q + G q)) p := by
+    rw [ckCoordinates_add]; exact hF.add hG
+  apply (euclideanCliffordCoordinateEquiv n).injective
+  rw [map_add, euclideanCliffordCoordinateEquiv_smoothCKSpatialDirac hFG,
+    euclideanCliffordCoordinateEquiv_smoothCKSpatialDirac hF,
+    euclideanCliffordCoordinateEquiv_smoothCKSpatialDirac hG, ← Finset.sum_add_distrib,
+    ckCoordinates_add, fderiv_add hF hG]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [add_apply, map_add]
+
+/-- **The differentiated conjugate-monogenicity identity**: if the coordinates `G` of `F` are smooth
+and `(∂₀ − D) F = 0` on an open `Ω`, then at `p ∈ Ω`, for every direction `w`,
+`D²G(p)(w, d₀) − ∑ⱼ Mⱼ D²G(p)(w, dⱼ) = 0`. -/
+theorem fderiv_fderiv_ckCoordinates_conjugate_identity
+    {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
+    (hΩ : IsOpen Ω) (hsm : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (ckCoordinates F) Ω)
+    (hD : EqOn (smoothCKConjugateDirac F) 0 Ω) {p : ℝ × EuclideanPoint n} (hp : p ∈ Ω)
+    (w : ℝ × EuclideanPoint n) :
+    fderiv ℝ (fderiv ℝ (ckCoordinates F)) p w ((1 : ℝ), (0 : EuclideanPoint n)) -
+      ∑ j, cliffordCoordinateMulι j
+        (fderiv ℝ (fderiv ℝ (ckCoordinates F)) p w ((0 : ℝ), standardBasisVector j)) = 0 := by
+  set G := ckCoordinates F
+  set d₀ : ℝ × EuclideanPoint n := ((1 : ℝ), (0 : EuclideanPoint n))
+  set d : Fin n → ℝ × EuclideanPoint n := fun j => ((0 : ℝ), standardBasisVector j)
+  have hΦ : ∀ q ∈ Ω, fderiv ℝ G q d₀ - ∑ j, cliffordCoordinateMulι j (fderiv ℝ G q (d j)) = 0 :=
+    fun q hq => by
+      rw [← euclideanCliffordCoordinateEquiv_smoothCKConjugateDirac
+        ((hsm.contDiffAt (hΩ.mem_nhds hq)).differentiableAt (by simp)), hD hq, Pi.zero_apply,
+        map_zero]
+  have hG : ContDiffAt ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) G p := hsm.contDiffAt (hΩ.mem_nhds hp)
+  have hS : HasFDerivAt (fderiv ℝ G) (fderiv ℝ (fderiv ℝ G) p) p :=
+    ((hG.fderiv_right (m := 1) (by norm_cast)).differentiableAt (by simp)).hasFDerivAt
+  have hap : ∀ v, HasFDerivAt (fun q => fderiv ℝ G q v)
+      ((ContinuousLinearMap.apply ℝ (EuclideanCliffordCoordinates n) v).comp
+        (fderiv ℝ (fderiv ℝ G) p)) p := fun v =>
+    (ContinuousLinearMap.apply ℝ (EuclideanCliffordCoordinates n) v).hasFDerivAt.comp p hS
+  have hsum := (hap d₀).sub (HasFDerivAt.fun_sum fun j (_ : j ∈ Finset.univ) =>
+    (cliffordCoordinateMulι j).hasFDerivAt.comp p (hap (d j)))
+  have hzero : HasFDerivAt (fun q => fderiv ℝ G q d₀ -
+      ∑ j, cliffordCoordinateMulι j (fderiv ℝ G q (d j))) (0 : _ →L[ℝ] _) p :=
+    (hasFDerivAt_const (0 : EuclideanCliffordCoordinates n) p).congr_of_eventuallyEq
+      (Filter.eventually_of_mem (hΩ.mem_nhds hp) hΦ)
+  have h := congrArg (fun L : (ℝ × EuclideanPoint n) →L[ℝ] EuclideanCliffordCoordinates n => L w)
+    (hsum.unique hzero)
+  simpa using h
+
+/-- **Conjugate-monogenic functions of `(x₀, x)` are harmonic**: if `F` is smooth with
+`(∂₀ − D) F = 0` on an open `Ω`, its coordinates are harmonic on the copy of `Ω`. -/
+theorem harmonicOnNhd_ckCoordinates_comp_of_conjugate
+    {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
+    (hΩ : IsOpen Ω) (hsm : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (ckCoordinates F) Ω)
+    (hD : EqOn (smoothCKConjugateDirac F) 0 Ω) :
+    HarmonicOnNhd (ckCoordinates F ∘ ckSpaceEquiv n) (ckSpaceEquiv n ⁻¹' Ω) := by
+  have hΩ' : IsOpen (ckSpaceEquiv n ⁻¹' Ω) := hΩ.preimage (ckSpaceEquiv n).continuous
+  intro y hy
+  refine ⟨((hsm.contDiffAt (hΩ.mem_nhds hy)).comp y
+    (ckSpaceEquiv n).contDiff.contDiffAt).of_le (by norm_cast), ?_⟩
+  filter_upwards [hΩ'.mem_nhds hy] with z hz
+  rw [laplacian_comp_ckSpaceEquiv, Pi.zero_apply]
+  have hsymm := (hsm.contDiffAt (hΩ.mem_nhds hz)).isSymmSndFDerivAt (by simp)
+  have hI := fderiv_fderiv_ckCoordinates_conjugate_identity hΩ hsm hD hz
+  refine ck_laplacian_eq_zero_of_symm
+    (B := fun k => -fderiv ℝ (fderiv ℝ (ckCoordinates F)) (ckSpaceEquiv n z)
+      ((1 : ℝ), (0 : EuclideanPoint n)) ((0 : ℝ), standardBasisVector k))
+    (C := fun k j => fderiv ℝ (fderiv ℝ (ckCoordinates F)) (ckSpaceEquiv n z)
+      ((0 : ℝ), standardBasisVector k) ((0 : ℝ), standardBasisVector j))
+    (fun j k => hsymm _ _) ?_ fun k => ?_
+  · simp only [map_neg, Finset.sum_neg_distrib, ← sub_eq_add_neg]
+    exact hI _
+  · rw [hsymm, neg_add_eq_zero, ← sub_eq_zero]
+    exact hI _
+
+/-- A function with harmonic coordinates on the copy of an open `Ω` is `C²` at each point of `Ω`. -/
+theorem contDiffAt_two_ckCoordinates_of_harmonicOnNhd
+    {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
+    (hF : HarmonicOnNhd (ckCoordinates F ∘ ckSpaceEquiv n) (ckSpaceEquiv n ⁻¹' Ω))
+    {p : ℝ × EuclideanPoint n} (hp : p ∈ Ω) : ContDiffAt ℝ 2 (ckCoordinates F) p := by
+  have hy : (ckSpaceEquiv n).symm p ∈ ckSpaceEquiv n ⁻¹' Ω := by simpa using hp
+  have h := (hF _ hy).1.comp p (ckSpaceEquiv n).symm.contDiff.contDiffAt
+  rwa [show (ckCoordinates F ∘ ckSpaceEquiv n) ∘ (ckSpaceEquiv n).symm = ckCoordinates F from
+    funext fun x => by simp] at h
+
+/-- **Solutions of (7) are harmonic and conjugate** [BDS02, §2, p. 1558]: smooth `U`, `V` with
+`∂₀V + DU = 0`, `DV + ∂₀U = 0` on an open `Ω` are harmonic there and `U + V` is monogenic, for
+`U + V` is monogenic and `U − V` conjugate-monogenic. -/
+theorem harmonicOnNhd_of_conjugateSystem {Ω : Set (ℝ × EuclideanPoint n)} (hΩ : IsOpen Ω)
+    {U V : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hU : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (ckCoordinates U) Ω)
+    (hV : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (ckCoordinates V) Ω)
+    (h7 : ∀ p ∈ Ω, smoothCKTimeDerivative V p + smoothCKSpatialDirac U p = 0 ∧
+      smoothCKSpatialDirac V p + smoothCKTimeDerivative U p = 0) :
+    HarmonicOnNhd (ckCoordinates U ∘ ckSpaceEquiv n) (ckSpaceEquiv n ⁻¹' Ω) ∧
+      HarmonicOnNhd (ckCoordinates V ∘ ckSpaceEquiv n) (ckSpaceEquiv n ⁻¹' Ω) ∧
+      SmoothCKMonogenicOnNhd (fun p => U p + V p) Ω := by
+  have hdU : ∀ p ∈ Ω, DifferentiableAt ℝ (ckCoordinates U) p := fun p hp =>
+    (hU.contDiffAt (hΩ.mem_nhds hp)).differentiableAt (by simp)
+  have hdV : ∀ p ∈ Ω, DifferentiableAt ℝ (ckCoordinates V) p := fun p hp =>
+    (hV.contDiffAt (hΩ.mem_nhds hp)).differentiableAt (by simp)
+  have hS : SmoothCKMonogenicOnNhd (fun p => U p + V p) Ω := by
+    refine (smoothCKMonogenicOnNhd_iff_of_isOpen hΩ).2 ⟨by rw [ckCoordinates_add]; exact hU.add hV,
+      fun p hp => ?_⟩
+    obtain ⟨e₁, e₂⟩ := h7 p hp
+    rw [Pi.zero_apply, smoothCKDirac, smoothCKTimeDerivative_add_apply (hdU p hp) (hdV p hp),
+      smoothCKSpatialDirac_add_apply (hdU p hp) (hdV p hp)]
+    calc _ = (smoothCKTimeDerivative V p + smoothCKSpatialDirac U p) +
+          (smoothCKSpatialDirac V p + smoothCKTimeDerivative U p) := by abel
+      _ = 0 := by rw [e₁, e₂, add_zero]
+  have hT : HarmonicOnNhd (ckCoordinates (fun p => U p - V p) ∘ ckSpaceEquiv n)
+      (ckSpaceEquiv n ⁻¹' Ω) := by
+    refine harmonicOnNhd_ckCoordinates_comp_of_conjugate hΩ
+      (by rw [ckCoordinates_sub]; exact hU.sub hV) fun p hp => ?_
+    obtain ⟨e₁, e₂⟩ := h7 p hp
+    rw [Pi.zero_apply, smoothCKConjugateDirac,
+      smoothCKTimeDerivative_sub_apply (hdU p hp) (hdV p hp),
+      smoothCKSpatialDirac_sub_apply (hdU p hp) (hdV p hp)]
+    calc _ = (smoothCKSpatialDirac V p + smoothCKTimeDerivative U p) -
+          (smoothCKTimeDerivative V p + smoothCKSpatialDirac U p) := by abel
+      _ = 0 := by rw [e₁, e₂, sub_zero]
+  have hSh := harmonicOnNhd_ckCoordinates_comp hΩ hS
+  rw [ckCoordinates_add] at hSh
+  rw [ckCoordinates_sub] at hT
+  refine ⟨?_, ?_, hS⟩
+  · have h := (hSh.add hT).const_smul (c := (1 / 2 : ℝ))
+    convert h using 1
+    funext y; simp only [Function.comp_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
+    module
+  · have h := (hSh.sub hT).const_smul (c := (1 / 2 : ℝ))
+    convert h using 1
+    funext y; simp only [Function.comp_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
+    module
+
+/-- **The conjugate is not unique** [BDS02, §2, p. 1558]: if `V` is conjugate harmonic to `U` on an
+open `Ω`, so is `V(x₀, x) + W(x)` for every `W` monogenic (`C¹` with `D W = 0`) on the projection
+`Ω̃`: `W` is smooth (`cliffordSmoothOn_of_smoothDirac_eqOn`), and `(x₀, x) ↦ W(x)` monogenic. -/
+theorem harmonicOnNhd_add_snd_of_conjugate {Ω : Set (ℝ × EuclideanPoint n)} (hΩ : IsOpen Ω)
+    {U V : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hV : HarmonicOnNhd (ckCoordinates V ∘ ckSpaceEquiv n) (ckSpaceEquiv n ⁻¹' Ω))
+    (h7 : ∀ p ∈ Ω, smoothCKTimeDerivative V p + smoothCKSpatialDirac U p = 0 ∧
+      smoothCKSpatialDirac V p + smoothCKTimeDerivative U p = 0)
+    {W : EuclideanPoint n → EuclideanCliffordAlgebra n} (hW : CliffordContDiffOn 1 W (Prod.snd '' Ω))
+    (hDW : ∀ x ∈ Prod.snd '' Ω, smoothDirac W x = 0) :
+    HarmonicOnNhd (ckCoordinates (fun p => V p + W p.2) ∘ ckSpaceEquiv n) (ckSpaceEquiv n ⁻¹' Ω) ∧
+      ∀ p ∈ Ω, smoothCKTimeDerivative (fun q => V q + W q.2) p + smoothCKSpatialDirac U p = 0 ∧
+        smoothCKSpatialDirac (fun q => V q + W q.2) p + smoothCKTimeDerivative U p = 0 := by
+  have hΩ₂ : IsOpen (Prod.snd '' Ω) := isOpenMap_snd Ω hΩ
+  have hWs : CliffordSmoothOn W (Prod.snd '' Ω) := by
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · have h : cliffordCoordinates W = fun _ => cliffordCoordinates W 0 :=
+        funext fun x => by rw [Subsingleton.elim x 0]
+      rw [cliffordSmoothOn_iff, h]
+      exact contDiffOn_const
+    · exact cliffordSmoothOn_of_smoothDirac_eqOn hn hΩ₂ hW (cliffordSmoothOn_const 0 _)
+        fun x hx => hDW x hx
+  have hck : ckCoordinates (fun q : ℝ × EuclideanPoint n => W q.2) =
+      cliffordCoordinates W ∘ Prod.snd := rfl
+  have hWck : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞)
+      (ckCoordinates fun q : ℝ × EuclideanPoint n => W q.2) Ω := by
+    rw [hck]; exact hWs.comp contDiffOn_snd fun p hp => mem_image_of_mem _ hp
+  have hT : ∀ p : ℝ × EuclideanPoint n, smoothCKTimeDerivative (fun q => W q.2) p = 0 := fun p => by
+    show (euclideanCliffordCoordinateEquiv n).symm
+      (fun s => deriv (fun _ : ℝ => euclideanCliffordCoordinateEquiv n (W p.2) s) p.1) = 0
+    simp only [deriv_const]
+    exact map_zero _
+  have hWm : SmoothCKMonogenicOnNhd (fun q : ℝ × EuclideanPoint n => W q.2) Ω :=
+    (smoothCKMonogenicOnNhd_iff_of_isOpen hΩ).2 ⟨hWck, fun p hp => by
+      rw [Pi.zero_apply, smoothCKDirac, hT, zero_add]
+      exact hDW p.2 (mem_image_of_mem _ hp)⟩
+  have hdV : ∀ p ∈ Ω, DifferentiableAt ℝ (ckCoordinates V) p := fun p hp =>
+    (contDiffAt_two_ckCoordinates_of_harmonicOnNhd hV hp).differentiableAt (by simp)
+  have hdW : ∀ p ∈ Ω, DifferentiableAt ℝ (ckCoordinates fun q : ℝ × EuclideanPoint n => W q.2) p :=
+    fun p hp => (hWck.contDiffAt (hΩ.mem_nhds hp)).differentiableAt (by simp)
+  refine ⟨?_, fun p hp => ?_⟩
+  · rw [ckCoordinates_add]
+    exact hV.add (harmonicOnNhd_ckCoordinates_comp hΩ hWm)
+  · obtain ⟨e₁, e₂⟩ := h7 p hp
+    rw [smoothCKTimeDerivative_add_apply (hdV p hp) (hdW p hp),
+      smoothCKSpatialDirac_add_apply (hdV p hp) (hdW p hp), hT, add_zero]
+    refine ⟨e₁, ?_⟩
+    rw [show smoothCKSpatialDirac (fun q : ℝ × EuclideanPoint n => W q.2) p = smoothDirac W p.2
+      from rfl, hDW p.2 (mem_image_of_mem _ hp), add_zero, e₂]
 
 /-- **Smooth conjugate harmonic functions** [BDS02, Theorem 1, p. 1559], in the CK model,
 `n + 1 ≥ 2`: for `U` with harmonic coordinates on an open `Ω ⊆ ℝ × ℝ^{n+1}` containing with each
@@ -176,6 +396,44 @@ theorem smoothCKTimeDerivative_sub_eq_zero_of_conjugate
   · rw [eq_neg_of_add_eq_zero_left h₂, eq_neg_of_add_eq_zero_left h₂', sub_self]
 
 /-! ## The vector-valued conjugate of a real harmonic function [BDS02, Corollary 1] -/
+
+/-- **The printed example "open convex regions" fails** [BDS02, after Definition 2, p. 1558]: a region
+normal w.r.t. the `e₀`-direction has one `x₀*` with `(x₀*, x) ∈ Ω` for every `x` in the projection
+`Ω̃`; the convex strip `|x₀ − x₁| < 1` in `ℝ²` has none, `(t₀ + 2, t₀ + 2)` lying in it and
+`(t₀, t₀ + 2)` not. -/
+theorem exists_convex_not_normal_printed :
+    ∃ Ω : Set (ℝ × EuclideanPoint 1), IsOpen Ω ∧ Convex ℝ Ω ∧ Ω.Nonempty ∧
+      ¬ ∃ t₀ : ℝ, ∀ x ∈ Prod.snd '' Ω, {t | (t, x) ∈ Ω}.Nonempty ∧
+        IsConnected {t | (t, x) ∈ Ω} ∧ (t₀, x) ∈ Ω := by
+  let f : (ℝ × EuclideanPoint 1) →ₗ[ℝ] ℝ := LinearMap.fst ℝ _ _ -
+    (LinearMap.proj (R := ℝ) (φ := fun _ : Fin 1 => ℝ) 0).comp (LinearMap.snd ℝ _ _)
+  refine ⟨f ⁻¹' Metric.ball 0 1, Metric.isOpen_ball.preimage f.continuous_of_finiteDimensional,
+    (convex_ball 0 1).linear_preimage f, ⟨0, by simp⟩, ?_⟩
+  rintro ⟨t₀, ht⟩
+  have := (ht (fun _ => t₀ + 2) ⟨(t₀ + 2, fun _ => t₀ + 2), by simp [f], rfl⟩).2.2
+  simp [f] at this
+
+/-- **The examples of normal regions** [BDS02, Definition 2, p. 1558], corrected: `]a, b[ × Ω̃` is
+normal w.r.t. the `e₀`-direction with every `x₀*` in `]a, b[`, and an open convex `Ω` is normal with
+`x₀*` when it contains `(x₀*, x)` for every `x` in `Ω̃`: its slices are convex. The printed form,
+every open convex region, fails (`exists_convex_not_normal_printed`). -/
+theorem isPreconnected_slice_Ioo_prod_and_convex {m : ℕ} :
+    (∀ {a b x₀s : ℝ} {Ω' : Set (EuclideanPoint m)}, x₀s ∈ Ioo a b →
+      ∀ x ∈ Prod.snd '' (Ioo a b ×ˢ Ω'),
+        IsPreconnected {t : ℝ | (t, x) ∈ Ioo a b ×ˢ Ω'} ∧ (x₀s, x) ∈ Ioo a b ×ˢ Ω') ∧
+    ∀ {Ω : Set (ℝ × EuclideanPoint m)} {x₀s : ℝ}, Convex ℝ Ω →
+      (∀ x ∈ Prod.snd '' Ω, (x₀s, x) ∈ Ω) →
+      ∀ x ∈ Prod.snd '' Ω, IsPreconnected {t : ℝ | (t, x) ∈ Ω} ∧ (x₀s, x) ∈ Ω := by
+  refine ⟨fun {a b x₀s Ω'} hx x ⟨q, hq, hqx⟩ => ?_, fun {Ω x₀s} hc h0 x hx => ⟨?_, h0 x hx⟩⟩
+  · subst hqx
+    have hslice : {t : ℝ | (t, q.2) ∈ Ioo a b ×ˢ Ω'} = Ioo a b := by
+      ext t; simp [mem_prod, hq.2]
+    rw [hslice]
+    exact ⟨isPreconnected_Ioo, hx, hq.2⟩
+  · refine Convex.isPreconnected fun t₁ h₁ t₂ h₂ a b ha hb hab => ?_
+    have h := hc h₁ h₂ ha hb hab
+    simp only [Prod.smul_mk, Prod.mk_add_mk, ← add_smul, hab, one_smul] at h
+    exact h
 
 section Vector
 
@@ -444,5 +702,556 @@ theorem exists_conjugateHarmonic_smooth_vector (hn : 2 ≤ n + 1) {Ω : Set (ℝ
     · rw [eq_neg_of_add_eq_zero_right hD0, hPt p hp, hGp]; abel
 
 end Vector
+
+/-! ## The potential of [BDS02, Theorem 1] on normal domains -/
+
+section Potential
+
+open scoped ContDiff unitInterval
+open MeasureTheory
+
+variable {m : ℕ}
+
+/-- The second derivative applied to `w, v` is the derivative along `w` of the first one applied
+to `v`. -/
+theorem fderiv_fderiv_apply_eq_fderiv {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] {G : E → F} {q : E}
+    (hG : DifferentiableAt ℝ (fderiv ℝ G) q) (w v : E) :
+    fderiv ℝ (fderiv ℝ G) q w v = fderiv ℝ (fun r => fderiv ℝ G r v) q w := by
+  rw [fderiv_clm_apply hG (differentiableAt_const v)]
+  simp
+
+/-- **The Laplacian in coordinates on an open set**: for `h` `C²` on an open `Ω`, the coordinates of
+`Δh(x)` are `∑ᵢ D²h(x)(eᵢ, eᵢ)`, through a local `C²` extension. -/
+theorem euclideanCliffordCoordinateEquiv_smoothLaplacian_eq_sum_fderiv
+    {Ω : Set (EuclideanPoint m)} (hΩ : IsOpen Ω) {h : EuclideanPoint m → EuclideanCliffordAlgebra m}
+    (hh : CliffordContDiffOn 2 h Ω) {x : EuclideanPoint m} (hx : x ∈ Ω) :
+    euclideanCliffordCoordinateEquiv m (smoothLaplacian h x) =
+      ∑ i, fderiv ℝ (fderiv ℝ (cliffordCoordinates h)) x
+        (standardBasisVector i) (standardBasisVector i) := by
+  obtain ⟨g, hg, hhg⟩ := hh.exists_cliffordContDiff_eventuallyEq hΩ hx
+  have hc : cliffordCoordinates h =ᶠ[𝓝 x] cliffordCoordinates g := by
+    filter_upwards [hhg] with y hy
+    rw [cliffordCoordinates_apply, cliffordCoordinates_apply, hy]
+  rw [smoothLaplacian_congr_of_eventuallyEq hhg, smoothLaplacian, LinearEquiv.apply_symm_apply,
+    laplacian_cliffordCoordinatesL2_of_cliffordContDiff hg, hc.fderiv.fderiv_eq]
+
+/-- On a domain normal w.r.t. the `e₀`-direction with `x₀*` [BDS02, Definition 2, p. 1558], each
+`(t, x) ∈ Ω` has the segment from `(x₀*, x)` in `Ω`: the slice is an interval containing `x₀*`. -/
+theorem mem_of_mem_uIcc_of_normal {Ω : Set (ℝ × EuclideanPoint m)} {x₀s : ℝ}
+    (hnormal : ∀ x ∈ Prod.snd '' Ω, IsPreconnected {t : ℝ | (t, x) ∈ Ω} ∧ (x₀s, x) ∈ Ω)
+    {p : ℝ × EuclideanPoint m} (hp : p ∈ Ω) {s : ℝ} (hs : s ∈ uIcc x₀s p.1) : (s, p.2) ∈ Ω := by
+  obtain ⟨hc, h0⟩ := hnormal p.2 (mem_image_of_mem _ hp)
+  exact hc.ordConnected.uIcc_subset h0 (show p.1 ∈ {t : ℝ | (t, p.2) ∈ Ω} from hp) hs
+
+/-- `∫₀¹ (t − a) g(a + (t − a)u) du = ∫ₐᵗ g`. -/
+theorem integral_unitInterval_smul_comp_affine {V : Type*} [NormedAddCommGroup V]
+    [NormedSpace ℝ V] (g : ℝ → V) (a t : ℝ) :
+    ∫ u : I, (t - a) • g (a + (t - a) * u) = ∫ s in a..t, g s := by
+  have h := integral_unitInterval_smul_comp_mul (fun s => g (a + s)) (t - a)
+  rw [h, intervalIntegral.integral_comp_add_left (fun s => g s) a, add_zero, add_sub_cancel]
+
+/-- **The time primitive on a normal domain**: for `G` smooth on an open `Ω` containing with each
+`(t, x)` the segment from `(x₀*, x)`, `Φ(t, x) = ∫_{x₀*}^t G(s, x) ds` is smooth on `Ω`, `∂₀Φ = G`,
+and `Φ` is differentiated in `x` under the integral, `∂_vΦ = ∫_{x₀*}^t ∂_v G`: the argument of
+`smoothCKMonogenicOnNhd_integral_add` from `x₀*` in place of `0`. -/
+theorem contDiffOn_intervalIntegral_ckTime {Ω : Set (ℝ × EuclideanPoint m)} (hΩ : IsOpen Ω)
+    {x₀s : ℝ} (hseg : ∀ p ∈ Ω, ∀ s ∈ uIcc x₀s p.1, (s, p.2) ∈ Ω)
+    {G : ℝ × EuclideanPoint m → EuclideanCliffordCoordinates m} (hGs : ContDiffOn ℝ ∞ G Ω) :
+    ContDiffOn ℝ ∞ (fun p : ℝ × EuclideanPoint m => ∫ s in x₀s..p.1, G (s, p.2)) Ω ∧
+      (∀ p ∈ Ω, fderiv ℝ (fun p : ℝ × EuclideanPoint m => ∫ s in x₀s..p.1, G (s, p.2)) p
+        ((1 : ℝ), (0 : EuclideanPoint m)) = G p) ∧
+      ∀ p ∈ Ω, ∀ v : EuclideanPoint m,
+        fderiv ℝ (fun p : ℝ × EuclideanPoint m => ∫ s in x₀s..p.1, G (s, p.2)) p ((0 : ℝ), v) =
+          ∫ s in x₀s..p.1, fderiv ℝ G (s, p.2) ((0 : ℝ), v) := by
+  obtain ⟨Φ, hΦdef⟩ : ∃ Φ : ℝ × EuclideanPoint m → EuclideanCliffordCoordinates m,
+      Φ = fun p => ∫ s in x₀s..p.1, G (s, p.2) := ⟨_, rfl⟩
+  rw [← hΦdef]
+  have hsegu : ∀ p ∈ Ω, ∀ u : I, (x₀s + (p.1 - x₀s) * u, p.2) ∈ Ω := fun p hp u => by
+    refine hseg p hp _ ?_
+    have hu0 := u.2.1
+    have hu1 := u.2.2
+    rw [mem_uIcc]
+    rcases le_total x₀s p.1 with h | h
+    · exact Or.inl ⟨by nlinarith, by nlinarith⟩
+    · exact Or.inr ⟨by nlinarith, by nlinarith⟩
+  have hrep : ∀ (H : ℝ × EuclideanPoint m → EuclideanCliffordCoordinates m) (p : ℝ × EuclideanPoint m),
+      ∫ u : I, (p.1 - x₀s) • H (x₀s + (p.1 - x₀s) * u, p.2) = ∫ s in x₀s..p.1, H (s, p.2) :=
+    fun H p => integral_unitInterval_smul_comp_affine (fun s => H (s, p.2)) x₀s p.1
+  have hΦrep : ∀ p, Φ p = ∫ u : I, (p.1 - x₀s) • G (x₀s + (p.1 - x₀s) * u, p.2) := fun p => by
+    rw [hΦdef]; exact (hrep G p).symm
+  have hGcont : ContinuousOn G Ω := hGs.continuousOn
+  have hdG : ContinuousOn (fderiv ℝ G) Ω := hGs.continuousOn_fderiv_of_isOpen hΩ (by simp)
+  have hdiffG : ∀ q ∈ Ω, HasFDerivAt G (fderiv ℝ G q) q := fun q hq =>
+    ((hGs.contDiffAt (hΩ.mem_nhds hq)).differentiableAt (by simp)).hasFDerivAt
+  have hcontu : ∀ {W : Type} [TopologicalSpace W] {H : ℝ × EuclideanPoint m → W}, ContinuousOn H Ω →
+      ∀ p ∈ Ω, Continuous fun u : I => H (x₀s + (p.1 - x₀s) * u, p.2) := fun hH p hp =>
+    hH.comp_continuous (f := fun u : I => (x₀s + (p.1 - x₀s) * (u : ℝ), p.2)) (by fun_prop)
+      (hsegu p hp)
+  have hint : ∀ p ∈ Ω, Integrable (fun u : I => (p.1 - x₀s) • G (x₀s + (p.1 - x₀s) * u, p.2)) :=
+    fun p hp => ((hcontu hGcont p hp).const_smul (p.1 - x₀s)).integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
+  -- `Φ` is smooth on `Ω`
+  have hΦs : ContDiffOn ℝ ∞ Φ Ω := by
+    rw [contDiffOn_pi]
+    intro s
+    obtain ⟨K, hKdef⟩ : ∃ K : (ℝ × EuclideanPoint m) × ℝ → ℝ,
+        K = fun q => (q.1.1 - x₀s) * G (x₀s + (q.1.1 - x₀s) * q.2, q.1.2) s := ⟨_, rfl⟩
+    have hm : ContDiff ℝ ∞ fun q : (ℝ × EuclideanPoint m) × ℝ =>
+        (x₀s + (q.1.1 - x₀s) * q.2, q.1.2) := by fun_prop
+    have hW : IsOpen {q : (ℝ × EuclideanPoint m) × ℝ | (x₀s + (q.1.1 - x₀s) * q.2, q.1.2) ∈ Ω} :=
+      hΩ.preimage hm.continuous
+    have hK : ContDiffOn ℝ ∞ K
+        {q : (ℝ × EuclideanPoint m) × ℝ | (x₀s + (q.1.1 - x₀s) * q.2, q.1.2) ∈ Ω} := by
+      rw [hKdef]
+      have h2 : ContDiffOn ℝ ∞
+          (fun q : (ℝ × EuclideanPoint m) × ℝ => G (x₀s + (q.1.1 - x₀s) * q.2, q.1.2) s)
+          {q : (ℝ × EuclideanPoint m) × ℝ | (x₀s + (q.1.1 - x₀s) * q.2, q.1.2) ∈ Ω} :=
+        (ContinuousLinearMap.proj s : EuclideanCliffordCoordinates m →L[ℝ] ℝ).contDiff.comp_contDiffOn
+          (hGs.comp hm.contDiffOn fun q hq => hq)
+      exact ((by fun_prop : ContDiff ℝ ∞ fun q : (ℝ × EuclideanPoint m) × ℝ =>
+        q.1.1 - x₀s).contDiffOn).mul h2
+    have h := contDiffOn_integral_of_contDiffOn (μ := (volume : Measure I)) hW hK
+      (j := Subtype.val) continuous_subtype_val (c := fun _ => (1 : ℝ)) continuous_const hΩ
+      (fun p hp u => hsegu p hp u)
+    refine h.congr fun p hp => ?_
+    rw [hΦrep p]
+    have := (ContinuousLinearMap.proj s : EuclideanCliffordCoordinates m →L[ℝ] ℝ).integral_comp_comm
+      (hint p hp)
+    simp only [ContinuousLinearMap.proj_apply] at this
+    rw [← this]
+    simp [hKdef]
+  -- `∂₀ Φ = G`
+  have hΦt : ∀ p ∈ Ω, HasDerivAt (fun t => Φ (t, p.2)) (G p) p.1 := fun p hp => by
+    have hO : IsOpen {s : ℝ | (s, p.2) ∈ Ω} := hΩ.preimage (continuous_id.prodMk continuous_const)
+    have hc : ContinuousOn (fun s => G (s, p.2)) {s : ℝ | (s, p.2) ∈ Ω} :=
+      hGcont.comp (continuous_id.prodMk continuous_const).continuousOn fun s hs => hs
+    have hsub : uIcc x₀s p.1 ⊆ {s : ℝ | (s, p.2) ∈ Ω} := fun s hs => hseg p hp s hs
+    have hp' : p.1 ∈ {s : ℝ | (s, p.2) ∈ Ω} := by simpa using hp
+    rw [hΦdef]
+    exact intervalIntegral.integral_hasDerivAt_right ((hc.mono hsub).intervalIntegrable)
+      (hc.stronglyMeasurableAtFilter hO p.1 hp') (hc.continuousAt (hO.mem_nhds hp'))
+  have hΦd : ∀ p ∈ Ω, HasFDerivAt Φ (fderiv ℝ Φ p) p := fun p hp =>
+    ((hΦs.contDiffAt (hΩ.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt
+  refine ⟨hΦs, fun p hp => ?_, fun p hp v => ?_⟩
+  · have hΦd' : HasFDerivAt Φ (fderiv ℝ Φ p) (p.1, p.2) := hΦd p hp
+    have hl : HasDerivAt (fun t : ℝ => (t, p.2)) ((1 : ℝ), (0 : EuclideanPoint m)) p.1 :=
+      (hasDerivAt_id p.1).prodMk (hasDerivAt_const p.1 p.2)
+    exact (hΦd'.comp_hasDerivAt p.1 hl).unique (hΦt p hp)
+  -- the spatial derivatives, under the integral
+  have hSc : IsCompact (range fun u : I => (x₀s + (p.1 - x₀s) * (u : ℝ), p.2)) :=
+    isCompact_range (by fun_prop)
+  obtain ⟨δ, hδ, hδΩ⟩ := hSc.exists_thickening_subset_open hΩ
+    (range_subset_iff.2 fun u => hsegu p hp u)
+  have hUb : ∀ y ∈ Metric.ball p.2 δ, ∀ u : I, (x₀s + (p.1 - x₀s) * u, y) ∈ Ω := fun y hy u =>
+    hδΩ (Metric.mem_thickening_iff.2 ⟨_, ⟨u, rfl⟩, by
+      rw [Prod.dist_eq, dist_self, max_eq_right dist_nonneg]; exact hy⟩)
+  obtain ⟨F', hF'def⟩ : ∃ F' : EuclideanPoint m → I →
+      EuclideanPoint m →L[ℝ] EuclideanCliffordCoordinates m,
+      F' = fun y (u : I) => (p.1 - x₀s) • (fderiv ℝ G (x₀s + (p.1 - x₀s) * (u : ℝ), y)).comp
+        (ContinuousLinearMap.inr ℝ ℝ (EuclideanPoint m)) := ⟨_, rfl⟩
+  have hd : ∀ y ∈ Metric.ball p.2 δ, ∀ u : I,
+      HasFDerivAt (fun z => (p.1 - x₀s) • G (x₀s + (p.1 - x₀s) * u, z)) (F' y u) y :=
+    fun y hy u => by
+      rw [hF'def]
+      exact ((hdiffG _ (hUb y hy u)).comp y
+        (hasFDerivAt_prodMk_right (x₀s + (p.1 - x₀s) * (u : ℝ)) y)).const_smul (p.1 - x₀s)
+  have hFc : ∀ y ∈ Metric.ball p.2 δ,
+      Continuous fun u : I => (p.1 - x₀s) • G (x₀s + (p.1 - x₀s) * u, y) := fun y hy =>
+    (hGcont.comp_continuous (f := fun u : I => (x₀s + (p.1 - x₀s) * (u : ℝ), y)) (by fun_prop)
+      (hUb y hy)).const_smul (p.1 - x₀s)
+  have hF'c : ContinuousOn (fun q : EuclideanPoint m × I => F' q.1 q.2)
+      (Metric.ball p.2 δ ×ˢ univ) := by
+    rw [hF'def]
+    refine ContinuousOn.const_smul (ContinuousOn.clm_comp ?_ continuousOn_const) (p.1 - x₀s)
+    exact hdG.comp (Continuous.continuousOn (by fun_prop)) fun q hq => hUb q.1 hq.1 q.2
+  have h := hasFDerivAt_integral_of_continuousOn (μ := (volume : Measure I)) Metric.isOpen_ball
+    hFc hF'c hd (Metric.mem_ball_self hδ)
+  have hslice : (fun y => ∫ u : I, (p.1 - x₀s) • G (x₀s + (p.1 - x₀s) * u, y)) =
+      fun y => Φ (p.1, y) := funext fun y => (hΦrep (p.1, y)).symm
+  rw [hslice] at h
+  have hΦd' : HasFDerivAt Φ (fderiv ℝ Φ p) (p.1, p.2) := hΦd p hp
+  have h2 := hΦd'.comp p.2 (hasFDerivAt_prodMk_right (𝕜 := ℝ) p.1 p.2)
+  have heq := congrArg (fun L => L v) (h.unique h2)
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.inr_apply] at heq
+  rw [← heq, ContinuousLinearMap.integral_apply, ← hrep (fun q => fderiv ℝ G q ((0 : ℝ), v)) p]
+  · simp [hF'def]
+  · exact (ContinuousOn.comp_continuous hF'c (f := fun u : I => (p.2, u)) (by fun_prop)
+      fun u => ⟨Metric.mem_ball_self hδ, mem_univ _⟩).integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
+
+/-- A function with harmonic coordinates on the copy of an open `Ω`, `m ≥ 1`, has smooth
+coordinates on `Ω`. -/
+theorem contDiffOn_ckCoordinates_of_harmonicOnNhd (hm : 1 ≤ m) {Ω : Set (ℝ × EuclideanPoint m)}
+    {F : ℝ × EuclideanPoint m → EuclideanCliffordAlgebra m}
+    (hF : HarmonicOnNhd (ckCoordinates F ∘ ckSpaceEquiv m) (ckSpaceEquiv m ⁻¹' Ω)) :
+    ContDiffOn ℝ ∞ (ckCoordinates F) Ω := fun p hp => by
+  have hy : (ckSpaceEquiv m).symm p ∈ ckSpaceEquiv m ⁻¹' Ω := by simpa using hp
+  have h := (contDiffAt_of_harmonicAt_pi (by omega) (hF _ hy)).comp p
+    (ckSpaceEquiv m).symm.contDiff.contDiffAt
+  rw [show (ckCoordinates F ∘ ckSpaceEquiv m) ∘ (ckSpaceEquiv m).symm = ckCoordinates F from
+    funext fun x => by simp] at h
+  exact h.contDiffWithinAt
+
+/-- The Laplacian of harmonic coordinates, in the coordinates of `ℝ × ℝᵐ`, at a point of `Ω`. -/
+theorem fderiv_fderiv_ckCoordinates_laplacian_eq_zero {Ω : Set (ℝ × EuclideanPoint m)}
+    {F : ℝ × EuclideanPoint m → EuclideanCliffordAlgebra m}
+    (hF : HarmonicOnNhd (ckCoordinates F ∘ ckSpaceEquiv m) (ckSpaceEquiv m ⁻¹' Ω))
+    {r : ℝ × EuclideanPoint m} (hr : r ∈ Ω) :
+    fderiv ℝ (fderiv ℝ (ckCoordinates F)) r ((1 : ℝ), (0 : EuclideanPoint m))
+        ((1 : ℝ), (0 : EuclideanPoint m)) +
+      ∑ j, fderiv ℝ (fderiv ℝ (ckCoordinates F)) r ((0 : ℝ), standardBasisVector j)
+        ((0 : ℝ), standardBasisVector j) = 0 := by
+  have hy : (ckSpaceEquiv m).symm r ∈ ckSpaceEquiv m ⁻¹' Ω := by simpa using hr
+  have h0 := (hF _ hy).2.self_of_nhds
+  rw [laplacian_comp_ckSpaceEquiv, ContinuousLinearEquiv.apply_symm_apply] at h0
+  exact h0
+
+/-- The potential `H(x₀, x) = ∫_{x₀*}^{x₀} U(t, x) dt − h(x)` of [BDS02, Theorem 1], on an open `Ω`
+containing with each `(t, x)` the segment from `(x₀*, x)`, for `U` and `h` smooth: `H` is smooth,
+`∂₀H = U`, and `∂_vH = ∫_{x₀*}^{x₀} ∂_vU − ∂_vh` (`contDiffOn_intervalIntegral_ckTime`). -/
+theorem ckTimePotential_fderiv {Ω : Set (ℝ × EuclideanPoint m)} (hΩ : IsOpen Ω) {x₀s : ℝ}
+    (hseg : ∀ p ∈ Ω, ∀ s ∈ uIcc x₀s p.1, (s, p.2) ∈ Ω)
+    {U : ℝ × EuclideanPoint m → EuclideanCliffordAlgebra m} (hUs : ContDiffOn ℝ ∞ (ckCoordinates U) Ω)
+    {h : EuclideanPoint m → EuclideanCliffordAlgebra m} (hh : CliffordSmoothOn h (Prod.snd '' Ω)) :
+    ContDiffOn ℝ ∞ (ckCoordinates (fun p => (euclideanCliffordCoordinateEquiv m).symm
+        (∫ t in x₀s..p.1, ckCoordinates U (t, p.2)) - h p.2)) Ω ∧
+      (∀ r ∈ Ω, fderiv ℝ (ckCoordinates (fun p => (euclideanCliffordCoordinateEquiv m).symm
+        (∫ t in x₀s..p.1, ckCoordinates U (t, p.2)) - h p.2)) r ((1 : ℝ), (0 : EuclideanPoint m)) =
+          ckCoordinates U r) ∧
+      ∀ r ∈ Ω, ∀ v : EuclideanPoint m,
+        fderiv ℝ (ckCoordinates (fun p => (euclideanCliffordCoordinateEquiv m).symm
+          (∫ t in x₀s..p.1, ckCoordinates U (t, p.2)) - h p.2)) r ((0 : ℝ), v) =
+          (∫ s in x₀s..r.1, fderiv ℝ (ckCoordinates U) (s, r.2) ((0 : ℝ), v)) -
+            fderiv ℝ (cliffordCoordinates h) r.2 v := by
+  have hΩ₂ : IsOpen (Prod.snd '' Ω) := isOpenMap_snd Ω hΩ
+  have hp₂ : ∀ p ∈ Ω, p.2 ∈ Prod.snd '' Ω := fun p hp => mem_image_of_mem _ hp
+  obtain ⟨Uc, hUcdef⟩ : ∃ Uc, Uc = ckCoordinates U := ⟨_, rfl⟩
+  obtain ⟨hc, hhcdef⟩ : ∃ hc, hc = cliffordCoordinates h := ⟨_, rfl⟩
+  rw [← hUcdef] at hUs
+  have hhs : ContDiffOn ℝ ∞ hc (Prod.snd '' Ω) := by rw [hhcdef]; exact hh
+  obtain ⟨Φ, hΦdef⟩ : ∃ Φ : ℝ × EuclideanPoint m → EuclideanCliffordCoordinates m,
+      Φ = fun p => ∫ s in x₀s..p.1, Uc (s, p.2) := ⟨_, rfl⟩
+  obtain ⟨hΦs, hΦt, hΦx⟩ := contDiffOn_intervalIntegral_ckTime hΩ hseg hUs
+  rw [← hΦdef] at hΦs hΦt hΦx
+  have hG : ckCoordinates (fun p => (euclideanCliffordCoordinateEquiv m).symm
+      (∫ t in x₀s..p.1, ckCoordinates U (t, p.2)) - h p.2) = fun p => Φ p - hc p.2 := by
+    funext p; simp [ckCoordinates, hΦdef, hUcdef, hhcdef, cliffordCoordinates_apply]
+  rw [hG, ← hUcdef, ← hhcdef]
+  have hhd : ∀ r ∈ Ω, HasFDerivAt (fun p : ℝ × EuclideanPoint m => hc p.2)
+      ((fderiv ℝ hc r.2).comp (ContinuousLinearMap.snd ℝ ℝ (EuclideanPoint m))) r := fun r hr =>
+    ((hhs.contDiffAt (hΩ₂.mem_nhds (hp₂ r hr))).differentiableAt (by simp)).hasFDerivAt.comp r
+      hasFDerivAt_snd
+  have hGd : ∀ r ∈ Ω, fderiv ℝ (fun p => Φ p - hc p.2) r =
+      fderiv ℝ Φ r - (fderiv ℝ hc r.2).comp (ContinuousLinearMap.snd ℝ ℝ (EuclideanPoint m)) :=
+    fun r hr => (((hΦs.contDiffAt (hΩ.mem_nhds hr)).differentiableAt (by simp)).hasFDerivAt.sub
+      (hhd r hr)).fderiv
+  refine ⟨hΦs.sub (hhs.comp contDiffOn_snd fun p hp => hp₂ p hp), fun r hr => ?_, fun r hr v => ?_⟩
+  · rw [hGd r hr, sub_apply, hΦt r hr]; simp
+  · rw [hGd r hr, sub_apply, hΦx r hr v]; simp
+
+/-- **[BDS02, Theorem 1 (i)], p. 1559**, `m ≥ 1`: on an open `Ω` normal w.r.t. the `e₀`-direction
+with `x₀*`, for `U` with harmonic coordinates and `h` smooth on `Ω̃` with `Δₓh(x) = ∂₀U(x₀*, x)`,
+`H(x₀, x) = ∫_{x₀*}^{x₀} U(t, x) dt − h(x)` is harmonic: `∂₀²H = ∂₀U`, and
+`ΔₓH = ∫ ΔₓU − Δₓh = −∫ ∂₀²U − ∂₀U(x₀*, ·) = −∂₀U`. -/
+theorem harmonicOnNhd_ckTimePotential (hm : 1 ≤ m) {Ω : Set (ℝ × EuclideanPoint m)}
+    (hΩ : IsOpen Ω) {x₀s : ℝ}
+    (hnormal : ∀ x ∈ Prod.snd '' Ω, IsPreconnected {t : ℝ | (t, x) ∈ Ω} ∧ (x₀s, x) ∈ Ω)
+    {U : ℝ × EuclideanPoint m → EuclideanCliffordAlgebra m}
+    (hU : HarmonicOnNhd (ckCoordinates U ∘ ckSpaceEquiv m) (ckSpaceEquiv m ⁻¹' Ω))
+    {h : EuclideanPoint m → EuclideanCliffordAlgebra m} (hh : CliffordSmoothOn h (Prod.snd '' Ω))
+    (hΔ : ∀ x ∈ Prod.snd '' Ω, smoothLaplacian h x = smoothCKTimeDerivative U (x₀s, x)) :
+    HarmonicOnNhd (ckCoordinates (fun p => (euclideanCliffordCoordinateEquiv m).symm
+        (∫ t in x₀s..p.1, ckCoordinates U (t, p.2)) - h p.2) ∘ ckSpaceEquiv m)
+      (ckSpaceEquiv m ⁻¹' Ω) := by
+  have hseg : ∀ p ∈ Ω, ∀ s ∈ uIcc x₀s p.1, (s, p.2) ∈ Ω := fun p hp s hs =>
+    mem_of_mem_uIcc_of_normal hnormal hp hs
+  have hΩ₂ : IsOpen (Prod.snd '' Ω) := isOpenMap_snd Ω hΩ
+  have hp₂ : ∀ p ∈ Ω, p.2 ∈ Prod.snd '' Ω := fun p hp => mem_image_of_mem _ hp
+  have hUlap := fun r (hr : r ∈ Ω) => fderiv_fderiv_ckCoordinates_laplacian_eq_zero hU hr
+  have hUs' := contDiffOn_ckCoordinates_of_harmonicOnNhd hm hU
+  obtain ⟨hGs, hGd0, hGdv⟩ := ckTimePotential_fderiv hΩ hseg hUs' hh
+  obtain ⟨G, hGdef⟩ : ∃ G, G = ckCoordinates (fun p => (euclideanCliffordCoordinateEquiv m).symm
+      (∫ t in x₀s..p.1, ckCoordinates U (t, p.2)) - h p.2) := ⟨_, rfl⟩
+  rw [← hGdef] at hGs hGd0 hGdv ⊢
+  obtain ⟨Uc, hUcdef⟩ : ∃ Uc, Uc = ckCoordinates U := ⟨_, rfl⟩
+  obtain ⟨hc, hhcdef⟩ : ∃ hc, hc = cliffordCoordinates h := ⟨_, rfl⟩
+  rw [← hUcdef] at hUlap hUs' hGd0 hGdv
+  rw [← hhcdef] at hGdv
+  have hUs : ContDiffOn ℝ ∞ Uc Ω := hUs'
+  have hhs : ContDiffOn ℝ ∞ hc (Prod.snd '' Ω) := by rw [hhcdef]; exact hh
+  -- the second derivatives of `U`
+  have hdUs : ContDiffOn ℝ ∞ (fderiv ℝ Uc) Ω := hUs.fderiv_of_isOpen hΩ (by simp)
+  have hUd2 : ∀ r ∈ Ω, HasFDerivAt (fderiv ℝ Uc) (fderiv ℝ (fderiv ℝ Uc) r) r := fun r hr =>
+    ((hdUs.contDiffAt (hΩ.mem_nhds hr)).differentiableAt (by simp)).hasFDerivAt
+  have hd2c : ContinuousOn (fderiv ℝ (fderiv ℝ Uc)) Ω :=
+    hdUs.continuousOn_fderiv_of_isOpen hΩ (by simp)
+  have hUjs : ∀ v : EuclideanPoint m, ContDiffOn ℝ ∞ (fun r => fderiv ℝ Uc r ((0 : ℝ), v)) Ω :=
+    fun v => (ContinuousLinearMap.apply ℝ (EuclideanCliffordCoordinates m)
+      ((0 : ℝ), v)).contDiff.comp_contDiffOn hdUs
+  -- the Laplacian at a point of `Ω`
+  have hΩ' : IsOpen (ckSpaceEquiv m ⁻¹' Ω) := hΩ.preimage (ckSpaceEquiv m).continuous
+  intro y hy
+  refine ⟨((hGs.contDiffAt (hΩ.mem_nhds hy)).comp y
+    (ckSpaceEquiv m).contDiff.contDiffAt).of_le (by norm_cast), ?_⟩
+  filter_upwards [hΩ'.mem_nhds hy] with z hz
+  rw [laplacian_comp_ckSpaceEquiv, Pi.zero_apply]
+  obtain ⟨q, hqz⟩ : ∃ q, q = ckSpaceEquiv m z := ⟨_, rfl⟩
+  rw [← hqz]
+  have hq : q ∈ Ω := hqz ▸ hz
+  have hdd : DifferentiableAt ℝ (fderiv ℝ G) q :=
+    ((hGs.contDiffAt (hΩ.mem_nhds hq)).fderiv_right (m := 1) (by norm_cast)).differentiableAt
+      (by simp)
+  have h00 : fderiv ℝ (fderiv ℝ G) q ((1 : ℝ), (0 : EuclideanPoint m))
+      ((1 : ℝ), (0 : EuclideanPoint m)) = fderiv ℝ Uc q ((1 : ℝ), (0 : EuclideanPoint m)) := by
+    have hev : (fun r => fderiv ℝ G r ((1 : ℝ), (0 : EuclideanPoint m)))
+        =ᶠ[𝓝 q] Uc := Filter.eventually_of_mem (hΩ.mem_nhds hq) hGd0
+    rw [fderiv_fderiv_apply_eq_fderiv hdd, hev.fderiv_eq]
+  have hhc2 : ContDiffAt ℝ ∞ hc q.2 := hhs.contDiffAt (hΩ₂.mem_nhds (hp₂ q hq))
+  have hdhc : DifferentiableAt ℝ (fderiv ℝ hc) q.2 :=
+    (hhc2.fderiv_right (m := 1) (by norm_cast)).differentiableAt (by simp)
+  have hjj : ∀ j, fderiv ℝ (fderiv ℝ G) q ((0 : ℝ), standardBasisVector j)
+      ((0 : ℝ), standardBasisVector j) =
+      (∫ s in x₀s..q.1, fderiv ℝ (fderiv ℝ Uc) (s, q.2) ((0 : ℝ), standardBasisVector j)
+        ((0 : ℝ), standardBasisVector j)) -
+        fderiv ℝ (fderiv ℝ hc) q.2 (standardBasisVector j) (standardBasisVector j) := fun j => by
+    obtain ⟨hPs, -, hPx⟩ := contDiffOn_intervalIntegral_ckTime hΩ hseg (hUjs (standardBasisVector j))
+    rw [fderiv_fderiv_apply_eq_fderiv hdd]
+    have hev : (fun r => fderiv ℝ G r ((0 : ℝ), standardBasisVector j)) =ᶠ[𝓝 q]
+        fun r => (∫ s in x₀s..r.1, fderiv ℝ Uc (s, r.2) ((0 : ℝ), standardBasisVector j)) -
+          fderiv ℝ hc r.2 (standardBasisVector j) :=
+      Filter.eventually_of_mem (hΩ.mem_nhds hq) fun r hr => hGdv r hr _
+    have hd1 : DifferentiableAt ℝ (fun r : ℝ × EuclideanPoint m =>
+        ∫ s in x₀s..r.1, fderiv ℝ Uc (s, r.2) ((0 : ℝ), standardBasisVector j)) q :=
+      (hPs.contDiffAt (hΩ.mem_nhds hq)).differentiableAt (by simp)
+    have hdh : HasFDerivAt (fun x => fderiv ℝ hc x (standardBasisVector j))
+        (fderiv ℝ (fun x => fderiv ℝ hc x (standardBasisVector j)) q.2) q.2 :=
+      (hdhc.clm_apply (differentiableAt_const _)).hasFDerivAt
+    have hd2 : HasFDerivAt (fun r : ℝ × EuclideanPoint m => fderiv ℝ hc r.2 (standardBasisVector j))
+        ((fderiv ℝ (fun x => fderiv ℝ hc x (standardBasisVector j)) q.2).comp
+          (ContinuousLinearMap.snd ℝ ℝ (EuclideanPoint m))) q :=
+      hdh.comp q hasFDerivAt_snd
+    rw [hev.fderiv_eq, fderiv_fun_sub hd1 hd2.differentiableAt, sub_apply, hPx q hq,
+      hd2.fderiv, ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_snd',
+      ← fderiv_fderiv_apply_eq_fderiv hdhc]
+    congr 1
+    refine intervalIntegral.integral_congr fun s hs => ?_
+    exact (fderiv_fderiv_apply_eq_fderiv (hUd2 _ (hseg q hq s hs)).differentiableAt _ _).symm
+  -- `∑ⱼ ∫ ∂ⱼ²U = −∫ ∂₀²U = ∂₀U(x₀*, x) − ∂₀U(x₀, x)`
+  have hcont : ∀ w v : ℝ × EuclideanPoint m,
+      ContinuousOn (fun s => fderiv ℝ (fderiv ℝ Uc) (s, q.2) w v) (uIcc x₀s q.1) := fun w v =>
+    ((hd2c.comp (continuous_id.prodMk continuous_const).continuousOn fun s hs => hseg q hq s hs).clm_apply
+      continuousOn_const).clm_apply continuousOn_const
+  have hsumint : ∑ j, (∫ s in x₀s..q.1, fderiv ℝ (fderiv ℝ Uc) (s, q.2)
+      ((0 : ℝ), standardBasisVector j) ((0 : ℝ), standardBasisVector j)) =
+      -(fderiv ℝ Uc q ((1 : ℝ), (0 : EuclideanPoint m)) -
+        fderiv ℝ Uc (x₀s, q.2) ((1 : ℝ), (0 : EuclideanPoint m))) := by
+    rw [← intervalIntegral.integral_finsetSum fun j _ => (hcont _ _).intervalIntegrable]
+    rw [intervalIntegral.integral_congr (g := fun s => -fderiv ℝ (fderiv ℝ Uc) (s, q.2)
+      ((1 : ℝ), (0 : EuclideanPoint m)) ((1 : ℝ), (0 : EuclideanPoint m))) fun s hs =>
+        eq_neg_of_add_eq_zero_right (hUlap _ (hseg q hq s hs)), intervalIntegral.integral_neg]
+    congr 1
+    have hd : ∀ s ∈ uIcc x₀s q.1, HasDerivAt (fun s => fderiv ℝ Uc (s, q.2) ((1 : ℝ), (0 : EuclideanPoint m)))
+        (fderiv ℝ (fderiv ℝ Uc) (s, q.2) ((1 : ℝ), (0 : EuclideanPoint m))
+          ((1 : ℝ), (0 : EuclideanPoint m))) s := fun s hs => by
+      have h1 := ((ContinuousLinearMap.apply ℝ (EuclideanCliffordCoordinates m)
+        ((1 : ℝ), (0 : EuclideanPoint m))).hasFDerivAt.comp _ (hUd2 _ (hseg q hq s hs))).comp_hasDerivAt s
+          ((hasDerivAt_id s).prodMk (hasDerivAt_const s q.2))
+      simpa [Function.comp_def] using h1
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd (hcont _ _).intervalIntegrable]
+  -- `Δₓh = ∂₀U(x₀*, ·)`
+  have h0q : ((x₀s, q.2) : ℝ × EuclideanPoint m) ∈ Ω := (hnormal q.2 (hp₂ q hq)).2
+  have hlaph : ∑ j, fderiv ℝ (fderiv ℝ hc) q.2 (standardBasisVector j) (standardBasisVector j) =
+      fderiv ℝ Uc (x₀s, q.2) ((1 : ℝ), (0 : EuclideanPoint m)) := by
+    have hdU : DifferentiableAt ℝ (ckCoordinates U) (x₀s, q.2) := by
+      rw [← hUcdef]; exact (hUs.contDiffAt (hΩ.mem_nhds h0q)).differentiableAt (by simp)
+    rw [hhcdef, ← euclideanCliffordCoordinateEquiv_smoothLaplacian_eq_sum_fderiv hΩ₂
+      (hh.cliffordContDiffOn 2) (hp₂ q hq), hΔ q.2 (hp₂ q hq),
+      euclideanCliffordCoordinateEquiv_smoothCKTimeDerivative hdU, hUcdef]
+  rw [h00, Finset.sum_congr rfl fun j _ => hjj j, Finset.sum_sub_distrib, hsumint, hlaph]
+  abel
+
+/-- **[BDS02, Theorem 1 (ii)–(iii)], p. 1559**, `m ≥ 1`: in the setting of
+`harmonicOnNhd_ckTimePotential`, `V = −DH` is harmonic and solves (7), since `∂₀DH = D∂₀H = DU`
+and `D²H = −ΔₓH = ∂₀²H = ∂₀U`; and `U + V = (∂₀ − D)H` is monogenic
+(`harmonicOnNhd_of_conjugateSystem`). -/
+theorem ckTimePotential_conjugate (hm : 1 ≤ m) {Ω : Set (ℝ × EuclideanPoint m)} (hΩ : IsOpen Ω)
+    {x₀s : ℝ} (hnormal : ∀ x ∈ Prod.snd '' Ω, IsPreconnected {t : ℝ | (t, x) ∈ Ω} ∧ (x₀s, x) ∈ Ω)
+    {U : ℝ × EuclideanPoint m → EuclideanCliffordAlgebra m}
+    (hU : HarmonicOnNhd (ckCoordinates U ∘ ckSpaceEquiv m) (ckSpaceEquiv m ⁻¹' Ω))
+    {h : EuclideanPoint m → EuclideanCliffordAlgebra m} (hh : CliffordSmoothOn h (Prod.snd '' Ω))
+    (hΔ : ∀ x ∈ Prod.snd '' Ω, smoothLaplacian h x = smoothCKTimeDerivative U (x₀s, x)) :
+    (HarmonicOnNhd (ckCoordinates (fun p => -smoothCKSpatialDirac (fun q =>
+        (euclideanCliffordCoordinateEquiv m).symm (∫ t in x₀s..q.1, ckCoordinates U (t, q.2)) -
+          h q.2) p) ∘ ckSpaceEquiv m) (ckSpaceEquiv m ⁻¹' Ω) ∧
+      ∀ p ∈ Ω,
+        smoothCKTimeDerivative (fun p => -smoothCKSpatialDirac (fun q =>
+          (euclideanCliffordCoordinateEquiv m).symm (∫ t in x₀s..q.1, ckCoordinates U (t, q.2)) -
+            h q.2) p) p + smoothCKSpatialDirac U p = 0 ∧
+        smoothCKSpatialDirac (fun p => -smoothCKSpatialDirac (fun q =>
+          (euclideanCliffordCoordinateEquiv m).symm (∫ t in x₀s..q.1, ckCoordinates U (t, q.2)) -
+            h q.2) p) p + smoothCKTimeDerivative U p = 0) ∧
+    (SmoothCKMonogenicOnNhd (fun p => U p + -smoothCKSpatialDirac (fun q =>
+        (euclideanCliffordCoordinateEquiv m).symm (∫ t in x₀s..q.1, ckCoordinates U (t, q.2)) -
+          h q.2) p) Ω ∧
+      ∀ p ∈ Ω, U p + -smoothCKSpatialDirac (fun q =>
+          (euclideanCliffordCoordinateEquiv m).symm (∫ t in x₀s..q.1, ckCoordinates U (t, q.2)) -
+            h q.2) p =
+        smoothCKConjugateDirac (fun q =>
+          (euclideanCliffordCoordinateEquiv m).symm (∫ t in x₀s..q.1, ckCoordinates U (t, q.2)) -
+            h q.2) p) := by
+  have hseg : ∀ p ∈ Ω, ∀ s ∈ uIcc x₀s p.1, (s, p.2) ∈ Ω := fun p hp s hs =>
+    mem_of_mem_uIcc_of_normal hnormal hp hs
+  have hHh := harmonicOnNhd_ckTimePotential hm hΩ hnormal hU hh hΔ
+  have hUs := contDiffOn_ckCoordinates_of_harmonicOnNhd hm hU
+  obtain ⟨hGs, hGd0, -⟩ := ckTimePotential_fderiv hΩ hseg hUs hh
+  obtain ⟨H, hHdef⟩ : ∃ H : ℝ × EuclideanPoint m → EuclideanCliffordAlgebra m,
+      H = fun p => (euclideanCliffordCoordinateEquiv m).symm
+        (∫ t in x₀s..p.1, ckCoordinates U (t, p.2)) - h p.2 := ⟨_, rfl⟩
+  rw [← hHdef] at hHh hGs hGd0 ⊢
+  have hHlap := fun r (hr : r ∈ Ω) => fderiv_fderiv_ckCoordinates_laplacian_eq_zero hHh hr
+  obtain ⟨V, hVdef⟩ : ∃ V : ℝ × EuclideanPoint m → EuclideanCliffordAlgebra m,
+      V = fun p => -smoothCKSpatialDirac H p := ⟨_, rfl⟩
+  rw [← hVdef]
+  obtain ⟨G, hGdef⟩ : ∃ G, G = ckCoordinates H := ⟨_, rfl⟩
+  obtain ⟨Uc, hUcdef⟩ : ∃ Uc, Uc = ckCoordinates U := ⟨_, rfl⟩
+  rw [← hGdef] at hGs hGd0 hHlap
+  rw [← hUcdef] at hGd0 hUs
+  have hdG : ∀ r ∈ Ω, DifferentiableAt ℝ G r := fun r hr =>
+    (hGs.contDiffAt (hΩ.mem_nhds hr)).differentiableAt (by simp)
+  have hdd : ∀ r ∈ Ω, DifferentiableAt ℝ (fderiv ℝ G) r := fun r hr =>
+    ((hGs.contDiffAt (hΩ.mem_nhds hr)).fderiv_right (m := 1) (by norm_cast)).differentiableAt
+      (by simp)
+  have hsymm : ∀ r ∈ Ω, IsSymmSndFDerivAt ℝ G r := fun r hr =>
+    (hGs.contDiffAt (hΩ.mem_nhds hr)).isSymmSndFDerivAt (by simp)
+  -- `D²G(r)(v, d₀) = ∂_v U`
+  have hd0 : ∀ r ∈ Ω, ∀ v : ℝ × EuclideanPoint m,
+      fderiv ℝ (fderiv ℝ G) r v ((1 : ℝ), (0 : EuclideanPoint m)) = fderiv ℝ Uc r v := fun r hr v => by
+    have hev : (fun r => fderiv ℝ G r ((1 : ℝ), (0 : EuclideanPoint m))) =ᶠ[𝓝 r] Uc :=
+      Filter.eventually_of_mem (hΩ.mem_nhds hr) hGd0
+    rw [fderiv_fderiv_apply_eq_fderiv (hdd r hr), hev.fderiv_eq]
+  -- the coordinates of `V` and their derivatives
+  have hVc : EqOn (ckCoordinates V) (fun r => -∑ j, cliffordCoordinateMulι j
+      (fderiv ℝ G r ((0 : ℝ), standardBasisVector j))) Ω := fun r hr => by
+    show euclideanCliffordCoordinateEquiv m (V r) = _
+    simp only [hVdef]
+    rw [map_neg, euclideanCliffordCoordinateEquiv_smoothCKSpatialDirac (hGdef ▸ hdG r hr), hGdef]
+  have hfd : ContDiffOn ℝ ∞ (fderiv ℝ G) Ω := hGs.fderiv_of_isOpen hΩ (by simp)
+  have hVs : ContDiffOn ℝ ∞ (ckCoordinates V) Ω := by
+    refine ContDiffOn.congr ?_ hVc
+    exact (ContDiffOn.sum fun j _ => (cliffordCoordinateMulι j).contDiff.comp_contDiffOn
+      ((ContinuousLinearMap.apply ℝ (EuclideanCliffordCoordinates m)
+        ((0 : ℝ), standardBasisVector j)).contDiff.comp_contDiffOn hfd)).neg
+  have hVd : ∀ r ∈ Ω, ∀ w, fderiv ℝ (ckCoordinates V) r w =
+      -∑ j, cliffordCoordinateMulι j (fderiv ℝ (fderiv ℝ G) r w ((0 : ℝ), standardBasisVector j)) :=
+    fun r hr w => by
+      have hS : HasFDerivAt (fderiv ℝ G) (fderiv ℝ (fderiv ℝ G) r) r := (hdd r hr).hasFDerivAt
+      have hap : ∀ v, HasFDerivAt (fun q => fderiv ℝ G q v)
+          ((ContinuousLinearMap.apply ℝ (EuclideanCliffordCoordinates m) v).comp
+            (fderiv ℝ (fderiv ℝ G) r)) r := fun v =>
+        (ContinuousLinearMap.apply ℝ (EuclideanCliffordCoordinates m) v).hasFDerivAt.comp r hS
+      have hsum : HasFDerivAt (fun r => -∑ j, cliffordCoordinateMulι j
+          (fderiv ℝ G r ((0 : ℝ), standardBasisVector j)))
+          (-∑ j, (cliffordCoordinateMulι j).comp ((ContinuousLinearMap.apply ℝ
+            (EuclideanCliffordCoordinates m) ((0 : ℝ), standardBasisVector j)).comp
+              (fderiv ℝ (fderiv ℝ G) r))) r :=
+        (HasFDerivAt.fun_sum fun j (_ : j ∈ Finset.univ) =>
+          (cliffordCoordinateMulι j).hasFDerivAt.comp r (hap ((0 : ℝ), standardBasisVector j))).neg
+      have hev : ckCoordinates V =ᶠ[𝓝 r] fun r => -∑ j, cliffordCoordinateMulι j
+          (fderiv ℝ G r ((0 : ℝ), standardBasisVector j)) :=
+        Filter.eventually_of_mem (hΩ.mem_nhds hr) hVc
+      rw [hev.fderiv_eq, hsum.fderiv]
+      simp
+  have hdV : ∀ r ∈ Ω, DifferentiableAt ℝ (ckCoordinates V) r := fun r hr =>
+    (hVs.contDiffAt (hΩ.mem_nhds hr)).differentiableAt (by simp)
+  have hdU : ∀ r ∈ Ω, DifferentiableAt ℝ (ckCoordinates U) r := fun r hr => by
+    rw [← hUcdef]; exact (hUs.contDiffAt (hΩ.mem_nhds hr)).differentiableAt (by simp)
+  have h7 : ∀ p ∈ Ω, smoothCKTimeDerivative V p + smoothCKSpatialDirac U p = 0 ∧
+      smoothCKSpatialDirac V p + smoothCKTimeDerivative U p = 0 := fun p hp => by
+    constructor
+    · apply (euclideanCliffordCoordinateEquiv m).injective
+      rw [map_add, map_zero, euclideanCliffordCoordinateEquiv_smoothCKTimeDerivative (hdV p hp),
+        hVd p hp, euclideanCliffordCoordinateEquiv_smoothCKSpatialDirac (hdU p hp), ← hUcdef,
+        neg_add_eq_zero]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [(hsymm p hp).eq, hd0 p hp]
+    · apply (euclideanCliffordCoordinateEquiv m).injective
+      rw [map_add, map_zero, euclideanCliffordCoordinateEquiv_smoothCKSpatialDirac (hdV p hp),
+        euclideanCliffordCoordinateEquiv_smoothCKTimeDerivative (hdU p hp), ← hUcdef]
+      simp only [hVd p hp, map_neg, map_sum, Finset.sum_neg_distrib]
+      rw [sum_sum_cliffordCoordinateMulι_of_symm
+        (fun k j => fderiv ℝ (fderiv ℝ G) p ((0 : ℝ), standardBasisVector k)
+          ((0 : ℝ), standardBasisVector j)) (fun j k => (hsymm p hp).eq _ _), neg_neg,
+        ← hd0 p hp]
+      rw [add_comm]
+      exact hHlap p hp
+  obtain ⟨-, hVh, hmono⟩ := harmonicOnNhd_of_conjugateSystem hΩ (hUcdef ▸ hUs) hVs h7
+  refine ⟨⟨hVh, h7⟩, by simpa only [hVdef] using hmono, fun p hp => ?_⟩
+  have hT : smoothCKTimeDerivative H p = U p := by
+    apply (euclideanCliffordCoordinateEquiv m).injective
+    rw [euclideanCliffordCoordinateEquiv_smoothCKTimeDerivative (hGdef ▸ hdG p hp), ← hGdef,
+      hGd0 p hp, hUcdef]
+    rfl
+  rw [smoothCKConjugateDirac, hT, sub_eq_add_neg]
+
+/-- **[BDS02, Corollary 1], p. 1560**, `m ≥ 1`: for `u` real and harmonic on an open `Ω` normal
+w.r.t. the `e₀`-direction with `x₀*`, and `h` real and smooth on `Ω̃` with
+`Δₓh(x) = ∂₀u(x₀*, x)`, `H = ∫_{x₀*}^{x₀} u − h` is real and harmonic, `V = −DH` is a vector at every
+point, harmonic and conjugate to `u`, and `(∂₀ − D)H` is monogenic: Theorem 1 for `U = u`, `D` of a
+real function being a vector (`euclideanCliffordCoordinateEquiv_smoothDirac_smul_one`). -/
+theorem ckTimePotential_real (hm : 1 ≤ m) {Ω : Set (ℝ × EuclideanPoint m)} (hΩ : IsOpen Ω)
+    {x₀s : ℝ} (hnormal : ∀ x ∈ Prod.snd '' Ω, IsPreconnected {t : ℝ | (t, x) ∈ Ω} ∧ (x₀s, x) ∈ Ω)
+    {u : ℝ × EuclideanPoint m → ℝ}
+    (hu : HarmonicOnNhd (ckCoordinates (fun p => u p • (1 : EuclideanCliffordAlgebra m)) ∘
+      ckSpaceEquiv m) (ckSpaceEquiv m ⁻¹' Ω))
+    {h : EuclideanPoint m → ℝ} (hh : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) h (Prod.snd '' Ω))
+    (hΔ : ∀ x ∈ Prod.snd '' Ω, smoothLaplacian (fun y => h y • (1 : EuclideanCliffordAlgebra m)) x =
+      smoothCKTimeDerivative (fun q => u q • (1 : EuclideanCliffordAlgebra m)) (x₀s, x)) :
+    HarmonicOnNhd (ckCoordinates (fun p => ((∫ t in x₀s..p.1, u (t, p.2)) - h p.2) •
+        (1 : EuclideanCliffordAlgebra m)) ∘ ckSpaceEquiv m) (ckSpaceEquiv m ⁻¹' Ω) ∧
+    (∀ p ∈ Ω, ∀ s : Finset (Fin m), s.card ≠ 1 →
+      euclideanCliffordCoordinateEquiv m (-smoothCKSpatialDirac (fun q =>
+        ((∫ t in x₀s..q.1, u (t, q.2)) - h q.2) • (1 : EuclideanCliffordAlgebra m)) p) s = 0) ∧
+    HarmonicOnNhd (ckCoordinates (fun p => -smoothCKSpatialDirac (fun q =>
+        ((∫ t in x₀s..q.1, u (t, q.2)) - h q.2) • (1 : EuclideanCliffordAlgebra m)) p) ∘
+      ckSpaceEquiv m) (ckSpaceEquiv m ⁻¹' Ω) ∧
+    (∀ p ∈ Ω,
+      smoothCKTimeDerivative (fun p => -smoothCKSpatialDirac (fun q =>
+          ((∫ t in x₀s..q.1, u (t, q.2)) - h q.2) • (1 : EuclideanCliffordAlgebra m)) p) p +
+          smoothCKSpatialDirac (fun q => u q • (1 : EuclideanCliffordAlgebra m)) p = 0 ∧
+        smoothCKSpatialDirac (fun p => -smoothCKSpatialDirac (fun q =>
+          ((∫ t in x₀s..q.1, u (t, q.2)) - h q.2) • (1 : EuclideanCliffordAlgebra m)) p) p +
+          smoothCKTimeDerivative (fun q => u q • (1 : EuclideanCliffordAlgebra m)) p = 0) ∧
+    SmoothCKMonogenicOnNhd (smoothCKConjugateDirac (fun q =>
+        ((∫ t in x₀s..q.1, u (t, q.2)) - h q.2) • (1 : EuclideanCliffordAlgebra m))) Ω := by
+  have hvec : ∀ p ∈ Ω, ∀ s : Finset (Fin m), s.card ≠ 1 →
+      euclideanCliffordCoordinateEquiv m (-smoothCKSpatialDirac (fun q =>
+        ((∫ t in x₀s..q.1, u (t, q.2)) - h q.2) • (1 : EuclideanCliffordAlgebra m)) p) s = 0 :=
+    fun p _ s hs => by
+      rw [map_neg, Pi.neg_apply, show smoothCKSpatialDirac (fun q =>
+          ((∫ t in x₀s..q.1, u (t, q.2)) - h q.2) • (1 : EuclideanCliffordAlgebra m)) p =
+        smoothDirac (fun x => ((∫ t in x₀s..p.1, u (t, x)) - h x) •
+          (1 : EuclideanCliffordAlgebra m)) p.2 from rfl,
+        euclideanCliffordCoordinateEquiv_smoothDirac_smul_one _ _ hs, neg_zero]
+  have hh' : CliffordSmoothOn (fun y => h y • (1 : EuclideanCliffordAlgebra m)) (Prod.snd '' Ω) := by
+    have hc : cliffordCoordinates (fun y => h y • (1 : EuclideanCliffordAlgebra m)) =
+        fun y => h y • euclideanCliffordCoordinateEquiv m 1 := by
+      funext y; simp [cliffordCoordinates_apply]
+    rw [cliffordSmoothOn_iff, hc]
+    exact hh.smul contDiffOn_const
+  have hHeq : (fun p : ℝ × EuclideanPoint m => ((∫ t in x₀s..p.1, u (t, p.2)) - h p.2) •
+      (1 : EuclideanCliffordAlgebra m)) = fun p => (euclideanCliffordCoordinateEquiv m).symm
+        (∫ t in x₀s..p.1, ckCoordinates (fun q => u q • (1 : EuclideanCliffordAlgebra m)) (t, p.2)) -
+          h p.2 • (1 : EuclideanCliffordAlgebra m) := by
+    funext p
+    simp only [ckCoordinates, map_smul, intervalIntegral.integral_smul_const,
+      LinearEquiv.symm_apply_apply, sub_smul]
+  have hH := harmonicOnNhd_ckTimePotential hm hΩ hnormal hu hh' hΔ
+  obtain ⟨hV, -⟩ := ckTimePotential_conjugate hm hΩ hnormal hu hh' hΔ
+  rw [← hHeq] at hH hV
+  exact ⟨hH, hvec, hV.1, hV.2,
+    smoothCKMonogenicOnNhd_smoothCKConjugateDirac (by omega) hΩ hH⟩
+
+end Potential
 
 end CliffordAnalysis

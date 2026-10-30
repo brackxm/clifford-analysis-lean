@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.SphereYDirac
-import CliffordAnalysis.Spherical.PolyaxialSignLaurent
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.SphereYDirac
+public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialSignLaurent
 
 /-!
 # `∂_x f_k` stays of degree `k` on the spheres `{(ρω, y)}`
@@ -40,6 +42,8 @@ it, `D(k) ∂_x f = ∂_x f_k`, and for `f` monogenic, `D f_k = ∂_x f_k + (∂
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.HarmonicProjection
-import CliffordAnalysis.Polynomial.HomogeneousDirac
+module
+
+public import CliffordAnalysis.Polynomial.HarmonicProjection
+public import CliffordAnalysis.Polynomial.HomogeneousDirac
 
 /-!
 # The right Clifford-module structure on monogenic polynomials
@@ -43,6 +45,8 @@ on the left-monogenic spaces, and unqualified "monogenic" continues to mean left
 `f Dᵣ = ∑ᵢ (∂ᵢ f) eᵢ`, in `Polynomial/RightDirac.lean`, together with the reversion duality and
 a right Fischer decomposition.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

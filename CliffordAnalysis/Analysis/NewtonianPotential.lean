@@ -3,8 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
-import CliffordAnalysis.Analysis.MaximumPrinciple
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
+public import CliffordAnalysis.Analysis.MaximumPrinciple
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-!
 # The Newtonian potential and the comparison on punctured balls
@@ -27,6 +31,8 @@ offered to mathlib as they stand (`plan.md` §4, M2).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

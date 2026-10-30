@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Monogenic
-import CliffordAnalysis.Smooth.PolynomialRealization
-import Mathlib.Analysis.Calculus.Deriv.Shift
+module
+
+public import CliffordAnalysis.Polynomial.Monogenic
+public import CliffordAnalysis.Smooth.PolynomialRealization
+public import Mathlib.Analysis.Calculus.Deriv.Shift
 
 /-!
 # The smooth Euclidean Dirac operator
@@ -20,6 +22,8 @@ The main theorem of this file states that polynomial realization intertwines the
 and smooth Dirac operators.  Consequently every polynomial monogenic becomes an honest
 smooth monogenic function.  `D` commutes with translations (`smoothDirac_comp_add`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

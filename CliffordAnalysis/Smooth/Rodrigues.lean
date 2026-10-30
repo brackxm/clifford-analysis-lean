@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.CauchyKernel
-import CliffordAnalysis.Smooth.Position
-import CliffordAnalysis.Polynomial.CliffordHermite
+module
+
+public import CliffordAnalysis.Smooth.CauchyKernel
+public import CliffordAnalysis.Smooth.Position
+public import CliffordAnalysis.Polynomial.CliffordHermite
 
 /-!
 # Rodrigues' formula for the Clifford–Hermite polynomials
@@ -29,6 +31,8 @@ layer:
 
 So the algebraic definition there and the source's exponential one agree.
 -/
+
+@[expose] public section
 
 noncomputable section
 

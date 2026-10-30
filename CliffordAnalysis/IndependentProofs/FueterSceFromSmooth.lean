@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Axial.RealizationIntertwining
+module
+
+public import CliffordAnalysis.Axial.RealizationIntertwining
 
 /-!
 # Fueter–Sce and Sommen on polynomials, from the smooth theorems
@@ -17,6 +19,8 @@ holomorphic `zᵏ` (`ckRealize_ckPosition_pow`), the smooth theorems of `Axial/F
 `Axial/Sommen.lean` apply to it, and the realization is injective and intertwines the operators
 (`ckRealize_injective`, `smoothCKDirac_ckRealize`, `smoothCKLaplacian_iterate_ckRealize`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

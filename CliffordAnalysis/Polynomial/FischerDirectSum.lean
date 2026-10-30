@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Algebra.InternalDirectSum
-import CliffordAnalysis.Polynomial.MonogenicDimension
-import Mathlib.LinearAlgebra.DFinsupp
+module
+
+public import CliffordAnalysis.Algebra.InternalDirectSum
+public import CliffordAnalysis.Polynomial.MonogenicDimension
+public import Mathlib.LinearAlgebra.DFinsupp
 
 /-!
 # The Clifford Fischer decomposition as an internal direct sum
@@ -48,6 +50,8 @@ The pieces are **real** submodules, matching `homogeneousMonogenicSubmodule`, wh
 `Submodule ℝ` because `ker polynomialDiracLinearMap` is: the Dirac operator is only real-linear,
 since it multiplies by the generators `eᵢ` on the left.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

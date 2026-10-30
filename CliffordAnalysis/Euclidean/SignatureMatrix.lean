@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.SignatureClifford
-import Mathlib.Algebra.CharP.Invertible
-import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
-import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
+module
+
+public import CliffordAnalysis.Euclidean.SignatureClifford
+public import Mathlib.Algebra.CharP.Invertible
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
+public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
 
 /-!
 # Matrix models of the low-dimensional `ℝ_{p,q}`
@@ -36,6 +38,8 @@ from the reduction theorem, its generators being Kronecker products of Pauli mat
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

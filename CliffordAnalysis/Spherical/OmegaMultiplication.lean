@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.HilbertSumActions
+module
+
+public import CliffordAnalysis.Spherical.HilbertSumActions
 
 /-!
 # Multiplication by `ω` on `L²(S^{n−1}; Cl_{0,n})` and `Q(k) = −Ω P(k) Ω`
@@ -45,6 +47,8 @@ integrability and `‖Ω f‖ = ‖f‖`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

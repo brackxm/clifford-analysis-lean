@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.RealizationIntertwining
-import CliffordAnalysis.CK.PositionPowerExtension
-import CliffordAnalysis.Spherical.Orthogonality
+module
+
+public import CliffordAnalysis.Axial.RealizationIntertwining
+public import CliffordAnalysis.CK.PositionPowerExtension
+public import CliffordAnalysis.Spherical.Orthogonality
 
 /-!
 # Orthogonality of the CK-monogenic Fischer pieces
@@ -42,6 +44,8 @@ dimension `n + 1` makes the Gaussian pairing a positive multiple of the pairing 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.CauchyTransform
+module
+
+public import CliffordAnalysis.Harmonic.CauchyTransform
 
 /-!
 # `D f = g` and Poisson's equation
@@ -36,6 +38,8 @@ of monogenic functions, monogenic by `monogenicOn_tsum`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

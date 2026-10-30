@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.Moments
-import CliffordAnalysis.Spherical.RadialIntegrability
-import Mathlib.Algebra.MvPolynomial.Monad
+module
+
+public import CliffordAnalysis.Spherical.Moments
+public import CliffordAnalysis.Spherical.RadialIntegrability
+public import Mathlib.Algebra.MvPolynomial.Monad
 
 /-!
 # The mean-value property at any centre and over balls
@@ -57,6 +59,8 @@ Checked on the page image; no error found.  The harmonic cases are classical.
 
 Harmonic and monogenic functions that are not polynomials.
 -/
+
+@[expose] public section
 
 noncomputable section
 

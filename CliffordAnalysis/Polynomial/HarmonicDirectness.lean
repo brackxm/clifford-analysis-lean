@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.HarmonicSplitting
+module
+
+public import CliffordAnalysis.Polynomial.HarmonicSplitting
 
 /-!
 # Directness of the harmonic/radial splitting
@@ -12,6 +14,8 @@ import CliffordAnalysis.Polynomial.HarmonicSplitting
 The harmonic and radial summands intersect trivially, so the splitting of the
 previous file is a direct sum decomposition of the homogeneous submodule.
 -/
+
+@[expose] public section
 
 noncomputable section
 

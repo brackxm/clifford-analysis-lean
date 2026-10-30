@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.FueterSeriesCoefficients
-import CliffordAnalysis.GeneralizedPower.Kelvin
-import CliffordAnalysis.Harmonic.LaurentKernel
+module
+
+public import CliffordAnalysis.FunctionTheory.FueterSeriesCoefficients
+public import CliffordAnalysis.GeneralizedPower.Kelvin
+public import CliffordAnalysis.Harmonic.LaurentKernel
 
 /-!
 # The Cauchy kernel expanded in Fueter polynomials and its derivatives
@@ -58,6 +60,8 @@ The remaining assertions of 11.4.2–11.4.3, the expansion (11.8) through `K_{k,
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

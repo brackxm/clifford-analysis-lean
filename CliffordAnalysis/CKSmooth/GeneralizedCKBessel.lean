@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.GeneralizedCKAxisSeries
-import CliffordAnalysis.Spherical.HermiteNorm
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import CliffordAnalysis.CKSmooth.GeneralizedCKAxisSeries
+public import CliffordAnalysis.Spherical.HermiteNorm
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
 # The Bessel closed form of the generalized CK extension
@@ -52,6 +54,8 @@ converge) is not developed beyond the extension: summability is that of the seri
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

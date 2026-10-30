@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Scalar.HarmonicDimension
-import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
+module
+
+public import CliffordAnalysis.Scalar.HarmonicDimension
+public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 
 /-!
 # An explicit basis of the homogeneous harmonic polynomials
@@ -36,6 +38,8 @@ harmonic polynomial (`scalarHarmonicProjection_of_mem`).
 Independence and count give a basis (`basisOfLinearIndependentOfCardEqFinrank'`); no division
 algorithm by `|x|²` is formalized, and spanning is not proved directly.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -210,7 +214,7 @@ def homogeneousExponentRemoveSq (hn : 0 < n) (k : ℕ) :
       rw [Finsupp.single_le_iff]
       omega
     exact Subtype.ext (Subtype.ext (tsub_add_cancel_of_le hle))
-  right_inv β := Subtype.ext (add_tsub_cancel_right _ _)
+  right_inv β := Subtype.ext (add_tsub_cancel_right β.1 (Finsupp.single ⟨0, hn⟩ 2))
 
 /-- **The count**: there are exactly `dim H_k` chosen exponents. -/
 theorem natCard_scalarHarmonicBasisIndex (hn : 0 < n) (k : ℕ) :

@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.Centre
-import CliffordAnalysis.FunctionTheory.FueterCombinationSums
-import CliffordAnalysis.AnalyticFunctional.SphericalKernelGegenbauer
+module
+
+public import CliffordAnalysis.Euclidean.Centre
+public import CliffordAnalysis.FunctionTheory.FueterCombinationSums
+public import CliffordAnalysis.AnalyticFunctional.SphericalKernelGegenbauer
 
 /-!
 # The expansions (13.2) and (13.4) of the spherical kernel
@@ -81,6 +83,8 @@ normal convergence is not stated here (in one variable at a time,
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import Mathlib.Algebra.DirectSum.Module
-import Mathlib.Algebra.Module.Submodule.Map
+module
+
+public import Mathlib.Algebra.DirectSum.Module
+public import Mathlib.Algebra.Module.Submodule.Map
 
 /-!
 # Internal direct sums inside a submodule
@@ -25,6 +27,8 @@ so that the two Fischer files can state `DirectSum.IsInternal` without repeating
 Also here, for the regrouped Fischer decompositions: grouping an independent finite family along
 the fibres of a map keeps it independent in a modular lattice (`iSupIndep.iSup_fiber`).
 -/
+
+@[expose] public section
 
 namespace CliffordAnalysis
 

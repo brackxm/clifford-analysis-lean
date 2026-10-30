@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.ConjugatePotential
-import CliffordAnalysis.Euclidean.MonomialProduct
-import Mathlib.RingTheory.MvPolynomial.EulerIdentity
+module
+
+public import CliffordAnalysis.CK.ConjugatePotential
+public import CliffordAnalysis.Euclidean.MonomialProduct
+public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 
 /-!
 # The Riesz system and harmonic potentials
@@ -52,6 +54,8 @@ Polynomials.  The dimension count [Del07, (2.1)] and the bases of [Del07, Theore
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -525,5 +529,20 @@ theorem solidHarmonicEquivParavectorMonogenic_apply (k : ℕ)
   rw [solidHarmonicEquivParavectorMonogenic, LinearEquiv.ofBijective_apply,
     LinearMap.restrict_apply]
   exact ckConjugateDiracScalarLinearMap_apply _
+
+/-- **[Del07, Lemma 2.1], p. 1052**: every paravector-valued homogeneous monogenic polynomial `F` of
+degree `k` is `D̄ H` for a unique solid harmonic `H` of degree `k + 1`. -/
+theorem existsUnique_ckConjugateDirac_eq {k : ℕ} {F : CKPolynomial n}
+    (hF : F ∈ paravectorMonogenicSubmodule n k) :
+    ∃! H, H ∈ solidHarmonicSubmodule n (k + 1) ∧
+      ckConjugateDirac (CKPolynomial.ofMvPolynomial H) = F := by
+  refine ⟨((solidHarmonicEquivParavectorMonogenic n k).symm ⟨F, hF⟩ :
+    MvPolynomial (Option (Fin n)) ℝ), ⟨Submodule.coe_mem _, ?_⟩, ?_⟩
+  · rw [← solidHarmonicEquivParavectorMonogenic_apply, LinearEquiv.apply_symm_apply]
+  · rintro H ⟨hH, hD⟩
+    refine congrArg Subtype.val ((solidHarmonicEquivParavectorMonogenic n k).injective
+      (a₁ := ⟨H, hH⟩) (Subtype.ext ?_))
+    rw [LinearEquiv.apply_symm_apply, solidHarmonicEquivParavectorMonogenic_apply]
+    exact hD
 
 end CliffordAnalysis

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Hardy.BoundaryValuePrimitives
-import CliffordAnalysis.Analysis.PrimitiveGrowth
+module
+
+public import CliffordAnalysis.Hardy.BoundaryValuePrimitives
+public import CliffordAnalysis.Analysis.PrimitiveGrowth
 
 /-!
 # Iterated primitives of monogenic functions of slow growth at `x₀ = 0`
@@ -37,6 +39,8 @@ itself (`∂⁺f = ∂₀^{l₀} f_{l₀}(0, ·)` in `𝒟*_{(l)}`) is not forma
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

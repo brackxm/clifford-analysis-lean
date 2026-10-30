@@ -4,12 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Gegenbauer.Completeness
-import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-import Mathlib.RingTheory.Polynomial.Chebyshev
-import Mathlib.Order.Interval.Set.Infinite
+module
+
+public import CliffordAnalysis.Gegenbauer.Completeness
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.RingTheory.Polynomial.Chebyshev
+public import Mathlib.Order.Interval.Set.Infinite
 
 /-!
 # Rodrigues' formulas for the Gegenbauer polynomials
@@ -88,6 +90,8 @@ printed.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

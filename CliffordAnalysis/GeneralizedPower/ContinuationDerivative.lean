@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.Continuation
+module
+
+public import CliffordAnalysis.GeneralizedPower.Continuation
 
 /-!
 # The derivatives of the continuations off the axis
@@ -19,6 +21,8 @@ between any continuations `G_I`, `G_O` of the powers:
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

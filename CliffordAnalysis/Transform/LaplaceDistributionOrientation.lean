@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.LaplaceDistributionMonogenic
-import CliffordAnalysis.Transform.LaplaceEstimates
+module
+
+public import CliffordAnalysis.Transform.LaplaceDistributionMonogenic
+public import CliffordAnalysis.Transform.LaplaceEstimates
 
 /-!
 # The orientation of a tempered distribution
@@ -63,6 +65,8 @@ proved directly:
 See the reference key in `references.md`.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open MeasureTheory Set Filter Topology
@@ -113,7 +117,7 @@ theorem contDiffAt_orientationOp {u : EuclideanPoint n → EuclideanCliffordCoor
     (hu : ContDiff ℝ ∞ u) {t : EuclideanPoint n} (ht : t ≠ 0) :
     ContDiffAt ℝ ∞ (orientationOp u) t := by
   have hs : ContDiff ℝ ∞ fun t : EuclideanPoint n => ∑ j, t j • u (reflectBefore j t) :=
-    ContDiff.sum fun j _ => (contDiff_apply ℝ ℝ j).smul (hu.comp (contDiff_coordReflect _))
+    ContDiff.sum fun j _ => (contDiff_apply ℝ (fun _ => ℝ) j).smul (hu.comp (contDiff_coordReflect _))
   exact ((contDiffAt_euclideanAbs ht).inv (euclideanAbs_ne_zero ht)).smul hs.contDiffAt
 
 /-- `β P₊u` is smooth for `u` smooth and `β` a smooth cut-off vanishing near the origin. -/

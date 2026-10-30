@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Algebra.CliffordSpinSwap
-import CliffordAnalysis.Euclidean.SignatureEven
+module
+
+public import CliffordAnalysis.Algebra.CliffordSpinSwap
+public import CliffordAnalysis.Euclidean.SignatureEven
 
 /-!
 # `Spin(p, q) ≅ Spin(q, p)`
@@ -26,6 +28,8 @@ source, restricted to `Spin` through `spinSignedEquivNeg` and `spinSignedEquivOf
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open CliffordAlgebra
 

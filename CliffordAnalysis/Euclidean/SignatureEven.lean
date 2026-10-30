@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.SignatureClifford
-import CliffordAnalysis.Euclidean.Centre
+module
+
+public import CliffordAnalysis.Euclidean.SignatureClifford
+public import CliffordAnalysis.Euclidean.Centre
 
 /-!
 # The even subalgebra of `ℝ_{p,q}`
@@ -27,6 +29,8 @@ generator is the first one of the negative (resp. the positive) block, through m
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.AppellPolynomial
+module
+
+public import CliffordAnalysis.Axial.AppellPolynomial
 
 /-!
 # A misprint in the Appell polynomials of DDG23
@@ -22,6 +24,8 @@ monogenic polynomial that is `x₀` on the axis (`ckAxialSum_eq_ckAppellPolynomi
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

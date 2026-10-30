@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.SphereSupBound
-import CliffordAnalysis.GeneralizedTaylor.Existence
-import CliffordAnalysis.GeneralizedTaylor.LaurentSeriesAxisComplement
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.SphereSupBound
+public import CliffordAnalysis.GeneralizedTaylor.Existence
+public import CliffordAnalysis.GeneralizedTaylor.LaurentSeriesAxisComplement
 
 /-!
 # The space of degree `k` on `S^{a−1}` is `M⁺(a, k) ⊕ ω M⁺(a, k)`
@@ -36,6 +38,8 @@ polynomials of `x` alone, the source's `M⁺(a, k; Cl_{0,a+b})`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

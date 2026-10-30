@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.Series
-import CliffordAnalysis.Spherical.GeneralizedTaylor
-import CliffordAnalysis.Harmonic.HarmonicRegularity
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.Series
+public import CliffordAnalysis.Spherical.GeneralizedTaylor
+public import CliffordAnalysis.Harmonic.HarmonicRegularity
 
 /-!
 # The generalized Taylor coefficients of a monogenic function on a ball
@@ -48,6 +50,8 @@ Values are compared through their coordinates.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -352,7 +356,7 @@ theorem tendsto_iteratedDeriv_blockScale_partialSum (k j : ℕ) {z : EuclideanPo
   have hG : (fun x => ∑ d ∈ Finset.range N, F d x) = cliffordPolynomialRealize (a + b) G := by
     funext x; simp [F, G, map_sum]
   have hGs : ContDiff ℝ ∞ (fun v => cliffordCoordinatesL2 (cliffordPolynomialRealize (a + b) G) v s) :=
-    (contDiff_apply ℝ ℝ s).comp ((cliffordPolynomialRealize_smooth G).comp e.contDiff)
+    (contDiff_apply ℝ (fun _ => ℝ) s).comp ((cliffordPolynomialRealize_smooth G).comp e.contDiff)
   have h := iteratedDeriv_line_eqOn isOpen_univ hGs.contDiffOn v₀ w isOpen_univ
     (fun _ _ => trivial) j (Set.mem_univ 0)
   simp only [zero_smul, add_zero] at h

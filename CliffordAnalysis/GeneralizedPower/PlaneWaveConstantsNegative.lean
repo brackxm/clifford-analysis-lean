@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWaveNegative
-import CliffordAnalysis.GeneralizedPower.PlaneWaveGamma
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveNegative
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveGamma
 
 /-!
 # The plane-wave constants for `α > −1`
@@ -36,6 +38,8 @@ forms and Gamma quotients of the constants `λ_k(Re t^α)`, `λ_{k+1}(Im t^α)`
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

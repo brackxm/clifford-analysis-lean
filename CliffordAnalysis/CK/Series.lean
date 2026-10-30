@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.ScalarMul
-import CliffordAnalysis.Polynomial.DiracIterate
+module
+
+public import CliffordAnalysis.CK.ScalarMul
+public import CliffordAnalysis.Polynomial.DiracIterate
 
 /-!
 # Finite polynomial Cauchy–Kovalevskaya series
@@ -19,6 +21,8 @@ so mathematically `c_j = (-1)^j/j!`.  This recursion makes the cancellation
 between the distinguished derivative of the `(j+1)`st summand and the spatial
 Dirac derivative of the `j`th summand explicit.
 -/
+
+@[expose] public section
 
 noncomputable section
 

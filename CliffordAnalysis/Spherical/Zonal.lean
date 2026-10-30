@@ -4,12 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.HilbertSum
-import CliffordAnalysis.Spherical.Rotation
-import CliffordAnalysis.Gegenbauer.Basic
-import CliffordAnalysis.Scalar.HarmonicDimension
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
-import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
+module
+
+public import CliffordAnalysis.Spherical.HilbertSum
+public import CliffordAnalysis.Spherical.Spin.Rotation
+public import CliffordAnalysis.Gegenbauer.Basic
+public import CliffordAnalysis.Scalar.HarmonicDimension
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
+public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
+public import Mathlib.Analysis.InnerProductSpace.Dual
 
 /-!
 # Zonal harmonics and the addition theorem
@@ -101,6 +104,8 @@ eigenvalue [BDS82, 11.1.3] is `Spherical/LaplaceBeltrami.lean`, on polynomials; 
 derivative formulas of [BDS82, 11.1.2] are `Gegenbauer/Rodrigues.lean`.  The kernels of the spherical
 monogenics are `Spherical/MonogenicKernel.lean`.  The `n = 2` case of [BDS82, 11.1.2] is `ZonalCircle.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

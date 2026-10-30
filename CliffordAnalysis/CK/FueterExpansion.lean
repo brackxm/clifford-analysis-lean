@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.RightEquivalence
+module
+
+public import CliffordAnalysis.CK.RightEquivalence
 
 /-!
 # The Fueter expansion with coefficients on the right
@@ -47,6 +49,8 @@ ambient product `V_α` of `CK/Symmetrized.lean`; this file says nothing about th
 restates the expansion below in terms of `V_α`, which is then the classical Fueter expansion
 verbatim.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

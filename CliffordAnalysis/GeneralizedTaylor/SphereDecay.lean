@@ -3,7 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.SphereXCommute
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.SphereXCommute
+public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 
 /-!
 # `Γ_x` on the spheres `{(ρω, y)}` and the decay of `D(k)`
@@ -37,6 +40,8 @@ here.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

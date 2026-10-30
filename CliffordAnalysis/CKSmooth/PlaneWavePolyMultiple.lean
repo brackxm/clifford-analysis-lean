@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.PlaneWavePolySeries
-import Mathlib.Data.Nat.Choose.Multinomial
+module
+
+public import CliffordAnalysis.CKSmooth.PlaneWavePolySeries
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 /-!
 # Series in powers of `p(x, t)` as multiple power series
@@ -24,6 +26,8 @@ multi-indices by their sum (`piAntidiagSigmaEquiv`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

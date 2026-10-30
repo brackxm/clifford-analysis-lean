@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.AngularSpectrum
-import CliffordAnalysis.Polynomial.OperatorRelations
-import CliffordAnalysis.Spherical.Rotation
+module
+
+public import CliffordAnalysis.Polynomial.AngularSpectrum
+public import CliffordAnalysis.Polynomial.OperatorRelations
+public import CliffordAnalysis.Spherical.Spin.Rotation
 
 /-!
 # The Laplace–Beltrami operator on polynomials
@@ -79,6 +81,8 @@ Two misprints, neither affecting a stated result: the last line of the computati
 both have `1/r²`), and the prose of [BDS82, 11.1.3] gives the eigenvalue as `(−k)(k + m + 1)`,
 against the displayed `(−k)(k + m − 1)`.  See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

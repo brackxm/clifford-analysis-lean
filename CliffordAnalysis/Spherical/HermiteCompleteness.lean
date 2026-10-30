@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Analysis.DiagonalOperator
-import CliffordAnalysis.Smooth.GaussianDensity
-import CliffordAnalysis.Spherical.HilbertSum
-import CliffordAnalysis.Spherical.SphericalDirac
+module
+
+public import CliffordAnalysis.Analysis.DiagonalOperator
+public import CliffordAnalysis.Smooth.GaussianDensity
+public import CliffordAnalysis.Spherical.HilbertSum
+public import CliffordAnalysis.Spherical.SphericalDirac
 
 /-!
 # Completeness of the Clifford–Hermite polynomials
@@ -44,6 +46,8 @@ real Hilbert space of the scalar part.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

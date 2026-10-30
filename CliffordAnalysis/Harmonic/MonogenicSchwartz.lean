@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Harmonic.MonogenicModule
+module
+
+public import CliffordAnalysis.Harmonic.MonogenicModule
 
 /-!
 # The Schwartz property of `Harm(Ω; Cl_{0,n})` and `M(Ω)`, and the left module of right monogenic
@@ -66,6 +68,8 @@ completeness are given; its Montel and Schwartz properties are not restated.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.AnalyticCoefficient
-import CliffordAnalysis.GeneralizedTaylor.BasisExpansion
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.AnalyticCoefficient
+public import CliffordAnalysis.GeneralizedTaylor.BasisExpansion
 
 /-!
 # The generalized Taylor functions as generalized CK extensions
@@ -39,6 +41,8 @@ coordinates.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Euclidean.Dirac
-import CliffordAnalysis.Operators.DiracSquare
+module
+
+public import CliffordAnalysis.Euclidean.Dirac
+public import CliffordAnalysis.Euclidean.FrameDiracSquare
 
 /-!
 # The Euclidean Dirac-square identity
@@ -13,6 +15,8 @@ import CliffordAnalysis.Operators.DiracSquare
 This file states the abstract identity `D² = -Δ` through the standard Euclidean Dirac and
 Laplacian API on `Fin n → ℝ`.
 -/
+
+@[expose] public section
 
 namespace CliffordAnalysis
 

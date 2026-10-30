@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.RightDirac
+module
+
+public import CliffordAnalysis.Polynomial.RightDirac
 
 /-!
 # Two-sided monogenic polynomials
@@ -31,6 +33,8 @@ spaces.  The difference from the one-sided theory is real: `Examples/TwoSided.le
 left monogenic one.  The point of this file is to replace "definable but undeveloped" by a
 definition with its invariances, so that later work has a fixed name to attach to.
 -/
+
+@[expose] public section
 
 noncomputable section
 

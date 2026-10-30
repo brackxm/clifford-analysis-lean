@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Euclidean.Basis
-import CliffordAnalysis.Polynomial.MonogenicDimension
-import Mathlib.RingTheory.TensorProduct.Maps
+module
+
+public import CliffordAnalysis.Euclidean.Basis
+public import CliffordAnalysis.Polynomial.MonogenicDimension
+public import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # Constructing bases of `M⁺(m; s)`: the dimension count and the plane
@@ -25,7 +27,7 @@ to the cases `m = 1` and `m = 2`. This file proves two pieces of it.
   (`sum_multichoose_mul_multichoose`, a Vandermonde identity, `sum_antidiagonal_multichoose`);
   counted over `ℝ` with values in `Cl_{0,m}`, `Cl_{0,m₁}` and `Cl_{0,m₂}`, the identity holds as
   stated, since `2^m = 2^{m₁} 2^{m₂}` (`finrank_homogeneousMonogenic_add_eq_sum`). Lemma 4.1 for
-  the space `M⁺_{(k,ℓ)}` itself is `Spherical/SeparatelyMonogenicDimension.lean`.
+  the space `M⁺_{(k,ℓ)}` itself is `Spherical/Polyaxial/SeparatelyMonogenicDimension.lean`.
 * **The plane** [DSS92, II.4 (II), p. 264]: with `z₁ = x₂ + x₁ e₁e₂` (`planeVariable`),
   `z₁ = (−x₂e₂ + x₁e₁) e₂` (`planeVariable_eq`), each `z₁^ℓ a` is homogeneous monogenic of degree
   `ℓ` (`planeVariable_pow_mul_mem`), and every element of `M⁺(2; ℓ)` is `z₁^ℓ a` for exactly one
@@ -46,11 +48,13 @@ here: `x₁, x₂, e₁, e₂` are `X 0, X 1, e₀, e₁`. The polynomial `z₁^
 (Lemmas 4.3–4.4, pp. 256–262) for codegree at most `3` and the polar form of `z₁^ℓ` are
 `Polynomial/SeparatelyMonogenic.lean` (every codegree in `SeparatelyMonogenicJacobi`); the
 orthogonality of Theorem 4.5 (p. 262) for different `(k, ℓ)` is
-`Spherical/SeparatelyMonogenicBasis.lean`; nor is the orthogonality of `{z₁^ℓ}` on `S¹`, which for
+`Spherical/Polyaxial/SeparatelyMonogenicBasis.lean`; nor is the orthogonality of `{z₁^ℓ}` on `S¹`, which for
 distinct degrees is that of spherical monogenics of distinct degrees.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Gegenbauer
-import CliffordAnalysis.CK.HarmonicScalarPart
-import CliffordAnalysis.Polynomial.Almansi
+module
+
+public import CliffordAnalysis.CK.Gegenbauer
+public import CliffordAnalysis.CK.HarmonicScalarPart
+public import CliffordAnalysis.Polynomial.Almansi
 
 /-!
 # Paravector-valued conjugate harmonics
@@ -33,6 +35,8 @@ For `n = 0` it fails, as the scalar statement does (`not_exists_paravector_conju
 * applied to the [BDS82, 8.6] lift of `U`, the scalar part `h = [Φ]₀` is harmonic, since `Φ` is,
   and `∂₀ h = [F]₀ = U`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

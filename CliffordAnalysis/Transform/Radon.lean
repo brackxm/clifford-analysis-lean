@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.RadonKernel
-import CliffordAnalysis.Hardy.CauchyTransform
+module
+
+public import CliffordAnalysis.CKSmooth.RadonKernel
+public import CliffordAnalysis.Hardy.CauchyTransform
 
 /-!
 # The generalized Radon transform of a density
@@ -31,6 +33,8 @@ characterization of the image of `𝒫` (33.11–33.13) are not formalized; the 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

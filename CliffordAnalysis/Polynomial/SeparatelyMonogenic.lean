@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.BasisConstruction
-import CliffordAnalysis.Polynomial.HomogeneousComponent
-import CliffordAnalysis.Polynomial.Polyaxial
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+module
+
+public import CliffordAnalysis.Polynomial.BasisConstruction
+public import CliffordAnalysis.Polynomial.HomogeneousComponent
+public import CliffordAnalysis.Polynomial.Polyaxial
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # The spaces `M⁺_{(k,ℓ)}`, the first members of Theorem 4.5, and the polar form of `z₁^ℓ`
@@ -59,13 +61,15 @@ The factor `S_{s,k,ℓ}` multiplies on the left, as in Theorem 4.5, and is state
 `M⁺_{(k,ℓ)}`, p. 263); the source's `Γ(0, m)`-valuedness hypothesis is not needed for these
 memberships. Lemma 4.4 for every codegree is `Polynomial/SeparatelyMonogenicJacobi`, the
 orthogonality and completeness of Theorem 4.5 and Lemma 4.3
-`Spherical/SeparatelyMonogenicBasis.lean`. The exponential `e^{−e₁e₂θ}` is written as
+`Spherical/Polyaxial/SeparatelyMonogenicBasis.lean`. The exponential `e^{−e₁e₂θ}` is written as
 `cos θ − e₁e₂ sin θ`, its value since `(e₁e₂)² = −1`; the source leaves `θ` unnamed, and the formula
 holds with `x₁ = r cos θ`, `x₂ = r sin θ`. As in `Polynomial/BasisConstruction.lean`, the source's
 `x₁, x₂, e₁, e₂` of the plane are `X 0`, `X 1`, `e₀`, `e₁`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -303,6 +307,36 @@ theorem polynomialDirac_codegreeThree_printed (hST : Disjoint S T) (hcov : S ∪
     hDS, hDT, hES, hET, map_zero, neg_zero]
   push_cast
   module
+
+/-- **The printed Lemma 4.4 (ii) with `n = 1` fails** ([DSS92, II.4, Lemma 4.4 (ii), p. 260;
+Theorem 4.5, p. 262]): for `m₁ ≥ 1` and `f ∈ M⁺_{(k,ℓ)}`, `f ≠ 0`, the printed `S_{s,k,ℓ} f`,
+`s = k + ℓ + 3`, is not in `M⁺(m; s)`: `∂_{x_S}²` of what `∂ₓ` leaves
+(`polynomialDirac_codegreeThree_printed`) is `4(2k + m₁ + 2)(2ℓ + m₂ + 1)(2k + m₁) f ≠ 0`. -/
+theorem codegreeThree_printed_not_mem (hST : Disjoint S T) (hcov : S ∪ T = univ)
+    (hS : S.Nonempty) (hf : f ∈ separatelyMonogenicSubmodule S T k l) (hf0 : f ≠ 0) {s : ℕ}
+    (hs : s = k + l + 3) :
+    ((l : ℝ) - k - S.card + 1 - s) • blockPosition T
+          (((l : ℝ) + T.card / 2) • blockRadiusSqMul S f -
+            ((k : ℝ) + S.card / 2 + 1) • blockRadiusSqMul T f) -
+        ((k : ℝ) - l - T.card + 1 - s) • blockPosition S
+          (((l : ℝ) + T.card / 2 + 1) • blockRadiusSqMul S f -
+            ((k : ℝ) + S.card / 2) • blockRadiusSqMul T f) ∉
+      homogeneousMonogenicSubmodule n s := by
+  intro hmem
+  have hD := ((mem_homogeneousMonogenicSubmodule _).mp hmem).2
+  rw [PolynomialMonogenic, polynomialDirac_codegreeThree_printed hST hcov hf hs] at hD
+  have h2 := congrArg (fun g => blockDirac S (blockDirac S g)) hD
+  obtain ⟨hDS, -, hES, -⟩ := mem_separatelyMonogenicSubmodule.mp hf
+  simp only [blockRadiusSq_eq] at h2
+  simp only [map_add, map_sub, map_neg, map_smul, map_zero, blockDirac_blockPosition_self,
+    blockDirac_blockPosition_of_disjoint hST, blockEuler_blockPosition_self,
+    blockEuler_blockPosition_comm hST, hDS, hES, neg_zero] at h2
+  have h3 : (4 * (2 * k + S.card + 2) * (2 * l + T.card + 1) * (2 * k + S.card) : ℝ) • f = 0 := by
+    rw [← h2]
+    module
+  have hc : (0 : ℝ) < S.card := by exact_mod_cast hS.card_pos
+  refine hf0 ((smul_eq_zero.mp h3).resolve_left (ne_of_gt ?_))
+  positivity
 
 end Members
 

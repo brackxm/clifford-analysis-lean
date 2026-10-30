@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Euclidean.Basis
-import CliffordAnalysis.Polynomial.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Basis
-import Mathlib.RingTheory.MvPolynomial.Basic
+module
+
+public import CliffordAnalysis.Euclidean.Basis
+public import CliffordAnalysis.Polynomial.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Basis
+public import Mathlib.RingTheory.MvPolynomial.Basic
 
 /-!
 # Explicit monomial bases of Clifford-valued polynomials
@@ -23,6 +25,8 @@ Nothing here mentions the Cauchy–Kovalevskaya extension.  The CK layer
 transports this basis through the linear CK equivalence in
 `CliffordAnalysis.CK.Basis`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.RadialPowerResidueLaplacianIterate
+module
+
+public import CliffordAnalysis.Spherical.RadialPowerResidueLaplacianIterate
 
 /-!
 # `Δ^j(y_k φ) = y_k Δ^jφ + 2j ∂_k Δ^{j−1}φ`
@@ -31,6 +33,8 @@ identity of the test functions behind it, coordinate by coordinate, for `φ` of 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -125,7 +129,7 @@ theorem coordDeriv_coord_mul {ψ : EuclideanPoint m → ℝ} (hψ : ContDiff ℝ
 /-- `Δ(y_k ψ) = y_k Δψ + 2 ∂_k ψ`. -/
 theorem hessianTrace_coord_mul {ψ : EuclideanPoint m → ℝ} (hψ : ContDiff ℝ ∞ ψ) (k : Fin m) :
     hessianTrace (fun y => y k * ψ y) = fun y => y k * hessianTrace ψ y + 2 * coordDeriv k ψ y := by
-  have hc : ContDiff ℝ ∞ fun y : EuclideanPoint m => y k := contDiff_apply ℝ ℝ k
+  have hc : ContDiff ℝ ∞ fun y : EuclideanPoint m => y k := contDiff_apply ℝ (fun _ => ℝ) k
   rw [hessianTrace_eq_sum_coordDeriv (hc.mul hψ), hessianTrace_eq_sum_coordDeriv hψ]
   funext y
   have hi : ∀ i, coordDeriv i (coordDeriv i fun y => y k * ψ y) y =
@@ -159,7 +163,7 @@ theorem hessianTrace_iterate_coord_mul {φ : EuclideanPoint m → ℝ} (hφ : Co
     simp only [zero_add, Function.iterate_one, Function.iterate_zero, id_eq,
       hessianTrace_coord_mul hφ k, Nat.cast_one, mul_one]
   | j + 1 => by
-    have hc : ContDiff ℝ ∞ fun y : EuclideanPoint m => y k := contDiff_apply ℝ ℝ k
+    have hc : ContDiff ℝ ∞ fun y : EuclideanPoint m => y k := contDiff_apply ℝ (fun _ => ℝ) k
     have hA := contDiff_hessianTrace_iterate hφ (j + 1)
     have hB := contDiff_coordDeriv (contDiff_hessianTrace_iterate hφ j) k
     rw [Function.iterate_succ_apply', hessianTrace_iterate_coord_mul hφ k j,

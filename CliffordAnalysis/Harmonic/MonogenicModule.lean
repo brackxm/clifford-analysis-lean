@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Harmonic.MonogenicFrechet
-import CliffordAnalysis.Smooth.RightDirac
+module
+
+public import CliffordAnalysis.Harmonic.MonogenicFrechet
+public import CliffordAnalysis.Smooth.RightDirac
 
 /-!
 # The right Clifford module of monogenic functions, and Montel's theorem as an equivalence
@@ -48,6 +50,8 @@ compact subset of `Ω` — the boundedness of every seminorm `sup_K ‖·‖` �
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

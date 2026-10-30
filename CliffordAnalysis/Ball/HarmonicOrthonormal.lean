@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Ball.CliffordGegenbauerOrthogonality
-import CliffordAnalysis.Polynomial.HarmonicScalarPart
-import CliffordAnalysis.Spherical.SpinInvariantPolynomial
+module
+
+public import CliffordAnalysis.Ball.CliffordGegenbauerOrthogonality
+public import CliffordAnalysis.Polynomial.HarmonicScalarPart
+public import CliffordAnalysis.Spherical.Spin.SpinInvariantPolynomial
 
 /-!
 # Orthonormal solid harmonics and their gradients on the unit ball
@@ -33,6 +35,8 @@ With `n = m + 1` and `d = k + 1` the source prints the factors `√(2k + m + 1) 
 `cliffordScalarCoord_gegenbauerInner_zero_printed_dirac`). The basis property, which the source
 takes from its reference [15], and (iii) are in `Ball/HarmonicOrthonormalBasis.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -257,5 +261,35 @@ theorem cliffordScalarCoord_gegenbauerInner_zero_printed_dirac (hn : 0 < n) {d :
     cliffordScalarCoord_gegenbauerInner_zero_polynomialDirac hn hd hs hs, h1,
     Real.mul_self_sqrt hpos]
   field_simp
+
+/-- **[Del07, Remark 7 (i)] as printed fails**: the printed `√(n + 2d − 2) s` has squared norm
+`(n + 2d − 2)/(n + 2d) ≠ 1` (`cliffordScalarCoord_gegenbauerInner_zero_printed_harmonic`). -/
+theorem cliffordScalarCoord_gegenbauerInner_zero_printed_harmonic_ne_one (hn : 0 < n) {d : ℕ}
+    {s : MvPolynomial (Fin n) ℝ} (hs : s.IsHomogeneous d)
+    (h1 : sphereScalarInner (sphereRestrict n (CliffordPolynomial.ofMvPolynomial s))
+      (sphereRestrict n (CliffordPolynomial.ofMvPolynomial s)) = 1) (hd : 1 ≤ d) :
+    cliffordScalarCoord n (gegenbauerInner 0
+      (Real.sqrt ((n : ℝ) + 2 * d - 2) • CliffordPolynomial.ofMvPolynomial s)
+      (Real.sqrt ((n : ℝ) + 2 * d - 2) • CliffordPolynomial.ofMvPolynomial s)) ≠ 1 := by
+  rw [cliffordScalarCoord_gegenbauerInner_zero_printed_harmonic hn hs h1 hd]
+  have : (0 : ℝ) < n + 2 * d := by positivity
+  rw [ne_eq, div_eq_one_iff_eq this.ne']
+  linarith
+
+/-- **[Del07, Remark 7 (ii)] as printed fails** for `n ≥ 2`: the printed `√((n + 2d − 2)/d) D s`
+has squared norm `n + 2d − 2 ≠ 1` (`cliffordScalarCoord_gegenbauerInner_zero_printed_dirac`). -/
+theorem cliffordScalarCoord_gegenbauerInner_zero_printed_dirac_ne_one (hn : 2 ≤ n) {d : ℕ}
+    (hd : 1 ≤ d) {s : MvPolynomial (Fin n) ℝ} (hs : s ∈ scalarHarmonicSubmodule n d)
+    (h1 : sphereScalarInner (sphereRestrict n (CliffordPolynomial.ofMvPolynomial s))
+      (sphereRestrict n (CliffordPolynomial.ofMvPolynomial s)) = 1) :
+    cliffordScalarCoord n (gegenbauerInner 0
+      (Real.sqrt (((n : ℝ) + 2 * d - 2) / d) •
+        polynomialDirac (CliffordPolynomial.ofMvPolynomial s))
+      (Real.sqrt (((n : ℝ) + 2 * d - 2) / d) •
+        polynomialDirac (CliffordPolynomial.ofMvPolynomial s))) ≠ 1 := by
+  rw [cliffordScalarCoord_gegenbauerInner_zero_printed_dirac (by omega) hd hs h1]
+  have : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have : (1 : ℝ) ≤ d := by exact_mod_cast hd
+  intro h; linarith
 
 end CliffordAnalysis

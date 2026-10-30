@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.IndependentProofs.Polarization.FueterPairPrelude
+module
+
+public import CliffordAnalysis.IndependentProofs.Polarization.FueterPairPrelude
 
 /-!
 # Pair contexts for general Fueter words
@@ -30,6 +32,8 @@ expansion of `ckDirac` on an ordered word; that is done in
 `IndependentProofs/Polarization/DiracExpansion.lean`, as
 `ckDirac_ckFueterSymmetrizedSum_eq_ckFueterPairContextsSum`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

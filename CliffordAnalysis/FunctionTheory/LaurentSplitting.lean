@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.LaurentAnnulus
-import CliffordAnalysis.AnalyticFunctional.SphericalTransformSeries
-import CliffordAnalysis.Harmonic.DerivativeConvergence
-import CliffordAnalysis.Harmonic.SphericalExpansion
+module
+
+public import CliffordAnalysis.FunctionTheory.LaurentAnnulus
+public import CliffordAnalysis.AnalyticFunctional.SphericalTransformSeries
+public import CliffordAnalysis.Harmonic.DerivativeConvergence
+public import CliffordAnalysis.Harmonic.SphericalExpansion
 
 /-!
 # The Laurent parts in an annulus, and the adjoint
@@ -29,6 +31,8 @@ With the splitting, the weighted sum of `exists_hasSum_adjoint`, a variant of th
 `1/R₂ < |u| < 1/R₁` without further hypotheses (`exists_hasSum_adjoint_annulus`); the source's
 `f̃` itself is `(I* f)‾` (`AnalyticFunctional/SphericalTransformAdjoint.lean`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

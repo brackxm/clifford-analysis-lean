@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.Polar
+module
+
+public import CliffordAnalysis.Spherical.Polar
 
 /-!
 # Radial integrability on balls, and local integrability of `|x|^s`
@@ -31,6 +33,8 @@ range `s > −n` where `r^{n−1+s}` is integrable at `0`.
 The powers are real powers, so at `x = 0` the value is mathlib's `0 ^ s` (`0` for `s ≠ 0`,
 `1` for `s = 0`); a single point is a null set for `n ≥ 1`, so this is immaterial.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.Orthogonality
-import CliffordAnalysis.Spherical.OuterMonogenic
+module
+
+public import CliffordAnalysis.Spherical.Orthogonality
+public import CliffordAnalysis.Spherical.OuterMonogenic
 
 /-!
 # Parseval and the monogenic Hilbert sum on `S^{n−1}`
@@ -73,6 +75,8 @@ The Clifford-valued polarized identity, the `Spin` and `O(n)` actions on `L²(σ
 `Γ` on `L²(σ; Cl_{0,n})` and its spectral decomposition are `Spherical/SphericalDiracL2.lean`;
 [DSS92, III.2.2, Theorem 2.2.3 (ii)] is `Axial/CKFischerOrthogonality.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

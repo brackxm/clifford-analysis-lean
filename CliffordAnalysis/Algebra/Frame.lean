@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import Mathlib.Basic.Real.Basic
-import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
 
 /-!
 # Clifford frames
@@ -25,6 +27,8 @@ The sign convention `eₐ² = −1` and the anticommutation of distinct generato
 [BDS10, §2], [BCRS89, p. 299], [DSS92, II.0.1.2, p. 134] and [BDS82, 1.10, p. 7]; all
 verified. See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 namespace CliffordAnalysis
 

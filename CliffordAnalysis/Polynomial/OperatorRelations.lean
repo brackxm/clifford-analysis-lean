@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.RadiusSquared
+module
+
+public import CliffordAnalysis.Polynomial.RadiusSquared
 
 /-!
 # Polynomial Dirac–Euler–position operator relations
@@ -28,6 +30,8 @@ Together with the previously proved `D² = -Δ` and
 `D X + X D = -2 E - n`, these give the convention-stable M3 polynomial
 operator algebra used by the later Fischer and CK layers.
 -/
+
+@[expose] public section
 
 noncomputable section
 

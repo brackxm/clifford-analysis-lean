@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Scalar.PseudoHarmonicFischer
-import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-import Mathlib.RingTheory.Flat.Basic
-import Mathlib.RingTheory.Flat.Equalizer
+module
+
+public import CliffordAnalysis.Scalar.PseudoHarmonicFischer
+public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.Flat.Equalizer
 
 /-!
 # The pseudo-monogenic decompositions and the inverses of `Δ̃` and `D̃`
@@ -70,6 +72,8 @@ expansion.  The Laplacian case is Fischer's theorem for the signed form `q = T r
   inverts `D̃`, as `ID` inverts `D` in (a): the statement proved is `D̃ ğ₁ = f`.
 * §5 (b) is stated for real polynomials, the setting of `Δ̃` in `Scalar/PseudoHarmonicFischer.lean`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators TensorProduct
 
@@ -737,6 +741,24 @@ theorem existsUnique_pseudoDirac_eq (hβ : ∀ i, β i ≠ 0) (hn : 0 < n)
   have h0 := pseudoPosition_mul_eq_zero_of_pseudoDirac_eq_zero hβ hn
     (q := q' - q) (by rw [mul_sub, map_sub, hq', hq, sub_self])
   rwa [mul_sub, sub_eq_zero] at h0
+
+/-- **The printed §5 (c) fails** [BCRS89, §5, (c), p. 302]: for `f = 1`, of degree `m = 0`, no
+polynomial `g̃₁ = x g̃₁'` of degree `m + 1 = 1` has `Δ̃ g̃₁ = f`, as printed: `Δ̃` kills every
+polynomial of degree `1`. -/
+theorem not_exists_pseudoLaplacian_eq_one_printed (hβ : ∀ i, β i ≠ 0) :
+    ¬ ∃ g ∈ pseudoHomogeneous β (0 + 1), (∃ g', g = pseudoPosition β * g') ∧
+      LinearMap.lTensor _ (pseudoLaplacian β) g = 1 := by
+  rintro ⟨g, hg, -, hΔ⟩
+  have h0 : LinearMap.lTensor _ (pseudoLaplacian β) g = 0 := by
+    clear hΔ
+    induction hg using pseudoHomogeneous_induction with
+    | htmul a p hp => rw [LinearMap.lTensor_tmul, pseudoLaplacian_eq_zero_of_lt hβ hp (by omega),
+        TensorProduct.tmul_zero]
+    | hadd f g _ _ hf hg => rw [map_add, hf, hg, add_zero]
+  have := Algebra.TensorProduct.includeRight_injective (A := CliffordAlgebra (pseudoQuadraticForm β))
+    (B := MvPolynomial (Fin n) ℝ) (algebraMap ℝ _).injective
+    (a₁ := 1) (a₂ := 0) (by rw [map_one, map_zero, ← hΔ, h0])
+  exact one_ne_zero this
 
 /-! ### The pseudo-polymonogenic decompositions (c) and (d) -/
 

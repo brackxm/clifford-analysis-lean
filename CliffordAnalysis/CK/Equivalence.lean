@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Uniqueness
+module
+
+public import CliffordAnalysis.CK.Uniqueness
 
 /-!
 # Polynomial Cauchy–Kovalevskaya equivalence
@@ -19,6 +21,8 @@ an ordinary equivalence at this stage: linearity of the canonical extension is
 a separate structural result and is not needed for the existence/uniqueness
 bijection.
 -/
+
+@[expose] public section
 
 noncomputable section
 

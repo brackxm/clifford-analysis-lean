@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.IndependentProofs.Polarization.FueterPairContexts
-import Mathlib.Data.List.Zip
+module
+
+public import CliffordAnalysis.IndependentProofs.Polarization.FueterPairContexts
+public import Mathlib.Data.List.Zip
 
 /-!
 # Swap closure of the permutation-context list
@@ -20,6 +22,8 @@ is duplicate-free, closure upgrades to the `List.Perm` invariant
 position-labelled words, and `IndependentProofs/Polarization/FueterContextRelabel.lean` descends
 the result to arbitrary words, repeated letters included.
 -/
+
+@[expose] public section
 
 noncomputable section
 

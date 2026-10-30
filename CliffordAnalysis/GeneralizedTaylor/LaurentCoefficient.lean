@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.Integral
+module
+
+public import CliffordAnalysis.GeneralizedPower.Integral
 
 /-!
 # The generalized Laurent coefficients of the generalized Cauchy kernels
@@ -65,6 +67,8 @@ For `n = 1`, `k = 0` the `f¹` limit is a principal value, in general not `0` (`
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

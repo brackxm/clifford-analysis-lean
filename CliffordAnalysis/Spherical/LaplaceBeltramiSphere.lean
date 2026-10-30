@@ -4,9 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.Dirichlet
-import CliffordAnalysis.Spherical.LaplaceBeltrami
-import CliffordAnalysis.Spherical.Orthogonality
+module
+
+public import CliffordAnalysis.Spherical.Dirichlet
+public import CliffordAnalysis.Spherical.LaplaceBeltrami
+public import CliffordAnalysis.Spherical.Orthogonality
+public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 /-!
 # The Laplace–Beltrami operator on the sphere
@@ -63,6 +66,8 @@ identification uses `2 ≤ n`, where `k ↦ k(k + n − 2)` is injective.  For `
 the splitting `Δ = ∂_r² + ((n − 1)/r) ∂_r + r⁻² Δ_S` defining `Δ_S` as an operator in the
 angular variables [DSS92, II.0.1.4, eq. (0.15), p. 139], with `m + 1 = n`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CK.Algebra
-import CliffordAnalysis.CK.RepeatedProduct
-import CliffordAnalysis.CK.RightModule
+module
+
+public import CliffordAnalysis.CK.Algebra
+public import CliffordAnalysis.CK.RepeatedProduct
+public import CliffordAnalysis.CK.RightModule
 
 /-!
 # The CK product in the book's Fueter polynomials
@@ -47,6 +49,8 @@ The remark cited here as 14.14 is printed as "14.4 Remark" on p. 114, between 14
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

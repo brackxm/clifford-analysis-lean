@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.LaplaceConverseSchwartz
-import CliffordAnalysis.Transform.FourierRight
+module
+
+public import CliffordAnalysis.Transform.LaplaceConverseSchwartz
+public import CliffordAnalysis.Transform.FourierRight
 
 /-!
 # The generalized Laplace transform of functions: boundary values, uniqueness, splitting
@@ -79,6 +81,8 @@ of 31.13 are `Transform/LaplaceSplitConverse.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

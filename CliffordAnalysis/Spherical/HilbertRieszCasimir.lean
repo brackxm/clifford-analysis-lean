@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.HilbertRiesz
-import CliffordAnalysis.Spherical.Casimir
+module
+
+public import CliffordAnalysis.Spherical.HilbertRiesz
+public import CliffordAnalysis.Spherical.Casimir
 
 /-!
 # The Hilbert–Riesz transform and the square roots of the Casimir operators
@@ -35,6 +37,8 @@ on `L²(S^{n−1}; Cl_{0,n})`: the Hilbert–Riesz transform `H = Π₋ − Π�
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

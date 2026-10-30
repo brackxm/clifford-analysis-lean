@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.RealMatrix
-import CliffordAnalysis.Euclidean.Quaternion
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+module
+
+public import CliffordAnalysis.Euclidean.RealMatrix
+public import CliffordAnalysis.Euclidean.Quaternion
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # `Cl_{0,5} ≅ ℂ(4)`, `Cl_{0,7} ≅ ℝ(8) × ℝ(8)`: the table of `Cl_{0,n}`, `n ≤ 8`
@@ -27,6 +29,8 @@ to `n = 8`, and periodicity (`cliffordPeriodicityMatrixEquiv`) gives
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

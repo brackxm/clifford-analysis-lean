@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Scalar.FischerKernel
-import Mathlib.LinearAlgebra.Matrix.SchurComplement
-import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-import Mathlib.Tactic.LinearCombination
+module
+
+public import CliffordAnalysis.Scalar.FischerKernel
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Fischer's kernels: the properties α–γ, products of kernels, (73) and the unit kernel
@@ -55,6 +57,8 @@ the isobaric reciprocal polar processes of Satz 25 (pp. 60–61).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

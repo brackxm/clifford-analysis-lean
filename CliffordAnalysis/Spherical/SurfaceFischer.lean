@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.HilbertSum
+module
+
+public import CliffordAnalysis.Spherical.HilbertSum
 
 /-!
 # Surface spherical harmonics as inner plus outer surface spherical monogenics
@@ -16,6 +18,8 @@ surface inner spherical monogenic of order `k + 1` and a surface outer spherical
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 namespace CliffordAnalysis
 

@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
-import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
-import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
-import Mathlib.LinearAlgebra.CliffordAlgebra.Inversion
-import Mathlib.LinearAlgebra.CliffordAlgebra.Star
+module
+
+public import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
+public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Inversion
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
 
 /-!
 # The Lipschitz group of a quadratic module
@@ -40,6 +42,8 @@ set of their products.  That the two agree follows from the Cartan–Dieudonné 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

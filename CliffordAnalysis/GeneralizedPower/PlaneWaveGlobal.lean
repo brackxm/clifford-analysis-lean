@@ -3,14 +3,16 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.GeneralizedCKCauchyPlaneWave
-import CliffordAnalysis.GeneralizedPower.FueterSceGlobal
-import CliffordAnalysis.FunctionTheory.CKPrimitive
+module
+
+public import CliffordAnalysis.GeneralizedPower.GeneralizedCKCauchyPlaneWave
+public import CliffordAnalysis.GeneralizedPower.FueterSceGlobal
+public import CliffordAnalysis.FunctionTheory.CKPrimitive
 
 /-!
 # Plane wave decompositions on whole domains
 
-[DDG23, Remark 5.5, p. 16; Theorem 5.3, p. 15]; [Som88, Corollary 1, p. 111]; [DSS92, III.4.1,
+[DDG23, Remark 5.5, p. 16; Theorem 5.3, p. 16]; [Som88, Corollary 1, p. 111]; [DSS92, III.4.1,
 (4.5), p. 338; III.4.3, (4.8), p. 341]; [Som88, Theorem 2, p. 108]. The plane wave decompositions of
 `GeneralizedPower/GeneralizedCKCauchyPlaneWave.lean` and
 `GeneralizedPower/GeneralizedCKMonomialPlaneWave.lean`, proved there near each axis point, hold on
@@ -38,7 +40,12 @@ axis point. The plane-wave side is monogenic as an integral over the sphere of m
   identity `D p^{α+1} = (α + 1) t p^α` behind [Som88, Theorem 2], whose recurrences
   `D C_{α+1} = (α + 1) S_α` and `D S_{α+1} = −(α + 1) C_α` follow for real `α`
   (`smoothCKSpatialDirac_planeWaveIntegral_cpow`,
-  `smoothCKSpatialDirac_planeWaveIntegral_cpow_sphereMulWeight`).
+  `smoothCKSpatialDirac_planeWaveIntegral_cpow_sphereMulWeight`). The second is [DSS92, III.4.3,
+  (4.16)]'s second recurrence `C^±_α = −(α + 1)⁻¹ ∂ₓ S^±_{α+1}`, printed without the minus sign; as
+  printed it fails at `α = 0`, `P₀ = 1`, where `C_0(1) = σ(S^{n−1})` and the scalar parts differ
+  (`planeWaveIntegral_cpow_zero_ne_printedRecurrence`). On the axis, against `1`, the integrals
+  reduce to integrals of `ψ_ω(f(i t))` (`cliffordScalarCoord_planeWaveIntegral_one_axis`,
+  `planeWaveIntegral_sphereMulWeight_one_axis`).
 * The generalized CK extension of `Re f|_ℝ`, `f` holomorphic on a disc `|z − c| < R` about a
   real `c`, continues from `|x₀ − c| + |x| < R` to the whole ball `(x₀ − c)² + |x|² < R²` as
   `σ⁻¹ ∫ ψ_ω(f(x₀ − i⟨x, ω⟩)) dσ(ω)` (`smoothCKMonogenicOnNhd_integral_planeWave_of_ball`,
@@ -54,10 +61,15 @@ Since `⟨x, ω⟩ − x₀ ω = −ω (x₀ + ⟨x, ω⟩ ω)`, the integrands 
 `(⟨x, t⟩ − x₀ t)^{−m}` for `m` even and `(⟨x, t⟩ − x₀ t)^{−m} t` for `m` odd, are
 `(−1)^{m/2} (x₀ + ⟨x, t⟩ t)^{−m}` and `(−1)^{(m+1)/2} (x₀ + ⟨x, t⟩ t)^{−m}`; with the source's
 constants `(m − 1)!/(2(2π)^m) = 1/(σ(S^{m−1}) ω_{m+1})`
-(`factorial_div_two_pi_pow_eq_inv_sphereMeasure`), its two formulas are the case `j = 0`.
+(`factorial_div_two_pi_pow_eq_inv_sphereMeasure`), its two formulas are the case `j = 0`; stated in
+the source's form, with the integrands `ψ_t((⟨x, t⟩ + i x₀)^{−m})` and `ψ_t((⟨x, t⟩ + i x₀)^{−m}) t`,
+for `x₀ ≠ 0` (`smul_ckCauchyKernel_eq_planeWaveIntegral_of_even`,
+`smul_ckCauchyKernel_eq_planeWaveIntegral_of_odd`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -253,7 +265,7 @@ theorem integral_planeWave_ckCauchyKernel_of_ne_zero (hn : n ≠ 0) {p : ℝ × 
       (sphereMeasure n).real univ • 𝔈 (ckCauchyKernel n p) := by
   simpa using integral_planeWave_iterate_ckCauchyKernel_of_ne_zero hn 0 hp
 
-/-- **The plane wave form of the Fueter–Sce map on connected domains** [DDG23, Theorem 5.3, p. 15],
+/-- **The plane wave form of the Fueter–Sce map on connected domains** [DDG23, Theorem 5.3, p. 16],
 `n = 2m + 1`: for `f` holomorphic on an open `D` with `f(z̄) = f(z)‾` and `Ω` open and connected,
 inside `Ω_D = {x₀ + x : x₀ ± i|x| ∈ D}`, meeting the axis, with `x₀ − i⟨x, ω⟩ ∈ D` for `x ∈ Ω` and
 every direction `ω`, on all of `Ω`
@@ -329,7 +341,7 @@ theorem mem_ball_ofReal_add_mul_I_iff {a b c R : ℝ} (hR : 0 < R) :
   rw [Metric.mem_ball, Complex.dist_eq, h, ← sq_lt_sq₀ (norm_nonneg _) hR.le, Complex.sq_norm,
     Complex.normSq_add_mul_I]
 
-/-- **The plane wave form of the Fueter–Sce map on a ball** [DDG23, Theorem 5.3, p. 15],
+/-- **The plane wave form of the Fueter–Sce map on a ball** [DDG23, Theorem 5.3, p. 16],
 `n = 2m + 1`: for `f` holomorphic on the disc `|z − c| < R`, `c` real, with `f(z̄) = f(z)‾`, on the
 whole ball `(x₀ − c)² + |x|² < R²`,
 `γ_m ∫ ψ_ω(f⁽²ᵐ⁾(x₀ − i⟨x, ω⟩)) dσ(ω) = σ(S^{n−1}) Δᵐ [f(x₀ + x)]`. -/
@@ -718,6 +730,96 @@ theorem smoothCKSpatialDirac_planeWaveIntegral_cpow_sphereMulWeight (α : ℝ)
   rw [hw, hm, ← mul_assoc, mul_assoc e, hcomm, ← mul_assoc e e, he, neg_one_mul, neg_mul,
     map_neg, smul_neg]
 
+/-! ### On the axis, against `1` -/
+
+/-- On the axis, `⟨x, η⟩ + i x₀ = i t` at `(t, 0)`. -/
+theorem planeWaveCoord_axis (η : unitSphere n) (t : ℝ) :
+    planeWaveCoord η (t, 0) = t * I := by
+  rw [planeWaveCoord_apply]; simp
+
+/-- Vectors have no scalar part. -/
+theorem cliffordScalarCoord_ι (v : Fin n → ℝ) :
+    cliffordScalarCoord n (CliffordAlgebra.ι (euclideanQuadraticForm n) v) = 0 := by
+  classical
+  have hv : v = ∑ j, v j • standardBasisVector j := by
+    funext j
+    simp [standardBasisVector, Finset.sum_apply, Pi.single_apply]
+  rw [hv]
+  simp only [map_sum, map_smul, ← euclideanCliffordMonomial_singleton,
+    cliffordScalarCoord_euclideanCliffordMonomial, Finset.singleton_ne_empty, ite_false,
+    smul_zero, Finset.sum_const_zero]
+
+/-- The realization of `1` is `1`. -/
+theorem cliffordPolynomialRealize_one (x : EuclideanPoint n) :
+    cliffordPolynomialRealize n (1 : CliffordPolynomial n) x = 1 := by
+  rw [Algebra.TensorProduct.one_def]
+  exact (cliffordPolynomialRealize_tmul 1 1 x).trans (by simp)
+
+/-- On the axis the weight `1` gives `∫ ψ_η(f(i t)) dσ(η)`. -/
+theorem planeWaveIntegral_one_axis (f : ℂ → ℂ) (t : ℝ) :
+    planeWaveIntegral n f (sphereRestrictCoord n 1) (t, 0) =
+      sphereIntegral fun η => planeWaveHom η (f (t * I)) := by
+  simp only [planeWaveIntegral, planeWaveCoord_axis, sphereRestrictCoord_apply,
+    sphereCoordinates_apply, LinearEquiv.symm_apply_apply, sphereRestrict_apply,
+    cliffordPolynomialRealize_one, mul_one]
+
+/-- **The scalar part on the axis**: `[∫ ψ_η(f(i t)) dσ(η)]₀ = σ(S^{n−1}) Re f(i t)`. -/
+theorem cliffordScalarCoord_planeWaveIntegral_one_axis (f : ℂ → ℂ) (t : ℝ) :
+    cliffordScalarCoord n (planeWaveIntegral n f (sphereRestrictCoord n 1) (t, 0)) =
+      (sphereMeasure n).real univ * (f (t * I)).re := by
+  have hc : Continuous (sphereCoordinates fun η : unitSphere n => planeWaveHom η (f (t * I))) := by
+    have h := (continuous_planeWaveHom (n := n)).comp
+      (continuous_id.prodMk (continuous_const (y := f (t * I))))
+    convert h using 1
+    funext η
+    simp [sphereCoordinates_apply]
+  rw [planeWaveIntegral_one_axis,
+    linearFunctional_sphereIntegral _ (integrable_sphereCoordinates hc)]
+  simp only [planeWaveHom_apply, map_sub, map_smul, Algebra.algebraMap_eq_smul_one,
+    cliffordScalarCoord_one, cliffordScalarCoord_ι, smul_eq_mul, mul_one, mul_zero, sub_zero,
+    integral_const]
+
+/-- **The weight `η` on the axis**: for `Re f(i t) = 0`,
+`∫ ψ_η(f(i t)) η dσ(η) = σ(S^{n−1}) Im f(i t)`. -/
+theorem planeWaveIntegral_sphereMulWeight_one_axis {f : ℂ → ℂ} {t : ℝ}
+    (hf : (f (t * I)).re = 0) :
+    planeWaveIntegral n f (sphereMulWeight (sphereRestrictCoord n 1)) (t, 0) =
+      ((sphereMeasure n).real univ * (f (t * I)).im) • (1 : EuclideanCliffordAlgebra n) := by
+  have h : ∀ η : unitSphere n, planeWaveHom η (f (planeWaveCoord η (t, 0))) *
+      (𝔈).symm (sphereMulWeight (sphereRestrictCoord n 1) η) =
+        (f (t * I)).im • (1 : EuclideanCliffordAlgebra n) := fun η => by
+    simp only [sphereMulWeight, ContinuousMap.coe_mk, cliffordMulCoord_apply_coords,
+      LinearEquiv.symm_apply_apply, sphereRestrictCoord_apply, sphereCoordinates_apply,
+      sphereRestrict_apply, cliffordPolynomialRealize_one, mul_one, planeWaveCoord_axis,
+      planeWaveHom_apply, hf, map_zero, zero_sub, neg_mul, smul_mul_assoc, spherePoint,
+      ι_mul_ι_self_of_unit (sum_sq_euclideanSpaceEquiv η), smul_neg, neg_neg]
+  simp only [planeWaveIntegral, h, sphereIntegral_const, smul_smul]
+
+/-- `∫ ψ_η(z⁰) dσ(η) = σ(S^{n−1})` against the weight `1`, at every point. -/
+theorem planeWaveIntegral_cpow_zero_one (p : ℝ × EuclideanPoint n) :
+    planeWaveIntegral n (fun z => z ^ ((0 : ℝ) : ℂ)) (sphereRestrictCoord n 1) p =
+      (sphereMeasure n).real univ • (1 : EuclideanCliffordAlgebra n) := by
+  simp only [planeWaveIntegral, Complex.ofReal_zero, cpow_zero, map_one, one_mul,
+    sphereRestrictCoord_apply, sphereCoordinates_apply, LinearEquiv.symm_apply_apply,
+    sphereRestrict_apply, cliffordPolynomialRealize_one, sphereIntegral_const]
+
+/-- **The printed second recurrence of (4.16) fails** [DSS92, III.4.3, Theorem 4.3.3, (4.16),
+p. 343]: `C^±_α(Pₖ) = (α + 1)⁻¹ ∂ₓ S^±_{α+1}(Pₖ)`, printed without the minus sign, fails at `α = 0`,
+`P₀ = 1`, `n ≥ 1`, at every point off `x₀ = 0`: there `C_0(1) = σ(S^{n−1}) ≠ 0`, while
+`∂ₓ S_1(1) = −C_0(1)` (`smoothCKSpatialDirac_planeWaveIntegral_cpow_sphereMulWeight`). -/
+theorem planeWaveIntegral_cpow_zero_ne_printedRecurrence (hn : 1 ≤ n)
+    {p : ℝ × EuclideanPoint n} (hp : p.1 ≠ 0) :
+    planeWaveIntegral n (fun z => z ^ ((0 : ℝ) : ℂ)) (sphereRestrictCoord n 1) p ≠
+      ((0 : ℝ) + 1)⁻¹ • smoothCKSpatialDirac (planeWaveIntegral n
+        (fun z => z ^ (((0 : ℝ) : ℂ) + 1)) (sphereMulWeight (sphereRestrictCoord n 1))) p := by
+  intro h
+  rw [smoothCKSpatialDirac_planeWaveIntegral_cpow_sphereMulWeight 0 _ hp,
+    planeWaveIntegral_cpow_zero_one] at h
+  have h5 := congrArg (cliffordScalarCoord n) h
+  simp only [map_smul, map_neg, cliffordScalarCoord_one, smul_eq_mul, mul_one, zero_add,
+    inv_one, one_mul] at h5
+  linarith [sphereMeasure_real_univ_pos (n := n) hn]
+
 /-- On the ball `(x₀ − c)² + |x|² < R²` the plane-wave points `x₀ − i⟨x, ω⟩` lie in the disc
 `|z − c| < R`. -/
 theorem planeWavePoint_mem_ball {c R : ℝ} (hR : 0 < R) {q : ℝ × EuclideanPoint n}
@@ -732,7 +834,7 @@ theorem planeWavePoint_mem_ball {c R : ℝ} (hR : 0 < R) {q : ℝ × EuclideanPo
     exact pow_le_pow_left₀ (abs_nonneg _) h1 2
   linarith
 
-/-- **The generalized CK extension continues to the whole ball** [DDG23, Theorem 5.2, pp. 14–15],
+/-- **The generalized CK extension continues to the whole ball** [DDG23, Theorem 5.2, pp. 15–16],
 `n ≥ 1`: for `f` holomorphic on the disc `|z − c| < R`, `c` real,
 `∫_{S^{n−1}} ψ_ω(f(x₀ − i⟨x, ω⟩)) dσ(ω)` is monogenic on the whole ball `(x₀ − c)² + |x|² < R²`;
 with real derivatives at `c` it is `σ(S^{n−1}) GCK[Re f|_ℝ]` on `|x₀ − c| + |x| < R`
@@ -778,5 +880,130 @@ theorem factorial_div_two_pi_pow_eq_inv_sphereMeasure (m : ℕ) (hm : 1 ≤ m) :
   field_simp
   rw [hd, mul_assoc ((j.factorial : ℝ) * 2), hπ, mul_pow, pow_succ (2 : ℝ) j]
   field_simp
+
+/-! ## [Som88, Corollary 1] in the source's form -/
+
+/-- The plane-wave point `⟨x, ω⟩ + i x₀` is `i (x₀ − i⟨x, ω⟩)`. -/
+theorem planeWaveCoord_eq_I_mul (η : unitSphere n) (p : ℝ × EuclideanPoint n) :
+    planeWaveCoord η p = I * ((p.1 : ℂ) - (p.2 ⬝ᵥ spherePoint η : ℝ) * I) := by
+  rw [planeWaveCoord_apply]
+  simp only [dotProduct, spherePoint]
+  linear_combination ((∑ j, p.2 j * euclideanSpaceEquiv n (η : _) j : ℝ) : ℂ) * I_sq
+
+/-- The plane-wave integral of `z^{−l}` against `h`, through `z = i (x₀ − i⟨x, ω⟩)`:
+`∫ ψ_ω((⟨x, ω⟩ + i x₀)^{−l}) h(ω) dσ(ω) = ∫ ψ_ω(i^{−l} (x₀ − i⟨x, ω⟩)^{−l}) h(ω) dσ(ω)`. -/
+theorem planeWaveIntegral_zpow_neg_eq_sphereIntegral (l : ℕ)
+    (h : C(unitSphere n, EuclideanCliffordCoordinates n)) (p : ℝ × EuclideanPoint n) :
+    planeWaveIntegral n (fun z => z ^ (-(l : ℤ))) h p =
+      sphereIntegral fun η => planeWaveHom η (I ^ (-(l : ℤ)) *
+        ((p.1 : ℂ) - (p.2 ⬝ᵥ spherePoint η : ℝ) * I) ^ (-(l : ℤ))) * (𝔈).symm (h η) := by
+  simp only [planeWaveIntegral, planeWaveCoord_eq_I_mul, mul_zpow]
+
+/-- `i^{−2j} = (−1)ʲ`. -/
+theorem I_zpow_neg_two_mul (j : ℕ) : I ^ (-((2 * j : ℕ) : ℤ)) = (((-1 : ℝ) ^ j : ℝ) : ℂ) := by
+  rw [zpow_neg, zpow_natCast, pow_mul, I_sq]
+  push_cast
+  rw [← inv_pow, inv_neg, inv_one]
+
+/-- `i^{−2j−1} = (−1)ʲ (−i)`. -/
+theorem I_zpow_neg_two_mul_add_one (j : ℕ) :
+    I ^ (-((2 * j + 1 : ℕ) : ℤ)) = (((-1 : ℝ) ^ j : ℝ) : ℂ) * -I := by
+  rw [zpow_neg, zpow_natCast, pow_succ, pow_mul, I_sq, mul_inv, inv_I]
+  push_cast
+  rw [← inv_pow, inv_neg, inv_one]
+
+/-- `ψ_ω` is `ℝ`-linear: `ψ_ω(r w) = r ψ_ω(w)`. -/
+theorem planeWaveHom_ofReal_mul (η : unitSphere n) (r : ℝ) (w : ℂ) :
+    planeWaveHom η ((r : ℂ) * w) = r • planeWaveHom η w := by
+  rw [map_mul, planeWaveHom_apply η (r : ℂ), Complex.ofReal_re, Complex.ofReal_im, zero_smul,
+    sub_zero, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
+
+/-- `sgn(x)^{2j} = 1` for `x ≠ 0`. -/
+theorem sign_pow_two_mul_of_ne_zero {x : ℝ} (hx : x ≠ 0) (j : ℕ) :
+    (SignType.sign x : ℝ) ^ (2 * j) = 1 := by
+  rw [pow_mul]
+  rcases hx.lt_or_gt with h | h
+  · simp [sign_neg h]
+  · simp [sign_pos h]
+
+/-- **The plane wave decomposition of the Cauchy kernel, `n` even** [Som88, Corollary 1 (i), p. 111],
+in the source's form: on `±x₀ > 0`,
+`(1/ω_{n+1}) (x₀ − x)/|x₀ − x|^{n+1} = ±(−1)^{n/2} (n − 1)!/(2(2π)^n) ∫ (⟨x, t⟩ − x₀ t)^{−n} dσ(t)`,
+`ω_{n+1} = σ(S^n)`; the integrand is `ψ_t((⟨x, t⟩ + i x₀)^{−n})`. -/
+theorem smul_ckCauchyKernel_eq_planeWaveIntegral_of_even (hn : Even n) (hn0 : n ≠ 0)
+    {p : ℝ × EuclideanPoint n} (hp : p.1 ≠ 0) :
+    (1 / (sphereMeasure (n + 1)).real univ) • ckCauchyKernel n p =
+      ((SignType.sign p.1 : ℝ) * (-1) ^ (n / 2) *
+          ((n - 1).factorial / (2 * (2 * Real.pi) ^ n))) •
+        planeWaveIntegral n (fun z => z ^ (-(n : ℤ))) (ContinuousMap.const _ (𝔈 1)) p := by
+  obtain ⟨j, rfl⟩ : ∃ j, n = 2 * j := ⟨n / 2, by obtain ⟨r, hr⟩ := hn; omega⟩
+  have hK := integral_planeWave_ckCauchyKernel_of_ne_zero hn0 hp
+  rw [planeWaveIntegral_zpow_neg_eq_sphereIntegral, I_zpow_neg_two_mul]
+  simp only [ContinuousMap.const_apply, LinearEquiv.symm_apply_apply, mul_one,
+    planeWaveHom_ofReal_mul, sphereIntegral_smul]
+  apply (euclideanCliffordCoordinateEquiv (2 * j)).injective
+  rw [map_smul, map_smul, map_smul, euclideanCliffordCoordinateEquiv_sphereIntegral]
+  simp only [sphereCoordinates]
+  rw [hK, smul_smul, smul_smul, smul_smul]
+  congr 1
+  have hc := factorial_div_two_pi_pow_eq_inv_sphereMeasure (2 * j) (by omega)
+  have hσ := sphereMeasure_real_univ_pos (n := 2 * j) (by omega)
+  have hω := sphereMeasure_real_univ_pos (n := 2 * j + 1) (by omega)
+  have hs := sign_pow_two_mul_of_ne_zero hp (j + 1)
+  rw [show 2 * j / 2 = j by omega, hc]
+  field_simp
+  have e : ((-1 : ℝ) ^ j) ^ 2 = 1 := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
+  rw [e, mul_one, ← pow_succ', ← hs]
+  ring
+
+/-- **The plane wave decomposition of the Cauchy kernel, `n` odd** [Som88, Corollary 1 (ii), p. 111],
+in the source's form: for `x₀ ≠ 0`,
+`(1/ω_{n+1}) (x₀ − x)/|x₀ − x|^{n+1} = (−1)^{(n+1)/2} (n − 1)!/(2(2π)^n) ∫ (⟨x, t⟩ − x₀ t)^{−n} t dσ(t)`,
+the weight `t` being `sphereMulWeight 1`. -/
+theorem smul_ckCauchyKernel_eq_planeWaveIntegral_of_odd (hn : Odd n)
+    {p : ℝ × EuclideanPoint n} (hp : p.1 ≠ 0) :
+    (1 / (sphereMeasure (n + 1)).real univ) • ckCauchyKernel n p =
+      ((-1) ^ ((n + 1) / 2) * ((n - 1).factorial / (2 * (2 * Real.pi) ^ n))) •
+        planeWaveIntegral n (fun z => z ^ (-(n : ℤ)))
+          (sphereMulWeight (ContinuousMap.const _ (𝔈 1))) p := by
+  obtain ⟨j, rfl⟩ := hn
+  have hK := integral_planeWave_ckCauchyKernel_of_ne_zero (by omega) hp
+  rw [planeWaveIntegral_zpow_neg_eq_sphereIntegral, I_zpow_neg_two_mul_add_one]
+  have hpt : ∀ η : unitSphere (2 * j + 1),
+      planeWaveHom η ((((-1 : ℝ) ^ j : ℝ) : ℂ) * -I *
+          ((p.1 : ℂ) - (p.2 ⬝ᵥ spherePoint η : ℝ) * I) ^ (-((2 * j + 1 : ℕ) : ℤ))) *
+        (euclideanCliffordCoordinateEquiv (2 * j + 1)).symm
+          (sphereMulWeight (ContinuousMap.const _ (euclideanCliffordCoordinateEquiv (2 * j + 1) 1)) η) =
+      (-(-1 : ℝ) ^ j) • planeWaveHom η
+        (((p.1 : ℂ) - (p.2 ⬝ᵥ spherePoint η : ℝ) * I) ^ (-((2 * j + 1 : ℕ) : ℤ))) := by
+    intro η
+    set e := CliffordAlgebra.ι (euclideanQuadraticForm (2 * j + 1))
+      (euclideanSpaceEquiv (2 * j + 1) (η : _))
+    have he : e * e = -1 := ι_mul_ι_self_of_unit (sum_sq_euclideanSpaceEquiv η)
+    have hψI : planeWaveHom η (-I) = e := by
+      rw [planeWaveHom_apply]
+      simp [e]
+    have hw : (euclideanCliffordCoordinateEquiv (2 * j + 1)).symm (sphereMulWeight
+        (ContinuousMap.const _ (euclideanCliffordCoordinateEquiv (2 * j + 1) 1)) η) = e := by
+      simp [sphereMulWeight, cliffordMulCoord_apply_coords, spherePoint, e]
+    set W := ((p.1 : ℂ) - (p.2 ⬝ᵥ spherePoint η : ℝ) * I) ^ (-((2 * j + 1 : ℕ) : ℤ))
+    have hcomm : planeWaveHom η W * e = e * planeWaveHom η W := by
+      rw [planeWaveHom_apply, sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, Algebra.commutes]
+    rw [hw, mul_assoc, planeWaveHom_ofReal_mul, _root_.map_mul, hψI, smul_mul_assoc, mul_assoc,
+      hcomm, ← mul_assoc, he, neg_one_mul, smul_neg, neg_smul]
+  simp only [hpt, sphereIntegral_smul]
+  apply (euclideanCliffordCoordinateEquiv (2 * j + 1)).injective
+  rw [map_smul, map_smul, map_smul, euclideanCliffordCoordinateEquiv_sphereIntegral]
+  simp only [sphereCoordinates]
+  rw [hK, smul_smul, smul_smul, smul_smul]
+  congr 1
+  have hc := factorial_div_two_pi_pow_eq_inv_sphereMeasure (2 * j + 1) (by omega)
+  have hσ := sphereMeasure_real_univ_pos (n := 2 * j + 1) (by omega)
+  have hω := sphereMeasure_real_univ_pos (n := 2 * j + 1 + 1) (by omega)
+  have hs : (SignType.sign p.1 : ℝ) ^ (2 * j + 1 + 1) = 1 := sign_pow_two_mul_of_ne_zero hp (j + 1)
+  rw [show (2 * j + 1 + 1) / 2 = j + 1 by omega, hc, hs]
+  field_simp
+  have e : ((-1 : ℝ) ^ j) ^ 2 = 1 := by rw [← pow_mul, mul_comm, pow_mul]; norm_num
+  linear_combination (-1 : ℝ) * e
 
 end CliffordAnalysis

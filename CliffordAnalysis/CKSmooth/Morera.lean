@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.Morera
-import CliffordAnalysis.CKSmooth.Identification
-import CliffordAnalysis.CKSmooth.Exponential
+module
+
+public import CliffordAnalysis.Harmonic.Morera
+public import CliffordAnalysis.CKSmooth.Identification
+public import CliffordAnalysis.CKSmooth.Exponential
 
 /-!
 # Cauchy's and Morera's theorems on boxes in the `(x₀, x)` model
@@ -29,6 +31,8 @@ In the source's model, `(∂₀ + D) F = 0` with `e₀ = 1`, the oriented surfac
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

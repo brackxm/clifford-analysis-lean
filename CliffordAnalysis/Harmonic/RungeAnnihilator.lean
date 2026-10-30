@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.CauchyTransform
-import CliffordAnalysis.Harmonic.Morera
+module
+
+public import CliffordAnalysis.Harmonic.CauchyTransform
+public import CliffordAnalysis.Harmonic.Morera
 
 /-!
 # The annihilator of the functions monogenic outside a compact set
@@ -35,6 +37,8 @@ at `aᵢ` (the derivatives `∂^α E(aᵢ − ·)` are in `M̃(ℝ^{n+1} ∖ K)`
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 noncomputable section
 
 open MeasureTheory Filter Topology Metric Set

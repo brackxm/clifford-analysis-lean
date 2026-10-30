@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.Continuation
-import CliffordAnalysis.FunctionTheory.CKPrimitive
-import CliffordAnalysis.CKSmooth.GeneralizedPowerHomogeneous
+module
+
+public import CliffordAnalysis.GeneralizedPower.Continuation
+public import CliffordAnalysis.FunctionTheory.CKPrimitive
+public import CliffordAnalysis.CKSmooth.GeneralizedPowerHomogeneous
 
 /-!
 # The continuations off the axis are homogeneous
@@ -22,6 +24,8 @@ continuation `G` to `{x ≠ 0}` is homogeneous there:
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

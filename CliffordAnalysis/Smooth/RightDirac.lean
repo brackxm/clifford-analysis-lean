@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.Local
-import CliffordAnalysis.Polynomial.RightDirac
-import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
+module
+
+public import CliffordAnalysis.Smooth.Local
+public import CliffordAnalysis.Polynomial.RightDirac
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
 
 /-!
 # The smooth right Dirac operator, and left/right duality
@@ -34,6 +36,8 @@ The one pointwise ingredient is `smoothPartial_comp_linearMap_apply`: a coordina
 commutes with a real-linear map of the Clifford coefficient at any point where the coordinates are
 differentiable.  `Smooth/FDeriv.lean` has the global version, which needs `CliffordSmooth`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

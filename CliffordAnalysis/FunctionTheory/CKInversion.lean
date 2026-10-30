@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.GeneralizedCKCauchyKernel
-import CliffordAnalysis.CKSmooth.CKDerivative
+module
+
+public import CliffordAnalysis.GeneralizedPower.GeneralizedCKCauchyKernel
+public import CliffordAnalysis.CKSmooth.CKDerivative
 
 /-!
 # The conjugated inversion preserves monogenicity of `∂₀ + D`
@@ -31,6 +33,8 @@ of `Δ` and the criterion `∂ₓf = 0 ⟺ Δf = 0 ∧ Δ(xf) = 0`; neither is u
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

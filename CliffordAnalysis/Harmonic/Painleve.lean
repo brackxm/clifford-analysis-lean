@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.CauchyBox
-import CliffordAnalysis.Smooth.SphereReflection
+module
+
+public import CliffordAnalysis.Harmonic.CauchyBox
+public import CliffordAnalysis.Smooth.SphereReflection
 
 /-!
 # Painlevé's theorem for hyperplanes, spheres, Lipschitz graphs and `C¹` hypersurfaces
@@ -35,6 +37,8 @@ and by the inversion, and the box argument of 10.6 carried over to graphs, which
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

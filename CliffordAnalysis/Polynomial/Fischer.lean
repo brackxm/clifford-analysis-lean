@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.FischerClassicalUnique
+module
+
+public import CliffordAnalysis.Polynomial.FischerClassicalUnique
 
 /-!
 # The Fischer decomposition equivalence
@@ -25,6 +27,8 @@ For the Fischer decompositions in Euclidean Clifford analysis see [BDS10, eqs. (
 reference key in `references.md`.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open scoped BigOperators
@@ -43,12 +47,12 @@ def homogeneousHarmonicFischerLinearMap
     rw [homogeneousHarmonicSubmodule_eq_sup_monogenic_position hn]
     apply (homogeneousMonogenicSubmodule n (k + 1) ⊔
       homogeneousMonogenicPositionSubmodule n k).add_mem
-    · exact SetLike.le_def.mp
+    · exact IsConcreteLE.le_iff.mp
         (le_sup_left :
           homogeneousMonogenicSubmodule n (k + 1) ≤
             homogeneousMonogenicSubmodule n (k + 1) ⊔
               homogeneousMonogenicPositionSubmodule n k) mp.1.2
-    · refine SetLike.le_def.mp
+    · refine IsConcreteLE.le_iff.mp
         (le_sup_right :
           homogeneousMonogenicPositionSubmodule n k ≤
             homogeneousMonogenicSubmodule n (k + 1) ⊔
@@ -94,7 +98,7 @@ theorem homogeneousHarmonicFischerLinearMap_apply
   rfl
 
 /-- The Fischer addition map is bijective in positive dimension. -/
-private theorem homogeneousHarmonicFischerLinearMap_bijective
+theorem homogeneousHarmonicFischerLinearMap_bijective
     {n k : ℕ} (hn : 0 < n) :
     Function.Bijective
       (homogeneousHarmonicFischerLinearMap (n := n) (k := k) hn) := by

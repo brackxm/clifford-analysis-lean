@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polynomial.CliffordHilbertModule
-import Mathlib.MeasureTheory.Function.L2Space
+module
+
+public import CliffordAnalysis.Polynomial.CliffordHilbertModule
+public import Mathlib.MeasureTheory.Function.L2Space
 
 /-!
 # `L²(μ; Cl_{0,n})` is a Hilbert `Cl_{0,n}`-module
@@ -31,6 +33,8 @@ completeness the source reads off `L² ≅ ∏_A L²(μ)` is mathlib's completen
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

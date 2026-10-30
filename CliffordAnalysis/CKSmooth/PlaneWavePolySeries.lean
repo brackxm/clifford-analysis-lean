@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.Exponential
+module
+
+public import CliffordAnalysis.CKSmooth.Exponential
 
 /-!
 # Normal convergence of series in powers of `p(x, t)`
@@ -19,6 +21,8 @@ maximum of `|ζ|` on `K`, with `∑ |cₖ| rᵏ < ∞` from Cauchy's estimates
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.Rotation
+module
+
+public import CliffordAnalysis.Spherical.Spin.Rotation
 
 /-!
 # The `O(n)`-invariant real polynomials are the polynomials in `|x|²`
@@ -17,13 +19,15 @@ is a polynomial in `t²` (`exists_eq_sum_normSqPolynomial_pow`). Conversely `|x|
 The source states it as well known for `U(n) ⊂ O(2n)`, from which the case `O(2n)` follows. Its §4
 Clifford analogue, for `Pin(m)` acting on `End(S)`-valued polynomials by `s f(ŝ⁻¹ X s) ŝ⁻¹` with
 basis `1, X, X², …`, needs a graded action read literally — a unit vector `s = ω` sends `1` to
-`ω ω = −1`; for `Spin(n)` it is `Spherical/SpinInvariantPolynomial.lean`.
+`ω ω = −1`; for `Spin(n)` it is `Spherical/Spin/SpinInvariantPolynomial.lean`.
 
 The tools are shared with that file and `Axial/AppellPolynomial.lean`: the restriction of a
 polynomial to a coordinate line is a polynomial (`exists_polynomial_eval_single`), a polynomial
 with `q(−t) = ±q(t)` has coefficients of one parity only (`coeff_eq_zero_of_eval_neg`), and
 `vᵇ = (−|v|²)^{⌊b/2⌋}(1 or v)` in `Cl_{0,n}` (`ι_pow_eq_parity`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.GeneralizedCKMonomialPlaneWave
-import CliffordAnalysis.Axial.AppellPolynomial
+module
+
+public import CliffordAnalysis.GeneralizedPower.GeneralizedCKMonomialPlaneWave
+public import CliffordAnalysis.Axial.AppellPolynomial
 
 /-!
 # The Fueter–Sce map on powers and the Kelvin inversion, globally
@@ -31,6 +33,8 @@ inversion agrees with `Δᵐ` (`eqOn_smoothCKLaplacian_iterate_pow_ckInversion`)
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

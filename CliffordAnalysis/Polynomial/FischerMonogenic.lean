@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.FischerHarmonicUnique
+module
+
+public import CliffordAnalysis.Polynomial.FischerHarmonicUnique
 
 /-!
 # The first harmonic Fischer splitting into monogenic pieces
@@ -13,6 +15,8 @@ A homogeneous harmonic polynomial of degree `k + 1` splits uniquely as a
 homogeneous monogenic polynomial of the same degree plus the position operator
 applied to a homogeneous monogenic polynomial of degree `k`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

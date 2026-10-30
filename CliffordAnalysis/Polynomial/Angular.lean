@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.PositionPowerDirac
+module
+
+public import CliffordAnalysis.Polynomial.PositionPowerDirac
 
 /-!
 # The angular Dirac operator `Γ` on Clifford polynomials
@@ -37,6 +39,8 @@ of `E` and `Γ` is a single `X^s M` — which `Polynomial/AngularSpectrum.lean` 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

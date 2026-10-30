@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Polynomial
-import CliffordAnalysis.Polynomial.Dirac
+module
+
+public import CliffordAnalysis.CK.Polynomial
+public import CliffordAnalysis.Polynomial.Dirac
 
 /-!
 # Polynomial Cauchy–Kovalevskaya Dirac operator
@@ -16,6 +18,8 @@ Dirac operator on CK polynomials and the full CK operator
 `∂₀ + D̲`, and proves compatibility of the spatial operator with lifting
 boundary data.
 -/
+
+@[expose] public section
 
 noncomputable section
 

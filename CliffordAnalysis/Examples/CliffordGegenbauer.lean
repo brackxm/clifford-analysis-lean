@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Ball.CliffordGegenbauerOrthogonality
+module
+
+public import CliffordAnalysis.Ball.CliffordGegenbauerOrthogonality
 
 /-!
 # The Clifford–Gegenbauer ball pairing on the line
@@ -22,6 +24,8 @@ On `ℝ¹` the unit ball is `[−1, 1]` and the ball pairing of constants is the
 `gegenbauerInner_one_one_dim_one` reads the pairing on `ℝ¹` as the interval integral, and
 `gegenbauerInner_one_one_check` is the agreement: a wrong constant in either route breaks it.
 -/
+
+@[expose] public section
 
 noncomputable section
 

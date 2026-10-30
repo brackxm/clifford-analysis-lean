@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polynomial.CliffordHilbertModule
+module
+
+public import CliffordAnalysis.Polynomial.CliffordHilbertModule
 
 /-!
 # Hilbert `Cl_{0,n}`-modules: orthogonal complements of subsets, totality, projection operators
@@ -45,6 +47,8 @@ projection operators are bounded by definition; here boundedness is proved.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

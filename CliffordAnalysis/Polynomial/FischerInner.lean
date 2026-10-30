@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.FischerDirectSum
-import CliffordAnalysis.Polynomial.RightDirac
-import CliffordAnalysis.Scalar.FischerInner
+module
+
+public import CliffordAnalysis.Polynomial.FischerDirectSum
+public import CliffordAnalysis.Polynomial.RightDirac
+public import CliffordAnalysis.Scalar.FischerInner
 
 /-!
 # The Clifford-valued Fischer form
@@ -78,6 +80,8 @@ The sign in `⟨x f, g⟩ = -⟨f, D g⟩` is forced by the conventions in use: 
 `ēᵢ = -eᵢ`, and `D = ∑ᵢ eᵢ∂ᵢ`.  Literature that writes `⟨x f, g⟩ = ⟨f, ∂ g⟩` differs from this
 file by a sign in the definition of the form or of the operator, not in substance.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

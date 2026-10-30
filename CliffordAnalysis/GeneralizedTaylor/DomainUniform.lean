@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.DomainSeries
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.DomainSeries
 
 /-!
 # `f = ∑_k f_k` locally uniformly on the invariant domain
@@ -33,6 +35,8 @@ None in substance: the source's statement in `Ω`, here in coordinates, with the
 See the reference key in `references.md`.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open Filter Topology Metric MeasureTheory
@@ -51,7 +55,7 @@ theorem contDiff_axialXPart :
     ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (axialXPart (a := a) (b := b)) := by
   have h : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞)
       (fun z : EuclideanPoint (a + b) => fun i : Fin a => z (Fin.castAdd b i)) :=
-    contDiff_pi.2 fun i => contDiff_apply ℝ ℝ (Fin.castAdd b i)
+    contDiff_pi.2 fun i => contDiff_apply ℝ (fun _ => ℝ) (Fin.castAdd b i)
   exact (euclideanSpaceEquiv a).symm.contDiff.comp h
 
 /-- The rotation field `L_{ij}` of the block `x`, on `ℝ^{a+b}`. -/

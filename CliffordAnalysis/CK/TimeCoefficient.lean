@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Boundary
-import Mathlib.Algebra.MvPolynomial.Equiv
-import Mathlib.Algebra.Polynomial.Basis
-import Mathlib.LinearAlgebra.DirectSum.Finsupp
+module
+
+public import CliffordAnalysis.CK.Boundary
+public import Mathlib.Algebra.MvPolynomial.Equiv
+public import Mathlib.Algebra.Polynomial.Basis
+public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 
 /-!
 # Time coefficients of polynomial Cauchy–Kovalevskaya polynomials
@@ -23,6 +25,8 @@ coefficient is exactly CK boundary evaluation.  The coefficient representation
 is injective, which will be the algebraic separation principle used for CK
 uniqueness.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.FockSpace
-import Mathlib.Algebra.Star.Pi
-import Mathlib.Basic.Complex.BigOperators
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import CliffordAnalysis.Euclidean.FockSpace
+public import Mathlib.Algebra.Star.Pi
+public import Mathlib.Basic.Complex.BigOperators
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Complex structures and maximal isotropic subspaces
@@ -42,6 +44,8 @@ determinant `1` (`det_eq_one_of_complexStructure`) [DSS92, I.4.7.1, p. 112].
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -347,7 +351,7 @@ theorem isotropicComplexStructureC_mul_self {W : Submodule ℂ 𝕍} (h : IsComp
   obtain ⟨a, ha, b, hb, rfl⟩ := exists_add_of_isCompl h x
   rw [isotropicComplexStructureC_add h ha hb, sub_eq_add_neg, ← neg_smul,
     isotropicComplexStructureC_add h (W.smul_mem _ ha) ((conjSubspace W).smul_mem _ hb)]
-  match_scalars <;> first | ring1 | linear_combination Complex.I_mul_I
+  match_scalars <;> linear_combination Complex.I_mul_I
 
 theorem isotropicComplexStructureC_dotProduct {W : Submodule ℂ 𝕍}
     (hW : ∀ v ∈ W, ∀ w ∈ W, ∑ p, v p * w p = 0) (h : IsCompl W (conjSubspace W)) (x y : 𝕍) :

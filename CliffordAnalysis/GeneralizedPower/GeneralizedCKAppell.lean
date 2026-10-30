@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.GeneralizedCKAxial
-import CliffordAnalysis.FunctionTheory.CKPrimitive
+module
+
+public import CliffordAnalysis.CKSmooth.GeneralizedCKAxial
+public import CliffordAnalysis.FunctionTheory.CKPrimitive
 
 /-!
 # The Appell property of the generalized CK extension
@@ -23,6 +25,8 @@ an axial monogenic function is the generalized CK extension of its restriction
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polynomial.GegenbauerHermiteLimit
-import CliffordAnalysis.Smooth.PolynomialRealization
-import CliffordAnalysis.Smooth.Local
+module
+
+public import CliffordAnalysis.Polynomial.GegenbauerHermiteLimit
+public import CliffordAnalysis.Smooth.PolynomialRealization
+public import CliffordAnalysis.Smooth.Local
 
 /-!
 # The Clifford–Hermite limit of the Clifford–Gegenbauer polynomials, uniformly on compacta
@@ -43,6 +45,8 @@ formula.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

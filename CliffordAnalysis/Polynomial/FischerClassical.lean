@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.FischerPositionPower
+module
+
+public import CliffordAnalysis.Polynomial.FischerPositionPower
 
 /-!
 # The single-index classical Fischer decomposition
@@ -12,6 +14,8 @@ import CliffordAnalysis.Polynomial.FischerPositionPower
 The textbook form `f = ∑_{s = 0}^{d} X^s M_{d-s}` with each `M_{d-s}` homogeneous
 monogenic of degree `d - s`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

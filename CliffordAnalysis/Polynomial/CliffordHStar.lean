@@ -3,10 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polynomial.FischerScalarPart
-import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Tactic.NoncommRing
+module
+
+public import CliffordAnalysis.Polynomial.FischerScalarPart
+public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Tactic.NoncommRing
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-!
 # `Cl_{0,n}` as an `H*`-algebra
@@ -49,6 +52,8 @@ A `p`-vector has `v̄ = (−1)^{p(p+1)/2} v` (`cliffordConj_eq_smul_of_grade`), 
 reversion act on a `p`-vector by `(−1)^p` and `(−1)^{p(p−1)/2}` [BDS82, 1.8–1.9, pp. 6–7]
 (`involute_eq_smul_of_grade`, `reverse_eq_smul_of_grade`).
 -/
+
+@[expose] public section
 
 open Finset
 

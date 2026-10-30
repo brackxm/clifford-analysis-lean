@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.CoefficientDirac
-import CliffordAnalysis.CK.Extension
+module
+
+public import CliffordAnalysis.CK.CoefficientDirac
+public import CliffordAnalysis.CK.Extension
 
 /-!
 # Uniqueness of polynomial Cauchy–Kovalevskaya extension
@@ -14,6 +16,8 @@ The CK equation determines all distinguished-variable coefficients recursively
 from the boundary coefficient.  Since the coefficient representation is
 injective, two CK-monogenic polynomials with the same boundary value are equal.
 -/
+
+@[expose] public section
 
 noncomputable section
 

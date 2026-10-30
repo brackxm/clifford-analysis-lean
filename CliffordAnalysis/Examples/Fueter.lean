@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Algebra
+module
+
+public import CliffordAnalysis.CK.Algebra
 
 /-!
 # Worked examples: Fueter variables and the CK/Fueter product
@@ -20,6 +22,8 @@ Low-dimension, low-degree instances of the CK layer:
 * that the CK/Fueter product is *not* commutative, witnessed by two constant
   CK-monogenic polynomials with anticommuting Clifford coefficients.
 -/
+
+@[expose] public section
 
 noncomputable section
 

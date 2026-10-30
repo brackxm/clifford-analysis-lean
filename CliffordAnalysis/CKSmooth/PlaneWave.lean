@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.ComplexPlane
-import CliffordAnalysis.Spherical.CauchyKernel
+module
+
+public import CliffordAnalysis.CKSmooth.ComplexPlane
+public import CliffordAnalysis.Spherical.CauchyKernel
 
 /-!
 # Monogenic plane waves
@@ -40,6 +42,8 @@ sphere (`hasFDerivAt_integral_of_continuousOn`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

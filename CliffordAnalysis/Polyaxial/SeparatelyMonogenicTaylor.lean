@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.LaurentKernelEstimate
-import CliffordAnalysis.FunctionTheory.OuterBasis
-import CliffordAnalysis.Harmonic.SeparatelyMonogenicCauchy
-import CliffordAnalysis.Harmonic.SphericalTransformIntegral
+module
+
+public import CliffordAnalysis.FunctionTheory.LaurentKernelEstimate
+public import CliffordAnalysis.FunctionTheory.OuterBasis
+public import CliffordAnalysis.Harmonic.Polyaxial.SeparatelyMonogenicCauchy
+public import CliffordAnalysis.Harmonic.SphericalTransformIntegral
 
 /-!
 # The Taylor series of a separately monogenic function on a product of balls
@@ -17,7 +19,7 @@ sequence of inner separately spherical monogenic polynomials `P_{(k)} f` of degr
 obtains it from Cauchy's integral formula on product domains (Theorem 3.2.2) by expanding each Cauchy
 kernel in spherical monogenics. This file proves it for two blocks, `ℝ^{a+1} × ℝ^{b+1}`, along that
 route, with values in a finite-dimensional real normed space `W` on which the two blocks act
-through `ρ₁`, `ρ₂`, as in `Harmonic/SeparatelyMonogenicCauchy.lean`.
+through `ρ₁`, `ρ₂`, as in `Harmonic/Polyaxial/SeparatelyMonogenicCauchy.lean`.
 
 * **The kernel** `κₖ(x, y) = −σ⁻¹ qₖ(x, y)` (`taylorKernel`, `qₖ` the `laurentKernel` of
   [BDS82, 15.8.1]), the diagonal of a continuous multilinear map in `x` (`taylorKernelCMM`):
@@ -60,6 +62,8 @@ Theorem 3.3.1, the mixed derivatives of `f` at `0`, are
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

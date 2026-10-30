@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.HomogeneousBasis
-import CliffordAnalysis.Polynomial.HomogeneousDimension
+module
+
+public import CliffordAnalysis.CK.HomogeneousBasis
+public import CliffordAnalysis.Polynomial.HomogeneousDimension
 
 /-!
 # Dimension of homogeneous CK-monogenic polynomials
@@ -16,6 +18,8 @@ boundary-data question, settled in
 `CliffordAnalysis.Polynomial.HomogeneousDimension`; transporting the count
 across the CK equivalence gives the classical closed dimension formula.
 -/
+
+@[expose] public section
 
 noncomputable section
 

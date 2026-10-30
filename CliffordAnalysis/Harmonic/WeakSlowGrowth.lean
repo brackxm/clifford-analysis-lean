@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.RadialMeanValue
+module
+
+public import CliffordAnalysis.Harmonic.RadialMeanValue
 
 /-!
 # Harmonic functions of slow growth are of weak slow growth
@@ -59,6 +61,8 @@ is at distance at least `t` from `y + t eᵢ`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

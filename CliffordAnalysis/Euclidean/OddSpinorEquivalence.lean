@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Algebra.MatrixSkolemNoether
-import CliffordAnalysis.Euclidean.OddSpinor
+module
+
+public import CliffordAnalysis.Algebra.MatrixSkolemNoether
+public import CliffordAnalysis.Euclidean.OddSpinor
 
 /-!
 # The odd spinor representations of `Spin(2m+1)` are equivalent
@@ -20,6 +22,8 @@ The equivalence comes from the Skolem–Noether theorem for matrix algebras
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

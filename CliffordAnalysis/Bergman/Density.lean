@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Bergman.Space
-import CliffordAnalysis.Bergman.Taylor
+module
+
+public import CliffordAnalysis.Bergman.Space
+public import CliffordAnalysis.Bergman.Taylor
 
 /-!
 # The monogenic polynomials are dense in the Bergman space
@@ -24,6 +26,8 @@ classes of the inner spherical monogenics `M_k` span a dense subspace (`bergmanP
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.TaylorLaurentSplit
+module
+
+public import CliffordAnalysis.Harmonic.TaylorLaurentSplit
 
 /-!
 # Functions monogenic outside a compact set
@@ -18,6 +20,8 @@ growth, its entire part is a monogenic polynomial (`exists_polynomialMonogenic_a
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

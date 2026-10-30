@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.SphereAngularSymmetry
-import CliffordAnalysis.Spherical.SupBound
-import CliffordAnalysis.Hardy.Boundary
-import CliffordAnalysis.AnalyticFunctional.SphereSmoothExpansion
+module
+
+public import CliffordAnalysis.Spherical.SphereAngularSymmetry
+public import CliffordAnalysis.Spherical.SupBound
+public import CliffordAnalysis.Hardy.Boundary
+public import CliffordAnalysis.AnalyticFunctional.SphereSmoothExpansion
 
 /-!
 # Smooth functions on the sphere have rapidly decreasing monogenic expansions
@@ -50,6 +52,8 @@ condition. Smoothness on `S^m` is mathlib's `ContMDiff (𝓡 n) 𝓘(ℝ, ·) �
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

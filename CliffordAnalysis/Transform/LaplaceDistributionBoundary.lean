@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.TemperedFunctionalIntegral
-import CliffordAnalysis.Transform.LaplaceDistributionOrientation
-import CliffordAnalysis.Transform.LaplaceDistributionSplit
-import CliffordAnalysis.Transform.FourierSchwartzContinuity
+module
+
+public import CliffordAnalysis.Transform.TemperedFunctionalIntegral
+public import CliffordAnalysis.Transform.LaplaceDistributionOrientation
+public import CliffordAnalysis.Transform.LaplaceDistributionSplit
+public import CliffordAnalysis.Transform.FourierSchwartzContinuity
 
 /-!
 # The boundary value of the Laplace transform of a tempered distribution
@@ -56,6 +58,8 @@ import CliffordAnalysis.Transform.FourierSchwartzContinuity
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

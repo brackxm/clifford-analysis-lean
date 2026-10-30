@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.LaplaceOrientation
-import CliffordAnalysis.Transform.FourierGrowth
-import CliffordAnalysis.Transform.FourierPaleyWienerExistence
+module
+
+public import CliffordAnalysis.Transform.LaplaceOrientation
+public import CliffordAnalysis.Transform.FourierGrowth
+public import CliffordAnalysis.Transform.FourierPaleyWienerExistence
 
 /-!
 # The estimates of the generalized Laplace transform
@@ -61,6 +63,8 @@ relations `b = P₊(b − c)`, `c = −P₋(b − c)` and the source's conclusio
 See the reference key in `references.md`.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open MeasureTheory Filter Topology Set
@@ -115,7 +119,7 @@ theorem contDiff_orientationOp {u : EuclideanPoint n → EuclideanCliffordCoordi
     filter_upwards [hK.isClosed.isOpen_compl.mem_nhds hK0] with s hs
     exact hKz s hs
   · have hs : ContDiff ℝ ∞ fun t : EuclideanPoint n => ∑ j, t j • u (reflectBefore j t) :=
-      ContDiff.sum fun j _ => (contDiff_apply ℝ ℝ j).smul (hu.comp (contDiff_coordReflect _))
+      ContDiff.sum fun j _ => (contDiff_apply ℝ (fun _ => ℝ) j).smul (hu.comp (contDiff_coordReflect _))
     exact ((contDiffAt_euclideanAbs ht).inv (euclideanAbs_ne_zero ht)).smul hs.contDiffAt
 
 theorem contDiff_orientationUpper {u : EuclideanPoint n → EuclideanCliffordCoordinates n}

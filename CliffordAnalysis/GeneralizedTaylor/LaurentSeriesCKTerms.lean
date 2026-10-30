@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.LaurentSeriesCK
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.LaurentSeriesCK
 
 /-!
 # The terms of the generalized Laurent series in the `(x₀, x)` model
@@ -34,6 +36,8 @@ pointwise sum is proved on the axis region only.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

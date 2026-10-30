@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.OuterExpansion
-import CliffordAnalysis.Spherical.HilbertRiesz
-import CliffordAnalysis.Spherical.SupBound
-import CliffordAnalysis.Spherical.PlaneWaveIntegral
-import Mathlib.Analysis.Normed.Group.Tannery
+module
+
+public import CliffordAnalysis.Harmonic.OuterExpansion
+public import CliffordAnalysis.Spherical.HilbertRiesz
+public import CliffordAnalysis.Spherical.SupBound
+public import CliffordAnalysis.Spherical.PlaneWaveIntegral
+public import Mathlib.Analysis.Normed.Group.Tannery
 
 /-!
 # The Hardy spaces of the sphere as boundary values of monogenic functions
@@ -53,6 +55,8 @@ Szegő kernel, are in `Hardy/Cauchy.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

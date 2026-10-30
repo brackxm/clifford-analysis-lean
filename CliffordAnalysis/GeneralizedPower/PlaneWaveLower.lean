@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWaveCK
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveCK
 
 /-!
 # The generalized power plane-wave integrals below the hyperplane
@@ -33,6 +35,8 @@ difference, continued by `0` above `x₀ = 0` through the clamp `x₀ ↦ min(x�
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

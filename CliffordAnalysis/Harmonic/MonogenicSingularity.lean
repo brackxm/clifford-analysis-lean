@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.RemovableSingularity
-import CliffordAnalysis.Harmonic.HarmonicConvergence
-import CliffordAnalysis.Harmonic.HarmonicRegularity
-import CliffordAnalysis.Harmonic.Liouville
+module
+
+public import CliffordAnalysis.Harmonic.RemovableSingularity
+public import CliffordAnalysis.Harmonic.HarmonicConvergence
+public import CliffordAnalysis.Harmonic.HarmonicRegularity
+public import CliffordAnalysis.Harmonic.Liouville
 
 /-!
 # Removable singularities of monogenic functions
@@ -29,6 +31,8 @@ monogenic function on `ℝⁿ ∖ {0}` is constant (`eq_of_harmonicOnNhd_compl_z
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.EigenExpansion
-import CliffordAnalysis.Harmonic.OuterExpansion
-import CliffordAnalysis.Harmonic.InteriorEstimates
-import CliffordAnalysis.CKSmooth.GeneralizedTaylorFunction
+module
+
+public import CliffordAnalysis.Axial.EigenExpansion
+public import CliffordAnalysis.Harmonic.OuterExpansion
+public import CliffordAnalysis.Harmonic.InteriorEstimates
+public import CliffordAnalysis.CKSmooth.GeneralizedTaylorFunction
 
 /-!
 # Analytic eigenfunctions of `∂ₓ` as series `∑ₖ Eₖ(−λx) Pₖ(x)`
@@ -40,6 +42,8 @@ Analyticity is that of the coordinates (`ContDiffAt ℝ ω`); the expansion is p
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

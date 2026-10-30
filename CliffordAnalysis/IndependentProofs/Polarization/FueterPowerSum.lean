@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Algebra.NoncommutativePowerSum
-import CliffordAnalysis.CK.Symmetrized
+module
+
+public import CliffordAnalysis.Algebra.NoncommutativePowerSum
+public import CliffordAnalysis.CK.Symmetrized
 
 /-!
 # Powers of sums of Fueter variables, as ordered words
@@ -16,6 +18,8 @@ with: a power of the sum of the Fueter variables at a selected set of positions 
 ordered words in those positions, in subtype form and in the indicator form used by
 inclusion–exclusion.
 -/
+
+@[expose] public section
 
 noncomputable section
 

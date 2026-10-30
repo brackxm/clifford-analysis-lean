@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.Identification
-import CliffordAnalysis.Spherical.Casimir
+module
+
+public import CliffordAnalysis.CKSmooth.Identification
+public import CliffordAnalysis.Spherical.Casimir
 
 /-!
 # The spherical Cauchy–Riemann operator
@@ -51,6 +53,8 @@ The operators on functions on the sphere `Sⁿ` itself: everything is stated for
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -486,5 +490,36 @@ theorem ckSphericalCauchyRiemann_add_conjugate (F : CKPolynomial n) :
   rw [← sub_eq_zero] at h ⊢
   rw [← h]
   module
+
+/-! ### The printed form of [BDS82, 8.7, (8.2)] -/
+
+/-- `Γ*` kills the constants: `Γ*(a ⊗ 1) = 0`. -/
+theorem ckSphericalCauchyRiemann_tmul_one (a : EuclideanCliffordAlgebra n) :
+    ckSphericalCauchyRiemann (CKPolynomial.tmul a 1) = 0 := by
+  rw [ckSphericalCauchyRiemann, ckDirac_tmul, ckEuler_tmul]
+  simp [ckConjugatePosition]
+
+/-- **The printed first equality of [BDS82, 8.7, (8.2), p. 50] fails**, `n ≥ 2`:
+`Δ*_{m+1} = Γ̃ − 1` fails on the constant `1`, where `Δ_ω 1 = 0` but `Γ̃* 1 − 1 = (n − 1) 1`, by
+`Γ* + Γ̃* = n` and `Γ* 1 = 0`; the factor `Γ` is missing, `Δ_ω = (Γ̃* − 1) Γ*`. -/
+theorem exists_ckLaplaceBeltrami_ne_printed (hn : 2 ≤ n) :
+    ∃ F : CKPolynomial n, ckLaplaceBeltrami F ≠ ckConjugateSphericalCauchyRiemann F - F := by
+  refine ⟨CKPolynomial.tmul 1 1, ?_⟩
+  have h0 : ckSphericalCauchyRiemann (0 : CKPolynomial n) = 0 := by
+    have := ckSphericalCauchyRiemann_add (0 : CKPolynomial n) 0
+    rwa [add_zero, left_eq_add] at this
+  have hΓ := ckSphericalCauchyRiemann_tmul_one (n := n) 1
+  have hΓ' := ckSphericalCauchyRiemann_add_conjugate (CKPolynomial.tmul (n := n) 1 1)
+  rw [hΓ, zero_add] at hΓ'
+  rw [ckLaplaceBeltrami_eq, hΓ, h0, smul_zero, sub_zero, hΓ',
+    show (n : ℝ) • CKPolynomial.tmul (n := n) 1 1 - CKPolynomial.tmul 1 1 =
+      ((n : ℝ) - 1) • CKPolynomial.tmul 1 1 by module]
+  refine (smul_ne_zero ?_ ?_).symm
+  · have : (2 : ℝ) ≤ n := by exact_mod_cast hn
+    linarith
+  · intro h
+    have := congrArg (fun F => TensorProduct.rid ℝ _
+      (LinearMap.lTensor (EuclideanCliffordAlgebra n) (MvPolynomial.lcoeff ℝ 0) F)) h
+    simp at this
 
 end CliffordAnalysis

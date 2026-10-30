@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Scalar.FischerIsobaricPolar
+module
+
+public import CliffordAnalysis.Scalar.FischerIsobaricPolar
 
 /-!
 # Systems of reciprocal pairs in `n + h + k` variables: Fischer's §3 IV–V, §7 III, §8 III
@@ -69,6 +71,8 @@ transfer of Satz 25 to subschars mentioned on p. 51.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

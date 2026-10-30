@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.ProjectionFormula
-import Mathlib.LinearAlgebra.Projection
+module
+
+public import CliffordAnalysis.Polynomial.ProjectionFormula
+public import Mathlib.LinearAlgebra.Projection
 
 /-!
 # Image and kernel structure of the homogeneous monogenic projection
@@ -14,6 +16,8 @@ This module packages the degree-wise monogenic projection as a genuine linear
 projection on the homogeneous polynomial space. Its image is the embedded
 monogenic piece and its kernel is the canonical complementary subspace.
 -/
+
+@[expose] public section
 
 noncomputable section
 

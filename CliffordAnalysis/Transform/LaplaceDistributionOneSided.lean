@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.LaplaceDistributionBoundary
+module
+
+public import CliffordAnalysis.Transform.LaplaceDistributionBoundary
 
 /-!
 # The one-sided boundary values of the Laplace transform of a tempered distribution
@@ -42,6 +44,8 @@ Here the one-sided boundary values are identified, tested against a real test fu
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -157,7 +161,7 @@ theorem contDiffOn_orientationCoeff (σ : ℝ) (o : Option (Fin n)) :
   | some j =>
     have hinv : ContDiffOn ℝ ∞ (fun t : EuclideanPoint n => (euclideanAbs t)⁻¹) {t | t ≠ 0} :=
       fun t ht => ((contDiffAt_euclideanAbs ht).inv (euclideanAbs_ne_zero ht)).contDiffWithinAt
-    exact contDiffOn_const.mul (hinv.mul (contDiff_apply ℝ ℝ j).contDiffOn)
+    exact contDiffOn_const.mul (hinv.mul (contDiff_apply ℝ (fun _ => ℝ) j).contDiffOn)
 
 theorem orientationCoeff_smul (σ : ℝ) (o : Option (Fin n)) {c : ℝ} (hc : 0 < c)
     (t : EuclideanPoint n) : orientationCoeff σ o (c • t) = orientationCoeff σ o t := by

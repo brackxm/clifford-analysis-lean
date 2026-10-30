@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.SphericalTransformDirac
-import CliffordAnalysis.FunctionTheory.LaurentSplitting
+module
+
+public import CliffordAnalysis.AnalyticFunctional.SphericalTransformDirac
+public import CliffordAnalysis.FunctionTheory.LaurentSplitting
 
 /-!
 # The adjoint of a monogenic function through the printed spherical transform
@@ -62,6 +64,8 @@ pointwise, the sums being right monogenic.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Harmonic.DerivativeConvergence
+module
+
+public import CliffordAnalysis.Harmonic.DerivativeConvergence
 
 /-!
 # The space of monogenic functions on an open set
@@ -37,6 +39,8 @@ continuity of scalar multiplication on `M(Ω)`, which make it a Fréchet space, 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

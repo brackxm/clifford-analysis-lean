@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.CKOrderAnalytic
-import CliffordAnalysis.GeneralizedTaylor.LaurentCoefficientTube
-import CliffordAnalysis.Axial.FueterSceLocal
-import CliffordAnalysis.Harmonic.AnalyticFunctionals
-import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.CKOrderAnalytic
+public import CliffordAnalysis.GeneralizedTaylor.LaurentCoefficientTube
+public import CliffordAnalysis.Axial.FueterSceLocal
+public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionals
+public import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
 
 /-!
 # The generalized CK extension of order `k` as a series in the derivatives of `φ`
@@ -50,6 +52,8 @@ derivatives of `φ`, which equals each of them on its region.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

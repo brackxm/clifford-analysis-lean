@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.PolySphereRadialSmooth
-import CliffordAnalysis.Polyaxial.BlockLaurentRadialConverse
+module
+
+public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereRadialSmooth
+public import CliffordAnalysis.Polyaxial.Block.BlockLaurentRadialConverse
 
 /-!
 # The components `Π_{(k)} f` of a monogenic function are monogenic, on any polyaxial domain
@@ -13,7 +15,7 @@ import CliffordAnalysis.Polyaxial.BlockLaurentRadialConverse
 in `Ω`, because `∂ₓ Π_{(k)} f = Π_{(k)} ∂ₓ f` (Lemma 2.3.2 with
 `∂_{x_j} = ω_j(∂_{r_j} + Γ_{ω_j}/r_j)`). Here `Ω` is any union of products of spheres
 `{(ρ_1ω_1, …, ρ_Nω_N) : ρ ∈ W}`, `W` an open set of radii in `(0, ∞)ᴺ` — products of annuli,
-for instance — not only a ball (where `Polyaxial/BlockLaurent.lean` obtains the components from
+for instance — not only a ball (where `Polyaxial/Block/BlockLaurent.lean` obtains the components from
 the Taylor series).
 
 * `polySignFrameL2`, `polySignFrameEquiv`, `polySignCoordCLM` — `M^σ_{(k)} ≅ ℝᴰ` through the
@@ -28,7 +30,7 @@ the Taylor series).
   restricts into `M_{(k)}` (`smoothDirac_polyRadialSum`).
 * `smoothDirac_polyComponent_eq_zero` — **the Theorem's monogenicity**: for `f` of class `C¹` and
   monogenic on an open set containing the products of spheres of radii in `W`, `Π_{(k)} f` is
-  monogenic there. The proof: the Laurent identity of `Harmonic/PolySphereDiracLaurent.lean`
+  monogenic there. The proof: the Laurent identity of `Harmonic/Polyaxial/PolySphereDiracLaurent.lean`
   applied to `Π_{(k)} f` and to `f` has the same right side — the pieces `P^σ_{(k)}` agree, and
   the Euler terms agree by differentiating `ρ ↦ Π_{(k)} f|_ρ` (`hasDerivAt_polySphereRadialClassFn`)
   — so `Π_{(k)} (∂ₓ Π_{(k)} f)|_ρ = Π_{(k)} (∂ₓ f)|_ρ = 0`; and `(∂ₓ Π_{(k)} f)|_ρ ∈ M_{(k)}`,
@@ -46,6 +48,8 @@ convergence for series of monogenic functions is not formalized.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -235,7 +239,7 @@ theorem isOpen_polySqRadiusSet (hW : IsOpen W) : IsOpen (polySqRadiusSet W) := b
 theorem contDiffOn_sqrt_pi :
     ContDiffOn ℝ 1 (fun s : Fin N → ℝ => fun j => √(s j)) {s | ∀ j, 0 < s j} := fun s hs =>
   (contDiffAt_pi.2 fun j => (Real.contDiffAt_sqrt (hs j).ne').comp s
-    (contDiffAt_apply (𝕜 := ℝ) (E := ℝ) j s)).contDiffWithinAt
+    (contDiffAt_apply ℝ (fun _ => ℝ) j s)).contDiffWithinAt
 
 /-- **The coefficients `G_{σ,i}` are `C¹`** on the squared radii of `W`, for `f` of class `C¹` on
 an open set containing the products of spheres of radii in `W`. -/
@@ -255,7 +259,7 @@ theorem contDiffOn_polyComponentG (hU : IsOpen U)
   exact contDiffOn_prod fun j _ => (contDiffOn_pi.1 hsq j).pow _
 
 theorem contDiff_polyBlockRadiusSq : ContDiff ℝ 1 (polyBlockRadiusSq m) :=
-  contDiff_pi.2 fun _ => ContDiff.sum fun i _ => (contDiff_apply ℝ ℝ i).pow 2
+  contDiff_pi.2 fun _ => ContDiff.sum fun i _ => (contDiff_apply ℝ (fun _ => ℝ) i).pow 2
 
 /-- **The component is `C¹`** on `{x : r²(x) ∈ s(W)}`. -/
 theorem contDiffOn_polyComponent (hU : IsOpen U)

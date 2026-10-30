@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CK.ConjugatePotential
-import CliffordAnalysis.CK.RieszBasis
+module
+
+public import CliffordAnalysis.CK.ConjugatePotential
+public import CliffordAnalysis.CK.RieszBasis
 
 /-!
 # Delanghe's basis algorithm for the solid harmonics
@@ -35,6 +37,8 @@ here the surjectivity of `Δₓ` (`Scalar/LaplacianSurjective.lean`) replaces th
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

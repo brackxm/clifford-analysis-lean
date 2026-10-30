@@ -4,11 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Position
-import CliffordAnalysis.Smooth.Basic
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.FDeriv.Prod
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import CliffordAnalysis.Polynomial.Position
+public import CliffordAnalysis.Smooth.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # Separately monogenic functions in `ℝ²ⁿ` versus holomorphic functions
@@ -69,13 +71,15 @@ matching the source's
 `f̄_j = −½(e_{2j−1} − i e_{2j})` (p. 251). Not formalized: the identity `z_j^σ = φ_j^{σ_j} · x`,
 the regularity of Theorem 3.2.1 (Siciak's theorem), and §§3.2.2–3.4 except the planar case of
 3.3.1 (i) and 3.4.2, which are `Smooth/SeparatelyMonogenicPlanar.lean`, Theorem 3.2.2 for two
-balls, which is `Harmonic/SeparatelyMonogenicCauchy.lean`, Theorem 3.3.2 for two balls in
+balls, which is `Harmonic/Polyaxial/SeparatelyMonogenicCauchy.lean`, Theorem 3.3.2 for two balls in
 dimensions at least `2`, which is `Polyaxial/SeparatelyMonogenicTaylor.lean`, Theorem 3.3.3, which
-is `Spherical/BiaxialDecomposition.lean`, and the system (3.4) of §3.4.1, which is
-`Spherical/SeparatelyMonogenicLaurent.lean`.
+is `Spherical/Polyaxial/BiaxialDecomposition.lean`, and the system (3.4) of §3.4.1, which is
+`Spherical/Polyaxial/SeparatelyMonogenicLaurent.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

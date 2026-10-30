@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.HomogeneousBasis
-import Mathlib.Data.Finsupp.Multiset
-import Mathlib.Data.Sym.Card
+module
+
+public import CliffordAnalysis.Polynomial.HomogeneousBasis
+public import Mathlib.Data.Finsupp.Multiset
+public import Mathlib.Data.Sym.Card
 
 /-!
 # Dimension of homogeneous Clifford-valued polynomials
@@ -19,6 +21,8 @@ formula `2 ^ n * (n + d - 1).choose d`.
 Nothing here mentions the Cauchy–Kovalevskaya extension.  The CK counterpart is
 `CliffordAnalysis.CK.HomogeneousDimension`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.HomogeneousDirac
-import CliffordAnalysis.Polynomial.Position
-import CliffordAnalysis.Smooth.Euler
-import CliffordAnalysis.Smooth.ScaleInvariantHarmonic
+module
+
+public import CliffordAnalysis.Polynomial.HomogeneousDirac
+public import CliffordAnalysis.Polynomial.Position
+public import CliffordAnalysis.Smooth.Euler
+public import CliffordAnalysis.Smooth.ScaleInvariantHarmonic
 
 /-!
 # A homogeneous monogenic function on `ℝⁿ ∖ {0}` of degree `k ∈ ℕ` is a polynomial
@@ -36,6 +38,8 @@ The polynomial is monogenic because its Dirac derivative realizes to `0` on the 
 For `n = 1` the statement is false in degree `0`: a function equal to different constants on the
 two half-lines is monogenic and homogeneous of degree `0` on `ℝ ∖ {0}`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

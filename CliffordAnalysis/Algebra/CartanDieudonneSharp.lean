@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Algebra.CliffordCartanDieudonne
-import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-import Mathlib.LinearAlgebra.Eigenspace.Zero
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.CharP.Invertible
+module
+
+public import CliffordAnalysis.Algebra.CliffordCartanDieudonne
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Eigenspace.Zero
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.CharP.Invertible
 
 /-!
 # The Cartan–Dieudonné theorem
@@ -40,6 +42,8 @@ Source pin: [DSS92, I.1.10.1, p. 70].
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open QuadraticMap Module LinearMap.BilinForm
 

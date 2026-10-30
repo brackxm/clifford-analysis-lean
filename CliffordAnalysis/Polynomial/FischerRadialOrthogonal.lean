@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.FischerInner
-import CliffordAnalysis.Polynomial.HarmonicDimension
+module
+
+public import CliffordAnalysis.Polynomial.FischerInner
+public import CliffordAnalysis.Polynomial.HarmonicDimension
 
 /-!
 # The Clifford-valued harmonic grading is orthogonal
@@ -34,6 +36,8 @@ Orthogonality only.  Independence and spanning of the pieces are the content of
 direct sum in both spellings.  As everywhere for this form, "orthogonal" means `⟨f, g⟩ = 0` in
 `Cl_{0,n}`; no real inner product is extracted (`W14`).
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

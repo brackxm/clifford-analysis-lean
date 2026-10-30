@@ -4,11 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.CliffordGegenbauer
-import CliffordAnalysis.Spherical.Orthogonality
-import CliffordAnalysis.Spherical.RadialIntegrability
-import CliffordAnalysis.Gegenbauer.Orthogonality
-import CliffordAnalysis.Polynomial.DiracTermination
+module
+
+public import CliffordAnalysis.Polynomial.CliffordGegenbauer
+public import CliffordAnalysis.Spherical.Orthogonality
+public import CliffordAnalysis.Spherical.RadialIntegrability
+public import CliffordAnalysis.Gegenbauer.Orthogonality
+public import CliffordAnalysis.Polynomial.DiracTermination
 
 /-!
 # Orthogonality and norms of the Clifford–Gegenbauer polynomials in `L²(B(1); (1 − |x|²)^α)`
@@ -91,6 +93,8 @@ subspace of `L²(B(1); (1 − |x|²)^α)` and so form a Hilbert sum of it — is
 its smooth form `(1 − |x|²)^{−α} ∂((1 − |x|²)^{α+1} f)` and Rodrigues' formula (1.9) on the open
 ball are `Ball/CliffordGegenbauerRodrigues.lean`, and neither is needed here.
 -/
+
+@[expose] public section
 
 noncomputable section
 

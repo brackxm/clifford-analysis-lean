@@ -3,9 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierDecay
-import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
-import Mathlib.Analysis.Complex.Liouville
+module
+
+public import CliffordAnalysis.Transform.FourierDecay
+public import Mathlib.Analysis.Calculus.ContDiff.RestrictScalars
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.Complex.OperatorNorm
 
 /-!
 # The growth of the generalized Fourier transform off `x₀ = 0`
@@ -25,6 +28,9 @@ the theorem of 30.9, `Fφ(x) = ∫ E(t, x) φ(t) dt` the generalized Fourier tra
 
 the estimate of 30.10. On `x₀ = 0` these are `Transform/FourierDecay.lean`; for `α = β = 0`
 the bound holds with `ε = 0` (`exists_norm_cliffordFourier_le`).
+The constant depends on `φ`: chosen before "for all `φ`", as printed in 30.10, it fails, even on
+the test functions with support in `|t| ≤ R`, by scaling a bump
+(`not_forall_exists_forall_abs_iteratedDirDeriv_cliffordFourier_le`).
 
 ## The argument
 
@@ -54,6 +60,8 @@ coordinates.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -547,7 +555,7 @@ theorem exists_prod_abs_mul_norm_cliffordFourier_le (L : List (Fin n))
   obtain ⟨K₀, hK₀⟩ := exists_integral_norm_iteratedFDeriv_smul_le
     (c := fun k => (((2 * k).factorial : ℝ))⁻¹) hci hu huc hRs k
   have hw : ∀ i : Fin n, ContDiff ℝ ∞ fun t : EuclideanPoint n => t i • u t := fun i => by
-    have h := (contDiff_apply ℝ ℝ i).smul hu
+    have h := (contDiff_apply ℝ (fun _ => ℝ) i).smul hu
     exact h
   have hws : ∀ i : Fin n, HasCompactSupport fun t : EuclideanPoint n => t i • u t := fun i => by
     have h := huc.smul_left (f := fun t : EuclideanPoint n => t i)
@@ -742,6 +750,78 @@ theorem exists_prod_abs_mul_abs_iteratedDirDeriv_cliffordFourier_le (hn : 1 ≤ 
       _ = _ := by simp only [B]; ring
   · rw [← hc0, zero_mul]
     positivity
+
+/-- **The printed order of the quantifiers in 30.10 fails** [BDS82, 30.10, p. 249]: a constant
+`C_{β,α,ε}` chosen before "for all `φ`", even for the test functions with support in `|t| ≤ R`,
+`R > 0`: for `β = α = 0`, `φ_c = c b · 1` with `b ≥ 0` a bump about `0` gives
+`(Fφ_c)(0) = c (∫ b) · 1`, unbounded in `c`, since `φ ↦ Fφ` is linear. -/
+theorem not_forall_exists_forall_abs_iteratedDirDeriv_cliffordFourier_le {R : ℝ} (hR : 0 < R) :
+    ¬ ∀ (L : List (Fin n)) (vs : List (EuclideanSpace ℝ (Fin (n + 1)))) (s : Finset (Fin n))
+      (ε : ℝ), 0 < ε → ∃ C, ∀ u : EuclideanPoint n → EuclideanCliffordCoordinates n,
+        ContDiff ℝ ∞ u → HasCompactSupport u → (∀ t, u t ≠ 0 → √(∑ i, t i ^ 2) ≤ R) →
+        ∀ y : EuclideanSpace ℝ (Fin (n + 1)),
+          (L.map fun j => |y j.succ|).prod * |iteratedDirDeriv vs
+            (fun y => (ckCoordinates (cliffordFourier u) ∘ ckSpaceEquiv n) y s) y| ≤
+              C * Real.exp ((R + ε) * |y 0|) := by
+  intro h
+  have h1 : 𝔈 (1 : EuclideanCliffordAlgebra n) ≠ 0 := fun h1 =>
+    euclideanClifford_one_ne_zero (n := n) ((𝔈).map_eq_zero_iff.1 h1)
+  obtain ⟨s, hs⟩ := Function.ne_iff.1 h1
+  obtain ⟨C, hC⟩ := h [] [] s 1 one_pos
+  have hn1 : (0 : ℝ) < n + 1 := by positivity
+  let b : ContDiffBump (0 : EuclideanPoint n) :=
+    ⟨R / (2 * (n + 1)), R / (n + 1), by positivity,
+      div_lt_div_of_pos_left hR hn1 (by linarith)⟩
+  have hb : 0 < ∫ t, b t := b.integral_pos
+  obtain ⟨K, hK⟩ : ∃ K, K = (∫ t, b t) * |𝔈 (1 : EuclideanCliffordAlgebra n) s| := ⟨_, rfl⟩
+  have hKpos : 0 < K := by rw [hK]; exact mul_pos hb (abs_pos.2 hs)
+  obtain ⟨c, hc⟩ : ∃ c, c = (|C| + 1) / K := ⟨_, rfl⟩
+  obtain ⟨u, hu⟩ : ∃ u : EuclideanPoint n → EuclideanCliffordCoordinates n,
+      u = fun t => (c * b t) • 𝔈 (1 : EuclideanCliffordAlgebra n) := ⟨_, rfl⟩
+  have hus : ContDiff ℝ ∞ u := by
+    rw [hu]; exact (contDiff_const.mul b.contDiff).smul contDiff_const
+  have huc : HasCompactSupport u := by
+    refine b.hasCompactSupport.mono fun t ht hb0 => ht ?_
+    rw [hu]
+    change (c * b t) • _ = _
+    rw [hb0, mul_zero, zero_smul]
+  have huR : ∀ t, u t ≠ 0 → √(∑ i, t i ^ 2) ≤ R := fun t ht => by
+    have hbt : b t ≠ 0 := fun h0 => ht (by simp [hu, h0])
+    have hmem : t ∈ Metric.ball (0 : EuclideanPoint n) (R / (n + 1)) := by
+      rw [← b.support_eq]; exact hbt
+    rw [Metric.mem_ball, dist_zero_right] at hmem
+    have hsq : ∑ i, t i ^ 2 ≤ R ^ 2 := by
+      calc ∑ i, t i ^ 2 ≤ ∑ _i : Fin n, (R / (n + 1)) ^ 2 :=
+            Finset.sum_le_sum fun i _ => by
+              have := (norm_le_pi_norm t i).trans hmem.le
+              rw [Real.norm_eq_abs] at this
+              exact sq_le_sq' (by linarith [neg_abs_le (t i)]) (le_trans (le_abs_self _) this)
+        _ = n * (R / (n + 1)) ^ 2 := by simp
+        _ ≤ R ^ 2 := by
+            rw [div_pow, mul_div_assoc', div_le_iff₀ (by positivity)]
+            nlinarith [sq_nonneg R, sq_nonneg (n : ℝ)]
+    calc √(∑ i, t i ^ 2) ≤ √(R ^ 2) := Real.sqrt_le_sqrt hsq
+      _ = R := Real.sqrt_sq hR.le
+  have h0 := hC u hus huc huR 0
+  have hF : cliffordFourier u (0, 0) = (c * ∫ t, b t) • (1 : EuclideanCliffordAlgebra n) := by
+    rw [cliffordFourier]
+    have : ∀ t : EuclideanPoint n, 𝕄 (𝔈 (cliffordExp t (0, 0))) (u t) =
+        (c * b t) • 𝔈 (1 : EuclideanCliffordAlgebra n) := fun t => by
+      rw [cliffordExp_zero_fst, hu]
+      simp only [map_smul]
+      rw [show cliffordExpBoundary t 0 = 1 by
+        simp [cliffordExpBoundary, cliffordExpProduct, cliffordExpFactor], cliffordMulCoord_apply,
+        one_mul]
+    simp only [this, integral_smul_const, integral_const_mul, map_smul,
+      LinearEquiv.symm_apply_apply]
+  have hy : ckSpaceEquiv n (0 : EuclideanSpace ℝ (Fin (n + 1))) = (0, 0) := map_zero _
+  simp only [List.map_nil, List.prod_nil, one_mul, Function.comp_apply, hy, ckCoordinates, hF,
+    map_smul, Pi.smul_apply, smul_eq_mul, iteratedDirDeriv, List.foldr_nil, abs_mul,
+    PiLp.zero_apply, abs_zero, mul_zero, Real.exp_zero, mul_one] at h0
+  have : |c| * |∫ t, b t| * |𝔈 (1 : EuclideanCliffordAlgebra n) s| = |C| + 1 := by
+    rw [abs_of_pos hb, mul_assoc, ← hK, hc, abs_of_pos (div_pos (by positivity) hKpos),
+      div_mul_cancel₀ _ hKpos.ne']
+  linarith [le_abs_self C]
 
 end Slice
 

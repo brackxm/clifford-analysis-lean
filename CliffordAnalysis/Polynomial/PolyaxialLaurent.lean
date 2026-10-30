@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Polyaxial
+module
+
+public import CliffordAnalysis.Polynomial.Polyaxial
 
 /-!
 # The Laurent equations for polyaxially monogenic polynomials
@@ -44,17 +46,19 @@ with real polynomials `G_σ` in the squared block radii (`blockRadial`); the sou
   (`eq_zero_of_blockDirac_eq_zero_of_card_eq_one`).
 
 Only the sufficiency of the Laurent equations is proved here; the converse, that monogenicity forces
-every `B_τ = 0`, is `Spherical/PolyaxialLaurentConverse.lean`, where `M^σ_{(k)} ∩ M^τ_{(k)} = {0}`
-is `Spherical/PolyaxialOrthogonality.lean`. The `L²` decomposition on the product of spheres
-(Theorem 2.2.1, printed "Theorem 1.2.1", p. 232) is `Spherical/PolyaxialCompleteness.lean` and
-`Spherical/PolyaxialHilbertSum.lean`, the projections `Π_{(k)}` on polynomials with Lemmas
-2.3.1–2.3.2 `Spherical/PolyaxialProjection.lean`, and the toroidal form (2.14) of §2.4.3
-`Spherical/ToroidalLaurent.lean`; the integral representation (2.2)–(2.5) through the kernels
-`C⁺_{m_j,k_j}` is `Harmonic/PolySphereSignKernel.lean`; the locally uniform convergence of Theorem 2.3.3 on a ball about
+every `B_τ = 0`, is `Spherical/Polyaxial/PolyaxialLaurentConverse.lean`, where `M^σ_{(k)} ∩ M^τ_{(k)} = {0}`
+is `Spherical/Polyaxial/PolyaxialOrthogonality.lean`. The `L²` decomposition on the product of spheres
+(Theorem 2.2.1, printed "Theorem 1.2.1", p. 232) is `Spherical/Polyaxial/PolyaxialCompleteness.lean` and
+`Spherical/Polyaxial/PolyaxialHilbertSum.lean`, the projections `Π_{(k)}` on polynomials with Lemmas
+2.3.1–2.3.2 `Spherical/Polyaxial/PolyaxialProjection.lean`, and the toroidal form (2.14) of §2.4.3
+`Spherical/Polyaxial/ToroidalLaurent.lean`; the integral representation (2.2)–(2.5) through the kernels
+`C⁺_{m_j,k_j}` is `Harmonic/Polyaxial/PolySphereSignKernel.lean`; the locally uniform convergence of Theorem 2.3.3 on a ball about
 the origin is `Polyaxial/Expansion.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

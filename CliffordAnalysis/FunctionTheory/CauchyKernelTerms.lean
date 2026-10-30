@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.OuterTermFlux
-import CliffordAnalysis.FunctionTheory.CauchyKernelFueterExpansion
-import CliffordAnalysis.CKSmooth.CKDerivative
-import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
-import CliffordAnalysis.CKSmooth.PlaneWaveSeries
+module
+
+public import CliffordAnalysis.FunctionTheory.OuterTermFlux
+public import CliffordAnalysis.FunctionTheory.CauchyKernelFueterExpansion
+public import CliffordAnalysis.CKSmooth.CKDerivative
+public import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
+public import CliffordAnalysis.CKSmooth.PlaneWaveSeries
 
 /-!
 # The terms of the expansion of the Cauchy kernel
@@ -41,6 +43,9 @@ In the model `ℝ × ℝⁿ` with `∂₀ + D` of `FunctionTheory/CauchyKernelFu
 
 * `SmoothCKMonogenicOnNhd.ckIteratedDeriv` — iterated derivatives of monogenic functions are
   monogenic.
+* `smoothCKMonogenicOnNhd_smul_ckCauchyKernel`, `smoothCKRightDirac_smul_ckCauchyKernel`,
+  `tendsto_smul_ckCauchyKernel` — **the Cauchy kernel `E = c x̄/|x|^{n+1}` is left and right
+  monogenic in `ℝ^{n+1} ∖ {0}` and vanishes at infinity** [BDS82, 8.8 (i), pp. 50–51].
 * `smoothCKMonogenicOnNhd_ckCauchyKernelDeriv`, `smoothCKRightDirac_ckCauchyKernelDeriv`,
   `ckCauchyKernelDeriv_smul`, `tendsto_ckCauchyKernelDeriv` — **`W_{l₁…l_k}` is left and right
   monogenic in `ℝ^{n+1} ∖ {0}`, homogeneous of order `−(n + k)` and vanishes at infinity**.
@@ -95,6 +100,8 @@ point off the origin, and the limit at infinity in coordinates along the cocompa
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -381,6 +388,29 @@ theorem isOpen_ne_zero_ck : IsOpen {p : ℝ × EuclideanPoint n | p ≠ 0} := is
 theorem smoothCKMonogenicOnNhd_ckCauchyKernel_ne_zero :
     SmoothCKMonogenicOnNhd (ckCauchyKernel n) {p | p ≠ 0} :=
   smoothCKMonogenicOnNhd_ckCauchyKernel.mono fun _ hp => mem_ckKernelDomain hp
+
+/-- **The Cauchy kernel of [BDS82, 8.8 (i), pp. 50–51] is left monogenic off the origin**:
+`c x̄/|x|^{n+1}` for every real `c`, the book's `E` being `c = ω_{n+1}⁻¹`. -/
+theorem smoothCKMonogenicOnNhd_smul_ckCauchyKernel (c : ℝ) :
+    SmoothCKMonogenicOnNhd (fun p => c • ckCauchyKernel n p) {p | p ≠ 0} :=
+  smoothCKMonogenicOnNhd_ckCauchyKernel_ne_zero.const_smul isOpen_ne_zero_ck c
+
+/-- **The Cauchy kernel of [BDS82, 8.8 (i), pp. 50–51] is right monogenic off the origin**:
+`(c x̄/|x|^{n+1}) (∂₀ + D_r) = 0`, the kernel taking reversion-fixed values. -/
+theorem smoothCKRightDirac_smul_ckCauchyKernel (c : ℝ) {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) :
+    smoothCKRightDirac (fun q => c • ckCauchyKernel n q) p = 0 := by
+  have h := smoothCKMonogenicOnNhd_smul_ckCauchyKernel (n := n) c p hp
+  refine smoothCKRightDirac_eq_zero_of_reverse h.1 ?_
+  simpa only [map_smul, reverse_ckCauchyKernel] using h
+
+/-- **The Cauchy kernel of [BDS82, 8.8 (i), pp. 50–51] vanishes at infinity**, `n ≥ 1`, in
+coordinates: `c x̄/|x|^{n+1}` is homogeneous of order `−n`. -/
+theorem tendsto_smul_ckCauchyKernel (hn : 1 ≤ n) (c : ℝ) :
+    Tendsto (ckCoordinates fun p => c • ckCauchyKernel n p) (cocompact _) (𝓝 0) := by
+  refine tendsto_ckCoordinates_cocompact_of_homogeneous (s := n) (fun p hp =>
+    ((smoothCKMonogenicOnNhd_smul_ckCauchyKernel c p hp).1.continuousAt).continuousWithinAt)
+    (by exact_mod_cast hn) fun t ht p _ => ?_
+  rw [ckCauchyKernel_smul ht, smul_comm]
 
 /-- **`∂_{v₁} ⋯ ∂_{v_k} E(t y) = t^{−(n+k)} ∂_{v₁} ⋯ ∂_{v_k} E(y)`**, `t > 0`, `y ≠ 0`: from
 `E(t y) = t^{−n} E(y)` and the chain rule for `y ↦ t y`. -/

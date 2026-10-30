@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.SphereXDirac
-import CliffordAnalysis.Spherical.BallDivergence
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.SphereXDirac
+public import CliffordAnalysis.Spherical.BallDivergence
 
 /-!
 # Integration by parts on the spheres `{(ρω, y)}`
@@ -28,6 +30,8 @@ The source works with `Γ_ω` and `∂_ρ` on `L₂(S^{a−1})`; here the identi
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

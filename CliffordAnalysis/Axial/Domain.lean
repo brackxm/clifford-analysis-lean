@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Axial.FueterSceLocal
-import CliffordAnalysis.Spherical.Rotation
+module
+
+public import CliffordAnalysis.Axial.FueterSceLocal
+public import CliffordAnalysis.Spherical.Spin.Rotation
 
 /-!
 # Rotation-invariant open sets are the axially symmetric ones
@@ -41,7 +43,7 @@ under the orthogonal group acting on `x`, and restates both theorems for such se
 ## Conventions
 
 `O(n)` is mathlib's `Matrix.orthogonalGroup (Fin n) ℝ`, acting on `EuclideanPoint n` in the
-library's convention `x ↦ linearSubstMap (orthogonalMatrix A) x` of `Spherical/Rotation.lean`.
+library's convention `x ↦ linearSubstMap (orthogonalMatrix A) x` of `Spherical/Spin/Rotation.lean`.
 The profile uses the first basis vector `e₁ = Pi.single 0 1`, so it needs `n ≥ 1`, stated as
 `[NeZero n]` (an instance for `n = 2m + 1`).  The profile contains the points `(u, s)`, `s < 0`,
 with `(u, 0) ∈ Ω`; they are invisible in `axialDomain n U`, which only reads `s = |x|² ≥ 0`, and
@@ -57,6 +59,8 @@ open sets invariant under the orthogonal group of the `x`-variables, which is no
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators ContDiff
 

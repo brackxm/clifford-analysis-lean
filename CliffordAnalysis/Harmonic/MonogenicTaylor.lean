@@ -4,10 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Harmonic.Analyticity
-import CliffordAnalysis.Harmonic.HarmonicConvergence
-import CliffordAnalysis.Harmonic.InteriorEstimates
-import CliffordAnalysis.Spherical.Dirichlet
+module
+
+public import CliffordAnalysis.Harmonic.Analyticity
+public import CliffordAnalysis.Harmonic.HarmonicConvergence
+public import CliffordAnalysis.Harmonic.InteriorEstimates
+public import CliffordAnalysis.Spherical.Dirichlet
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 
 /-!
 # The Taylor series of a monogenic function is a series of spherical monogenics
@@ -41,6 +45,8 @@ ball in `Ω` is `Harmonic/SphericalExpansion.lean`; the Laurent expansion outsid
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

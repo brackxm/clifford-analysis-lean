@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.CanonicalExtension
-import CliffordAnalysis.Harmonic.WeylLemma
-import CliffordAnalysis.Harmonic.UniqueContinuation
+module
+
+public import CliffordAnalysis.Harmonic.CanonicalExtension
+public import CliffordAnalysis.Harmonic.WeylLemma
+public import CliffordAnalysis.Harmonic.UniqueContinuation
 
 /-!
 # Solutions of `D F = δ(x_k) ⊗ e_k φ` and their boundary values
@@ -47,6 +49,8 @@ of `ℝ^{n+1}` with `D = ∑ eᵢ ∂ᵢ` and `Cl_{0,n+1}`, so that `δ(x_k) ⊗
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

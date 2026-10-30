@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.RadialMeansHarmonic
-import CliffordAnalysis.Harmonic.HarmonicConvergence
-import CliffordAnalysis.Harmonic.Harnack
+module
+
+public import CliffordAnalysis.AnalyticFunctional.RadialMeansHarmonic
+public import CliffordAnalysis.Harmonic.HarmonicConvergence
+public import CliffordAnalysis.Harmonic.Harnack
 
 /-!
 # `H^h(∂B)` is complete
@@ -52,6 +54,8 @@ for `‖·‖²_R = (·, ·)_R`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

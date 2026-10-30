@@ -3,12 +3,14 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.Ideals
-import CliffordAnalysis.Euclidean.Basis
-import Mathlib.Algebra.Quaternion
-import Mathlib.LinearAlgebra.CliffordAlgebra.Star
-import Mathlib.LinearAlgebra.Matrix.ConjTranspose
-import Mathlib.LinearAlgebra.Complex.Module
+module
+
+public import CliffordAnalysis.Euclidean.Ideals
+public import CliffordAnalysis.Euclidean.Basis
+public import Mathlib.Algebra.Quaternion
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
+public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
+public import Mathlib.LinearAlgebra.Complex.Module
 
 /-!
 # `Cl_{0,4} ≅ ℍ(2)`
@@ -30,6 +32,8 @@ one is chosen for its generators.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

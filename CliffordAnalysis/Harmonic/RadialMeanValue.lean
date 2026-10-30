@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.MonogenicMeanValue
+module
+
+public import CliffordAnalysis.Harmonic.MonogenicMeanValue
 
 /-!
 # The mean value of a harmonic function against a radial weight
@@ -32,6 +34,8 @@ indicators of balls (Fubini) and uses the mean value over balls,
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.MonogenicKernel
-import CliffordAnalysis.Spherical.OmegaMultiplication
+module
+
+public import CliffordAnalysis.Spherical.MonogenicKernel
+public import CliffordAnalysis.Spherical.OmegaMultiplication
 
 /-!
 # The integral representation of the projections `P(k)`
@@ -49,6 +51,8 @@ on the dense continuous classes.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

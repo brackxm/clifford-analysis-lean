@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.CauchyTypeIntegral
-import CliffordAnalysis.Axial.PolarAxialMonogenic
+module
+
+public import CliffordAnalysis.GeneralizedPower.CauchyTypeIntegral
+public import CliffordAnalysis.Axial.PolarAxialMonogenic
 
 /-!
 # The Cauchy type integrals in polar form: (3.1) and (3.3)
@@ -50,6 +52,8 @@ treated.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

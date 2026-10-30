@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.FischerFull
+module
+
+public import CliffordAnalysis.Polynomial.FischerFull
 
 /-!
 # Position-power form of the homogeneous Fischer decomposition
@@ -13,6 +15,8 @@ Radial multiplication is rewritten in terms of powers of the position operator,
 `|x|^(2j) = (-1)^j X^(2j)`, which converts the two-index Fischer expansion into a
 single-index expansion in powers of `X`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

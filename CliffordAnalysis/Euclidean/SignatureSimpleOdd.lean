@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.SignatureSimple
+module
+
+public import CliffordAnalysis.Euclidean.SignatureSimple
 
 /-!
 # When `ℝ_{p,q}` is simple for `p + q` odd
@@ -27,6 +29,8 @@ two simple ideals for `p − q ≡ 1 (mod 4)` is `Euclidean/SignatureSplit.lean`
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

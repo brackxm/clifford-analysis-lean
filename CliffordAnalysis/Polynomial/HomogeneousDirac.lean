@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Homogeneous
-import CliffordAnalysis.Polynomial.Monogenic
-import Mathlib.Algebra.Module.Submodule.RestrictScalars
+module
+
+public import CliffordAnalysis.Polynomial.Homogeneous
+public import CliffordAnalysis.Polynomial.Monogenic
+public import Mathlib.Algebra.Module.Submodule.RestrictScalars
 
 /-!
 # Dirac operator on homogeneous Clifford polynomials
@@ -21,6 +23,8 @@ For the Fischer decompositions in Euclidean Clifford analysis see [BDS10, eqs. (
 (7)], [BCRS89, §1 eq. (1), §2 Proposition and eq. (3)] and [DSS92, II.1.10, pp. 204–207], all
 verified. See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

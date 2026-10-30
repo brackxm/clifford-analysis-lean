@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.Exponential
-import CliffordAnalysis.Polynomial.CliffordHStar
+module
+
+public import CliffordAnalysis.CKSmooth.Exponential
+public import CliffordAnalysis.Polynomial.CliffordHStar
 
 /-!
 # Elementary monogenic functions: the exponential for `n = 1, 2`, and the norm of `p(x, t)`
@@ -49,6 +51,8 @@ root.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

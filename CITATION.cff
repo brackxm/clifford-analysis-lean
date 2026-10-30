@@ -243,6 +243,15 @@ abstract: >-
   differential forms and the complex of monogenic forms; and function-level
   forms of the distributional sections 17, 19 and 25-28 of
   Brackx-Delanghe-Sommen.
+  Since 0.1.0 the numbered results of the sources the library draws on
+  are also stated as each source states them, one file per source, and
+  the headline theorems and these statements are judged by lake comparator
+  against a separate challenge, with no axiom beyond the three standard
+  ones; the sources' printed errors that the library refutes are stated
+  as printed and refuted, judged the same way; the results of a source
+  not yet proved are stated with sorry in a separate library outside the
+  build target; and (k)-monogenic functions are polyharmonic, smooth and
+  real-analytic.
   The build is machine-checked, warning-free, free of sorry and admit, and
   passes mathlib's environment linter with no findings. What is not
   claimed: the surface measure is mathlib's cone measure, not identified
@@ -273,15 +282,15 @@ keywords:
   - mathlib
   - formalized mathematics
   - interactive theorem proving
-version: 0.0.6
-date-released: 2026-10-20
+version: 0.1.0
+date-released: 2026-10-30
 doi: "10.5281/zenodo.22814355"
 license: Apache-2.0
 references:
   - type: software
     title: "Lean 4"
-    version: "4.34.1"
-    notes: "Toolchain pinned by lean-toolchain as leanprover/lean4:v4.34.1."
+    version: "4.35.0"
+    notes: "Toolchain pinned by lean-toolchain as leanprover/lean4:v4.35.0."
     repository-code: "https://github.com/leanprover/lean4"
     authors:
       - name: "The Lean Focused Research Organization and contributors"
@@ -289,8 +298,8 @@ references:
     title: "mathlib4"
     notes: >-
       Pinned by lake-manifest.json and lakefile.lean at revision
-      d13f23b723b8a846827a245b89c10fc7d3f11612 (the v4.34.1 tag). This library builds against that
-      revision only; the audit's mathlib citations were read at 1e043bcd56.
+      56a005855ea17e0b0958f73ec801ae140b0a1679 (the v4.35.0 tag). This library builds against that
+      revision only; the audit's mathlib citations are to it.
     repository-code: "https://github.com/leanprover-community/mathlib4"
     authors:
       - name: "The mathlib Community"

@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Homogeneous
-import CliffordAnalysis.Polynomial.MonomialBasis
-import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+module
+
+public import CliffordAnalysis.Polynomial.Homogeneous
+public import CliffordAnalysis.Polynomial.MonomialBasis
+public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 
 /-!
 # Explicit fixed-degree bases of homogeneous Clifford-valued polynomials
@@ -26,6 +28,8 @@ dimension the cardinality of its index set.
 Nothing here mentions the Cauchy–Kovalevskaya extension.  The CK layer
 transports this basis in `CliffordAnalysis.CK.HomogeneousBasis`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

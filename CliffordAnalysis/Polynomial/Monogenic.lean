@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Operators.Monogenic
-import CliffordAnalysis.Polynomial.Dirac
+module
+
+public import CliffordAnalysis.Euclidean.FrameMonogenic
+public import CliffordAnalysis.Polynomial.Dirac
 
 /-!
 # Monogenic and harmonic Clifford-valued polynomials
@@ -13,6 +15,8 @@ import CliffordAnalysis.Polynomial.Dirac
 The abstract implication from monogenicity to harmonicity is specialized to the
 formal polynomial realization of the Euclidean Dirac operator.
 -/
+
+@[expose] public section
 
 noncomputable section
 

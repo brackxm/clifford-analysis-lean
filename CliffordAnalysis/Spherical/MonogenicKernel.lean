@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.SphericalDirac
-import CliffordAnalysis.Spherical.FunkHecke
+module
+
+public import CliffordAnalysis.Spherical.SphericalDirac
+public import CliffordAnalysis.Spherical.FunkHecke
 
 /-!
 # The reproducing kernel of the spherical monogenics
@@ -58,6 +60,8 @@ membership in `M_k`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.Domain
+module
+
+public import CliffordAnalysis.Axial.Domain
 
 /-!
 # Fueter–Sce for holomorphic functions off the axis
@@ -20,6 +22,8 @@ On the axis `a` must be smooth across `s = 0`, the library's derivatives being t
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

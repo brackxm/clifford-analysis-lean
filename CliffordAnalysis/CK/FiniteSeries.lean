@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Series
+module
+
+public import CliffordAnalysis.CK.Series
 
 /-!
 # Finite polynomial CK telescoping
@@ -12,6 +14,8 @@ import CliffordAnalysis.CK.Series
 This file packages finite CK partial sums and proves the telescoping identity for
 the full CK operator.  No convergence or infinite-series machinery is involved.
 -/
+
+@[expose] public section
 
 noncomputable section
 

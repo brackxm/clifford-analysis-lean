@@ -4,11 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.IndependentProofs.Polarization.FueterContextSwapMembership
-import Mathlib.Data.List.Count
-import Mathlib.Data.List.FinRange
-import Mathlib.Data.List.Nodup
-import Mathlib.Data.List.Permutation
+module
+
+public import CliffordAnalysis.IndependentProofs.Polarization.FueterContextSwapMembership
+public import Mathlib.Data.List.Count
+public import Mathlib.Data.List.FinRange
+public import Mathlib.Data.List.Nodup
+public import Mathlib.Data.List.Permutation
 
 /-!
 # Duplicate-freeness of position-labelled pair contexts
@@ -25,6 +27,8 @@ That is the multiplicity-free case only.  For a word with a repeated letter
 not an artefact of the proof.  `IndependentProofs/Polarization/FueterContextRelabel.lean` removes
 it by forgetting positions along a relabelling map.
 -/
+
+@[expose] public section
 
 noncomputable section
 

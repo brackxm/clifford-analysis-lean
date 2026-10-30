@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Smooth.HermiteOrthogonality
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
-import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Topology.Algebra.MvPolynomial
+module
+
+public import CliffordAnalysis.Smooth.HermiteOrthogonality
+public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Topology.Algebra.MvPolynomial
 
 /-!
 # Polynomials are dense in `L²(ℝⁿ; e^{−|x|²/2} dx)`
@@ -30,6 +32,8 @@ polynomials (`Smooth/HermiteOrthogonality.lean`): the real polynomials are dense
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

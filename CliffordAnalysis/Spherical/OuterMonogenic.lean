@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.SphereReflection
-import CliffordAnalysis.Spherical.Restriction
-import CliffordAnalysis.Smooth.Euler
-import CliffordAnalysis.Spherical.HomogeneousMonogenic
+module
+
+public import CliffordAnalysis.Smooth.SphereReflection
+public import CliffordAnalysis.Spherical.Restriction
+public import CliffordAnalysis.Smooth.Euler
+public import CliffordAnalysis.Spherical.HomogeneousMonogenic
 
 /-!
 # Outer spherical monogenics, as inversions of inner ones
@@ -48,6 +50,8 @@ ones of order `k` with eigenvalue `−k` (`smoothAngular_realize_of_mem_homogene
 outer ones with `k + n − 1` (`smoothAngular_of_isOuterSphericalMonogenic`), by Euler's identity
 for homogeneous functions; and `D(x F) = (2k + n − 2) F` for outer `F`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

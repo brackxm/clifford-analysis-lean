@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Product
-import Mathlib.Algebra.BigOperators.Finsupp.Basic
+module
+
+public import CliffordAnalysis.CK.Product
+public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 
 /-!
 # Repeated CK products of Fueter variables
@@ -16,6 +18,8 @@ actual repeated CK multiplication, and an arbitrary exponent vector is obtained
 by multiplying the corresponding coordinate powers in the canonical order on
 `Fin n`. The repeated products of the `zᵢ` are computed in [BDS82, 14.13.2, p. 113].
 -/
+
+@[expose] public section
 
 noncomputable section
 

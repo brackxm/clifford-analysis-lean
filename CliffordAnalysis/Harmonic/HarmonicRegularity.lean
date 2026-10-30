@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.PoissonRepresentation
-import CliffordAnalysis.Analysis.ParametricSmooth
-import CliffordAnalysis.Smooth.Local
-import CliffordAnalysis.Analysis.HarmonicConstructions
+module
+
+public import CliffordAnalysis.Harmonic.PoissonRepresentation
+public import CliffordAnalysis.Analysis.ParametricSmooth
+public import CliffordAnalysis.Smooth.Local
+public import CliffordAnalysis.Analysis.HarmonicConstructions
 
 /-!
 # Harmonic functions are smooth
@@ -23,6 +25,8 @@ with `D f = 0` on an open set is monogenic in the library's `C^∞` sense
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

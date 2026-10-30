@@ -4,11 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.Rodrigues
-import CliffordAnalysis.Polynomial.FischerInner
-import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import Mathlib.MeasureTheory.Integral.Pi
+module
+
+public import CliffordAnalysis.Smooth.Rodrigues
+public import CliffordAnalysis.Polynomial.FischerInner
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
+public import Mathlib.MeasureTheory.Integral.Pi
 
 /-!
 # Orthogonality of the Clifford–Hermite polynomials in `L²(ℝⁿ; e^{−|x|²/2})`
@@ -50,6 +52,8 @@ in this file, which proves only the recursion: they are in `Spherical/HermiteNor
 factorization of a Gaussian integral of a homogeneous function, `integral_gaussian_smul_homogeneous`
 (`Spherical/Polar.lean`), into a sphere integral and `Γ` [DSS92, III.1.2.3, Theorem 6].
 -/
+
+@[expose] public section
 
 noncomputable section
 

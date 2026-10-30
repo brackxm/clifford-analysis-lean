@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.SmoothFunctionSeminorms
+module
+
+public import CliffordAnalysis.Transform.SmoothFunctionSeminorms
 
 /-!
 # Continuity of `F` and `F⁻¹` on the test functions
@@ -33,6 +35,8 @@ convergence in `D` as convergence in one `D_K`, `K` a ball, along any filter.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

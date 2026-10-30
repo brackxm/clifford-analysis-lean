@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.TracePairing
-import CliffordAnalysis.AnalyticFunctional.RadialMeans
+module
+
+public import CliffordAnalysis.AnalyticFunctional.TracePairing
+public import CliffordAnalysis.AnalyticFunctional.RadialMeans
 
 /-!
 # The sphere integrals of `ML₂(∂B)` increase, and the inner product `(f, g)_R`
@@ -58,6 +60,8 @@ from [BDS82, 24.15]. The bound `τ_{e₀}(fλ, fλ)_R ≤ |λ|₀² ‖f‖²_R`
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

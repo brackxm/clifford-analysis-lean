@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.GeneralizedCKCauchyPlaneWave
-import CliffordAnalysis.GeneralizedPower.FueterSceGeneralizedCK
+module
+
+public import CliffordAnalysis.GeneralizedPower.GeneralizedCKCauchyPlaneWave
+public import CliffordAnalysis.GeneralizedPower.FueterSceGeneralizedCK
 
 /-!
 # The Fueter–Sce map on negative powers
@@ -30,6 +32,8 @@ computed for the unnormalized kernel.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

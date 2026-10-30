@@ -4,13 +4,15 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Derivative
-import CliffordAnalysis.Polynomial.Position
-import CliffordAnalysis.Smooth.Derivative
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.Analysis.Calculus.ContDiff.Operations
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
+module
+
+public import CliffordAnalysis.Polynomial.Derivative
+public import CliffordAnalysis.Polynomial.Position
+public import CliffordAnalysis.Smooth.Derivative
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 # Smooth realization of Euclidean Clifford polynomials
@@ -20,6 +22,8 @@ The key bridge theorem identifies the analytic coordinate derivative of evaluati
 formal `MvPolynomial.pderiv`.  The Clifford-valued tensor realization is then built by
 tensor-product linearity from `(a ⊗ p)♯(x) = p(x) • a`.
 -/
+
+@[expose] public section
 
 open scoped ContDiff
 
@@ -91,7 +95,7 @@ theorem scalarPolynomialRealize_contDiff
   | add p q hp hq =>
       convert! hp.add hq using 1 ; simp
   | mul_X p j hp =>
-      convert! hp.mul (contDiff_apply ℝ ℝ j) using 1 ; simp
+      convert! hp.mul (contDiff_apply ℝ (fun _ => ℝ) j) using 1 ; simp
 
 /-- The bilinear map underlying realization of Clifford-valued polynomials. -/
 def cliffordPolynomialRealizeBilinear (n : ℕ) :

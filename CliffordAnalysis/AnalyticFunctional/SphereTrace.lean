@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.LaurentSplitting
+module
+
+public import CliffordAnalysis.FunctionTheory.LaurentSplitting
 
 /-!
 # Traces on the sphere of functions monogenic in an annulus
@@ -31,6 +33,8 @@ The existence half of 28.4 is `CKSmooth/SphereCKExtension.lean` and, for functio
 the points of `S`, `AnalyticFunctional/SphereAnalyticRestriction.lean`; the uniqueness half is
 `Harmonic/SphereUniqueness.lean`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

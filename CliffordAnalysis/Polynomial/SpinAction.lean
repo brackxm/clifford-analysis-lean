@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.LinearSubstitution
-import CliffordAnalysis.Euclidean.MonomialProduct
-import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
-import Mathlib.LinearAlgebra.CliffordAlgebra.Star
+module
+
+public import CliffordAnalysis.Polynomial.LinearSubstitution
+public import CliffordAnalysis.Euclidean.MonomialProduct
+public import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
 
 /-!
 # The `Spin` action in mathlib's sense
@@ -51,6 +53,8 @@ is the vector `A v` (`star_mul_ι_mul_of_spinRows`), and the action commutes wit
 operator as well (`polynomialPosition_spinActionLinear`) — with `[D, L(s)] = 0` the whole of
 [DSS92, II.1.12.2, Proposition 1, p. 221] for every `s ∈ spinGroup`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

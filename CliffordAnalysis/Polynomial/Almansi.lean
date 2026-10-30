@@ -4,12 +4,14 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Algebra.InternalDirectSum
-import CliffordAnalysis.Polynomial.DiracTermination
-import CliffordAnalysis.Polynomial.FischerDirectSum
-import CliffordAnalysis.Polynomial.HomogeneousComponent
-import CliffordAnalysis.Polynomial.PositionPowerDirac
-import CliffordAnalysis.Scalar.Almansi
+module
+
+public import CliffordAnalysis.Algebra.InternalDirectSum
+public import CliffordAnalysis.Polynomial.DiracTermination
+public import CliffordAnalysis.Polynomial.FischerDirectSum
+public import CliffordAnalysis.Polynomial.HomogeneousComponent
+public import CliffordAnalysis.Polynomial.PositionPowerDirac
+public import CliffordAnalysis.Scalar.Almansi
 
 /-!
 # The Almansi decomposition of `ker Dᵐ`
@@ -21,7 +23,8 @@ Almansi's theorem for the Dirac operator: for `0 < n`, a Clifford polynomial `f`
 
 and the `gⱼ` are unique (`polynomialDiracIterate_eq_zero_iff_exists_almansi`, `almansi_unique`).
 As submodules, `ker Dᵐ = ⨁_{j<m} xʲ · ker D` (`iSup_almansiPiece`, `almansiPiece_iSupIndep`,
-`almansi_isInternal`).  This is [MR02, Theorem 2.1 and eq. (5), p. 1544] for polynomials; the
+`almansi_isInternal`), and `P_k = H(k) ⊕ xH(k − 1) ⊕ ⋯ ⊕ xᵏH(0)` [MR02, (8)]
+(`positionMonogenicPiece_iSupIndep_and_iSup`).  This is [MR02, Theorem 2.1 and eq. (5), p. 1544] for polynomials; the
 source proves it for smooth functions on a star-like domain (`Harmonic/StarLikeAlmansi.lean`), with
 explicit formulas (4) for the `gⱼ` through radial integral operators (`Harmonic/AlmansiFormulas.lean`).  The proof below goes
 through the Fischer decomposition instead.
@@ -51,6 +54,8 @@ one degree at a time.
 side is the constants.  The scalar half, `ker Δᵐ = ⨁_{j<m} |x|^{2j} · ker Δ`, is
 `CliffordAnalysis.Scalar.Almansi`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -573,6 +578,14 @@ theorem almansiPiece_iSupIndep {n : ℕ} (hn : 0 < n) (m : ℕ) :
   have hj := almansi_unique hn hG hG' hGsum j j.2
   simp only [G, G', j.2, ↓reduceDIte, Fin.eta] at hj
   rw [← hg' j, ← hg₂' j, hj]
+
+/-- **[MR02, (8), p. 1545]**, `P_k = H(k) ⊕ xH(k − 1) ⊕ ⋯ ⊕ xᵏH(0)`, `n ≥ 1`: the pieces
+`xˢH(k − s)` are independent and span the homogeneous polynomials of degree `k`
+(`positionMonogenicPiece_iSupIndep`, `iSup_positionMonogenicPiece`). -/
+theorem positionMonogenicPiece_iSupIndep_and_iSup {n : ℕ} (hn : 0 < n) (k : ℕ) :
+    iSupIndep (positionMonogenicPiece n k) ∧
+      ⨆ s, positionMonogenicPiece n k s = (homogeneousCliffordSubmodule n k).restrictScalars ℝ :=
+  ⟨positionMonogenicPiece_iSupIndep hn k, iSup_positionMonogenicPiece hn k⟩
 
 /-- **Almansi's theorem as an internal direct sum**: `ker Dᵐ = ⨁_{j<m} xʲ · ker D`, read inside
 `ker Dᵐ`, where mathlib's predicate lives. -/

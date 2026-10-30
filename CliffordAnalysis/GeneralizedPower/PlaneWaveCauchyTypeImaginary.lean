@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWaveCauchyTypeNegative
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveCauchyTypeNegative
 
 /-!
 # The plane-wave integrals as Cauchy type integrals through the odd constants: (4.14)
@@ -38,6 +40,8 @@ Real `α`, in the windows `k − 1 < α < k`, `α > −1`, where (4.12) is prove
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

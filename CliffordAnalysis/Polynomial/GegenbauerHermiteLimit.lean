@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polynomial.CliffordGegenbauer
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import CliffordAnalysis.Polynomial.CliffordGegenbauer
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # The Clifford–Hermite polynomials as limits of Clifford–Gegenbauer polynomials
@@ -32,6 +34,8 @@ coefficientwise.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -142,5 +146,14 @@ theorem tendsto_gegenbauerRadial_one_eval_one_atTop (N : ℕ) :
   rw [show -1 / √(2 * α) * -(2 * α + 2) = (2 * α + 2) / √(2 * α) by ring, le_div_iff₀ hr0, ← sq,
     hr]
   linarith
+
+/-- **The printed limit fails** [DSS92, III.1.2.4, Theorem 1, p. 309]: with the argument unrescaled,
+at `s = 1`, `t = 1`, `(−1/√(2α))¹ g_α(1)` does not tend to `h(1)`; it tends to `+∞`
+(`tendsto_gegenbauerRadial_one_eval_one_atTop`). -/
+theorem not_tendsto_gegenbauerRadial_one_eval_one_printed (N : ℕ) :
+    ¬ Tendsto (fun α : ℝ => (-1 / √(2 * α)) ^ 1 * (gegenbauerRadial α N 1).eval 1) atTop
+      (𝓝 ((hermiteRadial N 1).eval 1)) := by
+  simp only [pow_one]
+  exact not_tendsto_nhds_of_tendsto_atTop (tendsto_gegenbauerRadial_one_eval_one_atTop N) _
 
 end CliffordAnalysis

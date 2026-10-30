@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Euclidean.Frame
-import CliffordAnalysis.Euclidean.Basis
-import Mathlib.Algebra.MvPolynomial.PDeriv
-import Mathlib.LinearAlgebra.TensorProduct.Tower
+module
+
+public import CliffordAnalysis.Euclidean.Frame
+public import CliffordAnalysis.Euclidean.Basis
+public import Mathlib.Algebra.MvPolynomial.PDeriv
+public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
 /-!
 # Clifford-valued Euclidean polynomials
@@ -20,6 +22,8 @@ Keeping the polynomial variables in the second tensor factor avoids requiring th
 (noncommutative) Clifford algebra to be a coefficient ring for `MvPolynomial`.
 The tensor product inherits the left Clifford-module structure from its first factor.
 -/
+
+@[expose] public section
 
 noncomputable section
 

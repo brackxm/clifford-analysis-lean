@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.PositionDirac
+module
+
+public import CliffordAnalysis.Polynomial.PositionDirac
 
 /-!
 # Radial multiplication on Clifford-valued polynomials
@@ -19,6 +21,8 @@ Keeping radial multiplication here rather than inside the Fischer development
 lets `CliffordAnalysis.Polynomial.OperatorRelations` state the operator-algebra
 identity `X² = -|x|²` without depending on the whole Fischer decomposition.
 -/
+
+@[expose] public section
 
 noncomputable section
 

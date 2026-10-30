@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polynomial.CliffordHStar
-import Mathlib.MeasureTheory.VectorMeasure.Integral
-import Mathlib.Topology.MetricSpace.Thickening
+module
+
+public import CliffordAnalysis.Polynomial.CliffordHStar
+public import Mathlib.MeasureTheory.VectorMeasure.Integral
+public import Mathlib.Topology.MetricSpace.Thickening
 
 /-!
 # Continuous `Cl_{0,n}`-valued functions and `Cl_{0,n}`-valued measures
@@ -63,6 +65,8 @@ The Riesz representation theorems 3.3 and the end of 3.4, which rest on the repr
 bounded real functionals on `C⁰(K;ℝ)` by signed measures (mathlib has the Riesz–Markov–Kakutani
 theorem for positive functionals), are `Polynomial/CliffordRieszRepresentation.lean`.
 -/
+
+@[expose] public section
 
 open Finset MeasureTheory
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.Continuation
-import CliffordAnalysis.CKSmooth.GeneralizedPowerPolynomial
+module
+
+public import CliffordAnalysis.GeneralizedPower.Continuation
+public import CliffordAnalysis.CKSmooth.GeneralizedPowerPolynomial
 
 /-!
 # The generalized powers of degree `−n − s` off the origin
@@ -24,6 +26,8 @@ they generate `M⁻(m + 1; s)` is `FunctionTheory/OuterMonogenicCK.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

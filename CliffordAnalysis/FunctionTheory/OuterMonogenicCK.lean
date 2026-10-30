@@ -3,12 +3,14 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.OuterSpherical
-import CliffordAnalysis.CKSmooth.Painleve
-import CliffordAnalysis.CKSmooth.Classical
-import CliffordAnalysis.Harmonic.RemovableSingularity
-import CliffordAnalysis.CK.PositionPowerExtension
-import CliffordAnalysis.Axial.CKFischerOrthogonality
+module
+
+public import CliffordAnalysis.GeneralizedPower.OuterSpherical
+public import CliffordAnalysis.CKSmooth.Painleve
+public import CliffordAnalysis.CKSmooth.Classical
+public import CliffordAnalysis.Harmonic.RemovableSingularity
+public import CliffordAnalysis.CK.PositionPowerExtension
+public import CliffordAnalysis.Axial.CKFischerOrthogonality
 
 /-!
 # The outer spherical monogenics of the CK model
@@ -47,6 +49,8 @@ Remark (5), is `Axial/CKFischerOrthogonality.lean` for the inner ones and is not
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

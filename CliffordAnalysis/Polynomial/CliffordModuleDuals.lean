@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polynomial.CliffordHStar
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.LocallyConvex.WithSeminorms
-import Mathlib.Analysis.Normed.Module.Seminorm.Basic
+module
+
+public import CliffordAnalysis.Polynomial.CliffordHStar
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
+public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 
 /-!
 # Proper systems of seminorms and the dual of a `Cl_{0,n}`-module
@@ -53,6 +55,8 @@ the same reason [P₁] (ii) for `P_{Q,F}` on `𝓛(X, Y)` is stated only for `Y 
 The real dual `X'` of 2.6 is the bounded real functionals, related to `X*` in
 `CliffordAnalysis.Polynomial.CliffordFunctionals` (2.9) and `Polynomial/QuadraticSpaceRealDual.lean`.
 -/
+
+@[expose] public section
 
 open Finset MulOpposite
 open scoped Pointwise

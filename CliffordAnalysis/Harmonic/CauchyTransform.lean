@@ -3,9 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.CauchyBall
-import CliffordAnalysis.Harmonic.MittagLeffler
-import CliffordAnalysis.Harmonic.Liouville
+module
+
+public import CliffordAnalysis.Harmonic.CauchyBall
+public import CliffordAnalysis.Harmonic.MittagLeffler
+public import CliffordAnalysis.Harmonic.Liouville
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 /-!
 # The Cauchy transform and the Teodorescu transform
@@ -17,7 +21,8 @@ import CliffordAnalysis.Harmonic.Liouville
 
 * `cliffordCoordinates_fundamentalSolution`, `measurable_…`, `locallyIntegrable_…`, `…_neg`, `reverse_fundamentalSolution`,
   `tendsto_cliffordCoordinates_fundamentalSolution_cocompact` — `E` in coordinates: measurable, locally integrable, odd,
-  its own reverse, vanishing at infinity.
+  its own reverse, vanishing at infinity; `smoothTwoSidedMonogenicOnNhd_fundamentalSolution` — left and right
+  monogenic off the origin.
 * `cliffordCoordinates_eq_integral_fundamentalSolution_mul_smoothDirac` — `f = E ⋆ D f` for `f` of class `C¹` with
   compact support [BDS82, 17.4–17.5], and `f = E ⋆ D(ψ f)` where `ψ = 1` for `f` of class `C¹` on an open set and `ψ`
   of compact support in it [BDS82, 17.12] (`…_smul`); on the right `f = (f D) ⋆ E`; `f = E ⋆ D(ψ f)` outside a ball and outside any
@@ -50,6 +55,8 @@ import CliffordAnalysis.Harmonic.Liouville
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -100,6 +107,20 @@ theorem reverse_fundamentalSolution (z : EuclideanPoint n) :
   have := congrFun (smoothReverse_cauchyKernel (n := n)) z
   simp only [smoothReverse] at this
   rw [fundamentalSolution, map_smul, this]
+
+/-- **`E` is left and right monogenic off the origin** ([DSS92, II.0.2.2, (1), p. 146]): a real
+multiple of the Cauchy kernel, left monogenic there (`smoothMonogenicOnNhd_cauchyKernel`), and its
+own reverse (`reverse_fundamentalSolution`), so right monogenic too. -/
+theorem smoothTwoSidedMonogenicOnNhd_fundamentalSolution :
+    SmoothTwoSidedMonogenicOnNhd (fundamentalSolution n) {0}ᶜ := fun x hx => by
+  have hL : SmoothMonogenicAt (fundamentalSolution n) x :=
+    (smoothMonogenicOnNhd_cauchyKernel x hx).real_smul _
+  have hR : SmoothRightMonogenicAt (fundamentalSolution n) x := by
+    rw [smoothRightMonogenicAt_iff_smoothMonogenicAt_smoothReverse]
+    convert hL using 1
+    funext y
+    exact reverse_fundamentalSolution y
+  exact ⟨hL, hR.2⟩
 
 /-- For `n ≥ 2`, `E` vanishes at infinity. -/
 theorem tendsto_cliffordCoordinates_fundamentalSolution_cocompact (hn : 2 ≤ n) :

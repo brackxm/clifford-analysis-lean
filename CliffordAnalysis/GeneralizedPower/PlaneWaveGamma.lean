@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWaveConstants
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveConstants
 
 /-!
 # The plane-wave constants as Gamma quotients
@@ -28,6 +30,8 @@ generalized power integrals (`betaHalf_mul_funkHeckeCoefficient_im_cpow`, [DSS92
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polynomial.PolyaxialFischer
-import CliffordAnalysis.Polynomial.SeparatelyMonogenic
+module
+
+public import CliffordAnalysis.Polynomial.PolyaxialFischer
+public import CliffordAnalysis.Polynomial.SeparatelyMonogenic
 
 /-!
 # The generalized Cauchy–Kovalevskaya extension for polynomials, axis of any dimension
@@ -37,6 +39,8 @@ functions is not restated.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

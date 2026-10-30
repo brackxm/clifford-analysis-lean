@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.SeparatelyMonogenic
+module
+
+public import CliffordAnalysis.Polynomial.SeparatelyMonogenic
 
 /-!
 # Lemma 4.4 for every codegree: the Jacobi factors `S_{s,k,ℓ}`
@@ -54,10 +56,12 @@ the statements are for every `f ∈ M⁺_{(k,ℓ)}` rather than for the products
 (which lie in `M⁺_{(k,ℓ)}`, p. 263). The Jacobi polynomials enter only through their
 homogeneous form; the source gives no formula for them, and the explicit sum is the classical
 one. The orthogonality in `L₂(S^{m−1})` and the basis property of Theorem 4.5 for different `(k, ℓ)`,
-and Lemma 4.3, are `Spherical/SeparatelyMonogenicBasis.lean`; the `Γ(0, m)`-valuedness is not formalized.
+and Lemma 4.3, are `Spherical/Polyaxial/SeparatelyMonogenicBasis.lean`; the `Γ(0, m)`-valuedness is not formalized.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

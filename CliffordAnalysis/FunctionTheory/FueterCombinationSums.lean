@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.CauchyKernelFueterExpansion
+module
+
+public import CliffordAnalysis.FunctionTheory.CauchyKernelFueterExpansion
 
 /-!
 # The Fueter expansions summed over combinations
@@ -71,6 +73,8 @@ count `k!/α!` of sequences with exponent `α` (`card_filter_ckWordExponent_mul`
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

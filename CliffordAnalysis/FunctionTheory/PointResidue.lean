@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierBorelCoefficients
-import CliffordAnalysis.FunctionTheory.OuterBasis
-import CliffordAnalysis.Transform.FourierBorelAnnulus
-import CliffordAnalysis.FunctionTheory.TaylorCoefficientFlux
-import CliffordAnalysis.Harmonic.SphericalExpansion
+module
+
+public import CliffordAnalysis.Transform.FourierBorelCoefficients
+public import CliffordAnalysis.FunctionTheory.OuterBasis
+public import CliffordAnalysis.Transform.FourierBorelAnnulus
+public import CliffordAnalysis.FunctionTheory.TaylorCoefficientFlux
+public import CliffordAnalysis.Harmonic.SphericalExpansion
 
 /-!
 # The residue at a point through Taylor and Laurent coefficients
@@ -53,6 +55,8 @@ which for a point is the flux through a small sphere (p. 385); the flux is used 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

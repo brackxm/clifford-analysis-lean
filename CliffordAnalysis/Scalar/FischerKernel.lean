@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Scalar.FischerIsobaricPolar
-import Mathlib.RingTheory.MvPolynomial.Basic
+module
+
+public import CliffordAnalysis.Scalar.FischerIsobaricPolar
+public import Mathlib.RingTheory.MvPolynomial.Basic
 
 /-!
 # Fischer's kernels of linear operations
@@ -66,6 +68,8 @@ reduction of §10 I to separated variables and the application of (73) to Satz 2
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

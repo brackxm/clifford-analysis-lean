@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.SphereAngular
-import CliffordAnalysis.GeneralizedTaylor.SphereYDirac
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.SphereAngular
+public import CliffordAnalysis.GeneralizedTaylor.SphereYDirac
 
 /-!
 # `∂_x f_k = (∂_x f)_k` and the monogenicity of `f_k` off the axis
@@ -50,6 +52,8 @@ is already monogenic (`GeneralizedTaylor/AxisGlue.lean`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

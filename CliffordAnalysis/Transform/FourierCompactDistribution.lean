@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.ExponentialExpansion
+module
+
+public import CliffordAnalysis.Transform.ExponentialExpansion
 
 /-!
 # The generalized Fourier transform of distributions with compact support
@@ -72,6 +74,8 @@ states that if `supp T ⊂ B̊(0, R)` then `|FT(x)| ≤ C (1 + |x|²)ᵏ e^{R |x
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

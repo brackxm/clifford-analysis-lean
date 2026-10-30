@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Scalar.HarmonicDimension
+module
+
+public import CliffordAnalysis.Scalar.HarmonicDimension
 
 /-!
 # The harmonic polynomials of the plane: `Re zᵏ`, `Im zᵏ`
@@ -20,6 +22,8 @@ the Cauchy–Riemann relations `∂₁ Re z^{k+1} = (k + 1) Re zᵏ = ∂₂ Im 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

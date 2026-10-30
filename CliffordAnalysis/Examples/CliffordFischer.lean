@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Fischer
+module
+
+public import CliffordAnalysis.Polynomial.Fischer
 
 /-!
 # Worked example: the first Fischer splitting of a degree-one polynomial
@@ -39,6 +41,8 @@ repackaging `cliffordFischer_isInternal` beside it.  This paragraph recorded
 finding `R7` of `docs/audit.md` from the consumer side; `R7` is now closed and
 the paragraph is kept only so the record shows when it stopped being true.
 -/
+
+@[expose] public section
 
 noncomputable section
 

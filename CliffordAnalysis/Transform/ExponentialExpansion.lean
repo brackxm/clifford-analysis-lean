@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierGrowth
+module
+
+public import CliffordAnalysis.Transform.FourierGrowth
 
 /-!
 # The expansion of the exponential function and the estimates on `L_{s₁…sₙ}`
@@ -55,6 +57,8 @@ for every `t`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -376,7 +380,7 @@ theorem contDiff_cliffordExpL (S : Finset (Fin n)) :
     ContDiff ℝ ∞ fun p : EuclideanPoint n × ℝ =>
       euclideanCliffordCoordinateEquiv n (cliffordExpL p.1 S p.2) := by
   have hq : ContDiff ℝ ∞ fun p : EuclideanPoint n × ℝ => (∑ i, p.1 i ^ 2) * p.2 ^ 2 :=
-    (ContDiff.sum fun i _ => ((contDiff_apply ℝ ℝ i).comp contDiff_fst).pow 2).mul
+    (ContDiff.sum fun i _ => ((contDiff_apply ℝ (fun _ => ℝ) i).comp contDiff_fst).pow 2).mul
       (contDiff_snd.pow 2)
   simp only [cliffordExpL_coord]
   exact ((contDiff_coshSqrtSeries.comp hq).smul contDiff_const).add
@@ -425,7 +429,7 @@ theorem norm_iteratedFDeriv_cliffordExpL_le (S : Finset (Fin n)) (N : ℕ) (x₀
       cliffordExpLBound S N t * Real.exp (√(∑ i, t i ^ 2) * |x₀|) * (1 + x₀ ^ 2) ^ (N + 1) := by
   set q : EuclideanPoint n → ℝ := fun y => (∑ i, y i ^ 2) * x₀ ^ 2 with hq_def
   have hq : ContDiff ℝ ∞ q :=
-    (ContDiff.sum fun i _ => (contDiff_apply ℝ ℝ i).pow 2).mul contDiff_const
+    (ContDiff.sum fun i _ => (contDiff_apply ℝ (fun _ => ℝ) i).pow 2).mul contDiff_const
   set v := euclideanCliffordCoordinateEquiv n (euclideanCliffordMonomial n S)
   set Λ := cliffordExpOddCLM S
   set X : ℝ := (n + 1) * (x₀ ^ 2 + 1) * (‖t‖ + 1) ^ 2 with hX_def

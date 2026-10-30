@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.CauchyTransform
-import CliffordAnalysis.Harmonic.MaximumModulus
+module
+
+public import CliffordAnalysis.Harmonic.CauchyTransform
+public import CliffordAnalysis.Harmonic.MaximumModulus
 
 /-!
 # Monogenic functions regular at infinity: closedness and the entire case
@@ -39,6 +41,8 @@ assumed monogenic. The left monogenic case only; the right one is the mirror ima
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

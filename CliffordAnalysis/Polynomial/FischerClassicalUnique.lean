@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.FischerClassical
+module
+
+public import CliffordAnalysis.Polynomial.FischerClassical
 
 /-!
 # Uniqueness of the single-index classical Fischer decomposition
@@ -12,6 +14,8 @@ import CliffordAnalysis.Polynomial.FischerClassical
 The classical single-index Fischer expansion is unique, and so are its monogenic
 components.
 -/
+
+@[expose] public section
 
 noncomputable section
 

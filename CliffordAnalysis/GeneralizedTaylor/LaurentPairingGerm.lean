@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.LaurentPairing
-import CliffordAnalysis.FunctionTheory.RungeAnnihilatorComponents
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.LaurentPairing
+public import CliffordAnalysis.FunctionTheory.RungeAnnihilatorComponents
 
 /-!
 # The pairing of Theorem 5.3.2 separates the germs on `K`
@@ -36,6 +38,8 @@ on `K` is read as "`g = 0` on an open neighbourhood of `K`".
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

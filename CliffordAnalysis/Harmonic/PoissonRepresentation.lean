@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.PoissonHarmonic
-import CliffordAnalysis.Analysis.MaximumPrinciple
-import CliffordAnalysis.Analysis.HarmonicConstructions
+module
+
+public import CliffordAnalysis.Harmonic.PoissonHarmonic
+public import CliffordAnalysis.Analysis.MaximumPrinciple
+public import CliffordAnalysis.Analysis.HarmonicConstructions
 
 /-!
 # Harmonic functions are Poisson integrals; the mean-value property
@@ -32,6 +34,8 @@ converse of the mean-value property.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

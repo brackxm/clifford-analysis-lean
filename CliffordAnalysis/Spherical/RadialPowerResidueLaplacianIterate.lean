@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Analysis.IteratedFDerivSymmetric
-import CliffordAnalysis.Spherical.GaussianMultilinearMoments
-import CliffordAnalysis.Spherical.SphereIntegralRadialTaylor
+module
+
+public import CliffordAnalysis.Analysis.IteratedFDerivSymmetric
+public import CliffordAnalysis.Spherical.GaussianMultilinearMoments
+public import CliffordAnalysis.Spherical.SphereIntegralRadialTaylor
 
 /-!
 # The residue of `ρ^α` at `−m − 2j` is `A_m Γ(m/2) Δ^jδ/(2^{2j} j! Γ(m/2 + j))`
@@ -32,6 +34,12 @@ integral is `σ (2j)! Γ(m/2)/(4^j j! Γ(m/2 + j)) tr^j D^{2j}φ(0)`
 * `tendsto_mul_radialPowerCont_hessianTrace_iterate` — **(5.8)**: for `φ` smooth with compact
   support and `2j < N`, `(α + m + 2j) ⟨ρ^α, φ⟩ → σ Γ(m/2)/(4^j j! Γ(m/2 + j)) Δ^jφ(0)` as
   `α → −m − 2j`.
+* `iteratedDeriv_sphereIntegralRadial_zero_of_odd`,
+  `iteratedDeriv_two_mul_sphereIntegralRadial_zero_eq_div`,
+  `tendsto_mul_radialPowerCont_two_mul` — the same in the form of [BDKS05, Proposition 3.3 (i)
+  and Theorem 5.1 at `p = 0`]: `M^{(k)}(0) = 0` for odd `k`, `M^{(2l)}(0) = σ Δ^lφ(0)/C(l)` and
+  the residue `σ Δ^lφ(0)/((2l)! C(l))` at `α = −m − 2l`, with the source's constant
+  `C(l) = 2^{2l} l!/(2l)! · Γ(m/2 + l)/Γ(m/2)`.
 
 ## Deviations from the source
 
@@ -44,6 +52,8 @@ the Hessian, `Δ^j` its `j`-th iterate (`hessianTrace^[j]`); `A_m` is `σ(S^{m�
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -154,5 +164,65 @@ theorem tendsto_mul_radialPowerCont_hessianTrace_iterate (hm : 0 < m) (hφ : Con
   rw [e, iteratedDeriv_two_mul_sphereIntegralRadial_zero hm hφ] at h
   push_cast at h ⊢
   exact h
+
+
+/-- **The odd derivatives of the spherical mean vanish at `0`** [BDKS05, Proposition 3.3 (i) at
+`p = 0`]: `M^{(k)}(0) = 0` for odd `k`, `M` being even (`sphereIntegralRadial_neg`). -/
+theorem iteratedDeriv_sphereIntegralRadial_zero_of_odd (hφ : ContDiff ℝ ∞ φ) {k : ℕ}
+    (hk : Odd k) : iteratedDeriv k (sphereIntegralRadial m φ) 0 = 0 := by
+  have h := halfLineTaylorCoeff_sphereIntegralRadial_of_odd φ hk
+  rw [halfLineTaylorCoeff, iteratedDeriv_ofReal_comp (contDiff_sphereIntegralRadial hφ),
+    div_eq_zero_iff] at h
+  rcases h with h | h
+  · exact_mod_cast h
+  · exact absurd h (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k))
+
+/-- **The even derivatives of the spherical mean at `0`** in the form of [BDKS05,
+Proposition 3.3 (i) at `p = 0`]: `M^{(2l)}(0) = σ(S^{m−1}) Δ^lφ(0)/C(l)`, with
+`C(l) = 2^{2l} l!/(2l)! · Γ(m/2 + l)/Γ(m/2)`. -/
+theorem iteratedDeriv_two_mul_sphereIntegralRadial_zero_eq_div (hm : 0 < m)
+    (hφ : ContDiff ℝ ∞ φ) (l : ℕ) :
+    iteratedDeriv (2 * l) (sphereIntegralRadial m φ) 0 =
+      (sphereMeasure m).real univ * (hessianTrace^[l] φ) 0 /
+        (2 ^ (2 * l) * l.factorial / (2 * l).factorial *
+          (Real.Gamma (m / 2 + l) / Real.Gamma (m / 2))) := by
+  have h := iteratedDeriv_two_mul_sphereIntegralRadial_zero hm hφ l
+  have hm' : (0 : ℝ) < m / 2 := div_pos (by exact_mod_cast hm) two_pos
+  have hg0 : Real.Gamma (m / 2) ≠ 0 := (Real.Gamma_pos_of_pos hm').ne'
+  have hg : Real.Gamma (m / 2 + l) ≠ 0 :=
+    (Real.Gamma_pos_of_pos (add_pos_of_pos_of_nonneg hm' (Nat.cast_nonneg l))).ne'
+  have hf : ((2 * l).factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+  have hl : (l.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+  rw [div_eq_iff hf] at h
+  rw [h, pow_mul]
+  field_simp
+  ring
+
+/-- **The residue of `T_λ` at `λ = −m − 2l`** in the form of [BDKS05, Theorem 5.1 at `p = 0`]:
+`(α + m + 2l) ⟨ρ^α, φ⟩ → σ(S^{m−1}) Δ^lφ(0)/((2l)! C(l))` as `α → −m − 2l`, with
+`C(l) = 2^{2l} l!/(2l)! · Γ(m/2 + l)/Γ(m/2)`. -/
+theorem tendsto_mul_radialPowerCont_two_mul (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ)
+    (hcs : HasCompactSupport φ) {N l : ℕ} (hN : 2 * l < N) :
+    Tendsto (fun α : ℂ => (α + m + 2 * l) * radialPowerCont m φ N α)
+      (𝓝[≠] (-((m : ℂ) + 2 * l)))
+      (𝓝 (((sphereMeasure m).real univ / ((2 * l).factorial *
+        (2 ^ (2 * l) * l.factorial / (2 * l).factorial *
+          (Real.Gamma (m / 2 + l) / Real.Gamma (m / 2)))) * (hessianTrace^[l] φ) 0 : ℝ) : ℂ)) := by
+  have hm' : (0 : ℝ) < m / 2 := div_pos (by exact_mod_cast hm) two_pos
+  have hg0 : Real.Gamma (m / 2) ≠ 0 := (Real.Gamma_pos_of_pos hm').ne'
+  have hg : Real.Gamma (m / 2 + l) ≠ 0 :=
+    (Real.Gamma_pos_of_pos (add_pos_of_pos_of_nonneg hm' (Nat.cast_nonneg l))).ne'
+  have hf : ((2 * l).factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+  have hl : (l.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)
+  have e : (sphereMeasure m).real univ / ((2 * l).factorial *
+      (2 ^ (2 * l) * l.factorial / (2 * l).factorial *
+        (Real.Gamma (m / 2 + l) / Real.Gamma (m / 2)))) * (hessianTrace^[l] φ) 0 =
+      (sphereMeasure m).real univ * Real.Gamma (m / 2) /
+        (4 ^ l * l.factorial * Real.Gamma (m / 2 + l)) * (hessianTrace^[l] φ) 0 := by
+    rw [pow_mul]
+    field_simp
+    ring
+  rw [e]
+  exact tendsto_mul_radialPowerCont_hessianTrace_iterate hm hφ hcs hN
 
 end CliffordAnalysis

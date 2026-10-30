@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.FunkHeckeIntegrable
+module
+
+public import CliffordAnalysis.FunctionTheory.FunkHeckeIntegrable
 
 /-!
 # (4.11) for `−1 < α ≤ 0`
@@ -36,6 +38,8 @@ The integrals against `ω Pₖ` are those of `−i z^α` against `Pₖ` (`planeW
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

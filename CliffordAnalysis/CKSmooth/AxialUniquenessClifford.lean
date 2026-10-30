@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.AxialUniquenessDegree
-import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
-import CliffordAnalysis.Axial.FueterSceLocal
+module
+
+public import CliffordAnalysis.CKSmooth.AxialUniquenessDegree
+public import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
+public import CliffordAnalysis.Axial.FueterSceLocal
 
 /-!
 # Axial monogenic functions with Clifford-valued coefficients
@@ -31,6 +33,8 @@ with real `a_S`, `b_S`. `CKSmooth/AxialUniqueness.lean` treats one real pair. He
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

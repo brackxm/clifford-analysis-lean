@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierSchwartzContinuity
+module
+
+public import CliffordAnalysis.Transform.FourierSchwartzContinuity
 
 /-!
 # The one-variable transforms `Fⱼ` on the rapidly decreasing functions
@@ -53,6 +55,8 @@ Fréchet derivative written through the partial ones.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Fueter
-import CliffordAnalysis.CK.HomogeneousEquivalence
-import CliffordAnalysis.Polynomial.DegreeOneBasis
+module
+
+public import CliffordAnalysis.CK.Fueter
+public import CliffordAnalysis.CK.HomogeneousEquivalence
+public import CliffordAnalysis.Polynomial.DegreeOneBasis
 
 /-!
 # Explicit degree-one Fueter basis
@@ -18,6 +20,8 @@ vectors are the Clifford-coefficient Fueter polynomials
 
 `e_S xᵢ - x₀ eᵢ e_S`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

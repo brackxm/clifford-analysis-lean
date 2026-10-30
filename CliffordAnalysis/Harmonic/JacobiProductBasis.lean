@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.SeparatelyMonogenicProductBasis
+module
+
+public import CliffordAnalysis.Harmonic.Polyaxial.SeparatelyMonogenicProductBasis
 
 /-!
 # Theorem 4.5: the basis `M^{(i,j)}_{k,ℓ}` of `M⁺(a + b; s)`
@@ -16,11 +18,11 @@ its parts:
 
 * `jacobiProduct_injective`, `range_jacobiProduct` — `P ⊗ Q ↦ S_{s,k,ℓ}(P(x₁) Q(x₂))` is injective
   on `M⁺(a; k) ⊗ M⁺(b; ℓ)` with range `S_{s,k,ℓ} M⁺_{(k,ℓ)}`: the products of bases form a basis of
-  `M⁺_{(k,ℓ)}` (`Harmonic/SeparatelyMonogenicProductBasis.lean`), and `S_{s,k,ℓ}` is injective there
+  `M⁺_{(k,ℓ)}` (`Harmonic/Polyaxial/SeparatelyMonogenicProductBasis.lean`), and `S_{s,k,ℓ}` is injective there
   (`eq_zero_of_jacobiFactor_eq_zero`).
 * `jacobiProductEquiv` — `⨁_{k+ℓ≤s} M⁺(a; k) ⊗ M⁺(b; ℓ) ≃ M⁺(a + b; s)`, from the spanning and the
   independence of the `S_{s,k,ℓ} M⁺_{(k,ℓ)}` (`iSup_jacobiFactor_eq`, `iSupIndep_jacobiFactor`,
-  `Spherical/SeparatelyMonogenicBasis.lean`).
+  `Spherical/Polyaxial/SeparatelyMonogenicBasis.lean`).
 * `jacobiProductBasis`, `jacobiProductBasis_apply` — **Theorem 4.5, the basis**: for any bases
   `(B_k)` of the `M⁺(a; k)` and `(C_ℓ)` of the `M⁺(b; ℓ)`, the `S_{s,k,ℓ}(B_k^{(i)}(x₁) C_ℓ^{(j)}(x₂))`,
   indexed by `(k, ℓ)` with `k + ℓ ≤ s` and `(i, j)`, form a basis of `M⁺(a + b; s)`.
@@ -38,6 +40,8 @@ the Clifford algebra, with its orthogonality, is `Harmonic/JacobiProductRightBas
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

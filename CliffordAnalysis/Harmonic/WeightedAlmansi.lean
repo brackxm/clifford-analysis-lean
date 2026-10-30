@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.Kelvin
-import CliffordAnalysis.Harmonic.MonogenicSpace
+module
+
+public import CliffordAnalysis.Spherical.Kelvin
+public import CliffordAnalysis.Harmonic.MonogenicSpace
 
 /-!
 # Almansi's theorem for the weighted Dirac operator `|x|^{−α} x D`
@@ -30,6 +32,8 @@ As printed, Lemma 4.1 has `C_k = (−α)ᵏ k!` for the constant `((−α)ᵏ k!
 with a stray factor `x`, and `Ω` must miss the origin for `|x|^{−α}` to be defined; the statements
 here are the corrected ones.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -441,5 +445,24 @@ theorem weightedDirac_iterate_rpow_smul_self {g : EuclideanPoint n → Euclidean
   rw [weightedDirac_iterate_rpow_smul hΩ hΩ0 hg α k k hx]
   dsimp only
   rw [sub_self, zero_mul, zero_div, Real.rpow_zero, one_smul, weightedDiracCoeff_self]
+
+/-- **The printed `C_k` of Lemma 4.1 fails** [MR02, Lemma 4.1, p. 1550]: at `k = 1`, `f = 1` on
+`Ω = ℝⁿ ∖ {0}`, `n ≥ 1`, the printed `C₁ = −α` gives `C₁ W(|x|^α f) = α² f`, not `f`, unless
+`α² = 1`. -/
+theorem weightedDirac_rpow_smul_one_ne_printed (hn : 0 < n) {α : ℝ} (hα : α ^ 2 ≠ 1) :
+    ¬ EqOn (fun y => ((-α) ^ 1 * (1 : ℕ).factorial) • (weightedDirac α)^[1]
+        (fun y => euclideanNormSq y ^ (((1 : ℕ) : ℝ) * α / 2) • (1 : EuclideanCliffordAlgebra n)) y)
+      (fun _ => (1 : EuclideanCliffordAlgebra n)) {x | x ≠ 0} := by
+  intro h
+  have hg : SmoothMonogenicOnNhd (fun _ => (1 : EuclideanCliffordAlgebra n)) {x | x ≠ 0} :=
+    fun x _ => ⟨contDiffAt_const, by simp [smoothDirac, smoothPartial_const]⟩
+  have hx : (fun _ => 1 : EuclideanPoint n) ≠ 0 := fun h0 => by simpa using congrFun h0 ⟨0, hn⟩
+  have h1 := h hx
+  simp only at h1
+  rw [weightedDirac_iterate_rpow_smul_self isOpen_ne (fun x hx => hx) hg α 1 hx] at h1
+  beta_reduce at h1
+  have h2 : (α ^ 2 - 1) • (1 : EuclideanCliffordAlgebra n) = 0 := by
+    linear_combination (norm := module) h1
+  exact (smul_eq_zero.1 h2).elim (sub_ne_zero.2 hα) one_ne_zero
 
 end CliffordAnalysis

@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.FueterSceLocal
+module
+
+public import CliffordAnalysis.Axial.FueterSceLocal
 
 /-!
 # Axially monogenic functions of degree `k` in polar form
@@ -64,6 +66,8 @@ axis, where `A`, `B` need not come from such `a`, `b`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open scoped ContDiff Topology
 open Filter

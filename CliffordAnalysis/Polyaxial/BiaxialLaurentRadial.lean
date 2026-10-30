@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polyaxial.BlockLaurentRadial
+module
+
+public import CliffordAnalysis.Polyaxial.Block.BlockLaurentRadial
 
 /-!
 # Biaxially and axially monogenic functions: the Laurent equations on a ball
@@ -12,8 +14,8 @@ For two blocks, `ℝ^m = ℝ^{m_1} × ℝ^{m_2}`, [DSS92, II.2.4.1–2.4.2, (2.1
 writes out the Laurent equations (2.9) of a biaxially monogenic function, and for an axial first
 block, `m_1 = 1`, shows that only the degrees `(0, l)` survive. Here `f` is monogenic near
 `B(0, R)`, `A^{σ_1σ_2}` are the profiles `polySignProfile` of its pieces in a basis `P_i` of
-`M⁺_{(k,l)}` (`Polyaxial/BlockLaurentProfile.lean`), and the equations are instances of
-`sum_fderiv_polySignProfile_eq_zero` (`Polyaxial/BlockLaurentRadial.lean`).
+`M⁺_{(k,l)}` (`Polyaxial/Block/BlockLaurentProfile.lean`), and the equations are instances of
+`sum_fderiv_polySignProfile_eq_zero` (`Polyaxial/Block/BlockLaurentRadial.lean`).
 
 * `blockFlip_zero_vec`, `blockFlip_one_vec`, `blockSignExponent_vec` — the flips and signs on
   `{0, 1}²`.
@@ -42,6 +44,8 @@ through (2.6). The remark that (2.12) and (2.13) determine the same system is no
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

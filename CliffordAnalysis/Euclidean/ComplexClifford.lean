@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.RealMatrix
-import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+module
+
+public import CliffordAnalysis.Euclidean.RealMatrix
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 /-!
 # The complex Clifford algebras: `ℂ_{2m} ≅ ℂ(2^m)`, `ℂ_{2m+1} ≅ ℂ(2^m) × ℂ(2^m)`
@@ -32,6 +34,8 @@ the image contains the diagonal, through `Cl_{0,2m} ↪ Cl_{0,2m+1}`, and
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.FischerMonogenic
+module
+
+public import CliffordAnalysis.Polynomial.FischerMonogenic
 
 /-!
 # The full homogeneous Clifford Fischer decomposition
@@ -13,6 +15,8 @@ Combining the harmonic Fischer expansion with the monogenic splitting of each
 harmonic component gives the full Fischer decomposition of a homogeneous Clifford
 polynomial, together with its uniqueness.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -36,7 +40,7 @@ theorem mem_homogeneousMonogenicSubmodule_zero
 /-- Uniform form of the harmonic-to-monogenic Fischer splitting, including
 its degree-zero endpoint. The second component is forced to vanish in degree
 zero and otherwise has degree one less than the harmonic input. -/
-private theorem homogeneousHarmonic_exists_unique_monogenic_pair
+theorem homogeneousHarmonic_exists_unique_monogenic_pair
     {n r : ℕ} (hn : 0 < n)
     (h : HomogeneousHarmonicPolynomial n r) :
     ∃! mp : CliffordPolynomial n × CliffordPolynomial n,

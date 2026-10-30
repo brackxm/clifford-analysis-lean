@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.Analysis.Complex.RemovableSingularity
-import Mathlib.MeasureTheory.Integral.CircleAverage
+module
+
+public import Mathlib.Analysis.Complex.RemovableSingularity
+public import Mathlib.MeasureTheory.Integral.CircleAverage
 
 /-!
 # The constant Laurent coefficient at a simple pole is a circle average
@@ -28,6 +30,8 @@ The source names the coefficient `c₀` of the Laurent series; here it is the li
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open Set Filter Topology Metric Function Complex
 

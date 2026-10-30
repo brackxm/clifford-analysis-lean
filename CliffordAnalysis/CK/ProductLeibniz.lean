@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CK.Product
-import CliffordAnalysis.CK.Uniqueness
-import CliffordAnalysis.CK.ConjugateDirac
+module
+
+public import CliffordAnalysis.CK.Product
+public import CliffordAnalysis.CK.Uniqueness
+public import CliffordAnalysis.CK.ConjugateDirac
 
 /-!
 # Leibniz's rule for the CK product
@@ -28,6 +30,8 @@ boundary values.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

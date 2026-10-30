@@ -4,13 +4,16 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Scalar.FischerTheorem
-import Mathlib.Analysis.Real.Sqrt
-import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
-import Mathlib.LinearAlgebra.QuadraticForm.Basic
-import Mathlib.RingTheory.MvPolynomial.EulerIdentity
-import Mathlib.RingTheory.TensorProduct.Basic
-import Mathlib.Tactic.LinearCombination
+module
+
+public import CliffordAnalysis.Scalar.FischerTheorem
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
+public import Mathlib.LinearAlgebra.QuadraticForm.Basic
+public import Mathlib.RingTheory.Flat.Basic
+public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
+public import Mathlib.RingTheory.TensorProduct.Basic
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # The pseudo-harmonic decomposition and the pseudo-Dirac operator
@@ -64,6 +67,8 @@ pairwise commuting `bᵢ`, then `(∑ aᵢbᵢ)² = ∑ aᵢ² bᵢ²`.
 * The pseudo-monogenic decompositions (a)–(d) on p. 301, and the inversions (b)–(c) of §5,
   p. 302, are `Polynomial/PseudoMonogenicFischer.lean`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators TensorProduct
 
@@ -600,5 +605,49 @@ theorem pseudoDirac_mul_self {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i �
     simp only [LinearMap.add_apply, Module.End.mul_apply, LinearMap.rTensor_tmul,
       LinearMap.mulLeft_apply, LinearMap.zero_apply, ← TensorProduct.add_tmul, ← mul_assoc,
       ← add_mul, pseudoBasisInv_mul_add_swap β hij, zero_mul, TensorProduct.zero_tmul]
+
+/-- **The printed pseudo-Dirac operator fails** [BCRS89, §4, p. 301]: for `n = p + q`, `q ≥ 1`,
+`∑_{i=1}^{p} eᵢ⁻¹∂_{xᵢ}`, the sum printed first on the line, does not square to `Δ̃`: it kills
+`x_{p+1}²`, which `Δ̃` sends to `2/β_{p+1} ≠ 0`. -/
+theorem pseudoDirac_printed_mul_self_ne {p q : ℕ} (hq : 0 < q) {β : Fin (p + q) → ℝ}
+    (hβ : ∀ i, β i ≠ 0) :
+    (∑ i ∈ Finset.univ.filter (fun i : Fin (p + q) => (i : ℕ) < p),
+        LinearMap.rTensor _ (LinearMap.mulLeft ℝ (pseudoBasisInv β i)) *
+          LinearMap.lTensor _ (pderiv i).toLinearMap) *
+      (∑ i ∈ Finset.univ.filter (fun i : Fin (p + q) => (i : ℕ) < p),
+        LinearMap.rTensor _ (LinearMap.mulLeft ℝ (pseudoBasisInv β i)) *
+          LinearMap.lTensor _ (pderiv i).toLinearMap) ≠
+      LinearMap.lTensor _ (pseudoLaplacian β) := by
+  classical
+  intro h
+  set j : Fin (p + q) := ⟨p, by omega⟩
+  have hj := LinearMap.congr_fun h ((1 : CliffordAlgebra (pseudoQuadraticForm β)) ⊗ₜ (X j ^ 2))
+  have h0 : ∀ i ∈ Finset.univ.filter (fun i : Fin (p + q) => (i : ℕ) < p),
+      pderiv i (X j ^ 2 : MvPolynomial (Fin (p + q)) ℝ) = 0 := fun i hi => by
+    have hij : i ≠ j := fun hij => by
+      have := (Finset.mem_filter.1 hi).2; rw [hij] at this; exact lt_irrefl _ this
+    simp [pderiv_X, hij.symm]
+  have hD : (∑ i ∈ Finset.univ.filter (fun i : Fin (p + q) => (i : ℕ) < p),
+      LinearMap.rTensor _ (LinearMap.mulLeft ℝ (pseudoBasisInv β i)) *
+        LinearMap.lTensor _ (pderiv i).toLinearMap : Module.End ℝ (PseudoCliffordPolynomial β))
+      ((1 : CliffordAlgebra (pseudoQuadraticForm β)) ⊗ₜ (X j ^ 2)) = 0 := by
+    rw [LinearMap.sum_apply]
+    exact Finset.sum_eq_zero fun i hi => by
+      rw [Module.End.mul_apply, LinearMap.lTensor_tmul, Derivation.coeFn_coe, h0 i hi,
+        TensorProduct.tmul_zero, map_zero]
+  rw [Module.End.mul_apply, hD, map_zero, LinearMap.lTensor_tmul, pseudoLaplacian_apply] at hj
+  have hL : ∑ i, (β i)⁻¹ • pderiv i (pderiv i (X j ^ 2 : MvPolynomial (Fin (p + q)) ℝ)) =
+      2 * C (β j)⁻¹ := by
+    have h2 : pderiv j (2 : MvPolynomial (Fin (p + q)) ℝ) = 0 := by
+      rw [← map_ofNat C 2, pderiv_C]
+    rw [Finset.sum_eq_single j]
+    · simp [pderiv_X, smul_eq_C_mul, h2, mul_comm]
+    · intro i _ hij; simp [pderiv_X, Ne.symm hij]
+    · simp
+  rw [hL] at hj
+  have := Algebra.TensorProduct.includeRight_injective (A := CliffordAlgebra (pseudoQuadraticForm β))
+    (B := MvPolynomial (Fin (p + q)) ℝ) (algebraMap ℝ _).injective
+    (a₁ := 2 * C (β j)⁻¹) (a₂ := 0) (by simpa using hj.symm)
+  simp [hβ j] at this
 
 end CliffordAnalysis

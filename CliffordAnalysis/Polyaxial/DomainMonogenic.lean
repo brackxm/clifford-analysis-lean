@@ -3,15 +3,17 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polyaxial.MonogenicComponent
-import CliffordAnalysis.Harmonic.PolyaxialDomainCommutation
+module
+
+public import CliffordAnalysis.Polyaxial.MonogenicComponent
+public import CliffordAnalysis.Harmonic.Polyaxial.PolyaxialDomainCommutation
 
 /-!
 # `Π_{(k)} f` on `L₂(Ω_D; V)` has a monogenic representative
 
 [DSS92, II.2.3.3, Theorem, pp. 237–238]: for `f` monogenic in `Ω`, each `Π_{(k)} f` of the
 decomposition `f = ∑_{(k)} Π_{(k)} f` of `L₂(Ω; V)` (Lemma 2.3.1) is monogenic in `Ω`. With the
-projections `polyDomainMonogenicProjection` of `Harmonic/PolyaxialDomainL2.lean` and the
+projections `polyDomainMonogenicProjection` of `Harmonic/Polyaxial/PolyaxialDomainL2.lean` and the
 monogenic component `polyComponent` of `Polyaxial/MonogenicComponent.lean`:
 
 * `polyDomainMonogenicProjection_ae_eq_polyComponent` — if `f ∈ L₂(Ω_D; V)` is represented on
@@ -30,6 +32,8 @@ monogenic representative.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

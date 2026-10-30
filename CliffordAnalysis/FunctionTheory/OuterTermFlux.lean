@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierBorelCoefficients
-import CliffordAnalysis.FunctionTheory.LaurentExponentialKernelEstimate
-import CliffordAnalysis.FunctionTheory.LaurentSingularPoints
+module
+
+public import CliffordAnalysis.Transform.FourierBorelCoefficients
+public import CliffordAnalysis.FunctionTheory.LaurentExponentialKernelEstimate
+public import CliffordAnalysis.FunctionTheory.LaurentSingularPoints
 
 /-!
 # The outer terms `Q_k f` as fluxes against the zonal kernels
@@ -71,6 +73,8 @@ l+1)`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

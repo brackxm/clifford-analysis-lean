@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.SphericalDiracL2
+module
+
+public import CliffordAnalysis.Spherical.SphericalDiracL2
 
 /-!
 # The Casimir operators
@@ -36,12 +38,15 @@ import CliffordAnalysis.Spherical.SphericalDiracL2
 
 ## What is not here
 
-The irreducibility of `Spin(n)` on `M_k`. The generators `dH`, `dL` are derived as derivatives of
+The irreducibility of `Spin(n)` on `M_k` (its commutant is in `Spherical/MonogenicCommutant.lean`).
+The generators `dH`, `dL` are derived as derivatives of
 the actions, and the commutation of the Casimir operators with the actions is proved, in
-`Spherical/SpinGenerator.lean`.
+`Spherical/Spin/SpinGenerator.lean`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

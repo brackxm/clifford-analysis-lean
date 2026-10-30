@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Hardy.CauchyTransformCharacterization
-import Mathlib.Analysis.SpecialFunctions.Pow.Integral
-import Mathlib.Topology.MetricSpace.Holder
+module
+
+public import CliffordAnalysis.Hardy.CauchyTransformCharacterization
+public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
+public import Mathlib.Topology.MetricSpace.Holder
 
 /-!
 # One-sided boundary values of the Cauchy transform of a Hölder density
@@ -66,6 +68,8 @@ condition are not in the source, which works with distributional boundary values
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

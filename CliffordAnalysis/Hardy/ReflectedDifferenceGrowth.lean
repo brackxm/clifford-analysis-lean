@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Hardy.BoundaryValueContinuity
-import CliffordAnalysis.Harmonic.Liouville
+module
+
+public import CliffordAnalysis.Hardy.BoundaryValueContinuity
+public import CliffordAnalysis.Harmonic.Liouville
 
 /-!
 # The reflected difference controls both sides
@@ -43,6 +45,8 @@ reflection `x₀ ↦ −x₀` does not preserve monogenicity.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

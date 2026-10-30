@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.BlockFueterBasis
-import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylorDerivatives
+module
+
+public import CliffordAnalysis.Harmonic.Polyaxial.BlockFueterBasis
+public import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylorDerivatives
 
 /-!
 # The Taylor series of a monogenic function in the Fueter basis of one block
@@ -14,7 +16,7 @@ import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylorDerivatives
 `f(x) = ∑ₖ (1/k!) ∑_{l ∈ {1,…,a}^k} V_l(x) ∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} f(0)`, and these are the only
 coefficients, symmetric in the word, for which such an expansion holds. Values are in a
 finite-dimensional real normed space `W` on which `Cl_{0,a+1}` acts through `ρ`, as in
-`Harmonic/SeparatelyMonogenicCauchy.lean`; [BDS82, 11.3] is the same expansion in the model
+`Harmonic/Polyaxial/SeparatelyMonogenicCauchy.lean`; [BDS82, 11.3] is the same expansion in the model
 `ℝ × ℝⁿ` (`FunctionTheory/FueterSeriesCoefficients.lean`).
 
 * `isDiagPoly_actFlux_taylorKernel` — the terms `Q_k f(x) = ∫_{|y|=R} κₖ(x, y) dσ_y f(y)` are
@@ -37,10 +39,12 @@ finite-dimensional real normed space `W` on which `Cl_{0,a+1}` acts through `ρ`
 One block of dimension at least `2`, `f` of class `C¹` and monogenic on an open set containing
 the closed ball `B̄(0, R)`, the series converging on the open ball; combinations are read as words
 with weights `1/k!` and coefficient families symmetric in the word
-(`Harmonic/BlockFueterBasis.lean`).
+(`Harmonic/Polyaxial/BlockFueterBasis.lean`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

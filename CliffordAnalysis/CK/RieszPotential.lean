@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CK.SolidHarmonicLift
-import CliffordAnalysis.CK.ProductLeibniz
+module
+
+public import CliffordAnalysis.CK.SolidHarmonicLift
+public import CliffordAnalysis.CK.ProductLeibniz
 
 /-!
 # The harmonic potentials of the Fueter polynomials, explicitly
@@ -37,6 +39,8 @@ by the units `−(α_l + 1)` and `1`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -94,6 +98,17 @@ theorem rieszPotentialFamily_inr {k : ℕ} (β : HomogeneousExponent n (k + 1)) 
     (pderiv_mem_solidHarmonicSubmodule none H.2) ?_
   rw [ckConjugateDirac_ofMvPolynomial_pderiv, hD]
   rfl
+
+/-- **[Del07, Lemma 3.1], p. 1056**, in degree `k + 1`: the scalar parts `u_β = [V_β]₀`,
+`|β| = k + 1`, of the Fueter polynomials are linearly independent. -/
+theorem linearIndependent_ckCoord_empty_ckFueterMonomial (k : ℕ) :
+    LinearIndependent ℝ fun β : HomogeneousExponent n (k + 1) =>
+      ckCoord ∅ (ckFueterMonomial 1 β.1) := by
+  have h := ((linearIndependent_rieszPotentialFamily (n := n) k).comp Sum.inr
+    Sum.inr_injective).map' (solidHarmonicSubmodule n (k + 1)).subtype (Submodule.ker_subtype _)
+  convert h using 1
+  funext β
+  exact (rieszPotentialFamily_inr β).symm
 
 /-- `α + e_l` has degree `k + 1` when `α` has degree `k`. -/
 def HomogeneousExponent.succ {k : ℕ} (α : HomogeneousExponent n k) (l : Fin n) :

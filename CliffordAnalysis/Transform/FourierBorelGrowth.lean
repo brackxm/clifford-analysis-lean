@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierBorelTransform
-import CliffordAnalysis.FunctionTheory.PuncturedLaurentGrowth
+module
+
+public import CliffordAnalysis.Transform.FourierBorelTransform
+public import CliffordAnalysis.FunctionTheory.PuncturedLaurentGrowth
 
 /-!
 # The generalized Fourier–Borel transform `σ = σ₊ + σ₋` and its growth
@@ -75,6 +77,8 @@ coordinates, as for `ballFluxMul`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

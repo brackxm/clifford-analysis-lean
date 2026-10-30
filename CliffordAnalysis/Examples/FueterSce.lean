@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.FueterSce
-import CliffordAnalysis.Examples.NonVanishing
+module
+
+public import CliffordAnalysis.CK.FueterSce
+public import CliffordAnalysis.Examples.NonVanishing
 
 /-!
 # A nonzero Fueter–Sce polynomial
@@ -14,6 +16,8 @@ import CliffordAnalysis.Examples.NonVanishing
 would hold vacuously if the polynomial were always zero.  Here, for `n = 3` and `k = 3`, it is
 not: `Δ(x₀ + x)³ = −12 x₀ − 4 x`, whose `x₀`-derivative is the constant `−12`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

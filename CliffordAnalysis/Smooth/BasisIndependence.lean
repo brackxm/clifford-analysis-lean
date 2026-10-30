@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import CliffordAnalysis.Smooth.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # `CliffordSmooth` does not depend on the chosen basis or norm
@@ -40,6 +42,8 @@ usable direction is packaged as `CliffordSmooth.contDiff_comp_linearEquiv`.
 So no statement of the smooth layer depends on the coordinates it is phrased in, and
 nothing is lost by the Clifford algebra carrying no norm of its own.
 -/
+
+@[expose] public section
 
 open scoped ContDiff
 

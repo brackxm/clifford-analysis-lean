@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Angular
-import CliffordAnalysis.Polynomial.OperatorRelations
-import Mathlib.Data.Nat.Choose.Cast
+module
+
+public import CliffordAnalysis.Polynomial.Angular
+public import CliffordAnalysis.Polynomial.OperatorRelations
+public import Mathlib.Data.Nat.Choose.Cast
 
 /-!
 # Block operators for a splitting `ℝⁿ = ℝ^{m₁} × ⋯ × ℝ^{m_N}`
@@ -53,8 +55,8 @@ The statements proved, with `m_j = #M_j`:
 The source's `ω^σ P(ω)` on the product of spheres `S = ∏ S^{m_j − 1}` is read through its
 homogeneous extension `x^σ P(x) = (∏ⱼ r_j^{σ_j + k_j}) ω^σ P(ω)`; `Γ_{ω_j}` is angular in the `j`-th
 block, so the eigenvalue is the same. The decomposition of `L²(S; V)` (Theorem 2.2.1, which the book
-prints as "Theorem 1.2.1") is `Spherical/PolyaxialCompleteness.lean` for two blocks and
-`Spherical/PolyaxialHilbertSum.lean` for any number, the Laurent expansion of 2.3.3 on a ball about
+prints as "Theorem 1.2.1") is `Spherical/Polyaxial/PolyaxialCompleteness.lean` for two blocks and
+`Spherical/Polyaxial/PolyaxialHilbertSum.lean` for any number, the Laurent expansion of 2.3.3 on a ball about
 the origin `Polyaxial/Expansion.lean`; the Laurent equations of 2.3.4 and 2.4.1–2.4.2 are
 `Polynomial/PolyaxialLaurent.lean`. The block anticommutator
 `∂_{x_j} x_j + x_j ∂_{x_j} = −2E_j − m_j` (`blockDirac_blockPosition_anticomm`) and
@@ -63,6 +65,8 @@ the origin `Polyaxial/Expansion.lean`; the Laurent equations of 2.3.4 and 2.4.1�
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

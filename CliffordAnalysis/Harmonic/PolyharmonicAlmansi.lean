@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.StarLikeAlmansi
-import CliffordAnalysis.Harmonic.DerivativeConvergence
+module
+
+public import CliffordAnalysis.Harmonic.StarLikeAlmansi
+public import CliffordAnalysis.Harmonic.DerivativeConvergence
 
 /-!
 # Almansi's theorem for polyharmonic functions on star-like domains
@@ -17,7 +19,8 @@ Theorem 2.1, the Almansi theorem for `Dᵏ` (`Harmonic/StarLikeAlmansi.lean`), t
 * `smoothLaplacian_iterate_eqOn`, `smoothLaplacian_iterate_eqOn_zero_iff` — `Δᵐ = (−1)ᵐ D^{2m}` on
   an open set, so `Δᵐ f = 0` iff `D^{2m} f = 0`.
 * `exists_eq_add_posPow_one` — a harmonic `u` is `g + x h`, `g`, `h` monogenic ([MR02, (6)]);
-  `smoothLaplacian_add_posPow_one_eqOn_zero` the converse.
+  `smoothLaplacian_add_posPow_one_eqOn_zero` the converse, and together
+  `smoothLaplacian_eqOn_zero_iff_exists_add_posPow_one`, `G₁ = H₁ ⊕ xH₁`.
 * `sum_posPow_two_mul` — `∑_{j<2m} xʲ gⱼ = ∑_{i<m} (−|x|²)ⁱ (g₂ᵢ + x g₂ᵢ₊₁)`.
 * `exists_eq_almansiSum`, `eqOn_zero_of_almansiSum`, `smoothLaplacian_iterate_almansiSum`,
   `smoothLaplacian_iterate_eqOn_zero_iff_exists_almansiSum` — **Almansi's theorem**: `Δᵐ f = 0` iff
@@ -31,6 +34,8 @@ real-valued `f` being the scalar parts. For polynomials the decomposition is
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -166,6 +171,22 @@ theorem exists_eq_add_posPow_one (hn : 0 < n) (hΩo : IsOpen Ω) (hΩ : StarConv
   refine ⟨G 0, G 1, hG 0 (by norm_num), hG 1 (by norm_num), fun y hy => ?_⟩
   rw [hu' y hy]
   simp [Finset.sum_range_succ, posPow_zero]
+
+/-- **[MR02, (6), p. 1545]**, `G₁ = H₁ ⊕ xH₁`: on a star-like open `Ω`, `n ≥ 1`, a smooth `f` is
+harmonic iff `f = g + x h` with `g`, `h` monogenic (`exists_eq_add_posPow_one`,
+`smoothLaplacian_add_posPow_one_eqOn_zero`). -/
+theorem smoothLaplacian_eqOn_zero_iff_exists_add_posPow_one (hn : 0 < n) (hΩo : IsOpen Ω)
+    (hΩ : StarConvex ℝ 0 Ω) {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hf : CliffordSmoothOn f Ω) :
+    (∀ y ∈ Ω, smoothLaplacian f y = 0) ↔
+      ∃ g h : EuclideanPoint n → EuclideanCliffordAlgebra n,
+        (CliffordSmoothOn g Ω ∧ ∀ y ∈ Ω, smoothDirac g y = 0) ∧
+        (CliffordSmoothOn h Ω ∧ ∀ y ∈ Ω, smoothDirac h y = 0) ∧
+        ∀ y ∈ Ω, f y = g y + posPow 1 h y := by
+  refine ⟨exists_eq_add_posPow_one hn hΩo hΩ hf, ?_⟩
+  rintro ⟨g, h, ⟨hg, hgD⟩, ⟨hh, hhD⟩, hfgh⟩ y hy
+  rw [smoothLaplacian_congr_of_eventuallyEq (Filter.eventually_of_mem (hΩo.mem_nhds hy) hfgh)]
+  exact smoothLaplacian_add_posPow_one_eqOn_zero hΩo hg hgD hh hhD y hy
 
 /-- The polyharmonic sum `∑_{i<m} (−|x|²)ⁱ uᵢ`. -/
 def almansiSum (m : ℕ) (u : ℕ → EuclideanPoint n → EuclideanCliffordAlgebra n) :

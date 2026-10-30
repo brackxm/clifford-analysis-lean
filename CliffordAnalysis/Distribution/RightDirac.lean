@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Distribution.Dirac
-import CliffordAnalysis.Smooth.RightDirac
+module
+
+public import CliffordAnalysis.Distribution.Dirac
+public import CliffordAnalysis.Smooth.RightDirac
 
 /-!
 # The distributional right Dirac operator
@@ -20,6 +22,8 @@ The content is `distributionalRightDirac_cliffordOfFun`: on smooth functions the
 `smoothRightDirac` (`Smooth/RightDirac.lean`), by the same transport as on the left.  It is what
 makes the right half of `D E = E D = δ` (`Distribution/FundamentalSolution.lean`) a statement.
 -/
+
+@[expose] public section
 
 open TopologicalSpace
 open scoped Distributions

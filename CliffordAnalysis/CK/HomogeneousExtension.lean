@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.Homogeneous
-import CliffordAnalysis.CK.LinearEquivalence
+module
+
+public import CliffordAnalysis.CK.Homogeneous
+public import CliffordAnalysis.CK.LinearEquivalence
 
 /-!
 # Homogeneity of the polynomial CK extension
@@ -16,6 +18,8 @@ total CK degree is `d`; once `j > d`, the iterated Dirac derivative vanishes.
 Consequently every finite partial CK series, and in particular the canonical
 finite CK extension, preserves total homogeneous degree.
 -/
+
+@[expose] public section
 
 noncomputable section
 

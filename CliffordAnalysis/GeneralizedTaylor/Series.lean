@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polyaxial.Expansion
-import CliffordAnalysis.Spherical.PolyaxialProjectionProduct
+module
+
+public import CliffordAnalysis.Polyaxial.Expansion
+public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialProjectionProduct
 
 /-!
 # The generalized Taylor series of a monogenic function on a ball
@@ -17,7 +19,7 @@ refers the convergence to 2.3.3; here it is drawn from the polyaxial expansion o
 `Polyaxial/Expansion.lean`.
 
 * `Π(k)` on polynomials is `blockProjection (twoBlocks a b) 0 k`, the projection of the block
-  Fischer decomposition for the single block `x` (`Spherical/PolyaxialProjectionProduct.lean`), with
+  Fischer decomposition for the single block `x` (`Spherical/Polyaxial/PolyaxialProjectionProduct.lean`), with
   `Π(k₁) = ∑_{k₂} Π_{(k₁,k₂)}`; `Π(k) f_d = 0` for `d < k` (`blockProjection_twoBlocks_eq_zero_of_lt`),
   and `Π(k)` keeps monogenic polynomials monogenic.
 * `generalizedTaylorFunction` — `f_k = ∑_d Π(k) f_d`, `f_d` the Taylor polynomials of `f` at `0`.
@@ -42,6 +44,8 @@ Values are compared through their coordinates (`cliffordCoordinatesL2`), with th
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Smooth.Rodrigues
-import CliffordAnalysis.Smooth.HermiteOrthogonality
-import CliffordAnalysis.Spherical.Polar
+module
+
+public import CliffordAnalysis.Smooth.Rodrigues
+public import CliffordAnalysis.Smooth.HermiteOrthogonality
+public import CliffordAnalysis.Spherical.Polar
 
 /-!
 # Integration by parts against the Gaussian for multilinear forms
@@ -42,6 +44,8 @@ needs the symmetry of iterated derivatives of a smooth `φ`; with it, (5.8) for 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

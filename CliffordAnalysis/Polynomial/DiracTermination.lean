@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.DiracIterate
-import CliffordAnalysis.Polynomial.HomogeneousDirac
+module
+
+public import CliffordAnalysis.Polynomial.DiracIterate
+public import CliffordAnalysis.Polynomial.HomogeneousDirac
 
 /-!
 # Termination of iterated polynomial Dirac differentiation
@@ -16,6 +18,8 @@ polynomial tensor factor and the fact that the Dirac operator lowers homogeneous
 degree by one.  The resulting nilpotence index is what the polynomial
 Cauchy–Kovalevskaya extension truncates at.
 -/
+
+@[expose] public section
 
 noncomputable section
 

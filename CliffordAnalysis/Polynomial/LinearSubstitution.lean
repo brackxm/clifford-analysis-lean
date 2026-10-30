@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Monogenic
-import CliffordAnalysis.Polynomial.Position
-import CliffordAnalysis.Euclidean.Basis
+module
+
+public import CliffordAnalysis.Polynomial.Monogenic
+public import CliffordAnalysis.Polynomial.Position
+public import CliffordAnalysis.Euclidean.Basis
 
 /-!
 # Linear changes of variables, and the chain rule
@@ -42,6 +44,8 @@ Both halves of the source's Proposition 1 are here: `X (f ∘ A) = ∑ⱼ eⱼ �
 `cliffordLinearSubst_polynomialPosition`, and the reflection case
 `X (R_w f) = −R_w (X f)` mirrors the `D` one.
 -/
+
+@[expose] public section
 
 noncomputable section
 

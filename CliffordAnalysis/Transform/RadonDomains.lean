@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.RadonDomainsOptimal
-import CliffordAnalysis.Transform.Radon
+module
+
+public import CliffordAnalysis.CKSmooth.RadonDomainsOptimal
+public import CliffordAnalysis.Transform.Radon
 
 /-!
 # The generalized Radon transform on the domains `Π̃(R)` and `Π*(R)`
@@ -39,6 +41,8 @@ not formalized.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

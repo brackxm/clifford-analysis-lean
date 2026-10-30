@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.SliceOrthogonality
-import CliffordAnalysis.GeneralizedTaylor.AxisGlue
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.SliceOrthogonality
+public import CliffordAnalysis.GeneralizedTaylor.AxisGlue
 
 /-!
 # `f_k` is the projection `D(k)` on each sphere `{(ρω, y)}`
@@ -44,6 +46,8 @@ Values in coordinates; the pairing is Clifford-valued.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

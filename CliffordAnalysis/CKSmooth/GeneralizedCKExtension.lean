@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.Harmonic
-import CliffordAnalysis.Axial.AppellPolynomial
-import CliffordAnalysis.Spherical.RadialIntegrability
-import Mathlib.Analysis.Analytic.Basic
+module
+
+public import CliffordAnalysis.CKSmooth.Harmonic
+public import CliffordAnalysis.Axial.AppellPolynomial
+public import CliffordAnalysis.Spherical.RadialIntegrability
+public import Mathlib.Analysis.Analytic.Basic
 
 /-!
 # The generalized CK extension of a power series
@@ -40,6 +42,8 @@ functions with real coefficient functions, is `eqOn_zero_of_smoothAxial_axis`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -353,7 +357,8 @@ theorem exists_smoothCKMonogenicOnNhd_eq_of_hasFPowerSeriesOnBall (hn : n ≠ 0)
       P.summable_norm_mul_pow (hr.trans_le hf.r_le)
   · rw [generalizedCKSeries_axis, LinearEquiv.apply_symm_apply]
     have hy : t - t₀ ∈ Metric.eball (0 : ℝ) R := by
-      rwa [Metric.mem_eball, edist_zero_right, ← Real.norm_eq_abs, ← ofReal_norm] at *
+      rw [Metric.mem_eball, edist_zero_right, ← Real.norm_eq_abs, ← ofReal_norm] at *
+      assumption
     have h := hf.hasSum hy
     simp only [FormalMultilinearSeries.apply_eq_pow_smul_coeff, add_sub_cancel] at h
     simpa [LinearEquiv.apply_symm_apply] using h.tsum_eq

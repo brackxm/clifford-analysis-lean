@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierRightInverse
-import CliffordAnalysis.Transform.FourierPaleyWiener
-import CliffordAnalysis.Smooth.HermiteOrthogonality
-import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+module
+
+public import CliffordAnalysis.Transform.FourierRightInverse
+public import CliffordAnalysis.Transform.FourierPaleyWiener
+public import CliffordAnalysis.Smooth.HermiteOrthogonality
+public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 
 /-!
 # Inversion of the hypercomplex Fourier transform on rapidly decreasing functions
@@ -53,6 +55,8 @@ inversion for test functions (`boundaryFourierInv_boundaryFourier`,
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -810,8 +814,8 @@ theorem hasFDerivAt_boundaryFourier {u : EuclideanPoint n → EuclideanCliffordC
 theorem contDiff_coordReflect (s : Finset (Fin n)) : ContDiff ℝ ∞ (coordReflect (n := n) s) := by
   refine contDiff_pi.2 fun j => ?_
   by_cases hj : j ∈ s
-  · simp only [coordReflect, hj, ite_true]; exact (contDiff_apply ℝ ℝ j).neg
-  · simp only [coordReflect, hj, ite_false]; exact contDiff_apply ℝ ℝ j
+  · simp only [coordReflect, hj, ite_true]; exact (contDiff_apply ℝ (fun _ => ℝ) j).neg
+  · simp only [coordReflect, hj, ite_false]; exact contDiff_apply ℝ (fun _ => ℝ) j
 
 /-- `t ↦ (∏_{j ∈ L} tⱼ) u(t)` integrable for every list `L`: all moments of `u` are finite. -/
 def HasIntegrableMoments (u : EuclideanPoint n → EuclideanCliffordCoordinates n) : Prop :=
@@ -875,8 +879,56 @@ theorem IsRapidlyDecreasing.contDiff_boundaryFourierInv
       indexRevCoord n (boundaryFourier (CliffordAnalysis.indexRevFun w) (-pointReverse t)) from
     funext (boundaryFourierInv_apply_eq w)]
   have hR : ContDiff ℝ ∞ fun t : EuclideanPoint n => -pointReverse t :=
-    (contDiff_pi.2 fun j => contDiff_apply ℝ ℝ (Fin.rev j)).neg
+    (contDiff_pi.2 fun j => contDiff_apply ℝ (fun _ => ℝ) (Fin.rev j)).neg
   exact (contDiff_const (c := ((2 * Real.pi) ^ n)⁻¹)).smul ((indexRevCoord n).contDiff.comp
     ((contDiff_boundaryFourier_infty hw.indexRevFun.hasIntegrableMoments).comp hR))
+
+/-! ### The order of the directional derivatives -/
+
+/-- Two directional derivatives of a smooth function commute: `∂ᵢ ∂ⱼ g = ∂ⱼ ∂ᵢ g`, by the symmetry
+of the second derivative. -/
+theorem iterLineDeriv_cons_cons {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
+    (hw : ContDiff ℝ ∞ w) (i j : Fin n) (A : List (Fin n)) :
+    iterLineDeriv (i :: j :: A) w = iterLineDeriv (j :: i :: A) w := by
+  have hg := contDiff_iterLineDeriv hw A
+  have hd : ∀ k : Fin n, iterLineDeriv (k :: A) w =
+      fun x => fderiv ℝ (iterLineDeriv A w) x (standardBasisVector k) := fun k => by
+    funext x
+    rw [iterLineDeriv_cons]
+    exact ((hg.differentiable (by simp)) x).lineDeriv_eq_fderiv
+  have hdd : ∀ k : Fin n, Differentiable ℝ (iterLineDeriv (k :: A) w) := fun k =>
+    (contDiff_iterLineDeriv hw (k :: A)).differentiable (by simp)
+  have hf2 : Differentiable ℝ (fderiv ℝ (iterLineDeriv A w)) :=
+    (hg.fderiv_right (m := 1) (by simp)).differentiable (by simp)
+  funext x
+  show lineDeriv ℝ (iterLineDeriv (j :: A) w) x (standardBasisVector i) =
+    lineDeriv ℝ (iterLineDeriv (i :: A) w) x (standardBasisVector j)
+  rw [(hdd j x).lineDeriv_eq_fderiv,
+    (hdd i x).lineDeriv_eq_fderiv, hd j, hd i,
+    fderiv_clm_apply (hf2 x) (differentiableAt_const _), fderiv_clm_apply (hf2 x)
+      (differentiableAt_const _)]
+  simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero,
+    zero_add,
+    ContinuousLinearMap.flip_apply]
+  exact (hg.contDiffAt.isSymmSndFDerivAt (by simp)) _ _
+
+/-- **Derivatives as ordered lists are derivatives by multi-indices**: for a smooth `w`, the
+iterated directional derivative along a list of coordinate directions depends only on the list up
+to permutation, that is on how often each direction occurs. -/
+theorem iterLineDeriv_perm {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
+    (hw : ContDiff ℝ ∞ w) {A B : List (Fin n)} (h : A.Perm B) :
+    iterLineDeriv A w = iterLineDeriv B w := by
+  induction h with
+  | nil => rfl
+  | cons x _ ih =>
+    funext y
+    rw [iterLineDeriv_cons, iterLineDeriv_cons, ih]
+  | swap x y l => exact iterLineDeriv_cons_cons hw y x l
+  | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
+
+theorem iterLineDeriv_eq_of_count_eq {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
+    (hw : ContDiff ℝ ∞ w) {A B : List (Fin n)} (h : ∀ i, A.count i = B.count i) :
+    iterLineDeriv A w = iterLineDeriv B w :=
+  iterLineDeriv_perm hw (List.perm_iff_count.2 h)
 
 end CliffordAnalysis

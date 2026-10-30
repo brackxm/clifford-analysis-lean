@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.LaurentExponentialKernelEstimate
-import CliffordAnalysis.Harmonic.DerivativeConvergence
-import Mathlib.Analysis.Analytic.IteratedFDeriv
+module
+
+public import CliffordAnalysis.FunctionTheory.LaurentExponentialKernelEstimate
+public import CliffordAnalysis.Harmonic.DerivativeConvergence
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
 
 /-!
 # The equations for `H(u, y)`
@@ -38,6 +40,8 @@ initial value determine `H`, is `FunctionTheory/LaurentExponentialKernelUniquene
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

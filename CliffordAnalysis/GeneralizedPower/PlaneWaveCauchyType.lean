@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedPower.PlaneWaveGamma
-import CliffordAnalysis.GeneralizedPower.PlaneWaveLower
-import CliffordAnalysis.GeneralizedPower.IntegralInversion
+module
+
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveGamma
+public import CliffordAnalysis.GeneralizedPower.PlaneWaveLower
+public import CliffordAnalysis.GeneralizedPower.IntegralInversion
 
 /-!
 # The plane-wave integrals as Cauchy type integrals
@@ -32,6 +34,8 @@ being monogenic there. This is Sommen's
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

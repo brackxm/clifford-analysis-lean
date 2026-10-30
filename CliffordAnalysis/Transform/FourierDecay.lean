@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierCalculus
+module
+
+public import CliffordAnalysis.Transform.FourierCalculus
 
 /-!
 # Rapid decay of the hypercomplex Fourier transform
@@ -23,6 +25,8 @@ rapidly with all its derivatives: `|x^β Fφ(x)|` is bounded for every multi-ind
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -122,7 +126,7 @@ theorem exists_prod_abs_mul_norm_lineDeriv_boundaryFourier_le (i : Fin n) (L : L
       ‖lineDeriv ℝ (boundaryFourier u) x (standardBasisVector i)‖ ≤ C := by
   set v : EuclideanPoint n → EuclideanCliffordCoordinates n := fun t => t i • u t with hvdef
   have hv : ContDiff ℝ ∞ v := by
-    have h := (contDiff_apply ℝ ℝ i).smul hu
+    have h := (contDiff_apply ℝ (fun _ => ℝ) i).smul hu
     exact h
   have hvs : HasCompactSupport v := by
     have h := hs.smul_left (f := fun t : EuclideanPoint n => t i)
@@ -217,7 +221,7 @@ theorem exists_iterLineDeriv_boundaryFourier_eq (A : List (Fin n)) :
     obtain ⟨c, s, v, hv, hvs, hA⟩ := ih hu hs
     set w : EuclideanPoint n → EuclideanCliffordCoordinates n := fun t => t i • v t
     have hw : ContDiff ℝ ∞ w := by
-      have h := (contDiff_apply ℝ ℝ i).smul hv
+      have h := (contDiff_apply ℝ (fun _ => ℝ) i).smul hv
       exact h
     have hws : HasCompactSupport w := by
       have h := hvs.smul_left (f := fun t : EuclideanPoint n => t i)

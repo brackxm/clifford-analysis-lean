@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.Angular
-import CliffordAnalysis.Polynomial.HomogeneousComponent
+module
+
+public import CliffordAnalysis.Polynomial.Angular
+public import CliffordAnalysis.Polynomial.HomogeneousComponent
 
 /-!
 # The spectrum of `Γ` on a homogeneous piece: the converse
@@ -36,6 +38,8 @@ The source's hypothesis is a joint eigenvector of `E` and `Γ`.  The core statem
 the first step of the source's proof, that a nonzero `E`-eigenvector is homogeneous
 (`exists_mem_homogeneous_of_polynomialEuler_eq_smul`, `Polynomial/HomogeneousComponent.lean`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

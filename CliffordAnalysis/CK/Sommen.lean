@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.FueterSce
+module
+
+public import CliffordAnalysis.CK.FueterSce
 
 /-!
 # Sommen's generalization of the Fueter–Sce theorem
@@ -55,6 +57,8 @@ Odd `n`, the power functions `zʲ`, polynomials; by linearity every polynomial i
 [Som00, p. 900] expects the result for even `n` as well; for even `n` no finite power of `Δ` is
 available, and the statement is not formalized.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.Fourier
+module
+
+public import CliffordAnalysis.Transform.Fourier
 
 /-!
 # The generalized Laplace transform
@@ -32,6 +34,8 @@ monogenic in `x` on an open set containing `U × supp φ` is monogenic on `U`
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.MittagLeffler
-import CliffordAnalysis.Harmonic.MonogenicSpace
+module
+
+public import CliffordAnalysis.Harmonic.MittagLeffler
+public import CliffordAnalysis.Harmonic.MonogenicSpace
 
 /-!
 # Meromorphic functions: the set of poles and the general solution of Mittag-Leffler's problem
@@ -38,6 +40,8 @@ the source's are the finite sums `∑_{k < pᵢ} ∑ W^{(aᵢ)}_{l₁…l_k} μ^
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

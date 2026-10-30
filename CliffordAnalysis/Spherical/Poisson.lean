@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.FunkHecke
-import CliffordAnalysis.Spherical.Moments
-import CliffordAnalysis.Gegenbauer.GeneratingFunction
-import CliffordAnalysis.Gegenbauer.Rodrigues
+module
+
+public import CliffordAnalysis.Spherical.FunkHecke
+public import CliffordAnalysis.Spherical.Moments
+public import CliffordAnalysis.Gegenbauer.GeneratingFunction
+public import CliffordAnalysis.Gegenbauer.Rodrigues
 
 /-!
 # The Poisson kernel of the unit ball
@@ -46,6 +48,8 @@ For `n = 2` the Gegenbauer form degenerates (`C_k^0 = 0`, `k ≥ 1`) and the zon
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

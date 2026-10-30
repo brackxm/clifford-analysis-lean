@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.AxialUniqueness
-import CliffordAnalysis.Axial.FueterSceLocal
-import CliffordAnalysis.Axial.AxialExponential
+module
+
+public import CliffordAnalysis.CKSmooth.AxialUniqueness
+public import CliffordAnalysis.Axial.FueterSceLocal
+public import CliffordAnalysis.Axial.AxialExponential
 
 /-!
 # Axial monogenic functions of degree `k` are determined by their leading coefficient
@@ -44,6 +46,8 @@ so `F` is determined by it (`eqOn_smoothAxialMul_of_tendsto`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

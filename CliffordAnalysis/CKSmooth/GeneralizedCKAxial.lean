@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.GeneralizedCKAxisSeries
-import CliffordAnalysis.CKSmooth.AxialUniquenessClifford
-import Mathlib.Analysis.Normed.Operator.Prod
-import CliffordAnalysis.Harmonic.Analyticity
+module
+
+public import CliffordAnalysis.CKSmooth.GeneralizedCKAxisSeries
+public import CliffordAnalysis.CKSmooth.AxialUniquenessClifford
+public import Mathlib.Analysis.Normed.Operator.Prod
+public import CliffordAnalysis.Harmonic.Analyticity
 
 /-!
 # The generalized CK extension is axial, and the only axial extension
@@ -30,6 +32,8 @@ near the axis.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

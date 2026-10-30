@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.CKInversion
+module
+
+public import CliffordAnalysis.FunctionTheory.CKInversion
 
 /-!
 # The generalized Cauchy kernels
@@ -21,6 +23,8 @@ homogeneous of degree `−(n + k)` (`generalizedCauchyKernel_smul`): the source'
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

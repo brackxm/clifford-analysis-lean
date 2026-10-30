@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.HomogeneousExtension
+module
+
+public import CliffordAnalysis.CK.HomogeneousExtension
 
 /-!
 # Fixed-degree Cauchy–Kovalevskaya equivalence
@@ -15,6 +17,8 @@ polynomial of degree `d` (possibly zero).  Combining this with homogeneous
 preservation of CK extension and polynomial CK uniqueness yields a degree-wise
 real-linear equivalence.
 -/
+
+@[expose] public section
 
 noncomputable section
 

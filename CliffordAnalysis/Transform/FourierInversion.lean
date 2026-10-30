@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.Fourier
-import Mathlib.Analysis.Fourier.Inversion
+module
+
+public import CliffordAnalysis.Transform.Fourier
+public import Mathlib.Analysis.Fourier.Inversion
 
 /-!
 # Fourier inversion for the hypercomplex Fourier transform
@@ -25,6 +27,8 @@ inversion (`Continuous.fourierInv_fourier_eq`) for `𝓕 f(w) = C f(2π w) − i
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

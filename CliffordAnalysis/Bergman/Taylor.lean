@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.TraceBound
+module
+
+public import CliffordAnalysis.AnalyticFunctional.TraceBound
 
 /-!
 # The Taylor series converges in the Bergman norm
@@ -21,6 +23,8 @@ Taylor series of `g` at the origin converges to `g` in `L²(B(0,1))`. With `Sₙ
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

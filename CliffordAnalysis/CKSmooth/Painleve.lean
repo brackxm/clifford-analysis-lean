@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.Painleve
-import CliffordAnalysis.CKSmooth.Identification
-import CliffordAnalysis.CKSmooth.ComplexPlane
+module
+
+public import CliffordAnalysis.Harmonic.Painleve
+public import CliffordAnalysis.CKSmooth.Identification
+public import CliffordAnalysis.CKSmooth.ComplexPlane
 
 /-!
 # Painlevé's theorem in the `(x₀, x)` model
@@ -26,6 +28,8 @@ monogenic. With the limits taken within the domain the theorem holds; with the v
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -128,8 +132,7 @@ theorem exists_tendsto_vertical_not_smoothCKMonogenic :
     ⟨fun h => by rw [← hCK p, h, map_zero], fun h => by rw [h, map_zero]⟩
   -- `g` off `0`
   have hgc : ∀ w : ℂ, w ≠ 0 → ContDiffAt ℂ (⊤ : ℕ∞) (fun w : ℂ => cexp (-(w ^ 4)⁻¹)) w := fun w hw =>
-    Complex.contDiff_exp.contDiffAt.comp w
-      ((contDiffAt_inv ℂ (pow_ne_zero 4 hw)).comp w (contDiff_id.pow 4).contDiffAt).neg
+    Complex.contDiff_exp.contDiffAt.comp w ((contDiffAt_id.pow 4).inv (pow_ne_zero 4 hw)).neg
   have hgev : ∀ w : ℂ, w ≠ 0 → g =ᶠ[𝓝 w] fun w : ℂ => cexp (-(w ^ 4)⁻¹) := fun w hw => by
     filter_upwards [isOpen_ne.mem_nhds hw] with v hv
     simp [hg, hv]

@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.FischerScalarPart
+module
+
+public import CliffordAnalysis.Polynomial.FischerScalarPart
 
 /-!
 # Witnesses for the monomial multiplication table
@@ -14,6 +16,8 @@ examples check, in `Cl_{0,2}`, that the sign is not vacuous: `e₀ e₁ = e_{01}
 `e₁ e₀ = -e_{01}`, and `e_{01}² = -1`.  They are computed from the general theorem, not by
 hand, so they also test that the sign formula evaluates on concrete sets.
 -/
+
+@[expose] public section
 
 noncomputable section
 

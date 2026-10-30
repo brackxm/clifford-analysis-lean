@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.HomogeneousEquivalence
-import CliffordAnalysis.Polynomial.HomogeneousBasis
+module
+
+public import CliffordAnalysis.CK.HomogeneousEquivalence
+public import CliffordAnalysis.Polynomial.HomogeneousBasis
 
 /-!
 # Explicit fixed-degree CK-monogenic bases
@@ -16,6 +18,8 @@ Clifford-monomial boundary basis of
 polynomials, so each fixed-degree CK-monogenic space is finite-dimensional with
 the same real dimension as its boundary-data space.
 -/
+
+@[expose] public section
 
 noncomputable section
 

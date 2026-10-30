@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.LaurentOrderTerms
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.LaurentOrderTerms
 
 /-!
 # The generalized Laurent series in the `(x₀, x)` model: `F²_k = 0` and uniqueness
@@ -42,6 +44,8 @@ not through the commutation of `D(k)` with right multiplication by `e₀`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

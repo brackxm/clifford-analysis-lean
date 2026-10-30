@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.FourierSchwartzContinuity
-import CliffordAnalysis.Polynomial.CliffordMeasures
+module
+
+public import CliffordAnalysis.Transform.FourierSchwartzContinuity
+public import CliffordAnalysis.Polynomial.CliffordMeasures
 
 /-!
 # The space `E(Ω;A)` and its seminorms; the inclusions `D ⊂ S ⊂ E`
@@ -69,6 +71,8 @@ the bounds are what the source's continuity means.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

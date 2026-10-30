@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.Analysis.Polynomial.Basic
-import CliffordAnalysis.Spherical.Dirichlet
-import CliffordAnalysis.Spherical.OmegaMultiplication
-import CliffordAnalysis.Spherical.SphericalDiracL2
+module
+
+public import Mathlib.Analysis.Polynomial.Basic
+public import CliffordAnalysis.Spherical.Dirichlet
+public import CliffordAnalysis.Spherical.OmegaMultiplication
+public import CliffordAnalysis.Spherical.SphericalDiracL2
 
 /-!
 # The eigenspaces of `Γ` on `L²(σ; Cl_{0,n})` and polynomials in `Γ`
@@ -48,6 +50,8 @@ the operator is `a₀` on all of `L²`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

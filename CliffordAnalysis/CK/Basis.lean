@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.LinearEquivalence
-import CliffordAnalysis.Polynomial.MonomialBasis
+module
+
+public import CliffordAnalysis.CK.LinearEquivalence
+public import CliffordAnalysis.Polynomial.MonomialBasis
 
 /-!
 # Explicit polynomial CK-monogenic bases
@@ -14,6 +16,8 @@ Transporting the concrete Clifford-monomial basis of boundary polynomials,
 built in `CliffordAnalysis.Polynomial.MonomialBasis`, through the linear CK
 equivalence gives an explicit basis of polynomial CK-monogenic solutions.
 -/
+
+@[expose] public section
 
 noncomputable section
 

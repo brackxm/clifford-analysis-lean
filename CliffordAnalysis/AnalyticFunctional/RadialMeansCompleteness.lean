@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.RadialMeansPairing
-import Mathlib.Algebra.Order.Chebyshev
+module
+
+public import CliffordAnalysis.AnalyticFunctional.RadialMeansPairing
+public import Mathlib.Algebra.Order.Chebyshev
 
 /-!
 # `ML₂(∂B)` is complete, and `τ_{e₀}(fλ, fλ)_R ≤ |λ|₀² ‖f‖²_R`
@@ -53,6 +55,8 @@ definiteness are in `AnalyticFunctional/RadialMeansPairing.lean`, the reproducin
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -126,6 +130,48 @@ theorem MemML2Sphere.mul_right {f : EuclideanPoint n → EuclideanCliffordAlgebr
   · have hf1 : CliffordContDiffOn 1 f Ω := ContDiffOn.of_le hf2 (by norm_num)
     rw [Pi.zero_apply, smoothDirac_mul_const_apply (hf1.differentiableAt hΩ hx), hD hx,
       Pi.zero_apply, zero_mul]
+
+open MeasureTheory in
+/-- **The printed sphere integrals of [BDS82, 24.16, p. 191] fail**, `n ≥ 1`:
+`∫_{∂B_r} |f + gλ|₀² dS = 2ⁿ ∑_A ∫_{∂B_r} (f_A + ∑_{B△C=A} g_B λ_C)² dS` fails for `f = 1` and
+`g = λ = e₁`, where `f + gλ = 0` but the `A = ∅` term is `2ⁿ ∫_{∂B_r} 2² dS > 0`: the inner sum
+needs the signs of `e_B e_C = ±e_{B△C}`. -/
+theorem exists_sphereIntegralSq_add_mul_ne (hn : 0 < n) :
+    ∃ (f g : EuclideanPoint n → EuclideanCliffordAlgebra n) (c : EuclideanCliffordAlgebra n),
+      ∀ r : ℝ, 0 < r → sphereIntegralSq (fun x => f x + g x * c) r ≠
+        2 ^ n * ∑ A, r ^ (n - 1) * ∫ ω, (cliffordCoordinatesL2 f (r • (ω : 𝔼)) A +
+          ∑ B, ∑ C ∈ Finset.univ.filter (fun C => symmDiff B C = A),
+            cliffordCoordinatesL2 g (r • (ω : 𝔼)) B *
+              euclideanCliffordCoordinateEquiv n c C) ^ 2 ∂sphereMeasure n := by
+  set e := CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector (⟨0, hn⟩ : Fin n))
+  have hsq : e * e = -1 := (standardCliffordFrame n).gen_sq _
+  have he : ∀ C, euclideanCliffordCoordinateEquiv n e C = Finsupp.single {⟨0, hn⟩} (1 : ℝ) C := by
+    intro C
+    rw [show e = euclideanCliffordBasis n {⟨0, hn⟩} from (euclideanCliffordBasis_singleton _).symm,
+      euclideanCliffordCoordinateEquiv, LinearEquiv.trans_apply, Module.Basis.repr_self]
+    rfl
+  have h1 : ∀ A, euclideanCliffordCoordinateEquiv n 1 A = Finsupp.single ∅ (1 : ℝ) A := by
+    intro A
+    simp [euclideanCliffordCoordinateEquiv, euclideanCliffordBasis_repr_one_eq_single]
+  refine ⟨fun _ => 1, fun _ => e, e, fun r hr => ?_⟩
+  simp only [hsq, add_neg_cancel, cliffordCoordinatesL2, cliffordCoordinates_apply, he, h1,
+    integral_const, smul_eq_mul]
+  rw [sphereIntegralSq]
+  simp only [sphereIntegrand, cliffordCoordinatesL2, cliffordCoordinates_apply, map_zero]
+  simp only [Pi.zero_apply, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,
+    Finset.sum_const_zero, mul_zero, integral_zero]
+  refine ne_of_lt ?_
+  have hσ := sphereMeasure_real_univ_pos hn
+  have hnn : ∀ A : Finset (Fin n), 0 ≤ ∑ B, ∑ C ∈ Finset.univ.filter (fun C => symmDiff B C = A),
+      Finsupp.single {(⟨0, hn⟩ : Fin n)} (1 : ℝ) B * Finsupp.single {⟨0, hn⟩} (1 : ℝ) C :=
+    fun A => Finset.sum_nonneg fun B _ => Finset.sum_nonneg fun C _ =>
+      mul_nonneg (by simp [Finsupp.single_apply]; split_ifs <;> norm_num)
+        (by simp [Finsupp.single_apply]; split_ifs <;> norm_num)
+  refine mul_pos (by positivity) (Finset.sum_pos' (fun A _ => by positivity)
+    ⟨∅, Finset.mem_univ _, mul_pos (pow_pos hr _) (mul_pos hσ ?_)⟩)
+  have := hnn ∅
+  simp only [Finsupp.single_eq_same]
+  positivity
 
 /-- **`τ_{e₀}(fλ, fλ)_R ≤ |λ|₀² ‖f‖²_R`** [BDS82, 24.16, p. 191], `n ≥ 2`: for
 `f ∈ ML₂(∂B; A)` and `λ ∈ Cl_{0,n}`, `2ⁿ [(fλ, fλ)_R]₀ ≤ 2ⁿ [λ̄ λ]₀ · 2ⁿ [(f, f)_R]₀`. On each

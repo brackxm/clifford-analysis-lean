@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.PoissonRepresentation
-import CliffordAnalysis.Smooth.Local
-import CliffordAnalysis.Smooth.FDeriv
-import CliffordAnalysis.Smooth.Inversion
-import CliffordAnalysis.Spherical.Kelvin
+module
+
+public import CliffordAnalysis.Harmonic.PoissonRepresentation
+public import CliffordAnalysis.Smooth.Local
+public import CliffordAnalysis.Smooth.FDeriv
+public import CliffordAnalysis.Smooth.Inversion
+public import CliffordAnalysis.Spherical.Kelvin
 
 /-!
 # Locally uniform limits of harmonic and monogenic functions
@@ -38,6 +40,8 @@ derivatives; `D` is a fixed linear combination of first derivatives
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

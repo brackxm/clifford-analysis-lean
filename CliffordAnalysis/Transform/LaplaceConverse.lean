@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.LaplaceEstimates
-import CliffordAnalysis.Transform.FourierSchwartzAutomorphism
+module
+
+public import CliffordAnalysis.Transform.LaplaceEstimates
+public import CliffordAnalysis.Transform.FourierSchwartzAutomorphism
 
 /-!
 # The converse of the estimates of the generalized Laplace transform
@@ -60,6 +62,8 @@ lies in `S_(r)(ℝⁿ; A)` itself, and is the inverse transform of the jump of t
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

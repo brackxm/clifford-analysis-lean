@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.Centre
-import Mathlib.RingTheory.SimpleRing.Congr
-import Mathlib.RingTheory.TwoSidedIdeal.Lattice
+module
+
+public import CliffordAnalysis.Euclidean.Centre
+public import Mathlib.RingTheory.SimpleRing.Congr
+public import Mathlib.RingTheory.TwoSidedIdeal.Lattice
 
 /-!
 # Simplicity and the two-sided ideals of `Cl_{0,n}` and `Cl⁺_{0,n}`
@@ -26,6 +28,8 @@ For `n ≡ 3 (mod 4)` the two-sided ideals of `Cl_{0,n}` are `0`, `Cl_{0,n}` and
 two-sided ideals of `Cl⁺_{0,n}` are `0`, `Cl⁺_{0,n}` and `(1 ± e_N)/2 · Cl⁺_{0,n}`
 (`twoSidedIdeal_even_cases_of_mod_four_eq_zero`).
 -/
+
+@[expose] public section
 
 open Finset
 open scoped symmDiff

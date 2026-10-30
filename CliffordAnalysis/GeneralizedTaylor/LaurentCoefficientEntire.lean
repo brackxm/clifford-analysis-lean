@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.CKOrderEntire
-import CliffordAnalysis.GeneralizedTaylor.LaurentCoefficientContinuous
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.CKOrderEntire
+public import CliffordAnalysis.GeneralizedTaylor.LaurentCoefficientContinuous
 
 /-!
 # Theorem 5.4.2: the Taylor polynomials and the continuity of the flux
@@ -27,6 +29,8 @@ theorem itself is `generalizedLaurentCoefficient_analytic` and
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

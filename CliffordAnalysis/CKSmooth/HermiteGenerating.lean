@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.CKFischerOrthogonality
-import CliffordAnalysis.Axial.AxialExponential
-import CliffordAnalysis.CKSmooth.Harmonic
-import CliffordAnalysis.Smooth.Rodrigues
-import CliffordAnalysis.Spherical.InvariantPolynomial
+module
+
+public import CliffordAnalysis.Axial.CKFischerOrthogonality
+public import CliffordAnalysis.Axial.AxialExponential
+public import CliffordAnalysis.CKSmooth.Harmonic
+public import CliffordAnalysis.Smooth.Rodrigues
+public import CliffordAnalysis.Spherical.InvariantPolynomial
 
 /-!
 # The Hermite generating function
@@ -53,6 +55,8 @@ first: `e^{−|x|²/2} M = ∑ᵢ x^{2i} M/(2ⁱ i!)` (`x² = −|x|²`), and it
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -652,6 +656,20 @@ theorem cliffordHermite_two_ne_printedLaguerre (hn : 1 ≤ n) :
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   simp at this
   linarith
+
+/-- **The printed sign fails** in the hypergeometric form [DSS92, III.1.2.4, Theorem 2 (i), p. 309]:
+`H_{2p}(P_k)(x) = (−2)ᵖ (n/2 + k)_p ₁F₁(−p, n/2 + k; −x²/2) P_k` at `p = 1`, `k = 0`, `x = 0`, where
+`₁F₁(−1, n/2; 0) = 1`, gives `(−2)¹ (n/2)₁ = −n` for `H_2(1)(0) = n`. -/
+theorem cliffordHermite_two_ne_printedHypergeometric (hn : 1 ≤ n) :
+    cliffordPolynomialRealize n (cliffordHermite (2 * 1) (CliffordPolynomial.ofClifford 1)) 0 ≠
+      ((-2) ^ 1 * (ascPochhammer ℝ 1).eval ((n : ℝ) / 2 + (0 : ℕ))) •
+        cliffordPolynomialRealize n (CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra n)) 0 := by
+  have h := cliffordHermite_two_ne_printedLaguerre hn
+  have hl : (generalizedLaguerre ((0 : ℕ) + n / 2 - 1) 1).eval
+      (euclideanNormSq (0 : EuclideanPoint n) / 2) = n / 2 := by
+    simp [generalizedLaguerre, Finset.sum_range_succ, euclideanNormSq]
+  rwa [hl, show ((-2) ^ 1 * ((1 : ℕ).factorial : ℝ) * ((n : ℝ) / 2)) =
+    (-2) ^ 1 * (ascPochhammer ℝ 1).eval ((n : ℝ) / 2 + (0 : ℕ)) by simp] at h
 
 /-- **The generating function in Laguerre form** [DSS92, III.2.5, p. 332], with the sign corrected:
 `CK(e^{−|x|²/2} M) = e^{−|x|²/2} ∑_ℓ (2x₀²)^ℓ ℓ!/(2ℓ)! (L_ℓ^{a−1}(|x|²/2) + x₀ x/(2ℓ + 1) L_ℓ^a(|x|²/2)) M`,

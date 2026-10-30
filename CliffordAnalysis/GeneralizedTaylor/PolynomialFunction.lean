@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.GeneralizedTaylor.Existence
-import CliffordAnalysis.GeneralizedTaylor.Decomposition
+module
+
+public import CliffordAnalysis.GeneralizedTaylor.Existence
+public import CliffordAnalysis.GeneralizedTaylor.Decomposition
 
 /-!
 # The generalized Taylor series of a monogenic polynomial
@@ -41,6 +43,8 @@ dependence on `y`, rather than an analytic `M⁺(p, k; C)`-valued function on th
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

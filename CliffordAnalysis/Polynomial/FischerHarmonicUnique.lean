@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.FischerHarmonic
+module
+
+public import CliffordAnalysis.Polynomial.FischerHarmonic
 
 /-!
 # Uniqueness of the iterated harmonic Fischer decomposition
@@ -12,6 +14,8 @@ import CliffordAnalysis.Polynomial.FischerHarmonic
 The harmonic Fischer expansion of a homogeneous Clifford polynomial is unique,
 component by component.
 -/
+
+@[expose] public section
 
 noncomputable section
 

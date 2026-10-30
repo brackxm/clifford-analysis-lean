@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.CliffordHermite
+module
+
+public import CliffordAnalysis.Polynomial.CliffordHermite
 
 /-!
 # Clifford–Gegenbauer polynomials
@@ -74,6 +76,8 @@ of `Polynomial/PositionPowerDirac.lean`, and the coefficients satisfy the matchi
 (`gegenbauerOddCoeff_eq`, `gegenbauerEvenCoeff_succ_zero`, `gegenbauerEvenCoeff_succ_succ`),
 which reduce to the Clifford–Hermite ones and `hermiteCoeff_mul_sub`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

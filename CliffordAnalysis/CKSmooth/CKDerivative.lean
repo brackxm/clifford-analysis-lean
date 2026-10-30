@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.AnalyticCKExtension
+module
+
+public import CliffordAnalysis.CKSmooth.AnalyticCKExtension
 
 /-!
 # Derivatives of monogenic functions, and of CK extensions
@@ -19,6 +21,8 @@ For real-analytic `f` on an open `Ω ⊆ ℝⁿ` this applies to the extension o
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

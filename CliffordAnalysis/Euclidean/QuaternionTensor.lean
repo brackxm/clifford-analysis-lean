@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.ComplexClifford
-import CliffordAnalysis.Euclidean.Quaternion
-import Mathlib.RingTheory.MatrixAlgebra
-import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+module
+
+public import CliffordAnalysis.Euclidean.ComplexClifford
+public import CliffordAnalysis.Euclidean.Quaternion
+public import Mathlib.RingTheory.MatrixAlgebra
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 
 /-!
 # Tensor products of `ℂ` and `ℍ`: `ℍ ⊗ ℍ ≅ ℝ(4)`, `ℂ ⊗ ℍ ≅ ℂ(2)`, `ℂ ⊗ ℂ ≅ ℂ ⊕ ℂ`
@@ -35,6 +37,8 @@ the complex structure comes from the left factor. `ℂ ⊗ ℂ → ℂ × ℂ`, 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.SignatureMatrix
-import Mathlib.LinearAlgebra.Matrix.Reindex
+module
+
+public import CliffordAnalysis.Euclidean.SignatureMatrix
+public import Mathlib.LinearAlgebra.Matrix.Reindex
 
 /-!
 # The table of the `ℝ_{p,q}`: reduction to `ℝ_{0,k}` and `ℝ_{k,0}`
@@ -28,6 +30,8 @@ being `Fin (2^p)`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Polynomial.CliffordHermite
-import CliffordAnalysis.Examples.Angular
+module
+
+public import CliffordAnalysis.Polynomial.CliffordHermite
+public import CliffordAnalysis.Examples.Angular
 
 /-!
 # `H₂(1) = x² + n`: the sign of the Clifford–Hermite closed form
@@ -20,6 +22,8 @@ definition `H_n = (x − ∂)^n P_k` (Theorem 2 (ii), p. 305) and its statement 
 coefficient is `1` (p. 305) both agree with this file, so the factor should read `2^p`
 (`hermiteCoeff_eq_ascPochhammer`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

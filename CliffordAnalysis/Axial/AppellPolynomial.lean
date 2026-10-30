@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.Realization
-import CliffordAnalysis.CK.FueterSce
-import CliffordAnalysis.CK.PositionPowerExtension
-import CliffordAnalysis.Euclidean.Centre
-import CliffordAnalysis.Spherical.InvariantPolynomial
+module
+
+public import CliffordAnalysis.Axial.Realization
+public import CliffordAnalysis.CK.FueterSce
+public import CliffordAnalysis.CK.PositionPowerExtension
+public import CliffordAnalysis.Euclidean.Centre
+public import CliffordAnalysis.Spherical.InvariantPolynomial
 
 /-!
 # The Appell polynomials `Q_k`, the generalized CK extensions of `x₀ᵏ`
@@ -43,6 +45,8 @@ with Pochhammer coefficients `T_j^k`; as printed it is not monogenic for any `k 
 bars exchanged it is this `Q_k` (`Axial/AppellPrinted.lean` for `k = 1`,
 `Axial/AppellPochhammer.lean` for every `k`).
 -/
+
+@[expose] public section
 
 noncomputable section
 

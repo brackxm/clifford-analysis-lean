@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.Analysis.Complex.Liouville
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Analytic.OfScalars
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import CliffordAnalysis.FunctionTheory.MultipleTaylor
+module
+
+public import Mathlib.Analysis.Complex.Liouville
+public import Mathlib.Analysis.Analytic.IsolatedZeros
+public import Mathlib.Analysis.Analytic.OfScalars
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import CliffordAnalysis.FunctionTheory.MultipleTaylor
 
 /-!
 # Uniqueness of the multiple Laurent series
@@ -53,6 +55,8 @@ as uniqueness of the series term by degree.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

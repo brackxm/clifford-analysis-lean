@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.DiracSolvabilityOpen
-import CliffordAnalysis.Harmonic.Meromorphic
-import CliffordAnalysis.Harmonic.HarmonicRegularity
+module
+
+public import CliffordAnalysis.FunctionTheory.DiracSolvabilityOpen
+public import CliffordAnalysis.Harmonic.Meromorphic
+public import CliffordAnalysis.Harmonic.HarmonicRegularity
 
 /-!
 # The classical Mittag-Leffler theorem as a corollary of the cocycle form
@@ -43,6 +45,8 @@ across `aᵢ`. The dimension is `n + 1 ≥ 2` in 21.5 and `n ≥ 2` in 12.3.6, a
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

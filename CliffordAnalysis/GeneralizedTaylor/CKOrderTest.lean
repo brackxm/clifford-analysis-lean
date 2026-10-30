@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.CauchyKernelTerms
-import CliffordAnalysis.CKSmooth.AxialUniquenessClifford
-import CliffordAnalysis.Polynomial.PositionPowerDirac
-import CliffordAnalysis.Polynomial.Almansi
-import CliffordAnalysis.Spherical.Restriction
+module
+
+public import CliffordAnalysis.FunctionTheory.CauchyKernelTerms
+public import CliffordAnalysis.CKSmooth.AxialUniquenessClifford
+public import CliffordAnalysis.Polynomial.PositionPowerDirac
+public import CliffordAnalysis.Polynomial.Almansi
+public import CliffordAnalysis.Spherical.Restriction
 
 /-!
 # The test functions `ψ = T_k⁻¹(φ)` of Theorem 5.4.2 for polynomial `φ`
@@ -55,6 +57,8 @@ the sum by the parity of `j`, `ξ^{2i} = (−1)^i`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

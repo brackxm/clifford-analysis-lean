@@ -4,10 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.Derivative
-import Mathlib.Analysis.Calculus.Deriv.Pi
-import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+
+public import CliffordAnalysis.Smooth.Derivative
+public import Mathlib.Analysis.Calculus.Deriv.Pi
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # Coordinate derivatives as Fréchet derivatives
@@ -34,6 +36,8 @@ mathlib's `ContDiffAt.isSymmSndFDerivAt` needs.  The `CliffordSmooth` (`C^∞`) 
 rest of the library uses keep their names and are the special case.  This closes the
 derivative half of finding `F5` of `docs/audit-smooth.md`.
 -/
+
+@[expose] public section
 
 open scoped ContDiff
 

@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Spherical.Zonal
+module
+
+public import CliffordAnalysis.Spherical.Zonal
 
 /-!
 # Zonal harmonics of the circle
@@ -35,6 +37,8 @@ No hypothesis on `k`: at `k = 0`, `T₀ = 1` and `H₀` is the constants.
 writes it `L_{k,2}`, defined by its Rodrigues formula (`chebyshev_T_eq_rodrigues`,
 `Gegenbauer/Rodrigues.lean`).  Checked on the page image.
 -/
+
+@[expose] public section
 
 noncomputable section
 

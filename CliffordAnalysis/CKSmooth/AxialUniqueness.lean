@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.CKSmooth.Harmonic
-import CliffordAnalysis.Polynomial.HarmonicScalarPart
-import Mathlib.Analysis.Analytic.Order
+module
+
+public import CliffordAnalysis.CKSmooth.Harmonic
+public import CliffordAnalysis.Polynomial.HarmonicScalarPart
+public import Mathlib.Analysis.Analytic.Order
 
 /-!
 # Calculus for the axial uniqueness theorems
@@ -28,6 +30,8 @@ from their values on the axis, `eqOn_zero_of_smoothAxialMul_axis` and its case `
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

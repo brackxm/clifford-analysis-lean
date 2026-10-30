@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.CauchyKernel
-import CliffordAnalysis.Smooth.LinearSubstitution
+module
+
+public import CliffordAnalysis.Smooth.CauchyKernel
+public import CliffordAnalysis.Smooth.LinearSubstitution
 
 /-!
 # The chain rule for a differentiable change of variables, and the inversion
@@ -45,6 +47,8 @@ so `I* f` is monogenic at `x ≠ 0` whenever `f` is monogenic at `x/|x|²`, and
 `I*² = −1` (`smoothInversion_smoothInversion`), as the source says.  For `n ≥ 2`, `I* f` vanishes
 at infinity, coordinatewise, when `f` is continuous at `0` (`tendsto_smoothInversion_cocompact`).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -105,7 +109,7 @@ theorem euclideanNormSq_nonneg (x : EuclideanPoint n) : 0 ≤ euclideanNormSq x 
   Finset.sum_nonneg fun i _ => sq_nonneg (x i)
 
 theorem contDiffAt_inversionMap (hx : x ≠ 0) : ContDiffAt ℝ ∞ inversionMap x :=
-  contDiffAt_pi.mpr fun j => (contDiff_apply ℝ ℝ j).contDiffAt.mul
+  contDiffAt_pi.mpr fun j => (contDiff_apply ℝ (fun _ => ℝ) j).contDiffAt.mul
     (contDiff_euclideanNormSq.contDiffAt.inv (euclideanNormSq_ne_zero hx))
 
 theorem differentiableAt_inversionMap (hx : x ≠ 0) : DifferentiableAt ℝ inversionMap x :=

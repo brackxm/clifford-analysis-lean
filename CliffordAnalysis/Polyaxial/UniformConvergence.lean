@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Polyaxial.DomainMonogenic
-import CliffordAnalysis.Harmonic.CauchyMeanValue
+module
+
+public import CliffordAnalysis.Polyaxial.DomainMonogenic
+public import CliffordAnalysis.Harmonic.CauchyMeanValue
 
 /-!
 # `f = ∑_{(k)} Π_{(k)} f` locally uniformly
@@ -41,6 +43,8 @@ passage from `L₂` to uniform convergence is the mean-value theorem, not Theore
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

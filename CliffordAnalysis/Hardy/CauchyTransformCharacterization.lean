@@ -3,11 +3,13 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Hardy.CauchyTransformJump
-import CliffordAnalysis.FunctionTheory.CKPrimitive
-import CliffordAnalysis.FunctionTheory.ConjugateHarmonic
-import CliffordAnalysis.CKSmooth.Painleve
-import CliffordAnalysis.CKSmooth.Classical
+module
+
+public import CliffordAnalysis.Hardy.CauchyTransformJump
+public import CliffordAnalysis.FunctionTheory.CKPrimitive
+public import CliffordAnalysis.FunctionTheory.ConjugateHarmonic
+public import CliffordAnalysis.CKSmooth.Painleve
+public import CliffordAnalysis.CKSmooth.Classical
 
 /-!
 # Monogenic functions determined by their jump across `x₀ = 0`
@@ -46,6 +48,8 @@ on `f − ω_{n+1}⁻¹ T̂φ`; for Hölder `φ`, `Hardy/CauchyTransformBoundary
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

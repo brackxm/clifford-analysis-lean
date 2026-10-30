@@ -4,8 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.IndependentProofs.Polarization.InclusionExclusion
-import CliffordAnalysis.IndependentProofs.Polarization.FueterContextRelabel
+module
+
+public import CliffordAnalysis.IndependentProofs.Polarization.InclusionExclusion
+public import CliffordAnalysis.IndependentProofs.Polarization.FueterContextRelabel
 
 /-!
 # The analytic end of the positional polarization argument
@@ -48,6 +50,8 @@ with the Dirac image was for a time missing; it is now
 as `ckDirac_ckFueterSymmetrizedSum_of_context`.  Neither module imports the
 other, so the two routes stay independent.
 -/
+
+@[expose] public section
 
 noncomputable section
 

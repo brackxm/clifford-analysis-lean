@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Harmonic.MeanValueConverse
-import CliffordAnalysis.Spherical.Rotation
+module
+
+public import CliffordAnalysis.Harmonic.MeanValueConverse
+public import CliffordAnalysis.Spherical.Spin.Rotation
 
 /-!
 # The Schwarz reflection principle for harmonic functions
@@ -22,6 +24,8 @@ the local mean-value property (`harmonicOnNhd_of_hasLocalSphereMeanValueOn`) con
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

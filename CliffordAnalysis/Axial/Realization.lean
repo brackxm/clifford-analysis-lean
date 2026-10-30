@@ -4,8 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.CK.FueterSce
-import CliffordAnalysis.Axial.Basic
+module
+
+public import CliffordAnalysis.CK.FueterSce
+public import CliffordAnalysis.Axial.Basic
+public import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # The axial monomials as smooth axial functions
@@ -31,6 +34,8 @@ What is checked is the two operators on the axial monomials.  That the realizati
 `ckDirac` with `smoothCKDirac`, and `ckLaplacian` with `smoothCKLaplacian`, on every CK polynomial
 is proved in `Axial/RealizationIntertwining.lean`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

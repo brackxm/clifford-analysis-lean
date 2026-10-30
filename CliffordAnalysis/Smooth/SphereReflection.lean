@@ -4,7 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.Inversion
+module
+
+public import CliffordAnalysis.Smooth.Inversion
 
 /-!
 # Reflections in arbitrary hyperplanes and spheres
@@ -40,6 +42,8 @@ pointwise and coordinatewise, since the kernel factor tends to `w` and the refle
 opposite orientation, every one preserves monogenicity, and the formula is continuous through
 `p = 0` (`tendsto_smoothSphericalReflection_zero`).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -507,6 +511,28 @@ theorem smoothSphericalReflection_eq_smoothSphereReflection {p : ℝ} {w : Eucli
     simp
   simp only [smoothSphericalReflection, smoothSphereReflection]
   rw [smoothSphereReflection_point_eq hw hp hy, hxu, ← smul_mul_assoc, hK]
+
+/-- **The printed single formula fails** [DSS92, II.1.9.2, p. 202]: for `p > 0` and `x ≠ 0` its
+point `(w x w + |x|² p w)/|w + p x|²` is not the reflected point of `R_S`, the sphere of radius
+`1/p` and centre `−w/p`; the two differ by `2p|x|² w/|p x + w|² ≠ 0`. -/
+theorem printedSphericalReflectionPoint_ne {p : ℝ} {w x : EuclideanPoint n}
+    (hw : ∑ k, w k ^ 2 = 1) (hp : 0 < p) (hx : x ≠ 0) (hy : p • x + w ≠ 0) :
+    (euclideanNormSq (p • x + w))⁻¹ •
+        (linearSubstMap (reflectionMatrix w) x + (p * euclideanNormSq x) • w) ≠
+      -(p⁻¹ • w) + p⁻¹ ^ 2 • inversionMap (x - -(p⁻¹ • w)) := by
+  rw [smoothSphereReflection_point_eq hw hp hy, sphericalReflectionMap]
+  intro h
+  have hw0 : w ≠ 0 := by
+    rintro rfl
+    simp at hw
+  have h2 : ((euclideanNormSq (p • x + w))⁻¹ * (2 * p * euclideanNormSq x)) • w = 0 := by
+    rw [mul_smul, ← sub_eq_zero.mpr h, ← smul_sub]
+    congr 1
+    module
+  rcases smul_eq_zero.mp h2 with h3 | h3
+  · simp only [mul_eq_zero, inv_eq_zero, euclideanNormSq_ne_zero hy, euclideanNormSq_ne_zero hx,
+      hp.ne', two_ne_zero, or_self] at h3
+  · exact hw0 h3
 
 /-- **The general spherical reflection preserves monogenicity at a point**
 ([DSS92, II.1.9.2, pp. 201–202]), for every `p`: if `p x + w ≠ 0` and `f` is monogenic at the

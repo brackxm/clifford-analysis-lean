@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Examples.NonVanishing
-import CliffordAnalysis.Polynomial.RightDirac
-import CliffordAnalysis.Smooth.RightDirac
+module
+
+public import CliffordAnalysis.Examples.NonVanishing
+public import CliffordAnalysis.Polynomial.RightDirac
+public import CliffordAnalysis.Smooth.RightDirac
 
 /-!
 # The left and right Dirac operators are different operators
@@ -24,6 +26,8 @@ The same witness shows that left and right monogenicity are different conditions
 left/right duality of `polynomialRightMonogenic_polynomialReverse_iff` is doing work: it is a
 bijection between two genuinely different kernels, not an identity.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

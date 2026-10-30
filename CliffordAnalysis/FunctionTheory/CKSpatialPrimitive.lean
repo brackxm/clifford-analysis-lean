@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.FunctionTheory.CKPrimitive
-import CliffordAnalysis.Euclidean.RealMatrix
+module
+
+public import CliffordAnalysis.FunctionTheory.CKPrimitive
+public import CliffordAnalysis.Euclidean.RealMatrix
 
 /-!
 # Primitives of monogenic functions in every variable
@@ -34,6 +36,8 @@ involutions. Iterating gives 20.5.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

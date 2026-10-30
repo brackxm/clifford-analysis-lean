@@ -3,7 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.AnalyticFunctional.TraceBound
+module
+
+public import CliffordAnalysis.AnalyticFunctional.TraceBound
+public import Mathlib.Analysis.Calculus.SmoothSeries
 
 /-!
 # The Bergman reproducing formula of the unit ball
@@ -45,6 +48,8 @@ is `∑ₖ sᵏ (Qₖ/k!)(ω₀)`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Transform.LaplaceDistributionBoundary
-import CliffordAnalysis.Transform.FourierRight
-import CliffordAnalysis.Transform.SmoothFunctionSeminorms
+module
+
+public import CliffordAnalysis.Transform.LaplaceDistributionBoundary
+public import CliffordAnalysis.Transform.FourierRight
+public import CliffordAnalysis.Transform.SmoothFunctionSeminorms
 
 /-!
 # The Laplace transform determines the tempered distribution
@@ -50,6 +52,8 @@ exists a unique tempered `A`-distribution `T ∈ S*_(1)(ℝᵐ; A)` such that `T
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -180,7 +184,7 @@ theorem apply_boundaryFourierRight_eq_zero
     {v : EuclideanPoint n → EuclideanCliffordCoordinates n} (hv : ContDiff ℝ ∞ v)
     (hvc : HasCompactSupport v) : T (boundaryFourierRight v) = 0 := by
   have hvS : ∀ S : Finset (Fin n), ContDiff ℝ ∞ fun t => v t S := fun S =>
-    (contDiff_apply ℝ ℝ S).comp hv
+    (contDiff_apply ℝ (fun _ => ℝ) S).comp hv
   have hvSc : ∀ S : Finset (Fin n), HasCompactSupport fun t => v t S := fun S =>
     hvc.comp_left (g := fun a : EuclideanCliffordCoordinates n => a S) rfl
   have hΨ : ∀ S : Finset (Fin n), ContDiff ℝ ∞ (boundaryFourierScalar fun t => v t S) :=

@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Euclidean.Grade
-import CliffordAnalysis.Euclidean.Centre
-import Mathlib.Tactic.NoncommRing
+module
+
+public import CliffordAnalysis.Euclidean.Grade
+public import CliffordAnalysis.Euclidean.Centre
+public import Mathlib.Tactic.NoncommRing
 
 /-!
 # Inner and outer products with a vector
@@ -25,6 +27,8 @@ On monomials: `ê_A eᵢ = eᵢ e_A` for `i ∉ A` and `−eᵢ e_A` for `i ∈ 
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

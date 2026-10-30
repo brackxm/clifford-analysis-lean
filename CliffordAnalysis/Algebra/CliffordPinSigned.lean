@@ -3,8 +3,10 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Algebra.CliffordLipschitz
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import CliffordAnalysis.Algebra.CliffordLipschitz
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # `Pin(p, q)` with norm `±1`
@@ -29,6 +31,8 @@ Over `ℝ` for any quadratic module; the Clifford group is mathlib's Lipschitz g
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

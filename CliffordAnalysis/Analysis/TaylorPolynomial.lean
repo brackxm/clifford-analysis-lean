@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.Calculus.Deriv.Pow
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
 # Functions of one variable with a vanishing derivative of order `k + 1`
@@ -21,6 +23,8 @@ Taylor sum of the derivative (`hasDerivAt_taylorSum`).
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 open Filter Topology Set
 open scoped ContDiff Nat

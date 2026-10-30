@@ -4,15 +4,17 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import Mathlib.RingTheory.Polynomial.Pochhammer
-import Mathlib.Algebra.Polynomial.Derivative
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.CharZero.Infinite
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Mathlib.RingTheory.Polynomial.Pochhammer
+public import Mathlib.Algebra.Polynomial.Derivative
+public import Mathlib.Algebra.Polynomial.Degree.Lemmas
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.CharZero.Infinite
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # The Gegenbauer polynomials `C_k^μ` on the real line
@@ -57,6 +59,8 @@ with `gegenbauerPolynomial`.
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

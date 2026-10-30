@@ -3,10 +3,12 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Hardy.Evaluation
-import CliffordAnalysis.Harmonic.LaurentKernel
-import CliffordAnalysis.CKSmooth.PlaneWave
-import CliffordAnalysis.Distribution.FundamentalSolution
+module
+
+public import CliffordAnalysis.Hardy.Evaluation
+public import CliffordAnalysis.Harmonic.LaurentKernel
+public import CliffordAnalysis.CKSmooth.PlaneWave
+public import CliffordAnalysis.Distribution.FundamentalSolution
 
 /-!
 # The estimate for `qₖ(u, y)` and `H(u, y)` in `y`
@@ -36,6 +38,8 @@ series for `H` converges uniformly on `|y| ≥ δ`, and each `qₖ(u, ·)` is mo
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

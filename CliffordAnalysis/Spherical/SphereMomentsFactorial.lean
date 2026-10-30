@@ -3,7 +3,9 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Spherical.Moments
+module
+
+public import CliffordAnalysis.Spherical.Moments
 
 /-!
 # The moments of the sphere in factorial form, and their recursion
@@ -27,6 +29,8 @@ moments against `D^{2j}φ(0)` that gives `Δ^jφ(0)` for general `j` is not done
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

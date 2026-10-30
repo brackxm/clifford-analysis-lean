@@ -3,9 +3,11 @@ Copyright (c) 2026 Michael Brackx. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
-import CliffordAnalysis.Axial.AppellPolynomial
-import CliffordAnalysis.CK.FiniteSeries
-import Mathlib.RingTheory.Binomial
+module
+
+public import CliffordAnalysis.Axial.AppellPolynomial
+public import CliffordAnalysis.CK.FiniteSeries
+public import Mathlib.RingTheory.Binomial
 
 /-!
 # The Appell polynomials in Pochhammer form
@@ -45,6 +47,8 @@ polynomial that is `x₀ᵏ` on the axis (`ckAxialSum_eq_ckAppellPolynomial`) id
 
 See the reference key in `references.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 

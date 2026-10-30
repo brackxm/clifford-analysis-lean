@@ -4,10 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 
-import CliffordAnalysis.Smooth.Local
-import CliffordAnalysis.Smooth.RightDirac
-import CliffordAnalysis.Smooth.TwoSided
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+module
+
+public import CliffordAnalysis.Smooth.Local
+public import CliffordAnalysis.Smooth.RightDirac
+public import CliffordAnalysis.Smooth.TwoSided
+public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Prod
 
 /-!
 # The Cauchy kernel is monogenic away from the origin
@@ -49,6 +52,8 @@ left and right monogenicity (`Smooth/RightDirac.lean`).
 `D E = δ` (property (4), `[BDS82, 8.8 (ii)]`) is `Distribution/FundamentalSolution.lean`, for the
 kernel normalized by `−σ(S^{n−1})⁻¹`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -177,9 +182,9 @@ theorem smoothDirac_cauchyKernel {x : EuclideanPoint n} (hx : x ≠ 0) :
 theorem cliffordSmoothAt_cauchyKernel {x : EuclideanPoint n} (hx : x ≠ 0) :
     CliffordSmoothAt (cauchyKernel n) x := by
   have hρ : ContDiff ℝ ∞ (euclideanNormSq (n := n)) :=
-    ContDiff.sum fun k _ => (contDiff_apply ℝ ℝ k).pow 2
+    ContDiff.sum fun k _ => (contDiff_apply ℝ (fun _ => ℝ) k).pow 2
   have hcoeff : ∀ j, ContDiffAt ℝ ∞ (cauchyKernelCoeff n j) x := fun j =>
-    (contDiff_apply ℝ ℝ j).contDiffAt.mul
+    (contDiff_apply ℝ (fun _ => ℝ) j).contDiffAt.mul
       (hρ.contDiffAt.rpow_const_of_ne (euclideanNormSq_ne_zero hx))
   have hcoord : cliffordCoordinates (cauchyKernel n) = fun y =>
       ∑ j, cauchyKernelCoeff n j y • euclideanCliffordCoordinateEquiv n
