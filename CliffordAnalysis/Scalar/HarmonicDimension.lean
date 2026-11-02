@@ -9,6 +9,7 @@ module
 public import CliffordAnalysis.Polynomial.HarmonicDimension
 public import CliffordAnalysis.Polynomial.HomogeneousDimension
 public import CliffordAnalysis.Scalar.Fischer
+public import Mathlib.Data.Nat.Choose.Cast
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
@@ -360,5 +361,78 @@ theorem finrank_homogeneousHarmonic_eq_two_pow_mul_scalar
     Module.finrank ℝ (HomogeneousHarmonicPolynomial n (d + 2)) =
       2 ^ n * Module.finrank ℝ ↥(scalarHarmonicSubmodule n (d + 2)) := by
   rw [finrank_homogeneousHarmonic_closedForm hn d, finrank_scalarHarmonic_closedForm hn d]
+
+/-! ### Closed forms by factorials -/
+
+/-- `dim H_{d+2} = dim P_{d+2} − dim P_d`, in `ℝ`, without truncated subtraction. -/
+theorem finrank_scalarHarmonic_eq_choose_sub_choose {n : ℕ} (hn : 0 < n) (d : ℕ) :
+    (Module.finrank ℝ ↥(scalarHarmonicSubmodule n (d + 2)) : ℝ) =
+      ((n + d + 1).choose (d + 2) : ℝ) - ((n + d - 1).choose d : ℝ) := by
+  have h := finrank_scalarHomogeneous_add_two hn d
+  rw [finrank_scalarHomogeneous_closedForm, finrank_scalarHomogeneous_closedForm,
+    show n + (d + 2) - 1 = n + d + 1 by omega] at h
+  rw [h]
+  push_cast
+  ring
+
+/-- **The dimension of `H(ℝ^{m+1}; k + 1)` by factorials** [Del07, (2.1), p. 1051]: for `m ≥ 1`,
+`(m + 2k + 1)(m + k − 1)!/((m − 1)!(k + 1)!)`. -/
+theorem finrank_scalarHarmonic_succ_eq_factorial {m : ℕ} (hm : 1 ≤ m) (k : ℕ) :
+    (Module.finrank ℝ (scalarHarmonicSubmodule (m + 1) (k + 1)) : ℝ) =
+      ((m + 2 * k + 1 : ℕ) * (m + k - 1).factorial : ℝ) /
+        ((m - 1).factorial * (k + 1).factorial : ℝ) := by
+  obtain ⟨p, rfl⟩ : ∃ p, m = p + 1 := ⟨m - 1, by omega⟩
+  rw [show p + 1 + k - 1 = p + k by omega, show p + 1 - 1 = p by omega]
+  cases k with
+  | zero =>
+    rw [finrank_scalarHarmonic_degree_one (by omega)]
+    have : (p.factorial : ℝ) ≠ 0 := by positivity
+    simp only [zero_add, Nat.factorial_one, Nat.cast_one, mul_one, mul_zero, add_zero]
+    field_simp
+  | succ d =>
+    rw [finrank_scalarHarmonic_eq_choose_sub_choose (by omega) d,
+      show p + 1 + 1 + d + 1 = p + d + 3 by omega, show p + 1 + 1 + d - 1 = p + d + 1 by omega,
+      Nat.cast_choose ℝ (by omega : d + 2 ≤ p + d + 3), Nat.cast_choose ℝ (by omega : d ≤ p + d + 1),
+      show p + d + 3 - (d + 2) = p + 1 by omega, show p + d + 1 - d = p + 1 by omega,
+      show p + (d + 1) = p + d + 1 by omega]
+    simp only [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat]
+    have h1 : ((p + d).factorial : ℝ) ≠ 0 := by positivity
+    have h2 : (p.factorial : ℝ) ≠ 0 := by positivity
+    have h3 : (d.factorial : ℝ) ≠ 0 := by positivity
+    field_simp
+    ring
+
+/-- **The dimension of the Clifford-valued `H_k(ℝⁿ)` as a quotient** [BDS10, §7, p. 18]: for
+`n ≥ 1` and `k ≥ 2`, `2ⁿ (n + 2k − 2)/(n + k − 2) C(n + k − 2, k)`. -/
+theorem finrank_homogeneousHarmonic_eq_two_pow_mul_div_mul_choose {n k : ℕ} (hn : 0 < n)
+    (hk : 2 ≤ k) :
+    (Module.finrank ℝ (HomogeneousHarmonicPolynomial n k) : ℝ) =
+      2 ^ n * (((n + 2 * k - 2 : ℕ) : ℝ) / ((n + k - 2 : ℕ) : ℝ)) * ((n + k - 2).choose k : ℝ) := by
+  obtain ⟨d, rfl⟩ : ∃ d, k = d + 2 := ⟨k - 2, by omega⟩
+  rw [finrank_homogeneousHarmonic_eq_two_pow_mul_scalar hn d, Nat.cast_mul,
+    finrank_scalarHarmonic_eq_choose_sub_choose hn d, show n + (d + 2) - 2 = n + d by omega,
+    show n + 2 * (d + 2) - 2 = n + 2 * d + 2 by omega]
+  push_cast
+  obtain ⟨p, rfl⟩ : ∃ p, n = p + 1 := ⟨n - 1, by omega⟩
+  cases p with
+  | zero =>
+    rw [show 0 + 1 + d + 1 = d + 2 by omega, show 0 + 1 + d - 1 = d by omega,
+      show 0 + 1 + d = d + 1 by omega, Nat.choose_self, Nat.choose_self,
+      Nat.choose_eq_zero_of_lt (by omega : d + 1 < d + 2)]
+    simp
+  | succ q =>
+    rw [show q + 1 + 1 + d + 1 = q + d + 3 by omega, show q + 1 + 1 + d - 1 = q + d + 1 by omega,
+      show q + 1 + 1 + d = q + d + 2 by omega,
+      Nat.cast_choose ℝ (by omega : d + 2 ≤ q + d + 3), Nat.cast_choose ℝ (by omega : d ≤ q + d + 1),
+      Nat.cast_choose ℝ (by omega : d + 2 ≤ q + d + 2),
+      show q + d + 3 - (d + 2) = q + 1 by omega, show q + d + 1 - d = q + 1 by omega,
+      show q + d + 2 - (d + 2) = q by omega]
+    simp only [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat]
+    have h1 : ((q + d).factorial : ℝ) ≠ 0 := by positivity
+    have h2 : (q.factorial : ℝ) ≠ 0 := by positivity
+    have h3 : (d.factorial : ℝ) ≠ 0 := by positivity
+    have h4 : ((q : ℝ) + 1 + 1 + d) ≠ 0 := by positivity
+    field_simp
+    ring
 
 end CliffordAnalysis

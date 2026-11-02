@@ -6,8 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Spherical.FinitePartRadialDirac
-public import CliffordAnalysis.Spherical.RadialPowerResidueLaplacianIterate
+public import CliffordAnalysis.Spherical.FinitePartRadialPrincipalValue
+public import CliffordAnalysis.Spherical.FinitePartResidue
 
 /-!
 # The comparator challenge: [BDKS05]
@@ -54,6 +54,26 @@ theorem proposition_1_1_ii {φ : ℝ → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ∞
     (h2 : N = 0 ∨ μ < -(N : ℝ) + 1) :
     -finitePart (N - 1) μ (deriv φ) = μ * finitePart N (μ - 1) φ := sorry
 
+/-- **[BDKS05, §1], p. 60**: the singular points `μ = −n`, `n ∈ ℕ`, of `Fp x₊^μ` are simple poles
+with residue `(−1)^{n−1}/(n − 1)! δ^{(n−1)}`: `(μ + n)⟨Fp x₊^μ, φ⟩` tends to
+`(−1)^{n−1}/(n − 1)! ⟨δ^{(n−1)}, φ⟩` as `μ → −n` from the strip below and from the strip above. -/
+theorem section_1_residue {φ : ℝ → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ)
+    (hc : HasCompactSupport φ) {n : ℕ} (hn : 1 ≤ n) :
+    Tendsto (fun μ => (μ + n) * finitePart n μ φ) (𝓝[<] (-(n : ℝ)))
+        (𝓝 ((-1) ^ (n - 1) / ((n - 1).factorial : ℝ) * ((-1) ^ (n - 1) * iteratedDeriv (n - 1) φ 0))) ∧
+      Tendsto (fun μ => (μ + n) * finitePart (n - 1) μ φ) (𝓝[>] (-(n : ℝ)))
+        (𝓝 ((-1) ^ (n - 1) / ((n - 1).factorial : ℝ) * ((-1) ^ (n - 1) * iteratedDeriv (n - 1) φ 0))) := sorry
+
+/-- **[BDKS05, §1], p. 61**: the normalization `[Fp x₊^μ/Γ(μ + 1)]_{μ=−n} = δ^{(n−1)}`, `n ∈ ℕ`:
+`⟨Fp x₊^μ, φ⟩/Γ(μ + 1)` tends to `⟨δ^{(n−1)}, φ⟩` as `μ → −n` from the strip below and from the
+strip above. -/
+theorem section_1_normalization {φ : ℝ → ℝ} (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ)
+    (hc : HasCompactSupport φ) {n : ℕ} (hn : 1 ≤ n) :
+    Tendsto (fun μ => finitePart n μ φ / Real.Gamma (μ + 1)) (𝓝[<] (-(n : ℝ)))
+        (𝓝 ((-1) ^ (n - 1) * iteratedDeriv (n - 1) φ 0)) ∧
+      Tendsto (fun μ => finitePart (n - 1) μ φ / Real.Gamma (μ + 1)) (𝓝[>] (-(n : ℝ)))
+        (𝓝 ((-1) ^ (n - 1) * iteratedDeriv (n - 1) φ 0)) := sorry
+
 /-! ### §3: generalized spherical means -/
 
 /-- **[BDKS05, Proposition 3.3 (i)], §3, p. 64**, at `p = 0`: `Σ⁰_0[φ]` is an even function on
@@ -68,6 +88,19 @@ theorem proposition_3_3_i {m : ℕ} (hm : 0 < m) {φ : EuclideanPoint m → ℝ}
         (sphereMeasure m).real univ * (hessianTrace^[l] φ) 0 /
           (2 ^ (2 * l) * l.factorial / (2 * l).factorial *
             (Real.Gamma (m / 2 + l) / Real.Gamma (m / 2))) := sorry
+
+/-- **[BDKS05, Proposition 3.3 (ii)], §3, p. 64**, at `p = 0`: `Σ³_0[φ]` is an odd function on
+the real `r`-axis, its derivatives of even order vanish at `r = 0`, and
+`{∂_r^{2l+1} Σ³_0[φ]}_{r=0} = ∂ⱼΔ^lφ(0)/C(l + 1)` in coordinates, `C` as in (i); here for
+`a_m Σ³_0[φ]`. -/
+theorem proposition_3_3_ii {m : ℕ} (hm : 0 < m) {φ : EuclideanPoint m → ℝ}
+    (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (j : Fin m) :
+    (∀ r, sphereIntegralRadialCoord m j φ (-r) = -sphereIntegralRadialCoord m j φ r) ∧
+      (∀ k : ℕ, Even k → iteratedDeriv k (sphereIntegralRadialCoord m j φ) 0 = 0) ∧
+      ∀ l : ℕ, iteratedDeriv (2 * l + 1) (sphereIntegralRadialCoord m j φ) 0 =
+        (sphereMeasure m).real univ * coordDeriv j (hessianTrace^[l] φ) 0 /
+          (2 ^ (2 * (l + 1)) * (l + 1).factorial / (2 * (l + 1)).factorial *
+            (Real.Gamma (m / 2 + (l + 1)) / Real.Gamma (m / 2))) := sorry
 
 /-- **[BDKS05, Proposition 3.4 (ii)], §3, p. 65**, at `p = 0`:
 `Σ⁰_0[∂φ] = (∂_r + (m − 1)/r) Σ³_0[φ]`, in coordinates and times `r > 0`:
@@ -95,6 +128,14 @@ theorem proposition_3_4_iii_bivector {m : ℕ} {φ : EuclideanPoint m → ℝ}
     (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (r : ℝ) (j k : Fin m) :
     sphereIntegralRadialCoord m j (coordDeriv k φ) r =
       sphereIntegralRadialCoord m k (coordDeriv j φ) r := sorry
+
+/-- **[BDKS05, Proposition 3.4 (iii)], §3, p. 65**, at `p = 0`, the scalar part:
+`r Σ¹_0[φ∂] = r Σ³_0[∂φ] = −r ∂_r Σ⁰_0[φ]`, in coordinates
+`r ∑ⱼ ∫ ωⱼ ∂ⱼφ(rω) dσ = r (d/dr) ∫ φ(rω) dσ`. -/
+theorem proposition_3_4_iii {m : ℕ} {φ : EuclideanPoint m → ℝ}
+    (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (r : ℝ) :
+    r * ∑ j, sphereIntegralRadialCoord m j (coordDeriv j φ) r =
+        r * deriv (sphereIntegralRadial m φ) r := sorry
 
 /-! ### §4: four families of distributions -/
 
@@ -154,6 +195,41 @@ theorem example_4_4_laplace {m : ℕ} {φ : EuclideanPoint m → ℝ}
     ∑ j, radialFinitePart m (2 - m) (coordDeriv j (coordDeriv j φ)) =
         (2 - m) * ((sphereMeasure m).real univ * φ 0) ∧
       radialFinitePart m (2 - m) (hessianTrace φ) = (2 - m) * ((sphereMeasure m).real univ * φ 0) := sorry
+
+/-- **[BDKS05, Example 4.4], §4, p. 67**, the even powers: for `1 ≤ l` and `2l < m`,
+`∂^{2l}((1/(2l − 2)) ⋯ (1/2) (1/a_m) (1/(m − 2)) ⋯ (1/(m − 2l)) T_{−m+2l}) = δ`, on test functions,
+`⟨∂^{2l}T, φ⟩ = ⟨T, (−Δ)^lφ⟩`. -/
+theorem example_4_4_even {m : ℕ} {φ : EuclideanPoint m → ℝ}
+    (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (hcs : HasCompactSupport φ) {l : ℕ} (hl : 1 ≤ l)
+    (hlm : 2 * l < m) :
+    (∏ i ∈ Finset.range (l - 1), (1 / (2 * ((i : ℝ) + 1)))) * (1 / (sphereMeasure m).real univ) *
+        (∏ i ∈ Finset.range l, (1 / ((m : ℝ) - 2 * ((i : ℝ) + 1)))) *
+        ((-1) ^ l * radialFinitePart m (2 * l - m) (hessianTrace^[l] φ)) =
+      φ 0 := sorry
+
+/-- **[BDKS05, Example 4.4], §4, p. 67**, the odd powers: for `2l + 1 < m`,
+`∂^{2l+1}(−(1/(2l)) ⋯ (1/2) (1/a_m) (1/(m − 2)) ⋯ (1/(m − 2l)) U_{−m+2l+1}) = δ`, on test functions:
+the scalar part of `⟨∂^{2l+1}U, φ⟩ = ⟨∂U, (−Δ)^lφ⟩` is `∑ⱼ⟨U, ∂ⱼ(−Δ)^lφ⟩ⱼ`, and its bivector part
+vanishes. -/
+theorem example_4_4_odd {m : ℕ} {φ : EuclideanPoint m → ℝ}
+    (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (hcs : HasCompactSupport φ) {l : ℕ}
+    (hlm : 2 * l + 1 < m) :
+    -((∏ i ∈ Finset.range l, (1 / (2 * ((i : ℝ) + 1)))) * (1 / (sphereMeasure m).real univ) *
+          (∏ i ∈ Finset.range l, (1 / ((m : ℝ) - 2 * ((i : ℝ) + 1))))) *
+        ((-1) ^ l * ∑ j, radialFinitePartCoord m j (2 * l + 1 - m)
+          (coordDeriv j (hessianTrace^[l] φ))) =
+      φ 0 ∧
+    ∀ j k : Fin m, radialFinitePartCoord m k (2 * l + 1 - m) (coordDeriv j (hessianTrace^[l] φ)) =
+      radialFinitePartCoord m j (2 * l + 1 - m) (coordDeriv k (hessianTrace^[l] φ)) := sorry
+
+/-- **[BDKS05, Example 4.5], §4, p. 68**, at `p = 0`: `U_{−m,0} = Fp (1/r) ω = Pv ω/r^m` is a
+principal value distribution, in coordinates:
+`⟨U_{−m}, φ⟩ⱼ = lim_{ε→0⁺} ∫_{|x| > ε} ωⱼ φ(x)/|x|^m dV(x)`. -/
+theorem example_4_5 {m : ℕ} (hm : 0 < m) {φ : EuclideanPoint m → ℝ}
+    (hφ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ) (hcs : HasCompactSupport φ) (j : Fin m) :
+    Tendsto (fun ε : ℝ => ∫ y in {y : EuclideanPoint m | ε < euclideanNorm y},
+        y j / euclideanNorm y * (euclideanNorm y ^ (-(m : ℝ)) * φ y))
+      (𝓝[>] 0) (𝓝 (radialFinitePartCoord m j (-(m : ℝ)) φ)) := sorry
 
 /-! ### §5: the normalized distributions -/
 

@@ -110,6 +110,13 @@ theorem hasDerivAt_sphereIntegralRadial (hφ : ContDiff ℝ ∞ φ) (r : ℝ) :
     rw [one_smul] at this
     exact this
 
+/-- **The scalar part of [BDKS05, Proposition 3.4 (iii)]** at `p = 0`:
+`r ∑ⱼ ∫ ωⱼ ∂ⱼφ(rω) dσ = r (d/dr) ∫ φ(rω) dσ`. -/
+theorem mul_sum_sphereIntegralRadialCoord_coordDeriv (hφ : ContDiff ℝ ∞ φ) (r : ℝ) :
+    r * ∑ j, sphereIntegralRadialCoord m j (coordDeriv j φ) r =
+      r * deriv (sphereIntegralRadial m φ) r := by
+  rw [(hasDerivAt_sphereIntegralRadial hφ r).deriv]
+
 /-- **The angular derivatives integrate to zero**: `∫ ωₖ ∂ⱼφ(rω) dσ = ∫ ωⱼ ∂ₖφ(rω) dσ`. -/
 theorem sphereIntegralRadialCoord_coordDeriv_comm (hφ : ContDiff ℝ ∞ φ) (j k : Fin m) (r : ℝ) :
     sphereIntegralRadialCoord m k (coordDeriv j φ) r =
@@ -371,6 +378,154 @@ theorem radialFinitePart_hessianTrace :
   change finitePart 0 _ (sphereIntegralRadial m (fun y => ∑ j, ψ j y)) = _
   rw [hM, finitePart_finsetSum _ (fun j _ => contDiff_sphereIntegralRadial (hψd j))
     (fun j _ => hasCompactSupport_sphereIntegralRadial (hψc j)) (by linarith) (Or.inl rfl)]
+
+/-- **`ΔT_s = s(s + m − 2)T_{s−2}`** for `s + m − 2 > 0`:
+`⟨T_s, Δφ⟩ = s(s + m − 2)⟨T_{s−2}, φ⟩`, from `∂ⱼT_s = sU_{s−1,j}` and the scalar part of `∂U_{s−1}`. -/
+theorem radialFinitePart_hessianTrace_of_pos {s : ℝ} (hs : 0 < s + m - 2) :
+    radialFinitePart m s (hessianTrace φ) = s * (s + m - 2) * radialFinitePart m (s - 2) φ := by
+  set ψ : Fin m → EuclideanPoint m → ℝ := fun j => coordDeriv j (coordDeriv j φ) with hψ
+  have hψd : ∀ j, ContDiff ℝ ∞ (ψ j) := fun j => contDiff_coordDeriv (contDiff_coordDeriv hφ j) j
+  have hψc : ∀ j, HasCompactSupport (ψ j) := fun j =>
+    hasCompactSupport_coordDeriv (hasCompactSupport_coordDeriv hcs j) j
+  have hM : sphereIntegralRadial m (fun y => ∑ j, ψ j y) =
+      fun r => ∑ j, sphereIntegralRadial m (ψ j) r := funext fun r => by
+    rw [sphereIntegralRadial, integral_finsetSum _ fun j _ => integrable_sphereMeasure_of_continuous
+      (by have := (hψd j).continuous; fun_prop)]
+    rfl
+  have hsum : ∑ j, radialFinitePart m s (coordDeriv j (coordDeriv j φ)) =
+      s * (s + m - 2) * radialFinitePart m (s - 2) φ := by
+    have h := fun j => neg_radialFinitePart_coordDeriv (contDiff_coordDeriv hφ j)
+      (hasCompactSupport_coordDeriv hcs j) j (N := 0) (s := s) (by push_cast; linarith) (Or.inl rfl)
+    have hB := neg_sum_radialFinitePartCoord_coordDeriv hφ hcs (N := 0) (s := s - 1)
+      (by push_cast; linarith) (Or.inl rfl)
+    rw [show s - 1 + m - 1 = s + m - 2 by ring, show s - 1 - 1 = s - 2 by ring] at hB
+    calc ∑ j, radialFinitePart m s (coordDeriv j (coordDeriv j φ))
+        = -∑ j, s * radialFinitePartCoord m j (s - 1) (coordDeriv j φ) := by
+          rw [← Finset.sum_neg_distrib]
+          exact Finset.sum_congr rfl fun j _ => by rw [← h j, neg_neg]
+      _ = s * (s + m - 2) * radialFinitePart m (s - 2) φ := by
+          rw [← Finset.mul_sum, hB]
+          ring
+  have hidx : finitePartIndex (s + m - 1) = 0 := finitePartIndex_of_lt (by linarith)
+  rw [hessianTrace_eq_sum_coordDeriv hφ, ← hsum]
+  simp only [radialFinitePart, hidx]
+  change finitePart 0 _ (sphereIntegralRadial m (fun y => ∑ j, ψ j y)) = _
+  rw [hM, finitePart_finsetSum _ (fun j _ => contDiff_sphereIntegralRadial (hψd j))
+    (fun j _ => hasCompactSupport_sphereIntegralRadial (hψc j)) (by linarith) (Or.inl rfl)]
+
+theorem hasCompactSupport_hessianTrace : HasCompactSupport (hessianTrace φ) := by
+  rw [hessianTrace_eq_sum_coordDeriv hφ]
+  have := HasCompactSupport.finset_sum (s := Finset.univ)
+    (f := fun i => coordDeriv i (coordDeriv i φ))
+    fun i _ => hasCompactSupport_coordDeriv (hasCompactSupport_coordDeriv hcs i) i
+  convert this using 1
+  funext y
+  simp [Finset.sum_apply]
+
+theorem hasCompactSupport_hessianTrace_iterate :
+    ∀ k : ℕ, HasCompactSupport (hessianTrace^[k] φ)
+  | 0 => hcs
+  | k + 1 => by
+    rw [Function.iterate_succ_apply']
+    exact hasCompactSupport_hessianTrace (contDiff_hessianTrace_iterate hφ k)
+      (hasCompactSupport_hessianTrace_iterate k)
+
+/-- **`⟨T_{2k−m}, Δᵏφ⟩`**, `k ≥ 1`: `∏_{i<k}(2i + 2 − m) ∏_{i<k−1}(2i + 2) a_m φ(0)`, by
+`ΔT_s = s(s + m − 2)T_{s−2}` down to `⟨T_{2−m}, Δφ⟩ = (2 − m)a_mφ(0)`. -/
+theorem radialFinitePart_hessianTrace_iterate {k : ℕ} (hk : 1 ≤ k) :
+    radialFinitePart m (2 * k - m) (hessianTrace^[k] φ) =
+      (∏ i ∈ Finset.range k, (2 * ((i : ℝ) + 1) - m)) *
+        (∏ i ∈ Finset.range (k - 1), (2 * ((i : ℝ) + 1))) *
+        ((sphereMeasure m).real univ * φ 0) := by
+  induction k, hk using Nat.le_induction with
+  | base =>
+    simp only [Nat.cast_one, mul_one, Function.iterate_one, Finset.prod_range_one, Nat.sub_self,
+      Finset.prod_range_zero, Nat.cast_zero, zero_add]
+    rw [radialFinitePart_hessianTrace hφ hcs]
+  | succ k hk ih =>
+    obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
+    rw [Function.iterate_succ_apply', radialFinitePart_hessianTrace_of_pos
+      (contDiff_hessianTrace_iterate hφ (k' + 1))
+      (hasCompactSupport_hessianTrace_iterate hφ hcs (k' + 1))
+      (by push_cast; linarith [(Nat.cast_nonneg k' : (0 : ℝ) ≤ k')]),
+      show (2 * ((k' + 1 + 1 : ℕ) : ℝ) - m - 2) = 2 * ((k' + 1 : ℕ) : ℝ) - m by push_cast; ring, ih,
+      Finset.prod_range_succ _ (k' + 1)]
+    simp only [Nat.add_sub_cancel]
+    rw [Finset.prod_range_succ (fun i : ℕ => 2 * ((i : ℝ) + 1)) k']
+    push_cast
+    ring
+
+omit hφ hcs in
+private theorem prod_sub_eq_neg_one_pow_mul (m l : ℕ) :
+    ∏ i ∈ Finset.range l, (2 * ((i : ℝ) + 1) - m) =
+      (-1) ^ l * ∏ i ∈ Finset.range l, ((m : ℝ) - 2 * ((i : ℝ) + 1)) := by
+  rw [show ((-1 : ℝ)) ^ l = ∏ _i ∈ Finset.range l, (-1 : ℝ) by simp, ← Finset.prod_mul_distrib]
+  exact Finset.prod_congr rfl fun i _ => by ring
+
+omit hφ hcs in
+private theorem prod_sub_ne_zero {m l : ℕ} (hlm : 2 * l < m) :
+    ∏ i ∈ Finset.range l, ((m : ℝ) - 2 * ((i : ℝ) + 1)) ≠ 0 :=
+  Finset.prod_ne_zero_iff.mpr fun i hi => by
+    have hi' := Finset.mem_range.mp hi
+    have : 2 * ((i : ℝ) + 1) < m := by exact_mod_cast (by omega : 2 * (i + 1) < m)
+    exact (sub_pos.mpr this).ne'
+
+omit hφ hcs in
+private theorem prod_two_ne_zero (l : ℕ) : ∏ i ∈ Finset.range l, (2 * ((i : ℝ) + 1)) ≠ 0 :=
+  Finset.prod_ne_zero_iff.mpr fun i _ => by positivity
+
+/-- **The fundamental solution of `Δˡ`** [BDKS05, Example 4.4, p. 67, the even powers]: for
+`1 ≤ l`, `2l < m`, `∂^{2l}((1/(2l − 2)) ⋯ (1/2)(1/a_m)(1/(m − 2)) ⋯ (1/(m − 2l)) T_{2l−m}) = δ`,
+on test functions `⟨∂^{2l}T, φ⟩ = ⟨T, (−Δ)ˡφ⟩`. -/
+theorem prod_mul_radialFinitePart_hessianTrace_iterate {l : ℕ} (hl : 1 ≤ l) (hlm : 2 * l < m) :
+    (∏ i ∈ Finset.range (l - 1), (1 / (2 * ((i : ℝ) + 1)))) * (1 / (sphereMeasure m).real univ) *
+        (∏ i ∈ Finset.range l, (1 / ((m : ℝ) - 2 * ((i : ℝ) + 1)))) *
+        ((-1) ^ l * radialFinitePart m (2 * l - m) (hessianTrace^[l] φ)) =
+      φ 0 := by
+  have ha : (sphereMeasure m).real univ ≠ 0 := (sphereMeasure_real_univ_pos (by omega)).ne'
+  have hR := prod_sub_ne_zero hlm
+  have hQ := prod_two_ne_zero (l - 1)
+  have h1 : ((-1 : ℝ) ^ l) * (-1) ^ l = 1 := by rw [← mul_pow]; simp
+  rw [radialFinitePart_hessianTrace_iterate hφ hcs hl, prod_sub_eq_neg_one_pow_mul]
+  simp only [one_div, Finset.prod_inv_distrib]
+  calc _ = ((-1 : ℝ) ^ l * (-1) ^ l) *
+        ((∏ i ∈ Finset.range (l - 1), (2 * ((i : ℝ) + 1)))⁻¹ *
+          ∏ i ∈ Finset.range (l - 1), (2 * ((i : ℝ) + 1))) *
+        (((sphereMeasure m).real univ)⁻¹ * (sphereMeasure m).real univ) *
+        ((∏ i ∈ Finset.range l, ((m : ℝ) - 2 * ((i : ℝ) + 1)))⁻¹ *
+          ∏ i ∈ Finset.range l, ((m : ℝ) - 2 * ((i : ℝ) + 1))) * φ 0 := by ring
+    _ = φ 0 := by rw [h1, inv_mul_cancel₀ hQ, inv_mul_cancel₀ ha, inv_mul_cancel₀ hR]; ring
+
+/-- **The fundamental solution of `∂^{2l+1}`** [BDKS05, Example 4.4, p. 67, the odd powers]: for
+`2l + 1 < m`, `∂^{2l+1}(−(1/(2l)) ⋯ (1/2)(1/a_m)(1/(m − 2)) ⋯ (1/(m − 2l)) U_{2l+1−m}) = δ`, on test
+functions the scalar part `∑ⱼ⟨U_{2l+1−m}, ∂ⱼ(−Δ)ˡφ⟩ⱼ`. -/
+theorem prod_mul_sum_radialFinitePartCoord_coordDeriv_hessianTrace_iterate {l : ℕ}
+    (hlm : 2 * l + 1 < m) :
+    -((∏ i ∈ Finset.range l, (1 / (2 * ((i : ℝ) + 1)))) * (1 / (sphereMeasure m).real univ) *
+          (∏ i ∈ Finset.range l, (1 / ((m : ℝ) - 2 * ((i : ℝ) + 1))))) *
+        ((-1) ^ l * ∑ j, radialFinitePartCoord m j (2 * l + 1 - m)
+          (coordDeriv j (hessianTrace^[l] φ))) =
+      φ 0 := by
+  have ha : (sphereMeasure m).real univ ≠ 0 := (sphereMeasure_real_univ_pos (by omega)).ne'
+  rcases Nat.eq_zero_or_pos l with rfl | hl
+  · simp only [Finset.range_zero, Finset.prod_empty, pow_zero, Function.iterate_zero, id,
+      Nat.cast_zero, mul_zero, zero_add, one_mul, mul_one]
+    rw [sum_radialFinitePartCoord_coordDeriv_one_sub hφ hcs]
+    field_simp
+  obtain ⟨l', rfl⟩ : ∃ l', l = l' + 1 := ⟨l - 1, by omega⟩
+  have hB := neg_sum_radialFinitePartCoord_coordDeriv (contDiff_hessianTrace_iterate hφ (l' + 1))
+    (hasCompactSupport_hessianTrace_iterate hφ hcs (l' + 1)) (N := 0)
+    (s := 2 * ((l' + 1 : ℕ) : ℝ) + 1 - m)
+    (by push_cast; linarith [(Nat.cast_nonneg l' : (0 : ℝ) ≤ l')]) (Or.inl rfl)
+  rw [show (2 * ((l' + 1 : ℕ) : ℝ) + 1 - m + m - 1) = 2 * ((l' + 1 : ℕ) : ℝ) by ring,
+    show (2 * ((l' + 1 : ℕ) : ℝ) + 1 - m - 1) = 2 * ((l' + 1 : ℕ) : ℝ) - m by ring] at hB
+  have heven := prod_mul_radialFinitePart_hessianTrace_iterate hφ hcs (l := l' + 1) (by omega)
+    (by omega)
+  rw [hB, ← heven, Finset.prod_range_succ (fun i : ℕ => 1 / (2 * ((i : ℝ) + 1))) l']
+  simp only [Nat.add_sub_cancel]
+  have hl0 : (2 * ((l' : ℝ) + 1)) ≠ 0 := by positivity
+  push_cast
+  field_simp
 
 omit hφ hcs in
 /-- **The printed `U_λ ∂` at `p = 0` fails** [BDKS05, Remark 5.5, p. 72, with Proposition 4.2 (ii),

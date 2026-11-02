@@ -404,7 +404,7 @@ differs from the source, the route taken.
 - `CliffordAnalysis/Scalar/FischerBijection.lean` — Fischer's (50): G ↦ f(∂)(f_min G) is a bijection for every f ≠ 0
 - `CliffordAnalysis/Scalar/FischerProjection.lean` — Fischer's (48)–(49): the ideal component is a polynomial in R = ∑ fᵢ fᵢ(∂), for forms and for isobaric forms; the constants of §6 I and the solution of (45); the formulas for (46), (47) and the splitting of systems, and M ≡ 0 iff M = p(R) M [Fis18, §6 I–II]
 - `CliffordAnalysis/Scalar/HarmonicBasis.lean` — explicit basis of scalar harmonics
-- `CliffordAnalysis/Scalar/HarmonicDimension.lean` — dimension of scalar harmonic polynomials
+- `CliffordAnalysis/Scalar/HarmonicDimension.lean` — dimension of scalar harmonic polynomials, by binomials and by factorials, N(m + 1; k + 1) = (m + 2k + 1)(m + k − 1)!/((m − 1)!(k + 1)!) [Del07, (2.1)], and the Clifford-valued one as 2ⁿ (n + 2k − 2)/(n + k − 2) C(n + k − 2, k) [BDS10, §7]
 - `CliffordAnalysis/CK/RightEquivalence.lean` — CK equivalences as right Clifford-module isomorphisms
 - `CliffordAnalysis/CK/RightModule.lean` — CK extension right Clifford-linear
 - `CliffordAnalysis/Smooth/LinearSubstitution.lean` — smooth reflections and Spin action
@@ -1109,7 +1109,9 @@ $`\mathrm{Spin}(3)\cong\mathrm{SU}(2)`$ and $`\mathrm{Spin}(4)\cong\mathrm{SU}(2
 `CliffordAnalysis/Spherical/Spin/QuaternionSU2.lean`).
 **The $`O(n)`$-invariant real polynomials are the polynomials in $`|x|^2`$** [BDS10, §3], $`n\ge1`$: an invariant
 polynomial is constant on spheres and even on lines through the origin
-(`CliffordAnalysis.orthogonalInvariantPolynomial_iff`, `CliffordAnalysis/Spherical/InvariantPolynomial.lean`).
+(`CliffordAnalysis.orthogonalInvariantPolynomial_iff`, `CliffordAnalysis/Spherical/InvariantPolynomial.lean`);
+so are the $`U(n)`$-invariant ones on $`\mathbb R^{2n}`$, $`U(n)=\{G\in O(2n):GJ=JG\}`$ being transitive on spheres
+(`CliffordAnalysis.unitaryInvariant_iff`, `CliffordAnalysis/Spherical/UnitaryInvariantPolynomial.lean`).
 **The $`\mathrm{Spin}(n)`$-invariant Clifford polynomials**, under $`H(s)f(x)=s\,f(\bar sxs)\,\bar s`$, are
 $`\sum_p x^p(a_p+b_pe_N)`$, $`n\ge2`$ — the Clifford half of [BDS10, §4], for $`\mathrm{Spin}`$ and with the
 pseudoscalar, which is invariant: on the axis the value commutes with the bivectors orthogonal to
@@ -1263,6 +1265,7 @@ $`L^2(\sigma)`$ pairings, completeness and the orthogonality of distinct degrees
 - `CliffordAnalysis/CK/Fueter.lean` — Degree-one Fueter variables
 - `CliffordAnalysis/CK/FueterBasis.lean` — Explicit degree-one Fueter basis
 - `CliffordAnalysis/CK/FueterClassical.lean` — Fueter expansion and basis via V_α
+- `CliffordAnalysis/CK/FueterRearrangement.lean` — the Fueter polynomial over the distinct rearrangements: (1/k!) ∑_s z_{s(1)} ⋯ z_{s(k)} = CK(x^α)/α! [Del07, p. 1055]
 - `CliffordAnalysis/CK/FueterExpansion.lean` — unique right Fueter expansion
 - `CliffordAnalysis/CK/FueterMonomial.lean` — Higher CK/Fueter monomials
 - `CliffordAnalysis/CK/FueterRightBasis.lean` — Fueter monomials as right-module basis
@@ -1287,9 +1290,9 @@ $`L^2(\sigma)`$ pairings, completeness and the orthogonality of distinct degrees
 - `CliffordAnalysis/CK/Primitive.lean` — monogenic primitives of monogenic polynomials in every variable
 - `CliffordAnalysis/CK/RepeatedProduct.lean` — Repeated CK products of Fueter variables
 - `CliffordAnalysis/CK/RieszBasis.lean` — bases of the Riesz system: V_α and ∂₀V_β; the dimension count
-- `CliffordAnalysis/CK/SolidHarmonicLift.lean` — Delanghe's basis algorithm: ∂₀ onto the solid harmonics, kernel the spatial ones
+- `CliffordAnalysis/CK/SolidHarmonicLift.lean` — Delanghe's basis algorithm: ∂₀ onto the solid harmonics, kernel the spatial ones; Δ(|x|²·) bijective on each degree, the correction x²u′ and the lift H̃ = ∫₀^{x₀}U − x²u′ of [Del07, (2.3)], through ∫₀^{x₀} as the interval integral; D̄ₓ(Ũ ∪ W) a basis of the paravector monogenics
 - `CliffordAnalysis/CK/RieszPotential.lean` — the harmonic potentials of V_α and ∂₀V_β as coordinates of Fueter polynomials
-- `CliffordAnalysis/CK/RieszPotentialClosedForm.lean` — the potential H̃_α = ∑ x₀^{2l+1}/(2l+1)! (−Δₓ)ˡ x^α and the coordinates of V_α in closed form [Del07, (3.4)–(3.6)]
+- `CliffordAnalysis/CK/RieszPotentialClosedForm.lean` — the potential H̃_α = ∑ x₀^{2l+1}/(2l+1)! (−Δₓ)ˡ x^α and the coordinates of V_α in closed form [Del07, (3.4)–(3.6)]; Lemma 3.1 in degree 0
 - `CliffordAnalysis/Axial/RieszPotentialIntegral.lean` — H̃_α = ∫₀^{x₀} [V_α]₀; the bases of Theorems 3.4–3.5 as printed; Remark 3 and the plane case [Del07, (3.3), 3.2–3.5, Remark 3]
 - `CliffordAnalysis/CK/QuaternionicFueterBasis.lean` — a basis of the paravector monogenics in ℝ³ from Fueter polynomials
 - `CliffordAnalysis/CK/RieszSystem.lean` — Riesz system, solid harmonics isomorphism
@@ -2625,6 +2628,10 @@ origin [BDS82, 8.7, p. 49] (`CliffordAnalysis.smoothDirac_eq_ω_mul`, `CliffordA
 - `CliffordAnalysis/Analysis/MaximumPrinciple.lean` — weak maximum principle on bounded open sets
 - `CliffordAnalysis/Analysis/NewtonianPotential.lean` — Newtonian potential; punctured-ball comparison principle
 - `CliffordAnalysis/Analysis/ParametricSmooth.lean` — smoothness under a compact-parameter integral
+- `CliffordAnalysis/Analysis/SmoothRemovableSingularity.lean` — a removable singularity for smoothness: C^∞ off 0, continuous at 0, iterated derivatives tending to 0 ⇒ C^k, C^∞
+- `CliffordAnalysis/Analysis/ScalingDerivativeBound.lean` — g(sz) = s^d H(s, z) gives ‖Dʲg(x)‖ ≤ M‖x‖^{d−j} near 0
+- `CliffordAnalysis/Analysis/TaylorRemainderSmooth.lean` — Taylor in one variable with parameters: ψ(r, ω) = ∑_{k<d} rᵏ/k! ∂_rᵏψ(0, ω) + r^d R(r, ω), R smooth
+- `CliffordAnalysis/Analysis/PolarTestFunction.lean` — test functions from their polar form (after Helgason): ψ(r, ω) smooth, even, with homogeneous ∂_rⁿψ(0, ·), is φ(rω) for a smooth compactly supported φ
 - `CliffordAnalysis/Analysis/HalfLinePowerResidues.lean` — the continuation of ∫₀^∞ x^λ φ: F_N(s) = mellin R_N s + ∑_{k≤N} c_k/(s + k) is holomorphic on Re s > −N off the poles, and (s + k)F_N(s) → φ^{(k)}(0)/k!, the residues of x₊^λ [DSS92, III.5.2]
 - `CliffordAnalysis/Analysis/ContinuousPartials.lean` — partial derivatives continuous at a point give the Fréchet derivative there, so continuous partials on an open set give C¹
 - `CliffordAnalysis/Analysis/PoissonKernel.lean` — Poisson kernel harmonic off its pole
@@ -2700,6 +2707,8 @@ origin [BDS82, 8.7, p. 49] (`CliffordAnalysis.smoothDirac_eq_ω_mul`, `CliffordA
 - `CliffordAnalysis/Spherical/HilbertSumActions.lean` — unitary group actions, Clifford pairing, projection formulas
 - `CliffordAnalysis/Spherical/Irreducibility.lean` — H_k irreducible under O(n)
 - `CliffordAnalysis/Spherical/MonogenicIrreducibility.lean` — H_k irreducible under SO(n); M_k generated by the monogenic part of any nonzero harmonic; no plain irreducibility for n ≡ 3 mod 4
+- `CliffordAnalysis/Spherical/HarmonicPolynomialIrreducibility.lean` — the real harmonic polynomials H_k irreducible under p ↦ p(Ax), A ∈ O(n), in every dimension [BDS10, (4)]
+- `CliffordAnalysis/Spherical/HarmonicPolynomialInequivalence.lean` — for k ≠ l an O(n)-equivariant linear map H_k → H_l of real harmonic polynomials is zero: equivariant maps commute with L_{ij} = xᵢ∂ⱼ − xⱼ∂ᵢ, hence with Δ_S [BDS10, (4)]
 - `CliffordAnalysis/Spherical/MonogenicInvariantSubmodule.lean` — invariant right submodules of M_k: no irreducibility for n ≡ 0 mod 4; Schur for H_k; M₀ classified for odd n
 - `CliffordAnalysis/Spherical/MonogenicCommutant.lean` — the commutant of Spin(n) on M_k, n ≥ 3: every equivariant map H_k → M_k is h ↦ Ψh(a + be_N), every map of M_k commuting with L(s) and right multiplication is left multiplication by a + be_N, through the zonal harmonic and the plane coefficients [BDS10, §4]
 - `CliffordAnalysis/Spherical/MonogenicInvariantClassification.lean` — the invariant right submodules of M_k, n ≥ 3: 0, M_k and, for e_N² = 1, the pieces p± M_k; M_k irreducible for n ≡ 1, 2 mod 4, through the commutant and the projection orthogonal for the sphere pairing [BDS10, §4]
@@ -2745,8 +2754,11 @@ origin [BDS82, 8.7, p. 49] (`CliffordAnalysis.smoothDirac_eq_ω_mul`, `CliffordA
 - `CliffordAnalysis/Spherical/RadialIntegrability.lean` — radial integrability on balls; local integrability of |x|^s
 - `CliffordAnalysis/Spherical/RadialPowerResidues.lean` — ⟨ρ^α, φ⟩ = mellin M (α + m) with M the spherical mean, its continuation, residues M^{(j)}(0)/j! at α = −m − j, and the odd poles removable [DSS92, III.5.2, (5.6)–(5.7)]
 - `CliffordAnalysis/Spherical/SphereIntegralRadialTaylor.lean` — the Taylor coefficients of the spherical mean: M^{(d)}(0) = ∫_S D^dφ(0)(ω, …, ω) dσ, so Res(ρ^α, −m − d)φ = (1/d!) ∫_S D^dφ(0)(ω^d) dσ at every pole [DSS92, III.5.2, (5.7)–(5.8)]
+- `CliffordAnalysis/Spherical/SphereIntegralRadialCoordTaylor.lean` — the coordinate means ∫ωⱼφ(rω)dσ odd in r, with odd Taylor coefficients a_m ∂ⱼΔˡφ(0)/C(l + 1) at r = 0 [BDKS05, Proposition 3.3 (ii)]
 - `CliffordAnalysis/Spherical/FinitePartRadial.lean` — the distributions T_s = Fp r^s and U_s = ω Fp r^s on ℝ^m through the spherical means [BDKS05, §§3–4; Bra24b, Definition 2]: ⟨T_s, φ⟩ = ⟨Fp r₊^{s+m−1}, ∫_S φ(rω) dσ⟩ and the coordinates of U_s with the weight ω; for s > −m they are the functions |y|^s and (yᵢ/|y|)|y|^s, U_0 = ω the higher-dimensional signum; the finite part Fp x₊^μ is, in every strip, the Mellin-form continuation of ∫₀^∞ x^μ φ [DSS92, III.5.2], so T_s is the continuation of ⟨ρ^s, φ⟩
-- `CliffordAnalysis/Spherical/FinitePartRadialDirac.lean` — the Dirac operator on T_s and U_s [BDKS05, Proposition 4.2 at p = 0], in coordinates on test functions: ∂ⱼT_s = s U_{s−1,j}, the scalar part −∑ⱼ ∂ⱼU_{s,j} = −(s + m − 1) T_{s−1} and the bivector part ∂ⱼU_{s,k} = ∂ₖU_{s,j}, for s + m − 1 ∉ {0, −1, −2, …}; the fundamental solutions ∂U_{1−m} = −a_m δ and ⟨T_{2−m}, Δφ⟩ = (2 − m) a_m φ(0); through r∫∂ⱼφ(rω)dσ = r(d/dr)∫ωⱼφ(rω)dσ + (m − 1)∫ωⱼφ(rω)dσ, from the flux derivative
+- `CliffordAnalysis/Spherical/FinitePartRadialDirac.lean` — the Dirac operator on T_s and U_s [BDKS05, Proposition 4.2 at p = 0], in coordinates on test functions: ∂ⱼT_s = s U_{s−1,j}, the scalar part −∑ⱼ ∂ⱼU_{s,j} = −(s + m − 1) T_{s−1} and the bivector part ∂ⱼU_{s,k} = ∂ₖU_{s,j}, for s + m − 1 ∉ {0, −1, −2, …}; the fundamental solutions ∂U_{1−m} = −a_m δ and ⟨T_{2−m}, Δφ⟩ = (2 − m) a_m φ(0); through r∫∂ⱼφ(rω)dσ = r(d/dr)∫ωⱼφ(rω)dσ + (m − 1)∫ωⱼφ(rω)dσ, from the flux derivative; r∑ⱼ∫ωⱼ∂ⱼφ(rω)dσ = r(d/dr)∫φ(rω)dσ [BDKS05, Proposition 3.4 (iii)]; ⟨T_s, Δφ⟩ = s(s + m − 2)⟨T_{s−2}, φ⟩ and the fundamental solutions of ∂^{2l}, ∂^{2l+1} [BDKS05, Example 4.4]
+- `CliffordAnalysis/Spherical/FinitePartRadialPrincipalValue.lean` — U_{−m} = Pv ω/r^m: ⟨U_{−m}, φ⟩ⱼ = lim_{ε→0⁺} ∫_{|x|>ε} ωⱼ φ(x)/|x|^m dV(x), the Taylor term vanishing at μ = −1 [BDKS05, Example 4.5]
+- `CliffordAnalysis/Spherical/FinitePartResidue.lean` — the residues of Fp x₊^μ, (μ + n)⟨Fp x₊^μ, φ⟩ → φ^{(n−1)}(0)/(n − 1)! from both strips, the residue of Γ(μ + 1) and the normalization ⟨Fp x₊^μ, φ⟩/Γ(μ + 1) → (−1)^{n−1}φ^{(n−1)}(0) [BDKS05, §1]
 - `CliffordAnalysis/Spherical/RadialDelta.lean` — the radial actions on δ [BSV17, §3]: with ∂_r², r⁻¹∂_r and ω∂_r defined by the division problems r²S = E(E − 1)T, r²S = ET and xS = −ET [Bra18, Definition 1, Proposition 4], E = ∑ₖ xₖ∂ₖ, the distributions ½(m + 1)Δδ, −½Δδ and ∂δ solve them on δ and add up as Δ = ∂_r² + (m − 1)r⁻¹∂_r requires [BSV17, Propositions 1–2], and (−1)ᵏΔᵏδ/(2ᵏk!) solves the iterated problem for (r⁻¹∂_r)ᵏδ [BSV17, Corollary 2]; through EΔʲδ = −(m + 2j)Δʲδ and r²Δʲ⁺¹δ = 2(j + 1)(m + 2j)Δʲδ
 - `CliffordAnalysis/Spherical/RadialPowerResidueLaplacian.lean` — ∫_S ω_aω_b dσ = δ_ab σ/m, so Res(ρ^α, −m − 2) = (σ/(2m)) Δφ(0), (5.8) for j = 1 [DSS92, III.5.2, (5.8)]
 - `CliffordAnalysis/Spherical/SphereMomentsFactorial.lean` — the even sphere moments in factorial form, ∫_S ∏ ω_i^{2β_i} = σ Γ(m/2) ∏(2β_i)!/β_i! / (4^{|β|} Γ(m/2 + |β|)), and the recursion (|α| + m) ∫ ω^{α+2e_k} = (α_k + 1) ∫ ω^α [DSS92, III.5.2, (5.8)]
@@ -2777,6 +2789,7 @@ origin [BDS82, 8.7, p. 49] (`CliffordAnalysis.smoothDirac_eq_ω_mul`, `CliffordA
 - `CliffordAnalysis/Spherical/Spin/SpinFour.lean` — Spin(4) = unit sphere of Cl⁺_{0,4} ≅ Sp(1) × Sp(1) ≅ Spin(3) × Spin(3)
 - `CliffordAnalysis/Spherical/Spin/SpinFive.lean` — Spin(5) = unit sphere of Cl⁺_{0,5} ≅ Sp(2)
 - `CliffordAnalysis/Spherical/InvariantPolynomial.lean` — the O(n)-invariant real polynomials are ℝ[|x|²]
+- `CliffordAnalysis/Spherical/UnitaryInvariantPolynomial.lean` — the U(n)-invariant real polynomials on ℝ^{2n} are ℝ[|x|²]: O_J(2n) = {G ∈ O(2n) : GJ = JG} is transitive on spheres [BDS10, §3]
 - `CliffordAnalysis/Spherical/Spin/SpinInvariantPolynomial.lean` — the Spin(n)-invariant Clifford polynomials are ∑ xᵖ(a_p + b_p e_N)
 - `CliffordAnalysis/Spherical/BallDivergence.lean` — the divergence theorem on balls and annuli
 - `CliffordAnalysis/Spherical/SphereIntegral.lean` — sphere pairings; Gaussian-to-sphere bridge
@@ -2798,7 +2811,7 @@ origin [BDS82, 8.7, p. 49] (`CliffordAnalysis.smoothDirac_eq_ω_mul`, `CliffordA
 - `CliffordAnalysis/Ball/CliffordHermiteUncertainty.lean` — a Heisenberg inequality for the Dirac operator on the Gaussian L²: n ‖P‖² + 2 ‖P − P₀P‖² ≤ ‖∂P‖² + ‖(∂ − x)P‖² for every Clifford polynomial P, P₀ the projection onto the constants, with equality n ‖P‖² = ‖∂P‖² + ‖(∂ − x)P‖² exactly for the constants
 - `CliffordAnalysis/Ball/CliffordGaussianPoincare.lean` — the Gaussian Poincaré inequality on ℝⁿ for Clifford polynomials: ‖P − P₀P‖² ≤ ∑ᵢ ‖∂ᵢP‖² in L²(ℝⁿ; e^{−|x|²/2} dx; Cl_{0,n}), through ⟨∂ᵢP, Q⟩ = ⟨P, xᵢQ − ∂ᵢQ⟩
 - `CliffordAnalysis/Ball/HarmonicOrthonormal.lean` — orthonormal solid harmonics and their gradients on the ball
-- `CliffordAnalysis/Ball/HarmonicOrthonormalBasis.lean` — the bases of Remark 7: solid harmonics, vector- and paravector-valued monogenics; D : H_{k+1} ≅ M⁺_k [Del07, Remark 7]
+- `CliffordAnalysis/Ball/HarmonicOrthonormalBasis.lean` — the bases of Remark 7: solid harmonics, vector- and paravector-valued monogenics; D : H_{k+1} ≅ M⁺_k [Del07, Remark 7]; a vector field is monogenic iff divergence- and curl-free [Del07, (1.3)]
 - `CliffordAnalysis/Ball/StandardMonogenicBasis.lean` — the standard harmonics Q_{N−m,m} Re/Im (x₁ + i x₂)^m on S², pairwise orthogonal by the rotations about the x₀-axis, 2N + 1 of them; D̄ₓY/√(n+1) a basis of the paravector-valued monogenics of degree n in ℝ³, orthonormal on the ball [Del07, Remark 5]
 - `CliffordAnalysis/Ball/CliffordGegenbauerOrthogonality.lean` — Gegenbauer ball pairing, orthogonality, norms
 - `CliffordAnalysis/Ball/CliffordGegenbauerRodrigues.lean` — Clifford–Gegenbauer Rodrigues formula
@@ -3260,18 +3273,18 @@ origin [BDS82, 8.7, p. 49] (`CliffordAnalysis.smoothDirac_eq_ω_mul`, `CliffordA
 - `CliffordAnalysis/FunctionTheory/PolymonogenicQuaternion.lean` — (k)-monogenic functions of a quaternion variable [Bra76a] in its own setting, f : ℝ⁴ → ℍ and D = ∂₀ + i∂₁ + j∂₂ + k∂₃: Stokes, Green and Corollary 2.2, Cauchy's formula and the mean value theorem on balls, and g_k = (1/ω₄)(x̄/|x|⁴)x₀^{k−1}/(k−1)!, ω₄ = 2π², analytic off the origin, with D g_{k+1} = g_{k+1} D = g_k and Dᵏ g_k = g_k Dᵏ = δ as quaternion distributions and D g_k = g_k D = g_{k−1}, Dᵏ g_k = 0 off the origin; a left-(k)-monogenic function is smooth, polyharmonic, Δᵏf = 0, and real-analytic; x₀ᵐP/m! is left-(m + 1)-monogenic for P left monogenic; read off the Cl_{0,3}-valued theorems through the corner ℍ ⊂ Cl_{0,3}
 - `CliffordAnalysis/FunctionTheory/FueterQuaternion.lean` — Fueter's theorem in ℍ: for f = α + iβ holomorphic on an open D with f(z̄) = f(z)‾, F(q) = α(q₀, |q|) + (q/|q|)β(q₀, |q|) has D_q Δ_q F = 0 wherever q₀ + i|q| ∈ D [DDG23, (1.1)]; read off Sce's theorem in Cl_{0,3} through the corner ρ : Cl_{0,3} → ℍ and the split ℝ⁴ = ℝ × ℝ³, D_q(ρ ∘ H) = ρ ∘ (∂₀ + D)H and Δ_q(ρ ∘ G) = ρ ∘ ΔG
 - `CliffordAnalysis/Literature/Bra76a.lean` — [Bra76a]'s numbered results as the paper states them: Theorems 1.1, 2.1, 2.2, 4.1, 5.1, 9.1 (i), Corollaries 2.2 and 4.1, Lemma 7.1 and §3 (i)–(iii), each proved by one declaration of the library
-- `CliffordAnalysis/Literature/BSV17.lean` — [BSV17]'s numbered results of §3 as the paper states them, its formal rules read relationally (the values the unique solutions of the relations the paper uses, and satisfying them): Eδ = −mδ, Γδ = 0 in components (§2), r²Δδ = 2mδ of the proof of Proposition 1, Propositions 1–2 with Remarks 1–2, the scalar formula of Corollary 1, Corollary 2, the identity (i) before Proposition 3 and Proposition 3 (i), each proved by one declaration of the library
+- `CliffordAnalysis/Literature/BSV17.lean` — [BSV17]'s numbered results of §3 as the paper states them, its formal rules read relationally (the values the unique solutions of the relations the paper uses, and satisfying them): Eδ = −mδ, Γδ = 0 in components and the cartesian derivatives ⟨∂ˢⱼδ, φ⟩ = (−1)ˢ∂ˢⱼφ(0) (§2), r²δ = 0, r²∂ⱼδ = 0 and r²Δδ = 2mδ of the proof of Proposition 1, Propositions 1–2 with Remarks 1–2, the scalar formula of Corollary 1, Corollary 2, the identities (i)–(iv) before Proposition 3 (in components) and Proposition 3 (i), each proved by one declaration of the library
 - `CliffordAnalysis/Literature/BDS82.lean` — [BDS82]'s results the paper's headline theorems cite, as the book states them: the product rule (1.1) of the monomials e_A e_B = (−1)^{n(A∩B)}(−1)^{p(A,B)} e_{A△B} (1.3) and their conjugation ē_A = (−1)^{n(A)(n(A)+1)/2} e_A (1.10), the Cauchy kernel E(x) = x̄/(ω_{m+1}|x|^{m+1}) left and right monogenic in ℝ^{m+1} ∖ {0} and vanishing at infinity (8.8 (i)), the mean value theorem (9.7) and the decomposition S_k = P_kS_k + Q_{k−1}S_k of the surface spherical harmonics (28.8), each proved by one declaration of the library, and the printed Rodrigues formula of 11.1.2 with its failure
 - `CliffordAnalysis/Literature/DSS92.lean` — [DSS92]'s results the paper's headline theorems cite, as the book states them: the properties (1), (3) and (4) of the fundamental solution E(x) = x̄/(A_{m+1}|x|^{m+1}) and the mean value theorem of II.0.2.2, the orthogonality of spherical monogenics and L²(S^m) = ⨁̂ (M⁺(k) ⊕ M⁻(k)) of II.1.3 (Theorems 1.3.1, 1.3.2 (iii)–(iv), 1.3.4), the Taylor expansion of II.1.6.3 and the CK Fischer decomposition of III.2.2 (Theorem 2.2.3), each proved by one declaration of the library, and five printed forms of its errata with their failures
-- `CliffordAnalysis/Literature/Bra19.lean` — [Bra19]'s results as the paper states them: (2), φ(0) = ⟨δ, φ⟩ = Σ⁰[φ](0), and the vanishing odd radial derivatives of the spherical mean Σ⁰[φ] at the origin (§1), the one-to-one correspondence D(ℝ^m) ↔ Ω(ℝ^m; ℝ^m) of §3, (6), (7), the associated distribution ˢU^∧, T^{∨∧} = T, ˢS^{∧∨} = ˢS, Proposition 1 and Example 1 with (8), ⟨δ^∨, ωφ⟩ = −φ(0)
+- `CliffordAnalysis/Literature/Bra19.lean` — [Bra19]'s results as the paper states them: (2), φ(0) = ⟨δ, φ⟩ = Σ⁰[φ](0), the vanishing odd radial derivatives of the spherical mean Σ⁰[φ] at the origin (§1), Lemma 1 in the direction from V to D(ℝ^m) (after Helgason), the one-to-one correspondence D(ℝ^m) ↔ Ω(ℝ^m; ℝ^m) of §3, (6), (7), the associated distribution ˢU^∧, T^{∨∧} = T, ˢS^{∧∨} = ˢS, Proposition 1 and Example 1 with (8), ⟨δ^∨, ωφ⟩ = −φ(0)
 - `CliffordAnalysis/Literature/DDG23.lean` — [DDG23]'s results as the paper states them: Fueter's theorem (1.1) in ℍ, Sce's theorem (1.2), the representation formula and the slice extension theorem (Theorems 2.4, 2.6, (2.6)), the generalized CK extension with its Bessel form (Theorem 2.10, (2.8)), the Fueter–Sce–Qian theorem (Theorem 3.2, odd m and every dimension) and τ_m : SM(Ω) → AM(Ω) for odd m, Lemma 4.1, τ_m ∘ S = γ_m GCK ∘ ∂^{m−1} (Theorems 4.2 and 4.7, the first equality of 4.2 in ((1/r)∂_r)^{(m−1)/2}) with Remark 4.8, Theorem 4.4 for odd m, the Kelvin inversion (Lemma 4.5), the monogenic monomials as generalized CK extensions (Proposition 4.6), the Appell polynomials (4.8) with its bars exchanged and Corollary 4.9 (odd m and every dimension), the plane wave decompositions (Theorems 5.2–5.3, the first equality of 5.2 in exp(⟨ω, x⟩ω∂_{x₀}), (5.3), Corollary 5.4, Remark 5.5), and the heat equation, the Segal–Bargmann transform and the coherent state transforms of §6 (Theorems 6.3, 6.5, 6.7, Lemma 6.6)
-- `CliffordAnalysis/Literature/BDKS05.lean` — [BDKS05]'s results as the overview states them: (1.1) and Proposition 1.1 for the finite part Fp x₊^μ, and at p = 0 the spherical means of Propositions 3.3 (i) and 3.4 (i)–(ii), the bivector part of Proposition 3.4 (iii), ∂T_λ = λU_{λ−1} and ∂U_λ = −(λ + m − 1)T_{λ−1} of Proposition 4.2, the reduction of §4 and Remark 5.5 for λ > −m, U_{0,0} = ω (Example 4.3), the fundamental solutions of ∂ and Δ (Example 4.4), and Theorem 5.1 with the limit (5.1): the holomorphy of T_λ, its residues a_mΔ^lδ/((2l)! C(l)) at λ = −m − 2l and the removable points of CASE A.
+- `CliffordAnalysis/Literature/BDKS05.lean` — [BDKS05]'s results as the overview states them: (1.1), Proposition 1.1, the residues at μ = −n and the normalization by Γ(μ + 1) for the finite part Fp x₊^μ, and at p = 0 the spherical means of Propositions 3.3 and 3.4 (i)–(iii), ∂T_λ = λU_{λ−1} and ∂U_λ = −(λ + m − 1)T_{λ−1} of Proposition 4.2, the reduction of §4 and Remark 5.5 for λ > −m, U_{0,0} = ω (Example 4.3), the fundamental solutions of ∂, Δ and their powers ∂^{2l}, ∂^{2l+1} (Example 4.4), U_{−m} = Pv ω/r^m (Example 4.5), and Theorem 5.1 with the limit (5.1): the holomorphy of T_λ, its residues a_mΔ^lδ/((2l)! C(l)) at λ = −m − 2l and the removable points of CASE A.
 - `CliffordAnalysis/Literature/Bra24b.lean` — [Bra24b]'s results as the manuscript states them: (1), (2), the Fourier rules (3) F[∂_{x_j}f] = 2πi y_j F[f] and (4) F[x_j f] = −(1/2πi)∂_{y_j}F[f] and the Fourier symbols (i) F[E_x f] = −(E_y + m)F[f], (ii) F[L_{jk} f] = L_{jk}F[f] and (iii) F[Δ_x f] = −4π²|y|²F[f] for Schwartz functions, T^{∨∧} = T, ˢS^{∧∨} = ˢS and Proposition 1 for signumdistributions, the fundamental solutions (i)–(ii) of p. 6, F[T_λ] and the signumFourier transform G[ˢU_λ] of Example 9 on the strip −m < λ < 0, Definition 3 G[ωT] = ξF[T], and Proposition 8 ⟨G[ωT], ξφ⟩ = ⟨ωT, G⁻¹[ξφ]⟩ with G invertible
 - `CliffordAnalysis/Literature/Som88.lean` — [Som88]'s results as the paper states them: the left and right monogenic plane waves and plane-wave powers of §1, Lemma 1 (m ≥ 2), Proposition 2 for 𝒞^±_α and 𝒮^±_α, Theorem 1 on both half spaces, Theorem 2, the recurrences, closed forms and Gamma forms of the constants C_k(α), S_k(α), their entireness, S_k(l) = 0 and C_k(l) = 0 at natural l, the formulas and the vanishing of Proposition 4, Lemma 2, Theorem 3, and the plane wave decompositions of the Cauchy kernel x̄/|x|^{m+1} in even and odd dimension (Corollary 1, p. 111)
 - `CliffordAnalysis/Literature/Fis18.lean` — [Fis18]'s results as the paper states them, for real polynomials: in the Einleitung the operator R = ∑ fᵢ f̄ᵢ(∂), the normalized representation M = R F of p. 3 with its uniqueness and the normalization F ≡ 0, (1), the Spaltungssatz F = M + Φ of p. 4 with its uniqueness, and the explicit splitting M = (a₁R + ⋯ + a_rRʳ)F of p. 5; in §4 the special polar processes (33)–(36), the Hauptfaltung, Sätze 19 and 20 through (38), (40), s₂, r₂ and (25*), (25) with their Verschärfungen; in §5 the weights of isobaric functions, the finiteness and vanishing of the isobaric Scharen, and §5 III, f(∂) isobaric if and only if f is, as is its transpose f(x); in §6 I the decomposition (44) with its uniqueness, the bijection (45), f(∂) onto, the bijection M ↦ f̄(∂)M of the multiples of f, the constants for R = BA, S = AB and the solution of (45); in §6 II (46)–(49), R bijective on each weight of the ideal and the bijection of ((N)), the formulas for (46) and (47), the Spaltung F = M + Φ with the formula M = (a₁R + ⋯ + a_rRʳ)F of p. 41, the criterion M ≡ 0 ⇔ (48), the Spaltung of systems Gᵢ = Nᵢ + Ψᵢ with its formula, and the two consequences of Satz 16; §6 III and (50); and Satz 23, (58)
 - `CliffordAnalysis/Literature/BCRS89.lean` — [BCRS89]'s results as the paper states them: the harmonic decompositions (1) and (2) with the Fischer inner product, the Proposition 𝒫_k = 𝓜_k ⊕ x𝒫_{k−1} and the monogenic decomposition (3), the polyharmonicity of the components of an (l)-monogenic function, the polymonogenic decomposition (4), the pseudo-metric decompositions and (a)–(d) of §4, and the inversions of Δ, D, Δ̃ and D̃ of §5 with their degrees, each proved by one declaration of the library
-- `CliffordAnalysis/Literature/BDS10.lean` — [BDS10]'s numbered Euclidean results as the paper states them: the harmonic Fischer decomposition (4) with (1), the monogenic one (6) with (2), H_k = M_k ⊕ X M_{k−1} (7) with (3) and its projection, and the Euclidean dimension counts of §7, for real- and Cl_{0,m}-valued polynomials
-- `CliffordAnalysis/Literature/Del07.lean` — [Del07]'s numbered results as the paper states them: the Riesz system (1.4), the dimensions (2.1), the potential (2.2), Lemma 2.1 for ∂ₓ and D̄ₓ, the lift (2.3) and the basis algorithm, (3.3)–(3.7), Lemmas 3.1 and 3.3, Corollary 3.2, Theorems 3.4 and 3.5 as printed, and Remarks 1, 3–6 and 7 (corrected)
+- `CliffordAnalysis/Literature/BDS10.lean` — [BDS10]'s numbered Euclidean results as the paper states them: the harmonic Fischer decomposition (4) with (1) and the irreducibility and inequivalence of the H_k under O(m), the U(n)-invariant polynomials of §3, the monogenic one (6) with (2), H_k = M_k ⊕ X M_{k−1} (7) with (3) and its projection, and the Euclidean dimension counts of §7, with both closed forms of h_k, for real- and Cl_{0,m}-valued polynomials
+- `CliffordAnalysis/Literature/Del07.lean` — [Del07]'s numbered results as the paper states them: the Riesz system (1.3) and (1.4), the dimensions (2.1) with the closed form of N(m + 1; k + 1), the potential (2.2), Lemma 2.1 for ∂ₓ and D̄ₓ, the lift (2.3) with its correction x²u′ and its formula, the basis algorithm for the harmonics and the monogenics, (3.3)–(3.7), Lemma 3.1 in every degree, F_α = V_α/α!, Lemma 3.3, Corollary 3.2, Theorems 3.4 and 3.5 as printed, and Remarks 1, 3–6 and 7 (corrected)
 - `CliffordAnalysis/Literature/BDS02.lean` — [BDS02]'s numbered results as the paper states them: §2 (solutions of (7) are harmonic, V + W(x) is conjugate), Definition 2's examples (corrected), Theorem 1 (the potential and the conjugate for polynomials, the conjugate for smooth U on normal domains, and (i)–(iii) with the paper's potential H = ∫_{x₀*}^{x₀} U − h), the uniqueness of p. 1558 and Corollary 1, conjugacy through the system (7)
 - `CliffordAnalysis/Literature/MR02.lean` — [MR02]'s numbered results as the paper states them: Almansi's theorem, (6), (8), (9)–(10), the outer monogenic of p. 1546, Theorem 2.1 with the formulas (4), Lemmas 3.1–3.3 (3.2 at C²), (14), Q_k H₁ = H₁ of (15), D(xg) = −2R_{n/2}g of (19) and the formulas (20), Theorem 4.1 and Lemma 4.1 (corrected) for Cl_{0,n}-valued functions on star-like domains
 - `CliffordAnalysis/Literature/Som00.lean` — [Som00]'s Theorem 1 as the paper states it: for odd m, f holomorphic and Pₖ spherical monogenic of degree k, Δ^{k+(m−1)/2}[f(x₀ + x)Pₖ] left monogenic
@@ -5189,8 +5202,9 @@ $`\alpha>-1`$ nor $`P`$ monogenic.
 - `CliffordAnalysis/Distribution/Dirac.lean` — distributional Dirac extends the smooth one
 - `CliffordAnalysis/Distribution/FundamentalSolution.lean` — Cauchy kernel is the fundamental solution
 - `CliffordAnalysis/Distribution/Signum.lean` — signumdistributions [Bra19, §§1, 3; Bra24b, §1]: φ(rω) is even in (r, ω) and ∂_rⁿφ(rω)|_{r=0} = Dⁿφ(0)(ω, …, ω) is a homogeneous polynomial of degree n in ω [Bra19, Lemma 1]; φ ↦ ωφ, ω = x/|x|, is one-to-one, so D(ℝ^m) ≃ Ω(ℝ^m; ℝ^m); the signumdistribution T^∨ = ωT, ⟨T^∨, ωφ⟩ = −⟨T, φ⟩, is unique, U^∧ by ⟨U^∧, φ⟩ = −⟨U, ωφ⟩, and T^{∨∧} = T, U^{∧∨} = U [Bra19, Proposition 1]; ⟨δ^∨, ωφ⟩ = −φ(0)
+- `CliffordAnalysis/Distribution/SignumTestConverse.lean` — the converse of [Bra19, Lemma 1]: even φ(r, ω) with homogeneous polynomial ∂_rⁿφ(0, ω) on the sphere |ω| = 1 come from test functions on ℝ^m
 - `CliffordAnalysis/Distribution/SignumFourier.lean` — the signumFourier transform [Bra24b, §§2–3, 6]: tempered signumdistributions as functionals on Ω_𝓢 = ω𝓢(V, ℂ), 𝓢 ≃ Ω_𝓢; F[T] = T ∘ F⁻¹ and G = ∨ ∘ F ∘ ∧, so G[ωT] = ξ F[T] [Bra24b, Definition 3] and G is one-to-one and onto; on the strip −d < λ < 0, F[T_λ] = π^{−λ−d/2} Γ((λ + d)/2)/Γ(−λ/2) T_{−λ−d} [Bra24b, §2] and G[ωT_λ] = π^{−λ−d/2} Γ((λ + d)/2)/Γ(−λ/2) ωT_{−λ−d}, T_λ = |x|^λ [Bra24b, Example 9], from Riesz's formula; ⟨G[ωT], ωφ⟩ = ⟨ωT, ωF⁻¹φ⟩ [Bra24b, Proposition 8]; the Fourier symbols F[E_x f] = −(E_y + d)F[f], F[L_{jk} f] = L_{jk}F[f], F[Δf] = −4π²|y|²F[f] on 𝓢(V, ℂ) [Bra24b, §2 (i)–(iii)]
-- `CliffordAnalysis/Distribution/RadialDeltaRelations.lean` — the relations of [BSV17, §3] on δ as identities of real distributions: r²T, xⱼT, ∂ₖT, ΔT and E = ∑ₖ xₖ∂ₖ by transposition, EΔʲδ = −(m + 2j)Δʲδ, r²Δʲ⁺¹δ = 2(j + 1)(m + 2j)Δʲδ and its iterate, xⱼ∂ₖδ = −δⱼₖδ; distributions A, B with B + A = −(m + 2j)B and ΔT = A + (m − 1)B on T = Δʲδ are A = (m + 2j + 1)/(2(j + 1)) Δʲ⁺¹δ, B = −Δʲ⁺¹δ/(2(j + 1)), which satisfy them and r²A = E(ET) − ET, r²B = ET: (∂_r²)δ = ½(m + 1)Δδ and (r⁻¹∂_r)δ = −½Δδ are the unique values the relations allow [BSV17, Proposition 1], and iterated, (r⁻¹∂_r)ᵏδ = (−1)ᵏΔᵏδ/(2ᵏk!), ∂_r^{2k}δ = (m + 1)(m + 3)⋯(m + 2k − 1)Δᵏδ/(2ᵏk!) and r^{2l}∂_r^{2k}δ [BSV17, Corollaries 1–2, Proposition 3 (i)]; ∂δ solves xS = −Eδ [BSV17, Proposition 2]
+- `CliffordAnalysis/Distribution/RadialDeltaRelations.lean` — the relations of [BSV17, §3] on δ as identities of real distributions: r²T, xⱼT, ∂ₖT, ΔT and E = ∑ₖ xₖ∂ₖ by transposition, ⟨∂ˢⱼδ, φ⟩ = (−1)ˢ∂ˢⱼφ(0) [BSV17, §2], r²δ = 0 and r²∂ⱼδ = 0, xⱼΔᵏ⁺¹δ = −2(k + 1)Δᵏ∂ⱼδ, r²Δᵏ⁺¹∂ⱼδ = 2(k + 1)(m + 2k + 2)Δᵏ∂ⱼδ and its iterate, the identities (ii)–(iv) before [BSV17, Proposition 3] in components, EΔʲδ = −(m + 2j)Δʲδ, r²Δʲ⁺¹δ = 2(j + 1)(m + 2j)Δʲδ and its iterate, xⱼ∂ₖδ = −δⱼₖδ; distributions A, B with B + A = −(m + 2j)B and ΔT = A + (m − 1)B on T = Δʲδ are A = (m + 2j + 1)/(2(j + 1)) Δʲ⁺¹δ, B = −Δʲ⁺¹δ/(2(j + 1)), which satisfy them and r²A = E(ET) − ET, r²B = ET: (∂_r²)δ = ½(m + 1)Δδ and (r⁻¹∂_r)δ = −½Δδ are the unique values the relations allow [BSV17, Proposition 1], and iterated, (r⁻¹∂_r)ᵏδ = (−1)ᵏΔᵏδ/(2ᵏk!), ∂_r^{2k}δ = (m + 1)(m + 3)⋯(m + 2k − 1)Δᵏδ/(2ᵏk!) and r^{2l}∂_r^{2k}δ [BSV17, Corollaries 1–2, Proposition 3 (i)]; ∂δ solves xS = −Eδ [BSV17, Proposition 2]
 - `CliffordAnalysis/Distribution/RightDirac.lean` — distributional right Dirac operator
 - `CliffordAnalysis/Axial/Basic.lean` — axial functions $`a+x\,b`$ and CK operators
 - `CliffordAnalysis/Axial/Domain.lean` — axial domains are the $`O(n)`$-invariant sets
@@ -5673,6 +5687,10 @@ CliffordAnalysis/
 │   ├── HarmonicConstructions.lean Δ[u(c + r·)] = r² Δu(c + r·); Δ∂ᵥ = ∂ᵥΔ; Δ commutes with isometries; harmonicity
 │   ├── NewtonianPotential.lean    |x|^{2−d}, log(1/|x|) harmonic off 0; the comparison on punctured balls
 │   ├── ParametricSmooth.lean      smoothness under the integral over a compact parameter space
+│   ├── SmoothRemovableSingularity.lean C^∞ off 0 with Dʲf → 0 at 0 ⇒ C^∞
+│   ├── ScalingDerivativeBound.lean ‖Dʲg(x)‖ ≤ M‖x‖^{d−j} from g(sz) = s^d H(s, z)
+│   ├── TaylorRemainderSmooth.lean ψ(r, ω) = Taylor polynomial in r + r^d R(r, ω), R smooth
+│   ├── PolarTestFunction.lean ψ(r, ω) even with homogeneous jets is φ(rω), φ ∈ D (Helgason)
 │   ├── IteratedFDerivSymmetric.lean iterated derivatives of C^∞ functions are symmetric
 │   ├── SimplePoleCircleAverage.lean the constant Laurent term at a simple pole is a circle average
 │   ├── SimplePoleIteratedCircleAverage.lean the iterated circle average at a simple pole
@@ -5925,6 +5943,7 @@ CliffordAnalysis/
 │   ├── FueterExpansion.lean
 │   ├── FueterRightBasis.lean
 │   ├── FueterClassical.lean
+│   ├── FueterRearrangement.lean (1/k!) ∑ over distinct rearrangements = CK(x^α)/α! [Del07, p. 1055]
 │   ├── GeneratingFunction.lean
 │   ├── PlaneWave.lean             the directional Fueter powers span the CK-monogenics [Som88]
 │   ├── PositionPowerExtension.lean   CK(x^s P_k) in series form; ⨁_s CK(x^s M_{d−s})
@@ -6020,6 +6039,7 @@ CliffordAnalysis/
 │   ├── RightDirac.lean
 │   ├── FundamentalSolution.lean   E = −x/(σ(S^{n−1})|x|ⁿ) is locally integrable; DE = ED = δ, n ≥ 1
 │   ├── Signum.lean                signumdistributions: D ≃ Ω = ωD, T^∨ = ωT, uniqueness [Bra19, §3]
+│   ├── SignumTestConverse.lean V → D(ℝ^m): even φ(r, ω) with homogeneous jets is φ(rω) [Bra19, Lemma 1]
 │   ├── SignumFourier.lean         G = ∨ ∘ F ∘ ∧, G[ωT] = ξF[T], bijective; G[ωT_λ] on −d < λ < 0; Fourier symbols [Bra24b, §§2–3]
 │   └── RadialDeltaRelations.lean  (∂_r²)δ, (r⁻¹∂_r)δ and their iterates as the unique solutions of [BSV17, §3]'s relations
 ├── Smooth/
@@ -6065,8 +6085,11 @@ CliffordAnalysis/
 │   ├── RadialIntegrability.lean   radial integrability on balls; |x|^s locally integrable, s > −n
 │   ├── RadialPowerResidues.lean   ρ^α: continuation, residues, odd poles removable [DSS92, III.5.2]
 │   ├── SphereIntegralRadialTaylor.lean M^{(d)}(0) = ∫ D^dφ(0)(ω^d); residues at every pole [DSS92, III.5.2]
+│   ├── SphereIntegralRadialCoordTaylor.lean ∫ωⱼφ(rω)dσ odd, coefficients ∂ⱼΔˡφ(0)/C(l+1) [BDKS05, Prop. 3.3 (ii)]
 │   ├── FinitePartRadial.lean  T_s = Fp r^s, U_s = ω Fp r^s via spherical means; |y|^s, ω|y|^s for s > −m; Fp = continuation [BDKS05, §4]
 │   ├── FinitePartRadialDirac.lean ∂T_s = s U_{s−1}, ∂U_s = −(s+m−1) T_{s−1}; ∂U_{1−m} = −a_m δ, ΔT_{2−m} = (2−m)a_m δ [BDKS05, Prop. 4.1]
+│   ├── FinitePartRadialPrincipalValue.lean U_{−m} = Pv ω/r^m [BDKS05, Example 4.5]
+│   ├── FinitePartResidue.lean residues of Fp x₊^μ at μ = −n; Fp x₊^μ/Γ(μ+1) → δ^{(n−1)} [BDKS05, §1]
 │   ├── RadialDelta.lean       (∂_r²)δ = ½(m+1)Δδ, (r⁻¹∂_r)δ = −½Δδ, (ω∂_r)δ = ∂δ as division problems [BSV17, §3]
 │   ├── RadialPowerResidueLaplacian.lean Res(ρ^α, −m − 2) = (σ/(2m)) Δφ(0) [DSS92, (5.8)]
 │   ├── SphereMomentsFactorial.lean even sphere moments in factorial form, a recursion [DSS92, (5.8)]
@@ -6090,6 +6113,7 @@ CliffordAnalysis/
 │   ├── HermiteCompleteness.lean   L²(ℝⁿ; e^{−|x|²/2}; Cl_{0,n}) = ⨁̂ H_s(M_k): the Clifford–Hermite polynomials are complete
 │   ├── KustaanheimoStiefel.lean   T(q) = q k q̄ and the Hopf fibration S³ → S² [DSS92, 0.4.4]
 │   ├── InvariantPolynomial.lean   the O(n)-invariant real polynomials are ℝ[|x|²] [BDS10, §3]
+│   ├── UnitaryInvariantPolynomial.lean the U(n)-invariant real polynomials are ℝ[|x|²] [BDS10, §3]
 │   ├── BallDivergence.lean    the divergence theorem on balls and annuli, by differentiating in the radius
 │   ├── HilbertSum.lean        Parseval; L²(S^{n−1}; Cl_{0,n}) = ⨁̂ (M_k ⊕ ω M_{k−1}); I* on S^{n−1}
 │   ├── SurfaceFischer.lean    H_{k+1}|_S = M⁺(k+1)|_S ⊕ M⁻(k)|_S [BDS82, 28.8]
@@ -6098,6 +6122,8 @@ CliffordAnalysis/
 │   ├── Poisson.lean           ∑ r^k Z_k = (1 − r²)/(σ |rω − η|ⁿ); the Poisson integral of harmonic h
 │   ├── Irreducibility.lean    H_k is an irreducible representation of O(n), n ≥ 2
 │   ├── MonogenicIrreducibility.lean H_k irreducible under SO(n); M_k generated by ((k+n−2) − Γ)h [BDS10, §4]
+│   ├── HarmonicPolynomialIrreducibility.lean H_k ⊆ ℝ[x] irreducible under O(n), every n [BDS10, (4)]
+│   ├── HarmonicPolynomialInequivalence.lean H_k ≇ H_l under O(n), k ≠ l, through L_{ij} and Δ_S [BDS10, (4)]
 │   ├── MonogenicInvariantSubmodule.lean p₊M_k invariant for n ≡ 0 mod 4; Schur for H_k under SO(n); M₀ for odd n
 │   ├── MonogenicEquivariant.lean  P_k : H_k → M_k equivariant; equivariant maps = Ψ_{a+be_N} in [·]_∅, [·]_N [BDS10, §4]
 │   ├── MonogenicCommutant.lean    equivariant maps H_k → M_k = Ψ_{a+be_N}; commutant of M_k = a + be_N [BDS10, §4]

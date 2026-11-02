@@ -7,6 +7,8 @@ module
 
 public import CliffordAnalysis.CK.ConjugatePotential
 public import CliffordAnalysis.CK.RieszBasis
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # Delanghe's basis algorithm for the solid harmonics
@@ -206,6 +208,29 @@ theorem solidHarmonicLiftBasis_apply {ι κ : Type*} {k : ℕ}
     solidHarmonicLiftBasis U Ũ hŨ W i = Sum.elim Ũ (spatialHarmonicInclusion n (k + 1) ∘ W) i := by
   rw [solidHarmonicLiftBasis, Module.Basis.mk_apply]
 
+/-- **The basis algorithm of [Del07, p. 1053], its second half**: `D̄ₓ`, an isomorphism from the
+solid harmonics of degree `k + 1` onto the paravector-valued monogenics of degree `k` (Lemma 2.1),
+maps the basis `Ũ ∪ W` to a basis `D̄ₓ(Ũ ∪ W)` of the monogenics. -/
+def paravectorMonogenicLiftBasis {ι κ : Type*} {k : ℕ}
+    (U : Module.Basis ι ℝ (solidHarmonicSubmodule n k))
+    (Ũ : ι → solidHarmonicSubmodule n (k + 1))
+    (hŨ : ∀ i, solidHarmonicTimeDerivative n k (Ũ i) = U i)
+    (W : Module.Basis κ ℝ (scalarHarmonicSubmodule n (k + 1))) :
+    Module.Basis (ι ⊕ κ) ℝ (paravectorMonogenicSubmodule n k) :=
+  (solidHarmonicLiftBasis U Ũ hŨ W).map (solidHarmonicEquivParavectorMonogenic n k)
+
+theorem paravectorMonogenicLiftBasis_apply {ι κ : Type*} {k : ℕ}
+    (U : Module.Basis ι ℝ (solidHarmonicSubmodule n k)) (Ũ : ι → solidHarmonicSubmodule n (k + 1))
+    (hŨ : ∀ i, solidHarmonicTimeDerivative n k (Ũ i) = U i)
+    (W : Module.Basis κ ℝ (scalarHarmonicSubmodule n (k + 1))) (i : ι ⊕ κ) :
+    (paravectorMonogenicLiftBasis U Ũ hŨ W i : CKPolynomial n) =
+      ckConjugateDirac (CKPolynomial.ofMvPolynomial
+        (Sum.elim (fun p => (Ũ p : MvPolynomial (Option (Fin n)) ℝ))
+          (fun q => rename some (W q : MvPolynomial (Fin n) ℝ)) i)) := by
+  rw [paravectorMonogenicLiftBasis, Module.Basis.map_apply,
+    solidHarmonicEquivParavectorMonogenic_apply, solidHarmonicLiftBasis_apply]
+  rcases i with p | q <;> rfl
+
 /-- The solid harmonics of each degree are finite-dimensional. -/
 instance (d : ℕ) : Module.Finite ℝ (solidHarmonicSubmodule n d) :=
   Module.Finite.equiv (((renameEquiv ℝ (ckVariableEquiv n)).toLinearEquiv.submoduleMap
@@ -231,5 +256,188 @@ theorem finrank_solidHarmonicSubmodule_succ (hn : 1 ≤ n) (k : ℕ) :
   rw [Module.finrank_eq_card_basis (solidHarmonicLiftBasis (Module.finBasis ℝ _) Ũ hŨ
     (Module.finBasis ℝ (scalarHarmonicSubmodule n (k + 1)))), Fintype.card_sum, Fintype.card_fin,
     Fintype.card_fin]
+
+
+/-- **`Δ(|x|² ·)` is injective**, `n ≥ 1`: `Δ(|x|²q) = 0` forces `q = 0`, as
+`⟨|x|²q, |x|²q⟩ = ⟨q, Δ(|x|²q)⟩` and the Fischer form is definite. -/
+theorem eq_zero_of_scalarLaplacian_scalarRadiusSquared_mul (hn : 0 < n) {q : MvPolynomial (Fin n) ℝ}
+    (h : scalarLaplacian (scalarRadiusSquared n * q) = 0) : q = 0 := by
+  have h0 : scalarRadiusSquared n * q = 0 := by
+    rw [← fischerInner_self_eq_zero_iff, fischerInner_scalarRadiusSquared_mul, h,
+      fischerInner_zero_right]
+  refine (mul_eq_zero.mp h0).resolve_left fun hr => ?_
+  have he := congrArg (eval fun _ : Fin n => (1 : ℝ)) hr
+  simp [scalarRadiusSquared] at he
+  omega
+
+/-- **A right inverse of `Δ` in `|x|²P_d`**, `n ≥ 1`: every homogeneous `f` of degree `d` is
+`Δ(|x|²u)` for a homogeneous `u` of degree `d`, `u = ∑ⱼ cⱼ⁻¹|x|^{2j}Hⱼ` from the harmonic Fischer
+decomposition `f = ∑ⱼ |x|^{2j}Hⱼ`, `cⱼ = 2(j + 1)(2(d − 2j) + n + 2j)`. -/
+theorem exists_isHomogeneous_scalarLaplacian_scalarRadiusSquared_mul_eq (hn : 0 < n) {d : ℕ}
+    {f : MvPolynomial (Fin n) ℝ} (hf : f.IsHomogeneous d) :
+    ∃ u : MvPolynomial (Fin n) ℝ, u.IsHomogeneous d ∧
+      scalarLaplacian (scalarRadiusSquared n * u) = f := by
+  obtain ⟨H, hH, rfl⟩ := exists_scalarHarmonicFischer_decomposition hn hf
+  set c : ℕ → ℝ := fun j => ((2 * (j + 1) * (2 * (d - 2 * j) + n + 2 * j) : ℕ) : ℝ) with hc
+  have hc0 : ∀ j, c j ≠ 0 := fun j => by
+    simp only [hc]
+    exact_mod_cast (by positivity : 2 * (j + 1) * (2 * (d - 2 * j) + n + 2 * j) ≠ 0)
+  have hr : (scalarRadiusSquared n).IsHomogeneous 2 :=
+    IsHomogeneous.sum _ _ _ fun i _ => isHomogeneous_X_pow i 2
+  refine ⟨∑ j ∈ Finset.range (d / 2 + 1), (c j)⁻¹ • (scalarRadiusSquared n ^ j * H j), ?_, ?_⟩
+  · refine IsHomogeneous.sum _ _ _ fun j hj => ?_
+    have hjd : 2 * j ≤ d := by have := Finset.mem_range.mp hj; omega
+    have h := (hr.pow j).mul (hH j hj).1
+    rw [show 2 * j + (d - 2 * j) = d by omega] at h
+    rw [smul_eq_C_mul]
+    exact h.C_mul _
+  · rw [Finset.mul_sum, map_sum]
+    refine Finset.sum_congr rfl fun j hj => ?_
+    rw [mul_smul_comm, map_smul, ← mul_assoc, ← pow_succ',
+      scalarLaplacian_scalarRadiusSquared_pow_succ_mul j
+        ((mem_scalarHarmonicSubmodule _).mpr (hH j hj)),
+      ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, inv_mul_cancel₀ (hc0 j), one_smul]
+
+/-- **The correction of [Del07, (2.3)], p. 1052**, `n ≥ 1`: for a solid harmonic `U` of degree `k`
+there is exactly one homogeneous `u′` of degree `k − 1` in the spatial variables with
+`Δₓ(x²u′) = ∂₀U(0, x)`, `x² = −|x|²`: `∂₀U(0, x)` is homogeneous of degree `k − 1`, and `Δ(|x|² ·)`
+is onto and injective there. -/
+theorem existsUnique_scalarLaplacian_neg_mul_eq_pderiv_none (hn : 1 ≤ n) {k : ℕ}
+    {U : MvPolynomial (Option (Fin n)) ℝ} (hU : U ∈ solidHarmonicSubmodule n k) :
+    ∃! u : MvPolynomial (Fin n) ℝ, u.IsHomogeneous (k - 1) ∧
+      scalarLaplacian (-(∑ j, X j ^ 2) * u) =
+        aeval (fun v : Option (Fin n) => Option.elim v (0 : MvPolynomial (Fin n) ℝ) X)
+          (pderiv none U) := by
+  set f := aeval (fun v : Option (Fin n) => Option.elim v (0 : MvPolynomial (Fin n) ℝ) X)
+    (pderiv none U) with hf
+  have hfh : f.IsHomogeneous (k - 1) := by
+    have h := ((mem_solidHarmonicSubmodule.mp hU).1.pderiv (i := none)).aeval
+      (fun v : Option (Fin n) => Option.elim v (0 : MvPolynomial (Fin n) ℝ) X) (n := 1)
+      (fun v => by cases v <;> simp [isHomogeneous_zero, isHomogeneous_X])
+    rwa [one_mul] at h
+  obtain ⟨u, hu, hΔ⟩ := exists_isHomogeneous_scalarLaplacian_scalarRadiusSquared_mul_eq
+    (by omega) hfh
+  refine ⟨-u, ⟨hu.neg, ?_⟩, ?_⟩
+  · rw [neg_mul_neg]
+    exact hΔ
+  · rintro v ⟨-, hv⟩
+    change scalarLaplacian (-(scalarRadiusSquared n) * v) = f at hv
+    have h0 : scalarLaplacian (scalarRadiusSquared n * (-v - u)) = 0 := by
+      rw [show scalarRadiusSquared n * (-v - u) =
+        -(scalarRadiusSquared n) * v - scalarRadiusSquared n * u by ring, map_sub, hv, hΔ, sub_self]
+    have := eq_zero_of_scalarLaplacian_scalarRadiusSquared_mul (by omega) h0
+    linear_combination -this
+
+/-- Along `x₀`, a polynomial has the derivative `∂₀`:
+`(d/dt) p(t, x) = ∂₀p(t, x)`. -/
+theorem hasDerivAt_eval_update_none (p : MvPolynomial (Option (Fin n)) ℝ)
+    (y : Option (Fin n) → ℝ) (t : ℝ) :
+    HasDerivAt (fun s => eval (Function.update y none s) p)
+      (eval (Function.update y none t) (pderiv none p)) t := by
+  induction p using MvPolynomial.induction_on with
+  | C a => simpa using hasDerivAt_const t a
+  | add p q hp hq =>
+    simp only [map_add]
+    exact hp.add hq
+  | mul_X p v hp =>
+    have hX : HasDerivAt (fun s => Function.update y none s v)
+        (if v = none then 1 else 0) t := by
+      rcases v with _ | j
+      · have e : (fun s => Function.update y none s none) = fun s => s := funext fun s => by simp
+        simp only [e, ↓reduceIte]
+        exact hasDerivAt_id' t
+      · have e : (fun s => Function.update y none s (some j)) = fun _ => y (some j) :=
+          funext fun s => by simp
+        simp only [e, reduceCtorEq, ↓reduceIte]
+        exact hasDerivAt_const t (y (some j))
+    convert HasDerivAt.mul hp hX using 1
+    · funext s
+      simp
+    · rcases v with _ | j <;> simp [Derivation.leibniz, pderiv_X] <;> ring
+
+/-- `∫₀^{x₀}` vanishes at `x₀ = 0`. -/
+theorem eval_update_none_zero_timePrimitive (p : MvPolynomial (Option (Fin n)) ℝ)
+    (y : Option (Fin n) → ℝ) : eval (Function.update y none 0) (timePrimitive n p) = 0 := by
+  induction p using MvPolynomial.induction_on' with
+  | monomial s c =>
+    rw [timePrimitive_monomial, eval_monomial]
+    refine mul_eq_zero_of_right _ (Finset.prod_eq_zero (i := none) ?_ ?_)
+    · simp
+    · simp
+  | add p q hp hq => rw [map_add, map_add, hp, hq, add_zero]
+
+/-- **`timePrimitive` is the integral**: `(∫₀^{x₀} p)(y) = ∫₀^{y₀} p(t, y) dt`. -/
+theorem eval_timePrimitive (p : MvPolynomial (Option (Fin n)) ℝ) (y : Option (Fin n) → ℝ) :
+    eval y (timePrimitive n p) = ∫ t in (0 : ℝ)..y none, eval (Function.update y none t) p := by
+  have hd := fun t => hasDerivAt_eval_update_none (timePrimitive n p) y t
+  simp only [pderiv_none_timePrimitive] at hd
+  have hc : Continuous fun t => eval (Function.update y none t) p :=
+    continuous_iff_continuousAt.2 fun t => (hasDerivAt_eval_update_none p y t).continuousAt
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun t _ => hd t) (hc.intervalIntegrable _ _),
+    eval_update_none_zero_timePrimitive, sub_zero, Function.update_eq_self]
+
+/-- `∫₀^{x₀}` raises the degree by one. -/
+theorem isHomogeneous_timePrimitive {k : ℕ} {p : MvPolynomial (Option (Fin n)) ℝ}
+    (hp : p.IsHomogeneous k) : (timePrimitive n p).IsHomogeneous (k + 1) := by
+  rw [p.as_sum, map_sum]
+  refine IsHomogeneous.sum _ _ _ fun s hs => ?_
+  rw [timePrimitive_monomial]
+  refine isHomogeneous_monomial _ ?_
+  rw [map_add, Finsupp.degree_single, Finsupp.degree_apply,
+    ← hp.degree_eq_sum_deg_support hs]
+
+/-- **The lift of [Del07, (2.3)], p. 1052**: for a solid harmonic `U` of degree `k` and the
+correction `u′` (`existsUnique_scalarLaplacian_neg_mul_eq_pderiv_none`),
+`H̃(x₀, x) = ∫₀^{x₀} U(t, x) dt − x²u′(x)` is a solid harmonic of degree `k + 1` with `∂₀H̃ = U`:
+`ΔH̃ = ∫₀^{x₀} ΔU = 0` once `Δₓ(x²u′) = ∂₀U(0, x)`. -/
+theorem exists_solidHarmonic_eq_timePrimitive_sub {k : ℕ} {U : MvPolynomial (Option (Fin n)) ℝ}
+    (hU : U ∈ solidHarmonicSubmodule n k) {u : MvPolynomial (Fin n) ℝ}
+    (hu : u.IsHomogeneous (k - 1))
+    (hΔ : scalarLaplacian (-(∑ j, X j ^ 2) * u) =
+      aeval (fun v : Option (Fin n) => Option.elim v (0 : MvPolynomial (Fin n) ℝ) X)
+        (pderiv none U)) :
+    ∃ H ∈ solidHarmonicSubmodule n (k + 1),
+      (∀ y : Option (Fin n) → ℝ, eval y H =
+        (∫ t in (0 : ℝ)..y none, eval (Function.update y none t) U) -
+          eval (fun j => y (some j)) (-(∑ j, X j ^ 2) * u)) ∧
+      pderiv none H = U := by
+  obtain ⟨hUk, hUΔ⟩ := mem_solidHarmonicSubmodule.mp hU
+  set w : MvPolynomial (Fin n) ℝ := -(∑ j, X j ^ 2) * u with hw
+  change scalarLaplacian w = timeRestriction n (pderiv none U) at hΔ
+  set H := timePrimitive n U - rename some w with hH
+  have hpd : pderiv none H = U := by
+    rw [hH, map_sub, pderiv_none_timePrimitive, pderiv_none_rename_some, sub_zero]
+  -- `w` is homogeneous of degree `k + 1`, and `0` at `k = 0`
+  have hwk : w.IsHomogeneous (k + 1) := by
+    rcases Nat.eq_zero_or_pos k with rfl | hk
+    · have hU0 : pderiv none U = 0 := by
+        rw [← totalDegree_zero_iff_isHomogeneous, totalDegree_eq_zero_iff_eq_C] at hUk
+        rw [hUk, pderiv_C]
+      rcases Nat.eq_zero_or_pos n with rfl | hn
+      · simp [hw, isHomogeneous_zero]
+      · have h0 : scalarLaplacian (scalarRadiusSquared n * u) = 0 := by
+          have := hΔ
+          rw [hU0, map_zero, hw, neg_mul, map_neg, neg_eq_zero] at this
+          exact this
+        rw [hw, eq_zero_of_scalarLaplacian_scalarRadiusSquared_mul hn h0, mul_zero]
+        exact isHomogeneous_zero _ _ _
+    · have hr : (-(∑ j : Fin n, X j ^ 2 : MvPolynomial (Fin n) ℝ)).IsHomogeneous 2 :=
+        (IsHomogeneous.sum _ _ _ fun i _ => isHomogeneous_X_pow i 2).neg
+      have h := hr.mul hu
+      rwa [show 2 + (k - 1) = k + 1 by omega] at h
+  have hlap : ∑ v, pderiv v (pderiv v H) = 0 := by
+    have e2 : ∑ i : Fin n, pderiv (some i) (pderiv (some i) H) =
+        timePrimitive n (∑ i : Fin n, pderiv (some i) (pderiv (some i) U)) -
+          rename some (scalarLaplacian w) := by
+      simp only [hH, map_sub, Finset.sum_sub_distrib, pderiv_some_timePrimitive,
+        sum_pderiv_some_rename_some, map_sum]
+    have hT := congrArg (timePrimitive n) hUΔ
+    rw [Fintype.sum_option, map_add, map_zero] at hT
+    rw [Fintype.sum_option, hpd, e2, hΔ, rename_timeRestriction]
+    linear_combination hT
+  refine ⟨H, mem_solidHarmonicSubmodule.mpr ⟨(isHomogeneous_timePrimitive hUk).sub hwk.rename_isHomogeneous,
+    hlap⟩, fun y => ?_, hpd⟩
+  rw [hH, map_sub, eval_timePrimitive, eval_rename]
+  rfl
 
 end CliffordAnalysis

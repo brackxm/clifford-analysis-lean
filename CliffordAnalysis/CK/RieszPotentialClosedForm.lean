@@ -235,6 +235,17 @@ theorem ckCoord_empty_ckFueterMonomial {k : ℕ} (α : HomogeneousExponent n k) 
     ckConjugateDirac_ofMvPolynomial_eq_ckParavectorField, ckCoord_empty_ckParavectorField,
     rieszField_none, ckGradient, pderiv_none_rieszPotentialClosedForm]
 
+/-- **[Del07, Lemma 3.1], p. 1056**, in degree `0`: the single scalar part `u₀ = 1` is linearly
+independent. -/
+theorem linearIndependent_ckCoord_empty_ckFueterMonomial_zero :
+    LinearIndependent ℝ fun α : HomogeneousExponent n 0 => ckCoord ∅ (ckFueterMonomial 1 α.1) := by
+  have : Subsingleton (HomogeneousExponent n 0) := ⟨fun a b => Subtype.ext (by
+    rw [(Finsupp.degree_eq_zero_iff a.1).mp a.2, (Finsupp.degree_eq_zero_iff b.1).mp b.2])⟩
+  rw [linearIndependent_subsingleton_index_iff]
+  intro α
+  rw [ckCoord_empty_ckFueterMonomial, (Finsupp.degree_eq_zero_iff α.1).mp α.2]
+  simp [rieszScalarClosedForm]
+
 /-- **The vector part of `V_α`** [Del07, (3.6), p. 1055]: its `eⱼ`-coordinate is
 `−∑ₗ x₀^{2l+1}/(2l+1)! ∂ⱼ (−Δ_x)ˡ x^α`. -/
 theorem ckCoord_singleton_ckFueterMonomial {k : ℕ} (α : HomogeneousExponent n k) (j : Fin n) :

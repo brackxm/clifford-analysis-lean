@@ -8,6 +8,9 @@ module
 public import CliffordAnalysis.Polynomial.FischerDirectSum
 public import CliffordAnalysis.Polynomial.HomogeneousDimension
 public import CliffordAnalysis.Scalar.FischerDirectSum
+public import CliffordAnalysis.Spherical.HarmonicPolynomialIrreducibility
+public import CliffordAnalysis.Spherical.HarmonicPolynomialInequivalence
+public import CliffordAnalysis.Spherical.UnitaryInvariantPolynomial
 public import CliffordAnalysis.Spherical.MonogenicEquivariant
 
 /-!
@@ -38,11 +41,13 @@ Where the formal statement departs from the paper:
 * (7) is stated in degree `k + 1`, `H_{k+1} = M_{k+1} ⊕ X M_k`, without `H_k(ℝ^m; ℂ) ⊗ S`;
 * §7's counts are stated for `ℝ^m`, every `m ≥ 1`, not only `ℝ^{2n}`: `h_k = p_k − p_{k−2}` for
   `k ≥ 2`, `m_k = p_k − p_{k−1}` for `k ≥ 1`, and `dim M_k + dim M_{k−1} = dim H_k` for `k ≥ 1`;
-* not restated: the irreducibility and inequivalence claims of (4) and (6) — for `Cl_{0,m}`-valued
-  `M_k` and `Spin(m)` the library proves `M_k` reducible when `m ≡ 0, 3 (mod 4)`
-  (`Spherical/MonogenicInvariantSubmodule.lean`), and `H_k` irreducible under `SO(m)` for
-  `m ≥ 3` only, without inequivalence; the invariant polynomials of §3 (for `O(m)`, not `U(n)`)
-  and §4 (for `Spin(m)`, not `Pin(m)`), proved in those other forms; the identities of §2; and the
+* (4)'s irreducibility and inequivalence are stated for real-valued `H_k` under `O(m)`, every
+  `m`, and §3's `U(n)`-invariants for real polynomials, `U(n)` as
+  `O_J(2n) = {G ∈ O(2n) : GJ = JG}`;
+* not restated: the irreducibility and inequivalence claims of (6) — for `Cl_{0,m}`-valued `M_k`
+  and `Spin(m)` the library proves `M_k` reducible when `m ≡ 0, 3 (mod 4)`
+  (`Spherical/MonogenicInvariantSubmodule.lean`); the invariant polynomials of §4 (for `Spin(m)`,
+  not `Pin(m)`), proved in that other form; the identities of §2; and the
   Hermitean results, (5), (8)–(13), Lemmas 1–3, Propositions 1–2, Theorem 1 and the Hermitean
   counts of §7, which are not in the library.
 
@@ -64,6 +69,41 @@ theorem equation_4 {n : ℕ} (hn : 0 < n) (d : ℕ) :
       ⨆ j, radialHarmonicPiece n d j =
         MvPolynomial.homogeneousSubmodule (Fin n) ℝ d :=
   scalarFischer_internal_directSum hn d
+
+/-- **[BDS10, (4)], p. 7**, the irreducibility: every `O(m)`-invariant subspace of `H_k(ℝ^m)` is
+`0` or `H_k(ℝ^m)`; read for real-valued polynomials. -/
+theorem equation_4_irreducible {n k : ℕ} (V : Submodule ℝ (MvPolynomial (Fin n) ℝ))
+    (hV : V ≤ scalarHarmonicSubmodule n k)
+    (hA : ∀ (A : Matrix.orthogonalGroup (Fin n) ℝ) p, p ∈ V →
+      scalarLinearSubst (orthogonalMatrix A) p ∈ V) :
+    V = ⊥ ∨ V = scalarHarmonicSubmodule n k :=
+  eq_bot_or_eq_scalarHarmonicSubmodule_of_orthogonal_invariant V hV hA
+
+/-- **[BDS10, (4)], p. 7**, the inequivalence: for `k ≠ l`, a linear map `H_k(ℝ^m) → H_l(ℝ^m)`
+commuting with `O(m)` is zero; read for real-valued polynomials. -/
+theorem equation_4_inequivalent {n k l : ℕ} (hkl : k ≠ l)
+    (T : MvPolynomial (Fin n) ℝ →ₗ[ℝ] MvPolynomial (Fin n) ℝ)
+    (hT : ∀ p ∈ scalarHarmonicSubmodule n k, T p ∈ scalarHarmonicSubmodule n l)
+    (hA : ∀ (A : Matrix.orthogonalGroup (Fin n) ℝ) p, p ∈ scalarHarmonicSubmodule n k →
+      T (scalarLinearSubst (orthogonalMatrix A) p) = scalarLinearSubst (orthogonalMatrix A) (T p)) :
+    ∀ p ∈ scalarHarmonicSubmodule n k, T p = 0 :=
+  eq_zero_of_orthogonal_equivariant hkl T hT hA
+
+/-- **[BDS10, §3], p. 7**: for `n ≥ 1`, the polynomials on `ℝ^{2n}` invariant under
+`O_J(2n) = {G ∈ O(2n) : GJ = JG} ≅ U(n)`, `J = [[0, 1ₙ], [−1ₙ, 0]]`, have the basis
+`1, r², r⁴, …`; read for real-valued polynomials. -/
+theorem section_3_unitary_invariant {n : ℕ} (hn : 1 ≤ n) (p : MvPolynomial (Fin (2 * n)) ℝ) :
+    (∀ A : Matrix.orthogonalGroup (Fin (2 * n)) ℝ,
+        (A : Matrix (Fin (2 * n)) (Fin (2 * n)) ℝ) *
+            Matrix.of (fun i j : Fin (2 * n) =>
+              if (j : ℕ) = i + n then (1 : ℝ) else if (i : ℕ) = j + n then -1 else 0) =
+          Matrix.of (fun i j : Fin (2 * n) =>
+              if (j : ℕ) = i + n then (1 : ℝ) else if (i : ℕ) = j + n then -1 else 0) *
+            (A : Matrix (Fin (2 * n)) (Fin (2 * n)) ℝ) →
+        scalarLinearSubst (orthogonalMatrix A) p = p) ↔
+      ∃ (N : ℕ) (c : ℕ → ℝ),
+        p = ∑ j ∈ Finset.range N, MvPolynomial.C (c j) * normSqPolynomial (2 * n) ^ j :=
+  unitaryInvariant_iff hn p
 
 /-- **[BDS10, (6)], p. 9**, with (2), p. 2, degree by degree: for `m ≥ 1`,
 `P_k(ℝ^m; Cl_{0,m}) = ⨁_{p=0}^{k} X^p M_{k−p}(ℝ^m; Cl_{0,m})`, the pieces independent and
@@ -114,6 +154,14 @@ theorem dim_H_closedForm {n k : ℕ} (hn : 0 < n) (hk : 2 ≤ k) :
     Module.finrank ℝ (HomogeneousHarmonicPolynomial n k) =
       2 ^ n * ((n + k - 1).choose k - (n + k - 3).choose (k - 2)) :=
   finrank_homogeneousHarmonic_closedForm_of_two_le hn hk
+
+/-- **[BDS10, §7], p. 18**, the second closed form: for `m ≥ 1` and `k ≥ 2`,
+`h_k = 2^m (m + 2k − 2)/(m + k − 2) C(m + k − 2, k)` (the paper's
+`2ⁿ (2n + 2k − 2)/(2n + k − 2) C(2n + k − 2, k)` on `ℝ^{2n}`). -/
+theorem dim_H_closedForm_quotient {n k : ℕ} (hn : 0 < n) (hk : 2 ≤ k) :
+    (Module.finrank ℝ (HomogeneousHarmonicPolynomial n k) : ℝ) =
+      2 ^ n * (((n + 2 * k - 2 : ℕ) : ℝ) / ((n + k - 2 : ℕ) : ℝ)) * ((n + k - 2).choose k : ℝ) :=
+  finrank_homogeneousHarmonic_eq_two_pow_mul_div_mul_choose hn hk
 
 /-- **[BDS10, §7], p. 18**: `h_0 = 2^m` for `m ≥ 1`. -/
 theorem dim_H_zero {n : ℕ} (hn : 0 < n) :

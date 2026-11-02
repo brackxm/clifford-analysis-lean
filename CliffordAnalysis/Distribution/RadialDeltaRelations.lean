@@ -203,6 +203,55 @@ theorem distLaplacian_iterate_delta_apply (j : ℕ) (φ : 𝓓(euclideanOpens m,
     rw [Function.iterate_succ_apply', distLaplacian_apply, ih, ← Function.iterate_succ_apply,
       Function.iterate_succ_apply']
 
+theorem coe_testCoordDeriv_iterate (j : Fin m) (s : ℕ) (φ : 𝓓(euclideanOpens m, ℝ)) :
+    ⇑((testCoordDeriv m j)^[s] φ) = (coordDeriv j)^[s] ⇑φ := by
+  induction s with
+  | zero => rfl
+  | succ s ih =>
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply', coe_testCoordDeriv, ih]
+
+/-- `⟨∂ˢⱼT, φ⟩ = (−1)ˢ⟨T, ∂ˢⱼφ⟩`. -/
+theorem distCoordDeriv_iterate_apply (j : Fin m) (s : ℕ) (T : 𝓓(euclideanOpens m, ℝ) →ₗ[ℝ] ℝ)
+    (φ : 𝓓(euclideanOpens m, ℝ)) :
+    (distCoordDeriv m j)^[s] T φ = (-1) ^ s * T ((testCoordDeriv m j)^[s] φ) := by
+  induction s generalizing φ with
+  | zero => simp
+  | succ s ih =>
+    rw [Function.iterate_succ_apply', distCoordDeriv_apply, ih, ← Function.iterate_succ_apply,
+      pow_succ]
+    ring
+
+/-- **The cartesian derivatives of `δ`** [BSV17, §2, p. 2]: `⟨∂ˢⱼδ, φ⟩ = (−1)ˢ ∂ˢⱼφ(0)`. -/
+theorem distCoordDeriv_iterate_delta_apply (j : Fin m) (s : ℕ) (φ : 𝓓(euclideanOpens m, ℝ)) :
+    (distCoordDeriv m j)^[s] (deltaLinear m) φ = (-1) ^ s * (coordDeriv j)^[s] ⇑φ 0 := by
+  rw [distCoordDeriv_iterate_apply, ← coe_testCoordDeriv_iterate]
+  rfl
+
+/-- `r²φ = ∑ₖ xₖ(xₖφ)` on test functions. -/
+theorem testNormSqMul_eq_sum (φ : 𝓓(euclideanOpens m, ℝ)) :
+    testNormSqMul m φ = ∑ k, testCoordMul m k (testCoordMul m k φ) := by
+  ext y
+  rw [coe_testNormSqMul]
+  simp [coe_testCoordMul, normSqMul]
+
+/-- **`r²δ = 0`** [BSV17, proof of Proposition 1, p. 4]. -/
+theorem distNormSqMul_delta : distNormSqMul m (deltaLinear m) = 0 := by
+  ext φ
+  change ⇑(testNormSqMul m φ) 0 = 0
+  rw [coe_testNormSqMul]
+  simp [normSqMul]
+
+/-- **`r²∂ⱼδ = 0`** [BSV17, proof of Proposition 1, p. 4]. -/
+theorem distNormSqMul_coordDeriv_delta (j : Fin m) :
+    distNormSqMul m (distCoordDeriv m j (deltaLinear m)) = 0 := by
+  ext φ
+  rw [distNormSqMul_apply, distCoordDeriv_apply, LinearMap.zero_apply, neg_eq_zero]
+  change ⇑(testCoordDeriv m j (testNormSqMul m φ)) 0 = 0
+  rw [testNormSqMul_eq_sum, map_sum, FunLike.coe_sum, Finset.sum_apply]
+  refine Finset.sum_eq_zero fun k _ => ?_
+  rw [coe_testCoordDeriv, coe_testCoordMul, coordDeriv_coord_mul (testCoordMul m k φ).contDiff]
+  simp [coe_testCoordMul]
+
 /-- **`E Δʲδ = −(m + 2j) Δʲδ`**: `Δʲδ` is homogeneous of degree `−m − 2j`. -/
 theorem distEuler_laplacian_iterate_delta (j : ℕ) :
     distEuler m ((distLaplacian m)^[j] (deltaLinear m)) =
@@ -566,6 +615,284 @@ theorem coordSq_pow_dirac_pow_delta {k l : ℕ} (hl : l ≤ k) :
   rw [Nat.add_sub_cancel_left]
   linear_combination ((∏ i ∈ Finset.range l, (2 * ((l + n : ℕ) : ℝ) - 2 * i)) *
     ∏ i ∈ Finset.range l, ((m : ℝ) + 2 * ((l + n : ℕ) : ℝ) - 2 - 2 * i)) * hs
+
+/-! ### The identities (ii)–(iv) before [BSV17, Proposition 3] -/
+
+/-- `∂ⱼΔφ = Δ∂ⱼφ` on test functions. -/
+theorem testCoordDeriv_testLaplacian (j : Fin m) (φ : 𝓓(euclideanOpens m, ℝ)) :
+    testCoordDeriv m j (testLaplacian m φ) = testLaplacian m (testCoordDeriv m j φ) := by
+  ext y
+  rw [coe_testCoordDeriv, coe_testLaplacian, coe_testLaplacian, coe_testCoordDeriv,
+    coordDeriv_hessianTrace φ.contDiff]
+
+/-- `∂ᵢ∂ⱼφ = ∂ⱼ∂ᵢφ` on test functions. -/
+theorem testCoordDeriv_comm (i j : Fin m) (φ : 𝓓(euclideanOpens m, ℝ)) :
+    testCoordDeriv m i (testCoordDeriv m j φ) = testCoordDeriv m j (testCoordDeriv m i φ) := by
+  ext y
+  rw [coe_testCoordDeriv, coe_testCoordDeriv, coe_testCoordDeriv, coe_testCoordDeriv,
+    coordDeriv_comm φ.contDiff]
+
+/-- `Δ(xⱼφ) = xⱼΔφ + 2∂ⱼφ` on test functions. -/
+theorem testLaplacian_testCoordMul (j : Fin m) (φ : 𝓓(euclideanOpens m, ℝ)) :
+    testLaplacian m (testCoordMul m j φ) =
+      testCoordMul m j (testLaplacian m φ) + (2 : ℝ) • testCoordDeriv m j φ := by
+  ext y
+  have h := congrFun (hessianTrace_coord_mul φ.contDiff j) y
+  simp only [coe_testLaplacian, coe_testCoordMul] at h ⊢
+  rw [h]
+  simp [coe_testCoordMul, coe_testLaplacian, coe_testCoordDeriv]
+
+/-- `∂ⱼ(xᵢφ) = xᵢ∂ⱼφ + δᵢⱼφ` on test functions. -/
+theorem testCoordDeriv_testCoordMul (i j : Fin m) (φ : 𝓓(euclideanOpens m, ℝ)) :
+    testCoordDeriv m j (testCoordMul m i φ) =
+      testCoordMul m i (testCoordDeriv m j φ) + if i = j then φ else 0 := by
+  ext y
+  have h := congrFun (coordDeriv_coord_mul φ.contDiff j i) y
+  rw [coe_testCoordDeriv, coe_testCoordMul, h]
+  by_cases hij : i = j <;> simp [hij, coe_testCoordMul, coe_testCoordDeriv, add_comm]
+
+/-- `∂ⱼ(r²φ) = r²∂ⱼφ + 2xⱼφ` on test functions. -/
+theorem testCoordDeriv_testNormSqMul (j : Fin m) (φ : 𝓓(euclideanOpens m, ℝ)) :
+    testCoordDeriv m j (testNormSqMul m φ) =
+      testNormSqMul m (testCoordDeriv m j φ) + (2 : ℝ) • testCoordMul m j φ := by
+  have hs : ∀ ψ : 𝓓(euclideanOpens m, ℝ),
+      ∑ x, testCoordMul m x (if x = j then ψ else 0) = testCoordMul m j ψ := fun ψ => by
+    rw [Finset.sum_eq_single j (fun b _ hb => by simp [hb]) (by simp)]
+    simp
+  rw [testNormSqMul_eq_sum, testNormSqMul_eq_sum, map_sum]
+  simp only [testCoordDeriv_testCoordMul, map_add, Finset.sum_add_distrib]
+  simp [hs, Finset.sum_ite_eq', two_smul, add_assoc]
+
+/-- `Δ∂ⱼT = ∂ⱼΔT`. -/
+theorem distLaplacian_distCoordDeriv (j : Fin m) (T : 𝓓(euclideanOpens m, ℝ) →ₗ[ℝ] ℝ) :
+    distLaplacian m (distCoordDeriv m j T) = distCoordDeriv m j (distLaplacian m T) := by
+  ext φ
+  rw [distLaplacian_apply, distCoordDeriv_apply, distCoordDeriv_apply, distLaplacian_apply,
+    testCoordDeriv_testLaplacian]
+
+/-- `Δⁿ∂ⱼT = ∂ⱼΔⁿT`. -/
+theorem distLaplacian_iterate_distCoordDeriv (j : Fin m) (n : ℕ)
+    (T : 𝓓(euclideanOpens m, ℝ) →ₗ[ℝ] ℝ) :
+    (distLaplacian m)^[n] (distCoordDeriv m j T) = distCoordDeriv m j ((distLaplacian m)^[n] T) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', ih, distLaplacian_distCoordDeriv, Function.iterate_succ_apply']
+
+/-- `∂ᵢ∂ⱼT = ∂ⱼ∂ᵢT`. -/
+theorem distCoordDeriv_comm (i j : Fin m) (T : 𝓓(euclideanOpens m, ℝ) →ₗ[ℝ] ℝ) :
+    distCoordDeriv m i (distCoordDeriv m j T) = distCoordDeriv m j (distCoordDeriv m i T) := by
+  ext φ
+  simp only [distCoordDeriv_apply, neg_neg, testCoordDeriv_comm j i φ]
+
+/-- `xⱼΔT = Δ(xⱼT) − 2∂ⱼT`. -/
+theorem distCoordMul_distLaplacian (j : Fin m) (T : 𝓓(euclideanOpens m, ℝ) →ₗ[ℝ] ℝ) :
+    distCoordMul m j (distLaplacian m T) =
+      distLaplacian m (distCoordMul m j T) - (2 : ℝ) • distCoordDeriv m j T := by
+  ext φ
+  simp only [LinearMap.sub_apply, LinearMap.smul_apply, distCoordMul_apply, distLaplacian_apply,
+    distCoordDeriv_apply, testLaplacian_testCoordMul, map_add, map_smul, smul_eq_mul]
+  ring
+
+/-- `r²∂ⱼT = ∂ⱼ(r²T) − 2xⱼT`. -/
+theorem distNormSqMul_distCoordDeriv (j : Fin m) (T : 𝓓(euclideanOpens m, ℝ) →ₗ[ℝ] ℝ) :
+    distNormSqMul m (distCoordDeriv m j T) =
+      distCoordDeriv m j (distNormSqMul m T) - (2 : ℝ) • distCoordMul m j T := by
+  ext φ
+  simp only [LinearMap.sub_apply, LinearMap.smul_apply, distNormSqMul_apply, distCoordDeriv_apply,
+    distCoordMul_apply, testCoordDeriv_testNormSqMul, map_add, map_smul, smul_eq_mul]
+  ring
+
+/-- `xᵢ∂ⱼT = ∂ⱼ(xᵢT)` for `i ≠ j`. -/
+theorem distCoordMul_distCoordDeriv_of_ne {i j : Fin m} (hij : i ≠ j)
+    (T : 𝓓(euclideanOpens m, ℝ) →ₗ[ℝ] ℝ) :
+    distCoordMul m i (distCoordDeriv m j T) = distCoordDeriv m j (distCoordMul m i T) := by
+  ext φ
+  simp only [distCoordMul_apply, distCoordDeriv_apply, testCoordDeriv_testCoordMul, hij,
+    ↓reduceIte, add_zero]
+
+/-- `xⱼΔᵏ⁺¹T = Δᵏ⁺¹(xⱼT) − 2(k + 1)Δᵏ∂ⱼT`. -/
+theorem distCoordMul_laplacian_iterate_succ (j : Fin m) (k : ℕ)
+    (T : 𝓓(euclideanOpens m, ℝ) →ₗ[ℝ] ℝ) :
+    distCoordMul m j ((distLaplacian m)^[k + 1] T) =
+      (distLaplacian m)^[k + 1] (distCoordMul m j T) -
+        (2 * ((k + 1 : ℕ) : ℝ)) • (distLaplacian m)^[k] (distCoordDeriv m j T) := by
+  induction k with
+  | zero => simpa using distCoordMul_distLaplacian j T
+  | succ k ih =>
+    rw [Function.iterate_succ_apply' (distLaplacian m) (k + 1), distCoordMul_distLaplacian, ih,
+      map_sub, map_smul, ← Function.iterate_succ_apply' (distLaplacian m) k (distCoordDeriv m j T),
+      ← distLaplacian_iterate_distCoordDeriv j (k + 1) T,
+      ← Function.iterate_succ_apply' (distLaplacian m) (k + 1) (distCoordMul m j T)]
+    push_cast
+    module
+
+/-- **`xⱼΔᵏ⁺¹δ = −2(k + 1)Δᵏ∂ⱼδ`**. -/
+theorem distCoordMul_laplacian_iterate_succ_delta (j : Fin m) (k : ℕ) :
+    distCoordMul m j ((distLaplacian m)^[k + 1] (deltaLinear m)) =
+      (-(2 * ((k + 1 : ℕ) : ℝ))) • (distLaplacian m)^[k] (distCoordDeriv m j (deltaLinear m)) := by
+  rw [distCoordMul_laplacian_iterate_succ, distCoordMul_delta, ← Module.End.coe_pow, map_zero,
+    zero_sub]
+  module
+
+/-- **`r²Δᵏ⁺¹∂ⱼδ = 2(k + 1)(m + 2k + 2)Δᵏ∂ⱼδ`**. -/
+theorem distNormSqMul_laplacian_iterate_succ_coordDeriv_delta (j : Fin m) (k : ℕ) :
+    distNormSqMul m ((distLaplacian m)^[k + 1] (distCoordDeriv m j (deltaLinear m))) =
+      (2 * ((k + 1 : ℕ) : ℝ) * ((m : ℝ) + 2 * ((k + 1 : ℕ) : ℝ))) •
+        (distLaplacian m)^[k] (distCoordDeriv m j (deltaLinear m)) := by
+  rw [distLaplacian_iterate_distCoordDeriv, distNormSqMul_distCoordDeriv,
+    distNormSqMul_laplacian_iterate_succ_delta, map_smul, distCoordMul_laplacian_iterate_succ_delta,
+    ← distLaplacian_iterate_distCoordDeriv, smul_smul]
+  push_cast
+  module
+
+/-- **`r^{2l}Δᵏ∂ⱼδ = (2k)(2k − 2)⋯(2k − 2l + 2)(m + 2k)(m + 2k − 2)⋯(m + 2k − 2l + 2)Δᵏ⁻ˡ∂ⱼδ`**
+for `l ≤ k + 1`; at `l = k + 1` both sides vanish. -/
+theorem distNormSqMul_iterate_laplacian_iterate_coordDeriv_delta (j : Fin m) {k l : ℕ}
+    (hl : l ≤ k + 1) :
+    (distNormSqMul m)^[l] ((distLaplacian m)^[k] (distCoordDeriv m j (deltaLinear m))) =
+      ((∏ i ∈ Finset.range l, (2 * (k : ℝ) - 2 * i)) *
+          ∏ i ∈ Finset.range l, ((m : ℝ) + 2 * k - 2 * i)) •
+        (distLaplacian m)^[k - l] (distCoordDeriv m j (deltaLinear m)) := by
+  induction l generalizing k with
+  | zero => simp
+  | succ l ih =>
+    rw [Function.iterate_succ_apply]
+    cases k with
+    | zero =>
+      rw [Function.iterate_zero_apply, distNormSqMul_coordDeriv_delta, ← Module.End.coe_pow,
+        map_zero, Finset.prod_range_succ']
+      simp
+    | succ k =>
+      rw [distNormSqMul_laplacian_iterate_succ_coordDeriv_delta, ← Module.End.coe_pow, map_smul,
+        Module.End.coe_pow, ih (by omega), smul_smul, Finset.prod_range_succ',
+        Finset.prod_range_succ', show k + 1 - (l + 1) = k - l by omega]
+      congr 1
+      have e₁ : ∀ i ∈ Finset.range l, (2 * ((k + 1 : ℕ) : ℝ) - 2 * ((i + 1 : ℕ) : ℝ)) =
+          2 * (k : ℝ) - 2 * (i : ℝ) := fun i _ => by push_cast; ring
+      have e₂ : ∀ i ∈ Finset.range l, ((m : ℝ) + 2 * ((k + 1 : ℕ) : ℝ) - 2 * ((i + 1 : ℕ) : ℝ)) =
+          (m : ℝ) + 2 * (k : ℝ) - 2 * (i : ℝ) := fun i _ => by push_cast; ring
+      rw [Finset.prod_congr rfl e₁, Finset.prod_congr rfl e₂]
+      push_cast
+      ring
+
+/-- **The identity (iii) before [BSV17, Proposition 3]**: for `l ≤ k`, with `x^{2l} = (−r²)ˡ` and
+`∂^{2k+1}δ = ∑ⱼ eⱼ(−1)ᵏΔᵏ∂ⱼδ`, in the components `j`:
+`x^{2l} ∂^{2k+1}δ = (2k)(2k − 2)⋯(2k − 2l + 2)(m + 2k)(m + 2k − 2)⋯(m + 2k − 2l + 2) ∂^{2k−2l+1}δ`. -/
+theorem coordSq_pow_dirac_pow_coordDeriv_delta {k l : ℕ} (hl : l ≤ k) (j : Fin m) :
+    ((-1 : ℝ) ^ l) • (distNormSqMul m)^[l]
+        (((-1 : ℝ) ^ k) • (distLaplacian m)^[k] (distCoordDeriv m j (deltaLinear m))) =
+      ((∏ i ∈ Finset.range l, (2 * (k : ℝ) - 2 * i)) *
+          ∏ i ∈ Finset.range l, ((m : ℝ) + 2 * k - 2 * i)) •
+        ((-1 : ℝ) ^ (k - l)) • (distLaplacian m)^[k - l] (distCoordDeriv m j (deltaLinear m)) := by
+  rw [← Module.End.coe_pow, map_smul, Module.End.coe_pow,
+    distNormSqMul_iterate_laplacian_iterate_coordDeriv_delta j (by omega : l ≤ k + 1), smul_smul,
+    smul_smul, smul_smul]
+  congr 1
+  obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le hl
+  have hs : (-1 : ℝ) ^ l * (-1) ^ (l + n) = (-1) ^ n := by
+    rw [← pow_add, show l + (l + n) = 2 * l + n by ring, pow_add, pow_mul, neg_one_sq, one_pow,
+      one_mul]
+  rw [Nat.add_sub_cancel_left]
+  linear_combination ((∏ i ∈ Finset.range l, (2 * ((l + n : ℕ) : ℝ) - 2 * i)) *
+    ∏ i ∈ Finset.range l, ((m : ℝ) + 2 * ((l + n : ℕ) : ℝ) - 2 * i)) * hs
+
+/-- **The identity (ii) before [BSV17, Proposition 3]**: for `l ≤ k`, with `x^{2l+1} =
+(−r²)ˡ x` and `∂^{2k}δ = (−1)ᵏΔᵏδ`, in the components `j`: `x^{2l+1} ∂^{2k}δ =
+(2k)(2k − 2)⋯(2k − 2l)(m + 2k − 2)(m + 2k − 4)⋯(m + 2k − 2l) ∂^{2k−2l−1}δ`; at `k = l` both sides
+vanish. -/
+theorem coordSq_pow_coordMul_dirac_pow_delta {k l : ℕ} (hl : l ≤ k) (j : Fin m) :
+    ((-1 : ℝ) ^ l) • (distNormSqMul m)^[l]
+        (distCoordMul m j (((-1 : ℝ) ^ k) • (distLaplacian m)^[k] (deltaLinear m))) =
+      ((∏ i ∈ Finset.range (l + 1), (2 * (k : ℝ) - 2 * i)) *
+          ∏ i ∈ Finset.range l, ((m : ℝ) + 2 * k - 2 - 2 * i)) •
+        ((-1 : ℝ) ^ (k - l - 1)) •
+          (distLaplacian m)^[k - l - 1] (distCoordDeriv m j (deltaLinear m)) := by
+  rw [map_smul]
+  cases k with
+  | zero =>
+    obtain rfl : l = 0 := by omega
+    simp [distCoordMul_delta]
+  | succ k =>
+    rw [distCoordMul_laplacian_iterate_succ_delta, smul_smul, ← Module.End.coe_pow, map_smul,
+      Module.End.coe_pow, distNormSqMul_iterate_laplacian_iterate_coordDeriv_delta j hl, smul_smul,
+      smul_smul, smul_smul, show k + 1 - l - 1 = k - l by omega, Finset.prod_range_succ']
+    congr 1
+    have e₁ : ∀ i ∈ Finset.range l, (2 * ((k + 1 : ℕ) : ℝ) - 2 * ((i + 1 : ℕ) : ℝ)) =
+        2 * (k : ℝ) - 2 * (i : ℝ) := fun i _ => by push_cast; ring
+    have e₂ : ∀ i ∈ Finset.range l, ((m : ℝ) + 2 * ((k + 1 : ℕ) : ℝ) - 2 - 2 * (i : ℝ)) =
+        (m : ℝ) + 2 * (k : ℝ) - 2 * (i : ℝ) := fun i _ => by push_cast; ring
+    rw [Finset.prod_congr rfl e₁, Finset.prod_congr rfl e₂]
+    set A := ∏ i ∈ Finset.range l, (2 * (k : ℝ) - 2 * i)
+    set B := ∏ i ∈ Finset.range l, ((m : ℝ) + 2 * k - 2 * i)
+    by_cases h : l ≤ k
+    · obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le h
+      have hs : (-1 : ℝ) ^ l * (-1) ^ (l + n + 1) * -1 = (-1) ^ n := by
+        rw [show l + n + 1 = 2 * l + n + 1 - l by omega]
+        rw [← pow_add, show l + (2 * l + n + 1 - l) = 2 * l + (n + 1) by omega, pow_add, pow_mul,
+          neg_one_sq, one_pow, one_mul, pow_succ]
+        ring
+      rw [Nat.add_sub_cancel_left]
+      push_cast
+      linear_combination (2 * ((l : ℝ) + n) + 2) * A * B * hs
+    · have hA : A = 0 := Finset.prod_eq_zero (i := k) (Finset.mem_range.mpr (by omega)) (by ring)
+      rw [hA]
+      ring
+
+/-- `E T = ∑ⱼ xⱼ∂ⱼT`. -/
+theorem distEuler_eq_sum (T : 𝓓(euclideanOpens m, ℝ) →ₗ[ℝ] ℝ) :
+    distEuler m T = ∑ j, distCoordMul m j (distCoordDeriv m j T) := by
+  rw [distEuler, LinearMap.sum_apply]
+  rfl
+
+/-- **The identity (iv) before [BSV17, Proposition 3]**: for `l ≤ k`, with `x^{2l+1} = (−r²)ˡ x`
+and `∂^{2k+1}δ = ∑ⱼ eⱼ(−1)ᵏΔᵏ∂ⱼδ`: `x^{2l+1} ∂^{2k+1}δ = (2k)(2k − 2)⋯(2k − 2l + 2)
+(m + 2k)(m + 2k − 2)⋯(m + 2k − 2l) ∂^{2k−2l}δ`, the scalar part `−∑ⱼ xⱼ(∂^{2k+1}δ)ⱼ`, while the
+bivector parts `xᵢ(∂^{2k+1}δ)ⱼ − xⱼ(∂^{2k+1}δ)ᵢ` vanish. -/
+theorem coordSq_pow_coordMul_dirac_pow_coordDeriv_delta {k l : ℕ} (hl : l ≤ k) :
+    ((-1 : ℝ) ^ l) • (distNormSqMul m)^[l] (-∑ j, distCoordMul m j
+        (((-1 : ℝ) ^ k) • (distLaplacian m)^[k] (distCoordDeriv m j (deltaLinear m)))) =
+      ((∏ i ∈ Finset.range l, (2 * (k : ℝ) - 2 * i)) *
+          ∏ i ∈ Finset.range (l + 1), ((m : ℝ) + 2 * k - 2 * i)) •
+        ((-1 : ℝ) ^ (k - l)) • (distLaplacian m)^[k - l] (deltaLinear m) ∧
+    ∀ i j : Fin m, i ≠ j →
+      (distNormSqMul m)^[l] (distCoordMul m i ((distLaplacian m)^[k] (distCoordDeriv m j (deltaLinear m))) -
+        distCoordMul m j ((distLaplacian m)^[k] (distCoordDeriv m i (deltaLinear m)))) = 0 := by
+  refine ⟨?_, fun i j hij => ?_⟩
+  · have hsum : -∑ j, distCoordMul m j
+        (((-1 : ℝ) ^ k) • (distLaplacian m)^[k] (distCoordDeriv m j (deltaLinear m))) =
+        (((-1 : ℝ) ^ k) * ((m : ℝ) + 2 * k)) • (distLaplacian m)^[k] (deltaLinear m) := by
+      simp_rw [map_smul, distLaplacian_iterate_distCoordDeriv]
+      rw [← Finset.smul_sum, ← distEuler_eq_sum, distEuler_laplacian_iterate_delta, smul_smul,
+        ← neg_smul]
+      congr 1
+      ring
+    rw [hsum, ← Module.End.coe_pow, map_smul, Module.End.coe_pow,
+      distNormSqMul_iterate_laplacian_iterate_delta hl, smul_smul, smul_smul, smul_smul,
+      Finset.prod_range_succ']
+    congr 1
+    have e : ∀ i ∈ Finset.range l, ((m : ℝ) + 2 * k - 2 * ((i + 1 : ℕ) : ℝ)) =
+        (m : ℝ) + 2 * k - 2 - 2 * (i : ℝ) := fun i _ => by push_cast; ring
+    rw [Finset.prod_congr rfl e]
+    obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le hl
+    have hs : (-1 : ℝ) ^ l * (-1) ^ (l + n) = (-1) ^ n := by
+      rw [← pow_add, show l + (l + n) = 2 * l + n by ring, pow_add, pow_mul, neg_one_sq, one_pow,
+        one_mul]
+    rw [Nat.add_sub_cancel_left]
+    linear_combination ((∏ i ∈ Finset.range l, (2 * ((l + n : ℕ) : ℝ) - 2 * i)) *
+      ∏ i ∈ Finset.range l, ((m : ℝ) + 2 * ((l + n : ℕ) : ℝ) - 2 - 2 * i)) *
+        ((m : ℝ) + 2 * ((l + n : ℕ) : ℝ)) * hs
+  · have h0 : distCoordMul m i ((distLaplacian m)^[k] (distCoordDeriv m j (deltaLinear m))) -
+        distCoordMul m j ((distLaplacian m)^[k] (distCoordDeriv m i (deltaLinear m))) = 0 := by
+      cases k with
+      | zero => exact coordMul_coordDeriv_delta_division.2 i j hij
+      | succ k =>
+        rw [distLaplacian_iterate_distCoordDeriv, distLaplacian_iterate_distCoordDeriv,
+          distCoordMul_distCoordDeriv_of_ne hij, distCoordMul_distCoordDeriv_of_ne hij.symm,
+          distCoordMul_laplacian_iterate_succ_delta, distCoordMul_laplacian_iterate_succ_delta,
+          map_smul, map_smul, ← distLaplacian_iterate_distCoordDeriv,
+          ← distLaplacian_iterate_distCoordDeriv, distCoordDeriv_comm j i, sub_self]
+    rw [h0, ← Module.End.coe_pow, map_zero]
 
 /-- **[BSV17, Proposition 3 (i)]**: under the iterated relations of Corollary 1, for `l ≤ k`,
 `r^{2l} ∂_r^{2k}δ = (−1)^{k+l} (m + 1)(m + 3)⋯(m + 2k − 1)(m + 2k − 2)(m + 2k − 4)⋯(m + 2k − 2l)

@@ -9,6 +9,9 @@ module
 public import CliffordAnalysis.Polynomial.FischerDirectSum
 public import CliffordAnalysis.Polynomial.HomogeneousDimension
 public import CliffordAnalysis.Scalar.FischerDirectSum
+public import CliffordAnalysis.Spherical.HarmonicPolynomialIrreducibility
+public import CliffordAnalysis.Spherical.HarmonicPolynomialInequivalence
+public import CliffordAnalysis.Spherical.UnitaryInvariantPolynomial
 public import CliffordAnalysis.Spherical.MonogenicEquivariant
 
 /-!
@@ -30,6 +33,38 @@ theorem equation_4 {n : ℕ} (hn : 0 < n) (d : ℕ) :
     iSupIndep (radialHarmonicPiece n d) ∧
       ⨆ j, radialHarmonicPiece n d j =
         MvPolynomial.homogeneousSubmodule (Fin n) ℝ d := sorry
+
+/-- **[BDS10, (4)], p. 7**, the irreducibility: every `O(m)`-invariant subspace of `H_k(ℝ^m)` is
+`0` or `H_k(ℝ^m)`; read for real-valued polynomials. -/
+theorem equation_4_irreducible {n k : ℕ} (V : Submodule ℝ (MvPolynomial (Fin n) ℝ))
+    (hV : V ≤ scalarHarmonicSubmodule n k)
+    (hA : ∀ (A : Matrix.orthogonalGroup (Fin n) ℝ) p, p ∈ V →
+      scalarLinearSubst (orthogonalMatrix A) p ∈ V) :
+    V = ⊥ ∨ V = scalarHarmonicSubmodule n k := sorry
+
+/-- **[BDS10, (4)], p. 7**, the inequivalence: for `k ≠ l`, a linear map `H_k(ℝ^m) → H_l(ℝ^m)`
+commuting with `O(m)` is zero; read for real-valued polynomials. -/
+theorem equation_4_inequivalent {n k l : ℕ} (hkl : k ≠ l)
+    (T : MvPolynomial (Fin n) ℝ →ₗ[ℝ] MvPolynomial (Fin n) ℝ)
+    (hT : ∀ p ∈ scalarHarmonicSubmodule n k, T p ∈ scalarHarmonicSubmodule n l)
+    (hA : ∀ (A : Matrix.orthogonalGroup (Fin n) ℝ) p, p ∈ scalarHarmonicSubmodule n k →
+      T (scalarLinearSubst (orthogonalMatrix A) p) = scalarLinearSubst (orthogonalMatrix A) (T p)) :
+    ∀ p ∈ scalarHarmonicSubmodule n k, T p = 0 := sorry
+
+/-- **[BDS10, §3], p. 7**: for `n ≥ 1`, the polynomials on `ℝ^{2n}` invariant under
+`O_J(2n) = {G ∈ O(2n) : GJ = JG} ≅ U(n)`, `J = [[0, 1ₙ], [−1ₙ, 0]]`, have the basis
+`1, r², r⁴, …`; read for real-valued polynomials. -/
+theorem section_3_unitary_invariant {n : ℕ} (hn : 1 ≤ n) (p : MvPolynomial (Fin (2 * n)) ℝ) :
+    (∀ A : Matrix.orthogonalGroup (Fin (2 * n)) ℝ,
+        (A : Matrix (Fin (2 * n)) (Fin (2 * n)) ℝ) *
+            Matrix.of (fun i j : Fin (2 * n) =>
+              if (j : ℕ) = i + n then (1 : ℝ) else if (i : ℕ) = j + n then -1 else 0) =
+          Matrix.of (fun i j : Fin (2 * n) =>
+              if (j : ℕ) = i + n then (1 : ℝ) else if (i : ℕ) = j + n then -1 else 0) *
+            (A : Matrix (Fin (2 * n)) (Fin (2 * n)) ℝ) →
+        scalarLinearSubst (orthogonalMatrix A) p = p) ↔
+      ∃ (N : ℕ) (c : ℕ → ℝ),
+        p = ∑ j ∈ Finset.range N, MvPolynomial.C (c j) * normSqPolynomial (2 * n) ^ j := sorry
 
 /-- **[BDS10, (6)], p. 9**, with (2), p. 2, degree by degree: for `m ≥ 1`,
 `P_k(ℝ^m; Cl_{0,m}) = ⨁_{p=0}^{k} X^p M_{k−p}(ℝ^m; Cl_{0,m})`, the pieces independent and
@@ -73,6 +108,13 @@ theorem dim_H {n : ℕ} (hn : 0 < n) (d : ℕ) :
 theorem dim_H_closedForm {n k : ℕ} (hn : 0 < n) (hk : 2 ≤ k) :
     Module.finrank ℝ (HomogeneousHarmonicPolynomial n k) =
       2 ^ n * ((n + k - 1).choose k - (n + k - 3).choose (k - 2)) := sorry
+
+/-- **[BDS10, §7], p. 18**, the second closed form: for `m ≥ 1` and `k ≥ 2`,
+`h_k = 2^m (m + 2k − 2)/(m + k − 2) C(m + k − 2, k)` (the paper's
+`2ⁿ (2n + 2k − 2)/(2n + k − 2) C(2n + k − 2, k)` on `ℝ^{2n}`). -/
+theorem dim_H_closedForm_quotient {n k : ℕ} (hn : 0 < n) (hk : 2 ≤ k) :
+    (Module.finrank ℝ (HomogeneousHarmonicPolynomial n k) : ℝ) =
+      2 ^ n * (((n + 2 * k - 2 : ℕ) : ℝ) / ((n + k - 2 : ℕ) : ℝ)) * ((n + k - 2).choose k : ℝ) := sorry
 
 /-- **[BDS10, §7], p. 18**: `h_0 = 2^m` for `m ≥ 1`. -/
 theorem dim_H_zero {n : ℕ} (hn : 0 < n) :

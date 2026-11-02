@@ -131,6 +131,42 @@ theorem div_curl_of_polynomialDirac_cliffordVectorField_eq_zero
   · rfl
   · exact (sub_eq_zero.mp (h2 j i h).symm).symm
 
+/-- **The Riesz system** [Del07, (1.3), p. 1049], in the `ℝⁿ` model: a polynomial vector field
+`∑ᵢ eᵢ Fᵢ` is monogenic iff it is divergence-free and curl-free. -/
+theorem polynomialDirac_cliffordVectorField_eq_zero_iff (F : Fin n → MvPolynomial (Fin n) ℝ) :
+    polynomialDirac (cliffordVectorField F) = 0 ↔
+      ∑ i, pderiv i (F i) = 0 ∧ ∀ i j, pderiv i (F j) = pderiv j (F i) := by
+  refine ⟨div_curl_of_polynomialDirac_cliffordVectorField_eq_zero, fun ⟨hdiv, hcurl⟩ => ?_⟩
+  set S := polynomialDirac (cliffordVectorField F) with hS
+  have hswap : S = ∑ i, ∑ j, CliffordPolynomial.tmul
+      (euclideanCliffordGenerator j * euclideanCliffordGenerator i) (pderiv i (F j)) := by
+    rw [hS, polynomialDirac_cliffordVectorField, Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    rw [hcurl]
+  have h2 : S + S = 0 := by
+    nth_rewrite 1 [hS, polynomialDirac_cliffordVectorField]
+    rw [hswap, ← Finset.sum_add_distrib]
+    have hi : ∀ i, ∑ j, CliffordPolynomial.tmul
+          (euclideanCliffordGenerator i * euclideanCliffordGenerator j) (pderiv i (F j)) +
+        ∑ j, CliffordPolynomial.tmul
+          (euclideanCliffordGenerator j * euclideanCliffordGenerator i) (pderiv i (F j)) =
+        CliffordPolynomial.tmul (-2) (pderiv i (F i)) := by
+      intro i
+      rw [← Finset.sum_add_distrib, Finset.sum_eq_single i]
+      · simp only [CliffordPolynomial.tmul]
+        rw [← TensorProduct.add_tmul, euclideanCliffordGenerator_anticommutator]
+        simp
+      · intro j _ hj
+        simp only [CliffordPolynomial.tmul]
+        rw [← TensorProduct.add_tmul, euclideanCliffordGenerator_anticommutator]
+        simp [Ne.symm hj]
+      · intro h
+        exact absurd (Finset.mem_univ i) h
+    simp only [hi, CliffordPolynomial.tmul]
+    rw [← TensorProduct.tmul_sum, hdiv, TensorProduct.tmul_zero]
+  have : (2 : ℝ) • S = 0 := by rw [two_smul, h2]
+  exact (smul_eq_zero.mp this).resolve_left two_ne_zero
+
 /-- The potential `(k + 1)⁻¹ ∑ᵢ xᵢ Fᵢ` of a field `F` homogeneous of degree `k`
 [Del07, (2.2), p. 1051], in the `ℝⁿ` model. -/
 def vectorFieldPotential (k : ℕ) (F : Fin n → MvPolynomial (Fin n) ℝ) : MvPolynomial (Fin n) ℝ :=

@@ -16,7 +16,9 @@ is constant on spheres, since `O(n)` is transitive on them (`exists_reflection_l
 so `p(x) = q(|x|)` with `q(t) = p(t e₁)`; the reflection `e₁ ↦ −e₁` makes `q` even, and an even `q`
 is a polynomial in `t²` (`exists_eq_sum_normSqPolynomial_pow`). Conversely `|x|²` is invariant.
 
-The source states it as well known for `U(n) ⊂ O(2n)`, from which the case `O(2n)` follows. Its §4
+The source states it as well known for `U(n) ⊂ O(2n)`, from which the case `O(2n)` follows; the
+`U(n)` form, through the same core for any polynomial constant on spheres
+(`exists_eq_sum_normSqPolynomial_pow_of_eval_eq`), is `Spherical/UnitaryInvariantPolynomial.lean`. Its §4
 Clifford analogue, for `Pin(m)` acting on `End(S)`-valued polynomials by `s f(ŝ⁻¹ X s) ŝ⁻¹` with
 basis `1, X, X², …`, needs a graded action read literally — a unit vector `s = ω` sends `1` to
 `ω ω = −1`; for `Spin(n)` it is `Spherical/Spin/SpinInvariantPolynomial.lean`.
@@ -116,9 +118,10 @@ theorem ι_pow_eq_parity (v : Fin n → ℝ) (b : ℕ) :
       ite_eq_right (Nat.not_even_iff_odd.mpr (odd_two_mul_add_one j)),
       show (2 * j + 1) / 2 = j by omega]
 
-/-- **The `O(n)`-invariant real polynomials are the polynomials in `|x|²`** [BDS10, §3], `n ≥ 1`. -/
-theorem exists_eq_sum_normSqPolynomial_pow (hn : n ≠ 0) {p : MvPolynomial (Fin n) ℝ}
-    (hp : OrthogonalInvariantPolynomial p) :
+/-- **A polynomial constant on every sphere is a polynomial in `|x|²`**, `n ≥ 1`: `p(y) = p(x)`
+whenever `|x| = |y|`. -/
+theorem exists_eq_sum_normSqPolynomial_pow_of_eval_eq (hn : n ≠ 0) {p : MvPolynomial (Fin n) ℝ}
+    (hp : ∀ {x y : Fin n → ℝ}, ∑ k, x k ^ 2 = ∑ k, y k ^ 2 → eval y p = eval x p) :
     ∃ (N : ℕ) (c : ℕ → ℝ), p = ∑ j ∈ Finset.range N, C (c j) * normSqPolynomial n ^ j := by
   obtain ⟨i, -⟩ : ∃ i : Fin n, i = ⟨0, Nat.pos_of_ne_zero hn⟩ := ⟨_, rfl⟩
   obtain ⟨q, hqe⟩ := exists_polynomial_eval_single i p
@@ -128,11 +131,11 @@ theorem exists_eq_sum_normSqPolynomial_pow (hn : n ≠ 0) {p : MvPolynomial (Fin
   have hodd : ∀ m, Odd m → q.coeff m = 0 := fun m hm =>
     coeff_eq_zero_of_eval_neg (ε := 1) (fun t => by
       rw [hqe, hqe, one_mul]
-      exact hp.eval_eq (by rw [hsq, hsq, neg_sq])) (by rw [hm.neg_one_pow]; norm_num)
+      exact hp (by rw [hsq, hsq, neg_sq])) (by rw [hm.neg_one_pow]; norm_num)
   refine ⟨q.natDegree + 1, fun j => q.coeff (2 * j), MvPolynomial.funext fun x => ?_⟩
   obtain ⟨r, hr⟩ : ∃ r, r = Real.sqrt (∑ k, x k ^ 2) := ⟨_, rfl⟩
   have hr2 : r ^ 2 = ∑ k, x k ^ 2 := hr ▸ Real.sq_sqrt (Finset.sum_nonneg fun k _ => sq_nonneg _)
-  rw [hp.eval_eq (x := Pi.single i r) (y := x) (by rw [hsq, hr2]), ← hqe,
+  rw [hp (x := Pi.single i r) (y := x) (by rw [hsq, hr2]), ← hqe,
     Polynomial.eval_eq_sum_range]
   simp only [map_sum, map_mul, eval_C, map_pow, eval_normSqPolynomial, ← hr2]
   have hpair : ∀ (N : ℕ) (f : ℕ → ℝ), ∑ m ∈ Finset.range (2 * N), f m =
@@ -150,6 +153,12 @@ theorem exists_eq_sum_normSqPolynomial_pow (hn : n ≠ 0) {p : MvPolynomial (Fin
   rw [hext, hpair]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [hodd (2 * j + 1) (odd_two_mul_add_one j), zero_mul, add_zero, pow_mul]
+
+/-- **The `O(n)`-invariant real polynomials are the polynomials in `|x|²`** [BDS10, §3], `n ≥ 1`. -/
+theorem exists_eq_sum_normSqPolynomial_pow (hn : n ≠ 0) {p : MvPolynomial (Fin n) ℝ}
+    (hp : OrthogonalInvariantPolynomial p) :
+    ∃ (N : ℕ) (c : ℕ → ℝ), p = ∑ j ∈ Finset.range N, C (c j) * normSqPolynomial n ^ j :=
+  exists_eq_sum_normSqPolynomial_pow_of_eval_eq hn fun hxy => hp.eval_eq hxy
 
 /-- `|x|²` is `O(n)`-invariant. -/
 theorem orthogonalInvariantPolynomial_normSqPolynomial :

@@ -248,10 +248,12 @@ abstract: >-
   the headline theorems and these statements are judged by lake comparator
   against a separate challenge, with no axiom beyond the three standard
   ones; the sources' printed errors that the library refutes are stated
-  as printed and refuted, judged the same way; the results of a source
-  not yet proved are stated with sorry in a separate library outside the
-  build target; and (k)-monogenic functions are polyharmonic, smooth and
-  real-analytic.
+  as printed and refuted, judged the same way; and (k)-monogenic functions
+  are polyharmonic, smooth and real-analytic. Since 0.1.1 every result so
+  stated is proved, among them Helgason's converse for test functions in
+  polar form, the irreducibility and inequivalence of the real harmonic
+  polynomials under O(m), and the finite-part residues and principal value
+  of Brackx-De Knock-De Schepper-Sommen.
   The build is machine-checked, warning-free, free of sorry and admit, and
   passes mathlib's environment linter with no findings. What is not
   claimed: the surface measure is mathlib's cone measure, not identified
@@ -282,8 +284,8 @@ keywords:
   - mathlib
   - formalized mathematics
   - interactive theorem proving
-version: 0.1.0
-date-released: 2026-10-30
+version: 0.1.1
+date-released: 2026-11-02
 doi: "10.5281/zenodo.22814355"
 license: Apache-2.0
 references:

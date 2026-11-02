@@ -20,6 +20,10 @@ public import CliffordAnalysis.Analysis.MaximumPrinciple
 public import CliffordAnalysis.Analysis.HarmonicConstructions
 public import CliffordAnalysis.Analysis.NewtonianPotential
 public import CliffordAnalysis.Analysis.ParametricSmooth
+public import CliffordAnalysis.Analysis.SmoothRemovableSingularity
+public import CliffordAnalysis.Analysis.ScalingDerivativeBound
+public import CliffordAnalysis.Analysis.TaylorRemainderSmooth
+public import CliffordAnalysis.Analysis.PolarTestFunction
 public import CliffordAnalysis.Analysis.HalfLinePowerResidues
 public import CliffordAnalysis.Analysis.ContinuousPartials
 public import CliffordAnalysis.Analysis.TaylorPolynomial
@@ -263,6 +267,7 @@ public import CliffordAnalysis.CK.RightEquivalence
 public import CliffordAnalysis.CK.FueterExpansion
 public import CliffordAnalysis.CK.FueterRightBasis
 public import CliffordAnalysis.CK.FueterClassical
+public import CliffordAnalysis.CK.FueterRearrangement
 public import CliffordAnalysis.CK.GeneratingFunction
 public import CliffordAnalysis.CK.PlaneWave
 public import CliffordAnalysis.CK.HarmonicScalarPart
@@ -334,6 +339,7 @@ public import CliffordAnalysis.Distribution.Dirac
 public import CliffordAnalysis.Distribution.RightDirac
 public import CliffordAnalysis.Distribution.FundamentalSolution
 public import CliffordAnalysis.Distribution.Signum
+public import CliffordAnalysis.Distribution.SignumTestConverse
 public import CliffordAnalysis.Distribution.SignumFourier
 public import CliffordAnalysis.Distribution.RadialDeltaRelations
 public import CliffordAnalysis.Spherical.Restriction
@@ -350,8 +356,11 @@ public import CliffordAnalysis.Spherical.SphereIntegral
 public import CliffordAnalysis.Spherical.RadialIntegrability
 public import CliffordAnalysis.Spherical.RadialPowerResidues
 public import CliffordAnalysis.Spherical.SphereIntegralRadialTaylor
+public import CliffordAnalysis.Spherical.SphereIntegralRadialCoordTaylor
 public import CliffordAnalysis.Spherical.FinitePartRadial
 public import CliffordAnalysis.Spherical.FinitePartRadialDirac
+public import CliffordAnalysis.Spherical.FinitePartRadialPrincipalValue
+public import CliffordAnalysis.Spherical.FinitePartResidue
 public import CliffordAnalysis.Spherical.RadialDelta
 public import CliffordAnalysis.Spherical.RadialPowerResidueLaplacian
 public import CliffordAnalysis.Spherical.SphereMomentsFactorial
@@ -397,6 +406,7 @@ public import CliffordAnalysis.Spherical.Spin.SpinFive
 public import CliffordAnalysis.Spherical.Spin.QuaternionRotation
 public import CliffordAnalysis.Spherical.Spin.SpinThree
 public import CliffordAnalysis.Spherical.InvariantPolynomial
+public import CliffordAnalysis.Spherical.UnitaryInvariantPolynomial
 public import CliffordAnalysis.Spherical.Spin.SpinInvariantPolynomial
 public import CliffordAnalysis.Spherical.BallDivergence
 public import CliffordAnalysis.Spherical.HilbertSum
@@ -931,6 +941,8 @@ public import CliffordAnalysis.Spherical.HermiteCompleteness
 public import CliffordAnalysis.Spherical.FunkHecke
 public import CliffordAnalysis.Spherical.MonogenicKernel
 public import CliffordAnalysis.Spherical.MonogenicIrreducibility
+public import CliffordAnalysis.Spherical.HarmonicPolynomialIrreducibility
+public import CliffordAnalysis.Spherical.HarmonicPolynomialInequivalence
 public import CliffordAnalysis.Spherical.MonogenicInvariantSubmodule
 public import CliffordAnalysis.Spherical.MonogenicEquivariant
 public import CliffordAnalysis.Spherical.MonogenicCommutant

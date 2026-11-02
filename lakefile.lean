@@ -32,4 +32,4 @@ lean_lib Comparator where
 -- `CliffordAnalysis/Literature/K.lean`.  Not a default target and without `warningAsError`;
 -- CI builds it so that every statement keeps elaborating.
 lean_lib Open where
-  globs := #[.submodules `Open]
+  globs := #[.andSubmodules `Open]

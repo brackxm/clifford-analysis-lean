@@ -331,13 +331,21 @@ theorem BDKS05.proposition_1_1_i : type_of% @CliffordAnalysis.BDKS05.proposition
 
 theorem BDKS05.proposition_1_1_ii : type_of% @CliffordAnalysis.BDKS05.proposition_1_1_ii := @CliffordAnalysis.BDKS05.proposition_1_1_ii
 
+theorem BDKS05.section_1_residue : type_of% @CliffordAnalysis.BDKS05.section_1_residue := @CliffordAnalysis.BDKS05.section_1_residue
+
+theorem BDKS05.section_1_normalization : type_of% @CliffordAnalysis.BDKS05.section_1_normalization := @CliffordAnalysis.BDKS05.section_1_normalization
+
 theorem BDKS05.proposition_3_3_i : type_of% @CliffordAnalysis.BDKS05.proposition_3_3_i := @CliffordAnalysis.BDKS05.proposition_3_3_i
+
+theorem BDKS05.proposition_3_3_ii : type_of% @CliffordAnalysis.BDKS05.proposition_3_3_ii := @CliffordAnalysis.BDKS05.proposition_3_3_ii
 
 theorem BDKS05.proposition_3_4_ii : type_of% @CliffordAnalysis.BDKS05.proposition_3_4_ii := @CliffordAnalysis.BDKS05.proposition_3_4_ii
 
 theorem BDKS05.proposition_3_4_i : type_of% @CliffordAnalysis.BDKS05.proposition_3_4_i := @CliffordAnalysis.BDKS05.proposition_3_4_i
 
 theorem BDKS05.proposition_3_4_iii_bivector : type_of% @CliffordAnalysis.BDKS05.proposition_3_4_iii_bivector := @CliffordAnalysis.BDKS05.proposition_3_4_iii_bivector
+
+theorem BDKS05.proposition_3_4_iii : type_of% @CliffordAnalysis.BDKS05.proposition_3_4_iii := @CliffordAnalysis.BDKS05.proposition_3_4_iii
 
 theorem BDKS05.section_4 : type_of% @CliffordAnalysis.BDKS05.section_4 := @CliffordAnalysis.BDKS05.section_4
 
@@ -352,6 +360,12 @@ theorem BDKS05.example_4_3 : type_of% @CliffordAnalysis.BDKS05.example_4_3 := @C
 theorem BDKS05.example_4_4_dirac : type_of% @CliffordAnalysis.BDKS05.example_4_4_dirac := @CliffordAnalysis.BDKS05.example_4_4_dirac
 
 theorem BDKS05.example_4_4_laplace : type_of% @CliffordAnalysis.BDKS05.example_4_4_laplace := @CliffordAnalysis.BDKS05.example_4_4_laplace
+
+theorem BDKS05.example_4_4_even : type_of% @CliffordAnalysis.BDKS05.example_4_4_even := @CliffordAnalysis.BDKS05.example_4_4_even
+
+theorem BDKS05.example_4_4_odd : type_of% @CliffordAnalysis.BDKS05.example_4_4_odd := @CliffordAnalysis.BDKS05.example_4_4_odd
+
+theorem BDKS05.example_4_5 : type_of% @CliffordAnalysis.BDKS05.example_4_5 := @CliffordAnalysis.BDKS05.example_4_5
 
 theorem BDKS05.equation_5_1 : type_of% @CliffordAnalysis.BDKS05.equation_5_1 := @CliffordAnalysis.BDKS05.equation_5_1
 
@@ -393,6 +407,12 @@ theorem BDS02.after_definition_2_printed : type_of% @CliffordAnalysis.BDS02.afte
 
 theorem BDS10.equation_4 : type_of% @CliffordAnalysis.BDS10.equation_4 := @CliffordAnalysis.BDS10.equation_4
 
+theorem BDS10.equation_4_irreducible : type_of% @CliffordAnalysis.BDS10.equation_4_irreducible := @CliffordAnalysis.BDS10.equation_4_irreducible
+
+theorem BDS10.equation_4_inequivalent : type_of% @CliffordAnalysis.BDS10.equation_4_inequivalent := @CliffordAnalysis.BDS10.equation_4_inequivalent
+
+theorem BDS10.section_3_unitary_invariant : type_of% @CliffordAnalysis.BDS10.section_3_unitary_invariant := @CliffordAnalysis.BDS10.section_3_unitary_invariant
+
 theorem BDS10.equation_6 : type_of% @CliffordAnalysis.BDS10.equation_6 := @CliffordAnalysis.BDS10.equation_6
 
 theorem BDS10.equation_7 : type_of% @CliffordAnalysis.BDS10.equation_7 := @CliffordAnalysis.BDS10.equation_7
@@ -404,6 +424,8 @@ theorem BDS10.dim_P : type_of% @CliffordAnalysis.BDS10.dim_P := @CliffordAnalysi
 theorem BDS10.dim_H : type_of% @CliffordAnalysis.BDS10.dim_H := @CliffordAnalysis.BDS10.dim_H
 
 theorem BDS10.dim_H_closedForm : type_of% @CliffordAnalysis.BDS10.dim_H_closedForm := @CliffordAnalysis.BDS10.dim_H_closedForm
+
+theorem BDS10.dim_H_closedForm_quotient : type_of% @CliffordAnalysis.BDS10.dim_H_closedForm_quotient := @CliffordAnalysis.BDS10.dim_H_closedForm_quotient
 
 theorem BDS10.dim_H_zero : type_of% @CliffordAnalysis.BDS10.dim_H_zero := @CliffordAnalysis.BDS10.dim_H_zero
 
@@ -451,7 +473,11 @@ theorem BDS82.section_33_15_printed : type_of% @CliffordAnalysis.BDS82.section_3
 
 theorem BSV17.section_2_gamma_delta : type_of% @CliffordAnalysis.BSV17.section_2_gamma_delta := @CliffordAnalysis.BSV17.section_2_gamma_delta
 
+theorem BSV17.section_2_derivatives : type_of% @CliffordAnalysis.BSV17.section_2_derivatives := @CliffordAnalysis.BSV17.section_2_derivatives
+
 theorem BSV17.section_3_euler_delta : type_of% @CliffordAnalysis.BSV17.section_3_euler_delta := @CliffordAnalysis.BSV17.section_3_euler_delta
+
+theorem BSV17.proposition_1_proof : type_of% @CliffordAnalysis.BSV17.proposition_1_proof := @CliffordAnalysis.BSV17.proposition_1_proof
 
 theorem BSV17.proposition_1_proof_normSq_laplacian : type_of% @CliffordAnalysis.BSV17.proposition_1_proof_normSq_laplacian := @CliffordAnalysis.BSV17.proposition_1_proof_normSq_laplacian
 
@@ -475,11 +501,19 @@ theorem BSV17.corollary_2_relations : type_of% @CliffordAnalysis.BSV17.corollary
 
 theorem BSV17.identity_i : type_of% @CliffordAnalysis.BSV17.identity_i := @CliffordAnalysis.BSV17.identity_i
 
+theorem BSV17.identity_ii : type_of% @CliffordAnalysis.BSV17.identity_ii := @CliffordAnalysis.BSV17.identity_ii
+
+theorem BSV17.identity_iii : type_of% @CliffordAnalysis.BSV17.identity_iii := @CliffordAnalysis.BSV17.identity_iii
+
+theorem BSV17.identity_iv : type_of% @CliffordAnalysis.BSV17.identity_iv := @CliffordAnalysis.BSV17.identity_iv
+
 theorem BSV17.proposition_3_i : type_of% @CliffordAnalysis.BSV17.proposition_3_i := @CliffordAnalysis.BSV17.proposition_3_i
 
 theorem Bra19.equation_2 : type_of% @CliffordAnalysis.Bra19.equation_2 := @CliffordAnalysis.Bra19.equation_2
 
 theorem Bra19.section_1_odd_derivatives : type_of% @CliffordAnalysis.Bra19.section_1_odd_derivatives := @CliffordAnalysis.Bra19.section_1_odd_derivatives
+
+theorem Bra19.lemma_1 : type_of% @CliffordAnalysis.Bra19.lemma_1 := @CliffordAnalysis.Bra19.lemma_1
 
 theorem Bra19.section_3_correspondence : type_of% @CliffordAnalysis.Bra19.section_3_correspondence := @CliffordAnalysis.Bra19.section_3_correspondence
 
@@ -751,9 +785,13 @@ theorem DSS92.iv_6_2_definition_6_2_2_printed : type_of% @CliffordAnalysis.DSS92
 
 theorem DSS92.iv_6_2_theorem_6_2_3_printed : type_of% @CliffordAnalysis.DSS92.iv_6_2_theorem_6_2_3_printed := @CliffordAnalysis.DSS92.iv_6_2_theorem_6_2_3_printed
 
+theorem Del07.equation_1_3 : type_of% @CliffordAnalysis.Del07.equation_1_3 := @CliffordAnalysis.Del07.equation_1_3
+
 theorem Del07.equation_1_4 : type_of% @CliffordAnalysis.Del07.equation_1_4 := @CliffordAnalysis.Del07.equation_1_4
 
 theorem Del07.equation_2_1 : type_of% @CliffordAnalysis.Del07.equation_2_1 := @CliffordAnalysis.Del07.equation_2_1
+
+theorem Del07.equation_2_1_closed_form : type_of% @CliffordAnalysis.Del07.equation_2_1_closed_form := @CliffordAnalysis.Del07.equation_2_1_closed_form
 
 theorem Del07.equation_2_2 : type_of% @CliffordAnalysis.Del07.equation_2_2 := @CliffordAnalysis.Del07.equation_2_2
 
@@ -763,7 +801,13 @@ theorem Del07.lemma_2_1_paravector : type_of% @CliffordAnalysis.Del07.lemma_2_1_
 
 theorem Del07.equation_2_3 : type_of% @CliffordAnalysis.Del07.equation_2_3 := @CliffordAnalysis.Del07.equation_2_3
 
+theorem Del07.equation_2_3_correction : type_of% @CliffordAnalysis.Del07.equation_2_3_correction := @CliffordAnalysis.Del07.equation_2_3_correction
+
+theorem Del07.equation_2_3_formula : type_of% @CliffordAnalysis.Del07.equation_2_3_formula := @CliffordAnalysis.Del07.equation_2_3_formula
+
 theorem Del07.algorithm : type_of% @CliffordAnalysis.Del07.algorithm := @CliffordAnalysis.Del07.algorithm
+
+theorem Del07.algorithm_monogenic : type_of% @CliffordAnalysis.Del07.algorithm_monogenic := @CliffordAnalysis.Del07.algorithm_monogenic
 
 theorem Del07.remark_1 : type_of% @CliffordAnalysis.Del07.remark_1 := @CliffordAnalysis.Del07.remark_1
 
@@ -778,6 +822,8 @@ theorem Del07.equation_3_6 : type_of% @CliffordAnalysis.Del07.equation_3_6 := @C
 theorem Del07.equation_3_7 : type_of% @CliffordAnalysis.Del07.equation_3_7 := @CliffordAnalysis.Del07.equation_3_7
 
 theorem Del07.lemma_3_1 : type_of% @CliffordAnalysis.Del07.lemma_3_1 := @CliffordAnalysis.Del07.lemma_3_1
+
+theorem Del07.lemma_3_1_zero : type_of% @CliffordAnalysis.Del07.lemma_3_1_zero := @CliffordAnalysis.Del07.lemma_3_1_zero
 
 theorem Del07.corollary_3_2 : type_of% @CliffordAnalysis.Del07.corollary_3_2 := @CliffordAnalysis.Del07.corollary_3_2
 
@@ -806,6 +852,8 @@ theorem Del07.remark_7_i : type_of% @CliffordAnalysis.Del07.remark_7_i := @Cliff
 theorem Del07.remark_7_ii : type_of% @CliffordAnalysis.Del07.remark_7_ii := @CliffordAnalysis.Del07.remark_7_ii
 
 theorem Del07.remark_7_iii : type_of% @CliffordAnalysis.Del07.remark_7_iii := @CliffordAnalysis.Del07.remark_7_iii
+
+theorem Del07.fueter_eq_inv_factorial_smul : type_of% @CliffordAnalysis.Del07.fueter_eq_inv_factorial_smul := @CliffordAnalysis.Del07.fueter_eq_inv_factorial_smul
 
 theorem Del07.equation_3_5_printed : type_of% @CliffordAnalysis.Del07.equation_3_5_printed := @CliffordAnalysis.Del07.equation_3_5_printed
 

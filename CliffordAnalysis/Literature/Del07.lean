@@ -7,6 +7,7 @@ module
 
 public import CliffordAnalysis.Axial.RieszPotentialIntegral
 public import CliffordAnalysis.Ball.StandardMonogenicBasis
+public import CliffordAnalysis.CK.FueterRearrangement
 public import CliffordAnalysis.CK.QuaternionicFueterBasis
 public import CliffordAnalysis.CK.SolidHarmonicLift
 public import CliffordAnalysis.CKSmooth.Quaternionic
@@ -40,11 +41,13 @@ Where the formal statement departs from the paper:
 * the exponents `α ∈ ℕᵐ` with `|α| = k` are `HomogeneousExponent m k`, and `V_α` is the CK extension
   `ckFueterMonomial 1 α` of `x^α`, the paper's (3.2);
 * everything is stated for polynomials, the paper's subject; (1.4) for polynomial fields;
-* (2.1) is stated as the equality of the three dimensions, without the closed form of
-  `N(m + 1; k + 1)`; the count (3.7) gives it as `K(m, k) + K(m, k + 1)`;
+* (2.1) is stated as the equality of the three dimensions and the closed form of
+  `N(m + 1; k + 1)`, for `m ≥ 1`; the count (3.7) gives it as `K(m, k) + K(m, k + 1)`;
 * (2.3): a lift `H̃` exists, the paper's `h̃ = x²u′` replaced by any solution of `Δₓh̃ = ∂₀U(0, x)`;
+  the paper's correction `u′` itself, unique and homogeneous of degree `k − 1`, and its lift
+  `H̃ = ∫₀^{x₀} U(t, x) dt − x²u′` are stated apart;
   the formula itself is not stated;
-* Lemma 3.1 is stated in degree `k + 1` (in degree `0` it is the single `u₀ = 1`); Theorems 3.4–3.5
+* Lemma 3.1 is stated in degree `k + 1` and, separately, in degree `0`, the single `u₀ = 1`; Theorems 3.4–3.5
   for `m ≥ 1`;
 * the sums in (3.4)–(3.6) run to `l ≤ k` rather than `l ≤ [|α|/2]`, the extra terms vanishing;
   (3.5) prints `x^{2l+1}`, the paravector power, where `x₀^{2l+1}` is meant;
@@ -60,9 +63,8 @@ Where the formal statement departs from the paper:
 * Remark 7's normalizing factors are corrected: `√(2k + m + 3)` in (i), `1/√(k + 1)` in (ii) and
   (iii), for the printed `√(2k + m + 1)` and `√((2k + m + 1)/(k + 1))`; "orthonormal basis" is a
   basis of the real vector space, orthonormal for the real part of `(f, g)_B = ∫_B f̄ g`;
-* not restated: (1.3), of which only `⟹` is proved
-  (`div_curl_of_polynomialDirac_cliffordVectorField_eq_zero`); (1.5)–(1.6) and (3.1), quoted from
-  the paper's references; and `F_α = V_α/α!`, p. 1055.
+* `F_α = V_α/α!`, p. 1055, sums over the distinct rearrangements of the word of `α`;
+* not restated: (1.5)–(1.6) and (3.1), quoted from the paper's references.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
 its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
@@ -81,6 +83,13 @@ namespace CliffordAnalysis.Del07
 
 /-! ### §1–§2 -/
 
+/-- **[Del07, (1.3)], p. 1049**: a vector field `F = ∑ᵢ eᵢ Fᵢ`, `F⃗ = (F₀, F₁, …, F_m)`, is
+monogenic, `∂ₓF = 0`, iff `div F⃗ = 0` and `curl F⃗ = 0`. -/
+theorem equation_1_3 {m : ℕ} (F : Fin (m + 1) → MvPolynomial (Fin (m + 1)) ℝ) :
+    polynomialDirac (cliffordVectorField F) = 0 ↔
+      ∑ i, pderiv i (F i) = 0 ∧ ∀ i j, pderiv i (F j) = pderiv j (F i) :=
+  polynomialDirac_cliffordVectorField_eq_zero_iff F
+
 /-- **[Del07, (1.4)], p. 1049**: a field `F⃗ = (F₀, F₁, …, F_m)` solves the Riesz system,
 `div F⃗ = 0` and `curl F⃗ = 0`, iff its paravector `F₀ + e₀ ∑ⱼ ēⱼ Fⱼ` is monogenic. -/
 theorem equation_1_4 {n : ℕ} (F : Option (Fin n) → MvPolynomial (Option (Fin n)) ℝ) :
@@ -96,6 +105,14 @@ theorem equation_2_1 (m k : ℕ) :
         Module.finrank ℝ (euclideanParavectorMonogenicSubmodule m k) :=
   ⟨(scalarHarmonicEquivVectorMonogenic (m + 1) k).finrank_eq,
     (vectorEquivParavectorMonogenic m k).finrank_eq⟩
+
+/-- **[Del07, (2.1)], p. 1051**, the closed form: for `m ≥ 1`,
+`N(m + 1; k + 1) = dim H(R^{m+1}; k + 1) = (m + 2k + 1)(m + k − 1)!/((m − 1)!(k + 1)!)`. -/
+theorem equation_2_1_closed_form {m : ℕ} (hm : 1 ≤ m) (k : ℕ) :
+    (Module.finrank ℝ (scalarHarmonicSubmodule (m + 1) (k + 1)) : ℝ) =
+      ((m + 2 * k + 1 : ℕ) * (m + k - 1).factorial : ℝ) /
+        ((m - 1).factorial * (k + 1).factorial : ℝ) :=
+  finrank_scalarHarmonic_succ_eq_factorial hm k
 
 /-- **[Del07, (2.2)], p. 1051**: for `P = ∑ᵢ eᵢ Pᵢ ∈ M⁺(R^{m+1}; R_{0,m+1}; k)`,
 `H = (k + 1)⁻¹ ∑ᵢ xᵢ Pᵢ` is a solid harmonic of degree `k + 1` with `∂ₓ H = P`. -/
@@ -129,6 +146,33 @@ theorem equation_2_3 {n k : ℕ} (hn : 1 ≤ n) {U : MvPolynomial (Option (Fin n
     ∃ H ∈ solidHarmonicSubmodule n (k + 1), pderiv none H = U :=
   exists_pderiv_none_eq_of_mem_solidHarmonicSubmodule hn hU
 
+/-- **[Del07, (2.3)], p. 1052**, the correction `h̃_{k+1}`: for `m ≥ 1` and `U_k ∈ H(R^{m+1}; k)`,
+there is a unique real homogeneous polynomial `u′_{k−1}` of degree `k − 1` in `R^m` with
+`Δₓ(x² u′_{k−1}) = ∂₀U_k(0, x)`, `x² = −|x|²`; for `k = 0` it is `u′ = 0`. -/
+theorem equation_2_3_correction {n k : ℕ} (hn : 1 ≤ n) {U : MvPolynomial (Option (Fin n)) ℝ}
+    (hU : U ∈ solidHarmonicSubmodule n k) :
+    ∃! u : MvPolynomial (Fin n) ℝ, u.IsHomogeneous (k - 1) ∧
+      scalarLaplacian (-(∑ j, X j ^ 2) * u) =
+        aeval (fun v : Option (Fin n) => Option.elim v (0 : MvPolynomial (Fin n) ℝ) X)
+          (pderiv none U) :=
+  existsUnique_scalarLaplacian_neg_mul_eq_pderiv_none hn hU
+
+/-- **[Del07, (2.3)], p. 1052**: for `U_k ∈ H(R^{m+1}; k)` and `h̃_{k+1} = x² u′_{k−1}` as in
+`equation_2_3_correction`, `H̃_{k+1}(x) = ∫₀^{x₀} U_k(t, x) dt − h̃_{k+1}(x)` is a solid harmonic
+of degree `k + 1` with `∂₀H̃_{k+1} = U_k`. -/
+theorem equation_2_3_formula {n k : ℕ} {U : MvPolynomial (Option (Fin n)) ℝ}
+    (hU : U ∈ solidHarmonicSubmodule n k) {u : MvPolynomial (Fin n) ℝ}
+    (hu : u.IsHomogeneous (k - 1))
+    (hΔ : scalarLaplacian (-(∑ j, X j ^ 2) * u) =
+      aeval (fun v : Option (Fin n) => Option.elim v (0 : MvPolynomial (Fin n) ℝ) X)
+        (pderiv none U)) :
+    ∃ H ∈ solidHarmonicSubmodule n (k + 1),
+      (∀ y : Option (Fin n) → ℝ, eval y H =
+        (∫ t in (0 : ℝ)..y none, eval (Function.update y none t) U) -
+          eval (fun j => y (some j)) (-(∑ j, X j ^ 2) * u)) ∧
+      pderiv none H = U :=
+  exists_solidHarmonic_eq_timePrimitive_sub hU hu hΔ
+
 /-- **[Del07, the algorithm, p. 1053]**: for a basis `U` of `H(R^{m+1}; k)`, lifts `Ũ` with
 `∂₀ Ũ_p = U_p` in `H(R^{m+1}; k + 1)` and a basis `W` of `H(R^m; k + 1)`, `Ũ ∪ W` is a basis of
 `H(R^{m+1}; k + 1)`. -/
@@ -142,6 +186,21 @@ theorem algorithm {n k : ℕ} {ι κ : Type*} (U : Module.Basis ι ℝ (solidHar
           (fun q => rename some (W q : MvPolynomial (Fin n) ℝ)) i :=
   ⟨solidHarmonicLiftBasis U Ũ (fun p => Subtype.ext (hŨ p)) W, fun i => by
     rw [solidHarmonicLiftBasis_apply]; rcases i with p | q <;> rfl⟩
+
+/-- **[Del07, the algorithm, p. 1053]**, its second half: for a basis `U` of `H(R^{m+1}; k)`, lifts
+`Ũ` with `∂₀ Ũ_p = U_p` in `H(R^{m+1}; k + 1)` and a basis `W` of `H(R^m; k + 1)`,
+`D̄ₓ(Ũ ∪ W)` is a basis of `M⁺(R^{m+1}; R ⊕ ē₀R_{0,m}; k)`. -/
+theorem algorithm_monogenic {n k : ℕ} {ι κ : Type*}
+    (U : Module.Basis ι ℝ (solidHarmonicSubmodule n k))
+    (Ũ : ι → solidHarmonicSubmodule n (k + 1))
+    (hŨ : ∀ p, pderiv none (Ũ p : MvPolynomial (Option (Fin n)) ℝ) = U p)
+    (W : Module.Basis κ ℝ (scalarHarmonicSubmodule n (k + 1))) :
+    ∃ b : Module.Basis (ι ⊕ κ) ℝ (paravectorMonogenicSubmodule n k),
+      ∀ i, (b i : CKPolynomial n) = ckConjugateDirac (CKPolynomial.ofMvPolynomial
+        (Sum.elim (fun p => (Ũ p : MvPolynomial (Option (Fin n)) ℝ))
+          (fun q => rename some (W q : MvPolynomial (Fin n) ℝ)) i)) :=
+  ⟨paravectorMonogenicLiftBasis U Ũ (fun p => Subtype.ext (hŨ p)) W,
+    paravectorMonogenicLiftBasis_apply _ _ _ _⟩
 
 /-- **[Del07, §2, Remark 1], pp. 1053–1054**: for `k ≥ 1`, `W(2; k) = {Re zᵏ, Im zᵏ}`,
 `z = x₁ + i x₂`, is a basis of `H(R²; k)`. -/
@@ -207,6 +266,12 @@ theorem lemma_3_1 (n k : ℕ) :
     LinearIndependent ℝ fun β : HomogeneousExponent n (k + 1) =>
       ckCoord ∅ (ckFueterMonomial 1 β.1) :=
   linearIndependent_ckCoord_empty_ckFueterMonomial (n := n) k
+
+/-- **[Del07, Lemma 3.1], p. 1056**, in degree `0`: the single `u₀ = 1` is linearly independent
+(the `Literature` file states the degrees `k + 1`). -/
+theorem lemma_3_1_zero (n : ℕ) :
+    LinearIndependent ℝ fun α : HomogeneousExponent n 0 => ckCoord ∅ (ckFueterMonomial 1 α.1) :=
+  linearIndependent_ckCoord_empty_ckFueterMonomial_zero
 
 /-- **[Del07, Corollary 3.2], p. 1056**: the `H̃_α`, `|α| = k`, are linearly independent. -/
 theorem corollary_3_2 (n k : ℕ) :
@@ -358,6 +423,18 @@ theorem remark_7_iii {m k : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι]
       ∀ i j, cliffordScalarCoord (m + 1) (gegenbauerInner 0 (b i) (b j)) = if i = j then 1 else 0 :=
   ⟨ballParavectorMonogenicBasis hs hON hcard, ballParavectorMonogenicBasis_apply hs hON hcard,
     cliffordScalarCoord_gegenbauerInner_ballParavectorMonogenicBasis hs hON hcard⟩
+
+/-- **[Del07, p. 1055]**: the Fueter polynomial `F_α = (1/k!) ∑_{σ ∈ S} z_{σ(l₁)} ⋯ z_{σ(l_k)}`,
+`zⱼ = xⱼ − x₀ē₀eⱼ`, of the sequence `(l₁, …, l_k)` attached to `α`, `|α| = k`, is `V_α/α!`; `S` is
+read as the distinct rearrangements of the sequence, the `s : {1, …, k} → {1, …, m}` taking each
+value `j` exactly `αⱼ` times (with all `k!` permutations the sum would be `α!` times larger). -/
+theorem fueter_eq_inv_factorial_smul {n k : ℕ} (α : HomogeneousExponent n k) :
+    ((k.factorial : ℝ)⁻¹ • ∑ s ∈ Finset.univ.filter
+        (fun s : Fin k → Fin n => ∑ i, Finsupp.single (s i) 1 = α.1),
+      (List.ofFn fun i => CKPolynomial.spatialCoordinate (s i) -
+        CKPolynomial.tmul (euclideanCliffordGenerator (s i)) (X none)).prod) =
+      (α.1.prod fun _ a => (a.factorial : ℝ))⁻¹ • ckFueterMonomial 1 α.1 :=
+  inv_factorial_smul_sum_ofFn_prod_eq α.2
 
 /-! ### Errata: the printed forms that fail -/
 

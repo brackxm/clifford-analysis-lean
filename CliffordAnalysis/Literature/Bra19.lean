@@ -6,6 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Distribution.Signum
+public import CliffordAnalysis.Distribution.SignumTestConverse
 public import CliffordAnalysis.Spherical.RadialPowerResidueLaplacianIterate
 
 /-!
@@ -49,9 +50,11 @@ Where the formal statement departs from the paper:
 * in Example 1, `δ^∨` is `toSignum` of `δ`, not the signumdistribution induced by the spherical
   representation `Σ⁰[Ξ(r, ω)]|_{r=0}` of `δ`, which by Proposition 1 it equals in the paper; (8)
   is stated with `⟨δ, φ⟩ = φ(0)` written out;
-* not restated: Lemma 1 (p. 2), of which the library has the direction from `D(ℝ^m)` to `V` only
-  (`sphericalTest_even`, `exists_isHomogeneous_iteratedDeriv_sphericalTest`), the converse,
-  which the paper takes from Helgason, not being proved; the formulas (1) and (3)–(5) and the
+* Lemma 1 (p. 2): the direction from `D(ℝ^m)` to `V` is `sphericalTest_even` and
+  `exists_isHomogeneous_iteratedDeriv_sphericalTest`, stated for all `v ∈ ℝ^m`; the converse,
+  which the paper takes from Helgason, is `lemma_1`, a test function on `ℝ × S^{m−1}` read as a
+  smooth function on `ℝ × ℝ^m` taken on the Euclidean sphere `|ω| = 1`;
+* not restated: the formulas (1) and (3)–(5) and the
   spherical representations of §1; and §§4–8: Definitions 1–12, Propositions 2–4, Examples 2–5,
   Remarks 1–12 and the formulas (9)–(13), on the radial and angular derivatives and products of
   distributions and signumdistributions, none of which the library builds.
@@ -84,6 +87,23 @@ theorem section_1_odd_derivatives {m : ℕ} (φ : 𝓓(euclideanOpens m, ℝ)) (
       (fun r => ((sphereMeasure m).real Set.univ)⁻¹ * sphereIntegralRadial m φ r) 0 = 0 := by
   rw [iteratedDeriv_const_mul_field,
     iteratedDeriv_sphereIntegralRadial_zero_of_odd φ.contDiff (odd_two_mul_add_one l), mul_zero]
+
+/-- **[Bra19, Lemma 1], p. 2**, the direction from `V` to `D(ℝ^m)`, after Helgason: every
+`φ(r, ω) ∈ D(ℝ × S^{m−1})` that is even, `φ(−r, −ω) = φ(r, ω)`, and has
+`{∂_rⁿφ(r, ω)}|_{r=0}` a homogeneous polynomial of degree `n` in `(ω₁, …, ω_m)` for every
+`n ∈ ℕ` is `φ̃(r, ω) = φ(rω)` for a test function `φ(x) ∈ D(ℝ^m)`; `S^{m−1}` is the Euclidean
+unit sphere `|ω| = 1`. -/
+theorem lemma_1 {m : ℕ} {ψ : ℝ × EuclideanPoint m → ℝ}
+    (hψ : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ψ)
+    (hsupp : ∃ R : ℝ, ∀ (r : ℝ) (w : EuclideanPoint m), euclideanNorm w = 1 → R < |r| →
+      ψ (r, w) = 0)
+    (heven : ∀ (r : ℝ) (w : EuclideanPoint m), euclideanNorm w = 1 → ψ (-r, -w) = ψ (r, w))
+    (hhom : ∀ n : ℕ, ∃ P : MvPolynomial (Fin m) ℝ, P.IsHomogeneous n ∧
+      ∀ w : EuclideanPoint m, euclideanNorm w = 1 →
+        iteratedDeriv n (fun r : ℝ => ψ (r, w)) 0 = MvPolynomial.eval w P) :
+    ∃ φ : EuclideanPoint m → ℝ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ ∧ HasCompactSupport φ ∧
+      ∀ (r : ℝ) (w : EuclideanPoint m), euclideanNorm w = 1 → φ (r • w) = ψ (r, w) :=
+  exists_contDiff_hasCompactSupport_smul_eq_of_isHomogeneous hψ hsupp heven hhom
 
 /-! ### §3: signumdistributions -/
 

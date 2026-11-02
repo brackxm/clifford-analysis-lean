@@ -60,13 +60,19 @@ Where the formal statement departs from the paper:
   `xⱼ∂ₖδ = −δⱼₖδ`, which the components of `∂δ` satisfy; its consistency check with
   `∂_ω(ω) = 1 − m` is not restated;
 * `Γδ = 0` is stated through its components: `(xⱼ∂ₖ − xₖ∂ⱼ)δ = 0` for `j < k`;
-* `∂^{2k}δ` is written `(−1)ᵏΔᵏδ` (`∂² = −Δ`) and `x^{2l}` as `(−1)ˡ r^{2l}` (`x² = −r²`);
+* `∂^{2k}δ` is written `(−1)ᵏΔᵏδ` (`∂² = −Δ`) and `x^{2l}` as `(−1)ˡ r^{2l}` (`x² = −r²`); the
+  Clifford-valued distributions of the identities (ii)–(iv) before Proposition 3 are stated through
+  their components, with `x^{2l+1} = (−1)ˡr^{2l}x`, `∂^{2k+1}δ = ∑ⱼ eⱼ(−1)ᵏΔᵏ∂ⱼδ`, the product of the
+  vectors `x` and `∑ⱼ eⱼSⱼ` having the scalar part `−∑ⱼ xⱼSⱼ` and the bivector parts `xⱼSₖ − xₖSⱼ`;
 * not restated: Corollary 1 apart from its scalar formula `(−1)ᵏ∂_r^{2k}δ = …∂^{2k}δ`, that is
   `(ω∂_r)^{2k}δ`, `(ω∂_r)^{2k+1}δ` and the formulas for `(ω∂_r)∂^{2k}δ`, `(ω∂_r)∂^{2k+1}δ`, which
   involve multiplication by `ω`; Proposition 3 (ii)–(iv), with odd powers of `r` or `∂_r`, which
-  are signumdistributions (§7); the identities (ii)–(iv) before it, ordinary distributions, in
-  `Open/BSV17.lean`; the computations `r²δ = 0`, `r²∂ⱼδ = 0` inside the proof of
-  Proposition 1, in `Open/BSV17.lean`; §1 and §2 apart from `Eδ = −mδ` and `Γδ = 0`; and §§4–9: the Hilbert transform
+  are signumdistributions (§7) — the signumdistributions of `Distribution/Signum.lean` are
+  functionals on `ωD(ℝ^m)` and do not give `rT`, `ωT` or `∂_r` of a (signum)distribution; the
+  invariances `δ(Ax) = δ(x)`, `A ∈ SO(m)`, `δ(−x) = δ(x)` and `δ(ax) = |a|^{−m}δ(x)` of §1, which need
+  the composition of a distribution with a linear map; `∂_ωδ = 0` and `Δ*δ = 0` of §3, which need
+  the angular operators on distributions; the rest of §1, and §2 apart from `Eδ = −mδ`, `Γδ = 0` and the cartesian derivatives of `δ`;
+  and §§4–9: the Hilbert transform
   approach to `∂_rδ`, the physics approach of §5, the spherical representation of a distribution,
   the signumdistributions and their calculus, none of which the library builds for [BSV17].
 
@@ -92,12 +98,24 @@ theorem section_2_gamma_delta {m : ℕ} (j k : Fin m) (hjk : j < k) :
       distCoordMul m k (distCoordDeriv m j (deltaLinear m)) = 0 :=
   coordMul_coordDeriv_delta_division.2 j k hjk.ne
 
+/-- **[BSV17, §2], p. 2**: the cartesian derivatives of `δ`,
+`⟨∂ˢ_{xⱼ}δ, φ⟩ = (−1)ˢ⟨δ, ∂ˢ_{xⱼ}φ⟩ = (−1)ˢ{∂ˢ_{xⱼ}φ(x)}|_{x=0}`. -/
+theorem section_2_derivatives {m : ℕ} (j : Fin m) (s : ℕ) (φ : 𝓓(euclideanOpens m, ℝ)) :
+    (distCoordDeriv m j)^[s] (deltaLinear m) φ = (-1) ^ s * (coordDeriv j)^[s] ⇑φ 0 :=
+  distCoordDeriv_iterate_delta_apply j s φ
+
 /-! ### §3: the delta distribution in spherical coordinates -/
 
 /-- **[BSV17, §3], p. 3**: the basic formula `Eδ(x) = (r∂_r)δ(x) = (−m)δ(x)`. -/
 theorem section_3_euler_delta {m : ℕ} :
     distEuler m (deltaLinear m) = (-(m : ℝ)) • deltaLinear m :=
   distEuler_delta
+
+/-- **[BSV17, proof of Proposition 1], p. 4**: `r²δ = 0` and `r²∂ⱼδ = 0`. -/
+theorem proposition_1_proof {m : ℕ} :
+    distNormSqMul m (deltaLinear m) = 0 ∧
+      ∀ j : Fin m, distNormSqMul m (distCoordDeriv m j (deltaLinear m)) = 0 :=
+  ⟨distNormSqMul_delta, distNormSqMul_coordDeriv_delta⟩
 
 /-- **[BSV17, proof of Proposition 1], p. 4**:
 `r²Δδ = (x₁² + ⋯ + x_m²)(∂²_{x₁} + ⋯ + ∂²_{x_m})δ = 2mδ`. -/
@@ -228,6 +246,43 @@ theorem identity_i {m k l : ℕ} (hl : l ≤ k) :
           ∏ i ∈ Finset.range l, ((m : ℝ) + 2 * k - 2 - 2 * i)) •
         ((-1 : ℝ) ^ (k - l)) • (distLaplacian m)^[k - l] (deltaLinear m) :=
   coordSq_pow_dirac_pow_delta hl
+
+/-- **[BSV17, §3, the identity (ii) before Proposition 3], p. 6**: with `k ≥ l`,
+`x^{2l+1} ∂^{2k}δ(x) = (2k)(2k − 2)⋯(2k − 2l)(m + 2k − 2)(m + 2k − 4)⋯(m + 2k − 2l)
+∂^{2k−2l−1}δ(x)`, in the components `j`; for `k = l` both sides vanish. -/
+theorem identity_ii {m k l : ℕ} (hl : l ≤ k) (j : Fin m) :
+    ((-1 : ℝ) ^ l) • (distNormSqMul m)^[l]
+        (distCoordMul m j (((-1 : ℝ) ^ k) • (distLaplacian m)^[k] (deltaLinear m))) =
+      ((∏ i ∈ Finset.range (l + 1), (2 * (k : ℝ) - 2 * i)) *
+          ∏ i ∈ Finset.range l, ((m : ℝ) + 2 * k - 2 - 2 * i)) •
+        ((-1 : ℝ) ^ (k - l - 1)) •
+          (distLaplacian m)^[k - l - 1] (distCoordDeriv m j (deltaLinear m)) :=
+  coordSq_pow_coordMul_dirac_pow_delta hl j
+
+/-- **[BSV17, §3, the identity (iii) before Proposition 3], p. 6**: with `k ≥ l`,
+`x^{2l} ∂^{2k+1}δ(x) = (2k)(2k − 2)⋯(2k − 2l + 2)(m + 2k)(m + 2k − 2)⋯(m + 2k − 2l + 2)
+∂^{2k−2l+1}δ(x)`, in the components `j`. -/
+theorem identity_iii {m k l : ℕ} (hl : l ≤ k) (j : Fin m) :
+    ((-1 : ℝ) ^ l) • (distNormSqMul m)^[l]
+        (((-1 : ℝ) ^ k) • (distLaplacian m)^[k] (distCoordDeriv m j (deltaLinear m))) =
+      ((∏ i ∈ Finset.range l, (2 * (k : ℝ) - 2 * i)) *
+          ∏ i ∈ Finset.range l, ((m : ℝ) + 2 * k - 2 * i)) •
+        ((-1 : ℝ) ^ (k - l)) • (distLaplacian m)^[k - l] (distCoordDeriv m j (deltaLinear m)) :=
+  coordSq_pow_dirac_pow_coordDeriv_delta hl j
+
+/-- **[BSV17, §3, the identity (iv) before Proposition 3], p. 6**: with `k ≥ l`,
+`x^{2l+1} ∂^{2k+1}δ(x) = (2k)(2k − 2)⋯(2k − 2l + 2)(m + 2k)(m + 2k − 2)⋯(m + 2k − 2l)
+∂^{2k−2l}δ(x)`: the scalar part, and the bivector parts vanish. -/
+theorem identity_iv {m k l : ℕ} (hl : l ≤ k) :
+    ((-1 : ℝ) ^ l) • (distNormSqMul m)^[l] (-∑ j, distCoordMul m j
+        (((-1 : ℝ) ^ k) • (distLaplacian m)^[k] (distCoordDeriv m j (deltaLinear m)))) =
+      ((∏ i ∈ Finset.range l, (2 * (k : ℝ) - 2 * i)) *
+          ∏ i ∈ Finset.range (l + 1), ((m : ℝ) + 2 * k - 2 * i)) •
+        ((-1 : ℝ) ^ (k - l)) • (distLaplacian m)^[k - l] (deltaLinear m) ∧
+    ∀ i j : Fin m, i ≠ j →
+      (distNormSqMul m)^[l] (distCoordMul m i ((distLaplacian m)^[k] (distCoordDeriv m j (deltaLinear m))) -
+        distCoordMul m j ((distLaplacian m)^[k] (distCoordDeriv m i (deltaLinear m)))) = 0 :=
+  coordSq_pow_coordMul_dirac_pow_coordDeriv_delta hl
 
 /-- **[BSV17, Proposition 3 (i)], p. 6**: with `k ≥ l`,
 `r^{2l} ∂_r^{2k}δ(x) = (−1)^{k+l} (1/(2^{k−l}(k − l)!)) (m + 1)(m + 3)⋯(m + 2k − 1)
