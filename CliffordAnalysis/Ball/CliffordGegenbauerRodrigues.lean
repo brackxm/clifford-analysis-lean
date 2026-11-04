@@ -49,7 +49,7 @@ variable {n : ℕ}
 def openUnitBall (n : ℕ) : Set (EuclideanPoint n) := {x | euclideanNormSq x < 1}
 
 theorem isOpen_openUnitBall : IsOpen (openUnitBall n) :=
-  isOpen_lt contDiff_euclideanNormSq.continuous continuous_const
+  isOpen_lt (contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).continuous continuous_const
 
 /-- The weight `(1 − |x|²)^β`. -/
 def rodriguesBallWeight (β : ℝ) (x : EuclideanPoint n) : ℝ := (1 - euclideanNormSq x) ^ β
@@ -92,7 +92,7 @@ theorem smoothPartial_rodriguesBallWeight_smul {x : EuclideanPoint n} (hx : x �
       simp [cliffordCoordinates_apply, map_smul]
     rw [hc]
     refine DifferentiableAt.smul_const ?_ _
-    exact ((contDiff_euclideanNormSq.differentiable (by simp) x).const_sub 1).rpow_const
+    exact (((contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).differentiable (by simp) x).const_sub 1).rpow_const
       (Or.inl hpos.ne')
   have hG : smoothPartial i
       (fun y : EuclideanPoint n => rodriguesBallWeight (β + 1) y • (1 : EuclideanCliffordAlgebra n)) x =

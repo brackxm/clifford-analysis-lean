@@ -5,10 +5,9 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Analysis.DiagonalOperator
+public import ClassicalAnalysis.DiagonalOperator
 public import CliffordAnalysis.Ball.CliffordGegenbauerCompleteness
 public import CliffordAnalysis.Polynomial.GegenbauerHermiteExpansion
-public import CliffordAnalysis.Polynomial.MonogenicDimension
 
 /-!
 # `∂`, `D_α ∂` and `∂ D_{α−1}` as operators on `L²(B(1); (1 − |x|²)^α)`
@@ -61,7 +60,7 @@ polynomial identities are those of `Polynomial/CliffordGegenbauer.lean` and
 The abstract facts on diagonal operators used here — eigenvectors
 (`mem_graph_diagonalOperator_smul_iff`), eigenvalues
 (`exists_eq_of_mem_graph_diagonalOperator_smul`), finite multiplicity and nonnegativity —
-complement `Analysis/DiagonalOperator.lean`.
+complement `ClassicalAnalysis/DiagonalOperator.lean`.
 
 ## Comparison with the source
 
@@ -91,6 +90,8 @@ open Filter Topology
 open scoped LinearPMap
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-! ## Operators given on a dense space of polynomial classes -/
 
@@ -417,12 +418,6 @@ theorem mem_graph_diracL2 (hn : 0 < n) {α : ℝ} (hα : -1 < α) (P : CliffordP
   rw [← polynomialDiracLinearMap_apply]
   exact mem_graph_polynomialOperator (diracL2_wellDefined hn hα) P
 
-/-- `D_α` sends the class of `P` to the class of `D_α P`. -/
-theorem mem_graph_gegenbauerStepL2 (hn : 0 < n) {α : ℝ} (hα : -1 < α) (P : CliffordPolynomial n) :
-    (ballRestrictL2 hn (neg_one_lt_add_one_of_neg_one_lt hα) P,
-      ballRestrictL2 hn hα (cliffordGegenbauerStep α P)) ∈ (gegenbauerStepL2 hn hα).graph :=
-  mem_graph_polynomialOperator (gegenbauerStepL2_wellDefined hn hα) P
-
 /-- **`∂` is densely defined** from `L²_α` (the polynomials are dense). -/
 theorem dense_diracL2_domain (hn : 0 < n) {α : ℝ} (hα : -1 < α) :
     Dense ((diracL2 hn hα).domain : Set (CliffordBallL2 n α)) := by
@@ -736,15 +731,6 @@ p. 303]. -/
 theorem isSelfAdjoint_gegenbauerDualOperatorL2 (hn : 0 < n) {α : ℝ} (hα : -1 < α) :
     IsSelfAdjoint (gegenbauerDualOperatorL2 hn hα) :=
   isSelfAdjoint_gegenbauerDiagonalL2 hn hα _
-
-/-- `∂ D_{α−1} C^α_s(M) = K_{α−1}(s + 1) C^α_s(M)` in `L²_α`. -/
-theorem mem_graph_gegenbauerDualOperatorL2 (hn : 0 < n) {α : ℝ} (hα : -1 < α) (s : ℕ) {k : ℕ}
-    {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) :
-    (ballRestrictL2 hn hα (cliffordGegenbauer α s M),
-      gegenbauerDiracConstant n (α - 1) k (s + 1) •
-        ballRestrictL2 hn hα (cliffordGegenbauer α s M)) ∈
-        (gegenbauerDualOperatorL2 hn hα).graph :=
-  mem_graph_gegenbauerDiagonalL2 hn hα _ s hM
 
 /-- **The point spectrum of `∂ D_{α−1}`** [DSS92, III.1.1.5, Remark (2) after Theorem 3,
 p. 303]: the eigenvalues are the `K_{α−1}(s + 1) = C(α − 1, s + 1, n, k)` with `M_k ≠ 0`. -/

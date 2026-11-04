@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.Frame
-public import CliffordAnalysis.Algebra.Frame
 
 /-!
 # Spinor-valued forms: `dx ∧ ·` and the contraction `∂_x ⌟ ·`

@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.Casimir
-public import CliffordAnalysis.Spherical.HilbertSumActions
-public import CliffordAnalysis.Spherical.LaplaceBeltramiSphere
 
 /-!
 # The generators of the `Spin(n)` actions
@@ -52,6 +50,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ} {i j : Fin n}
 

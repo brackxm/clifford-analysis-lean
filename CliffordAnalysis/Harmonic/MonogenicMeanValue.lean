@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Harmonic.PoissonRepresentation
 public import CliffordAnalysis.Spherical.MeanValue
-public import CliffordAnalysis.Smooth.Local
 
 /-!
 # The mean-value theorem for harmonic and monogenic functions

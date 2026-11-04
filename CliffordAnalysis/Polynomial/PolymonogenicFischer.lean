@@ -7,8 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.Almansi
-public import CliffordAnalysis.Polynomial.Laplacian
-public import CliffordAnalysis.Scalar.Almansi
 
 /-!
 # The polymonogenic Fischer decomposition
@@ -31,7 +29,7 @@ piece `x^t M_{d-lj-t}` into the Fischer piece `x^{lj+t} M_{d-lj-t}`
 (`map_positionMonogenicPiece`).  So each polymonogenic piece is the supremum of the Fischer pieces
 of its block (`polymonogenicPiece_eq_iSup`).  Independence of the blocks follows from independence
 of the Fischer pieces in the modular lattice of submodules (`iSupIndep.iSup_fiber`, in
-`Algebra/InternalDirectSum.lean`), and the blocks
+`ClassicalAnalysis/Algebra/InternalDirectSum.lean`), and the blocks
 together exhaust the Fischer pieces.
 
 ## The polyharmonic case
@@ -50,6 +48,8 @@ it is the biharmonic decomposition.
 noncomputable section
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-- `x^{a+b}` is `x^a ∘ x^b`, as real-linear maps (`polynomialPositionPower_add`). -/
 theorem polynomialPositionPowerLinearMap_add {n : ℕ} (a b : ℕ) :

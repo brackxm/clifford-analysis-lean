@@ -7,8 +7,6 @@ module
 
 public import CliffordAnalysis.CKSmooth.GeneralizedCKAxisSeries
 public import CliffordAnalysis.Spherical.HermiteNorm
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 /-!
 # The Bessel closed form of the generalized CK extension
@@ -253,11 +251,6 @@ theorem coordMulι_coordMulι (x : EuclideanPoint n) (w : EuclideanCliffordCoord
   rw [coordMulι_apply, coordMulι_apply, LinearEquiv.symm_apply_apply, ← mul_assoc, h,
     smul_mul_assoc, one_mul, map_smul, LinearEquiv.apply_symm_apply, sq_euclideanNorm]
 
-/-- `|x|² = euclideanSqNorm x`. -/
-theorem sq_euclideanNorm_eq_euclideanSqNorm (x : EuclideanPoint n) :
-    euclideanNorm x ^ 2 = euclideanSqNorm x :=
-  sq_euclideanNorm x
-
 /-- The even terms: `x²ᵏ g⁽²ᵏ⁾/P(2k) = (−1)ᵏ |x|^{2k} g⁽²ᵏ⁾/P(2k)`. -/
 theorem generalizedCKAxisTerm_two_mul (g : ℝ → EuclideanCliffordCoordinates n) (t : ℝ)
     (x : EuclideanPoint n) (k : ℕ) :
@@ -265,7 +258,7 @@ theorem generalizedCKAxisTerm_two_mul (g : ℝ → EuclideanCliffordCoordinates 
       (generalizedCKEvenCoeff n k * euclideanNorm x ^ (2 * k)) • iteratedDeriv (2 * k) g t := by
   rw [generalizedCKAxisTerm, ι_pow_even, smul_mul_assoc, one_mul, map_smul,
       LinearEquiv.apply_symm_apply,
-    smul_smul, generalizedCKEvenCoeff, ← sq_euclideanNorm_eq_euclideanSqNorm, pow_mul]
+    smul_smul, generalizedCKEvenCoeff, ← sq_euclideanNorm, pow_mul]
   congr 1
   rw [neg_pow]
   ring
@@ -277,7 +270,7 @@ theorem generalizedCKAxisTerm_two_mul_add_one (g : ℝ → EuclideanCliffordCoor
       ((generalizedCKOddCoeff n k * euclideanNorm x ^ (2 * k)) •
           iteratedDeriv (2 * k) (deriv g) t) := by
   rw [generalizedCKAxisTerm, ι_pow_odd, smul_mul_assoc, map_smul, ← coordMulι_apply, ← map_smul,
-    smul_smul, iteratedDeriv_succ', generalizedCKOddCoeff, ← sq_euclideanNorm_eq_euclideanSqNorm,
+    smul_smul, iteratedDeriv_succ', generalizedCKOddCoeff, ← sq_euclideanNorm,
         pow_mul]
   congr 2
   rw [neg_pow]

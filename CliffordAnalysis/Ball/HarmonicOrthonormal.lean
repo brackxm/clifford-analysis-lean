@@ -52,7 +52,7 @@ theorem cliffordScalarCoord_ι_mul_ι (a b : Fin n → ℝ) :
       CliffordAlgebra.ι (euclideanQuadraticForm n) b) = -∑ k, a k * b k := by
   have h := congrArg (cliffordScalarCoord n) (ι_mul_ι_add_ι_mul_ι a b)
   rw [map_add, cliffordScalarCoord_mul_comm (CliffordAlgebra.ι _ b), Algebra.algebraMap_eq_smul_one,
-    map_smul, cliffordScalarCoord_one, smul_eq_mul, mul_one] at h
+    map_smul, cliffordScalarCoord_one, smul_eq_mul, mul_one, dotProduct] at h
   linarith
 
 /-- `1/m` is the ball's radial factor at `α = 0`. -/

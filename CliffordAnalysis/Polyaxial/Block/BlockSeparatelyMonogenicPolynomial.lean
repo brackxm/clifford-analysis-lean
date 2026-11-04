@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polyaxial.Block.BlockSeparatelyMonogenicProfile
-public import CliffordAnalysis.Polyaxial.Block.BlockLaurentRadialConverse
 public import CliffordAnalysis.Polyaxial.Toroidal.ToroidalLaurentRadial
 public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereMonogenicKernel
 

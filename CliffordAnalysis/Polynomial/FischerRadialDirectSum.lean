@@ -6,9 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Algebra.InternalDirectSum
 public import CliffordAnalysis.Polynomial.FischerRadialOrthogonal
-public import Mathlib.LinearAlgebra.DFinsupp
 
 /-!
 # The Clifford-valued harmonic grading as an internal direct sum
@@ -34,6 +32,8 @@ open scoped BigOperators
 noncomputable section
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-- Over a finite index the `DFinsupp` sum map is the plain sum of the underlying elements. -/
 private theorem lsum_radialHarmonicCliffordPiece_eq_sum

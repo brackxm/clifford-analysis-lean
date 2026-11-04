@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.Polar
-public import CliffordAnalysis.Smooth.Laplacian
 
 /-!
 # Bounded sphere means and the right module `ML₂(∂B)`

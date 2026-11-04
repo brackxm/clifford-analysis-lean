@@ -93,11 +93,6 @@ def sphereTraceMap (n : ℕ) (ε : ℝ) : monogenicAnnulusSubmodule n ε →ₗ[
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-theorem sphereTraceMap_apply (ε : ℝ) (F : monogenicAnnulusSubmodule n ε)
-    (v : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
-    sphereTraceMap n ε F v = (F : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1))
-      (euclideanSpaceEquiv (n + 1) v) := rfl
-
 /-- The unit sphere lies in the annulus `1 − ε < |x| < 1 + ε`, `ε > 0`. -/
 theorem mem_euclideanAnnulus_of_euclideanNormSq_eq_one {ε : ℝ} (hε : 0 < ε)
     {x : EuclideanPoint (n + 1)} (hx : euclideanNormSq x = 1) :

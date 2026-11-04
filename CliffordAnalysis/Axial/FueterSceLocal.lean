@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Axial.Sommen
-public import CliffordAnalysis.Smooth.Local
 
 /-!
 # The Fueter–Sce and Sommen theorems on axially symmetric open sets
@@ -133,10 +132,10 @@ theorem SmoothCKMonogenicOnNhd.mono {F : ℝ × EuclideanPoint n → EuclideanCl
 /-- **The axially symmetric set over `U`**: the points `(x₀, x)` of `ℝ^{n+1}` with
 `(x₀, |x|²) ∈ U`, for `U` a set of the coefficient plane `(x₀, s)`. -/
 def axialDomain (n : ℕ) (U : Set (ℝ × ℝ)) : Set (ℝ × EuclideanPoint n) :=
-  {p | (p.1, euclideanSqNorm p.2) ∈ U}
+  {p | (p.1, euclideanNormSq p.2) ∈ U}
 
 theorem mem_axialDomain {U : Set (ℝ × ℝ)} {p : ℝ × EuclideanPoint n} :
-    p ∈ axialDomain n U ↔ (p.1, euclideanSqNorm p.2) ∈ U :=
+    p ∈ axialDomain n U ↔ (p.1, euclideanNormSq p.2) ∈ U :=
   Iff.rfl
 
 @[simp]
@@ -145,8 +144,8 @@ theorem axialDomain_univ : axialDomain n Set.univ = Set.univ :=
 
 /-- The map `(x₀, x) ↦ (x₀, |x|²)` to the coefficient plane is smooth. -/
 theorem contDiff_axialPoint :
-    ContDiff ℝ ∞ (fun p : ℝ × EuclideanPoint n => (p.1, euclideanSqNorm p.2)) :=
-  contDiff_fst.prodMk (contDiff_euclideanSqNorm.comp contDiff_snd)
+    ContDiff ℝ ∞ (fun p : ℝ × EuclideanPoint n => (p.1, euclideanNormSq p.2)) :=
+  contDiff_fst.prodMk (contDiff_euclideanNormSq.comp contDiff_snd)
 
 /-- `axialDomain n U` is open when `U` is. -/
 theorem isOpen_axialDomain {U : Set (ℝ × ℝ)} (hU : IsOpen U) : IsOpen (axialDomain n U) :=
@@ -155,7 +154,7 @@ theorem isOpen_axialDomain {U : Set (ℝ × ℝ)} (hU : IsOpen U) : IsOpen (axia
 /-- `axialDomain n U` is invariant under every map of `x` preserving `|x|²`, in particular under
 the rotations of `x`. -/
 theorem axialDomain_invariant {U : Set (ℝ × ℝ)} {T : EuclideanPoint n → EuclideanPoint n}
-    (hT : ∀ x, euclideanSqNorm (T x) = euclideanSqNorm x) {p : ℝ × EuclideanPoint n}
+    (hT : ∀ x, euclideanNormSq (T x) = euclideanNormSq x) {p : ℝ × EuclideanPoint n}
     (hp : p ∈ axialDomain n U) : (p.1, T p.2) ∈ axialDomain n U := by
   rw [mem_axialDomain, hT]
   exact hp
@@ -566,15 +565,15 @@ variable {U : Set (ℝ × ℝ)} {a b : ℝ × ℝ → ℝ} {lam : ℝ}
 theorem contDiffOn_ckCoordinates_smoothAxialMul (ha : ContDiffOn ℝ ∞ a U)
     (hb : ContDiffOn ℝ ∞ b U) (hQ : CliffordSmooth Q) :
     ContDiffOn ℝ ∞ (ckCoordinates (smoothAxialMul n a b Q)) (axialDomain n U) := by
-  have hmaps : Set.MapsTo (fun p : ℝ × EuclideanPoint n => (p.1, euclideanSqNorm p.2))
+  have hmaps : Set.MapsTo (fun p : ℝ × EuclideanPoint n => (p.1, euclideanNormSq p.2))
       (axialDomain n U) U := fun _ hp => hp
   have hπ := (contDiff_axialPoint (n := n)).contDiffOn (s := axialDomain n U)
   have hu : ContDiffOn ℝ ∞ (fun p : ℝ × EuclideanPoint n =>
       euclideanCliffordCoordinateEquiv n (smoothAxial n a b p)) (axialDomain n U) := by
     have hfun : (fun p : ℝ × EuclideanPoint n =>
         euclideanCliffordCoordinateEquiv n (smoothAxial n a b p)) = fun p =>
-        a (p.1, euclideanSqNorm p.2) • euclideanCliffordCoordinateEquiv n 1 +
-          b (p.1, euclideanSqNorm p.2) •
+        a (p.1, euclideanNormSq p.2) • euclideanCliffordCoordinateEquiv n 1 +
+          b (p.1, euclideanNormSq p.2) •
             cliffordCoordinates (fun y => CliffordAlgebra.ι (euclideanQuadraticForm n) y) p.2 := by
       funext p
       simp [smoothAxial, map_add, map_smul]
@@ -587,11 +586,11 @@ theorem contDiffOn_ckCoordinates_smoothAxialMul (ha : ContDiffOn ℝ ∞ a U)
 /-- Coefficients agreeing near `(x₀, |x|²)` give germ-equal functions `(a + x b) Q` near
 `(x₀, x)`. -/
 theorem smoothAxialMul_eventuallyEq_of_eventuallyEq {a' b' : ℝ × ℝ → ℝ}
-    {p : ℝ × EuclideanPoint n} (ha : a =ᶠ[𝓝 (p.1, euclideanSqNorm p.2)] a')
-    (hb : b =ᶠ[𝓝 (p.1, euclideanSqNorm p.2)] b') :
+    {p : ℝ × EuclideanPoint n} (ha : a =ᶠ[𝓝 (p.1, euclideanNormSq p.2)] a')
+    (hb : b =ᶠ[𝓝 (p.1, euclideanNormSq p.2)] b') :
     smoothAxialMul n a b Q =ᶠ[𝓝 p] smoothAxialMul n a' b' Q := by
-  have ht : Filter.Tendsto (fun p : ℝ × EuclideanPoint n => (p.1, euclideanSqNorm p.2)) (𝓝 p)
-      (𝓝 (p.1, euclideanSqNorm p.2)) :=
+  have ht : Filter.Tendsto (fun p : ℝ × EuclideanPoint n => (p.1, euclideanNormSq p.2)) (𝓝 p)
+      (𝓝 (p.1, euclideanNormSq p.2)) :=
     (contDiff_axialPoint (n := n)).continuous.tendsto p
   filter_upwards [ht.eventually ha, ht.eventually hb] with p' h1 h2
   exact smoothAxialMul_congr_apply Q h1 h2
@@ -623,7 +622,7 @@ theorem smoothCKDirac_smoothAxialMul_eqOn {ν : ℝ} (h : AxialCauchyRiemannOn �
   obtain ⟨b', hb', hbb'⟩ := exists_contDiff_eventuallyEq_of_contDiffOn hb hU hp
   rw [smoothCKDirac_congr_of_eventuallyEq (smoothAxialMul_eventuallyEq_of_eventuallyEq haa' hbb'),
     smoothCKDirac_smoothAxialMul (ha'.of_le (by simp)) (hb'.of_le (by simp)) hQ hE]
-  have hq : (p.1, euclideanSqNorm p.2) ∈ U := hp
+  have hq : (p.1, euclideanNormSq p.2) ∈ U := hp
   refine smoothAxialMul_congr_apply Q ?_ ?_
   · rw [← (axialTimeDeriv_eventuallyEq haa').eq_of_nhds, ← hbb'.eq_of_nhds,
       ← (axialRadialDeriv_eventuallyEq hbb').eq_of_nhds, h.1 _ hq]
@@ -674,7 +673,7 @@ theorem smoothCKLaplacian_iterate_smoothAxialMul_eqOn_of_axialCauchyRiemannOn {c
         (fun q => (∏ t ∈ Finset.range j, 2 * ((n : ℝ) + 2 * lam - c - 2 * t)) *
           axialRadialDeriv^[j] b q) Q) (axialDomain n U) := by
   intro p hp
-  have hq : (p.1, euclideanSqNorm p.2) ∈ U := hp
+  have hq : (p.1, euclideanNormSq p.2) ∈ U := hp
   rw [smoothCKLaplacian_iterate_smoothAxialMul_eqOn hU ha hb hQ hE j hp]
   refine smoothAxialMul_congr_apply Q
     (axialRadialLaplacian_iterate_fst_eqOn h hU ha hb _ j hq)

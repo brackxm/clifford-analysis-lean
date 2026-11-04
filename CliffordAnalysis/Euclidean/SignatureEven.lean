@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.SignatureClifford
-public import CliffordAnalysis.Euclidean.Centre
 
 /-!
 # The even subalgebra of `ℝ_{p,q}`

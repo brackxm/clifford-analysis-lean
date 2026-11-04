@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Harmonic.CauchyBall
 public import CliffordAnalysis.Harmonic.WeightedAlmansi
-public import CliffordAnalysis.Spherical.Kelvin
 public import CliffordAnalysis.Spherical.SphericalTransform
 public import Mathlib.Analysis.Calculus.SmoothSeries
 

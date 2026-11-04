@@ -8,7 +8,6 @@ module
 public import CliffordAnalysis.Scalar.FischerPolarUnique
 public import CliffordAnalysis.Scalar.IsobaricFischer
 public import Mathlib.Algebra.MvPolynomial.Funext
-public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.Matrix.Rank
 
 /-!

@@ -87,6 +87,8 @@ open scoped Nat
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 /-! ## The estimate of `H(u, y)` -/
 
 /-- `bₖ ≤ M (1 + δ)ᵏ` for every `δ > 0`: `∑ bₖ (1 + δ)^{−k}` converges. -/

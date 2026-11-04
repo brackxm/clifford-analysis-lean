@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.CauchyTransform
-public import CliffordAnalysis.Harmonic.Morera
 
 /-!
 # The annihilator of the functions monogenic outside a compact set

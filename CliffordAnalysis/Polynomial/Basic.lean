@@ -6,10 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Euclidean.Frame
 public import CliffordAnalysis.Euclidean.Basis
 public import Mathlib.Algebra.MvPolynomial.PDeriv
-public import Mathlib.LinearAlgebra.TensorProduct.Tower
 
 /-!
 # Clifford-valued Euclidean polynomials

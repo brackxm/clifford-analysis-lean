@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import Mathlib.Analysis.Polynomial.Basic
-public import CliffordAnalysis.Spherical.Dirichlet
 public import CliffordAnalysis.Spherical.OmegaMultiplication
 public import CliffordAnalysis.Spherical.SphericalDiracL2
 
@@ -24,7 +23,7 @@ This module proves the two theorems of [DSS92, II.1.3, p. 171] that follow it, w
   `∑ⱼ aⱼ Γʲ` on `dom(Γᵈ)` is self-adjoint with pure point spectrum `{p(μ) : μ ∈ σ_p(Γ)}`.
 
 The source obtains both from the spectral family of `Γ`; here they are statements about diagonal
-operators along a Hilbert sum (`Analysis/DiagonalOperator.lean`), proved for any index type and
+operators along a Hilbert sum (`ClassicalAnalysis/DiagonalOperator.lean`), proved for any index type and
 then read for `Γ`. `M⁻(k; V)` is `ω M_k` on the sphere (`mem_sphericalMonogenicPositionL2_iff`).
 
 ## Main results
@@ -60,6 +59,8 @@ open Filter Polynomial
 open scoped LinearPMap
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-- The point spectrum of an unbounded operator: the `λ` with `T x = λ x` for some `x ≠ 0` in the
 domain. -/

@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CKSmooth.AxialUniqueness
-public import Mathlib.Data.Nat.Factorial.DoubleFactorial
 
 /-!
 # The Fueter–Sce map on slice functions in the radius
@@ -112,16 +111,16 @@ theorem smoothCKLaplacian_iterate_slice (m : ℕ) {U : Set (ℝ × ℝ)} (hU : I
     {p : ℝ × EuclideanPoint (2 * m + 1)} (hp : p ∈ axialDomain (2 * m + 1) U) (hp2 : p.2 ≠ 0) :
     smoothCKLaplacian^[m] (smoothAxial (2 * m + 1) a b) p =
       ((2 * m)‼ * (sliceInvMulRadialDeriv^[m] fun q => a (q.1, q.2 ^ 2))
-          (p.1, Real.sqrt (euclideanSqNorm p.2))) • (1 : EuclideanCliffordAlgebra (2 * m + 1)) +
+          (p.1, Real.sqrt (euclideanNormSq p.2))) • (1 : EuclideanCliffordAlgebra (2 * m + 1)) +
         ((2 * m)‼ * (sliceRadialDerivInvMul^[m] fun q => q.2 * b (q.1, q.2 ^ 2))
-          (p.1, Real.sqrt (euclideanSqNorm p.2))) •
+          (p.1, Real.sqrt (euclideanNormSq p.2))) •
           CliffordAlgebra.ι (euclideanQuadraticForm (2 * m + 1))
-            ((Real.sqrt (euclideanSqNorm p.2))⁻¹ • p.2) := by
-  set r := Real.sqrt (euclideanSqNorm p.2)
-  have hs : 0 < euclideanSqNorm p.2 :=
-    (euclideanSqNorm_nonneg _).lt_of_ne' fun h => hp2 (euclideanSqNorm_eq_zero_iff.1 h)
+            ((Real.sqrt (euclideanNormSq p.2))⁻¹ • p.2) := by
+  set r := Real.sqrt (euclideanNormSq p.2)
+  have hs : 0 < euclideanNormSq p.2 :=
+    (euclideanNormSq_nonneg _).lt_of_ne' fun h => hp2 (euclideanNormSq_eq_zero_iff.1 h)
   have hr : 0 < r := Real.sqrt_pos.2 hs
-  have hr2 : r ^ 2 = euclideanSqNorm p.2 := Real.sq_sqrt hs.le
+  have hr2 : r ^ 2 = euclideanNormSq p.2 := Real.sq_sqrt hs.le
   have hq : ((p.1, r) : ℝ × ℝ) ∈ sliceDomain U := ⟨hr.ne', by
     show (p.1, r ^ 2) ∈ U
     rw [hr2]

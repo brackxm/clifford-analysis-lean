@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedTaylor.CKOrderTest
-public import CliffordAnalysis.CKSmooth.Harmonic
-public import CliffordAnalysis.FunctionTheory.CKPrimitive
 public import CliffordAnalysis.Harmonic.GeneralizedCKPowerSeries
 
 /-!
@@ -24,7 +22,7 @@ extensions of the monomials,
 polynomials `φ_M` of `φ`, monogenic by `smoothCKDirac_generalizedCKOrderPoly`.
 
 * `generalizedCKOrderConst_ge_factorial` — `Π_j ≥ j!`, since `κ(t) ≥ t`.
-* `norm_coord_ι_pow_mul_le` — from `|ab| ≤ ‖𝕄‖ |a| |b|` in coordinates (`norm_coord_mul_le`),
+* `norm_coord_ι_pow_mul_le` — from `|ab| ≤ ‖𝕄‖ |a| |b|` in coordinates (`norm_euclideanCliffordCoordinateEquiv_mul_le`),
   `|xʲ P| ≤ (‖𝕄‖ |x|)ʲ |P|`.
 * `norm_generalizedCKOrderPoly_pow_le` — **the bound**
   `|GCK_k[x₀ᵐ Pₖ](x₀, x)| ≤ |Pₖ(x)| (|x₀| + ‖𝕄‖ |x|)ᵐ`, from `m!/(m − j)!/Π_j ≤ (m choose j)` and
@@ -81,7 +79,7 @@ theorem norm_coord_ι_pow_mul_le (x : EuclideanPoint n) (b : EuclideanCliffordAl
   | 0 => by simp
   | j + 1 => by
     rw [pow_succ', mul_assoc]
-    refine (norm_coord_mul_le _ _).trans ?_
+    refine (norm_euclideanCliffordCoordinateEquiv_mul_le _ _).trans ?_
     have h := norm_coord_ι_pow_mul_le x b j
     calc ‖𝕄‖ * ‖𝔈 (ιₙ x)‖ * ‖𝔈 (ιₙ x ^ j * b)‖
         ≤ ‖𝕄‖ * ‖𝔈 (ιₙ x)‖ * ((‖𝕄‖ * ‖𝔈 (ιₙ x)‖) ^ j * ‖𝔈 b‖) :=

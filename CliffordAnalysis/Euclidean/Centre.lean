@@ -8,7 +8,6 @@ module
 public import CliffordAnalysis.Euclidean.MonomialProduct
 public import Mathlib.LinearAlgebra.CliffordAlgebra.EvenEquiv
 public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Tactic.Module
 
 /-!
 # The centre and the even subalgebra of `Cl_{0,n}`

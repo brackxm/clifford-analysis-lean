@@ -6,9 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.AnalyticFunctional.RadialMeansPairing
-public import CliffordAnalysis.Harmonic.SphericalExpansion
-public import CliffordAnalysis.Spherical.Orthogonality
-public import CliffordAnalysis.Spherical.Moments
 
 /-!
 # The space `H^h(∂B)` of real harmonic functions with bounded sphere integrals
@@ -344,10 +341,6 @@ def hardyHarmonic (n : ℕ) : Submodule ℝ (EuclideanSpace ℝ (Fin n) → ℝ)
   add_mem' hu hv := MemHardyHarmonic.add hu hv
   zero_mem' := memHardyHarmonic_zero
   smul_mem' c _ hu := MemHardyHarmonic.smul hu c
-
-theorem mem_hardyHarmonic {u : EuclideanSpace ℝ (Fin n) → ℝ} :
-    u ∈ hardyHarmonic n ↔ MemHardyHarmonic u :=
-  Iff.rfl
 
 /-! ## The inner product `(u, v)_R` -/
 

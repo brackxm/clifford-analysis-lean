@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.Spherical.HilbertSumActions
 public import CliffordAnalysis.Spherical.MeanValue
-public import CliffordAnalysis.Scalar.Almansi
 public import CliffordAnalysis.Polynomial.Almansi
 
 /-!
@@ -74,6 +73,8 @@ open scoped BigOperators
 open MeasureTheory Set MvPolynomial
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

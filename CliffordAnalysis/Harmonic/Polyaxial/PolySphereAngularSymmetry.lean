@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereKernelL2
-public import CliffordAnalysis.Spherical.BallDivergence
-public import CliffordAnalysis.Spherical.Polyaxial.PolySphereRadialProjection
 
 /-!
 # Angular derivatives integrate to zero on a product of spheres
@@ -51,9 +49,6 @@ theorem polyFlattenEquiv_smul {N : ℕ} (m : Fin N → ℕ) (c : ℝ)
   funext i
   obtain ⟨j, r, rfl⟩ := exists_polyIndex_eq m i
   simp [polyFlattenEquiv_polyIndex]
-
-theorem polyFlattenEquiv_zero {N : ℕ} (m : Fin N → ℕ) : polyFlattenEquiv m 0 = 0 := by
-  simpa using polyFlattenEquiv_smul m 0 0
 
 /-! ## One block as an embedding -/
 

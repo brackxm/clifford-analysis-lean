@@ -6,7 +6,6 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.CK.FueterMonomial
 public import CliffordAnalysis.CK.RieszSystem
 public import CliffordAnalysis.Polynomial.PolymonogenicFischer
 

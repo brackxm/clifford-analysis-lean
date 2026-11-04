@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.GeneralizedTaylor.MultiPowerSeriesOfAnalytic
 public import CliffordAnalysis.CKSmooth.SphereCKExtension
-public import CliffordAnalysis.CKSmooth.Classical
 
 /-!
 # Analytic functions on the sphere are the traces of monogenic functions

@@ -160,9 +160,9 @@ section Bounds
 variable {n : ℕ}
 
 /-- `(|x|²)^{c/2} = |x|^c`. -/
-theorem euclideanSqNorm_rpow_half (x : EuclideanPoint n) (c : ℝ) :
-    euclideanSqNorm x ^ (c / 2) = euclideanNorm x ^ c := by
-  rw [euclideanNorm, Real.sqrt_eq_rpow, ← Real.rpow_mul (euclideanSqNorm_nonneg x)]
+theorem euclideanNormSq_rpow_half (x : EuclideanPoint n) (c : ℝ) :
+    euclideanNormSq x ^ (c / 2) = euclideanNorm x ^ c := by
+  rw [euclideanNorm, Real.sqrt_eq_rpow, ← Real.rpow_mul (euclideanNormSq_nonneg x)]
   congr 1; ring
 
 /-- `|(a + x b) Q|` in coordinates. -/
@@ -199,8 +199,8 @@ theorem norm_smoothAxialMul_generalizedPower_le {K : ℝ} (hK : 1 ≤ K)
   have hτ0 : 0 ≤ τ := by
     have : 0 ≤ τ * ρ := hτ ▸ abs_nonneg _
     exact nonneg_of_mul_nonneg_left this hx
-  have ht : p.1 ^ 2 / euclideanSqNorm p.2 = τ ^ 2 := by
-    rw [← sq_abs, hτ, show euclideanSqNorm p.2 = ρ ^ 2 from (sq_euclideanNorm p.2).symm]
+  have ht : p.1 ^ 2 / euclideanNormSq p.2 = τ ^ 2 := by
+    rw [← sq_abs, hτ, show euclideanNormSq p.2 = ρ ^ 2 from (sq_euclideanNorm p.2).symm]
     field_simp
   have hS : 0 < (1 - τ) ^ (N + 1) := pow_pos (by linarith) _
   have hA : |realPowerSeries (generalizedPowerCoeff γ ν) (τ ^ 2)| ≤ 1 / (1 - τ) ^ (N + 1) :=
@@ -213,8 +213,8 @@ theorem norm_smoothAxialMul_generalizedPower_le {K : ℝ} (hK : 1 ≤ K)
   rw [smoothAxialMul_apply]
   refine (norm_smul_add_smul_ι_mul_le hKx _ _ _ _).trans ?_
   refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
-  simp only [generalizedPowerA, generalizedPowerB, ht, euclideanSqNorm_rpow_half]
-  rw [show γ / 2 - 1 = (γ - 2) / 2 by ring, euclideanSqNorm_rpow_half, ← hρ]
+  simp only [generalizedPowerA, generalizedPowerB, ht, euclideanNormSq_rpow_half]
+  rw [show γ / 2 - 1 = (γ - 2) / 2 by ring, euclideanNormSq_rpow_half, ← hρ]
   have hργ : 0 < ρ ^ γ := Real.rpow_pos_of_pos hx γ
   have hρ2 : ρ ^ (γ - 2) * ρ * ρ = ρ ^ γ := by
     rw [mul_assoc, ← pow_two, ← Real.rpow_natCast ρ 2, ← Real.rpow_add hx]; norm_num
@@ -261,8 +261,8 @@ theorem norm_smoothAxialMul_generalizedPowerOuter_le {K : ℝ} (hK : 1 ≤ K)
   have hτ0 : 0 ≤ τ := by
     have : 0 ≤ τ * ρ := hτ ▸ abs_nonneg _
     exact nonneg_of_mul_nonneg_left this hx
-  have ht : p.1 ^ 2 / euclideanSqNorm p.2 = τ ^ 2 := by
-    rw [← sq_abs, hτ, show euclideanSqNorm p.2 = ρ ^ 2 from (sq_euclideanNorm p.2).symm]
+  have ht : p.1 ^ 2 / euclideanNormSq p.2 = τ ^ 2 := by
+    rw [← sq_abs, hτ, show euclideanNormSq p.2 = ρ ^ 2 from (sq_euclideanNorm p.2).symm]
     field_simp
   have hA : |realPowerSeries (generalizedPowerCoeff γ ν) (τ ^ 2)| ≤ 1 / (1 - τ) ^ (N + 1) :=
     abs_realPowerSeries_sq_le (fun l => by
@@ -274,7 +274,7 @@ theorem norm_smoothAxialMul_generalizedPowerOuter_le {K : ℝ} (hK : 1 ≤ K)
   rw [smoothAxialMul_apply]
   refine (norm_smul_add_smul_ι_mul_le hKx _ _ _ _).trans ?_
   refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
-  simp only [generalizedPowerOuterA, generalizedPowerA, ht, euclideanSqNorm_rpow_half]
+  simp only [generalizedPowerOuterA, generalizedPowerA, ht, euclideanNormSq_rpow_half]
   rw [← hρ]
   have hργ : 0 < ρ ^ γ := Real.rpow_pos_of_pos hx γ
   have hρ1 : ρ ^ (γ + 1) = ρ ^ γ * ρ := Real.rpow_add_one hx.ne' γ
@@ -324,7 +324,7 @@ theorem isOpen_generalizedPowerCone (c : ℝ) : IsOpen (generalizedPowerCone n c
 theorem generalizedPowerCone_subset {c : ℝ} (hc : c ≤ 1) : generalizedPowerCone n c ⊆
     axialDomain n generalizedPowerDomain := by
   rintro p ⟨h0, h1⟩
-  rw [mem_axialDomain_generalizedPowerDomain, show euclideanSqNorm p.2 = euclideanNorm p.2 ^ 2 from
+  rw [mem_axialDomain_generalizedPowerDomain, show euclideanNormSq p.2 = euclideanNorm p.2 ^ 2 from
     (sq_euclideanNorm p.2).symm]
   refine ⟨by positivity, ?_⟩
   have : |p.1| < euclideanNorm p.2 := h1.trans_le (by nlinarith)
@@ -344,7 +344,7 @@ theorem isPreconnected_generalizedPowerCone (hn : 2 ≤ n) (c : ℝ) :
     · exact h
     · exfalso; apply hx
       have : euclideanNormSq x = 0 := by rw [← sq_euclideanNorm, ← h]; ring
-      exact euclideanSqNorm_eq_zero_iff.1 this
+      exact euclideanNormSq_eq_zero_iff.1 this
   have himg : generalizedPowerCone n c = (fun q : ℝ × EuclideanPoint n =>
       (q.1 * euclideanNorm q.2, q.2)) ''
       (Ioo (-c) c ×ˢ {x : EuclideanPoint n | x ≠ 0}) := by
@@ -604,7 +604,7 @@ theorem generalizedPowerExpansionTerm_zero_fst (α : ℝ) {A B : ℕ → Cliffor
   rw [generalizedPowerExpansionTerm, innerGeneralizedPower_zero_fst, outerGeneralizedPower_zero_fst,
     cliffordPolynomialRealize_smul_of_mem_homogeneous hA,
     cliffordPolynomialRealize_smul_of_mem_homogeneous hB, map_smul,
-    euclideanSqNorm_rpow_half, euclideanSqNorm_rpow_half]
+    euclideanNormSq_rpow_half, euclideanNormSq_rpow_half]
   have h1 : ρ ^ (α - k) = ρ ^ α * ρ⁻¹ ^ k := by
     rw [Real.rpow_sub hx, Real.rpow_natCast, inv_pow, div_eq_mul_inv]
   have h2 : ρ ^ (α - k - 1) = ρ ^ α * (ρ⁻¹ * ρ⁻¹ ^ k) := by
@@ -709,7 +709,7 @@ theorem exists_generalizedPowerExpansion_of_homogeneous (hn : 2 ≤ n) (α : ℝ
           sphereRestrict (n + 1) (polynomialPosition (B k)) ω) := by
       rw [sphereRestrict_apply, sphereRestrict_apply, cliffordPolynomialRealize_polynomialPosition]
       simp only [smoothPosition]
-      rw [← mul_assoc, ι_mul_ι_eq_neg_euclideanNormSq, hy2]
+      rw [← mul_assoc, ι_mul_ι_self, hy2]
       simp
     rw [e, map_neg, norm_neg]
     refine (hKx _ _).trans ?_
@@ -737,7 +737,7 @@ theorem exists_generalizedPowerExpansion_of_homogeneous (hn : 2 ≤ n) (α : ℝ
       · exact h
       · exfalso; apply hx
         have : euclideanNormSq x = 0 := by rw [← sq_euclideanNorm, ← h]; ring
-        exact euclideanSqNorm_eq_zero_iff.1 this
+        exact euclideanNormSq_eq_zero_iff.1 this
     obtain ⟨ω, hω⟩ := exists_eq_euclideanNorm_smul_unitSphere hn1 x
     have hy : (euclideanNorm x)⁻¹ • x = euclideanSpaceEquiv (n + 1) ω := by
       nth_rewrite 2 [hω]

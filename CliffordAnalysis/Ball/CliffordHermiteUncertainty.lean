@@ -39,6 +39,8 @@ open scoped LinearPMap
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-- `(P, N P)` lies in the graph of the Clifford–Hermite oscillator for every polynomial `P`. -/

@@ -6,8 +6,6 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Smooth.Local
-public import CliffordAnalysis.Smooth.RightDirac
 public import CliffordAnalysis.Smooth.TwoSided
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.Prod
@@ -86,14 +84,6 @@ coordinatewise. -/
 theorem hasDerivAt_update_apply (x : EuclideanPoint n) (i k : Fin n) :
     HasDerivAt (fun t : ℝ => Function.update x i t k) (standardBasisVector i k) (x i) :=
   hasDerivAt_pi.mp (hasDerivAt_update x i (x i)) k
-
-theorem hasDerivAt_euclideanNormSq_update (x : EuclideanPoint n) (i : Fin n) :
-    HasDerivAt (fun t : ℝ => euclideanNormSq (Function.update x i t)) (2 * x i) (x i) := by
-  have h : HasDerivAt (fun t : ℝ => euclideanNormSq (Function.update x i t))
-      (∑ k, (2 : ℕ) * Function.update x i (x i) k ^ (2 - 1) * standardBasisVector i k) (x i) :=
-    HasDerivAt.fun_sum fun k _ => (hasDerivAt_update_apply x i k).pow 2
-  convert h using 1
-  simp [Function.update_eq_self, standardBasisVector, Pi.single_apply]
 
 /-- `∂ᵢ φⱼ = δᵢⱼ ρ^a + 2a xᵢ xⱼ ρ^(a−1)` along the coordinate line. -/
 theorem hasDerivAt_cauchyKernelCoeff_update {x : EuclideanPoint n} (hx : x ≠ 0) (i j : Fin n) :

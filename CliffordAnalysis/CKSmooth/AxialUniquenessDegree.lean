@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CKSmooth.AxialUniqueness
-public import CliffordAnalysis.Axial.FueterSceLocal
 public import CliffordAnalysis.Axial.AxialExponential
 
 /-!
@@ -64,7 +63,7 @@ local notation "ιₙ" => CliffordAlgebra.ι (euclideanQuadraticForm n)
 theorem smul_one_sub_mul_smul_one_add (c d : ℝ) (x : EuclideanPoint n) :
     (c • (1 : EuclideanCliffordAlgebra n) - d • ιₙ x) *
         (c • (1 : EuclideanCliffordAlgebra n) + d • ιₙ x) =
-      (c ^ 2 + d ^ 2 * euclideanSqNorm x) • (1 : EuclideanCliffordAlgebra n) := by
+      (c ^ 2 + d ^ 2 * euclideanNormSq x) • (1 : EuclideanCliffordAlgebra n) := by
   have hX := ι_mul_ι_self (n := n) x
   simp only [sub_mul, mul_add, smul_mul_smul_comm, one_mul, mul_one, hX, smul_smul]
   module
@@ -73,7 +72,7 @@ theorem smul_one_sub_mul_smul_one_add (c d : ℝ) (x : EuclideanPoint n) :
 `|x|² = s`, for every `s > 0`. -/
 theorem exists_sqNorm_eq_of_homogeneous {k : ℕ} {Q : EuclideanPoint n → EuclideanCliffordAlgebra n}
     (hn : 1 ≤ n) (hhom : ∀ (r : ℝ) x, Q (r • x) = r ^ k • Q x) (hQ0 : ∃ x, Q x ≠ 0) {s : ℝ}
-    (hs : 0 < s) : ∃ x, euclideanSqNorm x = s ∧ Q x ≠ 0 := by
+    (hs : 0 < s) : ∃ x, euclideanNormSq x = s ∧ Q x ≠ 0 := by
   obtain ⟨w₀, hw₀⟩ := hQ0
   -- a nonzero `w` with `Q w ≠ 0`
   obtain ⟨w, hw0, hw⟩ : ∃ w : EuclideanPoint n, w ≠ 0 ∧ Q w ≠ 0 := by
@@ -90,14 +89,14 @@ theorem exists_sqNorm_eq_of_homogeneous {k : ℕ} {Q : EuclideanPoint n → Eucl
         rw [zero_smul, zero_pow (Nat.succ_ne_zero k), zero_smul, ← h] at this
         exact hw₀ (h ▸ this)
     · exact ⟨w₀, h, hw₀⟩
-  have hwpos : 0 < euclideanSqNorm w :=
-    (euclideanSqNorm_nonneg _).lt_of_ne' fun h => hw0 (euclideanSqNorm_eq_zero_iff.1 h)
-  set c := Real.sqrt (s / euclideanSqNorm w)
+  have hwpos : 0 < euclideanNormSq w :=
+    (euclideanNormSq_nonneg _).lt_of_ne' fun h => hw0 (euclideanNormSq_eq_zero_iff.1 h)
+  set c := Real.sqrt (s / euclideanNormSq w)
   have hc : 0 < c := Real.sqrt_pos.2 (div_pos hs hwpos)
-  have hc2 : c ^ 2 = s / euclideanSqNorm w := Real.sq_sqrt (div_pos hs hwpos).le
+  have hc2 : c ^ 2 = s / euclideanNormSq w := Real.sq_sqrt (div_pos hs hwpos).le
   refine ⟨c • w, ?_, ?_⟩
-  · have : euclideanSqNorm (c • w) = c ^ 2 * euclideanSqNorm w := by
-      simp only [euclideanSqNorm, euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
+  · have : euclideanNormSq (c • w) = c ^ 2 * euclideanNormSq w := by
+      simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
         ← Finset.mul_sum]
     rw [this, hc2]
     field_simp
@@ -126,7 +125,7 @@ theorem axialCauchyRiemann_of_smoothCKMonogenicOnNhd_smoothAxialMul (hn : 1 ≤ 
     have hD := (hF _ hp).2
     obtain ⟨a', ha', haa'⟩ := exists_contDiff_eventuallyEq_of_contDiffOn ha hU hq
     obtain ⟨b', hb', hbb'⟩ := exists_contDiff_eventuallyEq_of_contDiffOn hb hU hq
-    have hq' : ((q.1, x).1, euclideanSqNorm (q.1, x).2) = q := by simp [hxsq]
+    have hq' : ((q.1, x).1, euclideanNormSq (q.1, x).2) = q := by simp [hxsq]
     have hev : smoothAxialMul n a b Q =ᶠ[𝓝 (q.1, x)] smoothAxialMul n a' b' Q := by
       rw [← hq'] at haa' hbb'
       filter_upwards [smoothAxial_eventuallyEq haa' hbb'] with p' hp'
@@ -139,7 +138,7 @@ theorem axialCauchyRiemann_of_smoothCKMonogenicOnNhd_smoothAxialMul (hn : 1 ≤ 
     simp only [hxsq] at hD
     set A := axialTimeDeriv a' q - ((n : ℝ) + 2 * k) * b' q - 2 * q.2 * axialRadialDeriv b' q
     set B := axialTimeDeriv b' q + 2 * axialRadialDeriv a' q
-    have hAB : (A ^ 2 + B ^ 2 * euclideanSqNorm x) • Q x = 0 := by
+    have hAB : (A ^ 2 + B ^ 2 * euclideanNormSq x) • Q x = 0 := by
       rw [← one_mul (Q x), ← smul_mul_assoc, ← smul_one_sub_mul_smul_one_add, mul_assoc, hD,
         mul_zero]
     have h0 : A ^ 2 + B ^ 2 * q.2 = 0 := by
@@ -325,9 +324,9 @@ theorem eqOn_zero_of_smoothAxialMul_axis (hn : 1 ≤ n) {k : ℕ}
     exact max_lt (by linarith) hr2
   -- a unit `e` with `Q(e) ≠ 0`
   obtain ⟨e, he1, hQe⟩ := exists_sqNorm_eq_of_homogeneous hn hhom hQ0 one_pos
-  have hesq : ∀ r : ℝ, euclideanSqNorm (r • e) = r ^ 2 := fun r => by
-    have : euclideanSqNorm (r • e) = r ^ 2 * euclideanSqNorm e := by
-      simp only [euclideanSqNorm, euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
+  have hesq : ∀ r : ℝ, euclideanNormSq (r • e) = r ^ 2 := fun r => by
+    have : euclideanNormSq (r • e) = r ^ 2 * euclideanNormSq e := by
+      simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
         ← Finset.mul_sum]
     rw [this, he1, mul_one]
   have hee : ιₙ e * ιₙ e = -1 := by
@@ -432,27 +431,27 @@ theorem eqOn_zero_of_smoothAxialMul_axis (hn : 1 ≤ n) {k : ℕ}
       exact (mul_eq_zero.1 this).resolve_left (pow_ne_zero _ hr0)
   -- `F = 0` near `(t₀, 0)`
   have hloc : smoothAxialMul n a b Q =ᶠ[𝓝 ((t₀, 0) : ℝ × EuclideanPoint n)] fun _ => 0 := by
-    have hN : IsOpen {p : ℝ × EuclideanPoint n | |p.1 - t₀| < δ ∧ euclideanSqNorm p.2 < δ ^ 2} :=
+    have hN : IsOpen {p : ℝ × EuclideanPoint n | |p.1 - t₀| < δ ∧ euclideanNormSq p.2 < δ ^ 2} :=
       (isOpen_lt (continuous_abs.comp (continuous_fst.sub continuous_const)) continuous_const).inter
-        (isOpen_lt ((show Continuous fun x : EuclideanPoint n => euclideanSqNorm x from
+        (isOpen_lt ((show Continuous fun x : EuclideanPoint n => euclideanNormSq x from
           continuous_finsetSum _ fun i _ => (continuous_apply i).pow 2).comp continuous_snd)
           continuous_const)
     refine Filter.eventually_of_mem (hN.mem_nhds ⟨by simpa using hδ, by
-      simpa [euclideanSqNorm, euclideanNormSq] using pow_pos hδ 2⟩) fun p hp => ?_
+      simpa [euclideanNormSq] using pow_pos hδ 2⟩) fun p hp => ?_
     obtain ⟨hp1, hp2⟩ := hp
-    set r := Real.sqrt (euclideanSqNorm p.2)
-    have hr2 : r ^ 2 = euclideanSqNorm p.2 := Real.sq_sqrt (euclideanSqNorm_nonneg _)
+    set r := Real.sqrt (euclideanNormSq p.2)
+    have hr2 : r ^ 2 = euclideanNormSq p.2 := Real.sq_sqrt (euclideanNormSq_nonneg _)
     have hr : r ∈ Ioo (-δ) δ := by
-      refine ⟨by linarith [Real.sqrt_nonneg (euclideanSqNorm p.2)], ?_⟩
+      refine ⟨by linarith [Real.sqrt_nonneg (euclideanNormSq p.2)], ?_⟩
       rw [Real.sqrt_lt' hδ]; exact hp2
     obtain ⟨hα0, hγ0⟩ := hαγ p.1 hp1 r hr
-    have ha0 : a (p.1, euclideanSqNorm p.2) = 0 := by simpa [hαdef, hr2] using hα0
-    have hb0 : b (p.1, euclideanSqNorm p.2) = 0 := by simpa [hγdef, hr2] using hγ0
+    have ha0 : a (p.1, euclideanNormSq p.2) = 0 := by simpa [hαdef, hr2] using hα0
+    have hb0 : b (p.1, euclideanNormSq p.2) = 0 := by simpa [hγdef, hr2] using hγ0
     simp [smoothAxialMul_apply, ha0, hb0]
   intro p hp
   exact eqOn_of_smoothCKMonogenicOnNhd_of_eventuallyEq hn hΩo hUc hF smoothCKMonogenicOnNhd_zero
     (p₀ := ((t₀, 0) : ℝ × EuclideanPoint n))
-    (by rw [mem_axialDomain]; simpa [euclideanSqNorm, euclideanNormSq] using ht₀) hloc hp
+    (by rw [mem_axialDomain]; simpa [euclideanNormSq] using ht₀) hloc hp
 
 /-- **An axial monogenic function vanishing on the axis vanishes** ([DDG23, Theorem 2.10, p. 7],
 used in the proof of Theorem 4.2, p. 10), `n ≥ 1`: if `F = a(x₀, |x|²) + x b(x₀, |x|²)`, `a`, `b`
@@ -505,9 +504,9 @@ theorem tendsto_smoothAxialMul_div_pow {k : ℕ} {Q : EuclideanPoint n → Eucli
     Tendsto (fun ρ : ℝ => euclideanCliffordCoordinateEquiv n
         ((ρ ^ k)⁻¹ • smoothAxialMul n a b Q (t, ρ • ξ))) (𝓝[≠] 0)
       (𝓝 (euclideanCliffordCoordinateEquiv n (a (t, 0) • Q ξ))) := by
-  set c := euclideanSqNorm ξ
-  have hsq : ∀ ρ : ℝ, euclideanSqNorm (ρ • ξ) = ρ ^ 2 * c := fun ρ => by
-    simp only [c, euclideanSqNorm, euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
+  set c := euclideanNormSq ξ
+  have hsq : ∀ ρ : ℝ, euclideanNormSq (ρ • ξ) = ρ ^ 2 * c := fun ρ => by
+    simp only [c, euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
       ← Finset.mul_sum]
   have hform : ∀ ρ : ℝ, ρ ≠ 0 → euclideanCliffordCoordinateEquiv n
       ((ρ ^ k)⁻¹ • smoothAxialMul n a b Q (t, ρ • ξ)) =

@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Ball.CliffordHermiteSemigroup
-public import CliffordAnalysis.Analysis.DiagonalHeatSemigroup
+public import ClassicalAnalysis.DiagonalHeatSemigroup
 
 
 /-!
@@ -14,7 +14,7 @@ public import CliffordAnalysis.Analysis.DiagonalHeatSemigroup
 
 For the Clifford–Hermite oscillator `N = ∂ D₊ + D₊ ∂` and its semigroup `e^{−tN}` of
 `Ball/CliffordHermiteSemigroup.lean`, `n ≥ 1`, the case `c = n` of
-`Analysis/DiagonalHeatSemigroup.lean`:
+`ClassicalAnalysis/DiagonalHeatSemigroup.lean`:
 
 * `hermiteOscillatorSemigroup_zero`, `tendsto_hermiteOscillatorSemigroup` — `e^{−0N} = 1` and
   **`e^{−tN}` is strongly continuous**, `e^{−tN} f → f` as `t → 0⁺`;
@@ -35,6 +35,8 @@ noncomputable section
 open Filter Topology
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

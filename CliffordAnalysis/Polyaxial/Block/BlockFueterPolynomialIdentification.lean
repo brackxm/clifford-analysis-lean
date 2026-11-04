@@ -6,9 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polyaxial.Block.BlockFueterTwoBlockIdentification
-public import CliffordAnalysis.Harmonic.Polyaxial.BlockFueterPolynomialIdentification
-public import CliffordAnalysis.Harmonic.Polyaxial.SeparatelyMonogenicProducts
-public import CliffordAnalysis.Spherical.Polyaxial.SeparatelyMonogenicDimension
 
 /-!
 # `N` blocks: the separately monogenic Clifford polynomials `M⁺_{(k)}`

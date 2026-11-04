@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Smooth.Inversion
 public import CliffordAnalysis.Spherical.DiracSpherical
-public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 
 /-!
 # The Cauchy kernel at a boundary point is not square integrable

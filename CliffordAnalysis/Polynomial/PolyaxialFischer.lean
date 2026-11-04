@@ -677,13 +677,6 @@ def blockMonogenicSubmodule (M : Fin N → Finset (Fin n)) (k : Fin N → ℕ) :
   smul_mem' c P hP j := ⟨by rw [map_smul, (hP j).1, smul_zero],
     by rw [map_smul, (hP j).2, smul_comm]⟩
 
-/-- Membership in `M⁺_{(k)}`. -/
-theorem mem_blockMonogenicSubmodule {M : Fin N → Finset (Fin n)} {k : Fin N → ℕ}
-    {P : CliffordPolynomial n} :
-    P ∈ blockMonogenicSubmodule M k ↔
-      ∀ j, blockDirac (M j) P = 0 ∧ blockEuler (M j) P = (k j : ℝ) • P :=
-  Iff.rfl
-
 /-- **The pieces are Fischer-orthogonal** ([DSS92, II.2.2, Remarks 2.2.2 (1)–(2),
 pp. 234–235, at the polynomial level]): for disjoint nonempty blocks, `P ∈ M⁺_{(k)}`,
 `Q ∈ M⁺_{(k')}` and `(i, σ, k) ≠ (i', σ', k')`, `⟨r^{2i} x^σ P, r^{2i'} x^{σ'} Q⟩ = 0`. -/

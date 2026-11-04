@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CK.GeneratingFunction
-public import CliffordAnalysis.CK.FueterRightBasis
 public import CliffordAnalysis.Scalar.FischerInner
 public import Mathlib.Algebra.MvPolynomial.Funext
 public import Mathlib.LinearAlgebra.Dual.Lemmas

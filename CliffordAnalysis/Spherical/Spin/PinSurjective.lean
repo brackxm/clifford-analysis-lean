@@ -50,6 +50,8 @@ open CliffordAlgebra
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 local notation "ιₙ" => CliffordAlgebra.ι (euclideanQuadraticForm n)

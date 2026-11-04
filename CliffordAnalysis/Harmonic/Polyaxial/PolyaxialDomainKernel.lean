@@ -50,6 +50,8 @@ open MeasureTheory Set
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {N : ℕ} {m : Fin N → ℕ}
 
 /-- **A separable kernel against an `L₂` class**: for `G(ω, η) = ∑ᵢ wᵢ(η) bᵢ(ω)`,

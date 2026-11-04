@@ -105,12 +105,9 @@ by mathlib's `0⁻¹ = 0`; nothing below uses that value. -/
 def inversionMap (x : EuclideanPoint n) : EuclideanPoint n :=
   fun j => x j * (euclideanNormSq x)⁻¹
 
-theorem euclideanNormSq_nonneg (x : EuclideanPoint n) : 0 ≤ euclideanNormSq x :=
-  Finset.sum_nonneg fun i _ => sq_nonneg (x i)
-
 theorem contDiffAt_inversionMap (hx : x ≠ 0) : ContDiffAt ℝ ∞ inversionMap x :=
   contDiffAt_pi.mpr fun j => (contDiff_apply ℝ (fun _ => ℝ) j).contDiffAt.mul
-    (contDiff_euclideanNormSq.contDiffAt.inv (euclideanNormSq_ne_zero hx))
+    ((contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).contDiffAt.inv (euclideanNormSq_ne_zero hx))
 
 theorem differentiableAt_inversionMap (hx : x ≠ 0) : DifferentiableAt ℝ inversionMap x :=
   (contDiffAt_inversionMap hx).differentiableAt (by simp)
@@ -370,11 +367,6 @@ theorem smoothInversion_smoothInversion (hx : x ≠ 0) :
     neg_one_mul]
 
 /-! ## Homogeneity -/
-
-/-- `|t y|² = t² |y|²`. -/
-theorem euclideanNormSq_smul (t : ℝ) (y : EuclideanPoint n) :
-    euclideanNormSq (t • y) = t ^ 2 * euclideanNormSq y := by
-  simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow, Finset.mul_sum]
 
 /-- The inversion scales inversely: `(t y) / |t y|² = t⁻¹ (y / |y|²)`. -/
 theorem inversionMap_smul {t : ℝ} (ht : t ≠ 0) (y : EuclideanPoint n) :

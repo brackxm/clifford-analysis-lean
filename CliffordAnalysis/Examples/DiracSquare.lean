@@ -6,7 +6,6 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Polynomial.Position
 public import CliffordAnalysis.Smooth.Laplacian
 
 /-!

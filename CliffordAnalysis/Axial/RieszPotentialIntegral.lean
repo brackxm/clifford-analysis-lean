@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Axial.RealizationIntertwining
 public import CliffordAnalysis.CK.RieszPotentialClosedForm
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 /-!
 # The Riesz bases of [Del07, §3] as printed, and the potential as an integral

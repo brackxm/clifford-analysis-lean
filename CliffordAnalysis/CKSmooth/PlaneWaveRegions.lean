@@ -8,7 +8,6 @@ module
 public import CliffordAnalysis.CKSmooth.PlaneWavePolyOptimal
 public import CliffordAnalysis.CKSmooth.GaussianCKExtension
 public import CliffordAnalysis.CKSmooth.PlaneWaveCK
-public import Mathlib.Analysis.Convex.Combination
 
 /-!
 # The regions (A) and (B) as a cylinder and a pyramid, and `p(x, t)ᵏ = p(x, t)^{k⊙}`
@@ -77,9 +76,6 @@ local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 [BDS82, 15.7.5, p. 130]. -/
 def planeWaveCylinder (t : 𝔼) (ρ : ℝ) : Set (ℝ × EuclideanPoint n) :=
   {p | (∑ j, p.2 j * euclideanSpaceEquiv n t j) ^ 2 + p.1 ^ 2 * ‖t‖ ^ 2 < ρ ^ 2}
-
-theorem isOpen_planeWaveCylinder (t : 𝔼) (ρ : ℝ) : IsOpen (planeWaveCylinder t ρ) :=
-  isOpen_lt (by fun_prop) continuous_const
 
 /-- `⟨u, t⟩ = |t|` for `u = t/|t|`, in coordinates. -/
 theorem sum_inv_norm_smul_mul_self {t : 𝔼} (ht : t ≠ 0) :
@@ -182,9 +178,6 @@ def planeWavePyramidApexes (t : 𝔼) (r : ℝ) : Set (ℝ × EuclideanPoint n) 
 def planeWavePyramidVertices (t : 𝔼) (r : ℝ) : Set (ℝ × EuclideanPoint n) :=
   planeWavePyramidApexes t r ∪ ⋃ j, {(0, Pi.single j (r / |euclideanSpaceEquiv n t j|)),
     (0, Pi.single j (-(r / |euclideanSpaceEquiv n t j|)))}
-
-theorem isOpen_planeWavePyramid (t : 𝔼) (ρ : ℝ) : IsOpen (planeWavePyramid t ρ) :=
-  isOpen_lt (by fun_prop) continuous_const
 
 /-- `|(a u + b v) c| ≤ a |u c| + b |v c|` for `a, b ≥ 0`. -/
 private theorem abs_combo_mul_le {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (u v c : ℝ) :

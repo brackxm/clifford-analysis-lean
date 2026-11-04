@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Spherical.Polar
 public import CliffordAnalysis.Smooth.Euler
-public import CliffordAnalysis.Polynomial.LinearSubstitution
 
 /-!
 # The spherical form of the Dirac operator

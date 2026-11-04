@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Hardy.BoundaryValuePrimitives
-public import CliffordAnalysis.Analysis.PrimitiveGrowth
+public import ClassicalAnalysis.PrimitiveGrowth
 
 /-!
 # Iterated primitives of monogenic functions of slow growth at `x₀ = 0`
@@ -47,6 +47,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

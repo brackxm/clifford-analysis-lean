@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.AnalyticFunctional.SphereAnalyticModule
-public import Mathlib.Algebra.Colimit.Module
 
 /-!
 # The inductive limit of monogenic germs about the sphere

@@ -53,6 +53,8 @@ open Finset
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 section Index
 
 variable {N : ℕ}

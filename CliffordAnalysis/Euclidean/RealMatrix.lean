@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.DimensionalReduction
-public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-!
 # `Cl_{0,6} ≅ ℝ(8)`, `Cl_{0,8} ≅ ℝ(16)` and `Cl_{0,8+n} ≅ Cl_{0,n} ⊗ ℝ(16)`
@@ -172,11 +171,6 @@ def cliffordSixHom :
   CliffordAlgebra.lift _ ⟨Fintype.linearCombination ℝ realEightGen,
     linearCombination_mul_self_of_anticommute _ realEightGen_mul_self realEightGen_anticommute⟩
 
-theorem cliffordSixHom_ι (v : Fin 6 → ℝ) :
-    cliffordSixHom (ι (euclideanQuadraticForm 6) v) = ∑ i, v i • realEightGen i := by
-  rw [cliffordSixHom, CliffordAlgebra.lift_ι_apply]
-  exact Fintype.linearCombination_apply ℝ _ _
-
 /-- The map is injective, `Cl_{0,6}` being simple, hence bijective, both sides of dimension `64`. -/
 theorem cliffordSixHom_bijective : Function.Bijective cliffordSixHom := by
   have := isSimpleRing_of_even (n := 6) (by decide)
@@ -199,11 +193,6 @@ def cliffordEightHom : EuclideanCliffordAlgebra 8 →ₐ[ℝ]
     Matrix (Fin 2 × Fin 2 × Fin 2 × Fin 2) (Fin 2 × Fin 2 × Fin 2 × Fin 2) ℝ :=
   CliffordAlgebra.lift _ ⟨Fintype.linearCombination ℝ realSixteenGen,
     linearCombination_mul_self_of_anticommute _ realSixteenGen_mul_self realSixteenGen_anticommute⟩
-
-theorem cliffordEightHom_ι (v : Fin 8 → ℝ) :
-    cliffordEightHom (ι (euclideanQuadraticForm 8) v) = ∑ i, v i • realSixteenGen i := by
-  rw [cliffordEightHom, CliffordAlgebra.lift_ι_apply]
-  exact Fintype.linearCombination_apply ℝ _ _
 
 /-- The map is injective, `Cl_{0,8}` being simple, hence bijective, both sides of dimension
 `256`. -/

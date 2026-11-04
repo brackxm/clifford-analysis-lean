@@ -7,8 +7,6 @@ module
 
 public import CliffordAnalysis.GeneralizedTaylor.CKOrderAnalytic
 public import CliffordAnalysis.GeneralizedTaylor.LaurentCoefficientTube
-public import CliffordAnalysis.Axial.FueterSceLocal
-public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionals
 public import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
 
 /-!
@@ -432,7 +430,7 @@ theorem summable_generalizedCKSeriesCoeff {ρ t : ℝ} (hρ : 0 ≤ ρ)
 /-- **`ψ` on the spheres**: for `ρ ≥ 0`, `|ξ| = 1`, and both series summable,
 `ψ(t, ρξ) = ρᵏ (A_ρ(t) P̃ₖ(ξ) + B_ρ(t) P̃ₖ(ξ) ξ)`. -/
 theorem generalizedCKOrderSeriesRight_smul_unit (hP : P ∈ homogeneousCliffordSubmodule (n + 1) k)
-    {ρ : ℝ} (hρ : 0 ≤ ρ) (ξ : EuclideanPoint (n + 1)) (hξ : euclideanSqNorm ξ = 1) (t : ℝ)
+    {ρ : ℝ} (hρ : 0 ≤ ρ) (ξ : EuclideanPoint (n + 1)) (hξ : euclideanNormSq ξ = 1) (t : ℝ)
     (hs : Summable fun j => (iteratedDeriv j φ t / generalizedCKOrderConst (n + 1) k j) •
       𝔈 (cliffordPolynomialRealize (n + 1) (polynomialPositionPower j P) (ρ • ξ)))
     (hc : Summable fun j => ρ ^ j * |iteratedDeriv j φ t / generalizedCKOrderConst (n + 1) k j|) :

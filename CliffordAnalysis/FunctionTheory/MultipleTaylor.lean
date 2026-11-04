@@ -5,9 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import Mathlib.Analysis.Analytic.Binomial
-public import CliffordAnalysis.Harmonic.CauchyBall
-public import CliffordAnalysis.Harmonic.OuterExpansion
 public import CliffordAnalysis.FunctionTheory.OuterBasis
 
 /-!

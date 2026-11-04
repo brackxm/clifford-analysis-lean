@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.IndependentProofs.Polarization.FueterPairContexts
-public import Mathlib.Data.List.Zip
 
 /-!
 # Swap closure of the permutation-context list

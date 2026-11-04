@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Spherical.Spin.SpinKernel
 public import CliffordAnalysis.Euclidean.SignatureLipschitz
-public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 /-!
@@ -51,6 +50,8 @@ noncomputable section
 open CliffordAlgebra
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

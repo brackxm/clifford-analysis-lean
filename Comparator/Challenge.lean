@@ -90,22 +90,46 @@ public import CliffordAnalysis.Spherical.Spin.Rotation
 public import CliffordAnalysis.Spherical.SphereIntegral
 public import CliffordAnalysis.Spherical.Zonal
 
-public import Comparator.Challenge.Bra76a
-public import Comparator.Challenge.BSV17
-public import Comparator.Challenge.BDS82
-public import Comparator.Challenge.DSS92
-public import Comparator.Challenge.Bra19
-public import Comparator.Challenge.DDG23
-public import Comparator.Challenge.BDKS05
-public import Comparator.Challenge.Bra24b
-public import Comparator.Challenge.Som88
-public import Comparator.Challenge.Fis18
-public import Comparator.Challenge.BCRS89
-public import Comparator.Challenge.BDS10
-public import Comparator.Challenge.Del07
-public import Comparator.Challenge.BDS02
-public import Comparator.Challenge.MR02
-public import Comparator.Challenge.Som00
+public import Comparator.Challenge.Brackx1976KMonogenic
+public import Comparator.Challenge.Brackx1976NonKMonogenicPoints
+public import Comparator.Challenge.Brackx1978BehaviourAtInfinity
+public import Comparator.Challenge.Brackx1979QuaternionExponential
+public import Comparator.Challenge.BrackxIntegralForms
+public import Comparator.Challenge.DelangheBrackx1979RegularAtInfinity
+public import Comparator.Challenge.BrackxQuaternionHilbertModule
+public import Comparator.Challenge.Brackx1974QuaternionHilbertSpaces
+public import Comparator.Challenge.DelangheBrackx1978HilbertModules
+public import Comparator.Challenge.BrackxPincket1982NewtonianPotential
+public import Comparator.Challenge.BrackxPincket1985HartogsTheorems
+public import Comparator.Challenge.BrackxPincket1986BiregularSeries
+public import Comparator.Challenge.BrackxEtAl1984CauchyKowalewski
+public import Comparator.Challenge.BrackxPincket1984BochnerMartinelli
+public import Comparator.Challenge.BrackxPincket1985BiregularDomains
+public import Comparator.Challenge.BrackxPincket1986BiregularSpecialTopics
+public import Comparator.Challenge.BrackxEtAl1987GeneralizedInverses
+public import Comparator.Challenge.BrackxVanAcker1989HardySpaces
+public import Comparator.Challenge.BrackxVanAcker1993ConjugatePoisson
+public import Comparator.Challenge.BrackxEtAl1994BergmanKernels
+public import Comparator.Challenge.BrackxVanAcker1993BoundaryValues
+public import Comparator.Challenge.BrackxDeSchepper2004ConjugateHarmonicSpherical
+public import Comparator.Challenge.BrackxEtAl2005CliffordOrthogonalPolynomials
+
+public import Comparator.Challenge.BrackxDeSchepper2009HilbertTransformSphere
+public import Comparator.Challenge.BrackxEtAl2017RadialDerivativeDelta
+public import Comparator.Challenge.BrackxEtAl1982CliffordAnalysis
+public import Comparator.Challenge.DelangheEtAl1992SpinorValuedFunctions
+public import Comparator.Challenge.Brackx2019RadialAngularDerivatives
+public import Comparator.Challenge.DeMartinoEtAl2023FueterSceQian
+public import Comparator.Challenge.BrackxEtAl2006DistributionsOverview
+public import Comparator.Challenge.Brackx2024SignumTransforms
+public import Comparator.Challenge.Sommen1988PlaneWaves
+public import Comparator.Challenge.Fischer1918Differentiationsprozesse
+public import Comparator.Challenge.BrackxEtAl1989HarmonicMonogenicDecomposition
+public import Comparator.Challenge.BrackxEtAl2010FischerDecompositions
+public import Comparator.Challenge.Delanghe2007RieszSystem
+public import Comparator.Challenge.BrackxEtAl2002ConjugateHarmonic
+public import Comparator.Challenge.MalonekRen2002Almansi
+public import Comparator.Challenge.Sommen2000FueterTheorem
 
 /-!
 # The comparator challenge: the paper's headline theorems, stated

@@ -6,7 +6,6 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Scalar.FischerDirectSum
 public import CliffordAnalysis.Scalar.FischerOrthogonal
 
 /-!
@@ -45,6 +44,8 @@ open scoped BigOperators
 noncomputable section
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 open MvPolynomial
 

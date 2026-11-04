@@ -5,9 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Analysis.ParametricSmooth
 public import CliffordAnalysis.Harmonic.MonogenicSpace
-public import CliffordAnalysis.Smooth.Euler
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 
 /-!
@@ -60,6 +58,8 @@ open MeasureTheory Filter Topology Set
 open scoped ContDiff unitInterval
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

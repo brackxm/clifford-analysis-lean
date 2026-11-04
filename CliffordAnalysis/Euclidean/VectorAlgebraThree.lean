@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Euclidean.Basis
 public import CliffordAnalysis.Euclidean.Centre
 public import Mathlib.Algebra.Quaternion
 public import Mathlib.LinearAlgebra.CrossProduct
@@ -180,15 +179,6 @@ local notation "ιₙ" => ι (euclideanQuadraticForm n)
 def wedgeBivector (y z : Fin n → ℝ) : EuclideanCliffordAlgebra n :=
   (2⁻¹ : ℝ) • (ιₙ y * ιₙ z - ιₙ z * ιₙ y)
 
-theorem ι_mul_ι_add_ι_mul_ι_euclidean (a b : Fin n → ℝ) :
-    ιₙ a * ιₙ b + ιₙ b * ιₙ a = algebraMap ℝ _ (-2 * (a ⬝ᵥ b)) := by
-  rw [ι_mul_ι_add_swap]
-  congr 1
-  rw [QuadraticMap.polar, euclideanQuadraticForm, QuadraticMap.weightedSumSquares_apply,
-    QuadraticMap.weightedSumSquares_apply, QuadraticMap.weightedSumSquares_apply, dotProduct,
-    Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
-  exact Finset.sum_congr rfl fun i _ => by simp; ring
-
 /-- A vector `y` anticommutes with `y ∧ z`. -/
 theorem ι_mul_wedgeBivector_left (y z : Fin n → ℝ) :
     ιₙ y * wedgeBivector y z = -(wedgeBivector y z * ιₙ y) := by
@@ -224,9 +214,9 @@ theorem ι_mul_wedgeBivector_of_mem_span (y z : Fin n → ℝ) (a b : ℝ) :
 theorem ι_mul_wedgeBivector_of_orthogonal {x y z : Fin n → ℝ} (hy : x ⬝ᵥ y = 0) (hz : x ⬝ᵥ z = 0) :
     ιₙ x * wedgeBivector y z = wedgeBivector y z * ιₙ x := by
   have ay : ιₙ x * ιₙ y = -(ιₙ y * ιₙ x) := by
-    rw [eq_neg_iff_add_eq_zero, ι_mul_ι_add_ι_mul_ι_euclidean, hy, mul_zero, map_zero]
+    rw [eq_neg_iff_add_eq_zero, ι_mul_ι_add_ι_mul_ι, hy, mul_zero, map_zero]
   have az : ιₙ x * ιₙ z = -(ιₙ z * ιₙ x) := by
-    rw [eq_neg_iff_add_eq_zero, ι_mul_ι_add_ι_mul_ι_euclidean, hz, mul_zero, map_zero]
+    rw [eq_neg_iff_add_eq_zero, ι_mul_ι_add_ι_mul_ι, hz, mul_zero, map_zero]
   simp only [wedgeBivector, mul_smul_comm, smul_mul_assoc]
   congr 1
   calc ιₙ x * (ιₙ y * ιₙ z - ιₙ z * ιₙ y)
@@ -259,7 +249,7 @@ theorem wedgeBivector_mul_self (y z : Fin n → ℝ) :
     wedgeBivector y z * wedgeBivector y z =
       algebraMap ℝ _ (-((y ⬝ᵥ y) * (z ⬝ᵥ z) - (y ⬝ᵥ z) ^ 2)) := by
   have hzy : ιₙ z * ιₙ y = algebraMap ℝ _ (-2 * (y ⬝ᵥ z)) - ιₙ y * ιₙ z := by
-    rw [← ι_mul_ι_add_ι_mul_ι_euclidean]; abel
+    rw [← ι_mul_ι_add_ι_mul_ι]; abel
   have hX : wedgeBivector y z = ιₙ y * ιₙ z + algebraMap ℝ _ (y ⬝ᵥ z) := by
     rw [wedgeBivector, hzy]
     rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one]

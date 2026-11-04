@@ -72,7 +72,7 @@ theorem eqOn_smoothCKTimeDerivative_innerGeneralizedPower (hn : 2 ≤ n) (α : �
   subst ht
   have hx : x ≠ 0 := fun h => by
     have := (mem_axialDomain_generalizedPowerDomain.1 hp).1
-    simp [h, euclideanSqNorm, euclideanNormSq] at this
+    simp [h, euclideanNormSq] at this
   rw [smoothCKTimeDerivative_zero_fst (hF _ hp)]
   have hfun : (fun y => innerGeneralizedPower α k P (0, y)) =
       fun y => euclideanNormSq y ^ (α / 2) • cliffordPolynomialRealize n P y := by
@@ -103,8 +103,8 @@ theorem eqOn_smoothCKTimeDerivative_outerGeneralizedPower (hn : 2 ≤ n) (β : �
   rintro ⟨t, x⟩ hp ht
   simp only at ht
   subst ht
-  have hs : 0 < euclideanSqNorm x := (mem_axialDomain_generalizedPowerDomain.1 hp).1
-  have hx : x ≠ 0 := fun h => by simp [h, euclideanSqNorm, euclideanNormSq] at hs
+  have hs : 0 < euclideanNormSq x := (mem_axialDomain_generalizedPowerDomain.1 hp).1
+  have hx : x ≠ 0 := fun h => by simp [h, euclideanNormSq] at hs
   rw [smoothCKTimeDerivative_zero_fst (hF _ hp)]
   have hfun : (fun y => outerGeneralizedPower β k P (0, y)) =
       fun y => euclideanNormSq y ^ (β / 2) • smoothPosition (cliffordPolynomialRealize n P) y := by

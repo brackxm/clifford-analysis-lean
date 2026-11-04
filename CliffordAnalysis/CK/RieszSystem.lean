@@ -7,8 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CK.ConjugatePotential
-public import CliffordAnalysis.Euclidean.MonomialProduct
-public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 
 /-!
 # The Riesz system and harmonic potentials

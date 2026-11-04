@@ -5,13 +5,10 @@ Authors: Michael Brackx
 -/
 module
 
-public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Algebra.QuaternionBasis
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
-public import Mathlib.Algebra.Star.Pi
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
-public import Mathlib.RingTheory.TensorProduct.Basic
 
 /-!
 # Real and quaternionic structures on complex vector spaces
@@ -20,7 +17,7 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 (`J(v + w) = J v + J w`, `J(cv) = c̄ J v`) with `J² = 1` is a **real structure**, with `J² = −1` a
 **quaternionic structure**:
 
-* `realPart`, `imagPart`, `isCompl_realPart_imagPart`, `finrank_realPart` — a real structure splits
+* `IsAntilinear.realPart`, `IsAntilinear.imagPart`, `isCompl_realPart_imagPart`, `finrank_realPart` — a real structure splits
   `V`, as a real space, into `Re V = {Jv = v}` and `Im V = {Jv = −v} = i Re V` [DSS92, I.4.1.2], and
   `dim_ℝ Re V = dim_ℂ V`; `isRealStructure_star` — conjugation on `ℂ^ι`, the complexification of `ℝ^ι`;
 * `realPartComplexifyEquiv`, `complexTensorEquivProd` — a real structure exhibits `V` as the
@@ -91,24 +88,24 @@ end IsAntilinear
 /-! ## Real structures -/
 
 /-- `Re V = {v : J v = v}`. -/
-def realPart {J : V → V} (hJ : IsAntilinear J) : Submodule ℝ V :=
+def IsAntilinear.realPart {J : V → V} (hJ : IsAntilinear J) : Submodule ℝ V :=
   LinearMap.ker (hJ.toRealLinear - LinearMap.id)
 
 /-- `Im V = {v : J v = −v}`. -/
-def imagPart {J : V → V} (hJ : IsAntilinear J) : Submodule ℝ V :=
+def IsAntilinear.imagPart {J : V → V} (hJ : IsAntilinear J) : Submodule ℝ V :=
   LinearMap.ker (hJ.toRealLinear + LinearMap.id)
 
 variable {J : V → V}
 
-theorem mem_realPart (hJ : IsAntilinear J) (v : V) : v ∈ realPart hJ ↔ J v = v := by
-  simp [realPart, sub_eq_zero]
+theorem mem_realPart (hJ : IsAntilinear J) (v : V) : v ∈ hJ.realPart ↔ J v = v := by
+  simp [IsAntilinear.realPart, sub_eq_zero]
 
-theorem mem_imagPart (hJ : IsAntilinear J) (v : V) : v ∈ imagPart hJ ↔ J v = -v := by
-  simp [imagPart, add_eq_zero_iff_eq_neg]
+theorem mem_imagPart (hJ : IsAntilinear J) (v : V) : v ∈ hJ.imagPart ↔ J v = -v := by
+  simp [IsAntilinear.imagPart, add_eq_zero_iff_eq_neg]
 
 /-- `Im V = i Re V`. -/
 theorem I_smul_mem_imagPart_iff (hJ : IsAntilinear J) (v : V) :
-    Complex.I • v ∈ imagPart hJ ↔ v ∈ realPart hJ := by
+    Complex.I • v ∈ hJ.imagPart ↔ v ∈ hJ.realPart := by
   rw [mem_imagPart, mem_realPart, hJ.map_smul, Complex.star_def, Complex.conj_I, neg_smul]
   constructor
   · intro h
@@ -118,7 +115,7 @@ theorem I_smul_mem_imagPart_iff (hJ : IsAntilinear J) (v : V) :
 
 /-- **`V = Re V ⊕ Im V`** as a real space [DSS92, I.4.1.2, p. 91]. -/
 theorem isCompl_realPart_imagPart (hJ : IsRealStructure J) :
-    IsCompl (realPart hJ.toIsAntilinear) (imagPart hJ.toIsAntilinear) := by
+    IsCompl (hJ.toIsAntilinear.realPart) (hJ.toIsAntilinear.imagPart) := by
   have h2 : (2 : ℝ) ≠ 0 := two_ne_zero
   refine ⟨?_, ?_⟩
   · rw [Submodule.disjoint_def]
@@ -139,7 +136,7 @@ theorem isCompl_realPart_imagPart (hJ : IsRealStructure J) :
         ← smul_neg, neg_add, neg_neg, add_comm]
 
 /-- Multiplication by `i`, a real isomorphism `Re V ≃ Im V`. -/
-def realPartEquivImagPart (hJ : IsAntilinear J) : realPart hJ ≃ₗ[ℝ] imagPart hJ where
+def realPartEquivImagPart (hJ : IsAntilinear J) : hJ.realPart ≃ₗ[ℝ] hJ.imagPart where
   toFun v := ⟨Complex.I • (v : V), (I_smul_mem_imagPart_iff hJ v).2 v.2⟩
   invFun w := ⟨(-Complex.I) • (w : V), by
     rw [← I_smul_mem_imagPart_iff, smul_smul, mul_neg, Complex.I_mul_I, neg_neg, one_smul]
@@ -151,7 +148,7 @@ def realPartEquivImagPart (hJ : IsAntilinear J) : realPart hJ ≃ₗ[ℝ] imagPa
 
 /-- **`dim_ℝ Re V = dim_ℂ V`**: `Re V` is a real form of `V`. -/
 theorem finrank_realPart [FiniteDimensional ℂ V] (hJ : IsRealStructure J) :
-    finrank ℝ (realPart hJ.toIsAntilinear) = finrank ℂ V := by
+    finrank ℝ (hJ.toIsAntilinear.realPart) = finrank ℂ V := by
   have hc := Submodule.finrank_add_eq_of_isCompl (isCompl_realPart_imagPart hJ)
   rw [← (realPartEquivImagPart hJ.toIsAntilinear).finrank_eq, finrank_real_of_complex] at hc
   omega
@@ -173,13 +170,13 @@ def complexTensorEquivProd (W : Type*) [AddCommGroup W] [Module ℝ W] :
       (LinearEquiv.prodCongr (TensorProduct.lid ℝ W) (TensorProduct.lid ℝ W)))
 
 /-- `z ⊗ v ↦ z v` on the real part, complex linear. -/
-def realPartComplexify (hJ : IsAntilinear J) : ℂ ⊗[ℝ] realPart hJ →ₗ[ℂ] V :=
+def realPartComplexify (hJ : IsAntilinear J) : ℂ ⊗[ℝ] hJ.realPart →ₗ[ℂ] V :=
   TensorProduct.AlgebraTensorModule.lift
-    { toFun := fun z => (LinearMap.restrictScalars ℝ (LinearMap.lsmul ℂ V z)).comp (realPart hJ).subtype
+    { toFun := fun z => (LinearMap.restrictScalars ℝ (LinearMap.lsmul ℂ V z)).comp (hJ.realPart).subtype
       map_add' := fun z w => by ext v; simp
       map_smul' := fun c z => by ext v; simp [mul_smul] }
 
-theorem realPartComplexify_tmul (hJ : IsAntilinear J) (z : ℂ) (v : realPart hJ) :
+theorem realPartComplexify_tmul (hJ : IsAntilinear J) (z : ℂ) (v : hJ.realPart) :
     realPartComplexify hJ (z ⊗ₜ v) = z • (v : V) := rfl
 
 /-- **A real structure exhibits `V` as the complexification of `Re V`** [DSS92, I.4.1.2, p. 91]:
@@ -190,22 +187,22 @@ theorem bijective_realPartComplexify [FiniteDimensional ℂ V] (hJ : IsRealStruc
     intro v
     obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.1
       ((isCompl_realPart_imagPart hJ).codisjoint.eq_top ▸ Submodule.mem_top (x := v))
-    have hb' : (-Complex.I) • b ∈ realPart hJ.toIsAntilinear := by
+    have hb' : (-Complex.I) • b ∈ hJ.toIsAntilinear.realPart := by
       rw [← I_smul_mem_imagPart_iff, smul_smul, mul_neg, Complex.I_mul_I, neg_neg, one_smul]
       exact hb
     refine ⟨1 ⊗ₜ ⟨a, ha⟩ + Complex.I ⊗ₜ ⟨(-Complex.I) • b, hb'⟩, ?_⟩
     rw [map_add, realPartComplexify_tmul, realPartComplexify_tmul]
     simp [smul_smul]
-  have hfr : finrank ℂ (ℂ ⊗[ℝ] realPart hJ.toIsAntilinear) = finrank ℂ V := by
+  have hfr : finrank ℂ (ℂ ⊗[ℝ] hJ.toIsAntilinear.realPart) = finrank ℂ V := by
     rw [Module.finrank_baseChange, finrank_realPart hJ]
-  have : FiniteDimensional ℝ (realPart hJ.toIsAntilinear) := by
+  have : FiniteDimensional ℝ (hJ.toIsAntilinear.realPart) := by
     have : FiniteDimensional ℝ V := Module.Finite.trans ℂ V
     exact FiniteDimensional.finiteDimensional_submodule _
   exact ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfr).2 hsurj, hsurj⟩
 
 /-- `ℂ ⊗_ℝ Re V ≃ₗ[ℂ] V` for a real structure on a finite-dimensional `V`. -/
 def realPartComplexifyEquiv [FiniteDimensional ℂ V] (hJ : IsRealStructure J) :
-    ℂ ⊗[ℝ] realPart hJ.toIsAntilinear ≃ₗ[ℂ] V :=
+    ℂ ⊗[ℝ] hJ.toIsAntilinear.realPart ≃ₗ[ℂ] V :=
   LinearEquiv.ofBijective _ (bijective_realPartComplexify hJ)
 
 /-! ## The conjugate space -/

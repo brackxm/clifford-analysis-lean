@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedPower.GeneralizedCKAppell
-public import CliffordAnalysis.CKSmooth.AxialUniqueness
 public import CliffordAnalysis.Axial.FueterSceHolomorphic
 public import CliffordAnalysis.CKSmooth.GeneralizedCKPlaneWave
 
@@ -379,7 +378,7 @@ theorem eqOn_smoothCKLaplacian_iterate_holomorphic_generalizedCKAnalytic (m : �
         euclideanCliffordCoordinateEquiv N 1 := by
     intro t ht
     rw [← hsum]
-    simp only [smoothAxial, A', B', euclideanSqNorm, euclideanNormSq, Pi.zero_apply,
+    simp only [smoothAxial, A', B', euclideanNormSq, Pi.zero_apply,
       ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, Finset.sum_const_zero, map_zero,
       smul_zero, add_zero]
     rw [axialRadialDeriv_iterate_holA_axis hD hf hint m ht, map_smul, fueterSceConst]
@@ -395,7 +394,7 @@ theorem eqOn_smoothCKLaplacian_iterate_holomorphic_generalizedCKAnalytic (m : �
   have hT : IsOpen {t : ℝ | (t : ℂ) ∈ D} := hD.preimage Complex.continuous_ofReal
   have hp1 : (p.1 : ℂ) ∈ D := by
     refine mem_holDomain_axis.1 (hball ?_)
-    have hq : dist ((p.1, euclideanSqNorm p.2) : ℝ × ℝ) (t₀, 0) < min ε δ := hp
+    have hq : dist ((p.1, euclideanNormSq p.2) : ℝ × ℝ) (t₀, 0) < min ε δ := hp
     rw [Prod.dist_eq] at hq
     rw [Metric.mem_ball, Prod.dist_eq, dist_self, max_eq_left dist_nonneg]
     exact ((le_max_left _ _).trans_lt hq).trans_le (min_le_right _ _)

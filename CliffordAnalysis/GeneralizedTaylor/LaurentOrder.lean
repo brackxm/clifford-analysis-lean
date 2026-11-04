@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedTaylor.CauchyTransformParts
-public import CliffordAnalysis.Spherical.Dirichlet
-public import CliffordAnalysis.Harmonic.RemovableSingularity
 
 /-!
 # Generalized Laurent functions of order `k` on the spheres about the axis
@@ -82,7 +80,7 @@ def generalizedLaurentOrderSubmodule (n k : ℕ) : Submodule ℝ (CliffordPolyno
 def IsGeneralizedLaurentOrder (k : ℕ) (g : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n)
     : Prop :=
   ∀ t ρ : ℝ, 0 < ρ → ∃ R ∈ generalizedLaurentOrderSubmodule n k, ∀ ξ : EuclideanPoint n,
-    euclideanSqNorm ξ = 1 → g (t, ρ • ξ) = cliffordPolynomialRealize n R ξ
+    euclideanNormSq ξ = 1 → g (t, ρ • ξ) = cliffordPolynomialRealize n R ξ
 
 theorem isGeneralizedLaurentOrder_zero (k : ℕ) :
     IsGeneralizedLaurentOrder k (0 : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n) :=
@@ -133,7 +131,7 @@ theorem sphereRestrictL2_mem_sphericalMonogenicPairL2 {k : ℕ} {R : CliffordPol
   exact Submodule.mem_map_of_mem hR
 
 /-- A point of the unit sphere in the coordinate model. -/
-theorem exists_unitSphere_eq {ξ : EuclideanPoint n} (hξ : euclideanSqNorm ξ = 1) :
+theorem exists_unitSphere_eq {ξ : EuclideanPoint n} (hξ : euclideanNormSq ξ = 1) :
     ∃ u : unitSphere n, euclideanSpaceEquiv n u.1 = ξ := by
   refine ⟨⟨(euclideanSpaceEquiv n).symm ξ, ?_⟩, by simp⟩
   have h := euclideanNormSq_euclideanSpaceEquiv_apply ((euclideanSpaceEquiv n).symm ξ)
@@ -148,9 +146,9 @@ theorem exists_unitSphere_eq {ξ : EuclideanPoint n} (hξ : euclideanSqNorm ξ =
 `S^{n−1}`. -/
 theorem realize_eq_zero_of_sum_eq_zero {s : Finset ℕ} {R : ℕ → CliffordPolynomial n}
     (hR : ∀ k ∈ s, R k ∈ generalizedLaurentOrderSubmodule n k)
-    (hsum : ∀ ξ : EuclideanPoint n, euclideanSqNorm ξ = 1 →
+    (hsum : ∀ ξ : EuclideanPoint n, euclideanNormSq ξ = 1 →
       ∑ k ∈ s, cliffordPolynomialRealize n (R k) ξ = 0) :
-    ∀ k ∈ s, ∀ ξ : EuclideanPoint n, euclideanSqNorm ξ = 1 →
+    ∀ k ∈ s, ∀ ξ : EuclideanPoint n, euclideanNormSq ξ = 1 →
       cliffordPolynomialRealize n (R k) ξ = 0 := by
   have h0 : sphereRestrictL2 n (∑ k ∈ s, R k) = 0 := by
     have : sphereRestrict n (∑ k ∈ s, R k) = sphereRestrict n 0 := by
@@ -179,21 +177,21 @@ theorem realize_eq_zero_of_sum_eq_zero {s : Finset ℕ} {R : ℕ → CliffordPol
 
 /-- `x = |x| (x/|x|)` with `x/|x|` a unit vector, for `x ≠ 0`. -/
 theorem exists_pos_smul_unit {x : EuclideanPoint n} (hx : x ≠ 0) :
-    ∃ ρ : ℝ, 0 < ρ ∧ ∃ ξ : EuclideanPoint n, euclideanSqNorm ξ = 1 ∧ x = ρ • ξ := by
-  have hs : 0 < euclideanSqNorm x := by
-    rcases (euclideanSqNorm_nonneg x).lt_or_eq with h | h
+    ∃ ρ : ℝ, 0 < ρ ∧ ∃ ξ : EuclideanPoint n, euclideanNormSq ξ = 1 ∧ x = ρ • ξ := by
+  have hs : 0 < euclideanNormSq x := by
+    rcases (euclideanNormSq_nonneg x).lt_or_eq with h | h
     · exact h
     · exfalso; apply hx
       funext i
-      have h' : ∑ j, x j ^ 2 = 0 := by simpa [euclideanSqNorm, euclideanNormSq] using h.symm
+      have h' : ∑ j, x j ^ 2 = 0 := by simpa [euclideanNormSq] using h.symm
       have := (Finset.sum_eq_zero_iff_of_nonneg fun j _ => sq_nonneg (x j)).1 h' i
         (Finset.mem_univ _)
       simpa using this
-  set ρ := √(euclideanSqNorm x) with hρdef
+  set ρ := √(euclideanNormSq x) with hρdef
   have hρ : 0 < ρ := Real.sqrt_pos.2 hs
   refine ⟨ρ, hρ, ρ⁻¹ • x, ?_, by rw [smul_smul, mul_inv_cancel₀ hρ.ne', one_smul]⟩
-  have e : euclideanSqNorm (ρ⁻¹ • x) = ρ⁻¹ ^ 2 * euclideanSqNorm x := by
-    simp only [euclideanSqNorm, euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
+  have e : euclideanNormSq (ρ⁻¹ • x) = ρ⁻¹ ^ 2 * euclideanNormSq x := by
+    simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
       ← Finset.mul_sum]
   rw [e, inv_pow, hρdef, Real.sq_sqrt hs.le, inv_mul_cancel₀ hs.ne']
 
@@ -208,11 +206,11 @@ theorem IsGeneralizedLaurentOrder.eq_zero_of_sum_eq_zero {s : Finset ℕ}
   intro k hk p hp
   obtain ⟨ρ, hρ, ξ, hξ, hx⟩ := exists_pos_smul_unit hp
   choose R hR hRe using fun j => hg j p.1 ρ hρ
-  have hsum' : ∀ η : EuclideanPoint n, euclideanSqNorm η = 1 →
+  have hsum' : ∀ η : EuclideanPoint n, euclideanNormSq η = 1 →
       ∑ j ∈ s, cliffordPolynomialRealize n (R j) η = 0 := by
     intro η hη
     have hη0 : η ≠ 0 := by
-      rintro rfl; simp [euclideanSqNorm, euclideanNormSq] at hη
+      rintro rfl; simp [euclideanNormSq] at hη
     have hne : ((p.1, ρ • η) : ℝ × EuclideanPoint n).2 ≠ 0 := smul_ne_zero hρ.ne' hη0
     rw [← hsum _ hne]
     exact Finset.sum_congr rfl fun j _ => (hRe j η hη).symm

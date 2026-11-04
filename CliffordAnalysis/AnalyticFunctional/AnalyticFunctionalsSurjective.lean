@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsBidual
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsDerivatives
-public import CliffordAnalysis.Harmonic.Morera
 public import CliffordAnalysis.Harmonic.MonogenicSchwartz
 
 /-!

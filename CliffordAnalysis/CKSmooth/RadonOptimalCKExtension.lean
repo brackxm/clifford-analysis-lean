@@ -58,6 +58,8 @@ open scoped Nat symmDiff
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv n

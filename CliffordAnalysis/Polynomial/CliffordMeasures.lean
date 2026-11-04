@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Polynomial.CliffordHStar
 public import Mathlib.MeasureTheory.VectorMeasure.Integral
-public import Mathlib.Topology.MetricSpace.Thickening
 
 /-!
 # Continuous `Cl_{0,n}`-valued functions and `Cl_{0,n}`-valued measures

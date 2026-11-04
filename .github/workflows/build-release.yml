@@ -1,8 +1,8 @@
 name: Build release
-run-name: Build release 0.1.1
+run-name: Build release 0.2.0
 
 # Manual only: Actions → "Build release" → Run workflow, with "Use workflow from" set to the tag
-# v0.1.1.  Builds this release's sources as deposited on Zenodo; each release tag carries
+# v0.2.0.  Builds this release's sources as deposited on Zenodo; each release tag carries
 # its own version of this file.
 on:
   workflow_dispatch:
@@ -51,13 +51,13 @@ jobs:
         if: steps.cache.outcome == 'failure'
         run: echo "::warning::'lake exe cache get' failed; mathlib is compiled from source."
 
-      - name: Build CliffordAnalysis
+      - name: Build ClassicalAnalysis and CliffordAnalysis
         shell: bash
         run: |
           set -o pipefail
-          lake build CliffordAnalysis 2>&1 | tee build.log
+          lake build ClassicalAnalysis CliffordAnalysis 2>&1 | tee build.log
 
-      - name: Check that CliffordAnalysis uses no sorry
+      - name: Check that ClassicalAnalysis and CliffordAnalysis use no sorry
         shell: bash
         run: |
           status=0
@@ -65,8 +65,8 @@ jobs:
             echo "::error::The build contains declarations that use 'sorry'."
             status=1
           fi
-          if ! python3 scripts/find_sorry.py CliffordAnalysis; then
-            echo "::error::'sorry'/'admit' found in the sources of CliffordAnalysis."
+          if ! python3 scripts/find_sorry.py ClassicalAnalysis CliffordAnalysis; then
+            echo "::error::'sorry'/'admit' found in the sources of ClassicalAnalysis and CliffordAnalysis."
             status=1
           fi
           exit "$status"

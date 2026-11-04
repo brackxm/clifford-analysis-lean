@@ -51,10 +51,10 @@ local notation "ιₙ" => CliffordAlgebra.ι (euclideanQuadraticForm n)
 /-! ## The paravector and the inversion map -/
 
 /-- `|x|² = x₀² + |x|²` for `x = (x₀, x)`. -/
-def ckSqNorm (p : ℝ × EuclideanPoint n) : ℝ := p.1 ^ 2 + euclideanSqNorm p.2
+def ckSqNorm (p : ℝ × EuclideanPoint n) : ℝ := p.1 ^ 2 + euclideanNormSq p.2
 
 theorem continuous_ckSqNorm : Continuous (ckSqNorm (n := n)) := by
-  unfold ckSqNorm euclideanSqNorm euclideanNormSq
+  unfold ckSqNorm euclideanNormSq
   fun_prop
 
 /-- The paravector `x₀ + x`. -/
@@ -77,11 +77,11 @@ def ckInversionMap (p : ℝ × EuclideanPoint n) : ℝ × EuclideanPoint n :=
 theorem ckSqNorm_pos {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) : 0 < ckSqNorm p := by
   rcases eq_or_ne p.2 0 with h2 | h2
   · have h1 : p.1 ≠ 0 := fun h1 => hp (Prod.ext h1 h2)
-    have := euclideanSqNorm_nonneg p.2
+    have := euclideanNormSq_nonneg p.2
     unfold ckSqNorm
     positivity
-  · have : 0 < euclideanSqNorm p.2 :=
-      (euclideanSqNorm_nonneg _).lt_of_ne' fun h => h2 (euclideanSqNorm_eq_zero_iff.1 h)
+  · have : 0 < euclideanNormSq p.2 :=
+      (euclideanNormSq_nonneg _).lt_of_ne' fun h => h2 (euclideanNormSq_eq_zero_iff.1 h)
     unfold ckSqNorm
     positivity
 
@@ -91,7 +91,7 @@ theorem mem_ckKernelDomain {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) :
 /-- `x x̄ = |x|²`. -/
 theorem ckParavector_mul_conj (p : ℝ × EuclideanPoint n) :
     ckParavector p * ckParavectorConj p = algebraMap ℝ _ (ckSqNorm p) := by
-  have hX : ιₙ p.2 * ιₙ p.2 = algebraMap ℝ _ (-euclideanSqNorm p.2) := by
+  have hX : ιₙ p.2 * ιₙ p.2 = algebraMap ℝ _ (-euclideanNormSq p.2) := by
     rw [ι_mul_ι_self, Algebra.algebraMap_eq_smul_one]
   have hc : algebraMap ℝ (EuclideanCliffordAlgebra n) p.1 * ιₙ p.2 =
       ιₙ p.2 * algebraMap ℝ (EuclideanCliffordAlgebra n) p.1 := Algebra.commutes _ _ |>.symm.symm
@@ -151,7 +151,7 @@ theorem hasFDerivAt_ckSqNorm (p : ℝ × EuclideanPoint n) :
     simpa [mul_comm] using this
   have h := h1.add (HasFDerivAt.fun_sum fun i (_ : i ∈ Finset.univ) => h2 i)
   refine h.congr_of_eventuallyEq (Eventually.of_forall fun q => ?_)
-  simp [ckSqNorm, euclideanSqNorm, euclideanNormSq]
+  simp [ckSqNorm, euclideanNormSq]
 
 /-- The derivative `Dρ(p)` of `ρ = |x|²`. -/
 def ckSqNormDeriv (p : ℝ × EuclideanPoint n) : (ℝ × EuclideanPoint n) →L[ℝ] ℝ :=
@@ -191,7 +191,7 @@ theorem hasFDerivAt_ckInversionMap {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) 
 theorem contDiffAt_ckInversionMap {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) :
     ContDiffAt ℝ ∞ ckInversionMap p := by
   have hρ : ContDiff ℝ ∞ (ckSqNorm (n := n)) :=
-    (contDiff_fst.pow 2).add (contDiff_euclideanSqNorm.comp contDiff_snd)
+    (contDiff_fst.pow 2).add (contDiff_euclideanNormSq.comp contDiff_snd)
   exact (hρ.contDiffAt.inv (ckSqNorm_pos hp).ne').smul ckConjMap.contDiff.contDiffAt
 
 /-- The directional derivative of a product. -/
@@ -475,9 +475,9 @@ theorem ckSqNorm_ckInversionMap (p : ℝ × EuclideanPoint n) :
   rcases eq_or_ne (ckSqNorm p) 0 with h | h
   · have h0 : ckSqNorm (ckInversionMap p) = 0 := by
       rw [ckInversionMap, h, inv_zero, zero_smul]
-      simp [ckSqNorm, euclideanSqNorm, euclideanNormSq]
+      simp [ckSqNorm, euclideanNormSq]
     rw [h0, h, inv_zero]
-  · simp only [ckSqNorm, ckInversionMap, ckConjMap, euclideanSqNorm, euclideanNormSq] at h ⊢
+  · simp only [ckSqNorm, ckInversionMap, ckConjMap, euclideanNormSq] at h ⊢
     simp only [Prod.smul_fst, Prod.smul_snd, ContinuousLinearMap.prod_apply,
       ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd', neg_apply, Pi.smul_apply,
       Pi.neg_apply, smul_eq_mul, mul_pow, neg_sq, ← Finset.mul_sum]
@@ -494,7 +494,7 @@ theorem ckInversionMap_ckInversionMap {p : ℝ × EuclideanPoint n} (hp : p ≠ 
 /-- `x̄ x = |x|²`. -/
 theorem ckParavectorConj_mul (p : ℝ × EuclideanPoint n) :
     ckParavectorConj p * ckParavector p = algebraMap ℝ _ (ckSqNorm p) := by
-  have hX : ιₙ p.2 * ιₙ p.2 = algebraMap ℝ _ (-euclideanSqNorm p.2) := by
+  have hX : ιₙ p.2 * ιₙ p.2 = algebraMap ℝ _ (-euclideanNormSq p.2) := by
     rw [ι_mul_ι_self, Algebra.algebraMap_eq_smul_one]
   have hc : ιₙ p.2 * algebraMap ℝ (EuclideanCliffordAlgebra n) p.1 =
       algebraMap ℝ (EuclideanCliffordAlgebra n) p.1 * ιₙ p.2 := (Algebra.commutes _ _).symm
@@ -528,14 +528,14 @@ theorem ckInversion_ckInversion (f : ℝ × EuclideanPoint n → EuclideanCliffo
   rw [ckInversionMap_ckInversionMap hp, ← mul_assoc, hE, one_mul]
 
 theorem ckSqNorm_nonneg (p : ℝ × EuclideanPoint n) : 0 ≤ ckSqNorm p := by
-  have := euclideanSqNorm_nonneg p.2
+  have := euclideanNormSq_nonneg p.2
   unfold ckSqNorm
   positivity
 
 /-- `|λx|² = λ² |x|²`. -/
 theorem ckSqNorm_smul (c : ℝ) (p : ℝ × EuclideanPoint n) :
     ckSqNorm (c • p) = c ^ 2 * ckSqNorm p := by
-  simp only [ckSqNorm, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, euclideanSqNorm, euclideanNormSq,
+  simp only [ckSqNorm, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, euclideanNormSq,
     Pi.smul_apply, mul_pow, ← Finset.mul_sum]
   ring
 

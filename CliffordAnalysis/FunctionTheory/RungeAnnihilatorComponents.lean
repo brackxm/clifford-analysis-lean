@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.RungeAnnihilator
-public import CliffordAnalysis.FunctionTheory.LaurentKernelEstimate
 public import CliffordAnalysis.FunctionTheory.OuterBasis
 
 /-!

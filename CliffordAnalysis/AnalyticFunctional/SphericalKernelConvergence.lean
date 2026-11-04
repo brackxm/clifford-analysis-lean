@@ -48,7 +48,7 @@ theorem continuousOn_sphericalKernelFactor {K : Set (EuclideanPoint n)} (hK0 : �
         CliffordAlgebra.ι (euclideanQuadraticForm n))
   refine ContinuousOn.mul (ContinuousOn.abs (continuousOn_const.mul fun u hu => ?_))
     hι.norm.continuousOn
-  exact (contDiff_euclideanNormSq.continuous.continuousAt.rpow_const
+  exact ((contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).continuous.continuousAt.rpow_const
     (Or.inl (euclideanNormSq_ne_zero (hK0 u hu)))).continuousWithinAt
 
 /-- **A geometric bound for the kernels on a compact set of pairs**: if `K` is compact and

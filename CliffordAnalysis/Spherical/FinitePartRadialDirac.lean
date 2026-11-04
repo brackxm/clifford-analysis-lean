@@ -49,7 +49,7 @@ Fourier images of `∂T_λ` and `2πi y F[T_λ]`, for `−m < λ < 0`
 (`exists_radialFinitePartCoord_ne_printedFourierDirac`).
 
 The rules hold for `s + m − 1` off `{0, −1, −2, …}`, the hypotheses of the derivative rule of
-`Analysis/FinitePart.lean` (the source's `λ ≠ −m − 2l` excludes only the genuine poles; the
+`ClassicalAnalysis/FinitePart.lean` (the source's `λ ≠ −m − 2l` excludes only the genuine poles; the
 removable ones are not treated here).
 
 See the reference key in `references.md`.
@@ -63,6 +63,8 @@ open Set Filter Topology MeasureTheory
 open scoped ContDiff
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {m : ℕ} {φ : EuclideanPoint m → ℝ}
 
@@ -556,7 +558,7 @@ theorem radialFinitePart_coord_mul (hm : 0 < m) (j : Fin m) {s : ℝ} (hs : -(m 
   congr 1
   funext y
   rcases (Real.sqrt_nonneg (euclideanNormSq y)).eq_or_lt with h0 | hpos
-  · have hj : y j = 0 := abs_nonpos_iff.1 ((abs_coord_le_euclideanNorm y j).trans h0.symm.le)
+  · have hj : y j = 0 := abs_nonpos_iff.1 ((abs_apply_le_euclideanNorm y j).trans h0.symm.le)
     simp [hj]
   · change 0 < euclideanNorm y at hpos
     rw [Real.rpow_add hpos, Real.rpow_one]
@@ -596,7 +598,7 @@ theorem exists_radialFinitePartCoord_pos (hm : 0 < m) {s : ℝ} (hs : -(m : ℝ)
     have h1 := hball y hy
     have hb : 0 < b y := b.pos_of_mem_ball hy
     have hpos : 0 < euclideanNorm y :=
-      lt_of_lt_of_le (by linarith) ((le_abs_self _).trans (abs_coord_le_euclideanNorm y j))
+      lt_of_lt_of_le (by linarith) ((le_abs_self _).trans (abs_apply_le_euclideanNorm y j))
     exact (by positivity : 0 < y j / euclideanNorm y * (euclideanNorm y ^ s * b y)).ne'
   · refine AEStronglyMeasurable.mul ?_
       (integrable_euclideanNorm_rpow_mul hm b.contDiff b.hasCompactSupport hs).aestronglyMeasurable
@@ -608,7 +610,7 @@ theorem exists_radialFinitePartCoord_pos (hm : 0 < m) {s : ℝ} (hs : -(m : ℝ)
     refine mul_le_of_le_one_left (norm_nonneg _) ?_
     have h0 : 0 ≤ euclideanNorm y := Real.sqrt_nonneg _
     rw [Real.norm_eq_abs, abs_div, abs_of_nonneg h0]
-    exact div_le_one_of_le₀ (abs_coord_le_euclideanNorm y j) h0
+    exact div_le_one_of_le₀ (abs_apply_le_euclideanNorm y j) h0
 
 omit hφ hcs in
 /-- **The printed Fourier symbol of `∂` on `T_λ` fails** [Bra24b, Example 1, pp. 6–7]: for

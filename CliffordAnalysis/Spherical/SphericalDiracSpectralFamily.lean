@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.SphericalDiracL2
-public import CliffordAnalysis.Analysis.DiagonalFunctionalCalculus
+public import ClassicalAnalysis.DiagonalFunctionalCalculus
 
 /-!
 # The spectral family of the spherical Dirac operator
@@ -21,7 +21,7 @@ on `M_k` and `k + n − 1` on `ω M_k`:
 
 * `sphereAngularSpectralFamily` — `U_λ f = ∑_{μᵢ ≤ λ} Pᵢ f` over the pieces of
   `sphericalDiracPiece_isHilbertSum`, the source's family (`spectralFamily`,
-  `Analysis/DiagonalSpectralFamily.lean`).
+  `ClassicalAnalysis/DiagonalSpectralFamily.lean`).
 * `starProjection_sphereAngularSpectralFamily_inl`, `_inr` — its projections onto `M_k` and
   `ω M_k`: `P(k) U_λ f = P(k) f` for `−k ≤ λ`, `Q(k) U_λ f = Q(k) f` for `k + n − 1 ≤ λ`, else `0`.
 * `sphereAngularSpectralFamily_sphereAngularSpectralFamily`, `inner_sphereAngularSpectralFamily_left`,
@@ -30,7 +30,7 @@ on `M_k` and `k + n − 1` on `ω M_k`:
 
 * `sphereAngularSpectralMeasure_Iic`, `integral_id_sphereAngularSpectralMeasure` — **`Γ = ∫ λ dU_λ`** in the
   weak form: the spectral measure `μ_f = ∑ᵢ ‖Pᵢ f‖² δ_{μᵢ}` has `μ_f((−∞, λ]) = ‖U_λ f‖²` and
-  `⟪Γ f, f⟫ = ∫ λ dμ_f(λ)` for `f` in the domain of `Γ` (`Analysis/DiagonalFunctionalCalculus.lean`).
+  `⟪Γ f, f⟫ = ∫ λ dμ_f(λ)` for `f` in the domain of `Γ` (`ClassicalAnalysis/DiagonalFunctionalCalculus.lean`).
 
 ## Deviations from the source
 
@@ -47,6 +47,8 @@ noncomputable section
 open Filter Topology
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

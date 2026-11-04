@@ -6,9 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
-public import CliffordAnalysis.CK.PositionPowerExtension
 public import CliffordAnalysis.Axial.CKFischerOrthogonality
-public import CliffordAnalysis.Smooth.Rodrigues
 public import CliffordAnalysis.Spherical.HermiteCompleteness
 
 /-!

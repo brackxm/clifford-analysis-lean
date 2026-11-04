@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.ComplexClifford
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
-public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 public import Mathlib.Algebra.Central.End
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm

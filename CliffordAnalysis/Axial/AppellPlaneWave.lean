@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Axial.AppellPolynomial
-public import CliffordAnalysis.Spherical.InvariantPolynomial
 public import CliffordAnalysis.Spherical.Moments
 public import CliffordAnalysis.Spherical.PlaneWaveIntegral
 public import CliffordAnalysis.Spherical.Zonal

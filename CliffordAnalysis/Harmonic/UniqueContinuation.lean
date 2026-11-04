@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Harmonic.Reflection
 public import CliffordAnalysis.Harmonic.Analyticity
-public import CliffordAnalysis.Harmonic.HarmonicConvergence
 
 /-!
 # Unique continuation from Cauchy data on a hyperplane

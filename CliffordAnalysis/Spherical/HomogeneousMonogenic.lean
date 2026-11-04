@@ -6,10 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Polynomial.HomogeneousDirac
-public import CliffordAnalysis.Polynomial.Position
 public import CliffordAnalysis.Smooth.Euler
-public import CliffordAnalysis.Smooth.ScaleInvariantHarmonic
+public import ClassicalAnalysis.ScaleInvariantHarmonic
 
 /-!
 # A homogeneous monogenic function on `ℝⁿ ∖ {0}` of degree `k ∈ ℕ` is a polynomial
@@ -46,6 +44,8 @@ noncomputable section
 open scoped BigOperators
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

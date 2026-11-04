@@ -7,8 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Smooth.Basic
-public import Mathlib.Analysis.Calculus.ContDiff.Basic
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # `CliffordSmooth` does not depend on the chosen basis or norm

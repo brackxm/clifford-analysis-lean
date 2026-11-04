@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Distribution.Basic
-public import Mathlib.LinearAlgebra.TensorProduct.Basic
 
 /-!
 # Clifford-valued distributions are families of real distributions

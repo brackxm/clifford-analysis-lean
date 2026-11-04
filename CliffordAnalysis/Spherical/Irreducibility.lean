@@ -39,6 +39,8 @@ open MeasureTheory Filter Topology InnerProductSpace
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 

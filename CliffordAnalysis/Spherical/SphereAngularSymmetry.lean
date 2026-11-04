@@ -7,10 +7,7 @@ module
 
 public import CliffordAnalysis.Spherical.BallDivergence
 public import CliffordAnalysis.Spherical.SphericalDiracL2
-public import CliffordAnalysis.Smooth.Euler
-public import CliffordAnalysis.Smooth.Position
 public import CliffordAnalysis.Spherical.CauchyKernel
-public import CliffordAnalysis.Spherical.ProjectionKernel
 
 /-!
 # The spherical Dirac operator on smooth functions: symmetry and the `L²` domain
@@ -58,6 +55,8 @@ open Set
 open scoped ContDiff
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

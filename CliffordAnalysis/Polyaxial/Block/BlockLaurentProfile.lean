@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polyaxial.Block.BlockLaurentEquations
-public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialLaurentConverse
-public import CliffordAnalysis.Harmonic.HarmonicRegularity
 
 /-!
 # The radial profiles of the pieces `x^σ A^σ_{(k)}` of a monogenic function on a ball
@@ -64,11 +62,6 @@ variable {ι X W : Type*} [Fintype ι] [AddCommGroup W] [Module ℝ W]
 /-- The restriction `c ↦ (Φ c x)_{x ∈ F}` of a family of functions to a finite set `F`. -/
 def finsetRestrictMap (Φ : (ι → ℝ) →ₗ[ℝ] X → W) (F : Finset X) : (ι → ℝ) →ₗ[ℝ] F → W :=
   LinearMap.pi fun x : F => LinearMap.proj (R := ℝ) (φ := fun _ : X => W) (x : X) ∘ₗ Φ
-
-omit [Fintype ι] in
-/-- `(Φ c x)_{x ∈ F}`, unfolding the definition. -/
-theorem finsetRestrictMap_apply (Φ : (ι → ℝ) →ₗ[ℝ] X → W) (F : Finset X) (c : ι → ℝ)
-    (x : F) : finsetRestrictMap Φ F c x = Φ c x := rfl
 
 /-- **Independence on a finite set**: if `c ↦ ∑_i c_i φ_i` is injective into functions on `X`,
 `ι` finite, then it is injective already on some finite `F ⊆ X`, with a linear left inverse

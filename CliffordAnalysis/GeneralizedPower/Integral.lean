@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedPower.CauchyTypeIntegral
-public import CliffordAnalysis.GeneralizedPower.Kelvin
 public import CliffordAnalysis.GeneralizedPower.PlaneWaveGlobal
 public import CliffordAnalysis.GeneralizedPower.Derivative
 public import CliffordAnalysis.FunctionTheory.ConjugateHarmonic
@@ -196,7 +195,7 @@ def generalizedPowerIntegral (α : ℝ) (k : ℕ) (P : CliffordPolynomial n) (p 
 `a = (n + 1)/2 + k`. -/
 theorem generalizedCauchyKernel_apply (k : ℕ) (P : CliffordPolynomial n) (t : ℝ)
     (x : EuclideanPoint n) :
-    generalizedCauchyKernel k P (t, x) = (t ^ 2 + euclideanSqNorm x) ^ (-(((n : ℝ) + 1) / 2 + k)) •
+    generalizedCauchyKernel k P (t, x) = (t ^ 2 + euclideanNormSq x) ^ (-(((n : ℝ) + 1) / 2 + k)) •
       (t • cliffordPolynomialRealize n P x - ιₙ x * cliffordPolynomialRealize n P x) := by
   simp only [generalizedCauchyKernel, ckSqNorm, ckParavectorConj, sub_mul,
       Algebra.algebraMap_eq_smul_one,
@@ -207,15 +206,15 @@ theorem generalizedCauchyKernel_apply (k : ℕ) (P : CliffordPolynomial n) (t : 
 /-- **The integral on `x₀ = 0`** [DSS92, III.3.2, p. 334]: for `−1 < α < n + 2k − 1` and `x ≠ 0`,
 `Λ(0, x) = σ(α + 1) |x|^{α+1−n−2k} Pₖ(x) − σ(α) x |x|^{α−n−2k} Pₖ(x)`, `σ` the Beta constants. -/
 theorem generalizedPowerIntegral_zero_fst {α : ℝ} {k : ℕ} (hα : -1 < α) (hαn : α < n + 2 * k - 1)
-    (P : CliffordPolynomial n) {x : EuclideanPoint n} (hx : 0 < euclideanSqNorm x) :
+    (P : CliffordPolynomial n) {x : EuclideanPoint n} (hx : 0 < euclideanNormSq x) :
     generalizedPowerIntegral α k P (0, x) =
       betaHalf (α + 1) (((n : ℝ) + 1) / 2 + k) •
-          (euclideanSqNorm x ^ ((α + 1 - n - 2 * k) / 2) • cliffordPolynomialRealize n P x) -
+          (euclideanNormSq x ^ ((α + 1 - n - 2 * k) / 2) • cliffordPolynomialRealize n P x) -
         betaHalf α (((n : ℝ) + 1) / 2 + k) •
-          (euclideanSqNorm x ^ ((α - n - 2 * k) / 2) •
+          (euclideanNormSq x ^ ((α - n - 2 * k) / 2) •
             (ιₙ x * cliffordPolynomialRealize n P x)) := by
   set a : ℝ := ((n : ℝ) + 1) / 2 + k with ha_def
-  set ρ := euclideanSqNorm x
+  set ρ := euclideanNormSq x
   set Px := cliffordPolynomialRealize n P x
   set Q := ιₙ x * Px
   obtain ⟨hI1, hV1⟩ := integral_rpow_mul_sq_add_rpow_neg (β := α + 1) (a := a) (by linarith)
@@ -285,7 +284,7 @@ theorem exists_ckSqNorm_shift_ge {K : Set (ℝ × EuclideanPoint n)} (hK : IsCom
       rw [hLe] at this; exact this
     have h1 : (1 + t) / 2 ≤ p.1 + t := by
       have := hM' p hp; have := le_max_left (2 * M + 1) 0; linarith [abs_le.1 (hM' p hp)]
-    have h2 := euclideanSqNorm_nonneg p.2
+    have h2 := euclideanNormSq_nonneg p.2
     simp only [ckSqNorm]
     nlinarith
   obtain ⟨q₀, hq₀, hmin⟩ := hL.exists_isMinOn hLne hφc
@@ -299,7 +298,7 @@ theorem exists_ckSqNorm_shift_ge {K : Set (ℝ × EuclideanPoint n)} (hK : IsCom
       _ ≤ _ := hle
   · have h1 : (1 + t) / 2 ≤ p.1 + t := by
       have := le_max_left (2 * M + 1) 0; linarith [abs_le.1 (hM' p hp)]
-    have h2 := euclideanSqNorm_nonneg p.2
+    have h2 := euclideanNormSq_nonneg p.2
     calc min (1 / 4) (φ q₀) * (1 + t) ^ 2 ≤ 1 / 4 * (1 + t) ^ 2 :=
           mul_le_mul_of_nonneg_right (min_le_left _ _) (by positivity)
       _ ≤ _ := by simp only [ckSqNorm]; nlinarith
@@ -542,7 +541,7 @@ theorem axialDomain_generalizedPowerDomain_subset_negHalfAxis_compl :
   intro p hp hH
   have h := (mem_axialDomain_generalizedPowerDomain.1 hp).1
   rw [hH.1] at h
-  simp [euclideanSqNorm, euclideanNormSq] at h
+  simp [euclideanNormSq] at h
 
 /-- **The integral representation of the generalized powers** [DSS92, III.3.2, (3.4)–(3.7),
 pp. 334–335], `n ≥ 2`, `−1 < α < n + 2k − 1`: on `{|x₀| < |x|}`,

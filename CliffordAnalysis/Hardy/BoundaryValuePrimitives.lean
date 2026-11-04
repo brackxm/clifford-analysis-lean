@@ -5,9 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.CKPrimitive
 public import CliffordAnalysis.GeneralizedPower.FueterSceGlobal
-public import CliffordAnalysis.Analysis.HarmonicConstructions
 
 /-!
 # Iterated `x₀`-primitives and the reflected difference
@@ -62,6 +60,8 @@ noncomputable section
 open Set Filter Topology InnerProductSpace
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

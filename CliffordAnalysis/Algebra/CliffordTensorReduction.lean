@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Grading
 public import Mathlib.LinearAlgebra.QuadraticForm.Prod
 public import Mathlib.RingTheory.TensorProduct.Maps
 

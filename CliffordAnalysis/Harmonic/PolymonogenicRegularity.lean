@@ -8,8 +8,6 @@ module
 public import CliffordAnalysis.Harmonic.MonogenicLimitC1
 public import CliffordAnalysis.Harmonic.DiracSolvability
 public import CliffordAnalysis.Harmonic.PolyharmonicAlmansi
-public import CliffordAnalysis.Harmonic.Analyticity
-public import CliffordAnalysis.Harmonic.Morera
 
 /-!
 # Regularity of `(l)`-monogenic functions

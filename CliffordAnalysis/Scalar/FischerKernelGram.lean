@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Scalar.FischerKernel
 public import Mathlib.LinearAlgebra.Matrix.SchurComplement
-public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.Tactic.LinearCombination
 
 /-!

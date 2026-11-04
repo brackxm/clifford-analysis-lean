@@ -54,6 +54,8 @@ open MeasureTheory Set
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-- **The Funk–Hecke integral** `η ↦ ∫ F(⟨ω, η⟩) h(ω) dσ(ω)` of a class `h ∈ L²(σ; Cl_{0,n})`,

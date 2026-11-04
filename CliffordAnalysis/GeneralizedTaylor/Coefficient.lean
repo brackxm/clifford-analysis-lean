@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.GeneralizedTaylor.Series
 public import CliffordAnalysis.Spherical.GeneralizedTaylor
-public import CliffordAnalysis.Harmonic.HarmonicRegularity
 
 /-!
 # The generalized Taylor coefficients of a monogenic function on a ball
@@ -59,6 +58,8 @@ open Filter Topology Metric
 open scoped ContDiff
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-! ## Derivatives along a line, locally -/
 

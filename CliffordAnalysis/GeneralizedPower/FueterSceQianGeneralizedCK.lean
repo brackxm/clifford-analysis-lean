@@ -114,7 +114,7 @@ def fueterSceQianPow (n : ℕ) (ℓ : ℤ) (p : ℝ × EuclideanPoint n) : Eucli
 theorem abs_fst_sub_lt_of_mem_axialDomain {t₀ ε : ℝ} (hε : ε ≤ |t₀|)
     {p : ℝ × EuclideanPoint n} (hp : p ∈ axialDomain n (Metric.ball (t₀, 0) ε)) :
     |p.1 - t₀| < |t₀| := by
-  have hq : dist ((p.1, euclideanSqNorm p.2) : ℝ × ℝ) (t₀, 0) < ε := hp
+  have hq : dist ((p.1, euclideanNormSq p.2) : ℝ × ℝ) (t₀, 0) < ε := hp
   rw [Prod.dist_eq, Real.dist_eq] at hq
   exact ((le_max_left _ _).trans_lt hq).trans_le hε
 

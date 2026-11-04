@@ -44,6 +44,8 @@ open CliffordAlgebra QuadraticMap
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {p q : ℕ}
 
 theorem polar_sigQuadraticForm_sigVecBasis {i j : Fin (p + q)} (h : i ≠ j) :

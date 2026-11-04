@@ -38,6 +38,8 @@ noncomputable section
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-- **The antipodal map** `A f(ω) = f(−ω)` on `L²(S^{n−1}; Cl_{0,n})` [DSS92, II.1.8.4, p. 200]: the

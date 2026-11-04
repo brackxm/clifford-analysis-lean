@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedPower.SegalBargmannFueterSce
-public import CliffordAnalysis.Analysis.Gaussian.HarmonicOscillator
+public import ClassicalAnalysis.Gaussian.HarmonicOscillator
 
 
 /-!
@@ -17,12 +17,12 @@ public import CliffordAnalysis.Analysis.Gaussian.HarmonicOscillator
 basis through it:
 
 * `realHermiteHilbertBasis` — the normalized Hermite functions `(√π 2ᵏ k!)^{−1/2} hₖ`, a Hilbert
-  basis of the real `L²(ℝ)` (`Analysis/Gaussian/HarmonicOscillator.lean`);
+  basis of the real `L²(ℝ)` (`ClassicalAnalysis/Gaussian/HarmonicOscillator.lean`);
 * `sliceBargmannHilbertBasis` — **a Hilbert basis of `H_s`**, `n ≥ 1`, their images, `H_s` being
   complete as the closed range of `U_s`;
 * `exists_coeFn_sliceBargmannHilbertBasis` — its `k`-th vector is, up to a positive constant, the
   class of `e^{−|x|²/2} |x|^{(1−n)/2} S_C[zᵏ e^{−z²/4}]`, by `U[hₖ] = 2^{−1/2} zᵏ e^{−z²/4}`
-  (`Analysis/Gaussian/HermiteFunctions.lean`);
+  (`ClassicalAnalysis/Gaussian/HermiteFunctions.lean`);
 * `sliceRadon_sliceExtension_segalBargmann_hermiteFunction` — the axial transform of the Hermite
   functions, `Ř U_s hₖ = σ(S^{n−1}) GCK[2^{−1/2} x₀ᵏ e^{−x₀²/4}]` [DDG23, Theorem 6.5, p. 19], by
   `e^{Δ/2} hₖ = 2^{−1/2} xᵏ e^{−x²/4}`;
@@ -43,6 +43,8 @@ noncomputable section
 open MeasureTheory Real Complex
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-- The normalized Hermite functions in the real `L²(ℝ)`. -/
 def normalizedHermiteLpR (k : ℕ) : Lp ℝ 2 (volume : Measure ℝ) :=

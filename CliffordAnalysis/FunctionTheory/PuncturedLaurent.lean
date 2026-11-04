@@ -10,9 +10,6 @@ public import CliffordAnalysis.Harmonic.SphericalMonogenicSeries
 public import CliffordAnalysis.GeneralizedPower.PlaneWaveGlobal
 public import CliffordAnalysis.Spherical.DiracSpherical
 public import CliffordAnalysis.Harmonic.StarLikeAlmansi
-public import CliffordAnalysis.Harmonic.Analyticity
-public import CliffordAnalysis.Smooth.SphereReflection
-public import CliffordAnalysis.Harmonic.Liouville
 
 /-!
 # Monogenic functions on the punctured space

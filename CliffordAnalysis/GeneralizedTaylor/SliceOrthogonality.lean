@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.GeneralizedTaylor.BasisSlice
 public import CliffordAnalysis.GeneralizedTaylor.AxisPolynomial
-public import CliffordAnalysis.Spherical.Polyaxial.SeparatelyMonogenicBasis
 public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialHilbertSum
 
 /-!

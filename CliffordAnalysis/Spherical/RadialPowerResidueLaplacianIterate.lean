@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Analysis.IteratedFDerivSymmetric
+public import ClassicalAnalysis.IteratedFDerivSymmetric
 public import CliffordAnalysis.Spherical.GaussianMultilinearMoments
 public import CliffordAnalysis.Spherical.SphereIntegralRadialTaylor
 
@@ -61,6 +61,8 @@ open Set Filter Topology MeasureTheory
 open scoped ContDiff
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {m : ℕ}
 

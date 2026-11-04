@@ -6,9 +6,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Axial.FueterSceSlice
-public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.Analysis.Complex.CauchyIntegral
-public import CliffordAnalysis.Analysis.ParametricSmooth
+public import ClassicalAnalysis.ParametricSmooth
 
 /-!
 # Fueter–Sce for intrinsic holomorphic functions
@@ -39,6 +38,8 @@ open Set Filter Topology Complex ComplexConjugate Metric
 open scoped ContDiff Real
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-- A square root of `−s`: `i√s` for `s ≥ 0`, `√(−s)` for `s < 0`. -/
 def holW (s : ℝ) : ℂ := if 0 ≤ s then (Real.sqrt s : ℂ) * I else (Real.sqrt (-s) : ℂ)
@@ -727,23 +728,23 @@ theorem holA_holB_cauchyRiemann {f : ℂ → ℂ} {D : Set ℂ} (hD : IsOpen D)
 /-- Off the axis, the function of the theorem is the slice function of `f`: with `z = x₀ + i|x|`,
 `a(x₀, |x|²) + x b(x₀, |x|²) = Re f(z) + (x/|x|) Im f(z)` when `f(z̄) = f(z)‾`. -/
 theorem smoothAxial_holA_holB_of_ne {f : ℂ → ℂ} {n : ℕ} {p : ℝ × EuclideanPoint n} (hp : p.2 ≠ 0)
-    (hc : f (conj ((p.1 : ℂ) + Real.sqrt (euclideanSqNorm p.2) * I)) =
-      conj (f (p.1 + Real.sqrt (euclideanSqNorm p.2) * I))) :
+    (hc : f (conj ((p.1 : ℂ) + Real.sqrt (euclideanNormSq p.2) * I)) =
+      conj (f (p.1 + Real.sqrt (euclideanNormSq p.2) * I))) :
     smoothAxial n (holA f) (holB f) p =
-      (f (p.1 + Real.sqrt (euclideanSqNorm p.2) * I)).re • (1 : EuclideanCliffordAlgebra n) +
-        ((f (p.1 + Real.sqrt (euclideanSqNorm p.2) * I)).im / Real.sqrt (euclideanSqNorm p.2)) •
+      (f (p.1 + Real.sqrt (euclideanNormSq p.2) * I)).re • (1 : EuclideanCliffordAlgebra n) +
+        ((f (p.1 + Real.sqrt (euclideanNormSq p.2) * I)).im / Real.sqrt (euclideanNormSq p.2)) •
           CliffordAlgebra.ι (euclideanQuadraticForm n) p.2 := by
-  have hs : 0 < euclideanSqNorm p.2 :=
-    (euclideanSqNorm_nonneg _).lt_of_ne' fun h => hp (euclideanSqNorm_eq_zero_iff.1 h)
-  have hA := holA_eq_sliceA (f := f) (q := (p.1, euclideanSqNorm p.2)) hs hc
-  have hB := holB_eq_sliceB (f := f) (q := (p.1, euclideanSqNorm p.2)) hs hc
+  have hs : 0 < euclideanNormSq p.2 :=
+    (euclideanNormSq_nonneg _).lt_of_ne' fun h => hp (euclideanNormSq_eq_zero_iff.1 h)
+  have hA := holA_eq_sliceA (f := f) (q := (p.1, euclideanNormSq p.2)) hs hc
+  have hB := holB_eq_sliceB (f := f) (q := (p.1, euclideanNormSq p.2)) hs hc
   simp only [smoothAxial, hA, hB]
   rfl
 
 /-- On the axis, the function of the theorem is `Re f(x₀)`. -/
 theorem smoothAxial_holA_holB_of_eq_zero (f : ℂ → ℂ) {n : ℕ} {p : ℝ × EuclideanPoint n}
     (hp : p.2 = 0) : smoothAxial n (holA f) (holB f) p = (f p.1).re • (1 : EuclideanCliffordAlgebra n) := by
-  have h0 : euclideanSqNorm p.2 = 0 := euclideanSqNorm_eq_zero_iff.2 hp
+  have h0 : euclideanNormSq p.2 = 0 := euclideanNormSq_eq_zero_iff.2 hp
   have hw : holW 0 = 0 := by simp [holW]
   simp only [smoothAxial, h0, holA, hw, add_zero, sub_zero]
   rw [hp, map_zero, smul_zero, add_zero]

@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.Polynomial.Homogeneous
 public import CliffordAnalysis.Polynomial.MonomialBasis
-public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 
 /-!
 # Explicit fixed-degree bases of homogeneous Clifford-valued polynomials

@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.FunctionTheory.InnerFlux
-public import CliffordAnalysis.Harmonic.Morera
 
 /-!
 # The Taylor coefficients as fluxes against the derivatives of the Cauchy kernel

@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Transform.FourierSchwartzContinuity
-public import CliffordAnalysis.Transform.FourierIterated
-public import CliffordAnalysis.Harmonic.LaurentKernel
 
 /-!
 # The right hypercomplex Fourier transform
@@ -147,9 +145,6 @@ theorem rightLeftFun_rightLeftFun (w : EuclideanPoint n → EuclideanCliffordCoo
   simp only [rightLeftFun, indexRevFun, pointReverse_pointReverse, indexRevCoord_reverseCoordEquiv,
     indexRevCoord_indexRevCoord, reverseCoordEquiv_reverseCoordEquiv]
 
-theorem rightLeftFun_injective : Function.Injective (rightLeftFun (n := n)) := fun v w h => by
-  rw [← rightLeftFun_rightLeftFun v, h, rightLeftFun_rightLeftFun]
-
 theorem rightLeftFun_sub (u v : EuclideanPoint n → EuclideanCliffordCoordinates n) :
     rightLeftFun (u - v) = rightLeftFun u - rightLeftFun v := by
   funext x; simp [rightLeftFun, indexRevFun, map_sub]
@@ -223,10 +218,6 @@ def boundaryFourierRightInv (w : EuclideanPoint n → EuclideanCliffordCoordinat
   ((2 * Real.pi) ^ n)⁻¹ •
     ∫ x, 𝕄 (w x) (𝔈 (cliffordExpProduct (-t) (List.finRange n).reverse x))
 
-theorem boundaryFourierRight_eq_kernelTransformRight
-    (w : EuclideanPoint n → EuclideanCliffordCoordinates n) :
-    boundaryFourierRight w = kernelTransformRight (List.finRange n) w := rfl
-
 /-- **`φF = R F R φ`**: the right transform is the left one conjugated by the involution `R`. -/
 theorem boundaryFourierRight_eq (w : EuclideanPoint n → EuclideanCliffordCoordinates n) :
     boundaryFourierRight w = rightLeftFun (boundaryFourier (rightLeftFun w)) := by
@@ -251,10 +242,6 @@ theorem boundaryFourierRightInv_eq (w : EuclideanPoint n → EuclideanCliffordCo
   show _ = ℜ (indexRevCoord n (boundaryFourierInv (rightLeftFun w) (pointReverse t)))
   rw [boundaryFourierInv_eq_kernelTransform, map_smul, map_smul, ← pointReverse_neg]
   rfl
-
-theorem rightLeftFun_boundaryFourierInv (w : EuclideanPoint n → EuclideanCliffordCoordinates n) :
-    rightLeftFun (boundaryFourierInv w) = boundaryFourierRightInv (rightLeftFun w) := by
-  rw [boundaryFourierRightInv_eq, rightLeftFun_rightLeftFun]
 
 /-! ## Inversion -/
 
@@ -359,25 +346,11 @@ theorem isSeminormBounded_boundaryFourierRight :
   funext w
   exact boundaryFourierRight_eq w
 
-theorem isSeminormBounded_boundaryFourierRightInv :
-    IsSeminormBounded (boundaryFourierRightInv (n := n)) := by
-  have h := isSeminormBounded_rightLeftFun.comp
-    (isSeminormBounded_boundaryFourierInv.comp isSeminormBounded_rightLeftFun (n := n))
-  convert h using 1
-  funext w
-  exact boundaryFourierRightInv_eq w
-
 theorem boundaryFourierRight_sub {u v : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hu : Integrable u) (hv : Integrable v) :
     boundaryFourierRight (u - v) = boundaryFourierRight u - boundaryFourierRight v := by
   simp only [boundaryFourierRight_eq, rightLeftFun_sub,
     boundaryFourier_sub (integrable_rightLeftFun hu) (integrable_rightLeftFun hv)]
-
-theorem boundaryFourierRightInv_sub {u v : EuclideanPoint n → EuclideanCliffordCoordinates n}
-    (hu : Integrable u) (hv : Integrable v) :
-    boundaryFourierRightInv (u - v) = boundaryFourierRightInv u - boundaryFourierRightInv v := by
-  simp only [boundaryFourierRightInv_eq, rightLeftFun_sub,
-    boundaryFourierInv_sub (integrable_rightLeftFun hu) (integrable_rightLeftFun hv)]
 
 /-- **The right transform is continuous on `S_(1)(ℝⁿ; A)`** [BDS82, 30.5, p. 247; 5.2, p. 32]:
 for every `k` there are `k'` and `C` with `p_k(wF) ≤ C p_{k'}(w)` for all `w`. -/
@@ -387,14 +360,6 @@ theorem exists_rapidlyDecreasingSeminorm_boundaryFourierRight_le (k : ℕ) :
         rapidlyDecreasingSeminorm k (boundaryFourierRight w) ≤
           C * rapidlyDecreasingSeminorm k' w :=
   isSeminormBounded_boundaryFourierRight.exists_rapidlyDecreasingSeminorm_le k
-
-/-- For every `k` there are `k'` and `C` with `p_k(wF⁻¹) ≤ C p_{k'}(w)` for all `w`. -/
-theorem exists_rapidlyDecreasingSeminorm_boundaryFourierRightInv_le (k : ℕ) :
-    ∃ (k' : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ w : EuclideanPoint n → EuclideanCliffordCoordinates n,
-      IsRapidlyDecreasing w →
-        rapidlyDecreasingSeminorm k (boundaryFourierRightInv w) ≤
-          C * rapidlyDecreasingSeminorm k' w :=
-  isSeminormBounded_boundaryFourierRightInv.exists_rapidlyDecreasingSeminorm_le k
 
 /-- **The continuity of the right transform** [BDS82, 30.5, p. 247]: if `p_k(w_m − w) → 0` for
 every seminorm `p_k` of 5.2, then `p_k(w_m F − w F) → 0` for every `k`. -/
@@ -407,17 +372,6 @@ theorem tendsto_rapidlyDecreasingSeminorm_boundaryFourierRight_sub {ι : Type*} 
       (boundaryFourierRight (w m) - boundaryFourierRight w₀)) l (𝓝 0) :=
   isSeminormBounded_boundaryFourierRight.tendsto_rapidlyDecreasingSeminorm_sub
     (fun _ _ hu hv => boundaryFourierRight_sub hu.integrable hv.integrable) hw hw₀ h k
-
-/-- The continuity of the inverse right transform. -/
-theorem tendsto_rapidlyDecreasingSeminorm_boundaryFourierRightInv_sub {ι : Type*}
-    {l : Filter ι} {w : ι → EuclideanPoint n → EuclideanCliffordCoordinates n}
-    {w₀ : EuclideanPoint n → EuclideanCliffordCoordinates n}
-    (hw : ∀ m, IsRapidlyDecreasing (w m)) (hw₀ : IsRapidlyDecreasing w₀)
-    (h : ∀ k, Tendsto (fun m => rapidlyDecreasingSeminorm k (w m - w₀)) l (𝓝 0)) (k : ℕ) :
-    Tendsto (fun m => rapidlyDecreasingSeminorm k
-      (boundaryFourierRightInv (w m) - boundaryFourierRightInv w₀)) l (𝓝 0) :=
-  isSeminormBounded_boundaryFourierRightInv.tendsto_rapidlyDecreasingSeminorm_sub
-    (fun _ _ hu hv => boundaryFourierRightInv_sub hu.integrable hv.integrable) hw hw₀ h k
 
 /-! ## The one-variable right transforms -/
 

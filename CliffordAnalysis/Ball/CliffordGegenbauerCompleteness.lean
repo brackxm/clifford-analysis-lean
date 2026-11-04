@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.Ball.CliffordGegenbauerOrthogonality
 public import CliffordAnalysis.Spherical.HilbertSum
-public import CliffordAnalysis.Polynomial.FischerDirectSum
 
 /-!
 # Completeness of the Clifford–Gegenbauer polynomials in `L²(B(1); (1 − |x|²)^α)`
@@ -78,6 +77,8 @@ open scoped BigOperators ENNReal NNReal
 open MeasureTheory Set Finset
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

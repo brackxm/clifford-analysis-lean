@@ -237,12 +237,6 @@ theorem degree_sub_single_add_one {β : Fin n →₀ ℕ} {i : Fin n} (h : 1 ≤
 
 /-! ### Bounds -/
 
-/-- The product of `Cl_{0,n}` is bounded in coordinates. -/
-theorem norm_coord_mul_le (u v : EuclideanCliffordAlgebra n) :
-    ‖𝔈 (u * v)‖ ≤ ‖cliffordMulCoord n‖ * ‖𝔈 u‖ * ‖𝔈 v‖ := by
-  rw [← cliffordMulCoord_apply]
-  exact (cliffordMulCoord n).le_opNorm₂ _ _
-
 /-- A bound for left multiplication by every generator. -/
 def generatorMulConst (n : ℕ) : ℝ :=
   ‖cliffordMulCoord n‖ * (1 + ∑ i, ‖euclideanCliffordCoordinateEquiv n (euclideanCliffordGenerator i)‖)
@@ -252,7 +246,7 @@ theorem generatorMulConst_nonneg : 0 ≤ generatorMulConst n :=
 
 theorem norm_generator_mul_le (i : Fin n) (v : EuclideanCliffordAlgebra n) :
     ‖𝔈 (euclideanCliffordGenerator i * v)‖ ≤ generatorMulConst n * ‖𝔈 v‖ := by
-  refine (norm_coord_mul_le _ _).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
+  refine (norm_euclideanCliffordCoordinateEquiv_mul_le _ _).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
   refine mul_le_mul_of_nonneg_left ?_ (ContinuousLinearMap.opNorm_nonneg _)
   exact (Finset.single_le_sum (f := fun j => ‖𝔈 (euclideanCliffordGenerator j)‖)
     (fun _ _ => norm_nonneg _) (Finset.mem_univ i)).trans (le_add_of_nonneg_left zero_le_one)
@@ -521,7 +515,7 @@ theorem norm_realize_generalizedCKPowerTerm_le {S T : Finset (Fin n)} (hS : 1 �
     (fun i => (Real.norm_eq_abs (z i)).symm.le.trans (norm_le_pi_norm z i)) α hPaT).trans ?_
   rw [cliffordPolynomialRealize_polyMulRight]
   have := one_le_generalizedCKRadiusConst (n := n) T
-  exact mul_le_mul_of_nonneg_left (norm_coord_mul_le _ _) (by positivity)
+  exact mul_le_mul_of_nonneg_left (norm_euclideanCliffordCoordinateEquiv_mul_le _ _) (by positivity)
 
 /-- **Theorem 5.1.1 for a power series** [DSS92, II.5.1, pp. 265–267]: for complementary blocks
 `S`, `T`, `S` nonempty, `n ≥ 2`, `P` with `∂_{x_S} P = 0`, `E_S P = k P` and free of the variables of

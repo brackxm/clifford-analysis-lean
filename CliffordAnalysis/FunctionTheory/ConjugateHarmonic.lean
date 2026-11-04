@@ -54,6 +54,8 @@ open Filter Topology Set InnerProductSpace
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-- `D` of the slices in coordinates. -/

@@ -15,7 +15,7 @@ the sum of its Taylor series, `u(x₀ + h) = ∑ₘ ∂_h^m u(x₀)/m!`, for `2 
 (`hasSum_iteratedDirDeriv_of_harmonicOnNhd`).  Along the segment `s ↦ x₀ + s h` the derivatives
 of order `m` are at most `(2 n m / R)^m |h|^m M` by the interior estimates on balls of radius `R/2`
 (`abs_iteratedDirDeriv_le`); with `m^m/m! ≤ e^m` the terms and the Taylor remainder
-(`abs_sub_taylorSum_le`, `Analysis/TaylorPolynomial.lean`) are at most `M qᵐ`, `q = 2 n e |h|/R < 1`.
+(`abs_sub_taylorSum_le`, `ClassicalAnalysis/TaylorPolynomial.lean`) are at most `M qᵐ`, `q = 2 n e |h|/R < 1`.
 
 In mathlib's sense: `∂_{v₀} ⋯ ∂_{v_{m−1}} u = D^m u(v₀, …, v_{m−1})` (`iteratedDirDeriv_ofFn_eqOn`), so
 the interior estimates bound `‖D^m u(x₀)‖` (`norm_iteratedFDeriv_le_of_harmonicOnNhd`) and
@@ -39,6 +39,8 @@ open MeasureTheory Filter Topology Metric InnerProductSpace Set
 open scoped ContDiff Nat
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

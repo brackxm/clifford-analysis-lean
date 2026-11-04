@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.GeneralizedPower.PlaneWaveLower
 public import CliffordAnalysis.GeneralizedPower.Continuation
 public import CliffordAnalysis.GeneralizedPower.PlaneWaveCauchyTypeNegative
 
@@ -69,7 +68,7 @@ theorem eqOn_halfSpace_of_eqOn_cone (hn : 2 ≤ n) {s : Set ℝ} (hso : IsOpen s
     refine ⟨hp₀.2, fun h0 => ?_⟩
     have := (mem_axialDomain_generalizedPowerDomain.1 hp₀.1).1
     rw [h0] at this
-    simp [euclideanSqNorm, euclideanNormSq] at this
+    simp [euclideanNormSq] at this
   exact eqOn_of_smoothCKMonogenicOnNhd_of_eventuallyEq (by omega) hΩ
     (isPreconnected_halfSpace_compl_axis hn s hsc) hF hG hp₀'
     (Filter.eventuallyEq_of_mem (hU.mem_nhds hp₀) h)
@@ -78,8 +77,8 @@ theorem eqOn_halfSpace_of_eqOn_cone (hn : 2 ≤ n) {s : Set ℝ} (hso : IsOpen s
 theorem mem_generalizedPowerDomain_halfSpace (hn : 1 ≤ n) (t : ℝ) (ht : t ^ 2 < 1) :
     ((t, (Pi.single ⟨0, by omega⟩ 1 : EuclideanPoint n)) : ℝ × EuclideanPoint n) ∈
       axialDomain n generalizedPowerDomain := by
-  have he : euclideanSqNorm (Pi.single ⟨0, by omega⟩ 1 : EuclideanPoint n) = 1 := by
-    simp only [euclideanSqNorm, euclideanNormSq]
+  have he : euclideanNormSq (Pi.single ⟨0, by omega⟩ 1 : EuclideanPoint n) = 1 := by
+    simp only [euclideanNormSq]
     rw [Finset.sum_eq_single ⟨0, by omega⟩ (fun j _ hj => by simp [hj]) (by simp)]
     simp
   rw [mem_axialDomain_generalizedPowerDomain, he]

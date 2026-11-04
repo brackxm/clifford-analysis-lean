@@ -5,12 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.GeneralizedPower.SliceRadon
-public import CliffordAnalysis.Analysis.Gaussian.SegalBargmann
-public import CliffordAnalysis.Analysis.Gaussian.SegalBargmannLp
+public import ClassicalAnalysis.Gaussian.SegalBargmannLp
 public import CliffordAnalysis.Polynomial.CliffordModuleDuals
-public import CliffordAnalysis.Polynomial.FischerScalarPart
-public import CliffordAnalysis.GeneralizedPower.FueterSceQianLaurent
 public import CliffordAnalysis.GeneralizedPower.SliceFueterSceGeneralizedCK
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 
@@ -19,7 +15,7 @@ public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 
 [DDG23, §6.3, Theorem 6.7, p. 20; Lemma 6.6, p. 20], for real `f ∈ L²(ℝ)`; for odd `n = 2m + 1`
 the coherent state transform `τₙ ∘ S ∘ e^{Δ/2}` is `Δᵐ` of the slice extension of the
-Segal–Bargmann transform `U[f]` (`Analysis/Gaussian/SegalBargmann.lean`), which is entire and intrinsic.
+Segal–Bargmann transform `U[f]` (`ClassicalAnalysis/Gaussian/SegalBargmann.lean`), which is entire and intrinsic.
 
 * `isSliceMonogenicOn_sliceExtension_segalBargmann` — `S[e^{Δ/2} f] = S_C[U[f]]` is slice
   monogenic on `ℝ^{n+1}`, and restricts to `e^{Δ/2} f` on the axis;
@@ -48,19 +44,19 @@ Segal–Bargmann transform `U[f]` (`Analysis/Gaussian/SegalBargmann.lean`), whic
 * `integral_integral_norm_sq_sliceExtension_segalBargmann` — **Theorem 6.3 (ii)**, `U_s` is an
   isometry: `∫∫ |U_s f|² e^{−|x|²} |x|^{1−n} dx dx₀ = (σ/2) √π ∫ f²`, by `|ψ_ω(w)| = |w|`
   (`norm_sq_cliffordCoeffVector_sliceHom`), polar coordinates and Bargmann's isometry
-  (`Analysis/Gaussian/SegalBargmannIsometry.lean`);
+  (`ClassicalAnalysis/Gaussian/SegalBargmannIsometry.lean`);
 * `integrable_norm_sq_sliceExtension_segalBargmann` — **Theorem 6.3 (i)**, `U_s f ∈ L²(dvₙ)`: the
   density `|U_s f|² e^{−|x|²} |x|^{1−n}` is integrable on `ℝ × ℝⁿ`;
 * `sliceSegalBargmannLp`, `norm_sq_sliceSegalBargmannLp` — **Theorem 6.3 on `L²`**: the linear map
   `L²(ℝ) → L²(ℝ × ℝⁿ)`, `f ↦ e^{−|x|²/2} |x|^{(1−n)/2} U_s f` in coefficients, with
   `‖U_s f‖² = (σ/2) √π ‖f‖²`; injective, and its image `H_s` closed
   (`sliceSegalBargmannLp_injective`, `isClosed_range_sliceSegalBargmannLp`), through `U` on `L²`
-  (`Analysis/Gaussian/SegalBargmannLp.lean`); for inner products, `⟨U_s f, U_s g⟩ = (σ/2) √π ⟨f, g⟩`
+  (`ClassicalAnalysis/Gaussian/SegalBargmannLp.lean`); for inner products, `⟨U_s f, U_s g⟩ = (σ/2) √π ⟨f, g⟩`
   (`inner_sliceSegalBargmannLp`), and in the source's form
   `∫∫ ⟨U_s f, U_s g⟩ e^{−|x|²} |x|^{1−n} = (σ/2) √π ∫ f g` (`integral_inner_sliceExtension_segalBargmann`);
 * `exists_real_sliceExtension_segalBargmann_iff` — **`H_s` characterized**: `S_C[F]` lies in
   `H_s = U_s(L²(ℝ))` exactly when `F` is entire and intrinsic and `S_C[F] ∈ L²(dvₙ)`, through the
-  image of `U` (`Analysis/Gaussian/SegalBargmannLp.lean`) and `integrable_sliceExtension_density_iff`; as a
+  image of `U` (`ClassicalAnalysis/Gaussian/SegalBargmannLp.lean`) and `integrable_sliceExtension_density_iff`; as a
   closed subspace of `L²(ℝ × ℝⁿ)` it is the range of `U_s` (`sliceBargmannSpace`,
   `range_sliceSegalBargmannLp`), and **`((σ/2) √π)^{−1/2} U_s : L²(ℝ) ≃ₗᵢ H_s`**, Theorem 6.3 (ii)'s
   unitary isomorphism (`sliceSegalBargmannLIE`);
@@ -103,6 +99,8 @@ open scoped ContDiff
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ} {f : ℝ → ℝ}
 
 theorem axialSliceDomain_univ : axialSliceDomain (n := n) (univ : Set ℂ) = univ := by
@@ -115,12 +113,6 @@ theorem isSliceMonogenicOn_sliceExtension_segalBargmann (hf : MemLp f 2 volume) 
   have h := isSliceMonogenicOn_sliceExtension_mul (n := n) isOpen_univ (fun z _ => mem_univ _)
     (fun z _ => segalBargmann_conj f z) (differentiable_segalBargmann hf).differentiableOn 1
   simpa only [mul_one, axialSliceDomain_univ] using h
-
-/-- On the axis `S[e^{Δ/2} f]` is `e^{Δ/2} f`. -/
-theorem sliceExtension_segalBargmann_ofReal (f : ℝ → ℝ) (x : ℝ) :
-    sliceExtension (segalBargmann f) (x, (0 : EuclideanPoint n)) =
-      algebraMap ℝ _ (heatSemigroup f x) := by
-  rw [sliceExtension_ofReal, segalBargmann_ofReal, Complex.ofReal_re]
 
 theorem sliceExtension_segalBargmann_eq_smoothAxial (f : ℝ → ℝ) :
     sliceExtension (n := n) (segalBargmann f) =
@@ -1164,7 +1156,7 @@ theorem inner_cliffordCoeffVector (a b : EuclideanCliffordAlgebra n) :
 /-- `|a + bx|² = a² + b²|x|²` in the coefficient norm. -/
 theorem norm_sq_cliffordCoeffVector_add_smul_ι (a b : ℝ) (x : EuclideanPoint n) :
     ‖cliffordCoeffVector (algebraMap ℝ _ a + b • CliffordAlgebra.ι (euclideanQuadraticForm n) x)‖ ^ 2 =
-      a ^ 2 + b ^ 2 * euclideanSqNorm x := by
+      a ^ 2 + b ^ 2 * euclideanNormSq x := by
   rw [norm_sq_cliffordCoeffVector]
   have hc : cliffordConj (algebraMap ℝ _ a + b • CliffordAlgebra.ι (euclideanQuadraticForm n) x) =
       algebraMap ℝ _ a - b • CliffordAlgebra.ι (euclideanQuadraticForm n) x := by
@@ -1172,7 +1164,7 @@ theorem norm_sq_cliffordCoeffVector_add_smul_ι (a b : ℝ) (x : EuclideanPoint 
       smul_neg, sub_eq_add_neg]
   have key : (algebraMap ℝ (EuclideanCliffordAlgebra n) a - b • CliffordAlgebra.ι (euclideanQuadraticForm n) x) *
       (algebraMap ℝ _ a + b • CliffordAlgebra.ι (euclideanQuadraticForm n) x) =
-      (a ^ 2 + b ^ 2 * euclideanSqNorm x) • (1 : EuclideanCliffordAlgebra n) := by
+      (a ^ 2 + b ^ 2 * euclideanNormSq x) • (1 : EuclideanCliffordAlgebra n) := by
     simp only [Algebra.algebraMap_eq_smul_one, sub_mul, mul_add, smul_mul_smul_comm, one_mul, mul_one,
       ι_mul_ι_self]
     module
@@ -1183,7 +1175,7 @@ element is `P + xQ` and `‖P + xQ‖² = ∑ a_A² + |x|² ∑ b_A² + 2 [P̄ x
 theorem norm_sq_cliffordCoeffVector_sum_mul_basis (a b : Finset (Fin n) → ℝ) (x : EuclideanPoint n) :
     ‖cliffordCoeffVector (∑ A, (algebraMap ℝ _ (a A) + b A • CliffordAlgebra.ι (euclideanQuadraticForm n) x) *
         euclideanCliffordBasis n A)‖ ^ 2 =
-      ∑ A, (a A ^ 2 + b A ^ 2 * euclideanSqNorm x) +
+      ∑ A, (a A ^ 2 + b A ^ 2 * euclideanNormSq x) +
         2 * cliffordScalarCoord n (cliffordConj (∑ A, a A • euclideanCliffordBasis n A) *
           (CliffordAlgebra.ι (euclideanQuadraticForm n) x * ∑ A, b A • euclideanCliffordBasis n A)) := by
   set P := ∑ A, a A • euclideanCliffordBasis n A
@@ -1198,10 +1190,10 @@ theorem norm_sq_cliffordCoeffVector_sum_mul_basis (a b : Finset (Fin n) → ℝ)
   have hQ : cliffordScalarCoord n (cliffordConj Q * Q) = ∑ A, b A ^ 2 := by
     rw [cliffordScalarCoord_cliffordConj_mul_self]
     simp [Q, map_sum, Finsupp.single_apply]
-  have hvv : cliffordConj v * v = euclideanSqNorm x • (1 : EuclideanCliffordAlgebra n) := by
+  have hvv : cliffordConj v * v = euclideanNormSq x • (1 : EuclideanCliffordAlgebra n) := by
     rw [cliffordConj_ι, neg_mul, ι_mul_ι_self, neg_smul, neg_neg]
   have hvQ : cliffordScalarCoord n (cliffordConj (v * Q) * (v * Q)) =
-      euclideanSqNorm x * ∑ A, b A ^ 2 := by
+      euclideanNormSq x * ∑ A, b A ^ 2 := by
     rw [cliffordConj_mul, show cliffordConj Q * cliffordConj v * (v * Q) =
       cliffordConj Q * (cliffordConj v * v) * Q by noncomm_ring, hvv, mul_smul_comm, mul_one,
       smul_mul_assoc, map_smul, hQ, smul_eq_mul]
@@ -1248,9 +1240,9 @@ theorem norm_sq_cliffordCoeffVector_sum_smul_basis (c : Finset (Fin n) → ℝ) 
 
 theorem norm_sq_cliffordCoeffVector_ι_mul (x : EuclideanPoint n) (Q : EuclideanCliffordAlgebra n) :
     ‖cliffordCoeffVector (CliffordAlgebra.ι (euclideanQuadraticForm n) x * Q)‖ ^ 2 =
-      euclideanSqNorm x * ‖cliffordCoeffVector Q‖ ^ 2 := by
+      euclideanNormSq x * ‖cliffordCoeffVector Q‖ ^ 2 := by
   set v := CliffordAlgebra.ι (euclideanQuadraticForm n) x
-  have hvv : cliffordConj v * v = euclideanSqNorm x • (1 : EuclideanCliffordAlgebra n) := by
+  have hvv : cliffordConj v * v = euclideanNormSq x • (1 : EuclideanCliffordAlgebra n) := by
     rw [cliffordConj_ι, neg_mul, ι_mul_ι_self, neg_smul, neg_neg]
   rw [norm_sq_cliffordCoeffVector, norm_sq_cliffordCoeffVector, cliffordConj_mul,
     show cliffordConj Q * cliffordConj v * (v * Q) = cliffordConj Q * (cliffordConj v * v) * Q by
@@ -1275,7 +1267,7 @@ theorem abs_cliffordSliceSegalBargmannCross_le (F : Finset (Fin n) → ℝ → �
   have hc : cliffordSliceSegalBargmannCross F p = inner ℝ u v := by
     rw [inner_cliffordCoeffVector]; rfl
   have hu : ‖u‖ ^ 2 = ∑ A, a A ^ 2 := norm_sq_cliffordCoeffVector_sum_smul_basis a
-  have hv : ‖v‖ ^ 2 = euclideanSqNorm p.2 * ∑ A, b A ^ 2 := by
+  have hv : ‖v‖ ^ 2 = euclideanNormSq p.2 * ∑ A, b A ^ 2 := by
     simp only [v]; rw [norm_sq_cliffordCoeffVector_ι_mul, norm_sq_cliffordCoeffVector_sum_smul_basis]
   have hs : ∑ A, ‖cliffordCoeffVector (sliceExtension (segalBargmann (F A)) p)‖ ^ 2 =
       ‖u‖ ^ 2 + ‖v‖ ^ 2 := by

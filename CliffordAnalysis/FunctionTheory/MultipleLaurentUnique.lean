@@ -6,9 +6,6 @@ Authors: Michael Brackx
 module
 
 public import Mathlib.Analysis.Complex.Liouville
-public import Mathlib.Analysis.Analytic.IsolatedZeros
-public import Mathlib.Analysis.Analytic.OfScalars
-public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 public import CliffordAnalysis.FunctionTheory.MultipleTaylor
 
 /-!

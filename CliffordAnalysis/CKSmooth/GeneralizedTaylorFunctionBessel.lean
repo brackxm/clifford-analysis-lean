@@ -9,7 +9,6 @@ public import CliffordAnalysis.Axial.AxialExponential
 public import CliffordAnalysis.CK.Sommen
 public import CliffordAnalysis.CKSmooth.GeneralizedCKBessel
 public import CliffordAnalysis.CKSmooth.GeneralizedTaylorFunction
-public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 
 /-!
 # Bessel forms: generalized Taylor functions and axially exponential functions
@@ -330,7 +329,7 @@ theorem generalizedTaylorFunctionSeries_eq_bessel (hn : n ≠ 0) {k : ℕ} {M : 
     intro l
     rw [generalizedTaylorFunctionAxisTerm, ι_pow_even, smul_mul_assoc, one_mul, map_smul, smul_smul,
         generalizedCKEvenCoeff,
-      ← sq_euclideanNorm_eq_euclideanSqNorm, pow_mul, neg_pow]
+      ← sq_euclideanNorm, pow_mul, neg_pow]
     congr 1
     ring
   have hodd : ∀ l, generalizedTaylorFunctionAxisTerm k M A p (2 * l + 1) =
@@ -340,7 +339,7 @@ theorem generalizedTaylorFunctionSeries_eq_bessel (hn : n ≠ 0) {k : ℕ} {M : 
     intro l
     rw [generalizedTaylorFunctionAxisTerm, ι_pow_odd, smul_mul_assoc, map_smul, smul_smul,
         generalizedCKOddCoeff,
-      iteratedDeriv_succ', ← sq_euclideanNorm_eq_euclideanSqNorm, pow_mul, neg_pow]
+      iteratedDeriv_succ', ← sq_euclideanNorm, pow_mul, neg_pow]
     congr 1
     ring
   have he := hs.comp_injective (mul_right_injective₀ (two_ne_zero (α := ℕ)))
@@ -472,7 +471,7 @@ theorem axialExponential_eq_bessel {k : ℕ} (hnk : n + 2 * k ≠ 0)
           (CliffordAlgebra.ι (euclideanQuadraticForm n) x * Q x)) := by
   have hν : (n : ℝ) + 2 * k = ((n + 2 * k : ℕ) : ℝ) := by push_cast; ring
   simp only [axialExponential, smoothAxialMul_apply]
-  rw [hν, ← sq_euclideanNorm_eq_euclideanSqNorm, entirePowerSeries_axialExpCoeff_sq hnk hx,
+  rw [hν, ← sq_euclideanNorm, entirePowerSeries_axialExpCoeff_sq hnk hx,
     neg_two_mul_entirePowerSeries_derivCoeffs_sq hnk hx, smul_add, smul_smul, smul_smul]
 
 /-- `Γ(ν)(ρ/2)^{−ν}(ρ/2) = 2^{ν−1} Γ(ν) ρ^{1−ν}`: the source's normalisation. -/

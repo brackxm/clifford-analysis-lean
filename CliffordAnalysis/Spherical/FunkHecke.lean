@@ -8,7 +8,7 @@ module
 
 public import CliffordAnalysis.Spherical.ZonalCircle
 public import CliffordAnalysis.Spherical.Moments
-public import CliffordAnalysis.Gegenbauer.Completeness
+public import ClassicalAnalysis.Gegenbauer.Completeness
 
 /-!
 # The Funk–Hecke formula
@@ -97,6 +97,8 @@ open scoped BigOperators
 open MeasureTheory
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

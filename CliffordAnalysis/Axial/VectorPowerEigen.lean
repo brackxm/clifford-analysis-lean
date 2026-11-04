@@ -78,8 +78,8 @@ section Powers
 /-- `ρ^α (cos θ + ω sin θ) = ρ^α e^{θω}`, `ρ = |x|`, `ω = x/|x|`, written
 `ρ^α cos θ + ρ^{α−1} sin θ · x` [DSS92, III.2.3, (2.2), p. 317]. -/
 def vecPolar (x : EuclideanPoint n) (α θ : ℝ) : EuclideanCliffordAlgebra n :=
-  (euclideanSqNorm x ^ (α / 2) * cos θ) • (1 : EuclideanCliffordAlgebra n) +
-    (euclideanSqNorm x ^ ((α - 1) / 2) * sin θ) • CliffordAlgebra.ι (euclideanQuadraticForm n) x
+  (euclideanNormSq x ^ (α / 2) * cos θ) • (1 : EuclideanCliffordAlgebra n) +
+    (euclideanNormSq x ^ ((α - 1) / 2) * sin θ) • CliffordAlgebra.ι (euclideanQuadraticForm n) x
 
 /-- `(a + b e)(c + d e) = (ac − bdr) + (ad + bc) e` when `e² = −r`. -/
 theorem polar_mul_aux (r a b c d : ℝ) (e : EuclideanCliffordAlgebra n)
@@ -93,19 +93,19 @@ theorem polar_mul_aux (r a b c d : ℝ) (e : EuclideanCliffordAlgebra n)
 [DSS92, III.2.3, (2.2), p. 317]. -/
 theorem vecPolar_mul {x : EuclideanPoint n} (hx : x ≠ 0) (α β θ ψ : ℝ) :
     vecPolar x α θ * vecPolar x β ψ = vecPolar x (α + β) (θ + ψ) := by
-  have hr : 0 < euclideanSqNorm x :=
-    (euclideanSqNorm_nonneg x).lt_of_ne' fun h => hx (euclideanSqNorm_eq_zero_iff.1 h)
-  have h1 : euclideanSqNorm x ^ (α / 2) * euclideanSqNorm x ^ (β / 2) =
-      euclideanSqNorm x ^ ((α + β) / 2) := by
+  have hr : 0 < euclideanNormSq x :=
+    (euclideanNormSq_nonneg x).lt_of_ne' fun h => hx (euclideanNormSq_eq_zero_iff.1 h)
+  have h1 : euclideanNormSq x ^ (α / 2) * euclideanNormSq x ^ (β / 2) =
+      euclideanNormSq x ^ ((α + β) / 2) := by
     rw [← rpow_add hr]; congr 1; ring
-  have h2 : euclideanSqNorm x ^ (α / 2) * euclideanSqNorm x ^ ((β - 1) / 2) =
-      euclideanSqNorm x ^ ((α + β - 1) / 2) := by
+  have h2 : euclideanNormSq x ^ (α / 2) * euclideanNormSq x ^ ((β - 1) / 2) =
+      euclideanNormSq x ^ ((α + β - 1) / 2) := by
     rw [← rpow_add hr]; congr 1; ring
-  have h3 : euclideanSqNorm x ^ ((α - 1) / 2) * euclideanSqNorm x ^ (β / 2) =
-      euclideanSqNorm x ^ ((α + β - 1) / 2) := by
+  have h3 : euclideanNormSq x ^ ((α - 1) / 2) * euclideanNormSq x ^ (β / 2) =
+      euclideanNormSq x ^ ((α + β - 1) / 2) := by
     rw [← rpow_add hr]; congr 1; ring
-  have h4 : euclideanSqNorm x ^ ((α - 1) / 2) * euclideanSqNorm x ^ ((β - 1) / 2) *
-      euclideanSqNorm x = euclideanSqNorm x ^ ((α + β) / 2) := by
+  have h4 : euclideanNormSq x ^ ((α - 1) / 2) * euclideanNormSq x ^ ((β - 1) / 2) *
+      euclideanNormSq x = euclideanNormSq x ^ ((α + β) / 2) := by
     have h := rpow_add hr ((α - 1) / 2 + (β - 1) / 2) 1
     rw [rpow_one] at h
     rw [← rpow_add hr, ← h]; congr 1; ring
@@ -113,11 +113,6 @@ theorem vecPolar_mul {x : EuclideanPoint n} (hx : x ≠ 0) (α β θ ψ : ℝ) :
   congr 2
   · linear_combination (cos θ * cos ψ) * h1 - (sin θ * sin ψ) * h4
   · linear_combination (cos θ * sin ψ) * h2 + (sin θ * cos ψ) * h3
-
-/-- `ρ^α e^{0ω} = ρ^α`. -/
-theorem vecPolar_angle_zero (x : EuclideanPoint n) (α : ℝ) :
-    vecPolar x α 0 = euclideanSqNorm x ^ (α / 2) • (1 : EuclideanCliffordAlgebra n) := by
-  simp [vecPolar]
 
 /-- `ρ⁰ e^{0ω} = 1`. -/
 theorem vecPolar_zero_zero (x : EuclideanPoint n) : vecPolar x 0 0 = 1 := by
@@ -259,8 +254,8 @@ theorem exists_eq_cexp_of_continuous_of_map_add {z : ℝ → ℂ} (hz : Continuo
 theorem eq_zero_of_smul_one_add_smul_ι_eq_zero {x : EuclideanPoint n} (hx : x ≠ 0) {a b : ℝ}
     (h : a • (1 : EuclideanCliffordAlgebra n) + b • CliffordAlgebra.ι (euclideanQuadraticForm n) x
       = 0) : a = 0 ∧ b = 0 := by
-  have hr : 0 < euclideanSqNorm x :=
-    (euclideanSqNorm_nonneg x).lt_of_ne' fun h => hx (euclideanSqNorm_eq_zero_iff.1 h)
+  have hr : 0 < euclideanNormSq x :=
+    (euclideanNormSq_nonneg x).lt_of_ne' fun h => hx (euclideanNormSq_eq_zero_iff.1 h)
   have hne : (1 : EuclideanCliffordAlgebra n) ≠ 0 := by
     rw [← euclideanCliffordBasis_empty]
     exact (euclideanCliffordBasis n).ne_zero ∅
@@ -269,7 +264,7 @@ theorem eq_zero_of_smul_one_add_smul_ι_eq_zero {x : EuclideanPoint n} (hx : x �
   simp only [mul_zero] at h2
   rw [polar_mul_aux _ _ _ _ _ _ (ι_mul_ι_self x),
     show a * b + -b * a = 0 by ring, zero_smul, add_zero] at h2
-  have h3 : a * a - -b * b * euclideanSqNorm x = 0 := by
+  have h3 : a * a - -b * b * euclideanNormSq x = 0 := by
     rcases smul_eq_zero.1 h2 with h4 | h4
     · exact h4
     · exact absurd h4 hne
@@ -303,9 +298,9 @@ theorem exists_eq_vectorPowerBranch_of_continuous' {x : EuclideanPoint n} (hx : 
       CliffordAlgebra.ι (euclideanQuadraticForm n) x) :
     ∃ j : ℤ, ∀ α, A α • (1 : EuclideanCliffordAlgebra n) +
         B α • CliffordAlgebra.ι (euclideanQuadraticForm n) x = vectorPowerBranch j x α := by
-  have hr : 0 < euclideanSqNorm x :=
-    (euclideanSqNorm_nonneg x).lt_of_ne' fun h => hx (euclideanSqNorm_eq_zero_iff.1 h)
-  set r := euclideanSqNorm x with hrdef
+  have hr : 0 < euclideanNormSq x :=
+    (euclideanNormSq_nonneg x).lt_of_ne' fun h => hx (euclideanNormSq_eq_zero_iff.1 h)
+  set r := euclideanNormSq x with hrdef
   set ρ : ℝ := r ^ (1 / 2 : ℝ) with hρdef
   have hρ : 0 < ρ := rpow_pos_of_pos hr _
   have hρ2 : ρ * ρ = r := by
@@ -368,20 +363,20 @@ used. -/
 theorem exists_eq_vectorPowerBranch_of_continuous {x : EuclideanPoint n} (hx : x ≠ 0)
     {A B : ℝ → ℝ} (hA : Continuous A) (hB : Continuous B)
     (hP1 : ∀ α β, (A α • (1 : EuclideanCliffordAlgebra n) + B α •
-        CliffordAlgebra.ι (euclideanQuadraticForm n) ((Real.sqrt (euclideanSqNorm x))⁻¹ • x)) *
+        CliffordAlgebra.ι (euclideanQuadraticForm n) ((Real.sqrt (euclideanNormSq x))⁻¹ • x)) *
         (A β • (1 : EuclideanCliffordAlgebra n) + B β •
-          CliffordAlgebra.ι (euclideanQuadraticForm n) ((Real.sqrt (euclideanSqNorm x))⁻¹ • x)) =
+          CliffordAlgebra.ι (euclideanQuadraticForm n) ((Real.sqrt (euclideanNormSq x))⁻¹ • x)) =
       A (α + β) • (1 : EuclideanCliffordAlgebra n) + B (α + β) •
-        CliffordAlgebra.ι (euclideanQuadraticForm n) ((Real.sqrt (euclideanSqNorm x))⁻¹ • x))
+        CliffordAlgebra.ι (euclideanQuadraticForm n) ((Real.sqrt (euclideanNormSq x))⁻¹ • x))
     (hP2 : A 1 • (1 : EuclideanCliffordAlgebra n) + B 1 •
-        CliffordAlgebra.ι (euclideanQuadraticForm n) ((Real.sqrt (euclideanSqNorm x))⁻¹ • x) =
+        CliffordAlgebra.ι (euclideanQuadraticForm n) ((Real.sqrt (euclideanNormSq x))⁻¹ • x) =
       CliffordAlgebra.ι (euclideanQuadraticForm n) x) :
     ∃ j : ℤ, ∀ α, A α • (1 : EuclideanCliffordAlgebra n) + B α •
-        CliffordAlgebra.ι (euclideanQuadraticForm n) ((Real.sqrt (euclideanSqNorm x))⁻¹ • x) =
+        CliffordAlgebra.ι (euclideanQuadraticForm n) ((Real.sqrt (euclideanNormSq x))⁻¹ • x) =
       vectorPowerBranch j x α := by
   have hω : ∀ b : ℝ, b • CliffordAlgebra.ι (euclideanQuadraticForm n)
-      ((Real.sqrt (euclideanSqNorm x))⁻¹ • x) =
-      (b * (Real.sqrt (euclideanSqNorm x))⁻¹) • CliffordAlgebra.ι (euclideanQuadraticForm n) x :=
+      ((Real.sqrt (euclideanNormSq x))⁻¹ • x) =
+      (b * (Real.sqrt (euclideanNormSq x))⁻¹) • CliffordAlgebra.ι (euclideanQuadraticForm n) x :=
     fun b => by rw [map_smul, smul_smul]
   simp only [hω] at hP1 hP2 ⊢
   exact exists_eq_vectorPowerBranch_of_continuous' hx hA (hB.mul continuous_const) hP1 hP2
@@ -389,8 +384,8 @@ theorem exists_eq_vectorPowerBranch_of_continuous {x : EuclideanPoint n} (hx : x
 /-- **The power function `x^α`** (2.7) [DSS92, III.2.3, (2.7), p. 319]:
 `x^α = ρ^α (cos(πα/2) + ω sin(πα/2))`. -/
 def vectorPower (x : EuclideanPoint n) (α : ℝ) : EuclideanCliffordAlgebra n :=
-  (euclideanSqNorm x ^ (α / 2) * cos (π * α / 2)) • (1 : EuclideanCliffordAlgebra n) +
-    (euclideanSqNorm x ^ ((α - 1) / 2) * sin (π * α / 2)) •
+  (euclideanNormSq x ^ (α / 2) * cos (π * α / 2)) • (1 : EuclideanCliffordAlgebra n) +
+    (euclideanNormSq x ^ ((α - 1) / 2) * sin (π * α / 2)) •
       CliffordAlgebra.ι (euclideanQuadraticForm n) x
 
 /-- `x^α = p_α^{(0)}(x)` [DSS92, III.2.3, (2.7), p. 319]. -/
@@ -418,7 +413,7 @@ theorem vectorPower_natCast (x : EuclideanPoint n) (s : ℕ) :
   · subst hx
     rcases s with _ | s
     · simp [vectorPower]
-    · simp [vectorPower, euclideanSqNorm, euclideanNormSq]
+    · simp [vectorPower, euclideanNormSq]
       left
       exact zero_rpow (by positivity)
   · have h := vectorPower_intCast hx (s : ℤ)
@@ -429,15 +424,15 @@ theorem vectorPower_natCast (x : EuclideanPoint n) (s : ℕ) :
 /-- **The power function `(−x)^α`** (2.8) [DSS92, III.2.3, (2.8), p. 319]:
 `(−x)^α = ρ^α (cos(πα/2) − ω sin(πα/2))`. -/
 def vectorPowerNeg (x : EuclideanPoint n) (α : ℝ) : EuclideanCliffordAlgebra n :=
-  (euclideanSqNorm x ^ (α / 2) * cos (π * α / 2)) • (1 : EuclideanCliffordAlgebra n) -
-    (euclideanSqNorm x ^ ((α - 1) / 2) * sin (π * α / 2)) •
+  (euclideanNormSq x ^ (α / 2) * cos (π * α / 2)) • (1 : EuclideanCliffordAlgebra n) -
+    (euclideanNormSq x ^ ((α - 1) / 2) * sin (π * α / 2)) •
       CliffordAlgebra.ι (euclideanQuadraticForm n) x
 
 /-- **`(−x)^α` is `x^α` at `−x`**: `ρ` is even and `ω` odd. -/
 theorem vectorPowerNeg_eq (x : EuclideanPoint n) (α : ℝ) :
     vectorPowerNeg x α = vectorPower (-x) α := by
-  have hsq : euclideanSqNorm (-x) = euclideanSqNorm x := by
-    simp [euclideanSqNorm, euclideanNormSq]
+  have hsq : euclideanNormSq (-x) = euclideanNormSq x := by
+    simp [euclideanNormSq]
   rw [vectorPowerNeg, vectorPower, hsq, map_neg, smul_neg, sub_eq_add_neg]
 
 /-- **`(P.1)` for `(−x)^α`**: `(−x)^α (−x)^β = (−x)^{α+β}`, `x ≠ 0`
@@ -456,15 +451,15 @@ degree `k` [DSS92, III.2.3, p. 319]. -/
 theorem vectorPower_mul_realize {k : ℕ} {P : CliffordPolynomial n}
     (hP : P ∈ homogeneousCliffordSubmodule n k) {x : EuclideanPoint n} (hx : x ≠ 0) (α : ℝ) :
     vectorPower x α * cliffordPolynomialRealize n P x =
-      euclideanSqNorm x ^ ((α + k) / 2) •
-        (vecPolar (euclideanSqNorm x ^ (-(1 / 2 : ℝ)) • x) 0 (π * α / 2) *
-          cliffordPolynomialRealize n P (euclideanSqNorm x ^ (-(1 / 2 : ℝ)) • x)) := by
-  have hr : 0 < euclideanSqNorm x :=
-    (euclideanSqNorm_nonneg x).lt_of_ne' fun h => hx (euclideanSqNorm_eq_zero_iff.1 h)
-  set r := euclideanSqNorm x with hrdef
+      euclideanNormSq x ^ ((α + k) / 2) •
+        (vecPolar (euclideanNormSq x ^ (-(1 / 2 : ℝ)) • x) 0 (π * α / 2) *
+          cliffordPolynomialRealize n P (euclideanNormSq x ^ (-(1 / 2 : ℝ)) • x)) := by
+  have hr : 0 < euclideanNormSq x :=
+    (euclideanNormSq_nonneg x).lt_of_ne' fun h => hx (euclideanNormSq_eq_zero_iff.1 h)
+  set r := euclideanNormSq x with hrdef
   set c : ℝ := r ^ (-(1 / 2 : ℝ))
-  have hsq : euclideanSqNorm (c • x) = c ^ 2 * r := by
-    simp only [euclideanSqNorm, euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
+  have hsq : euclideanNormSq (c • x) = c ^ 2 * r := by
+    simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
       ← Finset.mul_sum, r]
   have hc2 : c ^ 2 * r = 1 := by
     rw [← rpow_natCast, ← rpow_mul hr.le]

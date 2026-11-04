@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Painleve
-public import CliffordAnalysis.Harmonic.Analyticity
 public import CliffordAnalysis.Harmonic.CauchyBall
 
 /-!
@@ -127,7 +126,7 @@ theorem eqOn_zero_of_eqOn_zero_sphere (hn : 2 ≤ n + 1)
     (hqU : q ∈ U) (hq : r ^ 2 < euclideanNormSq (q - c)) :
     EqOn f 0 U := by
   have hcont : Continuous fun x : EuclideanPoint (n + 1) => euclideanNormSq (x - c) :=
-    contDiff_euclideanNormSq.continuous.comp (continuous_id.sub continuous_const)
+    (contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).continuous.comp (continuous_id.sub continuous_const)
   have hI : IsOpen {x : EuclideanPoint (n + 1) | euclideanNormSq (x - c) < r ^ 2} :=
     isOpen_lt hcont continuous_const
   have hO : IsOpen {x : EuclideanPoint (n + 1) | r ^ 2 < euclideanNormSq (x - c)} :=

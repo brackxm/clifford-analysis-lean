@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.CKSmooth.GeneralizedPower
 public import CliffordAnalysis.Harmonic.WeightedAlmansi
-public import CliffordAnalysis.Harmonic.DerivativeConvergence
 
 /-!
 # The generalized powers as series in `x₀`
@@ -210,9 +209,9 @@ theorem smoothDirac_axialPairPower {k : ℕ} {P : CliffordPolynomial n}
   have h1 := (hQ.1.cliffordSmoothOn {0}ᶜ).rpow_smul (fun y hy => hy) (β / 2)
   have h2 := (hX.cliffordSmoothOn {0}ᶜ).rpow_smul (fun y hy => hy) ((β - 1) / 2)
   have hs : 0 < euclideanNormSq x := by
-    rcases (euclideanSqNorm_nonneg x).lt_or_eq with h | h
+    rcases (euclideanNormSq_nonneg x).lt_or_eq with h | h
     · exact h
-    · exact absurd (euclideanSqNorm_eq_zero_iff.1 h.symm) hx
+    · exact absurd (euclideanNormSq_eq_zero_iff.1 h.symm) hx
   have hDX : smoothDirac (smoothPosition Q) x = (-((n : ℝ) + 2 * k)) • Q x := by
     have h := smoothDirac_smoothPosition_add (x := x) ((hQ.1.differentiable (by simp)) x)
     rw [hQ.2, Pi.zero_apply, mul_zero, add_zero,
@@ -234,7 +233,7 @@ theorem smoothDirac_axialPairPower {k : ℕ} {P : CliffordPolynomial n}
     show (β - 1 - 1) / 2 = β / 2 - 1 by ring,
     Real.rpow_sub_one hs.ne' ((β - 1) / 2)]
   have hs' : euclideanNormSq x ≠ 0 := hs.ne'
-  simp only [euclideanSqNorm, smul_smul]
+  simp only [smul_smul]
   rw [show 2 * ((β - 1) / 2) * (euclideanNormSq x ^ ((β - 1) / 2) / euclideanNormSq x) *
       -euclideanNormSq x = -((β - 1) * euclideanNormSq x ^ ((β - 1) / 2)) by field_simp]
   module
@@ -552,10 +551,10 @@ theorem hasSum_coordinate_smul_add {a b : ℕ → ℝ} {A B : ℝ} (ha : HasSum 
 theorem smul_axialPairPower (c β : ℝ) (w : Fin 2 → ℝ) (P : CliffordPolynomial n)
     (x : EuclideanPoint n) :
     c • axialPairPower β w P x =
-      (c * w 0 * euclideanSqNorm x ^ (β / 2)) • cliffordPolynomialRealize n P x +
-        (c * w 1 * euclideanSqNorm x ^ ((β - 1) / 2)) •
+      (c * w 0 * euclideanNormSq x ^ (β / 2)) • cliffordPolynomialRealize n P x +
+        (c * w 1 * euclideanNormSq x ^ ((β - 1) / 2)) •
           (CliffordAlgebra.ι (euclideanQuadraticForm n) x * cliffordPolynomialRealize n P x) := by
-  simp only [axialPairPower, euclideanSqNorm]
+  simp only [axialPairPower]
   module
 
 /-- `x₀^{2l} s^{(γ − 2l)/2} = s^{γ/2} (x₀²/s)ˡ` for `s > 0`. -/
@@ -573,8 +572,8 @@ theorem hasSum_innerGeneralizedPower (α : ℝ) (k : ℕ) (P : CliffordPolynomia
         (((j.factorial : ℝ))⁻¹ • axialPairIter ((n : ℝ) + 2 * k) α ![1, 0] j) P x))
       (euclideanCliffordCoordinateEquiv n (innerGeneralizedPower α k P (x₀, x))) := by
   obtain ⟨hs, hx₀⟩ := mem_axialDomain_generalizedPowerDomain.1 h
-  have ht : |x₀ ^ 2 / euclideanSqNorm x| < 1 :=
-    abs_div_lt_one_of_mem_generalizedPowerDomain (q := (x₀, euclideanSqNorm x)) ⟨hs, hx₀⟩
+  have ht : |x₀ ^ 2 / euclideanNormSq x| < 1 :=
+    abs_div_lt_one_of_mem_generalizedPowerDomain (q := (x₀, euclideanNormSq x)) ⟨hs, hx₀⟩
   have hA := ((absSummableOnUnit_generalizedPowerCoeff α ((n : ℝ) + 2 * k)).summable ht).hasSum
   have hB := ((absSummableOnUnit_generalizedPowerCoeffB α ((n : ℝ) + 2 * k)).summable ht).hasSum
   simp only [smul_axialPairPower]
@@ -582,7 +581,7 @@ theorem hasSum_innerGeneralizedPower (α : ℝ) (k : ℕ) (P : CliffordPolynomia
   refine hasSum_coordinate_smul_add ?_ ?_ _ _
   · rw [← add_zero (generalizedPowerA _ _ _)]
     refine HasSum.even_add_odd ?_ ?_
-    · convert hA.mul_left (euclideanSqNorm x ^ (α / 2)) using 1
+    · convert hA.mul_left (euclideanNormSq x ^ (α / 2)) using 1
       funext l
       rw [(axialPairIter_inner α _ l).1]
       simp only [Matrix.cons_val_zero]
@@ -600,7 +599,7 @@ theorem hasSum_innerGeneralizedPower (α : ℝ) (k : ℕ) (P : CliffordPolynomia
       funext l
       rw [(axialPairIter_inner α _ l).1]
       simp
-    · convert hB.mul_left (x₀ * euclideanSqNorm x ^ (α / 2 - 1)) using 1
+    · convert hB.mul_left (x₀ * euclideanNormSq x ^ (α / 2 - 1)) using 1
       funext l
       rw [(axialPairIter_inner α _ l).2]
       simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
@@ -619,8 +618,8 @@ theorem hasSum_outerGeneralizedPower (α : ℝ) (k : ℕ) (P : CliffordPolynomia
         (((j.factorial : ℝ))⁻¹ • axialPairIter ((n : ℝ) + 2 * k) α ![0, 1] j) P x))
       (euclideanCliffordCoordinateEquiv n (outerGeneralizedPower (α - 1) k P (x₀, x))) := by
   obtain ⟨hs, hx₀⟩ := mem_axialDomain_generalizedPowerDomain.1 h
-  have ht : |x₀ ^ 2 / euclideanSqNorm x| < 1 :=
-    abs_div_lt_one_of_mem_generalizedPowerDomain (q := (x₀, euclideanSqNorm x)) ⟨hs, hx₀⟩
+  have ht : |x₀ ^ 2 / euclideanNormSq x| < 1 :=
+    abs_div_lt_one_of_mem_generalizedPowerDomain (q := (x₀, euclideanNormSq x)) ⟨hs, hx₀⟩
   have hA := ((absSummableOnUnit_generalizedPowerCoeff (α - 1) ((n : ℝ) + 2 * k + 2)).summable
       ht).hasSum
   have hC := ((absSummableOnUnit_generalizedPowerCoeffC (α - 1) ((n : ℝ) + 2 * k + 2)).summable
@@ -635,7 +634,7 @@ theorem hasSum_outerGeneralizedPower (α : ℝ) (k : ℕ) (P : CliffordPolynomia
       funext l
       rw [(axialPairIter_outer α _ l).1]
       simp
-    · convert hC.mul_left (x₀ * euclideanSqNorm x ^ ((α - 1) / 2)) using 1
+    · convert hC.mul_left (x₀ * euclideanNormSq x ^ ((α - 1) / 2)) using 1
       funext l
       rw [(axialPairIter_outer α _ l).2]
       simp only [Matrix.cons_val_zero]
@@ -645,7 +644,7 @@ theorem hasSum_outerGeneralizedPower (α : ℝ) (k : ℕ) (P : CliffordPolynomia
       rfl
   · rw [← add_zero (generalizedPowerA _ _ _)]
     refine HasSum.even_add_odd ?_ ?_
-    · convert hA.mul_left (euclideanSqNorm x ^ ((α - 1) / 2)) using 1
+    · convert hA.mul_left (euclideanNormSq x ^ ((α - 1) / 2)) using 1
       funext l
       rw [(axialPairIter_outer α _ l).1]
       simp only [Matrix.cons_val_one, Matrix.cons_val_zero]

@@ -71,7 +71,7 @@ theorem smoothCKTimeDerivative_smoothAxial_of_mem {U : Set (ℝ × ℝ)} (hU : I
     {p : ℝ × EuclideanPoint n} (hp : p ∈ axialDomain n U) :
     smoothCKTimeDerivative (smoothAxial n a b) p =
       smoothAxial n (axialTimeDeriv a) (axialTimeDeriv b) p := by
-  have hq : (p.1, euclideanSqNorm p.2) ∈ U := hp
+  have hq : (p.1, euclideanNormSq p.2) ∈ U := hp
   obtain ⟨a', ha', haa'⟩ := exists_contDiff_eventuallyEq_of_contDiffOn ha hU hq
   obtain ⟨b', hb', hbb'⟩ := exists_contDiff_eventuallyEq_of_contDiffOn hb hU hq
   rw [smoothCKTimeDerivative_congr_of_eventuallyEq (smoothAxial_eventuallyEq haa' hbb'),
@@ -172,7 +172,7 @@ theorem smoothCKTimeDerivative_generalizedCKAnalytic (hn : n ≠ 0)
     intro t ht
     have htD : ((t, 0) : ℝ × EuclideanPoint n) ∈ axialDomain n V := by
       rw [mem_axialDomain]
-      simpa [V, Metric.mem_ball, Prod.dist_eq, Real.dist_eq, euclideanSqNorm, euclideanNormSq,
+      simpa [V, Metric.mem_ball, Prod.dist_eq, Real.dist_eq, euclideanNormSq,
         hR₀] using ht
     rw [← hTH _ htD]
     have hd : DifferentiableAt ℝ (ckCoordinates G) (t, 0) :=
@@ -197,7 +197,7 @@ theorem smoothCKTimeDerivative_generalizedCKAnalytic (hn : n ≠ 0)
   have hpε : p ∈ axialDomain n (Metric.ball (t₀, 0) ε) :=
     Metric.ball_subset_ball (min_le_left _ _) hp
   have hp1 : |p.1 - t₀| < R₀ := by
-    have hq : dist ((p.1, euclideanSqNorm p.2) : ℝ × ℝ) (t₀, 0) < R₀ := hpV
+    have hq : dist ((p.1, euclideanNormSq p.2) : ℝ × ℝ) (t₀, 0) < R₀ := hpV
     rw [Prod.dist_eq, Real.dist_eq] at hq
     exact (le_max_left _ _).trans_lt hq
   have hI : IsOpen {s : ℝ | |s - t₀| < R₀} :=
@@ -226,11 +226,11 @@ theorem smoothCKConjugateDirac_generalizedCKAnalytic (hn : n ≠ 0)
   refine ⟨min ε₁ (min ε₂ (ε₂ ^ 2)), lt_min hε₁ (lt_min hε₂ (by positivity)), fun p hp => ?_⟩
   have hp1 : p ∈ axialDomain n (Metric.ball (t₀, 0) ε₁) :=
     Metric.ball_subset_ball (min_le_left _ _) hp
-  have hq : dist ((p.1, euclideanSqNorm p.2) : ℝ × ℝ) (t₀, 0) < min ε₁ (min ε₂ (ε₂ ^ 2)) := hp
+  have hq : dist ((p.1, euclideanNormSq p.2) : ℝ × ℝ) (t₀, 0) < min ε₁ (min ε₂ (ε₂ ^ 2)) := hp
   rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero] at hq
   have ht : |p.1 - t₀| < ε₂ :=
     ((le_max_left _ _).trans_lt hq).trans_le ((min_le_right _ _).trans (min_le_left _ _))
-  have hs : euclideanSqNorm p.2 < ε₂ ^ 2 :=
+  have hs : euclideanNormSq p.2 < ε₂ ^ 2 :=
     (le_abs_self _).trans_lt (((le_max_right _ _).trans_lt hq).trans_le
       ((min_le_right _ _).trans (min_le_right _ _)))
   have hx : ‖p.2‖ < ε₂ := by

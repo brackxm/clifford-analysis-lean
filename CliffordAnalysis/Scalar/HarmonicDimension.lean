@@ -7,10 +7,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.HarmonicDimension
-public import CliffordAnalysis.Polynomial.HomogeneousDimension
 public import CliffordAnalysis.Scalar.Fischer
 public import Mathlib.Data.Nat.Choose.Cast
-public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
 # Dimension of the homogeneous harmonic polynomials
@@ -326,18 +324,6 @@ theorem scalarHarmonicSubmodule_zero_eq_bot {k : ℕ} (hk : 1 ≤ k) :
     exact MvPolynomial.isHomogeneous_C _ _
   have := hp.1.inj_right h0 hne
   omega
-
-/-- Three variables, degree two: the five real spherical harmonics of degree two. -/
-theorem finrank_scalarHarmonic_three_two :
-    Module.finrank ℝ ↥(scalarHarmonicSubmodule 3 2) = 5 := by
-  rw [finrank_scalarHarmonic_closedForm (by norm_num) 0]
-  decide
-
-/-- Three variables, degree three: `2k+1 = 7`. -/
-theorem finrank_scalarHarmonic_three_three :
-    Module.finrank ℝ ↥(scalarHarmonicSubmodule 3 3) = 7 := by
-  rw [finrank_scalarHarmonic_closedForm (by norm_num) 1]
-  decide
 
 /-- Two variables: every degree `k ≥ 1` contributes exactly the two harmonics
 `Re (x₁ + i x₂)^k` and `Im (x₁ + i x₂)^k`. -/

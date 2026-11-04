@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Ball.CliffordHermiteOperator
-public import CliffordAnalysis.Analysis.DiagonalFunctionalCalculus
+public import ClassicalAnalysis.DiagonalFunctionalCalculus
 
 
 /-!
@@ -25,7 +25,7 @@ On `L² = L²(ℝⁿ; e^{−|x|²/2} dx; Cl_{0,n}) = ⨁̂_{(s,k)} H_s(M_k)`, `n
 * `min_mul_norm_sub_hermiteKernelProjection_sq_le_polynomialDirac` — **the Gaussian Poincaré
   inequality for `∂`**: `min(2, n) ‖P − Π P‖² ≤ ‖∂ P‖²` for every Clifford polynomial `P`.
 
-Not in the source. The scalar counterpart in one variable is `Analysis/Gaussian/GaussianPoincare.lean`,
+Not in the source. The scalar counterpart in one variable is `ClassicalAnalysis/Gaussian/GaussianPoincare.lean`,
 where the kernel of `d/dx` is the constants; here it is the infinite-dimensional space of the
 monogenic polynomials, and the constant is `1` for `n = 1` and `2` for `n ≥ 2`, from `C(1) = n + 2k`
 and `C(2) = 2`; that it is optimal is not formalized.
@@ -40,6 +40,8 @@ noncomputable section
 open scoped LinearPMap
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

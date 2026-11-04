@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.Polynomial.Homogeneous
 public import CliffordAnalysis.Polynomial.Monogenic
-public import Mathlib.Algebra.Module.Submodule.RestrictScalars
 
 /-!
 # Dirac operator on homogeneous Clifford polynomials

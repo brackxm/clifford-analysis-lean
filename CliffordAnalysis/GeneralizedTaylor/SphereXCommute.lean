@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedTaylor.SphereAngular
-public import CliffordAnalysis.GeneralizedTaylor.SphereYDirac
 
 /-!
 # `∂_x f_k = (∂_x f)_k` and the monogenicity of `f_k` off the axis

@@ -81,8 +81,8 @@ def smoothAxialMul (n : ℕ) (a b : ℝ × ℝ → ℝ) (Q : EuclideanPoint n �
 theorem smoothAxialMul_apply (a b : ℝ × ℝ → ℝ) (Q : EuclideanPoint n → EuclideanCliffordAlgebra n)
     (p : ℝ × EuclideanPoint n) :
     smoothAxialMul n a b Q p =
-      a (p.1, euclideanSqNorm p.2) • Q p.2 +
-        b (p.1, euclideanSqNorm p.2) •
+      a (p.1, euclideanNormSq p.2) • Q p.2 +
+        b (p.1, euclideanNormSq p.2) •
           (CliffordAlgebra.ι (euclideanQuadraticForm n) p.2 * Q p.2) := by
   simp only [smoothAxialMul, smoothAxial, add_mul, smul_mul_assoc, one_mul]
 
@@ -96,8 +96,8 @@ theorem smoothAxialMul_one (a b : ℝ × ℝ → ℝ) :
 /-- The value at `p` only depends on the coefficients at `(x₀, |x|²)`. -/
 theorem smoothAxialMul_congr_apply {a b a' b' : ℝ × ℝ → ℝ}
     (Q : EuclideanPoint n → EuclideanCliffordAlgebra n) {p : ℝ × EuclideanPoint n}
-    (ha : a (p.1, euclideanSqNorm p.2) = a' (p.1, euclideanSqNorm p.2))
-    (hb : b (p.1, euclideanSqNorm p.2) = b' (p.1, euclideanSqNorm p.2)) :
+    (ha : a (p.1, euclideanNormSq p.2) = a' (p.1, euclideanNormSq p.2))
+    (hb : b (p.1, euclideanNormSq p.2) = b' (p.1, euclideanNormSq p.2)) :
     smoothAxialMul n a b Q p = smoothAxialMul n a' b' Q p := by
   rw [smoothAxialMul_apply, smoothAxialMul_apply, ha, hb]
 
@@ -152,17 +152,17 @@ theorem smoothCKTimeDerivative_smoothAxialMul {a b : ℝ × ℝ → ℝ} (ha : D
   funext s
   have hfun : (fun t : ℝ =>
       euclideanCliffordCoordinateEquiv n (smoothAxialMul n a b Q (t, p.2)) s) =
-      fun t => a (t, euclideanSqNorm p.2) * euclideanCliffordCoordinateEquiv n (Q p.2) s +
-        b (t, euclideanSqNorm p.2) * euclideanCliffordCoordinateEquiv n
+      fun t => a (t, euclideanNormSq p.2) * euclideanCliffordCoordinateEquiv n (Q p.2) s +
+        b (t, euclideanNormSq p.2) * euclideanCliffordCoordinateEquiv n
           (CliffordAlgebra.ι (euclideanQuadraticForm n) p.2 * Q p.2) s := by
     funext t
     simp [smoothAxialMul_apply, map_add, map_smul, smul_eq_mul]
-  have hd : HasDerivAt (fun t : ℝ => a (t, euclideanSqNorm p.2) *
+  have hd : HasDerivAt (fun t : ℝ => a (t, euclideanNormSq p.2) *
         euclideanCliffordCoordinateEquiv n (Q p.2) s +
-      b (t, euclideanSqNorm p.2) * euclideanCliffordCoordinateEquiv n
+      b (t, euclideanNormSq p.2) * euclideanCliffordCoordinateEquiv n
         (CliffordAlgebra.ι (euclideanQuadraticForm n) p.2 * Q p.2) s)
-      (axialTimeDeriv a (p.1, euclideanSqNorm p.2) * euclideanCliffordCoordinateEquiv n (Q p.2) s +
-        axialTimeDeriv b (p.1, euclideanSqNorm p.2) * euclideanCliffordCoordinateEquiv n
+      (axialTimeDeriv a (p.1, euclideanNormSq p.2) * euclideanCliffordCoordinateEquiv n (Q p.2) s +
+        axialTimeDeriv b (p.1, euclideanNormSq p.2) * euclideanCliffordCoordinateEquiv n
           (CliffordAlgebra.ι (euclideanQuadraticForm n) p.2 * Q p.2) s) p.1 :=
     ((hasDerivAt_axialTimeDeriv (ha _)).mul_const _).add
       ((hasDerivAt_axialTimeDeriv (hb _)).mul_const _)
@@ -194,8 +194,8 @@ theorem smoothCKSpatialDirac_smoothAxialMul {lam : ℝ} {a b : ℝ × ℝ → �
   set e := fun i : Fin n => CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i)
     with he
   set X := CliffordAlgebra.ι (euclideanQuadraticForm n) x with hX
-  set A := a (t, euclideanSqNorm x)
-  set B := b (t, euclideanSqNorm x)
+  set A := a (t, euclideanNormSq x)
+  set B := b (t, euclideanNormSq x)
   have hFx : smoothAxial n a b (t, x) = A • (1 : EuclideanCliffordAlgebra n) + B • X := rfl
   have hterm : ∀ i, e i • smoothPartial i (fun y => smoothAxial n a b (t, y) * Q y) x =
       (e i • smoothPartial i (fun y => smoothAxial n a b (t, y)) x) * Q x +

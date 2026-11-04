@@ -6,10 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.FunctionTheory.CauchyKernelTerms
-public import CliffordAnalysis.CKSmooth.AxialUniquenessClifford
-public import CliffordAnalysis.Polynomial.PositionPowerDirac
-public import CliffordAnalysis.Polynomial.Almansi
-public import CliffordAnalysis.Spherical.Restriction
 
 /-!
 # The test functions `ψ = T_k⁻¹(φ)` of Theorem 5.4.2 for polynomial `φ`
@@ -362,7 +358,7 @@ def generalizedCKSphereOddCoeff (n k N : ℕ) (φ : ℝ → ℝ) (ρ t : ℝ) : 
     ρ ^ j * (if Odd j then (-1) ^ (j / 2) * (iteratedDeriv j φ t /
         generalizedCKOrderConst n k j) else 0)
 
-theorem ι_pow_two_mul_of_unit {ξ : EuclideanPoint n} (hξ : euclideanSqNorm ξ = 1) (i : ℕ) :
+theorem ι_pow_two_mul_of_unit {ξ : EuclideanPoint n} (hξ : euclideanNormSq ξ = 1) (i : ℕ) :
     CliffordAlgebra.ι (euclideanQuadraticForm n) ξ ^ (2 * i) =
       ((-1 : ℝ) ^ i) • (1 : EuclideanCliffordAlgebra n) := by
   rw [pow_mul, sq, ι_mul_ι_self, hξ, smul_pow, one_pow]
@@ -378,7 +374,7 @@ theorem cliffordReverse_pow (a : EuclideanCliffordAlgebra n) (j : ℕ) :
 `A_ρ = generalizedCKSphereEvenCoeff`, `B_ρ = generalizedCKSphereOddCoeff`: the source's
 `ψ¹_ρ − ψ²_ρ ξ`. -/
 theorem generalizedCKOrderPolyRight_smul_unit (hP : P ∈ homogeneousCliffordSubmodule n k) {ρ : ℝ}
-    (ξ : EuclideanPoint n) (hξ : euclideanSqNorm ξ = 1) (t : ℝ) :
+    (ξ : EuclideanPoint n) (hξ : euclideanNormSq ξ = 1) (t : ℝ) :
     generalizedCKOrderPolyRight n k N P φ (t, ρ • ξ) = ρ ^ k •
       (generalizedCKSphereEvenCoeff n k N φ ρ t • CliffordAlgebra.reverse
           (cliffordPolynomialRealize n P ξ) +

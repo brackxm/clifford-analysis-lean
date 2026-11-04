@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.Euclidean.MonomialProduct
 public import CliffordAnalysis.Polynomial.FischerInner
-public import CliffordAnalysis.Scalar.Fischer
 
 /-!
 # The scalar part of `ā a` is positive definite
@@ -149,6 +148,23 @@ theorem cliffordScalarCoord_cliffordConj_euclideanCliffordMonomial_mul (s t : Fi
     unfold euclideanMonomialSign
     rw [inter_self, sum_card_filter_lt, ← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow]
   · exact mul_zero _
+
+/-- `[ā b]₀ = ∑_S a_S b_S` in the monomial coordinates: the polarization of
+`cliffordScalarCoord_cliffordConj_mul_self`. -/
+theorem cliffordScalarCoord_cliffordConj_mul (a b : EuclideanCliffordAlgebra n) :
+    cliffordScalarCoord n (cliffordConj a * b) =
+      ∑ S : Finset (Fin n), (euclideanCliffordBasis n).repr a S *
+        (euclideanCliffordBasis n).repr b S := by
+  classical
+  have hexp : ∀ c : EuclideanCliffordAlgebra n,
+      c = ∑ S, (euclideanCliffordBasis n).repr c S • euclideanCliffordMonomial n S := by
+    intro c
+    conv_lhs => rw [← (euclideanCliffordBasis n).sum_repr c]
+    simp only [euclideanCliffordBasis_eq_monomial]
+  conv_lhs => rw [hexp a, hexp b]
+  simp only [map_sum, map_smul, Finset.sum_mul_sum, smul_mul_smul_comm,
+    cliffordScalarCoord_cliffordConj_euclideanCliffordMonomial_mul, smul_eq_mul, mul_ite, mul_one,
+    mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-! ### Positive definiteness -/
 

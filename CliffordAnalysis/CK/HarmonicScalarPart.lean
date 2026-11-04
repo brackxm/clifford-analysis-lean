@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.CK.Symmetrized
 public import CliffordAnalysis.CK.ConjugateDirac
-public import CliffordAnalysis.CK.LinearEquivalence
 public import CliffordAnalysis.Polynomial.HarmonicScalarPart
 
 /-!

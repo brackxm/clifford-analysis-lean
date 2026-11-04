@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.FunctionTheory.PolymonogenicFundamentalSolution
-public import CliffordAnalysis.Harmonic.CauchyBall
 
 /-!
 # Stokes, Green and Cauchy for `Dᵏ` on balls
@@ -51,7 +50,7 @@ the singular kernels never meet Stokes' theorem: the Cauchy–Pompeiu formula fo
 (`integral_ckPolyFundamentalSolution_sub_mul`), and induction on `k` does the rest. Green's
 identity is Stokes' theorem for the pairs `(gD^{k−j}, Dʲf)`, summed with alternating signs.
 
-The paper's own statements: `Literature/Bra76a.lean`.
+The paper's own statements: `Literature/Brackx1976KMonogenic.lean`.
 -/
 
 @[expose] public section

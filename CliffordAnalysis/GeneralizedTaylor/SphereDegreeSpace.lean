@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedTaylor.SphereSupBound
-public import CliffordAnalysis.GeneralizedTaylor.Existence
 public import CliffordAnalysis.GeneralizedTaylor.LaurentSeriesAxisComplement
 
 /-!

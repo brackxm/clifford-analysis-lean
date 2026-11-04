@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CK.Product
-public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 
 /-!
 # Repeated CK products of Fueter variables

@@ -39,6 +39,8 @@ open scoped BigOperators
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-- **Invariance under the special orthogonal group of `x`**: `(x₀, x) ∈ Ω` implies
@@ -104,7 +106,7 @@ theorem linearSubstMap_reflectionMatrix_of_orthogonal {w y : EuclideanPoint n}
 /-- **`SO(n)` is transitive on the spheres `|x| = r`**, `n ≠ 1`: for `|x|² = |y|²` some
 `A ∈ O(n)` with `det A = 1` maps `x` to `y`. -/
 theorem exists_specialOrthogonal_linearSubstMap_eq (hn : n ≠ 1) {x y : EuclideanPoint n}
-    (hxy : euclideanSqNorm x = euclideanSqNorm y) :
+    (hxy : euclideanNormSq x = euclideanNormSq y) :
     ∃ A : Matrix.orthogonalGroup (Fin n) ℝ, (A : Matrix (Fin n) (Fin n) ℝ).det = 1 ∧
       linearSubstMap (orthogonalMatrix A) x = y := by
   obtain ⟨A, hA⟩ := exists_orthogonal_linearSubstMap_eq hxy

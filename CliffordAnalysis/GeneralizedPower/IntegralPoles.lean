@@ -480,11 +480,11 @@ local notation "ιₙ" => CliffordAlgebra.ι (euclideanQuadraticForm n)
 `c₂(α)` being real there. -/
 theorem generalizedPowerIntegral_zero_fst_eq_re {α : ℝ} {k : ℕ} (hα : -1 < α)
     (hαn : α < n + 2 * k - 1) (P : CliffordPolynomial n) {x : EuclideanPoint n}
-    (hx : 0 < euclideanSqNorm x) :
+    (hx : 0 < euclideanNormSq x) :
     generalizedPowerIntegral α k P (0, x) =
-      (generalizedPowerZeroInnerCoeff n k (euclideanSqNorm x) α).re •
+      (generalizedPowerZeroInnerCoeff n k (euclideanNormSq x) α).re •
           cliffordPolynomialRealize n P x -
-        (generalizedPowerZeroOuterCoeff n k (euclideanSqNorm x) α).re •
+        (generalizedPowerZeroOuterCoeff n k (euclideanNormSq x) α).re •
           (ιₙ x * cliffordPolynomialRealize n P x) := by
   rw [generalizedPowerIntegral_zero_fst hα hαn P hx,
       generalizedPowerZeroInnerCoeff_ofReal n k hx.le,

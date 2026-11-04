@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Transform.LaplaceOrientation
-public import CliffordAnalysis.Transform.FourierGrowth
 public import CliffordAnalysis.Transform.FourierPaleyWienerExistence
 
 /-!

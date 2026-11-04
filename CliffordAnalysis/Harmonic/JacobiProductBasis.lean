@@ -49,6 +49,8 @@ open Finset TensorProduct
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {a b : ℕ}
 
 local notation "L" => polyEmbed (Fin.castAddEmb b)

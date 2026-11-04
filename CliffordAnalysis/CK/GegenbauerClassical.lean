@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CK.Gegenbauer
-public import CliffordAnalysis.Gegenbauer.Basic
 
 /-!
 # The Gegenbauer form of `CK(x^s P_k)` through the classical `C_s^μ`
@@ -15,14 +14,14 @@ public import CliffordAnalysis.Gegenbauer.Basic
 `CK/Gegenbauer.lean` writes the CK extension of `x^s P_k` in the closed form of [DSS92, III.2.2,
 Theorem 2.2.1, p. 312] through `gegenbauer μ s`, the explicit sum
 `∑_{l ≤ s/2} (−1)^l (μ)_{s−l} / (l! (s−2l)!) (2t)^{s−2l}`, without naming its properties.
-`Gegenbauer/Basic.lean` defines the Gegenbauer polynomial `gegenbauerPolynomial μ s` by its
+`ClassicalAnalysis/Gegenbauer/Basic.lean` defines the Gegenbauer polynomial `gegenbauerPolynomial μ s` by its
 three-term recurrence.  They are the same polynomial, for every real `μ`
 (`gegenbauer_eq_gegenbauerPolynomial`), so the closed form is literally in terms of the
 classical `C_s^μ`: the homogeneous `G_s^μ` of `CK/Gegenbauer.lean` is `r^s C_s^μ(x₀/r)`
 (`eval_ckGegenbauer_eq_gegenbauerPolynomial`).
 
 Through the identification, `gegenbauer` inherits the recurrence, parity, derivative and
-differential equation of `Gegenbauer/Basic.lean`.  The derivative, `d/dt C_{s+1}^μ =
+differential equation of `ClassicalAnalysis/Gegenbauer/Basic.lean`.  The derivative, `d/dt C_{s+1}^μ =
 2μ C_s^{μ+1}` (`derivative_gegenbauer_succ`), is the relation `A' = (2k + s + m − 1) B` of the
 source's proof between its two coefficient functions `A = λ C_s^μ` and
 `B = λ (2μ/(s + 2μ)) C_{s−1}^{μ+1}`, `2μ = 2k + m − 1`.
@@ -37,6 +36,8 @@ noncomputable section
 open scoped BigOperators
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

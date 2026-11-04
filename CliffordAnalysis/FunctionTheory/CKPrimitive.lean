@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.FunctionTheory.DiracSolvabilityOpen
-public import CliffordAnalysis.CKSmooth.Harmonic
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 
 /-!
@@ -42,6 +41,8 @@ open MeasureTheory Filter Topology Metric Set
 open scoped ContDiff unitInterval
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

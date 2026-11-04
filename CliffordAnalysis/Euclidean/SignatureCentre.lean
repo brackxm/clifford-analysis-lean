@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.SignatureMatrix
-public import CliffordAnalysis.Euclidean.Centre
 
 /-!
 # The monomial basis and the centre of `ℝ_{p,q}`

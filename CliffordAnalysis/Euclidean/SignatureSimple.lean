@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.SignatureMatrix
-public import CliffordAnalysis.Euclidean.Ideals
 public import CliffordAnalysis.Euclidean.SignatureEven
 public import Mathlib.RingTheory.SimpleRing.Matrix
 

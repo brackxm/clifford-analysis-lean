@@ -66,11 +66,11 @@ theorem exists_polyBlockAct_eq {x y : EuclideanPoint (polyDim m)}
     ∃ A : (j : Fin N) → Matrix.orthogonalGroup (Fin (m j)) ℝ,
       (∀ j, m j ≠ 1 → ((A j : Matrix (Fin (m j)) (Fin (m j)) ℝ)).det = 1) ∧
         polyBlockAct m A x = y := by
-  have hsq : ∀ j, euclideanSqNorm (polyBlockPoint m x j) =
-      euclideanSqNorm (polyBlockPoint m y j) := fun j => by
+  have hsq : ∀ j, euclideanNormSq (polyBlockPoint m x j) =
+      euclideanNormSq (polyBlockPoint m y j) := fun j => by
     have := congrFun h j
     simp only [polyRadius] at this
-    rw [euclideanSqNorm, euclideanSqNorm, ← sq_euclideanNorm, ← sq_euclideanNorm, this]
+    rw [← sq_euclideanNorm, ← sq_euclideanNorm, this]
   have hA : ∀ j, ∃ A : Matrix.orthogonalGroup (Fin (m j)) ℝ,
       (m j ≠ 1 → ((A : Matrix (Fin (m j)) (Fin (m j)) ℝ)).det = 1) ∧
         linearSubstMap (orthogonalMatrix A) (polyBlockPoint m x j) = polyBlockPoint m y j := by

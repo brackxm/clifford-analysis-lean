@@ -7,9 +7,7 @@ module
 
 public import CliffordAnalysis.Harmonic.CauchyBall
 public import CliffordAnalysis.Harmonic.MittagLeffler
-public import CliffordAnalysis.Harmonic.Liouville
 public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
-public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 /-!
 # The Cauchy transform and the Teodorescu transform

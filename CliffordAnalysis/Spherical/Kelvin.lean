@@ -229,7 +229,7 @@ theorem smoothLaplacian_rpow_smul_apply {h : EuclideanPoint n → EuclideanCliff
   have hρ : ρ ≠ 0 := euclideanNormSq_ne_zero hx
   have hρpos : 0 < ρ := lt_of_le_of_ne (euclideanNormSq_nonneg x) (Ne.symm hρ)
   have hφ : ContDiffAt ℝ 2 (fun y => euclideanNormSq y ^ b) x :=
-    (contDiff_euclideanNormSq.contDiffAt.of_le (by simp)).rpow_const_of_ne hρ
+    ((contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).contDiffAt.of_le (by simp)).rpow_const_of_ne hρ
   have hcoord : cliffordCoordinates (fun y => euclideanNormSq y ^ b • h y) =
       fun y => euclideanNormSq y ^ b • cliffordCoordinates h y := by
     funext y
@@ -758,7 +758,7 @@ theorem contDiffAt_kelvinTransform (hx : x ≠ 0)
     funext y
     simp [kelvinTransform, cliffordCoordinates_apply, map_smul]
   rw [hcoord]
-  exact ((contDiff_euclideanNormSq.contDiffAt.of_le (by simp)).rpow_const_of_ne
+  exact (((contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).contDiffAt.of_le (by simp)).rpow_const_of_ne
     (euclideanNormSq_ne_zero hx)).smul
     (hu.comp x ((contDiffAt_inversionMap hx).of_le (by simp)))
 

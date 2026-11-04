@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Polyaxial.PolyBlockSplit
-public import CliffordAnalysis.Spherical.ProjectionKernel
 public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialSignProjection
 
 /-!

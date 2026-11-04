@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.StarLikeAlmansi
-public import CliffordAnalysis.Harmonic.DerivativeConvergence
 
 /-!
 # Almansi's theorem for polyharmonic functions on star-like domains

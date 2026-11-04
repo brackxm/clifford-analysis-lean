@@ -175,12 +175,6 @@ def ckMultiIndexDeriv (α : Option (Fin n) → ℕ)
     ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n :=
   (ckMultiIndexList α).foldr smoothCKPartial F
 
-/-- `∂^α` takes `αᵈ` derivatives in `x_d`. -/
-theorem count_ckMultiIndexList (α : Option (Fin n) → ℕ) (d : Option (Fin n)) :
-    (ckMultiIndexList α).count d = α d := by
-  rw [ckMultiIndexList, List.count_flatMap, Finset.sum_map_toList]
-  simp [List.count_replicate]
-
 /-- **Theorem 20.5** [BDS82, 20.5, p. 167], `n + 1 ≥ 2`, `J = ∅`: for `Ω ⊆ ℝ × ℝ^{n+1}` open and
 normal with respect to the origin, `g` monogenic on `Ω` and a multi-index `α`, some `f` monogenic
 on `Ω` has `∂^α f = g` there. -/

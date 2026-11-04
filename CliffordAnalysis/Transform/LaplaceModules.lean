@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Transform.LaplaceSplitConverse
-public import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
 
 /-!
 # The cut-off kernels of 31.7–31.8 and the modules of 31.14: `ker BV = Ψ`
@@ -211,12 +210,6 @@ def monogenicGrowthSubmodule (Ω : Set (ℝ × EuclideanPoint n)) (hΩ : IsOpen 
       rw [h1, mul_assoc]
       exact ((cliffordCoordinateMulRight _).le_opNorm _).trans
         (mul_le_mul_of_nonneg_left (hC p hp) (norm_nonneg _))
-
-theorem mem_monogenicGrowthSubmodule {Ω : Set (ℝ × EuclideanPoint n)} {hΩ : IsOpen Ω}
-    {W : ℝ × EuclideanPoint n → ℝ} {h : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} :
-    h ∈ monogenicGrowthSubmodule Ω hΩ W ↔
-      SmoothCKMonogenicOnNhd h Ω ∧ ∃ C : ℝ, ∀ p ∈ Ω, ‖𝔈 (h p)‖ ≤ C * W p :=
-  Iff.rfl
 
 /-- **The weight of (31.2)** [BDS82, 31.14, p. 262]:
 `(1 + 1/|x₀|^s) (1 + |x|²)^k e^{R |x₀|}`, `|x|² = x₀² + |x⃗|²`. -/

@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedTaylor.DomainUniform
-public import CliffordAnalysis.GeneralizedTaylor.Uniqueness
 
 /-!
 # The generalized Taylor coefficients on the invariant domain

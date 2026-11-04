@@ -7,7 +7,7 @@ boundary values".  Comments (`--` and nested `/- ... -/`, docstrings included) a
 literals are blanked first, keeping line numbers, and only what is left is searched.
 
 Prints `path:line: text` for each hit and exits 1 if there is any.  Usage:
-    python3 scripts/find_sorry.py [DIR ...]      (default: CliffordAnalysis)
+    python3 scripts/find_sorry.py [DIR ...]      (default: CliffordAnalysis ClassicalAnalysis)
 """
 from __future__ import annotations
 
@@ -68,4 +68,4 @@ def main(dirs: list[str]) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:] or ["CliffordAnalysis"]))
+    sys.exit(main(sys.argv[1:] or ["CliffordAnalysis", "ClassicalAnalysis"]))

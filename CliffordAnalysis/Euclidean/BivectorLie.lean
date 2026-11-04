@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.Grade
-public import CliffordAnalysis.Euclidean.Centre
 public import CliffordAnalysis.Euclidean.VectorAlgebraThree
 
 /-!
@@ -45,7 +44,7 @@ local notation "ιₙ" => CliffordAlgebra.ι (euclideanQuadraticForm n)
 /-- `xy = x ∧ y − ⟨x, y⟩`. -/
 theorem ι_mul_ι_eq_wedgeBivector (a b : Fin n → ℝ) :
     ιₙ a * ιₙ b = wedgeBivector a b - algebraMap ℝ _ (a ⬝ᵥ b) := by
-  have h := ι_mul_ι_add_ι_mul_ι_euclidean a b
+  have h := ι_mul_ι_add_ι_mul_ι a b
   rw [wedgeBivector, eq_sub_iff_add_eq]
   have h2 : algebraMap ℝ (EuclideanCliffordAlgebra n) (a ⬝ᵥ b) =
       -(2⁻¹ : ℝ) • (ιₙ a * ιₙ b + ιₙ b * ιₙ a) := by
@@ -61,8 +60,8 @@ theorem wedgeBivector_mul_ι_sub (a b c : Fin n → ℝ) :
       ιₙ ((2 * (a ⬝ᵥ c)) • b - (2 * (b ⬝ᵥ c)) • a) := by
   have hab : wedgeBivector a b = ιₙ a * ιₙ b + algebraMap ℝ _ (a ⬝ᵥ b) := by
     rw [ι_mul_ι_eq_wedgeBivector, sub_add_cancel]
-  have hbc := ι_mul_ι_add_ι_mul_ι_euclidean b c
-  have hac := ι_mul_ι_add_ι_mul_ι_euclidean a c
+  have hbc := ι_mul_ι_add_ι_mul_ι b c
+  have hac := ι_mul_ι_add_ι_mul_ι a c
   rw [hab, add_mul, mul_add, Algebra.commutes, add_sub_add_right_eq_sub, map_sub, map_smul,
     map_smul]
   have e1 : ιₙ a * ιₙ b * ιₙ c = ιₙ a * (algebraMap ℝ _ (-2 * (b ⬝ᵥ c)) - ιₙ c * ιₙ b) := by
@@ -101,7 +100,7 @@ theorem wedgeBivector_standardBasisVector_of_lt {i j : Fin n} (h : i < j) :
       euclideanCliffordMonomial n {i, j} := by
   rw [euclideanCliffordMonomial_insert_of_lt (by simpa using h) (by simpa using h.ne),
     euclideanCliffordMonomial_singleton, wedgeBivector]
-  have hji := ι_mul_ι_add_ι_mul_ι_euclidean (n := n) (standardBasisVector j) (standardBasisVector i)
+  have hji := ι_mul_ι_add_ι_mul_ι (n := n) (standardBasisVector j) (standardBasisVector i)
   have hd : standardBasisVector j ⬝ᵥ standardBasisVector i = 0 := by
     simp [standardBasisVector, h.ne']
   rw [hd, mul_zero, map_zero, add_eq_zero_iff_eq_neg] at hji
@@ -194,9 +193,9 @@ theorem bivectorAdRaw_skew {B : EuclideanCliffordAlgebra n} (hB : B ∈ euclidea
     (x y : Fin n → ℝ) : bivectorAdRaw n B x ⬝ᵥ y = -(x ⬝ᵥ bivectorAdRaw n B y) := by
   have key : algebraMap ℝ (EuclideanCliffordAlgebra n)
       (-2 * (bivectorAdRaw n B x ⬝ᵥ y) + -2 * (x ⬝ᵥ bivectorAdRaw n B y)) = 0 := by
-    rw [map_add, ← ι_mul_ι_add_ι_mul_ι_euclidean, ← ι_mul_ι_add_ι_mul_ι_euclidean,
+    rw [map_add, ← ι_mul_ι_add_ι_mul_ι, ← ι_mul_ι_add_ι_mul_ι,
       ι_bivectorAdRaw hB, ι_bivectorAdRaw hB]
-    have hxy := ι_mul_ι_add_ι_mul_ι_euclidean x y
+    have hxy := ι_mul_ι_add_ι_mul_ι x y
     calc (B * ιₙ x - ιₙ x * B) * ιₙ y + ιₙ y * (B * ιₙ x - ιₙ x * B) +
           (ιₙ x * (B * ιₙ y - ιₙ y * B) + (B * ιₙ y - ιₙ y * B) * ιₙ x)
         = B * (ιₙ x * ιₙ y + ιₙ y * ιₙ x) - (ιₙ x * ιₙ y + ιₙ y * ιₙ x) * B := by noncomm_ring

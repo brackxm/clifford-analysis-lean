@@ -73,13 +73,6 @@ local notation "ιₙ" => CliffordAlgebra.ι (euclideanQuadraticForm n)
 
 /-! ### Linearity of the Euler operator at a point -/
 
-/-- `E (u + f) = E u + E f` at a point where both are differentiable. -/
-theorem smoothEuler_fun_add_apply {u f : EuclideanPoint n → EuclideanCliffordAlgebra n}
-    {x : EuclideanPoint n} (hu : DifferentiableAt ℝ (cliffordCoordinates u) x)
-    (hf : DifferentiableAt ℝ (cliffordCoordinates f) x) :
-    smoothEuler (fun y => u y + f y) x = smoothEuler u x + smoothEuler f x := by
-  simp only [smoothEuler, smoothPartial_add_apply _ hu hf, smul_add, Finset.sum_add_distrib]
-
 /-- `E (c f) = c E f` at a point where `f` is differentiable. -/
 theorem smoothEuler_fun_const_smul_apply {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
     {x : EuclideanPoint n} (hf : DifferentiableAt ℝ (cliffordCoordinates f) x) (c : ℝ) :
@@ -206,7 +199,7 @@ theorem harmonicSplit_rayIntegral (hn : 0 < n) (hΩo : IsOpen Ω) (hΩ : StarCon
 theorem isOpen_starConvex_unitBall :
     IsOpen {y : EuclideanPoint n | euclideanNormSq y < 1} ∧
       StarConvex ℝ 0 {y : EuclideanPoint n | euclideanNormSq y < 1} := by
-  refine ⟨isOpen_lt contDiff_euclideanNormSq.continuous continuous_const, ?_⟩
+  refine ⟨isOpen_lt (contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).continuous continuous_const, ?_⟩
   intro y hy a b ha hb hab
   simp only [mem_ofPred_eq, smul_zero, zero_add, euclideanNormSq_smul] at hy ⊢
   have h0 := euclideanNormSq_nonneg y
@@ -343,7 +336,7 @@ theorem smoothEuler_harmonicSplitG (hn : 0 < n) (hΩo : IsOpen Ω) (hΩ : StarCo
     smoothEuler (harmonicSplitG f) y = k • harmonicSplitG f y := by
   have hH := hf.harmonicSplitH hΩo hΩ
   have hX := cliffordSmoothOn_smoothPosition hH
-  rw [harmonicSplitG_eq, smoothEuler_fun_add_apply (hf.differentiableAt hΩo hy)
+  rw [harmonicSplitG_eq, smoothEuler_add_apply (hf.differentiableAt hΩo hy)
     ((hX.real_smul _).differentiableAt hΩo hy),
     smoothEuler_fun_const_smul_apply (hX.differentiableAt hΩo hy), hE y hy,
     smoothEuler_smoothPosition (hH.differentiableAt hΩo hy),
@@ -377,7 +370,7 @@ theorem SmoothMonogenicOnNhd.outerExtension {h : EuclideanPoint n → EuclideanC
   rw [smoothDirac_rpow_smul_apply (hΩ0 y hy)
     (hX.differentiableAt hΩo hy), h0, Pi.zero_apply]
   simp only [smoothPosition]
-  rw [← mul_assoc, ι_mul_ι_eq_neg_euclideanNormSq, smul_mul_assoc, one_mul, smul_smul,
+  rw [← mul_assoc, ι_mul_ι_self, smul_mul_assoc, one_mul, smul_smul,
     Real.rpow_sub_one hρ.ne']
   field_simp
   module
@@ -443,7 +436,7 @@ theorem outerExtension_neg_one_smul_ne_printed (hn : Odd n) {y : EuclideanPoint 
   have he : Even (-(n : ℤ) - (1 : ℕ) + 2) := by
     obtain ⟨k, rfl⟩ := hn; exact ⟨-(k : ℤ), by push_cast; ring⟩
   have hι : ιₙ y ≠ 0 := fun h0 => by
-    have := ι_mul_ι_eq_neg_euclideanNormSq y
+    have := ι_mul_ι_self y
     rw [h0, zero_mul, eq_comm, smul_eq_zero, neg_eq_zero] at this
     exact this.elim (euclideanNormSq_ne_zero hy) one_ne_zero
   have hρ : euclideanNormSq y ^ (-(n : ℝ) / 2) ≠ 0 :=

@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.FunctionTheory.CauchyKernelTerms
-public import CliffordAnalysis.FunctionTheory.LaurentKernelEstimate
 public import CliffordAnalysis.Harmonic.SphericalTransformIntegral
 
 /-!
@@ -83,6 +82,8 @@ noncomputable section
 open Set
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

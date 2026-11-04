@@ -8,11 +8,7 @@ module
 
 public import CliffordAnalysis.Scalar.FischerTheorem
 public import Mathlib.Analysis.Real.Sqrt
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Basic
-public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import Mathlib.RingTheory.Flat.Basic
-public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
-public import Mathlib.RingTheory.TensorProduct.Basic
 public import Mathlib.Tactic.LinearCombination
 
 /-!

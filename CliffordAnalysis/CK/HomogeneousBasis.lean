@@ -60,12 +60,6 @@ theorem finrank_homogeneousCKMonogenic (n d : ℕ) :
       Nat.card (Finset (Fin n) × HomogeneousExponent n d) := by
   rw [Module.finrank_eq_nat_card_basis (homogeneousCKMonogenicMonomialBasis n d)]
 
-/-- Degree-wise CK extension preserves real dimension. -/
-theorem finrank_homogeneousCKMonogenic_eq_boundary (n d : ℕ) :
-    Module.finrank ℝ ↥(homogeneousCKMonogenicSubmodule n d) =
-      Module.finrank ℝ (HomogeneousCliffordPolynomial n d) := by
-  rw [finrank_homogeneousCKMonogenic, finrank_homogeneousCliffordPolynomial]
-
 /-- Splitting the explicit index set shows the Clifford factor contributes
 `2^n` basis vectors. -/
 theorem finrank_homogeneousCKMonogenic_eq_pow_mul_natCard (n d : ℕ) :

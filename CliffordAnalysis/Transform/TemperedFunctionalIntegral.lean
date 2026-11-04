@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Transform.LaplaceDistributionMonogenic
-public import Mathlib.Analysis.Normed.Module.HahnBanach
 
 /-!
 # Integrals under a tempered functional

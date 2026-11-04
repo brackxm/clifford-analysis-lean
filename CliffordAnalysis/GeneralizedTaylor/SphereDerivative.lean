@@ -46,6 +46,8 @@ open Filter Topology Metric MeasureTheory
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {a b : ℕ}
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv (a + b)

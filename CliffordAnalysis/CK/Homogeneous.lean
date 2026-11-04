@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.CK.Polynomial
 public import CliffordAnalysis.Polynomial.Homogeneous
-public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
 /-!
 # Homogeneous CK polynomials

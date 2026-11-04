@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polyaxial.Block.BlockRadialCharacterization
-public import CliffordAnalysis.Analysis.ContinuousPartials
+public import ClassicalAnalysis.ContinuousPartials
 
 /-!
 # Radial sums with radially regular coefficients are `C¹`
@@ -37,6 +37,8 @@ open Filter Topology Metric Set
 open scoped ContDiff
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {N : ℕ} {m : Fin N → ℕ}
 

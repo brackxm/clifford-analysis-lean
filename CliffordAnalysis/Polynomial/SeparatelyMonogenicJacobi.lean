@@ -141,18 +141,6 @@ theorem jacobiPolynomial_eval (N : ℕ) (a b t : ℝ) :
   refine sum_congr rfl fun q _ => ?_
   ring
 
-/-- `P₀^{(a,b)} = 1`. -/
-theorem jacobiPolynomial_zero_eval (a b t : ℝ) : (jacobiPolynomial 0 a b).eval t = 1 := by
-  simp [jacobiPolynomial_eval]
-
-/-- `P₁^{(a,b)}(t) = (a + 1) + (a + b + 2)(t − 1)/2`, the form used in
-`Polynomial/SeparatelyMonogenic.lean`. -/
-theorem jacobiPolynomial_one_eval (a b t : ℝ) :
-    (jacobiPolynomial 1 a b).eval t = (a + 1) + (a + b + 2) * (t - 1) / 2 := by
-  rw [jacobiPolynomial_eval, Nat.sum_antidiagonal_succ]
-  simp [realChoose_succ]
-  ring
-
 /-- **The homogeneous form of `P_N^{(a,b)}`**: for `u + v ≠ 0`,
 `(u + v)^N P_N^{(a,b)}((u − v)/(u + v))
 = ∑_{i+j=N} (N + a choose i) (N + b choose j) (−1)^j u^i v^j`,
@@ -185,12 +173,6 @@ theorem blockRadiusSqMap_eq {n : ℕ} (S : Finset (Fin n)) (f : CliffordPolynomi
     blockRadiusSqMap S f = blockRadiusSqMul S f := by
   rw [blockRadiusSqMap_apply, blockRadiusSq_eq]
 
-/-- `r_S²` commutes with `x_S`. -/
-theorem commute_blockPosition_blockRadiusSqMap_self {n : ℕ} (S : Finset (Fin n)) :
-    Commute (blockPosition S) (blockRadiusSqMap S) := by
-  refine LinearMap.ext fun f => ?_
-  simp only [Module.End.mul_apply, blockRadiusSqMap_apply, map_neg]
-
 /-- `r_S²` commutes with `x_T` for disjoint blocks. -/
 theorem commute_blockPosition_blockRadiusSqMap {n : ℕ} {S T : Finset (Fin n)}
     (h : Disjoint S T) : Commute (blockPosition T) (blockRadiusSqMap S) := by
@@ -211,13 +193,6 @@ theorem commute_blockEuler_blockRadiusSqMap {n : ℕ} {S T : Finset (Fin n)}
   refine LinearMap.ext fun f => ?_
   simp only [Module.End.mul_apply, blockRadiusSqMap_apply, map_neg,
     blockEuler_blockPosition_comm h.symm]
-
-/-- `r_S²` and `r_T²` commute. -/
-theorem commute_blockRadiusSqMap {n : ℕ} {S T : Finset (Fin n)} (h : Disjoint S T) :
-    Commute (blockRadiusSqMap S) (blockRadiusSqMap T) := by
-  refine LinearMap.ext fun f => ?_
-  simp only [Module.End.mul_apply, blockRadiusSqMap_apply, map_neg, neg_neg,
-    blockPosition_blockPosition_of_disjoint h]
 
 /-- `E_S r_S^{2i} g = r_S^{2i} E_S g + 2i r_S^{2i} g`. -/
 theorem blockEuler_blockRadiusSqMap_pow {n : ℕ} (S : Finset (Fin n)) (i : ℕ)

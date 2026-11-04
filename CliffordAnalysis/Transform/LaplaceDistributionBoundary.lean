@@ -8,7 +8,6 @@ module
 public import CliffordAnalysis.Transform.TemperedFunctionalIntegral
 public import CliffordAnalysis.Transform.LaplaceDistributionOrientation
 public import CliffordAnalysis.Transform.LaplaceDistributionSplit
-public import CliffordAnalysis.Transform.FourierSchwartzContinuity
 
 /-!
 # The boundary value of the Laplace transform of a tempered distribution

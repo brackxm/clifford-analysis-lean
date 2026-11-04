@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CK.HomogeneousEquivalence
-public import CliffordAnalysis.CK.Uniqueness
 public import CliffordAnalysis.Polynomial.FischerDirectSum
 public import CliffordAnalysis.Polynomial.PositionPowerDirac
 
@@ -55,6 +54,8 @@ noncomputable section
 open scoped BigOperators
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

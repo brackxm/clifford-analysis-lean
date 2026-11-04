@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedPower.Continuation
-public import CliffordAnalysis.CKSmooth.GeneralizedPowerPolynomial
 
 /-!
 # The generalized powers of degree `−n − s` off the origin

@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.OuterMonogenic
-public import CliffordAnalysis.Smooth.RightDirac
 public import CliffordAnalysis.Polynomial.FischerInner
 public import CliffordAnalysis.Smooth.Rodrigues
 

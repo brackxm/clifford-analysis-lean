@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Transform.LaplaceDistributionMonogenic
-public import CliffordAnalysis.Transform.LaplaceEstimates
 
 /-!
 # The orientation of a tempered distribution

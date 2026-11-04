@@ -6,14 +6,9 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.CK.ConjugateDirac
 public import CliffordAnalysis.CK.Gegenbauer
 public import CliffordAnalysis.CK.HarmonicScalarPart
-public import CliffordAnalysis.CK.Symmetrized
-public import CliffordAnalysis.CK.Uniqueness
-public import CliffordAnalysis.Polynomial.PositionPowerDirac
 public import Mathlib.Data.Nat.Factorial.BigOperators
-public import Mathlib.Tactic.LinearCombination
 
 /-!
 # The Fueter–Sce theorem on polynomials

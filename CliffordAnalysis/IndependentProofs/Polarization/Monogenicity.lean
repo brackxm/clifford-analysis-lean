@@ -28,7 +28,7 @@ power of a finite sum (`pow_fintype_sum_eq_orderedFunctionSum`), stated without
 reference to Clifford analysis and absent from mathlib.  The alternating superset
 cancellation (`alternating_superset_sum_eq_ite_univ`) is also Clifford-free, but
 it is mathlib's `Finset.sum_powerset_neg_one_pow_card` reindexed.  The first sits
-in the Clifford-free `Algebra/NoncommutativePowerSum.lean`, specialized to the
+in the Clifford-free `ClassicalAnalysis/Algebra/NoncommutativePowerSum.lean`, specialized to the
 Fueter variables in `FueterPowerSum.lean`; the second in `InclusionExclusion.lean`,
 beside its Fueter-specific specialization.  The downstream
 identifications — `V_α = CK(x^α)` and its corollaries — are the same

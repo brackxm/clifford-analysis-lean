@@ -9,7 +9,6 @@ module
 public import CliffordAnalysis.Polynomial.LinearSubstitution
 public import CliffordAnalysis.Euclidean.MonomialProduct
 public import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
 
 /-!
 # The `Spin` action in mathlib's sense

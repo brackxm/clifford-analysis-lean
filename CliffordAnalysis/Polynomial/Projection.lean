@@ -156,10 +156,6 @@ theorem homogeneousHarmonic_eq_monogenicProjection_add_position
   simpa [homogeneousHarmonicMonogenicProjectionLinearMap,
     homogeneousHarmonicPositionCoefficientLinearMap, mp] using hforward
 
-@[deprecated (since := "2026-09-22")]
-alias homogeneousHarmonic_projection_reconstruction :=
-  homogeneousHarmonic_eq_monogenicProjection_add_position
-
 /-- Forget monogenicity while preserving homogeneous degree. -/
 def homogeneousMonogenicToHomogeneousLinearMap
     {n d : ℕ} :

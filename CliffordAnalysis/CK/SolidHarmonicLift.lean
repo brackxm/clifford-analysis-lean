@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.CK.ConjugatePotential
 public import CliffordAnalysis.CK.RieszBasis
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus

@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedPower.SliceRadon
-public import CliffordAnalysis.GeneralizedPower.FueterSceQianGeneralizedCK
 public import CliffordAnalysis.GeneralizedPower.FueterSceQianHolomorphic
 public import Mathlib.Analysis.Calculus.Deriv.Star
 
@@ -156,8 +155,8 @@ theorem eqOn_smoothCKLaplacian_iterate_of_isSliceMonogenicOn_generalizedCK (m : 
   set εm := Finset.univ.inf' ⟨∅, Finset.mem_univ _⟩ εA
   have hεm : 0 < εm := (Finset.lt_inf'_iff _).2 fun A _ => hεA A
   refine ⟨min (min ε₀ εs) εm, lt_min (lt_min hε₀ hεs) hεm, fun p hp => ?_⟩
-  have hp0 : (p.1, euclideanSqNorm p.2) ∈ Metric.ball ((t₀, 0) : ℝ × ℝ) (min (min ε₀ εs) εm) := hp
-  have hpε₀ : (p.1, euclideanSqNorm p.2) ∈ holDomain D :=
+  have hp0 : (p.1, euclideanNormSq p.2) ∈ Metric.ball ((t₀, 0) : ℝ × ℝ) (min (min ε₀ εs) εm) := hp
+  have hpε₀ : (p.1, euclideanNormSq p.2) ∈ holDomain D :=
     hball (Metric.ball_subset_ball ((min_le_left _ _).trans (min_le_left _ _)) hp0)
   have hpV : p ∈ axialSliceDomain D := by
     rw [axialSliceDomain_eq_axialDomain hsymm]; exact hpε₀
@@ -270,9 +269,9 @@ theorem exists_hasSum_fueterSceQianPow_of_isSliceMonogenicOn (hn : n ≠ 0) {D :
   have hpA : ∀ A, p ∈ laurentDomain n t₀ (εA A) := fun A =>
     lt_of_lt_of_le hpl (hε1.trans (Finset.inf'_le _ (Finset.mem_univ A)))
   have hps : p ∈ axialDomain n (Metric.ball (t₀, 0) εs) := by
-    show (p.1, euclideanSqNorm p.2) ∈ Metric.ball ((t₀, 0) : ℝ × ℝ) εs
-    have hsq : euclideanSqNorm p.2 = euclideanNorm p.2 ^ 2 := by
-      rw [euclideanNorm, Real.sq_sqrt (euclideanSqNorm_nonneg _)]
+    show (p.1, euclideanNormSq p.2) ∈ Metric.ball ((t₀, 0) : ℝ × ℝ) εs
+    have hsq : euclideanNormSq p.2 = euclideanNorm p.2 ^ 2 := by
+      rw [euclideanNorm, Real.sq_sqrt (euclideanNormSq_nonneg _)]
     rw [Metric.mem_ball, Prod.dist_eq]
     simp only [Real.dist_eq, sub_zero]
     rw [hsq, abs_of_nonneg (sq_nonneg (euclideanNorm p.2))]
@@ -528,9 +527,9 @@ theorem exists_sliceRadon_eq_generalizedCKAnalytic (hn : n ≠ 0) {D : Set ℂ} 
     simp only [hE, coe_basisUnit, G]
     rfl
   have hps : p ∈ axialDomain n (Metric.ball (t₀, 0) εs) := by
-    show (p.1, euclideanSqNorm p.2) ∈ Metric.ball ((t₀, 0) : ℝ × ℝ) εs
-    have hsq : euclideanSqNorm p.2 = euclideanNorm p.2 ^ 2 := by
-      rw [euclideanNorm, Real.sq_sqrt (euclideanSqNorm_nonneg _)]
+    show (p.1, euclideanNormSq p.2) ∈ Metric.ball ((t₀, 0) : ℝ × ℝ) εs
+    have hsq : euclideanNormSq p.2 = euclideanNorm p.2 ^ 2 := by
+      rw [euclideanNorm, Real.sq_sqrt (euclideanNormSq_nonneg _)]
     rw [Metric.mem_ball, Prod.dist_eq]
     simp only [Real.dist_eq, sub_zero]
     rw [hsq, abs_of_nonneg (sq_nonneg (euclideanNorm p.2))]

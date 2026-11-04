@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Spherical.MonogenicKernel
 public import CliffordAnalysis.Spherical.Poisson
 public import CliffordAnalysis.Spherical.ProjectionKernel
 
@@ -76,6 +75,8 @@ noncomputable section
 open MeasureTheory
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -178,6 +179,12 @@ theorem cliffordMulCoord_apply (a b : EuclideanCliffordAlgebra n) :
     cliffordMulCoord n (euclideanCliffordCoordinateEquiv n a) (euclideanCliffordCoordinateEquiv n b) =
       euclideanCliffordCoordinateEquiv n (a * b) := by
   simp [cliffordMulCoord]
+
+/-- The product of `Cl_{0,n}` is bounded in coordinates. -/
+theorem norm_euclideanCliffordCoordinateEquiv_mul_le (u v : EuclideanCliffordAlgebra n) :
+    ‖euclideanCliffordCoordinateEquiv n (u * v)‖ ≤ ‖cliffordMulCoord n‖ * ‖euclideanCliffordCoordinateEquiv n u‖ * ‖euclideanCliffordCoordinateEquiv n v‖ := by
+  rw [← cliffordMulCoord_apply]
+  exact (cliffordMulCoord n).le_opNorm₂ _ _
 
 /-- The coordinate product is associative. -/
 theorem cliffordMulCoord_assoc (a b c : EuclideanCliffordCoordinates n) :

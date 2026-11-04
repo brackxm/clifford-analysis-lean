@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.PoissonRepresentation
-public import CliffordAnalysis.Analysis.NewtonianPotential
+public import ClassicalAnalysis.NewtonianPotential
 public import CliffordAnalysis.Spherical.OuterHarmonic
 public import CliffordAnalysis.Spherical.RadialIntegrability
 
@@ -28,7 +28,7 @@ forward half is `kelvinTransform_harmonic_and_tendsto_cocompact` (`Spherical/Out
 ## The argument
 
 The comparison on annuli with the Newtonian potential `|x|^{2−n}`, or `log(1/|x|)` in the plane, as
-barrier (`Analysis/NewtonianPotential.lean`) shows that `u − P[u]`, with `P[u]` the Poisson integral on a
+barrier (`ClassicalAnalysis/NewtonianPotential.lean`) shows that `u − P[u]`, with `P[u]` the Poisson integral on a
 sphere of radius `r`, vanishes on the punctured ball of radius `r`; the Poisson integral is
 harmonic at the centre.
 
@@ -42,6 +42,8 @@ noncomputable section
 open MeasureTheory Filter Topology Metric InnerProductSpace
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

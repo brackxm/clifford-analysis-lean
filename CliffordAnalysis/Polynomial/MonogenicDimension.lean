@@ -8,8 +8,6 @@ module
 
 public import CliffordAnalysis.Polynomial.FischerClassicalUnique
 public import CliffordAnalysis.Polynomial.HomogeneousDimension
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 /-!
 # Dimension of the homogeneous monogenic polynomials

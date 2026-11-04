@@ -29,6 +29,8 @@ open MeasureTheory Filter Topology Metric InnerProductSpace
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 local notation "𝔼" => EuclideanSpace ℝ (Fin n)

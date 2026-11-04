@@ -5,8 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Analysis.DiagonalOperator
-public import CliffordAnalysis.Spherical.HilbertSum
+public import ClassicalAnalysis.DiagonalOperator
 public import CliffordAnalysis.Spherical.LaplaceBeltramiSphere
 
 /-!
@@ -15,7 +14,7 @@ public import CliffordAnalysis.Spherical.LaplaceBeltramiSphere
 `Spherical/LaplaceBeltramiSphere.lean` has `Δ_S` on the restrictions of polynomials to `S^{n−1}`,
 diagonal in the spherical harmonics with eigenvalue `−k(k + n − 2)` on `H_k`. Here it becomes an
 unbounded operator on `L²(σ) = ⨁̂ₖ H_k` (`Spherical/Orthogonality.lean`): the diagonal operator of
-`Analysis/DiagonalOperator.lean` with those eigenvalues, `Δ_S f = ∑ₖ −k(k + n − 2) S(k) f` on
+`ClassicalAnalysis/DiagonalOperator.lean` with those eigenvalues, `Δ_S f = ∑ₖ −k(k + n − 2) S(k) f` on
 `{f | ∑ₖ k²(k + n − 2)² ‖S(k) f‖² < ∞}`.
 
 ## Main results
@@ -50,6 +49,8 @@ open scoped LinearPMap
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-- The eigenvalue `−k(k + n − 2)` of `Δ_S` on the spherical harmonics of degree `k`. -/
@@ -76,12 +77,6 @@ theorem hasSum_sphereLaplaceBeltramiL2 (f : (sphereLaplaceBeltramiL2 n).domain) 
     HasSum (fun k => laplaceBeltramiEigenvalue n k • sphericalHarmonicProjection n k f)
       (sphereLaplaceBeltramiL2 n f) :=
   hasSum_diagonalOperator _ _ f
-
-/-- The domain: `∑ₖ ‖k(k + n − 2) S(k) f‖² < ∞`. -/
-theorem mem_sphereLaplaceBeltramiL2_domain {f : Lp ℝ 2 (sphereMeasure n)} :
-    f ∈ (sphereLaplaceBeltramiL2 n).domain ↔
-      Summable fun k => ‖laplaceBeltramiEigenvalue n k • sphericalHarmonicProjection n k f‖ ^ 2 :=
-  Iff.rfl
 
 /-- **`H_k` is an eigenspace**: `Δ_S Y = −k(k + n − 2) Y`. -/
 theorem sphereLaplaceBeltramiL2_of_mem {k : ℕ} {f : Lp ℝ 2 (sphereMeasure n)}

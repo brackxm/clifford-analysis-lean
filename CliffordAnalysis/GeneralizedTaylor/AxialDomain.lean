@@ -52,9 +52,6 @@ variable {a b : ℕ}
 def firstBlockNormSq (z : EuclideanPoint (a + b)) : ℝ :=
   ∑ i : Fin a, z (Fin.castAdd b i) ^ 2
 
-theorem firstBlockNormSq_nonneg (z : EuclideanPoint (a + b)) : 0 ≤ firstBlockNormSq z :=
-  Finset.sum_nonneg fun _ _ => sq_nonneg _
-
 /-- **The distance to an axis point**: for `c = (0, y_c)`,
 `|(x, y) − c|² = |x|² + |y − y_c|²`. -/
 theorem norm_sub_axis_sq {c : EuclideanPoint (a + b)} (hc : ∀ i ∈ firstBlock a b, c i = 0)

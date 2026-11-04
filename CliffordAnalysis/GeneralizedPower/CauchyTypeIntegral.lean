@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedTaylor.CauchyKernel
-public import CliffordAnalysis.FunctionTheory.CKPrimitive
 
 /-!
 # Cauchy type integrals along the axis
@@ -50,6 +49,8 @@ open MeasureTheory Filter Topology Set
 open scoped ContDiff unitInterval
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

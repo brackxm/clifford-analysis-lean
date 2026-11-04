@@ -43,7 +43,7 @@ right `(Ψ h) D = θ̂(h D)` (`smoothRightDirac_ckRightToVector`).  Regularity: 
 multiplication by `e₀`.  Analyticity: `Δᵏ(Φ f) = 0` is `D^{2k}(Φ f) = 0`, and `(2k)`-monogenic
 functions on `ℝ^{n+1}` are analytic (`analyticOnNhd_cliffordCoordinates_of_smoothDirac_iterate`).
 
-The paper's own statements: `Literature/Bra76a.lean`.
+The paper's own statements: `Literature/Brackx1976KMonogenic.lean`.
 -/
 
 @[expose] public section

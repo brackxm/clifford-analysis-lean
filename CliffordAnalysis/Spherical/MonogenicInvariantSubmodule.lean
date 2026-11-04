@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.MonogenicIrreducibility
-public import CliffordAnalysis.Euclidean.Ideals
 
 /-!
 # Invariant right submodules of `M_k`: `n ≡ 0 (mod 4)`, scalar parts, degree `0`
@@ -62,6 +61,8 @@ noncomputable section
 open MeasureTheory
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -546,15 +547,6 @@ theorem mem_constantIdeal (hn : Odd n)
     a ∈ constantIdeal hn V hL ↔ CliffordPolynomial.ofClifford a ∈ V := by
   rw [constantIdeal, TwoSidedIdeal.mem_mk']
   rfl
-
-/-- The constants are monogenic: `a ⊗ 1 ∈ M₀`. -/
-theorem ofClifford_mem_homogeneousMonogenicSubmodule_zero (a : EuclideanCliffordAlgebra n) :
-    CliffordPolynomial.ofClifford a ∈ homogeneousMonogenicSubmodule n 0 := by
-  refine (mem_homogeneousMonogenicSubmodule _).2 ⟨?_, polynomialDirac_ofClifford a⟩
-  have h := (homogeneousCliffordSubmodule n 0).smul_mem a
-    (CliffordPolynomial.ofMvPolynomial_mem_homogeneous (MvPolynomial.isHomogeneous_one _ _))
-  rwa [CliffordPolynomial.ofMvPolynomial, CliffordPolynomial.tmul, TensorProduct.smul_tmul',
-    smul_eq_mul, mul_one] at h
 
 /-- `M₀` is the constants, and membership in an invariant right submodule `V ⊆ M₀`, for odd `n`,
 is membership of the constant in `constantIdeal`. -/

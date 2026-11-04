@@ -27,7 +27,7 @@ On `L²(ℝⁿ; e^{−|x|²/2} dx; Cl_{0,n})`:
 
 Classical for scalar functions; here for Clifford-valued polynomials through the Clifford–Hermite
 decomposition. The one-variable inequality for differentiable functions is
-`Analysis/Gaussian/GaussianPoincare.lean`.
+`ClassicalAnalysis/Gaussian/GaussianPoincare.lean`.
 
 See the reference key in `references.md`.
 -/

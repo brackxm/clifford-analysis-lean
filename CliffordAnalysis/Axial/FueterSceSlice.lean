@@ -138,8 +138,8 @@ theorem contDiffAt_sliceB {β : ℝ × ℝ → ℝ} {q : ℝ × ℝ} (hq : 0 < q
 α(x₀, |x|) + x β(x₀, |x|)/|x|`. -/
 theorem smoothAxial_sliceA_sliceB (n : ℕ) (α β : ℝ × ℝ → ℝ) (p : ℝ × EuclideanPoint n) :
     smoothAxial n (sliceA α) (sliceB β) p =
-      α (p.1, Real.sqrt (euclideanSqNorm p.2)) • (1 : EuclideanCliffordAlgebra n) +
-        (β (p.1, Real.sqrt (euclideanSqNorm p.2)) / Real.sqrt (euclideanSqNorm p.2)) •
+      α (p.1, Real.sqrt (euclideanNormSq p.2)) • (1 : EuclideanCliffordAlgebra n) +
+        (β (p.1, Real.sqrt (euclideanNormSq p.2)) / Real.sqrt (euclideanNormSq p.2)) •
           CliffordAlgebra.ι (euclideanQuadraticForm n) p.2 := rfl
 
 /-- **Fueter–Sce for holomorphic functions off the axis** [DDG23, Theorems 3.2–3.3, off the axis],
@@ -151,7 +151,7 @@ theorem smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_slice (m : ℕ)
     {Ω : Set (ℝ × EuclideanPoint (2 * m + 1))} (hΩ : IsOpen Ω) (hinv : OrthogonalInvariant Ω)
     (haxis : ∀ p ∈ Ω, p.2 ≠ 0) {α β : ℝ × ℝ → ℝ} {V : Set (ℝ × ℝ)} (hV : IsOpen V)
     (hα : ContDiffOn ℝ ∞ α V) (hβ : ContDiffOn ℝ ∞ β V)
-    (hΩV : ∀ p ∈ Ω, (p.1, Real.sqrt (euclideanSqNorm p.2)) ∈ V)
+    (hΩV : ∀ p ∈ Ω, (p.1, Real.sqrt (euclideanNormSq p.2)) ∈ V)
     (h₁ : ∀ q ∈ V, axialTimeDeriv α q = axialRadialDeriv β q)
     (h₂ : ∀ q ∈ V, axialRadialDeriv α q = -axialTimeDeriv β q) :
     SmoothCKMonogenicOnNhd
@@ -165,7 +165,7 @@ theorem smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_slice (m : ℕ)
       exact haxis _ hq' (by simp [axialProfilePoint, h0])
     refine ⟨hpos, ?_⟩
     have := hΩV _ hq'
-    rwa [euclideanSqNorm_axialProfilePoint hpos.le] at this
+    rwa [euclideanNormSq_axialProfilePoint hpos.le] at this
   have hαa : ∀ q ∈ axialProfile (2 * m + 1) Ω, ContDiffAt ℝ ∞ α (q.1, Real.sqrt q.2) :=
     fun q hq => hα.contDiffAt (hV.mem_nhds (hprof q hq).2)
   have hβa : ∀ q ∈ axialProfile (2 * m + 1) Ω, ContDiffAt ℝ ∞ β (q.1, Real.sqrt q.2) :=

@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Ball.HarmonicOrthonormal
 public import CliffordAnalysis.CK.RieszSystem
-public import CliffordAnalysis.Spherical.Harmonics
 
 /-!
 # Orthonormal bases of solid harmonics and of vector- and paravector-valued monogenics

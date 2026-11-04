@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CK.Equivalence
-public import Mathlib.LinearAlgebra.Basis.Basic
 
 /-!
 # Linear Cauchy–Kovalevskaya equivalence

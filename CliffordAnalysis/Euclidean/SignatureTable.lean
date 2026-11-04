@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.SignatureMatrix
-public import Mathlib.LinearAlgebra.Matrix.Reindex
 
 /-!
 # The table of the `ℝ_{p,q}`: reduction to `ℝ_{0,k}` and `ℝ_{k,0}`

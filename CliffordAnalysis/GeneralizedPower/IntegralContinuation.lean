@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedPower.PlaneWaveNegativeInteger
-public import CliffordAnalysis.GeneralizedPower.Continuation
 
 /-!
 # The continuation in `α` of the Cauchy type integrals of the generalized powers

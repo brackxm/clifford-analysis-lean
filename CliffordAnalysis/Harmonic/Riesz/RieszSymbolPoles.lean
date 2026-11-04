@@ -47,6 +47,8 @@ open scoped ContDiff
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 theorem differentiable_rieszF (a b : ℤ) : Differentiable ℂ (rieszF a b) := by
   unfold rieszF branchOnePow branchNegOnePow
   fun_prop

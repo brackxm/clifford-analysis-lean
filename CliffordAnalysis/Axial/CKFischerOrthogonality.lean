@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Axial.RealizationIntertwining
-public import CliffordAnalysis.CK.PositionPowerExtension
 public import CliffordAnalysis.Spherical.Orthogonality
 
 /-!

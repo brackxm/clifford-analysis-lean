@@ -269,11 +269,6 @@ def generalizedTaylorLeadingEquiv (ha : 0 < a) (hb : 0 < b) {k d : ℕ} (hkd : k
     generalizedTaylorPolynomialSpace a b k d ≃ₗ[ℝ] generalizedTaylorLeadingSpace a b k d :=
   LinearEquiv.ofBijective _ (generalizedTaylorLeadingMap_bijective ha hb hkd)
 
-theorem generalizedTaylorLeadingEquiv_apply (ha : 0 < a) (hb : 0 < b) {k d : ℕ} (hkd : k ≤ d)
-    (G : generalizedTaylorPolynomialSpace a b k d) :
-    (generalizedTaylorLeadingEquiv ha hb hkd G : CliffordPolynomial (a + b)) =
-      blockComponent (firstBlock a b) k G := rfl
-
 /-- **The inverse is the generalized CK extension**: `GCK(P) = ∑_{l ≤ d−k} c_l x^l ∂_y^l P`. -/
 theorem generalizedTaylorLeadingEquiv_symm_apply (ha : 0 < a) (hb : 0 < b) {k d : ℕ} (hkd : k ≤ d)
     (P : generalizedTaylorLeadingSpace a b k d) :

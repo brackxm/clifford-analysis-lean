@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.Spherical.HilbertSum
 public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialLaurentConverse
-public import CliffordAnalysis.Polynomial.MonogenicDimension
 public import CliffordAnalysis.Polynomial.SeparatelyMonogenic
 
 /-!
@@ -83,6 +82,8 @@ open scoped BigOperators
 open MeasureTheory
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {a b : ℕ}
 

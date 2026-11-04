@@ -44,6 +44,8 @@ noncomputable section
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-- The sign of `H` on each piece: `−1` on `M_k`, `1` on `ω M_k`. -/

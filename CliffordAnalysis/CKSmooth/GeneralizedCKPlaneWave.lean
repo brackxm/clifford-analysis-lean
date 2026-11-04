@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
 public import CliffordAnalysis.Axial.AppellPlaneWave
 public import CliffordAnalysis.CKSmooth.GeneralizedCKAxisSeries
 

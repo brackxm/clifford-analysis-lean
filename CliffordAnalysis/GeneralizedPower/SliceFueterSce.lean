@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.GeneralizedPower.SliceMonogenic
 public import CliffordAnalysis.Axial.FueterSceHolomorphic
-public import CliffordAnalysis.CKSmooth.AxialUniquenessClifford
 
 /-!
 # The Fueter–Sce map on slice monogenic functions
@@ -146,10 +145,10 @@ theorem smoothCKLaplacian_sum_mul_const {ι : Type*} (s : Finset ι)
 theorem axialSliceDomain_eq_axialDomain {D : Set ℂ} (hsymm : ∀ z ∈ D, conj z ∈ D) :
     axialSliceDomain D = axialDomain n (holDomain D) := by
   ext p
-  have hw : holW (euclideanSqNorm p.2) = (euclideanNorm p.2 : ℂ) * I := by
+  have hw : holW (euclideanNormSq p.2) = (euclideanNorm p.2 : ℂ) * I := by
     rw [holW, ite_eq_left_iff.2 ?_]
     · rfl
-    · intro h; exact absurd (euclideanSqNorm_nonneg _) h
+    · intro h; exact absurd (euclideanNormSq_nonneg _) h
   have hc : (p.1 : ℂ) - (euclideanNorm p.2 : ℂ) * I = conj ((p.1 : ℂ) + (euclideanNorm p.2 : ℂ) * I) := by
     apply Complex.ext <;> simp
   simp only [axialSliceDomain, mem_ofPred_eq, axialDomain, holDomain, hw, hc]

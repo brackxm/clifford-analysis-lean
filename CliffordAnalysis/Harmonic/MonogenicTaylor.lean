@@ -7,10 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Analyticity
-public import CliffordAnalysis.Harmonic.HarmonicConvergence
-public import CliffordAnalysis.Harmonic.InteriorEstimates
 public import CliffordAnalysis.Spherical.Dirichlet
-public import Mathlib.Analysis.Calculus.ContDiff.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
 
 /-!

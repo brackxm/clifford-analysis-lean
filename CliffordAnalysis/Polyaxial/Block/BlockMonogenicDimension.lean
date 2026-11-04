@@ -5,9 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import Mathlib.Data.Fin.Tuple.NatAntidiagonal
 public import CliffordAnalysis.Polyaxial.Block.BlockFueterPolynomialIdentification
-public import CliffordAnalysis.Polynomial.BasisConstruction
 public import CliffordAnalysis.Polyaxial.Block.BlockExpansion
 
 /-!

@@ -7,8 +7,6 @@ module
 
 public import CliffordAnalysis.FunctionTheory.LaurentAnnulus
 public import CliffordAnalysis.AnalyticFunctional.SphericalTransformSeries
-public import CliffordAnalysis.Harmonic.DerivativeConvergence
-public import CliffordAnalysis.Harmonic.SphericalExpansion
 
 /-!
 # The Laurent parts in an annulus, and the adjoint

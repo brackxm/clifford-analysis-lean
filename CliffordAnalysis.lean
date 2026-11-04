@@ -6,78 +6,9 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Algebra.InternalDirectSum
-public import CliffordAnalysis.Algebra.MatrixSkolemNoether
 public import CliffordAnalysis.Algebra.RealQuaternionicStructure
-public import CliffordAnalysis.Algebra.NoncommutativePowerSum
-public import CliffordAnalysis.Algebra.PderivSurjective
 public import CliffordAnalysis.Algebra.Frame
-public import CliffordAnalysis.Analysis.Auxiliary
-public import CliffordAnalysis.Analysis.FibreHilbertSum
-public import CliffordAnalysis.Analysis.FibreCommutation
-public import CliffordAnalysis.Analysis.PoissonKernel
-public import CliffordAnalysis.Analysis.MaximumPrinciple
-public import CliffordAnalysis.Analysis.HarmonicConstructions
-public import CliffordAnalysis.Analysis.NewtonianPotential
-public import CliffordAnalysis.Analysis.ParametricSmooth
-public import CliffordAnalysis.Analysis.SmoothRemovableSingularity
-public import CliffordAnalysis.Analysis.ScalingDerivativeBound
-public import CliffordAnalysis.Analysis.TaylorRemainderSmooth
-public import CliffordAnalysis.Analysis.PolarTestFunction
-public import CliffordAnalysis.Analysis.HalfLinePowerResidues
-public import CliffordAnalysis.Analysis.ContinuousPartials
-public import CliffordAnalysis.Analysis.TaylorPolynomial
-public import CliffordAnalysis.Analysis.Gaussian.SegalBargmann
-public import CliffordAnalysis.Analysis.Plancherel
-public import CliffordAnalysis.Analysis.RieszFourier
-public import CliffordAnalysis.Analysis.FinitePart
-public import CliffordAnalysis.Analysis.Gaussian.SegalBargmannIsometry
-public import CliffordAnalysis.Analysis.Gaussian.SegalBargmannLp
-public import CliffordAnalysis.Analysis.Gaussian.HermiteFunctions
-public import CliffordAnalysis.Analysis.DiagonalOperator
-public import CliffordAnalysis.Analysis.Gaussian.HarmonicOscillator
-public import CliffordAnalysis.Analysis.Gaussian.OscillatorCompact
-public import CliffordAnalysis.Analysis.Gaussian.OscillatorSpectrum
-public import CliffordAnalysis.Analysis.Gaussian.HermiteSchwartz
-public import CliffordAnalysis.Analysis.Gaussian.HermiteSchwartzPointwise
-public import CliffordAnalysis.Analysis.Gaussian.HermiteSchwartzCharacterization
-public import CliffordAnalysis.Analysis.Gaussian.OscillatorSchwartz
-public import CliffordAnalysis.Analysis.Gaussian.OscillatorBargmann
-public import CliffordAnalysis.Analysis.Gaussian.HermiteGeneratingFunction
-public import CliffordAnalysis.Analysis.Gaussian.HermiteGaussian
-public import CliffordAnalysis.Analysis.Gaussian.GaussianPoincare
-public import CliffordAnalysis.Analysis.Gaussian.OrnsteinUhlenbeck
-public import CliffordAnalysis.Analysis.Gaussian.MehlerKernel
-public import CliffordAnalysis.Analysis.Gaussian.OscillatorUltracontractive
-public import CliffordAnalysis.Analysis.Gaussian.MehlerFormula
-public import CliffordAnalysis.Analysis.Gaussian.MehlerKernelBounds
-public import CliffordAnalysis.Analysis.Gaussian.OrnsteinUhlenbeckKernel
-public import CliffordAnalysis.Analysis.Gaussian.OrnsteinUhlenbeckGenerator
-public import CliffordAnalysis.Analysis.Gaussian.OrnsteinUhlenbeckDifferential
-public import CliffordAnalysis.Analysis.Gaussian.GaussianConcentration
-public import CliffordAnalysis.Analysis.Gaussian.GaussianTails
-public import CliffordAnalysis.Analysis.Gaussian.GaussianLogSobolev
-public import CliffordAnalysis.Analysis.Gaussian.GaussianHypercontractivity
-public import CliffordAnalysis.Analysis.Gaussian.GaussianStein
-public import CliffordAnalysis.Analysis.Gaussian.GaussianMoments
-public import CliffordAnalysis.Analysis.Classical.ClassicalLaws
-public import CliffordAnalysis.Analysis.Classical.DiscreteLaws
-public import CliffordAnalysis.Analysis.Classical.LimitLaws
-public import CliffordAnalysis.Analysis.Classical.AsymptoticLaws
-public import CliffordAnalysis.Analysis.Classical.ElementaryNumberTheory
-public import CliffordAnalysis.Analysis.Classical.ClassicalSeries
-public import CliffordAnalysis.Analysis.Classical.PlanarLaws
-public import CliffordAnalysis.Analysis.Classical.ExtremeLaws
-public import CliffordAnalysis.Analysis.Classical.DerivedLaws
-public import CliffordAnalysis.Analysis.Classical.GaussianInformation
-public import CliffordAnalysis.Analysis.Gaussian.GroundStateTransform
-public import CliffordAnalysis.Analysis.Gaussian.HermiteChristoffelDarboux
-public import CliffordAnalysis.Analysis.Gaussian.HermiteIdentities
-public import CliffordAnalysis.Analysis.Gaussian.GaussHermiteQuadrature
-public import CliffordAnalysis.Analysis.DiagonalSpectralFamily
-public import CliffordAnalysis.Analysis.DiagonalFunctionalCalculus
-public import CliffordAnalysis.Analysis.DiagonalHeatSemigroup
-public import CliffordAnalysis.Analysis.DiagonalCompact
+public import ClassicalAnalysis
 public import CliffordAnalysis.Euclidean.FrameMonogenic
 public import CliffordAnalysis.Euclidean.FrameDirac
 public import CliffordAnalysis.Euclidean.FrameDiracSquare
@@ -116,7 +47,6 @@ public import CliffordAnalysis.Euclidean.SignatureSimpleOdd
 public import CliffordAnalysis.Euclidean.SignatureSplit
 public import CliffordAnalysis.Algebra.CliffordLipschitz
 public import CliffordAnalysis.Algebra.CliffordPinSigned
-public import CliffordAnalysis.Algebra.QuadraticReflection
 public import CliffordAnalysis.Algebra.CliffordCartanDieudonne
 public import CliffordAnalysis.Algebra.CliffordSpinSigned
 public import CliffordAnalysis.Algebra.CartanDieudonneSharp
@@ -150,6 +80,7 @@ public import CliffordAnalysis.Smooth.SpinorForms.SpinorFormsDegreeZero
 public import CliffordAnalysis.Euclidean.SpinorForms.SpinorFormsCauchy
 public import CliffordAnalysis.Spherical.SpinorFormsCauchySmooth
 public import CliffordAnalysis.Harmonic.SpinorForms.SpinorFormsResidue
+public import CliffordAnalysis.Harmonic.SpinorForms.SpinorFormsCauchyMiddle
 public import CliffordAnalysis.Harmonic.SpinorForms.SpinorFormsPoincare
 public import CliffordAnalysis.Harmonic.SpinorForms.SpinorFormsSurjectiveSmooth
 public import CliffordAnalysis.FunctionTheory.SpinorFormsOpen
@@ -183,10 +114,12 @@ public import CliffordAnalysis.Polynomial.PolymonogenicFischer
 public import CliffordAnalysis.Polynomial.PseudoMonogenicFischer
 public import CliffordAnalysis.Polynomial.CliffordHStar
 public import CliffordAnalysis.Polynomial.CliffordFunctionals
+public import CliffordAnalysis.Polynomial.CliffordRightFunctionals
 public import CliffordAnalysis.Polynomial.CliffordModuleDuals
 public import CliffordAnalysis.Polynomial.QuadraticSpaceRealDual
 public import CliffordAnalysis.Polynomial.CliffordHilbertModule
 public import CliffordAnalysis.Polynomial.CliffordL2Module
+public import CliffordAnalysis.Polynomial.CliffordReproducingKernel
 public import CliffordAnalysis.Polynomial.CliffordProjectionOperator
 public import CliffordAnalysis.Polynomial.CliffordMeasures
 public import CliffordAnalysis.Polynomial.CliffordRieszRepresentation
@@ -317,7 +250,6 @@ public import CliffordAnalysis.Smooth.Rodrigues
 public import CliffordAnalysis.Smooth.HermiteOrthogonality
 public import CliffordAnalysis.Smooth.GaussianDensity
 public import CliffordAnalysis.Smooth.Euler
-public import CliffordAnalysis.Smooth.ScaleInvariantHarmonic
 public import CliffordAnalysis.Smooth.SeparatelyMonogenic
 public import CliffordAnalysis.Smooth.SeparatelyMonogenicPlanar
 public import CliffordAnalysis.Axial.Basic
@@ -340,7 +272,6 @@ public import CliffordAnalysis.Distribution.RightDirac
 public import CliffordAnalysis.Distribution.FundamentalSolution
 public import CliffordAnalysis.Distribution.Signum
 public import CliffordAnalysis.Distribution.SignumTestConverse
-public import CliffordAnalysis.Distribution.SignumFourier
 public import CliffordAnalysis.Distribution.RadialDeltaRelations
 public import CliffordAnalysis.Spherical.Restriction
 public import CliffordAnalysis.Spherical.Harmonics
@@ -365,9 +296,6 @@ public import CliffordAnalysis.Spherical.RadialDelta
 public import CliffordAnalysis.Spherical.RadialPowerResidueLaplacian
 public import CliffordAnalysis.Spherical.SphereMomentsFactorial
 public import CliffordAnalysis.Spherical.GaussianMultilinearMoments
-public import CliffordAnalysis.Analysis.IteratedFDerivSymmetric
-public import CliffordAnalysis.Analysis.SimplePoleCircleAverage
-public import CliffordAnalysis.Analysis.SimplePoleIteratedCircleAverage
 public import CliffordAnalysis.Spherical.RadialPowerResidueLaplacianIterate
 public import CliffordAnalysis.Spherical.HessianTraceCoordMul
 public import CliffordAnalysis.Harmonic.Riesz.RieszSymbolResidues
@@ -462,10 +390,12 @@ public import CliffordAnalysis.Harmonic.CauchyMeanValue
 public import CliffordAnalysis.Harmonic.BallGegenbauerAdjoint
 public import CliffordAnalysis.Harmonic.MeanValueConverse
 public import CliffordAnalysis.Harmonic.DirichletBall
+public import CliffordAnalysis.Harmonic.SubharmonicPoisson
 public import CliffordAnalysis.Harmonic.DerivativeConvergence
 public import CliffordAnalysis.Harmonic.InteriorEstimates
 public import CliffordAnalysis.Harmonic.HarnackPrinciple
 public import CliffordAnalysis.Harmonic.Analyticity
+public import CliffordAnalysis.Harmonic.Complexification
 public import CliffordAnalysis.Harmonic.MaximumModulus
 public import CliffordAnalysis.Harmonic.Reflection
 public import CliffordAnalysis.Harmonic.MonogenicSingularity
@@ -482,6 +412,8 @@ public import CliffordAnalysis.Harmonic.Riesz.RieszSymbolPoles
 public import CliffordAnalysis.Harmonic.StarLikeAlmansi
 public import CliffordAnalysis.Harmonic.PolyharmonicAlmansi
 public import CliffordAnalysis.Harmonic.PolymonogenicRegularity
+public import CliffordAnalysis.Harmonic.PolyharmonicConvergence
+public import CliffordAnalysis.Harmonic.PolymonogenicSingularity
 public import CliffordAnalysis.Harmonic.AlmansiFormulas
 public import CliffordAnalysis.Harmonic.GeneralizedCKPowerSeries
 public import CliffordAnalysis.Harmonic.GeneralizedCKTaylorCoefficient
@@ -492,6 +424,8 @@ public import CliffordAnalysis.Harmonic.MonogenicModule
 public import CliffordAnalysis.Harmonic.MonogenicSchwartz
 public import CliffordAnalysis.Harmonic.MonogenicTaylor
 public import CliffordAnalysis.Harmonic.SphericalExpansion
+public import CliffordAnalysis.Harmonic.PolyharmonicTaylor
+public import CliffordAnalysis.Harmonic.PolyharmonicLiouville
 public import CliffordAnalysis.Harmonic.MittagLeffler
 public import CliffordAnalysis.Harmonic.Meromorphic
 public import CliffordAnalysis.Harmonic.CauchyTransform
@@ -538,10 +472,23 @@ public import CliffordAnalysis.FunctionTheory.PuncturedLaurent
 public import CliffordAnalysis.FunctionTheory.PuncturedLaurentGrowth
 public import CliffordAnalysis.FunctionTheory.LaurentAnnulusBounds
 public import CliffordAnalysis.Hardy.SphereFluxPairing
+public import CliffordAnalysis.Hardy.PoissonCauchyKernel
+public import CliffordAnalysis.Hardy.PoissonConeLimit
+public import CliffordAnalysis.Hardy.PoissonBoundedMeans
+public import CliffordAnalysis.Hardy.PoissonBoundedMeansL1
+public import CliffordAnalysis.Hardy.ConjugatePoissonBall
+public import CliffordAnalysis.Hardy.DiracEigenHardy
+public import CliffordAnalysis.Hardy.DiracEigenCauchy
+public import CliffordAnalysis.Hardy.DiracEigenHardyModes
+public import CliffordAnalysis.Hardy.DiracEigenHardyModule
 public import CliffordAnalysis.FunctionTheory.LaurentSingularPoints
 public import CliffordAnalysis.FunctionTheory.LeftMeromorphic
 public import CliffordAnalysis.Hardy.Cauchy
 public import CliffordAnalysis.Hardy.InnerOuterOrthogonality
+public import CliffordAnalysis.Hardy.SphereHilbertTransform
+public import CliffordAnalysis.Hardy.SphereHilbertExtension
+public import CliffordAnalysis.Hardy.SphereSmoothBoundary
+public import CliffordAnalysis.Hardy.SpherePlemelj
 public import CliffordAnalysis.AnalyticFunctional.TraceBound
 public import CliffordAnalysis.AnalyticFunctional.TracePairing
 public import CliffordAnalysis.Bergman.Kernel
@@ -563,6 +510,7 @@ public import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylor
 public import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylorCoefficients
 public import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylorDerivatives
 public import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylorUniqueness
+public import CliffordAnalysis.Polyaxial.SeparatelyMonogenicLaurent
 public import CliffordAnalysis.FunctionTheory.MonogenicFueterTaylor
 public import CliffordAnalysis.Polyaxial.Block.BlockFueterExpansion
 public import CliffordAnalysis.Polyaxial.NBlockSeparatelyMonogenicTaylor
@@ -610,7 +558,6 @@ public import CliffordAnalysis.FunctionTheory.DiracSolvabilityOpen
 public import CliffordAnalysis.FunctionTheory.MittagLefflerCover
 public import CliffordAnalysis.FunctionTheory.CKPrimitive
 public import CliffordAnalysis.Hardy.BoundaryValuePrimitives
-public import CliffordAnalysis.Analysis.PrimitiveGrowth
 public import CliffordAnalysis.Harmonic.RadialMeanValue
 public import CliffordAnalysis.Harmonic.WeakSlowGrowth
 public import CliffordAnalysis.Harmonic.MonogenicSlowGrowth
@@ -747,6 +694,7 @@ public import CliffordAnalysis.CKSmooth.AxialUniquenessClifford
 public import CliffordAnalysis.CKSmooth.AnalyticCKExtension
 public import CliffordAnalysis.CKSmooth.SphereCKExtension
 public import CliffordAnalysis.GeneralizedTaylor.MultiPowerSeriesOfAnalytic
+public import CliffordAnalysis.GeneralizedTaylor.CKBoundaryAnalytic
 public import CliffordAnalysis.AnalyticFunctional.SphereAnalyticTrace
 public import CliffordAnalysis.AnalyticFunctional.SphereAnalyticRestriction
 public import CliffordAnalysis.AnalyticFunctional.SphereAnalyticExpansion
@@ -790,11 +738,96 @@ public import CliffordAnalysis.GeneralizedPower.RieszKernelPoleValues
 public import CliffordAnalysis.Harmonic.DiracSolvabilityGrowth
 public import CliffordAnalysis.Harmonic.DistributionalDiracSolvability
 public import CliffordAnalysis.FunctionTheory.ConjugateHarmonic
+public import CliffordAnalysis.FunctionTheory.SphericalConjugateHarmonic
+public import CliffordAnalysis.FunctionTheory.SphericalConjugatePotential
+public import CliffordAnalysis.FunctionTheory.CliffordHeaviside
+public import CliffordAnalysis.FunctionTheory.CliffordHeavisideIntegral
+public import CliffordAnalysis.FunctionTheory.CliffordOrthogonalPolynomials
+public import CliffordAnalysis.FunctionTheory.RadialConjugate
 public import CliffordAnalysis.FunctionTheory.PolymonogenicFundamentalSolution
 public import CliffordAnalysis.FunctionTheory.PolymonogenicCauchy
 public import CliffordAnalysis.FunctionTheory.PolymonogenicMeanValue
 public import CliffordAnalysis.FunctionTheory.PolymonogenicCKRegularity
+public import CliffordAnalysis.FunctionTheory.PolymonogenicRepresentation
+public import CliffordAnalysis.FunctionTheory.PolymonogenicCKConvergence
+public import CliffordAnalysis.FunctionTheory.CKSubconstant
+public import CliffordAnalysis.FunctionTheory.CKBiregularMaximum
+public import CliffordAnalysis.FunctionTheory.CKBallSphereMonotone
+public import CliffordAnalysis.FunctionTheory.CKSzegoModule
+public import CliffordAnalysis.FunctionTheory.CKBergmanMinimal
+public import CliffordAnalysis.FunctionTheory.CKBergmanNonempty
+public import CliffordAnalysis.FunctionTheory.CKFueterPolynomial
+public import CliffordAnalysis.FunctionTheory.CKFueterMonogenic
+public import CliffordAnalysis.FunctionTheory.CKTaylorFueter
+public import CliffordAnalysis.Spherical.SphereLebesguePoint
+public import CliffordAnalysis.FunctionTheory.CKCauchyTransformMeasure
+public import CliffordAnalysis.FunctionTheory.CKRegularAtInfinityLimit
+public import CliffordAnalysis.FunctionTheory.PolymonogenicBergmanModule
+public import CliffordAnalysis.FunctionTheory.DiracEigenBergman
+public import CliffordAnalysis.FunctionTheory.PolymonogenicNewtonianPotential
+public import CliffordAnalysis.FunctionTheory.PolymonogenicNewtonianPotentialSmooth
+public import CliffordAnalysis.FunctionTheory.PolymonogenicNewtonianPotentialBound
+public import CliffordAnalysis.FunctionTheory.PolymonogenicNewtonianPotentialStrong
+public import CliffordAnalysis.FunctionTheory.PolymonogenicNewtonianPotentialHolder
+public import CliffordAnalysis.FunctionTheory.PolymonogenicWeakRegularity
+public import CliffordAnalysis.FunctionTheory.CKBiregular
+public import CliffordAnalysis.FunctionTheory.CKBiregularRepresentation
+public import CliffordAnalysis.FunctionTheory.CKBiregularInhomogeneous
+public import CliffordAnalysis.FunctionTheory.CKBiregularAnalytic
+public import CliffordAnalysis.FunctionTheory.CKBiregularBounded
+public import CliffordAnalysis.FunctionTheory.CKBiregularSeries
+public import CliffordAnalysis.FunctionTheory.CKBiregularHartogs
+public import CliffordAnalysis.FunctionTheory.CKBiregularExtension
+public import CliffordAnalysis.FunctionTheory.CKBiregularLaurent
+public import CliffordAnalysis.FunctionTheory.CKBochnerMartinelli
+public import CliffordAnalysis.FunctionTheory.CKBochnerMartinelliFormula
+public import CliffordAnalysis.FunctionTheory.CKBiregularSecondCauchy
+public import CliffordAnalysis.FunctionTheory.CKLogarithmExample
 public import CliffordAnalysis.FunctionTheory.PolymonogenicQuaternion
+public import CliffordAnalysis.FunctionTheory.PolymonogenicQuaternionConvergence
+public import CliffordAnalysis.FunctionTheory.QuaternionIteratedDerivConvergence
+public import CliffordAnalysis.FunctionTheory.PolymonogenicQuaternionSingularity
+public import CliffordAnalysis.FunctionTheory.PolymonogenicQuaternionCauchyIntegral
+public import CliffordAnalysis.FunctionTheory.PolymonogenicAnnulusCauchy
+public import CliffordAnalysis.FunctionTheory.QuaternionFueterPolynomial
+public import CliffordAnalysis.FunctionTheory.QuaternionTaylor
+public import CliffordAnalysis.FunctionTheory.QuaternionTaylorBall
+public import CliffordAnalysis.FunctionTheory.QuaternionTaylorNormal
+public import CliffordAnalysis.FunctionTheory.QuaternionRightFueter
+public import CliffordAnalysis.FunctionTheory.QuaternionKernelExpansion
+public import CliffordAnalysis.FunctionTheory.QuaternionOuterSeries
+public import CliffordAnalysis.FunctionTheory.QuaternionLaurent
+public import CliffordAnalysis.FunctionTheory.QuaternionLaurentDirac
+public import CliffordAnalysis.FunctionTheory.QuaternionAnnulusStokes
+public import CliffordAnalysis.FunctionTheory.QuaternionPoles
+public import CliffordAnalysis.FunctionTheory.QuaternionLaurentUnique
+public import CliffordAnalysis.FunctionTheory.QuaternionPrincipalPart
+public import CliffordAnalysis.FunctionTheory.QuaternionMittagLeffler
+public import CliffordAnalysis.FunctionTheory.QuaternionInfinity
+public import CliffordAnalysis.FunctionTheory.QuaternionInfinityLaurent
+public import CliffordAnalysis.FunctionTheory.QuaternionInfinityPoles
+public import CliffordAnalysis.FunctionTheory.QuaternionInfinityExamples
+public import CliffordAnalysis.FunctionTheory.QuaternionExponential
+public import CliffordAnalysis.FunctionTheory.QuaternionBoxFlux
+public import CliffordAnalysis.FunctionTheory.QuaternionMorera
+public import CliffordAnalysis.FunctionTheory.QuaternionExtendedMonogenic
+public import CliffordAnalysis.FunctionTheory.QuaternionVolumePotential
+public import CliffordAnalysis.FunctionTheory.QuaternionVolumePotentialHolder
+public import CliffordAnalysis.FunctionTheory.QuaternionAreolarMollification
+public import CliffordAnalysis.FunctionTheory.QuaternionPainleve
+public import CliffordAnalysis.FunctionTheory.QuaternionPolyharmonicFlux
+public import CliffordAnalysis.FunctionTheory.QuaternionKernelMorera
+public import CliffordAnalysis.FunctionTheory.QuaternionMonogenicSpace
+public import CliffordAnalysis.FunctionTheory.QuaternionBergmanSpace
+public import CliffordAnalysis.FunctionTheory.QuaternionBergmanKernel
+public import CliffordAnalysis.FunctionTheory.QuaternionBergmanSeparable
+public import CliffordAnalysis.FunctionTheory.QuaternionBergmanBasis
+public import CliffordAnalysis.FunctionTheory.QuaternionFantappie
+public import CliffordAnalysis.FunctionTheory.QuaternionBergmanInductiveLimit
+public import CliffordAnalysis.FunctionTheory.QuaternionFueterMonogenic
+public import CliffordAnalysis.FunctionTheory.QuaternionFueterBasis
+public import CliffordAnalysis.FunctionTheory.QuaternionTaylorUnique
+public import CliffordAnalysis.FunctionTheory.QuaternionAnalytic
 public import CliffordAnalysis.FunctionTheory.FueterQuaternion
 public import CliffordAnalysis.Polyaxial.Expansion
 public import CliffordAnalysis.Polyaxial.Block.BlockExpansion
@@ -994,12 +1027,7 @@ public import CliffordAnalysis.Scalar.LaplacianSurjective
 public import CliffordAnalysis.Scalar.PlaneHarmonic
 public import CliffordAnalysis.Scalar.HeckeFourier
 public import CliffordAnalysis.Scalar.HarmonicDimension
-public import CliffordAnalysis.Gegenbauer.Basic
-public import CliffordAnalysis.Gegenbauer.Orthogonality
 public import CliffordAnalysis.Ball.CliffordGegenbauerOrthogonality
-public import CliffordAnalysis.Gegenbauer.Completeness
-public import CliffordAnalysis.Gegenbauer.Rodrigues
-public import CliffordAnalysis.Gegenbauer.GeneratingFunction
 public import CliffordAnalysis.Ball.CliffordGegenbauerCompleteness
 public import CliffordAnalysis.Ball.HarmonicOrthonormal
 public import CliffordAnalysis.Ball.HarmonicOrthonormalBasis
@@ -1030,22 +1058,46 @@ public import CliffordAnalysis.Examples.Fueter
 public import CliffordAnalysis.Examples.ScalarFischer
 public import CliffordAnalysis.Examples.DiracSquare
 public import CliffordAnalysis.Examples.AmbientProduct
-public import CliffordAnalysis.Literature.Bra76a
-public import CliffordAnalysis.Literature.BSV17
-public import CliffordAnalysis.Literature.BDS82
-public import CliffordAnalysis.Literature.DSS92
-public import CliffordAnalysis.Literature.Bra19
-public import CliffordAnalysis.Literature.DDG23
-public import CliffordAnalysis.Literature.BDKS05
-public import CliffordAnalysis.Literature.Bra24b
-public import CliffordAnalysis.Literature.Som88
-public import CliffordAnalysis.Literature.Fis18
-public import CliffordAnalysis.Literature.BCRS89
-public import CliffordAnalysis.Literature.BDS10
-public import CliffordAnalysis.Literature.Del07
-public import CliffordAnalysis.Literature.BDS02
-public import CliffordAnalysis.Literature.MR02
-public import CliffordAnalysis.Literature.Som00
+public import CliffordAnalysis.Literature.Brackx1976KMonogenic
+public import CliffordAnalysis.Literature.Brackx1976NonKMonogenicPoints
+public import CliffordAnalysis.Literature.Brackx1978BehaviourAtInfinity
+public import CliffordAnalysis.Literature.Brackx1979QuaternionExponential
+public import CliffordAnalysis.Literature.BrackxIntegralForms
+public import CliffordAnalysis.Literature.DelangheBrackx1979RegularAtInfinity
+public import CliffordAnalysis.Literature.BrackxQuaternionHilbertModule
+public import CliffordAnalysis.Literature.Brackx1974QuaternionHilbertSpaces
+public import CliffordAnalysis.Literature.DelangheBrackx1978HilbertModules
+public import CliffordAnalysis.Literature.BrackxPincket1982NewtonianPotential
+public import CliffordAnalysis.Literature.BrackxPincket1985HartogsTheorems
+public import CliffordAnalysis.Literature.BrackxPincket1986BiregularSeries
+public import CliffordAnalysis.Literature.BrackxEtAl1984CauchyKowalewski
+public import CliffordAnalysis.Literature.BrackxPincket1984BochnerMartinelli
+public import CliffordAnalysis.Literature.BrackxPincket1985BiregularDomains
+public import CliffordAnalysis.Literature.BrackxPincket1986BiregularSpecialTopics
+public import CliffordAnalysis.Literature.BrackxEtAl1987GeneralizedInverses
+public import CliffordAnalysis.Literature.BrackxVanAcker1989HardySpaces
+public import CliffordAnalysis.Literature.BrackxVanAcker1993ConjugatePoisson
+public import CliffordAnalysis.Literature.BrackxEtAl1994BergmanKernels
+public import CliffordAnalysis.Literature.BrackxVanAcker1993BoundaryValues
+public import CliffordAnalysis.Literature.BrackxDeSchepper2004ConjugateHarmonicSpherical
+public import CliffordAnalysis.Literature.BrackxEtAl2005CliffordOrthogonalPolynomials
+
+public import CliffordAnalysis.Literature.BrackxDeSchepper2009HilbertTransformSphere
+public import CliffordAnalysis.Literature.BrackxEtAl2017RadialDerivativeDelta
+public import CliffordAnalysis.Literature.BrackxEtAl1982CliffordAnalysis
+public import CliffordAnalysis.Literature.DelangheEtAl1992SpinorValuedFunctions
+public import CliffordAnalysis.Literature.Brackx2019RadialAngularDerivatives
+public import CliffordAnalysis.Literature.DeMartinoEtAl2023FueterSceQian
+public import CliffordAnalysis.Literature.BrackxEtAl2006DistributionsOverview
+public import CliffordAnalysis.Literature.Brackx2024SignumTransforms
+public import CliffordAnalysis.Literature.Sommen1988PlaneWaves
+public import CliffordAnalysis.Literature.Fischer1918Differentiationsprozesse
+public import CliffordAnalysis.Literature.BrackxEtAl1989HarmonicMonogenicDecomposition
+public import CliffordAnalysis.Literature.BrackxEtAl2010FischerDecompositions
+public import CliffordAnalysis.Literature.Delanghe2007RieszSystem
+public import CliffordAnalysis.Literature.BrackxEtAl2002ConjugateHarmonic
+public import CliffordAnalysis.Literature.MalonekRen2002Almansi
+public import CliffordAnalysis.Literature.Sommen2000FueterTheorem
 public import CliffordAnalysis.Examples.CliffordFischer
 public import CliffordAnalysis.Examples.NonVanishing
 public import CliffordAnalysis.Examples.RightDirac
@@ -1056,7 +1108,6 @@ public import CliffordAnalysis.Examples.Angular
 public import CliffordAnalysis.Examples.ConjugateDirac
 public import CliffordAnalysis.Examples.FueterSce
 public import CliffordAnalysis.Examples.Sommen
-public import CliffordAnalysis.Examples.SpinorFormsCauchyMiddle
 public import CliffordAnalysis.Examples.HermiteNorm
 public import CliffordAnalysis.Examples.HilbertModule
 public import CliffordAnalysis.Examples.CliffordGegenbauer
@@ -1089,7 +1140,7 @@ Second proofs sit in `IndependentProofs/`, which nothing else imports.  Two furt
 the symmetrized Fueter sum is monogenic — a fact `CK/SymmetrizedGeneral.lean` proves by
 antisymmetry — occupy `IndependentProofs/Polarization/`: one by positional polarization, on the
 ordered noncommutative expansion of a power of a finite sum over *words* (the Clifford-free
-`Algebra/NoncommutativePowerSum.lean`) and an alternating superset cancellation
+`ClassicalAnalysis/Algebra/NoncommutativePowerSum.lean`) and an alternating superset cancellation
 (`IndependentProofs/Polarization/InclusionExclusion.lean`); one by pair contexts identified with
 the Dirac image (`IndependentProofs/Polarization/DiracExpansion.lean`).  None of the three
 modules imports another.  Only the terminal statement is restated, under a name recording its
@@ -1211,7 +1262,7 @@ with the classical dimension and the familiar values `2k+1` on `S²` and `2` on 
 `ℝⁿ ∖ {0}`, homogeneous of degree `−(k + n − 1)` — as inversions of the inner ones, and for
 `n ≥ 2` shows that every outer one arises so: `I*` is a linear isomorphism `M⁺(k) ≃ M⁻(k)`, and
 `dim M⁻(k) = 2 ^ n * (n + k - 2).choose k`.  The one analytic input is
-`Smooth/ScaleInvariantHarmonic.lean` — a scale-invariant harmonic function on `ℝⁿ ∖ {0}` is
+`ClassicalAnalysis/ScaleInvariantHarmonic.lean` — a scale-invariant harmonic function on `ℝⁿ ∖ {0}` is
 constant for `n ≥ 2` — proved by a single integration by parts on `ℝⁿ` against a radial cut-off;
 `Spherical/HomogeneousMonogenic.lean` turns it, by induction on the degree through Euler's
 identity, into a removable-singularity theorem for homogeneous monogenics of natural degree.
@@ -1293,14 +1344,14 @@ eigenvalue `−k(k + n − 2)` on the spherical harmonics of degree `k`, whose r
 sphere pairing.  `Spherical/LaplaceBeltramiL2.lean` and `Spherical/SphericalDiracL2.lean` make
 both self-adjoint operators on `L²(σ)` and `L²(σ; Cl_{0,n})`, diagonal along the Hilbert sums and
 the closures of their restrictions to polynomials, through the diagonal operators of
-`Analysis/DiagonalOperator.lean`; `Spherical/Casimir.lean` has the Casimir operators
+`ClassicalAnalysis/DiagonalOperator.lean`; `Spherical/Casimir.lean` has the Casimir operators
 `C_B(H) = ∑_{i<j} L_{ij}² = Δ_S` and `C_B(L) = Δ_S + Γ − n(n − 1)/8`, self-adjoint on `L²`.
 
-`Gegenbauer/Basic.lean` defines the one-variable Gegenbauer polynomials `C_k^μ`, which mathlib
+`ClassicalAnalysis/Gegenbauer/Basic.lean` defines the one-variable Gegenbauer polynomials `C_k^μ`, which mathlib
 lacks, by their three-term recurrence for every real `μ`, and proves the explicit sum, the degree
 and leading coefficient, the parity, `d/dt C_{k+1}^μ = 2μ C_k^{μ+1}` and the Gegenbauer
 differential equation; `CK/GegenbauerClassical.lean` identifies them with the explicit sum through
-which `CK/Gegenbauer.lean` writes `CK(x^s P_k)`.  `Gegenbauer/Orthogonality.lean` proves,
+which `CK/Gegenbauer.lean` writes `CK(x^s P_k)`.  `ClassicalAnalysis/Gegenbauer/Orthogonality.lean` proves,
 for `μ > −1/2`, their orthogonality on `[−1, 1]` for the weight `(1 − t²)^{μ − 1/2}` and, for
 `μ ≠ 0`, the closed-form norms `2^{1−2μ} π Γ(k + 2μ)/((k + μ) Γ(μ)² k!)`.
 `Polynomial/CliffordGegenbauer.lean` defines the Clifford–Gegenbauer polynomials of [DSS92,
@@ -1311,11 +1362,11 @@ depending on `n + 2k` only (the dimension shift), and `∂ C^α_{s+1}(M) = K_α(
 unit ball: the pairing of homogeneous polynomials is `(1/2) B((n + k + l)/2, α + 1)` times their
 sphere pairing, `D_α` is adjoint to `∂` for all polynomials — with no divergence theorem, through
 the Gaussian pairing — and the `C^α_s(M_k)` are orthogonal, with closed-form norms.
-`Gegenbauer/Completeness.lean` proves that the one-variable `C_k^μ` are complete: for
+`ClassicalAnalysis/Gegenbauer/Completeness.lean` proves that the one-variable `C_k^μ` are complete: for
 `μ > −1/2`, `μ ≠ 0`, the normalized `C_k^μ` form a Hilbert basis of
 `L²([−1, 1], (1 − t²)^{μ − 1/2} dt)`, by Weierstrass and the density of continuous functions;
 and `C_k^{1/2}(t)` is mathlib's shifted Legendre polynomial at `(1 − t)/2`.
-`Gegenbauer/Rodrigues.lean` proves Rodrigues' formula
+`ClassicalAnalysis/Gegenbauer/Rodrigues.lean` proves Rodrigues' formula
 `(−2)^k (μ + 1/2)_k k! (1 − t²)^{μ−1/2} C_k^μ(t) = (2μ)_k d^k/dt^k (1 − t²)^{k+μ−1/2}` on
 `(−1, 1)` for every real `μ`, divided out wherever `(μ + 1/2)_k ≠ 0`; its polynomial form for
 `μ = m + 1/2`, Legendre's `P_k = (2^k k!)⁻¹ d^k/dt^k (t² − 1)^k` and the Chebyshev case

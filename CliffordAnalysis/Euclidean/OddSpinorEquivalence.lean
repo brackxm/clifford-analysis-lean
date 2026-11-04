@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Algebra.MatrixSkolemNoether
+public import ClassicalAnalysis.Algebra.MatrixSkolemNoether
 public import CliffordAnalysis.Euclidean.OddSpinor
 
 /-!
@@ -16,7 +16,7 @@ public import CliffordAnalysis.Euclidean.OddSpinor
 `ℂ_{2m+1} ≅ ℂ(2^m) × ℂ(2^m)`) and `S_{2m}` are equivalent (`exists_spinGroup_intertwine_oddSpinor`).
 
 The equivalence comes from the Skolem–Noether theorem for matrix algebras
-(`Algebra/MatrixSkolemNoether.lean`), applied to `ℂ_{2m} ≅ ℂ(2^m)` followed by a factor of
+(`ClassicalAnalysis/Algebra/MatrixSkolemNoether.lean`), applied to `ℂ_{2m} ≅ ℂ(2^m)` followed by a factor of
 `ℂ_{2m+1}` (`oddFactorEvenHom`, injective since `ℂ_{2m}` is simple), which gives the intertwiners
 (`exists_isUnit_intertwine_oddFactor`).
 
@@ -30,6 +30,8 @@ noncomputable section
 open CliffordAlgebra Matrix TensorProduct
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable (m : ℕ)
 

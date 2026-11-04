@@ -6,10 +6,7 @@ Authors: Michael Brackx
 module
 
 public import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
-public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Inversion
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
 
 /-!
 # The Lipschitz group of a quadratic module
@@ -264,8 +261,5 @@ theorem twistedAction_of_ι {x : lipschitzGroup Q} {a : M}
 /-- The twisted action as a homomorphism into the automorphisms of `M`. -/
 def twistedActionUnits : lipschitzGroup Q →* (Module.End R M)ˣ :=
   (twistedActionHom (Q := Q)).toHomUnits
-
-theorem coe_twistedActionUnits (x : lipschitzGroup Q) :
-    ((twistedActionUnits x : (Module.End R M)ˣ) : Module.End R M) = twistedActionLinear x := rfl
 
 end CliffordAnalysis

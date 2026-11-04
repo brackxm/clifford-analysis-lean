@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Euclidean.Centre
 public import CliffordAnalysis.FunctionTheory.FueterCombinationSums
 public import CliffordAnalysis.AnalyticFunctional.SphericalKernelGegenbauer
 

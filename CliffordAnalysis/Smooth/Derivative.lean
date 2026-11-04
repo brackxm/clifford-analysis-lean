@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Smooth.Basic
-public import Mathlib.Analysis.Calculus.Deriv.Basic
 
 /-!
 # Coordinate derivatives of Euclidean Clifford-valued functions

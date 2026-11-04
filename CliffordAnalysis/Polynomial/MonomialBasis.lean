@@ -6,9 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Euclidean.Basis
 public import CliffordAnalysis.Polynomial.Basic
-public import Mathlib.LinearAlgebra.TensorProduct.Basis
 public import Mathlib.RingTheory.MvPolynomial.Basic
 
 /-!

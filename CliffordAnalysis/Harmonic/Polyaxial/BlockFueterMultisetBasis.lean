@@ -6,9 +6,7 @@ Authors: Michael Brackx
 module
 
 public import Mathlib.Data.Fin.Tuple.Sort
-public import Mathlib.Data.Sym.Card
 public import CliffordAnalysis.Harmonic.Polyaxial.BlockFueterBasis
-public import CliffordAnalysis.Polynomial.MonogenicDimension
 
 /-!
 # The Fueter basis of a block indexed by multisets
@@ -191,12 +189,6 @@ def blockHomogeneousMonogenic (ρ : EuclideanCliffordAlgebra (a + 1) →ₐ[ℝ]
       (hQ.1.contDiff (n := 1)).differentiable_one, hP.2, hQ.2, add_zero]⟩
   smul_mem' := fun c P hP => ⟨hP.1.smul c, fun y => by
     rw [actDirac_smul ρ (hP.1.contDiff (n := 1)).differentiable_one, hP.2, smul_zero]⟩
-
-/-- Membership in `blockHomogeneousMonogenic`. -/
-theorem mem_blockHomogeneousMonogenic {ρ : EuclideanCliffordAlgebra (a + 1) →ₐ[ℝ] Module.End ℝ W}
-    {P : EuclideanPoint (a + 1) → W} :
-    P ∈ blockHomogeneousMonogenic ρ k ↔ IsDiagPoly k P ∧ ∀ y, actDirac ρ P y = 0 :=
-  Iff.rfl
 
 /-- `x ↦ ρ(V_α(x)) w` lies in the space: Theorem 3.3.1 (i) for the multiset `α`. -/
 theorem blockFueterSym_mem (ρ : EuclideanCliffordAlgebra (a + 1) →ₐ[ℝ] Module.End ℝ W)

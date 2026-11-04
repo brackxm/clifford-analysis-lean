@@ -7,10 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.IndependentProofs.Polarization.FueterContextSwapMembership
-public import Mathlib.Data.List.Count
-public import Mathlib.Data.List.FinRange
-public import Mathlib.Data.List.Nodup
-public import Mathlib.Data.List.Permutation
 
 /-!
 # Duplicate-freeness of position-labelled pair contexts

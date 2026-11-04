@@ -434,12 +434,6 @@ def scalarHarmonicLpEquiv (hn : 0 < n) (k : ℕ) :
         obtain ⟨f, p, hp, rfl⟩ := f
         exact ⟨⟨p, hp⟩, rfl⟩⟩
 
-/-- Unfolding `scalarHarmonicLpEquiv`. -/
-theorem scalarHarmonicLpEquiv_apply (hn : 0 < n) (k : ℕ) (p : scalarHarmonicSubmodule n k) :
-    ((scalarHarmonicLpEquiv hn k p : sphericalHarmonicLp n k) : Lp ℝ 2 (sphereMeasure n)) =
-      sphereRestrictLp n p :=
-  rfl
-
 /-- **Schur's lemma for the real harmonics, on polynomials**, `n ≥ 3`: a linear map `q` of real
 polynomials mapping `H_k` into itself and commuting there with `p ↦ p ∘ A_s` for every
 `s ∈ Spin(n)` is a real multiple of the identity on `H_k`:

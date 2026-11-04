@@ -5,11 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Transform.FourierBorelCoefficients
-public import CliffordAnalysis.FunctionTheory.OuterBasis
 public import CliffordAnalysis.Transform.FourierBorelAnnulus
 public import CliffordAnalysis.FunctionTheory.TaylorCoefficientFlux
-public import CliffordAnalysis.Harmonic.SphericalExpansion
 
 /-!
 # The residue at a point through Taylor and Laurent coefficients

@@ -7,8 +7,6 @@ module
 
 public import CliffordAnalysis.Polynomial.CliffordHStar
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.LocallyConvex.WithSeminorms
-public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
 
 /-!
 # Proper systems of seminorms and the dual of a `Cl_{0,n}`-module
@@ -176,24 +174,6 @@ theorem cliffordFunctionalLeftAct_mul (μ ν : EuclideanCliffordAlgebra n)
   ext f
   simp only [cliffordFunctionalLeftAct_apply, smul_smul, op_mul]
 
-theorem cliffordFunctionalLeftAct_one
-    (T : X →ₗ[EuclideanCliffordAlgebra n] EuclideanCliffordAlgebra n) :
-    cliffordFunctionalLeftAct 1 T = T := by
-  ext f
-  rw [cliffordFunctionalLeftAct_apply, op_one, one_smul]
-
-theorem cliffordFunctionalLeftAct_add_left (μ ν : EuclideanCliffordAlgebra n)
-    (T : X →ₗ[EuclideanCliffordAlgebra n] EuclideanCliffordAlgebra n) :
-    cliffordFunctionalLeftAct (μ + ν) T =
-      cliffordFunctionalLeftAct μ T + cliffordFunctionalLeftAct ν T := by
-  ext f
-  simp only [cliffordFunctionalLeftAct_apply, op_add, add_smul, map_add, LinearMap.add_apply]
-
-theorem cliffordFunctionalLeftAct_add_right (μ : EuclideanCliffordAlgebra n)
-    (T S : X →ₗ[EuclideanCliffordAlgebra n] EuclideanCliffordAlgebra n) :
-    cliffordFunctionalLeftAct μ (T + S) =
-      cliffordFunctionalLeftAct μ T + cliffordFunctionalLeftAct μ S := rfl
-
 /-- **`X*alg` of a bi-module is a bi-module**: `(μT)ν = μ(Tν)` [BDS82, 2.3, p. 14]. -/
 theorem cliffordFunctionalLeftAct_op_smul (μ ν : EuclideanCliffordAlgebra n)
     (T : X →ₗ[EuclideanCliffordAlgebra n] EuclideanCliffordAlgebra n) :
@@ -278,9 +258,6 @@ def SeminormSystemWeaker (P Q : Set (Seminorm ℝ X)) : Prop :=
 def SeminormSystemEquiv (P Q : Set (Seminorm ℝ X)) : Prop :=
   SeminormSystemWeaker P Q ∧ SeminormSystemWeaker Q P
 
-theorem seminormSystemWeaker_refl (P : Set (Seminorm ℝ X)) : SeminormSystemWeaker P P :=
-  fun p hp => ⟨p, hp, 1, one_pos, fun f => by rw [one_mul]⟩
-
 theorem seminormSystemWeaker_trans {P Q R : Set (Seminorm ℝ X)} (hPQ : SeminormSystemWeaker P Q)
     (hQR : SeminormSystemWeaker Q R) : SeminormSystemWeaker P R := by
   intro p hp
@@ -291,16 +268,9 @@ theorem seminormSystemWeaker_trans {P Q R : Set (Seminorm ℝ X)} (hPQ : Seminor
     _ ≤ C * (C' * r f) := mul_le_mul_of_nonneg_left (h' f) hC.le
     _ = C * C' * r f := by ring
 
-theorem seminormSystemEquiv_refl (P : Set (Seminorm ℝ X)) : SeminormSystemEquiv P P :=
-  ⟨seminormSystemWeaker_refl P, seminormSystemWeaker_refl P⟩
-
 theorem seminormSystemEquiv_symm {P Q : Set (Seminorm ℝ X)} (h : SeminormSystemEquiv P Q) :
     SeminormSystemEquiv Q P :=
   ⟨h.2, h.1⟩
-
-theorem seminormSystemEquiv_trans {P Q R : Set (Seminorm ℝ X)} (hPQ : SeminormSystemEquiv P Q)
-    (hQR : SeminormSystemEquiv Q R) : SeminormSystemEquiv P R :=
-  ⟨seminormSystemWeaker_trans hPQ.1 hQR.1, seminormSystemWeaker_trans hQR.2 hPQ.2⟩
 
 /-- The topology of a system of seminorms `P`, the one mathlib generates from the family
 `(p)_{p ∈ P}`. -/
@@ -452,12 +422,6 @@ def cliffordDual {act : EuclideanCliffordAlgebra n → X → X} {P : Set (Semino
       _ = (cliffordNormZero n μ.unop + 1) * C * p f := by ring
 
 omit [IsScalarTower ℝ (EuclideanCliffordAlgebra n) X] in
-theorem mem_cliffordDual {act : EuclideanCliffordAlgebra n → X → X} {P : Set (Seminorm ℝ X)}
-    (hP : IsProperSeminormSystem act P)
-    (T : X →ₗ[EuclideanCliffordAlgebra n] EuclideanCliffordAlgebra n) :
-    T ∈ cliffordDual hP ↔ IsBoundedFunctional P T := Iff.rfl
-
-omit [IsScalarTower ℝ (EuclideanCliffordAlgebra n) X] in
 /-- The dual depends on the system only up to equivalence [BDS82, 2.5–2.6, p. 15]. -/
 theorem IsBoundedFunctional.mono {P P' : Set (Seminorm ℝ X)}
     {T : X →ₗ[EuclideanCliffordAlgebra n] EuclideanCliffordAlgebra n}
@@ -515,11 +479,6 @@ def dualSeminorm (hP : IsProperSeminormSystem act P) {B : Set X} (hB : IsBounded
       refine iSup_congr fun f => ?_
       rw [← cliffordNormZero_smul]
       rfl)
-
-omit [IsScalarTower ℝ (EuclideanCliffordAlgebra n) X] in
-theorem dualSeminorm_apply (hP : IsProperSeminormSystem act P) {B : Set X}
-    (hB : IsBoundedSet P B) (T : (cliffordDual hP).restrictScalars ℝ) :
-    dualSeminorm hP hB T = ⨆ f : B, cliffordNormZero n (T.1 f) := rfl
 
 omit [IsScalarTower ℝ (EuclideanCliffordAlgebra n) X] in
 theorem cliffordNormZero_le_dualSeminorm (hP : IsProperSeminormSystem act P) {B : Set X}

@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Polyaxial.PolyaxialDomainL2
-public import CliffordAnalysis.Analysis.FibreCommutation
+public import ClassicalAnalysis.FibreCommutation
 
 /-!
 # Commutation relations for `Π_{(k)}` on `L₂(Ω_D; V)`
@@ -34,7 +34,7 @@ public import CliffordAnalysis.Analysis.FibreCommutation
 
 `V = Cl_{0,m}`, `m_j ≥ 1`. The source proves (i)–(ii) "immediately from the integral
 representation" and (iii)–(iv) on the sphere; here (ii) and (iv) are proved through the fibre
-identity `(Π_{(k)} f)(r, ·) = Π_{(k)}(f(r, ·))` of `Analysis/FibreCommutation.lean`, and (iv) on
+identity `(Π_{(k)} f)(r, ·) = Π_{(k)}(f(r, ·))` of `ClassicalAnalysis/FibreCommutation.lean`, and (iv) on
 the sphere by density from the polynomial statement. (ii) is stated for any measurable radial
 multiplier, `R_j` being unbounded on `L₂`. Not here: (i), which needs differentiability in the
 radii, and (iii), `Γ_{ω_j}` being a differential operator on the sphere; both are proved on
@@ -54,6 +54,8 @@ open MeasureTheory Set
 open scoped RealInnerProductSpace
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {N : ℕ} {m : Fin N → ℕ}
 

@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedPower.GeneralizedCKMonomialPlaneWave
-public import CliffordAnalysis.Axial.AppellPolynomial
 
 /-!
 # The Fueter–Sce map on powers and the Kelvin inversion, globally
@@ -113,8 +112,8 @@ theorem isPreconnected_ne_zero (hn : n ≠ 0) :
 theorem axialDomain_ball_mem_nhds (t₀ : ℝ) {ε : ℝ} (hε : 0 < ε) :
     axialDomain n (Metric.ball ((t₀, 0) : ℝ × ℝ) ε) ∈ 𝓝 ((t₀, 0) : ℝ × EuclideanPoint n) :=
   (isOpen_axialDomain (n := n) (Metric.isOpen_ball (x := ((t₀, 0) : ℝ × ℝ)) (ε := ε))).mem_nhds (by
-    show ((t₀, euclideanSqNorm (0 : EuclideanPoint n)) : ℝ × ℝ) ∈ Metric.ball ((t₀, 0) : ℝ × ℝ) ε
-    simpa [euclideanSqNorm, euclideanNormSq] using Metric.mem_ball_self (x := ((t₀, 0) : ℝ × ℝ)) hε)
+    show ((t₀, euclideanNormSq (0 : EuclideanPoint n)) : ℝ × ℝ) ∈ Metric.ball ((t₀, 0) : ℝ × ℝ) ε
+    simpa [euclideanNormSq] using Metric.mem_ball_self (x := ((t₀, 0) : ℝ × ℝ)) hε)
 
 /-! ## Nonnegative powers on `ℝ^{n+1}` -/
 
@@ -155,16 +154,16 @@ theorem smoothCKLaplacian_iterate_pow_eq_zero {m ℓ : ℕ} (hℓ : ℓ < 2 * m)
 
 theorem mem_axialDomain_holDomain_ne_zero {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) :
     p ∈ axialDomain n (holDomain {z : ℂ | z ≠ 0}) := by
-  have hs := euclideanSqNorm_nonneg p.2
-  have hw : holW (euclideanSqNorm p.2) = (Real.sqrt (euclideanSqNorm p.2) : ℂ) * I := by
+  have hs := euclideanNormSq_nonneg p.2
+  have hw : holW (euclideanNormSq p.2) = (Real.sqrt (euclideanNormSq p.2) : ℂ) * I := by
     simp [holW, hs]
-  show ((p.1 : ℂ) + holW (euclideanSqNorm p.2) ≠ 0) ∧ ((p.1 : ℂ) - holW (euclideanSqNorm p.2) ≠ 0)
+  show ((p.1 : ℂ) + holW (euclideanNormSq p.2) ≠ 0) ∧ ((p.1 : ℂ) - holW (euclideanNormSq p.2) ≠ 0)
   rw [hw]
   rcases eq_or_ne p.2 0 with h2 | h2
   · have h1 : p.1 ≠ 0 := fun h1 => hp (Prod.ext h1 h2)
-    simp [h2, euclideanSqNorm, euclideanNormSq, h1]
-  · have hpos : 0 < Real.sqrt (euclideanSqNorm p.2) := Real.sqrt_pos.2
-      ((euclideanSqNorm_nonneg _).lt_of_ne' fun h => h2 (euclideanSqNorm_eq_zero_iff.1 h))
+    simp [h2, euclideanNormSq, h1]
+  · have hpos : 0 < Real.sqrt (euclideanNormSq p.2) := Real.sqrt_pos.2
+      ((euclideanNormSq_nonneg _).lt_of_ne' fun h => h2 (euclideanNormSq_eq_zero_iff.1 h))
     refine ⟨fun h => ?_, fun h => ?_⟩
     · have := congrArg Complex.im h
       simp at this
@@ -219,7 +218,7 @@ theorem eqOn_ckInversion_iterate_ckCauchyKernel_global (hn : n ≠ 0) (j : ℕ) 
     have h := ckSqNorm_ckInversionMap p
     rw [h0] at h
     have : ckSqNorm (0 : ℝ × EuclideanPoint n) = 0 := by
-      simp [ckSqNorm, euclideanSqNorm, euclideanNormSq]
+      simp [ckSqNorm, euclideanNormSq]
     rw [this] at h
     exact (inv_ne_zero (ckSqNorm_pos hp).ne') h.symm
   have h₂ : SmoothCKMonogenicOnNhd (fun p => (∏ i ∈ Finset.range j, (-(n : ℝ) - i)) •
@@ -249,7 +248,7 @@ theorem eqOn_ckInversion_ckAppellPolynomial (hn : n ≠ 0) (j : ℕ) :
     have h := ckSqNorm_ckInversionMap p
     rw [h0] at h
     have : ckSqNorm (0 : ℝ × EuclideanPoint n) = 0 := by
-      simp [ckSqNorm, euclideanSqNorm, euclideanNormSq]
+      simp [ckSqNorm, euclideanNormSq]
     rw [this] at h
     exact (inv_ne_zero (ckSqNorm_pos hp).ne') h.symm
   have h := eqOn_ckInversion_iterate_ckCauchyKernel_global hn j (show ckInversionMap p ≠ 0 from hφ)
@@ -292,7 +291,7 @@ theorem eqOn_smoothCKLaplacian_iterate_pow_ckInversion (m j : ℕ) :
     have h := ckSqNorm_ckInversionMap p
     rw [h0] at h
     have : ckSqNorm (0 : ℝ × EuclideanPoint N) = 0 := by
-      simp [ckSqNorm, euclideanSqNorm, euclideanNormSq]
+      simp [ckSqNorm, euclideanNormSq]
     rw [this] at h
     exact (inv_ne_zero (ckSqNorm_pos hp).ne') h.symm
   -- the right side

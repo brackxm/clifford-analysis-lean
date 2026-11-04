@@ -50,6 +50,8 @@ open Filter Topology
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-- **The Hardy space `M²(S^{n−1}; Cl_{0,n})`**: the closed span of the spherical monogenics

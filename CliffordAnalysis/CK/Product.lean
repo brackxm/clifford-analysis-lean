@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CK.FueterMonomial
-public import Mathlib.RingTheory.TensorProduct.Basic
 
 /-!
 # CK/Fueter product

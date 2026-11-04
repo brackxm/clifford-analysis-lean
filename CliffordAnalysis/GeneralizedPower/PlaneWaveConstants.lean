@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedPower.PlaneWaveRecurrence
-public import CliffordAnalysis.Gegenbauer.Orthogonality
 
 /-!
 # The plane-wave constants in closed form
@@ -44,6 +43,8 @@ noncomputable section
 open Complex MeasureTheory Set Filter Real
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

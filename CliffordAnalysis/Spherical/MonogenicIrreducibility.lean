@@ -8,8 +8,6 @@ module
 public import CliffordAnalysis.Spherical.Irreducibility
 public import CliffordAnalysis.Spherical.Spin.SpinSurjective
 public import CliffordAnalysis.Spherical.MonogenicKernel
-public import CliffordAnalysis.Spherical.HilbertSumActions
-public import CliffordAnalysis.Euclidean.Centre
 
 /-!
 # The `Spin(n)`-module `M_k`: generation by the monogenic part of any harmonic
@@ -69,6 +67,8 @@ noncomputable section
 open MeasureTheory InnerProductSpace
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -156,19 +156,6 @@ theorem exists_det_one_apply_eq (hn : 3 ≤ n) (ω η : unitSphere n) :
   exact ⟨B, hB, hBω.trans hA⟩
 
 /-! ## `H_k` is irreducible under `SO(n)`, `n ≥ 3` -/
-
-/-- The orthogonal projection onto an `SO(n)`-invariant subspace of `H_k` commutes with `SO(n)`. -/
-theorem starProjection_sphericalHarmonicOrthogonal_of_det {k : ℕ}
-    (V : Submodule ℝ (sphericalHarmonicLp n k)) [V.HasOrthogonalProjection]
-    (hV : ∀ A : Matrix.orthogonalGroup (Fin n) ℝ, (A : Matrix (Fin n) (Fin n) ℝ).det = 1 →
-      ∀ f ∈ V, sphericalHarmonicOrthogonal k A f ∈ V)
-    {A : Matrix.orthogonalGroup (Fin n) ℝ} (hA : (A : Matrix (Fin n) (Fin n) ℝ).det = 1)
-    (x : sphericalHarmonicLp n k) :
-    V.starProjection (sphericalHarmonicOrthogonal k A x) =
-      sphericalHarmonicOrthogonal k A (V.starProjection x) :=
-  starProjection_sphericalHarmonicOrthogonal_of_mem
-    (G := fun A => (A : Matrix (Fin n) (Fin n) ℝ).det = 1) (fun _ => det_inv_orthogonal_eq_one)
-    V hV hA x
 
 /-- **Invariance about a pole under `SO(n)` is invariance under `O(n)`**, `n ≥ 3`: a function on
 the sphere invariant under the rotations of determinant `1` fixing `ξ` is invariant under every

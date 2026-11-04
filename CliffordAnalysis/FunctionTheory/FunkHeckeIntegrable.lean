@@ -5,8 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Spherical.MonogenicFunkHecke
-public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import CliffordAnalysis.GeneralizedPower.PlaneWaveConstants
 
 /-!

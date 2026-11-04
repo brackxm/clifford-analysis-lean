@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsCauchy
 public import CliffordAnalysis.Harmonic.SphericalTransformIntegral
-public import CliffordAnalysis.Spherical.HomogeneousMonogenic
 
 /-!
 # Analytic functionals: the derivatives `∂^β T` and the indicatrix of `f ↦ ∂^β f(a)`

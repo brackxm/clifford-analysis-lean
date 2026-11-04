@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CK.Product
-public import CliffordAnalysis.CK.Uniqueness
 public import CliffordAnalysis.CK.ConjugateDirac
 
 /-!

@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedTaylor.DomainCoefficient
-public import CliffordAnalysis.GeneralizedTaylor.BasisAnalytic
 public import CliffordAnalysis.GeneralizedTaylor.LaurentSeriesAxisComplement
 
 /-!

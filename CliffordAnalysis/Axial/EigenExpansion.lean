@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Axial.VectorPowerEigen
-public import CliffordAnalysis.Polynomial.FischerFull
-public import CliffordAnalysis.Polynomial.PositionPowerDirac
 public import CliffordAnalysis.Smooth.Rodrigues
 
 /-!
@@ -196,12 +194,12 @@ theorem hasSum_axialEigenfunction {k : ℕ} (hnk : 1 ≤ n + 2 * k) {lam : ℝ} 
   have hν : (1 : ℝ) ≤ (n : ℝ) + 2 * k := by exact_mod_cast hnk
   have hc := entireCoeffs_axialExpCoeff hν
   set c := axialExpCoeff ((n : ℝ) + 2 * k)
-  set r := euclideanSqNorm y
+  set r := euclideanNormSq y
   set e := euclideanCliffordCoordinateEquiv n
   set p := cliffordPolynomialRealize n P y
   set v := CliffordAlgebra.ι (euclideanQuadraticForm n) y * p
-  have hr : euclideanSqNorm ((-lam) • y) = lam ^ 2 * r := by
-    simp only [r, euclideanSqNorm, euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
+  have hr : euclideanNormSq ((-lam) • y) = lam ^ 2 * r := by
+    simp only [r, euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
       ← Finset.mul_sum, neg_sq]
   have hneg : ∀ i : ℕ, (-1 : ℝ) ^ i * (-r) ^ i = r ^ i := fun i => by
     rw [← mul_pow, neg_one_mul, neg_neg]

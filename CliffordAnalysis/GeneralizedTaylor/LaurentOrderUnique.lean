@@ -76,7 +76,7 @@ theorem IsGeneralizedLaurentOrder.exists_ckSphereSliceL2_eq {k : ℕ}
     {g : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} (hg : IsGeneralizedLaurentOrder k g)
     (t : ℝ) {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ R ∈ generalizedLaurentOrderSubmodule n k, ckSphereSliceL2 g t ρ = sphereRestrictL2 n R ∧
-      ∀ ξ : EuclideanPoint n, euclideanSqNorm ξ = 1 →
+      ∀ ξ : EuclideanPoint n, euclideanNormSq ξ = 1 →
         g (t, ρ • ξ) = cliffordPolynomialRealize n R ξ := by
   obtain ⟨R, hR, he⟩ := hg t ρ hρ
   refine ⟨R, hR, ?_, he⟩

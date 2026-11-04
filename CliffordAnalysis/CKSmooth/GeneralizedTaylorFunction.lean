@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CKSmooth.AbelLemma
-public import CliffordAnalysis.Spherical.Restriction
 
 /-!
 # The generalized CK extension of `A₀(x₀) Pₖ(x)`

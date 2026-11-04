@@ -8,8 +8,9 @@ module
 
 public import CliffordAnalysis.Euclidean.Basis
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.SpecialFunctions.Exp
-public import Mathlib.LinearAlgebra.Finsupp.Pi
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
@@ -77,13 +78,53 @@ def SmoothCliffordFunction (n : ℕ) :=
 
 /-- `∑ᵢ xᵢ²`, the squared Euclidean norm in coordinates.  `EuclideanPoint n` carries the sup norm,
 so this is not `‖x‖ ^ 2`.  The one definition of `|x|²` on `EuclideanPoint n`: the smooth layer,
-the axial calculus (`euclideanSqNorm`, an alias) and the sphere all use it. -/
+the axial calculus and the sphere all use it. -/
 def euclideanNormSq {n : ℕ} (x : EuclideanPoint n) : ℝ :=
   ∑ i, x i ^ 2
 
 /-- `|x|²` is smooth. -/
-theorem contDiff_euclideanNormSq {n : ℕ} : ContDiff ℝ ∞ (euclideanNormSq (n := n)) :=
-  ContDiff.sum fun k _ => (contDiff_apply ℝ (fun _ => ℝ) k).pow 2
+theorem contDiff_euclideanNormSq {n : ℕ} {k : WithTop ℕ∞} : ContDiff ℝ k (euclideanNormSq (n := n)) :=
+  ContDiff.sum fun i _ => (contDiff_apply ℝ (fun _ => ℝ) i).pow 2
+
+theorem euclideanNormSq_nonneg {n : ℕ} (x : EuclideanPoint n) : 0 ≤ euclideanNormSq x :=
+  Finset.sum_nonneg fun i _ => sq_nonneg (x i)
+
+/-- `|t y|² = t² |y|²`. -/
+theorem euclideanNormSq_smul {n : ℕ} (t : ℝ) (y : EuclideanPoint n) :
+    euclideanNormSq (t • y) = t ^ 2 * euclideanNormSq y := by
+  simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow, Finset.mul_sum]
+
+/-- The Euclidean quadratic form of `Cl_{0,n}` is `−|x|²`. -/
+theorem euclideanQuadraticForm_apply {n : ℕ} (x : EuclideanPoint n) :
+    euclideanQuadraticForm n x = -euclideanNormSq x :=
+  euclideanQuadraticForm_eq_neg_sum x
+
+/-- **`x² = −|x|²`** in `Cl_{0,n}`. -/
+theorem ι_mul_ι_self {n : ℕ} (x : EuclideanPoint n) :
+    CliffordAlgebra.ι (euclideanQuadraticForm n) x * CliffordAlgebra.ι (euclideanQuadraticForm n) x =
+      (-euclideanNormSq x) • (1 : EuclideanCliffordAlgebra n) := by
+  rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_apply, Algebra.algebraMap_eq_smul_one]
+
+/-- `|x|²` along the `i`th coordinate line has derivative `2 xᵢ`. -/
+theorem hasDerivAt_euclideanNormSq_update {n : ℕ} (x : EuclideanPoint n) (i : Fin n) :
+    HasDerivAt (fun t : ℝ => euclideanNormSq (Function.update x i t)) (2 * x i) (x i) := by
+  classical
+  have hfun : (fun t : ℝ => euclideanNormSq (Function.update x i t)) =
+      fun t => t ^ 2 + ∑ j ∈ Finset.univ \ {i}, x j ^ 2 := by
+    funext t
+    rw [euclideanNormSq]
+    have hupd : (fun j => Function.update x i t j ^ 2) =
+        Function.update (fun j => x j ^ 2) i (t ^ 2) := by
+      funext j
+      by_cases hj : j = i
+      · subst hj; simp
+      · simp [hj]
+    rw [show (∑ j, Function.update x i t j ^ 2) = ∑ j, Function.update (fun j => x j ^ 2) i
+      (t ^ 2) j from congrArg (fun g => ∑ j, g j) hupd,
+      Finset.sum_update_of_mem (Finset.mem_univ i)]
+  rw [hfun]
+  exact (HasDerivAt.add_const (∑ j ∈ Finset.univ \ {i}, x j ^ 2) (hasDerivAt_pow 2 (x i))).congr_deriv
+    (by norm_num)
 
 /-- The Gaussian `γ(x) = e^{−|x|²/2}`; with `x² = −|x|²` this is the source's `e^{x²/2}`.
 Defined here, with `|x|²`, so that integration on `ℝⁿ` does not depend on the Clifford–Hermite

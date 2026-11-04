@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.Poisson
-public import CliffordAnalysis.Analysis.PoissonKernel
+public import ClassicalAnalysis.PoissonKernel
 
 /-!
 # The Poisson integral is harmonic in the ball
@@ -20,7 +20,7 @@ solves the Dirichlet problem on the ball for continuous data.
 ## The argument
 
 The kernel is harmonic in `x` off its pole, and derivatives pass under the integral over the
-compact sphere (`Analysis/PoissonKernel.lean`).  Twice, with the explicit gradient and Hessian of
+compact sphere (`ClassicalAnalysis/PoissonKernel.lean`).  Twice, with the explicit gradient and Hessian of
 the kernel, jointly continuous off the diagonal: `u` is `C²`, and each second derivative
 `∂ᵥ∂ᵥ u` is the integral of `∂ᵥ∂ᵥ` of the kernel against `f`, taken through scalar slices, so
 `Δu` is the integral of the trace of the Hessian against `f`, which is `0`.
@@ -35,6 +35,8 @@ noncomputable section
 open MeasureTheory Filter Topology Laplacian InnerProductSpace
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-! ## The Poisson integral -/
 

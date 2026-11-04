@@ -63,11 +63,6 @@ theorem homogeneousTwoSidedMonogenicSubmodule_le_left (n k : ℕ) :
     homogeneousTwoSidedMonogenicSubmodule n k ≤ homogeneousMonogenicSubmodule n k :=
   inf_le_left
 
-/-- The two-sided space sits inside the right monogenic space. -/
-theorem homogeneousTwoSidedMonogenicSubmodule_le_right (n k : ℕ) :
-    homogeneousTwoSidedMonogenicSubmodule n k ≤ homogeneousRightMonogenicSubmodule n k :=
-  inf_le_right
-
 /-- Reversion turns left monogenicity into right monogenicity: the other half of the duality of
 `Polynomial/RightDirac.lean`, by involutivity. -/
 theorem polynomialMonogenic_polynomialReverse_iff

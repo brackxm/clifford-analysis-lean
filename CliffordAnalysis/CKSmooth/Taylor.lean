@@ -30,16 +30,18 @@ extension of its value on `x₀ = 0`, hence `∑_{|α| = k} V_α a_α`.
 * `exists_ckTaylorTerm_eq_sum_ckFueterPolynomial` — **the terms in the classical Fueter
   polynomials**, `∑_{|α| = k} V_α a_α` (`ckFueter_rightExpansion_classical`).
 * `eventually_hasSum_ckTaylorTerm` — the expansion `F(p₀ + q) = ∑ₖ D^k F(p₀)(q, …, q)/k!` near `0`.
-* `hasSum_ckTaylorTerm_of_closedBall_subset`, `hasSum_ckTaylorTerm_of_ball_subset` — **the expansion
-  holds on every ball in the domain**, through the expansion of the harmonic coordinates in spherical
-  harmonics on `ℝ^{n+1}` and uniqueness of power series along rays, as in
-  `Harmonic/SphericalExpansion.lean`.
+* `exists_homogeneousHarmonic_eq_ckTaylorTerm`, `hasSum_ckTaylorTerm_of_closedBall_subset`,
+  `hasSum_ckTaylorTerm_of_ball_subset` — **the expansion holds on every ball in the domain**,
+  through the expansion of the harmonic coordinates in spherical harmonics on `ℝ^{n+1}` and
+  uniqueness of power series along rays, as in `Harmonic/SphericalExpansion.lean`.
+* `exists_summable_norm_ckTaylorTerm_le`, `tendstoLocallyUniformlyOn_ckTaylorTerm`,
+  `tendstoLocallyUniformly_ckTaylorTerm_of_entire` — **normally on smaller balls, so locally
+  uniformly** [BDS84, Theorem 1], from the bounds of the spherical-harmonic expansion.
 
 ## What is not here
 
 The coefficients `a_α` are those of the boundary value; their identification with the spatial
-derivatives, in sequence form, is `CKSmooth/TaylorSpatial.lean`. No normal-convergence bound is
-stated in this model.
+derivatives, in sequence form, is `CKSmooth/TaylorSpatial.lean`.
 
 See the reference key in `references.md`.
 -/
@@ -203,31 +205,36 @@ theorem eventually_hasSum_ckTaylorTerm (hn : 1 ≤ n)
   rw [← hp.factorial_smul q k, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, inv_mul_cancel₀ (by positivity),
     one_smul]
 
-/-- **The Taylor series of a monogenic function of `(x₀, x)` converges on every ball in its
-domain**, `n ≥ 1`: with `φ : ℝ^{n+1} ≃ ℝ × ℝⁿ`, if `B̄(y₀, R)` lies in `φ⁻¹ Ω`, then
-`F(φ x) = ∑ₖ D^k F(φ y₀)(φ(x − y₀), …)/k!` for `x ∈ B(y₀, R)`, in coordinates. Route: each
-coordinate, read on `ℝ^{n+1}`, is harmonic and expands in spherical harmonics on the whole ball
+/-- **The Taylor terms are the spherical-harmonic pieces of the coordinates**, `n ≥ 1`: with
+`φ : ℝ^{n+1} ≃ ℝ × ℝⁿ`, if `B̄(y₀, R)` lies in `φ⁻¹ Ω`, the `s`-coordinate of `F ∘ φ` is
+`∑ₖ pₖ(x − y₀)` on `B(y₀, R)`, `pₖ` homogeneous harmonic, normally on smaller balls, and
+`pₖ(x − y₀)` is the `s`-coordinate of `D^k F(φ y₀)(φ(x − y₀), …)/k!`. Route: each coordinate, read
+on `ℝ^{n+1}`, is harmonic and expands in spherical harmonics on the whole ball
 (`exists_hasSum_homogeneousHarmonic_ball`); on each ray both expansions are power series in one
 variable with the same sums near `0` (`eq_of_eventually_hasSum_pow_mul`). -/
-theorem hasSum_ckTaylorTerm_of_closedBall_subset (hn : 1 ≤ n)
+theorem exists_homogeneousHarmonic_eq_ckTaylorTerm (hn : 1 ≤ n)
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
     (hΩ : IsOpen Ω) (hF : SmoothCKMonogenicOnNhd F Ω) {y₀ : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
-    (hR : 0 < R) (hB : closedBall y₀ R ⊆ ckSpaceEquiv n ⁻¹' Ω) {x : EuclideanSpace ℝ (Fin (n + 1))}
-    (hx : x ∈ ball y₀ R) :
-    HasSum (fun k => ((k.factorial : ℝ))⁻¹ •
-        ckCoordinates (ckTaylorTerm F (ckSpaceEquiv n y₀) k) (ckSpaceEquiv n (x - y₀)))
-      (ckCoordinates F (ckSpaceEquiv n x)) := by
+    (hR : 0 < R) (hB : closedBall y₀ R ⊆ ckSpaceEquiv n ⁻¹' Ω) (s : Finset (Fin n)) :
+    ∃ p : ℕ → MvPolynomial (Fin (n + 1)) ℝ,
+      (∀ x ∈ ball y₀ R, HasSum (fun k => MvPolynomial.eval (euclideanSpaceEquiv (n + 1) (x - y₀))
+        (p k)) (ckCoordinates F (ckSpaceEquiv n x) s)) ∧
+      (∀ x ∈ ball y₀ R, ∀ k, MvPolynomial.eval (euclideanSpaceEquiv (n + 1) (x - y₀)) (p k) =
+        ((k.factorial : ℝ))⁻¹ *
+          ckCoordinates (ckTaylorTerm F (ckSpaceEquiv n y₀) k) (ckSpaceEquiv n (x - y₀)) s) ∧
+      ∀ ρ < R, ∃ C : ℕ → ℝ, Summable C ∧ ∀ k, ∀ x ∈ closedBall y₀ ρ,
+        |MvPolynomial.eval (euclideanSpaceEquiv (n + 1) (x - y₀)) (p k)| ≤ C k := by
   set φ := ckSpaceEquiv n
   have hn' : 2 ≤ n + 1 := by omega
   have hH := harmonicOnNhd_ckCoordinates_comp hΩ hF
   have hT := eventually_hasSum_ckTaylorTerm hn hΩ hF (hB (mem_closedBall_self hR.le))
-  refine Pi.hasSum.2 fun s => ?_
   set u : EuclideanSpace ℝ (Fin (n + 1)) → ℝ := fun y => ckCoordinates F (φ y) s
   have hu : InnerProductSpace.HarmonicOnNhd u (ball y₀ R) := fun y hy =>
     (hH y (hB (ball_subset_closedBall hy))).comp_CLM (ContinuousLinearMap.proj s)
   have hc : ContinuousOn u (closedBall y₀ R) := fun y hy =>
     ((continuous_apply s).continuousAt.comp (hH y (hB hy)).1.continuousAt).continuousWithinAt
-  obtain ⟨p, hp, hsum, -⟩ := exists_hasSum_homogeneousHarmonic_ball hn' hR hc hu
+  obtain ⟨p, hp, hsum, hbd, -⟩ := exists_hasSum_homogeneousHarmonic_ball hn' hR hc hu
+  refine ⟨p, hsum, fun x hx => ?_, hbd⟩
   set T : ℕ → ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n := ckTaylorTerm F (φ y₀)
   set a : ℕ → ℝ := fun k => MvPolynomial.eval (euclideanSpaceEquiv (n + 1) (x - y₀)) (p k)
   set b : ℕ → ℝ := fun k => ((k.factorial : ℝ))⁻¹ * ckCoordinates (T k) (φ (x - y₀)) s
@@ -257,10 +264,24 @@ theorem hasSum_ckTaylorTerm_of_closedBall_subset (hn : 1 ≤ n)
       refine h.congr_fun fun k => ?_
       simp only [b, Pi.smul_apply, smul_eq_mul, hray]
       ring
-  have h := hsum x hx
-  rw [show (fun k => MvPolynomial.eval (euclideanSpaceEquiv (n + 1) (x - y₀)) (p k)) = a from rfl,
-    hab] at h
-  exact h.congr_fun fun k => by simp [b]
+  exact fun k => congrFun hab k
+
+/-- **The Taylor series of a monogenic function of `(x₀, x)` converges on every ball in its
+domain**, `n ≥ 1`: with `φ : ℝ^{n+1} ≃ ℝ × ℝⁿ`, if `B̄(y₀, R)` lies in `φ⁻¹ Ω`, then
+`F(φ x) = ∑ₖ D^k F(φ y₀)(φ(x − y₀), …)/k!` for `x ∈ B(y₀, R)`, in coordinates
+(`exists_homogeneousHarmonic_eq_ckTaylorTerm`). -/
+theorem hasSum_ckTaylorTerm_of_closedBall_subset (hn : 1 ≤ n)
+    {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
+    (hΩ : IsOpen Ω) (hF : SmoothCKMonogenicOnNhd F Ω) {y₀ : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
+    (hR : 0 < R) (hB : closedBall y₀ R ⊆ ckSpaceEquiv n ⁻¹' Ω) {x : EuclideanSpace ℝ (Fin (n + 1))}
+    (hx : x ∈ ball y₀ R) :
+    HasSum (fun k => ((k.factorial : ℝ))⁻¹ •
+        ckCoordinates (ckTaylorTerm F (ckSpaceEquiv n y₀) k) (ckSpaceEquiv n (x - y₀)))
+      (ckCoordinates F (ckSpaceEquiv n x)) := by
+  refine Pi.hasSum.2 fun s => ?_
+  obtain ⟨p, hsum, heq, -⟩ := exists_homogeneousHarmonic_eq_ckTaylorTerm hn hΩ hF hR hB s
+  refine (hsum x hx).congr_fun fun k => ?_
+  rw [heq x hx k, Pi.smul_apply, smul_eq_mul]
 
 /-- **On the largest ball**: `B(y₀, R) ⊆ φ⁻¹ Ω` suffices, `n ≥ 1`. -/
 theorem hasSum_ckTaylorTerm_of_ball_subset (hn : 1 ≤ n)
@@ -277,5 +298,63 @@ theorem hasSum_ckTaylorTerm_of_ball_subset (hn : 1 ≤ n)
     ((closedBall_subset_ball (by linarith)).trans hB) ?_
   rw [mem_ball]
   linarith
+
+/-- **The Taylor series of a monogenic function of `(x₀, x)` converges normally on smaller balls**,
+`n ≥ 1`: if `B(y₀, R) ⊆ φ⁻¹ Ω` and `ρ < R`, the terms `D^k F(φ y₀)(φ(x − y₀), …)/k!` are bounded
+on `B̄(y₀, ρ)` by a summable sequence. -/
+theorem exists_summable_norm_ckTaylorTerm_le (hn : 1 ≤ n)
+    {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
+    (hΩ : IsOpen Ω) (hF : SmoothCKMonogenicOnNhd F Ω) {y₀ : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
+    (hB : ball y₀ R ⊆ ckSpaceEquiv n ⁻¹' Ω) {ρ : ℝ} (hρ : ρ < R) :
+    ∃ C : ℕ → ℝ, Summable C ∧ ∀ k, ∀ x ∈ closedBall y₀ ρ, ‖((k.factorial : ℝ))⁻¹ •
+        ckCoordinates (ckTaylorTerm F (ckSpaceEquiv n y₀) k) (ckSpaceEquiv n (x - y₀))‖ ≤ C k := by
+  rcases lt_or_ge ρ 0 with hρ0 | hρ0
+  · refine ⟨0, summable_zero, fun k x hx => ?_⟩
+    exact absurd (dist_nonneg.trans (mem_closedBall.1 hx)) (not_le.2 hρ0)
+  have hR' : 0 < (ρ + R) / 2 := by linarith
+  have hB' : closedBall y₀ ((ρ + R) / 2) ⊆ ckSpaceEquiv n ⁻¹' Ω :=
+    (closedBall_subset_ball (by linarith)).trans hB
+  choose p hsum heq hbd using fun s => exists_homogeneousHarmonic_eq_ckTaylorTerm hn hΩ hF hR' hB' s
+  choose C hC hCb using fun s => hbd s ρ (by linarith)
+  refine ⟨fun k => ∑ s, C s k, summable_sum fun s _ => hC s, fun k x hx => ?_⟩
+  have hxR : x ∈ ball y₀ ((ρ + R) / 2) := closedBall_subset_ball (by linarith) hx
+  have h0 : ∀ s, 0 ≤ C s k := fun s => (abs_nonneg _).trans (hCb s k x hx)
+  refine (pi_norm_le_iff_of_nonneg (Finset.sum_nonneg fun s _ => h0 s)).2 fun s => ?_
+  rw [Pi.smul_apply, smul_eq_mul, Real.norm_eq_abs, ← heq s x hxR k]
+  exact (hCb s k x hx).trans (Finset.single_le_sum (fun s _ => h0 s) (Finset.mem_univ s))
+
+/-- **The Taylor series of a monogenic function of `(x₀, x)` converges locally uniformly on every
+ball in its domain**, `n ≥ 1` [BDS84, Theorem 1, p. 59]: its partial sums converge to `F ∘ φ`
+uniformly on each compact subset of `B(y₀, R) ⊆ φ⁻¹ Ω`, in coordinates. -/
+theorem tendstoLocallyUniformlyOn_ckTaylorTerm (hn : 1 ≤ n)
+    {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
+    (hΩ : IsOpen Ω) (hF : SmoothCKMonogenicOnNhd F Ω) {y₀ : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
+    (hB : ball y₀ R ⊆ ckSpaceEquiv n ⁻¹' Ω) :
+    TendstoLocallyUniformlyOn (fun N x => ∑ k ∈ Finset.range N, ((k.factorial : ℝ))⁻¹ •
+        ckCoordinates (ckTaylorTerm F (ckSpaceEquiv n y₀) k) (ckSpaceEquiv n (x - y₀)))
+      (fun x => ckCoordinates F (ckSpaceEquiv n x)) atTop (ball y₀ R) := by
+  refine (tendstoLocallyUniformlyOn_iff_forall_isCompact isOpen_ball).2 fun K hK hKc => ?_
+  obtain ⟨ρ, hρ, hKρ⟩ := exists_lt_subset_ball hKc.isClosed hK
+  obtain ⟨C, hC, hCb⟩ := exists_summable_norm_ckTaylorTerm_le hn hΩ hF hB hρ
+  refine ((tendstoUniformlyOn_tsum_nat hC fun k x hx =>
+    hCb k x (ball_subset_closedBall hx)).congr_right fun x hx => ?_).mono hKρ
+  exact (hasSum_ckTaylorTerm_of_ball_subset hn hΩ hF hB (ball_subset_ball hρ.le hx)).tsum_eq
+
+/-- **The Taylor series of an entire monogenic function of `(x₀, x)` converges locally uniformly**,
+`n ≥ 1` [BDS84, Theorem 1, p. 59]: every ball about the origin is in the domain. -/
+theorem tendstoLocallyUniformly_ckTaylorTerm_of_entire (hn : 1 ≤ n)
+    {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} (hF : SmoothCKMonogenicOnNhd F Set.univ) :
+    TendstoLocallyUniformly (fun N (x : EuclideanSpace ℝ (Fin (n + 1))) =>
+        ∑ k ∈ Finset.range N, ((k.factorial : ℝ))⁻¹ •
+          ckCoordinates (ckTaylorTerm F 0 k) (ckSpaceEquiv n x))
+      (fun x => ckCoordinates F (ckSpaceEquiv n x)) atTop := by
+  rw [← tendstoLocallyUniformlyOn_univ]
+  intro u hu x _
+  have h := tendstoLocallyUniformlyOn_ckTaylorTerm hn isOpen_univ hF (y₀ := 0)
+    (R := ‖x‖ + 1) (by simp)
+  simp only [map_zero, sub_zero] at h
+  obtain ⟨t, ht, hev⟩ := h u hu x (mem_ball_zero_iff.2 (by linarith))
+  rw [isOpen_ball.nhdsWithin_eq (mem_ball_zero_iff.2 (by linarith))] at ht
+  exact ⟨t, by rw [nhdsWithin_univ]; exact ht, hev⟩
 
 end CliffordAnalysis

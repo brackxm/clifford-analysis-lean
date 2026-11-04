@@ -84,6 +84,8 @@ open scoped Nat
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 local notation "𝕄" => cliffordMulCoord (n + 1)

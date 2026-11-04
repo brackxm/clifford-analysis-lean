@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.DerivativeConvergence
-public import CliffordAnalysis.Analysis.TaylorPolynomial
+public import ClassicalAnalysis.TaylorPolynomial
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
 /-!
@@ -40,6 +40,8 @@ open MeasureTheory Filter Topology Metric InnerProductSpace
 open scoped ContDiff
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

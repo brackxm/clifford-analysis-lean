@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Polyaxial.Block.BlockRadialCompat
 public import CliffordAnalysis.Polyaxial.Block.BlockRadialSlice
-public import CliffordAnalysis.Spherical.Polyaxial.SeparatelyMonogenicBasis
 
 /-!
 # The iterated Jacobi factors are a basis of the radial factors
@@ -337,30 +336,6 @@ def polyIteratedBasis (hN : 0 < N) (a k : Fin (N + 1) → ℕ) (c : ℕ)
       (polyRadialFactors (fun i : Fin N => a i.succ + 1) (fun i => k i.succ) t)) :
     Module.Basis (Σ t, ι t) ℝ (polyRadialFactors (fun j => a j + 1) k c) :=
   (Pi.basis b).map (polyIteratedEquiv hN a k c hP₀ hP₀0 hk')
-
-/-- The basis vector at `(t, ν)` is the iterated factor of `b_{t,ν}`. -/
-theorem polyIteratedBasis_apply (hN : 0 < N) (a k : Fin (N + 1) → ℕ) (c : ℕ)
-    {P₀ : CliffordPolynomial (polyDim fun j => a j + 1)}
-    (hP₀ : P₀ ∈ blockMonogenicSubmodule (polyBlock fun j => a j + 1) k) (hP₀0 : P₀ ≠ 0)
-    (hk' : Module.finrank ℝ (polySepMonogenicSubmodule (fun j : Fin N => a j.succ + 1)
-      (fun i => k i.succ)) ≠ 0)
-    {ι : Fin (c + 1) → Type*}
-    (b : (t : Fin (c + 1)) → Module.Basis (ι t) ℝ
-      (polyRadialFactors (fun i : Fin N => a i.succ + 1) (fun i => k i.succ) t))
-    (p : Σ t, ι t) :
-    (polyIteratedBasis hN a k c hP₀ hP₀0 hk' b p : Nat.antidiagonalTuple (N + 1) c → ℝ) =
-      polyIteratedVec (fun j => a j + 1) k p.1 (b p.1 p.2) := by
-  classical
-  simp only [polyIteratedBasis, Module.Basis.map_apply, Pi.basis_apply]
-  change polyIteratedMap (fun j => a j + 1) k c (Pi.single p.1 (b p.1 p.2)) = _
-  simp only [polyIteratedMap, LinearMap.coe_mk, AddHom.coe_mk]
-  rw [Finset.sum_eq_single p.1]
-  · simp
-  · intro t _ ht
-    rw [Pi.single_eq_of_ne ht]
-    simp
-  · intro h
-    exact absurd (Finset.mem_univ _) h
 
 end Basis
 

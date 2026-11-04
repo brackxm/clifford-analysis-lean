@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.LocalL1Convergence
-public import CliffordAnalysis.Spherical.HilbertSum
 public import CliffordAnalysis.Harmonic.MonogenicSpace
 
 /-!

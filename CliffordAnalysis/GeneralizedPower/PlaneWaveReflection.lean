@@ -177,7 +177,7 @@ theorem planeWaveHom_zpow_neg_one_mul_eq_neg_ckCauchyKernel (ω : unitSphere 1)
     rw [planeWaveCoord_apply]
     simp [u]
   have hN : normSq (planeWaveCoord ω p) = ckSqNorm p := by
-    rw [hz, normSq_add_mul_I, ckSqNorm, euclideanSqNorm]
+    rw [hz, normSq_add_mul_I, ckSqNorm]
     simp [euclideanNormSq, mul_pow, hu]
     ring
   rw [hw, zpow_neg_one, planeWaveHom_apply, inv_re, inv_im, hN, ckCauchyKernel_eq_smul_conj,

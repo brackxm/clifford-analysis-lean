@@ -8,9 +8,7 @@ module
 public import CliffordAnalysis.Hardy.Boundary
 public import CliffordAnalysis.GeneralizedTaylor.EigenTaylor
 public import CliffordAnalysis.Spherical.Polyaxial.BiSphereSupBound
-public import CliffordAnalysis.Harmonic.SphericalExpansion
 public import CliffordAnalysis.Harmonic.SphericalMonogenicSeries
-public import CliffordAnalysis.Harmonic.DerivativeConvergence
 
 /-!
 # The polyaxial expansion of a monogenic function on a ball

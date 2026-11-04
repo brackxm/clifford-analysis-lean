@@ -7,8 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Scalar.PseudoHarmonicFischer
-public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.RingTheory.Flat.Equalizer
 
 /-!

@@ -7,8 +7,6 @@ module
 
 public import CliffordAnalysis.Spherical.Spin.PinSurjective
 public import CliffordAnalysis.Spherical.Spin.SpinThree
-public import CliffordAnalysis.Euclidean.QuaternionMatrix
-public import Mathlib.RingTheory.Artinian.Module
 
 /-!
 # `Spin(4) ≅ Sp(1) × Sp(1) ≅ Spin(3) × Spin(3)`
@@ -46,6 +44,8 @@ noncomputable section
 open CliffordAlgebra
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

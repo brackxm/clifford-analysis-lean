@@ -7,7 +7,6 @@ module
 public import Mathlib.LinearAlgebra.CliffordAlgebra.EvenEquiv
 public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import CliffordAnalysis.CKSmooth.Harmonic
 public import CliffordAnalysis.CK.HomogeneousDimension
 

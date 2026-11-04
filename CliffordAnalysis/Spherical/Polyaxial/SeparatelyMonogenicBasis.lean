@@ -74,6 +74,8 @@ open Finset
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {a b : ℕ}
 
 /-! ### The pieces `x₁^{ε₁} x₂^{ε₂} r₁^{2i} r₂^{2j} f` -/

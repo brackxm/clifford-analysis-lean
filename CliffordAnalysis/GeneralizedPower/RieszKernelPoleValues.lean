@@ -7,7 +7,7 @@ module
 
 public import CliffordAnalysis.Harmonic.Riesz.RieszSymbolPoles
 public import CliffordAnalysis.GeneralizedPower.IntegralPoles
-public import CliffordAnalysis.Analysis.SimplePoleCircleAverage
+public import ClassicalAnalysis.SimplePoleCircleAverage
 
 /-!
 # The Riesz kernel `R^{(α)}` through its singularities
@@ -51,6 +51,8 @@ noncomputable section
 open Set Filter Topology Metric Real TensorProduct
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-- **The residues of `E(α) Γ((α + c)/2)` and its constant Laurent coefficient**: for `E` entire
 and `α₀ = −c − 2k`, `(α − α₀) E(α) Γ((α + c)/2) → 2 E(α₀) (−1)^k/k!`, and

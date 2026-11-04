@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.FunctionTheory.DiracSolvabilityOpen
 public import CliffordAnalysis.Harmonic.Meromorphic
-public import CliffordAnalysis.Harmonic.HarmonicRegularity
 
 /-!
 # The classical Mittag-Leffler theorem as a corollary of the cocycle form

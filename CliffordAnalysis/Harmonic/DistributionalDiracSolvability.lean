@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.DiracSolvabilityGrowth
-public import CliffordAnalysis.Distribution.Dirac
 
 /-!
 # `D S = T` for distributions given as derivatives of functions

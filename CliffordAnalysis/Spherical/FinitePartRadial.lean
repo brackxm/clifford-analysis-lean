@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Analysis.FinitePart
+public import ClassicalAnalysis.FinitePart
 public import CliffordAnalysis.Spherical.SphereIntegralRadialTaylor
 
 /-!
@@ -28,7 +28,7 @@ support:
   `hasCompactSupport_sphereIntegralRadial`, `hasCompactSupport_sphereIntegralRadialCoord` — the
   means are test functions on the real line;
 * `radialFinitePart`, `radialFinitePartCoord` — `T_s` and the coordinates of `U_s`, the finite part
-  `Fp r₊^{s+m−1}` (`Analysis/FinitePart.lean`) applied to the means;
+  `Fp r₊^{s+m−1}` (`ClassicalAnalysis/FinitePart.lean`) applied to the means;
 * `radialFinitePart_eq_integral`, `radialFinitePartCoord_eq_integral` — **for `s > −m` they are the
   locally integrable functions** `|x|^s` and `ω|x|^s`: `⟨T_s, φ⟩ = ∫ |y|^s φ(y) dy` and
   `⟨U_s, φ⟩_i = ∫ (yᵢ/|y|) |y|^s φ(y) dy`, by polar integration [BDKS05, §4];
@@ -36,7 +36,7 @@ support:
   higher-dimensional signum;
 * `ofReal_finitePart_eq_halfLinePowerCont` — **the finite part is the analytic continuation**: in
   every strip `Fp x₊^μ` is the continuation `F_N(μ + 1)` of `μ ↦ ∫₀^∞ x^μ φ` of
-  `Analysis/HalfLinePowerResidues.lean` [DSS92, III.5.2], the two subtractions differing by
+  `ClassicalAnalysis/HalfLinePowerResidues.lean` [DSS92, III.5.2], the two subtractions differing by
   `∑_{k≤N} φ^{(k)}(0)/k! · 1/(μ + 1 + k)`;
 * `ofReal_radialFinitePart_eq_radialPowerCont` — so `T_s` is, in every strip, the continuation of
   `⟨ρ^s, φ⟩` of `Spherical/RadialPowerResidues.lean`.
@@ -52,6 +52,8 @@ open Set Filter Topology MeasureTheory
 open scoped ContDiff
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-! ## The strip index -/
 
@@ -76,7 +78,7 @@ theorem finitePartIndex_of_lt {μ : ℝ} (h : -1 < μ) : finitePartIndex μ = 0 
 
 /-- **The finite part is the continuation of `∫₀^∞ x^μ g`** [BDKS05, §1; DSS92, III.5.2]: for
 `−N − 1 < μ < −N` (or `N = 0`, `μ > −1`), `Fp x₊^μ` applied to `g` is `F_N(μ + 1)`, the
-continuation `mellin R_N + ∑_{k≤N} c_k/(s + k)` of `Analysis/HalfLinePowerResidues.lean`. The
+continuation `mellin R_N + ∑_{k≤N} c_k/(s + k)` of `ClassicalAnalysis/HalfLinePowerResidues.lean`. The
 finite part subtracts `∑_{k<N} c_k xᵏ` on `(0, ∞)`, the continuation `∑_{k≤N} c_k xᵏ` on `(0, 1]`;
 the difference integrates to `c_N/(μ + N + 1) + ∑_{k<N} c_k/(μ + k + 1)`. -/
 theorem ofReal_finitePart_eq_halfLinePowerCont {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g)
@@ -240,14 +242,6 @@ theorem pow_sub_one_mul_rpow {r : ℝ} (hr : 0 < r) (hm : 0 < m) (s : ℝ) :
   push_cast
   ring
 
-/-- `|yᵢ| ≤ |y|`. -/
-theorem abs_coord_le_euclideanNorm (y : EuclideanPoint m) (i : Fin m) :
-    |y i| ≤ euclideanNorm y :=
-  show |y i| ≤ Real.sqrt (euclideanNormSq y) from Real.abs_le_sqrt (by
-    unfold euclideanNormSq
-    exact Finset.single_le_sum (s := Finset.univ) (f := fun j : Fin m => y j ^ 2)
-      (fun j _ => sq_nonneg (y j)) (Finset.mem_univ i))
-
 variable (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ) (hcs : HasCompactSupport φ)
 include hm hφ hcs
 
@@ -287,7 +281,7 @@ theorem radialFinitePartCoord_eq_integral (i : Fin m) {s : ℝ} (hs : -(m : ℝ)
       refine mul_le_of_le_one_left (norm_nonneg _) ?_
       have h0 : 0 ≤ euclideanNorm y := Real.sqrt_nonneg _
       rw [Real.norm_eq_abs, abs_div, abs_of_nonneg h0]
-      exact div_le_one_of_le₀ (abs_coord_le_euclideanNorm y i) h0
+      exact div_le_one_of_le₀ (abs_apply_le_euclideanNorm y i) h0
   rw [integral_eq_integral_Ioi_integral_unitSphere hm hint, radialFinitePartCoord,
     finitePartIndex_of_lt (by linarith), finitePart]
   refine setIntegral_congr_fun measurableSet_Ioi fun r hr => ?_

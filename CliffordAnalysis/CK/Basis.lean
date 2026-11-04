@@ -44,23 +44,4 @@ theorem ckMonogenicMonomialBasis_apply
   rw [ckMonogenicMonomialBasis, ckExtensionBasis_apply,
     cliffordPolynomialMonomialBasis_apply]
 
-/-- The scalar-coordinate part of the explicit CK basis is obtained by
-extending the corresponding scalar monomial. -/
-theorem ckMonogenicMonomialBasis_empty_apply
-    {n : ℕ} (a : Fin n →₀ ℕ) :
-    (ckMonogenicMonomialBasis n (∅, a)).1 =
-      ckExtension
-        (CliffordPolynomial.tmul 1 (MvPolynomial.monomial a 1)) := by
-  rw [ckMonogenicMonomialBasis_apply, euclideanCliffordBasis_empty]
-
-/-- Boundary evaluation of an explicit CK basis vector recovers its concrete
-Clifford-monomial boundary vector. -/
-theorem ckBoundaryEval_ckMonogenicMonomialBasis
-    {n : ℕ} (s : Finset (Fin n)) (a : Fin n →₀ ℕ) :
-    ckBoundaryEval (ckMonogenicMonomialBasis n (s, a)).1 =
-      CliffordPolynomial.tmul
-        (euclideanCliffordBasis n s)
-        (MvPolynomial.monomial a 1) := by
-  rw [ckMonogenicMonomialBasis_apply, ckBoundaryEval_ckExtension]
-
 end CliffordAnalysis

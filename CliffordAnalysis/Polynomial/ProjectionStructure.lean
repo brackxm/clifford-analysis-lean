@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.ProjectionFormula
-public import Mathlib.LinearAlgebra.Projection
 
 /-!
 # Image and kernel structure of the homogeneous monogenic projection

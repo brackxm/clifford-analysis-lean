@@ -5,9 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import Mathlib.Analysis.Analytic.IteratedFDeriv
-public import Mathlib.Data.Nat.Choose.Sum
-public import Mathlib.Logic.Equiv.Fin.Rotate
 public import CliffordAnalysis.Harmonic.Polyaxial.SeparatelyMonogenicCauchy
 
 /-!

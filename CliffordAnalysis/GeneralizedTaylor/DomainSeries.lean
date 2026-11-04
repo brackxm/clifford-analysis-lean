@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.GeneralizedTaylor.InvariantDomain
 public import CliffordAnalysis.GeneralizedTaylor.SphereSupBound
-public import CliffordAnalysis.Polyaxial.Expansion
 public import Mathlib.Analysis.PSeries
 
 /-!

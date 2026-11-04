@@ -69,6 +69,8 @@ open MeasureTheory
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-- The coordinate polynomials of a homogeneous Clifford polynomial are homogeneous of the same

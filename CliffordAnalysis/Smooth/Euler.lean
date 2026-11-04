@@ -21,6 +21,9 @@ The polynomial layer has `E = ∑ xᵢ ∂ᵢ`, `DX + XD = −2E − n`, `[E, X]
   (`smoothEuler_smoothPosition`) wherever `f` is differentiable;
 * `E(D f) = D(E f) − D f` for `C²` `f` (`smoothEuler_smoothDirac_of_cliffordContDiff`), which needs
   the symmetry of second derivatives;
+* `D` and `E` preserve smoothness (`CliffordSmooth.smoothDirac`, `CliffordSmooth.smoothEuler`),
+  and `E` is additive and odd at points of differentiability (`smoothEuler_add_apply`,
+  `smoothEuler_neg_apply`);
 * **Euler's identity** `E f(x) = λ f(x)` for `f` differentiable at `x` and positively
   homogeneous of real degree `λ` along the ray through `x` (`smoothEuler_eq_smul_of_homogeneous`)
   — the step the polynomial layer gets for free from `MvPolynomial.IsHomogeneous`, here for any
@@ -296,6 +299,41 @@ theorem smoothEuler_smoothDirac {f : EuclideanPoint n → EuclideanCliffordAlgeb
     (hf : CliffordSmooth f) (x : EuclideanPoint n) :
     smoothEuler (smoothDirac f) x = smoothDirac (smoothEuler f) x - smoothDirac f x :=
   smoothEuler_smoothDirac_of_cliffordContDiff (hf.cliffordContDiff 2) x
+
+/-- `D` preserves smoothness. -/
+theorem CliffordSmooth.smoothDirac {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hf : CliffordSmooth f) : CliffordSmooth (CliffordAnalysis.smoothDirac f) :=
+  CliffordSmooth.sum Finset.univ fun i _ => (hf.smoothPartial i).clifford_smul _
+
+/-- `E` preserves smoothness. -/
+theorem CliffordSmooth.smoothEuler {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hf : CliffordSmooth f) : CliffordSmooth (CliffordAnalysis.smoothEuler f) := by
+  have h : ∀ k : ℕ, CliffordContDiff k (CliffordAnalysis.smoothEuler f) := fun k =>
+    (hf.cliffordContDiff (k + 1)).smoothEuler
+  exact contDiff_infty.2 fun k => h k
+
+/-- `E` is additive at points of differentiability. -/
+theorem smoothEuler_add_apply {f g : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {x : EuclideanPoint n} (hf : DifferentiableAt ℝ (cliffordCoordinates f) x)
+    (hg : DifferentiableAt ℝ (cliffordCoordinates g) x) :
+    smoothEuler (fun y => f y + g y) x = smoothEuler f x + smoothEuler g x := by
+  have hfg : DifferentiableAt ℝ (cliffordCoordinates fun y => f y + g y) x := by
+    rw [cliffordCoordinates_add]; exact hf.add hg
+  apply (euclideanCliffordCoordinateEquiv n).injective
+  rw [cliffordCoordinates_smoothEuler_apply hfg, map_add, cliffordCoordinates_smoothEuler_apply hf,
+    cliffordCoordinates_smoothEuler_apply hg, cliffordCoordinates_add, fderiv_add hf hg]
+  rfl
+
+/-- `E` commutes with negation at points of differentiability. -/
+theorem smoothEuler_neg_apply {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {x : EuclideanPoint n} (hf : DifferentiableAt ℝ (cliffordCoordinates f) x) :
+    smoothEuler (fun y => -f y) x = -smoothEuler f x := by
+  have hn : DifferentiableAt ℝ (cliffordCoordinates fun y => -f y) x := by
+    rw [cliffordCoordinates_neg]; exact hf.neg
+  apply (euclideanCliffordCoordinateEquiv n).injective
+  rw [cliffordCoordinates_smoothEuler_apply hn, map_neg, cliffordCoordinates_smoothEuler_apply hf,
+    cliffordCoordinates_neg, fderiv_neg]
+  rfl
 
 /-! ### On an open set
 

@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.CKSmooth.AxialUniquenessDegree
 public import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
-public import CliffordAnalysis.Axial.FueterSceLocal
 
 /-!
 # Axial monogenic functions with Clifford-valued coefficients
@@ -85,11 +84,11 @@ theorem smoothCKDirac_smoothAxial_of_mem {U : Set (ℝ × ℝ)} (hU : IsOpen U) 
     (ha : ContDiffOn ℝ ∞ a U) (hb : ContDiffOn ℝ ∞ b U) {p : ℝ × EuclideanPoint n}
     (hp : p ∈ axialDomain n U) :
     smoothCKDirac (smoothAxial n a b) p =
-      (axialTimeDeriv a (p.1, euclideanSqNorm p.2) - n * b (p.1, euclideanSqNorm p.2) -
-          2 * euclideanSqNorm p.2 * axialRadialDeriv b (p.1, euclideanSqNorm p.2)) • 1 +
-        (axialTimeDeriv b (p.1, euclideanSqNorm p.2) +
-          2 * axialRadialDeriv a (p.1, euclideanSqNorm p.2)) • ιₙ p.2 := by
-  have hq : (p.1, euclideanSqNorm p.2) ∈ U := hp
+      (axialTimeDeriv a (p.1, euclideanNormSq p.2) - n * b (p.1, euclideanNormSq p.2) -
+          2 * euclideanNormSq p.2 * axialRadialDeriv b (p.1, euclideanNormSq p.2)) • 1 +
+        (axialTimeDeriv b (p.1, euclideanNormSq p.2) +
+          2 * axialRadialDeriv a (p.1, euclideanNormSq p.2)) • ιₙ p.2 := by
+  have hq : (p.1, euclideanNormSq p.2) ∈ U := hp
   obtain ⟨a', ha', haa'⟩ := exists_contDiff_eventuallyEq_of_contDiffOn ha hU hq
   obtain ⟨b', hb', hbb'⟩ := exists_contDiff_eventuallyEq_of_contDiffOn hb hU hq
   rw [smoothCKDirac_congr_of_eventuallyEq (smoothAxial_eventuallyEq haa' hbb'),
@@ -140,8 +139,8 @@ theorem axialCauchyRiemann_of_smoothCKMonogenicOnNhd_sum (hn : 1 ≤ n) {U : Set
   have hDom : IsOpen (axialDomain n U) := isOpen_axialDomain hU
   -- at a point of the domain, `(∂₀ + D) F = α + x β`
   have hval : ∀ p ∈ axialDomain n U,
-      (∑ S, V₁ S (p.1, euclideanSqNorm p.2) • euclideanCliffordBasis n S) +
-        ιₙ p.2 * (∑ S, V₂ S (p.1, euclideanSqNorm p.2) • euclideanCliffordBasis n S) = 0 := by
+      (∑ S, V₁ S (p.1, euclideanNormSq p.2) • euclideanCliffordBasis n S) +
+        ιₙ p.2 * (∑ S, V₂ S (p.1, euclideanNormSq p.2) • euclideanCliffordBasis n S) = 0 := by
     intro p hp
     have hd : ∀ S ∈ (Finset.univ : Finset (Finset (Fin n))),
         DifferentiableAt ℝ (ckCoordinates (smoothAxial n (a S) (b S))) p := fun S _ =>
@@ -157,12 +156,12 @@ theorem axialCauchyRiemann_of_smoothCKMonogenicOnNhd_sum (hn : 1 ≤ n) {U : Set
     intro q hq hs S
     set e : EuclideanPoint n := Pi.single ⟨0, by omega⟩ 1
     set x : EuclideanPoint n := Real.sqrt q.2 • e
-    have hxsq : euclideanSqNorm x = q.2 := by
-      simp only [euclideanSqNorm, euclideanNormSq, x, e, Pi.smul_apply, smul_eq_mul]
+    have hxsq : euclideanNormSq x = q.2 := by
+      simp only [euclideanNormSq, x, e, Pi.smul_apply, smul_eq_mul]
       rw [Finset.sum_eq_single ⟨0, by omega⟩ (fun j _ hj => by simp [hj]) (by simp)]
       simp [Real.sq_sqrt hs.le]
-    have hxsq' : euclideanSqNorm (-x) = q.2 := by
-      rw [← hxsq]; simp [euclideanSqNorm, euclideanNormSq]
+    have hxsq' : euclideanNormSq (-x) = q.2 := by
+      rw [← hxsq]; simp [euclideanNormSq]
     have hp : (q.1, x) ∈ axialDomain n U := by rw [mem_axialDomain]; simpa [hxsq] using hq
     have hp' : (q.1, -x) ∈ axialDomain n U := by rw [mem_axialDomain]; simpa [hxsq'] using hq
     have h1 := hval _ hp
@@ -208,9 +207,9 @@ theorem eqOn_zero_of_sum_smoothAxial_axis (hn : 1 ≤ n) {U : Set (ℝ × ℝ)} 
     intro S
     rw [smoothCKMonogenicOnNhd_iff_of_isOpen hDom]
     refine ⟨contDiffOn_ckCoordinates_smoothAxial (ha S) (hb S), fun p hp => ?_⟩
-    have hq : (p.1, euclideanSqNorm p.2) ∈ U := hp
+    have hq : (p.1, euclideanNormSq p.2) ∈ U := hp
     obtain ⟨h1, h2⟩ := axialCauchyRiemann_of_smoothCKMonogenicOnNhd_sum hn hU ha hb hF hq
-      (by simp [euclideanSqNorm, euclideanNormSq]; positivity) S
+      (by simp [euclideanNormSq]; positivity) S
     rw [smoothCKDirac_smoothAxial_of_mem hU (ha S) (hb S) hp, Pi.zero_apply]
     simp only at h1 h2
     rw [h1, h2, zero_smul, zero_smul, add_zero]
@@ -220,7 +219,7 @@ theorem eqOn_zero_of_sum_smoothAxial_axis (hn : 1 ≤ n) {U : Set (ℝ × ℝ)} 
     have h := congrFun (congrArg (euclideanCliffordCoordinateEquiv n) (h0 t ht)) S
     have hs : ∀ S', smoothAxial n (a S') (b S') (t, 0) * euclideanCliffordBasis n S' =
         a S' (t, 0) • euclideanCliffordBasis n S' := fun S' => by
-      simp [smoothAxial, euclideanSqNorm, euclideanNormSq]
+      simp [smoothAxial, euclideanNormSq]
     simp only [hs] at h
     rw [euclideanCliffordCoordinateEquiv_sum_smul_basis, map_zero] at h
     exact h

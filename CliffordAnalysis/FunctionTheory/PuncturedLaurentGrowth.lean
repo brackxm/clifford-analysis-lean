@@ -51,6 +51,8 @@ open scoped Nat
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 /-- **Stirling's upper bound** `k! ≤ e √k (k/e)ᵏ`, `k ≥ 1`, as `(e/k)ᵏ ≤ e √k / k!`. -/
 theorem exp_one_div_pow_le {k : ℕ} (hk : 1 ≤ k) :
     (exp 1 / k) ^ k ≤ exp 1 * √k / k ! := by

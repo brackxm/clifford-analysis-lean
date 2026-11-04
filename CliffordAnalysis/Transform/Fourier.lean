@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.GeneralizedPower.PlaneWaveGlobal
 public import CliffordAnalysis.CKSmooth.Exponential
-public import Mathlib.Analysis.Analytic.OfScalars
 
 /-!
 # The generalized Fourier transform
@@ -321,13 +320,6 @@ theorem eq_cliffordFourier (hn : 1 ≤ n) {u : EuclideanPoint n → EuclideanCli
       rw [h0, cliffordFourier_zero_fst]) (mem_univ p)
 
 /-! ## The growth of `Fφ` -/
-
-/-- The norm of the product in coordinates. -/
-theorem norm_euclideanCliffordCoordinateEquiv_mul_le (a b : EuclideanCliffordAlgebra n) :
-    ‖𝔈 (a * b)‖ ≤ ‖cliffordMulCoord n‖ * ‖𝔈 a‖ * ‖𝔈 b‖ := by
-  rw [euclideanCliffordCoordinateEquiv_mul]
-  exact ((cliffordMulCoord n) (𝔈 a)).le_opNorm _ |>.trans
-    (mul_le_mul_of_nonneg_right ((cliffordMulCoord n).le_opNorm _) (norm_nonneg _))
 
 /-- A bound for the coordinates of `1` and of all `eⱼ`. -/
 def cliffordExpFactorBound (n : ℕ) : ℝ :=

@@ -7,7 +7,7 @@ module
 
 public import CliffordAnalysis.CK.ConjugateHarmonic
 public import CliffordAnalysis.CK.ProductLeibniz
-public import CliffordAnalysis.Algebra.PderivSurjective
+public import ClassicalAnalysis.Algebra.PderivSurjective
 public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
 /-!
@@ -43,6 +43,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 open MvPolynomial
 

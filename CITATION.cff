@@ -253,7 +253,18 @@ abstract: >-
   stated is proved, among them Helgason's converse for test functions in
   polar form, the irreducibility and inequivalence of the real harmonic
   polynomials under O(m), and the finite-part residues and principal value
-  of Brackx-De Knock-De Schepper-Sommen.
+  of Brackx-De Knock-De Schepper-Sommen. Since 0.2.0 the papers of Brackx
+  and coauthors from 1974 to 2004 are read in full and stated:
+  (k)-monogenic functions of a quaternion variable with their Cauchy
+  formula, Taylor and Laurent expansions, residues, the Mittag-Leffler and
+  removable singularity theorems and the exponential function; Hilbert
+  modules with reproducing kernel; biregular functions with their Cauchy
+  formula and the theorems of Liouville and Weierstrass; the Newtonian
+  potential of D^(k+1); the Poisson kernel of the ball from the Cauchy
+  kernels; and a spherical factorization of the Laplacian. The results not
+  yet proved are stated with sorry in a separate library outside the build
+  target, and the Clifford-free analysis is a library of its own,
+  ClassicalAnalysis.
   The build is machine-checked, warning-free, free of sorry and admit, and
   passes mathlib's environment linter with no findings. What is not
   claimed: the surface measure is mathlib's cone measure, not identified
@@ -284,8 +295,8 @@ keywords:
   - mathlib
   - formalized mathematics
   - interactive theorem proving
-version: 0.1.1
-date-released: 2026-11-02
+version: 0.2.0
+date-released: 2026-11-04
 doi: "10.5281/zenodo.22814355"
 license: Apache-2.0
 references:

@@ -6,8 +6,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.PoissonHarmonic
-public import CliffordAnalysis.Analysis.MaximumPrinciple
-public import CliffordAnalysis.Analysis.HarmonicConstructions
+public import ClassicalAnalysis.MaximumPrinciple
+public import ClassicalAnalysis.HarmonicConstructions
 
 /-!
 # Harmonic functions are Poisson integrals; the mean-value property
@@ -17,7 +17,7 @@ continuous on the closed ball is the Poisson integral of its boundary values
 (`eq_poissonIntegral_of_harmonicOnNhd`): the Dirichlet problem for continuous data has at most one
 solution, and `Harmonic/PoissonHarmonic.lean` gives one.  At the centre the kernel is `1`, so `u(0)`
 is the mean of `u` over the unit sphere (`eq_inv_mul_integral_of_harmonicOnNhd`).  Rescaling
-(`Analysis/HarmonicConstructions.lean`) and testing against continuous linear functionals give the
+(`ClassicalAnalysis/HarmonicConstructions.lean`) and testing against continuous linear functionals give the
 mean-value property on every ball, for values in any real Banach space
 (`eq_inv_smul_integral_of_harmonicOnNhd`).
 
@@ -27,7 +27,7 @@ mean-value property on every ball, for values in any real Banach space
 `|u(ρη) − u(η)| < δ/2` (uniform continuity of `u` on the compact closed ball) and
 `|P[u](ρη) − u(η)| < δ/2` (the uniform boundary values) for all `η ∈ S^{n−1}`.  Then `|w| < δ` on
 the sphere of radius `ρ`, so `|w| ≤ δ` in the ball of radius `ρ` by the weak maximum principle
-(`Analysis/MaximumPrinciple.lean`).  No divergence theorem is used.  The boundary estimate —
+(`ClassicalAnalysis/MaximumPrinciple.lean`).  No divergence theorem is used.  The boundary estimate —
 `|u − P[u]| ≤ δ` on the spheres about the centre of radius close to `R`, for `u` continuous up to the
 sphere (`eventually_abs_sub_poissonIntegral_le`) — is shared with the removable singularity and the
 converse of the mean-value property.
@@ -42,6 +42,8 @@ noncomputable section
 open MeasureTheory Filter Topology Metric InnerProductSpace
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 section PoissonRepresentation
 

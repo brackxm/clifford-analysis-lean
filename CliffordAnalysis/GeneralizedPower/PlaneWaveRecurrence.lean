@@ -136,13 +136,13 @@ theorem eq_zero_of_smul_innerGeneralizedPower_add_smul_outerGeneralizedPower (hn
   have hall := eqOn_of_smoothCKMonogenicOnNhd_of_eventuallyEq (by omega) hO
     (isPreconnected_axialDomain_generalizedPowerDomain hn) hF h0 (hUO hp₀) hev
   obtain ⟨x, hx0, hx⟩ := exists_ne_zero_cliffordPolynomialRealize_ne_zero (by omega) hM hM0
-  have hs : 0 < euclideanSqNorm x := by
-    rcases lt_or_eq_of_le (show 0 ≤ euclideanSqNorm x by
-      simp only [euclideanSqNorm, euclideanNormSq]; positivity) with h' | h'
+  have hs : 0 < euclideanNormSq x := by
+    rcases lt_or_eq_of_le (show 0 ≤ euclideanNormSq x by
+      simp only [euclideanNormSq]; positivity) with h' | h'
     · exact h'
     · exfalso
       refine hx0 (funext fun i => ?_)
-      have hsum : ∑ j, x j ^ 2 = 0 := by simpa [euclideanSqNorm, euclideanNormSq] using h'.symm
+      have hsum : ∑ j, x j ^ 2 = 0 := by simpa [euclideanNormSq] using h'.symm
       have := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg (x j))).1 hsum i
         (Finset.mem_univ i)
       simpa using this
@@ -151,24 +151,24 @@ theorem eq_zero_of_smul_innerGeneralizedPower_add_smul_outerGeneralizedPower (hn
   simp only [neg_smul, sub_neg_eq_add, zero_smul, innerGeneralizedPower_zero_fst,
     outerGeneralizedPower_zero_fst] at heq
   set u := cliffordPolynomialRealize n M x
-  set s := euclideanSqNorm x ^ (γ / 2)
-  set s' := euclideanSqNorm x ^ ((γ - 1) / 2)
+  set s := euclideanNormSq x ^ (γ / 2)
+  set s' := euclideanNormSq x ^ ((γ - 1) / 2)
   have hs1 : 0 < s := Real.rpow_pos_of_pos hs _
   have hs2 : 0 < s' := Real.rpow_pos_of_pos hs _
   -- `c₁ s u + c₂ s' x u = 0`
   have e1 : (c₁ * s) • u + (c₂ * s') • (ιₙ x * u) = 0 := by
     rw [mul_smul, mul_smul]; exact heq
-  have e2 : (c₁ * s) • (ιₙ x * u) - (c₂ * s' * euclideanSqNorm x) • u = 0 := by
+  have e2 : (c₁ * s) • (ιₙ x * u) - (c₂ * s' * euclideanNormSq x) • u = 0 := by
     have := congrArg (fun v => ιₙ x * v) e1
     simp only [mul_add, mul_smul_comm, ← mul_assoc, ι_mul_ι_self, smul_mul_assoc, one_mul,
       mul_zero, smul_smul] at this
     linear_combination (norm := module) this
-  have e3 : ((c₁ * s) ^ 2 + (c₂ * s') ^ 2 * euclideanSqNorm x) • u = 0 := by
+  have e3 : ((c₁ * s) ^ 2 + (c₂ * s') ^ 2 * euclideanNormSq x) • u = 0 := by
     linear_combination (norm := module) (c₁ * s) • e1 - (c₂ * s') • e2
-  have hc : (c₁ * s) ^ 2 + (c₂ * s') ^ 2 * euclideanSqNorm x = 0 :=
+  have hc : (c₁ * s) ^ 2 + (c₂ * s') ^ 2 * euclideanNormSq x = 0 :=
     (smul_eq_zero.1 e3).resolve_right hx
   have hc1 : c₁ * s = 0 := by nlinarith [sq_nonneg (c₁ * s), sq_nonneg (c₂ * s')]
-  have hc2 : (c₂ * s') ^ 2 * euclideanSqNorm x = 0 := by
+  have hc2 : (c₂ * s') ^ 2 * euclideanNormSq x = 0 := by
     nlinarith [sq_nonneg (c₁ * s), sq_nonneg (c₂ * s')]
   have hc2' : c₂ * s' = 0 :=
     pow_eq_zero_iff two_ne_zero |>.1 ((mul_eq_zero.1 hc2).resolve_right hs.ne')
@@ -194,8 +194,8 @@ theorem isOpen_generalizedPowerDomain_inter_pos :
 theorem nonempty_generalizedPowerDomain_inter_pos (hn : 1 ≤ n) :
     (axialDomain n generalizedPowerDomain ∩ {p : ℝ × EuclideanPoint n | 0 < p.1}).Nonempty := by
   set e : EuclideanPoint n := standardBasisVector ⟨0, by omega⟩
-  have he : euclideanSqNorm e = 1 := by
-    simp only [e, euclideanSqNorm, euclideanNormSq, standardBasisVector]
+  have he : euclideanNormSq e = 1 := by
+    simp only [e, euclideanNormSq, standardBasisVector]
     rw [Finset.sum_eq_single ⟨0, by omega⟩ (fun j _ hj => by simp [hj]) (by simp)]
     simp
   refine ⟨((1 : ℝ) / 2, e), mem_axialDomain_generalizedPowerDomain.2 ⟨by rw [he]; norm_num, ?_⟩,

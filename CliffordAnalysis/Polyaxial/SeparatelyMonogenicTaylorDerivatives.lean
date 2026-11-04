@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import CliffordAnalysis.Polyaxial.SeparatelyMonogenicTaylorCoefficients
 
 /-!

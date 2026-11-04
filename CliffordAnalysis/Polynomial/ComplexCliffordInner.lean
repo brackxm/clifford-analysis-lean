@@ -15,7 +15,7 @@ public import Mathlib.Basic.Complex.BigOperators
 [DSS92, I.3.3.1–I.3.3.2, pp. 86–87]: on `ℂ_n = ℂ ⊗ Cl_{0,n}` the bar-map `c ⊗ a ↦ c̄ ⊗ ā` and the
 inner product `(x, y) = [x̄ y]₀`, with `|x|² = ∑_A |x_A|²`. Here:
 
-* `scalarCoord_cliffordConj_mul_eq_sum_repr` — the real case `[ā b]₀ = ∑_S a_S b_S`, from the
+* `cliffordScalarCoord_cliffordConj_mul` — the real case `[ā b]₀ = ∑_S a_S b_S`, from the
   orthonormality of the monomials (`cliffordScalarCoord_cliffordConj_euclideanCliffordMonomial_mul`);
 * `complexCliffordCoord`, `complexCliffordConj` — the complex monomial coordinates `x_S` and the
   bar-map of `ℂ ⊗ Cl_{0,n}`;
@@ -38,22 +38,6 @@ open TensorProduct Complex
 namespace CliffordAnalysis
 
 variable (n : ℕ)
-
-/-- `[ā b]₀ = ∑_S a_S b_S` in the monomial coordinates of `Cl_{0,n}`. -/
-theorem scalarCoord_cliffordConj_mul_eq_sum_repr (a b : EuclideanCliffordAlgebra n) :
-    cliffordScalarCoord n (cliffordConj a * b) =
-      ∑ S : Finset (Fin n), (euclideanCliffordBasis n).repr a S *
-        (euclideanCliffordBasis n).repr b S := by
-  classical
-  have hexp : ∀ c : EuclideanCliffordAlgebra n,
-      c = ∑ S, (euclideanCliffordBasis n).repr c S • euclideanCliffordMonomial n S := by
-    intro c
-    conv_lhs => rw [← (euclideanCliffordBasis n).sum_repr c]
-    simp only [euclideanCliffordBasis_eq_monomial]
-  conv_lhs => rw [hexp a, hexp b]
-  simp only [map_sum, map_smul, Finset.sum_mul_sum, smul_mul_smul_comm,
-    cliffordScalarCoord_cliffordConj_euclideanCliffordMonomial_mul, smul_eq_mul, mul_ite, mul_one,
-    mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
 /-- The complex monomial coordinate `x_S` of `x ∈ ℂ ⊗ Cl_{0,n}`. -/
 def complexCliffordCoord (S : Finset (Fin n)) : ℂ ⊗[ℝ] EuclideanCliffordAlgebra n →ₗ[ℝ] ℂ :=
@@ -83,7 +67,7 @@ theorem complexCliffordCoord_empty_conj_mul (x y : ℂ ⊗[ℝ] EuclideanCliffor
     | add u v hu hv => simp only [map_add, mul_add, hu, hv, ← Finset.sum_add_distrib]
     | tmul d b =>
       rw [complexCliffordConj_tmul, Algebra.TensorProduct.tmul_mul_tmul, complexCliffordCoord_tmul]
-      have h := scalarCoord_cliffordConj_mul_eq_sum_repr n a b
+      have h := cliffordScalarCoord_cliffordConj_mul a b
       rw [cliffordScalarCoord] at h
       simp only [Module.Basis.coord_apply] at h
       rw [h]

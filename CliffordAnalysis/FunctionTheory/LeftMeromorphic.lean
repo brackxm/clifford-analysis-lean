@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.FunctionTheory.LaurentSingularPoints
 public import CliffordAnalysis.Harmonic.Meromorphic
-public import CliffordAnalysis.Harmonic.SphericalExpansion
 
 /-!
 # Left meromorphic and left entire functions, removable singularities

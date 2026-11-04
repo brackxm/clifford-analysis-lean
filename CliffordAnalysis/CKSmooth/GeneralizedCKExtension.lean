@@ -8,7 +8,6 @@ module
 public import CliffordAnalysis.CKSmooth.Harmonic
 public import CliffordAnalysis.Axial.AppellPolynomial
 public import CliffordAnalysis.Spherical.RadialIntegrability
-public import Mathlib.Analysis.Analytic.Basic
 
 /-!
 # The generalized CK extension of a power series
@@ -154,10 +153,6 @@ theorem appellCoeff_nonneg (k j : ℕ) : 0 ≤ appellCoeff n k j (k - j) := by
       unfold positionPowerDiracConstant; split_ifs <;> push_cast <;> linarith
   · exact le_rfl
 
-theorem abs_apply_le_euclideanNorm (x : EuclideanPoint n) (i : Fin n) : |x i| ≤ euclideanNorm x :=
-  Real.abs_le_sqrt (Finset.single_le_sum (f := fun j => x j ^ 2) (fun j _ => sq_nonneg (x j))
-    (Finset.mem_univ i))
-
 /-- `|x c| ≤ K |x| |c|` in coordinates. -/
 theorem exists_norm_ι_mul_le : ∃ K : ℝ, 1 ≤ K ∧ ∀ (x : EuclideanPoint n)
     (c : EuclideanCliffordAlgebra n),
@@ -202,7 +197,7 @@ theorem norm_ι_pow_mul_le {K : ℝ} (hK : 1 ≤ K)
     (x : EuclideanPoint n) (c : EuclideanCliffordAlgebra n) (b : ℕ) :
     ‖𝔈 (CliffordAlgebra.ι (euclideanQuadraticForm n) x ^ b * c)‖ ≤
       K * euclideanNorm x ^ b * ‖𝔈 c‖ := by
-  have hsq : euclideanSqNorm x = euclideanNorm x ^ 2 := (sq_euclideanNorm x).symm
+  have hsq : euclideanNormSq x = euclideanNorm x ^ 2 := (sq_euclideanNorm x).symm
   have hx0 := euclideanNorm_nonneg x
   rcases Nat.even_or_odd' b with ⟨j, rfl | rfl⟩
   · rw [ι_pow_even, smul_mul_assoc, one_mul, map_smul, norm_smul, Real.norm_eq_abs, hsq, abs_pow,

@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Scalar.FischerOperator
-public import CliffordAnalysis.Scalar.HarmonicDimension
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 
 /-!
@@ -288,13 +287,6 @@ theorem fischerMultiplePiece_sup_fischerKernelPiece {n k : ℕ} {p : MvPolynomia
       exists_fischer_decomposition hp hp0 ((mem_homogeneousSubmodule _ _).mp hf)
     exact Submodule.add_mem_sup (mem_fischerMultiplePiece.mpr ⟨q, hq, rfl⟩)
       (mem_fischerKernelPiece.mpr ⟨hh, hker⟩)
-
-/-- For `d < deg p`, every polynomial of degree `d` is `p(∂)`-harmonic. -/
-theorem fischerKernelPiece_eq_homogeneous_of_lt {n k d : ℕ} {p : MvPolynomial (Fin n) ℝ}
-    (hp : p.IsHomogeneous k) (hdk : d < k) :
-    fischerKernelPiece n p d = homogeneousSubmodule (Fin n) ℝ d :=
-  inf_eq_left.mpr fun _ hf =>
-    fischerOperator_eq_zero_of_lt hp ((mem_homogeneousSubmodule _ _).mp hf) hdk
 
 /-- **The scalar Fischer splitting is the case `p = |x|²`**: `ker |x|²(∂) = ker Δ`, so
 `P_{j+2} = |x|² P_j ⊕ H_{j+2}`. -/

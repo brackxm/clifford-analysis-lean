@@ -84,9 +84,9 @@ theorem neg_ckInversionMap_mem_generalizedPowerDomain {p : ℝ × EuclideanPoint
   obtain ⟨hs, h1⟩ := hp
   have hρ : 0 < ckSqNorm p := by unfold ckSqNorm; positivity
   have h2 : (-ckInversionMap p).2 = (ckSqNorm p)⁻¹ • p.2 := by simp [ckInversionMap, ckConjMap]
-  have hsq : euclideanSqNorm (-ckInversionMap p).2 = (ckSqNorm p)⁻¹ ^ 2 * euclideanSqNorm p.2 := by
+  have hsq : euclideanNormSq (-ckInversionMap p).2 = (ckSqNorm p)⁻¹ ^ 2 * euclideanNormSq p.2 := by
     rw [h2]
-    simp only [euclideanSqNorm, euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
+    simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
       ← Finset.mul_sum]
   have hfst : (-ckInversionMap p).1 = -((ckSqNorm p)⁻¹ * p.1) := by
     simp [ckInversionMap, ckConjMap]
@@ -106,7 +106,7 @@ theorem smoothCKMonogenicOnNhd_ckReflectedInversion
   have hp0 : p ≠ 0 := by
     rintro rfl
     have := (mem_axialDomain_generalizedPowerDomain.1 hp).1
-    simp [euclideanSqNorm, euclideanNormSq] at this
+    simp [euclideanNormSq] at this
   refine SmoothCKMonogenicAt.ckInversion hp0 ?_
   refine SmoothCKMonogenicAt.comp_neg ?_
   exact hf _ (neg_ckInversionMap_mem_generalizedPowerDomain hp)
@@ -114,26 +114,26 @@ theorem smoothCKMonogenicOnNhd_ckReflectedInversion
 /-! ## The boundary values -/
 
 theorem ckCauchyKernel_zero_fst (x : EuclideanPoint n) :
-    ckCauchyKernel n (0, x) = -(euclideanSqNorm x ^ (-((n : ℝ) + 1) / 2) • ιₙ x) := by
+    ckCauchyKernel n (0, x) = -(euclideanNormSq x ^ (-((n : ℝ) + 1) / 2) • ιₙ x) := by
   simp [ckCauchyKernel, smoothAxial, ckKernelA, ckKernelB]
 
 theorem neg_ckInversionMap_zero_fst (x : EuclideanPoint n) :
-    -ckInversionMap ((0, x) : ℝ × EuclideanPoint n) = (0, (euclideanSqNorm x)⁻¹ • x) := by
+    -ckInversionMap ((0, x) : ℝ × EuclideanPoint n) = (0, (euclideanNormSq x)⁻¹ • x) := by
   simp [ckInversionMap, ckConjMap, ckSqNorm]
 
 /-- The value of `J f` on `x₀ = 0`. -/
 theorem ckReflectedInversion_zero_fst (f : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n)
     (x : EuclideanPoint n) :
     ckInversion (fun q => f (-q)) (0, x) =
-      -(euclideanSqNorm x ^ (-((n : ℝ) + 1) / 2) • ιₙ x) * f (0, (euclideanSqNorm x)⁻¹ • x) := by
+      -(euclideanNormSq x ^ (-((n : ℝ) + 1) / 2) • ιₙ x) * f (0, (euclideanNormSq x)⁻¹ • x) := by
   simp only [ckInversion]
   rw [ckCauchyKernel_zero_fst, neg_ckInversionMap_zero_fst]
 
-theorem euclideanSqNorm_inv_smul {x : EuclideanPoint n} (hx : 0 < euclideanSqNorm x) :
-    euclideanSqNorm ((euclideanSqNorm x)⁻¹ • x) = (euclideanSqNorm x)⁻¹ := by
-  have h : euclideanSqNorm ((euclideanSqNorm x)⁻¹ • x) =
-      (euclideanSqNorm x)⁻¹ ^ 2 * euclideanSqNorm x := by
-    simp only [euclideanSqNorm, euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
+theorem euclideanNormSq_inv_smul {x : EuclideanPoint n} (hx : 0 < euclideanNormSq x) :
+    euclideanNormSq ((euclideanNormSq x)⁻¹ • x) = (euclideanNormSq x)⁻¹ := by
+  have h : euclideanNormSq ((euclideanNormSq x)⁻¹ • x) =
+      (euclideanNormSq x)⁻¹ ^ 2 * euclideanNormSq x := by
+    simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
       ← Finset.mul_sum]
   rw [h]
   field_simp
@@ -154,8 +154,8 @@ theorem eqOn_ckReflectedInversion_innerGeneralizedPower (hn : 2 ≤ n) (α : ℝ
     simpa [neg_one_smul] using hJ.const_smul (isOpen_axialDomain isOpen_generalizedPowerDomain) (-1)
   -- a point on `x₀ = 0` in the domain
   set e : EuclideanPoint n := Pi.single ⟨0, by omega⟩ 1
-  have he : euclideanSqNorm e = 1 := by
-    simp only [e, euclideanSqNorm, euclideanNormSq]
+  have he : euclideanNormSq e = 1 := by
+    simp only [e, euclideanNormSq]
     rw [Finset.sum_eq_single ⟨0, by omega⟩ (fun j _ hj => by simp [hj]) (by simp)]
     simp
   have hp₀ : ((0 : ℝ), e) ∈ axialDomain n generalizedPowerDomain := by
@@ -173,9 +173,9 @@ theorem eqOn_ckReflectedInversion_innerGeneralizedPower (hn : 2 ≤ n) (α : ℝ
   · rintro ⟨t, x⟩ hp ht
     simp only at ht
     subst ht
-    have hs : 0 < euclideanSqNorm x := (mem_axialDomain_generalizedPowerDomain.1 hp).1
+    have hs : 0 < euclideanNormSq x := (mem_axialDomain_generalizedPowerDomain.1 hp).1
     simp only
-    rw [ckReflectedInversion_zero_fst, innerGeneralizedPower_zero_fst, euclideanSqNorm_inv_smul hs,
+    rw [ckReflectedInversion_zero_fst, innerGeneralizedPower_zero_fst, euclideanNormSq_inv_smul hs,
       cliffordPolynomialRealize_smul_of_mem_homogeneous hhom, neg_mul, neg_neg, smul_mul_smul_comm,
       mul_smul_comm, smul_smul]
     congr 1
@@ -195,8 +195,8 @@ theorem eqOn_ckReflectedInversion_outerGeneralizedPower (hn : 2 ≤ n) (β : ℝ
   have hJ := smoothCKMonogenicOnNhd_ckReflectedInversion
       (smoothCKMonogenicOnNhd_outerGeneralizedPower β hP)
   set e : EuclideanPoint n := Pi.single ⟨0, by omega⟩ 1
-  have he : euclideanSqNorm e = 1 := by
-    simp only [e, euclideanSqNorm, euclideanNormSq]
+  have he : euclideanNormSq e = 1 := by
+    simp only [e, euclideanNormSq]
     rw [Finset.sum_eq_single ⟨0, by omega⟩ (fun j _ hj => by simp [hj]) (by simp)]
     simp
   have hp₀ : ((0 : ℝ), e) ∈ axialDomain n generalizedPowerDomain := by
@@ -207,12 +207,12 @@ theorem eqOn_ckReflectedInversion_outerGeneralizedPower (hn : 2 ≤ n) (β : ℝ
   rintro ⟨t, x⟩ hp ht
   simp only at ht
   subst ht
-  have hs : 0 < euclideanSqNorm x := (mem_axialDomain_generalizedPowerDomain.1 hp).1
+  have hs : 0 < euclideanNormSq x := (mem_axialDomain_generalizedPowerDomain.1 hp).1
   simp only
-  rw [ckReflectedInversion_zero_fst, outerGeneralizedPower_zero_fst, euclideanSqNorm_inv_smul hs,
+  rw [ckReflectedInversion_zero_fst, outerGeneralizedPower_zero_fst, euclideanNormSq_inv_smul hs,
     cliffordPolynomialRealize_smul_of_mem_homogeneous hhom, map_smul, smul_mul_smul_comm,
     mul_smul_comm]
-  set ρ := euclideanSqNorm x
+  set ρ := euclideanNormSq x
   have hXX : ιₙ x * (ιₙ x * cliffordPolynomialRealize n P x) =
       (-ρ) • cliffordPolynomialRealize n P x := by
     rw [← mul_assoc, ι_mul_ι_self, smul_mul_assoc, one_mul]
@@ -246,8 +246,8 @@ theorem eqOn_generalizedPower_comp_neg (hn : 2 ≤ n) (α : ℝ) {k : ℕ} {P : 
       axialDomain n generalizedPowerDomain := by
     intro p hp
     rw [mem_axialDomain_generalizedPowerDomain] at hp ⊢
-    have h : euclideanSqNorm (-p.2) = euclideanSqNorm p.2 := by
-      simp [euclideanSqNorm, euclideanNormSq]
+    have h : euclideanNormSq (-p.2) = euclideanNormSq p.2 := by
+      simp [euclideanNormSq]
     simpa [h, neg_sq] using hp
   have h₁ : SmoothCKMonogenicOnNhd (fun p => ((-1 : ℝ) ^ k) • generalizedPower α k P (-p))
       (axialDomain n generalizedPowerDomain) := by
@@ -261,8 +261,8 @@ theorem eqOn_generalizedPower_comp_neg (hn : 2 ≤ n) (α : ℝ) {k : ℕ} {P : 
     ((smoothCKMonogenicOnNhd_innerGeneralizedPower α hP).const_smul hΩ _).sub hΩ
       ((smoothCKMonogenicOnNhd_outerGeneralizedPower (α - 1) hP).const_smul hΩ _)
   set e : EuclideanPoint n := Pi.single ⟨0, by omega⟩ 1
-  have he : euclideanSqNorm e = 1 := by
-    simp only [e, euclideanSqNorm, euclideanNormSq]
+  have he : euclideanNormSq e = 1 := by
+    simp only [e, euclideanNormSq]
     rw [Finset.sum_eq_single ⟨0, by omega⟩ (fun j _ hj => by simp [hj]) (by simp)]
     simp
   have hp₀ : ((0 : ℝ), e) ∈ axialDomain n generalizedPowerDomain := by
@@ -276,15 +276,15 @@ theorem eqOn_generalizedPower_comp_neg (hn : 2 ≤ n) (α : ℝ) {k : ℕ} {P : 
   have hPneg :
       cliffordPolynomialRealize n P (-x) = ((-1 : ℝ) ^ k) • cliffordPolynomialRealize n P x := by
     rw [← cliffordPolynomialRealize_smul_of_mem_homogeneous hhom, neg_one_smul]
-  have hsq : euclideanSqNorm (-x) = euclideanSqNorm x := by
-    simp [euclideanSqNorm, euclideanNormSq]
+  have hsq : euclideanNormSq (-x) = euclideanNormSq x := by
+    simp [euclideanNormSq]
   have h1 : ((-1 : ℝ) ^ k) * (-1) ^ k = 1 := by rw [← mul_pow]; norm_num
   simp only [Prod.neg_mk, neg_zero]
   rw [generalizedPower_zero_fst, innerGeneralizedPower_zero_fst, outerGeneralizedPower_zero_fst,
       hsq, hPneg,
     map_neg, neg_mul, mul_smul_comm, smul_add, smul_smul, smul_smul, smul_neg, smul_smul]
-  set C := Real.cos (Real.pi * α / 2) * euclideanSqNorm x ^ (α / 2)
-  set S := Real.sin (Real.pi * α / 2) * euclideanSqNorm x ^ ((α - 1) / 2)
+  set C := Real.cos (Real.pi * α / 2) * euclideanNormSq x ^ (α / 2)
+  set S := Real.sin (Real.pi * α / 2) * euclideanNormSq x ^ ((α - 1) / 2)
   rw [show (-1 : ℝ) ^ k * C * (-1) ^ k = C by linear_combination C * h1, smul_neg, smul_smul,
     show (-1 : ℝ) ^ k * (S * (-1) ^ k) = S by linear_combination S * h1, ← mul_smul, ← mul_smul,
     sub_eq_add_neg]

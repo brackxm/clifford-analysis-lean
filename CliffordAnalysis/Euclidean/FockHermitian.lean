@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Algebra.MatrixSkolemNoether
+public import ClassicalAnalysis.Algebra.MatrixSkolemNoether
 public import CliffordAnalysis.Euclidean.FockSpace
 public import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
 public import Mathlib.LinearAlgebra.UnitaryGroup
@@ -53,6 +53,8 @@ noncomputable section
 open CliffordAlgebra Matrix Set.powersetCard
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {m : ℕ}
 

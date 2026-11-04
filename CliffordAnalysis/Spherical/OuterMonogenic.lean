@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.Smooth.SphereReflection
 public import CliffordAnalysis.Spherical.Restriction
-public import CliffordAnalysis.Smooth.Euler
 public import CliffordAnalysis.Spherical.HomogeneousMonogenic
 
 /-!

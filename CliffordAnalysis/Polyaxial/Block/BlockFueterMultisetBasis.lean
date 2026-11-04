@@ -141,13 +141,6 @@ def polySepHomogeneousMonogenic (ρ : ∀ j, EuclideanCliffordAlgebra (a j + 1) 
   add_mem' := fun hF hG j x => (blockHomogeneousMonogenic (ρ j) (k j)).add_mem (hF j x) (hG j x)
   smul_mem' := fun c _ hF j x => (blockHomogeneousMonogenic (ρ j) (k j)).smul_mem c (hF j x)
 
-/-- Membership in `polySepHomogeneousMonogenic`. -/
-theorem mem_polySepHomogeneousMonogenic
-    {ρ : ∀ j, EuclideanCliffordAlgebra (a j + 1) →ₐ[ℝ] Module.End ℝ W}
-    {F : (∀ j, EuclideanPoint (a j + 1)) → W} :
-    F ∈ polySepHomogeneousMonogenic ρ k ↔ IsSepDiagPoly ρ k F :=
-  Iff.rfl
-
 /-- The hypothesis of Theorem 3.3.1 (i) for `N` blocks: for `i ≠ j`, `ρ_i(e_p e_q)` commutes with
 `ρ_j(e_r)`. -/
 def PolyBlockEvenCommute (ρ : ∀ j, EuclideanCliffordAlgebra (a j + 1) →ₐ[ℝ] Module.End ℝ W) :

@@ -6,10 +6,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.Ideals
-public import CliffordAnalysis.Euclidean.Basis
 public import Mathlib.Algebra.Quaternion
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
-public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 public import Mathlib.LinearAlgebra.Complex.Module
 
 /-!

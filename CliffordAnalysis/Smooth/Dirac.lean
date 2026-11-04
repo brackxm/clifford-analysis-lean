@@ -6,7 +6,6 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Polynomial.Monogenic
 public import CliffordAnalysis.Smooth.PolynomialRealization
 public import Mathlib.Analysis.Calculus.Deriv.Shift
 

@@ -304,12 +304,6 @@ theorem cliffordFischerInner_smul_left
   | add f₁ f₂ h₁ h₂ =>
       rw [smul_add, cliffordFischerInner_add_left, cliffordFischerInner_add_left, h₁, h₂]
 
-/-- The same law read from right to left: `⟨f, c • g⟩ = ⟨c̄ • f, g⟩`. -/
-theorem cliffordFischerInner_smul_right
-    {n : ℕ} (c : EuclideanCliffordAlgebra n) (f g : CliffordPolynomial n) :
-    cliffordFischerInner f (c • g) = cliffordFischerInner (cliffordConj c • f) g := by
-  rw [cliffordFischerInner_smul_left, cliffordConj_cliffordConj]
-
 /-! ### Conjugate symmetry, and the scalar form -/
 
 /-- **Conjugate symmetry**: `conj ⟨f, g⟩ = ⟨g, f⟩`.  On pure tensors this is symmetry of the
@@ -409,14 +403,6 @@ theorem cliffordFischerInner_polynomialPosition
   rw [cliffordFischerInner_generator_smul, cliffordFischerInner_polynomialCoordinateMultiplication,
     map_smul]
   rfl
-
-/-- The same adjointness with the arguments exchanged: `⟨f, x g⟩ = -⟨D f, g⟩`. -/
-theorem cliffordFischerInner_polynomialPosition_right
-    {n : ℕ} (f g : CliffordPolynomial n) :
-    cliffordFischerInner f (polynomialPosition g) =
-      -cliffordFischerInner (polynomialDirac f) g := by
-  rw [← cliffordFischerInner_conj (polynomialPosition g) f, cliffordFischerInner_polynomialPosition,
-    map_neg, cliffordFischerInner_conj]
 
 /-! ### Orthogonality of the monogenic Fischer decomposition -/
 

@@ -206,7 +206,7 @@ theorem isGeneralizedLaurentOrder_ckGeneralizedLaurentTerm (k : ℕ) :
       IsGeneralizedLaurentOrder k (fun p => (ckGeneralizedLaurentTerm hn L F k p).2) := by
   have hord := isXSphereOrder_ckAxisLast_generalizedLaurentTerm hn hL hF k
   have key : ∀ t ρ : ℝ, 0 < ρ → ∃ R₁ ∈ generalizedLaurentOrderSubmodule n k,
-      ∃ R₂ ∈ generalizedLaurentOrderSubmodule n k, ∀ ξ : EuclideanPoint n, euclideanSqNorm ξ = 1 →
+      ∃ R₂ ∈ generalizedLaurentOrderSubmodule n k, ∀ ξ : EuclideanPoint n, euclideanNormSq ξ = 1 →
         ckGeneralizedLaurentTerm hn L F k (t, ρ • ξ) =
           (cliffordPolynomialRealize n R₁ ξ, cliffordPolynomialRealize n R₂ ξ) := by
     intro t ρ hρ

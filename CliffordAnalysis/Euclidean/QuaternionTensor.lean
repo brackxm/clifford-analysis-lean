@@ -134,10 +134,6 @@ theorem quaternionTensorHom_bijective : Function.Bijective quaternionTensorHom :
 def quaternionTensorEquiv : Quaternion ℝ ⊗[ℝ] Quaternion ℝ ≃ₐ[ℝ] Module.End ℝ (Quaternion ℝ) :=
   AlgEquiv.ofBijective quaternionTensorHom quaternionTensorHom_bijective
 
-theorem quaternionTensorEquiv_tmul (q r x : Quaternion ℝ) :
-    quaternionTensorEquiv (q ⊗ₜ r) x = q * x * star r :=
-  quaternionTensorHom_tmul q r x
-
 /-- **`ℍ ⊗ ℍ ≅ ℝ(4)`** [DSS92, I.2.3, (2.2), p. 79], the matrices of `x ↦ q x r̄` in the basis
 `1, i, j, k`. -/
 def quaternionTensorMatrixEquiv :
@@ -186,10 +182,6 @@ algebras. -/
 def complexTensorEquiv : ℂ ⊗[ℝ] ℂ ≃ₐ[ℂ] ℂ × ℂ :=
   AlgEquiv.ofBijective complexTensorHom complexTensorHom_bijective
 
-theorem complexTensorEquiv_tmul (z w : ℂ) :
-    complexTensorEquiv (z ⊗ₜ w) = (z * w, z * (starRingEnd ℂ) w) :=
-  complexTensorHom_tmul z w
-
 end ComplexTensor
 
 /-- **`ℝ(n) ⊗ K ≅ K(n)`** [DSS92, I.2.3, (2.1), p. 79], for `K = ℂ, ℍ` and any real algebra `K`:
@@ -197,10 +189,5 @@ mathlib's `matrixEquivTensor` with the factors swapped. -/
 def matrixTensorEquiv (n K : Type*) [Fintype n] [DecidableEq n] [Ring K] [Algebra ℝ K] :
     Matrix n n ℝ ⊗[ℝ] K ≃ₐ[ℝ] Matrix n n K :=
   (Algebra.TensorProduct.comm ℝ _ _).trans (matrixEquivTensor n ℝ K).symm
-
-theorem matrixTensorEquiv_tmul {n K : Type*} [Fintype n] [DecidableEq n] [Ring K] [Algebra ℝ K]
-    (M : Matrix n n ℝ) (k : K) : matrixTensorEquiv n K (M ⊗ₜ k) = M.map fun x => x • k := by
-  ext i j
-  simp [matrixTensorEquiv, Algebra.smul_def, Algebra.commutes]
 
 end CliffordAnalysis

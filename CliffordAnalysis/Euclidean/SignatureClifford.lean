@@ -8,9 +8,6 @@ module
 public import CliffordAnalysis.Algebra.CliffordTensorReduction
 public import CliffordAnalysis.Algebra.CliffordOrthogonalProduct
 public import CliffordAnalysis.Euclidean.Periodicity
-public import CliffordAnalysis.Euclidean.Quaternion
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Equivs
-public import Mathlib.RingTheory.MatrixAlgebra
 
 /-!
 # The real Clifford algebras `ℝ_{p,q}` of every signature: reduction and periodicity
@@ -83,10 +80,6 @@ abbrev SigCliffordAlgebra (p q : ℕ) := CliffordAlgebra (sigQuadraticForm p q)
 theorem posQuadraticForm_apply {p : ℕ} (x : Fin p → ℝ) :
     posQuadraticForm p x = ∑ i, x i * x i := by
   simp [posQuadraticForm, QuadraticMap.weightedSumSquares_apply]
-
-theorem euclideanQuadraticForm_eq_neg_sum_mul {q : ℕ} (y : Fin q → ℝ) :
-    euclideanQuadraticForm q y = -∑ i, y i * y i := by
-  simp [euclideanQuadraticForm, QuadraticMap.weightedSumSquares_apply, Finset.sum_neg_distrib]
 
 theorem sigQuadraticForm_apply {p q : ℕ} (v : (Fin p → ℝ) × (Fin q → ℝ)) :
     sigQuadraticForm p q v = ∑ i, v.1 i * v.1 i - ∑ j, v.2 j * v.2 j := by

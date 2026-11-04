@@ -87,15 +87,15 @@ homogeneous monogenic polynomial `Pₖ` these are the functions `A_{k,ω} + ω B
 uses it there. -/
 def axialPolarMul (n : ℕ) (A B : ℝ × ℝ → ℝ) (Q : EuclideanPoint n → EuclideanCliffordAlgebra n)
     (p : ℝ × EuclideanPoint n) : EuclideanCliffordAlgebra n :=
-  A (p.1, √(euclideanSqNorm p.2)) • Q ((√(euclideanSqNorm p.2))⁻¹ • p.2) +
-    B (p.1, √(euclideanSqNorm p.2)) •
-      (CliffordAlgebra.ι (euclideanQuadraticForm n) ((√(euclideanSqNorm p.2))⁻¹ • p.2) *
-        Q ((√(euclideanSqNorm p.2))⁻¹ • p.2))
+  A (p.1, √(euclideanNormSq p.2)) • Q ((√(euclideanNormSq p.2))⁻¹ • p.2) +
+    B (p.1, √(euclideanNormSq p.2)) •
+      (CliffordAlgebra.ι (euclideanQuadraticForm n) ((√(euclideanNormSq p.2))⁻¹ • p.2) *
+        Q ((√(euclideanNormSq p.2))⁻¹ • p.2))
 
 /-- **The axially symmetric set over `V`** in polar coordinates: the points `(x₀, x)` with
 `(x₀, |x|) ∈ V`, for `V` a set of the half plane `(x₀, ρ)`. -/
 def axialPolarDomain (n : ℕ) (V : Set (ℝ × ℝ)) : Set (ℝ × EuclideanPoint n) :=
-  {p | (p.1, √(euclideanSqNorm p.2)) ∈ V}
+  {p | (p.1, √(euclideanNormSq p.2)) ∈ V}
 
 /-- The set of the coefficient plane `(x₀, s)`, `s = ρ²`, over `V`: `s > 0` and `(x₀, √s) ∈ V`. -/
 def axialPolarSquare (V : Set (ℝ × ℝ)) : Set (ℝ × ℝ) :=
@@ -126,10 +126,10 @@ theorem isOpen_axialPolarDomain (hV : IsOpen V) (hVpos : ∀ q ∈ V, 0 < q.2) :
   exact isOpen_axialDomain (isOpen_axialPolarSquare hV)
 
 /-- Off the axis, `ρ = √|x|² > 0`. -/
-theorem sqrt_euclideanSqNorm_pos {x : EuclideanPoint n} (hx : x ≠ 0) :
-    0 < √(euclideanSqNorm x) :=
-  Real.sqrt_pos.2 (lt_of_le_of_ne (euclideanSqNorm_nonneg x)
-    (fun h => hx (euclideanSqNorm_eq_zero_iff.1 h.symm)))
+theorem sqrt_euclideanNormSq_pos {x : EuclideanPoint n} (hx : x ≠ 0) :
+    0 < √(euclideanNormSq x) :=
+  Real.sqrt_pos.2 (lt_of_le_of_ne (euclideanNormSq_nonneg x)
+    (fun h => hx (euclideanNormSq_eq_zero_iff.1 h.symm)))
 
 /-- **Off the axis the polar form is the `(x₀, |x|²)` form**: for `Q = Pₖ` homogeneous of degree
 `k`, `(A + ωB) Pₖ(ω) = (a + x b) Pₖ(x)` with `a = A(x₀, ρ)/ρᵏ`, `b = B(x₀, ρ)/ρ^{k+1}`. -/
@@ -140,8 +140,8 @@ theorem axialPolarMul_eq_smoothAxialMul {k : ℕ} {P : CliffordPolynomial n}
       smoothAxialMul n (axialPolarCoeff k A) (axialPolarCoeff (k + 1) B)
         (cliffordPolynomialRealize n P) p := by
   obtain ⟨t, x⟩ := p
-  have hρ : 0 < √(euclideanSqNorm x) := sqrt_euclideanSqNorm_pos hp
-  set ρ := √(euclideanSqNorm x) with hρdef
+  have hρ : 0 < √(euclideanNormSq x) := sqrt_euclideanNormSq_pos hp
+  set ρ := √(euclideanNormSq x) with hρdef
   have hx : x = ρ • (ρ⁻¹ • x) := by rw [smul_smul, mul_inv_cancel₀ hρ.ne', one_smul]
   have hQ : cliffordPolynomialRealize n P x =
       ρ ^ k • cliffordPolynomialRealize n P (ρ⁻¹ • x) := by
@@ -237,7 +237,7 @@ private theorem snd_ne_zero_of_mem_axialDomain {p : ℝ × EuclideanPoint n}
     (hp : p ∈ axialDomain n (axialPolarSquare V)) : p.2 ≠ 0 := fun h => by
   have := hp.1
   rw [h] at this
-  simp [euclideanSqNorm, euclideanNormSq] at this
+  simp [euclideanNormSq] at this
 
 /-- Near a point over `axialPolarSquare V` the polar form is the `(x₀, |x|²)` form. -/
 private theorem axialPolarMul_eventuallyEq (hV : IsOpen V)
@@ -290,9 +290,9 @@ theorem smoothCKDirac_axialPolarMul (hV : IsOpen V) (hVpos : ∀ q ∈ V, 0 < q.
       (smoothEuler_cliffordPolynomialRealize_of_mem_homogeneous hP) hpU,
     axialPolarMul_eq_smoothAxialMul hP _ _ (snd_ne_zero_of_mem_axialDomain hpU)]
   obtain ⟨t, x⟩ := p
-  have hs : 0 < euclideanSqNorm x := hpU.1
-  have hqV : (t, √(euclideanSqNorm x)) ∈ V := hpU.2
-  set s := euclideanSqNorm x with hsdef
+  have hs : 0 < euclideanNormSq x := hpU.1
+  have hqV : (t, √(euclideanNormSq x)) ∈ V := hpU.2
+  set s := euclideanNormSq x with hsdef
   have hρ : 0 < √s := Real.sqrt_pos.2 hs
   have hρs : √s ^ 2 = s := Real.sq_sqrt hs.le
   have hdA : DifferentiableAt ℝ A (t, √s) :=
@@ -342,15 +342,15 @@ theorem smoothCKTimeDerivative_axialPolarMul (hV : IsOpen V) (hVpos : ∀ q ∈ 
       (hb'.differentiable (by simp)),
     axialPolarMul_eq_smoothAxialMul hP _ _ (snd_ne_zero_of_mem_axialDomain hpU)]
   obtain ⟨t, x⟩ := p
-  have hs : 0 < euclideanSqNorm x := hpU.1
-  have hqV : (t, √(euclideanSqNorm x)) ∈ V := hpU.2
-  have hdA : DifferentiableAt ℝ A (t, √(euclideanSqNorm x)) :=
+  have hs : 0 < euclideanNormSq x := hpU.1
+  have hqV : (t, √(euclideanNormSq x)) ∈ V := hpU.2
+  have hdA : DifferentiableAt ℝ A (t, √(euclideanNormSq x)) :=
     (hA.contDiffAt (hV.mem_nhds hqV)).differentiableAt (by simp)
-  have hdB : DifferentiableAt ℝ B (t, √(euclideanSqNorm x)) :=
+  have hdB : DifferentiableAt ℝ B (t, √(euclideanNormSq x)) :=
     (hB.contDiffAt (hV.mem_nhds hqV)).differentiableAt (by simp)
-  have hdcA : DifferentiableAt ℝ (axialPolarCoeff k A) (t, euclideanSqNorm x) :=
+  have hdcA : DifferentiableAt ℝ (axialPolarCoeff k A) (t, euclideanNormSq x) :=
     (hcA.contDiffAt (hU.mem_nhds hpU)).differentiableAt (by simp)
-  have hdcB : DifferentiableAt ℝ (axialPolarCoeff (k + 1) B) (t, euclideanSqNorm x) :=
+  have hdcB : DifferentiableAt ℝ (axialPolarCoeff (k + 1) B) (t, euclideanNormSq x) :=
     (hcB.contDiffAt (hU.mem_nhds hpU)).differentiableAt (by simp)
   refine smoothAxialMul_congr_apply _ ?_ ?_
   · rw [← (axialTimeDeriv_eventuallyEq haa').eq_of_nhds,
@@ -387,7 +387,7 @@ theorem smoothCKSpatialDirac_axialPolarMul (hV : IsOpen V) (hVpos : ∀ q ∈ V,
 /-- **`Y` and `ωY` are independent over `ℝ`** for a unit vector `ω` and `Y ≠ 0`: if
 `c Y + d ωY = 0` then `c = d = 0`, since `(c − dω)(c + dω) = c² + d²`. -/
 theorem eq_zero_of_smul_add_smul_ι_mul_eq_zero {w : EuclideanPoint n}
-    (hw : euclideanSqNorm w = 1) {Y : EuclideanCliffordAlgebra n} (hY : Y ≠ 0) {c d : ℝ}
+    (hw : euclideanNormSq w = 1) {Y : EuclideanCliffordAlgebra n} (hY : Y ≠ 0) {c d : ℝ}
     (h : c • Y + d • (CliffordAlgebra.ι (euclideanQuadraticForm n) w * Y) = 0) :
     c = 0 ∧ d = 0 := by
   set W := CliffordAlgebra.ι (euclideanQuadraticForm n) w
@@ -428,17 +428,17 @@ theorem exists_unitSphere_realize_ne_zero (hn : 0 < n)
     rfl))
 
 /-- A point of the sphere has `|w|² = 1`. -/
-private theorem euclideanSqNorm_unitSphere (u : unitSphere n) :
-    euclideanSqNorm (euclideanSpaceEquiv n u.1) = 1 := by
-  simpa [euclideanSqNorm, euclideanNormSq, euclideanSpaceEquiv] using
+private theorem euclideanNormSq_unitSphere (u : unitSphere n) :
+    euclideanNormSq (euclideanSpaceEquiv n u.1) = 1 := by
+  simpa [euclideanNormSq, euclideanSpaceEquiv] using
     sum_sq_of_mem_unitSphere u.2
 
 /-- A point of the sphere has `|w|² = 1`, and `|ρ w| = ρ` for `ρ ≥ 0`. -/
-theorem sqrt_euclideanSqNorm_smul_unitSphere (u : unitSphere n) {ρ : ℝ} (hρ : 0 ≤ ρ) :
-    √(euclideanSqNorm (ρ • euclideanSpaceEquiv n u.1)) = ρ := by
-  have hw := euclideanSqNorm_unitSphere u
-  simp only [euclideanSqNorm, euclideanNormSq] at hw
-  simp only [euclideanSqNorm, euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
+theorem sqrt_euclideanNormSq_smul_unitSphere (u : unitSphere n) {ρ : ℝ} (hρ : 0 ≤ ρ) :
+    √(euclideanNormSq (ρ • euclideanSpaceEquiv n u.1)) = ρ := by
+  have hw := euclideanNormSq_unitSphere u
+  simp only [euclideanNormSq] at hw
+  simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
     ← Finset.mul_sum, hw, mul_one, Real.sqrt_sq hρ]
 
 /-- **The CK-extension principle in axial form** [DSS92, III.2.1, (II)', p. 311]: for `0 < n`,
@@ -459,8 +459,8 @@ theorem smoothCKMonogenicOnNhd_axialPolarMul_iff (hn : 0 < n) (hV : IsOpen V)
   · rintro ⟨-, hD⟩ ⟨t, ρ⟩ hq
     have hρ : 0 < ρ := hVpos _ hq
     obtain ⟨u, hu⟩ := exists_unitSphere_realize_ne_zero hn hP hP0
-    have hw := euclideanSqNorm_unitSphere u
-    have hnorm := sqrt_euclideanSqNorm_smul_unitSphere u hρ.le
+    have hw := euclideanNormSq_unitSphere u
+    have hnorm := sqrt_euclideanNormSq_smul_unitSphere u hρ.le
     set w := euclideanSpaceEquiv n u.1
     have hpt : ((t, ρ • w) : ℝ × EuclideanPoint n) ∈ axialPolarDomain n V := by
       simpa [axialPolarDomain, hnorm] using hq
@@ -490,7 +490,7 @@ theorem contDiffOn_of_eqOn_axialPolarMul (hn : 0 < n) (hVpos : ∀ q ∈ V, 0 < 
   obtain ⟨u, hu⟩ := exists_unitSphere_realize_ne_zero hn hP hP0
   set w := euclideanSpaceEquiv n u.1
   set Y := cliffordPolynomialRealize n P w
-  have hw : euclideanSqNorm w = 1 := euclideanSqNorm_unitSphere u
+  have hw : euclideanNormSq w = 1 := euclideanNormSq_unitSphere u
   set L : ℝ × ℝ →ₗ[ℝ] EuclideanCliffordAlgebra n :=
     (LinearMap.fst ℝ ℝ ℝ).smulRight Y +
       (LinearMap.snd ℝ ℝ ℝ).smulRight (CliffordAlgebra.ι (euclideanQuadraticForm n) w * Y)
@@ -505,10 +505,10 @@ theorem contDiffOn_of_eqOn_axialPolarMul (hn : 0 < n) (hVpos : ∀ q ∈ V, 0 < 
       (Linv ∘ₗ (euclideanCliffordCoordinateEquiv n).symm.toLinearMap)
   set φ : ℝ × ℝ → ℝ × EuclideanPoint n := fun q => (q.1, q.2 • w)
   have hφ : ContDiff ℝ ∞ φ := contDiff_fst.prodMk (contDiff_snd.smul contDiff_const)
-  have hsq : ∀ {ρ : ℝ}, 0 ≤ ρ → √(euclideanSqNorm (ρ • w)) = ρ := fun hρ =>
-    sqrt_euclideanSqNorm_smul_unitSphere u hρ
+  have hsq : ∀ {ρ : ℝ}, 0 ≤ ρ → √(euclideanNormSq (ρ • w)) = ρ := fun hρ =>
+    sqrt_euclideanNormSq_smul_unitSphere u hρ
   have hmaps : Set.MapsTo φ V (axialPolarDomain n V) := fun q hq => by
-    show (q.1, √(euclideanSqNorm (q.2 • w))) ∈ V
+    show (q.1, √(euclideanNormSq (q.2 • w))) ∈ V
     rw [hsq (hVpos q hq).le]
     exact hq
   have hcomp : ContDiffOn ℝ ∞ (fun q => G (ckCoordinates F (φ q))) V :=

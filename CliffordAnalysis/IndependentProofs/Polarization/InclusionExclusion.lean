@@ -8,9 +8,6 @@ module
 
 public import CliffordAnalysis.IndependentProofs.Polarization.FueterPowerSum
 public import CliffordAnalysis.IndependentProofs.Polarization.FueterPermutationReindex
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Data.Fintype.Powerset
-public import Mathlib.Data.Fintype.BigOperators
 
 /-!
 # Inclusion-exclusion for positional Fueter polarization

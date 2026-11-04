@@ -8,7 +8,6 @@ module
 public import CliffordAnalysis.Ball.HarmonicOrthonormalBasis
 public import CliffordAnalysis.Spherical.LaplaceBeltrami
 public import CliffordAnalysis.Spherical.Moments
-public import CliffordAnalysis.Spherical.Spin.Rotation
 public import CliffordAnalysis.Spherical.Zonal
 
 /-!

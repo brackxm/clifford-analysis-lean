@@ -8,8 +8,8 @@ module
 public import CliffordAnalysis.Axial.CKFischerOrthogonality
 public import CliffordAnalysis.Axial.AxialExponential
 public import CliffordAnalysis.CKSmooth.Harmonic
-public import CliffordAnalysis.Smooth.Rodrigues
 public import CliffordAnalysis.Spherical.InvariantPolynomial
+public import ClassicalAnalysis.LaguerreOrthogonality
 
 /-!
 # The Hermite generating function
@@ -64,6 +64,8 @@ open Filter Topology Set
 open scoped Matrix
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -183,12 +185,6 @@ theorem hasSum_hermiteGeneratingDouble {k : ℕ} {M : CliffordPolynomial n}
   rw [hermiteGeneratingDouble, hermiteGeneratingCoeff_eq_zero (by omega), zero_div, zero_mul,
       zero_smul,
     map_zero]
-
-/-- `∑ⱼ xʲ/j! = eˣ`. -/
-theorem hasSum_pow_div_factorial_exp (x : ℝ) :
-    HasSum (fun j => x ^ j / j.factorial) (Real.exp x) := by
-  rw [Real.exp_eq_exp_ℝ]
-  exact NormedSpace.expSeries_div_hasSum_exp x
 
 /-- The majorant of the double series: `C R^{2i} (2i + 2k + n)^{m+j} Tʲ/(2ⁱ i! j!)`. -/
 def hermiteGeneratingMajorant (n k m : ℕ) (C R T : ℝ) (q : ℕ × ℕ) : ℝ :=
@@ -570,12 +566,6 @@ theorem existsUnique_ckExtension_gaussian (hn : 1 ≤ n) {k : ℕ} {M : Clifford
     fun _ hG => eq_hermiteGeneratingSeries hn hM hG.1 hG.2.1⟩
 
 /-! ### The Laguerre form -/
-
-/-- **The generalized Laguerre polynomial** `L_p^α(t) = ∑_{i ≤ p} (−1)ⁱ C(p + α, p − i) tⁱ/i!`, with
-`C(p + α, p − i) = ∏_{i ≤ l < p}(α + l + 1)/(p − i)!` for real `α`. -/
-def generalizedLaguerre (α : ℝ) (p : ℕ) : Polynomial ℝ :=
-  ∑ i ∈ Finset.range (p + 1), Polynomial.C ((-1) ^ i * (∏ l ∈ Finset.Ico i p, (α + l + 1)) /
-    ((p - i).factorial * i.factorial)) * Polynomial.X ^ i
 
 /-- `∑ᵢ c_K(p, i) (−s)ⁱ = 2ᵖ p! L_p^{K + n/2 − 1}(s/2)`. -/
 theorem sum_hermiteCoeff_mul_neg_pow (n K p : ℕ) (s : ℝ) :

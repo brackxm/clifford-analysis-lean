@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.Polyaxial.BiaxialDecomposition
-public import CliffordAnalysis.Polynomial.HomogeneousDimension
-public import CliffordAnalysis.Polynomial.BasisConstruction
 
 /-!
 # Lemma 4.1: the dimension of `M⁺_{(k,ℓ)}`
@@ -52,6 +50,8 @@ noncomputable section
 open Finset
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {a b : ℕ}
 
@@ -299,21 +299,6 @@ theorem finrank_bihomogeneousSubmodule_eq_sum (ha : 0 < a) (hb : 0 < b) (k l : �
     (separatelyMonogenicSubmodule (firstBlock a b) (secondBlock a b) (k - i) (l - j)))
 
 /-! ### Lemma 4.1 -/
-
-/-- The hockey stick: `∑_{i ≤ k} (i + a − 2 choose i) = (a + k − 1 choose k)` for `a ≥ 1`, the dimension
-of the scalar homogeneous polynomials of degree `k` in `a` variables as a sum over `a − 1` variables. -/
-theorem sum_range_choose_hockey {a : ℕ} (ha : 0 < a) (k : ℕ) :
-    ∑ i ∈ range (k + 1), (a + i - 2).choose i = (a + k - 1).choose k := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [Finset.sum_range_succ, ih]
-    rcases Nat.lt_or_ge a 2 with h | h
-    · obtain rfl : a = 1 := by omega
-      simp only [show 1 + k - 1 = k by omega, show 1 + (k + 1) - 2 = k by omega,
-        show 1 + (k + 1) - 1 = k + 1 by omega, Nat.choose_self, Nat.choose_succ_self, add_zero]
-    · rw [show a + (k + 1) - 1 = (a + k - 1) + 1 by omega,
-        show a + (k + 1) - 2 = a + k - 1 by omega, Nat.choose_succ_succ', add_comm]
 
 /-- `∑_{i ≤ k} f(k − i) = ∑_{i ≤ k} f(i)`. -/
 theorem sum_range_sub_reflect (f : ℕ → ℕ) (k : ℕ) :

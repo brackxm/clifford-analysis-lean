@@ -51,7 +51,7 @@ variable {n : ℕ}
 theorem isCompact_euclideanNormSq_eq_one :
     IsCompact {x : EuclideanPoint (n + 1) | euclideanNormSq x = 1} := by
   have hc : Continuous fun x : EuclideanPoint (n + 1) => euclideanNormSq x :=
-    contDiff_euclideanNormSq.continuous
+    (contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).continuous
   refine Metric.isCompact_of_isClosed_isBounded (isClosed_eq hc continuous_const) ?_
   refine (Metric.isBounded_closedBall (x := (0 : EuclideanPoint (n + 1))) (r := 1)).subset ?_
   intro x hx

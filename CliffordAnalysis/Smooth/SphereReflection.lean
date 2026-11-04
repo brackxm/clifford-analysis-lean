@@ -595,7 +595,7 @@ theorem tendsto_smoothSphericalReflection_zero {w : EuclideanPoint n} (hw : ∑ 
   have hT : ContinuousAt (fun p : ℝ => sphericalReflectionMap p w x) 0 := by
     have hlin : ContinuousAt (fun p : ℝ => p • x + w) 0 := by fun_prop
     have hN : ContinuousAt (fun p : ℝ => euclideanNormSq (p • x + w)) 0 :=
-      ContinuousAt.comp (g := euclideanNormSq) contDiff_euclideanNormSq.continuous.continuousAt
+      ContinuousAt.comp (g := euclideanNormSq) (contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).continuous.continuousAt
         hlin
     have hinv : ContinuousAt (fun p : ℝ => (euclideanNormSq (p • x + w))⁻¹) 0 :=
       hN.inv₀ (by simp [show euclideanNormSq w = 1 from hw])

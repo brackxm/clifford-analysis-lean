@@ -131,8 +131,6 @@ def spinSigned (Q : QuadraticForm ℝ M) : Subgroup (CliffordAlgebra Q)ˣ where
     rw [hinv]
     exact Submodule.smul_mem _ s hstar
 
-theorem spinSigned_le_pinSigned : spinSigned Q ≤ pinSigned Q := fun _ hx => hx.1
-
 /-- mathlib's `spinGroup` (`N = 1`) lies in the source's `Spin`. -/
 theorem spinGroup_le_spinSigned {x : (CliffordAlgebra Q)ˣ}
     (hx : (x : CliffordAlgebra Q) ∈ spinGroup Q) : x ∈ spinSigned Q := by

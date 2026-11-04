@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.MonogenicFrechet
-public import CliffordAnalysis.Smooth.RightDirac
 
 /-!
 # The right Clifford module of monogenic functions, and Montel's theorem as an equivalence

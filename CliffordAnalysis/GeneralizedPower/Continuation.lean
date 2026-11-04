@@ -402,8 +402,8 @@ theorem eqOn_compl_axis_of_eqOn_generalizedPowerDomain (hn : 2 ≤ n)
   have hC : IsOpen (axialDomain n generalizedPowerDomain) :=
       isOpen_axialDomain isOpen_generalizedPowerDomain
   set e : EuclideanPoint n := Pi.single ⟨0, by omega⟩ 1
-  have he : euclideanSqNorm e = 1 := by
-    simp only [e, euclideanSqNorm, euclideanNormSq]
+  have he : euclideanNormSq e = 1 := by
+    simp only [e, euclideanNormSq]
     rw [Finset.sum_eq_single ⟨0, by omega⟩ (fun j _ hj => by simp [hj]) (by simp)]
     simp
   have hp₀ : (((0 : ℝ), e) : ℝ × EuclideanPoint n) ∈ axialDomain n generalizedPowerDomain := by

@@ -10,7 +10,6 @@ public import CliffordAnalysis.Euclidean.Frame
 public import Mathlib.Algebra.CharP.Invertible
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
-public import Mathlib.LinearAlgebra.StdBasis
 
 /-!
 # The canonical real basis of the Euclidean Clifford algebra

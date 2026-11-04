@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.Spin.SpinFour
-public import Mathlib.LinearAlgebra.UnitaryGroup
-public import Mathlib.LinearAlgebra.Matrix.Adjugate
 
 /-!
 # `Sp(1) ≅ SU(2)`: `Spin(3) ≅ SU(2)` and `Spin(4) ≅ SU(2) × SU(2)`

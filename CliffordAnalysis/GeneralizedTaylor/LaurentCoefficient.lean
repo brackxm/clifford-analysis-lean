@@ -231,12 +231,12 @@ def generalizedCKSecondPart (k : ℕ) (P : CliffordPolynomial n) (ξ : Euclidean
 for `Pₖ` homogeneous of degree `k` and `|ξ| = 1`, `Eₖ(t, ρξ) = f¹_ρ(t) − ξ f²_ρ(t)`. -/
 theorem generalizedCauchyKernel_smul_unit {k : ℕ} {P : CliffordPolynomial n}
     (hP : P ∈ homogeneousCliffordSubmodule n k) {ξ : EuclideanPoint n}
-    (hξ : euclideanSqNorm ξ = 1) (ρ t : ℝ) :
+    (hξ : euclideanNormSq ξ = 1) (ρ t : ℝ) :
     generalizedCauchyKernel k P (t, ρ • ξ) = generalizedCKFirstPart k P ξ ρ t - ιₙ ξ *
         generalizedCKSecondPart k P ξ ρ t := by
-  have hs : euclideanSqNorm (ρ • ξ) = ρ ^ 2 := by
+  have hs : euclideanNormSq (ρ • ξ) = ρ ^ 2 := by
     rw [← mul_one (ρ ^ 2), ← hξ]
-    simp only [euclideanSqNorm, euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
+    simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
       ← Finset.mul_sum]
   rw [generalizedCauchyKernel_apply, hs, cliffordPolynomialRealize_smul_of_mem_homogeneous hP,
       map_smul,
@@ -325,7 +325,7 @@ for `Pₖ` homogeneous of degree `k`, `|ξ| = 1`, `n + 2k ≥ 2`, `φ` continuou
 only the part `−ξ f²` survives, with Laurent coefficient `c_{n,k} δ ⊗ Pₖ`. -/
 theorem tendsto_integral_mul_generalizedCauchyKernel {k : ℕ} (hnk : 2 ≤ n + 2 * k)
     {P : CliffordPolynomial n} (hP : P ∈ homogeneousCliffordSubmodule n k)
-    {ξ : EuclideanPoint n} (hξ : euclideanSqNorm ξ = 1) {φ : ℝ → EuclideanCliffordAlgebra n}
+    {ξ : EuclideanPoint n} (hξ : euclideanNormSq ξ = 1) {φ : ℝ → EuclideanCliffordAlgebra n}
     (hφ : Continuous fun t => 𝔈 (φ t)) {R : ℝ} (hR : 0 < R) :
     Tendsto (fun ρ : ℝ => ρ ^ ((k : ℝ) + n - 1) •
         ∫ t in Ioo (-R) R, 𝔈 (φ t * generalizedCauchyKernel k P (t, ρ • ξ))) (𝓝[>] 0)

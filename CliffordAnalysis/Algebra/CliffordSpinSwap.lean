@@ -122,11 +122,6 @@ noncomputable def spinSignedEquivOfIsometry (e : Q.IsometryEquiv Q₂) :
         change equivOfIsometry e (equivOfIsometry e.symm (y : CliffordAlgebra Q₂)) = y
         rw [← equivOfIsometry_symm, AlgEquiv.apply_symm_apply])⟩)))
 
-theorem coe_spinSignedEquivOfIsometry (e : Q.IsometryEquiv Q₂) (x : spinSigned Q) :
-    (((spinSignedEquivOfIsometry e x : spinSigned Q₂) : (CliffordAlgebra Q₂)ˣ) :
-      CliffordAlgebra Q₂) = equivOfIsometry e ((x : (CliffordAlgebra Q)ˣ) : CliffordAlgebra Q) :=
-  rfl
-
 end Isometry
 
 section Neg
@@ -254,12 +249,6 @@ noncomputable def spinSignedEquivNeg (h' : Q = -Q') : spinSigned Q ≃* spinSign
     rw [← AlgHom.comp_apply, evenToNeg_comp_evenToNeg]
     rfl
   map_mul' x y := Subtype.ext (Units.ext (spinNegVal_mul Q' h x y))
-
-theorem coe_spinSignedEquivNeg (h' : Q = -Q') (x : spinSigned Q) :
-    (((spinSignedEquivNeg Q' h h' x : spinSigned Q') : (CliffordAlgebra Q')ˣ) :
-      CliffordAlgebra Q') =
-      (evenToNeg Q Q' h ⟨_, mem_even_of_mem_spinSigned x.2⟩ : even Q') :=
-  rfl
 
 end Neg
 

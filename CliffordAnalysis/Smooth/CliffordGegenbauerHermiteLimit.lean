@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.GegenbauerHermiteLimit
-public import CliffordAnalysis.Smooth.PolynomialRealization
 public import CliffordAnalysis.Smooth.Local
 
 /-!

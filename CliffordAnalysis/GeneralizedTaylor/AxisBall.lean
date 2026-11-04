@@ -124,16 +124,6 @@ def generalizedTaylorCoefficientAt
     (k : ℕ) (z : EuclideanPoint (a + b)) : EuclideanCliffordCoordinates (a + b) :=
   generalizedTaylorCoefficient (fun x => f (x + c)) k (z - c)
 
-theorem generalizedTaylorFunctionAt_zero
-    (f : EuclideanPoint (a + b) → EuclideanCliffordAlgebra (a + b)) (k : ℕ) :
-    generalizedTaylorFunctionAt f 0 k = generalizedTaylorFunction f k := by
-  funext x; simp only [generalizedTaylorFunctionAt, add_zero, sub_zero]
-
-theorem generalizedTaylorCoefficientAt_zero
-    (f : EuclideanPoint (a + b) → EuclideanCliffordAlgebra (a + b)) (k : ℕ) :
-    generalizedTaylorCoefficientAt f 0 k = generalizedTaylorCoefficient f k := by
-  funext z; simp only [generalizedTaylorCoefficientAt, add_zero, sub_zero]
-
 theorem cliffordCoordinatesL2_generalizedTaylorFunctionAt
     (f : EuclideanPoint (a + b) → EuclideanCliffordAlgebra (a + b)) (c : EuclideanPoint (a + b))
     (k : ℕ) (v : EuclideanSpace ℝ (Fin (a + b))) :

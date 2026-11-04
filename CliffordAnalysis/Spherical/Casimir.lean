@@ -54,6 +54,8 @@ open MvPolynomial
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-! ## Sums over pairs `i < j` -/

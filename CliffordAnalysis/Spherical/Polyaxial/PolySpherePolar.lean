@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialHilbertSum
-public import CliffordAnalysis.Spherical.Polar
 
 /-!
 # Polyaxial polar coordinates `x = (r_1ω_1, …, r_Nω_N)`

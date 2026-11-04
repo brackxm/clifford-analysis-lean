@@ -125,7 +125,7 @@ theorem smoothDirac_eq_smoothAngularAdjoint (x : EuclideanPoint n) (hx : x ≠ 0
     rw [show cliffordCoordinates (fun y => euclideanNormSq y ^ (1 / 2 : ℝ) • f y) =
         fun y => euclideanNormSq y ^ (1 / 2 : ℝ) • cliffordCoordinates f y from
       funext fun y => by simp [cliffordCoordinates_apply, map_smul]]
-    exact ((contDiff_euclideanNormSq.contDiffAt.differentiableAt (by simp)).rpow_const
+    exact (((contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).contDiffAt.differentiableAt (by simp)).rpow_const
       (Or.inl (euclideanNormSq_ne_zero hx))).smul hf
   have hDX : smoothDirac (smoothPosition (fun y => CliffordAlgebra.ι (euclideanQuadraticForm n)
       ((euclideanNorm y)⁻¹ • y) * f y)) x =

@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedTaylor.Basis
-public import Mathlib.RingTheory.Artinian.Module
 
 /-!
 # The coefficients of the generalized Taylor coefficient along a basis are real analytic

@@ -6,11 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.InvariantPolynomial
-public import CliffordAnalysis.Polynomial.SpinAction
-public import CliffordAnalysis.Euclidean.Centre
 public import CliffordAnalysis.Euclidean.VectorAlgebraThree
-public import CliffordAnalysis.Smooth.LinearSubstitution
-public import CliffordAnalysis.Smooth.Rodrigues
 
 /-!
 # The `Spin(n)`-invariant Clifford polynomials are `∑_p xᵖ (a_p + b_p e_N)`
@@ -49,15 +45,11 @@ variable {n : ℕ}
 
 local notation "ιₙ" => ι (euclideanQuadraticForm n)
 
-/-- The polar form of `Q = −|·|²`: `ι a ι y + ι y ι a = −2⟨a, y⟩`. -/
-theorem ι_mul_ι_add_ι_mul_ι (a y : Fin n → ℝ) :
-    ιₙ a * ιₙ y + ιₙ y * ιₙ a = algebraMap ℝ _ (-2 * ∑ k, a k * y k) :=
-  ι_mul_ι_add_ι_mul_ι_euclidean a y
-
 /-- **A unit vector reflects**: `a y a = y − 2⟨a, y⟩ a` for `|a| = 1`. -/
 theorem ι_mul_ι_mul_ι_of_unit {a : Fin n → ℝ} (ha : ∑ k, a k ^ 2 = 1) (y : Fin n → ℝ) :
     ιₙ a * ιₙ y * ιₙ a = ιₙ (y - (2 * ∑ k, a k * y k) • a) := by
   have h := ι_mul_ι_add_ι_mul_ι a y
+  rw [dotProduct] at h
   rw [← sub_eq_iff_eq_add.mpr h.symm, sub_mul, mul_assoc, ι_mul_ι_self_of_unit ha, mul_neg_one,
     map_sub, map_smul, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
   rw [sub_neg_eq_add, neg_mul, neg_smul, add_comm, ← sub_eq_add_neg]
@@ -183,7 +175,7 @@ theorem SpinInvariantFun.commute_gen_mul_gen {F : EuclideanPoint n → Euclidean
         -(ιₙ (t • standardBasisVector ⟨0, by omega⟩) * ιₙ (standardBasisVector k)) := fun k hk => by
     have h := ι_mul_ι_add_ι_mul_ι (standardBasisVector (n := n) k)
       (t • standardBasisVector ⟨0, by omega⟩)
-    rw [Finset.sum_eq_zero fun l _ => by
+    rw [dotProduct, Finset.sum_eq_zero fun l _ => by
       simp only [standardBasisVector, Pi.smul_apply, Pi.single_apply, smul_eq_mul]
       split_ifs <;> simp_all, mul_zero, map_zero] at h
     exact eq_neg_of_add_eq_zero_left h

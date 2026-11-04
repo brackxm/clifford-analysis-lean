@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Smooth.Rodrigues
 public import CliffordAnalysis.Smooth.HermiteOrthogonality
 public import CliffordAnalysis.Spherical.Polar
 

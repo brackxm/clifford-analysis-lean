@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Axial.EigenExpansion
 public import CliffordAnalysis.Harmonic.OuterExpansion
-public import CliffordAnalysis.Harmonic.InteriorEstimates
 public import CliffordAnalysis.CKSmooth.GeneralizedTaylorFunction
 
 /-!

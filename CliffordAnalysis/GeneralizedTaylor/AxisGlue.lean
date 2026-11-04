@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedTaylor.AxisBall
-public import CliffordAnalysis.Harmonic.Analyticity
 
 /-!
 # Gluing the generalized Taylor series over the axis balls of a domain

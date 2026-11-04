@@ -180,14 +180,6 @@ theorem polynomialPosition_eq_sum_blockPosition {n N : ℕ} (M : Fin N → Finse
   rw [← blockPosition_univ, blockPosition_apply, sum_eq_sum_blocks M hdisj hcover]
   simp only [blockPosition_apply]
 
-/-- A polynomial annihilated by every block Dirac operator is monogenic. -/
-theorem polynomialMonogenic_of_blockDirac_eq_zero {n N : ℕ} (M : Fin N → Finset (Fin n))
-    (hdisj : ∀ j j', j ≠ j' → Disjoint (M j) (M j')) (hcover : ∀ i, ∃ j, i ∈ M j)
-    {f : CliffordPolynomial n} (hf : ∀ j, blockDirac (M j) f = 0) :
-    PolynomialMonogenic f := by
-  rw [PolynomialMonogenic, polynomialDirac_eq_sum_blockDirac M hdisj hcover]
-  simp [hf]
-
 /-- The Clifford anticommutator contracts a double sum over two disjoint blocks to zero. -/
 private theorem block_double_sum_anticomm {n : ℕ} {S T : Finset (Fin n)} (h : Disjoint S T)
     (g g' : Fin n → Fin n → CliffordPolynomial n) (hg : ∀ i ∈ S, ∀ j ∈ T, g' i j = g i j) :

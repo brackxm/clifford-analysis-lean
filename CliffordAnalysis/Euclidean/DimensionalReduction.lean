@@ -139,7 +139,7 @@ theorem euclideanQuadraticForm_reductionInr (b : Fin n → ℝ) :
 theorem ι_reductionInl_mul_ι_reductionInr (a : Fin 4 → ℝ) (b : Fin n → ℝ) :
     ιₓ (reductionInl n a) * ιₓ (reductionInr n b) =
       -(ιₓ (reductionInr n b) * ιₓ (reductionInl n a)) := by
-  rw [eq_neg_iff_add_eq_zero, ι_mul_ι_add_ι_mul_ι_euclidean]
+  rw [eq_neg_iff_add_eq_zero, ι_mul_ι_add_ι_mul_ι]
   have : reductionInl n a ⬝ᵥ reductionInr n b = 0 := by
     simp [dotProduct, Fin.sum_univ_add, reductionInl, reductionInr]
   rw [this, mul_zero, map_zero]
@@ -294,11 +294,6 @@ def dimensionalReductionEquiv (n : ℕ) :
       EuclideanCliffordAlgebra 4 ⊗[ℝ] EuclideanCliffordAlgebra n :=
   AlgEquiv.ofAlgHom (reductionHom n) (reductionInvHom n) reductionHom_comp_reductionInvHom
     reductionInvHom_comp_reductionHom
-
-theorem dimensionalReductionEquiv_ι (v : Fin (4 + n) → ℝ) :
-    dimensionalReductionEquiv n (ιₓ v) =
-      ι₄ (reductionLeft n v) ⊗ₜ 1 + quadVolume ⊗ₜ ιₙ (reductionRight n v) :=
-  reductionHom_ι v
 
 /-- `Cl_{0,m} ≅ Cl_{0,n}` for `m = n`. -/
 def euclideanCliffordCongr {m n : ℕ} (h : m = n) :

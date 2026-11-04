@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.IndependentProofs.Polarization.FueterContextMultiplicity
-public import Mathlib.Data.List.OfFn
 
 /-!
 # Relabelling Fueter pair contexts

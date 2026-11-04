@@ -96,9 +96,9 @@ theorem generalizedCauchyKernel_eq_axialPolarMul (hP : P ∈ homogeneousClifford
     generalizedCauchyKernel k P (y₀, x) =
       axialPolarMul n (fun q => q.2 ^ k * cauchyTypeKernelA n k q)
         (fun q => q.2 ^ k * cauchyTypeKernelB n k q) (cliffordPolynomialRealize n P) (y₀, x) := by
-  have hρ : 0 < √(euclideanSqNorm x) := sqrt_euclideanSqNorm_pos hx
-  set ρ := √(euclideanSqNorm x) with hρdef
-  have hρ2 : euclideanSqNorm x = ρ ^ 2 := (Real.sq_sqrt (euclideanSqNorm_nonneg x)).symm
+  have hρ : 0 < √(euclideanNormSq x) := sqrt_euclideanNormSq_pos hx
+  set ρ := √(euclideanNormSq x) with hρdef
+  have hρ2 : euclideanNormSq x = ρ ^ 2 := (Real.sq_sqrt (euclideanNormSq_nonneg x)).symm
   have hxω : x = ρ • (ρ⁻¹ • x) := by rw [smul_smul, mul_inv_cancel₀ hρ.ne', one_smul]
   have hQ : cliffordPolynomialRealize n P x =
       ρ ^ k • cliffordPolynomialRealize n P (ρ⁻¹ • x) := by
@@ -153,8 +153,8 @@ theorem cauchyTypeIntegral_eq_axialPolarMul (hP : P ∈ homogeneousCliffordSubmo
       axialPolarMul n (fun q => q.2 ^ k * cauchyTypeA n k f R ε q)
         (fun q => q.2 ^ k * cauchyTypeB n k f R ε q) (cliffordPolynomialRealize n P) p := by
   obtain ⟨x₀, x⟩ := p
-  have hρ : 0 < √(euclideanSqNorm x) := sqrt_euclideanSqNorm_pos hp
-  set ρ := √(euclideanSqNorm x) with hρdef
+  have hρ : 0 < √(euclideanNormSq x) := sqrt_euclideanNormSq_pos hp
+  set ρ := √(euclideanNormSq x) with hρdef
   set w := ρ⁻¹ • x
   set v := 𝔈 (cliffordPolynomialRealize n P w)
   set u := 𝔈 (CliffordAlgebra.ι (euclideanQuadraticForm n) w * cliffordPolynomialRealize n P w)
@@ -194,7 +194,7 @@ theorem cauchyTypeIntegral_eq_axialPolarMul (hP : P ∈ homogeneousCliffordSubmo
 /-- `(A + ωB) Q(ω)` at `(x₀, ρ w)`, `|ρ w| = ρ > 0`, is `A(x₀, ρ) Q(w) + B(x₀, ρ) w Q(w)`. -/
 theorem axialPolarMul_apply_smul_of_sqrt (A B : ℝ × ℝ → ℝ)
     (Q : EuclideanPoint n → EuclideanCliffordAlgebra n) (x₀ : ℝ) {w : EuclideanPoint n} {ρ : ℝ}
-    (hρ : 0 < ρ) (hsq : √(euclideanSqNorm (ρ • w)) = ρ) :
+    (hρ : 0 < ρ) (hsq : √(euclideanNormSq (ρ • w)) = ρ) :
     axialPolarMul n A B Q (x₀, ρ • w) =
       A (x₀, ρ) • Q w + B (x₀, ρ) • (CliffordAlgebra.ι (euclideanQuadraticForm n) w * Q w) := by
   simp only [axialPolarMul, hsq, smul_smul, inv_mul_cancel₀ hρ.ne', one_smul]
@@ -243,7 +243,7 @@ theorem cauchyTypeA_cauchyTypeB_relations (hn : 0 < n)
   set B' : ℝ × ℝ → ℝ := fun q => q.2 ^ k * cauchyTypeB n k f R ε q
   have hnz : ∀ p ∈ axialPolarDomain n V, p.2 ≠ 0 := fun p hp h => by
     simp only [axialPolarDomain, V, Set.mem_ofPred_eq, h] at hp
-    simp [euclideanSqNorm, euclideanNormSq] at hp
+    simp [euclideanNormSq] at hp
   have hseg : ∀ p ∈ axialPolarDomain n V, p ∈ (axisSegment n ε R)ᶜ := fun p hp ⟨t, _, ht⟩ =>
     hnz p hp (by rw [← ht])
   have hFm := smoothCKMonogenicOnNhd_cauchyTypeIntegral hP hR hfc ε
@@ -264,13 +264,13 @@ theorem cauchyTypeA_cauchyTypeB_relations (hn : 0 < n)
   have hρ : 0 < ρ := hq
   obtain ⟨u, hu⟩ := exists_unitSphere_realize_ne_zero hn hPk hP0
   set w := euclideanSpaceEquiv n u.1
-  have hw : euclideanSqNorm w = 1 := by
-    simpa [w, euclideanSqNorm, euclideanNormSq, euclideanSpaceEquiv] using
+  have hw : euclideanNormSq w = 1 := by
+    simpa [w, euclideanNormSq, euclideanSpaceEquiv] using
       sum_sq_of_mem_unitSphere u.2
-  have hsq : √(euclideanSqNorm (ρ • w)) = ρ := sqrt_euclideanSqNorm_smul_unitSphere u hρ.le
+  have hsq : √(euclideanNormSq (ρ • w)) = ρ := sqrt_euclideanNormSq_smul_unitSphere u hρ.le
   set p : ℝ × EuclideanPoint n := (x₀, ρ • w)
   have hpV : p ∈ axialPolarDomain n V := by
-    show (x₀, √(euclideanSqNorm (ρ • w))) ∈ V
+    show (x₀, √(euclideanNormSq (ρ • w))) ∈ V
     rwa [hsq]
   have hp2 : p.2 ≠ 0 := hnz p hpV
   -- the spatial Dirac operator, through the polar formula

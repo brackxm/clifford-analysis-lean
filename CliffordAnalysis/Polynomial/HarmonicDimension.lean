@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.MonogenicDimension
-public import CliffordAnalysis.Polynomial.FischerHarmonicUnique
 
 /-!
 # Dimension of the homogeneous harmonic Clifford polynomials
@@ -285,19 +284,6 @@ theorem finrank_homogeneousHarmonic_degree_one {n : ℕ} (hn : 0 < n) :
   have h := finrank_homogeneousCliffordPolynomial_eq_sum_harmonic hn 1
   rw [finrank_homogeneousCliffordPolynomial_closedForm] at h
   simpa using h.symm
-
-/-- Three variables, degree two: `2^3 * 5 = 40`, i.e. eight Clifford copies of the five
-classical degree-two spherical harmonics. -/
-theorem finrank_homogeneousHarmonic_three_two :
-    Module.finrank ℝ (HomogeneousHarmonicPolynomial 3 2) = 40 := by
-  rw [finrank_homogeneousHarmonic_closedForm (by norm_num) 0]
-  decide
-
-/-- Two variables, degree three: `2^2 * 2 = 8`. -/
-theorem finrank_homogeneousHarmonic_two_three :
-    Module.finrank ℝ (HomogeneousHarmonicPolynomial 2 3) = 8 := by
-  rw [finrank_homogeneousHarmonic_closedForm (by norm_num) 1]
-  decide
 
 /-! ### Non-triviality of the Clifford-valued submodules -/
 

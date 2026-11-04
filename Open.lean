@@ -9,8 +9,8 @@ module
 # The open results
 
 The sources' numbered results the library does not yet prove are stated, as the sources state
-them and proved by `sorry`, in `Open/K.lean` for the source `K`, next to its
-`CliffordAnalysis/Literature/K.lean` (decision D24); when a result is proved it moves to the
-`Literature` file. Every result stated so far is proved, so there is no `Open/K.lean` at present;
-this root module keeps the `Open` library buildable.
+them and proved by `sorry`, in `Open/F.lean` next to its source file
+`CliffordAnalysis/Literature/F.lean` (decision D24), both named by authors, year and topic (D23);
+when a result is proved it moves to the `Literature` file. Nothing imports these files; this root module keeps the `Open` library
+buildable when none is left.
 -/

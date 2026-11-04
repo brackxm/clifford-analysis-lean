@@ -59,14 +59,14 @@ theorem cliffordPolynomialRealize_neg_of_mem {k : ℕ} {P : CliffordPolynomial n
   obtain ⟨hhom, -⟩ := (mem_homogeneousMonogenicSubmodule P).1 hP
   rw [← cliffordPolynomialRealize_smul_of_mem_homogeneous hhom, neg_one_smul]
 
-theorem euclideanSqNorm_neg (x : EuclideanPoint n) : euclideanSqNorm (-x) = euclideanSqNorm x := by
-  simp [euclideanSqNorm, euclideanNormSq]
+theorem euclideanNormSq_neg (x : EuclideanPoint n) : euclideanNormSq (-x) = euclideanNormSq x := by
+  simp [euclideanNormSq]
 
 /-- **`Eₖ(−y) = (−1)^{k+1} Eₖ(y)`**. -/
 theorem generalizedCauchyKernel_neg {k : ℕ} {P : CliffordPolynomial n}
     (hP : P ∈ homogeneousMonogenicSubmodule n k) (q : ℝ × EuclideanPoint n) :
     generalizedCauchyKernel k P (-q) = ((-1 : ℝ) ^ (k + 1)) • generalizedCauchyKernel k P q := by
-  have h1 : ckSqNorm (-q) = ckSqNorm q := by simp [ckSqNorm, euclideanSqNorm_neg]
+  have h1 : ckSqNorm (-q) = ckSqNorm q := by simp [ckSqNorm, euclideanNormSq_neg]
   have h2 : ckParavectorConj (-q) = -ckParavectorConj q := by
     simp only [ckParavectorConj, Prod.fst_neg, Prod.snd_neg, map_neg]
     abel
@@ -79,14 +79,14 @@ theorem generalizedCauchyKernel_neg {k : ℕ} {P : CliffordPolynomial n}
 theorem smoothAxial_neg_of_even_odd {a b : ℝ × ℝ → ℝ} (ha : ∀ t s, a (-t, s) = a (t, s))
     (hb : ∀ t s, b (-t, s) = -b (t, s)) (p : ℝ × EuclideanPoint n) :
     smoothAxial n a b (-p) = smoothAxial n a b p := by
-  simp only [smoothAxial, Prod.fst_neg, Prod.snd_neg, euclideanSqNorm_neg, ha, hb, map_neg,
+  simp only [smoothAxial, Prod.fst_neg, Prod.snd_neg, euclideanNormSq_neg, ha, hb, map_neg,
     neg_smul, smul_neg, neg_neg]
 
 /-- An axial function with `a` odd and `b` even in `x₀` is odd. -/
 theorem smoothAxial_neg_of_odd_even {a b : ℝ × ℝ → ℝ} (ha : ∀ t s, a (-t, s) = -a (t, s))
     (hb : ∀ t s, b (-t, s) = b (t, s)) (p : ℝ × EuclideanPoint n) :
     smoothAxial n a b (-p) = -smoothAxial n a b p := by
-  simp only [smoothAxial, Prod.fst_neg, Prod.snd_neg, euclideanSqNorm_neg, ha, hb, map_neg,
+  simp only [smoothAxial, Prod.fst_neg, Prod.snd_neg, euclideanNormSq_neg, ha, hb, map_neg,
     neg_smul, smul_neg, neg_add]
 
 /-- **`CK(|x|^γ Pₖ)(−x) = (−1)ᵏ CK(|x|^γ Pₖ)(x)`**. -/
@@ -156,7 +156,7 @@ theorem neg_mem_axialDomain_generalizedPowerDomain {p : ℝ × EuclideanPoint n}
     (hp : p ∈ axialDomain n generalizedPowerDomain) : -p ∈
         axialDomain n generalizedPowerDomain := by
   rw [mem_axialDomain_generalizedPowerDomain] at hp ⊢
-  simpa [euclideanSqNorm_neg, neg_sq] using hp
+  simpa [euclideanNormSq_neg, neg_sq] using hp
 
 /-- **The representation of `Λ⁻_α`** [DSS92, III.3.2, (3.7), p. 335, lower signs], `n ≥ 2`,
 `−1 < α < n + 2k − 1`: on `{|x₀| < |x|}`,

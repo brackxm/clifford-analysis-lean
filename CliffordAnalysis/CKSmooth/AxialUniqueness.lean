@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CKSmooth.Harmonic
-public import CliffordAnalysis.Polynomial.HarmonicScalarPart
 public import Mathlib.Analysis.Analytic.Order
 
 /-!
@@ -191,10 +190,10 @@ end Calculus
 /-! ### Axial functions only see the germs of their coefficients -/
 
 theorem smoothAxial_eventuallyEq {a b a' b' : ℝ × ℝ → ℝ} {p : ℝ × EuclideanPoint n}
-    (ha : a =ᶠ[𝓝 (p.1, euclideanSqNorm p.2)] a') (hb : b =ᶠ[𝓝 (p.1, euclideanSqNorm p.2)] b') :
+    (ha : a =ᶠ[𝓝 (p.1, euclideanNormSq p.2)] a') (hb : b =ᶠ[𝓝 (p.1, euclideanNormSq p.2)] b') :
     smoothAxial n a b =ᶠ[𝓝 p] smoothAxial n a' b' := by
-  have ht : Filter.Tendsto (fun p : ℝ × EuclideanPoint n => (p.1, euclideanSqNorm p.2)) (𝓝 p)
-      (𝓝 (p.1, euclideanSqNorm p.2)) :=
+  have ht : Filter.Tendsto (fun p : ℝ × EuclideanPoint n => (p.1, euclideanNormSq p.2)) (𝓝 p)
+      (𝓝 (p.1, euclideanNormSq p.2)) :=
     (contDiff_axialPoint (n := n)).continuous.tendsto p
   filter_upwards [ht.eventually ha, ht.eventually hb] with p' h1 h2
   simp only [smoothAxial, h1, h2]

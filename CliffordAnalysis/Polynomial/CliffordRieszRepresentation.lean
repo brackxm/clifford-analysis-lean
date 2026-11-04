@@ -9,8 +9,6 @@ public import CliffordAnalysis.Polynomial.CliffordMeasures
 public import CliffordAnalysis.Polynomial.CliffordModuleDuals
 public import Mathlib.Topology.TietzeExtension
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.NNReal
-public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
-public import Mathlib.MeasureTheory.VectorMeasure.Integral
 public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
 public import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 
@@ -597,11 +595,6 @@ def cliffordRestrict (K : Set X) :
     fun A => (f.2 A).comp continuous_subtype_val⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-
-theorem coe_cliffordRestrict (K : Set X) (f : cliffordContinuousFunctions n X) :
-    ((cliffordRestrict K f : cliffordContinuousFunctions n K) : K → EuclideanCliffordAlgebra n) =
-      fun x : K => (f : X → EuclideanCliffordAlgebra n) x :=
-  rfl
 
 /-- **Every `g ∈ C⁰(K;A)` is the restriction of some `f ∈ C⁰(X;A)`** for a closed `K` in a normal
 space (Tietze, componentwise). -/

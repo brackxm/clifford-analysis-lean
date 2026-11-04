@@ -7,8 +7,6 @@ module
 
 public import CliffordAnalysis.FunctionTheory.OuterTermFlux
 public import CliffordAnalysis.FunctionTheory.CauchyKernelFueterExpansion
-public import CliffordAnalysis.CKSmooth.CKDerivative
-public import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
 public import CliffordAnalysis.CKSmooth.PlaneWaveSeries
 
 /-!

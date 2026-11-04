@@ -6,9 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedPower.GeneralizedCKCauchyPlaneWave
-public import CliffordAnalysis.CKSmooth.PlaneWave
 public import CliffordAnalysis.Spherical.RadialPowerResidues
-public import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
 # Slice monogenic functions
@@ -177,12 +175,6 @@ def crEven (g : ℂ → E) (w : ℂ) : E := (1 / 2 : ℝ) • (g w + g (conj w))
 
 /-- The odd part `β(z) = ½ J (g(z̄) − g(z))`, so that `g = α + J β`. -/
 def crOdd (J : E →L[ℝ] E) (g : ℂ → E) (w : ℂ) : E := (1 / 2 : ℝ) • J (g (conj w) - g w)
-
-theorem crEven_conj (g : ℂ → E) (w : ℂ) : crEven g (conj w) = crEven g w := by
-  rw [crEven, crEven, Complex.conj_conj, add_comm]
-
-theorem crOdd_conj (g : ℂ → E) (w : ℂ) : crOdd J g (conj w) = -crOdd J g w := by
-  rw [crOdd, crOdd, Complex.conj_conj, ← smul_neg, ← map_neg, neg_sub]
 
 theorem crEven_ofReal (g : ℂ → E) (x : ℝ) : crEven g x = g x := by
   rw [crEven, Complex.conj_ofReal, ← two_smul ℝ, smul_smul]

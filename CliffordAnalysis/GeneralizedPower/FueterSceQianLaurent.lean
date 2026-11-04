@@ -240,7 +240,7 @@ theorem smoothCKMonogenicOnNhd_monogenicMonomialPos (hn : n ≠ 0) (j : ℕ) :
   have h := ckSqNorm_ckInversionMap p
   rw [h0] at h
   have : ckSqNorm (0 : ℝ × EuclideanPoint n) = 0 := by
-    simp [ckSqNorm, euclideanSqNorm, euclideanNormSq]
+    simp [ckSqNorm, euclideanNormSq]
   rw [this] at h
   exact (inv_ne_zero (ckSqNorm_pos hp).ne') h.symm
 

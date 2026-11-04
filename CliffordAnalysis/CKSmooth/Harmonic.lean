@@ -6,10 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.UniqueContinuation
-public import CliffordAnalysis.Axial.FueterSceLocal
 public import CliffordAnalysis.Axial.RealizationIntertwining
-public import CliffordAnalysis.CK.Extension
-public import CliffordAnalysis.CK.LinearEquivalence
 
 /-!
 # Monogenic functions of `(x₀, x)` are harmonic; uniqueness of CK extensions

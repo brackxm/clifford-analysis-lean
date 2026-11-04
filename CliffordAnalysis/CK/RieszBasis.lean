@@ -9,8 +9,6 @@ module
 public import CliffordAnalysis.CK.FueterExpansion
 public import CliffordAnalysis.CK.Gegenbauer
 public import CliffordAnalysis.CK.ParavectorExtension
-public import CliffordAnalysis.Polynomial.HomogeneousDimension
-public import CliffordAnalysis.Scalar.HarmonicDimension
 
 /-!
 # Bases of the Riesz system

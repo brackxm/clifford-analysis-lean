@@ -8,8 +8,7 @@ module
 
 public import CliffordAnalysis.Spherical.HilbertSum
 public import CliffordAnalysis.Spherical.Spin.Rotation
-public import CliffordAnalysis.Gegenbauer.Basic
-public import CliffordAnalysis.Scalar.HarmonicDimension
+public import ClassicalAnalysis.Gegenbauer.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 public import Mathlib.Analysis.InnerProductSpace.Dual
@@ -101,7 +100,7 @@ the orthogonal maps fixing `ω*`, and `|L_{k,m+1}| ≤ 1` on `[−1, 1]`; here `
 
 The Funk–Hecke formula and the pushforward are `Spherical/FunkHecke.lean`; the Laplace–Beltrami
 eigenvalue [BDS82, 11.1.3] is `Spherical/LaplaceBeltrami.lean`, on polynomials; the Rodrigues and
-derivative formulas of [BDS82, 11.1.2] are `Gegenbauer/Rodrigues.lean`.  The kernels of the spherical
+derivative formulas of [BDS82, 11.1.2] are `ClassicalAnalysis/Gegenbauer/Rodrigues.lean`.  The kernels of the spherical
 monogenics are `Spherical/MonogenicKernel.lean`.  The `n = 2` case of [BDS82, 11.1.2] is `ZonalCircle.lean`.
 -/
 
@@ -113,6 +112,8 @@ open scoped BigOperators
 open MeasureTheory
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

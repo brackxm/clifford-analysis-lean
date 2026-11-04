@@ -114,14 +114,6 @@ theorem ckFueterMonomial_mem_homogeneous
   exact CliffordPolynomial.tmul_mem_homogeneous a
     (MvPolynomial.isHomogeneous_monomial 1 rfl)
 
-/-- Hence each CK/Fueter monomial belongs to the corresponding homogeneous
-CK-monogenic subspace. -/
-theorem ckFueterMonomial_mem_homogeneousMonogenic
-    {n : ℕ} (a : EuclideanCliffordAlgebra n) (α : Fin n →₀ ℕ) :
-    ckFueterMonomial a α ∈ homogeneousCKMonogenicSubmodule n α.degree := by
-  exact (mem_homogeneousCKMonogenicSubmodule _).2
-    ⟨ckFueterMonomial_mem_homogeneous a α, ckDirac_ckFueterMonomial a α⟩
-
 /-- The degree-one CK/Fueter monomial is the previously constructed
 Clifford-coefficient Fueter variable. -/
 theorem ckFueterMonomial_single

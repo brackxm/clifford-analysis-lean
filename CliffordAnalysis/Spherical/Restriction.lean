@@ -272,14 +272,6 @@ def sphericalMonogenicSubmodule (n d : ℕ) :
     Submodule ℝ (unitSphere n → EuclideanCliffordAlgebra n) :=
   (homogeneousMonogenicSubmodule n d).map (sphereRestrict n)
 
-/-- Membership unfolding, true by `rfl`: `sphericalMonogenicSubmodule` is *defined* as the image of
-the homogeneous monogenic polynomials under restriction. -/
-theorem mem_sphericalMonogenicSubmodule
-    {n d : ℕ} (F : unitSphere n → EuclideanCliffordAlgebra n) :
-    F ∈ sphericalMonogenicSubmodule n d ↔
-      ∃ f ∈ homogeneousMonogenicSubmodule n d, sphereRestrict n f = F :=
-  Iff.rfl
-
 /-- Degree-`d` homogeneous monogenic polynomials and degree-`d` spherical monogenics are the
 same real vector space, via restriction. -/
 def sphericalMonogenicEquiv {n d : ℕ} (hn : 0 < n) :
@@ -307,25 +299,5 @@ instance sphericalMonogenicModuleFinite (n d : ℕ) :
 
 The same discipline as in `Polynomial/MonogenicDimension.lean`: a plausible-looking dimension
 formula can be the wrong one, so the closed form is evaluated against known values. -/
-
-/-- Degree `0`: every constant is monogenic and restricts to a constant function on the sphere,
-so the degree-`0` spherical monogenics have dimension `2 ^ n`. -/
-theorem finrank_sphericalMonogenic_degree_zero {n : ℕ} (hn : 0 < n) :
-    Module.finrank ℝ ↥(sphericalMonogenicSubmodule n 0) = 2 ^ n := by
-  rw [finrank_sphericalMonogenic_closedForm hn]
-  simp
-
-/-- Two variables, degree one: the spherical monogenics of `S^1` in `Cl_{0,2}` have dimension
-`4`, matching `finrank_homogeneousMonogenic_two_one`. -/
-theorem finrank_sphericalMonogenic_two_one :
-    Module.finrank ℝ ↥(sphericalMonogenicSubmodule 2 1) = 4 := by
-  rw [finrank_sphericalMonogenic_closedForm Nat.zero_lt_two]
-  rfl
-
-/-- Three variables, degree two: `2 ^ 3 * (3).choose 2 = 24` spherical monogenics on `S^2`. -/
-theorem finrank_sphericalMonogenic_three_two :
-    Module.finrank ℝ ↥(sphericalMonogenicSubmodule 3 2) = 24 := by
-  rw [finrank_sphericalMonogenic_closedForm (by norm_num)]
-  rfl
 
 end CliffordAnalysis

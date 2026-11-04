@@ -158,9 +158,9 @@ theorem generalizedPower_combination_zero_fst {α : ℝ} {k : ℕ} {M : Clifford
         b • (CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n η) *
           sphereRestrict n M η)) := by
   obtain ⟨hhom, -⟩ := (mem_homogeneousMonogenicSubmodule M).1 hM
-  have hsq : euclideanSqNorm (r • euclideanSpaceEquiv n η) = r ^ 2 := by
+  have hsq : euclideanNormSq (r • euclideanSpaceEquiv n η) = r ^ 2 := by
     have h1 := sum_sq_euclideanSpaceEquiv η
-    simp only [euclideanSqNorm, euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
+    simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
       ← Finset.mul_sum, h1, mul_one]
   have hM' : cliffordPolynomialRealize n M (r • euclideanSpaceEquiv n η) =
       r ^ k • sphereRestrict n M η := by
@@ -244,7 +244,7 @@ theorem eqOn_of_zero_fst_of_continuousOn_upperClamp (hn : 2 ≤ n)
   have hx0 : ∀ {p : ℝ × EuclideanPoint n}, p ∈ O → p.2 ≠ 0 := fun {p} hp h0 => by
     have := (mem_axialDomain_generalizedPowerDomain.1 hp).1
     rw [h0] at this
-    simp [euclideanSqNorm, euclideanNormSq] at this
+    simp [euclideanNormSq] at this
   have hbd : ∀ {p : ℝ × EuclideanPoint n}, p ∈ O → p.1 ≤ 0 → H p = 0 := fun {p} hp hp0 => by
     have hc : ckUpperClamp p = (0, p.2) := by simp [ckUpperClamp, max_eq_right hp0]
     simp only [hHdef, hc, sub_eq_zero]

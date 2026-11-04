@@ -9,7 +9,6 @@ module
 public import CliffordAnalysis.Smooth.Derivative
 public import Mathlib.Analysis.Calculus.Deriv.Pi
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # Coordinate derivatives as Fréchet derivatives
@@ -20,7 +19,8 @@ Fréchet derivative of the coordinate representation,
 
 `(∂ᵢ f)♭ x = fderiv ℝ f♭ x eᵢ`,
 
-where `f♭ = cliffordCoordinates f` is the finite real coordinate map of `f`.
+where `f♭ = cliffordCoordinates f` is the finite real coordinate map of `f`
+(`cliffordCoordinates_smoothPartial_apply`; in Clifford values, `smoothPartial_eq_fderiv`).
 
 Everything the smooth layer needs about coordinate derivatives follows: they lower the
 regularity by one, they commute with real-linear operations on the Clifford coefficient — in
@@ -123,6 +123,12 @@ theorem cliffordCoordinates_add
     (f g : EuclideanPoint n → EuclideanCliffordAlgebra n) :
     cliffordCoordinates (fun x => f x + g x) =
       cliffordCoordinates f + cliffordCoordinates g := by
+  funext x
+  simp
+
+/-- The coordinate representation of a pointwise negative. -/
+theorem cliffordCoordinates_neg (f : EuclideanPoint n → EuclideanCliffordAlgebra n) :
+    cliffordCoordinates (fun x => -f x) = -cliffordCoordinates f := by
   funext x
   simp
 
@@ -245,6 +251,18 @@ theorem cliffordCoordinates_smoothPartial_apply (i : Fin n)
       s).hasFDerivAt.comp_hasDerivAt (x i) hcomp
   simp only [cliffordCoordinates_apply, smoothPartial, LinearEquiv.apply_symm_apply]
   exact hs.deriv
+
+/-- **The coordinate derivative is the Fréchet derivative along `e_i`.** -/
+theorem smoothPartial_eq_fderiv (i : Fin n) {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {x : EuclideanPoint n}
+    (hf : DifferentiableAt ℝ (fun y => euclideanCliffordCoordinateEquiv n (f y)) x) :
+    smoothPartial i f x = (euclideanCliffordCoordinateEquiv n).symm
+      (fderiv ℝ (fun y => euclideanCliffordCoordinateEquiv n (f y)) x (Pi.single i 1)) := by
+  have h := cliffordCoordinates_smoothPartial_apply i f x hf
+  rw [cliffordCoordinates_apply] at h
+  apply (euclideanCliffordCoordinateEquiv n).injective
+  rw [h, LinearEquiv.apply_symm_apply]
+  rfl
 
 /-- The coordinate representation of a `C¹` Clifford-valued function is differentiable. -/
 theorem CliffordContDiff.differentiable_cliffordCoordinates

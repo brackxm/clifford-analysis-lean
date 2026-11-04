@@ -5,9 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.GeneralizedPower.GeneralizedCKCauchyPlaneWave
 public import CliffordAnalysis.GeneralizedPower.FueterSceGlobal
-public import CliffordAnalysis.FunctionTheory.CKPrimitive
 
 /-!
 # Plane wave decompositions on whole domains
@@ -77,6 +75,8 @@ open Complex MeasureTheory Filter Topology Set
 open scoped ContDiff
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -200,8 +200,8 @@ theorem integral_planeWave_iterate_ckCauchyKernel_of_mul_pos (hn : n ≠ 0) {t�
         (cauchyPlaneWaveArg_ne_zero (hΩ0 q hq)))
   have hsub : Ω ⊆ axialDomain n ckKernelDomain := fun q hq => by
     have h1 := hΩ0 q hq
-    have h2 := euclideanSqNorm_nonneg q.2
-    show 0 < q.1 ^ 2 + euclideanSqNorm q.2
+    have h2 := euclideanNormSq_nonneg q.2
+    show 0 < q.1 ^ 2 + euclideanNormSq q.2
     positivity
   have hE : ∀ i, SmoothCKMonogenicOnNhd (smoothCKTimeDerivative^[i] (ckCauchyKernel n))
       (axialDomain n ckKernelDomain) := by
@@ -221,7 +221,7 @@ theorem integral_planeWave_iterate_ckCauchyKernel_of_mul_pos (hn : n ≠ 0) {t�
       ((t₀, 0) : ℝ × EuclideanPoint n) ∈ axialDomain n (Metric.ball ((t₀, 0) : ℝ × ℝ) ε) := by
     rw [mem_axialDomain]
     convert Metric.mem_ball_self hε using 2
-    simp [euclideanSqNorm, euclideanNormSq]
+    simp [euclideanNormSq]
   have hcoord : ∀ q : ℝ × EuclideanPoint n, 𝔈 ((𝔈).symm
       (∫ η, B • planeWaveKernel (fun z => z ^ (-((n + j : ℕ) : ℤ))) (q, spherePoint η)
         ∂sphereMeasure n)) =
@@ -292,7 +292,7 @@ theorem smul_integral_planeWave_iteratedDeriv_eqOn_smoothCKLaplacian_iterate (m 
     exact fun z hz => (this z hz).differentiableAt.differentiableWithinAt
   have ht₀D : (t₀ : ℂ) ∈ D := by
     have h := (hΩD ht₀).1
-    simpa [euclideanSqNorm, euclideanNormSq, holW] using h
+    simpa [euclideanNormSq, holW] using h
   have hF₁ : SmoothCKMonogenicOnNhd (fun p => (euclideanCliffordCoordinateEquiv (2 * m + 1)).symm
       (∫ η, fueterSceConst m • planeWaveKernel g (p, spherePoint η)
         ∂sphereMeasure (2 * m + 1))) Ω :=
@@ -313,7 +313,7 @@ theorem smul_integral_planeWave_iteratedDeriv_eqOn_smoothCKLaplacian_iterate (m 
         axialDomain (2 * m + 1) (Metric.ball ((t₀, 0) : ℝ × ℝ) ε) := by
     rw [mem_axialDomain]
     convert Metric.mem_ball_self hε using 2
-    simp [euclideanSqNorm, euclideanNormSq]
+    simp [euclideanNormSq]
   have hcoord : ∀ q : ℝ × EuclideanPoint (2 * m + 1), euclideanCliffordCoordinateEquiv (2 * m + 1)
       ((euclideanCliffordCoordinateEquiv (2 * m + 1)).symm
         (∫ η, fueterSceConst m • planeWaveKernel g (q, spherePoint η) ∂sphereMeasure (2 * m + 1))) =
@@ -348,31 +348,31 @@ whole ball `(x₀ − c)² + |x|² < R²`,
 theorem smul_integral_planeWave_iteratedDeriv_eq_smoothCKLaplacian_iterate_of_ball (m : ℕ)
     {f : ℂ → ℂ} {c R : ℝ} (hR : 0 < R) (hf : DifferentiableOn ℂ f (Metric.ball (c : ℂ) R))
     (hint : ∀ z ∈ Metric.ball (c : ℂ) R, f (starRingEnd ℂ z) = starRingEnd ℂ (f z))
-    {p : ℝ × EuclideanPoint (2 * m + 1)} (hp : (p.1 - c) ^ 2 + euclideanSqNorm p.2 < R ^ 2) :
+    {p : ℝ × EuclideanPoint (2 * m + 1)} (hp : (p.1 - c) ^ 2 + euclideanNormSq p.2 < R ^ 2) :
     fueterSceConst m • ∫ η, euclideanCliffordCoordinateEquiv (2 * m + 1)
       (planeWaveHom η (iteratedDeriv (2 * m) f ((p.1 : ℂ) - (p.2 ⬝ᵥ spherePoint η : ℝ) * I)))
         ∂sphereMeasure (2 * m + 1) =
       (sphereMeasure (2 * m + 1)).real univ • euclideanCliffordCoordinateEquiv (2 * m + 1)
         ((smoothCKLaplacian^[m] (smoothAxial (2 * m + 1) (holA f) (holB f))) p) := by
-  have hS : ∀ x : EuclideanPoint (2 * m + 1), 0 ≤ euclideanSqNorm x := euclideanSqNorm_nonneg
+  have hS : ∀ x : EuclideanPoint (2 * m + 1), 0 ≤ euclideanNormSq x := euclideanNormSq_nonneg
   have hΩ : IsOpen {q : ℝ × EuclideanPoint (2 * m + 1) |
-      (q.1 - c) ^ 2 + euclideanSqNorm q.2 < R ^ 2} :=
-    isOpen_lt (by unfold euclideanSqNorm euclideanNormSq; fun_prop) continuous_const
+      (q.1 - c) ^ 2 + euclideanNormSq q.2 < R ^ 2} :=
+    isOpen_lt (by unfold euclideanNormSq; fun_prop) continuous_const
   have hΩc : IsPreconnected {q : ℝ × EuclideanPoint (2 * m + 1) |
-      (q.1 - c) ^ 2 + euclideanSqNorm q.2 < R ^ 2} := by
+      (q.1 - c) ^ 2 + euclideanNormSq q.2 < R ^ 2} := by
     have h0 : ((c, 0) : ℝ × EuclideanPoint (2 * m + 1)) ∈ {q : ℝ × EuclideanPoint (2 * m + 1) |
-        (q.1 - c) ^ 2 + euclideanSqNorm q.2 < R ^ 2} := by
-      show (c - c) ^ 2 + euclideanSqNorm (0 : EuclideanPoint (2 * m + 1)) < R ^ 2
-      simp [euclideanSqNorm, euclideanNormSq]; positivity
+        (q.1 - c) ^ 2 + euclideanNormSq q.2 < R ^ 2} := by
+      show (c - c) ^ 2 + euclideanNormSq (0 : EuclideanPoint (2 * m + 1)) < R ^ 2
+      simp [euclideanNormSq]; positivity
     refine (StarConvex.isPathConnected (a := ((c, 0) : ℝ × EuclideanPoint (2 * m + 1))) ?_
       h0).isConnected.isPreconnected
     intro q hq a b ha hb hab
-    have hq' : (q.1 - c) ^ 2 + euclideanSqNorm q.2 < R ^ 2 := hq
-    show (a * c + b * q.1 - c) ^ 2 + euclideanSqNorm (a • (0 : EuclideanPoint (2 * m + 1)) +
+    have hq' : (q.1 - c) ^ 2 + euclideanNormSq q.2 < R ^ 2 := hq
+    show (a * c + b * q.1 - c) ^ 2 + euclideanNormSq (a • (0 : EuclideanPoint (2 * m + 1)) +
       b • q.2) < R ^ 2
-    have hsm : euclideanSqNorm (a • (0 : EuclideanPoint (2 * m + 1)) + b • q.2) =
-        b ^ 2 * euclideanSqNorm q.2 := by
-      simp only [smul_zero, zero_add, euclideanSqNorm, euclideanNormSq, Pi.smul_apply,
+    have hsm : euclideanNormSq (a • (0 : EuclideanPoint (2 * m + 1)) + b • q.2) =
+        b ^ 2 * euclideanNormSq q.2 := by
+      simp only [smul_zero, zero_add, euclideanNormSq, Pi.smul_apply,
         smul_eq_mul, Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => by ring
     rw [hsm, show a * c + b * q.1 - c = b * (q.1 - c) by
@@ -382,37 +382,37 @@ theorem smul_integral_planeWave_iteratedDeriv_eq_smoothCKLaplacian_iterate_of_ba
     have h0 := hS q.2
     nlinarith [sq_nonneg (q.1 - c)]
   have hhol : ∀ q : ℝ × EuclideanPoint (2 * m + 1),
-      holW (euclideanSqNorm q.2) = (Real.sqrt (euclideanSqNorm q.2) : ℂ) * I := fun q => by
+      holW (euclideanNormSq q.2) = (Real.sqrt (euclideanNormSq q.2) : ℂ) * I := fun q => by
     unfold holW; rw [ite_eq_left (hS q.2)]
-  have hΩD : {q : ℝ × EuclideanPoint (2 * m + 1) | (q.1 - c) ^ 2 + euclideanSqNorm q.2 < R ^ 2} ⊆
+  have hΩD : {q : ℝ × EuclideanPoint (2 * m + 1) | (q.1 - c) ^ 2 + euclideanNormSq q.2 < R ^ 2} ⊆
       axialDomain (2 * m + 1) (holDomain (Metric.ball (c : ℂ) R)) := fun q hq => by
-    have hq' : (q.1 - c) ^ 2 + euclideanSqNorm q.2 < R ^ 2 := hq
+    have hq' : (q.1 - c) ^ 2 + euclideanNormSq q.2 < R ^ 2 := hq
     have hsq := Real.sq_sqrt (hS q.2)
     refine ⟨?_, ?_⟩
-    · show (q.1 : ℂ) + holW (euclideanSqNorm q.2) ∈ Metric.ball (c : ℂ) R
+    · show (q.1 : ℂ) + holW (euclideanNormSq q.2) ∈ Metric.ball (c : ℂ) R
       rw [hhol, mem_ball_ofReal_add_mul_I_iff hR, hsq]
       exact hq'
-    · show (q.1 : ℂ) - holW (euclideanSqNorm q.2) ∈ Metric.ball (c : ℂ) R
-      rw [hhol, show (q.1 : ℂ) - (Real.sqrt (euclideanSqNorm q.2) : ℂ) * I =
-        (q.1 : ℂ) + ((-Real.sqrt (euclideanSqNorm q.2) : ℝ) : ℂ) * I by push_cast; ring,
+    · show (q.1 : ℂ) - holW (euclideanNormSq q.2) ∈ Metric.ball (c : ℂ) R
+      rw [hhol, show (q.1 : ℂ) - (Real.sqrt (euclideanNormSq q.2) : ℂ) * I =
+        (q.1 : ℂ) + ((-Real.sqrt (euclideanNormSq q.2) : ℝ) : ℂ) * I by push_cast; ring,
         mem_ball_ofReal_add_mul_I_iff hR, neg_sq, hsq]
       exact hq'
   have hΩW : ∀ q ∈ {q : ℝ × EuclideanPoint (2 * m + 1) |
-      (q.1 - c) ^ 2 + euclideanSqNorm q.2 < R ^ 2}, ∀ η : unitSphere (2 * m + 1),
+      (q.1 - c) ^ 2 + euclideanNormSq q.2 < R ^ 2}, ∀ η : unitSphere (2 * m + 1),
       (q.1 : ℂ) - (q.2 ⬝ᵥ spherePoint η : ℝ) * I ∈ Metric.ball (c : ℂ) R := fun q hq η => by
-    have hq' : (q.1 - c) ^ 2 + euclideanSqNorm q.2 < R ^ 2 := hq
+    have hq' : (q.1 - c) ^ 2 + euclideanNormSq q.2 < R ^ 2 := hq
     rw [show (q.1 : ℂ) - (q.2 ⬝ᵥ spherePoint η : ℝ) * I =
       (q.1 : ℂ) + ((-(q.2 ⬝ᵥ spherePoint η) : ℝ) : ℂ) * I by push_cast; ring,
       mem_ball_ofReal_add_mul_I_iff hR, neg_sq]
     have h1 := abs_dotProduct_spherePoint_le q.2 η
-    have h2 : (q.2 ⬝ᵥ spherePoint η) ^ 2 ≤ euclideanSqNorm q.2 := by
-      rw [← sq_abs, euclideanSqNorm, ← sq_euclideanNorm]
+    have h2 : (q.2 ⬝ᵥ spherePoint η) ^ 2 ≤ euclideanNormSq q.2 := by
+      rw [← sq_abs, ← sq_euclideanNorm]
       exact pow_le_pow_left₀ (abs_nonneg _) h1 2
     linarith
   exact smul_integral_planeWave_iteratedDeriv_eqOn_smoothCKLaplacian_iterate m
     Metric.isOpen_ball hf hint hΩ hΩc hΩD hΩW (t₀ := c)
-    (by show (c - c) ^ 2 + euclideanSqNorm (0 : EuclideanPoint (2 * m + 1)) < R ^ 2
-        simp [euclideanSqNorm, euclideanNormSq]; positivity) hp
+    (by show (c - c) ^ 2 + euclideanNormSq (0 : EuclideanPoint (2 * m + 1)) < R ^ 2
+        simp [euclideanNormSq]; positivity) hp
 
 /-- The Clifford product in coordinates (`cliffordMulCoord`) on coordinate vectors. -/
 theorem cliffordMulCoord_apply_coords (a b : EuclideanCliffordCoordinates n) :
@@ -823,14 +823,14 @@ theorem planeWaveIntegral_cpow_zero_ne_printedRecurrence (hn : 1 ≤ n)
 /-- On the ball `(x₀ − c)² + |x|² < R²` the plane-wave points `x₀ − i⟨x, ω⟩` lie in the disc
 `|z − c| < R`. -/
 theorem planeWavePoint_mem_ball {c R : ℝ} (hR : 0 < R) {q : ℝ × EuclideanPoint n}
-    (hq : (q.1 - c) ^ 2 + euclideanSqNorm q.2 < R ^ 2) (η : unitSphere n) :
+    (hq : (q.1 - c) ^ 2 + euclideanNormSq q.2 < R ^ 2) (η : unitSphere n) :
     (q.1 : ℂ) - (q.2 ⬝ᵥ spherePoint η : ℝ) * I ∈ Metric.ball (c : ℂ) R := by
   rw [show (q.1 : ℂ) - (q.2 ⬝ᵥ spherePoint η : ℝ) * I =
     (q.1 : ℂ) + ((-(q.2 ⬝ᵥ spherePoint η) : ℝ) : ℂ) * I by push_cast; ring,
     mem_ball_ofReal_add_mul_I_iff hR, neg_sq]
   have h1 := abs_dotProduct_spherePoint_le q.2 η
-  have h2 : (q.2 ⬝ᵥ spherePoint η) ^ 2 ≤ euclideanSqNorm q.2 := by
-    rw [← sq_abs, euclideanSqNorm, ← sq_euclideanNorm]
+  have h2 : (q.2 ⬝ᵥ spherePoint η) ^ 2 ≤ euclideanNormSq q.2 := by
+    rw [← sq_abs, ← sq_euclideanNorm]
     exact pow_le_pow_left₀ (abs_nonneg _) h1 2
   linarith
 
@@ -843,9 +843,9 @@ theorem smoothCKMonogenicOnNhd_integral_planeWave_of_ball {f : ℂ → ℂ} {c R
     (hf : DifferentiableOn ℂ f (Metric.ball (c : ℂ) R)) :
     SmoothCKMonogenicOnNhd (fun p => (𝔈).symm (∫ η, 𝔈 (planeWaveHom η
         (f ((p.1 : ℂ) - (p.2 ⬝ᵥ spherePoint η : ℝ) * I))) ∂sphereMeasure n))
-      {q : ℝ × EuclideanPoint n | (q.1 - c) ^ 2 + euclideanSqNorm q.2 < R ^ 2} := by
-  have hΩ : IsOpen {q : ℝ × EuclideanPoint n | (q.1 - c) ^ 2 + euclideanSqNorm q.2 < R ^ 2} :=
-    isOpen_lt (by unfold euclideanSqNorm euclideanNormSq; fun_prop) continuous_const
+      {q : ℝ × EuclideanPoint n | (q.1 - c) ^ 2 + euclideanNormSq q.2 < R ^ 2} := by
+  have hΩ : IsOpen {q : ℝ × EuclideanPoint n | (q.1 - c) ^ 2 + euclideanNormSq q.2 < R ^ 2} :=
+    isOpen_lt (by unfold euclideanNormSq; fun_prop) continuous_const
   have h := smoothCKMonogenicOnNhd_integral_param (μ := sphereMeasure n)
     (Metric.isOpen_ball.preimage contDiff_cauchyPlaneWaveArg.continuous)
     (contDiffOn_planeWaveKernel Metric.isOpen_ball hf) continuous_spherePoint

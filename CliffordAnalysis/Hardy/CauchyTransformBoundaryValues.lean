@@ -395,7 +395,7 @@ theorem cliffordCauchyTransform_add_neg (hn : 1 ≤ n) {C r : ℝ≥0}
     have hneg : ∀ y, (ball (0 : EuclideanPoint n) 1).indicator h (-y) =
         -(ball (0 : EuclideanPoint n) 1).indicator h y := fun y => by
       have hs : rr (-y) = rr y := by
-        simp only [rr, ckSqNorm, euclideanSqNorm, euclideanNormSq, Pi.neg_apply, neg_sq]
+        simp only [rr, ckSqNorm, euclideanNormSq, Pi.neg_apply, neg_sq]
       by_cases hb : y ∈ ball (0 : EuclideanPoint n) 1
       · have hb' : -y ∈ ball (0 : EuclideanPoint n) 1 := by simpa using hb
         rw [indicator_of_mem hb, indicator_of_mem hb']
@@ -420,23 +420,23 @@ theorem cliffordCauchyTransform_add_neg (hn : 1 ≤ n) {C r : ℝ≥0}
 `T̂φ(x₀, x) − T̂φ(−x₀, x) = J(x₀, x)` (`cliffordCauchyTransform_sub_neg`). -/
 def cauchyJumpIntegral (u : EuclideanPoint n → EuclideanCliffordCoordinates n)
     (p : ℝ × EuclideanPoint n) : EuclideanCliffordCoordinates n :=
-  ∫ z, (2 * (1 + euclideanSqNorm z) ^ (-((n : ℝ) + 1) / 2)) • u (p.2 - p.1 • z)
+  ∫ z, (2 * (1 + euclideanNormSq z) ^ (-((n : ℝ) + 1) / 2)) • u (p.2 - p.1 • z)
 
 /-- `J` is continuous on `ℝ^{n+1}` for `φ` continuous with compact support. -/
 theorem continuous_cauchyJumpIntegral
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : Continuous u)
     (huc : HasCompactSupport u) : Continuous (cauchyJumpIntegral u) := by
   obtain ⟨B, hB⟩ := hu.norm.bddAbove_range_of_hasCompactSupport huc.norm
-  set w : EuclideanPoint n → ℝ := fun z => 2 * (1 + euclideanSqNorm z) ^ (-((n : ℝ) + 1) / 2)
+  set w : EuclideanPoint n → ℝ := fun z => 2 * (1 + euclideanNormSq z) ^ (-((n : ℝ) + 1) / 2)
   have hw0 : ∀ z, 0 ≤ w z := fun z => by
-    have := euclideanSqNorm_nonneg z
+    have := euclideanNormSq_nonneg z
     positivity
-  have hwi : Integrable w := integrable_one_add_euclideanSqNorm_rpow.const_mul 2
+  have hwi : Integrable w := integrable_one_add_euclideanNormSq_rpow.const_mul 2
   have hwc : Continuous w := by
-    have hc : Continuous fun z : EuclideanPoint n => 1 + euclideanSqNorm z := by
-      unfold euclideanSqNorm euclideanNormSq; fun_prop
+    have hc : Continuous fun z : EuclideanPoint n => 1 + euclideanNormSq z := by
+      unfold euclideanNormSq; fun_prop
     exact continuous_const.mul
-      (hc.rpow_const fun z => Or.inl (by linarith [euclideanSqNorm_nonneg z]))
+      (hc.rpow_const fun z => Or.inl (by linarith [euclideanNormSq_nonneg z]))
   refine continuous_of_dominated (bound := fun z => w z * B) (fun p => ?_)
     (fun p => Eventually.of_forall fun z => ?_) (hwi.mul_const B)
     (Eventually.of_forall fun z => ?_)
@@ -451,7 +451,7 @@ theorem cauchyJumpIntegral_zero (u : EuclideanPoint n → EuclideanCliffordCoord
     (t : EuclideanPoint n) :
     cauchyJumpIntegral u ((0 : ℝ), t) = (sphereMeasure (n + 1)).real univ • u t := by
   simp only [cauchyJumpIntegral, zero_smul, sub_zero]
-  rw [integral_smul_const, integral_two_mul_one_add_euclideanSqNorm_rpow]
+  rw [integral_smul_const, integral_two_mul_one_add_euclideanNormSq_rpow]
 
 /-! ### The one-sided limits -/
 

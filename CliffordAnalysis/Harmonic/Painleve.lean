@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.CauchyBox
-public import CliffordAnalysis.Smooth.SphereReflection
 
 /-!
 # Painlevé's theorem for hyperplanes, spheres, Lipschitz graphs and `C¹` hypersurfaces

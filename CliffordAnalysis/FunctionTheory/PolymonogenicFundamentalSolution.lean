@@ -53,7 +53,7 @@ the Clifford coefficients because `∂₀` comes with `e₀ = 1`:
 proved on test functions (`ckDistributionalDiracWith_ckOfFun_ckAxisMonomial_succ_apply`), and
 `(x₀^{k+1}/(k+1)!) δ = 0`.  So `D g_{k+2} = g_{k+1}` and `D^{k+1} g_{k+1} = D g₁ = δ`.
 
-The paper's own statements: `Literature/Bra76a.lean`.
+The paper's own statements: `Literature/Brackx1976KMonogenic.lean`.
 -/
 
 @[expose] public section
@@ -282,19 +282,6 @@ theorem mapCLM_ckOfFun (L : EuclideanCliffordAlgebra n →ₗ[ℝ] EuclideanClif
     ← ContinuousLinearMap.integral_comp_comm _ (φ.integrable_smul (hf.locallyIntegrableOn _))]
   refine integral_congr_ae (.of_forall fun x => ?_)
   simp
-
-theorem ckOfFun_const_smul {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
-    (hf : LocallyIntegrable (fun x => 𝔈 n (f x))) (c : ℝ) :
-    ckOfFun (fun x => c • f x) = c • ckOfFun f := by
-  have hcf : LocallyIntegrable (fun x => 𝔈 n (c • f x)) := by
-    have h := hf.smul c
-    simp only [map_smul]
-    exact h
-  ext φ : 1
-  rw [smul_apply, ckOfFun_apply hcf, ckOfFun_apply hf, ← integral_smul]
-  refine integral_congr_ae (.of_forall fun x => ?_)
-  simp only [map_smul]
-  rw [smul_comm]
 
 /-! ## The fundamental solution of `D` -/
 

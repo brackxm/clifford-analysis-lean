@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.Examples.RightDirac
 public import CliffordAnalysis.Polynomial.RightFischerDirectSum
-public import CliffordAnalysis.Polynomial.TwoSided
 public import CliffordAnalysis.Smooth.TwoSided
 
 /-!

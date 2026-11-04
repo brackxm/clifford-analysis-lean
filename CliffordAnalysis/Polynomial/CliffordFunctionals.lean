@@ -6,10 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.CliffordHStar
-public import Mathlib.Analysis.Convex.Cone.Extension
 public import Mathlib.Analysis.LocallyConvex.Separation
-public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
-public import Mathlib.Analysis.Real.Sqrt
 
 /-!
 # `Cl_{0,n}`-linear against real-linear functionals
@@ -23,7 +20,8 @@ functional `T : X → Cl_{0,n}` is determined by any one of its real traces
 * `T = 0` as soon as `τ_{e_A} T = 0` for one `A` (`eq_zero_of_traceFunctional_eq_zero`);
 * every real functional is `τ_{e_A} T_A` for exactly one `Cl_{0,n}`-linear `T_A`
   (`cliffordLinearOfReal`, `traceFunctional_cliffordLinearOfReal`), so `T ↦ τ_{e_A} T` is a
-  bijection (`cliffordFunctionalEquiv`).
+  bijection (`cliffordFunctionalEquiv`, `existsUnique_traceFunctional_eq`,
+  `eq_zero_iff_exists_traceFunctional_eq_zero`, the forms of [DB79, Proposition 1.1]).
 
 `T_A f` is the element `μ` with `T(ē_A λ f) = τ(μ λ)` for all `λ`, which exists and is unique
 because the trace represents the real functionals on `Cl_{0,n}` (`existsUnique_cliffordTrace`);
@@ -180,6 +178,23 @@ def cliffordFunctionalEquiv (s : Finset (Fin n)) :
         sub_self]
     exact sub_eq_zero.mp (eq_zero_of_traceFunctional_eq_zero h)
   right_inv := traceFunctional_cliffordLinearOfReal s
+
+/-- **[DB79, Proposition 1.1, p. 15]**: for each `A`, every real functional `T` is `τ_{e_A} T_A`
+for exactly one left `Cl_{0,n}`-linear `T_A`. -/
+theorem existsUnique_traceFunctional_eq (s : Finset (Fin n)) (T : X →ₗ[ℝ] ℝ) :
+    ∃! T' : X →ₗ[EuclideanCliffordAlgebra n] EuclideanCliffordAlgebra n,
+      ∀ f, cliffordTrace n (euclideanCliffordMonomial n s * T' f) = T f :=
+  ⟨cliffordLinearOfReal s T, fun f =>
+    LinearMap.congr_fun (traceFunctional_cliffordLinearOfReal s T) f,
+    fun _ h => (cliffordFunctionalEquiv s).injective ((LinearMap.ext h).trans
+      (traceFunctional_cliffordLinearOfReal s T).symm)⟩
+
+/-- **[DB79, Proposition 1.1, p. 15]**: `T = 0` iff `τ_{e_A} T = 0` for some `A`. -/
+theorem eq_zero_iff_exists_traceFunctional_eq_zero
+    (T : X →ₗ[EuclideanCliffordAlgebra n] EuclideanCliffordAlgebra n) :
+    T = 0 ↔ ∃ s : Finset (Fin n), traceFunctional s T = 0 :=
+  ⟨fun h => ⟨∅, by rw [h]; ext; simp [traceFunctional_apply]⟩,
+    fun ⟨_, hs⟩ => eq_zero_of_traceFunctional_eq_zero hs⟩
 
 /-! ### The Hahn–Banach theorem for `Cl_{0,n}`-modules [BDS82, 2.10] -/
 

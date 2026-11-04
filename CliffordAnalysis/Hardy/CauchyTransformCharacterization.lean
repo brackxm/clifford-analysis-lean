@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Hardy.CauchyTransformJump
-public import CliffordAnalysis.FunctionTheory.CKPrimitive
 public import CliffordAnalysis.FunctionTheory.ConjugateHarmonic
 public import CliffordAnalysis.CKSmooth.Painleve
 public import CliffordAnalysis.CKSmooth.Classical

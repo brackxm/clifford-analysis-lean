@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.Derivative
-public import Mathlib.Algebra.MvPolynomial.Rename
 
 /-!
 # Polynomial Cauchy–Kovalevskaya coordinate splitting

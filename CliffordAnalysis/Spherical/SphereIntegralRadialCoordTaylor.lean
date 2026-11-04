@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Spherical.FinitePartRadialDirac
 public import CliffordAnalysis.Spherical.RadialDelta
-public import CliffordAnalysis.Spherical.RadialPowerResidueLaplacianIterate
 
 /-!
 # The Taylor coefficients of the coordinate spherical means

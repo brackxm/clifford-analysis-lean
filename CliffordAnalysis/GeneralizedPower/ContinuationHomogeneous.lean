@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedPower.Continuation
-public import CliffordAnalysis.FunctionTheory.CKPrimitive
 public import CliffordAnalysis.CKSmooth.GeneralizedPowerHomogeneous
 
 /-!
@@ -68,7 +67,7 @@ theorem smul_mem_generalizedPowerDomain {t : ℝ} (ht : 0 < t) {p : ℝ × Eucli
     (hp : p ∈ axialDomain n generalizedPowerDomain) : t • p ∈
         axialDomain n generalizedPowerDomain := by
   rw [mem_axialDomain_generalizedPowerDomain] at hp ⊢
-  simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul, euclideanSqNorm_smul, mul_pow]
+  simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul, euclideanNormSq_smul, mul_pow]
   exact ⟨mul_pos (by positivity) hp.1, mul_lt_mul_of_pos_left hp.2 (by positivity)⟩
 
 /-- A continuation to `{x ≠ 0}` of a function homogeneous on `{|x₀| < |x|}` is homogeneous. -/

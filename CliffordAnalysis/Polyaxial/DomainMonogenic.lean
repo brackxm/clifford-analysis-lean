@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polyaxial.MonogenicComponent
-public import CliffordAnalysis.Harmonic.Polyaxial.PolyaxialDomainCommutation
 
 /-!
 # `Π_{(k)} f` on `L₂(Ω_D; V)` has a monogenic representative
@@ -40,6 +39,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {N : ℕ} {m : Fin N → ℕ} {D : Set (Fin N → ℝ)}
 

@@ -6,10 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.FockSpace
-public import Mathlib.Algebra.Star.Pi
-public import Mathlib.Basic.Complex.BigOperators
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
 # Complex structures and maximal isotropic subspaces
@@ -157,20 +154,6 @@ variable (m) in
 /-- The standard complex structure `J₀ (v₀, v₁) = (v₁, −v₀)` on `ℝ^{2m} = ℝ^m × ℝ^m`. -/
 def standardComplexStructure : Matrix (Fin 2 × Fin m) (Fin 2 × Fin m) ℝ := fun p q =>
   if p.2 = q.2 then (if p.1 = 0 ∧ q.1 = 1 then 1 else if p.1 = 1 ∧ q.1 = 0 then -1 else 0) else 0
-
-theorem standardComplexStructure_mul_self :
-    standardComplexStructure m * standardComplexStructure m = -1 := by
-  ext ⟨a, j⟩ ⟨b, k⟩
-  fin_cases a <;> fin_cases b <;>
-    simp [standardComplexStructure, Matrix.mul_apply, Fintype.sum_prod_type, Matrix.one_apply,
-      eq_comm, apply_ite (fun x : ℝ => -x)]
-
-theorem standardComplexStructure_transpose_mul_self :
-    (standardComplexStructure m)ᵀ * standardComplexStructure m = 1 := by
-  ext ⟨a, j⟩ ⟨b, k⟩
-  fin_cases a <;> fin_cases b <;>
-    simp [standardComplexStructure, Matrix.mul_apply, Fintype.sum_prod_type, Matrix.one_apply,
-      eq_comm, apply_ite (fun x : ℝ => -x)]
 
 theorem complexify_standardComplexStructure_mulVec (v : 𝕍) (j : Fin m) :
     (complexify (standardComplexStructure m) *ᵥ v) (0, j) = v (1, j) ∧

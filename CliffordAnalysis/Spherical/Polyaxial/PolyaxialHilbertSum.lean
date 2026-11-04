@@ -94,6 +94,8 @@ open MeasureTheory
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 /-! ## The splitting `ℝ^m = ℝ^{m_1} × ⋯ × ℝ^{m_N}` -/
 
 /-- The dimension `m = m_1 + ⋯ + m_N` of `ℝ^m = ℝ^{m_1} × ⋯ × ℝ^{m_N}`

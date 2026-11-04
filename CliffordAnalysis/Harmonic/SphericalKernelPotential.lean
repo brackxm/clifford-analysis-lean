@@ -6,8 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.SphericalTransformIntegral
-public import CliffordAnalysis.Analysis.NewtonianPotential
-public import CliffordAnalysis.Analysis.HarmonicConstructions
+public import ClassicalAnalysis.NewtonianPotential
 
 /-!
 # The harmonic potential of the spherical kernel, and the normal convergence of its expansions
@@ -72,6 +71,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology InnerProductSpace
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -219,7 +220,7 @@ theorem smoothDirac_sphericalPotential {u y : EuclideanPoint n} (hu : u ≠ 0)
           cliffordCoordinates (fun _ : EuclideanPoint n => (1 : EuclideanCliffordAlgebra n)) w := by
         funext w; simp [g, cliffordCoordinates_apply, map_smul]
       rw [hc]
-      exact ((contDiff_euclideanNormSq.differentiable (by simp)).differentiableAt.rpow_const
+      exact (((contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).differentiable (by simp)).differentiableAt.rpow_const
         (Or.inl (euclideanNormSq_ne_zero hw))).smul (differentiableAt_const _)
   have hgsub : DifferentiableAt ℝ (cliffordCoordinates fun z => g (z + -x)) y := by
     have h := (hgd (y + -x) (by rwa [← sub_eq_add_neg])).comp y
@@ -367,7 +368,7 @@ theorem exists_summable_norm_sphericalKernelTerm_le (hn : 3 ≤ n) (y : Euclidea
           CliffordAlgebra.ι (euclideanQuadraticForm n))
     refine ContinuousOn.mul (ContinuousOn.abs (continuousOn_const.mul fun u hu => ?_))
       hι.norm.continuousOn
-    exact (contDiff_euclideanNormSq.continuous.continuousAt.rpow_const
+    exact ((contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).continuous.continuousAt.rpow_const
       (Or.inl (euclideanNormSq_ne_zero (hK0 u hu)))).continuousWithinAt
   obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn hgc
   refine ⟨fun k => ((n : ℝ) - 2 + 2 * k) / ((n : ℝ) - 2) *
@@ -464,19 +465,5 @@ theorem exists_summable_norm_sphericalKernelOuterTerm_le (hn : 3 ≤ n) {u : Euc
           simp only [B]; ring
       _ ≤ ‖cliffordMulCoord n‖ * (M * (r / ρ) ^ k) * B := by
           gcongr
-
-/-- The expansion (13.2) through `sphericalKernelTerm`, `n ≥ 3`, `u ≠ 0`, `|u| |y| > 1`. -/
-theorem hasSum_sphericalKernelTerm (hn : 3 ≤ n) {y u : EuclideanPoint n} (hu : u ≠ 0)
-    (hyu : euclideanNorm (inversionMap u) < euclideanNorm y) :
-    HasSum (sphericalKernelTerm n y u)
-      (euclideanCliffordCoordinateEquiv n (sphericalKernel n y u)) :=
-  hasSum_sphericalKernel hn hu hyu
-
-/-- The expansion (13.4) through `sphericalKernelOuterTerm`, `n ≥ 3`, `u ≠ 0`, `|u| |y| < 1`. -/
-theorem hasSum_sphericalKernelOuterTerm (hn : 3 ≤ n) {y u : EuclideanPoint n} (hu : u ≠ 0)
-    (hyu : euclideanNorm y < euclideanNorm (inversionMap u)) :
-    HasSum (sphericalKernelOuterTerm n y u)
-      (euclideanCliffordCoordinateEquiv n (sphericalKernel n y u)) :=
-  hasSum_sphericalKernel_outer hn hu hyu
 
 end CliffordAnalysis

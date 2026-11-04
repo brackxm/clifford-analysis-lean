@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Euclidean.SignatureClifford
 public import CliffordAnalysis.Euclidean.ComplexClifford
 public import CliffordAnalysis.Euclidean.SignatureSplit
 public import Mathlib.Algebra.Algebra.Subalgebra.Centralizer
@@ -374,10 +373,6 @@ theorem complexSigIdempotentPlus_mul_minus :
 theorem complexSigIdempotentPlus_mem_center (hn : Odd (p + q)) :
     complexSigIdempotentPlus p q ∈ Subalgebra.center ℂ (ComplexSig p q) :=
   Subalgebra.smul_mem _ (add_mem (one_mem _) (complexSigChirality_mem_center p q hn)) _
-
-theorem complexSigIdempotentMinus_mem_center (hn : Odd (p + q)) :
-    complexSigIdempotentMinus p q ∈ Subalgebra.center ℂ (ComplexSig p q) :=
-  Subalgebra.smul_mem _ (sub_mem (one_mem _) (complexSigChirality_mem_center p q hn)) _
 
 /-- For even `p + q`, `e_N` commutes with the even subalgebra `ℝ⁺_{p,q}`. -/
 theorem commute_sigPseudoscalar_of_mem_even (h : Even (p + q)) {x : SigCliffordAlgebra p q}

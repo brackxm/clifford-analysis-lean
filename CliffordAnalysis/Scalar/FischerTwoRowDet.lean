@@ -93,10 +93,6 @@ theorem evalMatrix_apply {κ ι : Type*} (Q : ι → MvPolynomial (Fin ν) ℝ) 
 def evalAtPoints {κ : Type*} (p : κ → Fin ν → ℝ) : MvPolynomial (Fin ν) ℝ →ₗ[ℝ] κ → ℝ :=
   LinearMap.pi fun α => (aeval (p α)).toLinearMap
 
-theorem evalAtPoints_apply {κ : Type*} (p : κ → Fin ν → ℝ) (F : MvPolynomial (Fin ν) ℝ)
-    (α : κ) : evalAtPoints p F α = eval (p α) F := by
-  simp [evalAtPoints]
-
 /-- **The matrix rank is at most the rank of the system** [Fis18, §9, p. 53, footnote]: at any
 points, the rank of `Q_β(ξ^(α))` is at most the rank of the smallest Schar containing the
 `Q_β`. -/

@@ -6,7 +6,6 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Harmonic.PoissonRepresentation
 public import CliffordAnalysis.Harmonic.MonogenicTaylor
 public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 
@@ -60,6 +59,8 @@ noncomputable section
 open MeasureTheory Filter Topology Metric
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

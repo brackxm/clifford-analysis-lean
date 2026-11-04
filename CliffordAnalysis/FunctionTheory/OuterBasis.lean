@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.FunctionTheory.Runge
 public import CliffordAnalysis.FunctionTheory.LaurentAnnulus
-public import CliffordAnalysis.Harmonic.Analyticity
 public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 

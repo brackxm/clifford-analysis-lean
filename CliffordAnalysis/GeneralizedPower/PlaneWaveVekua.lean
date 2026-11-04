@@ -73,8 +73,8 @@ theorem planeWaveIntegral_eq_axialPolarMul {f : ℂ → ℂ} (hf : Continuous f)
   obtain ⟨r, hr, η, rfl⟩ := exists_eq_smul_euclideanSpaceEquiv (x := x) hp
   have hc : Continuous fun s : ℝ => f ((r * s : ℝ) + x₀ * I) :=
     hf.comp ((continuous_ofReal.comp (continuous_const.mul continuous_id)).add continuous_const)
-  have hsq : √(euclideanSqNorm (r • euclideanSpaceEquiv n η.1)) = r :=
-    sqrt_euclideanSqNorm_smul_unitSphere η hr.le
+  have hsq : √(euclideanNormSq (r • euclideanSpaceEquiv n η.1)) = r :=
+    sqrt_euclideanNormSq_smul_unitSphere η hr.le
   have hrep := sphereIntegral_planeWave_mul_sphereRestrict_of_continuous hc hM η
   simp only [planeWaveIntegral, sphereRestrictCoord_apply, sphereCoordinates_apply,
     LinearEquiv.symm_apply_apply]
@@ -110,7 +110,7 @@ theorem planeWaveVekua_contDiffOn_axialCauchyRiemann (hn : 0 < n) {f : ℂ → �
     fun p hp => planeWaveIntegral_eq_axialPolarMul hf.continuous hM fun h => by
       have := hp
       simp only [axialPolarDomain, Set.mem_ofPred_eq, h] at this
-      simp [euclideanSqNorm, euclideanNormSq] at this
+      simp [euclideanNormSq] at this
   obtain ⟨hA, hB, hsys⟩ := axialPolarCauchyRiemann_of_smoothCKMonogenicOnNhd hn hV (fun q hq => hq)
     hPk hmono hM0 hF hFeq
   exact ⟨hA, hB, fun q hq => hsys q hq⟩

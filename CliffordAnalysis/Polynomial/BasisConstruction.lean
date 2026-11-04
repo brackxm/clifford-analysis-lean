@@ -6,7 +6,6 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Euclidean.Basis
 public import CliffordAnalysis.Polynomial.MonogenicDimension
 public import Mathlib.RingTheory.TensorProduct.Maps
 

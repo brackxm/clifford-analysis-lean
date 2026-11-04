@@ -5,9 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Analysis.PolarTestFunction
+public import ClassicalAnalysis.PolarTestFunction
 public import CliffordAnalysis.Distribution.Signum
-public import CliffordAnalysis.Spherical.Restriction
 
 /-!
 # The converse of [Bra19, Lemma 1]
@@ -23,7 +22,7 @@ Helgason: a smooth `φ(r, ω)` on `ℝ × ℝ^m` whose support is bounded in `r`
 ## The argument
 
 Through the isometry `ℝ^m ≅ EuclideanSpace ℝ (Fin m)` this is
-`exists_contDiff_hasCompactSupport_smul_eq` (`Analysis/PolarTestFunction.lean`), with
+`exists_contDiff_hasCompactSupport_smul_eq` (`ClassicalAnalysis/PolarTestFunction.lean`), with
 `Qₙ(v) = Pₙ(v)`, smooth (`contDiff_eval_mvPolynomial'`) and homogeneous
 (`mvPolynomial_eval_smul_of_isHomogeneous`).
 
@@ -37,6 +36,8 @@ noncomputable section
 open scoped ContDiff
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {m : ℕ}
 

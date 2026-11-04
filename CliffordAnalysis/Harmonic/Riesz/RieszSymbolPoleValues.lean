@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Riesz.RieszSymbolPoles
-public import CliffordAnalysis.Analysis.SimplePoleCircleAverage
+public import ClassicalAnalysis.SimplePoleCircleAverage
 
 /-!
 # The values of `(−iy)^α` at its poles
@@ -50,6 +50,8 @@ open Set Filter Topology Metric
 open scoped ContDiff
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ) (hcs : HasCompactSupport φ)
 include hφ hcs

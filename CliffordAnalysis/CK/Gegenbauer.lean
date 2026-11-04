@@ -6,11 +6,9 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Gegenbauer.Basic
+public import ClassicalAnalysis.Gegenbauer.Basic
 public import CliffordAnalysis.CK.PositionPowerExtension
 public import CliffordAnalysis.Polynomial.CliffordHermite
-public import CliffordAnalysis.CK.TimeCoefficient
-public import CliffordAnalysis.CK.CoefficientDirac
 public import CliffordAnalysis.CK.ConjugateDirac
 public import CliffordAnalysis.Scalar.Fischer
 
@@ -62,6 +60,8 @@ noncomputable section
 open scoped BigOperators
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 open Finset MvPolynomial
 

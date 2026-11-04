@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Algebra.CartanDieudonneSharp
 public import CliffordAnalysis.Euclidean.SignatureSpin
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # Cartan–Dieudonné for `ℝ^{p,q}` and `Pin(p, q)` as products of unit vectors
@@ -44,6 +43,8 @@ See the reference key in `references.md`.
 open CliffordAlgebra QuadraticMap Module
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {p q : ℕ}
 

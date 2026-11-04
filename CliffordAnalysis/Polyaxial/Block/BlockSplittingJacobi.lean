@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polyaxial.Block.BlockMonogenicSplittingDimension
-public import CliffordAnalysis.Spherical.Polyaxial.SeparatelyMonogenicBasis
 
 /-!
 # Two blocks: the Jacobi factors give the splitting by `Π_{(k,l)}`

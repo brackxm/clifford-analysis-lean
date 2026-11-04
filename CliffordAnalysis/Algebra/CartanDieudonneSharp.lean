@@ -49,6 +49,8 @@ open QuadraticMap Module LinearMap.BilinForm
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {M : Type*} [AddCommGroup M] [Module ℝ M] {Q : QuadraticForm ℝ M}
 
 /-- **Witt's step with one reflection**: if `Q y = Q x` and `Q(y − x) ≠ 0` then

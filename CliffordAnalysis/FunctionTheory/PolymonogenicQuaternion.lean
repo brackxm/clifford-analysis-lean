@@ -774,11 +774,6 @@ def quaternionConjPointCLM : EuclideanPoint 4 →L[ℝ] ℍ :=
       map_add' := fun x y => by ext <;> simp [quaternionPoint] <;> ring
       map_smul' := fun c x => by ext <;> simp [quaternionPoint] }
 
-/-- `x ↦ x̄` as a continuous linear map, applied. -/
-theorem quaternionConjPointCLM_apply (x : EuclideanPoint 4) :
-    quaternionConjPointCLM x = star (quaternionPoint x) :=
-  rfl
-
 /-- **`g_k` is real-analytic in `ℝ⁴ ∖ {0}`** [Bra76a, §3 (i)]. -/
 theorem analyticOnNhd_quaternionKernel (k : ℕ) :
     AnalyticOnNhd ℝ (quaternionKernel k) {x | x ≠ 0} := by
@@ -871,6 +866,16 @@ theorem contDiffOn_quaternionPartial {f : EuclideanPoint 4 → ℍ} {U : Set (Eu
     (hU : IsOpen U) (hf : ContDiffOn ℝ ∞ f U) (j : Fin 4) :
     ContDiffOn ℝ ∞ (quaternionPartial j f) U :=
   (hf.fderiv_of_isOpen hU (by simp)).clm_apply contDiffOn_const
+
+/-- `∂ⱼ f(y)` depends only on the germ of `f` at `y`. -/
+theorem quaternionPartial_congr_of_eventuallyEq {f g : EuclideanPoint 4 → ℍ} {y : EuclideanPoint 4}
+    (h : f =ᶠ[𝓝 y] g) (j : Fin 4) : quaternionPartial j f y = quaternionPartial j g y := by
+  rw [quaternionPartial, quaternionPartial, h.fderiv_eq]
+
+/-- `D_q f(y)` depends only on the germ of `f` at `y`. -/
+theorem quaternionDirac_congr_of_eventuallyEq {f g : EuclideanPoint 4 → ℍ} {y : EuclideanPoint 4}
+    (h : f =ᶠ[𝓝 y] g) : quaternionDirac f y = quaternionDirac g y := by
+  simp only [quaternionDirac, quaternionPartial_congr_of_eventuallyEq h]
 
 /-- `Δ` preserves smoothness on an open set. -/
 theorem contDiffOn_quaternionLaplacian {f : EuclideanPoint 4 → ℍ} {U : Set (EuclideanPoint 4)}

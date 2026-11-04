@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CK.FueterExpansion
-public import CliffordAnalysis.CK.RightEquivalence
 
 /-!
 # The Fueter monomials as a basis over the right Clifford action

@@ -7,8 +7,6 @@ module
 
 public import CliffordAnalysis.AnalyticFunctional.SphereManifoldAnalytic
 public import CliffordAnalysis.Polyaxial.Block.BlockLaurentEquations
-public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
-public import Mathlib.Analysis.Calculus.SmoothSeries
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.PSeries
 

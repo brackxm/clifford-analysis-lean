@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.MonogenicDimension
-public import CliffordAnalysis.Polynomial.PositionDirac
 
 /-!
 # The Dirac operator on position powers of monogenics: the closed constants

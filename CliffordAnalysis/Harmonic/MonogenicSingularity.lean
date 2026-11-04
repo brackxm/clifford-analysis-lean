@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.RemovableSingularity
-public import CliffordAnalysis.Harmonic.HarmonicConvergence
 public import CliffordAnalysis.Harmonic.HarmonicRegularity
 public import CliffordAnalysis.Harmonic.Liouville
 
@@ -40,6 +39,8 @@ open Filter Topology Metric InnerProductSpace
 open scoped ContDiff
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

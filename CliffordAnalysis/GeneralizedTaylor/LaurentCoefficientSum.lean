@@ -111,7 +111,7 @@ theorem isGeneralizedLaurentOrder_sum_generalizedCauchyTransform
 
 /-- **The splitting on `S_ρ × ℝ`**: `f(t, ρξ) = f¹_ρ(t) − ξ f²_ρ(t)`, in coordinates. -/
 theorem generalizedCauchyTransform_sum_smul_unit (hP : ∀ α, P α ∈ homogeneousMonogenicSubmodule n k)
-    (hF : ∀ α, Continuous (F α)) {ξ : EuclideanPoint n} (hξ : euclideanSqNorm ξ = 1) {ρ : ℝ}
+    (hF : ∀ α, Continuous (F α)) {ξ : EuclideanPoint n} (hξ : euclideanNormSq ξ = 1) {ρ : ℝ}
     (hρ : ρ ≠ 0) (a b t : ℝ) :
     𝔈 ((∑ α ∈ S, generalizedCauchyTransform k (P α) (F α) a b) (t, ρ • ξ)) =
       generalizedCauchyTransformSumFirstPart S k P F a b ξ ρ t -
@@ -197,7 +197,7 @@ test function `θ`, `ρⱼ^{k+n−1} ⟨θ, f¹_{ρⱼ}⟩ → 0` and
 theorem generalizedLaurentCoefficient_sum_generalizedCauchyTransform (hnk : 2 ≤ n + 2 * k)
     (hP : ∀ α, P α ∈ homogeneousMonogenicSubmodule n k) (hF : ∀ α, Continuous (F α))
     {a b R : ℝ} (hab : a ≤ b) (haR : -R < a) (hbR : b < R) (hR : -R ≤ R)
-    {ξ : EuclideanPoint n} (hξ : euclideanSqNorm ξ = 1) {ρ : ℕ → ℝ} (hρ : ∀ j, 0 < ρ j)
+    {ξ : EuclideanPoint n} (hξ : euclideanNormSq ξ = 1) {ρ : ℕ → ℝ} (hρ : ∀ j, 0 < ρ j)
     (hρ0 : Tendsto ρ atTop (𝓝[>] 0)) :
     IsGeneralizedLaurentOrder k (∑ α ∈ S, generalizedCauchyTransform k (P α) (F α) a b) ∧
     SmoothCKMonogenicOnNhd (∑ α ∈ S, generalizedCauchyTransform k (P α) (F α) a b)

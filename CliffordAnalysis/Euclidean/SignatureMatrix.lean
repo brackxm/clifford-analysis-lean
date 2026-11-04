@@ -6,9 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.SignatureClifford
-public import Mathlib.Algebra.CharP.Invertible
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
-public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
 
 /-!
 # Matrix models of the low-dimensional `ℝ_{p,q}`

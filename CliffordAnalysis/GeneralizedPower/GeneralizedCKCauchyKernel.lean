@@ -202,7 +202,7 @@ theorem smoothCKMonogenicOnNhd_ckCauchyKernel :
 /-- On the axis the Cauchy kernel is `sgn(t) |t|^{−n}`: `t (t²)^{−(n+1)/2}`. -/
 theorem ckCauchyKernel_axis (t : ℝ) :
     𝔈 (ckCauchyKernel n (t, 0)) = (t * (t ^ 2) ^ (-((n : ℝ) + 1) / 2)) • 𝔈 1 := by
-  simp [ckCauchyKernel, smoothAxial, ckKernelA, euclideanSqNorm, euclideanNormSq, map_smul]
+  simp [ckCauchyKernel, smoothAxial, ckKernelA, euclideanNormSq, map_smul]
 
 /-- **The Cauchy kernel is the generalized CK extension of `sgn(x₀) |x₀|^{−n}`** near every axis
 point `t₀ ≠ 0` [DDG23, Proposition 4.6 (4.3), p. 11, `k = 1`], `n ≥ 1`. -/

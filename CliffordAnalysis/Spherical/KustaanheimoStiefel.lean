@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.Spin.QuaternionRotation
-public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 
 /-!
 # The Kustaanheimo–Stiefel transformation

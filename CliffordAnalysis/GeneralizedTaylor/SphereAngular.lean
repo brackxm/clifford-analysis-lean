@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedTaylor.SphereXDirac
-public import CliffordAnalysis.Spherical.BallDivergence
 
 /-!
 # Integration by parts on the spheres `{(ρω, y)}`
@@ -38,6 +37,8 @@ noncomputable section
 open Filter Topology Metric MeasureTheory
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {a b : ℕ}
 

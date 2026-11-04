@@ -78,6 +78,8 @@ open scoped LinearPMap
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-! ## The creation operator `D₊ = ∂ − x` on polynomials -/
@@ -236,11 +238,6 @@ variable (n) in
 /-- The diagonal operator on `L² = ⨁̂ H_s(M_k)` with eigenvalue `μ(s, k)` on `H_s(M_k)`. -/
 def hermiteDiagonalL2 (μ : ℕ × ℕ → ℝ) : CliffordGaussianL2 n →ₗ.[ℝ] CliffordGaussianL2 n :=
   diagonalOperator (cliffordHermiteL2_orthogonalFamily (n := n)) μ
-
-/-- `D₊ ∂ = hermiteDiagonalL2 C`. -/
-theorem hermiteOperatorL2_eq_hermiteDiagonalL2 :
-    hermiteOperatorL2 n = hermiteDiagonalL2 n fun i => positionPowerDiracConstant n i.2 i.1 :=
-  rfl
 
 /-- The diagonal operator is self-adjoint, `n ≥ 1` (`isSelfAdjoint_diagonalOperator`). -/
 theorem isSelfAdjoint_hermiteDiagonalL2 (hn : 0 < n) (μ : ℕ × ℕ → ℝ) :

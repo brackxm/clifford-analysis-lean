@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polyaxial.Block.BlockLaurentRadialConverse
-public import CliffordAnalysis.Harmonic.DerivativeConvergence
 
 /-!
 # Radial sums over finitely many orders: monogenic iff the Laurent system of every order

@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Scalar.FischerInner
-public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 
 /-!
 # The Fischer inner product is `(p(∂)q)(0)`

@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.GeneralizedTaylor.SphereL2
 public import CliffordAnalysis.GeneralizedTaylor.AxialDomain
-public import CliffordAnalysis.Analysis.ParametricSmooth
 
 /-!
 # `D(k)` has finite rank, and `f_k` as a function off the axis
@@ -62,6 +61,8 @@ noncomputable section
 open Filter Topology Metric MeasureTheory
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {a b : ℕ}
 

@@ -30,7 +30,7 @@ Since `(u − a)‾ D = n + 1`, `G₀ D = n + 1` and `G_{j+1} D = G_j + (n + 1)(
 `A_{j+1} = ∫ G_j D^{j+1}f` (`ckBallFlux_ckMeanKernel_eq`). The alternating sum telescopes to
 `(−1)ᵏ A_{k+1} = 0`.
 
-The paper's own statements: `Literature/Bra76a.lean`.
+The paper's own statements: `Literature/Brackx1976KMonogenic.lean`.
 -/
 
 @[expose] public section

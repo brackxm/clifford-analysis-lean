@@ -6,7 +6,6 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Euclidean.Basis
 public import CliffordAnalysis.Polynomial.FischerHarmonicUnique
 public import Mathlib.LinearAlgebra.Complex.Module
 
@@ -78,6 +77,21 @@ theorem scalarLaplacian_apply {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
       ∑ i : Fin n, MvPolynomial.pderiv i (MvPolynomial.pderiv i p) := by
   classical
   simp [scalarLaplacian, LinearMap.sum_apply]
+
+open MvPolynomial in
+/-- The Laplacian of `xᵢ P`: `Δ(xᵢ P) = 2 ∂ᵢ P + xᵢ Δ P`. -/
+theorem scalarLaplacian_X_mul (i : Fin n) (P : MvPolynomial (Fin n) ℝ) :
+    scalarLaplacian (X i * P) = 2 * pderiv i P + X i * scalarLaplacian P := by
+  classical
+  simp only [scalarLaplacian_apply, Derivation.leibniz, smul_eq_mul, map_add, pderiv_X,
+    Pi.single_apply]
+  simp only [Finset.mul_sum]
+  rw [show 2 * pderiv i P = ∑ j : Fin n, if i = j then 2 * pderiv i P else 0 by simp,
+    ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  by_cases hij : i = j
+  · subst hij; simp; ring
+  · simp [hij]
 
 /-- A real multivariate polynomial annihilated by the formal Laplacian. -/
 def ScalarHarmonic {n : ℕ} (p : MvPolynomial (Fin n) ℝ) : Prop :=

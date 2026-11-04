@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.Spin.SpinFour
-public import CliffordAnalysis.Polynomial.FischerScalarPart
 
 /-!
 # `Spin(5) ≅ Sp(2)`

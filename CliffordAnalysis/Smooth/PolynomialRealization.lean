@@ -6,12 +6,9 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Polynomial.Derivative
 public import CliffordAnalysis.Polynomial.Position
 public import CliffordAnalysis.Smooth.Derivative
 public import Mathlib.Algebra.MvPolynomial.Funext
-public import Mathlib.Analysis.Calculus.ContDiff.Operations
-public import Mathlib.Analysis.Calculus.Deriv.Add
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!

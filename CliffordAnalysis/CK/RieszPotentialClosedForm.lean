@@ -5,9 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.CK.HarmonicScalarPart
 public import CliffordAnalysis.CK.RieszPotential
-public import CliffordAnalysis.Scalar.Almansi
 
 /-!
 # The harmonic potentials of the Fueter polynomials in closed form

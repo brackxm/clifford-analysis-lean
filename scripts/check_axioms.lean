@@ -8,10 +8,11 @@ import CliffordAnalysis
 /-!
 # The axiom gate
 
-Every theorem declared in a `CliffordAnalysis` module may depend only on the three axioms of
-mathlib's classical logic: `propext`, `Classical.choice` and `Quot.sound`. Anything else — `sorryAx`
-from a `sorry` that slipped past the build, an `axiom` declared in the library, a native-code
-axiom from `native_decide` — fails the check. Run from the repository root after `lake build`:
+Every theorem declared in a `CliffordAnalysis` or `ClassicalAnalysis` module may depend only on the
+three axioms of mathlib's classical logic: `propext`, `Classical.choice` and `Quot.sound`. Anything
+else — `sorryAx` from a `sorry` that slipped past the build, an `axiom` declared in the library, a
+native-code axiom from `native_decide` — fails the check. Run from the repository root after
+`lake build`:
 
     lake env lean scripts/check_axioms.lean
 
@@ -27,7 +28,8 @@ open Lean in
   let mut count := 0
   for (n, ci) in env.constants.map₁.toList do
     let some idx := env.getModuleIdxFor? n | continue
-    unless (`CliffordAnalysis).isPrefixOf env.header.moduleNames[idx.toNat]! do continue
+    let mod := env.header.moduleNames[idx.toNat]!
+    unless (`CliffordAnalysis).isPrefixOf mod || (`ClassicalAnalysis).isPrefixOf mod do continue
     unless ci matches .thmInfo _ do continue
     count := count + 1
     let extra := (← collectAxioms n).filter (fun a => !allowed.contains a)

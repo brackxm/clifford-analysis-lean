@@ -6,9 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.InnerOuter
-public import Mathlib.LinearAlgebra.Alternating.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
-public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 
 /-!
 # The outer product of a `p`-vector and a `q`-vector

@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.FunctionTheory.FueterSeriesCoefficients
 public import CliffordAnalysis.GeneralizedPower.Kelvin
-public import CliffordAnalysis.Harmonic.LaurentKernel
 
 /-!
 # The Cauchy kernel expanded in Fueter polynomials and its derivatives

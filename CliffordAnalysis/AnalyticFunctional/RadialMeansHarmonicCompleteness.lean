@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.AnalyticFunctional.RadialMeansHarmonic
-public import CliffordAnalysis.Harmonic.HarmonicConvergence
 public import CliffordAnalysis.Harmonic.Harnack
 
 /-!
@@ -62,6 +61,8 @@ noncomputable section
 open Filter Topology Metric MeasureTheory InnerProductSpace
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

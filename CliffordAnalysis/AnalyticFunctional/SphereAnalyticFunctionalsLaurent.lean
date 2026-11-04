@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.AnalyticFunctional.SphereAnalyticFunctionalsRepresentation
-public import CliffordAnalysis.FunctionTheory.LaurentKernelEstimate
 public import CliffordAnalysis.AnalyticFunctional.SphericalKernelGegenbauer
 
 /-!

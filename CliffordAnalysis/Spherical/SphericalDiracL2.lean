@@ -5,8 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Analysis.DiagonalOperator
-public import CliffordAnalysis.Spherical.HilbertSum
+public import ClassicalAnalysis.DiagonalOperator
 public import CliffordAnalysis.Spherical.SphericalDirac
 
 /-!
@@ -16,7 +15,7 @@ public import CliffordAnalysis.Spherical.SphericalDirac
 with eigenvalue `−k` on `M_k` and `k + n − 1` on `ω M_k` [DSS92, II.1.12.1, Proposition 3 (i),
 p. 218]. `L²(σ; Cl_{0,n})` is the Hilbert sum of the `M_k` and the `ω M_k`
 (`Spherical/HilbertSum.lean`, [DSS92, II, Theorem 1.3.4]), so `Γ` becomes the diagonal operator of
-`Analysis/DiagonalOperator.lean` for that family, indexed by `ℕ ⊕ ℕ`.
+`ClassicalAnalysis/DiagonalOperator.lean` for that family, indexed by `ℕ ⊕ ℕ`.
 
 ## Main results
 
@@ -48,6 +47,8 @@ open MeasureTheory
 open scoped LinearPMap
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -119,10 +120,6 @@ theorem sphereAngularL2_of_mem_sphericalMonogenicPositionL2 {k : ℕ} {f : Cliff
 /-- **`Γ` is self-adjoint on `L²(σ; Cl_{0,n})`.** -/
 theorem isSelfAdjoint_sphereAngularL2 : IsSelfAdjoint (sphereAngularL2 n) :=
   isSelfAdjoint_diagonalOperator _ sphericalDiracPiece_isHilbertSum
-
-/-- `Γ` is closed. -/
-theorem isClosed_sphereAngularL2 : (sphereAngularL2 n).IsClosed :=
-  isSelfAdjoint_sphereAngularL2.isClosed
 
 /-- **A polynomial operator scalar on the Fischer pieces extends to the diagonal operator**,
 `n ≥ 1`: if `T (xˢ M) = ν(k, s) xˢ M` for `M ∈ M_k`, with `ν(k, s)` depending only on the parity of

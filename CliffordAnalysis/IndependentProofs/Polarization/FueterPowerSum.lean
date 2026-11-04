@@ -6,14 +6,14 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Algebra.NoncommutativePowerSum
+public import ClassicalAnalysis.Algebra.NoncommutativePowerSum
 public import CliffordAnalysis.CK.Symmetrized
 
 /-!
 # Powers of sums of Fueter variables, as ordered words
 
 The Fueter specializations of `pow_finset_sum_eq_orderedSubtypeFunctionSum`
-(`Algebra/NoncommutativePowerSum.lean`) that the polarization proof of `V_α = CK(x^α)` expands
+(`ClassicalAnalysis/Algebra/NoncommutativePowerSum.lean`) that the polarization proof of `V_α = CK(x^α)` expands
 with: a power of the sum of the Fueter variables at a selected set of positions is the sum of the
 ordered words in those positions, in subtype form and in the indicator form used by
 inclusion–exclusion.
@@ -26,6 +26,8 @@ noncomputable section
 open scoped BigOperators
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-- Polarization-ready specialization: a power of the sum over a selected set
 of positions expands into ordered words entirely contained in that selected

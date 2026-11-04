@@ -6,9 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CK.ConjugateHarmonic
-public import CliffordAnalysis.Polynomial.FischerClassical
-public import CliffordAnalysis.Polynomial.FischerScalarPart
-public import CliffordAnalysis.Scalar.Almansi
 
 /-!
 # Unique inverses of `D` and `Δ` on polynomials

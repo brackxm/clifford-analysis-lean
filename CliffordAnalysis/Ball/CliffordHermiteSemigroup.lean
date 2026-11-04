@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Ball.CliffordHermiteOscillator
-public import CliffordAnalysis.Polynomial.MonogenicDimension
-public import CliffordAnalysis.Polynomial.HomogeneousDimension
 
 
 /-!
@@ -34,7 +32,7 @@ with eigenvalue `2(s + k) + n` on `H_s(M_k)`:
 Not in the source. The trace is the sum over the pieces of the Hilbert sum, equivalently over an
 orthonormal basis adapted to it; its independence of the basis is not formalized. It equals
 `2ⁿ (2 sinh t)^{−n}`, `2ⁿ` the dimension of `Cl_{0,n}` and `1/(2 sinh t)` the trace of `e^{−tH}` for
-the oscillator of `Analysis/Gaussian/OscillatorCompact.lean` (`hasSum_inner_oscillatorSemigroup`).
+the oscillator of `ClassicalAnalysis/Gaussian/OscillatorCompact.lean` (`hasSum_inner_oscillatorSemigroup`).
 
 See the reference key in `references.md`.
 -/
@@ -46,6 +44,8 @@ noncomputable section
 open Filter Topology
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -242,24 +242,6 @@ theorem norm_hermiteOscillatorSemigroup_sub_le (hn : 0 < n) {t : ℝ} (ht : 0 �
 
 /-! ## The multiplicities -/
 
-/-- `∑_{k ≤ d} C(n + k − 2, k) = C(n + d − 1, d)` for `n ≥ 1`, the hockey stick. -/
-theorem sum_range_choose_add_sub_two (hn : 0 < n) (d : ℕ) :
-    ∑ k ∈ Finset.range (d + 1), (n + k - 2).choose k = (n + d - 1).choose d := by
-  rcases n with _ | _ | m
-  · omega
-  · rw [Finset.sum_range_succ', Finset.sum_eq_zero fun k _ => by
-      rw [show 0 + 1 + (k + 1) - 2 = k by omega]; exact Nat.choose_eq_zero_of_lt (by omega)]
-    simp
-  · have h := Nat.sum_range_add_choose d m
-    rw [show m + 1 + 1 + d - 1 = d + m + 1 by omega]
-    calc ∑ k ∈ Finset.range (d + 1), (m + 1 + 1 + k - 2).choose k
-        = ∑ k ∈ Finset.range (d + 1), (k + m).choose m :=
-          Finset.sum_congr rfl fun k _ => by
-            rw [show m + 1 + 1 + k - 2 = k + m by omega, Nat.choose_symm_add]
-      _ = (d + m + 1).choose (m + 1) := h
-      _ = (d + m + 1).choose d := by
-          rw [show d + m + 1 = d + (m + 1) by omega, Nat.choose_symm_add]
-
 /-- **The multiplicity of the eigenvalue `2d + n` of `∂ D₊ + D₊ ∂`**: the pieces `H_s(M_k)`,
 `s + k = d`, have total dimension `2ⁿ C(n + d − 1, d)`, the dimension of the Clifford polynomials
 homogeneous of degree `d`, `n ≥ 1` — the Fischer decomposition `xˢ M_k`, `s + k = d`, counted in
@@ -269,6 +251,6 @@ theorem sum_finrank_cliffordHermiteL2_eq (hn : 0 < n) (d : ℕ) :
       Module.finrank ℝ (HomogeneousCliffordPolynomial n d) := by
   rw [finrank_homogeneousCliffordPolynomial_closedForm,
     Finset.sum_congr rfl fun k _ => finrank_cliffordHermiteL2 hn (d - k) k, ← Finset.mul_sum,
-    sum_range_choose_add_sub_two hn]
+    sum_range_choose_hockey hn]
 
 end CliffordAnalysis

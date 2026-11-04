@@ -188,27 +188,6 @@ instance ckMonogenicRing (n : ℕ) : Ring (ckMonogenicSubmodule n) :=
     (fun k => by simp [ckMonogenicBoundary])
     (fun k => by simp [ckMonogenicBoundary])
 
-/-- The ring multiplication on polynomial CK-monogenic solutions is the CK/Fueter
-product.  True by `rfl`: `ckMonogenicMul` is *defined* by this formula and
-`ckMonogenicRing` transports it unchanged.  The content sits in the second component,
-the closure proof `ckDirac_ckProduct`, not in the equation. -/
-theorem ckMonogenic_mul_def
-    {n : ℕ} (F G : ckMonogenicSubmodule n) :
-    (F * G : ckMonogenicSubmodule n) =
-      ⟨ckProduct F.1 G.1,
-        mem_ckMonogenicSubmodule.mpr (ckDirac_ckProduct F.1 G.1)⟩ :=
-  rfl
-
-/-- The ring unit of polynomial CK-monogenic solutions is the CK extension of the boundary
-unit.  True by `rfl`: `ckMonogenicOne` is *defined* by this formula.  That it agrees with
-the ambient `(1 : CKPolynomial n)` is `ckMonogenic_coe_one_eq_one`, from `ckProductOne_eq_one`;
-see the docstring of `ckMonogenicOne`. -/
-theorem ckMonogenic_one_def
-    (n : ℕ) :
-    (1 : ckMonogenicSubmodule n) =
-      ⟨ckProductOne n, mem_ckMonogenicSubmodule.mpr (ckDirac_ckExtension _)⟩ :=
-  rfl
-
 /-- Polynomial CK-monogenic solutions form a real algebra: the CK/Fueter
 product is real-bilinear.
 

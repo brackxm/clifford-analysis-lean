@@ -6,14 +6,13 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Hardy.CauchyTransform
-public import CliffordAnalysis.Spherical.Polar
 
 /-!
 # The jump constant of the Cauchy transform
 
 [BDS82, 27.6–27.7, pp. 211–212]. The constant `c_n = ∫_{ℝⁿ} 2 (1 + |z|²)^{−(n+1)/2} dz` in the jump
 of the Cauchy transform across `x₀ = 0` (`Hardy/CauchyTransform.lean`) is the area `ω_{n+1}` of the
-unit sphere of `ℝ^{n+1}` (`integral_two_mul_one_add_euclideanSqNorm_rpow`), so with the source's
+unit sphere of `ℝ^{n+1}` (`integral_two_mul_one_add_euclideanNormSq_rpow`), so with the source's
 normalization `T̂ = ω_{n+1}⁻¹ ∫ E(x − u) φ(u) du` the jump is `φ` itself:
 
 `ω_{n+1}⁻¹ (T̂(x₀, x) − T̂(−x₀, x)) → φ(x)`   (`tendsto_inv_smul_cliffordCauchyTransform_sub_neg`),
@@ -25,10 +24,10 @@ and weakly `ω_{n+1}⁻¹ ∫ ψ (T̂(x₀, ·) − T̂(−x₀, ·)) → ∫ ψ
 ## The argument
 
 `(1 + q)^{−a} = Γ(a)⁻¹ ∫₀^∞ t^{a−1} e^{−(1+q)t} dt` (`one_add_rpow_neg_eq_integral`); integrating the
-Gaussian `∫ e^{−t|z|²} dz = (π/t)^{n/2}` first (`integral_exp_neg_mul_euclideanSqNorm`), by
+Gaussian `∫ e^{−t|z|²} dz = (π/t)^{n/2}` first (`integral_exp_neg_mul_euclideanNormSq`), by
 Tonelli, leaves `π^{n/2} Γ(a)⁻¹ ∫₀^∞ t^{a − n/2 − 1} e^{−t} dt = π^{n/2} Γ(1/2)/Γ(a)` for
 `a = (n + 1)/2`, so
-`∫ (1 + |z|²)^{−(n+1)/2} dz = π^{(n+1)/2}/Γ((n+1)/2)` (`integral_one_add_euclideanSqNorm_rpow`),
+`∫ (1 + |z|²)^{−(n+1)/2} dz = π^{(n+1)/2}/Γ((n+1)/2)` (`integral_one_add_euclideanNormSq_rpow`),
 half the area `2 π^{(n+1)/2}/Γ((n+1)/2)` of `Sⁿ` (`sphereMeasure_real_univ_eq_two_mul`).
 
 See the reference key in `references.md`.
@@ -45,24 +44,24 @@ namespace CliffordAnalysis
 variable {n : ℕ}
 
 /-- The Gaussian on `ℝⁿ`: `∫ exp(−t|z|²) dz = (π/t)^{n/2}`. -/
-theorem integral_exp_neg_mul_euclideanSqNorm (t : ℝ) :
-    ∫ z : EuclideanPoint n, exp (-(t * euclideanSqNorm z)) = √(π / t) ^ n := by
-  have h : ∀ z : EuclideanPoint n, exp (-(t * euclideanSqNorm z)) = ∏ i, exp (-t * z i ^ 2) := by
+theorem integral_exp_neg_mul_euclideanNormSq (t : ℝ) :
+    ∫ z : EuclideanPoint n, exp (-(t * euclideanNormSq z)) = √(π / t) ^ n := by
+  have h : ∀ z : EuclideanPoint n, exp (-(t * euclideanNormSq z)) = ∏ i, exp (-t * z i ^ 2) := by
     intro z
     rw [← exp_sum]
-    simp only [euclideanSqNorm, euclideanNormSq, Finset.mul_sum, neg_mul, Finset.sum_neg_distrib]
+    simp only [euclideanNormSq, Finset.mul_sum, neg_mul, Finset.sum_neg_distrib]
   simp_rw [h]
   rw [integral_fin_nat_prod_volume_eq_prod (fun _ (x : ℝ) => exp (-t * x ^ 2)), integral_gaussian,
     Finset.prod_const, Finset.card_univ, Fintype.card_fin]
 
 /-- The Gaussian on `ℝⁿ` is integrable. -/
-theorem integrable_exp_neg_mul_euclideanSqNorm {t : ℝ} (ht : 0 < t) :
-    Integrable fun z : EuclideanPoint n => exp (-(t * euclideanSqNorm z)) := by
-  have h : (fun z : EuclideanPoint n => exp (-(t * euclideanSqNorm z))) =
+theorem integrable_exp_neg_mul_euclideanNormSq {t : ℝ} (ht : 0 < t) :
+    Integrable fun z : EuclideanPoint n => exp (-(t * euclideanNormSq z)) := by
+  have h : (fun z : EuclideanPoint n => exp (-(t * euclideanNormSq z))) =
       fun z => ∏ i, exp (-t * z i ^ 2) := by
     funext z
     rw [← exp_sum]
-    simp only [euclideanSqNorm, euclideanNormSq, Finset.mul_sum, neg_mul, Finset.sum_neg_distrib]
+    simp only [euclideanNormSq, Finset.mul_sum, neg_mul, Finset.sum_neg_distrib]
   rw [h]
   exact Integrable.fintype_prod (f := fun _ (x : ℝ) => exp (-t * x ^ 2)) fun _ =>
     integrable_exp_neg_mul_sq ht
@@ -89,38 +88,38 @@ theorem rpow_mul_exp_mul_sqrt_div_pow {t : ℝ} (ht : 0 < t) :
 
 /-- **`∫_{ℝⁿ} (1 + |z|²)^{−(n+1)/2} dz = π^{(n+1)/2} / Γ((n+1)/2)`**, by writing the power as a
 Gamma integral and integrating the Gaussian first. -/
-theorem integral_one_add_euclideanSqNorm_rpow :
-    ∫ z : EuclideanPoint n, (1 + euclideanSqNorm z) ^ (-((n : ℝ) + 1) / 2) =
+theorem integral_one_add_euclideanNormSq_rpow :
+    ∫ z : EuclideanPoint n, (1 + euclideanNormSq z) ^ (-((n : ℝ) + 1) / 2) =
       √π ^ (n + 1) / Gamma (((n : ℝ) + 1) / 2) := by
   set a : ℝ := ((n : ℝ) + 1) / 2 with ha_def
   have ha : 0 < a := by positivity
   set F : ℝ → EuclideanPoint n → ℝ := fun t z =>
-    t ^ (a - 1) * exp (-((1 + euclideanSqNorm z) * t))
-  have hF : ∀ t z, F t z = t ^ (a - 1) * exp (-t) * exp (-(t * euclideanSqNorm z)) := by
+    t ^ (a - 1) * exp (-((1 + euclideanNormSq z) * t))
+  have hF : ∀ t z, F t z = t ^ (a - 1) * exp (-t) * exp (-(t * euclideanNormSq z)) := by
     intro t z
     simp only [F, mul_assoc, ← exp_add]
     congr 2
     ring
-  have hrep : ∀ z : EuclideanPoint n, (1 + euclideanSqNorm z) ^ (-((n : ℝ) + 1) / 2) =
+  have hrep : ∀ z : EuclideanPoint n, (1 + euclideanNormSq z) ^ (-((n : ℝ) + 1) / 2) =
       (Gamma a)⁻¹ * ∫ t in Ioi 0, F t z := fun z => by
     rw [show -((n : ℝ) + 1) / 2 = -a by rw [ha_def]; ring]
-    exact one_add_rpow_neg_eq_integral ha (euclideanSqNorm_nonneg z)
+    exact one_add_rpow_neg_eq_integral ha (euclideanNormSq_nonneg z)
   have hinner : ∀ t ∈ Ioi (0 : ℝ), ∫ z, F t z = √π ^ n * (exp (-t) * t ^ ((1 / 2 : ℝ) - 1)) := by
     intro t ht
     simp_rw [hF]
-    rw [integral_const_mul, integral_exp_neg_mul_euclideanSqNorm t]
+    rw [integral_const_mul, integral_exp_neg_mul_euclideanNormSq t]
     exact rpow_mul_exp_mul_sqrt_div_pow ht
   have hmeas : AEStronglyMeasurable (Function.uncurry F)
       ((volume.restrict (Ioi (0 : ℝ))).prod volume) := by
     refine Measurable.aestronglyMeasurable ?_
-    simp only [Function.uncurry_def, F, euclideanSqNorm, euclideanNormSq]
+    simp only [Function.uncurry_def, F, euclideanNormSq]
     fun_prop
   have hint : Integrable (Function.uncurry F) ((volume.restrict (Ioi (0 : ℝ))).prod volume) := by
     rw [integrable_prod_iff hmeas]
     refine ⟨?_, ?_⟩
     · filter_upwards [ae_restrict_mem measurableSet_Ioi] with t ht
       simp_rw [Function.uncurry_apply_pair, hF]
-      exact (integrable_exp_neg_mul_euclideanSqNorm ht).const_mul _
+      exact (integrable_exp_neg_mul_euclideanNormSq ht).const_mul _
     · have hg : IntegrableOn (fun t : ℝ => √π ^ n * (exp (-t) * t ^ ((1 / 2 : ℝ) - 1))) (Ioi 0) :=
         (GammaIntegral_convergent one_half_pos).const_mul _
       refine IntegrableOn.congr_fun hg (fun t ht => ?_) measurableSet_Ioi
@@ -138,10 +137,10 @@ theorem integral_one_add_euclideanSqNorm_rpow :
 
 /-- **The jump constant is the area of `Sⁿ`** [BDS82, 27.7, p. 212]:
 `∫_{ℝⁿ} 2 (1 + |z|²)^{−(n+1)/2} dz = ω_{n+1}`, the area of the unit sphere of `ℝ^{n+1}`. -/
-theorem integral_two_mul_one_add_euclideanSqNorm_rpow :
-    ∫ z : EuclideanPoint n, 2 * (1 + euclideanSqNorm z) ^ (-((n : ℝ) + 1) / 2) =
+theorem integral_two_mul_one_add_euclideanNormSq_rpow :
+    ∫ z : EuclideanPoint n, 2 * (1 + euclideanNormSq z) ^ (-((n : ℝ) + 1) / 2) =
       (sphereMeasure (n + 1)).real univ := by
-  rw [integral_const_mul, integral_one_add_euclideanSqNorm_rpow,
+  rw [integral_const_mul, integral_one_add_euclideanNormSq_rpow,
     sphereMeasure_real_univ_eq_two_mul]
   push_cast
   ring
@@ -159,7 +158,7 @@ theorem tendsto_inv_smul_cliffordCauchyTransform_sub_neg
       (𝓝[>] 0) (𝓝 (u x)) := by
   have h := (tendsto_cliffordCauchyTransform_sub_neg hu huc x).const_smul
     ((sphereMeasure (n + 1)).real univ)⁻¹
-  rwa [integral_two_mul_one_add_euclideanSqNorm_rpow, smul_smul,
+  rwa [integral_two_mul_one_add_euclideanNormSq_rpow, smul_smul,
     inv_mul_cancel₀ (sphereMeasure_real_univ_pos n.succ_pos).ne', one_smul] at h
 
 /-- **The jump, weakly and normalized** [BDS82, 27.7, p. 212]: for `ψ` integrable,
@@ -172,7 +171,7 @@ theorem tendsto_inv_smul_integral_mul_cliffordCauchyTransform_sub_neg
           𝔈 (cliffordCauchyTransform u (-x₀, x)))) (𝓝[>] 0) (𝓝 (∫ x, ψ x • u x)) := by
   have h := (tendsto_integral_mul_cliffordCauchyTransform_sub_neg hu huc hψ).const_smul
     ((sphereMeasure (n + 1)).real univ)⁻¹
-  rwa [integral_two_mul_one_add_euclideanSqNorm_rpow, smul_smul,
+  rwa [integral_two_mul_one_add_euclideanNormSq_rpow, smul_smul,
     inv_mul_cancel₀ (sphereMeasure_real_univ_pos n.succ_pos).ne', one_smul] at h
 
 end CliffordAnalysis

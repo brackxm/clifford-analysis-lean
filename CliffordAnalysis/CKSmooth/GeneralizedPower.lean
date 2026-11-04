@@ -6,9 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CKSmooth.Harmonic
-public import CliffordAnalysis.Axial.Sommen
 public import Mathlib.Analysis.Calculus.SmoothSeries
-public import Mathlib.Analysis.Analytic.OfScalars
 
 /-!
 # Generalized powers
@@ -637,8 +635,8 @@ def innerGeneralizedPower (α : ℝ) (k : ℕ) (P : CliffordPolynomial n) : ℝ 
 
 /-- The domain in `ℝ^{n+1}` is `{(x₀, x) : 0 < |x|², x₀² < |x|²}`. -/
 theorem mem_axialDomain_generalizedPowerDomain {p : ℝ × EuclideanPoint n} :
-    p ∈ axialDomain n generalizedPowerDomain ↔ 0 < euclideanSqNorm p.2 ∧ p.1 ^ 2 <
-        euclideanSqNorm p.2 :=
+    p ∈ axialDomain n generalizedPowerDomain ↔ 0 < euclideanNormSq p.2 ∧ p.1 ^ 2 <
+        euclideanNormSq p.2 :=
   Iff.rfl
 
 /-- **The inner generalized power is monogenic** on `{(x₀, x) : |x₀| < |x|}` [DSS92, III.2.3,
@@ -658,7 +656,7 @@ theorem smoothCKMonogenicOnNhd_innerGeneralizedPower (α : ℝ) {k : ℕ} {P : C
 /-- **On `x₀ = 0` the inner generalized power is `|x|^α Pₖ(x)`.** -/
 theorem innerGeneralizedPower_zero_fst (α : ℝ) (k : ℕ) (P : CliffordPolynomial n)
     (x : EuclideanPoint n) :
-    innerGeneralizedPower α k P (0, x) = euclideanSqNorm x ^ (α / 2) •
+    innerGeneralizedPower α k P (0, x) = euclideanNormSq x ^ (α / 2) •
         cliffordPolynomialRealize n P x := by
   simp only [innerGeneralizedPower, smoothAxialMul_apply, generalizedPowerA, generalizedPowerB]
   simp [realPowerSeries_zero, generalizedPowerCoeff_zero]
@@ -671,7 +669,7 @@ theorem eqOn_innerGeneralizedPower (hn : 1 ≤ n) (α : ℝ) {k : ℕ} {P : Clif
     (hΩc : IsPreconnected Ω) (hΩD : Ω ⊆ axialDomain n generalizedPowerDomain)
     {G : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} (hG : SmoothCKMonogenicOnNhd G Ω)
     {p₀ : ℝ × EuclideanPoint n} (hp₀ : p₀ ∈ Ω) (hp₀0 : p₀.1 = 0)
-    (hbd : ∀ p ∈ Ω, p.1 = 0 → G p = euclideanSqNorm p.2 ^ (α / 2) •
+    (hbd : ∀ p ∈ Ω, p.1 = 0 → G p = euclideanNormSq p.2 ^ (α / 2) •
         cliffordPolynomialRealize n P p.2) :
     EqOn G (innerGeneralizedPower α k P) Ω :=
   eqOn_of_smoothCKMonogenicOnNhd hn hΩ hΩc hG
@@ -710,7 +708,7 @@ theorem smoothCKMonogenicOnNhd_outerGeneralizedPower (α : ℝ) {k : ℕ} {P : C
 /-- **On `x₀ = 0` the outer generalized power is `x |x|^α Pₖ(x)`.** -/
 theorem outerGeneralizedPower_zero_fst (α : ℝ) (k : ℕ) (P : CliffordPolynomial n)
     (x : EuclideanPoint n) :
-    outerGeneralizedPower α k P (0, x) = euclideanSqNorm x ^ (α / 2) •
+    outerGeneralizedPower α k P (0, x) = euclideanNormSq x ^ (α / 2) •
       (CliffordAlgebra.ι (euclideanQuadraticForm n) x * cliffordPolynomialRealize n P x) := by
   simp only [outerGeneralizedPower, smoothAxialMul_apply, generalizedPowerOuterA,
       generalizedPowerA]
@@ -722,7 +720,7 @@ theorem eqOn_outerGeneralizedPower (hn : 1 ≤ n) (α : ℝ) {k : ℕ} {P : Clif
     (hΩc : IsPreconnected Ω) (hΩD : Ω ⊆ axialDomain n generalizedPowerDomain)
     {G : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} (hG : SmoothCKMonogenicOnNhd G Ω)
     {p₀ : ℝ × EuclideanPoint n} (hp₀ : p₀ ∈ Ω) (hp₀0 : p₀.1 = 0)
-    (hbd : ∀ p ∈ Ω, p.1 = 0 → G p = euclideanSqNorm p.2 ^ (α / 2) •
+    (hbd : ∀ p ∈ Ω, p.1 = 0 → G p = euclideanNormSq p.2 ^ (α / 2) •
       (CliffordAlgebra.ι (euclideanQuadraticForm n) p.2 * cliffordPolynomialRealize n P p.2)) :
     EqOn G (outerGeneralizedPower α k P) Ω :=
   eqOn_of_smoothCKMonogenicOnNhd hn hΩ hΩc hG
@@ -785,8 +783,8 @@ theorem smoothCKMonogenicOnNhd_generalizedPower (α : ℝ) {k : ℕ} {P : Cliffo
 theorem generalizedPower_zero_fst (α : ℝ) (k : ℕ) (P : CliffordPolynomial n)
     (x : EuclideanPoint n) :
     generalizedPower α k P (0, x) =
-      (Real.cos (Real.pi * α / 2) * euclideanSqNorm x ^ (α / 2)) • cliffordPolynomialRealize n P x +
-        (Real.sin (Real.pi * α / 2) * euclideanSqNorm x ^ ((α - 1) / 2)) •
+      (Real.cos (Real.pi * α / 2) * euclideanNormSq x ^ (α / 2)) • cliffordPolynomialRealize n P x +
+        (Real.sin (Real.pi * α / 2) * euclideanNormSq x ^ ((α - 1) / 2)) •
           (CliffordAlgebra.ι (euclideanQuadraticForm n) x * cliffordPolynomialRealize n P x) := by
   rw [generalizedPower, innerGeneralizedPower_zero_fst, outerGeneralizedPower_zero_fst, mul_smul,
       mul_smul]
@@ -818,7 +816,7 @@ theorem isPreconnected_axialDomain_generalizedPowerDomain (hn : 2 ≤ n) : IsPre
   have hS : IsPreconnected (Ioo (-1 : ℝ) 1 ×ˢ {x : EuclideanPoint n | x ≠ 0}) :=
     isPreconnected_Ioo.prod (isConnected_compl_singleton_of_one_lt_rank hrank 0).isPreconnected
   have himg : axialDomain n generalizedPowerDomain = (fun q : ℝ × EuclideanPoint n =>
-      (q.1 * Real.sqrt (euclideanSqNorm q.2), q.2)) ''
+      (q.1 * Real.sqrt (euclideanNormSq q.2), q.2)) ''
           (Ioo (-1 : ℝ) 1 ×ˢ {x : EuclideanPoint n | x ≠ 0}) := by
     ext ⟨t, x⟩
     simp only [mem_axialDomain_generalizedPowerDomain, mem_image, mem_prod, mem_Ioo,
@@ -826,25 +824,25 @@ theorem isPreconnected_axialDomain_generalizedPowerDomain (hn : 2 ≤ n) : IsPre
       Prod.exists]
     constructor
     · rintro ⟨hx, ht⟩
-      have hsq : 0 < Real.sqrt (euclideanSqNorm x) := Real.sqrt_pos.2 hx
-      refine ⟨t / Real.sqrt (euclideanSqNorm x), x,
+      have hsq : 0 < Real.sqrt (euclideanNormSq x) := Real.sqrt_pos.2 hx
+      refine ⟨t / Real.sqrt (euclideanNormSq x), x,
           ⟨?_, fun h => by subst h; exact absurd hx (by simp [euclideanNormSq])⟩, ?_, rfl⟩
-      · have h1 : |t| < Real.sqrt (euclideanSqNorm x) := by
+      · have h1 : |t| < Real.sqrt (euclideanNormSq x) := by
           rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_lt_sqrt (sq_nonneg _) ht
         rw [lt_div_iff₀ hsq, div_lt_one hsq]
         constructor <;> linarith [abs_lt.1 h1]
       · field_simp
     · rintro ⟨s, y, ⟨⟨hs1, hs2⟩, hy⟩, rfl, rfl⟩
-      have hy' : 0 < euclideanSqNorm y := by
-        rcases (euclideanSqNorm_nonneg y).lt_or_eq with h | h
+      have hy' : 0 < euclideanNormSq y := by
+        rcases (euclideanNormSq_nonneg y).lt_or_eq with h | h
         · exact h
-        · exact absurd (euclideanSqNorm_eq_zero_iff.1 h.symm) hy
+        · exact absurd (euclideanNormSq_eq_zero_iff.1 h.symm) hy
       refine ⟨hy', ?_⟩
       rw [mul_pow, Real.sq_sqrt hy'.le]
       have : s ^ 2 < 1 := by nlinarith
       nlinarith
   rw [himg]
-  have hc : Continuous fun x : EuclideanPoint n => euclideanSqNorm x :=
+  have hc : Continuous fun x : EuclideanPoint n => euclideanNormSq x :=
     continuous_finsetSum _ fun i _ => (continuous_apply i).pow 2
   exact hS.image _ ((continuous_fst.mul (Real.continuous_sqrt.comp (hc.comp continuous_snd))).prodMk
     continuous_snd).continuousOn
@@ -860,10 +858,10 @@ theorem eqOn_axialDomain_generalizedPowerDomain (hn : 2 ≤ n)
   obtain ⟨i⟩ : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
   have hx : (Pi.single i 1 : EuclideanPoint n) ≠ 0 := by
     intro h; have := congrFun h i; simp at this
-  have hS : 0 < euclideanSqNorm (Pi.single i 1 : EuclideanPoint n) := by
-    rcases (euclideanSqNorm_nonneg (Pi.single i 1 : EuclideanPoint n)).lt_or_eq with h | h
+  have hS : 0 < euclideanNormSq (Pi.single i 1 : EuclideanPoint n) := by
+    rcases (euclideanNormSq_nonneg (Pi.single i 1 : EuclideanPoint n)).lt_or_eq with h | h
     · exact h
-    · exact absurd (euclideanSqNorm_eq_zero_iff.1 h.symm) hx
+    · exact absurd (euclideanNormSq_eq_zero_iff.1 h.symm) hx
   have hO := isOpen_axialDomain (n := n) isOpen_generalizedPowerDomain
   exact eqOn_of_smoothCKMonogenicOnNhd (by omega) hO
     (isPreconnected_axialDomain_generalizedPowerDomain hn) h₁ h₂ hO subset_rfl

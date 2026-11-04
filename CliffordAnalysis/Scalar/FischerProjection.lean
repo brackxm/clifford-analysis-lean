@@ -5,10 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Scalar.FischerTheorem
 public import CliffordAnalysis.Scalar.IsobaricFischer
 public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
-public import Mathlib.RingTheory.IntegralClosure.Algebra.Defs
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 
 /-!

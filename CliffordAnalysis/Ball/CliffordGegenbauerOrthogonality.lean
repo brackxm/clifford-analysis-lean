@@ -9,7 +9,7 @@ module
 public import CliffordAnalysis.Polynomial.CliffordGegenbauer
 public import CliffordAnalysis.Spherical.Orthogonality
 public import CliffordAnalysis.Spherical.RadialIntegrability
-public import CliffordAnalysis.Gegenbauer.Orthogonality
+public import ClassicalAnalysis.Gegenbauer.Orthogonality
 public import CliffordAnalysis.Polynomial.DiracTermination
 
 /-!
@@ -70,7 +70,7 @@ proves, for `0 < n` and `α > −1`:
 * **Normalization** (`gegenbauerInner_one_one`, `integral_ballWeight_zero_eq_volume`):
   `⟨1, 1⟩_α = π^{n/2} Γ(α + 1) / Γ(n/2 + α + 1)`, and at `α = 0` the polar route reproduces
   mathlib's volume of the unit ball; `Examples/CliffordGegenbauer.lean` checks `n = 1` against the
-  one-variable `∫_{−1}^{1} (1 − t²)^α dt` of `Gegenbauer/Orthogonality.lean`.
+  one-variable `∫_{−1}^{1} (1 − t²)^α dt` of `ClassicalAnalysis/Gegenbauer/Orthogonality.lean`.
 
 ## Comparison with the source
 
@@ -102,6 +102,8 @@ open scoped BigOperators
 open MeasureTheory Set
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

@@ -7,8 +7,6 @@ module
 
 public import CliffordAnalysis.Polynomial.FischerScalarPart
 public import Mathlib.LinearAlgebra.Dual.Lemmas
-public import Mathlib.LinearAlgebra.Matrix.ToLin
-public import Mathlib.Tactic.NoncommRing
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-!

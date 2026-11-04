@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.Quaternion
-public import CliffordAnalysis.Euclidean.Centre
 
 /-!
 # `ℍ` as a corner of `Cl_{0,3}`
@@ -96,12 +95,6 @@ theorem gen_two_mul_gen_one : 𝔢 2 * 𝔢 1 = -(𝔢 1 * 𝔢 2) := ι_standar
 theorem gen_one_mul_gen_zero_mul (x : EuclideanCliffordAlgebra 3) :
     𝔢 1 * (𝔢 0 * x) = -(𝔢 0 * (𝔢 1 * x)) := by
   rw [← mul_assoc, gen_one_mul_gen_zero, neg_mul, mul_assoc]
-theorem gen_two_mul_gen_zero_mul (x : EuclideanCliffordAlgebra 3) :
-    𝔢 2 * (𝔢 0 * x) = -(𝔢 0 * (𝔢 2 * x)) := by
-  rw [← mul_assoc, gen_two_mul_gen_zero, neg_mul, mul_assoc]
-theorem gen_two_mul_gen_one_mul (x : EuclideanCliffordAlgebra 3) :
-    𝔢 2 * (𝔢 1 * x) = -(𝔢 1 * (𝔢 2 * x)) := by
-  rw [← mul_assoc, gen_two_mul_gen_one, neg_mul, mul_assoc]
 theorem gen_mul_gen_self_mul (i : Fin 3) (x : EuclideanCliffordAlgebra 3) :
     𝔢 i * (𝔢 i * x) = -x := by
   rw [← mul_assoc, gen_mul_gen_self, neg_one_mul]
@@ -157,14 +150,6 @@ theorem quaternionCornerIdem_mul_gen_zero_mul_gen_two :
   rw [← quaternionCornerIdem_mul_gen_two_mul_gen_zero, gen_two_mul_gen_zero, mul_neg, neg_neg]
 
 /-! ### `ρ` and `σ` -/
-
-theorem ι_three_eq (v : Fin 3 → ℝ) :
-    ι (euclideanQuadraticForm 3) v = v 0 • 𝔢 0 + v 1 • 𝔢 1 + v 2 • 𝔢 2 := by
-  have hv : v = v 0 • standardBasisVector 0 + v 1 • standardBasisVector 1 +
-      v 2 • standardBasisVector 2 := by
-    funext i; fin_cases i <;> simp [standardBasisVector]
-  conv_lhs => rw [hv]
-  simp only [map_add, map_smul]
 
 theorem quaternionLift_apply (q : Quaternion ℝ) :
     quaternionLift q = q.re • 1 + q.imI • 𝔢 0 + q.imJ • 𝔢 1 + q.imK • 𝔢 2 := by

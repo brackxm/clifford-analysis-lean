@@ -68,17 +68,9 @@ theorem exists_eq_one_tmul_add_I_tmul (x : ℂ ⊗[ℝ] A) :
 def complexTensorRe : ℂ ⊗[ℝ] A →ₗ[ℝ] A :=
   TensorProduct.lift ((LinearMap.lsmul ℝ A).comp Complex.reLm)
 
-/-- The imaginary part `z ⊗ a ↦ (Im z) a`. -/
-def complexTensorIm : ℂ ⊗[ℝ] A →ₗ[ℝ] A :=
-  TensorProduct.lift ((LinearMap.lsmul ℝ A).comp Complex.imLm)
-
 theorem complexTensorRe_apply (a b : A) :
     complexTensorRe ((1 : ℂ) ⊗ₜ a + Complex.I ⊗ₜ b) = a := by
   simp [complexTensorRe]
-
-theorem complexTensorIm_apply (a b : A) :
-    complexTensorIm ((1 : ℂ) ⊗ₜ a + Complex.I ⊗ₜ b) = b := by
-  simp [complexTensorIm]
 
 /-- **The complexification of a central simple real algebra is simple.** -/
 theorem isSimpleRing_complex_tensor [IsSimpleRing A] (hc : Subalgebra.center ℝ A = ⊥) :

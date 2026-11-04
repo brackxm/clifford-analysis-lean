@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedTaylor.SphereDecay
-public import CliffordAnalysis.Spherical.Polyaxial.BiSphereSupBound
 
 /-!
 # A pointwise bound for the space of degree `k` on `S^{a−1}`

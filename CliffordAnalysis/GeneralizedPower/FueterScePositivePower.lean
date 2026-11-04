@@ -50,16 +50,16 @@ theorem smoothAxial_holA_holB_pow (ℓ : ℕ) (p : ℝ × EuclideanPoint n) :
   by_cases h2 : p.2 = 0
   · rw [smoothAxial_holA_holB_of_eq_zero _ h2, ckParavector, h2, map_zero, add_zero,
       ← Complex.ofReal_pow, Complex.ofReal_re, ← Algebra.algebraMap_eq_smul_one, map_pow]
-  · set s := euclideanSqNorm p.2
+  · set s := euclideanNormSq p.2
     have hs : 0 < s :=
-      (euclideanSqNorm_nonneg _).lt_of_ne' fun h => h2 (euclideanSqNorm_eq_zero_iff.1 h)
+      (euclideanNormSq_nonneg _).lt_of_ne' fun h => h2 (euclideanNormSq_eq_zero_iff.1 h)
     set r := Real.sqrt s
     have hr : 0 < r := Real.sqrt_pos.2 hs
     have hrr : r * r = s := Real.mul_self_sqrt hs.le
     set J := r⁻¹ • CliffordAlgebra.ι (euclideanQuadraticForm n) p.2
     have hJ : J * J = -1 := by
       rw [smul_mul_smul_comm, ι_mul_ι_self, smul_smul]
-      have hk : r⁻¹ * r⁻¹ * -euclideanSqNorm p.2 = -1 := by
+      have hk : r⁻¹ * r⁻¹ * -euclideanNormSq p.2 = -1 := by
         change r⁻¹ * r⁻¹ * -s = -1
         rw [← hrr]
         field_simp

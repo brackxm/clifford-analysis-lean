@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.CK.Extension
 public import CliffordAnalysis.CK.ConjugateDirac
 public import CliffordAnalysis.CK.LinearEquivalence
 public import CliffordAnalysis.Polynomial.PolymonogenicFischer

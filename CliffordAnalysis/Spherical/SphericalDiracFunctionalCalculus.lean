@@ -37,6 +37,8 @@ open MeasureTheory
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-- **`φ(Γ)`** [DSS92, II.1.3, p. 171]: the diagonal operator along
@@ -55,13 +57,6 @@ theorem sphereAngularFunL2_eval (p : Polynomial ℝ) :
 /-- **`φ(Γ)` is self-adjoint** for every real `φ` [DSS92, II.1.3, p. 171]. -/
 theorem isSelfAdjoint_sphereAngularFunL2 (φ : ℝ → ℝ) : IsSelfAdjoint (sphereAngularFunL2 n φ) :=
   isSelfAdjoint_diagonalOperator _ sphericalDiracPiece_isHilbertSum
-
-/-- `φ(Γ)` acts on `M_k` by `φ(−k)` and on `ω M_k` by `φ(k + n − 1)`. -/
-theorem sphereAngularFunL2_of_mem (φ : ℝ → ℝ) {i : ℕ ⊕ ℕ} {f : CliffordSphereL2 n}
-    (hf : f ∈ sphericalDiracPiece n i) :
-    sphereAngularFunL2 n φ ⟨f, mem_diagonalDomain_of_mem sphericalDiracPiece_orthogonalFamily
-      _ hf⟩ = φ (sphericalDiracEigenvalue n i) • f :=
-  diagonalOperator_of_mem _ _ hf
 
 /-- **The point spectrum of `φ(Γ)`** [DSS92, II.1.3, p. 171], `n ≥ 2`: `σ_p(φ(Γ)) = φ(σ_p(Γ))`. -/
 theorem linearPMapPointSpectrum_sphereAngularFunL2 (hn : 2 ≤ n) (φ : ℝ → ℝ) :

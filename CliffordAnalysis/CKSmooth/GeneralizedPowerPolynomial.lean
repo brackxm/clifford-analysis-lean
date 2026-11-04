@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CKSmooth.GeneralizedPower
-public import CliffordAnalysis.Smooth.Rodrigues
 public import CliffordAnalysis.CKSmooth.GeneralizedCKExtension
 
 /-!
@@ -40,7 +39,7 @@ local notation "ιₙ" => CliffordAlgebra.ι (euclideanQuadraticForm n)
 
 /-- `x^{2l} = (−|x|²)ˡ`. -/
 theorem ι_pow_two_mul (x : EuclideanPoint n) (l : ℕ) :
-    ιₙ x ^ (2 * l) = ((-1 : ℝ) ^ l * euclideanSqNorm x ^ l) • (1 : EuclideanCliffordAlgebra n) := by
+    ιₙ x ^ (2 * l) = ((-1 : ℝ) ^ l * euclideanNormSq x ^ l) • (1 : EuclideanCliffordAlgebra n) := by
   rw [pow_mul, sq, ι_mul_ι_self, smul_pow, one_pow, neg_pow, mul_comm]
 
 /-- A real multiple of the realized CK extension of a polynomial is monogenic on `ℝ^{n+1}`. -/
@@ -60,8 +59,8 @@ theorem smoothCKMonogenicOnNhd_smul_ckRealize_ckExtension (c : ℝ) (f : Cliffor
 theorem generalizedPowerDomain_point_mem (hn : 1 ≤ n) :
     (((0 : ℝ), (Pi.single ⟨0, by omega⟩ 1 : EuclideanPoint n)) : ℝ × EuclideanPoint n) ∈
       axialDomain n generalizedPowerDomain := by
-  have he : euclideanSqNorm (Pi.single ⟨0, by omega⟩ 1 : EuclideanPoint n) = 1 := by
-    simp only [euclideanSqNorm, euclideanNormSq]
+  have he : euclideanNormSq (Pi.single ⟨0, by omega⟩ 1 : EuclideanPoint n) = 1 := by
+    simp only [euclideanNormSq]
     rw [Finset.sum_eq_single ⟨0, by omega⟩ (fun j _ hj => by simp [hj]) (by simp)]
     simp
   rw [mem_axialDomain_generalizedPowerDomain, he]; norm_num

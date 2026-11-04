@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.SpinorForms.SpinorFormsComponents
-public import CliffordAnalysis.Euclidean.SpinorForms.SpinorFormsDifferential
-public import CliffordAnalysis.Smooth.Laplacian
 public import CliffordAnalysis.Smooth.Position
 
 /-!

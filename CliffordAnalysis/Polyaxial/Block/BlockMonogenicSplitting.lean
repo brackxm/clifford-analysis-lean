@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polyaxial.Block.BlockMonogenicDimension
-public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialProjection
 public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereMonogenicKernel
 public import CliffordAnalysis.Polyaxial.Block.BlockLaurentProfile
 
@@ -49,6 +48,8 @@ noncomputable section
 open Finset
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {N : ℕ} {m : Fin N → ℕ}
 

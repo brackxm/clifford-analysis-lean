@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CK.Sommen
-public import CliffordAnalysis.Polynomial.MonogenicDimension
 
 /-!
 # A nonzero Sommen polynomial

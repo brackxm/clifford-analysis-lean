@@ -35,7 +35,7 @@ No hypothesis on `k`: at `k = 0`, `T₀ = 1` and `H₀` is the constants.
 [BDS82, 11.1.2, p. 66] at `m = 1` (`n = 2`): the unique surface harmonic of order `k` equal to
 `1` at `ω*` and invariant under the orthogonal maps fixing `ω*` is `T_k(⟨ω, ω*⟩)`; the source
 writes it `L_{k,2}`, defined by its Rodrigues formula (`chebyshev_T_eq_rodrigues`,
-`Gegenbauer/Rodrigues.lean`).  Checked on the page image.
+`ClassicalAnalysis/Gegenbauer/Rodrigues.lean`).  Checked on the page image.
 -/
 
 @[expose] public section

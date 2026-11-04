@@ -91,12 +91,6 @@ theorem rename_sumComm_twoRowRep {ι : Type*} [Fintype ι] (Q : ι → MvPolynom
   rw [mul_comm]
   rfl
 
-/-- The specialization of (65) at `x = q` is `∑ₖ Pₖ(q) Qₖ(ξ)`. -/
-theorem twoRowSpecLeft_twoRowRep {ι : Type*} [Fintype ι] (Q : ι → MvPolynomial (Fin ν) ℝ)
-    (P : ι → MvPolynomial (Fin n) ℝ) (q : Fin n → ℝ) :
-    twoRowSpecLeft (twoRowRep Q P) q = ∑ k, eval q (P k) • Q k := by
-  rw [← twoRowSpecRight_rename_sumComm, rename_sumComm_twoRowRep, twoRowSpecRight_twoRowRep]
-
 /-- Substituting `P'ₖ = ∑ⱼ cₖⱼ Pⱼ` into a representation (65): `∑ₖ Qₖ P'ₖ = ∑ⱼ (∑ₖ cₖⱼ Qₖ) Pⱼ`. -/
 theorem twoRowRep_eq_of_eq_sum {ι κ : Type*} [Fintype ι] [Fintype κ]
     (Q : ι → MvPolynomial (Fin ν) ℝ) (P' : ι → MvPolynomial (Fin n) ℝ)

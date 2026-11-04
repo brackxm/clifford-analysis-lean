@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.Polynomial.MonogenicDimension
 public import CliffordAnalysis.Polynomial.RightModule
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
 
 /-!
 # The right Dirac operator, and left/right duality

@@ -80,7 +80,7 @@ variable {n : ℕ}
 /-- **The four pieces of `ϕ dσ f`** [DSS92, II.5.4, p. 275]: for `|ξ| = 1`,
 `(a − bξ) ξ (c − ξd) = aξc + ad + bc − bξd`, from `ξ² = −1`; with `ϕ_ρ = a − bξ`,
 `f_ρ = c − ξd` and `dσ = ρ^{p−1} ξ dΣ dy` the source keeps the pieces `ad` and `bc`. -/
-theorem mul_unit_mul_eq_four_pieces {ξ : EuclideanPoint n} (hξ : euclideanSqNorm ξ = 1)
+theorem mul_unit_mul_eq_four_pieces {ξ : EuclideanPoint n} (hξ : euclideanNormSq ξ = 1)
     (a b c d : EuclideanCliffordAlgebra n) :
     (a - b * CliffordAlgebra.ι (euclideanQuadraticForm n) ξ) *
         CliffordAlgebra.ι (euclideanQuadraticForm n) ξ *

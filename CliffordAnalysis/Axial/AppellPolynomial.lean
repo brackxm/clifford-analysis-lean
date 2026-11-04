@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Axial.Realization
-public import CliffordAnalysis.CK.FueterSce
-public import CliffordAnalysis.CK.PositionPowerExtension
 public import CliffordAnalysis.Euclidean.Centre
 public import CliffordAnalysis.Spherical.InvariantPolynomial
 

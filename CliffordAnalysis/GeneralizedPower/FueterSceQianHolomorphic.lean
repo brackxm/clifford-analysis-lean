@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedPower.FueterSceQianLaurent
-public import CliffordAnalysis.GeneralizedPower.GeneralizedCKMonomialPlaneWave
 public import CliffordAnalysis.CKSmooth.GeneralizedCKBessel
 
 /-!

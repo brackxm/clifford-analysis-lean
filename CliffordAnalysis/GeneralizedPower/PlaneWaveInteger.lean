@@ -46,6 +46,8 @@ open Complex MeasureTheory Set Filter Topology
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-- `Re (t^j) = tʲ` for the principal power at a natural exponent. -/
@@ -73,8 +75,8 @@ theorem smoothCKMonogenicOnNhd_planeWaveIntegral_pow (j : ℕ)
 theorem half_mem_generalizedPowerDomain_inter_pos (hn : 1 ≤ n) :
     (((1 : ℝ) / 2, (Pi.single ⟨0, by omega⟩ 1 : EuclideanPoint n)) : ℝ × EuclideanPoint n) ∈
       axialDomain n generalizedPowerDomain ∩ {p : ℝ × EuclideanPoint n | 0 < p.1} := by
-  have he : euclideanSqNorm (Pi.single ⟨0, by omega⟩ 1 : EuclideanPoint n) = 1 := by
-    simp only [euclideanSqNorm, euclideanNormSq]
+  have he : euclideanNormSq (Pi.single ⟨0, by omega⟩ 1 : EuclideanPoint n) = 1 := by
+    simp only [euclideanNormSq]
     rw [Finset.sum_eq_single ⟨0, by omega⟩ (fun j _ hj => by simp [hj]) (by simp)]
     simp
   refine ⟨?_, show (0 : ℝ) < 1 / 2 by norm_num⟩

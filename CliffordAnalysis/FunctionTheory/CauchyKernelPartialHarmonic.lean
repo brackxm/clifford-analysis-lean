@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.FunctionTheory.InnerFlux
-public import CliffordAnalysis.Scalar.Fischer
 
 /-!
 # The derivatives of the Cauchy kernel through harmonic polynomials
@@ -159,20 +158,6 @@ theorem scalarLaplacian_normSqPoly_mul (Q : MvPolynomial (Fin n) ℝ) :
   · rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, map_mul, map_natCast,
       show (C 2 : MvPolynomial (Fin n) ℝ) = 2 from map_ofNat C 2]
     ring
-
-/-- The Laplacian of `xᵢ P`: `Δ(xᵢ P) = 2 ∂ᵢ P + xᵢ Δ P`. -/
-theorem scalarLaplacian_X_mul (i : Fin n) (P : MvPolynomial (Fin n) ℝ) :
-    scalarLaplacian (X i * P) = 2 * pderiv i P + X i * scalarLaplacian P := by
-  classical
-  simp only [scalarLaplacian_apply, Derivation.leibniz, smul_eq_mul, map_add, pderiv_X,
-    Pi.single_apply]
-  simp only [Finset.mul_sum]
-  rw [show 2 * pderiv i P = ∑ j : Fin n, if i = j then 2 * pderiv i P else 0 by simp,
-    ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  by_cases hij : i = j
-  · subst hij; simp; ring
-  · simp [hij]
 
 
 /-- **The step keeps harmonic polynomials harmonic** for the exponent `b = n + 2d − 2`: for `P`

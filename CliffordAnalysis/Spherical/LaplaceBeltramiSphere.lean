@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.Spherical.Dirichlet
 public import CliffordAnalysis.Spherical.LaplaceBeltrami
-public import CliffordAnalysis.Spherical.Orthogonality
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 /-!

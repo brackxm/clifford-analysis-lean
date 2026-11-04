@@ -7,8 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.MonogenicMontel
-public import Mathlib.Topology.Algebra.Module.UniformConvergence
-public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 
 /-!

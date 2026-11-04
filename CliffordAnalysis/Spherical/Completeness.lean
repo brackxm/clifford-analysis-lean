@@ -8,11 +8,9 @@ module
 
 public import CliffordAnalysis.Spherical.SphereIntegral
 public import CliffordAnalysis.Spherical.Harmonics
-public import CliffordAnalysis.Polynomial.FischerFull
-public import CliffordAnalysis.Polynomial.FischerMonogenic
 public import CliffordAnalysis.Polynomial.HomogeneousComponent
 public import Mathlib.MeasureTheory.Function.ContinuousMapDense
-public import CliffordAnalysis.Analysis.Auxiliary
+public import ClassicalAnalysis.Auxiliary
 
 /-!
 # Completeness of spherical harmonics and spherical monogenics on `S^{n−1}`
@@ -96,6 +94,8 @@ open scoped BigOperators ENNReal
 open MeasureTheory Set
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

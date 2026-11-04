@@ -6,9 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Algebra.InternalDirectSum
+public import ClassicalAnalysis.Algebra.InternalDirectSum
 public import CliffordAnalysis.Scalar.HarmonicDimension
-public import Mathlib.LinearAlgebra.DFinsupp
 
 /-!
 # The scalar Fischer decomposition as an internal direct sum
@@ -46,7 +45,7 @@ and — reading those back — a degree-`d` polynomial determines its radial-har
 Also proved: the `DirectSum.IsInternal` packaging (`scalarFischer_isInternal`).  mathlib's
 predicate is about a family whose supremum is `⊤`, so it is stated inside the subtype
 `↥(homogeneousSubmodule (Fin n) ℝ d)`, with the pieces pulled back along its inclusion; the
-generic transport is `CliffordAnalysis.Algebra.InternalDirectSum`.
+generic transport is `ClassicalAnalysis.Algebra.InternalDirectSum`.
 
 Orthogonality is not this file's business: `Scalar/FischerInner.lean` supplies the Fischer inner
 product and `Scalar/FischerOrthogonal.lean` proves the pieces pairwise orthogonal for it
@@ -61,6 +60,8 @@ open scoped BigOperators
 noncomputable section
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-- The `j`-th **radial-harmonic piece** `|x|^{2j} · H_{d-2j}` of the degree-`d` homogeneous
 polynomials: the image of the harmonic polynomials of degree `d - 2j` under multiplication by

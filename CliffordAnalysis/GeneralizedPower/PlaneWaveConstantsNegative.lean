@@ -47,6 +47,8 @@ open Complex MeasureTheory Set Filter Topology Real
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-- (4.11), upper signs, against `Pₖ`, for every real `α > −1`. -/

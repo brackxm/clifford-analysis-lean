@@ -9,7 +9,6 @@ public import CliffordAnalysis.Euclidean.Grade
 public import CliffordAnalysis.Euclidean.Quaternion
 public import CliffordAnalysis.Polynomial.FischerScalarPart
 public import CliffordAnalysis.Polynomial.SpinAction
-public import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
 public import Mathlib.LinearAlgebra.CrossProduct
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
@@ -52,15 +51,6 @@ theorem gen_mul_gen_of_ne_three {i j : Fin 3} (hij : i ≠ j) : (𝔢 j) * (𝔢
     euclideanCliffordMonomial_singleton] at h
   exact h
 
-/-- `w = w₁ e₁ + w₂ e₂ + w₃ e₃`. -/
-theorem ι_eq_sum_three (w : Fin 3 → ℝ) :
-    ι (euclideanQuadraticForm 3) w = w 0 • 𝔢 0 + w 1 • 𝔢 1 + w 2 • 𝔢 2 := by
-  have hw : w = w 0 • standardBasisVector 0 + w 1 • standardBasisVector 1 +
-      w 2 • standardBasisVector 2 := by
-    funext k; fin_cases k <;> simp [standardBasisVector]
-  conv_lhs => rw [hw]
-  simp only [map_add, map_smul]
-
 /-- **The product of two vectors** [DSS92, 0.4.3.4, p. 29]:
 `w v = −⟨w, v⟩ + ∑_{i<j} (wᵢvⱼ − wⱼvᵢ) eᵢeⱼ`. -/
 theorem ι_mul_ι_three (w v : Fin 3 → ℝ) :
@@ -73,7 +63,7 @@ theorem ι_mul_ι_three (w v : Fin 3 → ℝ) :
   have h10 := gen_mul_gen_of_ne_three (i := 0) (j := 1) (by decide)
   have h20 := gen_mul_gen_of_ne_three (i := 0) (j := 2) (by decide)
   have h21 := gen_mul_gen_of_ne_three (i := 1) (j := 2) (by decide)
-  rw [ι_eq_sum_three w, ι_eq_sum_three v]
+  rw [ι_three_eq w, ι_three_eq v]
   simp only [add_mul, mul_add, smul_mul_smul_comm, h00, h11, h22, h10, h20, h21,
     Algebra.algebraMap_eq_smul_one, dotProduct, Fin.sum_univ_three]
   module

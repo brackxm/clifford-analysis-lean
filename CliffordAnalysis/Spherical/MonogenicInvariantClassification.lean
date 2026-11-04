@@ -6,9 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.MonogenicCommutant
-public import CliffordAnalysis.Spherical.HilbertSumActions
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
-public import Mathlib.LinearAlgebra.Projection
 
 /-!
 # The invariant right submodules of the spherical monogenics

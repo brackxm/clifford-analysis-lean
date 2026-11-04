@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Transform.TemperedFunctional
-public import CliffordAnalysis.Harmonic.Morera
 public import CliffordAnalysis.Harmonic.DiracSolvabilityGrowth
 
 /-!

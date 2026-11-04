@@ -7,13 +7,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Smooth.SeparatelyMonogenic
-public import Mathlib.Analysis.Calculus.Deriv.ZPow
-public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-public import Mathlib.Analysis.Calculus.Deriv.Pow
-public import Mathlib.Analysis.Calculus.FDeriv.Pow
 
 /-!
 # Separately monogenic functions in `Spin(2) × ⋯ × Spin(2)`-invariant domains

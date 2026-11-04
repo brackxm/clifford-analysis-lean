@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Scalar.FischerIsobaricPolar
-public import Mathlib.RingTheory.MvPolynomial.Basic
 
 /-!
 # Fischer's kernels of linear operations

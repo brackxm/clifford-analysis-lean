@@ -78,22 +78,16 @@ def OrthogonalInvariant (Ω : Set (ℝ × EuclideanPoint n)) : Prop :=
 
 /-- **Axial symmetry**: whether `(x₀, x) ∈ Ω` depends only on `x₀` and `|x|`. -/
 def AxiallySymmetric (Ω : Set (ℝ × EuclideanPoint n)) : Prop :=
-  ∀ (u : ℝ) (x y : EuclideanPoint n), euclideanSqNorm x = euclideanSqNorm y → (u, x) ∈ Ω →
+  ∀ (u : ℝ) (x y : EuclideanPoint n), euclideanNormSq x = euclideanNormSq y → (u, x) ∈ Ω →
     (u, y) ∈ Ω
 
 /-- **`O(n)` is transitive on the spheres `|x| = r`**: for `|x|² = |y|²` some `A ∈ O(n)` maps
 `x` to `y`; for `x ≠ y`, the reflection in `(x − y)^⊥`. -/
 theorem exists_orthogonal_linearSubstMap_eq {x y : EuclideanPoint n}
-    (hxy : euclideanSqNorm x = euclideanSqNorm y) :
+    (hxy : euclideanNormSq x = euclideanNormSq y) :
     ∃ A : Matrix.orthogonalGroup (Fin n) ℝ, linearSubstMap (orthogonalMatrix A) x = y := by
   obtain ⟨A, hA, -⟩ := exists_reflection_linearSubstMap_eq (n := n) hxy
   exact ⟨A, hA⟩
-
-/-- `O(n)` preserves `|x|²`. -/
-theorem euclideanSqNorm_linearSubstMap_orthogonalMatrix (A : Matrix.orthogonalGroup (Fin n) ℝ)
-    (x : EuclideanPoint n) :
-    euclideanSqNorm (linearSubstMap (orthogonalMatrix A) x) = euclideanSqNorm x :=
-  euclideanNormSq_linearSubstMap A x
 
 /-- **Invariance under `O(n)` is axial symmetry**, for every `n`: `O(n)` preserves `|x|` and is
 transitive on each sphere (`exists_orthogonal_linearSubstMap_eq`). -/
@@ -104,7 +98,7 @@ theorem orthogonalInvariant_iff_axiallySymmetric {Ω : Set (ℝ × EuclideanPoin
     obtain ⟨A, hA⟩ := exists_orthogonal_linearSubstMap_eq hxy
     simpa [hA] using h A (u, x) hx
   · intro h A p hp
-    exact h p.1 p.2 _ (euclideanSqNorm_linearSubstMap_orthogonalMatrix A p.2).symm hp
+    exact h p.1 p.2 _ (euclideanNormSq_linearSubstMap A p.2).symm hp
 
 /-- `axialDomain n U` is axially symmetric, for every `U`. -/
 theorem axiallySymmetric_axialDomain (U : Set (ℝ × ℝ)) : AxiallySymmetric (axialDomain n U) :=
@@ -123,10 +117,10 @@ theorem orthogonalInvariant_axialDomain (U : Set (ℝ × ℝ)) :
 noncomputable def axialProfilePoint (n : ℕ) [NeZero n] (s : ℝ) : EuclideanPoint n :=
   Real.sqrt s • Pi.single 0 1
 
-theorem euclideanSqNorm_axialProfilePoint [NeZero n] {s : ℝ} (hs : 0 ≤ s) :
-    euclideanSqNorm (axialProfilePoint n s) = s := by
-  have h : euclideanSqNorm (axialProfilePoint n s) = Real.sqrt s ^ 2 := by
-    simp only [euclideanSqNorm, euclideanNormSq, axialProfilePoint, Pi.smul_apply,
+theorem euclideanNormSq_axialProfilePoint [NeZero n] {s : ℝ} (hs : 0 ≤ s) :
+    euclideanNormSq (axialProfilePoint n s) = s := by
+  have h : euclideanNormSq (axialProfilePoint n s) = Real.sqrt s ^ 2 := by
+    simp only [euclideanNormSq, axialProfilePoint, Pi.smul_apply,
       Pi.single_apply, smul_eq_mul,
       mul_ite, mul_one, mul_zero, ite_pow, zero_pow two_ne_zero, Finset.sum_ite_eq',
       Finset.mem_univ, ite_true]
@@ -156,13 +150,13 @@ theorem axialDomain_axialProfile [NeZero n] {Ω : Set (ℝ × EuclideanPoint n)}
     (h : AxiallySymmetric Ω) : axialDomain n (axialProfile n Ω) = Ω := by
   ext p
   rw [mem_axialDomain, mem_axialProfile]
-  have hp := euclideanSqNorm_axialProfilePoint (n := n) (euclideanSqNorm_nonneg p.2)
+  have hp := euclideanNormSq_axialProfilePoint (n := n) (euclideanNormSq_nonneg p.2)
   exact ⟨fun hq => h p.1 _ _ hp hq, fun hq => h p.1 _ _ hp.symm hq⟩
 
 /-- The profile of `axialDomain n U` is `U` on the closed half-plane `s ≥ 0`. -/
 theorem mem_axialProfile_axialDomain [NeZero n] {U : Set (ℝ × ℝ)} {q : ℝ × ℝ} (hq : 0 ≤ q.2) :
     q ∈ axialProfile n (axialDomain n U) ↔ q ∈ U := by
-  rw [mem_axialProfile, mem_axialDomain, euclideanSqNorm_axialProfilePoint hq]
+  rw [mem_axialProfile, mem_axialDomain, euclideanNormSq_axialProfilePoint hq]
 
 /-- **`n = 0`**: `ℝ⁰` is a point, `e₁` does not exist and the profile is not defined; still every
 `Ω ⊆ ℝ × ℝ⁰` is `axialDomain 0 {(u, s) : (u, 0) ∈ Ω}`, over a set that is open when `Ω` is. -/

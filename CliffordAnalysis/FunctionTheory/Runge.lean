@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.CauchyTransform
-public import CliffordAnalysis.Harmonic.MeanValueConverse
-public import CliffordAnalysis.Harmonic.Analyticity
 public import CliffordAnalysis.FunctionTheory.LaurentKernelEstimate
 
 /-!
@@ -69,6 +67,8 @@ noncomputable section
 open MeasureTheory Filter Topology Metric Set
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

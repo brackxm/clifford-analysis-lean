@@ -65,13 +65,13 @@ def kelvinB (n : ℕ) (a b : ℝ × ℝ → ℝ) (q : ℝ × ℝ) : ℝ :=
     (a (kelvinPsi q) + q.1 * (q.1 ^ 2 + q.2)⁻¹ * b (kelvinPsi q)))
 
 theorem ckInversionMap_fst_sqNorm (p : ℝ × EuclideanPoint n) :
-    ((ckInversionMap p).1, euclideanSqNorm (ckInversionMap p).2) =
-      kelvinPsi (p.1, euclideanSqNorm p.2) := by
+    ((ckInversionMap p).1, euclideanNormSq (ckInversionMap p).2) =
+      kelvinPsi (p.1, euclideanNormSq p.2) := by
   simp only [ckInversionMap, ckConjMap, kelvinPsi, ckSqNorm, Prod.smul_fst, Prod.smul_snd,
     ContinuousLinearMap.prod_apply, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd',
     neg_apply, smul_eq_mul]
   congr 1
-  simp only [euclideanSqNorm, euclideanNormSq, Pi.smul_apply, Pi.neg_apply, smul_eq_mul, mul_pow,
+  simp only [euclideanNormSq, Pi.smul_apply, Pi.neg_apply, smul_eq_mul, mul_pow,
     neg_sq, ← Finset.mul_sum]
 
 /-- **The inversion keeps the axial form**: `E(x) (a + x b)(x̄/|x|²) = a' + x b'`. -/
@@ -85,11 +85,11 @@ theorem ckCauchyKernel_mul_smoothAxial_ckInversionMap (a b : ℝ × ℝ → ℝ)
   rw [ckCauchyKernel_eq_smul_conj, smoothAxial, hpsi, h2, map_neg, map_smul]
   simp only [smoothAxial, kelvinA, kelvinB, ckParavectorConj, ckSqNorm,
     Algebra.algebraMap_eq_smul_one]
-  set ρ := p.1 ^ 2 + euclideanSqNorm p.2
+  set ρ := p.1 ^ 2 + euclideanNormSq p.2
   set X := ιₙ p.2
-  set A := a (kelvinPsi (p.1, euclideanSqNorm p.2))
-  set B := b (kelvinPsi (p.1, euclideanSqNorm p.2))
-  have hX : X * X = (-euclideanSqNorm p.2) • (1 : EuclideanCliffordAlgebra n) := ι_mul_ι_self p.2
+  set A := a (kelvinPsi (p.1, euclideanNormSq p.2))
+  set B := b (kelvinPsi (p.1, euclideanNormSq p.2))
+  have hX : X * X = (-euclideanNormSq p.2) • (1 : EuclideanCliffordAlgebra n) := ι_mul_ι_self p.2
   simp only [smul_mul_assoc, mul_smul_comm, sub_mul, mul_add, mul_neg, one_mul, mul_one, hX,
     smul_neg, smul_sub, smul_smul]
   module
@@ -120,14 +120,14 @@ theorem contDiffOn_kelvinA_kelvinB {a b : ℝ × ℝ → ℝ} {V : Set (ℝ × �
 theorem ckCauchyKernel_axis_eq (t : ℝ) :
     ckCauchyKernel n (t, 0) =
       (t * (t ^ 2) ^ (-((n : ℝ) + 1) / 2)) • (1 : EuclideanCliffordAlgebra n) := by
-  simp [ckCauchyKernel, smoothAxial, ckKernelA, euclideanSqNorm, euclideanNormSq]
+  simp [ckCauchyKernel, smoothAxial, ckKernelA, euclideanNormSq]
 
 theorem ckInversionMap_axis {t : ℝ} (ht : t ≠ 0) :
     ckInversionMap ((t, 0) : ℝ × EuclideanPoint n) = (t⁻¹, 0) := by
   simp only [ckInversionMap, ckConjMap, ckSqNorm, ContinuousLinearMap.prod_apply,
     ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd', neg_apply, neg_zero, Prod.smul_mk,
     smul_zero, smul_eq_mul]
-  simp [euclideanSqNorm, euclideanNormSq]
+  simp [euclideanNormSq]
   field_simp
 
 /-- The points `q`, `q₁² + q₂ > 0`, that `ψ` sends into the ball of radius `r > 0` about
@@ -203,10 +203,10 @@ theorem eqOn_ckInversion_generalizedCKAnalytic (hn : n ≠ 0)
   have hmem : ∀ p ∈ axialDomain n U, p ≠ 0 ∧ ckInversionMap p ∈ axialDomain n W := by
     intro p hp
     refine ⟨fun h => ?_, ?_⟩
-    · have h1 : (0 : ℝ) < p.1 ^ 2 + euclideanSqNorm p.2 := hp.1
+    · have h1 : (0 : ℝ) < p.1 ^ 2 + euclideanNormSq p.2 := hp.1
       rw [h] at h1
-      simp [euclideanSqNorm, euclideanNormSq] at h1
-    · show ((ckInversionMap p).1, euclideanSqNorm (ckInversionMap p).2) ∈ W
+      simp [euclideanNormSq] at h1
+    · show ((ckInversionMap p).1, euclideanNormSq (ckInversionMap p).2) ∈ W
       rw [ckInversionMap_fst_sqNorm]
       exact hp.2
   have hIF : EqOn (ckInversion (generalizedCKAnalytic f₀)) F (axialDomain n U) := by
@@ -224,7 +224,7 @@ theorem eqOn_ckInversion_generalizedCKAnalytic (hn : n ≠ 0)
   obtain ⟨-, ε₁, hε₁, h₁⟩ := eqOn_generalizedCKAnalytic_of_axial hn hU haS hbS hFm ht₀U
   obtain ⟨δ, hδ, hδU⟩ := Metric.isOpen_iff.1 hU _ ht₀U
   refine ⟨min ε₁ (min δ |t₀|), lt_min hε₁ (lt_min hδ (abs_pos.2 ht₀)), fun p hp => ?_⟩
-  have hq : dist ((p.1, euclideanSqNorm p.2) : ℝ × ℝ) (t₀, 0) < min ε₁ (min δ |t₀|) := hp
+  have hq : dist ((p.1, euclideanNormSq p.2) : ℝ × ℝ) (t₀, 0) < min ε₁ (min δ |t₀|) := hp
   have hp₁ : p ∈ axialDomain n (Metric.ball (t₀, 0) ε₁) :=
     Metric.ball_subset_ball (min_le_left _ _) hp
   have hpU : p ∈ axialDomain n U :=
@@ -246,9 +246,9 @@ theorem eqOn_ckInversion_generalizedCKAnalytic (hn : n ≠ 0)
     exact lt_irrefl _ ht0
   have htU : ((t, 0) : ℝ × EuclideanPoint n) ∈ axialDomain n U := by
     apply hδU
-    show dist ((t, euclideanSqNorm (0 : EuclideanPoint n)) : ℝ × ℝ) (t₀, 0) < δ
+    show dist ((t, euclideanNormSq (0 : EuclideanPoint n)) : ℝ × ℝ) (t₀, 0) < δ
     rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq]
-    simpa [euclideanSqNorm, euclideanNormSq] using htδ
+    simpa [euclideanNormSq] using htδ
   show 𝔈 (F (t, 0)) = _
   rw [← hIF htU, ckInversion, ckInversionMap_axis htne, ckCauchyKernel_axis_eq, smul_mul_assoc,
     one_mul, map_smul, generalizedCKAnalytic_axis, mul_sq_rpow_eq_sign_pow_mul_zpow ht0]
@@ -307,13 +307,13 @@ theorem eqOn_ckInversion_iterate_ckCauchyKernel (hn : n ≠ 0) {t₀ : ℝ} (ht�
   obtain ⟨hU, ht₀U⟩ : IsOpen U ∧ (t₀, (0 : ℝ)) ∈ U := isOpen_kelvinPsi_preimage_ball ht₀ hε₂
   obtain ⟨δ, hδ, hδU⟩ := Metric.isOpen_iff.1 hU _ ht₀U
   refine ⟨min ε₃ (min δ |t₀|), lt_min hε₃ (lt_min hδ (abs_pos.2 ht₀)), fun p hp => ?_⟩
-  have hq : dist ((p.1, euclideanSqNorm p.2) : ℝ × ℝ) (t₀, 0) < min ε₃ (min δ |t₀|) := hp
+  have hq : dist ((p.1, euclideanNormSq p.2) : ℝ × ℝ) (t₀, 0) < min ε₃ (min δ |t₀|) := hp
   have hp₃ : p ∈ axialDomain n (Metric.ball (t₀, 0) ε₃) :=
     Metric.ball_subset_ball (min_le_left _ _) hp
   have hpU : p ∈ axialDomain n U :=
     hδU (Metric.ball_subset_ball ((min_le_right _ _).trans (min_le_left _ _)) hp)
   have hφ : ckInversionMap p ∈ axialDomain n W := by
-    show ((ckInversionMap p).1, euclideanSqNorm (ckInversionMap p).2) ∈ W
+    show ((ckInversionMap p).1, euclideanNormSq (ckInversionMap p).2) ∈ W
     rw [ckInversionMap_fst_sqNorm]
     exact hpU.2
   have hI : ckInversion (smoothCKTimeDerivative^[j] (ckCauchyKernel n)) p =

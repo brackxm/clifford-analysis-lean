@@ -10,7 +10,6 @@ public import CliffordAnalysis.Spherical.HilbertSum
 public import CliffordAnalysis.Spherical.Spin.Rotation
 public import CliffordAnalysis.Polynomial.AngularSpectrum
 public import CliffordAnalysis.Polynomial.Projection
-public import CliffordAnalysis.Polynomial.RightModule
 
 /-!
 # Spin, `O(n)`, the Clifford-valued Parseval identity, and the projections on polynomials
@@ -92,6 +91,8 @@ open scoped BigOperators
 open MeasureTheory
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

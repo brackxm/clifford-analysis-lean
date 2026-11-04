@@ -7,9 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CK.Boundary
-public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Algebra.Polynomial.Basis
-public import Mathlib.LinearAlgebra.DirectSum.Finsupp
 
 /-!
 # Time coefficients of polynomial Cauchy–Kovalevskaya polynomials

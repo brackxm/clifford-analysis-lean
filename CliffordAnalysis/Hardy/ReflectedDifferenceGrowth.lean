@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Hardy.BoundaryValueContinuity
-public import CliffordAnalysis.Harmonic.Liouville
 
 /-!
 # The reflected difference controls both sides
@@ -53,6 +52,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set InnerProductSpace
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

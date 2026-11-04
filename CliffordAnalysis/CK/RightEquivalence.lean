@@ -6,7 +6,6 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.CK.HomogeneousEquivalence
 public import CliffordAnalysis.CK.RightModule
 
 /-!

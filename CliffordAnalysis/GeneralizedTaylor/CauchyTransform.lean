@@ -300,7 +300,7 @@ theorem rpow_mul_generalizedCKFirstCoeff {k : ℕ} {ρ : ℝ} (hρ : 0 < ρ) (u 
 with `K₁(v) = v (1 + v²)^{−a}`, `K₂(v) = (1 + v²)^{−a}`, `a = (n + 1)/2 + k`. -/
 theorem rpow_smul_coord_mul_generalizedCauchyKernel {k : ℕ} {P : CliffordPolynomial n}
     (hP : P ∈ homogeneousCliffordSubmodule n k) {ξ : EuclideanPoint n}
-    (hξ : euclideanSqNorm ξ = 1) {ρ : ℝ} (hρ : 0 < ρ) (x : EuclideanCliffordAlgebra n)
+    (hξ : euclideanNormSq ξ = 1) {ρ : ℝ} (hρ : 0 < ρ) (x : EuclideanCliffordAlgebra n)
     (u : ℝ) :
     ρ ^ ((k : ℝ) + n - 1) • 𝔈 (x * generalizedCauchyKernel k P (u, ρ • ξ)) =
       (ρ⁻¹ * (u / ρ * (1 + (u / ρ) ^ 2) ^ (-(((n : ℝ) + 1) / 2 + k)))) •
@@ -321,7 +321,7 @@ theorem rpow_smul_coord_mul_generalizedCauchyKernel {k : ℕ} {P : CliffordPolyn
 in coordinates: the Laurent coefficient of `C_k(F)` is `c_{n,k} F ⊗ Pₖ`. -/
 theorem tendsto_integral_mul_generalizedCauchyTransform {k : ℕ} (hnk : 2 ≤ n + 2 * k)
     {P : CliffordPolynomial n} (hP : P ∈ homogeneousMonogenicSubmodule n k)
-    {ξ : EuclideanPoint n} (hξ : euclideanSqNorm ξ = 1) {F : ℝ → ℝ} (hF : Continuous F)
+    {ξ : EuclideanPoint n} (hξ : euclideanNormSq ξ = 1) {F : ℝ → ℝ} (hF : Continuous F)
     {φ : ℝ → EuclideanCliffordAlgebra n} (hφ : Continuous fun t => 𝔈 (φ t)) {a b R : ℝ}
     (hab : a ≤ b) (haR : -R < a) (hbR : b < R) :
     Tendsto (fun ρ : ℝ => ρ ^ ((k : ℝ) + n - 1) •
@@ -359,7 +359,7 @@ theorem tendsto_integral_mul_generalizedCauchyTransform {k : ℕ} (hnk : 2 ≤ n
   have hsubR : Ioo (-R) R ⊆ Icc (-R) R := Ioo_subset_Icc_self
   -- the kernel is continuous off the axis
   have hξ0 : ξ ≠ 0 := by
-    rintro rfl; simp [euclideanSqNorm, euclideanNormSq] at hξ
+    rintro rfl; simp [euclideanNormSq] at hξ
   have cE : ∀ ρ : ℝ, 0 < ρ →
       Continuous fun s : ℝ => ckCoordinates (generalizedCauchyKernel k P) (s, ρ • ξ) := fun ρ hρ =>
     continuous_iff_continuousAt.2 fun s => by
@@ -458,7 +458,7 @@ of the map `L_k`"], `q = 1`: for `Pₖ` homogeneous monogenic of degree `k` with
 agree at the points `(t, ρξ)`, `|t| < R`, `0 < ρ < δ`, then `F = G` on `[a, b]`. -/
 theorem eqOn_of_generalizedCauchyTransform_eq {k : ℕ} (hnk : 2 ≤ n + 2 * k)
     {P : CliffordPolynomial n} (hP : P ∈ homogeneousMonogenicSubmodule n k)
-    {ξ : EuclideanPoint n} (hξ : euclideanSqNorm ξ = 1)
+    {ξ : EuclideanPoint n} (hξ : euclideanNormSq ξ = 1)
     (hPξ : cliffordPolynomialRealize n P ξ ≠ 0) {F G : ℝ → ℝ} (hF : Continuous F)
     (hG : Continuous G) {a b R δ : ℝ} (hab' : a < b) (haR : -R < a) (hbR : b < R)
     (hδ : 0 < δ)

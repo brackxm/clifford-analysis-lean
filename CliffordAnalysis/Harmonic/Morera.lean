@@ -9,9 +9,6 @@ public import CliffordAnalysis.Harmonic.HarmonicConvergence
 public import CliffordAnalysis.Harmonic.HarmonicRegularity
 public import CliffordAnalysis.Spherical.CauchyKernel
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
-public import Mathlib.Analysis.Calculus.ContDiff.Convolution
-public import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 
 /-!
 # Cauchy's theorem on boxes and Morera's theorem

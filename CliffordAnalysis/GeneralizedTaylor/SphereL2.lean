@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedTaylor.SphereProjection
-public import CliffordAnalysis.Spherical.HilbertSum
 
 /-!
 # The projection `D(k)` on the spheres `{(ρω, y)}`
@@ -65,6 +64,8 @@ noncomputable section
 open Filter Topology Metric MeasureTheory
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {a b : ℕ}
 

@@ -42,6 +42,17 @@ abbrev EuclideanCliffordAlgebra (n : ℕ) :=
 def standardBasisVector {n : ℕ} (i : Fin n) : Fin n → ℝ :=
   Pi.single i 1
 
+/-- The Euclidean quadratic form in coordinates: `Q(v) = −∑ vₖ²`. -/
+theorem euclideanQuadraticForm_eq_neg_sum {n : ℕ} (v : Fin n → ℝ) :
+    euclideanQuadraticForm n v = -∑ k, v k ^ 2 := by
+  rw [euclideanQuadraticForm, QuadraticMap.weightedSumSquares_apply, ← Finset.sum_neg_distrib]
+  exact Finset.sum_congr rfl fun k _ => by ring
+
+/-- `Q(v) = −∑ vₖ vₖ`. -/
+theorem euclideanQuadraticForm_eq_neg_sum_mul {n : ℕ} (v : Fin n → ℝ) :
+    euclideanQuadraticForm n v = -∑ k, v k * v k := by
+  simp only [euclideanQuadraticForm_eq_neg_sum, sq]
+
 @[simp]
 theorem euclideanQuadraticForm_standardBasisVector {n : ℕ} (i : Fin n) :
     euclideanQuadraticForm n (standardBasisVector i) = -1 := by
@@ -102,11 +113,32 @@ theorem polar_euclideanQuadraticForm_eq_sum {n : ℕ} (u w : Fin n → ℝ) :
     Pi.add_apply, smul_eq_mul, Finset.mul_sum, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun i _ => by ring
 
+/-- **`ab + ba = −2⟨a, b⟩`** in `Cl_{0,n}`: the anticommutator of two vectors is the polar form of
+`Q = −|·|²` [DSS92, 0.4.3.2, (4.6), p. 22]. -/
+theorem ι_mul_ι_add_ι_mul_ι {n : ℕ} (a b : Fin n → ℝ) :
+    CliffordAlgebra.ι (euclideanQuadraticForm n) a * CliffordAlgebra.ι (euclideanQuadraticForm n) b +
+        CliffordAlgebra.ι (euclideanQuadraticForm n) b * CliffordAlgebra.ι (euclideanQuadraticForm n) a =
+      algebraMap ℝ _ (-2 * dotProduct a b) := by
+  rw [CliffordAlgebra.ι_mul_ι_add_swap, polar_euclideanQuadraticForm_eq_sum]
+  rfl
+
 /-- `eᵢ² = -1`. -/
 theorem gen_mul_gen_self {n : ℕ} (i : Fin n) :
     CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) *
       CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) = -1 :=
   (standardCliffordFrame n).gen_sq i
+
+/-- A vector of `ℝ³` in the generators: `v = v₀e₀ + v₁e₁ + v₂e₂`. -/
+theorem ι_three_eq (v : Fin 3 → ℝ) :
+    CliffordAlgebra.ι (euclideanQuadraticForm 3) v =
+      v 0 • CliffordAlgebra.ι (euclideanQuadraticForm 3) (standardBasisVector 0) +
+        v 1 • CliffordAlgebra.ι (euclideanQuadraticForm 3) (standardBasisVector 1) +
+        v 2 • CliffordAlgebra.ι (euclideanQuadraticForm 3) (standardBasisVector 2) := by
+  have hv : v = v 0 • standardBasisVector 0 + v 1 • standardBasisVector 1 +
+      v 2 • standardBasisVector 2 := by
+    funext i; fin_cases i <;> simp [standardBasisVector]
+  conv_lhs => rw [hv]
+  simp only [map_add, map_smul]
 
 /-- `eₖ eₗ = −eₗ eₖ`, `k ≠ l`. -/
 theorem ι_standardBasisVector_mul_comm {n : ℕ} {k l : Fin n} (h : k ≠ l) :

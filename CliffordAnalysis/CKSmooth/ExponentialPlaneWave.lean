@@ -8,7 +8,6 @@ module
 public import CliffordAnalysis.Axial.AppellPlaneWave
 public import CliffordAnalysis.Axial.AxialExponential
 public import CliffordAnalysis.CKSmooth.PlaneWaveFunkHecke
-public import CliffordAnalysis.Polynomial.PositionPowerDirac
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 public import Mathlib.RingTheory.Flat.Basic
 
@@ -591,8 +590,8 @@ theorem hasSum_expPlaneWaveIntegral (hn : 0 < n) (k : ℕ) (P : CliffordPolynomi
 
 /-! ### The axial exponential -/
 
-theorem euclideanSqNorm_eq_dotProduct (x : EuclideanPoint n) : euclideanSqNorm x = x ⬝ᵥ x := by
-  simp [euclideanSqNorm, euclideanNormSq, dotProduct, sq]
+theorem euclideanNormSq_eq_dotProduct (x : EuclideanPoint n) : euclideanNormSq x = x ⬝ᵥ x := by
+  simp [euclideanNormSq, dotProduct, sq]
 
 /-- **Exponential plane waves give the axial exponentials** [DSS92, III.4.2, pp. 339–340], in real
 form: for `P ∈ M_k`, `n ≥ 1`,
@@ -625,24 +624,24 @@ theorem planeWaveIntegral_exp_eq_smul_axialExponential (hn : 0 < n) {k : ℕ}
   refine hshift.unique ?_
   have hsq : ∀ i : ℕ, ((-1 : ℝ) ^ i) * (-1) ^ i = 1 := fun i => by
     rw [← mul_pow]; norm_num
-  have hα : HasSum (fun i => axialExpCoeff ((n : ℝ) + 2 * k) i * euclideanSqNorm x ^ i)
-      (entirePowerSeries (axialExpCoeff ((n : ℝ) + 2 * k)) (euclideanSqNorm x)) :=
+  have hα : HasSum (fun i => axialExpCoeff ((n : ℝ) + 2 * k) i * euclideanNormSq x ^ i)
+      (entirePowerSeries (axialExpCoeff ((n : ℝ) + 2 * k)) (euclideanNormSq x)) :=
     ((entireCoeffs_axialExpCoeff hν).summable _).hasSum
   have hα' : HasSum (fun i => derivCoeffs (axialExpCoeff ((n : ℝ) + 2 * k)) i *
-      euclideanSqNorm x ^ i)
-      (entirePowerSeries (derivCoeffs (axialExpCoeff ((n : ℝ) + 2 * k))) (euclideanSqNorm x)) :=
+      euclideanNormSq x ^ i)
+      (entirePowerSeries (derivCoeffs (axialExpCoeff ((n : ℝ) + 2 * k))) (euclideanNormSq x)) :=
     ((entireCoeffs_axialExpCoeff hν).derivCoeffs.summable _).hasSum
   have he : HasSum (fun i => euclideanCliffordCoordinateEquiv n
       ((Real.exp x₀ / (2 * i + k).factorial) • expPlaneWaveMoment k (2 * i + k) P x))
       ((c * Real.exp x₀ * entirePowerSeries (axialExpCoeff ((n : ℝ) + 2 * k))
-        (euclideanSqNorm x)) • euclideanCliffordCoordinateEquiv n (cliffordPolynomialRealize n P x)) := by
+        (euclideanNormSq x)) • euclideanCliffordCoordinateEquiv n (cliffordPolynomialRealize n P x)) := by
     refine ((hα.mul_left (c * Real.exp x₀)).smul_const _).congr_fun fun i => ?_
     rw [add_comm (2 * i) k, expPlaneWaveMoment_eq hn hP, smul_smul,
       show Real.exp x₀ / (k + 2 * i).factorial * expPlaneWaveCoeff n k (2 * i) =
         Real.exp x₀ * (expPlaneWaveCoeff n k (2 * i) / (k + 2 * i).factorial) by ring,
       ← smul_smul, (hcoef i).1 x, cliffordPolynomialRealize_polynomialPositionPower,
       ι_pow_eq_parity, ite_eq_left (even_two_mul i), show 2 * i / 2 = i by omega,
-      smul_mul_assoc, one_mul, smul_smul, smul_smul, map_smul, euclideanSqNorm_eq_dotProduct]
+      smul_mul_assoc, one_mul, smul_smul, smul_smul, map_smul, euclideanNormSq_eq_dotProduct]
     congr 1
     rw [neg_pow]
     linear_combination (Real.exp x₀ * c * axialExpCoeff ((n : ℝ) + 2 * k) i * (x ⬝ᵥ x) ^ i) *
@@ -650,7 +649,7 @@ theorem planeWaveIntegral_exp_eq_smul_axialExponential (hn : 0 < n) {k : ℕ}
   have ho : HasSum (fun i => euclideanCliffordCoordinateEquiv n
       ((Real.exp x₀ / (2 * i + 1 + k).factorial) • expPlaneWaveMoment k (2 * i + 1 + k) P x))
       ((c * Real.exp x₀ * -2 * entirePowerSeries (derivCoeffs (axialExpCoeff ((n : ℝ) + 2 * k)))
-        (euclideanSqNorm x)) • euclideanCliffordCoordinateEquiv n
+        (euclideanNormSq x)) • euclideanCliffordCoordinateEquiv n
           (CliffordAlgebra.ι (euclideanQuadraticForm n) x * cliffordPolynomialRealize n P x)) := by
     refine ((hα'.mul_left (c * Real.exp x₀ * -2)).smul_const _).congr_fun fun i => ?_
     have hi : (n : ℝ) + 2 * k + 2 * i ≠ 0 := by positivity
@@ -661,7 +660,7 @@ theorem planeWaveIntegral_exp_eq_smul_axialExponential (hn : 0 < n) {k : ℕ}
       ← smul_smul, (hcoef i).2 x, cliffordPolynomialRealize_polynomialPositionPower,
       ι_pow_eq_parity, ite_eq_right (Nat.not_even_iff_odd.mpr (odd_two_mul_add_one i)),
       show (2 * i + 1) / 2 = i by omega, smul_mul_assoc, smul_smul, smul_smul, map_smul,
-      euclideanSqNorm_eq_dotProduct, derivCoeffs, axialExpCoeff]
+      euclideanNormSq_eq_dotProduct, derivCoeffs, axialExpCoeff]
     congr 1
     rw [neg_pow]
     have hsq' : ((-1 : ℝ) ^ (i * 2)) = 1 := by rw [pow_mul']; norm_num
@@ -670,9 +669,9 @@ theorem planeWaveIntegral_exp_eq_smul_axialExponential (hn : 0 < n) {k : ℕ}
   have key : euclideanCliffordCoordinateEquiv n
       (c • axialExponential n k (cliffordPolynomialRealize n P) (x₀, x)) =
       (c * Real.exp x₀ * entirePowerSeries (axialExpCoeff ((n : ℝ) + 2 * k))
-        (euclideanSqNorm x)) • euclideanCliffordCoordinateEquiv n (cliffordPolynomialRealize n P x) +
+        (euclideanNormSq x)) • euclideanCliffordCoordinateEquiv n (cliffordPolynomialRealize n P x) +
       (c * Real.exp x₀ * -2 * entirePowerSeries (derivCoeffs (axialExpCoeff ((n : ℝ) + 2 * k)))
-        (euclideanSqNorm x)) • euclideanCliffordCoordinateEquiv n
+        (euclideanNormSq x)) • euclideanCliffordCoordinateEquiv n
           (CliffordAlgebra.ι (euclideanQuadraticForm n) x * cliffordPolynomialRealize n P x) := by
     rw [axialExponential, smoothAxialMul_apply, smul_add, map_add, map_smul, map_smul, map_smul,
       map_smul, smul_smul, smul_smul]
@@ -709,13 +708,13 @@ theorem printedExpPlaneWaveHalves_add_ne {t : EuclideanPoint n} (ht : t ≠ 0) {
   have hr0 : r ≠ 0 := fun h => by
     have h2 := sq_euclideanNorm t
     rw [← hr, h, zero_pow two_ne_zero, eq_comm] at h2
-    exact ht (euclideanSqNorm_eq_zero_iff.1 h2)
+    exact ht (euclideanNormSq_eq_zero_iff.1 h2)
   have h1 : (1 : ℂ ⊗[ℝ] EuclideanCliffordAlgebra n) ≠ 0 := by
     rw [← map_one (Algebra.TensorProduct.includeLeft (R := ℝ) (S := ℂ) (A := ℂ)
       (B := EuclideanCliffordAlgebra n))]
     exact fun h => one_ne_zero ((Algebra.TensorProduct.includeLeft_injective
       (algebraMap ℝ (EuclideanCliffordAlgebra n)).injective) (h.trans (map_zero _).symm))
-  have hww : w * w = ((-euclideanSqNorm t : ℝ) : ℂ) • 1 := by
+  have hww : w * w = ((-euclideanNormSq t : ℝ) : ℂ) • 1 := by
     rw [hw, Algebra.TensorProduct.tmul_mul_tmul, ι_mul_ι_self, tmul_smul,
       Algebra.TensorProduct.one_def, smul_tmul', smul_tmul', mul_one, Complex.real_smul, mul_one, smul_eq_mul, mul_one]
   have hsh : Real.sinh (x₀ * r) ≠ 0 := by
@@ -743,7 +742,7 @@ theorem printedExpPlaneWaveHalves_add_ne {t : EuclideanPoint n} (ht : t ≠ 0) {
   have hw0 : w = 0 := (smul_eq_zero.1 h0).resolve_left hc
   rw [hw0, zero_mul, eq_comm, smul_eq_zero] at hww
   rcases hww with h2 | h2
-  · rw [Complex.ofReal_eq_zero, neg_eq_zero, euclideanSqNorm_eq_zero_iff] at h2
+  · rw [Complex.ofReal_eq_zero, neg_eq_zero, euclideanNormSq_eq_zero_iff] at h2
     exact ht h2
   · exact h1 h2
 

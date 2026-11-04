@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.FunctionTheory.LaurentExponentialKernelEstimate
-public import CliffordAnalysis.Harmonic.DerivativeConvergence
-public import Mathlib.Analysis.Analytic.IteratedFDeriv
 
 /-!
 # The equations for `H(u, y)`

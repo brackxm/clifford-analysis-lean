@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Axial.Basic
-public import Mathlib.Data.Nat.Factorial.BigOperators
 
 /-!
 # The Fueter–Sce theorem for smooth axial functions

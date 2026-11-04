@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.FinitePartRadial
-public import CliffordAnalysis.Spherical.SphereIntegralRadialTaylor
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
 
 /-!
@@ -22,7 +21,7 @@ and from the strip `−n < μ < −n + 1` above (`tendsto_mul_finitePart`), and
 ## The argument
 
 In each strip the finite part is the Mellin-form continuation `F_N(μ + 1)` of
-`Analysis/HalfLinePowerResidues.lean` (`ofReal_finitePart_eq_halfLinePowerCont`), and the
+`ClassicalAnalysis/HalfLinePowerResidues.lean` (`ofReal_finitePart_eq_halfLinePowerCont`), and the
 continuations for `N = n − 1` and `N = n` agree above `−n` (`halfLinePowerCont_eq_of_le`). Its
 residue at `s = −(n − 1)` is `φ^{(n−1)}(0)/(n − 1)!` (`tendsto_mul_halfLinePowerCont`). For the
 normalization, `Γ(t + 1) = t(t − 1) ⋯ (t − k)Γ(t − k)` (`Gamma_add_one_eq_prod_mul`) gives
@@ -40,12 +39,7 @@ open scoped ContDiff
 
 namespace CliffordAnalysis
 
-/-- `𝓝[<] a` and `𝓝[>] a` lie in `𝓝[≠] a`. -/
-theorem nhdsLT_le_nhdsNE (a : ℝ) : 𝓝[<] a ≤ 𝓝[≠] a :=
-  nhdsWithin_mono _ fun _ hx => ne_of_lt hx
-
-theorem nhdsGT_le_nhdsNE (a : ℝ) : 𝓝[>] a ≤ 𝓝[≠] a :=
-  nhdsWithin_mono _ fun _ hx => ne_of_gt hx
+open ClassicalAnalysis
 
 /-- **The residues of `Fp x₊^μ`** [BDKS05, §1, p. 60]: for `n ≥ 1`,
 `(μ + n)⟨Fp x₊^μ, φ⟩ → φ^{(n−1)}(0)/(n − 1)!` as `μ → −n`, from the strip below

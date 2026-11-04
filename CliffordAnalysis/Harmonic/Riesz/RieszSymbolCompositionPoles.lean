@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Riesz.RieszSymbolPoleValues
-public import CliffordAnalysis.Analysis.SimplePoleIteratedCircleAverage
+public import ClassicalAnalysis.SimplePoleIteratedCircleAverage
 
 /-!
 # The law `(−iy)^α (−iy)^β = (−iy)^{α+β}` through the poles, `m` even
@@ -50,6 +50,8 @@ open Set Filter Topology Metric Real
 open scoped ContDiff
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ) (hcs : HasCompactSupport φ)
 include hφ hcs

@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.SpinorForms.SpinorFormsMonogenic
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # The dimensions of `ℰ^{k,j}` and `ℰ^{k′}` (Lemma 3.2)

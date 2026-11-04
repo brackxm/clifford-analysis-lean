@@ -151,16 +151,16 @@ theorem smoothAxial_holA_holB_zpow_neg_mul_pow (j : ℕ) {p : ℝ × EuclideanPo
     rw [← Complex.ofReal_zpow, ← Complex.ofReal_pow, ← Complex.ofReal_mul,
       Complex.ofReal_eq_one] at h
     rw [h, map_one]
-  · set s := euclideanSqNorm p.2
+  · set s := euclideanNormSq p.2
     have hs : 0 < s :=
-      (euclideanSqNorm_nonneg _).lt_of_ne' fun h => h2 (euclideanSqNorm_eq_zero_iff.1 h)
+      (euclideanNormSq_nonneg _).lt_of_ne' fun h => h2 (euclideanNormSq_eq_zero_iff.1 h)
     set r := Real.sqrt s
     have hr : 0 < r := Real.sqrt_pos.2 hs
     have hrr : r * r = s := Real.mul_self_sqrt hs.le
     set J := r⁻¹ • CliffordAlgebra.ι (euclideanQuadraticForm n) p.2
     have hJ : J * J = -1 := by
       rw [smul_mul_smul_comm, ι_mul_ι_self, smul_smul]
-      have hk : r⁻¹ * r⁻¹ * -euclideanSqNorm p.2 = -1 := by
+      have hk : r⁻¹ * r⁻¹ * -euclideanNormSq p.2 = -1 := by
         change r⁻¹ * r⁻¹ * -s = -1
         rw [← hrr]
         field_simp
@@ -217,7 +217,7 @@ theorem eqOn_smoothCKLaplacian_iterate_zpow_neg (m j : ℕ) {t₀ : ℝ} (ht₀ 
   have hp₂ : p ∈ axialDomain N (Metric.ball (t₀, 0) ε₂) :=
     Metric.ball_subset_ball ((min_le_left _ _).trans (min_le_right _ _)) hp
   have hp0 : p.1 ≠ 0 := by
-    have hq : dist ((p.1, euclideanSqNorm p.2) : ℝ × ℝ) (t₀, 0) < min (min ε₁ ε₂) |t₀| := hp
+    have hq : dist ((p.1, euclideanNormSq p.2) : ℝ × ℝ) (t₀, 0) < min (min ε₁ ε₂) |t₀| := hp
     rw [Prod.dist_eq, Real.dist_eq] at hq
     have h1 : |p.1 - t₀| < |t₀| := ((le_max_left _ _).trans_lt hq).trans_le (min_le_right _ _)
     rintro h

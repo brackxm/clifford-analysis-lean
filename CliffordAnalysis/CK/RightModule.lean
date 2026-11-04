@@ -7,8 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CK.FueterMonomial
-public import CliffordAnalysis.CK.HomogeneousExtension
-public import CliffordAnalysis.CK.Uniqueness
 public import CliffordAnalysis.Polynomial.RightModule
 
 /-!
@@ -285,12 +283,5 @@ theorem ckFueterMonomial_eq_ckRightMul
   show CliffordPolynomial.tmul a (MvPolynomial.monomial α 1) =
     polynomialRightMul a (CliffordPolynomial.tmul 1 (MvPolynomial.monomial α 1))
   rw [polynomialRightMul_tmul, one_mul]
-
-/-- The Clifford coefficient of a Fueter monomial multiplies on the right, in the sense of the
-right-module structure. -/
-theorem ckFueterMonomial_eq_op_smul
-    {n : ℕ} (a : EuclideanCliffordAlgebra n) (α : Fin n →₀ ℕ) :
-    ckFueterMonomial a α = (MulOpposite.op a) • ckFueterMonomial 1 α :=
-  ckFueterMonomial_eq_ckRightMul a α
 
 end CliffordAnalysis

@@ -167,10 +167,6 @@ def cliffordSupSeminorm : Seminorm ℝ (cliffordContinuousFunctions n X) :=
     cliffordSupValue_zero cliffordSupValue_add_le
     cliffordSupValue_smul_le
 
-theorem cliffordSupSeminorm_apply (f : cliffordContinuousFunctions n X) :
-    cliffordSupSeminorm n X f = ⨆ x, cliffordNormZero n ((f : X → EuclideanCliffordAlgebra n) x) :=
-  rfl
-
 theorem cliffordNormZero_le_cliffordSupSeminorm (f : cliffordContinuousFunctions n X) (x : X) :
     cliffordNormZero n ((f : X → EuclideanCliffordAlgebra n) x) ≤ cliffordSupSeminorm n X f :=
   le_ciSup (bddAbove_range_cliffordNormZero f) x

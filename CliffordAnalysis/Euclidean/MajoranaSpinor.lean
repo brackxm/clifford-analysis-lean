@@ -5,12 +5,9 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Algebra.MatrixSkolemNoether
+public import ClassicalAnalysis.Algebra.MatrixSkolemNoether
 public import CliffordAnalysis.Euclidean.WeylSpinor
 public import CliffordAnalysis.Euclidean.Periodicity
-public import CliffordAnalysis.Euclidean.QuaternionMatrix
-public import CliffordAnalysis.Euclidean.Quaternion
-public import Mathlib.Algebra.Star.Pi
 public import CliffordAnalysis.Algebra.RealQuaternionicStructure
 
 /-!
@@ -20,7 +17,7 @@ public import CliffordAnalysis.Algebra.RealQuaternionicStructure
 antilinear `J` with `J² = 1` (`J² = −1`) commuting with `Cl_{0,2m}` (`IsSpinorRealStructure`,
 `IsSpinorQuaternionicStructure`). A real structure exists whenever `Cl_{0,2m}` has a real matrix
 model `ρ : Cl_{0,2m} → ℝ(n)`, `#n = 2^m` (`exists_isSpinorRealStructure`): the Skolem–Noether
-theorem (`Algebra/MatrixSkolemNoether.lean`) gives a bijective `P` with `ρ_ℂ(x) P = P γ(x)`, and
+theorem (`ClassicalAnalysis/Algebra/MatrixSkolemNoether.lean`) gives a bijective `P` with `ρ_ℂ(x) P = P γ(x)`, and
 `J v = P⁻¹ \overline{P v}` commutes with `γ`, `ρ` being real; the transfer of an antilinear `J₀`
 through `P` is `exists_antilinear_transfer`, shared with the quaternionic case. By periodicity
 `Cl_{0,8k+6} ≅ ℝ(8 · 16ᵏ)` and `Cl_{0,8k+8} ≅ ℝ(16ᵏ⁺¹)` (`Euclidean/Periodicity.lean`), so the
@@ -65,6 +62,8 @@ noncomputable section
 open CliffordAlgebra Matrix TensorProduct
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {m : ℕ}
 
@@ -470,13 +469,13 @@ commuting with `Cl_{0,2m}`, `Re S_{2m} = {Jv = v}` is a real form of `S_{2m}`, o
 `2^m`, and is stable under `Cl_{0,2m}`: a real representation of `Cl_{0,2m}`. -/
 theorem finrank_majoranaSpinor {J : (Fin (2 ^ m) → ℂ) → Fin (2 ^ m) → ℂ}
     (hJ : IsSpinorRealStructure J) :
-    Module.finrank ℝ (realPart hJ.isRealStructure.toIsAntilinear) = 2 ^ m := by
+    Module.finrank ℝ (hJ.isRealStructure.toIsAntilinear.realPart) = 2 ^ m := by
   rw [finrank_realPart hJ.isRealStructure, Module.finrank_fintype_fun_eq_card, Fintype.card_fin]
 
 theorem cliffordComplexGenHom_mulVec_mem_majoranaSpinor {J : (Fin (2 ^ m) → ℂ) → Fin (2 ^ m) → ℂ}
     (hJ : IsSpinorRealStructure J) (x : EuclideanCliffordAlgebra (2 * m)) {v : Fin (2 ^ m) → ℂ}
-    (hv : v ∈ realPart hJ.isRealStructure.toIsAntilinear) :
-    cliffordComplexGenHom m x *ᵥ v ∈ realPart hJ.isRealStructure.toIsAntilinear := by
+    (hv : v ∈ hJ.isRealStructure.toIsAntilinear.realPart) :
+    cliffordComplexGenHom m x *ᵥ v ∈ hJ.isRealStructure.toIsAntilinear.realPart := by
   rw [mem_realPart] at hv ⊢
   rw [hJ.commute, hv]
 

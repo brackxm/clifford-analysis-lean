@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.MeanValueConverse
-public import CliffordAnalysis.Spherical.Spin.Rotation
 
 /-!
 # The Schwarz reflection principle for harmonic functions
@@ -32,6 +31,8 @@ noncomputable section
 open MeasureTheory Filter Topology Metric InnerProductSpace
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

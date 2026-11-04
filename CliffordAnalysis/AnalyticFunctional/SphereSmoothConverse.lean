@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.SphereAngularSymmetry
-public import CliffordAnalysis.Spherical.SupBound
-public import CliffordAnalysis.Hardy.Boundary
 public import CliffordAnalysis.AnalyticFunctional.SphereSmoothExpansion
 
 /-!

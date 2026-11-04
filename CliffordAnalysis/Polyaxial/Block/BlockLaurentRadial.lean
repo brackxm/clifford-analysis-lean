@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polyaxial.Block.BlockLaurentProfile
-public import CliffordAnalysis.Spherical.Kelvin
 
 /-!
 # The radial Laurent equations for the pieces of a monogenic function on a ball

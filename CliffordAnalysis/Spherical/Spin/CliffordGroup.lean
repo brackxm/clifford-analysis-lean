@@ -6,9 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.Spin.PinSurjective
-public import CliffordAnalysis.Euclidean.VectorAlgebraThree
 public import CliffordAnalysis.Euclidean.Grade
-public import CliffordAnalysis.Euclidean.SignatureLipschitz
 
 /-!
 # The Clifford group
@@ -134,8 +132,8 @@ theorem dotProduct_eq_of_twisted (hST : S * T = 1) {r : ℝ}
           mul_assoc]
   have key : algebraMap ℝ (EuclideanCliffordAlgebra n) (-2 * (u ⬝ᵥ w)) =
       algebraMap ℝ _ (-2 * (x ⬝ᵥ y)) := by
-    rw [← ι_mul_ι_add_ι_mul_ι_euclidean, hprod hu hw, hprod hw hu, ← smul_add, ← add_mul,
-      ← mul_add, ι_mul_ι_add_ι_mul_ι_euclidean, Algebra.algebraMap_eq_smul_one (-2 * (x ⬝ᵥ y)),
+    rw [← ι_mul_ι_add_ι_mul_ι, hprod hu hw, hprod hw hu, ← smul_add, ← add_mul,
+      ← mul_add, ι_mul_ι_add_ι_mul_ι, Algebra.algebraMap_eq_smul_one (-2 * (x ⬝ᵥ y)),
       mul_smul_comm, mul_one, smul_mul_assoc, hYT, smul_smul, smul_smul]
     congr 1
     field_simp

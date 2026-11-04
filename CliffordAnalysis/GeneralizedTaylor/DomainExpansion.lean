@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedTaylor.DomainBasis
-public import CliffordAnalysis.GeneralizedTaylor.BasisExtension
 
 /-!
 # The closing expansion of Theorem 5.2.4 near the axis points of the invariant domain

@@ -244,12 +244,6 @@ theorem formDeriv_add (w v : Finset (Fin m) → S) :
   funext B
   simp only [formDeriv, Pi.add_apply, map_add, smul_add, sum_add_distrib]
 
-theorem formDeriv_smul (a : EuclideanCliffordAlgebra m) (w : Finset (Fin m) → S) :
-    formDeriv D (a • w) = a • formDeriv D w := by
-  funext B
-  simp only [formDeriv, Pi.smul_apply, map_smul, smul_sum, smul_smul,
-    (commute_formSign _ _ a).eq]
-
 theorem formDeriv_zsmul (n : ℤ) (w : Finset (Fin m) → S) :
     formDeriv D (n • w) = n • formDeriv D w := by
   funext B
@@ -265,12 +259,6 @@ theorem formDeriv_sum {ι : Type*} (s : Finset ι) (f : ι → Finset (Fin m) �
   induction s using Finset.induction with
   | empty => simp [formDeriv_zero]
   | insert a s ha ih => rw [sum_insert ha, sum_insert ha, formDeriv_add, ih]
-
-theorem formDirac_add (w v : Finset (Fin m) → S) :
-    formDirac D (w + v) = formDirac D w + formDirac D v := by
-  funext A
-  simp only [formDirac, euclideanDirac_eq_sum, Pi.add_apply, map_add, smul_add,
-    sum_add_distrib]
 
 /-- `d` maps `k`-forms to `(k + 1)`-forms. -/
 theorem isHomogeneousForm_formDeriv {k : ℕ} {w : Finset (Fin m) → S} (hw : IsHomogeneousForm k w) :

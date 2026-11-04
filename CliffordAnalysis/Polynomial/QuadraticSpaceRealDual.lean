@@ -189,11 +189,6 @@ def realDual {act : EuclideanCliffordAlgebra n → X → X} {P : Set (Seminorm �
     rw [LinearMap.smul_apply, smul_eq_mul, abs_mul, mul_assoc]
     exact mul_le_mul (by linarith) (h f) (abs_nonneg _) (by positivity)
 
-theorem mem_realDual {act : EuclideanCliffordAlgebra n → X → X} {P : Set (Seminorm ℝ X)}
-    (hP : IsProperSeminormSystem act P) (T : X →ₗ[ℝ] ℝ) :
-    T ∈ realDual hP ↔ IsBoundedRealFunctional P T :=
-  Iff.rfl
-
 /-- The real dual depends on the system only up to equivalence [BDS82, 2.5–2.6, p. 15]. -/
 theorem IsBoundedRealFunctional.mono {P P' : Set (Seminorm ℝ X)} {T : X →ₗ[ℝ] ℝ}
     (hT : IsBoundedRealFunctional P T) (hP : SeminormSystemWeaker P P') :

@@ -49,6 +49,8 @@ noncomputable section
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 /-! ## The right position operator -/
 
 /-- The **right position operator** `f ↦ ∑ᵢ xᵢ f eᵢ`, with the generators multiplying on the
@@ -144,14 +146,6 @@ def rightPositionMonogenicPiece (n d : ℕ) (s : Fin (d + 1)) :
     Submodule ℝ (CliffordPolynomial n) :=
   (homogeneousRightMonogenicSubmodule n (d - (s : ℕ))).map
     (polynomialRightPositionPowerLinearMap (s : ℕ))
-
-/-- Membership in a right piece. -/
-theorem mem_rightPositionMonogenicPiece
-    {n d : ℕ} {s : Fin (d + 1)} {f : CliffordPolynomial n} :
-    f ∈ rightPositionMonogenicPiece n d s ↔
-      ∃ M ∈ homogeneousRightMonogenicSubmodule n (d - (s : ℕ)),
-        polynomialRightPositionPowerLinearMap (s : ℕ) M = f := by
-  simp [rightPositionMonogenicPiece, Submodule.mem_map]
 
 /-- **The right pieces are the reversions of the left pieces.** -/
 theorem rightPositionMonogenicPiece_eq_map (n d : ℕ) (s : Fin (d + 1)) :

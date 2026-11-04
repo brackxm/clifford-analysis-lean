@@ -106,12 +106,6 @@ theorem fischerRelationBA_apply (S : Finset (Fin ν →₀ ℕ)) (f : Fin ν →
   rw [fischerRelationBA, LinearMap.comp_apply, kernelOp_fischerRelationKernel,
     kernelOp_rename_fischerRelationKernel]
 
-theorem fischerRelationAB_apply (S : Finset (Fin ν →₀ ℕ)) (f : Fin ν → MvPolynomial (Fin n) ℝ)
-    (G : MvPolynomial (Fin ν) ℝ) :
-    fischerRelationAB S f G = fischerRelationA S f (fischerRelationB S f G) := by
-  rw [fischerRelationAB, LinearMap.comp_apply, kernelOp_fischerRelationKernel,
-    kernelOp_rename_fischerRelationKernel]
-
 /-- **The constants `a₁, …, a_r`** [Fis18, §11 I, p. 65]: there is a polynomial `p` without
 constant term, `p(t) = a₁ t + ⋯ + a_r tʳ`, such that the decompositions (78)–(79) are
 `M = p(R) F` and `N = p(S) G`, `R = BA`, `S = AB`: whenever `F = M + Φ` with `M` in `(M)` and

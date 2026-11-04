@@ -17,7 +17,7 @@ On `ℝ¹` the unit ball is `[−1, 1]` and the ball pairing of constants is the
 * the polar route of `Ball/CliffordGegenbauerOrthogonality.lean`, `gegenbauerInner_one_one` at
   `n = 1`: the area `σ(S⁰) = 2` times the Beta factor `(1/2) B(1/2, α + 1)` from `t = r²`, giving
   `√π Γ(α + 1) / Γ(α + 3/2)`;
-* the one-variable route of `Gegenbauer/Orthogonality.lean`, `integral_gegenbauerWeight`
+* the one-variable route of `ClassicalAnalysis/Gegenbauer/Orthogonality.lean`, `integral_gegenbauerWeight`
   at `μ = α + 1/2`: the Beta integral by `t = 2s − 1` and Legendre's duplication formula, giving
   `√π Γ(μ + 1/2) / Γ(μ + 1)`.
 
@@ -32,6 +32,8 @@ noncomputable section
 open MeasureTheory Set
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 namespace Examples
 

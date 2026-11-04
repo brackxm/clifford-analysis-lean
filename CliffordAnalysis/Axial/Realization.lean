@@ -95,7 +95,7 @@ theorem ckRealize_timePow (a : ℕ) (p : ℝ × EuclideanPoint n) :
 /-- `x²ᵏ⁺¹ = (−|x|²)ᵏ x`. -/
 theorem ι_pow_odd (x : EuclideanPoint n) (k : ℕ) :
     CliffordAlgebra.ι (euclideanQuadraticForm n) x ^ (2 * k + 1) =
-      (-euclideanSqNorm x) ^ k • CliffordAlgebra.ι (euclideanQuadraticForm n) x := by
+      (-euclideanNormSq x) ^ k • CliffordAlgebra.ι (euclideanQuadraticForm n) x := by
   rw [pow_succ, ι_pow_even, smul_mul_assoc, one_mul]
 
 /-- **`x₀ᵃ x²ᵏ` is the axial function with `a = x₀ᵃ (−s)ᵏ`, `b = 0`.** -/

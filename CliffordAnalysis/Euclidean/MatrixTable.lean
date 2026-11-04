@@ -61,11 +61,6 @@ def cliffordFiveHom :
   CliffordAlgebra.lift _ ⟨Fintype.linearCombination ℝ complexFourGen,
     linearCombination_mul_self_of_anticommute _ complexFourGen_mul_self complexFourGen_anticommute⟩
 
-theorem cliffordFiveHom_ι (v : Fin 5 → ℝ) :
-    cliffordFiveHom (ι (euclideanQuadraticForm 5) v) = ∑ i, v i • complexFourGen i := by
-  rw [cliffordFiveHom, CliffordAlgebra.lift_ι_apply]
-  exact Fintype.linearCombination_apply ℝ _ _
-
 /-- The map is injective, `Cl_{0,5}` being simple, hence bijective, both sides of real dimension
 `32`. -/
 theorem cliffordFiveHom_bijective : Function.Bijective cliffordFiveHom := by

@@ -6,9 +6,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.FunkHecke
-public import CliffordAnalysis.Spherical.Moments
-public import CliffordAnalysis.Gegenbauer.GeneratingFunction
-public import CliffordAnalysis.Gegenbauer.Rodrigues
+public import ClassicalAnalysis.Gegenbauer.GeneratingFunction
+public import ClassicalAnalysis.Gegenbauer.Rodrigues
 
 /-!
 # The Poisson kernel of the unit ball
@@ -56,6 +55,8 @@ noncomputable section
 open MeasureTheory Filter Topology
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

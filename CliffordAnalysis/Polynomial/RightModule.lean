@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.HarmonicProjection
-public import CliffordAnalysis.Polynomial.HomogeneousDirac
 
 /-!
 # The right Clifford-module structure on monogenic polynomials

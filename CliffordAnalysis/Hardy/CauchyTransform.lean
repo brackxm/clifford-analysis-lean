@@ -86,7 +86,7 @@ theorem smoothCKMonogenicOnNhd_cliffordCauchyTransform
 /-- `E(x₀, y) − E(−x₀, y) = 2 x₀ (x₀² + |y|²)^{−(n+1)/2}`. -/
 theorem ckCauchyKernel_sub_neg (x₀ : ℝ) (y : EuclideanPoint n) :
     ckCauchyKernel n (x₀, y) - ckCauchyKernel n (-x₀, y) =
-      (2 * x₀ * (x₀ ^ 2 + euclideanSqNorm y) ^ (-((n : ℝ) + 1) / 2)) •
+      (2 * x₀ * (x₀ ^ 2 + euclideanNormSq y) ^ (-((n : ℝ) + 1) / 2)) •
         (1 : EuclideanCliffordAlgebra n) := by
   rw [ckCauchyKernel_eq_smul_conj, ckCauchyKernel_eq_smul_conj]
   simp only [ckSqNorm, ckParavectorConj, neg_sq, Algebra.algebraMap_eq_smul_one]
@@ -98,28 +98,28 @@ theorem ckCauchyKernel_sub_neg (x₀ : ℝ) (y : EuclideanPoint n) :
   ring_nf
 
 /-- `(1 + |z|²)^{−(n+1)/2}` is integrable on `ℝⁿ`. -/
-theorem integrable_one_add_euclideanSqNorm_rpow :
-    Integrable fun z : EuclideanPoint n => (1 + euclideanSqNorm z) ^ (-((n : ℝ) + 1) / 2) := by
+theorem integrable_one_add_euclideanNormSq_rpow :
+    Integrable fun z : EuclideanPoint n => (1 + euclideanNormSq z) ^ (-((n : ℝ) + 1) / 2) := by
   set a : ℝ := ((n : ℝ) + 1) / 2
   have ha : 0 ≤ a := by positivity
   have hint : Integrable fun z : EuclideanPoint n => (2 : ℝ) ^ a * (1 + ‖z‖) ^ (-((n : ℝ) + 1)) :=
     (integrable_one_add_norm (by simp)).const_mul _
   refine hint.mono' (Continuous.aestronglyMeasurable ?_) (Eventually.of_forall fun z => ?_)
-  · have hc : Continuous fun z : EuclideanPoint n => 1 + euclideanSqNorm z := by
-      unfold euclideanSqNorm euclideanNormSq; fun_prop
-    exact hc.rpow_const fun z => Or.inl (by linarith [euclideanSqNorm_nonneg z])
+  · have hc : Continuous fun z : EuclideanPoint n => 1 + euclideanNormSq z := by
+      unfold euclideanNormSq; fun_prop
+    exact hc.rpow_const fun z => Or.inl (by linarith [euclideanNormSq_nonneg z])
   · have hs := sq_norm_le_euclideanNormSq z
-    have h1 : 0 < 1 + euclideanSqNorm z := by
-      have := euclideanSqNorm_nonneg z
+    have h1 : 0 < 1 + euclideanNormSq z := by
+      have := euclideanNormSq_nonneg z
       linarith
-    have h2 : (1 + ‖z‖) ^ 2 / 2 ≤ 1 + euclideanSqNorm z := by
+    have h2 : (1 + ‖z‖) ^ 2 / 2 ≤ 1 + euclideanNormSq z := by
       have := sq_nonneg (‖z‖ - 1)
       show (1 + ‖z‖) ^ 2 / 2 ≤ 1 + euclideanNormSq z
       nlinarith
     have h3 : 0 < (1 + ‖z‖) ^ 2 / 2 := by positivity
     rw [Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg h1.le _),
       show -((n : ℝ) + 1) / 2 = -a by ring]
-    calc (1 + euclideanSqNorm z) ^ (-a) ≤ ((1 + ‖z‖) ^ 2 / 2) ^ (-a) :=
+    calc (1 + euclideanNormSq z) ^ (-a) ≤ ((1 + ‖z‖) ^ 2 / 2) ^ (-a) :=
           Real.rpow_le_rpow_of_nonpos h3 h2 (by linarith)
       _ = (2 : ℝ) ^ a * (1 + ‖z‖) ^ (-((n : ℝ) + 1)) := by
           rw [Real.div_rpow (by positivity) (by norm_num), ← Real.rpow_natCast,
@@ -159,7 +159,7 @@ theorem cliffordCauchyTransform_sub_neg {u : EuclideanPoint n → EuclideanCliff
     (hu : Continuous u) (huc : HasCompactSupport u) {x₀ : ℝ} (hx₀ : 0 < x₀)
     (x : EuclideanPoint n) :
     𝔈 (cliffordCauchyTransform u (x₀, x)) - 𝔈 (cliffordCauchyTransform u (-x₀, x)) =
-      ∫ z, (2 * (1 + euclideanSqNorm z) ^ (-((n : ℝ) + 1) / 2)) • u (x - x₀ • z) := by
+      ∫ z, (2 * (1 + euclideanNormSq z) ^ (-((n : ℝ) + 1) / 2)) • u (x - x₀ • z) := by
   have hint : ∀ c : ℝ, c ≠ 0 → Integrable fun t =>
       cliffordMulCoord n (𝔈 (ckCauchyKernel n ((c, x) - (0, t)))) (u t) := fun c hc => by
     refine Continuous.integrable_of_hasCompactSupport ?_ ?_
@@ -173,7 +173,7 @@ theorem cliffordCauchyTransform_sub_neg {u : EuclideanPoint n → EuclideanCliff
   rw [← integral_sub (hint x₀ hx₀.ne') (hint (-x₀) (by linarith))]
   have hpt : ∀ t, cliffordMulCoord n (𝔈 (ckCauchyKernel n ((x₀, x) - (0, t)))) (u t) -
       cliffordMulCoord n (𝔈 (ckCauchyKernel n ((-x₀, x) - (0, t)))) (u t) =
-      (2 * x₀ * (x₀ ^ 2 + euclideanSqNorm (x - t)) ^ (-((n : ℝ) + 1) / 2)) • u t := fun t => by
+      (2 * x₀ * (x₀ ^ 2 + euclideanNormSq (x - t)) ^ (-((n : ℝ) + 1) / 2)) • u t := fun t => by
     rw [← sub_apply, ← map_sub, ← map_sub, Prod.mk_sub_mk, Prod.mk_sub_mk, sub_zero, sub_zero,
       ckCauchyKernel_sub_neg, map_smul, map_smul, smul_apply, cliffordMulCoord_apply_coords,
       LinearEquiv.symm_apply_apply, one_mul, LinearEquiv.apply_symm_apply]
@@ -181,11 +181,11 @@ theorem cliffordCauchyTransform_sub_neg {u : EuclideanPoint n → EuclideanCliff
   rw [← integral_sub_left_eq_self _ volume x]
   simp only [sub_sub_cancel]
   have hsc := Measure.integral_comp_smul (μ := (volume : Measure (EuclideanPoint n)))
-    (fun s => (2 * x₀ * (x₀ ^ 2 + euclideanSqNorm s) ^ (-((n : ℝ) + 1) / 2)) • u (x - s)) x₀
+    (fun s => (2 * x₀ * (x₀ ^ 2 + euclideanNormSq s) ^ (-((n : ℝ) + 1) / 2)) • u (x - s)) x₀
   rw [Module.finrank_fin_fun] at hsc
   rw [abs_inv, abs_of_pos (pow_pos hx₀ n)] at hsc
-  have key : ∫ s, (2 * x₀ * (x₀ ^ 2 + euclideanSqNorm s) ^ (-((n : ℝ) + 1) / 2)) • u (x - s) =
-      x₀ ^ n • ∫ z, (2 * x₀ * (x₀ ^ 2 + euclideanSqNorm (x₀ • z)) ^ (-((n : ℝ) + 1) / 2)) •
+  have key : ∫ s, (2 * x₀ * (x₀ ^ 2 + euclideanNormSq s) ^ (-((n : ℝ) + 1) / 2)) • u (x - s) =
+      x₀ ^ n • ∫ z, (2 * x₀ * (x₀ ^ 2 + euclideanNormSq (x₀ • z)) ^ (-((n : ℝ) + 1) / 2)) •
         u (x - x₀ • z) := by
     rw [hsc, smul_smul, mul_inv_cancel₀ (pow_ne_zero _ hx₀.ne'), one_smul]
   rw [key, ← integral_smul]
@@ -193,11 +193,11 @@ theorem cliffordCauchyTransform_sub_neg {u : EuclideanPoint n → EuclideanCliff
   funext z
   rw [smul_smul]
   congr 1
-  have hsq : euclideanSqNorm (x₀ • z) = x₀ ^ 2 * euclideanSqNorm z := by
-    simp only [euclideanSqNorm, euclideanNormSq, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+  have hsq : euclideanNormSq (x₀ • z) = x₀ ^ 2 * euclideanNormSq z := by
+    simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
     exact Finset.sum_congr rfl fun i _ => by ring
   rw [hsq]
-  exact pow_mul_scaled_poisson hx₀ (euclideanSqNorm_nonneg z)
+  exact pow_mul_scaled_poisson hx₀ (euclideanNormSq_nonneg z)
 
 /-- **The Plemelj–Sokhotski jump of the Cauchy transform** [BDS82, 27.7, p. 212]: for `φ` continuous
 with compact support, `T̂(x₀, x) − T̂(−x₀, x) → c_n φ(x)` as `x₀ → 0+`,
@@ -207,19 +207,19 @@ theorem tendsto_cliffordCauchyTransform_sub_neg
     (huc : HasCompactSupport u) (x : EuclideanPoint n) :
     Tendsto (fun x₀ : ℝ => 𝔈 (cliffordCauchyTransform u (x₀, x)) -
         𝔈 (cliffordCauchyTransform u (-x₀, x))) (𝓝[>] 0)
-      (𝓝 ((∫ z : EuclideanPoint n, 2 * (1 + euclideanSqNorm z) ^ (-((n : ℝ) + 1) / 2)) • u x)) := by
+      (𝓝 ((∫ z : EuclideanPoint n, 2 * (1 + euclideanNormSq z) ^ (-((n : ℝ) + 1) / 2)) • u x)) := by
   obtain ⟨C, hC⟩ := hu.norm.bddAbove_range_of_hasCompactSupport huc.norm
   have hC' : ∀ y, ‖u y‖ ≤ C := fun y => hC ⟨y, rfl⟩
-  set w : EuclideanPoint n → ℝ := fun z => 2 * (1 + euclideanSqNorm z) ^ (-((n : ℝ) + 1) / 2)
+  set w : EuclideanPoint n → ℝ := fun z => 2 * (1 + euclideanNormSq z) ^ (-((n : ℝ) + 1) / 2)
   have hw0 : ∀ z, 0 ≤ w z := fun z => by
-    have := euclideanSqNorm_nonneg z
+    have := euclideanNormSq_nonneg z
     positivity
-  have hwi : Integrable w := integrable_one_add_euclideanSqNorm_rpow.const_mul 2
+  have hwi : Integrable w := integrable_one_add_euclideanNormSq_rpow.const_mul 2
   have hwc : Continuous w := by
-    have hc : Continuous fun z : EuclideanPoint n => 1 + euclideanSqNorm z := by
-      unfold euclideanSqNorm euclideanNormSq; fun_prop
+    have hc : Continuous fun z : EuclideanPoint n => 1 + euclideanNormSq z := by
+      unfold euclideanNormSq; fun_prop
     exact continuous_const.mul
-      (hc.rpow_const fun z => Or.inl (by linarith [euclideanSqNorm_nonneg z]))
+      (hc.rpow_const fun z => Or.inl (by linarith [euclideanNormSq_nonneg z]))
   have hlim : Tendsto (fun x₀ : ℝ => ∫ z, w z • u (x - x₀ • z)) (𝓝[>] 0)
       (𝓝 (∫ z, w z • u x)) := by
     refine tendsto_integral_filter_of_dominated_convergence (fun z => w z * C) ?_ ?_
@@ -244,7 +244,7 @@ theorem tendsto_cliffordCauchyTransform_sub_neg
 theorem norm_sq_le_ckSqNorm (q : ℝ × EuclideanPoint n) : ‖q‖ ^ 2 ≤ ckSqNorm q := by
   have h1 : |q.1| ^ 2 = q.1 ^ 2 := sq_abs _
   have h2 := sq_norm_le_euclideanNormSq q.2
-  have h3 := euclideanSqNorm_nonneg q.2
+  have h3 := euclideanNormSq_nonneg q.2
   rw [Prod.norm_def, Real.norm_eq_abs, ckSqNorm]
   rcases le_total |q.1| ‖q.2‖ with h | h
   · rw [max_eq_right h]; show ‖q.2‖ ^ 2 ≤ q.1 ^ 2 + euclideanNormSq q.2; nlinarith [sq_nonneg q.1]
@@ -345,15 +345,15 @@ theorem tendsto_integral_mul_cliffordCauchyTransform_sub_neg
     (huc : HasCompactSupport u) {ψ : EuclideanPoint n → ℝ} (hψ : Integrable ψ) :
     Tendsto (fun x₀ : ℝ => ∫ x, ψ x • (𝔈 (cliffordCauchyTransform u (x₀, x)) -
         𝔈 (cliffordCauchyTransform u (-x₀, x)))) (𝓝[>] 0)
-      (𝓝 ((∫ z : EuclideanPoint n, 2 * (1 + euclideanSqNorm z) ^ (-((n : ℝ) + 1) / 2)) •
+      (𝓝 ((∫ z : EuclideanPoint n, 2 * (1 + euclideanNormSq z) ^ (-((n : ℝ) + 1) / 2)) •
         ∫ x, ψ x • u x)) := by
   obtain ⟨C, hC⟩ := hu.norm.bddAbove_range_of_hasCompactSupport huc.norm
   have hC' : ∀ y, ‖u y‖ ≤ C := fun y => hC ⟨y, rfl⟩
-  set w : EuclideanPoint n → ℝ := fun z => 2 * (1 + euclideanSqNorm z) ^ (-((n : ℝ) + 1) / 2)
+  set w : EuclideanPoint n → ℝ := fun z => 2 * (1 + euclideanNormSq z) ^ (-((n : ℝ) + 1) / 2)
   have hw0 : ∀ z, 0 ≤ w z := fun z => by
-    have := euclideanSqNorm_nonneg z
+    have := euclideanNormSq_nonneg z
     positivity
-  have hwi : Integrable w := integrable_one_add_euclideanSqNorm_rpow.const_mul 2
+  have hwi : Integrable w := integrable_one_add_euclideanNormSq_rpow.const_mul 2
   set c := ∫ z, w z
   have hbound : ∀ x₀ : ℝ, 0 < x₀ → ∀ x, ‖𝔈 (cliffordCauchyTransform u (x₀, x)) -
       𝔈 (cliffordCauchyTransform u (-x₀, x))‖ ≤ c * C := fun x₀ hx₀ x => by

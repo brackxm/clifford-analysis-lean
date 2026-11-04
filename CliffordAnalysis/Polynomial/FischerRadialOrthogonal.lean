@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.FischerInner
-public import CliffordAnalysis.Polynomial.HarmonicDimension
 
 /-!
 # The Clifford-valued harmonic grading is orthogonal

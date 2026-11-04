@@ -6,9 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Polynomial.Monogenic
 public import CliffordAnalysis.Polynomial.Position
-public import CliffordAnalysis.Euclidean.Basis
 
 /-!
 # Linear changes of variables, and the chain rule
@@ -260,12 +258,6 @@ theorem cliffordLinearSubst_polynomialPosition (A : Fin n → Fin n → ℝ)
 this is the map `x ↦ w x w` of the Clifford algebra; see `cliffordSandwich_standardBasisVector`. -/
 def reflectionMatrix (w : Fin n → ℝ) : Fin n → Fin n → ℝ :=
   fun j k => (if j = k then (1 : ℝ) else 0) - 2 * w j * w k
-
-/-- The Euclidean quadratic form in coordinates: `Q(v) = −∑ vₖ²`. -/
-theorem euclideanQuadraticForm_eq_neg_sum (v : Fin n → ℝ) :
-    euclideanQuadraticForm n v = -∑ k, v k ^ 2 := by
-  rw [euclideanQuadraticForm, QuadraticMap.weightedSumSquares_apply, ← Finset.sum_neg_distrib]
-  exact Finset.sum_congr rfl fun k _ => by ring
 
 /-- A unit vector squares to `−1`: `Q(w) = −∑ wₖ² = −1`. -/
 theorem ι_mul_ι_self_of_unit {w : Fin n → ℝ} (hw : ∑ k, w k ^ 2 = 1) :

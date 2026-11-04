@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Polyaxial.BlockFueterMultisetBasis
-public import CliffordAnalysis.Smooth.Dirac
 
 /-!
 # The homogeneous monogenic Clifford polynomials are the span of the `V_α e_A`

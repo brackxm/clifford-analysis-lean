@@ -6,8 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.AnalyticFunctional.SphereTrace
-public import CliffordAnalysis.Harmonic.OuterExpansion
-public import CliffordAnalysis.Harmonic.SphericalExpansion
 
 /-!
 # The expansions of a function monogenic off the sphere

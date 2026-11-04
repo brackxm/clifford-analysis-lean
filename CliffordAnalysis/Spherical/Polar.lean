@@ -7,10 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.Restriction
-public import CliffordAnalysis.Smooth.Basic
 public import Mathlib.MeasureTheory.Constructions.HaarToSphere
-public import Mathlib.MeasureTheory.Integral.Gamma
-public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 /-!
@@ -111,6 +108,19 @@ theorem norm_euclideanSpaceEquiv_symm (x : EuclideanPoint n) :
 theorem euclideanNorm_euclideanSpaceEquiv (y : EuclideanSpace ℝ (Fin n)) :
     euclideanNorm (euclideanSpaceEquiv n y) = ‖y‖ := by
   rw [← norm_euclideanSpaceEquiv_symm, ContinuousLinearEquiv.symm_apply_apply]
+
+/-- `|t y| = |t| |y|`. -/
+theorem euclideanNorm_smul (t : ℝ) (y : EuclideanPoint n) :
+    euclideanNorm (t • y) = |t| * euclideanNorm y := by
+  have h1 := euclideanNorm_euclideanSpaceEquiv ((euclideanSpaceEquiv n).symm (t • y))
+  have h2 := euclideanNorm_euclideanSpaceEquiv ((euclideanSpaceEquiv n).symm y)
+  rw [ContinuousLinearEquiv.apply_symm_apply] at h1 h2
+  rw [h1, h2, map_smul, norm_smul, Real.norm_eq_abs]
+
+/-- A coordinate is bounded by the norm: `|xᵢ| ≤ |x|`. -/
+theorem abs_apply_le_euclideanNorm (x : EuclideanPoint n) (i : Fin n) : |x i| ≤ euclideanNorm x :=
+  Real.abs_le_sqrt (Finset.single_le_sum (f := fun j => x j ^ 2) (fun j _ => sq_nonneg (x j))
+    (Finset.mem_univ i))
 
 /-- The identification `EuclideanSpace ℝ (Fin n) ≃ EuclideanPoint n` is measure preserving for
 the two volumes: it is `WithLp.ofLp`, and this is mathlib's `PiLp.volume_preserving_ofLp`. -/

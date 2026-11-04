@@ -36,6 +36,8 @@ open scoped ContDiff
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 /-- **`x⁻¹h(x)` is integrable on `(0, ∞)`** once `h` is smooth, compactly supported and
 `h(0) = 0`: bounded on `(0, 1]` by Taylor's bound, continuous and compactly supported beyond. -/
 theorem integrableOn_rpow_neg_one_mul_of_eq_zero {h : ℝ → ℝ} (hh : ContDiff ℝ ∞ h)
@@ -115,7 +117,7 @@ theorem setIntegral_coord_div_rpow_neg_eq {ε : ℝ} (hε : 0 < ε) (j : Fin m) 
           hF, Real.norm_eq_abs, abs_mul, abs_mul, abs_of_pos (rpow_pos_of_pos hy0 _),
           abs_div, abs_of_pos hy0]
         have h1 : |y j| / euclideanNorm y ≤ 1 :=
-          div_le_one_of_le₀ (abs_coord_le_euclideanNorm y j) hy0.le
+          div_le_one_of_le₀ (abs_apply_le_euclideanNorm y j) hy0.le
         have h2 : euclideanNorm y ^ (-(m : ℝ)) ≤ ε ^ (-(m : ℝ)) :=
           rpow_le_rpow_of_nonpos hε hy.le (by simp)
         calc |y j| / euclideanNorm y * (euclideanNorm y ^ (-(m : ℝ)) * |φ y|)

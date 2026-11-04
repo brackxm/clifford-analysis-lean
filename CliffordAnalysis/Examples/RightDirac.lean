@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Examples.NonVanishing
-public import CliffordAnalysis.Polynomial.RightDirac
 public import CliffordAnalysis.Smooth.RightDirac
 
 /-!

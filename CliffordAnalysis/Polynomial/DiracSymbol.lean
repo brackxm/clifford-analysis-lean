@@ -5,9 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Euclidean.Basis
-public import CliffordAnalysis.Polynomial.LinearSubstitution
-public import Mathlib.LinearAlgebra.Determinant
 public import CliffordAnalysis.Euclidean.ComplexStructure
 public import CliffordAnalysis.Polynomial.CliffordHStar
 public import CliffordAnalysis.Polynomial.SpinAction

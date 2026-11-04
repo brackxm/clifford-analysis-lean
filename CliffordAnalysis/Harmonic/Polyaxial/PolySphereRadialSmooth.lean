@@ -138,10 +138,6 @@ def polySphereRadialPointCLM (q : PolySphere m) : (Fin N → ℝ) →L[ℝ] Eucl
         funext j
         simp [smul_smul] }
 
-theorem polySphereRadialPointCLM_apply (q : PolySphere m) (ρ : Fin N → ℝ) :
-    polySphereRadialPointCLM m q ρ = polySphereRadialPoint m ρ q :=
-  rfl
-
 theorem continuous_polySphereRadialPointCLM :
     Continuous (polySphereRadialPointCLM m) :=
   continuous_clm_apply.2 fun ρ => continuous_polySphereRadialPoint ρ

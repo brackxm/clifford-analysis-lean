@@ -7,8 +7,6 @@ module
 
 public import CliffordAnalysis.Transform.FourierRightInverse
 public import CliffordAnalysis.Transform.FourierPaleyWiener
-public import CliffordAnalysis.Smooth.HermiteOrthogonality
-public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 
 /-!
 # Inversion of the hypercomplex Fourier transform on rapidly decreasing functions

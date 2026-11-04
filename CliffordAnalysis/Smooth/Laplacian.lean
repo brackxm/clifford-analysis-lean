@@ -6,7 +6,6 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Euclidean.FrameDiracSquare
 public import CliffordAnalysis.Smooth.Dirac
 public import CliffordAnalysis.Smooth.FDeriv
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic

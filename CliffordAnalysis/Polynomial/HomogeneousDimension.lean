@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.HomogeneousBasis
-public import Mathlib.Data.Finsupp.Multiset
 public import Mathlib.Data.Sym.Card
 
 /-!

@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.RadialPowerResidues
-public import CliffordAnalysis.Analysis.TaylorPolynomial
+public import ClassicalAnalysis.TaylorPolynomial
 
 /-!
 # The Taylor coefficients of the spherical integral
@@ -46,6 +46,8 @@ open Set Filter Topology MeasureTheory
 open scoped ContDiff
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {m : ℕ} {φ : EuclideanPoint m → ℝ}
 

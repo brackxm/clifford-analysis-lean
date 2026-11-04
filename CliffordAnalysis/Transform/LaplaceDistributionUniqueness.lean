@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Transform.LaplaceDistributionBoundary
-public import CliffordAnalysis.Transform.FourierRight
 public import CliffordAnalysis.Transform.SmoothFunctionSeminorms
 
 /-!

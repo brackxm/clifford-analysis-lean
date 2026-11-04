@@ -328,23 +328,6 @@ theorem sphereInner_const (a b : EuclideanCliffordAlgebra n) :
 
 /-! ## The real pairing -/
 
-/-- `[ā b]₀ = ∑_S a_S b_S` in the monomial coordinates: the polarization of
-`cliffordScalarCoord_cliffordConj_mul_self`. -/
-theorem cliffordScalarCoord_cliffordConj_mul (a b : EuclideanCliffordAlgebra n) :
-    cliffordScalarCoord n (cliffordConj a * b) =
-      ∑ S : Finset (Fin n), (euclideanCliffordBasis n).repr a S *
-        (euclideanCliffordBasis n).repr b S := by
-  classical
-  have hexp : ∀ c : EuclideanCliffordAlgebra n,
-      c = ∑ S, (euclideanCliffordBasis n).repr c S • euclideanCliffordMonomial n S := by
-    intro c
-    conv_lhs => rw [← (euclideanCliffordBasis n).sum_repr c]
-    simp only [euclideanCliffordBasis_eq_monomial]
-  conv_lhs => rw [hexp a, hexp b]
-  simp only [map_sum, map_smul, Finset.sum_mul_sum, smul_mul_smul_comm,
-    cliffordScalarCoord_cliffordConj_euclideanCliffordMonomial_mul, smul_eq_mul, mul_ite, mul_one,
-    mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
-
 /-- `[ā b]₀ = [b̄ a]₀`: the scalar part of the conjugate product is symmetric. -/
 theorem cliffordScalarCoord_cliffordConj_mul_comm (a b : EuclideanCliffordAlgebra n) :
     cliffordScalarCoord n (cliffordConj a * b) = cliffordScalarCoord n (cliffordConj b * a) := by

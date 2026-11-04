@@ -8,7 +8,6 @@ module
 public import CliffordAnalysis.Euclidean.SpinorForms.SpinorFormsCauchy
 public import CliffordAnalysis.Smooth.SpinorForms.SpinorFormsSmooth
 public import CliffordAnalysis.Smooth.SpinorForms.SpinorFormsLocal
-public import CliffordAnalysis.Smooth.RightDirac
 public import CliffordAnalysis.Spherical.CauchyKernel
 
 /-!
@@ -78,11 +77,6 @@ theorem coe_smoothReverseForm (w : Finset (Fin m) → smoothCliffordSubmodule m)
     (smoothReverseForm w A : EuclideanPoint m → EuclideanCliffordAlgebra m) =
       smoothReverse (w A) :=
   rfl
-
-theorem smoothReverseForm_smoothReverseForm (w : Finset (Fin m) → smoothCliffordSubmodule m) :
-    smoothReverseForm (smoothReverseForm w) = w := by
-  funext A
-  exact Subtype.ext (smoothReverse_smoothReverse _)
 
 /-- The product `r~ s` of smooth functions. -/
 def smoothReverseMul (r s : smoothCliffordSubmodule m) : smoothCliffordSubmodule m :=

@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Euclidean.Centre
 public import Mathlib.RingTheory.SimpleRing.Congr
-public import Mathlib.RingTheory.TwoSidedIdeal.Lattice
 
 /-!
 # Simplicity and the two-sided ideals of `Cl_{0,n}` and `Cl⁺_{0,n}`

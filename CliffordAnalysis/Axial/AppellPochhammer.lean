@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Axial.AppellPolynomial
-public import CliffordAnalysis.CK.FiniteSeries
 public import Mathlib.RingTheory.Binomial
 
 /-!

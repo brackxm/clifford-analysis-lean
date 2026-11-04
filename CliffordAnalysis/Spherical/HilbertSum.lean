@@ -35,7 +35,7 @@ norms on the finite-dimensional codomain are equivalent, so density carries over
   `sphericalHarmonicProjection_eq_of_hasSum` — **Parseval on `S^{n−1}`**: with `S(k)` the orthogonal
   projection of `L²(σ)` onto `H_k` (`sphericalHarmonicProjection`, [DSS92, II.1.3, p. 164]),
   `f = ∑_k S(k) f` in `L²(σ)`, `‖f‖² = ∑_k ‖S(k) f‖²`, and the expansion is unique.  From five
-  lemmas on internal Hilbert sums, in `Analysis/Auxiliary.lean`: the summands of an `ℓ²`
+  lemmas on internal Hilbert sums, in `ClassicalAnalysis/Auxiliary.lean`: the summands of an `ℓ²`
   expansion are the orthogonal projections (`starProjection_eq_of_hasSum`).
 * `sphericalMonogenicPairL2_isHilbertSum` — **`L²(S^{n−1}; Cl_{0,n}) = ⨁̂_k M(k)`**,
   `M(k) = M⁺(k) ⊕ M⁻(k)` ([DSS92, II, Theorem 1.3.4, p. 165]), with the projections
@@ -84,6 +84,8 @@ open scoped BigOperators ENNReal
 open MeasureTheory
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-! ## Parseval for the spherical harmonics in `L²(S^{n−1})` -/
 

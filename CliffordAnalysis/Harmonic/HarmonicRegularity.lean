@@ -6,16 +6,14 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.PoissonRepresentation
-public import CliffordAnalysis.Analysis.ParametricSmooth
-public import CliffordAnalysis.Smooth.Local
-public import CliffordAnalysis.Analysis.HarmonicConstructions
+public import ClassicalAnalysis.ParametricSmooth
 
 /-!
 # Harmonic functions are smooth
 
 The Poisson integral of continuous data is `C^∞` in the open unit ball
 (`contDiffOn_poissonIntegral`), the kernel being `C^∞` off the diagonal and smoothness passing under
-the integral (`Analysis/ParametricSmooth.lean`).  Near each point a harmonic function is the Poisson
+the integral (`ClassicalAnalysis/ParametricSmooth.lean`).  Near each point a harmonic function is the Poisson
 integral of its values on a small sphere, so **harmonic functions are `C^∞`**, `n ≥ 2`
 (`contDiffAt_of_harmonicAt`, `contDiffOn_of_harmonicOnNhd`, coordinatewise
 `contDiffAt_of_harmonicAt_pi`) — mathlib's harmonicity asks only for `C²` — and their directional
@@ -34,6 +32,8 @@ open MeasureTheory Filter Topology Metric InnerProductSpace
 open scoped ContDiff
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

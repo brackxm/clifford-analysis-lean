@@ -1,0 +1,135 @@
+/-
+Copyright (c) 2026 Michael Brackx. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Michael Brackx
+-/
+
+module
+
+public import ClassicalAnalysis.Auxiliary
+public import ClassicalAnalysis.FibreHilbertSum
+public import ClassicalAnalysis.FibreCommutation
+public import ClassicalAnalysis.PoissonKernel
+public import ClassicalAnalysis.MaximumPrinciple
+public import ClassicalAnalysis.HarmonicConstructions
+public import ClassicalAnalysis.NewtonianPotential
+public import ClassicalAnalysis.Subconstant
+public import ClassicalAnalysis.TranslationContinuity
+public import ClassicalAnalysis.SingularKernelConvolution
+public import ClassicalAnalysis.MollifierConvergence
+public import ClassicalAnalysis.BallAverage
+public import ClassicalAnalysis.MeasureTestFunction
+public import ClassicalAnalysis.BallPotentialSeries
+public import ClassicalAnalysis.ConjugatePoissonKernel
+public import ClassicalAnalysis.ParametricSmooth
+public import ClassicalAnalysis.ParametricSmoothWeighted
+public import ClassicalAnalysis.RadialODE
+public import ClassicalAnalysis.RadialModes
+public import ClassicalAnalysis.YoungConvolution
+public import ClassicalAnalysis.SmoothRemovableSingularity
+public import ClassicalAnalysis.ScalingDerivativeBound
+public import ClassicalAnalysis.TaylorRemainderSmooth
+public import ClassicalAnalysis.PolarTestFunction
+public import ClassicalAnalysis.HalfLinePowerResidues
+public import ClassicalAnalysis.ContinuousPartials
+public import ClassicalAnalysis.TaylorPolynomial
+public import ClassicalAnalysis.AnalyticDerivativeEstimate
+public import ClassicalAnalysis.Gaussian.SegalBargmann
+public import ClassicalAnalysis.Plancherel
+public import ClassicalAnalysis.RieszFourier
+public import ClassicalAnalysis.FinitePart
+public import ClassicalAnalysis.Gaussian.SegalBargmannIsometry
+public import ClassicalAnalysis.Gaussian.SegalBargmannLp
+public import ClassicalAnalysis.Gaussian.HermiteFunctions
+public import ClassicalAnalysis.DiagonalOperator
+public import ClassicalAnalysis.Gaussian.HarmonicOscillator
+public import ClassicalAnalysis.Gaussian.OscillatorCompact
+public import ClassicalAnalysis.Gaussian.OscillatorSpectrum
+public import ClassicalAnalysis.Gaussian.HermiteSchwartz
+public import ClassicalAnalysis.Gaussian.HermiteSchwartzPointwise
+public import ClassicalAnalysis.Gaussian.HermiteSchwartzCharacterization
+public import ClassicalAnalysis.Gaussian.OscillatorSchwartz
+public import ClassicalAnalysis.Gaussian.OscillatorBargmann
+public import ClassicalAnalysis.Gaussian.HermiteGeneratingFunction
+public import ClassicalAnalysis.Gaussian.HermiteGaussian
+public import ClassicalAnalysis.Gaussian.GaussianPoincare
+public import ClassicalAnalysis.Gaussian.OrnsteinUhlenbeck
+public import ClassicalAnalysis.Gaussian.MehlerKernel
+public import ClassicalAnalysis.Gaussian.OscillatorUltracontractive
+public import ClassicalAnalysis.Gaussian.MehlerFormula
+public import ClassicalAnalysis.Gaussian.MehlerKernelBounds
+public import ClassicalAnalysis.Gaussian.OrnsteinUhlenbeckKernel
+public import ClassicalAnalysis.Gaussian.OrnsteinUhlenbeckGenerator
+public import ClassicalAnalysis.Gaussian.OrnsteinUhlenbeckDifferential
+public import ClassicalAnalysis.Gaussian.GaussianConcentration
+public import ClassicalAnalysis.Gaussian.GaussianTails
+public import ClassicalAnalysis.Gaussian.GaussianLogSobolev
+public import ClassicalAnalysis.Gaussian.GaussianHypercontractivity
+public import ClassicalAnalysis.Gaussian.GaussianStein
+public import ClassicalAnalysis.Gaussian.GaussianMoments
+public import ClassicalAnalysis.Probability.ClassicalLaws
+public import ClassicalAnalysis.Probability.DiscreteLaws
+public import ClassicalAnalysis.Probability.LimitLaws
+public import ClassicalAnalysis.Probability.AsymptoticLaws
+public import ClassicalAnalysis.Probability.ElementaryNumberTheory
+public import ClassicalAnalysis.Probability.ClassicalSeries
+public import ClassicalAnalysis.Probability.PlanarLaws
+public import ClassicalAnalysis.Probability.ExtremeLaws
+public import ClassicalAnalysis.Probability.DerivedLaws
+public import ClassicalAnalysis.Probability.GaussianInformation
+public import ClassicalAnalysis.Gaussian.GroundStateTransform
+public import ClassicalAnalysis.Gaussian.HermiteChristoffelDarboux
+public import ClassicalAnalysis.Gaussian.HermiteIdentities
+public import ClassicalAnalysis.Gaussian.GaussHermiteQuadrature
+public import ClassicalAnalysis.DiagonalSpectralFamily
+public import ClassicalAnalysis.DiagonalFunctionalCalculus
+public import ClassicalAnalysis.DiagonalHeatSemigroup
+public import ClassicalAnalysis.DiagonalCompact
+public import ClassicalAnalysis.IteratedFDerivSymmetric
+public import ClassicalAnalysis.SimplePoleCircleAverage
+public import ClassicalAnalysis.SimplePoleIteratedCircleAverage
+public import ClassicalAnalysis.PrimitiveGrowth
+public import ClassicalAnalysis.Algebra.InternalDirectSum
+public import ClassicalAnalysis.Algebra.MatrixSkolemNoether
+public import ClassicalAnalysis.Algebra.NoncommutativePowerSum
+public import ClassicalAnalysis.Algebra.PderivSurjective
+public import ClassicalAnalysis.Algebra.PermutationPolarization
+public import ClassicalAnalysis.Algebra.QuadraticReflection
+public import ClassicalAnalysis.Gegenbauer.Basic
+public import ClassicalAnalysis.Gegenbauer.Completeness
+public import ClassicalAnalysis.Gegenbauer.GeneratingFunction
+public import ClassicalAnalysis.Gegenbauer.Orthogonality
+public import ClassicalAnalysis.Gegenbauer.Rodrigues
+public import ClassicalAnalysis.SignumFourier
+public import ClassicalAnalysis.ScaleInvariantHarmonic
+public import ClassicalAnalysis.WeakLpDensity
+public import ClassicalAnalysis.WeakLpLimit
+public import ClassicalAnalysis.WeakL1Limit
+public import ClassicalAnalysis.SteinWeiss
+public import ClassicalAnalysis.LaguerreOrthogonality
+public import ClassicalAnalysis.GeneralizedHermite
+public import ClassicalAnalysis.HalfRangeHermite
+public import ClassicalAnalysis.Subharmonic.CircleMean
+public import ClassicalAnalysis.Subharmonic.FubiniBall
+public import ClassicalAnalysis.Subharmonic.MaxLog
+public import ClassicalAnalysis.Subharmonic.Basic
+public import ClassicalAnalysis.Subharmonic.Hartogs
+public import ClassicalAnalysis.Subharmonic.Joukowski
+public import ClassicalAnalysis.Subharmonic.ArcsineMeasure
+public import ClassicalAnalysis.Subharmonic.ArcsinePotential
+public import ClassicalAnalysis.Subharmonic.Lelong
+public import ClassicalAnalysis.Complexification
+public import ClassicalAnalysis.Subharmonic.Polydisc
+public import ClassicalAnalysis.OrthogonalPolynomials
+public import ClassicalAnalysis.HalfRangeRecurrence
+
+/-!
+# Classical analysis
+
+The Clifford-free part of the project: analysis on real inner product spaces and on the real line
+that the Clifford library uses or that stands on its own — Hilbert sums and diagonal operators,
+the Poisson and Newtonian potentials, Taylor remainders, finite parts, Gaussian and Hermite
+analysis, the Ornstein–Uhlenbeck semigroup and the Segal–Bargmann transform, and classical
+probability and number theory.  It imports only mathlib, nothing imports `CliffordAnalysis`
+from here, and its declarations live in the namespace `ClassicalAnalysis` (decision D26).
+-/

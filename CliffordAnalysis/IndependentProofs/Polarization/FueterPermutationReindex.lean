@@ -7,9 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.IndependentProofs.Polarization.FueterPairPrelude
-public import Mathlib.Data.Fintype.Perm
-public import Mathlib.Data.List.FinRange
-public import Mathlib.Data.List.Permutation
 
 /-!
 # Reindexing the symmetrized sum over finite permutations

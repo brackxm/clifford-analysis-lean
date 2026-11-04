@@ -86,64 +86,14 @@ variable {n : ℕ}
 
 /-! ### The squared norm `|x|²` and the square of a vector -/
 
-/-- The squared Euclidean norm `|x|² = ∑ᵢ xᵢ²`: a reducible alias of `euclideanNormSq`
-(`Smooth/Basic.lean`), kept so the axial calculus reads as before. -/
-abbrev euclideanSqNorm (x : EuclideanPoint n) : ℝ :=
-  euclideanNormSq x
-
-theorem euclideanSqNorm_nonneg (x : EuclideanPoint n) : 0 ≤ euclideanSqNorm x :=
-  Finset.sum_nonneg fun i _ => sq_nonneg (x i)
-
-theorem euclideanSqNorm_eq_zero_iff {x : EuclideanPoint n} : euclideanSqNorm x = 0 ↔ x = 0 := by
-  rw [euclideanSqNorm, euclideanNormSq, Finset.sum_eq_zero_iff_of_nonneg fun i _ => sq_nonneg (x i)]
+theorem euclideanNormSq_eq_zero_iff {x : EuclideanPoint n} : euclideanNormSq x = 0 ↔ x = 0 := by
+  rw [euclideanNormSq, Finset.sum_eq_zero_iff_of_nonneg fun i _ => sq_nonneg (x i)]
   constructor
   · intro h
     funext i
     exact pow_eq_zero_iff (two_ne_zero) |>.mp (h i (Finset.mem_univ i))
   · rintro rfl i _
     simp
-
-theorem contDiff_euclideanSqNorm {k : WithTop ℕ∞} :
-    ContDiff ℝ k (euclideanSqNorm : EuclideanPoint n → ℝ) := by
-  unfold euclideanSqNorm
-  exact ContDiff.sum fun i _ => (contDiff_apply ℝ (fun _ => ℝ) i).pow 2
-
-/-- `|x|²` along the `i`th coordinate line has derivative `2 xᵢ`. -/
-theorem hasDerivAt_euclideanSqNorm_update (x : EuclideanPoint n) (i : Fin n) :
-    HasDerivAt (fun t : ℝ => euclideanSqNorm (Function.update x i t)) (2 * x i) (x i) := by
-  classical
-  have hfun : (fun t : ℝ => euclideanSqNorm (Function.update x i t)) =
-      fun t => t ^ 2 + ∑ j ∈ Finset.univ \ {i}, x j ^ 2 := by
-    funext t
-    rw [euclideanSqNorm, euclideanNormSq]
-    have hupd : (fun j => Function.update x i t j ^ 2) =
-        Function.update (fun j => x j ^ 2) i (t ^ 2) := by
-      funext j
-      by_cases hj : j = i
-      · subst hj; simp
-      · simp [hj]
-    rw [show (∑ j, Function.update x i t j ^ 2) = ∑ j, Function.update (fun j => x j ^ 2) i
-      (t ^ 2) j from congrArg (fun g => ∑ j, g j) hupd,
-      Finset.sum_update_of_mem (Finset.mem_univ i)]
-  rw [hfun]
-  convert (hasDerivAt_pow 2 (x i)).add_const (∑ j ∈ Finset.univ \ {i}, x j ^ 2) using 1
-  push_cast
-  ring
-
-/-- The Euclidean quadratic form of `Cl_{0,n}` is `−|x|²`. -/
-theorem euclideanQuadraticForm_apply (x : EuclideanPoint n) :
-    euclideanQuadraticForm n x = -euclideanSqNorm x := by
-  rw [euclideanQuadraticForm, QuadraticMap.weightedSumSquares_apply, euclideanSqNorm,
-    euclideanNormSq, ← Finset.sum_neg_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [smul_eq_mul]
-  ring
-
-/-- **`x² = −|x|²`** in `Cl_{0,n}`. -/
-theorem ι_mul_ι_self (x : EuclideanPoint n) :
-    CliffordAlgebra.ι (euclideanQuadraticForm n) x * CliffordAlgebra.ι (euclideanQuadraticForm n) x =
-      (-euclideanSqNorm x) • (1 : EuclideanCliffordAlgebra n) := by
-  rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_apply, Algebra.algebraMap_eq_smul_one]
 
 /-! ### Partial derivatives of the coefficients -/
 
@@ -247,8 +197,8 @@ def smoothCKLaplacian (F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra 
 `a, b` of `(x₀, s)`. -/
 def smoothAxial (n : ℕ) (a b : ℝ × ℝ → ℝ) (p : ℝ × EuclideanPoint n) :
     EuclideanCliffordAlgebra n :=
-  a (p.1, euclideanSqNorm p.2) • (1 : EuclideanCliffordAlgebra n) +
-    b (p.1, euclideanSqNorm p.2) • CliffordAlgebra.ι (euclideanQuadraticForm n) p.2
+  a (p.1, euclideanNormSq p.2) • (1 : EuclideanCliffordAlgebra n) +
+    b (p.1, euclideanNormSq p.2) • CliffordAlgebra.ι (euclideanQuadraticForm n) p.2
 
 /-- The coordinate map of the vector part, `x ↦ [x]`, as a continuous linear map. -/
 private def vectorCoordinates (n : ℕ) :
@@ -264,8 +214,8 @@ private theorem vectorCoordinates_apply (x : EuclideanPoint n) :
 
 theorem ckCoordinates_smoothAxial (a b : ℝ × ℝ → ℝ) (p : ℝ × EuclideanPoint n) :
     ckCoordinates (smoothAxial n a b) p =
-      a (p.1, euclideanSqNorm p.2) • euclideanCliffordCoordinateEquiv n 1 +
-        b (p.1, euclideanSqNorm p.2) •
+      a (p.1, euclideanNormSq p.2) • euclideanCliffordCoordinateEquiv n 1 +
+        b (p.1, euclideanNormSq p.2) •
           euclideanCliffordCoordinateEquiv n (CliffordAlgebra.ι (euclideanQuadraticForm n) p.2) := by
   simp only [ckCoordinates, smoothAxial, map_add, map_smul]
 
@@ -274,11 +224,11 @@ theorem ckCoordinates_smoothAxial (a b : ℝ × ℝ → ℝ) (p : ℝ × Euclide
 theorem contDiff_ckCoordinates_smoothAxial {k : WithTop ℕ∞} {a b : ℝ × ℝ → ℝ}
     (ha : ContDiff ℝ k a) (hb : ContDiff ℝ k b) :
     ContDiff ℝ k (ckCoordinates (smoothAxial n a b)) := by
-  have hq : ContDiff ℝ k (fun p : ℝ × EuclideanPoint n => (p.1, euclideanSqNorm p.2)) :=
-    contDiff_fst.prodMk (contDiff_euclideanSqNorm.comp contDiff_snd)
+  have hq : ContDiff ℝ k (fun p : ℝ × EuclideanPoint n => (p.1, euclideanNormSq p.2)) :=
+    contDiff_fst.prodMk (contDiff_euclideanNormSq.comp contDiff_snd)
   have hfun : ckCoordinates (smoothAxial n a b) = fun p =>
-      a (p.1, euclideanSqNorm p.2) • euclideanCliffordCoordinateEquiv n 1 +
-        b (p.1, euclideanSqNorm p.2) • vectorCoordinates n p.2 := by
+      a (p.1, euclideanNormSq p.2) • euclideanCliffordCoordinateEquiv n 1 +
+        b (p.1, euclideanNormSq p.2) • vectorCoordinates n p.2 := by
     funext p
     exact ckCoordinates_smoothAxial a b p
   rw [hfun]
@@ -302,13 +252,13 @@ theorem cliffordContDiff_smoothAxial_slice {k : ℕ} {a b : ℝ × ℝ → ℝ} 
 theorem smoothAxial_apply_eq_omega (a b : ℝ × ℝ → ℝ) (t : ℝ) {x : EuclideanPoint n}
     (hx : x ≠ 0) :
     smoothAxial n a b (t, x) =
-      a (t, Real.sqrt (euclideanSqNorm x) ^ 2) • (1 : EuclideanCliffordAlgebra n) +
-        (Real.sqrt (euclideanSqNorm x) * b (t, Real.sqrt (euclideanSqNorm x) ^ 2)) •
-          CliffordAlgebra.ι (euclideanQuadraticForm n) ((Real.sqrt (euclideanSqNorm x))⁻¹ • x) := by
-  have hr : Real.sqrt (euclideanSqNorm x) ≠ 0 := by
-    rw [Real.sqrt_ne_zero (euclideanSqNorm_nonneg x)]
-    exact fun h => hx (euclideanSqNorm_eq_zero_iff.mp h)
-  rw [Real.sq_sqrt (euclideanSqNorm_nonneg x), map_smul, smul_smul, mul_comm _ (_ : ℝ)⁻¹, ← mul_assoc,
+      a (t, Real.sqrt (euclideanNormSq x) ^ 2) • (1 : EuclideanCliffordAlgebra n) +
+        (Real.sqrt (euclideanNormSq x) * b (t, Real.sqrt (euclideanNormSq x) ^ 2)) •
+          CliffordAlgebra.ι (euclideanQuadraticForm n) ((Real.sqrt (euclideanNormSq x))⁻¹ • x) := by
+  have hr : Real.sqrt (euclideanNormSq x) ≠ 0 := by
+    rw [Real.sqrt_ne_zero (euclideanNormSq_nonneg x)]
+    exact fun h => hx (euclideanNormSq_eq_zero_iff.mp h)
+  rw [Real.sq_sqrt (euclideanNormSq_nonneg x), map_smul, smul_smul, mul_comm _ (_ : ℝ)⁻¹, ← mul_assoc,
     inv_mul_cancel₀ hr, one_mul]
   rfl
 
@@ -338,16 +288,16 @@ theorem smoothCKTimeDerivative_smoothAxial {a b : ℝ × ℝ → ℝ} (ha : Diff
   simp only [smoothCKTimeDerivative, LinearEquiv.apply_symm_apply]
   funext s
   have hfun : (fun t : ℝ => euclideanCliffordCoordinateEquiv n (smoothAxial n a b (t, p.2)) s) =
-      fun t => a (t, euclideanSqNorm p.2) * euclideanCliffordCoordinateEquiv n 1 s +
-        b (t, euclideanSqNorm p.2) *
+      fun t => a (t, euclideanNormSq p.2) * euclideanCliffordCoordinateEquiv n 1 s +
+        b (t, euclideanNormSq p.2) *
           euclideanCliffordCoordinateEquiv n (CliffordAlgebra.ι (euclideanQuadraticForm n) p.2) s := by
     funext t
     simp [smoothAxial, map_add, map_smul, smul_eq_mul]
-  have hd : HasDerivAt (fun t : ℝ => a (t, euclideanSqNorm p.2) * euclideanCliffordCoordinateEquiv n 1 s +
-        b (t, euclideanSqNorm p.2) *
+  have hd : HasDerivAt (fun t : ℝ => a (t, euclideanNormSq p.2) * euclideanCliffordCoordinateEquiv n 1 s +
+        b (t, euclideanNormSq p.2) *
           euclideanCliffordCoordinateEquiv n (CliffordAlgebra.ι (euclideanQuadraticForm n) p.2) s)
-      (axialTimeDeriv a (p.1, euclideanSqNorm p.2) * euclideanCliffordCoordinateEquiv n 1 s +
-        axialTimeDeriv b (p.1, euclideanSqNorm p.2) *
+      (axialTimeDeriv a (p.1, euclideanNormSq p.2) * euclideanCliffordCoordinateEquiv n 1 s +
+        axialTimeDeriv b (p.1, euclideanNormSq p.2) *
           euclideanCliffordCoordinateEquiv n (CliffordAlgebra.ι (euclideanQuadraticForm n) p.2) s)
       p.1 :=
     ((hasDerivAt_axialTimeDeriv (ha _)).mul_const _).add
@@ -360,24 +310,24 @@ theorem smoothCKTimeDerivative_smoothAxial {a b : ℝ × ℝ → ℝ} (ha : Diff
 theorem smoothPartial_smoothAxial_slice {a b : ℝ × ℝ → ℝ} (ha : Differentiable ℝ a)
     (hb : Differentiable ℝ b) (t : ℝ) (x : EuclideanPoint n) (i : Fin n) :
     smoothPartial i (fun y => smoothAxial n a b (t, y)) x =
-      (2 * x i * axialRadialDeriv a (t, euclideanSqNorm x)) • (1 : EuclideanCliffordAlgebra n) +
-        (2 * x i * axialRadialDeriv b (t, euclideanSqNorm x)) •
+      (2 * x i * axialRadialDeriv a (t, euclideanNormSq x)) • (1 : EuclideanCliffordAlgebra n) +
+        (2 * x i * axialRadialDeriv b (t, euclideanNormSq x)) •
           CliffordAlgebra.ι (euclideanQuadraticForm n) x +
-        b (t, euclideanSqNorm x) •
+        b (t, euclideanNormSq x) •
           CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i) := by
   apply (euclideanCliffordCoordinateEquiv n).injective
   simp only [smoothPartial, LinearEquiv.apply_symm_apply]
   funext s
-  set N := fun u : ℝ => euclideanSqNorm (Function.update x i u) with hN
-  have hNd : HasDerivAt N (2 * x i) (x i) := hasDerivAt_euclideanSqNorm_update x i
+  set N := fun u : ℝ => euclideanNormSq (Function.update x i u) with hN
+  have hNd : HasDerivAt N (2 * x i) (x i) := hasDerivAt_euclideanNormSq_update x i
   have hx : Function.update x i (x i) = x := Function.update_eq_self i x
-  have hNx : N (x i) = euclideanSqNorm x := by simp only [hN, hx]
-  have hA : HasDerivAt (fun u => a (t, N u)) (axialRadialDeriv a (t, euclideanSqNorm x) * (2 * x i))
+  have hNx : N (x i) = euclideanNormSq x := by simp only [hN, hx]
+  have hA : HasDerivAt (fun u => a (t, N u)) (axialRadialDeriv a (t, euclideanNormSq x) * (2 * x i))
       (x i) := by
     have h := (hasDerivAt_axialRadialDeriv (g := a) (t := t) (s := N (x i)) (ha _)).comp (x i) hNd
     rw [hNx] at h
     exact h
-  have hB : HasDerivAt (fun u => b (t, N u)) (axialRadialDeriv b (t, euclideanSqNorm x) * (2 * x i))
+  have hB : HasDerivAt (fun u => b (t, N u)) (axialRadialDeriv b (t, euclideanNormSq x) * (2 * x i))
       (x i) := by
     have h := (hasDerivAt_axialRadialDeriv (g := b) (t := t) (s := N (x i)) (hb _)).comp (x i) hNd
     rw [hNx] at h
@@ -395,13 +345,13 @@ theorem smoothPartial_smoothAxial_slice {a b : ℝ × ℝ → ℝ} (ha : Differe
     simp [smoothAxial, map_add, map_smul, smul_eq_mul, hN, vectorCoordinates_apply]
   have hd : HasDerivAt (fun u => a (t, N u) * euclideanCliffordCoordinateEquiv n 1 s +
         b (t, N u) * vectorCoordinates n (Function.update x i u) s)
-      (axialRadialDeriv a (t, euclideanSqNorm x) * (2 * x i) * euclideanCliffordCoordinateEquiv n 1 s +
-        (axialRadialDeriv b (t, euclideanSqNorm x) * (2 * x i) *
+      (axialRadialDeriv a (t, euclideanNormSq x) * (2 * x i) * euclideanCliffordCoordinateEquiv n 1 s +
+        (axialRadialDeriv b (t, euclideanNormSq x) * (2 * x i) *
             vectorCoordinates n (Function.update x i (x i)) s +
           b (t, N (x i)) * vectorCoordinates n (standardBasisVector i) s)) (x i) :=
     (hA.mul_const _).add (hB.mul hL)
   rw [hfun, hd.deriv]
-  have hNx' : b (t, N (x i)) = b (t, euclideanSqNorm x) := by rw [hNx]
+  have hNx' : b (t, N (x i)) = b (t, euclideanNormSq x) := by rw [hNx]
   rw [hNx', hx]
   simp only [map_add, map_smul, Pi.add_apply, Pi.smul_apply, smul_eq_mul, vectorCoordinates_apply]
   ring
@@ -419,15 +369,15 @@ theorem smoothCKSpatialDirac_smoothAxial {a b : ℝ × ℝ → ℝ} (ha : Differ
   set e := fun i : Fin n => CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i)
     with he
   set X := CliffordAlgebra.ι (euclideanQuadraticForm n) x
-  set Ra := axialRadialDeriv a (t, euclideanSqNorm x)
-  set Rb := axialRadialDeriv b (t, euclideanSqNorm x)
-  set B := b (t, euclideanSqNorm x)
+  set Ra := axialRadialDeriv a (t, euclideanNormSq x)
+  set Rb := axialRadialDeriv b (t, euclideanNormSq x)
+  set B := b (t, euclideanNormSq x)
   have hX : X = ∑ i, x i • e i := ι_eq_sum_smul_generator x
   have h1 : ∑ i, e i • ((2 * x i * Ra) • (1 : EuclideanCliffordAlgebra n)) = (2 * Ra) • X := by
     rw [hX, Finset.smul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [smul_eq_mul, mul_smul_comm, mul_one, smul_smul, mul_comm (2 : ℝ), mul_assoc, mul_comm (x i)]
-  have h2 : ∑ i, e i • ((2 * x i * Rb) • X) = (2 * Rb * -euclideanSqNorm x) • 1 := by
+  have h2 : ∑ i, e i • ((2 * x i * Rb) • X) = (2 * Rb * -euclideanNormSq x) • 1 := by
     have : ∑ i, e i • ((2 * x i * Rb) • X) = (2 * Rb) • (X * X) := by
       calc ∑ i, e i • ((2 * x i * Rb) • X) = ∑ i, (2 * Rb) • ((x i • e i) * X) := by
             refine Finset.sum_congr rfl fun i _ => ?_
@@ -586,7 +536,7 @@ theorem smoothCKDirac_smoothAxial_of_cauchyRiemann {a b : ℝ × ℝ → ℝ} (h
 /-- `x²ᵏ = (−|x|²)ᵏ`. -/
 theorem ι_pow_even (x : EuclideanPoint n) (k : ℕ) :
     CliffordAlgebra.ι (euclideanQuadraticForm n) x ^ (2 * k) =
-      (-euclideanSqNorm x) ^ k • (1 : EuclideanCliffordAlgebra n) := by
+      (-euclideanNormSq x) ^ k • (1 : EuclideanCliffordAlgebra n) := by
   rw [pow_mul, sq, ι_mul_ι_self, smul_pow, one_pow]
 
 end CliffordAnalysis

@@ -6,7 +6,6 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Algebra.InternalDirectSum
 public import CliffordAnalysis.Polynomial.DiracTermination
 public import CliffordAnalysis.Polynomial.FischerDirectSum
 public import CliffordAnalysis.Polynomial.HomogeneousComponent
@@ -62,6 +61,8 @@ open scoped BigOperators
 noncomputable section
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-! ### Iterated Dirac operator as a linear map -/
 

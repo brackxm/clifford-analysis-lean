@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Spherical.Kelvin
 public import CliffordAnalysis.Harmonic.MonogenicSpace
 
 /-!
@@ -99,7 +98,7 @@ theorem CliffordSmoothOn.rpow_smul {f : EuclideanPoint n → EuclideanCliffordAl
     funext y; simp [cliffordCoordinates_apply, map_smul]
   rw [hc]
   have hφ : ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (fun y : EuclideanPoint n => euclideanNormSq y ^ b) Ω := fun x hx =>
-    ((contDiff_euclideanNormSq.contDiffAt).rpow_const_of_ne
+    (((contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).contDiffAt).rpow_const_of_ne
       (euclideanNormSq_ne_zero (hΩ0 x hx))).contDiffWithinAt
   exact hφ.smul hf
 
@@ -114,14 +113,6 @@ theorem CliffordSmoothOn.weightedDirac {f : EuclideanPoint n → EuclideanCliffo
     (hΩ0 : ∀ x ∈ Ω, x ≠ 0) (α : ℝ) : CliffordSmoothOn (weightedDirac α f) Ω :=
   (cliffordSmoothOn_smoothPosition (hf.smoothDirac hΩ)).rpow_smul hΩ0 _
 
-/-- `x x = −|x|²`. -/
-theorem ι_mul_ι_eq_neg_euclideanNormSq (x : EuclideanPoint n) :
-    CliffordAlgebra.ι (euclideanQuadraticForm n) x * CliffordAlgebra.ι (euclideanQuadraticForm n) x =
-      (-euclideanNormSq x) • (1 : EuclideanCliffordAlgebra n) := by
-  rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_eq_neg_sum,
-      Algebra.algebraMap_eq_smul_one]
-  rfl
-
 /-- **[MR02, Lemma 4.1, corrected step]**: for `g` monogenic at `x ≠ 0`,
 `W(ρ^b g)(x) = −2b ρ^{b − α/2} g(x)`; with `ρ^b = |x|^{jα}`, `W(|x|^{jα} g) = −jα |x|^{(j−1)α} g`. -/
 theorem weightedDirac_rpow_smul_apply {g : EuclideanPoint n → EuclideanCliffordAlgebra n}
@@ -132,7 +123,7 @@ theorem weightedDirac_rpow_smul_apply {g : EuclideanPoint n → EuclideanCliffor
   have hρ : 0 < euclideanNormSq x :=
     lt_of_le_of_ne (euclideanNormSq_nonneg x) (Ne.symm (euclideanNormSq_ne_zero hx))
   rw [weightedDirac, smoothPosition, smoothDirac_rpow_smul_apply hx hg, hD, smul_zero, add_zero,
-    mul_smul_comm, ← mul_assoc, ι_mul_ι_eq_neg_euclideanNormSq, smul_mul_assoc, one_mul,
+    mul_smul_comm, ← mul_assoc, ι_mul_ι_self, smul_mul_assoc, one_mul,
     smul_smul, smul_smul, smul_smul]
   congr 1
   rw [show b - α / 2 = -α / 2 + (b - 1) + 1 by ring, Real.rpow_add hρ, Real.rpow_add hρ,
@@ -327,7 +318,7 @@ theorem weightedDirac_iterate_eqOn_zero_iff {Ω : Set (EuclideanPoint n)} (hΩ :
           rw [weightedDirac, smoothPosition, smul_eq_zero] at h1
           have h2 := h1.resolve_left hρ
           have h3 := congrArg (CliffordAlgebra.ι (euclideanQuadraticForm n) x * ·) h2
-          simp only [mul_zero, ← mul_assoc, ι_mul_ι_eq_neg_euclideanNormSq, smul_mul_assoc,
+          simp only [mul_zero, ← mul_assoc, ι_mul_ι_self, smul_mul_assoc,
             one_mul] at h3
           have h4 := (smul_eq_zero.mp h3).resolve_left
             (neg_ne_zero.mpr (euclideanNormSq_ne_zero (hΩ0 x hx)))

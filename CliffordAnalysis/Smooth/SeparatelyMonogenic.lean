@@ -8,9 +8,6 @@ module
 
 public import CliffordAnalysis.Polynomial.Position
 public import CliffordAnalysis.Smooth.Basic
-public import Mathlib.Analysis.Calculus.Deriv.Add
-public import Mathlib.Analysis.Calculus.FDeriv.Prod
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
 # Separately monogenic functions in `ℝ²ⁿ` versus holomorphic functions
@@ -568,10 +565,6 @@ def cliffordSmulCLM (c : ComplexEuclideanClifford (2 * n)) : V →L[ℝ] V :=
     { toFun := fun v => c • v
       map_add' := smul_add c
       map_smul' := fun r v => smul_comm c r v }
-
-theorem cliffordSmulCLM_apply (c : ComplexEuclideanClifford (2 * n)) (v : V) :
-    cliffordSmulCLM c v = c • v :=
-  rfl
 
 theorem differentiableAt_update_smul (c : ComplexEuclideanClifford (2 * n))
     {g : EuclideanPoint (2 * n) → V} {x : EuclideanPoint (2 * n)} {k : Fin (2 * n)}

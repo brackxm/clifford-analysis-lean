@@ -43,6 +43,8 @@ open scoped ContDiff
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {m : ℕ}
 
 /-- **The partial derivative** `∂_i ψ(y) = Dψ(y)(e_i)`. -/

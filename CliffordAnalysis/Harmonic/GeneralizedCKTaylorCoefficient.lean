@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Harmonic.GeneralizedCKPowerSeries
 public import CliffordAnalysis.Spherical.GeneralizedTaylor
-public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialOrthogonality
 public import Mathlib.Analysis.Normed.Group.Tannery
 
 /-!
@@ -158,7 +157,7 @@ theorem tendsto_generalizedCKPowerSeries_blockScale {S T : Finset (Fin n)} (hST 
       _ ≤ (C * ‖z‖) ^ α.degree * ‖𝔈 (cliffordPolynomialRealize n P z * a α)‖ := hs
       _ ≤ (r : ℝ) ^ α.degree * (K * M * ‖𝔈 (a α)‖) := by
           gcongr
-          exact norm_coord_mul_le _ _
+          exact norm_euclideanCliffordCoordinateEquiv_mul_le _ _
   have ht := tendsto_tsum_of_dominated_convergence hu hab hbound
   -- the limit
   set w : (Fin n →₀ ℕ) → EuclideanCliffordCoordinates n := fun α =>

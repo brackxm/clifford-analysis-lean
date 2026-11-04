@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Harmonic.WeightedAlmansi
 public import CliffordAnalysis.Axial.Basic
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.RingTheory.Flat.Basic
 
 /-!
@@ -212,7 +211,7 @@ theorem negIVec_mul_self (y : EuclideanPoint n) :
   rw [negIVec, Algebra.TensorProduct.tmul_mul_tmul, ι_mul_ι_self, tmul_smul,
     Algebra.TensorProduct.one_def, smul_tmul', smul_tmul']
   congr 1
-  rw [smul_eq_mul, euclideanSqNorm, Complex.real_smul]
+  rw [smul_eq_mul, Complex.real_smul]
   push_cast
   linear_combination (-(euclideanNormSq y : ℂ)) * Complex.I_mul_I
 

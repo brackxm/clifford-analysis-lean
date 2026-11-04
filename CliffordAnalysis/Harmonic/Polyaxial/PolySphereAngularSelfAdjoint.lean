@@ -17,8 +17,8 @@ spherical Dirac operator `Γ_{ω_j}` of each block. On functions of class `C¹` 
 spheres of radii `ρ_j` this file proves the symmetry behind it,
 `∫_S [\overline{Γ_{ω_j} f} g]₀ dΣ = ∫_S [f̄ Γ_{ω_j} g]₀ dΣ`:
 
-* `smoothPartial_eq_fderiv` — the coordinate derivative `∂_i f` is `Df(x)(e_i)` where `f` is
-  differentiable.
+* the coordinate derivative `∂_i f` is `Df(x)(e_i)` where `f` is differentiable
+  (`smoothPartial_eq_fderiv`, in `Smooth/FDeriv.lean`).
 * `polyAngularDeriv`, `smoothBlockAngular_eq_sum_polyAngularDeriv` — **`Γ_S` through the angular
   derivatives**: `Γ_S f = −½ ∑_{a, b ∈ S} e_a e_b L_{ab} f`, `L_{ab} f = x_a ∂_b f − x_b ∂_a f`.
 * `integral_scalar_polyAngularDeriv` — `∫_S [\overline{L_{ab} f} c g]₀ = −∫_S [f̄ c L_{ab} g]₀`
@@ -39,23 +39,6 @@ namespace CliffordAnalysis
 section Partial
 
 variable {n : ℕ}
-
-/-- **The coordinate derivative is the Fréchet derivative along `e_i`.** -/
-theorem smoothPartial_eq_fderiv (i : Fin n) {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
-    {x : EuclideanPoint n}
-    (hf : DifferentiableAt ℝ (fun y => euclideanCliffordCoordinateEquiv n (f y)) x) :
-    smoothPartial i f x = (euclideanCliffordCoordinateEquiv n).symm
-      (fderiv ℝ (fun y => euclideanCliffordCoordinateEquiv n (f y)) x (Pi.single i 1)) := by
-  unfold smoothPartial
-  congr 1
-  funext s
-  have hx : Function.update x i (x i) = x := Function.update_eq_self i x
-  have h1 : HasDerivAt (fun t => euclideanCliffordCoordinateEquiv n (f (Function.update x i t)))
-      (fderiv ℝ (fun y => euclideanCliffordCoordinateEquiv n (f y)) x (Pi.single i 1)) (x i) := by
-    have := (hx ▸ hf).hasFDerivAt.comp_hasDerivAt (x i) (hasDerivAt_update x i (x i))
-    rw [hx] at this
-    exact this
-  exact (hasDerivAt_pi.1 h1 s).deriv
 
 /-- **The angular derivative** `L_{ab} f(x) = Df(x)(x_a e_b − x_b e_a)`, in Clifford values. -/
 def polyAngularDeriv (a b : Fin n) (f : EuclideanPoint n → EuclideanCliffordAlgebra n)

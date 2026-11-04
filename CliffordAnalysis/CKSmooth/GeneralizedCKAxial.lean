@@ -8,7 +8,6 @@ module
 public import CliffordAnalysis.CKSmooth.GeneralizedCKAxisSeries
 public import CliffordAnalysis.CKSmooth.AxialUniquenessClifford
 public import Mathlib.Analysis.Normed.Operator.Prod
-public import CliffordAnalysis.Harmonic.Analyticity
 
 /-!
 # The generalized CK extension is axial, and the only axial extension
@@ -315,12 +314,12 @@ for `|x₀ − t₀| < R₀` and `|x|² < R₀`, in coordinates, `n ≥ 1`. -/
 theorem generalizedCKSeries_eq_generalizedCKFunA_add (hn : n ≠ 0) (t₀ : ℝ) {R : ℝ} (hR : 0 < R)
     {c : ℕ → EuclideanCliffordAlgebra n}
     (hc : ∀ r, 0 ≤ r → r < R → Summable fun k => ‖𝔈 (c k)‖ * r ^ k) {p : ℝ × EuclideanPoint n}
-    (hp1 : |p.1 - t₀| < generalizedCKRadius R) (hp2 : euclideanSqNorm p.2 < generalizedCKRadius R) :
-    𝔈 (generalizedCKSeries t₀ c p) = generalizedCKFunA t₀ c (p.1, euclideanSqNorm p.2) +
-      𝔈 (ιₙ p.2 * (𝔈).symm (generalizedCKFunB t₀ c (p.1, euclideanSqNorm p.2))) := by
+    (hp1 : |p.1 - t₀| < generalizedCKRadius R) (hp2 : euclideanNormSq p.2 < generalizedCKRadius R) :
+    𝔈 (generalizedCKSeries t₀ c p) = generalizedCKFunA t₀ c (p.1, euclideanNormSq p.2) +
+      𝔈 (ιₙ p.2 * (𝔈).symm (generalizedCKFunB t₀ c (p.1, euclideanNormSq p.2))) := by
   set u := p.1 - t₀
   set x := p.2
-  set s := euclideanSqNorm x
+  set s := euclideanNormSq x
   set X := ιₙ x
   have hs0 : 0 ≤ s := Finset.sum_nonneg fun i _ => sq_nonneg (x i)
   have hxs : euclideanNorm x = Real.sqrt s := rfl
@@ -442,14 +441,14 @@ theorem generalizedCKSeries_eq_sum_smoothAxial (hn : n ≠ 0) (t₀ : ℝ) {R : 
     generalizedCKSeries t₀ c p = ∑ S, smoothAxial n (generalizedCKCoordA t₀ c S)
         (generalizedCKCoordB t₀ c S) p *
       euclideanCliffordBasis n S := by
-  have hq : dist ((p.1, euclideanSqNorm p.2) : ℝ × ℝ) (t₀, 0) < generalizedCKRadius R := hp
+  have hq : dist ((p.1, euclideanNormSq p.2) : ℝ × ℝ) (t₀, 0) < generalizedCKRadius R := hp
   rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero] at hq
   have hp1 : |p.1 - t₀| < generalizedCKRadius R := (le_max_left _ _).trans_lt hq
-  have hp2 : euclideanSqNorm p.2 < generalizedCKRadius R :=
+  have hp2 : euclideanNormSq p.2 < generalizedCKRadius R :=
     (le_abs_self _).trans_lt ((le_max_right _ _).trans_lt hq)
   apply (euclideanCliffordCoordinateEquiv n).injective
   rw [generalizedCKSeries_eq_generalizedCKFunA_add hn t₀ hR hc hp1 hp2, map_sum]
-  set q : ℝ × ℝ := (p.1, euclideanSqNorm p.2)
+  set q : ℝ × ℝ := (p.1, euclideanNormSq p.2)
   have hA := euclideanCliffordCoordinateEquiv_sum_smul_basis (fun S => generalizedCKFunA t₀ c q S)
   have hB := euclideanCliffordCoordinateEquiv_sum_smul_basis (fun S => generalizedCKFunB t₀ c q S)
   have hB' : (𝔈).symm (generalizedCKFunB t₀ c q) = ∑ S, generalizedCKFunB t₀ c q S •
@@ -519,9 +518,9 @@ theorem eqOn_generalizedCKSeries_of_axial (hn : n ≠ 0) (t₀ : ℝ) {R : ℝ} 
     simp only [smoothAxial, sub_smul]
     abel
   -- the points of `axialDomain n V`
-  have hmem : ∀ p ∈ axialDomain n V, |p.1 - t₀| < ε ∧ euclideanSqNorm p.2 < ε := by
+  have hmem : ∀ p ∈ axialDomain n V, |p.1 - t₀| < ε ∧ euclideanNormSq p.2 < ε := by
     intro p hp
-    have hq : dist ((p.1, euclideanSqNorm p.2) : ℝ × ℝ) (t₀, 0) < ε := hp
+    have hq : dist ((p.1, euclideanNormSq p.2) : ℝ × ℝ) (t₀, 0) < ε := hp
     rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero] at hq
     exact ⟨(le_max_left _ _).trans_lt hq, (le_abs_self _).trans_lt ((le_max_right _ _).trans_lt hq)⟩
   have hGm : SmoothCKMonogenicOnNhd G (axialDomain n V) := fun p hp => hG p (hVU hp)
@@ -552,7 +551,7 @@ theorem eqOn_generalizedCKSeries_of_axial (hn : n ≠ 0) (t₀ : ℝ) {R : ℝ} 
       (convex_ball _ _).linear_preimage _
     convert h1.inter h2 using 1
     ext p
-    have hs0 : 0 ≤ euclideanSqNorm p.2 := Finset.sum_nonneg fun i _ => sq_nonneg _
+    have hs0 : 0 ≤ euclideanNormSq p.2 := Finset.sum_nonneg fun i _ => sq_nonneg _
     simp only [mem_axialDomain, V, Metric.mem_ball, Prod.dist_eq, Real.dist_eq, sub_zero,
       mem_inter_iff, mem_preimage, LinearMap.fst_apply, LinearMap.coe_comp, Function.comp_apply,
       LinearMap.snd_apply, max_lt_iff]
@@ -563,7 +562,7 @@ theorem eqOn_generalizedCKSeries_of_axial (hn : n ≠ 0) (t₀ : ℝ) {R : ℝ} 
       ∑ S, smoothAxial n (a' S) (b' S) (t, 0) * euclideanCliffordBasis n S = 0 := by
     intro t ht
     have htD : ((t, 0) : ℝ × EuclideanPoint n) ∈ axialDomain n V := by
-      rw [mem_axialDomain]; simpa [euclideanSqNorm, euclideanNormSq] using ht
+      rw [mem_axialDomain]; simpa [euclideanNormSq] using ht
     have ht1 : |t - t₀| < R := (hmem _ htD).1.trans_le
       ((min_le_right _ _).trans ((min_le_left _ _).trans (by linarith)))
     have h := hHG _ htD
@@ -583,10 +582,10 @@ theorem eqOn_generalizedCKSeries_of_axial (hn : n ≠ 0) (t₀ : ℝ) {R : ℝ} 
 theorem abs_add_euclideanNorm_lt_of_mem {t₀ R ε : ℝ} (hR : 0 < R) (hε : ε ≤ generalizedCKRadius R)
     {p : ℝ × EuclideanPoint n} (hp : p ∈ axialDomain n (Metric.ball (t₀, 0) ε)) :
     |p.1 - t₀| + euclideanNorm p.2 < R := by
-  have hq : dist ((p.1, euclideanSqNorm p.2) : ℝ × ℝ) (t₀, 0) < ε := hp
+  have hq : dist ((p.1, euclideanNormSq p.2) : ℝ × ℝ) (t₀, 0) < ε := hp
   rw [Prod.dist_eq, Real.dist_eq, Real.dist_eq, sub_zero] at hq
   have h1 : |p.1 - t₀| < ε := (le_max_left _ _).trans_lt hq
-  have h2 : euclideanSqNorm p.2 < ε := (le_abs_self _).trans_lt ((le_max_right _ _).trans_lt hq)
+  have h2 : euclideanNormSq p.2 < ε := (le_abs_self _).trans_lt ((le_max_right _ _).trans_lt hq)
   have h3 : |p.1 - t₀| < R / 2 := h1.trans_le (hε.trans (min_le_left _ _))
   have h4 : euclideanNorm p.2 < R / 2 := by
     rw [euclideanNorm,
@@ -626,7 +625,7 @@ theorem eqOn_generalizedCKAnalytic_of_axial (hn : n ≠ 0) {U : Set (ℝ × ℝ)
     funext t
     simp [f₀, ℓ, ckCoordinates]
   have ht₀' : ((t₀, 0) : ℝ × EuclideanPoint n) ∈ axialDomain n U := by
-    rw [mem_axialDomain]; simpa [euclideanSqNorm, euclideanNormSq] using ht₀
+    rw [mem_axialDomain]; simpa [euclideanNormSq] using ht₀
   have hanal : AnalyticAt ℝ f₀ t₀ := by
     rw [hf₀]
     refine (hA (ℓ t₀) ?_).comp (ℓ.analyticAt t₀)

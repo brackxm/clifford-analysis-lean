@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Harnack
-public import CliffordAnalysis.Smooth.Local
 
 /-!
 # The maximum modulus theorem for monogenic functions
@@ -34,6 +33,8 @@ noncomputable section
 open Filter Topology Metric InnerProductSpace
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

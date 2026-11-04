@@ -7,9 +7,6 @@ module
 
 public import CliffordAnalysis.FunctionTheory.PolymonogenicQuaternion
 public import CliffordAnalysis.Axial.FueterSceHolomorphic
-public import CliffordAnalysis.CKSmooth.AxialUniquenessClifford
-public import CliffordAnalysis.CKSmooth.Harmonic
-public import CliffordAnalysis.Spherical.Kelvin
 public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereAngularSelfAdjoint
 public import Mathlib.Analysis.Calculus.Deriv.Star
 
@@ -171,16 +168,6 @@ theorem quaternionPartial_comp_quaternionPointSplit
   rw [h.fderiv]
   rfl
 
-/-- `∂ⱼ f(y)` depends only on the germ of `f` at `y`. -/
-theorem quaternionPartial_congr_of_eventuallyEq {f g : EuclideanPoint 4 → ℍ} {y : EuclideanPoint 4}
-    (h : f =ᶠ[𝓝 y] g) (j : Fin 4) : quaternionPartial j f y = quaternionPartial j g y := by
-  rw [quaternionPartial, quaternionPartial, h.fderiv_eq]
-
-/-- `D_q f(y)` depends only on the germ of `f` at `y`. -/
-theorem quaternionDirac_congr_of_eventuallyEq {f g : EuclideanPoint 4 → ℍ} {y : EuclideanPoint 4}
-    (h : f =ᶠ[𝓝 y] g) : quaternionDirac f y = quaternionDirac g y := by
-  simp only [quaternionDirac, quaternionPartial_congr_of_eventuallyEq h]
-
 /-- `Δ_q f(y)` depends only on the germ of `f` at `y`. -/
 theorem quaternionLaplacian_congr_of_eventuallyEq {f g : EuclideanPoint 4 → ℍ}
     {y : EuclideanPoint 4} (h : f =ᶠ[𝓝 y] g) :
@@ -261,11 +248,11 @@ theorem quaternionLaplacian_comp_quaternionPointSplit
 
 /-- `|Im q| = |x|` for `q = x₀ + x₁i + x₂j + x₃k`, `x = (x₁, x₂, x₃)`. -/
 theorem norm_quaternionPoint_im (z : EuclideanPoint 4) :
-    ‖(quaternionPoint z).im‖ = Real.sqrt (euclideanSqNorm (quaternionPointSplit z).2) := by
+    ‖(quaternionPoint z).im‖ = Real.sqrt (euclideanNormSq (quaternionPointSplit z).2) := by
   rw [← Real.sqrt_mul_self (norm_nonneg _), ← Quaternion.normSq_eq_norm_mul_self,
     Quaternion.normSq_def']
   congr 1
-  simp [quaternionPoint, quaternionPointSplit_apply, euclideanSqNorm, euclideanNormSq,
+  simp [quaternionPoint, quaternionPointSplit_apply, euclideanNormSq,
     Fin.sum_univ_three]
 
 /-- **Fueter's theorem** [DDG23, (1.1), p. 2; Fueter 1934]: for `f = α + iβ` holomorphic on an
@@ -331,13 +318,13 @@ theorem quaternionDirac_quaternionLaplacian_holomorphic {f : ℂ → ℂ} {D : S
     have hc : Continuous fun z : EuclideanPoint 4 => (z 0 : ℂ) + ‖(quaternionPoint z).im‖ * I := by
       simp only [norm_quaternionPoint_im, quaternionPointSplit_apply]
       exact (Complex.continuous_ofReal.comp (continuous_apply 0)).add
-        ((Complex.continuous_ofReal.comp ((contDiff_euclideanNormSq.continuous.comp
+        ((Complex.continuous_ofReal.comp (((contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).continuous.comp
           (continuous_pi fun j => continuous_apply _)).sqrt)).mul continuous_const)
     exact hD.preimage hc
   have hW : ∀ z ∈ U, quaternionPointSplit z ∈ W := by
     intro z hz
-    have hs : holW (euclideanSqNorm (quaternionPointSplit z).2) = (‖(quaternionPoint z).im‖ : ℂ) * I := by
-      rw [norm_quaternionPoint_im, holW, ite_eq_left (euclideanSqNorm_nonneg _)]
+    have hs : holW (euclideanNormSq (quaternionPointSplit z).2) = (‖(quaternionPoint z).im‖ : ℂ) * I := by
+      rw [norm_quaternionPoint_im, holW, ite_eq_left (euclideanNormSq_nonneg _)]
     refine ⟨Or.inl ?_, Or.inr ?_⟩
     · rw [hs]; exact hz
     · rw [hs]
@@ -347,12 +334,12 @@ theorem quaternionDirac_quaternionLaplacian_holomorphic {f : ℂ → ℂ} {D : S
   have hFeq : ∀ z ∈ U, F z = quaternionCornerHom (G (quaternionPointSplit z)) := by
     intro z hz
     set v := (quaternionPointSplit z).2 with hv
-    have hn : ‖(quaternionPoint z).im‖ = Real.sqrt (euclideanSqNorm v) := norm_quaternionPoint_im z
+    have hn : ‖(quaternionPoint z).im‖ = Real.sqrt (euclideanNormSq v) := norm_quaternionPoint_im z
     have hz0 : (quaternionPointSplit z).1 = z 0 := rfl
     have hzU : (z 0 : ℂ) + ‖(quaternionPoint z).im‖ * I ∈ D := hz
     by_cases hv0 : v = 0
     · have hs : ‖(quaternionPoint z).im‖ = 0 := by
-        rw [hn, hv0]; simp [euclideanSqNorm, euclideanNormSq]
+        rw [hn, hv0]; simp [euclideanNormSq]
       have him : (quaternionPoint z).im = 0 := norm_eq_zero.1 hs
       have hzD : ((z 0 : ℝ) : ℂ) ∈ D := by
         rwa [hs, Complex.ofReal_zero, zero_mul, add_zero] at hzU
@@ -364,12 +351,12 @@ theorem quaternionDirac_quaternionLaplacian_holomorphic {f : ℂ → ℂ} {D : S
           (‖(quaternionPoint z).im‖⁻¹ • (quaternionPoint z).im) = _
       rw [hs, him, Complex.ofReal_zero, zero_mul, add_zero, smul_zero, smul_zero, add_zero]
       ext <;> simp
-    · have hzD : (z 0 : ℂ) + (Real.sqrt (euclideanSqNorm v) : ℂ) * I ∈ D := by rwa [hn] at hzU
+    · have hzD : (z 0 : ℂ) + (Real.sqrt (euclideanNormSq v) : ℂ) * I ∈ D := by rwa [hn] at hzU
       have hc := hint' _ (Or.inl hzD)
       have hG1 := smoothAxial_holA_holB_of_ne (f := f') (p := quaternionPointSplit z) hv0
         (by rw [hz0]; exact hc)
-      have hsq : Real.sqrt (euclideanSqNorm v) ≠ 0 := fun h0 => hv0
-        (euclideanSqNorm_eq_zero_iff.1 ((Real.sqrt_eq_zero (euclideanSqNorm_nonneg _)).1 h0))
+      have hsq : Real.sqrt (euclideanNormSq v) ≠ 0 := fun h0 => hv0
+        (euclideanNormSq_eq_zero_iff.1 ((Real.sqrt_eq_zero (euclideanNormSq_nonneg _)).1 h0))
       rw [show G (quaternionPointSplit z) = _ from hG1, hz0, hfeq _ hzD, map_add, map_smul, map_smul,
         map_one, quaternionCornerHom_ι]
       show (((f ((z 0 : ℂ) + ‖(quaternionPoint z).im‖ * I)).re : ℝ) : ℍ) +

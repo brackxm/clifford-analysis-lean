@@ -8,9 +8,6 @@ module
 public import CliffordAnalysis.GeneralizedPower.OuterSpherical
 public import CliffordAnalysis.CKSmooth.Painleve
 public import CliffordAnalysis.CKSmooth.Classical
-public import CliffordAnalysis.Harmonic.RemovableSingularity
-public import CliffordAnalysis.CK.PositionPowerExtension
-public import CliffordAnalysis.Axial.CKFischerOrthogonality
 
 /-!
 # The outer spherical monogenics of the CK model

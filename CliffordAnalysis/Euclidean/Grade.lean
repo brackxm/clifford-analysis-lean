@@ -5,9 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Algebra.InternalDirectSum
+public import ClassicalAnalysis.Algebra.InternalDirectSum
 public import CliffordAnalysis.Euclidean.MonomialProduct
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Grading
 
 /-!
 # The `p`-vectors of `Cl_{0,n}`
@@ -35,6 +34,8 @@ open scoped symmDiff
 noncomputable section
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

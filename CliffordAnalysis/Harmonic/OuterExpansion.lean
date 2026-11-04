@@ -1007,14 +1007,6 @@ theorem exists_hasSum_outerMonogenic_two
 
 /-! ## Decay at infinity -/
 
-/-- `|t y| = |t| |y|`. -/
-theorem euclideanNorm_smul (t : ℝ) (y : EuclideanPoint n) :
-    euclideanNorm (t • y) = |t| * euclideanNorm y := by
-  have h1 := euclideanNorm_euclideanSpaceEquiv ((euclideanSpaceEquiv n).symm (t • y))
-  have h2 := euclideanNorm_euclideanSpaceEquiv ((euclideanSpaceEquiv n).symm y)
-  rw [ContinuousLinearEquiv.apply_symm_apply] at h1 h2
-  rw [h1, h2, map_smul, norm_smul, Real.norm_eq_abs]
-
 /-- **An outer spherical monogenic is homogeneous of degree `1 − n − j`**: for `B` homogeneous of
 degree `j`, `n ≥ 1` and `t > 0`, the term `y |y|^{−n−2j} B(y)` at `t y` is `t^{−(n−1+j)}` times its
 value at `y`. -/

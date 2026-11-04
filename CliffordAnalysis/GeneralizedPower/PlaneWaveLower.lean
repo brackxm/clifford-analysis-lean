@@ -116,7 +116,7 @@ theorem eqOn_of_zero_fst_of_continuousOn_lowerClamp (hn : 2 ≤ n)
   have hx0 : ∀ {p : ℝ × EuclideanPoint n}, p ∈ O → p.2 ≠ 0 := fun {p} hp h0 => by
     have := (mem_axialDomain_generalizedPowerDomain.1 hp).1
     rw [h0] at this
-    simp [euclideanSqNorm, euclideanNormSq] at this
+    simp [euclideanNormSq] at this
   have hbd : ∀ {p : ℝ × EuclideanPoint n}, p ∈ O → 0 ≤ p.1 → H p = 0 := fun {p} hp hp0 => by
     have hc : ckLowerClamp p = (0, p.2) := by simp [ckLowerClamp, min_eq_right hp0]
     simp only [hHdef, hc, sub_eq_zero]

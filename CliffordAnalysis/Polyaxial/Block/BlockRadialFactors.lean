@@ -525,14 +525,6 @@ def polyRadialFactorBasis (k : Fin N → ℕ) (c : ℕ) {ι κ : Type*} [Fintype
       rw [Submodule.coe_sum]
       simpa only [Submodule.coe_smul] using hg)
 
-/-- The basis vector `(ν, ι)` of `polyRadialFactorBasis` is `R_{v_ν} P_ι`. -/
-theorem polyRadialFactorBasis_apply (k : Fin N → ℕ) (c : ℕ) {ι κ : Type*} [Fintype ι]
-    [Fintype κ] (bR : Module.Basis ι ℝ (polyRadialFactors m k c))
-    (bK : Module.Basis κ ℝ (blockMonogenicSubmodule (polyBlock m) k)) (q : ι × κ) :
-    (polyRadialFactorBasis hm k c bR bK q : CliffordPolynomial (polyDim m)) =
-      polyRadialCombination m c (polyRadialExtend (bR q.1).1) (bK q.2) := by
-  rw [polyRadialFactorBasis, Module.Basis.mk_apply]
-
 omit hm in
 /-- **The number of radial factors**:
 `dim R_c · dim M⁺_{(k)} = ((N − 1) multichoose c) dim M⁺_{(k)}` for the blocks `ℝ^{a_j+1}`;

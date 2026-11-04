@@ -5,9 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Analysis.DiagonalOperator
+public import ClassicalAnalysis.DiagonalOperator
 public import CliffordAnalysis.Smooth.GaussianDensity
-public import CliffordAnalysis.Spherical.HilbertSum
 public import CliffordAnalysis.Spherical.SphericalDirac
 
 /-!
@@ -54,6 +53,8 @@ noncomputable section
 open MeasureTheory Filter
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

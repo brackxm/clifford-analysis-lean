@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Algebra.CliffordLipschitz
-public import CliffordAnalysis.Algebra.QuadraticReflection
+public import ClassicalAnalysis.Algebra.QuadraticReflection
 public import Mathlib.LinearAlgebra.Transvection.Basic
 
 /-!
@@ -47,6 +47,8 @@ See the reference key in `references.md`.
 open CliffordAlgebra QuadraticMap
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {K M : Type*} [Field K] [Invertible (2 : K)] [AddCommGroup M] [Module K M]
   {Q : QuadraticForm K M}

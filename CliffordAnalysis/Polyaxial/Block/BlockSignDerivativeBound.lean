@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polyaxial.Block.BlockRadialSeries
-public import CliffordAnalysis.Harmonic.InteriorEstimates
 
 /-!
 # Derivative bounds for the Taylor pieces `Π^σ_{(k)} f_d`

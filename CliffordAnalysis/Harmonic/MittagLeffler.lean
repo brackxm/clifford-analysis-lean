@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.SphericalExpansion
-public import CliffordAnalysis.Harmonic.DerivativeConvergence
 
 /-!
 # Mittag-Leffler's theorem

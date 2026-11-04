@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.Smooth.Local
 public import CliffordAnalysis.Polynomial.RightDirac
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation
 
 /-!
 # The smooth right Dirac operator, and left/right duality

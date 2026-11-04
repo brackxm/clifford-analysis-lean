@@ -147,7 +147,7 @@ for `Pₖ` homogeneous of degree `k`, `|ξ| = 1`, `ρ ≠ 0` and `F` continuous,
 `C_k(F)(t, ρξ) = C¹_ρ(t) − ξ C²_ρ(t)`, in coordinates. -/
 theorem generalizedCauchyTransform_smul_unit {k : ℕ} {P : CliffordPolynomial n}
     (hP : P ∈ homogeneousCliffordSubmodule n k) {ξ : EuclideanPoint n}
-    (hξ : euclideanSqNorm ξ = 1) {ρ : ℝ} (hρ : ρ ≠ 0) {F : ℝ → ℝ} (hF : Continuous F)
+    (hξ : euclideanNormSq ξ = 1) {ρ : ℝ} (hρ : ρ ≠ 0) {F : ℝ → ℝ} (hF : Continuous F)
     (a b t : ℝ) :
     𝔈 (generalizedCauchyTransform k P F a b (t, ρ • ξ)) =
       generalizedCauchyTransformFirstPart k P F a b ξ ρ t -

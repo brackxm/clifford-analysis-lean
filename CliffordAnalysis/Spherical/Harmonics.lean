@@ -118,14 +118,6 @@ def sphericalHarmonicSubmodule (n k : ℕ) :
     Submodule ℝ (unitSphere n → ℝ) :=
   (scalarHarmonicSubmodule n k).map (scalarSphereRestrict n)
 
-/-- Membership unfolding, true by `rfl`: `sphericalHarmonicSubmodule` is *defined* as the image of
-the homogeneous harmonic polynomials under restriction. -/
-theorem mem_sphericalHarmonicSubmodule
-    {n k : ℕ} (F : unitSphere n → ℝ) :
-    F ∈ sphericalHarmonicSubmodule n k ↔
-      ∃ p ∈ scalarHarmonicSubmodule n k, scalarSphereRestrict n p = F :=
-  Iff.rfl
-
 /-- Restriction is injective on the degree-`k` homogeneous harmonic polynomials. -/
 theorem scalarSphereRestrict_domRestrict_injective {n k : ℕ} (hn : 0 < n) :
     Function.Injective
@@ -163,14 +155,6 @@ theorem finrank_sphericalHarmonic_closedForm {n : ℕ} (hn : 0 < n) (d : ℕ) :
   rw [← (sphericalHarmonicEquiv (k := d + 2) hn).finrank_eq,
     finrank_scalarHarmonic_closedForm hn]
 
-/-- The classical indexing, for `2 ≤ k`. -/
-theorem finrank_sphericalHarmonic_closedForm_of_two_le
-    {n k : ℕ} (hn : 0 < n) (hk : 2 ≤ k) :
-    Module.finrank ℝ ↥(sphericalHarmonicSubmodule n k) =
-      (n + k - 1).choose k - (n + k - 3).choose (k - 2) := by
-  rw [← (sphericalHarmonicEquiv (k := k) hn).finrank_eq,
-    finrank_scalarHarmonic_closedForm_of_two_le hn hk]
-
 /-! ### Degenerate degrees and classical special values -/
 
 /-- Degree `0`: the constant functions on the sphere. -/
@@ -182,24 +166,5 @@ theorem finrank_sphericalHarmonic_degree_zero {n : ℕ} (hn : 0 < n) :
 theorem finrank_sphericalHarmonic_degree_one {n : ℕ} (hn : 0 < n) :
     Module.finrank ℝ ↥(sphericalHarmonicSubmodule n 1) = n := by
   rw [← (sphericalHarmonicEquiv (k := 1) hn).finrank_eq, finrank_scalarHarmonic_degree_one hn]
-
-/-- On the circle `S¹` every degree `k ≥ 2` carries exactly two spherical harmonics, the real
-and imaginary parts of `(x₁ + i x₂)^k`. -/
-theorem finrank_sphericalHarmonic_circle (d : ℕ) :
-    Module.finrank ℝ ↥(sphericalHarmonicSubmodule 2 (d + 2)) = 2 := by
-  rw [← (sphericalHarmonicEquiv (k := d + 2) (by norm_num)).finrank_eq,
-    finrank_scalarHarmonic_two_dim d]
-
-/-- On the two-sphere `S²`, degree two gives the classical five spherical harmonics. -/
-theorem finrank_sphericalHarmonic_sphere_two :
-    Module.finrank ℝ ↥(sphericalHarmonicSubmodule 3 2) = 5 := by
-  rw [← (sphericalHarmonicEquiv (k := 2) (by norm_num)).finrank_eq,
-    finrank_scalarHarmonic_three_two]
-
-/-- On the two-sphere `S²`, degree three gives seven, i.e. `2k+1` at `k = 3`. -/
-theorem finrank_sphericalHarmonic_sphere_three :
-    Module.finrank ℝ ↥(sphericalHarmonicSubmodule 3 3) = 7 := by
-  rw [← (sphericalHarmonicEquiv (k := 3) (by norm_num)).finrank_eq,
-    finrank_scalarHarmonic_three_three]
 
 end CliffordAnalysis

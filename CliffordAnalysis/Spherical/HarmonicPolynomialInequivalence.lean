@@ -153,20 +153,6 @@ theorem hasCoeffDerivAt_scalarLinearSubst_spinRotor (hij : i ≠ j) (p : MvPolyn
 
 /-! ### `L_{ij}` on the harmonics -/
 
-/-- `Δ(xₘ q) = 2∂ₘ q + xₘ Δq`. -/
-theorem scalarLaplacian_X_mul_eq (m : Fin n) (q : MvPolynomial (Fin n) ℝ) :
-    scalarLaplacian (X m * q) = 2 * pderiv m q + X m * scalarLaplacian q := by
-  classical
-  simp only [scalarLaplacian_apply, Derivation.leibniz, smul_eq_mul, map_add, pderiv_X,
-    Pi.single_apply]
-  simp only [Finset.mul_sum]
-  rw [show 2 * pderiv m q = ∑ a : Fin n, if m = a then 2 * pderiv m q else 0 by simp,
-    ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  by_cases hma : m = a
-  · subst hma; simp; ring
-  · simp [hma]
-
 /-- `Δ L_{ij} = L_{ij} Δ`. -/
 theorem scalarLaplacian_scalarAngularMomentum (p : MvPolynomial (Fin n) ℝ) :
     scalarLaplacian (scalarAngularMomentum i j p) =
@@ -175,8 +161,8 @@ theorem scalarLaplacian_scalarAngularMomentum (p : MvPolynomial (Fin n) ℝ) :
     simp only [scalarLaplacian_apply, map_sum]
     exact Finset.sum_congr rfl fun b _ => by
       rw [mvPolynomial_pderiv_comm b a, mvPolynomial_pderiv_comm b a (pderiv b p)]
-  rw [scalarAngularMomentum_apply, scalarAngularMomentum_apply, map_sub, scalarLaplacian_X_mul_eq,
-    scalarLaplacian_X_mul_eq, hcomm, hcomm, mvPolynomial_pderiv_comm i j p]
+  rw [scalarAngularMomentum_apply, scalarAngularMomentum_apply, map_sub, scalarLaplacian_X_mul,
+    scalarLaplacian_X_mul, hcomm, hcomm, mvPolynomial_pderiv_comm i j p]
   ring
 
 /-- **`L_{ij}` maps `H_k` to itself.** -/

@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.LaurentKernelEstimate
 public import CliffordAnalysis.FunctionTheory.OuterBasis
 public import CliffordAnalysis.Harmonic.Polyaxial.SeparatelyMonogenicCauchy
 public import CliffordAnalysis.Harmonic.SphericalTransformIntegral

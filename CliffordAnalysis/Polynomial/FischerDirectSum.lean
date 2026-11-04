@@ -6,9 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Algebra.InternalDirectSum
+public import ClassicalAnalysis.Algebra.InternalDirectSum
 public import CliffordAnalysis.Polynomial.MonogenicDimension
-public import Mathlib.LinearAlgebra.DFinsupp
 
 /-!
 # The Clifford Fischer decomposition as an internal direct sum
@@ -37,7 +36,7 @@ independence is a statement about the images `X^s · M_{d-s}` *inside* the polyn
 
 Also proved: the `DirectSum.IsInternal` packaging (`cliffordFischer_isInternal`), stated inside
 the subtype `↥(homogeneousCliffordSubmodule n d)` because mathlib's predicate wants a family with
-supremum `⊤`; the generic transport is `CliffordAnalysis.Algebra.InternalDirectSum`.
+supremum `⊤`; the generic transport is `ClassicalAnalysis.Algebra.InternalDirectSum`.
 
 Orthogonality is not this file's business: `Polynomial/FischerInner.lean` supplies the
 Clifford-valued Fischer form and proves the pieces pairwise orthogonal for it
@@ -58,6 +57,8 @@ open scoped BigOperators
 noncomputable section
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-- The `s`-th **position-monogenic piece** `X^s · M_{d-s}` of the degree-`d` homogeneous
 Clifford polynomials: the image of the monogenic polynomials of degree `d - s` under the `s`-th

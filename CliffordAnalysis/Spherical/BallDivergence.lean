@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.Spin.Rotation
-public import CliffordAnalysis.Spherical.SphereIntegral
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 
 /-!

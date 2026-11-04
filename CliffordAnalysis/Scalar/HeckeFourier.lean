@@ -6,9 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Scalar.Fischer
-public import CliffordAnalysis.Analysis.RieszFourier
-public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
-public import Mathlib.Analysis.Fourier.FourierTransformDeriv
+public import ClassicalAnalysis.RieszFourier
 public import Mathlib.Topology.Algebra.MvPolynomial
 
 /-!
@@ -36,7 +34,7 @@ Plan item 6, step `6a`. For a harmonic polynomial `H` homogeneous of degree `p` 
 * `integrable_norm_rpow_neg_polyEval_smul`, `integral_norm_rpow_neg_polyEval_smul_fourier` —
   **the Fourier transform of `|x|^{−a} H`**, `p < a < d + p`: `(−i)ᵖ π^{a−d/2−p}
   Γ((d + 2p − a)/2)/Γ(a/2) |ξ|^{a−d−2p} H(ξ)`, as tempered distributions, by Gaussian subordination
-  and Fubini twice as in `Analysis/RieszFourier.lean`, which is the case `p = 0` [BDKD06, §4].
+  and Fubini twice as in `ClassicalAnalysis/RieszFourier.lean`, which is the case `p = 0` [BDKD06, §4].
 
 The Hecke identity is classical; the proof here is an induction on the degree that needs only the
 two derivative identities of the Fourier transform. The source pinned is [BDKD06, §4], whose proof of
@@ -54,6 +52,8 @@ open MeasureTheory Real Set Filter
 open scoped FourierTransform InnerProductSpace SchwartzMap
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {d : ℕ}
 

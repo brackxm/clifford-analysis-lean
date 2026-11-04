@@ -37,7 +37,7 @@ Funk–Hecke constant follows for every `F` continuous on `[−1, 1]`.
 * `integral_comp_inner_mul_sphericalHarmonic_of_continuousOn` — the Funk–Hecke formula for `F`
   continuous on `[−1, 1]` only (`funkHeckeCoefficient_congr_Icc`: `λ_k(F)` sees only `F` on
   `[−1, 1]`).
-* Auxiliary: `inner_unitSphere_mem_Icc` (the Icc extension is in `Analysis/`), the identities
+* Auxiliary: `inner_unitSphere_mem_Icc` (the Icc extension is in `ClassicalAnalysis/`), the identities
   `integral_eval_inner_eq_intervalIntegral` (`n ≥ 2`) and `_two_`, and the density steps
   `integral_comp_inner_eq_of_forall_polynomial`, `map_inner_eq_withDensity_of_forall_polynomial`,
   `integral_comp_inner_eq_of_map_eq`, for any weight `c (1 − t²)^ν`, `ν > −1`.
@@ -66,6 +66,8 @@ noncomputable section
 open MeasureTheory Set
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

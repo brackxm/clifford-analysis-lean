@@ -122,7 +122,7 @@ theorem sphereFlux_ckTubeField_of_smul_unit {k : ℕ} (P : CliffordPolynomial (n
         ρ ^ (n + k) • (A • 𝔈 (CliffordAlgebra.reverse (cliffordPolynomialRealize (n + 1) P (𝔢 u)) *
           ι₁ (𝔢 u) * f (t, ρ • 𝔢 u)) - B • 𝔈 (CliffordAlgebra.reverse
             (cliffordPolynomialRealize (n + 1) P (𝔢 u)) * f (t, ρ • 𝔢 u))) := fun u => by
-    have hξ : euclideanSqNorm (𝔢 u) = 1 := euclideanNormSq_euclideanSpaceEquiv u
+    have hξ : euclideanNormSq (𝔢 u) = 1 := euclideanNormSq_euclideanSpaceEquiv u
     rw [ckTubeField, mulFieldBilin_apply]
     simp only [ckCoordinates, cliffordVectorCoord_apply, cliffordMulCoord_apply, map_smul]
     rw [hψ u]

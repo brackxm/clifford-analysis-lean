@@ -6,9 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.PoissonRepresentation
-public import CliffordAnalysis.Smooth.Local
-public import CliffordAnalysis.Smooth.FDeriv
-public import CliffordAnalysis.Smooth.Inversion
 public import CliffordAnalysis.Spherical.Kelvin
 
 /-!
@@ -48,6 +45,8 @@ noncomputable section
 open MeasureTheory Filter Topology Metric InnerProductSpace
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -501,7 +500,7 @@ theorem tendstoLocallyUniformlyOn_kelvinTransform {ι : Type*} {l : Filter ι}
     (differentiableAt_inversionMap hy.1).continuousAt.continuousWithinAt
   have h1 := hlim.comp inversionMap (fun y hy => hy.2) hinv
   have hK : ContinuousOn (fun y : EuclideanPoint n => euclideanNormSq y ^ ((2 - (n : ℝ)) / 2)) U :=
-    fun y hy => (contDiff_euclideanNormSq.continuous.continuousAt.rpow_const
+    fun y hy => ((contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).continuous.continuousAt.rpow_const
       (Or.inl (euclideanNormSq_ne_zero hy.1))).continuousWithinAt
   simp only [hcoord]
   exact TendstoLocallyUniformlyOn.bilinear_left B hK h1

@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.HomogeneousBasis
-public import Mathlib.LinearAlgebra.Basis.Submodule
 
 /-!
 # Explicit degree-one bases of Clifford-valued polynomials

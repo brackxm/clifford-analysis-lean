@@ -177,7 +177,7 @@ theorem CliffordSmoothOn.kelvinTransform {u : EuclideanPoint n → EuclideanClif
     simp [CliffordAnalysis.kelvinTransform, cliffordCoordinates_apply, map_smul]
   change ContDiffAt ℝ ∞ _ x
   rw [hcoord]
-  exact ((contDiff_euclideanNormSq.contDiffAt.of_le (by simp)).rpow_const_of_ne
+  exact (((contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).contDiffAt.of_le (by simp)).rpow_const_of_ne
     (euclideanNormSq_ne_zero hx0)).smul
     ((hu.cliffordSmoothAt hU (inversionMap_ne_zero hx0)).comp x (contDiffAt_inversionMap hx0))
 
@@ -229,7 +229,7 @@ theorem cliffordSmoothOn_cliffordOuterSphericalHarmonic (k : ℕ) (P : CliffordP
     simp [cliffordOuterSphericalHarmonic, cliffordCoordinates_apply, map_smul]
   change ContDiffAt ℝ ∞ _ x
   rw [hcoord]
-  exact ((contDiff_euclideanNormSq.contDiffAt.of_le (by simp)).rpow_const_of_ne
+  exact (((contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).contDiffAt.of_le (by simp)).rpow_const_of_ne
     (euclideanNormSq_ne_zero hx)).smul ((cliffordPolynomialRealize_smooth P).cliffordSmoothAt x)
 
 /-- `|x|^{2−n−2k} P` is positively homogeneous of degree `2 − n − k` for `P` homogeneous of
