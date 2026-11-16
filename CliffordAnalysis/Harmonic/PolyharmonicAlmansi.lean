@@ -105,10 +105,6 @@ theorem ι_mul_ι_eq (y : EuclideanPoint n) :
   refine Finset.sum_congr rfl fun i _ => ?_
   simp [smul_eq_mul, sq]
 
-theorem ι_pow_two_mul_eq_algebraMap (y : EuclideanPoint n) (i : ℕ) :
-    ιₙ y ^ (2 * i) = algebraMap ℝ _ ((-euclideanNormSq y) ^ i) := by
-  rw [pow_mul, sq, ι_mul_ι_eq, ← map_pow]
-
 /-- `x^{2i} g + x^{2i+1} h = (−|x|²)ⁱ (g + x h)`. -/
 theorem posPow_two_mul_add (i : ℕ) (g h : EuclideanPoint n → EuclideanCliffordAlgebra n)
     (y : EuclideanPoint n) :

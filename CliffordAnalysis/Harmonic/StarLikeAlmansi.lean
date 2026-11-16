@@ -251,6 +251,19 @@ theorem rayIntegral_const_smul (c : ℝ) (p : ℕ) (f : EuclideanPoint n → Euc
   simp only [cliffordCoordinates_apply, map_smul]
   exact smul_comm _ _ _
 
+/-- `J_p` commutes with the pointwise real-linear maps. -/
+theorem rayIntegral_comp_linearMap (hΩ : StarConvex ℝ 0 Ω)
+    (L : EuclideanCliffordAlgebra n →ₗ[ℝ] EuclideanCliffordAlgebra n)
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hf : ContinuousOn (cliffordCoordinates f) Ω) (p : ℕ) {x : EuclideanPoint n} (hx : x ∈ Ω) :
+    rayIntegral p (fun y => L (f y)) x = L (rayIntegral p f x) := by
+  apply (euclideanCliffordCoordinateEquiv n).injective
+  rw [← cliffordCoordinates_apply, cliffordCoordinates_rayIntegral, cliffordCoordinates_comp_linearMap]
+  have h := (cliffordCoordinateMap L).integral_comp_comm (integrable_rayIntegrand hΩ hf p hx)
+  simp only [map_smul] at h
+  rw [h, ← cliffordCoordinates_rayIntegral]
+  simp [cliffordCoordinateMap, cliffordCoordinates_apply]
+
 /-- `J_p` commutes with left multiplications. -/
 theorem rayIntegral_sum_clifford_smul (hΩ : StarConvex ℝ 0 Ω) {ι : Type*} (t : Finset ι)
     (a : ι → EuclideanCliffordAlgebra n) {g : ι → EuclideanPoint n → EuclideanCliffordAlgebra n}

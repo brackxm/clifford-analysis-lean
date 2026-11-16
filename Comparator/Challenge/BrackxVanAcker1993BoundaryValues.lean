@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Hardy.DiracEigenHardyModule
+public import CliffordAnalysis.Hardy.DiracEigenSzego
 
 /-!
 # The comparator challenge: [BVAbv]
@@ -19,7 +19,11 @@ public section
 
 open Filter Topology
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Comparator.BVAbv
+
+open ClassicalAnalysis
 
 variable {m : ℕ}
 
@@ -63,5 +67,54 @@ theorem theorem_2_3_i (hm : 2 ≤ m) (μ : ℝ) :
         ∀ t, euclideanNormSq t < 1 →
           Tendsto (fun r => 𝔈 m (ballSphereInner (fun x => K x t) f r)) (𝓝[<] 1)
             (𝓝 (𝔈 m (f t))) := sorry
+
+/-- **[BVAbv, Theorem 2.3 (ii)], p. 5**: the reproducing kernel of `H²_λ(B_m(1))` is explicitly
+given by `K_λ(rω′, ω) = (r^{1−m/2}/A_{m−1}) ∑_k [J_{k+m/2−1}(λ) − ω J_{k+m/2}(λ)]
+[C_k^{m/2}(t) + ω ω′ C_{k−1}^{m/2}(t)] [J_{k+m/2−1}(λr) + ω′ J_{k+m/2}(λr)] /
+(|J_{k+m/2−1}(λ)|² + |J_{k+m/2}(λ)|²)`, `t = ⟨ω, ω′⟩`; here `m = n + 1`. -/
+theorem theorem_2_3_ii {n : ℕ} (hn : 2 ≤ n) {μ : ℝ} (hμ : 0 < μ) :
+    ∃ K : ℝ → unitSphere (n + 1) → unitSphere (n + 1) → EuclideanCliffordAlgebra (n + 1),
+      (∀ r ∈ Set.Ioo (0 : ℝ) 1, ∀ w ω : unitSphere (n + 1), HasSum (fun k =>
+        𝔈 (n + 1) ((r ^ ((1 - (n : ℝ)) / 2) / ((sphereMeasure (n + 1)).real Set.univ *
+          (besselJ (besselOrder n k) μ ^ 2 + besselJ (besselOrder n k + 1) μ ^ 2))) •
+          ((besselJ (besselOrder n k) μ • (1 : EuclideanCliffordAlgebra (n + 1)) -
+              besselJ (besselOrder n k + 1) μ •
+                CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                  (euclideanSpaceEquiv (n + 1) ω)) *
+            ((gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1) k).eval
+                (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w) •
+                (1 : EuclideanCliffordAlgebra (n + 1)) +
+              (if k = 0 then 0 else (gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1)
+                (k - 1)).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w)) •
+                (CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                  (euclideanSpaceEquiv (n + 1) ω) *
+                  CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                    (euclideanSpaceEquiv (n + 1) w))) *
+            (besselJ (besselOrder n k) (μ * r) • (1 : EuclideanCliffordAlgebra (n + 1)) +
+              besselJ (besselOrder n k + 1) (μ * r) •
+                CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                  (euclideanSpaceEquiv (n + 1) w)))))
+        (𝔈 (n + 1) (K r w ω))) ∧
+      ∀ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1), IsDiracEigenHardy μ f →
+        ∀ F : CliffordSphereL2 (n + 1), Tendsto (hardySlice f) (𝓝[<] 1) (𝓝 F) →
+          ∀ r ∈ Set.Ioo (0 : ℝ) 1, ∀ w : unitSphere (n + 1),
+            f (r • euclideanSpaceEquiv (n + 1) w) =
+              sphereIntegral fun ω => cliffordConj (K r w ω) * sphereL2Clifford F ω := sorry
+
+/-- **[BVAbv, Remark after Theorem 2.3], p. 6**: taking the limit `λ → 0` in `K_λ` one recovers the
+classical Szegő kernel `(1/A_{m−1}) ∑_k r^k (C_k^{m/2}(t) + ω ω′ C_{k−1}^{m/2}(t))`; here
+`m = n + 1`. -/
+theorem remark_2_3 {n : ℕ} (hn : 2 ≤ n) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
+    (w ω : unitSphere (n + 1)) :
+    Tendsto (fun μ => 𝔈 (n + 1) (diracEigenSzegoKernel μ r w ω)) (𝓝 0)
+      (𝓝 (∑' k, 𝔈 (n + 1) ((r ^ k * ((sphereMeasure (n + 1)).real Set.univ)⁻¹) •
+        ((gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1) k).eval
+            (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w) •
+            (1 : EuclideanCliffordAlgebra (n + 1)) +
+          (if k = 0 then 0 else (gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1)
+            (k - 1)).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w)) •
+            (CliffordAlgebra.ι (euclideanQuadraticForm (n + 1)) (euclideanSpaceEquiv (n + 1) ω) *
+              CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                (euclideanSpaceEquiv (n + 1) w)))))) := sorry
 
 end CliffordAnalysis.Comparator.BVAbv

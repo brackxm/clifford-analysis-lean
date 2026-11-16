@@ -340,6 +340,27 @@ theorem sphereRestrictL2_ofClifford_mem (a : EuclideanCliffordAlgebra n) :
   ⟨_, (mem_homogeneousMonogenicSubmodule _).2
     ⟨CliffordPolynomial.ofClifford_mem_degree_zero a, polynomialDirac_ofClifford a⟩, rfl⟩
 
+/-- The constant function `1` on the sphere is not `0` in `L²`, `n ≥ 1`. -/
+theorem sphereRestrictL2_one_ne_zero (hn : 1 ≤ n) :
+    sphereRestrictL2 n (CliffordPolynomial.ofClifford 1) ≠ 0 := by
+  intro h
+  have h' := sphereRestrict_eq_of_sphereRestrictL2_eq
+    (P := CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra n)) (Q := 0)
+    (by rw [h, map_zero])
+  rw [map_zero] at h'
+  have h0 := eq_zero_of_sphereRestrict_eq_zero (by omega)
+    (CliffordPolynomial.ofClifford_mem_degree_zero 1) h'
+  have h1 := congrFun (congrArg (cliffordPolynomialRealize n) h0) 0
+  simp [CliffordPolynomial.ofClifford, cliffordPolynomialRealize_tmul] at h1
+
+/-- The unit normal `ω = ζ · 1` lies in the piece `ω M₀`. -/
+theorem spherePositionL2_one_mem :
+    spherePositionL2 n (sphereRestrictL2 n (CliffordPolynomial.ofClifford 1)) ∈
+      sphericalDiracPiece n (.inr 0) := by
+  change _ ∈ sphericalMonogenicPositionL2 n 0
+  rw [← map_spherePositionL2_sphericalMonogenicL2]
+  exact ⟨_, sphereRestrictL2_ofClifford_mem 1, rfl⟩
+
 /-- **[BDeS09, §4, pp. 6, 9]**: the constant `1` lies in `H₂⁺`, `H[1] = C⁺[1] = 1`, `C⁻[1] = 0`; the
 normal `ζ` lies in `H₂⁻`, `C⁺[−ζ] = 0`, `C⁻[−ζ] = ζ` and `H[−ζ] = ζ`. -/
 theorem sphereHilbert_one_normal {one : CliffordSphereL2 n}

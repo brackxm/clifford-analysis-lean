@@ -122,6 +122,30 @@ theorem polynomialDirac_polynomialPositionPower_even
 def positionPowerDiracConstant (n k t : ℕ) : ℝ :=
   if Even t then t else (t : ℝ) + 2 * k + n - 1
 
+/-- **The eigenvalues of `∂ D₊ + D₊ ∂`**: `C(s + 1) + C(s) = 2(s + k) + n`. -/
+theorem positionPowerDiracConstant_succ_add (k s : ℕ) :
+    positionPowerDiracConstant n k (s + 1) + positionPowerDiracConstant n k s =
+      2 * (s + k : ℝ) + n := by
+  unfold positionPowerDiracConstant
+  by_cases hs : Even s <;> simp only [hs, Nat.even_add_one, not_true_eq_false,
+    not_false_eq_true, ↓reduceIte] <;> push_cast <;> ring
+
+/-- **The eigenvalues of `∂ D₊ − D₊ ∂`**: `C(s + 1) − C(s)` is `n + 2k` for even `s` and
+`2 − n − 2k` for odd `s`. -/
+theorem positionPowerDiracConstant_succ_sub (k s : ℕ) :
+    positionPowerDiracConstant n k (s + 1) - positionPowerDiracConstant n k s =
+      if Even s then (n : ℝ) + 2 * k else 2 - n - 2 * k := by
+  unfold positionPowerDiracConstant
+  by_cases hs : Even s <;> simp only [hs, Nat.even_add_one, not_true_eq_false,
+    not_false_eq_true, ↓reduceIte] <;> push_cast <;> ring
+
+/-- `C(s + 2) = C(s) + 2`. -/
+theorem positionPowerDiracConstant_add_two (k s : ℕ) :
+    positionPowerDiracConstant n k (s + 2) = positionPowerDiracConstant n k s + 2 := by
+  unfold positionPowerDiracConstant
+  by_cases hs : Even s <;> simp only [hs, Nat.even_add, even_two, iff_true, ↓reduceIte] <;>
+    push_cast <;> ring
+
 /-- `D(x^{t+1} M) = −κ(t+1) x^t M`, both parities at once. -/
 theorem polynomialDirac_polynomialPositionPower_succ
     {k : ℕ} {M : CliffordPolynomial n} (hM : M ∈ homogeneousCliffordSubmodule n k)

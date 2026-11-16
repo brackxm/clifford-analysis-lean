@@ -61,11 +61,6 @@ variable {n : ℕ}
 
 /-! ## The unit vector `ω` as a unitary Clifford number -/
 
-/-- The coordinates of a point of the sphere have squares summing to one. -/
-theorem sum_sq_euclideanSpaceEquiv (u : unitSphere n) :
-    ∑ k, euclideanSpaceEquiv n u.1 k ^ 2 = 1 :=
-  sum_sq_of_mem_unitSphere u.2
-
 /-- **A point `ω` of the sphere is a unitary Clifford number**: `ω̄ ω = ω ω̄ = −ω² = 1`. -/
 def spherePointUnitary (u : unitSphere n) : unitary (EuclideanCliffordAlgebra n) :=
   ⟨CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n u.1), Unitary.mem_iff.2

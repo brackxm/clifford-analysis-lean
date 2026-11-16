@@ -30,8 +30,7 @@ constants.
   `exists_formDerivDoublePrime_eq_on` — **Theorem 4.2 on `Ω`**;
   `exists_isMonogenicForm_sub_formDeriv_of_closed_on`, `exists_isMonogenicForm_formDeriv_eq_on` —
   **Theorem 4.4 on `Ω`**, onto and one-to-one, for both `M` and `M̃`.
-* `rayIntegral_eqOn_of_eqOn`, `smoothOnRayIntegral`, `smoothOnCoordMul`,
-  `CliffordSmoothOn.coord_smul` — the ray integral `J_p` and `f ↦ x_i f` on `C^∞(Ω; Cl_{0,m})`,
+* `rayIntegral_eqOn_of_eqOn`, `smoothOnRayIntegral`, `smoothOnCoordMul` — the ray integral `J_p` and `f ↦ x_i f` on `C^∞(Ω; Cl_{0,m})`,
   `Ω` star-shaped about `0`.
 * `smoothPartialOn_smoothOnCoordMul`, `formContractWith_formDeriv_add_eq_on` — **Cartan's formula
   on `Ω`**, `ι_X d + d ι_X = E + k`; `smoothPartialOn_smoothOnRayIntegral`,
@@ -171,16 +170,6 @@ theorem smoothOnRayIntegral_mk (hΩo : IsOpen Ω) (hΩs : StarConvex ℝ 0 Ω) (
     smoothOnRayIntegral hΩo hΩs p (Submodule.Quotient.mk f) =
       Submodule.Quotient.mk ⟨rayIntegral p f, CliffordSmoothOn.rayIntegral hΩo hΩs (Ω := Ω) f.2 p⟩ :=
   rfl
-
-theorem CliffordSmoothOn.coord_smul (i : Fin (n + 1))
-    {g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} (hg : CliffordSmoothOn g Ω) :
-    CliffordSmoothOn (fun y => y i • g y) Ω := by
-  rw [cliffordSmoothOn_iff] at hg ⊢
-  have h : cliffordCoordinates (fun y => y i • g y) = fun y => y i • cliffordCoordinates g y := by
-    funext y
-    simp [cliffordCoordinates_apply, map_smul]
-  rw [h]
-  exact (contDiff_apply ℝ (fun _ => ℝ) i).contDiffOn.smul hg
 
 /-- The class of `x_i f`. -/
 def smoothOnCoordMulFun (i : Fin (n + 1)) (u : SmoothFunctionsOn Ω) : SmoothFunctionsOn Ω :=

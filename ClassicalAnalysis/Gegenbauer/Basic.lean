@@ -31,7 +31,8 @@ by the three-term recurrence [DLMF, (18.9.1) and Table 18.9.1]
   `(−1)^j (μ)_{i+j} 2^i / (j! i!)` and all others vanish (`coeff_gegenbauerPolynomial`), hence
   the explicit sum [DLMF, (18.5.10)]
   `C_k^μ(t) = ∑_{j ≤ k/2} (−1)^j (μ)_{k−j} / (j! (k−2j)!) (2t)^{k−2j}`
-  (`gegenbauerPolynomial_eq_sum`), `(μ)_n` being mathlib's `ascPochhammer`;
+  (`gegenbauerPolynomial_eq_sum`; evaluated, `gegenbauerPolynomial_eval_eq_sum` with the
+  coefficients `gegenbauerTermCoeff`), `(μ)_n` being mathlib's `ascPochhammer`;
 * degree at most `k`, leading coefficient `2^k (μ)_k / k!` [DLMF, Table 18.3.1], and degree
   exactly `k` when `(μ)_k ≠ 0`, e.g. for `μ > 0` (`natDegree_gegenbauerPolynomial`);
 * the parity `C_k^μ(−t) = (−1)^k C_k^μ(t)` [DLMF, Table 18.6.1];
@@ -267,6 +268,22 @@ theorem gegenbauerPolynomial_eq_sum (μ : ℝ) (k : ℕ) :
     rw [ite_eq_right]
     intro hil
     exact h ⟨by omega, ⟨l, by omega⟩⟩
+
+/-- The coefficient of `t^{n−2i}` in `C_n^μ(t)`: `(−1)^i (μ)_{n−i} 2^{n−2i} / (i! (n − 2i)!)`. -/
+def gegenbauerTermCoeff (μ : ℝ) (n i : ℕ) : ℝ :=
+  (-1) ^ i * (ascPochhammer ℝ (n - i)).eval μ /
+    ((i.factorial : ℝ) * ((n - 2 * i).factorial : ℝ)) * 2 ^ (n - 2 * i)
+
+/-- `C_n^μ(t) = ∑_{i ≤ n/2} c_{n,i} t^{n−2i}` [DLMF, (18.5.10)]. -/
+theorem gegenbauerPolynomial_eval_eq_sum (μ t : ℝ) (n : ℕ) :
+    (gegenbauerPolynomial μ n).eval t =
+      ∑ i ∈ Finset.range (n / 2 + 1), gegenbauerTermCoeff μ n i * t ^ (n - 2 * i) := by
+  rw [gegenbauerPolynomial_eq_sum, eval_finsetSum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X,
+    gegenbauerTermCoeff]
+  rw [mul_pow]
+  ring
 
 /-- **The leading coefficient** [DLMF, Table 18.3.1]: the coefficient of `t^k` in `C_k^μ` is
 `2^k (μ)_k / k!`. -/

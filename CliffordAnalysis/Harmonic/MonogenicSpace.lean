@@ -192,16 +192,6 @@ theorem cliffordExtension_zero {Ω : Set 𝔼} :
   unfold cliffordExtension
   split_ifs <;> simp
 
-/-- `D (c f) = c D f` at a point where the coordinates are differentiable. -/
-theorem smoothDirac_const_smul_apply {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
-    {x : EuclideanPoint n} (hf : DifferentiableAt ℝ (cliffordCoordinates f) x) (c : ℝ) :
-    smoothDirac (fun y => c • f y) x = c • smoothDirac f x := by
-  simp only [smoothDirac, Finset.smul_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [show (fun y => c • f y) = fun y => (c • LinearMap.id : EuclideanCliffordAlgebra n →ₗ[ℝ] _) (f y)
-    from rfl, smoothPartial_comp_linearMap_apply i _ hf]
-  simp
-
 /-- **The monogenic functions on an open `Ω` form a closed subspace** of the functions on `Ω`
 (`isClosed_monogenicFunctions`), complete (`completeSpace_monogenicFunctions`) and Hausdorff. -/
 def monogenicSubmodule {Ω : Set 𝔼} (hΩ : IsOpen Ω) : Submodule ℝ (CliffordFunctionsOn Ω) where

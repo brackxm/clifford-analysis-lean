@@ -113,74 +113,59 @@ theorem fischerInner_eq_sum
   ring
 
 
+/-- The weight is `ClassicalAnalysis.fischerFactorial`, cast to `ℝ`. -/
+theorem fischerWeight_eq_fischerFactorial {n : ℕ} (α : Fin n →₀ ℕ) :
+    fischerWeight α = (ClassicalAnalysis.fischerFactorial α : ℝ) := by
+  simp [fischerWeight, ClassicalAnalysis.fischerFactorial, Finsupp.prod]
+
+/-- **The real Fischer form is `ClassicalAnalysis.bilinFischer` over `ℝ`**, the real case of the
+field-generic form of `ClassicalAnalysis/FischerForm.lean`; the lemmas below are read off it. -/
+theorem fischerInner_eq_bilinFischer {n : ℕ} (p q : MvPolynomial (Fin n) ℝ) :
+    fischerInner p q = ClassicalAnalysis.bilinFischer p q := by
+  simp [fischerInner, ClassicalAnalysis.bilinFischer, ClassicalAnalysis.weightedFischer,
+    fischerWeight_eq_fischerFactorial]
+
 /-! ### Bilinearity, symmetry, definiteness -/
 
 /-- The form is symmetric: both sides are the same sum over the union of the supports. -/
 theorem fischerInner_comm {n : ℕ} (p q : MvPolynomial (Fin n) ℝ) :
     fischerInner p q = fischerInner q p := by
-  classical
-  rw [fischerInner_eq_sum (s := p.support ∪ q.support) Finset.subset_union_left,
-    fischerInner_eq_sum (s := p.support ∪ q.support) Finset.subset_union_right]
-  exact Finset.sum_congr rfl fun α _ => by ring
+  rw [fischerInner_eq_bilinFischer, fischerInner_eq_bilinFischer,
+    ClassicalAnalysis.bilinFischer_comm]
 
 /-- Additivity in the left argument. -/
 theorem fischerInner_add_left {n : ℕ} (p₁ p₂ q : MvPolynomial (Fin n) ℝ) :
     fischerInner (p₁ + p₂) q = fischerInner p₁ q + fischerInner p₂ q := by
-  classical
-  have h₁ : p₁.support ⊆ p₁.support ∪ p₂.support := Finset.subset_union_left
-  have h₂ : p₂.support ⊆ p₁.support ∪ p₂.support := Finset.subset_union_right
-  have hsum : (p₁ + p₂).support ⊆ p₁.support ∪ p₂.support := MvPolynomial.support_add
-  rw [fischerInner_eq_sum hsum, fischerInner_eq_sum h₁, fischerInner_eq_sum h₂,
-    ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun α _ => ?_
-  have hadd : (p₁ + p₂).coeff α = p₁.coeff α + p₂.coeff α := by simp
-  rw [hadd]
-  ring
+  simp only [fischerInner_eq_bilinFischer, ClassicalAnalysis.bilinFischer_add_left]
 
 /-- Additivity in the right argument. -/
 theorem fischerInner_add_right {n : ℕ} (p q₁ q₂ : MvPolynomial (Fin n) ℝ) :
     fischerInner p (q₁ + q₂) = fischerInner p q₁ + fischerInner p q₂ := by
-  rw [fischerInner_comm, fischerInner_add_left, fischerInner_comm p q₁, fischerInner_comm p q₂]
+  simp only [fischerInner_eq_bilinFischer, ClassicalAnalysis.bilinFischer_add_right]
 
 /-- The form vanishes when either argument does. -/
 @[simp]
 theorem fischerInner_zero_right {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
     fischerInner p 0 = 0 := by
-  simp [fischerInner]
+  rw [fischerInner_eq_bilinFischer, ClassicalAnalysis.bilinFischer_zero_right]
 
 /-- The form vanishes when the left argument does; true by `rfl`, the support being empty. -/
 @[simp]
 theorem fischerInner_zero_left {n : ℕ} (q : MvPolynomial (Fin n) ℝ) :
     fischerInner 0 q = 0 := by
-  simp [fischerInner]
+  rw [fischerInner_eq_bilinFischer, ClassicalAnalysis.bilinFischer_zero_left]
 
 /-- The form is nonnegative on the diagonal: each term is a positive weight times a square. -/
 theorem fischerInner_self_nonneg {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
     0 ≤ fischerInner p p := by
-  refine Finset.sum_nonneg fun α _ => ?_
-  rw [mul_assoc]
-  exact mul_nonneg (fischerWeight_pos α).le (mul_self_nonneg _)
+  simpa [fischerInner_eq_bilinFischer, ← ClassicalAnalysis.hermFischer_eq_bilinFischer, ClassicalAnalysis.hermFischer_self_eq_ofReal] using
+    ClassicalAnalysis.hermFischer_self_nonneg p
 
 /-- **The form is positive definite.** -/
 theorem fischerInner_self_eq_zero_iff {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
     fischerInner p p = 0 ↔ p = 0 := by
-  classical
-  constructor
-  · intro h
-    by_contra hp
-    obtain ⟨α, hα⟩ := MvPolynomial.ne_zero_iff.mp hp
-    have hmem : α ∈ p.support := MvPolynomial.mem_support_iff.mpr hα
-    have hterms : ∀ β ∈ p.support, 0 ≤ fischerWeight β * p.coeff β * p.coeff β := by
-      intro β _
-      rw [mul_assoc]
-      exact mul_nonneg (fischerWeight_pos β).le (mul_self_nonneg _)
-    have hzero := (Finset.sum_eq_zero_iff_of_nonneg hterms).mp h α hmem
-    rw [mul_assoc] at hzero
-    rcases mul_eq_zero.mp hzero with hw | hc
-    · exact fischerWeight_ne_zero α hw
-    · exact hα (mul_self_eq_zero.mp hc)
-  · rintro rfl
-    simp
+  rw [fischerInner_eq_bilinFischer, ← ClassicalAnalysis.hermFischer_eq_bilinFischer,
+    ClassicalAnalysis.hermFischer_self_eq_zero_iff]
 
 /-! ### Adjointness -/
 
@@ -191,23 +176,16 @@ theorem fischerInner_mul_X
     {n : ℕ} (i : Fin n) (p q : MvPolynomial (Fin n) ℝ) :
     fischerInner (p * MvPolynomial.X i) q =
       fischerInner p (MvPolynomial.pderiv i q) := by
-  classical
-  rw [fischerInner_eq_sum (s := p.support.map (addRightEmbedding (Finsupp.single i 1)))
-      (le_of_eq (MvPolynomial.support_mul_X i p)),
-    fischerInner_eq_sum (s := p.support) (le_refl _),
-    Finset.sum_map]
-  refine Finset.sum_congr rfl fun β _ => ?_
-  have hemb : (addRightEmbedding (Finsupp.single i 1)) β = β + Finsupp.single i 1 := rfl
-  rw [hemb, MvPolynomial.coeff_mul_X β i p, fischerWeight_add_single,
-    MvPolynomial.coeff_pderiv]
-  ring
+  rw [mul_comm, fischerInner_eq_bilinFischer, fischerInner_eq_bilinFischer]
+  exact ClassicalAnalysis.weightedFischer_X_mul _ i p q
 
 /-- Multiplication by `Xᵢ` on the other side, by commutativity. -/
 theorem fischerInner_X_mul
     {n : ℕ} (i : Fin n) (p q : MvPolynomial (Fin n) ℝ) :
     fischerInner (MvPolynomial.X i * p) q =
       fischerInner p (MvPolynomial.pderiv i q) := by
-  rw [mul_comm, fischerInner_mul_X]
+  rw [fischerInner_eq_bilinFischer, fischerInner_eq_bilinFischer]
+  exact ClassicalAnalysis.weightedFischer_X_mul _ i p q
 
 
 /-! ### Scalar multiplication and finite sums -/
@@ -216,19 +194,13 @@ theorem fischerInner_X_mul
 theorem fischerInner_smul_left
     {n : ℕ} (c : ℝ) (p q : MvPolynomial (Fin n) ℝ) :
     fischerInner (c • p) q = c * fischerInner p q := by
-  classical
-  rw [fischerInner_eq_sum (s := p.support) MvPolynomial.support_smul,
-    fischerInner_eq_sum (s := p.support) (le_refl _), Finset.mul_sum]
-  refine Finset.sum_congr rfl fun α _ => ?_
-  have hc : (c • p).coeff α = c * p.coeff α := by simp
-  rw [hc]
-  ring
+  simp only [fischerInner_eq_bilinFischer, ClassicalAnalysis.bilinFischer_smul_left]
 
 /-- Homogeneity in the right argument. -/
 theorem fischerInner_smul_right
     {n : ℕ} (c : ℝ) (p q : MvPolynomial (Fin n) ℝ) :
     fischerInner p (c • q) = c * fischerInner p q := by
-  rw [fischerInner_comm, fischerInner_smul_left, fischerInner_comm q p]
+  simp only [fischerInner_eq_bilinFischer, ClassicalAnalysis.bilinFischer_smul_right]
 
 /-- The Fischer form as a bundled bilinear map.  Together with `fischerInner_self_eq_zero_iff`
 and `fischerInner_self_nonneg` this exhibits a positive definite symmetric bilinear form; no
@@ -250,18 +222,14 @@ theorem fischerInner_sum_left
     {n : ℕ} {ι : Type*} (s : Finset ι) (f : ι → MvPolynomial (Fin n) ℝ)
     (q : MvPolynomial (Fin n) ℝ) :
     fischerInner (∑ i ∈ s, f i) q = ∑ i ∈ s, fischerInner (f i) q := by
-  classical
-  refine Finset.induction_on s (by simp) ?_
-  intro i s hi ih
-  rw [Finset.sum_insert hi, fischerInner_add_left, ih, Finset.sum_insert hi]
+  simp only [fischerInner_eq_bilinFischer, ClassicalAnalysis.bilinFischer_sum_left]
 
 /-- The form distributes over a finite sum in the right argument. -/
 theorem fischerInner_sum_right
     {n : ℕ} {ι : Type*} (s : Finset ι) (p : MvPolynomial (Fin n) ℝ)
     (f : ι → MvPolynomial (Fin n) ℝ) :
     fischerInner p (∑ i ∈ s, f i) = ∑ i ∈ s, fischerInner p (f i) := by
-  rw [fischerInner_comm, fischerInner_sum_left]
-  exact Finset.sum_congr rfl fun i _ => fischerInner_comm _ _
+  simp only [fischerInner_eq_bilinFischer, ClassicalAnalysis.bilinFischer_sum_right]
 
 /-! ### Multiplication by `|x|²` is adjoint to the Laplacian -/
 
@@ -270,12 +238,9 @@ and `∂ᵢ` over the `n` coordinates, applied twice in each coordinate. -/
 theorem fischerInner_scalarRadiusSquared_mul
     {n : ℕ} (p q : MvPolynomial (Fin n) ℝ) :
     fischerInner (scalarRadiusSquared n * p) q = fischerInner p (scalarLaplacian q) := by
-  have hleft : scalarRadiusSquared n * p
-      = ∑ i : Fin n, MvPolynomial.X i * (MvPolynomial.X i * p) := by
-    rw [scalarRadiusSquared, Finset.sum_mul]
-    exact Finset.sum_congr rfl fun i _ => by ring
-  rw [hleft, fischerInner_sum_left, scalarLaplacian_apply, fischerInner_sum_right]
-  exact Finset.sum_congr rfl fun i _ => by rw [fischerInner_X_mul, fischerInner_X_mul]
+  rw [fischerInner_eq_bilinFischer, fischerInner_eq_bilinFischer,
+    scalarRadiusSquared_eq_polyRadiusSq, scalarLaplacian_eq_polyLaplacian]
+  exact ClassicalAnalysis.bilinFischer_polyRadiusSq_mul p q
 
 /-- **Harmonic polynomials are Fischer-orthogonal to the radial multiples.**  This is the
 orthogonality the Fischer decomposition `P_d = H_d ⊕ |x|²P_{d-2}` is named for: the two summands

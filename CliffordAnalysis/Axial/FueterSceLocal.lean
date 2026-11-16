@@ -210,6 +210,26 @@ theorem smoothCKLaplacian_congr_of_eventuallyEq (h : F =ᶠ[𝓝 p] G) :
     smoothCKTimeDerivative_congr_of_eventuallyEq (smoothCKTimeDerivative_eventuallyEq h),
     smoothLaplacian_congr_of_eventuallyEq (slice_eventuallyEq h)]
 
+/-- `∂₀` anticommutes with the reflection `(x₀, x) ↦ (−x₀, x)`. -/
+theorem smoothCKTimeDerivative_comp_neg
+    (F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n) (p : ℝ × EuclideanPoint n) :
+    smoothCKTimeDerivative (fun q => F (-q.1, q.2)) p =
+      -smoothCKTimeDerivative F (-p.1, p.2) := by
+  simp only [smoothCKTimeDerivative]
+  rw [← map_neg]
+  congr 1
+  funext s
+  rw [Pi.neg_apply]
+  exact deriv_comp_neg (f := fun t => euclideanCliffordCoordinateEquiv n (F (t, p.2)) s) p.1
+
+/-- The reflection `(x₀, x) ↦ (−x₀, x)` keeps differentiability. -/
+theorem differentiableAt_reflect {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {p : ℝ × EuclideanPoint n} (hF : DifferentiableAt ℝ (ckCoordinates F) (-p.1, p.2)) :
+    DifferentiableAt ℝ (ckCoordinates fun q => F (-q.1, q.2)) p := by
+  have h1 : DifferentiableAt ℝ (fun q : ℝ × EuclideanPoint n => ((-q.1, q.2) : ℝ × EuclideanPoint n))
+      p := (differentiableAt_fst.neg).prodMk differentiableAt_snd
+  exact DifferentiableAt.comp (g := ckCoordinates F) p hF h1
+
 end Locality
 
 /-! ### Coefficients smooth on an open set -/

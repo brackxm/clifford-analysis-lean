@@ -29,7 +29,8 @@ square root of the maximum, so `k a² > K b²` there, against the vanishing deri
   `a' = φ/R^{m+1} − (m + 1) a/R`.
 * `mul_eq_of_pow_mul_eq_integral` — `R^{m+1} a(R) = ∫₀^R ρ^m g` gives `(m + 1) a(0) = g(0)`.
 * `exists_tendsto_of_pow_mul_eq_integral` — with `φ` bounded, `a` has a limit at `1⁻`.
-* `hasDerivAt_sq_add_sq` — `(a² + b²)' = (2/R)(k a² − K b²)`.
+* `hasDerivAt_of_radial_integral` — the system `a′ = (k/R) a + μ b`, `b′ = −(K/R) b − μ a`;
+  `hasDerivAt_sq_add_sq` — `(a² + b²)' = (2/R)(k a² − K b²)`.
 * `monotoneOn_sq_add_sq` — the energy is nondecreasing on `[0, 1)`.
 * `monotoneOn_exp_mul_sq_add_sq` — for every `k ≤ K`, `e^{4KR}(a² + b²)` is nondecreasing on
   `[1/2, 1)`.
@@ -176,6 +177,33 @@ theorem exists_tendsto_of_pow_mul_eq_integral {a φ : ℝ → ℝ} {m : ℕ} (h�
   filter_upwards [Ioo_mem_nhdsLT zero_lt_one] with R hR
   rw [← h R hR, mul_div_cancel_left₀ _ (pow_ne_zero _ hR.1.ne')]
 
+/-- **The system from the two integral identities**: `a′ = (k/R) a + μ b`,
+`b′ = −(K/R) b − μ a` on `(0, 1)`. -/
+theorem hasDerivAt_of_radial_integral {a b : ℝ → ℝ} {μ : ℝ} {k K : ℕ}
+    (ha : ContinuousOn a (Ico 0 1)) (hb : ContinuousOn b (Ico 0 1))
+    (h1 : ∀ R ∈ Ioo (0 : ℝ) 1, R ^ (K + 1) * a R =
+      ∫ ρ in (0 : ℝ)..R, ((K + k + 1 : ℝ) * (ρ ^ K * a ρ) + μ * (ρ ^ (K + 1) * b ρ)))
+    (h2 : ∀ R ∈ Ioo (0 : ℝ) 1, R ^ (K + 2) * b R =
+      ∫ ρ in (0 : ℝ)..R, (2 * (ρ ^ (K + 1) * b ρ) - μ * (ρ ^ (K + 2) * a ρ)))
+    {R : ℝ} (hR : R ∈ Ioo (0 : ℝ) 1) :
+    HasDerivAt a (k / R * a R + μ * b R) R ∧ HasDerivAt b (-(K / R * b R) - μ * a R) R := by
+  have hφ1 : ContinuousOn (fun ρ => (K + k + 1 : ℝ) * (ρ ^ K * a ρ) + μ * (ρ ^ (K + 1) * b ρ))
+      (Ico 0 1) :=
+    (continuousOn_const.mul ((continuousOn_pow K).mul ha)).add
+      (continuousOn_const.mul ((continuousOn_pow (K + 1)).mul hb))
+  have hφ2 : ContinuousOn (fun ρ => 2 * (ρ ^ (K + 1) * b ρ) - μ * (ρ ^ (K + 2) * a ρ))
+      (Ico 0 1) :=
+    (continuousOn_const.mul ((continuousOn_pow (K + 1)).mul hb)).sub
+      (continuousOn_const.mul ((continuousOn_pow (K + 2)).mul ha))
+  have hR0 : R ≠ 0 := hR.1.ne'
+  refine ⟨(hasDerivAt_of_pow_mul_eq_integral hφ1 h1 hR).congr_deriv ?_,
+    (hasDerivAt_of_pow_mul_eq_integral (m := K + 1) hφ2 h2 hR).congr_deriv ?_⟩
+  · field_simp
+    ring
+  · push_cast
+    field_simp
+    ring
+
 /-- **The derivative of the energy**: under the two integral identities,
 `(a² + b²)' = (2/R)(k a² − K b²)` on `(0, 1)`, from `a' = (k/R) a + μ b` and
 `b' = −(K/R) b − μ a`. -/
@@ -187,25 +215,10 @@ theorem hasDerivAt_sq_add_sq {a b : ℝ → ℝ} {μ : ℝ} {k K : ℕ} (ha : Co
       ∫ ρ in (0 : ℝ)..R, (2 * (ρ ^ (K + 1) * b ρ) - μ * (ρ ^ (K + 2) * a ρ))) :
     ∀ R ∈ Ioo (0 : ℝ) 1, HasDerivAt (fun r => a r ^ 2 + b r ^ 2)
       (2 * (k * a R ^ 2 - K * b R ^ 2) / R) R := by
-  have hφ1 : ContinuousOn (fun ρ => (K + k + 1 : ℝ) * (ρ ^ K * a ρ) + μ * (ρ ^ (K + 1) * b ρ))
-      (Ico 0 1) :=
-    (continuousOn_const.mul ((continuousOn_pow K).mul ha)).add
-      (continuousOn_const.mul ((continuousOn_pow (K + 1)).mul hb))
-  have hφ2 : ContinuousOn (fun ρ => 2 * (ρ ^ (K + 1) * b ρ) - μ * (ρ ^ (K + 2) * a ρ))
-      (Ico 0 1) :=
-    (continuousOn_const.mul ((continuousOn_pow (K + 1)).mul hb)).sub
-      (continuousOn_const.mul ((continuousOn_pow (K + 2)).mul ha))
-  have hda : ∀ R ∈ Ioo (0 : ℝ) 1, HasDerivAt a (k / R * a R + μ * b R) R := fun R hR => by
-    refine (hasDerivAt_of_pow_mul_eq_integral hφ1 h1 hR).congr_deriv ?_
-    have hR0 : R ≠ 0 := hR.1.ne'
-    field_simp
-    ring
-  have hdb : ∀ R ∈ Ioo (0 : ℝ) 1, HasDerivAt b (-(K / R * b R) - μ * a R) R := fun R hR => by
-    refine (hasDerivAt_of_pow_mul_eq_integral (m := K + 1) hφ2 h2 hR).congr_deriv ?_
-    have hR0 : R ≠ 0 := hR.1.ne'
-    push_cast
-    field_simp
-    ring
+  have hda : ∀ R ∈ Ioo (0 : ℝ) 1, HasDerivAt a (k / R * a R + μ * b R) R := fun R hR =>
+    (hasDerivAt_of_radial_integral ha hb h1 h2 hR).1
+  have hdb : ∀ R ∈ Ioo (0 : ℝ) 1, HasDerivAt b (-(K / R * b R) - μ * a R) R := fun R hR =>
+    (hasDerivAt_of_radial_integral ha hb h1 h2 hR).2
   intro R hR
   refine (((hda R hR).pow 2).add ((hdb R hR).pow 2)).congr_deriv ?_
   have hR0 : R ≠ 0 := hR.1.ne'

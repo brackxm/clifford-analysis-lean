@@ -282,8 +282,7 @@ theorem repr_cliffordOuter {p q : ℕ} {x y : EuclideanCliffordAlgebra n}
       if u.card = p + q then (euclideanCliffordBasis n).repr (x * y) u else 0 := by
   split_ifs with hu
   · exact repr_cliffordOuter_of_card hx hy hu
-  · by_contra h
-    exact hu ((mem_euclideanGrade_iff _).mp (cliffordOuter_mem_euclideanGrade hx hy) u h)
+  · exact repr_eq_zero_of_mem_euclideanGrade (cliffordOuter_mem_euclideanGrade hx hy) hu
 
 /-! ## A vector on the left -/
 

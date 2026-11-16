@@ -16,8 +16,8 @@ the source writes `T = ∂^α g` (5.4) with `g` continuous of slow growth, solve
 of slow growth (19.4) and takes `S = ∂^α f`. Here, for `T = ∂^α g` on the tempered type of
 `TemperedCliffordFunctional` (functionals on `IsRapidlyDecreasing` with the seminorms `p_k`):
 
-* `lineDeriv_lineDeriv_comm`, `iterLineDeriv_append_singleton` — coordinate derivatives commute
-  on `S`, `∂^{α ++ [i]} w = ∂ᵢ ∂^α w`;
+* `iterLineDeriv_append_singleton` — coordinate derivatives commute (`lineDeriv_lineDeriv_comm`
+  of `ClassicalAnalysis/Auxiliary.lean`) on `S`, `∂^{α ++ [i]} w = ∂ᵢ ∂^α w`;
 * `symmCube`, `norm_integral_face_le` — face integrals over the cubes `[−R, R]^{n+1}` of a field
   bounded by `C (1 + |y|²)^{−(n+2)}` are `O((1 + R²)⁻¹)`;
 * `integral_smoothRightDirac_mul_add_mul_smoothDirac_eq_zero_of_decay` — **integration by
@@ -62,26 +62,6 @@ variable {n : ℕ}
 
 /-! ## Coordinate derivatives commute -/
 
-/-- **Schwarz for line derivatives**: `∂_w ∂_v h = ∂_v ∂_w h` for `h` smooth. -/
-theorem lineDeriv_lineDeriv_comm {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {h : EuclideanPoint n → E} (hh : ContDiff ℝ ∞ h) (v w x : EuclideanPoint n) :
-    lineDeriv ℝ (fun y => lineDeriv ℝ h y v) x w =
-      lineDeriv ℝ (fun y => lineDeriv ℝ h y w) x v := by
-  have hd : Differentiable ℝ h := hh.differentiable (by simp)
-  have hdd : Differentiable ℝ (fderiv ℝ h) :=
-    (hh.fderiv_right (m := ∞) (by simp)).differentiable (by simp)
-  have e1 : ∀ u, (fun y => lineDeriv ℝ h y u) = fun y => fderiv ℝ h y u := fun u =>
-    funext fun y => (hd y).lineDeriv_eq_fderiv
-  rw [e1, e1]
-  have hfd : ∀ u u' : EuclideanPoint n,
-      lineDeriv ℝ (fun y => fderiv ℝ h y u) x u' = fderiv ℝ (fderiv ℝ h) x u' u := fun u u' => by
-    have hdu : DifferentiableAt ℝ (fun y => fderiv ℝ h y u) x :=
-      (hdd x).clm_apply (differentiableAt_const u)
-    rw [hdu.lineDeriv_eq_fderiv, fderiv_clm_apply (hdd x) (differentiableAt_const u)]
-    simp
-  rw [hfd, hfd]
-  exact (hh.contDiffAt.isSymmSndFDerivAt (by simp)) w v
-
 /-- **A coordinate derivative moves to the front**: `∂^{α} ∂ᵢ w = ∂ᵢ ∂^α w` for `w` rapidly
 decreasing. -/
 theorem iterLineDeriv_append_singleton
@@ -93,7 +73,7 @@ theorem iterLineDeriv_append_singleton
     rw [List.cons_append, iterLineDeriv_cons, ih, iterLineDeriv_cons, iterLineDeriv_cons]
     funext x
     rw [iterLineDeriv_cons]
-    exact lineDeriv_lineDeriv_comm (hw.iterLineDeriv A).1 _ _ x
+    exact ClassicalAnalysis.lineDeriv_lineDeriv_comm (hw.iterLineDeriv A).1 _ _ x
 
 /-! ## Integration by parts on the whole space -/
 

@@ -36,14 +36,23 @@ open scoped BigOperators
 
 namespace CliffordAnalysis
 
-/-- The `i`th standard Clifford generator. -/
-def euclideanCliffordGenerator {n : ℕ} (i : Fin n) : EuclideanCliffordAlgebra n :=
-  CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i)
+/-- `Cl_{0,m} → Cl_{0,m+1}`, `eⱼ ↦ eⱼ₊₁`: the algebra of `ℝ^m` in that of `ℝ^{m+1} = ℝ × ℝ^m`. -/
+def cliffordShift (m : ℕ) : EuclideanCliffordAlgebra m →ₐ[ℝ] EuclideanCliffordAlgebra (m + 1) :=
+  CliffordAlgebra.map
+    { toLinearMap := (Fin.consLinearEquiv ℝ fun _ : Fin (m + 1) => ℝ).toLinearMap ∘ₗ
+        LinearMap.inr ℝ ℝ (Fin m → ℝ)
+      map_app' := fun v => by
+        simp [euclideanQuadraticForm, QuadraticMap.weightedSumSquares_apply, Fin.sum_univ_succ] }
 
-@[simp]
-theorem euclideanCliffordGenerator_sq {n : ℕ} (i : Fin n) :
-    euclideanCliffordGenerator i * euclideanCliffordGenerator i = -1 := by
-  exact (standardCliffordFrame n).gen_sq i
+theorem cliffordShift_gen {m : ℕ} (j : Fin m) :
+    cliffordShift m (euclideanCliffordGenerator j) = euclideanCliffordGenerator j.succ := by
+  rw [euclideanCliffordGenerator, cliffordShift, CliffordAlgebra.map_apply_ι]
+  change CliffordAlgebra.ι _ (Fin.cons (0 : ℝ) (standardBasisVector j) : Fin (m + 1) → ℝ) = _
+  congr 1
+  funext i
+  refine Fin.cases ?_ (fun i => ?_) i
+  · simp [standardBasisVector, Fin.succ_ne_zero]
+  · simp [standardBasisVector, Pi.single_apply]
 
 /-- Distinct standard Euclidean Clifford generators anticommute. -/
 theorem euclideanCliffordGenerator_anticommute
@@ -51,6 +60,28 @@ theorem euclideanCliffordGenerator_anticommute
     euclideanCliffordGenerator i * euclideanCliffordGenerator j +
       euclideanCliffordGenerator j * euclideanCliffordGenerator i = 0 := by
   exact (standardCliffordFrame n).gen_anticommute hij
+
+/-- `eᵢ e_j + e_j eᵢ = −2δᵢⱼ` in the Clifford algebra. -/
+theorem euclideanCliffordGenerator_anticommutator {n : ℕ} (i j : Fin n) :
+    euclideanCliffordGenerator i * euclideanCliffordGenerator j +
+        euclideanCliffordGenerator j * euclideanCliffordGenerator i =
+      if i = j then -2 else 0 := by
+  split_ifs with h
+  · subst h
+    rw [euclideanCliffordGenerator_sq]
+    norm_num
+  · exact euclideanCliffordGenerator_anticommute h
+
+/-- `(e₁e₂)² = −1` in `Cl_{0,2}`. -/
+theorem planeBivector_mul_self :
+    euclideanCliffordGenerator (n := 2) 0 * euclideanCliffordGenerator 1 *
+      (euclideanCliffordGenerator 0 * euclideanCliffordGenerator 1) = -1 := by
+  have h10 : euclideanCliffordGenerator (n := 2) 1 * euclideanCliffordGenerator 0 =
+      -(euclideanCliffordGenerator 0 * euclideanCliffordGenerator 1) :=
+    eq_neg_of_add_eq_zero_left (euclideanCliffordGenerator_anticommute (by decide))
+  rw [mul_assoc, ← mul_assoc (euclideanCliffordGenerator 1), h10, neg_mul, mul_neg, ← mul_assoc,
+    ← mul_assoc, euclideanCliffordGenerator_sq, neg_one_mul, neg_mul, euclideanCliffordGenerator_sq,
+    neg_neg]
 
 /-- Multiplication by the `i`th coordinate on Clifford-valued polynomials. -/
 def polynomialCoordinateMultiplication {n : ℕ} (i : Fin n) :

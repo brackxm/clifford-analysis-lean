@@ -267,17 +267,6 @@ theorem iteratedDeriv_sphereIntegralRadial_zero (d : ℕ) :
   rw [div_eq_zero_iff, sub_eq_zero] at hd
   exact hd.resolve_right hfac
 
-omit hφ in
-/-- The iterated derivatives of `r ↦ (g r : ℂ)` are those of `g`, for `g` smooth. -/
-theorem iteratedDeriv_ofReal_comp {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (k : ℕ) (x : ℝ) :
-    iteratedDeriv k (fun r => (g r : ℂ)) x = ((iteratedDeriv k g x : ℝ) : ℂ) := by
-  induction k generalizing x with
-  | zero => simp
-  | succ k ih =>
-    rw [iteratedDeriv_succ, funext ih, iteratedDeriv_succ]
-    exact ((hg.differentiable_iteratedDeriv k (by exact_mod_cast WithTop.coe_lt_top _)) x
-      ).hasDerivAt.ofReal_comp.deriv
-
 /-- **The residues of `ρ^α` through the directional derivatives** ([DSS92, III.5.2, (5.7)–(5.8),
 p. 350]): for `φ` smooth with compact support and `d < N`,
 `(α + m + d) ⟨ρ^α, φ⟩ → (1/d!) ∫_{S^{m−1}} D^dφ(0)(ω, …, ω) dσ(ω)` as `α → −m − d`. -/

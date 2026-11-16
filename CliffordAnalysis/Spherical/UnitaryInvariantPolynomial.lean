@@ -21,7 +21,7 @@ basis `1, r², r⁴, …` (`unitaryInvariant_iff`).
 `(ρ, 0)`, and `diag(Q, Q)` with `Q ∈ O(n)`, `Qρ = |ρ|e₁`, sends that to `|x|e₁`. Both are block
 matrices over `Fin n ⊕ Fin n` that commute with `J`, reindexed to `Fin (2n)`. So an invariant
 polynomial takes equal values at points of equal norm, and is a polynomial in `|x|²`
-(`exists_eq_sum_normSqPolynomial_pow_of_eval_eq`).
+(`exists_eq_sum_scalarRadiusSquared_pow_of_eval_eq`).
 
 See the reference key in `references.md`.
 -/
@@ -198,7 +198,7 @@ theorem unitaryInvariant_iff (hn : 1 ≤ n) (p : MvPolynomial (Fin (2 * n)) ℝ)
         (A : Matrix (Fin (2 * n)) (Fin (2 * n)) ℝ) * complexStructureMatrix n =
           complexStructureMatrix n * (A : Matrix (Fin (2 * n)) (Fin (2 * n)) ℝ) →
         scalarLinearSubst (orthogonalMatrix A) p = p) ↔
-      ∃ (N : ℕ) (c : ℕ → ℝ), p = ∑ j ∈ Finset.range N, C (c j) * normSqPolynomial (2 * n) ^ j := by
+      ∃ (N : ℕ) (c : ℕ → ℝ), p = ∑ j ∈ Finset.range N, C (c j) * scalarRadiusSquared (2 * n) ^ j := by
   constructor
   · intro hp
     have hrad : ∀ x : Fin (2 * n) → ℝ,
@@ -206,7 +206,7 @@ theorem unitaryInvariant_iff (hn : 1 ≤ n) (p : MvPolynomial (Fin (2 * n)) ℝ)
       fun x => by
         obtain ⟨A, hAJ, hAx⟩ := exists_unitary_linearSubstMap_eq_single hn x
         rw [← hAx, ← eval_scalarLinearSubst, hp A hAJ]
-    exact exists_eq_sum_normSqPolynomial_pow_of_eval_eq (by omega) fun {x y} hxy => by
+    exact exists_eq_sum_scalarRadiusSquared_pow_of_eval_eq (by omega) fun {x y} hxy => by
       rw [hrad x, hrad y, hxy]
   · intro h A _
     exact (orthogonalInvariantPolynomial_iff (by omega) p).2 h A

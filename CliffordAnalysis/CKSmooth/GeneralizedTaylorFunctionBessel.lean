@@ -64,6 +64,8 @@ open Filter Topology Real
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv n

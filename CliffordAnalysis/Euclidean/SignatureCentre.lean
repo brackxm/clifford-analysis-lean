@@ -90,6 +90,21 @@ theorem sigQuadraticForm_sigVec (i : Fin (p + q)) :
       absurd h (Fin.ne_of_lt (by simp [Fin.lt_def]; omega))
     simp [sigVec_fst, sigVec_snd, Pi.single_apply, Fin.natAdd_inj, hne]
 
+/-- In `ℝ_{n,0}` the basis vectors are `(eᵢ, 0)`. -/
+theorem sigVec_zero {n : ℕ} (i : Fin n) : sigVec n 0 i = (Pi.single i 1, 0) :=
+  Prod.ext (funext fun _ => rfl) (Subsingleton.elim _ _)
+
+/-- In `ℝ_{n,0}` every basis vector squares to `1`. -/
+theorem sigQuadraticForm_sigVec_zero {n : ℕ} (i : Fin n) :
+    sigQuadraticForm n 0 (sigVec n 0 i) = 1 := by
+  rcases sigQuadraticForm_sigVec (p := n) (q := 0) i with h | h
+  · exact h
+  · rw [sigQuadraticForm_apply] at h
+    simp only [Finset.univ_eq_empty, Finset.sum_empty, sub_zero] at h
+    have : (0 : ℝ) ≤ ∑ k, (sigVec n 0 i).1 k * (sigVec n 0 i).1 k :=
+      Finset.sum_nonneg fun k _ => mul_self_nonneg _
+    linarith
+
 theorem sigQuadraticForm_sigVec_ne_zero (i : Fin (p + q)) :
     sigQuadraticForm p q (sigVec p q i) ≠ 0 := by
   rcases sigQuadraticForm_sigVec i with h | h <;> rw [h] <;> norm_num

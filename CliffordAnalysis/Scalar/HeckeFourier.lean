@@ -7,6 +7,7 @@ module
 
 public import CliffordAnalysis.Scalar.Fischer
 public import ClassicalAnalysis.RieszFourier
+public import ClassicalAnalysis.UnitaryFourier
 public import Mathlib.Topology.Algebra.MvPolynomial
 
 /-!
@@ -29,6 +30,8 @@ Plan item 6, step `6a`. For a harmonic polynomial `H` homogeneous of degree `p` 
   harmonic of degree `≥ 1` (Euler's identity and `∫ ∂ⱼ(·) = 0`), and `∂ⱼH` is harmonic;
 * `fourierPolyGauss_of_harmonic` — **the Hecke identity** `𝓕[H e^{−π|x|²}] = (−i)ᵖ H e^{−π|ξ|²}`, by
   induction on `p`: `e^{π|ξ|²}𝓕[H e^{−π|x|²}] − (−i)ᵖ H` has zero gradient and vanishes at `0`;
+* `unitaryFourier_polyEval_mul_gaussian` — the Hecke identity for the unitary transform of
+  `ClassicalAnalysis/UnitaryFourier.lean`: `F[H e^{−|x|²/2}] = (−i)ᵖ H e^{−|y|²/2}`;
 * `fourier_comp_smul`, `integral_gaussian_polyEval_smul_fourier` — scaling, and
   `∫ e^{−πt|x|²} H 𝓕φ = (−i)ᵖ t^{−d/2−p} ∫ e^{−π|ξ|²/t} H φ`;
 * `integrable_norm_rpow_neg_polyEval_smul`, `integral_norm_rpow_neg_polyEval_smul_fourier` —
@@ -855,5 +858,46 @@ theorem integral_norm_rpow_neg_polyEval_smul_fourier {p : ℕ} {q : MvPolynomial
     rw [← Real.rpow_add pi_pos]; ring_nf
   rw [show -((a - d - 2 * p) / 2) = (d + 2 * p - a) / 2 by ring, ← hπ]
   field_simp
+
+/-- **The Hecke identity for the unitary Fourier transform**
+`F[f](y) = (2π)^{−d/2} ∫ e^{−i⟨x, y⟩} f(x) dx`: for `H` harmonic and homogeneous of degree `p` and
+`f(x) = H(x) e^{−|x|²/2}`, `F[f] = (−i)ᵖ f`. -/
+theorem unitaryFourier_polyEval_mul_gaussian {p : ℕ} {q : MvPolynomial (Fin d) ℝ}
+    (hh : q.IsHomogeneous p) (hq : ScalarHarmonic q) (f : 𝓢(EuclideanSpace ℝ (Fin d), ℂ))
+    (hf : ∀ x, f x = ((polyEval q x * rexp (-(‖x‖ ^ 2) / 2) : ℝ) : ℂ)) (y : EuclideanSpace ℝ (Fin d)) :
+    unitaryFourier _ ℂ f y = (-Complex.I) ^ p * f y := by
+  set c := √(2 * π)
+  have hc : 0 < c := sqrt_two_pi_pos
+  have hc2 : c ^ 2 = 2 * π := sqrt_two_pi_sq
+  have hS : ⇑(schwartzDilation _ ℂ c hc.ne' f) =
+      fun x => (c : ℂ) ^ p * ((polyGauss q x : ℝ) : ℂ) := by
+    funext x
+    rw [schwartzDilation_apply, hf, polyEval_smul hh, norm_smul, Real.norm_of_nonneg hc.le, polyGauss]
+    push_cast
+    rw [show -((c : ℂ) * ‖x‖) ^ 2 / 2 = -(π * ‖x‖ ^ 2) by
+      rw [mul_pow, ← Complex.ofReal_pow, hc2]; push_cast; ring]
+    ring
+  rw [unitaryFourier_apply_eq, SchwartzMap.fourier_coe, hS]
+  have h1 : 𝓕 (fun x : EuclideanSpace ℝ (Fin d) => (c : ℂ) ^ p * ((polyGauss q x : ℝ) : ℂ)) =
+      fun ξ => (c : ℂ) ^ p * fourierPolyGauss q ξ := by
+    funext ξ
+    rw [fourierPolyGauss, Real.fourier_eq, Real.fourier_eq, ← integral_const_mul]
+    refine integral_congr_ae (Eventually.of_forall fun x => ?_)
+    simp only [Circle.smul_def, smul_eq_mul]
+    ring
+  rw [h1]
+  simp only
+  rw [fourierPolyGauss_of_harmonic hd p q hh hq, hf, polyGauss, polyEval_smul hh, norm_smul,
+    Real.norm_of_nonneg (inv_pos.2 hc).le]
+  push_cast
+  have hexp : Real.exp (-(π * (c⁻¹ * ‖y‖) ^ 2)) = Real.exp (-(‖y‖ ^ 2) / 2) := by
+    congr 1
+    field_simp
+    rw [hc2]; ring
+  rw [show Complex.exp (-(π * ((c : ℂ)⁻¹ * ‖y‖) ^ 2)) = Complex.exp (-(‖y‖ : ℂ) ^ 2 / 2) by
+    exact_mod_cast congrArg (fun t : ℝ => (t : ℂ)) hexp]
+  have hcp : (c : ℂ) ^ p * ((c : ℂ)⁻¹) ^ p = 1 := by
+    rw [← mul_pow, mul_inv_cancel₀ (by exact_mod_cast hc.ne'), one_pow]
+  linear_combination ((-Complex.I) ^ p * (polyEval q y : ℂ) * Complex.exp (-(‖y‖ : ℂ) ^ 2 / 2)) * hcp
 
 end CliffordAnalysis

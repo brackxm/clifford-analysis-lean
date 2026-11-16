@@ -14,11 +14,11 @@ public import CliffordAnalysis.Spherical.Spin.Rotation
 have the basis `1, |x|², |x|⁴, …` (`orthogonalInvariantPolynomial_iff`, `n ≥ 1`). An invariant `p`
 is constant on spheres, since `O(n)` is transitive on them (`exists_reflection_linearSubstMap_eq`),
 so `p(x) = q(|x|)` with `q(t) = p(t e₁)`; the reflection `e₁ ↦ −e₁` makes `q` even, and an even `q`
-is a polynomial in `t²` (`exists_eq_sum_normSqPolynomial_pow`). Conversely `|x|²` is invariant.
+is a polynomial in `t²` (`exists_eq_sum_scalarRadiusSquared_pow`). Conversely `|x|²` is invariant.
 
 The source states it as well known for `U(n) ⊂ O(2n)`, from which the case `O(2n)` follows; the
 `U(n)` form, through the same core for any polynomial constant on spheres
-(`exists_eq_sum_normSqPolynomial_pow_of_eval_eq`), is `Spherical/UnitaryInvariantPolynomial.lean`. Its §4
+(`exists_eq_sum_scalarRadiusSquared_pow_of_eval_eq`), is `Spherical/UnitaryInvariantPolynomial.lean`. Its §4
 Clifford analogue, for `Pin(m)` acting on `End(S)`-valued polynomials by `s f(ŝ⁻¹ X s) ŝ⁻¹` with
 basis `1, X, X², …`, needs a graded action read literally — a unit vector `s = ω` sends `1` to
 `ω ω = −1`; for `Spin(n)` it is `Spherical/Spin/SpinInvariantPolynomial.lean`.
@@ -42,13 +42,11 @@ variable {n : ℕ}
 
 local notation "ιₙ" => CliffordAlgebra.ι (euclideanQuadraticForm n)
 
-/-- `|x|² = ∑ᵢ xᵢ²` as a real polynomial. -/
-def normSqPolynomial (n : ℕ) : MvPolynomial (Fin n) ℝ :=
-  ∑ i, X i ^ 2
+@[deprecated (since := "2026-11-13")] alias normSqPolynomial := scalarRadiusSquared
 
 /-- `|x|²` evaluated. -/
-theorem eval_normSqPolynomial (x : Fin n → ℝ) : eval x (normSqPolynomial n) = ∑ i, x i ^ 2 := by
-  simp [normSqPolynomial]
+theorem eval_scalarRadiusSquared_eq_sum (x : Fin n → ℝ) : eval x (scalarRadiusSquared n) = ∑ i, x i ^ 2 := by
+  simp [scalarRadiusSquared]
 
 /-- A real polynomial is `O(n)`-invariant when `p ∘ A = p` for every orthogonal `A`. -/
 def OrthogonalInvariantPolynomial (p : MvPolynomial (Fin n) ℝ) : Prop :=
@@ -120,9 +118,9 @@ theorem ι_pow_eq_parity (v : Fin n → ℝ) (b : ℕ) :
 
 /-- **A polynomial constant on every sphere is a polynomial in `|x|²`**, `n ≥ 1`: `p(y) = p(x)`
 whenever `|x| = |y|`. -/
-theorem exists_eq_sum_normSqPolynomial_pow_of_eval_eq (hn : n ≠ 0) {p : MvPolynomial (Fin n) ℝ}
+theorem exists_eq_sum_scalarRadiusSquared_pow_of_eval_eq (hn : n ≠ 0) {p : MvPolynomial (Fin n) ℝ}
     (hp : ∀ {x y : Fin n → ℝ}, ∑ k, x k ^ 2 = ∑ k, y k ^ 2 → eval y p = eval x p) :
-    ∃ (N : ℕ) (c : ℕ → ℝ), p = ∑ j ∈ Finset.range N, C (c j) * normSqPolynomial n ^ j := by
+    ∃ (N : ℕ) (c : ℕ → ℝ), p = ∑ j ∈ Finset.range N, C (c j) * scalarRadiusSquared n ^ j := by
   obtain ⟨i, -⟩ : ∃ i : Fin n, i = ⟨0, Nat.pos_of_ne_zero hn⟩ := ⟨_, rfl⟩
   obtain ⟨q, hqe⟩ := exists_polynomial_eval_single i p
   have hsq : ∀ t : ℝ, ∑ k, (Pi.single i t : Fin n → ℝ) k ^ 2 = t ^ 2 := fun t => by
@@ -137,7 +135,7 @@ theorem exists_eq_sum_normSqPolynomial_pow_of_eval_eq (hn : n ≠ 0) {p : MvPoly
   have hr2 : r ^ 2 = ∑ k, x k ^ 2 := hr ▸ Real.sq_sqrt (Finset.sum_nonneg fun k _ => sq_nonneg _)
   rw [hp (x := Pi.single i r) (y := x) (by rw [hsq, hr2]), ← hqe,
     Polynomial.eval_eq_sum_range]
-  simp only [map_sum, map_mul, eval_C, map_pow, eval_normSqPolynomial, ← hr2]
+  simp only [map_sum, map_mul, eval_C, map_pow, eval_scalarRadiusSquared_eq_sum, ← hr2]
   have hpair : ∀ (N : ℕ) (f : ℕ → ℝ), ∑ m ∈ Finset.range (2 * N), f m =
       ∑ j ∈ Finset.range N, (f (2 * j) + f (2 * j + 1)) := fun N f => by
     induction N with
@@ -155,25 +153,33 @@ theorem exists_eq_sum_normSqPolynomial_pow_of_eval_eq (hn : n ≠ 0) {p : MvPoly
   rw [hodd (2 * j + 1) (odd_two_mul_add_one j), zero_mul, add_zero, pow_mul]
 
 /-- **The `O(n)`-invariant real polynomials are the polynomials in `|x|²`** [BDS10, §3], `n ≥ 1`. -/
-theorem exists_eq_sum_normSqPolynomial_pow (hn : n ≠ 0) {p : MvPolynomial (Fin n) ℝ}
+theorem exists_eq_sum_scalarRadiusSquared_pow (hn : n ≠ 0) {p : MvPolynomial (Fin n) ℝ}
     (hp : OrthogonalInvariantPolynomial p) :
-    ∃ (N : ℕ) (c : ℕ → ℝ), p = ∑ j ∈ Finset.range N, C (c j) * normSqPolynomial n ^ j :=
-  exists_eq_sum_normSqPolynomial_pow_of_eval_eq hn fun hxy => hp.eval_eq hxy
+    ∃ (N : ℕ) (c : ℕ → ℝ), p = ∑ j ∈ Finset.range N, C (c j) * scalarRadiusSquared n ^ j :=
+  exists_eq_sum_scalarRadiusSquared_pow_of_eval_eq hn fun hxy => hp.eval_eq hxy
 
 /-- `|x|²` is `O(n)`-invariant. -/
-theorem orthogonalInvariantPolynomial_normSqPolynomial :
-    OrthogonalInvariantPolynomial (normSqPolynomial n) := fun A =>
+theorem orthogonalInvariantPolynomial_scalarRadiusSquared :
+    OrthogonalInvariantPolynomial (scalarRadiusSquared n) := fun A =>
   MvPolynomial.funext fun y => by
-    rw [eval_scalarLinearSubst, eval_normSqPolynomial, eval_normSqPolynomial]
+    rw [eval_scalarLinearSubst, eval_scalarRadiusSquared_eq_sum, eval_scalarRadiusSquared_eq_sum]
     exact euclideanNormSq_linearSubstMap A y
 
 /-- **`p` is `O(n)`-invariant iff it is a polynomial in `|x|²`** [BDS10, §3], `n ≥ 1`. -/
 theorem orthogonalInvariantPolynomial_iff (hn : n ≠ 0) (p : MvPolynomial (Fin n) ℝ) :
     OrthogonalInvariantPolynomial p ↔
-      ∃ (N : ℕ) (c : ℕ → ℝ), p = ∑ j ∈ Finset.range N, C (c j) * normSqPolynomial n ^ j := by
-  refine ⟨exists_eq_sum_normSqPolynomial_pow hn, ?_⟩
+      ∃ (N : ℕ) (c : ℕ → ℝ), p = ∑ j ∈ Finset.range N, C (c j) * scalarRadiusSquared n ^ j := by
+  refine ⟨exists_eq_sum_scalarRadiusSquared_pow hn, ?_⟩
   rintro ⟨N, c, rfl⟩ A
-  simp only [map_sum, map_mul, map_pow, orthogonalInvariantPolynomial_normSqPolynomial A,
+  simp only [map_sum, map_mul, map_pow, orthogonalInvariantPolynomial_scalarRadiusSquared A,
     ← MvPolynomial.algebraMap_eq, AlgHom.commutes]
+
+@[deprecated (since := "2026-11-13")] alias eval_normSqPolynomial := eval_scalarRadiusSquared_eq_sum
+@[deprecated (since := "2026-11-13")] alias orthogonalInvariantPolynomial_normSqPolynomial :=
+  orthogonalInvariantPolynomial_scalarRadiusSquared
+@[deprecated (since := "2026-11-13")] alias exists_eq_sum_normSqPolynomial_pow_of_eval_eq :=
+  exists_eq_sum_scalarRadiusSquared_pow_of_eval_eq
+@[deprecated (since := "2026-11-13")] alias exists_eq_sum_normSqPolynomial_pow :=
+  exists_eq_sum_scalarRadiusSquared_pow
 
 end CliffordAnalysis

@@ -136,6 +136,23 @@ theorem cliffordPolynomialRealize_tmul
       MvPolynomial.eval x p • a := by
   rfl
 
+/-- Realization is multiplicative: `(FG)(x) = F(x) G(x)`. -/
+theorem cliffordPolynomialRealize_mul {n : ℕ} (F G : CliffordPolynomial n) (x : EuclideanPoint n) :
+    cliffordPolynomialRealize n (F * G) x =
+      cliffordPolynomialRealize n F x * cliffordPolynomialRealize n G x := by
+  induction F using TensorProduct.inductionOn with
+  | tmul a p =>
+      induction G using TensorProduct.inductionOn with
+      | tmul c q =>
+          simp only [Algebra.TensorProduct.tmul_mul_tmul]
+          change cliffordPolynomialRealize n (CliffordPolynomial.tmul _ _) x =
+            cliffordPolynomialRealize n (CliffordPolynomial.tmul _ _) x *
+              cliffordPolynomialRealize n (CliffordPolynomial.tmul _ _) x
+          rw [cliffordPolynomialRealize_tmul, cliffordPolynomialRealize_tmul,
+            cliffordPolynomialRealize_tmul, MvPolynomial.eval_mul, smul_mul_smul_comm, mul_smul]
+      | add G₁ G₂ h₁ h₂ => simp only [mul_add, map_add, Pi.add_apply, h₁, h₂]
+  | add F₁ F₂ h₁ h₂ => simp only [add_mul, map_add, Pi.add_apply, h₁, h₂]
+
 /-- Realization turns coordinate multiplication into multiplication by the coordinate. -/
 theorem cliffordPolynomialRealize_polynomialCoordinateMultiplication {n : ℕ} (i : Fin n)
     (P : CliffordPolynomial n) (x : EuclideanPoint n) :

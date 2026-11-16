@@ -7,6 +7,7 @@ module
 
 public import CliffordAnalysis.CKSmooth.GeneralizedCKAxisSeries
 public import CliffordAnalysis.Spherical.HermiteNorm
+public import ClassicalAnalysis.BesselFunction
 
 /-!
 # The Bessel closed form of the generalized CK extension
@@ -16,12 +17,12 @@ real-analytic `f₀` as
 
 `GCK[f₀](x₀, x) = Γ(m/2) (|x|∂₀/2)^{−m/2} [(|x|∂₀/2) J_{m/2−1}(|x|∂₀) + (x∂₀/2) J_{m/2}(|x|∂₀)] f₀`,
 
-`J_ν` the Bessel function of the first kind, and the library's `m` is `n`. Mathlib has no Bessel
-functions, so this file defines
+`J_ν` the Bessel function of the first kind, and the library's `m` is `n`. With
 
-`J_ν(z) = ∑ₖ (−1)ᵏ/(k! Γ(k + ν + 1)) (z/2)^{2k+ν}`   (`besselJ`, for `z > 0`),
+`J_ν(z) = ∑ₖ (−1)ᵏ/(k! Γ(k + ν + 1)) (z/2)^{2k+ν}`
+  (`ClassicalAnalysis.besselJ`, `ClassicalAnalysis/BesselFunction.lean`, for `z > 0`),
 
-and reads (2.8) as the source's functional calculus in `∂₀`: the two functions of `z`
+this file reads (2.8) as the source's functional calculus in `∂₀`: the two functions of `z`
 in the bracket, divided by `(z/2)^{m/2}`, are even entire functions,
 
 `Γ(n/2) (z/2)^{−n/2} (z/2) J_{n/2−1}(z) = ∑ₖ (−1)ᵏ z^{2k}/P(2k)`
@@ -61,25 +62,21 @@ open Filter Topology Real
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 
-/-! ## The Bessel function of the first kind -/
+/-! ## The Bessel function of the first kind
 
-/-- **The Bessel function of the first kind** [DDG23, Theorem 2.10, p. 7], by its series:
-`J_ν(z) = ∑ₖ (−1)ᵏ/(k! Γ(k + ν + 1)) (z/2)^{2k+ν}`, meant for `z > 0`. -/
-def besselJ (ν z : ℝ) : ℝ :=
-  ∑' k : ℕ, (-1) ^ k / (k.factorial * Gamma (k + ν + 1)) * (z / 2) ^ (((2 * k : ℕ) : ℝ) + ν)
+`besselJ` and `besselJ_eq_rpow_mul_tsum` live in `ClassicalAnalysis/BesselFunction.lean`. -/
 
-/-- `J_ν(z) = (z/2)^ν ∑ₖ (−1)ᵏ/(k! Γ(k + ν + 1)) (z/2)^{2k}` for `z > 0`. -/
-theorem besselJ_eq_rpow_mul_tsum {ν z : ℝ} (hz : 0 < z) :
-    besselJ ν z = (z / 2) ^ ν *
-      ∑' k : ℕ, (-1) ^ k / (k.factorial * Gamma (k + ν + 1)) * (z / 2) ^ (2 * k) := by
-  rw [besselJ, ← tsum_mul_left]
-  refine tsum_congr fun k => ?_
-  rw [rpow_add (by positivity), rpow_natCast]
-  ring
+@[deprecated ClassicalAnalysis.besselJ (since := "2026-11-13")]
+protected alias besselJ := ClassicalAnalysis.besselJ
+
+@[deprecated ClassicalAnalysis.besselJ_eq_rpow_mul_tsum (since := "2026-11-13")]
+protected alias besselJ_eq_rpow_mul_tsum := ClassicalAnalysis.besselJ_eq_rpow_mul_tsum
 
 /-! ## `P(2k)` and `P(2k + 1)` through the Gamma function -/
 

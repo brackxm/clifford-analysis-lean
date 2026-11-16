@@ -37,6 +37,13 @@ theorem mem_homogeneousMonogenicSubmodule_zero
   exact Finset.sum_eq_zero fun i _ => by
     rw [polynomialPartialDerivative_eq_zero_of_mem_homogeneous_zero i hf, smul_zero]
 
+/-- `1` is a homogeneous monogenic polynomial of degree `0`. -/
+theorem one_mem_homogeneousMonogenicSubmodule {n : ℕ} :
+    (1 : CliffordPolynomial n) ∈ homogeneousMonogenicSubmodule n 0 := by
+  refine mem_homogeneousMonogenicSubmodule_zero ⟨(1 : EuclideanCliffordAlgebra n) ⊗ₜ[ℝ]
+    ⟨1, (MvPolynomial.mem_homogeneousSubmodule _ _).2 (MvPolynomial.isHomogeneous_one _ _)⟩, ?_⟩
+  rfl
+
 /-- Uniform form of the harmonic-to-monogenic Fischer splitting, including
 its degree-zero endpoint. The second component is forced to vanish in degree
 zero and otherwise has degree one less than the harmonic input. -/

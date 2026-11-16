@@ -8,6 +8,7 @@ module
 
 public import CliffordAnalysis.Polynomial.FischerHarmonicUnique
 public import Mathlib.LinearAlgebra.Complex.Module
+public import ClassicalAnalysis.HarmonicPolynomial
 
 /-!
 # The scalar harmonic Fischer decomposition
@@ -28,11 +29,18 @@ components above degree `0` completely undetermined.  Existence survives at
 decomposition; the statements here are phrased entirely in terms of
 `MvPolynomial (Fin n) ℝ`, `MvPolynomial.homogeneousSubmodule` and the formal
 Laplacian `scalarLaplacian = ∑ i, (pderiv i)²`, with the squared radius
-represented by the scalar polynomial `∑ i, X i ^ 2`.
+represented by the scalar polynomial `∑ i, X i ^ 2`.  These are, by definition, the real case of
+the field-generic layer of `ClassicalAnalysis/HarmonicPolynomial.lean`
+(`scalarLaplacian_eq_polyLaplacian`, `scalarRadiusSquared_eq_polyRadiusSq`,
+`scalarHarmonicSubmodule_eq_harmonicSubmodule`).
 
-The proofs specialize the Clifford-valued development of
+Existence and uniqueness of the expansion (`exists_scalarHarmonicFischer_decomposition`,
+`scalarHarmonicFischer_expansion_unique`) are the real case of the generic
+`ClassicalAnalysis.exists_harmonic_expansion` and `ClassicalAnalysis.harmonic_expansion_unique`.
+The canonical components `scalarHarmonicFischerComponent`, with their reconstruction identity valid
+for every polynomial, specialize the Clifford-valued development of
 `CliffordAnalysis.Polynomial.FischerHarmonicUnique` along the embedding
-`p ↦ 1 ⊗ p`.  The transfer is driven by a *retraction*
+`p ↦ 1 ⊗ p`.  That transfer is driven by a *retraction*
 
 `polynomialScalarPart : CliffordPolynomial n →ₗ[ℝ] MvPolynomial (Fin n) ℝ`
 
@@ -74,9 +82,8 @@ Clifford theory is the pair `polynomialLaplacian_ofMvPolynomial` and
 `polynomialScalarPart_polynomialLaplacian`, not this lemma. -/
 theorem scalarLaplacian_apply {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
     scalarLaplacian p =
-      ∑ i : Fin n, MvPolynomial.pderiv i (MvPolynomial.pderiv i p) := by
-  classical
-  simp [scalarLaplacian, LinearMap.sum_apply]
+      ∑ i : Fin n, MvPolynomial.pderiv i (MvPolynomial.pderiv i p) :=
+  ClassicalAnalysis.polyLaplacian_apply p
 
 open MvPolynomial in
 /-- The Laplacian of `xᵢ P`: `Δ(xᵢ P) = 2 ∂ᵢ P + xᵢ Δ P`. -/
@@ -117,6 +124,24 @@ theorem mem_scalarHarmonicSubmodule
       p.IsHomogeneous k ∧ ScalarHarmonic p := by
   simp [scalarHarmonicSubmodule, ScalarHarmonic,
     MvPolynomial.mem_homogeneousSubmodule]
+
+/-! ### The field-generic layer at `𝕜 = ℝ` -/
+
+/-- The scalar Laplacian is `ClassicalAnalysis.polyLaplacian` over `ℝ`. -/
+theorem scalarLaplacian_eq_polyLaplacian {n : ℕ} :
+    (scalarLaplacian : MvPolynomial (Fin n) ℝ →ₗ[ℝ] MvPolynomial (Fin n) ℝ) =
+      ClassicalAnalysis.polyLaplacian ℝ n :=
+  rfl
+
+/-- `|x|²` is `ClassicalAnalysis.polyRadiusSq` over `ℝ`. -/
+theorem scalarRadiusSquared_eq_polyRadiusSq (n : ℕ) :
+    scalarRadiusSquared n = ClassicalAnalysis.polyRadiusSq ℝ n :=
+  rfl
+
+/-- The harmonic pieces are `ClassicalAnalysis.harmonicSubmodule` over `ℝ`. -/
+theorem scalarHarmonicSubmodule_eq_harmonicSubmodule (n k : ℕ) :
+    scalarHarmonicSubmodule n k = ClassicalAnalysis.harmonicSubmodule ℝ n k :=
+  rfl
 
 /-! ### The scalar retraction of the Clifford tensor model -/
 
@@ -401,23 +426,23 @@ theorem scalarHarmonicFischerComponent_mem_scalarHarmonicSubmodule
 /-- **Scalar harmonic Fischer decomposition, existence.**  Every homogeneous real
 polynomial of degree `d` in `n > 0` variables is a finite sum
 `∑_{j ≤ d/2} |x|^(2j) Hⱼ` with each `Hⱼ` homogeneous of degree `d - 2j` and
-harmonic. -/
+harmonic.  The real case of `ClassicalAnalysis.exists_harmonic_expansion`, which needs no
+`0 < n`; the hypothesis is kept in the statement. -/
 theorem exists_scalarHarmonicFischer_decomposition
-    {n d : ℕ} (hn : 0 < n) {p : MvPolynomial (Fin n) ℝ}
+    {n d : ℕ} (_hn : 0 < n) {p : MvPolynomial (Fin n) ℝ}
     (hp : p.IsHomogeneous d) :
     ∃ H : ℕ → MvPolynomial (Fin n) ℝ,
       (∀ j ∈ Finset.range (d / 2 + 1),
           (H j).IsHomogeneous (d - 2 * j) ∧ ScalarHarmonic (H j)) ∧
         p = ∑ j ∈ Finset.range (d / 2 + 1),
           scalarRadiusSquared n ^ j * H j := by
-  refine ⟨fun j => scalarHarmonicFischerComponent n d j p, ?_, ?_⟩
-  · intro j hj
-    exact (mem_scalarHarmonicSubmodule _).mp
-      (scalarHarmonicFischerComponent_mem_scalarHarmonicSubmodule hn hp j hj)
-  · exact scalarHarmonicFischer_reconstruction p
+  obtain ⟨H, hH, hsum⟩ := ClassicalAnalysis.exists_harmonic_expansion (𝕜 := ℝ)
+    ((MvPolynomial.mem_homogeneousSubmodule d p).mpr hp)
+  exact ⟨H, fun j hj => (mem_scalarHarmonicSubmodule _).mp (hH j hj), hsum⟩
 
 /-- **Scalar harmonic Fischer decomposition, uniqueness.**  Two harmonic
-expansions of the same degree agree term by term. -/
+expansions of the same degree agree term by term: the real case of
+`ClassicalAnalysis.harmonic_expansion_unique`. -/
 theorem scalarHarmonicFischer_expansion_unique
     {n d : ℕ} (hn : 0 < n) {H H' : ℕ → MvPolynomial (Fin n) ℝ}
     (hH : ∀ j ∈ Finset.range (d / 2 + 1),
@@ -427,42 +452,10 @@ theorem scalarHarmonicFischer_expansion_unique
     (heq :
       (∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSquared n ^ j * H j) =
         ∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSquared n ^ j * H' j) :
-    ∀ j ∈ Finset.range (d / 2 + 1), H j = H' j := by
-  have hlift : ∀ K : ℕ → MvPolynomial (Fin n) ℝ,
-      (∀ j ∈ Finset.range (d / 2 + 1),
-        (K j).IsHomogeneous (d - 2 * j) ∧ ScalarHarmonic (K j)) →
-      ∀ j ∈ Finset.range (d / 2 + 1),
-        CliffordPolynomial.ofMvPolynomial (K j) ∈
-          homogeneousHarmonicSubmodule n (d - 2 * j) := by
-    intro K hK j hj
-    refine (mem_homogeneousHarmonicSubmodule _).mpr ⟨?_, ?_⟩
-    · exact CliffordPolynomial.ofMvPolynomial_mem_homogeneous (hK j hj).1
-    · exact (polynomialHarmonic_ofMvPolynomial_iff (K j)).mpr (hK j hj).2
-  have hsum : ∀ K : ℕ → MvPolynomial (Fin n) ℝ,
-      (∑ j ∈ Finset.range (d / 2 + 1),
-          polynomialRadiusPower j
-            (CliffordPolynomial.ofMvPolynomial (K j))) =
-        CliffordPolynomial.ofMvPolynomial
-          (∑ j ∈ Finset.range (d / 2 + 1),
-            scalarRadiusSquared n ^ j * K j) := by
-    intro K
-    rw [ofMvPolynomial_sum]
-    refine Finset.sum_congr rfl ?_
-    intro j _
-    exact polynomialRadiusPower_ofMvPolynomial j (K j)
-  have hCliffEq :
-      (∑ j ∈ Finset.range (d / 2 + 1),
-          polynomialRadiusPower j
-            (CliffordPolynomial.ofMvPolynomial (H j))) =
-        ∑ j ∈ Finset.range (d / 2 + 1),
-          polynomialRadiusPower j
-            (CliffordPolynomial.ofMvPolynomial (H' j)) := by
-    rw [hsum H, hsum H', heq]
-  have hUnique :=
-    homogeneousHarmonicFischer_expansion_unique (n := n) (d := d) hn
-      (hlift H hH) (hlift H' hH') hCliffEq
-  intro j hj
-  exact ofMvPolynomial_injective n (hUnique j hj)
+    ∀ j ∈ Finset.range (d / 2 + 1), H j = H' j :=
+  ClassicalAnalysis.harmonic_expansion_unique (𝕜 := ℝ) hn
+    (fun j hj => (mem_scalarHarmonicSubmodule _).mpr (hH j hj))
+    (fun j hj => (mem_scalarHarmonicSubmodule _).mpr (hH' j hj)) heq
 
 /-- The canonical components are the unique harmonic Fischer coefficients. -/
 theorem scalarHarmonicFischer_components_unique

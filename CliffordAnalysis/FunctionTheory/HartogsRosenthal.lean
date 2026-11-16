@@ -152,15 +152,12 @@ theorem exists_forall_norm_integral_fundamentalSolution_mul_lt {K : Set (Euclide
           nlinarith [mul_nonneg ha hB0]
         linarith [mul_add a (ε / (2 * (a + 1))) (B * (ε / (2 * (a * B + 1))))]
 
-/-- A real polynomial in the coordinates is smooth. -/
+/-- A real polynomial in the coordinates is smooth: `ClassicalAnalysis.contDiff_eval_mvPolynomial`
+in `n + 1` real variables. -/
+@[deprecated "use `ClassicalAnalysis.contDiff_eval_mvPolynomial`" (since := "2026-11-13")]
 theorem contDiff_mvPolynomial_eval (p : MvPolynomial (Fin (n + 1)) ℝ) :
-    ContDiff ℝ ∞ fun x : EuclideanPoint (n + 1) => MvPolynomial.eval x p := by
-  induction p using MvPolynomial.induction_on with
-  | C r => simpa using contDiff_const
-  | add p q hp hq => simpa using hp.add hq
-  | mul_X p i hp =>
-      simp only [map_mul, MvPolynomial.eval_X]
-      exact hp.mul (contDiff_apply ℝ (fun _ => ℝ) i)
+    ContDiff ℝ ∞ fun x : EuclideanPoint (n + 1) => MvPolynomial.eval x p :=
+  ClassicalAnalysis.contDiff_eval_mvPolynomial p
 
 /-- **Smooth functions of compact support are dense in `C(K)`**: a function continuous on a compact `K` is, uniformly
 on `K`, within `ε` of the coordinates of a smooth Clifford-valued function of compact support — in each coordinate a
@@ -195,7 +192,7 @@ theorem exists_contDiff_norm_sub_lt {K : Set (EuclideanPoint (n + 1))} (hK : IsC
   · rw [CliffordSmoothOn, show cliffordCoordinates (fun x => (𝔈).symm (ψ x)) = ψ by
       funext x; simp [cliffordCoordinates_apply]]
     rw [hψdef]
-    exact (hχc.smul (contDiff_pi.2 fun s => contDiff_mvPolynomial_eval (p s))).contDiffOn
+    exact (hχc.smul (contDiff_pi.2 fun s => ClassicalAnalysis.contDiff_eval_mvPolynomial (p s))).contDiffOn
   · rw [show cliffordCoordinates (fun x => (𝔈).symm (ψ x)) x = ψ x by simp [cliffordCoordinates_apply], hψdef]
     simp only [hχ1 x (self_subset_thickening hδ K hx), one_smul]
     rw [pi_norm_lt_iff hε]

@@ -24,6 +24,8 @@ general order follows from the second by induction, as the classical argument go
   symmetry of `D²g(y)` for every `y`, carried through `D^{n−1}`.
 * `iteratedFDeriv_comp_perm_of_contDiff` — **every permutation**, the adjacent transpositions
   generating the symmetric group (`Equiv.Perm.mclosure_swap_castSucc_succ`).
+* `fderiv_fderiv_apply_comm` — `∂_w (∂_v Q) = ∂_v (∂_w Q)`, Schwarz's theorem for the
+  directional derivatives of a `C²` function.
 * `iteratedFDeriv_fderiv_apply_const` — `D^n(y ↦ Dψ(y)(w))(x)(v) = D^{n+1}ψ(x)(w, v)`: a
   derivative taken before the `n` others may be put in the first slot.
 
@@ -140,5 +142,17 @@ theorem iteratedFDeriv_fderiv_apply_const {ψ : E → F} (hψ : ContDiff ℝ ∞
   rw [iteratedFDeriv_clm_apply_const_apply (hψ.fderiv_right (m := ∞) (by simp)) (by simp),
     ← iteratedFDeriv_comp_perm_of_contDiff hψ x (finRotate (n + 1)) (Fin.cons w v), hrot,
     iteratedFDeriv_succ_apply_right, Fin.init_snoc, Fin.snoc_last]
+
+/-- **Schwarz's theorem for directional derivatives**: the second derivatives of a `C²` function
+are symmetric, `∂_w (∂_v Q) = ∂_v (∂_w Q)`. -/
+theorem fderiv_fderiv_apply_comm {n : WithTop ℕ∞} {Q : E → F} (hQ : ContDiff ℝ n Q) (hn : 2 ≤ n)
+    (y v w : E) :
+    fderiv ℝ (fun z => fderiv ℝ Q z v) y w = fderiv ℝ (fun z => fderiv ℝ Q z w) y v := by
+  have hd : DifferentiableAt ℝ (fderiv ℝ Q) y :=
+    (hQ.fderiv_right (m := 1) (by simpa [one_add_one_eq_two] using hn)).differentiable
+      (by simp) y
+  rw [fderiv_clm_apply hd (differentiableAt_const v),
+    fderiv_clm_apply hd (differentiableAt_const w)]
+  simpa using (hQ.contDiffAt.isSymmSndFDerivAt (by simpa using hn)) w v
 
 end ClassicalAnalysis

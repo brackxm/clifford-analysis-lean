@@ -29,7 +29,7 @@ eigenvalue is the same on both pieces, commutes with `I*` [DSS92, II.1.12.2, Pro
 * `polynomialDirac_polynomialAngular` — `D Γ = ((n − 1) − Γ) D`.
 * `polynomialDirac_polynomialCasimirL`, `polynomialPosition_polynomialCasimirL` — `[D, C_B(L)] =
   [x, C_B(L)] = 0`.
-* `polynomialEuler_polynomialAngular`, `polynomialEuler_polynomialCasimirH`,
+* `polynomialAngular_polynomialEuler` (`Spherical/LaplaceBeltrami.lean`), `polynomialEuler_polynomialCasimirH`,
   `polynomialEuler_polynomialCasimirL` — `[E, Γ] = [E, C_B(H)] = [E, C_B(L)] = 0`.
 * `sphereInversionL2_mem_graph_sphereAngularL2` — **`Γ I* = I* ((n − 1) − Γ)`** on `L²`.
 * `sphereInversionL2_mem_graph_sphereCasimirLL2` — **`[C_B(L), I*] = 0`** on `L²`.
@@ -120,27 +120,12 @@ theorem polynomialPosition_polynomialCasimirL (f : CliffordPolynomial n) :
   simp only [map_sub, map_smul, hΓx]
   module
 
-/-- **`[E, Γ] = 0`** on Clifford polynomials: `Γ` preserves degrees; from `[E, x] = x` and
-`[E, D] = −D`. -/
+/-- **`[E, Γ] = 0`** on Clifford polynomials, `polynomialAngular_polynomialEuler` read the other
+way. -/
+@[deprecated "use `← polynomialAngular_polynomialEuler`" (since := "2026-11-13")]
 theorem polynomialEuler_polynomialAngular (f : CliffordPolynomial n) :
-    polynomialEuler (polynomialAngular f) = polynomialAngular (polynomialEuler f) := by
-  have h1 := polynomialEuler_polynomialPosition (polynomialDirac f)
-  have h2 := polynomialEuler_dirac_commutator f
-  rw [sub_eq_iff_eq_add] at h2
-  have h2' : polynomialDirac (polynomialEuler f) =
-      polynomialEuler (polynomialDirac f) + polynomialDirac f := by
-    rw [h2]
-    abel
-  have hE : polynomialEuler (polynomialAngular f) = -polynomialEuler (polynomialPosition
-      (polynomialDirac f)) - polynomialEuler (polynomialEuler f) := by
-    rw [polynomialAngular, ← polynomialEulerLinearMap_apply, map_sub, map_neg]
-    rfl
-  have hx : polynomialPosition (polynomialDirac (polynomialEuler f)) =
-      polynomialPosition (polynomialEuler (polynomialDirac f)) +
-        polynomialPosition (polynomialDirac f) := by
-    rw [h2']
-    exact map_add polynomialPositionLinearMap _ _
-  rw [hE, h1, polynomialAngular, hx]
+    polynomialEuler (polynomialAngular f) = polynomialAngular (polynomialEuler f) :=
+  (polynomialAngular_polynomialEuler f).symm
 
 /-- **`[E, C_B(H)] = 0`** on Clifford polynomials [DSS92, II.1.12.2, Proposition 3 (ii), p. 224,
 with `E = r ∂_r`]: `C_B(H) = (n − 2) Γ − Γ²`. -/
@@ -149,8 +134,8 @@ theorem polynomialEuler_polynomialCasimirH (f : CliffordPolynomial n) :
   rw [polynomialCasimirH_eq, polynomialCasimirH_eq, polynomialLaplaceBeltrami_eq_angular,
     polynomialLaplaceBeltrami_eq_angular, ← polynomialEulerLinearMap_apply, map_sub,
     LinearMap.map_smul_of_tower, polynomialEulerLinearMap_apply, polynomialEulerLinearMap_apply,
-    polynomialEuler_polynomialAngular, polynomialEuler_polynomialAngular,
-    polynomialEuler_polynomialAngular]
+    ← polynomialAngular_polynomialEuler, ← polynomialAngular_polynomialEuler,
+    ← polynomialAngular_polynomialEuler]
 
 /-- **`[E, C_B(L)] = 0`** on Clifford polynomials [DSS92, II.1.12.2, Proposition 3 (i), p. 224,
 with `E = r ∂_r`]. -/
@@ -159,8 +144,8 @@ theorem polynomialEuler_polynomialCasimirL (f : CliffordPolynomial n) :
   rw [polynomialCasimirL_eq_angular, polynomialCasimirL_eq_angular, ← polynomialEulerLinearMap_apply,
     map_sub, map_sub, LinearMap.map_smul_of_tower, LinearMap.map_smul_of_tower,
     polynomialEulerLinearMap_apply, polynomialEulerLinearMap_apply, polynomialEulerLinearMap_apply,
-    polynomialEuler_polynomialAngular, polynomialEuler_polynomialAngular,
-    polynomialEuler_polynomialAngular]
+    ← polynomialAngular_polynomialEuler, ← polynomialAngular_polynomialEuler,
+    ← polynomialAngular_polynomialEuler]
 
 /-! ## The inversion on `L²` -/
 

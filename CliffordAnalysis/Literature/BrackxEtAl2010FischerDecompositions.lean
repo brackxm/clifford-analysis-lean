@@ -101,7 +101,7 @@ theorem section_3_unitary_invariant {n : ℕ} (hn : 1 ≤ n) (p : MvPolynomial (
             (A : Matrix (Fin (2 * n)) (Fin (2 * n)) ℝ) →
         scalarLinearSubst (orthogonalMatrix A) p = p) ↔
       ∃ (N : ℕ) (c : ℕ → ℝ),
-        p = ∑ j ∈ Finset.range N, MvPolynomial.C (c j) * normSqPolynomial (2 * n) ^ j :=
+        p = ∑ j ∈ Finset.range N, MvPolynomial.C (c j) * scalarRadiusSquared (2 * n) ^ j :=
   unitaryInvariant_iff hn p
 
 /-- **[BDS10, (6)], p. 9**, with (2), p. 2, degree by degree: for `m ≥ 1`,

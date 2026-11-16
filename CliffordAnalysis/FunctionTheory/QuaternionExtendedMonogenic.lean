@@ -6,6 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.FunctionTheory.QuaternionMorera
+public import ClassicalAnalysis.QuaternionIntegral
 
 /-!
 # Extended `(k)`-monogeneity
@@ -348,9 +349,8 @@ theorem hasDerivAt_quaternionBoxFluxMul_kernel {a b x : EuclideanPoint 4} (hab :
   exact HasDerivAt.fun_sum fun i _ =>
     (face i ⟨hab i, le_rfl⟩ (hf i).1).fun_sub (face i ⟨le_rfl, hab i⟩ (hf i).2)
 
-theorem integral_quaternion_mul_left {α : Type*} [MeasurableSpace α] {μ : Measure α} (q : ℍ)
-    {φ : α → ℍ} (hφ : Integrable φ μ) : ∫ y, q * φ y ∂μ = q * ∫ y, φ y ∂μ :=
-  (ContinuousLinearMap.mul ℝ ℍ q).integral_comp_comm hφ
+@[deprecated (since := "2026-11-13")] alias integral_quaternion_mul_left :=
+  ClassicalAnalysis.integral_quaternion_mul_left
 
 /-- `∫_{∂J} (DK)(u − x) dσ_u f(u) = ∑ᵢ eᵢ ∫_{∂J} ∂ᵢK(u − x) dσ_u f(u)` for `x ∉ J`. -/
 theorem quaternionBoxFluxMul_quaternionDirac_kernel {a b x : EuclideanPoint 4} (hab : a ≤ b)
@@ -379,7 +379,7 @@ theorem quaternionBoxFluxMul_quaternionDirac_kernel {a b x : EuclideanPoint 4} (
           continuous_const).continuousOn fun z hz => sub_ne_zero.2 fun h =>
             hx (by have := insertNth_mem_Icc l hc hz; simp only [id] at h; rwa [h] at this)).neg).mul
               continuousOn_const
-    rw [Finset.sum_congr rfl fun i _ => (integral_quaternion_mul_left _ (hint i)).symm,
+    rw [Finset.sum_congr rfl fun i _ => (ClassicalAnalysis.integral_quaternion_mul_left _ (hint i)).symm,
       ← integral_finsetSum _ fun i _ => (hint i).const_mul _]
     refine setIntegral_congr_fun measurableSet_Icc fun z _ => ?_
     simp only [quaternionDirac_eq_sum, ← Finset.sum_neg_distrib, Finset.sum_mul, mul_neg, neg_mul,

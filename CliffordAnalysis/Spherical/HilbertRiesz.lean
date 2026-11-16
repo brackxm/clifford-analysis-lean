@@ -234,6 +234,20 @@ theorem hardyProjection_spherePositionL2 (f : CliffordSphereL2 n) :
     hardyOuterProjection_spherePositionL2, ← map_sub,
     ← eq_sub_of_add_eq' (hardyProjection_add_hardyOuterProjection f)]
 
+/-- `P[ζ h] = 0` for `h ∈ H²`: `ζ H² = H²ᗮ`. -/
+theorem hardyProjection_spherePositionL2_of_mem {h : CliffordSphereL2 n} (hh : h ∈ hardyL2 n) :
+    hardyProjection n (spherePositionL2 n h) = 0 := by
+  rw [hardyProjection_spherePositionL2]
+  have : hardyOuterProjection n h = 0 := by
+    rw [hardyOuterProjection]
+    exact (Submodule.starProjection_apply_eq_zero_iff _).2
+      (Submodule.le_orthogonal_orthogonal _ hh)
+  rw [this, map_zero]
+
+theorem hardyProjection_of_mem {h : CliffordSphereL2 n} (hh : h ∈ hardyL2 n) :
+    hardyProjection n h = h :=
+  Submodule.starProjection_eq_self_iff.2 hh
+
 /-- **`H Ω = −Ω H`** [DSS92, II.1.8.4, p. 200]: `ω` exchanges the Hardy spaces, so it
 anticommutes with the Hilbert–Riesz transform. -/
 theorem hilbertRiesz_spherePositionL2 (f : CliffordSphereL2 n) :

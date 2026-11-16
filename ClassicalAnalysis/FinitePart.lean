@@ -256,6 +256,21 @@ theorem iteratedDeriv_succ_id_mul {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ)
     push_cast
     ring
 
+/-- `(xφ)^{(j+1)}(0) = (j + 1) φ^{(j)}(0)`. -/
+theorem iteratedDeriv_succ_id_mul_at_zero {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) (j : ℕ) :
+    iteratedDeriv (j + 1) (fun x => x * φ x) 0 = (j + 1) * iteratedDeriv j φ 0 := by
+  rw [iteratedDeriv_succ_id_mul hφ j]
+  simp
+
+/-- The Taylor coefficients of `xφ`: `(xφ)^{(j+1)}(0)/(j + 1)! = φ^{(j)}(0)/j!`. -/
+theorem iteratedDeriv_succ_id_mul_zero_div {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) (j : ℕ) :
+    iteratedDeriv (j + 1) (fun x => x * φ x) 0 / ((j + 1).factorial : ℝ) =
+      iteratedDeriv j φ 0 / (j.factorial : ℝ) := by
+  rw [iteratedDeriv_succ_id_mul_at_zero hφ j, Nat.factorial_succ]
+  push_cast
+  have : (j.factorial : ℝ) ≠ 0 := by positivity
+  field_simp
+
 /-- The Taylor polynomial of `xφ` is `x` times that of `φ`, of one degree less. -/
 theorem taylorAtZero_id_mul {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) (n : ℕ) (x : ℝ) :
     taylorAtZero (fun x => x * φ x) n x = x * taylorAtZero φ (n - 1) x := by

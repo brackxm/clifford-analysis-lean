@@ -17,7 +17,8 @@ On the Hilbert sum `L² = L²(ℝⁿ; e^{−|x|²/2} dx; Cl_{0,n}) = ⨁̂_{(s,k
 (`Ball/CliffordHermiteOperator.lean`, [DSS92, III.1.2.3, Remark to Theorem 6, p. 307]). Their sum
 acts by `C(s) + C(s + 1) = 2(s + k) + n`, twice the degree of `H_s(M_k)` plus `n`:
 
-* `positionPowerDiracConstant_succ_add` — `C(s + 1) + C(s) = 2(s + k) + n`;
+* `positionPowerDiracConstant_succ_add` (`Polynomial/PositionPowerDirac.lean`) —
+  `C(s + 1) + C(s) = 2(s + k) + n`;
 * `hermiteOscillatorL2`, `closure_polynomialOperator_hermite_add`,
   `isSelfAdjoint_hermiteOscillatorL2` — **`∂ D₊ + D₊ ∂` on the polynomials is essentially
   self-adjoint**, its closure the diagonal operator with eigenvalue `2(s + k) + n` on `H_s(M_k)`;
@@ -56,13 +57,6 @@ open ClassicalAnalysis
 
 variable {n : ℕ}
 
-/-- **The eigenvalues of `∂ D₊ + D₊ ∂`**: `C(s + 1) + C(s) = 2(s + k) + n`. -/
-theorem positionPowerDiracConstant_succ_add (k s : ℕ) :
-    positionPowerDiracConstant n k (s + 1) + positionPowerDiracConstant n k s =
-      2 * (s + k : ℝ) + n := by
-  unfold positionPowerDiracConstant
-  by_cases hs : Even s <;> simp only [hs, Nat.even_add_one, not_true_eq_false,
-    not_false_eq_true, ↓reduceIte] <;> push_cast <;> ring
 
 /-- The eigenvalue `2(s + k) + n` of `∂ D₊ + D₊ ∂` on `H_s(M_k)`. -/
 def hermiteOscillatorEigenvalue (n : ℕ) (i : ℕ × ℕ) : ℝ := 2 * (i.1 + i.2 : ℝ) + n

@@ -246,10 +246,8 @@ theorem norm_quaternionBoxFluxMul_kernel_cube_le {x : EuclideanPoint 4} {r : ℝ
           (norm_sub_le _ _).trans (add_le_add (face i _ (Or.inr rfl)) (face i _ (Or.inl rfl))))
     _ = 32 / Real.pi ^ 2 * M := by simp; ring
 
-/-- `∫ φ q = (∫ φ) q` in `ℍ`. -/
-theorem integral_quaternion_mul_right {α : Type*} [MeasurableSpace α] {μ : Measure α} (q : ℍ)
-    {φ : α → ℍ} (hφ : Integrable φ μ) : ∫ y, φ y * q ∂μ = (∫ y, φ y ∂μ) * q :=
-  ((ContinuousLinearMap.mul ℝ ℍ).flip q).integral_comp_comm hφ
+@[deprecated (since := "2026-11-13")] alias integral_quaternion_mul_right :=
+  ClassicalAnalysis.integral_quaternion_mul_right
 
 /-- `∫_{∂I} h dσ (f − c) = ∫_{∂I} h dσ f − (∫_{∂I} h dσ) c` for `h`, `f` continuous on the faces. -/
 theorem quaternionBoxFluxMul_sub_const {a b : EuclideanPoint 4} {h f : EuclideanPoint 4 → ℍ}
@@ -275,8 +273,8 @@ theorem quaternionBoxFluxMul_sub_const {a b : EuclideanPoint 4} {h f : Euclidean
   simp only [mul_sub, mul_one]
   rw [integral_sub (h1 i _ (Or.inr rfl)) (h2 i _ (Or.inr rfl)),
     integral_sub (h1 i _ (Or.inl rfl)) (h2 i _ (Or.inl rfl)), sub_mul,
-    integral_quaternion_mul_right c (h3 i _ (Or.inr rfl)),
-    integral_quaternion_mul_right c (h3 i _ (Or.inl rfl))]
+    ClassicalAnalysis.integral_quaternion_mul_right c (h3 i _ (Or.inr rfl)),
+    ClassicalAnalysis.integral_quaternion_mul_right c (h3 i _ (Or.inl rfl))]
   abel
 
 /-- A point strictly inside a box is in its interior. -/
@@ -381,12 +379,12 @@ theorem integral_mul_integral_swap {R R' : Set (Fin 3 → ℝ)} (hR : IsCompact 
   calc ∫ y' in R', c * ∫ y in R, F y y' * w y
       = ∫ y' in R', ∫ y in R, c * F y y' * w y := by
         refine setIntegral_congr_fun hR'.measurableSet fun y' hy' => ?_
-        rw [← integral_quaternion_mul_left c (hF1 y' hy')]
+        rw [← ClassicalAnalysis.integral_quaternion_mul_left c (hF1 y' hy')]
         simp only [mul_assoc]
     _ = ∫ y in R, ∫ y' in R', c * F y y' * w y := (integral_integral_swap hint).symm
     _ = ∫ y in R, (∫ y' in R', c * F y y') * w y := by
         refine setIntegral_congr_fun hR.measurableSet fun y hy => ?_
-        rw [integral_quaternion_mul_right (w y) (hF2 y hy)]
+        rw [ClassicalAnalysis.integral_quaternion_mul_right (w y) (hF2 y hy)]
 
 /-- The `y'`-integrability in `integral_mul_integral_swap`. -/
 theorem integrableOn_mul_integral {R R' : Set (Fin 3 → ℝ)} (hR : IsCompact R) (hR' : IsCompact R')
@@ -401,7 +399,7 @@ theorem integrableOn_mul_integral {R R' : Set (Fin 3 → ℝ)} (hR : IsCompact R
     exact hc.integrableOn_compact (hR.prod hR')
   refine hint.integral_prod_right.congr ((ae_restrict_iff' hR'.measurableSet).2
     (Eventually.of_forall fun y' hy' => ?_))
-  exact integral_quaternion_mul_left c (((hF.comp (continuous_id.prodMk continuous_const).continuousOn
+  exact ClassicalAnalysis.integral_quaternion_mul_left c (((hF.comp (continuous_id.prodMk continuous_const).continuousOn
     fun y hy => ⟨hy, hy'⟩).mul hw).integrableOn_compact (μ := volume) hR)
 
 /-- The `y`-integrability in `integral_mul_integral_swap`. -/
@@ -421,7 +419,7 @@ theorem integrableOn_integral_mul {R R' : Set (Fin 3 → ℝ)} (hR : IsCompact R
   have hi : IntegrableOn (fun y' => c * F y y') R' :=
     ((continuousOn_const (c := c)).mul (hF.comp (continuous_const.prodMk continuous_id).continuousOn
       fun y' hy' => ⟨hy, hy'⟩)).integrableOn_compact hR'
-  exact integral_quaternion_mul_right (w y) hi
+  exact ClassicalAnalysis.integral_quaternion_mul_right (w y) hi
 
 /-- **Fubini for two box fluxes**: `∫_{∂J'} dσ_x ∫_{∂J} K(u, x) dσ_u h(u) =
 ∫_{∂J} (∫_{∂J'} dσ_x K(u, x)) dσ_u h(u)` for `K` continuous on the products of faces. -/

@@ -67,6 +67,16 @@ theorem smoothPartial_comp_linearMap_apply (i : Fin n)
   rw [hchain]
   rfl
 
+/-- `D(−h) = −D h` where `h` is differentiable. -/
+theorem smoothDirac_neg_apply {h : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {x : EuclideanPoint n} (hd : DifferentiableAt ℝ (cliffordCoordinates h) x) :
+    smoothDirac (fun y => -h y) x = -smoothDirac h x := by
+  simp only [smoothDirac, ← Finset.sum_neg_distrib]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  have := smoothPartial_comp_linearMap_apply j (-LinearMap.id) hd
+  simp only [LinearMap.neg_apply, LinearMap.id_apply] at this
+  rw [this, smul_neg]
+
 /-- `D (f c) = (D f) c` for a constant `c`, at a point where the coordinates are differentiable. -/
 theorem smoothDirac_mul_const_apply {m : ℕ} {f : EuclideanPoint m → EuclideanCliffordAlgebra m}
     {x : EuclideanPoint m} (hf : DifferentiableAt ℝ (cliffordCoordinates f) x)
@@ -76,6 +86,16 @@ theorem smoothDirac_mul_const_apply {m : ℕ} {f : EuclideanPoint m → Euclidea
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [show (fun z => f z * c) = fun z => LinearMap.mulRight ℝ c (f z) from rfl,
     smoothPartial_comp_linearMap_apply i _ hf, LinearMap.mulRight_apply, mul_assoc]
+
+/-- `D (c f) = c D f` at a point where the coordinates are differentiable. -/
+theorem smoothDirac_const_smul_apply {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {x : EuclideanPoint n} (hf : DifferentiableAt ℝ (cliffordCoordinates f) x) (c : ℝ) :
+    smoothDirac (fun y => c • f y) x = c • smoothDirac f x := by
+  simp only [smoothDirac, Finset.smul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [show (fun y => c • f y) = fun y => (c • LinearMap.id : EuclideanCliffordAlgebra n →ₗ[ℝ] _) (f y)
+    from rfl, smoothPartial_comp_linearMap_apply i _ hf]
+  simp
 
 /-- The smooth right Dirac operator `D_r f = ∑ᵢ (∂ᵢ f) eᵢ`, generators on the right. -/
 def smoothRightDirac (f : EuclideanPoint n → EuclideanCliffordAlgebra n) :

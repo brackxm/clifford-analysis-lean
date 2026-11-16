@@ -8,7 +8,7 @@ module
 
 public import CliffordAnalysis.Spherical.HilbertSum
 public import CliffordAnalysis.Spherical.Spin.Rotation
-public import ClassicalAnalysis.Gegenbauer.Basic
+public import ClassicalAnalysis.Gegenbauer.UniformBound
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 public import Mathlib.Analysis.InnerProductSpace.Dual
@@ -1287,24 +1287,13 @@ theorem eq_gegenbauerPolynomial_of_invariant (hn : 3 ≤ n) {k : ℕ} {Y : unitS
   ring
 
 /-- **The bound of [BDS82, 11.1.2, p. 66]**: `|C_k^{(n−2)/2}(t)| ≤ C_k^{(n−2)/2}(1)` on
-`[−1, 1]` for `n ≥ 3`, i.e. `|P_k| ≤ 1` for the normalized polynomial; from
-`|Z_k(ω, η)| ≤ Z_k(η, η)`. -/
+`[−1, 1]` for `n ≥ 3`, i.e. `|P_k| ≤ 1` for the normalized polynomial; the classical bound
+`ClassicalAnalysis.abs_gegenbauerPolynomial_eval_le_eval_one` at `μ = (n − 2)/2 > 0`. -/
 theorem abs_gegenbauerPolynomial_le (hn : 3 ≤ n) (k : ℕ) {t : ℝ} (ht : t ∈ Set.Icc (-1 : ℝ) 1) :
     |(gegenbauerPolynomial (((n : ℝ) - 2) / 2) k).eval t| ≤
       (gegenbauerPolynomial (((n : ℝ) - 2) / 2) k).eval 1 := by
-  have hn2 : 2 ≤ n := by omega
-  obtain ⟨ω, hω⟩ := exists_planeSpherePoint hn2 (t := t) (by nlinarith [ht.1, ht.2])
-  have h := abs_zonalKernel_le k ω (zonalPole hn2)
-  rw [zonalKernel_eq_gegenbauerPolynomial hn, zonalKernel_eq_gegenbauerPolynomial hn,
-    inner_zonalPole, hω, inner_zonalPole_self, abs_mul] at h
   have hn3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
-  have hc : 0 < (2 * k + n - 2) / ((n - 2) * (sphereMeasure n).real Set.univ) := by
-    have := sphereMeasure_real_univ_pos (by omega : 0 < n)
-    have : (0 : ℝ) < n - 2 := by linarith
-    have : (0 : ℝ) < 2 * k + n - 2 := by linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
-    positivity
-  rw [abs_of_pos hc] at h
-  exact le_of_mul_le_mul_left h hc
+  exact abs_gegenbauerPolynomial_eval_le_eval_one (by linarith) k ht
 
 /-- The length of the circle: `σ(S¹) = 2π`. -/
 theorem sphereMeasure_real_univ_two : (sphereMeasure 2).real Set.univ = 2 * Real.pi := by

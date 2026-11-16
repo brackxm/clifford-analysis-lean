@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Meromorphic.Complex
 public import CliffordAnalysis.GeneralizedPower.IntegralContinuation
+public import ClassicalAnalysis.ComplexPochhammer
 
 /-!
 # The Beta constants in complex `α`: holomorphy and the order of the poles
@@ -103,13 +104,8 @@ theorem tendsto_affine_nhdsNE_complex {c : ℂ} (hc : c ≠ 0) (d z₀ : ℂ) :
     simp only [mem_singleton_iff] at h ⊢
     exact mul_left_cancel₀ hc (add_right_cancel h)
 
-/-- `Γ` is holomorphic off its poles: `Γ = 1/(1/Γ)` with `1/Γ` entire. -/
-theorem analyticAt_complexGamma {s : ℂ} (hs : ∀ m : ℕ, s ≠ -m) :
-    AnalyticAt ℂ Complex.Gamma s := by
-  have h : AnalyticAt ℂ (fun s : ℂ => ((Complex.Gamma s)⁻¹)⁻¹) s :=
-    (Complex.differentiable_one_div_Gamma.analyticAt s).inv
-      (inv_ne_zero (Complex.Gamma_ne_zero hs))
-  simpa only [inv_inv] using h
+@[deprecated (since := "2026-11-13")]
+alias analyticAt_complexGamma := ClassicalAnalysis.analyticAt_complexGamma
 
 /-- **The residues of the complex `Γ`**: `(s + l) Γ(s) → (−1)ˡ/l!` as `s → −l`, `s ≠ −l`. -/
 theorem tendsto_add_mul_complexGamma_nhdsNE (l : ℕ) :
@@ -207,9 +203,9 @@ theorem analyticOnNhd_betaHalfComplex {a : ℝ} (ha : 0 < a) :
   intro α hα
   obtain ⟨h₁, h₂⟩ := betaHalf_args_ne hα
   have c₁ : AnalyticAt ℂ (fun α : ℂ => Complex.Gamma ((α + 1) / 2)) α :=
-    (analyticAt_complexGamma h₁).comp (f := fun α : ℂ => (α + 1) / 2) (by fun_prop)
+    (ClassicalAnalysis.analyticAt_complexGamma h₁).comp (f := fun α : ℂ => (α + 1) / 2) (by fun_prop)
   have c₂ : AnalyticAt ℂ (fun α : ℂ => Complex.Gamma (a - (α + 1) / 2)) α :=
-    (analyticAt_complexGamma h₂).comp (f := fun α : ℂ => a - (α + 1) / 2) (by fun_prop)
+    (ClassicalAnalysis.analyticAt_complexGamma h₂).comp (f := fun α : ℂ => a - (α + 1) / 2) (by fun_prop)
   exact (c₁.mul c₂).div analyticAt_const
     (mul_ne_zero two_ne_zero (complexGamma_ofReal_ne_zero ha))
 
@@ -262,7 +258,7 @@ theorem tendsto_mul_betaHalfComplex_neg (l : ℕ) {a : ℝ} (ha : 0 < a) :
     have : (0 : ℝ) ≤ m := m.cast_nonneg
     linarith
   have hc : ContinuousAt (fun α : ℂ => Complex.Gamma (a - (α + 1) / 2)) (-(2 * l + 1 : ℂ)) :=
-    ((analyticAt_complexGamma hpole).comp
+    ((ClassicalAnalysis.analyticAt_complexGamma hpole).comp
       (f := fun α : ℂ => a - (α + 1) / 2) (by fun_prop)).continuousAt
   have h₂ := hc.tendsto.mono_left (nhdsWithin_le_nhds (s := {(-(2 * l + 1 : ℂ))}ᶜ))
   have h := ((h₁.const_mul 2).mul h₂).div_const (2 * Complex.Gamma a)

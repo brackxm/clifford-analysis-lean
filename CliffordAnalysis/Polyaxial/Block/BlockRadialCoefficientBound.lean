@@ -162,7 +162,7 @@ theorem continuousOn_tsum_eval_of_abs_le (M : ℕ) (P : ℕ → MvPolynomial (Fi
   have hcont : ContinuousOn (fun s => ∑' d, MvPolynomial.eval s (P d)) K := by
     refine hunif.continuousOn (Eventually.of_forall (fun t => ?_)).frequently
     exact (continuous_finsetSum _ fun d _ =>
-      (contDiff_eval_mvPolynomial _).continuous).continuousOn
+      (ClassicalAnalysis.contDiff_eval_mvPolynomial _ (k := 0)).continuous).continuousOn
   have hs0K : s0 ∈ K := by rw [hK]; exact ⟨hs0.1, hr0.le⟩
   refine (hcont s0 hs0K).mono_of_mem_nhdsWithin ?_
   have hopen : IsOpen {s : Fin N → ℝ | Real.sqrt (∑ l, s l) < r} :=

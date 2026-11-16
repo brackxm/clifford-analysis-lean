@@ -21,10 +21,10 @@ multi-index `β` [BDS82, 22.6, pp. 172–173], and the indicatrix of the functio
 
 ## Main results
 
-* `smoothPartialWord`, `smoothPartialMulti` — the iterated coordinate derivative
-  `∂_{i₁} ⋯ ∂_{i_k}` along a word `[i₁, …, i_k]` of coordinates, and the source's `∂^β` for a
-  multi-index `β ∈ ℕ^{n+1}`, the word `0^{β₀} 1^{β₁} ⋯ n^{βₙ}`, of length `|β|`
-  (`length_multiIndexWord`).
+* `smoothPartialWord`, `smoothPartialMulti` (defined in `Smooth/Derivative.lean`) — the
+  iterated coordinate derivative `∂_{i₁} ⋯ ∂_{i_k}` along a word `[i₁, …, i_k]` of coordinates,
+  and the source's `∂^β` for a multi-index `β ∈ ℕ^{n+1}`, the word `0^{β₀} 1^{β₁} ⋯ n^{βₙ}`, of
+  length `|β|` (`length_multiIndexWord`).
 * `smoothRightDirac_smoothPartialWord_eq_zero` — **`∂^β u` is again right monogenic** off `K`
   [BDS82, 22.6, p. 172, first line of the proof]; `smoothDirac_smoothPartialWord_eq_zero`, the
   same for `∂^β f` monogenic in `Ω`.
@@ -73,39 +73,6 @@ namespace CliffordAnalysis
 variable {n : ℕ}
 
 /-! ### Iterated coordinate derivatives -/
-
-/-- The iterated coordinate derivative `∂_{i₁} ∂_{i₂} ⋯ ∂_{i_k} f` along the word
-`[i₁, …, i_k]`, the innermost derivative being the last letter. -/
-def smoothPartialWord {m : ℕ} (L : List (Fin m))
-    (f : EuclideanPoint m → EuclideanCliffordAlgebra m) :
-    EuclideanPoint m → EuclideanCliffordAlgebra m :=
-  L.foldr (fun i g => smoothPartial i g) f
-
-@[simp]
-theorem smoothPartialWord_nil {m : ℕ} (f : EuclideanPoint m → EuclideanCliffordAlgebra m) :
-    smoothPartialWord [] f = f := rfl
-
-@[simp]
-theorem smoothPartialWord_cons {m : ℕ} (i : Fin m) (L : List (Fin m))
-    (f : EuclideanPoint m → EuclideanCliffordAlgebra m) :
-    smoothPartialWord (i :: L) f = smoothPartial i (smoothPartialWord L f) := rfl
-
-/-- The word `0^{β₀} 1^{β₁} ⋯ (m−1)^{β_{m−1}}` of a multi-index `β ∈ ℕ^m`. -/
-def multiIndexWord {m : ℕ} (β : Fin m → ℕ) : List (Fin m) :=
-  (List.finRange m).flatMap fun i => List.replicate (β i) i
-
-/-- The word of `β` has length `|β| = ∑ᵢ βᵢ`. -/
-theorem length_multiIndexWord {m : ℕ} (β : Fin m → ℕ) :
-    (multiIndexWord β).length = ∑ i, β i := by
-  rw [multiIndexWord, List.length_flatMap, Fin.sum_univ_def]
-  simp only [List.length_replicate]
-
-/-- **The derivative `∂^β f = ∂₀^{β₀} ∂₁^{β₁} ⋯ f`** of a multi-index `β`
-[BDS82, 22.6, p. 172]. -/
-def smoothPartialMulti {m : ℕ} (β : Fin m → ℕ)
-    (f : EuclideanPoint m → EuclideanCliffordAlgebra m) :
-    EuclideanPoint m → EuclideanCliffordAlgebra m :=
-  smoothPartialWord (multiIndexWord β) f
 
 /-- Coordinate derivatives commute with negation, for any function. -/
 theorem smoothPartial_neg {m : ℕ} (i : Fin m)

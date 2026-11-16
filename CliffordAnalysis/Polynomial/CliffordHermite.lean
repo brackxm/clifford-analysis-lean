@@ -7,8 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.PositionPowerDirac
-public import Mathlib.RingTheory.Polynomial.Pochhammer
-public import Mathlib.Tactic.LinearCombination
+public import ClassicalAnalysis.Auxiliary
 
 /-!
 # Clifford–Hermite polynomials
@@ -166,12 +165,8 @@ theorem hermiteCoeff_succ_succ_mul (n k p i : ℕ) :
   push_cast at hc
   linear_combination (-2 * ∏ l ∈ Ico (i + 1) (p + 1), hermiteFactor n k l) * hc
 
-/-- The rising factorial as a product. -/
-theorem ascPochhammer_eval_eq_prod_range (m : ℕ) (x : ℝ) :
-    (ascPochhammer ℝ m).eval x = ∏ j ∈ range m, (x + j) := by
-  induction m with
-  | zero => simp
-  | succ m ih => rw [ascPochhammer_succ_eval, ih, prod_range_succ]
+@[deprecated (since := "2026-11-13")]
+alias ascPochhammer_eval_eq_prod_range := ClassicalAnalysis.ascPochhammer_eval_eq_prod_range
 
 /-- **The coefficients as Pochhammer symbols**:
 `c_k(p, i) = 2^{p−i} C(p, i) (n/2 + k + i)_{p−i}`.  This is the form in which the coefficients
@@ -180,7 +175,7 @@ of `2^p (n/2 + k)_p ₁F₁(−p; n/2 + k; −x²/2)` come out, since
 theorem hermiteCoeff_eq_ascPochhammer (n k p i : ℕ) :
     hermiteCoeff n k p i =
       2 ^ (p - i) * (p.choose i : ℝ) * (ascPochhammer ℝ (p - i)).eval ((n : ℝ) / 2 + k + i) := by
-  rw [hermiteCoeff, ascPochhammer_eval_eq_prod_range, prod_Ico_eq_prod_range]
+  rw [hermiteCoeff, ClassicalAnalysis.ascPochhammer_eval_eq_prod_range, prod_Ico_eq_prod_range]
   have : ∀ j ∈ range (p - i), hermiteFactor n k (i + j) = 2 * ((n : ℝ) / 2 + k + i + j) :=
     fun j _ => by simp only [hermiteFactor]; push_cast; ring
   rw [prod_congr rfl this, prod_mul_distrib, prod_const, card_range]

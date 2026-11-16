@@ -26,6 +26,8 @@ range `s > −n` where `r^{n−1+s}` is integrable at `0`.
   `integrableOn_fun_norm_addHaar`, transported.
 * `integrableOn_euclideanNorm_rpow_ball` — for `0 < n` and `−n < s`, `|x|^s` is integrable on
   every Euclidean ball centred at the origin.
+* `integrableOn_lt_euclideanNorm` — a function continuous off the origin with compact support is
+  integrable on `{|x| > ε}`.
 * `locallyIntegrable_euclideanNorm_rpow` — for `0 < n` and `−n < s`, `|x|^s` is locally
   integrable on `ℝⁿ`; in particular `|x|^{1−n}`, the size of the Cauchy kernel, for every
   `n ≥ 1` (`locallyIntegrable_euclideanNorm_rpow_one_sub`).
@@ -100,6 +102,20 @@ theorem integrableOn_euclideanNorm_rpow_ball (hn : 0 < n) {s : ℝ} (hs : -(n : 
   have hr0 : 0 < r := hr.1
   simp only [smul_eq_mul]
   rw [Real.rpow_add hr0, Real.rpow_natCast, mul_comm]
+
+/-- A function continuous off the origin with compact support is integrable on `{|x| > ε}`. -/
+theorem integrableOn_lt_euclideanNorm {E : Type*} [NormedAddCommGroup E]
+    {f : EuclideanPoint n → E} (hf : ContinuousOn f {x | x ≠ 0}) (hc : HasCompactSupport f)
+    {ε : ℝ} (hε : 0 < ε) : IntegrableOn f {x | ε < euclideanNorm x} := by
+  have hK : IsCompact ({x | ε ≤ euclideanNorm x} ∩ tsupport f) :=
+    hc.inter_left (isClosed_le continuous_const continuous_euclideanNorm)
+  refine (ContinuousOn.integrableOn_compact hK (hf.mono fun x hx h => ?_)).of_forall_sdiff_eq_zero
+    (measurableSet_lt measurable_const continuous_euclideanNorm.measurable) fun x hx => ?_
+  · have : euclideanNorm x = 0 := by
+      rw [h, euclideanNorm, euclideanNormSq]; simp
+    linarith [hx.1.out]
+  · by_contra h0
+    exact hx.2 ⟨show ε ≤ euclideanNorm x from le_of_lt hx.1.out, subset_tsupport f h0⟩
 
 /-- **`|x|^s` is locally integrable on `ℝⁿ` for `s > −n`** (`0 < n`).  Every point has the
 Euclidean ball of radius `|x| + 1` as an open neighbourhood, on which

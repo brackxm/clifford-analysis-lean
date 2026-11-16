@@ -264,4 +264,16 @@ theorem halfLinePowerCont_eq_of_le {N' : ℕ} (hφ' : ContDiff ℝ N' φ) (hNN :
   rw [sum_congr rfl fun k hk => (hmono k hk).2]
   ring
 
+open scoped ContDiff in
+omit hφ hφ_top in
+/-- The iterated derivatives of `r ↦ (g r : ℂ)` are those of `g`, for `g` smooth. -/
+theorem iteratedDeriv_ofReal_comp {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (k : ℕ) (x : ℝ) :
+    iteratedDeriv k (fun r => (g r : ℂ)) x = ((iteratedDeriv k g x : ℝ) : ℂ) := by
+  induction k generalizing x with
+  | zero => simp
+  | succ k ih =>
+    rw [iteratedDeriv_succ, funext ih, iteratedDeriv_succ]
+    exact ((hg.differentiable_iteratedDeriv k (by exact_mod_cast WithTop.coe_lt_top _)) x
+      ).hasDerivAt.ofReal_comp.deriv
+
 end ClassicalAnalysis

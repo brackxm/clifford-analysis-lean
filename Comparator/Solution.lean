@@ -323,9 +323,1791 @@ theorem BCRS89.section4_pseudoDirac_printed : type_of% @CliffordAnalysis.BCRS89.
 
 theorem BCRS89.section5_c_printed : type_of% @CliffordAnalysis.BCRS89.section5_c_printed := @CliffordAnalysis.BCRS89.section5_c_printed
 
+theorem BD03.lemma_2_1 : type_of% @CliffordAnalysis.BD03.lemma_2_1 := @CliffordAnalysis.BD03.lemma_2_1
+
+theorem BD03.equation_1_4 : type_of% @CliffordAnalysis.BD03.equation_1_4 := @CliffordAnalysis.BD03.equation_1_4
+
+theorem BD03.section_2_splitting : type_of% @CliffordAnalysis.BD03.section_2_splitting := @CliffordAnalysis.BD03.section_2_splitting
+
+theorem BD03.theorem_2_1 : type_of% @CliffordAnalysis.BD03.theorem_2_1 := @CliffordAnalysis.BD03.theorem_2_1
+
+theorem BD03.theorem_2_1_harmonic : type_of% @CliffordAnalysis.BD03.theorem_2_1_harmonic := @CliffordAnalysis.BD03.theorem_2_1_harmonic
+
+theorem BD03.section_2_special_case : type_of% @CliffordAnalysis.BD03.section_2_special_case := @CliffordAnalysis.BD03.section_2_special_case
+
+theorem BD03.theorem_2_2_i : type_of% @CliffordAnalysis.BD03.theorem_2_2_i := @CliffordAnalysis.BD03.theorem_2_2_i
+
+theorem BD03.theorem_2_2_ii_iii : type_of% @CliffordAnalysis.BD03.theorem_2_2_ii_iii := @CliffordAnalysis.BD03.theorem_2_2_ii_iii
+
+theorem BD03.section_2_conjugate_form : type_of% @CliffordAnalysis.BD03.section_2_conjugate_form := @CliffordAnalysis.BD03.section_2_conjugate_form
+
+theorem BD03.theorem_2_3 : type_of% @CliffordAnalysis.BD03.theorem_2_3 := @CliffordAnalysis.BD03.theorem_2_3
+
+theorem BD03.remark_2_1 : type_of% @CliffordAnalysis.BD03.remark_2_1 := @CliffordAnalysis.BD03.remark_2_1
+
+theorem BD03.remark_2_3 : type_of% @CliffordAnalysis.BD03.remark_2_3 := @CliffordAnalysis.BD03.remark_2_3
+
+theorem BD03.remark_2_3_converse : type_of% @CliffordAnalysis.BD03.remark_2_3_converse := @CliffordAnalysis.BD03.remark_2_3_converse
+
+theorem BD03.remark_2_4 : type_of% @CliffordAnalysis.BD03.remark_2_4 := @CliffordAnalysis.BD03.remark_2_4
+
+theorem BD03.theorem_3_1 : type_of% @CliffordAnalysis.BD03.theorem_3_1 := @CliffordAnalysis.BD03.theorem_3_1
+
+theorem BD03.equation_3_1 : type_of% @CliffordAnalysis.BD03.equation_3_1 := @CliffordAnalysis.BD03.equation_3_1
+
+theorem BD03.equation_3_2 : type_of% @CliffordAnalysis.BD03.equation_3_2 := @CliffordAnalysis.BD03.equation_3_2
+
+theorem BD03.equation_4_2 : type_of% @CliffordAnalysis.BD03.equation_4_2 := @CliffordAnalysis.BD03.equation_4_2
+
+theorem BD03.equation_4_4 : type_of% @CliffordAnalysis.BD03.equation_4_4 := @CliffordAnalysis.BD03.equation_4_4
+
+theorem BD03.equation_4_3 : type_of% @CliffordAnalysis.BD03.equation_4_3 := @CliffordAnalysis.BD03.equation_4_3
+
+theorem BD03.equation_4_5 : type_of% @CliffordAnalysis.BD03.equation_4_5 := @CliffordAnalysis.BD03.equation_4_5
+
+theorem BD03.theorem_4_1 : type_of% @CliffordAnalysis.BD03.theorem_4_1 := @CliffordAnalysis.BD03.theorem_4_1
+
+theorem BD03.equation_4_8 : type_of% @CliffordAnalysis.BD03.equation_4_8 := @CliffordAnalysis.BD03.equation_4_8
+
+theorem BD03.theorem_4_2 : type_of% @CliffordAnalysis.BD03.theorem_4_2 := @CliffordAnalysis.BD03.theorem_4_2
+
+theorem BD03.theorem_4_2_conjugate : type_of% @CliffordAnalysis.BD03.theorem_4_2_conjugate := @CliffordAnalysis.BD03.theorem_4_2_conjugate
+
+theorem BD03.remark_4_3 : type_of% @CliffordAnalysis.BD03.remark_4_3 := @CliffordAnalysis.BD03.remark_4_3
+
+theorem BD03.remark_4_4 : type_of% @CliffordAnalysis.BD03.remark_4_4 := @CliffordAnalysis.BD03.remark_4_4
+
+theorem BD03.remark_4_5 : type_of% @CliffordAnalysis.BD03.remark_4_5 := @CliffordAnalysis.BD03.remark_4_5
+
+theorem BD03.remark_4_6 : type_of% @CliffordAnalysis.BD03.remark_4_6 := @CliffordAnalysis.BD03.remark_4_6
+
+theorem BD03.equation_4_11 : type_of% @CliffordAnalysis.BD03.equation_4_11 := @CliffordAnalysis.BD03.equation_4_11
+
+theorem BD03.section_4_3_potential : type_of% @CliffordAnalysis.BD03.section_4_3_potential := @CliffordAnalysis.BD03.section_4_3_potential
+
+theorem BD03.section_4_3_basis : type_of% @CliffordAnalysis.BD03.section_4_3_basis := @CliffordAnalysis.BD03.section_4_3_basis
+
+theorem BD03.section_4_3_restriction : type_of% @CliffordAnalysis.BD03.section_4_3_restriction := @CliffordAnalysis.BD03.section_4_3_restriction
+
+theorem BD03.section_4_3_uniqueness : type_of% @CliffordAnalysis.BD03.section_4_3_uniqueness := @CliffordAnalysis.BD03.section_4_3_uniqueness
+
+theorem BD03.theorem_4_3 : type_of% @CliffordAnalysis.BD03.theorem_4_3 := @CliffordAnalysis.BD03.theorem_4_3
+
+theorem BD03.equation_4_2_printed : type_of% @CliffordAnalysis.BD03.equation_4_2_printed := @CliffordAnalysis.BD03.equation_4_2_printed
+
+theorem BD03.section_4_1_harmonic_printed : type_of% @CliffordAnalysis.BD03.section_4_1_harmonic_printed := @CliffordAnalysis.BD03.section_4_1_harmonic_printed
+
+theorem BD03.remark_4_4_printed : type_of% @CliffordAnalysis.BD03.remark_4_4_printed := @CliffordAnalysis.BD03.remark_4_4_printed
+
+theorem BD03.remark_4_5_printed : type_of% @CliffordAnalysis.BD03.remark_4_5_printed := @CliffordAnalysis.BD03.remark_4_5_printed
+
 theorem BDH.section_3_2 : type_of% @CliffordAnalysis.BDH.section_3_2 := @CliffordAnalysis.BDH.section_3_2
 
 theorem BDH.section_3_2_uniform : type_of% @CliffordAnalysis.BDH.section_3_2_uniform := @CliffordAnalysis.BDH.section_3_2_uniform
+
+theorem BDKD05.section_2_sq : type_of% @CliffordAnalysis.BDKD05.section_2_sq := @CliffordAnalysis.BDKD05.section_2_sq
+
+theorem BDKD05.section_2_dot : type_of% @CliffordAnalysis.BDKD05.section_2_dot := @CliffordAnalysis.BDKD05.section_2_dot
+
+theorem BDKD05.section_2_wedge : type_of% @CliffordAnalysis.BDKD05.section_2_wedge := @CliffordAnalysis.BDKD05.section_2_wedge
+
+theorem BDKD05.section_2_conj : type_of% @CliffordAnalysis.BDKD05.section_2_conj := @CliffordAnalysis.BDKD05.section_2_conj
+
+theorem BDKD05.section_2_fundamental_solution : type_of% @CliffordAnalysis.BDKD05.section_2_fundamental_solution := @CliffordAnalysis.BDKD05.section_2_fundamental_solution
+
+theorem BDKD05.section_2_conj_dirac : type_of% @CliffordAnalysis.BDKD05.section_2_conj_dirac := @CliffordAnalysis.BDKD05.section_2_conj_dirac
+
+theorem BDKD05.section_2_laplace : type_of% @CliffordAnalysis.BDKD05.section_2_laplace := @CliffordAnalysis.BDKD05.section_2_laplace
+
+theorem BDKD05.section_2_harmonic : type_of% @CliffordAnalysis.BDKD05.section_2_harmonic := @CliffordAnalysis.BDKD05.section_2_harmonic
+
+theorem BDKD05.section_2_spherical : type_of% @CliffordAnalysis.BDKD05.section_2_spherical := @CliffordAnalysis.BDKD05.section_2_spherical
+
+theorem BDKD05.proposition_3_1_i : type_of% @CliffordAnalysis.BDKD05.proposition_3_1_i := @CliffordAnalysis.BDKD05.proposition_3_1_i
+
+theorem BDKD05.proposition_3_1_ii : type_of% @CliffordAnalysis.BDKD05.proposition_3_1_ii := @CliffordAnalysis.BDKD05.proposition_3_1_ii
+
+theorem BDKD05.proposition_3_1_iii : type_of% @CliffordAnalysis.BDKD05.proposition_3_1_iii := @CliffordAnalysis.BDKD05.proposition_3_1_iii
+
+theorem BDKD05.proposition_3_1_iv : type_of% @CliffordAnalysis.BDKD05.proposition_3_1_iv := @CliffordAnalysis.BDKD05.proposition_3_1_iv
+
+theorem BDKD05.proposition_3_1_v : type_of% @CliffordAnalysis.BDKD05.proposition_3_1_v := @CliffordAnalysis.BDKD05.proposition_3_1_v
+
+theorem BDKD05.proposition_3_1_vi : type_of% @CliffordAnalysis.BDKD05.proposition_3_1_vi := @CliffordAnalysis.BDKD05.proposition_3_1_vi
+
+theorem BDKD05.lemma_3_2 : type_of% @CliffordAnalysis.BDKD05.lemma_3_2 := @CliffordAnalysis.BDKD05.lemma_3_2
+
+theorem BDKD05.remark_3_3 : type_of% @CliffordAnalysis.BDKD05.remark_3_3 := @CliffordAnalysis.BDKD05.remark_3_3
+
+theorem BDKD05.lemma_3_4 : type_of% @CliffordAnalysis.BDKD05.lemma_3_4 := @CliffordAnalysis.BDKD05.lemma_3_4
+
+theorem BDKD05.lemma_3_6 : type_of% @CliffordAnalysis.BDKD05.lemma_3_6 := @CliffordAnalysis.BDKD05.lemma_3_6
+
+theorem BDKD05.proposition_3_8_dirac : type_of% @CliffordAnalysis.BDKD05.proposition_3_8_dirac := @CliffordAnalysis.BDKD05.proposition_3_8_dirac
+
+theorem BDKD05.proposition_3_8_omega : type_of% @CliffordAnalysis.BDKD05.proposition_3_8_omega := @CliffordAnalysis.BDKD05.proposition_3_8_omega
+
+theorem BDKD05.proposition_3_8_omega_sandwich : type_of% @CliffordAnalysis.BDKD05.proposition_3_8_omega_sandwich := @CliffordAnalysis.BDKD05.proposition_3_8_omega_sandwich
+
+theorem BDKD05.proposition_3_8_omega_sq : type_of% @CliffordAnalysis.BDKD05.proposition_3_8_omega_sq := @CliffordAnalysis.BDKD05.proposition_3_8_omega_sq
+
+theorem BDKD05.proposition_3_8_laplace_beltrami : type_of% @CliffordAnalysis.BDKD05.proposition_3_8_laplace_beltrami := @CliffordAnalysis.BDKD05.proposition_3_8_laplace_beltrami
+
+theorem BDKD05.section_3_inner : type_of% @CliffordAnalysis.BDKD05.section_3_inner := @CliffordAnalysis.BDKD05.section_3_inner
+
+theorem BDKD05.section_3_outer : type_of% @CliffordAnalysis.BDKD05.section_3_outer := @CliffordAnalysis.BDKD05.section_3_outer
+
+theorem BDKD05.remark_3_9 : type_of% @CliffordAnalysis.BDKD05.remark_3_9 := @CliffordAnalysis.BDKD05.remark_3_9
+
+theorem BDKD05.remark_3_9_mean : type_of% @CliffordAnalysis.BDKD05.remark_3_9_mean := @CliffordAnalysis.BDKD05.remark_3_9_mean
+
+theorem BDKD05.section_3_vector : type_of% @CliffordAnalysis.BDKD05.section_3_vector := @CliffordAnalysis.BDKD05.section_3_vector
+
+theorem BDKD05.section_3_split : type_of% @CliffordAnalysis.BDKD05.section_3_split := @CliffordAnalysis.BDKD05.section_3_split
+
+theorem BDKD05.proposition_3_10_i_ii : type_of% @CliffordAnalysis.BDKD05.proposition_3_10_i_ii := @CliffordAnalysis.BDKD05.proposition_3_10_i_ii
+
+theorem BDKD05.proposition_3_10_iii_iv : type_of% @CliffordAnalysis.BDKD05.proposition_3_10_iii_iv := @CliffordAnalysis.BDKD05.proposition_3_10_iii_iv
+
+theorem BDKD05.proposition_3_10_proof : type_of% @CliffordAnalysis.BDKD05.proposition_3_10_proof := @CliffordAnalysis.BDKD05.proposition_3_10_proof
+
+theorem BDKD05.proposition_3_10_swap : type_of% @CliffordAnalysis.BDKD05.proposition_3_10_swap := @CliffordAnalysis.BDKD05.proposition_3_10_swap
+
+theorem BDKD05.corollary_3_11_i : type_of% @CliffordAnalysis.BDKD05.corollary_3_11_i := @CliffordAnalysis.BDKD05.corollary_3_11_i
+
+theorem BDKD05.corollary_3_11_ii : type_of% @CliffordAnalysis.BDKD05.corollary_3_11_ii := @CliffordAnalysis.BDKD05.corollary_3_11_ii
+
+theorem BDKD05.corollary_3_11_iii_iv : type_of% @CliffordAnalysis.BDKD05.corollary_3_11_iii_iv := @CliffordAnalysis.BDKD05.corollary_3_11_iii_iv
+
+theorem BDKD05.remark_3_12 : type_of% @CliffordAnalysis.BDKD05.remark_3_12 := @CliffordAnalysis.BDKD05.remark_3_12
+
+theorem BDKD05.section_4_integrable : type_of% @CliffordAnalysis.BDKD05.section_4_integrable := @CliffordAnalysis.BDKD05.section_4_integrable
+
+theorem BDKD05.section_4 : type_of% @CliffordAnalysis.BDKD05.section_4 := @CliffordAnalysis.BDKD05.section_4
+
+theorem BDKD05.section_4_holomorphic : type_of% @CliffordAnalysis.BDKD05.section_4_holomorphic := @CliffordAnalysis.BDKD05.section_4_holomorphic
+
+theorem BDKD05.section_4_residue : type_of% @CliffordAnalysis.BDKD05.section_4_residue := @CliffordAnalysis.BDKD05.section_4_residue
+
+theorem BDKD05.section_4_derivative : type_of% @CliffordAnalysis.BDKD05.section_4_derivative := @CliffordAnalysis.BDKD05.section_4_derivative
+
+theorem BDKD05.section_4_multiplication : type_of% @CliffordAnalysis.BDKD05.section_4_multiplication := @CliffordAnalysis.BDKD05.section_4_multiplication
+
+theorem BDKD05.section_4_pseudofunction : type_of% @CliffordAnalysis.BDKD05.section_4_pseudofunction := @CliffordAnalysis.BDKD05.section_4_pseudofunction
+
+theorem BDKD05.section_4_pseudofunction_derivative : type_of% @CliffordAnalysis.BDKD05.section_4_pseudofunction_derivative := @CliffordAnalysis.BDKD05.section_4_pseudofunction_derivative
+
+theorem BDKD05.section_4_pseudofunction_mul_one : type_of% @CliffordAnalysis.BDKD05.section_4_pseudofunction_mul_one := @CliffordAnalysis.BDKD05.section_4_pseudofunction_mul_one
+
+theorem BDKD05.section_4_pseudofunction_mul : type_of% @CliffordAnalysis.BDKD05.section_4_pseudofunction_mul := @CliffordAnalysis.BDKD05.section_4_pseudofunction_mul
+
+theorem BDKD05.lemma_4_1 : type_of% @CliffordAnalysis.BDKD05.lemma_4_1 := @CliffordAnalysis.BDKD05.lemma_4_1
+
+theorem BDKD05.proposition_5_1_i_zero : type_of% @CliffordAnalysis.BDKD05.proposition_5_1_i_zero := @CliffordAnalysis.BDKD05.proposition_5_1_i_zero
+
+theorem BDKD05.proposition_5_1_i_two : type_of% @CliffordAnalysis.BDKD05.proposition_5_1_i_two := @CliffordAnalysis.BDKD05.proposition_5_1_i_two
+
+theorem BDKD05.proposition_5_1_ii : type_of% @CliffordAnalysis.BDKD05.proposition_5_1_ii := @CliffordAnalysis.BDKD05.proposition_5_1_ii
+
+theorem BDKD05.proposition_5_2_i : type_of% @CliffordAnalysis.BDKD05.proposition_5_2_i := @CliffordAnalysis.BDKD05.proposition_5_2_i
+
+theorem BDKD05.proposition_5_2_ii : type_of% @CliffordAnalysis.BDKD05.proposition_5_2_ii := @CliffordAnalysis.BDKD05.proposition_5_2_ii
+
+theorem BDKD05.proposition_5_2_iii : type_of% @CliffordAnalysis.BDKD05.proposition_5_2_iii := @CliffordAnalysis.BDKD05.proposition_5_2_iii
+
+theorem BDKD05.proposition_5_2_iv : type_of% @CliffordAnalysis.BDKD05.proposition_5_2_iv := @CliffordAnalysis.BDKD05.proposition_5_2_iv
+
+theorem BDKD05.proposition_5_4_i : type_of% @CliffordAnalysis.BDKD05.proposition_5_4_i := @CliffordAnalysis.BDKD05.proposition_5_4_i
+
+theorem BDKD05.proposition_5_4_ii : type_of% @CliffordAnalysis.BDKD05.proposition_5_4_ii := @CliffordAnalysis.BDKD05.proposition_5_4_ii
+
+theorem BDKD05.proposition_5_5_i : type_of% @CliffordAnalysis.BDKD05.proposition_5_5_i := @CliffordAnalysis.BDKD05.proposition_5_5_i
+
+theorem BDKD05.proposition_5_5_ii : type_of% @CliffordAnalysis.BDKD05.proposition_5_5_ii := @CliffordAnalysis.BDKD05.proposition_5_5_ii
+
+theorem BDKD05.proposition_5_6_i : type_of% @CliffordAnalysis.BDKD05.proposition_5_6_i := @CliffordAnalysis.BDKD05.proposition_5_6_i
+
+theorem BDKD05.proposition_5_6_ii : type_of% @CliffordAnalysis.BDKD05.proposition_5_6_ii := @CliffordAnalysis.BDKD05.proposition_5_6_ii
+
+theorem BDKD05.proposition_5_7_i : type_of% @CliffordAnalysis.BDKD05.proposition_5_7_i := @CliffordAnalysis.BDKD05.proposition_5_7_i
+
+theorem BDKD05.proposition_5_7_ii : type_of% @CliffordAnalysis.BDKD05.proposition_5_7_ii := @CliffordAnalysis.BDKD05.proposition_5_7_ii
+
+theorem BDKD05.proposition_6_1 : type_of% @CliffordAnalysis.BDKD05.proposition_6_1 := @CliffordAnalysis.BDKD05.proposition_6_1
+
+theorem BDKD05.proposition_6_2_6_3_i : type_of% @CliffordAnalysis.BDKD05.proposition_6_2_6_3_i := @CliffordAnalysis.BDKD05.proposition_6_2_6_3_i
+
+theorem BDKD05.proposition_6_3_ii : type_of% @CliffordAnalysis.BDKD05.proposition_6_3_ii := @CliffordAnalysis.BDKD05.proposition_6_3_ii
+
+theorem BDKD05.proposition_7_1 : type_of% @CliffordAnalysis.BDKD05.proposition_7_1 := @CliffordAnalysis.BDKD05.proposition_7_1
+
+theorem BDKD05.proposition_7_2_7_3_i : type_of% @CliffordAnalysis.BDKD05.proposition_7_2_7_3_i := @CliffordAnalysis.BDKD05.proposition_7_2_7_3_i
+
+theorem BDKD05.proposition_7_3_ii : type_of% @CliffordAnalysis.BDKD05.proposition_7_3_ii := @CliffordAnalysis.BDKD05.proposition_7_3_ii
+
+theorem BDKD05.proposition_8_1 : type_of% @CliffordAnalysis.BDKD05.proposition_8_1 := @CliffordAnalysis.BDKD05.proposition_8_1
+
+theorem BDKD05.proposition_8_2_8_3_i : type_of% @CliffordAnalysis.BDKD05.proposition_8_2_8_3_i := @CliffordAnalysis.BDKD05.proposition_8_2_8_3_i
+
+theorem BDKD05.proposition_8_3_ii : type_of% @CliffordAnalysis.BDKD05.proposition_8_3_ii := @CliffordAnalysis.BDKD05.proposition_8_3_ii
+
+theorem BDKD05.proposition_9_1 : type_of% @CliffordAnalysis.BDKD05.proposition_9_1 := @CliffordAnalysis.BDKD05.proposition_9_1
+
+theorem BDKD05.proposition_9_2_9_3_i : type_of% @CliffordAnalysis.BDKD05.proposition_9_2_9_3_i := @CliffordAnalysis.BDKD05.proposition_9_2_9_3_i
+
+theorem BDKD05.proposition_9_3_ii : type_of% @CliffordAnalysis.BDKD05.proposition_9_3_ii := @CliffordAnalysis.BDKD05.proposition_9_3_ii
+
+theorem BDKD05.proposition_3_8_printed : type_of% @CliffordAnalysis.BDKD05.proposition_3_8_printed := @CliffordAnalysis.BDKD05.proposition_3_8_printed
+
+theorem BDKD05.proposition_8_2_printed : type_of% @CliffordAnalysis.BDKD05.proposition_8_2_printed := @CliffordAnalysis.BDKD05.proposition_8_2_printed
+
+theorem BDKD05.proposition_8_3_i_printed : type_of% @CliffordAnalysis.BDKD05.proposition_8_3_i_printed := @CliffordAnalysis.BDKD05.proposition_8_3_i_printed
+
+theorem BDKD05.proposition_8_3_ii_printed : type_of% @CliffordAnalysis.BDKD05.proposition_8_3_ii_printed := @CliffordAnalysis.BDKD05.proposition_8_3_ii_printed
+
+theorem BDKD05.proposition_9_3_ii_printed : type_of% @CliffordAnalysis.BDKD05.proposition_9_3_ii_printed := @CliffordAnalysis.BDKD05.proposition_9_3_ii_printed
+
+theorem BDKD05b.section_1_hilbert_line : type_of% @CliffordAnalysis.BDKD05b.section_1_hilbert_line := @CliffordAnalysis.BDKD05b.section_1_hilbert_line
+
+theorem BDKD05b.section_1_riesz : type_of% @CliffordAnalysis.BDKD05b.section_1_riesz := @CliffordAnalysis.BDKD05b.section_1_riesz
+
+theorem BDKD05b.equation_2_3_b : type_of% @CliffordAnalysis.BDKD05b.equation_2_3_b := @CliffordAnalysis.BDKD05b.equation_2_3_b
+
+theorem BDKD05b.section_2_sq_b : type_of% @CliffordAnalysis.BDKD05b.section_2_sq_b := @CliffordAnalysis.BDKD05b.section_2_sq_b
+
+theorem BDKD05b.section_2_conj_b : type_of% @CliffordAnalysis.BDKD05b.section_2_conj_b := @CliffordAnalysis.BDKD05b.section_2_conj_b
+
+theorem BDKD05b.equation_2_5_b : type_of% @CliffordAnalysis.BDKD05b.equation_2_5_b := @CliffordAnalysis.BDKD05b.equation_2_5_b
+
+theorem BDKD05b.section_2_conj_dirac_b : type_of% @CliffordAnalysis.BDKD05b.section_2_conj_dirac_b := @CliffordAnalysis.BDKD05b.section_2_conj_dirac_b
+
+theorem BDKD05b.section_2_laplace_b : type_of% @CliffordAnalysis.BDKD05b.section_2_laplace_b := @CliffordAnalysis.BDKD05b.section_2_laplace_b
+
+theorem BDKD05b.section_2_harmonic_b : type_of% @CliffordAnalysis.BDKD05b.section_2_harmonic_b := @CliffordAnalysis.BDKD05b.section_2_harmonic_b
+
+theorem BDKD05b.equation_2_6_b : type_of% @CliffordAnalysis.BDKD05b.equation_2_6_b := @CliffordAnalysis.BDKD05b.equation_2_6_b
+
+theorem BDKD05b.equation_2_7_b : type_of% @CliffordAnalysis.BDKD05b.equation_2_7_b := @CliffordAnalysis.BDKD05b.equation_2_7_b
+
+theorem BDKD05b.equation_2_9_b : type_of% @CliffordAnalysis.BDKD05b.equation_2_9_b := @CliffordAnalysis.BDKD05b.equation_2_9_b
+
+theorem BDKD05b.equation_3_1_b : type_of% @CliffordAnalysis.BDKD05b.equation_3_1_b := @CliffordAnalysis.BDKD05b.equation_3_1_b
+
+theorem BDKD05b.equation_3_1_exceptional_b : type_of% @CliffordAnalysis.BDKD05b.equation_3_1_exceptional_b := @CliffordAnalysis.BDKD05b.equation_3_1_exceptional_b
+
+theorem BDKD05b.equation_3_2_b : type_of% @CliffordAnalysis.BDKD05b.equation_3_2_b := @CliffordAnalysis.BDKD05b.equation_3_2_b
+
+theorem BDKD05b.equation_3_2_exceptional_b : type_of% @CliffordAnalysis.BDKD05b.equation_3_2_exceptional_b := @CliffordAnalysis.BDKD05b.equation_3_2_exceptional_b
+
+theorem BDKD05b.equation_3_3_b : type_of% @CliffordAnalysis.BDKD05b.equation_3_3_b := @CliffordAnalysis.BDKD05b.equation_3_3_b
+
+theorem BDKD05b.equation_3_3_exceptional_b : type_of% @CliffordAnalysis.BDKD05b.equation_3_3_exceptional_b := @CliffordAnalysis.BDKD05b.equation_3_3_exceptional_b
+
+theorem BDKD05b.equation_3_4_b : type_of% @CliffordAnalysis.BDKD05b.equation_3_4_b := @CliffordAnalysis.BDKD05b.equation_3_4_b
+
+theorem BDKD05b.equation_3_4_exceptional_b : type_of% @CliffordAnalysis.BDKD05b.equation_3_4_exceptional_b := @CliffordAnalysis.BDKD05b.equation_3_4_exceptional_b
+
+theorem BDKD05b.lemma_3_1_i_b : type_of% @CliffordAnalysis.BDKD05b.lemma_3_1_i_b := @CliffordAnalysis.BDKD05b.lemma_3_1_i_b
+
+theorem BDKD05b.lemma_3_1_ii_b : type_of% @CliffordAnalysis.BDKD05b.lemma_3_1_ii_b := @CliffordAnalysis.BDKD05b.lemma_3_1_ii_b
+
+theorem BDKD05b.lemma_3_1_iii_b : type_of% @CliffordAnalysis.BDKD05b.lemma_3_1_iii_b := @CliffordAnalysis.BDKD05b.lemma_3_1_iii_b
+
+theorem BDKD05b.equation_3_14_b : type_of% @CliffordAnalysis.BDKD05b.equation_3_14_b := @CliffordAnalysis.BDKD05b.equation_3_14_b
+
+theorem BDKD05b.equation_3_15_b : type_of% @CliffordAnalysis.BDKD05b.equation_3_15_b := @CliffordAnalysis.BDKD05b.equation_3_15_b
+
+theorem BDKD05b.lemma_3_2_T_b : type_of% @CliffordAnalysis.BDKD05b.lemma_3_2_T_b := @CliffordAnalysis.BDKD05b.lemma_3_2_T_b
+
+theorem BDKD05b.lemma_3_2_U_b : type_of% @CliffordAnalysis.BDKD05b.lemma_3_2_U_b := @CliffordAnalysis.BDKD05b.lemma_3_2_U_b
+
+theorem BDKD05b.lemma_3_3_i_b : type_of% @CliffordAnalysis.BDKD05b.lemma_3_3_i_b := @CliffordAnalysis.BDKD05b.lemma_3_3_i_b
+
+theorem BDKD05b.lemma_3_3_i_comm_b : type_of% @CliffordAnalysis.BDKD05b.lemma_3_3_i_comm_b := @CliffordAnalysis.BDKD05b.lemma_3_3_i_comm_b
+
+theorem BDKD05b.lemma_3_3_ii_b : type_of% @CliffordAnalysis.BDKD05b.lemma_3_3_ii_b := @CliffordAnalysis.BDKD05b.lemma_3_3_ii_b
+
+theorem BDKD05b.lemma_3_3_ii_comm_b : type_of% @CliffordAnalysis.BDKD05b.lemma_3_3_ii_comm_b := @CliffordAnalysis.BDKD05b.lemma_3_3_ii_comm_b
+
+theorem BDKD05b.lemma_3_3_iii_b : type_of% @CliffordAnalysis.BDKD05b.lemma_3_3_iii_b := @CliffordAnalysis.BDKD05b.lemma_3_3_iii_b
+
+theorem BDKD05b.lemma_3_3_iii_comm_b : type_of% @CliffordAnalysis.BDKD05b.lemma_3_3_iii_comm_b := @CliffordAnalysis.BDKD05b.lemma_3_3_iii_comm_b
+
+theorem BDKD05b.lemma_3_3_iv_b : type_of% @CliffordAnalysis.BDKD05b.lemma_3_3_iv_b := @CliffordAnalysis.BDKD05b.lemma_3_3_iv_b
+
+theorem BDKD05b.lemma_3_3_iv_comm_b : type_of% @CliffordAnalysis.BDKD05b.lemma_3_3_iv_comm_b := @CliffordAnalysis.BDKD05b.lemma_3_3_iv_comm_b
+
+theorem BDKD05b.proposition_3_4_i_b : type_of% @CliffordAnalysis.BDKD05b.proposition_3_4_i_b := @CliffordAnalysis.BDKD05b.proposition_3_4_i_b
+
+theorem BDKD05b.proposition_3_4_i_left_b : type_of% @CliffordAnalysis.BDKD05b.proposition_3_4_i_left_b := @CliffordAnalysis.BDKD05b.proposition_3_4_i_left_b
+
+theorem BDKD05b.proposition_3_4_ii_b : type_of% @CliffordAnalysis.BDKD05b.proposition_3_4_ii_b := @CliffordAnalysis.BDKD05b.proposition_3_4_ii_b
+
+theorem BDKD05b.proposition_3_4_iii_b : type_of% @CliffordAnalysis.BDKD05b.proposition_3_4_iii_b := @CliffordAnalysis.BDKD05b.proposition_3_4_iii_b
+
+theorem BDKD05b.proposition_3_4_iv_b : type_of% @CliffordAnalysis.BDKD05b.proposition_3_4_iv_b := @CliffordAnalysis.BDKD05b.proposition_3_4_iv_b
+
+theorem BDKD05b.equation_3_30_b : type_of% @CliffordAnalysis.BDKD05b.equation_3_30_b := @CliffordAnalysis.BDKD05b.equation_3_30_b
+
+theorem BDKD05b.equation_4_2 : type_of% @CliffordAnalysis.BDKD05b.equation_4_2 := @CliffordAnalysis.BDKD05b.equation_4_2
+
+theorem BDKD05b.equation_4_4 : type_of% @CliffordAnalysis.BDKD05b.equation_4_4 := @CliffordAnalysis.BDKD05b.equation_4_4
+
+theorem BDKD05b.property_1 : type_of% @CliffordAnalysis.BDKD05b.property_1 := @CliffordAnalysis.BDKD05b.property_1
+
+theorem BDKD05b.property_2_homogeneous : type_of% @CliffordAnalysis.BDKD05b.property_2_homogeneous := @CliffordAnalysis.BDKD05b.property_2_homogeneous
+
+theorem BDKD05b.property_2 : type_of% @CliffordAnalysis.BDKD05b.property_2 := @CliffordAnalysis.BDKD05b.property_2
+
+theorem BDKD05b.property_2_reflection : type_of% @CliffordAnalysis.BDKD05b.property_2_reflection := @CliffordAnalysis.BDKD05b.property_2_reflection
+
+theorem BDKD05b.property_3_L2 : type_of% @CliffordAnalysis.BDKD05b.property_3_L2 := @CliffordAnalysis.BDKD05b.property_3_L2
+
+theorem BDKD05b.property_4 : type_of% @CliffordAnalysis.BDKD05b.property_4 := @CliffordAnalysis.BDKD05b.property_4
+
+theorem BDKD05b.equation_4_6 : type_of% @CliffordAnalysis.BDKD05b.equation_4_6 := @CliffordAnalysis.BDKD05b.equation_4_6
+
+theorem BDKD05b.equation_4_7_b : type_of% @CliffordAnalysis.BDKD05b.equation_4_7_b := @CliffordAnalysis.BDKD05b.equation_4_7_b
+
+theorem BDKD05b.equation_4_8_b : type_of% @CliffordAnalysis.BDKD05b.equation_4_8_b := @CliffordAnalysis.BDKD05b.equation_4_8_b
+
+theorem BDKD05b.equation_5_1_T : type_of% @CliffordAnalysis.BDKD05b.equation_5_1_T := @CliffordAnalysis.BDKD05b.equation_5_1_T
+
+theorem BDKD05b.equation_5_1_U : type_of% @CliffordAnalysis.BDKD05b.equation_5_1_U := @CliffordAnalysis.BDKD05b.equation_5_1_U
+
+theorem BDKD05b.equation_5_1_V : type_of% @CliffordAnalysis.BDKD05b.equation_5_1_V := @CliffordAnalysis.BDKD05b.equation_5_1_V
+
+theorem BDKD05b.equation_5_1_W : type_of% @CliffordAnalysis.BDKD05b.equation_5_1_W := @CliffordAnalysis.BDKD05b.equation_5_1_W
+
+theorem BDKD05b.equation_5_1_S : type_of% @CliffordAnalysis.BDKD05b.equation_5_1_S := @CliffordAnalysis.BDKD05b.equation_5_1_S
+
+theorem BDKD05b.equation_5_1_omegaS : type_of% @CliffordAnalysis.BDKD05b.equation_5_1_omegaS := @CliffordAnalysis.BDKD05b.equation_5_1_omegaS
+
+theorem BDKD05b.equation_5_2_b : type_of% @CliffordAnalysis.BDKD05b.equation_5_2_b := @CliffordAnalysis.BDKD05b.equation_5_2_b
+
+theorem BDKD05b.equation_5_3_T_b : type_of% @CliffordAnalysis.BDKD05b.equation_5_3_T_b := @CliffordAnalysis.BDKD05b.equation_5_3_T_b
+
+theorem BDKD05b.equation_5_3_U_b : type_of% @CliffordAnalysis.BDKD05b.equation_5_3_U_b := @CliffordAnalysis.BDKD05b.equation_5_3_U_b
+
+theorem BDKD05b.equation_5_3_V_b : type_of% @CliffordAnalysis.BDKD05b.equation_5_3_V_b := @CliffordAnalysis.BDKD05b.equation_5_3_V_b
+
+theorem BDKD05b.equation_5_3_W_b : type_of% @CliffordAnalysis.BDKD05b.equation_5_3_W_b := @CliffordAnalysis.BDKD05b.equation_5_3_W_b
+
+theorem BDKD05b.equation_5_8_b : type_of% @CliffordAnalysis.BDKD05b.equation_5_8_b := @CliffordAnalysis.BDKD05b.equation_5_8_b
+
+theorem BDKD05b.property_3 : type_of% @CliffordAnalysis.BDKD05b.property_3 := @CliffordAnalysis.BDKD05b.property_3
+
+theorem BDKD05b.equation_5_5_b : type_of% @CliffordAnalysis.BDKD05b.equation_5_5_b := @CliffordAnalysis.BDKD05b.equation_5_5_b
+
+theorem BDKD05b.section_5_1_adjoint_b : type_of% @CliffordAnalysis.BDKD05b.section_5_1_adjoint_b := @CliffordAnalysis.BDKD05b.section_5_1_adjoint_b
+
+theorem BDKD05b.proposition_5_1_ii : type_of% @CliffordAnalysis.BDKD05b.proposition_5_1_ii := @CliffordAnalysis.BDKD05b.proposition_5_1_ii
+
+theorem BDKD05b.proposition_5_1_iii : type_of% @CliffordAnalysis.BDKD05b.proposition_5_1_iii := @CliffordAnalysis.BDKD05b.proposition_5_1_iii
+
+theorem BDKD05b.proposition_5_1_iii_cauchyKernelE : type_of% @CliffordAnalysis.BDKD05b.proposition_5_1_iii_cauchyKernelE := @CliffordAnalysis.BDKD05b.proposition_5_1_iii_cauchyKernelE
+
+theorem BDKD05b.equation_5_16_b : type_of% @CliffordAnalysis.BDKD05b.equation_5_16_b := @CliffordAnalysis.BDKD05b.equation_5_16_b
+
+theorem BDKD05b.equation_5_27_b : type_of% @CliffordAnalysis.BDKD05b.equation_5_27_b := @CliffordAnalysis.BDKD05b.equation_5_27_b
+
+theorem BDKD05b.equation_5_28_b : type_of% @CliffordAnalysis.BDKD05b.equation_5_28_b := @CliffordAnalysis.BDKD05b.equation_5_28_b
+
+theorem BDKD05b.proposition_5_3 : type_of% @CliffordAnalysis.BDKD05b.proposition_5_3 := @CliffordAnalysis.BDKD05b.proposition_5_3
+
+theorem BDKD05b.equation_5_31_b : type_of% @CliffordAnalysis.BDKD05b.equation_5_31_b := @CliffordAnalysis.BDKD05b.equation_5_31_b
+
+theorem BDKD05b.equation_5_31_function_b : type_of% @CliffordAnalysis.BDKD05b.equation_5_31_function_b := @CliffordAnalysis.BDKD05b.equation_5_31_function_b
+
+theorem BDKD05b.equation_5_35_b : type_of% @CliffordAnalysis.BDKD05b.equation_5_35_b := @CliffordAnalysis.BDKD05b.equation_5_35_b
+
+theorem BDKD05b.equation_5_36_b : type_of% @CliffordAnalysis.BDKD05b.equation_5_36_b := @CliffordAnalysis.BDKD05b.equation_5_36_b
+
+theorem BDKD05b.proposition_5_4_b : type_of% @CliffordAnalysis.BDKD05b.proposition_5_4_b := @CliffordAnalysis.BDKD05b.proposition_5_4_b
+
+theorem BDKD05b.corollary_5_5 : type_of% @CliffordAnalysis.BDKD05b.corollary_5_5 := @CliffordAnalysis.BDKD05b.corollary_5_5
+
+theorem BDKD05b.remark_5_6 : type_of% @CliffordAnalysis.BDKD05b.remark_5_6 := @CliffordAnalysis.BDKD05b.remark_5_6
+
+theorem BDKD05b.section_2_outer_b_printed : type_of% @CliffordAnalysis.BDKD05b.section_2_outer_b_printed := @CliffordAnalysis.BDKD05b.section_2_outer_b_printed
+
+theorem BDKD05b.property_3_b_printed : type_of% @CliffordAnalysis.BDKD05b.property_3_b_printed := @CliffordAnalysis.BDKD05b.property_3_b_printed
+
+theorem BDKD05b.lemma_5_2_b_printed : type_of% @CliffordAnalysis.BDKD05b.lemma_5_2_b_printed := @CliffordAnalysis.BDKD05b.lemma_5_2_b_printed
+
+theorem BDKD05b.proposition_5_4_b_printed : type_of% @CliffordAnalysis.BDKD05b.proposition_5_4_b_printed := @CliffordAnalysis.BDKD05b.proposition_5_4_b_printed
+
+theorem BDKD05b.property_2_printed : type_of% @CliffordAnalysis.BDKD05b.property_2_printed := @CliffordAnalysis.BDKD05b.property_2_printed
+
+theorem BDKD05b.proposition_5_1_i_printed : type_of% @CliffordAnalysis.BDKD05b.proposition_5_1_i_printed := @CliffordAnalysis.BDKD05b.proposition_5_1_i_printed
+
+theorem BDKD05b.section_5_1_property_4_printed : type_of% @CliffordAnalysis.BDKD05b.section_5_1_property_4_printed := @CliffordAnalysis.BDKD05b.section_5_1_property_4_printed
+
+theorem BDKD05b.remark_5_6_printed : type_of% @CliffordAnalysis.BDKD05b.remark_5_6_printed := @CliffordAnalysis.BDKD05b.remark_5_6_printed
+
+theorem BDKD06.section_2_fundamental_solution : type_of% @CliffordAnalysis.BDKD06.section_2_fundamental_solution := @CliffordAnalysis.BDKD06.section_2_fundamental_solution
+
+theorem BDKD06.section_2_harmonic : type_of% @CliffordAnalysis.BDKD06.section_2_harmonic := @CliffordAnalysis.BDKD06.section_2_harmonic
+
+theorem BDKD06.section_2_dirac : type_of% @CliffordAnalysis.BDKD06.section_2_dirac := @CliffordAnalysis.BDKD06.section_2_dirac
+
+theorem BDKD06.section_2_laplace : type_of% @CliffordAnalysis.BDKD06.section_2_laplace := @CliffordAnalysis.BDKD06.section_2_laplace
+
+theorem BDKD06.section_2_fourier_dirac : type_of% @CliffordAnalysis.BDKD06.section_2_fourier_dirac := @CliffordAnalysis.BDKD06.section_2_fourier_dirac
+
+theorem BDKD06.section_2_fourier_mul : type_of% @CliffordAnalysis.BDKD06.section_2_fourier_mul := @CliffordAnalysis.BDKD06.section_2_fourier_mul
+
+theorem BDKD06.section_2_fourier_delta : type_of% @CliffordAnalysis.BDKD06.section_2_fourier_delta := @CliffordAnalysis.BDKD06.section_2_fourier_delta
+
+theorem BDKD06.section_2_fourier_one : type_of% @CliffordAnalysis.BDKD06.section_2_fourier_one := @CliffordAnalysis.BDKD06.section_2_fourier_one
+
+theorem BDKD06.section_3_1_finite_part : type_of% @CliffordAnalysis.BDKD06.section_3_1_finite_part := @CliffordAnalysis.BDKD06.section_3_1_finite_part
+
+theorem BDKD06.section_3_1_holomorphic : type_of% @CliffordAnalysis.BDKD06.section_3_1_holomorphic := @CliffordAnalysis.BDKD06.section_3_1_holomorphic
+
+theorem BDKD06.section_3_1_derivative : type_of% @CliffordAnalysis.BDKD06.section_3_1_derivative := @CliffordAnalysis.BDKD06.section_3_1_derivative
+
+theorem BDKD06.section_3_1_multiplication : type_of% @CliffordAnalysis.BDKD06.section_3_1_multiplication := @CliffordAnalysis.BDKD06.section_3_1_multiplication
+
+theorem BDKD06.remark_1 : type_of% @CliffordAnalysis.BDKD06.remark_1 := @CliffordAnalysis.BDKD06.remark_1
+
+theorem BDKD06.remark_1_derivative : type_of% @CliffordAnalysis.BDKD06.remark_1_derivative := @CliffordAnalysis.BDKD06.remark_1_derivative
+
+theorem BDKD06.remark_1_multiplication : type_of% @CliffordAnalysis.BDKD06.remark_1_multiplication := @CliffordAnalysis.BDKD06.remark_1_multiplication
+
+theorem BDKD06.eq_3_2 : type_of% @CliffordAnalysis.BDKD06.eq_3_2 := @CliffordAnalysis.BDKD06.eq_3_2
+
+theorem BDKD06.eq_3_3 : type_of% @CliffordAnalysis.BDKD06.eq_3_3 := @CliffordAnalysis.BDKD06.eq_3_3
+
+theorem BDKD06.proposition_1 : type_of% @CliffordAnalysis.BDKD06.proposition_1 := @CliffordAnalysis.BDKD06.proposition_1
+
+theorem BDKD06.proposition_2_3_5 : type_of% @CliffordAnalysis.BDKD06.proposition_2_3_5 := @CliffordAnalysis.BDKD06.proposition_2_3_5
+
+theorem BDKD06.proposition_2_3_6 : type_of% @CliffordAnalysis.BDKD06.proposition_2_3_6 := @CliffordAnalysis.BDKD06.proposition_2_3_6
+
+theorem BDKD06.proposition_2_3_6_zero : type_of% @CliffordAnalysis.BDKD06.proposition_2_3_6_zero := @CliffordAnalysis.BDKD06.proposition_2_3_6_zero
+
+theorem BDKD06.case_A : type_of% @CliffordAnalysis.BDKD06.case_A := @CliffordAnalysis.BDKD06.case_A
+
+theorem BDKD06.eq_3_7 : type_of% @CliffordAnalysis.BDKD06.eq_3_7 := @CliffordAnalysis.BDKD06.eq_3_7
+
+theorem BDKD06.case_B_removable : type_of% @CliffordAnalysis.BDKD06.case_B_removable := @CliffordAnalysis.BDKD06.case_B_removable
+
+theorem BDKD06.theorem_1 : type_of% @CliffordAnalysis.BDKD06.theorem_1 := @CliffordAnalysis.BDKD06.theorem_1
+
+theorem BDKD06.remark_2 : type_of% @CliffordAnalysis.BDKD06.remark_2 := @CliffordAnalysis.BDKD06.remark_2
+
+theorem BDKD06.section_3_3_Gamma : type_of% @CliffordAnalysis.BDKD06.section_3_3_Gamma := @CliffordAnalysis.BDKD06.section_3_3_Gamma
+
+theorem BDKD06.section_3_3_normalization : type_of% @CliffordAnalysis.BDKD06.section_3_3_normalization := @CliffordAnalysis.BDKD06.section_3_3_normalization
+
+theorem BDKD06.section_3_3_normalization_real : type_of% @CliffordAnalysis.BDKD06.section_3_3_normalization_real := @CliffordAnalysis.BDKD06.section_3_3_normalization_real
+
+theorem BDKD06.section_3_3_exceptional : type_of% @CliffordAnalysis.BDKD06.section_3_3_exceptional := @CliffordAnalysis.BDKD06.section_3_3_exceptional
+
+theorem BDKD06.section_3_3_p_zero : type_of% @CliffordAnalysis.BDKD06.section_3_3_p_zero := @CliffordAnalysis.BDKD06.section_3_3_p_zero
+
+theorem BDKD06.eq_4_1 : type_of% @CliffordAnalysis.BDKD06.eq_4_1 := @CliffordAnalysis.BDKD06.eq_4_1
+
+theorem BDKD06.theorem_2 : type_of% @CliffordAnalysis.BDKD06.theorem_2 := @CliffordAnalysis.BDKD06.theorem_2
+
+theorem BDKD06.theorem_2_solid : type_of% @CliffordAnalysis.BDKD06.theorem_2_solid := @CliffordAnalysis.BDKD06.theorem_2_solid
+
+theorem BDKD06.eq_4_2 : type_of% @CliffordAnalysis.BDKD06.eq_4_2 := @CliffordAnalysis.BDKD06.eq_4_2
+
+theorem BDKD06.section_5_p_zero : type_of% @CliffordAnalysis.BDKD06.section_5_p_zero := @CliffordAnalysis.BDKD06.section_5_p_zero
+
+theorem BDKD06.section_5_normalization_U : type_of% @CliffordAnalysis.BDKD06.section_5_normalization_U := @CliffordAnalysis.BDKD06.section_5_normalization_U
+
+theorem BDKD06.section_5_normalization_V : type_of% @CliffordAnalysis.BDKD06.section_5_normalization_V := @CliffordAnalysis.BDKD06.section_5_normalization_V
+
+theorem BDKD06.section_5_normalization_U_real : type_of% @CliffordAnalysis.BDKD06.section_5_normalization_U_real := @CliffordAnalysis.BDKD06.section_5_normalization_U_real
+
+theorem BDKD06.section_5_normalization_V_real : type_of% @CliffordAnalysis.BDKD06.section_5_normalization_V_real := @CliffordAnalysis.BDKD06.section_5_normalization_V_real
+
+theorem BDKD06.section_5_exceptional_U : type_of% @CliffordAnalysis.BDKD06.section_5_exceptional_U := @CliffordAnalysis.BDKD06.section_5_exceptional_U
+
+theorem BDKD06.section_5_exceptional_V : type_of% @CliffordAnalysis.BDKD06.section_5_exceptional_V := @CliffordAnalysis.BDKD06.section_5_exceptional_V
+
+theorem BDKD06.proposition_3_U : type_of% @CliffordAnalysis.BDKD06.proposition_3_U := @CliffordAnalysis.BDKD06.proposition_3_U
+
+theorem BDKD06.proposition_3_V : type_of% @CliffordAnalysis.BDKD06.proposition_3_V := @CliffordAnalysis.BDKD06.proposition_3_V
+
+theorem BDKD06.proposition_1_printed : type_of% @CliffordAnalysis.BDKD06.proposition_1_printed := @CliffordAnalysis.BDKD06.proposition_1_printed
+
+theorem BDKD06b.section_1 : type_of% @CliffordAnalysis.BDKD06b.section_1 := @CliffordAnalysis.BDKD06b.section_1
+
+theorem BDKD06b.section_2_sq : type_of% @CliffordAnalysis.BDKD06b.section_2_sq := @CliffordAnalysis.BDKD06b.section_2_sq
+
+theorem BDKD06b.section_2_dot : type_of% @CliffordAnalysis.BDKD06b.section_2_dot := @CliffordAnalysis.BDKD06b.section_2_dot
+
+theorem BDKD06b.section_2_conj : type_of% @CliffordAnalysis.BDKD06b.section_2_conj := @CliffordAnalysis.BDKD06b.section_2_conj
+
+theorem BDKD06b.section_2_laplace : type_of% @CliffordAnalysis.BDKD06b.section_2_laplace := @CliffordAnalysis.BDKD06b.section_2_laplace
+
+theorem BDKD06b.section_2_harmonic : type_of% @CliffordAnalysis.BDKD06b.section_2_harmonic := @CliffordAnalysis.BDKD06b.section_2_harmonic
+
+theorem BDKD06b.section_2_outer : type_of% @CliffordAnalysis.BDKD06b.section_2_outer := @CliffordAnalysis.BDKD06b.section_2_outer
+
+theorem BDKD06b.section_2_fourier_dirac : type_of% @CliffordAnalysis.BDKD06b.section_2_fourier_dirac := @CliffordAnalysis.BDKD06b.section_2_fourier_dirac
+
+theorem BDKD06b.section_2_fourier_mul : type_of% @CliffordAnalysis.BDKD06b.section_2_fourier_mul := @CliffordAnalysis.BDKD06b.section_2_fourier_mul
+
+theorem BDKD06b.section_2_fourier_dirac_right : type_of% @CliffordAnalysis.BDKD06b.section_2_fourier_dirac_right := @CliffordAnalysis.BDKD06b.section_2_fourier_dirac_right
+
+theorem BDKD06b.section_2_fourier_mul_right : type_of% @CliffordAnalysis.BDKD06b.section_2_fourier_mul_right := @CliffordAnalysis.BDKD06b.section_2_fourier_mul_right
+
+theorem BDKD06b.section_2_fourier_delta : type_of% @CliffordAnalysis.BDKD06b.section_2_fourier_delta := @CliffordAnalysis.BDKD06b.section_2_fourier_delta
+
+theorem BDKD06b.section_2_fourier_one : type_of% @CliffordAnalysis.BDKD06b.section_2_fourier_one := @CliffordAnalysis.BDKD06b.section_2_fourier_one
+
+theorem BDKD06b.section_3_finite_part : type_of% @CliffordAnalysis.BDKD06b.section_3_finite_part := @CliffordAnalysis.BDKD06b.section_3_finite_part
+
+theorem BDKD06b.section_3_holomorphic : type_of% @CliffordAnalysis.BDKD06b.section_3_holomorphic := @CliffordAnalysis.BDKD06b.section_3_holomorphic
+
+theorem BDKD06b.section_3_derivative : type_of% @CliffordAnalysis.BDKD06b.section_3_derivative := @CliffordAnalysis.BDKD06b.section_3_derivative
+
+theorem BDKD06b.section_3_multiplication : type_of% @CliffordAnalysis.BDKD06b.section_3_multiplication := @CliffordAnalysis.BDKD06b.section_3_multiplication
+
+theorem BDKD06b.remark_3_1 : type_of% @CliffordAnalysis.BDKD06b.remark_3_1 := @CliffordAnalysis.BDKD06b.remark_3_1
+
+theorem BDKD06b.remark_3_1_derivative : type_of% @CliffordAnalysis.BDKD06b.remark_3_1_derivative := @CliffordAnalysis.BDKD06b.remark_3_1_derivative
+
+theorem BDKD06b.remark_3_1_multiplication : type_of% @CliffordAnalysis.BDKD06b.remark_3_1_multiplication := @CliffordAnalysis.BDKD06b.remark_3_1_multiplication
+
+theorem BDKD06b.section_3_W : type_of% @CliffordAnalysis.BDKD06b.section_3_W := @CliffordAnalysis.BDKD06b.section_3_W
+
+theorem BDKD06b.eq_3_1 : type_of% @CliffordAnalysis.BDKD06b.eq_3_1 := @CliffordAnalysis.BDKD06b.eq_3_1
+
+theorem BDKD06b.proposition_3_3 : type_of% @CliffordAnalysis.BDKD06b.proposition_3_3 := @CliffordAnalysis.BDKD06b.proposition_3_3
+
+theorem BDKD06b.proposition_3_4_i : type_of% @CliffordAnalysis.BDKD06b.proposition_3_4_i := @CliffordAnalysis.BDKD06b.proposition_3_4_i
+
+theorem BDKD06b.eq_3_2 : type_of% @CliffordAnalysis.BDKD06b.eq_3_2 := @CliffordAnalysis.BDKD06b.eq_3_2
+
+theorem BDKD06b.eq_3_2_zero : type_of% @CliffordAnalysis.BDKD06b.eq_3_2_zero := @CliffordAnalysis.BDKD06b.eq_3_2_zero
+
+theorem BDKD06b.case_A : type_of% @CliffordAnalysis.BDKD06b.case_A := @CliffordAnalysis.BDKD06b.case_A
+
+theorem BDKD06b.case_A_limit : type_of% @CliffordAnalysis.BDKD06b.case_A_limit := @CliffordAnalysis.BDKD06b.case_A_limit
+
+theorem BDKD06b.case_B : type_of% @CliffordAnalysis.BDKD06b.case_B := @CliffordAnalysis.BDKD06b.case_B
+
+theorem BDKD06b.case_B_eq_1 : type_of% @CliffordAnalysis.BDKD06b.case_B_eq_1 := @CliffordAnalysis.BDKD06b.case_B_eq_1
+
+theorem BDKD06b.case_B_eq_2 : type_of% @CliffordAnalysis.BDKD06b.case_B_eq_2 := @CliffordAnalysis.BDKD06b.case_B_eq_2
+
+theorem BDKD06b.case_B_removable : type_of% @CliffordAnalysis.BDKD06b.case_B_removable := @CliffordAnalysis.BDKD06b.case_B_removable
+
+theorem BDKD06b.case_B_limit : type_of% @CliffordAnalysis.BDKD06b.case_B_limit := @CliffordAnalysis.BDKD06b.case_B_limit
+
+theorem BDKD06b.proposition_3_5 : type_of% @CliffordAnalysis.BDKD06b.proposition_3_5 := @CliffordAnalysis.BDKD06b.proposition_3_5
+
+theorem BDKD06b.section_3_Gamma : type_of% @CliffordAnalysis.BDKD06b.section_3_Gamma := @CliffordAnalysis.BDKD06b.section_3_Gamma
+
+theorem BDKD06b.section_3_entire : type_of% @CliffordAnalysis.BDKD06b.section_3_entire := @CliffordAnalysis.BDKD06b.section_3_entire
+
+theorem BDKD06b.section_3_normalization : type_of% @CliffordAnalysis.BDKD06b.section_3_normalization := @CliffordAnalysis.BDKD06b.section_3_normalization
+
+theorem BDKD06b.section_3_normalization_real : type_of% @CliffordAnalysis.BDKD06b.section_3_normalization_real := @CliffordAnalysis.BDKD06b.section_3_normalization_real
+
+theorem BDKD06b.section_3_exceptional : type_of% @CliffordAnalysis.BDKD06b.section_3_exceptional := @CliffordAnalysis.BDKD06b.section_3_exceptional
+
+theorem BDKD06b.section_3_T : type_of% @CliffordAnalysis.BDKD06b.section_3_T := @CliffordAnalysis.BDKD06b.section_3_T
+
+theorem BDKD06b.section_3_T_exceptional : type_of% @CliffordAnalysis.BDKD06b.section_3_T_exceptional := @CliffordAnalysis.BDKD06b.section_3_T_exceptional
+
+theorem BDKD06b.section_3_U : type_of% @CliffordAnalysis.BDKD06b.section_3_U := @CliffordAnalysis.BDKD06b.section_3_U
+
+theorem BDKD06b.section_3_U_exceptional : type_of% @CliffordAnalysis.BDKD06b.section_3_U_exceptional := @CliffordAnalysis.BDKD06b.section_3_U_exceptional
+
+theorem BDKD06b.section_3_V : type_of% @CliffordAnalysis.BDKD06b.section_3_V := @CliffordAnalysis.BDKD06b.section_3_V
+
+theorem BDKD06b.section_3_V_exceptional : type_of% @CliffordAnalysis.BDKD06b.section_3_V_exceptional := @CliffordAnalysis.BDKD06b.section_3_V_exceptional
+
+theorem BDKD06b.proposition_3_6_i : type_of% @CliffordAnalysis.BDKD06b.proposition_3_6_i := @CliffordAnalysis.BDKD06b.proposition_3_6_i
+
+theorem BDKD06b.proposition_3_6_ii : type_of% @CliffordAnalysis.BDKD06b.proposition_3_6_ii := @CliffordAnalysis.BDKD06b.proposition_3_6_ii
+
+theorem BDKD06b.proposition_3_6_iii : type_of% @CliffordAnalysis.BDKD06b.proposition_3_6_iii := @CliffordAnalysis.BDKD06b.proposition_3_6_iii
+
+theorem BDKD06b.proposition_3_7 : type_of% @CliffordAnalysis.BDKD06b.proposition_3_7 := @CliffordAnalysis.BDKD06b.proposition_3_7
+
+theorem BDKD06b.lemma_4_1_i : type_of% @CliffordAnalysis.BDKD06b.lemma_4_1_i := @CliffordAnalysis.BDKD06b.lemma_4_1_i
+
+theorem BDKD06b.lemma_4_1_ii : type_of% @CliffordAnalysis.BDKD06b.lemma_4_1_ii := @CliffordAnalysis.BDKD06b.lemma_4_1_ii
+
+theorem BDKD06b.lemma_4_1_ii_entire : type_of% @CliffordAnalysis.BDKD06b.lemma_4_1_ii_entire := @CliffordAnalysis.BDKD06b.lemma_4_1_ii_entire
+
+theorem BDKD06b.lemma_4_1_proof_mean : type_of% @CliffordAnalysis.BDKD06b.lemma_4_1_proof_mean := @CliffordAnalysis.BDKD06b.lemma_4_1_proof_mean
+
+theorem BDKD06b.lemma_4_1_proof : type_of% @CliffordAnalysis.BDKD06b.lemma_4_1_proof := @CliffordAnalysis.BDKD06b.lemma_4_1_proof
+
+theorem BDKD06b.remark_4_2 : type_of% @CliffordAnalysis.BDKD06b.remark_4_2 := @CliffordAnalysis.BDKD06b.remark_4_2
+
+theorem BDKD06b.remark_4_2_limit : type_of% @CliffordAnalysis.BDKD06b.remark_4_2_limit := @CliffordAnalysis.BDKD06b.remark_4_2_limit
+
+theorem BDKD06b.theorem_4_3 : type_of% @CliffordAnalysis.BDKD06b.theorem_4_3 := @CliffordAnalysis.BDKD06b.theorem_4_3
+
+theorem BDKD06b.theorem_4_3_entire : type_of% @CliffordAnalysis.BDKD06b.theorem_4_3_entire := @CliffordAnalysis.BDKD06b.theorem_4_3_entire
+
+theorem BDKD06b.theorem_4_3_proof : type_of% @CliffordAnalysis.BDKD06b.theorem_4_3_proof := @CliffordAnalysis.BDKD06b.theorem_4_3_proof
+
+theorem BDKD06b.section_1_printed : type_of% @CliffordAnalysis.BDKD06b.section_1_printed := @CliffordAnalysis.BDKD06b.section_1_printed
+
+theorem BDKD06b.lemma_4_1_proof_printed : type_of% @CliffordAnalysis.BDKD06b.lemma_4_1_proof_printed := @CliffordAnalysis.BDKD06b.lemma_4_1_proof_printed
+
+theorem BDKD06c.section_1_hilbert_line : type_of% @CliffordAnalysis.BDKD06c.section_1_hilbert_line := @CliffordAnalysis.BDKD06c.section_1_hilbert_line
+
+theorem BDKD06c.section_1_riesz : type_of% @CliffordAnalysis.BDKD06c.section_1_riesz := @CliffordAnalysis.BDKD06c.section_1_riesz
+
+theorem BDKD06c.section_1_laplace : type_of% @CliffordAnalysis.BDKD06c.section_1_laplace := @CliffordAnalysis.BDKD06c.section_1_laplace
+
+theorem BDKD06c.section_1_polar : type_of% @CliffordAnalysis.BDKD06c.section_1_polar := @CliffordAnalysis.BDKD06c.section_1_polar
+
+theorem BDKD06c.section_2_1_square : type_of% @CliffordAnalysis.BDKD06c.section_2_1_square := @CliffordAnalysis.BDKD06c.section_2_1_square
+
+theorem BDKD06c.section_2_1_anticommute : type_of% @CliffordAnalysis.BDKD06c.section_2_1_anticommute := @CliffordAnalysis.BDKD06c.section_2_1_anticommute
+
+theorem BDKD06c.section_2_1_bivector : type_of% @CliffordAnalysis.BDKD06c.section_2_1_bivector := @CliffordAnalysis.BDKD06c.section_2_1_bivector
+
+theorem BDKD06c.section_2_1_product : type_of% @CliffordAnalysis.BDKD06c.section_2_1_product := @CliffordAnalysis.BDKD06c.section_2_1_product
+
+theorem BDKD06c.section_2_1_dot : type_of% @CliffordAnalysis.BDKD06c.section_2_1_dot := @CliffordAnalysis.BDKD06c.section_2_1_dot
+
+theorem BDKD06c.section_2_1_wedge : type_of% @CliffordAnalysis.BDKD06c.section_2_1_wedge := @CliffordAnalysis.BDKD06c.section_2_1_wedge
+
+theorem BDKD06c.section_2_1_square_vector : type_of% @CliffordAnalysis.BDKD06c.section_2_1_square_vector := @CliffordAnalysis.BDKD06c.section_2_1_square_vector
+
+theorem BDKD06c.section_2_1_conj : type_of% @CliffordAnalysis.BDKD06c.section_2_1_conj := @CliffordAnalysis.BDKD06c.section_2_1_conj
+
+theorem BDKD06c.section_2_1_conj_dirac : type_of% @CliffordAnalysis.BDKD06c.section_2_1_conj_dirac := @CliffordAnalysis.BDKD06c.section_2_1_conj_dirac
+
+theorem BDKD06c.section_2_1_polar : type_of% @CliffordAnalysis.BDKD06c.section_2_1_polar := @CliffordAnalysis.BDKD06c.section_2_1_polar
+
+theorem BDKD06c.section_2_1_fundamental : type_of% @CliffordAnalysis.BDKD06c.section_2_1_fundamental := @CliffordAnalysis.BDKD06c.section_2_1_fundamental
+
+theorem BDKD06c.section_2_1_monogenic : type_of% @CliffordAnalysis.BDKD06c.section_2_1_monogenic := @CliffordAnalysis.BDKD06c.section_2_1_monogenic
+
+theorem BDKD06c.section_2_1_Q_monogenic : type_of% @CliffordAnalysis.BDKD06c.section_2_1_Q_monogenic := @CliffordAnalysis.BDKD06c.section_2_1_Q_monogenic
+
+theorem BDKD06c.equation_2_1_dirac : type_of% @CliffordAnalysis.BDKD06c.equation_2_1_dirac := @CliffordAnalysis.BDKD06c.equation_2_1_dirac
+
+theorem BDKD06c.equation_2_1_mul : type_of% @CliffordAnalysis.BDKD06c.equation_2_1_mul := @CliffordAnalysis.BDKD06c.equation_2_1_mul
+
+theorem BDKD06c.equation_2_1_mul_right : type_of% @CliffordAnalysis.BDKD06c.equation_2_1_mul_right := @CliffordAnalysis.BDKD06c.equation_2_1_mul_right
+
+theorem BDKD06c.equation_2_1_delta : type_of% @CliffordAnalysis.BDKD06c.equation_2_1_delta := @CliffordAnalysis.BDKD06c.equation_2_1_delta
+
+theorem BDKD06c.equation_2_1_one : type_of% @CliffordAnalysis.BDKD06c.equation_2_1_one := @CliffordAnalysis.BDKD06c.equation_2_1_one
+
+theorem BDKD06c.section_3_finite_part : type_of% @CliffordAnalysis.BDKD06c.section_3_finite_part := @CliffordAnalysis.BDKD06c.section_3_finite_part
+
+theorem BDKD06c.section_3_holomorphic : type_of% @CliffordAnalysis.BDKD06c.section_3_holomorphic := @CliffordAnalysis.BDKD06c.section_3_holomorphic
+
+theorem BDKD06c.section_3_derivative : type_of% @CliffordAnalysis.BDKD06c.section_3_derivative := @CliffordAnalysis.BDKD06c.section_3_derivative
+
+theorem BDKD06c.section_3_multiplication : type_of% @CliffordAnalysis.BDKD06c.section_3_multiplication := @CliffordAnalysis.BDKD06c.section_3_multiplication
+
+theorem BDKD06c.section_3_T : type_of% @CliffordAnalysis.BDKD06c.section_3_T := @CliffordAnalysis.BDKD06c.section_3_T
+
+theorem BDKD06c.section_3_U : type_of% @CliffordAnalysis.BDKD06c.section_3_U := @CliffordAnalysis.BDKD06c.section_3_U
+
+theorem BDKD06c.section_3_V : type_of% @CliffordAnalysis.BDKD06c.section_3_V := @CliffordAnalysis.BDKD06c.section_3_V
+
+theorem BDKD06c.section_3_W : type_of% @CliffordAnalysis.BDKD06c.section_3_W := @CliffordAnalysis.BDKD06c.section_3_W
+
+theorem BDKD06c.section_3_normalization_T : type_of% @CliffordAnalysis.BDKD06c.section_3_normalization_T := @CliffordAnalysis.BDKD06c.section_3_normalization_T
+
+theorem BDKD06c.section_3_normalization_T_exceptional : type_of% @CliffordAnalysis.BDKD06c.section_3_normalization_T_exceptional := @CliffordAnalysis.BDKD06c.section_3_normalization_T_exceptional
+
+theorem BDKD06c.section_3_normalization_T_minus_four : type_of% @CliffordAnalysis.BDKD06c.section_3_normalization_T_minus_four := @CliffordAnalysis.BDKD06c.section_3_normalization_T_minus_four
+
+theorem BDKD06c.proposition_3_2_i_T_left : type_of% @CliffordAnalysis.BDKD06c.proposition_3_2_i_T_left := @CliffordAnalysis.BDKD06c.proposition_3_2_i_T_left
+
+theorem BDKD06c.proposition_3_2_i_T_right : type_of% @CliffordAnalysis.BDKD06c.proposition_3_2_i_T_right := @CliffordAnalysis.BDKD06c.proposition_3_2_i_T_right
+
+theorem BDKD06c.proposition_3_2_i_W_left : type_of% @CliffordAnalysis.BDKD06c.proposition_3_2_i_W_left := @CliffordAnalysis.BDKD06c.proposition_3_2_i_W_left
+
+theorem BDKD06c.proposition_3_2_i_W_right : type_of% @CliffordAnalysis.BDKD06c.proposition_3_2_i_W_right := @CliffordAnalysis.BDKD06c.proposition_3_2_i_W_right
+
+theorem BDKD06c.proposition_3_2_ii_U_left : type_of% @CliffordAnalysis.BDKD06c.proposition_3_2_ii_U_left := @CliffordAnalysis.BDKD06c.proposition_3_2_ii_U_left
+
+theorem BDKD06c.proposition_3_2_ii_V_right : type_of% @CliffordAnalysis.BDKD06c.proposition_3_2_ii_V_right := @CliffordAnalysis.BDKD06c.proposition_3_2_ii_V_right
+
+theorem BDKD06c.proposition_3_2_ii_U_right : type_of% @CliffordAnalysis.BDKD06c.proposition_3_2_ii_U_right := @CliffordAnalysis.BDKD06c.proposition_3_2_ii_U_right
+
+theorem BDKD06c.proposition_3_2_ii_V_left : type_of% @CliffordAnalysis.BDKD06c.proposition_3_2_ii_V_left := @CliffordAnalysis.BDKD06c.proposition_3_2_ii_V_left
+
+theorem BDKD06c.proposition_3_2_ii_U_right_exceptional : type_of% @CliffordAnalysis.BDKD06c.proposition_3_2_ii_U_right_exceptional := @CliffordAnalysis.BDKD06c.proposition_3_2_ii_U_right_exceptional
+
+theorem BDKD06c.proposition_3_2_ii_V_left_exceptional : type_of% @CliffordAnalysis.BDKD06c.proposition_3_2_ii_V_left_exceptional := @CliffordAnalysis.BDKD06c.proposition_3_2_ii_V_left_exceptional
+
+theorem BDKD06c.proposition_3_2_i_T_left_one : type_of% @CliffordAnalysis.BDKD06c.proposition_3_2_i_T_left_one := @CliffordAnalysis.BDKD06c.proposition_3_2_i_T_left_one
+
+theorem BDKD06c.proposition_3_2_i_T_right_one : type_of% @CliffordAnalysis.BDKD06c.proposition_3_2_i_T_right_one := @CliffordAnalysis.BDKD06c.proposition_3_2_i_T_right_one
+
+theorem BDKD06c.proposition_3_2_ii_U_left_one : type_of% @CliffordAnalysis.BDKD06c.proposition_3_2_ii_U_left_one := @CliffordAnalysis.BDKD06c.proposition_3_2_ii_U_left_one
+
+theorem BDKD06c.proposition_3_2_ii_V_right_one : type_of% @CliffordAnalysis.BDKD06c.proposition_3_2_ii_V_right_one := @CliffordAnalysis.BDKD06c.proposition_3_2_ii_V_right_one
+
+theorem BDKD06c.proposition_3_3_xT : type_of% @CliffordAnalysis.BDKD06c.proposition_3_3_xT := @CliffordAnalysis.BDKD06c.proposition_3_3_xT
+
+theorem BDKD06c.proposition_3_3_Wx : type_of% @CliffordAnalysis.BDKD06c.proposition_3_3_Wx := @CliffordAnalysis.BDKD06c.proposition_3_3_Wx
+
+theorem BDKD06c.proposition_3_3_Tx : type_of% @CliffordAnalysis.BDKD06c.proposition_3_3_Tx := @CliffordAnalysis.BDKD06c.proposition_3_3_Tx
+
+theorem BDKD06c.proposition_3_3_xW : type_of% @CliffordAnalysis.BDKD06c.proposition_3_3_xW := @CliffordAnalysis.BDKD06c.proposition_3_3_xW
+
+theorem BDKD06c.proposition_3_3_xU : type_of% @CliffordAnalysis.BDKD06c.proposition_3_3_xU := @CliffordAnalysis.BDKD06c.proposition_3_3_xU
+
+theorem BDKD06c.proposition_3_3_Vx : type_of% @CliffordAnalysis.BDKD06c.proposition_3_3_Vx := @CliffordAnalysis.BDKD06c.proposition_3_3_Vx
+
+theorem BDKD06c.proposition_3_3_Ux : type_of% @CliffordAnalysis.BDKD06c.proposition_3_3_Ux := @CliffordAnalysis.BDKD06c.proposition_3_3_Ux
+
+theorem BDKD06c.proposition_3_3_xV : type_of% @CliffordAnalysis.BDKD06c.proposition_3_3_xV := @CliffordAnalysis.BDKD06c.proposition_3_3_xV
+
+theorem BDKD06c.proposition_3_4_i_a : type_of% @CliffordAnalysis.BDKD06c.proposition_3_4_i_a := @CliffordAnalysis.BDKD06c.proposition_3_4_i_a
+
+theorem BDKD06c.proposition_3_4_i_b : type_of% @CliffordAnalysis.BDKD06c.proposition_3_4_i_b := @CliffordAnalysis.BDKD06c.proposition_3_4_i_b
+
+theorem BDKD06c.proposition_3_4_i_c : type_of% @CliffordAnalysis.BDKD06c.proposition_3_4_i_c := @CliffordAnalysis.BDKD06c.proposition_3_4_i_c
+
+theorem BDKD06c.proposition_3_4_ii : type_of% @CliffordAnalysis.BDKD06c.proposition_3_4_ii := @CliffordAnalysis.BDKD06c.proposition_3_4_ii
+
+theorem BDKD06c.proposition_3_5_c : type_of% @CliffordAnalysis.BDKD06c.proposition_3_5_c := @CliffordAnalysis.BDKD06c.proposition_3_5_c
+
+theorem BDKD06c.proposition_3_5_i : type_of% @CliffordAnalysis.BDKD06c.proposition_3_5_i := @CliffordAnalysis.BDKD06c.proposition_3_5_i
+
+theorem BDKD06c.proposition_3_5_ii : type_of% @CliffordAnalysis.BDKD06c.proposition_3_5_ii := @CliffordAnalysis.BDKD06c.proposition_3_5_ii
+
+theorem BDKD06c.proposition_3_5_iii : type_of% @CliffordAnalysis.BDKD06c.proposition_3_5_iii := @CliffordAnalysis.BDKD06c.proposition_3_5_iii
+
+theorem BDKD06c.section_4_hilbert_kernel : type_of% @CliffordAnalysis.BDKD06c.section_4_hilbert_kernel := @CliffordAnalysis.BDKD06c.section_4_hilbert_kernel
+
+theorem BDKD06c.section_4_cauchy_kernel : type_of% @CliffordAnalysis.BDKD06c.section_4_cauchy_kernel := @CliffordAnalysis.BDKD06c.section_4_cauchy_kernel
+
+theorem BDKD06c.proposition_4_1_P1 : type_of% @CliffordAnalysis.BDKD06c.proposition_4_1_P1 := @CliffordAnalysis.BDKD06c.proposition_4_1_P1
+
+theorem BDKD06c.proposition_4_1_P2_homogeneous : type_of% @CliffordAnalysis.BDKD06c.proposition_4_1_P2_homogeneous := @CliffordAnalysis.BDKD06c.proposition_4_1_P2_homogeneous
+
+theorem BDKD06c.proposition_4_1_P2 : type_of% @CliffordAnalysis.BDKD06c.proposition_4_1_P2 := @CliffordAnalysis.BDKD06c.proposition_4_1_P2
+
+theorem BDKD06c.proposition_4_1_P3 : type_of% @CliffordAnalysis.BDKD06c.proposition_4_1_P3 := @CliffordAnalysis.BDKD06c.proposition_4_1_P3
+
+theorem BDKD06c.proposition_4_1_P3_L2 : type_of% @CliffordAnalysis.BDKD06c.proposition_4_1_P3_L2 := @CliffordAnalysis.BDKD06c.proposition_4_1_P3_L2
+
+theorem BDKD06c.proposition_4_1_P4 : type_of% @CliffordAnalysis.BDKD06c.proposition_4_1_P4 := @CliffordAnalysis.BDKD06c.proposition_4_1_P4
+
+theorem BDKD06c.proposition_4_1_P6 : type_of% @CliffordAnalysis.BDKD06c.proposition_4_1_P6 := @CliffordAnalysis.BDKD06c.proposition_4_1_P6
+
+theorem BDKD06c.section_4_plemelj : type_of% @CliffordAnalysis.BDKD06c.section_4_plemelj := @CliffordAnalysis.BDKD06c.section_4_plemelj
+
+theorem BDKD06c.equation_5_1_T : type_of% @CliffordAnalysis.BDKD06c.equation_5_1_T := @CliffordAnalysis.BDKD06c.equation_5_1_T
+
+theorem BDKD06c.equation_5_1_U : type_of% @CliffordAnalysis.BDKD06c.equation_5_1_U := @CliffordAnalysis.BDKD06c.equation_5_1_U
+
+theorem BDKD06c.equation_5_1_V : type_of% @CliffordAnalysis.BDKD06c.equation_5_1_V := @CliffordAnalysis.BDKD06c.equation_5_1_V
+
+theorem BDKD06c.equation_5_1_W : type_of% @CliffordAnalysis.BDKD06c.equation_5_1_W := @CliffordAnalysis.BDKD06c.equation_5_1_W
+
+theorem BDKD06c.equation_5_2_S : type_of% @CliffordAnalysis.BDKD06c.equation_5_2_S := @CliffordAnalysis.BDKD06c.equation_5_2_S
+
+theorem BDKD06c.equation_5_2_omegaS : type_of% @CliffordAnalysis.BDKD06c.equation_5_2_omegaS := @CliffordAnalysis.BDKD06c.equation_5_2_omegaS
+
+theorem BDKD06c.section_5_1_cancellation : type_of% @CliffordAnalysis.BDKD06c.section_5_1_cancellation := @CliffordAnalysis.BDKD06c.section_5_1_cancellation
+
+theorem BDKD06c.section_5_1_symbol_T : type_of% @CliffordAnalysis.BDKD06c.section_5_1_symbol_T := @CliffordAnalysis.BDKD06c.section_5_1_symbol_T
+
+theorem BDKD06c.section_5_1_symbol_U : type_of% @CliffordAnalysis.BDKD06c.section_5_1_symbol_U := @CliffordAnalysis.BDKD06c.section_5_1_symbol_U
+
+theorem BDKD06c.section_5_1_symbol_V : type_of% @CliffordAnalysis.BDKD06c.section_5_1_symbol_V := @CliffordAnalysis.BDKD06c.section_5_1_symbol_V
+
+theorem BDKD06c.section_5_1_symbol_W : type_of% @CliffordAnalysis.BDKD06c.section_5_1_symbol_W := @CliffordAnalysis.BDKD06c.section_5_1_symbol_W
+
+theorem BDKD06c.section_5_1_L2_bounded : type_of% @CliffordAnalysis.BDKD06c.section_5_1_L2_bounded := @CliffordAnalysis.BDKD06c.section_5_1_L2_bounded
+
+theorem BDKD06c.example_5_7 : type_of% @CliffordAnalysis.BDKD06c.example_5_7 := @CliffordAnalysis.BDKD06c.example_5_7
+
+theorem BDKD06c.equation_5_3 : type_of% @CliffordAnalysis.BDKD06c.equation_5_3 := @CliffordAnalysis.BDKD06c.equation_5_3
+
+theorem BDKD06c.example_5_2_polar : type_of% @CliffordAnalysis.BDKD06c.example_5_2_polar := @CliffordAnalysis.BDKD06c.example_5_2_polar
+
+theorem BDKD06c.example_5_2_vector : type_of% @CliffordAnalysis.BDKD06c.example_5_2_vector := @CliffordAnalysis.BDKD06c.example_5_2_vector
+
+theorem BDKD06c.example_5_2_U : type_of% @CliffordAnalysis.BDKD06c.example_5_2_U := @CliffordAnalysis.BDKD06c.example_5_2_U
+
+theorem BDKD06c.example_5_2_T : type_of% @CliffordAnalysis.BDKD06c.example_5_2_T := @CliffordAnalysis.BDKD06c.example_5_2_T
+
+theorem BDKD06c.proposition_5_3_i : type_of% @CliffordAnalysis.BDKD06c.proposition_5_3_i := @CliffordAnalysis.BDKD06c.proposition_5_3_i
+
+theorem BDKD06c.proposition_5_3_ii : type_of% @CliffordAnalysis.BDKD06c.proposition_5_3_ii := @CliffordAnalysis.BDKD06c.proposition_5_3_ii
+
+theorem BDKD06c.proposition_5_3_iii : type_of% @CliffordAnalysis.BDKD06c.proposition_5_3_iii := @CliffordAnalysis.BDKD06c.proposition_5_3_iii
+
+theorem BDKD06c.section_5_2_fundamental : type_of% @CliffordAnalysis.BDKD06c.section_5_2_fundamental := @CliffordAnalysis.BDKD06c.section_5_2_fundamental
+
+theorem BDKD06c.proposition_5_5 : type_of% @CliffordAnalysis.BDKD06c.proposition_5_5 := @CliffordAnalysis.BDKD06c.proposition_5_5
+
+theorem BDKD06c.section_5_2_symbol : type_of% @CliffordAnalysis.BDKD06c.section_5_2_symbol := @CliffordAnalysis.BDKD06c.section_5_2_symbol
+
+theorem BDKD06c.section_5_2_sobolev : type_of% @CliffordAnalysis.BDKD06c.section_5_2_sobolev := @CliffordAnalysis.BDKD06c.section_5_2_sobolev
+
+theorem BDKD06c.proposition_5_6 : type_of% @CliffordAnalysis.BDKD06c.proposition_5_6 := @CliffordAnalysis.BDKD06c.proposition_5_6
+
+theorem BDKD06c.remark_5_8 : type_of% @CliffordAnalysis.BDKD06c.remark_5_8 := @CliffordAnalysis.BDKD06c.remark_5_8
+
+theorem BDKD06c.section_2_2_square : type_of% @CliffordAnalysis.BDKD06c.section_2_2_square := @CliffordAnalysis.BDKD06c.section_2_2_square
+
+theorem BDKD06c.section_2_2_anticommute : type_of% @CliffordAnalysis.BDKD06c.section_2_2_anticommute := @CliffordAnalysis.BDKD06c.section_2_2_anticommute
+
+theorem BDKD06c.section_2_2_basis : type_of% @CliffordAnalysis.BDKD06c.section_2_2_basis := @CliffordAnalysis.BDKD06c.section_2_2_basis
+
+theorem BDKD06c.section_2_2_vector : type_of% @CliffordAnalysis.BDKD06c.section_2_2_vector := @CliffordAnalysis.BDKD06c.section_2_2_vector
+
+theorem BDKD06c.section_2_3_hardy_isomorphism : type_of% @CliffordAnalysis.BDKD06c.section_2_3_hardy_isomorphism := @CliffordAnalysis.BDKD06c.section_2_3_hardy_isomorphism
+
+theorem BDKD06c.section_3_normalization_U_exceptional : type_of% @CliffordAnalysis.BDKD06c.section_3_normalization_U_exceptional := @CliffordAnalysis.BDKD06c.section_3_normalization_U_exceptional
+
+theorem BDKD06c.section_3_normalization_V_exceptional : type_of% @CliffordAnalysis.BDKD06c.section_3_normalization_V_exceptional := @CliffordAnalysis.BDKD06c.section_3_normalization_V_exceptional
+
+theorem BDKD06c.section_3_normalization_W_exceptional : type_of% @CliffordAnalysis.BDKD06c.section_3_normalization_W_exceptional := @CliffordAnalysis.BDKD06c.section_3_normalization_W_exceptional
+
+theorem BDKD06c.equation_5_6 : type_of% @CliffordAnalysis.BDKD06c.equation_5_6 := @CliffordAnalysis.BDKD06c.equation_5_6
+
+theorem BDKD06c.section_5_2_a2 : type_of% @CliffordAnalysis.BDKD06c.section_5_2_a2 := @CliffordAnalysis.BDKD06c.section_5_2_a2
+
+theorem BDKD06c.section_5_2_homogeneous : type_of% @CliffordAnalysis.BDKD06c.section_5_2_homogeneous := @CliffordAnalysis.BDKD06c.section_5_2_homogeneous
+
+theorem BDKD06c.section_2_1_printed : type_of% @CliffordAnalysis.BDKD06c.section_2_1_printed := @CliffordAnalysis.BDKD06c.section_2_1_printed
+
+theorem BDKD06c.section_3_normalization_T_printed : type_of% @CliffordAnalysis.BDKD06c.section_3_normalization_T_printed := @CliffordAnalysis.BDKD06c.section_3_normalization_T_printed
+
+theorem BDKD06c.section_3_normalization_U_printed : type_of% @CliffordAnalysis.BDKD06c.section_3_normalization_U_printed := @CliffordAnalysis.BDKD06c.section_3_normalization_U_printed
+
+theorem BDKD06c.section_3_normalization_V_printed : type_of% @CliffordAnalysis.BDKD06c.section_3_normalization_V_printed := @CliffordAnalysis.BDKD06c.section_3_normalization_V_printed
+
+theorem BDKD06c.section_3_normalization_W_printed : type_of% @CliffordAnalysis.BDKD06c.section_3_normalization_W_printed := @CliffordAnalysis.BDKD06c.section_3_normalization_W_printed
+
+theorem BDKD06c.proposition_3_4_ii_printed : type_of% @CliffordAnalysis.BDKD06c.proposition_3_4_ii_printed := @CliffordAnalysis.BDKD06c.proposition_3_4_ii_printed
+
+theorem BDKD06c.proposition_3_5_iii_printed : type_of% @CliffordAnalysis.BDKD06c.proposition_3_5_iii_printed := @CliffordAnalysis.BDKD06c.proposition_3_5_iii_printed
+
+theorem BDKD06c.equation_5_2_S_printed : type_of% @CliffordAnalysis.BDKD06c.equation_5_2_S_printed := @CliffordAnalysis.BDKD06c.equation_5_2_S_printed
+
+theorem BDKD06c.equation_5_2_omegaS_printed : type_of% @CliffordAnalysis.BDKD06c.equation_5_2_omegaS_printed := @CliffordAnalysis.BDKD06c.equation_5_2_omegaS_printed
+
+theorem BDKD06c.example_5_1_printed : type_of% @CliffordAnalysis.BDKD06c.example_5_1_printed := @CliffordAnalysis.BDKD06c.example_5_1_printed
+
+theorem BDKD06c.lemma_5_4_printed : type_of% @CliffordAnalysis.BDKD06c.lemma_5_4_printed := @CliffordAnalysis.BDKD06c.lemma_5_4_printed
+
+theorem BDKD06c.proposition_5_3_i_printed : type_of% @CliffordAnalysis.BDKD06c.proposition_5_3_i_printed := @CliffordAnalysis.BDKD06c.proposition_5_3_i_printed
+
+theorem BDKD06c.section_5_1_property_4_printed : type_of% @CliffordAnalysis.BDKD06c.section_5_1_property_4_printed := @CliffordAnalysis.BDKD06c.section_5_1_property_4_printed
+
+theorem BDKD06c.remark_5_8_printed : type_of% @CliffordAnalysis.BDKD06c.remark_5_8_printed := @CliffordAnalysis.BDKD06c.remark_5_8_printed
+
+theorem BDKD07.section_1_hilbert_line : type_of% @CliffordAnalysis.BDKD07.section_1_hilbert_line := @CliffordAnalysis.BDKD07.section_1_hilbert_line
+
+theorem BDKD07.section_1_riesz : type_of% @CliffordAnalysis.BDKD07.section_1_riesz := @CliffordAnalysis.BDKD07.section_1_riesz
+
+theorem BDKD07.section_2_inner : type_of% @CliffordAnalysis.BDKD07.section_2_inner := @CliffordAnalysis.BDKD07.section_2_inner
+
+theorem BDKD07.section_2_sq : type_of% @CliffordAnalysis.BDKD07.section_2_sq := @CliffordAnalysis.BDKD07.section_2_sq
+
+theorem BDKD07.section_2_conj : type_of% @CliffordAnalysis.BDKD07.section_2_conj := @CliffordAnalysis.BDKD07.section_2_conj
+
+theorem BDKD07.section_2_fundamental_solution : type_of% @CliffordAnalysis.BDKD07.section_2_fundamental_solution := @CliffordAnalysis.BDKD07.section_2_fundamental_solution
+
+theorem BDKD07.section_2_conj_dirac : type_of% @CliffordAnalysis.BDKD07.section_2_conj_dirac := @CliffordAnalysis.BDKD07.section_2_conj_dirac
+
+theorem BDKD07.section_2_laplace : type_of% @CliffordAnalysis.BDKD07.section_2_laplace := @CliffordAnalysis.BDKD07.section_2_laplace
+
+theorem BDKD07.section_2_harmonic : type_of% @CliffordAnalysis.BDKD07.section_2_harmonic := @CliffordAnalysis.BDKD07.section_2_harmonic
+
+theorem BDKD07.section_2_dirac_spherical : type_of% @CliffordAnalysis.BDKD07.section_2_dirac_spherical := @CliffordAnalysis.BDKD07.section_2_dirac_spherical
+
+theorem BDKD07.section_2_laplace_spherical : type_of% @CliffordAnalysis.BDKD07.section_2_laplace_spherical := @CliffordAnalysis.BDKD07.section_2_laplace_spherical
+
+theorem BDKD07.section_2_monogenic : type_of% @CliffordAnalysis.BDKD07.section_2_monogenic := @CliffordAnalysis.BDKD07.section_2_monogenic
+
+theorem BDKD07.section_2_outer : type_of% @CliffordAnalysis.BDKD07.section_2_outer := @CliffordAnalysis.BDKD07.section_2_outer
+
+theorem BDKD07.section_2_fourier_dirac : type_of% @CliffordAnalysis.BDKD07.section_2_fourier_dirac := @CliffordAnalysis.BDKD07.section_2_fourier_dirac
+
+theorem BDKD07.section_2_fourier_mul : type_of% @CliffordAnalysis.BDKD07.section_2_fourier_mul := @CliffordAnalysis.BDKD07.section_2_fourier_mul
+
+theorem BDKD07.section_2_fourier_delta : type_of% @CliffordAnalysis.BDKD07.section_2_fourier_delta := @CliffordAnalysis.BDKD07.section_2_fourier_delta
+
+theorem BDKD07.section_2_fourier_one : type_of% @CliffordAnalysis.BDKD07.section_2_fourier_one := @CliffordAnalysis.BDKD07.section_2_fourier_one
+
+theorem BDKD07.section_3_finite_part : type_of% @CliffordAnalysis.BDKD07.section_3_finite_part := @CliffordAnalysis.BDKD07.section_3_finite_part
+
+theorem BDKD07.section_3_holomorphic : type_of% @CliffordAnalysis.BDKD07.section_3_holomorphic := @CliffordAnalysis.BDKD07.section_3_holomorphic
+
+theorem BDKD07.section_3_tStar : type_of% @CliffordAnalysis.BDKD07.section_3_tStar := @CliffordAnalysis.BDKD07.section_3_tStar
+
+theorem BDKD07.section_3_tStar_exceptional : type_of% @CliffordAnalysis.BDKD07.section_3_tStar_exceptional := @CliffordAnalysis.BDKD07.section_3_tStar_exceptional
+
+theorem BDKD07.section_3_uStar : type_of% @CliffordAnalysis.BDKD07.section_3_uStar := @CliffordAnalysis.BDKD07.section_3_uStar
+
+theorem BDKD07.section_3_uStar_exceptional : type_of% @CliffordAnalysis.BDKD07.section_3_uStar_exceptional := @CliffordAnalysis.BDKD07.section_3_uStar_exceptional
+
+theorem BDKD07.section_3_vStar : type_of% @CliffordAnalysis.BDKD07.section_3_vStar := @CliffordAnalysis.BDKD07.section_3_vStar
+
+theorem BDKD07.section_3_vStar_exceptional : type_of% @CliffordAnalysis.BDKD07.section_3_vStar_exceptional := @CliffordAnalysis.BDKD07.section_3_vStar_exceptional
+
+theorem BDKD07.section_3_wStar : type_of% @CliffordAnalysis.BDKD07.section_3_wStar := @CliffordAnalysis.BDKD07.section_3_wStar
+
+theorem BDKD07.section_3_wStar_exceptional : type_of% @CliffordAnalysis.BDKD07.section_3_wStar_exceptional := @CliffordAnalysis.BDKD07.section_3_wStar_exceptional
+
+theorem BDKD07.equation_4_1_kernel : type_of% @CliffordAnalysis.BDKD07.equation_4_1_kernel := @CliffordAnalysis.BDKD07.equation_4_1_kernel
+
+theorem BDKD07.property_1 : type_of% @CliffordAnalysis.BDKD07.property_1 := @CliffordAnalysis.BDKD07.property_1
+
+theorem BDKD07.property_2_homogeneous : type_of% @CliffordAnalysis.BDKD07.property_2_homogeneous := @CliffordAnalysis.BDKD07.property_2_homogeneous
+
+theorem BDKD07.property_2 : type_of% @CliffordAnalysis.BDKD07.property_2 := @CliffordAnalysis.BDKD07.property_2
+
+theorem BDKD07.property_3 : type_of% @CliffordAnalysis.BDKD07.property_3 := @CliffordAnalysis.BDKD07.property_3
+
+theorem BDKD07.property_3_L2 : type_of% @CliffordAnalysis.BDKD07.property_3_L2 := @CliffordAnalysis.BDKD07.property_3_L2
+
+theorem BDKD07.property_4 : type_of% @CliffordAnalysis.BDKD07.property_4 := @CliffordAnalysis.BDKD07.property_4
+
+theorem BDKD07.section_4_1_cauchy : type_of% @CliffordAnalysis.BDKD07.section_4_1_cauchy := @CliffordAnalysis.BDKD07.section_4_1_cauchy
+
+theorem BDKD07.property_6 : type_of% @CliffordAnalysis.BDKD07.property_6 := @CliffordAnalysis.BDKD07.property_6
+
+theorem BDKD07.section_4_1_line : type_of% @CliffordAnalysis.BDKD07.section_4_1_line := @CliffordAnalysis.BDKD07.section_4_1_line
+
+theorem BDKD07.equation_4_2_T : type_of% @CliffordAnalysis.BDKD07.equation_4_2_T := @CliffordAnalysis.BDKD07.equation_4_2_T
+
+theorem BDKD07.equation_4_2_U : type_of% @CliffordAnalysis.BDKD07.equation_4_2_U := @CliffordAnalysis.BDKD07.equation_4_2_U
+
+theorem BDKD07.equation_4_2_V : type_of% @CliffordAnalysis.BDKD07.equation_4_2_V := @CliffordAnalysis.BDKD07.equation_4_2_V
+
+theorem BDKD07.equation_4_2_W : type_of% @CliffordAnalysis.BDKD07.equation_4_2_W := @CliffordAnalysis.BDKD07.equation_4_2_W
+
+theorem BDKD07.section_4_2_S : type_of% @CliffordAnalysis.BDKD07.section_4_2_S := @CliffordAnalysis.BDKD07.section_4_2_S
+
+theorem BDKD07.section_4_2_omegaS : type_of% @CliffordAnalysis.BDKD07.section_4_2_omegaS := @CliffordAnalysis.BDKD07.section_4_2_omegaS
+
+theorem BDKD07.equation_4_3_T : type_of% @CliffordAnalysis.BDKD07.equation_4_3_T := @CliffordAnalysis.BDKD07.equation_4_3_T
+
+theorem BDKD07.equation_4_3_U : type_of% @CliffordAnalysis.BDKD07.equation_4_3_U := @CliffordAnalysis.BDKD07.equation_4_3_U
+
+theorem BDKD07.equation_4_3_V : type_of% @CliffordAnalysis.BDKD07.equation_4_3_V := @CliffordAnalysis.BDKD07.equation_4_3_V
+
+theorem BDKD07.equation_4_3_W : type_of% @CliffordAnalysis.BDKD07.equation_4_3_W := @CliffordAnalysis.BDKD07.equation_4_3_W
+
+theorem BDKD07.section_4_2_fourier_Hp : type_of% @CliffordAnalysis.BDKD07.section_4_2_fourier_Hp := @CliffordAnalysis.BDKD07.section_4_2_fourier_Hp
+
+theorem BDKD07.section_4_2_sobolev : type_of% @CliffordAnalysis.BDKD07.section_4_2_sobolev := @CliffordAnalysis.BDKD07.section_4_2_sobolev
+
+theorem BDKD07.equation_4_5 : type_of% @CliffordAnalysis.BDKD07.equation_4_5 := @CliffordAnalysis.BDKD07.equation_4_5
+
+theorem BDKD07.section_4_2_property_6 : type_of% @CliffordAnalysis.BDKD07.section_4_2_property_6 := @CliffordAnalysis.BDKD07.section_4_2_property_6
+
+theorem BDKD07.section_5_radon : type_of% @CliffordAnalysis.BDKD07.section_5_radon := @CliffordAnalysis.BDKD07.section_5_radon
+
+theorem BDKD07.section_5_linear : type_of% @CliffordAnalysis.BDKD07.section_5_linear := @CliffordAnalysis.BDKD07.section_5_linear
+
+theorem BDKD07.equation_5_1 : type_of% @CliffordAnalysis.BDKD07.equation_5_1 := @CliffordAnalysis.BDKD07.equation_5_1
+
+theorem BDKD07.lemma_5_1 : type_of% @CliffordAnalysis.BDKD07.lemma_5_1 := @CliffordAnalysis.BDKD07.lemma_5_1
+
+theorem BDKD07.lemma_5_2_i : type_of% @CliffordAnalysis.BDKD07.lemma_5_2_i := @CliffordAnalysis.BDKD07.lemma_5_2_i
+
+theorem BDKD07.lemma_5_2_ii : type_of% @CliffordAnalysis.BDKD07.lemma_5_2_ii := @CliffordAnalysis.BDKD07.lemma_5_2_ii
+
+theorem BDKD07.lemma_5_2_iii : type_of% @CliffordAnalysis.BDKD07.lemma_5_2_iii := @CliffordAnalysis.BDKD07.lemma_5_2_iii
+
+theorem BDKD07.proposition_5_3 : type_of% @CliffordAnalysis.BDKD07.proposition_5_3 := @CliffordAnalysis.BDKD07.proposition_5_3
+
+theorem BDKD07.proposition_5_3_proof_1 : type_of% @CliffordAnalysis.BDKD07.proposition_5_3_proof_1 := @CliffordAnalysis.BDKD07.proposition_5_3_proof_1
+
+theorem BDKD07.equation_5_4 : type_of% @CliffordAnalysis.BDKD07.equation_5_4 := @CliffordAnalysis.BDKD07.equation_5_4
+
+theorem BDKD07.equation_5_5 : type_of% @CliffordAnalysis.BDKD07.equation_5_5 := @CliffordAnalysis.BDKD07.equation_5_5
+
+theorem BDKD07.equation_5_6 : type_of% @CliffordAnalysis.BDKD07.equation_5_6 := @CliffordAnalysis.BDKD07.equation_5_6
+
+theorem BDKD07.proposition_5_3_proof_2 : type_of% @CliffordAnalysis.BDKD07.proposition_5_3_proof_2 := @CliffordAnalysis.BDKD07.proposition_5_3_proof_2
+
+theorem BDKD07.section_5_symmetry : type_of% @CliffordAnalysis.BDKD07.section_5_symmetry := @CliffordAnalysis.BDKD07.section_5_symmetry
+
+theorem BDKD07.equation_5_7 : type_of% @CliffordAnalysis.BDKD07.equation_5_7 := @CliffordAnalysis.BDKD07.equation_5_7
+
+theorem BDKD07.equation_5_8 : type_of% @CliffordAnalysis.BDKD07.equation_5_8 := @CliffordAnalysis.BDKD07.equation_5_8
+
+theorem BDKD07.proposition_5_4_T : type_of% @CliffordAnalysis.BDKD07.proposition_5_4_T := @CliffordAnalysis.BDKD07.proposition_5_4_T
+
+theorem BDKD07.proposition_5_4_U : type_of% @CliffordAnalysis.BDKD07.proposition_5_4_U := @CliffordAnalysis.BDKD07.proposition_5_4_U
+
+theorem BDKD07.proposition_5_4_V : type_of% @CliffordAnalysis.BDKD07.proposition_5_4_V := @CliffordAnalysis.BDKD07.proposition_5_4_V
+
+theorem BDKD07.proposition_5_4_W : type_of% @CliffordAnalysis.BDKD07.proposition_5_4_W := @CliffordAnalysis.BDKD07.proposition_5_4_W
+
+theorem BDKD07.proposition_5_4_proof_fourier : type_of% @CliffordAnalysis.BDKD07.proposition_5_4_proof_fourier := @CliffordAnalysis.BDKD07.proposition_5_4_proof_fourier
+
+theorem BDKD07.proposition_5_4_proof : type_of% @CliffordAnalysis.BDKD07.proposition_5_4_proof := @CliffordAnalysis.BDKD07.proposition_5_4_proof
+
+theorem BDKD07.proposition_5_5 : type_of% @CliffordAnalysis.BDKD07.proposition_5_5 := @CliffordAnalysis.BDKD07.proposition_5_5
+
+theorem BDKD07.equation_5_10 : type_of% @CliffordAnalysis.BDKD07.equation_5_10 := @CliffordAnalysis.BDKD07.equation_5_10
+
+theorem BDKD07.equation_5_11 : type_of% @CliffordAnalysis.BDKD07.equation_5_11 := @CliffordAnalysis.BDKD07.equation_5_11
+
+theorem BDKD07.equation_5_13 : type_of% @CliffordAnalysis.BDKD07.equation_5_13 := @CliffordAnalysis.BDKD07.equation_5_13
+
+theorem BDKD07.equation_6_1 : type_of% @CliffordAnalysis.BDKD07.equation_6_1 := @CliffordAnalysis.BDKD07.equation_6_1
+
+theorem BDKD07.equation_6_3 : type_of% @CliffordAnalysis.BDKD07.equation_6_3 := @CliffordAnalysis.BDKD07.equation_6_3
+
+theorem BDKD07.example_6_1 : type_of% @CliffordAnalysis.BDKD07.example_6_1 := @CliffordAnalysis.BDKD07.example_6_1
+
+theorem BDKD07.equation_6_5 : type_of% @CliffordAnalysis.BDKD07.equation_6_5 := @CliffordAnalysis.BDKD07.equation_6_5
+
+theorem BDKD07.example_6_1_support : type_of% @CliffordAnalysis.BDKD07.example_6_1_support := @CliffordAnalysis.BDKD07.example_6_1_support
+
+theorem BDKD07.equation_6_6 : type_of% @CliffordAnalysis.BDKD07.equation_6_6 := @CliffordAnalysis.BDKD07.equation_6_6
+
+theorem BDKD07.example_6_1_closing : type_of% @CliffordAnalysis.BDKD07.example_6_1_closing := @CliffordAnalysis.BDKD07.example_6_1_closing
+
+theorem BDKD07.section_2_outer_printed : type_of% @CliffordAnalysis.BDKD07.section_2_outer_printed := @CliffordAnalysis.BDKD07.section_2_outer_printed
+
+theorem BDKD07.equation_5_11_printed : type_of% @CliffordAnalysis.BDKD07.equation_5_11_printed := @CliffordAnalysis.BDKD07.equation_5_11_printed
+
+theorem BDKD07.equation_6_2_printed : type_of% @CliffordAnalysis.BDKD07.equation_6_2_printed := @CliffordAnalysis.BDKD07.equation_6_2_printed
+
+theorem BDKDE04.section_3_x_tStar : type_of% @CliffordAnalysis.BDKDE04.section_3_x_tStar := @CliffordAnalysis.BDKDE04.section_3_x_tStar
+
+theorem BDKDE04.section_3_x_uStar : type_of% @CliffordAnalysis.BDKDE04.section_3_x_uStar := @CliffordAnalysis.BDKDE04.section_3_x_uStar
+
+theorem BDKDE04.section_3_x_uStar_comm : type_of% @CliffordAnalysis.BDKDE04.section_3_x_uStar_comm := @CliffordAnalysis.BDKDE04.section_3_x_uStar_comm
+
+theorem BDKDE04.section_3_dirac_tStar : type_of% @CliffordAnalysis.BDKDE04.section_3_dirac_tStar := @CliffordAnalysis.BDKDE04.section_3_dirac_tStar
+
+theorem BDKDE04.section_3_dirac_uStar : type_of% @CliffordAnalysis.BDKDE04.section_3_dirac_uStar := @CliffordAnalysis.BDKDE04.section_3_dirac_uStar
+
+theorem BDKDE04.section_3_dirac_uStar_comm : type_of% @CliffordAnalysis.BDKDE04.section_3_dirac_uStar_comm := @CliffordAnalysis.BDKDE04.section_3_dirac_uStar_comm
+
+theorem BDKDE04.section_3_fourier_tStar : type_of% @CliffordAnalysis.BDKDE04.section_3_fourier_tStar := @CliffordAnalysis.BDKDE04.section_3_fourier_tStar
+
+theorem BDKDE04.section_3_fourier_uStar : type_of% @CliffordAnalysis.BDKDE04.section_3_fourier_uStar := @CliffordAnalysis.BDKDE04.section_3_fourier_uStar
+
+theorem BDKDE04.section_3_laplacian_tStar_b : type_of% @CliffordAnalysis.BDKDE04.section_3_laplacian_tStar_b := @CliffordAnalysis.BDKDE04.section_3_laplacian_tStar_b
+
+theorem BDKDE04.section_3_laplacian_uStar_b : type_of% @CliffordAnalysis.BDKDE04.section_3_laplacian_uStar_b := @CliffordAnalysis.BDKDE04.section_3_laplacian_uStar_b
+
+theorem BDKDE04.section_3_holomorphic_b : type_of% @CliffordAnalysis.BDKDE04.section_3_holomorphic_b := @CliffordAnalysis.BDKDE04.section_3_holomorphic_b
+
+theorem BDKDE04.section_4_riesz_potential : type_of% @CliffordAnalysis.BDKDE04.section_4_riesz_potential := @CliffordAnalysis.BDKDE04.section_4_riesz_potential
+
+theorem BDKDE04.section_4_riesz_potential_helgason : type_of% @CliffordAnalysis.BDKDE04.section_4_riesz_potential_helgason := @CliffordAnalysis.BDKDE04.section_4_riesz_potential_helgason
+
+theorem BDKDE04.section_4_riesz_potential_entire : type_of% @CliffordAnalysis.BDKDE04.section_4_riesz_potential_entire := @CliffordAnalysis.BDKDE04.section_4_riesz_potential_entire
+
+theorem BDKDE04.section_4_riesz_potential_neg : type_of% @CliffordAnalysis.BDKDE04.section_4_riesz_potential_neg := @CliffordAnalysis.BDKDE04.section_4_riesz_potential_neg
+
+theorem BDKDE04.section_3_riesz_second_kind_b : type_of% @CliffordAnalysis.BDKDE04.section_3_riesz_second_kind_b := @CliffordAnalysis.BDKDE04.section_3_riesz_second_kind_b
+
+theorem BDKDE04.section_3_riesz_second_kind_neg_b : type_of% @CliffordAnalysis.BDKDE04.section_3_riesz_second_kind_neg_b := @CliffordAnalysis.BDKDE04.section_3_riesz_second_kind_neg_b
+
+theorem BDKDE04.section_3_riesz_second_kind_entire_b : type_of% @CliffordAnalysis.BDKDE04.section_3_riesz_second_kind_entire_b := @CliffordAnalysis.BDKDE04.section_3_riesz_second_kind_entire_b
+
+theorem BDKDE04.theorem_4_1 : type_of% @CliffordAnalysis.BDKDE04.theorem_4_1 := @CliffordAnalysis.BDKDE04.theorem_4_1
+
+theorem BDKDE04.lemma_4_2 : type_of% @CliffordAnalysis.BDKDE04.lemma_4_2 := @CliffordAnalysis.BDKDE04.lemma_4_2
+
+theorem BDKDE04.lemma_4_3 : type_of% @CliffordAnalysis.BDKDE04.lemma_4_3 := @CliffordAnalysis.BDKDE04.lemma_4_3
+
+theorem BDKDE04.lemma_4_3_const : type_of% @CliffordAnalysis.BDKDE04.lemma_4_3_const := @CliffordAnalysis.BDKDE04.lemma_4_3_const
+
+theorem BDKDE04.lemma_4_3_laplacian : type_of% @CliffordAnalysis.BDKDE04.lemma_4_3_laplacian := @CliffordAnalysis.BDKDE04.lemma_4_3_laplacian
+
+theorem BDKDE04.remark_4_4 : type_of% @CliffordAnalysis.BDKDE04.remark_4_4 := @CliffordAnalysis.BDKDE04.remark_4_4
+
+theorem BDKDE04.theorem_4_8_i : type_of% @CliffordAnalysis.BDKDE04.theorem_4_8_i := @CliffordAnalysis.BDKDE04.theorem_4_8_i
+
+theorem BDKDE04.theorem_4_8_ii : type_of% @CliffordAnalysis.BDKDE04.theorem_4_8_ii := @CliffordAnalysis.BDKDE04.theorem_4_8_ii
+
+theorem BDKDE04.theorem_4_8_ii_bivector : type_of% @CliffordAnalysis.BDKDE04.theorem_4_8_ii_bivector := @CliffordAnalysis.BDKDE04.theorem_4_8_ii_bivector
+
+theorem BDKDE04.theorem_4_8_ii_const : type_of% @CliffordAnalysis.BDKDE04.theorem_4_8_ii_const := @CliffordAnalysis.BDKDE04.theorem_4_8_ii_const
+
+theorem BDKDE04.theorem_4_8_display : type_of% @CliffordAnalysis.BDKDE04.theorem_4_8_display := @CliffordAnalysis.BDKDE04.theorem_4_8_display
+
+theorem BDKDE04.corollary_4_10_i_tt : type_of% @CliffordAnalysis.BDKDE04.corollary_4_10_i_tt := @CliffordAnalysis.BDKDE04.corollary_4_10_i_tt
+
+theorem BDKDE04.corollary_4_10_i_uu : type_of% @CliffordAnalysis.BDKDE04.corollary_4_10_i_uu := @CliffordAnalysis.BDKDE04.corollary_4_10_i_uu
+
+theorem BDKDE04.corollary_4_10_i_genuine : type_of% @CliffordAnalysis.BDKDE04.corollary_4_10_i_genuine := @CliffordAnalysis.BDKDE04.corollary_4_10_i_genuine
+
+theorem BDKDE04.corollary_4_10_ii_genuine : type_of% @CliffordAnalysis.BDKDE04.corollary_4_10_ii_genuine := @CliffordAnalysis.BDKDE04.corollary_4_10_ii_genuine
+
+theorem BDKDE04.corollary_4_10_ii_tt : type_of% @CliffordAnalysis.BDKDE04.corollary_4_10_ii_tt := @CliffordAnalysis.BDKDE04.corollary_4_10_ii_tt
+
+theorem BDKDE04.corollary_4_10_ii_ut : type_of% @CliffordAnalysis.BDKDE04.corollary_4_10_ii_ut := @CliffordAnalysis.BDKDE04.corollary_4_10_ii_ut
+
+theorem BDKDE04.corollary_4_10_ii_ut_comm : type_of% @CliffordAnalysis.BDKDE04.corollary_4_10_ii_ut_comm := @CliffordAnalysis.BDKDE04.corollary_4_10_ii_ut_comm
+
+theorem BDKDE04.corollary_4_10_ii_uu : type_of% @CliffordAnalysis.BDKDE04.corollary_4_10_ii_uu := @CliffordAnalysis.BDKDE04.corollary_4_10_ii_uu
+
+theorem BDKDE04.proposition_5_1_tt : type_of% @CliffordAnalysis.BDKDE04.proposition_5_1_tt := @CliffordAnalysis.BDKDE04.proposition_5_1_tt
+
+theorem BDKDE04.proposition_5_1_tu : type_of% @CliffordAnalysis.BDKDE04.proposition_5_1_tu := @CliffordAnalysis.BDKDE04.proposition_5_1_tu
+
+theorem BDKDE04.proposition_5_1_ut : type_of% @CliffordAnalysis.BDKDE04.proposition_5_1_ut := @CliffordAnalysis.BDKDE04.proposition_5_1_ut
+
+theorem BDKDE04.proposition_5_1_uu : type_of% @CliffordAnalysis.BDKDE04.proposition_5_1_uu := @CliffordAnalysis.BDKDE04.proposition_5_1_uu
+
+theorem BDKDE04.proposition_5_1_functions : type_of% @CliffordAnalysis.BDKDE04.proposition_5_1_functions := @CliffordAnalysis.BDKDE04.proposition_5_1_functions
+
+theorem BDKDE04.section_5_fourier_defined : type_of% @CliffordAnalysis.BDKDE04.section_5_fourier_defined := @CliffordAnalysis.BDKDE04.section_5_fourier_defined
+
+theorem BDKDE04.remark_5_3 : type_of% @CliffordAnalysis.BDKDE04.remark_5_3 := @CliffordAnalysis.BDKDE04.remark_5_3
+
+theorem BDKDE04.proposition_4_1_b : type_of% @CliffordAnalysis.BDKDE04.proposition_4_1_b := @CliffordAnalysis.BDKDE04.proposition_4_1_b
+
+theorem BDKDE04.proposition_4_1_b_functions : type_of% @CliffordAnalysis.BDKDE04.proposition_4_1_b_functions := @CliffordAnalysis.BDKDE04.proposition_4_1_b_functions
+
+theorem BDKDE04.remark_4_4_i_b : type_of% @CliffordAnalysis.BDKDE04.remark_4_4_i_b := @CliffordAnalysis.BDKDE04.remark_4_4_i_b
+
+theorem BDKDE04.remark_4_4_ii_b : type_of% @CliffordAnalysis.BDKDE04.remark_4_4_ii_b := @CliffordAnalysis.BDKDE04.remark_4_4_ii_b
+
+theorem BDKDE04.remark_4_4_iii_b : type_of% @CliffordAnalysis.BDKDE04.remark_4_4_iii_b := @CliffordAnalysis.BDKDE04.remark_4_4_iii_b
+
+theorem BDKDE04.section_8_riesz_b : type_of% @CliffordAnalysis.BDKDE04.section_8_riesz_b := @CliffordAnalysis.BDKDE04.section_8_riesz_b
+
+theorem BDKDE04.section_6_t_u0_b : type_of% @CliffordAnalysis.BDKDE04.section_6_t_u0_b := @CliffordAnalysis.BDKDE04.section_6_t_u0_b
+
+theorem BDKDE04.section_6_hilbert_t_b : type_of% @CliffordAnalysis.BDKDE04.section_6_hilbert_t_b := @CliffordAnalysis.BDKDE04.section_6_hilbert_t_b
+
+theorem BDKDE04.section_6_hilbert_u_b : type_of% @CliffordAnalysis.BDKDE04.section_6_hilbert_u_b := @CliffordAnalysis.BDKDE04.section_6_hilbert_u_b
+
+theorem BDKDE04.section_6_hilbert_dirac_t_b : type_of% @CliffordAnalysis.BDKDE04.section_6_hilbert_dirac_t_b := @CliffordAnalysis.BDKDE04.section_6_hilbert_dirac_t_b
+
+theorem BDKDE04.section_6_hilbert_dirac_u_b : type_of% @CliffordAnalysis.BDKDE04.section_6_hilbert_dirac_u_b := @CliffordAnalysis.BDKDE04.section_6_hilbert_dirac_u_b
+
+theorem BDKDE04.section_6_dirac_delta_b : type_of% @CliffordAnalysis.BDKDE04.section_6_dirac_delta_b := @CliffordAnalysis.BDKDE04.section_6_dirac_delta_b
+
+theorem BDKDE04.section_6_dirac_delta_eq_b : type_of% @CliffordAnalysis.BDKDE04.section_6_dirac_delta_eq_b := @CliffordAnalysis.BDKDE04.section_6_dirac_delta_eq_b
+
+theorem BDKDE04.section_6_laplace_delta_eq_b : type_of% @CliffordAnalysis.BDKDE04.section_6_laplace_delta_eq_b := @CliffordAnalysis.BDKDE04.section_6_laplace_delta_eq_b
+
+theorem BDKDE04.section_6_ix_b : type_of% @CliffordAnalysis.BDKDE04.section_6_ix_b := @CliffordAnalysis.BDKDE04.section_6_ix_b
+
+theorem BDKDE04.section_6_iomega_b : type_of% @CliffordAnalysis.BDKDE04.section_6_iomega_b := @CliffordAnalysis.BDKDE04.section_6_iomega_b
+
+theorem BDKDE04.section_6_rsq_b : type_of% @CliffordAnalysis.BDKDE04.section_6_rsq_b := @CliffordAnalysis.BDKDE04.section_6_rsq_b
+
+theorem BDKDE04.section_6_r_b : type_of% @CliffordAnalysis.BDKDE04.section_6_r_b := @CliffordAnalysis.BDKDE04.section_6_r_b
+
+theorem BDKDE04.section_6_mult_i_t_b : type_of% @CliffordAnalysis.BDKDE04.section_6_mult_i_t_b := @CliffordAnalysis.BDKDE04.section_6_mult_i_t_b
+
+theorem BDKDE04.section_6_mult_i_u_b : type_of% @CliffordAnalysis.BDKDE04.section_6_mult_i_u_b := @CliffordAnalysis.BDKDE04.section_6_mult_i_u_b
+
+theorem BDKDE04.section_6_mult_ii_t_b : type_of% @CliffordAnalysis.BDKDE04.section_6_mult_ii_t_b := @CliffordAnalysis.BDKDE04.section_6_mult_ii_t_b
+
+theorem BDKDE04.section_6_mult_ii_u_b : type_of% @CliffordAnalysis.BDKDE04.section_6_mult_ii_u_b := @CliffordAnalysis.BDKDE04.section_6_mult_ii_u_b
+
+theorem BDKDE04.section_6_mult_iii_t_b : type_of% @CliffordAnalysis.BDKDE04.section_6_mult_iii_t_b := @CliffordAnalysis.BDKDE04.section_6_mult_iii_t_b
+
+theorem BDKDE04.section_6_mult_iii_u_b : type_of% @CliffordAnalysis.BDKDE04.section_6_mult_iii_u_b := @CliffordAnalysis.BDKDE04.section_6_mult_iii_u_b
+
+theorem BDKDE04.section_6_mult_iv_t_b : type_of% @CliffordAnalysis.BDKDE04.section_6_mult_iv_t_b := @CliffordAnalysis.BDKDE04.section_6_mult_iv_t_b
+
+theorem BDKDE04.section_6_mult_iv_u_b : type_of% @CliffordAnalysis.BDKDE04.section_6_mult_iv_u_b := @CliffordAnalysis.BDKDE04.section_6_mult_iv_u_b
+
+theorem BDKDE04.section_6_kernel_symbol : type_of% @CliffordAnalysis.BDKDE04.section_6_kernel_symbol := @CliffordAnalysis.BDKDE04.section_6_kernel_symbol
+
+theorem BDKDE04.section_6_kernel_symbol_vector : type_of% @CliffordAnalysis.BDKDE04.section_6_kernel_symbol_vector := @CliffordAnalysis.BDKDE04.section_6_kernel_symbol_vector
+
+theorem BDKDE04.section_6_1_even : type_of% @CliffordAnalysis.BDKDE04.section_6_1_even := @CliffordAnalysis.BDKDE04.section_6_1_even
+
+theorem BDKDE04.section_6_1_odd : type_of% @CliffordAnalysis.BDKDE04.section_6_1_odd := @CliffordAnalysis.BDKDE04.section_6_1_odd
+
+theorem BDKDE04.section_6_2_tt_odd : type_of% @CliffordAnalysis.BDKDE04.section_6_2_tt_odd := @CliffordAnalysis.BDKDE04.section_6_2_tt_odd
+
+theorem BDKDE04.section_6_2_uu_odd : type_of% @CliffordAnalysis.BDKDE04.section_6_2_uu_odd := @CliffordAnalysis.BDKDE04.section_6_2_uu_odd
+
+theorem BDKDE04.section_6_2_E_odd_U : type_of% @CliffordAnalysis.BDKDE04.section_6_2_E_odd_U := @CliffordAnalysis.BDKDE04.section_6_2_E_odd_U
+
+theorem BDKDE04.section_6_2_E_odd_T : type_of% @CliffordAnalysis.BDKDE04.section_6_2_E_odd_T := @CliffordAnalysis.BDKDE04.section_6_2_E_odd_T
+
+theorem BDKDE04.section_6_2_dirac_log : type_of% @CliffordAnalysis.BDKDE04.section_6_2_dirac_log := @CliffordAnalysis.BDKDE04.section_6_2_dirac_log
+
+theorem BDKDE04.section_6_2_E_m : type_of% @CliffordAnalysis.BDKDE04.section_6_2_E_m := @CliffordAnalysis.BDKDE04.section_6_2_E_m
+
+theorem BDKDE04.proposition_6_1_even : type_of% @CliffordAnalysis.BDKDE04.proposition_6_1_even := @CliffordAnalysis.BDKDE04.proposition_6_1_even
+
+theorem BDKDE04.proposition_6_1_odd : type_of% @CliffordAnalysis.BDKDE04.proposition_6_1_odd := @CliffordAnalysis.BDKDE04.proposition_6_1_odd
+
+theorem BDKDE04.proposition_6_1_odd_bivector : type_of% @CliffordAnalysis.BDKDE04.proposition_6_1_odd_bivector := @CliffordAnalysis.BDKDE04.proposition_6_1_odd_bivector
+
+theorem BDKDE04.proposition_6_1_recurrence_even : type_of% @CliffordAnalysis.BDKDE04.proposition_6_1_recurrence_even := @CliffordAnalysis.BDKDE04.proposition_6_1_recurrence_even
+
+theorem BDKDE04.proposition_6_1_recurrence_odd : type_of% @CliffordAnalysis.BDKDE04.proposition_6_1_recurrence_odd := @CliffordAnalysis.BDKDE04.proposition_6_1_recurrence_odd
+
+theorem BDKDE04.section_6_3_condition : type_of% @CliffordAnalysis.BDKDE04.section_6_3_condition := @CliffordAnalysis.BDKDE04.section_6_3_condition
+
+theorem BDKDE04.section_6_3_scalar : type_of% @CliffordAnalysis.BDKDE04.section_6_3_scalar := @CliffordAnalysis.BDKDE04.section_6_3_scalar
+
+theorem BDKDE04.section_6_3_vector : type_of% @CliffordAnalysis.BDKDE04.section_6_3_vector := @CliffordAnalysis.BDKDE04.section_6_3_vector
+
+theorem BDKDE04.section_6_3_formal : type_of% @CliffordAnalysis.BDKDE04.section_6_3_formal := @CliffordAnalysis.BDKDE04.section_6_3_formal
+
+theorem BDKDE04.section_6_3_formal_vector : type_of% @CliffordAnalysis.BDKDE04.section_6_3_formal_vector := @CliffordAnalysis.BDKDE04.section_6_3_formal_vector
+
+theorem BDKDE04.section_6_3_includes_even : type_of% @CliffordAnalysis.BDKDE04.section_6_3_includes_even := @CliffordAnalysis.BDKDE04.section_6_3_includes_even
+
+theorem BDKDE04.section_6_3_includes_odd : type_of% @CliffordAnalysis.BDKDE04.section_6_3_includes_odd := @CliffordAnalysis.BDKDE04.section_6_3_includes_odd
+
+theorem BDKDE04.section_7_4_tStar_b : type_of% @CliffordAnalysis.BDKDE04.section_7_4_tStar_b := @CliffordAnalysis.BDKDE04.section_7_4_tStar_b
+
+theorem BDKDE04.section_7_4_uStar_b : type_of% @CliffordAnalysis.BDKDE04.section_7_4_uStar_b := @CliffordAnalysis.BDKDE04.section_7_4_uStar_b
+
+theorem BDKDE04.remark_4_4_ii_b_printed : type_of% @CliffordAnalysis.BDKDE04.remark_4_4_ii_b_printed := @CliffordAnalysis.BDKDE04.remark_4_4_ii_b_printed
+
+theorem BDKDE04.section_6_mult_ii_t_b_printed : type_of% @CliffordAnalysis.BDKDE04.section_6_mult_ii_t_b_printed := @CliffordAnalysis.BDKDE04.section_6_mult_ii_t_b_printed
+
+theorem BDKDE04.section_6_mult_ii_u_b_printed : type_of% @CliffordAnalysis.BDKDE04.section_6_mult_ii_u_b_printed := @CliffordAnalysis.BDKDE04.section_6_mult_ii_u_b_printed
+
+theorem BDKDE04.section_6_mult_iv_t_b_printed : type_of% @CliffordAnalysis.BDKDE04.section_6_mult_iv_t_b_printed := @CliffordAnalysis.BDKDE04.section_6_mult_iv_t_b_printed
+
+theorem BDKDE04.section_6_mult_iv_u_b_printed : type_of% @CliffordAnalysis.BDKDE04.section_6_mult_iv_u_b_printed := @CliffordAnalysis.BDKDE04.section_6_mult_iv_u_b_printed
+
+theorem BDKDE04.section_6_laplace_delta_b_printed : type_of% @CliffordAnalysis.BDKDE04.section_6_laplace_delta_b_printed := @CliffordAnalysis.BDKDE04.section_6_laplace_delta_b_printed
+
+theorem BDKDE04.section_6_2_E_m_printed : type_of% @CliffordAnalysis.BDKDE04.section_6_2_E_m_printed := @CliffordAnalysis.BDKDE04.section_6_2_E_m_printed
+
+theorem BDKDE04.proposition_6_1_printed : type_of% @CliffordAnalysis.BDKDE04.proposition_6_1_printed := @CliffordAnalysis.BDKDE04.proposition_6_1_printed
+
+theorem BDKDE04.bdes05_tu : type_of% @CliffordAnalysis.BDKDE04.bdes05_tu := @CliffordAnalysis.BDKDE04.bdes05_tu
+
+theorem BDKDE04.bdes05_uu : type_of% @CliffordAnalysis.BDKDE04.bdes05_uu := @CliffordAnalysis.BDKDE04.bdes05_uu
+
+theorem BDKDE04.bdes05_neg_laplacian_pow : type_of% @CliffordAnalysis.BDKDE04.bdes05_neg_laplacian_pow := @CliffordAnalysis.BDKDE04.bdes05_neg_laplacian_pow
+
+theorem BDKDE04.bdes05_hilbert_dirac_pow_scalar : type_of% @CliffordAnalysis.BDKDE04.bdes05_hilbert_dirac_pow_scalar := @CliffordAnalysis.BDKDE04.bdes05_hilbert_dirac_pow_scalar
+
+theorem BDKDE04.bdes05_hilbert_dirac_pow_vector : type_of% @CliffordAnalysis.BDKDE04.bdes05_hilbert_dirac_pow_vector := @CliffordAnalysis.BDKDE04.bdes05_hilbert_dirac_pow_vector
+
+theorem BDKDE05.section_1_cauchy : type_of% @CliffordAnalysis.BDKDE05.section_1_cauchy := @CliffordAnalysis.BDKDE05.section_1_cauchy
+
+theorem BDKDE05.section_1_hilbert_operator_b : type_of% @CliffordAnalysis.BDKDE05.section_1_hilbert_operator_b := @CliffordAnalysis.BDKDE05.section_1_hilbert_operator_b
+
+theorem BDKDE05.section_2_dot_b : type_of% @CliffordAnalysis.BDKDE05.section_2_dot_b := @CliffordAnalysis.BDKDE05.section_2_dot_b
+
+theorem BDKDE05.section_2_wedge_b : type_of% @CliffordAnalysis.BDKDE05.section_2_wedge_b := @CliffordAnalysis.BDKDE05.section_2_wedge_b
+
+theorem BDKDE05.section_2_sq_b : type_of% @CliffordAnalysis.BDKDE05.section_2_sq_b := @CliffordAnalysis.BDKDE05.section_2_sq_b
+
+theorem BDKDE05.section_2_conj_b : type_of% @CliffordAnalysis.BDKDE05.section_2_conj_b := @CliffordAnalysis.BDKDE05.section_2_conj_b
+
+theorem BDKDE05.section_2_fundamental_solution_b : type_of% @CliffordAnalysis.BDKDE05.section_2_fundamental_solution_b := @CliffordAnalysis.BDKDE05.section_2_fundamental_solution_b
+
+theorem BDKDE05.section_2_conj_dirac_b : type_of% @CliffordAnalysis.BDKDE05.section_2_conj_dirac_b := @CliffordAnalysis.BDKDE05.section_2_conj_dirac_b
+
+theorem BDKDE05.section_2_laplace_b : type_of% @CliffordAnalysis.BDKDE05.section_2_laplace_b := @CliffordAnalysis.BDKDE05.section_2_laplace_b
+
+theorem BDKDE05.section_2_harmonic_b : type_of% @CliffordAnalysis.BDKDE05.section_2_harmonic_b := @CliffordAnalysis.BDKDE05.section_2_harmonic_b
+
+theorem BDKDE05.equation_2_1_b : type_of% @CliffordAnalysis.BDKDE05.equation_2_1_b := @CliffordAnalysis.BDKDE05.equation_2_1_b
+
+theorem BDKDE05.section_2_euler_angular_b : type_of% @CliffordAnalysis.BDKDE05.section_2_euler_angular_b := @CliffordAnalysis.BDKDE05.section_2_euler_angular_b
+
+theorem BDKDE05.section_2_angular_b : type_of% @CliffordAnalysis.BDKDE05.section_2_angular_b := @CliffordAnalysis.BDKDE05.section_2_angular_b
+
+theorem BDKDE05.section_2_polar_laplace_b : type_of% @CliffordAnalysis.BDKDE05.section_2_polar_laplace_b := @CliffordAnalysis.BDKDE05.section_2_polar_laplace_b
+
+theorem BDKDE05.equation_2_2_b : type_of% @CliffordAnalysis.BDKDE05.equation_2_2_b := @CliffordAnalysis.BDKDE05.equation_2_2_b
+
+theorem BDKDE05.section_2_outer_b : type_of% @CliffordAnalysis.BDKDE05.section_2_outer_b := @CliffordAnalysis.BDKDE05.section_2_outer_b
+
+theorem BDKDE05.section_3_poisson_kernel : type_of% @CliffordAnalysis.BDKDE05.section_3_poisson_kernel := @CliffordAnalysis.BDKDE05.section_3_poisson_kernel
+
+theorem BDKDE05.section_3_conj_poisson_kernel_b : type_of% @CliffordAnalysis.BDKDE05.section_3_conj_poisson_kernel_b := @CliffordAnalysis.BDKDE05.section_3_conj_poisson_kernel_b
+
+theorem BDKDE05.section_3_conjugate : type_of% @CliffordAnalysis.BDKDE05.section_3_conjugate := @CliffordAnalysis.BDKDE05.section_3_conjugate
+
+theorem BDKDE05.section_3_hilbert : type_of% @CliffordAnalysis.BDKDE05.section_3_hilbert := @CliffordAnalysis.BDKDE05.section_3_hilbert
+
+theorem BDKDE05.section_3_hilbert_L2_b : type_of% @CliffordAnalysis.BDKDE05.section_3_hilbert_L2_b := @CliffordAnalysis.BDKDE05.section_3_hilbert_L2_b
+
+theorem BDKDE05.section_3_riesz_b : type_of% @CliffordAnalysis.BDKDE05.section_3_riesz_b := @CliffordAnalysis.BDKDE05.section_3_riesz_b
+
+theorem BDKDE05.section_3_hilbert_symbol_b : type_of% @CliffordAnalysis.BDKDE05.section_3_hilbert_symbol_b := @CliffordAnalysis.BDKDE05.section_3_hilbert_symbol_b
+
+theorem BDKDE05.proposition_4_1_b : type_of% @CliffordAnalysis.BDKDE05.proposition_4_1_b := @CliffordAnalysis.BDKDE05.proposition_4_1_b
+
+theorem BDKDE05.proposition_4_2_b : type_of% @CliffordAnalysis.BDKDE05.proposition_4_2_b := @CliffordAnalysis.BDKDE05.proposition_4_2_b
+
+theorem BDKDE05.proposition_4_3_b : type_of% @CliffordAnalysis.BDKDE05.proposition_4_3_b := @CliffordAnalysis.BDKDE05.proposition_4_3_b
+
+theorem BDKDE05.definition_4_4_b : type_of% @CliffordAnalysis.BDKDE05.definition_4_4_b := @CliffordAnalysis.BDKDE05.definition_4_4_b
+
+theorem BDKDE05.definition_4_4_ball_b : type_of% @CliffordAnalysis.BDKDE05.definition_4_4_ball_b := @CliffordAnalysis.BDKDE05.definition_4_4_ball_b
+
+theorem BDKDE05.example_4_5_plemelj_b : type_of% @CliffordAnalysis.BDKDE05.example_4_5_plemelj_b := @CliffordAnalysis.BDKDE05.example_4_5_plemelj_b
+
+theorem BDKDE05.example_4_5_b : type_of% @CliffordAnalysis.BDKDE05.example_4_5_b := @CliffordAnalysis.BDKDE05.example_4_5_b
+
+theorem BDKDE05.example_4_5 : type_of% @CliffordAnalysis.BDKDE05.example_4_5 := @CliffordAnalysis.BDKDE05.example_4_5
+
+theorem BDKDE05.example_4_6_szego : type_of% @CliffordAnalysis.BDKDE05.example_4_6_szego := @CliffordAnalysis.BDKDE05.example_4_6_szego
+
+theorem BDKDE05.equation_4_4 : type_of% @CliffordAnalysis.BDKDE05.equation_4_4 := @CliffordAnalysis.BDKDE05.equation_4_4
+
+theorem BDKDE05.example_4_6 : type_of% @CliffordAnalysis.BDKDE05.example_4_6 := @CliffordAnalysis.BDKDE05.example_4_6
+
+theorem BDKDE05.example_4_6_sphere_b : type_of% @CliffordAnalysis.BDKDE05.example_4_6_sphere_b := @CliffordAnalysis.BDKDE05.example_4_6_sphere_b
+
+theorem BDKDE05.section_4_K_eq_H : type_of% @CliffordAnalysis.BDKDE05.section_4_K_eq_H := @CliffordAnalysis.BDKDE05.section_4_K_eq_H
+
+theorem BDKDE05.example_4_6_one_b : type_of% @CliffordAnalysis.BDKDE05.example_4_6_one_b := @CliffordAnalysis.BDKDE05.example_4_6_one_b
+
+theorem BDKDE05.example_4_6_grades : type_of% @CliffordAnalysis.BDKDE05.example_4_6_grades := @CliffordAnalysis.BDKDE05.example_4_6_grades
+
+theorem BDKDE05.section_4_comparison_b : type_of% @CliffordAnalysis.BDKDE05.section_4_comparison_b := @CliffordAnalysis.BDKDE05.section_4_comparison_b
+
+theorem BDKDE05.section_4_szego_b : type_of% @CliffordAnalysis.BDKDE05.section_4_szego_b := @CliffordAnalysis.BDKDE05.section_4_szego_b
+
+theorem BDKDE05.example_4_7 : type_of% @CliffordAnalysis.BDKDE05.example_4_7 := @CliffordAnalysis.BDKDE05.example_4_7
+
+theorem BDKDE05.example_4_7_kernel : type_of% @CliffordAnalysis.BDKDE05.example_4_7_kernel := @CliffordAnalysis.BDKDE05.example_4_7_kernel
+
+theorem BDKDE05.example_4_7_cauchy_b : type_of% @CliffordAnalysis.BDKDE05.example_4_7_cauchy_b := @CliffordAnalysis.BDKDE05.example_4_7_cauchy_b
+
+theorem BDKDE05.section_2_2_wedge : type_of% @CliffordAnalysis.BDKDE05.section_2_2_wedge := @CliffordAnalysis.BDKDE05.section_2_2_wedge
+
+theorem BDKDE05.section_2_2_cauchy_kernel : type_of% @CliffordAnalysis.BDKDE05.section_2_2_cauchy_kernel := @CliffordAnalysis.BDKDE05.section_2_2_cauchy_kernel
+
+theorem BDKDE05.definition_5_1_b : type_of% @CliffordAnalysis.BDKDE05.definition_5_1_b := @CliffordAnalysis.BDKDE05.definition_5_1_b
+
+theorem BDKDE05.proposition_5_2_b : type_of% @CliffordAnalysis.BDKDE05.proposition_5_2_b := @CliffordAnalysis.BDKDE05.proposition_5_2_b
+
+theorem BDKDE05.proposition_5_2_iii_b : type_of% @CliffordAnalysis.BDKDE05.proposition_5_2_iii_b := @CliffordAnalysis.BDKDE05.proposition_5_2_iii_b
+
+theorem BDKDE05.example_5_3_kernel_b : type_of% @CliffordAnalysis.BDKDE05.example_5_3_kernel_b := @CliffordAnalysis.BDKDE05.example_5_3_kernel_b
+
+theorem BDKDE05.example_5_3_F_zero_b : type_of% @CliffordAnalysis.BDKDE05.example_5_3_F_zero_b := @CliffordAnalysis.BDKDE05.example_5_3_F_zero_b
+
+theorem BDKDE05.example_5_3_F_deriv_b : type_of% @CliffordAnalysis.BDKDE05.example_5_3_F_deriv_b := @CliffordAnalysis.BDKDE05.example_5_3_F_deriv_b
+
+theorem BDKDE05.example_5_3_monogenic_b : type_of% @CliffordAnalysis.BDKDE05.example_5_3_monogenic_b := @CliffordAnalysis.BDKDE05.example_5_3_monogenic_b
+
+theorem BDKDE05.example_5_3_potential_b : type_of% @CliffordAnalysis.BDKDE05.example_5_3_potential_b := @CliffordAnalysis.BDKDE05.example_5_3_potential_b
+
+theorem BDKDE05.example_5_3_decomposition_b : type_of% @CliffordAnalysis.BDKDE05.example_5_3_decomposition_b := @CliffordAnalysis.BDKDE05.example_5_3_decomposition_b
+
+theorem BDKDE05.definition_5_4_b : type_of% @CliffordAnalysis.BDKDE05.definition_5_4_b := @CliffordAnalysis.BDKDE05.definition_5_4_b
+
+theorem BDKDE05.proposition_5_5_b : type_of% @CliffordAnalysis.BDKDE05.proposition_5_5_b := @CliffordAnalysis.BDKDE05.proposition_5_5_b
+
+theorem BDKDE05.example_5_3_scheme_b : type_of% @CliffordAnalysis.BDKDE05.example_5_3_scheme_b := @CliffordAnalysis.BDKDE05.example_5_3_scheme_b
+
+theorem BDKDE05.section_5_kelvin_b : type_of% @CliffordAnalysis.BDKDE05.section_5_kelvin_b := @CliffordAnalysis.BDKDE05.section_5_kelvin_b
+
+theorem BDKDE05.section_5_kelvin_harmonic_b : type_of% @CliffordAnalysis.BDKDE05.section_5_kelvin_harmonic_b := @CliffordAnalysis.BDKDE05.section_5_kelvin_harmonic_b
+
+theorem BDKDE05.example_5_6_b : type_of% @CliffordAnalysis.BDKDE05.example_5_6_b := @CliffordAnalysis.BDKDE05.example_5_6_b
+
+theorem BDKDE05.definition_5_7_b : type_of% @CliffordAnalysis.BDKDE05.definition_5_7_b := @CliffordAnalysis.BDKDE05.definition_5_7_b
+
+theorem BDKDE05.proposition_5_8_b : type_of% @CliffordAnalysis.BDKDE05.proposition_5_8_b := @CliffordAnalysis.BDKDE05.proposition_5_8_b
+
+theorem BDKDE05.section_5_constants_b : type_of% @CliffordAnalysis.BDKDE05.section_5_constants_b := @CliffordAnalysis.BDKDE05.section_5_constants_b
+
+theorem BDKDE05.section_5_not_involutive_b : type_of% @CliffordAnalysis.BDKDE05.section_5_not_involutive_b := @CliffordAnalysis.BDKDE05.section_5_not_involutive_b
+
+theorem BDKDE05.section_5_sum_b : type_of% @CliffordAnalysis.BDKDE05.section_5_sum_b := @CliffordAnalysis.BDKDE05.section_5_sum_b
+
+theorem BDKDE05.section_5_coincide_b : type_of% @CliffordAnalysis.BDKDE05.section_5_coincide_b := @CliffordAnalysis.BDKDE05.section_5_coincide_b
+
+theorem BDKDE05.section_5_differ_b : type_of% @CliffordAnalysis.BDKDE05.section_5_differ_b := @CliffordAnalysis.BDKDE05.section_5_differ_b
+
+theorem BDKDE05.section_6_hilbert_b : type_of% @CliffordAnalysis.BDKDE05.section_6_hilbert_b := @CliffordAnalysis.BDKDE05.section_6_hilbert_b
+
+theorem BDKDE05.section_6_hilbert_sq_b : type_of% @CliffordAnalysis.BDKDE05.section_6_hilbert_sq_b := @CliffordAnalysis.BDKDE05.section_6_hilbert_sq_b
+
+theorem BDKDE05.section_6_bivector_b : type_of% @CliffordAnalysis.BDKDE05.section_6_bivector_b := @CliffordAnalysis.BDKDE05.section_6_bivector_b
+
+theorem BDKDE05.section_6_not_cauchy_b : type_of% @CliffordAnalysis.BDKDE05.section_6_not_cauchy_b := @CliffordAnalysis.BDKDE05.section_6_not_cauchy_b
+
+theorem BDKDE05.section_2_outer_b_printed : type_of% @CliffordAnalysis.BDKDE05.section_2_outer_b_printed := @CliffordAnalysis.BDKDE05.section_2_outer_b_printed
+
+theorem BDKDE05.example_5_3_b_printed : type_of% @CliffordAnalysis.BDKDE05.example_5_3_b_printed := @CliffordAnalysis.BDKDE05.example_5_3_b_printed
+
+theorem BDKDE05.section_5_coincide_b_printed : type_of% @CliffordAnalysis.BDKDE05.section_5_coincide_b_printed := @CliffordAnalysis.BDKDE05.section_5_coincide_b_printed
+
+theorem BDKDE06.section_2_sq : type_of% @CliffordAnalysis.BDKDE06.section_2_sq := @CliffordAnalysis.BDKDE06.section_2_sq
+
+theorem BDKDE06.section_2_dot : type_of% @CliffordAnalysis.BDKDE06.section_2_dot := @CliffordAnalysis.BDKDE06.section_2_dot
+
+theorem BDKDE06.section_2_conj : type_of% @CliffordAnalysis.BDKDE06.section_2_conj := @CliffordAnalysis.BDKDE06.section_2_conj
+
+theorem BDKDE06.section_2_fundamental_solution : type_of% @CliffordAnalysis.BDKDE06.section_2_fundamental_solution := @CliffordAnalysis.BDKDE06.section_2_fundamental_solution
+
+theorem BDKDE06.section_2_conj_dirac : type_of% @CliffordAnalysis.BDKDE06.section_2_conj_dirac := @CliffordAnalysis.BDKDE06.section_2_conj_dirac
+
+theorem BDKDE06.section_2_laplace : type_of% @CliffordAnalysis.BDKDE06.section_2_laplace := @CliffordAnalysis.BDKDE06.section_2_laplace
+
+theorem BDKDE06.section_2_harmonic : type_of% @CliffordAnalysis.BDKDE06.section_2_harmonic := @CliffordAnalysis.BDKDE06.section_2_harmonic
+
+theorem BDKDE06.section_3_riesz_first_kind : type_of% @CliffordAnalysis.BDKDE06.section_3_riesz_first_kind := @CliffordAnalysis.BDKDE06.section_3_riesz_first_kind
+
+theorem BDKDE06.section_3_riesz_first_kind_neg : type_of% @CliffordAnalysis.BDKDE06.section_3_riesz_first_kind_neg := @CliffordAnalysis.BDKDE06.section_3_riesz_first_kind_neg
+
+theorem BDKDE06.section_3_riesz_first_kind_I : type_of% @CliffordAnalysis.BDKDE06.section_3_riesz_first_kind_I := @CliffordAnalysis.BDKDE06.section_3_riesz_first_kind_I
+
+theorem BDKDE06.section_3_riesz_first_kind_entire : type_of% @CliffordAnalysis.BDKDE06.section_3_riesz_first_kind_entire := @CliffordAnalysis.BDKDE06.section_3_riesz_first_kind_entire
+
+theorem BDKDE06.section_3_riesz_second_kind : type_of% @CliffordAnalysis.BDKDE06.section_3_riesz_second_kind := @CliffordAnalysis.BDKDE06.section_3_riesz_second_kind
+
+theorem BDKDE06.section_3_riesz_second_kind_neg : type_of% @CliffordAnalysis.BDKDE06.section_3_riesz_second_kind_neg := @CliffordAnalysis.BDKDE06.section_3_riesz_second_kind_neg
+
+theorem BDKDE06.section_3_riesz_second_kind_J : type_of% @CliffordAnalysis.BDKDE06.section_3_riesz_second_kind_J := @CliffordAnalysis.BDKDE06.section_3_riesz_second_kind_J
+
+theorem BDKDE06.section_3_riesz_second_kind_entire : type_of% @CliffordAnalysis.BDKDE06.section_3_riesz_second_kind_entire := @CliffordAnalysis.BDKDE06.section_3_riesz_second_kind_entire
+
+theorem BDKDE06.section_3_holomorphic : type_of% @CliffordAnalysis.BDKDE06.section_3_holomorphic := @CliffordAnalysis.BDKDE06.section_3_holomorphic
+
+theorem BDKDE06.section_3_i_x_tStar : type_of% @CliffordAnalysis.BDKDE06.section_3_i_x_tStar := @CliffordAnalysis.BDKDE06.section_3_i_x_tStar
+
+theorem BDKDE06.section_3_i_x_uStar : type_of% @CliffordAnalysis.BDKDE06.section_3_i_x_uStar := @CliffordAnalysis.BDKDE06.section_3_i_x_uStar
+
+theorem BDKDE06.section_3_i_x_uStar_comm : type_of% @CliffordAnalysis.BDKDE06.section_3_i_x_uStar_comm := @CliffordAnalysis.BDKDE06.section_3_i_x_uStar_comm
+
+theorem BDKDE06.section_3_ii_dirac_tStar : type_of% @CliffordAnalysis.BDKDE06.section_3_ii_dirac_tStar := @CliffordAnalysis.BDKDE06.section_3_ii_dirac_tStar
+
+theorem BDKDE06.section_3_ii_dirac_uStar : type_of% @CliffordAnalysis.BDKDE06.section_3_ii_dirac_uStar := @CliffordAnalysis.BDKDE06.section_3_ii_dirac_uStar
+
+theorem BDKDE06.section_3_ii_dirac_uStar_comm : type_of% @CliffordAnalysis.BDKDE06.section_3_ii_dirac_uStar_comm := @CliffordAnalysis.BDKDE06.section_3_ii_dirac_uStar_comm
+
+theorem BDKDE06.section_3_iii_laplacian_tStar : type_of% @CliffordAnalysis.BDKDE06.section_3_iii_laplacian_tStar := @CliffordAnalysis.BDKDE06.section_3_iii_laplacian_tStar
+
+theorem BDKDE06.section_3_iii_laplacian_uStar : type_of% @CliffordAnalysis.BDKDE06.section_3_iii_laplacian_uStar := @CliffordAnalysis.BDKDE06.section_3_iii_laplacian_uStar
+
+theorem BDKDE06.section_3_iv_fourier_tStar : type_of% @CliffordAnalysis.BDKDE06.section_3_iv_fourier_tStar := @CliffordAnalysis.BDKDE06.section_3_iv_fourier_tStar
+
+theorem BDKDE06.section_3_iv_fourier_uStar : type_of% @CliffordAnalysis.BDKDE06.section_3_iv_fourier_uStar := @CliffordAnalysis.BDKDE06.section_3_iv_fourier_uStar
+
+theorem BDKDE06.section_4_riesz : type_of% @CliffordAnalysis.BDKDE06.section_4_riesz := @CliffordAnalysis.BDKDE06.section_4_riesz
+
+theorem BDKDE06.section_4_riesz_real : type_of% @CliffordAnalysis.BDKDE06.section_4_riesz_real := @CliffordAnalysis.BDKDE06.section_4_riesz_real
+
+theorem BDKDE06.section_4_riesz_neg : type_of% @CliffordAnalysis.BDKDE06.section_4_riesz_neg := @CliffordAnalysis.BDKDE06.section_4_riesz_neg
+
+theorem BDKDE06.section_4_riesz_convolution : type_of% @CliffordAnalysis.BDKDE06.section_4_riesz_convolution := @CliffordAnalysis.BDKDE06.section_4_riesz_convolution
+
+theorem BDKDE06.proposition_4_1 : type_of% @CliffordAnalysis.BDKDE06.proposition_4_1 := @CliffordAnalysis.BDKDE06.proposition_4_1
+
+theorem BDKDE06.proposition_4_1_comment_A : type_of% @CliffordAnalysis.BDKDE06.proposition_4_1_comment_A := @CliffordAnalysis.BDKDE06.proposition_4_1_comment_A
+
+theorem BDKDE06.proposition_4_1_comment_A_functions : type_of% @CliffordAnalysis.BDKDE06.proposition_4_1_comment_A_functions := @CliffordAnalysis.BDKDE06.proposition_4_1_comment_A_functions
+
+theorem BDKDE06.proposition_4_1_comment_C : type_of% @CliffordAnalysis.BDKDE06.proposition_4_1_comment_C := @CliffordAnalysis.BDKDE06.proposition_4_1_comment_C
+
+theorem BDKDE06.proposition_4_1_comment_C_const : type_of% @CliffordAnalysis.BDKDE06.proposition_4_1_comment_C_const := @CliffordAnalysis.BDKDE06.proposition_4_1_comment_C_const
+
+theorem BDKDE06.proposition_4_1_comment_C_symm : type_of% @CliffordAnalysis.BDKDE06.proposition_4_1_comment_C_symm := @CliffordAnalysis.BDKDE06.proposition_4_1_comment_C_symm
+
+theorem BDKDE06.proposition_4_1_comment_D : type_of% @CliffordAnalysis.BDKDE06.proposition_4_1_comment_D := @CliffordAnalysis.BDKDE06.proposition_4_1_comment_D
+
+theorem BDKDE06.proposition_4_2_i : type_of% @CliffordAnalysis.BDKDE06.proposition_4_2_i := @CliffordAnalysis.BDKDE06.proposition_4_2_i
+
+theorem BDKDE06.proposition_4_2_ii : type_of% @CliffordAnalysis.BDKDE06.proposition_4_2_ii := @CliffordAnalysis.BDKDE06.proposition_4_2_ii
+
+theorem BDKDE06.proposition_4_2_ii_bivector : type_of% @CliffordAnalysis.BDKDE06.proposition_4_2_ii_bivector := @CliffordAnalysis.BDKDE06.proposition_4_2_ii_bivector
+
+theorem BDKDE06.section_4_display_4_5 : type_of% @CliffordAnalysis.BDKDE06.section_4_display_4_5 := @CliffordAnalysis.BDKDE06.section_4_display_4_5
+
+theorem BDKDE06.definition_4_3_ii_const : type_of% @CliffordAnalysis.BDKDE06.definition_4_3_ii_const := @CliffordAnalysis.BDKDE06.definition_4_3_ii_const
+
+theorem BDKDE06.remark_4_4_i : type_of% @CliffordAnalysis.BDKDE06.remark_4_4_i := @CliffordAnalysis.BDKDE06.remark_4_4_i
+
+theorem BDKDE06.remark_4_4_ii : type_of% @CliffordAnalysis.BDKDE06.remark_4_4_ii := @CliffordAnalysis.BDKDE06.remark_4_4_ii
+
+theorem BDKDE06.remark_4_4_iii : type_of% @CliffordAnalysis.BDKDE06.remark_4_4_iii := @CliffordAnalysis.BDKDE06.remark_4_4_iii
+
+theorem BDKDE06.corollary_4_5_i_tt : type_of% @CliffordAnalysis.BDKDE06.corollary_4_5_i_tt := @CliffordAnalysis.BDKDE06.corollary_4_5_i_tt
+
+theorem BDKDE06.corollary_4_5_i_uu : type_of% @CliffordAnalysis.BDKDE06.corollary_4_5_i_uu := @CliffordAnalysis.BDKDE06.corollary_4_5_i_uu
+
+theorem BDKDE06.corollary_4_5_i_genuine : type_of% @CliffordAnalysis.BDKDE06.corollary_4_5_i_genuine := @CliffordAnalysis.BDKDE06.corollary_4_5_i_genuine
+
+theorem BDKDE06.corollary_4_5_ii_genuine : type_of% @CliffordAnalysis.BDKDE06.corollary_4_5_ii_genuine := @CliffordAnalysis.BDKDE06.corollary_4_5_ii_genuine
+
+theorem BDKDE06.corollary_4_5_ii_tt : type_of% @CliffordAnalysis.BDKDE06.corollary_4_5_ii_tt := @CliffordAnalysis.BDKDE06.corollary_4_5_ii_tt
+
+theorem BDKDE06.corollary_4_5_ii_ut : type_of% @CliffordAnalysis.BDKDE06.corollary_4_5_ii_ut := @CliffordAnalysis.BDKDE06.corollary_4_5_ii_ut
+
+theorem BDKDE06.corollary_4_5_ii_ut_comm : type_of% @CliffordAnalysis.BDKDE06.corollary_4_5_ii_ut_comm := @CliffordAnalysis.BDKDE06.corollary_4_5_ii_ut_comm
+
+theorem BDKDE06.corollary_4_5_ii_uu : type_of% @CliffordAnalysis.BDKDE06.corollary_4_5_ii_uu := @CliffordAnalysis.BDKDE06.corollary_4_5_ii_uu
+
+theorem BDKDE06.proposition_5_1_tt : type_of% @CliffordAnalysis.BDKDE06.proposition_5_1_tt := @CliffordAnalysis.BDKDE06.proposition_5_1_tt
+
+theorem BDKDE06.proposition_5_1_tu : type_of% @CliffordAnalysis.BDKDE06.proposition_5_1_tu := @CliffordAnalysis.BDKDE06.proposition_5_1_tu
+
+theorem BDKDE06.proposition_5_1_ut : type_of% @CliffordAnalysis.BDKDE06.proposition_5_1_ut := @CliffordAnalysis.BDKDE06.proposition_5_1_ut
+
+theorem BDKDE06.proposition_5_1_uu : type_of% @CliffordAnalysis.BDKDE06.proposition_5_1_uu := @CliffordAnalysis.BDKDE06.proposition_5_1_uu
+
+theorem BDKDE06.proposition_5_1_functions : type_of% @CliffordAnalysis.BDKDE06.proposition_5_1_functions := @CliffordAnalysis.BDKDE06.proposition_5_1_functions
+
+theorem BDKDE06.section_5_fourier_defined : type_of% @CliffordAnalysis.BDKDE06.section_5_fourier_defined := @CliffordAnalysis.BDKDE06.section_5_fourier_defined
+
+theorem BDKDE06.remark_5_3 : type_of% @CliffordAnalysis.BDKDE06.remark_5_3 := @CliffordAnalysis.BDKDE06.remark_5_3
+
+theorem BDKDE06.section_6_t_u0 : type_of% @CliffordAnalysis.BDKDE06.section_6_t_u0 := @CliffordAnalysis.BDKDE06.section_6_t_u0
+
+theorem BDKDE06.section_6_fourier_u0 : type_of% @CliffordAnalysis.BDKDE06.section_6_fourier_u0 := @CliffordAnalysis.BDKDE06.section_6_fourier_u0
+
+theorem BDKDE06.section_6_fourier_u0_pv : type_of% @CliffordAnalysis.BDKDE06.section_6_fourier_u0_pv := @CliffordAnalysis.BDKDE06.section_6_fourier_u0_pv
+
+theorem BDKDE06.section_6_hilbert_J0 : type_of% @CliffordAnalysis.BDKDE06.section_6_hilbert_J0 := @CliffordAnalysis.BDKDE06.section_6_hilbert_J0
+
+theorem BDKDE06.section_6_hilbert_t : type_of% @CliffordAnalysis.BDKDE06.section_6_hilbert_t := @CliffordAnalysis.BDKDE06.section_6_hilbert_t
+
+theorem BDKDE06.section_6_hilbert_t_continued : type_of% @CliffordAnalysis.BDKDE06.section_6_hilbert_t_continued := @CliffordAnalysis.BDKDE06.section_6_hilbert_t_continued
+
+theorem BDKDE06.section_6_hilbert_u : type_of% @CliffordAnalysis.BDKDE06.section_6_hilbert_u := @CliffordAnalysis.BDKDE06.section_6_hilbert_u
+
+theorem BDKDE06.section_6_hilbert_u_continued : type_of% @CliffordAnalysis.BDKDE06.section_6_hilbert_u_continued := @CliffordAnalysis.BDKDE06.section_6_hilbert_u_continued
+
+theorem BDKDE06.section_6_i_dirac_delta : type_of% @CliffordAnalysis.BDKDE06.section_6_i_dirac_delta := @CliffordAnalysis.BDKDE06.section_6_i_dirac_delta
+
+theorem BDKDE06.section_6_iv_hilbert_dirac_t : type_of% @CliffordAnalysis.BDKDE06.section_6_iv_hilbert_dirac_t := @CliffordAnalysis.BDKDE06.section_6_iv_hilbert_dirac_t
+
+theorem BDKDE06.section_6_iv_hilbert_dirac_t_continued : type_of% @CliffordAnalysis.BDKDE06.section_6_iv_hilbert_dirac_t_continued := @CliffordAnalysis.BDKDE06.section_6_iv_hilbert_dirac_t_continued
+
+theorem BDKDE06.section_6_iv_hilbert_dirac_u : type_of% @CliffordAnalysis.BDKDE06.section_6_iv_hilbert_dirac_u := @CliffordAnalysis.BDKDE06.section_6_iv_hilbert_dirac_u
+
+theorem BDKDE06.section_6_iv_hilbert_dirac_u_continued : type_of% @CliffordAnalysis.BDKDE06.section_6_iv_hilbert_dirac_u_continued := @CliffordAnalysis.BDKDE06.section_6_iv_hilbert_dirac_u_continued
+
+theorem BDKDE06.section_6_mult_i_t : type_of% @CliffordAnalysis.BDKDE06.section_6_mult_i_t := @CliffordAnalysis.BDKDE06.section_6_mult_i_t
+
+theorem BDKDE06.section_6_mult_i_u : type_of% @CliffordAnalysis.BDKDE06.section_6_mult_i_u := @CliffordAnalysis.BDKDE06.section_6_mult_i_u
+
+theorem BDKDE06.section_6_mult_ii_t : type_of% @CliffordAnalysis.BDKDE06.section_6_mult_ii_t := @CliffordAnalysis.BDKDE06.section_6_mult_ii_t
+
+theorem BDKDE06.section_6_mult_ii_u : type_of% @CliffordAnalysis.BDKDE06.section_6_mult_ii_u := @CliffordAnalysis.BDKDE06.section_6_mult_ii_u
+
+theorem BDKDE06.section_6_mult_iii_t : type_of% @CliffordAnalysis.BDKDE06.section_6_mult_iii_t := @CliffordAnalysis.BDKDE06.section_6_mult_iii_t
+
+theorem BDKDE06.section_6_mult_iii_u : type_of% @CliffordAnalysis.BDKDE06.section_6_mult_iii_u := @CliffordAnalysis.BDKDE06.section_6_mult_iii_u
+
+theorem BDKDE06.section_6_mult_iv_t : type_of% @CliffordAnalysis.BDKDE06.section_6_mult_iv_t := @CliffordAnalysis.BDKDE06.section_6_mult_iv_t
+
+theorem BDKDE06.section_6_mult_iv_u : type_of% @CliffordAnalysis.BDKDE06.section_6_mult_iv_u := @CliffordAnalysis.BDKDE06.section_6_mult_iv_u
+
+theorem BDKDE06.section_6_ops_i_dirac_delta : type_of% @CliffordAnalysis.BDKDE06.section_6_ops_i_dirac_delta := @CliffordAnalysis.BDKDE06.section_6_ops_i_dirac_delta
+
+theorem BDKDE06.section_6_ops_i_ix : type_of% @CliffordAnalysis.BDKDE06.section_6_ops_i_ix := @CliffordAnalysis.BDKDE06.section_6_ops_i_ix
+
+theorem BDKDE06.section_6_ops_ii_hilbert : type_of% @CliffordAnalysis.BDKDE06.section_6_ops_ii_hilbert := @CliffordAnalysis.BDKDE06.section_6_ops_ii_hilbert
+
+theorem BDKDE06.section_6_ops_ii_iomega : type_of% @CliffordAnalysis.BDKDE06.section_6_ops_ii_iomega := @CliffordAnalysis.BDKDE06.section_6_ops_ii_iomega
+
+theorem BDKDE06.section_6_ops_iii_laplace_delta : type_of% @CliffordAnalysis.BDKDE06.section_6_ops_iii_laplace_delta := @CliffordAnalysis.BDKDE06.section_6_ops_iii_laplace_delta
+
+theorem BDKDE06.section_6_ops_iii_rsq : type_of% @CliffordAnalysis.BDKDE06.section_6_ops_iii_rsq := @CliffordAnalysis.BDKDE06.section_6_ops_iii_rsq
+
+theorem BDKDE06.section_6_ops_iv_hilbert_dirac : type_of% @CliffordAnalysis.BDKDE06.section_6_ops_iv_hilbert_dirac := @CliffordAnalysis.BDKDE06.section_6_ops_iv_hilbert_dirac
+
+theorem BDKDE06.section_6_ops_iv_hilbert_dirac_bivector : type_of% @CliffordAnalysis.BDKDE06.section_6_ops_iv_hilbert_dirac_bivector := @CliffordAnalysis.BDKDE06.section_6_ops_iv_hilbert_dirac_bivector
+
+theorem BDKDE06.section_6_ops_iv_r : type_of% @CliffordAnalysis.BDKDE06.section_6_ops_iv_r := @CliffordAnalysis.BDKDE06.section_6_ops_iv_r
+
+theorem BDKDE06.section_7_kernel_symbol : type_of% @CliffordAnalysis.BDKDE06.section_7_kernel_symbol := @CliffordAnalysis.BDKDE06.section_7_kernel_symbol
+
+theorem BDKDE06.section_7_kernel_symbol_vector : type_of% @CliffordAnalysis.BDKDE06.section_7_kernel_symbol_vector := @CliffordAnalysis.BDKDE06.section_7_kernel_symbol_vector
+
+theorem BDKDE06.section_7_1_even : type_of% @CliffordAnalysis.BDKDE06.section_7_1_even := @CliffordAnalysis.BDKDE06.section_7_1_even
+
+theorem BDKDE06.section_7_1_odd : type_of% @CliffordAnalysis.BDKDE06.section_7_1_odd := @CliffordAnalysis.BDKDE06.section_7_1_odd
+
+theorem BDKDE06.section_7_1_E_even : type_of% @CliffordAnalysis.BDKDE06.section_7_1_E_even := @CliffordAnalysis.BDKDE06.section_7_1_E_even
+
+theorem BDKDE06.section_7_1_E_odd : type_of% @CliffordAnalysis.BDKDE06.section_7_1_E_odd := @CliffordAnalysis.BDKDE06.section_7_1_E_odd
+
+theorem BDKDE06.section_7_2_tt_odd : type_of% @CliffordAnalysis.BDKDE06.section_7_2_tt_odd := @CliffordAnalysis.BDKDE06.section_7_2_tt_odd
+
+theorem BDKDE06.section_7_2_uu_odd : type_of% @CliffordAnalysis.BDKDE06.section_7_2_uu_odd := @CliffordAnalysis.BDKDE06.section_7_2_uu_odd
+
+theorem BDKDE06.section_7_2_E_odd_U : type_of% @CliffordAnalysis.BDKDE06.section_7_2_E_odd_U := @CliffordAnalysis.BDKDE06.section_7_2_E_odd_U
+
+theorem BDKDE06.section_7_2_E_odd_T : type_of% @CliffordAnalysis.BDKDE06.section_7_2_E_odd_T := @CliffordAnalysis.BDKDE06.section_7_2_E_odd_T
+
+theorem BDKDE06.section_7_2_dirac_log : type_of% @CliffordAnalysis.BDKDE06.section_7_2_dirac_log := @CliffordAnalysis.BDKDE06.section_7_2_dirac_log
+
+theorem BDKDE06.section_7_2_E_m : type_of% @CliffordAnalysis.BDKDE06.section_7_2_E_m := @CliffordAnalysis.BDKDE06.section_7_2_E_m
+
+theorem BDKDE06.proposition_7_1_even : type_of% @CliffordAnalysis.BDKDE06.proposition_7_1_even := @CliffordAnalysis.BDKDE06.proposition_7_1_even
+
+theorem BDKDE06.proposition_7_1_odd : type_of% @CliffordAnalysis.BDKDE06.proposition_7_1_odd := @CliffordAnalysis.BDKDE06.proposition_7_1_odd
+
+theorem BDKDE06.proposition_7_1_odd_bivector : type_of% @CliffordAnalysis.BDKDE06.proposition_7_1_odd_bivector := @CliffordAnalysis.BDKDE06.proposition_7_1_odd_bivector
+
+theorem BDKDE06.proposition_7_1_recurrence_even : type_of% @CliffordAnalysis.BDKDE06.proposition_7_1_recurrence_even := @CliffordAnalysis.BDKDE06.proposition_7_1_recurrence_even
+
+theorem BDKDE06.proposition_7_1_recurrence_odd : type_of% @CliffordAnalysis.BDKDE06.proposition_7_1_recurrence_odd := @CliffordAnalysis.BDKDE06.proposition_7_1_recurrence_odd
+
+theorem BDKDE06.section_7_3_tt : type_of% @CliffordAnalysis.BDKDE06.section_7_3_tt := @CliffordAnalysis.BDKDE06.section_7_3_tt
+
+theorem BDKDE06.section_7_3_uu : type_of% @CliffordAnalysis.BDKDE06.section_7_3_uu := @CliffordAnalysis.BDKDE06.section_7_3_uu
+
+theorem BDKDE06.section_7_3_mixed_tu : type_of% @CliffordAnalysis.BDKDE06.section_7_3_mixed_tu := @CliffordAnalysis.BDKDE06.section_7_3_mixed_tu
+
+theorem BDKDE06.section_7_3_mixed_ut : type_of% @CliffordAnalysis.BDKDE06.section_7_3_mixed_ut := @CliffordAnalysis.BDKDE06.section_7_3_mixed_ut
+
+theorem BDKDE06.section_7_3_condition : type_of% @CliffordAnalysis.BDKDE06.section_7_3_condition := @CliffordAnalysis.BDKDE06.section_7_3_condition
+
+theorem BDKDE06.section_7_3_scalar : type_of% @CliffordAnalysis.BDKDE06.section_7_3_scalar := @CliffordAnalysis.BDKDE06.section_7_3_scalar
+
+theorem BDKDE06.section_7_3_vector : type_of% @CliffordAnalysis.BDKDE06.section_7_3_vector := @CliffordAnalysis.BDKDE06.section_7_3_vector
+
+theorem BDKDE06.section_7_3_formal : type_of% @CliffordAnalysis.BDKDE06.section_7_3_formal := @CliffordAnalysis.BDKDE06.section_7_3_formal
+
+theorem BDKDE06.section_7_3_formal_vector : type_of% @CliffordAnalysis.BDKDE06.section_7_3_formal_vector := @CliffordAnalysis.BDKDE06.section_7_3_formal_vector
+
+theorem BDKDE06.section_7_3_includes_even : type_of% @CliffordAnalysis.BDKDE06.section_7_3_includes_even := @CliffordAnalysis.BDKDE06.section_7_3_includes_even
+
+theorem BDKDE06.section_7_3_includes_odd : type_of% @CliffordAnalysis.BDKDE06.section_7_3_includes_odd := @CliffordAnalysis.BDKDE06.section_7_3_includes_odd
+
+theorem BDKDE06.section_7_4_tStar : type_of% @CliffordAnalysis.BDKDE06.section_7_4_tStar := @CliffordAnalysis.BDKDE06.section_7_4_tStar
+
+theorem BDKDE06.section_7_4_uStar : type_of% @CliffordAnalysis.BDKDE06.section_7_4_uStar := @CliffordAnalysis.BDKDE06.section_7_4_uStar
+
+theorem BDKDE06.section_8_horvath : type_of% @CliffordAnalysis.BDKDE06.section_8_horvath := @CliffordAnalysis.BDKDE06.section_8_horvath
+
+theorem BDKDE06.section_8_horvath_function : type_of% @CliffordAnalysis.BDKDE06.section_8_horvath_function := @CliffordAnalysis.BDKDE06.section_8_horvath_function
+
+theorem BDKDE06.section_8_horvath_convolution : type_of% @CliffordAnalysis.BDKDE06.section_8_horvath_convolution := @CliffordAnalysis.BDKDE06.section_8_horvath_convolution
+
+theorem BDKDE06.section_6_mult_ii_t_printed : type_of% @CliffordAnalysis.BDKDE06.section_6_mult_ii_t_printed := @CliffordAnalysis.BDKDE06.section_6_mult_ii_t_printed
+
+theorem BDKDE06.section_6_mult_ii_u_printed : type_of% @CliffordAnalysis.BDKDE06.section_6_mult_ii_u_printed := @CliffordAnalysis.BDKDE06.section_6_mult_ii_u_printed
+
+theorem BDKDE06.section_6_mult_iv_t_printed : type_of% @CliffordAnalysis.BDKDE06.section_6_mult_iv_t_printed := @CliffordAnalysis.BDKDE06.section_6_mult_iv_t_printed
+
+theorem BDKDE06.section_6_mult_iv_u_printed : type_of% @CliffordAnalysis.BDKDE06.section_6_mult_iv_u_printed := @CliffordAnalysis.BDKDE06.section_6_mult_iv_u_printed
+
+theorem BDKDE06.section_6_ops_iii_laplace_delta_printed : type_of% @CliffordAnalysis.BDKDE06.section_6_ops_iii_laplace_delta_printed := @CliffordAnalysis.BDKDE06.section_6_ops_iii_laplace_delta_printed
+
+theorem BDKDE06.section_7_2_E_m_printed : type_of% @CliffordAnalysis.BDKDE06.section_7_2_E_m_printed := @CliffordAnalysis.BDKDE06.section_7_2_E_m_printed
+
+theorem BDKDE06.proposition_7_1_printed : type_of% @CliffordAnalysis.BDKDE06.proposition_7_1_printed := @CliffordAnalysis.BDKDE06.proposition_7_1_printed
+
+theorem BDKDE11.section_1_definition : type_of% @CliffordAnalysis.BDKDE11.section_1_definition := @CliffordAnalysis.BDKDE11.section_1_definition
+
+theorem BDKDE11.section_1_definition_exceptional : type_of% @CliffordAnalysis.BDKDE11.section_1_definition_exceptional := @CliffordAnalysis.BDKDE11.section_1_definition_exceptional
+
+theorem BDKDE11.section_1_definition_zero : type_of% @CliffordAnalysis.BDKDE11.section_1_definition_zero := @CliffordAnalysis.BDKDE11.section_1_definition_zero
+
+theorem BDKDE11.section_1_definition_zero_exceptional : type_of% @CliffordAnalysis.BDKDE11.section_1_definition_zero_exceptional := @CliffordAnalysis.BDKDE11.section_1_definition_zero_exceptional
+
+theorem BDKDE11.section_1_relation : type_of% @CliffordAnalysis.BDKDE11.section_1_relation := @CliffordAnalysis.BDKDE11.section_1_relation
+
+theorem BDKDE11.section_1_relation_entire : type_of% @CliffordAnalysis.BDKDE11.section_1_relation_entire := @CliffordAnalysis.BDKDE11.section_1_relation_entire
+
+theorem BDKDE11.section_1_dirac_left : type_of% @CliffordAnalysis.BDKDE11.section_1_dirac_left := @CliffordAnalysis.BDKDE11.section_1_dirac_left
+
+theorem BDKDE11.section_1_dirac_right : type_of% @CliffordAnalysis.BDKDE11.section_1_dirac_right := @CliffordAnalysis.BDKDE11.section_1_dirac_right
+
+theorem BDKDE11.section_1_mul_left : type_of% @CliffordAnalysis.BDKDE11.section_1_mul_left := @CliffordAnalysis.BDKDE11.section_1_mul_left
+
+theorem BDKDE11.section_1_mul_right : type_of% @CliffordAnalysis.BDKDE11.section_1_mul_right := @CliffordAnalysis.BDKDE11.section_1_mul_right
+
+theorem BDKDE11.section_1_extra_left : type_of% @CliffordAnalysis.BDKDE11.section_1_extra_left := @CliffordAnalysis.BDKDE11.section_1_extra_left
+
+theorem BDKDE11.section_1_extra_right : type_of% @CliffordAnalysis.BDKDE11.section_1_extra_right := @CliffordAnalysis.BDKDE11.section_1_extra_right
+
+theorem BDKDE11.section_1_fourier : type_of% @CliffordAnalysis.BDKDE11.section_1_fourier := @CliffordAnalysis.BDKDE11.section_1_fourier
+
+theorem BDKDE11.section_2_definition : type_of% @CliffordAnalysis.BDKDE11.section_2_definition := @CliffordAnalysis.BDKDE11.section_2_definition
+
+theorem BDKDE11.section_2_definition_exceptional : type_of% @CliffordAnalysis.BDKDE11.section_2_definition_exceptional := @CliffordAnalysis.BDKDE11.section_2_definition_exceptional
+
+theorem BDKDE11.section_2_definition_zero : type_of% @CliffordAnalysis.BDKDE11.section_2_definition_zero := @CliffordAnalysis.BDKDE11.section_2_definition_zero
+
+theorem BDKDE11.section_2_definition_zero_exceptional : type_of% @CliffordAnalysis.BDKDE11.section_2_definition_zero_exceptional := @CliffordAnalysis.BDKDE11.section_2_definition_zero_exceptional
+
+theorem BDKDE11.section_2_relation : type_of% @CliffordAnalysis.BDKDE11.section_2_relation := @CliffordAnalysis.BDKDE11.section_2_relation
+
+theorem BDKDE11.section_2_relation_entire : type_of% @CliffordAnalysis.BDKDE11.section_2_relation_entire := @CliffordAnalysis.BDKDE11.section_2_relation_entire
+
+theorem BDKDE11.section_2_dirac_left : type_of% @CliffordAnalysis.BDKDE11.section_2_dirac_left := @CliffordAnalysis.BDKDE11.section_2_dirac_left
+
+theorem BDKDE11.section_2_dirac_right : type_of% @CliffordAnalysis.BDKDE11.section_2_dirac_right := @CliffordAnalysis.BDKDE11.section_2_dirac_right
+
+theorem BDKDE11.section_2_dirac_zero : type_of% @CliffordAnalysis.BDKDE11.section_2_dirac_zero := @CliffordAnalysis.BDKDE11.section_2_dirac_zero
+
+theorem BDKDE11.section_2_dirac_zero_comm : type_of% @CliffordAnalysis.BDKDE11.section_2_dirac_zero_comm := @CliffordAnalysis.BDKDE11.section_2_dirac_zero_comm
+
+theorem BDKDE11.section_2_dirac_right_limit : type_of% @CliffordAnalysis.BDKDE11.section_2_dirac_right_limit := @CliffordAnalysis.BDKDE11.section_2_dirac_right_limit
+
+theorem BDKDE11.section_2_dirac_right_limit_eq : type_of% @CliffordAnalysis.BDKDE11.section_2_dirac_right_limit_eq := @CliffordAnalysis.BDKDE11.section_2_dirac_right_limit_eq
+
+theorem BDKDE11.section_2_dirac_right_exceptional : type_of% @CliffordAnalysis.BDKDE11.section_2_dirac_right_exceptional := @CliffordAnalysis.BDKDE11.section_2_dirac_right_exceptional
+
+theorem BDKDE11.section_2_remark : type_of% @CliffordAnalysis.BDKDE11.section_2_remark := @CliffordAnalysis.BDKDE11.section_2_remark
+
+theorem BDKDE11.section_2_mul_left : type_of% @CliffordAnalysis.BDKDE11.section_2_mul_left := @CliffordAnalysis.BDKDE11.section_2_mul_left
+
+theorem BDKDE11.section_2_mul_right : type_of% @CliffordAnalysis.BDKDE11.section_2_mul_right := @CliffordAnalysis.BDKDE11.section_2_mul_right
+
+theorem BDKDE11.section_2_fourier : type_of% @CliffordAnalysis.BDKDE11.section_2_fourier := @CliffordAnalysis.BDKDE11.section_2_fourier
+
+theorem BDKDE11.section_3_definition : type_of% @CliffordAnalysis.BDKDE11.section_3_definition := @CliffordAnalysis.BDKDE11.section_3_definition
+
+theorem BDKDE11.section_3_definition_exceptional : type_of% @CliffordAnalysis.BDKDE11.section_3_definition_exceptional := @CliffordAnalysis.BDKDE11.section_3_definition_exceptional
+
+theorem BDKDE11.section_3_note : type_of% @CliffordAnalysis.BDKDE11.section_3_note := @CliffordAnalysis.BDKDE11.section_3_note
+
+theorem BDKDE11.section_3_dirac_right : type_of% @CliffordAnalysis.BDKDE11.section_3_dirac_right := @CliffordAnalysis.BDKDE11.section_3_dirac_right
+
+theorem BDKDE11.section_3_dirac_left : type_of% @CliffordAnalysis.BDKDE11.section_3_dirac_left := @CliffordAnalysis.BDKDE11.section_3_dirac_left
+
+theorem BDKDE11.section_3_dirac_left_entire : type_of% @CliffordAnalysis.BDKDE11.section_3_dirac_left_entire := @CliffordAnalysis.BDKDE11.section_3_dirac_left_entire
+
+theorem BDKDE11.section_3_dirac_left_limit : type_of% @CliffordAnalysis.BDKDE11.section_3_dirac_left_limit := @CliffordAnalysis.BDKDE11.section_3_dirac_left_limit
+
+theorem BDKDE11.section_3_dirac_left_exceptional : type_of% @CliffordAnalysis.BDKDE11.section_3_dirac_left_exceptional := @CliffordAnalysis.BDKDE11.section_3_dirac_left_exceptional
+
+theorem BDKDE11.section_3_mul_left : type_of% @CliffordAnalysis.BDKDE11.section_3_mul_left := @CliffordAnalysis.BDKDE11.section_3_mul_left
+
+theorem BDKDE11.section_3_mul_right : type_of% @CliffordAnalysis.BDKDE11.section_3_mul_right := @CliffordAnalysis.BDKDE11.section_3_mul_right
+
+theorem BDKDE11.section_3_fourier : type_of% @CliffordAnalysis.BDKDE11.section_3_fourier := @CliffordAnalysis.BDKDE11.section_3_fourier
+
+theorem BDKDE11.section_4_definition : type_of% @CliffordAnalysis.BDKDE11.section_4_definition := @CliffordAnalysis.BDKDE11.section_4_definition
+
+theorem BDKDE11.section_4_definition_exceptional : type_of% @CliffordAnalysis.BDKDE11.section_4_definition_exceptional := @CliffordAnalysis.BDKDE11.section_4_definition_exceptional
+
+theorem BDKDE11.section_4_note : type_of% @CliffordAnalysis.BDKDE11.section_4_note := @CliffordAnalysis.BDKDE11.section_4_note
+
+theorem BDKDE11.section_4_relation : type_of% @CliffordAnalysis.BDKDE11.section_4_relation := @CliffordAnalysis.BDKDE11.section_4_relation
+
+theorem BDKDE11.section_4_relation_entire : type_of% @CliffordAnalysis.BDKDE11.section_4_relation_entire := @CliffordAnalysis.BDKDE11.section_4_relation_entire
+
+theorem BDKDE11.section_4_dirac_left : type_of% @CliffordAnalysis.BDKDE11.section_4_dirac_left := @CliffordAnalysis.BDKDE11.section_4_dirac_left
+
+theorem BDKDE11.section_4_dirac_right : type_of% @CliffordAnalysis.BDKDE11.section_4_dirac_right := @CliffordAnalysis.BDKDE11.section_4_dirac_right
+
+theorem BDKDE11.section_4_mul_left : type_of% @CliffordAnalysis.BDKDE11.section_4_mul_left := @CliffordAnalysis.BDKDE11.section_4_mul_left
+
+theorem BDKDE11.section_4_mul_right : type_of% @CliffordAnalysis.BDKDE11.section_4_mul_right := @CliffordAnalysis.BDKDE11.section_4_mul_right
+
+theorem BDKDE11.section_4_extra_left : type_of% @CliffordAnalysis.BDKDE11.section_4_extra_left := @CliffordAnalysis.BDKDE11.section_4_extra_left
+
+theorem BDKDE11.section_4_extra_right : type_of% @CliffordAnalysis.BDKDE11.section_4_extra_right := @CliffordAnalysis.BDKDE11.section_4_extra_right
+
+theorem BDKDE11.section_4_fourier : type_of% @CliffordAnalysis.BDKDE11.section_4_fourier := @CliffordAnalysis.BDKDE11.section_4_fourier
 
 theorem BDKS05.equation_1_1_integrable : type_of% @CliffordAnalysis.BDKS05.equation_1_1_integrable := @CliffordAnalysis.BDKS05.equation_1_1_integrable
 
@@ -408,6 +2190,600 @@ theorem BDS02.corollary_1 : type_of% @CliffordAnalysis.BDS02.corollary_1 := @Cli
 theorem BDS02.corollary_1_potential : type_of% @CliffordAnalysis.BDS02.corollary_1_potential := @CliffordAnalysis.BDS02.corollary_1_potential
 
 theorem BDS02.after_definition_2_printed : type_of% @CliffordAnalysis.BDS02.after_definition_2_printed := @CliffordAnalysis.BDS02.after_definition_2_printed
+
+theorem BDS03.section_1_principal_value : type_of% @CliffordAnalysis.BDS03.section_1_principal_value := @CliffordAnalysis.BDS03.section_1_principal_value
+
+theorem BDS03.section_1_fundamental_dirac : type_of% @CliffordAnalysis.BDS03.section_1_fundamental_dirac := @CliffordAnalysis.BDS03.section_1_fundamental_dirac
+
+theorem BDS03.section_1_fundamental_laplace : type_of% @CliffordAnalysis.BDS03.section_1_fundamental_laplace := @CliffordAnalysis.BDS03.section_1_fundamental_laplace
+
+theorem BDS03.section_1_inner_outer : type_of% @CliffordAnalysis.BDS03.section_1_inner_outer := @CliffordAnalysis.BDS03.section_1_inner_outer
+
+theorem BDS03.section_2_sq : type_of% @CliffordAnalysis.BDS03.section_2_sq := @CliffordAnalysis.BDS03.section_2_sq
+
+theorem BDS03.section_2_dot : type_of% @CliffordAnalysis.BDS03.section_2_dot := @CliffordAnalysis.BDS03.section_2_dot
+
+theorem BDS03.section_2_conj : type_of% @CliffordAnalysis.BDS03.section_2_conj := @CliffordAnalysis.BDS03.section_2_conj
+
+theorem BDS03.section_2_conj_dirac : type_of% @CliffordAnalysis.BDS03.section_2_conj_dirac := @CliffordAnalysis.BDS03.section_2_conj_dirac
+
+theorem BDS03.section_2_laplace : type_of% @CliffordAnalysis.BDS03.section_2_laplace := @CliffordAnalysis.BDS03.section_2_laplace
+
+theorem BDS03.section_2_harmonic : type_of% @CliffordAnalysis.BDS03.section_2_harmonic := @CliffordAnalysis.BDS03.section_2_harmonic
+
+theorem BDS03.section_2_fundamental_solution : type_of% @CliffordAnalysis.BDS03.section_2_fundamental_solution := @CliffordAnalysis.BDS03.section_2_fundamental_solution
+
+theorem BDS03.section_2_spherical : type_of% @CliffordAnalysis.BDS03.section_2_spherical := @CliffordAnalysis.BDS03.section_2_spherical
+
+theorem BDS03.section_2_dirac : type_of% @CliffordAnalysis.BDS03.section_2_dirac := @CliffordAnalysis.BDS03.section_2_dirac
+
+theorem BDS03.section_2_laplace_vector : type_of% @CliffordAnalysis.BDS03.section_2_laplace_vector := @CliffordAnalysis.BDS03.section_2_laplace_vector
+
+theorem BDS03.section_2_scalar : type_of% @CliffordAnalysis.BDS03.section_2_scalar := @CliffordAnalysis.BDS03.section_2_scalar
+
+theorem BDS03.section_2_monogenic_part : type_of% @CliffordAnalysis.BDS03.section_2_monogenic_part := @CliffordAnalysis.BDS03.section_2_monogenic_part
+
+theorem BDS03.section_2_scalar_decomposition : type_of% @CliffordAnalysis.BDS03.section_2_scalar_decomposition := @CliffordAnalysis.BDS03.section_2_scalar_decomposition
+
+theorem BDS03.section_2_dirac_sphere : type_of% @CliffordAnalysis.BDS03.section_2_dirac_sphere := @CliffordAnalysis.BDS03.section_2_dirac_sphere
+
+theorem BDS03.section_2_omega : type_of% @CliffordAnalysis.BDS03.section_2_omega := @CliffordAnalysis.BDS03.section_2_omega
+
+theorem BDS03.section_2_laplace_beltrami : type_of% @CliffordAnalysis.BDS03.section_2_laplace_beltrami := @CliffordAnalysis.BDS03.section_2_laplace_beltrami
+
+theorem BDS03.section_2_outer : type_of% @CliffordAnalysis.BDS03.section_2_outer := @CliffordAnalysis.BDS03.section_2_outer
+
+theorem BDS03.section_3_integrable : type_of% @CliffordAnalysis.BDS03.section_3_integrable := @CliffordAnalysis.BDS03.section_3_integrable
+
+theorem BDS03.section_3 : type_of% @CliffordAnalysis.BDS03.section_3 := @CliffordAnalysis.BDS03.section_3
+
+theorem BDS03.section_3_holomorphic : type_of% @CliffordAnalysis.BDS03.section_3_holomorphic := @CliffordAnalysis.BDS03.section_3_holomorphic
+
+theorem BDS03.section_3_residue : type_of% @CliffordAnalysis.BDS03.section_3_residue := @CliffordAnalysis.BDS03.section_3_residue
+
+theorem BDS03.section_3_derivative : type_of% @CliffordAnalysis.BDS03.section_3_derivative := @CliffordAnalysis.BDS03.section_3_derivative
+
+theorem BDS03.section_3_multiplication : type_of% @CliffordAnalysis.BDS03.section_3_multiplication := @CliffordAnalysis.BDS03.section_3_multiplication
+
+theorem BDS03.section_3_pseudofunction : type_of% @CliffordAnalysis.BDS03.section_3_pseudofunction := @CliffordAnalysis.BDS03.section_3_pseudofunction
+
+theorem BDS03.section_3_pseudofunction_derivative : type_of% @CliffordAnalysis.BDS03.section_3_pseudofunction_derivative := @CliffordAnalysis.BDS03.section_3_pseudofunction_derivative
+
+theorem BDS03.section_3_pseudofunction_mul_one : type_of% @CliffordAnalysis.BDS03.section_3_pseudofunction_mul_one := @CliffordAnalysis.BDS03.section_3_pseudofunction_mul_one
+
+theorem BDS03.section_3_pseudofunction_mul : type_of% @CliffordAnalysis.BDS03.section_3_pseudofunction_mul := @CliffordAnalysis.BDS03.section_3_pseudofunction_mul
+
+theorem BDS03.lemma_3_1 : type_of% @CliffordAnalysis.BDS03.lemma_3_1 := @CliffordAnalysis.BDS03.lemma_3_1
+
+theorem BDS03.proposition_3_2_i_ii : type_of% @CliffordAnalysis.BDS03.proposition_3_2_i_ii := @CliffordAnalysis.BDS03.proposition_3_2_i_ii
+
+theorem BDS03.proposition_3_2_iii : type_of% @CliffordAnalysis.BDS03.proposition_3_2_iii := @CliffordAnalysis.BDS03.proposition_3_2_iii
+
+theorem BDS03.section_4 : type_of% @CliffordAnalysis.BDS03.section_4 := @CliffordAnalysis.BDS03.section_4
+
+theorem BDS03.proposition_4_1 : type_of% @CliffordAnalysis.BDS03.proposition_4_1 := @CliffordAnalysis.BDS03.proposition_4_1
+
+theorem BDS03.proposition_4_2 : type_of% @CliffordAnalysis.BDS03.proposition_4_2 := @CliffordAnalysis.BDS03.proposition_4_2
+
+theorem BDS03.section_5 : type_of% @CliffordAnalysis.BDS03.section_5 := @CliffordAnalysis.BDS03.section_5
+
+theorem BDS03.proposition_5_1 : type_of% @CliffordAnalysis.BDS03.proposition_5_1 := @CliffordAnalysis.BDS03.proposition_5_1
+
+theorem BDS03.example_1 : type_of% @CliffordAnalysis.BDS03.example_1 := @CliffordAnalysis.BDS03.example_1
+
+theorem BDS03.proposition_5_2 : type_of% @CliffordAnalysis.BDS03.proposition_5_2 := @CliffordAnalysis.BDS03.proposition_5_2
+
+theorem BDS03.proposition_5_3_i_iii : type_of% @CliffordAnalysis.BDS03.proposition_5_3_i_iii := @CliffordAnalysis.BDS03.proposition_5_3_i_iii
+
+theorem BDS03.proposition_5_3_ii_iv : type_of% @CliffordAnalysis.BDS03.proposition_5_3_ii_iv := @CliffordAnalysis.BDS03.proposition_5_3_ii_iv
+
+theorem BDS03.section_6_kernels : type_of% @CliffordAnalysis.BDS03.section_6_kernels := @CliffordAnalysis.BDS03.section_6_kernels
+
+theorem BDS03.section_6_kernels_mean : type_of% @CliffordAnalysis.BDS03.section_6_kernels_mean := @CliffordAnalysis.BDS03.section_6_kernels_mean
+
+theorem BDS03.section_6_T : type_of% @CliffordAnalysis.BDS03.section_6_T := @CliffordAnalysis.BDS03.section_6_T
+
+theorem BDS03.section_6_U : type_of% @CliffordAnalysis.BDS03.section_6_U := @CliffordAnalysis.BDS03.section_6_U
+
+theorem BDS03.section_6_V : type_of% @CliffordAnalysis.BDS03.section_6_V := @CliffordAnalysis.BDS03.section_6_V
+
+theorem BDS03.section_6_W : type_of% @CliffordAnalysis.BDS03.section_6_W := @CliffordAnalysis.BDS03.section_6_W
+
+theorem BDS03.section_6_convolution : type_of% @CliffordAnalysis.BDS03.section_6_convolution := @CliffordAnalysis.BDS03.section_6_convolution
+
+theorem BDS03.section_6_delanghe : type_of% @CliffordAnalysis.BDS03.section_6_delanghe := @CliffordAnalysis.BDS03.section_6_delanghe
+
+theorem BDS03.section_6_decomposition : type_of% @CliffordAnalysis.BDS03.section_6_decomposition := @CliffordAnalysis.BDS03.section_6_decomposition
+
+theorem BDS03.section_6_T_harmonic : type_of% @CliffordAnalysis.BDS03.section_6_T_harmonic := @CliffordAnalysis.BDS03.section_6_T_harmonic
+
+theorem BDS03.section_6_T_harmonic_even : type_of% @CliffordAnalysis.BDS03.section_6_T_harmonic_even := @CliffordAnalysis.BDS03.section_6_T_harmonic_even
+
+theorem BDS03.section_6_T_harmonic_odd : type_of% @CliffordAnalysis.BDS03.section_6_T_harmonic_odd := @CliffordAnalysis.BDS03.section_6_T_harmonic_odd
+
+theorem BDS03.section_6_T_harmonic_principal_value : type_of% @CliffordAnalysis.BDS03.section_6_T_harmonic_principal_value := @CliffordAnalysis.BDS03.section_6_T_harmonic_principal_value
+
+theorem BDS03.section_6_sandwich : type_of% @CliffordAnalysis.BDS03.section_6_sandwich := @CliffordAnalysis.BDS03.section_6_sandwich
+
+theorem BDS03.section_6_U_decomposition : type_of% @CliffordAnalysis.BDS03.section_6_U_decomposition := @CliffordAnalysis.BDS03.section_6_U_decomposition
+
+theorem BDS03.section_6_omega_scalar : type_of% @CliffordAnalysis.BDS03.section_6_omega_scalar := @CliffordAnalysis.BDS03.section_6_omega_scalar
+
+theorem BDS03.section_6_U_harmonic : type_of% @CliffordAnalysis.BDS03.section_6_U_harmonic := @CliffordAnalysis.BDS03.section_6_U_harmonic
+
+theorem BDS03.section_6_U_harmonic_even : type_of% @CliffordAnalysis.BDS03.section_6_U_harmonic_even := @CliffordAnalysis.BDS03.section_6_U_harmonic_even
+
+theorem BDS03.section_6_U_harmonic_odd : type_of% @CliffordAnalysis.BDS03.section_6_U_harmonic_odd := @CliffordAnalysis.BDS03.section_6_U_harmonic_odd
+
+theorem BDS03.section_6_U_harmonic_principal_value : type_of% @CliffordAnalysis.BDS03.section_6_U_harmonic_principal_value := @CliffordAnalysis.BDS03.section_6_U_harmonic_principal_value
+
+theorem BDS03.proposition_3_2_iii_printed : type_of% @CliffordAnalysis.BDS03.proposition_3_2_iii_printed := @CliffordAnalysis.BDS03.proposition_3_2_iii_printed
+
+theorem BDS03.section_6_U_harmonic_odd_printed : type_of% @CliffordAnalysis.BDS03.section_6_U_harmonic_odd_printed := @CliffordAnalysis.BDS03.section_6_U_harmonic_odd_printed
+
+theorem BDS04.section_1_integrable : type_of% @CliffordAnalysis.BDS04.section_1_integrable := @CliffordAnalysis.BDS04.section_1_integrable
+
+theorem BDS04.section_1 : type_of% @CliffordAnalysis.BDS04.section_1 := @CliffordAnalysis.BDS04.section_1
+
+theorem BDS04.section_1_holomorphic : type_of% @CliffordAnalysis.BDS04.section_1_holomorphic := @CliffordAnalysis.BDS04.section_1_holomorphic
+
+theorem BDS04.section_1_entire : type_of% @CliffordAnalysis.BDS04.section_1_entire := @CliffordAnalysis.BDS04.section_1_entire
+
+theorem BDS04.section_1_residue : type_of% @CliffordAnalysis.BDS04.section_1_residue := @CliffordAnalysis.BDS04.section_1_residue
+
+theorem BDS04.section_1_derivative : type_of% @CliffordAnalysis.BDS04.section_1_derivative := @CliffordAnalysis.BDS04.section_1_derivative
+
+theorem BDS04.section_1_multiplication : type_of% @CliffordAnalysis.BDS04.section_1_multiplication := @CliffordAnalysis.BDS04.section_1_multiplication
+
+theorem BDS04.section_1_normalization : type_of% @CliffordAnalysis.BDS04.section_1_normalization := @CliffordAnalysis.BDS04.section_1_normalization
+
+theorem BDS04.section_1_pseudofunction : type_of% @CliffordAnalysis.BDS04.section_1_pseudofunction := @CliffordAnalysis.BDS04.section_1_pseudofunction
+
+theorem BDS04.section_1_pseudofunction_derivative : type_of% @CliffordAnalysis.BDS04.section_1_pseudofunction_derivative := @CliffordAnalysis.BDS04.section_1_pseudofunction_derivative
+
+theorem BDS04.section_1_pseudofunction_mul_one : type_of% @CliffordAnalysis.BDS04.section_1_pseudofunction_mul_one := @CliffordAnalysis.BDS04.section_1_pseudofunction_mul_one
+
+theorem BDS04.section_1_pseudofunction_mul : type_of% @CliffordAnalysis.BDS04.section_1_pseudofunction_mul := @CliffordAnalysis.BDS04.section_1_pseudofunction_mul
+
+theorem BDS04.lemma_1_1 : type_of% @CliffordAnalysis.BDS04.lemma_1_1 := @CliffordAnalysis.BDS04.lemma_1_1
+
+theorem BDS04.section_2_sq : type_of% @CliffordAnalysis.BDS04.section_2_sq := @CliffordAnalysis.BDS04.section_2_sq
+
+theorem BDS04.section_2_dot : type_of% @CliffordAnalysis.BDS04.section_2_dot := @CliffordAnalysis.BDS04.section_2_dot
+
+theorem BDS04.section_2_conj : type_of% @CliffordAnalysis.BDS04.section_2_conj := @CliffordAnalysis.BDS04.section_2_conj
+
+theorem BDS04.section_2_conj_dirac : type_of% @CliffordAnalysis.BDS04.section_2_conj_dirac := @CliffordAnalysis.BDS04.section_2_conj_dirac
+
+theorem BDS04.section_2_laplace : type_of% @CliffordAnalysis.BDS04.section_2_laplace := @CliffordAnalysis.BDS04.section_2_laplace
+
+theorem BDS04.section_2_harmonic : type_of% @CliffordAnalysis.BDS04.section_2_harmonic := @CliffordAnalysis.BDS04.section_2_harmonic
+
+theorem BDS04.section_2_fundamental_solution : type_of% @CliffordAnalysis.BDS04.section_2_fundamental_solution := @CliffordAnalysis.BDS04.section_2_fundamental_solution
+
+theorem BDS04.section_2_spherical : type_of% @CliffordAnalysis.BDS04.section_2_spherical := @CliffordAnalysis.BDS04.section_2_spherical
+
+theorem BDS04.proposition_3_1_i : type_of% @CliffordAnalysis.BDS04.proposition_3_1_i := @CliffordAnalysis.BDS04.proposition_3_1_i
+
+theorem BDS04.proposition_3_1_ii : type_of% @CliffordAnalysis.BDS04.proposition_3_1_ii := @CliffordAnalysis.BDS04.proposition_3_1_ii
+
+theorem BDS04.proposition_3_1_ii_bivector : type_of% @CliffordAnalysis.BDS04.proposition_3_1_ii_bivector := @CliffordAnalysis.BDS04.proposition_3_1_ii_bivector
+
+theorem BDS04.proposition_3_1_iii : type_of% @CliffordAnalysis.BDS04.proposition_3_1_iii := @CliffordAnalysis.BDS04.proposition_3_1_iii
+
+theorem BDS04.proposition_3_1_iv : type_of% @CliffordAnalysis.BDS04.proposition_3_1_iv := @CliffordAnalysis.BDS04.proposition_3_1_iv
+
+theorem BDS04.proposition_3_1_iv_bivector : type_of% @CliffordAnalysis.BDS04.proposition_3_1_iv_bivector := @CliffordAnalysis.BDS04.proposition_3_1_iv_bivector
+
+theorem BDS04.proposition_3_2 : type_of% @CliffordAnalysis.BDS04.proposition_3_2 := @CliffordAnalysis.BDS04.proposition_3_2
+
+theorem BDS04.proposition_3_3 : type_of% @CliffordAnalysis.BDS04.proposition_3_3 := @CliffordAnalysis.BDS04.proposition_3_3
+
+theorem BDS04.section_3 : type_of% @CliffordAnalysis.BDS04.section_3 := @CliffordAnalysis.BDS04.section_3
+
+theorem BDS04.section_4 : type_of% @CliffordAnalysis.BDS04.section_4 := @CliffordAnalysis.BDS04.section_4
+
+theorem BDS04.section_4_T : type_of% @CliffordAnalysis.BDS04.section_4_T := @CliffordAnalysis.BDS04.section_4_T
+
+theorem BDS04.section_4_U : type_of% @CliffordAnalysis.BDS04.section_4_U := @CliffordAnalysis.BDS04.section_4_U
+
+theorem BDS04.proposition_4_1 : type_of% @CliffordAnalysis.BDS04.proposition_4_1 := @CliffordAnalysis.BDS04.proposition_4_1
+
+theorem BDS04.proposition_4_1_exceptional : type_of% @CliffordAnalysis.BDS04.proposition_4_1_exceptional := @CliffordAnalysis.BDS04.proposition_4_1_exceptional
+
+theorem BDS04.proposition_5_1 : type_of% @CliffordAnalysis.BDS04.proposition_5_1 := @CliffordAnalysis.BDS04.proposition_5_1
+
+theorem BDS04.proposition_5_1_zero : type_of% @CliffordAnalysis.BDS04.proposition_5_1_zero := @CliffordAnalysis.BDS04.proposition_5_1_zero
+
+theorem BDS04.proposition_5_1_exceptional : type_of% @CliffordAnalysis.BDS04.proposition_5_1_exceptional := @CliffordAnalysis.BDS04.proposition_5_1_exceptional
+
+theorem BDS04.proposition_5_1_log : type_of% @CliffordAnalysis.BDS04.proposition_5_1_log := @CliffordAnalysis.BDS04.proposition_5_1_log
+
+theorem BDS04.proposition_5_2 : type_of% @CliffordAnalysis.BDS04.proposition_5_2 := @CliffordAnalysis.BDS04.proposition_5_2
+
+theorem BDS04.proposition_5_2_bivector : type_of% @CliffordAnalysis.BDS04.proposition_5_2_bivector := @CliffordAnalysis.BDS04.proposition_5_2_bivector
+
+theorem BDS04.proposition_5_2_exceptional : type_of% @CliffordAnalysis.BDS04.proposition_5_2_exceptional := @CliffordAnalysis.BDS04.proposition_5_2_exceptional
+
+theorem BDS04.proposition_5_2_exceptional_bivector : type_of% @CliffordAnalysis.BDS04.proposition_5_2_exceptional_bivector := @CliffordAnalysis.BDS04.proposition_5_2_exceptional_bivector
+
+theorem BDS04.proposition_5_2_delta : type_of% @CliffordAnalysis.BDS04.proposition_5_2_delta := @CliffordAnalysis.BDS04.proposition_5_2_delta
+
+theorem BDS04.section_6_1 : type_of% @CliffordAnalysis.BDS04.section_6_1 := @CliffordAnalysis.BDS04.section_6_1
+
+theorem BDS04.section_6_1_dirac_r : type_of% @CliffordAnalysis.BDS04.section_6_1_dirac_r := @CliffordAnalysis.BDS04.section_6_1_dirac_r
+
+theorem BDS04.section_6_1_dirac_omega : type_of% @CliffordAnalysis.BDS04.section_6_1_dirac_omega := @CliffordAnalysis.BDS04.section_6_1_dirac_omega
+
+theorem BDS04.section_6_1_laplace_omega : type_of% @CliffordAnalysis.BDS04.section_6_1_laplace_omega := @CliffordAnalysis.BDS04.section_6_1_laplace_omega
+
+theorem BDS04.section_6_2 : type_of% @CliffordAnalysis.BDS04.section_6_2 := @CliffordAnalysis.BDS04.section_6_2
+
+theorem BDS04.section_6_2_principal_value : type_of% @CliffordAnalysis.BDS04.section_6_2_principal_value := @CliffordAnalysis.BDS04.section_6_2_principal_value
+
+theorem BDS04.section_6_2_improper : type_of% @CliffordAnalysis.BDS04.section_6_2_improper := @CliffordAnalysis.BDS04.section_6_2_improper
+
+theorem BDS04.section_6_2_principal_value_one : type_of% @CliffordAnalysis.BDS04.section_6_2_principal_value_one := @CliffordAnalysis.BDS04.section_6_2_principal_value_one
+
+theorem BDS04.section_6_2_convolution : type_of% @CliffordAnalysis.BDS04.section_6_2_convolution := @CliffordAnalysis.BDS04.section_6_2_convolution
+
+theorem BDS04.section_6_2_i : type_of% @CliffordAnalysis.BDS04.section_6_2_i := @CliffordAnalysis.BDS04.section_6_2_i
+
+theorem BDS04.section_6_2_ii : type_of% @CliffordAnalysis.BDS04.section_6_2_ii := @CliffordAnalysis.BDS04.section_6_2_ii
+
+theorem BDS04.section_6_2_iii : type_of% @CliffordAnalysis.BDS04.section_6_2_iii := @CliffordAnalysis.BDS04.section_6_2_iii
+
+theorem BDS04.section_6_2_iv : type_of% @CliffordAnalysis.BDS04.section_6_2_iv := @CliffordAnalysis.BDS04.section_6_2_iv
+
+theorem BDS04.section_6_3_dirac : type_of% @CliffordAnalysis.BDS04.section_6_3_dirac := @CliffordAnalysis.BDS04.section_6_3_dirac
+
+theorem BDS04.section_6_3_dirac_T : type_of% @CliffordAnalysis.BDS04.section_6_3_dirac_T := @CliffordAnalysis.BDS04.section_6_3_dirac_T
+
+theorem BDS04.section_6_3_laplace : type_of% @CliffordAnalysis.BDS04.section_6_3_laplace := @CliffordAnalysis.BDS04.section_6_3_laplace
+
+theorem BDS04.section_6_3_even : type_of% @CliffordAnalysis.BDS04.section_6_3_even := @CliffordAnalysis.BDS04.section_6_3_even
+
+theorem BDS04.section_6_3_odd : type_of% @CliffordAnalysis.BDS04.section_6_3_odd := @CliffordAnalysis.BDS04.section_6_3_odd
+
+theorem BDS04.section_7 : type_of% @CliffordAnalysis.BDS04.section_7 := @CliffordAnalysis.BDS04.section_7
+
+theorem BDS04.lemma_7_1 : type_of% @CliffordAnalysis.BDS04.lemma_7_1 := @CliffordAnalysis.BDS04.lemma_7_1
+
+theorem BDS04.lemma_7_2 : type_of% @CliffordAnalysis.BDS04.lemma_7_2 := @CliffordAnalysis.BDS04.lemma_7_2
+
+theorem BDS04.section_7_dirac : type_of% @CliffordAnalysis.BDS04.section_7_dirac := @CliffordAnalysis.BDS04.section_7_dirac
+
+theorem BDS04.section_7_laplace : type_of% @CliffordAnalysis.BDS04.section_7_laplace := @CliffordAnalysis.BDS04.section_7_laplace
+
+theorem BDS04.section_7_scalar : type_of% @CliffordAnalysis.BDS04.section_7_scalar := @CliffordAnalysis.BDS04.section_7_scalar
+
+theorem BDS04.section_7_omega : type_of% @CliffordAnalysis.BDS04.section_7_omega := @CliffordAnalysis.BDS04.section_7_omega
+
+theorem BDS04.section_7_laplace_beltrami : type_of% @CliffordAnalysis.BDS04.section_7_laplace_beltrami := @CliffordAnalysis.BDS04.section_7_laplace_beltrami
+
+theorem BDS04.proposition_8_1 : type_of% @CliffordAnalysis.BDS04.proposition_8_1 := @CliffordAnalysis.BDS04.proposition_8_1
+
+theorem BDS04.remark_8_3 : type_of% @CliffordAnalysis.BDS04.remark_8_3 := @CliffordAnalysis.BDS04.remark_8_3
+
+theorem BDS04.proposition_8_4 : type_of% @CliffordAnalysis.BDS04.proposition_8_4 := @CliffordAnalysis.BDS04.proposition_8_4
+
+theorem BDS04.proposition_8_7_i_ii : type_of% @CliffordAnalysis.BDS04.proposition_8_7_i_ii := @CliffordAnalysis.BDS04.proposition_8_7_i_ii
+
+theorem BDS04.proposition_8_7_iii_iv : type_of% @CliffordAnalysis.BDS04.proposition_8_7_iii_iv := @CliffordAnalysis.BDS04.proposition_8_7_iii_iv
+
+theorem BDS04.proposition_8_8_i_ii : type_of% @CliffordAnalysis.BDS04.proposition_8_8_i_ii := @CliffordAnalysis.BDS04.proposition_8_8_i_ii
+
+theorem BDS04.proposition_8_8_iii_iv : type_of% @CliffordAnalysis.BDS04.proposition_8_8_iii_iv := @CliffordAnalysis.BDS04.proposition_8_8_iii_iv
+
+theorem BDS04.remark_8_6 : type_of% @CliffordAnalysis.BDS04.remark_8_6 := @CliffordAnalysis.BDS04.remark_8_6
+
+theorem BDS04.remark_8_6_derivative : type_of% @CliffordAnalysis.BDS04.remark_8_6_derivative := @CliffordAnalysis.BDS04.remark_8_6_derivative
+
+theorem BDS04.example_9_1 : type_of% @CliffordAnalysis.BDS04.example_9_1 := @CliffordAnalysis.BDS04.example_9_1
+
+theorem BDS04.section_9_T : type_of% @CliffordAnalysis.BDS04.section_9_T := @CliffordAnalysis.BDS04.section_9_T
+
+theorem BDS04.section_9_UV : type_of% @CliffordAnalysis.BDS04.section_9_UV := @CliffordAnalysis.BDS04.section_9_UV
+
+theorem BDS04.example_9_1_U : type_of% @CliffordAnalysis.BDS04.example_9_1_U := @CliffordAnalysis.BDS04.example_9_1_U
+
+theorem BDS04.example_9_1_V : type_of% @CliffordAnalysis.BDS04.example_9_1_V := @CliffordAnalysis.BDS04.example_9_1_V
+
+theorem BDS04.example_9_1_decomposition : type_of% @CliffordAnalysis.BDS04.example_9_1_decomposition := @CliffordAnalysis.BDS04.example_9_1_decomposition
+
+theorem BDS04.proposition_10_1 : type_of% @CliffordAnalysis.BDS04.proposition_10_1 := @CliffordAnalysis.BDS04.proposition_10_1
+
+theorem BDS04.example_10_2 : type_of% @CliffordAnalysis.BDS04.example_10_2 := @CliffordAnalysis.BDS04.example_10_2
+
+theorem BDS04.proposition_10_3 : type_of% @CliffordAnalysis.BDS04.proposition_10_3 := @CliffordAnalysis.BDS04.proposition_10_3
+
+theorem BDS04.remark_10_4 : type_of% @CliffordAnalysis.BDS04.remark_10_4 := @CliffordAnalysis.BDS04.remark_10_4
+
+theorem BDS04.proposition_10_5_i_iii : type_of% @CliffordAnalysis.BDS04.proposition_10_5_i_iii := @CliffordAnalysis.BDS04.proposition_10_5_i_iii
+
+theorem BDS04.proposition_10_5_ii_iv : type_of% @CliffordAnalysis.BDS04.proposition_10_5_ii_iv := @CliffordAnalysis.BDS04.proposition_10_5_ii_iv
+
+theorem BDS04.proposition_11_1 : type_of% @CliffordAnalysis.BDS04.proposition_11_1 := @CliffordAnalysis.BDS04.proposition_11_1
+
+theorem BDS04.example_11_2 : type_of% @CliffordAnalysis.BDS04.example_11_2 := @CliffordAnalysis.BDS04.example_11_2
+
+theorem BDS04.example_11_3 : type_of% @CliffordAnalysis.BDS04.example_11_3 := @CliffordAnalysis.BDS04.example_11_3
+
+theorem BDS04.proposition_11_4 : type_of% @CliffordAnalysis.BDS04.proposition_11_4 := @CliffordAnalysis.BDS04.proposition_11_4
+
+theorem BDS04.proposition_11_5 : type_of% @CliffordAnalysis.BDS04.proposition_11_5 := @CliffordAnalysis.BDS04.proposition_11_5
+
+theorem BDS04.section_4_printed : type_of% @CliffordAnalysis.BDS04.section_4_printed := @CliffordAnalysis.BDS04.section_4_printed
+
+theorem BDS04.section_6_1_printed : type_of% @CliffordAnalysis.BDS04.section_6_1_printed := @CliffordAnalysis.BDS04.section_6_1_printed
+
+theorem BDS04.lemma_7_2_printed : type_of% @CliffordAnalysis.BDS04.lemma_7_2_printed := @CliffordAnalysis.BDS04.lemma_7_2_printed
+
+theorem BDS04.remark_10_4_printed : type_of% @CliffordAnalysis.BDS04.remark_10_4_printed := @CliffordAnalysis.BDS04.remark_10_4_printed
+
+theorem BDS04.section_7_laplace_printed : type_of% @CliffordAnalysis.BDS04.section_7_laplace_printed := @CliffordAnalysis.BDS04.section_7_laplace_printed
+
+theorem BDS05.section_1_dd : type_of% @CliffordAnalysis.BDS05.section_1_dd := @CliffordAnalysis.BDS05.section_1_dd
+
+theorem BDS05.section_2_inner : type_of% @CliffordAnalysis.BDS05.section_2_inner := @CliffordAnalysis.BDS05.section_2_inner
+
+theorem BDS05.section_2_outer : type_of% @CliffordAnalysis.BDS05.section_2_outer := @CliffordAnalysis.BDS05.section_2_outer
+
+theorem BDS05.section_2_product : type_of% @CliffordAnalysis.BDS05.section_2_product := @CliffordAnalysis.BDS05.section_2_product
+
+theorem BDS05.section_2_grades : type_of% @CliffordAnalysis.BDS05.section_2_grades := @CliffordAnalysis.BDS05.section_2_grades
+
+theorem BDS05.section_2_inner_outer_grades : type_of% @CliffordAnalysis.BDS05.section_2_inner_outer_grades := @CliffordAnalysis.BDS05.section_2_inner_outer_grades
+
+theorem BDS05.section_2_inner_formula : type_of% @CliffordAnalysis.BDS05.section_2_inner_formula := @CliffordAnalysis.BDS05.section_2_inner_formula
+
+theorem BDS05.section_2_outer_formula : type_of% @CliffordAnalysis.BDS05.section_2_outer_formula := @CliffordAnalysis.BDS05.section_2_outer_formula
+
+theorem BDS05.section_2_dirac_split : type_of% @CliffordAnalysis.BDS05.section_2_dirac_split := @CliffordAnalysis.BDS05.section_2_dirac_split
+
+theorem BDS05.section_2_right_dirac_split : type_of% @CliffordAnalysis.BDS05.section_2_right_dirac_split := @CliffordAnalysis.BDS05.section_2_right_dirac_split
+
+theorem BDS05.section_2_grade_parts : type_of% @CliffordAnalysis.BDS05.section_2_grade_parts := @CliffordAnalysis.BDS05.section_2_grade_parts
+
+theorem BDS05.section_2_right_grade_parts : type_of% @CliffordAnalysis.BDS05.section_2_right_grade_parts := @CliffordAnalysis.BDS05.section_2_right_grade_parts
+
+theorem BDS05.section_2_inner_sign : type_of% @CliffordAnalysis.BDS05.section_2_inner_sign := @CliffordAnalysis.BDS05.section_2_inner_sign
+
+theorem BDS05.section_2_outer_sign : type_of% @CliffordAnalysis.BDS05.section_2_outer_sign := @CliffordAnalysis.BDS05.section_2_outer_sign
+
+theorem BDS05.system_I : type_of% @CliffordAnalysis.BDS05.system_I := @CliffordAnalysis.BDS05.system_I
+
+theorem BDS05.section_2_even_odd : type_of% @CliffordAnalysis.BDS05.section_2_even_odd := @CliffordAnalysis.BDS05.section_2_even_odd
+
+theorem BDS05.section_2_dirac : type_of% @CliffordAnalysis.BDS05.section_2_dirac := @CliffordAnalysis.BDS05.section_2_dirac
+
+theorem BDS05.section_2_laplace : type_of% @CliffordAnalysis.BDS05.section_2_laplace := @CliffordAnalysis.BDS05.section_2_laplace
+
+theorem BDS05.section_2_laplacian : type_of% @CliffordAnalysis.BDS05.section_2_laplacian := @CliffordAnalysis.BDS05.section_2_laplacian
+
+theorem BDS05.section_2_dPlus_sq : type_of% @CliffordAnalysis.BDS05.section_2_dPlus_sq := @CliffordAnalysis.BDS05.section_2_dPlus_sq
+
+theorem BDS05.section_2_dMinus_sq : type_of% @CliffordAnalysis.BDS05.section_2_dMinus_sq := @CliffordAnalysis.BDS05.section_2_dMinus_sq
+
+theorem BDS05.section_2_neg_laplace : type_of% @CliffordAnalysis.BDS05.section_2_neg_laplace := @CliffordAnalysis.BDS05.section_2_neg_laplace
+
+theorem BDS05.section_2_tilde : type_of% @CliffordAnalysis.BDS05.section_2_tilde := @CliffordAnalysis.BDS05.section_2_tilde
+
+theorem BDS05.section_2_right_tilde : type_of% @CliffordAnalysis.BDS05.section_2_right_tilde := @CliffordAnalysis.BDS05.section_2_right_tilde
+
+theorem BDS05.section_2_dirac_tilde : type_of% @CliffordAnalysis.BDS05.section_2_dirac_tilde := @CliffordAnalysis.BDS05.section_2_dirac_tilde
+
+theorem BDS05.section_2_tilde_dirac : type_of% @CliffordAnalysis.BDS05.section_2_tilde_dirac := @CliffordAnalysis.BDS05.section_2_tilde_dirac
+
+theorem BDS05.section_2_tilde_tilde : type_of% @CliffordAnalysis.BDS05.section_2_tilde_tilde := @CliffordAnalysis.BDS05.section_2_tilde_tilde
+
+theorem BDS05.section_2_modLaplacian : type_of% @CliffordAnalysis.BDS05.section_2_modLaplacian := @CliffordAnalysis.BDS05.section_2_modLaplacian
+
+theorem BDS05.section_2_involution : type_of% @CliffordAnalysis.BDS05.section_2_involution := @CliffordAnalysis.BDS05.section_2_involution
+
+theorem BDS05.section_2_involution_laplace : type_of% @CliffordAnalysis.BDS05.section_2_involution_laplace := @CliffordAnalysis.BDS05.section_2_involution_laplace
+
+theorem BDS05.section_2_involution_laplace_tilde : type_of% @CliffordAnalysis.BDS05.section_2_involution_laplace_tilde := @CliffordAnalysis.BDS05.section_2_involution_laplace_tilde
+
+theorem BDS05.section_2_involution_modLaplace : type_of% @CliffordAnalysis.BDS05.section_2_involution_modLaplace := @CliffordAnalysis.BDS05.section_2_involution_modLaplace
+
+theorem BDS05.section_2_involution_neg_modLaplace : type_of% @CliffordAnalysis.BDS05.section_2_involution_neg_modLaplace := @CliffordAnalysis.BDS05.section_2_involution_neg_modLaplace
+
+theorem BDS05.section_3_wedge_sq : type_of% @CliffordAnalysis.BDS05.section_3_wedge_sq := @CliffordAnalysis.BDS05.section_3_wedge_sq
+
+theorem BDS05.section_3_wedge_anticomm : type_of% @CliffordAnalysis.BDS05.section_3_wedge_anticomm := @CliffordAnalysis.BDS05.section_3_wedge_anticomm
+
+theorem BDS05.section_3_d : type_of% @CliffordAnalysis.BDS05.section_3_d := @CliffordAnalysis.BDS05.section_3_d
+
+theorem BDS05.section_3_dStar_printed : type_of% @CliffordAnalysis.BDS05.section_3_dStar_printed := @CliffordAnalysis.BDS05.section_3_dStar_printed
+
+theorem BDS05.section_3_dStar : type_of% @CliffordAnalysis.BDS05.section_3_dStar := @CliffordAnalysis.BDS05.section_3_dStar
+
+theorem BDS05.section_3_dStar_sq : type_of% @CliffordAnalysis.BDS05.section_3_dStar_sq := @CliffordAnalysis.BDS05.section_3_dStar_sq
+
+theorem BDS05.system_II : type_of% @CliffordAnalysis.BDS05.system_II := @CliffordAnalysis.BDS05.system_II
+
+theorem BDS05.section_3_D_sq : type_of% @CliffordAnalysis.BDS05.section_3_D_sq := @CliffordAnalysis.BDS05.section_3_D_sq
+
+theorem BDS05.section_3_harmonic : type_of% @CliffordAnalysis.BDS05.section_3_harmonic := @CliffordAnalysis.BDS05.section_3_harmonic
+
+theorem BDS05.section_3_inner : type_of% @CliffordAnalysis.BDS05.section_3_inner := @CliffordAnalysis.BDS05.section_3_inner
+
+theorem BDS05.section_3_vee : type_of% @CliffordAnalysis.BDS05.section_3_vee := @CliffordAnalysis.BDS05.section_3_vee
+
+theorem BDS05.table_1_forms : type_of% @CliffordAnalysis.BDS05.table_1_forms := @CliffordAnalysis.BDS05.table_1_forms
+
+theorem BDS05.table_1_degree : type_of% @CliffordAnalysis.BDS05.table_1_degree := @CliffordAnalysis.BDS05.table_1_degree
+
+theorem BDS05.table_1_wedge : type_of% @CliffordAnalysis.BDS05.table_1_wedge := @CliffordAnalysis.BDS05.table_1_wedge
+
+theorem BDS05.table_1_inner : type_of% @CliffordAnalysis.BDS05.table_1_inner := @CliffordAnalysis.BDS05.table_1_inner
+
+theorem BDS05.table_1_d : type_of% @CliffordAnalysis.BDS05.table_1_d := @CliffordAnalysis.BDS05.table_1_d
+
+theorem BDS05.table_1_dStar : type_of% @CliffordAnalysis.BDS05.table_1_dStar := @CliffordAnalysis.BDS05.table_1_dStar
+
+theorem BDS05.table_1_D : type_of% @CliffordAnalysis.BDS05.table_1_D := @CliffordAnalysis.BDS05.table_1_D
+
+theorem BDS05.table_1_harmonic : type_of% @CliffordAnalysis.BDS05.table_1_harmonic := @CliffordAnalysis.BDS05.table_1_harmonic
+
+theorem BDS05.table_1_D_tilde : type_of% @CliffordAnalysis.BDS05.table_1_D_tilde := @CliffordAnalysis.BDS05.table_1_D_tilde
+
+theorem BDS05.table_1_laplacian : type_of% @CliffordAnalysis.BDS05.table_1_laplacian := @CliffordAnalysis.BDS05.table_1_laplacian
+
+theorem BDS05.table_1_D_tilde_sq : type_of% @CliffordAnalysis.BDS05.table_1_D_tilde_sq := @CliffordAnalysis.BDS05.table_1_D_tilde_sq
+
+theorem BDS05.table_1_D_D_tilde : type_of% @CliffordAnalysis.BDS05.table_1_D_D_tilde := @CliffordAnalysis.BDS05.table_1_D_D_tilde
+
+theorem BDS05.table_1_D_tilde_D : type_of% @CliffordAnalysis.BDS05.table_1_D_tilde_D := @CliffordAnalysis.BDS05.table_1_D_tilde_D
+
+theorem BDS05.section_4_hodge_star : type_of% @CliffordAnalysis.BDS05.section_4_hodge_star := @CliffordAnalysis.BDS05.section_4_hodge_star
+
+theorem BDS05.section_4_hodge_star_clifford : type_of% @CliffordAnalysis.BDS05.section_4_hodge_star_clifford := @CliffordAnalysis.BDS05.section_4_hodge_star_clifford
+
+theorem BDS05.section_4_reversion : type_of% @CliffordAnalysis.BDS05.section_4_reversion := @CliffordAnalysis.BDS05.section_4_reversion
+
+theorem BDS05.section_4_euler_forms : type_of% @CliffordAnalysis.BDS05.section_4_euler_forms := @CliffordAnalysis.BDS05.section_4_euler_forms
+
+theorem BDS05.section_4_euler_multivector : type_of% @CliffordAnalysis.BDS05.section_4_euler_multivector := @CliffordAnalysis.BDS05.section_4_euler_multivector
+
+theorem BDS05.lemma_4_1_i : type_of% @CliffordAnalysis.BDS05.lemma_4_1_i := @CliffordAnalysis.BDS05.lemma_4_1_i
+
+theorem BDS05.lemma_4_1_ii : type_of% @CliffordAnalysis.BDS05.lemma_4_1_ii := @CliffordAnalysis.BDS05.lemma_4_1_ii
+
+theorem BDS05.lemma_4_1_iii : type_of% @CliffordAnalysis.BDS05.lemma_4_1_iii := @CliffordAnalysis.BDS05.lemma_4_1_iii
+
+theorem BDS05.lemma_4_1_iv : type_of% @CliffordAnalysis.BDS05.lemma_4_1_iv := @CliffordAnalysis.BDS05.lemma_4_1_iv
+
+theorem BDS05.section_4_lemma_4_1_clifford : type_of% @CliffordAnalysis.BDS05.section_4_lemma_4_1_clifford := @CliffordAnalysis.BDS05.section_4_lemma_4_1_clifford
+
+theorem BDS05.section_4_witt : type_of% @CliffordAnalysis.BDS05.section_4_witt := @CliffordAnalysis.BDS05.section_4_witt
+
+theorem BDS05.section_4_fermionic_d : type_of% @CliffordAnalysis.BDS05.section_4_fermionic_d := @CliffordAnalysis.BDS05.section_4_fermionic_d
+
+theorem BDS05.section_4_fermionic_dStar : type_of% @CliffordAnalysis.BDS05.section_4_fermionic_dStar := @CliffordAnalysis.BDS05.section_4_fermionic_dStar
+
+theorem BDS05.section_4_fermionic_dPlus : type_of% @CliffordAnalysis.BDS05.section_4_fermionic_dPlus := @CliffordAnalysis.BDS05.section_4_fermionic_dPlus
+
+theorem BDS05.section_4_fermionic_dMinus : type_of% @CliffordAnalysis.BDS05.section_4_fermionic_dMinus := @CliffordAnalysis.BDS05.section_4_fermionic_dMinus
+
+theorem BDS05.section_4_lie : type_of% @CliffordAnalysis.BDS05.section_4_lie := @CliffordAnalysis.BDS05.section_4_lie
+
+theorem BDS05.lemma_4_2 : type_of% @CliffordAnalysis.BDS05.lemma_4_2 := @CliffordAnalysis.BDS05.lemma_4_2
+
+theorem BDS05.corollary_4_3 : type_of% @CliffordAnalysis.BDS05.corollary_4_3 := @CliffordAnalysis.BDS05.corollary_4_3
+
+theorem BDS05.corollary_4_4_i : type_of% @CliffordAnalysis.BDS05.corollary_4_4_i := @CliffordAnalysis.BDS05.corollary_4_4_i
+
+theorem BDS05.corollary_4_4_ii : type_of% @CliffordAnalysis.BDS05.corollary_4_4_ii := @CliffordAnalysis.BDS05.corollary_4_4_ii
+
+theorem BDS05.corollary_4_5_i : type_of% @CliffordAnalysis.BDS05.corollary_4_5_i := @CliffordAnalysis.BDS05.corollary_4_5_i
+
+theorem BDS05.corollary_4_5_ii : type_of% @CliffordAnalysis.BDS05.corollary_4_5_ii := @CliffordAnalysis.BDS05.corollary_4_5_ii
+
+theorem BDS05.corollary_4_6 : type_of% @CliffordAnalysis.BDS05.corollary_4_6 := @CliffordAnalysis.BDS05.corollary_4_6
+
+theorem BDS05.corollary_4_7 : type_of% @CliffordAnalysis.BDS05.corollary_4_7 := @CliffordAnalysis.BDS05.corollary_4_7
+
+theorem BDS05.corollary_4_8_ii : type_of% @CliffordAnalysis.BDS05.corollary_4_8_ii := @CliffordAnalysis.BDS05.corollary_4_8_ii
+
+theorem BDS05.table_2_eulerContract : type_of% @CliffordAnalysis.BDS05.table_2_eulerContract := @CliffordAnalysis.BDS05.table_2_eulerContract
+
+theorem BDS05.table_2_eulerInflate : type_of% @CliffordAnalysis.BDS05.table_2_eulerInflate := @CliffordAnalysis.BDS05.table_2_eulerInflate
+
+theorem BDS05.table_2_euler_sum : type_of% @CliffordAnalysis.BDS05.table_2_euler_sum := @CliffordAnalysis.BDS05.table_2_euler_sum
+
+theorem BDS05.table_2_euler_sum_printed : type_of% @CliffordAnalysis.BDS05.table_2_euler_sum_printed := @CliffordAnalysis.BDS05.table_2_euler_sum_printed
+
+theorem BDS05.table_2_inflation_printed : type_of% @CliffordAnalysis.BDS05.table_2_inflation_printed := @CliffordAnalysis.BDS05.table_2_inflation_printed
+
+theorem BDS05.table_2_degree : type_of% @CliffordAnalysis.BDS05.table_2_degree := @CliffordAnalysis.BDS05.table_2_degree
+
+theorem BDS05.table_2_codegree : type_of% @CliffordAnalysis.BDS05.table_2_codegree := @CliffordAnalysis.BDS05.table_2_codegree
+
+theorem BDS05.proposition_5_1 : type_of% @CliffordAnalysis.BDS05.proposition_5_1 := @CliffordAnalysis.BDS05.proposition_5_1
+
+theorem BDS05.proposition_5_2 : type_of% @CliffordAnalysis.BDS05.proposition_5_2 := @CliffordAnalysis.BDS05.proposition_5_2
+
+theorem BDS05.proposition_5_1_remark : type_of% @CliffordAnalysis.BDS05.proposition_5_1_remark := @CliffordAnalysis.BDS05.proposition_5_1_remark
+
+theorem BDS05.proposition_5_1_remark_d_printed : type_of% @CliffordAnalysis.BDS05.proposition_5_1_remark_d_printed := @CliffordAnalysis.BDS05.proposition_5_1_remark_d_printed
+
+theorem BDS05.proposition_5_1_remark_dStar_printed : type_of% @CliffordAnalysis.BDS05.proposition_5_1_remark_dStar_printed := @CliffordAnalysis.BDS05.proposition_5_1_remark_dStar_printed
+
+theorem BDS05.proposition_5_2_remark_dPlus_printed : type_of% @CliffordAnalysis.BDS05.proposition_5_2_remark_dPlus_printed := @CliffordAnalysis.BDS05.proposition_5_2_remark_dPlus_printed
+
+theorem BDS05.proposition_5_2_remark_dMinus_printed : type_of% @CliffordAnalysis.BDS05.proposition_5_2_remark_dMinus_printed := @CliffordAnalysis.BDS05.proposition_5_2_remark_dMinus_printed
+
+theorem BDS05.section_5_classical_poincare : type_of% @CliffordAnalysis.BDS05.section_5_classical_poincare := @CliffordAnalysis.BDS05.section_5_classical_poincare
+
+theorem BDS05.section_5_classical_dual_poincare : type_of% @CliffordAnalysis.BDS05.section_5_classical_dual_poincare := @CliffordAnalysis.BDS05.section_5_classical_dual_poincare
+
+theorem BDS05.lemma_5_3 : type_of% @CliffordAnalysis.BDS05.lemma_5_3 := @CliffordAnalysis.BDS05.lemma_5_3
+
+theorem BDS05.lemma_5_4 : type_of% @CliffordAnalysis.BDS05.lemma_5_4 := @CliffordAnalysis.BDS05.lemma_5_4
+
+theorem BDS05.lemma_5_5 : type_of% @CliffordAnalysis.BDS05.lemma_5_5 := @CliffordAnalysis.BDS05.lemma_5_5
+
+theorem BDS05.lemma_5_6 : type_of% @CliffordAnalysis.BDS05.lemma_5_6 := @CliffordAnalysis.BDS05.lemma_5_6
+
+theorem BDS05.corollary_5_7_i : type_of% @CliffordAnalysis.BDS05.corollary_5_7_i := @CliffordAnalysis.BDS05.corollary_5_7_i
+
+theorem BDS05.corollary_5_7_ii : type_of% @CliffordAnalysis.BDS05.corollary_5_7_ii := @CliffordAnalysis.BDS05.corollary_5_7_ii
+
+theorem BDS05.corollary_5_7_iii : type_of% @CliffordAnalysis.BDS05.corollary_5_7_iii := @CliffordAnalysis.BDS05.corollary_5_7_iii
+
+theorem BDS05.theorem_5_8 : type_of% @CliffordAnalysis.BDS05.theorem_5_8 := @CliffordAnalysis.BDS05.theorem_5_8
+
+theorem BDS05.theorem_5_9 : type_of% @CliffordAnalysis.BDS05.theorem_5_9 := @CliffordAnalysis.BDS05.theorem_5_9
+
+theorem BDS05.remark_5_10_forms : type_of% @CliffordAnalysis.BDS05.remark_5_10_forms := @CliffordAnalysis.BDS05.remark_5_10_forms
+
+theorem BDS05.remark_5_10_dPlus : type_of% @CliffordAnalysis.BDS05.remark_5_10_dPlus := @CliffordAnalysis.BDS05.remark_5_10_dPlus
+
+theorem BDS05.remark_5_10_dMinus : type_of% @CliffordAnalysis.BDS05.remark_5_10_dMinus := @CliffordAnalysis.BDS05.remark_5_10_dMinus
+
+theorem BDS05.section_6_euler_polynomial : type_of% @CliffordAnalysis.BDS05.section_6_euler_polynomial := @CliffordAnalysis.BDS05.section_6_euler_polynomial
+
+theorem BDS05.section_6_polynomial_sum : type_of% @CliffordAnalysis.BDS05.section_6_polynomial_sum := @CliffordAnalysis.BDS05.section_6_polynomial_sum
+
+theorem BDS05.section_6_decomposition : type_of% @CliffordAnalysis.BDS05.section_6_decomposition := @CliffordAnalysis.BDS05.section_6_decomposition
+
+theorem BDS05.section_6_decomposition_direct : type_of% @CliffordAnalysis.BDS05.section_6_decomposition_direct := @CliffordAnalysis.BDS05.section_6_decomposition_direct
+
+theorem BDS05.section_6_eigen : type_of% @CliffordAnalysis.BDS05.section_6_eigen := @CliffordAnalysis.BDS05.section_6_eigen
+
+theorem BDS05.section_6_inverse_eigen : type_of% @CliffordAnalysis.BDS05.section_6_inverse_eigen := @CliffordAnalysis.BDS05.section_6_inverse_eigen
+
+theorem BDS05.section_6_inverse : type_of% @CliffordAnalysis.BDS05.section_6_inverse := @CliffordAnalysis.BDS05.section_6_inverse
+
+theorem BDS05.section_6_commute_d : type_of% @CliffordAnalysis.BDS05.section_6_commute_d := @CliffordAnalysis.BDS05.section_6_commute_d
+
+theorem BDS05.section_6_commute_eulerContract : type_of% @CliffordAnalysis.BDS05.section_6_commute_eulerContract := @CliffordAnalysis.BDS05.section_6_commute_eulerContract
+
+theorem BDS05.section_6_inversion : type_of% @CliffordAnalysis.BDS05.section_6_inversion := @CliffordAnalysis.BDS05.section_6_inversion
+
+theorem BDS05.section_6_closed : type_of% @CliffordAnalysis.BDS05.section_6_closed := @CliffordAnalysis.BDS05.section_6_closed
+
+theorem BDS05.section_6_analytic : type_of% @CliffordAnalysis.BDS05.section_6_analytic := @CliffordAnalysis.BDS05.section_6_analytic
+
+theorem BDS05.section_6_analytic_printed : type_of% @CliffordAnalysis.BDS05.section_6_analytic_printed := @CliffordAnalysis.BDS05.section_6_analytic_printed
+
+theorem BDS05.section_6_analyticAt : type_of% @CliffordAnalysis.BDS05.section_6_analyticAt := @CliffordAnalysis.BDS05.section_6_analyticAt
+
+theorem BDS05.remark_6_1_i : type_of% @CliffordAnalysis.BDS05.remark_6_1_i := @CliffordAnalysis.BDS05.remark_6_1_i
+
+theorem BDS05.remark_6_1_ii_dStar : type_of% @CliffordAnalysis.BDS05.remark_6_1_ii_dStar := @CliffordAnalysis.BDS05.remark_6_1_ii_dStar
+
+theorem BDS05.remark_6_1_ii_eulerInflate : type_of% @CliffordAnalysis.BDS05.remark_6_1_ii_eulerInflate := @CliffordAnalysis.BDS05.remark_6_1_ii_eulerInflate
+
+theorem BDS05.remark_6_1_iii : type_of% @CliffordAnalysis.BDS05.remark_6_1_iii := @CliffordAnalysis.BDS05.remark_6_1_iii
+
+theorem BDS05.remark_6_1_iii_printed : type_of% @CliffordAnalysis.BDS05.remark_6_1_iii_printed := @CliffordAnalysis.BDS05.remark_6_1_iii_printed
+
+theorem BDS05.remark_6_1_iv : type_of% @CliffordAnalysis.BDS05.remark_6_1_iv := @CliffordAnalysis.BDS05.remark_6_1_iv
+
+theorem BDS05.section_7_dirac : type_of% @CliffordAnalysis.BDS05.section_7_dirac := @CliffordAnalysis.BDS05.section_7_dirac
 
 theorem BDS10.equation_4 : type_of% @CliffordAnalysis.BDS10.equation_4 := @CliffordAnalysis.BDS10.equation_4
 
@@ -525,6 +2901,64 @@ theorem BDS84.section_8_optimal_star : type_of% @CliffordAnalysis.BDS84.section_
 
 theorem BDS84.theorem_6 : type_of% @CliffordAnalysis.BDS84.theorem_6 := @CliffordAnalysis.BDS84.theorem_6
 
+theorem BDSVA.section_2_lieBall_subset : type_of% @CliffordAnalysis.BDSVA.section_2_lieBall_subset := @CliffordAnalysis.BDSVA.section_2_lieBall_subset
+
+theorem BDSVA.section_2_lieSphere : type_of% @CliffordAnalysis.BDSVA.section_2_lieSphere := @CliffordAnalysis.BDSVA.section_2_lieSphere
+
+theorem BDSVA.section_2_shilov : type_of% @CliffordAnalysis.BDSVA.section_2_shilov := @CliffordAnalysis.BDSVA.section_2_shilov
+
+theorem BDSVA.section_2_siciak_i : type_of% @CliffordAnalysis.BDSVA.section_2_siciak_i := @CliffordAnalysis.BDSVA.section_2_siciak_i
+
+theorem BDSVA.section_2_siciak_ii : type_of% @CliffordAnalysis.BDSVA.section_2_siciak_ii := @CliffordAnalysis.BDSVA.section_2_siciak_ii
+
+theorem BDSVA.section_3_cauchyHua : type_of% @CliffordAnalysis.BDSVA.section_3_cauchyHua := @CliffordAnalysis.BDSVA.section_3_cauchyHua
+
+theorem BDSVA.section_3_reproducing : type_of% @CliffordAnalysis.BDSVA.section_3_reproducing := @CliffordAnalysis.BDSVA.section_3_reproducing
+
+theorem BDSVA.lemma_4_1 : type_of% @CliffordAnalysis.BDSVA.lemma_4_1 := @CliffordAnalysis.BDSVA.lemma_4_1
+
+theorem BDSVA.theorem_4_1 : type_of% @CliffordAnalysis.BDSVA.theorem_4_1 := @CliffordAnalysis.BDSVA.theorem_4_1
+
+theorem BDSVA.theorem_4_1_bound : type_of% @CliffordAnalysis.BDSVA.theorem_4_1_bound := @CliffordAnalysis.BDSVA.theorem_4_1_bound
+
+theorem BDSVA.theorem_4_1_bound_printed : type_of% @CliffordAnalysis.BDSVA.theorem_4_1_bound_printed := @CliffordAnalysis.BDSVA.theorem_4_1_bound_printed
+
+theorem BDSVA.section_4_boundary : type_of% @CliffordAnalysis.BDSVA.section_4_boundary := @CliffordAnalysis.BDSVA.section_4_boundary
+
+theorem BDSVA.step_4 : type_of% @CliffordAnalysis.BDSVA.step_4 := @CliffordAnalysis.BDSVA.step_4
+
+theorem BDSVA.step_4_printed : type_of% @CliffordAnalysis.BDSVA.step_4_printed := @CliffordAnalysis.BDSVA.step_4_printed
+
+theorem BDSVA.section_4_frobenius : type_of% @CliffordAnalysis.BDSVA.section_4_frobenius := @CliffordAnalysis.BDSVA.section_4_frobenius
+
+theorem BDSVA.section_5_i_condition_i : type_of% @CliffordAnalysis.BDSVA.section_5_i_condition_i := @CliffordAnalysis.BDSVA.section_5_i_condition_i
+
+theorem BDSVA.section_5_i_printed : type_of% @CliffordAnalysis.BDSVA.section_5_i_printed := @CliffordAnalysis.BDSVA.section_5_i_printed
+
+theorem BDSVA.section_5_i_reproducing : type_of% @CliffordAnalysis.BDSVA.section_5_i_reproducing := @CliffordAnalysis.BDSVA.section_5_i_reproducing
+
+theorem BDSVA.section_5_i_kernel : type_of% @CliffordAnalysis.BDSVA.section_5_i_kernel := @CliffordAnalysis.BDSVA.section_5_i_kernel
+
+theorem BDSVA.section_5_i_mem : type_of% @CliffordAnalysis.BDSVA.section_5_i_mem := @CliffordAnalysis.BDSVA.section_5_i_mem
+
+theorem BDSVA.section_5_i_limit : type_of% @CliffordAnalysis.BDSVA.section_5_i_limit := @CliffordAnalysis.BDSVA.section_5_i_limit
+
+theorem BDSVA.section_5_ii_frobenius : type_of% @CliffordAnalysis.BDSVA.section_5_ii_frobenius := @CliffordAnalysis.BDSVA.section_5_ii_frobenius
+
+theorem BDSVA.section_5_ii_definite : type_of% @CliffordAnalysis.BDSVA.section_5_ii_definite := @CliffordAnalysis.BDSVA.section_5_ii_definite
+
+theorem BDSVA.section_5_ii_evaluation : type_of% @CliffordAnalysis.BDSVA.section_5_ii_evaluation := @CliffordAnalysis.BDSVA.section_5_ii_evaluation
+
+theorem BDSVA.section_5_ii_complete : type_of% @CliffordAnalysis.BDSVA.section_5_ii_complete := @CliffordAnalysis.BDSVA.section_5_ii_complete
+
+theorem BDSVA.section_5_ii_necessary : type_of% @CliffordAnalysis.BDSVA.section_5_ii_necessary := @CliffordAnalysis.BDSVA.section_5_ii_necessary
+
+theorem BDSVA.section_5_ii_reproducing : type_of% @CliffordAnalysis.BDSVA.section_5_ii_reproducing := @CliffordAnalysis.BDSVA.section_5_ii_reproducing
+
+theorem BDSVA.section_5_ii_mem : type_of% @CliffordAnalysis.BDSVA.section_5_ii_mem := @CliffordAnalysis.BDSVA.section_5_ii_mem
+
+theorem BDSVA.section_5_ii_limit : type_of% @CliffordAnalysis.BDSVA.section_5_ii_limit := @CliffordAnalysis.BDSVA.section_5_ii_limit
+
 theorem BDeS04.lemma_1 : type_of% @CliffordAnalysis.BDeS04.lemma_1 := @CliffordAnalysis.BDeS04.lemma_1
 
 theorem BDeS04.lemma_1_symm : type_of% @CliffordAnalysis.BDeS04.lemma_1_symm := @CliffordAnalysis.BDeS04.lemma_1_symm
@@ -540,6 +2974,414 @@ theorem BDeS04.example_3_outer : type_of% @CliffordAnalysis.BDeS04.example_3_out
 theorem BDeS04.theorem_3 : type_of% @CliffordAnalysis.BDeS04.theorem_3 := @CliffordAnalysis.BDeS04.theorem_3
 
 theorem BDeS04.corollary_4 : type_of% @CliffordAnalysis.BDeS04.corollary_4 := @CliffordAnalysis.BDeS04.corollary_4
+
+theorem BDeS04b.lemma_3_1_i : type_of% @CliffordAnalysis.BDeS04b.lemma_3_1_i := @CliffordAnalysis.BDeS04b.lemma_3_1_i
+
+theorem BDeS04b.lemma_3_1_ii : type_of% @CliffordAnalysis.BDeS04b.lemma_3_1_ii := @CliffordAnalysis.BDeS04b.lemma_3_1_ii
+
+theorem BDeS04b.lemma_3_1_iii : type_of% @CliffordAnalysis.BDeS04b.lemma_3_1_iii := @CliffordAnalysis.BDeS04b.lemma_3_1_iii
+
+theorem BDeS04b.lemma_3_1_iv : type_of% @CliffordAnalysis.BDeS04b.lemma_3_1_iv := @CliffordAnalysis.BDeS04b.lemma_3_1_iv
+
+theorem BDeS04b.lemma_3_1_iv_comm : type_of% @CliffordAnalysis.BDeS04b.lemma_3_1_iv_comm := @CliffordAnalysis.BDeS04b.lemma_3_1_iv_comm
+
+theorem BDeS04b.remark_3_2_even : type_of% @CliffordAnalysis.BDeS04b.remark_3_2_even := @CliffordAnalysis.BDeS04b.remark_3_2_even
+
+theorem BDeS04b.remark_3_2_odd : type_of% @CliffordAnalysis.BDeS04b.remark_3_2_odd := @CliffordAnalysis.BDeS04b.remark_3_2_odd
+
+theorem BDeS04b.remark_3_2_vanish : type_of% @CliffordAnalysis.BDeS04b.remark_3_2_vanish := @CliffordAnalysis.BDeS04b.remark_3_2_vanish
+
+theorem BDeS04b.section_3_normalization_T : type_of% @CliffordAnalysis.BDeS04b.section_3_normalization_T := @CliffordAnalysis.BDeS04b.section_3_normalization_T
+
+theorem BDeS04b.section_3_normalization_U : type_of% @CliffordAnalysis.BDeS04b.section_3_normalization_U := @CliffordAnalysis.BDeS04b.section_3_normalization_U
+
+theorem BDeS04b.section_3_normalization_T_real : type_of% @CliffordAnalysis.BDeS04b.section_3_normalization_T_real := @CliffordAnalysis.BDeS04b.section_3_normalization_T_real
+
+theorem BDeS04b.section_3_normalization_U_real : type_of% @CliffordAnalysis.BDeS04b.section_3_normalization_U_real := @CliffordAnalysis.BDeS04b.section_3_normalization_U_real
+
+theorem BDeS04b.section_3_exceptional_T : type_of% @CliffordAnalysis.BDeS04b.section_3_exceptional_T := @CliffordAnalysis.BDeS04b.section_3_exceptional_T
+
+theorem BDeS04b.section_3_exceptional_U : type_of% @CliffordAnalysis.BDeS04b.section_3_exceptional_U := @CliffordAnalysis.BDeS04b.section_3_exceptional_U
+
+theorem BDeS04b.section_3_entire : type_of% @CliffordAnalysis.BDeS04b.section_3_entire := @CliffordAnalysis.BDeS04b.section_3_entire
+
+theorem BDeS04b.lemma_3_3_i : type_of% @CliffordAnalysis.BDeS04b.lemma_3_3_i := @CliffordAnalysis.BDeS04b.lemma_3_3_i
+
+theorem BDeS04b.lemma_3_3_ii : type_of% @CliffordAnalysis.BDeS04b.lemma_3_3_ii := @CliffordAnalysis.BDeS04b.lemma_3_3_ii
+
+theorem BDeS04b.lemma_3_4_i : type_of% @CliffordAnalysis.BDeS04b.lemma_3_4_i := @CliffordAnalysis.BDeS04b.lemma_3_4_i
+
+theorem BDeS04b.lemma_3_4_ii : type_of% @CliffordAnalysis.BDeS04b.lemma_3_4_ii := @CliffordAnalysis.BDeS04b.lemma_3_4_ii
+
+theorem BDeS04b.lemma_3_5_i : type_of% @CliffordAnalysis.BDeS04b.lemma_3_5_i := @CliffordAnalysis.BDeS04b.lemma_3_5_i
+
+theorem BDeS04b.lemma_3_5_ii : type_of% @CliffordAnalysis.BDeS04b.lemma_3_5_ii := @CliffordAnalysis.BDeS04b.lemma_3_5_ii
+
+theorem BDeS04b.lemma_3_5_iii : type_of% @CliffordAnalysis.BDeS04b.lemma_3_5_iii := @CliffordAnalysis.BDeS04b.lemma_3_5_iii
+
+theorem BDeS04b.proposition_4_1_i : type_of% @CliffordAnalysis.BDeS04b.proposition_4_1_i := @CliffordAnalysis.BDeS04b.proposition_4_1_i
+
+theorem BDeS04b.proposition_4_1_ii : type_of% @CliffordAnalysis.BDeS04b.proposition_4_1_ii := @CliffordAnalysis.BDeS04b.proposition_4_1_ii
+
+theorem BDeS04b.section_4_fourier_T : type_of% @CliffordAnalysis.BDeS04b.section_4_fourier_T := @CliffordAnalysis.BDeS04b.section_4_fourier_T
+
+theorem BDeS04b.section_4_fourier_T_even : type_of% @CliffordAnalysis.BDeS04b.section_4_fourier_T_even := @CliffordAnalysis.BDeS04b.section_4_fourier_T_even
+
+theorem BDeS04b.section_4_fourier_dirac_delta : type_of% @CliffordAnalysis.BDeS04b.section_4_fourier_dirac_delta := @CliffordAnalysis.BDeS04b.section_4_fourier_dirac_delta
+
+theorem BDeS04b.section_4_fourier_dirac_power : type_of% @CliffordAnalysis.BDeS04b.section_4_fourier_dirac_power := @CliffordAnalysis.BDeS04b.section_4_fourier_dirac_power
+
+theorem BDeS04b.example_1 : type_of% @CliffordAnalysis.BDeS04b.example_1 := @CliffordAnalysis.BDeS04b.example_1
+
+theorem BDeS04b.example_1_principal_value : type_of% @CliffordAnalysis.BDeS04b.example_1_principal_value := @CliffordAnalysis.BDeS04b.example_1_principal_value
+
+theorem BDeS04b.section_5_dirac : type_of% @CliffordAnalysis.BDeS04b.section_5_dirac := @CliffordAnalysis.BDeS04b.section_5_dirac
+
+theorem BDeS04b.section_5_hilbert : type_of% @CliffordAnalysis.BDeS04b.section_5_hilbert := @CliffordAnalysis.BDeS04b.section_5_hilbert
+
+theorem BDeS04b.section_5_laplace : type_of% @CliffordAnalysis.BDeS04b.section_5_laplace := @CliffordAnalysis.BDeS04b.section_5_laplace
+
+theorem BDeS04b.section_5_laplace_symbol : type_of% @CliffordAnalysis.BDeS04b.section_5_laplace_symbol := @CliffordAnalysis.BDeS04b.section_5_laplace_symbol
+
+theorem BDeS04b.section_5_hilbert_dirac : type_of% @CliffordAnalysis.BDeS04b.section_5_hilbert_dirac := @CliffordAnalysis.BDeS04b.section_5_hilbert_dirac
+
+theorem BDeS04b.section_5_basic : type_of% @CliffordAnalysis.BDeS04b.section_5_basic := @CliffordAnalysis.BDeS04b.section_5_basic
+
+theorem BDeS04b.proposition_5_1_E : type_of% @CliffordAnalysis.BDeS04b.proposition_5_1_E := @CliffordAnalysis.BDeS04b.proposition_5_1_E
+
+theorem BDeS04b.proposition_5_1_Gamma : type_of% @CliffordAnalysis.BDeS04b.proposition_5_1_Gamma := @CliffordAnalysis.BDeS04b.proposition_5_1_Gamma
+
+theorem BDeS04b.proposition_5_1_neg_dirac_x : type_of% @CliffordAnalysis.BDeS04b.proposition_5_1_neg_dirac_x := @CliffordAnalysis.BDeS04b.proposition_5_1_neg_dirac_x
+
+theorem BDeS04b.proposition_5_1_anticommutator : type_of% @CliffordAnalysis.BDeS04b.proposition_5_1_anticommutator := @CliffordAnalysis.BDeS04b.proposition_5_1_anticommutator
+
+theorem BDeS04b.section_5_anti_invariance : type_of% @CliffordAnalysis.BDeS04b.section_5_anti_invariance := @CliffordAnalysis.BDeS04b.section_5_anti_invariance
+
+theorem BDeS04b.proposition_5_2_radial : type_of% @CliffordAnalysis.BDeS04b.proposition_5_2_radial := @CliffordAnalysis.BDeS04b.proposition_5_2_radial
+
+theorem BDeS04b.proposition_5_2_angular : type_of% @CliffordAnalysis.BDeS04b.proposition_5_2_angular := @CliffordAnalysis.BDeS04b.proposition_5_2_angular
+
+theorem BDeS04b.section_6_riesz : type_of% @CliffordAnalysis.BDeS04b.section_6_riesz := @CliffordAnalysis.BDeS04b.section_6_riesz
+
+theorem BDeS04b.section_6_riesz_neg_two_mul : type_of% @CliffordAnalysis.BDeS04b.section_6_riesz_neg_two_mul := @CliffordAnalysis.BDeS04b.section_6_riesz_neg_two_mul
+
+theorem BDeS04b.section_6_riesz_fourier : type_of% @CliffordAnalysis.BDeS04b.section_6_riesz_fourier := @CliffordAnalysis.BDeS04b.section_6_riesz_fourier
+
+theorem BDeS04b.section_6_riesz_fourier_riesz : type_of% @CliffordAnalysis.BDeS04b.section_6_riesz_fourier_riesz := @CliffordAnalysis.BDeS04b.section_6_riesz_fourier_riesz
+
+theorem BDeS04b.section_6_horvath : type_of% @CliffordAnalysis.BDeS04b.section_6_horvath := @CliffordAnalysis.BDeS04b.section_6_horvath
+
+theorem BDeS04b.section_6_newton : type_of% @CliffordAnalysis.BDeS04b.section_6_newton := @CliffordAnalysis.BDeS04b.section_6_newton
+
+theorem BDeS04b.section_6_fundamental_solution : type_of% @CliffordAnalysis.BDeS04b.section_6_fundamental_solution := @CliffordAnalysis.BDeS04b.section_6_fundamental_solution
+
+theorem BDeS04b.section_4_fourier_dirac_power_printed : type_of% @CliffordAnalysis.BDeS04b.section_4_fourier_dirac_power_printed := @CliffordAnalysis.BDeS04b.section_4_fourier_dirac_power_printed
+
+theorem BDeS04b.section_5_laplace_printed : type_of% @CliffordAnalysis.BDeS04b.section_5_laplace_printed := @CliffordAnalysis.BDeS04b.section_5_laplace_printed
+
+theorem BDeS04c.section_1_hilbert : type_of% @CliffordAnalysis.BDeS04c.section_1_hilbert := @CliffordAnalysis.BDeS04c.section_1_hilbert
+
+theorem BDeS04c.section_1_riesz : type_of% @CliffordAnalysis.BDeS04c.section_1_riesz := @CliffordAnalysis.BDeS04c.section_1_riesz
+
+theorem BDeS04c.section_1_riesz_pv : type_of% @CliffordAnalysis.BDeS04c.section_1_riesz_pv := @CliffordAnalysis.BDeS04c.section_1_riesz_pv
+
+theorem BDeS04c.section_1_homogeneous : type_of% @CliffordAnalysis.BDeS04c.section_1_homogeneous := @CliffordAnalysis.BDeS04c.section_1_homogeneous
+
+theorem BDeS04c.section_1_cancellation_b : type_of% @CliffordAnalysis.BDeS04c.section_1_cancellation_b := @CliffordAnalysis.BDeS04c.section_1_cancellation_b
+
+theorem BDeS04c.section_1_horvath_b : type_of% @CliffordAnalysis.BDeS04c.section_1_horvath_b := @CliffordAnalysis.BDeS04c.section_1_horvath_b
+
+theorem BDeS04c.section_2_sq : type_of% @CliffordAnalysis.BDeS04c.section_2_sq := @CliffordAnalysis.BDeS04c.section_2_sq
+
+theorem BDeS04c.section_2_dot : type_of% @CliffordAnalysis.BDeS04c.section_2_dot := @CliffordAnalysis.BDeS04c.section_2_dot
+
+theorem BDeS04c.section_2_conj : type_of% @CliffordAnalysis.BDeS04c.section_2_conj := @CliffordAnalysis.BDeS04c.section_2_conj
+
+theorem BDeS04c.section_2_laplace : type_of% @CliffordAnalysis.BDeS04c.section_2_laplace := @CliffordAnalysis.BDeS04c.section_2_laplace
+
+theorem BDeS04c.section_2_scalar : type_of% @CliffordAnalysis.BDeS04c.section_2_scalar := @CliffordAnalysis.BDeS04c.section_2_scalar
+
+theorem BDeS04c.section_3_normalization_T : type_of% @CliffordAnalysis.BDeS04c.section_3_normalization_T := @CliffordAnalysis.BDeS04c.section_3_normalization_T
+
+theorem BDeS04c.section_3_normalization_U : type_of% @CliffordAnalysis.BDeS04c.section_3_normalization_U := @CliffordAnalysis.BDeS04c.section_3_normalization_U
+
+theorem BDeS04c.section_3_exceptional_T : type_of% @CliffordAnalysis.BDeS04c.section_3_exceptional_T := @CliffordAnalysis.BDeS04c.section_3_exceptional_T
+
+theorem BDeS04c.section_3_exceptional_U : type_of% @CliffordAnalysis.BDeS04c.section_3_exceptional_U := @CliffordAnalysis.BDeS04c.section_3_exceptional_U
+
+theorem BDeS04c.section_3_entire : type_of% @CliffordAnalysis.BDeS04c.section_3_entire := @CliffordAnalysis.BDeS04c.section_3_entire
+
+theorem BDeS04c.section_3_riesz_potential_T : type_of% @CliffordAnalysis.BDeS04c.section_3_riesz_potential_T := @CliffordAnalysis.BDeS04c.section_3_riesz_potential_T
+
+theorem BDeS04c.section_3_riesz_potential_U : type_of% @CliffordAnalysis.BDeS04c.section_3_riesz_potential_U := @CliffordAnalysis.BDeS04c.section_3_riesz_potential_U
+
+theorem BDeS04c.section_3_hilbert_kernel : type_of% @CliffordAnalysis.BDeS04c.section_3_hilbert_kernel := @CliffordAnalysis.BDeS04c.section_3_hilbert_kernel
+
+theorem BDeS04c.section_3_hilbert_symbol : type_of% @CliffordAnalysis.BDeS04c.section_3_hilbert_symbol := @CliffordAnalysis.BDeS04c.section_3_hilbert_symbol
+
+theorem BDeS04c.section_3_hilbert_transform : type_of% @CliffordAnalysis.BDeS04c.section_3_hilbert_transform := @CliffordAnalysis.BDeS04c.section_3_hilbert_transform
+
+theorem BDeS04c.section_3_hilbert_dirac_odd : type_of% @CliffordAnalysis.BDeS04c.section_3_hilbert_dirac_odd := @CliffordAnalysis.BDeS04c.section_3_hilbert_dirac_odd
+
+theorem BDeS04c.section_3_hilbert_dirac_even : type_of% @CliffordAnalysis.BDeS04c.section_3_hilbert_dirac_even := @CliffordAnalysis.BDeS04c.section_3_hilbert_dirac_even
+
+theorem BDeS04c.section_3_symbol_odd : type_of% @CliffordAnalysis.BDeS04c.section_3_symbol_odd := @CliffordAnalysis.BDeS04c.section_3_symbol_odd
+
+theorem BDeS04c.section_3_symbol_even : type_of% @CliffordAnalysis.BDeS04c.section_3_symbol_even := @CliffordAnalysis.BDeS04c.section_3_symbol_even
+
+theorem BDeS04c.section_3_estimate : type_of% @CliffordAnalysis.BDeS04c.section_3_estimate := @CliffordAnalysis.BDeS04c.section_3_estimate
+
+theorem BDeS04c.section_3_dirac_b : type_of% @CliffordAnalysis.BDeS04c.section_3_dirac_b := @CliffordAnalysis.BDeS04c.section_3_dirac_b
+
+theorem BDeS04c.section_3_laplace_b : type_of% @CliffordAnalysis.BDeS04c.section_3_laplace_b := @CliffordAnalysis.BDeS04c.section_3_laplace_b
+
+theorem BDeS04c.section_3_hilbert_dirac_b : type_of% @CliffordAnalysis.BDeS04c.section_3_hilbert_dirac_b := @CliffordAnalysis.BDeS04c.section_3_hilbert_dirac_b
+
+theorem BDeS04c.section_3_residue_odd_b : type_of% @CliffordAnalysis.BDeS04c.section_3_residue_odd_b := @CliffordAnalysis.BDeS04c.section_3_residue_odd_b
+
+theorem BDeS04c.section_3_residue_removable_b : type_of% @CliffordAnalysis.BDeS04c.section_3_residue_removable_b := @CliffordAnalysis.BDeS04c.section_3_residue_removable_b
+
+theorem BDeS04c.section_3_poles_b : type_of% @CliffordAnalysis.BDeS04c.section_3_poles_b := @CliffordAnalysis.BDeS04c.section_3_poles_b
+
+theorem BDeS04c.section_4_normalization : type_of% @CliffordAnalysis.BDeS04c.section_4_normalization := @CliffordAnalysis.BDeS04c.section_4_normalization
+
+theorem BDeS04c.section_3_exceptional_b : type_of% @CliffordAnalysis.BDeS04c.section_3_exceptional_b := @CliffordAnalysis.BDeS04c.section_3_exceptional_b
+
+theorem BDeS04c.section_3_entire_b : type_of% @CliffordAnalysis.BDeS04c.section_3_entire_b := @CliffordAnalysis.BDeS04c.section_3_entire_b
+
+theorem BDeS04c.section_4_fourier_T : type_of% @CliffordAnalysis.BDeS04c.section_4_fourier_T := @CliffordAnalysis.BDeS04c.section_4_fourier_T
+
+theorem BDeS04c.section_4_fourier_U : type_of% @CliffordAnalysis.BDeS04c.section_4_fourier_U := @CliffordAnalysis.BDeS04c.section_4_fourier_U
+
+theorem BDeS04c.section_4_T : type_of% @CliffordAnalysis.BDeS04c.section_4_T := @CliffordAnalysis.BDeS04c.section_4_T
+
+theorem BDeS04c.section_4_U : type_of% @CliffordAnalysis.BDeS04c.section_4_U := @CliffordAnalysis.BDeS04c.section_4_U
+
+theorem BDeS04c.section_4_V : type_of% @CliffordAnalysis.BDeS04c.section_4_V := @CliffordAnalysis.BDeS04c.section_4_V
+
+theorem BDeS04c.section_4_W : type_of% @CliffordAnalysis.BDeS04c.section_4_W := @CliffordAnalysis.BDeS04c.section_4_W
+
+theorem BDeS04c.section_4_cancellation : type_of% @CliffordAnalysis.BDeS04c.section_4_cancellation := @CliffordAnalysis.BDeS04c.section_4_cancellation
+
+theorem BDeS04c.section_4_decomposition : type_of% @CliffordAnalysis.BDeS04c.section_4_decomposition := @CliffordAnalysis.BDeS04c.section_4_decomposition
+
+theorem BDeS04c.section_4_vector_decomposition : type_of% @CliffordAnalysis.BDeS04c.section_4_vector_decomposition := @CliffordAnalysis.BDeS04c.section_4_vector_decomposition
+
+theorem BDeS04c.section_4_convolution : type_of% @CliffordAnalysis.BDeS04c.section_4_convolution := @CliffordAnalysis.BDeS04c.section_4_convolution
+
+theorem BDeS04c.lemma_4_1_i_b : type_of% @CliffordAnalysis.BDeS04c.lemma_4_1_i_b := @CliffordAnalysis.BDeS04c.lemma_4_1_i_b
+
+theorem BDeS04c.lemma_4_1_ii_iii_b : type_of% @CliffordAnalysis.BDeS04c.lemma_4_1_ii_iii_b := @CliffordAnalysis.BDeS04c.lemma_4_1_ii_iii_b
+
+theorem BDeS04c.lemma_4_2_i_b : type_of% @CliffordAnalysis.BDeS04c.lemma_4_2_i_b := @CliffordAnalysis.BDeS04c.lemma_4_2_i_b
+
+theorem BDeS04c.lemma_4_2_ii_b : type_of% @CliffordAnalysis.BDeS04c.lemma_4_2_ii_b := @CliffordAnalysis.BDeS04c.lemma_4_2_ii_b
+
+theorem BDeS04c.proposition_4_3_b : type_of% @CliffordAnalysis.BDeS04c.proposition_4_3_b := @CliffordAnalysis.BDeS04c.proposition_4_3_b
+
+theorem BDeS04c.proposition_4_4_b : type_of% @CliffordAnalysis.BDeS04c.proposition_4_4_b := @CliffordAnalysis.BDeS04c.proposition_4_4_b
+
+theorem BDeS04c.proposition_4_5_b : type_of% @CliffordAnalysis.BDeS04c.proposition_4_5_b := @CliffordAnalysis.BDeS04c.proposition_4_5_b
+
+theorem BDeS04c.proposition_4_6_b : type_of% @CliffordAnalysis.BDeS04c.proposition_4_6_b := @CliffordAnalysis.BDeS04c.proposition_4_6_b
+
+theorem BDeS04c.theorem_4_7_Y_b : type_of% @CliffordAnalysis.BDeS04c.theorem_4_7_Y_b := @CliffordAnalysis.BDeS04c.theorem_4_7_Y_b
+
+theorem BDeS04c.theorem_4_7_Z_b : type_of% @CliffordAnalysis.BDeS04c.theorem_4_7_Z_b := @CliffordAnalysis.BDeS04c.theorem_4_7_Z_b
+
+theorem BDeS04c.section_5_cancellation_b : type_of% @CliffordAnalysis.BDeS04c.section_5_cancellation_b := @CliffordAnalysis.BDeS04c.section_5_cancellation_b
+
+theorem BDeS04c.section_5_horvath_b : type_of% @CliffordAnalysis.BDeS04c.section_5_horvath_b := @CliffordAnalysis.BDeS04c.section_5_horvath_b
+
+theorem BDeS04c.section_5_fourier_T_b : type_of% @CliffordAnalysis.BDeS04c.section_5_fourier_T_b := @CliffordAnalysis.BDeS04c.section_5_fourier_T_b
+
+theorem BDeS04c.section_5_fourier_U_b : type_of% @CliffordAnalysis.BDeS04c.section_5_fourier_U_b := @CliffordAnalysis.BDeS04c.section_5_fourier_U_b
+
+theorem BDeS04c.section_5_fourier_V_b : type_of% @CliffordAnalysis.BDeS04c.section_5_fourier_V_b := @CliffordAnalysis.BDeS04c.section_5_fourier_V_b
+
+theorem BDeS04c.section_5_fourier_W_b : type_of% @CliffordAnalysis.BDeS04c.section_5_fourier_W_b := @CliffordAnalysis.BDeS04c.section_5_fourier_W_b
+
+theorem BDeS04c.section_5_fourier_Y_b : type_of% @CliffordAnalysis.BDeS04c.section_5_fourier_Y_b := @CliffordAnalysis.BDeS04c.section_5_fourier_Y_b
+
+theorem BDeS04c.proposition_5_2_b : type_of% @CliffordAnalysis.BDeS04c.proposition_5_2_b := @CliffordAnalysis.BDeS04c.proposition_5_2_b
+
+theorem BDeS04c.section_1_hilbert_printed : type_of% @CliffordAnalysis.BDeS04c.section_1_hilbert_printed := @CliffordAnalysis.BDeS04c.section_1_hilbert_printed
+
+theorem BDeS04c.section_3_hilbert_dirac_even_printed : type_of% @CliffordAnalysis.BDeS04c.section_3_hilbert_dirac_even_printed := @CliffordAnalysis.BDeS04c.section_3_hilbert_dirac_even_printed
+
+theorem BDeS04c.section_3_symbol_odd_printed : type_of% @CliffordAnalysis.BDeS04c.section_3_symbol_odd_printed := @CliffordAnalysis.BDeS04c.section_3_symbol_odd_printed
+
+theorem BDeS04c.section_3_symbol_even_printed : type_of% @CliffordAnalysis.BDeS04c.section_3_symbol_even_printed := @CliffordAnalysis.BDeS04c.section_3_symbol_even_printed
+
+theorem BDeS04c.section_3_estimate_printed : type_of% @CliffordAnalysis.BDeS04c.section_3_estimate_printed := @CliffordAnalysis.BDeS04c.section_3_estimate_printed
+
+theorem BDeS04c.section_3_dirac_b_printed : type_of% @CliffordAnalysis.BDeS04c.section_3_dirac_b_printed := @CliffordAnalysis.BDeS04c.section_3_dirac_b_printed
+
+theorem BDeS04c.lemma_4_2_ii_b_printed : type_of% @CliffordAnalysis.BDeS04c.lemma_4_2_ii_b_printed := @CliffordAnalysis.BDeS04c.lemma_4_2_ii_b_printed
+
+theorem BDeS05.section_2_sq : type_of% @CliffordAnalysis.BDeS05.section_2_sq := @CliffordAnalysis.BDeS05.section_2_sq
+
+theorem BDeS05.section_2_dot : type_of% @CliffordAnalysis.BDeS05.section_2_dot := @CliffordAnalysis.BDeS05.section_2_dot
+
+theorem BDeS05.section_2_conj : type_of% @CliffordAnalysis.BDeS05.section_2_conj := @CliffordAnalysis.BDeS05.section_2_conj
+
+theorem BDeS05.section_2_conj_dirac : type_of% @CliffordAnalysis.BDeS05.section_2_conj_dirac := @CliffordAnalysis.BDeS05.section_2_conj_dirac
+
+theorem BDeS05.section_2_laplace : type_of% @CliffordAnalysis.BDeS05.section_2_laplace := @CliffordAnalysis.BDeS05.section_2_laplace
+
+theorem BDeS05.section_2_harmonic : type_of% @CliffordAnalysis.BDeS05.section_2_harmonic := @CliffordAnalysis.BDeS05.section_2_harmonic
+
+theorem BDeS05.section_2_fundamental_solution : type_of% @CliffordAnalysis.BDeS05.section_2_fundamental_solution := @CliffordAnalysis.BDeS05.section_2_fundamental_solution
+
+theorem BDeS05.lemma_3_1_i_T : type_of% @CliffordAnalysis.BDeS05.lemma_3_1_i_T := @CliffordAnalysis.BDeS05.lemma_3_1_i_T
+
+theorem BDeS05.lemma_3_1_i_U : type_of% @CliffordAnalysis.BDeS05.lemma_3_1_i_U := @CliffordAnalysis.BDeS05.lemma_3_1_i_U
+
+theorem BDeS05.lemma_3_1_i_U_bivector : type_of% @CliffordAnalysis.BDeS05.lemma_3_1_i_U_bivector := @CliffordAnalysis.BDeS05.lemma_3_1_i_U_bivector
+
+theorem BDeS05.lemma_3_1_ii_T : type_of% @CliffordAnalysis.BDeS05.lemma_3_1_ii_T := @CliffordAnalysis.BDeS05.lemma_3_1_ii_T
+
+theorem BDeS05.lemma_3_1_ii_U : type_of% @CliffordAnalysis.BDeS05.lemma_3_1_ii_U := @CliffordAnalysis.BDeS05.lemma_3_1_ii_U
+
+theorem BDeS05.lemma_3_1_ii_U_bivector : type_of% @CliffordAnalysis.BDeS05.lemma_3_1_ii_U_bivector := @CliffordAnalysis.BDeS05.lemma_3_1_ii_U_bivector
+
+theorem BDeS05.lemma_3_1_iii_T : type_of% @CliffordAnalysis.BDeS05.lemma_3_1_iii_T := @CliffordAnalysis.BDeS05.lemma_3_1_iii_T
+
+theorem BDeS05.lemma_3_1_iii_U : type_of% @CliffordAnalysis.BDeS05.lemma_3_1_iii_U := @CliffordAnalysis.BDeS05.lemma_3_1_iii_U
+
+theorem BDeS05.section_3_entire_T : type_of% @CliffordAnalysis.BDeS05.section_3_entire_T := @CliffordAnalysis.BDeS05.section_3_entire_T
+
+theorem BDeS05.section_3_entire_U : type_of% @CliffordAnalysis.BDeS05.section_3_entire_U := @CliffordAnalysis.BDeS05.section_3_entire_U
+
+theorem BDeS05.section_3_T : type_of% @CliffordAnalysis.BDeS05.section_3_T := @CliffordAnalysis.BDeS05.section_3_T
+
+theorem BDeS05.section_3_U : type_of% @CliffordAnalysis.BDeS05.section_3_U := @CliffordAnalysis.BDeS05.section_3_U
+
+theorem BDeS05.section_3_sqrt_laplacian : type_of% @CliffordAnalysis.BDeS05.section_3_sqrt_laplacian := @CliffordAnalysis.BDeS05.section_3_sqrt_laplacian
+
+theorem BDeS05.section_4_1_hilbert_kernel : type_of% @CliffordAnalysis.BDeS05.section_4_1_hilbert_kernel := @CliffordAnalysis.BDeS05.section_4_1_hilbert_kernel
+
+theorem BDeS05.section_4_1_hilbert_principal_value : type_of% @CliffordAnalysis.BDeS05.section_4_1_hilbert_principal_value := @CliffordAnalysis.BDeS05.section_4_1_hilbert_principal_value
+
+theorem BDeS05.section_4_1_cauchy_kernel_limits : type_of% @CliffordAnalysis.BDeS05.section_4_1_cauchy_kernel_limits := @CliffordAnalysis.BDeS05.section_4_1_cauchy_kernel_limits
+
+theorem BDeS05.section_4_1_poisson_limits : type_of% @CliffordAnalysis.BDeS05.section_4_1_poisson_limits := @CliffordAnalysis.BDeS05.section_4_1_poisson_limits
+
+theorem BDeS05.section_4_1_plemelj : type_of% @CliffordAnalysis.BDeS05.section_4_1_plemelj := @CliffordAnalysis.BDeS05.section_4_1_plemelj
+
+theorem BDeS05.section_4_1_hilbert_transform : type_of% @CliffordAnalysis.BDeS05.section_4_1_hilbert_transform := @CliffordAnalysis.BDeS05.section_4_1_hilbert_transform
+
+theorem BDeS05.section_4_2_hilbert_dirac_commute : type_of% @CliffordAnalysis.BDeS05.section_4_2_hilbert_dirac_commute := @CliffordAnalysis.BDeS05.section_4_2_hilbert_dirac_commute
+
+theorem BDeS05.section_4_2_monogenic : type_of% @CliffordAnalysis.BDeS05.section_4_2_monogenic := @CliffordAnalysis.BDeS05.section_4_2_monogenic
+
+theorem BDeS05.section_4_2_fundamental : type_of% @CliffordAnalysis.BDeS05.section_4_2_fundamental := @CliffordAnalysis.BDeS05.section_4_2_fundamental
+
+theorem BDeS05.proposition_4_1 : type_of% @CliffordAnalysis.BDeS05.proposition_4_1 := @CliffordAnalysis.BDeS05.proposition_4_1
+
+theorem BDeS05.corollary_4_1_4_2 : type_of% @CliffordAnalysis.BDeS05.corollary_4_1_4_2 := @CliffordAnalysis.BDeS05.corollary_4_1_4_2
+
+theorem BDeS05.corollary_4_1_one : type_of% @CliffordAnalysis.BDeS05.corollary_4_1_one := @CliffordAnalysis.BDeS05.corollary_4_1_one
+
+theorem BDeS05.corollary_4_2_one : type_of% @CliffordAnalysis.BDeS05.corollary_4_2_one := @CliffordAnalysis.BDeS05.corollary_4_2_one
+
+theorem BDeS05.section_4_2_hilbert_dirac : type_of% @CliffordAnalysis.BDeS05.section_4_2_hilbert_dirac := @CliffordAnalysis.BDeS05.section_4_2_hilbert_dirac
+
+theorem BDeS05.proposition_4_2_odd : type_of% @CliffordAnalysis.BDeS05.proposition_4_2_odd := @CliffordAnalysis.BDeS05.proposition_4_2_odd
+
+theorem BDeS05.proposition_4_2_even : type_of% @CliffordAnalysis.BDeS05.proposition_4_2_even := @CliffordAnalysis.BDeS05.proposition_4_2_even
+
+theorem BDeS05.section_4_2_even_delta : type_of% @CliffordAnalysis.BDeS05.section_4_2_even_delta := @CliffordAnalysis.BDeS05.section_4_2_even_delta
+
+theorem BDeS05.section_4_2_even_hilbert : type_of% @CliffordAnalysis.BDeS05.section_4_2_even_hilbert := @CliffordAnalysis.BDeS05.section_4_2_even_hilbert
+
+theorem BDeS05.section_4_2_odd_delta : type_of% @CliffordAnalysis.BDeS05.section_4_2_odd_delta := @CliffordAnalysis.BDeS05.section_4_2_odd_delta
+
+theorem BDeS05.section_4_2_odd_hilbert : type_of% @CliffordAnalysis.BDeS05.section_4_2_odd_hilbert := @CliffordAnalysis.BDeS05.section_4_2_odd_hilbert
+
+theorem BDeS05.section_4_2_fourier_even_delta : type_of% @CliffordAnalysis.BDeS05.section_4_2_fourier_even_delta := @CliffordAnalysis.BDeS05.section_4_2_fourier_even_delta
+
+theorem BDeS05.section_4_2_fourier_even_hilbert : type_of% @CliffordAnalysis.BDeS05.section_4_2_fourier_even_hilbert := @CliffordAnalysis.BDeS05.section_4_2_fourier_even_hilbert
+
+theorem BDeS05.section_4_2_fourier_odd_delta : type_of% @CliffordAnalysis.BDeS05.section_4_2_fourier_odd_delta := @CliffordAnalysis.BDeS05.section_4_2_fourier_odd_delta
+
+theorem BDeS05.section_4_2_fourier_odd_hilbert : type_of% @CliffordAnalysis.BDeS05.section_4_2_fourier_odd_hilbert := @CliffordAnalysis.BDeS05.section_4_2_fourier_odd_hilbert
+
+theorem BDeS05.section_4_2_heaviside : type_of% @CliffordAnalysis.BDeS05.section_4_2_heaviside := @CliffordAnalysis.BDeS05.section_4_2_heaviside
+
+theorem BDeS05.proposition_4_3 : type_of% @CliffordAnalysis.BDeS05.proposition_4_3 := @CliffordAnalysis.BDeS05.proposition_4_3
+
+theorem BDeS05.section_5_laplace : type_of% @CliffordAnalysis.BDeS05.section_5_laplace := @CliffordAnalysis.BDeS05.section_5_laplace
+
+theorem BDeS05.section_5_dirac : type_of% @CliffordAnalysis.BDeS05.section_5_dirac := @CliffordAnalysis.BDeS05.section_5_dirac
+
+theorem BDeS05.section_5_hilbert : type_of% @CliffordAnalysis.BDeS05.section_5_hilbert := @CliffordAnalysis.BDeS05.section_5_hilbert
+
+theorem BDeS05.section_5_hilbert_sq : type_of% @CliffordAnalysis.BDeS05.section_5_hilbert_sq := @CliffordAnalysis.BDeS05.section_5_hilbert_sq
+
+theorem BDeS05.section_5_hilbert_dirac : type_of% @CliffordAnalysis.BDeS05.section_5_hilbert_dirac := @CliffordAnalysis.BDeS05.section_5_hilbert_dirac
+
+theorem BDeS05.table_1_even : type_of% @CliffordAnalysis.BDeS05.table_1_even := @CliffordAnalysis.BDeS05.table_1_even
+
+theorem BDeS05.table_1_odd : type_of% @CliffordAnalysis.BDeS05.table_1_odd := @CliffordAnalysis.BDeS05.table_1_odd
+
+theorem BDeS05.table_1_row_3_fourier : type_of% @CliffordAnalysis.BDeS05.table_1_row_3_fourier := @CliffordAnalysis.BDeS05.table_1_row_3_fourier
+
+theorem BDeS05.table_1_row_4_fourier : type_of% @CliffordAnalysis.BDeS05.table_1_row_4_fourier := @CliffordAnalysis.BDeS05.table_1_row_4_fourier
+
+theorem BDeS05.table_1_row_7_fourier : type_of% @CliffordAnalysis.BDeS05.table_1_row_7_fourier := @CliffordAnalysis.BDeS05.table_1_row_7_fourier
+
+theorem BDeS05.table_1_row_8_fourier : type_of% @CliffordAnalysis.BDeS05.table_1_row_8_fourier := @CliffordAnalysis.BDeS05.table_1_row_8_fourier
+
+theorem BDeS05.section_4_3_tu : type_of% @CliffordAnalysis.BDeS05.section_4_3_tu := @CliffordAnalysis.BDeS05.section_4_3_tu
+
+theorem BDeS05.section_4_3_uu : type_of% @CliffordAnalysis.BDeS05.section_4_3_uu := @CliffordAnalysis.BDeS05.section_4_3_uu
+
+theorem BDeS05.section_4_3_hilbert_dirac_pow_scalar : type_of% @CliffordAnalysis.BDeS05.section_4_3_hilbert_dirac_pow_scalar := @CliffordAnalysis.BDeS05.section_4_3_hilbert_dirac_pow_scalar
+
+theorem BDeS05.section_4_3_hilbert_dirac_pow_vector : type_of% @CliffordAnalysis.BDeS05.section_4_3_hilbert_dirac_pow_vector := @CliffordAnalysis.BDeS05.section_4_3_hilbert_dirac_pow_vector
+
+theorem BDeS05.section_4_3_cauchy_plus : type_of% @CliffordAnalysis.BDeS05.section_4_3_cauchy_plus := @CliffordAnalysis.BDeS05.section_4_3_cauchy_plus
+
+theorem BDeS05.section_4_3_cauchy_minus : type_of% @CliffordAnalysis.BDeS05.section_4_3_cauchy_minus := @CliffordAnalysis.BDeS05.section_4_3_cauchy_minus
+
+theorem BDeS05.section_4_3_cauchy_fourier_scalar : type_of% @CliffordAnalysis.BDeS05.section_4_3_cauchy_fourier_scalar := @CliffordAnalysis.BDeS05.section_4_3_cauchy_fourier_scalar
+
+theorem BDeS05.section_4_3_cauchy_fourier_vector : type_of% @CliffordAnalysis.BDeS05.section_4_3_cauchy_fourier_vector := @CliffordAnalysis.BDeS05.section_4_3_cauchy_fourier_vector
+
+theorem BDeS05.table_1_row_9_scalar : type_of% @CliffordAnalysis.BDeS05.table_1_row_9_scalar := @CliffordAnalysis.BDeS05.table_1_row_9_scalar
+
+theorem BDeS05.table_1_row_9_vector : type_of% @CliffordAnalysis.BDeS05.table_1_row_9_vector := @CliffordAnalysis.BDeS05.table_1_row_9_vector
+
+theorem BDeS05.table_1_row_10 : type_of% @CliffordAnalysis.BDeS05.table_1_row_10 := @CliffordAnalysis.BDeS05.table_1_row_10
+
+theorem BDeS05.table_1_row_11_scalar : type_of% @CliffordAnalysis.BDeS05.table_1_row_11_scalar := @CliffordAnalysis.BDeS05.table_1_row_11_scalar
+
+theorem BDeS05.table_1_row_11_vector : type_of% @CliffordAnalysis.BDeS05.table_1_row_11_vector := @CliffordAnalysis.BDeS05.table_1_row_11_vector
+
+theorem BDeS05.section_6_riesz : type_of% @CliffordAnalysis.BDeS05.section_6_riesz := @CliffordAnalysis.BDeS05.section_6_riesz
+
+theorem BDeS05.section_6_riesz_neg : type_of% @CliffordAnalysis.BDeS05.section_6_riesz_neg := @CliffordAnalysis.BDeS05.section_6_riesz_neg
+
+theorem BDeS05.section_6_riesz_fourier : type_of% @CliffordAnalysis.BDeS05.section_6_riesz_fourier := @CliffordAnalysis.BDeS05.section_6_riesz_fourier
+
+theorem BDeS05.section_6_riesz_fourier_riesz : type_of% @CliffordAnalysis.BDeS05.section_6_riesz_fourier_riesz := @CliffordAnalysis.BDeS05.section_6_riesz_fourier_riesz
+
+theorem BDeS05.section_6_horvath : type_of% @CliffordAnalysis.BDeS05.section_6_horvath := @CliffordAnalysis.BDeS05.section_6_horvath
+
+theorem BDeS05.section_6_horvath_one : type_of% @CliffordAnalysis.BDeS05.section_6_horvath_one := @CliffordAnalysis.BDeS05.section_6_horvath_one
+
+theorem BDeS05.section_6_horvath_one_dirac : type_of% @CliffordAnalysis.BDeS05.section_6_horvath_one_dirac := @CliffordAnalysis.BDeS05.section_6_horvath_one_dirac
+
+theorem BDeS05.section_6_horvath_zero : type_of% @CliffordAnalysis.BDeS05.section_6_horvath_zero := @CliffordAnalysis.BDeS05.section_6_horvath_zero
+
+theorem BDeS05.section_6_lambda : type_of% @CliffordAnalysis.BDeS05.section_6_lambda := @CliffordAnalysis.BDeS05.section_6_lambda
+
+theorem BDeS05.corollary_4_1_printed : type_of% @CliffordAnalysis.BDeS05.corollary_4_1_printed := @CliffordAnalysis.BDeS05.corollary_4_1_printed
+
+theorem BDeS05.section_5_laplace_printed : type_of% @CliffordAnalysis.BDeS05.section_5_laplace_printed := @CliffordAnalysis.BDeS05.section_5_laplace_printed
+
+theorem BDeS05.section_5_hilbert_dirac_printed : type_of% @CliffordAnalysis.BDeS05.section_5_hilbert_dirac_printed := @CliffordAnalysis.BDeS05.section_5_hilbert_dirac_printed
 
 theorem BDeS09.section_3_cauchy_kernel : type_of% @CliffordAnalysis.BDeS09.section_3_cauchy_kernel := @CliffordAnalysis.BDeS09.section_3_cauchy_kernel
 
@@ -620,6 +3462,424 @@ theorem BDeS09.proposition_7_4_ii : type_of% @CliffordAnalysis.BDeS09.propositio
 theorem BDeS09.proposition_7_4_iii : type_of% @CliffordAnalysis.BDeS09.proposition_7_4_iii := @CliffordAnalysis.BDeS09.proposition_7_4_iii
 
 theorem BDeS09.section_7_analytic_signals : type_of% @CliffordAnalysis.BDeS09.section_7_analytic_signals := @CliffordAnalysis.BDeS09.section_7_analytic_signals
+
+theorem BDeSKS18.equation_1 : type_of% @CliffordAnalysis.BDeSKS18.equation_1 := @CliffordAnalysis.BDeSKS18.equation_1
+
+theorem BDeSKS18.equation_1_lower : type_of% @CliffordAnalysis.BDeSKS18.equation_1_lower := @CliffordAnalysis.BDeSKS18.equation_1_lower
+
+theorem BDeSKS18.equation_3 : type_of% @CliffordAnalysis.BDeSKS18.equation_3 := @CliffordAnalysis.BDeSKS18.equation_3
+
+theorem BDeSKS18.equation_3_mixed : type_of% @CliffordAnalysis.BDeSKS18.equation_3_mixed := @CliffordAnalysis.BDeSKS18.equation_3_mixed
+
+theorem BDeSKS18.equation_4 : type_of% @CliffordAnalysis.BDeSKS18.equation_4 := @CliffordAnalysis.BDeSKS18.equation_4
+
+theorem BDeSKS18.section_2_1_contraction : type_of% @CliffordAnalysis.BDeSKS18.section_2_1_contraction := @CliffordAnalysis.BDeSKS18.section_2_1_contraction
+
+theorem BDeSKS18.section_2_1_invariant : type_of% @CliffordAnalysis.BDeSKS18.section_2_1_invariant := @CliffordAnalysis.BDeSKS18.section_2_1_invariant
+
+theorem BDeSKS18.section_2_1_selfdual : type_of% @CliffordAnalysis.BDeSKS18.section_2_1_selfdual := @CliffordAnalysis.BDeSKS18.section_2_1_selfdual
+
+theorem BDeSKS18.equation_5 : type_of% @CliffordAnalysis.BDeSKS18.equation_5 := @CliffordAnalysis.BDeSKS18.equation_5
+
+theorem BDeSKS18.equation_5_trivial : type_of% @CliffordAnalysis.BDeSKS18.equation_5_trivial := @CliffordAnalysis.BDeSKS18.equation_5_trivial
+
+theorem BDeSKS18.equation_6 : type_of% @CliffordAnalysis.BDeSKS18.equation_6 := @CliffordAnalysis.BDeSKS18.equation_6
+
+theorem BDeSKS18.equation_7 : type_of% @CliffordAnalysis.BDeSKS18.equation_7 := @CliffordAnalysis.BDeSKS18.equation_7
+
+theorem BDeSKS18.equation_7_nabla : type_of% @CliffordAnalysis.BDeSKS18.equation_7_nabla := @CliffordAnalysis.BDeSKS18.equation_7_nabla
+
+theorem BDeSKS18.section_2_2_norm : type_of% @CliffordAnalysis.BDeSKS18.section_2_2_norm := @CliffordAnalysis.BDeSKS18.section_2_2_norm
+
+theorem BDeSKS18.section_2_2_laplacian : type_of% @CliffordAnalysis.BDeSKS18.section_2_2_laplacian := @CliffordAnalysis.BDeSKS18.section_2_2_laplacian
+
+theorem BDeSKS18.section_2_2_splitting : type_of% @CliffordAnalysis.BDeSKS18.section_2_2_splitting := @CliffordAnalysis.BDeSKS18.section_2_2_splitting
+
+theorem BDeSKS18.section_2_2_selfdual : type_of% @CliffordAnalysis.BDeSKS18.section_2_2_selfdual := @CliffordAnalysis.BDeSKS18.section_2_2_selfdual
+
+theorem BDeSKS18.section_3_1_kernel : type_of% @CliffordAnalysis.BDeSKS18.section_3_1_kernel := @CliffordAnalysis.BDeSKS18.section_3_1_kernel
+
+theorem BDeSKS18.lemma_3_1_one_forms : type_of% @CliffordAnalysis.BDeSKS18.lemma_3_1_one_forms := @CliffordAnalysis.BDeSKS18.lemma_3_1_one_forms
+
+theorem BDeSKS18.lemma_3_1_selfdual : type_of% @CliffordAnalysis.BDeSKS18.lemma_3_1_selfdual := @CliffordAnalysis.BDeSKS18.lemma_3_1_selfdual
+
+theorem BDeSKS18.lemma_3_1_antiselfdual : type_of% @CliffordAnalysis.BDeSKS18.lemma_3_1_antiselfdual := @CliffordAnalysis.BDeSKS18.lemma_3_1_antiselfdual
+
+theorem BDeSKS18.section_3_2_G : type_of% @CliffordAnalysis.BDeSKS18.section_3_2_G := @CliffordAnalysis.BDeSKS18.section_3_2_G
+
+theorem BDeSKS18.section_3_2_F : type_of% @CliffordAnalysis.BDeSKS18.section_3_2_F := @CliffordAnalysis.BDeSKS18.section_3_2_F
+
+theorem BDeSKS18.section_3_2_DPlus : type_of% @CliffordAnalysis.BDeSKS18.section_3_2_DPlus := @CliffordAnalysis.BDeSKS18.section_3_2_DPlus
+
+theorem BDeSKS18.section_3_2_DMinus : type_of% @CliffordAnalysis.BDeSKS18.section_3_2_DMinus := @CliffordAnalysis.BDeSKS18.section_3_2_DMinus
+
+theorem BDeSKS18.section_3_2_E : type_of% @CliffordAnalysis.BDeSKS18.section_3_2_E := @CliffordAnalysis.BDeSKS18.section_3_2_E
+
+theorem BDeSKS18.section_3_3_adjoint : type_of% @CliffordAnalysis.BDeSKS18.section_3_3_adjoint := @CliffordAnalysis.BDeSKS18.section_3_3_adjoint
+
+theorem BDeSKS18.lemma_3_3_EPlus : type_of% @CliffordAnalysis.BDeSKS18.lemma_3_3_EPlus := @CliffordAnalysis.BDeSKS18.lemma_3_3_EPlus
+
+theorem BDeSKS18.lemma_3_3_EMinus : type_of% @CliffordAnalysis.BDeSKS18.lemma_3_3_EMinus := @CliffordAnalysis.BDeSKS18.lemma_3_3_EMinus
+
+theorem BDeSKS18.lemma_3_3_DPlus : type_of% @CliffordAnalysis.BDeSKS18.lemma_3_3_DPlus := @CliffordAnalysis.BDeSKS18.lemma_3_3_DPlus
+
+theorem BDeSKS18.lemma_3_3_DMinus : type_of% @CliffordAnalysis.BDeSKS18.lemma_3_3_DMinus := @CliffordAnalysis.BDeSKS18.lemma_3_3_DMinus
+
+theorem BDeSKS18.lemma_3_3_F : type_of% @CliffordAnalysis.BDeSKS18.lemma_3_3_F := @CliffordAnalysis.BDeSKS18.lemma_3_3_F
+
+theorem BDeSKS18.lemma_3_3_G : type_of% @CliffordAnalysis.BDeSKS18.lemma_3_3_G := @CliffordAnalysis.BDeSKS18.lemma_3_3_G
+
+theorem BDeSKS18.section_4_fischer : type_of% @CliffordAnalysis.BDeSKS18.section_4_fischer := @CliffordAnalysis.BDeSKS18.section_4_fischer
+
+theorem BDeSKS18.section_4_harmonic : type_of% @CliffordAnalysis.BDeSKS18.section_4_harmonic := @CliffordAnalysis.BDeSKS18.section_4_harmonic
+
+theorem BDeSKS18.lemma_4_1 : type_of% @CliffordAnalysis.BDeSKS18.lemma_4_1 := @CliffordAnalysis.BDeSKS18.lemma_4_1
+
+theorem BDeSKS18.lemma_4_1_pieces : type_of% @CliffordAnalysis.BDeSKS18.lemma_4_1_pieces := @CliffordAnalysis.BDeSKS18.lemma_4_1_pieces
+
+theorem BDeSKS18.section_4_example : type_of% @CliffordAnalysis.BDeSKS18.section_4_example := @CliffordAnalysis.BDeSKS18.section_4_example
+
+theorem BDeSKS18.lemma_4_2 : type_of% @CliffordAnalysis.BDeSKS18.lemma_4_2 := @CliffordAnalysis.BDeSKS18.lemma_4_2
+
+theorem BDeSKS18.lemma_4_2_pieces : type_of% @CliffordAnalysis.BDeSKS18.lemma_4_2_pieces := @CliffordAnalysis.BDeSKS18.lemma_4_2_pieces
+
+theorem BDeSKS18.lemma_4_3 : type_of% @CliffordAnalysis.BDeSKS18.lemma_4_3 := @CliffordAnalysis.BDeSKS18.lemma_4_3
+
+theorem BDeSKS18.lemma_4_3_pieces : type_of% @CliffordAnalysis.BDeSKS18.lemma_4_3_pieces := @CliffordAnalysis.BDeSKS18.lemma_4_3_pieces
+
+theorem BDeSKS18.lemma_5_1 : type_of% @CliffordAnalysis.BDeSKS18.lemma_5_1 := @CliffordAnalysis.BDeSKS18.lemma_5_1
+
+theorem BDeSKS18.lemma_5_1_orthogonal : type_of% @CliffordAnalysis.BDeSKS18.lemma_5_1_orthogonal := @CliffordAnalysis.BDeSKS18.lemma_5_1_orthogonal
+
+theorem BDeSKS18.lemma_5_2 : type_of% @CliffordAnalysis.BDeSKS18.lemma_5_2 := @CliffordAnalysis.BDeSKS18.lemma_5_2
+
+theorem BDeSKS18.lemma_5_3 : type_of% @CliffordAnalysis.BDeSKS18.lemma_5_3 := @CliffordAnalysis.BDeSKS18.lemma_5_3
+
+theorem BDeSKS18.lemma_5_3_composite : type_of% @CliffordAnalysis.BDeSKS18.lemma_5_3_composite := @CliffordAnalysis.BDeSKS18.lemma_5_3_composite
+
+theorem BDeSKS18.theorem_6_1 : type_of% @CliffordAnalysis.BDeSKS18.theorem_6_1 := @CliffordAnalysis.BDeSKS18.theorem_6_1
+
+theorem BDeSKS18.theorem_6_2 : type_of% @CliffordAnalysis.BDeSKS18.theorem_6_2 := @CliffordAnalysis.BDeSKS18.theorem_6_2
+
+theorem BDeSKS18.theorem_6_3 : type_of% @CliffordAnalysis.BDeSKS18.theorem_6_3 := @CliffordAnalysis.BDeSKS18.theorem_6_3
+
+theorem BDeSKS18.equation_1_printed : type_of% @CliffordAnalysis.BDeSKS18.equation_1_printed := @CliffordAnalysis.BDeSKS18.equation_1_printed
+
+theorem BDeSKS18.equation_3_printed : type_of% @CliffordAnalysis.BDeSKS18.equation_3_printed := @CliffordAnalysis.BDeSKS18.equation_3_printed
+
+theorem BDeSKS18.equation_7_printed : type_of% @CliffordAnalysis.BDeSKS18.equation_7_printed := @CliffordAnalysis.BDeSKS18.equation_7_printed
+
+theorem BDeSKS18.equation_7_nabla_printed : type_of% @CliffordAnalysis.BDeSKS18.equation_7_nabla_printed := @CliffordAnalysis.BDeSKS18.equation_7_nabla_printed
+
+theorem BDeSKS18.lemma_5_3_proof_printed : type_of% @CliffordAnalysis.BDeSKS18.lemma_5_3_proof_printed := @CliffordAnalysis.BDeSKS18.lemma_5_3_proof_printed
+
+theorem BDeSKS18.theorem_6_3_printed : type_of% @CliffordAnalysis.BDeSKS18.theorem_6_3_printed := @CliffordAnalysis.BDeSKS18.theorem_6_3_printed
+
+theorem BDeSS03.section_2_rodrigues : type_of% @CliffordAnalysis.BDeSS03.section_2_rodrigues := @CliffordAnalysis.BDeSS03.section_2_rodrigues
+
+theorem BDeSS03.section_2_orthonormal : type_of% @CliffordAnalysis.BDeSS03.section_2_orthonormal := @CliffordAnalysis.BDeSS03.section_2_orthonormal
+
+theorem BDeSS03.section_2_unique : type_of% @CliffordAnalysis.BDeSS03.section_2_unique := @CliffordAnalysis.BDeSS03.section_2_unique
+
+theorem BDeSS03.section_2_weight_summable : type_of% @CliffordAnalysis.BDeSS03.section_2_weight_summable := @CliffordAnalysis.BDeSS03.section_2_weight_summable
+
+theorem BDeSS03.section_2_weight_pos : type_of% @CliffordAnalysis.BDeSS03.section_2_weight_pos := @CliffordAnalysis.BDeSS03.section_2_weight_pos
+
+theorem BDeSS03.equation_1 : type_of% @CliffordAnalysis.BDeSS03.equation_1 := @CliffordAnalysis.BDeSS03.equation_1
+
+theorem BDeSS03.equation_2 : type_of% @CliffordAnalysis.BDeSS03.equation_2 := @CliffordAnalysis.BDeSS03.equation_2
+
+theorem BDeSS03.section_2_basis : type_of% @CliffordAnalysis.BDeSS03.section_2_basis := @CliffordAnalysis.BDeSS03.section_2_basis
+
+theorem BDeSS03.equation_3 : type_of% @CliffordAnalysis.BDeSS03.equation_3 := @CliffordAnalysis.BDeSS03.equation_3
+
+theorem BDeSS03.section_2_parseval : type_of% @CliffordAnalysis.BDeSS03.section_2_parseval := @CliffordAnalysis.BDeSS03.section_2_parseval
+
+theorem BDeSS03.section_2_convolution : type_of% @CliffordAnalysis.BDeSS03.section_2_convolution := @CliffordAnalysis.BDeSS03.section_2_convolution
+
+theorem BDeSS03.section_2_filter : type_of% @CliffordAnalysis.BDeSS03.section_2_filter := @CliffordAnalysis.BDeSS03.section_2_filter
+
+theorem BDeSS03.section_2_filter_derivative : type_of% @CliffordAnalysis.BDeSS03.section_2_filter_derivative := @CliffordAnalysis.BDeSS03.section_2_filter_derivative
+
+theorem BDeSS03.section_2_pattern : type_of% @CliffordAnalysis.BDeSS03.section_2_pattern := @CliffordAnalysis.BDeSS03.section_2_pattern
+
+theorem BDeSS03.section_2_pattern_window : type_of% @CliffordAnalysis.BDeSS03.section_2_pattern_window := @CliffordAnalysis.BDeSS03.section_2_pattern_window
+
+theorem BDeSS03.section_2_pattern_windows : type_of% @CliffordAnalysis.BDeSS03.section_2_pattern_windows := @CliffordAnalysis.BDeSS03.section_2_pattern_windows
+
+theorem BDeSS03.section_3_window_separable : type_of% @CliffordAnalysis.BDeSS03.section_3_window_separable := @CliffordAnalysis.BDeSS03.section_3_window_separable
+
+theorem BDeSS03.section_3_poly_separable : type_of% @CliffordAnalysis.BDeSS03.section_3_poly_separable := @CliffordAnalysis.BDeSS03.section_3_poly_separable
+
+theorem BDeSS03.section_3_orthonormal : type_of% @CliffordAnalysis.BDeSS03.section_3_orthonormal := @CliffordAnalysis.BDeSS03.section_3_orthonormal
+
+theorem BDeSS03.section_3_local_decomposition : type_of% @CliffordAnalysis.BDeSS03.section_3_local_decomposition := @CliffordAnalysis.BDeSS03.section_3_local_decomposition
+
+theorem BDeSS03.section_3_parseval : type_of% @CliffordAnalysis.BDeSS03.section_3_parseval := @CliffordAnalysis.BDeSS03.section_3_parseval
+
+theorem BDeSS03.section_3_weight : type_of% @CliffordAnalysis.BDeSS03.section_3_weight := @CliffordAnalysis.BDeSS03.section_3_weight
+
+theorem BDeSS03.section_3_weight_pos : type_of% @CliffordAnalysis.BDeSS03.section_3_weight_pos := @CliffordAnalysis.BDeSS03.section_3_weight_pos
+
+theorem BDeSS03.section_3_pattern : type_of% @CliffordAnalysis.BDeSS03.section_3_pattern := @CliffordAnalysis.BDeSS03.section_3_pattern
+
+theorem BDeSS03.section_3_decomposition : type_of% @CliffordAnalysis.BDeSS03.section_3_decomposition := @CliffordAnalysis.BDeSS03.section_3_decomposition
+
+theorem BDeSS03.section_3_decomposition_l2 : type_of% @CliffordAnalysis.BDeSS03.section_3_decomposition_l2 := @CliffordAnalysis.BDeSS03.section_3_decomposition_l2
+
+theorem BDeSS03.section_3_convolution : type_of% @CliffordAnalysis.BDeSS03.section_3_convolution := @CliffordAnalysis.BDeSS03.section_3_convolution
+
+theorem BDeSS03.section_3_filter : type_of% @CliffordAnalysis.BDeSS03.section_3_filter := @CliffordAnalysis.BDeSS03.section_3_filter
+
+theorem BDeSS03.section_3_filter_derivative : type_of% @CliffordAnalysis.BDeSS03.section_3_filter_derivative := @CliffordAnalysis.BDeSS03.section_3_filter_derivative
+
+theorem BDeSS03.section_3_directional : type_of% @CliffordAnalysis.BDeSS03.section_3_directional := @CliffordAnalysis.BDeSS03.section_3_directional
+
+theorem BDeSS03.section_3_generating_term : type_of% @CliffordAnalysis.BDeSS03.section_3_generating_term := @CliffordAnalysis.BDeSS03.section_3_generating_term
+
+theorem BDeSS03.section_3_generating_term_filter : type_of% @CliffordAnalysis.BDeSS03.section_3_generating_term_filter := @CliffordAnalysis.BDeSS03.section_3_generating_term_filter
+
+theorem BDeSS03.section_3_filter_from_generating_term : type_of% @CliffordAnalysis.BDeSS03.section_3_filter_from_generating_term := @CliffordAnalysis.BDeSS03.section_3_filter_from_generating_term
+
+theorem BDeSS03.section_3_generating : type_of% @CliffordAnalysis.BDeSS03.section_3_generating := @CliffordAnalysis.BDeSS03.section_3_generating
+
+theorem BDeSS03.section_3_filter_from_generating : type_of% @CliffordAnalysis.BDeSS03.section_3_filter_from_generating := @CliffordAnalysis.BDeSS03.section_3_filter_from_generating
+
+theorem BDeSS03.section_3_coefficient_from_generating : type_of% @CliffordAnalysis.BDeSS03.section_3_coefficient_from_generating := @CliffordAnalysis.BDeSS03.section_3_coefficient_from_generating
+
+theorem BDeSS03.section_3_coefficient_generating : type_of% @CliffordAnalysis.BDeSS03.section_3_coefficient_generating := @CliffordAnalysis.BDeSS03.section_3_coefficient_generating
+
+theorem BDeSS03.section_3_coefficient_generating_coefficients : type_of% @CliffordAnalysis.BDeSS03.section_3_coefficient_generating_coefficients := @CliffordAnalysis.BDeSS03.section_3_coefficient_generating_coefficients
+
+theorem BDeSS03.section_4_relations : type_of% @CliffordAnalysis.BDeSS03.section_4_relations := @CliffordAnalysis.BDeSS03.section_4_relations
+
+theorem BDeSS03.section_4_conjugation : type_of% @CliffordAnalysis.BDeSS03.section_4_conjugation := @CliffordAnalysis.BDeSS03.section_4_conjugation
+
+theorem BDeSS03.section_4_product : type_of% @CliffordAnalysis.BDeSS03.section_4_product := @CliffordAnalysis.BDeSS03.section_4_product
+
+theorem BDeSS03.section_4_square : type_of% @CliffordAnalysis.BDeSS03.section_4_square := @CliffordAnalysis.BDeSS03.section_4_square
+
+theorem BDeSS03.section_4_laplace : type_of% @CliffordAnalysis.BDeSS03.section_4_laplace := @CliffordAnalysis.BDeSS03.section_4_laplace
+
+theorem BDeSS03.section_4_left_harmonic : type_of% @CliffordAnalysis.BDeSS03.section_4_left_harmonic := @CliffordAnalysis.BDeSS03.section_4_left_harmonic
+
+theorem BDeSS03.section_4_right_harmonic : type_of% @CliffordAnalysis.BDeSS03.section_4_right_harmonic := @CliffordAnalysis.BDeSS03.section_4_right_harmonic
+
+theorem BDeSS03.section_5_fischer_zonal : type_of% @CliffordAnalysis.BDeSS03.section_5_fischer_zonal := @CliffordAnalysis.BDeSS03.section_5_fischer_zonal
+
+theorem BDeSS03.section_5_zonal_homogeneous_left : type_of% @CliffordAnalysis.BDeSS03.section_5_zonal_homogeneous_left := @CliffordAnalysis.BDeSS03.section_5_zonal_homogeneous_left
+
+theorem BDeSS03.section_5_zonal_homogeneous_right : type_of% @CliffordAnalysis.BDeSS03.section_5_zonal_homogeneous_right := @CliffordAnalysis.BDeSS03.section_5_zonal_homogeneous_right
+
+theorem BDeSS03.section_5_zonal_left_monogenic : type_of% @CliffordAnalysis.BDeSS03.section_5_zonal_left_monogenic := @CliffordAnalysis.BDeSS03.section_5_zonal_left_monogenic
+
+theorem BDeSS03.section_5_zonal_right_monogenic : type_of% @CliffordAnalysis.BDeSS03.section_5_zonal_right_monogenic := @CliffordAnalysis.BDeSS03.section_5_zonal_right_monogenic
+
+theorem BDeSS03.section_5_zonal_form : type_of% @CliffordAnalysis.BDeSS03.section_5_zonal_form := @CliffordAnalysis.BDeSS03.section_5_zonal_form
+
+theorem BDeSS03.section_5_B_even : type_of% @CliffordAnalysis.BDeSS03.section_5_B_even := @CliffordAnalysis.BDeSS03.section_5_B_even
+
+theorem BDeSS03.section_5_B_odd : type_of% @CliffordAnalysis.BDeSS03.section_5_B_odd := @CliffordAnalysis.BDeSS03.section_5_B_odd
+
+theorem BDeSS03.section_5_zonal_closed_form : type_of% @CliffordAnalysis.BDeSS03.section_5_zonal_closed_form := @CliffordAnalysis.BDeSS03.section_5_zonal_closed_form
+
+theorem BDeSS03.section_5_zonal_zero : type_of% @CliffordAnalysis.BDeSS03.section_5_zonal_zero := @CliffordAnalysis.BDeSS03.section_5_zonal_zero
+
+theorem BDeSS03.section_5_wedge : type_of% @CliffordAnalysis.BDeSS03.section_5_wedge := @CliffordAnalysis.BDeSS03.section_5_wedge
+
+theorem BDeSS03.proposition_printed : type_of% @CliffordAnalysis.BDeSS03.proposition_printed := @CliffordAnalysis.BDeSS03.proposition_printed
+
+theorem BDeSS03.proposition : type_of% @CliffordAnalysis.BDeSS03.proposition := @CliffordAnalysis.BDeSS03.proposition
+
+theorem BDeSS03.proposition_clifford : type_of% @CliffordAnalysis.BDeSS03.proposition_clifford := @CliffordAnalysis.BDeSS03.proposition_clifford
+
+theorem BDeSS03.section_5_fourier_x_gaussian : type_of% @CliffordAnalysis.BDeSS03.section_5_fourier_x_gaussian := @CliffordAnalysis.BDeSS03.section_5_fourier_x_gaussian
+
+theorem BDeSS03.section_5_fourier_harmonic_gaussian : type_of% @CliffordAnalysis.BDeSS03.section_5_fourier_harmonic_gaussian := @CliffordAnalysis.BDeSS03.section_5_fourier_harmonic_gaussian
+
+theorem BDeSS03.section_5_diffOp_gaussian_eq_fourier : type_of% @CliffordAnalysis.BDeSS03.section_5_diffOp_gaussian_eq_fourier := @CliffordAnalysis.BDeSS03.section_5_diffOp_gaussian_eq_fourier
+
+theorem BDeSS03.section_5_legendre_eq_gegenbauer : type_of% @CliffordAnalysis.BDeSS03.section_5_legendre_eq_gegenbauer := @CliffordAnalysis.BDeSS03.section_5_legendre_eq_gegenbauer
+
+theorem BDeSS03.section_5_gegenbauer_neg : type_of% @CliffordAnalysis.BDeSS03.section_5_gegenbauer_neg := @CliffordAnalysis.BDeSS03.section_5_gegenbauer_neg
+
+theorem BDeSS03.section_5_fourier_last_printed : type_of% @CliffordAnalysis.BDeSS03.section_5_fourier_last_printed := @CliffordAnalysis.BDeSS03.section_5_fourier_last_printed
+
+theorem BDeSS03.section_5_fourier_last : type_of% @CliffordAnalysis.BDeSS03.section_5_fourier_last := @CliffordAnalysis.BDeSS03.section_5_fourier_last
+
+theorem BDeSS03.equation_4 : type_of% @CliffordAnalysis.BDeSS03.equation_4 := @CliffordAnalysis.BDeSS03.equation_4
+
+theorem BDeSS03.equation_4_right : type_of% @CliffordAnalysis.BDeSS03.equation_4_right := @CliffordAnalysis.BDeSS03.equation_4_right
+
+theorem BDeSS03.section_5_combined_printed : type_of% @CliffordAnalysis.BDeSS03.section_5_combined_printed := @CliffordAnalysis.BDeSS03.section_5_combined_printed
+
+theorem BDeSS03.section_5_combined : type_of% @CliffordAnalysis.BDeSS03.section_5_combined := @CliffordAnalysis.BDeSS03.section_5_combined
+
+theorem BDeSS03.section_5_hermite_def : type_of% @CliffordAnalysis.BDeSS03.section_5_hermite_def := @CliffordAnalysis.BDeSS03.section_5_hermite_def
+
+theorem BDeSS03.section_5_hermite_degree : type_of% @CliffordAnalysis.BDeSS03.section_5_hermite_degree := @CliffordAnalysis.BDeSS03.section_5_hermite_degree
+
+theorem BDeSS03.section_5_hermite_even : type_of% @CliffordAnalysis.BDeSS03.section_5_hermite_even := @CliffordAnalysis.BDeSS03.section_5_hermite_even
+
+theorem BDeSS03.section_5_hermite_odd : type_of% @CliffordAnalysis.BDeSS03.section_5_hermite_odd := @CliffordAnalysis.BDeSS03.section_5_hermite_odd
+
+theorem BDeSS03.section_5_hermite_right : type_of% @CliffordAnalysis.BDeSS03.section_5_hermite_right := @CliffordAnalysis.BDeSS03.section_5_hermite_right
+
+theorem BDeSS03.section_5_decomposition_printed : type_of% @CliffordAnalysis.BDeSS03.section_5_decomposition_printed := @CliffordAnalysis.BDeSS03.section_5_decomposition_printed
+
+theorem BDeSS03.section_5_decomposition : type_of% @CliffordAnalysis.BDeSS03.section_5_decomposition := @CliffordAnalysis.BDeSS03.section_5_decomposition
+
+theorem BDeSS03.section_5_decomposition_sigma_first : type_of% @CliffordAnalysis.BDeSS03.section_5_decomposition_sigma_first := @CliffordAnalysis.BDeSS03.section_5_decomposition_sigma_first
+
+theorem BDeSS03.section_5_gaussian_sigma : type_of% @CliffordAnalysis.BDeSS03.section_5_gaussian_sigma := @CliffordAnalysis.BDeSS03.section_5_gaussian_sigma
+
+theorem BDeSS03.section_5_decomposition_sigma_printed : type_of% @CliffordAnalysis.BDeSS03.section_5_decomposition_sigma_printed := @CliffordAnalysis.BDeSS03.section_5_decomposition_sigma_printed
+
+theorem BDeSS03.section_5_decomposition_sigma : type_of% @CliffordAnalysis.BDeSS03.section_5_decomposition_sigma := @CliffordAnalysis.BDeSS03.section_5_decomposition_sigma
+
+theorem BDeSS03.section_5_directional_eq_generatingTerm : type_of% @CliffordAnalysis.BDeSS03.section_5_directional_eq_generatingTerm := @CliffordAnalysis.BDeSS03.section_5_directional_eq_generatingTerm
+
+theorem BDeSS03.section_5_filter_eq_generatingTerm : type_of% @CliffordAnalysis.BDeSS03.section_5_filter_eq_generatingTerm := @CliffordAnalysis.BDeSS03.section_5_filter_eq_generatingTerm
+
+theorem BDeSS03.section_5_final_printed : type_of% @CliffordAnalysis.BDeSS03.section_5_final_printed := @CliffordAnalysis.BDeSS03.section_5_final_printed
+
+theorem BDeSS03.section_5_final : type_of% @CliffordAnalysis.BDeSS03.section_5_final := @CliffordAnalysis.BDeSS03.section_5_final
+
+theorem BDeSS03.section_5_zonal_polynomial : type_of% @CliffordAnalysis.BDeSS03.section_5_zonal_polynomial := @CliffordAnalysis.BDeSS03.section_5_zonal_polynomial
+
+theorem BDeSS03.equation_4_zonal : type_of% @CliffordAnalysis.BDeSS03.equation_4_zonal := @CliffordAnalysis.BDeSS03.equation_4_zonal
+
+theorem BDeSS03.equation_4_right_zonal : type_of% @CliffordAnalysis.BDeSS03.equation_4_right_zonal := @CliffordAnalysis.BDeSS03.equation_4_right_zonal
+
+theorem BDeSS03.section_5_combined_zonal : type_of% @CliffordAnalysis.BDeSS03.section_5_combined_zonal := @CliffordAnalysis.BDeSS03.section_5_combined_zonal
+
+theorem BDeSS03.section_5_decomposition_zonal : type_of% @CliffordAnalysis.BDeSS03.section_5_decomposition_zonal := @CliffordAnalysis.BDeSS03.section_5_decomposition_zonal
+
+theorem BDeSS03.section_5_decomposition_sigma_zonal : type_of% @CliffordAnalysis.BDeSS03.section_5_decomposition_sigma_zonal := @CliffordAnalysis.BDeSS03.section_5_decomposition_sigma_zonal
+
+theorem BDeSS03.section_5_final_zonal : type_of% @CliffordAnalysis.BDeSS03.section_5_final_zonal := @CliffordAnalysis.BDeSS03.section_5_final_zonal
+
+theorem BDeSS03.equation_5 : type_of% @CliffordAnalysis.BDeSS03.equation_5 := @CliffordAnalysis.BDeSS03.equation_5
+
+theorem BDeSS03.section_6_radialHermite_rodrigues : type_of% @CliffordAnalysis.BDeSS03.section_6_radialHermite_rodrigues := @CliffordAnalysis.BDeSS03.section_6_radialHermite_rodrigues
+
+theorem BDeSS03.section_6_radialHermite_orthogonality : type_of% @CliffordAnalysis.BDeSS03.section_6_radialHermite_orthogonality := @CliffordAnalysis.BDeSS03.section_6_radialHermite_orthogonality
+
+theorem BDeSS03.section_6_gamma_even : type_of% @CliffordAnalysis.BDeSS03.section_6_gamma_even := @CliffordAnalysis.BDeSS03.section_6_gamma_even
+
+theorem BDeSS03.section_6_gamma_odd : type_of% @CliffordAnalysis.BDeSS03.section_6_gamma_odd := @CliffordAnalysis.BDeSS03.section_6_gamma_odd
+
+theorem BDeSS03.equation_6_printed : type_of% @CliffordAnalysis.BDeSS03.equation_6_printed := @CliffordAnalysis.BDeSS03.equation_6_printed
+
+theorem BDeSS03.equation_6_coefficients : type_of% @CliffordAnalysis.BDeSS03.equation_6_coefficients := @CliffordAnalysis.BDeSS03.equation_6_coefficients
+
+theorem BDeSS03.equation_6 : type_of% @CliffordAnalysis.BDeSS03.equation_6 := @CliffordAnalysis.BDeSS03.equation_6
+
+theorem BDeSS03.section_6_coefficients_eq : type_of% @CliffordAnalysis.BDeSS03.section_6_coefficients_eq := @CliffordAnalysis.BDeSS03.section_6_coefficients_eq
+
+theorem BDeSS03.section_6_coefficients_even : type_of% @CliffordAnalysis.BDeSS03.section_6_coefficients_even := @CliffordAnalysis.BDeSS03.section_6_coefficients_even
+
+theorem BDeSS03.section_6_coefficients_odd : type_of% @CliffordAnalysis.BDeSS03.section_6_coefficients_odd := @CliffordAnalysis.BDeSS03.section_6_coefficients_odd
+
+theorem BDeSS03.section_6_pattern_eq : type_of% @CliffordAnalysis.BDeSS03.section_6_pattern_eq := @CliffordAnalysis.BDeSS03.section_6_pattern_eq
+
+theorem BDeSS03.equation_10_printed : type_of% @CliffordAnalysis.BDeSS03.equation_10_printed := @CliffordAnalysis.BDeSS03.equation_10_printed
+
+theorem BDeSS03.equation_10 : type_of% @CliffordAnalysis.BDeSS03.equation_10 := @CliffordAnalysis.BDeSS03.equation_10
+
+theorem BDeSS03.section_6_filter_eq : type_of% @CliffordAnalysis.BDeSS03.section_6_filter_eq := @CliffordAnalysis.BDeSS03.section_6_filter_eq
+
+theorem BDeSS03.section_6_filter_eq_derivative : type_of% @CliffordAnalysis.BDeSS03.section_6_filter_eq_derivative := @CliffordAnalysis.BDeSS03.section_6_filter_eq_derivative
+
+theorem BDeSS03.section_6_coefficients_eq_convolution : type_of% @CliffordAnalysis.BDeSS03.section_6_coefficients_eq_convolution := @CliffordAnalysis.BDeSS03.section_6_coefficients_eq_convolution
+
+theorem BDeSS03.section_6_filter_fourier : type_of% @CliffordAnalysis.BDeSS03.section_6_filter_fourier := @CliffordAnalysis.BDeSS03.section_6_filter_fourier
+
+theorem BDeSS03.section_7_gamma_even : type_of% @CliffordAnalysis.BDeSS03.section_7_gamma_even := @CliffordAnalysis.BDeSS03.section_7_gamma_even
+
+theorem BDeSS03.section_7_gamma_odd : type_of% @CliffordAnalysis.BDeSS03.section_7_gamma_odd := @CliffordAnalysis.BDeSS03.section_7_gamma_odd
+
+theorem BDeSS03.section_7_genHermite_orthogonality : type_of% @CliffordAnalysis.BDeSS03.section_7_genHermite_orthogonality := @CliffordAnalysis.BDeSS03.section_7_genHermite_orthogonality
+
+theorem BDeSS03.section_7_genCoefficients_eq : type_of% @CliffordAnalysis.BDeSS03.section_7_genCoefficients_eq := @CliffordAnalysis.BDeSS03.section_7_genCoefficients_eq
+
+theorem BDeSS03.section_7_genFilter_eq : type_of% @CliffordAnalysis.BDeSS03.section_7_genFilter_eq := @CliffordAnalysis.BDeSS03.section_7_genFilter_eq
+
+theorem BDeSS03.section_7_genFilter_eq_derivative : type_of% @CliffordAnalysis.BDeSS03.section_7_genFilter_eq_derivative := @CliffordAnalysis.BDeSS03.section_7_genFilter_eq_derivative
+
+theorem BDeSS03.section_7_genFilter_zero : type_of% @CliffordAnalysis.BDeSS03.section_7_genFilter_zero := @CliffordAnalysis.BDeSS03.section_7_genFilter_zero
+
+theorem BDeSS03.section_7_genCoefficients_eq_convolution : type_of% @CliffordAnalysis.BDeSS03.section_7_genCoefficients_eq_convolution := @CliffordAnalysis.BDeSS03.section_7_genCoefficients_eq_convolution
+
+theorem BDeSS03.section_7_genFilter_fourier : type_of% @CliffordAnalysis.BDeSS03.section_7_genFilter_fourier := @CliffordAnalysis.BDeSS03.section_7_genFilter_fourier
+
+theorem BDeSS03.section_7_genDecomposition_printed : type_of% @CliffordAnalysis.BDeSS03.section_7_genDecomposition_printed := @CliffordAnalysis.BDeSS03.section_7_genDecomposition_printed
+
+theorem BDeSS03.section_7_genDecomposition_coefficients : type_of% @CliffordAnalysis.BDeSS03.section_7_genDecomposition_coefficients := @CliffordAnalysis.BDeSS03.section_7_genDecomposition_coefficients
+
+theorem BDeSS03.section_8_wavelet_eq : type_of% @CliffordAnalysis.BDeSS03.section_8_wavelet_eq := @CliffordAnalysis.BDeSS03.section_8_wavelet_eq
+
+theorem BDeSS03.equation_7 : type_of% @CliffordAnalysis.BDeSS03.equation_7 := @CliffordAnalysis.BDeSS03.equation_7
+
+theorem BDeSS03.section_8_admissibility_finite : type_of% @CliffordAnalysis.BDeSS03.section_8_admissibility_finite := @CliffordAnalysis.BDeSS03.section_8_admissibility_finite
+
+theorem BDeSS03.section_8_admissibility_eq : type_of% @CliffordAnalysis.BDeSS03.section_8_admissibility_eq := @CliffordAnalysis.BDeSS03.section_8_admissibility_eq
+
+theorem BDeSS03.section_8_coefficients_eq_exp : type_of% @CliffordAnalysis.BDeSS03.section_8_coefficients_eq_exp := @CliffordAnalysis.BDeSS03.section_8_coefficients_eq_exp
+
+theorem BDeSS03.equation_9 : type_of% @CliffordAnalysis.BDeSS03.equation_9 := @CliffordAnalysis.BDeSS03.equation_9
+
+theorem BDeSS03.section_8_connection : type_of% @CliffordAnalysis.BDeSS03.section_8_connection := @CliffordAnalysis.BDeSS03.section_8_connection
+
+theorem BDeSS03.section_8_genWavelet_eq : type_of% @CliffordAnalysis.BDeSS03.section_8_genWavelet_eq := @CliffordAnalysis.BDeSS03.section_8_genWavelet_eq
+
+theorem BDeSS03.equation_8 : type_of% @CliffordAnalysis.BDeSS03.equation_8 := @CliffordAnalysis.BDeSS03.equation_8
+
+theorem BDeSS03.section_9_filter_D1 : type_of% @CliffordAnalysis.BDeSS03.section_9_filter_D1 := @CliffordAnalysis.BDeSS03.section_9_filter_D1
+
+theorem BDeSS03.section_9_coefficient_L1 : type_of% @CliffordAnalysis.BDeSS03.section_9_coefficient_L1 := @CliffordAnalysis.BDeSS03.section_9_coefficient_L1
+
+theorem BDeSS03.section_9_infinite_rod : type_of% @CliffordAnalysis.BDeSS03.section_9_infinite_rod := @CliffordAnalysis.BDeSS03.section_9_infinite_rod
+
+theorem BDeSS03.section_9_infinite_rod_decay : type_of% @CliffordAnalysis.BDeSS03.section_9_infinite_rod_decay := @CliffordAnalysis.BDeSS03.section_9_infinite_rod_decay
+
+theorem BDeSS03.section_9_infinite_rod_axis : type_of% @CliffordAnalysis.BDeSS03.section_9_infinite_rod_axis := @CliffordAnalysis.BDeSS03.section_9_infinite_rod_axis
+
+theorem BDeSS03.section_9_thin_plate : type_of% @CliffordAnalysis.BDeSS03.section_9_thin_plate := @CliffordAnalysis.BDeSS03.section_9_thin_plate
+
+theorem BDeSS03.section_9_thin_plate_plane : type_of% @CliffordAnalysis.BDeSS03.section_9_thin_plate_plane := @CliffordAnalysis.BDeSS03.section_9_thin_plate_plane
+
+theorem BDeSS03.section_9_thin_plate_decay : type_of% @CliffordAnalysis.BDeSS03.section_9_thin_plate_decay := @CliffordAnalysis.BDeSS03.section_9_thin_plate_decay
+
+theorem BDeSS03.section_9_erf_def : type_of% @CliffordAnalysis.BDeSS03.section_9_erf_def := @CliffordAnalysis.BDeSS03.section_9_erf_def
+
+theorem BDeSS03.section_9_semi_infinite_rod : type_of% @CliffordAnalysis.BDeSS03.section_9_semi_infinite_rod := @CliffordAnalysis.BDeSS03.section_9_semi_infinite_rod
+
+theorem BDeSS03.section_9_semi_infinite_rod_axis : type_of% @CliffordAnalysis.BDeSS03.section_9_semi_infinite_rod_axis := @CliffordAnalysis.BDeSS03.section_9_semi_infinite_rod_axis
+
+theorem BDeSS03.section_9_semi_infinite_rod_extreme : type_of% @CliffordAnalysis.BDeSS03.section_9_semi_infinite_rod_extreme := @CliffordAnalysis.BDeSS03.section_9_semi_infinite_rod_extreme
+
+theorem BDeSS03.section_9_semi_infinite_rod_atBot : type_of% @CliffordAnalysis.BDeSS03.section_9_semi_infinite_rod_atBot := @CliffordAnalysis.BDeSS03.section_9_semi_infinite_rod_atBot
+
+theorem BDeSS03.section_9_semi_infinite_rod_atTop : type_of% @CliffordAnalysis.BDeSS03.section_9_semi_infinite_rod_atTop := @CliffordAnalysis.BDeSS03.section_9_semi_infinite_rod_atTop
+
+theorem BDeSS03.section_9_semi_infinite_rod_atTop_e1 : type_of% @CliffordAnalysis.BDeSS03.section_9_semi_infinite_rod_atTop_e1 := @CliffordAnalysis.BDeSS03.section_9_semi_infinite_rod_atTop_e1
+
+theorem BDeSS03.section_9_finite_rod : type_of% @CliffordAnalysis.BDeSS03.section_9_finite_rod := @CliffordAnalysis.BDeSS03.section_9_finite_rod
+
+theorem BDeSS03.section_9_finite_rod_atTop : type_of% @CliffordAnalysis.BDeSS03.section_9_finite_rod_atTop := @CliffordAnalysis.BDeSS03.section_9_finite_rod_atTop
+
+theorem BDeSS03.section_9_finite_rod_atBot : type_of% @CliffordAnalysis.BDeSS03.section_9_finite_rod_atBot := @CliffordAnalysis.BDeSS03.section_9_finite_rod_atBot
+
+theorem BDeSS03.section_9_finite_rod_axis : type_of% @CliffordAnalysis.BDeSS03.section_9_finite_rod_axis := @CliffordAnalysis.BDeSS03.section_9_finite_rod_axis
+
+theorem BDeSS03.section_9_finite_rod_extrema_printed : type_of% @CliffordAnalysis.BDeSS03.section_9_finite_rod_extrema_printed := @CliffordAnalysis.BDeSS03.section_9_finite_rod_extrema_printed
+
+theorem BDeSS03.section_9_finite_rod_extrema : type_of% @CliffordAnalysis.BDeSS03.section_9_finite_rod_extrema := @CliffordAnalysis.BDeSS03.section_9_finite_rod_extrema
+
+theorem BDeSS03.section_9_finite_rod_root : type_of% @CliffordAnalysis.BDeSS03.section_9_finite_rod_root := @CliffordAnalysis.BDeSS03.section_9_finite_rod_root
+
+theorem BDeSS03.section_9_finite_rod_max_near : type_of% @CliffordAnalysis.BDeSS03.section_9_finite_rod_max_near := @CliffordAnalysis.BDeSS03.section_9_finite_rod_max_near
 
 theorem BDeSS05.section_2_relations : type_of% @CliffordAnalysis.BDeSS05.section_2_relations := @CliffordAnalysis.BDeSS05.section_2_relations
 
@@ -708,6 +3968,1144 @@ theorem BDeSS05.section_6_phi_1_clifford : type_of% @CliffordAnalysis.BDeSS05.se
 theorem BDeSS05.section_6_phi_2_clifford : type_of% @CliffordAnalysis.BDeSS05.section_6_phi_2_clifford := @CliffordAnalysis.BDeSS05.section_6_phi_2_clifford
 
 theorem BDeSS05.section_6_recurrence_clifford : type_of% @CliffordAnalysis.BDeSS05.section_6_recurrence_clifford := @CliffordAnalysis.BDeSS05.section_6_recurrence_clifford
+
+theorem BDeSS05b.section_2_dot : type_of% @CliffordAnalysis.BDeSS05b.section_2_dot := @CliffordAnalysis.BDeSS05b.section_2_dot
+
+theorem BDeSS05b.section_2_wedge : type_of% @CliffordAnalysis.BDeSS05b.section_2_wedge := @CliffordAnalysis.BDeSS05b.section_2_wedge
+
+theorem BDeSS05b.section_2_sq : type_of% @CliffordAnalysis.BDeSS05b.section_2_sq := @CliffordAnalysis.BDeSS05b.section_2_sq
+
+theorem BDeSS05b.section_2_sq_operator : type_of% @CliffordAnalysis.BDeSS05b.section_2_sq_operator := @CliffordAnalysis.BDeSS05b.section_2_sq_operator
+
+theorem BDeSS05b.section_2_laplace : type_of% @CliffordAnalysis.BDeSS05b.section_2_laplace := @CliffordAnalysis.BDeSS05b.section_2_laplace
+
+theorem BDeSS05b.section_2_spherical : type_of% @CliffordAnalysis.BDeSS05b.section_2_spherical := @CliffordAnalysis.BDeSS05b.section_2_spherical
+
+theorem BDeSS05b.section_2_angular : type_of% @CliffordAnalysis.BDeSS05b.section_2_angular := @CliffordAnalysis.BDeSS05b.section_2_angular
+
+theorem BDeSS05b.section_2_dim : type_of% @CliffordAnalysis.BDeSS05b.section_2_dim := @CliffordAnalysis.BDeSS05b.section_2_dim
+
+theorem BDeSS05b.section_2_basis : type_of% @CliffordAnalysis.BDeSS05b.section_2_basis := @CliffordAnalysis.BDeSS05b.section_2_basis
+
+theorem BDeSS05b.section_2_basis_function : type_of% @CliffordAnalysis.BDeSS05b.section_2_basis_function := @CliffordAnalysis.BDeSS05b.section_2_basis_function
+
+theorem BDeSS05b.section_2_hermite : type_of% @CliffordAnalysis.BDeSS05b.section_2_hermite := @CliffordAnalysis.BDeSS05b.section_2_hermite
+
+theorem BDeSS05b.section_2_hermite_parity : type_of% @CliffordAnalysis.BDeSS05b.section_2_hermite_parity := @CliffordAnalysis.BDeSS05b.section_2_hermite_parity
+
+theorem BDeSS05b.equation_1 : type_of% @CliffordAnalysis.BDeSS05b.equation_1 := @CliffordAnalysis.BDeSS05b.equation_1
+
+theorem BDeSS05b.equation_2 : type_of% @CliffordAnalysis.BDeSS05b.equation_2 := @CliffordAnalysis.BDeSS05b.equation_2
+
+theorem BDeSS05b.equation_3 : type_of% @CliffordAnalysis.BDeSS05b.equation_3 := @CliffordAnalysis.BDeSS05b.equation_3
+
+theorem BDeSS05b.equation_4 : type_of% @CliffordAnalysis.BDeSS05b.equation_4 := @CliffordAnalysis.BDeSS05b.equation_4
+
+theorem BDeSS05b.equation_5 : type_of% @CliffordAnalysis.BDeSS05b.equation_5 := @CliffordAnalysis.BDeSS05b.equation_5
+
+theorem BDeSS05b.equation_5_series : type_of% @CliffordAnalysis.BDeSS05b.equation_5_series := @CliffordAnalysis.BDeSS05b.equation_5_series
+
+theorem BDeSS05b.section_3_oscillator_invariant : type_of% @CliffordAnalysis.BDeSS05b.section_3_oscillator_invariant := @CliffordAnalysis.BDeSS05b.section_3_oscillator_invariant
+
+theorem BDeSS05b.section_3_exp_invariant : type_of% @CliffordAnalysis.BDeSS05b.section_3_exp_invariant := @CliffordAnalysis.BDeSS05b.section_3_exp_invariant
+
+theorem BDeSS05b.section_3_fourier_eigen : type_of% @CliffordAnalysis.BDeSS05b.section_3_fourier_eigen := @CliffordAnalysis.BDeSS05b.section_3_fourier_eigen
+
+theorem BDeSS05b.section_3_oscillator_eigen : type_of% @CliffordAnalysis.BDeSS05b.section_3_oscillator_eigen := @CliffordAnalysis.BDeSS05b.section_3_oscillator_eigen
+
+theorem BDeSS05b.section_3_exp_eigen : type_of% @CliffordAnalysis.BDeSS05b.section_3_exp_eigen := @CliffordAnalysis.BDeSS05b.section_3_exp_eigen
+
+theorem BDeSS05b.section_3_series : type_of% @CliffordAnalysis.BDeSS05b.section_3_series := @CliffordAnalysis.BDeSS05b.section_3_series
+
+theorem BDeSS05b.section_4_oscillator : type_of% @CliffordAnalysis.BDeSS05b.section_4_oscillator := @CliffordAnalysis.BDeSS05b.section_4_oscillator
+
+theorem BDeSS05b.proposition_1_i : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_i := @CliffordAnalysis.BDeSS05b.proposition_1_i
+
+theorem BDeSS05b.proposition_1_i' : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_i' := @CliffordAnalysis.BDeSS05b.proposition_1_i'
+
+theorem BDeSS05b.proposition_1_ii : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_ii := @CliffordAnalysis.BDeSS05b.proposition_1_ii
+
+theorem BDeSS05b.proposition_1_ii' : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_ii' := @CliffordAnalysis.BDeSS05b.proposition_1_ii'
+
+theorem BDeSS05b.proposition_1_iii : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_iii := @CliffordAnalysis.BDeSS05b.proposition_1_iii
+
+theorem BDeSS05b.proposition_1_iv : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_iv := @CliffordAnalysis.BDeSS05b.proposition_1_iv
+
+theorem BDeSS05b.proposition_1_v_one : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_v_one := @CliffordAnalysis.BDeSS05b.proposition_1_v_one
+
+theorem BDeSS05b.proposition_1_v_two : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_v_two := @CliffordAnalysis.BDeSS05b.proposition_1_v_two
+
+theorem BDeSS05b.proposition_1_vi : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_vi := @CliffordAnalysis.BDeSS05b.proposition_1_vi
+
+theorem BDeSS05b.proposition_1_vii : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_vii := @CliffordAnalysis.BDeSS05b.proposition_1_vii
+
+theorem BDeSS05b.proposition_1_viii : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_viii := @CliffordAnalysis.BDeSS05b.proposition_1_viii
+
+theorem BDeSS05b.proposition_1_proof_gamma : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_proof_gamma := @CliffordAnalysis.BDeSS05b.proposition_1_proof_gamma
+
+theorem BDeSS05b.proposition_1_proof_laplacian : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_proof_laplacian := @CliffordAnalysis.BDeSS05b.proposition_1_proof_laplacian
+
+theorem BDeSS05b.proposition_1_proof_normSq : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_proof_normSq := @CliffordAnalysis.BDeSS05b.proposition_1_proof_normSq
+
+theorem BDeSS05b.proposition_1_proof_gamma_invariant : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_proof_gamma_invariant := @CliffordAnalysis.BDeSS05b.proposition_1_proof_gamma_invariant
+
+theorem BDeSS05b.proposition_1_proof_creation : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_proof_creation := @CliffordAnalysis.BDeSS05b.proposition_1_proof_creation
+
+theorem BDeSS05b.proposition_1_proof_annihilation : type_of% @CliffordAnalysis.BDeSS05b.proposition_1_proof_annihilation := @CliffordAnalysis.BDeSS05b.proposition_1_proof_annihilation
+
+theorem BDeSS05b.section_4_2_parity : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_parity := @CliffordAnalysis.BDeSS05b.section_4_2_parity
+
+theorem BDeSS05b.section_4_2_harmonic_average : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_harmonic_average := @CliffordAnalysis.BDeSS05b.section_4_2_harmonic_average
+
+theorem BDeSS05b.section_4_2_sum : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_sum := @CliffordAnalysis.BDeSS05b.section_4_2_sum
+
+theorem BDeSS05b.proposition_2_i_plus : type_of% @CliffordAnalysis.BDeSS05b.proposition_2_i_plus := @CliffordAnalysis.BDeSS05b.proposition_2_i_plus
+
+theorem BDeSS05b.proposition_2_i_minus : type_of% @CliffordAnalysis.BDeSS05b.proposition_2_i_minus := @CliffordAnalysis.BDeSS05b.proposition_2_i_minus
+
+theorem BDeSS05b.proposition_2_ii_plus : type_of% @CliffordAnalysis.BDeSS05b.proposition_2_ii_plus := @CliffordAnalysis.BDeSS05b.proposition_2_ii_plus
+
+theorem BDeSS05b.proposition_2_ii_minus : type_of% @CliffordAnalysis.BDeSS05b.proposition_2_ii_minus := @CliffordAnalysis.BDeSS05b.proposition_2_ii_minus
+
+theorem BDeSS05b.proposition_2_iii_plus : type_of% @CliffordAnalysis.BDeSS05b.proposition_2_iii_plus := @CliffordAnalysis.BDeSS05b.proposition_2_iii_plus
+
+theorem BDeSS05b.proposition_2_iii_minus : type_of% @CliffordAnalysis.BDeSS05b.proposition_2_iii_minus := @CliffordAnalysis.BDeSS05b.proposition_2_iii_minus
+
+theorem BDeSS05b.proposition_2_iii_plus_value : type_of% @CliffordAnalysis.BDeSS05b.proposition_2_iii_plus_value := @CliffordAnalysis.BDeSS05b.proposition_2_iii_plus_value
+
+theorem BDeSS05b.proposition_2_iii_minus_value : type_of% @CliffordAnalysis.BDeSS05b.proposition_2_iii_minus_value := @CliffordAnalysis.BDeSS05b.proposition_2_iii_minus_value
+
+theorem BDeSS05b.corollary_1_plus : type_of% @CliffordAnalysis.BDeSS05b.corollary_1_plus := @CliffordAnalysis.BDeSS05b.corollary_1_plus
+
+theorem BDeSS05b.corollary_1_minus : type_of% @CliffordAnalysis.BDeSS05b.corollary_1_minus := @CliffordAnalysis.BDeSS05b.corollary_1_minus
+
+theorem BDeSS05b.corollary_1_plus_series : type_of% @CliffordAnalysis.BDeSS05b.corollary_1_plus_series := @CliffordAnalysis.BDeSS05b.corollary_1_plus_series
+
+theorem BDeSS05b.corollary_1_minus_series : type_of% @CliffordAnalysis.BDeSS05b.corollary_1_minus_series := @CliffordAnalysis.BDeSS05b.corollary_1_minus_series
+
+theorem BDeSS05b.section_4_2_series_eq_plus : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_series_eq_plus := @CliffordAnalysis.BDeSS05b.section_4_2_series_eq_plus
+
+theorem BDeSS05b.section_4_2_series_eq_minus : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_series_eq_minus := @CliffordAnalysis.BDeSS05b.section_4_2_series_eq_minus
+
+theorem BDeSS05b.section_4_2_series_plus : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_series_plus := @CliffordAnalysis.BDeSS05b.section_4_2_series_plus
+
+theorem BDeSS05b.section_4_2_series_minus : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_series_minus := @CliffordAnalysis.BDeSS05b.section_4_2_series_minus
+
+theorem BDeSS05b.equation_6_plus : type_of% @CliffordAnalysis.BDeSS05b.equation_6_plus := @CliffordAnalysis.BDeSS05b.equation_6_plus
+
+theorem BDeSS05b.equation_6_minus : type_of% @CliffordAnalysis.BDeSS05b.equation_6_minus := @CliffordAnalysis.BDeSS05b.equation_6_minus
+
+theorem BDeSS05b.equation_6_series : type_of% @CliffordAnalysis.BDeSS05b.equation_6_series := @CliffordAnalysis.BDeSS05b.equation_6_series
+
+theorem BDeSS05b.section_4_2_commute : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_commute := @CliffordAnalysis.BDeSS05b.section_4_2_commute
+
+theorem BDeSS05b.section_4_2_integral_plus : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_integral_plus := @CliffordAnalysis.BDeSS05b.section_4_2_integral_plus
+
+theorem BDeSS05b.section_4_2_integral_minus : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_integral_minus := @CliffordAnalysis.BDeSS05b.section_4_2_integral_minus
+
+theorem BDeSS05b.section_4_2_invariance : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_invariance := @CliffordAnalysis.BDeSS05b.section_4_2_invariance
+
+theorem BDeSS05b.section_4_2_gamma_fourier : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_gamma_fourier := @CliffordAnalysis.BDeSS05b.section_4_2_gamma_fourier
+
+theorem BDeSS05b.section_4_2_euler_fourier : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_euler_fourier := @CliffordAnalysis.BDeSS05b.section_4_2_euler_fourier
+
+theorem BDeSS05b.section_4_2_gamma_euler : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_gamma_euler := @CliffordAnalysis.BDeSS05b.section_4_2_gamma_euler
+
+theorem BDeSS05b.section_4_2_gamma_invariant : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_gamma_invariant := @CliffordAnalysis.BDeSS05b.section_4_2_gamma_invariant
+
+theorem BDeSS05b.section_4_2_euler_invariant : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_euler_invariant := @CliffordAnalysis.BDeSS05b.section_4_2_euler_invariant
+
+theorem BDeSS05b.section_4_2_inverse_plus : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_inverse_plus := @CliffordAnalysis.BDeSS05b.section_4_2_inverse_plus
+
+theorem BDeSS05b.section_4_2_inverse_minus : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_inverse_minus := @CliffordAnalysis.BDeSS05b.section_4_2_inverse_minus
+
+theorem BDeSS05b.section_4_2_diagram : type_of% @CliffordAnalysis.BDeSS05b.section_4_2_diagram := @CliffordAnalysis.BDeSS05b.section_4_2_diagram
+
+theorem BDeSS05b.proposition_3_i : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_i := @CliffordAnalysis.BDeSS05b.proposition_3_i
+
+theorem BDeSS05b.proposition_3_ii : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_ii := @CliffordAnalysis.BDeSS05b.proposition_3_ii
+
+theorem BDeSS05b.proposition_3_iii : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_iii := @CliffordAnalysis.BDeSS05b.proposition_3_iii
+
+theorem BDeSS05b.proposition_3_iii_even : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_iii_even := @CliffordAnalysis.BDeSS05b.proposition_3_iii_even
+
+theorem BDeSS05b.proposition_3_iii_odd : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_iii_odd := @CliffordAnalysis.BDeSS05b.proposition_3_iii_odd
+
+theorem BDeSS05b.proposition_3_iv : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_iv := @CliffordAnalysis.BDeSS05b.proposition_3_iv
+
+theorem BDeSS05b.proposition_3_iv_even : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_iv_even := @CliffordAnalysis.BDeSS05b.proposition_3_iv_even
+
+theorem BDeSS05b.proposition_3_iv_odd : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_iv_odd := @CliffordAnalysis.BDeSS05b.proposition_3_iv_odd
+
+theorem BDeSS05b.proposition_3_v_pos_dirac : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_v_pos_dirac := @CliffordAnalysis.BDeSS05b.proposition_3_v_pos_dirac
+
+theorem BDeSS05b.proposition_3_v_dirac_pos : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_v_dirac_pos := @CliffordAnalysis.BDeSS05b.proposition_3_v_dirac_pos
+
+theorem BDeSS05b.proposition_3_proof_ii_fourier : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_proof_ii_fourier := @CliffordAnalysis.BDeSS05b.proposition_3_proof_ii_fourier
+
+theorem BDeSS05b.proposition_3_proof_ii_exp : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_proof_ii_exp := @CliffordAnalysis.BDeSS05b.proposition_3_proof_ii_exp
+
+theorem BDeSS05b.proposition_3_proof_ii_gamma : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_proof_ii_gamma := @CliffordAnalysis.BDeSS05b.proposition_3_proof_ii_gamma
+
+theorem BDeSS05b.proposition_3_proof_iii_fourier : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_proof_iii_fourier := @CliffordAnalysis.BDeSS05b.proposition_3_proof_iii_fourier
+
+theorem BDeSS05b.proposition_3_proof_iii_commute : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_proof_iii_commute := @CliffordAnalysis.BDeSS05b.proposition_3_proof_iii_commute
+
+theorem BDeSS05b.proposition_3_proof_iii_pow : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_proof_iii_pow := @CliffordAnalysis.BDeSS05b.proposition_3_proof_iii_pow
+
+theorem BDeSS05b.proposition_3_proof_exp : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_proof_exp := @CliffordAnalysis.BDeSS05b.proposition_3_proof_exp
+
+theorem BDeSS05b.proposition_3_proof_iv_fourier : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_proof_iv_fourier := @CliffordAnalysis.BDeSS05b.proposition_3_proof_iv_fourier
+
+theorem BDeSS05b.proposition_3_proof_iv_commute : type_of% @CliffordAnalysis.BDeSS05b.proposition_3_proof_iv_commute := @CliffordAnalysis.BDeSS05b.proposition_3_proof_iv_commute
+
+theorem BDeSS05b.section_5_radial : type_of% @CliffordAnalysis.BDeSS05b.section_5_radial := @CliffordAnalysis.BDeSS05b.section_5_radial
+
+theorem BDeSS05b.section_5_gamma_radial : type_of% @CliffordAnalysis.BDeSS05b.section_5_gamma_radial := @CliffordAnalysis.BDeSS05b.section_5_gamma_radial
+
+theorem BDeSS05b.proposition_4 : type_of% @CliffordAnalysis.BDeSS05b.proposition_4 := @CliffordAnalysis.BDeSS05b.proposition_4
+
+theorem BDeSS05b.proposition_4_delta : type_of% @CliffordAnalysis.BDeSS05b.proposition_4_delta := @CliffordAnalysis.BDeSS05b.proposition_4_delta
+
+theorem BDeSS05b.proposition_4_one : type_of% @CliffordAnalysis.BDeSS05b.proposition_4_one := @CliffordAnalysis.BDeSS05b.proposition_4_one
+
+theorem BDeSS06.section_2_dagger_mul : type_of% @CliffordAnalysis.BDeSS06.section_2_dagger_mul := @CliffordAnalysis.BDeSS06.section_2_dagger_mul
+
+theorem BDeSS06.section_2_dagger_basis : type_of% @CliffordAnalysis.BDeSS06.section_2_dagger_basis := @CliffordAnalysis.BDeSS06.section_2_dagger_basis
+
+theorem BDeSS06.section_2_dagger_generator : type_of% @CliffordAnalysis.BDeSS06.section_2_dagger_generator := @CliffordAnalysis.BDeSS06.section_2_dagger_generator
+
+theorem BDeSS06.section_2_inner : type_of% @CliffordAnalysis.BDeSS06.section_2_inner := @CliffordAnalysis.BDeSS06.section_2_inner
+
+theorem BDeSS06.section_2_norm : type_of% @CliffordAnalysis.BDeSS06.section_2_norm := @CliffordAnalysis.BDeSS06.section_2_norm
+
+theorem BDeSS06.section_2_norm_mul : type_of% @CliffordAnalysis.BDeSS06.section_2_norm_mul := @CliffordAnalysis.BDeSS06.section_2_norm_mul
+
+theorem BDeSS06.section_2_multivector : type_of% @CliffordAnalysis.BDeSS06.section_2_multivector := @CliffordAnalysis.BDeSS06.section_2_multivector
+
+theorem BDeSS06.section_2_pseudoscalar_sq : type_of% @CliffordAnalysis.BDeSS06.section_2_pseudoscalar_sq := @CliffordAnalysis.BDeSS06.section_2_pseudoscalar_sq
+
+theorem BDeSS06.section_2_pseudoscalar_commute : type_of% @CliffordAnalysis.BDeSS06.section_2_pseudoscalar_commute := @CliffordAnalysis.BDeSS06.section_2_pseudoscalar_commute
+
+theorem BDeSS06.section_2_product : type_of% @CliffordAnalysis.BDeSS06.section_2_product := @CliffordAnalysis.BDeSS06.section_2_product
+
+theorem BDeSS06.section_2_wedge : type_of% @CliffordAnalysis.BDeSS06.section_2_wedge := @CliffordAnalysis.BDeSS06.section_2_wedge
+
+theorem BDeSS06.section_2_sq : type_of% @CliffordAnalysis.BDeSS06.section_2_sq := @CliffordAnalysis.BDeSS06.section_2_sq
+
+theorem BDeSS06.section_2_laplace : type_of% @CliffordAnalysis.BDeSS06.section_2_laplace := @CliffordAnalysis.BDeSS06.section_2_laplace
+
+theorem BDeSS06.section_2_spherical : type_of% @CliffordAnalysis.BDeSS06.section_2_spherical := @CliffordAnalysis.BDeSS06.section_2_spherical
+
+theorem BDeSS06.section_2_angular : type_of% @CliffordAnalysis.BDeSS06.section_2_angular := @CliffordAnalysis.BDeSS06.section_2_angular
+
+theorem BDeSS06.section_3_fourier : type_of% @CliffordAnalysis.BDeSS06.section_3_fourier := @CliffordAnalysis.BDeSS06.section_3_fourier
+
+theorem BDeSS06.section_3_fourier_iterated : type_of% @CliffordAnalysis.BDeSS06.section_3_fourier_iterated := @CliffordAnalysis.BDeSS06.section_3_fourier_iterated
+
+theorem BDeSS06.section_3_exp : type_of% @CliffordAnalysis.BDeSS06.section_3_exp := @CliffordAnalysis.BDeSS06.section_3_exp
+
+theorem BDeSS06.section_3_harmonic_average : type_of% @CliffordAnalysis.BDeSS06.section_3_harmonic_average := @CliffordAnalysis.BDeSS06.section_3_harmonic_average
+
+theorem BDeSS06.section_3_operator : type_of% @CliffordAnalysis.BDeSS06.section_3_operator := @CliffordAnalysis.BDeSS06.section_3_operator
+
+theorem BDeSS06.section_3_integral : type_of% @CliffordAnalysis.BDeSS06.section_3_integral := @CliffordAnalysis.BDeSS06.section_3_integral
+
+theorem BDeSS06.section_3_normalization : type_of% @CliffordAnalysis.BDeSS06.section_3_normalization := @CliffordAnalysis.BDeSS06.section_3_normalization
+
+theorem BDeSS06.lemma_4_1_i : type_of% @CliffordAnalysis.BDeSS06.lemma_4_1_i := @CliffordAnalysis.BDeSS06.lemma_4_1_i
+
+theorem BDeSS06.lemma_4_1_ii : type_of% @CliffordAnalysis.BDeSS06.lemma_4_1_ii := @CliffordAnalysis.BDeSS06.lemma_4_1_ii
+
+theorem BDeSS06.lemma_4_1_iii : type_of% @CliffordAnalysis.BDeSS06.lemma_4_1_iii := @CliffordAnalysis.BDeSS06.lemma_4_1_iii
+
+theorem BDeSS06.section_4_1_gamma : type_of% @CliffordAnalysis.BDeSS06.section_4_1_gamma := @CliffordAnalysis.BDeSS06.section_4_1_gamma
+
+theorem BDeSS06.equation_1 : type_of% @CliffordAnalysis.BDeSS06.equation_1 := @CliffordAnalysis.BDeSS06.equation_1
+
+theorem BDeSS06.equation_2 : type_of% @CliffordAnalysis.BDeSS06.equation_2 := @CliffordAnalysis.BDeSS06.equation_2
+
+theorem BDeSS06.lemma_4_2 : type_of% @CliffordAnalysis.BDeSS06.lemma_4_2 := @CliffordAnalysis.BDeSS06.lemma_4_2
+
+theorem BDeSS06.lemma_4_2_polar : type_of% @CliffordAnalysis.BDeSS06.lemma_4_2_polar := @CliffordAnalysis.BDeSS06.lemma_4_2_polar
+
+theorem BDeSS06.lemma_4_2_printed : type_of% @CliffordAnalysis.BDeSS06.lemma_4_2_printed := @CliffordAnalysis.BDeSS06.lemma_4_2_printed
+
+theorem BDeSS06.remark_4_2_rotation : type_of% @CliffordAnalysis.BDeSS06.remark_4_2_rotation := @CliffordAnalysis.BDeSS06.remark_4_2_rotation
+
+theorem BDeSS06.section_4_1_kernel_rotated : type_of% @CliffordAnalysis.BDeSS06.section_4_1_kernel_rotated := @CliffordAnalysis.BDeSS06.section_4_1_kernel_rotated
+
+theorem BDeSS06.lemma_4_3 : type_of% @CliffordAnalysis.BDeSS06.lemma_4_3 := @CliffordAnalysis.BDeSS06.lemma_4_3
+
+theorem BDeSS06.section_4_1_kernel : type_of% @CliffordAnalysis.BDeSS06.section_4_1_kernel := @CliffordAnalysis.BDeSS06.section_4_1_kernel
+
+theorem BDeSS06.section_4_1_integral : type_of% @CliffordAnalysis.BDeSS06.section_4_1_integral := @CliffordAnalysis.BDeSS06.section_4_1_integral
+
+theorem BDeSS06.section_4_2_kernel : type_of% @CliffordAnalysis.BDeSS06.section_4_2_kernel := @CliffordAnalysis.BDeSS06.section_4_2_kernel
+
+theorem BDeSS06.remark_4_2_kernel_parabivector : type_of% @CliffordAnalysis.BDeSS06.remark_4_2_kernel_parabivector := @CliffordAnalysis.BDeSS06.remark_4_2_kernel_parabivector
+
+theorem BDeSS06.remark_4_2_cos_sin : type_of% @CliffordAnalysis.BDeSS06.remark_4_2_cos_sin := @CliffordAnalysis.BDeSS06.remark_4_2_cos_sin
+
+theorem BDeSS06.remark_4_2_coaxial : type_of% @CliffordAnalysis.BDeSS06.remark_4_2_coaxial := @CliffordAnalysis.BDeSS06.remark_4_2_coaxial
+
+theorem BDeSS06.remark_4_2_coaxial_plane : type_of% @CliffordAnalysis.BDeSS06.remark_4_2_coaxial_plane := @CliffordAnalysis.BDeSS06.remark_4_2_coaxial_plane
+
+theorem BDeSS06.theorem_5_1 : type_of% @CliffordAnalysis.BDeSS06.theorem_5_1 := @CliffordAnalysis.BDeSS06.theorem_5_1
+
+theorem BDeSS06.proposition_5_1_i : type_of% @CliffordAnalysis.BDeSS06.proposition_5_1_i := @CliffordAnalysis.BDeSS06.proposition_5_1_i
+
+theorem BDeSS06.proposition_5_1_ii : type_of% @CliffordAnalysis.BDeSS06.proposition_5_1_ii := @CliffordAnalysis.BDeSS06.proposition_5_1_ii
+
+theorem BDeSS06.proposition_5_1_iii : type_of% @CliffordAnalysis.BDeSS06.proposition_5_1_iii := @CliffordAnalysis.BDeSS06.proposition_5_1_iii
+
+theorem BDeSS06.proposition_5_1_iv : type_of% @CliffordAnalysis.BDeSS06.proposition_5_1_iv := @CliffordAnalysis.BDeSS06.proposition_5_1_iv
+
+theorem BDeSS06.proposition_5_1_v : type_of% @CliffordAnalysis.BDeSS06.proposition_5_1_v := @CliffordAnalysis.BDeSS06.proposition_5_1_v
+
+theorem BDeSS06.proposition_5_1_vi_parabivector : type_of% @CliffordAnalysis.BDeSS06.proposition_5_1_vi_parabivector := @CliffordAnalysis.BDeSS06.proposition_5_1_vi_parabivector
+
+theorem BDeSS06.proposition_5_1_vi_vector : type_of% @CliffordAnalysis.BDeSS06.proposition_5_1_vi_vector := @CliffordAnalysis.BDeSS06.proposition_5_1_vi_vector
+
+theorem BDeSS06.proposition_5_1_vi_convolution : type_of% @CliffordAnalysis.BDeSS06.proposition_5_1_vi_convolution := @CliffordAnalysis.BDeSS06.proposition_5_1_vi_convolution
+
+theorem BDeSS06.remark_5_1_ii : type_of% @CliffordAnalysis.BDeSS06.remark_5_1_ii := @CliffordAnalysis.BDeSS06.remark_5_1_ii
+
+theorem BDeSS06.remark_5_1_ii_not : type_of% @CliffordAnalysis.BDeSS06.remark_5_1_ii_not := @CliffordAnalysis.BDeSS06.remark_5_1_ii_not
+
+theorem BDeSS06.remark_5_1_iii_parabivector : type_of% @CliffordAnalysis.BDeSS06.remark_5_1_iii_parabivector := @CliffordAnalysis.BDeSS06.remark_5_1_iii_parabivector
+
+theorem BDeSS06.remark_5_1_iii_vector : type_of% @CliffordAnalysis.BDeSS06.remark_5_1_iii_vector := @CliffordAnalysis.BDeSS06.remark_5_1_iii_vector
+
+theorem BDeSS06.theorem_5_2 : type_of% @CliffordAnalysis.BDeSS06.theorem_5_2 := @CliffordAnalysis.BDeSS06.theorem_5_2
+
+theorem BDeSS06.equation_3 : type_of% @CliffordAnalysis.BDeSS06.equation_3 := @CliffordAnalysis.BDeSS06.equation_3
+
+theorem BDeSS06.theorem_5_2_seminorms_star : type_of% @CliffordAnalysis.BDeSS06.theorem_5_2_seminorms_star := @CliffordAnalysis.BDeSS06.theorem_5_2_seminorms_star
+
+theorem BDeSS06.theorem_5_2_seminorms_p : type_of% @CliffordAnalysis.BDeSS06.theorem_5_2_seminorms_p := @CliffordAnalysis.BDeSS06.theorem_5_2_seminorms_p
+
+theorem BDeSS06.corollary_5_1 : type_of% @CliffordAnalysis.BDeSS06.corollary_5_1 := @CliffordAnalysis.BDeSS06.corollary_5_1
+
+theorem BDeSS06.remark_5_1_continuous : type_of% @CliffordAnalysis.BDeSS06.remark_5_1_continuous := @CliffordAnalysis.BDeSS06.remark_5_1_continuous
+
+theorem BDeSS06.proposition_5_2 : type_of% @CliffordAnalysis.BDeSS06.proposition_5_2 := @CliffordAnalysis.BDeSS06.proposition_5_2
+
+theorem BDeSS06.proposition_5_3 : type_of% @CliffordAnalysis.BDeSS06.proposition_5_3 := @CliffordAnalysis.BDeSS06.proposition_5_3
+
+theorem BDeSS06.theorem_5_3 : type_of% @CliffordAnalysis.BDeSS06.theorem_5_3 := @CliffordAnalysis.BDeSS06.theorem_5_3
+
+theorem BDeSS06.lemma_5_1 : type_of% @CliffordAnalysis.BDeSS06.lemma_5_1 := @CliffordAnalysis.BDeSS06.lemma_5_1
+
+theorem BDeSS06.section_5_3_norm : type_of% @CliffordAnalysis.BDeSS06.section_5_3_norm := @CliffordAnalysis.BDeSS06.section_5_3_norm
+
+theorem BDeSS06.lemma_5_2 : type_of% @CliffordAnalysis.BDeSS06.lemma_5_2 := @CliffordAnalysis.BDeSS06.lemma_5_2
+
+theorem BDeSS06.section_5_3_extension_unique : type_of% @CliffordAnalysis.BDeSS06.section_5_3_extension_unique := @CliffordAnalysis.BDeSS06.section_5_3_extension_unique
+
+theorem BDeSS06.section_5_3_extension_limit : type_of% @CliffordAnalysis.BDeSS06.section_5_3_extension_limit := @CliffordAnalysis.BDeSS06.section_5_3_extension_limit
+
+theorem BDeSS06.proposition_5_4_i : type_of% @CliffordAnalysis.BDeSS06.proposition_5_4_i := @CliffordAnalysis.BDeSS06.proposition_5_4_i
+
+theorem BDeSS06.proposition_5_4_ii : type_of% @CliffordAnalysis.BDeSS06.proposition_5_4_ii := @CliffordAnalysis.BDeSS06.proposition_5_4_ii
+
+theorem BDeSS06.proposition_5_4_iii : type_of% @CliffordAnalysis.BDeSS06.proposition_5_4_iii := @CliffordAnalysis.BDeSS06.proposition_5_4_iii
+
+theorem BDeSS06.proposition_5_4_iv : type_of% @CliffordAnalysis.BDeSS06.proposition_5_4_iv := @CliffordAnalysis.BDeSS06.proposition_5_4_iv
+
+theorem BDeSS06.proposition_5_4_v : type_of% @CliffordAnalysis.BDeSS06.proposition_5_4_v := @CliffordAnalysis.BDeSS06.proposition_5_4_v
+
+theorem BDeSS06.theorem_5_4 : type_of% @CliffordAnalysis.BDeSS06.theorem_5_4 := @CliffordAnalysis.BDeSS06.theorem_5_4
+
+theorem BDeSS06.section_5_4_rotated : type_of% @CliffordAnalysis.BDeSS06.section_5_4_rotated := @CliffordAnalysis.BDeSS06.section_5_4_rotated
+
+theorem BDeSS06.equation_4_5 : type_of% @CliffordAnalysis.BDeSS06.equation_4_5 := @CliffordAnalysis.BDeSS06.equation_4_5
+
+theorem BDeSS06.remark_5_3_i : type_of% @CliffordAnalysis.BDeSS06.remark_5_3_i := @CliffordAnalysis.BDeSS06.remark_5_3_i
+
+theorem BDeSS06.remark_5_3_ii : type_of% @CliffordAnalysis.BDeSS06.remark_5_3_ii := @CliffordAnalysis.BDeSS06.remark_5_3_ii
+
+theorem BDeSS06.section_5_4_ebling : type_of% @CliffordAnalysis.BDeSS06.section_5_4_ebling := @CliffordAnalysis.BDeSS06.section_5_4_ebling
+
+theorem BDeSS06.section_5_5_fourier : type_of% @CliffordAnalysis.BDeSS06.section_5_5_fourier := @CliffordAnalysis.BDeSS06.section_5_5_fourier
+
+theorem BDeSS06.equation_6 : type_of% @CliffordAnalysis.BDeSS06.equation_6 := @CliffordAnalysis.BDeSS06.equation_6
+
+theorem BDeSS06.section_5_5_idem : type_of% @CliffordAnalysis.BDeSS06.section_5_5_idem := @CliffordAnalysis.BDeSS06.section_5_5_idem
+
+theorem BDeSS06.section_5_5_box : type_of% @CliffordAnalysis.BDeSS06.section_5_5_box := @CliffordAnalysis.BDeSS06.section_5_5_box
+
+theorem BDeSS06.section_6 : type_of% @CliffordAnalysis.BDeSS06.section_6 := @CliffordAnalysis.BDeSS06.section_6
+
+theorem BDeSS06.proposition_7_1 : type_of% @CliffordAnalysis.BDeSS06.proposition_7_1 := @CliffordAnalysis.BDeSS06.proposition_7_1
+
+theorem BDeSS06.proposition_7_1_gauss : type_of% @CliffordAnalysis.BDeSS06.proposition_7_1_gauss := @CliffordAnalysis.BDeSS06.proposition_7_1_gauss
+
+theorem BDeSS06.remark_7_1 : type_of% @CliffordAnalysis.BDeSS06.remark_7_1 := @CliffordAnalysis.BDeSS06.remark_7_1
+
+theorem BDeSS06b.section_1_euler : type_of% @CliffordAnalysis.BDeSS06b.section_1_euler := @CliffordAnalysis.BDeSS06b.section_1_euler
+
+theorem BDeSS06b.equation_1 : type_of% @CliffordAnalysis.BDeSS06b.equation_1 := @CliffordAnalysis.BDeSS06b.equation_1
+
+theorem BDeSS06b.section_1_gamma : type_of% @CliffordAnalysis.BDeSS06b.section_1_gamma := @CliffordAnalysis.BDeSS06b.section_1_gamma
+
+theorem BDeSS06b.section_1_monogenic_decomposition : type_of% @CliffordAnalysis.BDeSS06b.section_1_monogenic_decomposition := @CliffordAnalysis.BDeSS06b.section_1_monogenic_decomposition
+
+theorem BDeSS06b.section_1_fischer : type_of% @CliffordAnalysis.BDeSS06b.section_1_fischer := @CliffordAnalysis.BDeSS06b.section_1_fischer
+
+theorem BDeSS06b.equation_2 : type_of% @CliffordAnalysis.BDeSS06b.equation_2 := @CliffordAnalysis.BDeSS06b.equation_2
+
+theorem BDeSS06b.section_1_space : type_of% @CliffordAnalysis.BDeSS06b.section_1_space := @CliffordAnalysis.BDeSS06b.section_1_space
+
+theorem BDeSS06b.section_2_square : type_of% @CliffordAnalysis.BDeSS06b.section_2_square := @CliffordAnalysis.BDeSS06b.section_2_square
+
+theorem BDeSS06b.section_2_laplace : type_of% @CliffordAnalysis.BDeSS06b.section_2_laplace := @CliffordAnalysis.BDeSS06b.section_2_laplace
+
+theorem BDeSS06b.section_2_dim : type_of% @CliffordAnalysis.BDeSS06b.section_2_dim := @CliffordAnalysis.BDeSS06b.section_2_dim
+
+theorem BDeSS06b.section_3_basis : type_of% @CliffordAnalysis.BDeSS06b.section_3_basis := @CliffordAnalysis.BDeSS06b.section_3_basis
+
+theorem BDeSS06b.section_3_hermite_parity : type_of% @CliffordAnalysis.BDeSS06b.section_3_hermite_parity := @CliffordAnalysis.BDeSS06b.section_3_hermite_parity
+
+theorem BDeSS06b.section_3_orthogonality : type_of% @CliffordAnalysis.BDeSS06b.section_3_orthogonality := @CliffordAnalysis.BDeSS06b.section_3_orthogonality
+
+theorem BDeSS06b.section_3_direct_sum : type_of% @CliffordAnalysis.BDeSS06b.section_3_direct_sum := @CliffordAnalysis.BDeSS06b.section_3_direct_sum
+
+theorem BDeSS06b.section_3_polynomial_basis : type_of% @CliffordAnalysis.BDeSS06b.section_3_polynomial_basis := @CliffordAnalysis.BDeSS06b.section_3_polynomial_basis
+
+theorem BDeSS06b.section_3_invariance : type_of% @CliffordAnalysis.BDeSS06b.section_3_invariance := @CliffordAnalysis.BDeSS06b.section_3_invariance
+
+theorem BDeSS06b.equation_3 : type_of% @CliffordAnalysis.BDeSS06b.equation_3 := @CliffordAnalysis.BDeSS06b.equation_3
+
+theorem BDeSS06b.section_3_recurrence : type_of% @CliffordAnalysis.BDeSS06b.section_3_recurrence := @CliffordAnalysis.BDeSS06b.section_3_recurrence
+
+theorem BDeSS06b.section_3_creation : type_of% @CliffordAnalysis.BDeSS06b.section_3_creation := @CliffordAnalysis.BDeSS06b.section_3_creation
+
+theorem BDeSS06b.equation_4 : type_of% @CliffordAnalysis.BDeSS06b.equation_4 := @CliffordAnalysis.BDeSS06b.equation_4
+
+theorem BDeSS06b.section_3_dirac : type_of% @CliffordAnalysis.BDeSS06b.section_3_dirac := @CliffordAnalysis.BDeSS06b.section_3_dirac
+
+theorem BDeSS06b.section_3_annihilation : type_of% @CliffordAnalysis.BDeSS06b.section_3_annihilation := @CliffordAnalysis.BDeSS06b.section_3_annihilation
+
+theorem BDeSS06b.proposition_1_one : type_of% @CliffordAnalysis.BDeSS06b.proposition_1_one := @CliffordAnalysis.BDeSS06b.proposition_1_one
+
+theorem BDeSS06b.proposition_1_two : type_of% @CliffordAnalysis.BDeSS06b.proposition_1_two := @CliffordAnalysis.BDeSS06b.proposition_1_two
+
+theorem BDeSS06b.section_3_eigenspaces : type_of% @CliffordAnalysis.BDeSS06b.section_3_eigenspaces := @CliffordAnalysis.BDeSS06b.section_3_eigenspaces
+
+theorem BDeSS06b.section_3_gamma : type_of% @CliffordAnalysis.BDeSS06b.section_3_gamma := @CliffordAnalysis.BDeSS06b.section_3_gamma
+
+theorem BDeSS06b.equation_5_one : type_of% @CliffordAnalysis.BDeSS06b.equation_5_one := @CliffordAnalysis.BDeSS06b.equation_5_one
+
+theorem BDeSS06b.equation_5_two : type_of% @CliffordAnalysis.BDeSS06b.equation_5_two := @CliffordAnalysis.BDeSS06b.equation_5_two
+
+theorem BDeSS06b.proposition_2 : type_of% @CliffordAnalysis.BDeSS06b.proposition_2 := @CliffordAnalysis.BDeSS06b.proposition_2
+
+theorem BDeSS06b.proposition_2_proof_laplacian : type_of% @CliffordAnalysis.BDeSS06b.proposition_2_proof_laplacian := @CliffordAnalysis.BDeSS06b.proposition_2_proof_laplacian
+
+theorem BDeSS06b.proposition_2_proof_normSq : type_of% @CliffordAnalysis.BDeSS06b.proposition_2_proof_normSq := @CliffordAnalysis.BDeSS06b.proposition_2_proof_normSq
+
+theorem BDeSS06b.proposition_2_proof_halfOsc : type_of% @CliffordAnalysis.BDeSS06b.proposition_2_proof_halfOsc := @CliffordAnalysis.BDeSS06b.proposition_2_proof_halfOsc
+
+theorem BDeSS06b.definition_i : type_of% @CliffordAnalysis.BDeSS06b.definition_i := @CliffordAnalysis.BDeSS06b.definition_i
+
+theorem BDeSS06b.definition_ii : type_of% @CliffordAnalysis.BDeSS06b.definition_ii := @CliffordAnalysis.BDeSS06b.definition_ii
+
+theorem BDeSS06b.remark_1 : type_of% @CliffordAnalysis.BDeSS06b.remark_1 := @CliffordAnalysis.BDeSS06b.remark_1
+
+theorem BDeSS06b.remark_2 : type_of% @CliffordAnalysis.BDeSS06b.remark_2 := @CliffordAnalysis.BDeSS06b.remark_2
+
+theorem BDeSS06b.remark_3 : type_of% @CliffordAnalysis.BDeSS06b.remark_3 := @CliffordAnalysis.BDeSS06b.remark_3
+
+theorem BDeSS06b.remark_4 : type_of% @CliffordAnalysis.BDeSS06b.remark_4 := @CliffordAnalysis.BDeSS06b.remark_4
+
+theorem BDeSS06b.proposition_3_i : type_of% @CliffordAnalysis.BDeSS06b.proposition_3_i := @CliffordAnalysis.BDeSS06b.proposition_3_i
+
+theorem BDeSS06b.proposition_3_ii : type_of% @CliffordAnalysis.BDeSS06b.proposition_3_ii := @CliffordAnalysis.BDeSS06b.proposition_3_ii
+
+theorem BDeSS06b.proposition_3_iii : type_of% @CliffordAnalysis.BDeSS06b.proposition_3_iii := @CliffordAnalysis.BDeSS06b.proposition_3_iii
+
+theorem BDeSS06b.proposition_4 : type_of% @CliffordAnalysis.BDeSS06b.proposition_4 := @CliffordAnalysis.BDeSS06b.proposition_4
+
+theorem BDeSS06b.proposition_4_proof : type_of% @CliffordAnalysis.BDeSS06b.proposition_4_proof := @CliffordAnalysis.BDeSS06b.proposition_4_proof
+
+theorem BDeSS06b.equation_6 : type_of% @CliffordAnalysis.BDeSS06b.equation_6 := @CliffordAnalysis.BDeSS06b.equation_6
+
+theorem BDeSS06b.equation_7 : type_of% @CliffordAnalysis.BDeSS06b.equation_7 := @CliffordAnalysis.BDeSS06b.equation_7
+
+theorem BDeSS06b.proposition_4_case_A_1 : type_of% @CliffordAnalysis.BDeSS06b.proposition_4_case_A_1 := @CliffordAnalysis.BDeSS06b.proposition_4_case_A_1
+
+theorem BDeSS06b.proposition_4_case_A_2 : type_of% @CliffordAnalysis.BDeSS06b.proposition_4_case_A_2 := @CliffordAnalysis.BDeSS06b.proposition_4_case_A_2
+
+theorem BDeSS06b.proposition_4_case_A_3 : type_of% @CliffordAnalysis.BDeSS06b.proposition_4_case_A_3 := @CliffordAnalysis.BDeSS06b.proposition_4_case_A_3
+
+theorem BDeSS06b.proposition_4_case_A_4 : type_of% @CliffordAnalysis.BDeSS06b.proposition_4_case_A_4 := @CliffordAnalysis.BDeSS06b.proposition_4_case_A_4
+
+theorem BDeSS06b.proposition_5 : type_of% @CliffordAnalysis.BDeSS06b.proposition_5 := @CliffordAnalysis.BDeSS06b.proposition_5
+
+theorem BDeSS06b.theorem_chm_decomposition : type_of% @CliffordAnalysis.BDeSS06b.theorem_chm_decomposition := @CliffordAnalysis.BDeSS06b.theorem_chm_decomposition
+
+theorem BDeSS06b.theorem_proof_projection : type_of% @CliffordAnalysis.BDeSS06b.theorem_proof_projection := @CliffordAnalysis.BDeSS06b.theorem_proof_projection
+
+theorem BDeSS06b.theorem_proof_blocks : type_of% @CliffordAnalysis.BDeSS06b.theorem_proof_blocks := @CliffordAnalysis.BDeSS06b.theorem_proof_blocks
+
+theorem BDeSS06b.theorem_proof_both : type_of% @CliffordAnalysis.BDeSS06b.theorem_proof_both := @CliffordAnalysis.BDeSS06b.theorem_proof_both
+
+theorem BDeSS06b.theorem_proof_even : type_of% @CliffordAnalysis.BDeSS06b.theorem_proof_even := @CliffordAnalysis.BDeSS06b.theorem_proof_even
+
+theorem BDeSS06b.section_5_1_halfOsc : type_of% @CliffordAnalysis.BDeSS06b.section_5_1_halfOsc := @CliffordAnalysis.BDeSS06b.section_5_1_halfOsc
+
+theorem BDeSS06b.section_5_1_two_gamma : type_of% @CliffordAnalysis.BDeSS06b.section_5_1_two_gamma := @CliffordAnalysis.BDeSS06b.section_5_1_two_gamma
+
+theorem BDeSS06b.section_5_1_two_relations : type_of% @CliffordAnalysis.BDeSS06b.section_5_1_two_relations := @CliffordAnalysis.BDeSS06b.section_5_1_two_relations
+
+theorem BDeSS06b.section_5_1_two : type_of% @CliffordAnalysis.BDeSS06b.section_5_1_two := @CliffordAnalysis.BDeSS06b.section_5_1_two
+
+theorem BDeSS06b.lemma_1 : type_of% @CliffordAnalysis.BDeSS06b.lemma_1 := @CliffordAnalysis.BDeSS06b.lemma_1
+
+theorem BDeSS06b.lemma_1_proof_halfOsc_tau : type_of% @CliffordAnalysis.BDeSS06b.lemma_1_proof_halfOsc_tau := @CliffordAnalysis.BDeSS06b.lemma_1_proof_halfOsc_tau
+
+theorem BDeSS06b.lemma_1_proof_laplaceBeltrami : type_of% @CliffordAnalysis.BDeSS06b.lemma_1_proof_laplaceBeltrami := @CliffordAnalysis.BDeSS06b.lemma_1_proof_laplaceBeltrami
+
+theorem BDeSS06b.lemma_1_proof_gamma_tau : type_of% @CliffordAnalysis.BDeSS06b.lemma_1_proof_gamma_tau := @CliffordAnalysis.BDeSS06b.lemma_1_proof_gamma_tau
+
+theorem BDeSS06b.lemma_1_proof_tau : type_of% @CliffordAnalysis.BDeSS06b.lemma_1_proof_tau := @CliffordAnalysis.BDeSS06b.lemma_1_proof_tau
+
+theorem BDeSS06b.lemma_1_proof_halfOsc_delta : type_of% @CliffordAnalysis.BDeSS06b.lemma_1_proof_halfOsc_delta := @CliffordAnalysis.BDeSS06b.lemma_1_proof_halfOsc_delta
+
+theorem BDeSS06b.lemma_1_proof_gamma_delta : type_of% @CliffordAnalysis.BDeSS06b.lemma_1_proof_gamma_delta := @CliffordAnalysis.BDeSS06b.lemma_1_proof_gamma_delta
+
+theorem BDeSS06b.lemma_1_proof_delta : type_of% @CliffordAnalysis.BDeSS06b.lemma_1_proof_delta := @CliffordAnalysis.BDeSS06b.lemma_1_proof_delta
+
+theorem BDeSS06b.section_5_1_sum : type_of% @CliffordAnalysis.BDeSS06b.section_5_1_sum := @CliffordAnalysis.BDeSS06b.section_5_1_sum
+
+theorem BDeSS06b.section_5_1_eigenvalues : type_of% @CliffordAnalysis.BDeSS06b.section_5_1_eigenvalues := @CliffordAnalysis.BDeSS06b.section_5_1_eigenvalues
+
+theorem BDeSS06b.section_5_1_invertible : type_of% @CliffordAnalysis.BDeSS06b.section_5_1_invertible := @CliffordAnalysis.BDeSS06b.section_5_1_invertible
+
+theorem BDeSS06b.section_5_1_decomposition : type_of% @CliffordAnalysis.BDeSS06b.section_5_1_decomposition := @CliffordAnalysis.BDeSS06b.section_5_1_decomposition
+
+theorem BDeSS06b.section_5_1_inverse : type_of% @CliffordAnalysis.BDeSS06b.section_5_1_inverse := @CliffordAnalysis.BDeSS06b.section_5_1_inverse
+
+theorem BDeSS06b.section_5_1_degrees : type_of% @CliffordAnalysis.BDeSS06b.section_5_1_degrees := @CliffordAnalysis.BDeSS06b.section_5_1_degrees
+
+theorem BDeSS06b.section_5_1_action_zero : type_of% @CliffordAnalysis.BDeSS06b.section_5_1_action_zero := @CliffordAnalysis.BDeSS06b.section_5_1_action_zero
+
+theorem BDeSS06b.section_5_1_action_one : type_of% @CliffordAnalysis.BDeSS06b.section_5_1_action_one := @CliffordAnalysis.BDeSS06b.section_5_1_action_one
+
+theorem BDeSS06b.section_5_2_gamma_pos : type_of% @CliffordAnalysis.BDeSS06b.section_5_2_gamma_pos := @CliffordAnalysis.BDeSS06b.section_5_2_gamma_pos
+
+theorem BDeSS06b.section_5_2_gamma_dirac : type_of% @CliffordAnalysis.BDeSS06b.section_5_2_gamma_dirac := @CliffordAnalysis.BDeSS06b.section_5_2_gamma_dirac
+
+theorem BDeSS06b.lemma_2_pos : type_of% @CliffordAnalysis.BDeSS06b.lemma_2_pos := @CliffordAnalysis.BDeSS06b.lemma_2_pos
+
+theorem BDeSS06b.lemma_2_dirac : type_of% @CliffordAnalysis.BDeSS06b.lemma_2_dirac := @CliffordAnalysis.BDeSS06b.lemma_2_dirac
+
+theorem BDeSS06b.lemma_2_proof_pos : type_of% @CliffordAnalysis.BDeSS06b.lemma_2_proof_pos := @CliffordAnalysis.BDeSS06b.lemma_2_proof_pos
+
+theorem BDeSS06b.lemma_2_proof_dirac : type_of% @CliffordAnalysis.BDeSS06b.lemma_2_proof_dirac := @CliffordAnalysis.BDeSS06b.lemma_2_proof_dirac
+
+theorem BDeSS06b.section_5_2_opOne_pos : type_of% @CliffordAnalysis.BDeSS06b.section_5_2_opOne_pos := @CliffordAnalysis.BDeSS06b.section_5_2_opOne_pos
+
+theorem BDeSS06b.section_5_2_opTwo_pos : type_of% @CliffordAnalysis.BDeSS06b.section_5_2_opTwo_pos := @CliffordAnalysis.BDeSS06b.section_5_2_opTwo_pos
+
+theorem BDeSS06b.section_5_2_opOne_dirac : type_of% @CliffordAnalysis.BDeSS06b.section_5_2_opOne_dirac := @CliffordAnalysis.BDeSS06b.section_5_2_opOne_dirac
+
+theorem BDeSS06b.section_5_2_opTwo_dirac : type_of% @CliffordAnalysis.BDeSS06b.section_5_2_opTwo_dirac := @CliffordAnalysis.BDeSS06b.section_5_2_opTwo_dirac
+
+theorem BDeSS06b.section_5_2_pos_neither : type_of% @CliffordAnalysis.BDeSS06b.section_5_2_pos_neither := @CliffordAnalysis.BDeSS06b.section_5_2_pos_neither
+
+theorem BDeSS06b.section_5_2_dirac_neither : type_of% @CliffordAnalysis.BDeSS06b.section_5_2_dirac_neither := @CliffordAnalysis.BDeSS06b.section_5_2_dirac_neither
+
+theorem BDeSS06b.lemma_3 : type_of% @CliffordAnalysis.BDeSS06b.lemma_3 := @CliffordAnalysis.BDeSS06b.lemma_3
+
+theorem BDeSS06b.section_5_2_decomposition : type_of% @CliffordAnalysis.BDeSS06b.section_5_2_decomposition := @CliffordAnalysis.BDeSS06b.section_5_2_decomposition
+
+theorem BDeSS06b.section_5_3_coordinate : type_of% @CliffordAnalysis.BDeSS06b.section_5_3_coordinate := @CliffordAnalysis.BDeSS06b.section_5_3_coordinate
+
+theorem BDeSS06b.section_5_3_decomposition : type_of% @CliffordAnalysis.BDeSS06b.section_5_3_decomposition := @CliffordAnalysis.BDeSS06b.section_5_3_decomposition
+
+theorem BDeSS06b.section_5_3_degrees : type_of% @CliffordAnalysis.BDeSS06b.section_5_3_degrees := @CliffordAnalysis.BDeSS06b.section_5_3_degrees
+
+theorem BDeSS06b.section_5_3_action_0 : type_of% @CliffordAnalysis.BDeSS06b.section_5_3_action_0 := @CliffordAnalysis.BDeSS06b.section_5_3_action_0
+
+theorem BDeSS06b.section_5_3_action_1 : type_of% @CliffordAnalysis.BDeSS06b.section_5_3_action_1 := @CliffordAnalysis.BDeSS06b.section_5_3_action_1
+
+theorem BDeSS06b.section_5_3_action_2 : type_of% @CliffordAnalysis.BDeSS06b.section_5_3_action_2 := @CliffordAnalysis.BDeSS06b.section_5_3_action_2
+
+theorem BDeSS06b.section_5_3_action_3 : type_of% @CliffordAnalysis.BDeSS06b.section_5_3_action_3 := @CliffordAnalysis.BDeSS06b.section_5_3_action_3
+
+theorem BDeSS06b.section_5_3_action_4 : type_of% @CliffordAnalysis.BDeSS06b.section_5_3_action_4 := @CliffordAnalysis.BDeSS06b.section_5_3_action_4
+
+theorem BDeSS06b.section_5_3_action_5 : type_of% @CliffordAnalysis.BDeSS06b.section_5_3_action_5 := @CliffordAnalysis.BDeSS06b.section_5_3_action_5
+
+theorem BDeSS06b.section_5_4_derivative : type_of% @CliffordAnalysis.BDeSS06b.section_5_4_derivative := @CliffordAnalysis.BDeSS06b.section_5_4_derivative
+
+theorem BDeSS06b.section_5_4_decomposition : type_of% @CliffordAnalysis.BDeSS06b.section_5_4_decomposition := @CliffordAnalysis.BDeSS06b.section_5_4_decomposition
+
+theorem BDeSS06b.section_5_4_degrees : type_of% @CliffordAnalysis.BDeSS06b.section_5_4_degrees := @CliffordAnalysis.BDeSS06b.section_5_4_degrees
+
+theorem BDeSS06c.section_1_euler : type_of% @CliffordAnalysis.BDeSS06c.section_1_euler := @CliffordAnalysis.BDeSS06c.section_1_euler
+
+theorem BDeSS06c.section_1_homogeneous : type_of% @CliffordAnalysis.BDeSS06c.section_1_homogeneous := @CliffordAnalysis.BDeSS06c.section_1_homogeneous
+
+theorem BDeSS06c.section_1_gamma : type_of% @CliffordAnalysis.BDeSS06c.section_1_gamma := @CliffordAnalysis.BDeSS06c.section_1_gamma
+
+theorem BDeSS06c.section_1_fischer : type_of% @CliffordAnalysis.BDeSS06c.section_1_fischer := @CliffordAnalysis.BDeSS06c.section_1_fischer
+
+theorem BDeSS06c.section_1_fischer_orthogonal : type_of% @CliffordAnalysis.BDeSS06c.section_1_fischer_orthogonal := @CliffordAnalysis.BDeSS06c.section_1_fischer_orthogonal
+
+theorem BDeSS06c.section_1_monogenic : type_of% @CliffordAnalysis.BDeSS06c.section_1_monogenic := @CliffordAnalysis.BDeSS06c.section_1_monogenic
+
+theorem BDeSS06c.section_2_relations : type_of% @CliffordAnalysis.BDeSS06c.section_2_relations := @CliffordAnalysis.BDeSS06c.section_2_relations
+
+theorem BDeSS06c.section_2_laplace : type_of% @CliffordAnalysis.BDeSS06c.section_2_laplace := @CliffordAnalysis.BDeSS06c.section_2_laplace
+
+theorem BDeSS06c.section_2_euler : type_of% @CliffordAnalysis.BDeSS06c.section_2_euler := @CliffordAnalysis.BDeSS06c.section_2_euler
+
+theorem BDeSS06c.section_2_gamma : type_of% @CliffordAnalysis.BDeSS06c.section_2_gamma := @CliffordAnalysis.BDeSS06c.section_2_gamma
+
+theorem BDeSS06c.section_3_basis : type_of% @CliffordAnalysis.BDeSS06c.section_3_basis := @CliffordAnalysis.BDeSS06c.section_3_basis
+
+theorem BDeSS06c.section_3_hermite_parity : type_of% @CliffordAnalysis.BDeSS06c.section_3_hermite_parity := @CliffordAnalysis.BDeSS06c.section_3_hermite_parity
+
+theorem BDeSS06c.proposition_3_1_i : type_of% @CliffordAnalysis.BDeSS06c.proposition_3_1_i := @CliffordAnalysis.BDeSS06c.proposition_3_1_i
+
+theorem BDeSS06c.proposition_3_1_ii : type_of% @CliffordAnalysis.BDeSS06c.proposition_3_1_ii := @CliffordAnalysis.BDeSS06c.proposition_3_1_ii
+
+theorem BDeSS06c.section_3_eigenspaces : type_of% @CliffordAnalysis.BDeSS06c.section_3_eigenspaces := @CliffordAnalysis.BDeSS06c.section_3_eigenspaces
+
+theorem BDeSS06c.section_3_commute : type_of% @CliffordAnalysis.BDeSS06c.section_3_commute := @CliffordAnalysis.BDeSS06c.section_3_commute
+
+theorem BDeSS06c.proposition_3_2 : type_of% @CliffordAnalysis.BDeSS06c.proposition_3_2 := @CliffordAnalysis.BDeSS06c.proposition_3_2
+
+theorem BDeSS06c.definition_4_1_i : type_of% @CliffordAnalysis.BDeSS06c.definition_4_1_i := @CliffordAnalysis.BDeSS06c.definition_4_1_i
+
+theorem BDeSS06c.definition_4_1_ii : type_of% @CliffordAnalysis.BDeSS06c.definition_4_1_ii := @CliffordAnalysis.BDeSS06c.definition_4_1_ii
+
+theorem BDeSS06c.remark_4_1_operator : type_of% @CliffordAnalysis.BDeSS06c.remark_4_1_operator := @CliffordAnalysis.BDeSS06c.remark_4_1_operator
+
+theorem BDeSS06c.remark_4_1_gamma : type_of% @CliffordAnalysis.BDeSS06c.remark_4_1_gamma := @CliffordAnalysis.BDeSS06c.remark_4_1_gamma
+
+theorem BDeSS06c.remark_4_1_position : type_of% @CliffordAnalysis.BDeSS06c.remark_4_1_position := @CliffordAnalysis.BDeSS06c.remark_4_1_position
+
+theorem BDeSS06c.remark_4_1_dirac_relation : type_of% @CliffordAnalysis.BDeSS06c.remark_4_1_dirac_relation := @CliffordAnalysis.BDeSS06c.remark_4_1_dirac_relation
+
+theorem BDeSS06c.remark_4_1_dirac : type_of% @CliffordAnalysis.BDeSS06c.remark_4_1_dirac := @CliffordAnalysis.BDeSS06c.remark_4_1_dirac
+
+theorem BDeSS06c.remark_4_1_not : type_of% @CliffordAnalysis.BDeSS06c.remark_4_1_not := @CliffordAnalysis.BDeSS06c.remark_4_1_not
+
+theorem BDeSS06c.proposition_4_1_i : type_of% @CliffordAnalysis.BDeSS06c.proposition_4_1_i := @CliffordAnalysis.BDeSS06c.proposition_4_1_i
+
+theorem BDeSS06c.proposition_4_1_ii : type_of% @CliffordAnalysis.BDeSS06c.proposition_4_1_ii := @CliffordAnalysis.BDeSS06c.proposition_4_1_ii
+
+theorem BDeSS06c.proposition_4_1_iii : type_of% @CliffordAnalysis.BDeSS06c.proposition_4_1_iii := @CliffordAnalysis.BDeSS06c.proposition_4_1_iii
+
+theorem BDeSS06c.proposition_4_2 : type_of% @CliffordAnalysis.BDeSS06c.proposition_4_2 := @CliffordAnalysis.BDeSS06c.proposition_4_2
+
+theorem BDeSS06c.proposition_4_2_monogenic : type_of% @CliffordAnalysis.BDeSS06c.proposition_4_2_monogenic := @CliffordAnalysis.BDeSS06c.proposition_4_2_monogenic
+
+theorem BDeSS06c.proposition_4_2_antiMonogenic : type_of% @CliffordAnalysis.BDeSS06c.proposition_4_2_antiMonogenic := @CliffordAnalysis.BDeSS06c.proposition_4_2_antiMonogenic
+
+theorem BDeSS06c.section_4_space : type_of% @CliffordAnalysis.BDeSS06c.section_4_space := @CliffordAnalysis.BDeSS06c.section_4_space
+
+theorem BDeSS06c.theorem_4_1 : type_of% @CliffordAnalysis.BDeSS06c.theorem_4_1 := @CliffordAnalysis.BDeSS06c.theorem_4_1
+
+theorem BDeSS06c.section_5_1_commute : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_commute := @CliffordAnalysis.BDeSS06c.section_5_1_commute
+
+theorem BDeSS06c.section_5_1_two_anticomm : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_two_anticomm := @CliffordAnalysis.BDeSS06c.section_5_1_two_anticomm
+
+theorem BDeSS06c.section_5_1_two : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_two := @CliffordAnalysis.BDeSS06c.section_5_1_two
+
+theorem BDeSS06c.section_5_1_tau : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_tau := @CliffordAnalysis.BDeSS06c.section_5_1_tau
+
+theorem BDeSS06c.section_5_1_delta : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_delta := @CliffordAnalysis.BDeSS06c.section_5_1_delta
+
+theorem BDeSS06c.lemma_5_1_tau : type_of% @CliffordAnalysis.BDeSS06c.lemma_5_1_tau := @CliffordAnalysis.BDeSS06c.lemma_5_1_tau
+
+theorem BDeSS06c.lemma_5_1_delta : type_of% @CliffordAnalysis.BDeSS06c.lemma_5_1_delta := @CliffordAnalysis.BDeSS06c.lemma_5_1_delta
+
+theorem BDeSS06c.section_5_1_sum : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_sum := @CliffordAnalysis.BDeSS06c.section_5_1_sum
+
+theorem BDeSS06c.section_5_1_eigenvalues : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_eigenvalues := @CliffordAnalysis.BDeSS06c.section_5_1_eigenvalues
+
+theorem BDeSS06c.section_5_1_eigenvalues_ne_zero : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_eigenvalues_ne_zero := @CliffordAnalysis.BDeSS06c.section_5_1_eigenvalues_ne_zero
+
+theorem BDeSS06c.section_5_1_invertible : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_invertible := @CliffordAnalysis.BDeSS06c.section_5_1_invertible
+
+theorem BDeSS06c.section_5_1_decomposition : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_decomposition := @CliffordAnalysis.BDeSS06c.section_5_1_decomposition
+
+theorem BDeSS06c.section_5_1_shift_mem : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_shift_mem := @CliffordAnalysis.BDeSS06c.section_5_1_shift_mem
+
+theorem BDeSS06c.section_5_1_inverse_mem : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_inverse_mem := @CliffordAnalysis.BDeSS06c.section_5_1_inverse_mem
+
+theorem BDeSS06c.section_5_1_zero_mem : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_zero_mem := @CliffordAnalysis.BDeSS06c.section_5_1_zero_mem
+
+theorem BDeSS06c.section_5_1_one_mem : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_one_mem := @CliffordAnalysis.BDeSS06c.section_5_1_one_mem
+
+theorem BDeSS06c.section_5_1_zero_mapsTo : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_zero_mapsTo := @CliffordAnalysis.BDeSS06c.section_5_1_zero_mapsTo
+
+theorem BDeSS06c.section_5_1_one_mapsTo : type_of% @CliffordAnalysis.BDeSS06c.section_5_1_one_mapsTo := @CliffordAnalysis.BDeSS06c.section_5_1_one_mapsTo
+
+theorem BDeSS06c.section_5_2_partial : type_of% @CliffordAnalysis.BDeSS06c.section_5_2_partial := @CliffordAnalysis.BDeSS06c.section_5_2_partial
+
+theorem BDeSS06c.section_5_2_decomposition : type_of% @CliffordAnalysis.BDeSS06c.section_5_2_decomposition := @CliffordAnalysis.BDeSS06c.section_5_2_decomposition
+
+theorem BDeSS06c.section_5_2_zero : type_of% @CliffordAnalysis.BDeSS06c.section_5_2_zero := @CliffordAnalysis.BDeSS06c.section_5_2_zero
+
+theorem BDeSS06c.section_5_2_one : type_of% @CliffordAnalysis.BDeSS06c.section_5_2_one := @CliffordAnalysis.BDeSS06c.section_5_2_one
+
+theorem BDeSS06c.section_5_2_two : type_of% @CliffordAnalysis.BDeSS06c.section_5_2_two := @CliffordAnalysis.BDeSS06c.section_5_2_two
+
+theorem BDeSS06c.lemma_5_2 : type_of% @CliffordAnalysis.BDeSS06c.lemma_5_2 := @CliffordAnalysis.BDeSS06c.lemma_5_2
+
+theorem BDeSS06c.section_5_3_position : type_of% @CliffordAnalysis.BDeSS06c.section_5_3_position := @CliffordAnalysis.BDeSS06c.section_5_3_position
+
+theorem BDeSS06c.section_5_3_coord : type_of% @CliffordAnalysis.BDeSS06c.section_5_3_coord := @CliffordAnalysis.BDeSS06c.section_5_3_coord
+
+theorem BDeSS06c.section_5_3_decomposition : type_of% @CliffordAnalysis.BDeSS06c.section_5_3_decomposition := @CliffordAnalysis.BDeSS06c.section_5_3_decomposition
+
+theorem BDeSS06c.section_5_3_zero : type_of% @CliffordAnalysis.BDeSS06c.section_5_3_zero := @CliffordAnalysis.BDeSS06c.section_5_3_zero
+
+theorem BDeSS06c.section_5_3_one : type_of% @CliffordAnalysis.BDeSS06c.section_5_3_one := @CliffordAnalysis.BDeSS06c.section_5_3_one
+
+theorem BDeSS06c.section_5_3_two : type_of% @CliffordAnalysis.BDeSS06c.section_5_3_two := @CliffordAnalysis.BDeSS06c.section_5_3_two
+
+theorem BDeSS10.section_2_product : type_of% @CliffordAnalysis.BDeSS10.section_2_product := @CliffordAnalysis.BDeSS10.section_2_product
+
+theorem BDeSS10.section_2_sq : type_of% @CliffordAnalysis.BDeSS10.section_2_sq := @CliffordAnalysis.BDeSS10.section_2_sq
+
+theorem BDeSS10.equation_1 : type_of% @CliffordAnalysis.BDeSS10.equation_1 := @CliffordAnalysis.BDeSS10.equation_1
+
+theorem BDeSS10.section_2_laplace : type_of% @CliffordAnalysis.BDeSS10.section_2_laplace := @CliffordAnalysis.BDeSS10.section_2_laplace
+
+theorem BDeSS10.section_2_dim : type_of% @CliffordAnalysis.BDeSS10.section_2_dim := @CliffordAnalysis.BDeSS10.section_2_dim
+
+theorem BDeSS10.equation_2 : type_of% @CliffordAnalysis.BDeSS10.equation_2 := @CliffordAnalysis.BDeSS10.equation_2
+
+theorem BDeSS10.equation_3 : type_of% @CliffordAnalysis.BDeSS10.equation_3 := @CliffordAnalysis.BDeSS10.equation_3
+
+theorem BDeSS10.equation_4 : type_of% @CliffordAnalysis.BDeSS10.equation_4 := @CliffordAnalysis.BDeSS10.equation_4
+
+theorem BDeSS10.equation_4_function : type_of% @CliffordAnalysis.BDeSS10.equation_4_function := @CliffordAnalysis.BDeSS10.equation_4_function
+
+theorem BDeSS10.section_2_hermite_parity : type_of% @CliffordAnalysis.BDeSS10.section_2_hermite_parity := @CliffordAnalysis.BDeSS10.section_2_hermite_parity
+
+theorem BDeSS10.equation_5 : type_of% @CliffordAnalysis.BDeSS10.equation_5 := @CliffordAnalysis.BDeSS10.equation_5
+
+theorem BDeSS10.equation_6 : type_of% @CliffordAnalysis.BDeSS10.equation_6 := @CliffordAnalysis.BDeSS10.equation_6
+
+theorem BDeSS10.section_3_fourier_eigen : type_of% @CliffordAnalysis.BDeSS10.section_3_fourier_eigen := @CliffordAnalysis.BDeSS10.section_3_fourier_eigen
+
+theorem BDeSS10.section_3_oscillator_eigen : type_of% @CliffordAnalysis.BDeSS10.section_3_oscillator_eigen := @CliffordAnalysis.BDeSS10.section_3_oscillator_eigen
+
+theorem BDeSS10.section_3_exp_eigen : type_of% @CliffordAnalysis.BDeSS10.section_3_exp_eigen := @CliffordAnalysis.BDeSS10.section_3_exp_eigen
+
+theorem BDeSS10.section_3_definition : type_of% @CliffordAnalysis.BDeSS10.section_3_definition := @CliffordAnalysis.BDeSS10.section_3_definition
+
+theorem BDeSS10.section_3_geometric_mean : type_of% @CliffordAnalysis.BDeSS10.section_3_geometric_mean := @CliffordAnalysis.BDeSS10.section_3_geometric_mean
+
+theorem BDeSS10.section_3_two : type_of% @CliffordAnalysis.BDeSS10.section_3_two := @CliffordAnalysis.BDeSS10.section_3_two
+
+theorem BDeSS10.section_4_definition : type_of% @CliffordAnalysis.BDeSS10.section_4_definition := @CliffordAnalysis.BDeSS10.section_4_definition
+
+theorem BDeSS10.section_4_kernel : type_of% @CliffordAnalysis.BDeSS10.section_4_kernel := @CliffordAnalysis.BDeSS10.section_4_kernel
+
+theorem BDeSS10.section_4_two : type_of% @CliffordAnalysis.BDeSS10.section_4_two := @CliffordAnalysis.BDeSS10.section_4_two
+
+theorem BDeSS10.proposition_1_i : type_of% @CliffordAnalysis.BDeSS10.proposition_1_i := @CliffordAnalysis.BDeSS10.proposition_1_i
+
+theorem BDeSS10.proposition_1_ii : type_of% @CliffordAnalysis.BDeSS10.proposition_1_ii := @CliffordAnalysis.BDeSS10.proposition_1_ii
+
+theorem BDeSS10.proposition_2 : type_of% @CliffordAnalysis.BDeSS10.proposition_2 := @CliffordAnalysis.BDeSS10.proposition_2
+
+theorem BDeSS10.section_4_spectrum_even_even : type_of% @CliffordAnalysis.BDeSS10.section_4_spectrum_even_even := @CliffordAnalysis.BDeSS10.section_4_spectrum_even_even
+
+theorem BDeSS10.section_4_spectrum_even_odd : type_of% @CliffordAnalysis.BDeSS10.section_4_spectrum_even_odd := @CliffordAnalysis.BDeSS10.section_4_spectrum_even_odd
+
+theorem BDeSS10.section_4_spectrum_odd_even : type_of% @CliffordAnalysis.BDeSS10.section_4_spectrum_odd_even := @CliffordAnalysis.BDeSS10.section_4_spectrum_odd_even
+
+theorem BDeSS10.section_4_spectrum_odd_odd : type_of% @CliffordAnalysis.BDeSS10.section_4_spectrum_odd_odd := @CliffordAnalysis.BDeSS10.section_4_spectrum_odd_odd
+
+theorem BDeSS10.section_5_plus_even : type_of% @CliffordAnalysis.BDeSS10.section_5_plus_even := @CliffordAnalysis.BDeSS10.section_5_plus_even
+
+theorem BDeSS10.section_5_plus_odd : type_of% @CliffordAnalysis.BDeSS10.section_5_plus_odd := @CliffordAnalysis.BDeSS10.section_5_plus_odd
+
+theorem BDeSS10.section_5_minus_even : type_of% @CliffordAnalysis.BDeSS10.section_5_minus_even := @CliffordAnalysis.BDeSS10.section_5_minus_even
+
+theorem BDeSS10.section_5_minus_odd : type_of% @CliffordAnalysis.BDeSS10.section_5_minus_odd := @CliffordAnalysis.BDeSS10.section_5_minus_odd
+
+theorem BDeSS10.equation_7_i : type_of% @CliffordAnalysis.BDeSS10.equation_7_i := @CliffordAnalysis.BDeSS10.equation_7_i
+
+theorem BDeSS10.equation_7_ii : type_of% @CliffordAnalysis.BDeSS10.equation_7_ii := @CliffordAnalysis.BDeSS10.equation_7_ii
+
+theorem BDeSS10.section_5_1_gamma_step : type_of% @CliffordAnalysis.BDeSS10.section_5_1_gamma_step := @CliffordAnalysis.BDeSS10.section_5_1_gamma_step
+
+theorem BDeSS10.section_5_1_gamma : type_of% @CliffordAnalysis.BDeSS10.section_5_1_gamma := @CliffordAnalysis.BDeSS10.section_5_1_gamma
+
+theorem BDeSS10.section_5_1_eigen : type_of% @CliffordAnalysis.BDeSS10.section_5_1_eigen := @CliffordAnalysis.BDeSS10.section_5_1_eigen
+
+theorem BDeSS10.section_5_1_Q : type_of% @CliffordAnalysis.BDeSS10.section_5_1_Q := @CliffordAnalysis.BDeSS10.section_5_1_Q
+
+theorem BDeSS10.section_5_1_Q_polynomial : type_of% @CliffordAnalysis.BDeSS10.section_5_1_Q_polynomial := @CliffordAnalysis.BDeSS10.section_5_1_Q_polynomial
+
+theorem BDeSS10.section_5_1_Q_gamma : type_of% @CliffordAnalysis.BDeSS10.section_5_1_Q_gamma := @CliffordAnalysis.BDeSS10.section_5_1_Q_gamma
+
+theorem BDeSS10.section_5_gamma_eigen : type_of% @CliffordAnalysis.BDeSS10.section_5_gamma_eigen := @CliffordAnalysis.BDeSS10.section_5_gamma_eigen
+
+theorem BDeSS10.section_5_same_parity : type_of% @CliffordAnalysis.BDeSS10.section_5_same_parity := @CliffordAnalysis.BDeSS10.section_5_same_parity
+
+theorem BDeSS10.section_5_different_parity : type_of% @CliffordAnalysis.BDeSS10.section_5_different_parity := @CliffordAnalysis.BDeSS10.section_5_different_parity
+
+theorem BDeSS10.remark_1_gamma : type_of% @CliffordAnalysis.BDeSS10.remark_1_gamma := @CliffordAnalysis.BDeSS10.remark_1_gamma
+
+theorem BDeSS10.remark_1_factorial : type_of% @CliffordAnalysis.BDeSS10.remark_1_factorial := @CliffordAnalysis.BDeSS10.remark_1_factorial
+
+theorem BDeSS10.remark_1_double_factorial : type_of% @CliffordAnalysis.BDeSS10.remark_1_double_factorial := @CliffordAnalysis.BDeSS10.remark_1_double_factorial
+
+theorem BDeSS10.remark_1_gamma_product : type_of% @CliffordAnalysis.BDeSS10.remark_1_gamma_product := @CliffordAnalysis.BDeSS10.remark_1_gamma_product
+
+theorem BDeSS10.remark_1_eigen : type_of% @CliffordAnalysis.BDeSS10.remark_1_eigen := @CliffordAnalysis.BDeSS10.remark_1_eigen
+
+theorem BDeSS10.remark_1_not_polynomial : type_of% @CliffordAnalysis.BDeSS10.remark_1_not_polynomial := @CliffordAnalysis.BDeSS10.remark_1_not_polynomial
+
+theorem BDeSS10.section_5_2_gamma_step : type_of% @CliffordAnalysis.BDeSS10.section_5_2_gamma_step := @CliffordAnalysis.BDeSS10.section_5_2_gamma_step
+
+theorem BDeSS10.section_5_2_reflection : type_of% @CliffordAnalysis.BDeSS10.section_5_2_reflection := @CliffordAnalysis.BDeSS10.section_5_2_reflection
+
+theorem BDeSS10.section_5_2_gamma : type_of% @CliffordAnalysis.BDeSS10.section_5_2_gamma := @CliffordAnalysis.BDeSS10.section_5_2_gamma
+
+theorem BDeSS10.section_5_2_Q : type_of% @CliffordAnalysis.BDeSS10.section_5_2_Q := @CliffordAnalysis.BDeSS10.section_5_2_Q
+
+theorem BDeSS10.section_5_2_eigen : type_of% @CliffordAnalysis.BDeSS10.section_5_2_eigen := @CliffordAnalysis.BDeSS10.section_5_2_eigen
+
+theorem BDeSS10.section_5_3_Q : type_of% @CliffordAnalysis.BDeSS10.section_5_3_Q := @CliffordAnalysis.BDeSS10.section_5_3_Q
+
+theorem BDeSS10.section_5_4_Q : type_of% @CliffordAnalysis.BDeSS10.section_5_4_Q := @CliffordAnalysis.BDeSS10.section_5_4_Q
+
+theorem BDeSS10.section_5_3_I_pow : type_of% @CliffordAnalysis.BDeSS10.section_5_3_I_pow := @CliffordAnalysis.BDeSS10.section_5_3_I_pow
+
+theorem BDeSS10.section_5_5_decomposition : type_of% @CliffordAnalysis.BDeSS10.section_5_5_decomposition := @CliffordAnalysis.BDeSS10.section_5_5_decomposition
+
+theorem BDeSS10.section_5_5_reflect : type_of% @CliffordAnalysis.BDeSS10.section_5_5_reflect := @CliffordAnalysis.BDeSS10.section_5_5_reflect
+
+theorem BDeSS10.section_5_5_even : type_of% @CliffordAnalysis.BDeSS10.section_5_5_even := @CliffordAnalysis.BDeSS10.section_5_5_even
+
+theorem BDeSS10.section_5_5_odd : type_of% @CliffordAnalysis.BDeSS10.section_5_5_odd := @CliffordAnalysis.BDeSS10.section_5_5_odd
+
+theorem BDeSS10.equation_8 : type_of% @CliffordAnalysis.BDeSS10.equation_8 := @CliffordAnalysis.BDeSS10.equation_8
+
+theorem BDeSS10.equation_9 : type_of% @CliffordAnalysis.BDeSS10.equation_9 := @CliffordAnalysis.BDeSS10.equation_9
+
+theorem BDeSS10.theorem_1_schwartz : type_of% @CliffordAnalysis.BDeSS10.theorem_1_schwartz := @CliffordAnalysis.BDeSS10.theorem_1_schwartz
+
+theorem BDeSS10.theorem_1_schwartz_L2 : type_of% @CliffordAnalysis.BDeSS10.theorem_1_schwartz_L2 := @CliffordAnalysis.BDeSS10.theorem_1_schwartz_L2
+
+theorem BDeSS10.theorem_1 : type_of% @CliffordAnalysis.BDeSS10.theorem_1 := @CliffordAnalysis.BDeSS10.theorem_1
+
+theorem BDeSS10.theorem_1_L2 : type_of% @CliffordAnalysis.BDeSS10.theorem_1_L2 := @CliffordAnalysis.BDeSS10.theorem_1_L2
+
+theorem BDeSS10.theorem_1_even_part : type_of% @CliffordAnalysis.BDeSS10.theorem_1_even_part := @CliffordAnalysis.BDeSS10.theorem_1_even_part
+
+theorem BDeSS10.theorem_1_odd_part : type_of% @CliffordAnalysis.BDeSS10.theorem_1_odd_part := @CliffordAnalysis.BDeSS10.theorem_1_odd_part
+
+theorem BDeSS10.section_6_1_constant : type_of% @CliffordAnalysis.BDeSS10.section_6_1_constant := @CliffordAnalysis.BDeSS10.section_6_1_constant
+
+theorem BDeSS10.section_6_1_half : type_of% @CliffordAnalysis.BDeSS10.section_6_1_half := @CliffordAnalysis.BDeSS10.section_6_1_half
+
+theorem BDeSS10.section_6_1_neg_half : type_of% @CliffordAnalysis.BDeSS10.section_6_1_neg_half := @CliffordAnalysis.BDeSS10.section_6_1_neg_half
+
+theorem BDeSS10.section_6_1_bessel : type_of% @CliffordAnalysis.BDeSS10.section_6_1_bessel := @CliffordAnalysis.BDeSS10.section_6_1_bessel
+
+theorem BDeSS10.section_6_1_cos_sin : type_of% @CliffordAnalysis.BDeSS10.section_6_1_cos_sin := @CliffordAnalysis.BDeSS10.section_6_1_cos_sin
+
+theorem BDeSS10.section_6_1_exp : type_of% @CliffordAnalysis.BDeSS10.section_6_1_exp := @CliffordAnalysis.BDeSS10.section_6_1_exp
+
+theorem BDeSS10.section_6_2_constants : type_of% @CliffordAnalysis.BDeSS10.section_6_2_constants := @CliffordAnalysis.BDeSS10.section_6_2_constants
+
+theorem BDeSS10.section_6_2_gamma_vector : type_of% @CliffordAnalysis.BDeSS10.section_6_2_gamma_vector := @CliffordAnalysis.BDeSS10.section_6_2_gamma_vector
+
+theorem BDeSS10.section_6_2_gamma_inner : type_of% @CliffordAnalysis.BDeSS10.section_6_2_gamma_inner := @CliffordAnalysis.BDeSS10.section_6_2_gamma_inner
+
+theorem BDeSS10.equation_11 : type_of% @CliffordAnalysis.BDeSS10.equation_11 := @CliffordAnalysis.BDeSS10.equation_11
+
+theorem BDeSS10.section_6_2_gamma_wedgeSq : type_of% @CliffordAnalysis.BDeSS10.section_6_2_gamma_wedgeSq := @CliffordAnalysis.BDeSS10.section_6_2_gamma_wedgeSq
+
+theorem BDeSS10.section_6_2_gamma_chain : type_of% @CliffordAnalysis.BDeSS10.section_6_2_gamma_chain := @CliffordAnalysis.BDeSS10.section_6_2_gamma_chain
+
+theorem BDeSS10.equation_12 : type_of% @CliffordAnalysis.BDeSS10.equation_12 := @CliffordAnalysis.BDeSS10.equation_12
+
+theorem BDeSS10.section_6_2_bessel_deriv : type_of% @CliffordAnalysis.BDeSS10.section_6_2_bessel_deriv := @CliffordAnalysis.BDeSS10.section_6_2_bessel_deriv
+
+theorem BDeSS10.section_6_2_bessel_recurrence : type_of% @CliffordAnalysis.BDeSS10.section_6_2_bessel_recurrence := @CliffordAnalysis.BDeSS10.section_6_2_bessel_recurrence
+
+theorem BDeSS10.section_6_2_even_part : type_of% @CliffordAnalysis.BDeSS10.section_6_2_even_part := @CliffordAnalysis.BDeSS10.section_6_2_even_part
+
+theorem BDeSS10.section_6_2_even : type_of% @CliffordAnalysis.BDeSS10.section_6_2_even := @CliffordAnalysis.BDeSS10.section_6_2_even
+
+theorem BDeSS10.section_6_2_odd_part : type_of% @CliffordAnalysis.BDeSS10.section_6_2_odd_part := @CliffordAnalysis.BDeSS10.section_6_2_odd_part
+
+theorem BDeSS10.section_6_2_odd : type_of% @CliffordAnalysis.BDeSS10.section_6_2_odd := @CliffordAnalysis.BDeSS10.section_6_2_odd
+
+theorem BDeSS10.section_6_2_kernel : type_of% @CliffordAnalysis.BDeSS10.section_6_2_kernel := @CliffordAnalysis.BDeSS10.section_6_2_kernel
+
+theorem BDeSS10.section_6_3_kernel : type_of% @CliffordAnalysis.BDeSS10.section_6_3_kernel := @CliffordAnalysis.BDeSS10.section_6_3_kernel
+
+theorem BDeSS10.section_6_3_constants : type_of% @CliffordAnalysis.BDeSS10.section_6_3_constants := @CliffordAnalysis.BDeSS10.section_6_3_constants
+
+theorem BDeSSqh.section_2_orthonormal : type_of% @CliffordAnalysis.BDeSSqh.section_2_orthonormal := @CliffordAnalysis.BDeSSqh.section_2_orthonormal
+
+theorem BDeSSqh.section_2_unique : type_of% @CliffordAnalysis.BDeSSqh.section_2_unique := @CliffordAnalysis.BDeSSqh.section_2_unique
+
+theorem BDeSSqh.section_2_weight_summable : type_of% @CliffordAnalysis.BDeSSqh.section_2_weight_summable := @CliffordAnalysis.BDeSSqh.section_2_weight_summable
+
+theorem BDeSSqh.section_2_weight_pos : type_of% @CliffordAnalysis.BDeSSqh.section_2_weight_pos := @CliffordAnalysis.BDeSSqh.section_2_weight_pos
+
+theorem BDeSSqh.equation_1 : type_of% @CliffordAnalysis.BDeSSqh.equation_1 := @CliffordAnalysis.BDeSSqh.equation_1
+
+theorem BDeSSqh.equation_2 : type_of% @CliffordAnalysis.BDeSSqh.equation_2 := @CliffordAnalysis.BDeSSqh.equation_2
+
+theorem BDeSSqh.section_2_basis : type_of% @CliffordAnalysis.BDeSSqh.section_2_basis := @CliffordAnalysis.BDeSSqh.section_2_basis
+
+theorem BDeSSqh.section_2_coefficient : type_of% @CliffordAnalysis.BDeSSqh.section_2_coefficient := @CliffordAnalysis.BDeSSqh.section_2_coefficient
+
+theorem BDeSSqh.section_2_convolution : type_of% @CliffordAnalysis.BDeSSqh.section_2_convolution := @CliffordAnalysis.BDeSSqh.section_2_convolution
+
+theorem BDeSSqh.section_2_filter_derivative : type_of% @CliffordAnalysis.BDeSSqh.section_2_filter_derivative := @CliffordAnalysis.BDeSSqh.section_2_filter_derivative
+
+theorem BDeSSqh.section_2_pattern : type_of% @CliffordAnalysis.BDeSSqh.section_2_pattern := @CliffordAnalysis.BDeSSqh.section_2_pattern
+
+theorem BDeSSqh.section_2_pattern_window : type_of% @CliffordAnalysis.BDeSSqh.section_2_pattern_window := @CliffordAnalysis.BDeSSqh.section_2_pattern_window
+
+theorem BDeSSqh.section_2_pattern_windows : type_of% @CliffordAnalysis.BDeSSqh.section_2_pattern_windows := @CliffordAnalysis.BDeSSqh.section_2_pattern_windows
+
+theorem BDeSSqh.section_3_relations : type_of% @CliffordAnalysis.BDeSSqh.section_3_relations := @CliffordAnalysis.BDeSSqh.section_3_relations
+
+theorem BDeSSqh.section_3_conjugation : type_of% @CliffordAnalysis.BDeSSqh.section_3_conjugation := @CliffordAnalysis.BDeSSqh.section_3_conjugation
+
+theorem BDeSSqh.section_3_conjugation_I : type_of% @CliffordAnalysis.BDeSSqh.section_3_conjugation_I := @CliffordAnalysis.BDeSSqh.section_3_conjugation_I
+
+theorem BDeSSqh.section_3_embedding : type_of% @CliffordAnalysis.BDeSSqh.section_3_embedding := @CliffordAnalysis.BDeSSqh.section_3_embedding
+
+theorem BDeSSqh.equation_3 : type_of% @CliffordAnalysis.BDeSSqh.equation_3 := @CliffordAnalysis.BDeSSqh.equation_3
+
+theorem BDeSSqh.section_3_scalar_product : type_of% @CliffordAnalysis.BDeSSqh.section_3_scalar_product := @CliffordAnalysis.BDeSSqh.section_3_scalar_product
+
+theorem BDeSSqh.section_3_product_cross : type_of% @CliffordAnalysis.BDeSSqh.section_3_product_cross := @CliffordAnalysis.BDeSSqh.section_3_product_cross
+
+theorem BDeSSqh.section_3_square : type_of% @CliffordAnalysis.BDeSSqh.section_3_square := @CliffordAnalysis.BDeSSqh.section_3_square
+
+theorem BDeSSqh.section_3_inverse : type_of% @CliffordAnalysis.BDeSSqh.section_3_inverse := @CliffordAnalysis.BDeSSqh.section_3_inverse
+
+theorem BDeSSqh.section_3_dirac_sq : type_of% @CliffordAnalysis.BDeSSqh.section_3_dirac_sq := @CliffordAnalysis.BDeSSqh.section_3_dirac_sq
+
+theorem BDeSSqh.section_3_riesz : type_of% @CliffordAnalysis.BDeSSqh.section_3_riesz := @CliffordAnalysis.BDeSSqh.section_3_riesz
+
+theorem BDeSSqh.section_3_fourier : type_of% @CliffordAnalysis.BDeSSqh.section_3_fourier := @CliffordAnalysis.BDeSSqh.section_3_fourier
+
+theorem BDeSSqh.section_4_1_rodrigues : type_of% @CliffordAnalysis.BDeSSqh.section_4_1_rodrigues := @CliffordAnalysis.BDeSSqh.section_4_1_rodrigues
+
+theorem BDeSSqh.section_4_1_first : type_of% @CliffordAnalysis.BDeSSqh.section_4_1_first := @CliffordAnalysis.BDeSSqh.section_4_1_first
+
+theorem BDeSSqh.section_4_1_third_polar : type_of% @CliffordAnalysis.BDeSSqh.section_4_1_third_polar := @CliffordAnalysis.BDeSSqh.section_4_1_third_polar
+
+theorem BDeSSqh.section_4_1_spherical : type_of% @CliffordAnalysis.BDeSSqh.section_4_1_spherical := @CliffordAnalysis.BDeSSqh.section_4_1_spherical
+
+theorem BDeSSqh.section_4_1_degree : type_of% @CliffordAnalysis.BDeSSqh.section_4_1_degree := @CliffordAnalysis.BDeSSqh.section_4_1_degree
+
+theorem BDeSSqh.section_4_1_parity : type_of% @CliffordAnalysis.BDeSSqh.section_4_1_parity := @CliffordAnalysis.BDeSSqh.section_4_1_parity
+
+theorem BDeSSqh.section_4_1_real : type_of% @CliffordAnalysis.BDeSSqh.section_4_1_real := @CliffordAnalysis.BDeSSqh.section_4_1_real
+
+theorem BDeSSqh.section_4_1_pure : type_of% @CliffordAnalysis.BDeSSqh.section_4_1_pure := @CliffordAnalysis.BDeSSqh.section_4_1_pure
+
+theorem BDeSSqh.section_4_1_recurrence : type_of% @CliffordAnalysis.BDeSSqh.section_4_1_recurrence := @CliffordAnalysis.BDeSSqh.section_4_1_recurrence
+
+theorem BDeSSqh.equation_4 : type_of% @CliffordAnalysis.BDeSSqh.equation_4 := @CliffordAnalysis.BDeSSqh.equation_4
+
+theorem BDeSSqh.section_4_1_gamma_even : type_of% @CliffordAnalysis.BDeSSqh.section_4_1_gamma_even := @CliffordAnalysis.BDeSSqh.section_4_1_gamma_even
+
+theorem BDeSSqh.section_4_1_gamma_odd : type_of% @CliffordAnalysis.BDeSSqh.section_4_1_gamma_odd := @CliffordAnalysis.BDeSSqh.section_4_1_gamma_odd
+
+theorem BDeSSqh.section_4_2_window : type_of% @CliffordAnalysis.BDeSSqh.section_4_2_window := @CliffordAnalysis.BDeSSqh.section_4_2_window
+
+theorem BDeSSqh.equation_5 : type_of% @CliffordAnalysis.BDeSSqh.equation_5 := @CliffordAnalysis.BDeSSqh.equation_5
+
+theorem BDeSSqh.section_4_2_weight_pos : type_of% @CliffordAnalysis.BDeSSqh.section_4_2_weight_pos := @CliffordAnalysis.BDeSSqh.section_4_2_weight_pos
+
+theorem BDeSSqh.section_4_2_orthogonality : type_of% @CliffordAnalysis.BDeSSqh.section_4_2_orthogonality := @CliffordAnalysis.BDeSSqh.section_4_2_orthogonality
+
+theorem BDeSSqh.section_4_2_function_even : type_of% @CliffordAnalysis.BDeSSqh.section_4_2_function_even := @CliffordAnalysis.BDeSSqh.section_4_2_function_even
+
+theorem BDeSSqh.section_4_2_function_odd : type_of% @CliffordAnalysis.BDeSSqh.section_4_2_function_odd := @CliffordAnalysis.BDeSSqh.section_4_2_function_odd
+
+theorem BDeSSqh.section_4_2_function_orthogonality : type_of% @CliffordAnalysis.BDeSSqh.section_4_2_function_orthogonality := @CliffordAnalysis.BDeSSqh.section_4_2_function_orthogonality
+
+theorem BDeSSqh.equation_6_printed : type_of% @CliffordAnalysis.BDeSSqh.equation_6_printed := @CliffordAnalysis.BDeSSqh.equation_6_printed
+
+theorem BDeSSqh.equation_6_coefficients : type_of% @CliffordAnalysis.BDeSSqh.equation_6_coefficients := @CliffordAnalysis.BDeSSqh.equation_6_coefficients
+
+theorem BDeSSqh.section_4_2_coefficients : type_of% @CliffordAnalysis.BDeSSqh.section_4_2_coefficients := @CliffordAnalysis.BDeSSqh.section_4_2_coefficients
+
+theorem BDeSSqh.equation_10_printed : type_of% @CliffordAnalysis.BDeSSqh.equation_10_printed := @CliffordAnalysis.BDeSSqh.equation_10_printed
+
+theorem BDeSSqh.equation_10 : type_of% @CliffordAnalysis.BDeSSqh.equation_10 := @CliffordAnalysis.BDeSSqh.equation_10
+
+theorem BDeSSqh.section_4_2_pattern : type_of% @CliffordAnalysis.BDeSSqh.section_4_2_pattern := @CliffordAnalysis.BDeSSqh.section_4_2_pattern
+
+theorem BDeSSqh.section_4_2_convolution : type_of% @CliffordAnalysis.BDeSSqh.section_4_2_convolution := @CliffordAnalysis.BDeSSqh.section_4_2_convolution
+
+theorem BDeSSqh.section_4_2_filter : type_of% @CliffordAnalysis.BDeSSqh.section_4_2_filter := @CliffordAnalysis.BDeSSqh.section_4_2_filter
+
+theorem BDeSSqh.section_4_2_filter_derivative : type_of% @CliffordAnalysis.BDeSSqh.section_4_2_filter_derivative := @CliffordAnalysis.BDeSSqh.section_4_2_filter_derivative
+
+theorem BDeSSqh.section_4_2_filter_fourier : type_of% @CliffordAnalysis.BDeSSqh.section_4_2_filter_fourier := @CliffordAnalysis.BDeSSqh.section_4_2_filter_fourier
+
+theorem BDeSSqh.section_4_2_real_signal_even : type_of% @CliffordAnalysis.BDeSSqh.section_4_2_real_signal_even := @CliffordAnalysis.BDeSSqh.section_4_2_real_signal_even
+
+theorem BDeSSqh.section_4_2_real_signal_odd : type_of% @CliffordAnalysis.BDeSSqh.section_4_2_real_signal_odd := @CliffordAnalysis.BDeSSqh.section_4_2_real_signal_odd
+
+theorem BDeSSqh.section_4_3_odd_hermite : type_of% @CliffordAnalysis.BDeSSqh.section_4_3_odd_hermite := @CliffordAnalysis.BDeSSqh.section_4_3_odd_hermite
+
+theorem BDeSSqh.section_4_3_odd_filter : type_of% @CliffordAnalysis.BDeSSqh.section_4_3_odd_filter := @CliffordAnalysis.BDeSSqh.section_4_3_odd_filter
+
+theorem BDeSSqh.section_4_3_odd_filter_factor : type_of% @CliffordAnalysis.BDeSSqh.section_4_3_odd_filter_factor := @CliffordAnalysis.BDeSSqh.section_4_3_odd_filter_factor
+
+theorem BDeSSqh.section_4_3_split : type_of% @CliffordAnalysis.BDeSSqh.section_4_3_split := @CliffordAnalysis.BDeSSqh.section_4_3_split
+
+theorem BDeSSqh.section_4_3_directions : type_of% @CliffordAnalysis.BDeSSqh.section_4_3_directions := @CliffordAnalysis.BDeSSqh.section_4_3_directions
+
+theorem BDeSSqh.section_4_3_even_pure : type_of% @CliffordAnalysis.BDeSSqh.section_4_3_even_pure := @CliffordAnalysis.BDeSSqh.section_4_3_even_pure
+
+theorem BDeSSqh.section_5_1_cwt : type_of% @CliffordAnalysis.BDeSSqh.section_5_1_cwt := @CliffordAnalysis.BDeSSqh.section_5_1_cwt
+
+theorem BDeSSqh.section_5_1_dilate_translate : type_of% @CliffordAnalysis.BDeSSqh.section_5_1_dilate_translate := @CliffordAnalysis.BDeSSqh.section_5_1_dilate_translate
+
+theorem BDeSSqh.section_5_1_admissibility_const : type_of% @CliffordAnalysis.BDeSSqh.section_5_1_admissibility_const := @CliffordAnalysis.BDeSSqh.section_5_1_admissibility_const
+
+theorem BDeSSqh.section_5_1_mean_zero : type_of% @CliffordAnalysis.BDeSSqh.section_5_1_mean_zero := @CliffordAnalysis.BDeSSqh.section_5_1_mean_zero
+
+theorem BDeSSqh.section_5_1_oscillating : type_of% @CliffordAnalysis.BDeSSqh.section_5_1_oscillating := @CliffordAnalysis.BDeSSqh.section_5_1_oscillating
+
+theorem BDeSSqh.section_5_1_decay : type_of% @CliffordAnalysis.BDeSSqh.section_5_1_decay := @CliffordAnalysis.BDeSSqh.section_5_1_decay
+
+theorem BDeSSqh.section_5_2_integral_eq_zero : type_of% @CliffordAnalysis.BDeSSqh.section_5_2_integral_eq_zero := @CliffordAnalysis.BDeSSqh.section_5_2_integral_eq_zero
+
+theorem BDeSSqh.section_5_2_wavelet_eq : type_of% @CliffordAnalysis.BDeSSqh.section_5_2_wavelet_eq := @CliffordAnalysis.BDeSSqh.section_5_2_wavelet_eq
+
+theorem BDeSSqh.section_5_2_integrable : type_of% @CliffordAnalysis.BDeSSqh.section_5_2_integrable := @CliffordAnalysis.BDeSSqh.section_5_2_integrable
+
+theorem BDeSSqh.section_5_2_memLp_two : type_of% @CliffordAnalysis.BDeSSqh.section_5_2_memLp_two := @CliffordAnalysis.BDeSSqh.section_5_2_memLp_two
+
+theorem BDeSSqh.section_5_2_scalar_of_even : type_of% @CliffordAnalysis.BDeSSqh.section_5_2_scalar_of_even := @CliffordAnalysis.BDeSSqh.section_5_2_scalar_of_even
+
+theorem BDeSSqh.section_5_2_pure_of_odd : type_of% @CliffordAnalysis.BDeSSqh.section_5_2_pure_of_odd := @CliffordAnalysis.BDeSSqh.section_5_2_pure_of_odd
+
+theorem BDeSSqh.section_5_2_fourier : type_of% @CliffordAnalysis.BDeSSqh.section_5_2_fourier := @CliffordAnalysis.BDeSSqh.section_5_2_fourier
+
+theorem BDeSSqh.section_5_2_moments : type_of% @CliffordAnalysis.BDeSSqh.section_5_2_moments := @CliffordAnalysis.BDeSSqh.section_5_2_moments
+
+theorem BDeSSqh.section_5_3_family : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_family := @CliffordAnalysis.BDeSSqh.section_5_3_family
+
+theorem BDeSSqh.section_5_3_family_fourier : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_family_fourier := @CliffordAnalysis.BDeSSqh.section_5_3_family_fourier
+
+theorem BDeSSqh.equation_7_def : type_of% @CliffordAnalysis.BDeSSqh.equation_7_def := @CliffordAnalysis.BDeSSqh.equation_7_def
+
+theorem BDeSSqh.equation_7 : type_of% @CliffordAnalysis.BDeSSqh.equation_7 := @CliffordAnalysis.BDeSSqh.equation_7
+
+theorem BDeSSqh.section_5_3_fourier_first : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_fourier_first := @CliffordAnalysis.BDeSSqh.section_5_3_fourier_first
+
+theorem BDeSSqh.section_5_3_fourier_second : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_fourier_second := @CliffordAnalysis.BDeSSqh.section_5_3_fourier_second
+
+theorem BDeSSqh.section_5_3_fourier_third : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_fourier_third := @CliffordAnalysis.BDeSSqh.section_5_3_fourier_third
+
+theorem BDeSSqh.section_5_3_maps_into : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_maps_into := @CliffordAnalysis.BDeSSqh.section_5_3_maps_into
+
+theorem BDeSSqh.section_5_3_inner : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_inner := @CliffordAnalysis.BDeSSqh.section_5_3_inner
+
+theorem BDeSSqh.section_5_3_parseval : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_parseval := @CliffordAnalysis.BDeSSqh.section_5_3_parseval
+
+theorem BDeSSqh.section_5_3_parseval_chain_first : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_parseval_chain_first := @CliffordAnalysis.BDeSSqh.section_5_3_parseval_chain_first
+
+theorem BDeSSqh.section_5_3_parseval_chain_second : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_parseval_chain_second := @CliffordAnalysis.BDeSSqh.section_5_3_parseval_chain_second
+
+theorem BDeSSqh.section_5_3_admissibility : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_admissibility := @CliffordAnalysis.BDeSSqh.section_5_3_admissibility
+
+theorem BDeSSqh.section_5_3_parseval_fourier : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_parseval_fourier := @CliffordAnalysis.BDeSSqh.section_5_3_parseval_fourier
+
+theorem BDeSSqh.section_5_3_isometry : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_isometry := @CliffordAnalysis.BDeSSqh.section_5_3_isometry
+
+theorem BDeSSqh.section_5_3_invariant : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_invariant := @CliffordAnalysis.BDeSSqh.section_5_3_invariant
+
+theorem BDeSSqh.section_5_3_admissibility_const_first : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_admissibility_const_first := @CliffordAnalysis.BDeSSqh.section_5_3_admissibility_const_first
+
+theorem BDeSSqh.section_5_3_admissibility_const_second : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_admissibility_const_second := @CliffordAnalysis.BDeSSqh.section_5_3_admissibility_const_second
+
+theorem BDeSSqh.section_5_3_admissibility_const_third : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_admissibility_const_third := @CliffordAnalysis.BDeSSqh.section_5_3_admissibility_const_third
+
+theorem BDeSSqh.section_5_3_admissibility_const_value : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_admissibility_const_value := @CliffordAnalysis.BDeSSqh.section_5_3_admissibility_const_value
+
+theorem BDeSSqh.section_5_3_not_surjective : type_of% @CliffordAnalysis.BDeSSqh.section_5_3_not_surjective := @CliffordAnalysis.BDeSSqh.section_5_3_not_surjective
+
+theorem BDeSSqh.equation_8 : type_of% @CliffordAnalysis.BDeSSqh.equation_8 := @CliffordAnalysis.BDeSSqh.equation_8
+
+theorem BDeSSqh.equation_8_bracket : type_of% @CliffordAnalysis.BDeSSqh.equation_8_bracket := @CliffordAnalysis.BDeSSqh.equation_8_bracket
+
+theorem BDeSSqh.section_6_coefficients : type_of% @CliffordAnalysis.BDeSSqh.section_6_coefficients := @CliffordAnalysis.BDeSSqh.section_6_coefficients
+
+theorem BDeSSqh.equation_9_printed : type_of% @CliffordAnalysis.BDeSSqh.equation_9_printed := @CliffordAnalysis.BDeSSqh.equation_9_printed
+
+theorem BDeSSqh.equation_9 : type_of% @CliffordAnalysis.BDeSSqh.equation_9 := @CliffordAnalysis.BDeSSqh.equation_9
+
+theorem BDeSSqh.section_6_connection : type_of% @CliffordAnalysis.BDeSSqh.section_6_connection := @CliffordAnalysis.BDeSSqh.section_6_connection
+
+theorem BDeSSqh.section_7_filter_D1 : type_of% @CliffordAnalysis.BDeSSqh.section_7_filter_D1 := @CliffordAnalysis.BDeSSqh.section_7_filter_D1
+
+theorem BDeSSqh.section_7_coefficient_L1 : type_of% @CliffordAnalysis.BDeSSqh.section_7_coefficient_L1 := @CliffordAnalysis.BDeSSqh.section_7_coefficient_L1
+
+theorem BDeSSqh.section_7_coefficient_L1_hermiteCoeff : type_of% @CliffordAnalysis.BDeSSqh.section_7_coefficient_L1_hermiteCoeff := @CliffordAnalysis.BDeSSqh.section_7_coefficient_L1_hermiteCoeff
+
+theorem BDeSSqh.section_7_infinite_rod : type_of% @CliffordAnalysis.BDeSSqh.section_7_infinite_rod := @CliffordAnalysis.BDeSSqh.section_7_infinite_rod
+
+theorem BDeSSqh.section_7_infinite_rod_decay : type_of% @CliffordAnalysis.BDeSSqh.section_7_infinite_rod_decay := @CliffordAnalysis.BDeSSqh.section_7_infinite_rod_decay
+
+theorem BDeSSqh.section_7_infinite_rod_axis : type_of% @CliffordAnalysis.BDeSSqh.section_7_infinite_rod_axis := @CliffordAnalysis.BDeSSqh.section_7_infinite_rod_axis
+
+theorem BDeSSqh.section_7_thin_plate : type_of% @CliffordAnalysis.BDeSSqh.section_7_thin_plate := @CliffordAnalysis.BDeSSqh.section_7_thin_plate
+
+theorem BDeSSqh.section_7_thin_plate_plane : type_of% @CliffordAnalysis.BDeSSqh.section_7_thin_plate_plane := @CliffordAnalysis.BDeSSqh.section_7_thin_plate_plane
+
+theorem BDeSSqh.section_7_thin_plate_decay : type_of% @CliffordAnalysis.BDeSSqh.section_7_thin_plate_decay := @CliffordAnalysis.BDeSSqh.section_7_thin_plate_decay
+
+theorem BDeSSqh.section_7_semi_infinite_rod : type_of% @CliffordAnalysis.BDeSSqh.section_7_semi_infinite_rod := @CliffordAnalysis.BDeSSqh.section_7_semi_infinite_rod
+
+theorem BDeSSqh.section_7_erf_def : type_of% @CliffordAnalysis.BDeSSqh.section_7_erf_def := @CliffordAnalysis.BDeSSqh.section_7_erf_def
+
+theorem BDeSSqh.section_7_semi_infinite_rod_axis : type_of% @CliffordAnalysis.BDeSSqh.section_7_semi_infinite_rod_axis := @CliffordAnalysis.BDeSSqh.section_7_semi_infinite_rod_axis
+
+theorem BDeSSqh.section_7_semi_infinite_rod_extreme : type_of% @CliffordAnalysis.BDeSSqh.section_7_semi_infinite_rod_extreme := @CliffordAnalysis.BDeSSqh.section_7_semi_infinite_rod_extreme
+
+theorem BDeSSqh.section_7_semi_infinite_rod_atBot : type_of% @CliffordAnalysis.BDeSSqh.section_7_semi_infinite_rod_atBot := @CliffordAnalysis.BDeSSqh.section_7_semi_infinite_rod_atBot
+
+theorem BDeSSqh.section_7_semi_infinite_rod_atTop : type_of% @CliffordAnalysis.BDeSSqh.section_7_semi_infinite_rod_atTop := @CliffordAnalysis.BDeSSqh.section_7_semi_infinite_rod_atTop
+
+theorem BDeSSqh.section_7_semi_infinite_rod_atTop_e1 : type_of% @CliffordAnalysis.BDeSSqh.section_7_semi_infinite_rod_atTop_e1 := @CliffordAnalysis.BDeSSqh.section_7_semi_infinite_rod_atTop_e1
+
+theorem BDeSSqh.section_7_finite_rod : type_of% @CliffordAnalysis.BDeSSqh.section_7_finite_rod := @CliffordAnalysis.BDeSSqh.section_7_finite_rod
+
+theorem BDeSSqh.section_7_finite_rod_atTop : type_of% @CliffordAnalysis.BDeSSqh.section_7_finite_rod_atTop := @CliffordAnalysis.BDeSSqh.section_7_finite_rod_atTop
+
+theorem BDeSSqh.section_7_finite_rod_atBot : type_of% @CliffordAnalysis.BDeSSqh.section_7_finite_rod_atBot := @CliffordAnalysis.BDeSSqh.section_7_finite_rod_atBot
+
+theorem BDeSSqh.section_7_finite_rod_axis : type_of% @CliffordAnalysis.BDeSSqh.section_7_finite_rod_axis := @CliffordAnalysis.BDeSSqh.section_7_finite_rod_axis
+
+theorem BDeSSqh.section_7_finite_rod_extrema_printed : type_of% @CliffordAnalysis.BDeSSqh.section_7_finite_rod_extrema_printed := @CliffordAnalysis.BDeSSqh.section_7_finite_rod_extrema_printed
+
+theorem BDeSSqh.section_7_finite_rod_extrema : type_of% @CliffordAnalysis.BDeSSqh.section_7_finite_rod_extrema := @CliffordAnalysis.BDeSSqh.section_7_finite_rod_extrema
+
+theorem BDeSSqh.section_7_finite_rod_root : type_of% @CliffordAnalysis.BDeSSqh.section_7_finite_rod_root := @CliffordAnalysis.BDeSSqh.section_7_finite_rod_root
+
+theorem BDeSSqh.section_7_finite_rod_max_near : type_of% @CliffordAnalysis.BDeSSqh.section_7_finite_rod_max_near := @CliffordAnalysis.BDeSSqh.section_7_finite_rod_max_near
 
 theorem BP82.section_2_1_i : type_of% @CliffordAnalysis.BP82.section_2_1_i := @CliffordAnalysis.BP82.section_2_1_i
 
@@ -972,6 +5370,10 @@ theorem BVAbv.theorem_2_2_i : type_of% @CliffordAnalysis.BVAbv.theorem_2_2_i := 
 theorem BVAbv.theorem_2_2_ii : type_of% @CliffordAnalysis.BVAbv.theorem_2_2_ii := @CliffordAnalysis.BVAbv.theorem_2_2_ii
 
 theorem BVAbv.theorem_2_3_i : type_of% @CliffordAnalysis.BVAbv.theorem_2_3_i := @CliffordAnalysis.BVAbv.theorem_2_3_i
+
+theorem BVAbv.theorem_2_3_ii : type_of% @CliffordAnalysis.BVAbv.theorem_2_3_ii := @CliffordAnalysis.BVAbv.theorem_2_3_ii
+
+theorem BVAbv.remark_2_3 : type_of% @CliffordAnalysis.BVAbv.remark_2_3 := @CliffordAnalysis.BVAbv.remark_2_3
 
 theorem Bra19.equation_2 : type_of% @CliffordAnalysis.Bra19.equation_2 := @CliffordAnalysis.Bra19.equation_2
 

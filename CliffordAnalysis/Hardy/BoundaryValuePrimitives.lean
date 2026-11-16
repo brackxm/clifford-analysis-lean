@@ -209,18 +209,6 @@ theorem exists_smoothCKMonogenicOnNhd_eqOn_iterate (hn : 2 ≤ n + 1)
 
 /-! ## The reflected difference [BDS82, 26.6] -/
 
-/-- `∂₀` anticommutes with the reflection `(x₀, x) ↦ (−x₀, x)`. -/
-theorem smoothCKTimeDerivative_comp_neg
-    (F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n) (p : ℝ × EuclideanPoint n) :
-    smoothCKTimeDerivative (fun q => F (-q.1, q.2)) p =
-      -smoothCKTimeDerivative F (-p.1, p.2) := by
-  simp only [smoothCKTimeDerivative]
-  rw [← map_neg]
-  congr 1
-  funext s
-  rw [Pi.neg_apply]
-  exact deriv_comp_neg (f := fun t => euclideanCliffordCoordinateEquiv n (F (t, p.2)) s) p.1
-
 /-- **The reflection turns `D` into `−D̄`** [BDS82, 26.6, p. 207]:
 `D̄ [F(−x₀, x)] = −(D F)(−x₀, x)`, `−x̄ = (−x₀, x)`. -/
 theorem smoothCKConjugateDirac_comp_neg
@@ -264,11 +252,8 @@ theorem smoothCKConjugateDirac_sub_comp_neg
     (hs.contDiffAt (hΩ.mem_nhds hp)).differentiableAt (by simp)
   have h₂' : DifferentiableAt ℝ (ckCoordinates f) (-p.1, p.2) :=
     (hs.contDiffAt (hΩ.mem_nhds hp')).differentiableAt (by simp)
-  have h₂ : DifferentiableAt ℝ (ckCoordinates fun q => f (-q.1, q.2)) p := by
-    have hc : ckCoordinates (fun q => f (-q.1, q.2)) =
-        ckCoordinates f ∘ fun q : ℝ × EuclideanPoint n => (-q.1, q.2) := rfl
-    rw [hc]
-    exact h₂'.comp p (by fun_prop)
+  have h₂ : DifferentiableAt ℝ (ckCoordinates fun q => f (-q.1, q.2)) p :=
+    differentiableAt_reflect h₂'
   have hD' := hD hp'
   rw [Pi.zero_apply] at hD'
   rw [smoothCKConjugateDirac_sub h₁ h₂, smoothCKConjugateDirac_comp_neg, hD', neg_zero,

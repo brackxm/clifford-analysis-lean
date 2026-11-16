@@ -730,9 +730,6 @@ theorem spherePositionL2_sphereSmoothL2 {U : EuclideanPoint n → EuclideanCliff
     rw [h1, h2, h3]
   exact Lp.ext (h.mono fun η hη => (cliffordEuclideanCoord n).symm.injective hη)
 
-theorem cliffordSmooth_ι : CliffordSmooth fun x : EuclideanPoint n => ιₙ x :=
-  (LinearMap.toContinuousLinearMap ((𝔈).toLinearMap ∘ₗ ιₙ)).contDiff
-
 /-- **[BDeS09, (3.2)–(3.4)] (the Plemelj–Sokhotzki formulae)**, `n ≥ 3`: for `u` the trace of a
 smooth `U`, the principal value `H[u](ξ) = (2/a_n) Pv ∫ (1 + ξζ)/|ξ − ζ|ⁿ u(ζ) dS(ζ)` exists at every
 `ξ` of the sphere, the Cauchy integral tends to `½u(ξ) + ½H[u](ξ)` from the ball and to

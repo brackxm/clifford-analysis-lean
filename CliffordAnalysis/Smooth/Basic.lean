@@ -46,6 +46,20 @@ def euclideanCliffordCoordinateEquiv (n : ℕ) :
   (euclideanCliffordBasis n).repr ≪≫ₗ
     Finsupp.linearEquivFunOnFinite ℝ ℝ (Finset (Fin n))
 
+/-- The coordinates of a basis element. -/
+theorem euclideanCliffordCoordinateEquiv_basis_apply {n : ℕ} (S T : Finset (Fin n)) :
+    euclideanCliffordCoordinateEquiv n (euclideanCliffordBasis n S) T =
+      if S = T then 1 else 0 := by
+  simp [euclideanCliffordCoordinateEquiv, Finsupp.single_apply]
+
+/-- `a = ∑_A a_A e_A`. -/
+theorem sum_coord_smul_euclideanCliffordMonomial {n : ℕ} (a : EuclideanCliffordAlgebra n) :
+    ∑ A, euclideanCliffordCoordinateEquiv n a A • euclideanCliffordMonomial n A = a := by
+  conv_rhs => rw [← (euclideanCliffordBasis n).sum_repr a]
+  refine Finset.sum_congr rfl fun A _ => ?_
+  rw [euclideanCliffordBasis_eq_monomial]
+  rfl
+
 /-- The vector `y ∈ ℝⁿ` as an element of the Clifford algebra, in coordinates, as a continuous
 linear map. -/
 def ckVectorCoordCLM (n : ℕ) : EuclideanPoint n →L[ℝ] EuclideanCliffordCoordinates n :=
@@ -62,6 +76,11 @@ representation is smooth. -/
 def CliffordSmooth {n : ℕ}
     (f : EuclideanPoint n → EuclideanCliffordAlgebra n) : Prop :=
   ContDiff ℝ ∞ (fun x => euclideanCliffordCoordinateEquiv n (f x))
+
+/-- The vector variable `x ↦ x` is smooth. -/
+theorem cliffordSmooth_ι {n : ℕ} :
+    CliffordSmooth fun x : EuclideanPoint n => CliffordAlgebra.ι (euclideanQuadraticForm n) x :=
+  (ckVectorCoordCLM n).contDiff
 
 /-- A Clifford-valued Euclidean function is `C^k` when its canonical finite coordinate
 representation is `C^k`.  This is `CliffordSmooth` at finite regularity: the classical
@@ -94,6 +113,19 @@ theorem euclideanNormSq_smul {n : ℕ} (t : ℝ) (y : EuclideanPoint n) :
     euclideanNormSq (t • y) = t ^ 2 * euclideanNormSq y := by
   simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow, Finset.mul_sum]
 
+/-- `|−x|² = |x|²`. -/
+theorem euclideanNormSq_neg {n : ℕ} (x : EuclideanPoint n) :
+    euclideanNormSq (-x) = euclideanNormSq x := by
+  simp [euclideanNormSq]
+
+/-- `|u|² > 0` for `u ≠ 0`. -/
+theorem euclideanNormSq_pos {n : ℕ} {u : EuclideanPoint n} (hu : u ≠ 0) : 0 < euclideanNormSq u := by
+  refine lt_of_le_of_ne (euclideanNormSq_nonneg u) fun h => hu ?_
+  funext i
+  have := (Finset.sum_eq_zero_iff_of_nonneg fun j _ => sq_nonneg (u j)).mp h.symm i
+    (Finset.mem_univ i)
+  simpa using this
+
 /-- The Euclidean quadratic form of `Cl_{0,n}` is `−|x|²`. -/
 theorem euclideanQuadraticForm_apply {n : ℕ} (x : EuclideanPoint n) :
     euclideanQuadraticForm n x = -euclideanNormSq x :=
@@ -104,6 +136,12 @@ theorem ι_mul_ι_self {n : ℕ} (x : EuclideanPoint n) :
     CliffordAlgebra.ι (euclideanQuadraticForm n) x * CliffordAlgebra.ι (euclideanQuadraticForm n) x =
       (-euclideanNormSq x) • (1 : EuclideanCliffordAlgebra n) := by
   rw [CliffordAlgebra.ι_sq_scalar, euclideanQuadraticForm_apply, Algebra.algebraMap_eq_smul_one]
+
+/-- **`x^{2i} = (−|x|²)ⁱ`** in `Cl_{0,n}`. -/
+theorem ι_pow_two_mul_eq_algebraMap {n : ℕ} (x : EuclideanPoint n) (i : ℕ) :
+    CliffordAlgebra.ι (euclideanQuadraticForm n) x ^ (2 * i) =
+      algebraMap ℝ (EuclideanCliffordAlgebra n) ((-euclideanNormSq x) ^ i) := by
+  rw [pow_mul, sq, ι_mul_ι_self, ← Algebra.algebraMap_eq_smul_one, ← map_pow]
 
 /-- `|x|²` along the `i`th coordinate line has derivative `2 xᵢ`. -/
 theorem hasDerivAt_euclideanNormSq_update {n : ℕ} (x : EuclideanPoint n) (i : Fin n) :

@@ -298,6 +298,15 @@ theorem coe_linearIsometrySphereHomeomorph
     (linearIsometrySphereHomeomorph e ω : EuclideanSpace ℝ (Fin n)) = e ω :=
   rfl
 
+/-- The antipodal map `ω ↦ −ω` of the sphere. -/
+def sphereAntipode (n : ℕ) : unitSphere n ≃ₜ unitSphere n :=
+  linearIsometrySphereHomeomorph (LinearIsometryEquiv.neg ℝ)
+
+@[simp]
+theorem coe_sphereAntipode (ω : unitSphere n) :
+    (sphereAntipode n ω : EuclideanSpace ℝ (Fin n)) = -(ω : EuclideanSpace ℝ (Fin n)) :=
+  rfl
+
 /-- The action of `A ∈ O(n)` on the unit sphere `S^{n−1}`, `ω ↦ A ω`, as a homeomorphism. -/
 def orthogonalSphereHomeomorph (A : Matrix.orthogonalGroup (Fin n) ℝ) :
     unitSphere n ≃ₜ unitSphere n :=

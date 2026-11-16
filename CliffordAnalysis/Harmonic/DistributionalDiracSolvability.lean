@@ -6,6 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.DiracSolvabilityGrowth
+public import ClassicalAnalysis.IteratedFDerivSymmetric
 
 /-!
 # `D S = T` for distributions given as derivatives of functions
@@ -77,14 +78,10 @@ theorem testLineDeriv_comm (v w : EuclideanPoint n) (φ : 𝓓(euclideanOpens n,
   have e1 : ∀ u, ⇑(testLineDeriv u φ) = fun y => fderiv ℝ φ y u := fun u =>
     funext fun y => (hL u φ y).trans (h1 u y)
   rw [e1, e1]
-  have hfd : ∀ u u' : EuclideanPoint n,
-      lineDeriv ℝ (fun y => fderiv ℝ φ y u) x u' = fderiv ℝ (fderiv ℝ φ) x u' u := fun u u' => by
-    have hdu : DifferentiableAt ℝ (fun y => fderiv ℝ φ y u) x :=
-      (hdd x).clm_apply (differentiableAt_const u)
-    rw [hdu.lineDeriv_eq_fderiv, fderiv_clm_apply (hdd x) (differentiableAt_const u)]
-    simp
-  rw [hfd, hfd]
-  exact (hφ.contDiffAt.isSymmSndFDerivAt (by simp)) v w
+  have hdu : ∀ u, DifferentiableAt ℝ (fun y => fderiv ℝ φ y u) x := fun u =>
+    (hdd x).clm_apply (differentiableAt_const u)
+  rw [(hdu _).lineDeriv_eq_fderiv, (hdu _).lineDeriv_eq_fderiv]
+  exact ClassicalAnalysis.fderiv_fderiv_apply_comm hφ (by simp) x _ _
 
 /-- The distributional line derivative on Clifford-valued distributions. -/
 abbrev distLineDeriv (v : EuclideanPoint n) :

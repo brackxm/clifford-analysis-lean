@@ -115,7 +115,8 @@ theorem gegenbauerRise_succ_left (y : ℝ) (j : ℕ) :
 /-- The rise is `2^j` times the Pochhammer symbol `(y/2)_j`. -/
 theorem gegenbauerRise_eq_ascPochhammer (y : ℝ) (j : ℕ) :
     gegenbauerRise y j = 2 ^ j * (ascPochhammer ℝ j).eval (y / 2) := by
-  rw [gegenbauerRise, ascPochhammer_eval_eq_prod_range, ← card_range j, ← prod_const,
+  rw [gegenbauerRise, ClassicalAnalysis.ascPochhammer_eval_eq_prod_range, ← card_range j,
+    ← prod_const,
     card_range, ← prod_mul_distrib]
   refine prod_congr rfl fun l _ => ?_
   ring

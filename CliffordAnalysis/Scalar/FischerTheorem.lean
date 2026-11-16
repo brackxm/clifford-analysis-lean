@@ -297,11 +297,8 @@ theorem fischerKernelPiece_scalarRadiusSquared (n d : ℕ) :
   rfl
 
 /-- `|x|² ≠ 0` for `0 < n`: it takes the value `n` at `(1, …, 1)`. -/
-theorem scalarRadiusSquared_ne_zero {n : ℕ} (hn : 0 < n) : scalarRadiusSquared n ≠ 0 := by
-  intro h
-  have he := congrArg (eval fun _ : Fin n => (1 : ℝ)) h
-  simp [scalarRadiusSquared] at he
-  omega
+theorem scalarRadiusSquared_ne_zero {n : ℕ} (hn : 0 < n) : scalarRadiusSquared n ≠ 0 :=
+  ClassicalAnalysis.polyRadiusSq_ne_zero hn
 
 /-- **The one-step scalar Fischer splitting, recovered**: `P_{j+2} = |x|² P_j ⊕ H_{j+2}`, as the
 case `p = |x|²` of Fischer's theorem. -/

@@ -428,4 +428,21 @@ theorem polynomialMonogenic_harmonicAt
       (cliffordCoordinatesL2 (cliffordPolynomialRealize n P)) y :=
   (polynomialMonogenic_realize_smoothMonogenic hP).harmonicAt y
 
+/-- **The Laplacian of a real function read in the inner-product model**. -/
+theorem smoothLaplacian_algebraMap_comp_symm {q : EuclideanSpace ℝ (Fin n) → ℝ}
+    {z : EuclideanPoint n} (hq : ContDiffAt ℝ 2 q ((euclideanSpaceEquiv n).symm z)) :
+    smoothLaplacian (fun y => algebraMap ℝ (EuclideanCliffordAlgebra n)
+        (q ((euclideanSpaceEquiv n).symm y))) z =
+      algebraMap ℝ (EuclideanCliffordAlgebra n) (Δ q ((euclideanSpaceEquiv n).symm z)) := by
+  set L : ℝ →L[ℝ] EuclideanCliffordCoordinates n :=
+    (ContinuousLinearMap.id ℝ ℝ).smulRight
+      (euclideanCliffordCoordinateEquiv n (1 : EuclideanCliffordAlgebra n))
+  have hcomp : cliffordCoordinatesL2 (fun y => algebraMap ℝ (EuclideanCliffordAlgebra n)
+      (q ((euclideanSpaceEquiv n).symm y))) = L ∘ q := by
+    funext Y
+    simp [cliffordCoordinatesL2, cliffordCoordinates_apply, L, Algebra.algebraMap_eq_smul_one]
+  apply (euclideanCliffordCoordinateEquiv n).injective
+  rw [smoothLaplacian, LinearEquiv.apply_symm_apply, hcomp, hq.laplacian_CLM_comp_left]
+  simp [L, Algebra.algebraMap_eq_smul_one]
+
 end CliffordAnalysis

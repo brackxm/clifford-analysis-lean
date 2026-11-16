@@ -649,11 +649,6 @@ theorem exists_eq_euclideanNorm_smul_unitSphere (hn : 1 ≤ n) (x : EuclideanPoi
   have h := congrArg (euclideanSpaceEquiv n) hω
   rwa [ContinuousLinearEquiv.apply_symm_apply, map_smul, norm_euclideanSpaceEquiv_symm] at h
 
-/-- A point of the unit sphere has norm `1`. -/
-theorem euclideanNorm_unitSphere (ω : unitSphere n) :
-    euclideanNorm (euclideanSpaceEquiv n ω) = 1 := by
-  rw [euclideanNorm_euclideanSpaceEquiv, mem_unitSphere_iff.1 ω.2]
-
 /-- **DSS92, Theorem 2.3.3: a homogeneous function is a series of generalized powers**
 [DSS92, III.2.3, Theorem 2.3.3 and its proof, p. 325], `n + 1 ≥ 3`. Let `f` be homogeneous of
 degree `α` on `ℝ^{n+1} ∖ {0}`, `f(t x) = t^α f(x)` for `t > 0`, with trace on the unit sphere that

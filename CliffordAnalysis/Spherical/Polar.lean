@@ -104,10 +104,25 @@ theorem norm_euclideanSpaceEquiv_symm (x : EuclideanPoint n) :
   refine Finset.sum_congr rfl fun i _ => ?_
   simp [euclideanSpaceEquiv, sq_abs]
 
+/-- `‖x‖² = |x|²` through `euclideanSpaceEquiv`. -/
+theorem norm_sq_euclideanSpaceEquiv_symm (x : EuclideanPoint n) :
+    ‖(euclideanSpaceEquiv n).symm x‖ ^ 2 = euclideanNormSq x := by
+  rw [norm_euclideanSpaceEquiv_symm, sq_euclideanNorm]
+
 /-- `euclideanNorm` of a transported point is mathlib's Euclidean norm. -/
 theorem euclideanNorm_euclideanSpaceEquiv (y : EuclideanSpace ℝ (Fin n)) :
     euclideanNorm (euclideanSpaceEquiv n y) = ‖y‖ := by
   rw [← norm_euclideanSpaceEquiv_symm, ContinuousLinearEquiv.symm_apply_apply]
+
+/-- The coordinates of a point of the sphere have squares summing to one. -/
+theorem sum_sq_euclideanSpaceEquiv (u : unitSphere n) :
+    ∑ k, euclideanSpaceEquiv n u.1 k ^ 2 = 1 :=
+  sum_sq_of_mem_unitSphere u.2
+
+/-- A point of the unit sphere has norm `1`. -/
+theorem euclideanNorm_unitSphere (ω : unitSphere n) :
+    euclideanNorm (euclideanSpaceEquiv n ω) = 1 := by
+  rw [euclideanNorm_euclideanSpaceEquiv, mem_unitSphere_iff.1 ω.2]
 
 /-- `|t y| = |t| |y|`. -/
 theorem euclideanNorm_smul (t : ℝ) (y : EuclideanPoint n) :
@@ -185,6 +200,22 @@ theorem sphereMeasure_real_univ_eq_two_mul :
   have h : (n : ℝ) / 2 ≠ 0 := by positivity
   rw [sphereMeasure_real_univ, Real.Gamma_add_one h]
   field_simp
+
+open Real in
+/-- `A₂ = 4π`, the area of `S²`. -/
+theorem sphereMeasure_real_univ_three : (sphereMeasure 3).real univ = 4 * π := by
+  rw [sphereMeasure_real_univ_eq_two_mul]
+  have hG : Real.Gamma ((3 : ℕ) / 2 : ℝ) = √π / 2 := by
+    rw [show ((3 : ℕ) / 2 : ℝ) = 1 / 2 + 1 by norm_num, Real.Gamma_add_one (by norm_num),
+      Real.Gamma_one_half_eq]
+    ring
+  rw [hG]
+  have hπ : √π ^ 3 = π * √π := by
+    rw [pow_succ, sq, Real.mul_self_sqrt Real.pi_pos.le]
+  rw [hπ]
+  have : 0 < √π := Real.sqrt_pos.2 Real.pi_pos
+  field_simp
+  ring
 
 /-- For `n ≥ 1` the sphere has positive area. -/
 theorem sphereMeasure_real_univ_pos (hn : 0 < n) : 0 < (sphereMeasure n).real univ := by

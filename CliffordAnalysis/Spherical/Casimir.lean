@@ -58,34 +58,6 @@ open ClassicalAnalysis
 
 variable {n : ℕ}
 
-/-! ## Sums over pairs `i < j` -/
-
-/-- A double sum over `Fin n` split into the diagonal and the pairs `i < j`. -/
-theorem sum_sum_eq_sum_diag_add_sum_Ioi {M : Type*} [AddCommMonoid M] (g : Fin n → Fin n → M) :
-    ∑ i, ∑ j, g i j = ∑ i, g i i + ∑ i, ∑ j ∈ Finset.Ioi i, (g i j + g j i) := by
-  have hsplit : ∀ i, ∑ j, g i j =
-      g i i + (∑ j ∈ Finset.Ioi i, g i j + ∑ j ∈ Finset.Iio i, g i j) := by
-    intro i
-    rw [← Finset.sum_union (Finset.disjoint_left.2 fun j hj hj' =>
-      absurd ((Finset.mem_Ioi.1 hj).trans (Finset.mem_Iio.1 hj')) (lt_irrefl _)),
-      ← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
-    refine congrArg _ (Finset.sum_congr (by
-      ext j
-      simp only [Finset.mem_erase, Finset.mem_univ, and_true, Finset.mem_union, Finset.mem_Ioi,
-        Finset.mem_Iio]
-      exact ⟨fun h => (lt_or_gt_of_ne h).symm, fun h => h.elim ne_of_gt ne_of_lt⟩) fun _ _ => rfl)
-  simp_rw [hsplit, Finset.sum_add_distrib]
-  congr 2
-  rw [Finset.sum_comm' (s' := fun j => Finset.Ioi j) (t' := Finset.univ) (fun i j => by simp)]
-
-/-- A double sum of a symmetric family vanishing on the diagonal is twice its sum over `i < j`. -/
-theorem sum_sum_eq_two_smul_sum_Ioi {M : Type*} [AddCommMonoid M] (f : Fin n → Fin n → M)
-    (hsymm : ∀ i j, f i j = f j i) (hdiag : ∀ i, f i i = 0) :
-    ∑ i, ∑ j, f i j = 2 • ∑ i, ∑ j ∈ Finset.Ioi i, f i j := by
-  rw [sum_sum_eq_sum_diag_add_sum_Ioi]
-  simp only [hdiag, Finset.sum_const_zero, zero_add, Finset.smul_sum, two_smul]
-  exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [hsymm j i]
-
 /-! ## The angular momentum operators on real polynomials -/
 
 /-- The **angular momentum operator** `L_{ij} = xᵢ ∂ⱼ − xⱼ ∂ᵢ` on real polynomials

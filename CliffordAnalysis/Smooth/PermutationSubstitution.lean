@@ -20,7 +20,8 @@ of `Cl_{0,n}` with `α(eⱼ) = e_{σ j}` (`permCliffordHom`, `CliffordAlgebra.ma
 `D (α ∘ f ∘ A) (x) = α ((D f)(A x))`   (`smoothDirac_permCliffordHom_comp_apply`),
 
 so `α ∘ f ∘ A` is monogenic at `x` exactly where `f` is at `A x`
-(`SmoothMonogenicAt.permCliffordHom_comp`, `SmoothMonogenicOnNhd.permCliffordHom_comp`). The
+(`SmoothMonogenicAt.permCliffordHom_comp`, `SmoothMonogenicOnNhd.permCliffordHom_comp`); `α`
+commutes with the main involution (`involute_permCliffordHom`). The
 inverse is the same construction for `σ⁻¹` (`permCliffordHom_symm_apply`,
 `linearSubstMap_permMatrix_symm`, `linearSubstMap_permMatrix_linearSubstMap_symm`). This is the
 step that moves the axis coordinate `x₀` of the `(x₀, x)` model (first, `ckIdentification`) to
@@ -78,6 +79,15 @@ theorem permCliffordHom_symm_apply (σ : Equiv.Perm (Fin n)) (c : EuclideanCliff
     ext v k
     simp [QuadraticMap.Isometry.comp_apply, permIsometry_apply]
   rw [this, CliffordAlgebra.map_id, AlgHom.id_apply]
+
+/-- `permCliffordHom σ` commutes with the main involution. -/
+theorem involute_permCliffordHom (σ : Equiv.Perm (Fin n)) (a : EuclideanCliffordAlgebra n) :
+    CliffordAlgebra.involute (permCliffordHom σ a) =
+      permCliffordHom σ (CliffordAlgebra.involute a) := by
+  have h : (CliffordAlgebra.involute (Q := euclideanQuadraticForm n)).comp (permCliffordHom σ) =
+      (permCliffordHom σ).comp CliffordAlgebra.involute :=
+    CliffordAlgebra.hom_ext (LinearMap.ext fun v => by simp [permCliffordHom])
+  exact AlgHom.congr_fun h a
 
 /-- The permutation matrix: `(A y)ⱼ = y_{σ j}`. -/
 def permMatrix (σ : Equiv.Perm (Fin n)) : Fin n → Fin n → ℝ :=

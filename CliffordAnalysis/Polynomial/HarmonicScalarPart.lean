@@ -56,18 +56,31 @@ open MvPolynomial
 
 variable {n : ℕ}
 
-/-! ### Generator identities -/
+/-- `∑ᵢ eᵢ e_j eᵢ = (n − 2) e_j`: each of the `n − 1` generators other than `e_j` fixes `e_j`
+under the sandwich, and `e_j` itself negates it. -/
+theorem sum_euclideanCliffordGenerator_sandwich (j : Fin n) :
+    ∑ i : Fin n, euclideanCliffordGenerator i * euclideanCliffordGenerator j *
+        euclideanCliffordGenerator i =
+      ((n : ℝ) - 2) • euclideanCliffordGenerator j := by
+  have h : ∀ i, euclideanCliffordGenerator i * euclideanCliffordGenerator j *
+      euclideanCliffordGenerator i =
+        euclideanCliffordGenerator j -
+          if i = j then (2 : ℝ) • euclideanCliffordGenerator j else 0 := fun i => by
+    have hij : euclideanCliffordGenerator i * euclideanCliffordGenerator j =
+        -(euclideanCliffordGenerator j * euclideanCliffordGenerator i) +
+          (if i = j then -2 else 0) :=
+      eq_neg_add_iff_add_eq.mpr
+        ((add_comm _ _).trans (euclideanCliffordGenerator_anticommutator i j))
+    rw [hij, add_mul, neg_mul, mul_assoc, euclideanCliffordGenerator_sq]
+    split_ifs with h
+    · subst h
+      simp only [two_smul]
+      noncomm_ring
+    · simp
+  rw [Finset.sum_congr rfl fun i _ => h i, Finset.sum_sub_distrib, Finset.sum_ite_eq']
+  simp [Finset.card_univ, Algebra.smul_def, sub_mul]
 
-/-- `eᵢ e_j + e_j eᵢ = −2δᵢⱼ` in the Clifford algebra. -/
-theorem euclideanCliffordGenerator_anticommutator (i j : Fin n) :
-    euclideanCliffordGenerator i * euclideanCliffordGenerator j +
-        euclideanCliffordGenerator j * euclideanCliffordGenerator i =
-      if i = j then -2 else 0 := by
-  split_ifs with h
-  · subst h
-    rw [euclideanCliffordGenerator_sq]
-    norm_num
-  · exact euclideanCliffordGenerator_anticommute h
+/-! ### Generator identities -/
 
 /-- `[eᵢ]₀ = 0`. -/
 @[simp]

@@ -57,13 +57,6 @@ theorem planeWaveOuterNeg_zero_one (p : ℝ × EuclideanPoint n) :
     planeWaveOuterNeg n 0 1 p = -ckCauchyKernel n p := by
   simp [planeWaveOuterNeg, ckInversion, ckExtension_one]
 
-/-- `1` is a homogeneous monogenic polynomial of degree `0`. -/
-theorem one_mem_homogeneousMonogenicSubmodule :
-    (1 : CliffordPolynomial n) ∈ homogeneousMonogenicSubmodule n 0 := by
-  refine mem_homogeneousMonogenicSubmodule_zero ⟨(1 : EuclideanCliffordAlgebra n) ⊗ₜ[ℝ]
-    ⟨1, (MvPolynomial.mem_homogeneousSubmodule _ _).2 (MvPolynomial.isHomogeneous_one _ _)⟩, ?_⟩
-  rfl
-
 /-- `σ(S^{n−2}) K₁(−n) = −σ(S^{n−1})`, `n ≥ 2`. -/
 theorem sphereMeasure_mul_planeWaveConstK_one_neg (hn : 2 ≤ n) :
     (sphereMeasure (n - 1)).real univ * planeWaveConstK n 1 (-(n : ℝ)) =

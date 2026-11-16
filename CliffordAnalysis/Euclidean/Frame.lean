@@ -16,7 +16,8 @@ The quadratic form is
 
 `Q(x) = -∑ i, x i ^ 2`,
 
-so the standard coordinate vectors have square `-1` and are pairwise orthogonal.
+so the standard coordinate vectors have square `-1` and are pairwise orthogonal; their images
+`euclideanCliffordGenerator i` in `Cl_{0,n}` are the standard generators.
 -/
 
 @[expose] public section
@@ -147,5 +148,14 @@ theorem ι_standardBasisVector_mul_comm {n : ℕ} {k l : Fin n} (h : k ≠ l) :
       -(CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector l) *
         CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector k)) :=
   eq_neg_of_add_eq_zero_left ((standardCliffordFrame n).gen_anticommute h)
+
+/-- The `i`th standard Clifford generator. -/
+def euclideanCliffordGenerator {n : ℕ} (i : Fin n) : EuclideanCliffordAlgebra n :=
+  CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i)
+
+@[simp]
+theorem euclideanCliffordGenerator_sq {n : ℕ} (i : Fin n) :
+    euclideanCliffordGenerator i * euclideanCliffordGenerator i = -1 := by
+  exact (standardCliffordFrame n).gen_sq i
 
 end CliffordAnalysis

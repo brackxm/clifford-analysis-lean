@@ -27,7 +27,7 @@ function `t^c ψ(t)` with `c`-th derivative bounded by `B` on `[0, t]` has `|ψ(
 * `polySphereRadialPoint_update`, `norm_symm_polySphereRadialPoint_single` — **the ray of the
   block `l`**: `(ρ with ρ_l = t)ω = (ρ with ρ_l = 0)ω + t (0, …, ω_l, …, 0)`, the direction of
   norm `1`.
-* `polySignTaylorValue`, `polySignFrame_polySignTaylorTerm`, `contDiff_eval_mvPolynomial`,
+* `polySignTaylorValue`, `polySignFrame_polySignTaylorTerm`,
   `contDiff_coord_polySignTaylorValue` — **the vanishing structure**: `Q_d(ρω) = ρ^{σ+k}
   V_d(ρ, ω)` with `V_d` polynomial in `ρ`, so along the ray `Q_d = t^{c_l} ψ(t)`,
   `ψ(t) = ∏_{j ≠ l} ρ_j^{c_j} V_d(…, t, …)` smooth.
@@ -148,15 +148,12 @@ end Lines
 
 variable {N : ℕ} {m : Fin N → ℕ}
 
-/-- A real polynomial in `N` variables is smooth. -/
+/-- A real polynomial in `N` variables is smooth: `ClassicalAnalysis.contDiff_eval_mvPolynomial`
+over `ℝ`. -/
+@[deprecated "use `ClassicalAnalysis.contDiff_eval_mvPolynomial`" (since := "2026-11-13")]
 theorem contDiff_eval_mvPolynomial (p : MvPolynomial (Fin N) ℝ) :
-    ContDiff ℝ ∞ fun x : Fin N → ℝ => MvPolynomial.eval x p := by
-  induction p using MvPolynomial.induction_on with
-  | C r => simpa using contDiff_const
-  | add p q hp hq => simpa using hp.add hq
-  | mul_X p i hp =>
-    simp only [map_mul, MvPolynomial.eval_X]
-    exact hp.mul (contDiff_apply ℝ (fun _ => ℝ) i)
+    ContDiff ℝ ∞ fun x : Fin N → ℝ => MvPolynomial.eval x p :=
+  ClassicalAnalysis.contDiff_eval_mvPolynomial p
 
 /-- **The ray of the block `l`**: `(ρ with ρ_l = t)ω = (ρ with ρ_l = 0)ω + t (0, …, ω_l, …, 0)`,
 the last point being `(Pi.single l 1)ω`. -/
@@ -210,7 +207,7 @@ theorem contDiff_coord_polySignTaylorValue
   simp only [polySignTaylorValue, polySignFrame_apply_eq_sum, map_sum, map_smul,
     Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   refine ContDiff.sum fun i _ => ContDiff.mul ?_ contDiff_const
-  exact (contDiff_eval_mvPolynomial _).comp (contDiff_pi.2 fun j => (contDiff_apply ℝ (fun _ => ℝ) j).pow 2)
+  exact (ClassicalAnalysis.contDiff_eval_mvPolynomial _).comp (contDiff_pi.2 fun j => (contDiff_apply ℝ (fun _ => ℝ) j).pow 2)
 
 section Expansion
 

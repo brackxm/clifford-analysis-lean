@@ -8,6 +8,7 @@ module
 public import CliffordAnalysis.Euclidean.Centre
 public import Mathlib.Algebra.Quaternion
 public import Mathlib.LinearAlgebra.CrossProduct
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
 public import Mathlib.Tactic.NoncommRing
 
@@ -27,9 +28,14 @@ public import Mathlib.Tactic.NoncommRing
   plane of `y`, `z` and `x_⊥` orthogonal to it, `x · X = ½(xX − Xx) = x_∥ X` and
   `x ∧ X = ½(xX + Xx) = x_⊥ X` (`wedgeBivector_projections`), `X² = −(|y|²|z|² − ⟨y, z⟩²)`
   (`wedgeBivector_mul_self`); so `(x · X) X⁻¹` and `(x ∧ X) X⁻¹` are the two projections.
+* The vectors as pure quaternions, `v ↦ v₁ i + v₂ j + v₃ k` (`pureQuaternion`, linear), and the
+  split of `⟨L, w⟩` and `L × w` along `L` (`dotProduct_crossProduct_projection`).
 
 The identities in `Cl_{0,3}` are checked in the explicit model `Cl_{0,3} ≅ ℍ × ℍ`,
-`eᵢ ↦ (uᵢ, −uᵢ)`, `u = (i, j, k)` (`cliffordThreeQuaternionEquiv`), onto because `e₁₂₃ ↦ (−1, 1)`
+`eᵢ ↦ (uᵢ, −uᵢ)`, `u = (i, j, k)` (`cliffordThreeQuaternionEquiv`): the pair `(ρ, ρ ∘ α)` of the
+algebra map `ρ : Cl_{0,3} → ℍ`, `eᵢ ↦ uᵢ` (`quaternionCornerHom`, extending `pureQuaternion`), and
+`ρ` after the grade involution `α` (`fst_cliffordThreeQuaternionHom`,
+`snd_cliffordThreeQuaternionHom`), onto because `e₁₂₃ ↦ (−1, 1)`
 separates the factors, hence bijective in dimension `8`; there each identity is a computation with
 quaternion components. Proposition 1 rests only on the anticommutation of a vector of the plane with
 `X` and the commutation of a normal vector with it.
@@ -45,29 +51,84 @@ open CliffordAlgebra
 
 namespace CliffordAnalysis
 
-/-- The pure quaternion `v₁ i + v₂ j + v₃ k`. -/
-def pureQuaternion (v : Fin 3 → ℝ) : Quaternion ℝ := ⟨0, v 0, v 1, v 2⟩
+/-- The pure quaternion `v₁ i + v₂ j + v₃ k`, linear in `v`. -/
+def pureQuaternion : (Fin 3 → ℝ) →ₗ[ℝ] Quaternion ℝ where
+  toFun v := ⟨0, v 0, v 1, v 2⟩
+  map_add' v w := by ext <;> simp
+  map_smul' c v := by ext <;> simp
+
+theorem pureQuaternion_apply (v : Fin 3 → ℝ) : pureQuaternion v = ⟨0, v 0, v 1, v 2⟩ := rfl
+
+@[simp] theorem re_pureQuaternion (v : Fin 3 → ℝ) : (pureQuaternion v).re = 0 := rfl
+@[simp] theorem imI_pureQuaternion (v : Fin 3 → ℝ) : (pureQuaternion v).imI = v 0 := rfl
+@[simp] theorem imJ_pureQuaternion (v : Fin 3 → ℝ) : (pureQuaternion v).imJ = v 1 := rfl
+@[simp] theorem imK_pureQuaternion (v : Fin 3 → ℝ) : (pureQuaternion v).imK = v 2 := rfl
+
+theorem star_pureQuaternion (v : Fin 3 → ℝ) : star (pureQuaternion v) = -pureQuaternion v := by
+  ext <;> simp
+
+theorem pureQuaternion_add (v w : Fin 3 → ℝ) :
+    pureQuaternion (v + w) = pureQuaternion v + pureQuaternion w :=
+  map_add _ v w
+
+theorem pureQuaternion_smul (c : ℝ) (v : Fin 3 → ℝ) :
+    pureQuaternion (c • v) = c • pureQuaternion v :=
+  map_smul _ c v
+
+theorem pureQuaternion_neg (v : Fin 3 → ℝ) : pureQuaternion (-v) = -pureQuaternion v :=
+  map_neg _ v
+
+/-- `v̂² = −|v|²`. -/
+theorem pureQuaternion_mul_self (v : Fin 3 → ℝ) :
+    pureQuaternion v * pureQuaternion v =
+      algebraMap ℝ (Quaternion ℝ) (euclideanQuadraticForm 3 v) := by
+  simp only [euclideanQuadraticForm, QuadraticMap.weightedSumSquares_apply, Fin.sum_univ_three]
+  ext <;> simp <;> ring
+
+/-- **`ρ : Cl_{0,3} → ℍ`**, `eᵢ ↦ i, j, k` (the corner map of `Euclidean/QuaternionCorner.lean`). -/
+def quaternionCornerHom : EuclideanCliffordAlgebra 3 →ₐ[ℝ] Quaternion ℝ :=
+  CliffordAlgebra.lift _ ⟨pureQuaternion, pureQuaternion_mul_self⟩
+
+@[simp]
+theorem quaternionCornerHom_ι (v : Fin 3 → ℝ) :
+    quaternionCornerHom (ι (euclideanQuadraticForm 3) v) = ⟨0, v 0, v 1, v 2⟩ :=
+  CliffordAlgebra.lift_ι_apply _ _ _
+
+/-- `ρ` sends a vector to its pure quaternion. -/
+theorem quaternionCornerHom_ι_eq_pureQuaternion (v : Fin 3 → ℝ) :
+    quaternionCornerHom (ι (euclideanQuadraticForm 3) v) = pureQuaternion v :=
+  quaternionCornerHom_ι v
 
 /-- `v ↦ (v̂, −v̂)`. -/
-def vectorQuaternionPair : (Fin 3 → ℝ) →ₗ[ℝ] Quaternion ℝ × Quaternion ℝ where
-  toFun v := (pureQuaternion v, -pureQuaternion v)
-  map_add' v w := by ext <;> simp [pureQuaternion] <;> ring
-  map_smul' c v := by ext <;> simp [pureQuaternion]
+def vectorQuaternionPair : (Fin 3 → ℝ) →ₗ[ℝ] Quaternion ℝ × Quaternion ℝ :=
+  pureQuaternion.prod (-pureQuaternion)
 
 theorem vectorQuaternionPair_mul_self (v : Fin 3 → ℝ) :
     vectorQuaternionPair v * vectorQuaternionPair v =
       algebraMap ℝ _ (euclideanQuadraticForm 3 v) := by
-  rw [euclideanQuadraticForm, QuadraticMap.weightedSumSquares_apply]
-  ext <;> simp [vectorQuaternionPair, pureQuaternion, Fin.sum_univ_three, Prod.algebraMap_apply] <;> ring
+  ext : 1 <;> simp [vectorQuaternionPair, pureQuaternion_mul_self, Prod.algebraMap_apply]
 
-/-- `Cl_{0,3} → ℍ × ℍ`, `eᵢ ↦ (uᵢ, −uᵢ)` with `u = (i, j, k)`. -/
+/-- `Cl_{0,3} → ℍ × ℍ`, `eᵢ ↦ (uᵢ, −uᵢ)` with `u = (i, j, k)`: `ρ` and `ρ ∘ α`, `α` the grade
+involution. -/
 def cliffordThreeQuaternionHom : EuclideanCliffordAlgebra 3 →ₐ[ℝ] Quaternion ℝ × Quaternion ℝ :=
-  CliffordAlgebra.lift (euclideanQuadraticForm 3) ⟨vectorQuaternionPair, vectorQuaternionPair_mul_self⟩
+  quaternionCornerHom.prod (quaternionCornerHom.comp involute)
+
+/-- The first factor of `Cl_{0,3} ≅ ℍ × ℍ` (`cliffordThreeQuaternionHom`) is `ρ`. -/
+theorem fst_cliffordThreeQuaternionHom (x : EuclideanCliffordAlgebra 3) :
+    (cliffordThreeQuaternionHom x).1 = quaternionCornerHom x := rfl
+
+/-- The second factor of `Cl_{0,3} ≅ ℍ × ℍ` (`cliffordThreeQuaternionHom`) is `ρ ∘ α`, `α` the
+grade involution. -/
+theorem snd_cliffordThreeQuaternionHom (x : EuclideanCliffordAlgebra 3) :
+    (cliffordThreeQuaternionHom x).2 = quaternionCornerHom (involute x) := rfl
 
 theorem cliffordThreeQuaternionHom_ι (v : Fin 3 → ℝ) :
     cliffordThreeQuaternionHom (ι (euclideanQuadraticForm 3) v) =
-      (pureQuaternion v, -pureQuaternion v) :=
-  CliffordAlgebra.lift_ι_apply _ _ _
+      (pureQuaternion v, -pureQuaternion v) := by
+  ext : 1
+  · exact quaternionCornerHom_ι_eq_pureQuaternion v
+  · rw [snd_cliffordThreeQuaternionHom, involute_ι, map_neg,
+      quaternionCornerHom_ι_eq_pureQuaternion]
 
 local notation "ι₃" => ι (euclideanQuadraticForm 3)
 local notation "𝔢" i:max => ι (euclideanQuadraticForm 3) (Pi.single (M := fun _ : Fin 3 => ℝ) i 1)
@@ -292,5 +353,18 @@ theorem ι_mul_ι_mul_star (x y : Fin n → ℝ) :
       ring_nf
 
 end Projection
+
+/-- **The parallel and the orthogonal part of a vector** [BDeSSqh, §4.3]: with `w = w_∥ + w_⊥`
+split along `L`, `⟨L, w⟩ = ⟨L, w_∥⟩` and `L × w = L × w_⊥`. -/
+theorem dotProduct_crossProduct_projection (L w : Fin 3 → ℝ) :
+    L ⬝ᵥ w = L ⬝ᵥ ((L ⬝ᵥ w / L ⬝ᵥ L) • L) ∧
+      crossProduct L w = crossProduct L (w - (L ⬝ᵥ w / L ⬝ᵥ L) • L) := by
+  refine ⟨?_, ?_⟩
+  · rw [dotProduct_smul, smul_eq_mul]
+    by_cases h : L ⬝ᵥ L = 0
+    · have hL : L = 0 := dotProduct_self_eq_zero.1 h
+      simp [hL]
+    · field_simp
+  · rw [map_sub, map_smul, cross_self, smul_zero, sub_zero]
 
 end CliffordAnalysis

@@ -160,6 +160,47 @@ theorem gamma_mul_prod_positionPowerDiracConstant (hn : 0 < n) (k s : ℕ) :
 
 /-! ## The norms relative to `⟨M, M⟩` -/
 
+/-- `2^s ⌊s/2⌋! Γ(⌈s/2⌉ + a) / Γ(a) · 2^{(n+2k)/2−1} Γ((n+2k)/2) = 2^{s+a−1} ⌊s/2⌋! Γ(⌈s/2⌉ + a)`,
+`a = k + n/2`: the `Γ(a)` of the recursion cancels the one of the bridge. -/
+theorem gamma_div_mul_gaussianRadialFactor (hn : 0 < n) {k : ℕ} (s : ℕ) :
+    2 ^ s * (s / 2).factorial * Real.Gamma (((s + 1) / 2 : ℕ) + ((k : ℝ) + n / 2)) /
+          Real.Gamma ((k : ℝ) + n / 2) * gaussianRadialFactor (n + 2 * k) =
+      2 ^ ((s : ℝ) + k + n / 2 - 1) * (s / 2).factorial *
+        Real.Gamma (((s + 1) / 2 : ℕ) + ((k : ℝ) + n / 2)) := by
+  have hΓ : Real.Gamma ((k : ℝ) + n / 2) ≠ 0 := by
+    have : (0 : ℝ) < n := by exact_mod_cast hn
+    exact (Real.Gamma_pos_of_pos (by positivity)).ne'
+  have ha : ((n + 2 * k : ℕ) : ℝ) / 2 = (k : ℝ) + n / 2 := by push_cast; ring
+  rw [gaussianRadialFactor, ha,
+    show (s : ℝ) + k + n / 2 - 1 = ((k : ℝ) + n / 2 - 1) + (s : ℕ) by ring,
+    Real.rpow_add (by norm_num), Real.rpow_natCast]
+  field_simp
+
+/-- **Theorem 6 for pairs**: for `0 < n`, `M`, `N` homogeneous of degree `k`, `N` monogenic, and
+`a = k + n/2`, `⟨H_s M, H_s N⟩ = 2^{s+a−1} ⌊s/2⌋! Γ(⌈s/2⌉ + a) · ∫_{S^{n−1}} M̄ N dσ`. -/
+theorem hermiteInner_cliffordHermite_eq_smul_sphereInner (hn : 0 < n) {k : ℕ}
+    {M N : CliffordPolynomial n} (hM : M ∈ homogeneousCliffordSubmodule n k)
+    (hN : N ∈ homogeneousCliffordSubmodule n k) (hNm : PolynomialMonogenic N) (s : ℕ) :
+    hermiteInner (cliffordHermite s M) (cliffordHermite s N) =
+      (2 ^ ((s : ℝ) + k + n / 2 - 1) * (s / 2).factorial *
+          Real.Gamma (((s + 1) / 2 : ℕ) + ((k : ℝ) + n / 2))) •
+        sphereInner (sphereRestrict n M) (sphereRestrict n N) := by
+  have hΓ : Real.Gamma ((k : ℝ) + n / 2) ≠ 0 := by
+    have : (0 : ℝ) < n := by exact_mod_cast hn
+    exact (Real.Gamma_pos_of_pos (by positivity)).ne'
+  rw [hermiteInner_cliffordHermite_self hN hNm, hermiteInner_eq_smul_sphereInner hn hM hN,
+    smul_smul, show n + k + k = n + 2 * k by ring]
+  congr 1
+  calc (∏ u ∈ Finset.range s, positionPowerDiracConstant n k (u + 1)) *
+        gaussianRadialFactor (n + 2 * k)
+      = Real.Gamma ((k : ℝ) + n / 2) *
+          (∏ u ∈ Finset.range s, positionPowerDiracConstant n k (u + 1)) /
+            Real.Gamma ((k : ℝ) + n / 2) * gaussianRadialFactor (n + 2 * k) := by
+        rw [mul_div_cancel_left₀ _ hΓ]
+    _ = _ := by
+        rw [gamma_mul_prod_positionPowerDiracConstant hn]
+        exact gamma_div_mul_gaussianRadialFactor hn s
+
 section Monogenic
 
 variable {k : ℕ} {M : CliffordPolynomial n} (hM : M ∈ homogeneousCliffordSubmodule n k)
@@ -178,23 +219,6 @@ theorem hermiteInner_cliffordHermite_self_eq_gamma (hn : 0 < n) (s : ℕ) :
   rw [hermiteInner_cliffordHermite_self hM hMm, ← gamma_mul_prod_positionPowerDiracConstant hn,
     mul_div_cancel_left₀ _ hΓ]
 
-omit hM hMm in
-/-- `2^s ⌊s/2⌋! Γ(⌈s/2⌉ + a) / Γ(a) · 2^{(n+2k)/2−1} Γ((n+2k)/2) = 2^{s+a−1} ⌊s/2⌋! Γ(⌈s/2⌉ + a)`,
-`a = k + n/2`: the `Γ(a)` of the recursion cancels the one of the bridge. -/
-theorem gamma_div_mul_gaussianRadialFactor (hn : 0 < n) (s : ℕ) :
-    2 ^ s * (s / 2).factorial * Real.Gamma (((s + 1) / 2 : ℕ) + ((k : ℝ) + n / 2)) /
-          Real.Gamma ((k : ℝ) + n / 2) * gaussianRadialFactor (n + 2 * k) =
-      2 ^ ((s : ℝ) + k + n / 2 - 1) * (s / 2).factorial *
-        Real.Gamma (((s + 1) / 2 : ℕ) + ((k : ℝ) + n / 2)) := by
-  have hΓ : Real.Gamma ((k : ℝ) + n / 2) ≠ 0 := by
-    have : (0 : ℝ) < n := by exact_mod_cast hn
-    exact (Real.Gamma_pos_of_pos (by positivity)).ne'
-  have ha : ((n + 2 * k : ℕ) : ℝ) / 2 = (k : ℝ) + n / 2 := by push_cast; ring
-  rw [gaussianRadialFactor, ha,
-    show (s : ℝ) + k + n / 2 - 1 = ((k : ℝ) + n / 2 - 1) + (s : ℕ) by ring,
-    Real.rpow_add (by norm_num), Real.rpow_natCast]
-  field_simp
-
 /-! ## Theorem 6 -/
 
 /-- **The closed-form norms of the Clifford–Hermite polynomials**
@@ -206,10 +230,8 @@ theorem hermiteInner_cliffordHermite_self_eq_smul_sphereInner (hn : 0 < n) (s : 
     hermiteInner (cliffordHermite s M) (cliffordHermite s M) =
       (2 ^ ((s : ℝ) + k + n / 2 - 1) * (s / 2).factorial *
           Real.Gamma (((s + 1) / 2 : ℕ) + ((k : ℝ) + n / 2))) •
-        sphereInner (sphereRestrict n M) (sphereRestrict n M) := by
-  rw [hermiteInner_cliffordHermite_self_eq_gamma hM hMm hn,
-    hermiteInner_self_eq_smul_sphereInner hn hM, smul_smul,
-    gamma_div_mul_gaussianRadialFactor (k := k) hn]
+        sphereInner (sphereRestrict n M) (sphereRestrict n M) :=
+  hermiteInner_cliffordHermite_eq_smul_sphereInner hn hM hM hMm s
 
 /-- **Theorem 6 (i)**, `s = 2p`: `⟨H_{2p} M, H_{2p} M⟩ = 2^{2p+a−1} p! Γ(p + a) · ∫ M̄ M dσ`,
 `a = k + n/2`. -/

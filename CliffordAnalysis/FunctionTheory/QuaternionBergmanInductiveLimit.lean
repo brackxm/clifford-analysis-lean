@@ -108,9 +108,8 @@ theorem norm_sub_sq_quaternion (a b : ℍ) :
     Quaternion.re_sub, Quaternion.imI_sub, Quaternion.imJ_sub, Quaternion.imK_sub]
   ring
 
-theorem integral_re_quaternion {α : Type*} [MeasurableSpace α] {μ : Measure α} {F : α → ℍ}
-    (hF : Integrable F μ) : ∫ a, (F a).re ∂μ = (∫ a, F a ∂μ).re :=
-  ((QuaternionAlgebra.reₗ (-1 : ℝ) 0 (-1)).toContinuousLinearMap).integral_comp_comm hF
+@[deprecated (since := "2026-11-13")] alias integral_re_quaternion :=
+  ClassicalAnalysis.integral_re_quaternion
 
 /-- **`‖f − g‖_k² = ‖f‖_k² + ‖g‖_k² − 2 Re ⟨f, g⟩_k`**. -/
 theorem quaternionBergmanNorm_sub_sq_eq (hΩ : IsOpen Ω) {f g : EuclideanPoint 4 → ℍ}
@@ -118,7 +117,7 @@ theorem quaternionBergmanNorm_sub_sq_eq (hΩ : IsOpen Ω) {f g : EuclideanPoint 
     quaternionBergmanNorm k Ω (fun x => f x - g x) ^ 2 = quaternionBergmanNorm k Ω f ^ 2 +
       quaternionBergmanNorm k Ω g ^ 2 - 2 * (quaternionBergmanInner k Ω f g).re := by
   rw [quaternionBergmanNorm_sub_sq hΩ hf hg, quaternionBergmanNorm_sq, quaternionBergmanNorm_sq,
-    quaternionBergmanInner, ← integral_re_quaternion (hf.integrable_sum_star_mul hΩ hg)]
+    quaternionBergmanInner, ← ClassicalAnalysis.integral_re_quaternion (hf.integrable_sum_star_mul hΩ hg)]
   have hA := hf.integrable_sum_sq
   have hB := hg.integrable_sum_sq
   have hC : Integrable (fun x => 2 * (∑ j ∈ Finset.range k,

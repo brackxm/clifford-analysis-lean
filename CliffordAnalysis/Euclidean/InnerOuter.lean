@@ -21,6 +21,9 @@ with the main involution in place of `(−1)^r` (`involute_eq_neg_one_pow_smul`)
 `vectorOuter_mem_euclideanGrade`), so they are the `(r − 1)`- and `(r + 1)`-vector parts of `u a`,
 and the only such splitting (`eq_vectorInner_of_add_eq`). Both are nilpotent, `u · (u · a) = 0` and
 `u ∧ (u ∧ a) = 0` (`vectorInner_vectorInner`, `vectorOuter_vectorOuter`), `u² = −|u|²` being scalar.
+For an `r`-vector `a`, `∑ᵢ eᵢ a eᵢ = (−1)^{r+1}(n − 2r) a` (`sum_gen_mul_mul_gen_of_mem_euclideanGrade`,
+[BDKD05, Lemma 3.4]): `eᵢ e_A eᵢ = (−1)^{r+1} e_A` for the `n − r` indices `i ∉ A` and `(−1)^r e_A`
+for the `r` indices `i ∈ A`.
 
 On monomials: `ê_A eᵢ = eᵢ e_A` for `i ∉ A` and `−eᵢ e_A` for `i ∈ A`, while
 `eᵢ e_A = ± e_{A ∆ {i}}`.
@@ -234,5 +237,53 @@ theorem vectorOuter_vectorOuter (u : Fin n → ℝ) (a : EuclideanCliffordAlgebr
         congr 1
         noncomm_ring
     _ = 0 := by rw [hu, hc, sub_self, smul_zero]
+
+/-- `eᵢ e_A eᵢ = (−1)^{#A} e_A` for `i ∈ A` and `(−1)^{#A+1} e_A` for `i ∉ A`. -/
+theorem gen_mul_monomial_mul_gen (s : Finset (Fin n)) (i : Fin n) :
+    ιₙ (standardBasisVector i) * euclideanCliffordMonomial n s * ιₙ (standardBasisVector i) =
+      (if i ∈ s then (-1 : ℝ) ^ s.card else (-1 : ℝ) ^ (s.card + 1)) •
+        euclideanCliffordMonomial n s := by
+  have hinv := involute_euclideanCliffordMonomial (n := n) s
+  split_ifs with hi
+  · have h := involute_monomial_mul_gen_of_mem hi
+    rw [hinv, smul_mul_assoc] at h
+    have h' : ιₙ (standardBasisVector i) * euclideanCliffordMonomial n s =
+        -(((-1 : ℝ) ^ s.card) • (euclideanCliffordMonomial n s * ιₙ (standardBasisVector i))) := by
+      rw [h, neg_neg]
+    rw [h', neg_mul, smul_mul_assoc, mul_assoc, gen_mul_gen_self, mul_neg_one, smul_neg, neg_neg]
+  · have h := involute_monomial_mul_gen_of_notMem hi
+    rw [hinv, smul_mul_assoc] at h
+    rw [← h, smul_mul_assoc, mul_assoc, gen_mul_gen_self, mul_neg_one, smul_neg, ← neg_smul,
+      pow_succ]
+    congr 1
+    ring
+
+/-- **`∑ᵢ eᵢ a eᵢ = (−1)^{r+1}(n − 2r) a`** for an `r`-vector `a`. -/
+theorem sum_gen_mul_mul_gen_of_mem_euclideanGrade {r : ℕ} {a : EuclideanCliffordAlgebra n}
+    (ha : a ∈ euclideanGrade n r) :
+    ∑ i, ιₙ (standardBasisVector i) * a * ιₙ (standardBasisVector i) =
+      ((-1 : ℝ) ^ (r + 1) * ((n : ℝ) - 2 * r)) • a := by
+  classical
+  induction ha using Submodule.span_induction with
+  | mem x hx =>
+    obtain ⟨s, hs, rfl⟩ := hx
+    rw [euclideanCliffordBasis_eq_monomial]
+    simp only [gen_mul_monomial_mul_gen, ← Finset.sum_smul]
+    congr 1
+    rw [Finset.sum_ite, Finset.sum_const, Finset.sum_const, nsmul_eq_mul, nsmul_eq_mul,
+      show s.card = r from hs, Finset.filter_mem_eq_inter, Finset.univ_inter,
+      Finset.filter_not, Finset.filter_mem_eq_inter, Finset.univ_inter, Finset.card_sdiff,
+      Finset.inter_eq_left.mpr (Finset.subset_univ s), Finset.card_univ, Fintype.card_fin,
+      show s.card = r from hs]
+    have hr : r ≤ n := by
+      rw [← show s.card = r from hs]
+      exact (Finset.card_le_univ s).trans (by simp)
+    rw [Nat.cast_sub hr, pow_succ]
+    ring
+  | zero => simp
+  | add x y _ _ hx hy =>
+    simp only [mul_add, add_mul, Finset.sum_add_distrib, hx, hy, smul_add]
+  | smul c x _ hx =>
+    simp only [mul_smul_comm, smul_mul_assoc, ← Finset.smul_sum, hx, smul_comm c]
 
 end CliffordAnalysis

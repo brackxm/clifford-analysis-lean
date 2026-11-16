@@ -46,7 +46,8 @@ operator tools of `Ball/CliffordGegenbauerOperator.lean`.
   (`closure_polynomialOperator_hermiteDualPolynomialOperator`), self-adjoint and nonnegative
   (`⟪∂ D₊ P, P⟫ = ‖D₊P‖²`); the closure of `∂ D₊ − D₊ ∂` is self-adjoint
   (`isSelfAdjoint_closure_polynomialOperator_hermite_sub`) with eigenvalue `n + 2k` (`s` even)
-  and `2 − n − 2k` (`s` odd) (`positionPowerDiracConstant_succ_sub`).
+  and `2 − n − 2k` (`s` odd) (`positionPowerDiracConstant_succ_sub`, in
+  `Polynomial/PositionPowerDirac.lean`).
 * **Corollary to Theorem 3**: `p(x) M = ∑ aⱼ H_j(M)` gives
   `aⱼ = ⟪H_j(M), p(x) M⟫ / ‖H_j(M)‖²` (`eq_inner_div_norm_sq_cliffordHermite`).
 
@@ -518,15 +519,6 @@ theorem exists_mem_graph_hermiteDualOperatorL2_smul_iff (hn : 0 < n) (c : ℝ) :
       ∃ s k, ∃ M ∈ homogeneousMonogenicSubmodule n k, M ≠ 0 ∧
         positionPowerDiracConstant n k (s + 1) = c :=
   exists_mem_graph_hermiteDiagonalL2_smul_iff hn _ c
-
-/-- **The eigenvalues of `∂ D₊ − D₊ ∂`**: `C(s + 1) − C(s)` is `n + 2k` for even `s` and
-`2 − n − 2k` for odd `s`. -/
-theorem positionPowerDiracConstant_succ_sub (k s : ℕ) :
-    positionPowerDiracConstant n k (s + 1) - positionPowerDiracConstant n k s =
-      if Even s then (n : ℝ) + 2 * k else 2 - n - 2 * k := by
-  unfold positionPowerDiracConstant
-  by_cases hs : Even s <;> simp only [hs, Nat.even_add_one, not_true_eq_false,
-    not_false_eq_true, ↓reduceIte] <;> push_cast <;> ring
 
 /-- **`∂ D₊ − D₊ ∂` on the polynomials is essentially self-adjoint**, `n ≥ 1`: its closure is
 the diagonal operator with eigenvalues `C(s + 1) − C(s)` on `H_s(M_k)`. -/

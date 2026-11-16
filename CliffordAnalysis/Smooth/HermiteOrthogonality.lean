@@ -27,7 +27,8 @@ it, Theorem 3 (p. 305): for inner spherical monogenics `M_k`, `M_l` of degrees `
 
 and the recursion behind Theorem 6 (pp. 306–307), `⟨H_s M, H_s M⟩ = C(s) ⟨H_{s−1} M, H_{s−1} M⟩`.
 Everything is stated for realized Clifford polynomials, which is where the Hermite polynomials
-live.
+live.  The Clifford-valued integral `cliffordIntegral` is linear for finite sums and right
+multiplications by constants (`cliffordIntegral_finsetSum`, `cliffordIntegral_mul_const`).
 
 ## Proof
 
@@ -158,6 +159,96 @@ theorem integrable_gaussianTerm (r : MvPolynomial (Fin n) ℝ) (P : CliffordPoly
 def cliffordIntegral (F : EuclideanPoint n → EuclideanCliffordAlgebra n) :
     EuclideanCliffordAlgebra n :=
   (euclideanCliffordCoordinateEquiv n).symm (∫ x, euclideanCliffordCoordinateEquiv n (F x))
+
+/-- Right multiplication by a constant, in the coordinates of `ℝ_{0,n}`. -/
+def cliffordCoordMulRight (a : EuclideanCliffordAlgebra n) :
+    EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n :=
+  LinearMap.toContinuousLinearMap ((euclideanCliffordCoordinateEquiv n).toLinearMap ∘ₗ
+    LinearMap.mulRight ℝ a ∘ₗ (euclideanCliffordCoordinateEquiv n).symm.toLinearMap)
+
+theorem cliffordCoordMulRight_apply (a b : EuclideanCliffordAlgebra n) :
+    cliffordCoordMulRight a (euclideanCliffordCoordinateEquiv n b) =
+      euclideanCliffordCoordinateEquiv n (b * a) := by
+  simp [cliffordCoordMulRight]
+
+theorem integrable_cliffordCoord_mul_const {F : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hF : Integrable fun x => euclideanCliffordCoordinateEquiv n (F x))
+    (a : EuclideanCliffordAlgebra n) :
+    Integrable fun x => euclideanCliffordCoordinateEquiv n (F x * a) := by
+  simpa only [cliffordCoordMulRight_apply] using (cliffordCoordMulRight a).integrable_comp hF
+
+/-- `∫ F a = (∫ F) a`. -/
+theorem cliffordIntegral_mul_const {F : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hF : Integrable fun x => euclideanCliffordCoordinateEquiv n (F x))
+    (a : EuclideanCliffordAlgebra n) :
+    cliffordIntegral (fun x => F x * a) = cliffordIntegral F * a := by
+  have h := (cliffordCoordMulRight a).integral_comp_comm hF
+  simp only [cliffordCoordMulRight_apply] at h
+  rw [cliffordIntegral, cliffordIntegral, h, ← LinearEquiv.apply_symm_apply
+    (euclideanCliffordCoordinateEquiv n) (∫ x, _), cliffordCoordMulRight_apply,
+    LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
+
+/-- The Clifford-valued integral of a finite sum. -/
+theorem cliffordIntegral_finsetSum {ι : Type*} (I : Finset ι)
+    {F : ι → EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hF : ∀ i ∈ I, Integrable fun x => euclideanCliffordCoordinateEquiv n (F i x)) :
+    cliffordIntegral (fun x => ∑ i ∈ I, F i x) = ∑ i ∈ I, cliffordIntegral (F i) := by
+  simp only [cliffordIntegral, map_sum]
+  rw [integral_finsetSum I hF, map_sum]
+
+/-- `∫ c F = c ∫ F` for the Clifford-valued integral, with no integrability hypothesis. -/
+theorem cliffordIntegral_real_smul (c : ℝ) (F : EuclideanPoint n → EuclideanCliffordAlgebra n) :
+    cliffordIntegral (fun x => c • F x) = c • cliffordIntegral F := by
+  simp only [cliffordIntegral, map_smul, integral_smul]
+
+/-- `∫ f(x) a dx = (∫ f) a` for a real `f` and a constant `a`, with no integrability hypothesis. -/
+theorem cliffordIntegral_smul_const (f : EuclideanPoint n → ℝ) (a : EuclideanCliffordAlgebra n) :
+    cliffordIntegral (fun x => f x • a) = (∫ x, f x) • a := by
+  simp only [cliffordIntegral, map_smul, integral_smul_const, LinearEquiv.symm_apply_apply]
+
+/-- `∫ F(x − p) dx = ∫ F`. -/
+theorem cliffordIntegral_comp_sub (F : EuclideanPoint n → EuclideanCliffordAlgebra n)
+    (p : EuclideanPoint n) :
+    cliffordIntegral (fun x => F (x - p)) = cliffordIntegral F := by
+  simp only [cliffordIntegral]
+  rw [integral_sub_right_eq_self (fun x => euclideanCliffordCoordinateEquiv n (F x)) p]
+
+/-- `∫ F(c x) dx = |c^n|⁻¹ ∫ F`. -/
+theorem cliffordIntegral_comp_smul (F : EuclideanPoint n → EuclideanCliffordAlgebra n) (c : ℝ) :
+    cliffordIntegral (fun x => F (c • x)) = |(c ^ n)⁻¹| • cliffordIntegral F := by
+  simp only [cliffordIntegral]
+  rw [Measure.integral_comp_smul volume (fun x => euclideanCliffordCoordinateEquiv n (F x)) c,
+    Module.finrank_fin_fun, map_smul]
+
+/-- Left multiplication by a constant, in the coordinates of `ℝ_{0,n}`. -/
+def cliffordCoordMulLeft (a : EuclideanCliffordAlgebra n) :
+    EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n :=
+  LinearMap.toContinuousLinearMap ((euclideanCliffordCoordinateEquiv n).toLinearMap ∘ₗ
+    LinearMap.mulLeft ℝ a ∘ₗ (euclideanCliffordCoordinateEquiv n).symm.toLinearMap)
+
+/-- Left multiplication in coordinates. -/
+theorem cliffordCoordMulLeft_apply (a b : EuclideanCliffordAlgebra n) :
+    cliffordCoordMulLeft a (euclideanCliffordCoordinateEquiv n b) =
+      euclideanCliffordCoordinateEquiv n (a * b) := by
+  simp [cliffordCoordMulLeft]
+
+/-- Left multiplication by a constant preserves integrability. -/
+theorem integrable_cliffordCoord_const_mul {F : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hF : Integrable fun x => euclideanCliffordCoordinateEquiv n (F x))
+    (a : EuclideanCliffordAlgebra n) :
+    Integrable fun x => euclideanCliffordCoordinateEquiv n (a * F x) := by
+  simpa only [cliffordCoordMulLeft_apply] using (cliffordCoordMulLeft a).integrable_comp hF
+
+/-- `∫ a F = a ∫ F`. -/
+theorem cliffordIntegral_const_mul {F : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hF : Integrable fun x => euclideanCliffordCoordinateEquiv n (F x))
+    (a : EuclideanCliffordAlgebra n) :
+    cliffordIntegral (fun x => a * F x) = a * cliffordIntegral F := by
+  have h := (cliffordCoordMulLeft a).integral_comp_comm hF
+  simp only [cliffordCoordMulLeft_apply] at h
+  rw [cliffordIntegral, cliffordIntegral, h, ← LinearEquiv.apply_symm_apply
+    (euclideanCliffordCoordinateEquiv n) (∫ x, _), cliffordCoordMulLeft_apply,
+    LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
 
 /-- **The Gaussian inner product** of [DSS92, III.1.2.1, p. 304]:
 `⟨f, g⟩ = ∫ f̄ g e^{−|x|²/2}`, Clifford-valued. -/
@@ -505,25 +596,26 @@ theorem hermiteInner_cliffordHermite_eq_zero {k l s t : ℕ} {M N : CliffordPoly
       hermiteInner_zero_right, smul_zero]
 
 /-- **The norm recursion** behind [DSS92, III.1.2.3, Theorem 6, pp. 306–307]:
-`⟨H_{s+1}(M), H_{s+1}(M)⟩ = C(s + 1) ⟨H_s(M), H_s(M)⟩`. -/
-theorem hermiteInner_cliffordHermite_succ_self {k s : ℕ} {M : CliffordPolynomial n}
-    (hM : M ∈ homogeneousCliffordSubmodule n k) (hMm : PolynomialMonogenic M) :
-    hermiteInner (cliffordHermite (s + 1) M) (cliffordHermite (s + 1) M) =
+`⟨H_{s+1}(M), H_{s+1}(N)⟩ = C(s + 1) ⟨H_s(M), H_s(N)⟩` for `N` an inner spherical monogenic of
+degree `k` and any `M`. -/
+theorem hermiteInner_cliffordHermite_succ_self {k s : ℕ} {M N : CliffordPolynomial n}
+    (hN : N ∈ homogeneousCliffordSubmodule n k) (hNm : PolynomialMonogenic N) :
+    hermiteInner (cliffordHermite (s + 1) M) (cliffordHermite (s + 1) N) =
       positionPowerDiracConstant n k (s + 1) •
-        hermiteInner (cliffordHermite s M) (cliffordHermite s M) := by
-  rw [hermiteInner_cliffordHermite_succ, polynomialDirac_cliffordHermite_succ hM hMm,
+        hermiteInner (cliffordHermite s M) (cliffordHermite s N) := by
+  rw [hermiteInner_cliffordHermite_succ, polynomialDirac_cliffordHermite_succ hN hNm,
     hermiteInner_neg_right, hermiteInner_smul_right, neg_neg]
 
-/-- The norms in closed form, relative to `⟨M, M⟩`:
-`⟨H_s(M), H_s(M)⟩ = ∏_{u ≤ s} C(u) · ⟨M, M⟩`. -/
-theorem hermiteInner_cliffordHermite_self {k : ℕ} {M : CliffordPolynomial n}
-    (hM : M ∈ homogeneousCliffordSubmodule n k) (hMm : PolynomialMonogenic M) (s : ℕ) :
-    hermiteInner (cliffordHermite s M) (cliffordHermite s M) =
-      (∏ u ∈ Finset.range s, positionPowerDiracConstant n k (u + 1)) • hermiteInner M M := by
+/-- The norms in closed form, relative to `⟨M, N⟩`:
+`⟨H_s(M), H_s(N)⟩ = ∏_{u ≤ s} C(u) · ⟨M, N⟩` for `N` an inner spherical monogenic of degree `k`. -/
+theorem hermiteInner_cliffordHermite_self {k : ℕ} {M N : CliffordPolynomial n}
+    (hN : N ∈ homogeneousCliffordSubmodule n k) (hNm : PolynomialMonogenic N) (s : ℕ) :
+    hermiteInner (cliffordHermite s M) (cliffordHermite s N) =
+      (∏ u ∈ Finset.range s, positionPowerDiracConstant n k (u + 1)) • hermiteInner M N := by
   induction s with
   | zero => simp [cliffordHermite_zero]
   | succ s ih =>
-      rw [hermiteInner_cliffordHermite_succ_self hM hMm, ih, smul_smul, Finset.prod_range_succ,
+      rw [hermiteInner_cliffordHermite_succ_self hN hNm, ih, smul_smul, Finset.prod_range_succ,
         mul_comm]
 
 /-! ## The pairing is not degenerate -/

@@ -7,6 +7,7 @@ module
 
 public import CliffordAnalysis.Transform.FourierRightInverse
 public import CliffordAnalysis.Transform.FourierPaleyWiener
+public import ClassicalAnalysis.IteratedFDerivSymmetric
 
 /-!
 # Inversion of the hypercomplex Fourier transform on rapidly decreasing functions
@@ -896,19 +897,11 @@ theorem iterLineDeriv_cons_cons {w : EuclideanPoint n → EuclideanCliffordCoord
     exact ((hg.differentiable (by simp)) x).lineDeriv_eq_fderiv
   have hdd : ∀ k : Fin n, Differentiable ℝ (iterLineDeriv (k :: A) w) := fun k =>
     (contDiff_iterLineDeriv hw (k :: A)).differentiable (by simp)
-  have hf2 : Differentiable ℝ (fderiv ℝ (iterLineDeriv A w)) :=
-    (hg.fderiv_right (m := 1) (by simp)).differentiable (by simp)
   funext x
   show lineDeriv ℝ (iterLineDeriv (j :: A) w) x (standardBasisVector i) =
     lineDeriv ℝ (iterLineDeriv (i :: A) w) x (standardBasisVector j)
-  rw [(hdd j x).lineDeriv_eq_fderiv,
-    (hdd i x).lineDeriv_eq_fderiv, hd j, hd i,
-    fderiv_clm_apply (hf2 x) (differentiableAt_const _), fderiv_clm_apply (hf2 x)
-      (differentiableAt_const _)]
-  simp only [fderiv_fun_const, Pi.zero_apply, ContinuousLinearMap.comp_zero,
-    zero_add,
-    ContinuousLinearMap.flip_apply]
-  exact (hg.contDiffAt.isSymmSndFDerivAt (by simp)) _ _
+  rw [(hdd j x).lineDeriv_eq_fderiv, (hdd i x).lineDeriv_eq_fderiv, hd j, hd i]
+  exact ClassicalAnalysis.fderiv_fderiv_apply_comm hg (by simp) x _ _
 
 /-- **Derivatives as ordered lists are derivatives by multi-indices**: for a smooth `w`, the
 iterated directional derivative along a list of coordinate directions depends only on the list up

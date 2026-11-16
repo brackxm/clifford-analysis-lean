@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.CliffordGegenbauer
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # The Clifford–Hermite polynomials as limits of Clifford–Gegenbauer polynomials

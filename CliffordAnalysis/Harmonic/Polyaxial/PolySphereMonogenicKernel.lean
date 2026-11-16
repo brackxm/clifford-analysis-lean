@@ -24,8 +24,9 @@ degree `k` (`sphericalMonogenicKernel`, `Spherical/MonogenicKernel.lean`, the so
 
 (`polySphereMonogenicKernel`).
 
-* `cliffordCoordIntegral` — the Clifford-valued integral against any measure, coordinatewise;
-  `cliffordCoordIntegral_polySphere_succ` is Fubini on `S` through `Fin.cons`.
+* `cliffordCoordIntegral_polySphere_succ` — Fubini on `S` through `Fin.cons` for
+  `cliffordCoordIntegral` (`Spherical/SphereIntegral.lean`), the Clifford-valued integral against
+  any measure.
 * `cliffordCoordIntegral_polySphere_ofFn_prod_mul` — **the product kernel acts block by block**:
   if `∫ K_j(ω_j, η) F(ω_1, …, η, …, ω_N) dσ(η) = c_j F(ω)` for every `j` and `ω`, then
   `∫_S K_1(ω_1, η_1) ⋯ K_N(ω_N, η_N) F(η) dΣ(η) = c_1 ⋯ c_N F(ω)`.
@@ -72,91 +73,6 @@ noncomputable section
 open MeasureTheory
 
 namespace CliffordAnalysis
-
-/-! ## Clifford-valued integrals against a measure, in coordinates -/
-
-section Integral
-
-variable {M : ℕ} {X : Type*} [MeasurableSpace X]
-
-/-- The Clifford-valued integral `∫ F dμ`, coordinatewise in the monomial basis. -/
-def cliffordCoordIntegral (μ : Measure X) (F : X → EuclideanCliffordAlgebra M) :
-    EuclideanCliffordAlgebra M :=
-  (euclideanCliffordCoordinateEquiv M).symm (∫ x, euclideanCliffordCoordinateEquiv M (F x) ∂μ)
-
-theorem euclideanCliffordCoordinateEquiv_cliffordCoordIntegral (μ : Measure X)
-    (F : X → EuclideanCliffordAlgebra M) :
-    euclideanCliffordCoordinateEquiv M (cliffordCoordIntegral μ F) =
-      ∫ x, euclideanCliffordCoordinateEquiv M (F x) ∂μ := by
-  rw [cliffordCoordIntegral, LinearEquiv.apply_symm_apply]
-
-/-- On the sphere, `cliffordCoordIntegral` is `sphereIntegral`. -/
-theorem cliffordCoordIntegral_sphereMeasure {n : ℕ}
-    (F : unitSphere n → EuclideanCliffordAlgebra n) :
-    cliffordCoordIntegral (sphereMeasure n) F = sphereIntegral F :=
-  rfl
-
-/-- A real-linear map between Clifford algebras commutes with the integral. -/
-theorem cliffordCoordIntegral_linearMap {M' : ℕ}
-    (L : EuclideanCliffordAlgebra M →ₗ[ℝ] EuclideanCliffordAlgebra M') {μ : Measure X}
-    {F : X → EuclideanCliffordAlgebra M}
-    (hF : Integrable (fun x => euclideanCliffordCoordinateEquiv M (F x)) μ) :
-    cliffordCoordIntegral μ (fun x => L (F x)) = L (cliffordCoordIntegral μ F) := by
-  set L' : EuclideanCliffordCoordinates M →L[ℝ] EuclideanCliffordCoordinates M' :=
-    LinearMap.toContinuousLinearMap ((euclideanCliffordCoordinateEquiv M').toLinearMap ∘ₗ L ∘ₗ
-      (euclideanCliffordCoordinateEquiv M).symm.toLinearMap)
-  have hL : ∀ c, L' (euclideanCliffordCoordinateEquiv M c) =
-      euclideanCliffordCoordinateEquiv M' (L c) := fun c => by simp [L']
-  apply (euclideanCliffordCoordinateEquiv M').injective
-  rw [euclideanCliffordCoordinateEquiv_cliffordCoordIntegral, ← hL,
-    euclideanCliffordCoordinateEquiv_cliffordCoordIntegral, ← L'.integral_comp_comm hF]
-  simp only [hL]
-
-/-- A constant Clifford factor on the left comes out. -/
-theorem cliffordCoordIntegral_mul_left (a : EuclideanCliffordAlgebra M) {μ : Measure X}
-    {F : X → EuclideanCliffordAlgebra M}
-    (hF : Integrable (fun x => euclideanCliffordCoordinateEquiv M (F x)) μ) :
-    cliffordCoordIntegral μ (fun x => a * F x) = a * cliffordCoordIntegral μ F :=
-  cliffordCoordIntegral_linearMap (LinearMap.mulLeft ℝ a) hF
-
-/-- Real factors come out, with no hypothesis. -/
-theorem cliffordCoordIntegral_smul (c : ℝ) (μ : Measure X) (F : X → EuclideanCliffordAlgebra M) :
-    cliffordCoordIntegral μ (fun x => c • F x) = c • cliffordCoordIntegral μ F := by
-  simp only [cliffordCoordIntegral, map_smul, integral_smul]
-
-/-- Integrability passes through a real-linear map between Clifford algebras. -/
-theorem integrable_coord_linearMap {M' : ℕ}
-    (L : EuclideanCliffordAlgebra M →ₗ[ℝ] EuclideanCliffordAlgebra M') {μ : Measure X}
-    {F : X → EuclideanCliffordAlgebra M}
-    (hF : Integrable (fun x => euclideanCliffordCoordinateEquiv M (F x)) μ) :
-    Integrable (fun x => euclideanCliffordCoordinateEquiv M' (L (F x))) μ := by
-  set L' : EuclideanCliffordCoordinates M →L[ℝ] EuclideanCliffordCoordinates M' :=
-    LinearMap.toContinuousLinearMap ((euclideanCliffordCoordinateEquiv M').toLinearMap ∘ₗ L ∘ₗ
-      (euclideanCliffordCoordinateEquiv M).symm.toLinearMap)
-  have hL : ∀ c, L' (euclideanCliffordCoordinateEquiv M c) =
-      euclideanCliffordCoordinateEquiv M' (L c) := fun c => by simp [L']
-  simpa only [hL] using L'.integrable_comp hF
-
-/-- The integral is additive, for integrable summands. -/
-theorem cliffordCoordIntegral_add {μ : Measure X} {F G : X → EuclideanCliffordAlgebra M}
-    (hF : Integrable (fun x => euclideanCliffordCoordinateEquiv M (F x)) μ)
-    (hG : Integrable (fun x => euclideanCliffordCoordinateEquiv M (G x)) μ) :
-    cliffordCoordIntegral μ (fun x => F x + G x) =
-      cliffordCoordIntegral μ F + cliffordCoordIntegral μ G := by
-  apply (euclideanCliffordCoordinateEquiv M).injective
-  simp only [euclideanCliffordCoordinateEquiv_cliffordCoordIntegral, map_add]
-  exact integral_add hF hG
-
-/-- The integral of a finite sum of integrable functions. -/
-theorem cliffordCoordIntegral_finset_sum {ι : Type*} (t : Finset ι) {μ : Measure X}
-    {F : ι → X → EuclideanCliffordAlgebra M}
-    (hF : ∀ i ∈ t, Integrable (fun x => euclideanCliffordCoordinateEquiv M (F i x)) μ) :
-    cliffordCoordIntegral μ (fun x => ∑ i ∈ t, F i x) = ∑ i ∈ t, cliffordCoordIntegral μ (F i) := by
-  apply (euclideanCliffordCoordinateEquiv M).injective
-  simp only [euclideanCliffordCoordinateEquiv_cliffordCoordIntegral, map_sum]
-  exact integral_finsetSum _ hF
-
-end Integral
 
 section Continuity
 

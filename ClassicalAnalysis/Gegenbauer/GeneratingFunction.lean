@@ -18,7 +18,8 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 `∑_k C_k^μ(t) zᵏ = (1 − 2tz + z²)^{−μ}`
 
 * for `t ∈ [−1, 1]` and `|z| < 1`, the classical range
-  (`hasSum_gegenbauerPolynomial_eval_mul_pow_of_abs_le_one`);
+  (`hasSum_gegenbauerPolynomial_eval_mul_pow_of_abs_le_one`), and for complex `‖w‖ < 1` with the
+  principal branch (`hasSum_gegenbauerPolynomial_eval_mul_pow_of_norm_lt_one`);
 * for every real `t` and `|z| (2|t| + |z|) < 1` (`hasSum_gegenbauerPolynomial_eval_mul_pow`), and
   for complex `z` in the same range (`hasSum_gegenbauerPolynomial_eval_mul_pow_complex`).
 
@@ -388,6 +389,28 @@ theorem hasSum_gegenbauerPolynomial_eval_mul_pow_of_abs_le_one (μ : ℝ) {t z :
       Complex.ofReal_cpow hbase]
     push_cast
     rfl
+
+/-- **The generating function of the Gegenbauer polynomials on the complex unit disc**:
+`∑_k C_k^μ(t) w^k = (1 − 2tw + w²)^{−μ}` (principal branch) for `t ∈ [−1, 1]`, `|w| < 1`. -/
+theorem hasSum_gegenbauerPolynomial_eval_mul_pow_of_norm_lt_one (μ : ℝ) {t : ℝ} (ht : |t| ≤ 1)
+    {w : ℂ} (hw : ‖w‖ < 1) :
+    HasSum (fun k => (((gegenbauerPolynomial μ k).eval t : ℝ) : ℂ) * w ^ k)
+      (gegenbauerGeneratingFunction μ t w) := by
+  set R : NNReal := ⟨(‖w‖ + 1) / 2, by positivity⟩
+  have hR1 : (R : ℝ) < 1 := by show (‖w‖ + 1) / 2 < 1; linarith
+  have hwR : ‖w‖ < R := by show ‖w‖ < (‖w‖ + 1) / 2; linarith
+  have hd : DifferentiableOn ℂ (gegenbauerGeneratingFunction μ t) (Metric.closedBall 0 R) :=
+    (differentiableOn_gegenbauerGeneratingFunction μ ht).mono
+      (Metric.closedBall_subset_ball hR1)
+  have hc := hd.hasFPowerSeriesOnBall (by
+    rw [← NNReal.coe_pos]; show 0 < (‖w‖ + 1) / 2; positivity)
+  rw [hc.hasFPowerSeriesAt.eq_formalMultilinearSeries
+    (hasFPowerSeriesOnBall_gegenbauerGeneratingFunction μ ht).hasFPowerSeriesAt] at hc
+  have hs := hc.hasSum (y := w) (by
+    rw [Metric.mem_eball, edist_zero_right, enorm_eq_nnnorm]
+    exact_mod_cast (show ‖w‖₊ < R by rw [← NNReal.coe_lt_coe, coe_nnnorm]; exact hwR))
+  simp only [FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul, zero_add] at hs
+  exact hs
 
 /-! ### The generating function as a power series at `0` -/
 

@@ -7,8 +7,7 @@ module
 
 public import CliffordAnalysis.FunctionTheory.PolymonogenicMeanValue
 public import CliffordAnalysis.FunctionTheory.PolymonogenicCKRegularity
-public import CliffordAnalysis.Euclidean.QuaternionCorner
-public import Mathlib.Analysis.Quaternion
+public import CliffordAnalysis.Smooth.QuaternionCornerCoordinates
 
 /-!
 # (k)-monogenic functions of a quaternion variable
@@ -98,26 +97,9 @@ def quaternionKernel (k : ℕ) (x : EuclideanPoint 4) : ℍ :=
   (x 0 ^ (k - 1) / (k - 1).factorial / (2 * Real.pi ^ 2 * euclideanNormSq x ^ 2)) •
     star (quaternionPoint x)
 
-/-! ## The corner as a continuous linear map -/
+/-! ## The corner as a continuous linear map
 
-/-- `σ` in coordinates, `ℍ → ℝ^{2³}`. -/
-def quaternionCornerCoord : ℍ →L[ℝ] EuclideanCliffordCoordinates 3 :=
-  LinearMap.toContinuousLinearMap ((𝔈 3).toLinearMap ∘ₗ quaternionCorner)
-
-theorem quaternionCornerCoord_apply (q : ℍ) : quaternionCornerCoord q = 𝔈 3 (quaternionCorner q) :=
-  rfl
-
-/-- `ρ` in coordinates, a left inverse of `quaternionCornerCoord`. -/
-def quaternionCornerCoordInv : EuclideanCliffordCoordinates 3 →L[ℝ] ℍ :=
-  LinearMap.toContinuousLinearMap (quaternionCornerHom.toLinearMap ∘ₗ (𝔈 3).symm.toLinearMap)
-
-theorem quaternionCornerCoordInv_apply (q : ℍ) :
-    quaternionCornerCoordInv (quaternionCornerCoord q) = q := by
-  change quaternionCornerHom ((𝔈 3).symm (𝔈 3 (quaternionCorner q))) = q
-  rw [LinearEquiv.symm_apply_apply, quaternionCornerHom_quaternionCorner]
-
-theorem quaternionCornerCoord_injective : Function.Injective quaternionCornerCoord :=
-  Function.LeftInverse.injective quaternionCornerCoordInv_apply
+`quaternionCornerCoord`, `quaternionCornerCoordInv` are in `Smooth/QuaternionCornerCoordinates.lean`. -/
 
 theorem contDiffOn_quaternionCornerCoord {m : WithTop ℕ∞} {f : EuclideanPoint 4 → ℍ}
     {U : Set (EuclideanPoint 4)} (hf : ContDiffOn ℝ m f U) :
@@ -447,11 +429,11 @@ def quaternionDistributionalDiracWith (m : Fin 3 → ℍ →L[ℝ] ℍ) :
 
 /-- Left multiplication by `i`, `j`, `k`. -/
 def quaternionUnitMulLeft (i : Fin 3) : ℍ →L[ℝ] ℍ :=
-  LinearMap.toContinuousLinearMap (LinearMap.mulLeft ℝ (quaternionVector (standardBasisVector i)))
+  LinearMap.toContinuousLinearMap (LinearMap.mulLeft ℝ (pureQuaternion (standardBasisVector i)))
 
 /-- Right multiplication by `i`, `j`, `k`. -/
 def quaternionUnitMulRight (i : Fin 3) : ℍ →L[ℝ] ℍ :=
-  LinearMap.toContinuousLinearMap (LinearMap.mulRight ℝ (quaternionVector (standardBasisVector i)))
+  LinearMap.toContinuousLinearMap (LinearMap.mulRight ℝ (pureQuaternion (standardBasisVector i)))
 
 /-- **`DT = ∂₀T + i∂₁T + j∂₂T + k∂₃T`** on quaternion distributions [Bra76a, §3]. -/
 def quaternionDistributionalDirac : QuaternionDistribution →L[ℝ] QuaternionDistribution :=

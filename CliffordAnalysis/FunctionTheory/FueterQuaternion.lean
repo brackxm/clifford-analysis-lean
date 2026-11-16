@@ -148,12 +148,6 @@ theorem quaternionPointSplit_standardBasisVector_succ (i : Fin 3) :
   · simp [quaternionPointSplit_apply, standardBasisVector, (Fin.succ_ne_zero i).symm]
   · simp [quaternionPointSplit_apply, standardBasisVector, Pi.single_apply, Fin.succ_inj]
 
-/-- `ρ(c) = ρ_{coord}(𝔈 c)`. -/
-theorem quaternionCornerHom_eq_coordInv (c : EuclideanCliffordAlgebra 3) :
-    quaternionCornerHom c = quaternionCornerCoordInv (𝔈 3 c) := by
-  change _ = quaternionCornerHom ((𝔈 3).symm (𝔈 3 c))
-  rw [LinearEquiv.symm_apply_apply]
-
 /-- `∂ⱼ(ρ_{coord} ∘ Ψ ∘ split) = ρ_{coord}(DΨ(split y)(split eⱼ))`. -/
 theorem quaternionPartial_comp_quaternionPointSplit
     {Ψ : ℝ × EuclideanPoint 3 → EuclideanCliffordCoordinates 3} {y : EuclideanPoint 4}

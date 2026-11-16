@@ -59,9 +59,6 @@ theorem cliffordPolynomialRealize_neg_of_mem {k : ℕ} {P : CliffordPolynomial n
   obtain ⟨hhom, -⟩ := (mem_homogeneousMonogenicSubmodule P).1 hP
   rw [← cliffordPolynomialRealize_smul_of_mem_homogeneous hhom, neg_one_smul]
 
-theorem euclideanNormSq_neg (x : EuclideanPoint n) : euclideanNormSq (-x) = euclideanNormSq x := by
-  simp [euclideanNormSq]
-
 /-- **`Eₖ(−y) = (−1)^{k+1} Eₖ(y)`**. -/
 theorem generalizedCauchyKernel_neg {k : ℕ} {P : CliffordPolynomial n}
     (hP : P ∈ homogeneousMonogenicSubmodule n k) (q : ℝ × EuclideanPoint n) :

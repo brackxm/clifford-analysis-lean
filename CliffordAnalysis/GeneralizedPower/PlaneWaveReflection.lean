@@ -58,15 +58,6 @@ variable {n : ℕ}
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 
-/-- The antipodal map `ω ↦ −ω` of the sphere. -/
-def sphereAntipode (n : ℕ) : unitSphere n ≃ₜ unitSphere n :=
-  linearIsometrySphereHomeomorph (LinearIsometryEquiv.neg ℝ)
-
-@[simp]
-theorem coe_sphereAntipode (ω : unitSphere n) :
-    (sphereAntipode n ω : EuclideanSpace ℝ (Fin n)) = -(ω : EuclideanSpace ℝ (Fin n)) :=
-  rfl
-
 /-- **`σ` is invariant under `ω ↦ −ω`**. -/
 theorem sphereIntegral_comp_sphereAntipode (F : unitSphere n → EuclideanCliffordAlgebra n) :
     sphereIntegral (fun ω => F (sphereAntipode n ω)) = sphereIntegral F := by

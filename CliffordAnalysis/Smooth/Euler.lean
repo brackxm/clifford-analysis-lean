@@ -238,6 +238,16 @@ theorem CliffordSmooth.coord_smul (i : Fin n) {g : EuclideanPoint n → Euclidea
   rw [h]
   exact (contDiff_apply ℝ (fun _ => ℝ) i).smul hg
 
+/-- `y ↦ yᵢ g(y)` is smooth on `Ω` when `g` is. -/
+theorem CliffordSmoothOn.coord_smul {Ω : Set (EuclideanPoint n)} (i : Fin n)
+    {g : EuclideanPoint n → EuclideanCliffordAlgebra n} (hg : CliffordSmoothOn g Ω) :
+    CliffordSmoothOn (fun y => y i • g y) Ω := by
+  rw [cliffordSmoothOn_iff] at hg ⊢
+  have h : cliffordCoordinates (fun y => y i • g y) = fun y => y i • cliffordCoordinates g y := by
+    funext y; simp [cliffordCoordinates_apply, map_smul]
+  rw [h]
+  exact (contDiff_apply ℝ (fun _ => ℝ) i).contDiffOn.smul hg
+
 /-- `∂ⱼ (yᵢ g) = δᵢⱼ g + xᵢ ∂ⱼ g`. -/
 theorem smoothPartial_coord_smul_apply (i j : Fin n)
     {g : EuclideanPoint n → EuclideanCliffordAlgebra n} {x : EuclideanPoint n}

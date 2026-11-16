@@ -61,14 +61,8 @@ theorem iteratedDeriv_sphereIntegralRadialCoord_zero_of_even (j : Fin m) (φ : E
 
 /-- `(r h)^{(n+1)}(0) = (n + 1) h^{(n)}(0)`. -/
 theorem iteratedDeriv_succ_id_mul_zero {h : ℝ → ℝ} (hh : ContDiff ℝ ∞ h) (n : ℕ) :
-    iteratedDeriv (n + 1) (fun r => r * h r) 0 = (n + 1) * iteratedDeriv n h 0 := by
-  rw [iteratedDeriv_fun_mul (f := fun r : ℝ => r) (by fun_prop)
-    (hh.contDiffAt.of_le (mod_cast le_top)), Finset.sum_eq_single 1]
-  · simp [iteratedDeriv_fun_id_zero]
-  · intro i _ hi
-    simp [iteratedDeriv_fun_id_zero, hi]
-  · intro h
-    simp at h
+    iteratedDeriv (n + 1) (fun r => r * h r) 0 = (n + 1) * iteratedDeriv n h 0 :=
+  ClassicalAnalysis.iteratedDeriv_succ_id_mul_at_zero hh n
 
 /-- **`r Σ⁰[∂ⱼφ] = r ∂_r Σ¹ⱼ[φ] + (m − 1) Σ¹ⱼ[φ]` for every `r`.** -/
 theorem mul_sphereIntegralRadial_coordDeriv_of_real (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ)

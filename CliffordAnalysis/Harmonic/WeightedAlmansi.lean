@@ -42,52 +42,6 @@ namespace CliffordAnalysis
 
 variable {n : ℕ}
 
-/-- `∂ᵢ (ρ^b h) = 2 b xᵢ ρ^{b−1} h + ρ^b ∂ᵢ h` at `x ≠ 0`, `ρ = |x|²`. -/
-theorem smoothPartial_rpow_smul_apply {h : EuclideanPoint n → EuclideanCliffordAlgebra n}
-    {x : EuclideanPoint n} (hx : x ≠ 0) (hh : DifferentiableAt ℝ (cliffordCoordinates h) x)
-    (b : ℝ) (i : Fin n) :
-    smoothPartial i (fun y => euclideanNormSq y ^ b • h y) x =
-      (2 * x i * b * euclideanNormSq x ^ (b - 1)) • h x +
-        euclideanNormSq x ^ b • smoothPartial i h x := by
-  apply (euclideanCliffordCoordinateEquiv n).injective
-  funext s
-  obtain ⟨C, hC⟩ : ∃ C, C = euclideanNormSq x - x i ^ 2 := ⟨_, rfl⟩
-  have hCρ : C + x i ^ 2 = euclideanNormSq x := by rw [hC]; ring
-  have hρ : euclideanNormSq x ≠ 0 := euclideanNormSq_ne_zero hx
-  have hline : (fun t : ℝ => euclideanCliffordCoordinateEquiv n
-      (euclideanNormSq (Function.update x i t) ^ b • h (Function.update x i t)) s) =
-      fun t => (C + t ^ 2) ^ b *
-        euclideanCliffordCoordinateEquiv n (h (Function.update x i t)) s := by
-    funext t
-    rw [map_smul, Pi.smul_apply, smul_eq_mul, euclideanNormSq_update, hC]
-  have hd : HasDerivAt (fun t : ℝ => (C + t ^ 2) ^ b *
-      euclideanCliffordCoordinateEquiv n (h (Function.update x i t)) s) _ (x i) :=
-    (hasDerivAt_rpow_quadratic (C := C) (b := b) (t := x i) (by rw [hCρ]; exact hρ)).mul
-      (hasDerivAt_coord_update hh i s)
-  simp only [smoothPartial, LinearEquiv.apply_symm_apply]
-  rw [hline, hd.deriv, hCρ, map_add, map_smul, map_smul, Pi.add_apply, Pi.smul_apply,
-    Pi.smul_apply, smul_eq_mul, smul_eq_mul]
-  simp only [smoothPartial, LinearEquiv.apply_symm_apply, Function.update_eq_self]
-
-/-- **`D(ρ^b h) = 2b ρ^{b−1} x h + ρ^b D h`** at `x ≠ 0`, `ρ = |x|²`. -/
-theorem smoothDirac_rpow_smul_apply {h : EuclideanPoint n → EuclideanCliffordAlgebra n}
-    {x : EuclideanPoint n} (hx : x ≠ 0) (hh : DifferentiableAt ℝ (cliffordCoordinates h) x)
-    (b : ℝ) :
-    smoothDirac (fun y => euclideanNormSq y ^ b • h y) x =
-      (2 * b * euclideanNormSq x ^ (b - 1)) •
-          (CliffordAlgebra.ι (euclideanQuadraticForm n) x * h x) +
-        euclideanNormSq x ^ b • smoothDirac h x := by
-  simp only [smoothDirac, smoothPartial_rpow_smul_apply hx hh, smul_add, Finset.sum_add_distrib]
-  congr 1
-  · rw [ι_eq_sum_smul_generator, Finset.sum_mul, Finset.smul_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [smul_eq_mul, mul_smul_comm, smul_mul_assoc, smul_smul]
-    congr 1
-    ring
-  · rw [Finset.smul_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [smul_eq_mul, mul_smul_comm]
-
 /-- `ρ^b f` is smooth on an open set missing the origin where `f` is. -/
 theorem CliffordSmoothOn.rpow_smul {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
     {Ω : Set (EuclideanPoint n)} (hf : CliffordSmoothOn f Ω) (hΩ0 : ∀ x ∈ Ω, x ≠ 0) (b : ℝ) :

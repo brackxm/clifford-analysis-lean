@@ -457,7 +457,7 @@ theorem cliffordLaguerre_eq_sum (α : ℝ) (n : ℕ) (x : EuclideanPoint m) :
   simp only [C_mul_X_pow_eq_monomial, map_sum, aeval_monomial, algebraMap_real_mul_complexClifford]
   refine Finset.sum_congr rfl fun k _ => ?_
   congr 3
-  ring
+  ring_nf
 
 /-- **[BDeSS05, §5]**, the recurrence:
 `n L_n^{(α)}(ix) = (2n + α + m − 2 − ix) L_{n−1}^{(α)}(ix) − (n + α + m − 2) L_{n−2}^{(α)}(ix)`,

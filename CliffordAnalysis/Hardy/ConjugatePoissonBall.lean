@@ -159,9 +159,10 @@ local notation "𝔈" => euclideanCliffordCoordinateEquiv m
 local notation "𝔢" => euclideanSpaceEquiv m
 
 /-- `|z|² = ‖z‖²` in the inner-product model. -/
+@[deprecated norm_sq_euclideanSpaceEquiv_symm +typeChanged (since := "2026-11-13")]
 theorem euclideanNormSq_eq_norm_symm_sq (z : EuclideanPoint m) :
-    euclideanNormSq z = ‖(𝔢).symm z‖ ^ 2 := by
-  rw [← sq_euclideanNorm, ← euclideanNorm_euclideanSpaceEquiv, ContinuousLinearEquiv.apply_symm_apply]
+    euclideanNormSq z = ‖(𝔢).symm z‖ ^ 2 :=
+  (norm_sq_euclideanSpaceEquiv_symm z).symm
 
 /-- The Poisson kernel `(1 − |z|²)/|z − y|ᵐ` read in the inner-product model. -/
 theorem poisson_eq_poissonKernelFun (y z : EuclideanPoint m) :
@@ -170,7 +171,7 @@ theorem poisson_eq_poissonKernelFun (y z : EuclideanPoint m) :
   have h2 : euclideanNorm (z - y) = ‖(𝔢).symm z - (𝔢).symm y‖ := by
     rw [← euclideanNorm_euclideanSpaceEquiv, map_sub, ContinuousLinearEquiv.apply_symm_apply,
       ContinuousLinearEquiv.apply_symm_apply]
-  rw [poissonKernelFun, euclideanNormSq_eq_norm_symm_sq, h2, div_eq_mul_inv]
+  rw [poissonKernelFun, ← norm_sq_euclideanSpaceEquiv_symm, h2, div_eq_mul_inv]
   congr 1
   have ha := norm_nonneg ((𝔢).symm z - (𝔢).symm y)
   rw [← Real.rpow_natCast _ 2, ← Real.rpow_mul ha, show ((2 : ℕ) : ℝ) * (-(m : ℝ) / 2) = -m by
@@ -182,19 +183,6 @@ theorem contDiffOn_poissonKernelFun {E : Type*} [NormedAddCommGroup E] [InnerPro
   ((contDiffAt_const.sub (contDiff_norm_sq ℝ).contDiffAt).mul
     (((contDiff_norm_sq ℝ).comp (contDiff_id.sub contDiff_const)).contDiffAt.rpow_const_of_ne
       (norm_sub_sq_pos hx).ne')).contDiffWithinAt
-
-/-- **The Laplacian of a real function read in the inner-product model**. -/
-theorem smoothLaplacian_algebraMap_comp_symm {q : EuclideanSpace ℝ (Fin m) → ℝ}
-    {z : EuclideanPoint m} (hq : ContDiffAt ℝ 2 q ((𝔢).symm z)) :
-    smoothLaplacian (fun y => 𝔞 (q ((𝔢).symm y))) z = 𝔞 (Δ q ((𝔢).symm z)) := by
-  set L : ℝ →L[ℝ] EuclideanCliffordCoordinates m :=
-    (ContinuousLinearMap.id ℝ ℝ).smulRight (𝔈 (1 : EuclideanCliffordAlgebra m))
-  have hcomp : cliffordCoordinatesL2 (fun y => 𝔞 (q ((𝔢).symm y))) = L ∘ q := by
-    funext Y
-    simp [cliffordCoordinatesL2, cliffordCoordinates_apply, L, Algebra.algebraMap_eq_smul_one]
-  apply (𝔈).injective
-  rw [smoothLaplacian, LinearEquiv.apply_symm_apply, hcomp, hq.laplacian_CLM_comp_left]
-  simp [L, Algebra.algebraMap_eq_smul_one]
 
 /-- **The gradient of a real function read in the inner-product model**. -/
 theorem coordGradient_comp_symm {q : EuclideanSpace ℝ (Fin m) → ℝ}
@@ -221,7 +209,7 @@ theorem smoothMonogenicOnNhd_poisson_add_ballConjPoisson (hm : 2 ≤ m) {y : Euc
   set B : Set (EuclideanPoint m) := {x | euclideanNormSq x < 1}
   set w₀ := (𝔢).symm y
   have hw₀ : ‖w₀‖ = 1 := by
-    have h := euclideanNormSq_eq_norm_symm_sq y
+    have h := (norm_sq_euclideanSpaceEquiv_symm y).symm
     rw [hy] at h
     nlinarith [norm_nonneg w₀]
   have hB : IsOpen B := isOpen_lt (contDiff_euclideanNormSq (k := 0)).continuous continuous_const
@@ -287,9 +275,9 @@ theorem smoothMonogenicOnNhd_poisson_add_ballConjPoisson (hm : 2 ≤ m) {y : Euc
     rw [← intervalIntegral.integral_const_mul]
     refine intervalIntegral.integral_congr fun s _ => ?_
     have h1 : ‖(𝔢).symm (s • x)‖ ^ 2 = s ^ 2 * euclideanNormSq x := by
-      rw [← euclideanNormSq_eq_norm_symm_sq, hsq]
+      rw [norm_sq_euclideanSpaceEquiv_symm, hsq]
     have h2 : ‖(𝔢).symm (s • x) - w₀‖ ^ 2 = euclideanNormSq (s • x - y) := by
-      rw [euclideanNormSq_eq_norm_symm_sq, map_sub]
+      rw [← norm_sq_euclideanSpaceEquiv_symm, map_sub]
     have hq0 : 0 ≤ euclideanNormSq (s • x - y) :=
       Finset.sum_nonneg fun i _ => sq_nonneg _
     have h3 : euclideanNorm (s • x - y) ^ (m + 2) =

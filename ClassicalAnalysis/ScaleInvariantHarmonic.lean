@@ -74,20 +74,26 @@ theorem continuous_mul_of_tsupport_subset {F : Type*} [TopologicalSpace F] {U : 
     filter_upwards [hzero] with y hy
     simp [hy]
 
-/-- The smooth counterpart: a smooth `a` with closed support in the open `U`, times a function
-smooth on `U`, is smooth everywhere. -/
+/-- **The smooth counterpart**: a smooth `φ` with closed support in the open `U`, times a function
+smooth on `U`, is smooth everywhere, for `φ` valued in any normed `ℝ`-algebra `𝕜` acting on `G`. -/
+theorem contDiff_smul_of_tsupport_subset {E 𝕜 G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] [NormedAddCommGroup G] [NormedSpace 𝕜 G]
+    [NormedSpace ℝ G] [IsScalarTower ℝ 𝕜 G] {U : Set E} (hU : IsOpen U) {k : WithTop ℕ∞}
+    {φ : E → 𝕜} (hφ : ContDiff ℝ k φ) (hφU : tsupport φ ⊆ U) {h : E → G}
+    (hh : ContDiffOn ℝ k h U) : ContDiff ℝ k fun ξ => φ ξ • h ξ := by
+  refine contDiff_iff_contDiffAt.2 fun ξ => ?_
+  by_cases hξ : ξ ∈ U
+  · exact hφ.contDiffAt.smul (hh.contDiffAt (hU.mem_nhds hξ))
+  · have h0 : (fun ξ => φ ξ • h ξ) =ᶠ[𝓝 ξ] fun _ => (0 : G) := by
+      filter_upwards [notMem_tsupport_iff_eventuallyEq.1 fun h' => hξ (hφU h')] with η hη
+      simp [hη]
+    exact contDiffAt_const.congr_of_eventuallyEq h0
+
+/-- `contDiff_smul_of_tsupport_subset` for real-valued products. -/
 theorem contDiff_mul_of_tsupport_subset {U : Set E} (hU : IsOpen U) {k : WithTop ℕ∞}
-    {a h : E → ℝ}
-    (ha : ContDiff ℝ k a) (hsupp : tsupport a ⊆ U) (hh : ContDiffOn ℝ k h U) :
-    ContDiff ℝ k fun x => a x * h x := by
-  rw [contDiff_iff_contDiffAt]
-  intro x
-  by_cases hx : x ∈ U
-  · exact ha.contDiffAt.mul (hh.contDiffAt (hU.mem_nhds hx))
-  · have hzero : a =ᶠ[𝓝 x] 0 := (notMem_tsupport_iff_eventuallyEq).1 fun h => hx (hsupp h)
-    refine (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
-    filter_upwards [hzero] with y hy
-    simp [hy]
+    {a h : E → ℝ} (ha : ContDiff ℝ k a) (hsupp : tsupport a ⊆ U) (hh : ContDiffOn ℝ k h U) :
+    ContDiff ℝ k fun x => a x * h x :=
+  contDiff_smul_of_tsupport_subset hU ha hsupp hh
 
 /-! ## The Euler derivative of a scale-invariant function -/
 

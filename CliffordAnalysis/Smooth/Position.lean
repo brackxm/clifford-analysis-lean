@@ -127,6 +127,21 @@ theorem smoothPartial_mul_apply (i : Fin n)
 
 /-! ## Linear functions, and the linear-factor case -/
 
+/-- The coordinates of a product are differentiable where those of the factors are. -/
+theorem differentiableAt_cliffordCoordinates_mul {u f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {x : EuclideanPoint n} (hu : DifferentiableAt ℝ (cliffordCoordinates u) x)
+    (hf : DifferentiableAt ℝ (cliffordCoordinates f) x) :
+    DifferentiableAt ℝ (cliffordCoordinates fun y => u y * f y) x := by
+  have hcoord : cliffordCoordinates (fun y => u y * f y) = fun y =>
+      (LinearMap.toContinuousLinearMap (cliffordCoordinateMul (n := n))
+        (cliffordCoordinates u y)) (cliffordCoordinates f y) := by
+    funext y
+    simp only [cliffordCoordinates_apply, LinearMap.coe_toContinuousLinearMap',
+      cliffordCoordinateMul_apply]
+  rw [hcoord]
+  exact ((LinearMap.toContinuousLinearMap (cliffordCoordinateMul (n := n))).differentiableAt.comp
+    x hu).clm_apply hf
+
 /-- The coordinate representation of a linear Clifford-valued function is linear. -/
 theorem cliffordCoordinates_linearMap (T : EuclideanPoint n →ₗ[ℝ] EuclideanCliffordAlgebra n) :
     cliffordCoordinates (fun y => T y) =

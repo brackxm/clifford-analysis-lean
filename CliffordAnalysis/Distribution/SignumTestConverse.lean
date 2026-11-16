@@ -23,7 +23,7 @@ Helgason: a smooth `φ(r, ω)` on `ℝ × ℝ^m` whose support is bounded in `r`
 
 Through the isometry `ℝ^m ≅ EuclideanSpace ℝ (Fin m)` this is
 `exists_contDiff_hasCompactSupport_smul_eq` (`ClassicalAnalysis/PolarTestFunction.lean`), with
-`Qₙ(v) = Pₙ(v)`, smooth (`contDiff_eval_mvPolynomial'`) and homogeneous
+`Qₙ(v) = Pₙ(v)`, smooth (`ClassicalAnalysis.contDiff_eval_mvPolynomial`) and homogeneous
 (`mvPolynomial_eval_smul_of_isHomogeneous`).
 
 See the reference key in `references.md`.
@@ -41,15 +41,12 @@ open ClassicalAnalysis
 
 variable {m : ℕ}
 
-/-- A real polynomial is a smooth function. -/
+/-- A real polynomial is a smooth function: `ClassicalAnalysis.contDiff_eval_mvPolynomial` on
+`ℝ^m`. -/
+@[deprecated "use `ClassicalAnalysis.contDiff_eval_mvPolynomial`" (since := "2026-11-13")]
 theorem contDiff_eval_mvPolynomial' (P : MvPolynomial (Fin m) ℝ) :
-    ContDiff ℝ ∞ fun x : EuclideanPoint m => MvPolynomial.eval x P := by
-  induction P using MvPolynomial.induction_on with
-  | C a => simpa using contDiff_const
-  | add p q hp hq => simpa using hp.add hq
-  | mul_X p i hp =>
-    have hi : ContDiff ℝ ∞ fun x : EuclideanPoint m => x i := contDiff_apply ℝ (fun _ => ℝ) i
-    simpa using hp.mul hi
+    ContDiff ℝ ∞ fun x : EuclideanPoint m => MvPolynomial.eval x P :=
+  ClassicalAnalysis.contDiff_eval_mvPolynomial P
 
 /-- **[Bra19, Lemma 1], the direction from `V` to `D(ℝ^m)`** (after Helgason): `ψ(r, ω)` smooth on
 `ℝ × ℝ^m`, vanishing for large `|r|` on the Euclidean unit sphere, even, with `∂_rⁿψ(0, ω)` a
@@ -77,7 +74,7 @@ theorem exists_contDiff_hasCompactSupport_smul_eq_of_isHomogeneous {ψ : ℝ × 
       exact heven r (e v) (by rw [hnorm, hv]))
     (fun n => by
       obtain ⟨P, hP, hPd⟩ := hhom n
-      refine ⟨fun v => MvPolynomial.eval (e v) P, (contDiff_eval_mvPolynomial' P).comp e.contDiff,
+      refine ⟨fun v => MvPolynomial.eval (e v) P, (ClassicalAnalysis.contDiff_eval_mvPolynomial P).comp e.contDiff,
         fun c v => ?_, fun v hv => hPd (e v) (by rw [hnorm, hv])⟩
       simp only [map_smul]
       exact mvPolynomial_eval_smul_of_isHomogeneous hP c (e v))

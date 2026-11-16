@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Scalar.FischerTheorem
 public import Mathlib.Data.Finsupp.Interval
-public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 /-!
 # Fischer's theorem for isobaric polynomials

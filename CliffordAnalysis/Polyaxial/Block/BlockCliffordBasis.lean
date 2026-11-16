@@ -63,11 +63,11 @@ theorem euclideanCliffordCoordinateEquiv_sum_smul_monomial {n : ℕ} (t : Finset
   funext B
   simp [← euclideanCliffordBasis_eq_monomial, euclideanCliffordCoordinateEquiv, Pi.single_apply]
 
-/-- Every `C ∈ Cl_{0,m}` is `∑_A C_A e_A`, `C_A` its coordinates. -/
+/-- Every `C ∈ Cl_{0,m}` is `∑_A C_A e_A`, `C_A` its coordinates
+(`sum_coord_smul_euclideanCliffordMonomial`, read the other way). -/
 theorem eq_sum_coord_smul_monomial {n : ℕ} (C : EuclideanCliffordAlgebra n) :
-    C = ∑ A, euclideanCliffordCoordinateEquiv n C A • euclideanCliffordMonomial n A := by
-  refine (euclideanCliffordCoordinateEquiv n).injective ?_
-  rw [euclideanCliffordCoordinateEquiv_sum_smul_monomial]
+    C = ∑ A, euclideanCliffordCoordinateEquiv n C A • euclideanCliffordMonomial n A :=
+  (sum_coord_smul_euclideanCliffordMonomial C).symm
 
 variable {N : ℕ} {a : Fin N → ℕ}
 

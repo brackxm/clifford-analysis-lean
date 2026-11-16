@@ -10,7 +10,6 @@ public import CliffordAnalysis.Spherical.SphereIntegral
 public import CliffordAnalysis.Spherical.Harmonics
 public import CliffordAnalysis.Polynomial.HomogeneousComponent
 public import Mathlib.MeasureTheory.Function.ContinuousMapDense
-public import ClassicalAnalysis.Auxiliary
 
 /-!
 # Completeness of spherical harmonics and spherical monogenics on `S^{n−1}`

@@ -348,8 +348,6 @@ theorem flux_deriv_eq (hn : 0 < n) {F : 𝔼 → 𝔼 →L[ℝ] V} {r : ℝ} (hr
 def sphereFlux (F : 𝔼 → 𝔼 →L[ℝ] V) (r : ℝ) : V :=
   ∫ ω, r ^ (n - 1) • F (r • (ω : 𝔼)) ω ∂sphereMeasure n
 
-theorem norm_coe_unitSphere (ω : unitSphere n) : ‖(ω : 𝔼)‖ = 1 := mem_unitSphere_iff.1 ω.2
-
 theorem norm_smul_coe_unitSphere {t : ℝ} (ht : 0 ≤ t) (ω : unitSphere n) : ‖t • (ω : 𝔼)‖ = t := by
   rw [norm_smul, norm_coe_unitSphere, mul_one, Real.norm_of_nonneg ht]
 

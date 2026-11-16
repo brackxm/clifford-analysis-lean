@@ -8,6 +8,7 @@ module
 
 public import CliffordAnalysis.Polynomial.MonogenicDimension
 public import CliffordAnalysis.Smooth.Laplacian
+public import ClassicalAnalysis.Auxiliary
 
 /-!
 # Restriction to the unit sphere, and spherical monogenics
@@ -76,23 +77,12 @@ namespace CliffordAnalysis
 /-! ## Homogeneous polynomials under scaling of the point -/
 
 /-- A homogeneous polynomial of degree `d` scales by `c ^ d` under scaling of the evaluation
-point.  Proved from the support expansion of `MvPolynomial.eval`: each monomial in the support
-of a degree-`d` homogeneous polynomial has exponents summing to `d`. -/
+point; `eval_smul_of_isHomogeneous` on `EuclideanPoint n`. -/
 theorem mvPolynomial_eval_smul_of_isHomogeneous
     {n d : ℕ} {p : MvPolynomial (Fin n) ℝ} (hp : p.IsHomogeneous d)
     (c : ℝ) (x : EuclideanPoint n) :
-    MvPolynomial.eval (c • x) p = c ^ d * MvPolynomial.eval x p := by
-  rw [MvPolynomial.eval_eq, MvPolynomial.eval_eq, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun s hs => ?_
-  have hdeg : d = ∑ i ∈ s.support, s i := hp.degree_eq_sum_deg_support hs
-  have hprod :
-      ∏ i ∈ s.support, (c • x) i ^ s i
-        = c ^ (∑ i ∈ s.support, s i) * ∏ i ∈ s.support, x i ^ s i := by
-    rw [← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib]
-    refine Finset.prod_congr rfl fun i _ => ?_
-    rw [Pi.smul_apply, smul_eq_mul, mul_pow]
-  rw [hprod, ← hdeg]
-  ring
+    MvPolynomial.eval (c • x) p = c ^ d * MvPolynomial.eval x p :=
+  ClassicalAnalysis.eval_smul_of_isHomogeneous hp c x
 
 /-- The realization of a degree-`d` homogeneous Clifford polynomial is positively homogeneous of
 degree `d`: `f (c • x) = c ^ d • f x`.  The Clifford coefficient is inert, so this is the scalar
@@ -122,6 +112,9 @@ abbrev unitSphere (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
 theorem mem_unitSphere_iff {n : ℕ} {u : EuclideanSpace ℝ (Fin n)} :
     u ∈ unitSphere n ↔ ‖u‖ = 1 :=
   mem_sphere_zero_iff_norm
+
+theorem norm_coe_unitSphere {n : ℕ} (ω : unitSphere n) : ‖(ω : EuclideanSpace ℝ (Fin n))‖ = 1 :=
+  mem_unitSphere_iff.1 ω.2
 
 /-- The defining equation of the sphere, read in coordinates: a point of `S^{n-1}` has
 coordinate squares summing to one. -/

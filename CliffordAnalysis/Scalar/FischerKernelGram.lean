@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Scalar.FischerKernel
 public import Mathlib.LinearAlgebra.Matrix.SchurComplement
-public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Fischer's kernels: the properties α–γ, products of kernels, (73) and the unit kernel

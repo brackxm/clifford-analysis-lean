@@ -186,7 +186,7 @@ theorem contDiff_eval_sq (G : MvPolynomial (Fin N) ℝ) :
     ContDiff ℝ ∞ fun x : EuclideanSpace ℝ (Fin N) => MvPolynomial.eval (fun l => x l ^ 2) G := by
   have h1 : ContDiff ℝ ∞ fun x : EuclideanSpace ℝ (Fin N) => (fun l => x l ^ 2 : Fin N → ℝ) :=
     contDiff_pi.2 fun l => ((PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin N => ℝ) l).contDiff.pow 2)
-  exact (contDiff_eval_mvPolynomial G).comp h1
+  exact (ClassicalAnalysis.contDiff_eval_mvPolynomial G).comp h1
 
 /-- `x ↦ ∑_i G_i(x²) a_i` is smooth. -/
 theorem contDiff_sum_eval_sq {ι : Type*} [Fintype ι] (G : ι → MvPolynomial (Fin N) ℝ)

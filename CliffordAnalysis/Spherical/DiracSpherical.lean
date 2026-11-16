@@ -59,6 +59,13 @@ theorem smoothDirac_eq_ι_mul_add (x : EuclideanPoint n) (hx : x ≠ 0)
   rw [hΓ, mul_neg, ← mul_assoc, ι_mul_ι_self_eq_neg_sq_euclideanNorm, smul_mul_assoc, one_mul, neg_smul, neg_neg, smul_smul,
     inv_mul_cancel₀ (pow_ne_zero 2 hr), one_smul]
 
+/-- **[BDKDE05b, (2.1)], p. 3**: `∂ = (ω/r)(E + Γ)` off the origin, `x = rω`. -/
+theorem smoothDirac_eq_div_mul_euler_add_angular (f : EuclideanPoint n → EuclideanCliffordAlgebra n)
+    {x : EuclideanPoint n} (hx : x ≠ 0) :
+    smoothDirac f x = (euclideanNorm x)⁻¹ • (CliffordAlgebra.ι (euclideanQuadraticForm n)
+      ((euclideanNorm x)⁻¹ • x) * (smoothEuler f x + smoothAngular f x)) := by
+  rw [smoothDirac_eq_ι_mul_add x hx f, map_smul, smul_mul_assoc, smul_smul, ← mul_inv, ← sq]
+
 /-- **The spherical form of the Dirac operator** [BDS82, 8.7, p. 49]: `D = ω (∂_r + Γ/r)` off the origin,
 `ω = x/|x|`, `∂_r f(x) = Df(x)(ω)` the radial derivative, and `Γ` the spherical Dirac operator,
 `E = r ∂_r`. -/

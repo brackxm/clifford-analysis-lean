@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import Mathlib.Algebra.DirectSum.Module
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # Internal direct sums inside a submodule
@@ -25,6 +25,18 @@ Nothing here is Clifford-specific, and nothing here is new mathematics: it is
 so that the two Fischer files can state `DirectSum.IsInternal` without repeating the argument.
 Also here, for the regrouped Fischer decompositions: grouping an independent finite family along
 the fibres of a map keeps it independent in a modular lattice (`iSupIndep.iSup_fiber`).
+
+For an internal direct sum `h : DirectSum.IsInternal N`, the projection layer: the decomposition
+`h.equiv : ⨁ᵢ Nᵢ ≃ M`, the projections `h.proj i` onto the pieces (`proj_of_mem`,
+`eq_finsum_proj`: `v = ∑ᶠ i, proj i v`), the map `h.lift F` given by maps `Fᵢ` on the pieces
+(`lift_of_mem`), and `linearMap_ext`: maps agreeing on the pieces are equal.  The joint eigenspace
+decompositions of `ClassicalAnalysis/LadderOperators.lean` are built on it.
+
+Field-generic dimension counts: the dimension of the sum of an independent finite family is the sum
+of the dimensions (`finrank_iSup_of_iSupIndep`), a family whose dimensions add up to at most that
+of its sum is independent (`iSupIndep_of_sum_finrank_le`), a map injective on a subspace keeps its
+dimension (`finrank_map_of_injOn`), and independence pulls back along an injective map
+(`iSupIndep_of_iSupIndep_map`).
 -/
 
 @[expose] public section
@@ -103,5 +115,161 @@ theorem iSupIndep.iSup_fiber {ι κ α : Type*} [CompleteLattice α] [IsModularL
   rw [hsup]
   exact (ht.supIndep' Finset.univ).disjoint_sup_sup (Finset.subset_univ _)
     (Finset.subset_univ _) (Finset.disjoint_filter.mpr fun _ _ h h' => h' h)
+
+end ClassicalAnalysis
+
+/-! ### The projections of an internal direct sum -/
+
+namespace DirectSum.IsInternal
+
+variable {R M ι : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [DecidableEq ι]
+  {N : ι → Submodule R M} (h : DirectSum.IsInternal N)
+
+/-- The decomposition `⨁ᵢ Nᵢ ≃ M` of an internal direct sum. -/
+noncomputable abbrev equiv : (DirectSum ι fun i => N i) ≃ₗ[R] M :=
+  LinearEquiv.ofBijective (DirectSum.coeLinearMap N) h
+
+theorem equiv_symm_of_mem {i : ι} {v : M} (hv : v ∈ N i) :
+    h.equiv.symm v = DirectSum.lof R ι (fun i => N i) i ⟨v, hv⟩ := by
+  rw [LinearEquiv.symm_apply_eq]
+  change v = DirectSum.coeLinearMap N (DirectSum.of (fun i => N i) i ⟨v, hv⟩)
+  rw [DirectSum.coeLinearMap_of]
+
+include h in
+/-- **Induction over the pieces**: a property of `M` closed under addition, true for `0` and for
+the vectors of every piece, holds everywhere. -/
+theorem induction_on {motive : M → Prop} (zero : motive 0)
+    (mem : ∀ i, ∀ v ∈ N i, motive v) (add : ∀ x y, motive x → motive y → motive (x + y))
+    (v : M) : motive v := by
+  obtain ⟨x, rfl⟩ := h.equiv.surjective v
+  induction x using DirectSum.induction_on with
+  | zero => simpa using zero
+  | of i y =>
+    change motive (DirectSum.coeLinearMap N (DirectSum.of (fun i => N i) i y))
+    rw [DirectSum.coeLinearMap_of]
+    exact mem i y y.2
+  | add x y hx hy => simpa only [map_add] using add _ _ hx hy
+
+include h in
+/-- Two linear maps out of `M` agreeing on every piece are equal. -/
+theorem linearMap_ext {P : Type*} [AddCommMonoid P] [Module R P] {L L' : M →ₗ[R] P}
+    (hL : ∀ i, ∀ v ∈ N i, L v = L' v) : L = L' :=
+  LinearMap.ext <| h.induction_on (by simp) hL fun x y hx hy => by simp [hx, hy]
+
+/-- **The map out of `M` given on the pieces**: `lift F v = F i v` for `v ∈ Nᵢ`. -/
+noncomputable def lift {P : Type*} [AddCommMonoid P] [Module R P] (F : ∀ i, N i →ₗ[R] P) :
+    M →ₗ[R] P :=
+  DirectSum.toModule R ι P F ∘ₗ h.equiv.symm.toLinearMap
+
+theorem lift_of_mem {P : Type*} [AddCommMonoid P] [Module R P] (F : ∀ i, N i →ₗ[R] P) {i : ι}
+    {v : M} (hv : v ∈ N i) : h.lift F v = F i ⟨v, hv⟩ := by
+  simp only [lift, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    h.equiv_symm_of_mem hv, DirectSum.toModule_lof]
+
+/-- **The projection** onto `Nᵢ` along the other pieces. -/
+noncomputable def proj (i : ι) : Module.End R M :=
+  (N i).subtype ∘ₗ DirectSum.component R ι (fun i => N i) i ∘ₗ h.equiv.symm.toLinearMap
+
+theorem proj_of_mem (i : ι) {j : ι} {v : M} (hv : v ∈ N j) :
+    h.proj i v = if j = i then v else 0 := by
+  simp only [proj, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    Submodule.coe_subtype, ← DirectSum.apply_eq_component]
+  split_ifs with hji
+  · subst hji; rw [h.ofBijective_coeLinearMap_of_mem hv]
+  · rw [h.ofBijective_coeLinearMap_of_mem_ne hji hv, Submodule.coe_zero]
+
+theorem proj_mem (i : ι) (v : M) : h.proj i v ∈ N i := by
+  simp only [proj, LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype]
+  exact Subtype.mem _
+
+theorem proj_eq_self {i : ι} {v : M} (hv : v ∈ N i) : h.proj i v = v := by
+  simp [h.proj_of_mem i hv]
+
+theorem proj_eq_zero {i j : ι} (hij : j ≠ i) {v : M} (hv : v ∈ N j) : h.proj i v = 0 := by
+  simp [h.proj_of_mem i hv, hij]
+
+/-- **`v = ∑ᵢ proj i v`**, a finite sum. -/
+theorem eq_finsum_proj (v : M) :
+    (Function.support fun i => h.proj i v).Finite ∧ v = ∑ᶠ i, h.proj i v := by
+  refine h.induction_on
+    (motive := fun v => (Function.support fun i => h.proj i v).Finite ∧ v = ∑ᶠ i, h.proj i v)
+    (by simp) (fun j v hv => ?_) (fun x y hx hy => ?_) v
+  · have hs : (Function.support fun i => h.proj i v) ⊆ {j} := by
+      intro i hi
+      by_contra hij
+      exact hi (h.proj_eq_zero (Ne.symm hij) hv)
+    refine ⟨(Set.finite_singleton j).subset hs, ?_⟩
+    rw [finsum_eq_single _ j fun i hij => h.proj_eq_zero (Ne.symm hij) hv, h.proj_eq_self hv]
+  · simp only [map_add]
+    refine ⟨(hx.1.union hy.1).subset (Function.support_add _ _), ?_⟩
+    rw [finsum_add_distrib hx.1 hy.1, ← hx.2, ← hy.2]
+
+end DirectSum.IsInternal
+
+namespace ClassicalAnalysis
+
+/-! ### Dimensions of independent families -/
+
+section Finrank
+
+open Module
+
+variable {K V W : Type*} [DivisionRing K] [AddCommGroup V] [Module K V] [AddCommGroup W]
+  [Module K W]
+
+/-- The dimension of the sum of an independent finite family of finite-dimensional subspaces is
+the sum of their dimensions. -/
+theorem finrank_iSup_of_iSupIndep {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (U : ι → Submodule K V) [∀ i, FiniteDimensional K (U i)] (hU : iSupIndep U) :
+    finrank K (⨆ i, U i : Submodule K V) = ∑ i, finrank K (U i) := by
+  have hinj := hU.dfinsupp_lsum_injective
+  rw [Submodule.iSup_eq_range_dfinsupp_lsum, LinearMap.finrank_range_of_inj hinj,
+    (DFinsupp.linearEquivFunOnFintype (R := K) (M := fun i => U i)).finrank_eq,
+    Module.finrank_pi_fintype]
+
+/-- A finite family of finite-dimensional subspaces whose dimensions add up to at most the
+dimension of their sum is independent. -/
+theorem iSupIndep_of_sum_finrank_le {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (U : ι → Submodule K V) [∀ i, FiniteDimensional K (U i)]
+    (h : ∑ i, finrank K (U i) ≤ finrank K (⨆ i, U i : Submodule K V)) : iSupIndep U := by
+  apply iSupIndep_of_dfinsupp_lsum_injective
+  set L := DFinsupp.lsum ℕ (M := fun i => U i) fun i => (U i).subtype
+  have : Module.Finite K (Π₀ i, U i) :=
+    Module.Finite.equiv (DFinsupp.linearEquivFunOnFintype (R := K) (M := fun i => U i)).symm
+  have hdom : finrank K (Π₀ i, U i) = ∑ i, finrank K (U i) := by
+    rw [(DFinsupp.linearEquivFunOnFintype (R := K) (M := fun i => U i)).finrank_eq,
+      Module.finrank_pi_fintype]
+  have hrange : LinearMap.range L = ⨆ i, U i := (Submodule.iSup_eq_range_dfinsupp_lsum U).symm
+  have hrn := LinearMap.finrank_range_add_finrank_ker L
+  rw [hrange, hdom] at hrn
+  have hker : finrank K (LinearMap.ker L) = 0 := by omega
+  rw [← LinearMap.ker_eq_bot]
+  exact Submodule.finrank_eq_zero.mp hker
+
+/-- A map injective on a subspace keeps its dimension. -/
+theorem finrank_map_of_injOn (f : V →ₗ[K] W) (S : Submodule K V)
+    (h : ∀ x ∈ S, f x = 0 → x = 0) : finrank K (S.map f) = finrank K S := by
+  have hinj : Function.Injective (f ∘ₗ S.subtype) := by
+    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+    intro x hx
+    exact Subtype.ext (h x x.2 hx)
+  rw [show S.map f = LinearMap.range (f ∘ₗ S.subtype) by
+    rw [LinearMap.range_comp, Submodule.range_subtype], LinearMap.finrank_range_of_inj hinj]
+
+end Finrank
+
+/-- Independence pulls back along an injective linear map. -/
+theorem iSupIndep_of_iSupIndep_map {R V W ι : Type*} [Semiring R] [AddCommMonoid V] [Module R V]
+    [AddCommMonoid W] [Module R W] (g : V →ₗ[R] W) (hg : Function.Injective g)
+    {N : ι → Submodule R V} (h : iSupIndep fun i => (N i).map g) : iSupIndep N := by
+  intro i
+  rw [Submodule.disjoint_def]
+  intro x hx hx'
+  have h1 : g x ∈ (N i).map g := Submodule.mem_map_of_mem hx
+  have h2 : g x ∈ ⨆ (j) (_ : j ≠ i), (N j).map g := by
+    have := Submodule.mem_map_of_mem (f := g) hx'
+    simpa only [Submodule.map_iSup] using this
+  have := Submodule.disjoint_def.1 (h i) _ h1 h2
+  exact hg (this.trans (map_zero g).symm)
 
 end ClassicalAnalysis

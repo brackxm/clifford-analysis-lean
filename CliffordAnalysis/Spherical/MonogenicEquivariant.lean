@@ -278,12 +278,6 @@ private theorem scalarMonogenicPart_mem (hn : 0 < n) {k : ℕ} {p : MvPolynomial
 
 /-! ### Coordinates -/
 
-/-- The coordinates of a basis element. -/
-theorem euclideanCliffordCoordinateEquiv_basis_apply (S T : Finset (Fin n)) :
-    euclideanCliffordCoordinateEquiv n (euclideanCliffordBasis n S) T =
-      if S = T then 1 else 0 := by
-  simp [euclideanCliffordCoordinateEquiv, Finsupp.single_apply]
-
 /-- **`Ψ p` is scalar plus bivector** ([DSS92, II.1.3, Remark (1) after Corollary 1.3.3,
 p. 164]): `((k + n − 2) − Γ) p = (k + n − 2) p + ∑_{i<j} eᵢ eⱼ L_{ij} p`. -/
 theorem scalarMonogenicPart_eq_sum (k : ℕ) (p : MvPolynomial (Fin n) ℝ) :

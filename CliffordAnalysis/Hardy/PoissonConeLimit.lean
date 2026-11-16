@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Hardy.PoissonCauchyKernel
-public import Mathlib.Analysis.Normed.Group.Tannery
+public import ClassicalAnalysis.HalfSpace.PoissonNontangential
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsSurjective
 public import CliffordAnalysis.Spherical.SphereLebesguePoint
 
@@ -28,7 +28,8 @@ point (`smoothMonogenicOnNhd_and_ae_tendsto_ballPoissonIntegral`).
   `ρ + |η − ξ| ≤ (2 + C)|η − x|` (`poisson_le_cone`); `ω⁻¹ ∫ P(x, η) dσ(η) = 1`
   (`integral_poisson_eq`).
 * **Dyadic caps**: `ρ/(ρ + d)^m ≤ 2^m ∑ⱼ 2^{−j} (2^j ρ)^{1−m} 1_{d < 2^j ρ}`
-  (`div_add_pow_le_tsum`), so the integral of `|F − F(ξ)|` against the kernel is at most
+  (`div_add_pow_le_tsum`, `ClassicalAnalysis/HalfSpace/PoissonNontangential.lean`), so the integral
+  of `|F − F(ξ)|` against the kernel is at most
   `2^m ∑ⱼ 2^{−j} s(2^j ρ)` with `s(t) = t^{1−m} ∫_{|η−ξ|<t} |F − F(ξ)| ≤ c · (average)`, which
   tends to `0` with `ρ` term by term and under a summable bound (`tendsto_integral_cone_kernel`).
 * **The Cauchy integral is monogenic in the ball** (`smoothMonogenicOnNhd_ballCauchyIntegral`):
@@ -44,6 +45,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology Metric
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {m : ℕ}
 
@@ -195,56 +198,6 @@ theorem exists_sphereMeasure_cap_le (hm : 1 ≤ m) : ∃ c : ℝ, ∀ (ξ : unit
           exact le_add_of_nonneg_right (by positivity)
 
 /-! ## Dyadic caps -/
-
-/-- **The kernel by dyadic caps**: `ρ/(ρ + d)^{k+1} ≤ 2^{k+1} ∑ⱼ 2^{−j} (2^j ρ)^{−k} 1_{d < 2^j ρ}`. -/
-theorem div_add_pow_le_tsum (k : ℕ) {ρ d : ℝ} (hρ : 0 < ρ) (hd : 0 ≤ d) :
-    Summable (fun j : ℕ => (1 / 2 : ℝ) ^ j * ((2 ^ j * ρ) ^ k)⁻¹ *
-      (Iio (2 ^ j * ρ)).indicator 1 d) ∧
-    ρ / (ρ + d) ^ (k + 1) ≤ 2 ^ (k + 1) * ∑' j : ℕ, (1 / 2 : ℝ) ^ j * ((2 ^ j * ρ) ^ k)⁻¹ *
-      (Iio (2 ^ j * ρ)).indicator 1 d := by
-  set T : ℕ → ℝ := fun j => (1 / 2 : ℝ) ^ j * ((2 ^ j * ρ) ^ k)⁻¹ * (Iio (2 ^ j * ρ)).indicator 1 d
-  have hT0 : ∀ j, 0 ≤ T j := fun j => by
-    simp only [T]; refine mul_nonneg (by positivity) ?_
-    by_cases h : d ∈ Iio (2 ^ j * ρ) <;> simp [h]
-  have hTle : ∀ j, T j ≤ (1 / 2 : ℝ) ^ j * (ρ ^ k)⁻¹ := fun j => by
-    simp only [T]
-    have h1 : ((2 ^ j * ρ) ^ k)⁻¹ ≤ (ρ ^ k)⁻¹ := by
-      gcongr
-      exact le_mul_of_one_le_left hρ.le (one_le_pow₀ (by norm_num))
-    have h2 : (Iio (2 ^ j * ρ)).indicator (1 : ℝ → ℝ) d ≤ 1 := by
-      by_cases h : d ∈ Iio (2 ^ j * ρ) <;> simp [h]
-    calc (1 / 2 : ℝ) ^ j * ((2 ^ j * ρ) ^ k)⁻¹ * (Iio (2 ^ j * ρ)).indicator 1 d
-        ≤ (1 / 2 : ℝ) ^ j * ((2 ^ j * ρ) ^ k)⁻¹ * 1 := by gcongr
-      _ ≤ (1 / 2 : ℝ) ^ j * (ρ ^ k)⁻¹ := by rw [mul_one]; gcongr
-  have hsum : Summable T :=
-    Summable.of_nonneg_of_le hT0 hTle ((summable_geometric_two).mul_right _)
-  refine ⟨hsum, ?_⟩
-  have hρk : 0 < ρ ^ k := pow_pos hρ k
-  by_cases hdρ : d < ρ
-  · have hT : T 0 = (ρ ^ k)⁻¹ := by
-      simp [T, show d ∈ Iio ρ from hdρ]
-    calc ρ / (ρ + d) ^ (k + 1) ≤ ρ / ρ ^ (k + 1) := by
-          gcongr; linarith
-      _ = (ρ ^ k)⁻¹ := by rw [pow_succ]; field_simp
-      _ ≤ 2 ^ (k + 1) * (ρ ^ k)⁻¹ := le_mul_of_one_le_left (by positivity) (one_le_pow₀ (by norm_num))
-      _ = 2 ^ (k + 1) * T 0 := by rw [hT]
-      _ ≤ 2 ^ (k + 1) * ∑' j, T j := by gcongr; exact hsum.le_tsum 0 fun j _ => hT0 j
-  · push Not at hdρ
-    obtain ⟨N, hN1, hN2⟩ := exists_nat_pow_near (show 1 ≤ d / ρ by rwa [le_div_iff₀ hρ, one_mul])
-      (by norm_num : (1 : ℝ) < 2)
-    have hdN : d < 2 ^ (N + 1) * ρ := by rwa [div_lt_iff₀ hρ] at hN2
-    have hNd : 2 ^ N * ρ ≤ d := by rwa [le_div_iff₀ hρ] at hN1
-    have hT : T (N + 1) = (1 / 2 : ℝ) ^ (N + 1) * ((2 ^ (N + 1) * ρ) ^ k)⁻¹ := by
-      simp [T, show d ∈ Iio (2 ^ (N + 1) * ρ) from hdN]
-    have h2N : (0 : ℝ) < 2 ^ N := by positivity
-    calc ρ / (ρ + d) ^ (k + 1) ≤ ρ / (2 ^ N * ρ) ^ (k + 1) := by
-          gcongr; linarith
-      _ = 2 ^ (k + 1) * ((1 / 2 : ℝ) ^ (N + 1) * ((2 ^ (N + 1) * ρ) ^ k)⁻¹) := by
-          have h : ((1 : ℝ) / 2) ^ N * 2 ^ N = 1 := by rw [← mul_pow]; norm_num
-          field_simp
-          linear_combination (-(ρ * ρ ^ k * 2 ^ (N * k) * 2 ^ k)) * h
-      _ = 2 ^ (k + 1) * T (N + 1) := by rw [hT]
-      _ ≤ 2 ^ (k + 1) * ∑' j, T j := by gcongr; exact hsum.le_tsum (N + 1) fun j _ => hT0 j
 
 /-- **The cone kernel at a Lebesgue point**: for `g ≥ 0` integrable on `S^{m−1}`, `m ≥ 2`, whose
 averages over the caps `|η − ξ| < δ` tend to `0`, `∫ ρ/(ρ + |η − ξ|)^m g(η) dσ(η) → 0` as
@@ -403,12 +356,14 @@ theorem tendsto_integral_cone_kernel (hm : 2 ≤ m) {g : unitSphere m → ℝ} (
 
 local notation "𝔢" => euclideanSpaceEquiv m
 
-theorem euclideanNorm_eq_norm_symm (x : EuclideanPoint m) : euclideanNorm x = ‖(𝔢).symm x‖ := by
-  rw [← euclideanNorm_euclideanSpaceEquiv, ContinuousLinearEquiv.apply_symm_apply]
+@[deprecated norm_euclideanSpaceEquiv_symm +typeChanged (since := "2026-11-13")]
+theorem euclideanNorm_eq_norm_symm (x : EuclideanPoint m) : euclideanNorm x = ‖(𝔢).symm x‖ :=
+  (norm_euclideanSpaceEquiv_symm x).symm
 
+@[deprecated norm_sq_euclideanSpaceEquiv_symm +typeChanged (since := "2026-11-13")]
 theorem euclideanNormSq_eq_sq_norm_symm (x : EuclideanPoint m) :
-    euclideanNormSq x = ‖(𝔢).symm x‖ ^ 2 := by
-  rw [← sq_euclideanNorm, euclideanNorm_eq_norm_symm]
+    euclideanNormSq x = ‖(𝔢).symm x‖ ^ 2 :=
+  (norm_sq_euclideanSpaceEquiv_symm x).symm
 
 /-- **The Poisson kernel has integral `ω`**: `∫ (1 − |x|²)/|x − η|ᵐ dσ(η) = σ(S^{m−1})`, `|x| < 1`,
 `m ≥ 2`. -/
@@ -419,7 +374,7 @@ theorem integral_poisson_eq (hm : 2 ≤ m) (η₀ : unitSphere m) {x : Euclidean
   set X := (𝔢).symm x
   set r := ‖X‖
   have hr1 : r < 1 := by
-    have h := euclideanNormSq_eq_sq_norm_symm x
+    have h := (norm_sq_euclideanSpaceEquiv_symm x).symm
     nlinarith [norm_nonneg X]
   obtain ⟨η, hη⟩ : ∃ η : unitSphere m, X = r • (η : 𝔼) := by
     by_cases hX : X = 0
@@ -434,12 +389,12 @@ theorem integral_poisson_eq (hm : 2 ≤ m) (η₀ : unitSphere m) {x : Euclidean
       (sphereMeasure m).real univ * poissonKernel m r u η := fun u => by
     have h1 : euclideanNorm (x - 𝔢 u) = ‖r • (u : 𝔼) - η‖ := by
       have h2 : euclideanNorm (x - 𝔢 u) = ‖r • (η : 𝔼) - u‖ := by
-        rw [euclideanNorm_eq_norm_symm, map_sub, ContinuousLinearEquiv.symm_apply_apply, ← hη]
+        rw [← norm_euclideanSpaceEquiv_symm, map_sub, ContinuousLinearEquiv.symm_apply_apply, ← hη]
       rw [h2]
       have h3 : ‖r • (η : 𝔼) - u‖ ^ 2 = ‖r • (u : 𝔼) - η‖ ^ 2 := by
         rw [norm_smul_sub_sq_of_mem_unitSphere, norm_smul_sub_sq_of_mem_unitSphere, real_inner_comm]
       exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h3
-    rw [h1, euclideanNormSq_eq_sq_norm_symm, poissonKernel]
+    rw [h1, ← norm_sq_euclideanSpaceEquiv_symm, poissonKernel]
     field_simp
     rfl
   rw [integral_congr_ae (Eventually.of_forall hpt), integral_const_mul,
@@ -453,13 +408,13 @@ theorem poisson_le_cone {C : ℝ} (hC : 1 < C) {ξ : unitSphere m} (u : unitSphe
       2 * (2 + C) ^ m * ((1 - euclideanNorm x) /
         ((1 - euclideanNorm x) + ‖(u : 𝔼) - ξ‖) ^ m) := by
   set X := (𝔢).symm x
-  have hxX : euclideanNorm x = ‖X‖ := euclideanNorm_eq_norm_symm x
+  have hxX : euclideanNorm x = ‖X‖ := (norm_euclideanSpaceEquiv_symm x).symm
   have hξX : euclideanNorm (𝔢 ξ - x) = ‖(ξ : 𝔼) - X‖ := by
-    rw [euclideanNorm_eq_norm_symm, map_sub, ContinuousLinearEquiv.symm_apply_apply]
+    rw [← norm_euclideanSpaceEquiv_symm, map_sub, ContinuousLinearEquiv.symm_apply_apply]
   have huX : euclideanNorm (x - 𝔢 u) = ‖(u : 𝔼) - X‖ := by
-    rw [euclideanNorm_eq_norm_symm, map_sub, ContinuousLinearEquiv.symm_apply_apply, norm_sub_rev]
+    rw [← norm_euclideanSpaceEquiv_symm, map_sub, ContinuousLinearEquiv.symm_apply_apply, norm_sub_rev]
   rw [hxX, hξX] at hx
-  rw [hxX, huX, euclideanNormSq_eq_sq_norm_symm]
+  rw [hxX, huX, ← norm_sq_euclideanSpaceEquiv_symm]
   set ρ := 1 - ‖X‖
   have hρ : 0 < ρ := by
     have : 0 ≤ ‖(ξ : 𝔼) - X‖ := norm_nonneg _
@@ -540,9 +495,9 @@ theorem tendsto_ballPoissonIntegral_cone (hm : 2 ≤ m)
     set P : unitSphere m → ℝ := fun u => (1 - euclideanNormSq x) / euclideanNorm (x - 𝔢 u) ^ m
     have hne : ∀ u : unitSphere m, euclideanNorm (x - 𝔢 u) ≠ 0 := fun u h => by
       have h' : euclideanNorm (x - 𝔢 u) = ‖(𝔢).symm x - u‖ := by
-        rw [euclideanNorm_eq_norm_symm, map_sub, ContinuousLinearEquiv.symm_apply_apply]
+        rw [← norm_euclideanSpaceEquiv_symm, map_sub, ContinuousLinearEquiv.symm_apply_apply]
       rw [h', norm_eq_zero, sub_eq_zero] at h
-      have := euclideanNorm_eq_norm_symm x
+      have := (norm_euclideanSpaceEquiv_symm x).symm
       rw [h, norm_coe_unitSphere] at this
       linarith
     have hPc : Continuous P := continuous_const.div

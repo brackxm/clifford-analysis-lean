@@ -6,7 +6,6 @@ Authors: Michael Brackx
 
 module
 
-public import ClassicalAnalysis.Algebra.InternalDirectSum
 public import CliffordAnalysis.Scalar.HarmonicDimension
 
 /-!

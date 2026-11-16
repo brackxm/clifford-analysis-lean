@@ -94,6 +94,116 @@ item and page, and whether that attribution was checked against the page.
   values, `β₁`, `α₁`, `φ_1`, `φ_2`) and the half-range Clifford–Hermite polynomials. `β₁` is printed
   without the square of `α₀` (p. 17; the README's errors found in the sources).
 
+- **[BDeSS05b] — read in full (the authors' LaTeX source and its PDF, 16 pp.).** F. Brackx,
+  N. De Schepper and F. Sommen, "The Clifford–Fourier transform," *Journal of Fourier Analysis and
+  Applications* 11 (2005), no. 6, 669–681, doi:10.1007/s00041-005-4079-9 (Zbl 1122.42015). Cited by
+  the preprint's pages. §2, pp. 3–5: the Clifford setting, `Γ`, the Clifford–Hermite basis
+  `φ_{s,k,j}` of `L²(ℝᵐ)` with (1)–(3). §3, pp. 6–7: the Fourier transform (4), its Fourier
+  invariant operators and `𝓕 = exp(−iπ/2 𝓗)` (5). §4, pp. 7–11: the operators `O₁`, `O₂` with
+  Proposition 1; the Clifford–Fourier transforms `𝓕_{𝓗^±}` (Definition 1), Proposition 2,
+  Corollary 1, (6), the integral representation, the inverses and the diagram. §5, pp. 12–15:
+  Proposition 3 (right multiplication, dilation, `x`, `∂`, `∂ ∓ x`) and Proposition 4 (radial
+  functions, `δ`, `1`). The suspected misprints were checked on the source and are not misprints:
+  the two forms of `Γ` agree, as `x̄ = −x`, and so do the constants `C_{s,m,k}`, `C^±_{s,m,k}` and the
+  signs of Propositions 3 and 4.
+
+- **[BDS05] — read in full (the authors' LaTeX source and its PDF, 32 pp.; every erratum checked
+  on the source).** F. Brackx, R. Delanghe and F. Sommen, "Differential forms and/or multi-vector
+  functions," *Cubo* 7 (2005), no. 2, 139–169 (Zbl 1105.58002; no DOI found). Cited by the PDF's
+  pages. §2, pp. 3–7: multi-vector functions, `∂⁺`, `∂⁻`, system (I). §3, pp. 8–12: differential
+  forms, `d`, `d*`, `D`, Hodge harmonic forms. §4, pp. 12–21: the identification, with two tables,
+  `E⌋`, `E⌉`, the Lie derivatives, Lemmas 4.1–4.2, Corollaries 4.3–4.9. §5, pp. 21–27: the Helmholtz
+  decompositions, the Poincaré and dual Poincaré lemmas refined, Lemmas 5.3–5.6, Corollary 5.7,
+  Theorems 5.8–5.9, Remark 5.10, on open regions contractible to a point (read as smoothly
+  contractible). §6, pp. 27–29: the Poincaré lemma by the inverse Euler operator, Remark 6.1.
+  §7, p. 30. Printed forms refuted: the first definition of `d*` (p. 9) differentiates in `x_j` for
+  `x_{i_j}`; the completed table (p. 21) prints `E⌋ + E⌉` without the sign of Lemma 4.1 (iii) and
+  `∂_{xⱼ}⌉` as `−dxʲ•`; the four "iff" claims after Propositions 5.1–5.2 (p. 22) hold in one
+  direction only; the homogeneous expansion of a real-analytic form on `B(0, R)` (p. 28) need not
+  converge on `B(0, R)`; Remark 6.1 (iii) (p. 29) fails at the constant top-degree form.
+
+- **[BDeSS06] — read in full (the published PDF, 14 pp., and the authors' LaTeX source of an
+  earlier preprint with §§2–5 only; the erratum checked on both).** F. Brackx, N. De Schepper and
+  F. Sommen, "The two-dimensional Clifford–Fourier transform," *Journal of Mathematical Imaging and
+  Vision* 26 (2006), no. 1–2, 5–18, doi:10.1007/s10851-006-3605-y (Zbl 1122.42016). Cited by the
+  PDF's pages (printed page = PDF page + 4). §1, pp. 1–3: introduction. §2, pp. 3–5: the Clifford
+  algebra of the plane. §3, p. 5: the transform `𝓕_{𝓗^±} = exp(∓iπ/2 Γ)𝓕`. §4, pp. 5–7:
+  Lemmas 4.1–4.3, (1), (2), the kernel `exp(±(y ∧ x))`, the two Remarks 4.2. §5, pp. 8–11: the
+  transform on `L¹` (Theorem 5.1, Proposition 5.1, Remark 5.1), on `𝓢` with (3) (Theorem 5.2,
+  Corollary 5.1, Propositions 5.2–5.3, Theorem 5.3), on `L²` (Lemmas 5.1–5.2, Proposition 5.4,
+  Theorem 5.4), rotated forms (4)–(5), Remark 5.3, the Ebling–Scheuermann transform and the box
+  function (6). §6, p. 12: vector fields. §7, p. 12: Clifford–Gabor filters, Definition 7.1,
+  Proposition 7.1, Remark 7.1. Printed form refuted: Lemma 4.2 (p. 6) for every real-analytic `f`
+  on `ℝ²`; it holds for restrictions of entire functions on `ℂ²`.
+
+- **[BDeSS06b] — read in full (the authors' LaTeX source and its PDF, 28 pp., a typescript at 1.5
+  line spacing).** F. Brackx, N. De Schepper and F. Sommen, "Clifford–Hermite-monogenic operators,"
+  *Czechoslovak Mathematical Journal* 56 (2006), no. 4, 1301–1322, doi:10.1007/s10587-006-0095-4
+  (Zbl 1164.47336). Cited by the PDF's pages. §1, pp. 2–6: the homogeneous and monogenic
+  decompositions (1)–(2) of Clifford polynomial operators, after [SVA92]. §2, pp. 6–8: Clifford
+  differential operators with polynomial coefficients. §3, pp. 8–12: the span `𝓜` of the
+  Clifford–Hermite functions, (3)–(5), Propositions 1–2. §4, pp. 12–20: CH-monogenic and
+  CH-anti-monogenic operators, Remarks 1–4, Propositions 3–5, (6)–(7), the cases A.1–A.4 and the
+  Theorem. §5, pp. 20–27: the CHM-decompositions of `eⱼ`, `x`, `∂`, `xⱼ`, `∂ⱼ`, Lemmas 1–3. The
+  suspected misprints were checked on the source and are not misprints. The paper does not check
+  that the indices of the target spaces in the cases A.1, A.2, A.4 and in §5.3 are nonnegative;
+  the spaces with a negative index are read as `0`. The companion paper "Clifford–Hermite-monogenic
+  operators in the polynomial framework" (Proceedings ICAM Hanoi 2004, 239–246, Zbl 1108.30036) is
+  a distinct paper and is not stated here.
+
+- **[BDeSS06c] — read in full (the authors' LaTeX source and its PDF, 8 pp.).** F. Brackx, N. De
+  Schepper and F. Sommen, "Clifford–Hermite-monogenic operators in the polynomial framework," in
+  *Methods of Complex and Clifford Analysis* (Proceedings of ICAM, Hanoi, August 2004), SAS
+  International Publications, Delhi, 2006, 239–246 (Zbl 1108.30036), the volume of [BDKD06b]. Cited
+  by the PDF's pages. §1, pp. 1–3: the Fischer decomposition `𝒫 = ⨁⊥ M_{s,k}`. §2, pp. 3–4: the
+  Clifford setting. §3, pp. 4–5: the spaces `H_{s,k}` of the generalized Clifford–Hermite
+  polynomials, Propositions 3.1–3.2. §4, pp. 5–6: PCH-monogenic and PCH-anti-monogenic operators
+  (Definition 4.1), Remark 4.1, Propositions 4.1–4.2, Theorem 4.1. §5, pp. 6–8: the decompositions
+  of `eⱼ` (Lemma 5.1), `∂_{xⱼ}`, `x` and `xⱼ` (Lemma 5.2). The degrees and eigenvalues were checked
+  on the source and hold as printed. The companion of [BDeSS06b], on the polynomial spaces with
+  `∂² + E` and `Γ` in place of `O₁`, `O₂`.
+
+- **[BDeSS03] — read in full (the authors' LaTeX source and its preprint PDF, 24 pp.; every
+  erratum checked on the source).** F. Brackx, N. De Schepper and F. Sommen, "The higher
+  dimensional Hermite transform: a new approach," *Complex Variables, Theory and Application* 48
+  (2003), no. 3, 189–210, doi:10.1080/0278107031000073579. Cited by the preprint's pages. §2,
+  pp. 3–5: Martens' one-dimensional Hermite transform, (1)–(3). §3, pp. 5–8: the higher dimensional
+  Hermite transform, its pattern functions and generating functions. §4, pp. 8–10: the Clifford
+  setting. §5, pp. 10–14: zonal monogenics, the Proposition, the classical filter functions in
+  generalized Clifford–Hermite polynomials. §6, pp. 14–16: the Clifford–Hermite transform, (5),
+  (6), (10). §7, pp. 16–17: the generalized Clifford–Hermite transform. §8, pp. 17–20: the
+  Clifford–Hermite wavelet transform, (7)–(9). §9, pp. 20–22: benchmark signals. Printed forms
+  refuted: the constant of the Proposition (p. 11) and of the last display of its proof, carried
+  into three further displays and the final formula for `D^{√2σ}` (pp. 12–14); the expansions (6)
+  and (10) "under very general conditions" (p. 15); the one-`P_l`-per-degree decomposition of §7
+  (p. 17); the extrema of the finite rod (p. 22). "The Hermite transform in Clifford analysis"
+  (with S. Makram-Ebeid, a scanned typescript of 23 pp.) is another version of the paper, with the
+  same sections and the same finite-rod sentence; "The Hermite transform in quaternionic analysis"
+  is a distinct paper.
+
+- **[BDeSSqh] — read in full (the authors' LaTeX source and its PDF, 17 pp.; every erratum
+  checked on the source).** F. Brackx, N. De Schepper and F. Sommen, "The Hermite transform in
+  quaternionic analysis," preprint, Ghent University, undated; no publication found (Crossref,
+  zbMATH, a web search), the companion of [BDeSS03]. Cited by the PDF's pages. §2, pp. 2–3:
+  Martens' one-dimensional Hermite transform. §3, pp. 4–5: quaternionic analysis in `ℝ³`, the
+  product (3), the Riesz system, the Fourier transform. §4, pp. 6–9: the `ℍ`-Hermite polynomials,
+  (4), the `ℍ`-Hermite transform, (5), (6), (10), a pure quaternion-valued signal. §5, pp. 10–13:
+  the one-dimensional CWT, the `ℍ`-Hermite wavelets, the `ℍ`-Hermite CWT (7), Parseval and the
+  reconstruction (8). §6, p. 14: the connection (9). §7, pp. 15–17: benchmark signals. Printed
+  forms refuted: (6) and (10) (pp. 7, 8, 14) and the extrema of the finite rod (p. 17), as in
+  [BDeSS03]; in (9) (p. 14) the norm in the Gaussian is not squared.
+
+- **[BDeSS10] — read in full (the authors' LaTeX source with its preprint PDF, 11 pp., and the
+  journal version, 12 pp.).** F. Brackx, N. De Schepper and F. Sommen, "The Clifford–Fourier
+  integral kernel in even dimensional Euclidean space," *Journal of Mathematical Analysis and
+  Applications* 365 (2010), no. 2, 718–728, doi:10.1016/j.jmaa.2009.12.008 (Zbl 1208.42003). Cited
+  by the journal's pages; the two versions agree section by section. §2, pp. 719–720: the Clifford
+  setting and the Clifford–Hermite basis, (1)–(4). §3, pp. 720–721: the Clifford–Fourier transform,
+  (5)–(6). §4, pp. 721–722: the Fourier–Bessel transform, Propositions 1–2, its spectra. §5,
+  pp. 722–726: the eigenvalues, (7), the operators `Q(−Γ)`, Remark 1, (8)–(9). §6, pp. 726–727:
+  Theorem 1, (10)–(12), the kernels for `m = 2, 4, 6`. The formulas were checked on the source and
+  hold as printed; the kernels for `m = 4, 6` were also derived by hand.
+
 - **[BDeS09] — read in full (the LaTeX source and the 2008 preprint PDF, 26 pp.).** F. Brackx and
   H. De Schepper, "The Hilbert transform on the unit sphere in `ℝᵐ`," in I. Sabadini, M. V. Shapiro
   and F. Sommen (eds.), *Hypercomplex Analysis* (selected papers of the 6th ISAAC conference, Ankara,
@@ -248,9 +358,10 @@ file gives none, are taken from the reference list of [Bra24b], which cites them
   formula; the closing remark relates `T*_λ` to Riesz's kernels `R_α` and `U*_λ` to Horváth's
   `N_α`. Its Fourier transform is `∫ e^{−2πi⟨x,y⟩}`, this library's (`ClassicalAnalysis/RieszFourier.lean`):
   at `p = 0`, `λ = −a`, Proposition 5.4 (a) is that module's Riesz formula.
-- **[BDKD06] — §§1, 3–5 read in full; §2 (preliminaries) skimmed.** F. Brackx, B. De Knock and
-  H. De Schepper, "On the Fourier spectra of distributions in Clifford analysis," *Chinese Annals
-  of Mathematics, Series B* 27, 495–506, 2006. §3.1 defines `T_{λ,p}` and shows
+- **[BDKD06] — read in full (the authors' preprint, 13 pp., and its LaTeX source, with every
+  erratum checked on the source).** F. Brackx, B. De Knock and H. De Schepper, "On the Fourier
+  spectra of distributions in Clifford analysis," *Chinese Annals of Mathematics, Series B* 27(5),
+  495–506, 2006, doi:10.1007/s11401-006-0053-3 (Zbl 1128.30014); cited by the preprint's pages. §3.1 defines `T_{λ,p}` and shows
   `T_{λ,p} = T_λ P_p` off the poles (3.2); §3.2 proves the pole theorem by parity of `n`
   (through two propositions: the spherical mean is even with
   `{∂^{2l}φ}₀ = (−1)^l C(l){∂_r^{2l}Σ_p^{(0)}}₀`, and the formulas for `P_p(∂) r^{2l}` and
@@ -259,14 +370,185 @@ file gives none, are taken from the reference list of [Bra24b], which cites them
   Theorem 4.1] on the strip `−m − p < Re λ < −p`, analytic continuation to
   `Ω = ℂ ∖ ({−m − 2p − 2l} ∪ {2l})`, and the two exceptional sets by hand. §5 states the `U*`,
   `V*` spectra.
-- **[BDS03], [BDS04] — by section heading; the overview [BDKS05] restates the definitions used
-  here.** F. Brackx, R. Delanghe and F. Sommen, "Spherical means, distributions
-  and convolution operators in Clifford analysis," *Chinese Annals of Mathematics* 24B(2),
-  133–146, 2003, and "Spherical means and distributions in Clifford analysis," in T. Qian et al.
-  (eds.), *Advances in Analysis and Geometry*, Trends in Mathematics, Birkhäuser, 2004, 65–96.
-  [BDS04] §1 is the finite-part distribution, §§3, 9 the spherical means, §§4–5, 10–12 `T_λ`,
-  `U_λ` and `T_{λ,p}`, `U_{λ,p}`, `V_{λ,p}`; [BDS03] adds `Σ_p^{(2)}` and `W_{λ,p}` (§§4–5) and
-  convolution operators (§6).
+- **[BD03] — read in full (the journal pages and the Corrigendum's proof pages, with the page
+  images for every erratum).** F. Brackx and R. Delanghe, "On harmonic potential fields and the
+  structure of monogenic functions," *Zeitschrift für Analysis und ihre Anwendungen* 22(2), 261–273,
+  2003, doi:10.4171/ZAA/1144; Corrigendum, *ibid.* 25(3), 407–410, 2006, doi:10.4171/ZAA/1297, cited
+  by its proof pages 1–4 (p. N = journal p. 406 + N). §1, pp. 261–262: introduction, the Riesz
+  system (1.4). §2, pp. 263–267: conjugate harmonics, Lemma 2.1, Theorem 2.1 with (2.1),
+  Definitions 2.1–2.2 (normal domains), Theorems 2.2 (from [BDS02]) and 2.3, Remarks 2.1–2.4. §3,
+  pp. 267–269: the structure Theorem 3.1, Remark 3.1 with (3.1) and (3.2). §4, pp. 270–273:
+  homogeneous harmonic polynomials, (4.1)–(4.11), Theorems 4.1–4.3, Remarks 4.1–4.4, the Fueter
+  basis `V_α`. The Corrigendum replaces §§4.1–4.2 (new (4.2), (4.4), (4.8), (4.9), Remarks 4.3–4.6)
+  and leaves §4.3.
+- **[BDS04] — read in full (the authors' preprint, 34 pp., with the page images for every
+  erratum).** F. Brackx, R. Delanghe and F. Sommen, "Spherical means and distributions in Clifford
+  analysis," in T. Qian et al. (eds.), *Advances in Analysis and Geometry*, Trends in Mathematics,
+  Birkhäuser, 2004, 65–96; cited by the preprint's pages (p. 1 = printed p. 65; the printed text has
+  32 pages, so there is no fixed offset). Part I: §1, pp. 2–4, the finite parts `Fp x₊^μ`, the
+  pseudofunctions and Lemma 1.1; §2, pp. 4–7, Clifford analysis (I); §3, pp. 7–11, generalized
+  spherical means (I), Propositions 3.1–3.3; §4, pp. 11–13, `T_λ`, `U_λ` and Proposition 4.1; §5,
+  pp. 13–16, the Dirac operator on `T_λ`, `U_λ`, Propositions 5.1–5.2, Remark 5.3; §6, pp. 16–18,
+  specific distributions (`U₀ = ω`, `U_{−m} = −Pv ω̄/r^m`, the fundamental solutions). Part II: §7,
+  pp. 18–21, Clifford analysis (II), Lemmas 7.1–7.2; §8, pp. 21–27, generalized spherical means
+  (II), Propositions 8.1, 8.4, 8.7, 8.8, Remarks 8.2–8.6; §9, pp. 27–28, the distributions
+  `T_{λ,p}`, `U_{λ,p}`, `V_{λ,p}`, Example 9.1; §§10–11, pp. 28–33, the Dirac operator on them,
+  Propositions 10.1–11.5 with Examples 10.2, 11.2, 11.3 and Remark 10.4. References, pp. 33–34.
+- **[BDS03] — read in full (the authors' preprint, 20 pp., with the page images for both errata).**
+  F. Brackx, R. Delanghe and F. Sommen, "Spherical means, distributions and convolution operators
+  in Clifford analysis," *Chinese Annals of Mathematics* 24B(2), 133–146, 2003, the sequel of
+  [BDS04] (its [2]); cited by the preprint's pages (p. 1 = printed p. 133). §1, pp. 1–2:
+  introduction, the principal value and the fundamental solutions. §2, pp. 2–7: Clifford analysis,
+  the spherical monogenic `P_p`, the scalar `S_{p+1}`, its monogenic part `R_{p+1}` and the outer
+  monogenics. §3, pp. 7–9: the picture of [BDS04], Lemma 3.1 and Proposition 3.2. §4, pp. 9–11:
+  the generalized spherical mean `Σ_p^{(2)}`, Propositions 4.1–4.2. §5, pp. 12–15: the
+  distributions `W_{λ,p}`, Propositions 5.1–5.3 and Example 1. §6, pp. 16–18: convolution
+  operators, the kernels, the harmonic distributions `T^{(h)}_{λ,p}`, `U^{(h)}_{λ,p}` and their
+  principal values. References, p. 18.
+- **[BDeSKS18] — read in full (the authors' preprint, 15 pp., with the page images for every
+  erratum).** F. Brackx, H. De Schepper, L. Krump and V. Souček, "Fischer decomposition for massless
+  fields of spin 1 in dimension 4," *Complex Analysis and Operator Theory* 12(2), 439–456, 2018,
+  doi:10.1007/s11785-017-0697-x (Zbl 1468.30082); cited by the preprint's pages. §1, pp. 1–2:
+  introduction. §2, pp. 2–4: `Spin(4)`-modules and two-spinors, (1)–(6); vectors and spinors, (7),
+  self-dual and anti-self-dual 2-forms. §3, pp. 4–6: the operators `D^±`, `E^±`, `F`, `G`, Lemma 3.1,
+  the Fischer product (Definition 3.2), Lemma 3.3. §4, pp. 6–9: Lemmas 4.1–4.3 and Schemes 1–3. §5,
+  pp. 9–13: Lemmas 5.1–5.3 and Schemes 4–6. §6, p. 14: Theorems 6.1–6.3. §7 and references, p. 15.
+- **[BDeS04b] — read in full (the authors' preprint, 11 pp., and its LaTeX source, with the source
+  lines for every erratum).** F. Brackx and H. De Schepper, "On the Fourier transform of
+  distributions and differential operators in Clifford analysis," *Complex Variables, Theory and
+  Application* 49(15), 1079–1091, 2004, doi:10.1080/02781070412331320457 (Zbl 1067.30088); cited by
+  the preprint's pages. §1, p. 1: introduction. §2, pp. 2–3: Clifford analysis. §3, pp. 3–6: the
+  spherical means, Lemma 3.1, Remark 3.2, `T_λ`, `U_λ` and their normalizations `T*_λ`, `U*_λ`,
+  Lemmas 3.3–3.5. §4, pp. 6–7: Proposition 4.1, Example 1. §5, pp. 7–9: the symbols of `∂`, `H`,
+  `Δ`, `H∂` as convolutions, Propositions 5.1–5.2. §6, pp. 9–10: Riesz's and Horváth's kernels,
+  where the printed `F[R_α] = (2π)^{−m}ρ^{−α}` is Riesz's transform, not the paper's.
+- **[BDeS05] — read in full (a scan of the journal print, read as page images, with every erratum
+  checked on them).** F. Brackx and H. De Schepper, "Hilbert–Dirac operators in Clifford analysis,"
+  *Chinese Annals of Mathematics, Series B* 26(1), 1–14, 2005, doi:10.1142/S0252959905000026 (Zbl
+  1070.30023); cited by the printed pages. §1, pp. 1–2: introduction and the Riesz potential. §2,
+  pp. 2–3: Clifford analysis. §3, pp. 3–4: `T*_λ`, `U*_λ`, Lemma 3.1, `(−Δ)^β`, `∂^α`. §4.1,
+  pp. 4–6: the Hilbert kernel, the Cauchy transform, the Poisson limits, Plemelj–Sokhotzki. §4.2,
+  pp. 6–9: the `(p)`-Cauchy kernels, Propositions 4.1–4.3, Corollaries 4.1–4.3. §4.3, p. 9: complex
+  powers, from Brackx–De Knock–De Schepper–Eelbode on the fundamental solution of complex powers of
+  the Dirac operator, [BDKDE04]. §5, pp. 10–11: the Fourier symbols and Table 1. §6,
+  pp. 11–13: Riesz's and Horváth's kernels.
+- **[BDKD05] — read in full (the authors' preprint, 20 pp., dated June 10, 2003, and its LaTeX
+  source, with every erratum checked on the source).** F. Brackx, B. De Knock and H. De Schepper,
+  "Multi-vector spherical monogenics, spherical means and distributions in Clifford analysis,"
+  *Acta Mathematica Sinica, English Series* 21(5), 1197–1208, 2005, doi:10.1007/s10114-005-0556-y
+  (Zbl 1159.30027); cited by the preprint's pages. §1, pp. 1–2: introduction. §2, pp. 2–4: Clifford
+  analysis. §3, pp. 4–10: `s`-vector spherical monogenics, Propositions 3.1, 3.8, 3.10, Lemmas 3.2,
+  3.4, 3.6, Corollary 3.11. §4, pp. 10–12: finite parts, Lemma 4.1, the distributions
+  `T`, `U`, `V`, `W`. §5, pp. 12–15: the generalized spherical means, Propositions 5.1–5.7.
+  §§6–9, pp. 15–19: the Dirac operator on `T`, `U`, `V`, `W`, Propositions 6.1–9.3.
+- **[BDKDE04], [BDKDE04b] — both versions read in full (the authors' preprints and their LaTeX
+  sources, with every erratum checked on them).** F. Brackx, B. De Knock, H. De Schepper and
+  D. Eelbode, "On the fundamental solution of complex powers of the Dirac operator and the
+  convolution and product of distributions in Euclidean space," preprint, Ghent University, 16 pp.,
+  cited as "submitted" by [BDeS05]; and its second version, "On the fundamental solution of complex
+  powers of the Dirac operator," 17 pp. [BDKDE04b]. Neither zbMATH nor Crossref records a published
+  version. Cited by the preprints' pages. [BDKDE04]: §§1–2, pp. 1–3: introduction, Clifford
+  analysis. §3, p. 4: `T*_λ`, `U*_λ`. §4, pp. 5–10: Riesz potentials, the convolutions, Theorem 4.1,
+  Lemmas 4.2–4.3, Theorem 4.8, Corollary 4.10. §5, p. 11: products, Proposition 5.1. §6, pp. 12–15:
+  the fundamental solutions of `∂^μ`, Proposition 6.1. [BDKDE04b]: §3, pp. 3–5; §4, pp. 5–8, with
+  Proposition 4.1 and Remark 4.4; §5, pp. 9–10; §6, pp. 10–12, the operators between the `T*` and
+  `U*` families; §7, pp. 12–15, with §7.4 for `μ = −m − k`; §8, pp. 15–16, history.
+- **[BDeS04c] — read in full (a scan of the print, 4 pp., and the journal version's publisher PDF,
+  10 pp., with every erratum checked on the page images).** F. Brackx and H. De Schepper,
+  "Convolution kernels in Clifford Analysis," in T. E. Simos and Ch. Tsitouras (eds.), *ICNAAM 2004,
+  Extended Abstracts*, Wiley-VCH, Weinheim, 2004, 486–489 (Zbl 1087.30044); its journal version
+  [BDeS04cb], "Convolution kernels in Clifford analysis: Old and new," *Mathematical Methods in the
+  Applied Sciences* 28(18), 2005, 2173–2182, doi:10.1002/mma.652 (Zbl 1087.30043), is the same paper
+  expanded by the means `Ξ⁰`, `Ξ¹` of spherical harmonics, the distributions `Y`, `Z` (§4) and the
+  Fourier symbols of the six principal value kernels (§5); both are cited by their printed pages.
+  The abstract's Hilbert transform of the line lacks `1/π`, its `𝓗∂^{2k}` kernel and the two
+  Hilbert–Dirac symbols carry wrong exponents or constants, and its symbol estimate holds only for
+  `s = 0`; the journal version's Dirac kernel has the Laplace operator's power of `π`, and its Lemma
+  4.2 (ii) one power of `∂` too many.
+
+- **[BDKD06b] — read in full (the authors' preprint, 8 pp., and its LaTeX source, with both errata
+  checked on the source).** F. Brackx, B. De Knock and H. De Schepper, "A specific family of
+  Clifford distributions," in Le Hung Son, W. Tutschke and S. Jain (eds.), *Methods of Complex and
+  Clifford Analysis* (Proceedings of ICAM, Hanoi, August 2004), SAS International Publications,
+  Delhi, 2006, 215–228 (the data from the reference lists of later papers, some giving 2004 and
+  215–227; no DOI or Zbl number was found); cited by the preprint's pages. §3 studies `W_{λ,p}`, its
+  poles (cases A and B), the normalization `W*_{λ,p}` and the action of `x` and `∂` on it; §4
+  computes `U*_{λ,p}∂` and the Fourier spectrum of `W*_{λ,p}`, a combination of `T*` and `W*`. §1
+  repeats [BDS03]'s `2p_e`, and the proof of Lemma 4.1 the wrong sign of `m − 2`.
+
+- **[BDKDE11] — read in full (the report's LaTeX source and PDF, 8 pp.).** F. Brackx, B. De Knock,
+  H. De Schepper and D. Eelbode, "Properties from and relationships between the families of
+  distributions `T*_{λ,p}`, `U*_{λ,p}`, `V*_{λ,p}` and `W*_{λ,p}`," technical report, Ghent
+  University; the document prints no author, date or affiliation (running head "Summary"), the
+  authors are those of its file and the year is its PDF's (2011-04-23, pdfTeX 1.40.11); its content
+  continues [BDKD06] and [BDKD06b], whose Remark 4.2 it completes with `U*_{−m−2p+1,p}∂`. Cited by
+  its PDF's pages. Four sections, one per family: normalization, exceptional values, the case
+  `p = 0`, relation to `T*_λP_p`, `∂` and `x` from both sides, limits, Fourier spectrum. Every
+  printed formula holds.
+
+- **[BDKDE06] — read in full (the authors' preprint "Dancing Clifford distributions", 18 pp., and its
+  LaTeX source; the 26-page double-spaced print of 2005-02-26 under the same title, filed as "A
+  calculus scheme for Clifford distributions", numbers its results differently; every erratum
+  checked on the source).** F. Brackx, B. De Knock, H. De Schepper and D. Eelbode, "A calculus scheme
+  for Clifford distributions," *Tokyo Journal of Mathematics* 29(2), 2006, 495–513,
+  doi:10.3836/tjm/1170348181 (Zbl 1126.46027); cited by the 18-page preprint's pages. It is the third
+  version of [BDKDE04]: [BDKDE04b]'s text with its typos fixed, the "dance" of the introduction and
+  §6's diagram, and Remark 4.4 (ii) corrected to `J^{λ+μ}`; it keeps [BDKDE04]'s other seven
+  errors (§6's coefficients of `iω` and `r`, the sign of `Δδ`, `E_m` and `p₀` without their powers
+  of `π`).
+
+- **[BDKDE05] — read in full (the extended abstract's LaTeX source and PDF, 3 pp., and the journal
+  version's preprint, LaTeX source and PDF, 14 pp., dated November 2005; every erratum checked on the
+  source).** F. Brackx, B. De Knock, H. De Schepper and D. Eelbode, "Some insights on the interplay
+  between the Hilbert transform and conjugate harmonic functions," in T. E. Simos et al. (eds.),
+  *ICNAAM 2005*, Wiley-VCH, Weinheim, 2005, 915–917 (Zbl 1087.44503); its journal version [BDKDE05b],
+  "On the interplay between the Hilbert transform and conjugate harmonic functions," *Mathematical
+  Methods in the Applied Sciences* 29(12), 2006, 1435–1450, doi:10.1002/mma.735 (Zbl 1114.46029),
+  expands the abstract's half space, unit ball and `K`-transform and adds the Clifford background
+  (§2), the operator theory of Hilbert-like operators (Propositions 4.1–4.3) and the angular
+  conjugate harmonics with the `D`-transforms (§5). The abstract is cited by its PDF's pages, the
+  journal version by its preprint's. The journal version's outer spherical monogenics lack the sign
+  of `x̄ = −x`, Example 5.3's `∂_rF` has the wrong power of `r`, and §5 says the two `D`-transforms
+  coincide for `m = 1`, where they are opposite.
+
+- **[BDKD05b] — read in full (a scan of the abstract's print, 4 pp., and its LaTeX source; the
+  journal version's publisher PDF, 19 pp.; every erratum checked on the print).** F. Brackx,
+  B. De Knock and H. De Schepper, "Generalized multi-dimensional Hilbert transform involving
+  spherical monogenics in the framework of Clifford analysis," in T. E. Simos et al. (eds.),
+  *ICNAAM 2005*, Wiley-VCH, Weinheim, 2005, 911–914 (Zbl 1087.44502); its journal version
+  [BDKD05bb], "Generalized multidimensional Hilbert transforms in Clifford analysis," *International
+  Journal of Mathematics and Mathematical Sciences* 2006, Article ID 98145, 19 pp.,
+  doi:10.1155/IJMMS/2006/98145 (Zbl 1114.30050), gives the abstract's §§2–3 with proofs and adds the
+  Clifford background, the convolutions of the families (§3), Lemma 5.2, Propositions 5.3–5.4 and
+  Corollary 5.5; both are cited by their printed pages. The abstract's dilation invariance is stated
+  for every real `a` (the journal version: `a > 0`); both versions claim `C_p ∈ L¹_loc` for every `p`,
+  deny `T_{−m−p,p}` an analogue of `H² = 1`, which holds at `m = 2`, `p = 1`, and print the wrong
+  constants in Remark 5.6; the journal version also has the outer spherical monogenics without
+  their sign, an extra factor `2/a_{m+1}` in the symbol of `H`, a limit in Lemma 5.2 that does not
+  exist for `p ≥ 1`, and "`H_p ∈ L₁`" in the proof of Proposition 5.4.
+
+- **[BDKD06c] — read in full (the authors' PDF, 17 pp., and its LaTeX source; every erratum
+  checked on the source).** F. Brackx, B. De Knock and H. De Schepper, "Generalized 2D Hilbert
+  transforms in Clifford analysis," an unpublished report prepared for the research group of
+  G. Sommer (Kiel), 17 pp., undated (the PDF was produced on April 22, 2006); no journal version,
+  DOI or zbMATH record was found. It restates [BDKD05bb] in the plane, in the geometric algebras
+  `ℝ_{2,0}` and `ℝ_{3,0}` (`eⱼ² = 1`) instead of `Cl_{0,m}`, with examples; cited by the PDF's pages.
+  Carrying `Cl_{0,m}`'s signs into `ℝ_{2,0}` leaves the wrong sign in the exceptional values of the
+  four families, in Proposition 3.5 (iii) and in (5.2); the report keeps [BDKD05bb]'s Lemma 5.2,
+  `c_p ∈ L¹_loc`, the denied analogue of `H² = 1` and Remark 5.6's constants, and misprints
+  `e₁e₂ + e₁e₂ = 0` and Example 5.1's `exp(αe₁₂)`.
+
+- **[BDKD07] — read in full (the authors' preprint, 18 pp., and its LaTeX source; every erratum
+  checked on the source).** F. Brackx, B. De Knock and H. De Schepper, "On generalized Hilbert
+  transforms and their interaction with the Radon transform in Clifford analysis," *Mathematical
+  Methods in the Applied Sciences* 30(9), 2007, 1071–1092, doi:10.1002/mma.826; no zbMATH record was
+  found. Cited by the preprint's pages. §§2–4 recall [BDKD05bb]; §5 adds the Radon transform on
+  hyperplanes, Deans' formula and the Radon transforms of the Hilbert transform and of both kinds of
+  generalized Hilbert transforms, §6 the plane wave example. The paper keeps [BDKD05bb]'s outer
+  spherical monogenics without the sign of `x̄ = −x`, prints the symbol of the line kernel as `sgn q`
+  in (5.11), where its own proof of Proposition 5.3 has `−i sgn q`, and the symbol of `𝓗` on the line
+  as `i sgn t` in (6.2), where §4.1 has `sgn t`.
+
 - **[BSV17] — §§1–3 read in full; §§4–9 by heading and statement.** F. Brackx, F. Sommen and
   J. Vindas, "On the radial derivative of the delta distribution," *Complex Analysis and Operator
   Theory* 11(5), 1035–1057, 2017. §3: with `E δ = −mδ`, `∂_ω δ = 0`, Proposition 1,
@@ -584,6 +866,22 @@ citing papers; where neither gives one, none is given.
   closed form through the primitive `F_m = I_m` of `r^{m−2}/A^{m/2}`, the recurrence `I_{m+2} = D_m
   I_m − g_m`, `I₂`, `I₃`. §7, pp. 10–12: MAPLE programs for `I_m` and `F_m`, `F(4)` and `F(5)`. §8,
   p. 13: the connection with the Cauchy kernel.
+- **[BDSVA] — read in full (the page images of the scan, 10 pages).** F. Brackx, R. Delanghe,
+  F. Sommen and N. Van Acker, "Reproducing kernels on the unit sphere," in R. S. Pathak (ed.),
+  *Generalized Functions and Their Applications* (Varanasi, 1991), Plenum, New York, 1993, 1–10,
+  doi:10.1007/978-1-4899-1591-7_1; the scan is numbered from 1, as printed. §1, pp. 1–2: Clifford
+  algebra, `∂ₓ² = −Δₓ`, inner spherical monogenics `M_{+,k}`. §2, p. 2: the Lie norm `L(z)`, the Lie
+  ball `LB(0, 1)` inside the complex unit ball, the Lie sphere `LS^{m−1} = {e^{iθ}ω}` as the
+  boundary points with `x`, `y` linearly dependent, the Shilov boundary, and Siciak's theorem
+  (i)–(ii), cited from its [9] without the word "harmonic". §3, p. 3: `L₂(LS^{m−1})`,
+  `L₂⁺(LS^{m−1})` and its Cauchy–Hua kernel `K₊`, cited from [5] and [8], its expansion into
+  spherical monogenics of degree `(k, l)`. §4, pp. 3–6: the method — Step 1 and Definition 4.1
+  (operators of Frobenius type), `∂ₓ − λ` of Frobenius type through Bessel functions (from [3]);
+  Step 2, Lemma 4.1 and Theorem 4.1 (the complexification lies in `L₂⁺`), (M1)–(M3); Step 3, the
+  projection of `K₊`; Step 4, the reproducing formula restricted to the real ball. §5, pp. 7–10:
+  (i) `∂ₓ − λ`, the module `H₂^λ(B̊_m(1))` and its kernel `K_λ`, with the limit `λ → 0`, the Szegő
+  kernel; (ii) `Δₓ + λ²`, the module `h₂^λ(B̊_m(1))` and its kernel `P_{λ²}`, with the limit, the
+  Poisson kernel. References, p. 10.
 - **[BDH] — read in full (the OCR of the typescript, 7 pages, §3.2 from the page image).**
   F. Brackx, R. Delanghe and J. Van hamme, "Generalized inverses of elliptic systems of
   differential operators with constant coefficients and related REDUCE programs for explicit
@@ -708,7 +1006,7 @@ unattributed.
 | The centre of `Cl⁺_{0,n}` is `ℝ ⊕ ℝ e_N` for even `n` and `ℝ` for odd `n`; `e_N² = 1` for `n ≡ 0 (mod 4)`, with the central orthogonal idempotents `(1 ± e_N)/2` of `Cl⁺_{0,n}`, and `e_N² = −1` for `n ≡ 2 (mod 4)` (`forall_commute_even_iff`, `forall_commute_even_iff_of_odd`, `euclideanPseudoscalar_evenIdempotents`, `euclideanPseudoscalar_mul_self_of_mod_four_eq_two`) | [DSS92, I.1.8.2, p. 67; (1.10) and I.1.9.1, p. 68] (`Z⁺ ≅ R ⊕ R e_N` for `n` even, `Z⁺ ≅ R` for `n` odd; `R⁺_{p,q}` semi-simple `⇔ p − q ≡ 0 (mod 4)`) | verified with a correction — I.1.8.2 (1) assigns `2R` to `p − q ≡ 2` and `C` to `p − q ≡ 0`; (1.10) and I.1.9.1 give the reverse, which the library proves |
 | `Cl_{0,n}` is simple for even `n`, `Cl⁺_{0,n}` for odd `n` (`isSimpleRing_of_even`, `isSimpleRing_even_of_odd`) | [DSS92, I.1.9.1 (1), I.1.9.2 (1), p. 68] (`R_{p,q}` simple for `n` even, `R⁺_{p,q}` for `n` odd, read off `Z ≅ R`, `Z⁺ ≅ R`) | verified — the source infers simplicity from the trivial centre, which needs semisimplicity; the library argues directly from the monomial basis |
 | For `n ≡ 3 (mod 4)` the two-sided ideals of `Cl_{0,n}` are `0`, `Cl_{0,n}`, `{x : e_N x = x}` and `{x : e_N x = −x}` (`twoSidedIdeal_cases_of_mod_four_eq_three`) | [DSS92, I.1.9.2 (2), p. 68] (`R_{p,q} = (1 + e_N)/2 R_{p,q} ⊕ (1 − e_N)/2 R_{p,q}`, two mutually annihilating simple ideals, `p − q ≡ 1 (mod 4)`) | verified — `p = 0`, `q = n`; `(1 ± e_N)/2 · Cl_{0,n}` is the `±1` eigenspace of `e_N` |
-| Universal and non-universal Clifford algebras for `ℝ^{0,n}`: a linear `u` with `u(v)² = Q(v)` whose image generates `A` lifts onto `A`; for `f : Cl_{0,n} → A` onto a nontrivial `A`, `f` is injective for even `n` and for odd `n` with `f(e_N) ∉ ℝ`; if `f(e_N) ∈ ℝ` then `n ≡ 3 (mod 4)`, `f(e_N) = ±1`, `f` is a bijection on `Cl⁺_{0,n}` and `dim A = 2ⁿ⁻¹` with basis the `f(e_s)`, `#s` even; so `dim A ∈ {2ⁿ, 2ⁿ⁻¹}`, `2ⁿ` iff `f` is injective; `ℍ` with `e₁, e₂, e₃ ↦ i, j, k` is a non-universal Clifford algebra of `ℝ^{0,3}` (`surjective_lift_of_adjoin_eq_top`, `injective_of_even`, `injective_of_odd_of_not_mem`, `mod_four_eq_three_of_mem`, `finrank_eq_of_mem`, `finrank_eq_or`, `finrank_eq_iff_injective`, `quaternionCliffordHom`, `not_injective_quaternionCliffordHom`) | [DSS92, I.1.2.1–I.1.2.2, p. 51; I.1.3, Theorem, pp. 53–55; I.1.4, pp. 55–56; I.1.5, Theorem, p. 57] | verified — `p = 0`, `q = n`, so `p − q − 1 ≡ 0 (mod 4)` is `n ≡ 3`; a Clifford algebra as the image of a surjection from `Cl_{0,n}`, by the universal property; through the two-sided ideals and simplicity of `Euclidean/Ideals.lean` rather than coefficient comparison; the explicit basis `{1, k, −j, i}` of `ℍ` not stated |
+| Universal and non-universal Clifford algebras for `ℝ^{0,n}`: a linear `u` with `u(v)² = Q(v)` whose image generates `A` lifts onto `A`; for `f : Cl_{0,n} → A` onto a nontrivial `A`, `f` is injective for even `n` and for odd `n` with `f(e_N) ∉ ℝ`; if `f(e_N) ∈ ℝ` then `n ≡ 3 (mod 4)`, `f(e_N) = ±1`, `f` is a bijection on `Cl⁺_{0,n}` and `dim A = 2ⁿ⁻¹` with basis the `f(e_s)`, `#s` even; so `dim A ∈ {2ⁿ, 2ⁿ⁻¹}`, `2ⁿ` iff `f` is injective; `ℍ` with `e₁, e₂, e₃ ↦ i, j, k` is a non-universal Clifford algebra of `ℝ^{0,3}` (`surjective_lift_of_adjoin_eq_top`, `injective_of_even`, `injective_of_odd_of_not_mem`, `mod_four_eq_three_of_mem`, `finrank_eq_of_mem`, `finrank_eq_or`, `finrank_eq_iff_injective`, `quaternionCornerHom`, `not_injective_quaternionCornerHom`) | [DSS92, I.1.2.1–I.1.2.2, p. 51; I.1.3, Theorem, pp. 53–55; I.1.4, pp. 55–56; I.1.5, Theorem, p. 57] | verified — `p = 0`, `q = n`, so `p − q − 1 ≡ 0 (mod 4)` is `n ≡ 3`; a Clifford algebra as the image of a surjection from `Cl_{0,n}`, by the universal property; through the two-sided ideals and simplicity of `Euclidean/Ideals.lean` rather than coefficient comparison; the explicit basis `{1, k, −j, i}` of `ℍ` not stated |
 | `Cl_{0,n} ≅ Cl⁺_{0,n} × Cl⁺_{0,n}` for `n ≡ 3 (mod 4)` (`euclideanSplitEquiv`) | [DSS92, I.1.9.2 (2), p. 68] (`R_{p,q} = (1 + e_N)/2 R_{p,q} ⊕ (1 − e_N)/2 R_{p,q}`, `p − q ≡ 1 (mod 4)`) | verified — `p = 0`, `q = n`; each ideal is the image of `Cl⁺_{0,n}` |
 | `Cl_{0,n}` is simple for `n ≡ 1 (mod 4)`, `Cl⁺_{0,n}` for `n ≡ 2 (mod 4)` (`isSimpleRing_of_mod_four_eq_one`, `isSimpleRing_even_of_mod_four_eq_two`) | [DSS92, I.1.9.2 (2)₁ and I.1.9.1 (2)₁, p. 68] (`R_{p,q}` simple `⇔ p − q ≡ 3`, `R⁺_{p,q}` simple `⇔ p − q ≡ 2 (mod 4)`) | verified — `p = 0`, `q = n`; the converse is the four-ideal classification for `n ≡ 3`, resp. `n ≡ 0 (mod 4)` |
 | For `n ≡ 0 (mod 4)` the two-sided ideals of `Cl⁺_{0,n}` are `0`, `Cl⁺_{0,n}` and the `±1` eigenspaces of `e_N`; `Cl_{0,m} ≅ Cl⁺_{0,m+1}` carries the pseudoscalar to `± e_N`, `m` odd (`twoSidedIdeal_even_cases_of_mod_four_eq_zero`, `euclideanEvenEquiv_euclideanPseudoscalar`) | [DSS92, I.1.9.1 (2), p. 68] (`R⁺_{p,q}` semi-simple `⇔ p − q ≡ 0 (mod 4)`, the sum of two mutually annihilating simple ideals) | verified — `p = 0`, `q = n`; the source does not display the two ideals, which are `(1 ± e_N)/2 · R⁺_{p,q}` by I.1.9's general remark, pp. 67–68 |
@@ -1955,10 +2253,36 @@ unattributed.
 | [BVA89]'s numbered results the library proves, stated as the paper states them: Lemma 3.1, Theorems 2.7 and 2.12, Theorem 3.4 (`H_p^{(1)} = H_p^{(2)}`), Theorem 3.5 (`H_p^{(2)} = H_p^{(4)}`) and Theorem 3.6 (`H_p^{(2)} ⊆ H_p^{(3)}`) (`CliffordAnalysis/Literature/BrackxVanAcker1989HardySpaces.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Hardy/PoissonCauchyKernel.lean`, `Spherical/SphereLebesguePoint.lean`, `Hardy/PoissonBoundedMeans.lean`, `Hardy/PoissonConeLimit.lean`) cite the same results in their docstrings | [BVA89, Lemma 3.1, Theorem 3.5, pp. 186–187] | verified — read in full; one row for the source, since `Literature/BrackxVanAcker1989HardySpaces.lean` is its statement-by-statement key (D23) |
 | [BVA93]'s results the library proves, stated as the paper states them: the plane case of §2 (`P + Q = (1/2π)(y + x)/(y − x)`, `P + Q + 1/2π = 2E(y − x)y`, `P = E(y − x)y − E(y − x*)y`, the Chebyshev series of `P` and `Q`), `xB = x · B + x ∧ B` of §3, `Q_m` bivector-valued and `P_m + Q_m` monogenic in the ball (§4), the primitives `I₂`, `I₃`, `∂F_m/∂r`, the recurrence and the closed form of `Q_m` of §6, and `P_m = E_m(y − x)y − |x|^{2−m}E_m(y − x*)y` of §8 (`CliffordAnalysis/Literature/BrackxVanAcker1993ConjugatePoisson.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/ConjugatePoissonKernel.lean`, `Hardy/ConjugatePoissonBall.lean`) cite the same results in their docstrings | [BVA93, §§2–4, 6, 8, pp. 4–13] | verified — read in full; one row for the source, since `Literature/BrackxVanAcker1993ConjugatePoisson.lean` is its statement-by-statement key (D23) |
 | [BSVA]'s numbered results the library proves, stated as the paper states them: Theorems 1.1–1.2 (point evaluation on `WL₂(Ω)` bounded, uniformly on compacts), Theorems 1.3 and 2.1 (`WL₂(Ω)` and `WL₂(ℝ^m, e^{−r²/2})` right Hilbert modules with reproducing kernel), and the bound of Theorem 3.1's proof for polymonogenic functions with the weight `e^{−r²/2}` (`CliffordAnalysis/Literature/BrackxEtAl1994BergmanKernels.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`FunctionTheory/DiracEigenBergman.lean`) cite the same results in their docstrings | [BSVA, Theorems 1.1–1.3, 2.1, 3.1, pp. 4–13] | verified — read in full; one row for the source, since `Literature/BrackxEtAl1994BergmanKernels.lean` is its statement-by-statement key (D23) |
-| [BVAbv]'s results the library proves, stated as the paper states them: the factorization `∂ₓ² = −Δₓ` of §1; its Hardy module of §2, Definition 2.1, defined, Theorem 2.1 and Corollary 2.1 for `m ≥ 2`, Theorem 2.2, and Theorem 2.3 (i) for `m ≥ 2` (`CliffordAnalysis/Literature/BrackxVanAcker1993BoundaryValues.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the definitions (`Hardy/DiracEigenHardy.lean`) and the theorems they are read off (`Hardy/DiracEigenCauchy.lean`, `Hardy/DiracEigenHardyModes.lean`, `Hardy/DiracEigenHardyModule.lean`) cite the paper in their docstrings | [BVAbv, §1, Definition 2.1, Theorems 2.1–2.2, Corollary 2.1, Theorem 2.3 (i), pp. 2–5] | verified — read in full; one row for the source, since `Literature/BrackxVanAcker1993BoundaryValues.lean` is its statement-by-statement key (D23) |
+| [BVAbv]'s results the library proves, stated as the paper states them: the factorization `∂ₓ² = −Δₓ` of §1; its Hardy module of §2, Definition 2.1, defined, Theorem 2.1 and Corollary 2.1 for `m ≥ 2`, Theorem 2.2, Theorem 2.3 (i) for `m ≥ 2`, and Theorem 2.3 (ii), the kernel as a Bessel series, with its limit `λ → 0`, for `λ > 0` and `m ≥ 3` (`CliffordAnalysis/Literature/BrackxVanAcker1993BoundaryValues.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the definitions (`Hardy/DiracEigenHardy.lean`) and the theorems they are read off (`Hardy/DiracEigenCauchy.lean`, `Hardy/DiracEigenHardyModes.lean`, `Hardy/DiracEigenHardyModule.lean`, `Hardy/DiracEigenSzego.lean`) cite the paper in their docstrings | [BVAbv, §1, Definition 2.1, Theorems 2.1–2.2, Corollary 2.1, Theorem 2.3, pp. 2–5] | verified — read in full; one row for the source, since `Literature/BrackxVanAcker1993BoundaryValues.lean` is its statement-by-statement key (D23) |
+| [BDSVA]'s results the library proves, stated as the paper states them: the Lie ball and Lie sphere, the Shilov boundary and Siciak's theorem (i)–(ii) of §2; the Cauchy–Hua kernel and the reproducing property of `L₂⁺(LS^{m−1})` of §3; Definition 4.1, Lemma 4.1, Theorem 4.1 with its bound, the remark on `L₂`-boundary behaviour and Step 4 of §4; `∂ₓ − λ` and `Δₓ + λ²` of Frobenius type, the kernels `K_λ` and `P_{λ²}` with their reproducing properties, membership and limits `λ → 0`, and `h₂^λ` a Hilbert module, of §5; with the printed Step 4 formula, the printed bound of Theorem 4.1 and (M2) for `H₂^λ` refuted (`CliffordAnalysis/Literature/BrackxEtAl1993ReproducingKernelsSphere.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/LieBall/Basic.lean`, `ClassicalAnalysis/LieBall/Maximum.lean`, `LieBall/CauchyHuaKernel.lean`, `Spherical/CauchyHua.lean`, `Spherical/LieSphereMonogenic.lean`, `Hardy/DiracEigenBessel.lean`, `Hardy/HelmholtzBessel.lean`, `Hardy/HelmholtzHardyModule.lean`, `Hardy/DiracEigenSzego.lean`, `Hardy/BesselFrobenius.lean`) cite the paper in their docstrings | [BDSVA, §§2–5, pp. 2–10] | verified — read in full; one row for the source, since `Literature/BrackxEtAl1993ReproducingKernelsSphere.lean` is its statement-by-statement key (D23) |
+| [BD03]'s results the library proves, stated as the paper and its Corrigendum state them: (1.4), Lemma 2.1, Theorems 2.1–2.3 and Remarks 2.1, 2.3, 2.4 (§2); Theorem 3.1 with (3.1) and (3.2) (§3); the corrected §4 with Theorems 4.1–4.3, the Fueter basis and Remarks 4.3–4.6; with three printed forms of the paper and one of the Corrigendum refuted (`CliffordAnalysis/Literature/BrackxDelanghe2003HarmonicPotentialFields.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`CK/HomogeneousHarmonicPotential.lean`, `FunctionTheory/HarmonicPotentialField.lean`) cite the paper in their docstrings | [BD03, §§1–4, pp. 261–273; Corrigendum, pp. 1–4] | verified — read in full; one row for the source, since `Literature/BrackxDelanghe2003HarmonicPotentialFields.lean` is its statement-by-statement key (D23) |
+| [BDKD07]'s results the library proves, stated as the paper states them: the Clifford setting (§2), the four families (§3), the Hilbert transform with P(1)–P(6) (§4.1), the generalized Hilbert transforms (4.2)–(4.5) (§4.2), the Radon transform with (5.1), Lemmas 5.1–5.2, Propositions 5.3–5.5 and (5.4)–(5.13) (§5), Example 6.1 (§6); with three printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2007HilbertRadon.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/HyperplaneRadon.lean`, `ClassicalAnalysis/HyperplaneRadonKernels.lean`, `CliffordAnalysis/Spherical/RadonSphericalHarmonic.lean`, `CliffordAnalysis/Transform/HyperplaneRadonHilbert.lean`) cite the paper in their docstrings | [BDKD07, §§1–6, pp. 1–16] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2007HilbertRadon.lean` is its statement-by-statement key (D23) |
+| [BDKD06c]'s results the library proves, stated as the report states them: the geometric algebras and the Hardy isomorphism `H²(ℝ³₊; ℝ₃) ≅ H²(ℝ²; ℝ₃)` (§2), the families `T`, `U`, `V`, `W` with their normalizations and Propositions 3.2–3.5 (§3), the 2D Hilbert transform with P(1)–P(6) and the Plemelj–Sokhotzki formulae (§4), (5.1)–(5.3) and Examples 5.1–5.2 (§5.1), Propositions 5.3, 5.5, 5.6, Lemma 5.4, Example 5.7 and Remark 5.8 (§5.2); with fourteen printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2006Generalized2DHilbertTransforms.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the report); the theorems they are read off (`ClassicalAnalysis/NormalizedRadial/PlaneConvolution.lean`, `ClassicalAnalysis/HalfSpace/FourierExtension.lean`, `ClassicalAnalysis/HalfSpace/SlicePairing.lean`, `ClassicalAnalysis/HalfSpace/PaleyWiener.lean`, `ClassicalAnalysis/HalfSpace/PoissonKernel.lean`, `ClassicalAnalysis/HalfSpace/PoissonNontangential.lean`, `CliffordAnalysis/Euclidean/SignatureTransfer.lean`, `CliffordAnalysis/Euclidean/SpaceGeometricAlgebra.lean`, `CliffordAnalysis/Euclidean/PlaneGeometricAlgebra.lean`, `CliffordAnalysis/Spherical/PlaneSphericalMonogenic.lean`, `CliffordAnalysis/Hardy/SpaceCauchyKernel.lean`, `CliffordAnalysis/Hardy/SpaceHardyHalfSpace.lean`) cite the report in their docstrings | [BDKD06c, §§1–5, pp. 1–17] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2006Generalized2DHilbertTransforms.lean` is its statement-by-statement key (D23) |
+| [BDKD05b]'s results the library proves, and those of its journal version [BDKD05bb], stated as the papers state them: the Hilbert transform with P(1)–P(5) (§§1, 4), the facts of Clifford analysis (§2), the normalized families, Lemmas 3.1–3.3 and Proposition 3.4 (§3), the generalized Hilbert kernels, their symbols and convolutions (§5.1), Propositions 5.1, 5.3, 5.4, Corollary 5.5 and Remark 5.6 (§5.2); with eight printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2005GeneralizedHilbertTransforms.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the papers); the theorems they are read off (`ClassicalAnalysis/SolidHarmonicProduct.lean`, `ClassicalAnalysis/HomogeneousLocalIntegrability.lean`, `ClassicalAnalysis/SobolevFourierFunction.lean`, `CliffordAnalysis/Smooth/SolidHarmonicPolynomial.lean`, `CliffordAnalysis/Hardy/GeneralizedCauchyBoundary.lean`, `CliffordAnalysis/Hardy/HilbertTransformDilation.lean`, `CliffordAnalysis/Spherical/SphericalMonogenicConvolution.lean`, `CliffordAnalysis/Spherical/GeneralizedHilbertKernels.lean`, `CliffordAnalysis/Spherical/GeneralizedHilbertSobolev.lean`) cite the papers in their docstrings | [BDKD05b, §§1–3, pp. 911–914; BDKD05bb, §§1–5, pp. 1–18] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2005GeneralizedHilbertTransforms.lean` is its statement-by-statement key (D23) |
+| [BDKDE05]'s results the library proves, and those of its journal version [BDKDE05b], stated as the papers state them: the line and Bell's planar Hilbert transform (§1), the facts of Clifford analysis (§2), the half space, its Poisson and conjugate Poisson kernels and the Hilbert operator on `L²` (§3), Propositions 4.1–4.3, Definition 4.4 and Examples 4.5–4.7 (§4), Definitions 5.1, 5.4, 5.7, Propositions 5.2, 5.5, 5.8 and Examples 5.3, 5.6 (§5), §6; with three printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2005HilbertConjugateHarmonic.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the papers, among them §§4–6 for a general domain, stated on the unit ball); the theorems they are read off (`ClassicalAnalysis/HilbertLikeOperator.lean`, `ClassicalAnalysis/FourierMultiplierL2.lean`, `CliffordAnalysis/Hardy/HalfSpaceConjugateHarmonic.lean`, `CliffordAnalysis/Hardy/SphereConjugateHarmonic.lean`) cite the papers in their docstrings | [BDKDE05, §§1–2, pp. 1–3; BDKDE05b, §§1–6, preprint pp. 1–14] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2005HilbertConjugateHarmonic.lean` is its statement-by-statement key (D23) |
+| [BDKDE06]'s results the library proves, stated as the paper states them: the facts of §2, the Riesz potentials (§3), Riesz's kernels, Propositions 4.1–4.2, Definition 4.3, Remark 4.4, Corollary 4.5 (§4), Proposition 5.1 and Remark 5.3 (§5), the convolution and multiplication operators and their members of the families (§6), the fundamental solutions of `∂^μ`, Proposition 7.1 and §§7.3–7.4 (§7), Horváth's `N⃗` (§8); with seven printed forms refuted, all kept from [BDKDE04] (`CliffordAnalysis/Literature/BrackxEtAl2006CalculusScheme.lean`: each declaration's docstring gives the result and its preprint page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/NormalizedRadial/Connections.lean`, `ClassicalAnalysis/DiracPowerFundamental.lean` and the modules of [BDKDE04]) cite the paper in their docstrings | [BDKDE06, §§2–8, preprint pp. 2–17] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2006CalculusScheme.lean` is its statement-by-statement key (D23) |
+| [BDKDE11]'s formulas the library proves, stated as the report states them: for each of `T*_{λ,p}` (§1), `U*_{λ,p}` (§2), `V*_{λ,p}` (§3) and `W*_{λ,p}` (§4) the normalization, the exceptional values, the case `p = 0`, the relation to `T*_λP_p`, the Dirac operator and `x` from both sides, the limits at the removable points and the Fourier spectrum; no printed form refuted (`CliffordAnalysis/Literature/BrackxEtAl2011FamilyRelations.lean`: each declaration's docstring gives the formula and its page, the module docstring where the formal statement departs from the report); the theorems they are read off (`CliffordAnalysis/Spherical/SphericalMonogenicStarRelations.lean`, `CliffordAnalysis/Spherical/SphericalMonogenicWFourier.lean`, `CliffordAnalysis/Spherical/SphericalMonogenicFourier.lean`) cite the report in their docstrings | [BDKDE11, §§1–4, pp. 1–8] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2011FamilyRelations.lean` is its statement-by-statement key (D23) |
+| [BDKD06b]'s results the library proves, stated as the paper states them: the facts of §§1–2, the finite parts and Remark 3.1, `W_{λ,p}`, (3.1)–(3.2), Propositions 3.3–3.5, the cases A and B, the normalization and Propositions 3.6–3.7 (§3), Lemma 4.1, Remark 4.2 and Theorem 4.3 with their proofs (§4); with two printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2006SpecificFamily.lean`: each declaration's docstring gives the result and its preprint page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`CliffordAnalysis/Spherical/SphericalMonogenicWFourier.lean`) cite the paper in their docstrings | [BDKD06b, §§1–4, preprint pp. 1–8] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2006SpecificFamily.lean` is its statement-by-statement key (D23) |
+| [BDeS04c]'s results the library proves, and those of its journal version [BDeS04cb], stated as the papers state them: the Hilbert and Riesz transforms (§1), the facts of §2, the normalized `T*_λ`, `U*_λ`, the Riesz potentials, the Hilbert and Hilbert–Dirac kernels with their symbols and estimate (§3), `T*_{λ,p}`, `U*_{λ,p}`, the four principal value kernels, their cancellation and decompositions (§4); [BDeS04cb]'s Horváth formula, the kernels of `∂`, `−Δ`, `H`, `H∂`, Lemmas 4.1–4.2, Propositions 4.3–4.6, Theorem 4.7, Theorem 5.1 and the Fourier symbols of §5 with Proposition 5.2; with seven printed forms refuted (`CliffordAnalysis/Literature/BrackxDeSchepper2004ConvolutionKernels.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the papers); the theorems they are read off (`ClassicalAnalysis/ConvolutionKernelSymbols.lean`, `CliffordAnalysis/Spherical/HarmonicKernelFourier.lean`, `CliffordAnalysis/Spherical/HarmonicSphericalMeans.lean`) cite the papers in their docstrings | [BDeS04c, §§1–4, pp. 486–489; BDeS04cb, §§1–5, pp. 2173–2182] | verified — read in full; one row for the source, since `Literature/BrackxDeSchepper2004ConvolutionKernels.lean` is its statement-by-statement key (D23) |
+| [BDKD06]'s results the library proves, stated as the paper states them: the facts of §2, the finite parts, Remark 1 and (3.1)–(3.2) (§3.1), (3.3), Propositions 1–2, the cases A and B, Theorem 1 and Remark 2 (§3.2), the normalization (§3.3), (4.1), Theorem 2 and (4.2) (§4), the `U*`, `V*` spectra and Proposition 3 (§5); with one printed form refuted (`CliffordAnalysis/Literature/BrackxEtAl2006FourierSpectra.lean`: each declaration's docstring gives the result and its preprint page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/SolidHarmonicFourier.lean`, `CliffordAnalysis/Spherical/SphericalMonogenicFourier.lean`, `CliffordAnalysis/Scalar/HeckeFourier.lean`) cite the paper in their docstrings | [BDKD06, §§2–5, preprint pp. 3–12] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2006FourierSpectra.lean` is its statement-by-statement key (D23) |
+| [BDKDE04]'s results the library proves, and those of its second version [BDKDE04b], stated as the papers state them: the properties of `T*_λ`, `U*_λ` (§3), the Riesz potentials, Theorem 4.1, Lemmas 4.2–4.3, Remark 4.4, Theorem 4.8 and Corollary 4.10 (§4), Proposition 5.1 and Remark 5.3 (§5), the convolution kernels, the fundamental solutions of `∂^μ` and Proposition 6.1 with (6.19)–(6.20) (§6); [BDKDE04b]'s §3, Proposition 4.1, Remark 4.4, the operators of §6 and §7.4; with eight printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2004ComplexDiracPowers.lean`: each declaration's docstring gives the result and its preprint page, the module docstring where the formal statement departs from the papers); the theorems they are read off (`ClassicalAnalysis/TemperedProduct.lean`, `ClassicalAnalysis/NormalizedRadial/Convolution.lean`, `ClassicalAnalysis/NormalizedRadial/Connections.lean`, `ClassicalAnalysis/DiracPowerFundamental.lean`, `ClassicalAnalysis/LogFundamental.lean`) cite the papers in their docstrings | [BDKDE04, §§3–6, preprint pp. 4–15; BDKDE04b, §§3–7, preprint pp. 3–15] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2004ComplexDiracPowers.lean` is its statement-by-statement key (D23) |
+| [BDKD05]'s results the library proves, stated as the paper states them: the facts of §2, Propositions 3.1, 3.8 and 3.10, Lemmas 3.2, 3.4 and 3.6, Corollary 3.11 and Remarks 3.3, 3.9 and 3.12 (§3), the finite parts and Lemma 4.1 (§4), Propositions 5.1–5.7 on the generalized spherical means (§5), and Propositions 6.1–9.3 on the Dirac operator acting on `T`, `U`, `V`, `W` (§§6–9); with five printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2005MultivectorSphericalMonogenics.lean`: each declaration's docstring gives the result and its preprint page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`CliffordAnalysis/Spherical/MultivectorSphericalMonogenic.lean`, `CliffordAnalysis/Spherical/SphericalMonogenicDistributions.lean`, `CliffordAnalysis/Euclidean/InnerOuter.lean`) cite the paper in their docstrings | [BDKD05, §§2–9, preprint pp. 2–19] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2005MultivectorSphericalMonogenics.lean` is its statement-by-statement key (D23) |
+| [BDeS05]'s results the library proves, stated as the paper states them: the facts of §2, Lemma 3.1 and the holomorphy of `T*_λ`, `U*_λ` in `λ` (§3), the Hilbert and Cauchy kernels, the Poisson limits and the Plemelj–Sokhotzki formula (§4.1), the `(p)`-Cauchy kernels, Propositions 4.1–4.3, Corollaries 4.1–4.2, `H[∂f] = ∂H[f]` and the Hilbert–Dirac kernels (§4.2), the symbols of §5 with `H² = 1` and Table 1 for natural powers, Riesz's and Horváth's kernels and `Λ` (§6); with three printed forms refuted (`CliffordAnalysis/Literature/BrackxDeSchepper2005HilbertDirac.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`CliffordAnalysis/Hardy/HilbertDiracBoundary.lean`, `CliffordAnalysis/Spherical/NormalizedRadialDistributions.lean`, `ClassicalAnalysis/HilbertDiracPowerFourier.lean`) cite the paper in their docstrings | [BDeS05, §§2–6, pp. 2–13] | verified — read in full; one row for the source, since `Literature/BrackxDeSchepper2005HilbertDirac.lean` is its statement-by-statement key (D23) |
+| [BDeS04b]'s results the library proves, stated as the paper states them: Lemma 3.1 and Remark 3.2, the normalizations `T*_λ`, `U*_λ` with their values at the exceptional points and their holomorphy in `λ`, Lemmas 3.3–3.5 (§3), Proposition 4.1 for every complex `λ` and Example 1 (§4), the convolution kernels and symbols of `∂`, `H`, `−Δ`, `H∂` and Propositions 5.1–5.2 (§5), Riesz's kernels with Riesz's transform and Horváth's (§6); with two printed forms refuted (`CliffordAnalysis/Literature/BrackxDeSchepper2004FourierDistributions.lean`: each declaration's docstring gives the result and its preprint page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/NormalizedRadial/Fourier.lean`, `ClassicalAnalysis/FinitePartRemovable.lean`, `CliffordAnalysis/Spherical/NormalizedRadialFinitePart.lean`, `CliffordAnalysis/Spherical/DiracDeltaPowerMul.lean`) cite the paper in their docstrings | [BDeS04b, §§3–6, preprint pp. 3–10] | verified — read in full; one row for the source, since `Literature/BrackxDeSchepper2004FourierDistributions.lean` is its statement-by-statement key (D23) |
+| [BDeSKS18]'s results the library proves, stated as the paper states them: the two-spinor relations (1)–(7), the decompositions (5)–(6), Lemma 3.1 and the operators as `d` and `d^*` (§§2–3), Lemma 3.3, Lemmas 4.1–4.3 and 5.1–5.3, and Theorems 6.1–6.3; with six printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2018MasslessSpinOne.lean`: each declaration's docstring gives the result and its preprint page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Spinor/TwoComponent.lean`, `ClassicalAnalysis/Spinor/TwoComponentPolynomial.lean`, `ClassicalAnalysis/Spinor/MasslessSpinOne.lean`, `ClassicalAnalysis/Spinor/MasslessSpinOneForms.lean`, `ClassicalAnalysis/Spinor/MasslessSpinOneFischer.lean`) cite the paper in their docstrings | [BDeSKS18, §§2–6, preprint pp. 2–14] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2018MasslessSpinOne.lean` is its statement-by-statement key (D23) |
+| [BDS03]'s results the library proves, stated as the paper states them: the facts of §§1–3 recalled from [BDS04], with Lemma 3.1 and Proposition 3.2; Propositions 4.1–4.2 on `Σ_p^{(2)}`; Propositions 5.1–5.3 and Example 1 on `W_{λ,p}`; the kernels, convolution operators, harmonic distributions and principal values of §6; with two printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2003ConvolutionOperators.lean`: each declaration's docstring gives the result and its preprint page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Spherical/SphericalMonogenicDistributionW.lean`, `Spherical/SphericalHarmonicPrincipalValue.lean`, and the [BDS04] modules) cite the paper in their docstrings | [BDS03, §§1–6, preprint pp. 1–18] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2003ConvolutionOperators.lean` is its statement-by-statement key (D23) |
+| [BDS04]'s results the library proves, stated as the paper states them: the finite parts and pseudofunctions with their holomorphy and Lemma 1.1 (§1), the facts recalled in §2, Propositions 3.1–3.3, 4.1, 5.1–5.2 and the distributions of §6 (Part I); Lemmas 7.1–7.2 and the §7 calculus, Propositions 8.1, 8.4, 8.7, 8.8 and Remarks 8.3, 8.6, the distributions `T_{λ,p}`, `U_{λ,p}`, `V_{λ,p}` with Example 9.1 and their continuation, Propositions 10.1, 10.3, 10.5, 11.1, 11.4, 11.5, Examples 10.2, 11.2, 11.3 and Remark 10.4 (Part II); with five printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2004SphericalMeans.lean`: each declaration's docstring gives the result and its preprint page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/MonomialPseudofunction.lean`, `ClassicalAnalysis/FinitePartHolomorphic.lean`, `Spherical/FinitePartRadialPseudofunction.lean`, `Spherical/SphericalMonogenicCalculus.lean`, `Spherical/SphericalMonogenicDistributions.lean`, `Spherical/SphericalMonogenicPrincipalValue.lean`) cite the paper in their docstrings | [BDS04, §§1–11, preprint pp. 2–33] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2004SphericalMeans.lean` is its statement-by-statement key (D23) |
 | [BDeS04]'s results the library proves, stated as the paper states them: Lemma 1 (`r²Δ = (E + Γ)(m − 2 + E − Γ) = (m − 2 + E − Γ)(E + Γ)`), the commutation of `E` and `Γ` and `∂ₓE − E∂ₓ = ∂ₓ` (§3), Theorem 3 and Corollary 4 on radially normal domains with `c > 0`, and Example 3's inner and outer spherical monogenics `(1/(m + k − 2))(m + k − 2 − Γ)[u]` and `u + Γ[u]/k` (`CliffordAnalysis/Literature/BrackxDeSchepper2004ConjugateHarmonicSpherical.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`FunctionTheory/SphericalConjugateHarmonic.lean`, `FunctionTheory/SphericalConjugatePotential.lean`) cite the same results in their docstrings | [BDeS04, Lemma 1, §3, Theorem 3, Corollary 4, Example 3, pp. 5–15] | verified — read in full; one row for the source, since `Literature/BrackxDeSchepper2004ConjugateHarmonicSpherical.lean` is its statement-by-statement key (D23) |
 | [BDeSS05]'s results the library proves, stated as the paper states them: the relations of `P^±` and `iωP^± = ±P^±` (§2), the Proposition (ii)–(iv), Types 1 and 2 (§§3.1–3.2), the generalized Hermite polynomials (recK), their Laguerre form and orthogonality, (expr_Lag), the generalized Clifford–Hermite polynomials (recurrence, Laguerre form, explicit expressions, `K_0`–`K_5`, relation to `H_{n,m}`, orthogonality) (§4), `(ix)^αP⁺ = r^αP⁺`, the weight `e^{−ix}(ix)^αP⁺`, the Laguerre orthogonality and recurrence and the Clifford–Laguerre polynomials (§5), `φ_1`, `φ_2`, `β₁`, `α₁` and the half-range Clifford–Hermite polynomials (§6), and the printed `β₁` with its failure (`CliffordAnalysis/Literature/BrackxEtAl2005CliffordOrthogonalPolynomials.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the existence of the half-range family and Ball's relations (rec1), (rec2) included; the theorems they are read off (`FunctionTheory/CliffordHeaviside.lean`, `FunctionTheory/CliffordHeavisideIntegral.lean`, `ClassicalAnalysis/OrthogonalPolynomials.lean`, `ClassicalAnalysis/HalfRangeRecurrence.lean`, `ClassicalAnalysis/LaguerreOrthogonality.lean`, `ClassicalAnalysis/GeneralizedHermite.lean`, `ClassicalAnalysis/HalfRangeHermite.lean`, `FunctionTheory/CliffordOrthogonalPolynomials.lean`) cite the same results in their docstrings | [BDeSS05, §§2–6, pp. 5–18] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2005CliffordOrthogonalPolynomials.lean` is its statement-by-statement key (D23) |
 
+| [BDeSS05b]'s results the library proves, stated as the paper states them: the Clifford setting and the Clifford–Hermite basis with (1)–(3) (§2), the Fourier transform with (4)–(5) (§3), Proposition 1 (§4.1), Definition 1, Proposition 2, Corollary 1, (6), the integral representation, the inverses and the diagram (§4.2), Propositions 3 and 4 (§5) (`CliffordAnalysis/Literature/BrackxEtAl2005CliffordFourierTransform.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/UnitaryFourier.lean`, `ClassicalAnalysis/DiracWeylAlgebra.lean`, `CliffordAnalysis/Spherical/CliffordHermiteFunctions.lean`, `CliffordAnalysis/Spherical/CliffordHermiteL2.lean`, `CliffordAnalysis/Spherical/CliffordFourierTransform.lean`) cite the paper in their docstrings | [BDeSS05b, §§2–5, pp. 3–15] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2005CliffordFourierTransform.lean` is its statement-by-statement key (D23) |
+| [BDS05]'s results the library proves, stated as the paper states them: multi-vector functions (§2), differential forms (§3), the identification with its two tables, Lemmas 4.1–4.2 and Corollaries 4.3–4.9 (§4), Propositions 5.1–5.2, Lemmas 5.3–5.6, Corollary 5.7, Theorems 5.8–5.9, Remark 5.10 (§5), §6 with Remark 6.1, §7; with nine printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2005DifferentialForms.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Forms/Calculus.lean`, `ClassicalAnalysis/Forms/Coordinate.lean`, `ClassicalAnalysis/Forms/CoordinateSmooth.lean`, `ClassicalAnalysis/Forms/PolynomialEuler.lean`, `ClassicalAnalysis/Forms/ContractiblePoincare.lean`, `ClassicalAnalysis/Forms/HomogeneousExpansion.lean`, `CliffordAnalysis/Smooth/MultivectorDirac.lean`, `CliffordAnalysis/FunctionTheory/MultivectorPoincare.lean`) cite the paper in their docstrings | [BDS05, §§1–7, pp. 1–30] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2005DifferentialForms.lean` is its statement-by-statement key (D23) |
+| [BDeSS06]'s results the library proves, stated as the paper states them: the Clifford setting of the plane (§2), the transform (§3), Lemmas 4.1–4.3, (1), (2) and the kernel (§4), Theorems 5.1–5.4, Propositions 5.1–5.4, Corollary 5.1, Lemmas 5.1–5.2, Remarks 5.1–5.3, (3)–(6), the Ebling–Scheuermann transform and the box function (§5), §6, Proposition 7.1 and Remark 7.1 (§7); with one printed form refuted (`CliffordAnalysis/Literature/BrackxEtAl2006TwoDimensionalCliffordFourier.lean`: each declaration's docstring gives the result and its PDF page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/PlaneRotation.lean`, `CliffordAnalysis/Smooth/ComplexCliffordProduct.lean`, `CliffordAnalysis/Transform/PlaneCliffordFourier.lean`, `CliffordAnalysis/Transform/PlaneCliffordFourierSeminorm.lean`) cite the paper in their docstrings | [BDeSS06, §§1–7, pp. 1–12] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2006TwoDimensionalCliffordFourier.lean` is its statement-by-statement key (D23) |
+| [BDeSS06b]'s results the library proves, stated as the paper states them: (1)–(2) (§1), §2, the space `𝓜`, (3)–(5), Propositions 1–2 (§3), the Definition, Remarks 1–4, Propositions 3–5, (6)–(7), the cases A.1–A.4 and the Theorem (§4), the CHM-decompositions and Lemmas 1–3 (§5) (`CliffordAnalysis/Literature/BrackxEtAl2006CliffordHermiteMonogenicOperators.lean`: each declaration's docstring gives the result and its PDF page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/LadderOperators.lean`, `ClassicalAnalysis/DiracWeylLadder.lean`, `CliffordAnalysis/Spherical/MonogenicOperatorDecomposition.lean`, `CliffordAnalysis/Transform/CliffordHermiteMonogenicOperators.lean`, `CliffordAnalysis/Transform/CliffordHermiteMonogenicDecomposition.lean`) cite the paper in their docstrings | [BDeSS06b, §§1–5, pp. 2–27] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2006CliffordHermiteMonogenicOperators.lean` is its statement-by-statement key (D23) |
+| [BDeSS06c]'s results the library proves, stated as the paper states them: §1, §2, the spaces `H_{s,k}` and Propositions 3.1–3.2 (§3), Definition 4.1, Remark 4.1, Propositions 4.1–4.2, Theorem 4.1 (§4), the decompositions and Lemmas 5.1–5.2 (§5) (`CliffordAnalysis/Literature/BrackxEtAl2006CliffordHermitePolynomialFramework.lean`: each declaration's docstring gives the result and its PDF page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/ReflectedLadderOperators.lean`, `ClassicalAnalysis/DiracWeylEulerLadder.lean`, `CliffordAnalysis/Spherical/PolynomialCliffordHermiteMonogenic.lean`, `CliffordAnalysis/Spherical/PolynomialCliffordHermiteMonogenicDecomposition.lean`) cite the paper in their docstrings | [BDeSS06c, §§1–5, pp. 1–8] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2006CliffordHermitePolynomialFramework.lean` is its statement-by-statement key (D23) |
+| [BDeSS03]'s results the library proves, stated as the paper states them: §§2–3 (the classical Hermite transform), §4, §5 (zonal monogenics, the Proposition, the filter functions), §6 with (5), (6), (10), §7, §8 with (7)–(9), §9; with ten printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2003HermiteTransform.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/HermiteTransform*.lean`, `ClassicalAnalysis/Gegenbauer/Homogenization.lean`, `CliffordAnalysis/Smooth/ZonalMonogenic.lean`, `CliffordAnalysis/Smooth/GaussianDifferentialOperators.lean`, `CliffordAnalysis/Spherical/HermiteFilter*.lean`, `CliffordAnalysis/Spherical/CliffordHermiteTransform*.lean`, `CliffordAnalysis/Spherical/GeneralizedCliffordHermite*.lean`, `CliffordAnalysis/Spherical/CliffordHermiteWavelet.lean`, `CliffordAnalysis/Spherical/CliffordHermiteReconstruction.lean`, `CliffordAnalysis/Spherical/HermiteTransformBenchmarkClifford.lean`) cite the paper in their docstrings | [BDeSS03, §§1–9, pp. 1–22] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2003HermiteTransform.lean` is its statement-by-statement key (D23) |
+| [BDeSSqh]'s results the library proves, stated as the paper states them: §2, §3, §4 with (4)–(6), (10), §5 with (7), (8), §6 with (9), §7; with four printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAlQuaternionHermiteTransform.lean`: each declaration's docstring gives the result and its PDF page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/WaveletAdmissibility.lean`, `ClassicalAnalysis/HaarScaling.lean`, `ClassicalAnalysis/QuaternionIntegral.lean`, `CliffordAnalysis/Spherical/QuaternionHermite.lean`, `CliffordAnalysis/Spherical/QuaternionHermiteTransform.lean`, `CliffordAnalysis/Spherical/QuaternionHermiteWavelet.lean`, `CliffordAnalysis/Spherical/QuaternionHermiteParseval.lean`, `CliffordAnalysis/Harmonic/QuaternionHermiteBenchmark.lean`) cite the paper in their docstrings | [BDeSSqh, §§1–7, pp. 1–17] | verified — read in full; one row for the source, since `Literature/BrackxEtAlQuaternionHermiteTransform.lean` is its statement-by-statement key (D23) |
+| [BDeSS10]'s results the library proves, stated as the paper states them: §2 with (1)–(4), §3 with (5)–(6), §4 with Propositions 1–2, §5 with (7)–(9) and Remark 1, §6 with Theorem 1 and (10)–(12) (`CliffordAnalysis/Literature/BrackxEtAl2010CliffordFourierKernel.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/NormalizedBesselBounds.lean`, `ClassicalAnalysis/BesselProfile.lean`, `ClassicalAnalysis/TemperateKernelIntegral.lean`, `ClassicalAnalysis/EvenDimensionGammaProducts.lean`, `ClassicalAnalysis/Gaussian/GaussianHarmonicMoments.lean`, `CliffordAnalysis/Transform/SmoothCliffordDiracWeyl.lean`, `CliffordAnalysis/Transform/FourierBessel*.lean`, `CliffordAnalysis/Transform/EvenCliffordFourier*.lean`) cite the paper in their docstrings | [BDeSS10, §§1–6, pp. 718–727] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2010CliffordFourierKernel.lean` is its statement-by-statement key (D23) |
 | [BDeS09]'s results the library proves, stated as the paper states them: Theorem 4.1 (`C[f]` monogenic in `B^±` with radial `L₂` boundary values `C^±[f] = ±½f + ½H[f]`, `m ≥ 3`; `C^±` into `H₂^±`; `H` onto, `H² = 1`; `H₂^±` the eigenspaces for `±1`), `H* = H` and `H` unitary, Lemmas 4.2–4.3, Proposition 4.4, `C⁺ = P` and `C⁻ = −P^⊥`, the Szegő kernel `S = C` with its Hermitean symmetry and `S(x, x)`, the Plemelj–Sokhotzki formulae (3.2)–(3.4) for smooth densities, `m ≥ 3`, the consequences (i)–(v) of §4, the decomposition `f = P[f] − ζP[ζf]`, the kernels `P = S − Lx`, `S + Lx = Q̄`, `½P + ½Q̄ = C` and the harmonic extensions `f^± = ±⟨P, f⟩`, `H[f]^± = ⟨Q̄, f⟩` of §5, (6.5), Definitions 7.1 and 7.3, Propositions 7.2 and 7.4 and the alternative analytic signals (`CliffordAnalysis/Literature/BrackxDeSchepper2009HilbertTransformSphere.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Hardy/SphereHilbertTransform.lean`, `Hardy/SphereHilbertExtension.lean`, `Hardy/SphereSmoothBoundary.lean`, `Hardy/SpherePlemelj.lean`) cite the same results in their docstrings | [BDeS09, §§3–7, Theorem 4.1, Lemmas 4.2–4.3, Proposition 4.4, (6.5), Definitions 7.1, 7.3, Propositions 7.2, 7.4, pp. 3–22] | verified — read in full; one row for the source, since `Literature/BrackxDeSchepper2009HilbertTransformSphere.lean` is its statement-by-statement key (D23) |
 
 Conventions to carry when comparing statements. [BDS10] works in the *complex* Clifford

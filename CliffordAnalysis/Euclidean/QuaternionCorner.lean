@@ -6,13 +6,14 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.Quaternion
+public import CliffordAnalysis.Euclidean.VectorAlgebraThree
 
 /-!
 # `ℍ` as a corner of `Cl_{0,3}`
 
 The vectors of `ℝ³` map to the pure quaternions, `eᵢ ↦ i, j, k`, and since
 `(v₁i + v₂j + v₃k)² = −|v|²` this extends to an algebra map `ρ : Cl_{0,3} → ℍ`
-(`quaternionCornerHom`).  It sends the pseudoscalar `e_N = e₁e₂e₃` to `ijk = −1`, so it kills the
+(`quaternionCornerHom`, in `Euclidean/VectorAlgebraThree.lean`).  It sends the pseudoscalar `e_N = e₁e₂e₃` to `ijk = −1`, so it kills the
 ideal `(1 + e_N) Cl_{0,3}` and is one-to-one on the other one, `w Cl_{0,3}` with the central
 idempotent `w = (1 − e_N)/2` (`quaternionCornerIdem`): the inverse is
 
@@ -25,7 +26,9 @@ read off the library's `Cl_{0,3}`-valued ones: `σ` carries an `ℍ`-valued func
 `Cl_{0,3}`, every operator built from left and right multiplication by the `eᵢ` passes through
 it, and `ρ` brings the result back.  It is the projection onto one factor of
 `Cl_{0,3} ≅ ℍ × ℍ` [DSS92, 0.5.2, p. 39] (`cliffordQuaternionProdEquiv`), written so that the
-generators go to `i`, `j`, `k`.
+generators go to `i`, `j`, `k`: `cliffordThreeQuaternionHom` is `(ρ, ρ ∘ α)`, `α` the grade
+involution.  `ρ` is onto (`surjective_quaternionCornerHom`), and it is the
+non-universal Clifford algebra `ℍ` for `ℝ^{0,3}` of `Euclidean/NonUniversal.lean`.
 -/
 
 @[expose] public section
@@ -38,26 +41,8 @@ namespace CliffordAnalysis
 
 local notation "𝔢" i:max => CliffordAlgebra.ι (euclideanQuadraticForm 3) (standardBasisVector i)
 
-/-- `v ↦ v₁ i + v₂ j + v₃ k`. -/
-def quaternionVector : (Fin 3 → ℝ) →ₗ[ℝ] Quaternion ℝ where
-  toFun v := ⟨0, v 0, v 1, v 2⟩
-  map_add' v w := by ext <;> simp
-  map_smul' c v := by ext <;> simp
-
-theorem quaternionVector_mul_self (v : Fin 3 → ℝ) :
-    quaternionVector v * quaternionVector v =
-      algebraMap ℝ (Quaternion ℝ) (euclideanQuadraticForm 3 v) := by
-  simp only [euclideanQuadraticForm, QuadraticMap.weightedSumSquares_apply, Fin.sum_univ_three]
-  ext <;> simp [quaternionVector] <;> ring
-
-/-- **`ρ : Cl_{0,3} → ℍ`**, `eᵢ ↦ i, j, k`. -/
-def quaternionCornerHom : EuclideanCliffordAlgebra 3 →ₐ[ℝ] Quaternion ℝ :=
-  CliffordAlgebra.lift _ ⟨quaternionVector, quaternionVector_mul_self⟩
-
-@[simp]
-theorem quaternionCornerHom_ι (v : Fin 3 → ℝ) :
-    quaternionCornerHom (ι (euclideanQuadraticForm 3) v) = ⟨0, v 0, v 1, v 2⟩ :=
-  CliffordAlgebra.lift_ι_apply _ _ _
+@[deprecated (since := "2026-11-13")] alias quaternionVector := pureQuaternion
+@[deprecated (since := "2026-11-13")] alias quaternionVector_mul_self := pureQuaternion_mul_self
 
 /-- `q ↦ q₀ + q₁e₁ + q₂e₂ + q₃e₃`. -/
 def quaternionLift : Quaternion ℝ →ₗ[ℝ] EuclideanCliffordAlgebra 3 where
@@ -186,16 +171,19 @@ theorem quaternionCornerHom_quaternionCorner (q : Quaternion ℝ) :
   rw [quaternionCorner_apply, map_mul, quaternionCornerHom_quaternionCornerIdem, one_mul,
     quaternionCornerHom_quaternionLift]
 
+theorem surjective_quaternionCornerHom : Function.Surjective quaternionCornerHom :=
+  Function.RightInverse.surjective quaternionCornerHom_quaternionCorner
+
 theorem quaternionCorner_injective : Function.Injective quaternionCorner :=
   Function.LeftInverse.injective quaternionCornerHom_quaternionCorner
 
 /-- The generators against the corner, on the left. -/
 theorem ι_mul_quaternionCorner (v : Fin 3 → ℝ) (q : Quaternion ℝ) :
     ι (euclideanQuadraticForm 3) v * quaternionCorner q =
-      quaternionCorner (quaternionVector v * q) := by
+      quaternionCorner (pureQuaternion v * q) := by
   rw [quaternionCorner_apply, quaternionCorner_apply, ← mul_assoc,
     ← (commute_quaternionCornerIdem _).eq, mul_assoc, ι_three_eq, quaternionLift_apply, quaternionLift_apply]
-  simp only [quaternionVector, LinearMap.coe_mk, AddHom.coe_mk, Quaternion.re_mul,
+  simp only [pureQuaternion, LinearMap.coe_mk, AddHom.coe_mk, Quaternion.re_mul,
     Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul, add_mul, mul_add, smul_mul_assoc,
     mul_smul_comm, mul_one, gen_mul_gen_self, gen_one_mul_gen_zero, gen_two_mul_gen_zero,
     gen_two_mul_gen_one, mul_neg, smul_add, smul_neg, quaternionCornerIdem_mul_gen_zero_mul_gen_one,
@@ -205,10 +193,10 @@ theorem ι_mul_quaternionCorner (v : Fin 3 → ℝ) (q : Quaternion ℝ) :
 /-- The generators against the corner, on the right. -/
 theorem quaternionCorner_mul_ι (v : Fin 3 → ℝ) (q : Quaternion ℝ) :
     quaternionCorner q * ι (euclideanQuadraticForm 3) v =
-      quaternionCorner (q * quaternionVector v) := by
+      quaternionCorner (q * pureQuaternion v) := by
   rw [quaternionCorner_apply, quaternionCorner_apply, mul_assoc, ι_three_eq, quaternionLift_apply,
     quaternionLift_apply]
-  simp only [quaternionVector, LinearMap.coe_mk, AddHom.coe_mk, Quaternion.re_mul,
+  simp only [pureQuaternion, LinearMap.coe_mk, AddHom.coe_mk, Quaternion.re_mul,
     Quaternion.imI_mul, Quaternion.imJ_mul, Quaternion.imK_mul, add_mul, mul_add, smul_mul_assoc,
     mul_smul_comm, one_mul, gen_mul_gen_self, gen_one_mul_gen_zero, gen_two_mul_gen_zero,
     gen_two_mul_gen_one, mul_neg, smul_add, smul_neg, quaternionCornerIdem_mul_gen_zero_mul_gen_one,

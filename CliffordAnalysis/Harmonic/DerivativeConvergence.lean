@@ -174,19 +174,6 @@ theorem CliffordSmoothOn.neg {h : EuclideanPoint n → EuclideanCliffordAlgebra 
     funext y; simp [cliffordCoordinates_apply]]
   exact (show ContDiffOn ℝ ∞ _ _ from hh).neg
 
-/-- `D(−h) = −D h` where `h` is differentiable. -/
-theorem smoothDirac_neg_apply {h : EuclideanPoint n → EuclideanCliffordAlgebra n}
-    {x : EuclideanPoint n} (hd : DifferentiableAt ℝ (cliffordCoordinates h) x) :
-    smoothDirac (fun y => -h y) x = -smoothDirac h x := by
-  have hdn : DifferentiableAt ℝ (cliffordCoordinates fun y => -h y) x := by
-    rw [show cliffordCoordinates (fun y => -h y) = -cliffordCoordinates h by
-      funext y; simp [cliffordCoordinates_apply]]
-    exact hd.neg
-  have h0 := smoothDirac_add_apply hd hdn
-  simp only [add_neg_cancel] at h0
-  rw [eq_neg_iff_add_eq_zero, add_comm, ← h0]
-  simp [smoothDirac, smoothPartial_const]
-
 /-- `D` of a finite sum of `C¹` functions on an open set is the sum of the `D`s there. -/
 theorem smoothDirac_finset_sum_apply {ι : Type*} (t : Finset ι)
     {F : ι → EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (EuclideanPoint n)}

@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Polynomial.FischerScalarPart
 public import Mathlib.LinearAlgebra.Dual.Lemmas
-public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-!
 # `Cl_{0,n}` as an `H*`-algebra

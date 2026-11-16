@@ -75,8 +75,8 @@ instance scalarHomogeneousModuleFinite (n d : ℕ) :
 
 /-- Stars and bars: the degree-`d` scalar homogeneous space has dimension `C(n+d-1, d)`. -/
 theorem finrank_scalarHomogeneous_closedForm (n d : ℕ) :
-    Module.finrank ℝ (ScalarHomogeneousPolynomial n d) = (n + d - 1).choose d := by
-  rw [finrank_scalarHomogeneous, natCard_homogeneousExponent]
+    Module.finrank ℝ (ScalarHomogeneousPolynomial n d) = (n + d - 1).choose d :=
+  ClassicalAnalysis.finrank_homogeneousSubmodule n d
 
 /-! ### The harmonic pieces are finite-dimensional -/
 
@@ -102,7 +102,7 @@ instance scalarHarmonicModuleFree (n d : ℕ) :
 /-- The squared radius is homogeneous of degree two. -/
 theorem scalarRadiusSquared_isHomogeneous (n : ℕ) :
     (scalarRadiusSquared n).IsHomogeneous 2 :=
-  MvPolynomial.IsHomogeneous.sum _ _ _ fun i _ => MvPolynomial.isHomogeneous_X_pow i 2
+  ClassicalAnalysis.isHomogeneous_polyRadiusSq
 
 /-- A harmonic coefficient of degree `d - 2j`, multiplied by `|x|^{2j}`, is homogeneous of
 degree `d`. -/
@@ -244,14 +244,11 @@ theorem finrank_scalarHomogeneous_add_two
     Module.finrank ℝ (ScalarHomogeneousPolynomial n (d + 2)) =
       Module.finrank ℝ (ScalarHomogeneousPolynomial n d) +
         Module.finrank ℝ ↥(scalarHarmonicSubmodule n (d + 2)) := by
-  rw [finrank_scalarHomogeneous_eq_sum_harmonic hn (d + 2),
-    finrank_scalarHomogeneous_eq_sum_harmonic hn d,
-    show (d + 2) / 2 + 1 = (d / 2 + 1) + 1 by omega,
-    Finset.sum_range_succ'
-      (fun j => Module.finrank ℝ ↥(scalarHarmonicSubmodule n (d + 2 - 2 * j))) (d / 2 + 1)]
-  congr 1
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [show d + 2 - 2 * (j + 1) = d - 2 * j by omega]
+  have h := ClassicalAnalysis.finrank_harmonicSubmodule_add_two (𝕜 := ℝ) hn d
+  change Module.finrank ℝ (MvPolynomial.homogeneousSubmodule (Fin n) ℝ (d + 2)) =
+    Module.finrank ℝ (MvPolynomial.homogeneousSubmodule (Fin n) ℝ d) +
+      Module.finrank ℝ (ClassicalAnalysis.harmonicSubmodule ℝ n (d + 2))
+  omega
 
 /-- The harmonic dimension as a difference of two homogeneous dimensions. -/
 theorem finrank_scalarHarmonic_eq_sub

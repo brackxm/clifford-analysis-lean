@@ -200,7 +200,7 @@ theorem ckSphericalCauchyRiemann_eq_sum (F : CKPolynomial n) :
       rfl
     rw [ckSphericalCauchyRiemann, ckDirac_tmul, hX, ckEuler_tmul, Finset.sum_sub_distrib,
       Finset.sum_comm (f := fun j i => CKPolynomial.tmul (e i * (e j * a))
-        (X (some i) * pderiv (some j) q)), sum_sum_eq_sum_diag_add_sum_Ioi]
+        (X (some i) * pderiv (some j) q)), ClassicalAnalysis.sum_sum_eq_sum_diag_add_sum_Ioi]
     simp only [hdiag, Finset.sum_neg_distrib]
     rw [Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl (hoff i)]
     simp only [ckPartialDerivative_tmul, ckCoordinateMultiplication_tmul, smul_sub,

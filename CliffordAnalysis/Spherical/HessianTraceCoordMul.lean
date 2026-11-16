@@ -77,7 +77,8 @@ theorem hessianTrace_eq_sum_coordDeriv {ψ : EuclideanPoint m → ℝ} (hψ : Co
   exact congrFun (iteratedFDeriv_two_apply_const_eq hψ _) y
 
 /-- `∂_k ∑_i f_i = ∑_i ∂_k f_i`. -/
-theorem coordDeriv_sum {f : Fin m → EuclideanPoint m → ℝ} (hf : ∀ i, ContDiff ℝ ∞ (f i))
+theorem coordDeriv_sum {ι : Type*} [Fintype ι] {f : ι → EuclideanPoint m → ℝ}
+    (hf : ∀ i, ContDiff ℝ ∞ (f i))
     (k : Fin m) : coordDeriv k (fun y => ∑ i, f i y) = fun y => ∑ i, coordDeriv k (f i) y := by
   funext y
   rw [coordDeriv, fderiv_fun_sum fun i _ => ((hf i).differentiable (by simp)) y,

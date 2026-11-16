@@ -1,8 +1,8 @@
 name: Build release
-run-name: Build release 0.2.0
+run-name: Build release 0.2.1
 
 # Manual only: Actions → "Build release" → Run workflow, with "Use workflow from" set to the tag
-# v0.2.0.  Builds this release's sources as deposited on Zenodo; each release tag carries
+# v0.2.1.  Builds this release's sources as deposited on Zenodo; each release tag carries
 # its own version of this file.
 on:
   workflow_dispatch:

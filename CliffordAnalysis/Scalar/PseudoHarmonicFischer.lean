@@ -7,9 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Scalar.FischerTheorem
-public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.RingTheory.Flat.Basic
-public import Mathlib.Tactic.LinearCombination
 
 /-!
 # The pseudo-harmonic decomposition and the pseudo-Dirac operator

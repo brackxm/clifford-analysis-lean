@@ -117,6 +117,16 @@ theorem cauchyTransform_smul_class (c : ℝ) (f : CliffordSphereL2 n) (z : Eucli
   filter_upwards [sphereL2Clifford_smul c f] with η h
   rw [h, mul_smul_comm]
 
+/-- `C[−f] = −C[f]`. -/
+theorem cauchyTransform_neg (f : CliffordSphereL2 n) (z : EuclideanPoint n) :
+    cauchyTransform n (-f) z = -cauchyTransform n f z := by
+  rw [← neg_one_smul ℝ f, cauchyTransform_smul_class, neg_one_smul]
+
+/-- A point of the open ball is off the sphere. -/
+theorem euclideanNormSq_ne_one_of_lt {x : EuclideanPoint n} (hx : euclideanNorm x < 1) :
+    euclideanNormSq x ≠ 1 := by
+  rw [← sq_euclideanNorm]; nlinarith [euclideanNorm_nonneg x]
+
 /-- **`C` is additive off the sphere.** -/
 theorem cauchyTransform_add (hn : 1 ≤ n) (f g : CliffordSphereL2 n) {z : EuclideanPoint n}
     (hz : euclideanNormSq z ≠ 1) :
@@ -229,8 +239,7 @@ theorem harmonicExtension_interior (hn : 3 ≤ n) (f : CliffordSphereL2 n) {x : 
         ((sphereMeasure n).real Set.univ * euclideanNorm (𝔢 ζ - x) ^ n)⁻¹ •
           (1 - ιₙ x * ιₙ x + (2 : ℝ) • (ιₙ x * ιₙ (𝔢 ζ))) * sphereL2Clifford f ζ) := by
   have hσ := (sphereMeasure_real_univ_pos (by omega : 0 < n)).ne'
-  have hx1 : euclideanNormSq x ≠ 1 := by
-    rw [← sq_euclideanNorm]; nlinarith [euclideanNorm_nonneg x]
+  have hx1 := euclideanNormSq_ne_one_of_lt hx
   have hP := fun g => cauchyTransform_sphereCauchyPlus hn g hx
   simp only [sphereCauchyPlus_eq_hardyProjection] at hP
   rw [hP, hP]

@@ -356,13 +356,6 @@ theorem planeEvalAt_planeVariable (v : Fin 2 → ℝ) :
   simp [planeEvalAt, planeVariable, CliffordPolynomial.ofMvPolynomial, CliffordPolynomial.tmul,
     Algebra.algebraMap_eq_smul_one]
 
-/-- `(e₁e₂)² = −1`. -/
-theorem planeBivector_mul_self : 𝐞 0 * 𝐞 1 * (𝐞 0 * 𝐞 1) = -1 := by
-  have h10 : 𝐞 1 * 𝐞 0 = -(𝐞 0 * 𝐞 1) :=
-    eq_neg_of_add_eq_zero_left (euclideanCliffordGenerator_anticommute (by decide))
-  rw [mul_assoc, ← mul_assoc (𝐞 1), h10, neg_mul, mul_neg, ← mul_assoc, ← mul_assoc,
-    euclideanCliffordGenerator_sq, neg_one_mul, neg_mul, euclideanCliffordGenerator_sq, neg_neg]
-
 /-- Multiplication of `a + b e₁e₂` and `c + d e₁e₂`, the complex numbers inside `Cl_{0,2}`. -/
 theorem planeComplex_mul (a b c d : ℝ) :
     (algebraMap ℝ (EuclideanCliffordAlgebra 2) a + b • (𝐞 0 * 𝐞 1)) *

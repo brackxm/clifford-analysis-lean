@@ -50,6 +50,13 @@ theorem mem_euclideanGrade_iff {p : ℕ} (x : EuclideanCliffordAlgebra n) :
   exact ⟨fun h s hs => h (Finsupp.mem_support_iff.mpr hs), fun h s hs =>
     h s (Finsupp.mem_support_iff.mp hs)⟩
 
+/-- The coordinate `e_A` of a `p`-vector vanishes unless `|A| = p`. -/
+theorem repr_eq_zero_of_mem_euclideanGrade {a : EuclideanCliffordAlgebra n} {p : ℕ}
+    (ha : a ∈ euclideanGrade n p) {A : Finset (Fin n)} (hA : A.card ≠ p) :
+    (euclideanCliffordBasis n).repr a A = 0 := by
+  by_contra h
+  exact hA ((mem_euclideanGrade_iff a).1 ha A h)
+
 /-- The monomial `e_A` is a `#A`-vector. -/
 theorem euclideanCliffordMonomial_mem_euclideanGrade (s : Finset (Fin n)) :
     euclideanCliffordMonomial n s ∈ euclideanGrade n s.card := by

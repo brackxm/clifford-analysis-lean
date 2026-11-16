@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.FunkHecke
-public import ClassicalAnalysis.Gegenbauer.GeneratingFunction
 public import ClassicalAnalysis.Gegenbauer.Rodrigues
 
 /-!

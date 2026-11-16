@@ -885,7 +885,7 @@ def scaledHermiteLp (k : ℕ) : Lp ℂ 2 (volume : Measure ℝ) :=
 theorem fourier_scaledHermiteLp (k : ℕ) :
     𝓕 (scaledHermiteLp k) = (-I) ^ k • scaledHermiteLp k := by
   refine Lp.ext ?_
-  have h := coeFn_fourier_toLp_ae_eq (integrable_scaledHermite k).ofReal
+  have h := coeFn_fourier_toLp_ae_eq (F := ℂ) (integrable_scaledHermite k).ofReal
     (memLp_scaledHermite k).ofReal
   refine h.trans ?_
   filter_upwards [Lp.coeFn_smul ((-I) ^ k) (scaledHermiteLp k),
