@@ -134,6 +134,8 @@ public import Comparator.Challenge.Fischer1918Differentiationsprozesse
 public import Comparator.Challenge.BrackxEtAl1989HarmonicMonogenicDecomposition
 public import Comparator.Challenge.BrackxEtAl2010FischerDecompositions
 public import Comparator.Challenge.BrackxEtAl2010CliffordFourierKernel
+public import Comparator.Challenge.BrackxEtAl2010CylindricalFourier
+public import Comparator.Challenge.BrackxEtAl2008CylindricalFourierSpectrum
 public import Comparator.Challenge.Delanghe2007RieszSystem
 public import Comparator.Challenge.BrackxEtAl2002ConjugateHarmonic
 public import Comparator.Challenge.MalonekRen2002Almansi
@@ -149,6 +151,10 @@ public import Comparator.Challenge.BrackxEtAl2005HilbertConjugateHarmonic
 public import Comparator.Challenge.BrackxEtAl2005GeneralizedHilbertTransforms
 public import Comparator.Challenge.BrackxEtAl2006Generalized2DHilbertTransforms
 public import Comparator.Challenge.BrackxEtAl2007HilbertRadon
+public import Comparator.Challenge.BrackxEtAl2007MetricHilbertTransform
+public import Comparator.Challenge.BrackxEtAl2009DiscreteFunctionTheory
+public import Comparator.Challenge.BrackxEtAl2009DiscreteOverview
+public import Comparator.Challenge.BrackxEtAl2008MonogenicProjections
 public import Comparator.Challenge.BrackxEtAl2005CliffordFourierTransform
 public import Comparator.Challenge.BrackxEtAl2005DifferentialForms
 public import Comparator.Challenge.BrackxEtAl2006TwoDimensionalCliffordFourier
@@ -156,6 +162,9 @@ public import Comparator.Challenge.BrackxEtAl2006CliffordHermiteMonogenicOperato
 public import Comparator.Challenge.BrackxEtAl2006CliffordHermitePolynomialFramework
 public import Comparator.Challenge.BrackxEtAl2003HermiteTransform
 public import Comparator.Challenge.BrackxEtAlQuaternionHermiteTransform
+public import Comparator.Challenge.Brackx1978SeminormedDifferentiability
+public import Comparator.Challenge.BrackxEtAl2006NewHilbertTransformSphere
+public import Comparator.Challenge.BrackxDeSchepper2008HilbertTransformHypersurface
 
 /-!
 # The comparator challenge: the paper's headline theorems, stated
@@ -1039,6 +1048,11 @@ theorem smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_smoothAxialMul_polynomi
         (smoothCKLaplacian^[k + m] (smoothAxialMul (2 * m + 1) a b ((cliffordPolynomialRealize (2 * m + 1)) P)))
         (axialDomain (2 * m + 1) U) := sorry
 
+-- Elaborated in `Axial/FueterSceHolomorphic.lean`, this found `NormedCommRing ℂ` through
+-- `NormedField.toNormedCommRing`; this file's imports would find `CommCStarAlgebra ℂ`'s.
+section
+attribute [local instance high] NormedField.toNormedCommRing
+
 theorem smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_holomorphic
     (m : ℕ)
     {f : ℂ → ℂ}
@@ -1048,6 +1062,8 @@ theorem smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_holomorphic
     (hint : ∀ z ∈ D, f ((starRingEnd ℂ) z) = (starRingEnd ℂ) (f z)) :
     SmoothCKMonogenicOnNhd (smoothCKLaplacian^[m] (smoothAxial (2 * m + 1) (holA f) (holB f)))
         (axialDomain (2 * m + 1) (holDomain D)) := sorry
+
+end
 
 theorem cliffordOfFun_injective
     {n : ℕ}

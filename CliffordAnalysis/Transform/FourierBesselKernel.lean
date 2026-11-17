@@ -34,6 +34,14 @@ is, through the Bessel profile `Φ_μ(u) = Γ(μ + 1) Λ_μ(u)` (`ClassicalAnaly
   `x ∧ ξ = x ξ + ⟨x, ξ⟩`.
 * `fourierBesselKernelR_neg_right`, `fourierBesselKernelR_neg_left` — `J(x ∧ (−ξ)) = J(ξ ∧ x)` is
   `Φ_ν − Φ_{ν+1}/(m − 1) (x ∧ ξ)`, and `J((−x) ∧ ξ) = J(x ∧ (−ξ))`.
+* `besselWedgeKernelR` — the kernel `K_ν(x ∧ ξ) = Φ_ν(|x ∧ ξ|²) + Φ_{ν+1}(|x ∧ ξ|²)/(2(ν + 1)) (x ∧ ξ)`
+  of any order `ν`; `J` is `K_{(m−3)/2}` (`fourierBesselKernelR_eq_besselWedgeKernelR`), the
+  cylindrical kernel `e^{x ∧ ξ}` of `Transform/CylindricalFourierKernel.lean` is `K_{−1/2}`;
+  `hasTemperateGrowth_besselWedgeKernel`, `fderiv_besselWedgeKernel` — for `ν ≥ −1/2` it is smooth
+  with polynomially bounded derivatives, its derivative `besselWedgeKernelDerivR`;
+  `sum_besselWedgeKernelDerivR_mul_euclideanVec`, `sum_euclideanVec_mul_besselWedgeKernelDerivR` —
+  its Dirac operators, `ξ K_ν(x ∧ (−ξ))` and `K_ν(x ∧ (−ξ)) x` up to
+  `((m − 1)/(2(ν + 1)) − 1) Φ_{ν+1}` times `ξ`, resp. `x`, a term that vanishes for `ν = (m − 3)/2`.
 * `hasTemperateGrowth_fourierBesselKernel` — `m ≥ 2`: the kernel is smooth on `E × E` with
   polynomially bounded derivatives.
 * `fderiv_fourierBesselKernel` — its derivative, `fourierBesselKernelDerivR`.
@@ -322,40 +330,11 @@ theorem fourierBesselKernel_eq (p : E × E) :
   rw [fourierBesselKernel, fourierBesselKernelR, map_add, map_smul, map_smul,
       euclideanWedgeCL_apply]
 
-/-- **The kernel has temperate growth** on `E × E`, `m ≥ 2`. -/
-theorem hasTemperateGrowth_fourierBesselKernel (hm : 2 ≤ m) :
-    (fourierBesselKernel m).HasTemperateGrowth := by
-  have hν := fourierBesselIndex_ge hm
-  have h0 := hasTemperateGrowth_besselProfile_comp hν hasTemperateGrowth_wedgeNormSq
-    (fun p : E × E => wedgeNormSq_nonneg p.1 p.2)
-  have h1 := hasTemperateGrowth_besselProfile_comp (μ := fourierBesselIndex m + 1) (by linarith)
-    hasTemperateGrowth_wedgeNormSq (fun p : E × E => wedgeNormSq_nonneg p.1 p.2)
-  have hW := hasTemperateGrowth_bilinear_prod (euclideanWedgeCL m)
-  have h := (h0.smul (Function.HasTemperateGrowth.const (cliffordC m 1))).add
-    ((h1.mul (Function.HasTemperateGrowth.const ((m : ℝ) - 1)⁻¹)).smul hW)
-  convert h using 1
-  funext p
-  rw [fourierBesselKernel_eq]
-  simp only [Pi.add_apply, Pi.smul_apply', Pi.mul_apply, div_eq_mul_inv]
-
-/-! ## The derivative of the kernel -/
+/-! ## The derivative of `|x ∧ ξ|²` -/
 
 /-- The derivative of `|x ∧ ξ|²` in the direction `(a, b)`. -/
 def wedgeNormSqDeriv (x ξ a b : E) : ℝ :=
   2 * ⟪x, a⟫ * ‖ξ‖ ^ 2 + 2 * ‖x‖ ^ 2 * ⟪ξ, b⟫ - 2 * ⟪x, ξ⟫ * (⟪a, ξ⟫ + ⟪x, b⟫)
-
-/-- **The derivative of the kernel** at `(x, ξ)` in the direction `(a, b)`, in `ℝ_{0,m}`:
-`Φ_ν′ D + (Φ_{ν+1}′ D/(m − 1)) (x ∧ ξ) + Φ_{ν+1}/(m − 1) (a ∧ ξ + x ∧ b)`, `D` the derivative of
-`|x ∧ ξ|²`. -/
-def fourierBesselKernelDerivR (x ξ a b : E) : EuclideanCliffordAlgebra m :=
-  (-(besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x ξ)) /
-      (4 * (fourierBesselIndex m + 1)) * wedgeNormSqDeriv x ξ a b) •
-      (1 : EuclideanCliffordAlgebra m) +
-    (-(besselProfile (fourierBesselIndex m + 1 + 1) (wedgeNormSq x ξ)) /
-        (4 * (fourierBesselIndex m + 1 + 1)) *
-        wedgeNormSqDeriv x ξ a b / ((m : ℝ) - 1)) • euclideanWedge x ξ +
-    (besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x ξ) / ((m : ℝ) - 1)) •
-        (euclideanWedge a ξ + euclideanWedge x b)
 
 theorem hasDerivAt_wedgeNormSq_line (x ξ a b : E) :
     HasDerivAt (fun t : ℝ => wedgeNormSq (x + t • a) (ξ + t • b)) (wedgeNormSqDeriv x ξ a b) 0 := by
@@ -367,55 +346,6 @@ theorem hasDerivAt_wedgeNormSq_line (x ξ a b : E) :
   refine h.congr_deriv ?_
   simp only [wedgeNormSqDeriv, Nat.cast_ofNat, zero_smul, add_zero]
   ring
-
-theorem hasDerivAt_fourierBesselKernel_line (hm : 2 ≤ m) (x ξ a b : E) :
-    HasDerivAt (fun t : ℝ => fourierBesselKernel m (x + t • a, ξ + t • b))
-      (cliffordC m (fourierBesselKernelDerivR x ξ a b)) 0 := by
-  have hν : -1 < fourierBesselIndex m := by have := fourierBesselIndex_ge hm; linarith
-  have hq := hasDerivAt_wedgeNormSq_line x ξ a b
-  have hq0 : wedgeNormSq (x + (0 : ℝ) • a) (ξ + (0 : ℝ) • b) = wedgeNormSq x ξ := by simp
-  have h0 := ((hasDerivAt_besselProfile hν (wedgeNormSq x ξ)).comp_of_eq (0 : ℝ) hq
-      hq0.symm).smul_const
-    (cliffordC m 1)
-  have h1 := ((hasDerivAt_besselProfile (μ := fourierBesselIndex m + 1) (by linarith)
-      (wedgeNormSq x ξ)).comp_of_eq
-    (0 : ℝ) hq hq0.symm).div_const ((m : ℝ) - 1)
-  have hx : HasDerivAt (fun t : ℝ => x + t • a) a 0 := by
-    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const a).const_add x
-  have hξ : HasDerivAt (fun t : ℝ => ξ + t • b) b 0 := by
-    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const b).const_add ξ
-  have hW : HasDerivAt (fun t : ℝ => euclideanWedgeCL m (x + t • a) (ξ + t • b))
-      (euclideanWedgeCL m x b + euclideanWedgeCL m a ξ) 0 := by
-    have := (euclideanWedgeCL m).hasDerivAt_of_bilinear (fun _ => hx) (fun _ => hξ)
-    simpa using this
-  have h := h0.add (h1.smul hW)
-  have he : (fun t : ℝ => fourierBesselKernel m (x + t • a, ξ + t • b)) = fun t =>
-      besselProfile (fourierBesselIndex m) (wedgeNormSq (x + t • a) (ξ + t • b)) • cliffordC m 1 +
-        (besselProfile (fourierBesselIndex m + 1) (wedgeNormSq (x + t • a) (ξ + t • b)) /
-            ((m : ℝ) - 1)) •
-          euclideanWedgeCL m (x + t • a) (ξ + t • b) := by
-    funext t; rw [fourierBesselKernel_eq]
-  rw [he]
-  refine h.congr_deriv ?_
-  simp only [fourierBesselKernelDerivR, map_add, map_smul, euclideanWedgeCL_apply,
-    zero_smul, add_zero, Function.comp_apply]
-  abel_nf
-
-/-- **The derivative of the kernel**: `DJ(x, ξ)(a, b)` is `fourierBesselKernelDerivR`. -/
-theorem fderiv_fourierBesselKernel (hm : 2 ≤ m) (p v : E × E) :
-    fderiv ℝ (fourierBesselKernel m) p v =
-      cliffordC m (fourierBesselKernelDerivR p.1 p.2 v.1 v.2) := by
-  have hK := (hasTemperateGrowth_fourierBesselKernel hm).1.differentiable (by simp)
-  have hℓ : HasDerivAt (fun t : ℝ => p + t • v) v 0 := by
-    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add p
-  have h1 := (hK (p + (0 : ℝ) • v)).hasFDerivAt.comp_hasDerivAt (0 : ℝ) hℓ
-  have h2 := hasDerivAt_fourierBesselKernel_line hm p.1 p.2 v.1 v.2
-  simp only [zero_smul, add_zero] at h1
-  refine h1.unique ?_
-  convert h2 using 1
-  funext t
-  rfl
-/-! ## The Dirac operators of the kernel -/
 
 /-- `∑ⱼ D_{eⱼ}|x ∧ ξ|² eⱼ = 2|ξ|² x − 2⟨x, ξ⟩ ξ`. -/
 theorem sum_wedgeNormSqDeriv_left_smul (x ξ : E) :
@@ -458,6 +388,235 @@ theorem euclideanWedge_zero_right (x : E) : euclideanWedge x 0 = 0 := by
 theorem euclideanWedge_zero_left (ξ : E) : euclideanWedge 0 ξ = 0 := by
   simpa using euclideanWedge_smul_left 0 ξ ξ
 
+/-! ## The Bessel–wedge kernel of order `ν` -/
+
+/-- **The Bessel–wedge kernel of order `ν`**,
+`K_ν(x ∧ ξ) = Φ_ν(|x ∧ ξ|²) + Φ_{ν+1}(|x ∧ ξ|²)/(2(ν + 1)) (x ∧ ξ)`, in `ℝ_{0,m}`: the
+Fourier–Bessel kernel is `ν = (m − 3)/2` (`fourierBesselKernelR_eq_besselWedgeKernelR`), the
+cylindrical Fourier kernel `e^{x ∧ ξ}` is `ν = −1/2` (`Transform/CylindricalFourierKernel.lean`). -/
+def besselWedgeKernelR (ν : ℝ) (x ξ : EuclideanSpace ℝ (Fin m)) : EuclideanCliffordAlgebra m :=
+  besselProfile ν (wedgeNormSq x ξ) • (1 : EuclideanCliffordAlgebra m) +
+    (besselProfile (ν + 1) (wedgeNormSq x ξ) / (2 * (ν + 1))) • euclideanWedge x ξ
+
+/-- `K_ν(x ∧ (−ξ)) = Φ_ν − Φ_{ν+1}/(2(ν + 1)) (x ∧ ξ)`. -/
+theorem besselWedgeKernelR_neg_right (ν : ℝ) (x ξ : E) :
+    besselWedgeKernelR ν x (-ξ) =
+      besselProfile ν (wedgeNormSq x ξ) • (1 : EuclideanCliffordAlgebra m) -
+        (besselProfile (ν + 1) (wedgeNormSq x ξ) / (2 * (ν + 1))) • euclideanWedge x ξ := by
+  rw [besselWedgeKernelR, wedgeNormSq_neg_right, euclideanWedge_neg_right, smul_neg,
+    ← sub_eq_add_neg]
+
+/-- `K_ν(x ∧ ξ)` in `ℂ_m`. -/
+theorem cliffordC_besselWedgeKernelR (ν : ℝ) (x ξ : E) :
+    cliffordC m (besselWedgeKernelR ν x ξ) =
+      besselProfile ν (wedgeNormSq x ξ) • cliffordC m 1 +
+        (besselProfile (ν + 1) (wedgeNormSq x ξ) / (2 * (ν + 1))) • euclideanWedgeCL m x ξ := by
+  rw [besselWedgeKernelR, map_add, map_smul, map_smul, euclideanWedgeCL_apply]
+
+/-- **The kernel of order `ν ≥ −1/2` has temperate growth** on `E × E`. -/
+theorem hasTemperateGrowth_besselWedgeKernel {ν : ℝ} (hν : -1 / 2 ≤ ν) :
+    (fun p : E × E => cliffordC m (besselWedgeKernelR ν p.1 p.2)).HasTemperateGrowth := by
+  have h0 := hasTemperateGrowth_besselProfile_comp hν hasTemperateGrowth_wedgeNormSq
+    (fun p : E × E => wedgeNormSq_nonneg p.1 p.2)
+  have h1 := hasTemperateGrowth_besselProfile_comp (μ := ν + 1) (by linarith)
+    hasTemperateGrowth_wedgeNormSq (fun p : E × E => wedgeNormSq_nonneg p.1 p.2)
+  have h := (h0.smul (Function.HasTemperateGrowth.const (cliffordC m 1))).add
+    ((h1.mul (Function.HasTemperateGrowth.const (2 * (ν + 1))⁻¹)).smul
+      (hasTemperateGrowth_bilinear_prod (euclideanWedgeCL m)))
+  convert h using 1
+  funext p
+  rw [cliffordC_besselWedgeKernelR]
+  simp only [Pi.add_apply, Pi.smul_apply', Pi.mul_apply, div_eq_mul_inv]
+
+/-- **The derivative of the kernel of order `ν`** at `(x, ξ)` in the direction `(a, b)`, in
+`ℝ_{0,m}`: `Φ_ν′ D + (Φ_{ν+1}′ D/(2(ν + 1))) (x ∧ ξ) + Φ_{ν+1}/(2(ν + 1)) (a ∧ ξ + x ∧ b)`, `D`
+the derivative of `|x ∧ ξ|²` and `Φ_μ′ = −Φ_{μ+1}/(4(μ + 1))`. -/
+def besselWedgeKernelDerivR (ν : ℝ) (x ξ a b : E) : EuclideanCliffordAlgebra m :=
+  (-(besselProfile (ν + 1) (wedgeNormSq x ξ)) / (4 * (ν + 1)) * wedgeNormSqDeriv x ξ a b) •
+      (1 : EuclideanCliffordAlgebra m) +
+    (-(besselProfile (ν + 1 + 1) (wedgeNormSq x ξ)) / (4 * (ν + 1 + 1)) *
+        wedgeNormSqDeriv x ξ a b / (2 * (ν + 1))) • euclideanWedge x ξ +
+    (besselProfile (ν + 1) (wedgeNormSq x ξ) / (2 * (ν + 1))) •
+        (euclideanWedge a ξ + euclideanWedge x b)
+
+theorem hasDerivAt_besselWedgeKernel_line {ν : ℝ} (hν : -1 < ν) (x ξ a b : E) :
+    HasDerivAt (fun t : ℝ => cliffordC m (besselWedgeKernelR ν (x + t • a) (ξ + t • b)))
+      (cliffordC m (besselWedgeKernelDerivR ν x ξ a b)) 0 := by
+  have hq := hasDerivAt_wedgeNormSq_line x ξ a b
+  have hq0 : wedgeNormSq (x + (0 : ℝ) • a) (ξ + (0 : ℝ) • b) = wedgeNormSq x ξ := by simp
+  have h0 := ((hasDerivAt_besselProfile hν (wedgeNormSq x ξ)).comp_of_eq (0 : ℝ) hq
+      hq0.symm).smul_const (cliffordC m 1)
+  have h1 := ((hasDerivAt_besselProfile (μ := ν + 1) (by linarith)
+      (wedgeNormSq x ξ)).comp_of_eq (0 : ℝ) hq hq0.symm).div_const (2 * (ν + 1))
+  have hx : HasDerivAt (fun t : ℝ => x + t • a) a 0 := by
+    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const a).const_add x
+  have hξ : HasDerivAt (fun t : ℝ => ξ + t • b) b 0 := by
+    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const b).const_add ξ
+  have hW : HasDerivAt (fun t : ℝ => euclideanWedgeCL m (x + t • a) (ξ + t • b))
+      (euclideanWedgeCL m x b + euclideanWedgeCL m a ξ) 0 := by
+    simpa using (euclideanWedgeCL m).hasDerivAt_of_bilinear (fun _ => hx) (fun _ => hξ)
+  simp_rw [cliffordC_besselWedgeKernelR]
+  refine (h0.add (h1.smul hW)).congr_deriv ?_
+  simp only [besselWedgeKernelDerivR, map_add, map_smul, euclideanWedgeCL_apply,
+    zero_smul, add_zero, Function.comp_apply]
+  abel_nf
+
+/-- **The derivative of the kernel of order `ν ≥ −1/2`**: `DK_ν(x, ξ)(a, b)` is
+`besselWedgeKernelDerivR`. -/
+theorem fderiv_besselWedgeKernel {ν : ℝ} (hν : -1 / 2 ≤ ν) (p v : E × E) :
+    fderiv ℝ (fun p : E × E => cliffordC m (besselWedgeKernelR ν p.1 p.2)) p v =
+      cliffordC m (besselWedgeKernelDerivR ν p.1 p.2 v.1 v.2) := by
+  have hK := (hasTemperateGrowth_besselWedgeKernel (m := m) hν).1.differentiable (by simp)
+  have hℓ : HasDerivAt (fun t : ℝ => p + t • v) v 0 := by
+    simpa using ((hasDerivAt_id (0 : ℝ)).smul_const v).const_add p
+  have h1 := (hK (p + (0 : ℝ) • v)).hasFDerivAt.comp_hasDerivAt (0 : ℝ) hℓ
+  simp only [zero_smul, add_zero] at h1
+  exact h1.unique (hasDerivAt_besselWedgeKernel_line (by linarith) p.1 p.2 v.1 v.2)
+
+/-- `−Φ_{ν+2}(q)/(4(ν + 2)) · 2q/(2(ν + 1)) + Φ_{ν+1}(q) = Φ_ν(q)`. -/
+theorem besselProfile_wedge_recurrence {ν : ℝ} (hν : -1 < ν) (q : ℝ) :
+    -(besselProfile (ν + 1 + 1) q) / (4 * (ν + 1 + 1)) * (2 * q) / (2 * (ν + 1)) +
+        besselProfile (ν + 1) q = besselProfile ν q := by
+  have h := besselProfile_recurrence hν q
+  rw [show ν + 2 = ν + 1 + 1 by ring] at h
+  rw [← h]
+  have h1 : ν + 1 ≠ 0 := by linarith
+  have h2 : ν + 1 + 1 ≠ 0 := by linarith
+  field_simp
+  ring
+
+/-- **The right Dirac operator of the kernel of order `ν` in `x`**:
+`∑ⱼ ∂_{xⱼ}K_ν(x ∧ ξ) eⱼ = ξ K_ν(x ∧ (−ξ)) + ((m − 1)/(2(ν + 1)) − 1) Φ_{ν+1}(|x ∧ ξ|²) ξ`. -/
+theorem sum_besselWedgeKernelDerivR_mul_euclideanVec {ν : ℝ} (hν : -1 < ν) (x ξ : E) :
+    ∑ j, besselWedgeKernelDerivR ν x ξ (EuclideanSpace.single j (1 : ℝ)) 0 *
+        euclideanVec (EuclideanSpace.single j (1 : ℝ)) =
+      euclideanVec ξ * besselWedgeKernelR ν x (-ξ) +
+        ((((m : ℝ) - 1) / (2 * (ν + 1)) - 1) * besselProfile (ν + 1) (wedgeNormSq x ξ)) •
+          euclideanVec ξ := by
+  have hD : ∀ j, besselWedgeKernelDerivR ν x ξ (EuclideanSpace.single j (1 : ℝ)) 0 *
+        euclideanVec (EuclideanSpace.single j (1 : ℝ)) =
+      (-(besselProfile (ν + 1) (wedgeNormSq x ξ)) / (4 * (ν + 1))) •
+          (wedgeNormSqDeriv x ξ (EuclideanSpace.single j (1 : ℝ)) 0 •
+            euclideanVec (EuclideanSpace.single j (1 : ℝ))) +
+        (-(besselProfile (ν + 1 + 1) (wedgeNormSq x ξ)) / (4 * (ν + 1 + 1)) /
+            (2 * (ν + 1))) • (euclideanWedge x ξ *
+                (wedgeNormSqDeriv x ξ (EuclideanSpace.single j (1 : ℝ)) 0 •
+              euclideanVec (EuclideanSpace.single j (1 : ℝ)))) +
+          (besselProfile (ν + 1) (wedgeNormSq x ξ) / (2 * (ν + 1))) •
+            (euclideanWedge (EuclideanSpace.single j (1 : ℝ)) ξ *
+              euclideanVec (EuclideanSpace.single j (1 : ℝ))) := fun j => by
+    simp only [besselWedgeKernelDerivR, euclideanWedge_zero_right, add_zero, add_mul,
+      smul_mul_assoc, one_mul, mul_smul_comm, smul_smul]
+    congr 2; ring_nf
+  simp_rw [hD, Finset.sum_add_distrib, ← Finset.smul_sum, ← Finset.mul_sum]
+  rw [sum_wedgeNormSqDeriv_left_smul, sum_euclideanWedge_single_mul_euclideanVec_single,
+      besselWedgeKernelR_neg_right]
+  simp only [mul_sub, mul_smul_comm, mul_one, euclideanVec_mul_euclideanWedge_right,
+    euclideanWedge_mul_euclideanVec_right, euclideanWedge_mul_euclideanVec_left]
+  have hrec := besselProfile_wedge_recurrence hν (wedgeNormSq x ξ)
+  have hν1 : ν + 1 ≠ 0 := by linarith
+  have h2 : -(besselProfile (ν + 1) (wedgeNormSq x ξ)) / (4 * (ν + 1)) * 2 =
+      -(besselProfile (ν + 1) (wedgeNormSq x ξ) / (2 * (ν + 1))) := by field_simp; ring
+  have h3 : besselProfile (ν + 1) (wedgeNormSq x ξ) / (2 * (ν + 1)) * ((m : ℝ) - 1) =
+      besselProfile (ν + 1) (wedgeNormSq x ξ) +
+        (((m : ℝ) - 1) / (2 * (ν + 1)) - 1) * besselProfile (ν + 1) (wedgeNormSq x ξ) := by
+    ring
+  rw [← hrec]
+  simp only [wedgeNormSq] at h2 h3 ⊢
+  linear_combination (norm := module) h2 • (‖ξ‖ ^ 2 • euclideanVec x - ⟪x, ξ⟫ • euclideanVec ξ) +
+      h3 • euclideanVec ξ
+
+/-- **The left Dirac operator of the kernel of order `ν` in `ξ`**:
+`∑ⱼ eⱼ ∂_{ξⱼ}K_ν(x ∧ η) = K_ν(x ∧ (−η)) x + ((m − 1)/(2(ν + 1)) − 1) Φ_{ν+1}(|x ∧ η|²) x`. -/
+theorem sum_euclideanVec_mul_besselWedgeKernelDerivR {ν : ℝ} (hν : -1 < ν) (x η : E) :
+    ∑ j, euclideanVec (EuclideanSpace.single j (1 : ℝ)) *
+        besselWedgeKernelDerivR ν x η 0 (EuclideanSpace.single j (1 : ℝ)) =
+      besselWedgeKernelR ν x (-η) * euclideanVec x +
+        ((((m : ℝ) - 1) / (2 * (ν + 1)) - 1) * besselProfile (ν + 1) (wedgeNormSq x η)) •
+          euclideanVec x := by
+  have hD : ∀ j, euclideanVec (EuclideanSpace.single j (1 : ℝ)) *
+        besselWedgeKernelDerivR ν x η 0 (EuclideanSpace.single j (1 : ℝ)) =
+      (-(besselProfile (ν + 1) (wedgeNormSq x η)) / (4 * (ν + 1))) •
+          (wedgeNormSqDeriv x η 0 (EuclideanSpace.single j (1 : ℝ)) •
+            euclideanVec (EuclideanSpace.single j (1 : ℝ))) +
+        (-(besselProfile (ν + 1 + 1) (wedgeNormSq x η)) / (4 * (ν + 1 + 1)) /
+            (2 * (ν + 1))) • ((wedgeNormSqDeriv x η 0 (EuclideanSpace.single j (1 : ℝ)) •
+              euclideanVec (EuclideanSpace.single j (1 : ℝ))) * euclideanWedge x η) +
+          (besselProfile (ν + 1) (wedgeNormSq x η) / (2 * (ν + 1))) •
+            (euclideanVec (EuclideanSpace.single j (1 : ℝ)) *
+              euclideanWedge x (EuclideanSpace.single j (1 : ℝ))) := fun j => by
+    simp only [besselWedgeKernelDerivR, euclideanWedge_zero_left, zero_add, mul_add,
+      smul_mul_assoc, mul_one, mul_smul_comm, smul_smul]
+    congr 2; ring_nf
+  simp_rw [hD, Finset.sum_add_distrib, ← Finset.smul_sum, ← Finset.sum_mul]
+  rw [sum_wedgeNormSqDeriv_right_smul, sum_euclideanVec_single_mul_euclideanWedge_single,
+      besselWedgeKernelR_neg_right]
+  simp only [sub_mul, smul_mul_assoc, one_mul, euclideanVec_mul_euclideanWedge_right,
+    euclideanWedge_mul_euclideanVec_left, euclideanVec_mul_euclideanWedge_left]
+  have hrec := besselProfile_wedge_recurrence hν (wedgeNormSq x η)
+  have hν1 : ν + 1 ≠ 0 := by linarith
+  have h2 : -(besselProfile (ν + 1) (wedgeNormSq x η)) / (4 * (ν + 1)) * 2 =
+      -(besselProfile (ν + 1) (wedgeNormSq x η) / (2 * (ν + 1))) := by field_simp; ring
+  have h3 : besselProfile (ν + 1) (wedgeNormSq x η) / (2 * (ν + 1)) * ((m : ℝ) - 1) =
+      besselProfile (ν + 1) (wedgeNormSq x η) +
+        (((m : ℝ) - 1) / (2 * (ν + 1)) - 1) * besselProfile (ν + 1) (wedgeNormSq x η) := by
+    ring
+  rw [← hrec]
+  simp only [wedgeNormSq] at h2 h3 ⊢
+  linear_combination (norm := module) h2 • (‖x‖ ^ 2 • euclideanVec η - ⟪x, η⟫ • euclideanVec x) +
+      h3 • euclideanVec x
+
+/-! ## The Fourier–Bessel kernel as the kernel of order `(m − 3)/2` -/
+
+/-- `J(x ∧ ξ) = K_ν(x ∧ ξ)`, `ν = (m − 3)/2`: `2(ν + 1) = m − 1`. -/
+theorem fourierBesselKernelR_eq_besselWedgeKernelR (x ξ : E) :
+    fourierBesselKernelR x ξ = besselWedgeKernelR (fourierBesselIndex m) x ξ := by
+  rw [besselWedgeKernelR, fourierBesselIndex_add_one_mul_two, fourierBesselKernelR]
+
+theorem fourierBesselKernel_eq_besselWedgeKernelR :
+    fourierBesselKernel m = fun p : E × E =>
+      cliffordC m (besselWedgeKernelR (fourierBesselIndex m) p.1 p.2) :=
+  funext fun p => by rw [fourierBesselKernel, fourierBesselKernelR_eq_besselWedgeKernelR]
+
+/-- **The kernel has temperate growth** on `E × E`, `m ≥ 2`. -/
+theorem hasTemperateGrowth_fourierBesselKernel (hm : 2 ≤ m) :
+    (fourierBesselKernel m).HasTemperateGrowth := by
+  rw [fourierBesselKernel_eq_besselWedgeKernelR]
+  exact hasTemperateGrowth_besselWedgeKernel (fourierBesselIndex_ge hm)
+
+/-- **The derivative of the kernel** at `(x, ξ)` in the direction `(a, b)`, in `ℝ_{0,m}`:
+`Φ_ν′ D + (Φ_{ν+1}′ D/(m − 1)) (x ∧ ξ) + Φ_{ν+1}/(m − 1) (a ∧ ξ + x ∧ b)`, `D` the derivative of
+`|x ∧ ξ|²`. -/
+def fourierBesselKernelDerivR (x ξ a b : E) : EuclideanCliffordAlgebra m :=
+  (-(besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x ξ)) /
+      (4 * (fourierBesselIndex m + 1)) * wedgeNormSqDeriv x ξ a b) •
+      (1 : EuclideanCliffordAlgebra m) +
+    (-(besselProfile (fourierBesselIndex m + 1 + 1) (wedgeNormSq x ξ)) /
+        (4 * (fourierBesselIndex m + 1 + 1)) *
+        wedgeNormSqDeriv x ξ a b / ((m : ℝ) - 1)) • euclideanWedge x ξ +
+    (besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x ξ) / ((m : ℝ) - 1)) •
+        (euclideanWedge a ξ + euclideanWedge x b)
+
+theorem fourierBesselKernelDerivR_eq_besselWedgeKernelDerivR (x ξ a b : E) :
+    fourierBesselKernelDerivR x ξ a b =
+      besselWedgeKernelDerivR (fourierBesselIndex m) x ξ a b := by
+  rw [besselWedgeKernelDerivR, fourierBesselIndex_add_one_mul_two, fourierBesselKernelDerivR]
+
+theorem hasDerivAt_fourierBesselKernel_line (hm : 2 ≤ m) (x ξ a b : E) :
+    HasDerivAt (fun t : ℝ => fourierBesselKernel m (x + t • a, ξ + t • b))
+      (cliffordC m (fourierBesselKernelDerivR x ξ a b)) 0 := by
+  rw [fourierBesselKernel_eq_besselWedgeKernelR, fourierBesselKernelDerivR_eq_besselWedgeKernelDerivR]
+  exact hasDerivAt_besselWedgeKernel_line (by linarith [fourierBesselIndex_ge hm]) x ξ a b
+
+/-- **The derivative of the kernel**: `DJ(x, ξ)(a, b)` is `fourierBesselKernelDerivR`. -/
+theorem fderiv_fourierBesselKernel (hm : 2 ≤ m) (p v : E × E) :
+    fderiv ℝ (fourierBesselKernel m) p v =
+      cliffordC m (fourierBesselKernelDerivR p.1 p.2 v.1 v.2) := by
+  rw [fourierBesselKernel_eq_besselWedgeKernelR, fourierBesselKernelDerivR_eq_besselWedgeKernelDerivR]
+  exact fderiv_besselWedgeKernel (fourierBesselIndex_ge hm) p v
+
+/-! ## The Dirac operators of the kernel -/
+
 theorem fourierBesselIndex_add_one_ne_zero (hm : 2 ≤ m) : fourierBesselIndex m + 1 ≠ 0 := by
   have := fourierBesselIndex_ge hm; intro h; linarith
 
@@ -473,94 +632,33 @@ theorem besselProfile_fourierBesselIndex_recurrence (hm : 2 ≤ m) (q : ℝ) :
     -(besselProfile (fourierBesselIndex m + 1 + 1) q) / (4 * (fourierBesselIndex m + 1 + 1)) *
         (2 * q) / ((m : ℝ) - 1) +
         besselProfile (fourierBesselIndex m + 1) q = besselProfile (fourierBesselIndex m) q := by
-  have hν : -1 < fourierBesselIndex m := by have := fourierBesselIndex_ge hm; linarith
-  have h := besselProfile_recurrence hν q
-  rw [show fourierBesselIndex m + 2 = fourierBesselIndex m + 1 + 1 by ring] at h
-  rw [← h, ← fourierBesselIndex_add_one_mul_two]
-  have h1 := fourierBesselIndex_add_one_ne_zero hm
-  have h2 := fourierBesselIndex_add_two_ne_zero hm
-  field_simp
-  ring
+  rw [← fourierBesselIndex_add_one_mul_two]
+  exact besselProfile_wedge_recurrence (by linarith [fourierBesselIndex_ge hm]) q
+
+/-- `(m − 1)/(2(ν + 1)) − 1 = 0` for `ν = (m − 3)/2`: the extra term of the Dirac operators of
+`K_ν` vanishes. -/
+theorem cast_sub_one_div_fourierBesselIndex_sub_one (hm : 2 ≤ m) :
+    ((m : ℝ) - 1) / (2 * (fourierBesselIndex m + 1)) - 1 = 0 := by
+  rw [fourierBesselIndex_add_one_mul_two, div_self (cast_sub_one_ne_zero hm), sub_self]
 
 /-- **The right Dirac operator of the kernel in `x`**: `∑ⱼ ∂_{xⱼ}J(x ∧ ξ) eⱼ = ξ J(x ∧ (−ξ))`. -/
 theorem sum_fourierBesselKernelDerivR_mul_euclideanVec (hm : 2 ≤ m) (x ξ : E) :
     ∑ j, fourierBesselKernelDerivR x ξ (EuclideanSpace.single j (1 : ℝ)) 0 *
         euclideanVec (EuclideanSpace.single j (1 : ℝ)) = euclideanVec ξ *
             fourierBesselKernelR x (-ξ) := by
-  have hD : ∀ j, fourierBesselKernelDerivR x ξ (EuclideanSpace.single j (1 : ℝ)) 0 *
-        euclideanVec (EuclideanSpace.single j (1 : ℝ)) =
-      (-(besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x ξ)) /
-          (4 * (fourierBesselIndex m + 1))) •
-          (wedgeNormSqDeriv x ξ (EuclideanSpace.single j (1 : ℝ)) 0 •
-            euclideanVec (EuclideanSpace.single j (1 : ℝ))) +
-        (-(besselProfile (fourierBesselIndex m + 1 + 1) (wedgeNormSq x ξ)) /
-            (4 * (fourierBesselIndex m + 1 + 1)) /
-            ((m : ℝ) - 1)) • (euclideanWedge x ξ *
-                (wedgeNormSqDeriv x ξ (EuclideanSpace.single j (1 : ℝ)) 0 •
-              euclideanVec (EuclideanSpace.single j (1 : ℝ)))) +
-          (besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x ξ) / ((m : ℝ) - 1)) •
-            (euclideanWedge (EuclideanSpace.single j (1 : ℝ)) ξ *
-              euclideanVec (EuclideanSpace.single j (1 : ℝ))) := fun j => by
-    simp only [fourierBesselKernelDerivR, euclideanWedge_zero_right, add_zero, add_mul,
-      smul_mul_assoc, one_mul, mul_smul_comm, smul_smul]
-    congr 2; ring_nf
-  simp_rw [hD, Finset.sum_add_distrib, ← Finset.smul_sum, ← Finset.mul_sum]
-  rw [sum_wedgeNormSqDeriv_left_smul, sum_euclideanWedge_single_mul_euclideanVec_single,
-      fourierBesselKernelR_neg_right]
-  simp only [mul_sub, mul_smul_comm, mul_one, euclideanVec_mul_euclideanWedge_right,
-    euclideanWedge_mul_euclideanVec_right, euclideanWedge_mul_euclideanVec_left]
-  have hrec := besselProfile_fourierBesselIndex_recurrence hm (wedgeNormSq x ξ)
-  have hm1 := cast_sub_one_ne_zero hm
-  have hν1 := fourierBesselIndex_add_one_ne_zero hm
-  have h2 : -(besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x ξ)) /
-      (4 * (fourierBesselIndex m + 1)) * 2 =
-      -(besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x ξ) / ((m : ℝ) - 1)) := by
-    rw [← fourierBesselIndex_add_one_mul_two]; field_simp; ring
-  have h3 : besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x ξ) / ((m : ℝ) - 1) *
-      ((m : ℝ) - 1) =
-      besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x ξ) := div_mul_cancel₀ _ hm1
-  rw [← hrec]
-  simp only [wedgeNormSq] at h2 h3 ⊢
-  linear_combination (norm := module) h2 • (‖ξ‖ ^ 2 • euclideanVec x - ⟪x, ξ⟫ • euclideanVec ξ) +
-      h3 • euclideanVec ξ
+  simp only [fourierBesselKernelDerivR_eq_besselWedgeKernelDerivR,
+    fourierBesselKernelR_eq_besselWedgeKernelR]
+  rw [sum_besselWedgeKernelDerivR_mul_euclideanVec (by linarith [fourierBesselIndex_ge hm]),
+    cast_sub_one_div_fourierBesselIndex_sub_one hm, zero_mul, zero_smul, add_zero]
+
 /-- **The left Dirac operator of the kernel in `ξ`**: `∑ⱼ eⱼ ∂_{ξⱼ}J(x ∧ η) = J(x ∧ (−η)) x`. -/
 theorem sum_euclideanVec_mul_fourierBesselKernelDerivR (hm : 2 ≤ m) (x η : E) :
     ∑ j, euclideanVec (EuclideanSpace.single j (1 : ℝ)) *
         fourierBesselKernelDerivR x η 0 (EuclideanSpace.single j (1 : ℝ)) =
       fourierBesselKernelR x (-η) * euclideanVec x := by
-  have hD : ∀ j, euclideanVec (EuclideanSpace.single j (1 : ℝ)) *
-        fourierBesselKernelDerivR x η 0 (EuclideanSpace.single j (1 : ℝ)) =
-      (-(besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x η)) /
-          (4 * (fourierBesselIndex m + 1))) •
-          (wedgeNormSqDeriv x η 0 (EuclideanSpace.single j (1 : ℝ)) •
-            euclideanVec (EuclideanSpace.single j (1 : ℝ))) +
-        (-(besselProfile (fourierBesselIndex m + 1 + 1) (wedgeNormSq x η)) /
-            (4 * (fourierBesselIndex m + 1 + 1)) /
-            ((m : ℝ) - 1)) • ((wedgeNormSqDeriv x η 0 (EuclideanSpace.single j (1 : ℝ)) •
-              euclideanVec (EuclideanSpace.single j (1 : ℝ))) * euclideanWedge x η) +
-          (besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x η) / ((m : ℝ) - 1)) •
-            (euclideanVec (EuclideanSpace.single j (1 : ℝ)) *
-              euclideanWedge x (EuclideanSpace.single j (1 : ℝ))) := fun j => by
-    simp only [fourierBesselKernelDerivR, euclideanWedge_zero_left, zero_add, mul_add,
-      smul_mul_assoc, mul_one, mul_smul_comm, smul_smul]
-    congr 2; ring_nf
-  simp_rw [hD, Finset.sum_add_distrib, ← Finset.smul_sum, ← Finset.sum_mul]
-  rw [sum_wedgeNormSqDeriv_right_smul, sum_euclideanVec_single_mul_euclideanWedge_single,
-      fourierBesselKernelR_neg_right]
-  simp only [sub_mul, smul_mul_assoc, one_mul, euclideanVec_mul_euclideanWedge_right,
-    euclideanWedge_mul_euclideanVec_left, euclideanVec_mul_euclideanWedge_left]
-  have hrec := besselProfile_fourierBesselIndex_recurrence hm (wedgeNormSq x η)
-  have hm1 := cast_sub_one_ne_zero hm
-  have hν1 := fourierBesselIndex_add_one_ne_zero hm
-  have h2 : -(besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x η)) /
-      (4 * (fourierBesselIndex m + 1)) * 2 =
-      -(besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x η) / ((m : ℝ) - 1)) := by
-    rw [← fourierBesselIndex_add_one_mul_two]; field_simp; ring
-  have h3 : besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x η) / ((m : ℝ) - 1) *
-      ((m : ℝ) - 1) =
-      besselProfile (fourierBesselIndex m + 1) (wedgeNormSq x η) := div_mul_cancel₀ _ hm1
-  rw [← hrec]
-  simp only [wedgeNormSq] at h2 h3 ⊢
-  linear_combination (norm := module) h2 • (‖x‖ ^ 2 • euclideanVec η - ⟪x, η⟫ • euclideanVec x) +
-      h3 • euclideanVec x
+  simp only [fourierBesselKernelDerivR_eq_besselWedgeKernelDerivR,
+    fourierBesselKernelR_eq_besselWedgeKernelR]
+  rw [sum_euclideanVec_mul_besselWedgeKernelDerivR (by linarith [fourierBesselIndex_ge hm]),
+    cast_sub_one_div_fourierBesselIndex_sub_one hm, zero_mul, zero_smul, add_zero]
+
 end CliffordAnalysis

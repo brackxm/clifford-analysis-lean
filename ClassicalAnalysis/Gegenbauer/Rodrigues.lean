@@ -7,6 +7,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.Gegenbauer.Completeness
+public import ClassicalAnalysis.PochhammerVandermonde
 public import Mathlib.RingTheory.Polynomial.Chebyshev
 
 /-!
@@ -449,13 +450,9 @@ theorem rodriguesPolynomial_chebyshev_T (k : ℕ) :
 /-! ### The formulas of [BDS82, 11.1.2] -/
 
 /-- `Γ(x + n) = (x)_n Γ(x)` for `x > 0`. -/
-theorem Gamma_add_nat_eq_ascPochhammer_mul {x : ℝ} (hx : 0 < x) :
-    ∀ n : ℕ, Real.Gamma (x + n) = (ascPochhammer ℝ n).eval x * Real.Gamma x
-  | 0 => by simp
-  | n + 1 => by
-      rw [ascPochhammer_succ_eval, Nat.cast_succ, ← add_assoc,
-        Real.Gamma_add_one (by positivity : x + n ≠ 0), Gamma_add_nat_eq_ascPochhammer_mul hx n]
-      ring
+theorem Gamma_add_nat_eq_ascPochhammer_mul {x : ℝ} (hx : 0 < x) (n : ℕ) :
+    Real.Gamma (x + n) = (ascPochhammer ℝ n).eval x * Real.Gamma x :=
+  Gamma_add_nat_eq_mul_ascPochhammer fun i _ => (by positivity : 0 < x + i).ne'
 
 /-- The closed form of the dimension `N(n, k)` of the spherical harmonics of degree `k` on
 `S^{n−1}` printed in [BDS82, 11.1.1, p. 66], with `n = m + 1`:

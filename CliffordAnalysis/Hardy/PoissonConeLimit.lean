@@ -545,20 +545,6 @@ theorem tendsto_ballPoissonIntegral_cone (hm : 2 ≤ m)
 
 local notation "ιₘ" => CliffordAlgebra.ι (euclideanQuadraticForm m)
 
-/-- `c f` is monogenic where `f` is, `c` real. -/
-theorem SmoothMonogenicOnNhd.const_smul {n : ℕ} {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
-    {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω) (hf : SmoothMonogenicOnNhd f Ω) (c : ℝ) :
-    SmoothMonogenicOnNhd (fun x => c • f x) Ω := by
-  rw [smoothMonogenicOnNhd_iff_of_isOpen hΩ] at hf ⊢
-  refine ⟨?_, fun x hx => ?_⟩
-  · have h : cliffordCoordinates (fun x => c • f x) = c • cliffordCoordinates f := by
-      funext x; simp [cliffordCoordinates_apply]
-    unfold CliffordSmoothOn at hf ⊢
-    rw [h]; exact hf.1.const_smul c
-  · have hd : DifferentiableAt ℝ (cliffordCoordinates f) x :=
-      ((hf.1 x hx).contDiffAt (hΩ.mem_nhds hx)).differentiableAt (by simp)
-    rw [smoothDirac_const_smul_apply hd, hf.2 hx, Pi.zero_apply, smul_zero]
-
 section CauchyMonogenic
 
 variable {n : ℕ}

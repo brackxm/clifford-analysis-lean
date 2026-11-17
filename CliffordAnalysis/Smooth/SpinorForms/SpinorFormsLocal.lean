@@ -102,11 +102,6 @@ theorem mk_eq_zero_iff {f : smoothOnSubmodule Ω} :
 
 variable {f g : EuclideanPoint m → EuclideanCliffordAlgebra m} {x : EuclideanPoint m}
 
-theorem smoothPartial_eventuallyEq_of_eventuallyEq (i : Fin m) (h : f =ᶠ[𝓝 x] g) :
-    smoothPartial i f =ᶠ[𝓝 x] smoothPartial i g := by
-  filter_upwards [Filter.Eventually.eventually_nhds h] with y hy
-  exact smoothPartial_congr_of_eventuallyEq i hy
-
 /-- On `Ω`, `∂_i (f + g) = ∂_i f + ∂_i g` for functions smooth on `Ω`. -/
 theorem smoothPartial_add_of_cliffordSmoothOn (hΩ : IsOpen Ω) (hf : CliffordSmoothOn f Ω)
     (hg : CliffordSmoothOn g Ω) (i : Fin m) :

@@ -97,6 +97,20 @@ theorem smoothDirac_const_smul_apply {f : EuclideanPoint n → EuclideanClifford
     from rfl, smoothPartial_comp_linearMap_apply i _ hf]
   simp
 
+/-- `c f` is monogenic where `f` is, `c` real. -/
+theorem SmoothMonogenicOnNhd.const_smul {n : ℕ} {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
+    {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω) (hf : SmoothMonogenicOnNhd f Ω) (c : ℝ) :
+    SmoothMonogenicOnNhd (fun x => c • f x) Ω := by
+  rw [smoothMonogenicOnNhd_iff_of_isOpen hΩ] at hf ⊢
+  refine ⟨?_, fun x hx => ?_⟩
+  · have h : cliffordCoordinates (fun x => c • f x) = c • cliffordCoordinates f := by
+      funext x; simp [cliffordCoordinates_apply]
+    unfold CliffordSmoothOn at hf ⊢
+    rw [h]; exact hf.1.const_smul c
+  · have hd : DifferentiableAt ℝ (cliffordCoordinates f) x :=
+      ((hf.1 x hx).contDiffAt (hΩ.mem_nhds hx)).differentiableAt (by simp)
+    rw [smoothDirac_const_smul_apply hd, hf.2 hx, Pi.zero_apply, smul_zero]
+
 /-- The smooth right Dirac operator `D_r f = ∑ᵢ (∂ᵢ f) eᵢ`, generators on the right. -/
 def smoothRightDirac (f : EuclideanPoint n → EuclideanCliffordAlgebra n) :
     EuclideanPoint n → EuclideanCliffordAlgebra n :=

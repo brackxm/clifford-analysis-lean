@@ -1087,7 +1087,10 @@ def fischerBaseVectorF (n : ℕ) : Fin 4 → Submodule ℂ SpinField :=
 
 theorem fischerBaseVectorF_of_ne (n : ℕ) (t : Fin 4) (ht : t ≠ 3) :
     fischerBaseVectorF n t = fischerBaseVector n t := by
-  fin_cases t <;> first | rfl | exact absurd rfl ht
+  fin_cases t
+  iterate 3 simp only [fischerBaseVectorF, fischerBaseVector, Fin.zero_eta, Fin.mk_one,
+    Fin.reduceFinMk, Matrix.cons_val]
+  exact absurd rfl ht
 
 theorem fischerBaseVectorF_three (m : ℕ) :
     fischerBaseVectorF (m + 1) 3 = (harmonicSubmodule ℂ 4 m).map dualF := by
@@ -1299,15 +1302,8 @@ theorem fieldHom_harmonic_decomposition (k : ℕ) :
 /-! ### `Ker D⁺ = ⨁_j Ker D⁺_j` -/
 
 theorem pderiv_homogeneousComponent (i : Fin 4) (j : ℕ) (p : MvPolynomial (Fin 4) ℂ) :
-    homogeneousComponent j (pderiv i p) = pderiv i (homogeneousComponent (j + 1) p) := by
-  ext α
-  rw [coeff_homogeneousComponent, coeff_pderiv, coeff_pderiv, coeff_homogeneousComponent]
-  have : (α + Finsupp.single i 1).degree = α.degree + 1 := by
-    rw [map_add, Finsupp.degree_single]
-  rw [this]
-  by_cases h : α.degree = j
-  · simp [h]
-  · simp [h]
+    homogeneousComponent j (pderiv i p) = pderiv i (homogeneousComponent (j + 1) p) :=
+  homogeneousComponent_pderiv i j p
 
 theorem spinNabla_homogeneousComponent (A A' : Fin 2) (j : ℕ) (p : MvPolynomial (Fin 4) ℂ) :
     homogeneousComponent j (spinNabla A A' p) =

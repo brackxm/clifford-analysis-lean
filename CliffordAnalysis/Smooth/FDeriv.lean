@@ -325,6 +325,17 @@ theorem smoothPartial_const (i : Fin n) (a : EuclideanCliffordAlgebra n) :
   simp only [smoothPartial, deriv_const]
   exact map_zero _
 
+/-- Coordinate derivatives commute with negation, for any function. -/
+theorem smoothPartial_neg {m : ℕ} (i : Fin m)
+    (g : EuclideanPoint m → EuclideanCliffordAlgebra m) :
+    smoothPartial i (fun x => -g x) = fun x => -smoothPartial i g x := by
+  funext x
+  simp only [smoothPartial, map_neg, Pi.neg_apply]
+  rw [← map_neg]
+  congr 1
+  funext s
+  exact deriv.neg
+
 theorem smoothPartial_comp_linearMap_of_cliffordContDiff (i : Fin n)
     {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : CliffordContDiff 1 f)
     (L : EuclideanCliffordAlgebra n →ₗ[ℝ] EuclideanCliffordAlgebra n) :

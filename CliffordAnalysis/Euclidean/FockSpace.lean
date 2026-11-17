@@ -19,7 +19,7 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 (`fockCreate`) and the annihilation operators `aⱼ ξ = wⱼ* ⌋ ξ` (`fockAnnihilate`), subject to the
 canonical anticommutation relations `aⱼ a†ₖ + a†ₖ aⱼ = δⱼₖ` (`fockAnnihilate_create_add`), all
 others anticommuting (`fockCreate_anticomm`, `fockAnnihilate_anticomm`). The generators
-`e_{2j} ↦ a†ⱼ − aⱼ`, `e_{2j+1} ↦ i (a†ⱼ + aⱼ)` anticommute and square to `−1`, so
+`eⱼ ↦ a†ⱼ − aⱼ`, `e_{m+j} ↦ i (a†ⱼ + aⱼ)` anticommute and square to `−1`, so
 `ℂ ⊗ Cl_{0,2m} ≅ End(Λ ℂ^m)` (`fockEquiv`), injective by simplicity and onto by dimension,
 `dim Λ ℂ^m = 2^m`.
 
@@ -97,12 +97,12 @@ theorem fockAnnihilate_mul_self (j : Fin m) : fockAnnihilate j * fockAnnihilate 
   LinearMap.ext fun ξ => contractLeft_contractLeft _ ξ
 
 /-- The anticommutator of two linear combinations. -/
-theorem anticomm_smul_add {R : Type*} [Ring R] [Algebra ℂ R] (X₁ X₂ Y₁ Y₂ : R) (α β γ δ : ℂ) :
+theorem anticomm_smul_add {S R : Type*} [CommRing S] [Ring R] [Algebra S R] (X₁ X₂ Y₁ Y₂ : R)
+    (α β γ δ : S) :
     (α • X₁ + β • X₂) * (γ • Y₁ + δ • Y₂) + (γ • Y₁ + δ • Y₂) * (α • X₁ + β • X₂) =
       (α * γ) • (X₁ * Y₁ + Y₁ * X₁) + (α * δ) • (X₁ * Y₂ + Y₂ * X₁) +
         (β * γ) • (X₂ * Y₁ + Y₁ * X₂) + (β * δ) • (X₂ * Y₂ + Y₂ * X₂) := by
-  simp only [add_mul, mul_add, smul_mul_smul_comm, smul_add]
-  module
+  simp only [add_mul, mul_add, smul_mul_smul_comm, smul_add]; module
 
 /-- The generators on `Fin 2 × Fin m`: `a†ⱼ − aⱼ` and `i (a†ⱼ + aⱼ)`. -/
 def fockPairGen (p : Fin 2 × Fin m) : Module.End ℂ (FockSpace m) :=
@@ -111,7 +111,7 @@ def fockPairGen (p : Fin 2 × Fin m) : Module.End ℂ (FockSpace m) :=
 
 /-- **The generators square to `−1`.** -/
 theorem fockPairGen_mul_self (p : Fin 2 × Fin m) : fockPairGen p * fockPairGen p = -1 := by
-  have h := anticomm_smul_add (fockCreate p.2) (fockAnnihilate p.2) (fockCreate p.2)
+  have h := anticomm_smul_add (S := ℂ) (fockCreate p.2) (fockAnnihilate p.2) (fockCreate p.2)
     (fockAnnihilate p.2)
   have hc := fockCreate_mul_self p.2
   have ha := fockAnnihilate_mul_self p.2

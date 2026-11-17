@@ -74,17 +74,6 @@ variable {n : ℕ}
 
 /-! ### Iterated coordinate derivatives -/
 
-/-- Coordinate derivatives commute with negation, for any function. -/
-theorem smoothPartial_neg {m : ℕ} (i : Fin m)
-    (g : EuclideanPoint m → EuclideanCliffordAlgebra m) :
-    smoothPartial i (fun x => -g x) = fun x => -smoothPartial i g x := by
-  funext x
-  simp only [smoothPartial, map_neg, Pi.neg_apply]
-  rw [← map_neg]
-  congr 1
-  funext s
-  exact deriv.neg
-
 /-- Iterated coordinate derivatives commute with negation. -/
 theorem smoothPartialWord_neg {m : ℕ} (g : EuclideanPoint m → EuclideanCliffordAlgebra m) :
     ∀ L : List (Fin m), smoothPartialWord L (fun x => -g x) =

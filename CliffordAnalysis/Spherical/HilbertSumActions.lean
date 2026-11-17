@@ -236,6 +236,22 @@ theorem lpCompLinearIsometry_ae_eq (L : E →ₗᵢ[ℝ] E) (f : Lp E 2 μ) :
     lpCompLinearIsometry L f =ᵐ[μ] fun x => L (f x) :=
   L.toContinuousLinearMap.coeFn_compLpL (p := 2) (μ := μ) f
 
+/-- Composition with a linear isometry equivalence of the codomain is a linear isometry
+equivalence of `L²`. -/
+def lpCompLinearIsometryEquiv (L : E ≃ₗᵢ[ℝ] E) : Lp E 2 μ ≃ₗᵢ[ℝ] Lp E 2 μ :=
+  LinearIsometryEquiv.ofSurjective (lpCompLinearIsometry L.toLinearIsometry) fun g =>
+    ⟨lpCompLinearIsometry L.symm.toLinearIsometry g, Lp.ext (by
+      filter_upwards [lpCompLinearIsometry_ae_eq L.toLinearIsometry
+        (lpCompLinearIsometry L.symm.toLinearIsometry g),
+        lpCompLinearIsometry_ae_eq L.symm.toLinearIsometry g] with x h1 h2
+      rw [h1, h2]
+      simp)⟩
+
+/-- The class `L ∘ f` is represented by `L ∘ f`. -/
+theorem lpCompLinearIsometryEquiv_ae_eq (L : E ≃ₗᵢ[ℝ] E) (f : Lp E 2 μ) :
+    lpCompLinearIsometryEquiv L f =ᵐ[μ] fun x => L (f x) :=
+  lpCompLinearIsometry_ae_eq L.toLinearIsometry f
+
 end LpComp
 
 /-- **`f ↦ L ∘ f ∘ A` on `L²(σ; Cl_{0,n})`**, for a linear isometry `L` of the coordinates and

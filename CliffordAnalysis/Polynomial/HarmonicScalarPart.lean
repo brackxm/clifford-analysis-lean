@@ -107,12 +107,8 @@ theorem cliffordScalarCoord_euclideanCliffordGenerator_mul (i j : Fin n) :
 
 /-- Differentiation lowers the homogeneous components by one: `∂ᵢ (p_{d+1}) = (∂ᵢ p)_d`. -/
 theorem pderiv_homogeneousComponent_succ {σ : Type*} (i : σ) (d : ℕ) (p : MvPolynomial σ ℝ) :
-    pderiv i (homogeneousComponent (d + 1) p) = homogeneousComponent d (pderiv i p) := by
-  classical
-  ext m
-  simp only [coeff_pderiv, coeff_homogeneousComponent, map_add, Finsupp.degree_single,
-    add_left_inj]
-  split_ifs <;> simp
+    pderiv i (homogeneousComponent (d + 1) p) = homogeneousComponent d (pderiv i p) :=
+  (ClassicalAnalysis.homogeneousComponent_pderiv i d p).symm
 
 /-- A constant has zero derivative. -/
 theorem pderiv_homogeneousComponent_zero {σ : Type*} (i : σ) (p : MvPolynomial σ ℝ) :

@@ -32,12 +32,13 @@ irrelevant to monogenicity, but not to `D E = δ` (property (4)), which picks up
 
 ## The computation
 
-Writing `φⱼ = xⱼ ρ^a` with `ρ = ∑ xᵢ²` and `a = −n/2`, the coordinate derivatives are
+Writing `φⱼ = xⱼ ρ^a` with `ρ = ∑ xᵢ²`, the coordinate derivatives are
 
 `∂ᵢ φⱼ = δᵢⱼ ρ^a + 2a xᵢ xⱼ ρ^(a−1)`,
 
 a **symmetric** matrix, so `D E = ∑ᵢⱼ ∂ᵢφⱼ eᵢeⱼ = −∑ᵢ ∂ᵢφᵢ` by the frame contraction
-(`CliffordFrame.sum_smul_mul_of_symm`), and `∑ᵢ ∂ᵢφᵢ = n ρ^a + 2a ρ · ρ^(a−1) = (n + 2a) ρ^a = 0`.
+(`CliffordFrame.sum_smul_mul_of_symm`), and `∑ᵢ ∂ᵢφᵢ = n ρ^a + 2a ρ · ρ^(a−1) = (n + 2a) ρ^a`:
+`∂(ρ^a x) = −(n + 2a) ρ^a` (`smoothDirac_rpow_smul_ι_apply`), which vanishes for `a = −n/2`.
 
 ## Right monogenicity
 
@@ -85,16 +86,25 @@ theorem hasDerivAt_update_apply (x : EuclideanPoint n) (i k : Fin n) :
     HasDerivAt (fun t : ℝ => Function.update x i t k) (standardBasisVector i k) (x i) :=
   hasDerivAt_pi.mp (hasDerivAt_update x i (x i)) k
 
-/-- `∂ᵢ φⱼ = δᵢⱼ ρ^a + 2a xᵢ xⱼ ρ^(a−1)` along the coordinate line. -/
-theorem hasDerivAt_cauchyKernelCoeff_update {x : EuclideanPoint n} (hx : x ≠ 0) (i j : Fin n) :
-    HasDerivAt (fun t : ℝ => cauchyKernelCoeff n j (Function.update x i t))
-      (standardBasisVector i j * euclideanNormSq x ^ (-(n : ℝ) / 2) +
-        x j * (2 * x i * (-(n : ℝ) / 2) * euclideanNormSq x ^ (-(n : ℝ) / 2 - 1))) (x i) := by
-  have hρ := (hasDerivAt_euclideanNormSq_update x i).rpow_const (p := -(n : ℝ) / 2)
+/-- `∂ᵢ (yⱼ ρ^a) = δᵢⱼ ρ^a + 2a xᵢ xⱼ ρ^(a−1)` along the coordinate line through `x ≠ 0`,
+`ρ = |y|²`. -/
+theorem hasDerivAt_coord_mul_rpow_update {x : EuclideanPoint n} (hx : x ≠ 0) (a : ℝ)
+    (i j : Fin n) :
+    HasDerivAt (fun t : ℝ => Function.update x i t j * euclideanNormSq (Function.update x i t) ^ a)
+      (standardBasisVector i j * euclideanNormSq x ^ a +
+        x j * (2 * x i * a * euclideanNormSq x ^ (a - 1))) (x i) := by
+  have hρ := (hasDerivAt_euclideanNormSq_update x i).rpow_const (p := a)
     (Or.inl (by rw [Function.update_eq_self]; exact euclideanNormSq_ne_zero hx))
   have h := (hasDerivAt_update_apply x i j).mul hρ
   simp only [Function.update_eq_self] at h
   exact h
+
+/-- `∂ᵢ φⱼ = δᵢⱼ ρ^a + 2a xᵢ xⱼ ρ^(a−1)` along the coordinate line, `a = −n/2`. -/
+theorem hasDerivAt_cauchyKernelCoeff_update {x : EuclideanPoint n} (hx : x ≠ 0) (i j : Fin n) :
+    HasDerivAt (fun t : ℝ => cauchyKernelCoeff n j (Function.update x i t))
+      (standardBasisVector i j * euclideanNormSq x ^ (-(n : ℝ) / 2) +
+        x j * (2 * x i * (-(n : ℝ) / 2) * euclideanNormSq x ^ (-(n : ℝ) / 2 - 1))) (x i) :=
+  hasDerivAt_coord_mul_rpow_update hx _ i j
 
 /-! ### Coordinate derivatives of `∑ⱼ gⱼ · aⱼ` -/
 
@@ -116,48 +126,47 @@ theorem smoothPartial_sum_smul_apply {ι : Type*} [Fintype ι] (i : Fin n) (x : 
 
 /-! ### The theorem -/
 
-/-- The Jacobian of the Cauchy kernel is symmetric. -/
-private theorem jacobian_symm (x : EuclideanPoint n) (i j : Fin n) :
-    standardBasisVector i j * euclideanNormSq x ^ (-(n : ℝ) / 2) +
-        x j * (2 * x i * (-(n : ℝ) / 2) * euclideanNormSq x ^ (-(n : ℝ) / 2 - 1)) =
-      standardBasisVector j i * euclideanNormSq x ^ (-(n : ℝ) / 2) +
-        x i * (2 * x j * (-(n : ℝ) / 2) * euclideanNormSq x ^ (-(n : ℝ) / 2 - 1)) := by
-  by_cases hij : i = j
-  · subst hij; rfl
-  · simp only [standardBasisVector, Pi.single_apply, hij, Ne.symm hij, ite_false]
-    ring
-
-/-- The trace of the Jacobian vanishes: `∑ᵢ ∂ᵢ φᵢ = (n + 2a) ρ^a = 0`. -/
-private theorem jacobian_trace {x : EuclideanPoint n} (hx : x ≠ 0) :
-    ∑ i, (standardBasisVector i i * euclideanNormSq x ^ (-(n : ℝ) / 2) +
-        x i * (2 * x i * (-(n : ℝ) / 2) * euclideanNormSq x ^ (-(n : ℝ) / 2 - 1))) = 0 := by
-  have hρ := euclideanNormSq_ne_zero hx
-  have hsum : ∑ i, x i * (2 * x i * (-(n : ℝ) / 2) *
-      euclideanNormSq x ^ (-(n : ℝ) / 2 - 1)) =
-      -(n : ℝ) * (euclideanNormSq x * euclideanNormSq x ^ (-(n : ℝ) / 2 - 1)) := by
-    rw [euclideanNormSq, Finset.sum_mul, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    ring
-  rw [Finset.sum_add_distrib, hsum, Real.rpow_sub_one hρ]
-  simp only [standardBasisVector, Pi.single_eq_same, one_mul, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-    nsmul_eq_mul]
-  field_simp
-  ring
-
-/-- **The Cauchy kernel is annihilated by the Dirac operator off the origin.** -/
-theorem smoothDirac_cauchyKernel {x : EuclideanPoint n} (hx : x ≠ 0) :
-    smoothDirac (cauchyKernel n) x = 0 := by
+/-- **`∂(ρ^a x) = −(n + 2a) ρ^a`** at `x ≠ 0`, `ρ = |x|²`: the Jacobian of `ρ^a x` is symmetric,
+so its Clifford contraction is minus its trace `(n + 2a) ρ^a`.  At `a = −n/2` this is the
+monogenicity of the Cauchy kernel. -/
+theorem smoothDirac_rpow_smul_ι_apply {x : EuclideanPoint n} (hx : x ≠ 0) (a : ℝ) :
+    smoothDirac (fun y => euclideanNormSq y ^ a • CliffordAlgebra.ι (euclideanQuadraticForm n) y)
+      x = (-(((n : ℝ) + 2 * a) * euclideanNormSq x ^ a)) • (1 : EuclideanCliffordAlgebra n) := by
+  set ρ := euclideanNormSq x with hρdef
   set J : Fin n → Fin n → ℝ := fun i j =>
-    standardBasisVector i j * euclideanNormSq x ^ (-(n : ℝ) / 2) +
-      x j * (2 * x i * (-(n : ℝ) / 2) * euclideanNormSq x ^ (-(n : ℝ) / 2 - 1)) with hJ
+    standardBasisVector i j * ρ ^ a + x j * (2 * x i * a * ρ ^ (a - 1)) with hJ
   set e : Fin n → EuclideanCliffordAlgebra n := fun j =>
     CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector j) with he
-  have hp : ∀ i, smoothPartial i (cauchyKernel n) x = ∑ j, J i j • e j := fun i =>
-    smoothPartial_sum_smul_apply i x (cauchyKernelCoeff n) (J i) e
-      (fun j => hasDerivAt_cauchyKernelCoeff_update hx i j)
-  have key := (standardCliffordFrame n).sum_smul_mul_of_symm J
-    (fun i j => by simp only [hJ]; rw [jacobian_symm])
-  change ∑ i, e i • smoothPartial i (cauchyKernel n) x = 0
+  have hfun : (fun y => euclideanNormSq y ^ a • CliffordAlgebra.ι (euclideanQuadraticForm n) y) =
+      fun y => ∑ j, (y j * euclideanNormSq y ^ a) • e j := by
+    funext y
+    rw [ι_eq_sum_smul_generator, Finset.smul_sum]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [smul_smul, mul_comm]
+  have hp : ∀ i, smoothPartial i (fun y => ∑ j, (y j * euclideanNormSq y ^ a) • e j) x =
+      ∑ j, J i j • e j := fun i =>
+    smoothPartial_sum_smul_apply i x (fun j y => y j * euclideanNormSq y ^ a) (J i) e
+      (fun j => hasDerivAt_coord_mul_rpow_update hx a i j)
+  have hsymm : ∀ i j, J i j = J j i := by
+    intro i j
+    by_cases hij : i = j
+    · rw [hij]
+    · simp only [hJ, standardBasisVector, Pi.single_apply, hij, Ne.symm hij, ite_false]
+      ring
+  have key := (standardCliffordFrame n).sum_smul_mul_of_symm J hsymm
+  have htrace : ∑ i, J i i = ((n : ℝ) + 2 * a) * ρ ^ a := by
+    have hρ0 : ρ ≠ 0 := euclideanNormSq_ne_zero hx
+    have hsum : ∑ i, x i * (2 * x i * a * ρ ^ (a - 1)) = 2 * a * (ρ * ρ ^ (a - 1)) := by
+      rw [hρdef, euclideanNormSq, Finset.sum_mul, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      ring
+    simp only [hJ]
+    rw [Finset.sum_add_distrib, hsum, Real.rpow_sub_one hρ0]
+    simp only [standardBasisVector, Pi.single_eq_same, one_mul, Finset.sum_const,
+      Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    field_simp
+  rw [hfun]
+  change ∑ i, e i • smoothPartial i _ x = _
   simp_rw [hp]
   calc ∑ i, e i • ∑ j, J i j • e j
       = ∑ i, ∑ j, J i j • (e i * e j) := by
@@ -166,7 +175,23 @@ theorem smoothDirac_cauchyKernel {x : EuclideanPoint n} (hx : x ≠ 0) :
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [smul_eq_mul, mul_smul_comm]
     _ = -algebraMap ℝ (EuclideanCliffordAlgebra n) (∑ i, J i i) := key
-    _ = 0 := by rw [jacobian_trace hx, map_zero, neg_zero]
+    _ = _ := by rw [htrace, Algebra.algebraMap_eq_smul_one, neg_smul]
+
+/-- `E = ρ^{−n/2} x`. -/
+theorem cauchyKernel_eq_rpow_smul_ι :
+    cauchyKernel n = fun y =>
+      euclideanNormSq y ^ (-(n : ℝ) / 2) • CliffordAlgebra.ι (euclideanQuadraticForm n) y := by
+  funext y
+  rw [cauchyKernel, ι_eq_sum_smul_generator, Finset.smul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [cauchyKernelCoeff, smul_smul, mul_comm]
+
+/-- **The Cauchy kernel is annihilated by the Dirac operator off the origin**: `a = −n/2` in
+`∂(ρ^a x) = −(n + 2a) ρ^a`. -/
+theorem smoothDirac_cauchyKernel {x : EuclideanPoint n} (hx : x ≠ 0) :
+    smoothDirac (cauchyKernel n) x = 0 := by
+  rw [cauchyKernel_eq_rpow_smul_ι, smoothDirac_rpow_smul_ι_apply hx,
+    show (n : ℝ) + 2 * (-(n : ℝ) / 2) = 0 by ring, zero_mul, neg_zero, zero_smul]
 
 /-- The Cauchy kernel is smooth off the origin. -/
 theorem cliffordSmoothAt_cauchyKernel {x : EuclideanPoint n} (hx : x ≠ 0) :

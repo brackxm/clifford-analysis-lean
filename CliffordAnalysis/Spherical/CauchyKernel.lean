@@ -745,6 +745,66 @@ theorem sphericalMonogenicProjection_succ_ae_eq_gegenbauer_half (hn : 3 ≤ n) (
   simp_rw [sphericalMonogenicKernel_succ_eq_gegenbauer_half hn] at h
   exact h
 
+/-- **`Q(k + 1)` from the Gegenbauer form of its kernel**: wherever
+`K_{k+1}(ω, η) = (C_{k+1}^ν(t) + C_k^ν(t) ω η)/σ` with `K_{k+1}(ω, ·)` continuous, `ν = n/2`,
+`Q(k + 1) f (ω) = −σ⁻¹ ∫ (C_k^ν(⟨ω, η⟩) + C_{k+1}^ν(⟨ω, η⟩) ω η) f(η) dσ(η)` for almost every
+`ω`, since the kernel of `Q(k + 1)` is `−ω K_{k+1}(ω, η) η` and `ω² = η² = −1`. The common step
+of `n ≥ 3` (below) and `n = 2` (`Spherical/ProjectionKernelPlane.lean`). -/
+theorem sphericalMonogenicPositionProjection_succ_ae_eq_of_kernel_eq (hn : 2 ≤ n) (k : ℕ)
+    (hK : ∀ ω η : unitSphere n, sphericalMonogenicKernel n (k + 1) ω η =
+      ((sphereMeasure n).real Set.univ)⁻¹ •
+        ((gegenbauerPolynomial (((n : ℝ) - 2) / 2 + 1) (k + 1)).eval
+            (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) • (1 : EuclideanCliffordAlgebra n) +
+          (gegenbauerPolynomial (((n : ℝ) - 2) / 2 + 1) k).eval
+            (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) •
+            (CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n ω) *
+              CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n η))))
+    (hcont : ∀ ω : unitSphere n, Continuous fun η =>
+      euclideanCliffordCoordinateEquiv n (sphericalMonogenicKernel n (k + 1) ω η))
+    (f : CliffordSphereL2 n) :
+    sphericalMonogenicPositionProjection n (k + 1) f =ᵐ[sphereMeasure n] fun ω =>
+      cliffordEuclideanCoord n (sphereIntegral fun η => -(((sphereMeasure n).real Set.univ)⁻¹ •
+        ((gegenbauerPolynomial (((n : ℝ) - 2) / 2 + 1) k).eval
+            (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) • (1 : EuclideanCliffordAlgebra n) +
+          (gegenbauerPolynomial (((n : ℝ) - 2) / 2 + 1) (k + 1)).eval
+            (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) •
+            (CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n ω) *
+              CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n η)))) *
+        sphereL2Clifford f η) := by
+  have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
+  have hc : (2 * ((k + 1 : ℕ) : ℝ) + n - 2 : ℝ) ≠ 0 :=
+    ne_of_gt (by push_cast; linarith [(k.cast_nonneg : (0 : ℝ) ≤ k)])
+  have hι : Continuous fun η : unitSphere n => euclideanCliffordCoordinateEquiv n
+      (CliffordAlgebra.ι (euclideanQuadraticForm n)
+        (euclideanSpaceEquiv n (η : EuclideanSpace ℝ (Fin n)))) := by
+    set L : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanCliffordCoordinates n :=
+      (euclideanCliffordCoordinateEquiv n).toLinearMap ∘ₗ
+        (CliffordAlgebra.ι (euclideanQuadraticForm n)) ∘ₗ (euclideanSpaceEquiv n).toLinearMap
+    exact (LinearMap.continuous_of_finiteDimensional L).comp continuous_subtype_val
+  filter_upwards [sphericalMonogenicPositionProjection_ae_eq (by omega) hc f] with ω hω
+  rw [hω]
+  congr 1
+  have hsq : ∀ (u : unitSphere n) (Y : EuclideanCliffordAlgebra n),
+      CliffordAlgebra.ι (euclideanQuadraticForm n)
+          (euclideanSpaceEquiv n (u : EuclideanSpace ℝ (Fin n))) *
+        (CliffordAlgebra.ι (euclideanQuadraticForm n)
+          (euclideanSpaceEquiv n (u : EuclideanSpace ℝ (Fin n))) * Y) = -Y := fun u Y => by
+    rw [← mul_assoc, ι_mul_ι_self_of_unit (sum_sq_euclideanSpaceEquiv u), neg_one_mul]
+  have hint : Integrable (sphereCoordinates fun η => sphericalMonogenicKernel n (k + 1) ω η *
+      (CliffordAlgebra.ι (euclideanQuadraticForm n)
+        (euclideanSpaceEquiv n (η : EuclideanSpace ℝ (Fin n))) *
+        sphereL2Clifford f η)) (sphereMeasure n) :=
+    integrable_sphereCoordinates_mul_of_continuous (hcont ω)
+      (integrable_sphereCoordinates_mul_of_continuous hι
+        (integrable_sphereCoordinates_sphereL2Clifford f))
+  rw [← sphereIntegral_mul_left _ hint, ← sphereIntegral_neg]
+  congr 1
+  funext η
+  rw [hK]
+  simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_assoc, hsq ω, hsq η,
+    neg_mul, neg_neg]
+  abel_nf
+
 /-- **Theorem 1.7.2 for `Q(k)`** [DSS92, II.1.7, p. 195], `n ≥ 3`, `ν = n/2`: for every
 `f ∈ L²(S^{n−1}; Cl_{0,n})`, `Q(k + 1) f (ω) = −σ⁻¹ ∫ (C_k^ν(⟨ω, η⟩) + C_{k+1}^ν(⟨ω, η⟩) ω η) f(η) dσ(η)`
 for almost every `ω`: the kernel of `Q(k + 1)` is `−ω K_{k+1}(ω, η) η`, and `ω² = η² = −1`. -/
@@ -758,44 +818,9 @@ theorem sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half (hn : 3 
             (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) •
             (CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n ω) *
               CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n η)))) *
-        sphereL2Clifford f η) := by
-  have hn' : (3 : ℝ) ≤ n := by exact_mod_cast hn
-  have hc : (2 * ((k + 1 : ℕ) : ℝ) + n - 2 : ℝ) ≠ 0 := by
-    have : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-    push_cast
-    linarith
-  have hι : Continuous fun η : unitSphere n => euclideanCliffordCoordinateEquiv n
-      (CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n (η : EuclideanSpace ℝ (Fin n)))) := by
-    set L : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanCliffordCoordinates n :=
-      (euclideanCliffordCoordinateEquiv n).toLinearMap ∘ₗ
-        (CliffordAlgebra.ι (euclideanQuadraticForm n)) ∘ₗ (euclideanSpaceEquiv n).toLinearMap
-    exact (LinearMap.continuous_of_finiteDimensional L).comp continuous_subtype_val
-  filter_upwards [sphericalMonogenicPositionProjection_ae_eq (by omega) hc f] with ω hω
-  rw [hω]
-  congr 1
-  have hω2 : ∀ Y : EuclideanCliffordAlgebra n,
-      CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n (ω : EuclideanSpace ℝ (Fin n))) *
-        (CliffordAlgebra.ι (euclideanQuadraticForm n)
-          (euclideanSpaceEquiv n (ω : EuclideanSpace ℝ (Fin n))) * Y) = -Y := fun Y => by
-    rw [← mul_assoc, ι_mul_ι_self_of_unit (sum_sq_euclideanSpaceEquiv ω), neg_one_mul]
-  have hint : Integrable (sphereCoordinates fun η => sphericalMonogenicKernel n (k + 1) ω η *
-      (CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n (η : EuclideanSpace ℝ (Fin n))) *
-        sphereL2Clifford f η)) (sphereMeasure n) :=
-    integrable_sphereCoordinates_mul_of_continuous
-      (continuous_euclideanCliffordCoordinateEquiv_sphericalMonogenicKernel hn (k + 1) ω)
-      (integrable_sphereCoordinates_mul_of_continuous hι
-        (integrable_sphereCoordinates_sphereL2Clifford f))
-  rw [← sphereIntegral_mul_left _ hint, ← sphereIntegral_neg]
-  congr 1
-  funext η
-  have hη2 : ∀ Y : EuclideanCliffordAlgebra n,
-      CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n (η : EuclideanSpace ℝ (Fin n))) *
-        (CliffordAlgebra.ι (euclideanQuadraticForm n)
-          (euclideanSpaceEquiv n (η : EuclideanSpace ℝ (Fin n))) * Y) = -Y := fun Y => by
-    rw [← mul_assoc, ι_mul_ι_self_of_unit (sum_sq_euclideanSpaceEquiv η), neg_one_mul]
-  rw [sphericalMonogenicKernel_succ_eq_gegenbauer_half hn]
-  simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_assoc, hω2, hη2,
-    neg_mul, neg_neg]
-  abel_nf
+        sphereL2Clifford f η) :=
+  sphericalMonogenicPositionProjection_succ_ae_eq_of_kernel_eq (by omega) k
+    (sphericalMonogenicKernel_succ_eq_gegenbauer_half hn k)
+    (continuous_euclideanCliffordCoordinateEquiv_sphericalMonogenicKernel hn (k + 1)) f
 
 end CliffordAnalysis

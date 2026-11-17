@@ -15,8 +15,9 @@ On a finite-dimensional real inner product space `V`, with mathlib's `L²` Fouri
 defines the Fourier multiplier `T_σ = 𝓕⁻ ∘ (σ ·) ∘ 𝓕` on `L²(V; ℂ)` (`fourierMultiplierL2`):
 
 * `norm_fourierMultiplierL2_le` — `‖T_σ f‖ ≤ C ‖f‖` for `|σ| ≤ C`;
-* `fourierMultiplierL2_comp` — `T_σ T_τ = T_{στ}`; `fourierMultiplierL2_one` — `T_σ = 1` when
-  `σ = 1` almost everywhere;
+* `fourierMultiplierL2_comp` — `T_σ T_τ = T_{στ}`; `fourierMultiplierL2_one_of_ae` — `T_σ = 1`
+  when `σ = 1` almost everywhere; `sum_smul_fourierMultiplierL2_eq_smul` — `∑ᵢ cᵢ T_{σᵢ} = a`
+  when `∑ᵢ cᵢ σᵢ = a` almost everywhere;
 * `inner_fourierMultiplierL2` — `⟪T_σ f, g⟫ = ⟪f, T_{σ̄} g⟫`.
 
 For the Riesz symbols `−i⟨ξ, v⟩/|ξ|` (`rieszL2Symbol`) this gives **the Riesz transforms on `L²`**
@@ -240,6 +241,54 @@ theorem fourierMultiplierL2_const (c : ℂ) (f : L²) :
   change (Lp.fourierTransformₗᵢ V ℂ).symm (c • (Lp.fourierTransformₗᵢ V ℂ) f) = _
   rw [map_smul, LinearIsometryEquiv.symm_apply_apply]
 
+/-- **A purely imaginary symbol gives a skew-adjoint multiplier**: `T_σ* = −T_σ` when
+`σ̄ = −σ`. -/
+theorem inner_fourierMultiplierL2_of_conj_eq_neg (hσ : Measurable σ) {C : ℝ}
+    (hC : ∀ ξ, ‖σ ξ‖ ≤ C) (hconj : ∀ ξ, starRingEnd ℂ (σ ξ) = -σ ξ) (f g : L²) :
+    ⟪fourierMultiplierL2 σ f, g⟫ = -⟪f, fourierMultiplierL2 σ g⟫ := by
+  rw [inner_fourierMultiplierL2 hσ hC]
+  simp only [hconj]
+  have hneg : fourierMultiplierL2 (fun ξ => -σ ξ) g = -fourierMultiplierL2 σ g := by
+    have := fourierMultiplierL2_comp (σ := fun _ => (-1 : ℂ)) (τ := σ)
+      measurable_const (C := 1) (fun _ => by norm_num) hσ hC g
+    simp only [neg_one_mul] at this
+    rw [← this, fourierMultiplierL2_const, neg_one_smul]
+  rw [hneg, inner_neg_right]
+
+/-- **Fourier multipliers commute**: `T_σ T_τ = T_τ T_σ`. -/
+theorem fourierMultiplierL2_comm (hσ : Measurable σ) {C : ℝ} (hC : ∀ ξ, ‖σ ξ‖ ≤ C)
+    (hτ : Measurable τ) {C' : ℝ} (hC' : ∀ ξ, ‖τ ξ‖ ≤ C') (f : L²) :
+    fourierMultiplierL2 σ (fourierMultiplierL2 τ f) =
+      fourierMultiplierL2 τ (fourierMultiplierL2 σ f) := by
+  rw [fourierMultiplierL2_comp hσ hC hτ hC', fourierMultiplierL2_comp hτ hC' hσ hC]
+  simp only [mul_comm]
+
+/-- **A combination of Fourier multipliers whose symbols combine to a constant**:
+`∑ᵢ cᵢ T_{σᵢ} = a` when `∑ᵢ cᵢ σᵢ = a` almost everywhere. -/
+theorem sum_smul_fourierMultiplierL2_eq_smul {ι : Type*} (s : Finset ι) (c : ι → ℂ)
+    {σ : ι → V → ℂ} (hσ : ∀ i, Measurable (σ i)) {C : ι → ℝ} (hC : ∀ i ξ, ‖σ i ξ‖ ≤ C i)
+    {a : ℂ} (h : ∀ᵐ ξ ∂(volume : Measure V), ∑ i ∈ s, c i * σ i ξ = a) (f : L²) :
+    ∑ i ∈ s, c i • fourierMultiplierL2 (σ i) f = a • f := by
+  set Φ := Lp.fourierTransformₗᵢ V ℂ
+  have hsum : ∑ i ∈ s, c i • symbolMulL2 (σ i) (Φ f) = a • Φ f := by
+    refine Lp.ext ?_
+    have hall : ∀ᵐ ξ ∂(volume : Measure V), ∀ i ∈ s,
+        (⇑(c i • symbolMulL2 (σ i) (Φ f))) ξ = c i * σ i ξ * (Φ f : V → ℂ) ξ := by
+      refine (Filter.eventually_all_finset s).2 fun i _ => ?_
+      filter_upwards [Lp.coeFn_smul (c i) (symbolMulL2 (σ i) (Φ f)),
+        coeFn_symbolMulL2 (hσ i) (hC i) (Φ f)] with ξ h1 h2
+      rw [h1, Pi.smul_apply, h2, smul_eq_mul, mul_assoc]
+    filter_upwards [Lp.coeFn_finsetSum (μ := (volume : Measure V)) (p := 2) s
+      (fun i => c i • symbolMulL2 (σ i) (Φ f)), hall, h, Lp.coeFn_smul a (Φ f)]
+      with ξ h1 h2 h3 h4
+    rw [h1, Finset.sum_apply, h4, Pi.smul_apply, smul_eq_mul, ← h3, Finset.sum_mul]
+    exact Finset.sum_congr rfl h2
+  have hmap : ∑ i ∈ s, c i • fourierMultiplierL2 (σ i) f =
+      Φ.symm (∑ i ∈ s, c i • symbolMulL2 (σ i) (Φ f)) := by
+    simp only [map_sum, map_smul]
+    rfl
+  rw [hmap, hsum, map_smul, LinearIsometryEquiv.symm_apply_apply]
+
 /-- **The Riesz transforms on `L²`** [BDKDE05b, §3]: `‖R_v f‖ ≤ |v| ‖f‖`, `R_v* = −R_v`,
 `R_v R_w = R_w R_v`, and `∑ᵢ R_{bᵢ}² = −1` for an orthonormal basis `b`, `dim V ≥ 1`. -/
 theorem rieszTransformL2_properties [Nontrivial V] :
@@ -251,54 +300,22 @@ theorem rieszTransformL2_properties [Nontrivial V] :
         ∑ i, rieszTransformL2 V (b i) (rieszTransformL2 V (b i) f) = -f := by
   refine ⟨fun v f => norm_fourierMultiplierL2_le (measurable_rieszL2Symbol v)
     (norm_rieszL2Symbol_le v) f, fun v f g => ?_, fun v w f => ?_, fun b f => ?_⟩
-  · rw [rieszTransformL2, inner_fourierMultiplierL2 (measurable_rieszL2Symbol v)
-      (norm_rieszL2Symbol_le v)]
-    simp only [rieszL2Symbol_conj]
-    have hneg : fourierMultiplierL2 (fun ξ => -rieszL2Symbol V v ξ) g =
-        -fourierMultiplierL2 (rieszL2Symbol V v) g := by
-      have := fourierMultiplierL2_comp (σ := fun _ => (-1 : ℂ)) (τ := rieszL2Symbol V v)
-        measurable_const (C := 1) (fun _ => by norm_num) (measurable_rieszL2Symbol v)
-        (norm_rieszL2Symbol_le v) g
-      simp only [neg_one_mul] at this
-      rw [← this, fourierMultiplierL2_const, neg_one_smul]
-    rw [hneg, inner_neg_right]
-  · rw [rieszTransformL2, rieszTransformL2,
-      fourierMultiplierL2_comp (measurable_rieszL2Symbol v) (norm_rieszL2Symbol_le v)
-        (measurable_rieszL2Symbol w) (norm_rieszL2Symbol_le w),
-      fourierMultiplierL2_comp (measurable_rieszL2Symbol w) (norm_rieszL2Symbol_le w)
-        (measurable_rieszL2Symbol v) (norm_rieszL2Symbol_le v)]
-    simp only [mul_comm]
+  · exact inner_fourierMultiplierL2_of_conj_eq_neg (measurable_rieszL2Symbol v)
+      (norm_rieszL2Symbol_le v) (rieszL2Symbol_conj v) f g
+  · exact fourierMultiplierL2_comm (measurable_rieszL2Symbol v) (norm_rieszL2Symbol_le v)
+      (measurable_rieszL2Symbol w) (norm_rieszL2Symbol_le w) f
   · have hcomp : ∀ i, rieszTransformL2 V (b i) (rieszTransformL2 V (b i) f) =
         fourierMultiplierL2 (fun ξ => rieszL2Symbol V (b i) ξ * rieszL2Symbol V (b i) ξ) f :=
       fun i => fourierMultiplierL2_comp (measurable_rieszL2Symbol _) (norm_rieszL2Symbol_le _)
         (measurable_rieszL2Symbol _) (norm_rieszL2Symbol_le _) f
-    simp only [hcomp, fourierMultiplierL2_apply]
-    change ∑ i, (Lp.fourierTransformₗᵢ V ℂ).symm _ = _
-    rw [← map_sum]
-    set Ff : L² := 𝓕 f
-    have hsum : ∑ i, symbolMulL2 (fun ξ => rieszL2Symbol V (b i) ξ * rieszL2Symbol V (b i) ξ) Ff =
-        -Ff := by
-      have h0 : ∀ᵐ ξ ∂(volume : Measure V), ξ ≠ 0 := Measure.ae_ne volume 0
-      refine Lp.ext ?_
-      have hfin := Lp.coeFn_finsetSum (μ := (volume : Measure V)) (p := 2) Finset.univ
-        (fun i => symbolMulL2 (fun ξ => rieszL2Symbol V (b i) ξ * rieszL2Symbol V (b i) ξ) Ff)
-      have hall : ∀ᵐ ξ ∂(volume : Measure V), ∀ i,
-          (symbolMulL2 (fun ξ => rieszL2Symbol V (b i) ξ * rieszL2Symbol V (b i) ξ) Ff : V → ℂ) ξ
-            = rieszL2Symbol V (b i) ξ * rieszL2Symbol V (b i) ξ * (Ff : V → ℂ) ξ := by
-        rw [ae_all_iff]
-        intro i
-        have hb : ∀ ξ, ‖rieszL2Symbol V (b i) ξ * rieszL2Symbol V (b i) ξ‖ ≤ ‖b i‖ * ‖b i‖ := fun ξ => by
-          rw [norm_mul]
-          exact mul_le_mul (norm_rieszL2Symbol_le _ _) (norm_rieszL2Symbol_le _ _) (norm_nonneg _)
-            (norm_nonneg _)
-        have hm2 : Measurable (fun ξ => rieszL2Symbol V (b i) ξ * rieszL2Symbol V (b i) ξ) :=
-          (measurable_rieszL2Symbol _).mul (measurable_rieszL2Symbol _)
-        exact coeFn_symbolMulL2 hm2 hb Ff
-      filter_upwards [hfin, hall, h0, Lp.coeFn_neg Ff] with ξ h1 h2 h3 h4
-      rw [h1, Finset.sum_apply, h4, Pi.neg_apply]
-      simp only [h2, ← Finset.sum_mul, sum_rieszSymbol_mul_self b h3, neg_one_mul]
-    rw [hsum, map_neg]
-    exact congrArg Neg.neg ((Lp.fourierTransformₗᵢ V ℂ).symm_apply_apply f)
+    have h := sum_smul_fourierMultiplierL2_eq_smul Finset.univ (fun _ => 1)
+      (σ := fun i ξ => rieszL2Symbol V (b i) ξ * rieszL2Symbol V (b i) ξ)
+      (fun i => (measurable_rieszL2Symbol _).mul (measurable_rieszL2Symbol _))
+      (fun i ξ => (norm_mul_le _ _).trans (mul_le_mul (norm_rieszL2Symbol_le _ _)
+        (norm_rieszL2Symbol_le _ _) (norm_nonneg _) (norm_nonneg _)))
+      (a := -1) ((Measure.ae_ne volume 0).mono fun ξ hξ => by
+        simpa only [one_mul] using sum_rieszSymbol_mul_self b hξ) f
+    simpa only [hcomp, one_smul, neg_one_smul] using h
 
 /-- **The Riesz transforms on Schwartz functions** [BDeS04c], `dim V ≥ 1`: `R_v f` is the principal
 value convolution `Γ((m + 1)/2)/π^{(m+1)/2} Pv ⟨x, v⟩/r^{m+1} ∗ f`, `m = dim V`, almost

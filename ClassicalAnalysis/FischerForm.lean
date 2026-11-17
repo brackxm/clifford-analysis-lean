@@ -76,6 +76,17 @@ theorem fischerFactorial_add_single (α : Fin n →₀ ℕ) (i : Fin n) :
     have hji : j ≠ i := (Finset.mem_erase.mp hj).1
     simp [hji]
 
+/-- **`∂ᵢ` lowers the degree by one**: `(∂ᵢ p)_d = ∂ᵢ (p_{d+1})`, over any commutative semiring
+and any set of variables. -/
+theorem homogeneousComponent_pderiv {R σ : Type*} [CommSemiring R] (i : σ) (d : ℕ)
+    (p : MvPolynomial σ R) :
+    homogeneousComponent d (pderiv i p) = pderiv i (homogeneousComponent (d + 1) p) := by
+  classical
+  ext α
+  simp only [coeff_pderiv, coeff_homogeneousComponent, map_add, Finsupp.degree_single,
+    add_left_inj]
+  split_ifs <;> simp
+
 section CommSemiring
 
 variable [CommSemiring 𝕜]

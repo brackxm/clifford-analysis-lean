@@ -374,6 +374,12 @@ theorem smoothPartial_congr_of_eventuallyEq (i : Fin n) (h : f =ᶠ[𝓝 x] g) :
   simp only [smoothPartial]
   exact congrArg _ (funext fun s => (hline s).deriv_eq)
 
+/-- Coordinate derivatives of functions that agree near `x` agree near `x`. -/
+theorem smoothPartial_eventuallyEq_of_eventuallyEq (i : Fin n) (h : f =ᶠ[𝓝 x] g) :
+    smoothPartial i f =ᶠ[𝓝 x] smoothPartial i g := by
+  filter_upwards [Filter.Eventually.eventually_nhds h] with y hy
+  exact smoothPartial_congr_of_eventuallyEq i hy
+
 /-- The Dirac operator only sees the germ of its argument. -/
 theorem smoothDirac_congr_of_eventuallyEq (h : f =ᶠ[𝓝 x] g) :
     smoothDirac f x = smoothDirac g x :=

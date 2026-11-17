@@ -124,6 +124,14 @@ public import ClassicalAnalysis.Gegenbauer.Homogenization
 public import ClassicalAnalysis.Gegenbauer.Orthogonality
 public import ClassicalAnalysis.Gegenbauer.Rodrigues
 public import ClassicalAnalysis.Gegenbauer.UniformBound
+public import ClassicalAnalysis.CylindricalRiemannLebesgue
+public import ClassicalAnalysis.CylindricalSpectrumSeries
+public import ClassicalAnalysis.HypergeometricIntegrals
+public import ClassicalAnalysis.Gegenbauer.WeightedIntegral
+public import ClassicalAnalysis.KummerFunction
+public import ClassicalAnalysis.PochhammerVandermonde
+public import ClassicalAnalysis.SphericalCoordinatesThree
+public import ClassicalAnalysis.WatsonSummation
 public import ClassicalAnalysis.SignumFourier
 public import ClassicalAnalysis.NormalizedRadial.Fourier
 public import ClassicalAnalysis.UnitaryFourier
@@ -149,6 +157,7 @@ public import ClassicalAnalysis.HalfSpace.PoissonNontangential
 public import ClassicalAnalysis.HyperplaneRadon
 public import ClassicalAnalysis.HyperplaneRadonKernels
 public import ClassicalAnalysis.DiracWeylAlgebra
+public import ClassicalAnalysis.DiracWeylCasimir
 public import ClassicalAnalysis.DiracWeylIntertwining
 public import ClassicalAnalysis.LadderOperators
 public import ClassicalAnalysis.DiracWeylLadder
@@ -211,6 +220,27 @@ public import ClassicalAnalysis.Spinor.MasslessSpinOne
 public import ClassicalAnalysis.Spinor.MasslessSpinOneForms
 public import ClassicalAnalysis.Spinor.MasslessSpinOneFischer
 public import ClassicalAnalysis.Spinor.MasslessSpinOneKernels
+public import ClassicalAnalysis.SeminormedDifferentiability
+public import ClassicalAnalysis.SeminormedConvergence
+public import ClassicalAnalysis.SeminormedDifferentiabilityIncomplete
+public import ClassicalAnalysis.HilbertInvolutionAlgebra
+public import ClassicalAnalysis.SchurTest
+public import ClassicalAnalysis.SmoothDomain.DefiningFunction
+public import ClassicalAnalysis.SmoothDomain.SurfaceMeasure
+public import ClassicalAnalysis.SmoothDomain.SurfaceBounds
+public import ClassicalAnalysis.SmoothDomain.ParallelDomain
+public import ClassicalAnalysis.SmoothDomain.ParallelVolume
+public import ClassicalAnalysis.MetricTensor
+public import ClassicalAnalysis.GridDifference
+public import ClassicalAnalysis.GridFourier
+public import ClassicalAnalysis.GridGraph
+public import ClassicalAnalysis.PolynomialDifference
+public import ClassicalAnalysis.DiracPositionInverse
+public import ClassicalAnalysis.AlgebraValuedPolynomial
+public import ClassicalAnalysis.MetricMatrix
+public import ClassicalAnalysis.UmbrellaVectors
+public import ClassicalAnalysis.MetricPoisson
+public import ClassicalAnalysis.MetricRieszL2
 
 /-!
 # Classical analysis
