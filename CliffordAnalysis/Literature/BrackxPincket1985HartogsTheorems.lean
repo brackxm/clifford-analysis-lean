@@ -5,9 +5,9 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.CKBiregularBounded
-public import CliffordAnalysis.FunctionTheory.CKBiregularExtension
-public import CliffordAnalysis.FunctionTheory.CKBiregularHartogs
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularBounded
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularExtension
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularHartogs
 
 /-!
 # [BP84]: Two Hartogs theorems for nullsolutions of overdetermined systems in Euclidean space
@@ -38,7 +38,7 @@ Where the formal statement departs from the paper:
 * in Theorem 2.4 "real-analytic" is `AnalyticOnNhd ℝ` of the coordinates `𝔈 f`; the theorem holds
   for every `n`, `n = 0` separately (a biregular function is then locally constant).  The paper
   proves it from Siciak's theorem (Lemma 2.3); here it is proved after Boman, by local boundedness
-  and Theorem 2.2 (`FunctionTheory/CKBiregularHartogs.lean`);
+  and Theorem 2.2 (`FunctionTheory/CK/CKBiregularHartogs.lean`);
 * Corollary 2.5 is stated for `n ≥ 1`, which the harmonicity of the slices uses.  It, the
   derivatives of Theorem 2.12, the example of 3.2 and Theorem 3.3 use the joint regularity of a
   biregular function; it comes from Theorem 2.4 through the local bound it gives

@@ -21,7 +21,7 @@ eigenfunctions of the Fourier–Bessel transform `𝓕_bes` of `Transform/Fourie
 with, `n = ⌊k/2⌋` and `ν₁ = (m − 1)/2`,
 `μ_k = Γ(ν₁)(2n)!/(n! Γ(n + ν₁) 4ⁿ)` for even `k`, `μ_k = −Γ(ν₁)(2n + 1)!/(2 n! Γ(n + ν₁ + 1) 4ⁿ)`
 for odd `k` (`fourierBesselEigenBase`, the forms of `eigenvalue_pochhammer_even`,
-`eigenvalue_pochhammer_odd` in `ClassicalAnalysis/EvenDimensionGammaProducts.lean`), and the sign
+`eigenvalue_pochhammer_odd` in `ClassicalAnalysis/SpecialFunctions/EvenDimensionGammaProducts.lean`), and the sign
 `ε(s, k) = (−1)^{⌊s/2⌋}`, times `−1` when `s` and `k` are both odd (`fourierBesselSign`).
 
 The proof:
@@ -274,7 +274,7 @@ theorem coe_sqrtTwoRealizeSmooth (P : CliffordPolynomial m) :
 theorem smoothDiracWeylC_laplacian_apply (g : cliffordSmoothFun m) (ξ : E) :
     (smoothDiracWeylC m).laplacian g ξ =
       ∑ j : Fin m, fderiv ℝ (fun y => fderiv ℝ g y (unitVec j)) ξ (unitVec j) := by
-  simp only [WeylSystem.laplacian, LinearMap.sum_apply, Module.End.mul_apply,
+  simp only [WeylSystem.laplacian, LinearMap.sum_apply, mul_apply_eq_comp,
     cliffordSmoothFun.sum_apply]
   rfl
 
@@ -297,7 +297,7 @@ theorem isHarmonicHomogeneous_sqrtTwoRealizeC : IsHarmonicHomogeneous k (sqrtTwo
   harmonic x := by
     have h := (smoothDiracWeylC m).dirac_mul_dirac
     have h0 : (smoothDiracWeylC m).laplacian (sqrtTwoRealizeSmooth m P) = 0 := by
-      rw [← neg_neg (smoothDiracWeylC m).laplacian, ← h, LinearMap.neg_apply, Module.End.mul_apply,
+      rw [← neg_neg (smoothDiracWeylC m).laplacian, ← h, LinearMap.neg_apply, mul_apply_eq_comp,
         dirac_sqrtTwoRealizeSmooth hP, map_zero, neg_zero]
     have h1 := congrArg (fun g : cliffordSmoothFun m => g x) h0
     simp only [smoothDiracWeylC_laplacian_apply, coe_sqrtTwoRealizeSmooth,
@@ -359,7 +359,7 @@ theorem euler_fourierBesselExpHalf :
       (k : ℂ) • fourierBesselExpHalf m hm P := by
   have h := congrArg (fun T : Module.End ℂ (cliffordSmoothFun m) => T (fourierBesselExpHalf m hm P))
     (smoothDiracWeylC m).pos_mul_dirac
-  simp only [Module.End.mul_apply, dirac_fourierBesselExpHalf hm hP, map_zero, LinearMap.sub_apply,
+  simp only [mul_apply_eq_comp, dirac_fourierBesselExpHalf hm hP, map_zero, LinearMap.sub_apply,
     LinearMap.neg_apply] at h
   have hG : (smoothDiracWeylC m).gamma (fourierBesselExpHalf m hm P) =
       (-(k : ℂ)) • fourierBesselExpHalf m hm P := by

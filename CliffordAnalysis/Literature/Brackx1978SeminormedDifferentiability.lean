@@ -5,8 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.SeminormedConvergence
-public import ClassicalAnalysis.SeminormedDifferentiabilityIncomplete
+public import ClassicalAnalysis.Seminormed.SeminormedConvergence
+public import ClassicalAnalysis.Seminormed.SeminormedDifferentiabilityIncomplete
 
 /-!
 # [Bra78s]: Differentiability and convergence for functions with values in a seminormed space
@@ -36,7 +36,7 @@ values on `Ω` entering.  Definition 2.1 is `HasSeminormDerivAt p Ω f D c` (`D`
 `IsUniformDifferentiabilityPointOf`, `uniformDifferentiabilitySet` (`G_{p,α}(f)`); Definition 4.1
 `ConvergesOnNeighbourhoods`, Definition 4.2 `ConvergesQuasiUniformlyOn`; `g_{n,x₀}`, `g_{x₀}` are
 `remainderQuotient (F n) (D n) x₀`, `remainderQuotient f L x₀` (`ClassicalAnalysis/
-SeminormedDifferentiability.lean`, `ClassicalAnalysis/SeminormedConvergence.lean`).
+SeminormedDifferentiability.lean`, `ClassicalAnalysis/Seminormed/SeminormedConvergence.lean`).
 
 Where the formal statement departs from the paper:
 

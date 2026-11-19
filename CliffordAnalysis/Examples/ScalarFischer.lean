@@ -117,14 +117,14 @@ theorem sqFischerData_spec :
 theorem sq_eq_sum_sqFischerData :
     (X (0 : Fin 2) ^ 2 : MvPolynomial (Fin 2) ℝ) =
       ∑ j ∈ Finset.range (2 / 2 + 1),
-        scalarRadiusSquared 2 ^ j * sqFischerData j := by
+        scalarRadiusSq 2 ^ j * sqFischerData j := by
   have hhalf :
       (C (1 / 2 : ℝ) : MvPolynomial (Fin 2) ℝ) + C (1 / 2 : ℝ) = 1 := by
     rw [← MvPolynomial.C_add]
     norm_num
   have hradius :
-      scalarRadiusSquared 2 = (X (0 : Fin 2) ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) ℝ) := by
-    rw [scalarRadiusSquared, Fin.sum_univ_two]
+      scalarRadiusSq 2 = (X (0 : Fin 2) ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) ℝ) := by
+    rw [scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, Fin.sum_univ_two]
   rw [show (2 : ℕ) / 2 + 1 = 2 from rfl, Finset.sum_range_succ,
     Finset.sum_range_one, hradius, sqFischerData_zero, sqFischerData_succ]
   calc (X (0 : Fin 2) ^ 2 : MvPolynomial (Fin 2) ℝ)
@@ -317,10 +317,10 @@ theorem quarticFischerData_spec :
 theorem quartic_eq_sum_quarticFischerData :
     (C (8 : ℝ) * X (0 : Fin 2) ^ 4 : MvPolynomial (Fin 2) ℝ) =
       ∑ j ∈ Finset.range (4 / 2 + 1),
-        scalarRadiusSquared 2 ^ j * quarticFischerData j := by
+        scalarRadiusSq 2 ^ j * quarticFischerData j := by
   have hradius :
-      scalarRadiusSquared 2 = (X (0 : Fin 2) ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) ℝ) := by
-    rw [scalarRadiusSquared, Fin.sum_univ_two]
+      scalarRadiusSq 2 = (X (0 : Fin 2) ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) ℝ) := by
+    rw [scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, Fin.sum_univ_two]
   rw [show (4 : ℕ) / 2 + 1 = 3 from rfl, Finset.sum_range_succ, Finset.sum_range_succ,
     Finset.sum_range_one, hradius]
   show (C (8 : ℝ) * X (0 : Fin 2) ^ 4 : MvPolynomial (Fin 2) ℝ) =
@@ -411,10 +411,10 @@ theorem cubicFischerData_spec :
 theorem cubic_eq_sum_cubicFischerData :
     (C (4 : ℝ) * X (0 : Fin 2) ^ 3 : MvPolynomial (Fin 2) ℝ) =
       ∑ j ∈ Finset.range (3 / 2 + 1),
-        scalarRadiusSquared 2 ^ j * cubicFischerData j := by
+        scalarRadiusSq 2 ^ j * cubicFischerData j := by
   have hradius :
-      scalarRadiusSquared 2 = (X (0 : Fin 2) ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) ℝ) := by
-    rw [scalarRadiusSquared, Fin.sum_univ_two]
+      scalarRadiusSq 2 = (X (0 : Fin 2) ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) ℝ) := by
+    rw [scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, Fin.sum_univ_two]
   rw [show (3 : ℕ) / 2 + 1 = 2 from rfl, Finset.sum_range_succ, Finset.sum_range_one, hradius]
   show (C (4 : ℝ) * X (0 : Fin 2) ^ 3 : MvPolynomial (Fin 2) ℝ) =
     (X (0 : Fin 2) ^ 2 + X 1 ^ 2) ^ 0 * (X 0 ^ 3 - C (3 : ℝ) * X 0 * X 1 ^ 2) +

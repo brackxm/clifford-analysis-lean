@@ -9,7 +9,7 @@ public import CliffordAnalysis.Polynomial.MonogenicProjectionExpansion
 public import CliffordAnalysis.Spherical.Kelvin
 public import CliffordAnalysis.Spherical.MonogenicKernel
 public import CliffordAnalysis.Spherical.PolynomialCliffordHermiteMonogenic
-public import ClassicalAnalysis.DiracWeylCasimir
+public import ClassicalAnalysis.DiracWeyl.DiracWeylCasimir
 
 /-!
 # The monogenic projection through the inversion
@@ -71,12 +71,12 @@ theorem polynomialInversionStep_apply_of_mem {d : ℕ} {f : CliffordPolynomial n
     change polynomialEuler f = _
     rw [polynomialEuler_eq_nsmul_of_mem_homogeneous hf, Nat.cast_smul_eq_nsmul]
   simp only [polynomialInversionStep, DiracWeylSystem.inversionStep, LinearMap.add_apply,
-    Module.End.mul_apply, polynomialDiracWeyl_pos, polynomialDiracWeyl_G_apply,
+    mul_apply_eq_comp, polynomialDiracWeyl_pos, polynomialDiracWeyl_G_apply,
     polynomialDiracWeyl_X_apply, polynomialDiracWeyl_D_apply]
   have h2 : (2 : Module.End ℝ (CliffordPolynomial n)) ((polynomialDiracWeyl n).euler f) +
       (n : Module.End ℝ (CliffordPolynomial n)) f = ((n : ℝ) + 2 * d) • f := by
     rw [hE, show (2 : Module.End ℝ (CliffordPolynomial n)) = ((2 : ℕ) : Module.End ℝ _) from rfl,
-      Module.End.natCast_apply, Module.End.natCast_apply, ← Nat.cast_smul_eq_nsmul ℝ,
+      natCast_apply_eq_smul, natCast_apply_eq_smul, ← Nat.cast_smul_eq_nsmul ℝ,
       ← Nat.cast_smul_eq_nsmul ℝ]
     push_cast
     module
@@ -112,7 +112,7 @@ theorem polynomialInversionStep_mem_monogenic {d : ℕ} {M : CliffordPolynomial 
   refine ⟨polynomialInversionStep_mem hM.1 i, ?_⟩
   have h := congrArg (fun T : Module.End ℝ (CliffordPolynomial n) => T M)
     ((polynomialDiracWeyl n).dirac_mul_inversionStep i)
-  simp only [Module.End.mul_apply, polynomialDiracWeyl_dirac, polynomialDiracLinearMap_apply] at h
+  simp only [mul_apply_eq_comp, polynomialDiracWeyl_dirac, polynomialDiracLinearMap_apply] at h
   rw [PolynomialMonogenic, h, hM.2, map_zero]
 
 /-- **[BDeSES08, Lemma], p. 4, corrected**: for `f ∈ M_d`,

@@ -86,15 +86,6 @@ variable {n : ℕ}
 
 /-! ## The Euclidean norm and the measure-preserving identification -/
 
-/-- The Euclidean norm `|x| = √(∑ᵢ xᵢ²)` of a coordinate point.  Not `‖x‖`, which on
-`EuclideanPoint n = Fin n → ℝ` is the sup norm. -/
-def euclideanNorm (x : EuclideanPoint n) : ℝ :=
-  Real.sqrt (euclideanNormSq x)
-
-/-- `|x|² = ∑ᵢ xᵢ²`. -/
-theorem sq_euclideanNorm (x : EuclideanPoint n) : euclideanNorm x ^ 2 = euclideanNormSq x :=
-  Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg (x i))
-
 /-- **The metric compatibility of the two models.**  Mathlib's Euclidean norm, read on
 `EuclideanPoint n` through `euclideanSpaceEquiv`, is `euclideanNorm`. -/
 theorem norm_euclideanSpaceEquiv_symm (x : EuclideanPoint n) :
@@ -123,19 +114,6 @@ theorem sum_sq_euclideanSpaceEquiv (u : unitSphere n) :
 theorem euclideanNorm_unitSphere (ω : unitSphere n) :
     euclideanNorm (euclideanSpaceEquiv n ω) = 1 := by
   rw [euclideanNorm_euclideanSpaceEquiv, mem_unitSphere_iff.1 ω.2]
-
-/-- `|t y| = |t| |y|`. -/
-theorem euclideanNorm_smul (t : ℝ) (y : EuclideanPoint n) :
-    euclideanNorm (t • y) = |t| * euclideanNorm y := by
-  have h1 := euclideanNorm_euclideanSpaceEquiv ((euclideanSpaceEquiv n).symm (t • y))
-  have h2 := euclideanNorm_euclideanSpaceEquiv ((euclideanSpaceEquiv n).symm y)
-  rw [ContinuousLinearEquiv.apply_symm_apply] at h1 h2
-  rw [h1, h2, map_smul, norm_smul, Real.norm_eq_abs]
-
-/-- A coordinate is bounded by the norm: `|xᵢ| ≤ |x|`. -/
-theorem abs_apply_le_euclideanNorm (x : EuclideanPoint n) (i : Fin n) : |x i| ≤ euclideanNorm x :=
-  Real.abs_le_sqrt (Finset.single_le_sum (f := fun j => x j ^ 2) (fun j _ => sq_nonneg (x j))
-    (Finset.mem_univ i))
 
 /-- The identification `EuclideanSpace ℝ (Fin n) ≃ EuclideanPoint n` is measure preserving for
 the two volumes: it is `WithLp.ofLp`, and this is mathlib's `PiLp.volume_preserving_ofLp`. -/
@@ -426,11 +404,5 @@ theorem integral_gaussian_eq_sqrt_two_pi_pow (hn : 0 < n) :
   field_simp
 
 end Polar
-
-/-- `x ≠ 0` has positive Euclidean norm. -/
-theorem euclideanNorm_pos_of_ne_zero {x : EuclideanPoint (n + 1)} (hx : x ≠ 0) :
-    0 < euclideanNorm x := by
-  rw [← norm_euclideanSpaceEquiv_symm]
-  exact norm_pos_iff.2 fun h => hx (by simpa using congrArg (euclideanSpaceEquiv (n + 1)) h)
 
 end CliffordAnalysis

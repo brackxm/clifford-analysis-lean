@@ -6,6 +6,8 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.HalfSpace.PoissonKernel
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.MeasureTheory.Covering.DensityTheorem
 
 /-!
 # Non-tangential limits of the half-space Poisson integral
@@ -282,7 +284,7 @@ theorem tendsto_integral_div_add_pow_mul {g : EuclideanSpace ℝ (Fin n) → ℝ
     calc s t ≤ (t ^ n)⁻¹ * ∫ y in closedBall x₀ t, g y := by
           refine mul_le_mul_of_nonneg_left ?_ (by positivity)
           exact setIntegral_mono_set hg.integrableOn (Eventually.of_forall hg0)
-            ball_subset_closedBall.eventuallyLE
+            ball_subset_closedBall.eventuallySubset
       _ = ω * A t := by rw [hI]; field_simp
   have hslim : Tendsto s (𝓝[>] 0) (𝓝 0) := by
     refine squeeze_zero' (eventually_nhdsWithin_of_forall fun t ht => hs0 t ht)

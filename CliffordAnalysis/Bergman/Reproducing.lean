@@ -48,7 +48,7 @@ theorem integral_norm_le_norm_mul_sqrt (F : CliffordUnitBallL2 n) :
     rw [Measure.restrict_apply_univ]; exact measure_ball_lt_top
   have h := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := μ) (p := 1) (q := 2) one_le_two
     (Lp.aestronglyMeasurable F)
-  rw [integral_norm_eq_lintegral_enorm (Lp.aestronglyMeasurable F), ← eLpNorm_one_eq_lintegral_enorm,
+  rw [integral_norm_eq_lintegral_eNorm (Lp.aestronglyMeasurable F), ← eLpNorm_one_eq_lintegral_eNorm,
     Lp.norm_def]
   have hne : eLpNorm (F : 𝔼 → EuclideanSpace ℝ (Finset (Fin n))) 2 μ * μ Set.univ ^
       (1 / (1 : ENNReal).toReal - 1 / (2 : ENNReal).toReal) ≠ ⊤ :=

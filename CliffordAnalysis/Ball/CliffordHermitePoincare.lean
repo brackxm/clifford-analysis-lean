@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Ball.CliffordHermiteOperator
-public import ClassicalAnalysis.DiagonalFunctionalCalculus
+public import ClassicalAnalysis.Operator.DiagonalFunctionalCalculus
 
 
 /-!

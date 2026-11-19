@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.Subharmonic.ArcsineMeasure
-public import Mathlib.MeasureTheory.Measure.Haar.Unique
 
 /-!
 # Potentials of restrictions of the arcsine measure

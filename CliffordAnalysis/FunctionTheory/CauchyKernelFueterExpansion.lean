@@ -47,7 +47,7 @@ normal-convergence bound is stated.
 The source derives (11.10) from the expansion (11.7) of the potential `|y − x|^{1−m}` by applying
 `D̄_x` and rearranging (11.9); here (11.10) is the Taylor expansion of the monogenic function
 `u ↦ E(y − u)` on the ball `|u| < |y|` (`hasSum_ckTaylorTerm_of_ball_subset`) with its Taylor
-terms written through the spatial derivatives (`ckTaylorTerm_eq_sum_ckSpatialIteratedDeriv`).
+terms written through the spatial derivatives (`ckTaylorTerm_eq_sum_ckSpatialPartialWord`).
 The source obtains (11.11) since `E` is also right monogenic; here (11.11) follows from (11.10)
 term by term through the reversion `a ↦ ã`: it fixes `E`, hence the Taylor terms of
 `E(y − ·)` and each `W_{l₁…l_k}(y)`, and it fixes each `V_{l₁…l_k}(x)`, a mean over all orderings
@@ -188,11 +188,11 @@ theorem reverse_iteratedFDeriv_ckCoordinates
 `W_{l₁…l_k}(y) = [∂_{u_{l₁}} ⋯ ∂_{u_{l_k}} E(y − u)]_{u=0}`. -/
 def ckCauchyKernelDeriv (y : ℝ × EuclideanPoint n) {k : ℕ} (l : Fin k → Fin n) :
     EuclideanCliffordAlgebra n :=
-  ckSpatialIteratedDeriv (fun u => ckCauchyKernel n (y - u)) 0 l
+  ckSpatialPartialWord (fun u => ckCauchyKernel n (y - u)) 0 l
 
 /-- **`W_{l₁…l_k}(y) = (−1)ᵏ ∂_{y_{l₁}} ⋯ ∂_{y_{l_k}} E(y)`** [BDS82, 11.4.2, p. 79]. -/
 theorem ckCauchyKernelDeriv_eq (y : ℝ × EuclideanPoint n) {k : ℕ} (l : Fin k → Fin n) :
-    ckCauchyKernelDeriv y l = (-1 : ℝ) ^ k • ckSpatialIteratedDeriv (ckCauchyKernel n) y l := by
+    ckCauchyKernelDeriv y l = (-1 : ℝ) ^ k • ckSpatialPartialWord (ckCauchyKernel n) y l := by
   set g : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n :=
     fun v => ckCoordinates (ckCauchyKernel n) (v - -y)
   set ν : (ℝ × EuclideanPoint n) ≃L[ℝ] ℝ × EuclideanPoint n := ContinuousLinearEquiv.neg ℝ
@@ -208,7 +208,7 @@ theorem ckCauchyKernelDeriv_eq (y : ℝ × EuclideanPoint n) {k : ℕ} (l : Fin 
   have hg : iteratedFDeriv ℝ k g (ν 0) =
       iteratedFDeriv ℝ k (ckCoordinates (ckCauchyKernel n)) y := by
     simp only [g, iteratedFDeriv_comp_sub, map_zero, zero_sub, neg_neg]
-  rw [ckCauchyKernelDeriv, ckSpatialIteratedDeriv, ckSpatialIteratedDeriv, hc, hν, hg, ← map_smul]
+  rw [ckCauchyKernelDeriv, ckSpatialPartialWord, ckSpatialPartialWord, hc, hν, hg, ← map_smul]
   congr 1
   rw [ContinuousMultilinearMap.compContinuousLinearMap_apply]
   have h := (iteratedFDeriv ℝ k (ckCoordinates (ckCauchyKernel n)) y).map_smul_univ
@@ -255,7 +255,7 @@ theorem ckTaylorTerm_ckCauchyKernel_sub (hn : 1 ≤ n) {y : ℝ × EuclideanPoin
     show y - 0 ∈ axialDomain n ckKernelDomain
     rw [sub_zero]
     exact mem_ckKernelDomain hy
-  rw [ckTaylorTerm_eq_sum_ckSpatialIteratedDeriv hn (isOpen_ckCauchyKernelSubDomain y)
+  rw [ckTaylorTerm_eq_sum_ckSpatialPartialWord hn (isOpen_ckCauchyKernelSubDomain y)
     (smoothCKMonogenicOnNhd_ckCauchyKernel_sub y) h0 k, map_sum, Finset.sum_apply]
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [ckRealize_ckRightMul]

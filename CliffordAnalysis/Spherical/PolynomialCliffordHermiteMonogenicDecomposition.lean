@@ -138,9 +138,9 @@ theorem pchGammaShift_piece {i : ℕ × ℕ} {f : CliffordPolynomial m}
     (hf : f ∈ cliffordHermitePolyPiece m i) : pchGammaShift m f = pchGammaShiftEigen m i • f := by
   obtain ⟨P, hP, rfl⟩ := hf
   change pchGammaShift m (cliffordHermite i.1 P) = _
-  rw [pchGammaShift, LinearMap.sub_apply, LinearMap.sub_apply, Module.End.mul_apply,
+  rw [pchGammaShift, LinearMap.sub_apply, LinearMap.sub_apply, mul_apply_eq_comp,
     (cliffordHermite_eigen hP i.1).2, map_smul]
-  simp only [Module.End.natCast_apply, Module.End.ofNat_apply, ← Nat.cast_smul_eq_nsmul ℝ]
+  simp only [natCast_apply_eq_smul, Module.End.ofNat_apply, ← Nat.cast_smul_eq_nsmul ℝ]
   rw [pchGammaShiftEigen]
   change _ = _ • cliffordHermite i.1 P
   split_ifs <;> module

@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Polynomial.RadiusSquared
+public import CliffordAnalysis.Polynomial.RadiusSq
 
 /-!
 # Polynomial Dirac–Euler–position operator relations
@@ -253,18 +253,21 @@ theorem polynomialEuler_dirac_commutator
 
 /-- The position-square identity in application form, `X² f = -|x|² f`.
 
-**Definitional, not earned**: `polynomialRadiusSquaredLinearMap` is *defined* as
-`-(X ∘ X)`, so the proof is `polynomialRadiusSquared_apply` and nothing about the
+**Definitional, not earned**: `polynomialRadiusSqLinearMap` is *defined* as
+`-(X ∘ X)`, so the proof is `polynomialRadiusSq_apply` and nothing about the
 Clifford relations is used.  It is listed in this file's operator algebra beside
 `D² = -Δ` and `D X + X D = -2 E - n`, which are not definitional; do not read it as a
 result of the same kind.
 
-The Clifford content attached to `|x|²` lives in `polynomialRadiusSquared_tmul`, which
+The Clifford content attached to `|x|²` lives in `polynomialRadiusSq_tmul`, which
 identifies the operator with multiplication by `∑ i, xᵢ²`. -/
-theorem polynomialPosition_sq_eq_neg_radiusSquared
+theorem polynomialPosition_sq_eq_neg_radiusSq
     {n : ℕ} (f : CliffordPolynomial n) :
     polynomialPosition (polynomialPosition f) =
-      -polynomialRadiusSquared f := by
-  simp [polynomialRadiusSquared_apply]
+      -polynomialRadiusSq f := by
+  simp [polynomialRadiusSq_apply]
+
+@[deprecated (since := "2026-11-18")]
+alias polynomialPosition_sq_eq_neg_radiusSquared := polynomialPosition_sq_eq_neg_radiusSq
 
 end CliffordAnalysis

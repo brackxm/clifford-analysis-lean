@@ -403,7 +403,8 @@ theorem exists_setIntegral_le_parallel : ∃ s₁ : ℝ, 0 < s₁ ∧ s₁ ≤ 1
       rw [← Measure.prod_restrict, Measure.restrict_univ]
     rw [this]
     exact (ENNReal.continuous_ofReal.comp_continuousOn ((D.continuousOn_parallelSlabKernel ε).mono
-      fun p hp => hsI p.2 hp.2)).aemeasurable (MeasurableSet.univ.prod measurableSet_Icc)
+      fun p (hp : p ∈ univ ×ˢ I) => hsI p.2 hp.2)).aemeasurable
+      (MeasurableSet.univ.prod measurableSet_Icc)
   have hstep1 : ∀ ε, 0 < ε → ε ≤ 1 → ∫⁻ x, ENNReal.ofReal (g x) *
       ∫⁻ s in I, ENNReal.ofReal (D.parallelSlabKernel ε s x) =
         ENNReal.ofReal (D.slab q ε G) := by

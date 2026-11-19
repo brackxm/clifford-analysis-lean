@@ -229,7 +229,7 @@ theorem funkHecke_cpow_recurrence_re_succ_of_eqOn (hn : 2 ≤ n) {α : ℝ} (hα
   have hI := smoothCKMonogenicOnNhd_innerGeneralizedPower (α + 1 - k) hM
   have hOu := smoothCKMonogenicOnNhd_outerGeneralizedPower (α + 1 - k - 1) hM
   have hG := (hI.const_smul hO a).sub hO (hOu.const_smul hO b)
-  have hrep := eqOn_planeWaveIntegral_cpow_generalizedPower hn (α := α + 1) (by linarith) hM
+  have hrep := eqOn_planeWaveIntegral_cpow_generalizedPower_of_pos hn (α := α + 1) (by linarith) hM
   have hcast : ((α + 1 : ℝ) : ℂ) = (α : ℂ) + 1 := by push_cast; ring
   have key : ∀ p ∈ U, ((α + 1) * b' - (n + k + α) * b) • innerGeneralizedPower (α - k) k M p +
       ((α + 1) * a' - (α + 1 - k) * a) • outerGeneralizedPower (α - k - 1) k M p = 0 := by
@@ -274,7 +274,7 @@ theorem funkHecke_cpow_recurrence_re_succ (hn : 2 ≤ n) {α : ℝ} (hα : 0 < �
         (n + k + α) *
           funkHeckeCoefficient n (k + 1) (fun t => ((t : ℂ) ^ ((α + 1 : ℝ) : ℂ)).im) :=
   funkHecke_cpow_recurrence_re_succ_of_eqOn hn (by linarith) k fun hM =>
-    eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower hn hα hM
+    eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_pos hn hα hM
 
 /-- The recurrences of `funkHecke_cpow_recurrence_re` for `α > −1`, given (4.11) against `Pₖ`
 at `α`. -/
@@ -302,7 +302,7 @@ theorem funkHecke_cpow_recurrence_re_of_eqOn (hn : 2 ≤ n) {α : ℝ} (hα : -1
   have hOu := smoothCKMonogenicOnNhd_outerGeneralizedPower (α + 1 - k - 1) hM
   have hI := smoothCKMonogenicOnNhd_innerGeneralizedPower (α + 1 - k) hM
   have hG := (hOu.const_smul hO a₂).sub hO (hI.const_smul hO (-b₂))
-  have hrep := eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower hn (α := α + 1)
+  have hrep := eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_pos hn (α := α + 1)
       (by linarith) hM
   have hcast : ((α + 1 : ℝ) : ℂ) = (α : ℂ) + 1 := by push_cast; ring
   have key : ∀ p ∈ U, ((α + 1) * a - (n + k + α) * a₂) • innerGeneralizedPower (α - k) k M p +
@@ -344,6 +344,6 @@ theorem funkHecke_cpow_recurrence_re (hn : 2 ≤ n) {α : ℝ} (hα : 0 < α) (k
       (α + 1) * funkHeckeCoefficient n (k + 1) (fun t => ((t : ℂ) ^ (α : ℂ)).im) =
         (α + 1 - k) * funkHeckeCoefficient n k (fun t => ((t : ℂ) ^ ((α + 1 : ℝ) : ℂ)).im) :=
   funkHecke_cpow_recurrence_re_of_eqOn hn (by linarith) k fun hM =>
-    eqOn_planeWaveIntegral_cpow_generalizedPower hn hα hM
+    eqOn_planeWaveIntegral_cpow_generalizedPower_of_pos hn hα hM
 
 end CliffordAnalysis

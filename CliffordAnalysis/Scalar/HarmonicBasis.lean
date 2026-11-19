@@ -27,7 +27,7 @@ harmonic polynomial (`scalarHarmonicProjection_of_mem`).
 
 * **Independence.**  A combination of the chosen monomials has every exponent `α₀ ≤ 1`, so its
   degree in `x₀` is at most one.  If its harmonic projection vanishes it is `|x|² q`
-  (`exists_eq_scalarRadiusSquared_mul_of_scalarHarmonicProjection_eq_zero`), whose degree in
+  (`exists_eq_scalarRadiusSq_mul_of_scalarHarmonicProjection_eq_zero`), whose degree in
   `x₀` is `2 + deg_{x₀} q` unless `q = 0` (mathlib's `MvPolynomial.degreeOf_mul_eq`).  So it is
   `0`, and the monomials are independent.
 * **Count.**  Removing `x₀²` is a bijection from the exponents of degree `k + 2` with `α₀ ≥ 2`
@@ -70,10 +70,10 @@ theorem scalarFischerAssemblyEquiv_symm_apply (hn : 0 < n) {k : ℕ}
       (Finset.mem_range.mpr j.2)⟩ with hH
   have hassembly : scalarFischerAssemblyEquiv hn H = p := by
     refine Subtype.ext ?_
-    change ∑ j : Fin (k / 2 + 1), scalarRadiusSquared n ^ (j : ℕ) * (H j).1 = p.1
+    change ∑ j : Fin (k / 2 + 1), scalarRadiusSq n ^ (j : ℕ) * (H j).1 = p.1
     rw [scalarHarmonicFischer_reconstruction (d := k) p.1]
     exact Fin.sum_univ_eq_sum_range
-      (fun j => scalarRadiusSquared n ^ j * scalarHarmonicFischerComponent n k j p.1) (k / 2 + 1)
+      (fun j => scalarRadiusSq n ^ j * scalarHarmonicFischerComponent n k j p.1) (k / 2 + 1)
   calc ((scalarFischerAssemblyEquiv hn).symm p j).1
       = ((scalarFischerAssemblyEquiv hn).symm (scalarFischerAssemblyEquiv hn H) j).1 := by
         rw [hassembly]
@@ -100,36 +100,40 @@ theorem scalarHarmonicProjection_of_mem (hn : 0 < n) {k : ℕ}
 theorem exists_sub_scalarHarmonicProjection_eq_mul (hn : 0 < n) {k : ℕ}
     (p : ScalarHomogeneousPolynomial n k) :
     ∃ q : MvPolynomial (Fin n) ℝ,
-      p.1 - (scalarHarmonicProjection hn k p).1 = scalarRadiusSquared n * q := by
+      p.1 - (scalarHarmonicProjection hn k p).1 = scalarRadiusSq n * q := by
   refine ⟨∑ j ∈ Finset.range (k / 2),
-    scalarRadiusSquared n ^ j * scalarHarmonicFischerComponent n k (j + 1) p.1, ?_⟩
+    scalarRadiusSq n ^ j * scalarHarmonicFischerComponent n k (j + 1) p.1, ?_⟩
   rw [scalarHarmonicProjection_apply]
   have hrec := scalarHarmonicFischer_reconstruction (d := k) p.1
   set C : ℕ → MvPolynomial (Fin n) ℝ := fun j => scalarHarmonicFischerComponent n k j p.1
     with hC
-  change p.1 - C 0 = scalarRadiusSquared n * ∑ j ∈ Finset.range (k / 2),
-    scalarRadiusSquared n ^ j * C (j + 1)
-  change p.1 = ∑ j ∈ Finset.range (k / 2 + 1), scalarRadiusSquared n ^ j * C j at hrec
+  change p.1 - C 0 = scalarRadiusSq n * ∑ j ∈ Finset.range (k / 2),
+    scalarRadiusSq n ^ j * C (j + 1)
+  change p.1 = ∑ j ∈ Finset.range (k / 2 + 1), scalarRadiusSq n ^ j * C j at hrec
   rw [hrec, Finset.sum_range_succ', pow_zero, one_mul, add_sub_cancel_right, Finset.mul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [pow_succ, mul_comm (scalarRadiusSquared n ^ j), mul_assoc]
+  rw [pow_succ, mul_comm (scalarRadiusSq n ^ j), mul_assoc]
 
 /-- If the harmonic projection of `p` vanishes, `p` is divisible by `|x|²`. -/
-theorem exists_eq_scalarRadiusSquared_mul_of_scalarHarmonicProjection_eq_zero (hn : 0 < n)
+theorem exists_eq_scalarRadiusSq_mul_of_scalarHarmonicProjection_eq_zero (hn : 0 < n)
     {k : ℕ} {p : ScalarHomogeneousPolynomial n k} (hp : scalarHarmonicProjection hn k p = 0) :
-    ∃ q : MvPolynomial (Fin n) ℝ, p.1 = scalarRadiusSquared n * q := by
+    ∃ q : MvPolynomial (Fin n) ℝ, p.1 = scalarRadiusSq n * q := by
   obtain ⟨q, hq⟩ := exists_sub_scalarHarmonicProjection_eq_mul hn p
   rw [hp, Submodule.coe_zero, sub_zero] at hq
   exact ⟨q, hq⟩
 
+@[deprecated (since := "2026-11-18")]
+alias exists_eq_scalarRadiusSquared_mul_of_scalarHarmonicProjection_eq_zero :=
+  exists_eq_scalarRadiusSq_mul_of_scalarHarmonicProjection_eq_zero
+
 /-! ## Degree in the first variable -/
 
 /-- `|x|²` has degree two in each variable. -/
-theorem two_le_degreeOf_scalarRadiusSquared (i : Fin n) :
-    2 ≤ (scalarRadiusSquared n).degreeOf i := by
+theorem two_le_degreeOf_scalarRadiusSq (i : Fin n) :
+    2 ≤ (scalarRadiusSq n).degreeOf i := by
   classical
   refine MvPolynomial.monomial_le_degreeOf i (m := Finsupp.single i 2) ?_ |>.trans_eq' (by simp)
-  rw [MvPolynomial.mem_support_iff, scalarRadiusSquared, MvPolynomial.coeff_sum]
+  rw [MvPolynomial.mem_support_iff, scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, MvPolynomial.coeff_sum]
   rw [Finset.sum_eq_single i]
   · simp [MvPolynomial.coeff_X_pow]
   · intro j _ hji
@@ -138,18 +142,25 @@ theorem two_le_degreeOf_scalarRadiusSquared (i : Fin n) :
     exact absurd ((Finsupp.single_left_inj (by norm_num : (2 : ℕ) ≠ 0)).mp h) hji
   · simp
 
+@[deprecated (since := "2026-11-18")]
+alias two_le_degreeOf_scalarRadiusSquared := two_le_degreeOf_scalarRadiusSq
+
 /-- **A multiple of `|x|²` of degree at most one in some variable is zero.** -/
-theorem eq_zero_of_scalarRadiusSquared_mul_of_degreeOf_le_one {i : Fin n}
-    {q : MvPolynomial (Fin n) ℝ} (h : (scalarRadiusSquared n * q).degreeOf i ≤ 1) : q = 0 := by
+theorem eq_zero_of_scalarRadiusSq_mul_of_degreeOf_le_one {i : Fin n}
+    {q : MvPolynomial (Fin n) ℝ} (h : (scalarRadiusSq n * q).degreeOf i ≤ 1) : q = 0 := by
   by_contra hq
-  have hR : scalarRadiusSquared n ≠ 0 := by
+  have hR : scalarRadiusSq n ≠ 0 := by
     intro h0
-    have := two_le_degreeOf_scalarRadiusSquared i
+    have := two_le_degreeOf_scalarRadiusSq i
     rw [h0, MvPolynomial.degreeOf_zero] at this
     omega
   rw [MvPolynomial.degreeOf_mul_eq hR hq] at h
-  have := two_le_degreeOf_scalarRadiusSquared i
+  have := two_le_degreeOf_scalarRadiusSq i
   omega
+
+@[deprecated (since := "2026-11-18")]
+alias eq_zero_of_scalarRadiusSquared_mul_of_degreeOf_le_one :=
+  eq_zero_of_scalarRadiusSq_mul_of_degreeOf_le_one
 
 /-! ## The basis -/
 
@@ -189,10 +200,10 @@ theorem linearIndependent_scalarHarmonicProjection (hn : 0 < n) (k : ℕ) :
   rw [Submodule.disjoint_def]
   intro p hspan hker
   obtain ⟨q, hq⟩ :=
-    exists_eq_scalarRadiusSquared_mul_of_scalarHarmonicProjection_eq_zero hn hker
+    exists_eq_scalarRadiusSq_mul_of_scalarHarmonicProjection_eq_zero hn hker
   have hdeg := degreeOf_le_one_of_mem_span hn hspan
   rw [hq] at hdeg
-  have hq0 := eq_zero_of_scalarRadiusSquared_mul_of_degreeOf_le_one hdeg
+  have hq0 := eq_zero_of_scalarRadiusSq_mul_of_degreeOf_le_one hdeg
   refine Subtype.ext ?_
   rw [hq, hq0, mul_zero, Submodule.coe_zero]
 

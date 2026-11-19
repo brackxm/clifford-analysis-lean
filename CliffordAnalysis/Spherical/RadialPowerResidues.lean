@@ -5,8 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.HalfLinePowerResidues
-public import ClassicalAnalysis.ParametricSmooth
+public import ClassicalAnalysis.DistributionTheory.HalfLinePowerResidues
+public import ClassicalAnalysis.Calculus.ParametricSmooth
 public import CliffordAnalysis.Spherical.RadialIntegrability
 public import CliffordAnalysis.Spherical.Spin.Rotation
 
@@ -19,7 +19,7 @@ polar coordinates
 `⟨ρ^α, φ⟩ = ⟨x₊^{α+m−1}, M φ(0, ·)⟩`,  `Mφ(0, r) = ∫_{S^{m−1}} φ(rω) dσ(ω)`,
 
 the source's spherical mean up to the factor `A_m = σ(S^{m−1})`. So `ρ^α` extends holomorphically
-with the continuation of `x₊^λ` (`ClassicalAnalysis/HalfLinePowerResidues.lean`), with at most simple
+with the continuation of `x₊^λ` (`ClassicalAnalysis/DistributionTheory/HalfLinePowerResidues.lean`), with at most simple
 poles at `α = −m − j`, `j ∈ ℕ`, and residue `(Mφ)^{(j)}(0)/j!` there.
 
 * `sphereIntegralRadial`, `contDiff_sphereIntegralRadial` — `M(r) = ∫_{S^{m−1}} φ(rω) dσ(ω)` for

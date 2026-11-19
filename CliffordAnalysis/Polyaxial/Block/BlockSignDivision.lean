@@ -148,13 +148,6 @@ end Lines
 
 variable {N : ℕ} {m : Fin N → ℕ}
 
-/-- A real polynomial in `N` variables is smooth: `ClassicalAnalysis.contDiff_eval_mvPolynomial`
-over `ℝ`. -/
-@[deprecated "use `ClassicalAnalysis.contDiff_eval_mvPolynomial`" (since := "2026-11-13")]
-theorem contDiff_eval_mvPolynomial (p : MvPolynomial (Fin N) ℝ) :
-    ContDiff ℝ ∞ fun x : Fin N → ℝ => MvPolynomial.eval x p :=
-  ClassicalAnalysis.contDiff_eval_mvPolynomial p
-
 /-- **The ray of the block `l`**: `(ρ with ρ_l = t)ω = (ρ with ρ_l = 0)ω + t (0, …, ω_l, …, 0)`,
 the last point being `(Pi.single l 1)ω`. -/
 theorem polySphereRadialPoint_update (ρ : Fin N → ℝ) (q : PolySphere m) (l : Fin N) (t : ℝ) :

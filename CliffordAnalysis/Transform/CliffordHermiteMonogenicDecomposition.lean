@@ -13,7 +13,7 @@ public import CliffordAnalysis.Spherical.LieSphereMonogenic
 
 [BDeSS06b, §5].  On the span `𝓜` of the Clifford–Hermite functions
 (`Transform/CliffordHermiteMonogenicOperators.lean`), with the relations of
-`ClassicalAnalysis/DiracWeylLadder.lean`:
+`ClassicalAnalysis/DiracWeyl/DiracWeylLadder.lean`:
 
 * `cliffordGenM_mem_two` — for `m = 2`, `eⱼ ∈ χ⁻_{−2,2}`;
 * `tauM`, `deltaM` — `τⱼ`, `δⱼ` on `𝓜`; `tauM_mem`, `deltaM_mem` — **Lemma 1**;
@@ -119,9 +119,9 @@ theorem gammaShiftM_piece (hm : 0 < m) (i : ℕ × ℕ) (f : cliffordHermiteSpan
     gammaShiftM hm f = chGammaShiftEigen m i • f := by
   refine Subtype.ext ?_
   change ((m : Module.End ℂ (CliffordSchwartz m)) - 2 - 2 * (schwartzDiracWeyl m).gamma) f = _
-  rw [LinearMap.sub_apply, LinearMap.sub_apply, Module.End.mul_apply,
+  rw [LinearMap.sub_apply, LinearMap.sub_apply, mul_apply_eq_comp,
     gamma_piece (s := i.1) (k := i.2) hf, map_smul, Submodule.coe_smul]
-  simp only [Module.End.natCast_apply, Module.End.ofNat_apply, ← Nat.cast_smul_eq_nsmul ℂ]
+  simp only [natCast_apply_eq_smul, Module.End.ofNat_apply, ← Nat.cast_smul_eq_nsmul ℂ]
   rw [chGammaShiftEigen, cliffordHermiteGammaEigenvalue]
   split_ifs with hs
   · push_cast; module

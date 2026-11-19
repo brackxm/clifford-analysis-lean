@@ -219,7 +219,7 @@ theorem sum_finset_neg_one_pow_of_forall_mem (r : Fin k → Fin k) :
 /-- **Polarization for multilinear maps**: `∑_σ N(v ∘ σ) = ∑_S (−1)^{k−|S|} N(∑_{i∈S} vᵢ, …)`. -/
 theorem MultilinearMap.sum_perm_eq_sum_powerset {M V : Type*} [AddCommGroup M] [Module ℝ M]
     [AddCommGroup V] [Module ℝ V]
-    (N : MultilinearMap ℝ (fun _ : Fin k => M) V)
+    (N : MultilinearMap (RingHom.id ℝ) (fun _ : Fin k => M) V)
     (v : Fin k → M) :
     ∑ σ : Equiv.Perm (Fin k), N (fun i => v (σ i)) =
       ∑ S : Finset (Fin k), ((-1 : ℝ) ^ (k - S.card)) • N (fun _ => ∑ i ∈ S, v i) := by
@@ -424,7 +424,7 @@ theorem IsDiagPoly.natCast_smul_eq_sum_blockFueterVariable {k : ℕ}
       (standardBasisVector 0)) (ρ (CliffordAlgebra.ι (euclideanQuadraticForm (a + 1))
       (standardBasisVector 0)) w) = -w := by
     intro w
-    rw [← Module.End.mul_apply, ← map_mul, CliffordAlgebra.ι_sq_scalar,
+    rw [← mul_apply_eq_comp, ← map_mul, CliffordAlgebra.ι_sq_scalar,
       euclideanQuadraticForm_standardBasisVector, AlgHom.commutes]
     simp
   have h0' := congrArg (ρ (CliffordAlgebra.ι (euclideanQuadraticForm (a + 1))
@@ -432,7 +432,7 @@ theorem IsDiagPoly.natCast_smul_eq_sum_blockFueterVariable {k : ℕ}
   rw [map_add, hsq, map_sum, map_zero, neg_add_eq_zero] at h0'
   rw [hE, Fin.sum_univ_succ, h0']
   simp only [blockFueterVariable, map_add, AlgHom.commutes, map_smul, LinearMap.add_apply,
-    Module.algebraMap_end_apply, LinearMap.smul_apply, map_mul, Module.End.mul_apply,
+    Module.algebraMap_end_apply, LinearMap.smul_apply, map_mul, mul_apply_eq_comp,
     Finset.sum_add_distrib, Finset.smul_sum]
   rw [add_comm]
 
@@ -453,7 +453,7 @@ theorem IsDiagPoly.factorial_smul_eq_sum_blockFueterWord
   | zero =>
     obtain ⟨N, rfl⟩ := h.eq
     simp only [Nat.factorial_zero, Nat.cast_one, one_smul, Finset.univ_unique,
-      Finset.sum_singleton, blockFueterWord_zero, map_one, Module.End.one_apply, blockTaylorCoeff,
+      Finset.sum_singleton, blockFueterWord_zero, map_one, one_apply_eq_self, blockTaylorCoeff,
       iteratedFDeriv_zero_apply]
     exact congrArg N (Subsingleton.elim _ _)
   | succ k ih =>
@@ -474,8 +474,7 @@ theorem IsDiagPoly.factorial_smul_eq_sum_blockFueterWord
       _ = _ := by
           rw [← (Fin.consEquiv fun _ => Fin a).sum_comp, Fintype.sum_prod_type]
           refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun l _ => ?_
-          simp [Fin.consEquiv, blockFueterWord_cons, h.blockTaylorCoeff_cons,
-            Module.End.mul_apply]
+          simp [Fin.consEquiv, blockFueterWord_cons, h.blockTaylorCoeff_cons]
 
 omit [FiniteDimensional ℝ W] in
 /-- Against the symmetric coefficients of a homogeneous polynomial, the Fueter polynomials and the

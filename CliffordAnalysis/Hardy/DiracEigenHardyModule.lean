@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Hardy.DiracEigenHardyModes
-public import CliffordAnalysis.FunctionTheory.CKSzegoModule
+public import CliffordAnalysis.FunctionTheory.CK.CKSzegoModule
 
 /-!
 # The Hilbert module `H²_λ(B_m(1))` and its reproducing kernel
@@ -30,7 +30,7 @@ public import CliffordAnalysis.FunctionTheory.CKSzegoModule
   vanishing off the ball form a real Hilbert space `DiracEigenHardySpace` for `τ (f, g)`, `(f, g)`
   is a Clifford inner product on it (`DiracEigenHardySpace.isCliffordInner`), and the Riesz
   theorem of `Polynomial/CliffordHilbertModule.lean` represents the evaluation `f ↦ \overline{f(t)}`,
-  bounded by [BVAbv, Theorem 2.1], as for [DB78] in `FunctionTheory/CKSzegoModule.lean`.
+  bounded by [BVAbv, Theorem 2.1], as for [DB78] in `FunctionTheory/CK/CKSzegoModule.lean`.
 
 The paper proves the completeness through Theorem 2.1 and the Aronszajn–Bergman theorem, and takes
 2.2 to be classical; the convergence of the sphere products and the bound of the traces by the norm
@@ -44,6 +44,7 @@ noncomputable section
 
 open Set Filter Topology MeasureTheory
 open scoped ContDiff
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -63,7 +64,7 @@ theorem differentiableAt_of_contDiffOn_ball {f : EuclideanPoint m → EuclideanC
     ((isOpen_lt (contDiff_euclideanNormSq (k := 0)).continuous continuous_const).mem_nhds hx)
 
 /-- A sum of eigenfunctions is one, `C¹` where they are. -/
-theorem eigen_add_aux {μ : ℝ} {f g : EuclideanPoint m → EuclideanCliffordAlgebra m}
+theorem contDiffOn_eqOn_eigen_add {μ : ℝ} {f g : EuclideanPoint m → EuclideanCliffordAlgebra m}
     (hf1 : ContDiffOn ℝ 1 (fun x => 𝔈 m (f x)) {x | euclideanNormSq x < 1})
     (hf2 : EqOn (smoothDirac f) (fun x => μ • f x) {x | euclideanNormSq x < 1})
     (hg1 : ContDiffOn ℝ 1 (fun x => 𝔈 m (g x)) {x | euclideanNormSq x < 1})
@@ -76,22 +77,27 @@ theorem eigen_add_aux {μ : ℝ} {f g : EuclideanPoint m → EuclideanCliffordAl
     (differentiableAt_of_contDiffOn_ball hg1 hx), hf2 hx, hg2 hx]
   simp only [smul_add]
 
+@[deprecated (since := "2026-11-18")] alias eigen_add_aux := contDiffOn_eqOn_eigen_add
+
 /-- A right multiple of an eigenfunction is one, `C¹` where it is. -/
-theorem eigen_mul_const_aux {μ : ℝ} {f : EuclideanPoint m → EuclideanCliffordAlgebra m}
+theorem contDiffOn_eqOn_eigen_mul_const {μ : ℝ} {f : EuclideanPoint m → EuclideanCliffordAlgebra m}
     (hf1 : ContDiffOn ℝ 1 (fun x => 𝔈 m (f x)) {x | euclideanNormSq x < 1})
     (hf2 : EqOn (smoothDirac f) (fun x => μ • f x) {x | euclideanNormSq x < 1})
     (a : EuclideanCliffordAlgebra m) :
     ContDiffOn ℝ 1 (fun x => 𝔈 m (f x * a)) {x | euclideanNormSq x < 1} ∧
       EqOn (smoothDirac fun x => f x * a) (fun x => μ • (f x * a)) {x | euclideanNormSq x < 1} := by
-  have hcoord : (fun y => 𝔈 m (f y * a)) = fun y => ckMulRightCoord a (𝔈 m (f y)) :=
-    funext fun y => (ckMulRightCoord_apply a (f y)).symm
-  refine ⟨by rw [hcoord]; exact (ckMulRightCoord a).contDiff.comp_contDiffOn hf1,
+  have hcoord : (fun y => 𝔈 m (f y * a)) = fun y => cliffordCoordMulRight a (𝔈 m (f y)) :=
+    funext fun y => (cliffordCoordMulRight_apply a (f y)).symm
+  refine ⟨by rw [hcoord]; exact (cliffordCoordMulRight a).contDiff.comp_contDiffOn hf1,
     fun x hx => ?_⟩
   rw [smoothDirac_mul_const_apply (differentiableAt_of_contDiffOn_ball hf1 hx), hf2 hx,
     smul_mul_assoc]
 
+@[deprecated (since := "2026-11-18")] alias eigen_mul_const_aux :=
+  contDiffOn_eqOn_eigen_mul_const
+
 /-- A difference of eigenfunctions is one. -/
-theorem eigen_sub_aux {μ : ℝ} {f g : EuclideanPoint m → EuclideanCliffordAlgebra m}
+theorem contDiffOn_eqOn_eigen_sub {μ : ℝ} {f g : EuclideanPoint m → EuclideanCliffordAlgebra m}
     (hf1 : ContDiffOn ℝ 1 (fun x => 𝔈 m (f x)) {x | euclideanNormSq x < 1})
     (hf2 : EqOn (smoothDirac f) (fun x => μ • f x) {x | euclideanNormSq x < 1})
     (hg1 : ContDiffOn ℝ 1 (fun x => 𝔈 m (g x)) {x | euclideanNormSq x < 1})
@@ -99,23 +105,33 @@ theorem eigen_sub_aux {μ : ℝ} {f g : EuclideanPoint m → EuclideanCliffordAl
     ContDiffOn ℝ 1 (fun x => 𝔈 m (f x - g x)) {x | euclideanNormSq x < 1} ∧
       EqOn (smoothDirac fun x => f x - g x) (fun x => μ • (f x - g x))
         {x | euclideanNormSq x < 1} := by
-  obtain ⟨h1, h2⟩ := eigen_mul_const_aux hg1 hg2 (-1)
-  obtain ⟨h3, h4⟩ := eigen_add_aux hf1 hf2 h1 h2
+  obtain ⟨h1, h2⟩ := contDiffOn_eqOn_eigen_mul_const hg1 hg2 (-1)
+  obtain ⟨h3, h4⟩ := contDiffOn_eqOn_eigen_add hf1 hf2 h1 h2
   simp only [mul_neg_one, ← sub_eq_add_neg] at h3 h4
   exact ⟨h3, h4⟩
 
-theorem IsDiracEigenHardy.add_aux {μ : ℝ} {f g : EuclideanPoint m → EuclideanCliffordAlgebra m}
+@[deprecated (since := "2026-11-18")] alias eigen_sub_aux := contDiffOn_eqOn_eigen_sub
+
+theorem IsDiracEigenHardy.contDiffOn_eqOn_add {μ : ℝ}
+    {f g : EuclideanPoint m → EuclideanCliffordAlgebra m}
     (hf : IsDiracEigenHardy μ f) (hg : IsDiracEigenHardy μ g) :
     ContDiffOn ℝ 1 (fun x => 𝔈 m (f x + g x)) {x | euclideanNormSq x < 1} ∧
       EqOn (smoothDirac fun x => f x + g x) (fun x => μ • (f x + g x))
         {x | euclideanNormSq x < 1} :=
-  eigen_add_aux hf.1 hf.2.1 hg.1 hg.2.1
+  contDiffOn_eqOn_eigen_add hf.1 hf.2.1 hg.1 hg.2.1
 
-theorem IsDiracEigenHardy.mul_const_aux {μ : ℝ} {f : EuclideanPoint m → EuclideanCliffordAlgebra m}
+@[deprecated (since := "2026-11-18")] alias IsDiracEigenHardy.add_aux :=
+  IsDiracEigenHardy.contDiffOn_eqOn_add
+
+theorem IsDiracEigenHardy.contDiffOn_eqOn_mul_const {μ : ℝ}
+    {f : EuclideanPoint m → EuclideanCliffordAlgebra m}
     (hf : IsDiracEigenHardy μ f) (a : EuclideanCliffordAlgebra m) :
     ContDiffOn ℝ 1 (fun x => 𝔈 m (f x * a)) {x | euclideanNormSq x < 1} ∧
       EqOn (smoothDirac fun x => f x * a) (fun x => μ • (f x * a)) {x | euclideanNormSq x < 1} :=
-  eigen_mul_const_aux hf.1 hf.2.1 a
+  contDiffOn_eqOn_eigen_mul_const hf.1 hf.2.1 a
+
+@[deprecated (since := "2026-11-18")] alias IsDiracEigenHardy.mul_const_aux :=
+  IsDiracEigenHardy.contDiffOn_eqOn_mul_const
 
 /-- `|x a|₀ ≤ L |x|₀` for a fixed `a`. -/
 theorem exists_norm_ofCl_mul_le (a : EuclideanCliffordAlgebra m) :
@@ -123,12 +139,12 @@ theorem exists_norm_ofCl_mul_le (a : EuclideanCliffordAlgebra m) :
       ‖CliffordSelf.ofCl (x * a)‖ ≤ L * ‖CliffordSelf.ofCl x‖ := by
   set T : CliffordSelf m →L[ℝ] CliffordSelf m :=
     (cliffordSelfCoordEquiv m : EuclideanCliffordCoordinates m →L[ℝ] CliffordSelf m) ∘L
-      ckMulRightCoord a ∘L
+      cliffordCoordMulRight a ∘L
       ((cliffordSelfCoordEquiv m).symm : CliffordSelf m →L[ℝ] EuclideanCliffordCoordinates m)
   refine ⟨‖T‖, fun x => ?_⟩
   have := T.le_opNorm (CliffordSelf.ofCl x)
   convert this using 2
-  simp [T, ofCl_eq_cliffordSelfCoordEquiv, ckMulRightCoord_apply]
+  simp [T, ofCl_eq_cliffordSelfCoordEquiv, cliffordCoordMulRight_apply]
 
 end General
 
@@ -179,7 +195,7 @@ theorem IsDiracEigenHardy.add_succ {μ : ℝ}
     IsDiracEigenHardy μ (fun x => f x + g x) := by
   obtain ⟨Cf, hCf⟩ := hf.exists_bound
   obtain ⟨Cg, hCg⟩ := hg.exists_bound
-  obtain ⟨h1, h2⟩ := hf.add_aux hg
+  obtain ⟨h1, h2⟩ := hf.contDiffOn_eqOn_add hg
   refine isDiracEigenHardy_of_bound h1 h2 (C := Cf + Cg) fun r hr => ?_
   rw [hardySlice_add (continuous_trace_of_continuousOn hf.1.continuousOn hr.1 hr.2)
     (continuous_trace_of_continuousOn hg.1.continuousOn hr.1 hr.2)]
@@ -192,7 +208,7 @@ theorem IsDiracEigenHardy.mul_const_succ {μ : ℝ}
     IsDiracEigenHardy μ (fun x => f x * a) := by
   obtain ⟨C, hC⟩ := hf.exists_bound
   obtain ⟨L, hL⟩ := exists_norm_ofCl_mul_le a
-  obtain ⟨h1, h2⟩ := hf.mul_const_aux a
+  obtain ⟨h1, h2⟩ := hf.contDiffOn_eqOn_mul_const a
   refine isDiracEigenHardy_of_bound h1 h2 (C := |L| * C) fun r hr => ?_
   have hc := continuous_trace_of_continuousOn hf.1.continuousOn hr.1 hr.2
   have hca := continuous_trace_of_continuousOn h1.continuousOn hr.1 hr.2
@@ -252,7 +268,7 @@ theorem IsDiracEigenHardy.add {μ : ℝ} {f g : EuclideanPoint m → EuclideanCl
     IsDiracEigenHardy μ (fun x => f x + g x) := by
   cases m with
   | zero =>
-    obtain ⟨h1, h2⟩ := hf.add_aux hg
+    obtain ⟨h1, h2⟩ := hf.contDiffOn_eqOn_add hg
     exact ⟨h1, h2, 0, tendsto_const_nhds.congr fun r => (ballSphereNormSq_zero _ r).symm⟩
   | succ n => exact hf.add_succ hg
 
@@ -262,7 +278,7 @@ theorem IsDiracEigenHardy.mul_const {μ : ℝ} {f : EuclideanPoint m → Euclide
     IsDiracEigenHardy μ (fun x => f x * a) := by
   cases m with
   | zero =>
-    obtain ⟨h1, h2⟩ := hf.mul_const_aux a
+    obtain ⟨h1, h2⟩ := hf.contDiffOn_eqOn_mul_const a
     exact ⟨h1, h2, 0, tendsto_const_nhds.congr fun r => (ballSphereNormSq_zero _ r).symm⟩
   | succ n => exact hf.mul_const_succ a
 
@@ -550,7 +566,7 @@ theorem exists_tendsto_diracEigenHardyNorm (hn : 1 ≤ n) {μ : ℝ}
     intro ε hε
     obtain ⟨N, hN⟩ := hC ε hε
     refine ⟨N, fun s hs => ?_⟩
-    obtain ⟨hs1, hs2⟩ := eigen_sub_aux hf1 hf2 (hF s).1 (hF s).2.1
+    obtain ⟨hs1, hs2⟩ := contDiffOn_eqOn_eigen_sub hf1 hf2 (hF s).1 (hF s).2.1
     have hbd : ∀ r ∈ Ico (0 : ℝ) 1, ‖hardySlice (fun x => f x - F s x) r‖ ≤ C * ε := by
       intro r hr
       set R := (r + 1) / 2 with hRdef
@@ -560,7 +576,7 @@ theorem exists_tendsto_diracEigenHardyNorm (hn : 1 ≤ n) {μ : ℝ}
       have hci : ∀ i, Continuous fun u : unitSphere (n + 1) =>
           cliffordCoordinates (fun x => f x - F i x) (r • 𝔢 u) := fun i =>
         continuous_trace_of_continuousOn
-          (eigen_sub_aux hf1 hf2 (hF i).1 (hF i).2.1).1.continuousOn hr.1 hr.2
+          (contDiffOn_eqOn_eigen_sub hf1 hf2 (hF i).1 (hF i).2.1).1.continuousOn hr.1 hr.2
       have hcis : ∀ i, Continuous fun u : unitSphere (n + 1) =>
           cliffordCoordinates (fun x => F i x - F s x) (r • 𝔢 u) := fun i =>
         continuous_trace_of_continuousOn (hsubH i s).1.continuousOn hr.1 hr.2
@@ -772,46 +788,35 @@ def diracEigenHardySubmodule (μ : ℝ) :
     rw [← e]
     exact hf.1.mul_const _
 
+instance (μ : ℝ) : IsMulConstClosed (diracEigenHardySubmodule (n := n) μ) :=
+  ⟨fun _ hf a => ⟨hf.1.mul_const a, fun x hx => by simp [hf.2 x hx]⟩⟩
+
 variable (n) in
-/-- **`H²_λ(B(1))`** [BVAbv, Definition 2.1], as a type. -/
-def DiracEigenHardySpace (μ : ℝ) : Type := diracEigenHardySubmodule (n := n) μ
+/-- **`H²_λ(B(1))`** [BVAbv, Definition 2.1], as a type, a left `ℝ_m`-module through
+`a · f = f ā` (`FunctionSubspace.val_cliffordSmul`). -/
+abbrev DiracEigenHardySpace (μ : ℝ) : Type := FunctionSubspace (diracEigenHardySubmodule (n := n) μ)
 
 namespace DiracEigenHardySpace
 
 variable {μ : ℝ}
 
-instance : AddCommGroup (DiracEigenHardySpace n μ) :=
-  inferInstanceAs (AddCommGroup (diracEigenHardySubmodule μ))
-
-instance : Module ℝ (DiracEigenHardySpace n μ) :=
-  inferInstanceAs (Module ℝ (diracEigenHardySubmodule μ))
-
-/-- The function of an element. -/
-def val (f : DiracEigenHardySpace n μ) : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1) :=
-  Subtype.val (show diracEigenHardySubmodule μ from f)
-
 theorem val_mem (f : DiracEigenHardySpace n μ) : IsDiracEigenHardy μ f.val :=
-  (show diracEigenHardySubmodule μ from f).2.1
+  (FunctionSubspace.val_mem f).1
 
 theorem val_eq_zero (f : DiracEigenHardySpace n μ) {x : EuclideanPoint (n + 1)}
     (hx : ¬ euclideanNormSq x < 1) : f.val x = 0 :=
-  (show diracEigenHardySubmodule μ from f).2.2 x hx
+  (FunctionSubspace.val_mem f).2 x hx
 
-theorem val_injective : Function.Injective (val : DiracEigenHardySpace n μ → _) :=
-  fun f g h => Subtype.val_injective (a₁ := (show diracEigenHardySubmodule μ from f))
-    (a₂ := (show diracEigenHardySubmodule μ from g)) h
-
-theorem val_add (f g : DiracEigenHardySpace n μ) : (f + g).val = fun x => f.val x + g.val x := rfl
-
-theorem val_sub (f g : DiracEigenHardySpace n μ) : (f - g).val = fun x => f.val x - g.val x := rfl
-
-theorem val_smul (c : ℝ) (f : DiracEigenHardySpace n μ) : (c • f).val = fun x => c • f.val x :=
-  rfl
+@[deprecated (since := "2026-11-18")] alias val_injective := FunctionSubspace.val_injective
+@[deprecated (since := "2026-11-18")] alias val_add := FunctionSubspace.val_add
+@[deprecated (since := "2026-11-18")] alias val_sub := FunctionSubspace.val_sub
+@[deprecated (since := "2026-11-18")] alias val_smul := FunctionSubspace.val_smul
+@[deprecated (since := "2026-11-18")] alias val_cliffordSmul := FunctionSubspace.val_cliffordSmul
 
 /-- The element of a function of `H²_λ` vanishing off the unit ball. -/
 def mk (f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)) (hf : IsDiracEigenHardy μ f)
     (h0 : ∀ x, ¬ euclideanNormSq x < 1 → f x = 0) : DiracEigenHardySpace n μ :=
-  show diracEigenHardySubmodule μ from ⟨f, hf, h0⟩
+  FunctionSubspace.mk f ⟨hf, h0⟩
 
 theorem val_mk (f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1))
     (hf : IsDiracEigenHardy μ f) (h0 : ∀ x, ¬ euclideanNormSq x < 1 → f x = 0) :
@@ -829,33 +834,6 @@ theorem ofFun_eqOn (f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n +
   fun x hx => by
     show {x : EuclideanPoint (n + 1) | euclideanNormSq x < 1}.indicator f x = f x
     exact indicator_of_mem hx f
-
-/-- **The left `ℝ_m`-action `a · f = f ā`**. -/
-instance : SMul (EuclideanCliffordAlgebra (n + 1)) (DiracEigenHardySpace n μ) :=
-  ⟨fun a f => mk (fun x => f.val x * cliffordConj a) (f.val_mem.mul_const _)
-    fun x hx => by simp [f.val_eq_zero hx]⟩
-
-theorem val_cliffordSmul (a : EuclideanCliffordAlgebra (n + 1)) (f : DiracEigenHardySpace n μ) :
-    (a • f).val = fun x => f.val x * cliffordConj a := rfl
-
-instance : Module (EuclideanCliffordAlgebra (n + 1)) (DiracEigenHardySpace n μ) where
-  one_smul f := val_injective (by rw [val_cliffordSmul, cliffordConj_one]; simp)
-  mul_smul a b f := val_injective (by
-    simp only [val_cliffordSmul, cliffordConj_mul, mul_assoc])
-  smul_zero a := val_injective (by
-    rw [val_cliffordSmul]; funext x; exact zero_mul _)
-  smul_add a f g := val_injective (by
-    simp only [val_cliffordSmul, val_add, add_mul])
-  add_smul a b f := val_injective (by
-    simp only [val_cliffordSmul, val_add, map_add, mul_add])
-  zero_smul f := val_injective (by
-    simp only [val_cliffordSmul, map_zero, mul_zero]; rfl)
-
-instance : IsScalarTower ℝ (EuclideanCliffordAlgebra (n + 1)) (DiracEigenHardySpace n μ) where
-  smul_assoc c a f := val_injective (by
-    simp only [val_cliffordSmul, val_smul, map_smul]
-    funext x
-    rw [mul_smul_comm])
 
 theorem continuous_trace (f : DiracEigenHardySpace n μ) {r : ℝ} (hr : r ∈ Ico (0 : ℝ) 1) :
     Continuous fun u : unitSphere (n + 1) => cliffordCoordinates f.val (r • 𝔢 u) :=
@@ -939,7 +917,7 @@ instance instCore : InnerProductSpace.Core ℝ (DiracEigenHardySpace n μ) where
       have h2 : cliffordTrace (n + 1) ((𝔈).symm (hardyInner f f)) = 0 := h
       rw [cliffordTrace_hardyInner_self] at h2
       exact pow_eq_zero_iff two_ne_zero |>.1 h2
-    refine val_injective (funext fun x => ?_)
+    refine FunctionSubspace.val_injective (funext fun x => ?_)
     by_cases hx : euclideanNormSq x < 1
     · obtain ⟨C, hC⟩ := exists_norm_le_diracEigenHardyNorm_of_mem_ball
         (show 2 ≤ n + 1 by have := hn.out; omega) μ hx
@@ -947,11 +925,6 @@ instance instCore : InnerProductSpace.Core ℝ (DiracEigenHardySpace n μ) where
       rw [h1, mul_zero] at this
       exact norm_le_zero_iff.1 this
     · exact f.val_eq_zero hx
-
-instance : NormedAddCommGroup (DiracEigenHardySpace n μ) :=
-  InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℝ)
-
-instance : InnerProductSpace ℝ (DiracEigenHardySpace n μ) := InnerProductSpace.ofCore _
 
 theorem inner_eq (f g : DiracEigenHardySpace n μ) :
     inner ℝ f g = cliffordTrace (n + 1) ((𝔈).symm (hardyInner f g)) := rfl
@@ -968,9 +941,9 @@ instance : CompleteSpace (DiracEigenHardySpace n μ) := by
       obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.1 hu ε hε
       refine ⟨N, fun r hr s hs => ?_⟩
       have := hN r hr s hs
-      rwa [dist_eq_norm, norm_eq, val_sub] at this
+      rwa [dist_eq_norm, norm_eq, FunctionSubspace.val_sub] at this
   refine ⟨ofFun f hf, tendsto_iff_norm_sub_tendsto_zero.2 (hlim.congr fun i => ?_)⟩
-  rw [norm_sub_rev, norm_eq, val_sub]
+  rw [norm_sub_rev, norm_eq, FunctionSubspace.val_sub]
   exact diracEigenHardyNorm_congr fun x hx => by rw [ofFun_eqOn f hf hx]
 
 /-- **`(f, g)`**, `ℝ_m`-valued, left-linear for `a · f = f ā`. -/
@@ -993,49 +966,29 @@ theorem cliffordInner_comm (f g : DiracEigenHardySpace n μ) :
   conv_lhs => rw [← LinearEquiv.apply_symm_apply 𝔈 (hardyInner f g)]
   rw [cliffordConjCoord_apply, LinearEquiv.symm_apply_apply]
 
+/-- **[BVAbv, Theorem 2.1]**: `|f(t)|₀ ≤ C ‖f‖` at `t ∈ B(1)`. -/
+theorem exists_norm_val_le (t : EuclideanPoint (n + 1)) (ht : euclideanNormSq t < 1) :
+    ∃ C, ∀ f : DiracEigenHardySpace n μ, ‖CliffordSelf.ofCl (f.val t)‖ ≤ C * ‖f‖ := by
+  obtain ⟨C, hC⟩ := exists_norm_le_diracEigenHardyNorm_of_mem_ball
+    (show 2 ≤ n + 1 by have := hn.out; omega) μ ht
+  exact ⟨C, fun f => by rw [norm_eq]; exact hC f.val f.val_mem⟩
+
 /-- Evaluation at `t ∈ B(1)`, bounded by [BVAbv, Theorem 2.1]. -/
 def evalCLM (t : EuclideanPoint (n + 1)) (ht : euclideanNormSq t < 1) :
     DiracEigenHardySpace n μ →L[ℝ] CliffordSelf (n + 1) :=
-  LinearMap.mkContinuousOfExistsBound
-    { toFun := fun f => CliffordSelf.ofCl (f.val t)
-      map_add' := fun f g => by rw [val_add]; rfl
-      map_smul' := fun c f => by rw [val_smul, RingHom.id_apply]; rfl }
-    (by
-      obtain ⟨C, hC⟩ := exists_norm_le_diracEigenHardyNorm_of_mem_ball
-        (show 2 ≤ n + 1 by have := hn.out; omega) μ ht
-      exact ⟨C, fun f => by rw [norm_eq]; exact hC f.val f.val_mem⟩)
+  FunctionSubspace.evalCLM t (exists_norm_val_le t ht)
 
-/-- `f ↦ \overline{f(t)}`, left `ℝ_m`-linear for `a · f = f ā`. -/
-def evalConj (t : EuclideanPoint (n + 1)) :
-    DiracEigenHardySpace n μ →ₗ[EuclideanCliffordAlgebra (n + 1)] EuclideanCliffordAlgebra (n + 1) where
-  toFun f := cliffordConj (f.val t)
-  map_add' f g := by rw [val_add]; exact map_add _ _ _
-  map_smul' a f := by
-    rw [val_cliffordSmul, RingHom.id_apply, smul_eq_mul]
-    show cliffordConj (f.val t * cliffordConj a) = a * cliffordConj (f.val t)
-    rw [cliffordConj_mul, cliffordConj_cliffordConj]
+@[deprecated (since := "2026-11-18")] alias evalConj := FunctionSubspace.evalConj
 
 theorem continuous_traceFunctional_evalConj (t : EuclideanPoint (n + 1))
-    (ht : euclideanNormSq t < 1) :
-    Continuous (traceFunctional ∅ (evalConj (n := n) (μ := μ) t)) := by
-  have h : (traceFunctional ∅ (evalConj (n := n) (μ := μ) t) : DiracEigenHardySpace n μ → ℝ) =
-      fun f => cliffordSelfTrace (cliffordSelfConj (n + 1) (evalCLM (n := n) (μ := μ) t ht f)) :=
-    funext fun f => by
-      rw [traceFunctional_apply, euclideanCliffordMonomial_empty, one_mul]
-      rfl
-  rw [h]
-  exact cliffordSelfTrace.continuous.comp ((cliffordSelfConj (n + 1)).continuous.comp
-    (evalCLM (n := n) (μ := μ) t ht).continuous)
+    (ht : euclideanNormSq t < 1) : Continuous (traceFunctional ∅
+      (FunctionSubspace.evalConj (S := diracEigenHardySubmodule (n := n) μ) t)) :=
+  FunctionSubspace.continuous_traceFunctional_evalConj t (exists_norm_val_le t ht)
 
 /-- **The reproducing element** [BVAbv, Theorem 2.3 (i)]: some `g_t` with `f(t) = (g_t, f)`. -/
 theorem exists_reproducing (t : EuclideanPoint (n + 1)) (ht : euclideanNormSq t < 1) :
-    ∃ g : DiracEigenHardySpace n μ, ∀ f : DiracEigenHardySpace n μ, f.val t = cliffordInner g f := by
-  obtain ⟨g, hg⟩ := exists_eq_cliffordInner (isCliffordInner (n := n) (μ := μ))
-    (evalConj t) (continuous_traceFunctional_evalConj t ht)
-  refine ⟨g, fun f => ?_⟩
-  have h := hg f
-  rw [cliffordInner_comm f g, ← h]
-  exact (cliffordConj_cliffordConj _).symm
+    ∃ g : DiracEigenHardySpace n μ, ∀ f : DiracEigenHardySpace n μ, f.val t = cliffordInner g f :=
+  FunctionSubspace.exists_reproducing isCliffordInner cliffordInner_comm t (exists_norm_val_le t ht)
 
 end DiracEigenHardySpace
 

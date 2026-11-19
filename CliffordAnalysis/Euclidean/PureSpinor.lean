@@ -170,9 +170,9 @@ theorem map_fockVectorConj_le {s : EuclideanCliffordAlgebra (2 * m)}
   rintro _ ⟨v, hv, rfl⟩
   rw [SetLike.mem_coe, mem_fockAnnihilator] at hv
   rw [mem_fockAnnihilator]
-  rw [fockVector_fockVectorConj, Module.End.mul_apply, Module.End.mul_apply,
-    ← Module.End.mul_apply (cliffordFockHom m (star s)), cliffordFockHom_star_mul_self hs,
-    Module.End.one_apply, hv, map_zero]
+  rw [fockVector_fockVectorConj, mul_apply_eq_comp, mul_apply_eq_comp,
+    ← mul_apply_eq_comp (cliffordFockHom m (star s)), cliffordFockHom_star_mul_self hs,
+    one_apply_eq_self, hv, map_zero]
 
 theorem finrank_fockAnnihilator_le {s : EuclideanCliffordAlgebra (2 * m)}
     (hs : s ∈ pinGroup (euclideanQuadraticForm (2 * m))) (a : FockSpace m) :
@@ -189,7 +189,7 @@ theorem finrank_fockAnnihilator_cliffordFockHom {s : EuclideanCliffordAlgebra (2
       Module.finrank ℂ (fockAnnihilator a) := by
   refine le_antisymm ?_ (finrank_fockAnnihilator_le hs a)
   have h := finrank_fockAnnihilator_le (pinGroup.star_mem hs) (cliffordFockHom m s a)
-  rwa [← Module.End.mul_apply, cliffordFockHom_star_mul_self hs, Module.End.one_apply] at h
+  rwa [← mul_apply_eq_comp, cliffordFockHom_star_mul_self hs, one_apply_eq_self] at h
 
 /-- **`W_{γ(s) a}` is the image of `W_a`** under `v ↦ γ(s) v γ(s̄)` [DSS92, I.4.9.2, p. 128]. -/
 theorem map_fockVectorConj_fockAnnihilator {s : EuclideanCliffordAlgebra (2 * m)}
@@ -217,7 +217,7 @@ theorem IsPureSpinor.cliffordFockHom_apply {s : EuclideanCliffordAlgebra (2 * m)
     (ha : IsPureSpinor a) : IsPureSpinor (cliffordFockHom m s a) := by
   refine ⟨fun h0 => ha.1 ?_, by rw [finrank_fockAnnihilator_cliffordFockHom hs, ha.2]⟩
   have := congrArg (cliffordFockHom m (star s)) h0
-  rwa [← Module.End.mul_apply, cliffordFockHom_star_mul_self hs, Module.End.one_apply,
+  rwa [← mul_apply_eq_comp, cliffordFockHom_star_mul_self hs, one_apply_eq_self,
     map_zero] at this
 
 /-- **The `Pin(2m)`-orbit of the vacuum consists of pure spinors** [DSS92, I.4.9.2, p. 128]. -/
@@ -267,21 +267,21 @@ theorem mem_span_cliffordFockHom_one {s : EuclideanCliffordAlgebra (2 * m)}
   have hb : cliffordFockHom m (star s) b ∈ Submodule.span ℂ {(1 : FockSpace m)} := by
     refine mem_span_one_of_fockAnnihilator_le fun v hv => ?_
     have hv' := h (show fockVectorConj hs v ∈ fockAnnihilator (cliffordFockHom m s 1) by
-      rw [mem_fockAnnihilator, fockVector_fockVectorConj, Module.End.mul_apply,
-        Module.End.mul_apply, ← Module.End.mul_apply (cliffordFockHom m (star s)),
-        cliffordFockHom_star_mul_self hs, Module.End.one_apply, (mem_fockAnnihilator).mp hv,
+      rw [mem_fockAnnihilator, fockVector_fockVectorConj, mul_apply_eq_comp,
+        mul_apply_eq_comp, ← mul_apply_eq_comp (cliffordFockHom m (star s)),
+        cliffordFockHom_star_mul_self hs, one_apply_eq_self, (mem_fockAnnihilator).mp hv,
         map_zero])
     rw [mem_fockAnnihilator, fockVector_fockVectorConj] at hv'
     rw [mem_fockAnnihilator]
     have := congrArg (cliffordFockHom m (star s)) hv'
-    rwa [map_zero, Module.End.mul_apply, Module.End.mul_apply, ← Module.End.mul_apply
+    rwa [map_zero, mul_apply_eq_comp, mul_apply_eq_comp, ← mul_apply_eq_comp
       (cliffordFockHom m (star s)) (cliffordFockHom m s), cliffordFockHom_star_mul_self hs,
-      Module.End.one_apply] at this
+      one_apply_eq_self] at this
   obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hb
   have h1 : cliffordFockHom m (1 : EuclideanCliffordAlgebra (2 * m)) = 1 := map_one _
   have := congrArg (cliffordFockHom m s) hc
-  rw [map_smul, ← Module.End.mul_apply, ← map_mul, pinGroup.mul_star_self_of_mem hs, h1,
-    Module.End.one_apply] at this
+  rw [map_smul, ← mul_apply_eq_comp, ← map_mul, pinGroup.mul_star_self_of_mem hs, h1,
+    one_apply_eq_self] at this
   exact Submodule.mem_span_singleton.mpr ⟨c, this⟩
 
 theorem fockParity_mul_cliffordFockHom_ι (u : Fin (2 * m) → ℝ) :
@@ -305,8 +305,8 @@ theorem fockParity_mul_cliffordFockHom (x : EuclideanCliffordAlgebra (2 * m)) :
     refine LinearMap.ext fun ξ => ?_
     have hx' := fun y => LinearMap.congr_fun hx y
     have hy' := fun y => LinearMap.congr_fun hy y
-    simp only [Module.End.mul_apply] at hx' hy'
-    simp only [map_mul, Module.End.mul_apply, hx', hy']
+    simp only [mul_apply_eq_comp] at hx' hy'
+    simp only [map_mul, mul_apply_eq_comp, hx', hy']
   | add x y hx hy => rw [map_add, map_add, map_add, mul_add, add_mul, hx, hy]
 
 /-- **Even Clifford numbers keep the parity**: `γ(x)` commutes with `ξ ↦ ξ̂` for `x` even. -/
@@ -325,7 +325,7 @@ theorem fockParity_cliffordFockHom_one {s : EuclideanCliffordAlgebra (2 * m)}
   have he : s ∈ evenOdd (euclideanQuadraticForm (2 * m)) 0 := by
     rw [← even_toSubmodule]
     exact hs.2
-  rw [← Module.End.mul_apply, fockParity_mul_cliffordFockHom_of_mem_even he, Module.End.mul_apply]
+  rw [← mul_apply_eq_comp, fockParity_mul_cliffordFockHom_of_mem_even he, mul_apply_eq_comp]
   congr 1
   simp [fockParity]
 

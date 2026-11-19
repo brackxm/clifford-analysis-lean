@@ -63,7 +63,7 @@ theorem cliffordPolynomialRealize_neg_of_mem {k : ℕ} {P : CliffordPolynomial n
 theorem generalizedCauchyKernel_neg {k : ℕ} {P : CliffordPolynomial n}
     (hP : P ∈ homogeneousMonogenicSubmodule n k) (q : ℝ × EuclideanPoint n) :
     generalizedCauchyKernel k P (-q) = ((-1 : ℝ) ^ (k + 1)) • generalizedCauchyKernel k P q := by
-  have h1 : ckSqNorm (-q) = ckSqNorm q := by simp [ckSqNorm, euclideanNormSq_neg]
+  have h1 : ckNormSq (-q) = ckNormSq q := by simp [ckNormSq, euclideanNormSq_neg]
   have h2 : ckParavectorConj (-q) = -ckParavectorConj q := by
     simp only [ckParavectorConj, Prod.fst_neg, Prod.snd_neg, map_neg]
     abel

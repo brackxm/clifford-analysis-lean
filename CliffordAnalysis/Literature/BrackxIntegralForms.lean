@@ -5,10 +5,10 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.QuaternionKernelMorera
-public import CliffordAnalysis.FunctionTheory.QuaternionPainleve
-public import CliffordAnalysis.FunctionTheory.QuaternionPolyharmonicFlux
-public import CliffordAnalysis.FunctionTheory.QuaternionVolumePotentialHolder
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionKernelMorera
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionPainleve
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionPolyharmonicFlux
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionVolumePotentialHolder
 
 /-!
 # [BraMor]: Integral forms of (k)-monogeneity and extended-(k)-monogeneity
@@ -24,10 +24,10 @@ left (`quaternionDirac`) and on the right (`quaternionRightDirac`); `f` is left-
 `Ω` when `f ∈ C_k(Ω; ℍ)` and `Dᵏf = 0` there (Definition 1.1, read as these hypotheses). The closed
 intervals `I ∈ I(Ω)` are the boxes `[a, b] ⊆ Ω`, and the flux `∫_{∂I} h dσ f`, `dσ = ∑ᵢ (−1)ⁱ eᵢ dx̂ᵢ`,
 is `quaternionBoxFluxMul` (`∫_{∂I} dσ f`, `quaternionBoxFlux`): the face `xᵢ = bᵢ` carries `eᵢ`, the
-face `xᵢ = aᵢ` carries `−eᵢ`. The library proves §3 in `FunctionTheory/QuaternionMorera.lean`, from
-Morera's theorem for `k = 1` (`FunctionTheory/QuaternionBoxFlux.lean`, transported from
+face `xᵢ = aᵢ` carries `−eᵢ`. The library proves §3 in `FunctionTheory/Quaternion/QuaternionMorera.lean`, from
+Morera's theorem for `k = 1` (`FunctionTheory/Quaternion/QuaternionBoxFlux.lean`, transported from
 `Harmonic/Morera.lean` through `ℍ ↪ Cl_{0,3} ↪ Cl_{0,4}`), and §§2 and 4 in
-`FunctionTheory/QuaternionMorera.lean` and `FunctionTheory/QuaternionExtendedMonogenic.lean`.
+`FunctionTheory/Quaternion/QuaternionMorera.lean` and `FunctionTheory/Quaternion/QuaternionExtendedMonogenic.lean`.
 
 Where the formal statement departs from the paper:
 

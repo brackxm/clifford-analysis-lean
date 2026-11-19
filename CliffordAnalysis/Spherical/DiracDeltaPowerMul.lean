@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.HessianTraceCoordMul
-public import ClassicalAnalysis.ComplexPochhammer
+public import ClassicalAnalysis.SpecialFunctions.ComplexPochhammer
 
 /-!
 # The powers of `x` against the powers of the Dirac operator on `δ`
@@ -28,8 +28,13 @@ through `|y|²χ = ∑ₐ yₐ(yₐχ)`:
 * `iterate_hessianTrace_normSq_mul_zero` — `Δ^{l+1}(|y|²χ)(0) = 2(l + 1)(m + 2l)Δˡχ(0)`;
 * `coordDeriv_iterate_hessianTrace_normSq_mul_zero` —
   `∂ⱼΔ^{l+1}(|y|²χ)(0) = 2(l + 1)(m + 2l + 2)∂ⱼΔˡχ(0)`;
-* `lemma_3_1_i_core`, …, `lemma_3_1_iv_core` — the four formulas of Lemma 3.1 with their products;
-  `remark_3_2_even`, `remark_3_2_odd`, `remark_3_2_vanish_even`, `remark_3_2_vanish_odd` — Remark 3.2.
+* `iterate_hessianTrace_normSqPow_mul_zero`, …,
+  `sum_coordDeriv_iterate_hessianTrace_normSqPow_mul_coord_mul_zero` — the four formulas of
+  Lemma 3.1 with their products;
+  `iterate_hessianTrace_normSqPow_self_mul_zero`,
+  `sum_coordDeriv_iterate_hessianTrace_normSqPow_self_mul_coord_mul_zero`,
+  `iterate_hessianTrace_normSqPow_self_mul_coord_mul_zero`,
+  `coordDeriv_iterate_hessianTrace_normSqPow_succ_self_mul_zero` — Remark 3.2.
 
 See the reference key in `references.md`.
 -/
@@ -194,21 +199,25 @@ variable {φ : EuclideanPoint m → ℝ}
 
 /-- **[BDeS04b, Lemma 3.1 (i)], the identity behind `x^{2k}∂^{2l}δ`**:
 `Δˡ(|y|^{2k}φ)(0) = (2l)(2l − 2)⋯(2l − 2k + 2)(m + 2l − 2)⋯(m + 2l − 2k) Δ^{l−k}φ(0)`. -/
-theorem lemma_3_1_i_core (hφ : ContDiff ℝ ∞ φ) :
+theorem iterate_hessianTrace_normSqPow_mul_zero (hφ : ContDiff ℝ ∞ φ) :
     ∀ k l : ℕ, k ≤ l → hessianTrace^[l] (fun y => normSqPow m k y * φ y) 0 =
       evenDescProd l k * shiftDescProd (m + 2 * l - 2) k * hessianTrace^[l - k] φ 0
   | 0, l, _ => by simp [normSqPow_zero_mul, evenDescProd, shiftDescProd]
   | k + 1, l, hkl => by
     obtain ⟨l, rfl⟩ : ∃ l', l = l' + 1 := ⟨l - 1, by omega⟩
     rw [normSqPow_succ_mul', iterate_hessianTrace_normSq_mul_zero
-      ((contDiff_normSqPow k).mul hφ), lemma_3_1_i_core hφ k l (by omega), evenDescProd_succ,
+      ((contDiff_normSqPow k).mul hφ), iterate_hessianTrace_normSqPow_mul_zero hφ k l (by omega),
+          evenDescProd_succ,
       show (m : ℝ) + 2 * ((l + 1 : ℕ) : ℝ) - 2 = (m + 2 * l - 2) + 2 by push_cast; ring,
       shiftDescProd_succ, show l + 1 - (k + 1) = l - k by omega]
     ring_nf
 
+@[deprecated (since := "2026-11-18")] alias lemma_3_1_i_core :=
+  iterate_hessianTrace_normSqPow_mul_zero
+
 /-- **[BDeS04b, Lemma 3.1 (ii)], the identity behind `x^{2k−1}∂^{2l}δ`**, `k ≥ 1`:
 `Δˡ(|y|^{2k−2}yⱼφ)(0) = (2l)⋯(2l − 2k + 2)(m + 2l − 2)⋯(m + 2l − 2k + 2) ∂ⱼΔ^{l−k}φ(0)`. -/
-theorem lemma_3_1_ii_core (hφ : ContDiff ℝ ∞ φ) (j : Fin m) :
+theorem iterate_hessianTrace_normSqPow_mul_coord_mul_zero (hφ : ContDiff ℝ ∞ φ) (j : Fin m) :
     ∀ k l : ℕ, k + 1 ≤ l → hessianTrace^[l] (fun y => normSqPow m k y * (y j * φ y)) 0 =
       evenDescProd l (k + 1) * shiftDescProd (m + 2 * l - 2) k *
         coordDeriv j (hessianTrace^[l - (k + 1)] φ) 0
@@ -219,81 +228,112 @@ theorem lemma_3_1_ii_core (hφ : ContDiff ℝ ∞ φ) (j : Fin m) :
   | k + 1, l, hkl => by
     obtain ⟨l, rfl⟩ : ∃ l', l = l' + 1 := ⟨l - 1, by omega⟩
     rw [normSqPow_succ_mul', iterate_hessianTrace_normSq_mul_zero
-      ((contDiff_normSqPow k).mul (contDiff_coord_mul hφ j)), lemma_3_1_ii_core hφ j k l (by omega),
+      ((contDiff_normSqPow k).mul (contDiff_coord_mul hφ j)),
+          iterate_hessianTrace_normSqPow_mul_coord_mul_zero hφ j k l (by omega),
       evenDescProd_succ,
       show (m : ℝ) + 2 * ((l + 1 : ℕ) : ℝ) - 2 = (m + 2 * l - 2) + 2 by push_cast; ring,
       shiftDescProd_succ, show l + 1 - (k + 1 + 1) = l - (k + 1) by omega]
     ring_nf
 
+@[deprecated (since := "2026-11-18")] alias lemma_3_1_ii_core :=
+  iterate_hessianTrace_normSqPow_mul_coord_mul_zero
+
 /-- **[BDeS04b, Lemma 3.1 (iii)], the identity behind `x^{2k}∂^{2l+1}δ`**:
 `∂ⱼΔˡ(|y|^{2k}φ)(0) = (2l)⋯(2l − 2k + 2)(m + 2l)(m + 2l − 2)⋯(m + 2l − 2k + 2) ∂ⱼΔ^{l−k}φ(0)`. -/
-theorem lemma_3_1_iii_core (hφ : ContDiff ℝ ∞ φ) (j : Fin m) :
+theorem coordDeriv_iterate_hessianTrace_normSqPow_mul_zero (hφ : ContDiff ℝ ∞ φ) (j : Fin m) :
     ∀ k l : ℕ, k ≤ l → coordDeriv j (hessianTrace^[l] (fun y => normSqPow m k y * φ y)) 0 =
       evenDescProd l k * shiftDescProd (m + 2 * l) k * coordDeriv j (hessianTrace^[l - k] φ) 0
   | 0, l, _ => by simp [normSqPow_zero_mul, evenDescProd, shiftDescProd]
   | k + 1, l, hkl => by
     obtain ⟨l, rfl⟩ : ∃ l', l = l' + 1 := ⟨l - 1, by omega⟩
     rw [normSqPow_succ_mul', coordDeriv_iterate_hessianTrace_normSq_mul_zero
-      ((contDiff_normSqPow k).mul hφ), lemma_3_1_iii_core hφ j k l (by omega), evenDescProd_succ,
+      ((contDiff_normSqPow k).mul hφ), coordDeriv_iterate_hessianTrace_normSqPow_mul_zero hφ j k l
+          (by omega), evenDescProd_succ,
       show (m : ℝ) + 2 * ((l + 1 : ℕ) : ℝ) = (m + 2 * l) + 2 by push_cast; ring,
       shiftDescProd_succ, show l + 1 - (k + 1) = l - k by omega]
     push_cast
     ring_nf
 
+@[deprecated (since := "2026-11-18")] alias lemma_3_1_iii_core :=
+  coordDeriv_iterate_hessianTrace_normSqPow_mul_zero
+
 /-- **[BDeS04b, Lemma 3.1 (iv)], the identity behind `x^{2k+1}∂^{2l+1}δ`, scalar part**:
 `∑ₐ ∂ₐΔˡ(|y|^{2k}yₐφ)(0) = (2l)⋯(2l − 2k + 2)(m + 2l)(m + 2l − 2)⋯(m + 2l − 2k) Δ^{l−k}φ(0)`. -/
-theorem lemma_3_1_iv_core (hφ : ContDiff ℝ ∞ φ) (k l : ℕ) (hkl : k ≤ l) :
+theorem sum_coordDeriv_iterate_hessianTrace_normSqPow_mul_coord_mul_zero (hφ : ContDiff ℝ ∞ φ)
+    (k l : ℕ) (hkl : k ≤ l) :
     ∑ a, coordDeriv a (hessianTrace^[l] (fun y => normSqPow m k y * (y a * φ y))) 0 =
       evenDescProd l k * shiftDescProd (m + 2 * l) (k + 1) * hessianTrace^[l - k] φ 0 := by
   have h : ∀ a : Fin m, (fun y => normSqPow m k y * (y a * φ y)) =
       fun y => y a * (normSqPow m k y * φ y) := fun a => by funext y; ring
   simp_rw [h]
   rw [sum_coordDeriv_iterate_hessianTrace_coord_mul_zero ((contDiff_normSqPow k).mul hφ),
-    lemma_3_1_i_core hφ k l hkl, show (m : ℝ) + 2 * l = (m + 2 * l - 2) + 2 by ring,
+    iterate_hessianTrace_normSqPow_mul_zero hφ k l hkl,
+    show (m : ℝ) + 2 * l = (m + 2 * l - 2) + 2 by ring,
     shiftDescProd_succ]
   ring_nf
 
+@[deprecated (since := "2026-11-18")] alias lemma_3_1_iv_core :=
+  sum_coordDeriv_iterate_hessianTrace_normSqPow_mul_coord_mul_zero
+
 /-- **[BDeS04b, Lemma 3.1 (iv)], bivector part, and `x^{2k+1}∂^{2l+1}δ = ∂^{2l+1}δ x^{2k+1}`**:
 `∂ₐΔˡ(|y|^{2k}y_bφ)(0) = ∂_bΔˡ(|y|^{2k}yₐφ)(0)`. -/
-theorem lemma_3_1_iv_comm (hφ : ContDiff ℝ ∞ φ) (k l : ℕ) (a b : Fin m) :
+theorem coordDeriv_iterate_hessianTrace_normSqPow_mul_coord_mul_zero_comm (hφ : ContDiff ℝ ∞ φ)
+    (k l : ℕ) (a b : Fin m) :
     coordDeriv a (hessianTrace^[l] (fun y => normSqPow m k y * (y b * φ y))) 0 =
       coordDeriv b (hessianTrace^[l] (fun y => normSqPow m k y * (y a * φ y))) 0 := by
   have h : ∀ c : Fin m, (fun y => normSqPow m k y * (y c * φ y)) =
       fun y => y c * (normSqPow m k y * φ y) := fun c => by funext y; ring
   rw [h, h, coordDeriv_iterate_hessianTrace_coord_mul_zero_comm ((contDiff_normSqPow k).mul hφ)]
 
+@[deprecated (since := "2026-11-18")] alias lemma_3_1_iv_comm :=
+  coordDeriv_iterate_hessianTrace_normSqPow_mul_coord_mul_zero_comm
+
 /-- **[BDeS04b, Remark 3.2]: `x^{2l}∂^{2l}δ = 2^{2l} l! Γ(m/2 + l)/Γ(m/2) δ`**:
 `Δˡ(|y|^{2l}φ)(0) = 2^{2l} l! Γ(m/2 + l)/Γ(m/2) φ(0)`. -/
-theorem remark_3_2_even (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ) (l : ℕ) :
+theorem iterate_hessianTrace_normSqPow_self_mul_zero (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ) (l : ℕ) :
     hessianTrace^[l] (fun y => normSqPow m l y * φ y) 0 =
       2 ^ (2 * l) * l.factorial * (Real.Gamma (m / 2 + l) / Real.Gamma (m / 2)) * φ 0 := by
-  rw [lemma_3_1_i_core hφ l l le_rfl, evenDescProd_self, shiftDescProd_eq_Gamma hm, Nat.sub_self,
+  rw [iterate_hessianTrace_normSqPow_mul_zero hφ l l le_rfl, evenDescProd_self,
+      shiftDescProd_eq_Gamma hm, Nat.sub_self,
     Function.iterate_zero, id, show (2 : ℝ) ^ (2 * l) = 2 ^ l * 2 ^ l by rw [two_mul, pow_add]]
   ring_nf
 
+@[deprecated (since := "2026-11-18")] alias remark_3_2_even :=
+  iterate_hessianTrace_normSqPow_self_mul_zero
+
 /-- **[BDeS04b, Remark 3.2]: `x^{2l+1}∂^{2l+1}δ = 2^{2l+1} l! Γ(m/2 + l + 1)/Γ(m/2) δ`**, scalar part. -/
-theorem remark_3_2_odd (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ) (l : ℕ) :
+theorem sum_coordDeriv_iterate_hessianTrace_normSqPow_self_mul_coord_mul_zero (hm : 0 < m)
+    (hφ : ContDiff ℝ ∞ φ) (l : ℕ) :
     ∑ a, coordDeriv a (hessianTrace^[l] (fun y => normSqPow m l y * (y a * φ y))) 0 =
       2 ^ (2 * l + 1) * l.factorial * (Real.Gamma (m / 2 + l + 1) / Real.Gamma (m / 2)) * φ 0 := by
-  rw [lemma_3_1_iv_core hφ l l le_rfl, evenDescProd_self,
+  rw [sum_coordDeriv_iterate_hessianTrace_normSqPow_mul_coord_mul_zero hφ l l le_rfl,
+      evenDescProd_self,
     show (m : ℝ) + 2 * l = m + 2 * ((l + 1 : ℕ) : ℝ) - 2 by push_cast; ring,
     shiftDescProd_eq_Gamma hm, Nat.sub_self, Function.iterate_zero, id]
   push_cast
   ring_nf
 
+@[deprecated (since := "2026-11-18")] alias remark_3_2_odd :=
+  sum_coordDeriv_iterate_hessianTrace_normSqPow_self_mul_coord_mul_zero
+
 /-- **[BDeS04b, Remark 3.2]: `x^{2l+1}∂^{2l}δ = 0`**, coordinatewise:
 `Δˡ(|y|^{2l}yⱼφ)(0) = 0`. -/
-theorem remark_3_2_vanish_even (hφ : ContDiff ℝ ∞ φ) (j : Fin m) :
+theorem iterate_hessianTrace_normSqPow_self_mul_coord_mul_zero (hφ : ContDiff ℝ ∞ φ) (j : Fin m) :
     ∀ l : ℕ, hessianTrace^[l] (fun y => normSqPow m l y * (y j * φ y)) 0 = 0
   | 0 => by simp [normSqPow]
   | l + 1 => by
     rw [normSqPow_succ_mul', iterate_hessianTrace_normSq_mul_zero
-      ((contDiff_normSqPow l).mul (contDiff_coord_mul hφ j)), remark_3_2_vanish_even hφ j l,
+      ((contDiff_normSqPow l).mul (contDiff_coord_mul hφ j)),
+          iterate_hessianTrace_normSqPow_self_mul_coord_mul_zero hφ j l,
       mul_zero]
+
+@[deprecated (since := "2026-11-18")] alias remark_3_2_vanish_even :=
+  iterate_hessianTrace_normSqPow_self_mul_coord_mul_zero
 
 /-- **[BDeS04b, Remark 3.2]: `x^{2l+2}∂^{2l+1}δ = 0`**, coordinatewise:
 `∂ⱼΔˡ(|y|^{2l+2}φ)(0) = 0`. -/
-theorem remark_3_2_vanish_odd (hφ : ContDiff ℝ ∞ φ) (j : Fin m) :
+theorem coordDeriv_iterate_hessianTrace_normSqPow_succ_self_mul_zero (hφ : ContDiff ℝ ∞ φ)
+    (j : Fin m) :
     ∀ l : ℕ, coordDeriv j (hessianTrace^[l] (fun y => normSqPow m (l + 1) y * φ y)) 0 = 0
   | 0 => by
     simp only [Function.iterate_zero, id]
@@ -303,6 +343,10 @@ theorem remark_3_2_vanish_odd (hφ : ContDiff ℝ ∞ φ) (j : Fin m) :
     simp
   | l + 1 => by
     rw [normSqPow_succ_mul', coordDeriv_iterate_hessianTrace_normSq_mul_zero
-      ((contDiff_normSqPow (l + 1)).mul hφ), remark_3_2_vanish_odd hφ j l, mul_zero]
+      ((contDiff_normSqPow (l + 1)).mul hφ),
+          coordDeriv_iterate_hessianTrace_normSqPow_succ_self_mul_zero hφ j l, mul_zero]
+
+@[deprecated (since := "2026-11-18")] alias remark_3_2_vanish_odd :=
+  coordDeriv_iterate_hessianTrace_normSqPow_succ_self_mul_zero
 
 end CliffordAnalysis

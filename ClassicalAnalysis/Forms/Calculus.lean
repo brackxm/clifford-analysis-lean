@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.Auxiliary
+public import ClassicalAnalysis.Algebra.FiniteSums
 public import ClassicalAnalysis.Algebra.WeylSystem
 
 /-!

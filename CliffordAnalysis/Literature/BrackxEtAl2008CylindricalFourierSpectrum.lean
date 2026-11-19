@@ -288,7 +288,7 @@ theorem equation_3 {m : ℕ} {x : EuclideanSpace ℝ (Fin m)} (hx : x ≠ 0)
         (‖x‖ * ρ * (⟪x, η⟫ / ‖x‖) * Real.sinc (‖x‖ * ρ * √(1 - (⟪x, η⟫ / ‖x‖) ^ 2))) • 1 -
         (‖x‖ * ρ * Real.sinc (‖x‖ * ρ * √(1 - (⟪x, η⟫ / ‖x‖) ^ 2))) •
           (euclideanVec η * euclideanVec (‖x‖⁻¹ • x)) :=
-  equation_2_decomposition hx hη hρ
+  cylKernelR_smul_unit_eq hx hη hρ
 
 /-- **[BDeSS08, p. 3]**: `sinc(x) = sin(x)/x`. -/
 theorem section_3_sinc {x : ℝ} (hx : x ≠ 0) : Real.sinc x = Real.sin x / x :=
@@ -363,7 +363,7 @@ theorem equation_4 {m : ℕ} (hm : 3 ≤ m) {k : ℕ} (hk : Even k)
           ∫ t in (-1 : ℝ)..1, (1 - t ^ 2) ^ ((2 * (l : ℝ) + m - 3) / 2) *
             (gegenbauerPolynomial (((m : ℝ) - 2) / 2) k).eval t) •
         cliffordC m (cliffordPolynomialRealize m P (WithLp.ofLp η)) :=
-  cylFourier_gaussRadialMonogenic_hermiteLaguerre_equation_4 hm hk hP p hη hρ
+  cylFourier_gaussRadialMonogenic_hermiteLaguerre_even_gegenbauer hm hk hP p hη hρ
 
 /-- **[BDeSS08, p. 3]**: the Legendre polynomials in `ℝᵐ` in terms of the Gegenbauer polynomials:
 `P_{k,m}(t) = k!(m − 3)!/(k + m − 3)! C_k^{(m−2)/2}(t)`. -/

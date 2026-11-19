@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Hardy.HypersurfacePlemelj
-public import ClassicalAnalysis.HilbertInvolutionAlgebra
+public import ClassicalAnalysis.Operator.HilbertInvolutionAlgebra
 
 /-!
 # The Hilbert transform on `L²(∂Ω)` of a smooth closed hypersurface
@@ -46,7 +46,7 @@ public import ClassicalAnalysis.HilbertInvolutionAlgebra
   (`norm_hypersurfaceHilbertClassL2_le`), the extension by continuity, with `H² = 1`, `H* = ν H ν`,
   and `H [u] = [H u]` for every Lipschitz `u` (`hypersurfaceHilbertL2_boundaryL2`); packaged as
   `ClassicalAnalysis.HilbertInvolutionData` (`hypersurfaceHilbertData`), so that all of §§5–8 of
-  `ClassicalAnalysis/HilbertInvolutionAlgebra.lean` applies;
+  `ClassicalAnalysis/Operator/HilbertInvolutionAlgebra.lean` applies;
 * **the Hardy spaces** `H₂^±(∂Ω)` as closures of the boundary values of `M∞(Ω^±)`
   (`hardyPlusBoundary`, `hardyMinusBoundary`) are the eigenspaces of `H` for `±1`
   (`hardyPlusBoundary_eq`, `hardyMinusBoundary_eq`); Theorem 5.1 (ii)–(vi)
@@ -2288,7 +2288,7 @@ theorem adjoint_hypersurfaceHilbertL2 (hn : 2 ≤ n + 1) :
 variable (D) in
 /-- **The Hilbert transform of `L²(∂Ω; Cl_{0,m})` as abstract involution data**
 [BDeS08, §5]: `H² = 1`, `ν² = −1`, `ν* = −ν`, `H* = ν H ν`; all of §§5–8 of
-`ClassicalAnalysis/HilbertInvolutionAlgebra.lean` applies. -/
+`ClassicalAnalysis/Operator/HilbertInvolutionAlgebra.lean` applies. -/
 def hypersurfaceHilbertData (hn : 2 ≤ n + 1) :
     ClassicalAnalysis.HilbertInvolutionData (HypersurfaceL2 D) where
   H := hypersurfaceHilbertL2 D hn

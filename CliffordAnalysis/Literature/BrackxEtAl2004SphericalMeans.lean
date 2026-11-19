@@ -8,7 +8,7 @@ module
 public import CliffordAnalysis.Spherical.FinitePartResidue
 public import CliffordAnalysis.Hardy.DiracEigenHardyModes
 public import CliffordAnalysis.Harmonic.MonogenicModule
-public import ClassicalAnalysis.PrincipalValueInverse
+public import ClassicalAnalysis.DistributionTheory.PrincipalValueInverse
 public import CliffordAnalysis.Spherical.SphericalMonogenicPrincipalValue
 
 /-!
@@ -58,7 +58,7 @@ Where the formal statement departs from the paper:
   existence is part of the statement (Hadamard's division), and `⟨x₊ⁿ, ψ⟩ = ∫₀^∞ xⁿψ`;
 * §1, the complex `μ`: `⟨Fp x₊^μ, φ⟩` is `finitePartCont φ μ` and `⟨x₊^μ/Γ(μ + 1), φ⟩` is
   `finitePartGammaCont φ μ`, for `φ` real seen as complex-valued, glued from the continuations
-  of `ClassicalAnalysis/HalfLinePowerResidues.lean`; "holomorphic in `ℂ ∖ {−1, −2, …}` with simple
+  of `ClassicalAnalysis/DistributionTheory/HalfLinePowerResidues.lean`; "holomorphic in `ℂ ∖ {−1, −2, …}` with simple
   poles of residue `(−1)^{n−1}/(n − 1)! δ^{(n−1)}`" is stated as differentiability there, agreement
   with `∫₀^∞ x^μφ` for `Re μ > −1` and with the finite part on the real strips, and the limit of
   `(μ + n)⟨Fp x₊^μ, φ⟩` at `μ = −n` (here `n + 1`); "entire" as differentiability on `ℂ`;

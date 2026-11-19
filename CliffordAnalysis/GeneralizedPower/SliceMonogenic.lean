@@ -264,15 +264,8 @@ variable {n : ℕ}
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 
-/-- Left multiplication by `a`, in coordinates. -/
-def coordLeftMul (a : EuclideanCliffordAlgebra n) :
-    EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n :=
-  LinearMap.toContinuousLinearMap
-    ((𝔈).toLinearMap ∘ₗ LinearMap.mulLeft ℝ a ∘ₗ (𝔈).symm.toLinearMap)
-
-theorem coordLeftMul_apply (a : EuclideanCliffordAlgebra n) (e : EuclideanCliffordCoordinates n) :
-    coordLeftMul a e = 𝔈 (a * (𝔈).symm e) :=
-  rfl
+@[deprecated (since := "2026-11-18")] alias coordLeftMul := cliffordCoordMulLeft
+@[deprecated (since := "2026-11-18")] alias coordLeftMul_apply := cliffordCoordMulLeft_eq
 
 /-- The unit vector `ω` of the slice `ℂ_ω` as a Clifford number. -/
 abbrev sliceUnit (ω : unitSphere n) : EuclideanCliffordAlgebra n :=
@@ -281,10 +274,13 @@ abbrev sliceUnit (ω : unitSphere n) : EuclideanCliffordAlgebra n :=
 theorem sliceUnit_mul_self (ω : unitSphere n) : sliceUnit ω * sliceUnit ω = -1 :=
   ι_mul_ι_self_of_unit (sum_sq_of_mem_unitSphere ω.2)
 
-theorem coordLeftMul_sliceUnit_sq (ω : unitSphere n) (e : EuclideanCliffordCoordinates n) :
-    coordLeftMul (sliceUnit ω) (coordLeftMul (sliceUnit ω) e) = -e := by
-  rw [coordLeftMul_apply, coordLeftMul_apply, LinearEquiv.symm_apply_apply, ← mul_assoc,
+theorem cliffordCoordMulLeft_sliceUnit_sq (ω : unitSphere n) (e : EuclideanCliffordCoordinates n) :
+    cliffordCoordMulLeft (sliceUnit ω) (cliffordCoordMulLeft (sliceUnit ω) e) = -e := by
+  rw [cliffordCoordMulLeft_eq, cliffordCoordMulLeft_eq, LinearEquiv.symm_apply_apply, ← mul_assoc,
     sliceUnit_mul_self, neg_one_mul, map_neg, LinearEquiv.apply_symm_apply]
+
+@[deprecated (since := "2026-11-18")] alias coordLeftMul_sliceUnit_sq :=
+  cliffordCoordMulLeft_sliceUnit_sq
 
 /-- The point `u + vω` of the slice `ℂ_ω`, `z = u + iv`, in the model `ℝ × ℝⁿ`. -/
 def slicePoint (ω : unitSphere n) (z : ℂ) : ℝ × EuclideanPoint n :=
@@ -303,7 +299,7 @@ def sliceCoord (f : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n) (ω 
 def IsSliceMonogenicOn (f : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n)
     (Ω : Set (ℝ × EuclideanPoint n)) : Prop :=
   ∀ ω : unitSphere n, ∀ z : ℂ, slicePoint ω z ∈ Ω →
-    IsCauchyRiemannAt (coordLeftMul (sliceUnit ω)) (sliceCoord f ω) z
+    IsCauchyRiemannAt (cliffordCoordMulLeft (sliceUnit ω)) (sliceCoord f ω) z
 
 /-- **The axially symmetric slice domain** `Ω_D = {x₀ + x : x₀ + i|x| ∈ D}` over a set `D ⊆ ℂ`
 [DDG23, Definition 2.2, p. 5]. -/
@@ -361,8 +357,8 @@ theorem coord_sliceEven (f : ℝ × EuclideanPoint n → EuclideanCliffordAlgebr
 
 theorem coord_sliceOdd (f : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n)
     (ω : unitSphere n) (z : ℂ) :
-    𝔈 (sliceOdd f ω z) = crOdd (coordLeftMul (sliceUnit ω)) (sliceCoord f ω) z := by
-  simp [sliceOdd, crOdd, sliceCoord, coordLeftMul_apply, mul_sub]
+    𝔈 (sliceOdd f ω z) = crOdd (cliffordCoordMulLeft (sliceUnit ω)) (sliceCoord f ω) z := by
+  simp [sliceOdd, crOdd, sliceCoord, cliffordCoordMulLeft_eq, mul_sub]
 
 theorem sliceEven_conj (f : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n) (ω : unitSphere n)
     (z : ℂ) : sliceEven f ω (conj z) = sliceEven f ω z := by
@@ -381,14 +377,14 @@ theorem eq_sliceEven_add_sliceOdd {D : Set ℂ} (hD : IsOpen D) (hc : IsPreconne
     {f : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
     (hf : IsSliceMonogenicOn f (axialSliceDomain D)) (ω₀ ω : unitSphere n) {z : ℂ} (hz : z ∈ D) :
     f (slicePoint ω z) = sliceEven f ω₀ z + sliceUnit ω * sliceOdd f ω₀ z := by
-  have h := eqOn_crEven_add_crOdd (coordLeftMul_sliceUnit_sq ω₀) (coordLeftMul_sliceUnit_sq ω) hD
-    hc hsymm hx₀ (g := sliceCoord f ω₀) (g' := sliceCoord f ω)
+  have h := eqOn_crEven_add_crOdd (cliffordCoordMulLeft_sliceUnit_sq ω₀)
+    (cliffordCoordMulLeft_sliceUnit_sq ω) hD hc hsymm hx₀ (g := sliceCoord f ω₀) (g' := sliceCoord f ω)
     (fun w hw => hf ω₀ w ((slicePoint_mem_axialSliceDomain_iff hsymm ω₀ w).2 hw))
     (fun w hw => hf ω w ((slicePoint_mem_axialSliceDomain_iff hsymm ω w).2 hw))
     (fun x _ => by simp only [sliceCoord, slicePoint_ofReal]) hz
   apply (𝔈).injective
   simp only [sliceCoord] at h
-  rw [h, map_add, coord_sliceEven, coordLeftMul_apply, ← coord_sliceOdd,
+  rw [h, map_add, coord_sliceEven, cliffordCoordMulLeft_eq, ← coord_sliceOdd,
     LinearEquiv.symm_apply_apply]
 
 /-- `α` and `β` do not depend on the slice they are built from. -/
@@ -417,10 +413,10 @@ theorem fderiv_sliceEven_eq {D : Set ℂ} (hsymm : ∀ z ∈ D, conj z ∈ D)
         -fderiv ℝ (fun w => 𝔈 (sliceOdd f ω w)) z 1 := by
   have hE : (fun w => 𝔈 (sliceEven f ω w)) = crEven (sliceCoord f ω) :=
     funext (coord_sliceEven f ω)
-  have hO : (fun w => 𝔈 (sliceOdd f ω w)) = crOdd (coordLeftMul (sliceUnit ω)) (sliceCoord f ω) :=
+  have hO : (fun w => 𝔈 (sliceOdd f ω w)) = crOdd (cliffordCoordMulLeft (sliceUnit ω)) (sliceCoord f ω) :=
     funext (coord_sliceOdd f ω)
   rw [hE, hO]
-  exact fderiv_crEven_eq (coordLeftMul_sliceUnit_sq ω)
+  exact fderiv_crEven_eq (cliffordCoordMulLeft_sliceUnit_sq ω)
     (hf ω z ((slicePoint_mem_axialSliceDomain_iff hsymm ω z).2 hz))
     (hf ω _ ((slicePoint_mem_axialSliceDomain_iff hsymm ω _).2 (hsymm z hz)))
 
@@ -445,7 +441,7 @@ theorem eqOn_of_isSliceMonogenicOn {D : Set ℂ} (hD : IsOpen D) (hc : IsPreconn
     exact heq p.1 (mem_axialSliceDomain_ofReal hp h0)
   obtain ⟨ω, hω⟩ := exists_slicePoint_eq p h0
   have hzD : (p.1 : ℂ) + (euclideanNorm p.2 : ℂ) * I ∈ D := hp
-  have h := eqOn_zero_of_isCauchyRiemannAt (coordLeftMul_sliceUnit_sq ω) hD hc hx₀
+  have h := eqOn_zero_of_isCauchyRiemannAt (cliffordCoordMulLeft_sliceUnit_sq ω) hD hc hx₀
     (g := sliceCoord f ω - sliceCoord f' ω)
     (fun w hw => (hf ω w ((slicePoint_mem_axialSliceDomain_iff hsymm ω w).2 hw)).sub
       (hf' ω w ((slicePoint_mem_axialSliceDomain_iff hsymm ω w).2 hw)))
@@ -531,7 +527,7 @@ theorem isSliceMonogenicOn_sliceExtension_mul {F : ℂ → ℂ} {D : Set ℂ} (h
   refine ⟨hG.differentiableAt, ?_⟩
   rw [hG.fderiv]
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smulRight_apply,
-    one_apply_eq_self, smul_eq_mul, one_mul, hΨ, coordLeftMul_apply, LinearEquiv.symm_apply_apply,
+    one_apply_eq_self, smul_eq_mul, one_mul, hΨ, cliffordCoordMulLeft_eq, LinearEquiv.symm_apply_apply,
     map_mul, Complex.liftAux_apply_I, sliceHom, ← mul_assoc, sliceUnit_mul_self,
     neg_mul, map_neg, add_neg_cancel]
 
@@ -562,7 +558,7 @@ theorem differentiableOn_sliceComponent {D : Set ℂ} (hsymm : ∀ z ∈ D, conj
   have h₁ := hf ω _ ((slicePoint_mem_axialSliceDomain_iff hsymm ω _).2 (hsymm z hz))
   have hE : (fun w => 𝔈 (sliceEven f ω w)) = crEven (sliceCoord f ω) :=
     funext (coord_sliceEven f ω)
-  have hO : (fun w => 𝔈 (sliceOdd f ω w)) = crOdd (coordLeftMul (sliceUnit ω)) (sliceCoord f ω) :=
+  have hO : (fun w => 𝔈 (sliceOdd f ω w)) = crOdd (cliffordCoordMulLeft (sliceUnit ω)) (sliceCoord f ω) :=
     funext (coord_sliceOdd f ω)
   have hdE : DifferentiableAt ℝ (fun w => 𝔈 (sliceEven f ω w)) z := by
     rw [hE]; exact (hasFDerivAt_crEven h₀.1.hasFDerivAt h₁.1.hasFDerivAt).differentiableAt

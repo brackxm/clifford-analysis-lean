@@ -30,7 +30,7 @@ For an internal direct sum `h : DirectSum.IsInternal N`, the projection layer: t
 `h.equiv : ⨁ᵢ Nᵢ ≃ M`, the projections `h.proj i` onto the pieces (`proj_of_mem`,
 `eq_finsum_proj`: `v = ∑ᶠ i, proj i v`), the map `h.lift F` given by maps `Fᵢ` on the pieces
 (`lift_of_mem`), and `linearMap_ext`: maps agreeing on the pieces are equal.  The joint eigenspace
-decompositions of `ClassicalAnalysis/LadderOperators.lean` are built on it.
+decompositions of `ClassicalAnalysis/Operator/LadderOperators.lean` are built on it.
 
 Field-generic dimension counts: the dimension of the sum of an independent finite family is the sum
 of the dimensions (`finrank_iSup_of_iSupIndep`), a family whose dimensions add up to at most that

@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Transform.Fourier
-public import CliffordAnalysis.FunctionTheory.CKSpatialPrimitive
+public import CliffordAnalysis.FunctionTheory.CK.CKSpatialPrimitive
 
 /-!
 # Calculation rules for the hypercomplex Fourier transform

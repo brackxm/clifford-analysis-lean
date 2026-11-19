@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.PolymonogenicQuaternion
+public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicQuaternion
 public import CliffordAnalysis.Axial.FueterSceHolomorphic
 public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereAngularSelfAdjoint
 public import Mathlib.Analysis.Calculus.Deriv.Star

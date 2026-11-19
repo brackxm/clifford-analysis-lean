@@ -289,7 +289,7 @@ def ckReflection (n : ℕ) :
     rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]
     congr 1
     rw [Fin.sum_univ_succ, Fin.sum_univ_succ]
-    simp [ckSpaceEquiv]
+    simp [ckSpaceEquiv_symm_apply]
 
 theorem ckSpaceEquiv_ckReflection (y : EuclideanSpace ℝ (Fin (n + 1))) :
     ckSpaceEquiv n (ckReflection n y) = (-(ckSpaceEquiv n y).1, (ckSpaceEquiv n y).2) :=

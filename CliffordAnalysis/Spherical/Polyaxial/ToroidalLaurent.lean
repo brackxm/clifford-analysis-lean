@@ -127,7 +127,7 @@ theorem toroidalIndex_blockFlip {N : ℕ} (s : Fin N → Bool) (k : Fin N → �
 
 /-- One coordinate of the reindexing: `(b, k) ↦ (−1)^b k − b` is a bijection `{0, 1} × ℕ ≃ ℤ`,
 with inverse `γ ↦ (γ < 0, γ for γ ≥ 0, −γ − 1 for γ < 0)`. -/
-def toroidalIndexEquivAux : Bool × ℕ ≃ ℤ where
+def boolProdNatEquivInt : Bool × ℕ ≃ ℤ where
   toFun p := (-1 : ℤ) ^ p.1.toNat * p.2 - p.1.toNat
   invFun z := (decide (z < 0), if z < 0 then (-z - 1).toNat else z.toNat)
   left_inv p := by
@@ -143,12 +143,14 @@ def toroidalIndexEquivAux : Bool × ℕ ≃ ℤ where
     · simp [hz]
     · simp [hz]; omega
 
+@[deprecated (since := "2026-11-18")] alias toroidalIndexEquivAux := boolProdNatEquivInt
+
 /-- **The toroidal reindexing is a bijection** ([DSS92, II.2.4.3, p. 242]):
 `(σ, (k)) ↦ γ` maps `{0, 1}ᴺ × ℕᴺ` bijectively onto `ℤᴺ`, so the `A_γ`, `γ ∈ ℤᴺ`, are the
 building blocks `A^σ_{(k)}` of all orders, each once. -/
 def toroidalIndexEquiv (N : ℕ) : (Fin N → Bool) × (Fin N → ℕ) ≃ (Fin N → ℤ) :=
   (Equiv.arrowProdEquivProdArrow (Fin N) (fun _ => Bool) (fun _ => ℕ)).symm.trans
-    (Equiv.piCongrRight fun _ => toroidalIndexEquivAux)
+    (Equiv.piCongrRight fun _ => boolProdNatEquivInt)
 
 /-- The bijection `toroidalIndexEquiv` is `toroidalIndex`. -/
 @[simp]

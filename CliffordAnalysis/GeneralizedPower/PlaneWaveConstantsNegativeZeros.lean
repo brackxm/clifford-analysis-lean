@@ -97,7 +97,7 @@ theorem planeWaveConstIm_neg_natCast_eq_zero_iff (hn : 2 ≤ n) (k l : ℕ) (hl 
   · intro h0
     by_contra hc
     push Not at hc
-    obtain ⟨a, ha⟩ := Nat.not_odd_iff_even.1 hc.1
+    obtain ⟨a, ha⟩ := hc.1
     have hK : planeWaveConstK n (k + 1) (-(l : ℝ)) ≠ 0 := by
       rw [Ne, planeWaveConstK_neg_natCast_eq_zero_iff hn (k + 1) l (Or.inl hl)]
       rintro ⟨s, hs⟩
@@ -127,7 +127,7 @@ theorem planeWaveConstRe_neg_natCast_eq_zero_iff (hn : 2 ≤ n) (k l : ℕ) (hl 
   · intro h0
     by_contra hc
     push Not at hc
-    obtain ⟨a, ha⟩ := Nat.not_odd_iff_even.1 hc.1
+    obtain ⟨a, ha⟩ := hc.1
     have hK : planeWaveConstK n k (-(l : ℝ)) ≠ 0 := by
       rw [Ne, planeWaveConstK_neg_natCast_eq_zero_iff hn k l hl]
       rintro ⟨s, hs⟩

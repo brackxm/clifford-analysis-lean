@@ -41,43 +41,43 @@ def homogeneousHarmonicProjectionTail
 
 /-- The `(j+1)`st projector term factors through one multiplication by the
 squared Euclidean radius. -/
-private theorem harmonicProjectionTerm_succ_eq_radiusSquared_tailTerm
+private theorem harmonicProjectionTerm_succ_eq_radiusSq_tailTerm
     {n d : ℕ} (j : ℕ) (f : CliffordPolynomial n) :
     harmonicProjectionTerm n d (j + 1) f =
-      polynomialRadiusSquared (harmonicProjectionTailTerm n d j f) := by
+      polynomialRadiusSq (harmonicProjectionTailTerm n d j f) := by
   unfold harmonicProjectionTerm harmonicProjectionTailTerm
   rw [polynomialRadiusPower_succ]
   change
     harmonicProjectionCoefficient n d (j + 1) •
-        polynomialRadiusSquaredLinearMap
+        polynomialRadiusSqLinearMap
           (polynomialRadiusPower j (polynomialLaplacianPower (j + 1) f)) =
-      polynomialRadiusSquaredLinearMap
+      polynomialRadiusSqLinearMap
         (harmonicProjectionCoefficient n d (j + 1) •
           polynomialRadiusPower j (polynomialLaplacianPower (j + 1) f))
   rw [map_smul]
 
 /-- A finite initial segment of the harmonic projector is its zeroth term
 plus a squared-radius multiple of the corresponding tail. -/
-private theorem harmonicProjection_partialSum_eq_add_radiusSquared_tail
+private theorem harmonicProjection_partialSum_eq_add_radiusSq_tail
     {n d : ℕ} (m : ℕ) (f : CliffordPolynomial n) :
     Finset.sum (Finset.range (m + 1))
         (fun j => harmonicProjectionTerm n d j f) =
-      f + polynomialRadiusSquared
+      f + polynomialRadiusSq
         (Finset.sum (Finset.range m)
           (fun j => harmonicProjectionTailTerm n d j f)) := by
   induction m with
   | zero =>
-      simp [polynomialRadiusSquared]
+      simp [polynomialRadiusSq]
   | succ m ih =>
       rw [Finset.sum_range_succ, ih, Finset.sum_range_succ,
-        harmonicProjectionTerm_succ_eq_radiusSquared_tailTerm]
+        harmonicProjectionTerm_succ_eq_radiusSq_tailTerm]
       change
-        (f + polynomialRadiusSquaredLinearMap
+        (f + polynomialRadiusSqLinearMap
             (Finset.sum (Finset.range m)
               (fun j => harmonicProjectionTailTerm n d j f))) +
-            polynomialRadiusSquaredLinearMap
+            polynomialRadiusSqLinearMap
               (harmonicProjectionTailTerm n d m f) =
-          f + polynomialRadiusSquaredLinearMap
+          f + polynomialRadiusSqLinearMap
             (Finset.sum (Finset.range m)
                 (fun j => harmonicProjectionTailTerm n d j f) +
               harmonicProjectionTailTerm n d m f)
@@ -86,12 +86,12 @@ private theorem harmonicProjection_partialSum_eq_add_radiusSquared_tail
 
 /-- The finite harmonic projector differs from the original polynomial by a
 single squared-radius multiple. -/
-private theorem homogeneousHarmonicProjection_eq_add_radiusSquared_tail
+private theorem homogeneousHarmonicProjection_eq_add_radiusSq_tail
     {n d : ℕ} (f : CliffordPolynomial n) :
     homogeneousHarmonicProjection n d f =
-      f + polynomialRadiusSquared (homogeneousHarmonicProjectionTail n d f) := by
+      f + polynomialRadiusSq (homogeneousHarmonicProjectionTail n d f) := by
   unfold homogeneousHarmonicProjection homogeneousHarmonicProjectionTail
-  exact harmonicProjection_partialSum_eq_add_radiusSquared_tail (d / 2) f
+  exact harmonicProjection_partialSum_eq_add_radiusSq_tail (d / 2) f
 
 /-- The radial remainder in the harmonic projection decomposition. -/
 def homogeneousHarmonicProjectionRemainder
@@ -99,22 +99,26 @@ def homogeneousHarmonicProjectionRemainder
   -homogeneousHarmonicProjectionTail n d f
 
 /-- The defining decomposition identity for the finite harmonic projector. -/
-theorem homogeneous_eq_harmonicProjection_add_radiusSquared_remainder
+theorem homogeneous_eq_harmonicProjection_add_radiusSq_remainder
     {n d : ℕ} (f : CliffordPolynomial n) :
     f = homogeneousHarmonicProjection n d f +
-      polynomialRadiusSquared (homogeneousHarmonicProjectionRemainder n d f) := by
-  rw [homogeneousHarmonicProjection_eq_add_radiusSquared_tail]
+      polynomialRadiusSq (homogeneousHarmonicProjectionRemainder n d f) := by
+  rw [homogeneousHarmonicProjection_eq_add_radiusSq_tail]
   unfold homogeneousHarmonicProjectionRemainder
   have hneg :
-      polynomialRadiusSquared (-homogeneousHarmonicProjectionTail n d f) =
-        -polynomialRadiusSquared (homogeneousHarmonicProjectionTail n d f) := by
-    change polynomialRadiusSquaredLinearMap
+      polynomialRadiusSq (-homogeneousHarmonicProjectionTail n d f) =
+        -polynomialRadiusSq (homogeneousHarmonicProjectionTail n d f) := by
+    change polynomialRadiusSqLinearMap
         (-homogeneousHarmonicProjectionTail n d f) =
-      -polynomialRadiusSquaredLinearMap
+      -polynomialRadiusSqLinearMap
         (homogeneousHarmonicProjectionTail n d f)
     rw [map_neg]
   rw [hneg]
   abel
+
+@[deprecated (since := "2026-11-18")]
+alias homogeneous_eq_harmonicProjection_add_radiusSquared_remainder :=
+  homogeneous_eq_harmonicProjection_add_radiusSq_remainder
 
 /-- Every positive Laplacian power vanishes on a harmonic polynomial. -/
 private theorem polynomialLaplacianPower_succ_eq_zero_of_harmonic
@@ -138,7 +142,7 @@ theorem homogeneousHarmonicProjection_eq_self_of_harmonic
     {n d : ℕ} {f : CliffordPolynomial n}
     (hf : PolynomialHarmonic f) :
     homogeneousHarmonicProjection n d f = f := by
-  rw [homogeneousHarmonicProjection_eq_add_radiusSquared_tail]
+  rw [homogeneousHarmonicProjection_eq_add_radiusSq_tail]
   have htail : homogeneousHarmonicProjectionTail n d f = 0 := by
     unfold homogeneousHarmonicProjectionTail
     apply Finset.sum_eq_zero
@@ -147,7 +151,7 @@ theorem homogeneousHarmonicProjection_eq_self_of_harmonic
     rw [polynomialLaplacianPower_succ_eq_zero_of_harmonic j hf,
       polynomialRadiusPower_zero_value, smul_zero]
   rw [htail]
-  change f + polynomialRadiusSquaredLinearMap 0 = f
+  change f + polynomialRadiusSqLinearMap 0 = f
   rw [map_zero, add_zero]
 
 /-- Each tail summand for a degree-`d+2` homogeneous polynomial has degree
@@ -204,12 +208,12 @@ theorem homogeneousHarmonicProjectionRemainder_mem_homogeneous
 
 /-- Every degree-`d+2` homogeneous Clifford polynomial splits into a harmonic
 piece of the same degree plus `|x|²` times a degree-`d` homogeneous polynomial. -/
-theorem homogeneous_exists_harmonic_add_radiusSquared
+theorem homogeneous_exists_harmonic_add_radiusSq
     {n d : ℕ} (hn : 0 < n)
     (f : HomogeneousCliffordPolynomial n (d + 2)) :
     ∃ h : HomogeneousHarmonicPolynomial n (d + 2),
       ∃ q : HomogeneousCliffordPolynomial n d,
-        f.1 = h.1 + polynomialRadiusSquared q.1 := by
+        f.1 = h.1 + polynomialRadiusSq q.1 := by
   have hhHom :
       homogeneousHarmonicProjection n (d + 2) f.1 ∈
         homogeneousCliffordSubmodule n (d + 2) :=
@@ -227,6 +231,9 @@ theorem homogeneous_exists_harmonic_add_radiusSquared
   let q : HomogeneousCliffordPolynomial n d :=
     ⟨homogeneousHarmonicProjectionRemainder n (d + 2) f.1, hqHom⟩
   refine ⟨h, q, ?_⟩
-  exact homogeneous_eq_harmonicProjection_add_radiusSquared_remainder f.1
+  exact homogeneous_eq_harmonicProjection_add_radiusSq_remainder f.1
+
+@[deprecated (since := "2026-11-18")]
+alias homogeneous_exists_harmonic_add_radiusSquared := homogeneous_exists_harmonic_add_radiusSq
 
 end CliffordAnalysis

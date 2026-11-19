@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.CKRegularAtInfinityLimit
+public import CliffordAnalysis.FunctionTheory.CK.CKRegularAtInfinityLimit
 
 /-!
 # [DB79]: Regular solutions at infinity of a generalized Cauchy–Riemann operator
@@ -32,7 +32,7 @@ Where the formal statement departs from the paper:
   "bounded" for `T⁽ˡ⁾` is `|T⁽ˡ⁾f|₀² ≤ (C p(f))²` for one `p`, as in [BDS82, 2.9]
   (`Polynomial/CliffordFunctionals.lean`, where the library proves it as [BDS82, 2.8–2.9]);
 * the `(m+1)`-chain `C` of Propositions 3.1–3.2 is a closed Euclidean ball, as in
-  `FunctionTheory/PolymonogenicCauchy.lean`;
+  `FunctionTheory/Polymonogenic/PolymonogenicCauchy.lean`;
 * (3.1) and (3.2) are one statement, a left and a right `A`-distribution being the same
   `CKDistribution`;
 * in Definition 3.2 (i) the left `A`-distributions extending `f` are the smooth extensions `ψf`, `ψ`

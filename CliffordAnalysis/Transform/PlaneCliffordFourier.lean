@@ -8,7 +8,7 @@ module
 public import CliffordAnalysis.Spherical.CliffordFourierTransform
 public import CliffordAnalysis.Smooth.ComplexCliffordProduct
 public import CliffordAnalysis.Euclidean.VectorAlgebraThree
-public import ClassicalAnalysis.PlaneRotation
+public import ClassicalAnalysis.Fourier.PlaneRotation
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 
 /-!
@@ -27,7 +27,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
   `apply_rotationPlane_of_gamma_eq` — an eigenfunction `Γφ = cφ` rotates as
   `φ(R_θ y) = exp(cθ e₁₂) φ(y)`;
 * `cliffordSpectralExp_gamma_two` — **`exp(−itΓ) = P^+ R_t + P^− R_{−t}` on `L²(ℝ²; ℂ₂)`**, the
-  rotations `R_{±t}` of `ClassicalAnalysis/PlaneRotation.lean`, checked on the Clifford–Hermite
+  rotations `R_{±t}` of `ClassicalAnalysis/Fourier/PlaneRotation.lean`, checked on the Clifford–Hermite
   functions, eigenfunctions of `Γ`;
 * `planeCliffordFourierL2` — **the two-dimensional Clifford–Fourier transform**
   `𝓕_{𝓗^±} = exp(−iπ/2 (𝓗 ± Γ)) = exp(∓iπ/2 Γ) 𝓕` of [BDeSS06], `σ = ±1`
@@ -231,7 +231,7 @@ theorem schwartzDiracWeyl_two_gamma_apply (φ : CliffordSchwartz 2) (y : E2) :
   change -((schwartzDiracWeyl 2).G 0 * (schwartzDiracWeyl 2).G 1 *
     ((schwartzDiracWeyl 2).X 0 * (schwartzDiracWeyl 2).D 1 -
       (schwartzDiracWeyl 2).X 1 * (schwartzDiracWeyl 2).D 0)) φ y = _
-  simp only [Module.End.mul_apply, LinearMap.sub_apply]
+  simp only [mul_apply_eq_comp, LinearMap.sub_apply]
   change -(schwartzCliffordOp _ (schwartzCliffordOp _ (schwartzCoordOp 0 (schwartzDerivOp 1 φ) -
     schwartzCoordOp 1 (schwartzDerivOp 0 φ)))) y = _
   rw [schwartzCliffordOp_apply, schwartzCliffordOp_apply,

@@ -120,13 +120,6 @@ theorem polynomialPosition_polynomialCasimirL (f : CliffordPolynomial n) :
   simp only [map_sub, map_smul, hΓx]
   module
 
-/-- **`[E, Γ] = 0`** on Clifford polynomials, `polynomialAngular_polynomialEuler` read the other
-way. -/
-@[deprecated "use `← polynomialAngular_polynomialEuler`" (since := "2026-11-13")]
-theorem polynomialEuler_polynomialAngular (f : CliffordPolynomial n) :
-    polynomialEuler (polynomialAngular f) = polynomialAngular (polynomialEuler f) :=
-  (polynomialAngular_polynomialEuler f).symm
-
 /-- **`[E, C_B(H)] = 0`** on Clifford polynomials [DSS92, II.1.12.2, Proposition 3 (ii), p. 224,
 with `E = r ∂_r`]: `C_B(H) = (n − 2) Γ − Γ²`. -/
 theorem polynomialEuler_polynomialCasimirH (f : CliffordPolynomial n) :

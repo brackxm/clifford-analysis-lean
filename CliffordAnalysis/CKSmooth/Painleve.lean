@@ -47,18 +47,18 @@ theorem smoothCKMonogenicOnNhd_of_continuousOn_diff_hyperplane (hn : 1 ≤ n)
     (hF : ContinuousOn (ckCoordinates F) O) (hm : SmoothCKMonogenicOnNhd F (O \ {p | p.1 = 0})) :
     SmoothCKMonogenicOnNhd F O := by
   rw [smoothCKMonogenicOnNhd_iff_smoothMonogenicOnNhd_ckIdentification] at hm ⊢
-  have hc : cliffordCoordinates (fun z => ckIdentification n (F (ckSplitCLM n z))) =
-      ckIdentificationCoordinates n ∘ ckCoordinates F ∘ ckSplitCLM n := by
+  have hc : cliffordCoordinates (fun z => ckIdentification n (F (ckPointEquiv n z))) =
+      ckIdentificationCoordinates n ∘ ckCoordinates F ∘ ckPointEquiv n := by
     funext z
     simp [ckIdentificationCoordinates, cliffordCoordinates, ckCoordinates]
   refine smoothMonogenicOnNhd_of_smoothMonogenicOnNhd_diff_hyperplane (by omega)
-    (hO.preimage (ckSplitCLM n).continuous) 0 0 ?_ ?_
+    (hO.preimage (ckPointEquiv n).continuous) 0 0 ?_ ?_
   · rw [hc]
     exact (ckIdentificationCoordinates n).continuous.comp_continuousOn
-      (hF.comp (ckSplitCLM n).continuous.continuousOn fun z hz => hz)
+      (hF.comp (ckPointEquiv n).continuous.continuousOn fun z hz => hz)
   · convert hm using 1
     ext y
-    simp [ckSplitCLM_apply]
+    simp [ckPointEquiv_apply]
 
 /-- **Painlevé's theorem with boundary limits** [DSS92, II.0.2.3, Theorem 2, p. 150], `n ≥ 1`: `F` solving
 `(∂₀ + D) F = 0` on `O ∖ {x₀ = 0}`, `O` open, with `F(q) → F(p)` as `q → p` within `O ∖ {x₀ = 0}` at each `p ∈ O` on

@@ -18,7 +18,7 @@ is a function with `(1 + |ξ|²)^{s/2} 𝓕f_J ∈ L²` (`memSobolev_two_iff`). 
 read by its characterization (5.32), p. 17: `g ∈ L²` (C1) and `𝓗[g] = g` (C2), with `𝓗 = H ∗` a
 Hilbert transform (`IsBasisHardyBoundary`; `IsCliffordHardyBoundary` for that of the CK model).
 The results are proved through symbols for any such algebra
-(`ClassicalAnalysis/AlgebraValuedConvolution.lean`, with `isBasisConvolution_of_symbol`,
+(`ClassicalAnalysis/DistributionTheory/AlgebraValuedConvolution.lean`, with `isBasisConvolution_of_symbol`,
 `exists_isBasisConvolution_of_symbol`, `basisConvolution_sobolev_bound` and
 `isBasisHardyBoundary_of_symbol`), and read in `R_{0,m}` here and in `ℝ_{3,0}` in
 `Hardy/SpaceCauchyKernel.lean`:

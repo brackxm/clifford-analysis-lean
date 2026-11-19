@@ -6,8 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.PolymonogenicNewtonianPotentialHolder
-public import CliffordAnalysis.FunctionTheory.PolymonogenicWeakRegularity
+public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicNewtonianPotentialHolder
+public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicWeakRegularity
 
 /-!
 # The comparator challenge: [BP82]

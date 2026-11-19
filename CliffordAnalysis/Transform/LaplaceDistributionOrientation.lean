@@ -30,7 +30,7 @@ proved directly:
   `P₋E₂ = 0`, `P₊E₁ = 0`, `P₋E₁ = E₁` off the origin;
 * `orientationUpperDist`, `orientationLowerDist` — **`⟨P±T, w⟩ = ⟨T, β P±w⟩`**, `P±` self-adjoint
   (`integral_orientationOp_comm`), `β` a cut-off equal to `1` on `|t| ≥ r`, `r < R`;
-* `eq_of_eqOn_euclideanAbs_ge`, `ne_zero_of_cutoff_eq_one` — `T` vanishing in `B(0, R)` sees
+* `eq_of_eqOn_euclideanNorm_ge`, `ne_zero_of_cutoff_eq_one` — `T` vanishing in `B(0, R)` sees
   only `|t| ≥ r`;
 * `orientationUpperDist_add_orientationLowerDist`, `orientationUpperDist_orientationUpperDist`,
   `orientationLowerDist_orientationLowerDist`, `orientationUpperDist_orientationLowerDist`,
@@ -92,20 +92,20 @@ theorem orientationOp_comp_linearMap {V' : Type*} [AddCommGroup V'] [Module ℝ 
 /-- `Ωu(t)` depends only on `u` on the sphere `|s| = |t|`: functions equal on `|s| ≥ r` have
 equal `Ω` there. -/
 theorem orientationOp_congr {u v : EuclideanPoint n → V} {r : ℝ}
-    (h : ∀ s, r ≤ euclideanAbs s → u s = v s) {t : EuclideanPoint n} (ht : r ≤ euclideanAbs t) :
+    (h : ∀ s, r ≤ euclideanNorm s → u s = v s) {t : EuclideanPoint n} (ht : r ≤ euclideanNorm t) :
     orientationOp u t = orientationOp v t := by
   simp only [orientationOp]
   congr 1
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [h _ (by rw [euclideanAbs_reflectBefore]; exact ht)]
+  rw [h _ (by rw [euclideanNorm_reflectBefore]; exact ht)]
 
 theorem orientationUpper_congr {u v : EuclideanPoint n → V} {r : ℝ}
-    (h : ∀ s, r ≤ euclideanAbs s → u s = v s) {t : EuclideanPoint n} (ht : r ≤ euclideanAbs t) :
+    (h : ∀ s, r ≤ euclideanNorm s → u s = v s) {t : EuclideanPoint n} (ht : r ≤ euclideanNorm t) :
     orientationUpper u t = orientationUpper v t := by
   simp only [orientationUpper, Pi.smul_apply, Pi.sub_apply, h t ht, orientationOp_congr h ht]
 
 theorem orientationLower_congr {u v : EuclideanPoint n → V} {r : ℝ}
-    (h : ∀ s, r ≤ euclideanAbs s → u s = v s) {t : EuclideanPoint n} (ht : r ≤ euclideanAbs t) :
+    (h : ∀ s, r ≤ euclideanNorm s → u s = v s) {t : EuclideanPoint n} (ht : r ≤ euclideanNorm t) :
     orientationLower u t = orientationLower v t := by
   simp only [orientationLower, Pi.smul_apply, Pi.add_apply, h t ht, orientationOp_congr h ht]
 
@@ -117,11 +117,11 @@ theorem contDiffAt_orientationOp {u : EuclideanPoint n → EuclideanCliffordCoor
     ContDiffAt ℝ ∞ (orientationOp u) t := by
   have hs : ContDiff ℝ ∞ fun t : EuclideanPoint n => ∑ j, t j • u (reflectBefore j t) :=
     ContDiff.sum fun j _ => (contDiff_apply ℝ (fun _ => ℝ) j).smul (hu.comp (contDiff_coordReflect _))
-  exact ((contDiffAt_euclideanAbs ht).inv (euclideanAbs_ne_zero ht)).smul hs.contDiffAt
+  exact ((contDiffAt_euclideanNorm ht).inv (euclideanNorm_ne_zero ht)).smul hs.contDiffAt
 
 /-- `β P₊u` is smooth for `u` smooth and `β` a smooth cut-off vanishing near the origin. -/
 theorem contDiff_cutoff_smul_orientationUpper {β : EuclideanPoint n → ℝ} (hβ : ContDiff ℝ ∞ β)
-    {ρ : ℝ} (hρ : 0 < ρ) (hβ0 : ∀ t, euclideanAbs t ≤ ρ → β t = 0)
+    {ρ : ℝ} (hρ : 0 < ρ) (hβ0 : ∀ t, euclideanNorm t ≤ ρ → β t = 0)
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : ContDiff ℝ ∞ u) :
     ContDiff ℝ ∞ fun t => β t • orientationUpper u t :=
   contDiff_cutoff_smul_of_contDiffAt hβ hρ hβ0 fun t ht => by
@@ -130,7 +130,7 @@ theorem contDiff_cutoff_smul_orientationUpper {β : EuclideanPoint n → ℝ} (h
 
 /-- `β P₋u` is smooth for `u` smooth and `β` a smooth cut-off vanishing near the origin. -/
 theorem contDiff_cutoff_smul_orientationLower {β : EuclideanPoint n → ℝ} (hβ : ContDiff ℝ ∞ β)
-    {ρ : ℝ} (hρ : 0 < ρ) (hβ0 : ∀ t, euclideanAbs t ≤ ρ → β t = 0)
+    {ρ : ℝ} (hρ : 0 < ρ) (hβ0 : ∀ t, euclideanNorm t ≤ ρ → β t = 0)
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : ContDiff ℝ ∞ u) :
     ContDiff ℝ ∞ fun t => β t • orientationLower u t :=
   contDiff_cutoff_smul_of_contDiffAt hβ hρ hβ0 fun t ht => by
@@ -201,29 +201,32 @@ variable {T : (EuclideanPoint n → EuclideanCliffordCoordinates n) → Euclidea
   (hsub : ∀ w₁ w₂ : EuclideanPoint n → EuclideanCliffordCoordinates n, ContDiff ℝ ∞ w₁ →
     ContDiff ℝ ∞ w₂ → T (w₁ - w₂) = T w₁ - T w₂)
   {R : ℝ} (hsupp : ∀ w : EuclideanPoint n → EuclideanCliffordCoordinates n, ContDiff ℝ ∞ w →
-    ∀ r < R, (∀ t, r ≤ euclideanAbs t → w t = 0) → T w = 0)
+    ∀ r < R, (∀ t, r ≤ euclideanNorm t → w t = 0) → T w = 0)
 include hsub hsupp
 
 /-- **`T` vanishing in `B(0, R)` sees only `|t| ≥ r`, `r < R`**: smooth functions equal there have
 the same image. -/
-theorem eq_of_eqOn_euclideanAbs_ge {w₁ w₂ : EuclideanPoint n → EuclideanCliffordCoordinates n}
+theorem eq_of_eqOn_euclideanNorm_ge {w₁ w₂ : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (h₁ : ContDiff ℝ ∞ w₁) (h₂ : ContDiff ℝ ∞ w₂) {r : ℝ} (hr : r < R)
-    (h : ∀ t, r ≤ euclideanAbs t → w₁ t = w₂ t) : T w₁ = T w₂ := by
+    (h : ∀ t, r ≤ euclideanNorm t → w₁ t = w₂ t) : T w₁ = T w₂ := by
   have hz := hsupp (w₁ - w₂) (h₁.sub h₂) r hr fun t ht => by
     rw [Pi.sub_apply, h t ht, sub_self]
   rw [hsub _ _ h₁ h₂] at hz
   exact sub_eq_zero.1 hz
 
+@[deprecated (since := "2026-11-18")] alias eq_of_eqOn_euclideanAbs_ge :=
+  eq_of_eqOn_euclideanNorm_ge
+
 variable {β : EuclideanPoint n → ℝ} (hβ : ContDiff ℝ ∞ β) {ρ : ℝ} (hρ : 0 < ρ)
-  (hβ0 : ∀ t, euclideanAbs t ≤ ρ → β t = 0) {r : ℝ} (hr : r < R)
-  (hβ1 : ∀ t, r ≤ euclideanAbs t → β t = 1)
+  (hβ0 : ∀ t, euclideanNorm t ≤ ρ → β t = 0) {r : ℝ} (hr : r < R)
+  (hβ1 : ∀ t, r ≤ euclideanNorm t → β t = 1)
 include hβ hρ hβ0 hr hβ1
 
 omit hsub hsupp hβ hr in
-theorem ne_zero_of_cutoff_eq_one {t : EuclideanPoint n} (ht : r ≤ euclideanAbs t) : t ≠ 0 := by
+theorem ne_zero_of_cutoff_eq_one {t : EuclideanPoint n} (ht : r ≤ euclideanNorm t) : t ≠ 0 := by
   rintro rfl
   have h1 := hβ1 0 ht
-  rw [hβ0 0 (by simp [euclideanAbs, hρ.le])] at h1
+  rw [hβ0 0 (by simp [euclideanNorm, euclideanNormSq, hρ.le])] at h1
   exact zero_ne_one h1
 
 /-- **`P₊T + P₋T = T`** [BDS82, 31.16, p. 263]. -/
@@ -237,7 +240,7 @@ theorem orientationUpperDist_add_orientationLowerDist
   rw [add_sub_cancel_right] at hsum
   unfold orientationUpperDist orientationLowerDist
   rw [hsum, sub_add_cancel]
-  refine eq_of_eqOn_euclideanAbs_ge hsub hsupp (hPu.add hPl) hw hr fun t ht => ?_
+  refine eq_of_eqOn_euclideanNorm_ge hsub hsupp (hPu.add hPl) hw hr fun t ht => ?_
   rw [Pi.add_apply, hβ1 t ht, one_smul, one_smul]
   exact congrFun (orientationUpper_add_orientationLower w) t
 
@@ -246,7 +249,7 @@ theorem orientationUpperDist_orientationUpperDist
     {w : EuclideanPoint n → EuclideanCliffordCoordinates n} (hw : ContDiff ℝ ∞ w) :
     orientationUpperDist (orientationUpperDist T β) β w = orientationUpperDist T β w := by
   have h₁ := contDiff_cutoff_smul_orientationUpper hβ hρ hβ0 hw
-  refine eq_of_eqOn_euclideanAbs_ge hsub hsupp
+  refine eq_of_eqOn_euclideanNorm_ge hsub hsupp
     (contDiff_cutoff_smul_orientationUpper hβ hρ hβ0 h₁) h₁ hr fun t ht => ?_
   rw [hβ1 t ht, one_smul, one_smul, orientationUpper_congr (fun s hs => by
     rw [hβ1 s hs, one_smul]) ht,
@@ -257,7 +260,7 @@ theorem orientationLowerDist_orientationLowerDist
     {w : EuclideanPoint n → EuclideanCliffordCoordinates n} (hw : ContDiff ℝ ∞ w) :
     orientationLowerDist (orientationLowerDist T β) β w = orientationLowerDist T β w := by
   have h₁ := contDiff_cutoff_smul_orientationLower hβ hρ hβ0 hw
-  refine eq_of_eqOn_euclideanAbs_ge hsub hsupp
+  refine eq_of_eqOn_euclideanNorm_ge hsub hsupp
     (contDiff_cutoff_smul_orientationLower hβ hρ hβ0 h₁) h₁ hr fun t ht => ?_
   rw [hβ1 t ht, one_smul, one_smul, orientationLower_congr (fun s hs => by
     rw [hβ1 s hs, one_smul]) ht,
@@ -287,7 +290,7 @@ theorem orientationLowerDist_orientationUpperDist
     orientationUpper_orientationLower _ (ne_zero_of_cutoff_eq_one hρ hβ0 hβ1 ht)]
 
 variable {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ' : ℝ} (hρ' : 0 < ρ')
-  (hα0 : ∀ t, euclideanAbs t ≤ ρ' → α t = 0) (hα1 : ∀ t, r ≤ euclideanAbs t → α t = 1)
+  (hα0 : ∀ t, euclideanNorm t ≤ ρ' → α t = 0) (hα1 : ∀ t, r ≤ euclideanNorm t → α t = 1)
 include hα hρ' hα0 hα1
 
 /-- **`L(P₊T) = LT` on `x₀ > 0`** [BDS82, 31.16, p. 263]: `⟨P₊T, α E₂⟩ = ⟨T, β P₊(α E₂)⟩` and
@@ -298,7 +301,7 @@ theorem cliffordLaplaceUpperDist_orientationUpperDist :
   have hK := contDiff_cutoff_smul_cliffordExpUpper hα hρ' hα0 p
   unfold cliffordLaplaceUpperDist orientationUpperDist
   congr 1
-  refine eq_of_eqOn_euclideanAbs_ge hsub hsupp
+  refine eq_of_eqOn_euclideanNorm_ge hsub hsupp
     (contDiff_cutoff_smul_orientationUpper hβ hρ hβ0 hK) hK hr fun t ht => ?_
   rw [hβ1 t ht, hα1 t ht, one_smul, one_smul, orientationUpper_congr (v := fun s =>
     (𝔈).toLinearMap (cliffordExpUpper s p)) (fun s hs => by
@@ -344,7 +347,7 @@ theorem cliffordLaplaceLowerDist_orientationLowerDist :
   have hK := contDiff_cutoff_smul_cliffordExpLower hα hρ' hα0 p
   unfold cliffordLaplaceLowerDist orientationLowerDist
   congr 1
-  refine eq_of_eqOn_euclideanAbs_ge hsub hsupp
+  refine eq_of_eqOn_euclideanNorm_ge hsub hsupp
     (contDiff_cutoff_smul_orientationLower hβ hρ hβ0 hK) hK hr fun t ht => ?_
   rw [hβ1 t ht, hα1 t ht, one_smul, one_smul, orientationLower_congr (v := fun s =>
     (𝔈).toLinearMap (cliffordExpLower s p)) (fun s hs => by
@@ -389,7 +392,7 @@ variable {T : (EuclideanPoint n → EuclideanCliffordCoordinates n) → Euclidea
     ContDiff ℝ ∞ w →
       T (fun t => cliffordCoordinateMulι j (w t)) = cliffordCoordinateMulι j (T w))
   {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-  (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+  (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
   (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A)
 include hT hmul hα hρ hα0 hαb
 

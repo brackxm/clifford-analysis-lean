@@ -219,7 +219,7 @@ theorem jacobiFactor_polySplit_mem {k : Fin (N + 1) → ℕ} (s k₀ l : ℕ)
     | zero => intro g hg; simpa using hg
     | succ i ih =>
       intro g hg
-      rw [pow_succ, Module.End.mul_apply, blockRadiusSqMap_apply]
+      rw [pow_succ, mul_apply_eq_comp, blockRadiusSqMap_apply]
       exact ih _ (Submodule.neg_mem _ (hS _ (hS _ hg)))
   have hRT : ∀ j, ∀ g ∈ D, (blockRadiusSqMap (polySplitSecond m) ^ j) g ∈ D := by
     intro j
@@ -227,7 +227,7 @@ theorem jacobiFactor_polySplit_mem {k : Fin (N + 1) → ℕ} (s k₀ l : ℕ)
     | zero => intro g hg; simpa using hg
     | succ j ih =>
       intro g hg
-      rw [pow_succ, Module.End.mul_apply, blockRadiusSqMap_apply]
+      rw [pow_succ, mul_apply_eq_comp, blockRadiusSqMap_apply]
       exact ih _ (Submodule.neg_mem _ (hT _ (hT _ hg)))
   have hJ : ∀ (M : ℕ) (α β : ℝ), jacobiHomogeneousMul (polySplitFirst m) (polySplitSecond m)
       M α β f ∈ D := fun M α β =>

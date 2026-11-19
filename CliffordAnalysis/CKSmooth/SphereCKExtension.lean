@@ -136,7 +136,7 @@ theorem exists_smoothMonogenicOnNhd_sphere_chart (hn : n ≠ 0)
     {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} {s : ℝ} (hs : s ^ 2 = 1)
     {h₁ h₂ : EuclideanPoint n → EuclideanCliffordAlgebra n}
     (hh₁ : ∀ y, HasMultiPowerSeriesAt h₁ y) (hh₂ : ∀ y, HasMultiPowerSeriesAt h₂ y)
-    (hf : ∀ y, smoothSphereReflection (Pi.single 0 s) (Real.sqrt 2) f (ckUnsplitCLM n (0, y)) =
+    (hf : ∀ y, smoothSphereReflection (Pi.single 0 s) (Real.sqrt 2) f ((ckPointEquiv n).symm (0, y)) =
       ckIdentification n (h₁ y) + ckIdentification n (h₂ y) * ckE0 n) :
     ∃ W : Set (EuclideanPoint (n + 1)), IsOpen W ∧
       (∀ ω, euclideanNormSq ω = 1 → ω ≠ Pi.single 0 s → ω ∈ W) ∧
@@ -147,22 +147,22 @@ theorem exists_smoothMonogenicOnNhd_sphere_chart (hn : n ≠ 0)
   obtain ⟨U₂, hU₂, hU₂0, F₂, hF₂, hF₂0⟩ :=
     exists_smoothCKMonogenicOnNhd_eq_of_hasMultiPowerSeriesAt hn (Ω := univ) fun y _ => hh₂ y
   obtain ⟨G, hG⟩ : ∃ G : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
-      G = fun z => ckIdentification n (F₁ (ckSplitCLM n z)) +
-        ckIdentification n (F₂ (ckSplitCLM n z)) * ckE0 n := ⟨_, rfl⟩
-  have hV : IsOpen (ckSplitCLM n ⁻¹' (U₁ ∩ U₂)) :=
-    (hU₁.inter hU₂).preimage (ckSplitCLM n).continuous
-  have hGm : SmoothMonogenicOnNhd G (ckSplitCLM n ⁻¹' (U₁ ∩ U₂)) := by
+      G = fun z => ckIdentification n (F₁ (ckPointEquiv n z)) +
+        ckIdentification n (F₂ (ckPointEquiv n z)) * ckE0 n := ⟨_, rfl⟩
+  have hV : IsOpen (ckPointEquiv n ⁻¹' (U₁ ∩ U₂)) :=
+    (hU₁.inter hU₂).preimage (ckPointEquiv n).continuous
+  have hGm : SmoothMonogenicOnNhd G (ckPointEquiv n ⁻¹' (U₁ ∩ U₂)) := by
     rw [hG]
     exact smoothMonogenicOnNhd_ckIdentification_add_iff.2
       ⟨hF₁.mono inter_subset_left, hF₂.mono inter_subset_right⟩
   -- on the hyperplane the extension is the datum
-  have hG0 : ∀ z : EuclideanPoint (n + 1), z 0 = 0 → z ∈ ckSplitCLM n ⁻¹' (U₁ ∩ U₂) ∧
+  have hG0 : ∀ z : EuclideanPoint (n + 1), z 0 = 0 → z ∈ ckPointEquiv n ⁻¹' (U₁ ∩ U₂) ∧
       G z = smoothSphereReflection (Pi.single 0 s) (Real.sqrt 2) f z := by
     intro z hz
-    have hsplit : ckSplitCLM n z = ((0 : ℝ), Fin.tail z) := by rw [ckSplitCLM_apply, hz]
-    have hz' : ckUnsplitCLM n ((0 : ℝ), Fin.tail z) = z := by
-      rw [← hsplit, ckUnsplitCLM_ckSplitCLM]
-    refine ⟨show ckSplitCLM n z ∈ U₁ ∩ U₂ from hsplit ▸ ⟨hU₁0 _ (mem_univ _), hU₂0 _ (mem_univ _)⟩,
+    have hsplit : ckPointEquiv n z = ((0 : ℝ), Fin.tail z) := by rw [ckPointEquiv_apply, hz]
+    have hz' : (ckPointEquiv n).symm ((0 : ℝ), Fin.tail z) = z := by
+      rw [← hsplit, ContinuousLinearEquiv.symm_apply_apply]
+    refine ⟨show ckPointEquiv n z ∈ U₁ ∩ U₂ from hsplit ▸ ⟨hU₁0 _ (mem_univ _), hU₂0 _ (mem_univ _)⟩,
       ?_⟩
     rw [hG]
     simp only
@@ -193,7 +193,7 @@ def IsStereographicAnalytic (f : EuclideanPoint (n + 1) → EuclideanCliffordAlg
     Prop :=
   ∀ s : ℝ, s ^ 2 = 1 → ∃ h₁ h₂ : EuclideanPoint n → EuclideanCliffordAlgebra n,
     (∀ y, HasMultiPowerSeriesAt h₁ y) ∧ (∀ y, HasMultiPowerSeriesAt h₂ y) ∧
-      ∀ y, smoothSphereReflection (Pi.single 0 s) (Real.sqrt 2) f (ckUnsplitCLM n (0, y)) =
+      ∀ y, smoothSphereReflection (Pi.single 0 s) (Real.sqrt 2) f ((ckPointEquiv n).symm (0, y)) =
         ckIdentification n (h₁ y) + ckIdentification n (h₂ y) * ckE0 n
 
 /-- **The Cauchy–Kowalewski extension of an analytic function on the unit sphere** [BDS82, 28.4,

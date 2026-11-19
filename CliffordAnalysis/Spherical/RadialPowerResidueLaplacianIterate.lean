@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.IteratedFDerivSymmetric
+public import ClassicalAnalysis.Calculus.IteratedFDerivSymmetric
 public import CliffordAnalysis.Spherical.GaussianMultilinearMoments
 public import CliffordAnalysis.Spherical.SphereIntegralRadialTaylor
 

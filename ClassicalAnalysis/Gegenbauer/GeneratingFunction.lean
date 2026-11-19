@@ -8,7 +8,6 @@ module
 public import ClassicalAnalysis.Gegenbauer.Basic
 public import Mathlib.Analysis.Analytic.Binomial
 public import Mathlib.Data.Nat.Choose.Cast
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-!
 # The generating function of the Gegenbauer polynomials
@@ -74,7 +73,7 @@ theorem hasSum_ascPochhammer_div_factorial_mul_pow (μ : ℝ) {u : ℝ} (hu : |u
     HasSum (fun n => (ascPochhammer ℝ n).eval μ / (n ! : ℝ) * u ^ n) (1 / (1 - u) ^ μ) := by
   have h := (Real.one_div_one_sub_rpow_hasFPowerSeriesOnBall_zero μ).hasSum
     (y := u) (by
-      rw [Metric.mem_eball, edist_zero_right, enorm_eq_nnnorm]
+      rw [Metric.mem_eball, edist_zero_right, eNorm_eq_nnNorm]
       exact_mod_cast (show ‖u‖₊ < 1 by rw [← NNReal.coe_lt_coe]; simpa using hu))
   simp only [FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul, zero_add] at h
   simpa only [ringChoose_add_sub_one_eq_ascPochhammer] using h
@@ -256,7 +255,7 @@ theorem hasSum_ascPochhammer_div_factorial_mul_pow_complex (μ : ℝ) {u : ℂ} 
       (1 / (1 - u) ^ (μ : ℂ)) := by
   have h := (Complex.one_div_one_sub_cpow_hasFPowerSeriesOnBall_zero (μ : ℂ)).hasSum
     (y := u) (by
-      rw [Metric.mem_eball, edist_zero_right, enorm_eq_nnnorm]
+      rw [Metric.mem_eball, edist_zero_right, eNorm_eq_nnNorm]
       exact_mod_cast (show ‖u‖₊ < 1 by rw [← NNReal.coe_lt_coe]; simpa using hu))
   simp only [FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul, zero_add] at h
   convert h using 3 with n
@@ -348,7 +347,7 @@ theorem hasFPowerSeriesOnBall_gegenbauerGeneratingFunction (μ : ℝ) {t : ℝ} 
     norm_num
   r_pos := by norm_num
   hasSum := fun {y} hy => by
-    rw [Metric.mem_eball, edist_zero_right, enorm_eq_nnnorm] at hy
+    rw [Metric.mem_eball, edist_zero_right, eNorm_eq_nnNorm] at hy
     have hy' : ‖y‖ < 1 / 3 := by
       have : (‖y‖₊ : ENNReal) < ((1 / 3 : NNReal) : ENNReal) := hy
       exact_mod_cast ENNReal.coe_lt_coe.mp this
@@ -376,9 +375,9 @@ theorem hasSum_gegenbauerPolynomial_eval_mul_pow_of_abs_le_one (μ : ℝ) {t z :
   rw [hc.hasFPowerSeriesAt.eq_formalMultilinearSeries
     (hasFPowerSeriesOnBall_gegenbauerGeneratingFunction μ ht).hasFPowerSeriesAt] at hc
   have hs := hc.hasSum (y := (z : ℂ)) (by
-    rw [Metric.mem_eball, edist_zero_right, enorm_eq_nnnorm]
+    rw [Metric.mem_eball, edist_zero_right, eNorm_eq_nnNorm]
     exact_mod_cast (show ‖(z : ℂ)‖₊ < R by
-      rw [← NNReal.coe_lt_coe, coe_nnnorm, Complex.norm_real, Real.norm_eq_abs]; exact hzR))
+      rw [← NNReal.coe_lt_coe, coe_nnNorm, Complex.norm_real, Real.norm_eq_abs]; exact hzR))
   simp only [FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul, zero_add] at hs
   have hbase : 0 ≤ 1 - 2 * t * z + z ^ 2 := by
     nlinarith [sq_nonneg (z - t), abs_le.mp ht, sq_abs t, abs_nonneg t]
@@ -407,8 +406,8 @@ theorem hasSum_gegenbauerPolynomial_eval_mul_pow_of_norm_lt_one (μ : ℝ) {t : 
   rw [hc.hasFPowerSeriesAt.eq_formalMultilinearSeries
     (hasFPowerSeriesOnBall_gegenbauerGeneratingFunction μ ht).hasFPowerSeriesAt] at hc
   have hs := hc.hasSum (y := w) (by
-    rw [Metric.mem_eball, edist_zero_right, enorm_eq_nnnorm]
-    exact_mod_cast (show ‖w‖₊ < R by rw [← NNReal.coe_lt_coe, coe_nnnorm]; exact hwR))
+    rw [Metric.mem_eball, edist_zero_right, eNorm_eq_nnNorm]
+    exact_mod_cast (show ‖w‖₊ < R by rw [← NNReal.coe_lt_coe, coe_nnNorm]; exact hwR))
   simp only [FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul, zero_add] at hs
   exact hs
 
@@ -431,11 +430,11 @@ theorem hasFPowerSeriesOnBall_gegenbauerGeneratingFunction_real (μ : ℝ) {t : 
     norm_num
   r_pos := by norm_num
   hasSum := fun {y} hy => by
-    rw [Metric.mem_eball, edist_zero_right, enorm_eq_nnnorm] at hy
+    rw [Metric.mem_eball, edist_zero_right, eNorm_eq_nnNorm] at hy
     have hy' : |y| < 1 / 3 := by
       have : (‖y‖₊ : ENNReal) < ((1 / 3 : NNReal) : ENNReal) := hy
       have h := ENNReal.coe_lt_coe.mp this
-      rw [← NNReal.coe_lt_coe, coe_nnnorm, Real.norm_eq_abs] at h
+      rw [← NNReal.coe_lt_coe, coe_nnNorm, Real.norm_eq_abs] at h
       simpa using h
     simp only [FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul, zero_add]
     exact hasSum_gegenbauerPolynomial_eval_mul_pow μ t y (by
@@ -461,7 +460,7 @@ theorem gegenbauerPolynomial_add_two_mul_add_eq (μ : ℝ) (k : ℕ) :
     rcases j with _ | j
     · -- `i = k + 2`: the lower polynomial has degree below `i`
       rw [coeff_gegenbauerPolynomial_of_lt _ (by omega : k < i)]
-      simp only [gegenbauerPolynomialCoeff, pow_zero, Nat.factorial_zero, Nat.cast_one, one_mul,
+      simp only [pow_zero, Nat.factorial_zero, Nat.cast_one, one_mul,
         add_zero, sub_zero]
       have hk : (k : ℝ) + 2 = i := by exact_mod_cast (by omega : k + 2 = i)
       have key : ((i : ℝ) + μ) * (ascPochhammer ℝ i).eval μ =
@@ -471,7 +470,6 @@ theorem gegenbauerPolynomial_add_two_mul_add_eq (μ : ℝ) (k : ℕ) :
       rw [hk, mul_div_assoc', mul_div_assoc', ← mul_assoc, key, mul_assoc]
     · have hk : k = i + 2 * j := by omega
       rw [hk, coeff_gegenbauerPolynomial_add_two_mul]
-      simp only [gegenbauerPolynomialCoeff]
       have hP1 : (ascPochhammer ℝ (i + (j + 1))).eval μ =
           μ * (ascPochhammer ℝ (i + j)).eval (μ + 1) := by
         rw [← add_assoc, eval_ascPochhammer_succ_eq_mul_eval_add_one]

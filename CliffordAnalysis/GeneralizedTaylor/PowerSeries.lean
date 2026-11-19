@@ -260,7 +260,7 @@ theorem generalizedCKPowerTerm_mem_generalizedTaylorPolynomialSpace (ha : 0 < a)
     generalizedCKPowerTerm (firstBlock a b) (secondBlock a b) k P c α ∈
       generalizedTaylorPolynomialSpace a b k (α.degree + k) := by
   by_cases h0 : c α = 0
-  · have : polyMulRight (c α) P = 0 := by rw [h0]; exact polyMulRight_zero P
+  · have : polynomialRightMul (c α) P = 0 := by rw [h0]; exact polynomialRightMul_zero_left P
     have hz : generalizedCKPowerTerm (firstBlock a b) (secondBlock a b) k P c α = 0 := by
       rw [generalizedCKPowerTerm, this, map_zero, generalizedCKExtension]
       exact Finset.sum_eq_zero fun l _ => by rw [iterate_map_zero, iterate_map_zero, smul_zero]
@@ -270,8 +270,8 @@ theorem generalizedCKPowerTerm_mem_generalizedTaylorPolynomialSpace (ha : 0 < a)
     have hq : ∀ s ∈ firstBlock a b, MvPolynomial.pderiv s (MvPolynomial.monomial α (1 : ℝ)) = 0 :=
       fun s hs => pderiv_monomial_eq_zero (hα s hs) 1
     have hPaT : ∀ t ∈ secondBlock a b,
-        polynomialPartialDerivative t (polyMulRight (c α) P) = 0 := fun t ht => by
-      rw [polynomialPartialDerivative_polyMulRight, hPT t ht, map_zero]
+        polynomialPartialDerivative t (polynomialRightMul (c α) P) = 0 := fun t ht => by
+      rw [← polynomialRightMul_polynomialPartialDerivative, hPT t ht, map_zero]
     have hsupp : ∀ i, α i ≠ 0 → i ∈ secondBlock a b := fun i hi => by
       have : i ∈ firstBlock a b ∪ secondBlock a b := by
         rw [firstBlock_union_secondBlock]; exact Finset.mem_univ i
@@ -280,13 +280,13 @@ theorem generalizedCKPowerTerm_mem_generalizedTaylorPolynomialSpace (ha : 0 < a)
       · exact h
     have h := generalizedCKExtension_mem_generalizedTaylorPolynomialSpace ha hb
         (Nat.le_add_left k α.degree)
-      (P := polyScalarMul (MvPolynomial.monomial α 1) (polyMulRight (c α) P))
+      (P := polyScalarMul (MvPolynomial.monomial α 1) (polynomialRightMul (c α) P))
       (mem_generalizedTaylorLeadingSpace.2 ⟨?_, ?_, ?_⟩)
     · rw [Nat.add_sub_cancel] at h
       exact h
-    · rw [blockDirac_polyScalarMul_of_pderiv_eq_zero hq, blockDirac_polyMulRight, hPD, map_zero,
+    · rw [blockDirac_polyScalarMul_of_pderiv_eq_zero hq, ← polynomialRightMul_blockDirac, hPD, map_zero,
         map_zero]
-    · rw [blockEuler_polyScalarMul_of_pderiv_eq_zero hq, blockEuler_polyMulRight, hPE, map_smul,
+    · rw [blockEuler_polyScalarMul_of_pderiv_eq_zero hq, ← polynomialRightMul_blockEuler, hPE, map_smul,
         LinearMap.map_smul_of_tower]
     · rw [Nat.add_sub_cancel]
       exact blockEuler_polyScalarMul_monomial hsupp hPaT
@@ -298,9 +298,9 @@ theorem blockComponent_generalizedCKPowerTerm {k : ℕ} {P : CliffordPolynomial 
     (hc : ∀ α, c α ≠ 0 → ∀ s ∈ firstBlock a b, α s = 0) (α : Fin (a + b) →₀ ℕ) :
     blockComponent (firstBlock a b) k (generalizedCKPowerTerm (firstBlock a b) (secondBlock a b) k
         P c α) =
-      polyScalarMul (MvPolynomial.monomial α 1) (polyMulRight (c α) P) := by
+      polyScalarMul (MvPolynomial.monomial α 1) (polynomialRightMul (c α) P) := by
   by_cases h0 : c α = 0
-  · have : polyMulRight (c α) P = 0 := by rw [h0]; exact polyMulRight_zero P
+  · have : polynomialRightMul (c α) P = 0 := by rw [h0]; exact polynomialRightMul_zero_left P
     have hz : generalizedCKPowerTerm (firstBlock a b) (secondBlock a b) k P c α = 0 := by
       rw [generalizedCKPowerTerm, this, map_zero, generalizedCKExtension]
       exact Finset.sum_eq_zero fun l _ => by rw [iterate_map_zero, iterate_map_zero, smul_zero]
@@ -308,7 +308,7 @@ theorem blockComponent_generalizedCKPowerTerm {k : ℕ} {P : CliffordPolynomial 
   · have hq : ∀ s ∈ firstBlock a b, MvPolynomial.pderiv s (MvPolynomial.monomial α (1 : ℝ)) = 0 :=
       fun s hs => pderiv_monomial_eq_zero (hc α h0 s hs) 1
     exact blockComponent_generalizedCKExtension_self firstBlock_disjoint_secondBlock (by
-      rw [blockEuler_polyScalarMul_of_pderiv_eq_zero hq, blockEuler_polyMulRight, hPE, map_smul,
+      rw [blockEuler_polyScalarMul_of_pderiv_eq_zero hq, ← polynomialRightMul_blockEuler, hPE, map_smul,
         LinearMap.map_smul_of_tower])
 
 /-- The part of degree `d` is a polynomial of `T_k` homogeneous of degree `d`. -/
@@ -469,7 +469,7 @@ theorem generalizedTaylorCoefficient_generalizedCKPowerSeries {z : EuclideanPoin
     rw [htay d, generalizedCKPowerSeriesPart, map_sum, map_sum]
     simp only [blockComponent_generalizedCKPowerTerm hPE hc, cliffordCoordinates_apply,
         Finset.sum_apply,
-      map_sum, cliffordPolynomialRealize_polyScalarMul, cliffordPolynomialRealize_polyMulRight,
+      map_sum, cliffordPolynomialRealize_polyScalarMul, cliffordPolynomialRealize_polynomialRightMul,
       map_smul]
   funext s
   refine tendsto_nhds_unique (tendsto_sum_blockComponent_generalizedTaylorCoefficient ha hb hΩ hf

@@ -114,18 +114,18 @@ theorem formCoeff_apply (f : S →ₗ[ℝ] S) (ω : Finset (Fin n) → S) (A : F
 theorem formWedge_mul_self (i : Fin n) :
     (formWedge i : Module.End ℝ (Finset (Fin n) → S)) * formWedge i = 0 := by
   refine LinearMap.ext fun ω => funext fun B => ?_
-  simp [Module.End.mul_apply, formWedge_apply]
+  simp [formWedge_apply]
 
 theorem formContract_mul_self (i : Fin n) :
     (formContract i : Module.End ℝ (Finset (Fin n) → S)) * formContract i = 0 := by
   refine LinearMap.ext fun ω => funext fun A => ?_
-  simp [Module.End.mul_apply, formContract_apply]
+  simp [formContract_apply]
 
 theorem formWedge_anticomm {i j : Fin n} (hij : i ≠ j) :
     (formWedge i : Module.End ℝ (Finset (Fin n) → S)) * formWedge j =
       -(formWedge j * formWedge i) := by
   refine LinearMap.ext fun ω => funext fun B => ?_
-  simp only [Module.End.mul_apply, LinearMap.neg_apply, Pi.neg_apply, formWedge_apply,
+  simp only [mul_apply_eq_comp, LinearMap.neg_apply, Pi.neg_apply, formWedge_apply,
     mem_erase]
   by_cases hi : i ∈ B
   · by_cases hj : j ∈ B
@@ -147,7 +147,7 @@ theorem formContract_anticomm {i j : Fin n} (hij : i ≠ j) :
     (formContract i : Module.End ℝ (Finset (Fin n) → S)) * formContract j =
       -(formContract j * formContract i) := by
   refine LinearMap.ext fun ω => funext fun A => ?_
-  simp only [Module.End.mul_apply, LinearMap.neg_apply, Pi.neg_apply, formContract_apply,
+  simp only [mul_apply_eq_comp, LinearMap.neg_apply, Pi.neg_apply, formContract_apply,
     mem_insert]
   by_cases hi : i ∈ A
   · simp [hi]
@@ -163,15 +163,15 @@ theorem formContract_mul_formWedge_add (i j : Fin n) :
     (formContract i : Module.End ℝ (Finset (Fin n) → S)) * formWedge j +
         formWedge j * formContract i = if i = j then 1 else 0 := by
   refine LinearMap.ext fun ω => funext fun A => ?_
-  simp only [LinearMap.add_apply, Module.End.mul_apply, Pi.add_apply, formContract_apply,
+  simp only [LinearMap.add_apply, mul_apply_eq_comp, Pi.add_apply, formContract_apply,
     formWedge_apply]
   by_cases hij : i = j
   · subst hij
     by_cases hi : i ∈ A
     · simp only [hi, ↓reduceIte, notMem_erase, smul_smul, wedgeSign_mul_self, one_smul,
-        insert_erase hi, zero_add, Module.End.one_apply]
+        insert_erase hi, zero_add, one_apply_eq_self]
     · simp only [hi, ↓reduceIte, mem_insert_self, erase_insert hi, smul_smul,
-        wedgeSign_mul_self, one_smul, add_zero, Module.End.one_apply]
+        wedgeSign_mul_self, one_smul, add_zero, one_apply_eq_self]
   · simp only [hij, ↓reduceIte, LinearMap.zero_apply, Pi.zero_apply]
     by_cases hj : j ∈ A
     · by_cases hi : i ∈ A
@@ -250,14 +250,14 @@ theorem formCoeff_zero : (formCoeff (0 : Module.End ℝ S) : Module.End ℝ (Fin
 theorem formWedge_mul_formCoeff (i : Fin n) (f : Module.End ℝ S) :
     (formWedge i : Module.End ℝ (Finset (Fin n) → S)) * formCoeff f = formCoeff f * formWedge i := by
   refine LinearMap.ext fun ω => funext fun B => ?_
-  simp only [Module.End.mul_apply, formWedge_apply, formCoeff_apply]
+  simp only [mul_apply_eq_comp, formWedge_apply, formCoeff_apply]
   split_ifs <;> simp
 
 theorem formContract_mul_formCoeff (i : Fin n) (f : Module.End ℝ S) :
     (formContract i : Module.End ℝ (Finset (Fin n) → S)) * formCoeff f =
       formCoeff f * formContract i := by
   refine LinearMap.ext fun ω => funext fun B => ?_
-  simp only [Module.End.mul_apply, formContract_apply, formCoeff_apply]
+  simp only [mul_apply_eq_comp, formContract_apply, formCoeff_apply]
   split_ifs <;> simp
 
 /-- **The forms of degree `r`**: `ω_A = 0` unless `#A = r`. -/
@@ -305,32 +305,32 @@ theorem d_apply (ω : Finset (Fin n) → S) (B : Finset (Fin n)) :
     T.formCalculus.d ω B = ∑ i, if i ∈ B then wedgeSign i (B.erase i) • T.D i (ω (B.erase i))
       else 0 := by
   simp only [FormCalculus.d, formCalculus, LinearMap.sum_apply, Finset.sum_apply,
-    Module.End.mul_apply, formWedge_apply, formCoeff_apply]
+    mul_apply_eq_comp, formWedge_apply, formCoeff_apply]
 
 /-- The coefficients of `d* ω`: `(d* ω)_A = −∑_{i ∉ A} ε(i, A) ∂ᵢ ω_{A∪{i}}`, i.e.
 `d*(ω_A dx^A) = ∑ₖ (−1)ᵏ ∂_{x_{iₖ}} ω_A dx^{A∖{iₖ}}`. -/
 theorem dStar_apply (ω : Finset (Fin n) → S) (A : Finset (Fin n)) :
     T.formCalculus.dStar ω A = -∑ i, if i ∈ A then 0 else wedgeSign i A • T.D i (ω (insert i A)) := by
   simp only [FormCalculus.dStar, formCalculus, LinearMap.neg_apply, LinearMap.sum_apply,
-    Finset.sum_apply, Pi.neg_apply, Module.End.mul_apply, formContract_apply, formCoeff_apply]
+    Finset.sum_apply, Pi.neg_apply, mul_apply_eq_comp, formContract_apply, formCoeff_apply]
 
 /-- The Euler operator acts on the coefficients: `E ω = ∑_A (∑ⱼ xⱼ ∂ⱼ ω_A) dx^A`. -/
 theorem euler_apply (ω : Finset (Fin n) → S) (A : Finset (Fin n)) :
     T.formCalculus.euler ω A = ∑ j, T.X j (T.D j (ω A)) := by
   simp only [WeylSystem.euler, formCalculus, LinearMap.sum_apply, Finset.sum_apply,
-    Module.End.mul_apply, formCoeff_apply]
+    mul_apply_eq_comp, formCoeff_apply]
 
 /-- The Laplacian acts on the coefficients. -/
 theorem laplacian_apply (ω : Finset (Fin n) → S) (A : Finset (Fin n)) :
     T.formCalculus.laplacian ω A = ∑ j, T.D j (T.D j (ω A)) := by
   simp only [WeylSystem.laplacian, formCalculus, LinearMap.sum_apply, Finset.sum_apply,
-    Module.End.mul_apply, formCoeff_apply]
+    mul_apply_eq_comp, formCoeff_apply]
 
 /-- **The fermionic Euler operator `d⌋` counts the degree**: `(d⌋ ω)_A = #A ω_A`. -/
 theorem degreeOp_apply (ω : Finset (Fin n) → S) (A : Finset (Fin n)) :
     T.formCalculus.degreeOp ω A = (A.card : ℝ) • ω A := by
   simp only [FormCalculus.degreeOp, formCalculus, LinearMap.sum_apply, Finset.sum_apply,
-    Module.End.mul_apply, formWedge_apply, formContract_apply, notMem_erase, ↓reduceIte,
+    mul_apply_eq_comp, formWedge_apply, formContract_apply, notMem_erase, ↓reduceIte,
     smul_smul, wedgeSign_mul_self, one_smul]
   rw [← sum_filter, filter_mem_eq_inter, univ_inter,
     sum_congr rfl fun j hj => by rw [insert_erase hj], sum_const, Nat.cast_smul_eq_nsmul]
@@ -340,7 +340,7 @@ theorem codegreeOp_apply (ω : Finset (Fin n) → S) (A : Finset (Fin n)) :
     T.formCalculus.codegreeOp ω A = ((n : ℝ) - A.card) • ω A := by
   have h := congrArg (fun F : Module.End ℝ (Finset (Fin n) → S) => F ω A)
     T.formCalculus.degreeOp_add_codegreeOp
-  simp only [LinearMap.add_apply, Pi.add_apply, degreeOp_apply, Module.End.natCast_apply,
+  simp only [LinearMap.add_apply, Pi.add_apply, degreeOp_apply, natCast_apply_eq_smul,
     Pi.smul_apply] at h
   rw [sub_smul, Nat.cast_smul_eq_nsmul ℝ n, ← h]
   abel
@@ -390,7 +390,7 @@ theorem isFormDegree_dStar {r : ℕ} {ω : Finset (Fin n) → S} (hω : IsFormDe
 theorem laplacian_eq_zero_of_hodgeDirac {ω : Finset (Fin n) → S}
     (h : T.formCalculus.hodgeDirac ω = 0) : T.formCalculus.laplacian ω = 0 := by
   have h2 := LinearMap.congr_fun T.formCalculus.hodgeDirac_mul_self.2 ω
-  rw [Module.End.mul_apply, h, map_zero, LinearMap.neg_apply, eq_comm, neg_eq_zero] at h2
+  rw [mul_apply_eq_comp, h, map_zero, LinearMap.neg_apply, eq_comm, neg_eq_zero] at h2
   exact h2
 
 end CoordinateWeyl
@@ -442,9 +442,9 @@ def polynomialWeyl (n : ℕ) : CoordinateWeyl (MvPolynomial (Fin n) ℝ) n where
   X i := LinearMap.mulLeft ℝ (MvPolynomial.X i)
   D_comm i j := LinearMap.ext fun p => MvPolynomial.pderiv_comm i j p
   X_comm i j := LinearMap.ext fun p => by
-    simp only [Module.End.mul_apply, LinearMap.mulLeft_apply, ← mul_assoc, mul_comm (MvPolynomial.X i)]
+    simp only [mul_apply_eq_comp, LinearMap.mulLeft_apply, ← mul_assoc, mul_comm (MvPolynomial.X i)]
   D_X i j := LinearMap.ext fun p => by
-    simp only [Module.End.mul_apply, LinearMap.add_apply, Derivation.coeFn_coe,
+    simp only [mul_apply_eq_comp, LinearMap.add_apply, Derivation.coeFn_coe,
       LinearMap.mulLeft_apply, MvPolynomial.pderiv_mul, MvPolynomial.pderiv_X]
     split_ifs with h
     · subst h; simp [add_comm]

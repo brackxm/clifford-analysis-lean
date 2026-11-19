@@ -295,16 +295,16 @@ theorem fourierBesselC_reflect (hm : 2 ≤ m) (f : CliffordSchwartz m) :
 
 theorem smoothReflectC_smoothReflectC (g : cliffordSmoothFun m) :
     smoothReflectC (smoothReflectC g) = g := by
-  rw [← Module.End.mul_apply, smoothReflectC_mul_self, Module.End.one_apply]
+  rw [← mul_apply_eq_comp, smoothReflectC_mul_self, one_apply_eq_self]
 
 theorem smoothReflectC_pos (g : cliffordSmoothFun m) :
     smoothReflectC ((smoothDiracWeylC m).pos g) = -(smoothDiracWeylC m).pos (smoothReflectC g) := by
-  rw [← Module.End.mul_apply, smoothReflectC_mul_pos]; rfl
+  rw [← mul_apply_eq_comp, smoothReflectC_mul_pos]; rfl
 
 theorem smoothReflectC_dirac (g : cliffordSmoothFun m) :
     smoothReflectC ((smoothDiracWeylC m).dirac g) =
       -(smoothDiracWeylC m).dirac (smoothReflectC g) := by
-  rw [← Module.End.mul_apply, smoothReflectC_mul_dirac]; rfl
+  rw [← mul_apply_eq_comp, smoothReflectC_mul_dirac]; rfl
 
 /-- `𝓕_bes(x∂) = −∂x 𝓕_bes`. -/
 theorem fourierBesselC_pos_dirac (hm : 2 ≤ m) (f : CliffordSchwartz m) :
@@ -325,8 +325,8 @@ theorem fourierBesselC_gamma (hm : 2 ≤ m) (f : CliffordSchwartz m) :
     fourierBesselC hm ((schwartzDiracWeyl m).gamma f) =
       (smoothDiracWeylC m).gamma (fourierBesselC hm f) := by
   rw [(schwartzDiracWeyl m).gamma_eq, (smoothDiracWeylC m).gamma_eq]
-  simp only [LinearMap.neg_apply, LinearMap.smul_apply, LinearMap.sub_apply, Module.End.mul_apply,
-    map_neg, map_smul, map_sub, Module.End.natCast_apply, map_nsmul, fourierBesselC_pos_dirac,
+  simp only [LinearMap.neg_apply, LinearMap.smul_apply, LinearMap.sub_apply, mul_apply_eq_comp,
+    map_neg, map_smul, map_sub, natCast_apply_eq_smul, map_nsmul, fourierBesselC_pos_dirac,
     fourierBesselC_dirac_pos]
   abel_nf
 end CliffordAnalysis

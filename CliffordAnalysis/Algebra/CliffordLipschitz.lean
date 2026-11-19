@@ -222,7 +222,7 @@ def twistedActionHom : lipschitzGroup Q →* Module.End R M where
     rw [twistedActionLinear_apply, ι_twistedAction]
     simp)
   map_mul' x y := LinearMap.ext fun v => cliffordι_injective Q (by
-    rw [Module.End.mul_apply, twistedActionLinear_apply, twistedActionLinear_apply,
+    rw [mul_apply_eq_comp, twistedActionLinear_apply, twistedActionLinear_apply,
       twistedActionLinear_apply, ι_twistedAction, ι_twistedAction, ι_twistedAction]
     simp only [Subgroup.coe_mul, Units.val_mul, map_mul, mul_inv_rev,
       mul_assoc])

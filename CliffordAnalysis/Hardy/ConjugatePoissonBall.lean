@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Hardy.PoissonCauchyKernel
-public import ClassicalAnalysis.ConjugatePoissonKernel
+public import ClassicalAnalysis.PotentialTheory.ConjugatePoissonKernel
 public import CliffordAnalysis.FunctionTheory.RadialConjugate
 
 /-!
@@ -157,12 +157,6 @@ open InnerProductSpace Laplacian Set
 local notation "𝔞" => algebraMap ℝ (EuclideanCliffordAlgebra m)
 local notation "𝔈" => euclideanCliffordCoordinateEquiv m
 local notation "𝔢" => euclideanSpaceEquiv m
-
-/-- `|z|² = ‖z‖²` in the inner-product model. -/
-@[deprecated norm_sq_euclideanSpaceEquiv_symm +typeChanged (since := "2026-11-13")]
-theorem euclideanNormSq_eq_norm_symm_sq (z : EuclideanPoint m) :
-    euclideanNormSq z = ‖(𝔢).symm z‖ ^ 2 :=
-  (norm_sq_euclideanSpaceEquiv_symm z).symm
 
 /-- The Poisson kernel `(1 − |z|²)/|z − y|ᵐ` read in the inner-product model. -/
 theorem poisson_eq_poissonKernelFun (y z : EuclideanPoint m) :

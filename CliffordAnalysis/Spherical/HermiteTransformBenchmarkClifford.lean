@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.HermiteTransformBenchmark
+public import ClassicalAnalysis.HermiteTransform.HermiteTransformBenchmark
 public import CliffordAnalysis.Spherical.SphereIntegral
 
 /-!
@@ -15,7 +15,7 @@ public import CliffordAnalysis.Spherical.SphereIntegral
 `D_1^σ(x) = 2^{3/2}/(σ³γ_1) H_1(−√2 x/σ) e^{−|x|²/σ²} = 4/(σ³γ_1) (−x/σ) e^{−|x|²/σ²}`, `H_1` the
 radial Clifford–Hermite polynomial `H_1(x) = x`, and its coefficients
 `L_1^σ(p) = ∫ L(x) D_1^σ(p − x) dx` as Clifford vectors `… e_1 + … e_2 + … e_3`.  This file restates
-the results of `ClassicalAnalysis/HermiteTransformBenchmark.lean` so: the filter function on
+the results of `ClassicalAnalysis/HermiteTransform/HermiteTransformBenchmark.lean` so: the filter function on
 `EuclideanPoint 3` with `x = ι x` (`cliffordBenchmarkFilter`), its Hermite form
 (`cliffordBenchmarkFilter_eq_hermite`), the coefficients as Clifford-valued integrals
 `cliffordCoordIntegral` (`cliffordBenchmarkCoefficient_eq`), and the coefficients of the four
@@ -75,7 +75,7 @@ theorem cliffordBenchmarkFilter_eq_hermite (σ γ : ℝ) (x : EuclideanPoint 3) 
     2 ^ ((3 : ℝ) / 2) * √2 / (σ ^ 3 * γ) * rexp (-euclideanNormSq x / σ ^ 2) * σ⁻¹ by ring, h]
 
 /-- The Clifford filter function is the image of the vector one of
-`ClassicalAnalysis/HermiteTransformBenchmark.lean` under `v ↦ ι v`. -/
+`ClassicalAnalysis/HermiteTransform/HermiteTransformBenchmark.lean` under `v ↦ ι v`. -/
 theorem cliffordBenchmarkFilter_eq (σ γ : ℝ) (x : EuclideanPoint 3) :
     cliffordBenchmarkFilter σ γ x = ιₓ (𝔢 (benchmarkFilter σ γ ((𝔢).symm x))) := by
   rw [benchmarkFilter, norm_sq_euclideanSpaceEquiv_symm]

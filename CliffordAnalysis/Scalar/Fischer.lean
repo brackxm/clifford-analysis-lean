@@ -8,7 +8,7 @@ module
 
 public import CliffordAnalysis.Polynomial.FischerHarmonicUnique
 public import Mathlib.LinearAlgebra.Complex.Module
-public import ClassicalAnalysis.HarmonicPolynomial
+public import ClassicalAnalysis.PotentialTheory.HarmonicPolynomial
 
 /-!
 # The scalar harmonic Fischer decomposition
@@ -30,8 +30,8 @@ decomposition; the statements here are phrased entirely in terms of
 `MvPolynomial (Fin n) ℝ`, `MvPolynomial.homogeneousSubmodule` and the formal
 Laplacian `scalarLaplacian = ∑ i, (pderiv i)²`, with the squared radius
 represented by the scalar polynomial `∑ i, X i ^ 2`.  These are, by definition, the real case of
-the field-generic layer of `ClassicalAnalysis/HarmonicPolynomial.lean`
-(`scalarLaplacian_eq_polyLaplacian`, `scalarRadiusSquared_eq_polyRadiusSq`,
+the field-generic layer of `ClassicalAnalysis/PotentialTheory/HarmonicPolynomial.lean`
+(`scalarLaplacian_eq_polyLaplacian`, `scalarRadiusSq_eq_polyRadiusSq`,
 `scalarHarmonicSubmodule_eq_harmonicSubmodule`).
 
 Existence and uniqueness of the expansion (`exists_scalarHarmonicFischer_decomposition`,
@@ -67,11 +67,11 @@ namespace CliffordAnalysis
 
 /-! ### The scalar Laplacian -/
 
-/-- The formal Laplacian `∑ i, ∂²/∂xᵢ²` on real multivariate polynomials. -/
-def scalarLaplacian {n : ℕ} :
+/-- The formal Laplacian `∑ i, ∂²/∂xᵢ²` on real multivariate polynomials:
+`ClassicalAnalysis.polyLaplacian` over `ℝ`, reducibly, so its lemmas apply. -/
+abbrev scalarLaplacian {n : ℕ} :
     MvPolynomial (Fin n) ℝ →ₗ[ℝ] MvPolynomial (Fin n) ℝ :=
-  ∑ i : Fin n,
-    (MvPolynomial.pderiv i).toLinearMap.comp (MvPolynomial.pderiv i).toLinearMap
+  ClassicalAnalysis.polyLaplacian ℝ n
 
 /-- Applying the formal Laplacian is summing the second partial derivatives.
 
@@ -104,26 +104,28 @@ theorem scalarLaplacian_X_mul (i : Fin n) (P : MvPolynomial (Fin n) ℝ) :
 def ScalarHarmonic {n : ℕ} (p : MvPolynomial (Fin n) ℝ) : Prop :=
   scalarLaplacian p = 0
 
-/-- The squared Euclidean radius as a scalar polynomial. -/
-def scalarRadiusSquared (n : ℕ) : MvPolynomial (Fin n) ℝ :=
-  ∑ i : Fin n, MvPolynomial.X i ^ 2
+/-- The squared Euclidean radius `|x|² = ∑ᵢ xᵢ²` as a real polynomial:
+`ClassicalAnalysis.polyRadiusSq` over `ℝ`, reducibly. -/
+abbrev scalarRadiusSq (n : ℕ) : MvPolynomial (Fin n) ℝ :=
+  ClassicalAnalysis.polyRadiusSq ℝ n
 
-/-- The real submodule of homogeneous harmonic scalar polynomials of degree `k`. -/
-def scalarHarmonicSubmodule (n k : ℕ) :
+@[deprecated (since := "2026-11-18")] alias scalarRadiusSquared := scalarRadiusSq
+
+/-- The real submodule of homogeneous harmonic scalar polynomials of degree `k`:
+`ClassicalAnalysis.harmonicSubmodule` over `ℝ`, reducibly. -/
+abbrev scalarHarmonicSubmodule (n k : ℕ) :
     Submodule ℝ (MvPolynomial (Fin n) ℝ) :=
-  MvPolynomial.homogeneousSubmodule (Fin n) ℝ k ⊓
-    LinearMap.ker (scalarLaplacian (n := n))
+  ClassicalAnalysis.harmonicSubmodule ℝ n k
 
-/-- Membership unfolding: `scalarHarmonicSubmodule n k` is *defined* as the intersection of
-the degree-`k` homogeneous submodule with `ker scalarLaplacian`, and `ScalarHarmonic p` as
-`scalarLaplacian p = 0`, so the proof only unfolds both definitions. -/
+/-- Membership unfolding: `scalarHarmonicSubmodule n k` is `harmonicSubmodule ℝ n k`, the
+intersection of the degree-`k` homogeneous submodule with `ker Δ`, and `ScalarHarmonic p` is
+*defined* as `scalarLaplacian p = 0`, so the proof is `mem_harmonicSubmodule`. -/
 @[simp]
 theorem mem_scalarHarmonicSubmodule
     {n k : ℕ} (p : MvPolynomial (Fin n) ℝ) :
     p ∈ scalarHarmonicSubmodule n k ↔
-      p.IsHomogeneous k ∧ ScalarHarmonic p := by
-  simp [scalarHarmonicSubmodule, ScalarHarmonic,
-    MvPolynomial.mem_homogeneousSubmodule]
+      p.IsHomogeneous k ∧ ScalarHarmonic p :=
+  ClassicalAnalysis.mem_harmonicSubmodule
 
 /-! ### The field-generic layer at `𝕜 = ℝ` -/
 
@@ -134,9 +136,12 @@ theorem scalarLaplacian_eq_polyLaplacian {n : ℕ} :
   rfl
 
 /-- `|x|²` is `ClassicalAnalysis.polyRadiusSq` over `ℝ`. -/
-theorem scalarRadiusSquared_eq_polyRadiusSq (n : ℕ) :
-    scalarRadiusSquared n = ClassicalAnalysis.polyRadiusSq ℝ n :=
+theorem scalarRadiusSq_eq_polyRadiusSq (n : ℕ) :
+    scalarRadiusSq n = ClassicalAnalysis.polyRadiusSq ℝ n :=
   rfl
+
+@[deprecated (since := "2026-11-18")]
+alias scalarRadiusSquared_eq_polyRadiusSq := scalarRadiusSq_eq_polyRadiusSq
 
 /-- The harmonic pieces are `ClassicalAnalysis.harmonicSubmodule` over `ℝ`. -/
 theorem scalarHarmonicSubmodule_eq_harmonicSubmodule (n k : ℕ) :
@@ -253,33 +258,36 @@ theorem polynomialScalarPart_polynomialLaplacian
 
 /-- Taking scalar parts turns multiplication by `-X²` into multiplication by the
 scalar polynomial `∑ i, xᵢ²`. -/
-theorem polynomialScalarPart_polynomialRadiusSquared
+theorem polynomialScalarPart_polynomialRadiusSq
     {n : ℕ} (f : CliffordPolynomial n) :
-    polynomialScalarPart n (polynomialRadiusSquared f) =
-      scalarRadiusSquared n * polynomialScalarPart n f := by
+    polynomialScalarPart n (polynomialRadiusSq f) =
+      scalarRadiusSq n * polynomialScalarPart n f := by
   induction f using TensorProduct.inductionOn with
   | tmul a p =>
-      rw [polynomialRadiusSquared_tmul, polynomialScalarPart_tmul,
+      rw [polynomialRadiusSq_tmul, polynomialScalarPart_tmul,
         polynomialScalarPart_tmul]
       exact (mul_smul_comm _ _ _).symm
   | add x y hx hy =>
-      have hmap : polynomialRadiusSquared (x + y) =
-          polynomialRadiusSquared x + polynomialRadiusSquared y := by
-        change polynomialRadiusSquaredLinearMap (x + y) =
-          polynomialRadiusSquaredLinearMap x + polynomialRadiusSquaredLinearMap y
+      have hmap : polynomialRadiusSq (x + y) =
+          polynomialRadiusSq x + polynomialRadiusSq y := by
+        change polynomialRadiusSqLinearMap (x + y) =
+          polynomialRadiusSqLinearMap x + polynomialRadiusSqLinearMap y
         rw [map_add]
       rw [hmap, map_add, map_add, hx, hy, mul_add]
+
+@[deprecated (since := "2026-11-18")]
+alias polynomialScalarPart_polynomialRadiusSquared := polynomialScalarPart_polynomialRadiusSq
 
 theorem polynomialScalarPart_polynomialRadiusPower
     {n : ℕ} (j : ℕ) (f : CliffordPolynomial n) :
     polynomialScalarPart n (polynomialRadiusPower j f) =
-      scalarRadiusSquared n ^ j * polynomialScalarPart n f := by
+      scalarRadiusSq n ^ j * polynomialScalarPart n f := by
   induction j with
   | zero => simp
   | succ j ih =>
       rw [polynomialRadiusPower_succ,
-        polynomialScalarPart_polynomialRadiusSquared, ih, pow_succ,
-        mul_comm (scalarRadiusSquared n ^ j) (scalarRadiusSquared n),
+        polynomialScalarPart_polynomialRadiusSq, ih, pow_succ,
+        mul_comm (scalarRadiusSq n ^ j) (scalarRadiusSq n),
         mul_assoc]
 
 /-- The scalar part of a homogeneous Clifford polynomial is homogeneous of the
@@ -335,21 +343,24 @@ theorem polynomialHarmonic_ofMvPolynomial_iff
     rw [polynomialLaplacian_ofMvPolynomial, h,
       CliffordPolynomial.ofMvPolynomial_zero]
 
-theorem polynomialRadiusSquared_ofMvPolynomial
+theorem polynomialRadiusSq_ofMvPolynomial
     {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
-    polynomialRadiusSquared (CliffordPolynomial.ofMvPolynomial p) =
-      CliffordPolynomial.ofMvPolynomial (scalarRadiusSquared n * p) :=
-  polynomialRadiusSquared_tmul 1 p
+    polynomialRadiusSq (CliffordPolynomial.ofMvPolynomial p) =
+      CliffordPolynomial.ofMvPolynomial (scalarRadiusSq n * p) :=
+  polynomialRadiusSq_tmul 1 p
+
+@[deprecated (since := "2026-11-18")]
+alias polynomialRadiusSquared_ofMvPolynomial := polynomialRadiusSq_ofMvPolynomial
 
 theorem polynomialRadiusPower_ofMvPolynomial
     {n : ℕ} (j : ℕ) (p : MvPolynomial (Fin n) ℝ) :
     polynomialRadiusPower j (CliffordPolynomial.ofMvPolynomial p) =
-      CliffordPolynomial.ofMvPolynomial (scalarRadiusSquared n ^ j * p) := by
+      CliffordPolynomial.ofMvPolynomial (scalarRadiusSq n ^ j * p) := by
   induction j with
   | zero => simp
   | succ j ih =>
-      rw [polynomialRadiusPower_succ, ih, polynomialRadiusSquared_ofMvPolynomial,
-        pow_succ, mul_comm (scalarRadiusSquared n ^ j) (scalarRadiusSquared n),
+      rw [polynomialRadiusPower_succ, ih, polynomialRadiusSq_ofMvPolynomial,
+        pow_succ, mul_comm (scalarRadiusSq n ^ j) (scalarRadiusSq n),
         mul_assoc]
 
 /-! ### The scalar harmonic Fischer components -/
@@ -373,7 +384,7 @@ theorem scalarHarmonicFischer_reconstruction
     {n d : ℕ} (p : MvPolynomial (Fin n) ℝ) :
     p =
       ∑ j ∈ Finset.range (d / 2 + 1),
-        scalarRadiusSquared n ^ j * scalarHarmonicFischerComponent n d j p := by
+        scalarRadiusSq n ^ j * scalarHarmonicFischerComponent n d j p := by
   have hCliff :=
     homogeneousHarmonicFischer_reconstruction (n := n) (d := d)
       (CliffordPolynomial.ofMvPolynomial p)
@@ -393,7 +404,7 @@ theorem scalarHarmonicFischer_reconstruction
                 (CliffordPolynomial.ofMvPolynomial p))) :=
         map_sum _ _ _
     _ = ∑ j ∈ Finset.range (d / 2 + 1),
-          scalarRadiusSquared n ^ j *
+          scalarRadiusSq n ^ j *
             scalarHarmonicFischerComponent n d j p := by
         refine Finset.sum_congr rfl ?_
         intro j _
@@ -435,7 +446,7 @@ theorem exists_scalarHarmonicFischer_decomposition
       (∀ j ∈ Finset.range (d / 2 + 1),
           (H j).IsHomogeneous (d - 2 * j) ∧ ScalarHarmonic (H j)) ∧
         p = ∑ j ∈ Finset.range (d / 2 + 1),
-          scalarRadiusSquared n ^ j * H j := by
+          scalarRadiusSq n ^ j * H j := by
   obtain ⟨H, hH, hsum⟩ := ClassicalAnalysis.exists_harmonic_expansion (𝕜 := ℝ)
     ((MvPolynomial.mem_homogeneousSubmodule d p).mpr hp)
   exact ⟨H, fun j hj => (mem_scalarHarmonicSubmodule _).mp (hH j hj), hsum⟩
@@ -450,8 +461,8 @@ theorem scalarHarmonicFischer_expansion_unique
     (hH' : ∀ j ∈ Finset.range (d / 2 + 1),
       (H' j).IsHomogeneous (d - 2 * j) ∧ ScalarHarmonic (H' j))
     (heq :
-      (∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSquared n ^ j * H j) =
-        ∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSquared n ^ j * H' j) :
+      (∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSq n ^ j * H j) =
+        ∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSq n ^ j * H' j) :
     ∀ j ∈ Finset.range (d / 2 + 1), H j = H' j :=
   ClassicalAnalysis.harmonic_expansion_unique (𝕜 := ℝ) hn
     (fun j hj => (mem_scalarHarmonicSubmodule _).mpr (hH j hj))
@@ -465,7 +476,7 @@ theorem scalarHarmonicFischer_components_unique
     (hH : ∀ j ∈ Finset.range (d / 2 + 1),
       (H j).IsHomogeneous (d - 2 * j) ∧ ScalarHarmonic (H j))
     (hexp : p = ∑ j ∈ Finset.range (d / 2 + 1),
-      scalarRadiusSquared n ^ j * H j) :
+      scalarRadiusSq n ^ j * H j) :
     ∀ j ∈ Finset.range (d / 2 + 1),
       H j = scalarHarmonicFischerComponent n d j p := by
   refine scalarHarmonicFischer_expansion_unique hn hH
@@ -658,8 +669,8 @@ theorem scalarHarmonicSubmodule_ne_bot {n k : ℕ} (hn : 1 < n) :
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 2 := ⟨n - 2, by omega⟩
   -- A complex null direction for the quadratic form `∑ᵢ xᵢ²`.
   set v : Fin (m + 2) → ℂ := Fin.cons 1 (Fin.cons Complex.I fun _ => 0) with hv
-  have hR : MvPolynomial.aeval v (scalarRadiusSquared (m + 2)) = 0 := by
-    simp only [scalarRadiusSquared, map_sum, map_pow, MvPolynomial.aeval_X]
+  have hR : MvPolynomial.aeval v (scalarRadiusSq (m + 2)) = 0 := by
+    simp only [scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, map_sum, map_pow, MvPolynomial.aeval_X]
     simp [hv, Fin.sum_univ_succ, Complex.I_sq]
   set p : MvPolynomial (Fin (m + 2)) ℝ := MvPolynomial.X 0 ^ k with hp
   have hphom : p.IsHomogeneous k := MvPolynomial.isHomogeneous_X_pow _ _
@@ -681,7 +692,7 @@ theorem scalarHarmonicSubmodule_ne_bot {n k : ℕ} (hn : 1 < n) :
   have hcontra : (1 : ℂ) = 0 :=
     calc (1 : ℂ) = MvPolynomial.aeval v p := hpval.symm
       _ = MvPolynomial.aeval v
-            (∑ j ∈ Finset.range (k / 2), scalarRadiusSquared (m + 2) ^ (j + 1) *
+            (∑ j ∈ Finset.range (k / 2), scalarRadiusSq (m + 2) ^ (j + 1) *
               scalarHarmonicFischerComponent (m + 2) k (j + 1) p) := by rw [← hrec]
       _ = 0 := by
             rw [map_sum]

@@ -11,7 +11,7 @@ public import ClassicalAnalysis.Subharmonic.Basic
 /-!
 # Lelong's lemma on `[−1, 1]` and on products of ellipses
 
-For [BP84, Theorem 2.4] (`FunctionTheory/CKBiregularHartogs.lean`), following [Bom17]; the proof of
+For [BP84, Theorem 2.4] (`FunctionTheory/CK/CKBiregularHartogs.lean`), following [Bom17]; the proof of
 Lelong's lemma on `[−1, 1]` through the arcsine potential replaces [Bom17]'s polar sets.
 
 * The potential `U_E` of the arcsine measure `μ` restricted to a closed `E ⊆ ℝ` is harmonic off

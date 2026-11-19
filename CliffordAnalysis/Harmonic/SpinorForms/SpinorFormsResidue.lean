@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Spherical.SpinorFormsCauchySmooth
+public import CliffordAnalysis.Spherical.SpinorForms.SpinorFormsCauchySmooth
 public import CliffordAnalysis.Harmonic.CauchyBall
 
 /-!
@@ -14,7 +14,7 @@ public import CliffordAnalysis.Harmonic.CauchyBall
 [DSS92, IV.6.1–IV.6.2, Theorem 6.1.2, Definition 6.2.2 and Theorem 6.2.3, pp. 383–385] for
 singularities at points, `ℝ^m`, `m = n + 1`: the integral of an `(m − 1)`-form over a sphere, the
 residue theorem for closed `(m − 1)`-forms around finitely many points of a ball, and for the forms
-`μ ∧ ν` of the Cauchy theorem (`Spherical/SpinorFormsCauchySmooth.lean`), which are closed: the
+`μ ∧ ν` of the Cauchy theorem (`Spherical/SpinorForms/SpinorFormsCauchySmooth.lean`), which are closed: the
 integral over the boundary of the ball is the sum of the grand residues `Rs_{a_j} μ [ν]`, each the
 integral over a small sphere about `a_j`, which does not depend on its radius.
 

@@ -68,12 +68,12 @@ theorem exists_weighted_norm_iteratedFDerivWithin_sum_smul_le {ι : Type} [Finty
     (hdh : ∀ o, ∀ c : ℝ, 0 < c → ∀ t, d o (c • t) = d o t)
     {w : ι → EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : ∀ o, IsRapidlyDecreasing (w o)) {ρ : ℝ} (hρ : 0 < ρ) (N : ℕ) :
-    ∃ M, ∀ l ≤ N, ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t → (1 + ‖t‖) ^ N *
+    ∃ M, ∀ l ≤ N, ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t → (1 + ‖t‖) ^ N *
       ‖iteratedFDerivWithin ℝ l (fun t => ∑ o, d o t • w o t) {t | t ≠ 0} t‖ ≤ M := by
   set U : Set (EuclideanPoint n) := {t | t ≠ 0}
   have hUo : IsOpen U := isOpen_ne
   have hU : UniqueDiffOn ℝ U := hUo.uniqueDiffOn
-  have hB : ∀ (o : ι) (l : ℕ), ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t →
+  have hB : ∀ (o : ι) (l : ℕ), ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t →
       ‖iteratedFDerivWithin ℝ l (d o) U t‖ ≤ B := fun o l =>
     exists_norm_iteratedFDerivWithin_le_of_homogeneous (hd o) (a := 0)
       (fun c hc t => by rw [zpow_zero, one_smul]; exact hdh o c hc t) (by simp) hρ
@@ -87,7 +87,7 @@ theorem exists_weighted_norm_iteratedFDerivWithin_sum_smul_le {ι : Type} [Finty
   choose Mw hMw0 hMw using hMw
   refine ⟨∑ o, 2 ^ N * Bs o * Mw o, fun l hl t ht => ?_⟩
   have htU : t ∈ U := fun h0 => by
-    have : euclideanAbs t = 0 := by rw [h0]; simp [euclideanAbs]
+    have : euclideanNorm t = 0 := by rw [h0]; simp [euclideanNorm, euclideanNormSq]
     linarith
   have hW : 0 < (1 + ‖t‖) ^ N := by positivity
   have hterm : ∀ o, (1 + ‖t‖) ^ N *
@@ -118,7 +118,7 @@ theorem exists_weighted_norm_iteratedFDerivWithin_sum_smul_le {ι : Type} [Finty
 /-- The coefficients of `P±w = ½ w ∓ ½ ∑ⱼ |t|⁻¹ tⱼ w(S₁ ⋯ Sⱼ₋₁ t)`, `σ = ∓1`, indexed by
 `Option (Fin n)`. -/
 def orientationCoeff (σ : ℝ) (o : Option (Fin n)) (t : EuclideanPoint n) : ℝ :=
-  o.elim (1 / 2) fun j => σ * (1 / 2) * ((euclideanAbs t)⁻¹ * t j)
+  o.elim (1 / 2) fun j => σ * (1 / 2) * ((euclideanNorm t)⁻¹ * t j)
 
 /-- The terms `w` and `w ∘ S₁ ⋯ Sⱼ₋₁` of `P±w`. -/
 def orientationTerm (w : EuclideanPoint n → EuclideanCliffordCoordinates n)
@@ -127,7 +127,7 @@ def orientationTerm (w : EuclideanPoint n → EuclideanCliffordCoordinates n)
 
 theorem orientationOp_eq_sum (w : EuclideanPoint n → EuclideanCliffordCoordinates n)
     (t : EuclideanPoint n) :
-    orientationOp w t = ∑ j, ((euclideanAbs t)⁻¹ * t j) • w (reflectBefore j t) := by
+    orientationOp w t = ∑ j, ((euclideanNorm t)⁻¹ * t j) • w (reflectBefore j t) := by
   simp only [orientationOp, Finset.smul_sum, smul_smul]
 
 theorem orientationUpper_eq_sum (w : EuclideanPoint n → EuclideanCliffordCoordinates n) :
@@ -159,8 +159,8 @@ theorem contDiffOn_orientationCoeff (σ : ℝ) (o : Option (Fin n)) :
   cases o with
   | none => exact contDiffOn_const
   | some j =>
-    have hinv : ContDiffOn ℝ ∞ (fun t : EuclideanPoint n => (euclideanAbs t)⁻¹) {t | t ≠ 0} :=
-      fun t ht => ((contDiffAt_euclideanAbs ht).inv (euclideanAbs_ne_zero ht)).contDiffWithinAt
+    have hinv : ContDiffOn ℝ ∞ (fun t : EuclideanPoint n => (euclideanNorm t)⁻¹) {t | t ≠ 0} :=
+      fun t ht => ((contDiffAt_euclideanNorm ht).inv (euclideanNorm_ne_zero ht)).contDiffWithinAt
     exact contDiffOn_const.mul (hinv.mul (contDiff_apply ℝ (fun _ => ℝ) j).contDiffOn)
 
 theorem orientationCoeff_smul (σ : ℝ) (o : Option (Fin n)) {c : ℝ} (hc : 0 < c)
@@ -168,7 +168,7 @@ theorem orientationCoeff_smul (σ : ℝ) (o : Option (Fin n)) {c : ℝ} (hc : 0 
   cases o with
   | none => rfl
   | some j =>
-    simp only [orientationCoeff, Option.elim, euclideanAbs_smul, abs_of_pos hc, Pi.smul_apply,
+    simp only [orientationCoeff, Option.elim, euclideanNorm_smul, abs_of_pos hc, Pi.smul_apply,
       smul_eq_mul, mul_inv]
     congr 1
     rw [mul_mul_mul_comm, inv_mul_cancel₀ hc.ne', one_mul]
@@ -185,7 +185,7 @@ theorem isRapidlyDecreasing_orientationTerm
 theorem exists_weighted_norm_iteratedFDerivWithin_orientation_le (σ : ℝ)
     {w : EuclideanPoint n → EuclideanCliffordCoordinates n} (hw : IsRapidlyDecreasing w)
     {ρ : ℝ} (hρ : 0 < ρ) (N : ℕ) :
-    ∃ M, ∀ l ≤ N, ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t → (1 + ‖t‖) ^ N *
+    ∃ M, ∀ l ≤ N, ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t → (1 + ‖t‖) ^ N *
       ‖iteratedFDerivWithin ℝ l (fun t => ∑ o, orientationCoeff σ o t • orientationTerm w o t)
         {t | t ≠ 0} t‖ ≤ M :=
   exists_weighted_norm_iteratedFDerivWithin_sum_smul_le (contDiffOn_orientationCoeff σ)
@@ -232,9 +232,9 @@ theorem integral_smul_cutoff_cliffordExpUpper_eq (α : EuclideanPoint n → ℝ)
     {φ : EuclideanPoint n → ℝ} (hφ : Continuous φ) (hφc : HasCompactSupport φ) (y : ℝ)
     (t : EuclideanPoint n) :
     ∫ x, φ x • (α t • 𝔈 (cliffordExpUpper t (y, x))) =
-      α t • (Real.exp (-(euclideanAbs t * y)) • orientationUpper (boundaryFourierScalar φ) t) := by
+      α t • (Real.exp (-(euclideanNorm t * y)) • orientationUpper (boundaryFourierScalar φ) t) := by
   have hK : ∀ x, α t • 𝔈 (cliffordExpUpper t (y, x)) =
-      (α t * Real.exp (-(euclideanAbs t * y))) • ∑ o, orientationCoeff (-1) o t •
+      (α t * Real.exp (-(euclideanNorm t * y))) • ∑ o, orientationCoeff (-1) o t •
         orientationTerm (fun s => 𝔈 (cliffordExpBoundary s x)) o t := fun x => by
     rw [cliffordExpUpper_eq, map_smul, smul_smul]
     congr 1
@@ -249,12 +249,12 @@ theorem integral_smul_cutoff_cliffordExpLower_eq (α : EuclideanPoint n → ℝ)
     {φ : EuclideanPoint n → ℝ} (hφ : Continuous φ) (hφc : HasCompactSupport φ) (y : ℝ)
     (t : EuclideanPoint n) :
     ∫ x, φ x • (α t • 𝔈 (cliffordExpLower t (-y, x))) =
-      -(α t • (Real.exp (-(euclideanAbs t * y)) •
+      -(α t • (Real.exp (-(euclideanNorm t * y)) •
         orientationLower (boundaryFourierScalar φ) t)) := by
   have hK : ∀ x, α t • 𝔈 (cliffordExpLower t (-y, x)) =
-      (-(α t * Real.exp (-(euclideanAbs t * y)))) • ∑ o, orientationCoeff 1 o t •
+      (-(α t * Real.exp (-(euclideanNorm t * y)))) • ∑ o, orientationCoeff 1 o t •
         orientationTerm (fun s => 𝔈 (cliffordExpBoundary s x)) o t := fun x => by
-    have he : Real.exp (euclideanAbs t * (-y, x).1) = Real.exp (-(euclideanAbs t * y)) := by
+    have he : Real.exp (euclideanNorm t * (-y, x).1) = Real.exp (-(euclideanNorm t * y)) := by
       congr 1; simp only; ring
     rw [cliffordExpLower_eq, map_neg, map_smul, he, smul_neg, smul_smul, neg_smul]
     congr 2
@@ -279,11 +279,11 @@ theorem IsTemperedFunctional.tendsto_apply_cutoffExpSmulKernel
     {T : (EuclideanPoint n → EuclideanCliffordCoordinates n) → EuclideanCliffordCoordinates n}
     {k : ℕ} {C : ℝ} (hT : IsTemperedFunctional T k C)
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A)
     {Φ : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hΦ : ContDiffOn ℝ ∞ Φ {t | t ≠ 0}) {MΦ : ℝ}
-    (hMΦ : ∀ l ≤ k + 1, ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t →
+    (hMΦ : ∀ l ≤ k + 1, ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t →
       (1 + ‖t‖) ^ (k + 1) * ‖iteratedFDerivWithin ℝ l Φ {t | t ≠ 0} t‖ ≤ MΦ) :
     Tendsto (fun y => T fun t => cutoffExpSmulKernel α Φ (√y, t)) (𝓝[>] 0)
       (𝓝 (T fun t => α t • Φ t)) := by
@@ -308,7 +308,7 @@ section OneSided
 variable {T : (EuclideanPoint n → EuclideanCliffordCoordinates n) → EuclideanCliffordCoordinates n}
   {k : ℕ} {C : ℝ} (hT : IsTemperedFunctional T k C)
   {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-  (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+  (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
   (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A)
   {φ : EuclideanPoint n → ℝ} (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ)
 include hT hα hρ hα0 hαb hφ hφc

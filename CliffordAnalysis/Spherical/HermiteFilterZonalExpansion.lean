@@ -78,12 +78,12 @@ theorem weightedHomogenizationPolynomial_zero (k : ℕ) (q P : MvPolynomial (Fin
 
 /-- The polynomial `|u|²|x|²` in `x`. -/
 def zonalNormSqPolynomial (u : EuclideanPoint m) : MvPolynomial (Fin m) ℝ :=
-  MvPolynomial.C (euclideanNormSq u) * scalarRadiusSquared m
+  MvPolynomial.C (euclideanNormSq u) * scalarRadiusSq m
 
 /-- Evaluation of `|u|²|x|²`. -/
 theorem eval_zonalNormSqPolynomial (u x : EuclideanPoint m) :
     MvPolynomial.eval x (zonalNormSqPolynomial u) = euclideanNormSq u * euclideanNormSq x := by
-  simp [zonalNormSqPolynomial, scalarRadiusSquared, euclideanNormSq]
+  simp [zonalNormSqPolynomial, scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, euclideanNormSq]
 
 /-- `⟨u, x⟩` is homogeneous of degree `1`. -/
 theorem isHomogeneous_innerPolynomial (u : EuclideanPoint m) :
@@ -94,7 +94,7 @@ theorem isHomogeneous_innerPolynomial (u : EuclideanPoint m) :
 theorem isHomogeneous_zonalNormSqPolynomial (u : EuclideanPoint m) :
     (zonalNormSqPolynomial u).IsHomogeneous 2 := by
   have h := (MvPolynomial.isHomogeneous_C _ (euclideanNormSq u)).mul
-    (scalarRadiusSquared_isHomogeneous m)
+    (ClassicalAnalysis.isHomogeneous_polyRadiusSq (𝕜 := ℝ) (n := m))
   rwa [zero_add] at h
 
 /-- `u ∧ x = ∑ⱼ xⱼ (u ∧ eⱼ)`. -/

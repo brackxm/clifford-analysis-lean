@@ -5,8 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.PolymonogenicNewtonianPotentialHolder
-public import CliffordAnalysis.FunctionTheory.PolymonogenicWeakRegularity
+public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicNewtonianPotentialHolder
+public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicWeakRegularity
 
 /-!
 # [BP82]: The Newtonian potential for a generalized Cauchy–Riemann operator in Euclidean space

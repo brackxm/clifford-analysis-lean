@@ -24,7 +24,7 @@ with `a_mΣ⁰_p[φ] = rᵉ∫ P_p(ω)φ(rω) dσ`, `a_mΣ¹_p[φ] = rᵉ∫ ωP
 `a_mΣ³_p[φ] = rᵉ∫ P_p(ω)ωφ(rω) dσ` [BDS04, §8]: Clifford-valued, `ωP_p(ω) = ∑ᵢₖ ωᵢPₖ(ω) eᵢeₖ`,
 `P_p(ω)ω = ∑ᵢₖ ωᵢPₖ(ω) eₖeᵢ`, and so assembled from the real finite parts
 `weightedFinitePart` (`sphericalMonogenicT`, `sphericalMonogenicU`, `sphericalMonogenicV`). The
-finite part is that of `ClassicalAnalysis/MonomialPseudofunction.lean`, for every real `λ`: the
+finite part is that of `ClassicalAnalysis/DistributionTheory/MonomialPseudofunction.lean`, for every real `λ`: the
 pseudofunction at the poles, as in [BDS04, §1]. The Dirac operator acts on a Clifford-valued
 functional `F` of real test functions from the left by `⟨∂F, φ⟩ = −∑ⱼ eⱼ⟨F, ∂ⱼφ⟩` and from the
 right by `⟨F∂, φ⟩ = −∑ⱼ ⟨F, ∂ⱼφ⟩eⱼ` (`leftDiracFunctional`, `rightDiracFunctional`).

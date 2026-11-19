@@ -172,10 +172,10 @@ theorem det_diracSymbolMatrix (hn : 0 < n) :
 open scoped IsMulCommutative in
 /-- **`det θ(D) = Δ^{2^{n−1}}`** [BDS82, 8.5, pp. 47–48], `n ≥ 1`: in the commutative algebra of
 constant-coefficient differential operators, the determinant of the matrix `θ(∂) = ∑ᵢ ∂ᵢ θ(eᵢ)` of
-the Dirac operator is a power of `|x|²(∂) = Δ` (`fischerOperator_scalarRadiusSquared`). -/
+the Dirac operator is a power of `|x|²(∂) = Δ` (`fischerOperator_scalarRadiusSq`). -/
 theorem det_diracSymbolMatrix_derivation (hn : 0 < n) :
     ((MvPolynomial.aeval (derivationGenerator n)).mapMatrix (diracSymbolMatrix n)).det =
-      MvPolynomial.aeval (derivationGenerator n) (scalarRadiusSquared n) ^ (2 ^ (n - 1)) := by
+      MvPolynomial.aeval (derivationGenerator n) (scalarRadiusSq n) ^ (2 ^ (n - 1)) := by
   rw [← AlgHom.map_det, det_diracSymbolMatrix hn, map_pow]
   rfl
 
@@ -187,6 +187,6 @@ theorem coe_det_diracSymbolMatrix_derivation (hn : 0 < n) :
       (scalarLaplacian (n := n)) ^ (2 ^ (n - 1)) := by
   rw [det_diracSymbolMatrix_derivation hn, SubmonoidClass.coe_pow]
   congr 1
-  exact LinearMap.ext fun h => fischerOperator_scalarRadiusSquared h
+  exact LinearMap.ext fun h => fischerOperator_scalarRadiusSq h
 
 end CliffordAnalysis

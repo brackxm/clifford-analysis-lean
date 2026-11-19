@@ -16,10 +16,10 @@ forms and Gamma quotients of the constants `λ_k(Re t^α)`, `λ_{k+1}(Im t^α)`
 (`GeneralizedPower/PlaneWaveRecurrence.lean`, `GeneralizedPower/PlaneWaveConstants.lean`,
 `GeneralizedPower/PlaneWaveGamma.lean`) were proved for `α > 0`; with (4.11) for `−1 < α ≤ 0`
 (`GeneralizedPower/PlaneWaveNegative.lean`) and the Funk–Hecke formula for integrable profiles
-(`FunctionTheory/FunkHeckeIntegrable.lean`) they hold for every real `α > −1`, the source's range:
+(`GeneralizedPower/FunkHeckeIntegrable.lean`) they hold for every real `α > −1`, the source's range:
 
-* (4.11) for every `α > −1` (`eqOn_planeWaveIntegral_cpow_generalizedPower_of_gt_neg_one`,
-  `eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_gt_neg_one`);
+* (4.11) for every `α > −1` (`eqOn_planeWaveIntegral_cpow_generalizedPower`,
+  `eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower`);
 * the recurrences of Corollary 4.3.4 (`funkHecke_cpow_recurrence_re_succ_of_neg_one_lt`,
   `funkHecke_cpow_recurrence_re_of_neg_one_lt`), by the proofs of the case `α > 0`
   (`funkHecke_cpow_recurrence_re_succ_of_eqOn`, `funkHecke_cpow_recurrence_re_of_eqOn`);
@@ -52,7 +52,7 @@ open ClassicalAnalysis
 variable {n : ℕ}
 
 /-- (4.11), upper signs, against `Pₖ`, for every real `α > −1`. -/
-theorem eqOn_planeWaveIntegral_cpow_generalizedPower_of_gt_neg_one (hn : 2 ≤ n) {α : ℝ}
+theorem eqOn_planeWaveIntegral_cpow_generalizedPower (hn : 2 ≤ n) {α : ℝ}
     (hα : -1 < α)
     {k : ℕ} {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) :
     EqOn (planeWaveIntegral n (fun z => z ^ (α : ℂ)) (sphereRestrictCoord n M))
@@ -62,11 +62,15 @@ theorem eqOn_planeWaveIntegral_cpow_generalizedPower_of_gt_neg_one (hn : 2 ≤ n
           outerGeneralizedPower (α - k - 1) k M p)
       (axialDomain n generalizedPowerDomain ∩ {p | 0 < p.1}) := by
   rcases le_or_gt α 0 with h | h
-  · exact eqOn_planeWaveIntegral_cpow_generalizedPower_of_neg_one_lt hn hα h hM
-  · exact eqOn_planeWaveIntegral_cpow_generalizedPower hn h hM
+  · exact eqOn_planeWaveIntegral_cpow_generalizedPower_of_mem_Ioc hn hα h hM
+  · exact eqOn_planeWaveIntegral_cpow_generalizedPower_of_pos hn h hM
+
+@[deprecated (since := "2026-11-18")]
+alias eqOn_planeWaveIntegral_cpow_generalizedPower_of_gt_neg_one :=
+  eqOn_planeWaveIntegral_cpow_generalizedPower
 
 /-- (4.11), upper signs, against `ω Pₖ`, for every real `α > −1`. -/
-theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_gt_neg_one
+theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower
     (hn : 2 ≤ n) {α : ℝ}
     (hα : -1 < α) {k : ℕ} {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousMonogenicSubmodule n k) :
@@ -77,8 +81,12 @@ theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_gt_neg_o
           innerGeneralizedPower (α - k) k M p)
       (axialDomain n generalizedPowerDomain ∩ {p | 0 < p.1}) := by
   rcases le_or_gt α 0 with h | h
-  · exact eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_neg_one_lt hn hα h hM
-  · exact eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower hn h hM
+  · exact eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_mem_Ioc hn hα h hM
+  · exact eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_pos hn h hM
+
+@[deprecated (since := "2026-11-18")]
+alias eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_gt_neg_one :=
+  eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower
 
 /-- **The recurrences from `D C_{α+1} = (α + 1) S_α`** [DSS92, III.4.3, Theorem 4.3.3 and
 Corollary 4.3.4, pp. 343–344; Som88, Corollary 1, p. 108], `n ≥ 2`, `α > −1`, every `k`:
@@ -94,7 +102,7 @@ theorem funkHecke_cpow_recurrence_re_succ_of_neg_one_lt (hn : 2 ≤ n) {α : ℝ
         (n + k + α) *
           funkHeckeCoefficient n (k + 1) (fun t => ((t : ℂ) ^ ((α + 1 : ℝ) : ℂ)).im) :=
   funkHecke_cpow_recurrence_re_succ_of_eqOn hn hα k fun hM =>
-    eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_gt_neg_one hn hα hM
+    eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower hn hα hM
 
 /-- **The recurrences from `D S_{α+1} = −(α + 1) C_α`** [DSS92, III.4.3, Theorem 4.3.3 and
 Corollary 4.3.4, pp. 343–344], `n ≥ 2`, `α > −1`, every `k`:
@@ -106,7 +114,7 @@ theorem funkHecke_cpow_recurrence_re_of_neg_one_lt (hn : 2 ≤ n) {α : ℝ} (h�
       (α + 1) * funkHeckeCoefficient n (k + 1) (fun t => ((t : ℂ) ^ (α : ℂ)).im) =
         (α + 1 - k) * funkHeckeCoefficient n k (fun t => ((t : ℂ) ^ ((α + 1 : ℝ) : ℂ)).im) :=
   funkHecke_cpow_recurrence_re_of_eqOn hn hα k fun hM =>
-    eqOn_planeWaveIntegral_cpow_generalizedPower_of_gt_neg_one hn hα hM
+    eqOn_planeWaveIntegral_cpow_generalizedPower hn hα hM
 
 /-! ## The one-variable forms for integrable profiles -/
 

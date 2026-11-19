@@ -330,9 +330,9 @@ theorem lieEulerInv_comm {T : Module.End ℝ (Finset (Fin n) → MvPolynomial (F
     (h0 : ∀ φ, (T φ ∅).coeff 0 = 0) (h1 : ∀ φ, T (scalarConstPart φ) = 0) :
     lieEulerInv n * T = T * lieEulerInv n := by
   refine LinearMap.ext fun φ => ?_
-  simp only [Module.End.mul_apply]
+  simp only [mul_apply_eq_comp]
   conv_lhs => rw [← lieEuler_lieEulerInv_add φ]
-  rw [map_add, h1, add_zero, ← Module.End.mul_apply T, hT, Module.End.mul_apply,
+  rw [map_add, h1, add_zero, ← mul_apply_eq_comp T, hT, mul_apply_eq_comp,
     (lieEulerInv_lieEuler _ (h0 _)).1]
 
 /-- The dual: an operator commuting with `𝓛*_E` and with no constant `n`-form part commutes with
@@ -342,9 +342,9 @@ theorem lieEulerStarInv_comm {T : Module.End ℝ (Finset (Fin n) → MvPolynomia
     (h0 : ∀ φ, (T φ Finset.univ).coeff 0 = 0) (h1 : ∀ φ, T (topConstPart φ) = 0) :
     lieEulerStarInv n * T = T * lieEulerStarInv n := by
   refine LinearMap.ext fun φ => ?_
-  simp only [Module.End.mul_apply]
+  simp only [mul_apply_eq_comp]
   conv_lhs => rw [← lieEulerStar_lieEulerStarInv_add φ]
-  rw [map_add, h1, add_zero, ← Module.End.mul_apply T, hT, Module.End.mul_apply,
+  rw [map_add, h1, add_zero, ← mul_apply_eq_comp T, hT, mul_apply_eq_comp,
     (lieEulerStarInv_lieEulerStar _ (h0 _)).1]
 
 /-! ### `𝓛_E^{−1}` commutes with `d` and `E⌋`, `𝓛*_E^{−1}` with `d*` and `E⌉` -/
@@ -366,14 +366,14 @@ theorem eulerContract_poly_apply (φ : Finset (Fin n) → MvPolynomial (Fin n) �
     (polyCalculus n).eulerContract φ A =
       ∑ j, X j * (if j ∈ A then 0 else wedgeSign j A • φ (insert j A)) := by
   simp only [FormCalculus.eulerContract, CoordinateWeyl.formCalculus, LinearMap.sum_apply,
-    Finset.sum_apply, Module.End.mul_apply, formCoeff_apply, formContract_apply, polynomialWeyl,
+    Finset.sum_apply, mul_apply_eq_comp, formCoeff_apply, formContract_apply, polynomialWeyl,
     LinearMap.mulLeft_apply]
 
 theorem eulerInflate_poly_apply (φ : Finset (Fin n) → MvPolynomial (Fin n) ℝ) (B : Finset (Fin n)) :
     (polyCalculus n).eulerInflate φ B =
       -∑ j, X j * (if j ∈ B then wedgeSign j (B.erase j) • φ (B.erase j) else 0) := by
   simp only [FormCalculus.eulerInflate, CoordinateWeyl.formCalculus, LinearMap.neg_apply,
-    LinearMap.sum_apply, Finset.sum_apply, Pi.neg_apply, Module.End.mul_apply, formCoeff_apply,
+    LinearMap.sum_apply, Finset.sum_apply, Pi.neg_apply, mul_apply_eq_comp, formCoeff_apply,
     formWedge_apply, polynomialWeyl, LinearMap.mulLeft_apply]
 
 theorem scalarConstPart_apply_ne {φ : Finset (Fin n) → MvPolynomial (Fin n) ℝ} {A : Finset (Fin n)}
@@ -457,10 +457,10 @@ theorem eq_lieEulerInv_add {φ : Finset (Fin n) → MvPolynomial (Fin n) ℝ} (h
   have h1 : φ = lieEulerInv n ((polyCalculus n).eulerContract ((polyCalculus n).d φ)) +
       lieEulerInv n ((polyCalculus n).d ((polyCalculus n).eulerContract φ)) := by
     conv_lhs => rw [h0]
-    rw [FormCalculus.lieEuler, LinearMap.add_apply, map_add, Module.End.mul_apply,
-      Module.End.mul_apply]
+    rw [FormCalculus.lieEuler, LinearMap.add_apply, map_add, mul_apply_eq_comp,
+      mul_apply_eq_comp]
   refine ⟨h1, h1.trans ?_⟩
-  rw [← Module.End.mul_apply (lieEulerInv n) (polyCalculus n).d, lieEulerInv_d, Module.End.mul_apply]
+  rw [← mul_apply_eq_comp (lieEulerInv n) (polyCalculus n).d, lieEulerInv_d, mul_apply_eq_comp]
 
 /-- **The Poincaré lemma for closed polynomial forms** [BDS05, §6, p. 28], in any open region:
 a closed polynomial form `φ` without scalar part is `φ = d(𝓛_E^{−1}E⌋φ) = d(E⌋𝓛_E^{−1}φ)`. -/
@@ -472,8 +472,8 @@ theorem eq_d_lieEulerInv_of_closed {φ : Finset (Fin n) → MvPolynomial (Fin n)
   rw [hdφ, map_zero, map_zero, zero_add] at h
   refine ⟨h, h.trans ?_⟩
   congr 1
-  rw [← Module.End.mul_apply (lieEulerInv n) (polyCalculus n).eulerContract,
-    lieEulerInv_eulerContract, Module.End.mul_apply]
+  rw [← mul_apply_eq_comp (lieEulerInv n) (polyCalculus n).eulerContract,
+    lieEulerInv_eulerContract, mul_apply_eq_comp]
 
 /-- **Remark 6.1 (iii)**: for a polynomial form without constant `n`-form part,
 `φ = 𝓛*_E^{−1}E⌉d*φ + 𝓛*_E^{−1}d*E⌉φ`. -/
@@ -482,8 +482,8 @@ theorem eq_lieEulerStarInv_add {φ : Finset (Fin n) → MvPolynomial (Fin n) ℝ
     φ = lieEulerStarInv n ((polyCalculus n).eulerInflate ((polyCalculus n).dStar φ)) +
         lieEulerStarInv n ((polyCalculus n).dStar ((polyCalculus n).eulerInflate φ)) := by
   conv_lhs => rw [← (lieEulerStarInv_lieEulerStar φ hφ).1]
-  rw [FormCalculus.lieEulerStar, LinearMap.add_apply, map_add, Module.End.mul_apply,
-    Module.End.mul_apply]
+  rw [FormCalculus.lieEulerStar, LinearMap.add_apply, map_add, mul_apply_eq_comp,
+    mul_apply_eq_comp]
 
 /-- **Remark 6.1 (iv)**: a co-closed polynomial form without constant `n`-form part is
 `φ = 𝓛*_E^{−1}d*E⌉φ = d*(𝓛*_E^{−1}E⌉φ)`. -/
@@ -494,8 +494,8 @@ theorem eq_dStar_lieEulerStarInv_of_coclosed {φ : Finset (Fin n) → MvPolynomi
   have h := eq_lieEulerStarInv_add hφ
   rw [hdφ, map_zero, map_zero, zero_add] at h
   refine ⟨h, h.trans ?_⟩
-  rw [← Module.End.mul_apply (lieEulerStarInv n) (polyCalculus n).dStar, lieEulerStarInv_dStar,
-    Module.End.mul_apply]
+  rw [← mul_apply_eq_comp (lieEulerStarInv n) (polyCalculus n).dStar, lieEulerStarInv_dStar,
+    mul_apply_eq_comp]
 
 /-- **Remark 6.1 (iii) as printed**, with no condition on `φ`: false for every `𝓛*_E^{−1}`, since
 `𝓛*_E` kills the constant `n`-form `dx⁰ ∧ ⋯ ∧ dx^{n−1}`. -/

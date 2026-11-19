@@ -228,7 +228,7 @@ as the line before it takes, fails already for polynomials, `n ≥ 1`: at `m = 1
 theorem equation_7_printed {n : ℕ} (hn : 0 < n) :
     ¬ ∀ (m : ℕ) (p : MvPolynomial (Fin n) ℝ), scalarLaplacian^[m] p = 0 ↔
       ∃ h : ℕ → MvPolynomial (Fin n) ℝ, (∀ j, ScalarHarmonic (h j)) ∧
-        p = ∑ j ∈ Finset.range (2 * m), scalarRadiusSquared n ^ j * h j := sorry
+        p = ∑ j ∈ Finset.range (2 * m), scalarRadiusSq n ^ j * h j := sorry
 
 /-- **[MR02, Lemma 4.1], p. 1550**, as printed: `C_k (|x|^{−α} x D)^k |x|^{kα} f = f` with
 `C_k = (−α)ᵏ k!` fails at `k = 1`, `f = 1` on `ℝⁿ ∖ {0}`, `n ≥ 1`, for every `α` with `α² ≠ 1`. -/

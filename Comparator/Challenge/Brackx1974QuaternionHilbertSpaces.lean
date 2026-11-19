@@ -6,8 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.QuaternionBergmanInductiveLimit
-public import CliffordAnalysis.FunctionTheory.QuaternionBergmanSeparable
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionBergmanInductiveLimit
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionBergmanSeparable
 
 /-!
 # The comparator challenge: [Bra74]

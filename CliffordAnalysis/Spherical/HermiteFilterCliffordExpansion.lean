@@ -7,7 +7,7 @@ module
 
 public import CliffordAnalysis.Smooth.GaussianDifferentialOperators
 public import CliffordAnalysis.Spherical.CliffordHermiteTransform
-public import ClassicalAnalysis.HermiteTransformGaussianDerivative
+public import ClassicalAnalysis.HermiteTransform.HermiteTransformGaussianDerivative
 
 /-!
 # The classical filter functions in Clifford–Hermite polynomials
@@ -286,7 +286,7 @@ theorem gaussianDirectionalTerm_smul_one_eq_sum {k : ℕ} {u : EuclideanPoint m}
   rw [gaussianDirectionalTerm_smul_one, zonal_decomposition_polynomial hZ, map_sum,
     LinearMap.sum_apply, map_sum, Finset.sum_apply, Finset.smul_sum]
   refine Finset.sum_congr rfl fun s _ => ?_
-  rw [mul_assoc, cliffordGaussianOperator_mul, Module.End.mul_apply,
+  rw [mul_assoc, cliffordGaussianOperator_mul, mul_apply_eq_comp,
     cliffordGaussianOperator_ofClifford, cliffordPolynomialRealize_mul,
     CliffordPolynomial.ofClifford, cliffordPolynomialRealize_tmul, map_one, one_smul,
     mul_smul_comm]
@@ -308,7 +308,7 @@ theorem gaussianDirectionalTerm_eq_sum_cliffordPolynomialDiffOp {k : ℕ} {u : E
   refine Finset.sum_congr rfl fun s _ => ?_
   rw [gaussian_smul_one_eq, iterate_smoothDirac_gaussian_smul_cliffordPolynomialRealize,
     cliffordPolynomialDiffOp_gaussian_smul_realize, cliffordGaussianOperator_mul,
-    Module.End.mul_apply]
+    mul_apply_eq_comp]
 
 /-- **(4), second line** [BDeSS03, §5, (4)], p. 11:
 `F_k(u; x) = ∑ₛ uˢ (Z_{k,s}(u, ∂ₓ) V(x)) ∂ₓˢ`, `f ∂ₓ = ∑ⱼ ∂ⱼ f eⱼ`. -/
@@ -340,7 +340,8 @@ theorem iterate_smoothRightDirac_cliffordPolynomialDiffOp_gaussian {k s : ℕ}
         algebraMap ℝ (EuclideanCliffordAlgebra m) (gaussian x)) := by
   rw [gaussian_smul_one_eq, cliffordPolynomialDiffOp_gaussian_smul_realize,
     iterate_smoothRightDirac_gaussian_smul_realize, cliffordGaussianOperator_one_of_harmonic hZ
-      hZm.polynomialHarmonic, ← Module.End.coe_pow, map_smul, Module.End.coe_pow, map_smul]
+      hZm.polynomialHarmonic, ← FunLike.coe_pow_eq_iterate, map_smul, FunLike.coe_pow_eq_iterate,
+      map_smul]
   have h := congrFun (iterate_smoothRightDirac_gaussian_smul_realize s Z) x
   simp only [Pi.smul_apply]
   rw [smul_comm (gaussian x), ← h, iterate_smoothRightDirac_gaussian_smul_rightMonogenic hZ hZm,
@@ -426,7 +427,7 @@ theorem smoothPartial_smul_const (j : Fin m) (h : EuclideanPoint m → ℝ)
 /-- `∂^α(h a) = (∂^α h) a`, for every `h`. -/
 theorem smoothPartialMulti_smul_const (α : Fin m → ℕ) (h : EuclideanPoint m → ℝ)
     (a : EuclideanCliffordAlgebra m) :
-    smoothPartialMulti α (fun u => h u • a) = fun u => smoothScalarMultiPartial α h u • a := by
+    smoothPartialMulti α (fun u => h u • a) = fun u => smoothScalarPartialMulti α h u • a := by
   have hit : ∀ (j : Fin m) (k : ℕ) (h : EuclideanPoint m → ℝ),
       (smoothPartial j)^[k] (fun u => h u • a) = fun u => (smoothScalarPartial j)^[k] h u • a := by
     intro j k
@@ -435,7 +436,7 @@ theorem smoothPartialMulti_smul_const (α : Fin m → ℕ) (h : EuclideanPoint m
     | succ k ih =>
       intro h
       rw [Function.iterate_succ_apply, smoothPartial_smul_const, ih, Function.iterate_succ_apply]
-  rw [smoothPartialMulti_eq_multiIndexIterate, smoothScalarMultiPartial, multiIndexIterate,
+  rw [smoothPartialMulti_eq_multiIndexIterate, smoothScalarPartialMulti, multiIndexIterate,
     multiIndexIterate]
   induction (List.finRange m) with
   | nil => rfl
@@ -459,10 +460,10 @@ theorem smoothScalarPartial_comp_toLp (j : Fin m) (g : EuclideanSpace ℝ (Fin m
   rw [deriv_comp_sub_const (f := fun s => g (WithLp.toLp 2 u + s • EuclideanSpace.single j 1)),
     sub_self]
 
-/-- `∂^α (g ∘ toLp) = (∂^α g) ∘ toLp`, A2's `euclideanMultiPartial`, for every `g`. -/
-theorem smoothScalarMultiPartial_comp_toLp (α : Fin m → ℕ) (g : EuclideanSpace ℝ (Fin m) → ℝ) :
-    smoothScalarMultiPartial α (fun u => g (WithLp.toLp 2 u)) =
-      fun u => euclideanMultiPartial α g (WithLp.toLp 2 u) := by
+/-- `∂^α (g ∘ toLp) = (∂^α g) ∘ toLp`, A2's `euclideanPartialMulti`, for every `g`. -/
+theorem smoothScalarPartialMulti_comp_toLp (α : Fin m → ℕ) (g : EuclideanSpace ℝ (Fin m) → ℝ) :
+    smoothScalarPartialMulti α (fun u => g (WithLp.toLp 2 u)) =
+      fun u => euclideanPartialMulti α g (WithLp.toLp 2 u) := by
   have hit : ∀ (j : Fin m) (k : ℕ) (g : EuclideanSpace ℝ (Fin m) → ℝ),
       (smoothScalarPartial j)^[k] (fun u => g (WithLp.toLp 2 u)) =
         fun u => (euclideanPartial j)^[k] g (WithLp.toLp 2 u) := by
@@ -473,10 +474,13 @@ theorem smoothScalarMultiPartial_comp_toLp (α : Fin m → ℕ) (g : EuclideanSp
       intro g
       rw [Function.iterate_succ_apply, smoothScalarPartial_comp_toLp, ih,
         Function.iterate_succ_apply]
-  rw [smoothScalarMultiPartial, euclideanMultiPartial, multiIndexIterate, multiIndexIterate]
+  rw [smoothScalarPartialMulti, euclideanPartialMulti, multiIndexIterate, multiIndexIterate]
   induction (List.finRange m) with
   | nil => rfl
   | cons j l ih => rw [List.foldr_cons, ih, hit, List.foldr_cons]
+
+@[deprecated (since := "2026-11-18")]
+alias smoothScalarMultiPartial_comp_toLp := smoothScalarPartialMulti_comp_toLp
 
 /-- Directional derivatives commute with `toLp`, for every `g`. -/
 theorem iterate_lineDeriv_comp_toLp (k : ℕ) (u : EuclideanPoint m)
@@ -653,13 +657,13 @@ theorem hermiteFilterMulti_smul_one_eq_sum {σ : ℝ} (hσ : 0 < σ) (α : Fin m
     (2 ^ (((i : ℝ) - m) / 2) / (Real.pi ^ ((m : ℝ) / 2) * σ ^ ((m : ℝ) - i)) *
       (σ ^ i)⁻¹ * (σ ^ i)⁻¹ * ((-1 : ℝ) ^ (i - s) * σ ^ s)) • LinearMap.mulRight ℝ (W s)
     with hLdef
-  have hA := hermiteFilterMulti_eq_euclideanMultiPartial_hermiteFilterGeneratingTerm
+  have hA := hermiteFilterMulti_eq_euclideanPartialMulti_hermiteFilterGeneratingTerm
     (by positivity : 0 < √2 * σ) α (WithLp.toLp 2 x) (WithLp.toLp 2 v)
-  have hE : euclideanMultiPartial α (fun u => hermiteFilterGeneratingTerm (√2 * σ) i u
+  have hE : euclideanPartialMulti α (fun u => hermiteFilterGeneratingTerm (√2 * σ) i u
       (WithLp.toLp 2 x)) (WithLp.toLp 2 v) • (1 : EuclideanCliffordAlgebra m) =
         smoothPartialMulti α (fun u => hermiteFilterGeneratingTerm (√2 * σ) i (WithLp.toLp 2 u)
           (WithLp.toLp 2 x) • (1 : EuclideanCliffordAlgebra m)) v := by
-    rw [smoothPartialMulti_smul_const, smoothScalarMultiPartial_comp_toLp α
+    rw [smoothPartialMulti_smul_const, smoothScalarPartialMulti_comp_toLp α
       (fun u : EuclideanSpace ℝ (Fin m) => hermiteFilterGeneratingTerm (√2 * σ) i u
         (WithLp.toLp 2 x))]
   have hfun : (fun u => hermiteFilterGeneratingTerm (√2 * σ) i (WithLp.toLp 2 u)

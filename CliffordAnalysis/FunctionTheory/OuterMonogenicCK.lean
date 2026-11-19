@@ -230,7 +230,7 @@ theorem eq_zero_of_sum_pow_smul_eq {N s : ℕ} (a : ℕ → EuclideanCliffordAlg
       rw [sub_eq_zero, Finset.sum_mul]
       rw [Finset.mul_sum] at this
       simpa [mul_comm] using this
-  have hc := congrArg (fun Q => Polynomial.coeff Q d) hP
+  have hc := congrArg (fun Q => AddMonoidAlgebra.coeff Q d) hP
   simp only [P, Polynomial.coeff_sub, Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul,
     Polynomial.coeff_X_pow, Polynomial.coeff_zero] at hc
   rw [Finset.sum_eq_single d (fun e _ he => by simp [Ne.symm he]) (fun h' => absurd

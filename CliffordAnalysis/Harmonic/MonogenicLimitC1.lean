@@ -141,7 +141,8 @@ theorem smoothMonogenicOnNhd_of_tendstoLocallyUniformlyOn_C1_succ (hn : 2 ≤ n 
     hsub (show euclideanNorm (y - c) ≤ ρ from le_of_eq hy)
   have hcomp : IsCompact (euclideanClosedBall c ρ) := isCompact_euclideanClosedBall c ρ
   have hU := ((tendstoLocallyUniformlyOn_iff_forall_isCompact hΩ).1 hlim _ hsub hcomp).mono
-    fun y (hy : euclideanNorm (y - c) = ρ) => (show euclideanNorm (y - c) ≤ ρ from le_of_eq hy)
+    fun y (hy : y ∈ {y | euclideanNorm (y - c) = ρ}) =>
+      (show euclideanNorm (y - c) ≤ ρ from le_of_eq hy)
   have ht := tendsto_ballFluxMul_of_tendstoUniformlyOn hρ.le
     (fun M => (hF M).1.continuousOn.mono hS) (hcont.mono hS) hU
   simp only [hzero] at ht

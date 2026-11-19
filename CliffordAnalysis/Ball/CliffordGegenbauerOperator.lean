@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.DiagonalOperator
+public import ClassicalAnalysis.Operator.DiagonalOperator
 public import CliffordAnalysis.Ball.CliffordGegenbauerCompleteness
 public import CliffordAnalysis.Polynomial.GegenbauerHermiteExpansion
 
@@ -60,7 +60,7 @@ polynomial identities are those of `Polynomial/CliffordGegenbauer.lean` and
 The abstract facts on diagonal operators used here — eigenvectors
 (`mem_graph_diagonalOperator_smul_iff`), eigenvalues
 (`exists_eq_of_mem_graph_diagonalOperator_smul`), finite multiplicity and nonnegativity —
-complement `ClassicalAnalysis/DiagonalOperator.lean`.
+complement `ClassicalAnalysis/Operator/DiagonalOperator.lean`.
 
 ## Comparison with the source
 

@@ -361,14 +361,13 @@ def weightedJetSubspace (k : ℕ) : Submodule ℝ (Q →ᵇ WeightedJet Q W k) w
   carrier := {b | ∃ w : Q → W, ContDiff ℝ ∞ w ∧ ⇑b = weightedJet k w}
   add_mem' := by
     rintro b₁ b₂ ⟨w₁, h₁, e₁⟩ ⟨w₂, h₂, e₂⟩
-    exact ⟨w₁ + w₂, h₁.add h₂, by rw [BoundedContinuousFunction.coe_add, e₁, e₂,
+    exact ⟨w₁ + w₂, h₁.add h₂, by rw [FunLike.coe_add, e₁, e₂,
       weightedJet_add k h₁ h₂]⟩
-  zero_mem' := ⟨0, contDiff_const, by rw [BoundedContinuousFunction.coe_zero, weightedJet_zero]⟩
+  zero_mem' := ⟨0, contDiff_const, by rw [FunLike.coe_zero, weightedJet_zero]⟩
   smul_mem' := by
     rintro c b ⟨w, hw, e⟩
     refine ⟨c • w, hw.const_smul c, ?_⟩
-    rw [BoundedContinuousFunction.coe_smul, e, weightedJet_smul k c hw]
-    rfl
+    rw [FunLike.coe_smul, e, weightedJet_smul k c hw]
 
 omit [FiniteDimensional ℝ P] [FiniteDimensional ℝ Q] in
 /-- **A tempered functional is continuous on the weighted jets** (Hahn–Banach): for `T` linear
@@ -388,13 +387,13 @@ theorem IsTemperedFunctional.exists_clm_weightedJet {ι : Type} [Fintype ι]
     { toFun := fun b => T (rep b)
       map_add' := fun b₁ b₂ => by
         have e : rep (b₁ + b₂) = rep b₁ + rep b₂ := hrep_eq _ _ (by
-          rw [Submodule.coe_add, BoundedContinuousFunction.coe_add, (hrep b₁).2, (hrep b₂).2,
+          rw [Submodule.coe_add, FunLike.coe_add, (hrep b₁).2, (hrep b₂).2,
             weightedJet_add k (hrep b₁).1 (hrep b₂).1])
         rw [e, hT.map_add (hrep b₁).1 (hrep b₂).1]
       map_smul' := fun c b => by
         have e : rep (c • b) = c • rep b := hrep_eq _ _ (by
-          rw [Submodule.coe_smul, BoundedContinuousFunction.coe_smul, (hrep b).2,
-            weightedJet_smul k c (hrep b).1]; rfl)
+          rw [Submodule.coe_smul, FunLike.coe_smul, (hrep b).2,
+            weightedJet_smul k c (hrep b).1])
         simp only [RingHom.id_apply]
         rw [e, hT.map_smul c (hrep b).1] }
   have hf : ∀ b : (weightedJetSubspace Q W k),
@@ -535,7 +534,7 @@ theorem integral_smul_cliffordLaplaceUpperDist
     {T : (EuclideanPoint n → EuclideanCliffordCoordinates n) → EuclideanCliffordCoordinates n}
     {k : ℕ} {C : ℝ} (hT : IsTemperedFunctional T k C)
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A)
     {φ : EuclideanPoint n → ℝ} (hφ : Continuous φ) (hφc : HasCompactSupport φ) {x₀ : ℝ}
     (hx₀ : 0 < x₀) :
@@ -565,7 +564,7 @@ theorem integral_smul_cliffordLaplaceLowerDist
     {T : (EuclideanPoint n → EuclideanCliffordCoordinates n) → EuclideanCliffordCoordinates n}
     {k : ℕ} {C : ℝ} (hT : IsTemperedFunctional T k C)
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A)
     {φ : EuclideanPoint n → ℝ} (hφ : Continuous φ) (hφc : HasCompactSupport φ) {x₀ : ℝ}
     (hx₀ : x₀ < 0) :

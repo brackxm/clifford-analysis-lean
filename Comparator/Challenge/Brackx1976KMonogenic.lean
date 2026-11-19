@@ -6,8 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.QuaternionTaylorUnique
-public import CliffordAnalysis.FunctionTheory.QuaternionAnalytic
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionTaylorUnique
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionAnalytic
 
 /-!
 # The comparator challenge: [Bra76a]
@@ -140,7 +140,7 @@ theorem theorem_6_1 {n k : ℕ} (hkn : k ≤ n) {Q : EuclideanPoint 4 → ℍ}
     (hD : EqOn (quaternionDirac^[k] Q) 0 U) (x : EuclideanPoint 4) :
     Q x = ∑ m ∈ Finset.range k, ∑ s : Fin (n - m) → Fin 3,
       (x 0 ^ m / m.factorial * ((n - m).factorial : ℝ)⁻¹) •
-        (fueterProduct s x * quaternionIterPartial (Fin.succ ∘ s) (quaternionDirac^[m] Q) x) := sorry
+        (fueterProduct s x * quaternionPartialWord (Fin.succ ∘ s) (quaternionDirac^[m] Q) x) := sorry
 
 /-- **[Bra76a, Theorem 7.1], p. 17**: a homogeneous polynomial left-`(k)`-monogenic in an open
 neighbourhood of the origin is left-`(k)`-monogenic in `ℝ⁴`. -/
@@ -229,7 +229,7 @@ theorem theorem_9_1_ii {k : ℕ} {f : EuclideanPoint 4 → ℍ} {U : Set (Euclid
     ∃ V : Set (EuclideanPoint 4), IsOpen V ∧ a ∈ V ∧ ∀ x ∈ V,
       HasSum (fun n => ∑ m ∈ Finset.range (min k (n + 1)), ∑ s : Fin (n - m) → Fin 3,
         ((x 0 - a 0) ^ m / m.factorial * ((n - m).factorial : ℝ)⁻¹) •
-          (fueterProduct s (x - a) * quaternionIterPartial (Fin.succ ∘ s) (quaternionDirac^[m] f) a))
+          (fueterProduct s (x - a) * quaternionPartialWord (Fin.succ ∘ s) (quaternionDirac^[m] f) a))
         (f x) := sorry
 
 /-- **[Bra76a, §6, p. 13]**, after Fueter: Fueter's polynomials

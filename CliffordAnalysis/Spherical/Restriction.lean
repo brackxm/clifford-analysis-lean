@@ -8,7 +8,7 @@ module
 
 public import CliffordAnalysis.Polynomial.MonogenicDimension
 public import CliffordAnalysis.Smooth.Laplacian
-public import ClassicalAnalysis.Auxiliary
+public import ClassicalAnalysis.Calculus.CoordinatePolynomial
 
 /-!
 # Restriction to the unit sphere, and spherical monogenics
@@ -124,6 +124,16 @@ theorem sum_sq_of_mem_unitSphere
   have h := EuclideanSpace.real_norm_sq_eq u
   rw [mem_unitSphere_iff.mp hu] at h
   simpa using h.symm
+
+/-- A point of the sphere has `|x|² = 1`, in the coordinate model. -/
+theorem euclideanNormSq_euclideanSpaceEquiv {n : ℕ} (u : unitSphere n) :
+    euclideanNormSq (euclideanSpaceEquiv n u.1) = 1 := by
+  simpa [euclideanNormSq, euclideanSpaceEquiv] using sum_sq_of_mem_unitSphere u.2
+
+/-- `|rω|² = r²` on the unit sphere. -/
+theorem euclideanNormSq_smul_euclideanSpaceEquiv {n : ℕ} (r : ℝ) (u : unitSphere n) :
+    euclideanNormSq (r • euclideanSpaceEquiv n u) = r ^ 2 := by
+  rw [euclideanNormSq_smul, euclideanNormSq_euclideanSpaceEquiv, mul_one]
 
 /-- The unit sphere of `ℝ^n` is nonempty exactly because there is a coordinate direction to
 point in; this is where `0 < n` enters every statement below. -/

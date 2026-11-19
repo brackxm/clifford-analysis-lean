@@ -6,8 +6,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Hardy.MetricDirac
-public import ClassicalAnalysis.MetricPoisson
-public import ClassicalAnalysis.ParametricSmoothWeighted
+public import ClassicalAnalysis.PotentialTheory.MetricPoisson
+public import ClassicalAnalysis.Calculus.ParametricSmoothWeighted
 public import CliffordAnalysis.Hardy.CauchyTransformJump
 
 /-!

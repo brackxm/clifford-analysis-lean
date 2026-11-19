@@ -60,7 +60,7 @@ namespace CliffordAnalysis
 def polynomialRadiusPowerLinearMap {n : ℕ} :
     ℕ → (CliffordPolynomial n →ₗ[ℝ] CliffordPolynomial n)
   | 0 => LinearMap.id
-  | j + 1 => (polynomialRadiusSquaredLinearMap (n := n)).comp
+  | j + 1 => (polynomialRadiusSqLinearMap (n := n)).comp
       (polynomialRadiusPowerLinearMap j)
 
 /-- The linear-map packaging computes the plain iterate; true by `rfl` at each stage. -/
@@ -71,7 +71,7 @@ theorem polynomialRadiusPowerLinearMap_apply
   induction j with
   | zero => rfl
   | succ j ih =>
-      show polynomialRadiusSquaredLinearMap (polynomialRadiusPowerLinearMap j f) = _
+      show polynomialRadiusSqLinearMap (polynomialRadiusPowerLinearMap j f) = _
       rw [ih]
       rfl
 

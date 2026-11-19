@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.QuaternionInfinityExamples
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionInfinityExamples
 
 /-!
 # The comparator challenge: [Bra78]
@@ -47,7 +47,7 @@ theorem theorem_1_2 {k : ℕ} (hk : 0 < k) {r R r₁ R₁ : ℝ} (hr : 0 < r) (h
     (hx : x ∈ euclideanAnnulus 0 ((Real.sqrt 2 + 1) * r₁) ((Real.sqrt 2 - 1) * R₁)) :
     HasSum (fun n => ∑ m ∈ Finset.range (min k (n + 1)), ∑ s : Fin (n - m) → Fin 3,
       (x 0 ^ m / m.factorial * ((n - m).factorial : ℝ)⁻¹) •
-        (fueterProduct s x * quaternionIterPartial (Fin.succ ∘ s) (quaternionDirac^[m] fun y =>
+        (fueterProduct s x * quaternionPartialWord (Fin.succ ∘ s) (quaternionDirac^[m] fun y =>
           ∑ j ∈ Finset.range k, (-1 : ℝ) ^ j • quaternionBallFlux 0 R₁
             (fun u => quaternionKernel (j + 1) (u - y)) (quaternionDirac^[j] f)) 0 -
         quaternionOuterFunction s x * quaternionBallFlux 0 r₁ (fueterProduct s) fun u =>

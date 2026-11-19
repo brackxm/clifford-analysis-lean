@@ -172,16 +172,6 @@ theorem integrable_ballCauchyIntegrand {F : unitSphere m → EuclideanCliffordAl
   simp only [L, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_comp, Function.comp_apply,
     LinearEquiv.coe_coe, cliffordMulCoord_apply, map_smul, smul_apply]
 
-/-- `|x/|x|²|² = 1/|x|²`. -/
-theorem euclideanNormSq_normSq_inv_smul (x : EuclideanPoint m) :
-    euclideanNormSq ((euclideanNormSq x)⁻¹ • x) = (euclideanNormSq x)⁻¹ := by
-  rcases eq_or_ne (euclideanNormSq x) 0 with h0 | h0
-  · rw [h0, inv_zero, zero_smul]; simp [euclideanNormSq]
-  rw [show euclideanNormSq ((euclideanNormSq x)⁻¹ • x) = (euclideanNormSq x)⁻¹ ^ 2 *
-      euclideanNormSq x by
-    simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow, ← Finset.mul_sum]]
-  rw [inv_pow, sq, mul_inv, mul_assoc, inv_mul_cancel₀ h0, mul_one]
-
 /-- **[BVA89, Lemma 3.1] integrated**: for `F` integrable and `x ≠ 0` off the sphere,
 `P[F](x) = C[F](x) − |x|^{2−m} C[F](x*)`, `x* = x/|x|²`. -/
 theorem ballPoissonIntegral_eq_sub {F : unitSphere m → EuclideanCliffordAlgebra m}

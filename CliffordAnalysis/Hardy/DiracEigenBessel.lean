@@ -6,8 +6,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Hardy.DiracEigenHardyModule
-public import ClassicalAnalysis.BesselFunction
-public import ClassicalAnalysis.RadialSystemRegular
+public import ClassicalAnalysis.SpecialFunctions.BesselFunction
+public import ClassicalAnalysis.ODE.RadialSystemRegular
 
 /-!
 # Eigenfunctions of the Dirac operator in Bessel functions
@@ -16,7 +16,7 @@ public import ClassicalAnalysis.RadialSystemRegular
 in the open unit ball of `ℝ^m`, `m = n + 1 ≥ 2`, is a normally convergent series of the modes
 `[α_k(|x|²) − x β_k(|x|²)] P_k(x)`, `P_k ∈ M_k` unique, and conversely; this is the statement
 that `∂ₓ − λ` is "of Frobenius type".  With `ν_k = k + m/2 − 1` (`besselOrder`) and the
-normalized Bessel function `Λ_ν` of `ClassicalAnalysis/NormalizedBessel.lean`,
+normalized Bessel function `Λ_ν` of `ClassicalAnalysis/SpecialFunctions/NormalizedBessel.lean`,
 
   `α_k(s) = Λ_{ν_k}(λ² s)`, `β_k(s) = (λ/2) Λ_{ν_k+1}(λ² s)` (`eigenRadialA`, `eigenRadialB`),
 
@@ -65,7 +65,7 @@ equal (`sphereContinuousL2_injective`); at the origin by continuity.
 The normalization of the modes is `α_k`, `β_k` rather than the paper's `(λr)^{1−m/2} J_ν(λr)`,
 which differ by the factor `2^{1−m/2} (λ/2)^k` (nonzero for `λ ≠ 0`); ours also covers `λ = 0`,
 where the expansion is the Taylor series of a monogenic function.  The Bessel functions of the
-paper's statement are those of `ClassicalAnalysis/BesselFunction.lean`, for positive arguments.
+paper's statement are those of `ClassicalAnalysis/SpecialFunctions/BesselFunction.lean`, for positive arguments.
 -/
 
 @[expose] public section
@@ -382,7 +382,6 @@ theorem smoothDirac_diracEigenMode (μ : ℝ) {k : ℕ} {P : CliffordPolynomial 
   rw [e, hY]
   module
 
-
 /-! ## Regularity of eigenfunctions -/
 
 /-- **A `C¹` eigenfunction of the Dirac operator is smooth**, `m ≥ 1`: its lift
@@ -524,12 +523,8 @@ theorem exists_sphereCoeff_eq_mul (hn : 1 ≤ n) {μ : ℝ}
       (fun R hR => sphereCoeff_stokes_position hf hD hP hR) hR
   · exact hasDerivAt_modeRadial μ k hR.1.ne'
 
-/-- `|R ω|² = R²` on the unit sphere. -/
-theorem euclideanNormSq_smul_unitSphere (R : ℝ) (u : unitSphere (n + 1)) :
-    euclideanNormSq (R • 𝔢 u) = R ^ 2 := by
-  have h := euclideanNormSq_euclideanSpaceEquiv u
-  simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow, ← Finset.mul_sum] at h ⊢
-  rw [h, mul_one]
+@[deprecated (since := "2026-11-18")] alias euclideanNormSq_smul_unitSphere :=
+  euclideanNormSq_smul_euclideanSpaceEquiv
 
 /-- **The mode on the sphere `|x| = R`**: `u_k(R) P(ω) + v_k(R) ω P(ω)`. -/
 theorem diracEigenMode_smul_apply (μ : ℝ) {k : ℕ} {P : CliffordPolynomial (n + 1)}
@@ -538,7 +533,7 @@ theorem diracEigenMode_smul_apply (μ : ℝ) {k : ℕ} {P : CliffordPolynomial (
       modeRadialV n μ k R • sphereRestrict (n + 1) (polynomialPosition P) u := by
   have hxP : polynomialPosition P ∈ homogeneousCliffordSubmodule (n + 1) (k + 1) :=
     polynomialPositionPower_mem_homogeneous 1 hP
-  rw [diracEigenMode, euclideanNormSq_smul_unitSphere,
+  rw [diracEigenMode, euclideanNormSq_smul_euclideanSpaceEquiv,
     cliffordPolynomialRealize_smul_of_mem_homogeneous hP,
     cliffordPolynomialRealize_smul_of_mem_homogeneous hxP, sphereRestrict_apply,
     sphereRestrict_apply, modeRadialU, modeRadialV, smul_smul, smul_smul, sub_eq_add_neg,
@@ -1023,7 +1018,7 @@ theorem diracEigenMode_expansion_unique {μ : ℝ} {P Q : ℕ → CliffordPolyno
     have hsQ : Summable fun j => 𝔈 (diracEigenMode μ j (Q j) (R • 𝔢 w)) :=
       Summable.of_norm_bounded hMQs fun j => hMQ j _ (hnorm w)
     have hx : euclideanNormSq (R • 𝔢 w) < 1 := by
-      rw [euclideanNormSq_smul_unitSphere]; norm_num [R]
+      rw [euclideanNormSq_smul_euclideanSpaceEquiv]; norm_num [R]
     have e : (fun j => G j w) = fun j => 𝔈 (diracEigenMode μ j (P j) (R • 𝔢 w)) -
         𝔈 (diracEigenMode μ j (Q j) (R • 𝔢 w)) := funext fun j => by
       change 𝔈 (diracEigenMode μ j (P j - Q j) (R • 𝔢 w)) = _

@@ -8,7 +8,7 @@ module
 public import CliffordAnalysis.Transform.CylindricalFourier
 public import CliffordAnalysis.Transform.FourierBesselSpectrum
 public import CliffordAnalysis.Spherical.FunkHeckeSpace
-public import ClassicalAnalysis.CylindricalSpectrumSeries
+public import ClassicalAnalysis.Fourier.CylindricalSpectrumSeries
 
 /-!
 # The cylindrical Fourier spectrum of the Clifford–Hermite functions `φ_{0,k,j}`, `φ_{1,k,j}`
@@ -36,7 +36,7 @@ The proof follows the paper for `m ≥ 3`:
   temperate growth (`integral_cylKernelR_radial_smul_gaussMonogenic`,
   `cylFourier_radial_smul_gaussMonogenic_even_funkHecke`, `_odd_funkHecke`), `u = 1` here;
 * the `cos` and `sinc` series are integrated term by term
-  (`ClassicalAnalysis/CylindricalSpectrumSeries.lean`), the angular integrals are (4) in its even
+  (`ClassicalAnalysis/Fourier/CylindricalSpectrumSeries.lean`), the angular integrals are (4) in its even
   form and vanish below `k`, and the coefficients collapse to those of
   `₁F₁((k + m − 1)/2; (k + 1)/2; −ρ²/2)`, resp. `₁F₁((k + m)/2; (k + 2)/2; −ρ²/2)`
   (`cylFourier_gaussMonogenic_even_kummer`, `cylFourier_gaussMonogenic_odd_kummer`); Kummer's
@@ -156,7 +156,7 @@ theorem cylKernelR_smul_mul (x : E) {η : E} (hη : ‖η‖ = 1) {ρ : ℝ} (h�
 
 /-- **(2)**: with `x = rω`, `ξ = ρη`, `t = ⟨ω, η⟩`,
 `e^{x ∧ ξ} = cos(rρ√(1 − t²)) − rρ t sinc(rρ√(1 − t²)) − rρ η ω sinc(rρ√(1 − t²))`. -/
-theorem equation_2_decomposition {x : E} (hx : x ≠ 0) {η : E} (hη : ‖η‖ = 1) {ρ : ℝ}
+theorem cylKernelR_smul_unit_eq {x : E} (hx : x ≠ 0) {η : E} (hη : ‖η‖ = 1) {ρ : ℝ}
     (hρ : 0 ≤ ρ) :
     cylKernelR x (ρ • η) =
       Real.cos (‖x‖ * ρ * √(1 - (⟪x, η⟫ / ‖x‖) ^ 2)) • (1 : EuclideanCliffordAlgebra m) -
@@ -170,6 +170,8 @@ theorem equation_2_decomposition {x : E} (hx : x ≠ 0) {η : E} (hη : ‖η‖
     smul_smul]
   congr 2
   field_simp
+
+@[deprecated (since := "2026-11-18")] alias equation_2_decomposition := cylKernelR_smul_unit_eq
 
 /-! ## The Funk–Hecke theorem against the Gaussian -/
 
@@ -503,7 +505,8 @@ theorem integral_mul_weight_legendreSpace (hm : 3 ≤ m) (k : ℕ) (F : ℝ → 
 /-- **(3)**, `k` even, `m ≥ 3`: `𝓕_cyl[e^{−|x|²/2} P_k](ρη) = k!(m − 3)!/(k + m − 3)!
 A_{m−1}/(2π)^{m/2} P_k(η) ∑_ℓ (−1)^ℓ/(2ℓ)! ρ^{2ℓ} (∫₀^∞ e^{−r²/2} r^{2ℓ+k+m−1} dr)
 (∫_{−1}^{1} (1 − t²)^{(2ℓ+m−3)/2} C_k^{(m−2)/2}(t) dt)`. -/
-theorem equation_3 (hm : 3 ≤ m) {k : ℕ} (hk : Even k) {P : CliffordPolynomial m}
+theorem cylFourier_gaussMonogenic_even_gegenbauer (hm : 3 ≤ m) {k : ℕ} (hk : Even k)
+    {P : CliffordPolynomial m}
     (hP : P ∈ homogeneousMonogenicSubmodule m k) {η : E} (hη : ‖η‖ = 1) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     HasSum (fun l : ℕ => (-1) ^ l / ((2 * l).factorial : ℝ) * ρ ^ (2 * l) *
         (∫ r in Ioi (0 : ℝ), Real.exp (-r ^ 2 / 2) * r ^ (2 * l + k + m - 1)) *
@@ -545,6 +548,8 @@ theorem equation_3 (hm : 3 ≤ m) {k : ℕ} (hk : Even k) {P : CliffordPolynomia
   congr 1
   ring
 
+@[deprecated (since := "2026-11-18")] alias equation_3 := cylFourier_gaussMonogenic_even_gegenbauer
+
 /-- Every `ξ ∈ ℝᵐ`, `m ≥ 1`, is `ρη` with `ρ ≥ 0`, `|η| = 1`. -/
 theorem exists_eq_smul_unit (hm : 0 < m) (ξ : E) :
     ∃ (ρ : ℝ) (η : E), 0 ≤ ρ ∧ ‖η‖ = 1 ∧ ξ = ρ • η := by
@@ -577,7 +582,7 @@ theorem integral_even_angular_eq_zero (hm : 3 ≤ m) {j l : ℕ} (hl : l < j) :
       have := l.cast_nonneg (α := ℝ); linarith) _ j,
     show (2 * (l : ℝ) + m - 3) / 2 - ((m : ℝ) - 2) / 2 + 3 / 2 - j = -((j - 1 - l : ℕ) : ℝ) by
       rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; push_cast; ring,
-    ascPochhammer_eval_neg_coe_nat_of_lt (by omega)]
+    ascPochhammer_eval_neg_natCast_of_lt (by omega)]
   simp
 
 /-- **The terms of the even series**: for `k = 2j`, `m ≥ 3`, `ℓ = n + j`,
@@ -610,7 +615,7 @@ theorem cylFourier_gaussMonogenic_even_kummer (hm : 3 ≤ m) {j : ℕ} {P : Clif
     cylFourier m (gaussMonogenic P) (ρ • η) =
       (ρ ^ (2 * j) * kummerM (((m : ℝ) - 1) / 2 + j) (1 / 2 + (j : ℝ)) (-ρ ^ 2 / 2)) •
         cliffordC m (cliffordPolynomialRealize m P (WithLp.ofLp η)) := by
-  obtain ⟨hS, hF⟩ := equation_3 hm (even_two_mul j) hP hη hρ
+  obtain ⟨hS, hF⟩ := cylFourier_gaussMonogenic_even_gegenbauer hm (even_two_mul j) hP hη hρ
   rw [hF]
   congr 1
   set T : ℕ → ℝ := fun l => (-1) ^ l / ((2 * l).factorial : ℝ) * ρ ^ (2 * l) *
@@ -945,7 +950,7 @@ theorem integral_odd_angular_eq_zero (hm : 3 ≤ m) {j l : ℕ} (hl : l < j) :
   rw [integral_odd_angular_eq hm, show ((m : ℝ) - 1) / 2 + (l : ℝ) - (m : ℝ) / 2 + 3 / 2 - j =
       -((j - 1 - l : ℕ) : ℝ) by
         rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; push_cast; ring,
-    ascPochhammer_eval_neg_coe_nat_of_lt (by omega)]
+    ascPochhammer_eval_neg_natCast_of_lt (by omega)]
   simp
 
 /-- **The terms of the odd series**: for `k = 2j + 1`, `m ≥ 3`, `ℓ = n + j`,

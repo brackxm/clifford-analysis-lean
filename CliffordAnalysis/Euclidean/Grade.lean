@@ -325,7 +325,7 @@ theorem euclideanGrade_self :
 /-- `|A ∆ B| + 2 |A ∩ B| = |A| + |B|`. -/
 theorem card_symmDiff_add_two_mul_card_inter (s t : Finset (Fin n)) :
     (s ∆ t).card + 2 * (s ∩ t).card = s.card + t.card := by
-  rw [symmDiff_def, sup_eq_union, card_union_of_disjoint disjoint_sdiff_sdiff]
+  rw [symmDiff_def, card_union_of_disjoint disjoint_sdiff_sdiff]
   have h1 := card_sdiff_add_card_inter s t
   have h2 := card_sdiff_add_card_inter t s
   rw [inter_comm] at h2

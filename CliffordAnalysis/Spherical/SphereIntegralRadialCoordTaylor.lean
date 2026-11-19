@@ -59,10 +59,8 @@ theorem iteratedDeriv_sphereIntegralRadialCoord_zero_of_even (j : Fin m) (φ : E
   rw [hodd, iteratedDeriv_fun_neg, neg_zero, hk.neg_one_pow, one_smul] at h
   linarith
 
-/-- `(r h)^{(n+1)}(0) = (n + 1) h^{(n)}(0)`. -/
-theorem iteratedDeriv_succ_id_mul_zero {h : ℝ → ℝ} (hh : ContDiff ℝ ∞ h) (n : ℕ) :
-    iteratedDeriv (n + 1) (fun r => r * h r) 0 = (n + 1) * iteratedDeriv n h 0 :=
-  ClassicalAnalysis.iteratedDeriv_succ_id_mul_at_zero hh n
+@[deprecated (since := "2026-11-18")] alias iteratedDeriv_succ_id_mul_zero :=
+  ClassicalAnalysis.iteratedDeriv_succ_id_mul_at_zero
 
 /-- **`r Σ⁰[∂ⱼφ] = r ∂_r Σ¹ⱼ[φ] + (m − 1) Σ¹ⱼ[φ]` for every `r`.** -/
 theorem mul_sphereIntegralRadial_coordDeriv_of_real (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ)
@@ -107,11 +105,11 @@ theorem iteratedDeriv_two_mul_add_one_sphereIntegralRadialCoord_zero_eq_div (hm 
       (fun r => r * deriv f r) + fun r => ((m : ℝ) - 1) * f r :=
     funext (mul_sphereIntegralRadial_coordDeriv_of_real hm hφ j)
   have key := congrArg (fun F => iteratedDeriv (2 * l + 1) F 0) hid
-  rw [iteratedDeriv_succ_id_mul_zero hg,
+  rw [ClassicalAnalysis.iteratedDeriv_succ_id_mul_at_zero hg,
     iteratedDeriv_add (f := fun r => r * deriv f r) (g := fun r => ((m : ℝ) - 1) * f r)
       ((contDiff_id.mul hdf).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top))
       ((contDiff_const.mul hf).contDiffAt.of_le (WithTop.coe_le_coe.mpr le_top)),
-    iteratedDeriv_succ_id_mul_zero hdf, iteratedDeriv_const_mul_field,
+    ClassicalAnalysis.iteratedDeriv_succ_id_mul_at_zero hdf, iteratedDeriv_const_mul_field,
     ← iteratedDeriv_succ'] at key
   -- `(m + 2l) f^{(2l+1)}(0) = (2l + 1) g^{(2l)}(0)`, and the even coefficients of `Σ⁰[∂ⱼφ]`
   rw [iteratedDeriv_two_mul_sphereIntegralRadial_zero_eq_div hm hφj l,

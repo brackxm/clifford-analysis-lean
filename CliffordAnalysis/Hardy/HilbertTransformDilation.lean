@@ -44,7 +44,7 @@ local notation "𝔈₁" => euclideanCliffordCoordinateEquiv 1
 /-- `𝓗(x) = (2/a_{m+1}) (|x|²)^{−(m+1)/2} (−x)`. -/
 theorem hilbertKernel_eq (x : EuclideanPoint n) :
     hilbertKernel n x = (2 / (sphereMeasure (n + 1)).real univ *
-      ckSqNorm (((0 : ℝ), x) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2)) •
+      ckNormSq (((0 : ℝ), x) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2)) •
         -CliffordAlgebra.ι (euclideanQuadraticForm n) x := by
   rw [hilbertKernel, ckCauchyKernel_eq_smul_conj, smul_smul]
   simp [ckParavectorConj]
@@ -95,11 +95,8 @@ theorem setIntegral_hilbertKernel_comp_smul {a : ℝ} (ha : 0 < a)
   have hne : (a ^ n)⁻¹ ≠ 0 := inv_ne_zero (pow_ne_zero _ ha.ne')
   exact smul_right_injective _ hne hint
 
-/-- `ε ↦ aε` maps `𝓝[>] 0` to itself for `a > 0`. -/
-theorem tendsto_const_mul_nhdsGT {a : ℝ} (ha : 0 < a) :
-    Tendsto (fun ε : ℝ => a * ε) (𝓝[>] 0) (𝓝[>] 0)  := by
-  simpa only [comap_mulLeft_nhdsGT_zero ha] using
-    (tendsto_comap : Tendsto (fun ε : ℝ => a * ε) (comap (a * ·) (𝓝[>] 0)) (𝓝[>] 0))
+@[deprecated (since := "2026-11-18")] alias tendsto_const_mul_nhdsGT :=
+  ClassicalAnalysis.tendsto_mul_left_nhdsGT_zero
 
 /-- **P(2): the Hilbert transform is dilation invariant**, `H[f(a·)](x) = H[f](ax)` for `a > 0`,
 `n ≥ 1`, `f` a Clifford-valued test function. -/
@@ -112,13 +109,13 @@ theorem hilbertTransform_comp_smul (hn : 1 ≤ n) {f : EuclideanPoint n → Eucl
     hfc.comp_homeomorph (Homeomorph.smulOfNeZero a ha.ne')
   apply (𝔈).injective
   have h1 := tendsto_hilbertTransform hn hf' hfc' x
-  have h2 := (tendsto_hilbertTransform hn hf hfc (a • x)).comp (tendsto_const_mul_nhdsGT ha)
+  have h2 := (tendsto_hilbertTransform hn hf hfc (a • x)).comp (ClassicalAnalysis.tendsto_mul_left_nhdsGT_zero ha)
   exact tendsto_nhds_unique h1 (h2.congr fun ε =>
     (setIntegral_hilbertKernel_comp_smul ha f x ε).symm)
 
 /-- The kernel is odd: `𝓗(−x) = −𝓗(x)`. -/
 theorem hilbertKernel_neg (x : EuclideanPoint n) : hilbertKernel n (-x) = -hilbertKernel n x := by
-  rw [hilbertKernel_eq, hilbertKernel_eq, ckSqNorm_zero_neg, map_neg, neg_neg, smul_neg,
+  rw [hilbertKernel_eq, hilbertKernel_eq, ckNormSq_zero_neg, map_neg, neg_neg, smul_neg,
     neg_neg]
 
 /-- **The reflection**: `H[f(−·)](x) = −H[f](−x)`, `n ≥ 1`, `f` a Clifford-valued test function. -/
@@ -189,10 +186,10 @@ theorem exists_hilbertTransform_ne_zero :
     have hι : CliffordAlgebra.ι (euclideanQuadraticForm 1) u =
         u 0 • CliffordAlgebra.ι (euclideanQuadraticForm 1) e := by
       rw [← map_smul, ← hu]
-    have hck : ckSqNorm (((0 : ℝ), u) : ℝ × EuclideanPoint 1) ^ (-(((1 : ℕ) : ℝ) + 1) / 2) =
+    have hck : ckNormSq (((0 : ℝ), u) : ℝ × EuclideanPoint 1) ^ (-(((1 : ℕ) : ℝ) + 1) / 2) =
         (u 0 ^ 2)⁻¹ := by
       rw [show (-(((1 : ℕ) : ℝ) + 1) / 2) = -1 by norm_num, Real.rpow_neg_one]
-      simp [ckSqNorm, euclideanNormSq]
+      simp [ckNormSq, euclideanNormSq]
     rw [mul_smul_comm, mul_one, hilbertKernel_eq, hck, hι, ← hAdef]
     simp only [map_smul, map_neg, smul_neg, smul_smul, hw, hsdef]
     rw [← neg_smul]
@@ -266,7 +263,7 @@ theorem exists_hilbertTransform_ne_zero :
     have : (-c) 0 = -2 := by simp [hcdef]
     simp only [hsdef, neg_neg, hc1, one_mul, this]
     exact mul_ne_zero (div_ne_zero two_ne_zero hA.ne') (by norm_num)
-  have hpos := hcont.integral_pos_of_hasCompactSupport_nonneg_nonzero (μ := volume) hcs hnn hsc
+  have hpos := hcont.integral_pos_of_hasCompactSupport_nonneg_ne_zero (μ := volume) hcs hnn hsc
   intro h0
   rw [h0, map_zero] at hval
   rcases smul_eq_zero.1 hval.symm with h | h

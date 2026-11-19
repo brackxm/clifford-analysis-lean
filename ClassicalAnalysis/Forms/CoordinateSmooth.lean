@@ -6,6 +6,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.Forms.Coordinate
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 
 /-!
 # Smooth differential forms on an open set
@@ -130,7 +131,7 @@ theorem smoothMul_comm {v w : (Fin n → ℝ) → ℝ} (hv : ContDiffOn ℝ ∞ 
     smoothMul hv * smoothMul hw = smoothMul hw * smoothMul hv := by
   refine LinearMap.ext fun f => ?_
   ext x
-  simp only [Module.End.mul_apply, smoothMul_apply]
+  simp only [mul_apply_eq_comp, smoothMul_apply]
   ring
 
 theorem contDiffOn_coord (j : Fin n) : ContDiffOn ℝ ∞ (fun x : Fin n → ℝ => x j) Ω :=
@@ -147,7 +148,7 @@ theorem smoothOnZeroPartial_comm (hΩ : IsOpen Ω) (i j : Fin n) :
   refine LinearMap.ext fun f => ?_
   ext x
   by_cases hx : x ∈ Ω
-  · simp only [Module.End.mul_apply, smoothOnZeroPartial_apply_of_mem hΩ _ _ hx]
+  · simp only [mul_apply_eq_comp, smoothOnZeroPartial_apply_of_mem hΩ _ _ hx]
     have hf := f.2.1
     have hdd : DifferentiableAt ℝ (fderiv ℝ (f : (Fin n → ℝ) → ℝ)) x :=
       ((hf.fderiv_of_isOpen hΩ (m := ∞) (by simp)).contDiffAt (hΩ.mem_nhds hx)).differentiableAt
@@ -163,7 +164,7 @@ theorem smoothOnZeroPartial_comm (hΩ : IsOpen Ω) (i j : Fin n) :
       simp
     rw [h, h]
     exact ((hf.contDiffAt (hΩ.mem_nhds hx)).isSymmSndFDerivAt (by simp)) _ _
-  · simp [Module.End.mul_apply, smoothOnZeroPartial_apply_of_notMem hΩ _ _ hx]
+  · simp [smoothOnZeroPartial_apply_of_notMem hΩ _ _ hx]
 
 /-- **`[∂ᵢ, xⱼ] = δᵢⱼ`** on `C^∞(Ω)`. -/
 theorem smoothOnZeroPartial_coordMul (hΩ : IsOpen Ω) (i j : Fin n) :
@@ -172,7 +173,7 @@ theorem smoothOnZeroPartial_coordMul (hΩ : IsOpen Ω) (i j : Fin n) :
   refine LinearMap.ext fun f => ?_
   ext x
   by_cases hx : x ∈ Ω
-  · simp only [Module.End.mul_apply, LinearMap.add_apply, Submodule.coe_add, Pi.add_apply,
+  · simp only [mul_apply_eq_comp, LinearMap.add_apply, Submodule.coe_add, Pi.add_apply,
       smoothOnZeroPartial_apply_of_mem hΩ _ _ hx, smoothCoordMul, smoothMul_apply]
     have hfd := differentiableAt_of_mem hΩ f.2.1 hx
     change fderiv ℝ (fun y => y j * (f : (Fin n → ℝ) → ℝ) y) x (Pi.single i 1) = _
@@ -182,7 +183,7 @@ theorem smoothOnZeroPartial_coordMul (hΩ : IsOpen Ω) (i j : Fin n) :
     split_ifs with h
     · subst h; simp [add_comm]
     · simp [Ne.symm h]
-  · simp only [Module.End.mul_apply, LinearMap.add_apply, Submodule.coe_add, Pi.add_apply,
+  · simp only [mul_apply_eq_comp, LinearMap.add_apply, Submodule.coe_add, Pi.add_apply,
       smoothOnZeroPartial_apply_of_notMem hΩ _ _ hx, smoothCoordMul, smoothMul_apply, mul_zero,
       zero_add]
     split_ifs <;> simp [f.2.2 x hx]
@@ -346,7 +347,7 @@ theorem d_dStar_eq_neg_laplacian {Ω : Set (Fin n → ℝ)} (hΩ : IsOpen Ω)
     (smoothFormCalculus hΩ).d ((smoothFormCalculus hΩ).dStar w) =
       -(smoothFormCalculus hΩ).laplacian w := by
   have h := LinearMap.congr_fun (smoothFormCalculus hΩ).d_mul_dStar_add_dStar_mul_d w
-  simp only [LinearMap.add_apply, Module.End.mul_apply, LinearMap.neg_apply, hw, map_zero,
+  simp only [LinearMap.add_apply, mul_apply_eq_comp, LinearMap.neg_apply, hw, map_zero,
     add_zero] at h
   exact h
 
@@ -355,7 +356,7 @@ theorem dStar_d_eq_neg_laplacian {Ω : Set (Fin n → ℝ)} (hΩ : IsOpen Ω)
     (smoothFormCalculus hΩ).dStar ((smoothFormCalculus hΩ).d w) =
       -(smoothFormCalculus hΩ).laplacian w := by
   have h := LinearMap.congr_fun (smoothFormCalculus hΩ).d_mul_dStar_add_dStar_mul_d w
-  simp only [LinearMap.add_apply, Module.End.mul_apply, LinearMap.neg_apply, hw, map_zero,
+  simp only [LinearMap.add_apply, mul_apply_eq_comp, LinearMap.neg_apply, hw, map_zero,
     zero_add] at h
   exact h
 
@@ -408,9 +409,9 @@ theorem form_d_eq_zero_of_helmholtz {Ω : Set (Fin n → ℝ)} (hΩ : IsOpen Ω)
       (smoothFormCalculus hΩ).dStar w =
         (smoothFormCalculus hΩ).dStar ((smoothFormCalculus hΩ).d b) := by
   have hdd : ∀ v, (smoothFormCalculus hΩ).d ((smoothFormCalculus hΩ).d v) = 0 := fun v => by
-    rw [← Module.End.mul_apply, FormCalculus.d_mul_d, LinearMap.zero_apply]
+    rw [← mul_apply_eq_comp, FormCalculus.d_mul_d, LinearMap.zero_apply]
   have hss : ∀ v, (smoothFormCalculus hΩ).dStar ((smoothFormCalculus hΩ).dStar v) = 0 := fun v => by
-    rw [← Module.End.mul_apply, FormCalculus.dStar_mul_dStar, LinearMap.zero_apply]
+    rw [← mul_apply_eq_comp, FormCalculus.dStar_mul_dStar, LinearMap.zero_apply]
   subst hw
   rw [map_add, map_add, hdd, hss, add_zero, zero_add]
   exact ⟨rfl, rfl⟩

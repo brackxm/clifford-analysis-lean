@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.DerivativeConvergence
-public import ClassicalAnalysis.TaylorPolynomial
+public import ClassicalAnalysis.Calculus.TaylorPolynomial
 public import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 
 /-!

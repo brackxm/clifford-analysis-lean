@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.Gaussian.HarmonicOscillator
-public import ClassicalAnalysis.DiagonalCompact
+public import ClassicalAnalysis.Operator.DiagonalCompact
 public import Mathlib.Analysis.PSeries
 
 /-!
@@ -16,7 +16,7 @@ For the harmonic oscillator `H = −d²/dy² + y²` of `ClassicalAnalysis/Gaussi
 eigenvalues `2k + 1` on the lines `ℝ hₖ`:
 
 * `isCompactOperator_oscillatorResolvent` — **`(H − λ)⁻¹` is compact** for `λ < 1`, since
-  `1/(2k + 1 − λ) → 0` (`ClassicalAnalysis/DiagonalCompact.lean`);
+  `1/(2k + 1 − λ) → 0` (`ClassicalAnalysis/Operator/DiagonalCompact.lean`);
 * `isCompactOperator_oscillatorSemigroup` — **`e^{−tH}` is compact** for `t > 0`;
 * `oscillatorResolvent_hermiteLpR`, `summable_norm_sq_oscillatorResolvent` — `(H − λ)⁻¹ hₖ =
   hₖ/(2k + 1 − λ)`, and `∑ₖ ‖(H − λ)⁻¹ hₖ‖²/‖hₖ‖² < ∞`: **the resolvent is Hilbert–Schmidt**;

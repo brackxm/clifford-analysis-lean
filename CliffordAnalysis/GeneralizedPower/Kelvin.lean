@@ -5,14 +5,14 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.CKInversion
+public import CliffordAnalysis.GeneralizedPower.CKInversion
 public import CliffordAnalysis.CKSmooth.GeneralizedPower
 
 /-!
 # The inversion of the generalized powers
 
 [DSS92, III.2.3, Remarks 2.3.2 (3), pp. 322–323]. The inversion `J f(x) = x̄/|x|^{n+1} f(−x̄/|x|²)`
-is the Kelvin inversion of `FunctionTheory/CKInversion.lean` after the point reflection `x ↦ −x`,
+is the Kelvin inversion of `GeneralizedPower/CKInversion.lean` after the point reflection `x ↦ −x`,
 which keeps monogenicity up to sign (`smoothCKDirac_comp_neg`), so `J` keeps monogenicity and maps
 `{|x₀| < |x|}` to itself. On `x₀ = 0` it sends `|x|^α Pₖ(x)` to `−x |x|^{−n−1−α−2k} Pₖ(x)` and `x
 |x|^β Pₖ(x)` to `|x|^{−n−1−β−2k} Pₖ(x)`, so by the uniqueness of the CK extensions
@@ -82,16 +82,16 @@ theorem neg_ckInversionMap_mem_generalizedPowerDomain {p : ℝ × EuclideanPoint
         axialDomain n generalizedPowerDomain := by
   rw [mem_axialDomain_generalizedPowerDomain] at hp ⊢
   obtain ⟨hs, h1⟩ := hp
-  have hρ : 0 < ckSqNorm p := by unfold ckSqNorm; positivity
-  have h2 : (-ckInversionMap p).2 = (ckSqNorm p)⁻¹ • p.2 := by simp [ckInversionMap, ckConjMap]
-  have hsq : euclideanNormSq (-ckInversionMap p).2 = (ckSqNorm p)⁻¹ ^ 2 * euclideanNormSq p.2 := by
+  have hρ : 0 < ckNormSq p := by unfold ckNormSq; positivity
+  have h2 : (-ckInversionMap p).2 = (ckNormSq p)⁻¹ • p.2 := by simp [ckInversionMap, ckConjMap]
+  have hsq : euclideanNormSq (-ckInversionMap p).2 = (ckNormSq p)⁻¹ ^ 2 * euclideanNormSq p.2 := by
     rw [h2]
     simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
       ← Finset.mul_sum]
-  have hfst : (-ckInversionMap p).1 = -((ckSqNorm p)⁻¹ * p.1) := by
+  have hfst : (-ckInversionMap p).1 = -((ckNormSq p)⁻¹ * p.1) := by
     simp [ckInversionMap, ckConjMap]
   rw [hsq, hfst]
-  have hi : 0 < (ckSqNorm p)⁻¹ ^ 2 := by positivity
+  have hi : 0 < (ckNormSq p)⁻¹ ^ 2 := by positivity
   refine ⟨mul_pos hi hs, ?_⟩
   rw [neg_sq, mul_pow]
   exact mul_lt_mul_of_pos_left h1 hi
@@ -119,7 +119,7 @@ theorem ckCauchyKernel_zero_fst (x : EuclideanPoint n) :
 
 theorem neg_ckInversionMap_zero_fst (x : EuclideanPoint n) :
     -ckInversionMap ((0, x) : ℝ × EuclideanPoint n) = (0, (euclideanNormSq x)⁻¹ • x) := by
-  simp [ckInversionMap, ckConjMap, ckSqNorm]
+  simp [ckInversionMap, ckConjMap, ckNormSq]
 
 /-- The value of `J f` on `x₀ = 0`. -/
 theorem ckReflectedInversion_zero_fst (f : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n)
@@ -129,14 +129,11 @@ theorem ckReflectedInversion_zero_fst (f : ℝ × EuclideanPoint n → Euclidean
   simp only [ckInversion]
   rw [ckCauchyKernel_zero_fst, neg_ckInversionMap_zero_fst]
 
-theorem euclideanNormSq_inv_smul {x : EuclideanPoint n} (hx : 0 < euclideanNormSq x) :
-    euclideanNormSq ((euclideanNormSq x)⁻¹ • x) = (euclideanNormSq x)⁻¹ := by
-  have h : euclideanNormSq ((euclideanNormSq x)⁻¹ • x) =
-      (euclideanNormSq x)⁻¹ ^ 2 * euclideanNormSq x := by
-    simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
-      ← Finset.mul_sum]
-  rw [h]
-  field_simp
+@[deprecated "use `euclideanNormSq_normSq_inv_smul`, which needs no hypothesis"
+  (since := "2026-11-18"), nolint unusedArguments]
+theorem euclideanNormSq_inv_smul {x : EuclideanPoint n} (_hx : 0 < euclideanNormSq x) :
+    euclideanNormSq ((euclideanNormSq x)⁻¹ • x) = (euclideanNormSq x)⁻¹ :=
+  euclideanNormSq_normSq_inv_smul x
 
 /-- **The inversion of the inner generalized powers** [DSS92, III.2.3, Remarks 2.3.2 (3), (2.11),
 pp. 322–323], `n ≥ 2`: on `{|x₀| < |x|}`, `J [CK(|x|^α Pₖ)] = −CK(x |x|^{−n−1−α−2k} Pₖ)`. -/
@@ -175,7 +172,7 @@ theorem eqOn_ckReflectedInversion_innerGeneralizedPower (hn : 2 ≤ n) (α : ℝ
     subst ht
     have hs : 0 < euclideanNormSq x := (mem_axialDomain_generalizedPowerDomain.1 hp).1
     simp only
-    rw [ckReflectedInversion_zero_fst, innerGeneralizedPower_zero_fst, euclideanNormSq_inv_smul hs,
+    rw [ckReflectedInversion_zero_fst, innerGeneralizedPower_zero_fst, euclideanNormSq_normSq_inv_smul,
       cliffordPolynomialRealize_smul_of_mem_homogeneous hhom, neg_mul, neg_neg, smul_mul_smul_comm,
       mul_smul_comm, smul_smul]
     congr 1
@@ -209,7 +206,7 @@ theorem eqOn_ckReflectedInversion_outerGeneralizedPower (hn : 2 ≤ n) (β : ℝ
   subst ht
   have hs : 0 < euclideanNormSq x := (mem_axialDomain_generalizedPowerDomain.1 hp).1
   simp only
-  rw [ckReflectedInversion_zero_fst, outerGeneralizedPower_zero_fst, euclideanNormSq_inv_smul hs,
+  rw [ckReflectedInversion_zero_fst, outerGeneralizedPower_zero_fst, euclideanNormSq_normSq_inv_smul,
     cliffordPolynomialRealize_smul_of_mem_homogeneous hhom, map_smul, smul_mul_smul_comm,
     mul_smul_comm]
   set ρ := euclideanNormSq x

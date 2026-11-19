@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.TubeDivergence
-public import CliffordAnalysis.FunctionTheory.CKPrimitive
+public import CliffordAnalysis.FunctionTheory.CK.CKPrimitive
 public import CliffordAnalysis.CKSmooth.Exponential
 public import CliffordAnalysis.GeneralizedTaylor.LaurentSeriesCK
 
@@ -103,15 +103,15 @@ variable {g f : ℝ × EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 
 theorem contDiffOn_ckTubeField (hg : ContDiffOn ℝ 1 (ckCoordinates g) W)
     (hf : ContDiffOn ℝ 1 (ckCoordinates f) W) :
     ContDiffOn ℝ 1 (ckTubeField g f) (ckTubeChart n ⁻¹' W) := by
-  have hG := hg.comp contDiff_ckTubeChart.contDiffOn fun p hp => hp
-  have hF := hf.comp contDiff_ckTubeChart.contDiffOn fun p hp => hp
+  have hG := hg.comp contDiff_ckTubeChart.contDiffOn (Set.mapsTo_preimage _ _)
+  have hF := hf.comp contDiff_ckTubeChart.contDiffOn (Set.mapsTo_preimage _ _)
   exact (mulFieldBilin n).isBoundedBilinearMap.contDiff.comp_contDiffOn (hG.prodMk hF)
 
 theorem contDiffOn_ckTubeTime (hg : ContDiffOn ℝ 1 (ckCoordinates g) W)
     (hf : ContDiffOn ℝ 1 (ckCoordinates f) W) :
     ContDiffOn ℝ 1 (ckTubeTime g f) (ckTubeChart n ⁻¹' W) := by
-  have hG := hg.comp contDiff_ckTubeChart.contDiffOn fun p hp => hp
-  have hF := hf.comp contDiff_ckTubeChart.contDiffOn fun p hp => hp
+  have hG := hg.comp contDiff_ckTubeChart.contDiffOn (Set.mapsTo_preimage _ _)
+  have hF := hf.comp contDiff_ckTubeChart.contDiffOn (Set.mapsTo_preimage _ _)
   exact ((cliffordMulCoord (n + 1)).contDiff.comp_contDiffOn hG).clm_apply hF
 
 /-- **The field `(g v f, g f)` is divergence free** where `g (∂₀ + D_r) = 0` and

@@ -5,9 +5,10 @@ Authors: Michael Brackx
 -/
 module
 
+public import ClassicalAnalysis.Fourier.OperatorMultiplierL2
 public import ClassicalAnalysis.HalfSpace.FourierExtension
 public import ClassicalAnalysis.HalfSpace.SlicePairing
-public import ClassicalAnalysis.ScaleInvariantHarmonic
+public import ClassicalAnalysis.PotentialTheory.ScaleInvariantHarmonic
 
 /-!
 # The `L²` Paley–Wiener theorem of the upper half space
@@ -123,15 +124,6 @@ theorem integral_inner_eq_integral_inner_fourier (g : 𝓢(𝔼, F)) {w : 𝔼 �
   refine integral_congr_ae ?_
   filter_upwards [g.coeFn_toLp 2, hw.coeFn_toLp] with x h1 h2
   rw [h1, h2]
-
-/-- The Fourier transform commutes with a continuous linear map. -/
-theorem fourier_postcompCLM (L : F →L[ℂ] F) (f : 𝓢(𝔼, F)) (ξ : 𝔼) :
-    𝓕 (f.postcompCLM L) ξ = L (𝓕 f ξ) := by
-  rw [fourier_coe, fourier_coe, Real.fourier_eq, Real.fourier_eq,
-    ← L.integral_comp_comm ((Real.fourierIntegral_convergent_iff ξ).2 f.integrable)]
-  congr 1
-  funext v
-  simp [postcompCLM_apply, Circle.smul_def]
 
 variable {A : Fin n → F →L[ℂ] F} {u : 𝔼 × ℝ → F}
 
@@ -873,5 +865,24 @@ theorem fderiv_halfSpaceExt_system {G : 𝔼 → F} (hG : MemLp G 2)
   · have hi := (A j).integrable_comp (integrable_fderiv_halfSpaceExt_integrand hG hq
       (EuclideanSpace.single j 1) 0)
     simpa [inner_neg_right] using (Real.fourierIntegral_convergent_iff (-q.1)).2 hi
+
+omit [CompleteSpace F] in
+/-- The inverse Fourier transform is additive on integrable functions. -/
+theorem fourierInv_add_of_integrable {f g : 𝔼 → F} (hf : Integrable f) (hg : Integrable g)
+    (x : 𝔼) : 𝓕⁻ (fun ξ => f ξ + g ξ) x = 𝓕⁻ f x + 𝓕⁻ g x := by
+  simp only [Real.fourierInv_eq, smul_add]
+  exact integral_add ((Real.fourierIntegral_convergent_iff (-x)).2 hf |>.congr
+    (ae_of_all _ fun v => by simp [inner_neg_right]))
+    ((Real.fourierIntegral_convergent_iff (-x)).2 hg |>.congr
+      (ae_of_all _ fun v => by simp [inner_neg_right]))
+
+omit [CompleteSpace F] in
+/-- The inverse Fourier transform commutes with finite sums of integrable functions. -/
+theorem fourierInv_sum_of_integrable {κ : Type*} (s : Finset κ) {f : κ → 𝔼 → F}
+    (hf : ∀ i ∈ s, Integrable (f i)) (x : 𝔼) :
+    𝓕⁻ (fun ξ => ∑ i ∈ s, f i ξ) x = ∑ i ∈ s, 𝓕⁻ (f i) x := by
+  simp only [Real.fourierInv_eq, Finset.smul_sum]
+  exact integral_finsetSum _ fun i hi => ((Real.fourierIntegral_convergent_iff (-x)).2 (hf i hi)).congr
+    (ae_of_all _ fun v => by simp [inner_neg_right])
 
 end ClassicalAnalysis

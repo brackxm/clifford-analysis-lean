@@ -81,7 +81,7 @@ theorem eq_of_isMaxOn_of_mean {w : 𝔼 → ℝ} {y : 𝔼} {r : ℝ} (hr : 0 < 
     change (sphereMeasure n).real Set.univ * w y - _ = 0
     rw [hmean, ← mul_assoc, mul_inv_cancel₀ hσ.ne', one_mul, sub_self]
   by_contra hne
-  have hpos := integral_pos_of_integrable_nonneg_nonzero hg (integrable_sphereMeasure_of_continuous hg)
+  have hpos := integral_pos_of_integrable_nonneg_ne_zero hg (integrable_sphereMeasure_of_continuous hg)
     hg0 (x := ζ) (by simp only [g]; exact sub_ne_zero.2 (Ne.symm hne))
   linarith
 

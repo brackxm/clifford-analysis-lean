@@ -41,9 +41,6 @@ namespace CliffordAnalysis
 
 local notation "𝔢" i:max => CliffordAlgebra.ι (euclideanQuadraticForm 3) (standardBasisVector i)
 
-@[deprecated (since := "2026-11-13")] alias quaternionVector := pureQuaternion
-@[deprecated (since := "2026-11-13")] alias quaternionVector_mul_self := pureQuaternion_mul_self
-
 /-- `q ↦ q₀ + q₁e₁ + q₂e₂ + q₃e₃`. -/
 def quaternionLift : Quaternion ℝ →ₗ[ℝ] EuclideanCliffordAlgebra 3 where
   toFun q := algebraMap ℝ _ q.re + ι (euclideanQuadraticForm 3) ![q.imI, q.imJ, q.imK]

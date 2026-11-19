@@ -36,7 +36,7 @@ On `x₀ = 0` the kernel is `(t² + |x|²)^{−a} (t − x) Pₖ(x)`, and the Be
 ρ)^{−a} dt = ρ^{(β+1)/2 − a} σ(β)` (`integral_rpow_mul_sq_add_rpow_neg`; through `(1 + s²)^{−a}` as
 a Gamma integral and the half-line Gaussian, `integral_rpow_mul_one_add_sq_rpow_neg`) gives `Λ(0,
 x)` (`generalizedPowerIntegral_zero_fst`). Off the half line `|(x₀ + t, x)|² ≥ c (1 +
-t)²` uniformly on compact sets (`exists_ckSqNorm_shift_ge`), so the integrand is dominated by `C tᵅ
+t)²` uniformly on compact sets (`exists_ckNormSq_shift_ge`), so the integrand is dominated by `C tᵅ
 (1 + t)^{−(n+2k)}` (`exists_norm_generalizedPowerIntegrand_le`); the truncations `∫_{1/N}^N` are
 Cauchy type integrals (`GeneralizedPower/CauchyTypeIntegral.lean`), monogenic, and converge locally
 uniformly, so Weierstrass' theorem applies. Both sides of the representation are monogenic on the
@@ -197,7 +197,7 @@ theorem generalizedCauchyKernel_apply (k : ℕ) (P : CliffordPolynomial n) (t : 
     (x : EuclideanPoint n) :
     generalizedCauchyKernel k P (t, x) = (t ^ 2 + euclideanNormSq x) ^ (-(((n : ℝ) + 1) / 2 + k)) •
       (t • cliffordPolynomialRealize n P x - ιₙ x * cliffordPolynomialRealize n P x) := by
-  simp only [generalizedCauchyKernel, ckSqNorm, ckParavectorConj, sub_mul,
+  simp only [generalizedCauchyKernel, ckNormSq, ckParavectorConj, sub_mul,
       Algebra.algebraMap_eq_smul_one,
     smul_mul_assoc, one_mul]
   congr 2
@@ -258,22 +258,22 @@ theorem shift_ne_zero_of_notMem_negHalfAxis {p : ℝ × EuclideanPoint n}
   exact hp ⟨h2, by linarith⟩
 
 /-- **Off the half line, `|(x₀ + t, x)|² ≥ c (1 + t)²` uniformly on a compact set.** -/
-theorem exists_ckSqNorm_shift_ge {K : Set (ℝ × EuclideanPoint n)} (hK : IsCompact K)
+theorem exists_ckNormSq_shift_ge {K : Set (ℝ × EuclideanPoint n)} (hK : IsCompact K)
     (hKH : K ⊆ (negHalfAxis n)ᶜ) :
-    ∃ c > 0, ∀ p ∈ K, ∀ t : ℝ, 0 ≤ t → c * (1 + t) ^ 2 ≤ ckSqNorm (p.1 + t, p.2) := by
+    ∃ c > 0, ∀ p ∈ K, ∀ t : ℝ, 0 ≤ t → c * (1 + t) ^ 2 ≤ ckNormSq (p.1 + t, p.2) := by
   obtain ⟨M, hM⟩ := (hK.image continuous_fst).isBounded.exists_norm_le
   have hM' : ∀ p ∈ K, |p.1| ≤ M := fun p hp => by
     simpa [Real.norm_eq_abs] using hM _ ⟨p, hp, rfl⟩
   set T := max (2 * M + 1) 0
   set L := K ×ˢ Icc (0 : ℝ) T
   have hL : IsCompact L := hK.prod isCompact_Icc
-  set φ : (ℝ × EuclideanPoint n) × ℝ → ℝ := fun q => ckSqNorm (q.1.1 + q.2, q.1.2) / (1 + q.2) ^ 2
+  set φ : (ℝ × EuclideanPoint n) × ℝ → ℝ := fun q => ckNormSq (q.1.1 + q.2, q.1.2) / (1 + q.2) ^ 2
   have hφc : ContinuousOn φ L := by
     refine ContinuousOn.div ?_ (by fun_prop) fun q hq => by
       have := hq.2.1; positivity
-    exact (continuous_ckSqNorm.comp (by fun_prop)).continuousOn
+    exact (continuous_ckNormSq.comp (by fun_prop)).continuousOn
   have hφpos : ∀ q ∈ L, 0 < φ q := fun q hq => by
-    have := ckSqNorm_pos (shift_ne_zero_of_notMem_negHalfAxis (hKH hq.1) hq.2.1)
+    have := ckNormSq_pos (shift_ne_zero_of_notMem_negHalfAxis (hKH hq.1) hq.2.1)
     have := hq.2.1
     positivity
   rcases L.eq_empty_or_nonempty with hLe | hLne
@@ -285,7 +285,7 @@ theorem exists_ckSqNorm_shift_ge {K : Set (ℝ × EuclideanPoint n)} (hK : IsCom
     have h1 : (1 + t) / 2 ≤ p.1 + t := by
       have := hM' p hp; have := le_max_left (2 * M + 1) 0; linarith [abs_le.1 (hM' p hp)]
     have h2 := euclideanNormSq_nonneg p.2
-    simp only [ckSqNorm]
+    simp only [ckNormSq]
     nlinarith
   obtain ⟨q₀, hq₀, hmin⟩ := hL.exists_isMinOn hLne hφc
   refine ⟨min (1 / 4) (φ q₀), lt_min (by norm_num) (hφpos q₀ hq₀), fun p hp t ht => ?_⟩
@@ -301,7 +301,9 @@ theorem exists_ckSqNorm_shift_ge {K : Set (ℝ × EuclideanPoint n)} (hK : IsCom
     have h2 := euclideanNormSq_nonneg p.2
     calc min (1 / 4) (φ q₀) * (1 + t) ^ 2 ≤ 1 / 4 * (1 + t) ^ 2 :=
           mul_le_mul_of_nonneg_right (min_le_left _ _) (by positivity)
-      _ ≤ _ := by simp only [ckSqNorm]; nlinarith
+      _ ≤ _ := by simp only [ckNormSq]; nlinarith
+
+@[deprecated (since := "2026-11-18")] alias exists_ckSqNorm_shift_ge := exists_ckNormSq_shift_ge
 
 /-- **The kernel along the half line decays like `(1 + t)^{−(n+2k)}`**, uniformly on a compact set
 off the half line. -/
@@ -310,7 +312,7 @@ theorem exists_norm_generalizedCauchyKernel_shift_le (k : ℕ) (P : CliffordPoly
     ∃ C, ∀ p ∈ K, ∀ t : ℝ, 0 ≤ t →
       ‖ckCoordinates (generalizedCauchyKernel k P) (p.1 + t, p.2)‖ ≤
         C * (1 + t) ^ (-((n : ℝ) + 2 * k)) := by
-  obtain ⟨c, hc, hcK⟩ := exists_ckSqNorm_shift_ge hK hKH
+  obtain ⟨c, hc, hcK⟩ := exists_ckNormSq_shift_ge hK hKH
   have hPc : Continuous fun x => 𝔈 (cliffordPolynomialRealize n P x) :=
     (cliffordPolynomialRealize_smooth P).continuous
   have hι : Continuous fun x : EuclideanPoint n => 𝔈 (ιₙ x) :=
@@ -337,12 +339,12 @@ theorem exists_norm_generalizedCauchyKernel_shift_le (k : ℕ) (P : CliffordPoly
   have hC₂0 : 0 ≤ C₂ := (norm_nonneg _).trans hC₂'
   have hM0 : 0 ≤ M := (abs_nonneg _).trans hM'
   have hcoord : ckCoordinates (generalizedCauchyKernel k P) (p.1 + t, p.2) =
-      ckSqNorm (p.1 + t, p.2) ^ (-a) • ((p.1 + t) • 𝔈 (cliffordPolynomialRealize n P p.2) -
+      ckNormSq (p.1 + t, p.2) ^ (-a) • ((p.1 + t) • 𝔈 (cliffordPolynomialRealize n P p.2) -
         𝔈 (ιₙ p.2 * cliffordPolynomialRealize n P p.2)) := by
     simp only [ckCoordinates]
     rw [generalizedCauchyKernel_apply, map_smul, map_sub, map_smul]
     rfl
-  have hpow : ckSqNorm (p.1 + t, p.2) ^ (-a) ≤ c ^ (-a) * ((1 + t) ^ 2) ^ (-a) := by
+  have hpow : ckNormSq (p.1 + t, p.2) ^ (-a) ≤ c ^ (-a) * ((1 + t) ^ 2) ^ (-a) := by
     rw [← mul_rpow hc.le (by positivity)]
     exact rpow_le_rpow_of_nonpos hD0 hD (by linarith)
   have hpow2 : ((1 + t) ^ 2) ^ (-a) = (1 + t) ^ (-((n : ℝ) + 2 * k)) * (1 + t)⁻¹ := by
@@ -360,9 +362,9 @@ theorem exists_norm_generalizedCauchyKernel_shift_le (k : ℕ) (P : CliffordPoly
         ≤ (M + 1) * (1 + t) * C₁ + C₂ * (1 + t) :=
           add_le_add (mul_le_mul habs hC₁' (norm_nonneg _) (by positivity)) (by nlinarith)
       _ = _ := by ring
-  rw [hcoord, norm_smul, Real.norm_eq_abs, abs_of_nonneg (rpow_nonneg (ckSqNorm_nonneg _) _)]
+  rw [hcoord, norm_smul, Real.norm_eq_abs, abs_of_nonneg (rpow_nonneg (ckNormSq_nonneg _) _)]
   have hpos : 0 < (1 + t) ^ (-((n : ℝ) + 2 * k)) := rpow_pos_of_pos (by linarith) _
-  calc ckSqNorm (p.1 + t, p.2) ^ (-a) * ‖(p.1 + t) • 𝔈 (cliffordPolynomialRealize n P p.2) -
+  calc ckNormSq (p.1 + t, p.2) ^ (-a) * ‖(p.1 + t) • 𝔈 (cliffordPolynomialRealize n P p.2) -
         𝔈 (ιₙ p.2 * cliffordPolynomialRealize n P p.2)‖
       ≤ (c ^ (-a) * ((1 + t) ^ 2) ^ (-a)) * (((M + 1) * C₁ + C₂) * (1 + t)) :=
         mul_le_mul hpow hvec (norm_nonneg _) (by positivity)

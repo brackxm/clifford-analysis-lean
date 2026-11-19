@@ -360,15 +360,15 @@ theorem cliffordLaplaceBeltrami_sphere {c : ℝ} (hc : ∀ k, ∑ i, 𝐞 i * b 
   · rw [cliffordLaplaceBeltrami_of_homogeneous hP.differentiableAt_position_mul
       (fun y t ht => hP.position_mul_homogeneous y t ht), h1, hx]
     simp only [smul_zero, zero_sub, ← neg_smul]
-    try (congr 1; ring)
+    congr 1; ring
   · rw [cliffordLaplaceBeltrami_of_homogeneous hP.differentiableAt_mul_position
       (fun y t ht => hP.mul_position_homogeneous y t ht), h2, hx]
     simp only [smul_zero, zero_sub, ← neg_smul]
-    try (congr 1; ring)
+    congr 1; ring
   · rw [cliffordLaplaceBeltrami_of_homogeneous hP.differentiableAt_position_mul_mul_position
       (fun y t ht => hP.position_mul_mul_position_homogeneous y t ht),
       hP.neg_smoothDirac_smoothDirac_position_mul_mul_position hc x, hx, one_pow, one_smul]
-    try (congr 2; ring)
+    congr 2; ring
 
 end IsCliffordMonogenicHomogeneous
 
@@ -1035,7 +1035,8 @@ theorem vectorInner_vectorOuter_position_homogeneous (t : ℝ) (y : EuclideanPoi
 /-- **[BDKD05, Corollary 3.11 (i)]**: `S_{p+1}^{(s+1)} = −x ∧ P_p/(p − s + m)` is an
 `(s + 1)`-vector valued harmonic homogeneous polynomial of degree `p + 1` with
 `∂^−S_{p+1} = P_p`, `∂^+S_{p+1} = 0` and `∂S_{p+1} = P_p`; `p − s + m ≠ 0`. -/
-theorem corollary_outer (hb : ∀ k, b k ∈ euclideanGrade m s) (hκ : (p : ℝ) - s + m ≠ 0)
+theorem smul_vectorOuter_position_properties (hb : ∀ k, b k ∈ euclideanGrade m s)
+    (hκ : (p : ℝ) - s + m ≠ 0)
     (x : EuclideanPoint m) :
     (fun y => (-((p : ℝ) - s + m)⁻¹) • vectorOuter y (∑ k, P k y • b k)) x ∈
         euclideanGrade m (s + 1) ∧
@@ -1071,10 +1072,12 @@ theorem corollary_outer (hb : ∀ k, b k ∈ euclideanGrade m s) (hκ : (p : ℝ
     rw [show -((p : ℝ) - s + m)⁻¹ * -((p : ℝ) - s + m) = 1 by field_simp, one_smul]
   · rw [ho', ho, smul_zero]
 
+@[deprecated (since := "2026-11-18")] alias corollary_outer := smul_vectorOuter_position_properties
+
 /-- **[BDKD05, Corollary 3.11 (ii)]**: `T_{p+1}^{(s−1)} = −x • P_p/(p + s)` is an
 `(s − 1)`-vector valued harmonic homogeneous polynomial of degree `p + 1` with
 `∂^−T_{p+1} = 0`, `∂^+T_{p+1} = P_p` and `∂T_{p+1} = P_p`; `s ≥ 1`. -/
-theorem corollary_inner (hs : 1 ≤ s) (hb : ∀ k, b k ∈ euclideanGrade m s)
+theorem smul_vectorInner_position_properties (hs : 1 ≤ s) (hb : ∀ k, b k ∈ euclideanGrade m s)
     (x : EuclideanPoint m) :
     (fun y => (-((p : ℝ) + s)⁻¹) • vectorInner y (∑ k, P k y • b k)) x ∈
         euclideanGrade m (s - 1) ∧
@@ -1112,6 +1115,8 @@ theorem corollary_inner (hs : 1 ≤ s) (hb : ∀ k, b k ∈ euclideanGrade m s)
   · rw [hi', hi, smul_zero]
   · rw [ho', ho, smul_smul]
     rw [show -((p : ℝ) + s)⁻¹ * -((p : ℝ) + s) = 1 by field_simp, one_smul]
+
+@[deprecated (since := "2026-11-18")] alias corollary_inner := smul_vectorInner_position_properties
 
 /-- **`r^pP_p(ω) = P_p(x)`** at `x = rω ≠ 0` [BDKD05, p. 7]. -/
 theorem rpow_smul_sphere {x : EuclideanPoint m} (hx : x ≠ 0) :

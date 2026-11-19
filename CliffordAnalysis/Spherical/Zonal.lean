@@ -12,6 +12,7 @@ public import ClassicalAnalysis.Gegenbauer.UniformBound
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 public import Mathlib.Analysis.InnerProductSpace.Dual
+public import ClassicalAnalysis.Calculus.ElementaryAnalysis
 
 /-!
 # Zonal harmonics and the addition theorem
@@ -65,7 +66,7 @@ This file proves its classical properties and identifies it with a Gegenbauer po
   (`(n − 2) dim H_k = (2k + n − 2) C_k^{(n−2)/2}(1)`), the operator `zonalOperator` and the
   uniqueness of its polynomial solutions
   (`eq_C_mul_of_zonalOperator_eq_zero`), and the Laplacian of the axial polynomials
-  `x₀ᵃ (|x|² − x₀²)ᵇ` (`scalarLaplacian_X_pow_mul_axialRadiusSquared_pow`).
+  `x₀ᵃ (|x|² − x₀²)ᵇ` (`scalarLaplacian_X_pow_mul_axialRadiusSq_pow`).
 
 ## The route
 
@@ -503,7 +504,7 @@ theorem zonalOperator_apply (a c : ℝ) (p : ℝ[X]) :
 
 /-- **The zonal operator on `tᵃ (1 − t²)ᵇ`**, `k = a + 2b`, `a = ν − 1`, `c = k(k + ν − 2)`:
 `a(a − 1) tᵃ⁻² (1 − t²)ᵇ + 2b(2b + ν − 3) tᵃ (1 − t²)ᵇ⁻¹`, the Laplacian of
-`x₀ᵃ (|x|² − x₀²)ᵇ` in `ℝ^ν` on the sphere (`scalarLaplacian_X_pow_mul_axialRadiusSquared_pow`). -/
+`x₀ᵃ (|x|² − x₀²)ᵇ` in `ℝ^ν` on the sphere (`scalarLaplacian_X_pow_mul_axialRadiusSq_pow`). -/
 theorem zonalOperator_X_pow_mul (ν : ℝ) (a b : ℕ) :
     zonalOperator (ν - 1) (((a + 2 * b : ℕ) : ℝ) * ((a + 2 * b : ℕ) + ν - 2))
         (X ^ a * (1 - X ^ 2) ^ b) =
@@ -651,14 +652,16 @@ theorem scalarGradientPairing_pow_left (u v : MvPolynomial (Fin n) ℝ) (a : ℕ
   exact Finset.sum_congr rfl fun i _ => by ring
 
 /-- The polynomial `|x|² − x_{i₀}²`, the squared distance to the axis through `e_{i₀}`. -/
-def axialRadiusSquared (i₀ : Fin n) : MvPolynomial (Fin n) ℝ :=
-  scalarRadiusSquared n - X i₀ ^ 2
+def axialRadiusSq (i₀ : Fin n) : MvPolynomial (Fin n) ℝ :=
+  scalarRadiusSq n - X i₀ ^ 2
+
+@[deprecated (since := "2026-11-18")] alias axialRadiusSquared := axialRadiusSq
 
 /-- `∂ᵢ(|x|² − x_{i₀}²) = 2xᵢ − 2x_{i₀} δᵢᵢ₀`. -/
-theorem pderiv_axialRadiusSquared (i₀ i : Fin n) :
-    pderiv i (axialRadiusSquared i₀) = 2 * X i - if i = i₀ then 2 * X i₀ else 0 := by
+theorem pderiv_axialRadiusSq (i₀ i : Fin n) :
+    pderiv i (axialRadiusSq i₀) = 2 * X i - if i = i₀ then 2 * X i₀ else 0 := by
   classical
-  simp only [axialRadiusSquared, scalarRadiusSquared, map_sub, map_sum, pderiv_pow_eq_natCast_mul,
+  simp only [axialRadiusSq, scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, map_sub, map_sum, pderiv_pow_eq_natCast_mul,
     pderiv_X]
   rw [Finset.sum_eq_single i]
   · by_cases h : i = i₀
@@ -667,6 +670,8 @@ theorem pderiv_axialRadiusSquared (i₀ i : Fin n) :
   · intro j _ hj
     simp [Ne.symm hj]
   · simp
+
+@[deprecated (since := "2026-11-18")] alias pderiv_axialRadiusSquared := pderiv_axialRadiusSq
 
 /-- `Γ(x_{i₀}, x_{i₀}) = 1`. -/
 theorem scalarGradientPairing_X_X (i₀ : Fin n) :
@@ -681,15 +686,18 @@ theorem scalarLaplacian_X (i₀ : Fin n) :
 
 /-- `Γ(x_{i₀}, |x|² − x_{i₀}²) = 0`: the axial and the radial-to-the-axis directions are
 orthogonal. -/
-theorem scalarGradientPairing_X_axialRadiusSquared (i₀ : Fin n) :
-    scalarGradientPairing (X i₀) (axialRadiusSquared i₀) = 0 := by
+theorem scalarGradientPairing_X_axialRadiusSq (i₀ : Fin n) :
+    scalarGradientPairing (X i₀) (axialRadiusSq i₀) = 0 := by
   classical
-  simp [scalarGradientPairing, pderiv_X, Pi.single_apply, pderiv_axialRadiusSquared]
+  simp [scalarGradientPairing, pderiv_X, Pi.single_apply, pderiv_axialRadiusSq]
+
+@[deprecated (since := "2026-11-18")]
+alias scalarGradientPairing_X_axialRadiusSquared := scalarGradientPairing_X_axialRadiusSq
 
 /-- `Γ(W, W) = 4W` for `W = |x|² − x_{i₀}²`. -/
-theorem scalarGradientPairing_axialRadiusSquared (i₀ : Fin n) :
-    scalarGradientPairing (axialRadiusSquared i₀) (axialRadiusSquared i₀) =
-      4 * axialRadiusSquared i₀ := by
+theorem scalarGradientPairing_axialRadiusSq (i₀ : Fin n) :
+    scalarGradientPairing (axialRadiusSq i₀) (axialRadiusSq i₀) =
+      4 * axialRadiusSq i₀ := by
   classical
   have h : ∀ i, (2 * X i - if i = i₀ then 2 * X i₀ else 0) *
       (2 * X i - if i = i₀ then 2 * X i₀ else 0) =
@@ -699,17 +707,20 @@ theorem scalarGradientPairing_axialRadiusSquared (i₀ : Fin n) :
     · subst h; ring
     · ring
   rw [scalarGradientPairing]
-  simp only [pderiv_axialRadiusSquared, h]
+  simp only [pderiv_axialRadiusSq, h]
   rw [Finset.sum_sub_distrib, Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ _),
-    ← Finset.mul_sum, axialRadiusSquared, scalarRadiusSquared]
+    ← Finset.mul_sum, axialRadiusSq, scalarRadiusSq, ClassicalAnalysis.polyRadiusSq]
   ring
 
+@[deprecated (since := "2026-11-18")]
+alias scalarGradientPairing_axialRadiusSquared := scalarGradientPairing_axialRadiusSq
+
 /-- `Δ(|x|² − x_{i₀}²) = 2(n − 1)`. -/
-theorem scalarLaplacian_axialRadiusSquared (i₀ : Fin n) :
-    scalarLaplacian (axialRadiusSquared i₀) = 2 * ((n : MvPolynomial (Fin n) ℝ) - 1) := by
+theorem scalarLaplacian_axialRadiusSq (i₀ : Fin n) :
+    scalarLaplacian (axialRadiusSq i₀) = 2 * ((n : MvPolynomial (Fin n) ℝ) - 1) := by
   classical
   rw [scalarLaplacian_apply]
-  simp only [pderiv_axialRadiusSquared]
+  simp only [pderiv_axialRadiusSq]
   have h2 : ∀ i, pderiv i (2 : MvPolynomial (Fin n) ℝ) = 0 := fun i => by
     rw [← map_ofNat C 2]
     exact pderiv_C
@@ -723,19 +734,22 @@ theorem scalarLaplacian_axialRadiusSquared (i₀ : Fin n) :
     Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   ring
 
+@[deprecated (since := "2026-11-18")]
+alias scalarLaplacian_axialRadiusSquared := scalarLaplacian_axialRadiusSq
+
 /-- **The Laplacian of `x_{i₀}ᵃ (|x|² − x_{i₀}²)ᵇ`**:
 `Δ(x_{i₀}ᵃ Wᵇ) = a(a − 1) x_{i₀}ᵃ⁻² Wᵇ + 2b(2b + n − 3) x_{i₀}ᵃ Wᵇ⁻¹`, `W = |x|² − x_{i₀}²`. -/
-theorem scalarLaplacian_X_pow_mul_axialRadiusSquared_pow (i₀ : Fin n) (a b : ℕ) :
-    scalarLaplacian (X i₀ ^ a * axialRadiusSquared i₀ ^ b) =
+theorem scalarLaplacian_X_pow_mul_axialRadiusSq_pow (i₀ : Fin n) (a b : ℕ) :
+    scalarLaplacian (X i₀ ^ a * axialRadiusSq i₀ ^ b) =
       (a : MvPolynomial (Fin n) ℝ) * ((a : MvPolynomial (Fin n) ℝ) - 1) * X i₀ ^ (a - 2) *
-          axialRadiusSquared i₀ ^ b +
+          axialRadiusSq i₀ ^ b +
         2 * (b : MvPolynomial (Fin n) ℝ) *
           (2 * (b : MvPolynomial (Fin n) ℝ) + (n : MvPolynomial (Fin n) ℝ) - 3) * X i₀ ^ a *
-          axialRadiusSquared i₀ ^ (b - 1) := by
+          axialRadiusSq i₀ ^ (b - 1) := by
   rw [scalarLaplacian_mul, scalarLaplacian_pow, scalarLaplacian_pow, scalarGradientPairing_pow_left,
     scalarGradientPairing_pow_right, scalarGradientPairing_X_X, scalarLaplacian_X,
-    scalarGradientPairing_X_axialRadiusSquared, scalarGradientPairing_axialRadiusSquared,
-    scalarLaplacian_axialRadiusSquared]
+    scalarGradientPairing_X_axialRadiusSq, scalarGradientPairing_axialRadiusSq,
+    scalarLaplacian_axialRadiusSq]
   have ha : (a : MvPolynomial (Fin n) ℝ) * ((a - 1 : ℕ) : MvPolynomial (Fin n) ℝ) =
       (a : MvPolynomial (Fin n) ℝ) * ((a : MvPolynomial (Fin n) ℝ) - 1) := by
     rcases a with _ | a
@@ -751,6 +765,10 @@ theorem scalarLaplacian_X_pow_mul_axialRadiusSquared_pow (i₀ : Fin n) (a b : �
   · rw [show b + 2 - 1 = b + 1 by omega, show b + 2 - 2 = b by omega]
     push_cast
     ring
+
+@[deprecated (since := "2026-11-18")]
+alias scalarLaplacian_X_pow_mul_axialRadiusSquared_pow :=
+  scalarLaplacian_X_pow_mul_axialRadiusSq_pow
 
 end Axial
 
@@ -857,7 +875,7 @@ monomials with `m₁` even. -/
 def axialPart (hn : 2 ≤ n) (p : MvPolynomial (Fin n) ℝ) : MvPolynomial (Fin n) ℝ :=
   ∑ m ∈ (planeRestriction hn p).support, if Even (m 1) then
     MvPolynomial.C ((planeRestriction hn p).coeff m) * MvPolynomial.X ⟨0, by omega⟩ ^ (m 0) *
-      axialRadiusSquared ⟨0, by omega⟩ ^ (m 1 / 2) else 0
+      axialRadiusSq ⟨0, by omega⟩ ^ (m 1 / 2) else 0
 
 /-- `(sʲ + (−s)ʲ) / 2 = (s²)^{j/2}` for even `j`, and `0` for odd `j`. -/
 theorem pow_add_neg_pow_div_two (s : ℝ) (j : ℕ) :
@@ -905,7 +923,7 @@ theorem eval_axialPart (hn : 2 ≤ n) (p : MvPolynomial (Fin n) ℝ) {x : Fin n 
   rw [axialPart, planeProfile, map_sum, Polynomial.eval_finsetSum]
   refine Finset.sum_congr rfl fun m _ => ?_
   split_ifs
-  · simp [axialRadiusSquared, scalarRadiusSquared, hx]
+  · simp [axialRadiusSq, scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, hx]
   · simp
 
 /-- The axial part of a homogeneous polynomial is homogeneous of the same degree. -/
@@ -914,8 +932,9 @@ theorem isHomogeneous_axialPart (hn : 2 ≤ n) {p : MvPolynomial (Fin n) ℝ} {k
   refine MvPolynomial.IsHomogeneous.sum _ _ _ fun m hm => ?_
   split_ifs with he
   · have hk := add_eq_of_mem_support_of_isHomogeneous (isHomogeneous_planeRestriction hn hp) hm
-    have hW : (axialRadiusSquared (⟨0, by omega⟩ : Fin n)).IsHomogeneous 2 :=
-      (scalarRadiusSquared_isHomogeneous n).sub (MvPolynomial.isHomogeneous_X_pow _ 2)
+    have hW : (axialRadiusSq (⟨0, by omega⟩ : Fin n)).IsHomogeneous 2 :=
+      (ClassicalAnalysis.isHomogeneous_polyRadiusSq (𝕜 := ℝ) (n := n)).sub
+        (MvPolynomial.isHomogeneous_X_pow _ 2)
     have h := ((MvPolynomial.isHomogeneous_C (Fin n) ((planeRestriction hn p).coeff m)).mul
       (MvPolynomial.isHomogeneous_X_pow (⟨0, by omega⟩ : Fin n) (m 0))).mul (hW.pow (m 1 / 2))
     have e : 0 + m 0 + 2 * (m 1 / 2) = k := by
@@ -940,13 +959,16 @@ theorem natDegree_planeProfile_le (hn : 2 ≤ n) {p : MvPolynomial (Fin n) ℝ} 
   · simp
 
 /-- `|x|² − x₀²` at `t e₀ + s e₁` is `s²`. -/
-theorem eval_axialRadiusSquared_planePoint (hn : 2 ≤ n) (t s : ℝ) :
+theorem eval_axialRadiusSq_planePoint (hn : 2 ≤ n) (t s : ℝ) :
     MvPolynomial.eval (euclideanSpaceEquiv n (planePoint hn t s))
-      (axialRadiusSquared (⟨0, by omega⟩ : Fin n)) = s ^ 2 := by
+      (axialRadiusSq (⟨0, by omega⟩ : Fin n)) = s ^ 2 := by
   have h := sum_sq_planePoint hn t s
-  simp only [axialRadiusSquared, scalarRadiusSquared, map_sub, map_sum, map_pow,
+  simp only [axialRadiusSq, scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, map_sub, map_sum, map_pow,
     MvPolynomial.eval_X, euclideanSpaceEquiv_apply_coord, planePoint_apply_zero, h]
   ring
+
+@[deprecated (since := "2026-11-18")]
+alias eval_axialRadiusSquared_planePoint := eval_axialRadiusSq_planePoint
 
 /-- **The Laplacian of the axial part along the great circle**: at `t e₀ + s e₁` with
 `s² = 1 − t²`, `Δ(axial part of p)` is the zonal operator
@@ -965,9 +987,9 @@ theorem eval_scalarLaplacian_axialPart (hn : 2 ≤ n) {p : MvPolynomial (Fin n) 
       omega
     set c := (planeRestriction hn p).coeff m
     have e1 : scalarLaplacian (MvPolynomial.C c * MvPolynomial.X (⟨0, by omega⟩ : Fin n) ^ (m 0) *
-        axialRadiusSquared (⟨0, by omega⟩ : Fin n) ^ (m 1 / 2)) =
+        axialRadiusSq (⟨0, by omega⟩ : Fin n) ^ (m 1 / 2)) =
         c • scalarLaplacian (MvPolynomial.X (⟨0, by omega⟩ : Fin n) ^ (m 0) *
-          axialRadiusSquared (⟨0, by omega⟩ : Fin n) ^ (m 1 / 2)) := by
+          axialRadiusSq (⟨0, by omega⟩ : Fin n) ^ (m 1 / 2)) := by
       rw [mul_assoc, MvPolynomial.C_mul', map_smul]
     have e2 : zonalOperator ((n : ℝ) - 1) ((k : ℝ) * (k + n - 2))
         (Polynomial.C c * Polynomial.X ^ (m 0) * (1 - Polynomial.X ^ 2) ^ (m 1 / 2)) =
@@ -975,9 +997,9 @@ theorem eval_scalarLaplacian_axialPart (hn : 2 ≤ n) {p : MvPolynomial (Fin n) 
           (Polynomial.X ^ (m 0) * (1 - Polynomial.X ^ 2) ^ (m 1 / 2)) := by
       rw [mul_assoc, ← Polynomial.smul_eq_C_mul, map_smul]
     rw [e1, e2, MvPolynomial.smul_eval, Polynomial.eval_smul,
-      scalarLaplacian_X_pow_mul_axialRadiusSquared_pow, ← hab, zonalOperator_X_pow_mul]
+      scalarLaplacian_X_pow_mul_axialRadiusSq_pow, ← hab, zonalOperator_X_pow_mul]
     simp only [map_add, map_mul, map_sub, map_pow, map_natCast, map_ofNat, MvPolynomial.eval_X,
-      euclideanSpaceEquiv_apply_coord, planePoint_apply_zero, eval_axialRadiusSquared_planePoint,
+      euclideanSpaceEquiv_apply_coord, planePoint_apply_zero, eval_axialRadiusSq_planePoint,
       h, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow,
       Polynomial.eval_X, Polynomial.eval_sub, Polynomial.eval_one, smul_eq_mul, map_one,
       Polynomial.eval_natCast, Polynomial.eval_ofNat]

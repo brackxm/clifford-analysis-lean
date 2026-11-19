@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.SphereIntegralRadialCoordTaylor
-public import ClassicalAnalysis.MonomialPseudofunction
+public import ClassicalAnalysis.DistributionTheory.MonomialPseudofunction
 
 /-!
 # Weighted spherical means and their finite parts
@@ -20,7 +20,7 @@ mean is a real combination of
 for a real weight `w` on `ℝ^m`, read on the sphere (`sphereIntegralRadialWeight`; `w = 1` is
 `sphereIntegralRadial`, `w = xⱼ` is `sphereIntegralRadialCoord`), and the distributions of
 [BDS04, §9] apply `Fp r₊^ν` to `rᵉ M_w[φ]` (`weightedFinitePart`, with the finite part of
-`ClassicalAnalysis/MonomialPseudofunction.lean`, defined for every real `ν`). Here `φ` is smooth with
+`ClassicalAnalysis/DistributionTheory/MonomialPseudofunction.lean`, defined for every real `ν`). Here `φ` is smooth with
 compact support:
 
 * `contDiff_sphereIntegralRadialWeight`, `hasCompactSupport_sphereIntegralRadialWeight` — `M_w[φ]`
@@ -253,7 +253,7 @@ theorem sphereIntegralRadialWeight_coordDeriv (hm : 0 < m) (hφ : ContDiff ℝ �
 /-! ## The finite parts -/
 
 variable (m) in
-/-- **`⟨Fp r₊^ν, rᵉ M_w[φ]⟩`**, the finite part of `ClassicalAnalysis/MonomialPseudofunction.lean`
+/-- **`⟨Fp r₊^ν, rᵉ M_w[φ]⟩`**, the finite part of `ClassicalAnalysis/DistributionTheory/MonomialPseudofunction.lean`
 applied to the weighted spherical mean, for every real `ν`. -/
 def weightedFinitePart (e : ℕ) (ν : ℝ) (w φ : EuclideanPoint m → ℝ) : ℝ :=
   finitePartPow ν (fun r => r ^ e * sphereIntegralRadialWeight m w φ r)

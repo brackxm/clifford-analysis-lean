@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.QuaternionInfinityExamples
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionInfinityExamples
 
 /-!
 # [Bra78]: The behaviour at infinity of (k)-monogenic functions of a quaternion variable
@@ -17,10 +17,10 @@ The paper's numbered results, each stated as the paper states it and proved by o
 of the library.  The setting is [Bra76a]'s: `f : ℝ⁴ → ℍ`, `D = ∂₀ + i∂₁ + j∂₂ + k∂₃` on the left
 (`quaternionDirac`), `f` left-`(k)`-monogenic in `Ω` when `f ∈ C_k(Ω)` and `Dᵏf = 0` there.
 Theorems 1.1 and 1.2 recall [Bra76a, Theorem 4.1] and [Bra76b, Theorem 3.1]. The library proves
-§2 in `FunctionTheory/QuaternionInfinity.lean` and `FunctionTheory/QuaternionInfinityLaurent.lean`,
+§2 in `FunctionTheory/Quaternion/QuaternionInfinity.lean` and `FunctionTheory/Quaternion/QuaternionInfinityLaurent.lean`,
 through Liouville's theorem for polyharmonic functions of polynomial growth
-(`Harmonic/PolyharmonicLiouville.lean`), §§3–4 in `FunctionTheory/QuaternionInfinityPoles.lean`
-and §5 in `FunctionTheory/QuaternionInfinityExamples.lean`.
+(`Harmonic/PolyharmonicLiouville.lean`), §§3–4 in `FunctionTheory/Quaternion/QuaternionInfinityPoles.lean`
+and §5 in `FunctionTheory/Quaternion/QuaternionInfinityExamples.lean`.
 
 Where the formal statement departs from the paper:
 
@@ -39,7 +39,7 @@ Where the formal statement departs from the paper:
   `m ≤ n + 2`, and `n ≥ k − 3` with `m ≤ k − 1`) are one sum over `m < min(k, n + 3)`. The paper's
   proof divides the coefficient integrals by `u₀ᵐ`, which is not integrable on the sphere; the
   library proves the theorem by Liouville's theorem for polyharmonic functions along rays
-  (`quaternion_infinity_core`);
+  (`quaternionDirac_iterate_entire_eq_const_of_tendsto`);
 * in Theorem 2.2 `f` left-`(k)`-monogenic in `ℝ⁴ ∪ {∞}` is: left-`(k)`-monogenic in `ℝ⁴` and at
   `∞`, with some value `c`, and "reduces to a constant" is `f = c`; `k > 0`;
 * in Theorem 2.3 the series is written as in Theorem 2.1 with arbitrary coefficients
@@ -108,7 +108,7 @@ theorem theorem_1_2 {k : ℕ} (hk : 0 < k) {r R r₁ R₁ : ℝ} (hr : 0 < r) (h
     (hx : x ∈ euclideanAnnulus 0 ((Real.sqrt 2 + 1) * r₁) ((Real.sqrt 2 - 1) * R₁)) :
     HasSum (fun n => ∑ m ∈ Finset.range (min k (n + 1)), ∑ s : Fin (n - m) → Fin 3,
       (x 0 ^ m / m.factorial * ((n - m).factorial : ℝ)⁻¹) •
-        (fueterProduct s x * quaternionIterPartial (Fin.succ ∘ s) (quaternionDirac^[m] fun y =>
+        (fueterProduct s x * quaternionPartialWord (Fin.succ ∘ s) (quaternionDirac^[m] fun y =>
           ∑ j ∈ Finset.range k, (-1 : ℝ) ^ j • quaternionBallFlux 0 R₁
             (fun u => quaternionKernel (j + 1) (u - y)) (quaternionDirac^[j] f)) 0 -
         quaternionOuterFunction s x * quaternionBallFlux 0 r₁ (fueterProduct s) fun u =>

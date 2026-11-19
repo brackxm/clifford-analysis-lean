@@ -7,7 +7,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.PositionPowerDirac
-public import ClassicalAnalysis.Auxiliary
+public import ClassicalAnalysis.Algebra.FiniteSums
+public import Mathlib.Tactic.LinearCombination
 
 /-!
 # Clifford–Hermite polynomials
@@ -165,9 +166,6 @@ theorem hermiteCoeff_succ_succ_mul (n k p i : ℕ) :
   push_cast at hc
   linear_combination (-2 * ∏ l ∈ Ico (i + 1) (p + 1), hermiteFactor n k l) * hc
 
-@[deprecated (since := "2026-11-13")]
-alias ascPochhammer_eval_eq_prod_range := ClassicalAnalysis.ascPochhammer_eval_eq_prod_range
-
 /-- **The coefficients as Pochhammer symbols**:
 `c_k(p, i) = 2^{p−i} C(p, i) (n/2 + k + i)_{p−i}`.  This is the form in which the coefficients
 of `2^p (n/2 + k)_p ₁F₁(−p; n/2 + k; −x²/2)` come out, since
@@ -206,7 +204,7 @@ theorem cliffordHermite_zero (f : CliffordPolynomial n) : cliffordHermite 0 f = 
 theorem cliffordHermite_succ (s : ℕ) (f : CliffordPolynomial n) :
     cliffordHermite (s + 1) f =
       polynomialPosition (cliffordHermite s f) - polynomialDirac (cliffordHermite s f) := by
-  rw [cliffordHermite, pow_succ', Module.End.mul_apply, cliffordHermiteStep_apply]
+  rw [cliffordHermite, pow_succ', mul_apply_eq_comp, cliffordHermiteStep_apply]
   rfl
 
 section Monogenic
@@ -430,7 +428,7 @@ theorem polynomialPositionLinearMap_pow_apply (j : ℕ) (f : CliffordPolynomial 
   induction j with
   | zero => simp
   | succ j ih =>
-      rw [pow_succ', Module.End.mul_apply, ih, polynomialPositionPower_succ]
+      rw [pow_succ', mul_apply_eq_comp, ih, polynomialPositionPower_succ]
       rfl
 
 /-- `h(x) f = ∑ⱼ hⱼ x^j f` for `h = ∑ᵢ cᵢ t^{eᵢ}`. -/
@@ -440,7 +438,7 @@ theorem aeval_polynomialPosition_sum (s : Finset ℕ) (c : ℕ → ℝ) (e : ℕ
         (∑ i ∈ s, Polynomial.C (c i) * Polynomial.X ^ e i) f =
       ∑ i ∈ s, c i • polynomialPositionPower (e i) f := by
   simp only [map_sum, LinearMap.sum_apply, map_mul, Polynomial.aeval_C, map_pow,
-    Polynomial.aeval_X, Module.End.mul_apply, polynomialPositionLinearMap_pow_apply,
+    Polynomial.aeval_X, mul_apply_eq_comp, polynomialPositionLinearMap_pow_apply,
     Module.algebraMap_end_apply]
 
 section Monogenic

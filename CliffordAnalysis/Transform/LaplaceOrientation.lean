@@ -70,8 +70,7 @@ local notation "𝔢 " k:max => CliffordAlgebra.ι (euclideanQuadraticForm n) (s
 abbrev reflectBefore (j : Fin n) (t : EuclideanPoint n) : EuclideanPoint n :=
   coordReflect (Finset.univ.filter (· < j)) t
 
-/-- `|t| = (∑ tᵢ²)^{1/2}`. -/
-abbrev euclideanAbs (t : EuclideanPoint n) : ℝ := √(∑ i, t i ^ 2)
+@[deprecated (since := "2026-11-18")] alias euclideanAbs := euclideanNorm
 
 theorem reflectBefore_apply_self (j : Fin n) (t : EuclideanPoint n) :
     reflectBefore j t j = t j := by
@@ -86,26 +85,18 @@ theorem sum_sq_reflectBefore (j : Fin n) (t : EuclideanPoint n) :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [reflectBefore_apply]; split_ifs <;> ring
 
-theorem euclideanAbs_reflectBefore (j : Fin n) (t : EuclideanPoint n) :
-    euclideanAbs (reflectBefore j t) = euclideanAbs t := by
-  simp only [euclideanAbs, sum_sq_reflectBefore]
+theorem euclideanNorm_reflectBefore (j : Fin n) (t : EuclideanPoint n) :
+    euclideanNorm (reflectBefore j t) = euclideanNorm t := by
+  simp only [euclideanNorm, euclideanNormSq, sum_sq_reflectBefore]
 
-theorem euclideanAbs_ne_zero {t : EuclideanPoint n} (ht : t ≠ 0) : euclideanAbs t ≠ 0 := by
-  obtain ⟨i, hi⟩ := Function.ne_iff.1 ht
-  have : 0 < ∑ i, t i ^ 2 :=
-    lt_of_lt_of_le (lt_of_le_of_ne (sq_nonneg _) (Ne.symm (pow_ne_zero 2 hi)))
-      (Finset.single_le_sum (fun j _ => sq_nonneg (t j)) (Finset.mem_univ i))
-  exact (Real.sqrt_pos.2 this).ne'
+@[deprecated (since := "2026-11-18")] alias euclideanAbs_reflectBefore :=
+  euclideanNorm_reflectBefore
 
-theorem euclideanAbs_sq (t : EuclideanPoint n) : euclideanAbs t ^ 2 = ∑ i, t i ^ 2 :=
-  Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg (t i))
+@[deprecated (since := "2026-11-18")] alias euclideanAbs_ne_zero := euclideanNorm_ne_zero
 
-/-- The sup norm of `ℝⁿ` is at most the Euclidean one. -/
-theorem norm_le_euclideanAbs (t : EuclideanPoint n) : ‖t‖ ≤ euclideanAbs t :=
-  (pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg _)).2 fun s => by
-    rw [Real.norm_eq_abs, ← Real.sqrt_sq_eq_abs]
-    exact Real.sqrt_le_sqrt (Finset.single_le_sum (f := fun s => t s ^ 2)
-      (fun _ _ => sq_nonneg _) (Finset.mem_univ s))
+@[deprecated (since := "2026-11-18")] alias euclideanAbs_sq := sq_euclideanNorm
+
+@[deprecated (since := "2026-11-18")] alias norm_le_euclideanAbs := norm_le_euclideanNorm
 
 /-! ## The orientation operator -/
 
@@ -115,7 +106,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
 /-- **The orientation operator** `Ωφ(t) = |t|⁻¹ ∑ⱼ tⱼ φ(S₁ ⋯ Sⱼ₋₁ t)` [BDS82, 31.16, p. 263]. -/
 def orientationOp (u : EuclideanPoint n → V) (t : EuclideanPoint n) : V :=
-  (euclideanAbs t)⁻¹ • ∑ j, t j • u (reflectBefore j t)
+  (euclideanNorm t)⁻¹ • ∑ j, t j • u (reflectBefore j t)
 
 theorem orientationOp_add (u v : EuclideanPoint n → V) :
     orientationOp (u + v) = orientationOp u + orientationOp v := by
@@ -143,12 +134,12 @@ theorem reflectBefore_reflectBefore_self (j : Fin n) (t : EuclideanPoint n) :
 `(j, i)` cancel and the diagonal gives `|t|² φ(t)`. -/
 theorem orientationOp_orientationOp (u : EuclideanPoint n → V) {t : EuclideanPoint n}
     (ht : t ≠ 0) : orientationOp (orientationOp u) t = u t := by
-  have hr := euclideanAbs_ne_zero ht
+  have hr := euclideanNorm_ne_zero ht
   set a : Fin n → Fin n → V := fun j i =>
     (t j * reflectBefore j t i) • u (reflectBefore i (reflectBefore j t)) with ha
-  have hexp : orientationOp (orientationOp u) t = ((euclideanAbs t)⁻¹ * (euclideanAbs t)⁻¹) •
+  have hexp : orientationOp (orientationOp u) t = ((euclideanNorm t)⁻¹ * (euclideanNorm t)⁻¹) •
       ∑ j, ∑ i, a j i := by
-    simp only [orientationOp, euclideanAbs_reflectBefore, Finset.smul_sum, smul_smul, a]
+    simp only [orientationOp, euclideanNorm_reflectBefore, Finset.smul_sum, smul_smul, a]
     refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => ?_
     congr 1
     ring
@@ -176,9 +167,8 @@ theorem orientationOp_orientationOp (u : EuclideanPoint n → V) {t : EuclideanP
     simp only [smul_smul] at this
     rwa [show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_smul,
       show (1 / 2 : ℝ) * (2 * ∑ i, t i ^ 2) = ∑ i, t i ^ 2 by ring] at this
-  rw [hexp, hS, smul_smul, ← euclideanAbs_sq, ← mul_inv, ← pow_two,
-    inv_mul_cancel₀ (pow_ne_zero 2 hr),
-    one_smul]
+  rw [hexp, hS, smul_smul, show ∑ i, t i ^ 2 = euclideanNorm t ^ 2 from (sq_euclideanNorm t).symm,
+    ← mul_inv, ← pow_two, inv_mul_cancel₀ (pow_ne_zero 2 hr), one_smul]
 
 /-- **The orientation projections** `P₊φ = ½(φ − Ωφ)`, `P₋φ = ½(φ + Ωφ)` [BDS82, 31.16, p. 263]. -/
 def orientationUpper (u : EuclideanPoint n → V) : EuclideanPoint n → V :=
@@ -245,7 +235,7 @@ theorem orientationLower_one {V : Type*} [AddCommGroup V] [Module ℝ V] (u : Eu
   have hR : reflectBefore 0 t = t := by
     funext i; rw [Subsingleton.elim i 0, reflectBefore_apply_self]
   have hΩ : orientationOp u t = ((|t 0|)⁻¹ * t 0) • u t := by
-    simp only [orientationOp, euclideanAbs, Fin.sum_univ_one, hR, Real.sqrt_sq_eq_abs, smul_smul]
+    simp only [orientationOp, euclideanNorm, euclideanNormSq, Fin.sum_univ_one, hR, Real.sqrt_sq_eq_abs, smul_smul]
   simp only [orientationLower, Pi.smul_apply, Pi.add_apply, hΩ]
   split_ifs with h
   · rw [abs_of_pos h, inv_mul_cancel₀ ht0, one_smul]; module
@@ -282,24 +272,26 @@ theorem smoothDirac_cliffordExpBoundary (t x : EuclideanPoint n) :
 
 /-- **The upper kernel** `E₂(t, x) = e^{−|t| x₀} P₊K(t, x)`: `B = ½(K + D K/|t|) = ½(K − ΩK)`. -/
 theorem cliffordExpUpper_eq (t : EuclideanPoint n) (p : ℝ × EuclideanPoint n) :
-    cliffordExpUpper t p = Real.exp (-(euclideanAbs t * p.1)) •
+    cliffordExpUpper t p = Real.exp (-(euclideanNorm t * p.1)) •
       orientationUpper (fun s => cliffordExpBoundary s p.2) t := by
   rw [cliffordExpUpper, orientationUpper, Pi.smul_apply, Pi.sub_apply, orientationOp,
     smoothDirac_cliffordExpBoundary, smul_neg, sub_eq_add_neg]
+  rfl
 
 /-- **The lower kernel** `E₁(t, x) = −e^{|t| x₀} P₋K(t, x)`. -/
 theorem cliffordExpLower_eq (t : EuclideanPoint n) (p : ℝ × EuclideanPoint n) :
-    cliffordExpLower t p = -(Real.exp (euclideanAbs t * p.1) •
+    cliffordExpLower t p = -(Real.exp (euclideanNorm t * p.1) •
       orientationLower (fun s => cliffordExpBoundary s p.2) t) := by
   rw [cliffordExpLower, orientationLower, Pi.smul_apply, Pi.add_apply, orientationOp,
     smoothDirac_cliffordExpBoundary, smul_neg, sub_neg_eq_add, neg_smul, smul_neg]
+  rfl
 
 /-- `Ω` commutes with radial factors. -/
 theorem orientationOp_radial_smul {V : Type*} [AddCommGroup V] [Module ℝ V] (c : ℝ → ℝ)
     (g : EuclideanPoint n → V) (t : EuclideanPoint n) :
-    orientationOp (fun s => c (euclideanAbs s) • g s) t =
-      c (euclideanAbs t) • orientationOp g t := by
-  simp only [orientationOp, euclideanAbs_reflectBefore, Finset.smul_sum, smul_comm (c _)]
+    orientationOp (fun s => c (euclideanNorm s) • g s) t =
+      c (euclideanNorm t) • orientationOp g t := by
+  simp only [orientationOp, euclideanNorm_reflectBefore, Finset.smul_sum, smul_comm (c _)]
 
 /-- **`ΩE₂ = −E₂`** off the origin. -/
 theorem orientationOp_cliffordExpUpper (p : ℝ × EuclideanPoint n) {t : EuclideanPoint n}
@@ -371,10 +363,13 @@ theorem integrable_of_continuousOn_ne_zero {W : Type*} [NormedAddCommGroup W]
   (continuous_of_continuousOn_ne_zero hf hK.isClosed h0 hz).integrable_of_hasCompactSupport
     (HasCompactSupport.intro hK hz)
 
-theorem continuousOn_euclideanAbs_inv :
-    ContinuousOn (fun t : EuclideanPoint n => (euclideanAbs t)⁻¹) {t | t ≠ 0} := by
-  refine ContinuousOn.inv₀ ?_ fun t ht => euclideanAbs_ne_zero ht
+theorem continuousOn_euclideanNorm_inv :
+    ContinuousOn (fun t : EuclideanPoint n => (euclideanNorm t)⁻¹) {t | t ≠ 0} := by
+  refine ContinuousOn.inv₀ ?_ fun t ht => euclideanNorm_ne_zero ht
   exact (Real.continuous_sqrt.comp (by fun_prop)).continuousOn
+
+@[deprecated (since := "2026-11-18")] alias continuousOn_euclideanAbs_inv :=
+  continuousOn_euclideanNorm_inv
 
 theorem reflectBefore_ne_zero {j : Fin n} {t : EuclideanPoint n} (ht : t ≠ 0) :
     reflectBefore j t ≠ 0 := fun h => ht (by
@@ -386,15 +381,15 @@ theorem integral_orientationOp_comm_of_integrable_terms
     {G : EuclideanPoint n → EuclideanCliffordAlgebra n}
     {v : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hl : ∀ j : Fin n, Integrable fun t =>
-      ((euclideanAbs t)⁻¹ * t j) • 𝕄 (𝔈 (G t)) (v (reflectBefore j t)))
+      ((euclideanNorm t)⁻¹ * t j) • 𝕄 (𝔈 (G t)) (v (reflectBefore j t)))
     (hr : ∀ j : Fin n, Integrable fun t =>
-      ((euclideanAbs t)⁻¹ * t j) • 𝕄 (𝔈 (G (reflectBefore j t))) (v t)) :
+      ((euclideanNorm t)⁻¹ * t j) • 𝕄 (𝔈 (G (reflectBefore j t))) (v t)) :
     ∫ t, 𝕄 (𝔈 (G t)) (orientationOp v t) = ∫ t, 𝕄 (𝔈 (orientationOp G t)) (v t) := by
   have hL : ∀ t, 𝕄 (𝔈 (G t)) (orientationOp v t) =
-      ∑ j, ((euclideanAbs t)⁻¹ * t j) • 𝕄 (𝔈 (G t)) (v (reflectBefore j t)) := fun t => by
+      ∑ j, ((euclideanNorm t)⁻¹ * t j) • 𝕄 (𝔈 (G t)) (v (reflectBefore j t)) := fun t => by
     simp only [orientationOp, map_smul, map_sum, Finset.smul_sum, smul_smul]
   have hR : ∀ t, 𝕄 (𝔈 (orientationOp G t)) (v t) =
-      ∑ j, ((euclideanAbs t)⁻¹ * t j) • 𝕄 (𝔈 (G (reflectBefore j t))) (v t) := fun t => by
+      ∑ j, ((euclideanNorm t)⁻¹ * t j) • 𝕄 (𝔈 (G (reflectBefore j t))) (v t) := fun t => by
     simp only [orientationOp, map_smul, map_sum, Finset.smul_sum, smul_smul,
       FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul,
       Pi.smul_apply]
@@ -406,7 +401,7 @@ theorem integral_orientationOp_comm_of_integrable_terms
   refine integral_congr_ae (Eventually.of_forall fun t => ?_)
   simp only
   rw [show coordReflect (Finset.univ.filter (· < j)) t = reflectBefore j t from rfl,
-    euclideanAbs_reflectBefore, reflectBefore_apply_self, reflectBefore_reflectBefore_self]
+    euclideanNorm_reflectBefore, reflectBefore_apply_self, reflectBefore_reflectBefore_self]
 
 /-! ## Duality -/
 
@@ -420,10 +415,10 @@ variable {G : EuclideanPoint n → EuclideanCliffordAlgebra n}
 include hG hv hvc h0
 
 theorem integrable_orientation_left (j : Fin n) :
-    Integrable fun t => ((euclideanAbs t)⁻¹ * t j) • 𝕄 (𝔈 (G t)) (v (reflectBefore j t)) := by
+    Integrable fun t => ((euclideanNorm t)⁻¹ * t j) • 𝕄 (𝔈 (G t)) (v (reflectBefore j t)) := by
   refine integrable_of_continuousOn_ne_zero (K := reflectBefore j '' tsupport v) ?_
     (hvc.isCompact.image (continuous_coordReflect _)) ?_ ?_
-  · refine (continuousOn_euclideanAbs_inv.mul (continuous_apply j).continuousOn).smul ?_
+  · refine (continuousOn_euclideanNorm_inv.mul (continuous_apply j).continuousOn).smul ?_
     exact ((𝕄).continuous.comp_continuousOn hG).clm_apply
       (hv.comp (continuous_coordReflect _)).continuousOn
   · rintro ⟨s, hs, hs0⟩
@@ -436,9 +431,9 @@ theorem integrable_orientation_left (j : Fin n) :
     rw [this, map_zero, smul_zero]
 
 theorem integrable_orientation_right (j : Fin n) :
-    Integrable fun t => ((euclideanAbs t)⁻¹ * t j) • 𝕄 (𝔈 (G (reflectBefore j t))) (v t) := by
+    Integrable fun t => ((euclideanNorm t)⁻¹ * t j) • 𝕄 (𝔈 (G (reflectBefore j t))) (v t) := by
   refine integrable_of_continuousOn_ne_zero (K := tsupport v) ?_ hvc.isCompact h0 ?_
-  · refine (continuousOn_euclideanAbs_inv.mul (continuous_apply j).continuousOn).smul ?_
+  · refine (continuousOn_euclideanNorm_inv.mul (continuous_apply j).continuousOn).smul ?_
     have hG' : ContinuousOn (fun t => 𝔈 (G (reflectBefore j t))) {t | t ≠ 0} :=
       hG.comp (continuous_coordReflect _).continuousOn fun t ht => reflectBefore_ne_zero ht
     exact ((𝕄).continuous.comp_continuousOn hG').clm_apply hv.continuousOn
@@ -483,7 +478,7 @@ theorem orientationOp_support :
 
 omit huc h0 in
 theorem continuousOn_orientationOp : ContinuousOn (orientationOp u) {t | t ≠ 0} := by
-  refine continuousOn_euclideanAbs_inv.smul (continuousOn_finsetSum _ fun j _ => ?_)
+  refine continuousOn_euclideanNorm_inv.smul (continuousOn_finsetSum _ fun j _ => ?_)
   exact (continuous_apply j).continuousOn.smul (hu.comp (continuous_coordReflect _)).continuousOn
 
 /-- **The oriented parts of a test function away from the origin are again such.** -/
@@ -667,20 +662,20 @@ include hu huc h0
 /-- `∫ e(|t|) (½(K + cΩK))(t, x) φ(t) dt = ∫ e(|t|) K(t, x) ½(φ + cΩφ)(t) dt` for a radial weight
 `e` and `c ∈ ℝ`; `P₊` is `c = −1`, `P₋` is `c = 1`. -/
 theorem integral_radial_smul_orientation_kernel {e : ℝ → ℝ} (he : Continuous e) (c : ℝ) :
-    ∫ t, 𝕄 (𝔈 (e (euclideanAbs t) • ((1 / 2 : ℝ) • ((fun s => cliffordExpBoundary s p.2) +
+    ∫ t, 𝕄 (𝔈 (e (euclideanNorm t) • ((1 / 2 : ℝ) • ((fun s => cliffordExpBoundary s p.2) +
       c • orientationOp (fun s => cliffordExpBoundary s p.2))) t)) (u t) =
-        ∫ t, 𝕄 (𝔈 (e (euclideanAbs t) • cliffordExpBoundary t p.2))
+        ∫ t, 𝕄 (𝔈 (e (euclideanNorm t) • cliffordExpBoundary t p.2))
           (((1 / 2 : ℝ) • (u + c • orientationOp u)) t) := by
   set G : EuclideanPoint n → EuclideanCliffordAlgebra n :=
-    fun t => e (euclideanAbs t) • cliffordExpBoundary t p.2
+    fun t => e (euclideanNorm t) • cliffordExpBoundary t p.2
   have hGc : Continuous fun t => 𝔈 (G t) := by
-    have h1 : Continuous fun t : EuclideanPoint n => e (euclideanAbs t) :=
+    have h1 : Continuous fun t : EuclideanPoint n => e (euclideanNorm t) :=
       he.comp (Real.continuous_sqrt.comp (by fun_prop))
     simp only [G, map_smul]
     exact h1.smul ((continuous_cliffordExpBoundary_left p.2))
   have hG : ContinuousOn (fun t : EuclideanPoint n => euclideanCliffordCoordinateEquiv n (G t))
       {t | t ≠ 0} := hGc.continuousOn
-  have hΩG : ∀ t, orientationOp G t = e (euclideanAbs t) •
+  have hΩG : ∀ t, orientationOp G t = e (euclideanNorm t) •
       orientationOp (fun s => cliffordExpBoundary s p.2) t := fun t =>
     orientationOp_radial_smul e _ t
   have hint1 : Integrable fun t => 𝕄 (𝔈 (G t)) (u t) :=
@@ -694,7 +689,7 @@ theorem integral_radial_smul_orientation_kernel {e : ℝ → ℝ} (he : Continuo
       FunLike.coe_sum, FunLike.coe_smul, Pi.smul_apply]
   have hint3 : Integrable fun t => 𝕄 (𝔈 (G t)) (orientationOp u t) :=
     integrable_kernel_mul_orientationOp hu huc h0 hG
-  have hL : ∀ t, 𝕄 (𝔈 (e (euclideanAbs t) • ((1 / 2 : ℝ) • ((fun s => cliffordExpBoundary s p.2) +
+  have hL : ∀ t, 𝕄 (𝔈 (e (euclideanNorm t) • ((1 / 2 : ℝ) • ((fun s => cliffordExpBoundary s p.2) +
       c • orientationOp (fun s => cliffordExpBoundary s p.2))) t)) (u t) =
       (1 / 2 : ℝ) • (𝕄 (𝔈 (G t)) (u t) + c • 𝕄 (𝔈 (orientationOp G t)) (u t)) := fun t => by
     rw [hΩG]
@@ -714,9 +709,9 @@ theorem integral_radial_smul_orientation_kernel {e : ℝ → ℝ} (he : Continuo
 
 /-- `∫ e(|t|) (P₊K)(t, x) φ(t) dt = ∫ e(|t|) K(t, x) P₊φ(t) dt` for a radial weight `e`. -/
 theorem integral_radial_orientationUpper_kernel {e : ℝ → ℝ} (he : Continuous e) :
-    ∫ t, 𝕄 (𝔈 (e (euclideanAbs t) • orientationUpper (fun s => cliffordExpBoundary s p.2) t))
+    ∫ t, 𝕄 (𝔈 (e (euclideanNorm t) • orientationUpper (fun s => cliffordExpBoundary s p.2) t))
       (u t) =
-        ∫ t, 𝕄 (𝔈 (e (euclideanAbs t) • cliffordExpBoundary t p.2)) (orientationUpper u t) := by
+        ∫ t, 𝕄 (𝔈 (e (euclideanNorm t) • cliffordExpBoundary t p.2)) (orientationUpper u t) := by
   simpa only [orientationUpper, neg_one_smul, ← sub_eq_add_neg] using
     integral_radial_smul_orientation_kernel hu huc h0 p he (-1)
 
@@ -724,7 +719,7 @@ theorem integral_radial_orientationUpper_kernel {e : ℝ → ℝ} (he : Continuo
 [BDS82, 31.1–31.2, 31.16]: `L₊φ(x₀, x) = F(e^{−|t| x₀} P₊φ)(x)`, `F` on `ℝⁿ`. -/
 theorem cliffordLaplaceUpper_eq_boundaryFourier :
     𝔈 (cliffordLaplaceUpper u p) =
-      boundaryFourier (fun t => Real.exp (-(euclideanAbs t * p.1)) • orientationUpper u t) p.2 := by
+      boundaryFourier (fun t => Real.exp (-(euclideanNorm t * p.1)) • orientationUpper u t) p.2 := by
   simp only [cliffordLaplaceUpper, LinearEquiv.apply_symm_apply, cliffordExpUpper_eq]
   rw [integral_radial_orientationUpper_kernel hu huc h0 p (e := fun r => Real.exp (-(r * p.1)))
     (by fun_prop), boundaryFourier]
@@ -733,9 +728,9 @@ theorem cliffordLaplaceUpper_eq_boundaryFourier :
 
 /-- `∫ e(|t|) (P₋K)(t, x) φ(t) dt = ∫ e(|t|) K(t, x) P₋φ(t) dt` for a radial weight `e`. -/
 theorem integral_radial_orientationLower_kernel {e : ℝ → ℝ} (he : Continuous e) :
-    ∫ t, 𝕄 (𝔈 (e (euclideanAbs t) • orientationLower (fun s => cliffordExpBoundary s p.2) t))
+    ∫ t, 𝕄 (𝔈 (e (euclideanNorm t) • orientationLower (fun s => cliffordExpBoundary s p.2) t))
       (u t) =
-        ∫ t, 𝕄 (𝔈 (e (euclideanAbs t) • cliffordExpBoundary t p.2)) (orientationLower u t) := by
+        ∫ t, 𝕄 (𝔈 (e (euclideanNorm t) • cliffordExpBoundary t p.2)) (orientationLower u t) := by
   simpa only [orientationLower, one_smul] using
     integral_radial_smul_orientation_kernel hu huc h0 p he 1
 
@@ -743,14 +738,14 @@ theorem integral_radial_orientationLower_kernel {e : ℝ → ℝ} (he : Continuo
 part** [BDS82, 31.1–31.2, 31.16]: `L₋φ(x₀, x) = −F(e^{|t| x₀} P₋φ)(x)`. -/
 theorem cliffordLaplaceLower_eq_neg_boundaryFourier :
     𝔈 (cliffordLaplaceLower u p) =
-      -boundaryFourier (fun t => Real.exp (euclideanAbs t * p.1) • orientationLower u t) p.2 := by
+      -boundaryFourier (fun t => Real.exp (euclideanNorm t * p.1) • orientationLower u t) p.2 := by
   simp only [cliffordLaplaceLower, LinearEquiv.apply_symm_apply, cliffordExpLower_eq]
   have h := integral_radial_orientationLower_kernel hu huc h0 p (e := fun r => Real.exp (r * p.1))
     (by fun_prop)
   rw [boundaryFourier, ← integral_neg]
-  have hn : ∀ t, 𝕄 (𝔈 (-(Real.exp (euclideanAbs t * p.1) •
+  have hn : ∀ t, 𝕄 (𝔈 (-(Real.exp (euclideanNorm t * p.1) •
       orientationLower (fun s => cliffordExpBoundary s p.2) t))) (u t) =
-      -𝕄 (𝔈 (Real.exp (euclideanAbs t * p.1) •
+      -𝕄 (𝔈 (Real.exp (euclideanNorm t * p.1) •
         orientationLower (fun s => cliffordExpBoundary s p.2) t)) (u t) := fun t => by
     simp only [map_neg, FunLike.coe_neg, Pi.neg_apply]
   rw [integral_congr_ae (Eventually.of_forall hn), integral_neg, h, integral_neg]
@@ -763,19 +758,19 @@ theorem cliffordLaplaceLower_eq_neg_boundaryFourier :
 for `n = 1` the two parts are the Laplace transforms over `t < 0` and `t > 0`. -/
 theorem cliffordFourier_eq_boundaryFourier :
     𝔈 (cliffordFourier u p) = boundaryFourier (fun t =>
-      Real.exp (-(euclideanAbs t * p.1)) • orientationUpper u t +
-        Real.exp (euclideanAbs t * p.1) • orientationLower u t) p.2 := by
+      Real.exp (-(euclideanNorm t * p.1)) • orientationUpper u t +
+        Real.exp (euclideanNorm t * p.1) • orientationLower u t) p.2 := by
   obtain ⟨hcU, hsU, h0U⟩ := orientationUpper_props hu huc h0
   obtain ⟨hcL, hsL, h0L⟩ := orientationLower_props hu huc h0
-  have hw : ∀ c : ℝ, Continuous fun t : EuclideanPoint n => Real.exp (euclideanAbs t * c) :=
+  have hw : ∀ c : ℝ, Continuous fun t : EuclideanPoint n => Real.exp (euclideanNorm t * c) :=
     fun c => by fun_prop
   have hiU : Integrable fun t => 𝕄 (𝔈 (cliffordExpBoundary t p.2))
-      (Real.exp (-(euclideanAbs t * p.1)) • orientationUpper u t) :=
+      (Real.exp (-(euclideanNorm t * p.1)) • orientationUpper u t) :=
     integrable_boundaryFourier_integrand
       ((((hw (-p.1)).congr fun t => by ring_nf).smul hcU).integrable_of_hasCompactSupport
         (hsU.smul_left)) p.2
   have hiL : Integrable fun t => 𝕄 (𝔈 (cliffordExpBoundary t p.2))
-      (Real.exp (euclideanAbs t * p.1) • orientationLower u t) :=
+      (Real.exp (euclideanNorm t * p.1) • orientationLower u t) :=
     integrable_boundaryFourier_integrand
       (((hw p.1).smul hcL).integrable_of_hasCompactSupport hsL.smul_left) p.2
   rw [cliffordFourier_eq_sub hu huc h0, map_sub, cliffordLaplaceUpper_eq_boundaryFourier hu huc h0,

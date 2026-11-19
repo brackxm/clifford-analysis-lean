@@ -212,7 +212,7 @@ theorem pow_pow_mem_bihomogeneousSubmodule {k l i j : ℕ} (hi : i ≤ k) (hj : 
     (X₁ ^ i) ((X₂ ^ j) P) ∈ bihomogeneousSubmodule a b k l := by
   obtain ⟨-, -, hE₁, hE₂⟩ := mem_separatelyMonogenicSubmodule.mp hP
   have hd := firstBlock_disjoint_secondBlock (a := a) (b := b)
-  rw [mem_bihomogeneousSubmodule, Module.End.coe_pow, Module.End.coe_pow]
+  rw [mem_bihomogeneousSubmodule, FunLike.coe_pow_eq_iterate, FunLike.coe_pow_eq_iterate]
   refine ⟨?_, ?_⟩
   · rw [blockEuler_blockPosition_iterate_self _
       (blockEuler_blockPosition_iterate_of_eq_smul hd hE₁ j) i]

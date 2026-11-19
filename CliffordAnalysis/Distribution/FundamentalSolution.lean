@@ -297,7 +297,7 @@ theorem distributionalDirac_cliffordOfFun_regularizedCauchyKernel_apply {ε : �
 to `1`. -/
 
 /-- The radial primitive `r^n (r² + 1)^{−n/2}` has derivative `n r^{n−1} (r² + 1)^{−n/2−1}`. -/
-theorem hasDerivAt_radialPrimitive (hn : 0 < n) (r : ℝ) :
+theorem hasDerivAt_pow_mul_sq_add_one_rpow (hn : 0 < n) (r : ℝ) :
     HasDerivAt (fun r : ℝ => r ^ n * (r ^ 2 + 1) ^ (-(n : ℝ) / 2))
       (r ^ (n - 1) * (n * (r ^ 2 + 1) ^ (-(n : ℝ) / 2 - 1))) r := by
   have hQ : r ^ 2 + 1 ≠ 0 := by positivity
@@ -313,6 +313,9 @@ theorem hasDerivAt_radialPrimitive (hn : 0 < n) (r : ℝ) :
   simp only [Nat.add_sub_cancel, pow_succ]
   push_cast
   ring
+
+@[deprecated (since := "2026-11-18")] alias hasDerivAt_radialPrimitive :=
+  hasDerivAt_pow_mul_sq_add_one_rpow
 
 /-- The radial primitive tends to `1` at infinity. -/
 theorem tendsto_radialPrimitive :
@@ -343,8 +346,8 @@ theorem tendsto_radialPrimitive :
 theorem integral_Ioi_radialProfile (hn : 0 < n) :
     ∫ r in Ioi (0 : ℝ), r ^ (n - 1) * (n * (r ^ 2 + 1) ^ (-(n : ℝ) / 2 - 1)) = 1 := by
   rw [integral_Ioi_of_hasDerivAt_of_nonneg
-    ((hasDerivAt_radialPrimitive hn 0).continuousAt.continuousWithinAt)
-    (fun r _ => hasDerivAt_radialPrimitive hn r) (fun r hr => by
+    ((hasDerivAt_pow_mul_sq_add_one_rpow hn 0).continuousAt.continuousWithinAt)
+    (fun r _ => hasDerivAt_pow_mul_sq_add_one_rpow hn r) (fun r hr => by
       have : (0 : ℝ) < r := hr
       positivity) tendsto_radialPrimitive]
   simp [zero_pow hn.ne']
@@ -352,8 +355,8 @@ theorem integral_Ioi_radialProfile (hn : 0 < n) :
 theorem integrableOn_Ioi_radialProfile (hn : 0 < n) :
     IntegrableOn (fun r : ℝ => r ^ (n - 1) * (n * (r ^ 2 + 1) ^ (-(n : ℝ) / 2 - 1))) (Ioi 0) :=
   integrableOn_Ioi_deriv_of_nonneg
-    ((hasDerivAt_radialPrimitive hn 0).continuousAt.continuousWithinAt)
-    (fun r _ => hasDerivAt_radialPrimitive hn r) (fun r hr => by
+    ((hasDerivAt_pow_mul_sq_add_one_rpow hn 0).continuousAt.continuousWithinAt)
+    (fun r _ => hasDerivAt_pow_mul_sq_add_one_rpow hn r) (fun r hr => by
       have : (0 : ℝ) < r := hr
       positivity) tendsto_radialPrimitive
 
@@ -525,11 +528,8 @@ theorem cliffordDelta_apply (φ : 𝓓(euclideanOpens n, ℝ)) :
 theorem tendsto_distributionalDirac_apply {ι : Type*} {l : Filter ι}
     {T : ι → CliffordDistribution n} {S : CliffordDistribution n}
     (h : ∀ ψ, Tendsto (fun k => T k ψ) l (𝓝 (S ψ))) (φ : 𝓓(euclideanOpens n, ℝ)) :
-    Tendsto (fun k => distributionalDirac n (T k) φ) l (𝓝 (distributionalDirac n S φ)) := by
-  simp only [distributionalDirac_apply, sum_apply,
-    Distribution.mapCLM_apply, Distribution.lineDerivCLM_apply]
-  exact tendsto_finsetSum _ fun i _ =>
-    ((cliffordGeneratorCoordinateMap n i).continuous.tendsto _).comp (h _).neg
+    Tendsto (fun k => distributionalDirac n (T k) φ) l (𝓝 (distributionalDirac n S φ)) :=
+  ClassicalAnalysis.tendsto_distributionalDiracWith_apply _ _ h φ
 
 /-- **`D (x/|x|ⁿ) = −σ(S^{n−1}) δ`, on a test function.**  For every `n` and every test function
 `φ`, the distributional Dirac derivative of the kernel `x/|x|ⁿ` sends `φ` to
@@ -651,11 +651,8 @@ theorem tendsto_distributionalRightDirac_apply {ι : Type*} {l : Filter ι}
     {T : ι → CliffordDistribution n} {S : CliffordDistribution n}
     (h : ∀ ψ, Tendsto (fun k => T k ψ) l (𝓝 (S ψ))) (φ : 𝓓(euclideanOpens n, ℝ)) :
     Tendsto (fun k => distributionalRightDirac n (T k) φ) l
-      (𝓝 (distributionalRightDirac n S φ)) := by
-  simp only [distributionalRightDirac_apply, sum_apply,
-    Distribution.mapCLM_apply, Distribution.lineDerivCLM_apply]
-  exact tendsto_finsetSum _ fun i _ =>
-    ((cliffordGeneratorRightCoordinateMap n i).continuous.tendsto _).comp (h _).neg
+      (𝓝 (distributionalRightDirac n S φ)) :=
+  ClassicalAnalysis.tendsto_distributionalDiracWith_apply _ _ h φ
 
 /-- **`(x/|x|ⁿ) D = −σ(S^{n−1}) δ`, on a test function**, for every `n`. -/
 theorem distributionalRightDirac_cliffordOfFun_cauchyKernel_apply

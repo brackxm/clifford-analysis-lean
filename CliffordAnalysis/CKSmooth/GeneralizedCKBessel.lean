@@ -7,7 +7,7 @@ module
 
 public import CliffordAnalysis.CKSmooth.GeneralizedCKAxisSeries
 public import CliffordAnalysis.Spherical.HermiteNorm
-public import ClassicalAnalysis.BesselFunction
+public import ClassicalAnalysis.SpecialFunctions.BesselFunction
 
 /-!
 # The Bessel closed form of the generalized CK extension
@@ -20,7 +20,7 @@ real-analytic `f₀` as
 `J_ν` the Bessel function of the first kind, and the library's `m` is `n`. With
 
 `J_ν(z) = ∑ₖ (−1)ᵏ/(k! Γ(k + ν + 1)) (z/2)^{2k+ν}`
-  (`ClassicalAnalysis.besselJ`, `ClassicalAnalysis/BesselFunction.lean`, for `z > 0`),
+  (`ClassicalAnalysis.besselJ`, `ClassicalAnalysis/SpecialFunctions/BesselFunction.lean`, for `z > 0`),
 
 this file reads (2.8) as the source's functional calculus in `∂₀`: the two functions of `z`
 in the bracket, divided by `(z/2)^{m/2}`, are even entire functions,
@@ -70,13 +70,7 @@ local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 
 /-! ## The Bessel function of the first kind
 
-`besselJ` and `besselJ_eq_rpow_mul_tsum` live in `ClassicalAnalysis/BesselFunction.lean`. -/
-
-@[deprecated ClassicalAnalysis.besselJ (since := "2026-11-13")]
-protected alias besselJ := ClassicalAnalysis.besselJ
-
-@[deprecated ClassicalAnalysis.besselJ_eq_rpow_mul_tsum (since := "2026-11-13")]
-protected alias besselJ_eq_rpow_mul_tsum := ClassicalAnalysis.besselJ_eq_rpow_mul_tsum
+`besselJ` and `besselJ_eq_rpow_mul_tsum` live in `ClassicalAnalysis/SpecialFunctions/BesselFunction.lean`. -/
 
 /-! ## `P(2k)` and `P(2k + 1)` through the Gamma function -/
 

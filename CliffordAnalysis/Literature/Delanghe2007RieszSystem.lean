@@ -355,7 +355,7 @@ spherical harmonics `Y = U⁰_{n+1}, U^m_{n+1}, V^m_{n+1}` is a basis of
 theorem remark_5 (k : ℕ) :
     ∃ b : Module.Basis (StandardIndex (k + 1)) ℝ (euclideanParavectorMonogenicSubmodule 2 k),
       (∀ i, (b i : CliffordPolynomial 3) =
-        polynomialMulRight (cliffordConj (euclideanCliffordGenerator 0))
+        polynomialRightMul (cliffordConj (euclideanCliffordGenerator 0))
           ((√((k : ℝ) + 1))⁻¹ • polynomialDirac
             (CliffordPolynomial.ofMvPolynomial (standardOrthonormalHarmonic (k + 1) i)))) ∧
       ∀ i j, cliffordScalarCoord 3 (gegenbauerInner 0 (b i) (b j)) = if i = j then 1 else 0 :=
@@ -417,7 +417,7 @@ theorem remark_7_iii {m k : ℕ} {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hcard : Fintype.card ι = Module.finrank ℝ (sphericalHarmonicSubmodule (m + 1) (k + 1))) :
     ∃ b : Module.Basis ι ℝ (euclideanParavectorMonogenicSubmodule m k),
       (∀ i, (b i : CliffordPolynomial (m + 1)) =
-        polynomialMulRight (cliffordConj (euclideanCliffordGenerator 0))
+        polynomialRightMul (cliffordConj (euclideanCliffordGenerator 0))
           ((√((k : ℝ) + 1))⁻¹ • polynomialDirac (CliffordPolynomial.ofMvPolynomial (s i)))) ∧
       ∀ i j, cliffordScalarCoord (m + 1) (gegenbauerInner 0 (b i) (b j)) = if i = j then 1 else 0 :=
   ⟨ballParavectorMonogenicBasis hs hON hcard, ballParavectorMonogenicBasis_apply hs hON hcard,

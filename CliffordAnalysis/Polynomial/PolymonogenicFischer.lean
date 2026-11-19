@@ -168,7 +168,7 @@ open MvPolynomial
 raised by `2a`. -/
 theorem map_radialHarmonicPiece {n d d' a : ℕ} (t : Fin (d' / 2 + 1)) (s : Fin (d / 2 + 1))
     (hs : (s : ℕ) = a + t) (hd : d' - 2 * (t : ℕ) = d - 2 * (s : ℕ)) :
-    (radialHarmonicPiece n d' t).map (LinearMap.mulLeft ℝ (scalarRadiusSquared n ^ a)) =
+    (radialHarmonicPiece n d' t).map (LinearMap.mulLeft ℝ (scalarRadiusSq n ^ a)) =
       radialHarmonicPiece n d s := by
   rw [radialHarmonicPiece, radialHarmonicPiece, ← Submodule.map_comp, hd]
   refine congrArg (fun g => Submodule.map g _) (LinearMap.ext fun p => ?_)
@@ -182,7 +182,7 @@ def harmonicFischerBlock (m d : ℕ) (j : Fin (d / 2 + 1)) : Fin (d / 2 / m + 1)
 def polyharmonicPiece (n m d : ℕ) (i : Fin (d / 2 / m + 1)) :
     Submodule ℝ (MvPolynomial (Fin n) ℝ) :=
   (LinearMap.ker (scalarLaplacian ^ m) ⊓ homogeneousSubmodule (Fin n) ℝ (d - 2 * (m * i))).map
-    (LinearMap.mulLeft ℝ (scalarRadiusSquared n ^ (m * (i : ℕ))))
+    (LinearMap.mulLeft ℝ (scalarRadiusSq n ^ (m * (i : ℕ))))
 
 /-- Each polyharmonic piece is the supremum of the scalar Fischer pieces `|x|^{2j} H_{d-2j}` of
 its block `m i ≤ j < m i + m`. -/
@@ -211,7 +211,7 @@ theorem polyharmonicPiece_eq_iSup {n m : ℕ} (hn : 0 < n) (hm : 0 < m) (d : ℕ
     have ht : (j : ℕ) - m * i < (d - 2 * (m * i)) / 2 + 1 := by omega
     refine le_iSup₂_of_le (f := fun (t : Fin ((d - 2 * (m * i)) / 2 + 1)) (_ : (t : ℕ) < m) =>
       (radialHarmonicPiece n (d - 2 * (m * i)) t).map
-        (LinearMap.mulLeft ℝ (scalarRadiusSquared n ^ (m * (i : ℕ)))))
+        (LinearMap.mulLeft ℝ (scalarRadiusSq n ^ (m * (i : ℕ)))))
       ⟨(j : ℕ) - m * i, ht⟩ (by simp only; omega) ?_
     rw [map_radialHarmonicPiece _ j (by simp only; omega) (by simp only; omega)]
 

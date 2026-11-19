@@ -17,7 +17,7 @@ public import CliffordAnalysis.GeneralizedPower.FueterSceGlobal
 whole connected domains, by the identity theorem: both sides are monogenic there and agree near an
 axis point. The plane-wave side is monogenic as an integral over the sphere of monogenic plane waves
 `ψ_ω(g(x₀ − i⟨x, ω⟩))` with a kernel jointly smooth in the point and the direction
-(`smoothCKMonogenicOnNhd_integral_param` of `FunctionTheory/CKPrimitive.lean`, `planeWaveKernel`).
+(`smoothCKMonogenicOnNhd_integral_param` of `FunctionTheory/CK/CKPrimitive.lean`, `planeWaveKernel`).
 
 * The Cauchy kernel and its derivatives, on both half spaces `x₀ ≠ 0`:
 
@@ -580,7 +580,8 @@ theorem smoothCKTimeDerivative_planeWaveIntegral {f : ℂ → ℂ} {D : Set ℂ}
       ((contDiffOn_planeWaveKernel hD' hdf').continuousOn.comp
         ((continuous_fst.prodMk continuous_const).prodMk
           (continuous_spherePoint.comp continuous_snd)).continuousOn
-        fun q hq => hmem q.1 hq.1 q.2)).clm_apply (h.continuous.comp continuous_snd).continuousOn
+        fun q hq => hmem q.1 (Set.mem_prod.1 hq).1 q.2)).clm_apply
+      (h.continuous.comp continuous_snd).continuousOn
   have hd : ∀ t ∈ U, ∀ η, HasFDerivAt (fun t => F t η)
       (TS (F' t η)) t := fun t ht η => by
     have hk := hasDerivAt_planeWaveKernel_fst (n := n) (x := p.2) (v := spherePoint η)

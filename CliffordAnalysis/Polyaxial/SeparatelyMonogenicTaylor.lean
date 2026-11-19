@@ -409,7 +409,7 @@ theorem act_ι_actCoordCLM (ρ : EuclideanCliffordAlgebra (n + 1) →ₐ[ℝ] Mo
     ρ (ι (standardBasisVector i)) (actCoordCLM ρ c w) =
       actCoordCLM ρ (cliffordCoordinateMulι i c) w := by
   rw [actCoordCLM_apply_symm, actCoordCLM_apply_symm]
-  simp [cliffordCoordinateMulι, Module.End.mul_apply]
+  simp [cliffordCoordinateMulι]
 
 omit [FiniteDimensional ℝ W] in
 /-- `actDirac` of a multilinear diagonal. -/
@@ -458,7 +458,7 @@ theorem exists_actFlux_taylorKernel_eq_diag (hn : 2 ≤ n + 1)
   · rw [heval]
     unfold actFlux
     refine integral_congr_ae (Eventually.of_forall fun u => ?_)
-    simp only [hΦapply, actCoordCLM_apply_symm, M, w, map_mul, Module.End.mul_apply, taylorKernel]
+    simp only [hΦapply, actCoordCLM_apply_symm, M, w, map_mul, mul_apply_eq_comp, taylorKernel]
   · rw [actDirac_multilinear_diag]
     have hD : ∀ i, N.linearDeriv (fun _ => x) (fun _ => standardBasisVector i) =
         ∫ u, R ^ n • actCoordCLM ρ ((M u).linearDeriv (fun _ => x) fun _ => standardBasisVector i)

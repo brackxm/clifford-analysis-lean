@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Polyaxial.Expansion
+public import CliffordAnalysis.Polyaxial.PolyaxialExpansion
 public import CliffordAnalysis.Spherical.Polyaxial.PolySphereSupBound
 
 /-!
@@ -16,7 +16,7 @@ For `ℝ^m = ℝ^{m_1} × ⋯ × ℝ^{m_N}`, `m_j ≥ 1`, `m ≥ 2`, with the co
 `Π_{(k)}` of the polyaxial decomposition, applied to the Taylor polynomials `f_d` of `f` at `0`,
 give monogenic functions `Π_{(k)} f = ∑_d Π_{(k)} f_d` on `B(0, R)`, and `f = ∑_{(k)} Π_{(k)} f`
 there, uniformly on compact subsets — [DSS92, II.2.3.3, Theorem, pp. 237–238] on a ball about the
-origin, for any number of blocks. `Polyaxial/Expansion.lean` is the case of two blocks
+origin, for any number of blocks. `Polyaxial/PolyaxialExpansion.lean` is the case of two blocks
 `ℝ^a × ℝ^b`; the proof is the same, on the `N`-block pointwise bound of
 `Spherical/Polyaxial/PolySphereSupBound.lean`.
 

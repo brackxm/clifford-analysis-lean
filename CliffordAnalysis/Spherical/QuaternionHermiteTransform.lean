@@ -9,7 +9,7 @@ public import CliffordAnalysis.Spherical.QuaternionHermiteWavelet
 public import CliffordAnalysis.Spherical.CliffordHermiteTransformExpansion
 public import CliffordAnalysis.Polynomial.GegenbauerHermiteExpansion
 public import CliffordAnalysis.Smooth.GaussianDifferentialOperators
-public import ClassicalAnalysis.QuaternionIntegral
+public import ClassicalAnalysis.Calculus.QuaternionIntegral
 
 /-!
 # The `ℍ`-Hermite transform

@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.LogFundamental
+public import ClassicalAnalysis.PotentialTheory.LogFundamental
 public import CliffordAnalysis.Hardy.DiracEigenHardyModes
 public import CliffordAnalysis.Harmonic.MonogenicModule
 public import CliffordAnalysis.Spherical.NormalizedRadialDistributions
@@ -53,7 +53,7 @@ coordinate of `U*_λ` in the direction `v` is `uStar V v λ` ([BDeS04b],
 `z^±_μ = zPlus μ`, `zMinus μ`, `a_μ = powConstA V μ`, `b_μ = powConstB V μ`, the kernel of `∂^μ` has
 scalar part `diracPowScalar V μ` and vector part `diracPowVector V v μ`; `C_T = fundConstT V μ`,
 `C_U = fundConstU V μ`; `p_{2k} = pEven m k`, `p_{2k+1} = pOdd m k`, `q_{2k} = qEven m k`,
-`q_{2k+1} = qOdd m k` (`ClassicalAnalysis/LogFundamental.lean`).  §2 and the non-normalized
+`q_{2k+1} = qOdd m k` (`ClassicalAnalysis/PotentialTheory/LogFundamental.lean`).  §2 and the non-normalized
 displays of §7.1 are those of [BDS04] (`Literature/BrackxEtAl2004SphericalMeans.lean`): the Clifford
 algebra `R_{0,m}` over `EuclideanPoint m`, `T_λ`, `U_λ` as `radialFinitePart m λ`,
 `radialFinitePartCoord m j λ` on real test functions.
@@ -61,7 +61,7 @@ algebra `R_{0,m}` over `EuclideanPoint m`, `T_λ`, `U_λ` as `radialFinitePart m
 Where the formal statement departs from the paper:
 
 * the departures of [BDKDE04] and [BDKDE04b], in the same statements: genuine convolutions and
-  products are read on the Fourier side (`ClassicalAnalysis/TemperedProduct.lean`), the
+  products are read on the Fourier side (`ClassicalAnalysis/DistributionTheory/TemperedProduct.lean`), the
   convolution `W = S ∗ T` being genuine when `F W = F S · F T` is a genuine product, which is §5's
   `⟨F(f)·F(g), φ⟩ = ⟨F(f ∗ g), φ⟩`; Proposition 4.1 where `c_m(α, β)` is finite, comment C for every
   `β` with `c_m(−m − 2k, β) = π^{m/2}∏_{j<k}(j − β/2)/Γ(m/2 + k)`; Definitions 4.3 and 5.2 for every

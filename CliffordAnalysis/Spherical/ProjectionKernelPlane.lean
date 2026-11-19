@@ -25,8 +25,8 @@ every `n ≥ 1` (for `n = 2` the kernel formula `K_0 = ((n − 2) − Γ)Z_0/(n 
 * `sphericalMonogenicKernel_two_succ_eq` — `K_{k+1}(ω, η) = (U_{k+1}(t) + U_k(t) ω η)/(2π)`,
   `n = 2`.
 * `sphericalMonogenicKernel_succ_eq_gegenbauer_half'` — the Gegenbauer form for every `n ≥ 2`.
-* `sphericalMonogenicProjection_succ_ae_eq_gegenbauer_half'`,
-  `sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half'` — `P(k + 1)` and `Q(k + 1)` as
+* `sphericalMonogenicProjection_succ_ae_eq_gegenbauer_half`,
+  `sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half` — `P(k + 1)` and `Q(k + 1)` as
   integrals with the kernel through `C^{n/2}`, `n ≥ 2`.
 * `sphericalMonogenicProjection_zero_ae_eq`, `sphericalMonogenicPositionProjection_zero_ae_eq` —
   `P(0) f = σ⁻¹ ∫ f` and `Q(0) f (ω) = −ω σ⁻¹ ∫ η f(η) dσ(η)`, `n ≥ 1`.
@@ -130,7 +130,7 @@ theorem continuous_euclideanCliffordCoordinateEquiv_sphericalMonogenicKernel_suc
 
 /-- `P(k + 1) f (ω) = σ⁻¹ ∫ (C_{k+1}^ν(⟨ω, η⟩) + C_k^ν(⟨ω, η⟩) ω η) f(η) dσ(η)`, `ν = n/2`, for
 every `n ≥ 2`. -/
-theorem sphericalMonogenicProjection_succ_ae_eq_gegenbauer_half' (hn : 2 ≤ n) (k : ℕ)
+theorem sphericalMonogenicProjection_succ_ae_eq_gegenbauer_half (hn : 2 ≤ n) (k : ℕ)
     (f : CliffordSphereL2 n) :
     sphericalMonogenicProjection n (k + 1) f =ᵐ[sphereMeasure n] fun ω => cliffordEuclideanCoord n
       (sphereIntegral fun η => (((sphereMeasure n).real Set.univ)⁻¹ •
@@ -146,6 +146,9 @@ theorem sphericalMonogenicProjection_succ_ae_eq_gegenbauer_half' (hn : 2 ≤ n) 
   have h := sphericalMonogenicProjection_ae_eq (by omega) hc f
   simp_rw [sphericalMonogenicKernel_succ_eq_gegenbauer_half' hn] at h
   exact h
+
+@[deprecated (since := "2026-11-18")] alias sphericalMonogenicProjection_succ_ae_eq_gegenbauer_half' :=
+  sphericalMonogenicProjection_succ_ae_eq_gegenbauer_half
 
 /-- `cliffordEuclideanCoord` of a sphere integral of an `L²` class is the integral of the class. -/
 theorem cliffordEuclideanCoord_sphereIntegral_sphereL2Clifford (f : CliffordSphereL2 n) :
@@ -282,7 +285,7 @@ theorem sphericalHarmonicProjection_two_eval_eq_integral (k : ℕ)
 
 /-- `Q(k + 1) f (ω) = −σ⁻¹ ∫ (C_k^ν(⟨ω, η⟩) + C_{k+1}^ν(⟨ω, η⟩) ω η) f(η) dσ(η)`, `ν = n/2`, for
 every `n ≥ 2`. -/
-theorem sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half' (hn : 2 ≤ n) (k : ℕ)
+theorem sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half (hn : 2 ≤ n) (k : ℕ)
     (f : CliffordSphereL2 n) :
     sphericalMonogenicPositionProjection n (k + 1) f =ᵐ[sphereMeasure n] fun ω =>
       cliffordEuclideanCoord n (sphereIntegral fun η => -(((sphereMeasure n).real Set.univ)⁻¹ •
@@ -296,6 +299,9 @@ theorem sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half' (hn : 2
   sphericalMonogenicPositionProjection_succ_ae_eq_of_kernel_eq hn k
     (sphericalMonogenicKernel_succ_eq_gegenbauer_half' hn k)
     (continuous_euclideanCliffordCoordinateEquiv_sphericalMonogenicKernel_succ hn k) f
+
+@[deprecated (since := "2026-11-18")] alias sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half' :=
+  sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half
 
 /-! ## The projections in the form `−σ⁻¹ ω ∫ (C_k^ν(t) ω − C_{k−1}^ν(t) η) f(η) dσ(η)` -/
 
@@ -340,7 +346,7 @@ theorem sphericalMonogenicProjection_succ_ae_eq_neg_mul (hn : 2 ≤ n) (k : ℕ)
             (gegenbauerPolynomial (((n : ℝ) - 2) / 2 + 1) k).eval
               (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) • ιₙ (euclideanSpaceEquiv n η)) *
           sphereL2Clifford f η) := by
-  filter_upwards [sphericalMonogenicProjection_succ_ae_eq_gegenbauer_half' hn k f] with ω h
+  filter_upwards [sphericalMonogenicProjection_succ_ae_eq_gegenbauer_half hn k f] with ω h
   rw [h]
   congr 1
   rw [← sphereIntegral_mul_left _ (integrable_sphereCoordinates_mul_of_continuous
@@ -379,7 +385,7 @@ theorem sphericalMonogenicPositionProjection_succ_ae_eq_printed (hn : 2 ≤ n) (
           (gegenbauerPolynomial (((n : ℝ) - 2) / 2 + 1) k).eval
             (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) • ιₙ (euclideanSpaceEquiv n η)) *
           ιₙ (euclideanSpaceEquiv n η)) * sphereL2Clifford f η) := by
-  filter_upwards [sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half' hn k f]
+  filter_upwards [sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half hn k f]
     with ω h
   rw [h, ← sphereIntegral_smul]
   congr 2

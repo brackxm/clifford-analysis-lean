@@ -494,7 +494,7 @@ theorem sum_fin_two_mul_eq {M : Type*} [AddCommMonoid M] (f : Fin (2 * n) → M)
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [Fin.sum_univ_two]
   congr 2 <;> ext <;> simp [e, finProdFinEquiv, pairFst, pairSnd]
-  all_goals omega
+  omega
 
 end Algebra
 

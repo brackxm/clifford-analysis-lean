@@ -6,8 +6,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Transform.CylindricalFourierSpectrum
-public import ClassicalAnalysis.HypergeometricIntegrals
-public import CliffordAnalysis.FunctionTheory.FunkHeckeIntegrable
+public import ClassicalAnalysis.SpecialFunctions.HypergeometricIntegrals
+public import CliffordAnalysis.GeneralizedPower.FunkHeckeIntegrable
 public import CliffordAnalysis.FunctionTheory.CliffordOrthogonalPolynomials
 
 /-!
@@ -859,7 +859,7 @@ theorem cylFourier_gaussRadialMonogenic_hermiteLaguerre_funkHecke (hm : 2 ≤ m)
 = 2ᵖ p! A_{m−1}/(2π)^{m/2} k!(m − 3)!/(k + m − 3)! P_k(η) ∑_ℓ (−1)^ℓ/(2ℓ)! ρ^{2ℓ}
 (∫₀^∞ L_p^{m/2+k−1}(r²) e^{−r²/2} r^{2ℓ+k+m−1} dr) (∫_{−1}^{1} (1 − t²)^{(2ℓ+m−3)/2}
 C_k^{(m−2)/2}(t) dt)`, the series converging. -/
-theorem cylFourier_gaussRadialMonogenic_hermiteLaguerre_equation_4 (hm : 3 ≤ m) {k : ℕ}
+theorem cylFourier_gaussRadialMonogenic_hermiteLaguerre_even_gegenbauer (hm : 3 ≤ m) {k : ℕ}
     (hk : Even k) {P : CliffordPolynomial m} (hP : P ∈ homogeneousMonogenicSubmodule m k)
     (p : ℕ) {η : E} (hη : ‖η‖ = 1) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     HasSum (fun l : ℕ => (-1) ^ l / ((2 * l)! : ℝ) * ρ ^ (2 * l) *
@@ -918,6 +918,10 @@ theorem cylFourier_gaussRadialMonogenic_hermiteLaguerre_equation_4 (hm : 3 ≤ m
   congr 1
   rw [integral_mul_weight_legendreSpace hm]
   simp only [hL, hC, hκ, mul_comm, mul_assoc, mul_left_comm]
+
+@[deprecated (since := "2026-11-18")]
+alias cylFourier_gaussRadialMonogenic_hermiteLaguerre_equation_4 :=
+  cylFourier_gaussRadialMonogenic_hermiteLaguerre_even_gegenbauer
 
 /-- **[BDeSS08, p. 3], A) `k` even**, the series after (4), `m ≥ 3`:
 `𝓕_cyl[H_{2p,k}(√2 x) P_k(x) e^{−|x|²/2}](ξ) = 2^{p+k/2}√π Γ(m/2 + k + p)/(Γ((1 − k)/2)
@@ -1166,7 +1170,7 @@ theorem integral_generalizedLaguerre_mul_hyp1F2 (hm : 3 ≤ m) (p : ℕ) (ξ : E
   generalize (2 : ℝ) ^ ((p : ℝ) - (m : ℝ) / 2 + 1) = X at h2 h3 h4
   generalize (2 : ℝ) ^ ((m : ℝ) / 2 - 1) = Y at h3 ⊢
   have hX : X ≠ 0 := h4.ne'
-  rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_left_inj' hG] at h2
+  rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_left_inj₀ hG] at h2
   rw [div_mul_eq_mul_div, eq_div_iff hp]
   apply mul_left_cancel₀ hX
   linear_combination (-1 : ℝ) * h2 - (Γp * S) * h3

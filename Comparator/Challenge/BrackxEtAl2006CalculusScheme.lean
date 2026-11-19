@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import ClassicalAnalysis.LogFundamental
+public import ClassicalAnalysis.PotentialTheory.LogFundamental
 public import CliffordAnalysis.Hardy.DiracEigenHardyModes
 public import CliffordAnalysis.Harmonic.MonogenicModule
 public import CliffordAnalysis.Spherical.NormalizedRadialDistributions

@@ -188,7 +188,7 @@ theorem exists_pow_mul_norm_le_of_reflected_difference (hn : 1 ≤ n)
       have h0 : |(e y).1 - t| ≤ t / 2 := by
         have := PiLp.norm_apply_le (y - y₀) 0
         simp only [PiLp.sub_apply, Real.norm_eq_abs] at this
-        have hy0 : y₀ 0 = t := by simp [y₀, p, e, ckSpaceEquiv]
+        have hy0 : y₀ 0 = t := by simp [y₀, p, e, ckSpaceEquiv_symm_apply]
         rw [hy0] at this
         simpa [e] using this.trans hy
       have hsp : (e y).2 ∈ U := by
@@ -196,7 +196,7 @@ theorem exists_pow_mul_norm_le_of_reflected_difference (hn : 1 ≤ n)
         refine (dist_pi_le_iff hη.le).2 fun j => ?_
         have := PiLp.norm_apply_le (y - y₀) j.succ
         simp only [PiLp.sub_apply, Real.norm_eq_abs] at this
-        have hyj : y₀ j.succ = x j := by simp [y₀, p, e, ckSpaceEquiv]
+        have hyj : y₀ j.succ = x j := by simp [y₀, p, e, ckSpaceEquiv_symm_apply]
         rw [hyj] at this
         rw [Real.dist_eq]
         simpa [e] using (this.trans hy).trans (by linarith [ht.2])

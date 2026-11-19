@@ -55,7 +55,7 @@ the classical `∑_α α! ā_α b_α`.
   orthogonal** (`cliffordFischerInner_positionMonogenicPiece_eq_zero_of_ne`), so the monogenic
   Fischer decomposition is an orthogonal direct sum;
 * since `|x|² = -x²` and `D² = -Δ`, multiplication by `|x|²` is adjoint to the Laplacian
-  (`cliffordFischerInner_polynomialRadiusSquared`) and a harmonic polynomial is orthogonal to
+  (`cliffordFischerInner_polynomialRadiusSq`) and a harmonic polynomial is orthogonal to
   every positive radial power (`cliffordFischerInner_polynomialRadiusPower_eq_zero_of_harmonic`).
 
 ## Scope, and what is *not* proved
@@ -448,20 +448,27 @@ theorem cliffordFischerInner_positionMonogenicPiece_eq_zero
 /-- **Multiplication by `|x|²` is adjoint to the Laplacian** for the Clifford form too: since
 `|x|² = -x²` and `D² = -Δ`, this is the position/Dirac adjointness applied twice, the two signs
 cancelling. -/
-theorem cliffordFischerInner_polynomialRadiusSquared
+theorem cliffordFischerInner_polynomialRadiusSq
     {n : ℕ} (f g : CliffordPolynomial n) :
-    cliffordFischerInner (polynomialRadiusSquared f) g =
+    cliffordFischerInner (polynomialRadiusSq f) g =
       cliffordFischerInner f (polynomialLaplacian g) := by
-  rw [polynomialRadiusSquared_apply, cliffordFischerInner_neg_left,
+  rw [polynomialRadiusSq_apply, cliffordFischerInner_neg_left,
     cliffordFischerInner_polynomialPosition, cliffordFischerInner_polynomialPosition,
     polynomialDirac_sq, cliffordFischerInner_neg_right, neg_neg, neg_neg]
 
+@[deprecated (since := "2026-11-18")]
+alias cliffordFischerInner_polynomialRadiusSquared := cliffordFischerInner_polynomialRadiusSq
+
 /-- A harmonic Clifford polynomial is orthogonal to every `|x|²`-multiple. -/
-theorem cliffordFischerInner_polynomialRadiusSquared_eq_zero_of_harmonic
+theorem cliffordFischerInner_polynomialRadiusSq_eq_zero_of_harmonic
     {n : ℕ} {g : CliffordPolynomial n} (hg : PolynomialHarmonic g) (f : CliffordPolynomial n) :
-    cliffordFischerInner (polynomialRadiusSquared f) g = 0 := by
-  rw [cliffordFischerInner_polynomialRadiusSquared, show polynomialLaplacian g = 0 from hg,
+    cliffordFischerInner (polynomialRadiusSq f) g = 0 := by
+  rw [cliffordFischerInner_polynomialRadiusSq, show polynomialLaplacian g = 0 from hg,
     cliffordFischerInner_zero_right]
+
+@[deprecated (since := "2026-11-18")]
+alias cliffordFischerInner_polynomialRadiusSquared_eq_zero_of_harmonic :=
+  cliffordFischerInner_polynomialRadiusSq_eq_zero_of_harmonic
 
 /-- A harmonic Clifford polynomial is orthogonal to every positive radial power: the
 orthogonality of the harmonic summand in the Clifford-valued harmonic Fischer decomposition. -/
@@ -471,7 +478,7 @@ theorem cliffordFischerInner_polynomialRadiusPower_eq_zero_of_harmonic
     cliffordFischerInner (polynomialRadiusPower j f) g = 0 := by
   obtain ⟨m, rfl⟩ : ∃ m, j = m + 1 := ⟨j - 1, by omega⟩
   rw [polynomialRadiusPower_succ]
-  exact cliffordFischerInner_polynomialRadiusSquared_eq_zero_of_harmonic hg _
+  exact cliffordFischerInner_polynomialRadiusSq_eq_zero_of_harmonic hg _
 
 /-! ### Pairwise orthogonality of the position-monogenic pieces -/
 

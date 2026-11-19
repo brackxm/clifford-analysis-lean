@@ -68,7 +68,7 @@ the `j`-th power of the squared radius. -/
 def radialHarmonicPiece (n d : ℕ) (j : Fin (d / 2 + 1)) :
     Submodule ℝ (MvPolynomial (Fin n) ℝ) :=
   (scalarHarmonicSubmodule n (d - 2 * (j : ℕ))).map
-    (LinearMap.mulLeft ℝ (scalarRadiusSquared n ^ (j : ℕ)))
+    (LinearMap.mulLeft ℝ (scalarRadiusSq n ^ (j : ℕ)))
 
 /-- Membership in a radial-harmonic piece: the elements are exactly the radial multiples of
 harmonic polynomials of the complementary degree. -/
@@ -76,7 +76,7 @@ theorem mem_radialHarmonicPiece
     {n d : ℕ} {j : Fin (d / 2 + 1)} {p : MvPolynomial (Fin n) ℝ} :
     p ∈ radialHarmonicPiece n d j ↔
       ∃ H ∈ scalarHarmonicSubmodule n (d - 2 * (j : ℕ)),
-        scalarRadiusSquared n ^ (j : ℕ) * H = p := by
+        scalarRadiusSq n ^ (j : ℕ) * H = p := by
   simp [radialHarmonicPiece, Submodule.mem_map]
 
 /-- Each radial-harmonic piece consists of polynomials homogeneous of degree `d`. -/
@@ -85,7 +85,7 @@ theorem radialHarmonicPiece_le (n d : ℕ) (j : Fin (d / 2 + 1)) :
   intro p hp
   obtain ⟨H, hH, rfl⟩ := mem_radialHarmonicPiece.mp hp
   have hj : (j : ℕ) ≤ d / 2 := Nat.lt_succ_iff.mp j.2
-  exact scalarRadiusSquared_pow_mul_mem (by omega) hH
+  exact scalarRadiusSq_pow_mul_mem (by omega) hH
 
 /-- **The pieces span.**  Every homogeneous polynomial of degree `d` is a sum of radial
 multiples of harmonic polynomials; this is existence of the Fischer expansion. -/
@@ -96,7 +96,7 @@ theorem iSup_radialHarmonicPiece {n : ℕ} (hn : 0 < n) (d : ℕ) :
   obtain ⟨H, hHmem, hHsum⟩ := exists_scalarHarmonicFischer_decomposition hn
     ((MvPolynomial.mem_homogeneousSubmodule d p).mp hp)
   rw [hHsum, ← Fin.sum_univ_eq_sum_range
-    (fun j => scalarRadiusSquared n ^ j * H j) (d / 2 + 1)]
+    (fun j => scalarRadiusSq n ^ j * H j) (d / 2 + 1)]
   refine Submodule.sum_mem _ fun j _ => Submodule.mem_iSup_of_mem j ?_
   exact mem_radialHarmonicPiece.mpr
     ⟨H (j : ℕ),
@@ -125,10 +125,10 @@ private theorem radialCoeffExtend_spec
 /-- Extending changes no value inside the range, so the two shapes of the Fischer sum agree. -/
 private theorem radialCoeffExtend_sum
     {n d : ℕ} (K : Fin (d / 2 + 1) → MvPolynomial (Fin n) ℝ) :
-    ∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSquared n ^ j * radialCoeffExtend K j =
-      ∑ j : Fin (d / 2 + 1), scalarRadiusSquared n ^ (j : ℕ) * K j := by
+    ∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSq n ^ j * radialCoeffExtend K j =
+      ∑ j : Fin (d / 2 + 1), scalarRadiusSq n ^ (j : ℕ) * K j := by
   rw [← Fin.sum_univ_eq_sum_range
-    (fun j => scalarRadiusSquared n ^ j * radialCoeffExtend K j) (d / 2 + 1)]
+    (fun j => scalarRadiusSq n ^ j * radialCoeffExtend K j) (d / 2 + 1)]
   refine Finset.sum_congr rfl fun j _ => ?_
   congr 1
   simp only [radialCoeffExtend, j.2, ↓reduceDIte, Fin.eta]
@@ -157,14 +157,14 @@ theorem radialHarmonicPiece_iSupIndep {n : ℕ} (hn : 0 < n) (d : ℕ) :
     mem_radialHarmonicPiece.mp (g j).2
   have hsums :
       ∑ j ∈ Finset.range (d / 2 + 1),
-          scalarRadiusSquared n ^ j * radialCoeffExtend Kf j =
+          scalarRadiusSq n ^ j * radialCoeffExtend Kf j =
         ∑ j ∈ Finset.range (d / 2 + 1),
-          scalarRadiusSquared n ^ j * radialCoeffExtend Kg j := by
+          scalarRadiusSq n ^ j * radialCoeffExtend Kg j := by
     rw [radialCoeffExtend_sum, radialCoeffExtend_sum]
-    have hf : ∑ j : Fin (d / 2 + 1), scalarRadiusSquared n ^ (j : ℕ) * Kf j =
+    have hf : ∑ j : Fin (d / 2 + 1), scalarRadiusSq n ^ (j : ℕ) * Kf j =
         ∑ j : Fin (d / 2 + 1), ((f j : MvPolynomial (Fin n) ℝ)) :=
       Finset.sum_congr rfl fun j _ => hKf' j
-    have hg : ∑ j : Fin (d / 2 + 1), scalarRadiusSquared n ^ (j : ℕ) * Kg j =
+    have hg : ∑ j : Fin (d / 2 + 1), scalarRadiusSq n ^ (j : ℕ) * Kg j =
         ∑ j : Fin (d / 2 + 1), ((g j : MvPolynomial (Fin n) ℝ)) :=
       Finset.sum_congr rfl fun j _ => hKg' j
     rw [hf, hg, ← lsum_radialHarmonicPiece_eq_sum f,

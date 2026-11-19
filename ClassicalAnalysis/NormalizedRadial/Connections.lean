@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.NormalizedRadial.Convolution
-public import ClassicalAnalysis.HilbertDiracPowerFourier
+public import ClassicalAnalysis.Fourier.HilbertDiracPowerFourier
 public import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!

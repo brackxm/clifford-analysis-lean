@@ -267,23 +267,11 @@ theorem finrank_eq_iff_injective (hf : Function.Surjective f) :
 
 The algebra map is `quaternionCornerHom` (`Euclidean/QuaternionCorner.lean`). -/
 
-@[deprecated (since := "2026-11-13")] alias quaternionVectorMap := pureQuaternion
-@[deprecated (since := "2026-11-13")] alias quaternionVectorMap_mul_self := pureQuaternion_mul_self
-@[deprecated (since := "2026-11-13")] alias quaternionCliffordHom := quaternionCornerHom
-@[deprecated (since := "2026-11-13")] alias quaternionCliffordHom_ι := quaternionCornerHom_ι
-@[deprecated (since := "2026-11-13")] alias surjective_quaternionCliffordHom :=
-  surjective_quaternionCornerHom
-@[deprecated (since := "2026-11-13")] alias quaternionCliffordHom_euclideanPseudoscalar :=
-  quaternionCornerHom_euclideanPseudoscalar
-
 /-- **`ℍ` is a non-universal Clifford algebra for `ℝ^{0,3}`** [DSS92, I.1.4, p. 56]: the map
 `Cl_{0,3} → ℍ`, `e₁, e₂, e₃ ↦ i, j, k` [DSS92, I.1.2.2 (4), p. 51], is not injective. -/
 theorem not_injective_quaternionCornerHom : ¬ Function.Injective quaternionCornerHom := by
   rw [← finrank_eq_iff_injective _ surjective_quaternionCornerHom, Quaternion.finrank_eq_four]
   norm_num
-
-@[deprecated (since := "2026-11-13")] alias not_injective_quaternionCliffordHom :=
-  not_injective_quaternionCornerHom
 
 /-- `dim ℍ = 4 = 2^{3−1}`, as (iii) predicts [DSS92, I.1.4, p. 56], `ijk = −1` being real. -/
 theorem finrank_quaternion_eq : Module.finrank ℝ (Quaternion ℝ) = 2 ^ (3 - 1) :=

@@ -9,7 +9,7 @@ module
 public import CliffordAnalysis.Hardy.HilbertDiracBoundary
 public import CliffordAnalysis.Hardy.DiracEigenHardyModes
 public import CliffordAnalysis.Harmonic.MonogenicModule
-public import ClassicalAnalysis.DiracPowerFundamental
+public import ClassicalAnalysis.PotentialTheory.DiracPowerFundamental
 
 /-!
 # The comparator challenge: [BDeS05]
@@ -544,7 +544,7 @@ theorem table_1_row_8_fourier {V : Type*} [NormedAddCommGroup V] [InnerProductSp
 /-! ### §4.3 and Table 1, rows 9–11: complex powers, from [5] = [BDKDE04]
 
 The convolutions of `T*`, `U*` are those of [5] (`Literature/BrackxEtAl2004ComplexDiracPowers.lean`),
-genuine on the Fourier side (`ClassicalAnalysis/TemperedProduct.lean`) for `Re μ > −m`; Clifford-valued
+genuine on the Fourier side (`ClassicalAnalysis/DistributionTheory/TemperedProduct.lean`) for `Re μ > −m`; Clifford-valued
 kernels in components; `∂^μ = z⁺_μ a_μ T*_{−m−μ} ∗ − z⁻_μ b_μ U*_{−m−μ} ∗` with scalar part
 `diracPowScalar` and vector part `diracPowVector`; `E^{(μ)}(0±)` is read through its stated kernels,
 `±½∂^μδ + ½𝓗∂^μ`. -/

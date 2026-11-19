@@ -324,7 +324,7 @@ theorem weightedHomogenization_gegenbauerPolynomial (μ : ℝ) (k : ℕ) (q P : 
         ((j.factorial : ℝ) * ((k - 2 * j).factorial : ℝ)) * (2 * q) ^ (k - 2 * j) * P ^ j := by
   refine sum_congr rfl fun j hj => ?_
   rw [mem_range] at hj
-  rw [coeff_gegenbauerPolynomial, ite_eq_left ⟨by omega, ⟨j, by omega⟩⟩, gegenbauerPolynomialCoeff,
+  rw [coeff_gegenbauerPolynomial, ite_eq_left ⟨by omega, ⟨j, by omega⟩⟩,
     show (k - (k - 2 * j)) / 2 = j by omega, show k - 2 * j + j = k - j by omega, mul_pow]
   ring
 
@@ -366,7 +366,6 @@ theorem derivative_gegenbauerPolynomial_succ_eq (μ : ℝ) (n : ℕ) :
   rcases Nat.even_or_odd d with ⟨j, rfl⟩ | ⟨j, rfl⟩
   · rw [show i + (j + j) + 1 = (i + 1) + 2 * j by ring, coeff_gegenbauerPolynomial_add_two_mul,
       show i + (j + j) = i + 2 * j by ring, coeff_gegenbauerPolynomial_add_two_mul]
-    simp only [gegenbauerPolynomialCoeff]
     rw [show i + 1 + j = (i + j) + 1 by ring, ascPochhammer_succ_eval, Nat.factorial_succ,
       pow_succ]
     push_cast
@@ -409,7 +408,6 @@ theorem gegenbauerPolynomial_succ_mul_eq (μ : ℝ) (n : ℕ) :
         ring
     · rw [show 2 * j + 1 + 1 = 0 + 2 * (j + 1) by ring, coeff_gegenbauerPolynomial_add_two_mul,
         show 2 * j + 1 = 1 + 2 * j by ring, coeff_gegenbauerPolynomial_add_two_mul]
-      simp only [gegenbauerPolynomialCoeff]
       rw [show 0 + (j + 1) = j + 1 by ring, show 1 + j = j + 1 by ring, Nat.factorial_succ]
       simp only [Nat.factorial_zero, Nat.factorial_one]
       push_cast
@@ -428,7 +426,6 @@ theorem gegenbauerPolynomial_succ_mul_eq (μ : ℝ) (n : ℕ) :
       · rw [coeff_gegenbauerPolynomial_of_lt μ (by omega : i + (0 + 0) < i + 1 + 1),
           show i + (0 + 0) + 1 = (i + 1) + 2 * 0 by ring, coeff_gegenbauerPolynomial_add_two_mul,
           show i + (0 + 0) = i + 2 * 0 by ring, coeff_gegenbauerPolynomial_add_two_mul]
-        simp only [gegenbauerPolynomialCoeff]
         rw [ascPochhammer_succ_eval, Nat.factorial_succ, pow_succ]
         push_cast
         have : (0 : ℝ) < i.factorial := by positivity
@@ -440,7 +437,6 @@ theorem gegenbauerPolynomial_succ_mul_eq (μ : ℝ) (n : ℕ) :
           coeff_gegenbauerPolynomial_add_two_mul,
           show (i + 2) + 2 * j = i + 2 * (j + 1) by ring,
           coeff_gegenbauerPolynomial_add_two_mul]
-        simp only [gegenbauerPolynomialCoeff]
         rw [show i + 1 + (j + 1) = (i + j + 1) + 1 by ring,
           show i + 2 + j = (i + j + 1) + 1 by ring,
           show i + (j + 1) = i + j + 1 by ring, ascPochhammer_succ_eval (i + j + 1),

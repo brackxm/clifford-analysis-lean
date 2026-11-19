@@ -7,8 +7,8 @@ module
 
 public import CliffordAnalysis.Transform.SmoothCliffordDiracWeyl
 public import CliffordAnalysis.Euclidean.BivectorLie
-public import ClassicalAnalysis.BesselProfile
-public import ClassicalAnalysis.TemperateKernelIntegral
+public import ClassicalAnalysis.SpecialFunctions.BesselProfile
+public import ClassicalAnalysis.DistributionTheory.TemperateKernelIntegral
 
 /-!
 # The Fourier–Bessel kernel
@@ -20,7 +20,7 @@ public import ClassicalAnalysis.TemperateKernelIntegral
 `J(x ∧ ξ) = 2^{(m−3)/2} Γ((m−1)/2) |x ∧ ξ|^{(3−m)/2} (J_{(m−3)/2}(|x ∧ ξ|)
   + (x ∧ ξ)/|x ∧ ξ| J_{(m−1)/2}(|x ∧ ξ|))`
 
-is, through the Bessel profile `Φ_μ(u) = Γ(μ + 1) Λ_μ(u)` (`ClassicalAnalysis/BesselProfile.lean`,
+is, through the Bessel profile `Φ_μ(u) = Γ(μ + 1) Λ_μ(u)` (`ClassicalAnalysis/SpecialFunctions/BesselProfile.lean`,
 `Φ_μ(z²) = Γ(μ + 1)(z/2)^{−μ} J_μ(z)`), the entire function
 
 `J(x ∧ ξ) = Φ_ν(|x ∧ ξ|²) + Φ_{ν+1}(|x ∧ ξ|²)/(m − 1) · (x ∧ ξ)`, `ν = (m − 3)/2`
@@ -162,6 +162,13 @@ theorem euclideanWedge_neg_left (x ξ : E) : euclideanWedge (-x) ξ = -euclidean
 
 theorem euclideanWedge_swap (x ξ : E) : euclideanWedge ξ x = -euclideanWedge x ξ :=
     wedgeBivector_swap _ _
+
+/-- The conjugate of the bivector `x ∧ ξ` is `−(x ∧ ξ)`. -/
+theorem cliffordConj_euclideanWedge (x ξ : E) : cliffordConj (euclideanWedge x ξ) =
+    -euclideanWedge x ξ := by
+  rw [← euclideanWedge_swap, euclideanWedge_eq x ξ, euclideanWedge_eq ξ x, real_inner_comm ξ x,
+    map_add, cliffordConj_mul, Algebra.algebraMap_eq_smul_one, map_smul, cliffordConj_one,
+    euclideanVec, euclideanVec, cliffordConj_ι, cliffordConj_ι, neg_mul_neg]
 
 /-- `ξ (x ∧ ξ) = −(x ∧ ξ) ξ`. -/
 theorem euclideanVec_right_mul_euclideanWedge (x ξ : E) : euclideanVec ξ * euclideanWedge x ξ =

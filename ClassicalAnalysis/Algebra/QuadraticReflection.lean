@@ -118,7 +118,7 @@ theorem quadReflectionProd_isometry {l : List M} (hl : ∀ v ∈ l, Q v ≠ 0) (
   induction l with
   | nil => rfl
   | cons v l ih =>
-    rw [quadReflectionProd_cons, Module.End.mul_apply,
+    rw [quadReflectionProd_cons, mul_apply_eq_comp,
       quadReflection_isometry (hl v (by simp)), ih fun u hu => hl u (by simp [hu])]
 
 /-- The product along the reversed list inverts the product of reflections. -/
@@ -196,7 +196,7 @@ theorem exists_quadReflectionProd_eq [Invertible (2 : K)] {n : ℕ} (b : Module.
       obtain ⟨l, hl, hlen, hfix⟩ := ih (Nat.le_of_succ_le hk)
       set g := quadReflectionProd Q l * f with hg
       have hgQ : ∀ v, Q (g v) = Q v := fun v => by
-        rw [hg, Module.End.mul_apply, quadReflectionProd_isometry hl, hf]
+        rw [hg, mul_apply_eq_comp, quadReflectionProd_isometry hl, hf]
       set i₀ : Fin n := ⟨k, hk⟩
       set x := b i₀
       set y := g x
@@ -213,7 +213,7 @@ theorem exists_quadReflectionProd_eq [Invertible (2 : K)] {n : ℕ} (b : Module.
       rcases exists_quadReflection_witt hx hyx with ⟨hs, hsy⟩ | ⟨ha, hay⟩
       · refine ⟨(y - x) :: l, List.forall_mem_cons.2 ⟨hs, hl⟩,
           by simp only [List.length_cons]; omega, fun i hi => ?_⟩
-        rw [quadReflectionProd_cons, mul_assoc, Module.End.mul_apply, ← hg]
+        rw [quadReflectionProd_cons, mul_assoc, mul_apply_eq_comp, ← hg]
         rcases hlt i hi with hi | rfl
         · rw [hfix i hi]
           exact quadReflection_of_polar_eq_zero (by rw [polar_sub_left, hyo i hi, hxo i hi,
@@ -222,7 +222,7 @@ theorem exists_quadReflectionProd_eq [Invertible (2 : K)] {n : ℕ} (b : Module.
       · refine ⟨x :: (x + y) :: l, List.forall_mem_cons.2 ⟨hx, List.forall_mem_cons.2 ⟨ha, hl⟩⟩,
           by simp only [List.length_cons]; omega, fun i hi => ?_⟩
         rw [quadReflectionProd_cons, quadReflectionProd_cons, mul_assoc, mul_assoc,
-          Module.End.mul_apply, Module.End.mul_apply, ← hg]
+          mul_apply_eq_comp, mul_apply_eq_comp, ← hg]
         rcases hlt i hi with hi | rfl
         · have h1 : quadReflection Q (x + y) (b i) = b i := quadReflection_of_polar_eq_zero
             (by rw [polar_add_left, hyo i hi, hxo i hi, add_zero])

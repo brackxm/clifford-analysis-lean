@@ -7,19 +7,19 @@ module
 
 public import CliffordAnalysis.Smooth.ScalarHarmonic
 public import CliffordAnalysis.Scalar.HeckeFourier
-public import ClassicalAnalysis.SolidHarmonicFourier
+public import ClassicalAnalysis.Fourier.SolidHarmonicFourier
 
 /-!
 # Solid harmonics are harmonic polynomials; Poisson-type limits by subordination
 
 A solid harmonic `Q` of degree `p` on `ℝ^d` (`IsSolidHarmonic` of
-`ClassicalAnalysis/SolidHarmonicFourier.lean`: smooth, homogeneous, harmonic) is the evaluation of
+`ClassicalAnalysis/Fourier/SolidHarmonicFourier.lean`: smooth, homogeneous, harmonic) is the evaluation of
 a homogeneous scalar harmonic polynomial, so the Hecke identity of `Scalar/HeckeFourier.lean`
 applies to it; with Gaussian subordination this gives the distributional limits behind the
 boundary values of the generalized Cauchy kernels of [BDKD05bb, Proposition 5.3]
 (`Hardy/GeneralizedCauchyBoundary.lean`):
 
-* `eq_iteratedFDeriv_of_homogeneous` (`ClassicalAnalysis/SolidHarmonicFourier.lean`) — a smooth
+* `eq_iteratedFDeriv_of_homogeneous` (`ClassicalAnalysis/Fourier/SolidHarmonicFourier.lean`) — a smooth
   homogeneous function of degree `p` is its `p`-th Taylor term `(1/p!) DᵖQ(0)(x, …, x)`;
 * `solidTaylorPoly`, `exists_mvPolynomial_of_isSolidHarmonic` — **a solid harmonic is a harmonic
   polynomial**: its Taylor polynomial is homogeneous, `ScalarHarmonic` and evaluates to `Q`;

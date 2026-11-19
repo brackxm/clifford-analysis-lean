@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Riesz.RieszSymbolPoles
-public import ClassicalAnalysis.SimplePoleCircleAverage
+public import ClassicalAnalysis.Calculus.SimplePoleCircleAverage
 
 /-!
 # The values of `(−iy)^α` at its poles

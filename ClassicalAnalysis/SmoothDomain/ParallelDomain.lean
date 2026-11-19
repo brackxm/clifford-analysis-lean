@@ -329,7 +329,7 @@ theorem approximatesLinearOn_parallelMap (s : ℝ) :
     simp [parallelMap, sub_eq_add_neg, add_comm]
   rw [h]
   have := (lipschitzWith_smul (-s)).comp D.lipschitzWith_collarField
-  rw [nnnorm_neg] at this
+  rw [nnNorm_neg] at this
   exact this.lipschitzOnWith
 
 /-- The constant `|s| Lip(N) < 1` is admissible for the inverse function theorem. -/
@@ -342,8 +342,8 @@ theorem parallel_admissible {s : ℝ} (hs : |s| * D.collarLip < 1) :
     have h1 : ‖(((ContinuousLinearEquiv.refl ℝ E : E ≃L[ℝ] E).symm : E ≃L[ℝ] E) :
         E →L[ℝ] E)‖₊ = 1 := by
       rw [ContinuousLinearEquiv.refl_symm, ContinuousLinearEquiv.coe_refl,
-        ContinuousLinearMap.nnnorm_id]
-    rw [h1, inv_one, ← NNReal.coe_lt_coe, NNReal.coe_mul, coe_nnnorm, Real.norm_eq_abs]
+        ContinuousLinearMap.nnNorm_id]
+    rw [h1, inv_one, ← NNReal.coe_lt_coe, NNReal.coe_mul, coe_nnNorm, Real.norm_eq_abs]
     exact_mod_cast hs
 
 /-- **The parallel map as a diffeomorphism** for `|s| Lip(N) < 1`. -/

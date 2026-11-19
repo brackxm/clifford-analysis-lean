@@ -14,7 +14,7 @@ public import CliffordAnalysis.Spherical.CliffordHermiteWavelet
 functions.  Here it is taken in the coordinates `ℂ_m = CliffordCoordVec m` of
 `Smooth/ComplexCliffordCoordinates.lean`, with real Clifford-valued functions embedded by `cliffordC`,
 and computed through the unitary transform `F = (2π)^{−m/2} F̂` on `𝓢(ℝᵐ; ℂ_m)` and its rules
-`F ∂ = i x F` (`ClassicalAnalysis/DiracWeylAlgebra.lean`), the Fourier invariance of the Gaussian
+`F ∂ = i x F` (`ClassicalAnalysis/DiracWeyl/DiracWeylAlgebra.lean`), the Fourier invariance of the Gaussian
 and the Hecke identity `F[e^{−|x|²/2} P(√2 x)] = (−i)ᵏ e^{−|y|²/2} P(√2 y)`
 (`Spherical/CliffordHermiteFunctions.lean`).
 
@@ -96,7 +96,7 @@ theorem iterate_dirac_gaussPoly (n : ℕ) (Q : CliffordPolynomial m) :
   induction n with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ', Module.End.mul_apply, ih, map_smul, dirac_gaussPoly, smul_smul, pow_succ,
+    rw [pow_succ', mul_apply_eq_comp, ih, map_smul, dirac_gaussPoly, smul_smul, pow_succ,
       Function.iterate_succ_apply']
 
 /-- **`((x − 2∂)ⁿ Q)(√2 y) = 2^{n/2} H_n(Q')(y)`** whenever `Q(√2 y) = Q'(y)`. -/
@@ -149,7 +149,7 @@ theorem unitaryFourier_dirac_pow (n : ℕ) (f : CliffordSchwartz m) :
       rw [pow_succ, ← mul_assoc, ih, smul_mul_assoc, mul_assoc, (schwartzDiracWeylFourier m).F_dirac,
         mul_smul_comm, smul_smul, ← mul_assoc, ← pow_succ, ← pow_succ]
   have := congrArg (fun T : Module.End ℂ (CliffordSchwartz m) => T f) (h n)
-  simpa only [Module.End.mul_apply, LinearMap.smul_apply, schwartzDiracWeylFourier_F_apply] using this
+  simpa only [mul_apply_eq_comp, LinearMap.smul_apply, schwartzDiracWeylFourier_F_apply] using this
 
 /-- Left multiplication by `∑ rᵢ bᵢ` in `ℂ_m`. -/
 theorem cliffordMulC_sum_smul {ι : Type*} (s : Finset ι) (r : ι → ℝ) (b : ι → EuclideanCliffordAlgebra m)
@@ -175,7 +175,7 @@ theorem pos_pow_apply (n : ℕ) (h : CliffordSchwartz m) (y : EuclideanSpace ℝ
   induction n with
   | zero => simp [cliffordMulC_one]
   | succ n ih =>
-    rw [pow_succ', Module.End.mul_apply, pos_apply, ih, ← ContinuousLinearMap.comp_apply, cliffordMulC_mul,
+    rw [pow_succ', mul_apply_eq_comp, pos_apply, ih, ← ContinuousLinearMap.comp_apply, cliffordMulC_mul,
       pow_succ']
 
 variable (m) in

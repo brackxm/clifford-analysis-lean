@@ -89,7 +89,7 @@ theorem ckCauchyKernel_sub_neg (x₀ : ℝ) (y : EuclideanPoint n) :
       (2 * x₀ * (x₀ ^ 2 + euclideanNormSq y) ^ (-((n : ℝ) + 1) / 2)) •
         (1 : EuclideanCliffordAlgebra n) := by
   rw [ckCauchyKernel_eq_smul_conj, ckCauchyKernel_eq_smul_conj]
-  simp only [ckSqNorm, ckParavectorConj, neg_sq, Algebra.algebraMap_eq_smul_one]
+  simp only [ckNormSq, ckParavectorConj, neg_sq, Algebra.algebraMap_eq_smul_one]
   rw [← smul_sub]
   rw [show (x₀ • (1 : EuclideanCliffordAlgebra n) -
       CliffordAlgebra.ι (euclideanQuadraticForm n) y) -
@@ -241,14 +241,16 @@ theorem tendsto_cliffordCauchyTransform_sub_neg
   exact (cliffordCauchyTransform_sub_neg hu huc hx₀ x).symm
 
 /-- The sup norm on `ℝ × ℝⁿ` is at most the Euclidean one. -/
-theorem norm_sq_le_ckSqNorm (q : ℝ × EuclideanPoint n) : ‖q‖ ^ 2 ≤ ckSqNorm q := by
+theorem norm_sq_le_ckNormSq (q : ℝ × EuclideanPoint n) : ‖q‖ ^ 2 ≤ ckNormSq q := by
   have h1 : |q.1| ^ 2 = q.1 ^ 2 := sq_abs _
   have h2 := sq_norm_le_euclideanNormSq q.2
   have h3 := euclideanNormSq_nonneg q.2
-  rw [Prod.norm_def, Real.norm_eq_abs, ckSqNorm]
+  rw [Prod.norm_def, Real.norm_eq_abs, ckNormSq]
   rcases le_total |q.1| ‖q.2‖ with h | h
   · rw [max_eq_right h]; show ‖q.2‖ ^ 2 ≤ q.1 ^ 2 + euclideanNormSq q.2; nlinarith [sq_nonneg q.1]
   · rw [max_eq_left h]; nlinarith
+
+@[deprecated (since := "2026-11-18")] alias norm_sq_le_ckSqNorm := norm_sq_le_ckNormSq
 
 /-- `‖E(q)‖ ≤ C ‖q‖^{−n}` off the origin. -/
 theorem exists_norm_ckCauchyKernel_le :
@@ -263,20 +265,20 @@ theorem exists_norm_ckCauchyKernel_le :
   refine ⟨‖L‖, norm_nonneg _, fun q hq => ?_⟩
   have hL : 𝔈 (ckParavectorConj q) = L q := by
     simp [L, ckParavectorConj]
-  have hpos : 0 < ckSqNorm q := ckSqNorm_pos hq
+  have hpos : 0 < ckNormSq q := ckNormSq_pos hq
   have hqpos : 0 < ‖q‖ := norm_pos_iff.2 hq
   rw [ckCauchyKernel_eq_smul_conj, map_smul, norm_smul, Real.norm_eq_abs,
     abs_of_pos (Real.rpow_pos_of_pos hpos _), hL]
   have h1 : ‖L q‖ ≤ ‖L‖ * ‖q‖ := L.le_opNorm q
-  have h2 : ckSqNorm q ^ (-((n : ℝ) + 1) / 2) ≤ (‖q‖ ^ 2) ^ (-((n : ℝ) + 1) / 2) :=
-    Real.rpow_le_rpow_of_nonpos (by positivity) (norm_sq_le_ckSqNorm q) (by
+  have h2 : ckNormSq q ^ (-((n : ℝ) + 1) / 2) ≤ (‖q‖ ^ 2) ^ (-((n : ℝ) + 1) / 2) :=
+    Real.rpow_le_rpow_of_nonpos (by positivity) (norm_sq_le_ckNormSq q) (by
       have : (0 : ℝ) ≤ n := Nat.cast_nonneg n; linarith)
   have h3 : (‖q‖ ^ 2) ^ (-((n : ℝ) + 1) / 2) * ‖q‖ = ‖q‖ ^ (-(n : ℝ)) := by
     rw [← Real.rpow_natCast, ← Real.rpow_mul hqpos.le, ← Real.rpow_add_one hqpos.ne']
     congr 1
     push_cast
     ring
-  calc ckSqNorm q ^ (-((n : ℝ) + 1) / 2) * ‖L q‖
+  calc ckNormSq q ^ (-((n : ℝ) + 1) / 2) * ‖L q‖
       ≤ (‖q‖ ^ 2) ^ (-((n : ℝ) + 1) / 2) * (‖L‖ * ‖q‖) :=
         mul_le_mul h2 h1 (norm_nonneg _) (by positivity)
     _ = ‖L‖ * ((‖q‖ ^ 2) ^ (-((n : ℝ) + 1) / 2) * ‖q‖) := by ring

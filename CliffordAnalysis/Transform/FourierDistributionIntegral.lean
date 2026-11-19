@@ -96,17 +96,17 @@ theorem integral_smul_cliffordFourierDist
       T fun t => ∫ x, φ x • 𝔈 (cliffordExp t (x₀, x)) := by
   obtain ⟨a, ha, ha0, ha1, -⟩ := exists_laplaceCutoff (n := n) (R := |R| + 2) (ε := 1) one_pos
     (by linarith [abs_nonneg R])
-  obtain ⟨U, hUdef⟩ : ∃ U : Set (EuclideanPoint n), U = {t | euclideanAbs t < |R| + 1} :=
+  obtain ⟨U, hUdef⟩ : ∃ U : Set (EuclideanPoint n), U = {t | euclideanNorm t < |R| + 1} :=
     ⟨_, rfl⟩
-  have hUo : IsOpen U := hUdef ▸ isOpen_lt continuous_euclideanAbs continuous_const
+  have hUo : IsOpen U := hUdef ▸ isOpen_lt continuous_euclideanNorm continuous_const
   have hKU : {t : EuclideanPoint n | √(∑ j, t j ^ 2) ≤ R} ⊆ U := fun t ht => by
     rw [hUdef]
-    change euclideanAbs t < |R| + 1
-    have : euclideanAbs t ≤ R := ht
+    change euclideanNorm t < |R| + 1
+    have : euclideanNorm t ≤ R := ht
     linarith [le_abs_self R]
   have hχ1 : ∀ t ∈ U, 1 - a t = 1 := fun t ht => by
     rw [hUdef] at ht
-    rw [ha0 t (by have : euclideanAbs t < |R| + 1 := ht; linarith), sub_zero]
+    rw [ha0 t (by have : euclideanNorm t < |R| + 1 := ht; linarith), sub_zero]
   have hEx : ContDiff ℝ ∞ fun z : EuclideanPoint n × EuclideanPoint n =>
       𝔈 (cliffordExp z.2 (x₀, z.1)) :=
     (contDiff_cliffordExp (n := n)).comp
@@ -140,8 +140,8 @@ theorem integral_smul_cliffordFourierDist
     · replace ht := not_le.1 ht
       have hev : (fun t => G (x, t)) =ᶠ[𝓝 t] fun _ => 0 := by
         filter_upwards [(isOpen_lt continuous_const continuous_norm).mem_nhds ht] with s hs
-        have hs' : |R| + 2 - 1 / 2 ≤ euclideanAbs s := by
-          have := norm_le_euclideanAbs s
+        have hs' : |R| + 2 - 1 / 2 ≤ euclideanNorm s := by
+          have := norm_le_euclideanNorm s
           have : ρ' < ‖s‖ := hs
           rw [hρdef] at this
           linarith

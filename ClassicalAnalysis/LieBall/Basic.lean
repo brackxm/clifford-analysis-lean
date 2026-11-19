@@ -5,8 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.Complexification
-public import ClassicalAnalysis.Auxiliary
+public import ClassicalAnalysis.Calculus.Complexification
+public import ClassicalAnalysis.Calculus.ElementaryAnalysis
 public import Mathlib.Analysis.Complex.AbsMax
 
 /-!
@@ -15,7 +15,7 @@ public import Mathlib.Analysis.Complex.AbsMax
 The Lie norm of `z ∈ ℂ^m` is `L(z) = (|z|² + √(|z|⁴ − |z²|²))^{1/2}`, `|z|² = ∑ⱼ |zⱼ|²`,
 `z² = ∑ⱼ zⱼ²`; the **Lie ball** is `LB = {L < 1}` and the **Lie sphere** is
 `LS = {e^{iθ}ω : θ ∈ ℝ, ω ∈ S^{m−1}}` [BDSVA, §2, p. 2].  Points of `ℂ^m` are functions
-`Fin m → ℂ` (as in `ClassicalAnalysis.Complexification`), real vectors live in
+`Fin m → ℂ` (as in `ClassicalAnalysis.Calculus.Complexification`), real vectors live in
 `EuclideanSpace ℝ (Fin m)`.
 
 ## Main results

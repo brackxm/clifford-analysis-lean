@@ -77,7 +77,7 @@ theorem apply_aeval_of_comm {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCo
     rw [pow_succ, ← mul_assoc,
       map_mul (Polynomial.aeval E) (Polynomial.C a * Polynomial.X ^ k) Polynomial.X,
       map_mul (Polynomial.aeval E') (Polynomial.C a * Polynomial.X ^ k) Polynomial.X,
-      Polynomial.aeval_X, Polynomial.aeval_X, Module.End.mul_apply, Module.End.mul_apply, ih, h]
+      Polynomial.aeval_X, Polynomial.aeval_X, mul_apply_eq_comp, mul_apply_eq_comp, ih, h]
 
 /-- A polynomial without constant term in `E` kills the kernel of `E`. -/
 theorem aeval_apply_eq_zero_of_apply_eq_zero {V : Type*} [AddCommGroup V] [Module ℝ V]
@@ -86,7 +86,7 @@ theorem aeval_apply_eq_zero_of_apply_eq_zero {V : Type*} [AddCommGroup V] [Modul
   have hp : p = p.divX * Polynomial.X := by
     conv_lhs => rw [← Polynomial.X_mul_divX_add p]
     rw [hp0, map_zero, add_zero, mul_comm]
-  rw [hp, map_mul, Polynomial.aeval_X, Module.End.mul_apply, hv, map_zero]
+  rw [hp, map_mul, Polynomial.aeval_X, mul_apply_eq_comp, hv, map_zero]
 
 /-- **Fischer's `R = BA`** [Fis18, §11 I, p. 65], on the functions of `x`. -/
 def fischerRelationBA (S : Finset (Fin ν →₀ ℕ)) (f : Fin ν → MvPolynomial (Fin n) ℝ) :

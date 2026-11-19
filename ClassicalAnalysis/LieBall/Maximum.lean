@@ -6,6 +6,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.LieBall.Basic
+public import ClassicalAnalysis.Calculus.CoordinatePolynomial
 public import Mathlib.Combinatorics.Nullstellensatz
 
 /-!

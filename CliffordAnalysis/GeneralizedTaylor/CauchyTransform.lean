@@ -20,7 +20,7 @@ Laurent coefficient is `L_k(C_k(F)) = Γ(k + p/2) Γ(m/2)/(Γ(p/2) Γ(k + m/2)) 
 `C_k` describes the inverse of `L_k`; for `k = 0`, `P = 1` it is Example (2), `L_0(F̂) = F`.
 
 Here `q = 1`, `p = n`, the kernel is the library's `Eₖ(x₀, x) = x̄ Pₖ(x)/|x|^{n+1+2k}`
-(`GeneralizedTaylor/CauchyKernel.lean`) and `F` is a continuous real density on `K = [a, b]`:
+(`GeneralizedPower/GeneralizedCauchyKernel.lean`) and `F` is a continuous real density on `K = [a, b]`:
 
 * **The transform**: `C_k(F)(x₀, x) = ∫_a^b F(s) Eₖ(x₀ − s, x) ds` (`generalizedCauchyTransform`),
   in coordinates.

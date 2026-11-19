@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.BallPotentialSeries
+public import ClassicalAnalysis.PotentialTheory.BallPotentialSeries
 
 /-!
 # [BDH]: Generalized inverses of elliptic systems of differential operators

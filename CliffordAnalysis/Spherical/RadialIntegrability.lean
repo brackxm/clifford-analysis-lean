@@ -20,7 +20,6 @@ range `s > −n` where `r^{n−1+s}` is integrable at `0`.
 
 ## Main results
 
-* `continuous_euclideanNorm` — `|x| = √(∑ᵢ xᵢ²)` is continuous.
 * `integrableOn_radial_ball_iff` — for `0 < n`, `g(|x|)` is integrable on the Euclidean ball
   `{|x| < R}` exactly when `r^{n−1} g(r)` is integrable on `(0, R)`; mathlib's
   `integrableOn_fun_norm_addHaar`, transported.
@@ -45,17 +44,6 @@ open MeasureTheory Set Metric Filter Topology
 namespace CliffordAnalysis
 
 variable {n : ℕ}
-
-/-- The Euclidean norm `|x|` is continuous: it is mathlib's Euclidean norm read through
-`euclideanSpaceEquiv`. -/
-theorem continuous_euclideanNorm : Continuous (euclideanNorm (n := n)) := by
-  have h : (euclideanNorm (n := n)) = fun x => ‖(euclideanSpaceEquiv n).symm x‖ :=
-    funext fun x => (norm_euclideanSpaceEquiv_symm x).symm
-  rw [h]
-  exact continuous_norm.comp (euclideanSpaceEquiv n).symm.continuous
-
-theorem euclideanNorm_nonneg (x : EuclideanPoint n) : 0 ≤ euclideanNorm x :=
-  Real.sqrt_nonneg _
 
 /-- The preimage of the Euclidean ball `{|x| < R}` of `EuclideanPoint n` in
 `EuclideanSpace ℝ (Fin n)` is mathlib's ball. -/

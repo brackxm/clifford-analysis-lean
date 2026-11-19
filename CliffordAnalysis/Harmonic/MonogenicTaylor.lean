@@ -256,7 +256,7 @@ theorem cliffordPolynomialRealize_cliffordHomogeneousComponent_of_smul {P : Clif
     rw [mul_comm]
     simp_rw [mul_comm (a _)]
     exact this.symm
-  have hcoeff := congrArg (fun q => Polynomial.coeff q k) hpoly
+  have hcoeff := congrArg (fun q => AddMonoidAlgebra.coeff q k) hpoly
   simp only [Polynomial.finsetSum_coeff, Polynomial.coeff_C_mul_X_pow] at hcoeff
   rw [Finset.sum_ite_eq] at hcoeff
   simp only [ite_true] at hcoeff

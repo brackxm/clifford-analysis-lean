@@ -6,8 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.CKTaylorFueter
-public import CliffordAnalysis.FunctionTheory.CKSzegoModule
+public import CliffordAnalysis.FunctionTheory.CK.CKTaylorFueter
+public import CliffordAnalysis.FunctionTheory.CK.CKSzegoModule
 public import CliffordAnalysis.Polynomial.CliffordReproducingKernel
 public import CliffordAnalysis.Polynomial.CliffordRightFunctionals
 
@@ -208,7 +208,7 @@ theorem proposition_2_3 {p : ℕ} {Q : EuclideanPoint (n + 1) → EuclideanCliff
     Q x = ∑ j ∈ Finset.range (p + 1),
       ∑ c ∈ Finset.univ.filter (fun c : Fin (p - j) → Fin n => Monotone c),
         (x 0 ^ j / j.factorial) •
-          (ckFueterV c x * ckIterPartial (Fin.succ ∘ c) (ckPointDirac^[j] Q) x) := sorry
+          (ckFueterV c x * ckPartialWord (Fin.succ ∘ c) (ckPointDirac^[j] Q) x) := sorry
 
 /-- **[DB78, Proposition 2.3, Corollary 1], p. 561**: if the homogeneous polynomial `Q_p` of degree
 `p` is left `k`-monogenic (`k ≤ p`), then for any `x ∈ ℝ^{m+1}`,
@@ -221,7 +221,7 @@ theorem corollary_proposition_2_3 {p k : ℕ} (hk : k ≤ p)
     Q x = ∑ j ∈ Finset.range k,
       ∑ c ∈ Finset.univ.filter (fun c : Fin (p - j) → Fin n => Monotone c),
         (x 0 ^ j / j.factorial) •
-          (ckFueterV c x * ckIterPartial (Fin.succ ∘ c) (ckPointDirac^[j] Q) x) := sorry
+          (ckFueterV c x * ckPartialWord (Fin.succ ∘ c) (ckPointDirac^[j] Q) x) := sorry
 
 /-- **[DB78, Proposition 2.4], p. 561**: the polynomials `(x₀ʲ/j!) V_{l₁…l_{p−j}}`, where
 `(l₁, …, l_{p−j}) ∈ {1, 2, …, m}^{p−j}`, are both left and right `(j+1)`-monogenic in `ℝ^{m+1}`. -/
@@ -248,7 +248,7 @@ theorem theorem_2_2_ii (hn : 1 ≤ n) {Ω : Set (EuclideanPoint (n + 1))} (hΩ :
       HasSum (fun p => 𝔈 n (∑ j ∈ Finset.range (min p (k - 1) + 1), ∑ s : Fin (p - j) → Fin n,
         ((j.factorial : ℝ) * (p - j).factorial)⁻¹ • ((x 0 - a 0) ^ j •
           ((List.ofFn fun i => ckFueterZ (s i) x - ckFueterZ (s i) a).prod *
-            ckIterPartial (Fin.succ ∘ s) (ckPointDirac^[j] f) a)))) (𝔈 n (f x)) := sorry
+            ckPartialWord (Fin.succ ∘ s) (ckPointDirac^[j] f) a)))) (𝔈 n (f x)) := sorry
 
 /-! ## §3 -/
 

@@ -132,13 +132,8 @@ theorem planeWaveTransform_mem (d : ℕ) (Q : MvPolynomial (Fin n) ℝ) :
   rw [Finsupp.degree_eq_sum, Finsupp.coe_equivFunOnFinite_symm]
   exact (Finset.mem_piAntidiag.1 hk).1
 
-/-- The homogeneous polynomials of degree `d` are finite-dimensional: finitely many `⟨·, t⟩^d`
-span them (`exists_finset_span_sum_smul_X_pow_eq_homogeneousSubmodule`). -/
-instance finiteDimensional_homogeneousSubmodule (d : ℕ) :
-    FiniteDimensional ℝ (homogeneousSubmodule (Fin n) ℝ d) := by
-  obtain ⟨T, hT⟩ := exists_finset_span_sum_smul_X_pow_eq_homogeneousSubmodule n d
-  rw [← hT]
-  exact FiniteDimensional.span_of_finite ℝ (T.finite_toSet.image _)
+@[deprecated (since := "2026-11-18")] alias finiteDimensional_homogeneousSubmodule :=
+  ClassicalAnalysis.finiteDimensional_homogeneousSubmodule
 
 /-- **`T` is injective on the homogeneous polynomials of degree `d`**, `n ≥ 1`: if `T Q = 0`,
 `Q` is `σ`-orthogonal to every `⟨·, x⟩^d`, hence to their span, which contains `Q`; so

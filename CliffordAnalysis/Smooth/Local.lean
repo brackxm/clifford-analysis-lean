@@ -533,6 +533,24 @@ theorem CliffordSmoothOn.smoothPartial (hf : CliffordSmoothOn f Ω) (hΩ : IsOpe
     ((CliffordSmooth.smoothPartial hg i).cliffordSmoothAt x) ?_
   exact hpartial.fun_comp _
 
+/-- Iterated coordinate derivatives of a smooth function are smooth. -/
+theorem CliffordSmooth.smoothPartialWord {m : ℕ}
+    {g : EuclideanPoint m → EuclideanCliffordAlgebra m} (hg : CliffordSmooth g) :
+    ∀ L : List (Fin m), CliffordSmooth (CliffordAnalysis.smoothPartialWord L g)
+  | [] => hg
+  | i :: L => (hg.smoothPartialWord L).smoothPartial i
+
+/-- Iterated coordinate derivatives preserve smoothness on an open set. -/
+theorem CliffordSmoothOn.smoothPartialWord {m : ℕ}
+    {f : EuclideanPoint m → EuclideanCliffordAlgebra m} {U : Set (EuclideanPoint m)}
+    (hf : CliffordSmoothOn f U) (hU : IsOpen U) :
+    ∀ L : List (Fin m), CliffordSmoothOn (CliffordAnalysis.smoothPartialWord L f) U
+  | [] => hf
+  | i :: L => (hf.smoothPartialWord hU L).smoothPartial hU i
+
+@[deprecated (since := "2026-11-18")]
+alias CliffordSmoothOn.smoothPartialIter := CliffordSmoothOn.smoothPartialWord
+
 /-! ## The local Dirac square -/
 
 /-- **The Dirac operator squares to minus the Laplacian on an open set**, `D² f = -Δ f` on

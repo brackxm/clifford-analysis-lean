@@ -9,7 +9,7 @@ public import CliffordAnalysis.Hardy.SphereHilbertExtension
 public import CliffordAnalysis.Hardy.ConjugatePoissonBall
 public import CliffordAnalysis.FunctionTheory.SphericalConjugatePotential
 public import CliffordAnalysis.Spherical.MonogenicEquivariant
-public import ClassicalAnalysis.HilbertLikeOperator
+public import ClassicalAnalysis.Operator.HilbertLikeOperator
 public import CliffordAnalysis.Euclidean.BivectorLie
 
 /-!
@@ -275,7 +275,7 @@ theorem conjPoisson_kernel_eq_add_wedge {ξ : EuclideanPoint n} (hξ : euclidean
     (euclideanNorm (x - ξ) ^ n)⁻¹ • (1 - ιₙ x * ιₙ x + (2 : ℝ) • (ιₙ x * ιₙ ξ)) =
       (euclideanNorm (x - ξ) ^ (n - 2 : ℤ))⁻¹ • (1 : EuclideanCliffordAlgebra n) +
         (2 / euclideanNorm (x - ξ) ^ n) • cliffordOuter (ιₙ x) (ιₙ ξ) := by
-  have hpos : 0 < euclideanNorm (x - ξ) := euclideanNorm_pos (sub_ne_zero.2 hx)
+  have hpos : 0 < euclideanNorm (x - ξ) := euclideanNorm_pos_of_ne_zero (sub_ne_zero.2 hx)
   have h2 : euclideanNormSq (x - ξ) =
       euclideanNormSq x - 2 * ∑ i, x i * ξ i + euclideanNormSq ξ := by
     simp only [euclideanNormSq, Pi.sub_apply, Finset.mul_sum, ← Finset.sum_sub_distrib,
@@ -527,7 +527,7 @@ theorem ballConjPoisson_ne_kernel {ξ : EuclideanPoint n} (hξ : euclideanNormSq
       (range_ι_eq_euclideanGrade_one ▸ LinearMap.mem_range_self _ x)
       (range_ι_eq_euclideanGrade_one ▸ LinearMap.mem_range_self _ ξ)
     set c : ℝ := (euclideanNorm (x - ξ) ^ (n - 2 : ℤ))⁻¹
-    have hc : c ≠ 0 := inv_ne_zero (zpow_pos (euclideanNorm_pos (sub_ne_zero.2 hxξ)) _).ne'
+    have hc : c ≠ 0 := inv_ne_zero (zpow_pos (euclideanNorm_pos_of_ne_zero (sub_ne_zero.2 hxξ)) _).ne'
     have h2 : c • (1 : EuclideanCliffordAlgebra n) ∈ euclideanGrade n 2 := by
       have : c • (1 : EuclideanCliffordAlgebra n) =
           ballConjPoisson x ξ - (2 / euclideanNorm (x - ξ) ^ n) • W := by rw [h]; abel
@@ -759,7 +759,7 @@ theorem sphericalConjugatePotential_homogeneous {u : EuclideanPoint n → ℝ} {
     (hk : 3 ≤ n + k) (hhom : ∀ x, ∀ t : ℝ, 0 < t → u (t • x) = t ^ k * u x)
     {x : EuclideanPoint n} (hx : x ≠ 0) :
     sphericalConjugatePotential u (fun _ => 0) 0 x = u x / ((n : ℝ) + k - 2) := by
-  have hr : 0 < euclideanNorm x := euclideanNorm_pos hx
+  have hr : 0 < euclideanNorm x := euclideanNorm_pos_of_ne_zero hx
   set r := euclideanNorm x
   have hint : ∫ ρ in (0 : ℝ)..r, ρ ^ ((n : ℤ) - 3) * u ((ρ / r) • x) =
       ∫ ρ in (0 : ℝ)..r, (r ^ k)⁻¹ * u x * ρ ^ (n + k - 3) := by
@@ -840,7 +840,7 @@ theorem radiallyNormal_ball_exterior :
   have key : ∀ x : EuclideanPoint n, x ≠ 0 → ∀ t : ℝ, 0 < t →
       (t / euclideanNorm x) • x ≠ 0 ∧ euclideanNorm ((t / euclideanNorm x) • x) = t := by
     intro x hx t ht
-    have hr := euclideanNorm_pos hx
+    have hr := euclideanNorm_pos_of_ne_zero hx
     have hn : euclideanNorm ((t / euclideanNorm x) • x) = t := by
       rw [← norm_euclideanSpaceEquiv_symm, map_smul, norm_smul, norm_euclideanSpaceEquiv_symm,
         Real.norm_eq_abs, abs_of_pos (div_pos ht hr), div_mul_cancel₀ _ hr.ne']
@@ -849,7 +849,7 @@ theorem radiallyNormal_ball_exterior :
     simp [euclideanNorm, euclideanNormSq] at hn
     exact ht.ne' hn.symm
   refine ⟨fun c hc0 hc1 x hx => ⟨hx.1, fun t ht => ?_⟩, fun c hc x hx => ⟨?_, fun t ht => ?_⟩⟩
-  · have ht0 : 0 < t := lt_of_lt_of_le (lt_min hc0 (euclideanNorm_pos hx.1)) ht.1
+  · have ht0 : 0 < t := lt_of_lt_of_le (lt_min hc0 (euclideanNorm_pos_of_ne_zero hx.1)) ht.1
     have ht1 : t < 1 := lt_of_le_of_lt ht.2 (max_lt hc1 hx.2)
     obtain ⟨h1, h2⟩ := key x hx.1 t ht0
     exact ⟨h1, by rw [h2]; exact ht1⟩

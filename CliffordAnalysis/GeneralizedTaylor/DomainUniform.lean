@@ -47,7 +47,7 @@ variable {a b : ℕ}
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv (a + b)
 
-local notation "𝔐" l => coordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
+local notation "𝔐" l => cliffordCoordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
 
 /-! ## `Γ_x` on functions of `(x, y)` -/
 

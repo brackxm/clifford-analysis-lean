@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Polyaxial.PolyaxialDomainL2
-public import ClassicalAnalysis.FibreCommutation
+public import ClassicalAnalysis.Operator.FibreCommutation
 
 /-!
 # Commutation relations for `Π_{(k)}` on `L₂(Ω_D; V)`
@@ -34,7 +34,7 @@ public import ClassicalAnalysis.FibreCommutation
 
 `V = Cl_{0,m}`, `m_j ≥ 1`. The source proves (i)–(ii) "immediately from the integral
 representation" and (iii)–(iv) on the sphere; here (ii) and (iv) are proved through the fibre
-identity `(Π_{(k)} f)(r, ·) = Π_{(k)}(f(r, ·))` of `ClassicalAnalysis/FibreCommutation.lean`, and (iv) on
+identity `(Π_{(k)} f)(r, ·) = Π_{(k)}(f(r, ·))` of `ClassicalAnalysis/Operator/FibreCommutation.lean`, and (iv) on
 the sphere by density from the polynomial statement. (ii) is stated for any measurable radial
 multiplier, `R_j` being unbounded on `L₂`. Not here: (i), which needs differentiability in the
 radii, and (iii), `Γ_{ω_j}` being a differential operator on the sphere; both are proved on
@@ -65,20 +65,8 @@ section VecMul
 
 variable {M : ℕ}
 
-/-- Left multiplication by `a ∈ Cl_{0,M}` on the Euclidean coordinates. -/
-def cliffordLeftCLM (a : EuclideanCliffordAlgebra M) :
-    EuclideanSpace ℝ (Finset (Fin M)) →L[ℝ] EuclideanSpace ℝ (Finset (Fin M)) :=
-  LinearMap.toContinuousLinearMap ((cliffordCoordinatesEuclideanEquiv M).toLinearEquiv.toLinearMap
-    ∘ₗ (euclideanCliffordCoordinateEquiv M).toLinearMap ∘ₗ LinearMap.mulLeft ℝ a ∘ₗ
-    (euclideanCliffordCoordinateEquiv M).symm.toLinearMap ∘ₗ
-    (cliffordCoordinatesEuclideanEquiv M).toLinearEquiv.symm.toLinearMap)
-
-theorem cliffordLeftCLM_apply (a : EuclideanCliffordAlgebra M)
-    (v : EuclideanSpace ℝ (Finset (Fin M))) :
-    cliffordLeftCLM a v = cliffordCoordinatesEuclideanEquiv M (euclideanCliffordCoordinateEquiv M
-      (a * (euclideanCliffordCoordinateEquiv M).symm
-        ((cliffordCoordinatesEuclideanEquiv M).symm v))) :=
-  rfl
+@[deprecated (since := "2026-11-18")] alias cliffordLeftCLM := cliffordEuclideanMulLeft
+@[deprecated (since := "2026-11-18")] alias cliffordLeftCLM_apply := cliffordEuclideanMulLeft_eq
 
 variable {Z : Type*} [MeasurableSpace Z] {ρ : Measure Z}
 
@@ -88,28 +76,28 @@ def lpVecMul (S : Finset (Fin M)) {c : Fin M → Z → ℝ} (hc : ∀ i, AEStron
     {C : ℝ} (hC : ∀ i z, |c i z| ≤ C) :
     Lp (EuclideanSpace ℝ (Finset (Fin M))) 2 ρ →L[ℝ] Lp (EuclideanSpace ℝ (Finset (Fin M))) 2 ρ :=
   ∑ i ∈ S, (lpMulReal (hc i) (hC i)).comp
-    ((cliffordLeftCLM (euclideanCliffordGenerator i)).compLpL 2 ρ)
+    ((cliffordEuclideanMulLeft (euclideanCliffordGenerator i)).compLpL 2 ρ)
 
 /-- `lpVecMul` is the pointwise left multiplication by `v(z) = ∑_{i ∈ S} c_i(z) e_i`. -/
 theorem lpVecMul_ae_eq (S : Finset (Fin M)) {c : Fin M → Z → ℝ}
     (hc : ∀ i, AEStronglyMeasurable (c i) ρ) {C : ℝ} (hC : ∀ i z, |c i z| ≤ C)
     (H : Lp (EuclideanSpace ℝ (Finset (Fin M))) 2 ρ) :
     lpVecMul S hc hC H =ᵐ[ρ] fun z =>
-      cliffordLeftCLM (∑ i ∈ S, c i z • euclideanCliffordGenerator i) (H z) := by
+      cliffordEuclideanMulLeft (∑ i ∈ S, c i z • euclideanCliffordGenerator i) (H z) := by
   have h₂ : ∀ᵐ z ∂ρ, ∀ i, lpMulReal (hc i) (hC i)
-      ((cliffordLeftCLM (euclideanCliffordGenerator i)).compLpL 2 ρ H) z =
-        c i z • cliffordLeftCLM (euclideanCliffordGenerator i) (H z) := by
+      ((cliffordEuclideanMulLeft (euclideanCliffordGenerator i)).compLpL 2 ρ H) z =
+        c i z • cliffordEuclideanMulLeft (euclideanCliffordGenerator i) (H z) := by
     refine ae_all_iff.2 fun i => ?_
     filter_upwards [lpMulReal_ae_eq (hc i) (hC i)
-      ((cliffordLeftCLM (euclideanCliffordGenerator i)).compLpL 2 ρ H),
-      (cliffordLeftCLM (euclideanCliffordGenerator i)).coeFn_compLpL (μ := ρ) (p := 2) H]
+      ((cliffordEuclideanMulLeft (euclideanCliffordGenerator i)).compLpL 2 ρ H),
+      (cliffordEuclideanMulLeft (euclideanCliffordGenerator i)).coeFn_compLpL (μ := ρ) (p := 2) H]
       with z e₁ e₂
     rw [e₁, e₂]
   filter_upwards [Lp.coeFn_fun_finsetSum S fun i => (lpMulReal (hc i) (hC i)).comp
-    ((cliffordLeftCLM (euclideanCliffordGenerator i)).compLpL 2 ρ) H, h₂] with z h₁ h₂
+    ((cliffordEuclideanMulLeft (euclideanCliffordGenerator i)).compLpL 2 ρ) H, h₂] with z h₁ h₂
   simp only [lpVecMul, FunLike.coe_sum, Finset.sum_apply] at h₁ ⊢
   rw [h₁]
-  simp only [ContinuousLinearMap.coe_comp, Function.comp_apply, h₂, cliffordLeftCLM_apply,
+  simp only [ContinuousLinearMap.coe_comp, Function.comp_apply, h₂, cliffordEuclideanMulLeft_eq,
     Finset.sum_mul, smul_mul_assoc, map_sum, map_smul]
 
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {μ : Measure X} {ν : Measure Y}
@@ -122,17 +110,17 @@ theorem ae_l2Fibre_lpVecMul_snd (S : Finset (Fin M)) {c : Fin M → Y → ℝ}
     ∀ᵐ x ∂μ, l2Fibre (lpVecMul (c := fun i (z : X × Y) => c i z.2) S (fun i => (hc i).comp_snd)
       (fun i z => hC i z.2) F) x = lpVecMul S hc hC (l2Fibre F x) := by
   have h₂ : ∀ᵐ x ∂μ, ∀ i, l2Fibre (lpMulReal (c := fun z : X × Y => c i z.2) (hc i).comp_snd
-      (fun z => hC i z.2) ((cliffordLeftCLM (euclideanCliffordGenerator i)).compLpL 2 (μ.prod ν)
+      (fun z => hC i z.2) ((cliffordEuclideanMulLeft (euclideanCliffordGenerator i)).compLpL 2 (μ.prod ν)
         F)) x = lpMulReal (hc i) (hC i)
-          (l2Fibre ((cliffordLeftCLM (euclideanCliffordGenerator i)).compLpL 2 (μ.prod ν) F) x) :=
+          (l2Fibre ((cliffordEuclideanMulLeft (euclideanCliffordGenerator i)).compLpL 2 (μ.prod ν) F) x) :=
     ae_all_iff.2 fun i => ae_l2Fibre_lpMulReal_snd (hc i) (hC i) _
-  have h₃ : ∀ᵐ x ∂μ, ∀ i, l2Fibre ((cliffordLeftCLM (euclideanCliffordGenerator i)).compLpL 2
-      (μ.prod ν) F) x = (cliffordLeftCLM (euclideanCliffordGenerator i)).compLpL 2 ν
+  have h₃ : ∀ᵐ x ∂μ, ∀ i, l2Fibre ((cliffordEuclideanMulLeft (euclideanCliffordGenerator i)).compLpL 2
+      (μ.prod ν) F) x = (cliffordEuclideanMulLeft (euclideanCliffordGenerator i)).compLpL 2 ν
         (l2Fibre F x) :=
     ae_all_iff.2 fun i => ae_l2Fibre_compLpL _ F
   filter_upwards [ae_l2Fibre_sum S fun i => (lpMulReal (c := fun z : X × Y => c i z.2)
     (hc i).comp_snd (fun z => hC i z.2)).comp
-      ((cliffordLeftCLM (euclideanCliffordGenerator i)).compLpL 2 (μ.prod ν)) F, h₂, h₃]
+      ((cliffordEuclideanMulLeft (euclideanCliffordGenerator i)).compLpL 2 (μ.prod ν)) F, h₂, h₃]
     with x h₁ h₂ h₃
   simp only [lpVecMul, FunLike.coe_sum, Finset.sum_apply] at h₁ ⊢
   rw [h₁]

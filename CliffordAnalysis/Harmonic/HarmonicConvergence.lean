@@ -471,7 +471,7 @@ theorem tendstoLocallyUniformlyOn_smoothInversion {ι : Type*} {l : Filter ι}
     rfl
   have hinv : ContinuousOn inversionMap U := fun y hy =>
     (differentiableAt_inversionMap hy.1).continuousAt.continuousWithinAt
-  have h1 := hlim.comp inversionMap (fun y hy => hy.2) hinv
+  have h1 := hlim.comp inversionMap (fun y (hy : y ∈ U) => hy.2) hinv
   have hK : ContinuousOn (cliffordCoordinates (cauchyKernel n)) U := fun y hy =>
     (cliffordSmoothAt_cauchyKernel hy.1).continuousAt.continuousWithinAt
   simp only [hcoord]
@@ -498,7 +498,7 @@ theorem tendstoLocallyUniformlyOn_kelvinTransform {ι : Type*} {l : Filter ι}
     simp [B, kelvinTransform, cliffordCoordinates_apply]
   have hinv : ContinuousOn inversionMap U := fun y hy =>
     (differentiableAt_inversionMap hy.1).continuousAt.continuousWithinAt
-  have h1 := hlim.comp inversionMap (fun y hy => hy.2) hinv
+  have h1 := hlim.comp inversionMap (fun y (hy : y ∈ U) => hy.2) hinv
   have hK : ContinuousOn (fun y : EuclideanPoint n => euclideanNormSq y ^ ((2 - (n : ℝ)) / 2)) U :=
     fun y hy => ((contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).continuous.continuousAt.rpow_const
       (Or.inl (euclideanNormSq_ne_zero hy.1))).continuousWithinAt

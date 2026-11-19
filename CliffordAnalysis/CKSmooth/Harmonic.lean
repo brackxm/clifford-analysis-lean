@@ -50,21 +50,18 @@ variable {n : ℕ}
 
 /-! ## `ℝ^{n+1}` as `ℝ × ℝⁿ` -/
 
-/-- `ℝ^{n+1}`, mathlib's Euclidean space, as `ℝ × ℝⁿ`: `y ↦ (y₀, (y_{j+1})ⱼ)`. -/
+/-- `ℝ^{n+1}`, mathlib's Euclidean space, as `ℝ × ℝⁿ`: `y ↦ (y₀, (y_{j+1})ⱼ)`, the splitting
+`ckPointEquiv` read on `EuclideanSpace`. -/
 def ckSpaceEquiv (n : ℕ) : EuclideanSpace ℝ (Fin (n + 1)) ≃L[ℝ] ℝ × EuclideanPoint n :=
-  LinearEquiv.toContinuousLinearEquiv
-    { toFun := fun y => (y 0, fun j => y j.succ)
-      invFun := fun p => WithLp.toLp 2 (Fin.cons p.1 p.2 : Fin (n + 1) → ℝ)
-      map_add' := fun y z => by ext <;> simp
-      map_smul' := fun c y => by ext <;> simp
-      left_inv := fun y => by
-        ext i
-        refine Fin.cases ?_ (fun j => ?_) i <;> simp
-      right_inv := fun p => by ext <;> simp }
+  (euclideanSpaceEquiv (n + 1)).trans (ckPointEquiv n)
 
 @[simp]
 theorem ckSpaceEquiv_apply (y : EuclideanSpace ℝ (Fin (n + 1))) :
     ckSpaceEquiv n y = (y 0, fun j => y j.succ) :=
+  rfl
+
+theorem ckSpaceEquiv_symm_apply (p : ℝ × EuclideanPoint n) :
+    (ckSpaceEquiv n).symm p = WithLp.toLp 2 (Fin.cons p.1 p.2 : Fin (n + 1) → ℝ) :=
   rfl
 
 theorem ckSpaceEquiv_single_zero :

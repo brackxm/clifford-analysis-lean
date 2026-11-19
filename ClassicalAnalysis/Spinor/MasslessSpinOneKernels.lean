@@ -304,10 +304,10 @@ theorem map_tripleDual_le (k : ℕ) :
 
 theorem fieldRadiusSq_pow_eq (j : ℕ) : fieldRadiusSq ^ j = fieldRadiusPow j := by
   induction j with
-  | zero => exact LinearMap.ext fun φ => by rw [pow_zero, Module.End.one_apply, fieldRadiusPow_zero]
+  | zero => exact LinearMap.ext fun φ => by rw [pow_zero, one_apply_eq_self, fieldRadiusPow_zero]
   | succ j ih =>
     refine LinearMap.ext fun φ => ?_
-    rw [pow_succ, Module.End.mul_apply, ih, fieldRadiusPow_succ]
+    rw [pow_succ, mul_apply_eq_comp, ih, fieldRadiusPow_succ]
 
 theorem dualDPlus_dualEPlus {φ : SpinField} (hφ : φ ∈ symField) :
     dualDPlus (dualEPlus φ) = (-(1 / 2) : ℂ) • fieldRadiusSq φ := by

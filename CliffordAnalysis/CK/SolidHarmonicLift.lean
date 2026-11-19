@@ -7,6 +7,7 @@ module
 
 public import CliffordAnalysis.CK.RieszBasis
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 # Delanghe's basis algorithm for the solid harmonics
@@ -258,31 +259,35 @@ theorem finrank_solidHarmonicSubmodule_succ (hn : 1 ≤ n) (k : ℕ) :
 
 /-- **`Δ(|x|² ·)` is injective**, `n ≥ 1`: `Δ(|x|²q) = 0` forces `q = 0`, as
 `⟨|x|²q, |x|²q⟩ = ⟨q, Δ(|x|²q)⟩` and the Fischer form is definite. -/
-theorem eq_zero_of_scalarLaplacian_scalarRadiusSquared_mul (hn : 0 < n) {q : MvPolynomial (Fin n) ℝ}
-    (h : scalarLaplacian (scalarRadiusSquared n * q) = 0) : q = 0 := by
-  have h0 : scalarRadiusSquared n * q = 0 := by
-    rw [← fischerInner_self_eq_zero_iff, fischerInner_scalarRadiusSquared_mul, h,
+theorem eq_zero_of_scalarLaplacian_scalarRadiusSq_mul (hn : 0 < n) {q : MvPolynomial (Fin n) ℝ}
+    (h : scalarLaplacian (scalarRadiusSq n * q) = 0) : q = 0 := by
+  have h0 : scalarRadiusSq n * q = 0 := by
+    rw [← fischerInner_self_eq_zero_iff, fischerInner_scalarRadiusSq_mul, h,
       fischerInner_zero_right]
   refine (mul_eq_zero.mp h0).resolve_left fun hr => ?_
   have he := congrArg (eval fun _ : Fin n => (1 : ℝ)) hr
-  simp [scalarRadiusSquared] at he
+  simp [scalarRadiusSq, ClassicalAnalysis.polyRadiusSq] at he
   omega
+
+@[deprecated (since := "2026-11-18")]
+alias eq_zero_of_scalarLaplacian_scalarRadiusSquared_mul :=
+  eq_zero_of_scalarLaplacian_scalarRadiusSq_mul
 
 /-- **A right inverse of `Δ` in `|x|²P_d`**, `n ≥ 1`: every homogeneous `f` of degree `d` is
 `Δ(|x|²u)` for a homogeneous `u` of degree `d`, `u = ∑ⱼ cⱼ⁻¹|x|^{2j}Hⱼ` from the harmonic Fischer
 decomposition `f = ∑ⱼ |x|^{2j}Hⱼ`, `cⱼ = 2(j + 1)(2(d − 2j) + n + 2j)`. -/
-theorem exists_isHomogeneous_scalarLaplacian_scalarRadiusSquared_mul_eq (hn : 0 < n) {d : ℕ}
+theorem exists_isHomogeneous_scalarLaplacian_scalarRadiusSq_mul_eq (hn : 0 < n) {d : ℕ}
     {f : MvPolynomial (Fin n) ℝ} (hf : f.IsHomogeneous d) :
     ∃ u : MvPolynomial (Fin n) ℝ, u.IsHomogeneous d ∧
-      scalarLaplacian (scalarRadiusSquared n * u) = f := by
+      scalarLaplacian (scalarRadiusSq n * u) = f := by
   obtain ⟨H, hH, rfl⟩ := exists_scalarHarmonicFischer_decomposition hn hf
   set c : ℕ → ℝ := fun j => ((2 * (j + 1) * (2 * (d - 2 * j) + n + 2 * j) : ℕ) : ℝ) with hc
   have hc0 : ∀ j, c j ≠ 0 := fun j => by
     simp only [hc]
     exact_mod_cast (by positivity : 2 * (j + 1) * (2 * (d - 2 * j) + n + 2 * j) ≠ 0)
-  have hr : (scalarRadiusSquared n).IsHomogeneous 2 :=
+  have hr : (scalarRadiusSq n).IsHomogeneous 2 :=
     IsHomogeneous.sum _ _ _ fun i _ => isHomogeneous_X_pow i 2
-  refine ⟨∑ j ∈ Finset.range (d / 2 + 1), (c j)⁻¹ • (scalarRadiusSquared n ^ j * H j), ?_, ?_⟩
+  refine ⟨∑ j ∈ Finset.range (d / 2 + 1), (c j)⁻¹ • (scalarRadiusSq n ^ j * H j), ?_, ?_⟩
   · refine IsHomogeneous.sum _ _ _ fun j hj => ?_
     have hjd : 2 * j ≤ d := by have := Finset.mem_range.mp hj; omega
     have h := (hr.pow j).mul (hH j hj).1
@@ -292,9 +297,13 @@ theorem exists_isHomogeneous_scalarLaplacian_scalarRadiusSquared_mul_eq (hn : 0 
   · rw [Finset.mul_sum, map_sum]
     refine Finset.sum_congr rfl fun j hj => ?_
     rw [mul_smul_comm, map_smul, ← mul_assoc, ← pow_succ',
-      scalarLaplacian_scalarRadiusSquared_pow_succ_mul j
+      scalarLaplacian_scalarRadiusSq_pow_succ_mul j
         ((mem_scalarHarmonicSubmodule _).mpr (hH j hj)),
       ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, inv_mul_cancel₀ (hc0 j), one_smul]
+
+@[deprecated (since := "2026-11-18")]
+alias exists_isHomogeneous_scalarLaplacian_scalarRadiusSquared_mul_eq :=
+  exists_isHomogeneous_scalarLaplacian_scalarRadiusSq_mul_eq
 
 /-- **The correction of [Del07, (2.3)], p. 1052**, `n ≥ 1`: for a solid harmonic `U` of degree `k`
 there is exactly one homogeneous `u′` of degree `k − 1` in the spatial variables with
@@ -313,17 +322,17 @@ theorem existsUnique_scalarLaplacian_neg_mul_eq_pderiv_none (hn : 1 ≤ n) {k : 
       (fun v : Option (Fin n) => Option.elim v (0 : MvPolynomial (Fin n) ℝ) X) (n := 1)
       (fun v => by cases v <;> simp [isHomogeneous_zero, isHomogeneous_X])
     rwa [one_mul] at h
-  obtain ⟨u, hu, hΔ⟩ := exists_isHomogeneous_scalarLaplacian_scalarRadiusSquared_mul_eq
+  obtain ⟨u, hu, hΔ⟩ := exists_isHomogeneous_scalarLaplacian_scalarRadiusSq_mul_eq
     (by omega) hfh
   refine ⟨-u, ⟨hu.neg, ?_⟩, ?_⟩
   · rw [neg_mul_neg]
     exact hΔ
   · rintro v ⟨-, hv⟩
-    change scalarLaplacian (-(scalarRadiusSquared n) * v) = f at hv
-    have h0 : scalarLaplacian (scalarRadiusSquared n * (-v - u)) = 0 := by
-      rw [show scalarRadiusSquared n * (-v - u) =
-        -(scalarRadiusSquared n) * v - scalarRadiusSquared n * u by ring, map_sub, hv, hΔ, sub_self]
-    have := eq_zero_of_scalarLaplacian_scalarRadiusSquared_mul (by omega) h0
+    change scalarLaplacian (-(scalarRadiusSq n) * v) = f at hv
+    have h0 : scalarLaplacian (scalarRadiusSq n * (-v - u)) = 0 := by
+      rw [show scalarRadiusSq n * (-v - u) =
+        -(scalarRadiusSq n) * v - scalarRadiusSq n * u by ring, map_sub, hv, hΔ, sub_self]
+    have := eq_zero_of_scalarLaplacian_scalarRadiusSq_mul (by omega) h0
     linear_combination -this
 
 /-- Along `x₀`, a polynomial has the derivative `∂₀`:
@@ -413,11 +422,11 @@ theorem exists_solidHarmonic_eq_timePrimitive_sub {k : ℕ} {U : MvPolynomial (O
         rw [hUk, pderiv_C]
       rcases Nat.eq_zero_or_pos n with rfl | hn
       · simp [hw, isHomogeneous_zero]
-      · have h0 : scalarLaplacian (scalarRadiusSquared n * u) = 0 := by
+      · have h0 : scalarLaplacian (scalarRadiusSq n * u) = 0 := by
           have := hΔ
           rw [hU0, map_zero, hw, neg_mul, map_neg, neg_eq_zero] at this
           exact this
-        rw [hw, eq_zero_of_scalarLaplacian_scalarRadiusSquared_mul hn h0, mul_zero]
+        rw [hw, eq_zero_of_scalarLaplacian_scalarRadiusSq_mul hn h0, mul_zero]
         exact isHomogeneous_zero _ _ _
     · have hr : (-(∑ j : Fin n, X j ^ 2 : MvPolynomial (Fin n) ℝ)).IsHomogeneous 2 :=
         (IsHomogeneous.sum _ _ _ fun i _ => isHomogeneous_X_pow i 2).neg

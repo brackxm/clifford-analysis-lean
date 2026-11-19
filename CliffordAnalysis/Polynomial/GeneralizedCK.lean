@@ -202,7 +202,7 @@ theorem eq_generalizedCKCoeff_smul_of_polynomialDirac_eq_zero (hST : Disjoint S 
       ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun l _ => ?_
     rw [hH]
-    simp only [← Module.End.pow_apply, map_add, map_smul]
+    simp only [← pow_apply_eq_iterate, map_add, map_smul]
   have hH0 : ∀ l ≤ N, H l = 0 := by
     have hv := eq_zero_of_sum_blockEuler_eq_zero (S := S) (k := k) N
       (fun l => (blockPosition S)^[l] (H l)) (fun l => by
@@ -244,7 +244,7 @@ theorem sum_eq_generalizedCKExtension (hST : Disjoint S T) (hcov : S ∪ T = uni
   have h' := (eq_generalizedCKCoeff_smul_of_polynomialDirac_eq_zero hST hcov hS F hFD hFE hFN h).1
   rw [generalizedCKExtension]
   refine Finset.sum_congr rfl fun l hl => ?_
-  rw [h' l (by simp at hl; omega), ← Module.End.pow_apply, map_smul, Module.End.pow_apply]
+  rw [h' l (by simp at hl; omega), ← pow_apply_eq_iterate, map_smul, pow_apply_eq_iterate]
 
 
 end CliffordAnalysis

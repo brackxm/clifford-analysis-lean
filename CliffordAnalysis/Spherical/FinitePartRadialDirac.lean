@@ -49,7 +49,7 @@ Fourier images of `∂T_λ` and `2πi y F[T_λ]`, for `−m < λ < 0`
 (`exists_radialFinitePartCoord_ne_printedFourierDirac`).
 
 The rules hold for `s + m − 1` off `{0, −1, −2, …}`, the hypotheses of the derivative rule of
-`ClassicalAnalysis/FinitePart.lean` (the source's `λ ≠ −m − 2l` excludes only the genuine poles; the
+`ClassicalAnalysis/DistributionTheory/FinitePart.lean` (the source's `λ ≠ −m − 2l` excludes only the genuine poles; the
 removable ones are not treated here).
 
 See the reference key in `references.md`.

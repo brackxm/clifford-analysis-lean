@@ -113,7 +113,7 @@ theorem lemma_3_1_i {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff �
     (hkl : k ≤ l) :
     hessianTrace^[l] (fun y => normSqPow m k y * φ y) 0 =
       evenDescProd l k * shiftDescProd (m + 2 * l - 2) k * hessianTrace^[l - k] φ 0 :=
-  lemma_3_1_i_core hφ k l hkl
+  iterate_hessianTrace_normSqPow_mul_zero hφ k l hkl
 
 /-- **[BDeS04b, Lemma 3.1 (ii)], p. 4**: `x^{2k−1}∂^{2l}δ = (2l)⋯(2l − 2k + 2)(m + 2l − 2)⋯
 (m + 2l − 2k + 2) ∂^{2l−2k+1}δ`, applied to `φ` in coordinates, with `k + 1` for `k`:
@@ -123,7 +123,7 @@ theorem lemma_3_1_ii {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff �
     hessianTrace^[l] (fun y => normSqPow m k y * (y j * φ y)) 0 =
       evenDescProd l (k + 1) * shiftDescProd (m + 2 * l - 2) k *
         coordDeriv j (hessianTrace^[l - (k + 1)] φ) 0 :=
-  lemma_3_1_ii_core hφ j k l hkl
+  iterate_hessianTrace_normSqPow_mul_coord_mul_zero hφ j k l hkl
 
 /-- **[BDeS04b, Lemma 3.1 (iii)], p. 4**: `x^{2k}∂^{2l+1}δ = ∂^{2l+1}δ x^{2k} = (2l)⋯(2l − 2k + 2)
 (m + 2l)(m + 2l − 2)⋯(m + 2l − 2k + 2) ∂^{2l−2k+1}δ`, applied to `φ` in coordinates. -/
@@ -131,7 +131,7 @@ theorem lemma_3_1_iii {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff 
     (k l : ℕ) (hkl : k ≤ l) :
     coordDeriv j (hessianTrace^[l] (fun y => normSqPow m k y * φ y)) 0 =
       evenDescProd l k * shiftDescProd (m + 2 * l) k * coordDeriv j (hessianTrace^[l - k] φ) 0 :=
-  lemma_3_1_iii_core hφ j k l hkl
+  coordDeriv_iterate_hessianTrace_normSqPow_mul_zero hφ j k l hkl
 
 /-- **[BDeS04b, Lemma 3.1 (iv)], p. 4**: `x^{2k+1}∂^{2l+1}δ = (2l)⋯(2l − 2k + 2)(m + 2l)⋯(m + 2l − 2k)
 ∂^{2l−2k}δ`, its scalar part applied to `φ`. -/
@@ -139,7 +139,7 @@ theorem lemma_3_1_iv {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff �
     (hkl : k ≤ l) :
     ∑ a, coordDeriv a (hessianTrace^[l] (fun y => normSqPow m k y * (y a * φ y))) 0 =
       evenDescProd l k * shiftDescProd (m + 2 * l) (k + 1) * hessianTrace^[l - k] φ 0 :=
-  lemma_3_1_iv_core hφ k l hkl
+  sum_coordDeriv_iterate_hessianTrace_normSqPow_mul_coord_mul_zero hφ k l hkl
 
 /-- **[BDeS04b, Lemma 3.1 (iv)], p. 4**: `x^{2k+1}∂^{2l+1}δ = ∂^{2l+1}δ x^{2k+1}`, their bivector parts
 agreeing: `∂ₐΔˡ(|y|^{2k}y_bφ)(0) = ∂_bΔˡ(|y|^{2k}yₐφ)(0)`. -/
@@ -147,21 +147,21 @@ theorem lemma_3_1_iv_comm {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContD
     (a b : Fin m) :
     coordDeriv a (hessianTrace^[l] (fun y => normSqPow m k y * (y b * φ y))) 0 =
       coordDeriv b (hessianTrace^[l] (fun y => normSqPow m k y * (y a * φ y))) 0 :=
-  CliffordAnalysis.lemma_3_1_iv_comm hφ k l a b
+  CliffordAnalysis.coordDeriv_iterate_hessianTrace_normSqPow_mul_coord_mul_zero_comm hφ k l a b
 
 /-- **[BDeS04b, Remark 3.2], p. 4**: `x^{2l}∂^{2l}δ = 2^{2l} l! Γ(m/2 + l)/Γ(m/2) δ`. -/
 theorem remark_3_2_even {m : ℕ} (hm : 0 < m) {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (l : ℕ) :
     hessianTrace^[l] (fun y => normSqPow m l y * φ y) 0 =
       2 ^ (2 * l) * l.factorial * (Real.Gamma (m / 2 + l) / Real.Gamma (m / 2)) * φ 0 :=
-  CliffordAnalysis.remark_3_2_even hm hφ l
+  CliffordAnalysis.iterate_hessianTrace_normSqPow_self_mul_zero hm hφ l
 
 /-- **[BDeS04b, Remark 3.2], p. 4**: `x^{2l+1}∂^{2l+1}δ = 2^{2l+1} l! Γ(m/2 + l + 1)/Γ(m/2) δ`. -/
 theorem remark_3_2_odd {m : ℕ} (hm : 0 < m) {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (l : ℕ) :
     ∑ a, coordDeriv a (hessianTrace^[l] (fun y => normSqPow m l y * (y a * φ y))) 0 =
       2 ^ (2 * l + 1) * l.factorial * (Real.Gamma (m / 2 + l + 1) / Real.Gamma (m / 2)) * φ 0 :=
-  CliffordAnalysis.remark_3_2_odd hm hφ l
+  CliffordAnalysis.sum_coordDeriv_iterate_hessianTrace_normSqPow_self_mul_coord_mul_zero hm hφ l
 
 /-- **[BDeS04b, Remark 3.2], p. 4**: `x^{p+1}∂^pδ = 0`, for `p = 2l` in coordinates and for
 `p = 2l + 1` in coordinates. -/
@@ -169,7 +169,8 @@ theorem remark_3_2_vanish {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContD
     (l : ℕ) :
     hessianTrace^[l] (fun y => normSqPow m l y * (y j * φ y)) 0 = 0 ∧
       coordDeriv j (hessianTrace^[l] (fun y => normSqPow m (l + 1) y * φ y)) 0 = 0 :=
-  ⟨remark_3_2_vanish_even hφ j l, remark_3_2_vanish_odd hφ j l⟩
+  ⟨iterate_hessianTrace_normSqPow_self_mul_coord_mul_zero hφ j l,
+      coordDeriv_iterate_hessianTrace_normSqPow_succ_self_mul_zero hφ j l⟩
 
 /-! ### §3: the normalized distributions -/
 

@@ -76,7 +76,7 @@ theorem map_solidHarmonicSubmodule (d : ℕ) :
         (renameEquiv ℝ (ckVariableEquiv n)).toLinearEquiv.toLinearMap =
       scalarHarmonicSubmodule (n + 1) d := by
   ext Q
-  rw [Submodule.mem_map_equiv, mem_solidHarmonicSubmodule, scalarHarmonicSubmodule,
+  rw [Submodule.mem_map_equiv, mem_solidHarmonicSubmodule, scalarHarmonicSubmodule, ClassicalAnalysis.harmonicSubmodule,
     Submodule.mem_inf, mem_homogeneousSubmodule, LinearMap.mem_ker]
   obtain ⟨H, rfl⟩ : ∃ H, rename (ckVariableEquiv n) H = Q :=
     ⟨rename (ckVariableEquiv n).symm Q, by

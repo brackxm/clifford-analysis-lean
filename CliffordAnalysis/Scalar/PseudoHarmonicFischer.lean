@@ -13,7 +13,7 @@ public import Mathlib.RingTheory.Flat.Basic
 # The pseudo-harmonic decomposition and the pseudo-Dirac operator
 
 [BCRS89, §4, pp. 300–301] replaces the Euclidean `r² = ∑ xᵢ²` by its pseudo-Euclidean
-counterpart `r̃² = ∑ βᵢ xᵢ²` (`pseudoRadiusSquared`), the `βᵢ` real and non-zero, and the
+counterpart `r̃² = ∑ βᵢ xᵢ²` (`pseudoRadiusSq`), the `βᵢ` real and non-zero, and the
 Laplacian by the pseudo-Laplacian `Δ̃ = ∑ (1/βᵢ) ∂²_{xᵢ}` (`pseudoLaplacian`), and states the
 decomposition of a homogeneous polynomial of degree `k`
 
@@ -25,9 +25,9 @@ decomposition of a homogeneous polynomial of degree `k`
 `pseudoHarmonic_step_unique`).  Of the "classical formulae … about Laplacians of homogeneous
 polynomials" that the source says go through, the one its algorithm rests on
 [BCRS89, §1, p. 298] is proved for `Δ̃`: `Δ̃(r̃² f) = (2n + 4d) f + r̃² Δ̃ f` for `f` of degree `d`
-(`pseudoLaplacian_pseudoRadiusSquared_mul`), hence
+(`pseudoLaplacian_pseudoRadiusSq_mul`), hence
 `Δ̃(r̃^{2l} h_{k−2l}) = 2l(2k − 2l + n − 2) r̃^{2l−2} h_{k−2l}` for `Δ̃ h = 0`
-(`pseudoLaplacian_pseudoRadiusSquared_pow_succ_mul`).  The source then introduces the Clifford
+(`pseudoLaplacian_pseudoRadiusSq_pow_succ_mul`).  The source then introduces the Clifford
 algebra `R_{p,q}` over `R^{p+q}` with `eᵢeⱼ + eⱼeᵢ = 2δᵢⱼβᵢ` — mathlib's `CliffordAlgebra` of
 the weighted sum of squares `Q(x) = ∑ βᵢ xᵢ²` (`pseudoBasis_mul_self`,
 `pseudoBasis_mul_add_swap`) — and observes that for `x = ∑ xᵢ eᵢ`,
@@ -41,7 +41,7 @@ The source says only that "all classical formulae … go through".  Here the dec
 transported from Fischer's theorem (`Scalar/FischerTheorem.lean`) by the diagonal change of
 variables `T xᵢ = cᵢ xᵢ`, `cᵢ = |βᵢ|^{−1/2}` (`diagonalScaling`): by the chain rule
 `∂ᵢ (T p) = cᵢ T(∂ᵢ p)` (`pderiv_diagonalScaling`), `T r̃² = ∑ (sign βᵢ) xᵢ² =: q`
-(`diagonalScaling_pseudoRadiusSquared`), and `q(∂) T = T Δ̃` (`fischerOperator_signedForm`),
+(`diagonalScaling_pseudoRadiusSq`), and `q(∂) T = T Δ̃` (`fischerOperator_signedForm`),
 because `βᵢ cᵢ⁴ = 1/βᵢ`.  `T` is invertible (`diagonalScaling_inv_comp`) and keeps degrees, so
 Fischer's splitting `P_{j+2} = q P_j ⊕ ker q(∂)` for the form `q ≠ 0` pulls back to the
 pseudo-harmonic one.  The two squares `x²` and `D̃²` are one algebraic fact
@@ -75,8 +75,10 @@ open MvPolynomial
 /-! ### The pseudo-Euclidean radius and the pseudo-Laplacian -/
 
 /-- The pseudo-Euclidean squared radius `r̃² = ∑ βᵢ xᵢ²` [BCRS89, §4, p. 301]. -/
-def pseudoRadiusSquared {n : ℕ} (β : Fin n → ℝ) : MvPolynomial (Fin n) ℝ :=
+def pseudoRadiusSq {n : ℕ} (β : Fin n → ℝ) : MvPolynomial (Fin n) ℝ :=
   ∑ i, C (β i) * X i ^ 2
+
+@[deprecated (since := "2026-11-18")] alias pseudoRadiusSquared := pseudoRadiusSq
 
 /-- The pseudo-Laplacian `Δ̃ = ∑ (1/βᵢ) ∂²_{xᵢ}` [BCRS89, §4, p. 301]. -/
 def pseudoLaplacian {n : ℕ} (β : Fin n → ℝ) :
@@ -94,15 +96,20 @@ theorem pseudoLaplacian_one {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
   simp [pseudoLaplacian_apply, scalarLaplacian_apply]
 
 /-- For `βᵢ = 1` the pseudo-Euclidean radius is the Euclidean one. -/
-theorem pseudoRadiusSquared_one (n : ℕ) :
-    pseudoRadiusSquared (fun _ : Fin n => (1 : ℝ)) = scalarRadiusSquared n := by
-  simp [pseudoRadiusSquared, scalarRadiusSquared]
+theorem pseudoRadiusSq_one (n : ℕ) :
+    pseudoRadiusSq (fun _ : Fin n => (1 : ℝ)) = scalarRadiusSq n := by
+  simp [pseudoRadiusSq, scalarRadiusSq, ClassicalAnalysis.polyRadiusSq]
+
+@[deprecated (since := "2026-11-18")] alias pseudoRadiusSquared_one := pseudoRadiusSq_one
 
 /-- `r̃²` is homogeneous of degree `2`. -/
-theorem pseudoRadiusSquared_isHomogeneous {n : ℕ} (β : Fin n → ℝ) :
-    (pseudoRadiusSquared β).IsHomogeneous 2 := by
-  unfold pseudoRadiusSquared
+theorem pseudoRadiusSq_isHomogeneous {n : ℕ} (β : Fin n → ℝ) :
+    (pseudoRadiusSq β).IsHomogeneous 2 := by
+  unfold pseudoRadiusSq
   exact IsHomogeneous.sum _ _ _ fun i _ => (isHomogeneous_X_pow i 2).C_mul _
+
+@[deprecated (since := "2026-11-18")]
+alias pseudoRadiusSquared_isHomogeneous := pseudoRadiusSq_isHomogeneous
 
 /-- The coefficient of `xᵢ²` in `∑ γₖ xₖ²` is `γᵢ`. -/
 theorem coeff_sum_C_mul_X_sq {n : ℕ} (γ : Fin n → ℝ) (i : Fin n) :
@@ -222,12 +229,15 @@ theorem signedForm_ne_zero {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠
     (mul_ne_zero (hβ _) (pow_ne_zero _ (pseudoScaling_ne_zero hβ _)))
 
 /-- `T r̃² = q`. -/
-theorem diagonalScaling_pseudoRadiusSquared {n : ℕ} (β : Fin n → ℝ) :
-    diagonalScaling (pseudoScaling β) (pseudoRadiusSquared β) = signedForm β := by
-  simp only [pseudoRadiusSquared, signedForm, map_sum, map_mul, map_pow, diagonalScaling_X,
+theorem diagonalScaling_pseudoRadiusSq {n : ℕ} (β : Fin n → ℝ) :
+    diagonalScaling (pseudoScaling β) (pseudoRadiusSq β) = signedForm β := by
+  simp only [pseudoRadiusSq, signedForm, map_sum, map_mul, map_pow, diagonalScaling_X,
     algHom_C, algebraMap_eq]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [mul_pow, ← C_pow, ← mul_assoc, ← C_mul]
+
+@[deprecated (since := "2026-11-18")]
+alias diagonalScaling_pseudoRadiusSquared := diagonalScaling_pseudoRadiusSq
 
 /-- **`q(∂) T = T Δ̃`.** -/
 theorem fischerOperator_signedForm {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0)
@@ -258,10 +268,10 @@ theorem pseudoLaplacian_eq_zero_iff {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i,
 /-! ### The radial identity for `Δ̃` -/
 
 /-- `∂ᵢ r̃² = 2βᵢ xᵢ`. -/
-theorem pderiv_pseudoRadiusSquared {n : ℕ} (β : Fin n → ℝ) (i : Fin n) :
-    pderiv i (pseudoRadiusSquared β) = C (2 * β i) * X i := by
+theorem pderiv_pseudoRadiusSq {n : ℕ} (β : Fin n → ℝ) (i : Fin n) :
+    pderiv i (pseudoRadiusSq β) = C (2 * β i) * X i := by
   classical
-  rw [pseudoRadiusSquared, map_sum, Finset.sum_eq_single i]
+  rw [pseudoRadiusSq, map_sum, Finset.sum_eq_single i]
   · rw [pderiv_C_mul, Derivation.leibniz_pow, pderiv_X_self, C_mul]
     simp only [smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat, mul_one]
     rw [map_ofNat]
@@ -271,18 +281,20 @@ theorem pderiv_pseudoRadiusSquared {n : ℕ} (β : Fin n → ℝ) (i : Fin n) :
       mul_zero]
   · simp
 
+@[deprecated (since := "2026-11-18")] alias pderiv_pseudoRadiusSquared := pderiv_pseudoRadiusSq
+
 /-- **`Δ̃(r̃² f) = (2n + 4d) f + r̃² Δ̃ f`** for `f` homogeneous of degree `d`: the first of the
 "classical formulae … about Laplacians of homogeneous polynomials" that [BCRS89, §4, p. 301]
 says go through for `Δ̃`. -/
-theorem pseudoLaplacian_pseudoRadiusSquared_mul {n d : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0)
+theorem pseudoLaplacian_pseudoRadiusSq_mul {n d : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0)
     {f : MvPolynomial (Fin n) ℝ} (hf : f.IsHomogeneous d) :
-    pseudoLaplacian β (pseudoRadiusSquared β * f) =
-      ((2 * n + 4 * d : ℕ) : ℝ) • f + pseudoRadiusSquared β * pseudoLaplacian β f := by
-  have h2 : ∀ i, (β i)⁻¹ • pderiv i (pderiv i (pseudoRadiusSquared β * f)) =
+    pseudoLaplacian β (pseudoRadiusSq β * f) =
+      ((2 * n + 4 * d : ℕ) : ℝ) • f + pseudoRadiusSq β * pseudoLaplacian β f := by
+  have h2 : ∀ i, (β i)⁻¹ • pderiv i (pderiv i (pseudoRadiusSq β * f)) =
       2 * f + 4 * (X i * pderiv i f) +
-        pseudoRadiusSquared β * ((β i)⁻¹ • pderiv i (pderiv i f)) := by
+        pseudoRadiusSq β * ((β i)⁻¹ • pderiv i (pderiv i f)) := by
     intro i
-    simp only [Derivation.leibniz, pderiv_pseudoRadiusSquared, pderiv_C, pderiv_X_self,
+    simp only [Derivation.leibniz, pderiv_pseudoRadiusSq, pderiv_C, pderiv_X_self,
       smul_eq_mul, mul_zero, add_zero, mul_one, map_add]
     simp only [smul_eq_C_mul]
     have hc2 : C (β i)⁻¹ * C (2 * β i) = (2 : MvPolynomial (Fin n) ℝ) := by
@@ -295,29 +307,36 @@ theorem pseudoLaplacian_pseudoRadiusSquared_mul {n d : ℕ} {β : Fin n → ℝ}
   push_cast
   ring
 
+@[deprecated (since := "2026-11-18")]
+alias pseudoLaplacian_pseudoRadiusSquared_mul := pseudoLaplacian_pseudoRadiusSq_mul
+
 /-- **`Δ̃(r̃^{2(l+1)} h) = 2(l+1)(2d + 2l + n) r̃^{2l} h`** for `h` homogeneous of degree `d`
 with `Δ̃ h = 0`: the pseudo-Euclidean form of the identity
 `Δ(r^{2l} h_{k−2l}) = 2l(2k − 2l + n − 2) r^{2l−2} h_{k−2l}` [BCRS89, §1, p. 298], with `l + 1`
 for `l` and `k = d + 2l + 2`, which [BCRS89, §4, p. 301] says goes through for `Δ̃`. -/
-theorem pseudoLaplacian_pseudoRadiusSquared_pow_succ_mul {n d : ℕ} {β : Fin n → ℝ}
+theorem pseudoLaplacian_pseudoRadiusSq_pow_succ_mul {n d : ℕ} {β : Fin n → ℝ}
     (hβ : ∀ i, β i ≠ 0) {h : MvPolynomial (Fin n) ℝ} (hh : h.IsHomogeneous d)
     (hker : pseudoLaplacian β h = 0) (l : ℕ) :
-    pseudoLaplacian β (pseudoRadiusSquared β ^ (l + 1) * h) =
-      ((2 * (l + 1) * (2 * d + 2 * l + n) : ℕ) : ℝ) • (pseudoRadiusSquared β ^ l * h) := by
+    pseudoLaplacian β (pseudoRadiusSq β ^ (l + 1) * h) =
+      ((2 * (l + 1) * (2 * d + 2 * l + n) : ℕ) : ℝ) • (pseudoRadiusSq β ^ l * h) := by
   induction l with
   | zero =>
-      rw [zero_add, pow_one, pseudoLaplacian_pseudoRadiusSquared_mul hβ hh, hker, mul_zero,
+      rw [zero_add, pow_one, pseudoLaplacian_pseudoRadiusSq_mul hβ hh, hker, mul_zero,
         add_zero, pow_zero, one_mul]
       congr 2
       ring
   | succ l ih =>
-      have hdeg : (pseudoRadiusSquared β ^ (l + 1) * h).IsHomogeneous (2 * (l + 1) + d) :=
-        ((pseudoRadiusSquared_isHomogeneous β).pow (l + 1)).mul hh
-      rw [pow_succ', mul_assoc, pseudoLaplacian_pseudoRadiusSquared_mul hβ hdeg, ih,
+      have hdeg : (pseudoRadiusSq β ^ (l + 1) * h).IsHomogeneous (2 * (l + 1) + d) :=
+        ((pseudoRadiusSq_isHomogeneous β).pow (l + 1)).mul hh
+      rw [pow_succ', mul_assoc, pseudoLaplacian_pseudoRadiusSq_mul hβ hdeg, ih,
         mul_smul_comm, ← mul_assoc, ← pow_succ', ← add_smul]
       congr 1
       push_cast
       ring
+
+@[deprecated (since := "2026-11-18")]
+alias pseudoLaplacian_pseudoRadiusSquared_pow_succ_mul :=
+  pseudoLaplacian_pseudoRadiusSq_pow_succ_mul
 
 /-! ### The pseudo-harmonic decomposition -/
 
@@ -327,7 +346,7 @@ every `f` homogeneous of degree `j + 2` is `r̃² q + h` with `q` of degree `j`,
 theorem exists_pseudoHarmonic_step {n j : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0) (hn : 0 < n)
     {f : MvPolynomial (Fin n) ℝ} (hf : f.IsHomogeneous (j + 2)) :
     ∃ q h, q.IsHomogeneous j ∧ h.IsHomogeneous (j + 2) ∧ pseudoLaplacian β h = 0 ∧
-      f = pseudoRadiusSquared β * q + h := by
+      f = pseudoRadiusSq β * q + h := by
   set c := pseudoScaling β
   have hc : ∀ i, c i ≠ 0 := pseudoScaling_ne_zero hβ
   have hc' : ∀ i, (c i)⁻¹ ≠ 0 := fun i => inv_ne_zero (hc i)
@@ -340,18 +359,18 @@ theorem exists_pseudoHarmonic_step {n j : ℕ} {β : Fin n → ℝ} (hβ : ∀ i
   refine ⟨T' q', T' h', hq'.diagonalScaling _, hh'.diagonalScaling _, ?_, ?_⟩
   · rw [pseudoLaplacian_eq_zero_iff hβ, hTT']
     exact hker
-  · rw [← hT'T f, heq, map_add, map_mul, ← diagonalScaling_pseudoRadiusSquared, hT'T]
+  · rw [← hT'T f, heq, map_add, map_mul, ← diagonalScaling_pseudoRadiusSq, hT'T]
 
 /-- **Uniqueness of one step**: `r̃² q + h = r̃² q' + h'` with `Δ̃ h = Δ̃ h' = 0` forces `q = q'`
 and `h = h'`; no degree is needed. -/
 theorem pseudoHarmonic_step_unique {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0) (hn : 0 < n)
     {q q' h h' : MvPolynomial (Fin n) ℝ} (hh : pseudoLaplacian β h = 0)
     (hh' : pseudoLaplacian β h' = 0)
-    (heq : pseudoRadiusSquared β * q + h = pseudoRadiusSquared β * q' + h') :
+    (heq : pseudoRadiusSq β * q + h = pseudoRadiusSq β * q' + h') :
     q = q' ∧ h = h' := by
   have hinj := diagonalScaling_injective (pseudoScaling_ne_zero hβ)
   have := congrArg (diagonalScaling (pseudoScaling β)) heq
-  simp only [map_add, map_mul, diagonalScaling_pseudoRadiusSquared] at this
+  simp only [map_add, map_mul, diagonalScaling_pseudoRadiusSq] at this
   obtain ⟨h1, h2⟩ := fischer_decomposition_unique (signedForm_ne_zero hβ hn)
     ((pseudoLaplacian_eq_zero_iff hβ h).mp hh) ((pseudoLaplacian_eq_zero_iff hβ h').mp hh') this
   exact ⟨hinj h1, hinj h2⟩
@@ -372,7 +391,7 @@ theorem exists_pseudoHarmonic_decomposition {n : ℕ} {β : Fin n → ℝ} (hβ 
     (hn : 0 < n) (k : ℕ) {f : MvPolynomial (Fin n) ℝ} (hf : f.IsHomogeneous k) :
     ∃ h : ℕ → MvPolynomial (Fin n) ℝ,
       (∀ i, (h i).IsHomogeneous (k - 2 * i) ∧ pseudoLaplacian β (h i) = 0) ∧
-        f = ∑ i ∈ Finset.range (k / 2 + 1), pseudoRadiusSquared β ^ i * h i := by
+        f = ∑ i ∈ Finset.range (k / 2 + 1), pseudoRadiusSq β ^ i * h i := by
   classical
   induction k using Nat.strong_induction_on generalizing f with
   | _ k ih =>
@@ -410,16 +429,16 @@ for `i < N`; no degree is needed. -/
 theorem pseudoHarmonic_decomposition_unique {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0)
     (hn : 0 < n) (N : ℕ) {h h' : ℕ → MvPolynomial (Fin n) ℝ}
     (hh : ∀ i, pseudoLaplacian β (h i) = 0) (hh' : ∀ i, pseudoLaplacian β (h' i) = 0)
-    (heq : ∑ i ∈ Finset.range N, pseudoRadiusSquared β ^ i * h i =
-      ∑ i ∈ Finset.range N, pseudoRadiusSquared β ^ i * h' i) :
+    (heq : ∑ i ∈ Finset.range N, pseudoRadiusSq β ^ i * h i =
+      ∑ i ∈ Finset.range N, pseudoRadiusSq β ^ i * h' i) :
     ∀ i < N, h i = h' i := by
   induction N generalizing h h' with
   | zero => intro i hi; omega
   | succ N ih =>
     have hsplit : ∀ g : ℕ → MvPolynomial (Fin n) ℝ,
-        ∑ i ∈ Finset.range (N + 1), pseudoRadiusSquared β ^ i * g i =
-          pseudoRadiusSquared β *
-            (∑ i ∈ Finset.range N, pseudoRadiusSquared β ^ i * g (i + 1)) + g 0 := by
+        ∑ i ∈ Finset.range (N + 1), pseudoRadiusSq β ^ i * g i =
+          pseudoRadiusSq β *
+            (∑ i ∈ Finset.range N, pseudoRadiusSq β ^ i * g (i + 1)) + g 0 := by
       intro g
       rw [Finset.sum_range_succ', Finset.mul_sum, pow_zero, one_mul]
       congr 1
@@ -533,13 +552,13 @@ def pseudoPosition {n : ℕ} (β : Fin n → ℝ) : PseudoCliffordPolynomial β 
 
 /-- **`x² = r̃²`** [BCRS89, §4, p. 301]. -/
 theorem pseudoPosition_mul_self {n : ℕ} (β : Fin n → ℝ) :
-    pseudoPosition β * pseudoPosition β = 1 ⊗ₜ pseudoRadiusSquared β := by
+    pseudoPosition β * pseudoPosition β = 1 ⊗ₜ pseudoRadiusSq β := by
   classical
   have hx : pseudoPosition β = ∑ i, (pseudoBasis β i ⊗ₜ 1) * (1 ⊗ₜ X i) := by
     simp [pseudoPosition, Algebra.TensorProduct.tmul_mul_tmul]
   rw [hx, sum_mul_sum_eq_of_anticommute]
   · simp only [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul, pseudoBasis_mul_self,
-      pseudoRadiusSquared, TensorProduct.tmul_sum]
+      pseudoRadiusSq, TensorProduct.tmul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul, smul_eq_C_mul, pow_two]
   · intro i j
@@ -581,7 +600,7 @@ theorem pseudoDirac_mul_self {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i �
     rw [LinearMap.sum_apply, LinearMap.lTensor_tmul, pseudoLaplacian, LinearMap.sum_apply,
       TensorProduct.tmul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [Module.End.mul_apply, LinearMap.lTensor_tmul, LinearMap.rTensor_tmul,
+    simp only [mul_apply_eq_comp, LinearMap.lTensor_tmul, LinearMap.rTensor_tmul,
       LinearMap.mulLeft_apply, LinearMap.smul_apply, LinearMap.coe_comp, Function.comp_apply,
       Derivation.coeFn_coe, ← mul_assoc, pseudoBasisInv_mul_self hβ,
       ← Algebra.smul_def]
@@ -592,11 +611,11 @@ theorem pseudoDirac_mul_self {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i �
   · intro i j
     refine TensorProduct.ext' fun a p => ?_
     have := LinearMap.congr_fun (pderivEnd_commute n i j).eq p
-    simp only [Module.End.mul_apply, pderivEnd_apply] at this
+    simp only [mul_apply_eq_comp, pderivEnd_apply] at this
     simp [LinearMap.lTensor_tmul, this]
   · intro i j hij
     refine TensorProduct.ext' fun a p => ?_
-    simp only [LinearMap.add_apply, Module.End.mul_apply, LinearMap.rTensor_tmul,
+    simp only [LinearMap.add_apply, mul_apply_eq_comp, LinearMap.rTensor_tmul,
       LinearMap.mulLeft_apply, LinearMap.zero_apply, ← TensorProduct.add_tmul, ← mul_assoc,
       ← add_mul, pseudoBasisInv_mul_add_swap β hij, zero_mul, TensorProduct.zero_tmul]
 
@@ -627,9 +646,9 @@ theorem pseudoDirac_printed_mul_self_ne {p q : ℕ} (hq : 0 < q) {β : Fin (p + 
       ((1 : CliffordAlgebra (pseudoQuadraticForm β)) ⊗ₜ (X j ^ 2)) = 0 := by
     rw [LinearMap.sum_apply]
     exact Finset.sum_eq_zero fun i hi => by
-      rw [Module.End.mul_apply, LinearMap.lTensor_tmul, Derivation.coeFn_coe, h0 i hi,
+      rw [mul_apply_eq_comp, LinearMap.lTensor_tmul, Derivation.coeFn_coe, h0 i hi,
         TensorProduct.tmul_zero, map_zero]
-  rw [Module.End.mul_apply, hD, map_zero, LinearMap.lTensor_tmul, pseudoLaplacian_apply] at hj
+  rw [mul_apply_eq_comp, hD, map_zero, LinearMap.lTensor_tmul, pseudoLaplacian_apply] at hj
   have hL : ∑ i, (β i)⁻¹ • pderiv i (pderiv i (X j ^ 2 : MvPolynomial (Fin (p + q)) ℝ)) =
       2 * C (β j)⁻¹ := by
     have h2 : pderiv j (2 : MvPolynomial (Fin (p + q)) ℝ) = 0 := by

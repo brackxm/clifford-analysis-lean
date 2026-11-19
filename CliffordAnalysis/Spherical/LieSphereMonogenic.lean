@@ -10,7 +10,7 @@ public import CliffordAnalysis.Smooth.ComplexCliffordCoordinates
 public import CliffordAnalysis.Spherical.SupBound
 public import CliffordAnalysis.Spherical.OmegaMultiplication
 public import CliffordAnalysis.Spherical.MonogenicEquivariant
-public import ClassicalAnalysis.HolomorphicSeries
+public import ClassicalAnalysis.Calculus.HolomorphicSeries
 
 /-!
 # Frobenius type operators and boundary values on the Lie sphere

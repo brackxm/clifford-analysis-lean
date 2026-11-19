@@ -52,7 +52,7 @@ functions, from 31.13: for a test function `u` and `0 < ε < R` some `h ∈ M_(r
 ## The argument
 
 The modules: sums by the triangle inequality, right multiples by the bound of the coordinate
-right multiplication (`cliffordCoordinateMulRight`) and `SmoothCKMonogenicAt.mul_const`.
+right multiplication (`cliffordCoordMulRight`) and `SmoothCKMonogenicAt.mul_const`.
 `ker BV ⊆ Ψ` is the converse of 31.13 for `u₁ = u₂ = 0`
 (`exists_entire_eq_sub_cliffordLaplaceSplit_of_norm_le`: the Painlevé theorem across `x₀ = 0`
 and the bound passed to `x₀ = 0` by continuity), in place of the source's appeal to 31.13
@@ -95,8 +95,8 @@ function, `0` on `B̄(0, R − ε)` and `1` on `ℝⁿ ∖ B̊(0, R − ε/2)`; 
 `[0, 1]`. -/
 theorem exists_laplaceCutoff {R ε : ℝ} (hε : 0 < ε) (hεR : ε < R) :
     ∃ a : EuclideanPoint n → ℝ, ContDiff ℝ ∞ a ∧
-      (∀ t, euclideanAbs t ≤ R - ε → a t = 0) ∧
-      (∀ t, R - ε / 2 ≤ euclideanAbs t → a t = 1) ∧ ∀ t, 0 ≤ a t ∧ a t ≤ 1 := by
+      (∀ t, euclideanNorm t ≤ R - ε → a t = 0) ∧
+      (∀ t, R - ε / 2 ≤ euclideanNorm t → a t = 1) ∧ ∀ t, 0 ≤ a t ∧ a t ≤ 1 := by
   obtain ⟨d, hd_def⟩ : ∃ d, d = (R - ε / 2) ^ 2 - (R - ε) ^ 2 := ⟨_, rfl⟩
   have hd : 0 < d := by
     rw [hd_def]
@@ -105,18 +105,18 @@ theorem exists_laplaceCutoff {R ε : ℝ} (hε : 0 < ε) (hεR : ε < R) :
     Real.smoothTransition.contDiff.comp (by fun_prop), fun t ht => ?_, fun t ht => ?_,
     fun t => ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩⟩
   · have h2 : ∑ i, t i ^ 2 ≤ (R - ε) ^ 2 := by
-      rw [← euclideanAbs_sq]
+      rw [← euclideanNormSq.eq_1, ← sq_euclideanNorm]
       exact pow_le_pow_left₀ (Real.sqrt_nonneg _) ht 2
     exact Real.smoothTransition.zero_of_nonpos
       (div_nonpos_of_nonpos_of_nonneg (by linarith) hd.le)
   · have h2 : (R - ε / 2) ^ 2 ≤ ∑ i, t i ^ 2 := by
-      rw [← euclideanAbs_sq]
+      rw [← euclideanNormSq.eq_1, ← sq_euclideanNorm]
       exact pow_le_pow_left₀ (by linarith) ht 2
     exact Real.smoothTransition.one_of_one_le ((one_le_div hd).2 (by rw [hd_def]; linarith))
 
 /-- A smooth function vanishing on `B̄(0, r)` times a kernel smooth off `t = 0` is smooth. -/
 theorem contDiff_cutoff_smul_of_contDiffAt {a : EuclideanPoint n → ℝ} (ha : ContDiff ℝ ∞ a)
-    {r : ℝ} (hr : 0 < r) (ha0 : ∀ t, euclideanAbs t ≤ r → a t = 0)
+    {r : ℝ} (hr : 0 < r) (ha0 : ∀ t, euclideanNorm t ≤ r → a t = 0)
     {K : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hK : ∀ t, t ≠ 0 → ContDiffAt ℝ ∞ K t) : ContDiff ℝ ∞ (fun t => a t • K t) := by
   rw [contDiff_iff_contDiffAt]
@@ -133,7 +133,7 @@ theorem contDiff_cutoff_smul_of_contDiffAt {a : EuclideanPoint n → ℝ} (ha : 
 and `0` on `B̄(0, r)`, `r > 0` (the `α_ε` of `exists_laplaceCutoff`), `t ↦ α(t) E₂(t, x)` is
 smooth on `ℝⁿ` for every `x ∈ ℝ^{n+1}`. -/
 theorem contDiff_cutoff_smul_cliffordExpUpper {a : EuclideanPoint n → ℝ} (ha : ContDiff ℝ ∞ a)
-    {r : ℝ} (hr : 0 < r) (ha0 : ∀ t, euclideanAbs t ≤ r → a t = 0) (p : ℝ × EuclideanPoint n) :
+    {r : ℝ} (hr : 0 < r) (ha0 : ∀ t, euclideanNorm t ≤ r → a t = 0) (p : ℝ × EuclideanPoint n) :
     ContDiff ℝ ∞ (fun t => a t • 𝔈 (cliffordExpUpper t p)) :=
   contDiff_cutoff_smul_of_contDiffAt ha hr ha0 fun t ht =>
     ((contDiffOn_cliffordExpUpper (n := n)).contDiffAt
@@ -143,7 +143,7 @@ theorem contDiff_cutoff_smul_cliffordExpUpper {a : EuclideanPoint n → ℝ} (ha
 /-- **The cut-off kernel `E_{1,ε}(·, x)` is smooth** [BDS82, 31.7, p. 256]: for `α` smooth and
 `0` on `B̄(0, r)`, `r > 0`, `t ↦ α(t) E₁(t, x)` is smooth on `ℝⁿ` for every `x ∈ ℝ^{n+1}`. -/
 theorem contDiff_cutoff_smul_cliffordExpLower {a : EuclideanPoint n → ℝ} (ha : ContDiff ℝ ∞ a)
-    {r : ℝ} (hr : 0 < r) (ha0 : ∀ t, euclideanAbs t ≤ r → a t = 0) (p : ℝ × EuclideanPoint n) :
+    {r : ℝ} (hr : 0 < r) (ha0 : ∀ t, euclideanNorm t ≤ r → a t = 0) (p : ℝ × EuclideanPoint n) :
     ContDiff ℝ ∞ (fun t => a t • 𝔈 (cliffordExpLower t p)) :=
   contDiff_cutoff_smul_of_contDiffAt ha hr ha0 fun t ht =>
     ((contDiffOn_cliffordExpLower (n := n)).contDiffAt
@@ -155,13 +155,13 @@ theorem contDiff_cutoff_smul_cliffordExpLower {a : EuclideanPoint n → ℝ} (ha
 `⟨T_t, E_{2,ε}(t, x)⟩ = ∫ α(t) E₂(t, x) u(t) dt = L₊u(x)`. -/
 theorem integral_cutoff_cliffordExpUpper_eq
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} {a : EuclideanPoint n → ℝ}
-    {R ε : ℝ} (hε : 0 < ε) (hu : ∀ t, euclideanAbs t < R → u t = 0)
-    (ha : ∀ t, R - ε / 2 ≤ euclideanAbs t → a t = 1) (p : ℝ × EuclideanPoint n) :
+    {R ε : ℝ} (hε : 0 < ε) (hu : ∀ t, euclideanNorm t < R → u t = 0)
+    (ha : ∀ t, R - ε / 2 ≤ euclideanNorm t → a t = 1) (p : ℝ × EuclideanPoint n) :
     (𝔈).symm (∫ t, 𝕄 (a t • 𝔈 (cliffordExpUpper t p)) (u t)) = cliffordLaplaceUpper u p := by
   rw [cliffordLaplaceUpper]
   congr 1
   refine integral_congr_ae (Eventually.of_forall fun t => ?_)
-  by_cases ht : euclideanAbs t < R
+  by_cases ht : euclideanNorm t < R
   · simp [hu t ht]
   · simp only [ha t (by linarith [not_lt.1 ht]), one_smul]
 
@@ -170,13 +170,13 @@ theorem integral_cutoff_cliffordExpUpper_eq
 `⟨T_t, E_{1,ε}(t, x)⟩ = ∫ α(t) E₁(t, x) u(t) dt = L₋u(x)`. -/
 theorem integral_cutoff_cliffordExpLower_eq
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} {a : EuclideanPoint n → ℝ}
-    {R ε : ℝ} (hε : 0 < ε) (hu : ∀ t, euclideanAbs t < R → u t = 0)
-    (ha : ∀ t, R - ε / 2 ≤ euclideanAbs t → a t = 1) (p : ℝ × EuclideanPoint n) :
+    {R ε : ℝ} (hε : 0 < ε) (hu : ∀ t, euclideanNorm t < R → u t = 0)
+    (ha : ∀ t, R - ε / 2 ≤ euclideanNorm t → a t = 1) (p : ℝ × EuclideanPoint n) :
     (𝔈).symm (∫ t, 𝕄 (a t • 𝔈 (cliffordExpLower t p)) (u t)) = cliffordLaplaceLower u p := by
   rw [cliffordLaplaceLower]
   congr 1
   refine integral_congr_ae (Eventually.of_forall fun t => ?_)
-  by_cases ht : euclideanAbs t < R
+  by_cases ht : euclideanNorm t < R
   · simp [hu t ht]
   · simp only [ha t (by linarith [not_lt.1 ht]), one_smul]
 
@@ -200,15 +200,15 @@ def monogenicGrowthSubmodule (Ω : Set (ℝ × EuclideanPoint n)) (hΩ : IsOpen 
     rintro c f ⟨hf, C, hC⟩
     have he : ∀ q, (c • f) q = f q * MulOpposite.unop c := fun q => by
       rw [Pi.smul_apply, MulOpposite.smul_eq_mul_unop]
-    refine ⟨fun p hp => ?_, ‖cliffordCoordinateMulRight (MulOpposite.unop c)‖ * C,
+    refine ⟨fun p hp => ?_, ‖cliffordCoordMulRight (MulOpposite.unop c)‖ * C,
       fun p hp => ?_⟩
     · rw [show c • f = fun q => f q * MulOpposite.unop c from funext he]
       exact (hf p hp).mul_const _
     · have h1 : 𝔈 ((c • f) p) =
-          cliffordCoordinateMulRight (MulOpposite.unop c) (𝔈 (f p)) := by
-        rw [cliffordCoordinateMulRight_apply, LinearEquiv.symm_apply_apply, he]
+          cliffordCoordMulRight (MulOpposite.unop c) (𝔈 (f p)) := by
+        rw [cliffordCoordMulRight_eq, LinearEquiv.symm_apply_apply, he]
       rw [h1, mul_assoc]
-      exact ((cliffordCoordinateMulRight _).le_opNorm _).trans
+      exact ((cliffordCoordMulRight _).le_opNorm _).trans
         (mul_le_mul_of_nonneg_left (hC p hp) (norm_nonneg _))
 
 /-- **The weight of (31.2)** [BDS82, 31.14, p. 262]:

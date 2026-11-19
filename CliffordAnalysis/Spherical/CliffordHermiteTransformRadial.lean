@@ -67,36 +67,39 @@ def radialPart (q : MvPolynomial (Fin m) ℝ) : Polynomial ℝ :=
     Polynomial.C (spherePolyIntegral (MvPolynomial.homogeneousComponent d q) / (sphereMeasure m).real Set.univ) *
       Polynomial.X ^ (d / 2) else 0
 
-/-- `|y|²` evaluated. -/
-theorem eval_scalarRadiusSquared (y : EuclideanPoint m) : MvPolynomial.eval y (scalarRadiusSquared m) = euclideanNormSq y := by
-  simp [scalarRadiusSquared, euclideanNormSq]
-
 /-- `(Rq)(y) = radialPart q (|y|²)`. -/
 def radialPoly (q : MvPolynomial (Fin m) ℝ) : MvPolynomial (Fin m) ℝ :=
-  Polynomial.aeval (scalarRadiusSquared m) (radialPart q)
+  Polynomial.aeval (scalarRadiusSq m) (radialPart q)
 
 /-- A polynomial in `|y|²` evaluated. -/
-theorem eval_aeval_scalarRadiusSquared (h : Polynomial ℝ) (y : EuclideanPoint m) :
-    MvPolynomial.eval y (Polynomial.aeval (scalarRadiusSquared m) h) = h.eval (euclideanNormSq y) := by
-  rw [← eval_scalarRadiusSquared]
+theorem eval_aeval_scalarRadiusSq (h : Polynomial ℝ) (y : EuclideanPoint m) :
+    MvPolynomial.eval y (Polynomial.aeval (scalarRadiusSq m) h) = h.eval (euclideanNormSq y) := by
+  rw [← eval_scalarRadiusSq]
   induction h using Polynomial.induction_on' with
   | add p q hp hq => rw [map_add, map_add, hp, hq, Polynomial.eval_add]
   | monomial n a => simp [Polynomial.aeval_monomial]
 
-/-- `|y|^{2t}` is homogeneous of degree `2t`. -/
-theorem isHomogeneous_scalarRadiusSquared_pow (t : ℕ) : ((scalarRadiusSquared m) ^ t).IsHomogeneous (2 * t) := by
-  simpa [mul_comm] using (scalarRadiusSquared_isHomogeneous m).pow t
+@[deprecated (since := "2026-11-18")]
+alias eval_aeval_scalarRadiusSquared := eval_aeval_scalarRadiusSq
 
-/-- `|ω|² = 1` on the unit sphere. -/
-theorem euclideanNormSq_unitSphere_eq_one (ω : unitSphere m) :
-    euclideanNormSq (euclideanSpaceEquiv m ω) = 1 := by
-  rw [← sq_euclideanNorm, euclideanNorm_euclideanSpaceEquiv, mem_unitSphere_iff.1 ω.2, one_pow]
+/-- `|y|^{2t}` is homogeneous of degree `2t`. -/
+theorem isHomogeneous_scalarRadiusSq_pow (t : ℕ) : ((scalarRadiusSq m) ^ t).IsHomogeneous (2 * t) := by
+  simpa [mul_comm] using (ClassicalAnalysis.isHomogeneous_polyRadiusSq (𝕜 := ℝ) (n := m)).pow t
+
+@[deprecated (since := "2026-11-18")]
+alias isHomogeneous_scalarRadiusSquared_pow := isHomogeneous_scalarRadiusSq_pow
+
+@[deprecated (since := "2026-11-18")] alias euclideanNormSq_unitSphere_eq_one :=
+  euclideanNormSq_euclideanSpaceEquiv
 
 /-- `∫_{S^{m−1}} |ω|^{2t} dσ = A_m`. -/
-theorem spherePolyIntegral_scalarRadiusSquared_pow (t : ℕ) :
-    spherePolyIntegral ((scalarRadiusSquared m) ^ t) = (sphereMeasure m).real Set.univ := by
-  simp only [spherePolyIntegral, map_pow, eval_scalarRadiusSquared, euclideanNormSq_unitSphere_eq_one,
+theorem spherePolyIntegral_scalarRadiusSq_pow (t : ℕ) :
+    spherePolyIntegral ((scalarRadiusSq m) ^ t) = (sphereMeasure m).real Set.univ := by
+  simp only [spherePolyIntegral, map_pow, eval_scalarRadiusSq, euclideanNormSq_euclideanSpaceEquiv,
     one_pow, integral_const, smul_eq_mul, mul_one]
+
+@[deprecated (since := "2026-11-18")]
+alias spherePolyIntegral_scalarRadiusSquared_pow := spherePolyIntegral_scalarRadiusSq_pow
 
 /-- **A radial function against a homogeneous polynomial**:
 `∫ e^{−|y|²/2} φ(|y|) q(y) dy = (∫₀^∞ r^{m−1+d} φ(r) e^{−r²/2} dr) ∫_{S^{m−1}} q dσ`. -/
@@ -130,11 +133,11 @@ theorem integral_gaussian_smul_radial_mul_eval_odd (φ : ℝ → ℝ) {d : ℕ} 
 theorem eval_radialPoly (q : MvPolynomial (Fin m) ℝ) (y : EuclideanPoint m) :
     MvPolynomial.eval y (radialPoly q) = ∑ d ∈ Finset.range (q.totalDegree + 1),
       if Even d then spherePolyIntegral (MvPolynomial.homogeneousComponent d q) /
-        (sphereMeasure m).real Set.univ * MvPolynomial.eval y (scalarRadiusSquared m ^ (d / 2)) else 0 := by
-  rw [radialPoly, eval_aeval_scalarRadiusSquared, radialPart, Polynomial.eval_finsetSum]
+        (sphereMeasure m).real Set.univ * MvPolynomial.eval y (scalarRadiusSq m ^ (d / 2)) else 0 := by
+  rw [radialPoly, eval_aeval_scalarRadiusSq, radialPart, Polynomial.eval_finsetSum]
   refine Finset.sum_congr rfl fun d _ => ?_
   split_ifs
-  · simp [eval_scalarRadiusSquared]
+  · simp [eval_scalarRadiusSq]
   · simp
 
 /-- **The radial part has the pairing of `q` with every radial function** of `L²(μ)`,
@@ -157,7 +160,7 @@ theorem integral_mul_eval_radialPoly (hm : 0 < m) {φ : ℝ → ℝ}
       ∑ d ∈ Finset.range (q.totalDegree + 1),
         (if Even d then spherePolyIntegral (MvPolynomial.homogeneousComponent d q) /
           (sphereMeasure m).real Set.univ else 0) *
-            (gaussian y • (φ (euclideanNorm y) * MvPolynomial.eval y (scalarRadiusSquared m ^ (d / 2)))) := by
+            (gaussian y • (φ (euclideanNorm y) * MvPolynomial.eval y (scalarRadiusSq m ^ (d / 2)))) := by
     funext y
     rw [eval_radialPoly, Finset.mul_sum, Finset.smul_sum]
     refine Finset.sum_congr rfl fun d _ => ?_
@@ -170,8 +173,8 @@ theorem integral_mul_eval_radialPoly (hm : 0 < m) {φ : ℝ → ℝ}
   rcases Nat.even_or_odd d with hd | hd
   · rw [ite_eq_left hd, integral_gaussian_smul_radial_mul_eval hm φ
       (MvPolynomial.homogeneousComponent_isHomogeneous d q),
-      integral_gaussian_smul_radial_mul_eval hm φ (isHomogeneous_scalarRadiusSquared_pow (d / 2)),
-      Nat.two_mul_div_two_of_even hd, spherePolyIntegral_scalarRadiusSquared_pow]
+      integral_gaussian_smul_radial_mul_eval hm φ (isHomogeneous_scalarRadiusSq_pow (d / 2)),
+      Nat.two_mul_div_two_of_even hd, spherePolyIntegral_scalarRadiusSq_pow]
     field_simp
   · rw [ite_eq_right (Nat.not_even_iff_odd.2 hd), zero_mul,
       integral_gaussian_smul_radial_mul_eval_odd φ (MvPolynomial.homogeneousComponent_isHomogeneous d q) hd]
@@ -279,12 +282,12 @@ theorem inner_hermiteRadialLp (hm : 0 < m) (i j : ℕ) :
 
 /-- `|y|^{2t}` lies in the span of the `h_{2i}(|y|²)`, `i ≤ t`: the profile `h_{2t}` has leading
 term `(−|y|²)ᵗ`. -/
-theorem gaussianPolynomialLp_scalarRadiusSquared_pow_mem_span (t : ℕ) :
-    gaussianPolynomialLp m (scalarRadiusSquared m ^ t) ∈ Submodule.span ℝ (Set.range (hermiteRadialLp m)) := by
+theorem gaussianPolynomialLp_scalarRadiusSq_pow_mem_span (t : ℕ) :
+    gaussianPolynomialLp m (scalarRadiusSq m ^ t) ∈ Submodule.span ℝ (Set.range (hermiteRadialLp m)) := by
   set W := (Submodule.span ℝ (Set.range (hermiteRadialLp m))).comap (gaussianPolynomialLp m)
-  suffices h : ∀ t, (-scalarRadiusSquared m) ^ t ∈ W by
+  suffices h : ∀ t, (-scalarRadiusSq m) ^ t ∈ W by
     have := W.smul_mem ((-1 : ℝ) ^ t) (h t)
-    rw [MvPolynomial.smul_eq_C_mul, map_pow, map_neg, map_one, neg_pow (scalarRadiusSquared m), ← mul_assoc, ← mul_pow,
+    rw [MvPolynomial.smul_eq_C_mul, map_pow, map_neg, map_one, neg_pow (scalarRadiusSq m), ← mul_assoc, ← mul_pow,
       neg_one_mul,
       neg_neg, one_pow, one_mul] at this
     exact this
@@ -292,16 +295,20 @@ theorem gaussianPolynomialLp_scalarRadiusSquared_pow_mem_span (t : ℕ) :
   induction t using Nat.strong_induction_on with
   | _ t ih =>
     have hP : hermiteRadialProfilePoly m (2 * t) ∈ W := Submodule.subset_span ⟨t, rfl⟩
-    have hsum : hermiteRadialProfilePoly m (2 * t) = (-scalarRadiusSquared m) ^ t +
-        ∑ i ∈ Finset.range t, MvPolynomial.C (hermiteCoeff m 0 t i) * (-scalarRadiusSquared m) ^ i := by
+    have hsum : hermiteRadialProfilePoly m (2 * t) = (-scalarRadiusSq m) ^ t +
+        ∑ i ∈ Finset.range t, MvPolynomial.C (hermiteCoeff m 0 t i) * (-scalarRadiusSq m) ^ i := by
       rw [hermiteRadialProfilePoly, show 2 * t / 2 = t by omega, show 2 * t % 2 = 0 by omega,
         Finset.sum_range_succ, hermiteCoeff_self, MvPolynomial.C_1, one_mul, add_comm]
-    have hrest : ∑ i ∈ Finset.range t, MvPolynomial.C (hermiteCoeff m 0 t i) * (-scalarRadiusSquared m) ^ i ∈ W :=
+    have hrest : ∑ i ∈ Finset.range t, MvPolynomial.C (hermiteCoeff m 0 t i) * (-scalarRadiusSq m) ^ i ∈ W :=
       W.sum_mem fun i hi => by
         rw [← MvPolynomial.smul_eq_C_mul]
         exact W.smul_mem _ (ih i (Finset.mem_range.1 hi))
     have := W.sub_mem hP hrest
     rwa [hsum, add_sub_cancel_right] at this
+
+@[deprecated (since := "2026-11-18")]
+alias gaussianPolynomialLp_scalarRadiusSquared_pow_mem_span :=
+  gaussianPolynomialLp_scalarRadiusSq_pow_mem_span
 
 /-- The radial part of a polynomial lies in the span of the `h_{2i}(|y|²)`. -/
 theorem gaussianPolynomialLp_radialPoly_mem_span (q : MvPolynomial (Fin m) ℝ) :
@@ -309,12 +316,12 @@ theorem gaussianPolynomialLp_radialPoly_mem_span (q : MvPolynomial (Fin m) ℝ) 
   rw [radialPoly, Polynomial.aeval_eq_sum_range, map_sum]
   exact Submodule.sum_mem _ fun k _ => by
     rw [map_smul]
-    exact Submodule.smul_mem _ _ (gaussianPolynomialLp_scalarRadiusSquared_pow_mem_span k)
+    exact Submodule.smul_mem _ _ (gaussianPolynomialLp_scalarRadiusSq_pow_mem_span k)
 
 /-- `(Rq)(y) = ψ(|y|)` is itself radial. -/
 theorem eval_radialPoly_eq (q : MvPolynomial (Fin m) ℝ) (y : EuclideanPoint m) :
     MvPolynomial.eval y (radialPoly q) = (radialPart q).eval (euclideanNorm y ^ 2) := by
-  rw [radialPoly, eval_aeval_scalarRadiusSquared, sq_euclideanNorm]
+  rw [radialPoly, eval_aeval_scalarRadiusSq, sq_euclideanNorm]
 
 /-- **The radial Clifford–Hermite polynomials are complete among the radial functions**: a radial
 `φ(|y|) ∈ L²(ℝᵐ; e^{−|y|²/2} dy)` lies in the closed span of the profiles `h_{2i}(|y|²)` of the `H_{2i}`. -/

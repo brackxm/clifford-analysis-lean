@@ -8,6 +8,7 @@ module
 
 public import CliffordAnalysis.Spherical.Orthogonality
 public import CliffordAnalysis.Spherical.OuterMonogenic
+public import ClassicalAnalysis.Operator.InternalHilbertSum
 
 /-!
 # Parseval and the monogenic Hilbert sum on `S^{n−1}`
@@ -35,7 +36,7 @@ norms on the finite-dimensional codomain are equivalent, so density carries over
   `sphericalHarmonicProjection_eq_of_hasSum` — **Parseval on `S^{n−1}`**: with `S(k)` the orthogonal
   projection of `L²(σ)` onto `H_k` (`sphericalHarmonicProjection`, [DSS92, II.1.3, p. 164]),
   `f = ∑_k S(k) f` in `L²(σ)`, `‖f‖² = ∑_k ‖S(k) f‖²`, and the expansion is unique.  From five
-  lemmas on internal Hilbert sums, in `ClassicalAnalysis/Auxiliary.lean`: the summands of an `ℓ²`
+  lemmas on internal Hilbert sums, in `ClassicalAnalysis/Operator/InternalHilbertSum.lean`: the summands of an `ℓ²`
   expansion are the orthogonal projections (`starProjection_eq_of_hasSum`).
 * `sphericalMonogenicPairL2_isHilbertSum` — **`L²(S^{n−1}; Cl_{0,n}) = ⨁̂_k M(k)`**,
   `M(k) = M⁺(k) ⊕ M⁻(k)` ([DSS92, II, Theorem 1.3.4, p. 165]), with the projections
@@ -177,6 +178,40 @@ theorem norm_cliffordCoordinatesEuclideanEquiv_le (c : EuclideanCliffordCoordina
     _ = 2 ^ n * ‖c‖ ^ 2 := by
         rw [Finset.sum_const, Finset.card_univ, Fintype.card_finset, Fintype.card_fin, nsmul_eq_mul]
         push_cast; ring
+
+/-- Left multiplication by `a ∈ Cl_{0,n}`, on the Euclidean coordinates. -/
+def cliffordEuclideanMulLeft (a : EuclideanCliffordAlgebra n) :
+    EuclideanSpace ℝ (Finset (Fin n)) →L[ℝ] EuclideanSpace ℝ (Finset (Fin n)) :=
+  (cliffordCoordinatesEuclideanEquiv n).toContinuousLinearMap ∘L cliffordCoordMulLeft a ∘L
+    (cliffordCoordinatesEuclideanEquiv n).symm.toContinuousLinearMap
+
+/-- Right multiplication by `a ∈ Cl_{0,n}`, on the Euclidean coordinates. -/
+def cliffordEuclideanMulRight (a : EuclideanCliffordAlgebra n) :
+    EuclideanSpace ℝ (Finset (Fin n)) →L[ℝ] EuclideanSpace ℝ (Finset (Fin n)) :=
+  (cliffordCoordinatesEuclideanEquiv n).toContinuousLinearMap ∘L cliffordCoordMulRight a ∘L
+    (cliffordCoordinatesEuclideanEquiv n).symm.toContinuousLinearMap
+
+@[simp]
+theorem cliffordEuclideanMulLeft_apply (a b : EuclideanCliffordAlgebra n) :
+    cliffordEuclideanMulLeft a
+        (cliffordCoordinatesEuclideanEquiv n (euclideanCliffordCoordinateEquiv n b)) =
+      cliffordCoordinatesEuclideanEquiv n (euclideanCliffordCoordinateEquiv n (a * b)) := by
+  simp [cliffordEuclideanMulLeft]
+
+@[simp]
+theorem cliffordEuclideanMulRight_apply (a b : EuclideanCliffordAlgebra n) :
+    cliffordEuclideanMulRight a
+        (cliffordCoordinatesEuclideanEquiv n (euclideanCliffordCoordinateEquiv n b)) =
+      cliffordCoordinatesEuclideanEquiv n (euclideanCliffordCoordinateEquiv n (b * a)) := by
+  simp [cliffordEuclideanMulRight]
+
+/-- Left multiplication on the Euclidean coordinates, at any coordinate vector; true by `rfl`. -/
+theorem cliffordEuclideanMulLeft_eq (a : EuclideanCliffordAlgebra n)
+    (v : EuclideanSpace ℝ (Finset (Fin n))) :
+    cliffordEuclideanMulLeft a v = cliffordCoordinatesEuclideanEquiv n
+      (euclideanCliffordCoordinateEquiv n (a * (euclideanCliffordCoordinateEquiv n).symm
+        ((cliffordCoordinatesEuclideanEquiv n).symm v))) :=
+  rfl
 
 /-- **`L²(S^{n−1}; Cl_{0,n})`**, the Hilbert space of the real pairing `∫ [f̄ g]₀ dσ`: square-
 integrable functions on the sphere with values in the monomial coordinates of `Cl_{0,n}`, taken
@@ -623,11 +658,6 @@ theorem sphereRestrictFunction_apply (F : EuclideanPoint n → EuclideanClifford
     (u : unitSphere n) :
     sphereRestrictFunction n F u = F (euclideanSpaceEquiv n u.1) :=
   rfl
-
-/-- A point of the sphere has `|x|² = 1`, in the coordinate model. -/
-theorem euclideanNormSq_euclideanSpaceEquiv (u : unitSphere n) :
-    euclideanNormSq (euclideanSpaceEquiv n u.1) = 1 := by
-  simpa [euclideanNormSq, euclideanSpaceEquiv] using sum_sq_of_mem_unitSphere u.2
 
 /-- **On the sphere the inversion is multiplication by `ω`**: `I* f(ω) = ω f(ω)`, since the
 Kelvin point `x/|x|²` and the Cauchy kernel `x/|x|ⁿ` both fix `ω` ([DSS92, II, (1.2), p. 161]). -/

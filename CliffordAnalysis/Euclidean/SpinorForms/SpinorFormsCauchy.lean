@@ -54,7 +54,7 @@ The source states the theorem for right forms `ω ∈ M^k_r` and left forms `τ 
 values in the Clifford algebra or in spinor spaces; here the coefficients are two abstract left
 `Cl_{0,m}`-modules with Clifford-linear derivations, paired by a balanced biadditive map obeying
 the Leibniz rule, a right form entering through its reversion
-(`Spherical/SpinorFormsCauchySmooth.lean` is the smooth `Cl_{0,m}`-valued instance). The source's
+(`Spherical/SpinorForms/SpinorFormsCauchySmooth.lean` is the smooth `Cl_{0,m}`-valued instance). The source's
 `w ∧ τ` is `w~ ∧_β τ` for `β(r, s) = r~ s`.
 Lemmas 5.2 and 5.3 are stated for `k ≤ m` rather than `1 ≤ k ≤ m − 1`; the theorem for
 `0 ≤ k ≤ m − 1` as in the source. In the proof of Lemma 5.2 the source moves `(dx)^{k−i}` across

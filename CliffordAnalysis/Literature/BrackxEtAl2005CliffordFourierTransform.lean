@@ -28,7 +28,7 @@ multiplications `cliffordMulC`, `cliffordMulRightC`; the functions are the `ℂ_
 functions `CliffordSchwartz m` and their `L²` classes `ComplexCliffordL2 m`.  On `𝓢(ℝᵐ; ℂ_m)` the
 operators `∂ = ∑ eⱼ∂ⱼ`, `x = ∑ eⱼxⱼ`, `E`, `Δ`, `r²`, `Γ = −∑_{i<j} eᵢeⱼ(xᵢ∂ⱼ − xⱼ∂ᵢ)`,
 `𝓗 = ½(−Δ + r² − m)`, `O₁ = ½(∂ − x)(∂ + x)`, `O₂ = ½(∂ + x)(∂ − x)`, `𝓗^± = O_{1,2} − m/2` are those
-of the Dirac–Weyl system `schwartzDiracWeyl m` (`ClassicalAnalysis/DiracWeylAlgebra.lean`), with
+of the Dirac–Weyl system `schwartzDiracWeyl m` (`ClassicalAnalysis/DiracWeyl/DiracWeylAlgebra.lean`), with
 the Fourier transform `𝓕` (`unitaryFourier`, `schwartzDiracWeylFourier m`); `𝓕` on `L²` is
 `fourierL2 m`.  `φ_{s,P}(x) = e^{−|x|²/2} H_{s,m,k}(√2x) P(√2x)` is `cliffordHermiteFunction m s P`
 for `P ∈ M⁺_ℓ(k)` (`homogeneousMonogenicSubmodule m k`), `H_{s,m,k}(x)P(x) = (x − ∂)ˢ P`

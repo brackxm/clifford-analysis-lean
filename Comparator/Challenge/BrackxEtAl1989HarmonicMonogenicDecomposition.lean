@@ -33,41 +33,41 @@ theorem inner_eq_operator {n : ℕ} (p q : MvPolynomial (Fin n) ℝ) :
 
 /-- **[BCRS89, §1], p. 297**: `⟨|x|² f, g⟩_k = ⟨f, Δg⟩_{k−2}`. -/
 theorem radiusSquared_adjoint {n : ℕ} (p q : MvPolynomial (Fin n) ℝ) :
-    fischerInner (scalarRadiusSquared n * p) q = fischerInner p (scalarLaplacian q) := sorry
+    fischerInner (scalarRadiusSq n * p) q = fischerInner p (scalarLaplacian q) := sorry
 
 /-- **[BCRS89, §1], p. 297**: for `n ≥ 1`, `𝒫_k = ℋ_k ⊕ |x|² 𝒫_{k−2}`, here in degree `j + 2`. -/
 theorem fischer_splitting {n : ℕ} (hn : 0 < n) (j : ℕ) :
-    Disjoint (fischerMultiplePiece n (scalarRadiusSquared n) j) (scalarHarmonicSubmodule n (j + 2)) ∧
-      fischerMultiplePiece n (scalarRadiusSquared n) j ⊔ scalarHarmonicSubmodule n (j + 2) =
+    Disjoint (fischerMultiplePiece n (scalarRadiusSq n) j) (scalarHarmonicSubmodule n (j + 2)) ∧
+      fischerMultiplePiece n (scalarRadiusSq n) j ⊔ scalarHarmonicSubmodule n (j + 2) =
         homogeneousSubmodule (Fin n) ℝ (j + 2) := sorry
 
 /-- **[BCRS89, §1], p. 297**: the decomposition `𝒫_k = ℋ_k ⊕ |x|² 𝒫_{k−2}` is orthogonal: the
 harmonic `h` is orthogonal to every `|x|² f`. -/
 theorem fischer_splitting_orthogonal {n : ℕ} {h : MvPolynomial (Fin n) ℝ} (hh : ScalarHarmonic h)
     (p : MvPolynomial (Fin n) ℝ) :
-    fischerInner (scalarRadiusSquared n * p) h = 0 := sorry
+    fischerInner (scalarRadiusSq n * p) h = 0 := sorry
 
 /-- **[BCRS89, (1)], p. 297**: for `n ≥ 1`, every `f_k ∈ 𝒫_k` is
 `f_k = h_k + r² h_{k−2} + ⋯ + r^{2[k/2]} h_{k−2[k/2]}` with `h_j ∈ ℋ_j`. -/
 theorem equation_1 {n d : ℕ} (hn : 0 < n) {p : MvPolynomial (Fin n) ℝ} (hp : p.IsHomogeneous d) :
     ∃ H : ℕ → MvPolynomial (Fin n) ℝ,
       (∀ j ∈ Finset.range (d / 2 + 1), (H j).IsHomogeneous (d - 2 * j) ∧ ScalarHarmonic (H j)) ∧
-        p = ∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSquared n ^ j * H j := sorry
+        p = ∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSq n ^ j * H j := sorry
 
 /-- **[BCRS89, (1)], p. 297**, uniqueness: the `h_j` of (1) are determined by `f_k`. -/
 theorem equation_1_unique {n d : ℕ} (hn : 0 < n) {H H' : ℕ → MvPolynomial (Fin n) ℝ}
     (hH : ∀ j ∈ Finset.range (d / 2 + 1), (H j).IsHomogeneous (d - 2 * j) ∧ ScalarHarmonic (H j))
     (hH' : ∀ j ∈ Finset.range (d / 2 + 1), (H' j).IsHomogeneous (d - 2 * j) ∧ ScalarHarmonic (H' j))
-    (heq : (∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSquared n ^ j * H j) =
-      ∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSquared n ^ j * H' j) :
+    (heq : (∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSq n ^ j * H j) =
+      ∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSq n ^ j * H' j) :
     ∀ j ∈ Finset.range (d / 2 + 1), H j = H' j := sorry
 
 /-- **[BCRS89, §1], p. 298**: `Δ(r^{2l} h_{k−2l}) = (2l)(2k − 2l + n − 2) r^{2l−2} h_{k−2l}` for
 `l > 0` and `h_{k−2l}` harmonic, here for `l = m + 1` and `h` of degree `k`. -/
 theorem laplacian_radiusPower {n k : ℕ} (m : ℕ) {H : MvPolynomial (Fin n) ℝ}
     (hH : H ∈ scalarHarmonicSubmodule n k) :
-    scalarLaplacian (scalarRadiusSquared n ^ (m + 1) * H) =
-      (2 * (m + 1) * (2 * k + n + 2 * m)) • (scalarRadiusSquared n ^ m * H) := sorry
+    scalarLaplacian (scalarRadiusSq n ^ (m + 1) * H) =
+      (2 * (m + 1) * (2 * k + n + 2 * m)) • (scalarRadiusSq n ^ m * H) := sorry
 
 /-- **[BCRS89, (2)], p. 298**: for `n ≥ 1`, a polynomial `f` of degree `m` is
 `f = ∑_{j=0}^{[m/2]} r^{2j} h_{m−2j}` with `Δh_{m−2j} = 0`. -/
@@ -75,14 +75,14 @@ theorem equation_2 {n : ℕ} (hn : 0 < n) {m : ℕ} {p : MvPolynomial (Fin n) �
     (hp : p.totalDegree ≤ m) :
     ∃ h : ℕ → MvPolynomial (Fin n) ℝ,
       (∀ j, ScalarHarmonic (h j) ∧ (h j).totalDegree ≤ m - 2 * j) ∧
-        p = ∑ j ∈ Finset.range (m / 2 + 1), scalarRadiusSquared n ^ j * h j := sorry
+        p = ∑ j ∈ Finset.range (m / 2 + 1), scalarRadiusSq n ^ j * h j := sorry
 
 /-- **[BCRS89, (2)], p. 298**, uniqueness: two expansions `∑ r^{2j} hⱼ` with harmonic `hⱼ` that
 agree have the same terms. -/
 theorem equation_2_unique {n : ℕ} (hn : 0 < n) {m : ℕ} {h h' : ℕ → MvPolynomial (Fin n) ℝ}
     (hh : ∀ j, ScalarHarmonic (h j)) (hh' : ∀ j, ScalarHarmonic (h' j))
-    (heq : ∑ j ∈ Finset.range m, scalarRadiusSquared n ^ j * h j =
-      ∑ j ∈ Finset.range m, scalarRadiusSquared n ^ j * h' j) :
+    (heq : ∑ j ∈ Finset.range m, scalarRadiusSq n ^ j * h j =
+      ∑ j ∈ Finset.range m, scalarRadiusSq n ^ j * h' j) :
     ∀ j < m, h j = h' j := sorry
 
 /-! ### §2: monogenic polynomials -/
@@ -133,7 +133,7 @@ theorem harmonic_eq_monogenic_add_position {n k : ℕ} (hn : 0 < n) :
 
 /-- **[BCRS89, §2], p. 299**: `x² = −r²`. -/
 theorem position_sq {n : ℕ} (f : CliffordPolynomial n) :
-    polynomialPosition (polynomialPosition f) = -polynomialRadiusSquared f := sorry
+    polynomialPosition (polynomialPosition f) = -polynomialRadiusSq f := sorry
 
 /-- **[BCRS89, §2], p. 299**: `D(x m_{j−1}) = (2 − n − 2j) m_{j−1}`, here for `m ∈ 𝓜_k`,
 `k = j − 1`. -/
@@ -179,8 +179,8 @@ through for `Δ̃`: `Δ̃(r̃^{2(l+1)} h) = 2(l + 1)(2d + 2l + n) r̃^{2l} h` fo
 `Δ̃h = 0`. -/
 theorem pseudoLaplacian_radiusPower {n d : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0)
     {h : MvPolynomial (Fin n) ℝ} (hh : h.IsHomogeneous d) (hker : pseudoLaplacian β h = 0) (l : ℕ) :
-    pseudoLaplacian β (pseudoRadiusSquared β ^ (l + 1) * h) =
-      ((2 * (l + 1) * (2 * d + 2 * l + n) : ℕ) : ℝ) • (pseudoRadiusSquared β ^ l * h) := sorry
+    pseudoLaplacian β (pseudoRadiusSq β ^ (l + 1) * h) =
+      ((2 * (l + 1) * (2 * d + 2 * l + n) : ℕ) : ℝ) • (pseudoRadiusSq β ^ l * h) := sorry
 
 /-- **[BCRS89, §4], p. 301**: for `n ≥ 1`, every homogeneous `f_k` is
 `f_k = h̃_k + r̃² h̃_{k−2} + ⋯ + r̃^{2[k/2]} h̃_{k−2[k/2]}`, `h̃_j` homogeneous of degree `j` with
@@ -189,15 +189,15 @@ theorem pseudo_harmonic_decomposition {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ 
     (k : ℕ) {f : MvPolynomial (Fin n) ℝ} (hf : f.IsHomogeneous k) :
     ∃ h : ℕ → MvPolynomial (Fin n) ℝ,
       (∀ i, (h i).IsHomogeneous (k - 2 * i) ∧ pseudoLaplacian β (h i) = 0) ∧
-        f = ∑ i ∈ Finset.range (k / 2 + 1), pseudoRadiusSquared β ^ i * h i := sorry
+        f = ∑ i ∈ Finset.range (k / 2 + 1), pseudoRadiusSq β ^ i * h i := sorry
 
 /-- **[BCRS89, §4], p. 301**, uniqueness: two expansions `∑ r̃^{2i} h̃ᵢ` with `Δ̃h̃ᵢ = 0` that agree
 have the same terms. -/
 theorem pseudo_harmonic_decomposition_unique {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0)
     (hn : 0 < n) (N : ℕ) {h h' : ℕ → MvPolynomial (Fin n) ℝ}
     (hh : ∀ i, pseudoLaplacian β (h i) = 0) (hh' : ∀ i, pseudoLaplacian β (h' i) = 0)
-    (heq : ∑ i ∈ Finset.range N, pseudoRadiusSquared β ^ i * h i =
-      ∑ i ∈ Finset.range N, pseudoRadiusSquared β ^ i * h' i) :
+    (heq : ∑ i ∈ Finset.range N, pseudoRadiusSq β ^ i * h i =
+      ∑ i ∈ Finset.range N, pseudoRadiusSq β ^ i * h' i) :
     ∀ i < N, h i = h' i := sorry
 
 /-- **[BCRS89, §4], p. 301**: in `R_{p,q}`, `eᵢeⱼ + eⱼeᵢ = 2δᵢⱼβᵢ`, the case `i = j`. -/
@@ -210,7 +210,7 @@ theorem basis_anticomm {n : ℕ} (β : Fin n → ℝ) {i j : Fin n} (hij : i ≠
 
 /-- **[BCRS89, §4], p. 301**: for `x = ∑ xᵢeᵢ`, `x² = r̃²`. -/
 theorem pseudoPosition_sq {n : ℕ} (β : Fin n → ℝ) :
-    pseudoPosition β * pseudoPosition β = 1 ⊗ₜ pseudoRadiusSquared β := sorry
+    pseudoPosition β * pseudoPosition β = 1 ⊗ₜ pseudoRadiusSq β := sorry
 
 /-- **[BCRS89, §4], p. 301**: the pseudo-Dirac operator `D̃ = ∑ eᵢ⁻¹∂_{xᵢ}` has `D̃² = Δ̃`. -/
 theorem pseudoDirac_sq {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0) :
@@ -269,12 +269,12 @@ theorem section4_cd_unique {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠
 /-- **[BCRS89, §5], p. 302**: for `n ≥ 1` and a polynomial `f`, there is a unique `g` with
 `Δg = f` and `g = |x|² g'`. -/
 theorem section5_laplacian {n : ℕ} (hn : 0 < n) (f : MvPolynomial (Fin n) ℝ) :
-    ∃! g, (∃ g', g = scalarRadiusSquared n * g') ∧ scalarLaplacian g = f := sorry
+    ∃! g, (∃ g', g = scalarRadiusSq n * g') ∧ scalarLaplacian g = f := sorry
 
 /-- **[BCRS89, §5], p. 302**, the degree: for `f` homogeneous of degree `m`, that `g` is
 homogeneous of degree `m + 2`. -/
 theorem section5_laplacian_degree {n : ℕ} (hn : 0 < n) {m : ℕ} {f : MvPolynomial (Fin n) ℝ}
-    (hf : f.IsHomogeneous m) {g g' : MvPolynomial (Fin n) ℝ} (hg : g = scalarRadiusSquared n * g')
+    (hf : f.IsHomogeneous m) {g g' : MvPolynomial (Fin n) ℝ} (hg : g = scalarRadiusSq n * g')
     (hD : scalarLaplacian g = f) : g.IsHomogeneous (m + 2) := sorry
 
 /-- **[BCRS89, §5, (a)], p. 302**: for `n ≥ 1` and a polynomial `f`, there is a unique `g₁` with
@@ -293,13 +293,13 @@ theorem section5_a_degree {n : ℕ} (hn : 0 < n) {m : ℕ} {f : CliffordPolynomi
 form `g̃ = r̃² g̃'` with `Δ̃g̃ = f`. -/
 theorem section5_b {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0) (hn : 0 < n)
     (f : MvPolynomial (Fin n) ℝ) :
-    ∃! g, (∃ g', g = pseudoRadiusSquared β * g') ∧ pseudoLaplacian β g = f := sorry
+    ∃! g, (∃ g', g = pseudoRadiusSq β * g') ∧ pseudoLaplacian β g = f := sorry
 
 /-- **[BCRS89, §5, (b)], p. 302**, the degree: for `f` homogeneous of degree `m`, that `g̃` is
 homogeneous of degree `m + 2`. -/
 theorem section5_b_degree {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0) (hn : 0 < n) {m : ℕ}
     {f : MvPolynomial (Fin n) ℝ} (hf : f.IsHomogeneous m) {g g' : MvPolynomial (Fin n) ℝ}
-    (hg : g = pseudoRadiusSquared β * g') (hD : pseudoLaplacian β g = f) :
+    (hg : g = pseudoRadiusSq β * g') (hD : pseudoLaplacian β g = f) :
     g.IsHomogeneous (m + 2) := sorry
 
 /-- **[BCRS89, §5, (c)], p. 302**: for `n ≥ 1` and a polynomial `f`, there is a unique `g̃₁` of the

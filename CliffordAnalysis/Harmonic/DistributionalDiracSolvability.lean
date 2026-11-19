@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.DiracSolvabilityGrowth
-public import ClassicalAnalysis.IteratedFDerivSymmetric
+public import ClassicalAnalysis.Calculus.IteratedFDerivSymmetric
 
 /-!
 # `D S = T` for distributions given as derivatives of functions
@@ -19,13 +19,13 @@ library's Clifford-valued distributions on the whole space (`CliffordDistributio
 `distributionalDirac`, `CliffordAnalysis/Distribution/`):
 
 * `testLineDeriv`, `testLineDeriv_comm` — line derivatives of test functions commute (Schwarz);
-* `distLineDeriv`, `distLineDeriv_comm`, `mapCLM_distLineDeriv`,
-  `distributionalDirac_distLineDeriv` — the distributional line derivatives commute with each
+* `distributionalLineDeriv`, `distributionalLineDeriv_comm`, `mapCLM_distributionalLineDeriv`,
+  `distributionalDirac_distributionalLineDeriv` — the distributional line derivatives commute with each
   other, with the coefficient maps and with `D`;
-* `distributionalIterDeriv`, `distributionalDirac_distributionalIterDeriv` — `D ∂^α = ∂^α D`;
-* `exists_distributionalDirac_eq_distributionalIterDeriv` — **19.3 for `T = ∂^α g`**, `g` smooth:
+* `distributionalPartialWord`, `distributionalDirac_distributionalPartialWord` — `D ∂^α = ∂^α D`;
+* `exists_distributionalDirac_eq_distributionalPartialWord` — **19.3 for `T = ∂^α g`**, `g` smooth:
   `D(∂^α f) = ∂^α g` with `f` smooth, through `D f = g` on the whole space;
-* `exists_distributionalDirac_eq_distributionalIterDeriv_of_norm_le` — **19.5 for `T = ∂^α g`**,
+* `exists_distributionalDirac_eq_distributionalPartialWord_of_norm_le` — **19.5 for `T = ∂^α g`**,
   `g` smooth of slow growth: `f` smooth of slow growth with growth factor `2l + 4`, so
   `S = ∂^α f` is tempered, through 19.4 (`exists_smoothDirac_eq_of_norm_le`).
 
@@ -63,72 +63,66 @@ abbrev testLineDeriv (v : EuclideanPoint n) :
 
 /-- Line derivatives of test functions commute (Schwarz). -/
 theorem testLineDeriv_comm (v w : EuclideanPoint n) (φ : 𝓓(euclideanOpens n, ℝ)) :
-    testLineDeriv v (testLineDeriv w φ) = testLineDeriv w (testLineDeriv v φ) := by
-  have hφ : ContDiff ℝ ∞ φ := φ.contDiff
-  have hd : Differentiable ℝ φ := hφ.differentiable (by simp)
-  have hdd : Differentiable ℝ (fderiv ℝ φ) :=
-    (hφ.fderiv_right (m := ∞) (by simp)).differentiable (by simp)
-  have hL : ∀ (u : EuclideanPoint n) (ψ : 𝓓(euclideanOpens n, ℝ)) (y : EuclideanPoint n),
-      testLineDeriv u ψ y = lineDeriv ℝ ψ y u := fun u ψ y =>
-    TestFunction.lineDerivCLM_apply_of_le le_top
-  have h1 : ∀ u y, lineDeriv ℝ φ y u = fderiv ℝ φ y u := fun u y =>
-    (hd y).lineDeriv_eq_fderiv
-  ext x
-  rw [hL, hL]
-  have e1 : ∀ u, ⇑(testLineDeriv u φ) = fun y => fderiv ℝ φ y u := fun u =>
-    funext fun y => (hL u φ y).trans (h1 u y)
-  rw [e1, e1]
-  have hdu : ∀ u, DifferentiableAt ℝ (fun y => fderiv ℝ φ y u) x := fun u =>
-    (hdd x).clm_apply (differentiableAt_const u)
-  rw [(hdu _).lineDeriv_eq_fderiv, (hdu _).lineDeriv_eq_fderiv]
-  exact ClassicalAnalysis.fderiv_fderiv_apply_comm hφ (by simp) x _ _
+    testLineDeriv v (testLineDeriv w φ) = testLineDeriv w (testLineDeriv v φ) :=
+  ClassicalAnalysis.testFunction_lineDerivCLM_comm v w φ
 
 /-- The distributional line derivative on Clifford-valued distributions. -/
-abbrev distLineDeriv (v : EuclideanPoint n) :
+abbrev distributionalLineDeriv (v : EuclideanPoint n) :
     CliffordDistribution n →L[ℝ] CliffordDistribution n :=
   Distribution.lineDerivCLM v
 
+@[deprecated (since := "2026-11-18")] alias distLineDeriv := distributionalLineDeriv
+
 /-- **Distributional line derivatives commute.** -/
-theorem distLineDeriv_comm (v w : EuclideanPoint n) (T : CliffordDistribution n) :
-    distLineDeriv v (distLineDeriv w T) = distLineDeriv w (distLineDeriv v T) := by
+theorem distributionalLineDeriv_comm (v w : EuclideanPoint n) (T : CliffordDistribution n) :
+    distributionalLineDeriv v (distributionalLineDeriv w T) = distributionalLineDeriv w (distributionalLineDeriv v T) := by
   ext φ : 1
   change -(-T (testLineDeriv w (testLineDeriv v φ))) =
     -(-T (testLineDeriv v (testLineDeriv w φ)))
   rw [testLineDeriv_comm]
 
+@[deprecated (since := "2026-11-18")] alias distLineDeriv_comm := distributionalLineDeriv_comm
+
 /-- `mapCLM` commutes with the distributional line derivatives. -/
-theorem mapCLM_distLineDeriv
+theorem mapCLM_distributionalLineDeriv
     (A : EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n)
     (v : EuclideanPoint n) (T : CliffordDistribution n) :
-    Distribution.mapCLM A (distLineDeriv v T) = distLineDeriv v (Distribution.mapCLM A T) := by
+    Distribution.mapCLM A (distributionalLineDeriv v T) = distributionalLineDeriv v (Distribution.mapCLM A T) := by
   ext φ : 1
   change A (-T (testLineDeriv v φ)) = -A (T (testLineDeriv v φ))
   rw [map_neg]
 
+@[deprecated (since := "2026-11-18")] alias mapCLM_distLineDeriv := mapCLM_distributionalLineDeriv
+
 /-- **`D` commutes with the line derivatives**: `D ∂_v T = ∂_v D T`. -/
-theorem distributionalDirac_distLineDeriv (v : EuclideanPoint n) (T : CliffordDistribution n) :
-    distributionalDirac n (distLineDeriv v T) = distLineDeriv v (distributionalDirac n T) := by
-  rw [distributionalDirac_apply, distributionalDirac_apply, map_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  change Distribution.mapCLM _ (distLineDeriv _ (distLineDeriv v T)) = _
-  rw [distLineDeriv_comm, mapCLM_distLineDeriv]
+theorem distributionalDirac_distributionalLineDeriv (v : EuclideanPoint n) (T : CliffordDistribution n) :
+    distributionalDirac n (distributionalLineDeriv v T) = distributionalLineDeriv v (distributionalDirac n T) :=
+  ClassicalAnalysis.distributionalDiracWith_lineDerivCLM _ _ v T
+
+@[deprecated (since := "2026-11-18")]
+alias distributionalDirac_distLineDeriv := distributionalDirac_distributionalLineDeriv
 
 /-- The iterated distributional derivative `∂_{e_{A₁}} ⋯ ∂_{e_{Aₖ}} T` along coordinate
 directions. -/
-def distributionalIterDeriv (A : List (Fin n)) (T : CliffordDistribution n) :
+def distributionalPartialWord (A : List (Fin n)) (T : CliffordDistribution n) :
     CliffordDistribution n :=
-  A.foldr (fun i S => distLineDeriv (standardBasisVector i) S) T
+  A.foldr (fun i S => distributionalLineDeriv (standardBasisVector i) S) T
+
+@[deprecated (since := "2026-11-18")] alias distributionalIterDeriv := distributionalPartialWord
 
 /-- **`D` commutes with `∂^α`.** -/
-theorem distributionalDirac_distributionalIterDeriv (A : List (Fin n))
+theorem distributionalDirac_distributionalPartialWord (A : List (Fin n))
     (T : CliffordDistribution n) :
-    distributionalDirac n (distributionalIterDeriv A T) =
-      distributionalIterDeriv A (distributionalDirac n T) := by
+    distributionalDirac n (distributionalPartialWord A T) =
+      distributionalPartialWord A (distributionalDirac n T) := by
   induction A with
   | nil => rfl
   | cons i A ih =>
-    simp only [distributionalIterDeriv, List.foldr_cons] at ih ⊢
-    rw [distributionalDirac_distLineDeriv, ih]
+    simp only [distributionalPartialWord, List.foldr_cons] at ih ⊢
+    rw [distributionalDirac_distributionalLineDeriv, ih]
+
+@[deprecated (since := "2026-11-18")]
+alias distributionalDirac_distributionalIterDeriv := distributionalDirac_distributionalPartialWord
 
 /-! ## `D S = T` -/
 
@@ -136,37 +130,45 @@ theorem distributionalDirac_distributionalIterDeriv (A : List (Fin n))
 `ℝ^{n+1}`, `n + 1 ≥ 2`, and every multi-index `α` (a list of coordinate directions), there is
 `f` smooth with `D(∂^α f) = ∂^α g` as distributions; `D f = g` on the whole space
 (`exists_smoothDirac_eq_of_cliffordSmoothOn`) and `D ∂^α = ∂^α D`. -/
-theorem exists_distributionalDirac_eq_distributionalIterDeriv (hn : 2 ≤ n + 1)
+theorem exists_distributionalDirac_eq_distributionalPartialWord (hn : 2 ≤ n + 1)
     {g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} (hg : CliffordSmooth g)
     (A : List (Fin (n + 1))) :
     ∃ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1), CliffordSmooth f ∧
-      distributionalDirac (n + 1) (distributionalIterDeriv A (cliffordOfFun f)) =
-        distributionalIterDeriv A (cliffordOfFun g) := by
+      distributionalDirac (n + 1) (distributionalPartialWord A (cliffordOfFun f)) =
+        distributionalPartialWord A (cliffordOfFun g) := by
   obtain ⟨f, hf, hfD⟩ := exists_smoothDirac_eq_of_cliffordSmoothOn hn (cliffordSmoothOn_univ.2 hg)
   have hf' : CliffordSmooth f := cliffordSmoothOn_univ.1 hf
   refine ⟨f, hf', ?_⟩
-  rw [distributionalDirac_distributionalIterDeriv, distributionalDirac_cliffordOfFun hf',
+  rw [distributionalDirac_distributionalPartialWord, distributionalDirac_cliffordOfFun hf',
     show smoothDirac f = g from funext hfD]
+
+@[deprecated (since := "2026-11-18")]
+alias exists_distributionalDirac_eq_distributionalIterDeriv :=
+  exists_distributionalDirac_eq_distributionalPartialWord
 
 /-- **Theorem 19.5 for `T = ∂^α g`, `g` of slow growth** [BDS82, 19.5, p. 163]: for `g` smooth on
 `ℝ^{n+1}`, `n + 1 ≥ 2`, with `‖g(x)‖ ≤ c (1 + |x|)^l`, and every `α`, there is `f` smooth with
 `‖f(x)‖ ≤ C (1 + |x|)^{2l + 4}` and `D(∂^α f) = ∂^α g`: the tempered distribution `S = ∂^α f`
 solves `D S = T` (19.4, `exists_smoothDirac_eq_of_norm_le`). -/
-theorem exists_distributionalDirac_eq_distributionalIterDeriv_of_norm_le (hn : 2 ≤ n + 1)
+theorem exists_distributionalDirac_eq_distributionalPartialWord_of_norm_le (hn : 2 ≤ n + 1)
     {g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} (hg : CliffordSmooth g)
     {c : ℝ} {l : ℕ} (hgb : ∀ x, ‖cliffordCoordinates g x‖ ≤ c * (1 + euclideanNorm x) ^ l)
     (A : List (Fin (n + 1))) :
     ∃ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1), CliffordSmooth f ∧
       (∃ C, ∀ x, ‖cliffordCoordinates f x‖ ≤ C * (1 + euclideanNorm x) ^ (2 * l + 4)) ∧
-      distributionalDirac (n + 1) (distributionalIterDeriv A (cliffordOfFun f)) =
-        distributionalIterDeriv A (cliffordOfFun g) := by
+      distributionalDirac (n + 1) (distributionalPartialWord A (cliffordOfFun f)) =
+        distributionalPartialWord A (cliffordOfFun g) := by
   have hgs : CliffordSmoothOn g Set.univ := cliffordSmoothOn_univ.2 hg
   obtain ⟨f, hreg, hfD, hgrowth⟩ :=
     exists_smoothDirac_eq_of_norm_le hn (hgs.cliffordContDiffOn 1) hgb
   have hf' : CliffordSmooth f := cliffordSmoothOn_univ.1
     (contDiffOn_infty.2 fun m => hreg m (hgs.cliffordContDiffOn m))
   refine ⟨f, hf', hgrowth, ?_⟩
-  rw [distributionalDirac_distributionalIterDeriv, distributionalDirac_cliffordOfFun hf',
+  rw [distributionalDirac_distributionalPartialWord, distributionalDirac_cliffordOfFun hf',
     show smoothDirac f = g from funext hfD]
+
+@[deprecated (since := "2026-11-18")]
+alias exists_distributionalDirac_eq_distributionalIterDeriv_of_norm_le :=
+  exists_distributionalDirac_eq_distributionalPartialWord_of_norm_le
 
 end CliffordAnalysis

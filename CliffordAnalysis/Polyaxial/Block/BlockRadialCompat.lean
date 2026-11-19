@@ -228,7 +228,7 @@ theorem polyRadialCompat_radiusSq_pow {S : Finset (Fin (polyDim m))}
     have h2 := ih.comp h1
     refine (h2.congr_degree (by ring)).congr_fun ?_
     intro g
-    rw [pow_succ', Module.End.mul_apply, blockRadiusSqMap_apply]
+    rw [pow_succ', mul_apply_eq_comp, blockRadiusSqMap_apply]
 
 /-- `r_S^{2i} r_T^{2j}` is radial from `d` to `d + 2i + 2j`. -/
 theorem polyRadialCompat_radialMonomial (i j d : ℕ) :

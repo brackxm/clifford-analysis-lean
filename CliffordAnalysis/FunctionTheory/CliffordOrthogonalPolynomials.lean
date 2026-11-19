@@ -6,8 +6,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.FunctionTheory.CliffordHeavisideIntegral
-public import ClassicalAnalysis.GeneralizedHermite
-public import ClassicalAnalysis.HalfRangeRecurrence
+public import ClassicalAnalysis.SpecialFunctions.GeneralizedHermite
+public import ClassicalAnalysis.SpecialFunctions.HalfRangeRecurrence
 public import CliffordAnalysis.CKSmooth.HermiteGenerating
 public import Mathlib.RingTheory.Polynomial.Tower
 
@@ -31,7 +31,7 @@ public import Mathlib.RingTheory.Polynomial.Tower
 * **The half-range Clifford–Hermite polynomials**: a family `φₙ` orthogonal on `[0, ∞)` for
   `x^{m−1} e^{−x²}` gives `φₙ(ix)` orthogonal on `ℝᵐ` for `e^{−(ix)²} P⁺`
   (`integral_conj_halfRange_mul`), with `φ₁(ix)` and `φ₂(ix)` as in
-  `ClassicalAnalysis/HalfRangeHermite.lean`.
+  `ClassicalAnalysis/SpecialFunctions/HalfRangeHermite.lean`.
 
 See the reference key in `references.md`.
 -/

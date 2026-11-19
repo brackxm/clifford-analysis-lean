@@ -121,9 +121,9 @@ theorem fockAnnihilate_fockBasis_insert {j : Fin m} {s : Finset (Fin m)} (hj : j
     (h : fockCreate j (fockBasis m s) = σ • fockBasis m (insert j s)) :
     fockAnnihilate j (fockBasis m (insert j s)) = σ • fockBasis m s := by
   have hca := LinearMap.congr_fun (fockAnnihilate_create_add j j) (fockBasis m s)
-  rw [ite_eq_left (rfl : j = j), LinearMap.add_apply, Module.End.mul_apply, Module.End.mul_apply,
+  rw [ite_eq_left (rfl : j = j), LinearMap.add_apply, mul_apply_eq_comp, mul_apply_eq_comp,
     fockAnnihilate_fockBasis_of_not_mem hj, map_zero, add_zero, h, map_zsmul_unit,
-    Module.End.one_apply] at hca
+    one_apply_eq_self] at hca
   rw [← hca, smul_smul, Int.units_mul_self, one_smul]
 
 theorem fockAnnihilate_fockBasis_of_mem {j : Fin m} {s : Finset (Fin m)} (hj : j ∈ s) :
@@ -238,16 +238,16 @@ theorem fockInner_create_left (j : Fin m) (ξ η : FockSpace m) :
 theorem fockInner_cliffordFockHom {s : EuclideanCliffordAlgebra (2 * m)}
     (hs : s ∈ pinGroup (euclideanQuadraticForm (2 * m))) (ξ η : FockSpace m) :
     fockInner (cliffordFockHom m s ξ) (cliffordFockHom m s η) = fockInner ξ η := by
-  rw [fockInner_apply_left (fockMatrix_cliffordFockHom_star s), ← Module.End.mul_apply,
-    ← map_mul, pinGroup.star_mul_self_of_mem hs, map_one, Module.End.one_apply]
+  rw [fockInner_apply_left (fockMatrix_cliffordFockHom_star s), ← mul_apply_eq_comp,
+    ← map_mul, pinGroup.star_mul_self_of_mem hs, map_one, one_apply_eq_self]
 
 /-- **The Wall group** [DSS92, I.4.8.3, Remark (3), p. 125]: if `N(a) = ā a` is a real scalar `r`,
 then `⟨γ(a) ξ, γ(a) η⟩ = r ⟨ξ, η⟩`. -/
 theorem fockInner_cliffordFockHom_of_star_mul_self {a : EuclideanCliffordAlgebra (2 * m)} {r : ℝ}
     (h : star a * a = algebraMap ℝ _ r) (ξ η : FockSpace m) :
     fockInner (cliffordFockHom m a ξ) (cliffordFockHom m a η) = r * fockInner ξ η := by
-  rw [fockInner_apply_left (fockMatrix_cliffordFockHom_star a), ← Module.End.mul_apply, ← map_mul,
-    h, AlgHom.commutes, Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply, Module.End.one_apply,
+  rw [fockInner_apply_left (fockMatrix_cliffordFockHom_star a), ← mul_apply_eq_comp, ← map_mul,
+    h, AlgHom.commutes, Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply, one_apply_eq_self,
     ← Complex.coe_smul, fockInner, fockInner,
     Finset.mul_sum]
   refine Finset.sum_congr rfl fun A _ => ?_
@@ -289,7 +289,7 @@ theorem eq_smul_one_of_fockAnnihilate_eq_zero {ξ : FockSpace m}
 
 theorem fockAnnihilate_mul_create_fockBasis (j : Fin m) (A : Finset (Fin m)) :
     (fockAnnihilate j * fockCreate j) (fockBasis m A) = if j ∈ A then 0 else fockBasis m A := by
-  rw [Module.End.mul_apply]
+  rw [mul_apply_eq_comp]
   split_ifs with hj
   · rw [fockCreate_fockBasis_of_mem hj, map_zero]
   · obtain ⟨σ, hσ⟩ := fockCreate_fockBasis_of_not_mem hj
@@ -302,7 +302,7 @@ theorem list_prod_fockAnnihilate_mul_create_fockBasis (l : List (Fin m)) (A : Fi
   induction l with
   | nil => simp
   | cons j l ih =>
-    rw [List.map_cons, List.prod_cons, Module.End.mul_apply, ih]
+    rw [List.map_cons, List.prod_cons, mul_apply_eq_comp, ih]
     by_cases hl : ∀ k ∈ l, k ∉ A
     · rw [ite_eq_left hl, fockAnnihilate_mul_create_fockBasis]
       by_cases hj : j ∈ A
@@ -317,7 +317,7 @@ theorem list_prod_fockAnnihilate_mul_create_fockBasis (l : List (Fin m)) (A : Fi
 theorem isIdempotentElem_fockAnnihilate_mul_create (j : Fin m) :
     IsIdempotentElem (fockAnnihilate j * fockCreate j) := by
   refine (fockBasis m).ext fun A => ?_
-  rw [Module.End.mul_apply, fockAnnihilate_mul_create_fockBasis]
+  rw [mul_apply_eq_comp, fockAnnihilate_mul_create_fockBasis]
   split_ifs with h
   · rw [map_zero]
   · rw [fockAnnihilate_mul_create_fockBasis, ite_eq_right h]
@@ -373,7 +373,7 @@ theorem fockVacuumProjector_mul_mul (T : Module.End ℂ (FockSpace m)) :
     fockVacuumProjector m * T * fockVacuumProjector m =
       fockVacuumExpectation T • fockVacuumProjector m := by
   refine LinearMap.ext fun ξ => ?_
-  rw [Module.End.mul_apply, Module.End.mul_apply, LinearMap.smul_apply,
+  rw [mul_apply_eq_comp, mul_apply_eq_comp, LinearMap.smul_apply,
     fockVacuumProjector_apply ξ, map_smul, map_smul, fockVacuumProjector_apply, smul_smul,
     smul_smul, fockVacuumExpectation, mul_comm]
 

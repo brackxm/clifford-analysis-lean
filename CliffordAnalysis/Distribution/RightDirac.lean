@@ -44,16 +44,14 @@ def cliffordGeneratorRightCoordinateMap (n : ℕ) (i : Fin n) :
 /-- **The distributional right Dirac operator**, `D_r T = ∑ᵢ (∂ᵢ T) eᵢ`. -/
 def distributionalRightDirac (n : ℕ) :
     CliffordDistribution n →L[ℝ] CliffordDistribution n :=
-  ∑ i : Fin n,
-    (Distribution.mapCLM (cliffordGeneratorRightCoordinateMap n i)).comp
-      (Distribution.lineDerivCLM (standardBasisVector i))
+  ClassicalAnalysis.distributionalDiracWith standardBasisVector
+    (cliffordGeneratorRightCoordinateMap n)
 
 theorem distributionalRightDirac_apply (T : CliffordDistribution n) :
     distributionalRightDirac n T =
       ∑ i : Fin n, Distribution.mapCLM (cliffordGeneratorRightCoordinateMap n i)
-        (Distribution.lineDerivCLM (standardBasisVector i) T) := by
-  rw [distributionalRightDirac, sum_apply]
-  rfl
+        (Distribution.lineDerivCLM (standardBasisVector i) T) :=
+  ClassicalAnalysis.distributionalDiracWith_eq_sum _ _ T
 
 /-- **The distributional right Dirac operator extends the smooth one**: for smooth `f`, the
 distributional right Dirac derivative of the distribution induced by `f` is the distribution

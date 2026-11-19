@@ -160,17 +160,6 @@ def cliffordIntegral (F : EuclideanPoint n → EuclideanCliffordAlgebra n) :
     EuclideanCliffordAlgebra n :=
   (euclideanCliffordCoordinateEquiv n).symm (∫ x, euclideanCliffordCoordinateEquiv n (F x))
 
-/-- Right multiplication by a constant, in the coordinates of `ℝ_{0,n}`. -/
-def cliffordCoordMulRight (a : EuclideanCliffordAlgebra n) :
-    EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n :=
-  LinearMap.toContinuousLinearMap ((euclideanCliffordCoordinateEquiv n).toLinearMap ∘ₗ
-    LinearMap.mulRight ℝ a ∘ₗ (euclideanCliffordCoordinateEquiv n).symm.toLinearMap)
-
-theorem cliffordCoordMulRight_apply (a b : EuclideanCliffordAlgebra n) :
-    cliffordCoordMulRight a (euclideanCliffordCoordinateEquiv n b) =
-      euclideanCliffordCoordinateEquiv n (b * a) := by
-  simp [cliffordCoordMulRight]
-
 theorem integrable_cliffordCoord_mul_const {F : EuclideanPoint n → EuclideanCliffordAlgebra n}
     (hF : Integrable fun x => euclideanCliffordCoordinateEquiv n (F x))
     (a : EuclideanCliffordAlgebra n) :
@@ -219,18 +208,6 @@ theorem cliffordIntegral_comp_smul (F : EuclideanPoint n → EuclideanCliffordAl
   simp only [cliffordIntegral]
   rw [Measure.integral_comp_smul volume (fun x => euclideanCliffordCoordinateEquiv n (F x)) c,
     Module.finrank_fin_fun, map_smul]
-
-/-- Left multiplication by a constant, in the coordinates of `ℝ_{0,n}`. -/
-def cliffordCoordMulLeft (a : EuclideanCliffordAlgebra n) :
-    EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n :=
-  LinearMap.toContinuousLinearMap ((euclideanCliffordCoordinateEquiv n).toLinearMap ∘ₗ
-    LinearMap.mulLeft ℝ a ∘ₗ (euclideanCliffordCoordinateEquiv n).symm.toLinearMap)
-
-/-- Left multiplication in coordinates. -/
-theorem cliffordCoordMulLeft_apply (a b : EuclideanCliffordAlgebra n) :
-    cliffordCoordMulLeft a (euclideanCliffordCoordinateEquiv n b) =
-      euclideanCliffordCoordinateEquiv n (a * b) := by
-  simp [cliffordCoordMulLeft]
 
 /-- Left multiplication by a constant preserves integrability. -/
 theorem integrable_cliffordCoord_const_mul {F : EuclideanPoint n → EuclideanCliffordAlgebra n}
@@ -510,7 +487,7 @@ theorem hermiteInner_cliffordHermite (s : ℕ) (P Q : CliffordPolynomial n) :
   | zero => simp [cliffordHermite_zero]
   | succ s ih =>
       rw [hermiteInner_cliffordHermite_succ, ih, pow_succ (-1 : ℝ) s,
-        pow_succ (polynomialDiracLinearMap (n := n)) s, Module.End.mul_apply,
+        pow_succ (polynomialDiracLinearMap (n := n)) s, mul_apply_eq_comp,
         polynomialDiracLinearMap_apply, mul_neg_one, neg_smul]
 
 section Monogenic
@@ -526,7 +503,7 @@ theorem polynomialDirac_pow_cliffordHermite (t : ℕ) :
   induction t with
   | zero => simp [cliffordHermite_zero]
   | succ t ih =>
-      rw [pow_succ, Module.End.mul_apply, polynomialDiracLinearMap_apply,
+      rw [pow_succ, mul_apply_eq_comp, polynomialDiracLinearMap_apply,
         polynomialDirac_cliffordHermite_succ hM hmono, map_neg, map_smul, ih, smul_smul,
         ← neg_smul, Finset.prod_range_succ]
       congr 1
@@ -536,8 +513,8 @@ theorem polynomialDirac_pow_cliffordHermite (t : ℕ) :
 theorem polynomialDirac_pow_cliffordHermite_of_lt {t j : ℕ} (h : t < j) :
     (polynomialDiracLinearMap ^ j) (cliffordHermite t M) = 0 := by
   obtain ⟨d, rfl⟩ : ∃ d, j = d + 1 + t := ⟨j - t - 1, by omega⟩
-  rw [pow_add, Module.End.mul_apply, polynomialDirac_pow_cliffordHermite hM hmono, map_smul,
-    pow_succ, Module.End.mul_apply, polynomialDiracLinearMap_apply,
+  rw [pow_add, mul_apply_eq_comp, polynomialDirac_pow_cliffordHermite hM hmono, map_smul,
+    pow_succ, mul_apply_eq_comp, polynomialDiracLinearMap_apply,
     show polynomialDirac M = 0 from hmono, map_zero, smul_zero]
 
 omit hM hmono in

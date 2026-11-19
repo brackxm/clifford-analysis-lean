@@ -37,7 +37,7 @@ namespace CliffordAnalysis
 variable {n : ℕ}
 
 /-- (4.11), lower signs, against `Pₖ`, for every real `α > −1`. -/
-theorem eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_gt_neg_one (hn : 2 ≤ n) {α : ℝ}
+theorem eqOn_planeWaveIntegral_cpow_generalizedPower_neg (hn : 2 ≤ n) {α : ℝ}
     (hα : -1 < α) {k : ℕ} {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) :
     EqOn (planeWaveIntegral n (fun z => z ^ (α : ℂ)) (sphereRestrictCoord n M))
       (fun p => funkHeckeCoefficient n k (fun t => ((t : ℂ) ^ (α : ℂ)).re) •
@@ -46,8 +46,12 @@ theorem eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_gt_neg_one (hn : 2 �
           outerGeneralizedPower (α - k - 1) k M p)
       (axialDomain n generalizedPowerDomain ∩ {p | p.1 < 0}) := by
   rcases le_or_gt α 0 with h | h
-  · exact eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_neg_one_lt hn hα h hM
-  · exact eqOn_planeWaveIntegral_cpow_generalizedPower_neg hn h hM
+  · exact eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_mem_Ioc hn hα h hM
+  · exact eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_pos hn h hM
+
+@[deprecated (since := "2026-11-18")]
+alias eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_gt_neg_one :=
+  eqOn_planeWaveIntegral_cpow_generalizedPower_neg
 
 /-- **The plane-wave integrals are Cauchy type integrals above the hyperplane** [Som88, Theorem 1,
 p. 107; DSS92, III.4.3, Theorem 4.3.1, p. 341], `n ≥ 2`, `−1 < α`, `k − 1 < α < k`: on `x₀ > 0`,
@@ -63,7 +67,7 @@ theorem planeWaveIntegral_cpow_eq_generalizedPowerIntegral_of_neg_one_lt (hn : 2
       {p | 0 < p.1} :=
   planeWaveIntegral_cpow_eq_generalizedPowerIntegral_of_eqOn hn hM hα hαk'
     (betaHalf_mul_funkHeckeCoefficient_im_cpow_of_neg_one_lt hn k hα hαk hαk')
-    (eqOn_planeWaveIntegral_cpow_generalizedPower_of_gt_neg_one hn hα hM)
+    (eqOn_planeWaveIntegral_cpow_generalizedPower hn hα hM)
 
 /-- **The plane-wave integrals are Cauchy type integrals below the hyperplane** [Som88, Theorem 1,
 p. 107; DSS92, III.4.3, Theorem 4.3.1, p. 341], `n ≥ 2`, `−1 < α`, `k − 1 < α < k`: on `x₀ < 0`,
@@ -79,6 +83,6 @@ theorem planeWaveIntegral_cpow_eq_generalizedPowerIntegralNeg_of_neg_one_lt (hn 
       {p | p.1 < 0} :=
   planeWaveIntegral_cpow_eq_generalizedPowerIntegralNeg_of_eqOn hn hM hα hαk'
     (betaHalf_mul_funkHeckeCoefficient_im_cpow_of_neg_one_lt hn k hα hαk hαk')
-    (eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_gt_neg_one hn hα hM)
+    (eqOn_planeWaveIntegral_cpow_generalizedPower_neg hn hα hM)
 
 end CliffordAnalysis

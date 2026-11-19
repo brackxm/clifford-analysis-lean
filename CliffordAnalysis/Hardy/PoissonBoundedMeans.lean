@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Hardy.PoissonConeLimit
-public import ClassicalAnalysis.WeakLpLimit
+public import ClassicalAnalysis.Lp.WeakLpLimit
 public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 
 /-!
@@ -272,7 +272,7 @@ theorem eLpNorm_slice_apply_le {f : EuclideanPoint (n + 1) → EuclideanClifford
     (g := fun u : unitSphere (n + 1) => 𝔈 (n + 1) (f (r • 𝔢 (n + 1) u)))
     fun u => ?_).trans ?_
   · exact norm_le_pi_norm (𝔈 (n + 1) (f (r • 𝔢 (n + 1) u))) k
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by simpa using hp) ENNReal.ofReal_ne_top
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hp) ENNReal.ofReal_ne_top
     hc.aestronglyMeasurable, ENNReal.toReal_ofReal hp.le]
   gcongr
   have hi : Integrable (fun u : unitSphere (n + 1) => ‖𝔈 (n + 1) (f (r • 𝔢 (n + 1) u))‖ ^ p)
@@ -526,14 +526,14 @@ theorem enorm_poisson_rpow_le (hn : 1 ≤ n) {p : ℝ} (hp : 1 ≤ p)
   have hω0 : 0 < (sphereMeasure (n + 1)).real univ := sphereMeasure_real_univ_pos (by omega)
   have h1 : ‖ballPoissonIntegral F x‖ₑ ≤ ∫⁻ v, ENNReal.ofReal ((1 - euclideanNormSq x) /
       euclideanNorm (x - 𝔢 (n + 1) v) ^ (n + 1)) * ‖𝔈 (n + 1) (F v)‖ₑ ∂sphereMeasure (n + 1) := by
-    refine (enorm_integral_le_lintegral_enorm _).trans (lintegral_mono fun v => ?_)
-    rw [enorm_smul, Real.enorm_eq_ofReal (poisson_nonneg hx v)]
+    refine (eNorm_integral_le_lintegral_eNorm _).trans (lintegral_mono fun v => ?_)
+    rw [eNorm_smul, Real.eNorm_eq_ofReal (poisson_nonneg hx v)]
   have hω : ‖((sphereMeasure (n + 1)).real univ)⁻¹‖ₑ =
       (ENNReal.ofReal ((sphereMeasure (n + 1)).real univ))⁻¹ := by
-    rw [Real.enorm_eq_ofReal (by positivity), ENNReal.ofReal_inv_of_pos hω0]
+    rw [Real.eNorm_eq_ofReal (by positivity), ENNReal.ofReal_inv_of_pos hω0]
   refine (ENNReal.rpow_le_rpow ?_ (by linarith)).trans
-    (lintegral_poisson_rpow_le hn hp hFm.enorm hx)
-  rw [enorm_smul, hω]
+    (lintegral_poisson_rpow_le hn hp hFm.eNorm hx)
+  rw [eNorm_smul, hω]
   gcongr
 
 theorem continuous_poisson_slice {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
@@ -585,7 +585,7 @@ theorem integral_slice_rpow_le (hn : 1 ≤ n) {p : ℝ} (hp : 1 ≤ p)
     rw [euclideanNormSq_lt_one_iff, euclideanNorm_smul_euclideanSpaceEquiv hr0]; exact hr1
   have hfin : ∫⁻ v, a v ^ p ∂σ ≠ ∞ := by
     have h := hFp.ne
-    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by simpa using hp0) ENNReal.ofReal_ne_top hFm,
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hp0) ENNReal.ofReal_ne_top hFm,
       ENNReal.toReal_ofReal hp0.le] at h
     intro h'
     exact h (by rw [h', ENNReal.top_rpow_of_pos (by positivity)])
@@ -605,11 +605,11 @@ theorem integral_slice_rpow_le (hn : 1 ≤ n) {p : ℝ} (hp : 1 ≤ p)
     _ = ω'⁻¹ * ∫⁻ v, ∫⁻ u, K u v * a v ^ p ∂σ ∂σ := by
         rw [lintegral_const_mul' _ _ (ENNReal.inv_ne_top.2 hω'0), lintegral_lintegral_swap]
         exact (ENNReal.measurable_ofReal.comp (continuous_poisson_slice hr0 hr1).measurable
-          ).aemeasurable.mul (hFm.enorm.pow_const p).comp_snd
+          ).aemeasurable.mul (hFm.eNorm.pow_const p).comp_snd
     _ = ω'⁻¹ * ∫⁻ v, ω' * a v ^ p ∂σ := by
         congr 1
         refine lintegral_congr fun v => ?_
-        rw [lintegral_mul_const' _ _ (ENNReal.rpow_ne_top_of_nonneg hp0.le enorm_ne_top), hK v]
+        rw [lintegral_mul_const' _ _ (ENNReal.rpow_ne_top_of_nonneg hp0.le eNorm_ne_top), hK v]
     _ = ∫⁻ v, a v ^ p ∂σ := by
         rw [lintegral_const_mul' _ _ hω't, ← mul_assoc, ENNReal.inv_mul_cancel hω'0 hω't, one_mul]
 

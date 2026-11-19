@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.Plancherel
+public import ClassicalAnalysis.Fourier.Plancherel
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 
 /-!

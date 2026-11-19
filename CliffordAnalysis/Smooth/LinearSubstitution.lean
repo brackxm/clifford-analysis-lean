@@ -511,7 +511,7 @@ def smoothSpinActionHom (n : ℕ) :
     rfl
   map_mul' s t := by
     refine LinearMap.ext fun f => funext fun y => ?_
-    rw [Module.End.mul_apply, smoothSpinActionLinear_apply, smoothSpinActionLinear_apply,
+    rw [mul_apply_eq_comp, smoothSpinActionLinear_apply, smoothSpinActionLinear_apply,
       smoothSpinActionLinear_apply, smoothSpinAction, smoothSpinAction, smoothSpinAction,
       spinMatrix_mul, linearSubstMap_matrixMul,
       show ((s * t : spinGroup (euclideanQuadraticForm n)) : EuclideanCliffordAlgebra n) =

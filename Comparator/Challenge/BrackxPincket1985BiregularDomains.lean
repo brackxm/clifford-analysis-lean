@@ -6,8 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.CKBiregularBounded
-public import CliffordAnalysis.FunctionTheory.CKBiregularHartogs
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularBounded
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularHartogs
 
 /-!
 # The comparator challenge: [BPdom]

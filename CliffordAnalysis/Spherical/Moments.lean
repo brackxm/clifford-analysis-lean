@@ -167,7 +167,7 @@ theorem integral_unitSphere_prod_pow (α : Fin n → ℕ) :
   · push Not at hα
     obtain ⟨i, hi⟩ := hα
     rw [Finset.prod_eq_zero (Finset.mem_univ i)
-      (integral_pow_mul_exp_neg_sq_div_two_of_odd (Nat.not_even_iff_odd.1 hi))] at hkey
+      (integral_pow_mul_exp_neg_sq_div_two_of_odd hi)] at hkey
     exact (mul_eq_zero.1 hkey.symm).resolve_left hC.ne'
 
 /-- **The moments of the sphere, for monomials**: `integral_unitSphere_prod_pow` read on the
@@ -373,7 +373,7 @@ the denominator being `radialLaplacianIterateConstant n 0 0 m`; for odd `d` both
 and at `n = 0` the sphere is empty.
 From the Fischer decomposition `p = ∑ⱼ |x|^{2j} Hⱼ`: on the sphere `p = ∑ⱼ Hⱼ`, whose mean is
 `H_m(0)` by the mean-value property, and `Δᵐ p = C · H_m`
-(`scalarLaplacian_iterate_scalarRadiusSquared_pow_add_mul`). -/
+(`scalarLaplacian_iterate_scalarRadiusSq_pow_add_mul`). -/
 theorem integral_scalarSphereRestrict_of_isHomogeneous {d : ℕ}
     {p : MvPolynomial (Fin n) ℝ} (hp : p.IsHomogeneous d) :
     ∫ ω, scalarSphereRestrict n p ω ∂sphereMeasure n =
@@ -390,7 +390,7 @@ theorem integral_scalarSphereRestrict_of_isHomogeneous {d : ℕ}
   have hL : ∫ ω, scalarSphereRestrict n p ω ∂sphereMeasure n =
       (sphereMeasure n).real univ * MvPolynomial.eval 0 (H (d / 2)) := by
     conv_lhs => rw [hsum, map_sum]
-    simp only [scalarSphereRestrict_scalarRadiusSquared_pow_mul, Finset.sum_apply]
+    simp only [scalarSphereRestrict_scalarRadiusSq_pow_mul, Finset.sum_apply]
     rw [integral_finsetSum _ fun j _ => integrable_sphereMeasure_of_continuous
       (continuous_scalarSphereRestrict (H j))]
     rw [Finset.sum_congr rfl fun j hj =>
@@ -403,12 +403,12 @@ theorem integral_scalarSphereRestrict_of_isHomogeneous {d : ℕ}
   have hR : scalarLaplacian^[d / 2] p =
       radialLaplacianIterateConstant n (d - 2 * (d / 2)) 0 (d / 2) • H (d / 2) := by
     rw [← scalarLaplacian_pow_apply, hsum, map_sum, Finset.sum_eq_single (d / 2)]
-    · have h := scalarLaplacian_iterate_scalarRadiusSquared_pow_add_mul (hHm _ hmem) 0 (d / 2)
+    · have h := scalarLaplacian_iterate_scalarRadiusSq_pow_add_mul (hHm _ hmem) 0 (d / 2)
       simp only [zero_add, pow_zero, one_mul] at h
       rw [scalarLaplacian_pow_apply, h]
     · intro j hj hjm
       rw [scalarLaplacian_pow_apply]
-      exact scalarLaplacian_iterate_scalarRadiusSquared_pow_mul_eq_zero (hHm j hj)
+      exact scalarLaplacian_iterate_scalarRadiusSq_pow_mul_eq_zero (hHm j hj)
         (by simp at hj; omega)
     · exact fun h => absurd hmem h
   rw [hL, hR, map_nsmul, nsmul_eq_mul]

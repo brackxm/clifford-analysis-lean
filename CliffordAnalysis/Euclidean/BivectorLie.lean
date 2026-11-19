@@ -339,7 +339,7 @@ theorem bivectorAdRaw_commutator {B B' : EuclideanCliffordAlgebra n}
       bivectorAdRaw n B * bivectorAdRaw n B' - bivectorAdRaw n B' * bivectorAdRaw n B := by
   refine LinearMap.ext fun x => ι_euclidean_injective ?_
   rw [ι_bivectorAdRaw (commutator_mem_euclideanGrade_two hB hB'), LinearMap.sub_apply,
-    Module.End.mul_apply, Module.End.mul_apply, map_sub, ι_bivectorAdRaw hB,
+    mul_apply_eq_comp, mul_apply_eq_comp, map_sub, ι_bivectorAdRaw hB,
     ι_bivectorAdRaw hB', ι_bivectorAdRaw hB', ι_bivectorAdRaw hB]
   noncomm_ring
 

@@ -99,7 +99,7 @@ theorem polyInvolute_blockRadiusSqMap_pow (S : Finset (Fin n)) (i : ℕ) (F : Cl
   induction i generalizing F with
   | zero => rfl
   | succ i ih =>
-      simp only [pow_succ, Module.End.mul_apply, blockRadiusSqMap_apply, map_neg,
+      simp only [pow_succ, mul_apply_eq_comp, blockRadiusSqMap_apply, map_neg,
         polyInvolute_blockPosition, neg_neg, ih]
 
 theorem polyInvolute_radialMonomial (S T : Finset (Fin n)) (i j : ℕ) (F : CliffordPolynomial n) :

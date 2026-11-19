@@ -103,7 +103,7 @@ private theorem hasCompactSupport_radialBump {ε : ℝ} (hε : 0 < ε) :
 
 private theorem integral_radialBump_pos {ε : ℝ} (hε : 0 < ε) :
     0 < ∫ z, radialBump (n := n) ε z := by
-  refine Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero (x := 0)
+  refine Continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero (x := 0)
     (contDiff_radialBump ε).continuous (hasCompactSupport_radialBump hε)
     (fun z => Real.smoothTransition.nonneg _) ?_
   simp [radialBump, radialProfile, euclideanNorm, euclideanNormSq, Real.smoothTransition.one]

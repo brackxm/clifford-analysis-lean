@@ -7,7 +7,7 @@ module
 
 public import CliffordAnalysis.Transform.EvenCliffordFourierOperators
 public import CliffordAnalysis.Hardy.DiracEigenBessel
-public import ClassicalAnalysis.TwoVariableDerivatives
+public import ClassicalAnalysis.Calculus.TwoVariableDerivatives
 
 /-!
 # Closed forms of the even-dimensional Clifford–Fourier kernel
@@ -24,7 +24,7 @@ Iterating this calculus through `Q(−Γ_ξ + c)` (`kernelOddShift`) on the even
 (`Φ_μ = besselProfile μ`, `ν = (m − 3)/2`) gives the kernel `evenCliffordFourierKernel m σ` in
 closed form, first in the entire `Φ`-form, valid everywhere, and then, where `|w| > 0`, in the
 Bessel functions `J_μ(|w|)` (`besselJ`, with its closed forms in
-`ClassicalAnalysis/BesselFunction.lean`) of the paper.
+`ClassicalAnalysis/SpecialFunctions/BesselFunction.lean`) of the paper.
 
 ## Main results
 

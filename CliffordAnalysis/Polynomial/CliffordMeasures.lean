@@ -353,7 +353,7 @@ theorem isCompact_exhaustionSet [ProperSpace E] (Ω : Set E) (s : ℕ) :
     IsCompact (exhaustionSet Ω s) := by
   refine Metric.isCompact_of_isClosed_isBounded ?_ ?_
   · exact (isClosed_le continuous_norm continuous_const).inter
-      (isClosed_le continuous_const Metric.continuous_infEDist)
+      (isClosed_le continuous_const (Metric.continuous_infEDist (α := E)))
   · refine (Metric.isBounded_closedBall (x := (0 : E)) (r := s)).subset fun x hx => ?_
     rw [Metric.mem_closedBall, dist_zero_right]
     exact hx.1

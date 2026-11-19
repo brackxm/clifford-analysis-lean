@@ -65,13 +65,13 @@ def fockAnnihilate (j : Fin m) : Module.End ℂ (FockSpace m) :=
 theorem fockCreate_anticomm (j k : Fin m) :
     fockCreate j * fockCreate k + fockCreate k * fockCreate j = 0 := by
   refine LinearMap.ext fun ξ => ?_
-  simp only [LinearMap.add_apply, Module.End.mul_apply, fockCreate, LinearMap.mulLeft_apply,
+  simp only [LinearMap.add_apply, mul_apply_eq_comp, fockCreate, LinearMap.mulLeft_apply,
     LinearMap.zero_apply, ← mul_assoc, ← add_mul, ExteriorAlgebra.ι_add_mul_swap, zero_mul]
 
 theorem fockAnnihilate_anticomm (j k : Fin m) :
     fockAnnihilate j * fockAnnihilate k + fockAnnihilate k * fockAnnihilate j = 0 := by
   refine LinearMap.ext fun ξ => ?_
-  simp only [LinearMap.add_apply, Module.End.mul_apply, fockAnnihilate, LinearMap.zero_apply]
+  simp only [LinearMap.add_apply, mul_apply_eq_comp, fockAnnihilate, LinearMap.zero_apply]
   rw [contractLeft_comm, neg_add_cancel]
 
 /-- **The canonical anticommutation relations** `aⱼ a†ₖ + a†ₖ aⱼ = δⱼₖ`. -/
@@ -79,7 +79,7 @@ theorem fockAnnihilate_create_add (j k : Fin m) :
     fockAnnihilate j * fockCreate k + fockCreate k * fockAnnihilate j =
       if j = k then 1 else 0 := by
   refine LinearMap.ext fun ξ => ?_
-  simp only [LinearMap.add_apply, Module.End.mul_apply, fockAnnihilate, fockCreate,
+  simp only [LinearMap.add_apply, mul_apply_eq_comp, fockAnnihilate, fockCreate,
     LinearMap.mulLeft_apply]
   rw [show ExteriorAlgebra.ι ℂ (Pi.single k (1 : ℂ)) =
     CliffordAlgebra.ι (0 : QuadraticForm ℂ (Fin m → ℂ)) (Pi.single k 1) from rfl,
@@ -90,7 +90,7 @@ theorem fockAnnihilate_create_add (j k : Fin m) :
 
 theorem fockCreate_mul_self (j : Fin m) : fockCreate j * fockCreate j = 0 := by
   refine LinearMap.ext fun ξ => ?_
-  simp only [Module.End.mul_apply, fockCreate, LinearMap.mulLeft_apply, LinearMap.zero_apply,
+  simp only [mul_apply_eq_comp, fockCreate, LinearMap.mulLeft_apply, LinearMap.zero_apply,
     ← mul_assoc, ExteriorAlgebra.ι_sq_zero, zero_mul]
 
 theorem fockAnnihilate_mul_self (j : Fin m) : fockAnnihilate j * fockAnnihilate j = 0 :=
@@ -247,7 +247,7 @@ theorem fockParity_one : fockParity m (1 : FockSpace m) = 1 := by
 theorem fockParity_mul_create (j : Fin m) :
     fockParity m * fockCreate j = -(fockCreate j * fockParity m) := by
   refine LinearMap.ext fun ξ => ?_
-  simp only [Module.End.mul_apply, fockParity, fockCreate, AlgHom.toLinearMap_apply,
+  simp only [mul_apply_eq_comp, fockParity, fockCreate, AlgHom.toLinearMap_apply,
     LinearMap.mulLeft_apply, LinearMap.neg_apply, map_mul]
   rw [show ExteriorAlgebra.ι ℂ (Pi.single j (1 : ℂ)) =
     CliffordAlgebra.ι (0 : QuadraticForm ℂ (Fin m → ℂ)) (Pi.single j 1) from rfl, involute_ι,
@@ -256,7 +256,7 @@ theorem fockParity_mul_create (j : Fin m) :
 theorem fockParity_mul_annihilate (j : Fin m) :
     fockParity m * fockAnnihilate j = -(fockAnnihilate j * fockParity m) := by
   refine LinearMap.ext fun ξ => ?_
-  simp only [Module.End.mul_apply, fockParity, fockAnnihilate, AlgHom.toLinearMap_apply,
+  simp only [mul_apply_eq_comp, fockParity, fockAnnihilate, AlgHom.toLinearMap_apply,
     LinearMap.neg_apply]
   rw [contractLeft_involute, neg_neg]
 
@@ -291,7 +291,7 @@ theorem fockChirality_mul_self : fockChirality m * fockChirality m = 1 := by
     ← pow_add, ← two_mul, pow_mul, Complex.I_sq]
   have h : ((-1 : ℝ) ^ m) • (1 : Module.End ℂ (FockSpace m)) = ((-1 : ℂ) ^ m) • 1 :=
     LinearMap.ext fun ξ => by
-      simp only [LinearMap.smul_apply, Module.End.one_apply]
+      simp only [LinearMap.smul_apply, one_apply_eq_self]
       rw [← Complex.coe_smul]
       push_cast
       rfl
@@ -412,8 +412,8 @@ theorem sum_mul_eq_zero_of_fockVector_eq_zero {v v' : Fin 2 × Fin m → ℂ} {a
     (ha : a ≠ 0) (hv : fockVector v a = 0) (hv' : fockVector v' a = 0) :
     ∑ p, v p * v' p = 0 := by
   have h := LinearMap.congr_fun (fockVector_anticomm v v') a
-  simp only [LinearMap.add_apply, Module.End.mul_apply, hv, hv', map_zero, add_zero,
-    LinearMap.smul_apply, Module.End.one_apply] at h
+  simp only [LinearMap.add_apply, mul_apply_eq_comp, hv, hv', map_zero, add_zero,
+    LinearMap.smul_apply, one_apply_eq_self] at h
   have := (smul_eq_zero.mp h.symm).resolve_right ha
   have h2 : (2 : ℂ) ≠ 0 := two_ne_zero
   linear_combination (-(1 / 2 : ℂ)) * this

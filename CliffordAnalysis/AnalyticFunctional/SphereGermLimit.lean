@@ -168,6 +168,6 @@ theorem sphereGermLimit_of_eq_iff (hn : n ≠ 0) {k l : ℕ}
     funext v
     exact h (mem_euclideanAnnulus_of_euclideanNormSq_eq_one
       (lt_min (germRadius_pos k) (germRadius_pos l))
-      (euclideanNormSq_euclideanSpaceEquiv_unitSphere v))
+      (euclideanNormSq_euclideanSpaceEquiv v))
 
 end CliffordAnalysis

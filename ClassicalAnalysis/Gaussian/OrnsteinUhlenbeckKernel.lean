@@ -333,7 +333,7 @@ theorem map_prod_gaussianReal {a b : ℝ} (hab : a ^ 2 + b ^ 2 = 1) :
 theorem lintegral_enorm_rpow_le {p : ℝ} (hp : 1 ≤ p) {h : ℝ → ℝ} (hh : AEStronglyMeasurable h γ) :
     (∫⁻ y, ‖h y‖ₑ ∂γ) ^ p ≤ ∫⁻ y, ‖h y‖ₑ ^ p ∂γ := by
   have h1 := eLpNorm'_le_eLpNorm'_of_exponent_le zero_lt_one hp γ hh
-  rw [eLpNorm'_eq_lintegral_enorm, eLpNorm'_eq_lintegral_enorm] at h1
+  rw [eLpNorm'_eq_lintegral_eNorm, eLpNorm'_eq_lintegral_eNorm] at h1
   simp only [ENNReal.rpow_one, div_one] at h1
   calc (∫⁻ y, ‖h y‖ₑ ∂γ) ^ p ≤ ((∫⁻ y, ‖h y‖ₑ ^ p ∂γ) ^ (1 / p)) ^ p :=
         ENNReal.rpow_le_rpow h1 (by linarith)
@@ -368,15 +368,15 @@ theorem lintegral_enorm_ornsteinUhlenbeckSemigroup_rpow_le {t : ℝ} (ht : 0 < t
     filter_upwards [ornsteinUhlenbeckSemigroup_ae_eq_integral ht F, hFg2] with x hx hx2
     rw [hx, integral_congr_ae hx2]
     calc ‖∫ y, g (a * x + b * y) ∂γ‖ₑ ^ p ≤ (∫⁻ y, ‖g (a * x + b * y)‖ₑ ∂γ) ^ p :=
-          ENNReal.rpow_le_rpow (enorm_integral_le_lintegral_enorm _) (by linarith)
+          ENNReal.rpow_le_rpow (eNorm_integral_le_lintegral_eNorm _) (by linarith)
       _ ≤ _ := lintegral_enorm_rpow_le hp (hg.comp_measurable (by fun_prop)).aestronglyMeasurable
   calc ∫⁻ x, ‖(ornsteinUhlenbeckSemigroup t F : ℝ → ℝ) x‖ₑ ^ p ∂γ
       ≤ ∫⁻ x, ∫⁻ y, ‖g (a * x + b * y)‖ₑ ^ p ∂γ ∂γ := lintegral_mono_ae hpt
     _ = ∫⁻ q, ‖g (φ q)‖ₑ ^ p ∂((γ).prod γ) := by
         exact (lintegral_prod (fun q : ℝ × ℝ => ‖g (φ q)‖ₑ ^ p)
-          ((hg.measurable.comp hφ).enorm.pow_const p).aemeasurable).symm
+          ((hg.measurable.comp hφ).eNorm.pow_const p).aemeasurable).symm
     _ = ∫⁻ z, ‖g z‖ₑ ^ p ∂γ := by
-        rw [← lintegral_map (hg.measurable.enorm.pow_const p) hφ, hmap]
+        rw [← lintegral_map (hg.measurable.eNorm.pow_const p) hφ, hmap]
     _ = ∫⁻ x, ‖(F : ℝ → ℝ) x‖ₑ ^ p ∂γ :=
         lintegral_congr_ae (hFg.mono fun x hx => by simp only [hx])
 
@@ -387,8 +387,8 @@ theorem eLpNorm_ornsteinUhlenbeckSemigroup_le {t : ℝ} (ht : 0 < t) (F : Lp ℝ
   have hp0 : p ≠ 0 := (lt_of_lt_of_le zero_lt_one hp).ne'
   have hpr : 1 ≤ p.toReal := by
     rw [← ENNReal.toReal_one]; exact ENNReal.toReal_mono hp' hp
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp' (Lp.aestronglyMeasurable _),
-    eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hp' (Lp.aestronglyMeasurable _)]
+  rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp' (Lp.aestronglyMeasurable _),
+    eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hp' (Lp.aestronglyMeasurable _)]
   exact ENNReal.rpow_le_rpow (lintegral_enorm_ornsteinUhlenbeckSemigroup_rpow_le ht F hpr)
     (by positivity)
 
@@ -416,7 +416,7 @@ theorem eLpNorm_top_ornsteinUhlenbeckSemigroup_le {t : ℝ} (ht : 0 < t) (F : Lp
   change ‖(ornsteinUhlenbeckSemigroup t F : ℝ → ℝ) x‖ₑ ≤ M
   rw [hx]
   calc ‖∫ y, (F : ℝ → ℝ) (a * x + b * y) ∂γ‖ₑ ≤ ∫⁻ y, ‖(F : ℝ → ℝ) (a * x + b * y)‖ₑ ∂γ :=
-        enorm_integral_le_lintegral_enorm _
+        eNorm_integral_le_lintegral_eNorm _
     _ ≤ ∫⁻ _, M ∂γ := lintegral_mono_ae hx2
     _ = M := by simp
 
@@ -1103,7 +1103,7 @@ theorem gaussianReal_Ioi_pos (a : ℝ) : 0 < γ (Set.Ioi a) := by
   exact ENNReal.top_ne_zero this
 
 /-- **`Pₜ` does not map `L²(γ)` into `L^∞`**: for `t > 0`, `Pₜ eˣ` is not essentially bounded, unlike
-`e^{−tH}` (`ClassicalAnalysis/Gaussian/OscillatorUltracontractive.lean`). -/
+`e^{−tH}`. -/
 theorem eLpNorm_top_ornsteinUhlenbeckSemigroup_exp {t : ℝ} (ht : 0 < t) :
     eLpNorm (ornsteinUhlenbeckSemigroup t ((memLp_exp_mul_gaussianReal 1).toLp _) : ℝ → ℝ) ∞ γ = ∞ := by
   set r := rexp (-t)
@@ -1126,7 +1126,7 @@ theorem eLpNorm_top_ornsteinUhlenbeckSemigroup_exp {t : ℝ} (ht : 0 < t) :
     have h1 : rexp (r * a + c) < rexp (r * x + c) :=
       Real.exp_lt_exp.2 (by have := mul_lt_mul_of_pos_left (Set.mem_Ioi.1 hxa) hr; linarith)
     have h2 : ‖rexp (r * x + c)‖ₑ ≤ M := hx
-    rw [Real.enorm_eq_ofReal (Real.exp_pos _).le] at h2
+    rw [Real.eNorm_eq_ofReal (Real.exp_pos _).le] at h2
     have h3 := (ENNReal.ofReal_le_iff_le_toReal hne).1 h2
     linarith
   exact hpos.ne' hzero

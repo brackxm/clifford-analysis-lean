@@ -9,8 +9,8 @@ public import CliffordAnalysis.Hardy.CauchyTransformBoundaryValues
 public import CliffordAnalysis.Spherical.NormalizedRadialDistributions
 public import CliffordAnalysis.Harmonic.Riesz.RieszKernelComplex
 public import CliffordAnalysis.FunctionTheory.CliffordHeaviside
-public import ClassicalAnalysis.HilbertDiracPowerFourier
-public import CliffordAnalysis.FunctionTheory.PolymonogenicFundamentalSolution
+public import ClassicalAnalysis.Fourier.HilbertDiracPowerFourier
+public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicFundamentalSolution
 public import CliffordAnalysis.Transform.TemperedDiracSolvability
 
 /-!
@@ -66,9 +66,11 @@ variable {n : ℕ}
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 
-theorem ckSqNorm_zero_neg (y : EuclideanPoint n) :
-    ckSqNorm (((0 : ℝ), -y) : ℝ × EuclideanPoint n) = ckSqNorm (((0 : ℝ), y) : ℝ × EuclideanPoint n) := by
-  simp [ckSqNorm, euclideanNormSq]
+theorem ckNormSq_zero_neg (y : EuclideanPoint n) :
+    ckNormSq (((0 : ℝ), -y) : ℝ × EuclideanPoint n) = ckNormSq (((0 : ℝ), y) : ℝ × EuclideanPoint n) := by
+  simp [ckNormSq, euclideanNormSq]
+
+@[deprecated (since := "2026-11-18")] alias ckSqNorm_zero_neg := ckNormSq_zero_neg
 
 /-- **The principal value is the singular part**, `n ≥ 1`: for `φ` Hölder with compact support,
 `∫_{|y|>ε} (|y|²)^{−(n+1)/2} y φ(t − y) dy → S(0, t)` as `ε → 0+`. -/
@@ -76,7 +78,7 @@ theorem tendsto_setIntegral_cliffordCauchySingular (hn : 1 ≤ n) {C r : ℝ≥0
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : HolderWith C r u)
     (hr : 0 < r) (huc : HasCompactSupport u) (t : EuclideanPoint n) :
     Tendsto (fun ε : ℝ => ∫ y in {y : EuclideanPoint n | ε < euclideanNorm y},
-        ckSqNorm (((0 : ℝ), y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) •
+        ckNormSq (((0 : ℝ), y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) •
           cliffordMulCoord n (ckVectorCoordCLM n y) (u (t - y)))
       (𝓝[>] 0) (𝓝 (cliffordCauchySingular u ((0 : ℝ), t))) := by
   set g := cauchySingularIntegrand u (((0 : ℝ), t) : ℝ × EuclideanPoint n)
@@ -84,7 +86,7 @@ theorem tendsto_setIntegral_cliffordCauchySingular (hn : 1 ≤ n) {C r : ℝ≥0
   have hmeasA : ∀ ε : ℝ, MeasurableSet {y : EuclideanPoint n | ε < euclideanNorm y} := fun ε =>
     measurableSet_lt measurable_const measurable_euclideanNorm
   set K : EuclideanPoint n → ℝ := fun y =>
-    ckSqNorm (((0 : ℝ), y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2)
+    ckNormSq (((0 : ℝ), y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2)
   -- the subtracted term integrates to zero on each `{ε < |y|}`
   set w : EuclideanPoint n → EuclideanCliffordCoordinates n := fun y =>
     K y • cliffordMulCoord n (ckVectorCoordCLM n y)
@@ -92,15 +94,15 @@ theorem tendsto_setIntegral_cliffordCauchySingular (hn : 1 ≤ n) {C r : ℝ≥0
   have hw0 : ∀ ε : ℝ, ∫ y in {y : EuclideanPoint n | ε < euclideanNorm y}, w y = 0 := fun ε => by
     rw [← integral_indicator (hmeasA ε)]
     refine ClassicalAnalysis.integral_eq_zero_of_odd volume _ fun y => ?_
-    have hK : K (-y) = K y := by simp only [K, ckSqNorm_zero_neg]
-    simp only [indicator, mem_ofPred_eq, euclideanNorm_neg_eq, w, hK, mem_ball_zero_iff, norm_neg,
+    have hK : K (-y) = K y := by simp only [K, ckNormSq_zero_neg]
+    simp only [indicator, mem_ofPred_eq, euclideanNorm_neg, w, hK, mem_ball_zero_iff, norm_neg,
       map_neg, neg_apply, smul_neg]
     split_ifs <;> simp
   -- `w` is integrable on `{ε < |y|}` for `ε > 0`
   have hwi : ∀ ε : ℝ, 0 < ε → IntegrableOn w {y : EuclideanPoint n | ε < euclideanNorm y} := by
     intro ε hε
     have hwm : AEStronglyMeasurable w (volume.restrict {y | ε < euclideanNorm y}) := by
-      have h1 : Measurable K := (continuous_ckSqNorm.comp (by fun_prop : Continuous fun y :
+      have h1 : Measurable K := (continuous_ckNormSq.comp (by fun_prop : Continuous fun y :
         EuclideanPoint n => (((0 : ℝ), y) : ℝ × EuclideanPoint n))).measurable.pow_const _
       have h2 : Measurable fun y : EuclideanPoint n =>
           (ball (0 : EuclideanPoint n) 1).indicator (fun _ => u t) y :=
@@ -114,7 +116,7 @@ theorem tendsto_setIntegral_cliffordCauchySingular (hn : 1 ≤ n) {C r : ℝ≥0
       (fun _ => ε ^ (-((n : ℝ) + 1)) * (‖cliffordMulCoord n‖ * ‖ckVectorCoordCLM n‖ * ‖u t‖))) ?_
       hwm ?_
     · exact (integrable_indicator_iff measurableSet_ball).2
-        (integrableOn_const measure_ball_lt_top.ne enorm_ne_top) |>.integrableOn
+        (integrableOn_const measure_ball_lt_top.ne eNorm_ne_top) |>.integrableOn
     · refine (ae_restrict_iff' (hmeasA ε)).2 (Eventually.of_forall fun y hy => ?_)
       have hy' : ε < euclideanNorm y := hy
       by_cases hb : y ∈ ball (0 : EuclideanPoint n) 1
@@ -122,9 +124,9 @@ theorem tendsto_setIntegral_cliffordCauchySingular (hn : 1 ≤ n) {C r : ℝ≥0
         rw [indicator_of_mem hb]
         simp only [w]
         rw [indicator_of_mem hb]
-        rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg (ckSqNorm_nonneg _) _)]
+        rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg (ckNormSq_nonneg _) _)]
         have hK : K y ≤ ε ^ (-((n : ℝ) + 1)) := by
-          simp only [K, ckSqNorm, ← sq_euclideanNorm]
+          simp only [K, ckNormSq, ← sq_euclideanNorm]
           rw [zero_pow two_ne_zero, zero_add, ← Real.rpow_natCast, ← Real.rpow_mul
             (euclideanNorm_nonneg y)]
           rw [show ((2 : ℕ) : ℝ) * (-((n : ℝ) + 1) / 2) = -((n : ℝ) + 1) by push_cast; ring]
@@ -196,7 +198,7 @@ def hilbertKernel (x : EuclideanPoint n) : EuclideanCliffordAlgebra n :=
 
 theorem coords_ckCauchyKernel_zero (x : EuclideanPoint n) :
     𝔈 (ckCauchyKernel n ((0 : ℝ), x)) =
-      -(ckSqNorm (((0 : ℝ), x) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) •
+      -(ckNormSq (((0 : ℝ), x) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) •
         ckVectorCoordCLM n x) := by
   rw [ckCauchyKernel_eq_smul_conj, ckParavectorConj, map_zero, zero_sub, smul_neg, map_neg,
     map_smul, ckVectorCoordCLM_apply]
@@ -367,7 +369,7 @@ theorem cauchyKernelE_add_neg (x₀ : ℝ) (u : EuclideanPoint n) :
     cauchyKernelE n (x₀, u) + cauchyKernelE n (-x₀, u) =
       (-(((sphereMeasure (n + 1)).real univ)⁻¹ * (2 * (x₀ ^ 2 + euclideanNormSq u) ^
         (-((n : ℝ) + 1) / 2)))) • CliffordAlgebra.ι (euclideanQuadraticForm n) u := by
-  rw [cauchyKernelE, cauchyKernelE, ← smul_add, ckCauchyKernel_add_neg, smul_smul, ckSqNorm]
+  rw [cauchyKernelE, cauchyKernelE, ← smul_add, ckCauchyKernel_add_neg, smul_smul, ckNormSq]
   congr 1
   ring
 
@@ -645,9 +647,9 @@ theorem tendsto_hilbertKernel_pairing_scalar (hn : 1 ≤ n) {ψ : EuclideanPoint
           (standardBasisVector j)) := by
     intro ε x hx hε
     have hpos : 0 < euclideanNorm x := hε.trans hx
-    have hK : ckSqNorm (((0 : ℝ), x) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) =
+    have hK : ckNormSq (((0 : ℝ), x) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) =
         euclideanNorm x ^ (-(n : ℝ)) / euclideanNorm x := by
-      rw [ckSqNorm, zero_pow two_ne_zero, zero_add, ← sq_euclideanNorm, ← Real.rpow_natCast,
+      rw [ckNormSq, zero_pow two_ne_zero, zero_add, ← sq_euclideanNorm, ← Real.rpow_natCast,
         ← Real.rpow_mul hpos.le, ← Real.rpow_sub_one hpos.ne']
       congr 1; push_cast; ring
     have hH : hilbertKernel n x = (2 / a * (euclideanNorm x ^ (-(n : ℝ)) / euclideanNorm x)) •
@@ -915,12 +917,12 @@ theorem smoothCKMonogenicOnNhd_cauchyKernelDiracPow (p : ℕ) :
   have hGs : ∀ l, ContDiffOn ℝ ∞ (ckCoordinates (G l)) {y | y ≠ 0} := fun l =>
     ((smoothCKMonogenicOnNhd_iff_of_isOpen isOpen_ne_zero_ck).1 (hG l)).1
   have hcoord : ckCoordinates (cauchyKernelDiracPow n p) =
-      fun q => ∑ l, cliffordCoordinateMulRight (c l) (ckCoordinates (G l) q) := by
+      fun q => ∑ l, cliffordCoordMulRight (c l) (ckCoordinates (G l) q) := by
     funext q
-    simp [cauchyKernelDiracPow, c, G, cliffordCoordinateMulRight_apply, ckCoordinates, map_sum]
+    simp [cauchyKernelDiracPow, c, G, cliffordCoordMulRight_eq, ckCoordinates, map_sum]
   refine (smoothCKMonogenicOnNhd_iff_of_isOpen isOpen_ne_zero_ck).2 ⟨?_, fun q hq => ?_⟩
   · rw [hcoord]
-    exact ContDiffOn.sum fun l _ => (cliffordCoordinateMulRight (c l)).contDiff.comp_contDiffOn
+    exact ContDiffOn.sum fun l _ => (cliffordCoordMulRight (c l)).contDiff.comp_contDiffOn
       (hGs l)
   · have hd : ∀ l ∈ (Finset.univ : Finset (Fin p → Fin n)),
         DifferentiableAt ℝ (ckCoordinates (G l)) q := fun l _ =>
@@ -935,32 +937,15 @@ theorem smoothCKMonogenicOnNhd_cauchyKernelDiracPow (p : ℕ) :
 
 /-! ## `(∂_{x₀} + ∂)E^{(p)} = ∂ᵖδ` as distributions on `ℝ^{m+1}` -/
 
-/-- Line derivatives of test functions commute. -/
-theorem testFunction_lineDerivCLM_comm (v w : EuclideanPoint (n + 1))
-    (φ : 𝓓(euclideanOpens (n + 1), ℝ)) :
-    (TestFunction.lineDerivCLM ℝ v
-        (TestFunction.lineDerivCLM ℝ w φ : 𝓓(euclideanOpens (n + 1), ℝ)) :
-          𝓓(euclideanOpens (n + 1), ℝ)) =
-      (TestFunction.lineDerivCLM ℝ w
-        (TestFunction.lineDerivCLM ℝ v φ : 𝓓(euclideanOpens (n + 1), ℝ)) :
-          𝓓(euclideanOpens (n + 1), ℝ)) := by
-  have hφ : ContDiff ℝ ∞ (φ : EuclideanPoint (n + 1) → ℝ) := φ.contDiff
-  have h1 : ∀ (u : EuclideanPoint (n + 1)) (ψ : 𝓓(euclideanOpens (n + 1), ℝ)),
-      ((TestFunction.lineDerivCLM ℝ u ψ : 𝓓(euclideanOpens (n + 1), ℝ)) :
-        EuclideanPoint (n + 1) → ℝ) = fun x => lineDeriv ℝ (ψ : EuclideanPoint (n + 1) → ℝ) x u :=
-      fun u ψ => by
-    funext x
-    simp only [TestFunction.lineDerivCLM_apply, le_top, ite_true]
-  ext x
-  rw [h1, h1, h1, h1]
-  exact ClassicalAnalysis.lineDeriv_lineDeriv_comm hφ w v x
+@[deprecated (since := "2026-11-18")]
+protected alias testFunction_lineDerivCLM_comm := ClassicalAnalysis.testFunction_lineDerivCLM_comm
 
 variable (n) in
 /-- **The distributional Dirac operator from the right in the space variables**,
 `T∂ = ∑ᵢ (∂ᵢT)eᵢ`, on `Cl_{0,n}`-valued distributions on `ℝ^{n+1}`. -/
 def ckDistributionalSpatialRightDirac : CKDistribution n →L[ℝ] CKDistribution n :=
-  ∑ i : Fin n, (Distribution.mapCLM (cliffordGeneratorRightCoordinateMap n i)).comp
-    (Distribution.lineDerivCLM (standardBasisVector i.succ))
+  ClassicalAnalysis.distributionalDiracWith (fun i : Fin n => standardBasisVector i.succ)
+    (cliffordGeneratorRightCoordinateMap n)
 
 theorem cliffordGenerator_left_right_comm (i j : Fin n) (a : EuclideanCliffordCoordinates n) :
     cliffordGeneratorCoordinateMap n i (cliffordGeneratorRightCoordinateMap n j a) =
@@ -972,18 +957,11 @@ theorem cliffordGenerator_left_right_comm (i j : Fin n) (a : EuclideanCliffordCo
 theorem ckDistributionalDirac_spatialRightDirac (T : CKDistribution n) :
     ckDistributionalDirac n (ckDistributionalSpatialRightDirac n T) =
       ckDistributionalSpatialRightDirac n (ckDistributionalDirac n T) := by
-  ext φ : 1
-  simp only [ckDistributionalDirac, ckDistributionalDiracWith, ckDistributionalSpatialRightDirac,
-    add_apply, sum_apply, ContinuousLinearMap.comp_apply, map_add, map_sum,
-    Distribution.mapCLM_apply, Distribution.lineDerivCLM_apply]
-  rw [Finset.sum_add_distrib, Finset.sum_comm]
-  congr 1
-  · refine Finset.sum_congr rfl fun i _ => ?_
-    rw [testFunction_lineDerivCLM_comm (standardBasisVector 0)]
-    simp only [map_neg, neg_neg]
-  · refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    rw [testFunction_lineDerivCLM_comm (standardBasisVector j.succ)]
-    simp only [map_neg, neg_neg, cliffordGenerator_left_right_comm]
+  rw [ckDistributionalDirac, ckDistributionalDiracWith, ckDistributionalSpatialRightDirac]
+  refine ClassicalAnalysis.distributionalDiracWith_comm _ _ (fun i j a => ?_) T
+  cases i using Fin.cases with
+  | zero => rfl
+  | succ i => simpa using cliffordGenerator_left_right_comm i j a
 
 /-- **`(∂_{x₀} + ∂)E^{(p)} = ∂ᵖδ` in the sense of distributions** [BDeS05, §4.2, p. 6]: for the
 fundamental solution `E` of `∂_{x₀} + ∂` (`ckFundamentalSolution`) and `E^{(p)} = E∂ᵖ`, the
@@ -1035,16 +1013,16 @@ def radialFinitePartCoordVec (j : Fin n) (w : EuclideanPoint n → EuclideanClif
 
 theorem cauchySingularIntegrand_mulRight (u : EuclideanPoint n → EuclideanCliffordCoordinates n)
     (c : EuclideanCliffordAlgebra n) (p : ℝ × EuclideanPoint n) (y : EuclideanPoint n) :
-    cauchySingularIntegrand (fun z => cliffordCoordinateMulRight c (u z)) p y =
-      cliffordCoordinateMulRight c (cauchySingularIntegrand u p y) := by
-  have hR : ∀ w, cliffordMulCoord n (ckVectorCoordCLM n y) (cliffordCoordinateMulRight c w) =
-      cliffordCoordinateMulRight c (cliffordMulCoord n (ckVectorCoordCLM n y) w) := fun w => by
+    cauchySingularIntegrand (fun z => cliffordCoordMulRight c (u z)) p y =
+      cliffordCoordMulRight c (cauchySingularIntegrand u p y) := by
+  have hR : ∀ w, cliffordMulCoord n (ckVectorCoordCLM n y) (cliffordCoordMulRight c w) =
+      cliffordCoordMulRight c (cliffordMulCoord n (ckVectorCoordCLM n y) w) := fun w => by
     obtain ⟨b, rfl⟩ := (𝔈).surjective w
-    rw [ckVectorCoordCLM_apply, cliffordCoordinateMulRight_apply, LinearEquiv.symm_apply_apply,
-      cliffordMulCoord_apply, cliffordMulCoord_apply, cliffordCoordinateMulRight_apply,
+    rw [ckVectorCoordCLM_apply, cliffordCoordMulRight_eq, LinearEquiv.symm_apply_apply,
+      cliffordMulCoord_apply, cliffordMulCoord_apply, cliffordCoordMulRight_eq,
       LinearEquiv.symm_apply_apply, mul_assoc]
-  have hs : cliffordCoordinateMulRight c (u (p.2 - y)) - (ball (0 : EuclideanPoint n) 1).indicator
-      (fun _ => cliffordCoordinateMulRight c (u p.2)) y = cliffordCoordinateMulRight c
+  have hs : cliffordCoordMulRight c (u (p.2 - y)) - (ball (0 : EuclideanPoint n) 1).indicator
+      (fun _ => cliffordCoordMulRight c (u p.2)) y = cliffordCoordMulRight c
         (u (p.2 - y) - (ball (0 : EuclideanPoint n) 1).indicator (fun _ => u p.2) y) := by
     by_cases hy : y ∈ ball (0 : EuclideanPoint n) 1
     · simp only [indicator_of_mem hy, map_sub]
@@ -1078,11 +1056,11 @@ theorem cliffordCauchySingular_eq_sum (hn : 1 ≤ n) {u : EuclideanPoint n → E
   have hg : ∀ A, ContDiff ℝ ∞ (g A) := fun A => (contDiff_apply ℝ (fun _ => ℝ) A).comp hu
   have hgc : ∀ A, HasCompactSupport (g A) := fun A =>
     hc.comp_left (g := fun v : EuclideanCliffordCoordinates n => v A) rfl
-  have hdec : u = fun z => ∑ A, cliffordCoordinateMulRight (E A) (g A z • 𝔈 1) := by
+  have hdec : u = fun z => ∑ A, cliffordCoordMulRight (E A) (g A z • 𝔈 1) := by
     funext z
     conv_lhs => rw [← Finset.univ_sum_single (u z)]
     refine Finset.sum_congr rfl fun A _ => ?_
-    simp only [E, g, cliffordCoordinateMulRight_apply, map_smul, LinearEquiv.symm_apply_apply,
+    simp only [E, g, cliffordCoordMulRight_eq, map_smul, LinearEquiv.symm_apply_apply,
       one_mul, LinearEquiv.apply_symm_apply]
     funext B
     simp [Pi.single_apply]
@@ -1093,7 +1071,7 @@ theorem cliffordCauchySingular_eq_sum (hn : 1 ≤ n) {u : EuclideanPoint n → E
       exact integrable_cauchySingularIntegrand hn hC one_pos (hgc A).smul_right _
   conv_lhs => rw [hdec, cliffordCauchySingular]
   simp only [cauchySingularIntegrand_sum, cauchySingularIntegrand_mulRight]
-  rw [integral_finsetSum _ fun A _ => (cliffordCoordinateMulRight (E A)).integrable_comp (hint A)]
+  rw [integral_finsetSum _ fun A _ => (cliffordCoordMulRight (E A)).integrable_comp (hint A)]
   simp only [ContinuousLinearMap.integral_comp_comm _ (hint _)]
   simp only [show ∀ A, ∫ y, cauchySingularIntegrand (fun z => g A z • 𝔈 1) ((0 : ℝ), x) y =
     cliffordCauchySingular (fun z => g A z • 𝔈 1) ((0 : ℝ), x) from fun A => rfl,
@@ -1110,7 +1088,7 @@ theorem cliffordCauchySingular_eq_sum (hn : 1 ≤ n) {u : EuclideanPoint n → E
   refine Finset.sum_congr rfl fun A _ => ?_
   rw [map_smul]
   congr 1
-  rw [cliffordCoordinateMulRight_apply, show (Pi.single A 1 : EuclideanCliffordCoordinates n) =
+  rw [cliffordCoordMulRight_eq, show (Pi.single A 1 : EuclideanCliffordCoordinates n) =
     𝔈 (E A) by simp [E]]
   simp [cliffordGeneratorCoordinateMap, cliffordCoordinateMap_apply]
 
@@ -1165,7 +1143,7 @@ theorem hasDerivAt_cliffordCauchySingular (hn : 1 ≤ n)
         exact (hd _).comp_hasDerivAt t (hasDerivAt_update x i t)
       have h3 := (h1.sub (h2.const_smul ((ball (0 : EuclideanPoint n) 1).indicator (fun _ => (1 : ℝ)) y)))
       have h4 := (((cliffordMulCoord n (ckVectorCoordCLM n y)).hasFDerivAt.comp_hasDerivAt t h3).const_smul
-        (ckSqNorm (((0 : ℝ), y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2)))
+        (ckNormSq (((0 : ℝ), y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2)))
       convert h4 using 1
       · funext s
         simp only [cauchySingularIntegrand]

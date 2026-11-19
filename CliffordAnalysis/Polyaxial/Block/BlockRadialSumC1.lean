@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polyaxial.Block.BlockRadialCharacterization
-public import ClassicalAnalysis.ContinuousPartials
+public import ClassicalAnalysis.Calculus.ContinuousPartials
 
 /-!
 # Radial sums with radially regular coefficients are `C¹`

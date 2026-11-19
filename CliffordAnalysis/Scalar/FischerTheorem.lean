@@ -33,7 +33,7 @@ with `⋂ᵢ ker fᵢ(∂) ∩ P_d`.  The source's complex coefficients and `f̄
 library's real coefficient model.
 
 The scalar Fischer splitting `P_{j+2} = |x|² P_j ⊕ H_{j+2}` is the case `p = |x|²`, since
-`|x|²(∂) = Δ` (`fischerOperator_scalarRadiusSquared`, `scalarRadiusSquared_fischer_splitting`).
+`|x|²(∂) = Δ` (`fischerOperator_scalarRadiusSq`, `scalarRadiusSq_fischer_splitting`).
 The existing proof of the scalar decomposition in `Scalar/Fischer.lean` is left independent.
 
 ## The argument
@@ -101,7 +101,7 @@ theorem fischerOperator_X {n : ℕ} (i : Fin n) (h : MvPolynomial (Fin n) ℝ) :
 /-- `(pq)(∂) h = p(∂) (q(∂) h)`. -/
 theorem fischerOperator_mul_apply {n : ℕ} (p q h : MvPolynomial (Fin n) ℝ) :
     fischerOperator n (p * q) h = fischerOperator n p (fischerOperator n q h) := by
-  rw [fischerOperator_mul, Module.End.mul_apply]
+  rw [fischerOperator_mul, mul_apply_eq_comp]
 
 /-- `(∑ fᵢ)(∂) h = ∑ fᵢ(∂) h`. -/
 theorem fischerOperator_sum_apply {n : ℕ} {ι : Type*} (s : Finset ι)
@@ -110,11 +110,14 @@ theorem fischerOperator_sum_apply {n : ℕ} {ι : Type*} (s : Finset ι)
   simp [fischerOperator, map_sum, LinearMap.sum_apply]
 
 /-- **`|x|²(∂) = Δ`.** -/
-theorem fischerOperator_scalarRadiusSquared {n : ℕ} (h : MvPolynomial (Fin n) ℝ) :
-    fischerOperator n (scalarRadiusSquared n) h = scalarLaplacian h := by
-  rw [scalarRadiusSquared, scalarLaplacian_apply, fischerOperator_sum_apply]
+theorem fischerOperator_scalarRadiusSq {n : ℕ} (h : MvPolynomial (Fin n) ℝ) :
+    fischerOperator n (scalarRadiusSq n) h = scalarLaplacian h := by
+  rw [scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, scalarLaplacian_apply, fischerOperator_sum_apply]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [pow_two, fischerOperator_mul_apply, fischerOperator_X, fischerOperator_X]
+
+@[deprecated (since := "2026-11-18")]
+alias fischerOperator_scalarRadiusSquared := fischerOperator_scalarRadiusSq
 
 /-! ### Adjointness and degree -/
 
@@ -141,8 +144,8 @@ theorem coeff_fischerOperator {n : ℕ} (p h : MvPolynomial (Fin n) ℝ) (β : F
   rw [map_sum, AddSubmonoidClass.coe_finsetSum, LinearMap.sum_apply, MvPolynomial.coeff_sum]
   refine Finset.sum_congr rfl fun α _ => ?_
   rw [MvPolynomial.aeval_monomial, Algebra.algebraMap_eq_smul_one, Subalgebra.coe_mul,
-    Subalgebra.coe_smul, Subalgebra.coe_one, Module.End.mul_apply, LinearMap.smul_apply,
-    Module.End.one_apply, MvPolynomial.coeff_smul, coeff_derivationPow, smul_eq_mul]
+    Subalgebra.coe_smul, Subalgebra.coe_one, mul_apply_eq_comp, LinearMap.smul_apply,
+    one_apply_eq_self, MvPolynomial.coeff_smul, coeff_derivationPow, smul_eq_mul]
 
 /-- A nonzero coefficient of `p(∂) h` comes from a monomial of `p` and a monomial of `h`. -/
 theorem exists_of_coeff_fischerOperator_ne_zero {n : ℕ} {p h : MvPolynomial (Fin n) ℝ}
@@ -290,26 +293,32 @@ theorem fischerMultiplePiece_sup_fischerKernelPiece {n k : ℕ} {p : MvPolynomia
 
 /-- **The scalar Fischer splitting is the case `p = |x|²`**: `ker |x|²(∂) = ker Δ`, so
 `P_{j+2} = |x|² P_j ⊕ H_{j+2}`. -/
-theorem fischerKernelPiece_scalarRadiusSquared (n d : ℕ) :
-    fischerKernelPiece n (scalarRadiusSquared n) d = scalarHarmonicSubmodule n d := by
+theorem fischerKernelPiece_scalarRadiusSq (n d : ℕ) :
+    fischerKernelPiece n (scalarRadiusSq n) d = scalarHarmonicSubmodule n d := by
   ext f
-  rw [mem_fischerKernelPiece, fischerOperator_scalarRadiusSquared, mem_scalarHarmonicSubmodule]
+  rw [mem_fischerKernelPiece, fischerOperator_scalarRadiusSq, mem_scalarHarmonicSubmodule]
   rfl
 
-/-- `|x|² ≠ 0` for `0 < n`: it takes the value `n` at `(1, …, 1)`. -/
-theorem scalarRadiusSquared_ne_zero {n : ℕ} (hn : 0 < n) : scalarRadiusSquared n ≠ 0 :=
-  ClassicalAnalysis.polyRadiusSq_ne_zero hn
+@[deprecated (since := "2026-11-18")]
+alias fischerKernelPiece_scalarRadiusSquared := fischerKernelPiece_scalarRadiusSq
+
+@[deprecated (since := "2026-11-18")] alias scalarRadiusSquared_ne_zero :=
+  ClassicalAnalysis.polyRadiusSq_ne_zero
 
 /-- **The one-step scalar Fischer splitting, recovered**: `P_{j+2} = |x|² P_j ⊕ H_{j+2}`, as the
 case `p = |x|²` of Fischer's theorem. -/
-theorem scalarRadiusSquared_fischer_splitting {n : ℕ} (hn : 0 < n) (j : ℕ) :
-    Disjoint (fischerMultiplePiece n (scalarRadiusSquared n) j) (scalarHarmonicSubmodule n (j + 2)) ∧
-      fischerMultiplePiece n (scalarRadiusSquared n) j ⊔ scalarHarmonicSubmodule n (j + 2) =
+theorem scalarRadiusSq_fischer_splitting {n : ℕ} (hn : 0 < n) (j : ℕ) :
+    Disjoint (fischerMultiplePiece n (scalarRadiusSq n) j) (scalarHarmonicSubmodule n (j + 2)) ∧
+      fischerMultiplePiece n (scalarRadiusSq n) j ⊔ scalarHarmonicSubmodule n (j + 2) =
         homogeneousSubmodule (Fin n) ℝ (j + 2) := by
-  rw [← fischerKernelPiece_scalarRadiusSquared]
+  rw [← fischerKernelPiece_scalarRadiusSq]
   exact ⟨fischerMultiplePiece_disjoint _ j (j + 2),
-    fischerMultiplePiece_sup_fischerKernelPiece (scalarRadiusSquared_isHomogeneous n)
-      (scalarRadiusSquared_ne_zero hn) j⟩
+    fischerMultiplePiece_sup_fischerKernelPiece
+      (ClassicalAnalysis.isHomogeneous_polyRadiusSq (𝕜 := ℝ) (n := n))
+      (ClassicalAnalysis.polyRadiusSq_ne_zero (𝕜 := ℝ) hn) j⟩
+
+@[deprecated (since := "2026-11-18")]
+alias scalarRadiusSquared_fischer_splitting := scalarRadiusSq_fischer_splitting
 
 /-! ### Fischer's theorem on all polynomials -/
 

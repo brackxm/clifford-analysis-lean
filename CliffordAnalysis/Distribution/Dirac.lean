@@ -7,6 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Distribution.Basic
+public import ClassicalAnalysis.DistributionTheory.DistributionalDirac
 public import CliffordAnalysis.Smooth.Dirac
 
 /-!
@@ -64,21 +65,19 @@ def cliffordGeneratorCoordinateMap (n : ℕ) (i : Fin n) :
 hypercomplex constant-coefficient operator `P(D)T = ∑ ∂^α(λ_α T)` of [BDS82, 4.4, p. 27], with
 `λ_{εᵢ} = eᵢ` (not [BDS82]'s own `D`, which lives on `ℝ^{m+1}` with `e₀ = 1`).
 
-It is a genuine continuous linear endomorphism of `CliffordDistribution n`, obtained by
-composing mathlib's `Distribution.mapCLM` with mathlib's `Distribution.lineDerivCLM`; no new
-continuity argument is needed. -/
+It is a genuine continuous linear endomorphism of `CliffordDistribution n`, the operator
+`∑ᵢ Mᵢ ∂_{vᵢ}` of `ClassicalAnalysis/DistributionTheory/DistributionalDirac.lean` (`distributionalDiracWith`) with
+`vᵢ = eᵢ` and `Mᵢ` left multiplication by `eᵢ`, composed from mathlib's `Distribution.mapCLM` and
+`Distribution.lineDerivCLM`; no new continuity argument is needed. -/
 def distributionalDirac (n : ℕ) :
     CliffordDistribution n →L[ℝ] CliffordDistribution n :=
-  ∑ i : Fin n,
-    (Distribution.mapCLM (cliffordGeneratorCoordinateMap n i)).comp
-      (Distribution.lineDerivCLM (standardBasisVector i))
+  ClassicalAnalysis.distributionalDiracWith standardBasisVector (cliffordGeneratorCoordinateMap n)
 
 theorem distributionalDirac_apply (T : CliffordDistribution n) :
     distributionalDirac n T =
       ∑ i : Fin n, Distribution.mapCLM (cliffordGeneratorCoordinateMap n i)
-        (Distribution.lineDerivCLM (standardBasisVector i) T) := by
-  rw [distributionalDirac, sum_apply]
-  rfl
+        (Distribution.lineDerivCLM (standardBasisVector i) T) :=
+  ClassicalAnalysis.distributionalDiracWith_eq_sum _ _ T
 
 /-! ## Agreement with the smooth Dirac operator
 

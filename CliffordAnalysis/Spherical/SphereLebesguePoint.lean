@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.Polar
-public import ClassicalAnalysis.BallAverage
+public import ClassicalAnalysis.PotentialTheory.BallAverage
 
 /-!
 # Lebesgue points on the sphere

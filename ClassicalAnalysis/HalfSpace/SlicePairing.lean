@@ -5,8 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.Plancherel
-public import ClassicalAnalysis.OrthogonalSeries
+public import ClassicalAnalysis.Fourier.Plancherel
+public import ClassicalAnalysis.Calculus.OrthogonalSeries
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -20,7 +20,7 @@ of bounded norm, the pairings `t ↦ ∫ ⟪g, u(·, t)⟫` against Schwartz fun
 differentiable, with derivative the pairing against `−∑ⱼ Aⱼ* ∂ⱼ g`:
 
 * `norm_integral_inner_le` — with `integrable_inner_of_memLp`
-  (`ClassicalAnalysis/OrthogonalSeries.lean`, the pointwise inner product of two square-integrable
+  (`ClassicalAnalysis/Calculus/OrthogonalSeries.lean`, the pointwise inner product of two square-integrable
   functions is integrable), **Cauchy–Schwarz**
   `|∫ ⟪h, w⟫| ≤ (∫ |h|²)^{1/2} (∫ |w|²)^{1/2}`;
 * `tendstoUniformlyOn_integral_inner` — dominated pointwise convergence `h_k → h₀` makes the

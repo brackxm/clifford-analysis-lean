@@ -7,7 +7,7 @@ module
 
 public import CliffordAnalysis.Transform.CylindricalFourierKernel
 public import CliffordAnalysis.Transform.FourierBesselTransform
-public import ClassicalAnalysis.CylindricalRiemannLebesgue
+public import ClassicalAnalysis.Fourier.CylindricalRiemannLebesgue
 
 /-!
 # The cylindrical Fourier transform
@@ -27,7 +27,7 @@ of a `ℂ_m`-valued function (`cylFourier`), the kernel `e^{x ∧ ξ}` of
   isometrically.  The limit at infinity is the cylindrical Riemann–Lebesgue lemma: along a
   sequence `ξₖ = ρₖηₖ`, `ηₖ → η`, reflections `Qₖ → 1` carry `η` to `ηₖ`, and the transform splits
   into the integrals `∫ cos(ρ|x ∧ η|) f(Qₖx)`, `∫ sin(ρ|x ∧ η|) cᵢⱼ(x) f(Qₖx)` with bounded `cᵢⱼ`,
-  which tend to `0` by `ClassicalAnalysis/CylindricalRiemannLebesgue.lean`.
+  which tend to `0` by `ClassicalAnalysis/Fourier/CylindricalRiemannLebesgue.lean`.
 * `cylFourier_dirac`, `cylFourier_pos` — **Proposition 2**, the differentiation and
   multiplication rules for Schwartz functions:
   `𝓕_cyl[∂f](ξ) = −ξ 𝓕_cyl[f](−ξ) + (2 − m)(2π)^{−m/2} ξ ∫ sinc|x ∧ ξ| f(x) dx`,

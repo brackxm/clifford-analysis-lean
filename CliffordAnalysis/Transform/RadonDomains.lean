@@ -20,14 +20,15 @@ the origin converging absolutely there. This module proves it for densities on t
 space, as `Transform/Radon.lean` does for 33.11: for `φ` continuous with compact support,
 
 * `supp φ ⊆ {∑ⱼ Rⱼ |tⱼ| ≤ 1}`, `Rⱼ > 0`: `𝒫φ` is monogenic in `Π̃(R)`
-  (`smoothCKMonogenicOnNhd_radonTransform_radonDomainTilde`), and in every point of `Π̃(R)`,
+  (`smoothCKMonogenicOnNhd_generalizedRadonTransform_radonDomainTilde`), and in every point of
+  `Π̃(R)`,
   `𝒫φ(x) = ∑ₖ ∫ p(x, t)ᵏ φ(t) dt` with `∑ₖ ‖∫ p(x, t)ᵏ φ(t) dt‖ < ∞`
-  (`hasSum_radonTransform_radonDomainTilde`);
+  (`hasSum_generalizedRadonTransform_radonDomainTilde`);
 * `supp φ ⊆ {|t| ≤ R}`, `R > 0`: the same in `Π*(R)`
-  (`smoothCKMonogenicOnNhd_radonTransform_radonDomainStar`,
-  `hasSum_radonTransform_radonDomainStar`).
+  (`smoothCKMonogenicOnNhd_generalizedRadonTransform_radonDomainStar`,
+  `hasSum_generalizedRadonTransform_radonDomainStar`).
 
-Both rest on one estimate (`hasSum_radonTransform_of_le`, `Transform/Radon.lean`): if
+Both rest on one estimate (`hasSum_generalizedRadonTransform_of_le`, `Transform/Radon.lean`): if
 `|⟨x, t⟩| + |x₀| |t| ≤ q < 1` on the support, then `|ζ| ≤ q` for `ζ = ⟨x, t⟩ + i x₀ |t|`,
 `‖p(x, t)ᵏ‖ ≤ B qᵏ` uniformly in `t`, and the geometric series is integrated term by term. On
 `Π̃(R)` the estimate is `|⟨x, t⟩| + |x₀| |t| ≤ ∑ⱼ (|x₀| + |xⱼ|) |tⱼ| ≤ maxⱼ (|x₀| + |xⱼ|)/Rⱼ`, on
@@ -58,12 +59,12 @@ local notation "ιₙ" => CliffordAlgebra.ι (euclideanQuadraticForm n)
 
 /-- The Radon transform is monogenic on an open set where `|⟨x, t⟩| + |x₀| |t| < 1` for every `t`
 in the support. -/
-theorem smoothCKMonogenicOnNhd_radonTransform_of_lt
+theorem smoothCKMonogenicOnNhd_generalizedRadonTransform_of_lt
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : Continuous u)
     (huc : HasCompactSupport u) {U : Set (ℝ × EuclideanPoint n)} (hU : IsOpen U)
     (hUt : ∀ p ∈ U, ∀ t ∈ tsupport u, |∑ j, p.2 j * t j| + |p.1| * √(∑ j, t j ^ 2) < 1) :
-    SmoothCKMonogenicOnNhd (radonTransform u) U := by
-  refine smoothCKMonogenicOnNhd_radonTransform hu huc hU fun p hp t ht => ?_
+    SmoothCKMonogenicOnNhd (generalizedRadonTransform u) U := by
+  refine smoothCKMonogenicOnNhd_generalizedRadonTransform hu huc hU fun p hp t ht => ?_
   have h := hUt p hp t ht
   have hlt : ∑ j, p.2 j * t j < 1 := by
     have : 0 ≤ |p.1| * √(∑ j, t j ^ 2) := by positivity
@@ -73,6 +74,9 @@ theorem smoothCKMonogenicOnNhd_radonTransform_of_lt
     have : 0 < 1 - ∑ j, p.2 j * t j := by linarith
     positivity
   exact (add_pos_of_pos_of_nonneg h1 (by positivity)).ne'
+
+@[deprecated (since := "2026-11-18")] alias smoothCKMonogenicOnNhd_radonTransform_of_lt :=
+  smoothCKMonogenicOnNhd_generalizedRadonTransform_of_lt
 
 /-! ### The domain `Π̃(R)` -/
 
@@ -115,29 +119,36 @@ theorem exists_bound_radonDomainTilde {R : EuclideanPoint n} (hR : ∀ j, 0 < R 
 
 /-- **The Radon transform of a density on the closure of `Λ̃(R)` is monogenic in `Π̃(R)`**
 [BDS82, 33.12, p. 292], for densities supported in `∑ⱼ Rⱼ |tⱼ| ≤ 1`, `Rⱼ > 0`. -/
-theorem smoothCKMonogenicOnNhd_radonTransform_radonDomainTilde
+theorem smoothCKMonogenicOnNhd_generalizedRadonTransform_radonDomainTilde
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : Continuous u)
     (huc : HasCompactSupport u) {R : EuclideanPoint n} (hR : ∀ j, 0 < R j)
     (hsupp : tsupport u ⊆ {t | ∑ j, R j * |t j| ≤ 1}) :
-    SmoothCKMonogenicOnNhd (radonTransform u) (radonDomainTilde R) :=
-  smoothCKMonogenicOnNhd_radonTransform_of_lt hu huc (isOpen_radonDomainTilde R)
+    SmoothCKMonogenicOnNhd (generalizedRadonTransform u) (radonDomainTilde R) :=
+  smoothCKMonogenicOnNhd_generalizedRadonTransform_of_lt hu huc (isOpen_radonDomainTilde R)
     fun p hp t ht => by
       obtain ⟨q, -, hq1, hq⟩ := exists_bound_radonDomainTilde hR hp
       exact (hq t (hsupp ht)).trans_lt hq1
 
+@[deprecated (since := "2026-11-18")]
+alias smoothCKMonogenicOnNhd_radonTransform_radonDomainTilde :=
+  smoothCKMonogenicOnNhd_generalizedRadonTransform_radonDomainTilde
+
 /-- **The Radon transform on `Π̃(R)` as an absolutely convergent series** [BDS82, 33.12,
 p. 292]: for a density supported in `∑ⱼ Rⱼ |tⱼ| ≤ 1`, `Rⱼ > 0`, and `x ∈ Π̃(R)`,
 `𝒫φ(x) = ∑ₖ ∫ p(x, t)ᵏ φ(t) dt`, in coordinates, with `∑ₖ ‖∫ p(x, t)ᵏ φ(t) dt‖ < ∞`. -/
-theorem hasSum_radonTransform_radonDomainTilde
+theorem hasSum_generalizedRadonTransform_radonDomainTilde
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : Continuous u)
     (huc : HasCompactSupport u) {R : EuclideanPoint n} (hR : ∀ j, 0 < R j)
     (hsupp : tsupport u ⊆ {t | ∑ j, R j * |t j| ≤ 1}) {p : ℝ × EuclideanPoint n}
     (hp : p ∈ radonDomainTilde R) :
     HasSum (fun k => ∫ t, 𝕄 (𝔈 (planeWavePoly (radonParam t) p ^ k)) (u t))
-        (𝔈 (radonTransform u p)) ∧
+        (𝔈 (generalizedRadonTransform u p)) ∧
       Summable fun k => ‖∫ t, 𝕄 (𝔈 (planeWavePoly (radonParam t) p ^ k)) (u t)‖ := by
   obtain ⟨q, hq0, hq1, hq⟩ := exists_bound_radonDomainTilde hR hp
-  exact hasSum_radonTransform_of_le hu huc hq0 hq1 fun t ht => hq t (hsupp ht)
+  exact hasSum_generalizedRadonTransform_of_le hu huc hq0 hq1 fun t ht => hq t (hsupp ht)
+
+@[deprecated (since := "2026-11-18")] alias hasSum_radonTransform_radonDomainTilde :=
+  hasSum_generalizedRadonTransform_radonDomainTilde
 
 /-! ### The domain `Π*(R)` -/
 
@@ -163,28 +174,34 @@ theorem radonDomainStar_bound_lt_one {R : ℝ} (hR : 0 < R) {p : ℝ × Euclidea
 
 /-- **The Radon transform of a density on the closed ball `B̄(0, R)` is monogenic in `Π*(R)`**
 [BDS82, 33.12, p. 292], for densities supported in `|t| ≤ R`, `R > 0`. -/
-theorem smoothCKMonogenicOnNhd_radonTransform_radonDomainStar
+theorem smoothCKMonogenicOnNhd_generalizedRadonTransform_radonDomainStar
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : Continuous u)
     (huc : HasCompactSupport u) {R : ℝ} (hR : 0 < R)
     (hsupp : tsupport u ⊆ {t | √(∑ j, t j ^ 2) ≤ R}) :
-    SmoothCKMonogenicOnNhd (radonTransform u) (radonDomainStar R) :=
-  smoothCKMonogenicOnNhd_radonTransform_of_lt hu huc (isOpen_radonDomainStar R)
+    SmoothCKMonogenicOnNhd (generalizedRadonTransform u) (radonDomainStar R) :=
+  smoothCKMonogenicOnNhd_generalizedRadonTransform_of_lt hu huc (isOpen_radonDomainStar R)
     fun p hp _ ht => (abs_sum_mul_add_le_radonDomainStar p (hsupp ht)).trans_lt
       (radonDomainStar_bound_lt_one hR hp)
+
+@[deprecated (since := "2026-11-18")] alias smoothCKMonogenicOnNhd_radonTransform_radonDomainStar :=
+  smoothCKMonogenicOnNhd_generalizedRadonTransform_radonDomainStar
 
 /-- **The Radon transform on `Π*(R)` as an absolutely convergent series** [BDS82, 33.12,
 p. 292]: for a density supported in `|t| ≤ R`, `R > 0`, and `x ∈ Π*(R)`,
 `𝒫φ(x) = ∑ₖ ∫ p(x, t)ᵏ φ(t) dt`, in coordinates, with `∑ₖ ‖∫ p(x, t)ᵏ φ(t) dt‖ < ∞`. -/
-theorem hasSum_radonTransform_radonDomainStar
+theorem hasSum_generalizedRadonTransform_radonDomainStar
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : Continuous u)
     (huc : HasCompactSupport u) {R : ℝ} (hR : 0 < R)
     (hsupp : tsupport u ⊆ {t | √(∑ j, t j ^ 2) ≤ R}) {p : ℝ × EuclideanPoint n}
     (hp : p ∈ radonDomainStar R) :
     HasSum (fun k => ∫ t, 𝕄 (𝔈 (planeWavePoly (radonParam t) p ^ k)) (u t))
-        (𝔈 (radonTransform u p)) ∧
+        (𝔈 (generalizedRadonTransform u p)) ∧
       Summable fun k => ‖∫ t, 𝕄 (𝔈 (planeWavePoly (radonParam t) p ^ k)) (u t)‖ :=
-  hasSum_radonTransform_of_le hu huc (mul_nonneg hR.le (by positivity))
+  hasSum_generalizedRadonTransform_of_le hu huc (mul_nonneg hR.le (by positivity))
     (radonDomainStar_bound_lt_one hR hp)
     fun t ht => abs_sum_mul_add_le_radonDomainStar p (hsupp ht)
+
+@[deprecated (since := "2026-11-18")] alias hasSum_radonTransform_radonDomainStar :=
+  hasSum_generalizedRadonTransform_radonDomainStar
 
 end CliffordAnalysis

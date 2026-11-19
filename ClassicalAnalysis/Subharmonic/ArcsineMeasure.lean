@@ -115,14 +115,14 @@ theorem arcsineMeasure_eq_map :
       (ENNReal.ofReal (2 * π)⁻¹ • volume.restrict (Ioc 0 (2 * π))).map Real.cos := by
   ext s hs
   have hcs : MeasurableSet (Real.cos ⁻¹' s) := Real.continuous_cos.measurable hs
-  rw [Measure.map_apply Real.continuous_cos.measurable hs, Measure.smul_apply,
+  rw [Measure.map_apply Real.continuous_cos.measurable hs, smul_apply,
     Measure.restrict_apply hcs, arcsineMeasure_def, withDensity_apply _ hs,
     Measure.restrict_restrict hs, smul_eq_mul]
   -- the endpoints are null
   have e1 : ∫⁻ t in s ∩ Icc (-1) 1, ENNReal.ofReal (arcsineDensity t) =
       ∫⁻ t in Ioo (-1) 1 ∩ s, ENNReal.ofReal (arcsineDensity t) := by
     rw [inter_comm]
-    exact setLIntegral_congr (Ioo_ae_eq_Icc.symm.inter (ae_eq_refl s))
+    exact setLIntegral_congr (Ioo_ae_eq_Icc.symm.inter EventuallyEqSet.rfl)
   have hsub : Ioo 0 π ∪ Ioo π (2 * π) ⊆ Ioc 0 (2 * π) := by
     rintro x (hx | hx)
     · exact ⟨hx.1, by linarith [hx.2, Real.pi_pos]⟩
@@ -177,7 +177,7 @@ theorem arcsineMeasure_eq_map :
 instance isProbabilityMeasure_arcsineMeasure : IsProbabilityMeasure arcsineMeasure := by
   constructor
   rw [arcsineMeasure_eq_map, Measure.map_apply Real.continuous_cos.measurable MeasurableSet.univ,
-    preimage_univ, Measure.smul_apply, Measure.restrict_apply MeasurableSet.univ, univ_inter,
+    preimage_univ, smul_apply, Measure.restrict_apply MeasurableSet.univ, univ_inter,
     Real.volume_Ioc, smul_eq_mul, ← ENNReal.ofReal_mul (by positivity), sub_zero,
     inv_mul_cancel₀ (by positivity), ENNReal.ofReal_one]
 

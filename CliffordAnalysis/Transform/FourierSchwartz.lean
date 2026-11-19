@@ -7,7 +7,7 @@ module
 
 public import CliffordAnalysis.Transform.FourierRightInverse
 public import CliffordAnalysis.Transform.FourierPaleyWiener
-public import ClassicalAnalysis.IteratedFDerivSymmetric
+public import ClassicalAnalysis.Calculus.IteratedFDerivSymmetric
 
 /-!
 # Inversion of the hypercomplex Fourier transform on rapidly decreasing functions
@@ -472,45 +472,54 @@ p. 246], in coordinates: `w` is smooth and `|x^β ∂^α w(x)|` is bounded for a
 given as lists of coordinates. -/
 def IsRapidlyDecreasing (w : EuclideanPoint n → EuclideanCliffordCoordinates n) : Prop :=
   ContDiff ℝ ∞ w ∧ ∀ A L : List (Fin n), ∃ C, ∀ x,
-    (L.map fun j => |x j|).prod * ‖iterLineDeriv A w x‖ ≤ C
+    (L.map fun j => |x j|).prod * ‖coordPartialWord A w x‖ ≤ C
 
-theorem iterLineDeriv_cons (i : Fin n) (A : List (Fin n))
+theorem coordPartialWord_cons (i : Fin n) (A : List (Fin n))
     (w : EuclideanPoint n → EuclideanCliffordCoordinates n) :
-    iterLineDeriv (i :: A) w = fun x => lineDeriv ℝ (iterLineDeriv A w) x (standardBasisVector i) :=
+    coordPartialWord (i :: A) w = fun x => lineDeriv ℝ (coordPartialWord A w) x (standardBasisVector i) :=
   rfl
 
-theorem iterLineDeriv_append (A B : List (Fin n))
-    (w : EuclideanPoint n → EuclideanCliffordCoordinates n) :
-    iterLineDeriv (A ++ B) w = iterLineDeriv A (iterLineDeriv B w) := by
-  simp only [iterLineDeriv, List.foldr_append]
+@[deprecated (since := "2026-11-18")] alias iterLineDeriv_cons := coordPartialWord_cons
 
-theorem contDiff_iterLineDeriv {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
-    (hw : ContDiff ℝ ∞ w) : ∀ A : List (Fin n), ContDiff ℝ ∞ (iterLineDeriv A w)
+theorem coordPartialWord_append (A B : List (Fin n))
+    (w : EuclideanPoint n → EuclideanCliffordCoordinates n) :
+    coordPartialWord (A ++ B) w = coordPartialWord A (coordPartialWord B w) := by
+  simp only [coordPartialWord, List.foldr_append]
+
+@[deprecated (since := "2026-11-18")] alias iterLineDeriv_append := coordPartialWord_append
+
+theorem contDiff_coordPartialWord {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
+    (hw : ContDiff ℝ ∞ w) : ∀ A : List (Fin n), ContDiff ℝ ∞ (coordPartialWord A w)
   | [] => hw
   | i :: A => by
-    have ih := contDiff_iterLineDeriv hw A
-    have h : iterLineDeriv (i :: A) w =
-        fun x => fderiv ℝ (iterLineDeriv A w) x (standardBasisVector i) := by
+    have ih := contDiff_coordPartialWord hw A
+    have h : coordPartialWord (i :: A) w =
+        fun x => fderiv ℝ (coordPartialWord A w) x (standardBasisVector i) := by
       funext x
-      rw [iterLineDeriv_cons]
+      rw [coordPartialWord_cons]
       exact ((ih.differentiable (by simp)) x).lineDeriv_eq_fderiv
     rw [h]
     exact (ih.fderiv_right (m := ∞) le_rfl).clm_apply contDiff_const
 
-theorem hasLineDerivAt_iterLineDeriv {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
+@[deprecated (since := "2026-11-18")] alias contDiff_iterLineDeriv := contDiff_coordPartialWord
+
+theorem hasLineDerivAt_coordPartialWord {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : ContDiff ℝ ∞ w) (i : Fin n) (A : List (Fin n)) (x : EuclideanPoint n) :
-    HasLineDerivAt ℝ (iterLineDeriv A w) (iterLineDeriv (i :: A) w x) x
+    HasLineDerivAt ℝ (coordPartialWord A w) (coordPartialWord (i :: A) w x) x
       (standardBasisVector i) := by
-  rw [iterLineDeriv_cons]
-  exact (((contDiff_iterLineDeriv hw A).differentiable (by simp)) x).lineDifferentiableAt
+  rw [coordPartialWord_cons]
+  exact (((contDiff_coordPartialWord hw A).differentiable (by simp)) x).lineDifferentiableAt
     |>.hasLineDerivAt
 
-theorem IsRapidlyDecreasing.iterLineDeriv {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
+@[deprecated (since := "2026-11-18")]
+alias hasLineDerivAt_iterLineDeriv := hasLineDerivAt_coordPartialWord
+
+theorem IsRapidlyDecreasing.coordPartialWord {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : IsRapidlyDecreasing w) (B : List (Fin n)) :
-    IsRapidlyDecreasing (iterLineDeriv B w) :=
-  ⟨contDiff_iterLineDeriv hw.1 B, fun A L => by
+    IsRapidlyDecreasing (coordPartialWord B w) :=
+  ⟨contDiff_coordPartialWord hw.1 B, fun A L => by
     obtain ⟨C, hC⟩ := hw.2 (A ++ B) L
-    exact ⟨C, fun x => by rw [← iterLineDeriv_append]; exact hC x⟩⟩
+    exact ⟨C, fun x => by rw [← coordPartialWord_append]; exact hC x⟩⟩
 
 /-- Bounds `|x^β| F(x) ≤ C` for every multi-index give `∏ᵢ (1 + xᵢ²) F(x) ≤ C`. -/
 theorem exists_prod_one_add_sq_mul_le_of_forall {F : EuclideanPoint n → ℝ}
@@ -559,12 +568,12 @@ theorem exists_prod_abs_mul_norm_boundaryFourier_le_of_isRapidlyDecreasing (L : 
     exact ⟨_, fun x => by simpa using norm_boundaryFourier_le hu.integrable x⟩
   | cons i L ih =>
     intro u hu
-    have hu' := hu.iterLineDeriv [i]
+    have hu' := hu.coordPartialWord [i]
     obtain ⟨C, hC⟩ := ih hu'
     set e := 𝕄 (𝔈 (ι (euclideanQuadraticForm n) (standardBasisVector i)))
     refine ⟨‖e‖ * C, fun x => ?_⟩
     have h1 := abs_mul_norm_boundaryFourier_le i hu.integrable hu'.integrable
-      (fun t => hasLineDerivAt_iterLineDeriv hu.1 i [] t) x
+      (fun t => hasLineDerivAt_coordPartialWord hu.1 i [] t) x
     set y := coordReflect (Finset.univ.filter (· < i)) x
     have hprod : (L.map fun j => |x j|).prod = (L.map fun j => |y j|).prod := by
       congr 1; exact List.map_congr_left fun j _ => (abs_coordReflect_apply _ x j).symm
@@ -574,9 +583,9 @@ theorem exists_prod_abs_mul_norm_boundaryFourier_le_of_isRapidlyDecreasing (L : 
     rw [List.map_cons, List.prod_cons]
     calc |x i| * (L.map fun j => |x j|).prod * ‖boundaryFourier u x‖
         = (L.map fun j => |x j|).prod * (|x i| * ‖boundaryFourier u x‖) := by ring
-      _ ≤ (L.map fun j => |x j|).prod * (‖e‖ * ‖boundaryFourier (iterLineDeriv [i] u) y‖) :=
+      _ ≤ (L.map fun j => |x j|).prod * (‖e‖ * ‖boundaryFourier (coordPartialWord [i] u) y‖) :=
           mul_le_mul_of_nonneg_left h1 hP
-      _ = ‖e‖ * ((L.map fun j => |y j|).prod * ‖boundaryFourier (iterLineDeriv [i] u) y‖) := by
+      _ = ‖e‖ * ((L.map fun j => |y j|).prod * ‖boundaryFourier (coordPartialWord [i] u) y‖) := by
           rw [hprod]; ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (hC y) (norm_nonneg _)
 
@@ -611,17 +620,20 @@ theorem lineDeriv_indexRevFun {g : EuclideanPoint n → EuclideanCliffordCoordin
   simp only [indexRevFun, pointReverse_add_smul, pointReverse_standardBasisVector]
   exact h2
 
-theorem iterLineDeriv_indexRevFun {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
+theorem coordPartialWord_indexRevFun {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : ContDiff ℝ ∞ w) : ∀ A : List (Fin n),
-      iterLineDeriv A (indexRevFun w) = indexRevFun (iterLineDeriv (A.map Fin.rev) w)
+      coordPartialWord A (indexRevFun w) = indexRevFun (coordPartialWord (A.map Fin.rev) w)
   | [] => rfl
   | i :: A => by
     funext x
-    have ih := iterLineDeriv_indexRevFun hw A
-    rw [iterLineDeriv_cons, ih]
-    show lineDeriv ℝ (indexRevFun (iterLineDeriv (A.map Fin.rev) w)) x (standardBasisVector i) = _
-    rw [lineDeriv_indexRevFun ((contDiff_iterLineDeriv hw _).differentiable (by simp))]
+    have ih := coordPartialWord_indexRevFun hw A
+    rw [coordPartialWord_cons, ih]
+    show lineDeriv ℝ (indexRevFun (coordPartialWord (A.map Fin.rev) w)) x (standardBasisVector i) = _
+    rw [lineDeriv_indexRevFun ((contDiff_coordPartialWord hw _).differentiable (by simp))]
     rfl
+
+@[deprecated (since := "2026-11-18")]
+alias iterLineDeriv_indexRevFun := coordPartialWord_indexRevFun
 
 theorem IsRapidlyDecreasing.indexRevFun {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : IsRapidlyDecreasing w) : IsRapidlyDecreasing (indexRevFun w) := by
@@ -629,7 +641,7 @@ theorem IsRapidlyDecreasing.indexRevFun {w : EuclideanPoint n → EuclideanCliff
   obtain ⟨C, hC⟩ := hw.2 (A.map Fin.rev) (L.map Fin.rev)
   set K := ‖(indexRevCoord n).toContinuousLinearMap‖
   refine ⟨K * C, fun x => ?_⟩
-  rw [iterLineDeriv_indexRevFun hw.1]
+  rw [coordPartialWord_indexRevFun hw.1]
   have hprod : (L.map fun j => |x j|).prod =
       ((L.map Fin.rev).map fun j => |pointReverse x j|).prod := by
     simp only [List.map_map]
@@ -640,7 +652,7 @@ theorem IsRapidlyDecreasing.indexRevFun {w : EuclideanPoint n → EuclideanCliff
     List.prod_nonneg fun a ha => by
       obtain ⟨j, -, rfl⟩ := List.mem_map.1 ha
       exact abs_nonneg _
-  set v := CliffordAnalysis.iterLineDeriv (A.map Fin.rev) w
+  set v := CliffordAnalysis.coordPartialWord (A.map Fin.rev) w
   have hn : ‖CliffordAnalysis.indexRevFun v x‖ ≤ K * ‖v (pointReverse x)‖ :=
     (indexRevCoord n).toContinuousLinearMap.le_opNorm _
   calc (L.map fun j => |x j|).prod * ‖CliffordAnalysis.indexRevFun v x‖
@@ -886,40 +898,47 @@ theorem IsRapidlyDecreasing.contDiff_boundaryFourierInv
 
 /-- Two directional derivatives of a smooth function commute: `∂ᵢ ∂ⱼ g = ∂ⱼ ∂ᵢ g`, by the symmetry
 of the second derivative. -/
-theorem iterLineDeriv_cons_cons {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
+theorem coordPartialWord_cons_cons {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : ContDiff ℝ ∞ w) (i j : Fin n) (A : List (Fin n)) :
-    iterLineDeriv (i :: j :: A) w = iterLineDeriv (j :: i :: A) w := by
-  have hg := contDiff_iterLineDeriv hw A
-  have hd : ∀ k : Fin n, iterLineDeriv (k :: A) w =
-      fun x => fderiv ℝ (iterLineDeriv A w) x (standardBasisVector k) := fun k => by
+    coordPartialWord (i :: j :: A) w = coordPartialWord (j :: i :: A) w := by
+  have hg := contDiff_coordPartialWord hw A
+  have hd : ∀ k : Fin n, coordPartialWord (k :: A) w =
+      fun x => fderiv ℝ (coordPartialWord A w) x (standardBasisVector k) := fun k => by
     funext x
-    rw [iterLineDeriv_cons]
+    rw [coordPartialWord_cons]
     exact ((hg.differentiable (by simp)) x).lineDeriv_eq_fderiv
-  have hdd : ∀ k : Fin n, Differentiable ℝ (iterLineDeriv (k :: A) w) := fun k =>
-    (contDiff_iterLineDeriv hw (k :: A)).differentiable (by simp)
+  have hdd : ∀ k : Fin n, Differentiable ℝ (coordPartialWord (k :: A) w) := fun k =>
+    (contDiff_coordPartialWord hw (k :: A)).differentiable (by simp)
   funext x
-  show lineDeriv ℝ (iterLineDeriv (j :: A) w) x (standardBasisVector i) =
-    lineDeriv ℝ (iterLineDeriv (i :: A) w) x (standardBasisVector j)
+  show lineDeriv ℝ (coordPartialWord (j :: A) w) x (standardBasisVector i) =
+    lineDeriv ℝ (coordPartialWord (i :: A) w) x (standardBasisVector j)
   rw [(hdd j x).lineDeriv_eq_fderiv, (hdd i x).lineDeriv_eq_fderiv, hd j, hd i]
   exact ClassicalAnalysis.fderiv_fderiv_apply_comm hg (by simp) x _ _
+
+@[deprecated (since := "2026-11-18")] alias iterLineDeriv_cons_cons := coordPartialWord_cons_cons
 
 /-- **Derivatives as ordered lists are derivatives by multi-indices**: for a smooth `w`, the
 iterated directional derivative along a list of coordinate directions depends only on the list up
 to permutation, that is on how often each direction occurs. -/
-theorem iterLineDeriv_perm {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
+theorem coordPartialWord_perm {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : ContDiff ℝ ∞ w) {A B : List (Fin n)} (h : A.Perm B) :
-    iterLineDeriv A w = iterLineDeriv B w := by
+    coordPartialWord A w = coordPartialWord B w := by
   induction h with
   | nil => rfl
   | cons x _ ih =>
     funext y
-    rw [iterLineDeriv_cons, iterLineDeriv_cons, ih]
-  | swap x y l => exact iterLineDeriv_cons_cons hw y x l
+    rw [coordPartialWord_cons, coordPartialWord_cons, ih]
+  | swap x y l => exact coordPartialWord_cons_cons hw y x l
   | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
-theorem iterLineDeriv_eq_of_count_eq {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
+@[deprecated (since := "2026-11-18")] alias iterLineDeriv_perm := coordPartialWord_perm
+
+theorem coordPartialWord_eq_of_count_eq {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : ContDiff ℝ ∞ w) {A B : List (Fin n)} (h : ∀ i, A.count i = B.count i) :
-    iterLineDeriv A w = iterLineDeriv B w :=
-  iterLineDeriv_perm hw (List.perm_iff_count.2 h)
+    coordPartialWord A w = coordPartialWord B w :=
+  coordPartialWord_perm hw (List.perm_iff_count.2 h)
+
+@[deprecated (since := "2026-11-18")]
+alias iterLineDeriv_eq_of_count_eq := coordPartialWord_eq_of_count_eq
 
 end CliffordAnalysis

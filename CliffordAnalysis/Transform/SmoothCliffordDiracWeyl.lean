@@ -6,15 +6,15 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.CliffordHermiteFunctions
-public import ClassicalAnalysis.DiracWeylIntertwining
-public import ClassicalAnalysis.IteratedFDerivSymmetric
+public import ClassicalAnalysis.DiracWeyl.DiracWeylIntertwining
+public import ClassicalAnalysis.Calculus.IteratedFDerivSymmetric
 
 /-!
 # The Dirac–Weyl system on smooth `ℂ_m`-valued functions
 
 On the smooth `ℂ_m`-valued functions on `ℝᵐ` (`cliffordSmoothFun m`, not necessarily Schwartz) the
 partial derivatives `∂ⱼ`, the multiplications by the coordinates `ξⱼ` and the left multiplications
-by the generators `eⱼ` satisfy the relations of `ClassicalAnalysis/DiracWeylAlgebra.lean`
+by the generators `eⱼ` satisfy the relations of `ClassicalAnalysis/DiracWeyl/DiracWeylAlgebra.lean`
 (`smoothDiracWeylC`), so `∂`, `x`, `E`, `Γ`, `Δ`, `r²`, `𝓗` act on smooth functions — such as
 integral transforms that are only known to be smooth — with every identity of that file.
 
@@ -24,7 +24,7 @@ integral transforms that are only known to be smooth — with every identity of 
 * `toSmoothC`, `toSmoothC_dirac`, `toSmoothC_pos`, `toSmoothC_euler`, `toSmoothC_gamma`,
   `toSmoothC_oscillator` — the inclusion `𝓢(ℝᵐ; ℂ_m) ⊂ C^∞(ℝᵐ; ℂ_m)` intertwines the operators of
   `schwartzDiracWeyl` (`Spherical/CliffordHermiteFunctions.lean`) and of `smoothDiracWeylC`
-  (through `IntertwinesC.diracWeyl`, `ClassicalAnalysis/DiracWeylIntertwining.lean`);
+  (through `IntertwinesC.diracWeyl`, `ClassicalAnalysis/DiracWeyl/DiracWeylIntertwining.lean`);
 * `smoothReflectC`, `schwartzReflect` — the antipodal map `g ↦ g(−·)`, with `S² = 1`, `S∂ = −∂S`,
   `Sx = −xS`, `SE = ES`, `SΓ = ΓS` (`diracWeyl_reflection`);
 * `smoothRadialMulC` — multiplication by `ρ(|ξ|²)`, with `Γρ(|ξ|²) = ρ(|ξ|²)Γ` and
@@ -177,7 +177,7 @@ theorem smoothCliffordOpC_apply (b : EuclideanCliffordAlgebra m) (g : cliffordSm
 theorem smoothCliffordOpC_mul (b c : EuclideanCliffordAlgebra m) :
     smoothCliffordOpC b * smoothCliffordOpC c = smoothCliffordOpC (b * c) :=
   LinearMap.ext fun g => cliffordSmoothFun.ext fun ξ => by
-    rw [Module.End.mul_apply, smoothCliffordOpC_apply, smoothCliffordOpC_apply,
+    rw [mul_apply_eq_comp, smoothCliffordOpC_apply, smoothCliffordOpC_apply,
       smoothCliffordOpC_apply, ← cliffordMulC_mul, ContinuousLinearMap.comp_apply]
 
 /-- Left multiplication by `−b`. -/
@@ -222,7 +222,7 @@ def smoothDiracWeylC : DiracWeylSystem (Module.End ℂ (cliffordSmoothFun m)) m 
       fderiv ℝ (fun x => fderiv ℝ g x (unitVec i)) ξ (unitVec j)
     exact fderiv_fderiv_apply_comm (cliffordSmoothFun.contDiff g) (by simp) ξ _ _
   X_comm i j := LinearMap.ext fun g => cliffordSmoothFun.ext fun ξ => by
-    simp only [Module.End.mul_apply, smoothCoordOpC_apply, smul_comm ((ξ i : ℝ) : ℂ)]
+    simp only [mul_apply_eq_comp, smoothCoordOpC_apply, smul_comm ((ξ i : ℝ) : ℂ)]
   D_X i j := LinearMap.ext fun g => cliffordSmoothFun.ext fun ξ => by
     show fderiv ℝ
       (fun ξ => (((EuclideanSpace.proj j : EuclideanSpace ℝ (Fin m) →L[ℝ] ℝ) ξ : ℝ) : ℂ) • g ξ)
@@ -234,10 +234,10 @@ def smoothDiracWeylC : DiracWeylSystem (Module.End ℂ (cliffordSmoothFun m)) m 
     · subst h; simp
     · simp [Ne.symm h]
   G_D i j := LinearMap.ext fun g => cliffordSmoothFun.ext fun ξ => by
-    simp only [Module.End.mul_apply, smoothDerivOpC_apply, smoothCliffordOpC_apply]
+    simp only [mul_apply_eq_comp, smoothDerivOpC_apply, smoothCliffordOpC_apply]
     exact (smoothFun_fderiv_cliffordMulC_apply _ g ξ _).symm
   G_X i j := LinearMap.ext fun g => cliffordSmoothFun.ext fun ξ => by
-    simp only [Module.End.mul_apply, smoothCliffordOpC_apply, smoothCoordOpC_apply, map_smul]
+    simp only [mul_apply_eq_comp, smoothCliffordOpC_apply, smoothCoordOpC_apply, map_smul]
   G_sq i := by rw [smoothCliffordOpC_mul, euclideanCliffordGenerator_sq, smoothCliffordOpC_neg,
     smoothCliffordOpC_one]
   G_anticomm i j h := by
@@ -274,13 +274,13 @@ theorem smoothDiracWeylC_G_apply (j : Fin m) (g : cliffordSmoothFun m)
 theorem smoothDiracWeylC_dirac_apply (g : cliffordSmoothFun m) (ξ : EuclideanSpace ℝ (Fin m)) :
     (smoothDiracWeylC m).dirac g ξ =
       ∑ j, cliffordMulC (euclideanCliffordGenerator j) (fderiv ℝ g ξ (unitVec j)) := by
-  simp [DiracWeylSystem.dirac, LinearMap.sum_apply, Module.End.mul_apply]
+  simp [DiracWeylSystem.dirac, LinearMap.sum_apply]
 
 /-- **`x g(ξ) = ∑ⱼ ξⱼ eⱼ g(ξ)`**. -/
 theorem smoothDiracWeylC_pos_apply (g : cliffordSmoothFun m) (ξ : EuclideanSpace ℝ (Fin m)) :
     (smoothDiracWeylC m).pos g ξ =
       ∑ j, ((ξ j : ℝ) : ℂ) • cliffordMulC (euclideanCliffordGenerator j) (g ξ) := by
-  simp [DiracWeylSystem.pos, LinearMap.sum_apply, Module.End.mul_apply]
+  simp [DiracWeylSystem.pos, LinearMap.sum_apply]
 
 /-- `ξ = ∑ⱼ ξⱼ eⱼ`. -/
 theorem sum_coord_smul_unitVec (ξ : EuclideanSpace ℝ (Fin m)) : ∑ j, ξ j • unitVec j = ξ := by
@@ -290,7 +290,7 @@ theorem sum_coord_smul_unitVec (ξ : EuclideanSpace ℝ (Fin m)) : ∑ j, ξ j �
 theorem smoothDiracWeylC_euler_apply (g : cliffordSmoothFun m) (ξ : EuclideanSpace ℝ (Fin m)) :
     (smoothDiracWeylC m).euler g ξ = fderiv ℝ g ξ ξ := by
   conv_rhs => arg 2; rw [← sum_coord_smul_unitVec ξ]
-  simp [WeylSystem.euler, LinearMap.sum_apply, Module.End.mul_apply, Complex.coe_smul]
+  simp [WeylSystem.euler, LinearMap.sum_apply, Complex.coe_smul]
 
 /-- **`Γg(ξ) = −∑_{i<j} eᵢeⱼ (ξᵢ ∂ⱼ − ξⱼ ∂ᵢ) g(ξ)`**. -/
 theorem smoothDiracWeylC_gamma_apply (g : cliffordSmoothFun m) (ξ : EuclideanSpace ℝ (Fin m)) :
@@ -299,7 +299,7 @@ theorem smoothDiracWeylC_gamma_apply (g : cliffordSmoothFun m) (ξ : EuclideanSp
         cliffordMulC (euclideanCliffordGenerator i * euclideanCliffordGenerator j)
           (((ξ i : ℝ) : ℂ) • fderiv ℝ g ξ (unitVec j) -
             ((ξ j : ℝ) : ℂ) • fderiv ℝ g ξ (unitVec i)) := by
-  simp [DiracWeylSystem.gamma, LinearMap.sum_apply, Module.End.mul_apply, ← cliffordMulC_mul]
+  simp [DiracWeylSystem.gamma, LinearMap.sum_apply, ← cliffordMulC_mul]
 
 /-! ## The inclusion `𝓢(ℝᵐ; ℂ_m) ⊂ C^∞(ℝᵐ; ℂ_m)` -/
 
@@ -435,7 +435,7 @@ theorem smoothReflectC_mul_self : smoothReflectC * smoothReflectC = (1 : Module.
 theorem smoothReflectC_mul_D (j : Fin m) :
     smoothReflectC * (smoothDiracWeylC m).D j = -((smoothDiracWeylC m).D j * smoothReflectC) :=
   LinearMap.ext fun g => cliffordSmoothFun.ext fun ξ => by
-    simp only [Module.End.mul_apply, LinearMap.neg_apply, cliffordSmoothFun.neg_apply,
+    simp only [mul_apply_eq_comp, LinearMap.neg_apply, cliffordSmoothFun.neg_apply,
       smoothReflectC_apply, smoothDiracWeylC_D_apply]
     rw [show ((smoothReflectC g : cliffordSmoothFun m) : EuclideanSpace ℝ (Fin m) → _) =
       fun x => g (-x) from rfl, smoothFun_fderiv_comp_neg_apply, neg_neg]
@@ -524,7 +524,7 @@ theorem smoothDiracWeylC_D_mul_radialMul (ρ : ℝ → ℝ) (hρ : ContDiff ℝ 
       (smoothDiracWeylC m).D j +
       (2 : ℂ) • (smoothRadialMulC (deriv ρ) (contDiff_deriv_infty hρ) * (smoothDiracWeylC m).X j) :=
   LinearMap.ext fun g => cliffordSmoothFun.ext fun ξ => by
-    simp only [Module.End.mul_apply, LinearMap.add_apply, LinearMap.smul_apply,
+    simp only [mul_apply_eq_comp, LinearMap.add_apply, LinearMap.smul_apply,
       cliffordSmoothFun.add_apply, cliffordSmoothFun.smul_apply, smoothRadialMulC_apply,
       smoothDiracWeylC_D_apply, smoothDiracWeylC_X_apply]
     rw [show ((smoothRadialMulC ρ hρ g : cliffordSmoothFun m) : EuclideanSpace ℝ (Fin m) → _) =
@@ -581,7 +581,7 @@ theorem smoothDiracWeylC_dirac_radialMul (ρ : ℝ → ℝ) (hρ : ContDiff ℝ 
     (smoothDiracWeylC m).dirac (smoothRadialMulC ρ hρ g) =
       (2 : ℂ) • smoothRadialMulC (deriv ρ) (contDiff_deriv_infty hρ) ((smoothDiracWeylC m).pos g) +
         smoothRadialMulC ρ hρ ((smoothDiracWeylC m).dirac g) := by
-  rw [← Module.End.mul_apply, smoothDiracWeylC_dirac_mul_radialMul]
+  rw [← mul_apply_eq_comp, smoothDiracWeylC_dirac_mul_radialMul]
   rfl
 
 /-- **`Γ[ρ(|ξ|²) g] = ρ(|ξ|²) Γg`**. -/
@@ -589,7 +589,7 @@ theorem smoothDiracWeylC_gamma_radialMul (ρ : ℝ → ℝ) (hρ : ContDiff ℝ 
     (g : cliffordSmoothFun m) :
     (smoothDiracWeylC m).gamma (smoothRadialMulC ρ hρ g) =
       smoothRadialMulC ρ hρ ((smoothDiracWeylC m).gamma g) := by
-  rw [← Module.End.mul_apply, smoothDiracWeylC_gamma_mul_radialMul]
+  rw [← mul_apply_eq_comp, smoothDiracWeylC_gamma_mul_radialMul]
   rfl
 
 /-- `u ↦ e^{u/2}` is smooth. -/

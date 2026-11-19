@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Distribution.Signum
-public import ClassicalAnalysis.SignumFourier
+public import ClassicalAnalysis.Fourier.SignumFourier
 public import CliffordAnalysis.Spherical.FinitePartRadialDirac
 
 /-!

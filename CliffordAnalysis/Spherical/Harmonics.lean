@@ -20,7 +20,7 @@ harmonic polynomials with the classical **spherical harmonics** of degree `k`.
 
 * `scalarSphereRestrict` — restriction of a real polynomial to `S^{n-1}`, and
   `scalarSphereRestrict_injOn_homogeneous`, its injectivity on each homogeneous piece.
-* `scalarSphereRestrict_scalarRadiusSquared` — `|x|²` and `1` have the same restriction, so
+* `scalarSphereRestrict_scalarRadiusSq` — `|x|²` and `1` have the same restriction, so
   restriction is not injective on all polynomials (`not_injective_scalarSphereRestrict`) and
   the degreewise formulation is forced.
 * `sphericalHarmonicSubmodule`, `sphericalHarmonicEquiv` — the degree-`k` spherical harmonics
@@ -92,22 +92,32 @@ theorem scalarSphereRestrict_injOn_homogeneous {n d : ℕ} (hn : 0 < n) :
     rw [map_sub, h, sub_self]
   exact sub_eq_zero.mp hsub
 
+/-- `|x|²` evaluates to `euclideanNormSq`. -/
+theorem eval_scalarRadiusSq {n : ℕ} (x : EuclideanPoint n) :
+    MvPolynomial.eval x (scalarRadiusSq n) = euclideanNormSq x := by
+  simp [scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, euclideanNormSq]
+
+@[deprecated (since := "2026-11-18")] alias eval_scalarRadiusSquared := eval_scalarRadiusSq
+
 /-! ## Homogeneity is essential here too -/
 
 /-- On the unit sphere, `|x|² = ∑ᵢ xᵢ²` restricts to the constant `1`. -/
-theorem scalarSphereRestrict_scalarRadiusSquared {n : ℕ} :
-    scalarSphereRestrict n (scalarRadiusSquared n) = scalarSphereRestrict n 1 := by
+theorem scalarSphereRestrict_scalarRadiusSq {n : ℕ} :
+    scalarSphereRestrict n (scalarRadiusSq n) = scalarSphereRestrict n 1 := by
   funext u
-  simp [scalarRadiusSquared, sum_sq_of_mem_unitSphere u.2]
+  simp [scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, sum_sq_of_mem_unitSphere u.2]
+
+@[deprecated (since := "2026-11-18")]
+alias scalarSphereRestrict_scalarRadiusSquared := scalarSphereRestrict_scalarRadiusSq
 
 /-- Restriction to the sphere is **not** injective on all real polynomials: `|x|²` and `1`
 agree on `S^{n-1}` and differ at the origin. -/
 theorem not_injective_scalarSphereRestrict {n : ℕ} :
     ¬ Function.Injective (scalarSphereRestrict n) := by
   intro hinj
-  have h := hinj (scalarSphereRestrict_scalarRadiusSquared (n := n))
+  have h := hinj (scalarSphereRestrict_scalarRadiusSq (n := n))
   have h0 := congrArg (MvPolynomial.eval (fun _ : Fin n => (0 : ℝ))) h
-  simp [scalarRadiusSquared] at h0
+  simp [scalarRadiusSq, ClassicalAnalysis.polyRadiusSq] at h0
 
 /-! ## Spherical harmonics -/
 

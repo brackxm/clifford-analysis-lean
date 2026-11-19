@@ -219,7 +219,6 @@ variable {d : ℕ}
 theorem piFinSuccAbove_zero_symm_apply (p : ℂ × (Fin d → ℂ)) :
     (MeasurableEquiv.piFinSuccAbove (fun _ ↦ ℂ) 0).symm p = Fin.cons p.1 p.2 := by
   simp [MeasurableEquiv.piFinSuccAbove_symm_apply]
-  rfl
 
 theorem piFinSuccAbove_symm_preimage_closedBall (z : Fin (d + 1) → ℂ) {r : ℝ} (hr : 0 ≤ r) :
     (MeasurableEquiv.piFinSuccAbove (fun _ ↦ ℂ) 0).symm ⁻¹' closedBall z r =

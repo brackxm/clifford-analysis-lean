@@ -136,7 +136,7 @@ theorem mem_ker_sphereTraceMap_iff (hn : n ≠ 0) {ε : ℝ} (hε : 0 < ε) (hε
   · intro hF
     refine LinearMap.mem_ker.2 (funext fun v => ?_)
     exact hF (mem_euclideanAnnulus_of_euclideanNormSq_eq_one hε
-      (euclideanNormSq_euclideanSpaceEquiv_unitSphere v))
+      (euclideanNormSq_euclideanSpaceEquiv v))
 
 /-- **The germs on one annulus**: the functions monogenic on `1 − ε < |x| < 1 + ε`, modulo those
 vanishing there (`mem_ker_sphereTraceMap_iff`), are right-linearly isomorphic to their traces. -/

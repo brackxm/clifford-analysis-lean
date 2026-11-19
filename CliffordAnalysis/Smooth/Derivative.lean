@@ -7,7 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Smooth.Basic
-public import ClassicalAnalysis.MultiIndexIterate
+public import ClassicalAnalysis.Operator.MultiIndexIterate
 
 /-!
 # Coordinate derivatives of Euclidean Clifford-valued functions
@@ -23,7 +23,7 @@ Clifford algebra itself.
 The iterated derivatives `smoothPartialWord L f` along a word `L` of coordinates and
 `smoothPartialMulti β f = ∂^β f` along the word `0^{β₀} ⋯ (m−1)^{β_{m−1}}` of a multi-index
 (`multiIndexWord`) are defined here; `smoothPartialMulti_eq_multiIndexIterate` reads `∂^β` as
-the multi-index power `multiIndexIterate` of `ClassicalAnalysis/MultiIndexIterate.lean`.
+the multi-index power `multiIndexIterate` of `ClassicalAnalysis/Operator/MultiIndexIterate.lean`.
 -/
 
 @[expose] public section
@@ -65,6 +65,12 @@ theorem smoothPartialWord_nil {m : ℕ} (f : EuclideanPoint m → EuclideanCliff
 theorem smoothPartialWord_cons {m : ℕ} (i : Fin m) (L : List (Fin m))
     (f : EuclideanPoint m → EuclideanCliffordAlgebra m) :
     smoothPartialWord (i :: L) f = smoothPartial i (smoothPartialWord L f) := rfl
+
+/-- A word given as a tuple `i : Fin (k + 1) → Fin m`: `∂_{i₀}` is applied last. -/
+theorem smoothPartialWord_ofFn_succ {m k : ℕ} (i : Fin (k + 1) → Fin m)
+    (f : EuclideanPoint m → EuclideanCliffordAlgebra m) :
+    smoothPartialWord (List.ofFn i) f = smoothPartial (i 0) (smoothPartialWord (List.ofFn (Fin.tail i)) f) := by
+  rw [List.ofFn_succ]; rfl
 
 /-- The word `0^{β₀} 1^{β₁} ⋯ (m−1)^{β_{m−1}}` of a multi-index `β ∈ ℕ^m`. -/
 def multiIndexWord {m : ℕ} (β : Fin m → ℕ) : List (Fin m) :=

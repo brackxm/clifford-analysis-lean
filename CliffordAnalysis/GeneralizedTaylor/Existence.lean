@@ -102,9 +102,9 @@ theorem exists_blockDirac_iterate_eq_zero (T : Finset (Fin (a + b)))
     (g : CliffordPolynomial (a + b)) : ∃ N, (blockDirac T)^[N + 1] g = 0 := by
   obtain ⟨D, hD⟩ := exists_blockComponent_eq_zero T g
   refine ⟨D, ?_⟩
-  rw [← sum_blockComponent hD, ← Module.End.pow_apply, map_sum]
+  rw [← sum_blockComponent hD, ← pow_apply_eq_iterate, map_sum]
   refine Finset.sum_eq_zero fun e he => ?_
-  rw [Module.End.pow_apply]
+  rw [pow_apply_eq_iterate]
   exact blockDirac_iterate_eq_zero (blockEuler_blockComponent T e g)
     (by exact_mod_cast Finset.mem_range_succ_iff.1 he)
 

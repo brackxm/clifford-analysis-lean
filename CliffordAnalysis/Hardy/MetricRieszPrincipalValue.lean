@@ -5,8 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.MetricRieszL2
-public import ClassicalAnalysis.MetricPoisson
+public import ClassicalAnalysis.Fourier.MetricRieszL2
+public import ClassicalAnalysis.PotentialTheory.MetricPoisson
 public import CliffordAnalysis.Spherical.HarmonicSphericalMeans
 public import CliffordAnalysis.Hardy.CauchyTransformJump
 public import CliffordAnalysis.Hardy.MetricDirac
@@ -15,12 +15,12 @@ public import CliffordAnalysis.Hardy.MetricDirac
 # The metric Riesz transforms are principal value convolutions
 
 [BDKD07b, §4], the content of (P3): on test functions the Fourier multiplier `Rₖ = T_{τₖ}` of
-`ClassicalAnalysis/MetricRieszL2.lean` is the principal value convolution with
+`ClassicalAnalysis/Fourier/MetricRieszL2.lean` is the principal value convolution with
 `(2/a_{m+1}) yₖ/|y|_G^{m+1}` over the ellipsoids of `G`,
 
 `Rₖψ(x̲) = (2/a_{m+1}) Lₖ(ψ(x̲ − ·))`  (`metricRieszL2_testSchwartz`),
 
-`Lₖ` the principal value of `ClassicalAnalysis/MetricPoisson.lean`. With `G = BᵀB`
+`Lₖ` the principal value of `ClassicalAnalysis/PotentialTheory/MetricPoisson.lean`. With `G = BᵀB`
 (`metricFactor`) the symbol is `τₖ(η) = (det G)^{−1/2} ∑ⱼ (B⁻¹)ₖⱼ rⱼ(B⁻ᵀη)`, `rⱼ` the Euclidean
 Riesz symbols, and the substitutions `η = Bᵀζ` in the Fourier integrals and `w = Bu` in the
 principal values carry the Euclidean statement of the library (`temperedConvolve_riesz`,

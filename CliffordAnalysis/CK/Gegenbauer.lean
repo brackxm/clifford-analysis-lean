@@ -25,9 +25,10 @@ spherical monogenic of degree `k` on `ℝ^m`, as
 `CK/PositionPowerExtension.lean` has the same extension as a finite series; this file proves the
 closed form (`ckExtension_polynomialPositionPower_eq_ckGegenbauerExtension`), with `m = n`.
 
-* `gegenbauer μ s` is `C_s^μ` by its explicit sum, and `ckGegenbauer μ s` its homogenization
-  `G_s^μ(x₀, R) = r^s C_s^μ(x₀/r)` as a polynomial in the `n + 1` CK variables
-  (`eval_ckGegenbauer`), `R = x₀² + |x|²` (`ckRadiusSq`).
+* `ckGegenbauer μ s` is the homogenization `G_s^μ(x₀, R) = r^s C_s^μ(x₀/r)` of the Gegenbauer
+  polynomial `gegenbauerPolynomial μ s` of `ClassicalAnalysis/Gegenbauer/Basic.lean`, as a
+  polynomial in the `n + 1` CK variables (`eval_ckGegenbauer`), `R = x₀² + |x|²` (`ckRadiusSq`),
+  written with its coefficients `gegenbauerCoeff μ s l`.
 * `gegenbauerNorm μ s` is the source's `A_k^s`: `p!/(μ)_p` for `s = 2p`,
   `(s + 2μ) p!/(2μ (μ + 1)_p)` for `s = 2p + 1`.
 
@@ -35,7 +36,8 @@ closed form (`ckExtension_polynomialPositionPower_eq_ckGegenbauerExtension`), wi
 an ODE in polar coordinates.  Here:
 
 * `∂₀ G_{s+1}^μ = (s + 2μ) G_s^μ` for the total `x₀`-derivative (`pderiv_none_ckGegenbauer_succ`),
-  a two-term identity between the coefficients (`gegenbauerCoeff_succ`);
+  a two-term identity between the coefficients (`gegenbauerCoeff_succ`, in
+  `ClassicalAnalysis/Gegenbauer/Basic.lean`);
 * hence the closed form `F_s` satisfies `∂₀ F_{s+1} = κ(s + 1) F_s`
   (`ckTimeDerivative_ckGegenbauerExtension_succ`), given the recursion
   `A^{s+1}(s + 2μ) = κ(s + 1) A^s` (`gegenbauerNorm_succ`), where `κ` is the constant of
@@ -66,86 +68,6 @@ open ClassicalAnalysis
 open Finset MvPolynomial
 
 variable {n : ℕ}
-
-/-! ### The coefficients -/
-
-/-- The coefficient of `(2t)^{s−2l}` in the Gegenbauer polynomial `C_s^μ(t)`, times `2^{s−2l}`:
-`(−1)^l (μ)_{s−l} 2^{s−2l} / (l! (s−2l)!)`, and `0` when `2l > s`. -/
-def gegenbauerCoeff (μ : ℝ) (s l : ℕ) : ℝ :=
-  if 2 * l ≤ s then
-    (-1) ^ l * (ascPochhammer ℝ (s - l)).eval μ * 2 ^ (s - 2 * l) /
-      ((l.factorial : ℝ) * ((s - 2 * l).factorial : ℝ))
-  else 0
-
-/-- Coefficients past the degree vanish. -/
-theorem gegenbauerCoeff_of_lt {μ : ℝ} {s l : ℕ} (h : s < 2 * l) : gegenbauerCoeff μ s l = 0 := by
-  simp [gegenbauerCoeff, not_le.mpr h]
-
-/-- The one coefficient identity behind `∂₀ G_{s+1} = (s + 2μ) G_s`. -/
-theorem gegenbauerCoeff_succ (μ : ℝ) (s l : ℕ) :
-    gegenbauerCoeff μ (s + 1) l * ((s + 1 : ℕ) - 2 * l : ℝ) +
-        2 * (l + 1) * gegenbauerCoeff μ (s + 1) (l + 1) =
-      (s + 2 * μ) * gegenbauerCoeff μ s l := by
-  rcases le_or_gt (2 * l) s with h | h
-  · obtain ⟨a, rfl⟩ : ∃ a, s = 2 * l + a := ⟨s - 2 * l, by omega⟩
-    have e1 : 2 * l + a + 1 - l = (l + a) + 1 := by omega
-    have e2 : 2 * l + a + 1 - 2 * l = a + 1 := by omega
-    have e3 : 2 * l + a - l = l + a := by omega
-    have e4 : 2 * l + a - 2 * l = a := by omega
-    have hsl : 2 * l ≤ 2 * l + a + 1 := by omega
-    simp only [gegenbauerCoeff, hsl, h, ↓reduceIte, e1, e2, e3, e4]
-    rw [ascPochhammer_succ_eval, Nat.factorial_succ]
-    rcases a with _ | a
-    · have hno : ¬ 2 * (l + 1) ≤ 2 * l + 0 + 1 := by omega
-      simp only [hno, ↓reduceIte]
-      push_cast
-      field_simp
-      ring
-    · have hyes : 2 * (l + 1) ≤ 2 * l + (a + 1) + 1 := by omega
-      have e5 : 2 * l + (a + 1) + 1 - (l + 1) = l + (a + 1) := by omega
-      have e6 : 2 * l + (a + 1) + 1 - 2 * (l + 1) = a := by omega
-      simp only [hyes, ↓reduceIte, e5, e6]
-      rw [Nat.factorial_succ l, Nat.factorial_succ a]
-      push_cast
-      field_simp
-      ring
-  · rw [gegenbauerCoeff_of_lt h, gegenbauerCoeff_of_lt (by omega : s + 1 < 2 * (l + 1))]
-    rcases eq_or_lt_of_le (Nat.succ_le_of_lt h) with h' | h'
-    · have hc : ((s + 1 : ℕ) : ℝ) = 2 * l := by exact_mod_cast h'
-      rw [hc]; ring
-    · rw [gegenbauerCoeff_of_lt h']; ring
-
-/-! ### The Gegenbauer polynomials on the line -/
-
-/-- **The Gegenbauer polynomial**
-`C_s^μ(t) = ∑_{l ≤ s/2} (−1)^l (μ)_{s−l} / (l! (s−2l)!) (2t)^{s−2l}`, by its explicit sum. -/
-def gegenbauer (μ : ℝ) (s : ℕ) : Polynomial ℝ :=
-  ∑ l ∈ range (s + 1), Polynomial.C (gegenbauerCoeff μ s l) * Polynomial.X ^ (s - 2 * l)
-
-/-- `C_0^μ = 1`. -/
-theorem gegenbauer_zero (μ : ℝ) : gegenbauer μ 0 = 1 := by
-  simp [gegenbauer, gegenbauerCoeff]
-
-/-- `C_1^μ(t) = 2μ t`. -/
-theorem gegenbauer_one (μ : ℝ) : gegenbauer μ 1 = Polynomial.C (2 * μ) * Polynomial.X := by
-  rw [gegenbauer, sum_range_succ, sum_range_one]
-  have h1 : gegenbauerCoeff μ 1 1 = 0 := gegenbauerCoeff_of_lt (by norm_num)
-  rw [h1]
-  simp [gegenbauerCoeff]
-  ring
-
-/-- `C_{2p}^μ(0) = (−1)^p (μ)_p / p!`, the value [DSS92, III.2.2, Remark 2.2.2 (1), p. 314]
-inverts to get `A_k^{2p}`. -/
-theorem gegenbauer_eval_zero_even (μ : ℝ) (p : ℕ) :
-    (gegenbauer μ (2 * p)).eval 0 = (-1) ^ p * (ascPochhammer ℝ p).eval μ / (p.factorial : ℝ) := by
-  rw [gegenbauer, Polynomial.eval_finsetSum, sum_eq_single p]
-  · have h : 2 * p - p = p := by omega
-    simp [gegenbauerCoeff, h]
-  · intro l _ hlp
-    rcases le_or_gt (2 * l) (2 * p) with h | h
-    · simp [zero_pow (by omega : 2 * p - 2 * l ≠ 0)]
-    · simp [gegenbauerCoeff_of_lt h]
-  · intro h; exact absurd (mem_range.mpr (by omega)) h
 
 /-! ### The homogeneous Gegenbauer polynomials in `n + 1` variables -/
 
@@ -277,14 +199,13 @@ theorem gegenbauerNorm_succ {μ : ℝ} (hμ : 0 < μ) (s : ℕ) :
 
 /-! ### Boundary values -/
 
-/-- The spatial squared norm `ρ = ∑ᵢ xᵢ²`: a reducible alias of `scalarRadiusSquared`. -/
-abbrev spatialRadiusSq (n : ℕ) : MvPolynomial (Fin n) ℝ := scalarRadiusSquared n
+@[deprecated (since := "2026-11-18")] alias spatialRadiusSq := scalarRadiusSq
 
 /-- `G_s^μ` at `x₀ = 0`, term by term. -/
 theorem ckBoundaryScalarEval_ckGegenbauer (μ : ℝ) (s : ℕ) :
     ckBoundaryScalarEval n (ckGegenbauer μ s) =
       ∑ l ∈ range (s + 1), C (gegenbauerCoeff μ s l) * (0 : MvPolynomial (Fin n) ℝ) ^ (s - 2 * l) *
-        spatialRadiusSq n ^ l := by
+        scalarRadiusSq n ^ l := by
   change MvPolynomial.aeval (ckBoundaryScalarAssignment n) (ckGegenbauer μ s) = _
   have h0 : ckBoundaryScalarAssignment n none = 0 := rfl
   have hs : ∀ i, ckBoundaryScalarAssignment n (some i) = X i := fun _ => rfl
@@ -292,13 +213,13 @@ theorem ckBoundaryScalarEval_ckGegenbauer (μ : ℝ) (s : ℕ) :
     Fintype.sum_option, algebraMap_eq]
   refine sum_congr rfl fun l _ => ?_
   rw [map_add, map_sum, map_pow, aeval_X, h0]
-  simp only [map_pow, aeval_X, hs, spatialRadiusSq, scalarRadiusSquared]
+  simp only [map_pow, aeval_X, hs, scalarRadiusSq, ClassicalAnalysis.polyRadiusSq]
   ring
 
 /-- `G_{2p}^μ(0, ρ) = c_p ρ^p` with `c_p = (−1)^p (μ)_p / p!`. -/
 theorem ckBoundaryScalarEval_ckGegenbauer_even (μ : ℝ) (p : ℕ) :
     ckBoundaryScalarEval n (ckGegenbauer μ (2 * p)) =
-      C ((-1) ^ p * (ascPochhammer ℝ p).eval μ / (p.factorial : ℝ)) * spatialRadiusSq n ^ p := by
+      C ((-1) ^ p * (ascPochhammer ℝ p).eval μ / (p.factorial : ℝ)) * scalarRadiusSq n ^ p := by
   rw [ckBoundaryScalarEval_ckGegenbauer, sum_eq_single p]
   · have h : 2 * p - p = p := by omega
     simp [gegenbauerCoeff, h]
@@ -354,19 +275,19 @@ theorem ckTimeDerivative_ckExtension (f : CliffordPolynomial n) :
 theorem polynomialRadiusPower_tmul (p : ℕ) (a : EuclideanCliffordAlgebra n)
     (q : MvPolynomial (Fin n) ℝ) :
     polynomialRadiusPower p (CliffordPolynomial.tmul a q) =
-      CliffordPolynomial.tmul a (spatialRadiusSq n ^ p * q) := by
+      CliffordPolynomial.tmul a (scalarRadiusSq n ^ p * q) := by
   induction p with
   | zero => simp
   | succ p ih =>
-      rw [polynomialRadiusPower_succ, ih, polynomialRadiusSquared_tmul]
+      rw [polynomialRadiusPower_succ, ih, polynomialRadiusSq_tmul]
       congr 1
-      simp only [spatialRadiusSq, scalarRadiusSquared]; ring
+      simp only [scalarRadiusSq, ClassicalAnalysis.polyRadiusSq]; ring
 
 /-- If the scalar factor is `c ρ^p` at `x₀ = 0`, boundary evaluation multiplies lifted data by
 `c |x|^{2p}`. -/
 theorem ckBoundaryEval_scalarPolynomialMul_boundaryLift_eq_radiusPower
     {q : MvPolynomial (Option (Fin n)) ℝ} {c : ℝ} {p : ℕ}
-    (hq : ckBoundaryScalarEval n q = C c * spatialRadiusSq n ^ p) (f : CliffordPolynomial n) :
+    (hq : ckBoundaryScalarEval n q = C c * scalarRadiusSq n ^ p) (f : CliffordPolynomial n) :
     ckBoundaryEval (ckScalarPolynomialMul q (ckBoundaryLift f)) =
       c • polynomialRadiusPower p f := by
   induction f using TensorProduct.inductionOn with
@@ -441,7 +362,7 @@ theorem ckBoundaryEval_ckGegenbauerExtension {μ : ℝ} (hμ : 0 < μ) (s : ℕ)
   rcases Nat.even_or_odd s with ⟨p, rfl⟩ | ⟨p, rfl⟩
   · rw [show p + p = 2 * p by ring]
     have hA : ckBoundaryScalarEval n (C (gegenbauerNorm μ (2 * p)) * ckGegenbauer μ (2 * p)) =
-        C ((-1) ^ p) * spatialRadiusSq n ^ p := by
+        C ((-1) ^ p) * scalarRadiusSq n ^ p := by
       rw [ckBoundaryScalarEval_mul, ckBoundaryScalarEval_ckGegenbauer_even]
       have hC : ckBoundaryScalarEval n (C (gegenbauerNorm μ (2 * p))) =
           C (gegenbauerNorm μ (2 * p)) := by
@@ -469,7 +390,7 @@ theorem ckBoundaryEval_ckGegenbauerExtension {μ : ℝ} (hμ : 0 < μ) (s : ℕ)
       rw [ckBoundaryScalarEval_mul, ckBoundaryScalarEval_ckGegenbauer_odd, mul_zero]
     have hB : ckBoundaryScalarEval n
         (C (gegenbauerNorm μ (2 * p + 1) * (2 * μ / ((2 * p + 1 : ℕ) + 2 * μ))) *
-          ckGegenbauerPred μ (2 * p + 1)) = C ((-1) ^ p) * spatialRadiusSq n ^ p := by
+          ckGegenbauerPred μ (2 * p + 1)) = C ((-1) ^ p) * scalarRadiusSq n ^ p := by
       simp only [ckGegenbauerPred]
       rw [ckBoundaryScalarEval_mul, ckBoundaryScalarEval_ckGegenbauer_even]
       have hC : ∀ c : ℝ, ckBoundaryScalarEval n (C c) = C c := fun c => by
@@ -525,8 +446,10 @@ theorem ckExtension_polynomialPositionPower_eq_ckGegenbauerExtension {k : ℕ}
 `G_s^μ(x₀, r²) = r^s C_s^μ(x₀/r)`. -/
 theorem eval_ckGegenbauer (μ : ℝ) (s : ℕ) (y : Option (Fin n) → ℝ) {r : ℝ} (hr : 0 < r)
     (hR : ∑ v, y v ^ 2 = r ^ 2) :
-    MvPolynomial.eval y (ckGegenbauer μ s) = r ^ s * (gegenbauer μ s).eval (y none / r) := by
-  rw [ckGegenbauer, gegenbauer, Polynomial.eval_finsetSum, mul_sum, map_sum]
+    MvPolynomial.eval y (ckGegenbauer μ s) =
+      r ^ s * (gegenbauerPolynomial μ s).eval (y none / r) := by
+  rw [ckGegenbauer, gegenbauerPolynomial_eq_sum_gegenbauerCoeff, Polynomial.eval_finsetSum,
+    mul_sum, map_sum]
   refine sum_congr rfl fun l _ => ?_
   simp only [map_mul, map_pow, eval_C, eval_X, ckRadiusSq, map_sum, hR, Polynomial.eval_mul,
     Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
@@ -536,5 +459,35 @@ theorem eval_ckGegenbauer (μ : ℝ) (s : ℕ) (y : Option (Fin n) → ℝ) {r :
     field_simp
     ring
   · simp [gegenbauerCoeff_of_lt h]
+
+/-! ### Deprecated names
+
+The explicit sum `gegenbauer` was the Gegenbauer polynomial `gegenbauerPolynomial`
+(`gegenbauerPolynomial_eq_sum_gegenbauerCoeff`); its coefficient `gegenbauerCoeff` and the
+coefficient identities moved to `ClassicalAnalysis/Gegenbauer/Basic.lean` (protected aliases, so
+that bare names inside `CliffordAnalysis` reach the new constants). -/
+
+@[deprecated (since := "2026-11-18")]
+protected alias gegenbauerCoeff := ClassicalAnalysis.gegenbauerCoeff
+@[deprecated (since := "2026-11-18")]
+protected alias gegenbauerCoeff_of_lt := ClassicalAnalysis.gegenbauerCoeff_of_lt
+@[deprecated (since := "2026-11-18")]
+protected alias gegenbauerCoeff_succ := ClassicalAnalysis.gegenbauerCoeff_succ
+@[deprecated (since := "2026-11-18")] alias gegenbauer := gegenbauerPolynomial
+@[deprecated (since := "2026-11-18")] alias gegenbauer_zero := gegenbauerPolynomial_zero
+@[deprecated (since := "2026-11-18")] alias gegenbauer_one := gegenbauerPolynomial_one
+@[deprecated (since := "2026-11-18")]
+alias gegenbauer_eval_zero_even := gegenbauerPolynomial_eval_zero_even
+@[deprecated (since := "2026-11-18")]
+alias eval_ckGegenbauer_eq_gegenbauerPolynomial := eval_ckGegenbauer
+@[deprecated (since := "2026-11-18")]
+alias derivative_gegenbauer_succ := derivative_gegenbauerPolynomial
+
+/-- The explicit sum of the former `gegenbauer μ s` is `gegenbauerPolynomial μ s`. -/
+@[deprecated "use `gegenbauerPolynomial_eq_sum_gegenbauerCoeff`" (since := "2026-11-18")]
+theorem gegenbauer_eq_gegenbauerPolynomial (μ : ℝ) (s : ℕ) :
+    ∑ l ∈ range (s + 1), Polynomial.C (ClassicalAnalysis.gegenbauerCoeff μ s l) *
+        Polynomial.X ^ (s - 2 * l) = gegenbauerPolynomial μ s :=
+  (gegenbauerPolynomial_eq_sum_gegenbauerCoeff μ s).symm
 
 end CliffordAnalysis

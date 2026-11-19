@@ -511,7 +511,7 @@ theorem exists_fischerOperator_eq_of_forall_sum_fischerOperator_eq_zero (hw : âˆ
       refine LinearMap.ext fun g => ?_
       rw [LinearMap.sum_apply, fischerOperator_sum_apply]
       exact Finset.sum_congr rfl fun i _ => by
-        rw [Module.End.mul_apply, mul_comm, fischerOperator_mul_apply]
+        rw [mul_apply_eq_comp, mul_comm, fischerOperator_mul_apply]
     rw [hsum, hx2]
     simp [fischerOperator]
   have hA : âˆ‘ i, fischerInner (x.2 i) (N i) = 0 := by

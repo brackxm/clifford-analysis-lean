@@ -171,7 +171,7 @@ theorem isHelmholtzHardy_of_eventually_le (hn : 1 ≤ n) {μ : ℝ} (hμ : μ �
   obtain ⟨S, hS, hN, hsum⟩ := exists_helmholtzMode_expansion hn hμ hg2 hΔ
   have hslice : ∀ R ∈ Ioo (0 : ℝ) 1, hardySlice g R = hardySlice (helmholtzModeSum μ S) R :=
     fun R hR => hardySlice_congr fun u => eq_helmholtzModeSum (hsum _ (by
-      rw [euclideanNormSq_smul_unitSphere]; nlinarith [hR.1, hR.2]))
+      rw [euclideanNormSq_smul_euclideanSpaceEquiv]; nlinarith [hR.1, hR.2]))
   have hIoo : ∀ᶠ R in 𝓝[<] (1 : ℝ), R ∈ Ioo (0 : ℝ) 1 := Ioo_mem_nhdsLT one_pos
   have hC' : ∀ᶠ R in 𝓝[<] (1 : ℝ), ‖hardySlice (helmholtzModeSum μ S) R‖ ^ 2 ≤ C ^ 2 := by
     filter_upwards [hIoo, hC] with R hR hCR
@@ -240,12 +240,12 @@ theorem IsHelmholtzHardy.mul_const (hn : 1 ≤ n) {μ : ℝ} (hμ : μ ≠ 0)
   set B : Set (EuclideanPoint (n + 1)) := {x | euclideanNormSq x < 1}
   have hB : IsOpen B := isOpen_lt (contDiff_euclideanNormSq (k := 0)).continuous continuous_const
   have hcoord : cliffordCoordinates (fun y => f y * a) =
-      fun y => ckMulRightCoord a (cliffordCoordinates f y) :=
-    funext fun y => (ckMulRightCoord_apply a (f y)).symm
+      fun y => cliffordCoordMulRight a (cliffordCoordinates f y) :=
+    funext fun y => (cliffordCoordMulRight_apply a (f y)).symm
   have h2 : CliffordContDiffOn 2 (fun y => f y * a) B := by
     show ContDiffOn ℝ 2 _ B
     rw [hcoord]
-    exact (ckMulRightCoord a).contDiff.comp_contDiffOn hf.1
+    exact (cliffordCoordMulRight a).contDiff.comp_contDiffOn hf.1
   have hΔ : EqOn (fun x => smoothLaplacian (fun y => f y * a) x + μ ^ 2 • (f x * a)) 0 B :=
     fun x hx => by
       have h1 := hf.2.1 hx
@@ -351,7 +351,7 @@ theorem exists_norm_le_of_isHelmholtzHardy (hn : 1 ≤ n) {μ : ℝ} (hμ : μ �
   have hFF : F' = F := tendsto_nhds_unique hT hF
   subst hFF
   have hx : euclideanNormSq (r • 𝔢 w) < 1 := by
-    rw [euclideanNormSq_smul_unitSphere]; nlinarith
+    rw [euclideanNormSq_smul_euclideanSpaceEquiv]; nlinarith
   have h1 := hsum _ hx
   rw [← tsum_mul_right]
   refine h1.norm_le_of_bounded (hsm.mul_right ‖F'‖).hasSum fun k => ?_

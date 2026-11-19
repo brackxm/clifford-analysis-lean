@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.TemperedProduct
+public import ClassicalAnalysis.DistributionTheory.TemperedProduct
 
 /-!
 # Convolutions and products of the normalized distributions `T*_λ`, `U*_λ`
@@ -14,7 +14,7 @@ public import ClassicalAnalysis.TemperedProduct
 `T*_α ∗ T*_β`, `U*_α ∗ T*_β` and `U*_α ∗ U*_β` and the products `T*_α · T*_β`, … of the tempered
 distributions `T*_λ = tStar V λ`, `U*_λ = uStar V v λ` of [BDeS04b]
 (`ClassicalAnalysis/NormalizedRadial/Fourier.lean`), in the sense of
-`ClassicalAnalysis/TemperedProduct.lean`: genuine products of functions, or of a smooth function of
+`ClassicalAnalysis/DistributionTheory/TemperedProduct.lean`: genuine products of functions, or of a smooth function of
 temperate growth with a distribution, and genuine convolutions through the Fourier transform,
 `F[T*_λ] = T*_{−λ−m}`, `F[U*_λ] = −iU*_{−λ−m}`.
 

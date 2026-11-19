@@ -51,12 +51,12 @@ local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 def coordMulRightEquiv (u : (EuclideanCliffordAlgebra n)ˣ) :
     EuclideanCliffordCoordinates n ≃L[ℝ] EuclideanCliffordCoordinates n :=
   LinearEquiv.toContinuousLinearEquiv
-    (LinearEquiv.ofLinearMap (cliffordCoordinateMulRight (u : EuclideanCliffordAlgebra n)).toLinearMap
-      (cliffordCoordinateMulRight (↑u⁻¹ : EuclideanCliffordAlgebra n)).toLinearMap
+    (LinearEquiv.ofLinearMap (cliffordCoordMulRight (u : EuclideanCliffordAlgebra n)).toLinearMap
+      (cliffordCoordMulRight (↑u⁻¹ : EuclideanCliffordAlgebra n)).toLinearMap
       (LinearMap.ext fun v => by
-        simp [cliffordCoordinateMulRight_apply, mul_assoc])
+        simp [cliffordCoordMulRight_eq, mul_assoc])
       (LinearMap.ext fun v => by
-        simp [cliffordCoordinateMulRight_apply, mul_assoc]))
+        simp [cliffordCoordMulRight_eq, mul_assoc]))
 
 theorem coordMulRightEquiv_apply (u : (EuclideanCliffordAlgebra n)ˣ)
     (v : EuclideanCliffordCoordinates n) :

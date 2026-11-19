@@ -59,7 +59,7 @@ theorem ckTimeScalarEquiv_apply
     {n : ℕ} (p : MvPolynomial (Option (Fin n)) ℝ) (j : ℕ) :
     ckTimeScalarEquiv n p j = ckTimeScalarCoefficient n j p := by
   simp [ckTimeScalarEquiv, ckTimeScalarCoefficient,
-    Polynomial.basisMonomials, Polynomial.coeff]
+    Polynomial.basisMonomials]
 
 /-- The `j`th Clifford-valued spatial coefficient in the distinguished
 variable `x₀`. -/

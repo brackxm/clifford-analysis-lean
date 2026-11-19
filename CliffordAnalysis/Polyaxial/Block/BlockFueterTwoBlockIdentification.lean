@@ -17,7 +17,7 @@ space `M⁺_{(k,l)}` of polynomials monogenic and homogeneous of degree `k` in `
 `V_{(α)} e_A`. The library has two versions: Clifford polynomials on `ℝ^{(a+1)+(b+1)}`
 (`separatelyMonogenicSubmodule`, `Polynomial/SeparatelyMonogenic.lean`, through block Euler and
 Dirac operators) and functions on `ℝ^{a+1} × ℝ^{b+1}` with values in the coordinates of `Cl_{0,m}`
-(`polySepHomogeneousMonogenic`, `Polyaxial/Block/BlockFueterMultisetBasis.lean`). This file identifies
+(`polySepHomogeneousMonogenic`, `Polyaxial/Block/NBlockFueterMultisetBasis.lean`). This file identifies
 them: realization `P ↦ ((x₀, x₁) ↦ P♯(x₀, x₁))` is a linear isomorphism.
 
 * `update_append_castAdd`, `update_append_natAdd` — coordinate lines through `(y, z)`.

@@ -157,7 +157,7 @@ theorem fischerBasePlus_orth (n : ℕ) (t t' : Fin 3) (htt : t ≠ t') (a : Spin
   have key : ∀ t t' : Fin 3, t < t' → ∀ a ∈ fischerBasePlus n t, ∀ b ∈ fischerBasePlus n t',
       fieldForm a b = 0 := by
     intro t t' hlt a ha b hb
-    fin_cases t <;> fin_cases t' <;> (try simp at hlt) <;>
+    fin_cases t <;> fin_cases t' <;> simp at hlt <;>
       simp only [fischerBasePlus, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
         Matrix.cons_val] at ha hb <;> split_ifs at ha hb <;>
       try (first
@@ -178,7 +178,7 @@ theorem fischerBaseMinus_orth (n : ℕ) (t t' : Fin 3) (htt : t ≠ t') (a : Spi
   have key : ∀ t t' : Fin 3, t < t' → ∀ a ∈ fischerBaseMinus n t, ∀ b ∈ fischerBaseMinus n t',
       fieldForm a b = 0 := by
     intro t t' hlt a ha b hb
-    fin_cases t <;> fin_cases t' <;> (try simp at hlt) <;>
+    fin_cases t <;> fin_cases t' <;> simp at hlt <;>
       simp only [fischerBaseMinus, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
         Matrix.cons_val] at ha hb <;> split_ifs at ha hb <;>
       try (first
@@ -453,9 +453,9 @@ theorem fischerBaseVector_orth (n : ℕ) (t t' : Fin 4) (htt : t ≠ t') (a : Sp
       ∀ b ∈ fischerBaseVector n t', fieldForm a b = 0 := by
     intro t t' hlt a ha b hb
     have haH := fischerBaseVector_le_fieldHarm n t ha
-    fin_cases t <;> fin_cases t' <;> (try simp at hlt) <;>
+    fin_cases t <;> fin_cases t' <;> simp at hlt <;>
       simp only [fischerBaseVector, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk,
-        Matrix.cons_val] at ha hb <;> (try split_ifs at ha hb) <;>
+        Matrix.cons_val] at ha hb <;> split_ifs at ha hb <;>
       try (rw [(Submodule.mem_bot ℂ).mp hb]; simp)
     · obtain ⟨φ, hφ, rfl⟩ := hb
       rw [← fieldForm_massEPlus a hφ.1.1, (mem_kerEEF.mp ha).2.1]
@@ -1160,7 +1160,7 @@ theorem iSup_layerPieceFin_vectorF (k : ℕ) :
               refine ⟨massG h, ?_, ?_⟩
               · rw [fischerBaseVectorF_of_ne _ _ (by decide)]
                 exact massG_mem_kerEEF hh
-              · rw [pow_succ, Module.End.mul_apply]
+              · rw [pow_succ, mul_apply_eq_comp]
       · exact bot_le
     · refine le_iSup_of_le (t, j) (le_of_eq ?_)
       simp only [layerPieceFin, layerPiece]

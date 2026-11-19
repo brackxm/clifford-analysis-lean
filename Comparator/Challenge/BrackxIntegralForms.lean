@@ -6,10 +6,10 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.QuaternionKernelMorera
-public import CliffordAnalysis.FunctionTheory.QuaternionPainleve
-public import CliffordAnalysis.FunctionTheory.QuaternionPolyharmonicFlux
-public import CliffordAnalysis.FunctionTheory.QuaternionVolumePotentialHolder
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionKernelMorera
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionPainleve
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionPolyharmonicFlux
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionVolumePotentialHolder
 
 /-!
 # The comparator challenge: [BraMor]

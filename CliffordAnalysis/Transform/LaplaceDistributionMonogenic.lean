@@ -476,7 +476,7 @@ private theorem contDiffOn_one_of_axis_le (hT : IsTemperedFunctional T k C)
 /-- `(∂₀ + D)ₓ (α E) = 0` for a cut-off `α` vanishing at the origin and `E(t, ·)` monogenic for
 `t ≠ 0`. -/
 private theorem fderiv_cutoff_kernel_dirac {α : EuclideanPoint n → ℝ} {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     {E : EuclideanPoint n → ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
     (hGE : G = fun z => α z.2 • euclideanCliffordCoordinateEquiv n (E z.2 z.1))
     (hG : ContDiff ℝ ∞ G) (p : ℝ × EuclideanPoint n)
@@ -489,7 +489,7 @@ private theorem fderiv_cutoff_kernel_dirac {α : EuclideanPoint n → ℝ} {ρ :
     ((hG.differentiable (by simp)) (p, t)).hasFDerivAt.comp p
       (hasFDerivAt_prodMk_left (𝕜 := ℝ) p t)
   by_cases ht : t = 0
-  · have hαt : α t = 0 := hα0 t (by subst ht; simp [euclideanAbs, hρ.le])
+  · have hαt : α t = 0 := hα0 t (by subst ht; simp [euclideanNorm, euclideanNormSq, hρ.le])
     have hv : ∀ v, fderiv ℝ G (p, t) (v, 0) = 0 := fun v => by
       have h0 := hDt.fderiv
       rw [show (fun q => G (q, t)) = fun _ => 0 by subst hGE; simp [hαt],
@@ -560,17 +560,17 @@ theorem contDiff_cutoff_smul_kernel
     (hE : ContDiffOn ℝ ∞ (fun q : (ℝ × EuclideanPoint n) × EuclideanPoint n => E q.2 q.1)
       (univ ×ˢ {t | t ≠ 0}))
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0) :
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0) :
     ContDiff ℝ ∞ fun z : (ℝ × EuclideanPoint n) × EuclideanPoint n => α z.2 • E z.2 z.1 := by
   refine contDiff_iff_contDiffAt.2 fun z => ?_
   by_cases ht : z.2 = 0
   · refine (contDiffAt_const (c := (0 : EuclideanCliffordCoordinates n))).congr_of_eventuallyEq ?_
-    have hopen : IsOpen {w : (ℝ × EuclideanPoint n) × EuclideanPoint n | euclideanAbs w.2 < ρ} :=
-      isOpen_lt (continuous_euclideanAbs.comp continuous_snd) continuous_const
-    have hz : z ∈ {w : (ℝ × EuclideanPoint n) × EuclideanPoint n | euclideanAbs w.2 < ρ} := by
-      change euclideanAbs z.2 < ρ
+    have hopen : IsOpen {w : (ℝ × EuclideanPoint n) × EuclideanPoint n | euclideanNorm w.2 < ρ} :=
+      isOpen_lt (continuous_euclideanNorm.comp continuous_snd) continuous_const
+    have hz : z ∈ {w : (ℝ × EuclideanPoint n) × EuclideanPoint n | euclideanNorm w.2 < ρ} := by
+      change euclideanNorm z.2 < ρ
       rw [ht]
-      simpa [euclideanAbs] using hρ
+      simpa [euclideanNorm, euclideanNormSq] using hρ
     filter_upwards [hopen.mem_nhds hz] with w hw
     rw [hα0 w.2 (le_of_lt hw), zero_smul]
   · exact (hα.comp contDiff_snd).contDiffAt.smul
@@ -637,23 +637,23 @@ def cliffordLaplaceUpperKernel (α : EuclideanPoint n → ℝ) :
 /-- **`α E₂` is jointly smooth** in `(x, t)`: `E₂` is smooth off `t = 0` and `α` vanishes near
 `t = 0`. -/
 theorem contDiff_cliffordLaplaceUpperKernel {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α)
-    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0) :
+    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0) :
     ContDiff ℝ ∞ (cliffordLaplaceUpperKernel α) :=
   contDiff_cutoff_smul_kernel (E := fun t p => 𝔈 (cliffordExpUpper t p)) contDiffOn_cliffordExpUpper hα hρ hα0
 
 /-- **`∂₀ (α E₂) = −|t| α E₂`** as the derivative of the kernel along `((1, 0), 0)`. -/
 theorem fderiv_cliffordLaplaceUpperKernel_fst {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α)
-    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0) (q : ℝ × EuclideanPoint n)
+    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0) (q : ℝ × EuclideanPoint n)
     (t : EuclideanPoint n) :
     fderiv ℝ (cliffordLaplaceUpperKernel α) (q, t) (((1 : ℝ), (0 : EuclideanPoint n)), 0) =
-      α t • (-(euclideanAbs t) • 𝔈 (cliffordExpUpper t q)) :=
+      α t • (-(euclideanNorm t) • 𝔈 (cliffordExpUpper t q)) :=
   fderiv_cutoff_smul_kernel_fst (E := fun t p => 𝔈 (cliffordExpUpper t p))
     (contDiff_cliffordLaplaceUpperKernel hα hρ hα0) q t
     (hasDerivAt_cliffordExpUpper_fst t q.1 q.2)
 
 /-- **`∂ᵢ (α E₂) = α ∂ᵢ E₂`** as the derivative of the kernel along `((0, eᵢ), 0)`. -/
 theorem fderiv_cliffordLaplaceUpperKernel_update {α : EuclideanPoint n → ℝ}
-    (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (q : ℝ × EuclideanPoint n) (t : EuclideanPoint n) (i : Fin n) :
     fderiv ℝ (cliffordLaplaceUpperKernel α) (q, t) (((0 : ℝ), standardBasisVector i), 0) =
       α t • deriv (fun s => 𝔈 (cliffordExpUpper t (q.1, Function.update q.2 i s))) (q.2 i) :=
@@ -705,7 +705,7 @@ theorem exists_weight_factor_le {ρ : ℝ} (hρ : 0 < ρ) (N : ℕ) {p : ℝ × 
 and `y` within `x₀/2` of `x`; from the estimates of `∂₀ (α E₂)` and `α ∂ᵢ E₂`. -/
 theorem exists_weighted_norm_iteratedFDeriv_fderiv_cliffordLaplaceUpperKernel_le
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) (N : ℕ) {p : ℝ × EuclideanPoint n}
     (hp : 0 < p.1) :
     ∃ M, ∀ q : ℝ × EuclideanPoint n, dist q p < p.1 / 2 → ∀ o : Option (Fin n), ∀ j ≤ N,
@@ -723,7 +723,7 @@ theorem exists_weighted_norm_iteratedFDeriv_fderiv_cliffordLaplaceUpperKernel_le
   cases o with
   | none =>
     have hf : (fun t => fderiv ℝ (cliffordLaplaceUpperKernel α) (q, t) (ckAxisDirection none, 0)) =
-        fun t => α t • (-(euclideanAbs t) • 𝔈 (cliffordExpUpper t (q.1, q.2))) := by
+        fun t => α t • (-(euclideanNorm t) • 𝔈 (cliffordExpUpper t (q.1, q.2))) := by
       funext t
       exact fderiv_cliffordLaplaceUpperKernel_fst hα hρ hα0 q t
     rw [hf]
@@ -769,7 +769,7 @@ theorem hasFDerivAt_ckCoordinates_cliffordLaplaceUpperDist
     {T : (EuclideanPoint n → EuclideanCliffordCoordinates n) → EuclideanCliffordCoordinates n}
     {k : ℕ} {C : ℝ} (hT : IsTemperedFunctional T k C)
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) {p : ℝ × EuclideanPoint n}
     (hp : 0 < p.1) :
     ∃ L : (ℝ × EuclideanPoint n) →L[ℝ] EuclideanCliffordCoordinates n,
@@ -788,7 +788,7 @@ theorem contDiffOn_ckCoordinates_cliffordLaplaceUpperDist
     {T : (EuclideanPoint n → EuclideanCliffordCoordinates n) → EuclideanCliffordCoordinates n}
     {k : ℕ} {C : ℝ} (hT : IsTemperedFunctional T k C)
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) :
     ContDiffOn ℝ 1 (ckCoordinates (cliffordLaplaceUpperDist T α)) {p | 0 < p.1} :=
   contDiffOn_one_of_axis_le hT (contDiff_cliffordLaplaceUpperKernel hα hρ hα0)
@@ -803,7 +803,7 @@ theorem contDiffOn_ckCoordinates_cliffordLaplaceUpperDist
 /-- **`(∂₀ + D)ₓ (α E₂) = 0`**: the first `x`-derivatives of the kernel combine to `0` for every
 `t`; `E₂(t, ·)` is monogenic for `t ≠ 0` and `α(0) = 0`. -/
 theorem fderiv_cliffordLaplaceUpperKernel_dirac {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α)
-    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0) (p : ℝ × EuclideanPoint n)
+    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0) (p : ℝ × EuclideanPoint n)
     (t : EuclideanPoint n) :
     fderiv ℝ (cliffordLaplaceUpperKernel α) (p, t) (((1 : ℝ), (0 : EuclideanPoint n)), 0) +
       ∑ j, cliffordCoordinateMulι j
@@ -822,7 +822,7 @@ theorem smoothCKDirac_cliffordLaplaceUpperDist
       ContDiff ℝ ∞ w →
         T (fun t => cliffordCoordinateMulι j (w t)) = cliffordCoordinateMulι j (T w))
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) :
     ∀ p : ℝ × EuclideanPoint n, 0 < p.1 → smoothCKDirac (cliffordLaplaceUpperDist T α) p = 0 :=
   fun p hp => smoothCKDirac_eq_zero_of_kernel hT hmul
@@ -844,7 +844,7 @@ theorem smoothCKMonogenicOnNhd_cliffordLaplaceUpperDist
       ContDiff ℝ ∞ w →
         T (fun t => cliffordCoordinateMulι j (w t)) = cliffordCoordinateMulι j (T w))
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) :
     SmoothCKMonogenicOnNhd (cliffordLaplaceUpperDist T α) {p | 0 < p.1} := by
   have hD := smoothCKDirac_cliffordLaplaceUpperDist hT hmul hα hρ hα0 hαb
@@ -853,7 +853,7 @@ theorem smoothCKMonogenicOnNhd_cliffordLaplaceUpperDist
       funext q
       rw [ckCoordinates_cliffordLaplaceUpperDist]
       refine congrArg T (funext fun t => ?_)
-      have hαt : α t = 0 := hα0 t (by simp [euclideanAbs, hρ.le])
+      have hαt : α t = 0 := hα0 t (by simp [euclideanNorm, euclideanNormSq, hρ.le])
       simp [cliffordLaplaceUpperKernel, hαt]
     intro p hp
     exact ⟨by rw [hc]; exact contDiffAt_const, hD p hp⟩
@@ -866,9 +866,9 @@ theorem smoothCKMonogenicOnNhd_cliffordLaplaceUpperDist
 /-- **`∂₀ E₁ = |t| E₁`** in coordinates. -/
 theorem hasDerivAt_cliffordExpLower_fst (t : EuclideanPoint n) (x₀ : ℝ) (x : EuclideanPoint n) :
     HasDerivAt (fun y => 𝔈 (cliffordExpLower t (y, x)))
-      (euclideanAbs t • 𝔈 (cliffordExpLower t (x₀, x))) x₀ := by
+      (euclideanNorm t • 𝔈 (cliffordExpLower t (x₀, x))) x₀ := by
   simp only [cliffordExpLower_coord_eq, smul_smul]
-  have h := (((hasDerivAt_id x₀).neg).const_mul (euclideanAbs t)).neg.exp
+  have h := (((hasDerivAt_id x₀).neg).const_mul (euclideanNorm t)).neg.exp
   refine (h.smul_const (∑ S, cliffordExpCoeff t x S • cliffordExpLowerCoeffCoord S t)).congr_deriv
     ?_
   congr 1
@@ -881,25 +881,25 @@ theorem hasDerivAt_cliffordExpLower_fst (t : EuclideanPoint n) (x₀ : ℝ) (x :
 C (1 + |x₀|)^N (1 + |x₀|⁻¹)^{N + 1} (1 + ‖x‖)^{N n} e^{−ρ |x₀|}`. -/
 theorem exists_weighted_norm_iteratedFDeriv_cutoff_fst_cliffordExpLower_le
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) (N : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ x₀ : ℝ, x₀ < 0 → ∀ x : EuclideanPoint n, ∀ i ≤ N, ∀ t : EuclideanPoint n,
       (1 + ‖t‖) ^ N * ‖iteratedFDeriv ℝ i
-        (fun t => α t • (euclideanAbs t • 𝔈 (cliffordExpLower t (x₀, x)))) t‖ ≤
+        (fun t => α t • (euclideanNorm t • 𝔈 (cliffordExpLower t (x₀, x)))) t‖ ≤
         C * (1 + |x₀|) ^ N * (1 + |x₀|⁻¹) ^ (N + 1) * (1 + ‖x‖) ^ (N * n) *
           Real.exp (-(ρ * |x₀|)) := by
   have hb : ∀ S : Finset (Fin n), ContDiffOn ℝ ∞
-      (fun t => euclideanAbs t • cliffordExpLowerCoeffCoord S t) {t | t ≠ 0} := fun S =>
-    contDiffOn_euclideanAbs.smul (contDiffOn_cliffordExpLowerCoeffCoord S)
+      (fun t => euclideanNorm t • cliffordExpLowerCoeffCoord S t) {t | t ≠ 0} := fun S =>
+    contDiffOn_euclideanNorm.smul (contDiffOn_cliffordExpLowerCoeffCoord S)
   obtain ⟨C, hC0, hC⟩ := exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff_growth hα hρ
-    hα0 hαb (b := fun S t => euclideanAbs t • cliffordExpLowerCoeffCoord S t) hb
-    (fun S j => exists_norm_iteratedFDerivWithin_euclideanAbs_smul_le
+    hα0 hαb (b := fun S t => euclideanNorm t • cliffordExpLowerCoeffCoord S t) hb
+    (fun S j => exists_norm_iteratedFDerivWithin_euclideanNorm_smul_le
       (contDiffOn_cliffordExpLowerCoeffCoord S) hρ
       (fun j => exists_norm_iteratedFDerivWithin_cliffordExpLowerCoeffCoord_le S j hρ) j) N
   refine ⟨C, hC0, fun x₀ hx₀ x i hi t => ?_⟩
-  have hf : (fun t => α t • (euclideanAbs t • 𝔈 (cliffordExpLower t (x₀, x)))) =
-      fun t => α t • (Real.exp (-(euclideanAbs t * |x₀|)) •
-        ∑ S, cliffordExpCoeff t x S • (euclideanAbs t • cliffordExpLowerCoeffCoord S t)) := by
+  have hf : (fun t => α t • (euclideanNorm t • 𝔈 (cliffordExpLower t (x₀, x)))) =
+      fun t => α t • (Real.exp (-(euclideanNorm t * |x₀|)) •
+        ∑ S, cliffordExpCoeff t x S • (euclideanNorm t • cliffordExpLowerCoeffCoord S t)) := by
     funext t
     rw [cliffordExpLower_coord_eq, abs_of_neg hx₀]
     simp only [Finset.smul_sum]
@@ -913,7 +913,7 @@ the sign `+` when `i ∈ S △ {i}`. -/
 theorem hasDerivAt_cliffordExpLower_update (t : EuclideanPoint n) (x₀ : ℝ)
     (x : EuclideanPoint n) (i : Fin n) :
     HasDerivAt (fun s => 𝔈 (cliffordExpLower t (x₀, Function.update x i s)))
-      (Real.exp (-(euclideanAbs t * -x₀)) • ∑ S, cliffordExpCoeff t x S •
+      (Real.exp (-(euclideanNorm t * -x₀)) • ∑ S, cliffordExpCoeff t x S •
         (((if i ∈ symmDiff S {i} then 1 else -1) * t i) •
           cliffordExpLowerCoeffCoord (symmDiff S {i}) t)) (x i) := by
   simp only [cliffordExpLower_coord_eq]
@@ -922,7 +922,7 @@ theorem hasDerivAt_cliffordExpLower_update (t : EuclideanPoint n) (x₀ : ℝ)
       (∑ S, ((if i ∈ S then 1 else -1) * t i * cliffordExpCoeff t x (symmDiff S {i})) •
         cliffordExpLowerCoeffCoord S t) (x i) :=
     HasDerivAt.fun_sum fun S _ => (hasDerivAt_cliffordExpCoeff_update t x S i).smul_const _
-  refine (h.const_smul (Real.exp (-(euclideanAbs t * -x₀)))).congr_deriv ?_
+  refine (h.const_smul (Real.exp (-(euclideanNorm t * -x₀)))).congr_deriv ?_
   congr 1
   refine Fintype.sum_bijective (fun S => symmDiff S {i}) (symmDiff_left_involutive {i}).bijective
     _ _ fun S => ?_
@@ -935,7 +935,7 @@ theorem hasDerivAt_cliffordExpLower_update (t : EuclideanPoint n) (x₀ : ℝ)
 C (1 + |x₀|)^N (1 + |x₀|⁻¹)^{N + 1} (1 + ‖x‖)^{N n} e^{−ρ |x₀|}`. -/
 theorem exists_weighted_norm_iteratedFDeriv_cutoff_update_cliffordExpLower_le
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) (i : Fin n) (N : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ x₀ : ℝ, x₀ < 0 → ∀ x : EuclideanPoint n, ∀ j ≤ N, ∀ t : EuclideanPoint n,
       (1 + ‖t‖) ^ N * ‖iteratedFDeriv ℝ j (fun t => α t •
@@ -949,9 +949,9 @@ theorem exists_weighted_norm_iteratedFDeriv_cutoff_update_cliffordExpLower_le
       (fun t => (σ S * t i) • cliffordExpLowerCoeffCoord (symmDiff S {i}) t) {t | t ≠ 0} :=
     fun S => (contDiffOn_const.mul hgi).smul (contDiffOn_cliffordExpLowerCoeffCoord _)
   have hgrowth : ∀ (S : Finset (Fin n)) (j : ℕ), ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n,
-      ρ ≤ euclideanAbs t → ‖iteratedFDerivWithin ℝ j
+      ρ ≤ euclideanNorm t → ‖iteratedFDerivWithin ℝ j
         (fun t => (σ S * t i) • cliffordExpLowerCoeffCoord (symmDiff S {i}) t) {t | t ≠ 0} t‖ ≤
-        B * (1 + euclideanAbs t) := fun S j =>
+        B * (1 + euclideanNorm t) := fun S j =>
     exists_norm_iteratedFDerivWithin_smul_le_of_homogeneous_one
       (contDiffOn_const.mul hgi)
       (fun c _ t => by simp only [Pi.smul_apply, smul_eq_mul, zpow_one]; ring)
@@ -960,7 +960,7 @@ theorem exists_weighted_norm_iteratedFDeriv_cutoff_update_cliffordExpLower_le
         rw [abs_mul, hσ, one_mul]
         calc |t i| = ‖t i‖ := (Real.norm_eq_abs _).symm
           _ ≤ ‖t‖ := norm_le_pi_norm t i
-          _ ≤ euclideanAbs t := (pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg _)).2 fun s => by
+          _ ≤ euclideanNorm t := (pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg _)).2 fun s => by
               rw [Real.norm_eq_abs, ← Real.sqrt_sq_eq_abs]
               exact Real.sqrt_le_sqrt (Finset.single_le_sum (f := fun s => t s ^ 2)
                 (fun _ _ => sq_nonneg _) (Finset.mem_univ s)))
@@ -972,7 +972,7 @@ theorem exists_weighted_norm_iteratedFDeriv_cutoff_update_cliffordExpLower_le
   refine ⟨C, hC0, fun x₀ hx₀ x j hj t => ?_⟩
   have hf : (fun t => α t •
       deriv (fun s => 𝔈 (cliffordExpLower t (x₀, Function.update x i s))) (x i)) =
-      fun t => α t • (Real.exp (-(euclideanAbs t * |x₀|)) •
+      fun t => α t • (Real.exp (-(euclideanNorm t * |x₀|)) •
         ∑ S, cliffordExpCoeff t x S •
           ((σ S * t i) • cliffordExpLowerCoeffCoord (symmDiff S {i}) t)) := by
     funext t
@@ -990,23 +990,23 @@ def cliffordLaplaceLowerKernel (α : EuclideanPoint n → ℝ) :
 /-- **`α E₁` is jointly smooth** in `(x, t)`: `E₁` is smooth off `t = 0` and `α` vanishes near
 `t = 0`. -/
 theorem contDiff_cliffordLaplaceLowerKernel {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α)
-    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0) :
+    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0) :
     ContDiff ℝ ∞ (cliffordLaplaceLowerKernel α) :=
   contDiff_cutoff_smul_kernel (E := fun t p => 𝔈 (cliffordExpLower t p)) contDiffOn_cliffordExpLower hα hρ hα0
 
 /-- **`∂₀ (α E₁) = |t| α E₁`** as the derivative of the kernel along `((1, 0), 0)`. -/
 theorem fderiv_cliffordLaplaceLowerKernel_fst {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α)
-    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0) (q : ℝ × EuclideanPoint n)
+    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0) (q : ℝ × EuclideanPoint n)
     (t : EuclideanPoint n) :
     fderiv ℝ (cliffordLaplaceLowerKernel α) (q, t) (((1 : ℝ), (0 : EuclideanPoint n)), 0) =
-      α t • (euclideanAbs t • 𝔈 (cliffordExpLower t q)) :=
+      α t • (euclideanNorm t • 𝔈 (cliffordExpLower t q)) :=
   fderiv_cutoff_smul_kernel_fst (E := fun t p => 𝔈 (cliffordExpLower t p))
     (contDiff_cliffordLaplaceLowerKernel hα hρ hα0) q t
     (hasDerivAt_cliffordExpLower_fst t q.1 q.2)
 
 /-- **`∂ᵢ (α E₁) = α ∂ᵢ E₁`** as the derivative of the kernel along `((0, eᵢ), 0)`. -/
 theorem fderiv_cliffordLaplaceLowerKernel_update {α : EuclideanPoint n → ℝ}
-    (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (q : ℝ × EuclideanPoint n) (t : EuclideanPoint n) (i : Fin n) :
     fderiv ℝ (cliffordLaplaceLowerKernel α) (q, t) (((0 : ℝ), standardBasisVector i), 0) =
       α t • deriv (fun s => 𝔈 (cliffordExpLower t (q.1, Function.update q.2 i s))) (q.2 i) :=
@@ -1040,7 +1040,7 @@ theorem exists_weight_factor_le_of_neg {ρ : ℝ} (hρ : 0 < ρ) (N : ℕ) {p : 
 and `y` within `|x₀|/2` of `x`; from the estimates of `∂₀ (α E₁)` and `α ∂ᵢ E₁`. -/
 theorem exists_weighted_norm_iteratedFDeriv_fderiv_cliffordLaplaceLowerKernel_le
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) (N : ℕ) {p : ℝ × EuclideanPoint n}
     (hp : p.1 < 0) :
     ∃ M, ∀ q : ℝ × EuclideanPoint n, dist q p < -p.1 / 2 → ∀ o : Option (Fin n), ∀ j ≤ N,
@@ -1058,7 +1058,7 @@ theorem exists_weighted_norm_iteratedFDeriv_fderiv_cliffordLaplaceLowerKernel_le
   cases o with
   | none =>
     have hf : (fun t => fderiv ℝ (cliffordLaplaceLowerKernel α) (q, t) (ckAxisDirection none, 0)) =
-        fun t => α t • (euclideanAbs t • 𝔈 (cliffordExpLower t (q.1, q.2))) := by
+        fun t => α t • (euclideanNorm t • 𝔈 (cliffordExpLower t (q.1, q.2))) := by
       funext t
       exact fderiv_cliffordLaplaceLowerKernel_fst hα hρ hα0 q t
     rw [hf]
@@ -1104,7 +1104,7 @@ theorem hasFDerivAt_ckCoordinates_cliffordLaplaceLowerDist
     {T : (EuclideanPoint n → EuclideanCliffordCoordinates n) → EuclideanCliffordCoordinates n}
     {k : ℕ} {C : ℝ} (hT : IsTemperedFunctional T k C)
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) {p : ℝ × EuclideanPoint n}
     (hp : p.1 < 0) :
     ∃ L : (ℝ × EuclideanPoint n) →L[ℝ] EuclideanCliffordCoordinates n,
@@ -1123,7 +1123,7 @@ theorem contDiffOn_ckCoordinates_cliffordLaplaceLowerDist
     {T : (EuclideanPoint n → EuclideanCliffordCoordinates n) → EuclideanCliffordCoordinates n}
     {k : ℕ} {C : ℝ} (hT : IsTemperedFunctional T k C)
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) :
     ContDiffOn ℝ 1 (ckCoordinates (cliffordLaplaceLowerDist T α)) {p | p.1 < 0} :=
   contDiffOn_one_of_axis_le hT (contDiff_cliffordLaplaceLowerKernel hα hρ hα0)
@@ -1138,7 +1138,7 @@ theorem contDiffOn_ckCoordinates_cliffordLaplaceLowerDist
 /-- **`(∂₀ + D)ₓ (α E₁) = 0`**: the first `x`-derivatives of the kernel combine to `0` for every
 `t`; `E₁(t, ·)` is monogenic for `t ≠ 0` and `α(0) = 0`. -/
 theorem fderiv_cliffordLaplaceLowerKernel_dirac {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α)
-    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0) (p : ℝ × EuclideanPoint n)
+    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0) (p : ℝ × EuclideanPoint n)
     (t : EuclideanPoint n) :
     fderiv ℝ (cliffordLaplaceLowerKernel α) (p, t) (((1 : ℝ), (0 : EuclideanPoint n)), 0) +
       ∑ j, cliffordCoordinateMulι j
@@ -1157,7 +1157,7 @@ theorem smoothCKDirac_cliffordLaplaceLowerDist
       ContDiff ℝ ∞ w →
         T (fun t => cliffordCoordinateMulι j (w t)) = cliffordCoordinateMulι j (T w))
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) :
     ∀ p : ℝ × EuclideanPoint n, p.1 < 0 → smoothCKDirac (cliffordLaplaceLowerDist T α) p = 0 :=
   fun p hp => smoothCKDirac_eq_zero_of_kernel hT hmul
@@ -1179,7 +1179,7 @@ theorem smoothCKMonogenicOnNhd_cliffordLaplaceLowerDist
       ContDiff ℝ ∞ w →
         T (fun t => cliffordCoordinateMulι j (w t)) = cliffordCoordinateMulι j (T w))
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) :
     SmoothCKMonogenicOnNhd (cliffordLaplaceLowerDist T α) {p | p.1 < 0} := by
   have hD := smoothCKDirac_cliffordLaplaceLowerDist hT hmul hα hρ hα0 hαb
@@ -1188,7 +1188,7 @@ theorem smoothCKMonogenicOnNhd_cliffordLaplaceLowerDist
       funext q
       rw [ckCoordinates_cliffordLaplaceLowerDist]
       refine congrArg T (funext fun t => ?_)
-      have hαt : α t = 0 := hα0 t (by simp [euclideanAbs, hρ.le])
+      have hαt : α t = 0 := hα0 t (by simp [euclideanNorm, euclideanNormSq, hρ.le])
       simp [cliffordLaplaceLowerKernel, hαt]
     intro p hp
     exact ⟨by rw [hc]; exact contDiffAt_const, hD p hp⟩

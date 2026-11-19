@@ -54,7 +54,7 @@ variable {n : ℕ}
 /-- One side at a time: for `A`, `B` open and disjoint, `U` open and connected with
 `U ∖ S ⊆ A ∪ B` for the sphere `S = {|x − c| = r}`, a function monogenic on `U` vanishing on
 `U ∩ S` vanishes on `U ∩ A` as soon as `U` meets `B`. -/
-theorem eqOn_zero_of_eqOn_zero_sphere_aux (hn : 2 ≤ n + 1)
+theorem eqOn_zero_of_eqOn_zero_sphere_one_side (hn : 2 ≤ n + 1)
     {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
     {U A B : Set (EuclideanPoint (n + 1))} (hU : IsOpen U) (hUc : IsPreconnected U)
     (hA : IsOpen A) (hB : IsOpen B) (hAB : Disjoint A B) {c : EuclideanPoint (n + 1)} {r : ℝ}
@@ -114,6 +114,9 @@ theorem eqOn_zero_of_eqOn_zero_sphere_aux (hn : 2 ≤ n + 1)
   rw [hg] at h
   simpa [hxA] using h
 
+@[deprecated (since := "2026-11-18")] alias eqOn_zero_of_eqOn_zero_sphere_aux :=
+  eqOn_zero_of_eqOn_zero_sphere_one_side
+
 /-- **A monogenic function vanishing on a sphere vanishes** [BDS82, 28.4, p. 216], `n + 1 ≥ 2`:
 for `U` open and connected, containing points `p` inside and `q` outside the sphere
 `|x − c| = r`, a function monogenic on `U` and zero on `U ∩ {|x − c| = r}` is zero on `U`. -/
@@ -138,9 +141,9 @@ theorem eqOn_zero_of_eqOn_zero_sphere (hn : 2 ≤ n + 1)
   have hcover : ∀ x ∈ U, euclideanNormSq (x - c) ≠ r ^ 2 →
       x ∈ {x : EuclideanPoint (n + 1) | euclideanNormSq (x - c) < r ^ 2} ∪
         {x | r ^ 2 < euclideanNormSq (x - c)} := fun x _ hx => lt_or_gt_of_ne hx
-  have hin := eqOn_zero_of_eqOn_zero_sphere_aux hn hU hUc hI hO hIO hr hcover
+  have hin := eqOn_zero_of_eqOn_zero_sphere_one_side hn hU hUc hI hO hIO hr hcover
     (fun x _ hx h => (ne_of_lt h) hx) hf h0 hqU hq
-  have hout := eqOn_zero_of_eqOn_zero_sphere_aux hn hU hUc hO hI hIO.symm hr
+  have hout := eqOn_zero_of_eqOn_zero_sphere_one_side hn hU hUc hO hI hIO.symm hr
     (fun x hxU hx => (hcover x hxU hx).symm) (fun x _ hx h => (ne_of_lt h) hx.symm) hf h0 hpU hp
   intro x hx
   rcases eq_or_ne (euclideanNormSq (x - c)) (r ^ 2) with hxS | hxS

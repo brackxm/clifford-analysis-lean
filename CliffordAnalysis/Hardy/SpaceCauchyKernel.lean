@@ -140,7 +140,7 @@ def spaceCauchyKernel (q : ℝ × EuclideanPoint 2) : SigCliffordAlgebra 3 0 :=
 theorem spaceCauchyKernel_eq (q : ℝ × EuclideanPoint 2) :
     spaceCauchyKernel q = spaceEven (cauchyKernelE 2 q) := by
   rw [spaceCauchyKernel, planeToSpace_planeVec, cauchyKernelE, ckCauchyKernel_eq_smul_conj,
-    ckParavectorConj, ckSqNorm, map_smul, map_smul, map_sub, AlgHom.commutes, spaceEven_ι',
+    ckParavectorConj, ckNormSq, map_smul, map_smul, map_sub, AlgHom.commutes, spaceEven_ι',
     sphereMeasure_real_univ_three, ← sq_euclideanNorm, smul_smul, Algebra.algebraMap_eq_smul_one,
     sub_neg_eq_add, add_comm (q.1 • (1 : SigCliffordAlgebra 3 0))]
   norm_num
@@ -154,7 +154,7 @@ def spaceHilbertKernel (x : EuclideanPoint 2) : SigCliffordAlgebra 3 0 :=
 theorem spaceHilbertKernel_eq (x : EuclideanPoint 2) :
     spaceHilbertKernel x = spaceEven (hilbertKernel 2 x) := by
   rw [spaceHilbertKernel, planeToSpace_planeVec, hilbertKernel, ckCauchyKernel_eq_smul_conj,
-    ckParavectorConj, ckSqNorm, map_smul, map_smul, map_sub, AlgHom.commutes, spaceEven_ι',
+    ckParavectorConj, ckNormSq, map_smul, map_smul, map_sub, AlgHom.commutes, spaceEven_ι',
     sphereMeasure_real_univ_three, ← sq_euclideanNorm, smul_smul, map_zero, zero_sub, neg_neg]
   congr 1
   have : (π : ℝ) ≠ 0 := pi_ne_zero
@@ -331,7 +331,8 @@ theorem tendsto_spaceCauchyKernel_pairing {φ : EuclideanPoint 2 → ℝ} (hφ :
       exact integrableOn_lt_euclideanNorm (hφ.continuous.continuousOn.smul (ContinuousOn.const_smul (M := ℝ)
         (continuousOn_ckCauchyKernel.comp (f := fun x : EuclideanPoint 2 => ((0 : ℝ), x))
           (continuous_const.prodMk continuous_id).continuousOn
-          fun x (hx : x ≠ 0) h => hx (congrArg Prod.snd h)) _))
+          fun x (hx : x ∈ {x : EuclideanPoint 2 | x ≠ 0}) =>
+            show ((0 : ℝ), x) ≠ 0 from fun h => hx (congrArg Prod.snd h)) _))
         hcs.smul_right hε
     simp only [Function.comp_apply]
     rw [← Λ.integral_comp_comm hint]
@@ -523,8 +524,8 @@ theorem spaceCauchyRiemann_mapCLM (T : CKDistribution 2) :
 `D_x c = δ` in `ℝ³`. -/
 theorem spaceCauchyRiemann_spaceCauchyKernel :
     spaceCauchyRiemann (Distribution.ofFun (euclideanOpens 3)
-      (fun x => spaceCoord (spaceCauchyKernel ((ckVectorPoint 2).symm x))) volume ⊤) = spaceDelta := by
-  have hpt : ∀ x, spaceCoord (spaceCauchyKernel ((ckVectorPoint 2).symm x)) =
+      (fun x => spaceCoord (spaceCauchyKernel (ckPointEquiv 2 x))) volume ⊤) = spaceDelta := by
+  have hpt : ∀ x, spaceCoord (spaceCauchyKernel (ckPointEquiv 2 x)) =
       spaceEvenCoord (𝔈 2 (ckFundamentalSolution 2 x)) := fun x => by
     rw [spaceEvenCoord_apply, spaceCauchyKernel_eq, ckFundamentalSolution, ckCauchyKernelPoint,
       cauchyKernelE]
@@ -533,7 +534,7 @@ theorem spaceCauchyRiemann_spaceCauchyKernel :
     exact spaceEvenCoord.locallyIntegrableOn_comp
       (locallyIntegrable_ckFundamentalSolution.locallyIntegrableOn _)
   have hof : Distribution.ofFun (euclideanOpens 3)
-      (fun x => spaceCoord (spaceCauchyKernel ((ckVectorPoint 2).symm x))) volume ⊤ =
+      (fun x => spaceCoord (spaceCauchyKernel (ckPointEquiv 2 x))) volume ⊤ =
       Distribution.mapCLM spaceEvenCoord (ckOfFun (ckFundamentalSolution 2)) := by
     ext φ : 1
     simp only [hpt]

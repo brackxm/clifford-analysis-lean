@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.SphericalMonogenicConvolution
-public import ClassicalAnalysis.HomogeneousLocalIntegrability
+public import ClassicalAnalysis.DistributionTheory.HomogeneousLocalIntegrability
 
 /-!
 # The generalized Hilbert kernels as Dirac derivatives

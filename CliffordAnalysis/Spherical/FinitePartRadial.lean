@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.FinitePart
+public import ClassicalAnalysis.DistributionTheory.FinitePart
 public import CliffordAnalysis.Spherical.SphereIntegralRadialTaylor
 
 /-!
@@ -28,7 +28,7 @@ support:
   `hasCompactSupport_sphereIntegralRadial`, `hasCompactSupport_sphereIntegralRadialCoord` — the
   means are test functions on the real line;
 * `radialFinitePart`, `radialFinitePartCoord` — `T_s` and the coordinates of `U_s`, the finite part
-  `Fp r₊^{s+m−1}` (`ClassicalAnalysis/FinitePart.lean`) applied to the means;
+  `Fp r₊^{s+m−1}` (`ClassicalAnalysis/DistributionTheory/FinitePart.lean`) applied to the means;
 * `radialFinitePart_eq_integral`, `radialFinitePartCoord_eq_integral` — **for `s > −m` they are the
   locally integrable functions** `|x|^s` and `ω|x|^s`: `⟨T_s, φ⟩ = ∫ |y|^s φ(y) dy` and
   `⟨U_s, φ⟩_i = ∫ (yᵢ/|y|) |y|^s φ(y) dy`, by polar integration [BDKS05, §4];
@@ -36,7 +36,7 @@ support:
   higher-dimensional signum;
 * `ofReal_finitePart_eq_halfLinePowerCont` — **the finite part is the analytic continuation**: in
   every strip `Fp x₊^μ` is the continuation `F_N(μ + 1)` of `μ ↦ ∫₀^∞ x^μ φ` of
-  `ClassicalAnalysis/HalfLinePowerResidues.lean` [DSS92, III.5.2], the two subtractions differing by
+  `ClassicalAnalysis/DistributionTheory/HalfLinePowerResidues.lean` [DSS92, III.5.2], the two subtractions differing by
   `∑_{k≤N} φ^{(k)}(0)/k! · 1/(μ + 1 + k)`;
 * `ofReal_radialFinitePart_eq_radialPowerCont` — so `T_s` is, in every strip, the continuation of
   `⟨ρ^s, φ⟩` of `Spherical/RadialPowerResidues.lean`.
@@ -78,7 +78,7 @@ theorem finitePartIndex_of_lt {μ : ℝ} (h : -1 < μ) : finitePartIndex μ = 0 
 
 /-- **The finite part is the continuation of `∫₀^∞ x^μ g`** [BDKS05, §1; DSS92, III.5.2]: for
 `−N − 1 < μ < −N` (or `N = 0`, `μ > −1`), `Fp x₊^μ` applied to `g` is `F_N(μ + 1)`, the
-continuation `mellin R_N + ∑_{k≤N} c_k/(s + k)` of `ClassicalAnalysis/HalfLinePowerResidues.lean`. The
+continuation `mellin R_N + ∑_{k≤N} c_k/(s + k)` of `ClassicalAnalysis/DistributionTheory/HalfLinePowerResidues.lean`. The
 finite part subtracts `∑_{k<N} c_k xᵏ` on `(0, ∞)`, the continuation `∑_{k≤N} c_k xᵏ` on `(0, 1]`;
 the difference integrates to `c_N/(μ + N + 1) + ∑_{k<N} c_k/(μ + k + 1)`. -/
 theorem ofReal_finitePart_eq_halfLinePowerCont {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g)

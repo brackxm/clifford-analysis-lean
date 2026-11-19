@@ -5,8 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.CKBiregularBounded
-public import CliffordAnalysis.FunctionTheory.CKBiregularHartogs
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularBounded
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularHartogs
 
 /-!
 # [BPdom]: Domains of biregularity in Clifford analysis
@@ -27,7 +27,7 @@ Where the formal statement departs from the paper:
   space;
 * in Remark 3.2 `A = Cl_{0,n}`, `n ≥ 1`, and `D` is the CK operator on `ℝ^{n+1}`;
 * Proposition 2.6 (i) and Remark 3.6 need the joint continuity of biregular functions, which the
-  Hartogs theorem ([BP84, Theorem 2.4], `FunctionTheory/CKBiregularHartogs.lean`) gives; Remark 3.6
+  Hartogs theorem ([BP84, Theorem 2.4], `FunctionTheory/CK/CKBiregularHartogs.lean`) gives; Remark 3.6
   is stated with `n ≥ 1`;
 * not stated: Proposition 2.6 (ii), the boundedness of `K̂(F)`, which rests on the paper's standing
   condition that `F` contain the hypercomplex variables `ξᵢ`, `ηⱼ` (p. 5), not part of

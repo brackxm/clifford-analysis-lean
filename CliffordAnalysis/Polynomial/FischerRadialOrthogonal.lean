@@ -24,7 +24,7 @@ It is the scalar argument of `Scalar/FischerOrthogonal.lean`, run directly on th
 identity `Δ(|x|^{2(m+1)} K) = |x|^{2(m+1)} ΔK + 2(m+1)(2k+n+2m) |x|^{2m} K`
 (`polynomialLaplacian_radiusPower_succ_of_homogeneous`): for `K` harmonic the first term dies,
 so `Δ(|x|^{2(m+1)} K)` is a natural multiple of `|x|^{2m} K`.  With `⟨|x|² f, g⟩ = ⟨f, Δ g⟩`
-(`cliffordFischerInner_polynomialRadiusSquared`), induction on the smaller exponent gives
+(`cliffordFischerInner_polynomialRadiusSq`), induction on the smaller exponent gives
 `⟨|x|^{2i} H, |x|^{2j} K⟩ = 0` for `i ≠ j` and `H, K` homogeneous harmonic.
 
 ## Scope
@@ -104,12 +104,12 @@ theorem cliffordFischerInner_polynomialRadiusPower_eq_zero_of_lt
       intro t ht
       obtain ⟨m, rfl⟩ : ∃ m, t = m + 1 := ⟨t - 1, by omega⟩
       rw [polynomialRadiusPower_zero, polynomialRadiusPower_succ, ← cliffordFischerInner_conj,
-        cliffordFischerInner_polynomialRadiusSquared_eq_zero_of_harmonic hH, map_zero]
+        cliffordFischerInner_polynomialRadiusSq_eq_zero_of_harmonic hH, map_zero]
   | succ s ih =>
       intro t ht
       obtain ⟨m, rfl⟩ : ∃ m, t = m + 1 := ⟨t - 1, by omega⟩
       obtain ⟨c, hc⟩ := exists_polynomialLaplacian_polynomialRadiusPower_succ hK hKh m
-      rw [polynomialRadiusPower_succ, cliffordFischerInner_polynomialRadiusSquared, hc,
+      rw [polynomialRadiusPower_succ, cliffordFischerInner_polynomialRadiusSq, hc,
         cliffordFischerInner_nsmul_right, ih m (by omega), smul_zero]
 
 /-- **The radial-harmonic pieces are pairwise orthogonal** for the Clifford-valued Fischer

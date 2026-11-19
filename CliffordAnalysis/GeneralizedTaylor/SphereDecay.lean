@@ -21,7 +21,7 @@ argument of [BDS82, 28.9 (ii′), p. 221] on the spheres `{(ρω, y)}`).
   is `−k` on `r^{2i} P` and `k + a − 1` on `r^{2i} x P`, `P ∈ M⁺(k)`.
 * `sliceGamma`, `sliceGamma_sliceRealize` — `Γ_x g = −½ ∑_{i,j} eᵢ e_j L_{ij} g` on functions of
   `x`; on a polynomial of the slice it is the polynomial `Γ_x = −x ∂_x − E_x`.
-* `coordPairing_coordMulLeft_two`, `integral_coordPairing_sliceGamma` — **`Γ_x` is symmetric**:
+* `coordPairing_cliffordCoordMulLeft_two`, `integral_coordPairing_sliceGamma` — **`Γ_x` is symmetric**:
   `∫ [(Γ_x v)‾ w] dσ = ∫ [v̄ Γ_x w] dσ` for `v`, `w` of class `C¹` near the sphere.
 * `sliceCasimir`, `integral_coordPairing_sliceCasimir_iterate`,
   `sliceCasimir_iterate_sliceRealize` — the same for the powers of `Γ_x (Γ_x − (a − 1))`.
@@ -53,7 +53,7 @@ variable {a b : ℕ}
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv (a + b)
 
-local notation "𝔐" l => coordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
+local notation "𝔐" l => cliffordCoordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
 
 /-! ## `Γ_x (Γ_x − (a − 1))` on `T_k` -/
 
@@ -107,10 +107,10 @@ theorem xCasimir_of_isXDegree (ha : 0 < a) (hb : 0 < b) {k : ℕ} {Q : CliffordP
 
 /-! ## `Γ_x` on functions of `x`, `y` fixed -/
 
-theorem coordMulLeft_generator_generator (i j : Fin a) (v : EuclideanCliffordCoordinates (a + b)) :
+theorem cliffordCoordMulLeft_generator_generator (i j : Fin a) (v : EuclideanCliffordCoordinates (a + b)) :
     (𝔐 j) ((𝔐 i) v) = -(𝔐 i) ((𝔐 j) v) - (if i = j then (2 : ℝ) • v else 0) := by
   obtain ⟨p, rfl⟩ := (euclideanCliffordCoordinateEquiv (a + b)).surjective v
-  simp only [coordMulLeft_apply]
+  simp only [cliffordCoordMulLeft_apply]
   by_cases hij : i = j
   · subst hij
     simp only [↓reduceIte, ← mul_assoc, euclideanCliffordGenerator_sq]
@@ -124,6 +124,9 @@ theorem coordMulLeft_generator_generator (i j : Fin a) (v : EuclideanCliffordCoo
     rw [← mul_assoc, ← mul_assoc, ← neg_mul]
     congr 1
     exact eq_neg_of_add_eq_zero_right h
+
+@[deprecated (since := "2026-11-18")] alias coordMulLeft_generator_generator :=
+  cliffordCoordMulLeft_generator_generator
 
 /-- **The spherical Dirac operator `Γ_x` on functions of `x`**:
 `Γ_x g = −½ ∑_{i,j} eᵢ e_j L_{ij} g`, `L_{ij} = xᵢ ∂_j − x_j ∂ᵢ` ([DSS92, II.1.12.1, eq. (1.39)(iv),
@@ -152,7 +155,7 @@ theorem sliceGamma_sliceRealize (Q : CliffordPolynomial (a + b)) (y : EuclideanP
       -(∑ i : Fin a, ∑ j : Fin a, x i • (𝔐 i) ((𝔐 j) (D j))) -
         (2 : ℝ) • ∑ i : Fin a, x i • D i := by
     rw [Finset.sum_comm, Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
-      congrArg (fun v => x i • v) (coordMulLeft_generator_generator i j (D j))]
+      congrArg (fun v => x i • v) (cliffordCoordMulLeft_generator_generator i j (D j))]
     simp only [smul_sub, smul_neg, Finset.sum_sub_distrib, Finset.sum_neg_distrib, smul_ite,
       smul_zero, Finset.sum_ite_eq, Finset.mem_univ, ↓reduceIte, Finset.smul_sum, smul_smul,
       mul_comm]
@@ -167,10 +170,13 @@ theorem angularField_swap (i j : Fin a) (x : EuclideanSpace ℝ (Fin a)) :
   simp only [angularField]; abel
 
 /-- `eᵢ e_j` is adjoint to `e_j eᵢ` for the pairing `[p̄ q]`. -/
-theorem coordPairing_coordMulLeft_two (i j : Fin a) (p q : EuclideanCliffordCoordinates (a + b)) :
+theorem coordPairing_cliffordCoordMulLeft_two (i j : Fin a) (p q : EuclideanCliffordCoordinates (a + b)) :
     coordPairing a b ((𝔐 i) ((𝔐 j) p)) q = coordPairing a b p ((𝔐 j) ((𝔐 i) q)) := by
   rw [← neg_neg (coordPairing a b ((𝔐 i) ((𝔐 j) p)) q),
-    ← coordPairing_coordMulLeft_generator, ← coordPairing_coordMulLeft_generator]
+    ← coordPairing_cliffordCoordMulLeft_generator, ← coordPairing_cliffordCoordMulLeft_generator]
+
+@[deprecated (since := "2026-11-18")] alias coordPairing_coordMulLeft_two :=
+  coordPairing_cliffordCoordMulLeft_two
 
 theorem contDiffOn_sliceGamma {U : Set (EuclideanSpace ℝ (Fin a))} (hU : IsOpen U)
     {g : EuclideanSpace ℝ (Fin a) → EuclideanCliffordCoordinates (a + b)}
@@ -225,7 +231,7 @@ theorem integral_coordPairing_sliceGamma {U : Set (EuclideanSpace ℝ (Fin a))} 
       -((1 : ℝ) / 2) • ∑ i : Fin a, ∑ j : Fin a, fderiv ℝ (h i j) x (angularField i j x) :=
     fun x hx => by
       simp only [hderiv _ _ x hx, sliceGamma, map_smul, map_sum, smul_apply, sum_apply,
-        coordPairing_coordMulLeft_two, Finset.sum_add_distrib, smul_add]
+        coordPairing_cliffordCoordMulLeft_two, Finset.sum_add_distrib, smul_add]
       have hswap : ∑ i : Fin a, ∑ j : Fin a,
           coordPairing a b (v x) ((𝔐 i) ((𝔐 j) (fderiv ℝ w x (angularField i j x)))) =
           -∑ i : Fin a, ∑ j : Fin a,

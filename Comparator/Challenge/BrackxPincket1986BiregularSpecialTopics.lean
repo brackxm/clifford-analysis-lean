@@ -6,8 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.CKLogarithmExample
-public import CliffordAnalysis.FunctionTheory.CKBiregularSecondCauchy
+public import CliffordAnalysis.FunctionTheory.CK.CKLogarithmExample
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularSecondCauchy
 
 /-!
 # The comparator challenge: [BPst]

@@ -65,11 +65,8 @@ theorem smul_mem_metricOuter {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} {a : 
     Real.sqrt_sq ha.le]
   exact mul_lt_mul_iff_of_pos_left ha
 
-theorem tendsto_mul_nhdsGT {a : ℝ} (ha : 0 < a) :
-    Tendsto (fun ε : ℝ => a * ε) (𝓝[>] 0) (𝓝[>] 0) := by
-  refine tendsto_nhdsWithin_iff.2 ⟨?_, eventually_nhdsWithin_of_forall fun ε hε => mul_pos ha hε⟩
-  exact ((continuous_const.mul continuous_id : Continuous fun ε : ℝ => a * ε).tendsto' 0 0
-    (by simp)).mono_left nhdsWithin_le_nhds
+@[deprecated (since := "2026-11-18")] alias tendsto_mul_nhdsGT :=
+  ClassicalAnalysis.tendsto_mul_left_nhdsGT_zero
 
 /-- **(P2)** `H_g ∗ f(a ·)(x̲) = (H_g ∗ f)(a x̲)`, `a > 0`. -/
 theorem metricHilbertConv_comp_smul {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ}
@@ -98,7 +95,7 @@ theorem metricHilbertConv_comp_smul {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ
           Set.indicator_of_notMem hz]
     rw [hpt, integral_indicator (hmeas ε), integral_smul, integral_indicator (hmeas _)] at h
     exact smul_right_injective _ ham h
-  have hlim := ((tendsto_metricHilbertConv hG hf hfc (a • x)).1.comp (tendsto_mul_nhdsGT ha))
+  have hlim := ((tendsto_metricHilbertConv hG hf hfc (a • x)).1.comp (ClassicalAnalysis.tendsto_mul_left_nhdsGT_zero ha))
   rw [metricHilbertConv, show (fun ε => ∫ z in metricOuter Gt ε,
       𝔈 (metricHilbertKernel Gt z * f (a • (x - z)))) = _ from funext key]
   simp only [Function.comp_def] at hlim
@@ -141,7 +138,7 @@ theorem metricHilbertPairing_comp_smul {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) 
       · rw [Set.indicator_of_notMem (fun h => hv (hmem.1 h)), Set.indicator_of_notMem hv]
     rw [hpt, integral_indicator (hmeas _), integral_smul, integral_indicator (hmeas ε)] at h
     exact (smul_right_injective _ ham h).symm
-  have hlim := ((tendsto_metricHilbertPairing hG hφ hc).1.comp (tendsto_mul_nhdsGT hai))
+  have hlim := ((tendsto_metricHilbertPairing hG hφ hc).1.comp (ClassicalAnalysis.tendsto_mul_left_nhdsGT_zero hai))
   rw [metricHilbertPairing, show (fun ε => ∫ z in metricOuter Gt ε,
       φ (a⁻¹ • z) • 𝔈 (metricHilbertKernel Gt z)) = _ from funext key]
   simp only [Function.comp_def] at hlim

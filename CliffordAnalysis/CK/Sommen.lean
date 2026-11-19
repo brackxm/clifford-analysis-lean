@@ -295,24 +295,6 @@ theorem ckBoundaryEval_ckAxialSum_mul_boundaryLift (N : ℕ) (c : ℕ → ℕ �
         ckBoundaryEval_ckAxialMonomial_mul_boundaryLift, ite_eq_right ha, smul_zero]
   · intro h; exact absurd (Finset.mem_range.mpr hN) h
 
-/-- The product of Sce's factors, `−2(M+1) ∏_{t<M} (2 − 2(M+1) + 2t) = (−2)^{M+1} (M+1)!`. -/
-private theorem sommen_sce_prefactor (M : ℕ) :
-    (-2 * ((M + 1 : ℕ) : ℝ)) * ∏ t ∈ Finset.range M, (2 - 2 * ((M + 1 : ℕ) : ℝ) + 2 * t) =
-      (-2 : ℝ) ^ (M + 1) * (M + 1).factorial := by
-  have h : ∏ t ∈ Finset.range M, (2 - 2 * ((M + 1 : ℕ) : ℝ) + 2 * t) =
-      (-2 : ℝ) ^ M * M.factorial := by
-    rw [Nat.factorial_eq_prod_range_add_one, Nat.cast_prod,
-      show (-2 : ℝ) ^ M = ∏ _i ∈ Finset.range M, (-2 : ℝ) by simp,
-      ← Finset.prod_mul_distrib, ← Finset.prod_range_reflect]
-    refine Finset.prod_congr rfl fun t ht => ?_
-    have := Finset.mem_range.mp ht
-    rw [Nat.sub_sub, Nat.cast_sub (by omega)]
-    push_cast
-    ring
-  rw [h, Nat.factorial_succ, pow_succ]
-  push_cast
-  ring
-
 /-- **Sommen's polynomial in closed form**: for `n = 2m + 1` and `m + k = M + 1 ≥ 1`,
 `Δ^{m+k}[(x₀ + x)^{s + 2(m+k)} Pₖ] = c(m + k, s) · CK(xˢ Pₖ)`. -/
 theorem ckLaplacian_iterate_ckPosition_pow_mul_boundaryLift_eq_smul_ckExtension (m : ℕ)
@@ -355,7 +337,7 @@ theorem ckLaplacian_iterate_ckPosition_pow_mul_boundaryLift_eq_smul_ckExtension 
       sceSeed]
     by_cases hb : b = s
     · subst hb
-      rw [ite_eq_left rfl, hM', fueterSceConstant, ← sommen_sce_prefactor, ← hM', ← hR, hM']
+      rw [ite_eq_left rfl, hM', fueterSceConstant, ← sce_prefactor, ← hM', ← hR, hM']
       rcases Nat.even_or_odd b with ⟨t, ht⟩ | ⟨t, ht⟩
       · have h1 : 1 + (b + 2 * M') + 1 = j ∧ Even (b + 2 * M') :=
           ⟨by omega, ⟨t + M', by omega⟩⟩

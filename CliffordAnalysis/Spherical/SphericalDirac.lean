@@ -66,14 +66,14 @@ theorem polynomialAngular_polynomialRadiusPower (j : ℕ) (f : CliffordPolynomia
   | zero => rfl
   | succ j ih =>
       rw [polynomialRadiusPower_succ, polynomialRadiusPower_succ,
-        polynomialAngular_polynomialRadiusSquared, ih]
+        polynomialAngular_polynomialRadiusSq, ih]
 
 /-- **`(Γ P)|_S = (Γ G)|_S`** for the harmonic `G = fischerHarmonicPart m P`. -/
 theorem sphereRestrict_polynomialAngular_fischerHarmonicPart {m : ℕ}
     {P : CliffordPolynomial n} (hP : ∀ k, m < k → cliffordHomogeneousComponent k P = 0) :
     sphereRestrict n (polynomialAngular (fischerHarmonicPart m P)) =
       sphereRestrict n (polynomialAngular P) := by
-  have h := fischerHarmonicPart_aux (sphereRestrict n ∘ₗ polynomialAngularLinearMap)
+  have h := map_eq_map_fischerHarmonicPart (sphereRestrict n ∘ₗ polynomialAngularLinearMap)
     (fun j Q => by
       simp only [LinearMap.comp_apply, polynomialAngularLinearMap_apply]
       rw [polynomialAngular_polynomialRadiusPower, sphereRestrict_polynomialRadiusPower]) hP
@@ -132,7 +132,7 @@ theorem sphereLaplaceBeltrami_eq_sphereAngular :
   rintro ⟨F, P, rfl⟩
   have hF : (⟨sphereRestrict n P, P, rfl⟩ : LinearMap.range (sphereRestrict n)) =
       (sphereRestrict n).rangeRestrict P := rfl
-  rw [hF, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.mul_apply,
+  rw [hF, LinearMap.sub_apply, LinearMap.smul_apply, mul_apply_eq_comp,
     sphereLaplaceBeltrami_rangeRestrict, sphereAngular_rangeRestrict, sphereAngular_rangeRestrict,
     polynomialLaplaceBeltrami_eq_angular, map_sub, map_smul]
 
@@ -176,7 +176,7 @@ theorem sphereRestrict_polynomialPositionPower_add_two (s : ℕ) (P : CliffordPo
     sphereRestrict n (polynomialPositionPower (s + 2) P) =
       -sphereRestrict n (polynomialPositionPower s P) := by
   rw [polynomialPositionPower_succ, polynomialPositionPower_succ,
-    polynomialPosition_sq_eq_neg_radiusSquared, map_neg, sphereRestrict_polynomialRadiusSquared]
+    polynomialPosition_sq_eq_neg_radiusSq, map_neg, sphereRestrict_polynomialRadiusSq]
 
 /-- `(x^{2j + r} P)|_S = (−1)^j (x^r P)|_S`. -/
 theorem sphereRestrict_polynomialPositionPower_two_mul_add (j r : ℕ) (P : CliffordPolynomial n) :

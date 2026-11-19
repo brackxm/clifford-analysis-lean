@@ -23,7 +23,7 @@ Almansi's theorem for the Dirac operator: for `0 < n`, a Clifford polynomial `f`
 and the `gⱼ` are unique (`polynomialDiracIterate_eq_zero_iff_exists_almansi`, `almansi_unique`).
 As submodules, `ker Dᵐ = ⨁_{j<m} xʲ · ker D` (`iSup_almansiPiece`, `almansiPiece_iSupIndep`,
 `almansi_isInternal`), and `P_k = H(k) ⊕ xH(k − 1) ⊕ ⋯ ⊕ xᵏH(0)` [MR02, (8)]
-(`positionMonogenicPiece_iSupIndep_and_iSup`).  This is [MR02, Theorem 2.1 and eq. (5), p. 1544] for polynomials; the
+(`cliffordFischer_internal_directSum`, `Polynomial/FischerDirectSum.lean`).  This is [MR02, Theorem 2.1 and eq. (5), p. 1544] for polynomials; the
 source proves it for smooth functions on a star-like domain (`Harmonic/StarLikeAlmansi.lean`), with
 explicit formulas (4) for the `gⱼ` through radial integral operators (`Harmonic/AlmansiFormulas.lean`).  The proof below goes
 through the Fischer decomposition instead.
@@ -72,7 +72,7 @@ theorem polynomialDiracLinearMap_pow_apply {n : ℕ} (m : ℕ) (f : CliffordPoly
   induction m with
   | zero => rfl
   | succ m ih =>
-      rw [pow_succ', Module.End.mul_apply, ih, polynomialDiracLinearMap_apply,
+      rw [pow_succ', mul_apply_eq_comp, ih, polynomialDiracLinearMap_apply,
         polynomialDiracIterate_succ]
 
 /-! ### The iterated constants -/
@@ -580,13 +580,8 @@ theorem almansiPiece_iSupIndep {n : ℕ} (hn : 0 < n) (m : ℕ) :
   simp only [G, G', j.2, ↓reduceDIte, Fin.eta] at hj
   rw [← hg' j, ← hg₂' j, hj]
 
-/-- **[MR02, (8), p. 1545]**, `P_k = H(k) ⊕ xH(k − 1) ⊕ ⋯ ⊕ xᵏH(0)`, `n ≥ 1`: the pieces
-`xˢH(k − s)` are independent and span the homogeneous polynomials of degree `k`
-(`positionMonogenicPiece_iSupIndep`, `iSup_positionMonogenicPiece`). -/
-theorem positionMonogenicPiece_iSupIndep_and_iSup {n : ℕ} (hn : 0 < n) (k : ℕ) :
-    iSupIndep (positionMonogenicPiece n k) ∧
-      ⨆ s, positionMonogenicPiece n k s = (homogeneousCliffordSubmodule n k).restrictScalars ℝ :=
-  ⟨positionMonogenicPiece_iSupIndep hn k, iSup_positionMonogenicPiece hn k⟩
+@[deprecated (since := "2026-11-18")] alias positionMonogenicPiece_iSupIndep_and_iSup :=
+  cliffordFischer_internal_directSum
 
 /-- **Almansi's theorem as an internal direct sum**: `ker Dᵐ = ⨁_{j<m} xʲ · ker D`, read inside
 `ker Dᵐ`, where mathlib's predicate lives. -/

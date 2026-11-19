@@ -354,7 +354,7 @@ theorem section_2_dirac_right_limit {m p : ℕ} (hm : 0 < m) {P : Fin m → Eucl
       (𝓝 (cliffordDiracRight
         (fun ℓ => sphericalUStarCoord m p P euclideanCliffordGenerator ℓ (-m - 2 * p + 1)) ℓ
           (testSchwartz hφ hcs) / Real.pi)) :=
-  hP.tendsto_remark_4_2 hφ hcs hm ℓ
+  hP.tendsto_sphericalW_add_sphericalT_cliffordDiracRight hφ hcs hm ℓ
 
 /-- **[BDKDE11, §2], p. 4**: `lim_{λ→−m−2p+1} ((m − 2)T_{λ−1,p} + (λ − 1)W_{λ−1,p}) =
 (m − 2)T_{−m−2p,p} − (m + 2p)W_{−m−2p,p} + Res_{λ=−m−2p+1}W_{λ−1,p} = (m − 2)T_{−m−2p,p} −
@@ -372,7 +372,7 @@ theorem section_2_dirac_right_limit_eq {m p : ℕ} (hm : 0 < m) {P : Fin m → E
         ((m : ℂ) + 2 * p) * (ℓ (sphericalMonogenicW m p P (-(m : ℝ) - 2 * p) φ) : ℂ) +
         ((radialResidueCoeff m (p + 1) *
           hessianTrace^[p + 1] (fun x => weightW P ℓ x * φ x) 0 : ℝ) : ℂ))) :=
-  hP.tendsto_remark_4_2_eq hφ hcs hm ℓ
+  hP.tendsto_sphericalW_add_sphericalT hφ hcs hm ℓ
 
 /-- **[BDKDE11, §2], p. 4**: `U*_{−m−2p+1,p}∂ = π((m − 2)T_{−m−2p,p} − (m + 2p)W_{−m−2p,p}) +
 2πW*_{−m−2p,p}`, on test functions, coordinate `ℓ`. -/
@@ -496,7 +496,7 @@ theorem section_3_dirac_left_limit {m p : ℕ} (hm : 0 < m) {P : Fin m → Eucli
       (𝓝 (cliffordDiracLeft
         (fun ℓ => sphericalVStarCoord m p P euclideanCliffordGenerator ℓ (-m - 2 * p + 1)) ℓ
           (testSchwartz hφ hcs) / Real.pi)) :=
-  hP.tendsto_remark_4_2_left hφ hcs hm ℓ
+  hP.tendsto_sphericalW_add_sphericalT_cliffordDiracLeft hφ hcs hm ℓ
 
 /-- **[BDKDE11, §3], p. 6**: `∂V*_{−m−2p+1,p} = π((m − 2)T_{−m−2p,p} − (m + 2p)W_{−m−2p,p}) +
 2πW*_{−m−2p,p}`, on test functions, coordinate `ℓ`. -/

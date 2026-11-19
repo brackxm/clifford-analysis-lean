@@ -629,10 +629,6 @@ theorem euclideanNorm_sub_comm (a b : EuclideanPoint n) :
   rw [← norm_euclideanSpaceEquiv_symm, ← norm_euclideanSpaceEquiv_symm, map_sub, map_sub,
     norm_sub_rev]
 
-theorem norm_le_euclideanNorm (z : EuclideanPoint n) : ‖z‖ ≤ euclideanNorm z := by
-  rw [euclideanNorm, ← Real.sqrt_sq (norm_nonneg z)]
-  exact Real.sqrt_le_sqrt (sq_norm_le_euclideanNormSq _)
-
 /-- **The flux through large spheres of a function vanishing at infinity vanishes**: for `f → 0` at infinity,
 `∫_{|y−c|=ρ} E(y − x) dσ_y f(y) → 0` as `ρ → ∞`, the kernel being `O(ρ^{−n})` on spheres of area `O(ρⁿ)`. -/
 theorem tendsto_ballFluxMul_fundamentalSolution_atTop (c x : EuclideanPoint (n + 1))
@@ -1483,7 +1479,6 @@ theorem hasFDerivAt_ballFluxMul_cauchyKernel_sub {c x₀ : EuclideanPoint (n + 1
   hasFDerivAt_ballFluxMul_cauchyKernel_sub_of_ne ((euclideanNorm_nonneg _).trans (le_of_lt hx₀))
     (ne_of_lt hx₀) hf
 
-
 /-- **Cauchy's formula for the derivatives on a ball**: for `f` monogenic of class `C¹` in the open ball
 `|x − c| < R` and continuous up to the sphere, and `x₀` inside,
 `∂ᵥ f(x₀) = σ(S^{n−1})⁻¹ ∫_{|y−c|=R} (∂ᵥ K)(y − x₀) dσ_y f(y)`, `K(z) = z/|z|ⁿ`, in coordinates. -/
@@ -1510,7 +1505,6 @@ theorem fderiv_cliffordCoordinates_eq_ballFluxMul {c x₀ : EuclideanPoint (n + 
     fderiv_ballFluxMul_kernel_sub_of_ne hR (ne_of_lt hx₀)
       (fun _ hz => (cliffordSmoothAt_iff.1 (cliffordSmoothAt_cauchyKernel hz)).contDiffWithinAt)
       hfs v, neg_smul, smul_neg, neg_neg]
-
 
 /-! ## Balls with holes -/
 
@@ -1619,7 +1613,6 @@ theorem ballFluxMul_sub_sum_ballFluxMul_fundamentalSolution_sub {κ : Type*} (s 
   simp only [ballFluxMul_smul_left, ← Finset.smul_sum]
   rw [← smul_sub, add_sub_cancel_right]
 
-
 /-! ## Right monogenic functions -/
 
 /-- Reversion turns the flux `∫_{|y−c|=R} f dσ` into `∫_{|y−c|=R} dσ f̃`, `f̃` the reverse of `f`. -/
@@ -1644,7 +1637,6 @@ theorem smoothRightMonogenicOnNhd_of_ballFluxMul_eq_zero (hn : 2 ≤ n + 1)
   refine smoothMonogenicOnNhd_of_ballFluxMul_eq_zero hn hU
     (continuousOn_cliffordCoordinates_smoothReverse hf) fun c ρ hρ hsub => ?_
   rw [ballFluxMul_smoothReverse, hflux c ρ hρ hsub, map_zero]
-
 
 /-! ## Under Morera's hypotheses -/
 
@@ -1674,7 +1666,6 @@ theorem ballFluxMul_fundamentalSolution_sub_of_ballFluxMul_eq_zero (hn : 2 ≤ n
   obtain ⟨hs, hD⟩ := (smoothMonogenicOnNhd_iff_of_isOpen hU).1
     (smoothMonogenicOnNhd_of_ballFluxMul_eq_zero hn hU hf hflux)
   exact ballFluxMul_fundamentalSolution_sub hx hU hsub (hs.cliffordContDiffOn 1) hD
-
 
 /-! ## The Cauchy integral off the sphere -/
 
@@ -1821,7 +1812,6 @@ theorem smoothMonogenicOnNhd_ballFluxMul_fundamentalSolution (hn : 2 ≤ n + 1) 
   congr 3
   simp only [smul_mul_assoc, mul_smul_comm, mul_assoc]
 
-
 /-- **The Cauchy integral vanishes at infinity**: for `f` continuous on `|y − c| = R`,
 `∫_{|y−c|=R} E(y − x) dσ_y f(y) → 0` as `x → ∞`, as `O(|x|^{−n})`. -/
 theorem tendsto_ballFluxMul_fundamentalSolution_cocompact (hn : 2 ≤ n + 1) {c : EuclideanPoint (n + 1)} {R : ℝ}
@@ -1896,7 +1886,6 @@ theorem tendsto_ballFluxMul_fundamentalSolution_cocompact (hn : 2 ≤ n + 1) {c 
   filter_upwards [hnorm.eventually (eventually_gt_atTop (e + 1))] with x hx
   exact hbound x hx
 
-
 /-! ## Right monogenic functions: the Cauchy formula -/
 
 /-- Reversion turns `∫_{|y−c|=R} g dσ f` into `∫_{|y−c|=R} f̃ dσ g̃`. -/
@@ -1942,6 +1931,5 @@ theorem ballFluxMul_fundamentalSolution_sub_right {c x : EuclideanPoint (n + 1)}
   exact (reverseCoordEquiv (n + 1)).injective.eq_iff.1 (by
     simp [reverseCoordEquiv, cliffordCoordinates_apply]
     exact CliffordAlgebra.reverse_reverse _)
-
 
 end CliffordAnalysis

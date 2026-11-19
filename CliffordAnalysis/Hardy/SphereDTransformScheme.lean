@@ -849,7 +849,7 @@ theorem exterior_eq_inversionMap_preimage :
   · intro h
     exact ⟨ne_zero_of_one_lt_euclideanNorm h, inv_lt_one_of_one_lt₀ h⟩
   · rintro ⟨hx, h⟩
-    exact (inv_lt_one₀ (euclideanNorm_pos hx)).1 h
+    exact (inv_lt_one₀ (euclideanNorm_pos_of_ne_zero hx)).1 h
 
 /-- **The Kelvin inversion of the series is harmonic outside the closed ball**, `n ≥ 2`. -/
 theorem harmonicOnNhd_kelvinTransform_sphereHarmonicSeries (hn : 2 ≤ n) {ν : ℕ ⊕ ℕ → ℝ} {C : ℝ}
@@ -1417,7 +1417,7 @@ theorem sphericalConjugatePotential_spherePoissonTransform (hn : 3 ≤ n) (f : C
       𝔈 (sphereHarmonicSeries n (sphereConjugatePotentialCoeff n) f x) s := by
   have hn2 : 2 ≤ n := by omega
   set r := euclideanNorm x with hrdef
-  have hr : 0 < r := euclideanNorm_pos hx0
+  have hr : 0 < r := euclideanNorm_pos_of_ne_zero hx0
   set a : ℕ ⊕ ℕ → ℝ := fun i => 𝔈 (cliffordPolynomialRealize n (sphericalDiracPiecePoly n i f) x) s
   set ui : ℕ ⊕ ℕ → EuclideanPoint n → ℝ := fun i y =>
     𝔈 (cliffordPolynomialRealize n (sphericalDiracPiecePoly n i f) y) s
@@ -2100,7 +2100,7 @@ theorem neg_ι_mul_neg_smoothAngular_half_X_zero {x : EuclideanPoint 3} (hx : x 
         (CliffordPolynomial.ofMvPolynomial (MvPolynomial.C (1 / 2 : ℝ) * MvPolynomial.X 0))) x) =
       (euclideanNorm x / 2) • ι₃ (standardBasisVector 0) -
         (x 0 / (2 * euclideanNorm x)) • ι₃ x := by
-  have hr : 0 < euclideanNorm x := euclideanNorm_pos hx
+  have hr : 0 < euclideanNorm x := euclideanNorm_pos_of_ne_zero hx
   have h1 := ι_standardBasisVector_mul_ι_add x 0
   have h2 := ι_mul_ι_self_eq_neg_sq_euclideanNorm x
   have h4 : ι₃ x * ι₃ (standardBasisVector 0) =
@@ -2236,7 +2236,7 @@ theorem not_harmonicOnNhd_angularConjugate :
         (1 - (ω : EuclideanSpace ℝ (Fin 3)) 0 ^ 2) / 2 := by
       fun_prop
     simp_rw [hGω]
-    refine hcont.integral_pos_of_hasCompactSupport_nonneg_nonzero
+    refine hcont.integral_pos_of_hasCompactSupport_nonneg_ne_zero
       (HasCompactSupport.of_compactSpace _) (fun ω => ?_) (x := e) ?_
     · have hω : ‖(ω : EuclideanSpace ℝ (Fin 3))‖ = 1 := mem_unitSphere_iff.1 ω.2
       have hle : (ω : EuclideanSpace ℝ (Fin 3)) 0 ^ 2 ≤ 1 := by

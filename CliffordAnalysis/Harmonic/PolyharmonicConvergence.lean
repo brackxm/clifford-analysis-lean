@@ -112,7 +112,7 @@ theorem polyharmonicBumpMoment_eq {t : ℝ} (ht : 0 < t) (i : ℕ) :
 theorem polyharmonicBumpMoment_one_zero_pos : 0 < polyharmonicBumpMoment N 1 0 := by
   rw [polyharmonicBumpMoment]
   simp only [pow_zero, mul_one]
-  refine Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero (x := 0)
+  refine Continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero (x := 0)
     (contDiff_polyharmonicBump_norm 1).continuous ?_ (fun z => Real.smoothTransition.nonneg _) ?_
   · simpa using hasCompactSupport_radial_mul (R := 1)
       (fun s hs => polyharmonicBump_eq_zero one_pos hs) (fun _ => (1 : ℝ))

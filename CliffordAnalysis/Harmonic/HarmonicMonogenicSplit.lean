@@ -223,7 +223,7 @@ theorem harmonicSplit_rayIntegral_unitBall (hn : 0 < n)
   harmonicSplit_rayIntegral hn isOpen_starConvex_unitBall.1 isOpen_starConvex_unitBall.2 hf hΔ
 
 /-- `u − v` is smooth and monogenic on an open set where `u` and `v` are. -/
-theorem smoothMonogenic_sub_aux (hΩo : IsOpen Ω)
+theorem smoothMonogenic_add_neg_one_smul (hΩo : IsOpen Ω)
     {u v : EuclideanPoint n → EuclideanCliffordAlgebra n}
     (hu : SmoothMonogenicOnNhd u Ω) (hv : SmoothMonogenicOnNhd v Ω) :
     CliffordSmoothOn (fun y => u y + (-1 : ℝ) • v y) Ω ∧
@@ -235,6 +235,9 @@ theorem smoothMonogenic_sub_aux (hΩo : IsOpen Ω)
     ((hvs.real_smul _).differentiableAt hΩo hy),
     smoothDirac_const_smul_apply (hvs.differentiableAt hΩo hy), huD hy, hvD hy]
   simp
+
+@[deprecated (since := "2026-11-18")] alias smoothMonogenic_sub_aux :=
+  smoothMonogenic_add_neg_one_smul
 
 /-- **Uniqueness of `f = g + x h`** [MR02, (9), p. 1545, "a unique decomposition"]: monogenic
 `g'`, `h'` with `f = g' + x h'` on `Ω` are the `g`, `h` of (10). -/
@@ -250,8 +253,8 @@ theorem harmonicSplit_unique (hn : 0 < n) (hΩo : IsOpen Ω) (hΩ : StarConvex �
   have hGm : ∀ j < 2, CliffordSmoothOn (G j) Ω ∧ ∀ y ∈ Ω, smoothDirac (G j) y = 0 := by
     intro j _
     rcases j with _ | j
-    · simpa [hG] using smoothMonogenic_sub_aux hΩo hg' hg
-    · simpa [hG] using smoothMonogenic_sub_aux hΩo hh' hh
+    · simpa [hG] using smoothMonogenic_add_neg_one_smul hΩo hg' hg
+    · simpa [hG] using smoothMonogenic_add_neg_one_smul hΩo hh' hh
   have h0 : ∀ y ∈ Ω, ∑ j ∈ Finset.range 2, posPow j (G j) y = 0 := fun y hy => by
     have key : g' y + ιₙ y * h' y - (harmonicSplitG f y + ιₙ y * harmonicSplitH f y) = 0 := by
       rw [← hfgh y hy, harmonicSplitG_add, sub_self]

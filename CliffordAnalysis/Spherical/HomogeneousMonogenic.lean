@@ -7,7 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Smooth.Euler
-public import ClassicalAnalysis.ScaleInvariantHarmonic
+public import ClassicalAnalysis.PotentialTheory.ScaleInvariantHarmonic
 
 /-!
 # A homogeneous monogenic function on `ℝⁿ ∖ {0}` of degree `k ∈ ℕ` is a polynomial

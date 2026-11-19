@@ -94,7 +94,7 @@ independent and spanning. -/
 theorem equation_8 {n : ℕ} (hn : 0 < n) (k : ℕ) :
     iSupIndep (positionMonogenicPiece n k) ∧
       ⨆ s, positionMonogenicPiece n k s = (homogeneousCliffordSubmodule n k).restrictScalars ℝ :=
-  positionMonogenicPiece_iSupIndep_and_iSup hn k
+  cliffordFischer_internal_directSum hn k
 
 /-- **[MR02, (9)–(10)], p. 1545**: for `n ≥ 1` and `f` harmonic in the unit ball `B`,
 `g = (I + ½ x I_{n/2} D) f` and `h = −½ I_{n/2} D f` are monogenic in `B` and `f = g + xh`. -/
@@ -286,7 +286,7 @@ as the line before it takes, fails already for polynomials, `n ≥ 1`: at `m = 1
 theorem equation_7_printed {n : ℕ} (hn : 0 < n) :
     ¬ ∀ (m : ℕ) (p : MvPolynomial (Fin n) ℝ), scalarLaplacian^[m] p = 0 ↔
       ∃ h : ℕ → MvPolynomial (Fin n) ℝ, (∀ j, ScalarHarmonic (h j)) ∧
-        p = ∑ j ∈ Finset.range (2 * m), scalarRadiusSquared n ^ j * h j :=
+        p = ∑ j ∈ Finset.range (2 * m), scalarRadiusSq n ^ j * h j :=
   not_forall_scalarLaplacian_iterate_eq_zero_iff_printed hn
 
 /-- **[MR02, Lemma 4.1], p. 1550**, as printed: `C_k (|x|^{−α} x D)^k |x|^{kα} f = f` with

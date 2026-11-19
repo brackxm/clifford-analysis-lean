@@ -159,10 +159,14 @@ theorem denseRange_sphereRestrictAlgHom : DenseRange (sphereRestrictAlgHom n) :=
 /-! ## Every polynomial agrees on the sphere with a harmonic polynomial -/
 
 /-- On the sphere `|x|^{2j} p = p`. -/
-theorem scalarSphereRestrict_scalarRadiusSquared_pow_mul (j : ℕ) (p : MvPolynomial (Fin n) ℝ) :
-    scalarSphereRestrict n (scalarRadiusSquared n ^ j * p) = scalarSphereRestrict n p := by
+theorem scalarSphereRestrict_scalarRadiusSq_pow_mul (j : ℕ) (p : MvPolynomial (Fin n) ℝ) :
+    scalarSphereRestrict n (scalarRadiusSq n ^ j * p) = scalarSphereRestrict n p := by
   funext u
-  simp [scalarRadiusSquared, sum_sq_of_mem_unitSphere u.2]
+  simp [scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, sum_sq_of_mem_unitSphere u.2]
+
+@[deprecated (since := "2026-11-18")]
+alias scalarSphereRestrict_scalarRadiusSquared_pow_mul :=
+  scalarSphereRestrict_scalarRadiusSq_pow_mul
 
 /-- **Every real polynomial agrees on the sphere with a harmonic polynomial of no larger
 degree**: for `p` of total degree at most `d` there is a sum `q` of homogeneous harmonic
@@ -187,7 +191,7 @@ theorem exists_harmonic_scalarSphereRestrict_eq (p : MvPolynomial (Fin n) ℝ) :
     refine Finset.sum_congr rfl fun d _ => ?_
     rw [hsum d, map_sum]
     exact Finset.sum_congr rfl fun j _ =>
-      (scalarSphereRestrict_scalarRadiusSquared_pow_mul j (H d j)).symm
+      (scalarSphereRestrict_scalarRadiusSq_pow_mul j (H d j)).symm
 
 /-- The **span of the spherical harmonics**: finite sums of spherical harmonics of arbitrary
 degrees, as functions on the sphere. -/
@@ -316,27 +320,30 @@ theorem iSup_sphericalHarmonicLp_topologicalClosure :
 /-! ## Clifford-valued polynomials agree on the sphere with harmonic ones -/
 
 /-- On the sphere `|x|² P = P`, for Clifford-valued `P`. -/
-theorem sphereRestrict_polynomialRadiusSquared (P : CliffordPolynomial n) :
-    sphereRestrict n (polynomialRadiusSquared P) = sphereRestrict n P := by
+theorem sphereRestrict_polynomialRadiusSq (P : CliffordPolynomial n) :
+    sphereRestrict n (polynomialRadiusSq P) = sphereRestrict n P := by
   induction P using TensorProduct.inductionOn with
   | tmul a p =>
-      change sphereRestrict n (polynomialRadiusSquared (CliffordPolynomial.tmul a p)) =
+      change sphereRestrict n (polynomialRadiusSq (CliffordPolynomial.tmul a p)) =
         sphereRestrict n (CliffordPolynomial.tmul a p)
-      rw [polynomialRadiusSquared_tmul]
+      rw [polynomialRadiusSq_tmul]
       funext u
       simp [sum_sq_of_mem_unitSphere u.2]
   | add P Q hP hQ =>
-      have h : polynomialRadiusSquared (P + Q) =
-          polynomialRadiusSquared P + polynomialRadiusSquared Q :=
-        map_add polynomialRadiusSquaredLinearMap P Q
+      have h : polynomialRadiusSq (P + Q) =
+          polynomialRadiusSq P + polynomialRadiusSq Q :=
+        map_add polynomialRadiusSqLinearMap P Q
       rw [h, map_add, map_add, hP, hQ]
+
+@[deprecated (since := "2026-11-18")]
+alias sphereRestrict_polynomialRadiusSquared := sphereRestrict_polynomialRadiusSq
 
 /-- On the sphere `|x|^{2j} P = P`. -/
 theorem sphereRestrict_polynomialRadiusPower (j : ℕ) (P : CliffordPolynomial n) :
     sphereRestrict n (polynomialRadiusPower j P) = sphereRestrict n P := by
   induction j with
   | zero => rfl
-  | succ j ih => rw [polynomialRadiusPower_succ, sphereRestrict_polynomialRadiusSquared, ih]
+  | succ j ih => rw [polynomialRadiusPower_succ, sphereRestrict_polynomialRadiusSq, ih]
 
 /-- **Every Clifford polynomial agrees on the sphere with a harmonic one**: a finite sum of
 homogeneous harmonic Clifford polynomials.  The Clifford analogue of

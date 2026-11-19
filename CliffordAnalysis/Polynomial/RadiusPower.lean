@@ -28,7 +28,7 @@ namespace CliffordAnalysis
 def polynomialRadiusPower {n : ℕ} :
     ℕ → CliffordPolynomial n → CliffordPolynomial n
   | 0, f => f
-  | j + 1, f => polynomialRadiusSquared (polynomialRadiusPower j f)
+  | j + 1, f => polynomialRadiusSq (polynomialRadiusPower j f)
 
 /-- Defining equation of `polynomialRadiusPower` at `0`; true by `rfl`. -/
 @[simp]
@@ -42,7 +42,7 @@ theorem polynomialRadiusPower_zero
 theorem polynomialRadiusPower_succ
     {n : ℕ} (j : ℕ) (f : CliffordPolynomial n) :
     polynomialRadiusPower (j + 1) f =
-      polynomialRadiusSquared (polynomialRadiusPower j f) :=
+      polynomialRadiusSq (polynomialRadiusPower j f) :=
   rfl
 
 /-- Every radial power sends the zero polynomial to zero. -/
@@ -54,7 +54,7 @@ theorem polynomialRadiusPower_zero_value
   | zero => rfl
   | succ j ih =>
       rw [polynomialRadiusPower_succ, ih]
-      change polynomialRadiusSquaredLinearMap 0 = 0
+      change polynomialRadiusSqLinearMap 0 = 0
       rw [map_zero]
 
 /-- The `j`th radial power raises homogeneous degree by `2j`. -/
@@ -69,7 +69,7 @@ theorem polynomialRadiusPower_mem_homogeneous
   | succ j ih =>
       rw [polynomialRadiusPower_succ]
       simpa [Nat.mul_succ, Nat.add_assoc] using
-        polynomialRadiusSquared_mem_homogeneous ih
+        polynomialRadiusSq_mem_homogeneous ih
 
 /-- Iterated application of the polynomial Laplacian. -/
 def polynomialLaplacianPower {n : ℕ} :
@@ -153,10 +153,10 @@ theorem polynomialLaplacian_radiusPower_succ_of_homogeneous
   induction j with
   | zero =>
       change
-        polynomialLaplacian (polynomialRadiusSquared f) =
-          polynomialRadiusSquared (polynomialLaplacian f) +
+        polynomialLaplacian (polynomialRadiusSq f) =
+          polynomialRadiusSq (polynomialLaplacian f) +
             (2 * (0 + 1) * (2 * d + n + 2 * 0)) • f
-      rw [polynomialLaplacian_radiusSquared_of_homogeneous hf]
+      rw [polynomialLaplacian_radiusSq_of_homogeneous hf]
       have hCoefficient :
           2 * (2 * d + n) =
             2 * (0 + 1) * (2 * d + n + 2 * 0) := by
@@ -169,34 +169,34 @@ theorem polynomialLaplacian_radiusPower_succ_of_homogeneous
         polynomialRadiusPower_mem_homogeneous (j + 1) hf
       change
         polynomialLaplacian
-            (polynomialRadiusSquared (polynomialRadiusPower (j + 1) f)) =
-          polynomialRadiusSquared
+            (polynomialRadiusSq (polynomialRadiusPower (j + 1) f)) =
+          polynomialRadiusSq
               (polynomialRadiusPower (j + 1) (polynomialLaplacian f)) +
             (2 * (j + 1 + 1) * (2 * d + n + 2 * (j + 1))) •
               polynomialRadiusPower (j + 1) f
-      rw [polynomialLaplacian_radiusSquared_of_homogeneous hDegree, ih]
+      rw [polynomialLaplacian_radiusSq_of_homogeneous hDegree, ih]
       change
-        polynomialRadiusSquaredLinearMap
+        polynomialRadiusSqLinearMap
               (polynomialRadiusPower (j + 1) (polynomialLaplacian f) +
                 (2 * (j + 1) * (2 * d + n + 2 * j)) •
                   polynomialRadiusPower j f) +
             2 •
               ((2 * (d + 2 * (j + 1)) + n) •
                 polynomialRadiusPower (j + 1) f) =
-          polynomialRadiusSquared
+          polynomialRadiusSq
               (polynomialRadiusPower (j + 1) (polynomialLaplacian f)) +
             (2 * (j + 1 + 1) * (2 * d + n + 2 * (j + 1))) •
               polynomialRadiusPower (j + 1) f
       rw [map_add, map_nsmul]
       change
-        polynomialRadiusSquared
+        polynomialRadiusSq
               (polynomialRadiusPower (j + 1) (polynomialLaplacian f)) +
             (2 * (j + 1) * (2 * d + n + 2 * j)) •
               polynomialRadiusPower (j + 1) f +
             2 •
               ((2 * (d + 2 * (j + 1)) + n) •
                 polynomialRadiusPower (j + 1) f) =
-          polynomialRadiusSquared
+          polynomialRadiusSq
               (polynomialRadiusPower (j + 1) (polynomialLaplacian f)) +
             (2 * (j + 1 + 1) * (2 * d + n + 2 * (j + 1))) •
               polynomialRadiusPower (j + 1) f

@@ -36,16 +36,16 @@ theorem polynomialRadiusPower_add
   | succ j ih =>
       rw [polynomialRadiusPower_succ, polynomialRadiusPower_succ,
         polynomialRadiusPower_succ, ih]
-      change polynomialRadiusSquaredLinearMap
+      change polynomialRadiusSqLinearMap
           (polynomialRadiusPower j f + polynomialRadiusPower j g) = _
       rw [map_add]
       rfl
 
 /-- Applying a radial power after one squared-radius multiplication is the
 next radial power. -/
-private theorem polynomialRadiusPower_radiusSquared
+private theorem polynomialRadiusPower_radiusSq
     {n : ℕ} (j : ℕ) (f : CliffordPolynomial n) :
-    polynomialRadiusPower j (polynomialRadiusSquared f) =
+    polynomialRadiusPower j (polynomialRadiusSq f) =
       polynomialRadiusPower (j + 1) f := by
   induction j with
   | zero => rfl
@@ -88,15 +88,15 @@ theorem homogeneousHarmonicFischerRemainderChain_succ
 
 /-- Each stage of the remainder chain is the sum of its harmonic component
 and one squared-radius multiple of the next remainder. -/
-private theorem homogeneousHarmonicFischerRemainderChain_eq_component_add_radiusSquared
+private theorem homogeneousHarmonicFischerRemainderChain_eq_component_add_radiusSq
     {n d : ℕ} (j : ℕ) (f : CliffordPolynomial n) :
     homogeneousHarmonicFischerRemainderChain n d j f =
       homogeneousHarmonicFischerComponent n d j f +
-        polynomialRadiusSquared
+        polynomialRadiusSq
           (homogeneousHarmonicFischerRemainderChain n d (j + 1) f) := by
   unfold homogeneousHarmonicFischerComponent
   rw [homogeneousHarmonicFischerRemainderChain_succ]
-  exact homogeneous_eq_harmonicProjection_add_radiusSquared_remainder
+  exact homogeneous_eq_harmonicProjection_add_radiusSq_remainder
     (homogeneousHarmonicFischerRemainderChain n d j f)
 
 /-- The `j`th recursive remainder has homogeneous degree `d - 2j` whenever
@@ -171,9 +171,9 @@ private theorem homogeneousHarmonicFischer_partial_reconstruction
                   (homogeneousHarmonicFischerComponent n d j f)) +
               polynomialRadiusPower m
                 (homogeneousHarmonicFischerComponent n d m f +
-                  polynomialRadiusSquared
+                  polynomialRadiusSq
                     (homogeneousHarmonicFischerRemainderChain n d (m + 1) f)) := by
-              rw [homogeneousHarmonicFischerRemainderChain_eq_component_add_radiusSquared]
+              rw [homogeneousHarmonicFischerRemainderChain_eq_component_add_radiusSq]
         _ =
             Finset.sum (Finset.range m)
                 (fun j => polynomialRadiusPower j
@@ -182,7 +182,7 @@ private theorem homogeneousHarmonicFischer_partial_reconstruction
                   (homogeneousHarmonicFischerComponent n d m f) +
                 polynomialRadiusPower (m + 1)
                   (homogeneousHarmonicFischerRemainderChain n d (m + 1) f)) := by
-              rw [polynomialRadiusPower_add, polynomialRadiusPower_radiusSquared]
+              rw [polynomialRadiusPower_add, polynomialRadiusPower_radiusSq]
         _ =
             Finset.sum (Finset.range (m + 1))
                 (fun j => polynomialRadiusPower j

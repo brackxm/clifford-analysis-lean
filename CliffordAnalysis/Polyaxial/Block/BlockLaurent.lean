@@ -204,7 +204,7 @@ theorem exists_polySignComponent_polySphereRadialPoint (σ : Fin N → Bool) (k 
       C(PolySphere m, EuclideanCliffordCoordinates (polyDim m)),
       Φ = (polySphereRestrictCoord m ∘ₗ polyaxialFischerPiece (polyBlock m) 0 σ) ∘ₗ
         (blockMonogenicSubmodule (polyBlock m) k).subtype := ⟨_, rfl⟩
-  have hV := Submodule.closed_of_finiteDimensional (LinearMap.range Φ)
+  have hV := Submodule.isClosed_of_finiteDimensional (LinearMap.range Φ)
   have hmem : ∀ L, G L ∈ LinearMap.range Φ := fun L => by
     obtain ⟨P, hP, h⟩ := exists_polySphereRadialRestrictCoord_polyaxialSignProjection hm ρ σ k
       (∑ d ∈ Finset.range L, taylorPolynomial f 0 d)

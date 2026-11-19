@@ -7,7 +7,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.Gegenbauer.Completeness
-public import ClassicalAnalysis.PochhammerVandermonde
+public import ClassicalAnalysis.SpecialFunctions.PochhammerVandermonde
 public import Mathlib.RingTheory.Polynomial.Chebyshev
 
 /-!
@@ -205,7 +205,7 @@ private theorem rodriguesPolynomial_gegenbauer_aux : ∀ (n : ℕ) (ν : ℝ),
       have ih := rodriguesPolynomial_gegenbauer_aux n (ν + 1) fun i => by
         have := hν (i + 2)
         push_cast at this ⊢
-        contrapose! this
+        contrapose this
         linarith
       rw [show (n : ℝ) + (ν + 1) - 1 / 2 = ((n + 1 : ℕ) : ℝ) + ν - 1 / 2 by push_cast; ring] at ih
       set b : ℝ := ((n + 1 : ℕ) : ℝ) + ν - 1 / 2 with hb
@@ -268,7 +268,7 @@ theorem rodriguesPolynomial_gegenbauer (μ : ℝ) (k : ℕ) :
     rw [coeff_C_mul, coeff_C_mul, hR, coeff_map, coeff_gegenbauerPolynomial]
     simp only [Φ, G, eval_sub, eval_mul, eval_comp, eval_C, eval_X, eval_add, coe_evalRingHom]
     split_ifs
-    · simp only [gegenbauerPolynomialCoeff, eval_mul, eval_C]
+    · simp only [eval_mul, eval_C]
       ring
     · simp
   have hzero : Φ = 0 := by

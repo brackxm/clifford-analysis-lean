@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Algebra.Frame
+public import CliffordAnalysis.Algebra.CliffordFrame
 
 /-!
 # The standard Euclidean Clifford frame

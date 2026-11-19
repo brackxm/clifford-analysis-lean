@@ -7,7 +7,7 @@ module
 
 public import CliffordAnalysis.Harmonic.Riesz.RieszSymbolPoles
 public import CliffordAnalysis.GeneralizedPower.IntegralPoles
-public import ClassicalAnalysis.SimplePoleCircleAverage
+public import ClassicalAnalysis.Calculus.SimplePoleCircleAverage
 
 /-!
 # The Riesz kernel `R^{(α)}` through its singularities
@@ -38,7 +38,8 @@ part, and equals the circle average about the pole (`tendsto_sub_div_sub_circleA
 The inverse Fourier transform behind the formula is not formalized; the kernel is the explicit
 expression, at a fixed `x ≠ 0`, and its value at a singular `α` is identified with the circle
 average, the constant Laurent coefficient being the limit of the function minus its polar part.
-Mathlib's `Γ` takes the value `0` at its poles, so `rieszKernel` itself is not the extended value
+Mathlib's `Γ` takes the value `0` at its poles, so `cliffordRieszKernel` itself is not the extended
+value
 there; the theorems name the extended value.
 
 See the reference key in `references.md`.
@@ -116,10 +117,11 @@ def rieszKernelVectorCoeff (a b : ℤ) (x : EuclideanPoint n) (α : ℂ) : ℂ :
 
 /-- `R^{(α)}(x) = S(α) − V(α) x`. -/
 theorem rieszKernel_eq_coeff (a b : ℤ) (α : ℂ) (x : EuclideanPoint n) :
-    rieszKernel a b α x = rieszKernelScalarCoeff a b x α • 1 -
+    cliffordRieszKernel a b α x = rieszKernelScalarCoeff a b x α • 1 -
       rieszKernelVectorCoeff a b x α •
         ((1 : ℂ) ⊗ₜ[ℝ] CliffordAlgebra.ι (euclideanQuadraticForm n) x) := by
-  rw [rieszKernel, rieszKernelScalarCoeff, rieszKernelVectorCoeff, smul_sub, smul_smul, smul_smul]
+  rw [cliffordRieszKernel, rieszKernelScalarCoeff, rieszKernelVectorCoeff, smul_sub, smul_smul,
+      smul_smul]
 
 /-- `α ↦ ρ^{−α−n}` is entire for `ρ ≠ 0`, and so is `α ↦ 2^α`. -/
 theorem differentiable_rieszKernel_prefactor {x : EuclideanPoint n} (hx : x ≠ 0) :

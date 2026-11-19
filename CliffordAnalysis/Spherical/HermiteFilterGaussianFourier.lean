@@ -23,7 +23,8 @@ displays are steps of that computation and are not restated; the end points are 
 
 ## Main results
 
-* `bdessPropositionConstant`, `bdessPropositionConstant_three` — the printed constant, `= 2` at
+* `printedHermiteFourierConstant`, `printedHermiteFourierConstant_three` — the printed constant,
+  `= 2` at
   `m = 3`; `not_forall_scalarPolynomialDiffOp_gaussian_printed` — **the printed Proposition is false**
   (`m = 3`, `S_0 = 1`, `x = 0`);
 * `integral_cexp_mul_polyEval_gaussian` — the corrected last display
@@ -59,16 +60,22 @@ namespace CliffordAnalysis
 
 /-- The constant `A_{m−1} Γ((m−1)/2)/(2π^{(m−1)/2})` of the Proposition of [BDeSS03, §5], p. 11,
 `A_{m−1}` the area of `S^{m−1}`. -/
-def bdessPropositionConstant (m : ℕ) : ℝ :=
+def printedHermiteFourierConstant (m : ℕ) : ℝ :=
   (sphereMeasure m).real Set.univ * Real.Gamma (((m : ℝ) - 1) / 2) /
     (2 * π ^ (((m : ℝ) - 1) / 2))
 
+@[deprecated (since := "2026-11-18")] alias bdessPropositionConstant :=
+  printedHermiteFourierConstant
+
 /-- At `m = 3` the printed constant is `2`, not `1`. -/
-theorem bdessPropositionConstant_three : bdessPropositionConstant 3 = 2 := by
-  rw [bdessPropositionConstant, sphereMeasure_real_univ_three]
+theorem printedHermiteFourierConstant_three : printedHermiteFourierConstant 3 = 2 := by
+  rw [printedHermiteFourierConstant, sphereMeasure_real_univ_three]
   norm_num [Real.Gamma_one]
   field_simp
   ring
+
+@[deprecated (since := "2026-11-18")] alias bdessPropositionConstant_three :=
+  printedHermiteFourierConstant_three
 
 /-- **The printed Proposition is false** [BDeSS03, §5], p. 11:
 `S_k(∂ₓ) e^{−|x|²/2} = (−1)ᵏ/(2π^{(m−1)/2}) A_{m−1} Γ((m−1)/2) S_k(x) e^{−|x|²/2}` fails at
@@ -86,11 +93,11 @@ theorem not_forall_scalarPolynomialDiffOp_gaussian_printed : ¬ ∀ m : ℕ, 2 �
   have h1 := h 3 (by norm_num) 0 1 hS hH 0
   rw [scalarPolynomialDiffOp_gaussian_of_harmonic hS hH] at h1
   have h2 : (-1 : ℝ) ^ 0 / (2 * π ^ ((((3 : ℕ) : ℝ) - 1) / 2)) * (sphereMeasure 3).real Set.univ *
-      Real.Gamma ((((3 : ℕ) : ℝ) - 1) / 2) = bdessPropositionConstant 3 := by
-    rw [bdessPropositionConstant]
+      Real.Gamma ((((3 : ℕ) : ℝ) - 1) / 2) = printedHermiteFourierConstant 3 := by
+    rw [printedHermiteFourierConstant]
     ring
   have hg : gaussian (0 : EuclideanPoint 3) = 1 := by simp [gaussian, euclideanNormSq]
-  rw [h2, bdessPropositionConstant_three, hg] at h1
+  rw [h2, printedHermiteFourierConstant_three, hg] at h1
   norm_num at h1
 
 /-! ### The Legendre polynomials of `ℝᵐ` -/
@@ -369,7 +376,7 @@ theorem not_forall_gaussianDirectionalTerm_smoothRightDirac_printed : ¬ ∀ m :
       (∀ s ∈ range (k + 1), Z s ∈ homogeneousCliffordSubmodule m (k - s)) →
       (∀ s ∈ range (k + 1), PolynomialRightMonogenic (Z s)) → ∀ x : EuclideanPoint m,
         gaussianDirectionalTerm k u x • (1 : EuclideanCliffordAlgebra m) =
-          bdessPropositionConstant m • ∑ s ∈ range (k + 1), (-1 : ℝ) ^ (k - s) •
+          printedHermiteFourierConstant m • ∑ s ∈ range (k + 1), (-1 : ℝ) ^ (k - s) •
             (CliffordAlgebra.ι (euclideanQuadraticForm m) u ^ s *
               smoothRightDirac^[s] (fun y => cliffordPolynomialRealize m (Z s) y *
                 algebraMap ℝ (EuclideanCliffordAlgebra m) (gaussian y)) x) := by
@@ -384,10 +391,10 @@ theorem not_forall_gaussianDirectionalTerm_smoothRightDirac_printed : ¬ ∀ m :
     one_mul, one_smul, tsub_zero] at h1
   simp only [CliffordPolynomial.ofClifford, cliffordPolynomialRealize_tmul, map_one, one_smul,
     mul_one] at h1
-  have hc := eq_of_smul_one_eq (m := m) (a := 1) (b := bdessPropositionConstant m)
+  have hc := eq_of_smul_one_eq (m := m) (a := 1) (b := printedHermiteFourierConstant m)
     (by rw [one_smul]; exact h1)
   subst hm
-  rw [bdessPropositionConstant_three] at hc
+  rw [printedHermiteFourierConstant_three] at hc
   norm_num at hc
 
 /-- **The printed decomposition of p. 13 is false** [BDeSS03, §5]:
@@ -403,7 +410,7 @@ theorem not_forall_gaussianDirectionalTerm_cliffordHermiteFactorBar_printed : ¬
       (∀ s ∈ range (k + 1), Z s ∈ homogeneousCliffordSubmodule m (k - s)) →
       (∀ s ∈ range (k + 1), PolynomialRightMonogenic (Z s)) → ∀ x : EuclideanPoint m,
         gaussianDirectionalTerm k u x • (1 : EuclideanCliffordAlgebra m) =
-          bdessPropositionConstant m • ∑ s ∈ range (k + 1), (-1 : ℝ) ^ (k - s) •
+          printedHermiteFourierConstant m • ∑ s ∈ range (k + 1), (-1 : ℝ) ^ (k - s) •
             (CliffordAlgebra.ι (euclideanQuadraticForm m) u ^ s *
               cliffordPolynomialRealize m (Z s) x * cliffordHermiteFactorBar s (k - s) x *
                 algebraMap ℝ (EuclideanCliffordAlgebra m) (gaussian x)) := by
@@ -417,10 +424,10 @@ theorem not_forall_gaussianDirectionalTerm_cliffordHermiteFactorBar_printed : ¬
     zero_add, Finset.range_one, Finset.sum_singleton, pow_zero, one_mul, one_smul, tsub_zero,
     cliffordHermiteFactorBar, cliffordHermiteRadial_index_zero, map_one, mul_one] at h1
   rw [CliffordPolynomial.ofClifford, cliffordPolynomialRealize_tmul, map_one, one_smul] at h1
-  have hc := eq_of_smul_one_eq (m := m) (a := 1) (b := bdessPropositionConstant m)
+  have hc := eq_of_smul_one_eq (m := m) (a := 1) (b := printedHermiteFourierConstant m)
     (by rw [one_smul]; exact h1)
   subst hm
-  rw [bdessPropositionConstant_three] at hc
+  rw [printedHermiteFourierConstant_three] at hc
   norm_num at hc
 
 /-- **The printed rescaled decomposition of p. 13 is false** [BDeSS03, §5]:
@@ -437,7 +444,7 @@ theorem not_forall_gaussianDirectionalTerm_inv_smul_printed : ¬ ∀ m : ℕ, 2 
       (∀ s ∈ range (k + 1), PolynomialRightMonogenic (Z s)) → ∀ σ : ℝ, 0 < σ →
         ∀ x : EuclideanPoint m,
           gaussianDirectionalTerm k u (σ⁻¹ • x) • (1 : EuclideanCliffordAlgebra m) =
-            (bdessPropositionConstant m / σ ^ k) • ∑ s ∈ range (k + 1),
+            (printedHermiteFourierConstant m / σ ^ k) • ∑ s ∈ range (k + 1),
               ((-1 : ℝ) ^ (k - s) * σ ^ s) • (CliffordAlgebra.ι (euclideanQuadraticForm m) u ^ s *
                 cliffordPolynomialRealize m (Z s) x * cliffordHermiteFactorBar s (k - s) (σ⁻¹ • x) *
                   algebraMap ℝ (EuclideanCliffordAlgebra m) (gaussian (σ⁻¹ • x))) := by
@@ -451,22 +458,24 @@ theorem not_forall_gaussianDirectionalTerm_inv_smul_printed : ¬ ∀ m : ℕ, 2 
     zero_add, Finset.range_one, Finset.sum_singleton, pow_zero, one_mul, one_smul, tsub_zero,
     cliffordHermiteFactorBar, cliffordHermiteRadial_index_zero, map_one, mul_one, div_one] at h1
   rw [CliffordPolynomial.ofClifford, cliffordPolynomialRealize_tmul, map_one, one_smul] at h1
-  have hc := eq_of_smul_one_eq (m := m) (a := 1) (b := bdessPropositionConstant m)
+  have hc := eq_of_smul_one_eq (m := m) (a := 1) (b := printedHermiteFourierConstant m)
     (by rw [one_smul]; exact h1)
   subst hm
-  rw [bdessPropositionConstant_three] at hc
+  rw [printedHermiteFourierConstant_three] at hc
   norm_num at hc
 
 /-- The printed constant of the final formula of [BDeSS03, §5], p. 14:
 `A_{m−1}Γ((m−1)/2)/(π^{m−1/2} 2^{m/2+1} σ^{m+i})`. -/
-def bdessFilterConstant (m : ℕ) (σ : ℝ) (i : ℕ) : ℝ :=
+def printedHermiteFilterConstant (m : ℕ) (σ : ℝ) (i : ℕ) : ℝ :=
   (sphereMeasure m).real Set.univ * Real.Gamma (((m : ℝ) - 1) / 2) /
     (π ^ ((m : ℝ) - 1 / 2) * 2 ^ ((m : ℝ) / 2 + 1) * σ ^ (m + i))
 
+@[deprecated (since := "2026-11-18")] alias bdessFilterConstant := printedHermiteFilterConstant
+
 /-- At `m = 3`, `σ = 1`, `i = 0` the printed constant is `2/(2π)^{3/2}`, twice the true one. -/
-theorem bdessFilterConstant_three :
-    bdessFilterConstant 3 1 0 = 2 * (1 / ((2 * π) ^ ((3 : ℕ) / 2 : ℝ) * 1 ^ (3 + 0))) := by
-  rw [bdessFilterConstant, sphereMeasure_real_univ_three]
+theorem printedHermiteFilterConstant_three :
+    printedHermiteFilterConstant 3 1 0 = 2 * (1 / ((2 * π) ^ ((3 : ℕ) / 2 : ℝ) * 1 ^ (3 + 0))) := by
+  rw [printedHermiteFilterConstant, sphereMeasure_real_univ_three]
   norm_num [Real.Gamma_one]
   have e1 : (2 * π) ^ ((3 : ℝ) / 2) = 2 * π * (√2 * √π) := by
     rw [show (3 : ℝ) / 2 = 1 + 1 / 2 by norm_num, Real.rpow_add (by positivity), Real.rpow_one,
@@ -483,6 +492,9 @@ theorem bdessFilterConstant_three :
   have : 0 < √π := Real.sqrt_pos.2 pi_pos
   have : 0 < √2 := by positivity
   field_simp
+
+@[deprecated (since := "2026-11-18")] alias bdessFilterConstant_three :=
+  printedHermiteFilterConstant_three
 
 /-- **The printed final formula of p. 14 is false** [BDeSS03, §5]:
 `D_α^{√2σ}(x) = A_{m−1}Γ((m−1)/2)/(π^{m−1/2} 2^{m/2+1} σ^{m+i₁}) (α!)^{−1/2}
@@ -503,7 +515,7 @@ theorem not_forall_hermiteFilterMulti_printed : ¬ ∀ m : ℕ, 2 ≤ m → ∀ 
           cliffordPolynomialRealize m (Z u s) x) →
       ∀ v : EuclideanPoint m,
         hermiteFilterMulti (√2 * σ) α (WithLp.toLp 2 x) • (1 : EuclideanCliffordAlgebra m) =
-          bdessFilterConstant m σ i • (1 / √(∏ j, ((α j).factorial : ℝ))) •
+          printedHermiteFilterConstant m σ i • (1 / √(∏ j, ((α j).factorial : ℝ))) •
             ∑ s ∈ range (i + 1), ((-1 : ℝ) ^ (i - s) * σ ^ s) •
               (smoothPartialMulti α (fun u => CliffordAlgebra.ι (euclideanQuadraticForm m) u ^ s *
                 cliffordPolynomialRealize m (Z u s) x) v *
@@ -544,7 +556,7 @@ theorem not_forall_hermiteFilterMulti_printed : ¬ ∀ m : ℕ, 2 ≤ m → ∀ 
     cliffordPolynomialRealize_tmul] at h1
   have hc := eq_of_smul_one_eq h1
   subst hm
-  rw [bdessFilterConstant_three] at hc
+  rw [printedHermiteFilterConstant_three] at hc
   have : 0 < (2 * π) ^ ((3 : ℕ) / 2 : ℝ) := by positivity
   rw [one_pow, mul_one] at hc
   have : 0 < 1 / (2 * π) ^ ((3 : ℕ) / 2 : ℝ) := by positivity

@@ -53,7 +53,7 @@ is `Spherical/Polyaxial/PolyaxialOrthogonality.lean`. The `L²` decomposition on
 2.3.1–2.3.2 `Spherical/Polyaxial/PolyaxialProjection.lean`, and the toroidal form (2.14) of §2.4.3
 `Spherical/Polyaxial/ToroidalLaurent.lean`; the integral representation (2.2)–(2.5) through the kernels
 `C⁺_{m_j,k_j}` is `Harmonic/Polyaxial/PolySphereSignKernel.lean`; the locally uniform convergence of Theorem 2.3.3 on a ball about
-the origin is `Polyaxial/Expansion.lean`.
+the origin is `Polyaxial/PolyaxialExpansion.lean`.
 
 See the reference key in `references.md`.
 -/

@@ -138,7 +138,7 @@ theorem smoothDirac_gaussian_smul {f : EuclideanPoint n → EuclideanCliffordAlg
   all_goals
     refine Finset.sum_congr rfl fun i _ => ?_
     simp only [smul_eq_mul, mul_smul_comm, smul_mul_assoc]
-  all_goals module
+  module
 
 /-! ### Rodrigues' formula -/
 

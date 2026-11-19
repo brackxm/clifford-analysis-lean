@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.CliffordHermiteL2
-public import ClassicalAnalysis.HilbertSumMultiplier
+public import ClassicalAnalysis.Operator.HilbertSumMultiplier
 
 /-!
 # The Clifford–Fourier transform
@@ -15,7 +15,7 @@ public import ClassicalAnalysis.HilbertSumMultiplier
 functions `φ_{s,P}` (`Spherical/CliffordHermiteL2.lean`), every operator `A` of
 `Spherical/CliffordHermiteFunctions.lean` with eigenvalue `μ_{s,k}` on `𝒱_{s,k}` has the operator
 exponential `exp(−i t A) = ∑_{s,k} e^{−i t μ_{s,k}} P_{s,k}` (`cliffordSpectralExp`), a unitary
-multiplier of the Hilbert sum (`ClassicalAnalysis/HilbertSumMultiplier.lean`):
+multiplier of the Hilbert sum (`ClassicalAnalysis/Operator/HilbertSumMultiplier.lean`):
 
 * `oscillatorExp` — `exp(−iπ/2 𝓗)`, eigenvalue `s + k`; `fourierL2_eq_oscillatorExp` —
   **the Fourier transform is `exp(−iπ/2 𝓗)` on `L²`**;
@@ -609,7 +609,7 @@ theorem angular_eq_zero_of_isRadial {f : CliffordSchwartz m} (hf : IsRadial f) (
     have h2 : (2 : ℝ) • fderiv ℝ f x v = 0 := by
       rw [two_smul]; nth_rewrite 2 [h1]; exact add_neg_cancel (fderiv ℝ f x v)
     exact (smul_eq_zero.1 h2).resolve_left two_ne_zero
-  rw [LinearMap.sub_apply, Module.End.mul_apply, Module.End.mul_apply, sub_apply, zero_apply]
+  rw [LinearMap.sub_apply, mul_apply_eq_comp, mul_apply_eq_comp, sub_apply, zero_apply]
   change schwartzCoordOp i (∂_{unitVec j} f) x - schwartzCoordOp j (∂_{unitVec i} f) x = 0
   rw [schwartzCoordOp_apply, schwartzCoordOp_apply, lineDerivOp_apply_eq_fderiv,
     lineDerivOp_apply_eq_fderiv, Complex.coe_smul, Complex.coe_smul, ← map_smul, ← map_smul,
@@ -620,7 +620,7 @@ theorem angular_eq_zero_of_isRadial {f : CliffordSchwartz m} (hf : IsRadial f) (
 theorem gamma_eq_zero_of_isRadial {f : CliffordSchwartz m} (hf : IsRadial f) :
     (schwartzDiracWeyl m).gamma f = 0 := by
   rw [DiracWeylSystem.gamma, LinearMap.neg_apply, LinearMap.sum_apply]
-  simp only [LinearMap.sum_apply, Module.End.mul_apply, angular_eq_zero_of_isRadial hf, map_zero,
+  simp only [LinearMap.sum_apply, mul_apply_eq_comp, angular_eq_zero_of_isRadial hf, map_zero,
     Finset.sum_const_zero, neg_zero]
 
 /-- `exp(−i t (Γ − m/2))` acts on an `L²` class annihilated by `Γ` (in the Schwartz sense) as
@@ -840,7 +840,7 @@ theorem hasSum_opExpSeries_of_eigen {A : Module.End ℂ (CliffordSchwartz m)} (t
   have hpow : ∀ n : ℕ, (A ^ n) f = c ^ n • f := fun n => by
     induction n with
     | zero => simp
-    | succ n ih => rw [pow_succ, Module.End.mul_apply, h, map_smul, ih, smul_smul, pow_succ, mul_comm]
+    | succ n ih => rw [pow_succ, mul_apply_eq_comp, h, map_smul, ih, smul_smul, pow_succ, mul_comm]
   simp_rw [hpow, smul_smul]
   have he := NormedSpace.expSeries_div_hasSum_exp (-(Complex.I * t) * c)
   rw [← Complex.exp_eq_exp_ℂ] at he
@@ -1250,9 +1250,9 @@ theorem map_pow_mul_of_cliffordHermiteSpan {Φ Ψ : CliffordSchwartz m → Cliff
   induction n generalizing f with
   | zero => simp
   | succ n ih =>
-    rw [pow_succ, Module.End.mul_apply, ih (f := (L₁ * L₂) f) (hL₁ _ (hL₂ _ hf)), Module.End.mul_apply,
+    rw [pow_succ, mul_apply_eq_comp, ih (f := (L₁ * L₂) f) (hL₁ _ (hL₂ _ hf)), mul_apply_eq_comp,
       hΦ _ (hL₂ _ hf),
-      hΨ _ hf, pow_succ (R₁ * R₂), Module.End.mul_apply, Module.End.mul_apply,
+      hΨ _ hf, pow_succ (R₁ * R₂), mul_apply_eq_comp, mul_apply_eq_comp,
       map_smul, map_smul, map_smul, pow_succ]
     module
 
@@ -1288,7 +1288,7 @@ theorem cliffordFourierSeries_pos_pow_two_mul_add_one (n : ℕ) {f : CliffordSch
         (-1 : ℂ) ^ n •
           (((schwartzDiracWeyl m).dirac ^ (2 * n + 1)) (cliffordFourierPlusSeries m f)) := by
   have hx := pos_mem_cliffordHermiteSpan hf
-  simp only [pow_succ _ (2 * n), Module.End.mul_apply]
+  simp only [pow_succ _ (2 * n), mul_apply_eq_comp]
   rw [(cliffordFourierSeries_pos_pow_two_mul n hx).1, (cliffordFourierSeries_pos_pow_two_mul n hx).2,
     (cliffordFourierSeries_pos hf).1, (cliffordFourierSeries_pos hf).2, map_neg]
   constructor <;> module
@@ -1325,7 +1325,7 @@ theorem cliffordFourierSeries_dirac_pow_two_mul_add_one (n : ℕ) {f : CliffordS
         (-1 : ℂ) ^ n •
           (((schwartzDiracWeyl m).pos ^ (2 * n + 1)) (cliffordFourierPlusSeries m f)) := by
   have hx := dirac_mem_cliffordHermiteSpan hf
-  simp only [pow_succ _ (2 * n), Module.End.mul_apply]
+  simp only [pow_succ _ (2 * n), mul_apply_eq_comp]
   rw [(cliffordFourierSeries_dirac_pow_two_mul n hx).1,
     (cliffordFourierSeries_dirac_pow_two_mul n hx).2, (cliffordFourierSeries_dirac hf).1,
     (cliffordFourierSeries_dirac hf).2, map_neg]
@@ -1391,7 +1391,7 @@ theorem opExpSeries_map_of_mul_eq {A B L : Module.End ℂ (CliffordSchwartz m)} 
   refine opExpSeries_map_eq hA (cliffordHermiteSpan_le_eigenSpan hB) hL (fun s k P hP => ?_) hf
   obtain ⟨c, hc⟩ := hB s k P hP
   have hc' : A (L (cliffordHermiteFunction m s P)) = c • L (cliffordHermiteFunction m s P) := by
-    rw [← Module.End.mul_apply, hAL, Module.End.mul_apply, hc, map_smul]
+    rw [← mul_apply_eq_comp, hAL, mul_apply_eq_comp, hc, map_smul]
   rw [opExpSeries_of_eigen t hc', opExpSeries_of_eigen t hc, map_smul]
 
 theorem oscillator_eigen {s k : ℕ} {P : CliffordPolynomial m}
@@ -1407,7 +1407,7 @@ theorem smul_one_add_smul_gamma_eigen (a b : ℂ) {s k : ℕ} {P : CliffordPolyn
     ∃ c : ℂ, (a • 1 + b • (schwartzDiracWeyl m).gamma) (cliffordHermiteFunction m s P) =
       c • cliffordHermiteFunction m s P :=
   ⟨a + b * cliffordHermiteGammaEigenvalue m k s, by
-    rw [LinearMap.add_apply, LinearMap.smul_apply, LinearMap.smul_apply, Module.End.one_apply,
+    rw [LinearMap.add_apply, LinearMap.smul_apply, LinearMap.smul_apply, one_apply_eq_self,
       gamma_cliffordHermiteFunction_of_mem hP, smul_smul, ← add_smul]⟩
 
 /-- `𝒟` is invariant under the Fourier transform. -/
@@ -1477,7 +1477,7 @@ theorem gammaShift_eigen {s k : ℕ} {P : CliffordPolynomial m}
     (hP : P ∈ homogeneousMonogenicSubmodule m k) :
     ((schwartzDiracWeyl m).gamma - ((m : ℂ) / 2) • 1) (cliffordHermiteFunction m s P) =
       ((gammaShiftEigen m (s, k) : ℝ) : ℂ) • cliffordHermiteFunction m s P := by
-  rw [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, gamma_cliffordHermiteFunction_of_mem hP, ← sub_smul]
+  rw [LinearMap.sub_apply, LinearMap.smul_apply, one_apply_eq_self, gamma_cliffordHermiteFunction_of_mem hP, ← sub_smul]
   congr 1
   simp [gammaShiftEigen]
 
@@ -1564,7 +1564,7 @@ theorem euler_mem_cliffordHermiteSpan {f : CliffordSchwartz m} (hf : f ∈ cliff
   have h : (schwartzDiracWeyl m).euler =
       -((schwartzDiracWeyl m).pos * (schwartzDiracWeyl m).dirac) - (schwartzDiracWeyl m).gamma := by
     rw [(schwartzDiracWeyl m).gamma_eq_neg_pos_mul_dirac_sub_euler]; abel
-  rw [h, LinearMap.sub_apply, LinearMap.neg_apply, Module.End.mul_apply]
+  rw [h, LinearMap.sub_apply, LinearMap.neg_apply, mul_apply_eq_comp]
   exact sub_mem (neg_mem (pos_mem_cliffordHermiteSpan (dirac_mem_cliffordHermiteSpan hf)))
     (gamma_mem_cliffordHermiteSpan hf)
 

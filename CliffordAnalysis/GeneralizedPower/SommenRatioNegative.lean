@@ -16,7 +16,7 @@ integrals `C^±_α(Pₖ)` with the Cauchy type integrals `Λ^±_η`, `η = α + 
 < 0` only `k = 0`: Sommen's ratio was proved through Gamma quotients whose arguments turn negative
 for `k ≥ 2`. Here, for real `−1 < α < 0` and every `k`:
 
-* `sommen_core` — `−N_k sin π(α + k) Γ((k−α)/2) Γ((α+k+2)/2) =
+* `sommenProd_mul_sin_mul_Gamma_eq` — `−N_k sin π(α + k) Γ((k−α)/2) Γ((α+k+2)/2) =
   N'_k (1 + cos π(α + k)) Γ((k−α+1)/2) Γ((α+k+1)/2)`, `N_k = ∏_{i<k} (α + 1 + 2i − k)`,
   `N'_k = ∏_{i<k} (α + 2 + 2i − k)` (`sommenProd`): all Gamma arguments are positive, the step
   `k → k + 2` is `Γ(x + 1) = x Γ(x)` with `N_{k+2} = (α − 1 − k)(α + 1 + k) N_k`
@@ -65,7 +65,7 @@ theorem sommenProd_add_two (c : ℝ) (k : ℕ) :
 /-- **The core of Sommen's ratio**, `−1 < α < 0`, every `k`:
 `−N_k sin π(α + k) Γ((k−α)/2) Γ((α+k+2)/2) = N'_k (1 + cos π(α + k)) Γ((k−α+1)/2) Γ((α+k+1)/2)`,
 `N_k = ∏_{i<k} (α + 1 + 2i − k)`, `N'_k = ∏_{i<k} (α + 2 + 2i − k)`. -/
-theorem sommen_core {α : ℝ} (hα : -1 < α) (hα0 : α < 0) (k : ℕ) :
+theorem sommenProd_mul_sin_mul_Gamma_eq {α : ℝ} (hα : -1 < α) (hα0 : α < 0) (k : ℕ) :
     -sommenProd (α + 1) k * Real.sin (π * (α + k)) * (Gamma ((k - α) / 2) *
         Gamma ((α + k + 2) / 2)) =
       sommenProd (α + 2) k * (1 + Real.cos (π * (α + k))) * (Gamma ((k - α + 1) / 2) *
@@ -141,9 +141,12 @@ theorem sommen_core {α : ℝ} (hα : -1 < α) (hα0 : α < 0) (k : ℕ) :
       rw [g1, g2, g3, g4, ts, tc]
       linear_combination ((α - 1 - K) * (α + 1 + K) * (K - α) * (α + K + 2) / 4) * h
 
+@[deprecated (since := "2026-11-18")] alias sommen_core := sommenProd_mul_sin_mul_Gamma_eq
+
 /-- **Sommen's ratio for `−1 < α < 0`, every `k`** [Som88, p. 109; DSS92, III.4.3, Remarks 4.3.2
 (1), (4.15), pp. 343, 345], `n ≥ 2`: `σ(η + 1) λ_{k+1}(Im t^α) = σ(η) λ_k(Re t^α)`,
-`η = α + k + n − 1`, from the closed forms (4.17) and `sommen_core`, all Gamma arguments
+`η = α + k + n − 1`, from the closed forms (4.17) and `sommenProd_mul_sin_mul_Gamma_eq`, all Gamma
+arguments
 positive. -/
 theorem betaHalf_mul_funkHeckeCoefficient_im_cpow_of_neg (hn : 2 ≤ n) (k : ℕ) {α : ℝ}
     (hα : -1 < α) (hα0 : α < 0) :
@@ -166,7 +169,7 @@ theorem betaHalf_mul_funkHeckeCoefficient_im_cpow_of_neg (hn : 2 ≤ n) (k : ℕ
       sommenProd (α + 2) k / D := by
     rw [Finset.prod_div_distrib]; rfl
   rw [hP1, hP2]
-  have hcore := sommen_core hα hα0 k
+  have hcore := sommenProd_mul_sin_mul_Gamma_eq hα hα0 k
   simp only [betaHalf]
   rw [show ((n : ℝ) + 1) / 2 + k - (α + k + n + 1) / 2 = (k - α) / 2 by ring,
     show (α + k + n - 1 + 1) / 2 = (α + k + n) / 2 by ring,
@@ -195,7 +198,7 @@ theorem planeWaveIntegral_cpow_eq_generalizedPowerIntegral_of_neg (hn : 2 ≤ n)
   planeWaveIntegral_cpow_eq_generalizedPowerIntegral_of_eqOn hn hM hα
     (by have := k.cast_nonneg (α := ℝ); linarith)
     (betaHalf_mul_funkHeckeCoefficient_im_cpow_of_neg hn k hα hα0)
-    (eqOn_planeWaveIntegral_cpow_generalizedPower_of_gt_neg_one hn hα hM)
+    (eqOn_planeWaveIntegral_cpow_generalizedPower hn hα hM)
 
 /-- **The plane-wave integrals are Cauchy type integrals below the hyperplane** [Som88, Theorem 1,
 p. 107; DSS92, III.4.3, Theorem 4.3.1, p. 341], `n ≥ 2`, `−1 < α < 0`, every `k`: on `x₀ < 0`,
@@ -212,7 +215,7 @@ theorem planeWaveIntegral_cpow_eq_generalizedPowerIntegralNeg_of_neg (hn : 2 ≤
   planeWaveIntegral_cpow_eq_generalizedPowerIntegralNeg_of_eqOn hn hM hα
     (by have := k.cast_nonneg (α := ℝ); linarith)
     (betaHalf_mul_funkHeckeCoefficient_im_cpow_of_neg hn k hα hα0)
-    (eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_gt_neg_one hn hα hM)
+    (eqOn_planeWaveIntegral_cpow_generalizedPower_neg hn hα hM)
 
 /-- `Re (−i)^α = cos(πα/2)`. -/
 theorem re_neg_I_cpow (α : ℝ) :

@@ -188,9 +188,9 @@ theorem eqOn_smoothCKLaplacian_iterate_zpow_neg_global (m j : ℕ) :
       conj ((fun z : ℂ => z ^ (-((j : ℤ) + 1))) z) := fun z _ =>
     (map_zpow₀ (starRingEnd ℂ) z _).symm
   have h₁ := (smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_holomorphic m isOpen_ne hf
-    hint).mono fun p hp => mem_axialDomain_holDomain_ne_zero hp
+    hint).mono fun p (hp : p ∈ {p | p ≠ 0}) => mem_axialDomain_holDomain_ne_zero hp
   have hE : SmoothCKMonogenicOnNhd (ckCauchyKernel (2 * m + 1)) {p | p ≠ 0} :=
-    smoothCKMonogenicOnNhd_ckCauchyKernel.mono fun p hp => mem_ckKernelDomain hp
+    smoothCKMonogenicOnNhd_ckCauchyKernel.mono fun p (hp : p ∈ {p | p ≠ 0}) => mem_ckKernelDomain hp
   have h₂ : SmoothCKMonogenicOnNhd (fun p => ((-4) ^ m * (m ! : ℝ) ^ 2 * (-1) ^ j / (j ! : ℝ)) •
       (smoothCKTimeDerivative^[j] (ckCauchyKernel (2 * m + 1))) p) {p | p ≠ 0} :=
     fun p hp => ((hE.iterate_smoothCKTimeDerivative (by omega) hΩ j) p hp).const_smul _
@@ -215,12 +215,12 @@ theorem eqOn_ckInversion_iterate_ckCauchyKernel_global (hn : n ≠ 0) (j : ℕ) 
     refine hEj.ckInversion.mono fun p hp => ⟨hp, ?_⟩
     show ckInversionMap p ≠ 0
     intro h0
-    have h := ckSqNorm_ckInversionMap p
+    have h := ckNormSq_ckInversionMap p
     rw [h0] at h
-    have : ckSqNorm (0 : ℝ × EuclideanPoint n) = 0 := by
-      simp [ckSqNorm, euclideanNormSq]
+    have : ckNormSq (0 : ℝ × EuclideanPoint n) = 0 := by
+      simp [ckNormSq, euclideanNormSq]
     rw [this] at h
-    exact (inv_ne_zero (ckSqNorm_pos hp).ne') h.symm
+    exact (inv_ne_zero (ckNormSq_pos hp).ne') h.symm
   have h₂ : SmoothCKMonogenicOnNhd (fun p => (∏ i ∈ Finset.range j, (-(n : ℝ) - i)) •
       ckRealize n (ckAppellPolynomial n j) p) {p | p ≠ 0} :=
     fun p _ => (smoothCKMonogenicAt_ckAppellPolynomial hn j p).const_smul _
@@ -245,12 +245,12 @@ theorem eqOn_ckInversion_ckAppellPolynomial (hn : n ≠ 0) (j : ℕ) :
   intro p hp
   have hφ : ckInversionMap p ≠ 0 := by
     intro h0
-    have h := ckSqNorm_ckInversionMap p
+    have h := ckNormSq_ckInversionMap p
     rw [h0] at h
-    have : ckSqNorm (0 : ℝ × EuclideanPoint n) = 0 := by
-      simp [ckSqNorm, euclideanNormSq]
+    have : ckNormSq (0 : ℝ × EuclideanPoint n) = 0 := by
+      simp [ckNormSq, euclideanNormSq]
     rw [this] at h
-    exact (inv_ne_zero (ckSqNorm_pos hp).ne') h.symm
+    exact (inv_ne_zero (ckNormSq_pos hp).ne') h.symm
   have h := eqOn_ckInversion_iterate_ckCauchyKernel_global hn j (show ckInversionMap p ≠ 0 from hφ)
   simp only at h
   rw [← ckInversion_ckInversion (smoothCKTimeDerivative^[j] (ckCauchyKernel n)) hp]
@@ -288,12 +288,12 @@ theorem eqOn_smoothCKLaplacian_iterate_pow_ckInversion (m j : ℕ) :
   intro p hp
   have hφ : ckInversionMap p ≠ 0 := by
     intro h0
-    have h := ckSqNorm_ckInversionMap p
+    have h := ckNormSq_ckInversionMap p
     rw [h0] at h
-    have : ckSqNorm (0 : ℝ × EuclideanPoint N) = 0 := by
-      simp [ckSqNorm, euclideanNormSq]
+    have : ckNormSq (0 : ℝ × EuclideanPoint N) = 0 := by
+      simp [ckNormSq, euclideanNormSq]
     rw [this] at h
-    exact (inv_ne_zero (ckSqNorm_pos hp).ne') h.symm
+    exact (inv_ne_zero (ckNormSq_pos hp).ne') h.symm
   -- the right side
   have hR : ckInversion (smoothCKLaplacian^[m] (smoothAxial N
       (holA fun z => z ^ (-((j : ℤ) + 1))) (holB fun z => z ^ (-((j : ℤ) + 1))))) p =

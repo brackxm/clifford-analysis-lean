@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Discrete.FundamentalSolution
-public import ClassicalAnalysis.UmbrellaVectors
+public import ClassicalAnalysis.Grid.UmbrellaVectors
 
 /-!
 # The Witt basis and the curvature model of the forward and backward basis vectors

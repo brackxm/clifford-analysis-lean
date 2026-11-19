@@ -59,7 +59,7 @@ theorem gegenbauerPolynomial_param_zero {k : ℕ} (hk : 0 < k) : gegenbauerPolyn
   rw [coeff_gegenbauerPolynomial, coeff_zero]
   split_ifs with h
   · obtain ⟨r, hr⟩ := h.2
-    rw [gegenbauerPolynomialCoeff, ascPochhammer_eval_zero, ite_eq_right (by omega)]
+    rw [ascPochhammer_eval_zero, ite_eq_right (by omega)]
     simp
   · rfl
 
@@ -233,7 +233,7 @@ theorem integral_one_sub_sq_rpow_mul_gegenbauer_even {α : ℝ} (hα : -1 < α) 
           (ascPochhammer ℝ j).eval (α - lam + 3 / 2 - j) /
         ((j ! : ℝ) * Gamma (α + 3 / 2 + j)) := by
   have hsum : ∀ t, (1 - t ^ 2) ^ α * (gegenbauerPolynomial lam (2 * j)).eval t =
-      ∑ i ∈ range (j + 1), gegenbauerTermCoeff lam (2 * j) i *
+      ∑ i ∈ range (j + 1), gegenbauerCoeff lam (2 * j) i *
         ((1 - t ^ 2) ^ α * t ^ (2 * (j - i))) := by
     intro t
     rw [gegenbauerPolynomial_eval_eq_sum, show 2 * j / 2 = j by omega, mul_sum]
@@ -258,7 +258,7 @@ theorem integral_one_sub_sq_rpow_mul_gegenbauer_even {α : ℝ} (hα : -1 < α) 
   obtain ⟨i, rfl⟩ : ∃ i, j = m + i := ⟨j - m, by omega⟩
   rw [show m + i + 1 - 1 - m = i by omega, show m + i - i = m by omega,
     show m + i - m = i by omega]
-  simp only [gegenbauerTermCoeff]
+  rw [gegenbauerCoeff_of_le (by omega)]
   rw [show 2 * (m + i) - i = m + i + m by omega, show 2 * (m + i) - 2 * i = 2 * m by omega,
     ascPochhammer_eval_add, factorial_two_mul_eq, ← Nat.add_choose_mul_factorial_mul_factorial m i,
     ← Nat.choose_symm_add]
@@ -309,7 +309,7 @@ def gegenbauerShiftedPolynomial (lam : ℝ) (k : ℕ) : ℝ[X] :=
 /-- `a_n = 0` for `n > k`, as `(−k)_n = 0`. -/
 theorem gegenbauerShiftedCoeff_of_lt (lam : ℝ) {k n : ℕ} (h : k < n) :
     gegenbauerShiftedCoeff lam k n = 0 := by
-  rw [gegenbauerShiftedCoeff, ascPochhammer_eval_neg_coe_nat_of_lt h]
+  rw [gegenbauerShiftedCoeff, ascPochhammer_eval_neg_natCast_of_lt h]
   simp
 
 /-- The coefficients of `gegenbauerShiftedPolynomial λ k` are the `a_n`. -/

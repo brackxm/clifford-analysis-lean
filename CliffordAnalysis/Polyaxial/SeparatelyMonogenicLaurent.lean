@@ -19,7 +19,7 @@ Cauchy formula on `∂G_m' × ∂G_k'` by expanding each Cauchy kernel inside an
 This file proves that theorem for functions separately monogenic for two actions `ρ₁`, `ρ₂` of
 `Cl_{0,a+1}`, `Cl_{0,b+1}` on a finite-dimensional real normed space `W`, on a product of shells
 `A = {r₁ < |x₁| < R₁} × {r₂ < |x₂| < R₂}`, `0 < rⱼ`, along the paper's route; the biregular case is
-`FunctionTheory/CKBiregularLaurent.lean`.
+`FunctionTheory/CK/CKBiregularLaurent.lean`.
 
 * **The Cauchy formula on an annulus for `W`-valued functions**
   (`actFlux_sub_actFlux_fundamentalSolution_sub`):
@@ -222,7 +222,7 @@ theorem actFlux_sub_actFlux_fundamentalSolution_sub [FiniteDimensional ℝ W]
         smul_eq_mul, ← Algebra.commutes, ← Algebra.smul_def]
     simp only [hDu, coordPartial_clm_comp _ (hdiff y hyU), Finset.mul_sum, mul_smul_comm, map_sum,
       map_smul, map_mul, LinearMap.sum_apply, LinearMap.smul_apply,
-      Module.End.mul_apply]
+      mul_apply_eq_comp]
     rw [Finset.sum_comm]
     have h0 := hD y hyU
     unfold actDirac at h0

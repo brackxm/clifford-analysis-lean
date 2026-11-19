@@ -401,11 +401,11 @@ theorem mem_span_polyaxialFischerGen {M : Fin N → Finset (Fin n)}
           · exact hDQ
           · exact hBQ i (by simp [hij, hi])
       have h2 := Submodule.apply_mem_span_image_of_mem_span ((blockPosition (M j)) ^ a) hQ
-      rw [Module.End.pow_apply] at h2
+      rw [pow_apply_eq_iterate] at h2
       refine Submodule.span_mono ?_ h2
       rintro _ ⟨G, ⟨e, P, k', rfl, hDP, hEP⟩, rfl⟩
       refine ⟨Function.update e j a, P, k', ?_, hDP, hEP⟩
-      rw [Module.End.pow_apply, blockPositionProd, Function.update_self,
+      rw [pow_apply_eq_iterate, blockPositionProd, Function.update_self,
         blockPositionProd_congr_of_mem P l fun i hi =>
           (Function.update_of_ne (fun h : i = j => hl.1 (h ▸ hi)) _ _).symm]
 
@@ -461,7 +461,7 @@ theorem polynomialScalarMul_one (F : CliffordPolynomial n) : polynomialScalarMul
 theorem blockPosition_iterate_smul (S : Finset (Fin n)) (a : ℕ) (c : ℝ)
     (F : CliffordPolynomial n) :
     (blockPosition S)^[a] (c • F) = c • (blockPosition S)^[a] F := by
-  rw [← Module.End.pow_apply, map_smul, Module.End.pow_apply]
+  rw [← pow_apply_eq_iterate, map_smul, pow_apply_eq_iterate]
 
 /-- `x_S^a (g F) = g x_S^a F` for a scalar polynomial `g`. -/
 theorem blockPosition_iterate_scalarMul (S : Finset (Fin n)) (a : ℕ)
@@ -527,7 +527,7 @@ def polyaxialFischerPiece (M : Fin N → Finset (Fin n)) (i : Fin N →₀ ℕ) 
     induction l with
     | nil => rfl
     | cons j l ih => rw [blockPositionProd, blockPositionProd, blockPositionProd, ih,
-        ← Module.End.pow_apply, map_add, Module.End.pow_apply, Module.End.pow_apply]
+        ← pow_apply_eq_iterate, map_add, pow_apply_eq_iterate, pow_apply_eq_iterate]
   map_smul' c P := by
     rw [RingHom.id_apply, ← LinearMap.map_smul_of_tower]
     congr 1

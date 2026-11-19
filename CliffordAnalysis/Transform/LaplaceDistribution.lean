@@ -21,15 +21,15 @@ Here, on the upper half-space and, by the same estimates, on the lower one:
 
 * `exists_norm_iteratedFDerivWithin_le_of_homogeneous` — derivatives of a function homogeneous
   of degree `a` off the origin, of order `i ≥ a`, are bounded on `|t| ≥ ρ`;
-  `exists_norm_iteratedFDerivWithin_euclideanAbs_le_of_le`,
-  `exists_norm_iteratedFDerivWithin_inv_euclideanAbs_le` for `|t|` and `|t|⁻¹`;
+  `exists_norm_iteratedFDerivWithin_euclideanNorm_le_of_le`,
+  `exists_norm_iteratedFDerivWithin_inv_euclideanNorm_le` for `|t|` and `|t|⁻¹`;
 * `norm_iteratedFDerivWithin_smul_le_of_le` — a Leibniz bound within a set;
 * `cliffordExpUpperCoeffCoord`, `cliffordExpUpperCoeffCoord_eq`,
   `contDiffOn_cliffordExpUpperCoeffCoord`,
   `exists_norm_iteratedFDerivWithin_cliffordExpUpperCoeffCoord_le`,
   `cliffordExpUpper_coord_eq` — `E₂ = e^{−|t| x₀} ∑_S H_S B_S` [BDS82, 15.4] in coordinates, with
   `B_S` homogeneous of degree `0`, so with bounded derivatives on `|t| ≥ ρ`;
-* `exists_norm_iteratedFDerivWithin_exp_euclideanAbs_le`,
+* `exists_norm_iteratedFDerivWithin_exp_euclideanNorm_le`,
   `exists_one_add_pow_mul_exp_le_of_le` — the derivatives of `e^{−|t| x₀}` and the weight
   `(1 + |t|)^N e^{−|t| x₀} ≤ C (1 + ρ)^N (1 + x₀⁻¹)^N e^{−ρ x₀}` on `|t| ≥ ρ`;
 * `exists_weighted_norm_iteratedFDeriv_cutoff_cliffordExpUpper_le` — **the weighted estimates
@@ -56,7 +56,7 @@ Here, on the upper half-space and, by the same estimates, on the lower one:
   with `|x₀|` for `x₀`, Theorem 31.9 there, and the independence of the cut-off;
 * `exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff_growth`,
   `exists_norm_iteratedFDerivWithin_smul_le_of_homogeneous_one`,
-  `exists_norm_iteratedFDerivWithin_euclideanAbs_smul_le`, `hasDerivAt_cliffordExpUpper_fst`,
+  `exists_norm_iteratedFDerivWithin_euclideanNorm_smul_le`, `hasDerivAt_cliffordExpUpper_fst`,
   `exists_weighted_norm_iteratedFDeriv_cutoff_fst_cliffordExpUpper_le` — towards the
   monogenicity of `LT`: the estimate for coefficients of linear growth (`g b`, `g` homogeneous of
   degree `1` with `|g(t)| ≤ |t|`, such as `|t|` or `tᵢ`), `∂₀ E₂ = −|t| E₂`, and the weighted
@@ -108,32 +108,32 @@ theorem exists_norm_iteratedFDerivWithin_le_of_homogeneous {F : Type*} [NormedAd
     (hf : ContDiffOn ℝ ∞ f {t | t ≠ 0}) {a : ℤ}
     (hhom : ∀ c : ℝ, 0 < c → ∀ t, f (c • t) = c ^ a • f t) {i : ℕ} (hai : a ≤ i) {ρ : ℝ}
     (hρ : 0 < ρ) :
-    ∃ B, 0 ≤ B ∧ ∀ t, ρ ≤ euclideanAbs t →
+    ∃ B, 0 ≤ B ∧ ∀ t, ρ ≤ euclideanNorm t →
       ‖iteratedFDerivWithin ℝ i f {t | t ≠ 0} t‖ ≤ B := by
   set U : Set (EuclideanPoint n) := {t | t ≠ 0}
   have hU : UniqueDiffOn ℝ U := isOpen_ne.uniqueDiffOn
-  have habs0 : euclideanAbs (0 : EuclideanPoint n) = 0 := by simp [euclideanAbs]
-  set S : Set (EuclideanPoint n) := {u | euclideanAbs u = ρ}
+  have habs0 : euclideanNorm (0 : EuclideanPoint n) = 0 := by simp [euclideanNorm, euclideanNormSq]
+  set S : Set (EuclideanPoint n) := {u | euclideanNorm u = ρ}
   have hS : IsCompact S := (isCompact_closedBall (0 : EuclideanPoint n) ρ).of_isClosed_subset
-    (isClosed_eq continuous_euclideanAbs continuous_const) fun u hu => by
+    (isClosed_eq continuous_euclideanNorm continuous_const) fun u hu => by
       rw [mem_closedBall_zero_iff]
-      exact (norm_le_euclideanAbs u).trans (le_of_eq hu)
+      exact (norm_le_euclideanNorm u).trans (le_of_eq hu)
   have hSU : S ⊆ U := fun u hu h0 => by
-    have : euclideanAbs u = ρ := hu
+    have : euclideanNorm u = ρ := hu
     rw [h0, habs0] at this
     exact hρ.ne this
   obtain ⟨B0, hB0⟩ := hS.exists_bound_of_continuousOn
     ((hf.continuousOn_iteratedFDerivWithin (m := i) (mod_cast le_top) hU).mono hSU)
   refine ⟨|B0|, abs_nonneg _, fun t ht => ?_⟩
-  have ht0 : 0 < euclideanAbs t := hρ.trans_le ht
+  have ht0 : 0 < euclideanNorm t := hρ.trans_le ht
   have htU : t ∈ U := fun h0 => by rw [h0, habs0] at ht0; exact lt_irrefl _ ht0
-  set c := euclideanAbs t / ρ
+  set c := euclideanNorm t / ρ
   have hc0 : 0 < c := div_pos ht0 hρ
   have hc1 : 1 ≤ c := (one_le_div hρ).2 ht
   set u := c⁻¹ • t
   have hu : u ∈ S := by
-    change euclideanAbs (c⁻¹ • t) = ρ
-    rw [euclideanAbs_smul, abs_of_pos (inv_pos.2 hc0)]
+    change euclideanNorm (c⁻¹ • t) = ρ
+    rw [euclideanNorm_smul, abs_of_pos (inv_pos.2 hc0)]
     simp only [c]
     field_simp
   set L : EuclideanPoint n →L[ℝ] EuclideanPoint n := c • ContinuousLinearMap.id ℝ _
@@ -168,27 +168,33 @@ theorem exists_norm_iteratedFDerivWithin_le_of_homogeneous {F : Type*} [NormedAd
   exact le_of_mul_le_mul_left this hci
 
 /-- The derivatives of order `≥ 1` of `|t|` are bounded on `|t| ≥ ρ`. -/
-theorem exists_norm_iteratedFDerivWithin_euclideanAbs_le_of_le {i : ℕ} (hi : 1 ≤ i) {ρ : ℝ}
+theorem exists_norm_iteratedFDerivWithin_euclideanNorm_le_of_le {i : ℕ} (hi : 1 ≤ i) {ρ : ℝ}
     (hρ : 0 < ρ) :
-    ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t →
-      ‖iteratedFDerivWithin ℝ i (euclideanAbs (n := n)) {t | t ≠ 0} t‖ ≤ B :=
-  exists_norm_iteratedFDerivWithin_le_of_homogeneous contDiffOn_euclideanAbs (a := 1)
-    (fun c hc t => by rw [euclideanAbs_smul, abs_of_pos hc, zpow_one, smul_eq_mul])
+    ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t →
+      ‖iteratedFDerivWithin ℝ i (euclideanNorm (n := n)) {t | t ≠ 0} t‖ ≤ B :=
+  exists_norm_iteratedFDerivWithin_le_of_homogeneous contDiffOn_euclideanNorm (a := 1)
+    (fun c hc t => by rw [euclideanNorm_smul, abs_of_pos hc, zpow_one, smul_eq_mul])
     (by exact_mod_cast hi) hρ
 
+@[deprecated (since := "2026-11-18")] alias exists_norm_iteratedFDerivWithin_euclideanAbs_le_of_le :=
+  exists_norm_iteratedFDerivWithin_euclideanNorm_le_of_le
+
 /-- The derivatives of `|t|⁻¹` are bounded on `|t| ≥ ρ`. -/
-theorem exists_norm_iteratedFDerivWithin_inv_euclideanAbs_le (i : ℕ) {ρ : ℝ} (hρ : 0 < ρ) :
-    ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t →
-      ‖iteratedFDerivWithin ℝ i (fun t => (euclideanAbs t)⁻¹) {t | t ≠ 0} t‖ ≤ B := by
+theorem exists_norm_iteratedFDerivWithin_inv_euclideanNorm_le (i : ℕ) {ρ : ℝ} (hρ : 0 < ρ) :
+    ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t →
+      ‖iteratedFDerivWithin ℝ i (fun t => (euclideanNorm t)⁻¹) {t | t ≠ 0} t‖ ≤ B := by
   refine exists_norm_iteratedFDerivWithin_le_of_homogeneous
-    (fun t ht => (contDiffAt_euclideanAbs ht).contDiffWithinAt.inv ?_) (a := -1)
+    (fun t ht => (contDiffAt_euclideanNorm ht).contDiffWithinAt.inv ?_) (a := -1)
     (fun c hc t => by
-      show (euclideanAbs (c • t))⁻¹ = c ^ (-1 : ℤ) • (euclideanAbs t)⁻¹
+      show (euclideanNorm (c • t))⁻¹ = c ^ (-1 : ℤ) • (euclideanNorm t)⁻¹
       rw [smul_eq_mul]
-      rw [euclideanAbs_smul, abs_of_pos hc, mul_inv, zpow_neg_one])
+      rw [euclideanNorm_smul, abs_of_pos hc, mul_inv, zpow_neg_one])
     (by omega) hρ
-  have : 0 < euclideanAbs t := Real.sqrt_pos.2 (sum_sq_pos_of_ne_zero ht)
+  have : 0 < euclideanNorm t := Real.sqrt_pos.2 (sum_sq_pos_of_ne_zero ht)
   exact this.ne'
+
+@[deprecated (since := "2026-11-18")] alias exists_norm_iteratedFDerivWithin_inv_euclideanAbs_le :=
+  exists_norm_iteratedFDerivWithin_inv_euclideanNorm_le
 
 /-! ## A Leibniz bound within a set -/
 
@@ -229,53 +235,55 @@ local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 /-- The coefficients `B_S(t) = ½ [e_S − |t|⁻¹ ∑ⱼ ± tⱼ eⱼ e_{S △ {j}}]` in coordinates. -/
 def cliffordExpUpperCoeffCoord (S : Finset (Fin n)) (t : EuclideanPoint n) :
     EuclideanCliffordCoordinates n :=
-  (1 / 2 : ℝ) • (𝔈 (euclideanCliffordMonomial n S) - (euclideanAbs t)⁻¹ • cliffordExpOddCLM S t)
+  (1 / 2 : ℝ) • (𝔈 (euclideanCliffordMonomial n S) - (euclideanNorm t)⁻¹ • cliffordExpOddCLM S t)
 
 theorem cliffordExpUpperCoeffCoord_eq (S : Finset (Fin n)) (t : EuclideanPoint n) :
     𝔈 (cliffordExpUpperCoeff t S) = cliffordExpUpperCoeffCoord S t := by
   rw [cliffordExpUpperCoeff, cliffordExpUpperCoeffCoord, map_smul, map_sub, map_smul,
     cliffordExpOddCLM_apply]
+  rfl
 
 theorem contDiffOn_cliffordExpUpperCoeffCoord (S : Finset (Fin n)) :
     ContDiffOn ℝ ∞ (cliffordExpUpperCoeffCoord (n := n) S) {t | t ≠ 0} := by
-  have hinv : ContDiffOn ℝ ∞ (fun t : EuclideanPoint n => (euclideanAbs t)⁻¹) {t | t ≠ 0} :=
-    fun t ht => (contDiffAt_euclideanAbs ht).contDiffWithinAt.inv
+  have hinv : ContDiffOn ℝ ∞ (fun t : EuclideanPoint n => (euclideanNorm t)⁻¹) {t | t ≠ 0} :=
+    fun t ht => (contDiffAt_euclideanNorm ht).contDiffWithinAt.inv
       (Real.sqrt_pos.2 (sum_sq_pos_of_ne_zero ht)).ne'
   exact (contDiffOn_const.sub (hinv.smul (cliffordExpOddCLM S).contDiff.contDiffOn)).const_smul _
 
 /-- **The derivatives of `B_S` are bounded on `|t| ≥ ρ`**: `B_S` is homogeneous of degree `0`. -/
 theorem exists_norm_iteratedFDerivWithin_cliffordExpUpperCoeffCoord_le (S : Finset (Fin n))
     (i : ℕ) {ρ : ℝ} (hρ : 0 < ρ) :
-    ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t →
+    ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t →
       ‖iteratedFDerivWithin ℝ i (cliffordExpUpperCoeffCoord S) {t | t ≠ 0} t‖ ≤ B := by
   refine exists_norm_iteratedFDerivWithin_le_of_homogeneous
     (contDiffOn_cliffordExpUpperCoeffCoord S) (a := 0) (fun c hc t => ?_) (by omega) hρ
   rw [zpow_zero, one_smul, cliffordExpUpperCoeffCoord, cliffordExpUpperCoeffCoord, map_smul,
-    euclideanAbs_smul, abs_of_pos hc, smul_smul]
+    euclideanNorm_smul, abs_of_pos hc, smul_smul]
   congr 2
-  by_cases ht : euclideanAbs t = 0
+  by_cases ht : euclideanNorm t = 0
   · rw [ht]; simp
   · field_simp
 
 /-- **`E₂` in coordinates**: `E₂(t, x) = e^{−|t| x₀} ∑_S H_S(t, x) B_S(t)`. -/
 theorem cliffordExpUpper_coord_eq (t : EuclideanPoint n) (x₀ : ℝ) (x : EuclideanPoint n) :
-    𝔈 (cliffordExpUpper t (x₀, x)) = Real.exp (-(euclideanAbs t * x₀)) •
+    𝔈 (cliffordExpUpper t (x₀, x)) = Real.exp (-(euclideanNorm t * x₀)) •
       ∑ S, cliffordExpCoeff t x S • cliffordExpUpperCoeffCoord S t := by
   rw [cliffordExpUpper_eq_sum, map_smul, map_sum]
   simp only [map_smul, cliffordExpUpperCoeffCoord_eq]
+  rfl
 
 /-- **The derivatives of `e^{−|t| x₀}` on `|t| ≥ ρ`**: for `x₀ ≥ 0` and `j ≤ N`,
 `‖D^j e^{−|t| x₀}‖ ≤ N! (1 + x₀)^N D^N e^{−|t| x₀}`, `D` independent of `t` and `x₀`; by
 Faà di Bruno and the bounds on the derivatives of `|t|`. -/
-theorem exists_norm_iteratedFDerivWithin_exp_euclideanAbs_le (N : ℕ) {ρ : ℝ} (hρ : 0 < ρ) :
-    ∃ D, 1 ≤ D ∧ ∀ x₀ : ℝ, 0 ≤ x₀ → ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t → ∀ j ≤ N,
-      ‖iteratedFDerivWithin ℝ j (fun t => Real.exp (-(euclideanAbs t * x₀))) {t | t ≠ 0} t‖ ≤
-        N ! * ((1 + x₀) ^ N * Real.exp (-(euclideanAbs t * x₀))) * D ^ N := by
-  have hB : ∀ j : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t → 1 ≤ j →
-      ‖iteratedFDerivWithin ℝ j (euclideanAbs (n := n)) {t | t ≠ 0} t‖ ≤ B := fun j => by
+theorem exists_norm_iteratedFDerivWithin_exp_euclideanNorm_le (N : ℕ) {ρ : ℝ} (hρ : 0 < ρ) :
+    ∃ D, 1 ≤ D ∧ ∀ x₀ : ℝ, 0 ≤ x₀ → ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t → ∀ j ≤ N,
+      ‖iteratedFDerivWithin ℝ j (fun t => Real.exp (-(euclideanNorm t * x₀))) {t | t ≠ 0} t‖ ≤
+        N ! * ((1 + x₀) ^ N * Real.exp (-(euclideanNorm t * x₀))) * D ^ N := by
+  have hB : ∀ j : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t → 1 ≤ j →
+      ‖iteratedFDerivWithin ℝ j (euclideanNorm (n := n)) {t | t ≠ 0} t‖ ≤ B := fun j => by
     rcases Nat.eq_zero_or_pos j with rfl | hj
     · exact ⟨0, le_rfl, fun t _ h => absurd h (by norm_num)⟩
-    · obtain ⟨B, hB0, hB⟩ := exists_norm_iteratedFDerivWithin_euclideanAbs_le_of_le (n := n) hj hρ
+    · obtain ⟨B, hB0, hB⟩ := exists_norm_iteratedFDerivWithin_euclideanNorm_le_of_le (n := n) hj hρ
       exact ⟨B, hB0, fun t ht _ => hB t ht⟩
   choose B hB0 hB using hB
   set D := 1 + ∑ j ∈ Finset.range (N + 1), B j
@@ -285,37 +293,40 @@ theorem exists_norm_iteratedFDerivWithin_exp_euclideanAbs_le (N : ℕ) {ρ : ℝ
   set U : Set (EuclideanPoint n) := {t | t ≠ 0}
   have hU : UniqueDiffOn ℝ U := isOpen_ne.uniqueDiffOn
   have htU : t ∈ U := fun h0 => by
-    have : euclideanAbs t = 0 := by rw [h0]; simp [euclideanAbs]
+    have : euclideanNorm t = 0 := by rw [h0]; simp [euclideanNorm, euclideanNormSq]
     linarith
   have hg : ContDiff ℝ ∞ fun s : ℝ => Real.exp (-x₀ * s) := by fun_prop
-  have ha_eq : (fun t : EuclideanPoint n => Real.exp (-(euclideanAbs t * x₀))) =
-      (fun s : ℝ => Real.exp (-x₀ * s)) ∘ euclideanAbs (n := n) := by
+  have ha_eq : (fun t : EuclideanPoint n => Real.exp (-(euclideanNorm t * x₀))) =
+      (fun s : ℝ => Real.exp (-x₀ * s)) ∘ euclideanNorm (n := n) := by
     funext t; simp only [Function.comp_apply]; ring_nf
   have hC : ∀ i, i ≤ j → ‖iteratedFDerivWithin ℝ i (fun s : ℝ => Real.exp (-x₀ * s)) univ
-      (euclideanAbs t)‖ ≤ (1 + x₀) ^ N * Real.exp (-(euclideanAbs t * x₀)) := by
+      (euclideanNorm t)‖ ≤ (1 + x₀) ^ N * Real.exp (-(euclideanNorm t * x₀)) := by
     intro i hi
     rw [iteratedFDerivWithin_univ, norm_iteratedFDeriv_eq_norm_iteratedDeriv,
       iteratedDeriv_exp_const_mul, Real.norm_eq_abs, abs_mul, abs_pow,
       abs_of_pos (Real.exp_pos _), abs_neg, abs_of_nonneg hx₀]
-    have he : Real.exp (-x₀ * euclideanAbs t) = Real.exp (-(euclideanAbs t * x₀)) := by ring_nf
+    have he : Real.exp (-x₀ * euclideanNorm t) = Real.exp (-(euclideanNorm t * x₀)) := by ring_nf
     rw [he]
     gcongr
     calc x₀ ^ i ≤ (1 + x₀) ^ i := pow_le_pow_left₀ hx₀ (by linarith) i
       _ ≤ (1 + x₀) ^ N := pow_le_pow_right₀ (by linarith) (hi.trans hj)
   have hD' : ∀ i, 1 ≤ i → i ≤ j →
-      ‖iteratedFDerivWithin ℝ i (euclideanAbs (n := n)) U t‖ ≤ D ^ i := fun i h1 h2 => by
+      ‖iteratedFDerivWithin ℝ i (euclideanNorm (n := n)) U t‖ ≤ D ^ i := fun i h1 h2 => by
     calc _ ≤ B i := hB i t ht h1
       _ ≤ ∑ j ∈ Finset.range (N + 1), B j :=
           Finset.single_le_sum (f := B) (fun j _ => hB0 j) (Finset.mem_range.2 (by omega))
       _ ≤ D := by linarith
       _ ≤ D ^ i := le_self_pow₀ hD1 (by omega)
-  have h := norm_iteratedFDerivWithin_comp_le hg.contDiffOn contDiffOn_euclideanAbs
+  have h := norm_iteratedFDerivWithin_comp_le hg.contDiffOn contDiffOn_euclideanNorm
     (n := j) (by exact_mod_cast le_top) uniqueDiffOn_univ hU (mapsTo_univ _ _) htU hC hD'
   rw [← ha_eq] at h
   refine h.trans ?_
-  have hc0 : 0 ≤ (1 + x₀) ^ N * Real.exp (-(euclideanAbs t * x₀)) := by positivity
+  have hc0 : 0 ≤ (1 + x₀) ^ N * Real.exp (-(euclideanNorm t * x₀)) := by positivity
   refine mul_le_mul (mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.factorial_le hj) hc0)
     (pow_le_pow_right₀ hD1 hj) (by positivity) (by positivity)
+
+@[deprecated (since := "2026-11-18")] alias exists_norm_iteratedFDerivWithin_exp_euclideanAbs_le :=
+  exists_norm_iteratedFDerivWithin_exp_euclideanNorm_le
 
 /-- `(1 + |t|)^N e^{−|t| x₀} ≤ C (1 + ρ)^N (1 + x₀⁻¹)^N e^{−ρ x₀}` on `|t| ≥ ρ`, `x₀ > 0`. -/
 theorem exists_one_add_pow_mul_exp_le_of_le (N : ℕ) :
@@ -354,19 +365,19 @@ theorem exists_one_add_pow_mul_exp_le_of_le (N : ℕ) :
 `O((1 + |t|)^m)` on `|t| ≥ ρ`. -/
 private theorem exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff_pow (m : ℕ)
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A)
     {b : Finset (Fin n) → EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hb : ∀ S, ContDiffOn ℝ ∞ (b S) {t | t ≠ 0})
     (hbB : ∀ (S : Finset (Fin n)) (j : ℕ), ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n,
-      ρ ≤ euclideanAbs t →
-        ‖iteratedFDerivWithin ℝ j (b S) {t | t ≠ 0} t‖ ≤ B * (1 + euclideanAbs t) ^ m) (N : ℕ) :
+      ρ ≤ euclideanNorm t →
+        ‖iteratedFDerivWithin ℝ j (b S) {t | t ≠ 0} t‖ ≤ B * (1 + euclideanNorm t) ^ m) (N : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ y : ℝ, 0 < y → ∀ x : EuclideanPoint n, ∀ i ≤ N, ∀ t : EuclideanPoint n,
-      (1 + ‖t‖) ^ N * ‖iteratedFDeriv ℝ i (fun t => α t • (Real.exp (-(euclideanAbs t * y)) •
+      (1 + ‖t‖) ^ N * ‖iteratedFDeriv ℝ i (fun t => α t • (Real.exp (-(euclideanNorm t * y)) •
         ∑ S, cliffordExpCoeff t x S • b S t)) t‖ ≤
         C * (1 + y) ^ N * (1 + y⁻¹) ^ (N + m) * (1 + ‖x‖) ^ (N * n) *
           Real.exp (-(ρ * y)) := by
-  obtain ⟨D, hD1, hD⟩ := exists_norm_iteratedFDerivWithin_exp_euclideanAbs_le (n := n) N hρ
+  obtain ⟨D, hD1, hD⟩ := exists_norm_iteratedFDerivWithin_exp_euclideanNorm_le (n := n) N hρ
   choose Aα hAα using hαb
   set Aa : ℝ := ∑ j ∈ Finset.range (N + 1), |Aα j|
   choose Bb hBb0 hBb using hbB
@@ -384,23 +395,23 @@ private theorem exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff_pow (m : 
   set U : Set (EuclideanPoint n) := {t | t ≠ 0}
   have hUo : IsOpen U := isOpen_ne
   have hU : UniqueDiffOn ℝ U := hUo.uniqueDiffOn
-  have hsup : ‖t‖ ≤ euclideanAbs t := norm_le_euclideanAbs t
+  have hsup : ‖t‖ ≤ euclideanNorm t := norm_le_euclideanNorm t
   have hRHS : 0 ≤ K * Cw * (1 + ρ) ^ (N + m) * (1 + y) ^ N * (1 + y⁻¹) ^ (N + m) *
       (1 + ‖x‖) ^ (N * n) *
       Real.exp (-(ρ * y)) := by
     have : 0 ≤ y⁻¹ := (inv_pos.2 hy).le
     positivity
-  by_cases ht : ρ ≤ euclideanAbs t
+  by_cases ht : ρ ≤ euclideanNorm t
   · have htU : t ∈ U := fun h0 => by
-      have : euclideanAbs t = 0 := by rw [h0]; simp [euclideanAbs]
+      have : euclideanNorm t = 0 := by rw [h0]; simp [euclideanNorm, euclideanNormSq]
       linarith
-    set e : EuclideanPoint n → ℝ := fun t => Real.exp (-(euclideanAbs t * y))
+    set e : EuclideanPoint n → ℝ := fun t => Real.exp (-(euclideanNorm t * y))
     have he : ContDiffOn ℝ ∞ e U := by
       have hg : ContDiff ℝ ∞ fun s : ℝ => Real.exp (-y * s) := by fun_prop
-      have ha_eq : e = (fun s : ℝ => Real.exp (-y * s)) ∘ euclideanAbs (n := n) := by
+      have ha_eq : e = (fun s : ℝ => Real.exp (-y * s)) ∘ euclideanNorm (n := n) := by
         funext t; simp only [e, Function.comp_apply]; ring_nf
       rw [ha_eq]
-      exact hg.comp_contDiffOn contDiffOn_euclideanAbs
+      exact hg.comp_contDiffOn contDiffOn_euclideanNorm
     have hHS : ∀ S, ContDiffOn ℝ ∞ (fun t => cliffordExpCoeff t x S) U := fun S =>
       (contDiff_cliffordExpCoeff x S).contDiffOn
     have hprodS : ∀ S, ContDiffOn ℝ ∞
@@ -423,7 +434,7 @@ private theorem exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff_pow (m : 
           (Finset.mem_range.2 (by omega))
       · linarith [norm_nonneg x]
     have hbB : ∀ S, ∀ j ≤ N,
-        ‖iteratedFDerivWithin ℝ j (b S) U t‖ ≤ Bt * (1 + euclideanAbs t) ^ m := fun S j hj => by
+        ‖iteratedFDerivWithin ℝ j (b S) U t‖ ≤ Bt * (1 + euclideanNorm t) ^ m := fun S j hj => by
       refine (hBb S j t ht).trans ?_
       gcongr
       calc Bb S j ≤ ∑ j ∈ Finset.range (N + 1), Bb S j :=
@@ -432,7 +443,7 @@ private theorem exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff_pow (m : 
             (fun S _ => Finset.sum_nonneg fun j _ => hBb0 S j) (Finset.mem_univ S)
     have hbP : ∀ S, ∀ j ≤ N, ‖iteratedFDerivWithin ℝ j
         (fun t => cliffordExpCoeff t x S • b S t) U t‖ ≤
-        2 ^ N * (MH * (1 + ‖x‖) ^ (N * n)) * (Bt * (1 + euclideanAbs t) ^ m) := fun S j hj => by
+        2 ^ N * (MH * (1 + ‖x‖) ^ (N * n)) * (Bt * (1 + euclideanNorm t) ^ m) := fun S j hj => by
       refine (norm_iteratedFDerivWithin_smul_le_of_le hU (hHS S)
         (hb S) htU j (fun l hl => hbH S l (hl.trans hj))
         (fun l hl => hbB S l (hl.trans hj))).trans ?_
@@ -441,7 +452,7 @@ private theorem exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff_pow (m : 
     have hbS : ∀ j ≤ N, ‖iteratedFDerivWithin ℝ j
         (fun t => ∑ S, cliffordExpCoeff t x S • b S t) U t‖ ≤
         Fintype.card (Finset (Fin n)) *
-          (2 ^ N * (MH * (1 + ‖x‖) ^ (N * n)) * (Bt * (1 + euclideanAbs t) ^ m)) :=
+          (2 ^ N * (MH * (1 + ‖x‖) ^ (N * n)) * (Bt * (1 + euclideanNorm t) ^ m)) :=
       fun j hj => by
         rw [iteratedFDerivWithin_fun_sum_apply hU htU fun S _ => ((hprodS S) t htU).of_le
           (mod_cast le_top)]
@@ -454,7 +465,7 @@ private theorem exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff_pow (m : 
         (fun t => e t • ∑ S, cliffordExpCoeff t x S • b S t) U t‖ ≤
         2 ^ N * (N ! * ((1 + y) ^ N * e t) * D ^ N) *
           (Fintype.card (Finset (Fin n)) * (2 ^ N * (MH * (1 + ‖x‖) ^ (N * n)) *
-              (Bt * (1 + euclideanAbs t) ^ m))) :=
+              (Bt * (1 + euclideanNorm t) ^ m))) :=
       fun j hj => by
         refine (norm_iteratedFDerivWithin_smul_le_of_le hU he hsumS htU j
           (fun l hl => hbe l (hl.trans hj)) (fun l hl => hbS l (hl.trans hj))).trans ?_
@@ -469,27 +480,27 @@ private theorem exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff_pow (m : 
     have hmain := norm_iteratedFDerivWithin_smul_le_of_le hU hα.contDiffOn hEs htU i
       (fun l hl => hbα l (hl.trans hi)) (fun l hl => hbE l (hl.trans hi))
     have hw := hCw hρ.le ht hy
-    have hwt : (1 + ‖t‖) ^ N ≤ (1 + euclideanAbs t) ^ N := by gcongr
+    have hwt : (1 + ‖t‖) ^ N ≤ (1 + euclideanNorm t) ^ N := by gcongr
     have hfac : 2 ^ i * Aa * (2 ^ N * (N ! * ((1 + y) ^ N * e t) * D ^ N) *
         (Fintype.card (Finset (Fin n)) * (2 ^ N * (MH * (1 + ‖x‖) ^ (N * n)) *
-            (Bt * (1 + euclideanAbs t) ^ m)))) ≤
-        K * (1 + y) ^ N * (1 + ‖x‖) ^ (N * n) * (e t * (1 + euclideanAbs t) ^ m) := by
+            (Bt * (1 + euclideanNorm t) ^ m)))) ≤
+        K * (1 + y) ^ N * (1 + ‖x‖) ^ (N * n) * (e t * (1 + euclideanNorm t) ^ m) := by
       have h2 : (2 : ℝ) ^ i ≤ 2 ^ N := pow_le_pow_right₀ one_le_two hi
       calc _ ≤ 2 ^ N * Aa * (2 ^ N * (N ! * ((1 + y) ^ N * e t) * D ^ N) *
             (Fintype.card (Finset (Fin n)) * (2 ^ N * (MH * (1 + ‖x‖) ^ (N * n)) *
-                (Bt * (1 + euclideanAbs t) ^ m)))) := by
+                (Bt * (1 + euclideanNorm t) ^ m)))) := by
             gcongr
-        _ = K * (1 + y) ^ N * (1 + ‖x‖) ^ (N * n) * (e t * (1 + euclideanAbs t) ^ m) := by
+        _ = K * (1 + y) ^ N * (1 + ‖x‖) ^ (N * n) * (e t * (1 + euclideanNorm t) ^ m) := by
             simp only [K]; ring
     calc (1 + ‖t‖) ^ N * ‖iteratedFDerivWithin ℝ i
           (fun t => α t • (e t • ∑ S, cliffordExpCoeff t x S • b S t))
           U t‖
-        ≤ (1 + euclideanAbs t) ^ N *
-            (K * (1 + y) ^ N * (1 + ‖x‖) ^ (N * n) * (e t * (1 + euclideanAbs t) ^ m)) := by
+        ≤ (1 + euclideanNorm t) ^ N *
+            (K * (1 + y) ^ N * (1 + ‖x‖) ^ (N * n) * (e t * (1 + euclideanNorm t) ^ m)) := by
           gcongr
           exact hmain.trans hfac
       _ = K * (1 + y) ^ N * (1 + ‖x‖) ^ (N * n) *
-            ((1 + euclideanAbs t) ^ (N + m) * Real.exp (-(euclideanAbs t * y))) := by
+            ((1 + euclideanNorm t) ^ (N + m) * Real.exp (-(euclideanNorm t * y))) := by
           simp only [e]; ring
       _ ≤ K * (1 + y) ^ N * (1 + ‖x‖) ^ (N * n) *
             (Cw * (1 + ρ) ^ (N + m) * (1 + y⁻¹) ^ (N + m) * Real.exp (-(ρ * y))) := by gcongr
@@ -497,10 +508,10 @@ private theorem exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff_pow (m : 
             Real.exp (-(ρ * y)) := by ring
   · -- near the origin the function vanishes
     replace ht := not_le.1 ht
-    have hev : (fun t => α t • (Real.exp (-(euclideanAbs t * y)) •
+    have hev : (fun t => α t • (Real.exp (-(euclideanNorm t * y)) •
         ∑ S, cliffordExpCoeff t x S • b S t)) =ᶠ[𝓝 t] fun _ => 0 := by
-      have hopen : IsOpen {s : EuclideanPoint n | euclideanAbs s < ρ} :=
-        isOpen_lt continuous_euclideanAbs continuous_const
+      have hopen : IsOpen {s : EuclideanPoint n | euclideanNorm s < ρ} :=
+        isOpen_lt continuous_euclideanNorm continuous_const
       filter_upwards [hopen.mem_nhds ht] with s hs
       rw [hα0 s (le_of_lt hs), zero_smul]
     rw [(hev.iteratedFDeriv ℝ i).eq_of_nhds, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero,
@@ -514,14 +525,14 @@ C (1 + y)^N (1 + y⁻¹)^N (1 + ‖x‖)^{N n} e^{−ρ y}` for `y > 0`; the com
 for `E₂` and `E₁` [BDS82, 31.7, pp. 256–257]. -/
 theorem exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A)
     {b : Finset (Fin n) → EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hb : ∀ S, ContDiffOn ℝ ∞ (b S) {t | t ≠ 0})
     (hbB : ∀ (S : Finset (Fin n)) (j : ℕ), ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n,
-      ρ ≤ euclideanAbs t → ‖iteratedFDerivWithin ℝ j (b S) {t | t ≠ 0} t‖ ≤ B) (N : ℕ) :
+      ρ ≤ euclideanNorm t → ‖iteratedFDerivWithin ℝ j (b S) {t | t ≠ 0} t‖ ≤ B) (N : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ y : ℝ, 0 < y → ∀ x : EuclideanPoint n, ∀ i ≤ N, ∀ t : EuclideanPoint n,
-      (1 + ‖t‖) ^ N * ‖iteratedFDeriv ℝ i (fun t => α t • (Real.exp (-(euclideanAbs t * y)) •
+      (1 + ‖t‖) ^ N * ‖iteratedFDeriv ℝ i (fun t => α t • (Real.exp (-(euclideanNorm t * y)) •
         ∑ S, cliffordExpCoeff t x S • b S t)) t‖ ≤
         C * (1 + y) ^ N * (1 + y⁻¹) ^ N * (1 + ‖x‖) ^ (N * n) * Real.exp (-(ρ * y)) := by
   obtain ⟨C, hC0, hC⟩ := exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff_pow 0 hα hρ hα0
@@ -535,7 +546,7 @@ smooth, vanishing on `|t| ≤ ρ`, `ρ > 0`, with bounded derivatives, and every
 its derivatives. -/
 theorem exists_weighted_norm_iteratedFDeriv_cutoff_cliffordExpUpper_le
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) (N : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ x₀ : ℝ, 0 < x₀ → ∀ x : EuclideanPoint n, ∀ i ≤ N, ∀ t : EuclideanPoint n,
       (1 + ‖t‖) ^ N * ‖iteratedFDeriv ℝ i (fun t => α t • 𝔈 (cliffordExpUpper t (x₀, x))) t‖ ≤
@@ -550,7 +561,7 @@ theorem exists_weighted_norm_iteratedFDeriv_cutoff_cliffordExpUpper_le
 /-- **The cut-off functions have bounded derivatives**: a smooth `a` equal to `1` on `|t| ≥ r`
 has every derivative bounded on `ℝⁿ`, `a − 1` having compact support. -/
 theorem exists_norm_iteratedFDeriv_le_of_eq_one {a : EuclideanPoint n → ℝ}
-    (ha : ContDiff ℝ ∞ a) {r : ℝ} (ha1 : ∀ t, r ≤ euclideanAbs t → a t = 1) (j : ℕ) :
+    (ha : ContDiff ℝ ∞ a) {r : ℝ} (ha1 : ∀ t, r ≤ euclideanNorm t → a t = 1) (j : ℕ) :
     ∃ A, ∀ t, ‖iteratedFDeriv ℝ j a t‖ ≤ A := by
   set g : EuclideanPoint n → ℝ := fun t => a t - 1
   have hg : ContDiff ℝ ∞ g := ha.sub contDiff_const
@@ -558,7 +569,7 @@ theorem exists_norm_iteratedFDeriv_le_of_eq_one {a : EuclideanPoint n → ℝ}
     refine HasCompactSupport.intro (isCompact_closedBall (0 : EuclideanPoint n) |r|)
       fun t ht => ?_
     rw [mem_closedBall_zero_iff, not_le] at ht
-    have hsup : ‖t‖ ≤ euclideanAbs t := norm_le_euclideanAbs t
+    have hsup : ‖t‖ ≤ euclideanNorm t := norm_le_euclideanNorm t
     simp only [g, ha1 t (((le_abs_self r).trans ht.le).trans hsup), sub_self]
   obtain ⟨C, hC⟩ := (hg.continuous_iteratedFDeriv (m := j) (mod_cast le_top)).norm
     |>.bounded_above_of_compact_support (hgc.iteratedFDeriv j).norm
@@ -597,7 +608,7 @@ theorem exists_norm_cliffordLaplaceUpperDist_le
       (∀ i ≤ k, ∀ t : EuclideanPoint n, (1 + ‖t‖) ^ k * ‖iteratedFDeriv ℝ i w t‖ ≤ M) →
         ‖T w‖ ≤ C * M)
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) :
     ∃ C', ∀ x₀ : ℝ, 0 < x₀ → ∀ x : EuclideanPoint n,
       ‖𝔈 (cliffordLaplaceUpperDist T α (x₀, x))‖ ≤
@@ -621,11 +632,11 @@ theorem cliffordLaplaceUpperDist_congr
     (hsub : ∀ w₁ w₂ : EuclideanPoint n → EuclideanCliffordCoordinates n, ContDiff ℝ ∞ w₁ →
       ContDiff ℝ ∞ w₂ → T (w₁ - w₂) = T w₁ - T w₂)
     {R : ℝ} (hsupp : ∀ w : EuclideanPoint n → EuclideanCliffordCoordinates n, ContDiff ℝ ∞ w →
-      ∀ r < R, (∀ t, r ≤ euclideanAbs t → w t = 0) → T w = 0)
+      ∀ r < R, (∀ t, r ≤ euclideanNorm t → w t = 0) → T w = 0)
     {α α' : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) (hα' : ContDiff ℝ ∞ α') {ρ : ℝ}
-    (hρ : 0 < ρ) (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
-    (hα'0 : ∀ t, euclideanAbs t ≤ ρ → α' t = 0) {r : ℝ} (hr : r < R)
-    (hα1 : ∀ t, r ≤ euclideanAbs t → α t = 1) (hα'1 : ∀ t, r ≤ euclideanAbs t → α' t = 1) :
+    (hρ : 0 < ρ) (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
+    (hα'0 : ∀ t, euclideanNorm t ≤ ρ → α' t = 0) {r : ℝ} (hr : r < R)
+    (hα1 : ∀ t, r ≤ euclideanNorm t → α t = 1) (hα'1 : ∀ t, r ≤ euclideanNorm t → α' t = 1) :
     cliffordLaplaceUpperDist T α = cliffordLaplaceUpperDist T α' := by
   funext p
   rw [cliffordLaplaceUpperDist, cliffordLaplaceUpperDist]
@@ -644,17 +655,18 @@ theorem cliffordLaplaceUpperDist_congr
 def cliffordExpLowerCoeffCoord (S : Finset (Fin n)) (t : EuclideanPoint n) :
     EuclideanCliffordCoordinates n :=
   -((1 / 2 : ℝ) •
-    (𝔈 (euclideanCliffordMonomial n S) + (euclideanAbs t)⁻¹ • cliffordExpOddCLM S t))
+    (𝔈 (euclideanCliffordMonomial n S) + (euclideanNorm t)⁻¹ • cliffordExpOddCLM S t))
 
 theorem cliffordExpLowerCoeffCoord_eq (S : Finset (Fin n)) (t : EuclideanPoint n) :
     -𝔈 (cliffordExpLowerCoeff t S) = cliffordExpLowerCoeffCoord S t := by
   rw [cliffordExpLowerCoeff, cliffordExpLowerCoeffCoord, map_smul, map_add, map_smul,
     cliffordExpOddCLM_apply]
+  rfl
 
 theorem contDiffOn_cliffordExpLowerCoeffCoord (S : Finset (Fin n)) :
     ContDiffOn ℝ ∞ (cliffordExpLowerCoeffCoord (n := n) S) {t | t ≠ 0} := by
-  have hinv : ContDiffOn ℝ ∞ (fun t : EuclideanPoint n => (euclideanAbs t)⁻¹) {t | t ≠ 0} :=
-    fun t ht => (contDiffAt_euclideanAbs ht).contDiffWithinAt.inv
+  have hinv : ContDiffOn ℝ ∞ (fun t : EuclideanPoint n => (euclideanNorm t)⁻¹) {t | t ≠ 0} :=
+    fun t ht => (contDiffAt_euclideanNorm ht).contDiffWithinAt.inv
       (Real.sqrt_pos.2 (sum_sq_pos_of_ne_zero ht)).ne'
   exact ((contDiffOn_const.add (hinv.smul (cliffordExpOddCLM S).contDiff.contDiffOn)).const_smul
     _).neg
@@ -662,22 +674,23 @@ theorem contDiffOn_cliffordExpLowerCoeffCoord (S : Finset (Fin n)) :
 /-- **The derivatives of `A_S` are bounded on `|t| ≥ ρ`**: `A_S` is homogeneous of degree `0`. -/
 theorem exists_norm_iteratedFDerivWithin_cliffordExpLowerCoeffCoord_le (S : Finset (Fin n))
     (i : ℕ) {ρ : ℝ} (hρ : 0 < ρ) :
-    ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t →
+    ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t →
       ‖iteratedFDerivWithin ℝ i (cliffordExpLowerCoeffCoord S) {t | t ≠ 0} t‖ ≤ B := by
   refine exists_norm_iteratedFDerivWithin_le_of_homogeneous
     (contDiffOn_cliffordExpLowerCoeffCoord S) (a := 0) (fun c hc t => ?_) (by omega) hρ
   rw [zpow_zero, one_smul, cliffordExpLowerCoeffCoord, cliffordExpLowerCoeffCoord, map_smul,
-    euclideanAbs_smul, abs_of_pos hc, smul_smul]
+    euclideanNorm_smul, abs_of_pos hc, smul_smul]
   congr 3
-  by_cases ht : euclideanAbs t = 0
+  by_cases ht : euclideanNorm t = 0
   · rw [ht]; simp
   · field_simp
 
 /-- **`E₁` in coordinates**: `E₁(t, x) = e^{|t| x₀} ∑_S H_S(t, x) (−A_S(t))`. -/
 theorem cliffordExpLower_coord_eq (t : EuclideanPoint n) (x₀ : ℝ) (x : EuclideanPoint n) :
-    𝔈 (cliffordExpLower t (x₀, x)) = Real.exp (-(euclideanAbs t * -x₀)) •
+    𝔈 (cliffordExpLower t (x₀, x)) = Real.exp (-(euclideanNorm t * -x₀)) •
       ∑ S, cliffordExpCoeff t x S • cliffordExpLowerCoeffCoord S t := by
-  have he : Real.exp (√(∑ i, t i ^ 2) * x₀) = Real.exp (-(euclideanAbs t * -x₀)) := by ring_nf
+  have he : Real.exp (√(∑ i, t i ^ 2) * x₀) = Real.exp (-(euclideanNorm t * -x₀)) := by
+    rw [mul_neg, neg_neg]; rfl
   rw [cliffordExpLower_eq_sum, map_neg, map_smul, map_sum, he, ← smul_neg,
     ← Finset.sum_neg_distrib]
   simp only [map_smul, ← smul_neg, cliffordExpLowerCoeffCoord_eq]
@@ -688,7 +701,7 @@ pp. 256–257]: for `α` smooth, `0` on `|t| ≤ ρ`, `ρ > 0`, with bounded der
 for all `t ∈ ℝⁿ`, `i ≤ N`, `x₀ < 0`, `x ∈ ℝⁿ`. -/
 theorem exists_weighted_norm_iteratedFDeriv_cutoff_cliffordExpLower_le
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) (N : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ x₀ : ℝ, x₀ < 0 → ∀ x : EuclideanPoint n, ∀ i ≤ N, ∀ t : EuclideanPoint n,
       (1 + ‖t‖) ^ N * ‖iteratedFDeriv ℝ i (fun t => α t • 𝔈 (cliffordExpLower t (x₀, x))) t‖ ≤
@@ -699,7 +712,7 @@ theorem exists_weighted_norm_iteratedFDeriv_cutoff_cliffordExpLower_le
     (fun S j => exists_norm_iteratedFDerivWithin_cliffordExpLowerCoeffCoord_le S j hρ) N
   refine ⟨C, hC0, fun x₀ hx₀ x i hi t => ?_⟩
   have hf : (fun t => α t • 𝔈 (cliffordExpLower t (x₀, x))) = fun t =>
-      α t • (Real.exp (-(euclideanAbs t * |x₀|)) •
+      α t • (Real.exp (-(euclideanNorm t * |x₀|)) •
         ∑ S, cliffordExpCoeff t x S • cliffordExpLowerCoeffCoord S t) := by
     funext t
     rw [cliffordExpLower_coord_eq, abs_of_neg hx₀]
@@ -722,7 +735,7 @@ theorem exists_norm_cliffordLaplaceLowerDist_le
       (∀ i ≤ k, ∀ t : EuclideanPoint n, (1 + ‖t‖) ^ k * ‖iteratedFDeriv ℝ i w t‖ ≤ M) →
         ‖T w‖ ≤ C * M)
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) :
     ∃ C', ∀ x₀ : ℝ, x₀ < 0 → ∀ x : EuclideanPoint n,
       ‖𝔈 (cliffordLaplaceLowerDist T α (x₀, x))‖ ≤
@@ -745,11 +758,11 @@ theorem cliffordLaplaceLowerDist_congr
     (hsub : ∀ w₁ w₂ : EuclideanPoint n → EuclideanCliffordCoordinates n, ContDiff ℝ ∞ w₁ →
       ContDiff ℝ ∞ w₂ → T (w₁ - w₂) = T w₁ - T w₂)
     {R : ℝ} (hsupp : ∀ w : EuclideanPoint n → EuclideanCliffordCoordinates n, ContDiff ℝ ∞ w →
-      ∀ r < R, (∀ t, r ≤ euclideanAbs t → w t = 0) → T w = 0)
+      ∀ r < R, (∀ t, r ≤ euclideanNorm t → w t = 0) → T w = 0)
     {α α' : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) (hα' : ContDiff ℝ ∞ α') {ρ : ℝ}
-    (hρ : 0 < ρ) (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
-    (hα'0 : ∀ t, euclideanAbs t ≤ ρ → α' t = 0) {r : ℝ} (hr : r < R)
-    (hα1 : ∀ t, r ≤ euclideanAbs t → α t = 1) (hα'1 : ∀ t, r ≤ euclideanAbs t → α' t = 1) :
+    (hρ : 0 < ρ) (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
+    (hα'0 : ∀ t, euclideanNorm t ≤ ρ → α' t = 0) {r : ℝ} (hr : r < R)
+    (hα1 : ∀ t, r ≤ euclideanNorm t → α t = 1) (hα'1 : ∀ t, r ≤ euclideanNorm t → α' t = 1) :
     cliffordLaplaceLowerDist T α = cliffordLaplaceLowerDist T α' := by
   funext p
   rw [cliffordLaplaceLowerDist, cliffordLaplaceLowerDist]
@@ -770,15 +783,15 @@ the first `x`-derivatives of `α E₂` and `α E₁`, towards the monogenicity o
 [BDS82, 31.8, p. 257]. -/
 theorem exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff_growth
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A)
     {b : Finset (Fin n) → EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hb : ∀ S, ContDiffOn ℝ ∞ (b S) {t | t ≠ 0})
     (hbB : ∀ (S : Finset (Fin n)) (j : ℕ), ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n,
-      ρ ≤ euclideanAbs t →
-        ‖iteratedFDerivWithin ℝ j (b S) {t | t ≠ 0} t‖ ≤ B * (1 + euclideanAbs t)) (N : ℕ) :
+      ρ ≤ euclideanNorm t →
+        ‖iteratedFDerivWithin ℝ j (b S) {t | t ≠ 0} t‖ ≤ B * (1 + euclideanNorm t)) (N : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ y : ℝ, 0 < y → ∀ x : EuclideanPoint n, ∀ i ≤ N, ∀ t : EuclideanPoint n,
-      (1 + ‖t‖) ^ N * ‖iteratedFDeriv ℝ i (fun t => α t • (Real.exp (-(euclideanAbs t * y)) •
+      (1 + ‖t‖) ^ N * ‖iteratedFDeriv ℝ i (fun t => α t • (Real.exp (-(euclideanNorm t * y)) •
         ∑ S, cliffordExpCoeff t x S • b S t)) t‖ ≤
         C * (1 + y) ^ N * (1 + y⁻¹) ^ (N + 1) * (1 + ‖x‖) ^ (N * n) *
           Real.exp (-(ρ * y)) := by
@@ -790,15 +803,15 @@ theorem exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff_growth
 with `|g(t)| ≤ |t|` (a coordinate `tᵢ`) and `b` with bounded derivatives. -/
 theorem exists_norm_iteratedFDerivWithin_smul_le_of_homogeneous_one {g : EuclideanPoint n → ℝ}
     (hg : ContDiffOn ℝ ∞ g {t | t ≠ 0}) (hhom : ∀ c : ℝ, 0 < c → ∀ t, g (c • t) = c ^ (1 : ℤ) • g t)
-    (hg0 : ∀ t, |g t| ≤ euclideanAbs t)
+    (hg0 : ∀ t, |g t| ≤ euclideanNorm t)
     {b : EuclideanPoint n → EuclideanCliffordCoordinates n} (hb : ContDiffOn ℝ ∞ b {t | t ≠ 0})
     {ρ : ℝ} (hρ : 0 < ρ)
-    (hbB : ∀ j : ℕ, ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t →
+    (hbB : ∀ j : ℕ, ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t →
       ‖iteratedFDerivWithin ℝ j b {t | t ≠ 0} t‖ ≤ B) (N : ℕ) :
-    ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t →
+    ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t →
       ‖iteratedFDerivWithin ℝ N (fun t => g t • b t) {t | t ≠ 0} t‖ ≤
-        B * (1 + euclideanAbs t) := by
-  have hA : ∀ j : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t → 1 ≤ j →
+        B * (1 + euclideanNorm t) := by
+  have hA : ∀ j : ℕ, ∃ B : ℝ, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t → 1 ≤ j →
       ‖iteratedFDerivWithin ℝ j g {t | t ≠ 0} t‖ ≤ B := fun j => by
     rcases Nat.eq_zero_or_pos j with rfl | hj
     · exact ⟨0, le_rfl, fun t _ h => absurd h (by norm_num)⟩
@@ -816,11 +829,11 @@ theorem exists_norm_iteratedFDerivWithin_smul_le_of_homogeneous_one {g : Euclide
   refine ⟨2 ^ N * As * Bs, by positivity, fun t ht => ?_⟩
   set U : Set (EuclideanPoint n) := {t | t ≠ 0}
   have hU : UniqueDiffOn ℝ U := isOpen_ne.uniqueDiffOn
-  have hρt : 0 < euclideanAbs t := hρ.trans_le ht
+  have hρt : 0 < euclideanNorm t := hρ.trans_le ht
   have htU : t ∈ U := fun h0 => by
-    have : euclideanAbs t = 0 := by rw [h0]; simp [euclideanAbs]
+    have : euclideanNorm t = 0 := by rw [h0]; simp [euclideanNorm, euclideanNormSq]
     linarith
-  have h1 : ∀ j ≤ N, ‖iteratedFDerivWithin ℝ j g U t‖ ≤ As * (1 + euclideanAbs t) :=
+  have h1 : ∀ j ≤ N, ‖iteratedFDerivWithin ℝ j g U t‖ ≤ As * (1 + euclideanNorm t) :=
     fun j hj => by
       rcases Nat.eq_zero_or_pos j with rfl | hj0
       · rw [norm_iteratedFDerivWithin_zero, Real.norm_eq_abs]
@@ -829,33 +842,36 @@ theorem exists_norm_iteratedFDerivWithin_smul_le_of_homogeneous_one {g : Euclide
           _ ≤ ∑ j ∈ Finset.range (N + 1), A j :=
               Finset.single_le_sum (f := A) (fun j _ => hA0 j) (Finset.mem_range.2 (by omega))
           _ ≤ As * 1 := by simp only [As]; linarith
-          _ ≤ As * (1 + euclideanAbs t) := by gcongr; linarith
+          _ ≤ As * (1 + euclideanNorm t) := by gcongr; linarith
   have h2 : ∀ j ≤ N, ‖iteratedFDerivWithin ℝ j b U t‖ ≤ Bs := fun j hj =>
     (hB j t ht).trans (Finset.single_le_sum (f := B) (fun j _ => hB0 j)
       (Finset.mem_range.2 (by omega)))
-  calc _ ≤ 2 ^ N * (As * (1 + euclideanAbs t)) * Bs :=
+  calc _ ≤ 2 ^ N * (As * (1 + euclideanNorm t)) * Bs :=
         norm_iteratedFDerivWithin_smul_le_of_le hU hg hb htU N h1 h2
-    _ = 2 ^ N * As * Bs * (1 + euclideanAbs t) := by ring
+    _ = 2 ^ N * As * Bs * (1 + euclideanNorm t) := by ring
 
 /-- **`|t| b(t)` has derivatives of linear growth** on `|t| ≥ ρ` when `b` has bounded ones. -/
-theorem exists_norm_iteratedFDerivWithin_euclideanAbs_smul_le
+theorem exists_norm_iteratedFDerivWithin_euclideanNorm_smul_le
     {b : EuclideanPoint n → EuclideanCliffordCoordinates n} (hb : ContDiffOn ℝ ∞ b {t | t ≠ 0})
     {ρ : ℝ} (hρ : 0 < ρ)
-    (hbB : ∀ j : ℕ, ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t →
+    (hbB : ∀ j : ℕ, ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t →
       ‖iteratedFDerivWithin ℝ j b {t | t ≠ 0} t‖ ≤ B) (N : ℕ) :
-    ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t →
-      ‖iteratedFDerivWithin ℝ N (fun t => euclideanAbs t • b t) {t | t ≠ 0} t‖ ≤
-        B * (1 + euclideanAbs t) :=
-  exists_norm_iteratedFDerivWithin_smul_le_of_homogeneous_one contDiffOn_euclideanAbs
-    (fun c hc t => by rw [euclideanAbs_smul, abs_of_pos hc, zpow_one, smul_eq_mul])
+    ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t →
+      ‖iteratedFDerivWithin ℝ N (fun t => euclideanNorm t • b t) {t | t ≠ 0} t‖ ≤
+        B * (1 + euclideanNorm t) :=
+  exists_norm_iteratedFDerivWithin_smul_le_of_homogeneous_one contDiffOn_euclideanNorm
+    (fun c hc t => by rw [euclideanNorm_smul, abs_of_pos hc, zpow_one, smul_eq_mul])
     (fun t => (abs_of_nonneg (Real.sqrt_nonneg _)).le) hb hρ hbB N
+
+@[deprecated (since := "2026-11-18")] alias exists_norm_iteratedFDerivWithin_euclideanAbs_smul_le :=
+  exists_norm_iteratedFDerivWithin_euclideanNorm_smul_le
 
 /-- **`∂₀ E₂ = −|t| E₂`** in coordinates. -/
 theorem hasDerivAt_cliffordExpUpper_fst (t : EuclideanPoint n) (x₀ : ℝ) (x : EuclideanPoint n) :
     HasDerivAt (fun y => 𝔈 (cliffordExpUpper t (y, x)))
-      (-(euclideanAbs t) • 𝔈 (cliffordExpUpper t (x₀, x))) x₀ := by
+      (-(euclideanNorm t) • 𝔈 (cliffordExpUpper t (x₀, x))) x₀ := by
   simp only [cliffordExpUpper_coord_eq, smul_smul]
-  have h := ((hasDerivAt_id x₀).const_mul (euclideanAbs t)).neg.exp
+  have h := ((hasDerivAt_id x₀).const_mul (euclideanNorm t)).neg.exp
   refine (h.smul_const (∑ S, cliffordExpCoeff t x S • cliffordExpUpperCoeffCoord S t)).congr_deriv
     ?_
   congr 1
@@ -869,25 +885,25 @@ and every `N`, `(1 + ‖t‖)^N ‖D_t^i (−|t| α E₂)(t, x)‖ ≤
 C (1 + x₀)^N (1 + x₀⁻¹)^{N + 1} (1 + ‖x‖)^{N n} e^{−ρ x₀}` on `ℝⁿ`, `i ≤ N`, `x₀ > 0`. -/
 theorem exists_weighted_norm_iteratedFDeriv_cutoff_fst_cliffordExpUpper_le
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) (N : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ x₀ : ℝ, 0 < x₀ → ∀ x : EuclideanPoint n, ∀ i ≤ N, ∀ t : EuclideanPoint n,
       (1 + ‖t‖) ^ N * ‖iteratedFDeriv ℝ i
-        (fun t => α t • (-(euclideanAbs t) • 𝔈 (cliffordExpUpper t (x₀, x)))) t‖ ≤
+        (fun t => α t • (-(euclideanNorm t) • 𝔈 (cliffordExpUpper t (x₀, x)))) t‖ ≤
         C * (1 + x₀) ^ N * (1 + x₀⁻¹) ^ (N + 1) * (1 + ‖x‖) ^ (N * n) *
           Real.exp (-(ρ * x₀)) := by
   have hb : ∀ S : Finset (Fin n), ContDiffOn ℝ ∞
-      (fun t => euclideanAbs t • cliffordExpUpperCoeffCoord S t) {t | t ≠ 0} := fun S =>
-    contDiffOn_euclideanAbs.smul (contDiffOn_cliffordExpUpperCoeffCoord S)
+      (fun t => euclideanNorm t • cliffordExpUpperCoeffCoord S t) {t | t ≠ 0} := fun S =>
+    contDiffOn_euclideanNorm.smul (contDiffOn_cliffordExpUpperCoeffCoord S)
   obtain ⟨C, hC0, hC⟩ := exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff_growth hα hρ
-    hα0 hαb (b := fun S t => euclideanAbs t • cliffordExpUpperCoeffCoord S t) hb
-    (fun S j => exists_norm_iteratedFDerivWithin_euclideanAbs_smul_le
+    hα0 hαb (b := fun S t => euclideanNorm t • cliffordExpUpperCoeffCoord S t) hb
+    (fun S j => exists_norm_iteratedFDerivWithin_euclideanNorm_smul_le
       (contDiffOn_cliffordExpUpperCoeffCoord S) hρ
       (fun j => exists_norm_iteratedFDerivWithin_cliffordExpUpperCoeffCoord_le S j hρ) j) N
   refine ⟨C, hC0, fun x₀ hx₀ x i hi t => ?_⟩
-  have hf : (fun t => α t • (-(euclideanAbs t) • 𝔈 (cliffordExpUpper t (x₀, x)))) =
-      -fun t => α t • (Real.exp (-(euclideanAbs t * x₀)) •
-        ∑ S, cliffordExpCoeff t x S • (euclideanAbs t • cliffordExpUpperCoeffCoord S t)) := by
+  have hf : (fun t => α t • (-(euclideanNorm t) • 𝔈 (cliffordExpUpper t (x₀, x)))) =
+      -fun t => α t • (Real.exp (-(euclideanNorm t * x₀)) •
+        ∑ S, cliffordExpCoeff t x S • (euclideanNorm t • cliffordExpUpperCoeffCoord S t)) := by
     funext t
     rw [cliffordExpUpper_coord_eq, Pi.neg_apply]
     simp only [Finset.smul_sum]
@@ -902,7 +918,7 @@ sign `+` when `i ∈ S △ {i}`. -/
 theorem hasDerivAt_cliffordExpUpper_update (t : EuclideanPoint n) (x₀ : ℝ)
     (x : EuclideanPoint n) (i : Fin n) :
     HasDerivAt (fun s => 𝔈 (cliffordExpUpper t (x₀, Function.update x i s)))
-      (Real.exp (-(euclideanAbs t * x₀)) • ∑ S, cliffordExpCoeff t x S •
+      (Real.exp (-(euclideanNorm t * x₀)) • ∑ S, cliffordExpCoeff t x S •
         (((if i ∈ symmDiff S {i} then 1 else -1) * t i) •
           cliffordExpUpperCoeffCoord (symmDiff S {i}) t)) (x i) := by
   simp only [cliffordExpUpper_coord_eq]
@@ -911,7 +927,7 @@ theorem hasDerivAt_cliffordExpUpper_update (t : EuclideanPoint n) (x₀ : ℝ)
       (∑ S, ((if i ∈ S then 1 else -1) * t i * cliffordExpCoeff t x (symmDiff S {i})) •
         cliffordExpUpperCoeffCoord S t) (x i) :=
     HasDerivAt.fun_sum fun S _ => (hasDerivAt_cliffordExpCoeff_update t x S i).smul_const _
-  refine (h.const_smul (Real.exp (-(euclideanAbs t * x₀)))).congr_deriv ?_
+  refine (h.const_smul (Real.exp (-(euclideanNorm t * x₀)))).congr_deriv ?_
   congr 1
   refine Fintype.sum_bijective (fun S => symmDiff S {i}) (symmDiff_left_involutive {i}).bijective
     _ _ fun S => ?_
@@ -925,7 +941,7 @@ and `N`, the kernel `t ↦ α(t) ∂ᵢ E₂(t, x)` satisfies
 on `ℝⁿ`, `j ≤ N`, `x₀ > 0`. -/
 theorem exists_weighted_norm_iteratedFDeriv_cutoff_update_cliffordExpUpper_le
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) (i : Fin n) (N : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ x₀ : ℝ, 0 < x₀ → ∀ x : EuclideanPoint n, ∀ j ≤ N, ∀ t : EuclideanPoint n,
       (1 + ‖t‖) ^ N * ‖iteratedFDeriv ℝ j (fun t => α t •
@@ -939,9 +955,9 @@ theorem exists_weighted_norm_iteratedFDeriv_cutoff_update_cliffordExpUpper_le
       (fun t => (σ S * t i) • cliffordExpUpperCoeffCoord (symmDiff S {i}) t) {t | t ≠ 0} :=
     fun S => (contDiffOn_const.mul hgi).smul (contDiffOn_cliffordExpUpperCoeffCoord _)
   have hgrowth : ∀ (S : Finset (Fin n)) (j : ℕ), ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n,
-      ρ ≤ euclideanAbs t → ‖iteratedFDerivWithin ℝ j
+      ρ ≤ euclideanNorm t → ‖iteratedFDerivWithin ℝ j
         (fun t => (σ S * t i) • cliffordExpUpperCoeffCoord (symmDiff S {i}) t) {t | t ≠ 0} t‖ ≤
-        B * (1 + euclideanAbs t) := fun S j =>
+        B * (1 + euclideanNorm t) := fun S j =>
     exists_norm_iteratedFDerivWithin_smul_le_of_homogeneous_one
       (contDiffOn_const.mul hgi)
       (fun c _ t => by simp only [Pi.smul_apply, smul_eq_mul, zpow_one]; ring)
@@ -950,7 +966,7 @@ theorem exists_weighted_norm_iteratedFDeriv_cutoff_update_cliffordExpUpper_le
         rw [abs_mul, hσ, one_mul]
         calc |t i| = ‖t i‖ := (Real.norm_eq_abs _).symm
           _ ≤ ‖t‖ := norm_le_pi_norm t i
-          _ ≤ euclideanAbs t := norm_le_euclideanAbs t)
+          _ ≤ euclideanNorm t := norm_le_euclideanNorm t)
       (contDiffOn_cliffordExpUpperCoeffCoord _) hρ
       (fun j => exists_norm_iteratedFDerivWithin_cliffordExpUpperCoeffCoord_le _ j hρ) j
   obtain ⟨C, hC0, hC⟩ := exists_weighted_norm_iteratedFDeriv_cutoff_le_of_coeff_growth hα hρ
@@ -959,7 +975,7 @@ theorem exists_weighted_norm_iteratedFDeriv_cutoff_update_cliffordExpUpper_le
   refine ⟨C, hC0, fun x₀ hx₀ x j hj t => ?_⟩
   have hf : (fun t => α t •
       deriv (fun s => 𝔈 (cliffordExpUpper t (x₀, Function.update x i s))) (x i)) =
-      fun t => α t • (Real.exp (-(euclideanAbs t * x₀)) •
+      fun t => α t • (Real.exp (-(euclideanNorm t * x₀)) •
         ∑ S, cliffordExpCoeff t x S •
           ((σ S * t i) • cliffordExpUpperCoeffCoord (symmDiff S {i}) t)) := by
     funext t

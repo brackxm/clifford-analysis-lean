@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Polyaxial.PolyBlockSplit
-public import CliffordAnalysis.Polyaxial.Block.BlockFueterExpansion
+public import CliffordAnalysis.Polyaxial.Block.NBlockFueterExpansion
 
 /-!
 # The block actions of the source: left multiplication in `Cl_{0,m}`
@@ -34,7 +34,7 @@ separately spherical monogenics in the source's setting, unconditionally.
 
 ## Deviations from the source
 
-The blocks have dimensions `a_j + 1`, as in `Polyaxial/Block/BlockFueterExpansion.lean` (the Fueter
+The blocks have dimensions `a_j + 1`, as in `Polyaxial/Block/NBlockFueterExpansion.lean` (the Fueter
 variables of a block single out its first coordinate); values in `Cl_{0,m}` are taken in
 coordinates (`EuclideanCliffordCoordinates`), which carry the norm.
 

@@ -7,7 +7,7 @@ module
 
 public import CliffordAnalysis.Spherical.CommutationRelations
 public import CliffordAnalysis.Polynomial.PolyaxialFischer
-public import ClassicalAnalysis.LadderOperators
+public import ClassicalAnalysis.Operator.LadderOperators
 
 /-!
 # The homogeneous and monogenic decompositions of Clifford polynomial operators
@@ -23,7 +23,7 @@ public import ClassicalAnalysis.LadderOperators
 * `exists_monogenic_decomposition` — **`A = ∑_{λ,κ} A_{λ,κ}`** with `[E, A_{λ,κ}] = λA_{λ,κ}`,
   `[Γ, A_{λ,κ}] = κA_{λ,κ}`, each mapping every `M_{s,k}` into one `M_{s',k'}`.
 
-The decompositions come from `ClassicalAnalysis/LadderOperators.lean`.  See the reference key in
+The decompositions come from `ClassicalAnalysis/Operator/LadderOperators.lean`.  See the reference key in
 `references.md`.
 -/
 

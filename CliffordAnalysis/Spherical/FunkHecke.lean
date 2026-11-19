@@ -642,7 +642,7 @@ theorem span_range_eq_top_of_coeff_ne_zero {P : ℕ → Polynomial ℝ}
       have hq : (p - c • P (k + 1)).natDegree ≤ k := by
         rw [Polynomial.natDegree_le_iff_coeff_eq_zero]
         intro N hN
-        rw [Polynomial.coeff_sub, Polynomial.coeff_smul, smul_eq_mul]
+        rw [Polynomial.coeff_sub, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
         rcases (Nat.succ_le_of_lt hN).eq_or_lt with h | h
         · subst h
           rw [div_mul_cancel₀ _ (hlc _), sub_self]

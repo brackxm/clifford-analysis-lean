@@ -121,21 +121,21 @@ theorem isStereographicAnalytic_of_smoothMonogenicOnNhd (hn : n ≠ 0)
     rwa [hz, Pi.single_eq_same, eq_comm] at this
   obtain ⟨F₁, F₂, hFg⟩ :=
     exists_eq_ckIdentification_add (smoothSphereReflection (Pi.single 0 s) (Real.sqrt 2) f)
-  have hΩ : IsOpen (ckUnsplitCLM n ⁻¹' V) := hV.preimage (ckUnsplitCLM n).continuous
-  have hΩ' : ckSplitCLM n ⁻¹' (ckUnsplitCLM n ⁻¹' V) = V := by
-    ext z; simp only [mem_preimage, ckUnsplitCLM_ckSplitCLM]
+  have hΩ : IsOpen ((ckPointEquiv n).symm ⁻¹' V) := hV.preimage (ckPointEquiv n).symm.continuous
+  have hΩ' : ckPointEquiv n ⁻¹' ((ckPointEquiv n).symm ⁻¹' V) = V := by
+    ext z; simp only [mem_preimage, ContinuousLinearEquiv.symm_apply_apply]
   have hF := smoothMonogenicOnNhd_ckIdentification_add_iff.1 (by rw [hΩ', ← hFg]; exact hgV)
-  have hmem : ∀ y : EuclideanPoint n, ((0 : ℝ), y) ∈ ckUnsplitCLM n ⁻¹' V := fun y =>
-    hzV _ (by simp [ckUnsplitCLM])
+  have hmem : ∀ y : EuclideanPoint n, ((0 : ℝ), y) ∈ (ckPointEquiv n).symm ⁻¹' V := fun y =>
+    hzV _ (by simp)
   have hA : ∀ F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n,
-      SmoothCKMonogenicOnNhd F (ckUnsplitCLM n ⁻¹' V) → ∀ y : EuclideanPoint n,
+      SmoothCKMonogenicOnNhd F ((ckPointEquiv n).symm ⁻¹' V) → ∀ y : EuclideanPoint n,
         HasMultiPowerSeriesAt (fun y' => F (0, y')) y := fun F hF y =>
     hasMultiPowerSeriesAt_of_analyticAt
       ((analyticOnNhd_ckCoordinates (by omega) hΩ hF _ (hmem y)).comp
         ((ContinuousLinearMap.inr ℝ ℝ (EuclideanPoint n)).analyticAt y))
   refine ⟨fun y => F₁ (0, y), fun y => F₂ (0, y), hA F₁ hF.1, hA F₂ hF.2, fun y => ?_⟩
   rw [hFg]
-  simp only [ckSplitCLM_ckUnsplitCLM]
+  simp only [ContinuousLinearEquiv.apply_symm_apply]
 
 /-- **Analytic functions on the sphere are the traces of monogenic functions about it**
 [BDS82, 28.5, p. 216], `n ≥ 1`, in the reading `IsStereographicAnalytic` of `a(S^n)`: `f` is
@@ -160,6 +160,6 @@ theorem isStereographicAnalytic_iff_exists_annulus (hn : n ≠ 0)
   refine ⟨h₁, h₂, hh₁, hh₂, fun y => ?_⟩
   rw [← hFh y]
   refine smoothSphereReflection_congr_point (hFf _ ?_).symm
-  exact euclideanNormSq_sphereReflectionPoint_of_zero hs (by simp [ckUnsplitCLM])
+  exact euclideanNormSq_sphereReflectionPoint_of_zero hs (by simp)
 
 end CliffordAnalysis

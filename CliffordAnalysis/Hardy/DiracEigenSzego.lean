@@ -475,7 +475,7 @@ theorem IsDiracEigenHardy.eq_sphereIntegral_diracEigenSzegoKernel (hn : 1 ≤ n)
   obtain ⟨P, hP, hproj, -, hsum⟩ := exists_diracEigenMode_expansion (by omega) hf.1 hf.2.1
   have hb := projection_boundary_of_expansion hF hproj
   have hx : euclideanNormSq (r • 𝔢 w) < 1 := by
-    rw [euclideanNormSq_smul_unitSphere]; nlinarith
+    rw [euclideanNormSq_smul_euclideanSpaceEquiv]; nlinarith
   have h1 := hsum _ hx
   simp only [fun k => diracEigenMode_eq_sphereIntegral (hP k) (hb k).1 (hb k).2 r w] at h1
   obtain ⟨b, hbs, hbb⟩ := exists_summable_bound_diracEigenSzegoTerm hn μ hr0 hr1

@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import ClassicalAnalysis.BallPotentialSeries
+public import ClassicalAnalysis.PotentialTheory.BallPotentialSeries
 
 /-!
 # The comparator challenge: [BDH]

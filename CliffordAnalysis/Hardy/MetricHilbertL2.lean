@@ -19,7 +19,7 @@ the real matrix `𝔈(a ε_B)_A` (`cliffordMulL2`), with adjoint the multiplicat
 
 `𝓗_g = ∑ₖ (−√det G̃ ē⁰ e_{k+1}) ⊗ Rₖ`  (`metricHilbertL2`),
 
-`Rₖ` the metric Riesz transforms of `ClassicalAnalysis/MetricRieszL2.lean`:
+`Rₖ` the metric Riesz transforms of `ClassicalAnalysis/Fourier/MetricRieszL2.lean`:
 
 * `metricHilbertL2_sq` — **(P4)** `𝓗_g² = g⁰⁰ det G̃/det G` and `g⁰⁰ det G̃/det G = 1`;
 * `inner_metricHilbertL2` — **(P5)** `𝓗_g* = 𝓗_g`;

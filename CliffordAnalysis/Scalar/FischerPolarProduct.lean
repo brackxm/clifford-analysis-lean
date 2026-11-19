@@ -382,7 +382,7 @@ theorem polarOperator_mul_ne_zero {f g : MvPolynomial (Fin n ⊕ Fin n) ℝ} (hf
   intro h
   have hc := congr_arg (fun F => F.coeff ν₀)
     (LinearMap.congr_fun h (monomial π (1 : ℝ)))
-  simp only [Module.End.mul_apply, LinearMap.zero_apply, AddMonoidAlgebra.coeff_zero] at hc
+  simp only [mul_apply_eq_comp, LinearMap.zero_apply, AddMonoidAlgebra.coeff_zero] at hc
   have hmem : μ₀ ∈ (polarOperator g (monomial π 1)).support := by
     rwa [mem_support_iff, coeff_polarOperator_monomial, hw]
   rw [coeff_polarOperator_eq_sum, Finset.sum_eq_single_of_mem μ₀ hmem] at hc
@@ -419,7 +419,7 @@ theorem polarOperator_one : polarOperator (1 : MvPolynomial (Fin n ⊕ Fin n) �
   rw [show (1 : MvPolynomial (Fin n ⊕ Fin n) ℝ) = monomial 0 1 by rw [← C_apply, C_1],
     polarOperator_monomial, one_smul, polarMonomialOperator, LinearMap.comp_apply,
     LinearMap.mulLeft_apply, hl, hr, ← C_apply, fischerOperator_C, C_1, one_smul, one_mul,
-    Module.End.one_apply]
+    one_apply_eq_self]
 
 /-- **Footnote `*` of Fischer, for several factors** [Fis18, §7 I, p. 45, footnote `*`, "ein
 Produkt mehrerer von {0} verschiedener Polarenprozesse"]: a product of nonzero polar processes

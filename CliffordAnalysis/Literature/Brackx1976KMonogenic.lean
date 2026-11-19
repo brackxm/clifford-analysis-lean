@@ -5,8 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.QuaternionTaylorUnique
-public import CliffordAnalysis.FunctionTheory.QuaternionAnalytic
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionTaylorUnique
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionAnalytic
 
 /-!
 # [Bra76a]: On (k)-monogenic functions of a quaternion variable
@@ -21,15 +21,15 @@ of the library.  The setting is the paper's: `f : ℝ⁴ → ℍ`, `D = ∂₀ +
 `Dᵏf = 0`, the kernels `g_k(x) = (1/ω₄)(x̄/|x|⁴) x₀^{k−1}/(k−1)!` with `ω₄ = 2π²`
 (`quaternionKernel`), and the flux `∫_{∂S} f dσ g` (`quaternionBallFlux`).  The library proves
 these theorems for `Cl_{0,n}`-valued functions on `ℝ^{n+1}`
-(`FunctionTheory/PolymonogenicFundamentalSolution.lean`, `FunctionTheory/PolymonogenicCauchy.lean`,
-`FunctionTheory/PolymonogenicMeanValue.lean`, `FunctionTheory/PolymonogenicCKRegularity.lean`);
-`FunctionTheory/PolymonogenicQuaternion.lean` reads them back in `ℍ` through the corner
-`ℍ ⊂ Cl_{0,3}` of `Euclidean/QuaternionCorner.lean`; `FunctionTheory/QuaternionFueterPolynomial.lean`
-proves Theorems 6.1 and 7.1 in `ℍ`, `FunctionTheory/QuaternionTaylor.lean` Theorem 9.1 (ii), and
-`FunctionTheory/QuaternionFueterMonogenic.lean` Theorem 9.2, through the monogenicity of Fueter's
-polynomials, `FunctionTheory/QuaternionFueterBasis.lean` Lemmas 7.2–7.3 and Theorem 7.2, 
-`FunctionTheory/QuaternionTaylorUnique.lean` the remark after Theorem 9.2, and
-`FunctionTheory/QuaternionAnalytic.lean` §8, Definition 8.1 and the first Taylor expansion.
+(`FunctionTheory/Polymonogenic/PolymonogenicFundamentalSolution.lean`, `FunctionTheory/Polymonogenic/PolymonogenicCauchy.lean`,
+`FunctionTheory/Polymonogenic/PolymonogenicMeanValue.lean`, `FunctionTheory/Polymonogenic/PolymonogenicCKRegularity.lean`);
+`FunctionTheory/Polymonogenic/PolymonogenicQuaternion.lean` reads them back in `ℍ` through the corner
+`ℍ ⊂ Cl_{0,3}` of `Euclidean/QuaternionCorner.lean`; `FunctionTheory/Quaternion/QuaternionFueterPolynomial.lean`
+proves Theorems 6.1 and 7.1 in `ℍ`, `FunctionTheory/Quaternion/QuaternionTaylor.lean` Theorem 9.1 (ii), and
+`FunctionTheory/Quaternion/QuaternionFueterMonogenic.lean` Theorem 9.2, through the monogenicity of Fueter's
+polynomials, `FunctionTheory/Quaternion/QuaternionFueterBasis.lean` Lemmas 7.2–7.3 and Theorem 7.2, 
+`FunctionTheory/Quaternion/QuaternionTaylorUnique.lean` the remark after Theorem 9.2, and
+`FunctionTheory/Quaternion/QuaternionAnalytic.lean` §8, Definition 8.1 and the first Taylor expansion.
 
 Where the formal statement departs from the paper:
 
@@ -213,7 +213,7 @@ theorem theorem_6_1 {n k : ℕ} (hkn : k ≤ n) {Q : EuclideanPoint 4 → ℍ}
     (hD : EqOn (quaternionDirac^[k] Q) 0 U) (x : EuclideanPoint 4) :
     Q x = ∑ m ∈ Finset.range k, ∑ s : Fin (n - m) → Fin 3,
       (x 0 ^ m / m.factorial * ((n - m).factorial : ℝ)⁻¹) •
-        (fueterProduct s x * quaternionIterPartial (Fin.succ ∘ s) (quaternionDirac^[m] Q) x) :=
+        (fueterProduct s x * quaternionPartialWord (Fin.succ ∘ s) (quaternionDirac^[m] Q) x) :=
   eq_sum_fueterProduct_quaternionDirac_iterate (hkn.trans n.le_succ) hQ hh
     (quaternionDirac_iterate_eq_zero_of_eqOn_nhds hQ hh (hU.mem_nhds h0) hD) x
 
@@ -314,7 +314,7 @@ theorem theorem_9_1_ii {k : ℕ} {f : EuclideanPoint 4 → ℍ} {U : Set (Euclid
     ∃ V : Set (EuclideanPoint 4), IsOpen V ∧ a ∈ V ∧ ∀ x ∈ V,
       HasSum (fun n => ∑ m ∈ Finset.range (min k (n + 1)), ∑ s : Fin (n - m) → Fin 3,
         ((x 0 - a 0) ^ m / m.factorial * ((n - m).factorial : ℝ)⁻¹) •
-          (fueterProduct s (x - a) * quaternionIterPartial (Fin.succ ∘ s) (quaternionDirac^[m] f) a))
+          (fueterProduct s (x - a) * quaternionPartialWord (Fin.succ ∘ s) (quaternionDirac^[m] f) a))
         (f x) :=
   have ⟨V, hV, hVo, haV⟩ := eventually_nhds_iff.1 (eventually_hasSum_fueterSeries hU hf hD ha)
   ⟨V, hVo, haV, hV⟩

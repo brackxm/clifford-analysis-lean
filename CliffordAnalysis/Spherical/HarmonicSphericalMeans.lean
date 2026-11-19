@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.HarmonicKernelFourier
-public import ClassicalAnalysis.ConvolutionKernelSymbols
+public import ClassicalAnalysis.Fourier.ConvolutionKernelSymbols
 
 /-!
 # The spherical means of spherical harmonics and the distributions `Y`, `Z`

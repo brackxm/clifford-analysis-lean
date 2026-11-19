@@ -237,12 +237,12 @@ theorem smoothCKMonogenicOnNhd_monogenicMonomialPos (hn : n ≠ 0) (j : ℕ) :
   refine (smoothCKMonogenicOnNhd_monogenicMonomialNeg hn j).ckInversion.mono fun p hp => ⟨hp, ?_⟩
   show ckInversionMap p ≠ 0
   intro h0
-  have h := ckSqNorm_ckInversionMap p
+  have h := ckNormSq_ckInversionMap p
   rw [h0] at h
-  have : ckSqNorm (0 : ℝ × EuclideanPoint n) = 0 := by
-    simp [ckSqNorm, euclideanNormSq]
+  have : ckNormSq (0 : ℝ × EuclideanPoint n) = 0 := by
+    simp [ckNormSq, euclideanNormSq]
   rw [this] at h
-  exact (inv_ne_zero (ckSqNorm_pos hp).ne') h.symm
+  exact (inv_ne_zero (ckNormSq_pos hp).ne') h.symm
 
 /-- **`τₙ[xˡ]` is monogenic on the half space of `t₀`**, `n ≥ 1`. -/
 theorem smoothCKMonogenicOnNhd_fueterSceQianPow (hn : n ≠ 0) (ℓ : ℤ) {t₀ : ℝ} :

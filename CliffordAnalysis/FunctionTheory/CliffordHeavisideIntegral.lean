@@ -127,7 +127,7 @@ theorem complexCliffordIntegral_radial (hn : 0 < n) (g h : ℝ → ℂ) :
     have h := integral_neg_eq_self (fun x : EuclideanPoint n => h (euclideanNorm x) *
       (Complex.I * (euclideanCliffordBasis n).repr
         (CliffordAlgebra.ι (euclideanQuadraticForm n) (unitDirection x)) S)) volume
-    simp only [euclideanNorm_neg_eq, unitDirection_neg, map_neg, Finsupp.coe_neg, Pi.neg_apply,
+    simp only [euclideanNorm_neg, unitDirection_neg, map_neg, Finsupp.coe_neg, Pi.neg_apply,
       Complex.ofReal_neg, mul_neg, integral_neg] at h
     exact CharZero.eq_neg_self_iff.1 h.symm
 

@@ -259,7 +259,7 @@ theorem exists_eq_ckRealize_ckExtension_of_growth (hn : 1 ≤ n)
   have hσ : ∀ p : ℝ × EuclideanPoint n, ckEvalPoint p ∘ σ = fun i => (φ.symm p) i := by
     intro p
     funext i
-    refine Fin.cases ?_ (fun j => ?_) i <;> simp [σ, ckEvalPoint, φ, ckSpaceEquiv]
+    refine Fin.cases ?_ (fun j => ?_) i <;> simp [σ, ckEvalPoint, φ, ckSpaceEquiv_symm_apply]
   have hreal : ckRealize n P = F := by
     funext p
     rw [map_sum, Finset.sum_apply]

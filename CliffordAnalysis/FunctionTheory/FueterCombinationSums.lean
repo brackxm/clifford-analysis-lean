@@ -32,9 +32,9 @@ file proves the regrouping and restates the expansions in the source's form.
   multi-indices, `∑_{l ∈ {1,…,n}^k} h(α(l)) = ∑_{|α| = k} (k; α) h(α)`, `(k; α) = k!/α!` the
   multinomial coefficient, the number of sequences with exponent `α`
   (`card_filter_ckWordExponent_eq_multinomial`).
-* `ckSpatialIteratedDeriv_eq_ckSpatialMultiDeriv` — at a point of analyticity,
+* `ckSpatialPartialWord_eq_ckSpatialPartialMulti` — at a point of analyticity,
   `∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} F = ∂^{α(l)} F`.
-* `sum_ckFueterSymmetrized_mul_ckSpatialIteratedDeriv` — at a point of analyticity,
+* `sum_ckFueterSymmetrized_mul_ckSpatialPartialWord` — at a point of analyticity,
   `∑_l V_l(x) ∂_l F(p) = k! ∑_{|α| = k} V_α(x) ∂^α F(p)`, the source's `V_α`.
 * `inv_factorial_smul_ckTaylorTerm_eq_sum_ckBookFueterPolynomial` — [BDS82, 11.3.4, (11.4);
   11.3.8]: the `k`-th term `P_k f^{(a)}(a + q)` of the Taylor series about `a` is
@@ -43,7 +43,7 @@ file proves the regrouping and restates the expansions in the source's form.
   `f(a + q) = ∑ₖ ∑_{|α| = k} V_α(q) ∂^α f(a)`.
 * `eq_sum_ckBookFueterPolynomial_of_homogeneous` — [BDS82, 11.2.5]: a monogenic function on
   `ℝ^{n+1}`, homogeneous of degree `k`, is `∑_{|α| = k} V_α ∂^α P(0)`.
-* `eqOn_zero_iff_exists_ckSpatialMultiDeriv` — [BDS82, 11.3.9] with combinations: on a connected
+* `eqOn_zero_iff_exists_ckSpatialPartialMulti` — [BDS82, 11.3.9] with combinations: on a connected
   open set, `f ≡ 0` iff at some point all `∂^α f`, `α` any multi-index, vanish.
 * `hasSum_ckCauchyKernel_sub_ckBookFueterPolynomial`,
   `hasSum_ckCauchyKernel_sub_ckBookFueterPolynomial_right` — **(11.10)–(11.11)**: for
@@ -56,7 +56,7 @@ The model is `ℝ × ℝⁿ` with `∂₀ + D` (the source's `m = n`), `n ≥ 1`
 `CKSmooth/TaylorSpatial.lean`. The combinations of the source are the multi-indices `α` of degree
 `k`, the finite set `ckWordExponents n k` (`mem_ckWordExponents`), and the source's
 `∂_{x_{l₁}} ⋯ ∂_{x_{l_k}}` for a combination is `∂^α`, the derivative along the word of `α`
-(`ckSpatialMultiDeriv`); `ckSpatialIteratedDeriv_eq_ckSpatialMultiDeriv` shows that every ordering
+(`ckSpatialPartialMulti`); `ckSpatialPartialWord_eq_ckSpatialPartialMulti` shows that every ordering
 of the combination gives the same derivative. The source's 11.3.8 writes `V^{(a)}(x) = V(x − a)`;
 here the point is `a + q` and the polynomial is evaluated at `q`. In 11.2.5 the source's `P_k` is
 a homogeneous polynomial; here it is any function monogenic on `ℝ^{n+1}` with `P(t q) = tᵏ P(q)`,
@@ -64,7 +64,7 @@ as in `CKSmooth/TaylorSpatial.lean`. The series (11.4) and (11.10)–(11.11) are
 coordinates near `a` (resp. for `|x| < |y|`, Euclidean norm of `ℝ^{n+1}`), without the source's
 normal convergence; `E` is `ckCauchyKernel n`, without the factor `1/ω_{m+1}`. The source states
 11.3.9 for all sequences `(l₁, …, l_k) ∈ {1, …, m}^k`; that form is
-`eqOn_zero_iff_exists_ckSpatialIteratedDeriv`, and the form here quantifies over combinations.
+`eqOn_zero_iff_exists_ckSpatialPartialWord`, and the form here quantifies over combinations.
 
 The source passes between sequences and combinations without comment: its proof of 11.2.5 (p. 70)
 sums `z_i z_{l₁} ⋯ z_{l_k}` over all `(i, l₁, …, l_k)` with the factor `1/(k + 1)!` and reads the
@@ -135,71 +135,85 @@ theorem sum_ckWordExponent_eq_sum_ckWordExponents_smul {M : Type*} [AddCommGroup
 /-! ## Spatial derivatives along combinations -/
 
 /-- Reindexing a sequence along `Fin.cast` does not change its spatial derivative. -/
-theorem ckSpatialIteratedDeriv_comp_cast
+theorem ckSpatialPartialWord_comp_cast
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {p : ℝ × EuclideanPoint n}
     {k k' : ℕ} (hk : k = k') (l : Fin k' → Fin n) :
-    ckSpatialIteratedDeriv F p (fun j => l (Fin.cast hk j)) = ckSpatialIteratedDeriv F p l := by
+    ckSpatialPartialWord F p (fun j => l (Fin.cast hk j)) = ckSpatialPartialWord F p l := by
   subst hk
   rfl
 
+@[deprecated (since := "2026-11-18")]
+alias ckSpatialIteratedDeriv_comp_cast := ckSpatialPartialWord_comp_cast
+
 /-- **The derivative along a sequence is the derivative along its combination**: at a point
 where `F` is analytic, `∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} F(p) = ∂^α F(p)`, `α` the exponent of `l`. -/
-theorem ckSpatialIteratedDeriv_eq_ckSpatialMultiDeriv
+theorem ckSpatialPartialWord_eq_ckSpatialPartialMulti
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {p : ℝ × EuclideanPoint n}
     (hF : AnalyticAt ℝ (ckCoordinates F) p) {k : ℕ} (l : Fin k → Fin n) :
-    ckSpatialIteratedDeriv F p l = ckSpatialMultiDeriv F p (ckWordExponent (List.ofFn l)) := by
+    ckSpatialPartialWord F p l = ckSpatialPartialMulti F p (ckWordExponent (List.ofFn l)) := by
   set α := ckWordExponent (List.ofFn l) with hα
   have hlen : (ckFueterExponentWord α).length = k := by
     rw [length_ckFueterExponentWord, hα, degree_ckWordExponent, List.length_ofFn]
-  rw [ckSpatialMultiDeriv,
-    ← ckSpatialIteratedDeriv_comp_cast hlen.symm (ckFueterExponentWord α).get]
-  apply ckSpatialIteratedDeriv_eq_of_ckWordExponent_eq hF
+  rw [ckSpatialPartialMulti,
+    ← ckSpatialPartialWord_comp_cast hlen.symm (ckFueterExponentWord α).get]
+  apply ckSpatialPartialWord_eq_of_ckWordExponent_eq hF
   have h : List.ofFn (fun j => (ckFueterExponentWord α).get (Fin.cast hlen.symm j)) =
       ckFueterExponentWord α := by
     apply List.ext_get <;> simp [hlen]
   rw [h, ckWordExponent_ckFueterExponentWord]
 
+@[deprecated (since := "2026-11-18")]
+alias ckSpatialIteratedDeriv_eq_ckSpatialMultiDeriv := ckSpatialPartialWord_eq_ckSpatialPartialMulti
+
 /-- **A Fueter sum over sequences is `k!` times the sum over combinations**: at a point `p` where
 `F` is analytic, `∑_{l ∈ {1,…,n}^k} V_l(x) ∂_l F(p) = k! ∑_{|α| = k} V_α(x) ∂^α F(p)`, with
 `V_l = CK(x^{α(l)})` on the left (`ckFueterSymmetrized`) and the source's `V_α = CK(x^α/α!)` on
 the right (`ckBookFueterPolynomial`). -/
-theorem sum_ckFueterSymmetrized_mul_ckSpatialIteratedDeriv
+theorem sum_ckFueterSymmetrized_mul_ckSpatialPartialWord
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {p : ℝ × EuclideanPoint n}
     (hF : AnalyticAt ℝ (ckCoordinates F) p) (k : ℕ) (x : ℝ × EuclideanPoint n) :
     ∑ l : Fin k → Fin n,
-        ckRealize n (ckFueterSymmetrized (List.ofFn l)) x * ckSpatialIteratedDeriv F p l =
+        ckRealize n (ckFueterSymmetrized (List.ofFn l)) x * ckSpatialPartialWord F p l =
       (k.factorial : ℝ) • ∑ α ∈ ckWordExponents n k,
-        ckRealize n (ckBookFueterPolynomial α) x * ckSpatialMultiDeriv F p α := by
+        ckRealize n (ckBookFueterPolynomial α) x * ckSpatialPartialMulti F p α := by
   simp_rw [ckFueterSymmetrized_eq_ckFueterMonomial,
-    ckSpatialIteratedDeriv_eq_ckSpatialMultiDeriv hF]
+    ckSpatialPartialWord_eq_ckSpatialPartialMulti hF]
   have hreg := sum_ckWordExponent_eq_sum_ckWordExponents_smul (n := n)
     (M := EuclideanCliffordAlgebra n) k
-    fun α => ckRealize n (ckFueterMonomial 1 α) x * ckSpatialMultiDeriv F p α
+    fun α => ckRealize n (ckFueterMonomial 1 α) x * ckSpatialPartialMulti F p α
   beta_reduce at hreg
   rw [hreg, Finset.smul_sum]
   refine Finset.sum_congr rfl fun α _ => ?_
   rw [ckBookFueterPolynomial, map_smul, Pi.smul_apply, smul_mul_assoc, smul_smul,
     div_eq_mul_inv]
 
+@[deprecated (since := "2026-11-18")]
+alias sum_ckFueterSymmetrized_mul_ckSpatialIteratedDeriv :=
+  sum_ckFueterSymmetrized_mul_ckSpatialPartialWord
+
 /-- The same with the derivatives on the left:
 `∑_{l ∈ {1,…,n}^k} ∂_l F(p) V_l(x) = k! ∑_{|α| = k} ∂^α F(p) V_α(x)`. -/
-theorem sum_ckSpatialIteratedDeriv_mul_ckFueterSymmetrized
+theorem sum_ckSpatialPartialWord_mul_ckFueterSymmetrized
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {p : ℝ × EuclideanPoint n}
     (hF : AnalyticAt ℝ (ckCoordinates F) p) (k : ℕ) (x : ℝ × EuclideanPoint n) :
     ∑ l : Fin k → Fin n,
-        ckSpatialIteratedDeriv F p l * ckRealize n (ckFueterSymmetrized (List.ofFn l)) x =
+        ckSpatialPartialWord F p l * ckRealize n (ckFueterSymmetrized (List.ofFn l)) x =
       (k.factorial : ℝ) • ∑ α ∈ ckWordExponents n k,
-        ckSpatialMultiDeriv F p α * ckRealize n (ckBookFueterPolynomial α) x := by
+        ckSpatialPartialMulti F p α * ckRealize n (ckBookFueterPolynomial α) x := by
   simp_rw [ckFueterSymmetrized_eq_ckFueterMonomial,
-    ckSpatialIteratedDeriv_eq_ckSpatialMultiDeriv hF]
+    ckSpatialPartialWord_eq_ckSpatialPartialMulti hF]
   have hreg := sum_ckWordExponent_eq_sum_ckWordExponents_smul (n := n)
     (M := EuclideanCliffordAlgebra n) k
-    fun α => ckSpatialMultiDeriv F p α * ckRealize n (ckFueterMonomial 1 α) x
+    fun α => ckSpatialPartialMulti F p α * ckRealize n (ckFueterMonomial 1 α) x
   beta_reduce at hreg
   rw [hreg, Finset.smul_sum]
   refine Finset.sum_congr rfl fun α _ => ?_
   rw [ckBookFueterPolynomial, map_smul, Pi.smul_apply, mul_smul_comm, smul_smul,
     div_eq_mul_inv]
+
+@[deprecated (since := "2026-11-18")]
+alias sum_ckSpatialIteratedDeriv_mul_ckFueterSymmetrized :=
+  sum_ckSpatialPartialWord_mul_ckFueterSymmetrized
 
 /-! ## The Taylor expansion (11.4) over combinations -/
 
@@ -213,11 +227,11 @@ theorem inv_factorial_smul_ckTaylorTerm_eq_sum_ckBookFueterPolynomial (hn : 1 �
     (k : ℕ) (q : ℝ × EuclideanPoint n) :
     ((k.factorial : ℝ))⁻¹ • ckTaylorTerm F a k q =
       ∑ α ∈ ckWordExponents n k,
-        ckRealize n (ckBookFueterPolynomial α) q * ckSpatialMultiDeriv F a α := by
+        ckRealize n (ckBookFueterPolynomial α) q * ckSpatialPartialMulti F a α := by
   have hA := analyticOnNhd_ckCoordinates hn hΩ hF a ha
-  rw [ckTaylorTerm_eq_sum_ckSpatialIteratedDeriv hn hΩ hF ha k, map_sum, Finset.sum_apply]
+  rw [ckTaylorTerm_eq_sum_ckSpatialPartialWord hn hΩ hF ha k, map_sum, Finset.sum_apply]
   simp_rw [ckRealize_ckRightMul]
-  rw [sum_ckFueterSymmetrized_mul_ckSpatialIteratedDeriv hA, smul_smul,
+  rw [sum_ckFueterSymmetrized_mul_ckSpatialPartialWord hA, smul_smul,
     inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k)), one_smul]
 
 /-- **The Taylor expansion (11.4) over combinations** [BDS82, 11.3.4, Theorem, (11.4), p. 73;
@@ -228,7 +242,7 @@ theorem eventually_hasSum_sum_ckBookFueterPolynomial (hn : 1 ≤ n)
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
     (hΩ : IsOpen Ω) (hF : SmoothCKMonogenicOnNhd F Ω) {a : ℝ × EuclideanPoint n} (ha : a ∈ Ω) :
     ∀ᶠ q in 𝓝 (0 : ℝ × EuclideanPoint n), HasSum (fun k => 𝔈 (∑ α ∈ ckWordExponents n k,
-        ckRealize n (ckBookFueterPolynomial α) q * ckSpatialMultiDeriv F a α))
+        ckRealize n (ckBookFueterPolynomial α) q * ckSpatialPartialMulti F a α))
       (𝔈 (F (a + q))) := by
   filter_upwards [eventually_hasSum_ckTaylorTerm hn hΩ hF ha] with q hq
   refine hq.congr_fun fun k => ?_
@@ -246,9 +260,9 @@ theorem eq_sum_ckBookFueterPolynomial_of_homogeneous (hn : 1 ≤ n)
     (hhom : ∀ (t : ℝ) (q : ℝ × EuclideanPoint n), P (t • q) = t ^ k • P q)
     (q : ℝ × EuclideanPoint n) :
     P q = ∑ α ∈ ckWordExponents n k,
-      ckRealize n (ckBookFueterPolynomial α) q * ckSpatialMultiDeriv P 0 α := by
-  have h := eq_smul_ckRealize_sum_ckSpatialIteratedDeriv hn hP hhom
-  rw [← ckTaylorTerm_eq_sum_ckSpatialIteratedDeriv hn isOpen_univ hP (Set.mem_univ 0) k] at h
+      ckRealize n (ckBookFueterPolynomial α) q * ckSpatialPartialMulti P 0 α := by
+  have h := eq_smul_ckRealize_sum_ckSpatialPartialWord hn hP hhom
+  rw [← ckTaylorTerm_eq_sum_ckSpatialPartialWord hn isOpen_univ hP (Set.mem_univ 0) k] at h
   rw [congrFun h q, Pi.smul_apply]
   exact inv_factorial_smul_ckTaylorTerm_eq_sum_ckBookFueterPolynomial hn isOpen_univ hP
     (Set.mem_univ 0) k q
@@ -256,15 +270,18 @@ theorem eq_sum_ckBookFueterPolynomial_of_homogeneous (hn : 1 ≤ n)
 /-- **The identity theorem over combinations** [BDS82, 11.3.9, Theorem, pp. 76–77], `n ≥ 1`: a
 monogenic function on a connected open set vanishes identically if and only if, at some point `a`
 of the set, `∂^α F(a) = 0` for every multi-index `α`. -/
-theorem eqOn_zero_iff_exists_ckSpatialMultiDeriv (hn : 1 ≤ n)
+theorem eqOn_zero_iff_exists_ckSpatialPartialMulti (hn : 1 ≤ n)
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
     (hΩ : IsOpen Ω) (hΩc : IsConnected Ω) (hF : SmoothCKMonogenicOnNhd F Ω) :
-    Set.EqOn F (fun _ => 0) Ω ↔ ∃ a ∈ Ω, ∀ α : Fin n →₀ ℕ, ckSpatialMultiDeriv F a α = 0 := by
-  rw [eqOn_zero_iff_exists_ckSpatialIteratedDeriv hn hΩ hΩc hF]
+    Set.EqOn F (fun _ => 0) Ω ↔ ∃ a ∈ Ω, ∀ α : Fin n →₀ ℕ, ckSpatialPartialMulti F a α = 0 := by
+  rw [eqOn_zero_iff_exists_ckSpatialPartialWord hn hΩ hΩc hF]
   refine exists_congr fun a => and_congr_right fun ha => ?_
   refine ⟨fun h α => h _ _, fun h k l => ?_⟩
-  rw [ckSpatialIteratedDeriv_eq_ckSpatialMultiDeriv (analyticOnNhd_ckCoordinates hn hΩ hF a ha)]
+  rw [ckSpatialPartialWord_eq_ckSpatialPartialMulti (analyticOnNhd_ckCoordinates hn hΩ hF a ha)]
   exact h _
+
+@[deprecated (since := "2026-11-18")]
+alias eqOn_zero_iff_exists_ckSpatialMultiDeriv := eqOn_zero_iff_exists_ckSpatialPartialMulti
 
 /-! ## The expansions (11.10) and (11.11) over combinations -/
 
@@ -277,7 +294,7 @@ def ckCauchyKernelMultiDeriv (y : ℝ × EuclideanPoint n) (α : Fin n →₀ �
 /-- **`W_α(y) = (−1)^{|α|} ∂^α E(y)`** [BDS82, 11.4.2, p. 79]. -/
 theorem ckCauchyKernelMultiDeriv_eq (y : ℝ × EuclideanPoint n) (α : Fin n →₀ ℕ) :
     ckCauchyKernelMultiDeriv y α =
-      (-1 : ℝ) ^ α.degree • ckSpatialMultiDeriv (ckCauchyKernel n) y α := by
+      (-1 : ℝ) ^ α.degree • ckSpatialPartialMulti (ckCauchyKernel n) y α := by
   rw [ckCauchyKernelMultiDeriv, ckCauchyKernelDeriv_eq, ← length_ckFueterExponentWord]
   rfl
 
@@ -302,7 +319,7 @@ theorem hasSum_ckCauchyKernel_sub_ckBookFueterPolynomial (hn : 1 ≤ n)
   rw [← map_smul]
   congr 1
   simp only [ckCauchyKernelDeriv]
-  rw [sum_ckFueterSymmetrized_mul_ckSpatialIteratedDeriv
+  rw [sum_ckFueterSymmetrized_mul_ckSpatialPartialWord
     (analyticAt_ckCoordinates_ckCauchyKernel_sub hn hy), smul_smul,
     inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k)), one_smul]
   rfl
@@ -321,7 +338,7 @@ theorem hasSum_ckCauchyKernel_sub_ckBookFueterPolynomial_right (hn : 1 ≤ n)
   rw [← map_smul]
   congr 1
   simp only [ckCauchyKernelDeriv]
-  rw [sum_ckSpatialIteratedDeriv_mul_ckFueterSymmetrized
+  rw [sum_ckSpatialPartialWord_mul_ckFueterSymmetrized
     (analyticAt_ckCoordinates_ckCauchyKernel_sub hn hy), smul_smul,
     inv_mul_cancel₀ (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k)), one_smul]
   rfl

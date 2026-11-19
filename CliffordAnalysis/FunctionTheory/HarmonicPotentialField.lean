@@ -8,7 +8,7 @@ module
 public import CliffordAnalysis.FunctionTheory.ConjugateHarmonic
 public import CliffordAnalysis.CKSmooth.MonogenicSystemExamples
 public import CliffordAnalysis.CKSmooth.Identification
-public import CliffordAnalysis.FunctionTheory.PolymonogenicCauchy
+public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicCauchy
 public import CliffordAnalysis.FunctionTheory.RadialConjugate
 public import CliffordAnalysis.Harmonic.Polyaxial.SeparatelyMonogenicProducts
 
@@ -895,27 +895,24 @@ theorem cauchyRiemann_riesz_iff {m : ℕ} {u : Fin (m + 1) → EuclideanPoint (m
 
 /-! ### [BD03, Remark 3.1, (3.2)]: the iterated decomposition -/
 
-@[simp]
-theorem ckUnsplitCLM_apply {N : ℕ} (p : ℝ × EuclideanPoint N) : ckUnsplitCLM N p = Fin.cons p.1 p.2 :=
-  rfl
+@[deprecated (since := "2026-11-18")] alias ckUnsplitCLM_apply := ckPointEquiv_symm_apply
 
-theorem ckUnsplitCLM_split {N : ℕ} (y : EuclideanPoint (N + 1)) : ckUnsplitCLM N (y 0, Fin.tail y) = y := by
-  simp
+@[deprecated "use `ContinuousLinearEquiv.symm_apply_apply`" (since := "2026-11-18")]
+theorem ckUnsplitCLM_split {N : ℕ} (y : EuclideanPoint (N + 1)) :
+    ckUnsplitCLM N (y 0, Fin.tail y) = y :=
+  (ckPointEquiv N).symm_apply_apply y
 
-theorem ckUnsplitCLM_one_zero {N : ℕ} :
-    ckUnsplitCLM N ((1 : ℝ), (0 : EuclideanPoint N)) = standardBasisVector 0 := by
-  ext i; refine Fin.cases ?_ (fun j => ?_) i <;> simp [standardBasisVector]
+@[deprecated (since := "2026-11-18")] alias ckUnsplitCLM_one_zero := ckPointEquiv_symm_one_zero
+@[deprecated (since := "2026-11-18")]
+alias ckUnsplitCLM_zero_standardBasisVector := ckPointEquiv_symm_zero_standardBasisVector
 
-theorem ckUnsplitCLM_zero_standardBasisVector {N : ℕ} (j : Fin N) :
-    ckUnsplitCLM N ((0 : ℝ), standardBasisVector j) = standardBasisVector j.succ := by
-  ext i; refine Fin.cases ?_ (fun k => ?_) i <;>
-    simp [standardBasisVector, Pi.single_apply, Fin.succ_ne_zero, Fin.succ_inj]
-
-theorem ckUnsplitCLM_mem_ball_iff {N : ℕ} {r : ℝ} (hr : 0 < r) (p : ℝ × EuclideanPoint N) :
-    ckUnsplitCLM N p ∈ Metric.ball (0 : EuclideanPoint (N + 1)) r ↔
+theorem ckPointEquiv_symm_mem_ball_iff {N : ℕ} {r : ℝ} (hr : 0 < r) (p : ℝ × EuclideanPoint N) :
+    (ckPointEquiv N).symm p ∈ Metric.ball (0 : EuclideanPoint (N + 1)) r ↔
       p ∈ Metric.ball (0 : ℝ × EuclideanPoint N) r := by
   simp only [Metric.mem_ball, dist_zero_right, pi_norm_lt_iff hr, Fin.forall_fin_succ,
-    ckUnsplitCLM_apply, Fin.cons_zero, Fin.cons_succ, Prod.norm_def, max_lt_iff]
+    ckPointEquiv_symm_apply, Fin.cons_zero, Fin.cons_succ, Prod.norm_def, max_lt_iff]
+
+@[deprecated (since := "2026-11-18")] alias ckUnsplitCLM_mem_ball_iff := ckPointEquiv_symm_mem_ball_iff
 
 theorem snd_image_ball {N : ℕ} {r : ℝ} (hr : 0 < r) :
     Prod.snd '' Metric.ball (0 : ℝ × EuclideanPoint N) r = Metric.ball (0 : EuclideanPoint N) r := by
@@ -947,28 +944,15 @@ theorem normal_ball {N : ℕ} {r : ℝ} (hr : 0 < r) :
 
 /-- **The CK operators through the coordinates of `ℝ^{N+1}`**: for `f` on `ℝ^{N+1}`,
 `∂₀(f ∘ cons) = ∂₀f` and `∂ₓ(f ∘ cons) = ∑ⱼ eⱼ∂ⱼ₊₁f`. -/
+@[deprecated "use `smoothCKTimeDerivative_comp_ckPointEquiv_symm` and \
+  `smoothCKSpatialDirac_comp_ckPointEquiv_symm`" (since := "2026-11-18")]
 theorem smoothCK_comp_ckUnsplitCLM {N : ℕ} {f : EuclideanPoint (N + 1) → EuclideanCliffordAlgebra N}
     {p : ℝ × EuclideanPoint N}
     (hf : DifferentiableAt ℝ (fun y => euclideanCliffordCoordinateEquiv N (f y)) (ckUnsplitCLM N p)) :
     smoothCKTimeDerivative (fun q => f (ckUnsplitCLM N q)) p = ckPartial 0 f (ckUnsplitCLM N p) ∧
       smoothCKSpatialDirac (fun q => f (ckUnsplitCLM N q)) p =
-        ∑ j, euclideanCliffordGenerator j * ckPartial j.succ f (ckUnsplitCLM N p) := by
-  have hd : HasFDerivAt (ckCoordinates fun q => f (ckUnsplitCLM N q))
-      ((fderiv ℝ (fun y => euclideanCliffordCoordinateEquiv N (f y)) (ckUnsplitCLM N p)).comp
-        (ckUnsplitCLM N)) p :=
-    hf.hasFDerivAt.comp p (ckUnsplitCLM N).hasFDerivAt
-  constructor
-  · apply (euclideanCliffordCoordinateEquiv N).injective
-    rw [euclideanCliffordCoordinateEquiv_smoothCKTimeDerivative hd.differentiableAt, hd.fderiv,
-      ContinuousLinearMap.comp_apply, ckUnsplitCLM_one_zero, ckPartial, LinearEquiv.apply_symm_apply]
-  · apply (euclideanCliffordCoordinateEquiv N).injective
-    rw [euclideanCliffordCoordinateEquiv_smoothCKSpatialDirac hd.differentiableAt, hd.fderiv,
-      map_sum]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [ContinuousLinearMap.comp_apply, ckUnsplitCLM_zero_standardBasisVector]
-    simp only [cliffordCoordinateMulι, ckPartial, euclideanCliffordGenerator,
-      LinearMap.coe_toContinuousLinearMap', LinearMap.coe_comp, Function.comp_apply,
-      LinearEquiv.coe_coe, LinearMap.mulLeft_apply]
+        ∑ j, euclideanCliffordGenerator j * ckPartial j.succ f (ckUnsplitCLM N p) :=
+  ⟨smoothCKTimeDerivative_comp_ckPointEquiv_symm hf, smoothCKSpatialDirac_comp_ckPointEquiv_symm hf⟩
 
 /-- `∂₀F(0, x)` is smooth in `x` for `F` smooth. -/
 theorem cliffordSmoothOn_smoothCKTimeDerivative_zero {N : ℕ} {Ω : Set (ℝ × EuclideanPoint N)}
@@ -1057,19 +1041,21 @@ theorem exists_eq_smoothDirac_e0_add {N : ℕ} (hN : 1 ≤ N) {r : ℝ} (hr : 0 
   -- the CK picture
   set Ω : Set (ℝ × EuclideanPoint N) := Metric.ball 0 r with hΩdef
   have hΩ : IsOpen Ω := Metric.isOpen_ball
-  have hmem : ∀ p ∈ Ω, ckUnsplitCLM N p ∈ Metric.ball (0 : EuclideanPoint (N + 1)) r :=
-    fun p hp => (ckUnsplitCLM_mem_ball_iff hr p).2 hp
-  set U : ℝ × EuclideanPoint N → EuclideanCliffordAlgebra N := fun q => U' (ckUnsplitCLM N q)
-  set V : ℝ × EuclideanPoint N → EuclideanCliffordAlgebra N := fun q => V' (ckUnsplitCLM N q)
+  have hmem : ∀ p ∈ Ω, (ckPointEquiv N).symm p ∈ Metric.ball (0 : EuclideanPoint (N + 1)) r :=
+    fun p hp => (ckPointEquiv_symm_mem_ball_iff hr p).2 hp
+  set U : ℝ × EuclideanPoint N → EuclideanCliffordAlgebra N := fun q => U' ((ckPointEquiv N).symm q)
+  set V : ℝ × EuclideanPoint N → EuclideanCliffordAlgebra N := fun q => V' ((ckPointEquiv N).symm q)
   have hUs : ContDiffOn ℝ ∞ (ckCoordinates U) Ω :=
-    hU's.comp (ckUnsplitCLM N).contDiff.contDiffOn hmem
+    hU's.comp (ckPointEquiv N).symm.contDiff.contDiffOn hmem
   have hVs : ContDiffOn ℝ ∞ (ckCoordinates V) Ω :=
-    hV's.comp (ckUnsplitCLM N).contDiff.contDiffOn hmem
+    hV's.comp (ckPointEquiv N).symm.contDiff.contDiffOn hmem
   have h7 : ∀ p ∈ Ω, smoothCKTimeDerivative V p + smoothCKSpatialDirac U p = 0 ∧
       smoothCKSpatialDirac V p + smoothCKTimeDerivative U p = 0 := by
     intro p hp
-    obtain ⟨hU0, hUD⟩ := smoothCK_comp_ckUnsplitCLM (hd _ (hmem p hp)).1
-    obtain ⟨hV0, hVD⟩ := smoothCK_comp_ckUnsplitCLM (hd _ (hmem p hp)).2
+    have hU0 := smoothCKTimeDerivative_comp_ckPointEquiv_symm (hd _ (hmem p hp)).1
+    have hUD := smoothCKSpatialDirac_comp_ckPointEquiv_symm (hd _ (hmem p hp)).1
+    have hV0 := smoothCKTimeDerivative_comp_ckPointEquiv_symm (hd _ (hmem p hp)).2
+    have hVD := smoothCKSpatialDirac_comp_ckPointEquiv_symm (hd _ (hmem p hp)).2
     obtain ⟨e1, e2⟩ := h21 _ (hmem p hp)
     refine ⟨?_, ?_⟩
     · rw [hV0, hUD, add_comm]; exact e2
@@ -1094,12 +1080,12 @@ theorem exists_eq_smoothDirac_e0_add {N : ℕ} (hN : 1 ≤ N) {r : ℝ} (hr : 0 
   refine ⟨H, harmonicOnNhd_ckTimePotential hN hΩ hnormal hUh hts htΔ, w, hsnd ▸ hw,
     fun x hx => hDw x (hsnd ▸ hx), fun y hy => ?_⟩
   set p : ℝ × EuclideanPoint N := (y 0, Fin.tail y) with hp
-  have hpy : ckUnsplitCLM N p = y := ckUnsplitCLM_split y
-  have hpΩ : p ∈ Ω := (ckUnsplitCLM_mem_ball_iff hr p).1 (hpy ▸ hy)
+  have hpy : (ckPointEquiv N).symm p = y := (ckPointEquiv N).symm_apply_apply y
+  have hpΩ : p ∈ Ω := (ckPointEquiv_symm_mem_ball_iff hr p).1 (hpy ▸ hy)
   have hHd : DifferentiableAt ℝ (ckCoordinates H) p :=
     (hGs.contDiffAt (hΩ.mem_nhds hpΩ)).differentiableAt (by simp)
   set H' : EuclideanPoint (N + 1) → EuclideanCliffordAlgebra N := fun z => H (z 0, Fin.tail z)
-  have hH'c : (fun q => H' (ckUnsplitCLM N q)) = H := by funext q; simp [H']
+  have hH'c : (fun q => H' ((ckPointEquiv N).symm q)) = H := by funext q; simp [H']
   have hH'd : DifferentiableAt ℝ (fun z => euclideanCliffordCoordinateEquiv N (H' z)) y := by
     have : (fun z => euclideanCliffordCoordinateEquiv N (H' z)) =
         ckCoordinates H ∘ fun z : EuclideanPoint (N + 1) => (z 0, Fin.tail z) := rfl
@@ -1108,7 +1094,8 @@ theorem exists_eq_smoothDirac_e0_add {N : ℕ} (hN : 1 ≤ N) {r : ℝ} (hr : 0 
     · exact hHd
     · exact (differentiableAt_apply 0 y).prodMk
         (differentiableAt_pi.2 fun i => differentiableAt_apply i.succ y)
-  obtain ⟨hT0, hTD⟩ := smoothCK_comp_ckUnsplitCLM (p := p) (f := H') (by rw [hpy]; exact hH'd)
+  have hT0 := smoothCKTimeDerivative_comp_ckPointEquiv_symm (p := p) (f := H') (by rw [hpy]; exact hH'd)
+  have hTD := smoothCKSpatialDirac_comp_ckPointEquiv_symm (p := p) (f := H') (by rw [hpy]; exact hH'd)
   rw [hH'c, hpy] at hT0 hTD
   have hDH : smoothDirac (fun z => -euclideanCliffordGenerator 0 * cliffordShift N (H' z)) y =
       e0Split N (smoothCKTimeDerivative H p, -smoothCKSpatialDirac H p) := by
@@ -1117,11 +1104,12 @@ theorem exists_eq_smoothDirac_e0_add {N : ℕ} (hN : 1 ≤ N) {r : ℝ} (hr : 0 
       funext z; simp [e0Split_apply]
     rw [h0, smoothDirac_e0Split_apply (by simp) hH'd]
     simp only [ckPartial_zero_fun, mul_zero, Finset.sum_const_zero, zero_add, hT0, hTD]
+    rfl
   obtain ⟨hU0, hVt, -⟩ := hSW p hpΩ
   change F y = smoothDirac (fun z => -euclideanCliffordGenerator 0 * cliffordShift N (H' z)) y + _
   rw [hDH, smoothCKTimeDerivative_eq_ckDirDeriv hHd, ← hU0, hFUV y]
-  have hUp : U' y = U p := by show U' y = U' (ckUnsplitCLM N p); rw [hpy]
-  have hVp : V' y = V p := by show V' y = V' (ckUnsplitCLM N p); rw [hpy]
+  have hUp : U' y = U p := by show U' y = U' ((ckPointEquiv N).symm p); rw [hpy]
+  have hVp : V' y = V p := by show V' y = V' ((ckPointEquiv N).symm p); rw [hpy]
   rw [hUp, hVp, hVw p hpΩ]
   simp only [e0Split_apply, map_add, mul_add]
   abel

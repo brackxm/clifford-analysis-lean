@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.SolidHarmonicFourier
+public import ClassicalAnalysis.Fourier.SolidHarmonicFourier
 public import CliffordAnalysis.Spherical.NormalizedRadialDistributions
 public import CliffordAnalysis.Spherical.SphericalMonogenicPrincipalValue
 public import CliffordAnalysis.Spherical.FinitePartResidue
@@ -22,7 +22,7 @@ distributions of [BDKD06, §§3.3, 5] are, coordinatewise,
 
 `T*_{λ,p} = ∑ₖ T*_{λ,Pₖ} bₖ`, `ℓ(U*_{λ,p}) = T*_{λ−1,ℓ(xP_p)}`, `ℓ(V*_{λ,p}) = T*_{λ−1,ℓ(P_px)}`,
 
-with `T*_{s,Q}` of `ClassicalAnalysis/SolidHarmonicFourier.lean`:
+with `T*_{s,Q}` of `ClassicalAnalysis/Fourier/SolidHarmonicFourier.lean`:
 
 * `sphericalTStarCoord`, `sphericalUStarCoord`, `sphericalVStarCoord`; `fourier_sphericalTStarCoord`,
   `fourier_sphericalUStarCoord`, `fourier_sphericalVStarCoord` — **[BDKD06, Theorem 2 and
@@ -898,7 +898,7 @@ include hP hb hφ hcs
 /-- **[BDKD06, Remark 2]**: `T_λP_p = T_{λ,p}` extends holomorphically to every `λ` with
 `λ + 2p ∉ {−m − 2l}`: coordinate `bₖ`, the function `T*_{λ,Pₖ}/(π^{(λ+m)/2+p}/Γ((λ+m)/2+p))` is
 holomorphic there and is both `⟨T_λ, Pₖφ⟩` and `⟨T_{λ,p}, φ⟩ₖ` off the poles `λ = −m − n`. -/
-theorem remark_2 (hm : 0 < m) (k : ι) :
+theorem exists_analyticOnNhd_eq_finitePartCont (hm : 0 < m) (k : ι) :
     ∃ F : ℂ → ℂ, AnalyticOnNhd ℂ F {z | ∀ l : ℕ, z ≠ -(m : ℂ) - 2 * p - 2 * l} ∧
       ∀ z : ℂ, (∀ n : ℕ, z ≠ -(m : ℂ) - n) →
         F z = finitePartCont (fun r => (sphereIntegralRadial m (fun x => P k x * φ x) r : ℂ))
@@ -930,6 +930,8 @@ theorem remark_2 (hm : 0 < m) (k : ι) :
       rw [h1, mul_comm, ← mul_assoc, inv_mul_cancel₀ (hN z hz''), one_mul]
     exact ⟨hW.trans (hP.weightedFinitePartCont_eq_finitePartCont_mul hb hφ hcs hm k hz), hW⟩
 
+@[deprecated (since := "2026-11-18")] alias remark_2 := exists_analyticOnNhd_eq_finitePartCont
+
 end IsCliffordMonogenicHomogeneous
 
 /-- **[BDKD06, Proposition 1] as printed fails for `p ≥ 1`**: the printed
@@ -937,7 +939,7 @@ end IsCliffordMonogenicHomogeneous
 but for `P_p` of degree `p ≥ 1` the Taylor coefficients of `Σ⁰_p[φ]` are those of
 [BDS04, Proposition 8.1] (`IsCliffordMonogenicHomogeneous.mean_taylor`): at `p = 1`, `l = 0`,
 `Σ⁰_1[φ](0) = 0` while `φ(0) = 1` for a bump `φ` about `0`, `P_1 = (x₁, x₀)` on `ℝ²`. -/
-theorem not_forall_proposition_1_printed :
+theorem not_forall_iterate_hessianTrace_eq_iteratedDeriv_sphereIntegralRadialWeight_printed :
     ¬ ∀ (P : Fin 2 → EuclideanPoint 2 → ℝ), IsVectorMonogenicHomogeneous 1 P →
       ∀ φ : EuclideanPoint 2 → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ → ∀ l : ℕ,
         ((-1 : ℝ) ^ l * hessianTrace^[l] φ 0) • (1 : EuclideanCliffordAlgebra 2) =
@@ -954,6 +956,9 @@ theorem not_forall_proposition_1_printed :
   simp only [iteratedDeriv_zero,pow_zero, Function.iterate_zero, id_eq, hb0, one_mul, one_smul, Nat.one_mod, pow_one,
     zero_mul, zero_smul, Finset.sum_const_zero, smul_zero] at h0
   exact euclideanClifford_one_ne_zero h0
+
+@[deprecated (since := "2026-11-18")] alias not_forall_proposition_1_printed :=
+  not_forall_iterate_hessianTrace_eq_iteratedDeriv_sphereIntegralRadialWeight_printed
 
 /-- **The residue of `Γ((λ + m + 2p)/2)`** [BDKD06, §3.3]: at `λ = −m − 2p − 2l`,
 `(λ + m + 2p + 2l) Γ((λ + m + 2p)/2) → 2(−1)ˡ/l!`, `λ` real. -/

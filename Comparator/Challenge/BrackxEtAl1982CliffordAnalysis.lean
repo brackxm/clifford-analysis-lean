@@ -129,7 +129,7 @@ of the Cauchy kernel fails at `k = 2` (in `ℝⁿ`, `n = m + 1 ≥ 3`, where the
 differ. -/
 theorem section_11_4_4_printed {n : ℕ} (hn : 3 ≤ n) :
     ∃ (i : Fin 2 → Fin n) (x : EuclideanPoint n), x ≠ 0 ∧
-      smoothPartialIter i (cauchyKernel n) x ≠ (-((n : ℝ) - 2)⁻¹) • ∑ j,
+      smoothPartialWord (List.ofFn i) (cauchyKernel n) x ≠ (-((n : ℝ) - 2)⁻¹) • ∑ j,
         smoothScalarPartial j (fun y => MvPolynomial.eval y (cauchyKernelHarmonicPoly n i) *
           euclideanNormSq y ^ (-(n : ℝ) / 2)) x •
             CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector j) := sorry

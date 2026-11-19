@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Polynomial.RadiusSquared
+public import CliffordAnalysis.Polynomial.RadiusSq
 
 /-!
 # The polynomial Laplacian and the radial commutation identity
@@ -193,11 +193,11 @@ private theorem polynomialDirac_sq_polynomialPosition_sq_of_homogeneous
 
 /-- The radial Laplacian identity on a degree-`k` homogeneous polynomial:
 `Δ (|x|² f) = |x|² Δ f + 2 (2k+n) f`. -/
-theorem polynomialLaplacian_radiusSquared_of_homogeneous
+theorem polynomialLaplacian_radiusSq_of_homogeneous
     {n k : ℕ} {f : CliffordPolynomial n}
     (hf : f ∈ homogeneousCliffordSubmodule n k) :
-    polynomialLaplacian (polynomialRadiusSquared f) =
-      polynomialRadiusSquared (polynomialLaplacian f) +
+    polynomialLaplacian (polynomialRadiusSq f) =
+      polynomialRadiusSq (polynomialLaplacian f) +
         (2 : ℕ) • ((2 * k + n) • f) := by
   have hsq :=
     polynomialDirac_sq_polynomialPosition_sq_of_homogeneous hf
@@ -216,10 +216,10 @@ theorem polynomialLaplacian_radiusSquared_of_homogeneous
     rw [map_neg, map_neg]
   rw [hPositionNeg] at hsq
   calc
-    polynomialLaplacian (polynomialRadiusSquared f) =
+    polynomialLaplacian (polynomialRadiusSq f) =
         -polynomialLaplacian
           (polynomialPosition (polynomialPosition f)) := by
-            rw [polynomialRadiusSquared_apply]
+            rw [polynomialRadiusSq_apply]
             calc
               polynomialLaplacian
                   (-polynomialPosition (polynomialPosition f)) =
@@ -235,8 +235,12 @@ theorem polynomialLaplacian_radiusSquared_of_homogeneous
     _ = -polynomialPosition
           (polynomialPosition (polynomialLaplacian f)) +
         (2 : ℕ) • ((2 * k + n) • f) := hsq
-    _ = polynomialRadiusSquared (polynomialLaplacian f) +
+    _ = polynomialRadiusSq (polynomialLaplacian f) +
         (2 : ℕ) • ((2 * k + n) • f) := by
-          rw [polynomialRadiusSquared_apply]
+          rw [polynomialRadiusSq_apply]
+
+@[deprecated (since := "2026-11-18")]
+alias polynomialLaplacian_radiusSquared_of_homogeneous :=
+  polynomialLaplacian_radiusSq_of_homogeneous
 
 end CliffordAnalysis

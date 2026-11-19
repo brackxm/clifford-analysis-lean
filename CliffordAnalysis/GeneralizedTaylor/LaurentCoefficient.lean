@@ -20,7 +20,7 @@ generalized Laurent coefficient of order `k` as the weak limit
 for the Cauchy kernel `E` (Example (1)).
 
 Here `q = 1`, `p = n`, the axis is `x₀` and the kernel is the library's `Eₖ(x₀, x) = x̄
-Pₖ(x)/|x|^{n+1+2k}` (`GeneralizedTaylor/CauchyKernel.lean`), without the factor `−1/A_m`. For `|ξ| =
+Pₖ(x)/|x|^{n+1+2k}` (`GeneralizedPower/GeneralizedCauchyKernel.lean`), without the factor `−1/A_m`. For `|ξ| =
 1`,
 
 `Eₖ(t, ρξ) = f¹_ρ(t) − ξ f²_ρ(t)`,  `f¹_ρ(t) = t ρᵏ (t² + ρ²)^{−a} Pₖ(ξ)`,

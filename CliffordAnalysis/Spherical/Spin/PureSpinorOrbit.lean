@@ -191,7 +191,7 @@ theorem IsPureSpinor.fockParity_eq_or {a : FockSpace m} (ha : IsPureSpinor a) :
   obtain ⟨s, hs, c, -, rfl⟩ := (isPureSpinor_iff a).mp ha
   have h1 := fockParity_one (m := m)
   have key : fockParity m (cliffordFockHom m s 1) = cliffordFockHom m (involute s) 1 := by
-    rw [← Module.End.mul_apply, fockParity_mul_cliffordFockHom, Module.End.mul_apply, h1]
+    rw [← mul_apply_eq_comp, fockParity_mul_cliffordFockHom, mul_apply_eq_comp, h1]
   rcases involute_eq_or_eq_neg_of_mem_pinGroup hs with h | h
   · left
     rw [map_smul, key, h]
@@ -214,7 +214,7 @@ theorem isPureSpinor_and_fockParity_iff (a : FockSpace m) :
       exact he
     · exfalso
       have key : fockParity m (cliffordFockHom m s 1) = -cliffordFockHom m s 1 := by
-        rw [← Module.End.mul_apply, fockParity_mul_cliffordFockHom, Module.End.mul_apply, h1,
+        rw [← mul_apply_eq_comp, fockParity_mul_cliffordFockHom, mul_apply_eq_comp, h1,
           involute_eq_of_mem_odd ho, map_neg, LinearMap.neg_apply]
       rw [map_smul, key, smul_neg, neg_eq_iff_add_eq_zero, ← two_smul ℂ, smul_smul] at hpa
       exact ha.1 (by simpa [hc] using hpa)
@@ -223,7 +223,7 @@ theorem isPureSpinor_and_fockParity_iff (a : FockSpace m) :
     have he : s ∈ evenOdd (euclideanQuadraticForm (2 * m)) 0 := by
       rw [← even_toSubmodule]
       exact hs.2
-    rw [map_smul, ← Module.End.mul_apply, fockParity_mul_cliffordFockHom, Module.End.mul_apply,
+    rw [map_smul, ← mul_apply_eq_comp, fockParity_mul_cliffordFockHom, mul_apply_eq_comp,
       h1, involute_eq_of_mem_even he]
 
 /-! ### The two components of the maximal isotropic subspaces -/
@@ -266,7 +266,7 @@ theorem exists_det_of_isPureSpinor {a : FockSpace m} (ha : IsPureSpinor a) :
     exact fockAnnihilator_cliffordFockHom_one ⟨s, hs⟩
   have h1 := fockParity_one (m := m)
   have hpar : fockParity m (c • cliffordFockHom m s 1) = c • cliffordFockHom m (involute s) 1 := by
-    rw [map_smul, ← Module.End.mul_apply, fockParity_mul_cliffordFockHom, Module.End.mul_apply, h1]
+    rw [map_smul, ← mul_apply_eq_comp, fockParity_mul_cliffordFockHom, mul_apply_eq_comp, h1]
   have hne : c • cliffordFockHom m s 1 ≠ 0 := ha.1
   refine ⟨fun hpa => ⟨pinFockMatrix ⟨s, hs⟩, pinFockMatrix_transpose_mul_self _, ?_, hW⟩,
     fun hpa => ⟨pinFockMatrix ⟨s, hs⟩, pinFockMatrix_transpose_mul_self _, ?_, hW⟩⟩
@@ -322,7 +322,7 @@ theorem map_ker_vacuumConstraint_ne {R R' : Matrix (Fin 2 × Fin m) (Fin 2 × Fi
     · exact ho
   have h1 := fockParity_one (m := m)
   have hpar : fockParity m (cliffordFockHom m t 1) = -cliffordFockHom m t 1 := by
-    rw [← Module.End.mul_apply, fockParity_mul_cliffordFockHom, Module.End.mul_apply, h1,
+    rw [← mul_apply_eq_comp, fockParity_mul_cliffordFockHom, mul_apply_eq_comp, h1,
       involute_eq_of_mem_odd hodd, map_neg, LinearMap.neg_apply]
   rw [← hc, map_smul, h1, eq_neg_iff_add_eq_zero, ← two_smul ℂ, smul_smul] at hpar
   have hc0 : c = 0 := by

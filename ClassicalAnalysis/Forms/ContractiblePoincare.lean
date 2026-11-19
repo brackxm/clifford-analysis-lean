@@ -6,7 +6,8 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.Forms.CoordinateSmooth
-public import ClassicalAnalysis.TaylorRemainderSmooth
+public import ClassicalAnalysis.Calculus.ParametricSmooth
+public import ClassicalAnalysis.Calculus.TaylorRemainderSmooth
 public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
 public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial

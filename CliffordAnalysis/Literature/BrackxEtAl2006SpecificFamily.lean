@@ -684,7 +684,7 @@ theorem remark_4_2_limit {m p : ℕ} (hm : 0 < m) {P : Fin m → EuclideanPoint 
       (𝓝 (cliffordDiracRight
         (fun ℓ => sphericalUStarCoord m p P euclideanCliffordGenerator ℓ (-m - 2 * p + 1)) ℓ
           (testSchwartz hφ hcs) / Real.pi)) :=
-  hP.tendsto_remark_4_2 hφ hcs hm ℓ
+  hP.tendsto_sphericalW_add_sphericalT_cliffordDiracRight hφ hcs hm ℓ
 
 /-- **[BDKD06b, Theorem 4.3]**, p. 8: for `λ ≠ 0`, `F[W*_{λ,p}] = i^{−p−2}(1/λ)((m − 2)T*_{−λ−m−2p,p}
 − (λ + m + 2p)W*_{−λ−m−2p,p})`, coordinate `ℓ`. -/

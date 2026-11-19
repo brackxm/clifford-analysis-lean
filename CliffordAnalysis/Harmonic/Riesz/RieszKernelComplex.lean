@@ -22,7 +22,8 @@ the Dirac operator acts on complex-valued functions into `ℂ ⊗ Cl_{0,m}`.
 * `hasFDerivAt_euclideanNormSq_sum` — the derivative of `|y|²`.
 * `fderiv_rieszRadius_cpow_single` — `∂_i |x|^s = s |x|^{s−1} x_i/|x|`.
 * `complexScalarDirac_rieszRadius_cpow` — **`∂|x|^s = s |x|^{s−1} |x|⁻¹ x`** at `x ≠ 0`.
-* `rieszKernel_eq_complexScalarDirac` — **the two forms of `R^{(α)}` agree** at `x ≠ 0` for every
+* `cliffordRieszKernel_eq_complexScalarDirac` — **the two forms of `R^{(α)}` agree** at `x ≠ 0` for
+  every
   complex `α ≠ 1 − m`:
   `R^{(α)}(x) = 2^α π^{−m/2} [F(α)Γ((m+α)/2)/Γ(−α/2) |x|^{−α−m} +
   G(α)Γ((m+α−1)/2)/(2Γ((1−α)/2)) ∂|x|^{1−α−m}]`.
@@ -112,16 +113,16 @@ theorem complexScalarDirac_rieszRadius_cpow (s : ℂ) {x : EuclideanPoint n} (hx
 `α ≠ 1 − n`, `R^{(α)}(x)` is
 `2^α π^{−n/2} [F(α)Γ((n+α)/2)/Γ(−α/2) |x|^{−α−n} + G(α)Γ((n+α−1)/2)/(2Γ((1−α)/2)) ∂|x|^{1−α−n}]`.
 -/
-theorem rieszKernel_eq_complexScalarDirac (a b : ℤ) (α : ℂ) (hα : (n : ℂ) + α - 1 ≠ 0)
+theorem cliffordRieszKernel_eq_complexScalarDirac (a b : ℤ) (α : ℂ) (hα : (n : ℂ) + α - 1 ≠ 0)
     {x : EuclideanPoint n} (hx : x ≠ 0) :
-    rieszKernel a b α x =
+    cliffordRieszKernel a b α x =
       ((2 : ℂ) ^ α * (π : ℂ) ^ (-(n : ℂ) / 2)) •
         ((rieszF a b α * Complex.Gamma ((n + α) / 2) / Complex.Gamma (-α / 2) *
             rieszRadius x ^ (-α - n)) • 1 +
           (rieszG a b α * Complex.Gamma ((n + α - 1) / 2) /
               (2 * Complex.Gamma ((1 - α) / 2))) •
             complexScalarDirac (fun y => rieszRadius y ^ (1 - α - n)) x) := by
-  have hγ := gamma_div_mul_rieszKernel (n := n) α hα
+  have hγ := gamma_div_mul_cliffordRieszKernel (n := n) α hα
   rw [complexScalarDirac_rieszRadius_cpow _ hx, smul_smul,
     show 1 - α - (n : ℂ) - 1 = -α - n by ring]
   have hc : rieszG a b α * Complex.Gamma ((n + α - 1) / 2) / (2 * Complex.Gamma ((1 - α) / 2)) *
@@ -130,7 +131,10 @@ theorem rieszKernel_eq_complexScalarDirac (a b : ℤ) (α : ℂ) (hα : (n : ℂ
         -(rieszG a b α * Complex.Gamma ((n + α + 1) / 2) / Complex.Gamma ((1 - α) / 2) *
           (rieszRadius x)⁻¹) := by
     linear_combination (rieszG a b α * rieszRadius x ^ (-α - n) * (rieszRadius x)⁻¹) * hγ
-  rw [hc, rieszKernel]
+  rw [hc, cliffordRieszKernel]
   module
+
+@[deprecated (since := "2026-11-18")] alias rieszKernel_eq_complexScalarDirac :=
+  cliffordRieszKernel_eq_complexScalarDirac
 
 end CliffordAnalysis

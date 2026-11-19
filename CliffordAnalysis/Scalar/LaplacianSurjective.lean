@@ -22,7 +22,7 @@ It is the scalar Fischer decomposition read backwards.  A homogeneous `p` of deg
 `∑ⱼ |x|^{2j} Hⱼ` with `Hⱼ` harmonic of degree `d − 2j` (`exists_scalarHarmonicFischer_decomposition`),
 and the radial Laplacian identity
 
-`Δ(|x|^{2(j+1)} H) = 2(j+1)(2k+n+2j) · |x|^{2j} H`   (`scalarLaplacian_scalarRadiusSquared_pow_succ_mul`)
+`Δ(|x|^{2(j+1)} H) = 2(j+1)(2k+n+2j) · |x|^{2j} H`   (`scalarLaplacian_scalarRadiusSq_pow_succ_mul`)
 
 has a nonzero constant once `n ≥ 1`, so each piece is `Δ` of a multiple of `|x|^{2(j+1)} Hⱼ`.
 A general polynomial is the sum of its homogeneous components.
@@ -39,16 +39,20 @@ noncomputable section
 namespace CliffordAnalysis
 
 /-- `|x|^{2m} H` is a Laplacian for `H` harmonic, once `n ≥ 1`. -/
-theorem scalarRadiusSquared_pow_mul_mem_range_scalarLaplacian
+theorem scalarRadiusSq_pow_mul_mem_range_scalarLaplacian
     {n k : ℕ} (hn : 0 < n) (m : ℕ) {H : MvPolynomial (Fin n) ℝ}
     (hH : H ∈ scalarHarmonicSubmodule n k) :
-    scalarRadiusSquared n ^ m * H ∈ LinearMap.range (scalarLaplacian (n := n)) := by
+    scalarRadiusSq n ^ m * H ∈ LinearMap.range (scalarLaplacian (n := n)) := by
   have hc : ((2 * (m + 1) * (2 * k + n + 2 * m) : ℕ) : ℝ) ≠ 0 := by
     exact_mod_cast (by positivity : 2 * (m + 1) * (2 * k + n + 2 * m) ≠ 0)
   refine ⟨((2 * (m + 1) * (2 * k + n + 2 * m) : ℕ) : ℝ)⁻¹ •
-    (scalarRadiusSquared n ^ (m + 1) * H), ?_⟩
-  rw [map_smul, scalarLaplacian_scalarRadiusSquared_pow_succ_mul m hH,
+    (scalarRadiusSq n ^ (m + 1) * H), ?_⟩
+  rw [map_smul, scalarLaplacian_scalarRadiusSq_pow_succ_mul m hH,
     ← Nat.cast_smul_eq_nsmul ℝ, inv_smul_smul₀ hc]
+
+@[deprecated (since := "2026-11-18")]
+alias scalarRadiusSquared_pow_mul_mem_range_scalarLaplacian :=
+  scalarRadiusSq_pow_mul_mem_range_scalarLaplacian
 
 /-- A homogeneous polynomial is a Laplacian, once `n ≥ 1`. -/
 theorem mem_range_scalarLaplacian_of_isHomogeneous
@@ -56,7 +60,7 @@ theorem mem_range_scalarLaplacian_of_isHomogeneous
     p ∈ LinearMap.range (scalarLaplacian (n := n)) := by
   obtain ⟨H, hH, rfl⟩ := exists_scalarHarmonicFischer_decomposition hn hp
   refine Submodule.sum_mem _ fun j hj => ?_
-  exact scalarRadiusSquared_pow_mul_mem_range_scalarLaplacian hn j
+  exact scalarRadiusSq_pow_mul_mem_range_scalarLaplacian hn j
     ((mem_scalarHarmonicSubmodule _).mpr (hH j hj))
 
 /-- **The Laplacian is onto on real polynomials in `n ≥ 1` variables.** -/

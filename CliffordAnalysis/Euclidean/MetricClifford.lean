@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.Basis
-public import ClassicalAnalysis.MetricTensor
+public import ClassicalAnalysis.Algebra.MetricTensor
 
 /-!
 # The Clifford algebra of a metric tensor

@@ -8,7 +8,7 @@ module
 public import CliffordAnalysis.Smooth.ComplexCliffordCoordinates
 public import CliffordAnalysis.Scalar.HeckeFourier
 public import CliffordAnalysis.Spherical.MonogenicKernel
-public import ClassicalAnalysis.DiracWeylAlgebra
+public import ClassicalAnalysis.DiracWeyl.DiracWeylAlgebra
 public import ClassicalAnalysis.Gaussian.GaussianSchwartz
 
 /-!
@@ -17,9 +17,9 @@ public import ClassicalAnalysis.Gaussian.GaussianSchwartz
 On the `ℂ_m`-valued Schwartz functions `𝓢(ℝᵐ; ℂ_m)` (`CliffordSchwartz m`, `ℂ_m` in the monomial
 coordinates of `Smooth/ComplexCliffordCoordinates.lean`), the directional derivatives `∂ⱼ`, the
 multiplications by the coordinates `xⱼ` and the left multiplications by the generators `eⱼ` satisfy
-the relations of `ClassicalAnalysis/DiracWeylAlgebra.lean` (`schwartzDiracWeyl`), and the unitary
+the relations of `ClassicalAnalysis/DiracWeyl/DiracWeylAlgebra.lean` (`schwartzDiracWeyl`), and the unitary
 Fourier transform `F[f](y) = (2π)^{−m/2} ∫ e^{−i⟨x, y⟩} f(x) dx` of
-`ClassicalAnalysis/UnitaryFourier.lean` those of the Fourier transform there
+`ClassicalAnalysis/Fourier/UnitaryFourier.lean` those of the Fourier transform there
 (`schwartzDiracWeylFourier`).  So `∂`, `x`, `E`, `Γ`, `𝓗 = ½(−Δ + r² − m)`, `O₁ = ½(∂ − x)(∂ + x)`,
 `O₂ = ½(∂ + x)(∂ − x)`, `𝓗^± = O_{1,2} − m/2` act on `𝓢(ℝᵐ; ℂ_m)` with every identity of that file.
 
@@ -100,7 +100,7 @@ theorem schwartzCliffordOp_apply (b : EuclideanCliffordAlgebra m) (f : CliffordS
 theorem schwartzCliffordOp_mul (b c : EuclideanCliffordAlgebra m) :
     schwartzCliffordOp b * schwartzCliffordOp c = schwartzCliffordOp (b * c) :=
   LinearMap.ext fun f => SchwartzMap.ext fun x => by
-    rw [Module.End.mul_apply, schwartzCliffordOp_apply, schwartzCliffordOp_apply,
+    rw [mul_apply_eq_comp, schwartzCliffordOp_apply, schwartzCliffordOp_apply,
       schwartzCliffordOp_apply, ← cliffordMulC_mul, ContinuousLinearMap.comp_apply]
 
 theorem schwartzCliffordOp_neg (b : EuclideanCliffordAlgebra m) :
@@ -127,13 +127,13 @@ def schwartzDiracWeyl : DiracWeylSystem (Module.End ℂ (CliffordSchwartz m)) m 
   D_comm i j := LinearMap.ext fun f => lineDerivOp_lineDerivOp_comm_schwartz _ _ f
   X_comm i j := LinearMap.ext fun f => smulLeftCLM_inner_comm _ _ f
   D_X i j := LinearMap.ext fun f => by
-    rw [Module.End.mul_apply, LinearMap.add_apply, Module.End.mul_apply]
+    rw [mul_apply_eq_comp, LinearMap.add_apply, mul_apply_eq_comp]
     change ∂_{unitVec i} (smulLeftCLM _ _ f) = smulLeftCLM _ _ (∂_{unitVec i} f) + _
     rw [lineDerivOp_smulLeftCLM_inner, inner_unitVec_unitVec]
     split_ifs <;> simp
   G_D i j := LinearMap.ext fun f => (lineDerivOp_postcompCLM _ _ f).symm
   G_X i j := LinearMap.ext fun f => SchwartzMap.ext fun x => by
-    rw [Module.End.mul_apply, Module.End.mul_apply, schwartzCliffordOp_apply, schwartzCoordOp_apply,
+    rw [mul_apply_eq_comp, mul_apply_eq_comp, schwartzCliffordOp_apply, schwartzCoordOp_apply,
       schwartzCoordOp_apply, map_smul, schwartzCliffordOp_apply]
   G_sq i := by rw [schwartzCliffordOp_mul, euclideanCliffordGenerator_sq, schwartzCliffordOp_neg,
     schwartzCliffordOp_one]
@@ -194,7 +194,7 @@ theorem polyOp_smul (r : ℝ) (p : MvPolynomial (Fin m) ℝ) : polyOp (r • p) 
 
 theorem polyOp_mul (p q : MvPolynomial (Fin m) ℝ) : polyOp (p * q) = polyOp p * polyOp q :=
   LinearMap.ext fun f => SchwartzMap.ext fun x => by
-    rw [Module.End.mul_apply, polyOp_apply, polyOp_apply, polyOp_apply, map_mul,
+    rw [mul_apply_eq_comp, polyOp_apply, polyOp_apply, polyOp_apply, map_mul,
       Complex.ofReal_mul, mul_smul]
 
 theorem polyOp_X (j : Fin m) :
@@ -208,7 +208,7 @@ theorem polyOp_X (j : Fin m) :
 theorem schwartzCliffordOp_polyOp (b : EuclideanCliffordAlgebra m) (p : MvPolynomial (Fin m) ℝ) :
     schwartzCliffordOp b * polyOp p = polyOp p * schwartzCliffordOp b :=
   LinearMap.ext fun f => SchwartzMap.ext fun x => by
-    rw [Module.End.mul_apply, Module.End.mul_apply, schwartzCliffordOp_apply, polyOp_apply,
+    rw [mul_apply_eq_comp, mul_apply_eq_comp, schwartzCliffordOp_apply, polyOp_apply,
       polyOp_apply, map_smul, schwartzCliffordOp_apply]
 
 theorem coordOp_polyOp (j : Fin m) (p : MvPolynomial (Fin m) ℝ) :
@@ -327,7 +327,7 @@ theorem derivOp_schwartzCliffordOp (j : Fin m) (a : EuclideanCliffordAlgebra m)
 theorem schwartzCliffordOp_G (j : Fin m) (a : EuclideanCliffordAlgebra m) (f : CliffordSchwartz m) :
     (schwartzDiracWeyl m).G j (schwartzCliffordOp a f) =
       schwartzCliffordOp (euclideanCliffordGenerator j * a) f := by
-  rw [← schwartzCliffordOp_mul, Module.End.mul_apply]; rfl
+  rw [← schwartzCliffordOp_mul, mul_apply_eq_comp]; rfl
 
 theorem polynomialPosition_tmul_eq (a : EuclideanCliffordAlgebra m) (p : MvPolynomial (Fin m) ℝ) :
     polynomialPosition (CliffordPolynomial.tmul a p) =
@@ -357,10 +357,10 @@ theorem pos_gaussPoly (Q : CliffordPolynomial m) :
     rw [polynomialPosition_tmul_eq, map_sum, Finset.smul_sum, DiracWeylSystem.pos,
       LinearMap.sum_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [Module.End.mul_apply, gaussPoly_tmul, gaussPoly_tmul, coordOp_schwartzCliffordOp,
+    rw [mul_apply_eq_comp, gaussPoly_tmul, gaussPoly_tmul, coordOp_schwartzCliffordOp,
       schwartzCliffordOp_G, polyOp_mul, polyOp_X, ← map_smul]
     congr 1
-    rw [Module.End.mul_apply, LinearMap.smul_apply, smul_smul]
+    rw [mul_apply_eq_comp, LinearMap.smul_apply, smul_smul]
     rw [show ((√2 : ℝ)⁻¹ : ℂ) * (√2 : ℂ) = 1 from
       inv_mul_cancel₀ (by exact_mod_cast (Real.sqrt_pos.2 two_pos).ne'), one_smul]
 
@@ -379,13 +379,13 @@ theorem dirac_add_pos_gaussPoly (Q : CliffordPolynomial m) :
       DiracWeylSystem.dirac, DiracWeylSystem.pos, LinearMap.sum_apply, LinearMap.sum_apply,
       ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [Module.End.mul_apply, Module.End.mul_apply, gaussPoly_tmul, gaussPoly_tmul,
+    rw [mul_apply_eq_comp, mul_apply_eq_comp, gaussPoly_tmul, gaussPoly_tmul,
       coordOp_schwartzCliffordOp, schwartzCliffordOp_G, derivOp_schwartzCliffordOp,
       schwartzCliffordOp_G, ← map_add, ← map_smul]
     congr 1
-    rw [← Module.End.mul_apply (f := (schwartzDiracWeyl m).D j), derivOp_polyOp, LinearMap.add_apply,
-      Module.End.mul_apply, derivOp_gaussianC, map_neg, LinearMap.smul_apply,
-      ← Module.End.mul_apply (f := (schwartzDiracWeyl m).X j), coordOp_polyOp, Module.End.mul_apply]
+    rw [← mul_apply_eq_comp (f := (schwartzDiracWeyl m).D j), derivOp_polyOp, LinearMap.add_apply,
+      mul_apply_eq_comp, derivOp_gaussianC, map_neg, LinearMap.smul_apply,
+      ← mul_apply_eq_comp (f := (schwartzDiracWeyl m).X j), coordOp_polyOp, mul_apply_eq_comp]
     abel
 
 /-- **`(∂ − x)[e^{−|x|²/2} Q(√2 x)] = −√2 e^{−|x|²/2} ((x − ∂)Q)(√2 x)`**. -/
@@ -460,7 +460,7 @@ theorem dirac_add_pos_cliffordHermiteFunction (s : ℕ) :
 theorem opOne_cliffordHermiteFunction (s : ℕ) :
     (schwartzDiracWeyl m).opOne (cliffordHermiteFunction m s P) =
       (positionPowerDiracConstant m k s : ℂ) • cliffordHermiteFunction m s P := by
-  rw [DiracWeylSystem.opOne, LinearMap.smul_apply, Module.End.mul_apply]
+  rw [DiracWeylSystem.opOne, LinearMap.smul_apply, mul_apply_eq_comp]
   rcases s with _ | s
   · rw [dirac_add_pos_cliffordHermiteFunction_zero hPm, map_zero, smul_zero]
     simp [positionPowerDiracConstant]
@@ -475,7 +475,7 @@ theorem opOne_cliffordHermiteFunction (s : ℕ) :
 theorem opTwo_cliffordHermiteFunction (s : ℕ) :
     (schwartzDiracWeyl m).opTwo (cliffordHermiteFunction m s P) =
       (positionPowerDiracConstant m k (s + 1) : ℂ) • cliffordHermiteFunction m s P := by
-  rw [DiracWeylSystem.opTwo, LinearMap.smul_apply, Module.End.mul_apply,
+  rw [DiracWeylSystem.opTwo, LinearMap.smul_apply, mul_apply_eq_comp,
     dirac_sub_pos_cliffordHermiteFunction, map_neg, map_smul,
     dirac_add_pos_cliffordHermiteFunction_succ hP hPm]
   simp only [smul_neg, neg_neg, smul_smul]
@@ -495,7 +495,7 @@ theorem oscillator_cliffordHermiteFunction (s : ℕ) :
   have hC := positionPowerDiracConstant_succ_add (n := m) k s
   rw [hH, LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.add_apply,
     opOne_cliffordHermiteFunction hP hPm, opTwo_cliffordHermiteFunction hP hPm, LinearMap.smul_apply,
-    Module.End.one_apply, ← add_smul, smul_smul, ← sub_smul]
+    one_apply_eq_self, ← add_smul, smul_smul, ← sub_smul]
   congr 1
   have hC' := congrArg (fun t : ℝ => (t : ℂ)) hC
   push_cast at hC' ⊢
@@ -517,7 +517,7 @@ theorem gamma_cliffordHermiteFunction (s : ℕ) :
   have hC := positionPowerDiracConstant_succ_sub (n := m) k s
   rw [hG, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.sub_apply,
     opOne_cliffordHermiteFunction hP hPm, opTwo_cliffordHermiteFunction hP hPm, LinearMap.smul_apply,
-    Module.End.one_apply, ← sub_smul, smul_smul, ← add_smul]
+    one_apply_eq_self, ← sub_smul, smul_smul, ← add_smul]
   congr 1
   have hC' := congrArg (fun t : ℝ => (t : ℂ)) hC
   unfold cliffordHermiteGammaEigenvalue
@@ -530,7 +530,7 @@ theorem hPlus_cliffordHermiteFunction (s : ℕ) :
     (schwartzDiracWeyl m).hPlus (cliffordHermiteFunction m s P) =
       ((positionPowerDiracConstant m k s - m / 2 : ℝ) : ℂ) • cliffordHermiteFunction m s P := by
   rw [DiracWeylSystem.hPlus, LinearMap.sub_apply, opOne_cliffordHermiteFunction hP hPm,
-    LinearMap.smul_apply, Module.End.one_apply, ← sub_smul]
+    LinearMap.smul_apply, one_apply_eq_self, ← sub_smul]
   push_cast; rfl
 
 /-- **`𝓗^− φ_s = (C(s + 1) − m/2) φ_s`**. -/
@@ -538,7 +538,7 @@ theorem hMinus_cliffordHermiteFunction (s : ℕ) :
     (schwartzDiracWeyl m).hMinus (cliffordHermiteFunction m s P) =
       ((positionPowerDiracConstant m k (s + 1) - m / 2 : ℝ) : ℂ) • cliffordHermiteFunction m s P := by
   rw [DiracWeylSystem.hMinus, LinearMap.sub_apply, opTwo_cliffordHermiteFunction hP hPm,
-    LinearMap.smul_apply, Module.End.one_apply, ← sub_smul]
+    LinearMap.smul_apply, one_apply_eq_self, ← sub_smul]
   push_cast; rfl
 
 /-- **`F[e^{−|x|²/2} P(√2 x)] = (−i)ᵏ e^{−|y|²/2} P(√2 y)`**, `m ≥ 1`, by the Hecke identity in
@@ -598,7 +598,7 @@ theorem unitaryFourier_cliffordHermiteFunction (hm : 0 < m) (s : ℕ) :
       rw [hc, smul_neg, neg_smul, neg_neg, smul_smul, inv_mul_cancel₀ hne, one_smul]
     have hF := congrArg (fun T : Module.End ℂ (CliffordSchwartz m) => T (cliffordHermiteFunction m s P))
       (schwartzDiracWeylFourier m).F_dirac_sub_pos
-    simp only [Module.End.mul_apply, LinearMap.smul_apply, schwartzDiracWeylFourier_F_apply] at hF
+    simp only [mul_apply_eq_comp, LinearMap.smul_apply, schwartzDiracWeylFourier_F_apply] at hF
     rw [hφ, map_smul, hF, ih, map_smul, smul_smul, smul_smul, smul_smul,
       show s + 1 + k = (s + k) + 1 by ring, pow_succ]
     congr 1

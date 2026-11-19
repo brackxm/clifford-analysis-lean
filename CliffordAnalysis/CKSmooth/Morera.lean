@@ -97,14 +97,14 @@ theorem cliffordCoordinateMulι_zero_ckIdentificationCoordinates_eq_zero {w : Eu
 (`boxFlux_ckIdentificationCoordinates`). -/
 theorem ckBoxFlux_eq_zero {a b : EuclideanPoint (n + 1)} (hab : a ≤ b)
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {O : Set (ℝ × EuclideanPoint n)} (hO : IsOpen O)
-    (hsub : Icc a b ⊆ ckSplitCLM n ⁻¹' O) (hF : SmoothCKMonogenicOnNhd F O) :
-    ckBoxFlux a b (ckCoordinates F ∘ ckSplitCLM n) = 0 := by
-  have hU : IsOpen (ckSplitCLM n ⁻¹' O) := hO.preimage (ckSplitCLM n).continuous
+    (hsub : Icc a b ⊆ ckPointEquiv n ⁻¹' O) (hF : SmoothCKMonogenicOnNhd F O) :
+    ckBoxFlux a b (ckCoordinates F ∘ ckPointEquiv n) = 0 := by
+  have hU : IsOpen (ckPointEquiv n ⁻¹' O) := hO.preimage (ckPointEquiv n).continuous
   obtain ⟨hs, hD⟩ := (smoothMonogenicOnNhd_iff_of_isOpen hU).1
     (smoothCKMonogenicOnNhd_iff_smoothMonogenicOnNhd_ckIdentification.1 hF)
   have h := boxFlux_eq_zero hab hU hsub (hs.cliffordContDiffOn 1) hD
-  have hc : ContinuousOn (ckCoordinates F ∘ ckSplitCLM n) (Icc a b) := fun y hy =>
-    ((hF _ (hsub hy)).1.continuousAt.comp (ckSplitCLM n).continuous.continuousAt).continuousWithinAt
+  have hc : ContinuousOn (ckCoordinates F ∘ ckPointEquiv n) (Icc a b) := fun y hy =>
+    ((hF _ (hsub hy)).1.continuousAt.comp (ckPointEquiv n).continuous.continuousAt).continuousWithinAt
   rw [cliffordCoordinates_ckIdentification_comp, boxFlux_ckIdentificationCoordinates hab hc] at h
   exact cliffordCoordinateMulι_zero_ckIdentificationCoordinates_eq_zero h
 
@@ -114,12 +114,12 @@ and `∫_{∂[a, b]} dσ F = 0` for every box `[a, b]` in `O` solves `(∂₀ + 
 theorem smoothCKMonogenicOnNhd_of_ckBoxFlux_eq_zero (hn : 1 ≤ n)
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {O : Set (ℝ × EuclideanPoint n)} (hO : IsOpen O)
     (hF : ContinuousOn (ckCoordinates F) O)
-    (hflux : ∀ a b, a ≤ b → Icc a b ⊆ ckSplitCLM n ⁻¹' O → ckBoxFlux a b (ckCoordinates F ∘ ckSplitCLM n) = 0) :
+    (hflux : ∀ a b, a ≤ b → Icc a b ⊆ ckPointEquiv n ⁻¹' O → ckBoxFlux a b (ckCoordinates F ∘ ckPointEquiv n) = 0) :
     SmoothCKMonogenicOnNhd F O := by
-  have hc : ContinuousOn (ckCoordinates F ∘ ckSplitCLM n) (ckSplitCLM n ⁻¹' O) :=
-    hF.comp (ckSplitCLM n).continuous.continuousOn fun z hz => hz
+  have hc : ContinuousOn (ckCoordinates F ∘ ckPointEquiv n) (ckPointEquiv n ⁻¹' O) :=
+    hF.comp (ckPointEquiv n).continuous.continuousOn fun z hz => hz
   rw [smoothCKMonogenicOnNhd_iff_smoothMonogenicOnNhd_ckIdentification]
-  refine smoothMonogenicOnNhd_of_boxFlux_eq_zero (by omega) (hO.preimage (ckSplitCLM n).continuous) ?_
+  refine smoothMonogenicOnNhd_of_boxFlux_eq_zero (by omega) (hO.preimage (ckPointEquiv n).continuous) ?_
     fun a b hab hsub => ?_
   · rw [cliffordCoordinates_ckIdentification_comp]
     exact (ckIdentificationCoordinates n).continuous.comp_continuousOn hc
@@ -132,7 +132,7 @@ theorem smoothCKMonogenicOnNhd_of_ckBoxFlux_eq_zero (hn : 1 ≤ n)
 theorem smoothCKMonogenicOnNhd_iff_ckBoxFlux_eq_zero (hn : 1 ≤ n)
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {O : Set (ℝ × EuclideanPoint n)} (hO : IsOpen O) :
     SmoothCKMonogenicOnNhd F O ↔ ContinuousOn (ckCoordinates F) O ∧
-      ∀ a b, a ≤ b → Icc a b ⊆ ckSplitCLM n ⁻¹' O → ckBoxFlux a b (ckCoordinates F ∘ ckSplitCLM n) = 0 :=
+      ∀ a b, a ≤ b → Icc a b ⊆ ckPointEquiv n ⁻¹' O → ckBoxFlux a b (ckCoordinates F ∘ ckPointEquiv n) = 0 :=
   ⟨fun h => ⟨fun p hp => (h p hp).1.continuousAt.continuousWithinAt,
       fun _ _ hab hsub => ckBoxFlux_eq_zero hab hO hsub h⟩,
     fun h => smoothCKMonogenicOnNhd_of_ckBoxFlux_eq_zero hn hO h.1 h.2⟩
@@ -181,9 +181,9 @@ given on `ℝ × ℝⁿ`, the box in the coordinates `(x₀, x₁, …, xₙ)`. 
 def ckBoxFluxMul (a b : EuclideanPoint (n + 1)) (g f : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n) :
     EuclideanCliffordCoordinates n :=
   ∑ i, ((∫ x in Icc (a ∘ i.succAbove) (b ∘ i.succAbove), euclideanCliffordCoordinateEquiv n
-      (g (ckSplitCLM n (i.insertNth (b i) x)) * ckNormal i * f (ckSplitCLM n (i.insertNth (b i) x)))) -
+      (g (ckPointEquiv n (i.insertNth (b i) x)) * ckNormal i * f (ckPointEquiv n (i.insertNth (b i) x)))) -
     ∫ x in Icc (a ∘ i.succAbove) (b ∘ i.succAbove), euclideanCliffordCoordinateEquiv n
-      (g (ckSplitCLM n (i.insertNth (a i) x)) * ckNormal i * f (ckSplitCLM n (i.insertNth (a i) x))))
+      (g (ckPointEquiv n (i.insertNth (a i) x)) * ckNormal i * f (ckPointEquiv n (i.insertNth (a i) x))))
 
 
 /-- **Stokes' formula on a box in the `(x₀, x)` model** [DSS92, II.0.2.1, Theorem, p. 144]: for `g`, `f` with coordinates
@@ -192,11 +192,11 @@ of class `C¹` on an open `O ⊆ ℝ × ℝⁿ` and a box `[a, b]` in it, `∫_{
 for the field `i ↦ g eᵢ f`. -/
 theorem ckBoxFluxMul_eq_integral {a b : EuclideanPoint (n + 1)} (hab : a ≤ b)
     {g f : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {O : Set (ℝ × EuclideanPoint n)} (hO : IsOpen O)
-    (hsub : Icc a b ⊆ ckSplitCLM n ⁻¹' O) (hg : ContDiffOn ℝ 1 (ckCoordinates g) O)
+    (hsub : Icc a b ⊆ ckPointEquiv n ⁻¹' O) (hg : ContDiffOn ℝ 1 (ckCoordinates g) O)
     (hf : ContDiffOn ℝ 1 (ckCoordinates f) O) :
     ckBoxFluxMul a b g f = ∫ y in Icc a b, euclideanCliffordCoordinateEquiv n
-      (smoothCKRightDirac g (ckSplitCLM n y) * f (ckSplitCLM n y) +
-        g (ckSplitCLM n y) * smoothCKDirac f (ckSplitCLM n y)) := by
+      (smoothCKRightDirac g (ckPointEquiv n y) * f (ckPointEquiv n y) +
+        g (ckPointEquiv n y) * smoothCKDirac f (ckPointEquiv n y)) := by
   have hMe : ∀ v w : EuclideanCliffordCoordinates n, cliffordMulCoord n v w =
       euclideanCliffordCoordinateEquiv n ((euclideanCliffordCoordinateEquiv n).symm v *
         (euclideanCliffordCoordinateEquiv n).symm w) := fun v w => by
@@ -206,24 +206,24 @@ theorem ckBoxFluxMul_eq_integral {a b : EuclideanPoint (n + 1)} (hab : a ≤ b)
   have hdf : ∀ p ∈ O, HasFDerivAt (ckCoordinates f) (fderiv ℝ (ckCoordinates f) p) p := fun p hp =>
     ((hf.contDiffAt (hO.mem_nhds hp)).differentiableAt one_ne_zero).hasFDerivAt
   obtain ⟨G, hGdef⟩ : ∃ G : EuclideanPoint (n + 1) → EuclideanCliffordCoordinates n,
-      G = ckCoordinates g ∘ ckSplitCLM n := ⟨_, rfl⟩
+      G = ckCoordinates g ∘ ckPointEquiv n := ⟨_, rfl⟩
   obtain ⟨F, hFdef⟩ : ∃ F : EuclideanPoint (n + 1) → EuclideanCliffordCoordinates n,
-      F = ckCoordinates f ∘ ckSplitCLM n := ⟨_, rfl⟩
+      F = ckCoordinates f ∘ ckPointEquiv n := ⟨_, rfl⟩
   obtain ⟨E, hEdef⟩ : ∃ E : Fin (n + 1) → EuclideanCliffordCoordinates n,
       E = fun i => euclideanCliffordCoordinateEquiv n (ckNormal i) := ⟨_, rfl⟩
-  have hdG : ∀ y ∈ ckSplitCLM n ⁻¹' O,
-      HasFDerivAt G ((fderiv ℝ (ckCoordinates g) (ckSplitCLM n y)).comp (ckSplitCLM n)) y := fun y hy => by
-    rw [hGdef]; exact (hdg _ hy).comp y (ckSplitCLM n).hasFDerivAt
-  have hdF : ∀ y ∈ ckSplitCLM n ⁻¹' O,
-      HasFDerivAt F ((fderiv ℝ (ckCoordinates f) (ckSplitCLM n y)).comp (ckSplitCLM n)) y := fun y hy => by
-    rw [hFdef]; exact (hdf _ hy).comp y (ckSplitCLM n).hasFDerivAt
+  have hdG : ∀ y ∈ ckPointEquiv n ⁻¹' O,
+      HasFDerivAt G ((fderiv ℝ (ckCoordinates g) (ckPointEquiv n y)).comp (ckPointEquiv n : _ →L[ℝ] _)) y := fun y hy => by
+    rw [hGdef]; exact (hdg _ hy).comp y (ckPointEquiv n).hasFDerivAt
+  have hdF : ∀ y ∈ ckPointEquiv n ⁻¹' O,
+      HasFDerivAt F ((fderiv ℝ (ckCoordinates f) (ckPointEquiv n y)).comp (ckPointEquiv n : _ →L[ℝ] _)) y := fun y hy => by
+    rw [hFdef]; exact (hdf _ hy).comp y (ckPointEquiv n).hasFDerivAt
   obtain ⟨Φ', hΦ'def⟩ : ∃ Φ' : Fin (n + 1) → EuclideanPoint (n + 1) →
       EuclideanPoint (n + 1) →L[ℝ] EuclideanCliffordCoordinates n,
       Φ' = fun i y => (cliffordMulCoord n (cliffordMulCoord n (G y) (E i))).comp
-          ((fderiv ℝ (ckCoordinates f) (ckSplitCLM n y)).comp (ckSplitCLM n)) +
+          ((fderiv ℝ (ckCoordinates f) (ckPointEquiv n y)).comp (ckPointEquiv n : _ →L[ℝ] _)) +
         ((cliffordMulCoord n).flip (F y)).comp (((cliffordMulCoord n).flip (E i)).comp
-          ((fderiv ℝ (ckCoordinates g) (ckSplitCLM n y)).comp (ckSplitCLM n))) := ⟨_, rfl⟩
-  have hΦ : ∀ i, ∀ y ∈ ckSplitCLM n ⁻¹' O,
+          ((fderiv ℝ (ckCoordinates g) (ckPointEquiv n y)).comp (ckPointEquiv n : _ →L[ℝ] _))) := ⟨_, rfl⟩
+  have hΦ : ∀ i, ∀ y ∈ ckPointEquiv n ⁻¹' O,
       HasFDerivAt (fun y => cliffordMulCoord n (cliffordMulCoord n (G y) (E i)) (F y)) (Φ' i y) y := by
     intro i y hy
     have h := (cliffordMulCoord n).hasFDerivAt_of_bilinear
@@ -232,20 +232,22 @@ theorem ckBoxFluxMul_eq_integral {a b : EuclideanPoint (n + 1)} (hab : a ≤ b)
     rw [hΦ'def]
     simp only [add_apply, ContinuousLinearMap.precompR_apply,
       ContinuousLinearMap.precompL_apply, ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.flip_apply, ContinuousLinearMap.compL_apply, Function.comp_apply]
+      ContinuousLinearMap.flip_apply, ContinuousLinearMap.compL_apply, Function.comp_apply,
+      ContinuousLinearEquiv.coe_coe]
   -- the divergence is the integrand
-  have hS : ∀ y ∈ ckSplitCLM n ⁻¹' O, ∑ i, Φ' i y (Pi.single i 1) =
-      euclideanCliffordCoordinateEquiv n (smoothCKRightDirac g (ckSplitCLM n y) * f (ckSplitCLM n y) +
-        g (ckSplitCLM n y) * smoothCKDirac f (ckSplitCLM n y)) := by
+  have hS : ∀ y ∈ ckPointEquiv n ⁻¹' O, ∑ i, Φ' i y (Pi.single i 1) =
+      euclideanCliffordCoordinateEquiv n (smoothCKRightDirac g (ckPointEquiv n y) * f (ckPointEquiv n y) +
+        g (ckPointEquiv n y) * smoothCKDirac f (ckPointEquiv n y)) := by
     intro y hy
     have hR := euclideanCliffordCoordinateEquiv_smoothCKRightDirac (hdg _ hy).differentiableAt
     have hL := euclideanCliffordCoordinateEquiv_smoothCKDirac (hdf _ hy).differentiableAt
     rw [Fin.sum_univ_succ, hΦ'def]
     simp only [add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply,
+      ContinuousLinearEquiv.coe_coe,
       show (Pi.single 0 1 : EuclideanPoint (n + 1)) = standardBasisVector 0 from rfl,
       show ∀ j : Fin n, (Pi.single j.succ 1 : EuclideanPoint (n + 1)) = standardBasisVector j.succ from
         fun j => rfl,
-      ckSplitCLM_standardBasisVector_zero, ckSplitCLM_standardBasisVector_succ]
+      ckPointEquiv_standardBasisVector_zero, ckPointEquiv_standardBasisVector_succ]
     rw [map_add, ← cliffordMulCoord_apply, ← cliffordMulCoord_apply, hR, hL]
     simp only [hMe, hEdef, hGdef, hFdef, cliffordCoordinateMulι, ckNormal, Fin.cases_zero, Fin.cases_succ,
       ckCoordinates, LinearEquiv.symm_apply_apply, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_comp,
@@ -253,30 +255,31 @@ theorem ckBoxFluxMul_eq_integral {a b : EuclideanPoint (n + 1)} (hab : a ≤ b)
       ContinuousLinearMap.flip_apply, map_add, map_sum, add_apply, sum_apply, mul_one, mul_add,
       Finset.mul_sum, mul_assoc, Finset.sum_add_distrib]
     abel
-  have hG : ContinuousOn G (ckSplitCLM n ⁻¹' O) := by
-    rw [hGdef]; exact hg.continuousOn.comp (ckSplitCLM n).continuous.continuousOn fun y hy => hy
-  have hF : ContinuousOn F (ckSplitCLM n ⁻¹' O) := by
-    rw [hFdef]; exact hf.continuousOn.comp (ckSplitCLM n).continuous.continuousOn fun y hy => hy
-  have hg' : ContinuousOn (fun y => fderiv ℝ (ckCoordinates g) (ckSplitCLM n y)) (ckSplitCLM n ⁻¹' O) :=
-    (hg.continuousOn_fderiv_of_isOpen hO le_rfl).comp (ckSplitCLM n).continuous.continuousOn fun y hy => hy
-  have hf' : ContinuousOn (fun y => fderiv ℝ (ckCoordinates f) (ckSplitCLM n y)) (ckSplitCLM n ⁻¹' O) :=
-    (hf.continuousOn_fderiv_of_isOpen hO le_rfl).comp (ckSplitCLM n).continuous.continuousOn fun y hy => hy
-  have hcont : ContinuousOn (fun y => ∑ i, Φ' i y (Pi.single i 1)) (ckSplitCLM n ⁻¹' O) := by
+  have hG : ContinuousOn G (ckPointEquiv n ⁻¹' O) := by
+    rw [hGdef]; exact hg.continuousOn.comp (ckPointEquiv n).continuous.continuousOn fun y hy => hy
+  have hF : ContinuousOn F (ckPointEquiv n ⁻¹' O) := by
+    rw [hFdef]; exact hf.continuousOn.comp (ckPointEquiv n).continuous.continuousOn fun y hy => hy
+  have hg' : ContinuousOn (fun y => fderiv ℝ (ckCoordinates g) (ckPointEquiv n y)) (ckPointEquiv n ⁻¹' O) :=
+    (hg.continuousOn_fderiv_of_isOpen hO le_rfl).comp (ckPointEquiv n).continuous.continuousOn fun y hy => hy
+  have hf' : ContinuousOn (fun y => fderiv ℝ (ckCoordinates f) (ckPointEquiv n y)) (ckPointEquiv n ⁻¹' O) :=
+    (hf.continuousOn_fderiv_of_isOpen hO le_rfl).comp (ckPointEquiv n).continuous.continuousOn fun y hy => hy
+  have hcont : ContinuousOn (fun y => ∑ i, Φ' i y (Pi.single i 1)) (ckPointEquiv n ⁻¹' O) := by
     refine continuousOn_finsetSum _ fun i _ => ?_
     have h1 : ContinuousOn (fun y => cliffordMulCoord n (cliffordMulCoord n (G y) (E i))
-        (fderiv ℝ (ckCoordinates f) (ckSplitCLM n y) (ckSplitCLM n (Pi.single i 1)))) (ckSplitCLM n ⁻¹' O) :=
+        (fderiv ℝ (ckCoordinates f) (ckPointEquiv n y) (ckPointEquiv n (Pi.single i 1)))) (ckPointEquiv n ⁻¹' O) :=
       ((cliffordMulCoord n).continuous.comp_continuousOn (((cliffordMulCoord n).continuous.comp_continuousOn
         hG).clm_apply continuousOn_const)).clm_apply (hf'.clm_apply continuousOn_const)
     have h2 : ContinuousOn (fun y => cliffordMulCoord n ((cliffordMulCoord n).flip (E i)
-        (fderiv ℝ (ckCoordinates g) (ckSplitCLM n y) (ckSplitCLM n (Pi.single i 1)))) (F y))
-        (ckSplitCLM n ⁻¹' O) := by
+        (fderiv ℝ (ckCoordinates g) (ckPointEquiv n y) (ckPointEquiv n (Pi.single i 1)))) (F y))
+        (ckPointEquiv n ⁻¹' O) := by
       have hX : ContinuousOn (fun y => (cliffordMulCoord n).flip (E i)
-          (fderiv ℝ (ckCoordinates g) (ckSplitCLM n y) (ckSplitCLM n (Pi.single i 1)))) (ckSplitCLM n ⁻¹' O) :=
+          (fderiv ℝ (ckCoordinates g) (ckPointEquiv n y) (ckPointEquiv n (Pi.single i 1)))) (ckPointEquiv n ⁻¹' O) :=
         ((cliffordMulCoord n).flip (E i)).continuous.comp_continuousOn (hg'.clm_apply continuousOn_const)
       exact ((cliffordMulCoord n).continuous.comp_continuousOn hX).clm_apply hF
     refine (h1.add h2).congr fun y _ => ?_
     rw [hΦ'def]
-    simp only [add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply, Pi.add_apply]
+    simp only [add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.flip_apply, Pi.add_apply,
+      ContinuousLinearEquiv.coe_coe]
   have hdiv := integral_divergence_of_hasFDerivAt_off_countable' a b hab
     (fun i y => cliffordMulCoord n (cliffordMulCoord n (G y) (E i)) (F y)) Φ' ∅ countable_empty
     (fun i => ((cliffordMulCoord n).continuous.comp_continuousOn (((cliffordMulCoord n).continuous.comp_continuousOn
@@ -292,7 +295,7 @@ satisfying `g (∂₀ + D) = 0` and `f` satisfying `(∂₀ + D) f = 0` on an op
 (`ckBoxFluxMul_eq_integral`). -/
 theorem ckBoxFluxMul_eq_zero {a b : EuclideanPoint (n + 1)} (hab : a ≤ b)
     {g f : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {O : Set (ℝ × EuclideanPoint n)} (hO : IsOpen O)
-    (hsub : Icc a b ⊆ ckSplitCLM n ⁻¹' O) (hg : ContDiffOn ℝ 1 (ckCoordinates g) O)
+    (hsub : Icc a b ⊆ ckPointEquiv n ⁻¹' O) (hg : ContDiffOn ℝ 1 (ckCoordinates g) O)
     (hf : ContDiffOn ℝ 1 (ckCoordinates f) O) (hgD : ∀ p ∈ O, smoothCKRightDirac g p = 0)
     (hfD : ∀ p ∈ O, smoothCKDirac f p = 0) :
     ckBoxFluxMul a b g f = 0 := by

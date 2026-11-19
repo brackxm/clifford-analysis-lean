@@ -8,7 +8,7 @@ module
 public import CliffordAnalysis.Transform.CylindricalFourierSphere
 public import CliffordAnalysis.Transform.PlaneCliffordFourierSeminorm
 public import CliffordAnalysis.Spherical.MultivectorSphericalMonogenic
-public import ClassicalAnalysis.WatsonSummation
+public import ClassicalAnalysis.SpecialFunctions.WatsonSummation
 
 /-!
 # [BDeSS10b]: The cylindrical Fourier transform
@@ -366,7 +366,7 @@ theorem equation_2 {m : ℕ} {x : EuclideanSpace ℝ (Fin m)} (hx : x ≠ 0)
         (‖x‖ * ρ * (⟪x, η⟫ / ‖x‖) * Real.sinc (‖x‖ * ρ * √(1 - (⟪x, η⟫ / ‖x‖) ^ 2))) • 1 -
         (‖x‖ * ρ * Real.sinc (‖x‖ * ρ * √(1 - (⟪x, η⟫ / ‖x‖) ^ 2))) •
           (euclideanVec η * euclideanVec (‖x‖⁻¹ • x)) :=
-  equation_2_decomposition hx hη hρ
+  cylKernelR_smul_unit_eq hx hη hρ
 
 /-- **[BDeSS10b, §4.3 A)], p. 8**, `k` even, the Funk–Hecke step. -/
 theorem section_4_3_even_funkHecke {m : ℕ} (hm : 2 ≤ m) {k : ℕ} (hk : Even k)
@@ -398,7 +398,7 @@ theorem equation_3 {m : ℕ} (hm : 3 ≤ m) {k : ℕ} (hk : Even k) {P : Cliffor
           ∫ t in (-1 : ℝ)..1, (1 - t ^ 2) ^ ((2 * (l : ℝ) + m - 3) / 2) *
             (gegenbauerPolynomial (((m : ℝ) - 2) / 2) k).eval t) •
         cliffordC m (cliffordPolynomialRealize m P (WithLp.ofLp η)) :=
-  CliffordAnalysis.equation_3 hm hk hP hη hρ
+  CliffordAnalysis.cylFourier_gaussMonogenic_even_gegenbauer hm hk hP hη hρ
 
 /-- **[BDeSS10b, §4.3], p. 8**: `P_{k,m}(t) = k!(m − 3)!/(k + m − 3)! C_k^{(m−2)/2}(t)`. -/
 theorem section_4_3_legendre {m : ℕ} (hm : 3 ≤ m) (k : ℕ) (t : ℝ) :

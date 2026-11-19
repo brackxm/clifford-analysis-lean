@@ -48,26 +48,17 @@ variable {n : ℕ}
 
 local notation "𝔼" => EuclideanSpace ℝ (Fin n)
 
-/-- Right multiplication by `a`, on Euclidean coordinates. -/
-def rightMulEuclid (n : ℕ) (a : EuclideanCliffordAlgebra n) :
-    EuclideanSpace ℝ (Finset (Fin n)) →L[ℝ] EuclideanSpace ℝ (Finset (Fin n)) :=
-  (cliffordCoordinatesEuclideanEquiv n).toContinuousLinearMap.comp
-    ((cliffordCoordinateMap (LinearMap.mulRight ℝ a)).comp
-      (cliffordCoordinatesEuclideanEquiv n).symm.toContinuousLinearMap)
-
-theorem rightMulEuclid_apply (a b : EuclideanCliffordAlgebra n) :
-    rightMulEuclid n a (cliffordCoordinatesEuclideanEquiv n (euclideanCliffordCoordinateEquiv n b)) =
-      cliffordCoordinatesEuclideanEquiv n (euclideanCliffordCoordinateEquiv n (b * a)) := by
-  simp [rightMulEuclid]
+@[deprecated (since := "2026-11-18")] alias rightMulEuclid := cliffordEuclideanMulRight
+@[deprecated (since := "2026-11-18")] alias rightMulEuclid_apply := cliffordEuclideanMulRight_apply
 
 /-- **Right multiplication by `a ∈ Cl_{0,n}` on `L²(B(0,1); Cl_{0,n})`**. -/
 def ballRightMul (n : ℕ) (a : EuclideanCliffordAlgebra n) : CliffordUnitBallL2 n →L[ℝ] CliffordUnitBallL2 n :=
-  (rightMulEuclid n a).compLpL 2 (volume.restrict (ball (0 : EuclideanSpace ℝ (Fin n)) 1))
+  (cliffordEuclideanMulRight a).compLpL 2 (volume.restrict (ball (0 : EuclideanSpace ℝ (Fin n)) 1))
 
 theorem ballRightMul_ae_eq (a : EuclideanCliffordAlgebra n) (F : CliffordUnitBallL2 n) :
     (ballRightMul n a F : 𝔼 → EuclideanSpace ℝ (Finset (Fin n))) =ᵐ[volume.restrict (ball (0 : 𝔼) 1)]
-      fun y => rightMulEuclid n a (F y) :=
-  (rightMulEuclid n a).coeFn_compLpL F
+      fun y => cliffordEuclideanMulRight a (F y) :=
+  (cliffordEuclideanMulRight a).coeFn_compLpL F
 
 /-- On a class represented by `g`, right multiplication is represented by `g a`. -/
 theorem ballRightMul_ae_eq_ballCoordinates (a : EuclideanCliffordAlgebra n) {F : CliffordUnitBallL2 n}
@@ -78,7 +69,7 @@ theorem ballRightMul_ae_eq_ballCoordinates (a : EuclideanCliffordAlgebra n) {F :
       ballCoordinates fun x => g x * a := by
   filter_upwards [ballRightMul_ae_eq a F, hF] with y h₁ h₂
   rw [h₁, h₂]
-  simp only [ballCoordinates, cliffordCoordinatesL2, cliffordCoordinates_apply, rightMulEuclid_apply]
+  simp only [ballCoordinates, cliffordCoordinatesL2, cliffordCoordinates_apply, cliffordEuclideanMulRight_apply]
 
 /-- **The Bergman space is a right `Cl_{0,n}`-module** [BDS82, 24.5, 29.7.1]: `g` monogenic makes
 `g a` monogenic (`smoothDirac_mul_const_apply`). -/
@@ -102,7 +93,7 @@ theorem ballRightMul_one (F : CliffordUnitBallL2 n) : ballRightMul n 1 F = F := 
   refine Lp.ext ?_
   filter_upwards [ballRightMul_ae_eq 1 F] with y hy
   rw [hy]
-  have h := rightMulEuclid_apply (n := n) 1 ((euclideanCliffordCoordinateEquiv n).symm
+  have h := cliffordEuclideanMulRight_apply (n := n) 1 ((euclideanCliffordCoordinateEquiv n).symm
     ((cliffordCoordinatesEuclideanEquiv n).symm (F y)))
   simpa using h
 
@@ -222,7 +213,7 @@ theorem integrable_cliffordConj_mul (F G : CliffordUnitBallL2 n) :
         (euclideanCliffordCoordinateEquiv n (ballCliffordValue F y)) := by simp [ballCliffordValue]
     have hG : G y = cliffordCoordinatesEuclideanEquiv n
         (euclideanCliffordCoordinateEquiv n (ballCliffordValue G y)) := by simp [ballCliffordValue]
-    rw [hG, hF, rightMulEuclid_apply]
+    rw [hG, hF, cliffordEuclideanMulRight_apply]
   refine ⟨integrable_pi_iff.2 fun T => ?_, hae⟩
   exact (L2.integrable_inner (ballRightMul n (euclideanCliffordMonomial n T) F) G).congr (hae T).symm
 
@@ -244,7 +235,7 @@ theorem ballCliffordValue_ballRightMul (a : EuclideanCliffordAlgebra n) (G : Cli
   have hG : G y = cliffordCoordinatesEuclideanEquiv n
       (euclideanCliffordCoordinateEquiv n (ballCliffordValue G y)) := by simp [ballCliffordValue]
   simp only [ballCliffordValue, hy]
-  rw [hG, rightMulEuclid_apply]
+  rw [hG, cliffordEuclideanMulRight_apply]
   simp
 
 /-- **Right `Cl_{0,n}`-linearity**: `(F, G a) = (F, G) a` [BDS82, 24.2, p. 185]. -/
@@ -290,18 +281,21 @@ theorem cliffordInnerBall_comm (F G : CliffordUnitBallL2 n) :
 
 /-- Right multiplication by `e_T` preserves the coordinate inner product: `e_T ē_T = 1` and the
 scalar part is a trace. -/
-theorem inner_rightMulEuclid_monomial (T : Finset (Fin n)) (v w : EuclideanSpace ℝ (Finset (Fin n))) :
-    inner ℝ (rightMulEuclid n (euclideanCliffordMonomial n T) v)
-      (rightMulEuclid n (euclideanCliffordMonomial n T) w) = inner ℝ v w := by
+theorem inner_cliffordEuclideanMulRight_monomial (T : Finset (Fin n)) (v w : EuclideanSpace ℝ (Finset (Fin n))) :
+    inner ℝ (cliffordEuclideanMulRight (euclideanCliffordMonomial n T) v)
+      (cliffordEuclideanMulRight (euclideanCliffordMonomial n T) w) = inner ℝ v w := by
   obtain ⟨a, rfl⟩ : ∃ a, cliffordCoordinatesEuclideanEquiv n (euclideanCliffordCoordinateEquiv n a) = v :=
     ⟨(euclideanCliffordCoordinateEquiv n).symm ((cliffordCoordinatesEuclideanEquiv n).symm v), by simp⟩
   obtain ⟨b, rfl⟩ : ∃ b, cliffordCoordinatesEuclideanEquiv n (euclideanCliffordCoordinateEquiv n b) = w :=
     ⟨(euclideanCliffordCoordinateEquiv n).symm ((cliffordCoordinatesEuclideanEquiv n).symm w), by simp⟩
-  rw [rightMulEuclid_apply, rightMulEuclid_apply,
+  rw [cliffordEuclideanMulRight_apply, cliffordEuclideanMulRight_apply,
     inner_cliffordCoordinatesEuclideanEquiv_euclideanCliffordCoordinateEquiv,
     inner_cliffordCoordinatesEuclideanEquiv_euclideanCliffordCoordinateEquiv, cliffordConj_mul,
     mul_assoc, cliffordScalarCoord_mul_comm, mul_assoc, mul_assoc,
     euclideanCliffordMonomial_mul_cliffordConj_self, mul_one]
+
+@[deprecated (since := "2026-11-18")] alias inner_rightMulEuclid_monomial :=
+  inner_cliffordEuclideanMulRight_monomial
 
 /-- and on `L²(B(0,1))`. -/
 theorem inner_ballRightMul_monomial (T : Finset (Fin n)) (F G : CliffordUnitBallL2 n) :
@@ -311,7 +305,7 @@ theorem inner_ballRightMul_monomial (T : Finset (Fin n)) (F G : CliffordUnitBall
   refine integral_congr_ae ?_
   filter_upwards [ballRightMul_ae_eq (euclideanCliffordMonomial n T) F,
     ballRightMul_ae_eq (euclideanCliffordMonomial n T) G] with y hF hG
-  rw [hF, hG, inner_rightMulEuclid_monomial]
+  rw [hF, hG, inner_cliffordEuclideanMulRight_monomial]
 
 /-- `‖F e_T‖ = ‖F‖`. -/
 theorem norm_ballRightMul_monomial (T : Finset (Fin n)) (F : CliffordUnitBallL2 n) :

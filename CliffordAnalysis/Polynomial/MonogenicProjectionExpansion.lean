@@ -428,14 +428,14 @@ theorem polynomialDiracIterate_eq_pow (j : ℕ) (f : CliffordPolynomial n) :
     polynomialDiracIterate j f = (polynomialDiracLinearMap ^ j) f := by
   induction j with
   | zero => rfl
-  | succ j ih => rw [polynomialDiracIterate_succ, ih, pow_succ', Module.End.mul_apply,
+  | succ j ih => rw [polynomialDiracIterate_succ, ih, pow_succ', mul_apply_eq_comp,
       polynomialDiracLinearMap_apply]
 
 /-- `∂ⁱ ∂ʲ = ∂^{i+j}`. -/
 theorem polynomialDiracIterate_iterate (i j : ℕ) (f : CliffordPolynomial n) :
     polynomialDiracIterate i (polynomialDiracIterate j f) = polynomialDiracIterate (i + j) f := by
   rw [polynomialDiracIterate_eq_pow, polynomialDiracIterate_eq_pow, polynomialDiracIterate_eq_pow,
-    pow_add, Module.End.mul_apply]
+    pow_add, mul_apply_eq_comp]
 
 /-- The constant of `∂ʲ(x^{j+r} M) = a_j(r) x^r M`: `(−1)ʲ ∏_{u<j} κ(r + u + 1)`. -/
 def fischerDiracConstant (n l j r : ℕ) : ℝ :=

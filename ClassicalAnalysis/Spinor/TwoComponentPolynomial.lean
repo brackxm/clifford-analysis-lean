@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.HarmonicPolynomial
+public import ClassicalAnalysis.PotentialTheory.HarmonicPolynomial
 public import ClassicalAnalysis.Spinor.TwoComponent
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 

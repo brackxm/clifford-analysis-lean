@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.CK.FueterSce
 public import CliffordAnalysis.Axial.Basic
-public import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # The axial monomials as smooth axial functions

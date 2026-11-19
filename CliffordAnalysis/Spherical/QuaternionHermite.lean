@@ -7,7 +7,7 @@ module
 
 public import CliffordAnalysis.Spherical.CliffordHermiteTransform
 public import CliffordAnalysis.Smooth.QuaternionCornerCoordinates
-public import ClassicalAnalysis.ComplexQuaternion
+public import ClassicalAnalysis.Algebra.ComplexQuaternion
 
 /-!
 # The quaternionic Hermite polynomials
@@ -27,7 +27,7 @@ Clifford–Hermite polynomials of `ℝ³`.  It also states the definitions of [B
 * `quaternionHermite` — `H_n(x)`;
 * `quaternionFourier`, `cliffordQuaternionCoordVecCLM` — the Fourier transform
   `F̂(u) = ∫ e^{−i⟨x,u⟩} F(x) dV(x)`, with values in the complex quaternions of
-  `ClassicalAnalysis/ComplexQuaternion.lean` (their conjugation `ī = −i` is `quaternionConjC`);
+  `ClassicalAnalysis/Algebra/ComplexQuaternion.lean` (their conjugation `ī = −i` is `quaternionConjC`);
 * `quaternionHermiteFunction`, `quaternionHermiteCoeff`, `quaternionHermiteFilter`,
   `quaternionHermitePattern` — `K_n^σ`, `L_n^σ(p)`, `D_n^σ`, `Q_n^σ` of [BDeSSqh, §4.2];
 * `quaternionHermiteWavelet`, `quaternionHermiteWaveletFamily`, `quaternionHermiteCWT` — `ψ_n`,

@@ -15,7 +15,7 @@ for every `ε > 0`, every multi-index `β ∈ ℕⁿ` and every `α ∈ ℕ^{n+1
 
 `|x^β ∂^α f(x)| ≤ C e^{(R + ε)|x₀|}`,
 
-`∂^α` along coordinate directions of `ℝ^{n+1}` (`ckIterDeriv`, `ckDir`), on the coordinates of
+`∂^α` along coordinate directions of `ℝ^{n+1}` (`ckCoordPartialWord`, `ckDir`), on the coordinates of
 `f`. Then the boundary values `f(0, ·)` lie in `S_(r)(ℝⁿ; A)` (`isRapidlyDecreasing_slice_zero`),
 `u = F⁻¹ f(0, ·)` is a test function supported in `|t| ≤ R`, `f = Fu` with `F` the generalized
 Fourier transform of 30.8, and `u` is the only continuous function with compact support whose
@@ -30,8 +30,8 @@ extensions (`eq_cliffordFourier`) gives `f = Fu` once `u` has compact support. T
 not obtained by the source's shift of the integral `∫ Ē(t, x⃗) f(x⃗) dx⃗` to `x₀ = δ` with Cauchy's
 theorem, but from an equation in `x₀`: for fixed `t`, `H(x₀) = F⁻¹(f(x₀, ·))(t)` is twice
 differentiable under the integral (`hasDerivAt_boundaryFourierInv_slice`); the coordinates of `f`
-are harmonic (`ckIterDeriv_laplacian_eq_zero`) and `F⁻¹(∂ⱼ²v)(t) = −tⱼ² F⁻¹v(t)` (30.7 (i), p. 247,
-twice: `boundaryFourierInv_iterLineDeriv_two`), so `H'' = |t|² H`; `H` and `H'` grow at most like
+are harmonic (`ckCoordPartialWord_laplacian_eq_zero`) and `F⁻¹(∂ⱼ²v)(t) = −tⱼ² F⁻¹v(t)` (30.7 (i), p. 247,
+twice: `boundaryFourierInv_coordPartialWord_two`), so `H'' = |t|² H`; `H` and `H'` grow at most like
 `e^{(R+ε)|x₀|}` (`exists_norm_boundaryFourierInv_slice_le`), and `H' ± |t| H = c± e^{±|t| x₀}`
 then forces `H(0) = u(t) = 0` for `|t| > R + ε` (`eq_zero_of_hasDerivAt_sq`,
 `boundaryFourierInv_slice_zero_eq_zero`). The estimates are used for `α` the spatial multi-indices
@@ -63,51 +63,62 @@ def ckDir : Option (Fin n) → ℝ × EuclideanPoint n
 
 /-- The iterated derivative `∂_{d₁} ⋯ ∂_{dₖ} G` along a list of coordinate directions of
 `ℝ^{n+1}`, the source's `∂^α`, `α ∈ ℕ^{n+1}`. -/
-def ckIterDeriv (A : List (Option (Fin n)))
+def ckCoordPartialWord (A : List (Option (Fin n)))
     (G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n) :
     ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n :=
   A.foldr (fun d h p => fderiv ℝ h p (ckDir d)) G
 
-theorem ckIterDeriv_cons (d : Option (Fin n)) (A : List (Option (Fin n)))
+@[deprecated (since := "2026-11-18")] alias ckIterDeriv := ckCoordPartialWord
+
+theorem ckCoordPartialWord_cons (d : Option (Fin n)) (A : List (Option (Fin n)))
     (G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n) :
-    ckIterDeriv (d :: A) G = fun p => fderiv ℝ (ckIterDeriv A G) p (ckDir d) :=
+    ckCoordPartialWord (d :: A) G = fun p => fderiv ℝ (ckCoordPartialWord A G) p (ckDir d) :=
   rfl
 
-theorem contDiff_ckIterDeriv {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n}
-    (hG : ContDiff ℝ ∞ G) : ∀ A : List (Option (Fin n)), ContDiff ℝ ∞ (ckIterDeriv A G)
+@[deprecated (since := "2026-11-18")] alias ckIterDeriv_cons := ckCoordPartialWord_cons
+
+theorem contDiff_ckCoordPartialWord {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n}
+    (hG : ContDiff ℝ ∞ G) : ∀ A : List (Option (Fin n)), ContDiff ℝ ∞ (ckCoordPartialWord A G)
   | [] => hG
   | d :: A => by
-    rw [ckIterDeriv_cons]
-    exact ((contDiff_ckIterDeriv hG A).fderiv_right (m := ∞) le_rfl).clm_apply contDiff_const
+    rw [ckCoordPartialWord_cons]
+    exact ((contDiff_ckCoordPartialWord hG A).fderiv_right (m := ∞) le_rfl).clm_apply contDiff_const
+
+@[deprecated (since := "2026-11-18")] alias contDiff_ckIterDeriv := contDiff_ckCoordPartialWord
 
 /-- **Spatial derivatives of a slice**: `∂^α` of `x ↦ G(x₀, x)` is the slice of `∂^α G`. -/
-theorem iterLineDeriv_slice {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n}
+theorem coordPartialWord_slice {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hG : ContDiff ℝ ∞ G) (x₀ : ℝ) :
-    ∀ A : List (Fin n), iterLineDeriv A (fun x => G (x₀, x)) =
-      fun x => ckIterDeriv (A.map some) G (x₀, x)
+    ∀ A : List (Fin n), coordPartialWord A (fun x => G (x₀, x)) =
+      fun x => ckCoordPartialWord (A.map some) G (x₀, x)
   | [] => rfl
   | i :: A => by
     funext x
-    rw [iterLineDeriv_cons, iterLineDeriv_slice hG x₀ A]
-    have hK := ((contDiff_ckIterDeriv hG (A.map some)).differentiable (by simp)) (x₀, x)
+    rw [coordPartialWord_cons, coordPartialWord_slice hG x₀ A]
+    have hK := ((contDiff_ckCoordPartialWord hG (A.map some)).differentiable (by simp)) (x₀, x)
     have h := hK.hasFDerivAt.comp x (hasFDerivAt_prodMk_right x₀ x)
-    show lineDeriv ℝ (ckIterDeriv (A.map some) G ∘ Prod.mk x₀) x (standardBasisVector i) = _
+    show lineDeriv ℝ (ckCoordPartialWord (A.map some) G ∘ Prod.mk x₀) x (standardBasisVector i) = _
     rw [(h.hasLineDerivAt (standardBasisVector i)).lineDeriv]
     rfl
 
+@[deprecated (since := "2026-11-18")] alias iterLineDeriv_slice := coordPartialWord_slice
+
 /-- **The `x₀`-derivative of a slice**: `d/dx₀ ∂^α G(x₀, x) = ∂₀ ∂^α G(x₀, x)`. -/
-theorem hasDerivAt_ckIterDeriv_fst {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n}
+theorem hasDerivAt_ckCoordPartialWord_fst {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hG : ContDiff ℝ ∞ G) (A : List (Option (Fin n))) (x₀ : ℝ) (x : EuclideanPoint n) :
-    HasDerivAt (fun y => ckIterDeriv A G (y, x)) (ckIterDeriv (none :: A) G (x₀, x)) x₀ := by
-  have hK := ((contDiff_ckIterDeriv hG A).differentiable (by simp)) (x₀, x)
+    HasDerivAt (fun y => ckCoordPartialWord A G (y, x)) (ckCoordPartialWord (none :: A) G (x₀, x)) x₀ := by
+  have hK := ((contDiff_ckCoordPartialWord hG A).differentiable (by simp)) (x₀, x)
   have hl : HasDerivAt (fun y : ℝ => (y, x)) ((1 : ℝ), (0 : EuclideanPoint n)) x₀ :=
     (hasDerivAt_id x₀).prodMk (hasDerivAt_const x₀ x)
   exact hK.hasFDerivAt.comp_hasDerivAt x₀ hl
 
+@[deprecated (since := "2026-11-18")]
+alias hasDerivAt_ckIterDeriv_fst := hasDerivAt_ckCoordPartialWord_fst
+
 /-- `∂_d ∂_d G = D²G(d, d)`. -/
-theorem ckIterDeriv_pair {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n}
+theorem ckCoordPartialWord_pair {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hG : ContDiff ℝ ∞ G) (d : Option (Fin n)) (p : ℝ × EuclideanPoint n) :
-    ckIterDeriv [d, d] G p = fderiv ℝ (fderiv ℝ G) p (ckDir d) (ckDir d) := by
+    ckCoordPartialWord [d, d] G p = fderiv ℝ (fderiv ℝ G) p (ckDir d) (ckDir d) := by
   have hS : HasFDerivAt (fderiv ℝ G) (fderiv ℝ (fderiv ℝ G) p) p :=
     (((hG.fderiv_right (m := 1) (by norm_cast)).differentiable (by simp)) p).hasFDerivAt
   have h :=
@@ -117,57 +128,68 @@ theorem ckIterDeriv_pair {G : ℝ × EuclideanPoint n → EuclideanCliffordCoord
   rw [h.fderiv]
   rfl
 
+@[deprecated (since := "2026-11-18")] alias ckIterDeriv_pair := ckCoordPartialWord_pair
+
 /-- **Monogenic functions are harmonic**, in the coordinates of `ℝ × ℝⁿ`:
 `∂₀²G + ∑ⱼ ∂ⱼ²G = 0` for the coordinates `G` of `f` monogenic on `ℝ^{n+1}`. -/
-theorem ckIterDeriv_laplacian_eq_zero
+theorem ckCoordPartialWord_laplacian_eq_zero
     {f : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : SmoothCKMonogenicOnNhd f univ)
     (p : ℝ × EuclideanPoint n) :
-    ckIterDeriv [none, none] (ckCoordinates f) p +
-      ∑ j, ckIterDeriv [some j, some j] (ckCoordinates f) p = 0 := by
+    ckCoordPartialWord [none, none] (ckCoordinates f) p +
+      ∑ j, ckCoordPartialWord [some j, some j] (ckCoordinates f) p = 0 := by
   have hG : ContDiff ℝ ∞ (ckCoordinates f) :=
     contDiffOn_univ.1 ((smoothCKMonogenicOnNhd_iff_of_isOpen isOpen_univ).1 hf).1
   have hH := harmonicOnNhd_ckCoordinates_comp isOpen_univ hf ((ckSpaceEquiv n).symm p)
     (mem_univ _)
   have h0 := hH.2.self_of_nhds
   rw [laplacian_comp_ckSpaceEquiv, ContinuousLinearEquiv.apply_symm_apply] at h0
-  rw [ckIterDeriv_pair hG]
-  simp only [ckIterDeriv_pair hG]
+  rw [ckCoordPartialWord_pair hG]
+  simp only [ckCoordPartialWord_pair hG]
   exact h0
+
+@[deprecated (since := "2026-11-18")]
+alias ckIterDeriv_laplacian_eq_zero := ckCoordPartialWord_laplacian_eq_zero
 
 /-! ## The inverse transform of a second derivative -/
 
 /-- **[BDS82, 30.7 (i), p. 247], twice**: `F(∂ₖ²u)(y) = −yₖ² Fu(y)`. -/
-theorem boundaryFourier_iterLineDeriv_two {u : EuclideanPoint n → EuclideanCliffordCoordinates n}
-    (hu : ContDiff ℝ ∞ u) (k : Fin n) (hi : Integrable u) (hi1 : Integrable (iterLineDeriv [k] u))
-    (hi2 : Integrable (iterLineDeriv [k, k] u)) (y : EuclideanPoint n) :
-    boundaryFourier (iterLineDeriv [k, k] u) y = -(y k ^ 2) • boundaryFourier u y := by
+theorem boundaryFourier_coordPartialWord_two {u : EuclideanPoint n → EuclideanCliffordCoordinates n}
+    (hu : ContDiff ℝ ∞ u) (k : Fin n) (hi : Integrable u) (hi1 : Integrable (coordPartialWord [k] u))
+    (hi2 : Integrable (coordPartialWord [k, k] u)) (y : EuclideanPoint n) :
+    boundaryFourier (coordPartialWord [k, k] u) y = -(y k ^ 2) • boundaryFourier u y := by
   have h2 :=
-    boundaryFourier_lineDeriv k hi1 hi2 (fun t => hasLineDerivAt_iterLineDeriv hu k [k] t) y
-  have h1 := boundaryFourier_lineDeriv k hi hi1 (fun t => hasLineDerivAt_iterLineDeriv hu k [] t)
+    boundaryFourier_lineDeriv k hi1 hi2 (fun t => hasLineDerivAt_coordPartialWord hu k [k] t) y
+  have h1 := boundaryFourier_lineDeriv k hi hi1 (fun t => hasLineDerivAt_coordPartialWord hu k [] t)
     (coordReflect (Finset.univ.filter (· < k)) y)
   rw [coordReflect_involutive, coordReflect_apply_of_not_mem (by simp)] at h1
   rw [h2, h1, map_neg, map_smul, cliffordCoordMul_ι_ι]
   module
 
+@[deprecated (since := "2026-11-18")]
+alias boundaryFourier_iterLineDeriv_two := boundaryFourier_coordPartialWord_two
+
 /-- **The inverse transform of `∂ⱼ²v`**: `F⁻¹(∂ⱼ²v)(t) = −tⱼ² F⁻¹v(t)`, for `v` smooth with `v`,
 `∂ⱼv`, `∂ⱼ²v` integrable; through the reversal `F⁻¹v(t) = (2π)⁻ⁿ ρ(F(ρv)(−tₙ, …, −t₁))`. -/
-theorem boundaryFourierInv_iterLineDeriv_two
+theorem boundaryFourierInv_coordPartialWord_two
     {v : EuclideanPoint n → EuclideanCliffordCoordinates n} (hv : ContDiff ℝ ∞ v) (j : Fin n)
-    (hi : Integrable v) (hi1 : Integrable (iterLineDeriv [j] v))
-    (hi2 : Integrable (iterLineDeriv [j, j] v)) (t : EuclideanPoint n) :
-    boundaryFourierInv (iterLineDeriv [j, j] v) t = -(t j ^ 2) • boundaryFourierInv v t := by
-  have hρ1 : iterLineDeriv [Fin.rev j] (indexRevFun v) = indexRevFun (iterLineDeriv [j] v) := by
-    rw [iterLineDeriv_indexRevFun hv]; simp
-  have hρ2 : iterLineDeriv [Fin.rev j, Fin.rev j] (indexRevFun v) =
-      indexRevFun (iterLineDeriv [j, j] v) := by
-    rw [iterLineDeriv_indexRevFun hv]; simp
-  have h := boundaryFourier_iterLineDeriv_two (contDiff_indexRevFun hv) (Fin.rev j)
+    (hi : Integrable v) (hi1 : Integrable (coordPartialWord [j] v))
+    (hi2 : Integrable (coordPartialWord [j, j] v)) (t : EuclideanPoint n) :
+    boundaryFourierInv (coordPartialWord [j, j] v) t = -(t j ^ 2) • boundaryFourierInv v t := by
+  have hρ1 : coordPartialWord [Fin.rev j] (indexRevFun v) = indexRevFun (coordPartialWord [j] v) := by
+    rw [coordPartialWord_indexRevFun hv]; simp
+  have hρ2 : coordPartialWord [Fin.rev j, Fin.rev j] (indexRevFun v) =
+      indexRevFun (coordPartialWord [j, j] v) := by
+    rw [coordPartialWord_indexRevFun hv]; simp
+  have h := boundaryFourier_coordPartialWord_two (contDiff_indexRevFun hv) (Fin.rev j)
     (integrable_indexRevFun hi) (by rw [hρ1]; exact integrable_indexRevFun hi1)
     (by rw [hρ2]; exact integrable_indexRevFun hi2) (-pointReverse t)
   rw [hρ2] at h
   rw [boundaryFourierInv_apply_eq, boundaryFourierInv_apply_eq, h, map_smul, smul_comm]
   congr 2
   simp [pointReverse]
+
+@[deprecated (since := "2026-11-18")]
+alias boundaryFourierInv_iterLineDeriv_two := boundaryFourierInv_coordPartialWord_two
 
 /-! ## A second-order equation in `x₀` -/
 
@@ -319,32 +341,32 @@ theorem hasDerivAt_boundaryFourierInv_slice
     {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n} (hG : ContDiff ℝ ∞ G)
     (A : List (Option (Fin n))) {C a : ℝ}
     (hb0 : ∀ p : ℝ × EuclideanPoint n,
-      (∏ i, (1 + p.2 i ^ 2)) * ‖ckIterDeriv A G p‖ ≤ C * Real.exp (a * |p.1|))
+      (∏ i, (1 + p.2 i ^ 2)) * ‖ckCoordPartialWord A G p‖ ≤ C * Real.exp (a * |p.1|))
     (hb1 : ∀ p : ℝ × EuclideanPoint n,
-      (∏ i, (1 + p.2 i ^ 2)) * ‖ckIterDeriv (none :: A) G p‖ ≤ C * Real.exp (a * |p.1|))
+      (∏ i, (1 + p.2 i ^ 2)) * ‖ckCoordPartialWord (none :: A) G p‖ ≤ C * Real.exp (a * |p.1|))
     (t : EuclideanPoint n) (x₀ : ℝ) :
-    HasDerivAt (fun y => boundaryFourierInv (fun x => ckIterDeriv A G (y, x)) t)
-      (boundaryFourierInv (fun x => ckIterDeriv (none :: A) G (x₀, x)) t) x₀ := by
+    HasDerivAt (fun y => boundaryFourierInv (fun x => ckCoordPartialWord A G (y, x)) t)
+      (boundaryFourierInv (fun x => ckCoordPartialWord (none :: A) G (x₀, x)) t) x₀ := by
   obtain ⟨B, hB⟩ : ∃ B, B = ‖𝔈 1‖ * (‖𝕄‖ * cliffordExpFactorBound n) ^ n := ⟨_, rfl⟩
   have hB0 : 0 ≤ B := by rw [hB]; have := cliffordExpFactorBound_nonneg (n := n); positivity
-  have hc0 := (contDiff_ckIterDeriv hG A).continuous
-  have hc1 := (contDiff_ckIterDeriv hG (none :: A)).continuous
+  have hc0 := (contDiff_ckCoordPartialWord hG A).continuous
+  have hc1 := (contDiff_ckCoordPartialWord hG (none :: A)).continuous
   have hi0 := integrable_slice_of_prod_one_add_sq_mul_norm_le hc0 hb0
   have hi1 := integrable_slice_of_prod_one_add_sq_mul_norm_le hc1 hb1
   set M : ℝ := ‖𝕄‖ * B * (C * Real.exp (|a| * (|x₀| + 1)))
   have h := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume) (x₀ := x₀)
     (s := Metric.ball x₀ 1)
     (F := fun y x => 𝕄 (𝔈 (cliffordExpProduct (-t) (List.finRange n).reverse x))
-      (ckIterDeriv A G (y, x)))
+      (ckCoordPartialWord A G (y, x)))
     (F' := fun y x => 𝕄 (𝔈 (cliffordExpProduct (-t) (List.finRange n).reverse x))
-      (ckIterDeriv (none :: A) G (y, x)))
+      (ckCoordPartialWord (none :: A) G (y, x)))
     (bound := fun x => M * ∏ i, (1 + x i ^ 2)⁻¹) (Metric.ball_mem_nhds x₀ one_pos)
     (Eventually.of_forall fun y => (integrable_invKernel_mul (hi0 y) t).1)
     (integrable_invKernel_mul (hi0 x₀) t) (integrable_invKernel_mul (hi1 x₀) t).1
     (Eventually.of_forall fun x y hy => ?_) (integrable_prod_inv_one_add_sq.const_mul M)
     (Eventually.of_forall fun x y _ =>
       (𝕄 (𝔈 (cliffordExpProduct (-t) (List.finRange n).reverse x))).hasFDerivAt.comp_hasDerivAt
-        y (hasDerivAt_ckIterDeriv_fst hG A y x))
+        y (hasDerivAt_ckCoordPartialWord_fst hG A y x))
   · exact h.2.const_smul ((2 * Real.pi) ^ n)⁻¹
   · refine ((𝕄).le_opNorm₂ _ _).trans ?_
     have hk := norm_cliffordExpProduct_neg_reverse_le t x
@@ -363,7 +385,7 @@ theorem hasDerivAt_boundaryFourierInv_slice
       exact nonneg_of_mul_nonneg_left this (Real.exp_pos _)
     have hP : 0 ≤ ∏ i, (1 + x i ^ 2)⁻¹ := Finset.prod_nonneg fun i _ => by positivity
     calc ‖𝕄‖ * ‖𝔈 (cliffordExpProduct (-t) (List.finRange n).reverse x)‖ *
-          ‖ckIterDeriv (none :: A) G (y, x)‖
+          ‖ckCoordPartialWord (none :: A) G (y, x)‖
         ≤ ‖𝕄‖ * B * (C * Real.exp (a * |y|) * ∏ i, (1 + x i ^ 2)⁻¹) := by gcongr
       _ ≤ ‖𝕄‖ * B * (C * Real.exp (|a| * (|x₀| + 1)) * ∏ i, (1 + x i ^ 2)⁻¹) := by
           gcongr
@@ -399,12 +421,12 @@ decreasing. -/
 theorem isRapidlyDecreasing_slice_zero
     {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n} (hG : ContDiff ℝ ∞ G) {a : ℝ}
     (hgrowth : ∀ (A : List (Option (Fin n))) (L : List (Fin n)), ∃ C, ∀ p : ℝ × EuclideanPoint n,
-      (L.map fun j => |p.2 j|).prod * ‖ckIterDeriv A G p‖ ≤ C * Real.exp (a * |p.1|)) :
+      (L.map fun j => |p.2 j|).prod * ‖ckCoordPartialWord A G p‖ ≤ C * Real.exp (a * |p.1|)) :
     IsRapidlyDecreasing fun x => G (0, x) := by
   refine ⟨hG.comp (contDiff_const.prodMk contDiff_id), fun A L => ?_⟩
   obtain ⟨C, hC⟩ := hgrowth (A.map some) L
   refine ⟨C, fun x => ?_⟩
-  rw [iterLineDeriv_slice hG]
+  rw [coordPartialWord_slice hG]
   simpa using hC (0, x)
 
 /-- **The inverse transform of the boundary values vanishes off the ball** [BDS82, 30.11, proof,
@@ -415,11 +437,11 @@ give `H'' = |t|² H`, and the growth `e^{(R+ε)|x₀|}` of `H` and `H'` forces `
 (`eq_zero_of_hasDerivAt_sq`). -/
 theorem boundaryFourierInv_slice_zero_eq_zero
     {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n} (hG : ContDiff ℝ ∞ G)
-    (hΔ : ∀ p, ckIterDeriv [none, none] G p + ∑ j, ckIterDeriv [some j, some j] G p = 0)
+    (hΔ : ∀ p, ckCoordPartialWord [none, none] G p + ∑ j, ckCoordPartialWord [some j, some j] G p = 0)
     {R : ℝ} (hR : 0 ≤ R)
     (hgrowth : ∀ ε > 0, ∀ (A : List (Option (Fin n))) (L : List (Fin n)), ∃ C,
       ∀ p : ℝ × EuclideanPoint n,
-        (L.map fun j => |p.2 j|).prod * ‖ckIterDeriv A G p‖ ≤ C * Real.exp ((R + ε) * |p.1|))
+        (L.map fun j => |p.2 j|).prod * ‖ckCoordPartialWord A G p‖ ≤ C * Real.exp ((R + ε) * |p.1|))
     (t : EuclideanPoint n) (ht : R < √(∑ i, t i ^ 2)) :
     boundaryFourierInv (fun x => G (0, x)) t = 0 := by
   obtain ⟨s, hs_def⟩ : ∃ s, s = √(∑ i, t i ^ 2) := ⟨_, rfl⟩
@@ -431,47 +453,47 @@ theorem boundaryFourierInv_slice_zero_eq_zero
   choose C hC using fun A : List (Option (Fin n)) =>
     exists_prod_one_add_sq_mul_norm_le (hgrowth ε hε A)
   have hD : ∀ A A' : List (Option (Fin n)), ∀ p : ℝ × EuclideanPoint n,
-      (∏ i, (1 + p.2 i ^ 2)) * ‖ckIterDeriv A G p‖ ≤
+      (∏ i, (1 + p.2 i ^ 2)) * ‖ckCoordPartialWord A G p‖ ≤
         (|C A| + |C A'|) * Real.exp ((R + ε) * |p.1|) := fun A A' p =>
     (hC A p).trans (mul_le_mul_of_nonneg_right
       ((le_abs_self _).trans (le_add_of_nonneg_right (abs_nonneg _))) (Real.exp_pos _).le)
   have hD' : ∀ A A' : List (Option (Fin n)), ∀ p : ℝ × EuclideanPoint n,
-      (∏ i, (1 + p.2 i ^ 2)) * ‖ckIterDeriv A' G p‖ ≤
+      (∏ i, (1 + p.2 i ^ 2)) * ‖ckCoordPartialWord A' G p‖ ≤
         (|C A| + |C A'|) * Real.exp ((R + ε) * |p.1|) := fun A A' p =>
     (hC A' p).trans (mul_le_mul_of_nonneg_right
       ((le_abs_self _).trans (le_add_of_nonneg_left (abs_nonneg _))) (Real.exp_pos _).le)
-  have hslice : ∀ A y, Integrable fun x => ckIterDeriv A G (y, x) := fun A =>
-    integrable_slice_of_prod_one_add_sq_mul_norm_le (contDiff_ckIterDeriv hG A).continuous (hC A)
-  have hH : ∀ y, HasDerivAt (fun y => boundaryFourierInv (fun x => ckIterDeriv [] G (y, x)) t)
-      (boundaryFourierInv (fun x => ckIterDeriv [none] G (y, x)) t) y := fun y =>
+  have hslice : ∀ A y, Integrable fun x => ckCoordPartialWord A G (y, x) := fun A =>
+    integrable_slice_of_prod_one_add_sq_mul_norm_le (contDiff_ckCoordPartialWord hG A).continuous (hC A)
+  have hH : ∀ y, HasDerivAt (fun y => boundaryFourierInv (fun x => ckCoordPartialWord [] G (y, x)) t)
+      (boundaryFourierInv (fun x => ckCoordPartialWord [none] G (y, x)) t) y := fun y =>
     hasDerivAt_boundaryFourierInv_slice hG [] (hD [] [none]) (hD' [] [none]) t y
-  have hH1 : ∀ y, HasDerivAt (fun y => boundaryFourierInv (fun x => ckIterDeriv [none] G (y, x)) t)
-      (boundaryFourierInv (fun x => ckIterDeriv [none, none] G (y, x)) t) y := fun y =>
+  have hH1 : ∀ y, HasDerivAt (fun y => boundaryFourierInv (fun x => ckCoordPartialWord [none] G (y, x)) t)
+      (boundaryFourierInv (fun x => ckCoordPartialWord [none, none] G (y, x)) t) y := fun y =>
     hasDerivAt_boundaryFourierInv_slice hG [none] (hD [none] [none, none])
       (hD' [none] [none, none]) t y
-  have hsq : ∀ y, boundaryFourierInv (fun x => ckIterDeriv [none, none] G (y, x)) t =
-      (s ^ 2) • boundaryFourierInv (fun x => ckIterDeriv [] G (y, x)) t := fun y => by
+  have hsq : ∀ y, boundaryFourierInv (fun x => ckCoordPartialWord [none, none] G (y, x)) t =
+      (s ^ 2) • boundaryFourierInv (fun x => ckCoordPartialWord [] G (y, x)) t := fun y => by
     have hv : ContDiff ℝ ∞ fun x => G (y, x) := hG.comp (contDiff_const.prodMk contDiff_id)
-    have hd : ∀ (A : List (Fin n)), iterLineDeriv A (fun x => G (y, x)) =
-        fun x => ckIterDeriv (A.map some) G (y, x) := iterLineDeriv_slice hG y
-    have hfun : (fun x => ckIterDeriv [none, none] G (y, x)) =
-        fun x => -∑ j, iterLineDeriv [j, j] (fun x => G (y, x)) x := by
+    have hd : ∀ (A : List (Fin n)), coordPartialWord A (fun x => G (y, x)) =
+        fun x => ckCoordPartialWord (A.map some) G (y, x) := coordPartialWord_slice hG y
+    have hfun : (fun x => ckCoordPartialWord [none, none] G (y, x)) =
+        fun x => -∑ j, coordPartialWord [j, j] (fun x => G (y, x)) x := by
       funext x
       simp only [hd, List.map_cons, List.map_nil]
       exact eq_neg_of_add_eq_zero_left (hΔ (y, x))
     rw [hfun, boundaryFourierInv_neg, boundaryFourierInv_sum _ fun j _ => by
       rw [hd]; exact hslice _ y]
-    have hterm : ∀ j, boundaryFourierInv (iterLineDeriv [j, j] (fun x => G (y, x))) t =
-        -(t j ^ 2) • boundaryFourierInv (fun x => ckIterDeriv [] G (y, x)) t := fun j =>
-      boundaryFourierInv_iterLineDeriv_two hv j (hslice [] y) (by rw [hd]; exact hslice _ y)
+    have hterm : ∀ j, boundaryFourierInv (coordPartialWord [j, j] (fun x => G (y, x))) t =
+        -(t j ^ 2) • boundaryFourierInv (fun x => ckCoordPartialWord [] G (y, x)) t := fun j =>
+      boundaryFourierInv_coordPartialWord_two hv j (hslice [] y) (by rw [hd]; exact hslice _ y)
         (by rw [hd]; exact hslice _ y) t
     simp only [hterm, ← Finset.sum_smul, ← neg_smul, Finset.sum_neg_distrib, neg_neg]
     congr 1
     rw [hs_def, Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg _)]
   obtain ⟨K0, hK0⟩ := exists_norm_boundaryFourierInv_slice_le
-    (contDiff_ckIterDeriv hG []).continuous (hC []) t
+    (contDiff_ckCoordPartialWord hG []).continuous (hC []) t
   obtain ⟨K1, hK1⟩ := exists_norm_boundaryFourierInv_slice_le
-    (contDiff_ckIterDeriv hG [none]).continuous (hC [none]) t
+    (contDiff_ckCoordPartialWord hG [none]).continuous (hC [none]) t
   have h := eq_zero_of_hasDerivAt_sq (K := |K0| + |K1|) hs has hH
     (fun y => (hsq y) ▸ hH1 y)
     (fun y => (hK0 y).trans (mul_le_mul_of_nonneg_right
@@ -491,7 +513,7 @@ theorem exists_eq_cliffordFourier (hn : 1 ≤ n)
     {R : ℝ} (hR : 0 ≤ R)
     (hgrowth : ∀ ε > 0, ∀ (A : List (Option (Fin n))) (L : List (Fin n)), ∃ C,
       ∀ p : ℝ × EuclideanPoint n, (L.map fun j => |p.2 j|).prod *
-        ‖ckIterDeriv A (ckCoordinates f) p‖ ≤ C * Real.exp ((R + ε) * |p.1|)) :
+        ‖ckCoordPartialWord A (ckCoordinates f) p‖ ≤ C * Real.exp ((R + ε) * |p.1|)) :
     IsRapidlyDecreasing (fun x => 𝔈 (f (0, x))) ∧
       ContDiff ℝ ∞ (boundaryFourierInv fun x => 𝔈 (f (0, x))) ∧
       HasCompactSupport (boundaryFourierInv fun x => 𝔈 (f (0, x))) ∧
@@ -508,7 +530,7 @@ theorem exists_eq_cliffordFourier (hn : 1 ≤ n)
   have huc : Continuous u := continuous_boundaryFourierInv_of_integrable hS.integrable
   have hsupp : ∀ t, u t ≠ 0 → √(∑ i, t i ^ 2) ≤ R := fun t ht => by
     by_contra hlt
-    exact ht (boundaryFourierInv_slice_zero_eq_zero hG (ckIterDeriv_laplacian_eq_zero hf) hR
+    exact ht (boundaryFourierInv_slice_zero_eq_zero hG (ckCoordPartialWord_laplacian_eq_zero hf) hR
       hgrowth t (not_le.1 hlt))
   have hcs : HasCompactSupport u := by
     refine HasCompactSupport.intro (isCompact_closedBall (0 : EuclideanPoint n) R) fun t ht => ?_

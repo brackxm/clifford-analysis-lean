@@ -9,7 +9,7 @@ public import CliffordAnalysis.Discrete.Cauchy
 public import CliffordAnalysis.Discrete.CurvatureModel
 public import CliffordAnalysis.Discrete.MetricTensor
 public import CliffordAnalysis.Discrete.Polynomial
-public import ClassicalAnalysis.GridGraph
+public import ClassicalAnalysis.Grid.GridGraph
 public import CliffordAnalysis.Harmonic.MonogenicModule
 public import CliffordAnalysis.Spherical.MultivectorSphericalMonogenic
 

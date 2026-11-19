@@ -87,7 +87,7 @@ theorem polynomialScalarMul_blockRadiusSq_pow {n : ℕ} (S : Finset (Fin n)) (i 
   induction i generalizing F with
   | zero => simp [polynomialScalarMul_one]
   | succ i ih =>
-      rw [pow_succ, polynomialScalarMul_mul, ih, pow_succ, Module.End.mul_apply,
+      rw [pow_succ, polynomialScalarMul_mul, ih, pow_succ, mul_apply_eq_comp,
         blockRadiusSqMap_apply, blockPosition_blockPosition_self_eq_scalarMul, neg_neg]
 
 /-- **The piece `x₁^{ε₁} x₂^{ε₂} r₁^{2i} r₂^{2j} f`** for `ℝ^{a+b} = ℝ^a × ℝ^b`, as the piece of

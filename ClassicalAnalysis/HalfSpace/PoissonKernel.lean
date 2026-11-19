@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.HalfSpace.FourierExtension
-public import ClassicalAnalysis.Probability.ClassicalLaws
 
 /-!
 # The Poisson kernel of the upper half space
@@ -15,6 +14,9 @@ The Poisson kernel `P_z(x) = c_n z/(z² + |x|²)^{(n+1)/2}`, `c_n = Γ((n + 1)/2
 upper half space `ℝⁿ × (0, ∞)` (`halfSpacePoisson`), with mathlib's normalization
 `𝓕⁻ g(x) = ∫ e^{2πi⟨ξ, x⟩} g(ξ) dξ`:
 
+* `fourier_exp_neg_abs`, `integrable_exp_neg_abs`, `integral_cauchyPDFReal_mul_exp` — the Fourier
+  transform `2/(1 + 4π² w²)` of `e^{−|x|}` and, by Fourier inversion, that of the Cauchy kernel,
+  `∫ e^{isu}/(π(1 + u²)) du = e^{−|s|}`;
 * `integral_integral_gaussian_mixture` — **the inverse Fourier transform of a Gaussian mixture**,
   `∫_v ∫₀^∞ w(t) e^{−b(t)|v|² + 2πi⟨x, v⟩} dt dv = ∫₀^∞ w(t) (π/b(t))^{d/2} e^{−π²|x|²/b(t)} dt`, by
   Fubini and mathlib's Fourier transform of the Gaussian;
@@ -45,6 +47,83 @@ noncomputable section
 open MeasureTheory FourierTransform Real Set Filter
 
 namespace ClassicalAnalysis
+
+/-- The Fourier transform of `e^{−|x|}` is `2/(1 + 4π² w²)`. -/
+theorem fourier_exp_neg_abs (w : ℝ) :
+    𝓕 (fun x : ℝ => ((rexp (-|x|) : ℝ) : ℂ)) w = 2 / (1 + 4 * π ^ 2 * w ^ 2) := by
+  rw [fourier_real_eq_integral_exp_smul]
+  set a₁ : ℂ := -1 - 2 * π * w * Complex.I
+  set a₂ : ℂ := 1 - 2 * π * w * Complex.I
+  have h1 : ∀ v ∈ Ioi (0 : ℝ), Complex.exp (↑(-2 * π * v * w) * Complex.I) • ((rexp (-|v|) : ℝ) : ℂ)
+      = Complex.exp (a₁ * v) := fun v (hv : 0 < v) => by
+    rw [abs_of_pos hv, smul_eq_mul, Complex.ofReal_exp, ← Complex.exp_add]
+    congr 1; push_cast; ring
+  have h2 : ∀ v ∈ Iic (0 : ℝ), Complex.exp (↑(-2 * π * v * w) * Complex.I) • ((rexp (-|v|) : ℝ) : ℂ)
+      = Complex.exp (a₂ * v) := fun v (hv : v ≤ 0) => by
+    rw [abs_of_nonpos hv, smul_eq_mul, Complex.ofReal_exp, ← Complex.exp_add]
+    congr 1; push_cast; ring
+  have ha₁ : a₁.re < 0 := by simp [a₁]
+  have ha₂ : 0 < a₂.re := by simp [a₂]
+  rw [← intervalIntegral.integral_Iic_add_Ioi (b := 0)
+      ((integrableOn_exp_mul_complex_Iic ha₂ 0).congr_fun (fun v hv => (h2 v hv).symm)
+        measurableSet_Iic)
+      ((integrableOn_exp_mul_complex_Ioi ha₁ 0).congr_fun (fun v hv => (h1 v hv).symm)
+        measurableSet_Ioi),
+    setIntegral_congr_fun measurableSet_Iic h2, setIntegral_congr_fun measurableSet_Ioi h1,
+    integral_exp_mul_complex_Iic ha₂, integral_exp_mul_complex_Ioi ha₁]
+  have n1 : a₁ ≠ 0 := fun h => by simp [h] at ha₁
+  have n2 : a₂ ≠ 0 := fun h => by simp [h] at ha₂
+  have n3 : (1 + 4 * π ^ 2 * w ^ 2 : ℂ) ≠ 0 := by
+    norm_cast; positivity
+  simp only [Complex.ofReal_zero, mul_zero, Complex.exp_zero]
+  field_simp
+  simp only [a₁, a₂]
+  ring_nf
+  rw [Complex.I_sq]
+  ring
+
+/-- `e^{−|x|}` is integrable. -/
+theorem integrable_exp_neg_abs : Integrable (fun x : ℝ => ((rexp (-|x|) : ℝ) : ℂ)) := by
+  have h1 : IntegrableOn (fun x : ℝ => ((rexp (-|x|) : ℝ) : ℂ)) (Iic 0) :=
+    (integrableOn_exp_mul_complex_Iic (a := 1) (by simp) 0).congr_fun (fun v (hv : v ≤ 0) => by
+      simp [abs_of_nonpos hv, Complex.ofReal_exp]) measurableSet_Iic
+  have h2 : IntegrableOn (fun x : ℝ => ((rexp (-|x|) : ℝ) : ℂ)) (Ioi 0) :=
+    (integrableOn_exp_mul_complex_Ioi (a := -1) (by simp) 0).congr_fun (fun v (hv : 0 < v) => by
+      rw [abs_of_pos hv, Complex.ofReal_exp]; push_cast; ring_nf) measurableSet_Ioi
+  have := h1.union h2
+  rwa [Iic_union_Ioi, integrableOn_univ] at this
+
+/-- **The characteristic function of the standard Cauchy law** in integral form:
+`∫ e^{isu}/(π(1 + u²)) du = e^{−|s|}`, by Fourier inversion of `e^{−|x|}`. -/
+theorem integral_cauchyPDFReal_mul_exp (s : ℝ) :
+    ∫ u : ℝ, ((π⁻¹ * (u ^ 2 + 1)⁻¹ : ℝ) : ℂ) * Complex.exp (s * u * Complex.I) = rexp (-|s|) := by
+  have hF : Integrable (𝓕 (fun x : ℝ => ((rexp (-|x|) : ℝ) : ℂ))) := by
+    rw [funext fourier_exp_neg_abs]
+    have h := (integrable_inv_one_add_sq.comp_mul_left' (two_pi_pos.ne')).const_mul 2
+    refine (h.ofReal (𝕜 := ℂ)).congr (ae_of_all _ fun w => ?_)
+    change ((2 * (1 + (2 * π * w) ^ 2)⁻¹ : ℝ) : ℂ) = _
+    push_cast
+    ring
+  have hc : Continuous (fun x : ℝ => ((rexp (-|x|) : ℝ) : ℂ)) := by fun_prop
+  have h := integrable_exp_neg_abs.fourierInv_fourier_eq hF hc.continuousAt (v := s)
+  rw [fourierInv_eq', funext fourier_exp_neg_abs] at h
+  rw [← h]
+  have hpi : (0 : ℝ) < 2 * π := two_pi_pos
+  have e := Measure.integral_comp_mul_left (fun u : ℝ =>
+    ((π⁻¹ * (u ^ 2 + 1)⁻¹ : ℝ) : ℂ) * Complex.exp (s * u * Complex.I)) (2 * π)
+  rw [abs_of_pos (inv_pos.2 hpi)] at e
+  rw [show (∫ u : ℝ, ((π⁻¹ * (u ^ 2 + 1)⁻¹ : ℝ) : ℂ) * Complex.exp (s * u * Complex.I))
+      = (2 * π) • ∫ x : ℝ, ((π⁻¹ * ((2 * π * x) ^ 2 + 1)⁻¹ : ℝ) : ℂ)
+          * Complex.exp (s * ↑(2 * π * x) * Complex.I) by
+    rw [e, smul_smul, mul_inv_cancel₀ hpi.ne', one_smul], ← integral_smul]
+  refine integral_congr_ae (ae_of_all _ fun w => ?_)
+  simp only [RCLike.inner_apply, conj_trivial, smul_eq_mul, Complex.real_smul]
+  have hp := Real.pi_pos.ne'
+  have n3 : (1 + 4 * π ^ 2 * w ^ 2 : ℂ) ≠ 0 := by norm_cast; positivity
+  have n4 : ((2 * π * w) ^ 2 + 1 : ℂ) ≠ 0 := by norm_cast; positivity
+  push_cast
+  field_simp
+  ring_nf
 
 /-- **The inverse Fourier transform of a Gaussian mixture**: for measurable `w ≥ 0`, `b > 0` on
 `(0, ∞)` with `w(t) (π/b(t))^{d/2}` integrable, `d = dim V`,

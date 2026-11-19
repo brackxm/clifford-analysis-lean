@@ -73,7 +73,7 @@ projections `P^σ_{(k)}`, `Π_{(k)}` is `Harmonic/Polyaxial/PolySphereSignKernel
 Lemma 2.3.2 (`Π_{(k)}` commuting with `∂_{r_j}`, `R_j`, `Γ_{ω_j}`, `Ω_j`) are
 `Spherical/Polyaxial/PolyaxialProjection.lean` and `Spherical/Polyaxial/PolySphereRadialProjection.lean` for
 polynomials, and Theorem 2.3.3 (pp. 237–238) on a ball about the origin is
-`Polyaxial/Expansion.lean`.
+`Polyaxial/PolyaxialExpansion.lean`.
 
 See the reference key in `references.md`.
 -/

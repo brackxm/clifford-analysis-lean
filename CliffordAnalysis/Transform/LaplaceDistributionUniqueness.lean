@@ -22,11 +22,11 @@ exists a unique tempered `A`-distribution `T ∈ S*_(1)(ℝᵐ; A)` such that `T
 * `boundaryFourierRight_eq_sum`, `apply_boundaryFourierRight_eq_zero` — the right transform
   `vF = ∫ v(t) E(t, ·) dt` [BDS82, 30.5, p. 247] of a Clifford test function is `∑_S e_S (v_S F)`,
   so `T` vanishes on it when it vanishes on the transforms `φF` of real test functions;
-* `IsRapidlyDecreasing.weight_mul_norm_iterLineDeriv_le`,
+* `IsRapidlyDecreasing.weight_mul_norm_coordPartialWord_le`,
   `IsRapidlyDecreasing.sq_weight_mul_norm_iteratedFDeriv_le`,
   `IsRapidlyDecreasing.weight_mul_norm_iteratedFDeriv_le` — the tempered estimate of order `k` is
   bounded by the seminorm `p_k` of `S` [BDS82, 5.2, p. 32];
-* `norm_iterLineDeriv_le_norm_iteratedFDeriv`, `rapidlyDecreasingSeminorm_smul_le` — **test
+* `norm_coordPartialWord_le_norm_iteratedFDeriv`, `rapidlyDecreasingSeminorm_smul_le` — **test
   functions are dense in `S`**: for `f` with bounded derivatives vanishing on `|t| < r`,
   `p_k(f v) ≤ C p_{k+1}(v) / (1 + r²)`, so `χ(·/m) v → v` in `S`;
 * `eq_zero_of_cliffordLaplaceDist_eq_zero` — **the uniqueness of 31.12**: for `T` tempered of
@@ -197,18 +197,18 @@ theorem apply_boundaryFourierRight_eq_zero
 
 /-! ## The seminorms of `S` and the tempered estimate -/
 
-theorem IsRapidlyDecreasing.weight_mul_norm_iterLineDeriv_le
+theorem IsRapidlyDecreasing.weight_mul_norm_coordPartialWord_le
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : IsRapidlyDecreasing u)
     {k : ℕ} {A : List (Fin n)} (hA : A.length ≤ k) (x : EuclideanPoint n) :
-    (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.iterLineDeriv A u x‖ ≤
+    (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.coordPartialWord A u x‖ ≤
       rapidlyDecreasingSeminorm k u := by
   have hbdd : BddAbove (Set.range fun x : EuclideanPoint n =>
       (listsUpTo n k).sup' ⟨[], nil_mem_listsUpTo k⟩
-        fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.iterLineDeriv A u x‖) :=
+        fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.coordPartialWord A u x‖) :=
     ⟨_, by
       rintro _ ⟨y, rfl⟩
       exact Finset.sup'_le _ _ fun _ hA => hu.weight_mul_norm_le hA y⟩
-  exact (Finset.le_sup' (fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.iterLineDeriv A u x‖)
+  exact (Finset.le_sup' (fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.coordPartialWord A u x‖)
     (mem_listsUpTo.2 hA)).trans (le_ciSup hbdd x)
 
 /-- **The weighted derivatives are bounded by the seminorm `p_k`** [BDS82, 5.2, p. 32]:
@@ -227,7 +227,7 @@ theorem IsRapidlyDecreasing.sq_weight_mul_norm_iteratedFDeriv_le
           ‖iteratedFDeriv ℝ j u x (fun m => standardBasisVector (ι m))‖ := Finset.mul_sum _ _ _
     _ ≤ ∑ _ι : Fin j → Fin n, rapidlyDecreasingSeminorm k u := Finset.sum_le_sum fun ι _ => by
         rw [iteratedFDeriv_apply_standardBasisVector hu.1 j ι x]
-        exact hu.weight_mul_norm_iterLineDeriv_le (A := List.ofFn ι) (by simpa using hj) x
+        exact hu.weight_mul_norm_coordPartialWord_le (A := List.ofFn ι) (by simpa using hj) x
     _ = _ := by rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
 /-- **The tempered estimate by `p_k`**: `(1 + ‖x‖)^k ‖D^j u(x)‖ ≤ 2^k nʲ p_k(u)`. -/
@@ -240,7 +240,7 @@ theorem IsRapidlyDecreasing.weight_mul_norm_iteratedFDeriv_le
     have hq : 0 ≤ ∑ i, x i ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg _
     rw [← mul_pow]
     refine pow_le_pow_left₀ (by positivity) ?_ k
-    nlinarith [sq_nonneg (‖x‖ - 1), norm_le_euclideanAbs x, euclideanAbs_sq x, norm_nonneg x]
+    nlinarith [sq_nonneg (‖x‖ - 1), norm_le_euclideanNorm x, (sq_euclideanNorm x).trans (euclideanNormSq.eq_1 x), norm_nonneg x]
   calc _ ≤ 2 ^ k * (1 + ∑ i, x i ^ 2) ^ k * ‖iteratedFDeriv ℝ j u x‖ := by gcongr
     _ = 2 ^ k * ((1 + ∑ i, x i ^ 2) ^ k * ‖iteratedFDeriv ℝ j u x‖) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (hu.sq_weight_mul_norm_iteratedFDeriv_le hj x)
@@ -249,10 +249,10 @@ theorem IsRapidlyDecreasing.weight_mul_norm_iteratedFDeriv_le
 /-! ## Test functions are dense in `S` -/
 
 /-- The coordinate derivatives are bounded by the iterated derivative. -/
-theorem norm_iterLineDeriv_le_norm_iteratedFDeriv
+theorem norm_coordPartialWord_le_norm_iteratedFDeriv
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : ContDiff ℝ ∞ u)
     (A : List (Fin n)) (x : EuclideanPoint n) :
-    ‖iterLineDeriv A u x‖ ≤ ‖iteratedFDeriv ℝ A.length u x‖ := by
+    ‖coordPartialWord A u x‖ ≤ ‖iteratedFDeriv ℝ A.length u x‖ := by
   have h := iteratedFDeriv_apply_standardBasisVector hu A.length A.get x
   rw [List.ofFn_get] at h
   change ‖A.foldr (fun i h => fun x => lineDeriv ℝ h x (standardBasisVector i)) u x‖ ≤ _
@@ -265,12 +265,15 @@ theorem norm_iterLineDeriv_le_norm_iteratedFDeriv
         split_ifs <;> simp
   exact (mul_le_mul_of_nonneg_left hp (norm_nonneg _)).trans_eq (mul_one _)
 
+@[deprecated (since := "2026-11-18")]
+alias norm_iterLineDeriv_le_norm_iteratedFDeriv := norm_coordPartialWord_le_norm_iteratedFDeriv
+
 /-- **The seminorms of `f v` for `f` vanishing on a ball**: if `f` is smooth with derivatives of
 order `≤ k` bounded by `B` and `f = 0` on `|t| < r`, `r ≥ 0`, then
 `p_k(f v) ≤ 2^k B (∑_{l ≤ k+1} n^l) p_{k+1}(v) / (1 + r²)`. -/
 theorem rapidlyDecreasingSeminorm_smul_le {f : EuclideanPoint n → ℝ} (hf : ContDiff ℝ ∞ f)
     {k : ℕ} {B : ℝ} (hB : ∀ i ≤ k, ∀ t, ‖iteratedFDeriv ℝ i f t‖ ≤ B) {r : ℝ} (hr : 0 ≤ r)
-    (hf0 : ∀ t, euclideanAbs t < r → f t = 0)
+    (hf0 : ∀ t, euclideanNorm t < r → f t = 0)
     {v : EuclideanPoint n → EuclideanCliffordCoordinates n} (hv : IsRapidlyDecreasing v) :
     rapidlyDecreasingSeminorm k (fun t => f t • v t) ≤
       2 ^ k * B * ((∑ l ∈ Finset.range (k + 2), (Fintype.card (Fin l → Fin n) : ℝ)) *
@@ -284,7 +287,7 @@ theorem rapidlyDecreasingSeminorm_smul_le {f : EuclideanPoint n → ℝ} (hf : C
   have hfv : ContDiff ℝ ∞ fun t => f t • v t := hf.smul hv.1
   have hmain : ∀ j ≤ k, ∀ x : EuclideanPoint n, (1 + ∑ i, x i ^ 2) ^ k *
       ‖iteratedFDeriv ℝ j (fun t => f t • v t) x‖ ≤ 2 ^ k * B * Cv / (1 + r ^ 2) := fun j hj x => by
-    by_cases hx : r ≤ euclideanAbs x
+    by_cases hx : r ≤ euclideanNorm x
     · have hq : 0 < 1 + ∑ i, x i ^ 2 := by positivity
       have hW : 0 < (1 + ∑ i, x i ^ 2) ^ (k + 1) := by positivity
       have hbv : ∀ l ≤ j, ‖iteratedFDeriv ℝ l v x‖ ≤ Cv / (1 + ∑ i, x i ^ 2) ^ (k + 1) :=
@@ -300,7 +303,7 @@ theorem rapidlyDecreasingSeminorm_smul_le {f : EuclideanPoint n → ℝ} (hf : C
         (fun l hl => by rw [iteratedFDerivWithin_univ]; exact hbv l hl)
       rw [iteratedFDerivWithin_univ] at hL
       have hr2 : r ^ 2 ≤ ∑ i, x i ^ 2 := by
-        rw [← euclideanAbs_sq]; exact pow_le_pow_left₀ hr hx 2
+        rw [← euclideanNormSq.eq_1, ← sq_euclideanNorm]; exact pow_le_pow_left₀ hr hx 2
       have h2 : (2 : ℝ) ^ j ≤ 2 ^ k := pow_le_pow_right₀ one_le_two hj
       calc _ ≤ (1 + ∑ i, x i ^ 2) ^ k * (2 ^ j * B * (Cv / (1 + ∑ i, x i ^ 2) ^ (k + 1))) := by
             gcongr
@@ -310,14 +313,14 @@ theorem rapidlyDecreasingSeminorm_smul_le {f : EuclideanPoint n → ℝ} (hf : C
             apply div_le_div₀ (by positivity) (by gcongr) (by positivity) (by linarith)
     · replace hx := not_le.1 hx
       have hev : (fun t => f t • v t) =ᶠ[𝓝 x] fun _ => 0 := by
-        have hopen : IsOpen {s : EuclideanPoint n | euclideanAbs s < r} :=
-          isOpen_lt continuous_euclideanAbs continuous_const
+        have hopen : IsOpen {s : EuclideanPoint n | euclideanNorm s < r} :=
+          isOpen_lt continuous_euclideanNorm continuous_const
         filter_upwards [hopen.mem_nhds hx] with s hs
         rw [hf0 s hs, zero_smul]
       rwa [(hev.iteratedFDeriv ℝ j).eq_of_nhds, iteratedFDeriv_fun_zero, Pi.zero_apply,
         norm_zero, mul_zero]
   refine Real.iSup_le (fun x => Finset.sup'_le _ _ fun A hA => ?_) hRHS
-  refine (mul_le_mul_of_nonneg_left (norm_iterLineDeriv_le_norm_iteratedFDeriv hfv A x)
+  refine (mul_le_mul_of_nonneg_left (norm_coordPartialWord_le_norm_iteratedFDeriv hfv A x)
     (by positivity)).trans ?_
   exact hmain _ (mem_listsUpTo.1 hA) x
 
@@ -337,11 +340,11 @@ theorem eq_zero_of_cliffordLaplaceDist_eq_zero
       ContDiff ℝ ∞ w →
         T (fun t => cliffordCoordinateMulι j (w t)) = cliffordCoordinateMulι j (T w))
     {R : ℝ} (hsupp : ∀ w : EuclideanPoint n → EuclideanCliffordCoordinates n, ContDiff ℝ ∞ w →
-      ∀ r < R, (∀ t, r ≤ euclideanAbs t → w t = 0) → T w = 0)
+      ∀ r < R, (∀ t, r ≤ euclideanNorm t → w t = 0) → T w = 0)
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) {r : ℝ} (hr : r < R)
-    (hα1 : ∀ t, r ≤ euclideanAbs t → α t = 1)
+    (hα1 : ∀ t, r ≤ euclideanNorm t → α t = 1)
     (hU : ∀ p : ℝ × EuclideanPoint n, 0 < p.1 → cliffordLaplaceUpperDist T α p = 0)
     (hL : ∀ p : ℝ × EuclideanPoint n, p.1 < 0 → cliffordLaplaceLowerDist T α p = 0)
     {w : EuclideanPoint n → EuclideanCliffordCoordinates n} (hw : IsRapidlyDecreasing w) :
@@ -389,9 +392,9 @@ theorem eq_zero_of_cliffordLaplaceDist_eq_zero
     refine HasCompactSupport.intro (isCompact_closedBall (0 : EuclideanPoint n)
       (2 * ((m : ℝ) + 1))) fun t ht => ?_
     rw [mem_closedBall_zero_iff, not_le] at ht
-    have hLt : 2 - 1 / 2 ≤ euclideanAbs (Lm m t) := by
-      rw [hLm, euclideanAbs_smul, abs_of_pos (hc0 m)]
-      have h1 := norm_le_euclideanAbs t
+    have hLt : 2 - 1 / 2 ≤ euclideanNorm (Lm m t) := by
+      rw [hLm, euclideanNorm_smul, abs_of_pos (hc0 m)]
+      have h1 := norm_le_euclideanNorm t
       have hm : (0 : ℝ) < (m : ℝ) + 1 := by positivity
       simp only [c]
       rw [inv_mul_eq_div, le_div_iff₀ hm]
@@ -418,10 +421,10 @@ theorem eq_zero_of_cliffordLaplaceDist_eq_zero
           _ ≤ |A i| := le_abs_self _
           _ ≤ B := Finset.single_le_sum (f := fun i => |A i|) (fun _ _ => abs_nonneg _)
               (Finset.mem_range.2 (by omega))
-    have hf0 : ∀ (m : ℕ) (t : EuclideanPoint n), euclideanAbs t < (m : ℝ) + 1 →
+    have hf0 : ∀ (m : ℕ) (t : EuclideanPoint n), euclideanNorm t < (m : ℝ) + 1 →
         -a (Lm m t) = 0 := fun m t ht => by
-      have hLt : euclideanAbs (Lm m t) ≤ 2 - 1 := by
-        rw [hLm, euclideanAbs_smul, abs_of_pos (hc0 m)]
+      have hLt : euclideanNorm (Lm m t) ≤ 2 - 1 := by
+        rw [hLm, euclideanNorm_smul, abs_of_pos (hc0 m)]
         have hm : (0 : ℝ) < (m : ℝ) + 1 := by positivity
         simp only [c]
         rw [inv_mul_eq_div, div_le_iff₀ hm]

@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.LieBall.Maximum
-public import ClassicalAnalysis.HarmonicPolynomial
+public import ClassicalAnalysis.PotentialTheory.HarmonicPolynomial
 public import ClassicalAnalysis.Gegenbauer.UniformBound
 
 /-!
@@ -17,7 +17,7 @@ The Cauchy–Hua kernel of [BDSVA, §3, p. 3] is
 `1 − 2⟨z, w̄⟩ + z²w̄² = 1 − 2e^{−iθ}⟨z, ω⟩ + e^{−2iθ}z²`.  It is defined here as the series
 `∑ₙ e^{−inθ} Q_n(z, ω)` (`cauchyHuaKernel`) of the homogenized Gegenbauer polynomials
 `Q_n(z, ω) = ∑_{i ≤ n/2} c_{n,i} ⟨z, ω⟩^{n−2i} (z²)^i` (`cauchyHuaPoly`), `c_{n,i}` the
-coefficients of `C_n^{m/2}` (`gegenbauerTermCoeff`, `gegenbauerPolynomial_eval_eq_sum`), so that
+coefficients of `C_n^{m/2}` (`gegenbauerCoeff`, `gegenbauerPolynomial_eval_eq_sum`), so that
 `Q_n(rη, ω) = rⁿ C_n^{m/2}(⟨ω, η⟩)` at real points
 (`eval_cauchyHuaPoly_euclideanRealPoint_smul`).
 
@@ -67,12 +67,12 @@ theorem eval_polyRadiusSq (z : Fin m → ℂ) : MvPolynomial.eval z (polyRadiusS
 degree `n` of the Cauchy–Hua kernel [BDSVA, §3, p. 3]. -/
 def cauchyHuaPoly (n : ℕ) (ω : EuclideanSpace ℝ (Fin m)) : MvPolynomial (Fin m) ℂ :=
   ∑ i ∈ range (n / 2 + 1),
-    MvPolynomial.C ((gegenbauerTermCoeff ((m : ℝ) / 2) n i : ℝ) : ℂ) *
+    MvPolynomial.C ((gegenbauerCoeff ((m : ℝ) / 2) n i : ℝ) : ℂ) *
       lieBilinPoly (euclideanRealPoint ω) ^ (n - 2 * i) * polyRadiusSq ℂ m ^ i
 
 theorem eval_cauchyHuaPoly (n : ℕ) (ω : EuclideanSpace ℝ (Fin m)) (z : Fin m → ℂ) :
     MvPolynomial.eval z (cauchyHuaPoly n ω) =
-      ∑ i ∈ range (n / 2 + 1), ((gegenbauerTermCoeff ((m : ℝ) / 2) n i : ℝ) : ℂ) *
+      ∑ i ∈ range (n / 2 + 1), ((gegenbauerCoeff ((m : ℝ) / 2) n i : ℝ) : ℂ) *
         lieBilin (euclideanRealPoint ω) z ^ (n - 2 * i) * lieSq z ^ i := by
   simp [cauchyHuaPoly, eval_lieBilinPoly, eval_polyRadiusSq]
 
@@ -82,7 +82,7 @@ theorem isHomogeneous_cauchyHuaPoly (n : ℕ) (ω : EuclideanSpace ℝ (Fin m)) 
   have hi' : 2 * i ≤ n := by
     have := Finset.mem_range.1 hi; omega
   have h := (((isHomogeneous_lieBilinPoly_pow (euclideanRealPoint ω) (n - 2 * i)).C_mul
-    ((gegenbauerTermCoeff ((m : ℝ) / 2) n i : ℝ) : ℂ))).mul
+    ((gegenbauerCoeff ((m : ℝ) / 2) n i : ℝ) : ℂ))).mul
     ((isHomogeneous_polyRadiusSq (n := m)).pow i)
   rwa [show n - 2 * i + 2 * i = n by omega] at h
 

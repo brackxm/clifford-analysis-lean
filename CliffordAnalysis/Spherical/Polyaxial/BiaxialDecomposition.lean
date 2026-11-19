@@ -59,9 +59,9 @@ theorem blockRadiusSqMap_pow_apply {n : ℕ} (S : Finset (Fin n)) (i : ℕ) (g :
   induction i with
   | zero => simp
   | succ i ih =>
-    rw [pow_succ', Module.End.mul_apply, ih, map_smul, blockRadiusSqMap_apply,
+    rw [pow_succ', mul_apply_eq_comp, ih, map_smul, blockRadiusSqMap_apply,
       show 2 * (i + 1) = 2 * i + 1 + 1 by ring, pow_succ' (blockPosition S) (2 * i + 1),
-      pow_succ' (blockPosition S) (2 * i), Module.End.mul_apply, Module.End.mul_apply, pow_succ,
+      pow_succ' (blockPosition S) (2 * i), mul_apply_eq_comp, mul_apply_eq_comp, pow_succ,
       mul_smul, neg_one_smul, smul_neg]
 
 /-- `x₂ x₁^{2i} = x₁^{2i} x₂`: `x₁` and `x₂` anticommute. -/
@@ -70,8 +70,8 @@ theorem blockPosition_second_pow_first (i : ℕ) (g : CliffordPolynomial (a + b)
   induction i generalizing g with
   | zero => simp
   | succ i ih =>
-    rw [show 2 * (i + 1) = 2 * i + 1 + 1 by ring, pow_succ, pow_succ, Module.End.mul_apply,
-      Module.End.mul_apply, Module.End.mul_apply, Module.End.mul_apply, ih,
+    rw [show 2 * (i + 1) = 2 * i + 1 + 1 by ring, pow_succ, pow_succ, mul_apply_eq_comp,
+      mul_apply_eq_comp, mul_apply_eq_comp, mul_apply_eq_comp, ih,
       blockPosition_blockPosition_of_disjoint firstBlock_disjoint_secondBlock.symm, map_neg,
       blockPosition_blockPosition_of_disjoint firstBlock_disjoint_secondBlock.symm]
     simp only [neg_neg]
@@ -88,9 +88,9 @@ theorem sepPiece_eq_pow (i j : ℕ) (e₁ e₂ : Bool) (f : CliffordPolynomial (
     · simp
     · simpa using blockPosition_second_pow_first i g
   rw [sepPiece_apply, radialMonomial, blockRadiusSqMap_pow_apply, blockRadiusSqMap_pow_apply,
-    map_smul, ← Module.End.coe_pow, ← Module.End.coe_pow, map_smul, map_smul, map_smul, map_smul,
-    smul_smul, ← pow_add, hcomm, ← Module.End.mul_apply (X₁ ^ e₁.toNat), ← pow_add,
-    ← Module.End.mul_apply (X₂ ^ e₂.toNat), ← pow_add, add_comm e₁.toNat, add_comm e₂.toNat]
+    map_smul, ← FunLike.coe_pow_eq_iterate, ← FunLike.coe_pow_eq_iterate, map_smul, map_smul,
+    map_smul, map_smul, smul_smul, ← pow_add, hcomm, ← mul_apply_eq_comp (X₁ ^ e₁.toNat), ← pow_add,
+    ← mul_apply_eq_comp (X₂ ^ e₂.toNat), ← pow_add, add_comm e₁.toNat, add_comm e₂.toNat]
 
 /-- **Fischer orthogonality of the pieces**: if `∑_t c_t P_t = 0` for pieces `P_t` of the block
 Fischer decomposition with distinct indices `t`, then `c_t = 0` or `P_t = 0` for every `t`. -/

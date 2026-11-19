@@ -6,11 +6,11 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Harmonic.QuaternionHermiteBenchmark
+public import CliffordAnalysis.Spherical.QuaternionHermiteBenchmark
 public import CliffordAnalysis.Spherical.QuaternionHermiteParseval
 public import CliffordAnalysis.Spherical.QuaternionHermiteTransform
-public import ClassicalAnalysis.HermiteTransform
-public import ClassicalAnalysis.WaveletAdmissibility
+public import ClassicalAnalysis.HermiteTransform.HermiteTransform
+public import ClassicalAnalysis.Fourier.WaveletAdmissibility
 
 /-!
 # The comparator challenge: [BDeSSqh]

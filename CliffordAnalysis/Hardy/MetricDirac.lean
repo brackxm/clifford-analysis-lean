@@ -387,17 +387,15 @@ theorem metricLaplacian_metricCauchyKernel {Gt : Matrix (Fin (m + 1)) (Fin (m + 
 /-- **The anisotropic Dirac operator on distributions**, `∂_g T = ∑ₖ eᵏ ∂ₓₖ T`. -/
 def metricDistributionalDirac (Gt : Matrix (Fin n) (Fin n) ℝ) :
     CliffordDistribution n →L[ℝ] CliffordDistribution n :=
-  ∑ k : Fin n,
-    (Distribution.mapCLM (cliffordCoordinateMap
-      (LinearMap.mulLeft ℝ (metricDualBasis Gt k)))).comp
-      (Distribution.lineDerivCLM (standardBasisVector k))
+  distributionalDiracWith standardBasisVector
+    fun k => cliffordCoordinateMap (LinearMap.mulLeft ℝ (metricDualBasis Gt k))
 
 theorem metricDistributionalDirac_apply (Gt : Matrix (Fin n) (Fin n) ℝ) (T : CliffordDistribution n)
     (φ : 𝓓(euclideanOpens n, ℝ)) :
     metricDistributionalDirac Gt T φ =
       ∑ k : Fin n, cliffordCoordinateMap (LinearMap.mulLeft ℝ (metricDualBasis Gt k))
-        (-T (TestFunction.lineDerivCLM ℝ (standardBasisVector k) φ)) := by
-  simp [metricDistributionalDirac, Distribution.mapCLM_apply, Distribution.lineDerivCLM_apply]
+        (-T (TestFunction.lineDerivCLM ℝ (standardBasisVector k) φ)) :=
+  distributionalDiracWith_apply _ _ T φ
 
 /-- The test function `φ ∘ A`. -/
 def testFunctionCompMulVec (A : Matrix (Fin n) (Fin n) ℝ) (φ : 𝓓(euclideanOpens n, ℝ))
@@ -647,7 +645,7 @@ theorem integral_metricNewtonKernel_mul_metricLaplacian (hn : 3 ≤ n)
   have hHc : HasCompactSupport (hessianTrace ψ) := by
     refine (hψc.iteratedFDeriv (𝕜 := ℝ) 2).mono ?_
     intro x hx
-    contrapose! hx
+    contrapose hx
     simp [hessianTrace, Function.notMem_support.1 hx]
   rw [← radialFinitePart_eq_integral hn0 hH hHc hs, radialFinitePart_hessianTrace hψ hψc] at h
   have hψ0 : ψ 0 = φ 0 := by simp [ψ]

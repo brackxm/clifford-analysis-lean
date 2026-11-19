@@ -106,6 +106,42 @@ theorem cliffordCoordinateMap_apply
       euclideanCliffordCoordinateEquiv n (L a) := by
   simp [cliffordCoordinateMap]
 
+/-- Left multiplication by a constant, in the coordinates of `ℝ_{0,n}`. -/
+def cliffordCoordMulLeft (a : EuclideanCliffordAlgebra n) :
+    EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n :=
+  cliffordCoordinateMap (LinearMap.mulLeft ℝ a)
+
+/-- Right multiplication by a constant, in the coordinates of `ℝ_{0,n}`. -/
+def cliffordCoordMulRight (a : EuclideanCliffordAlgebra n) :
+    EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n :=
+  cliffordCoordinateMap (LinearMap.mulRight ℝ a)
+
+@[simp]
+theorem cliffordCoordMulLeft_apply (a b : EuclideanCliffordAlgebra n) :
+    cliffordCoordMulLeft a (euclideanCliffordCoordinateEquiv n b) =
+      euclideanCliffordCoordinateEquiv n (a * b) := by
+  simp [cliffordCoordMulLeft]
+
+@[simp]
+theorem cliffordCoordMulRight_apply (a b : EuclideanCliffordAlgebra n) :
+    cliffordCoordMulRight a (euclideanCliffordCoordinateEquiv n b) =
+      euclideanCliffordCoordinateEquiv n (b * a) := by
+  simp [cliffordCoordMulRight]
+
+/-- Left multiplication in coordinates, at any coordinate vector; true by `rfl`. -/
+theorem cliffordCoordMulLeft_eq (a : EuclideanCliffordAlgebra n)
+    (v : EuclideanCliffordCoordinates n) :
+    cliffordCoordMulLeft a v =
+      euclideanCliffordCoordinateEquiv n (a * (euclideanCliffordCoordinateEquiv n).symm v) :=
+  rfl
+
+/-- Right multiplication in coordinates, at any coordinate vector; true by `rfl`. -/
+theorem cliffordCoordMulRight_eq (a : EuclideanCliffordAlgebra n)
+    (v : EuclideanCliffordCoordinates n) :
+    cliffordCoordMulRight a v =
+      euclideanCliffordCoordinateEquiv n ((euclideanCliffordCoordinateEquiv n).symm v * a) :=
+  rfl
+
 /-- Postcomposing with a real-linear map of the Clifford coefficient acts on coordinates
 through `cliffordCoordinateMap`. -/
 theorem cliffordCoordinates_comp_linearMap

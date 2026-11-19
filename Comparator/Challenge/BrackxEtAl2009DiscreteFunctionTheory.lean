@@ -8,7 +8,7 @@ module
 
 public import CliffordAnalysis.Discrete.Cauchy
 public import CliffordAnalysis.Discrete.FundamentalSolution
-public import ClassicalAnalysis.UmbrellaVectors
+public import ClassicalAnalysis.Grid.UmbrellaVectors
 public import CliffordAnalysis.Harmonic.MonogenicModule
 public import CliffordAnalysis.Spherical.MultivectorSphericalMonogenic
 

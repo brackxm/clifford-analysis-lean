@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.LogFundamental
+public import ClassicalAnalysis.PotentialTheory.LogFundamental
 
 /-!
 # [BDKDE04]: On the fundamental solution of complex powers of the Dirac operator
@@ -39,12 +39,12 @@ The setting: `ℝ^m` with `R_{0,m}`, `∂ = ∑ eⱼ∂ⱼ`, `∂² = −Δ`, `F
 `ttConv`, `utConv`, `uuConv`; `z^±_μ = zPlus μ`, `zMinus μ`, `a_μ = powConstA V μ`, `b_μ = powConstB V μ`,
 the kernel of `∂^μ` has scalar part `diracPowScalar V μ` and vector part `diracPowVector V v μ`;
 `C_T = fundConstT V μ`, `C_U = fundConstU V μ`; `p_{2k} = pEven m k`, `p_{2k+1} = pOdd m k`,
-`q_{2k} = qEven m k`, `q_{2k+1} = qOdd m k` (`ClassicalAnalysis/LogFundamental.lean`).
+`q_{2k} = qEven m k`, `q_{2k+1} = qOdd m k` (`ClassicalAnalysis/PotentialTheory/LogFundamental.lean`).
 
 Where the formal statement departs from the paper:
 
 * **genuine convolutions and products** are read on the Fourier side
-  (`ClassicalAnalysis/TemperedProduct.lean`): `R = P · Q` is a genuine product when `P`, `Q` are
+  (`ClassicalAnalysis/DistributionTheory/TemperedProduct.lean`): `R = P · Q` is a genuine product when `P`, `Q` are
   locally integrable functions whose product is one (tested against every Schwartz function), or one
   factor is a smooth function of temperate growth; `W = S ∗ T` is a genuine convolution when
   `F W = F S · F T` is.  The paper's "convolution in the classical sense" (4.6) is read this way;

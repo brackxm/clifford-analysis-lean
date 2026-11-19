@@ -293,7 +293,8 @@ theorem exists_isCompact_eq_zero_off_of_forall_fantappiePairing_eq_zero (hn : 2 
       (∀ t ∈ Ω, smoothDirac g t = 0) ∧ ∀ x ∈ K'',
         ‖cliffordCoordinatesL2 (fun t => fundamentalSolution (n + 1) (a - t)) x -
           cliffordCoordinatesL2 g x‖ < 1 / ((s : ℝ) + 1) := fun s => by
-    obtain ⟨T, hTS, g, hg1, hgD, hgK⟩ := exists_norm_sub_lt_of_mem_connectedComponentIn hn
+    obtain ⟨T, hTS, g, hg1, hgD,
+        hgK⟩ := exists_norm_sub_lt_of_mem_connectedComponentIn (S := (𝔢 ⁻¹' Ω)ᶜ) hn
       hK''c hholes isOpen_compl_singleton hKU (cliffordContDiffOn_fundamentalSolution_sub a)
       (fun t ht => smoothDirac_fundamentalSolution_sub ht) Nat.one_div_pos_of_nat
     have hsub : Ω ⊆ (𝔢 '' (T : Set 𝔼))ᶜ := by

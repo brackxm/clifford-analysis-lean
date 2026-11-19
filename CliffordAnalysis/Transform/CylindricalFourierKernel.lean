@@ -19,7 +19,7 @@ exponential of the bivector,
 `e^{x ∧ ξ} = ∑_r (x ∧ ξ)^r/r! = cos|x ∧ ξ| + (x ∧ ξ) sinc|x ∧ ξ|`,
 
 defined here through the Bessel profiles `Φ_{−1/2}(z²) = cos z`, `Φ_{1/2}(z²) = sinc z`
-(`ClassicalAnalysis/BesselProfile.lean`), so that it is visibly smooth in `(x, ξ)`:
+(`ClassicalAnalysis/SpecialFunctions/BesselProfile.lean`), so that it is visibly smooth in `(x, ξ)`:
 
 `cylKernelR x ξ = Φ_{−1/2}(|x ∧ ξ|²) + Φ_{1/2}(|x ∧ ξ|²) (x ∧ ξ)`.
 
@@ -185,18 +185,14 @@ theorem wedgeNorm_eq_norm_mul_norm_sub (x ξ : E) :
 
 /-! ## The kernel is a unit -/
 
-/-- `\overline{x ∧ ξ} = −x ∧ ξ`. -/
-theorem cliffordConj_euclideanWedge_eq_neg (x ξ : E) :
-    cliffordConj (euclideanWedge x ξ) = -euclideanWedge x ξ := by
-  rw [← euclideanWedge_swap, euclideanWedge_eq x ξ, euclideanWedge_eq ξ x, real_inner_comm ξ x,
-    map_add, cliffordConj_mul, Algebra.algebraMap_eq_smul_one, map_smul, cliffordConj_one,
-    euclideanVec, euclideanVec, cliffordConj_ι, cliffordConj_ι, neg_mul_neg]
+@[deprecated (since := "2026-11-18")] alias cliffordConj_euclideanWedge_eq_neg :=
+  cliffordConj_euclideanWedge
 
 /-- **`\overline{e^{x ∧ ξ}} e^{x ∧ ξ} = 1`**: `cos² + sinc² |x ∧ ξ|² = 1`. -/
 theorem cliffordConj_cylKernelR_mul_self (x ξ : E) :
     cliffordConj (cylKernelR x ξ) * cylKernelR x ξ = 1 := by
   rw [cylKernelR_eq_cos_sinc, map_add, map_smul, map_smul, cliffordConj_one,
-    cliffordConj_euclideanWedge_eq_neg]
+    cliffordConj_euclideanWedge]
   have hw := euclideanWedge_mul_self x ξ
   rw [← wedgeNorm_sq, Algebra.algebraMap_eq_smul_one] at hw
   have hs := sinc_mul_self (wedgeNorm x ξ)

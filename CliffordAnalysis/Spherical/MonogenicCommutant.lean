@@ -816,7 +816,7 @@ def axisZonalCoeff (n k : ℕ) : ℕ → ℝ
 Gegenbauer polynomial `C_k^{(n−2)/2}(x_a/|x|) |x|^k` up to a constant. -/
 def axisZonal (n k : ℕ) (a : Fin n) : MvPolynomial (Fin n) ℝ :=
   ∑ j ∈ Finset.range (k + 1),
-    C (axisZonalCoeff n k j) * X a ^ (k - 2 * j) * axialRadiusSquared a ^ j
+    C (axisZonalCoeff n k j) * X a ^ (k - 2 * j) * axialRadiusSq a ^ j
 
 theorem axisZonalCoeff_eq_zero {n k j : ℕ} (hj : k < 2 * j) : axisZonalCoeff n k j = 0 := by
   induction j with
@@ -831,14 +831,14 @@ theorem axisZonalCoeff_eq_zero {n k j : ℕ} (hj : k < 2 * j) : axisZonalCoeff n
 theorem scalarLaplacian_axisZonal (hn : 2 ≤ n) (k : ℕ) (a : Fin n) :
     scalarLaplacian (axisZonal n k a) = 0 := by
   have hterm : ∀ j ∈ Finset.range (k + 1), scalarLaplacian (C (axisZonalCoeff n k j) *
-      X a ^ (k - 2 * j) * axialRadiusSquared a ^ j) =
+      X a ^ (k - 2 * j) * axialRadiusSq a ^ j) =
       C (axisZonalCoeff n k j * (((k - 2 * j : ℕ) : ℝ) * ((k - 2 * j - 1 : ℕ) : ℝ))) *
-          X a ^ (k - 2 * j - 2) * axialRadiusSquared a ^ j +
+          X a ^ (k - 2 * j - 2) * axialRadiusSq a ^ j +
         C (axisZonalCoeff n k j * (2 * (j : ℝ) * (2 * (j : ℝ) + n - 3))) * X a ^ (k - 2 * j) *
-          axialRadiusSquared a ^ (j - 1) := fun j _ => by
-    rw [show C (axisZonalCoeff n k j) * X a ^ (k - 2 * j) * axialRadiusSquared a ^ j =
-      axisZonalCoeff n k j • (X a ^ (k - 2 * j) * axialRadiusSquared a ^ j) by
-        rw [smul_eq_C_mul]; ring, map_smul, scalarLaplacian_X_pow_mul_axialRadiusSquared_pow,
+          axialRadiusSq a ^ (j - 1) := fun j _ => by
+    rw [show C (axisZonalCoeff n k j) * X a ^ (k - 2 * j) * axialRadiusSq a ^ j =
+      axisZonalCoeff n k j • (X a ^ (k - 2 * j) * axialRadiusSq a ^ j) by
+        rw [smul_eq_C_mul]; ring, map_smul, scalarLaplacian_X_pow_mul_axialRadiusSq_pow,
       smul_eq_C_mul]
     have hnat : (((k - 2 * j : ℕ) : MvPolynomial (Fin n) ℝ) *
         (((k - 2 * j : ℕ) : MvPolynomial (Fin n) ℝ) - 1)) =
@@ -853,7 +853,7 @@ theorem scalarLaplacian_axisZonal (hn : 2 ≤ n) (k : ℕ) (a : Fin n) :
   rw [axisZonal, map_sum, Finset.sum_congr rfl hterm, Finset.sum_add_distrib, Finset.sum_range_succ,
     Finset.sum_range_succ' (fun j =>
       C (axisZonalCoeff n k j * (2 * (j : ℝ) * (2 * (j : ℝ) + n - 3))) *
-        X a ^ (k - 2 * j) * axialRadiusSquared a ^ (j - 1))]
+        X a ^ (k - 2 * j) * axialRadiusSq a ^ (j - 1))]
   rw [show k - 2 * k = 0 by omega]
   simp only [CharP.cast_eq_zero, mul_zero, zero_mul, map_zero, add_zero]
   rw [← Finset.sum_add_distrib]
@@ -877,8 +877,8 @@ theorem isHomogeneous_axisZonal (k : ℕ) (a : Fin n) : (axisZonal n k a).IsHomo
   refine IsHomogeneous.sum _ _ _ fun j _ => ?_
   by_cases h : k < 2 * j
   · rw [axisZonalCoeff_eq_zero h, map_zero, zero_mul, zero_mul]; exact isHomogeneous_zero _ _ _
-  · have hW : (axialRadiusSquared a : MvPolynomial (Fin n) ℝ).IsHomogeneous 2 :=
-      (scalarRadiusSquared_isHomogeneous n).sub (isHomogeneous_X_pow a 2)
+  · have hW : (axialRadiusSq a : MvPolynomial (Fin n) ℝ).IsHomogeneous 2 :=
+      (ClassicalAnalysis.isHomogeneous_polyRadiusSq (𝕜 := ℝ) (n := n)).sub (isHomogeneous_X_pow a 2)
     have := ((isHomogeneous_C (Fin n) (axisZonalCoeff n k j)).mul
       ((isHomogeneous_X ℝ a).pow (k - 2 * j))).mul (hW.pow j)
     convert this using 1; omega
@@ -891,10 +891,10 @@ theorem axisZonal_ne_zero (k : ℕ) (a : Fin n) : axisZonal n k a ≠ 0 := by
   intro h
   have he := congrArg (MvPolynomial.eval (standardBasisVector a)) h
   rw [axisZonal, map_sum, Finset.sum_eq_single 0, map_zero] at he
-  · simp [axisZonalCoeff, axialRadiusSquared, scalarRadiusSquared, standardBasisVector] at he
+  · simp [axisZonalCoeff, axialRadiusSq, scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, standardBasisVector] at he
   · intro j _ hj
-    have hW : MvPolynomial.eval (standardBasisVector a) (axialRadiusSquared a) = 0 := by
-      simp only [axialRadiusSquared, scalarRadiusSquared, map_sub, map_sum, map_pow, eval_X]
+    have hW : MvPolynomial.eval (standardBasisVector a) (axialRadiusSq a) = 0 := by
+      simp only [axialRadiusSq, scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, map_sub, map_sum, map_pow, eval_X]
       rw [Fintype.sum_eq_single a fun l hl => by simp [standardBasisVector, hl]]
       simp [standardBasisVector]
     simp [hW, zero_pow hj]
@@ -917,10 +917,10 @@ theorem scalarLinearSubst_spinMatrix_axisZonal (s : spinGroup (euclideanQuadrati
   have hX : scalarLinearSubst (spinMatrix s) (X a) = C ε * X a := by
     rw [scalarLinearSubst_X, Fintype.sum_eq_single a fun l hl => by simp [hrow l, hl]]
     simp [hrow a]
-  have hR : scalarLinearSubst (spinMatrix s) (scalarRadiusSquared n) = scalarRadiusSquared n :=
-    scalarLinearSubst_scalarRadiusSquared (spinOrthogonal s)
-  have hW : scalarLinearSubst (spinMatrix s) (axialRadiusSquared a) = axialRadiusSquared a := by
-    rw [axialRadiusSquared, map_sub, hR, map_pow, hX, mul_pow, ← map_pow, hε, map_one, one_mul]
+  have hR : scalarLinearSubst (spinMatrix s) (scalarRadiusSq n) = scalarRadiusSq n :=
+    scalarLinearSubst_scalarRadiusSq (spinOrthogonal s)
+  have hW : scalarLinearSubst (spinMatrix s) (axialRadiusSq a) = axialRadiusSq a := by
+    rw [axialRadiusSq, map_sub, hR, map_pow, hX, mul_pow, ← map_pow, hε, map_one, one_mul]
   rw [axisZonal, map_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [map_mul, map_mul, map_pow, map_pow, scalarLinearSubst_C, hX, hW, mul_pow, ← map_pow]

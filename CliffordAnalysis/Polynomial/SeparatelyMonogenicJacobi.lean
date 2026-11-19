@@ -177,21 +177,21 @@ theorem blockRadiusSqMap_eq {n : ℕ} (S : Finset (Fin n)) (f : CliffordPolynomi
 theorem commute_blockPosition_blockRadiusSqMap {n : ℕ} {S T : Finset (Fin n)}
     (h : Disjoint S T) : Commute (blockPosition T) (blockRadiusSqMap S) := by
   refine LinearMap.ext fun f => ?_
-  simp only [Module.End.mul_apply, blockRadiusSqMap_apply, map_neg,
+  simp only [mul_apply_eq_comp, blockRadiusSqMap_apply, map_neg,
     blockPosition_blockPosition_of_disjoint h, neg_neg]
 
 /-- `r_S²` commutes with `∂_{x_T}` for disjoint blocks. -/
 theorem commute_blockDirac_blockRadiusSqMap {n : ℕ} {S T : Finset (Fin n)}
     (h : Disjoint S T) : Commute (blockDirac T) (blockRadiusSqMap S) := by
   refine LinearMap.ext fun f => ?_
-  simp only [Module.End.mul_apply, blockRadiusSqMap_apply, map_neg,
+  simp only [mul_apply_eq_comp, blockRadiusSqMap_apply, map_neg,
     blockDirac_blockPosition_of_disjoint h.symm, neg_neg]
 
 /-- `r_S²` commutes with `E_T` for disjoint blocks. -/
 theorem commute_blockEuler_blockRadiusSqMap {n : ℕ} {S T : Finset (Fin n)}
     (h : Disjoint S T) : Commute (blockEuler T) (blockRadiusSqMap S) := by
   refine LinearMap.ext fun f => ?_
-  simp only [Module.End.mul_apply, blockRadiusSqMap_apply, map_neg,
+  simp only [mul_apply_eq_comp, blockRadiusSqMap_apply, map_neg,
     blockEuler_blockPosition_comm h.symm]
 
 /-- `E_S r_S^{2i} g = r_S^{2i} E_S g + 2i r_S^{2i} g`. -/
@@ -202,7 +202,7 @@ theorem blockEuler_blockRadiusSqMap_pow {n : ℕ} (S : Finset (Fin n)) (i : ℕ)
   induction i with
   | zero => simp
   | succ i ih =>
-      simp only [pow_succ', Module.End.mul_apply, blockRadiusSqMap_apply, map_neg,
+      simp only [pow_succ', mul_apply_eq_comp, blockRadiusSqMap_apply, map_neg,
         blockEuler_blockPosition_self, map_add, ih, map_smul]
       push_cast
       module
@@ -223,7 +223,7 @@ private theorem blockDirac_blockRadiusSqMap_pow_succ_of (hE : blockEuler S g = �
       -((2 * i + 2 * κ + S.card : ℝ) • (blockRadiusSqMap S ^ i) g)) :
     blockDirac S ((blockRadiusSqMap S ^ (i + 1)) g) =
       (2 * (i + 1 : ℕ) : ℝ) • blockPosition S ((blockRadiusSqMap S ^ i) g) := by
-  rw [pow_succ', Module.End.mul_apply, blockRadiusSqMap_apply, map_neg,
+  rw [pow_succ', mul_apply_eq_comp, blockRadiusSqMap_apply, map_neg,
     blockDirac_blockPosition_self, h, blockEuler_blockPosition_self,
     blockEuler_blockRadiusSqMap_pow_of hE]
   simp only [map_neg, map_smul]
@@ -238,13 +238,13 @@ theorem blockDirac_blockPosition_blockRadiusSqMap_pow (hD : blockDirac S g = 0)
       -((2 * i + 2 * κ + S.card : ℝ) • (blockRadiusSqMap S ^ i) g) := by
   induction i with
   | zero =>
-      rw [pow_zero, Module.End.one_apply, blockDirac_blockPosition_self, hD, hE, map_zero]
+      rw [pow_zero, one_apply_eq_self, blockDirac_blockPosition_self, hD, hE, map_zero]
       push_cast
       module
   | succ i ih =>
       have hXX : blockPosition S (blockPosition S ((blockRadiusSqMap S ^ i) g)) =
           -(blockRadiusSqMap S ^ (i + 1)) g := by
-        rw [pow_succ', Module.End.mul_apply, blockRadiusSqMap_apply, neg_neg]
+        rw [pow_succ', mul_apply_eq_comp, blockRadiusSqMap_apply, neg_neg]
       rw [blockDirac_blockPosition_self, blockDirac_blockRadiusSqMap_pow_succ_of hE i ih,
         blockEuler_blockRadiusSqMap_pow_of hE, map_smul, hXX]
       push_cast

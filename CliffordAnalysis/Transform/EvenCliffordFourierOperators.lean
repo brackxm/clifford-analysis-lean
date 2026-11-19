@@ -7,7 +7,7 @@ module
 
 public import CliffordAnalysis.Transform.FourierBesselSpectrum
 public import CliffordAnalysis.Transform.PlaneCliffordFourier
-public import ClassicalAnalysis.EvenDimensionGammaProducts
+public import ClassicalAnalysis.SpecialFunctions.EvenDimensionGammaProducts
 
 /-!
 # The operators of the even-dimensional Clifford–Fourier kernel

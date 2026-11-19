@@ -25,7 +25,7 @@ the differential operator `p(∂)` afterwards and proves the two agree
 (`coeff_zero_fischerOperator`) — and proves what the classical account needs:
 
 * `fischerInner_self_nonneg` and `fischerInner_self_eq_zero_iff`: it is positive definite;
-* `fischerInner_X_mul` and `fischerInner_scalarRadiusSquared_mul`: `Xᵢ` is adjoint to `∂ᵢ`,
+* `fischerInner_X_mul` and `fischerInner_scalarRadiusSq_mul`: `Xᵢ` is adjoint to `∂ᵢ`,
   hence multiplication by `|x|²` is adjoint to the Laplacian;
 * `fischerInner_eq_zero_of_scalarHarmonic`: a harmonic polynomial is orthogonal to every
   multiple of `|x|²`, which is the orthogonality of the Fischer decomposition.
@@ -119,7 +119,7 @@ theorem fischerWeight_eq_fischerFactorial {n : ℕ} (α : Fin n →₀ ℕ) :
   simp [fischerWeight, ClassicalAnalysis.fischerFactorial, Finsupp.prod]
 
 /-- **The real Fischer form is `ClassicalAnalysis.bilinFischer` over `ℝ`**, the real case of the
-field-generic form of `ClassicalAnalysis/FischerForm.lean`; the lemmas below are read off it. -/
+field-generic form of `ClassicalAnalysis/PotentialTheory/FischerForm.lean`; the lemmas below are read off it. -/
 theorem fischerInner_eq_bilinFischer {n : ℕ} (p q : MvPolynomial (Fin n) ℝ) :
     fischerInner p q = ClassicalAnalysis.bilinFischer p q := by
   simp [fischerInner, ClassicalAnalysis.bilinFischer, ClassicalAnalysis.weightedFischer,
@@ -235,12 +235,15 @@ theorem fischerInner_sum_right
 
 /-- **Multiplication by `|x|²` is adjoint to the Laplacian.**  Summing the adjointness of `Xᵢ`
 and `∂ᵢ` over the `n` coordinates, applied twice in each coordinate. -/
-theorem fischerInner_scalarRadiusSquared_mul
+theorem fischerInner_scalarRadiusSq_mul
     {n : ℕ} (p q : MvPolynomial (Fin n) ℝ) :
-    fischerInner (scalarRadiusSquared n * p) q = fischerInner p (scalarLaplacian q) := by
+    fischerInner (scalarRadiusSq n * p) q = fischerInner p (scalarLaplacian q) := by
   rw [fischerInner_eq_bilinFischer, fischerInner_eq_bilinFischer,
-    scalarRadiusSquared_eq_polyRadiusSq, scalarLaplacian_eq_polyLaplacian]
+    scalarRadiusSq_eq_polyRadiusSq, scalarLaplacian_eq_polyLaplacian]
   exact ClassicalAnalysis.bilinFischer_polyRadiusSq_mul p q
+
+@[deprecated (since := "2026-11-18")]
+alias fischerInner_scalarRadiusSquared_mul := fischerInner_scalarRadiusSq_mul
 
 /-- **Harmonic polynomials are Fischer-orthogonal to the radial multiples.**  This is the
 orthogonality the Fischer decomposition `P_d = H_d ⊕ |x|²P_{d-2}` is named for: the two summands
@@ -248,15 +251,15 @@ meet only in `0` because they are perpendicular, not merely because of a dimensi
 theorem fischerInner_eq_zero_of_scalarHarmonic
     {n : ℕ} {h : MvPolynomial (Fin n) ℝ} (hh : ScalarHarmonic h)
     (p : MvPolynomial (Fin n) ℝ) :
-    fischerInner (scalarRadiusSquared n * p) h = 0 := by
-  rw [fischerInner_scalarRadiusSquared_mul, show scalarLaplacian h = 0 from hh,
+    fischerInner (scalarRadiusSq n * p) h = 0 := by
+  rw [fischerInner_scalarRadiusSq_mul, show scalarLaplacian h = 0 from hh,
     fischerInner_zero_right]
 
 /-- The same orthogonality with the arguments exchanged. -/
 theorem fischerInner_scalarHarmonic_eq_zero
     {n : ℕ} {h : MvPolynomial (Fin n) ℝ} (hh : ScalarHarmonic h)
     (p : MvPolynomial (Fin n) ℝ) :
-    fischerInner h (scalarRadiusSquared n * p) = 0 := by
+    fischerInner h (scalarRadiusSq n * p) = 0 := by
   rw [fischerInner_comm]
   exact fischerInner_eq_zero_of_scalarHarmonic hh p
 
@@ -273,8 +276,8 @@ theorem fischerInner_radialHarmonicPiece_eq_zero
     fischerInner f h = 0 := by
   obtain ⟨H, -, rfl⟩ := mem_radialHarmonicPiece.mp hf
   obtain ⟨m, hm⟩ : ∃ m, (j : ℕ) = m + 1 := ⟨(j : ℕ) - 1, by omega⟩
-  have hR : scalarRadiusSquared n ^ (j : ℕ) * H
-      = scalarRadiusSquared n * (scalarRadiusSquared n ^ m * H) := by
+  have hR : scalarRadiusSq n ^ (j : ℕ) * H
+      = scalarRadiusSq n * (scalarRadiusSq n ^ m * H) := by
     rw [hm]; ring
   rw [hR]
   exact fischerInner_eq_zero_of_scalarHarmonic hh _

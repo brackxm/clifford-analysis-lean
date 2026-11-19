@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Discrete.Dirac
-public import ClassicalAnalysis.GridFourier
+public import ClassicalAnalysis.Grid.GridFourier
 
 /-!
 # The fundamental solution of `∂̌` in frequency space

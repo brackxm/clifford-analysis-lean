@@ -74,7 +74,7 @@ theorem sum_smul_X_pow_eq_sum_monomial {n : ℕ} (t : Fin n → ℝ) (d : ℕ) :
     rw [← prod_X_pow_eq_monomial_equivFunOnFinite, map_prod, ← Finset.prod_mul_distrib]
     refine Finset.prod_congr rfl fun i _ => ?_
     rw [MvPolynomial.smul_eq_C_mul, mul_pow, map_pow]
-  rw [hprod, ← MvPolynomial.C_eq_coe_nat, ← mul_assoc, ← map_mul, ← MvPolynomial.smul_eq_C_mul]
+  rw [hprod, ← MvPolynomial.C_eq_natCast, ← mul_assoc, ← map_mul, ← MvPolynomial.smul_eq_C_mul]
 
 /-- **The generating function of the Fueter polynomials**:
 `(⟨t,x⟩ - x₀e_t)^d = ∑_{|k| = d} (d!/k!) t^k V_k`, for every real direction `t` and every

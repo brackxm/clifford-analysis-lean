@@ -9,7 +9,7 @@ module
 public import CliffordAnalysis.Transform.CylindricalFourierSphere
 public import CliffordAnalysis.Transform.PlaneCliffordFourierSeminorm
 public import CliffordAnalysis.Spherical.MultivectorSphericalMonogenic
-public import ClassicalAnalysis.WatsonSummation
+public import ClassicalAnalysis.SpecialFunctions.WatsonSummation
 
 /-!
 # The comparator challenge: [BDeSS10b]

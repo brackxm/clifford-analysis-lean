@@ -127,7 +127,7 @@ theorem sum_scalarAngularMomentum_sq (p : MvPolynomial (Fin n) ℝ) :
   rw [← hsum]
   simp only [scalarAngularMomentum_sq, Finset.sum_add_distrib, Finset.sum_sub_distrib]
   simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true]
-  rw [scalarLaplaceBeltrami, scalarRadiusSquared, scalarLaplacian_apply, map_add, map_smul,
+  rw [scalarLaplaceBeltrami, scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, scalarLaplacian_apply, map_add, map_smul,
     scalarEuler_scalarEuler, Finset.sum_mul_sum]
   simp only [← Finset.mul_sum, scalarEuler_apply]
   rw [Finset.sum_comm (f := fun i j => X j ^ 2 * pderiv i (pderiv i p))]

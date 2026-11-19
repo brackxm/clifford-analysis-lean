@@ -77,10 +77,6 @@ theorem iVec_zero : iVec (0 : EuclideanPoint n) = 0 := by
 theorem iVec_neg (x : EuclideanPoint n) : iVec (-x) = -iVec x := by
   rw [iVec, iVec, map_neg, tmul_neg]
 
-theorem euclideanNorm_ne_zero {x : EuclideanPoint n} (hx : x ≠ 0) : euclideanNorm x ≠ 0 := by
-  rw [euclideanNorm, Real.sqrt_ne_zero']
-  exact lt_of_le_of_ne (euclideanNormSq_nonneg x) (euclideanNormSq_ne_zero hx).symm
-
 theorem euclideanNormSq_unitDirection {x : EuclideanPoint n} (hx : x ≠ 0) :
     euclideanNormSq (unitDirection x) = 1 :=
   euclideanNormSq_inv_sqrt_smul hx
@@ -92,11 +88,10 @@ theorem euclideanNorm_smul_unitDirection (x : EuclideanPoint n) :
   · simp [hx, unitDirection]
   · rw [unitDirection, smul_smul, mul_inv_cancel₀ (euclideanNorm_ne_zero hx), one_smul]
 
-theorem euclideanNorm_neg_eq (x : EuclideanPoint n) : euclideanNorm (-x) = euclideanNorm x := by
-  simp [euclideanNorm, euclideanNormSq]
+@[deprecated (since := "2026-11-18")] alias euclideanNorm_neg_eq := euclideanNorm_neg
 
 theorem unitDirection_neg (x : EuclideanPoint n) : unitDirection (-x) = -unitDirection x := by
-  rw [unitDirection, unitDirection, euclideanNorm_neg_eq, smul_neg]
+  rw [unitDirection, unitDirection, euclideanNorm_neg, smul_neg]
 
 /-- `ix = r · iω`. -/
 theorem iVec_eq_smul_iVec_unitDirection (x : EuclideanPoint n) :

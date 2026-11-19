@@ -330,7 +330,7 @@ theorem exists_polarOperator_eq_mulLeft_mul (α : Fin n →₀ ℕ)
       ext i
       rw [polarRight_apply, Finsupp.add_apply, polarRight_apply,
         Finsupp.mapDomain_of_notMem_range _ _ (by simp), add_zero]
-    rw [Module.End.mul_apply, polarMonomialOperator, polarMonomialOperator, hl, hr,
+    rw [mul_apply_eq_comp, polarMonomialOperator, polarMonomialOperator, hl, hr,
       LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.mulLeft_apply,
       LinearMap.mulLeft_apply, LinearMap.mulLeft_apply, ← mul_assoc, monomial_mul_monomial,
       one_mul]
@@ -372,7 +372,7 @@ theorem exists_polarOperator_eq_pderivEnd_mul (i : Fin n) (g : MvPolynomial (Fin
     rw [polarOperator_add, polarOperator_monomial, polarOperator_monomial,
       polarOperator_monomial, mul_smul_comm]
     refine LinearMap.ext fun F => ?_
-    simp only [LinearMap.add_apply, LinearMap.smul_apply, Module.End.mul_apply,
+    simp only [LinearMap.add_apply, LinearMap.smul_apply, mul_apply_eq_comp,
       polarMonomialOperator, hl₁, hr₁, hl₂, hr₂, LinearMap.comp_apply, LinearMap.mulLeft_apply,
       pderivEnd_apply]
     rw [hX, fischerOperator_mul_apply, fischerOperator_X, Derivation.leibniz, pderiv_monomial,
@@ -397,7 +397,7 @@ theorem exists_polarOperator_eq_fischerOperator_mul (p : MvPolynomial (Fin n) �
     refine ⟨a • g, ?_⟩
     rw [polarOperator_smul]
     refine LinearMap.ext fun F => ?_
-    rw [LinearMap.smul_apply, Module.End.mul_apply, fischerOperator_C]
+    rw [LinearMap.smul_apply, mul_apply_eq_comp, fischerOperator_C]
   | add p q hp hq =>
     intro g
     obtain ⟨h₁, h₁'⟩ := hp g
@@ -450,7 +450,7 @@ theorem polarOperator_transpose_mul {f g h : MvPolynomial (Fin n ⊕ Fin n) ℝ}
       polarOperator (rename (Equiv.sumComm (Fin n) (Fin n)) g) *
         polarOperator (rename (Equiv.sumComm (Fin n) (Fin n)) f) := by
   refine LinearMap.ext fun G => eq_of_forall_fischerInner_eq fun F => ?_
-  rw [Module.End.mul_apply, ← fischerInner_polarOperator, hh, Module.End.mul_apply,
+  rw [mul_apply_eq_comp, ← fischerInner_polarOperator, hh, mul_apply_eq_comp,
     fischerInner_polarOperator, fischerInner_polarOperator]
 
 /-- With Satz 21: every product `f(x; ∂) g(x; ∂)` has exactly one normal form `h`, and the

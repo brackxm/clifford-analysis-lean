@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.SmoothDomain.SurfaceMeasure
-public import ClassicalAnalysis.SchurTest
+public import ClassicalAnalysis.Operator.SchurTest
 public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 
 /-!
@@ -42,7 +42,7 @@ integration by parts against the radial bumps `φ_{x,r}(y) = χ(‖y − x‖²/
   `exists_setIntegral_compl_ball_rpow_neg_le`, `exists_setIntegral_compl_ball_rpow_one_sub_le`,
   `exists_integral_rpow_neg_le`), and **weakly singular operators** with
   `‖k(ξ, ζ)‖ ≤ C ‖ξ − ζ‖^{−α}`, `α < m − 1`, bounded on `L²(σ)` through the Schur test
-  (`exists_schurOperator_of_norm_le_rpow`, `ClassicalAnalysis/SchurTest.lean`).
+  (`exists_schurOperator_of_norm_le_rpow`, `ClassicalAnalysis/Operator/SchurTest.lean`).
 -/
 
 @[expose] public section
@@ -105,7 +105,7 @@ theorem lintegral_ball_rpow_neg_le {C d : ℝ} (hC : 0 ≤ C)
     rcases (dist_nonneg (x := y) (y := x)).eq_or_lt with h0 | hpos
     · -- the centre
       have hmem : y ∈ ball x (r 0) := by simpa [r] using hy
-      refine le_trans ?_ (ENNReal.le_tsum 0)
+      refine le_trans ?_ (le_tsum _ 0)
       rw [indicator_of_mem hmem, ← h0]
       rcases hα.eq_or_lt with hα0 | hα0
       · simp [← hα0, r]
@@ -130,7 +130,7 @@ theorem lintegral_ball_rpow_neg_le {C d : ℝ} (hC : 0 ≤ C)
       · have := Nat.find_min hex (show k.pred < k by omega)
         rw [not_le] at this
         rwa [show k.pred + 1 = k by omega] at this
-    refine le_trans ?_ (ENNReal.le_tsum k)
+    refine le_trans ?_ (le_tsum _ k)
     rw [indicator_of_mem (show y ∈ ball x (r k) from hlt)]
     exact ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow_of_nonpos (hr _) hk (by linarith))
   refine (setLIntegral_le_tsum_ball measurableSet_ball hpt).trans ?_
@@ -151,7 +151,7 @@ theorem lintegral_ball_rpow_neg_le {C d : ℝ} (hC : 0 ≤ C)
     have h3 : (0 : ℝ) < R ^ α := Real.rpow_pos_of_pos hR α
     field_simp
   calc ∑' k, ENNReal.ofReal (r (k + 1) ^ (-α)) * μ (ball x (r k))
-      ≤ ∑' k, ENNReal.ofReal (C * 2 ^ α * R ^ (d - α) * q ^ k) := ENNReal.tsum_le_tsum hterm
+      ≤ ∑' k, ENNReal.ofReal (C * 2 ^ α * R ^ (d - α) * q ^ k) := tsum_le_tsum hterm
     _ = ENNReal.ofReal (C * 2 ^ α * R ^ (d - α) / (1 - q)) :=
         tsum_ofReal_mul_geometric (by positivity) hq hq1
     _ = ENNReal.ofReal (C * 2 ^ α / (1 - 2 ^ (α - d)) * R ^ (d - α)) := by
@@ -191,7 +191,7 @@ theorem lintegral_compl_ball_rpow_neg_le {C d : ℝ} (hC : 0 ≤ C) (hd : 0 ≤ 
     intro y hy
     have hRy : R ≤ dist y x := by simpa using hy
     obtain ⟨k, hk1, hk2⟩ := exists_two_pow_le_lt hR hRy
-    refine le_trans ?_ (ENNReal.le_tsum k)
+    refine le_trans ?_ (le_tsum _ k)
     rw [indicator_of_mem (show y ∈ ball x (r (k + 1)) from hk2)]
     exact ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow_of_nonpos (hr _) hk1 (by linarith))
   refine (setLIntegral_le_tsum_ball measurableSet_ball.compl hpt).trans ?_
@@ -212,7 +212,7 @@ theorem lintegral_compl_ball_rpow_neg_le {C d : ℝ} (hC : 0 ≤ C) (hd : 0 ≤ 
     have h3 : (0 : ℝ) < R ^ β := Real.rpow_pos_of_pos hR β
     field_simp
   calc ∑' k, ENNReal.ofReal (r k ^ (-β)) * μ (ball x (r (k + 1)))
-      ≤ ∑' k, ENNReal.ofReal (C * 2 ^ d * R ^ (d - β) * q ^ k) := ENNReal.tsum_le_tsum hterm
+      ≤ ∑' k, ENNReal.ofReal (C * 2 ^ d * R ^ (d - β) * q ^ k) := tsum_le_tsum hterm
     _ = ENNReal.ofReal (C * 2 ^ d * R ^ (d - β) / (1 - q)) :=
         tsum_ofReal_mul_geometric (by positivity) hq hq1
     _ = ENNReal.ofReal (C * 2 ^ d / (1 - 2 ^ (d - β)) * R ^ (d - β)) := by
@@ -996,7 +996,7 @@ theorem exists_le_volume_slab_inter_ball (hm : 0 < m) : ∃ r₀ c₁ c : ℝ, 0
             gcongr
             · exact (radialBump_mem_Icc _ _ y).2
           _ = G * M / ε := by ring
-    · rw [indicator_of_notMem (fun h => hy h.2), radialBump_eq_zero hr' (by
+    · rw [indicator_of_notMem (fun (h : y ∈ S) => hy h.2), radialBump_eq_zero hr' (by
         rw [mem_ball, dist_eq_norm, not_lt] at hy; linarith), zero_mul]
   rw [integral_indicator_const _ hSm, smul_eq_mul] at hup
   have h3 := hlow.trans hup

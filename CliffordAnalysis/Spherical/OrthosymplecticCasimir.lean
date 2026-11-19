@@ -7,13 +7,13 @@ module
 
 public import CliffordAnalysis.Polynomial.MonogenicProjectionExpansion
 public import CliffordAnalysis.Spherical.PolynomialCliffordHermiteMonogenic
-public import ClassicalAnalysis.DiracWeylCasimir
+public import ClassicalAnalysis.DiracWeyl.DiracWeylCasimir
 
 /-!
 # The `𝔬𝔰𝔭(1|2)` Casimir operator on Clifford polynomials
 
 On the Clifford polynomials the Dirac–Weyl system `polynomialDiracWeyl` realizes `𝔬𝔰𝔭(1|2)`
-(`ClassicalAnalysis/DiracWeylCasimir.lean`): `F⁺ = x`, `F⁻ = ∂`, `H = E + n/2`, `X = ½ r²`,
+(`ClassicalAnalysis/DiracWeyl/DiracWeylCasimir.lean`): `F⁺ = x`, `F⁻ = ∂`, `H = E + n/2`, `X = ½ r²`,
 `Y = −½ Δ`.  Its Casimir operator (`polynomialOspCasimir`) is
 
 `C = −Γ(n − 1 − Γ) + n(n − 2)/4`   (`polynomialOspCasimir_eq`),
@@ -165,8 +165,8 @@ theorem not_two_smul_ospX_mul_ospY_add_printed (hn : 0 < n) :
         ((mem_homogeneousMonogenicSubmodule _).mp (tmul_one_one_mem_monogenic (n := n))).2]
     simp
   have hv := congrArg (fun T : Module.End ℝ (CliffordPolynomial n) => T v) hL
-  simp only [LinearMap.add_apply, LinearMap.zero_apply, Module.End.mul_apply, LinearMap.sub_apply,
-    Module.End.natCast_apply, Module.End.ofNat_apply, hE, hΓ, map_add, map_sub, map_nsmul,
+  simp only [LinearMap.add_apply, LinearMap.zero_apply, mul_apply_eq_comp, LinearMap.sub_apply,
+    natCast_apply_eq_smul, Module.End.ofNat_apply, hE, hΓ, map_add, map_sub, map_nsmul,
     map_smul, zero_smul, smul_zero, sub_zero, add_zero] at hv
   have hv' : (2 * (n : ℝ)) • v = 0 := by rw [← hv]; module
   refine hv0 ((smul_eq_zero.mp hv').resolve_left ?_)

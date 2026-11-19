@@ -41,7 +41,7 @@ mathlib's `𝓕`, tempered distributions `𝓢'(V, ℂ)` on complex Schwartz fun
 `T*_{λ,p} = ∑ₖ T*_{λ,Pₖ}bₖ` (`sphericalTStarCoord`), `ℓ(U*_{λ,p}) = T*_{λ−1,ℓ(xP_p)}` and
 `ℓ(V*_{λ,p}) = T*_{λ−1,ℓ(P_px)}` for every linear functional `ℓ` on `R_{0,m}` (`sphericalUStarCoord`,
 `sphericalVStarCoord`), with `T*_{s,Q} = π^{(s+m)/2+q}/Γ((s+m)/2+q) |x|^sQ(x)` the entire family of
-`ClassicalAnalysis/SolidHarmonicFourier.lean` for a solid harmonic `Q` of degree `q`.
+`ClassicalAnalysis/Fourier/SolidHarmonicFourier.lean` for a solid harmonic `Q` of degree `q`.
 
 Where the formal statement departs from the paper:
 
@@ -335,7 +335,7 @@ theorem remark_2 {m p : ℕ} (hm : 0 < m) {ι : Type*} [Fintype ι] {P : ι → 
         F z = finitePartCont (fun r => (sphereIntegralRadial m (fun x => P k x * φ x) r : ℂ))
           (z + m - 1) ∧
         F z = weightedFinitePartCont m (p % 2) (P k) φ (z + m - 1 + ((2 * (p / 2) : ℕ) : ℂ)) :=
-  hP.remark_2 hb hφ hcs hm k
+  hP.exists_analyticOnNhd_eq_finitePartCont hb hφ hcs hm k
 
 /-! ### §3.3: the distributions `T*_{λ,p}`, p. 9 -/
 
@@ -551,6 +551,6 @@ theorem proposition_1_printed :
             ∑ k, iteratedDeriv (2 * l)
               (fun r => r ^ (1 % 2) * sphereIntegralRadialWeight 2 (P k) φ r) 0 •
                 euclideanCliffordGenerator k :=
-  not_forall_proposition_1_printed
+  not_forall_iterate_hessianTrace_eq_iteratedDeriv_sphereIntegralRadialWeight_printed
 
 end CliffordAnalysis.BDKD06

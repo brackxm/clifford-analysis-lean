@@ -8,6 +8,7 @@ module
 
 public import CliffordAnalysis.Spherical.Completeness
 public import Mathlib.MeasureTheory.Function.L2Space
+public import Mathlib.Analysis.InnerProductSpace.l2Space
 
 /-!
 # `L²(S^{n−1})`-orthogonality of spherical monogenics and spherical harmonics

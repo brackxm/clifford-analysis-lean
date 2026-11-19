@@ -6,8 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import ClassicalAnalysis.SeminormedConvergence
-public import ClassicalAnalysis.SeminormedDifferentiabilityIncomplete
+public import ClassicalAnalysis.Seminormed.SeminormedConvergence
+public import ClassicalAnalysis.Seminormed.SeminormedDifferentiabilityIncomplete
 
 /-!
 # The comparator challenge: [Bra78s]

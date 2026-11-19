@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Polyaxial.Expansion
+public import CliffordAnalysis.Polyaxial.PolyaxialExpansion
 public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialProjectionProduct
 
 /-!
@@ -16,7 +16,7 @@ For `ℝ^{a+b} = ℝ^a × ℝ^b`, `0 < a`, `0 < b`, and `f` monogenic on an open
 gives monogenic functions `f_k` with `f = ∑_k f_k` uniformly on compact subsets — [DSS92, II.5.2,
 Definition 5.2.1 and Theorem 5.2.2 (i), p. 269] on a ball about the origin. The source's proof
 refers the convergence to 2.3.3; here it is drawn from the polyaxial expansion of
-`Polyaxial/Expansion.lean`.
+`Polyaxial/PolyaxialExpansion.lean`.
 
 * `Π(k)` on polynomials is `blockProjection (twoBlocks a b) 0 k`, the projection of the block
   Fischer decomposition for the single block `x` (`Spherical/Polyaxial/PolyaxialProjectionProduct.lean`), with
@@ -298,7 +298,7 @@ theorem tendstoLocallyUniformlyOn_sum_generalizedTaylorFunction :
 
 /-- **`f_k = ∑_{k₂} Π_{(k,k₂)} f` on `B(0, R)`** ([DSS92, II.2.2, Remarks 2.2.2 (2), p. 235]): the
 generalized Taylor function of order `k` is the sum of the polyaxial components
-(`Polyaxial/Expansion.lean`) of first degree `k`, in coordinates. -/
+(`Polyaxial/PolyaxialExpansion.lean`) of first degree `k`, in coordinates. -/
 theorem hasSum_polyaxialComponent_generalizedTaylorFunction (k : ℕ)
     {v : EuclideanSpace ℝ (Fin (a + b))} (hv : v ∈ ball 0 R) :
     HasSum (fun k₂ => cliffordCoordinatesL2 (polyaxialComponent f ![k, k₂]) v)

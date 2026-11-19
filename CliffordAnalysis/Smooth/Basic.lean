@@ -7,10 +7,9 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.Basis
-public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.Deriv.Add
-public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
@@ -105,6 +104,10 @@ def euclideanNormSq {n : ℕ} (x : EuclideanPoint n) : ℝ :=
 theorem contDiff_euclideanNormSq {n : ℕ} {k : WithTop ℕ∞} : ContDiff ℝ k (euclideanNormSq (n := n)) :=
   ContDiff.sum fun i _ => (contDiff_apply ℝ (fun _ => ℝ) i).pow 2
 
+@[fun_prop]
+theorem continuous_euclideanNormSq {n : ℕ} : Continuous (euclideanNormSq (n := n)) :=
+  (contDiff_euclideanNormSq (k := 0)).continuous
+
 theorem euclideanNormSq_nonneg {n : ℕ} (x : EuclideanPoint n) : 0 ≤ euclideanNormSq x :=
   Finset.sum_nonneg fun i _ => sq_nonneg (x i)
 
@@ -125,6 +128,72 @@ theorem euclideanNormSq_pos {n : ℕ} {u : EuclideanPoint n} (hu : u ≠ 0) : 0 
   have := (Finset.sum_eq_zero_iff_of_nonneg fun j _ => sq_nonneg (u j)).mp h.symm i
     (Finset.mem_univ i)
   simpa using this
+
+/-- `|x/|x|²|² = 1/|x|²`. -/
+theorem euclideanNormSq_normSq_inv_smul {n : ℕ} (x : EuclideanPoint n) :
+    euclideanNormSq ((euclideanNormSq x)⁻¹ • x) = (euclideanNormSq x)⁻¹ := by
+  rcases eq_or_ne (euclideanNormSq x) 0 with h0 | h0
+  · rw [h0, inv_zero, zero_smul]; simp [euclideanNormSq]
+  rw [euclideanNormSq_smul, inv_pow, sq, mul_inv, mul_assoc, inv_mul_cancel₀ h0, mul_one]
+
+/-! ## The Euclidean norm -/
+
+/-- The Euclidean norm `|x| = √(∑ᵢ xᵢ²)` of a coordinate point.  Not `‖x‖`, which on
+`EuclideanPoint n = Fin n → ℝ` is the sup norm. -/
+def euclideanNorm {n : ℕ} (x : EuclideanPoint n) : ℝ :=
+  Real.sqrt (euclideanNormSq x)
+
+/-- `|x|² = ∑ᵢ xᵢ²`. -/
+theorem sq_euclideanNorm {n : ℕ} (x : EuclideanPoint n) : euclideanNorm x ^ 2 = euclideanNormSq x :=
+  Real.sq_sqrt (euclideanNormSq_nonneg x)
+
+theorem euclideanNorm_nonneg {n : ℕ} (x : EuclideanPoint n) : 0 ≤ euclideanNorm x :=
+  Real.sqrt_nonneg _
+
+/-- `|t y| = |t| |y|`. -/
+theorem euclideanNorm_smul {n : ℕ} (t : ℝ) (y : EuclideanPoint n) :
+    euclideanNorm (t • y) = |t| * euclideanNorm y := by
+  rw [euclideanNorm, euclideanNormSq_smul, Real.sqrt_mul (sq_nonneg t), Real.sqrt_sq_eq_abs,
+    euclideanNorm]
+
+/-- `|−x| = |x|`. -/
+theorem euclideanNorm_neg {n : ℕ} (x : EuclideanPoint n) : euclideanNorm (-x) = euclideanNorm x := by
+  rw [euclideanNorm, euclideanNormSq_neg, euclideanNorm]
+
+/-- A coordinate is bounded by the norm: `|xᵢ| ≤ |x|`. -/
+theorem abs_apply_le_euclideanNorm {n : ℕ} (x : EuclideanPoint n) (i : Fin n) :
+    |x i| ≤ euclideanNorm x :=
+  Real.abs_le_sqrt (Finset.single_le_sum (f := fun j => x j ^ 2) (fun j _ => sq_nonneg (x j))
+    (Finset.mem_univ i))
+
+/-- The sup norm of `ℝⁿ` is at most the Euclidean one. -/
+theorem norm_le_euclideanNorm {n : ℕ} (x : EuclideanPoint n) : ‖x‖ ≤ euclideanNorm x :=
+  (pi_norm_le_iff_of_nonneg (euclideanNorm_nonneg x)).2 fun i => by
+    rw [Real.norm_eq_abs]
+    exact abs_apply_le_euclideanNorm x i
+
+/-- `x ≠ 0` has positive Euclidean norm. -/
+theorem euclideanNorm_pos_of_ne_zero {n : ℕ} {x : EuclideanPoint n} (hx : x ≠ 0) :
+    0 < euclideanNorm x :=
+  Real.sqrt_pos.2 (euclideanNormSq_pos hx)
+
+theorem euclideanNorm_ne_zero {n : ℕ} {x : EuclideanPoint n} (hx : x ≠ 0) : euclideanNorm x ≠ 0 :=
+  (euclideanNorm_pos_of_ne_zero hx).ne'
+
+/-- `|x|` is continuous. -/
+@[fun_prop]
+theorem continuous_euclideanNorm {n : ℕ} : Continuous (euclideanNorm (n := n)) :=
+  continuous_euclideanNormSq.sqrt
+
+/-- `|x|` is smooth off the origin. -/
+theorem contDiffAt_euclideanNorm {n : ℕ} {x : EuclideanPoint n} (hx : x ≠ 0) {k : WithTop ℕ∞} :
+    ContDiffAt ℝ k euclideanNorm x :=
+  contDiff_euclideanNormSq.contDiffAt.sqrt (euclideanNormSq_pos hx).ne'
+
+/-- `|x|` is smooth on the complement of the origin. -/
+theorem contDiffOn_euclideanNorm {n : ℕ} {k : WithTop ℕ∞} :
+    ContDiffOn ℝ k (euclideanNorm (n := n)) {x | x ≠ 0} :=
+  fun _ hx => (contDiffAt_euclideanNorm hx).contDiffWithinAt
 
 /-- The Euclidean quadratic form of `Cl_{0,n}` is `−|x|²`. -/
 theorem euclideanQuadraticForm_apply {n : ℕ} (x : EuclideanPoint n) :
@@ -190,3 +259,19 @@ theorem nhdsWithin_fst_neg_neBot {n : ℕ} (x : EuclideanPoint n) :
   exact ⟨Set.mem_Iic.2 le_rfl, mem_univ _⟩
 
 end CliffordAnalysis
+
+namespace Mathlib.Meta.Positivity
+
+open Lean Qq CliffordAnalysis
+
+/-- Extension for the `positivity` tactic: the Euclidean norm `|x|` is nonnegative. -/
+@[positivity euclideanNorm _]
+meta def evalEuclideanNorm : PositivityExt where eval {u α} _zα pα? e :=
+  match pα? with | none => pure .none | some _ => do
+  match u, α, e with
+  | 0, ~q(ℝ), ~q(@euclideanNorm $n $x) =>
+    assertInstancesCommute
+    pure (.nonnegative q(euclideanNorm_nonneg $x))
+  | _, _, _ => throwError "not euclideanNorm"
+
+end Mathlib.Meta.Positivity

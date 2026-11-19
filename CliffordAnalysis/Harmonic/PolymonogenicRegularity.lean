@@ -36,7 +36,7 @@ On an open `Ω ⊆ ℝⁿ`, for `Cl_{0,n}`-valued functions and `D = ∑ eᵢ∂
   monogenic functions are analytic (`analyticOnNhd_cliffordCoordinatesL2_of_smoothDirac`).
 
 The CK form of these, [Bra76a, Theorem 1.1, Corollary 4.1, Theorem 9.1 (i)], is
-`FunctionTheory/PolymonogenicCKRegularity.lean`.
+`FunctionTheory/Polymonogenic/PolymonogenicCKRegularity.lean`.
 
 See the reference key in `references.md`.
 -/

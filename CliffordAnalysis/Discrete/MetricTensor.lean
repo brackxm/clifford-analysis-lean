@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Discrete.Dirac
-public import ClassicalAnalysis.MetricMatrix
+public import ClassicalAnalysis.Grid.MetricMatrix
 
 /-!
 # The metric of the forward and backward basis vectors

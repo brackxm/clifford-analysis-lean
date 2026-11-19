@@ -163,13 +163,13 @@ theorem integral_sliceSeries_planeWave (hn : n ≠ 0) (t₀ : ℝ) {R : ℝ}
     have hG : Integrable (fun ω => 𝔈 (W ω ^ k)) (sphereMeasure n) := by
       refine integrable_sphereMeasure_of_continuous ?_
       simpa [W] using continuous_planeWave_pow_mul u p.2 1 k
-    have hR' := (cliffordCoordinateMulRight (n := n) (c k)).integral_comp_comm hG
-    have hFR : ∀ ω, F k ω = cliffordCoordinateMulRight (c k) (𝔈 (W ω ^ k)) := fun ω => by
-      rw [cliffordCoordinateMulRight_apply, LinearEquiv.symm_apply_apply]
+    have hR' := (cliffordCoordMulRight (n := n) (c k)).integral_comp_comm hG
+    have hFR : ∀ ω, F k ω = cliffordCoordMulRight (c k) (𝔈 (W ω ^ k)) := fun ω => by
+      rw [cliffordCoordMulRight_eq, LinearEquiv.symm_apply_apply]
     simp only [hFR]
     rw [hR']
     simp only [W] at h ⊢
-    rw [h, map_smul, cliffordCoordinateMulRight_apply, LinearEquiv.symm_apply_apply,
+    rw [h, map_smul, cliffordCoordMulRight_eq, LinearEquiv.symm_apply_apply,
         generalizedCKTerm]
   calc ∫ ω, 𝔈 (sliceSeries t₀ c (planeWavePoint p ω)) ∂sphereMeasure n
       = ∫ ω, ∑' k, F k ω ∂sphereMeasure n := by
@@ -225,7 +225,7 @@ theorem smul_generalizedCKAnalytic_eq_integral_tsum_iteratedDeriv (hn : n ≠ 0)
   have hy0 : |y| < R := lt_of_le_of_lt (le_add_of_nonneg_right (euclideanNorm_nonneg _)) hp
   have hy : (‖y‖₊ : ENNReal) < r := by
     refine lt_of_le_of_lt ?_ hRr
-    rw [← ENNReal.ofReal_coe_nnreal, coe_nnnorm, Real.norm_eq_abs]
+    rw [← ENNReal.ofReal_coe_nnreal, coe_nnNorm, Real.norm_eq_abs]
     exact ENNReal.ofReal_le_ofReal hy0.le
   have hP' := hP.changeOrigin hy
   rw [show t₀ + y = p.1 by ring] at hP'
@@ -233,7 +233,7 @@ theorem smul_generalizedCKAnalytic_eq_integral_tsum_iteratedDeriv (hn : n ≠ 0)
   have hR' : 0 < R' := by simp only [R']; linarith
   have hR'r : ENNReal.ofReal R' ≤ r - ‖y‖₊ := by
     rw [ENNReal.le_sub_iff_add_le_right ENNReal.coe_ne_top hy.le, ← ENNReal.ofReal_coe_nnreal,
-      coe_nnnorm, Real.norm_eq_abs, ← ENNReal.ofReal_add hR'.le (abs_nonneg _),
+      coe_nnNorm, Real.norm_eq_abs, ← ENNReal.ofReal_add hR'.le (abs_nonneg _),
       show R' + |y| = R by simp only [R']; ring]
     exact hRr.le
   obtain ⟨hc, hfc⟩ := powSeries_of_hasFPowerSeriesOnBall hP' hR' hR'r

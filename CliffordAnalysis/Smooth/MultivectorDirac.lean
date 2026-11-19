@@ -747,14 +747,14 @@ theorem coe_sum_apply {ι : Type*} (s : Finset ι) (G : ι → multivectorOnZero
 theorem multivectorCalculus_d_apply {x : EuclideanPoint m} (hx : x ∈ Ω) :
     (⇑ᵥ ((multivectorCalculus hΩ).d F)) x = smoothDiracOuter (⇑ᵥ F) x := by
   simp only [FormCalculus.d, multivectorCalculus_W, multivectorCalculus_D, LinearMap.sum_apply,
-    coe_sum_apply, Module.End.mul_apply, mvWedge, mvPointwise_apply, mvPartial_apply_of_mem hΩ _ _ hx]
+    coe_sum_apply, mul_apply_eq_comp, mvWedge, mvPointwise_apply, mvPartial_apply_of_mem hΩ _ _ hx]
   rfl
 
 /-- **`d*` is `∂^−`**: `∂^−F = ∑ⱼ eⱼ · ∂ⱼF` on `Ω`. -/
 theorem multivectorCalculus_dStar_apply {x : EuclideanPoint m} (hx : x ∈ Ω) :
     (⇑ᵥ ((multivectorCalculus hΩ).dStar F)) x = smoothDiracInner (⇑ᵥ F) x := by
   simp only [FormCalculus.dStar, multivectorCalculus_C, multivectorCalculus_D, LinearMap.neg_apply,
-    LinearMap.sum_apply, coe_sum_apply, Module.End.mul_apply, mvInner, mvPointwise_apply,
+    LinearMap.sum_apply, coe_sum_apply, mul_apply_eq_comp, mvInner, mvPointwise_apply,
     mvPartial_apply_of_mem hΩ _ _ hx, Finset.sum_neg_distrib,
     neg_neg]
   rfl
@@ -777,7 +777,7 @@ theorem multivectorCalculus_hodgeDiracTilde_apply {x : EuclideanPoint m} (hx : x
 theorem multivectorCalculus_eulerContract_apply (x : EuclideanPoint m) :
     (⇑ᵥ ((multivectorCalculus hΩ).eulerContract F)) x = -vectorInner x ((⇑ᵥ F) x) := by
   simp only [FormCalculus.eulerContract, multivectorCalculus_C, multivectorCalculus_X,
-    LinearMap.sum_apply, coe_sum_apply, Module.End.mul_apply, LinearMap.neg_apply,
+    LinearMap.sum_apply, coe_sum_apply, mul_apply_eq_comp, LinearMap.neg_apply,
     map_neg, Submodule.coe_neg, Pi.neg_apply, mvCoordMul_apply, mvInner, mvPointwise_apply,
     Finset.sum_neg_distrib, vectorInner_eq_sum x]
   rfl
@@ -787,14 +787,14 @@ theorem multivectorCalculus_eulerInflate_apply (x : EuclideanPoint m) :
     (⇑ᵥ ((multivectorCalculus hΩ).eulerInflate F)) x = -vectorOuter x ((⇑ᵥ F) x) := by
   simp only [FormCalculus.eulerInflate, multivectorCalculus_W, multivectorCalculus_X,
     LinearMap.neg_apply, LinearMap.sum_apply, Submodule.coe_neg, Pi.neg_apply, coe_sum_apply,
-    Module.End.mul_apply, mvCoordMul_apply, mvWedge, mvPointwise_apply, vectorOuter_eq_sum x]
+    mul_apply_eq_comp, mvCoordMul_apply, mvWedge, mvPointwise_apply, vectorOuter_eq_sum x]
   rfl
 
 /-- **The Euler operator** is `E = ∑ⱼ xⱼ ∂ⱼ` on `Ω`. -/
 theorem multivectorCalculus_euler_apply {x : EuclideanPoint m} (hx : x ∈ Ω) :
     (⇑ᵥ ((multivectorCalculus hΩ).euler F)) x = smoothEuler (⇑ᵥ F) x := by
   simp only [WeylSystem.euler, multivectorCalculus_X, multivectorCalculus_D, LinearMap.sum_apply,
-    coe_sum_apply, Module.End.mul_apply, mvCoordMul_apply, mvPartial_apply_of_mem hΩ _ _ hx]
+    coe_sum_apply, mul_apply_eq_comp, mvCoordMul_apply, mvPartial_apply_of_mem hΩ _ _ hx]
   rfl
 
 /-- **`d⌋` is `∂^+⌋ = ∑ⱼ (eⱼ ∧)(−eⱼ ·)`**. -/
@@ -802,7 +802,7 @@ theorem multivectorCalculus_degreeOp_apply (x : EuclideanPoint m) :
     (⇑ᵥ ((multivectorCalculus hΩ).degreeOp F)) x =
       ∑ j, vectorOuter (standardBasisVector j) (-vectorInner (standardBasisVector j) ((⇑ᵥ F) x)) := by
   simp only [FormCalculus.degreeOp, multivectorCalculus_W, multivectorCalculus_C, LinearMap.sum_apply,
-    coe_sum_apply, Module.End.mul_apply, LinearMap.neg_apply, map_neg, Submodule.coe_neg,
+    coe_sum_apply, mul_apply_eq_comp, LinearMap.neg_apply, map_neg, Submodule.coe_neg,
     Pi.neg_apply, mvWedge, mvInner, mvPointwise_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [show -vectorInner (standardBasisVector j) ((⇑ᵥ F) x) =
@@ -815,7 +815,7 @@ theorem multivectorCalculus_codegreeOp_apply (x : EuclideanPoint m) :
     (⇑ᵥ ((multivectorCalculus hΩ).codegreeOp F)) x =
       ∑ j, vectorInner (standardBasisVector j) (-vectorOuter (standardBasisVector j) ((⇑ᵥ F) x)) := by
   simp only [FormCalculus.codegreeOp, multivectorCalculus_W, multivectorCalculus_C,
-    LinearMap.sum_apply, coe_sum_apply, Module.End.mul_apply, LinearMap.neg_apply,
+    LinearMap.sum_apply, coe_sum_apply, mul_apply_eq_comp, LinearMap.neg_apply,
     Submodule.coe_neg, Pi.neg_apply, mvWedge, mvInner, mvPointwise_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [show -vectorOuter (standardBasisVector j) ((⇑ᵥ F) x) =
@@ -828,7 +828,7 @@ theorem multivectorCalculus_laplacian_apply {x : EuclideanPoint m} (hx : x ∈ �
     (⇑ᵥ ((multivectorCalculus hΩ).laplacian F)) x = smoothLaplacian (⇑ᵥ F) x := by
   have h := congrArg (fun T : Module.End ℝ (multivectorOnZero Ω) => (⇑ᵥ (T F)) x)
     (multivectorCalculus hΩ).hodgeDirac_mul_self.2
-  simp only [Module.End.mul_apply, LinearMap.neg_apply, Submodule.coe_neg, Pi.neg_apply] at h
+  simp only [mul_apply_eq_comp, LinearMap.neg_apply, Submodule.coe_neg, Pi.neg_apply] at h
   rw [multivectorCalculus_hodgeDirac_apply hΩ _ hx] at h
   have hloc : (⇑ᵥ ((multivectorCalculus hΩ).hodgeDirac F)) =ᶠ[𝓝 x] smoothDirac (⇑ᵥ F) :=
     Filter.eventually_of_mem (hΩ.mem_nhds hx) fun y hy => multivectorCalculus_hodgeDirac_apply hΩ F hy
@@ -1084,7 +1084,7 @@ theorem mvRightTilde_apply_of_mem (hΩ : IsOpen Ω) (F : multivectorOnZero Ω) {
       smoothRightDiracOuter (F : EuclideanPoint m → EuclideanCliffordAlgebra m) x -
         smoothRightDiracInner (F : EuclideanPoint m → EuclideanCliffordAlgebra m) x := by
   simp only [mvRightTilde, LinearMap.sum_apply, Submodule.coe_sum, Finset.sum_apply,
-    Module.End.mul_apply, mvPointwise_apply, mvPartial_apply_of_mem hΩ _ _ hx, smoothRightDiracOuter,
+    mul_apply_eq_comp, mvPointwise_apply, mvPartial_apply_of_mem hΩ _ _ hx, smoothRightDiracOuter,
     smoothRightDiracInner, ← Finset.sum_sub_distrib]
   rfl
 
@@ -1093,7 +1093,7 @@ theorem mvRightDirac_apply_of_mem (hΩ : IsOpen Ω) (F : multivectorOnZero Ω) {
     ((mvRightDirac Ω hΩ F : multivectorOnZero Ω) : EuclideanPoint m → EuclideanCliffordAlgebra m) x =
       smoothRightDirac (F : EuclideanPoint m → EuclideanCliffordAlgebra m) x := by
   simp only [mvRightDirac, LinearMap.sum_apply, Submodule.coe_sum, Finset.sum_apply,
-    Module.End.mul_apply, mvPointwise_apply, mvPartial_apply_of_mem hΩ _ _ hx, smoothRightDirac,
+    mul_apply_eq_comp, mvPointwise_apply, mvPartial_apply_of_mem hΩ _ _ hx, smoothRightDirac,
     LinearMap.mulRight_apply]
 
 /-- `F_r∂̃ = (−1)^r ∂F_r`. -/
@@ -1371,7 +1371,7 @@ theorem mvPartial_mul_mvPointwise (hΩ : IsOpen Ω) (j : Fin m)
     (L : EuclideanCliffordAlgebra m →ₗ[ℝ] EuclideanCliffordAlgebra m) :
     mvPartial Ω hΩ j * mvPointwise L = mvPointwise L * mvPartial Ω hΩ j := by
   refine LinearMap.ext fun F => multivectorOnZero_ext fun x hx => ?_
-  simp only [Module.End.mul_apply, mvPartial_apply_of_mem hΩ _ _ hx, mvPointwise_apply]
+  simp only [mul_apply_eq_comp, mvPartial_apply_of_mem hΩ _ _ hx, mvPointwise_apply]
   exact smoothPartial_comp_linearMap_apply j L
     (((MultivectorOnZero.smooth F).cliffordContDiffOn 1).differentiableAt hΩ hx)
 
@@ -1609,7 +1609,7 @@ theorem neg_laplacian_eq_involute {r : ℕ} {F : 𝔼} (hF : IsMultivectorGrade 
       (multivectorCalculus hΩ).hodgeDirac (mvRightTilde Ω hΩ (mvInvolute Ω F)) =
         ((-1 : ℝ) ^ r) • (multivectorCalculus hΩ).hodgeDirac (mvRightTilde Ω hΩ F) := by
   refine ⟨?_, by rw [← (hodgeDirac_eq_mvRightTilde_mvInvolute hΩ hF).1], ?_⟩
-  · rw [← Module.End.mul_apply, (multivectorCalculus hΩ).hodgeDirac_mul_self.2, LinearMap.neg_apply]
+  · rw [← mul_apply_eq_comp, (multivectorCalculus hΩ).hodgeDirac_mul_self.2, LinearMap.neg_apply]
   · rw [mvInvolute_of_grade hF, map_smul, map_smul]
 
 /-- **`ΔF_r = ∂̃∂̃F_r = ∂̃(F_r^*∂) = (−1)^r ∂̃(F_r∂)`**. -/
@@ -1621,7 +1621,7 @@ theorem laplacian_eq_involute {r : ℕ} {F : 𝔼} (hF : IsMultivectorGrade r F)
       (multivectorCalculus hΩ).hodgeDiracTilde (mvRightDirac Ω hΩ (mvInvolute Ω F)) =
         ((-1 : ℝ) ^ r) • (multivectorCalculus hΩ).hodgeDiracTilde (mvRightDirac Ω hΩ F) := by
   refine ⟨?_, by rw [← (hodgeDirac_eq_mvRightTilde_mvInvolute hΩ hF).2], ?_⟩
-  · rw [← Module.End.mul_apply, (multivectorCalculus hΩ).hodgeDiracTilde_mul_self.2]
+  · rw [← mul_apply_eq_comp, (multivectorCalculus hΩ).hodgeDiracTilde_mul_self.2]
   · rw [mvInvolute_of_grade hF, map_smul, map_smul]
 
 /-- **`Δ̃F_r = ∂∂̃F_r = ∂(F_r^*∂) = (−1)^r ∂(F_r∂)`**. -/
@@ -1633,7 +1633,7 @@ theorem modLaplacian_eq_involute {r : ℕ} {F : 𝔼} (hF : IsMultivectorGrade r
       (multivectorCalculus hΩ).hodgeDirac (mvRightDirac Ω hΩ (mvInvolute Ω F)) =
         ((-1 : ℝ) ^ r) • (multivectorCalculus hΩ).hodgeDirac (mvRightDirac Ω hΩ F) := by
   refine ⟨?_, by rw [← (hodgeDirac_eq_mvRightTilde_mvInvolute hΩ hF).2], ?_⟩
-  · rw [← Module.End.mul_apply, (multivectorCalculus hΩ).hodgeDirac_mul_hodgeDiracTilde]
+  · rw [← mul_apply_eq_comp, (multivectorCalculus hΩ).hodgeDirac_mul_hodgeDiracTilde]
   · rw [mvInvolute_of_grade hF, map_smul, map_smul]
 
 /-- **`−Δ̃F_r = ∂̃∂F_r = ∂̃(F_r^*∂̃) = (−1)^r ∂̃(F_r∂̃)`**. -/
@@ -1645,7 +1645,7 @@ theorem neg_modLaplacian_eq_involute {r : ℕ} {F : 𝔼} (hF : IsMultivectorGra
       (multivectorCalculus hΩ).hodgeDiracTilde (mvRightTilde Ω hΩ (mvInvolute Ω F)) =
         ((-1 : ℝ) ^ r) • (multivectorCalculus hΩ).hodgeDiracTilde (mvRightTilde Ω hΩ F) := by
   refine ⟨?_, by rw [← (hodgeDirac_eq_mvRightTilde_mvInvolute hΩ hF).1], ?_⟩
-  · rw [← Module.End.mul_apply, (multivectorCalculus hΩ).hodgeDiracTilde_mul_hodgeDirac,
+  · rw [← mul_apply_eq_comp, (multivectorCalculus hΩ).hodgeDiracTilde_mul_hodgeDirac,
       LinearMap.neg_apply]
   · rw [mvInvolute_of_grade hF, map_smul, map_smul]
 
@@ -1849,10 +1849,10 @@ theorem mvPartial_mul_mvMulPseudoscalar (hΩ : IsOpen Ω) (j : Fin (k + 1)) :
     mvPartial Ω hΩ j * mvMulPseudoscalar Ω = mvMulPseudoscalar Ω * mvPartial Ω hΩ j := by
   refine LinearMap.ext fun F => Subtype.ext (funext fun x => ?_)
   by_cases hx : x ∈ Ω
-  · simp only [Module.End.mul_apply, mvPartial_apply_of_mem hΩ _ _ hx, mvMulPseudoscalar_apply]
+  · simp only [mul_apply_eq_comp, mvPartial_apply_of_mem hΩ _ _ hx, mvMulPseudoscalar_apply]
     exact smoothPartial_comp_linearMap_apply j (LinearMap.mulRight ℝ (pseudoscalar k))
       (((MultivectorOnZero.smooth F).cliffordContDiffOn 1).differentiableAt hΩ hx)
-  · simp only [Module.End.mul_apply, mvPartial_apply_of_notMem hΩ _ _ hx, mvMulPseudoscalar_apply,
+  · simp only [mul_apply_eq_comp, mvPartial_apply_of_notMem hΩ _ _ hx, mvMulPseudoscalar_apply,
       zero_mul]
 
 /-- **`∂^+(F e_M) = (∂^−F) e_M`** [BDS05, proof of Lemma 5.6, p. 24]. -/
@@ -1868,8 +1868,8 @@ theorem d_mvMulPseudoscalar (hΩ : IsOpen Ω) (F : multivectorOnZero Ω) :
   have h2 : (multivectorCalculus hΩ).dStar = ∑ j, mvInner Ω j * mvPartial Ω hΩ j := by
     refine LinearMap.ext fun G => ?_
     simp only [FormCalculus.dStar, multivectorCalculus_C, multivectorCalculus_D, LinearMap.neg_apply,
-      LinearMap.sum_apply, Module.End.mul_apply, neg_neg, Finset.sum_neg_distrib]
-  rw [← Module.End.mul_apply, h, h2]
+      LinearMap.sum_apply, mul_apply_eq_comp, neg_neg, Finset.sum_neg_distrib]
+  rw [← mul_apply_eq_comp, h, h2]
   rfl
 
 /-- **`∂^−(F e_M) = (∂^+F) e_M`** [BDS05, proof of Lemma 5.6, p. 24]. -/
@@ -1879,14 +1879,14 @@ theorem dStar_mvMulPseudoscalar (hΩ : IsOpen Ω) (F : multivectorOnZero Ω) :
   have h2 : (multivectorCalculus hΩ).dStar = ∑ j, mvInner Ω j * mvPartial Ω hΩ j := by
     refine LinearMap.ext fun G => ?_
     simp only [FormCalculus.dStar, multivectorCalculus_C, multivectorCalculus_D, LinearMap.neg_apply,
-      LinearMap.sum_apply, Module.End.mul_apply, neg_neg, Finset.sum_neg_distrib]
+      LinearMap.sum_apply, mul_apply_eq_comp, neg_neg, Finset.sum_neg_distrib]
   have h : (∑ j, mvInner Ω j * mvPartial Ω hΩ j) * mvMulPseudoscalar Ω =
       mvMulPseudoscalar Ω * (multivectorCalculus hΩ).d := by
     simp only [FormCalculus.d, multivectorCalculus_W, multivectorCalculus_D, Finset.sum_mul,
       Finset.mul_sum, mul_assoc, mvPartial_mul_mvMulPseudoscalar hΩ]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [← mul_assoc, mvInner_mul_mvMulPseudoscalar, mul_assoc]
-  rw [h2, ← Module.End.mul_apply, h]
+  rw [h2, ← mul_apply_eq_comp, h]
   rfl
 
 end Pseudoscalar

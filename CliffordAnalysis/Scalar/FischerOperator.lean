@@ -117,7 +117,7 @@ theorem coeff_pderiv_pow
       have h : ((β a).factorial : ℝ) ≠ 0 := by positivity
       simp [div_self h]
   | succ b ih =>
-      rw [pow_succ', Module.End.mul_apply, pderivEnd_apply, MvPolynomial.coeff_pderiv, ih,
+      rw [pow_succ', mul_apply_eq_comp, pderivEnd_apply, MvPolynomial.coeff_pderiv, ih,
         add_assoc, ← Finsupp.single_add, add_comm 1 b]
       have h1 : (β + Finsupp.single a 1 : Fin n →₀ ℕ) a = β a + 1 := by simp
       rw [h1]
@@ -138,14 +138,14 @@ theorem coeff_derivationPow
       derivationWeight β γ * q.coeff (β + γ) := by
   induction γ using Finsupp.induction generalizing β with
   | zero =>
-      rw [Finsupp.prod_zero_index, Subalgebra.coe_one, Module.End.one_apply, add_zero,
+      rw [Finsupp.prod_zero_index, Subalgebra.coe_one, one_apply_eq_self, add_zero,
         derivationWeight]
       simp only [Finsupp.coe_zero, Pi.zero_apply, add_zero]
       rw [Finset.prod_eq_one fun i _ => div_self (by positivity), one_mul]
   | single_add a b f haf hb ih =>
       rw [Finsupp.prod_add_index' (fun _ => pow_zero _) (fun _ _ _ => pow_add _ _ _),
         Finsupp.prod_single_index (h := fun i k => derivationGenerator n i ^ k) (pow_zero _),
-        Subalgebra.coe_mul, Module.End.mul_apply, Subalgebra.coe_pow]
+        Subalgebra.coe_mul, mul_apply_eq_comp, Subalgebra.coe_pow]
       show ((pderivEnd n a ^ b) _).coeff β = _
       rw [coeff_pderiv_pow, ih, ← add_assoc, ← mul_assoc]
       congr 1
@@ -172,8 +172,8 @@ theorem coeff_zero_fischerOperator {n : ℕ} (p q : MvPolynomial (Fin n) ℝ) :
   rw [map_sum, AddSubmonoidClass.coe_finsetSum, LinearMap.sum_apply, MvPolynomial.coeff_sum]
   refine Finset.sum_congr rfl fun α _ => ?_
   rw [MvPolynomial.aeval_monomial, Algebra.algebraMap_eq_smul_one, Subalgebra.coe_mul,
-    Subalgebra.coe_smul, Subalgebra.coe_one, Module.End.mul_apply, LinearMap.smul_apply,
-    Module.End.one_apply, MvPolynomial.coeff_smul, coeff_derivationPow, zero_add,
+    Subalgebra.coe_smul, Subalgebra.coe_one, mul_apply_eq_comp, LinearMap.smul_apply,
+    one_apply_eq_self, MvPolynomial.coeff_smul, coeff_derivationPow, zero_add,
     derivationWeight_zero_left, smul_eq_mul]
   ring
 

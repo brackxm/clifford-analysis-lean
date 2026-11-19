@@ -295,15 +295,15 @@ keywords:
   - mathlib
   - formalized mathematics
   - interactive theorem proving
-version: 0.2.2
-date-released: 2026-11-17
+version: 0.3.0
+date-released: 2026-11-19
 doi: "10.5281/zenodo.22814355"
 license: Apache-2.0
 references:
   - type: software
     title: "Lean 4"
-    version: "4.35.0"
-    notes: "Toolchain pinned by lean-toolchain as leanprover/lean4:v4.35.0."
+    version: "4.36.0"
+    notes: "Toolchain pinned by lean-toolchain as leanprover/lean4:v4.36.0."
     repository-code: "https://github.com/leanprover/lean4"
     authors:
       - name: "The Lean Focused Research Organization and contributors"
@@ -311,7 +311,7 @@ references:
     title: "mathlib4"
     notes: >-
       Pinned by lake-manifest.json and lakefile.lean at revision
-      56a005855ea17e0b0958f73ec801ae140b0a1679 (the v4.35.0 tag). This library builds against that
+      fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (the v4.36.0 tag). This library builds against that
       revision only; the audit's mathlib citations are to it.
     repository-code: "https://github.com/leanprover-community/mathlib4"
     authors:

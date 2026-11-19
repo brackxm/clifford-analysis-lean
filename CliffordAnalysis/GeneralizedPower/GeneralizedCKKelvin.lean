@@ -5,14 +5,14 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.CKInversion
+public import CliffordAnalysis.GeneralizedPower.CKInversion
 public import CliffordAnalysis.GeneralizedPower.FueterSceNegativePower
 
 /-!
 # The Kelvin inversion of a generalized CK extension
 
 [DDG23, Lemma 4.5, p. 11]. The Kelvin inversion `I f(x) = x̄/|x|^{n+1} f(x̄/|x|²)`
-(`FunctionTheory/CKInversion.lean`) keeps the axial form: for `f = a(x₀, |x|²) + x b(x₀, |x|²)`,
+(`GeneralizedPower/CKInversion.lean`) keeps the axial form: for `f = a(x₀, |x|²) + x b(x₀, |x|²)`,
 
 `I f = a'(x₀, |x|²) + x b'(x₀, |x|²)`, `a' = ρ^{−(n+1)/2}(t a∘ψ − s b∘ψ/ρ)`,
 `b' = −ρ^{−(n+1)/2}(a∘ψ + t b∘ψ/ρ)`, `ψ(t, s) = (t/ρ, s/ρ²)`, `ρ = t² + s`
@@ -67,7 +67,7 @@ def kelvinB (n : ℕ) (a b : ℝ × ℝ → ℝ) (q : ℝ × ℝ) : ℝ :=
 theorem ckInversionMap_fst_sqNorm (p : ℝ × EuclideanPoint n) :
     ((ckInversionMap p).1, euclideanNormSq (ckInversionMap p).2) =
       kelvinPsi (p.1, euclideanNormSq p.2) := by
-  simp only [ckInversionMap, ckConjMap, kelvinPsi, ckSqNorm, Prod.smul_fst, Prod.smul_snd,
+  simp only [ckInversionMap, ckConjMap, kelvinPsi, ckNormSq, Prod.smul_fst, Prod.smul_snd,
     ContinuousLinearMap.prod_apply, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd',
     neg_apply, smul_eq_mul]
   congr 1
@@ -80,10 +80,10 @@ theorem ckCauchyKernel_mul_smoothAxial_ckInversionMap (a b : ℝ × ℝ → ℝ)
     ckCauchyKernel n p * smoothAxial n a b (ckInversionMap p) =
       smoothAxial n (kelvinA n a b) (kelvinB n a b) p := by
   have hpsi := ckInversionMap_fst_sqNorm p
-  have h2 : (ckInversionMap p).2 = -((ckSqNorm p)⁻¹ • p.2) := by
+  have h2 : (ckInversionMap p).2 = -((ckNormSq p)⁻¹ • p.2) := by
     simp [ckInversionMap, ckConjMap]
   rw [ckCauchyKernel_eq_smul_conj, smoothAxial, hpsi, h2, map_neg, map_smul]
-  simp only [smoothAxial, kelvinA, kelvinB, ckParavectorConj, ckSqNorm,
+  simp only [smoothAxial, kelvinA, kelvinB, ckParavectorConj, ckNormSq,
     Algebra.algebraMap_eq_smul_one]
   set ρ := p.1 ^ 2 + euclideanNormSq p.2
   set X := ιₙ p.2
@@ -124,7 +124,7 @@ theorem ckCauchyKernel_axis_eq (t : ℝ) :
 
 theorem ckInversionMap_axis {t : ℝ} (ht : t ≠ 0) :
     ckInversionMap ((t, 0) : ℝ × EuclideanPoint n) = (t⁻¹, 0) := by
-  simp only [ckInversionMap, ckConjMap, ckSqNorm, ContinuousLinearMap.prod_apply,
+  simp only [ckInversionMap, ckConjMap, ckNormSq, ContinuousLinearMap.prod_apply,
     ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd', neg_apply, neg_zero, Prod.smul_mk,
     smul_zero, smul_eq_mul]
   simp [euclideanNormSq]
@@ -381,8 +381,8 @@ theorem smoothCKMonogenicOnNhd_smoothAxial_kelvin {a b : ℝ × ℝ → ℝ} {V 
 theorem ckInversion_smoothAxialMul {k : ℕ} {Q : EuclideanPoint n → EuclideanCliffordAlgebra n}
     (hhom : ∀ (r : ℝ) x, Q (r • x) = r ^ k • Q x) (a b : ℝ × ℝ → ℝ) (p : ℝ × EuclideanPoint n) :
     ckInversion (smoothAxialMul n a b Q) p =
-      ((-1) ^ k * ((ckSqNorm p)⁻¹) ^ k) • smoothAxialMul n (kelvinA n a b) (kelvinB n a b) Q p := by
-  have h2 : (ckInversionMap p).2 = ((-1 : ℝ) * (ckSqNorm p)⁻¹) • p.2 := by
+      ((-1) ^ k * ((ckNormSq p)⁻¹) ^ k) • smoothAxialMul n (kelvinA n a b) (kelvinB n a b) Q p := by
+  have h2 : (ckInversionMap p).2 = ((-1 : ℝ) * (ckNormSq p)⁻¹) • p.2 := by
     simp [ckInversionMap, ckConjMap, mul_comm]
   simp only [ckInversion, smoothAxialMul]
   rw [h2, hhom, mul_pow, ← mul_assoc, ← ckCauchyKernel_mul_smoothAxial_ckInversionMap,

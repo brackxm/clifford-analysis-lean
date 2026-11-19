@@ -68,14 +68,8 @@ theorem polyScalarMul_tmul (q : MvPolynomial (Fin n) ℝ) (a : EuclideanClifford
     polyScalarMul q (CliffordPolynomial.tmul a p) = CliffordPolynomial.tmul a (q * p) :=
   rfl
 
-/-- Right multiplication by a constant `c`. -/
-def polyMulRight (c : EuclideanCliffordAlgebra n) : CliffordPolynomial n →ₗ[ℝ] CliffordPolynomial n :=
-  TensorProduct.map (LinearMap.mulRight ℝ c) LinearMap.id
-
-@[simp]
-theorem polyMulRight_tmul (c a : EuclideanCliffordAlgebra n) (p : MvPolynomial (Fin n) ℝ) :
-    polyMulRight c (CliffordPolynomial.tmul a p) = CliffordPolynomial.tmul (a * c) p :=
-  rfl
+@[deprecated (since := "2026-11-18")] alias polyMulRight := polynomialRightMul
+@[deprecated (since := "2026-11-18")] alias polyMulRight_tmul := polynomialRightMul_tmul
 
 /-- Induction on Clifford polynomials through the pure tensors `CliffordPolynomial.tmul a p`. -/
 @[elab_as_elim]
@@ -94,13 +88,8 @@ theorem cliffordPolynomialRealize_polyScalarMul (q : MvPolynomial (Fin n) ℝ) (
         MvPolynomial.eval_mul, mul_smul]
   | add F G hF hG => simp only [map_add, Pi.add_apply, hF, hG, smul_add]
 
-theorem cliffordPolynomialRealize_polyMulRight (c : EuclideanCliffordAlgebra n) (F : CliffordPolynomial n)
-    (x : EuclideanPoint n) :
-    cliffordPolynomialRealize n (polyMulRight c F) x = cliffordPolynomialRealize n F x * c := by
-  induction F using tmul_induction with
-  | tmul a p =>
-      rw [polyMulRight_tmul, cliffordPolynomialRealize_tmul, cliffordPolynomialRealize_tmul, smul_mul_assoc]
-  | add F G hF hG => simp only [map_add, Pi.add_apply, hF, hG, add_mul]
+@[deprecated (since := "2026-11-18")] alias cliffordPolynomialRealize_polyMulRight :=
+  cliffordPolynomialRealize_polynomialRightMul
 
 theorem polyScalarMul_zero_left (F : CliffordPolynomial n) : polyScalarMul 0 F = 0 := by
   induction F using tmul_induction with
@@ -114,10 +103,7 @@ theorem polyScalarMul_neg_left (q : MvPolynomial (Fin n) ℝ) (F : CliffordPolyn
       simp only [polyScalarMul_tmul, CliffordPolynomial.tmul, neg_mul, TensorProduct.tmul_neg]
   | add F G hF hG => rw [map_add, map_add, hF, hG, neg_add]
 
-theorem polyMulRight_zero (F : CliffordPolynomial n) : polyMulRight 0 F = 0 := by
-  induction F using tmul_induction with
-  | tmul a p => rw [polyMulRight_tmul, mul_zero, CliffordPolynomial.zero_tmul]
-  | add F G hF hG => rw [map_add, hF, hG, add_zero]
+@[deprecated (since := "2026-11-18")] alias polyMulRight_zero := polynomialRightMul_zero_left
 
 /-- **Leibniz' rule** `∂ᵢ(q F) = (∂ᵢ q) F + q ∂ᵢ F`. -/
 theorem polynomialPartialDerivative_polyScalarMul (i : Fin n) (q : MvPolynomial (Fin n) ℝ)
@@ -140,39 +126,45 @@ theorem polynomialCoordinateMultiplication_polyScalarMul (i : Fin n) (q : MvPoly
       simp only [polyScalarMul_tmul, polynomialCoordinateMultiplication_tmul, mul_left_comm]
   | add F G hF hG => rw [map_add, map_add, hF, hG, map_add, map_add]
 
+@[deprecated "use `← polynomialRightMul_polynomialPartialDerivative`" (since := "2026-11-18")]
 theorem polynomialPartialDerivative_polyMulRight (i : Fin n) (c : EuclideanCliffordAlgebra n)
     (F : CliffordPolynomial n) :
-    polynomialPartialDerivative i (polyMulRight c F) = polyMulRight c (polynomialPartialDerivative i F) := by
-  induction F using tmul_induction with
-  | tmul a p => simp only [polyMulRight_tmul, polynomialPartialDerivative_tmul]
-  | add F G hF hG => rw [map_add, map_add, hF, hG, map_add, map_add]
+    polynomialPartialDerivative i (polynomialRightMul c F) =
+      polynomialRightMul c (polynomialPartialDerivative i F) :=
+  (polynomialRightMul_polynomialPartialDerivative i c F).symm
 
+@[deprecated "use `← polynomialRightMul_polynomialCoordinateMultiplication`" (since := "2026-11-18")]
 theorem polynomialCoordinateMultiplication_polyMulRight (i : Fin n) (c : EuclideanCliffordAlgebra n)
     (F : CliffordPolynomial n) :
-    polynomialCoordinateMultiplication i (polyMulRight c F) =
-      polyMulRight c (polynomialCoordinateMultiplication i F) := by
-  induction F using tmul_induction with
-  | tmul a p => simp only [polyMulRight_tmul, polynomialCoordinateMultiplication_tmul]
-  | add F G hF hG => rw [map_add, map_add, hF, hG, map_add, map_add]
+    polynomialCoordinateMultiplication i (polynomialRightMul c F) =
+      polynomialRightMul c (polynomialCoordinateMultiplication i F) :=
+  (polynomialRightMul_polynomialCoordinateMultiplication i c F).symm
 
-theorem polyMulRight_smul (c b : EuclideanCliffordAlgebra n) (F : CliffordPolynomial n) :
-    polyMulRight c (b • F) = b • polyMulRight c F := by
-  induction F using tmul_induction with
-  | tmul a p =>
-      simp [polyMulRight, CliffordPolynomial.tmul, TensorProduct.smul_tmul', mul_assoc]
-  | add F G hF hG => rw [smul_add, map_add, map_add, hF, hG, smul_add]
+@[deprecated (since := "2026-11-18")] alias polyMulRight_smul := polynomialRightMul_smul
 
+theorem polynomialRightMul_blockDirac (S : Finset (Fin n)) (c : EuclideanCliffordAlgebra n)
+    (f : CliffordPolynomial n) :
+    polynomialRightMul c (blockDirac S f) = blockDirac S (polynomialRightMul c f) := by
+  simp only [blockDirac_apply, map_sum, polynomialRightMul_smul,
+    polynomialRightMul_polynomialPartialDerivative]
+
+theorem polynomialRightMul_blockEuler (S : Finset (Fin n)) (c : EuclideanCliffordAlgebra n)
+    (f : CliffordPolynomial n) :
+    polynomialRightMul c (blockEuler S f) = blockEuler S (polynomialRightMul c f) := by
+  simp only [blockEuler_apply, map_sum, polynomialRightMul_polynomialPartialDerivative,
+    polynomialRightMul_polynomialCoordinateMultiplication]
+
+@[deprecated "use `← polynomialRightMul_blockDirac`" (since := "2026-11-18")]
 theorem blockDirac_polyMulRight (U : Finset (Fin n)) (c : EuclideanCliffordAlgebra n)
-    (F : CliffordPolynomial n) : blockDirac U (polyMulRight c F) = polyMulRight c (blockDirac U F) := by
-  rw [blockDirac_apply, blockDirac_apply, map_sum]
-  exact Finset.sum_congr rfl fun i _ => by
-    rw [polynomialPartialDerivative_polyMulRight, polyMulRight_smul]
+    (F : CliffordPolynomial n) :
+    blockDirac U (polynomialRightMul c F) = polynomialRightMul c (blockDirac U F) :=
+  (polynomialRightMul_blockDirac U c F).symm
 
+@[deprecated "use `← polynomialRightMul_blockEuler`" (since := "2026-11-18")]
 theorem blockEuler_polyMulRight (U : Finset (Fin n)) (c : EuclideanCliffordAlgebra n)
-    (F : CliffordPolynomial n) : blockEuler U (polyMulRight c F) = polyMulRight c (blockEuler U F) := by
-  rw [blockEuler_apply, blockEuler_apply, map_sum]
-  exact Finset.sum_congr rfl fun i _ => by
-    rw [polynomialPartialDerivative_polyMulRight, polynomialCoordinateMultiplication_polyMulRight]
+    (F : CliffordPolynomial n) :
+    blockEuler U (polynomialRightMul c F) = polynomialRightMul c (blockEuler U F) :=
+  (polynomialRightMul_blockEuler U c F).symm
 
 /-- `∂_U (q F) = ∑_{i ∈ U} eᵢ (∂ᵢ q) F + q ∂_U F`. -/
 theorem blockDirac_polyScalarMul (U : Finset (Fin n)) (q : MvPolynomial (Fin n) ℝ)
@@ -279,8 +271,8 @@ theorem norm_realize_blockDirac_iterate_polyScalarMul_le (T : Finset (Fin n)) {�
   | succ l ih =>
     intro β c F hc hF
     rw [Function.iterate_succ_apply, blockDirac_polyScalarMul_of_partial_eq_zero _ hF,
-      ← Module.End.coe_pow, map_sum, map_sum, Finset.sum_apply, map_sum]
-    simp only [Module.End.coe_pow, MvPolynomial.pderiv_monomial]
+      ← FunLike.coe_pow_eq_iterate, map_sum, map_sum, Finset.sum_apply, map_sum]
+    simp only [FunLike.coe_pow_eq_iterate, MvPolynomial.pderiv_monomial]
     set A := (generatorMulConst n * T.card) ^ l * generatorMulConst n *
       (β.degree.descFactorial (l + 1) : ℝ) * c * ρ ^ (β.degree - (l + 1)) *
         ‖𝔈 (cliffordPolynomialRealize n F z)‖ with hA
@@ -474,7 +466,7 @@ theorem norm_realize_generalizedCKExtension_polyScalarMul_le {S T : Finset (Fin 
 def generalizedCKPowerTerm (S T : Finset (Fin n)) (k : ℕ) (P : CliffordPolynomial n)
     (a : (Fin n →₀ ℕ) → EuclideanCliffordAlgebra n) (α : Fin n →₀ ℕ) : CliffordPolynomial n :=
   generalizedCKExtension S T k α.degree (polyScalarMul (MvPolynomial.monomial α 1)
-      (polyMulRight (a α) P))
+      (polynomialRightMul (a α) P))
 
 /-- **The generalized CK extension of `P(x) A₀(y)`**, `A₀(y) = ∑_α y^α a_α`: `∑_α GCK(P y^α a_α)`,
 summed in coordinates. -/
@@ -489,16 +481,16 @@ theorem polynomialDirac_generalizedCKPowerTerm {S T : Finset (Fin n)} (hST : Dis
     {a : (Fin n →₀ ℕ) → EuclideanCliffordAlgebra n} (ha : ∀ α, a α ≠ 0 → ∀ s ∈ S, α s = 0)
     (α : Fin n →₀ ℕ) : polynomialDirac (generalizedCKPowerTerm S T k P a α) = 0 := by
   by_cases h0 : a α = 0
-  · simp [generalizedCKPowerTerm, h0, polyMulRight_zero, generalizedCKExtension,
+  · simp [generalizedCKPowerTerm, h0, polynomialRightMul_zero_left, generalizedCKExtension,
       polynomialDirac_zero]
   · have hα := ha α h0
     have hq : ∀ s ∈ S, MvPolynomial.pderiv s (MvPolynomial.monomial α (1 : ℝ)) = 0 :=
       fun s hs => pderiv_monomial_eq_zero (hα s hs) 1
-    have hPaT : ∀ t ∈ T, polynomialPartialDerivative t (polyMulRight (a α) P) = 0 := fun t ht => by
-      rw [polynomialPartialDerivative_polyMulRight, hPT t ht, map_zero]
+    have hPaT : ∀ t ∈ T, polynomialPartialDerivative t (polynomialRightMul (a α) P) = 0 := fun t ht => by
+      rw [← polynomialRightMul_polynomialPartialDerivative, hPT t ht, map_zero]
     refine polynomialDirac_generalizedCKExtension hST hcov hS ?_ ?_ ?_
-    · rw [blockDirac_polyScalarMul_of_pderiv_eq_zero hq, blockDirac_polyMulRight, hPD, map_zero, map_zero]
-    · rw [blockEuler_polyScalarMul_of_pderiv_eq_zero hq, blockEuler_polyMulRight, hPE, map_smul,
+    · rw [blockDirac_polyScalarMul_of_pderiv_eq_zero hq, ← polynomialRightMul_blockDirac, hPD, map_zero, map_zero]
+    · rw [blockEuler_polyScalarMul_of_pderiv_eq_zero hq, ← polynomialRightMul_blockEuler, hPE, map_smul,
         LinearMap.map_smul_of_tower]
     · exact blockDirac_iterate_polyScalarMul_eq_zero T (Nat.lt_succ_self _) 1 hPaT
 
@@ -509,11 +501,11 @@ theorem norm_realize_generalizedCKPowerTerm_le {S T : Finset (Fin n)} (hS : 1 �
     ‖𝔈 (cliffordPolynomialRealize n (generalizedCKPowerTerm S T k P a α) z)‖ ≤
       (generalizedCKRadiusConst n T * ‖z‖) ^ α.degree *
         (‖cliffordMulCoord n‖ * ‖𝔈 (cliffordPolynomialRealize n P z)‖ * ‖𝔈 (a α)‖) := by
-  have hPaT : ∀ t ∈ T, polynomialPartialDerivative t (polyMulRight (a α) P) = 0 := fun t ht => by
-    rw [polynomialPartialDerivative_polyMulRight, hPT t ht, map_zero]
+  have hPaT : ∀ t ∈ T, polynomialPartialDerivative t (polynomialRightMul (a α) P) = 0 := fun t ht => by
+    rw [← polynomialRightMul_polynomialPartialDerivative, hPT t ht, map_zero]
   refine (norm_realize_generalizedCKExtension_polyScalarMul_le hS k (norm_nonneg z)
     (fun i => (Real.norm_eq_abs (z i)).symm.le.trans (norm_le_pi_norm z i)) α hPaT).trans ?_
-  rw [cliffordPolynomialRealize_polyMulRight]
+  rw [cliffordPolynomialRealize_polynomialRightMul]
   have := one_le_generalizedCKRadiusConst (n := n) T
   exact mul_le_mul_of_nonneg_left (norm_euclideanCliffordCoordinateEquiv_mul_le _ _) (by positivity)
 

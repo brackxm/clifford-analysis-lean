@@ -108,7 +108,7 @@ theorem planeWaveIntegral_pow_add_two_mul (hn : 2 ≤ n) {k : ℕ} {M : Clifford
         ckRealize n (ckExtension (polynomialPositionPower (2 * s) M)) p := by
   set N := k + 2 * s
   have hα : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hks
-  have hrep := eqOn_planeWaveIntegral_cpow_generalizedPower hn hα hM
+  have hrep := eqOn_planeWaveIntegral_cpow_generalizedPower_of_pos hn hα hM
   have hfun : (fun z : ℂ => z ^ ((N : ℝ) : ℂ)) = fun z => z ^ N := by
     funext z; rw [ofReal_natCast, cpow_natCast]
   rw [hfun] at hrep
@@ -132,7 +132,7 @@ theorem planeWaveIntegral_pow_sphereMulWeight_add_two_mul (hn : 2 ≤ n) {k : �
         ckRealize n (ckExtension (polynomialPositionPower (2 * s + 1) M)) p := by
   set N := k + 2 * s + 1
   have hα : (0 : ℝ) < (N : ℝ) := by positivity
-  have hrep := eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower hn hα hM
+  have hrep := eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_pos hn hα hM
   have hfun : (fun z : ℂ => z ^ ((N : ℝ) : ℂ)) = fun z => z ^ N := by
     funext z; rw [ofReal_natCast, cpow_natCast]
   rw [hfun] at hrep
@@ -153,7 +153,7 @@ theorem planeWaveIntegral_pow_eq_zero_of_funkHecke (hn : 2 ≤ n) {k j : ℕ}
     (hlam : funkHeckeCoefficient n k (fun t => t ^ j) = 0) :
     planeWaveIntegral n (fun z => z ^ j) (sphereRestrictCoord n M) = 0 := by
   have hα : (0 : ℝ) < (j : ℝ) := by exact_mod_cast hj
-  have hrep := eqOn_planeWaveIntegral_cpow_generalizedPower hn hα hM
+  have hrep := eqOn_planeWaveIntegral_cpow_generalizedPower_of_pos hn hα hM
   have hfun : (fun z : ℂ => z ^ ((j : ℝ) : ℂ)) = fun z => z ^ j := by
     funext z; rw [ofReal_natCast, cpow_natCast]
   rw [hfun] at hrep
@@ -280,7 +280,7 @@ theorem planeWaveIntegral_pow_sphereMulWeight_eq_zero_of_funkHecke (hn : 2 ≤ n
     (hlam : funkHeckeCoefficient n (k + 1) (fun t => t ^ j) = 0) :
     planeWaveIntegral n (fun z => z ^ j) (sphereMulWeight (sphereRestrictCoord n M)) = 0 := by
   have hα : (0 : ℝ) < (j : ℝ) := by exact_mod_cast hj
-  have hrep := eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower hn hα hM
+  have hrep := eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_pos hn hα hM
   have hfun : (fun z : ℂ => z ^ ((j : ℝ) : ℂ)) = fun z => z ^ j := by
     funext z; rw [ofReal_natCast, cpow_natCast]
   rw [hfun] at hrep

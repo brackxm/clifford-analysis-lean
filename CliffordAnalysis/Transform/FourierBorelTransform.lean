@@ -380,7 +380,8 @@ theorem smoothMonogenicOnNhd_fourierBorelPlus (hn : 2 ≤ n) {ρ : ℝ} (hρ : 0
   refine (h.comp (Continuous.continuousOn (by fun_prop :
       Continuous fun q : unitSphere (n + 1) × EuclideanPoint (n + 1) =>
         ((𝔢).symm ((0 : EuclideanPoint (n + 1)) + ρ • 𝔢 q.1), (𝔢).symm q.2)))
-    fun q hq => ⟨mem_univ _, fun h0 => hq.2 ((𝔢).symm.map_eq_zero_iff.1 h0)⟩).congr
+    fun q (hq : q ∈ univ ×ˢ {y | y ≠ 0}) => ⟨mem_univ _,
+      fun h0 => hq.2 ((𝔢).symm.map_eq_zero_iff.1 h0)⟩).congr
       fun q hq => ?_
   have hq2 : q.2 ≠ 0 := hq.2
   simp [cliffordCoordinates_apply, laurentExpKernelFun, hq2]

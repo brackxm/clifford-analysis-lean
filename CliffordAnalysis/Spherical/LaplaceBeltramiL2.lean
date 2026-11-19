@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.DiagonalOperator
+public import ClassicalAnalysis.Operator.DiagonalOperator
 public import CliffordAnalysis.Spherical.LaplaceBeltramiSphere
 
 /-!
@@ -14,7 +14,7 @@ public import CliffordAnalysis.Spherical.LaplaceBeltramiSphere
 `Spherical/LaplaceBeltramiSphere.lean` has `Δ_S` on the restrictions of polynomials to `S^{n−1}`,
 diagonal in the spherical harmonics with eigenvalue `−k(k + n − 2)` on `H_k`. Here it becomes an
 unbounded operator on `L²(σ) = ⨁̂ₖ H_k` (`Spherical/Orthogonality.lean`): the diagonal operator of
-`ClassicalAnalysis/DiagonalOperator.lean` with those eigenvalues, `Δ_S f = ∑ₖ −k(k + n − 2) S(k) f` on
+`ClassicalAnalysis/Operator/DiagonalOperator.lean` with those eigenvalues, `Δ_S f = ∑ₖ −k(k + n − 2) S(k) f` on
 `{f | ∑ₖ k²(k + n − 2)² ‖S(k) f‖² < ∞}`.
 
 ## Main results

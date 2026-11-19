@@ -28,7 +28,8 @@ are of this form, since `x² = −|x|²` (`ι_mul_ι_self`).
 ## The smooth `(n+1)`-variable model
 
 A point of `ℝ^{n+1}` is a pair `(x₀, x) : ℝ × EuclideanPoint n`, and functions stay valued in the
-spatial algebra `Cl_{0,n}`, as in the polynomial CK layer (`CK/Polynomial.lean`).  Smoothness is
+spatial algebra `Cl_{0,n}`, as in the polynomial CK layer (`CK/Polynomial.lean`); `ckPointEquiv`
+is the splitting `EuclideanPoint (n + 1) ≃L[ℝ] ℝ × EuclideanPoint n` between the two.  Smoothness is
 smoothness of the coordinate representation in the canonical basis (`CKSmooth`), as in
 `Smooth/Basic.lean`.  The operators are those of the CK layer:
 
@@ -149,6 +150,49 @@ theorem axialRadialDeriv_zero : axialRadialDeriv (fun _ : ℝ × ℝ => (0 : ℝ
   simp [axialRadialDeriv]
 
 /-! ### The smooth `(n+1)`-variable model -/
+
+/-- **The splitting `ℝ^{n+1} ≅ ℝ × ℝⁿ`**, `y ↦ (y₀, (y₁, …, yₙ))`, inverse
+`(x₀, x) ↦ (x₀, x₁, …, xₙ)`: the one identification of the point model `EuclideanPoint (n + 1)`
+with the CK model `ℝ × EuclideanPoint n`. -/
+def ckPointEquiv (n : ℕ) : EuclideanPoint (n + 1) ≃L[ℝ] ℝ × EuclideanPoint n :=
+  LinearEquiv.toContinuousLinearEquiv
+    { toFun := fun y => (y 0, Fin.tail y)
+      invFun := fun p => Fin.cons p.1 p.2
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl
+      left_inv := Fin.cons_self_tail
+      right_inv := fun p => by simp }
+
+@[simp]
+theorem ckPointEquiv_apply (y : EuclideanPoint (n + 1)) : ckPointEquiv n y = (y 0, Fin.tail y) :=
+  rfl
+
+@[simp]
+theorem ckPointEquiv_symm_apply (p : ℝ × EuclideanPoint n) :
+    (ckPointEquiv n).symm p = Fin.cons p.1 p.2 :=
+  rfl
+
+theorem ckPointEquiv_standardBasisVector_zero :
+    ckPointEquiv n (standardBasisVector 0) = ((1 : ℝ), (0 : EuclideanPoint n)) := by
+  ext j
+  · simp [standardBasisVector]
+  · simp [standardBasisVector, Fin.tail, Fin.succ_ne_zero]
+
+theorem ckPointEquiv_standardBasisVector_succ (j : Fin n) :
+    ckPointEquiv n (standardBasisVector j.succ) = ((0 : ℝ), standardBasisVector j) := by
+  ext k
+  · simp [standardBasisVector, (Fin.succ_ne_zero j).symm]
+  · by_cases hk : k = j
+    · subst hk; simp [standardBasisVector, Fin.tail]
+    · simp [standardBasisVector, Fin.tail, hk, Fin.succ_inj]
+
+theorem ckPointEquiv_symm_one_zero :
+    (ckPointEquiv n).symm ((1 : ℝ), (0 : EuclideanPoint n)) = standardBasisVector 0 := by
+  rw [ContinuousLinearEquiv.symm_apply_eq, ckPointEquiv_standardBasisVector_zero]
+
+theorem ckPointEquiv_symm_zero_standardBasisVector (j : Fin n) :
+    (ckPointEquiv n).symm ((0 : ℝ), standardBasisVector j) = standardBasisVector j.succ := by
+  rw [ContinuousLinearEquiv.symm_apply_eq, ckPointEquiv_standardBasisVector_succ]
 
 /-- The coordinate representation of a Clifford-valued function of `(x₀, x)`. -/
 def ckCoordinates (F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n) :

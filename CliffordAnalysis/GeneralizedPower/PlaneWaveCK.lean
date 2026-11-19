@@ -23,7 +23,8 @@ value on `x₀ = 0` of the combination of generalized powers
 `G = λ_k(Re t^α) CK(|x|^{α−k} Pₖ) − λ_{k+1}(Im t^α) CK(x |x|^{α−k−1} Pₖ)`.
 
 The source concludes from the boundary values that the two agree on the upper half space. Here,
-for `n ≥ 2`, they agree on `{0 < x₀ < |x|}` (`eqOn_planeWaveIntegral_cpow_generalizedPower`): for
+for `n ≥ 2`, they agree on `{0 < x₀ < |x|}` (`eqOn_planeWaveIntegral_cpow_generalizedPower_of_pos`):
+for
 `α > 0` the principal power `z ↦ z^α` is continuous on the closed upper half plane
 (`continuousWithinAt_cpow_upper`), so `C_α(Pₖ)` extends continuously to `x₀ = 0`; the difference
 `C_α(Pₖ) − G` on `{0 < x₀ < |x|}`, continued by `0` to `{x₀ ≤ 0}`, is continuous on the cone
@@ -37,7 +38,7 @@ the source's `S_α(Pₖ)`: on `x₀ = 0`, by `ω² = −1`, they are
 (`sphereIntegral_planeWave_cpow_mul_position`), and on `{0 < x₀ < |x|}`
 
 `S_α(Pₖ) = λ_{k+1}(Re t^α) CK(x |x|^{α−k−1} Pₖ) + λ_k(Im t^α) CK(|x|^{α−k} Pₖ)`
-  (`eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower`).
+  (`eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_pos`).
 
 See the reference key in `references.md`.
 -/
@@ -316,7 +317,8 @@ p. 341, upper signs], `n ≥ 2`, `α > 0`: on `{0 < x₀ < |x|}`,
 `∫ ψ_ω((⟨x, ω⟩ + i x₀)^α) Pₖ(ω) dσ(ω) =
 λ_k(Re t^α) CK(|x|^{α−k} Pₖ) − λ_{k+1}(Im t^α) CK(x |x|^{α−k−1} Pₖ)`, the source's
 `A_{m−1}(C_k(α) p_α − S_k(α) q_α) Pₖ(ξ)`: both sides continue to `x₀ = 0` and agree there. -/
-theorem eqOn_planeWaveIntegral_cpow_generalizedPower (hn : 2 ≤ n) {α : ℝ} (hα : 0 < α) {k : ℕ}
+theorem eqOn_planeWaveIntegral_cpow_generalizedPower_of_pos (hn : 2 ≤ n) {α : ℝ} (hα : 0 < α)
+    {k : ℕ}
     {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) :
     EqOn (planeWaveIntegral n (fun z => z ^ (α : ℂ)) (sphereRestrictCoord n M))
       (fun p => funkHeckeCoefficient n k (fun t => ((t : ℂ) ^ (α : ℂ)).re) •
@@ -410,7 +412,7 @@ p. 341, upper signs], `n ≥ 2`, `α > 0`: on `{0 < x₀ < |x|}`,
 `∫ ψ_ω((⟨x, ω⟩ + i x₀)^α) ω Pₖ(ω) dσ(ω) =
 λ_{k+1}(Re t^α) CK(x |x|^{α−k−1} Pₖ) + λ_k(Im t^α) CK(|x|^{α−k} Pₖ)`, the source's
 `S_α^+(Pₖ) = A_{m−1}(C_{k+1}(α) q_α + S_{k−1}(α) p_α) Pₖ(ξ)`. -/
-theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower (hn : 2 ≤ n) {α : ℝ}
+theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_pos (hn : 2 ≤ n) {α : ℝ}
     (hα : 0 < α)
     {k : ℕ} {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) :
     EqOn (planeWaveIntegral n (fun z => z ^ (α : ℂ)) (sphereMulWeight (sphereRestrictCoord n M)))

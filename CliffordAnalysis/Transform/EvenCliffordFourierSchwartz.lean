@@ -111,13 +111,6 @@ theorem exists_evenCliffordFourierKernel_eq (hm : 2 ≤ m) (σ : ℝ) :
   congr 1
   module
 
-/-- The conjugate of the bivector `x ∧ ξ` is `−(x ∧ ξ)`. -/
-theorem cliffordConj_euclideanWedge (x ξ : E) : cliffordConj (euclideanWedge x ξ) =
-    -euclideanWedge x ξ := by
-  rw [← euclideanWedge_swap, euclideanWedge_eq x ξ, euclideanWedge_eq ξ x, real_inner_comm ξ x,
-    map_add, cliffordConj_mul, Algebra.algebraMap_eq_smul_one, map_smul, cliffordConj_one,
-    euclideanVec, euclideanVec, cliffordConj_ι, cliffordConj_ι, neg_mul_neg]
-
 /-- `F + G (ξ ∧ x)` is the Clifford conjugate of `F + G (x ∧ ξ)`: `|x ∧ ξ|²` and `⟨x, ξ⟩` are
 symmetric, and `ξ ∧ x = −(x ∧ ξ)` is the conjugate of `x ∧ ξ`. -/
 theorem scalarBivectorKernel_swap (F G : ℝ × ℝ → ℝ) (x ξ : E) :

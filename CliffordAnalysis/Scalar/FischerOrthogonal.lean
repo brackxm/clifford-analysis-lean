@@ -22,13 +22,13 @@ closes that gap.
 
 It is the classical one, by iterating adjointness.  For `i < j`,
 
-`⟨|x|^{2i} H, |x|^{2j} K⟩ = ⟨H, Δ^i (|x|^{2j} K)⟩`   (`fischerInner_scalarRadiusSquared_pow_mul`),
+`⟨|x|^{2i} H, |x|^{2j} K⟩ = ⟨H, Δ^i (|x|^{2j} K)⟩`   (`fischerInner_scalarRadiusSq_pow_mul`),
 
 and the radial Laplacian identity `Δ(|x|^{2(m+1)} K) = 2(m+1)(2k+n+2m) · |x|^{2m} K` for `K`
-harmonic of degree `k` (`scalarLaplacian_scalarRadiusSquared_pow_succ_mul`, transported from the
+harmonic of degree `k` (`scalarLaplacian_scalarRadiusSq_pow_succ_mul`, transported from the
 Clifford-valued identity of `Polynomial/RadiusPower.lean` through the scalar embedding) collapses
 `Δ^i (|x|^{2j} K)` to an integer multiple of `|x|^{2(j-i)} K`
-(`exists_scalarLaplacian_iterate_scalarRadiusSquared_pow_mul`).  Since `j - i ≥ 1` this is still
+(`exists_scalarLaplacian_iterate_scalarRadiusSq_pow_mul`).  Since `j - i ≥ 1` this is still
 a multiple of `|x|²`, and `H` is orthogonal to every multiple of `|x|²`.
 
 ## Result
@@ -50,15 +50,18 @@ noncomputable section
 namespace CliffordAnalysis
 
 /-- **Iterated adjointness**: `⟨|x|^{2i} p, q⟩ = ⟨p, Δ^i q⟩`. -/
-theorem fischerInner_scalarRadiusSquared_pow_mul
+theorem fischerInner_scalarRadiusSq_pow_mul
     {n : ℕ} (i : ℕ) (p q : MvPolynomial (Fin n) ℝ) :
-    fischerInner (scalarRadiusSquared n ^ i * p) q =
+    fischerInner (scalarRadiusSq n ^ i * p) q =
       fischerInner p (scalarLaplacian^[i] q) := by
   induction i generalizing q with
   | zero => rw [pow_zero, one_mul, Function.iterate_zero_apply]
   | succ i ih =>
-      rw [pow_succ', mul_assoc, fischerInner_scalarRadiusSquared_mul, ih,
+      rw [pow_succ', mul_assoc, fischerInner_scalarRadiusSq_mul, ih,
         Function.iterate_succ_apply]
+
+@[deprecated (since := "2026-11-18")]
+alias fischerInner_scalarRadiusSquared_pow_mul := fischerInner_scalarRadiusSq_pow_mul
 
 /-- The form is `ℕ`-homogeneous in the right argument, a special case of real linearity. -/
 theorem fischerInner_nsmul_right
@@ -67,33 +70,28 @@ theorem fischerInner_nsmul_right
   map_nsmul (fischerInnerBilin n p) c q
 
 /-- **The radial Laplacian identity on scalar harmonics**:
-`Δ(|x|^{2(m+1)} H) = 2(m+1)(2k+n+2m) · |x|^{2m} H` for `H` harmonic of degree `k`.  Transported
-from `polynomialLaplacian_radiusPower_succ_of_homogeneous` through the scalar embedding, which is
-injective and intertwines `Δ` and `|x|²`. -/
-theorem scalarLaplacian_scalarRadiusSquared_pow_succ_mul
+`Δ(|x|^{2(m+1)} H) = 2(m+1)(2k+n+2m) · |x|^{2m} H` for `H` harmonic of degree `k`, read off
+`ClassicalAnalysis.polyLaplacian_polyRadiusSq_pow_mul`. -/
+theorem scalarLaplacian_scalarRadiusSq_pow_succ_mul
     {n k : ℕ} (m : ℕ) {H : MvPolynomial (Fin n) ℝ} (hH : H ∈ scalarHarmonicSubmodule n k) :
-    scalarLaplacian (scalarRadiusSquared n ^ (m + 1) * H) =
-      (2 * (m + 1) * (2 * k + n + 2 * m)) • (scalarRadiusSquared n ^ m * H) := by
-  obtain ⟨hhom, hharm⟩ := (mem_scalarHarmonicSubmodule H).mp hH
-  have hF : CliffordPolynomial.ofMvPolynomial H ∈ homogeneousCliffordSubmodule n k :=
-    CliffordPolynomial.tmul_mem_homogeneous 1 hhom
-  have hC := polynomialLaplacian_radiusPower_succ_of_homogeneous m hF
-  rw [polynomialLaplacian_ofMvPolynomial, show scalarLaplacian H = 0 from hharm,
-    CliffordPolynomial.ofMvPolynomial_zero, polynomialRadiusPower_zero_value, zero_add,
-    polynomialRadiusPower_ofMvPolynomial, polynomialRadiusPower_ofMvPolynomial,
-    polynomialLaplacian_ofMvPolynomial] at hC
-  apply ofMvPolynomial_injective n
-  rw [hC]
-  exact (map_nsmul (ofMvPolynomialLinearMap n) _ _).symm
+    scalarLaplacian (scalarRadiusSq n ^ (m + 1) * H) =
+      (2 * (m + 1) * (2 * k + n + 2 * m)) • (scalarRadiusSq n ^ m * H) := by
+  rw [ClassicalAnalysis.polyLaplacian_polyRadiusSq_pow_mul hH m, Nat.cast_smul_eq_nsmul]
+  congr 2
+  ring
+
+@[deprecated (since := "2026-11-18")]
+alias scalarLaplacian_scalarRadiusSquared_pow_succ_mul :=
+  scalarLaplacian_scalarRadiusSq_pow_succ_mul
 
 /-- Iterating the radial Laplacian identity: for `i ≤ j`, `Δ^i (|x|^{2j} K)` is an integer
 multiple of `|x|^{2(j-i)} K`.  Only the existence of the constant is recorded, which is all the
 orthogonality needs. -/
-theorem exists_scalarLaplacian_iterate_scalarRadiusSquared_pow_mul
+theorem exists_scalarLaplacian_iterate_scalarRadiusSq_pow_mul
     {n k : ℕ} {K : MvPolynomial (Fin n) ℝ} (hK : K ∈ scalarHarmonicSubmodule n k) (i : ℕ) :
     ∀ j, i ≤ j → ∃ c : ℕ,
-      scalarLaplacian^[i] (scalarRadiusSquared n ^ j * K) =
-        c • (scalarRadiusSquared n ^ (j - i) * K) := by
+      scalarLaplacian^[i] (scalarRadiusSq n ^ j * K) =
+        c • (scalarRadiusSq n ^ (j - i) * K) := by
   induction i with
   | zero =>
       intro j _
@@ -105,8 +103,12 @@ theorem exists_scalarLaplacian_iterate_scalarRadiusSquared_pow_mul
       refine ⟨c * (2 * (m + 1) * (2 * k + n + 2 * m)), ?_⟩
       rw [Function.iterate_succ_apply', hc, map_nsmul,
         show m + (i + 1) - i = m + 1 by omega,
-        scalarLaplacian_scalarRadiusSquared_pow_succ_mul m hK, smul_smul,
+        scalarLaplacian_scalarRadiusSq_pow_succ_mul m hK, smul_smul,
         show m + (i + 1) - (i + 1) = m by omega]
+
+@[deprecated (since := "2026-11-18")]
+alias exists_scalarLaplacian_iterate_scalarRadiusSquared_pow_mul :=
+  exists_scalarLaplacian_iterate_scalarRadiusSq_pow_mul
 
 /-- **Two radial-harmonic pieces of distinct index are Fischer-orthogonal**, the case `i < j`. -/
 theorem fischerInner_radialHarmonicPiece_eq_zero_of_lt
@@ -116,9 +118,9 @@ theorem fischerInner_radialHarmonicPiece_eq_zero_of_lt
     fischerInner f g = 0 := by
   obtain ⟨H, hH, rfl⟩ := mem_radialHarmonicPiece.mp hf
   obtain ⟨K, hK, rfl⟩ := mem_radialHarmonicPiece.mp hg
-  rw [fischerInner_scalarRadiusSquared_pow_mul]
+  rw [fischerInner_scalarRadiusSq_pow_mul]
   obtain ⟨c, hc⟩ :=
-    exists_scalarLaplacian_iterate_scalarRadiusSquared_pow_mul hK (i : ℕ) (j : ℕ) hij.le
+    exists_scalarLaplacian_iterate_scalarRadiusSq_pow_mul hK (i : ℕ) (j : ℕ) hij.le
   rw [hc, fischerInner_nsmul_right]
   obtain ⟨m, hm⟩ : ∃ m, (j : ℕ) - i = m + 1 := ⟨(j : ℕ) - i - 1, by omega⟩
   rw [hm, pow_succ', mul_assoc,

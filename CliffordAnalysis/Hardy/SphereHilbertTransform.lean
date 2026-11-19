@@ -8,7 +8,7 @@ module
 public import CliffordAnalysis.Hardy.Cauchy
 public import CliffordAnalysis.Hardy.PoissonCauchyKernel
 public import CliffordAnalysis.Spherical.HilbertRieszCasimir
-public import ClassicalAnalysis.DiagonalFunctionalCalculus
+public import ClassicalAnalysis.Operator.DiagonalFunctionalCalculus
 
 /-!
 # The Hilbert transform on the unit sphere, the Cauchy transforms and the Szegő kernel

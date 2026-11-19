@@ -6,9 +6,9 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.CKBiregularRepresentation
-public import CliffordAnalysis.FunctionTheory.CKBiregularLaurent
-public import CliffordAnalysis.FunctionTheory.CKBiregularHartogs
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularRepresentation
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularLaurent
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularHartogs
 
 /-!
 # The comparator challenge: [BP86]

@@ -69,7 +69,7 @@ variable [NormedAddCommGroup W] [NormedSpace ℝ W]
 
 /-- A multilinear map on `(ℝⁿ)ᵏ` is continuous: it is a finite sum of coordinate monomials. -/
 theorem MultilinearMap.continuous_of_euclideanPoint
-    (N : MultilinearMap ℝ (fun _ : Fin k => EuclideanPoint n) W) : Continuous N := by
+    (N : MultilinearMap (RingHom.id ℝ) (fun _ : Fin k => EuclideanPoint n) W) : Continuous N := by
   classical
   have h : ∀ v : Fin k → EuclideanPoint n, N v =
       ∑ r : Fin k → Fin n, (∏ i, v i (r i)) • N (fun i => standardBasisVector (r i)) := by
@@ -79,21 +79,22 @@ theorem MultilinearMap.continuous_of_euclideanPoint
     conv_lhs => rw [hv]
     rw [N.map_sum]
     refine Finset.sum_congr rfl fun r _ => ?_
-    rw [N.map_smul_univ]
+    rw [N.map_smul_univ, Finset.prod_congr rfl fun i _ => RingHom.id_apply _]
   rw [show (N : (Fin k → EuclideanPoint n) → W) = fun v => ∑ r : Fin k → Fin n,
     (∏ i, v i (r i)) • N (fun i => standardBasisVector (r i)) from funext h]
   fun_prop
 
 /-- A multilinear map on `(ℝⁿ)ᵏ` as a continuous multilinear map. -/
 def MultilinearMap.toContinuousEuclidean
-    (N : MultilinearMap ℝ (fun _ : Fin k => EuclideanPoint n) W) :
+    (N : MultilinearMap (RingHom.id ℝ) (fun _ : Fin k => EuclideanPoint n) W) :
     ContinuousMultilinearMap ℝ (fun _ : Fin k => EuclideanPoint n) W :=
   ⟨N, MultilinearMap.continuous_of_euclideanPoint N⟩
 
 /-- `toContinuousEuclidean` does not change the map. -/
 @[simp]
 theorem MultilinearMap.toContinuousEuclidean_apply
-    (N : MultilinearMap ℝ (fun _ : Fin k => EuclideanPoint n) W) (v : Fin k → EuclideanPoint n) :
+    (N : MultilinearMap (RingHom.id ℝ) (fun _ : Fin k => EuclideanPoint n) W)
+    (v : Fin k → EuclideanPoint n) :
     MultilinearMap.toContinuousEuclidean N v = N v := rfl
 
 end Multilinear
@@ -138,7 +139,7 @@ theorem blockFueterWord_smul (l : Fin k → Fin a) (t : ℝ) (x : EuclideanPoint
   have h := (MultilinearMap.mkPiAlgebraFin ℝ k (EuclideanCliffordAlgebra (a + 1))).map_smul_univ
     (fun _ => t) (fun i => blockFueterVariable (l i) x)
   simp only [MultilinearMap.mkPiAlgebraFin_apply, Finset.prod_const, Finset.card_univ,
-    Fintype.card_fin] at h
+    Fintype.card_fin, RingHom.id_apply] at h
   rw [blockFueterWord, blockFueterWord, ← h]
   exact congrArg _ (congrArg _ (funext fun i => (blockFueterVariableLinear (l i)).map_smul t x))
 
@@ -339,7 +340,7 @@ theorem actDirac_sum_smul_rho_pow (ρ : EuclideanCliffordAlgebra (a + 1) →ₐ[
       (ρ (Z j (standardBasisVector i) * Z j y ^ (k - 1)) w) =
       ρ ((∑ i, CliffordAlgebra.ι (euclideanQuadraticForm (a + 1)) (standardBasisVector i) *
         Z j (standardBasisVector i)) * Z j y ^ (k - 1)) w := by
-    simp only [Finset.sum_mul, map_sum, LinearMap.sum_apply, map_mul, Module.End.mul_apply]
+    simp only [Finset.sum_mul, map_sum, LinearMap.sum_apply, map_mul, mul_apply_eq_comp]
   rw [← Finset.smul_sum, ← Finset.smul_sum, h, hD j]
   simp
 

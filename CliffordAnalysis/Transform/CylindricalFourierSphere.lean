@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Transform.CylindricalFourierSpectrum
-public import ClassicalAnalysis.SphericalCoordinatesThree
+public import ClassicalAnalysis.Calculus.SphericalCoordinatesThree
 
 /-!
 # The cylindrical Fourier transform of distributions on the unit sphere
@@ -25,7 +25,7 @@ sphere, `𝓕_cyl[F](ξ) = (2π)^{−m/2} ∫_{S^{m−1}} exp(ω ∧ ξ) f(ω) d
   geodesic triangle `{ω ∈ S² : ω₁, ω₂, ω₃ ≥ 0}` and `ξ = a e₁ + b e₂ + e₃`,
   `𝓕_cyl[F](ξ) = (2π)^{−3/2} ∫₀^{π/2} ∫₀^{π/2} exp(ω(θ, φ) ∧ ξ) sin θ dθ dφ`,
   `ω(θ, φ) = sin θ cos φ e₁ + sin θ sin φ e₂ + cos θ e₃`, through the spherical coordinates on
-  `S²` (`integral_unitSphere_three`, from `ClassicalAnalysis/SphericalCoordinatesThree.lean`).
+  `S²` (`integral_unitSphere_three`, from `ClassicalAnalysis/Calculus/SphericalCoordinatesThree.lean`).
 
 The shells are computed in polar coordinates (`integral_cylKernelR_sphereShell`): their transforms
 are `(2π)^{−m/2}` times the averages over `[1, 1 + ε]` of the spherical means `cylSphereMean`,

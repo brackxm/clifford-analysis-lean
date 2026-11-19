@@ -622,7 +622,9 @@ theorem integral_annulus_ballDiv [CompleteSpace V] (hn : 0 < n) {F : 𝔼 → �
     ((Metric.isBounded_closedBall (x := (0 : 𝔼)) (r := R₂)).subset fun x hx => by
       simpa using hx.2)
   have hdivI : IntegrableOn (ballDiv F) A :=
-    (((continuousOn_ballDiv hU hF).mono hann).integrableOn_compact hKc).mono_set hAc
+    (((continuousOn_ballDiv hU hF).mono
+      fun x (hx : x ∈ {x : 𝔼 | ‖x‖ ∈ Icc R₁ R₂}) => hann x hx).integrableOn_compact
+        hKc).mono_set hAc
   rw [← integral_indicator hAm, integral_eq_integral_Ioi_sphere hn
     ((integrable_indicator_iff hAm).2 hdivI)]
   have hpt : ∀ r ∈ Ioi (0 : ℝ), r ^ (n - 1) • ∫ ω, A.indicator (ballDiv F)

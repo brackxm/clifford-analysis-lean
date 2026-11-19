@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.FunkHeckeIntegrable
+public import CliffordAnalysis.GeneralizedPower.FunkHeckeIntegrable
 
 /-!
 # (4.11) for `−1 < α ≤ 0`
@@ -15,12 +15,12 @@ public import CliffordAnalysis.FunctionTheory.FunkHeckeIntegrable
 `C_α(Pₖ) = λ_k(Re t^α) CK(|x|^{α−k} Pₖ) − λ_{k+1}(Im t^α) CK(x |x|^{α−k−1} Pₖ)`,
 `S_α(Pₖ) = λ_{k+1}(Re t^α) CK(x |x|^{α−k−1} Pₖ) + λ_k(Im t^α) CK(|x|^{α−k} Pₖ)`
 
-(`eqOn_planeWaveIntegral_cpow_generalizedPower_of_neg_one_lt`,
-`eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_neg_one_lt`), the library's
+(`eqOn_planeWaveIntegral_cpow_generalizedPower_of_mem_Ioc`,
+`eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_mem_Ioc`), the library's
 `GeneralizedPower/PlaneWaveCK.lean` having `α > 0`. The argument there needs the plane-wave integral
 continuous up to `x₀ = 0`, which for `α ≤ 0` does not follow from `z^α` being continuous. Here:
 
-* by the Funk–Hecke reduction for integrable profiles (`FunctionTheory/FunkHeckeIntegrable.lean`),
+* by the Funk–Hecke reduction for integrable profiles (`GeneralizedPower/FunkHeckeIntegrable.lean`),
   at `(s, x)`, `x ≠ 0`, `r = |x|`, `∫ ψ_ω(c (⟨x, ω⟩ + i s)^α) Pₖ dσ = λ_k(f₁) Pₖ(x/r) − λ_{k+1}(f₂)
   (x/r) Pₖ(x/r)`, `f₁ + i f₂ = c (r · + i s)^α` (`planeWaveIntegral_cmul_cpow_eq`);
 * the constants `λ_j(g((r t + i s)^α))` are continuous in `(s, r)` on `s ≥ 0`, `r > 0`
@@ -289,7 +289,7 @@ theorem planeWaveIntegral_cpow_zero_fst_of_neg_one_lt (hn : 2 ≤ n) {α : ℝ} 
 λ_k(Re t^α) CK(|x|^{α−k} Pₖ) − λ_{k+1}(Im t^α) CK(x |x|^{α−k−1} Pₖ)`; `t^α` is not continuous at
 `0`, and the continuity up to `x₀ = 0` comes from the Funk–Hecke reduction with dominated
 convergence (`continuousOn_planeWaveIntegral_cmul_cpow_upperClamp`). -/
-theorem eqOn_planeWaveIntegral_cpow_generalizedPower_of_neg_one_lt (hn : 2 ≤ n) {α : ℝ}
+theorem eqOn_planeWaveIntegral_cpow_generalizedPower_of_mem_Ioc (hn : 2 ≤ n) {α : ℝ}
     (hα : -1 < α)
     (hα0 : α ≤ 0) {k : ℕ} {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) :
     EqOn (planeWaveIntegral n (fun z => z ^ (α : ℂ)) (sphereRestrictCoord n M))
@@ -310,9 +310,13 @@ theorem eqOn_planeWaveIntegral_cpow_generalizedPower_of_neg_one_lt (hn : 2 ≤ n
       ((smoothCKMonogenicOnNhd_outerGeneralizedPower (α - k - 1) hM).const_smul hO _))
     fun x hx => planeWaveIntegral_cpow_zero_fst_of_neg_one_lt hn hα hM hx
 
+@[deprecated (since := "2026-11-18")]
+alias eqOn_planeWaveIntegral_cpow_generalizedPower_of_neg_one_lt :=
+  eqOn_planeWaveIntegral_cpow_generalizedPower_of_mem_Ioc
+
 /-- On `x₀ = 0`, for `−1 < α ≤ 0`, the plane-wave integral against `ω Pₖ` is the combination of
 generalized powers. -/
-theorem planeWaveIntegral_cpow_sphereMulWeight_zero_fst_of_neg_one_lt (hn : 2 ≤ n) {α : ℝ}
+theorem planeWaveIntegral_cpow_sphereMulWeight_zero_fst_of_mem_Ioc (hn : 2 ≤ n) {α : ℝ}
     (hα : -1 < α) (hα0 : α ≤ 0) {k : ℕ} {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousMonogenicSubmodule n k) {x : EuclideanPoint n} (hx : x ≠ 0) :
     planeWaveIntegral n (fun z => z ^ (α : ℂ)) (sphereMulWeight (sphereRestrictCoord n M)) (0, x) =
@@ -347,10 +351,14 @@ theorem planeWaveIntegral_cpow_sphereMulWeight_zero_fst_of_neg_one_lt (hn : 2 �
   rw [hxη]
   linear_combination (norm := module) -hc
 
+@[deprecated (since := "2026-11-18")]
+alias planeWaveIntegral_cpow_sphereMulWeight_zero_fst_of_neg_one_lt :=
+  planeWaveIntegral_cpow_sphereMulWeight_zero_fst_of_mem_Ioc
+
 /-- **(4.11) against `ω Pₖ` for `−1 < α ≤ 0`** [DSS92, III.4.3, (4.11), p. 341, upper signs],
 `n ≥ 2`: on `{0 < x₀ < |x|}`, `∫ ψ_ω((⟨x, ω⟩ + i x₀)^α) ω Pₖ(ω) dσ(ω) =
 λ_{k+1}(Re t^α) CK(x |x|^{α−k−1} Pₖ) + λ_k(Im t^α) CK(|x|^{α−k} Pₖ)`. -/
-theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_neg_one_lt
+theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_mem_Ioc
     (hn : 2 ≤ n) {α : ℝ}
     (hα : -1 < α) (hα0 : α ≤ 0) {k : ℕ} {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousMonogenicSubmodule n k) :
@@ -368,6 +376,10 @@ theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_neg_one_
     (smoothCKMonogenicOnNhd_planeWaveIntegral_cpow (α : ℂ) _) hcont
     (((smoothCKMonogenicOnNhd_outerGeneralizedPower (α - k - 1) hM).const_smul hO _).add hO
       ((smoothCKMonogenicOnNhd_innerGeneralizedPower (α - k) hM).const_smul hO _))
-    fun x hx => planeWaveIntegral_cpow_sphereMulWeight_zero_fst_of_neg_one_lt hn hα hα0 hM hx
+    fun x hx => planeWaveIntegral_cpow_sphereMulWeight_zero_fst_of_mem_Ioc hn hα hα0 hM hx
+
+@[deprecated (since := "2026-11-18")]
+alias eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_neg_one_lt :=
+  eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_mem_Ioc
 
 end CliffordAnalysis

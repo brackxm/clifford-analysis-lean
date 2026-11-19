@@ -352,7 +352,8 @@ theorem norm_sub_cliffordTaylorPoly_le (hn : 2 ≤ n + 1) {F : EuclideanPoint (n
 /-! ## `D f = g` with slow growth -/
 
 /-- The arithmetic of the growth estimate in `exists_smoothDirac_eq_of_norm_le`. -/
-theorem growth_bound_aux {A K₀ c S₂ r : ℝ} {l L Kp p : ℕ} (hL : L = l + 2) (hA : 0 < A) (hK₀ : 0 ≤ K₀)
+theorem sum_range_growth_bound_le {A K₀ c S₂ r : ℝ} {l L Kp p : ℕ} (hL : L = l + 2) (hA : 0 < A)
+    (hK₀ : 0 ≤ K₀)
     (hc : 0 ≤ c) (hS₂ : 0 ≤ S₂) (hr : 0 ≤ r) (hpΛ : (p : ℝ) ≤ 2 * (1 + r)) (hKp : (Kp : ℝ) ≤ 2 * A * p + 4) :
     ∑ k ∈ Finset.range Kp, ((L : ℝ) + 2) * (K₀ * c * ((k : ℝ) + 3) ^ (l + 1)) * (1 + A * r) ^ L +
         8 * K₀ * c * 3 ^ (l + 1) * (A * p) ^ (L + 1) * S₂ ≤
@@ -396,6 +397,8 @@ theorem growth_bound_aux {A K₀ c S₂ r : ℝ} {l L Kp p : ℕ} (hL : L = l + 
         ≤ 8 * K₀ * c * 3 ^ (l + 1) * ((2 * A) ^ (L + 1) * Λ ^ (2 * l + 4)) * S₂ := by gcongr
       _ = _ := by ring
   linarith
+
+@[deprecated (since := "2026-11-18")] alias growth_bound_aux := sum_range_growth_bound_le
 
 /-- **`D f = g` with slow growth** [BDS82, 19.4, p. 162], `n + 1 ≥ 2`: for `g` of class `C¹` on `ℝ^{n+1}` with
 `|g(x)| ≤ c (1 + |x|)^l` there is `f` with `D f = g`, of class `C^m` whenever `g` is, and
@@ -734,6 +737,6 @@ theorem exists_smoothDirac_eq_of_norm_le (hn : 2 ≤ n + 1)
       · simp only [hk, ↓reduceIte, zero_add]
         exact hHt p k (by omega) x hxp
     rw [Finset.sum_congr rfl fun k hk => ite_eq_left (Finset.mem_range.1 hk), hvt, hMdef]
-    exact growth_bound_aux hLdef hA hK₀ hc0 hS₂0 hx0 hpΛ (hKp p).2
+    exact sum_range_growth_bound_le hLdef hA hK₀ hc0 hS₂0 hx0 hpΛ (hKp p).2
 
 end CliffordAnalysis

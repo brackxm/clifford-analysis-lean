@@ -32,10 +32,10 @@ compact set `K = K_s` (`compactSmoothSeminorm`). The sup is taken in `ℝ≥0∞
 and right multiplications are continuous, `p_{s,k}(T ∘ φ) ≤ ‖T‖ p_{s,k}(φ)` for every real-linear
 `T` of `A` (`smoothSeminorm_clm_comp_le`, `smoothSeminorm_cliffordCoordMul_left_le`,
 `smoothSeminorm_cliffordCoordMul_right_le`). The derivatives in `Ω` are computed by
-`iterLineDeriv`, the iterated coordinate derivative on all of `ℝⁿ`, which in `Ω` depends only on
-`φ` near the point (`iterLineDeriv_eventuallyEq`); on `E(Ω;A)` it is smooth in `Ω`
-(`contDiffOn_iterLineDeriv_of_isOpen`) and additive and `T`-linear in `Ω`
-(`iterLineDeriv_add_of_isOpen`, `iterLineDeriv_clm_comp_of_isOpen`).
+`coordPartialWord`, the iterated coordinate derivative on all of `ℝⁿ`, which in `Ω` depends only on
+`φ` near the point (`coordPartialWord_eventuallyEq`); on `E(Ω;A)` it is smooth in `Ω`
+(`contDiffOn_coordPartialWord_of_isOpen`) and additive and `T`-linear in `Ω`
+(`coordPartialWord_add_of_isOpen`, `coordPartialWord_clm_comp_of_isOpen`).
 
 The dual `E*_(1)(Ω;A)` consists of the "left `A`-distributions with compact support in `Ω`". The
 name is justified by the seminorms: `p_{s,k}(φ) = 0` whenever `φ` vanishes on a neighbourhood of
@@ -109,84 +109,99 @@ theorem ContDiffOn.cliffordCoordMul_right {Ω : Set (EuclideanPoint n)} {w : �
 /-! ## Derivatives in an open set -/
 
 /-- `∂^α φ` near `x` depends only on `φ` near `x`. -/
-theorem iterLineDeriv_eventuallyEq {f g : 𝔽} {x : EuclideanPoint n} (h : f =ᶠ[𝓝 x] g) :
-    ∀ A : List (Fin n), iterLineDeriv A f =ᶠ[𝓝 x] iterLineDeriv A g
+theorem coordPartialWord_eventuallyEq {f g : 𝔽} {x : EuclideanPoint n} (h : f =ᶠ[𝓝 x] g) :
+    ∀ A : List (Fin n), coordPartialWord A f =ᶠ[𝓝 x] coordPartialWord A g
   | [] => h
   | i :: A => by
-    filter_upwards [(iterLineDeriv_eventuallyEq h A).eventuallyEq_nhds] with y hy
+    filter_upwards [(coordPartialWord_eventuallyEq h A).eventuallyEq_nhds] with y hy
     exact hy.lineDeriv_eq
 
+@[deprecated (since := "2026-11-18")]
+alias iterLineDeriv_eventuallyEq := coordPartialWord_eventuallyEq
+
 /-- The derivatives of `φ ∈ E(Ω;A)` are smooth in `Ω`. -/
-theorem contDiffOn_iterLineDeriv_of_isOpen {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω)
+theorem contDiffOn_coordPartialWord_of_isOpen {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω)
     {w : 𝔽} (hw : ContDiffOn ℝ ∞ w Ω) :
-    ∀ A : List (Fin n), ContDiffOn ℝ ∞ (iterLineDeriv A w) Ω
+    ∀ A : List (Fin n), ContDiffOn ℝ ∞ (coordPartialWord A w) Ω
   | [] => hw
   | i :: A => by
-    have ih := contDiffOn_iterLineDeriv_of_isOpen hΩ hw A
+    have ih := contDiffOn_coordPartialWord_of_isOpen hΩ hw A
     have h : ContDiffOn ℝ ∞
-        (fun x => fderiv ℝ (iterLineDeriv A w) x (standardBasisVector i)) Ω :=
+        (fun x => fderiv ℝ (coordPartialWord A w) x (standardBasisVector i)) Ω :=
       (ih.fderiv_of_isOpen hΩ le_rfl).clm_apply contDiffOn_const
     refine h.congr fun x hx => ?_
-    show lineDeriv ℝ (iterLineDeriv A w) x (standardBasisVector i) = _
+    show lineDeriv ℝ (coordPartialWord A w) x (standardBasisVector i) = _
     exact ((ih.differentiableOn (by simp)).differentiableAt
       (hΩ.mem_nhds hx)).lineDeriv_eq_fderiv
 
+@[deprecated (since := "2026-11-18")]
+alias contDiffOn_iterLineDeriv_of_isOpen := contDiffOn_coordPartialWord_of_isOpen
+
 /-- `∂^α (φ + ψ) = ∂^α φ + ∂^α ψ` in `Ω` for `φ, ψ ∈ E(Ω;A)`. -/
-theorem iterLineDeriv_add_of_isOpen {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω) {u v : 𝔽}
+theorem coordPartialWord_add_of_isOpen {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω) {u v : 𝔽}
     (hu : ContDiffOn ℝ ∞ u Ω) (hv : ContDiffOn ℝ ∞ v Ω) :
     ∀ A : List (Fin n), ∀ x ∈ Ω,
-      iterLineDeriv A (u + v) x = iterLineDeriv A u x + iterLineDeriv A v x
+      coordPartialWord A (u + v) x = coordPartialWord A u x + coordPartialWord A v x
   | [] => fun _ _ => rfl
   | i :: A => fun x hx => by
-    have hev : iterLineDeriv A (u + v) =ᶠ[𝓝 x] iterLineDeriv A u + iterLineDeriv A v :=
+    have hev : coordPartialWord A (u + v) =ᶠ[𝓝 x] coordPartialWord A u + coordPartialWord A v :=
       Filter.eventuallyEq_of_mem (hΩ.mem_nhds hx) fun y hy =>
-        iterLineDeriv_add_of_isOpen hΩ hu hv A y hy
-    have hF := ((contDiffOn_iterLineDeriv_of_isOpen hΩ hu A).differentiableOn
+        coordPartialWord_add_of_isOpen hΩ hu hv A y hy
+    have hF := ((contDiffOn_coordPartialWord_of_isOpen hΩ hu A).differentiableOn
       (by simp)).differentiableAt (hΩ.mem_nhds hx)
-    have hG := ((contDiffOn_iterLineDeriv_of_isOpen hΩ hv A).differentiableOn
+    have hG := ((contDiffOn_coordPartialWord_of_isOpen hΩ hv A).differentiableOn
       (by simp)).differentiableAt (hΩ.mem_nhds hx)
-    show lineDeriv ℝ (iterLineDeriv A (u + v)) x (standardBasisVector i) =
-      lineDeriv ℝ (iterLineDeriv A u) x (standardBasisVector i) +
-        lineDeriv ℝ (iterLineDeriv A v) x (standardBasisVector i)
+    show lineDeriv ℝ (coordPartialWord A (u + v)) x (standardBasisVector i) =
+      lineDeriv ℝ (coordPartialWord A u) x (standardBasisVector i) +
+        lineDeriv ℝ (coordPartialWord A v) x (standardBasisVector i)
     rw [hev.lineDeriv_eq, (hF.add hG).lineDeriv_eq_fderiv, hF.lineDeriv_eq_fderiv,
       hG.lineDeriv_eq_fderiv, fderiv_add hF hG]
     rfl
 
+@[deprecated (since := "2026-11-18")]
+alias iterLineDeriv_add_of_isOpen := coordPartialWord_add_of_isOpen
+
 /-- `∂^α (T ∘ φ) = T ∘ ∂^α φ` in `Ω` for `φ ∈ E(Ω;A)` and `T` real-linear. -/
-theorem iterLineDeriv_clm_comp_of_isOpen {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω) {w : 𝔽}
+theorem coordPartialWord_clm_comp_of_isOpen {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω) {w : 𝔽}
     (hw : ContDiffOn ℝ ∞ w Ω)
     (T : EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n) :
     ∀ A : List (Fin n), ∀ x ∈ Ω,
-      iterLineDeriv A (fun y => T (w y)) x = T (iterLineDeriv A w x)
+      coordPartialWord A (fun y => T (w y)) x = T (coordPartialWord A w x)
   | [] => fun _ _ => rfl
   | i :: A => fun x hx => by
-    have hev : iterLineDeriv A (fun y => T (w y)) =ᶠ[𝓝 x]
-        fun y => T (iterLineDeriv A w y) :=
+    have hev : coordPartialWord A (fun y => T (w y)) =ᶠ[𝓝 x]
+        fun y => T (coordPartialWord A w y) :=
       Filter.eventuallyEq_of_mem (hΩ.mem_nhds hx) fun y hy =>
-        iterLineDeriv_clm_comp_of_isOpen hΩ hw T A y hy
-    have hF := ((contDiffOn_iterLineDeriv_of_isOpen hΩ hw A).differentiableOn
+        coordPartialWord_clm_comp_of_isOpen hΩ hw T A y hy
+    have hF := ((contDiffOn_coordPartialWord_of_isOpen hΩ hw A).differentiableOn
       (by simp)).differentiableAt (hΩ.mem_nhds hx)
-    have h3 : HasLineDerivAt ℝ (fun y => T (iterLineDeriv A w y))
-        (T (fderiv ℝ (iterLineDeriv A w) x (standardBasisVector i))) x
+    have h3 : HasLineDerivAt ℝ (fun y => T (coordPartialWord A w y))
+        (T (fderiv ℝ (coordPartialWord A w) x (standardBasisVector i))) x
         (standardBasisVector i) :=
       (T.hasFDerivAt.comp x hF.hasFDerivAt).hasLineDerivAt _
-    show lineDeriv ℝ (iterLineDeriv A (fun y => T (w y))) x (standardBasisVector i) =
-      T (lineDeriv ℝ (iterLineDeriv A w) x (standardBasisVector i))
+    show lineDeriv ℝ (coordPartialWord A (fun y => T (w y))) x (standardBasisVector i) =
+      T (lineDeriv ℝ (coordPartialWord A w) x (standardBasisVector i))
     rw [hev.lineDeriv_eq, h3.lineDeriv, hF.lineDeriv_eq_fderiv]
 
+@[deprecated (since := "2026-11-18")]
+alias iterLineDeriv_clm_comp_of_isOpen := coordPartialWord_clm_comp_of_isOpen
+
 /-- The derivatives of a function vanishing in an open `U` vanish in `U`. -/
-theorem iterLineDeriv_eq_zero_of_eqOn_zero {U : Set (EuclideanPoint n)} (hU : IsOpen U)
+theorem coordPartialWord_eq_zero_of_eqOn_zero {U : Set (EuclideanPoint n)} (hU : IsOpen U)
     {w : 𝔽} (hw : EqOn w 0 U) (A : List (Fin n)) {x : EuclideanPoint n} (hx : x ∈ U) :
-    iterLineDeriv A w x = 0 := by
-  rw [(iterLineDeriv_eventuallyEq (Filter.eventuallyEq_of_mem (hU.mem_nhds hx) hw) A).eq_of_nhds,
-    iterLineDeriv_zero]
+    coordPartialWord A w x = 0 := by
+  rw [(coordPartialWord_eventuallyEq (Filter.eventuallyEq_of_mem (hU.mem_nhds hx) hw) A).eq_of_nhds,
+    coordPartialWord_zero]
   rfl
+
+@[deprecated (since := "2026-11-18")]
+alias iterLineDeriv_eq_zero_of_eqOn_zero := coordPartialWord_eq_zero_of_eqOn_zero
 
 /-! ## The seminorms `p_{s,k}` [BDS82, 6.2] -/
 
 /-- **The seminorm `p_{K,k}`**: `sup_{|α| ≤ k} sup_{x ∈ K} ‖∂^α φ(x)‖`, in `ℝ≥0∞`. -/
 def compactSmoothSeminorm (K : Set (EuclideanPoint n)) (k : ℕ) (w : 𝔽) : ℝ≥0∞ :=
-  ⨆ A ∈ listsUpTo n k, ⨆ x ∈ K, ENNReal.ofReal ‖iterLineDeriv A w x‖
+  ⨆ A ∈ listsUpTo n k, ⨆ x ∈ K, ENNReal.ofReal ‖coordPartialWord A w x‖
 
 /-- **The seminorms `p_{s,k}` of `E_(1)(Ω;A)`** [BDS82, 6.2, p. 34]:
 `p_{s,k}(φ) = sup_{|α| ≤ k} sup_{x ∈ K_s} |∂^α φ(x)|₀`, `(K_s)` the compact exhaustion of `Ω` of
@@ -196,9 +211,9 @@ def smoothSeminorm (Ω : Set (EuclideanPoint n)) (s k : ℕ) (w : 𝔽) : ℝ≥
 
 theorem le_compactSmoothSeminorm {K : Set (EuclideanPoint n)} {k : ℕ} {w : 𝔽}
     {A : List (Fin n)} (hA : A ∈ listsUpTo n k) {x : EuclideanPoint n} (hx : x ∈ K) :
-    ENNReal.ofReal ‖iterLineDeriv A w x‖ ≤ compactSmoothSeminorm K k w :=
+    ENNReal.ofReal ‖coordPartialWord A w x‖ ≤ compactSmoothSeminorm K k w :=
   le_iSup₂_of_le A hA (le_iSup₂_of_le (f := fun x (_ : x ∈ K) =>
-    ENNReal.ofReal ‖iterLineDeriv A w x‖) x hx le_rfl)
+    ENNReal.ofReal ‖coordPartialWord A w x‖) x hx le_rfl)
 
 theorem compactSmoothSeminorm_mono {K L : Set (EuclideanPoint n)} (hKL : K ⊆ L) {k l : ℕ}
     (hkl : k ≤ l) (w : 𝔽) : compactSmoothSeminorm K k w ≤ compactSmoothSeminorm L l w :=
@@ -215,7 +230,7 @@ theorem compactSmoothSeminorm_lt_top {Ω K : Set (EuclideanPoint n)} (hΩ : IsOp
     (hK : IsCompact K) (hKΩ : K ⊆ Ω) {w : 𝔽} (hw : ContDiffOn ℝ ∞ w Ω) (k : ℕ) :
     compactSmoothSeminorm K k w < ⊤ := by
   choose C hC using fun A => hK.exists_bound_of_continuousOn
-    ((contDiffOn_iterLineDeriv_of_isOpen hΩ hw A).continuousOn.mono hKΩ)
+    ((contDiffOn_coordPartialWord_of_isOpen hΩ hw A).continuousOn.mono hKΩ)
   refine lt_of_le_of_lt (b := ∑ A ∈ listsUpTo n k, ENNReal.ofReal (C A))
     (iSup₂_le fun A hA => iSup₂_le fun x hx => ?_)
     (lt_top_iff_ne_top.2 (ENNReal.sum_ne_top.2 fun A _ => ENNReal.ofReal_ne_top))
@@ -243,7 +258,7 @@ theorem compactSmoothSeminorm_add_le {Ω K : Set (EuclideanPoint n)} (hΩ : IsOp
     compactSmoothSeminorm K k (u + v) ≤
       compactSmoothSeminorm K k u + compactSmoothSeminorm K k v := by
   refine iSup₂_le fun A hA => iSup₂_le fun x hx => ?_
-  rw [iterLineDeriv_add_of_isOpen hΩ hu hv A x (hKΩ hx)]
+  rw [coordPartialWord_add_of_isOpen hΩ hu hv A x (hKΩ hx)]
   refine (ENNReal.ofReal_le_ofReal (norm_add_le _ _)).trans ?_
   rw [ENNReal.ofReal_add (norm_nonneg _) (norm_nonneg _)]
   exact add_le_add (le_compactSmoothSeminorm hA hx) (le_compactSmoothSeminorm hA hx)
@@ -261,10 +276,10 @@ theorem compactSmoothSeminorm_clm_comp_le {Ω K : Set (EuclideanPoint n)} (hΩ :
     compactSmoothSeminorm K k (fun x => T (w x)) ≤
       ENNReal.ofReal ‖T‖ * compactSmoothSeminorm K k w := by
   refine iSup₂_le fun A hA => iSup₂_le fun x hx => ?_
-  rw [iterLineDeriv_clm_comp_of_isOpen hΩ hw T A x (hKΩ hx)]
-  calc ENNReal.ofReal ‖T (iterLineDeriv A w x)‖
-      ≤ ENNReal.ofReal (‖T‖ * ‖iterLineDeriv A w x‖) := ENNReal.ofReal_le_ofReal (T.le_opNorm _)
-    _ = ENNReal.ofReal ‖T‖ * ENNReal.ofReal ‖iterLineDeriv A w x‖ :=
+  rw [coordPartialWord_clm_comp_of_isOpen hΩ hw T A x (hKΩ hx)]
+  calc ENNReal.ofReal ‖T (coordPartialWord A w x)‖
+      ≤ ENNReal.ofReal (‖T‖ * ‖coordPartialWord A w x‖) := ENNReal.ofReal_le_ofReal (T.le_opNorm _)
+    _ = ENNReal.ofReal ‖T‖ * ENNReal.ofReal ‖coordPartialWord A w x‖ :=
         ENNReal.ofReal_mul (norm_nonneg _)
     _ ≤ _ := by gcongr; exact le_compactSmoothSeminorm hA hx
 
@@ -297,7 +312,7 @@ theorem compactSmoothSeminorm_eq_zero_of_eqOn_zero {K U : Set (EuclideanPoint n)
     (hU : IsOpen U) (hKU : K ⊆ U) {w : 𝔽} (hw : EqOn w 0 U) (k : ℕ) :
     compactSmoothSeminorm K k w = 0 := by
   refine le_antisymm (iSup₂_le fun A _ => iSup₂_le fun x hx => ?_) bot_le
-  rw [iterLineDeriv_eq_zero_of_eqOn_zero hU hw A (hKU hx), norm_zero, ENNReal.ofReal_zero]
+  rw [coordPartialWord_eq_zero_of_eqOn_zero hU hw A (hKU hx), norm_zero, ENNReal.ofReal_zero]
 
 /-- **A functional bounded by `C p_{s,k}` has its support in `K_s`** [BDS82, 6.2, p. 34], which
 is why the elements of `E*_(1)(Ω;A)` are called `A`-distributions with compact support: if
@@ -316,27 +331,33 @@ theorem eq_zero_of_smoothSeminorm_bound {Ω : Set (EuclideanPoint n)} {s k : ℕ
 
 /-! ## The inclusions `D ⊂ S ⊂ E` [BDS82, 6.3] -/
 
-theorem hasCompactSupport_iterLineDeriv {w : 𝔽} (hw : ContDiff ℝ ∞ w)
-    (hs : HasCompactSupport w) : ∀ A : List (Fin n), HasCompactSupport (iterLineDeriv A w)
+theorem hasCompactSupport_coordPartialWord {w : 𝔽} (hw : ContDiff ℝ ∞ w)
+    (hs : HasCompactSupport w) : ∀ A : List (Fin n), HasCompactSupport (coordPartialWord A w)
   | [] => hs
   | i :: A => by
-    have h : iterLineDeriv (i :: A) w =
-        fun x => fderiv ℝ (iterLineDeriv A w) x (standardBasisVector i) := by
+    have h : coordPartialWord (i :: A) w =
+        fun x => fderiv ℝ (coordPartialWord A w) x (standardBasisVector i) := by
       funext x
-      exact (((contDiff_iterLineDeriv hw A).differentiable (by simp)) x).lineDeriv_eq_fderiv
+      exact (((contDiff_coordPartialWord hw A).differentiable (by simp)) x).lineDeriv_eq_fderiv
     rw [h]
-    exact (hasCompactSupport_iterLineDeriv hw hs A).fderiv_apply (𝕜 := ℝ) _
+    exact (hasCompactSupport_coordPartialWord hw hs A).fderiv_apply (𝕜 := ℝ) _
 
-theorem tsupport_iterLineDeriv_subset {w : 𝔽} (hw : ContDiff ℝ ∞ w) :
-    ∀ A : List (Fin n), tsupport (iterLineDeriv A w) ⊆ tsupport w
+@[deprecated (since := "2026-11-18")]
+alias hasCompactSupport_iterLineDeriv := hasCompactSupport_coordPartialWord
+
+theorem tsupport_coordPartialWord_subset {w : 𝔽} (hw : ContDiff ℝ ∞ w) :
+    ∀ A : List (Fin n), tsupport (coordPartialWord A w) ⊆ tsupport w
   | [] => subset_rfl
   | i :: A => by
-    have h : iterLineDeriv (i :: A) w =
-        fun x => fderiv ℝ (iterLineDeriv A w) x (standardBasisVector i) := by
+    have h : coordPartialWord (i :: A) w =
+        fun x => fderiv ℝ (coordPartialWord A w) x (standardBasisVector i) := by
       funext x
-      exact (((contDiff_iterLineDeriv hw A).differentiable (by simp)) x).lineDeriv_eq_fderiv
+      exact (((contDiff_coordPartialWord hw A).differentiable (by simp)) x).lineDeriv_eq_fderiv
     rw [h]
-    exact (tsupport_fderiv_apply_subset ℝ _).trans (tsupport_iterLineDeriv_subset hw A)
+    exact (tsupport_fderiv_apply_subset ℝ _).trans (tsupport_coordPartialWord_subset hw A)
+
+@[deprecated (since := "2026-11-18")]
+alias tsupport_iterLineDeriv_subset := tsupport_coordPartialWord_subset
 
 /-- **`D(ℝⁿ;A) ⊂ S(ℝⁿ;A)`** [BDS82, 6.3, p. 34]: a smooth function with compact support is
 rapidly decreasing. -/
@@ -344,12 +365,12 @@ theorem isRapidlyDecreasing_of_hasCompactSupport {w : 𝔽} (hw : ContDiff ℝ �
     (hs : HasCompactSupport w) : IsRapidlyDecreasing w := by
   refine ⟨hw, fun A L => ?_⟩
   have hc : Continuous fun x : EuclideanPoint n =>
-      (L.map fun j => |x j|).prod * ‖iterLineDeriv A w x‖ :=
+      (L.map fun j => |x j|).prod * ‖coordPartialWord A w x‖ :=
     (continuous_list_prod L fun j _ => (continuous_apply j).abs).mul
-      (contDiff_iterLineDeriv hw A).continuous.norm
+      (contDiff_coordPartialWord hw A).continuous.norm
   have hcs : HasCompactSupport fun x : EuclideanPoint n =>
-      (L.map fun j => |x j|).prod * ‖iterLineDeriv A w x‖ :=
-    (hasCompactSupport_iterLineDeriv hw hs A).norm.mul_left
+      (L.map fun j => |x j|).prod * ‖coordPartialWord A w x‖ :=
+    (hasCompactSupport_coordPartialWord hw hs A).norm.mul_left
   obtain ⟨C, hC⟩ := hc.bounded_above_of_compact_support hcs
   exact ⟨C, fun x => (le_abs_self _).trans (hC x)⟩
 
@@ -358,7 +379,7 @@ theorem isRapidlyDecreasing_of_hasCompactSupport {w : 𝔽} (hw : ContDiff ℝ �
 theorem rapidlyDecreasingSeminorm_le_of_tsupport_subset {w : 𝔽} (hw : ContDiff ℝ ∞ w)
     {R M : ℝ} (hR : tsupport w ⊆ closedBall 0 R) (hM : 0 ≤ M) {k : ℕ}
     (hbound : ∀ A ∈ listsUpTo n k, ∀ x ∈ closedBall (0 : EuclideanPoint n) R,
-      ‖iterLineDeriv A w x‖ ≤ M) :
+      ‖coordPartialWord A w x‖ ≤ M) :
     rapidlyDecreasingSeminorm k w ≤ (1 + n * R ^ 2) ^ k * M := by
   refine Real.iSup_le (fun x => Finset.sup'_le _ _ fun A hA => ?_) (by positivity)
   by_cases hx : x ∈ closedBall (0 : EuclideanPoint n) R
@@ -372,7 +393,7 @@ theorem rapidlyDecreasingSeminorm_le_of_tsupport_subset {w : 𝔽} (hw : ContDif
       linarith
     exact mul_le_mul (pow_le_pow_left₀ (by positivity) hsum k) (hbound A hA x hx)
       (norm_nonneg _) (by positivity)
-  · rw [image_eq_zero_of_notMem_tsupport fun h => hx (hR (tsupport_iterLineDeriv_subset hw A h)),
+  · rw [image_eq_zero_of_notMem_tsupport fun h => hx (hR (tsupport_coordPartialWord_subset hw A h)),
       norm_zero, mul_zero]
     positivity
 
@@ -384,7 +405,7 @@ theorem IsRapidlyDecreasing.compactSmoothSeminorm_le {w : 𝔽} (hw : IsRapidlyD
   refine iSup₂_le fun A hA => iSup₂_le fun x _ => ENNReal.ofReal_le_ofReal ?_
   have hbdd : BddAbove (Set.range fun x : EuclideanPoint n =>
       (listsUpTo n k).sup' ⟨[], nil_mem_listsUpTo k⟩
-        fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.iterLineDeriv A w x‖) :=
+        fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.coordPartialWord A w x‖) :=
     ⟨_, by
       rintro _ ⟨y, rfl⟩
       exact Finset.sup'_le _ _ fun _ hA => hw.weight_mul_norm_le hA y⟩
@@ -392,7 +413,7 @@ theorem IsRapidlyDecreasing.compactSmoothSeminorm_le {w : 𝔽} (hw : IsRapidlyD
     le_add_of_nonneg_right (Finset.sum_nonneg fun i _ => sq_nonneg _)
   refine le_trans ?_ (le_ciSup hbdd x)
   refine le_trans ?_ (Finset.le_sup'
-    (fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.iterLineDeriv A w x‖) hA)
+    (fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.coordPartialWord A w x‖) hA)
   exact le_mul_of_one_le_left (norm_nonneg _) (one_le_pow₀ h1)
 
 /-- **`S(ℝⁿ;A) ⊂ E(Ω;A)`**: a rapidly decreasing function is smooth in every `Ω`. -/
@@ -418,7 +439,7 @@ theorem testFunction_bound_of_rapidlyDecreasingSeminorm_bound {k : ℕ} {C : ℝ
     (hT : ∀ w : 𝔽, IsRapidlyDecreasing w → ‖T w‖ ≤ C * rapidlyDecreasingSeminorm k w)
     {w : 𝔽} (hw : ContDiff ℝ ∞ w) {R M : ℝ} (hR : tsupport w ⊆ closedBall 0 R) (hM : 0 ≤ M)
     (hbound : ∀ A ∈ listsUpTo n k, ∀ x ∈ closedBall (0 : EuclideanPoint n) R,
-      ‖iterLineDeriv A w x‖ ≤ M) :
+      ‖coordPartialWord A w x‖ ≤ M) :
     ‖T w‖ ≤ C * ((1 + n * R ^ 2) ^ k * M) := by
   have hs : HasCompactSupport w :=
     (isCompact_closedBall (0 : EuclideanPoint n) R).of_isClosed_subset (isClosed_tsupport w) hR

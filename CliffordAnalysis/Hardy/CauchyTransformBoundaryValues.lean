@@ -87,10 +87,10 @@ local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 /-- `E(x₀, y) + E(−x₀, y) = −2 (x₀² + |y|²)^{−(n+1)/2} y`. -/
 theorem ckCauchyKernel_add_neg (x₀ : ℝ) (y : EuclideanPoint n) :
     ckCauchyKernel n (x₀, y) + ckCauchyKernel n (-x₀, y) =
-      (-2 * ckSqNorm ((x₀, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2)) •
+      (-2 * ckNormSq ((x₀, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2)) •
         CliffordAlgebra.ι (euclideanQuadraticForm n) y := by
-  have hs : ckSqNorm ((-x₀, y) : ℝ × EuclideanPoint n) = ckSqNorm (x₀, y) := by
-    simp [ckSqNorm]
+  have hs : ckNormSq ((-x₀, y) : ℝ × EuclideanPoint n) = ckNormSq (x₀, y) := by
+    simp [ckNormSq]
   rw [ckCauchyKernel_eq_smul_conj, ckCauchyKernel_eq_smul_conj, hs, ← smul_add, mul_comm,
     mul_smul]
   congr 1
@@ -98,15 +98,15 @@ theorem ckCauchyKernel_add_neg (x₀ : ℝ) (y : EuclideanPoint n) :
   module
 
 /-- `(x₀² + |y|²)^{−(n+1)/2} ≤ ‖y‖^{−(n+1)}` for `y ≠ 0`. -/
-theorem ckSqNorm_rpow_le {x₀ : ℝ} {y : EuclideanPoint n} (hy : y ≠ 0) :
-    ckSqNorm ((x₀, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) ≤
+theorem ckNormSq_rpow_le {x₀ : ℝ} {y : EuclideanPoint n} (hy : y ≠ 0) :
+    ckNormSq ((x₀, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) ≤
       ‖y‖ ^ (-((n : ℝ) + 1)) := by
   have hy' : 0 < ‖y‖ := norm_pos_iff.2 hy
-  have h1 : ‖y‖ ^ 2 ≤ ckSqNorm ((x₀, y) : ℝ × EuclideanPoint n) := by
+  have h1 : ‖y‖ ^ 2 ≤ ckNormSq ((x₀, y) : ℝ × EuclideanPoint n) := by
     have := sq_norm_le_euclideanNormSq y
     show ‖y‖ ^ 2 ≤ x₀ ^ 2 + euclideanNormSq y
     nlinarith [sq_nonneg x₀]
-  calc ckSqNorm ((x₀, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2)
+  calc ckNormSq ((x₀, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2)
       ≤ (‖y‖ ^ 2) ^ (-((n : ℝ) + 1) / 2) :=
         Real.rpow_le_rpow_of_nonpos (by positivity) h1
           (by have : (0 : ℝ) ≤ n := n.cast_nonneg; linarith)
@@ -116,13 +116,15 @@ theorem ckSqNorm_rpow_le {x₀ : ℝ} {y : EuclideanPoint n} (hy : y ≠ 0) :
         push_cast
         ring
 
+@[deprecated (since := "2026-11-18")] alias ckSqNorm_rpow_le := ckNormSq_rpow_le
+
 /-! ### The singular part -/
 
 /-- The integrand of the singular part `S` of the Cauchy transform:
 `(x₀² + |y|²)^{−(n+1)/2} y (φ(x − y) − 1_{‖y‖<1} φ(x))`, `p = (x₀, x)`. -/
 def cauchySingularIntegrand (u : EuclideanPoint n → EuclideanCliffordCoordinates n)
     (p : ℝ × EuclideanPoint n) (y : EuclideanPoint n) : EuclideanCliffordCoordinates n :=
-  ckSqNorm ((p.1, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) •
+  ckNormSq ((p.1, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) •
     cliffordMulCoord n (ckVectorCoordCLM n y)
       (u (p.2 - y) - (ball (0 : EuclideanPoint n) 1).indicator (fun _ => u p.2) y)
 
@@ -142,8 +144,8 @@ theorem norm_cauchySingularIntegrand_le (u : EuclideanPoint n → EuclideanCliff
         ‖u (p.2 - y) - (ball (0 : EuclideanPoint n) 1).indicator (fun _ => u p.2) y‖ := by
   set v := u (p.2 - y) - (ball (0 : EuclideanPoint n) 1).indicator (fun _ => u p.2) y
   have hy' : 0 < ‖y‖ := norm_pos_iff.2 hy
-  have hr0 : 0 ≤ ckSqNorm ((p.1, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) :=
-    Real.rpow_nonneg (ckSqNorm_nonneg _) _
+  have hr0 : 0 ≤ ckNormSq ((p.1, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) :=
+    Real.rpow_nonneg (ckNormSq_nonneg _) _
   rw [cauchySingularIntegrand, norm_smul, Real.norm_eq_abs, abs_of_nonneg hr0]
   have hM : ‖cliffordMulCoord n (ckVectorCoordCLM n y) v‖ ≤
       ‖cliffordMulCoord n‖ * (‖ckVectorCoordCLM n‖ * ‖y‖) * ‖v‖ :=
@@ -155,10 +157,10 @@ theorem norm_cauchySingularIntegrand_le (u : EuclideanPoint n → EuclideanCliff
     rw [← Real.rpow_add_one hy'.ne']
     congr 1
     ring
-  calc ckSqNorm ((p.1, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) *
+  calc ckNormSq ((p.1, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) *
         ‖cliffordMulCoord n (ckVectorCoordCLM n y) v‖
       ≤ ‖y‖ ^ (-((n : ℝ) + 1)) * (‖cliffordMulCoord n‖ * (‖ckVectorCoordCLM n‖ * ‖y‖) * ‖v‖) :=
-        mul_le_mul (ckSqNorm_rpow_le hy) hM (norm_nonneg _) (by positivity)
+        mul_le_mul (ckNormSq_rpow_le hy) hM (norm_nonneg _) (by positivity)
     _ = ‖cliffordMulCoord n‖ * ‖ckVectorCoordCLM n‖ * (‖y‖ ^ (-((n : ℝ) + 1)) * ‖y‖) *
           ‖v‖ := by ring
     _ = _ := by rw [hpow]
@@ -256,8 +258,8 @@ theorem aestronglyMeasurable_cauchySingularIntegrand
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : Continuous u)
     (p : ℝ × EuclideanPoint n) : AEStronglyMeasurable (cauchySingularIntegrand u p) := by
   have h1 : Measurable fun y : EuclideanPoint n =>
-      ckSqNorm ((p.1, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) := by
-    exact (continuous_ckSqNorm.comp (by fun_prop : Continuous fun y : EuclideanPoint n =>
+      ckNormSq ((p.1, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) := by
+    exact (continuous_ckNormSq.comp (by fun_prop : Continuous fun y : EuclideanPoint n =>
       ((p.1, y) : ℝ × EuclideanPoint n))).measurable.pow_const _
   have h2 : Measurable fun y : EuclideanPoint n =>
       u (p.2 - y) - (ball (0 : EuclideanPoint n) 1).indicator (fun _ => u p.2) y :=
@@ -277,11 +279,11 @@ theorem continuous_cauchySingularIntegrand_left
   · subst hy
     simp only [cauchySingularIntegrand, map_zero, zero_apply, smul_zero]
     exact continuous_const
-  have hpos : ∀ p : ℝ × EuclideanPoint n, 0 < ckSqNorm ((p.1, y) : ℝ × EuclideanPoint n) :=
-    fun p => ckSqNorm_pos fun h => hy (congrArg Prod.snd h)
+  have hpos : ∀ p : ℝ × EuclideanPoint n, 0 < ckNormSq ((p.1, y) : ℝ × EuclideanPoint n) :=
+    fun p => ckNormSq_pos fun h => hy (congrArg Prod.snd h)
   have hr : Continuous fun p : ℝ × EuclideanPoint n =>
-      ckSqNorm ((p.1, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) := by
-    exact (continuous_ckSqNorm.comp (by fun_prop : Continuous fun p : ℝ × EuclideanPoint n =>
+      ckNormSq ((p.1, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) := by
+    exact (continuous_ckNormSq.comp (by fun_prop : Continuous fun p : ℝ × EuclideanPoint n =>
       ((p.1, y) : ℝ × EuclideanPoint n))).rpow_const fun p => Or.inl (hpos p).ne'
   have hind : Continuous fun p : ℝ × EuclideanPoint n =>
       (ball (0 : EuclideanPoint n) 1).indicator (fun _ => u p.2) y := by
@@ -358,7 +360,7 @@ theorem cliffordCauchyTransform_add_neg (hn : 1 ≤ n) {C r : ℝ≥0}
   simp only [cliffordCauchyTransform, LinearEquiv.apply_symm_apply]
   rw [← integral_add (hint x₀ hx₀) (hint (-x₀) (neg_ne_zero.2 hx₀))]
   set rr : EuclideanPoint n → ℝ := fun y =>
-    ckSqNorm ((x₀, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) with hrr
+    ckNormSq ((x₀, y) : ℝ × EuclideanPoint n) ^ (-((n : ℝ) + 1) / 2) with hrr
   set g : EuclideanPoint n → EuclideanCliffordCoordinates n := fun y =>
     rr y • cliffordMulCoord n (ckVectorCoordCLM n y) (u (x - y)) with hg
   have hpt : ∀ t, cliffordMulCoord n (𝔈 (ckCauchyKernel n ((x₀, x) - (0, t)))) (u t) +
@@ -372,9 +374,9 @@ theorem cliffordCauchyTransform_add_neg (hn : 1 ≤ n) {C r : ℝ≥0}
   rw [integral_smul, integral_sub_left_eq_self (fun y => g y) volume x]
   congr 1
   have hrc : Continuous rr := by
-    exact (continuous_ckSqNorm.comp (by fun_prop : Continuous fun y : EuclideanPoint n =>
+    exact (continuous_ckNormSq.comp (by fun_prop : Continuous fun y : EuclideanPoint n =>
       ((x₀, y) : ℝ × EuclideanPoint n))).rpow_const
-        fun y => Or.inl (ckSqNorm_pos fun h => hx₀ (congrArg Prod.fst h)).ne'
+        fun y => Or.inl (ckNormSq_pos fun h => hx₀ (congrArg Prod.fst h)).ne'
   set h : EuclideanPoint n → EuclideanCliffordCoordinates n := fun y =>
     rr y • cliffordMulCoord n (ckVectorCoordCLM n y) (u x) with hh
   have hsplit : g = fun y => cauchySingularIntegrand u (x₀, x) y +
@@ -395,7 +397,7 @@ theorem cliffordCauchyTransform_add_neg (hn : 1 ≤ n) {C r : ℝ≥0}
     have hneg : ∀ y, (ball (0 : EuclideanPoint n) 1).indicator h (-y) =
         -(ball (0 : EuclideanPoint n) 1).indicator h y := fun y => by
       have hs : rr (-y) = rr y := by
-        simp only [rr, ckSqNorm, euclideanNormSq, Pi.neg_apply, neg_sq]
+        simp only [rr, ckNormSq, euclideanNormSq, Pi.neg_apply, neg_sq]
       by_cases hb : y ∈ ball (0 : EuclideanPoint n) 1
       · have hb' : -y ∈ ball (0 : EuclideanPoint n) 1 := by simpa using hb
         rw [indicator_of_mem hb, indicator_of_mem hb']

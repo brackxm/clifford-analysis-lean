@@ -67,8 +67,8 @@ theorem ckNormalMul_euclideanCliffordCoordinateEquiv (i : Fin (n + 1))
 for `F` with coordinates continuous on the box. -/
 theorem ckBoxFluxMul_one {a b : EuclideanPoint (n + 1)} (hab : a ≤ b)
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
-    (hF : ContinuousOn (ckCoordinates F ∘ ckSplitCLM n) (Icc a b)) :
-    ckBoxFluxMul a b (fun _ => 1) F = ckBoxFlux a b (ckCoordinates F ∘ ckSplitCLM n) := by
+    (hF : ContinuousOn (ckCoordinates F ∘ ckPointEquiv n) (Icc a b)) :
+    ckBoxFluxMul a b (fun _ => 1) F = ckBoxFlux a b (ckCoordinates F ∘ ckPointEquiv n) := by
   unfold ckBoxFluxMul ckBoxFlux
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_sub, ← (ckNormalMul i).integral_comp_comm (integrableOn_face hF i ⟨hab i, le_rfl⟩),
@@ -88,8 +88,8 @@ theorem smoothCKMonogenicOnNhd_of_contDiffOn_one (hn : 1 ≤ n)
     SmoothCKMonogenicOnNhd F O := by
   refine smoothCKMonogenicOnNhd_of_ckBoxFlux_eq_zero hn hO hF.continuousOn
     fun a b hab hsub => ?_
-  have hc : ContinuousOn (ckCoordinates F ∘ ckSplitCLM n) (Icc a b) :=
-    hF.continuousOn.comp (ckSplitCLM n).continuous.continuousOn hsub
+  have hc : ContinuousOn (ckCoordinates F ∘ ckPointEquiv n) (Icc a b) :=
+    hF.continuousOn.comp (ckPointEquiv n).continuous.continuousOn hsub
   rw [← ckBoxFluxMul_one hab hc]
   have h1 : ContDiffOn ℝ 1 (ckCoordinates fun _ : ℝ × EuclideanPoint n =>
       (1 : EuclideanCliffordAlgebra n)) O :=

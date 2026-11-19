@@ -124,7 +124,7 @@ theorem IsRapidlyDecreasing.exists_weighted_norm_iteratedFDeriv_le
   have hwt : (1 + ‖t‖) ^ N ≤ 2 ^ N * (1 + ∑ i, t i ^ 2) ^ N := by
     rw [← mul_pow]
     refine pow_le_pow_left₀ (by positivity) ?_ N
-    nlinarith [sq_nonneg (‖t‖ - 1), norm_le_euclideanAbs t, euclideanAbs_sq t, norm_nonneg t]
+    nlinarith [sq_nonneg (‖t‖ - 1), norm_le_euclideanNorm t, (sq_euclideanNorm t).trans (euclideanNormSq.eq_1 t), norm_nonneg t]
   have hterm : ∀ ι : Fin j → Fin n, (1 + ∑ i, t i ^ 2) ^ N *
       ‖iteratedFDeriv ℝ j w t (fun m => standardBasisVector (ι m))‖ ≤ S := fun ι => by
     rw [iteratedFDeriv_apply_standardBasisVector hw.1 j ι t]
@@ -172,9 +172,9 @@ theorem isRapidlyDecreasing_boundaryFourierScalar {φ : EuclideanPoint n → ℝ
 `E₁ = −e^{|t|x₀} P₋K` and `P₊ + P₋ = 1`. -/
 theorem cliffordExpUpper_sub_cliffordExpLower_neg (t x : EuclideanPoint n) (y : ℝ) :
     cliffordExpUpper t (y, x) - cliffordExpLower t (-y, x) =
-      Real.exp (-(euclideanAbs t * y)) • cliffordExpBoundary t x := by
+      Real.exp (-(euclideanNorm t * y)) • cliffordExpBoundary t x := by
   rw [cliffordExpUpper_eq, cliffordExpLower_eq]
-  have he : Real.exp (euclideanAbs t * (-y, x).1) = Real.exp (-(euclideanAbs t * y)) := by
+  have he : Real.exp (euclideanNorm t * (-y, x).1) = Real.exp (-(euclideanNorm t * y)) := by
     congr 1; simp only; ring
   rw [he, sub_neg_eq_add, ← smul_add]
   congr 1
@@ -186,28 +186,28 @@ theorem cliffordExpUpper_sub_cliffordExpLower_neg (t x : EuclideanPoint n) (y : 
 def cutoffExpSmulKernel (α : EuclideanPoint n → ℝ)
     (Φ : EuclideanPoint n → EuclideanCliffordCoordinates n) (z : ℝ × EuclideanPoint n) :
     EuclideanCliffordCoordinates n :=
-  α z.2 • (Real.exp (-(euclideanAbs z.2 * z.1 ^ 2)) • Φ z.2)
+  α z.2 • (Real.exp (-(euclideanNorm z.2 * z.1 ^ 2)) • Φ z.2)
 
 theorem contDiff_cutoffExpSmulKernel {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α)
-    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     {Φ : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hΦ : ContDiffOn ℝ ∞ Φ {t | t ≠ 0}) : ContDiff ℝ ∞ (cutoffExpSmulKernel α Φ) := by
   refine contDiff_iff_contDiffAt.2 fun z => ?_
   by_cases ht : z.2 = 0
   · refine (contDiffAt_const (c := (0 : EuclideanCliffordCoordinates n))).congr_of_eventuallyEq ?_
-    have hopen : IsOpen {w : ℝ × EuclideanPoint n | euclideanAbs w.2 < ρ} :=
-      isOpen_lt (continuous_euclideanAbs.comp continuous_snd) continuous_const
-    have hz : z ∈ {w : ℝ × EuclideanPoint n | euclideanAbs w.2 < ρ} := by
-      change euclideanAbs z.2 < ρ
+    have hopen : IsOpen {w : ℝ × EuclideanPoint n | euclideanNorm w.2 < ρ} :=
+      isOpen_lt (continuous_euclideanNorm.comp continuous_snd) continuous_const
+    have hz : z ∈ {w : ℝ × EuclideanPoint n | euclideanNorm w.2 < ρ} := by
+      change euclideanNorm z.2 < ρ
       rw [ht]
-      simpa [euclideanAbs] using hρ
+      simpa [euclideanNorm, euclideanNormSq] using hρ
     filter_upwards [hopen.mem_nhds hz] with w hw
     simp only [cutoffExpSmulKernel]
     rw [hα0 w.2 (le_of_lt hw), zero_smul]
   · have he : ContDiffAt ℝ ∞ (fun z : ℝ × EuclideanPoint n =>
-        Real.exp (-(euclideanAbs z.2 * z.1 ^ 2))) z :=
+        Real.exp (-(euclideanNorm z.2 * z.1 ^ 2))) z :=
       Real.contDiff_exp.contDiffAt.comp z
-        (((contDiffAt_euclideanAbs ht).comp z contDiff_snd.contDiffAt).mul
+        (((contDiffAt_euclideanNorm ht).comp z contDiff_snd.contDiffAt).mul
           (contDiff_fst.pow 2).contDiffAt).neg
     have hΦz : ContDiffAt ℝ ∞ (fun z : ℝ × EuclideanPoint n => Φ z.2) z :=
       (hΦ.contDiffAt (isOpen_ne.mem_nhds ht)).comp z contDiff_snd.contDiffAt
@@ -218,15 +218,15 @@ theorem contDiff_cutoffExpSmulKernel {α : EuclideanPoint n → ℝ} (hα : Cont
 `(1 + ‖t‖)^N ‖D_t^j (α e^{−|t| s²} Φ)(t)‖ ≤ M` for `j ≤ N`. -/
 theorem exists_weighted_norm_iteratedFDeriv_cutoffExpSmulKernel_le
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A)
     {Φ : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hΦ : ContDiffOn ℝ ∞ Φ {t | t ≠ 0}) (N : ℕ) {MΦ : ℝ}
-    (hMΦ : ∀ l ≤ N, ∀ t : EuclideanPoint n, ρ ≤ euclideanAbs t →
+    (hMΦ : ∀ l ≤ N, ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t →
       (1 + ‖t‖) ^ N * ‖iteratedFDerivWithin ℝ l Φ {t | t ≠ 0} t‖ ≤ MΦ) :
     ∃ M, ∀ s : ℝ, |s| ≤ 1 → ∀ j ≤ N, ∀ t : EuclideanPoint n, (1 + ‖t‖) ^ N *
       ‖iteratedFDeriv ℝ j (fun t => cutoffExpSmulKernel α Φ (s, t)) t‖ ≤ M := by
-  obtain ⟨D, hD1, hD⟩ := exists_norm_iteratedFDerivWithin_exp_euclideanAbs_le (n := n) N hρ
+  obtain ⟨D, hD1, hD⟩ := exists_norm_iteratedFDerivWithin_exp_euclideanNorm_le (n := n) N hρ
   choose Aα hAα using hαb
   set Aa : ℝ := ∑ j ∈ Finset.range (N + 1), |Aα j|
   have hAa : 0 ≤ Aa := Finset.sum_nonneg fun _ _ => abs_nonneg _
@@ -237,20 +237,20 @@ theorem exists_weighted_norm_iteratedFDeriv_cutoffExpSmulKernel_le
   have hM0 : 0 ≤ 2 ^ N * Aa * (2 ^ N * (N.factorial * 2 ^ N * D ^ N) * MΦ') := by
     have : 0 ≤ D := by linarith
     positivity
-  by_cases ht : ρ ≤ euclideanAbs t
+  by_cases ht : ρ ≤ euclideanNorm t
   · set U : Set (EuclideanPoint n) := {t | t ≠ 0}
     have hUo : IsOpen U := isOpen_ne
     have hU : UniqueDiffOn ℝ U := hUo.uniqueDiffOn
     have htU : t ∈ U := fun h0 => by
-      have : euclideanAbs t = 0 := by rw [h0]; simp [euclideanAbs]
+      have : euclideanNorm t = 0 := by rw [h0]; simp [euclideanNorm, euclideanNormSq]
       linarith
     have hy0 : 0 ≤ s ^ 2 := sq_nonneg s
     have hy1 : s ^ 2 ≤ 1 := by
       rw [sq_le_one_iff_abs_le_one]; exact hs
-    set e : EuclideanPoint n → ℝ := fun t => Real.exp (-(euclideanAbs t * s ^ 2))
+    set e : EuclideanPoint n → ℝ := fun t => Real.exp (-(euclideanNorm t * s ^ 2))
     have he : ContDiffOn ℝ ∞ e U := fun t ht =>
       (Real.contDiff_exp.contDiffAt.comp t
-        ((contDiffAt_euclideanAbs ht).mul contDiffAt_const).neg).contDiffWithinAt
+        ((contDiffAt_euclideanNorm ht).mul contDiffAt_const).neg).contDiffWithinAt
     have hEs : ContDiffOn ℝ ∞ (fun t => e t • Φ t) U := he.smul hΦ
     have hW : 0 < (1 + ‖t‖) ^ N := by positivity
     have hbe : ∀ l ≤ N, ‖iteratedFDerivWithin ℝ l e U t‖ ≤ N.factorial * 2 ^ N * D ^ N :=
@@ -296,8 +296,8 @@ theorem exists_weighted_norm_iteratedFDeriv_cutoffExpSmulKernel_le
       _ = _ := by field_simp
   · replace ht := not_le.1 ht
     have hev : (fun t => cutoffExpSmulKernel α Φ (s, t)) =ᶠ[𝓝 t] fun _ => 0 := by
-      have hopen : IsOpen {s : EuclideanPoint n | euclideanAbs s < ρ} :=
-        isOpen_lt continuous_euclideanAbs continuous_const
+      have hopen : IsOpen {s : EuclideanPoint n | euclideanNorm s < ρ} :=
+        isOpen_lt continuous_euclideanNorm continuous_const
       filter_upwards [hopen.mem_nhds ht] with w hw
       simp only [cutoffExpSmulKernel]
       rw [hα0 w (le_of_lt hw), zero_smul]
@@ -311,10 +311,10 @@ theorem exists_weighted_norm_iteratedFDeriv_cutoffExpSmulKernel_le
 `∫ φ(x) [LT(x₀, x) − LT(−x₀, x)] dx`, at `s = 0` that of `⟨FT, φ⟩`. -/
 def cliffordLaplaceJumpKernel (α φ : EuclideanPoint n → ℝ) (z : ℝ × EuclideanPoint n) :
     EuclideanCliffordCoordinates n :=
-  α z.2 • (Real.exp (-(euclideanAbs z.2 * z.1 ^ 2)) • boundaryFourierScalar φ z.2)
+  α z.2 • (Real.exp (-(euclideanNorm z.2 * z.1 ^ 2)) • boundaryFourierScalar φ z.2)
 
 theorem contDiff_cliffordLaplaceJumpKernel {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α)
-    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0) {φ : EuclideanPoint n → ℝ}
+    {ρ : ℝ} (hρ : 0 < ρ) (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0) {φ : EuclideanPoint n → ℝ}
     (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ) :
     ContDiff ℝ ∞ (cliffordLaplaceJumpKernel α φ) :=
   contDiff_cutoffExpSmulKernel hα hρ hα0
@@ -325,7 +325,7 @@ theorem contDiff_cliffordLaplaceJumpKernel {α : EuclideanPoint n → ℝ} (hα 
 the rapid decay of `Ψ` and `‖D^j e^{−|t| y}‖ ≤ N! (1 + y)^N D^N` on `|t| ≥ ρ`. -/
 theorem exists_weighted_norm_iteratedFDeriv_cliffordLaplaceJumpKernel_le
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) {φ : EuclideanPoint n → ℝ}
     (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ) (N : ℕ) :
     ∃ M, ∀ s : ℝ, |s| ≤ 1 → ∀ j ≤ N, ∀ t : EuclideanPoint n, (1 + ‖t‖) ^ N *
@@ -335,7 +335,7 @@ theorem exists_weighted_norm_iteratedFDeriv_cliffordLaplaceJumpKernel_le
   exact exists_weighted_norm_iteratedFDeriv_cutoffExpSmulKernel_le hα hρ hα0 hαb
     hΨr.1.contDiffOn N fun l hl t ht => by
       have htU : t ∈ {t : EuclideanPoint n | t ≠ 0} := fun h0 => by
-        have : euclideanAbs t = 0 := by rw [h0]; simp [euclideanAbs]
+        have : euclideanNorm t = 0 := by rw [h0]; simp [euclideanNorm, euclideanNormSq]
         linarith
       rw [iteratedFDerivWithin_of_isOpen l isOpen_ne htU]
       exact hMΨ l hl t
@@ -347,7 +347,7 @@ section Jump
 variable {T : (EuclideanPoint n → EuclideanCliffordCoordinates n) → EuclideanCliffordCoordinates n}
   {k : ℕ} {C : ℝ} (hT : IsTemperedFunctional T k C)
   {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-  (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+  (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
   (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A)
   {φ : EuclideanPoint n → ℝ} (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ)
 include hT hα hρ hα0 hαb hφ hφc
@@ -398,7 +398,7 @@ theorem integral_smul_cliffordLaplaceDist_jump_eq {y : ℝ} (hy : 0 < y) :
   rw [Pi.sub_apply, ← integral_sub hiU' hiL']
   have hpt : ∀ x, φ x • (α t • 𝔈 (cliffordExpUpper t (y, x))) -
       φ x • (α t • 𝔈 (cliffordExpLower t (-y, x))) =
-      α t • (Real.exp (-(euclideanAbs t * y)) • (φ x • 𝔈 (cliffordExpBoundary t x))) :=
+      α t • (Real.exp (-(euclideanNorm t * y)) • (φ x • 𝔈 (cliffordExpBoundary t x))) :=
     fun x => by
       rw [← smul_sub, ← smul_sub, ← map_sub, cliffordExpUpper_sub_cliffordExpLower_neg, map_smul,
         smul_comm (φ x), smul_comm (φ x)]
@@ -439,11 +439,11 @@ theorem apply_cutoff_smul_boundaryFourierScalar
     (hsub : ∀ w₁ w₂ : EuclideanPoint n → EuclideanCliffordCoordinates n, ContDiff ℝ ∞ w₁ →
       ContDiff ℝ ∞ w₂ → T (w₁ - w₂) = T w₁ - T w₂)
     {R : ℝ} (hsupp : ∀ w : EuclideanPoint n → EuclideanCliffordCoordinates n, ContDiff ℝ ∞ w →
-      ∀ r < R, (∀ t, r ≤ euclideanAbs t → w t = 0) → T w = 0)
-    {r : ℝ} (hr : r < R) (hα1 : ∀ t, r ≤ euclideanAbs t → α t = 1) :
+      ∀ r < R, (∀ t, r ≤ euclideanNorm t → w t = 0) → T w = 0)
+    {r : ℝ} (hr : r < R) (hα1 : ∀ t, r ≤ euclideanNorm t → α t = 1) :
     (T fun t => α t • boundaryFourierScalar φ t) = T (boundaryFourierScalar φ) := by
   have hΨ := (isRapidlyDecreasing_boundaryFourierScalar hφ hφc).1
-  exact eq_of_eqOn_euclideanAbs_ge hsub hsupp (hα.smul hΨ) hΨ hr fun t ht => by
+  exact eq_of_eqOn_euclideanNorm_ge hsub hsupp (hα.smul hΨ) hΨ hr fun t ht => by
     rw [hα1 t ht, one_smul]
 
 /-- **Theorem 31.11 tested against a real test function** [BDS82, 31.11, pp. 258–259]: for `T`
@@ -455,8 +455,8 @@ theorem tendsto_integral_smul_cliffordLaplaceDist_jump_of_vanish
     (hsub : ∀ w₁ w₂ : EuclideanPoint n → EuclideanCliffordCoordinates n, ContDiff ℝ ∞ w₁ →
       ContDiff ℝ ∞ w₂ → T (w₁ - w₂) = T w₁ - T w₂)
     {R : ℝ} (hsupp : ∀ w : EuclideanPoint n → EuclideanCliffordCoordinates n, ContDiff ℝ ∞ w →
-      ∀ r < R, (∀ t, r ≤ euclideanAbs t → w t = 0) → T w = 0)
-    {r : ℝ} (hr : r < R) (hα1 : ∀ t, r ≤ euclideanAbs t → α t = 1) :
+      ∀ r < R, (∀ t, r ≤ euclideanNorm t → w t = 0) → T w = 0)
+    {r : ℝ} (hr : r < R) (hα1 : ∀ t, r ≤ euclideanNorm t → α t = 1) :
     Tendsto (fun y => ∫ x, φ x • (𝔈 (cliffordLaplaceUpperDist T α (y, x)) -
       𝔈 (cliffordLaplaceLowerDist T α (-y, x)))) (𝓝[>] 0)
       (𝓝 (T (boundaryFourierScalar φ))) := by

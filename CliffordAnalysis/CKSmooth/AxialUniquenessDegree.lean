@@ -282,9 +282,9 @@ theorem eqOn_zero_of_smoothAxialMul_axis (hn : 1 ≤ n) {k : ℕ}
       have hRγ := contDiffOn_axialRadialDeriv_of_isOpen hγs hW
       rw [axialRadialDeriv_iterate_add hW (contDiffOn_const.mul hγs)
         (contDiffOn_snd.mul hRγ) j ht] at hT
-      try dsimp only at hT
+      dsimp only at hT
       rw [axialRadialDeriv_iterate_const_mul hW hγs _ j ht] at hT
-      try dsimp only at hT
+      dsimp only at hT
       have hpos : (0 : ℝ) < ν + j := by
         have : (1 : ℝ) ≤ n := by exact_mod_cast hn
         simp only [hνdef]

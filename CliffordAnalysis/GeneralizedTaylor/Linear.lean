@@ -5,14 +5,14 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Polyaxial.Decomposition
+public import CliffordAnalysis.Polyaxial.PolyaxialUniqueness
 
 /-!
 # The generalized Taylor and polyaxial maps are linear
 
 For `ℝ^{a+b} = ℝ^a × ℝ^b`, `0 < a`, `0 < b`, and `f`, `g` monogenic on an open set containing
 `B(0, R)`: the maps `f ↦ f_k` (`GeneralizedTaylor/Series.lean`), `f ↦ Π_{(k)} f`
-(`Polyaxial/Expansion.lean`) and `f ↦ T_k(f)` (`GeneralizedTaylor/Coefficient.lean`) are
+(`Polyaxial/PolyaxialExpansion.lean`) and `f ↦ T_k(f)` (`GeneralizedTaylor/Coefficient.lean`) are
 linear — [DSS92, II.5.2, p. 269, and II.2.3.3, p. 237], where `Π(k)` and `Π_{(k)}` are linear
 operators.
 

@@ -263,7 +263,7 @@ theorem section_3_filter_derivative {σ : ℝ} (hσ : 0 < σ) (α : Fin m → �
     (x : EuclideanSpace ℝ (Fin m)) :
     hermiteFilterMulti σ α x =
       σ ^ (∑ j, α j) / √(2 ^ (∑ j, α j) * ∏ j, ((α j).factorial : ℝ)) * (1 / (√π * σ)) ^ m *
-        euclideanMultiPartial α (fun y => rexp (-(∑ j, y j ^ 2) / σ ^ 2)) x := sorry
+        euclideanPartialMulti α (fun y => rexp (-(∑ j, y j ^ 2) / σ ^ 2)) x := sorry
 
 /-- **[BDeSS03, §3]**, p. 7: the operator `∑ⱼ uⱼ ∂/∂(xⱼ/σ)` whose powers define `F̃_i^σ` is `σ`
 times the derivative `∂_u = ∑ⱼ uⱼ ∂/∂xⱼ` in the direction `u`, on functions differentiable at
@@ -278,7 +278,7 @@ theorem section_3_generating_term {σ : ℝ} (hσ : 0 < σ) (i : ℕ) (u x : Euc
     hermiteFilterGeneratingTerm σ i u x = (1 / (√π * σ)) ^ m *
       ∑ k ∈ Finset.Nat.antidiagonalTuple m i, euclideanMonomial k u /
         (∏ j, ((k j).factorial : ℝ)) *
-          (σ ^ i * euclideanMultiPartial k (fun y => rexp (-(∑ j, y j ^ 2) / σ ^ 2)) x) := sorry
+          (σ ^ i * euclideanPartialMulti k (fun y => rexp (-(∑ j, y j ^ 2) / σ ^ 2)) x) := sorry
 
 /-- **[BDeSS03, §3]**, p. 7: `F̃_{i₁}^σ(u; x) = 2^{i₁/2} ∑_{|α| = i₁} (α!)^{−1/2} u^α D_α^σ(x)`. -/
 theorem section_3_generating_term_filter {σ : ℝ} (hσ : 0 < σ) (i : ℕ)
@@ -293,7 +293,7 @@ theorem section_3_filter_from_generating_term {σ : ℝ} (hσ : 0 < σ) (α : Fi
     (x u : EuclideanSpace ℝ (Fin m)) :
     hermiteFilterMulti σ α x = 1 / 2 ^ (((∑ j, α j : ℕ) : ℝ) / 2) *
       (1 / √(∏ j, ((α j).factorial : ℝ))) *
-        euclideanMultiPartial α (fun v => hermiteFilterGeneratingTerm σ (∑ j, α j) v x) u := sorry
+        euclideanPartialMulti α (fun v => hermiteFilterGeneratingTerm σ (∑ j, α j) v x) u := sorry
 
 /-- **[BDeSS03, §3]**, pp. 7–8: the generating function
 `F̃^σ(u; x) = ∑_{i₁} 2^{−i₁/2} (1/i₁!)(∑ⱼ uⱼ ∂/∂(xⱼ/σ))^{i₁} (Ṽ^σ(x))²
@@ -309,7 +309,7 @@ theorem section_3_generating {σ : ℝ} (hσ : 0 < σ) (u x : EuclideanSpace ℝ
 theorem section_3_filter_from_generating {σ : ℝ} (hσ : 0 < σ) (α : Fin m → ℕ)
     (x : EuclideanSpace ℝ (Fin m)) :
     hermiteFilterMulti σ α x = 1 / √(∏ j, ((α j).factorial : ℝ)) *
-      euclideanMultiPartial α (fun u => hermiteFilterGenerating σ u x) 0 := sorry
+      euclideanPartialMulti α (fun u => hermiteFilterGenerating σ u x) 0 := sorry
 
 /-- **[BDeSS03, §3]**, p. 8: for `L ∈ L²(ℝᵐ)`,
 `L_α^σ(t) = (L ⋆ D_α^σ)(t) = (α!)^{−1/2} (∂^α/∂u^α (L ⋆ F̃^σ(u; ·))(t))_{u=0}`. -/
@@ -317,7 +317,7 @@ theorem section_3_coefficient_from_generating {σ : ℝ} (hσ : 0 < σ)
     {L : EuclideanSpace ℝ (Fin m) → ℝ} (hL : MemLp L 2 volume) (α : Fin m → ℕ)
     (t : EuclideanSpace ℝ (Fin m)) :
     hermiteCoefficientMulti σ L α t = 1 / √(∏ j, ((α j).factorial : ℝ)) *
-      euclideanMultiPartial α (fun u => hermiteCoefficientGenerating σ L u t) 0 := sorry
+      euclideanPartialMulti α (fun u => hermiteCoefficientGenerating σ L u t) 0 := sorry
 
 /-- **[BDeSS03, §3]**, p. 8: the generating function of the Hermite coefficients, for
 `L ∈ L²(ℝᵐ)`: the series `L̃^σ(u; t) = ∑_α (1/α!) u^α (∂^α/∂u^α L^σ(u; t))_{u=0}` sums to
@@ -325,7 +325,7 @@ theorem section_3_coefficient_from_generating {σ : ℝ} (hσ : 0 < σ)
 theorem section_3_coefficient_generating {σ : ℝ} (hσ : 0 < σ)
     {L : EuclideanSpace ℝ (Fin m) → ℝ} (hL : MemLp L 2 volume) (u t : EuclideanSpace ℝ (Fin m)) :
     HasSum (fun α => euclideanMonomial α u / (∏ j, ((α j).factorial : ℝ)) *
-        euclideanMultiPartial α (fun v => hermiteCoefficientGenerating σ L v t) 0)
+        euclideanPartialMulti α (fun v => hermiteCoefficientGenerating σ L v t) 0)
         (hermiteCoefficientGenerating σ L u t) := sorry
 
 /-- **[BDeSS03, §3]**, p. 8: the generating function of the Hermite coefficients, for
@@ -578,7 +578,7 @@ theorem section_5_combined_printed : ¬ ∀ m : ℕ, 2 ≤ m →
       (∀ s ∈ range (k + 1), Z s ∈ homogeneousCliffordSubmodule m (k - s)) →
       (∀ s ∈ range (k + 1), PolynomialRightMonogenic (Z s)) → ∀ x : EuclideanPoint m,
         gaussianDirectionalTerm k u x • (1 : EuclideanCliffordAlgebra m) =
-          bdessPropositionConstant m • ∑ s ∈ range (k + 1), (-1 : ℝ) ^ (k - s) •
+          printedHermiteFourierConstant m • ∑ s ∈ range (k + 1), (-1 : ℝ) ^ (k - s) •
             (CliffordAlgebra.ι (euclideanQuadraticForm m) u ^ s *
               smoothRightDirac^[s] (fun y => cliffordPolynomialRealize m (Z s) y *
                 algebraMap ℝ (EuclideanCliffordAlgebra m) (gaussian y)) x) := sorry
@@ -643,7 +643,7 @@ theorem section_5_decomposition_printed : ¬ ∀ m : ℕ, 2 ≤ m →
       (∀ s ∈ range (k + 1), Z s ∈ homogeneousCliffordSubmodule m (k - s)) →
       (∀ s ∈ range (k + 1), PolynomialRightMonogenic (Z s)) → ∀ x : EuclideanPoint m,
         gaussianDirectionalTerm k u x • (1 : EuclideanCliffordAlgebra m) =
-          bdessPropositionConstant m • ∑ s ∈ range (k + 1), (-1 : ℝ) ^ (k - s) •
+          printedHermiteFourierConstant m • ∑ s ∈ range (k + 1), (-1 : ℝ) ^ (k - s) •
             (CliffordAlgebra.ι (euclideanQuadraticForm m) u ^ s *
               cliffordPolynomialRealize m (Z s) x * cliffordHermiteFactorBar s (k - s) x *
                 algebraMap ℝ (EuclideanCliffordAlgebra m) (gaussian x)) := sorry
@@ -687,7 +687,7 @@ theorem section_5_decomposition_sigma_printed : ¬ ∀ m : ℕ, 2 ≤ m →
       (∀ s ∈ range (k + 1), PolynomialRightMonogenic (Z s)) → ∀ σ : ℝ, 0 < σ →
         ∀ x : EuclideanPoint m,
           gaussianDirectionalTerm k u (σ⁻¹ • x) • (1 : EuclideanCliffordAlgebra m) =
-            (bdessPropositionConstant m / σ ^ k) • ∑ s ∈ range (k + 1),
+            (printedHermiteFourierConstant m / σ ^ k) • ∑ s ∈ range (k + 1),
               ((-1 : ℝ) ^ (k - s) * σ ^ s) • (CliffordAlgebra.ι (euclideanQuadraticForm m) u ^ s *
                 cliffordPolynomialRealize m (Z s) x * cliffordHermiteFactorBar s (k - s) (σ⁻¹ • x) *
                   algebraMap ℝ (EuclideanCliffordAlgebra m) (gaussian (σ⁻¹ • x))) := sorry
@@ -725,7 +725,7 @@ theorem section_5_filter_eq_generatingTerm {m : ℕ} {σ : ℝ} (hσ : 0 < σ) (
     (x v : EuclideanSpace ℝ (Fin m)) :
     hermiteFilterMulti (√2 * σ) α x = 1 / 2 ^ (((∑ j, α j : ℕ) : ℝ) / 2) *
       (1 / √(∏ j, ((α j).factorial : ℝ))) *
-        euclideanMultiPartial α
+        euclideanPartialMulti α
           (fun u => hermiteFilterGeneratingTerm (√2 * σ) (∑ j, α j) u x) v := sorry
 
 /-- **[BDeSS03, §5]**, p. 14, the final formula, as printed:
@@ -746,7 +746,7 @@ theorem section_5_final_printed : ¬ ∀ m : ℕ, 2 ≤ m → ∀ σ : ℝ, 0 < 
           cliffordPolynomialRealize m (Z u s) x) →
       ∀ v : EuclideanPoint m,
         hermiteFilterMulti (√2 * σ) α (WithLp.toLp 2 x) • (1 : EuclideanCliffordAlgebra m) =
-          bdessFilterConstant m σ i • (1 / √(∏ j, ((α j).factorial : ℝ))) •
+          printedHermiteFilterConstant m σ i • (1 / √(∏ j, ((α j).factorial : ℝ))) •
             ∑ s ∈ range (i + 1), ((-1 : ℝ) ^ (i - s) * σ ^ s) •
               (smoothPartialMulti α (fun u => CliffordAlgebra.ι (euclideanQuadraticForm m) u ^ s *
                 cliffordPolynomialRealize m (Z u s) x) v *

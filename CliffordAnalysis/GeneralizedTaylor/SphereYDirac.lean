@@ -22,8 +22,8 @@ of `D(k)` with `∂_x + ∂_y` that the source refers to II.1.12.2, Corollary 2.
   `polynomialScalarMul_clifford_smul` — a generator outside the block anticommutes with `∂_x` and
   `x`, and commutes with `E_x` and scalar multiplication.
 * `blockProjection_generator_smul` — **`Π(k)(e_{a+j} P) = e_{a+j} Π(k) P`**.
-* `coordMulLeft`, `euclideanMulLeft`, `xSphereMulLeft`, `xSphereMulLeft_xSphereContinuousL2` — left
-  multiplication on coordinates and on `L₂(S^{a−1}; Cl_{0,a+b})`.
+* `xSphereMulLeft`, `xSphereMulLeft_xSphereContinuousL2` — left multiplication on
+  `L₂(S^{a−1}; Cl_{0,a+b})`.
 * `inner_xSphereMulLeft_generator` — a generator is skew: `⟪e u, w⟫ = −⟪u, e w⟫`.
 * `xSphereRestrictCoord_clifford_smul`, `xSphereMulLeft_mem_xSphereDegreeL2` — `e_{a+j}` keeps the
   space of degree `k`.
@@ -149,46 +149,34 @@ theorem blockProjection_generator_smul (ha : 0 < a) (hb : 0 < b) (k : ℕ) (j : 
 
 /-! ## On `L₂(S^{a−1}; Cl_{0,a+b})` -/
 
-/-- Left multiplication by `c`, on coordinates. -/
-def coordMulLeft (c : EuclideanCliffordAlgebra (a + b)) :
-    EuclideanCliffordCoordinates (a + b) →L[ℝ] EuclideanCliffordCoordinates (a + b) :=
-  LinearMap.toContinuousLinearMap ((euclideanCliffordCoordinateEquiv (a + b)).toLinearMap ∘ₗ
-    LinearMap.mulLeft ℝ c ∘ₗ (euclideanCliffordCoordinateEquiv (a + b)).symm.toLinearMap)
-
-theorem coordMulLeft_apply (c p : EuclideanCliffordAlgebra (a + b)) :
-    coordMulLeft c (𝔈 p) = 𝔈 (c * p) := by
-  simp [coordMulLeft]
-
-/-- Left multiplication by `c`, on Euclidean coordinates. -/
-def euclideanMulLeft (c : EuclideanCliffordAlgebra (a + b)) :
-    EuclideanSpace ℝ (Finset (Fin (a + b))) →L[ℝ] EuclideanSpace ℝ (Finset (Fin (a + b))) :=
-  (cliffordCoordinatesEuclideanEquiv (a + b)).toContinuousLinearMap ∘L coordMulLeft c ∘L
-    (cliffordCoordinatesEuclideanEquiv (a + b)).symm.toContinuousLinearMap
+@[deprecated (since := "2026-11-18")] alias coordMulLeft := cliffordCoordMulLeft
+@[deprecated (since := "2026-11-18")] alias coordMulLeft_apply := cliffordCoordMulLeft_apply
+@[deprecated (since := "2026-11-18")] alias euclideanMulLeft := cliffordEuclideanMulLeft
 
 /-- Left multiplication by `c`, on `L₂(S^{a−1}; Cl_{0,a+b})`. -/
 def xSphereMulLeft (c : EuclideanCliffordAlgebra (a + b)) : XSphereL2 a b →L[ℝ] XSphereL2 a b :=
-  (euclideanMulLeft c).compLpL 2 (sphereMeasure a)
+  (cliffordEuclideanMulLeft c).compLpL 2 (sphereMeasure a)
 
 theorem xSphereMulLeft_xSphereContinuousL2 (c : EuclideanCliffordAlgebra (a + b))
     (F : C(unitSphere a, EuclideanCliffordCoordinates (a + b))) :
     xSphereMulLeft c (xSphereContinuousL2 a b F) =
-      xSphereContinuousL2 a b ⟨fun ω => coordMulLeft c (F ω),
-        (coordMulLeft c).continuous.comp F.continuous⟩ := by
+      xSphereContinuousL2 a b ⟨fun ω => cliffordCoordMulLeft c (F ω),
+        (cliffordCoordMulLeft c).continuous.comp F.continuous⟩ := by
   refine Lp.ext ?_
   filter_upwards [ContinuousLinearMap.coeFn_compLpL (μ := sphereMeasure a) (p := 2)
-      (euclideanMulLeft c) (xSphereContinuousL2 a b F), xSphereContinuousL2_ae_eq F,
-    xSphereContinuousL2_ae_eq ⟨fun ω => coordMulLeft c (F ω),
-      (coordMulLeft c).continuous.comp F.continuous⟩] with ω h₁ h₂ h₃
-  change (euclideanMulLeft c).compLpL 2 (sphereMeasure a) _ ω = _
+      (cliffordEuclideanMulLeft c) (xSphereContinuousL2 a b F), xSphereContinuousL2_ae_eq F,
+    xSphereContinuousL2_ae_eq ⟨fun ω => cliffordCoordMulLeft c (F ω),
+      (cliffordCoordMulLeft c).continuous.comp F.continuous⟩] with ω h₁ h₂ h₃
+  change (cliffordEuclideanMulLeft c).compLpL 2 (sphereMeasure a) _ ω = _
   rw [h₁, h₃, h₂]
-  simp [euclideanMulLeft]
+  simp [cliffordEuclideanMulLeft]
 
 /-- **A `y`-vector is skew**: `⟪e u, w⟫ = −⟪u, e w⟫` on `L₂(S^{a−1}; Cl_{0,a+b})`, as `ē = −e`. -/
 theorem inner_xSphereMulLeft_generator (j : Fin (a + b)) (u w : XSphereL2 a b) :
     inner ℝ (xSphereMulLeft (euclideanCliffordGenerator j) u) w =
       -inner ℝ u (xSphereMulLeft (euclideanCliffordGenerator j) w) := by
   set e := euclideanCliffordGenerator (n := a + b) j
-  set T := euclideanMulLeft (a := a) (b := b) e with hT
+  set T := cliffordEuclideanMulLeft (n := a + b) e with hT
   have hpt : ∀ v w : EuclideanSpace ℝ (Finset (Fin (a + b))),
       inner ℝ (T v) w = -inner ℝ v (T w) := by
     intro v w
@@ -200,7 +188,7 @@ theorem inner_xSphereMulLeft_generator (j : Fin (a + b)) (u w : XSphereL2 a b) :
         ((cliffordCoordinatesEuclideanEquiv (a + b)).symm w), by simp⟩
     have hTp : ∀ r, T (cliffordCoordinatesEuclideanEquiv (a + b) (𝔈 r)) =
         cliffordCoordinatesEuclideanEquiv (a + b) (𝔈 (e * r)) := fun r => by
-      simp [hT, euclideanMulLeft, coordMulLeft_apply]
+      simp [hT, cliffordEuclideanMulLeft, cliffordCoordMulLeft_apply]
     rw [hTp, hTp, inner_cliffordCoordinatesEuclideanEquiv_euclideanCliffordCoordinateEquiv,
       inner_cliffordCoordinatesEuclideanEquiv_euclideanCliffordCoordinateEquiv, cliffordConj_mul,
       cliffordConj_generator, ← map_neg]
@@ -218,11 +206,11 @@ theorem inner_xSphereMulLeft_generator (j : Fin (a + b)) (u w : XSphereL2 a b) :
 theorem xSphereRestrictCoord_clifford_smul (ρ : ℝ) (y : EuclideanPoint b)
     (c : EuclideanCliffordAlgebra (a + b)) (P : CliffordPolynomial (a + b)) :
     xSphereRestrictCoord (a := a) ρ y (c • P) =
-      ⟨fun ω => coordMulLeft c (xSphereRestrictCoord ρ y P ω),
-        (coordMulLeft c).continuous.comp (xSphereRestrictCoord ρ y P).continuous⟩ := by
+      ⟨fun ω => cliffordCoordMulLeft c (xSphereRestrictCoord ρ y P ω),
+        (cliffordCoordMulLeft c).continuous.comp (xSphereRestrictCoord ρ y P).continuous⟩ := by
   ext ω t
   simp only [xSphereRestrictCoord, LinearMap.coe_mk, AddHom.coe_mk, ContinuousMap.coe_mk,
-    cliffordPolynomialRealize_clifford_smul, Pi.smul_apply, smul_eq_mul, coordMulLeft_apply]
+    cliffordPolynomialRealize_clifford_smul, Pi.smul_apply, smul_eq_mul, cliffordCoordMulLeft_apply]
 
 /-- **A `y`-vector keeps the space of degree `k`.** -/
 theorem xSphereMulLeft_mem_xSphereDegreeL2 (ha : 0 < a) (hb : 0 < b) (k : ℕ) (j : Fin b)
@@ -273,19 +261,19 @@ theorem offAxisGeneralizedTaylorFunction_generator_mul (ha : 0 < a) (hb : 0 < b)
   rw [← he]
   have hc' : Continuous fun ω : unitSphere a =>
       𝔈 (e * f (xSpherePoint ‖axialXPart z‖ (axialYPart z) ω)) :=
-    ((coordMulLeft e).continuous.comp hc).congr fun ω => coordMulLeft_apply _ _
+    ((cliffordCoordMulLeft e).continuous.comp hc).congr fun ω => cliffordCoordMulLeft_apply _ _
   have hL : xSphereFunctionL2 (fun w => e * f w) ‖axialXPart z‖ (axialYPart z) =
       xSphereMulLeft e (xSphereFunctionL2 f ‖axialXPart z‖ (axialYPart z)) := by
     rw [xSphereFunctionL2_of_continuous (f := fun w => e * f w) hc',
       xSphereFunctionL2_of_continuous hc, xSphereMulLeft_xSphereContinuousL2]
     congr 1
     ext ω t
-    simp [coordMulLeft_apply]
+    simp [cliffordCoordMulLeft_apply]
   have hrep : xSphereDegreeRep ha hb k
       (xSphereMulLeft e (xSphereFunctionL2 f ‖axialXPart z‖ (axialYPart z))) =
-      ⟨fun ω => coordMulLeft e (xSphereDegreeRep ha hb k
+      ⟨fun ω => cliffordCoordMulLeft e (xSphereDegreeRep ha hb k
         (xSphereFunctionL2 f ‖axialXPart z‖ (axialYPart z)) ω),
-        (coordMulLeft e).continuous.comp (ContinuousMap.continuous _)⟩ := by
+        (cliffordCoordMulLeft e).continuous.comp (ContinuousMap.continuous _)⟩ := by
     refine xSphereDegreeRep_eq ha hb k ?_
     rw [← xSphereMulLeft_xSphereContinuousL2, xSphereContinuousL2_xSphereDegreeRep, he,
       xSphereDegreeProjection_xSphereMulLeft ha hb k j]
@@ -293,7 +281,7 @@ theorem offAxisGeneralizedTaylorFunction_generator_mul (ha : 0 < a) (hb : 0 < b)
   rw [hL, hrep]
   simp only [ContinuousMap.coe_mk]
   apply (euclideanCliffordCoordinateEquiv (a + b)).injective
-  rw [LinearEquiv.apply_symm_apply, ← coordMulLeft_apply, LinearEquiv.apply_symm_apply]
+  rw [LinearEquiv.apply_symm_apply, ← cliffordCoordMulLeft_apply, LinearEquiv.apply_symm_apply]
 
 /-- **`f ↦ f_k` is additive off the axis** on functions continuous on the sphere. -/
 theorem offAxisGeneralizedTaylorFunction_sum (ha : 0 < a) (hb : 0 < b) {ι : Type*}
@@ -342,8 +330,8 @@ theorem yDirac_offAxisGeneralizedTaylorFunction (ha : 0 < a) (hb : 0 < b)
   have hcm : ∀ j : Fin b, Continuous fun ω : unitSphere a =>
       𝔈 (euclideanCliffordGenerator (Fin.natAdd a j) *
         yDerivative f j (xSpherePoint ‖axialXPart z‖ (axialYPart z) ω)) := fun j =>
-    ((coordMulLeft (euclideanCliffordGenerator (Fin.natAdd a j))).continuous.comp
-      (hcj j)).congr fun ω => coordMulLeft_apply _ _
+    ((cliffordCoordMulLeft (euclideanCliffordGenerator (Fin.natAdd a j))).continuous.comp
+      (hcj j)).congr fun ω => cliffordCoordMulLeft_apply _ _
   unfold yDirac
   rw [offAxisGeneralizedTaylorFunction_sum ha hb Finset.univ
     (fun j w => euclideanCliffordGenerator (Fin.natAdd a j) * yDerivative f j w) k hx hcm]

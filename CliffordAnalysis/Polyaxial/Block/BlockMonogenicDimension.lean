@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Polyaxial.Block.BlockFueterPolynomialIdentification
+public import CliffordAnalysis.Polyaxial.Block.NBlockFueterPolynomialIdentification
 public import CliffordAnalysis.Polyaxial.Block.BlockExpansion
 
 /-!

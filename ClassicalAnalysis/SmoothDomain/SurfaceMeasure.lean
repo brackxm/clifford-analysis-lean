@@ -6,8 +6,8 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.SmoothDomain.DefiningFunction
-public import ClassicalAnalysis.Auxiliary
-public import ClassicalAnalysis.ScaleInvariantHarmonic
+public import ClassicalAnalysis.Calculus.CoordinatePolynomial
+public import ClassicalAnalysis.PotentialTheory.ScaleInvariantHarmonic
 public import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
 public import Mathlib.Analysis.InnerProductSpace.Trace
 public import Mathlib.Topology.TietzeExtension
@@ -754,8 +754,8 @@ theorem volume_boundary : volume D.boundary = 0 := by
     (h ε hε.1 (hε.2.trans (min_le_left _ _)))
   · show |D.ρ x| < ε
     rw [hx, abs_zero]; exact hε.1
-  · exact ((D.isCompact_abs_le (le_refl 1)).measure_lt_top.trans_le' (measure_mono
-      fun x (hx : |D.ρ x| < ε) =>
+  · exact ((D.isCompact_abs_le (le_refl 1)).measure_lt_top.trans_le'
+      (measure_mono (s := {x | |D.ρ x| < ε}) fun x (hx : |D.ρ x| < ε) =>
       show |D.ρ x| ≤ 1 from hx.le.trans (hε.2.trans (min_le_right _ _)))).ne
 
 /-- Almost every point (for Lebesgue measure) is off the boundary. -/
@@ -1202,7 +1202,7 @@ theorem integral_divergence_inner_of_continuousOn {F : E → E} (hF : ContDiffOn
       (𝓝 (((-q (-1)) - (-q (-2))) * ∫ ζ, ⟪F ζ, D.normal ζ⟫_ℝ ∂D.surfaceMeasure)) := by
     refine tendsto_slab_integral_of_continuousOn hp hT
       (fun x (hx : D.ρ x = 0) => ⟨by rw [hx]; linarith, hx.le⟩) ?_ ?_
-    · refine (hFc.mono fun x hx => hx.2).inner (D.continuousOn_normal.mono fun x hx => ?_)
+    · refine (hFc.mono fun x (hx : x ∈ T) => hx.2).inner (D.continuousOn_normal.mono fun x hx => ?_)
       exact D.gradient_ne_zero_of_collar (abs_le.2 ⟨hx.1, hx.2.trans hδ.le⟩)
     · filter_upwards [Ioc_mem_nhdsGT (half_pos hδ)] with ε hε x hw
       have h := mem_Icc_of_slabWeight_ne_zero hp hw
@@ -1274,7 +1274,7 @@ theorem integral_divergence_outer_of_continuousOn {F : E → E} (hF : ContDiffOn
       (𝓝 ((q 2 - q 1) * ∫ ζ, ⟪F ζ, D.normal ζ⟫_ℝ ∂D.surfaceMeasure)) := by
     refine tendsto_slab_integral_of_continuousOn hq hT
       (fun x (hx : D.ρ x = 0) => ⟨hx.ge, by rw [hx]; exact hδ.le⟩) ?_ ?_
-    · refine (hFc.mono fun x hx => hx.1).inner (D.continuousOn_normal.mono fun x hx => ?_)
+    · refine (hFc.mono fun x (hx : x ∈ T) => hx.1).inner (D.continuousOn_normal.mono fun x hx => ?_)
       exact D.gradient_ne_zero_of_collar (abs_le.2 ⟨by linarith [hx.1], hx.2⟩)
     · filter_upwards [Ioc_mem_nhdsGT (half_pos hδ)] with ε hε x hw
       have h := mem_Icc_of_slabWeight_ne_zero hq hw

@@ -21,7 +21,7 @@ functional `ℓ` on `R_{0,m}`,
 `ℓ(W*_{λ,p}) = ((λ + m)/2 + p)/π T*_{λ−2,ℓ(H)} + (m − 2)/(m + 2p) T*_{λ,ℓ(P_p)}`
 
 (`sphericalWStarCoord`) is an entire family of tempered distributions, built on the solid harmonic
-family `T*_{s,Q}` of `ClassicalAnalysis/SolidHarmonicFourier.lean`. Clifford-valued tempered
+family `T*_{s,Q}` of `ClassicalAnalysis/Fourier/SolidHarmonicFourier.lean`. Clifford-valued tempered
 distributions are families `ℓ ↦ ℓ(A)`; `cliffordMulLeftX`, `cliffordMulRightX` multiply by `x` from
 the left and the right, `cliffordDiracLeft`, `cliffordDiracRight` apply `∂` from the left and the
 right, `ℓ(xA) = ∑ⱼ xⱼ ℓ(eⱼA)`, `ℓ(∂A) = ∑ⱼ ∂ⱼ ℓ(eⱼA)`.
@@ -50,7 +50,7 @@ right, `ℓ(xA) = ∑ⱼ xⱼ ℓ(eⱼA)`, `ℓ(∂A) = ∑ⱼ ∂ⱼ ℓ(eⱼA)
 * `cliffordDiracLeft_sphericalWStar` — **`∂W*_{λ,p} = −(m − 2)U*_{λ−1,p} − (λ + m + 2p)V*_{λ−1,p}`**;
   `cliffordDiracRight_sphericalUStar_mul` — **`(λ + m + 2p − 1)U*_{λ,p}∂ = 2π((m − 2)T*_{λ−1,p} +
   (λ − 1)W*_{λ−1,p})`**, both through the Fourier transform; `sphericalWStarCoord_neg`,
-  `tendsto_remark_4_2` — [BDKD06b, Remark 4.2];
+  `tendsto_sphericalW_add_sphericalT_cliffordDiracRight` — [BDKD06b, Remark 4.2];
 * `rightDirac_sphericalMonogenicU_of_ne` — [BDS03, Propositions 5.1–5.3] refined: `U_{λ,p}∂ =
   (λ − 1)W_{λ−1,p} + (m − 2)T_{λ−1,p}` for every real `λ ≠ −m − 2p − 2l + 1`;
   `not_forall_rightDirac_sphericalMonogenicU_printed` — the printed `−(m − 2)` fails.
@@ -1397,7 +1397,8 @@ theorem tendsto_cliffordMulLeftX_sphericalW (hm : 0 < m)
 on test functions, coordinate `ℓ`, for the continuations in `λ`, `U_{−m−2p+1,p}∂ =
 U*_{−m−2p+1,p}∂/π` the value of the continuation of `Γ((λ + m + 1)/2 + p)/π^{(λ+m+1)/2+p} U*_{λ,p}∂`
 at `λ = −m − 2p + 1`. -/
-theorem tendsto_remark_4_2 (hm : 0 < m) (ℓ : Module.Dual ℝ (EuclideanCliffordAlgebra m)) :
+theorem tendsto_sphericalW_add_sphericalT_cliffordDiracRight (hm : 0 < m)
+    (ℓ : Module.Dual ℝ (EuclideanCliffordAlgebra m)) :
     Tendsto (fun z : ℂ => (z - 1) * weightedFinitePartCont m (p % 2) (weightW P ℓ) φ
         (z - 1 + m - 1 + ((2 * (p / 2) : ℕ) : ℂ)) + ((m : ℂ) - 2) *
           weightedFinitePartCont m (p % 2) (weightT P 𝐠 ℓ) φ
@@ -1453,6 +1454,9 @@ theorem tendsto_remark_4_2 (hm : 0 < m) (ℓ : Module.Dual ℝ (EuclideanCliffor
   rw [div_eq_iff hN2']
   apply mul_left_cancel₀ hzz
   linear_combination hU - 2 * ((z - 1) * A + (m - 2) * B) * hN2
+
+@[deprecated (since := "2026-11-18")] alias tendsto_remark_4_2 :=
+  tendsto_sphericalW_add_sphericalT_cliffordDiracRight
 
 end IsVectorMonogenicHomogeneous
 

@@ -185,7 +185,7 @@ theorem finiteDimensional_xSphereDegreeSpace (ha : 0 < a) (hb : 0 < b) (k : ℕ)
 theorem xSphereDegreeL2_eq (ha : 0 < a) (hb : 0 < b) (k : ℕ) :
     xSphereDegreeL2 a b k = xSphereDegreeSpace k 1 0 := by
   have := finiteDimensional_xSphereDegreeSpace (a := a) (b := b) ha hb k
-  exact (Submodule.closed_of_finiteDimensional _).submodule_topologicalClosure_eq
+  exact (Submodule.isClosed_of_finiteDimensional _).submodule_topologicalClosure_eq
 
 /-- **`D(k)` has finite rank.** -/
 theorem finiteDimensional_range_xSphereDegreeProjection (ha : 0 < a) (hb : 0 < b) (k : ℕ) :

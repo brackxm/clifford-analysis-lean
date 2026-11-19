@@ -23,7 +23,7 @@ This module proves the two theorems of [DSS92, II.1.3, p. 171] that follow it, w
   `∑ⱼ aⱼ Γʲ` on `dom(Γᵈ)` is self-adjoint with pure point spectrum `{p(μ) : μ ∈ σ_p(Γ)}`.
 
 The source obtains both from the spectral family of `Γ`; here they are statements about diagonal
-operators along a Hilbert sum (`ClassicalAnalysis/DiagonalOperator.lean`), proved for any index type and
+operators along a Hilbert sum (`ClassicalAnalysis/Operator/DiagonalOperator.lean`), proved for any index type and
 then read for `Γ`. `M⁻(k; V)` is `ω M_k` on the sphere (`mem_sphericalMonogenicPositionL2_iff`).
 
 ## Main results
@@ -103,13 +103,8 @@ variable {ι E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Comple
   {V : ι → Submodule ℝ E} [∀ k, (V k).HasOrthogonalProjection]
   (hH : IsHilbertSum ℝ (fun k => V k) fun k => (V k).subtypeₗᵢ) (μ : ι → ℝ)
 
-include hH in
-/-- Vectors with the same projections onto every piece of a Hilbert sum are equal. -/
-theorem eq_of_forall_starProjection_eq {u v : E}
-    (h : ∀ k, (V k).starProjection u = (V k).starProjection v) : u = v := by
-  have hu := hasSum_starProjection_of_isHilbertSum hH u
-  simp_rw [h] at hu
-  exact hu.unique (hasSum_starProjection_of_isHilbertSum hH v)
+@[deprecated (since := "2026-11-18")] alias eq_of_forall_starProjection_eq :=
+  ClassicalAnalysis.eq_of_starProjection_eq
 
 /-- **Eigenvectors of a diagonal operator**: `T x = λ x` iff `x` has no component on the pieces
 with `μₖ ≠ λ`. -/
@@ -124,7 +119,7 @@ theorem diagonalOperator_eq_smul_iff (x : (diagonalOperator hH.OrthogonalFamily 
     have h' : (μ k - l) • (V k).starProjection (x : E) = 0 := by rw [sub_smul, ← h, sub_self]
     exact (smul_eq_zero.1 h').resolve_left (sub_ne_zero.2 hk)
   · intro hx
-    refine eq_of_forall_starProjection_eq hH fun k => ?_
+    refine eq_of_starProjection_eq hH fun k => ?_
     rw [starProjection_diagonalOperator, map_smul]
     by_cases hk : μ k = l
     · rw [hk]
@@ -139,7 +134,7 @@ theorem diagonalOperator_eq_smul_iff_mem {j : ι} {l : ℝ} (hj : μ j = l)
   · intro hx
     have h0 := (diagonalOperator_eq_smul_iff hH μ x l).1 hx
     have hxj : (x : E) = (V j).starProjection (x : E) := by
-      refine eq_of_forall_starProjection_eq hH fun k => ?_
+      refine eq_of_starProjection_eq hH fun k => ?_
       by_cases hk : k = j
       · subst hk
         exact (Submodule.starProjection_eq_self_iff.2
@@ -163,7 +158,7 @@ theorem linearPMapPointSpectrum_diagonalOperator :
     change ∃ k, V k ≠ ⊥ ∧ μ k = l
     by_contra hcon
     push Not at hcon
-    refine hx0 (eq_of_forall_starProjection_eq hH fun k => ?_)
+    refine hx0 (eq_of_starProjection_eq hH fun k => ?_)
     rw [map_zero]
     by_cases hk : μ k = l
     · have hbot : V k = ⊥ := by
@@ -217,7 +212,7 @@ theorem mem_graph_diagonalOperator_eval_iff (p : ℝ[X]) {x y : E} :
       simp only [c, hdom j hj, ↓reduceDIte]
       exact starProjection_diagonalOperator hH.OrthogonalFamily _ ⟨x, hdom j hj⟩ k
     refine ⟨c, ?_, fun j hj => ?_, ?_⟩
-    · refine eq_of_forall_starProjection_eq hH fun k => ?_
+    · refine eq_of_starProjection_eq hH fun k => ?_
       rw [hc 0 (Nat.zero_le _) k, pow_zero, one_smul]
     · rw [mem_graph_diagonalOperator_iff _ hH]
       refine ⟨?_, fun k => ?_⟩
@@ -226,7 +221,7 @@ theorem mem_graph_diagonalOperator_eval_iff (p : ℝ[X]) {x y : E} :
         refine h.congr fun k => ?_
         rw [hc j hj.le k, smul_smul, ← pow_succ']
       · rw [hc (j + 1) hj k, hc j hj.le k, smul_smul, ← pow_succ']
-    · refine eq_of_forall_starProjection_eq hH fun k => ?_
+    · refine eq_of_starProjection_eq hH fun k => ?_
       rw [hy k, map_sum, ← sum_coeff_smul_pow_smul p (μ k)]
       refine Finset.sum_congr rfl fun j hj => ?_
       rw [map_smul, hc j (Nat.lt_succ_iff.1 (Finset.mem_range.1 hj)) k]
@@ -334,7 +329,7 @@ theorem exists_of_sphereAngularL2_eq_smul (hn : 2 ≤ n) {l : ℝ} (f : (sphereA
   obtain ⟨i, hi⟩ : ∃ i, sphericalDiracEigenvalue n i = l := by
     by_contra hcon
     push Not at hcon
-    exact hf (eq_of_forall_starProjection_eq sphericalDiracPiece_isHilbertSum fun i => by
+    exact hf (eq_of_starProjection_eq sphericalDiracPiece_isHilbertSum fun i => by
       rw [map_zero, h0 i (hcon i)])
   have hmem := (diagonalOperator_eq_smul_iff_mem sphericalDiracPiece_isHilbertSum _ hi
     (fun _ h' => sphericalDiracEigenvalue_injective hn (h'.trans hi.symm)) f).1 h

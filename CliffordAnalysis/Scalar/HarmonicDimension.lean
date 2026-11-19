@@ -99,20 +99,21 @@ instance scalarHarmonicModuleFree (n d : ℕ) :
 
 /-! ### The Fischer decomposition as a linear equivalence -/
 
-/-- The squared radius is homogeneous of degree two. -/
-theorem scalarRadiusSquared_isHomogeneous (n : ℕ) :
-    (scalarRadiusSquared n).IsHomogeneous 2 :=
-  ClassicalAnalysis.isHomogeneous_polyRadiusSq
+@[deprecated (since := "2026-11-18")]
+alias scalarRadiusSquared_isHomogeneous := ClassicalAnalysis.isHomogeneous_polyRadiusSq
 
 /-- A harmonic coefficient of degree `d - 2j`, multiplied by `|x|^{2j}`, is homogeneous of
 degree `d`. -/
-theorem scalarRadiusSquared_pow_mul_mem
+theorem scalarRadiusSq_pow_mul_mem
     {n d j : ℕ} (hj : 2 * j ≤ d) {p : MvPolynomial (Fin n) ℝ}
     (hp : p ∈ scalarHarmonicSubmodule n (d - 2 * j)) :
-    scalarRadiusSquared n ^ j * p ∈ MvPolynomial.homogeneousSubmodule (Fin n) ℝ d := by
+    scalarRadiusSq n ^ j * p ∈ MvPolynomial.homogeneousSubmodule (Fin n) ℝ d := by
   have hph : p.IsHomogeneous (d - 2 * j) := ((mem_scalarHarmonicSubmodule p).mp hp).1
-  have hmul := (((scalarRadiusSquared_isHomogeneous n).pow j).mul hph)
+  have hmul := (((ClassicalAnalysis.isHomogeneous_polyRadiusSq (𝕜 := ℝ) (n := n)).pow j).mul hph)
   rwa [show 2 * j + (d - 2 * j) = d by omega] at hmul
+
+@[deprecated (since := "2026-11-18")]
+alias scalarRadiusSquared_pow_mul_mem := scalarRadiusSq_pow_mul_mem
 
 /-- A tuple of harmonic Fischer coefficients: one harmonic polynomial in each degree `d - 2j`
 with `2j ≤ d`. -/
@@ -121,29 +122,29 @@ abbrev ScalarHarmonicTuple (n d : ℕ) :=
 
 /-- Assembling a tuple of harmonic coefficients lands in the degree-`d` homogeneous piece. -/
 theorem scalarFischerAssembly_mem {n d : ℕ} (H : ScalarHarmonicTuple n d) :
-    ∑ j : Fin (d / 2 + 1), scalarRadiusSquared n ^ (j : ℕ) * (H j).1 ∈
+    ∑ j : Fin (d / 2 + 1), scalarRadiusSq n ^ (j : ℕ) * (H j).1 ∈
       MvPolynomial.homogeneousSubmodule (Fin n) ℝ d := by
   refine Submodule.sum_mem _ fun j _ => ?_
   have hj : (j : ℕ) ≤ d / 2 := Nat.lt_succ_iff.mp j.2
-  exact scalarRadiusSquared_pow_mul_mem (by omega) (H j).2
+  exact scalarRadiusSq_pow_mul_mem (by omega) (H j).2
 
 /-- The scalar Fischer assembly map `(H_j) ↦ ∑_j |x|^{2j} H_j`, from tuples of harmonic
 coefficients to the degree-`d` homogeneous polynomials. -/
 def scalarFischerAssembly (n d : ℕ) :
     ScalarHarmonicTuple n d →ₗ[ℝ] ScalarHomogeneousPolynomial n d where
-  toFun H := ⟨∑ j : Fin (d / 2 + 1), scalarRadiusSquared n ^ (j : ℕ) * (H j).1,
+  toFun H := ⟨∑ j : Fin (d / 2 + 1), scalarRadiusSq n ^ (j : ℕ) * (H j).1,
     scalarFischerAssembly_mem H⟩
   map_add' H K := by
     refine Subtype.ext ?_
-    show ∑ j : Fin (d / 2 + 1), scalarRadiusSquared n ^ (j : ℕ) * ((H j).1 + (K j).1) =
-      (∑ j : Fin (d / 2 + 1), scalarRadiusSquared n ^ (j : ℕ) * (H j).1) +
-        ∑ j : Fin (d / 2 + 1), scalarRadiusSquared n ^ (j : ℕ) * (K j).1
+    show ∑ j : Fin (d / 2 + 1), scalarRadiusSq n ^ (j : ℕ) * ((H j).1 + (K j).1) =
+      (∑ j : Fin (d / 2 + 1), scalarRadiusSq n ^ (j : ℕ) * (H j).1) +
+        ∑ j : Fin (d / 2 + 1), scalarRadiusSq n ^ (j : ℕ) * (K j).1
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun j _ => mul_add _ _ _
   map_smul' c H := by
     refine Subtype.ext ?_
-    show ∑ j : Fin (d / 2 + 1), scalarRadiusSquared n ^ (j : ℕ) * (c • (H j).1) =
-      c • ∑ j : Fin (d / 2 + 1), scalarRadiusSquared n ^ (j : ℕ) * (H j).1
+    show ∑ j : Fin (d / 2 + 1), scalarRadiusSq n ^ (j : ℕ) * (c • (H j).1) =
+      c • ∑ j : Fin (d / 2 + 1), scalarRadiusSq n ^ (j : ℕ) * (H j).1
     rw [Finset.smul_sum]
     exact Finset.sum_congr rfl fun j _ => mul_smul_comm _ _ _
 
@@ -151,7 +152,7 @@ def scalarFischerAssembly (n d : ℕ) :
 @[simp]
 theorem scalarFischerAssembly_apply {n d : ℕ} (H : ScalarHarmonicTuple n d) :
     (scalarFischerAssembly n d H).1 =
-      ∑ j : Fin (d / 2 + 1), scalarRadiusSquared n ^ (j : ℕ) * (H j).1 :=
+      ∑ j : Fin (d / 2 + 1), scalarRadiusSq n ^ (j : ℕ) * (H j).1 :=
   rfl
 
 /-- Extend a tuple of harmonic coefficients to the raw function `ℕ → MvPolynomial (Fin n) ℝ`
@@ -175,10 +176,10 @@ private theorem scalarTupleExtend_spec
 /-- Extending changes no value inside the range, so the two shapes of the Fischer sum agree. -/
 private theorem scalarTupleExtend_sum
     {n d : ℕ} (H : ScalarHarmonicTuple n d) :
-    ∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSquared n ^ j * scalarTupleExtend H j =
-      ∑ j : Fin (d / 2 + 1), scalarRadiusSquared n ^ (j : ℕ) * (H j).1 := by
+    ∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSq n ^ j * scalarTupleExtend H j =
+      ∑ j : Fin (d / 2 + 1), scalarRadiusSq n ^ (j : ℕ) * (H j).1 := by
   rw [← Fin.sum_univ_eq_sum_range
-    (fun j => scalarRadiusSquared n ^ j * scalarTupleExtend H j) (d / 2 + 1)]
+    (fun j => scalarRadiusSq n ^ j * scalarTupleExtend H j) (d / 2 + 1)]
   refine Finset.sum_congr rfl fun j _ => ?_
   congr 1
   simp only [scalarTupleExtend, j.2, ↓reduceDIte, Fin.eta]
@@ -189,9 +190,9 @@ theorem scalarFischerAssembly_injective {n d : ℕ} (hn : 0 < n) :
   intro H K hHK
   have hsum :
       (∑ j ∈ Finset.range (d / 2 + 1),
-          scalarRadiusSquared n ^ j * scalarTupleExtend H j) =
+          scalarRadiusSq n ^ j * scalarTupleExtend H j) =
         ∑ j ∈ Finset.range (d / 2 + 1),
-          scalarRadiusSquared n ^ j * scalarTupleExtend K j := by
+          scalarRadiusSq n ^ j * scalarTupleExtend K j := by
     rw [scalarTupleExtend_sum, scalarTupleExtend_sum]
     exact congrArg Subtype.val hHK
   have hcoef := scalarHarmonicFischer_expansion_unique hn
@@ -212,7 +213,7 @@ theorem scalarFischerAssembly_surjective {n d : ℕ} (hn : 0 < n) :
   refine Subtype.ext ?_
   rw [scalarFischerAssembly_apply, hHsum]
   exact Fin.sum_univ_eq_sum_range
-    (fun j => scalarRadiusSquared n ^ j * H j) (d / 2 + 1)
+    (fun j => scalarRadiusSq n ^ j * H j) (d / 2 + 1)
 
 /-- **The scalar harmonic Fischer decomposition as a linear equivalence.**  In positive
 dimension the degree-`d` homogeneous polynomials are linearly isomorphic to the tuples of

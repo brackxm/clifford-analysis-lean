@@ -356,15 +356,6 @@ theorem tendsto_integral_cone_kernel (hm : 2 ≤ m) {g : unitSphere m → ℝ} (
 
 local notation "𝔢" => euclideanSpaceEquiv m
 
-@[deprecated norm_euclideanSpaceEquiv_symm +typeChanged (since := "2026-11-13")]
-theorem euclideanNorm_eq_norm_symm (x : EuclideanPoint m) : euclideanNorm x = ‖(𝔢).symm x‖ :=
-  (norm_euclideanSpaceEquiv_symm x).symm
-
-@[deprecated norm_sq_euclideanSpaceEquiv_symm +typeChanged (since := "2026-11-13")]
-theorem euclideanNormSq_eq_sq_norm_symm (x : EuclideanPoint m) :
-    euclideanNormSq x = ‖(𝔢).symm x‖ ^ 2 :=
-  (norm_sq_euclideanSpaceEquiv_symm x).symm
-
 /-- **The Poisson kernel has integral `ω`**: `∫ (1 − |x|²)/|x − η|ᵐ dσ(η) = σ(S^{m−1})`, `|x| < 1`,
 `m ≥ 2`. -/
 theorem integral_poisson_eq (hm : 2 ≤ m) (η₀ : unitSphere m) {x : EuclideanPoint m}

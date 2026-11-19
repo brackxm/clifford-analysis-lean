@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.Meromorphic.Complex
 public import CliffordAnalysis.GeneralizedPower.IntegralContinuation
-public import ClassicalAnalysis.ComplexPochhammer
+public import ClassicalAnalysis.SpecialFunctions.ComplexPochhammer
 
 /-!
 # The Beta constants in complex `α`: holomorphy and the order of the poles
@@ -103,9 +103,6 @@ theorem tendsto_affine_nhdsNE_complex {c : ℂ} (hc : c ≠ 0) (d z₀ : ℂ) :
     apply hz
     simp only [mem_singleton_iff] at h ⊢
     exact mul_left_cancel₀ hc (add_right_cancel h)
-
-@[deprecated (since := "2026-11-13")]
-alias analyticAt_complexGamma := ClassicalAnalysis.analyticAt_complexGamma
 
 /-- **The residues of the complex `Γ`**: `(s + l) Γ(s) → (−1)ˡ/l!` as `s → −l`, `s ≠ −l`. -/
 theorem tendsto_add_mul_complexGamma_nhdsNE (l : ℕ) :

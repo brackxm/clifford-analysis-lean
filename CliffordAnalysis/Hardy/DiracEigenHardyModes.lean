@@ -8,7 +8,7 @@ module
 public import CliffordAnalysis.Hardy.DiracEigenCauchy
 public import CliffordAnalysis.Hardy.SphereFluxPairing
 public import CliffordAnalysis.AnalyticFunctional.TracePairing
-public import ClassicalAnalysis.RadialModes
+public import ClassicalAnalysis.ODE.RadialModes
 
 /-!
 # Boundary values of eigenfunctions of the Dirac operator, mode by mode
@@ -24,7 +24,7 @@ traces converge (`IsDiracEigenHardy.exists_tendsto_hardySlice`).
   `\overline{x q}`, `f` on `|y| ≤ R` (`sphereCoeff_stokes`),
   `R^{n+1+d} A_q(R) = ∫₀^R (−ρ^{n+d} A_{D(xq)} + μ ρ^{n+d+1} A_{xq})`.  For `P` homogeneous monogenic
   of degree `k`, `D(xP) = −(2k + n + 1) P`, `D(x²P) = −2xP` and `x²P = −P` on the sphere, so
-  `a = A_P`, `b = A_{xP}` satisfy the two identities of `ClassicalAnalysis/RadialModes.lean` with
+  `a = A_P`, `b = A_{xP}` satisfy the two identities of `ClassicalAnalysis/ODE/RadialModes.lean` with
   `K = n + k` (`sphereCoeff_stokes_monogenic`, `sphereCoeff_stokes_position`): `a² + b²` grows for
   `k ≥ (2 + |μ|)²` (`monotoneOn_sphereCoeff_sq`), loses at most `e^{4(n+k)}` on `[1/2, 1)`, and has
   a limit at `1` when bounded (`exists_tendsto_sphereCoeff`).

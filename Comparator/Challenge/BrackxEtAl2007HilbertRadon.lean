@@ -6,8 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import ClassicalAnalysis.FourierMultiplierL2
-public import ClassicalAnalysis.LogFundamental
+public import ClassicalAnalysis.Fourier.FourierMultiplierL2
+public import ClassicalAnalysis.PotentialTheory.LogFundamental
 public import CliffordAnalysis.Hardy.DiracEigenHardyModes
 public import CliffordAnalysis.Hardy.GeneralizedCauchyBoundary
 public import CliffordAnalysis.Hardy.HalfSpaceConjugateHarmonic

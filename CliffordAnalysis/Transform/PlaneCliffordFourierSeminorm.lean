@@ -6,13 +6,13 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Transform.PlaneCliffordFourier
-public import ClassicalAnalysis.PlaneSchwartzSeminorms
+public import ClassicalAnalysis.Fourier.PlaneSchwartzSeminorms
 
 /-!
 # The two-dimensional Clifford–Fourier transform and the seminorms of `𝓢(ℝ²; ℂ₂)`
 
 [BDeSS06, Theorem 5.2, (3)].  The two systems of seminorms of the paper are those of
-`ClassicalAnalysis/PlaneSchwartzSeminorms.lean` on `𝓢(ℝ²; ℂ₂)`:
+`ClassicalAnalysis/Fourier/PlaneSchwartzSeminorms.lean` on `𝓢(ℝ²; ℂ₂)`:
 `p*_{ℓ,k}(φ) = sup_y sup_{|α| ≤ k} sup_{|β| ≤ ℓ} |y^α ∂^β φ(y)|` (`seminormStar`) and
 `p_{ℓ,k}(φ) = sup_x (1 + |x|²)^ℓ ∑_{|γ| ≤ k} |∂^γ φ(x)|` (`seminormP`), with
 `∂^β = ∂₁^{β₁}∂₂^{β₂}` (`planePartialMonomial`) and `x^β = x₁^{β₁}x₂^{β₂}` (`planeCoordMonomial`).
@@ -46,7 +46,7 @@ local notation "ℂ₂" => CliffordCoordVec 2
 
 /-! ## The `ℂ₂`-valued instance
 
-The operators, monomials and seminorms of `ClassicalAnalysis/PlaneSchwartzSeminorms.lean` on
+The operators, monomials and seminorms of `ClassicalAnalysis/Fourier/PlaneSchwartzSeminorms.lean` on
 `𝓢(ℝ²; ℂ₂)`; `∂ⱼ` and `xⱼ` there are `schwartzDerivOp j` and `schwartzCoordOp j`. -/
 
 theorem schwartzDerivOp_eq_schwartzPartialDerivEnd (j : Fin 2) :
@@ -253,7 +253,7 @@ theorem norm_schwartzE_pow_apply (n : ℕ) (ψ : CliffordSchwartz 2) (y : E2) :
   induction n with
   | zero => rfl
   | succ n ih =>
-    rw [pow_succ', Module.End.mul_apply, schwartzE_apply, ← ih]
+    rw [pow_succ', mul_apply_eq_comp, schwartzE_apply, ← ih]
     exact norm_cliffordMulC_of_conj_mul (by rw [cliffordConj_bivector12, neg_mul,
       bivector12_mul_self, neg_neg]) _
 
@@ -320,7 +320,7 @@ theorem norm_planeCoordMonomial_planePartialMonomial_planeCliffordFourierSchwart
     have : |σ| = 1 := by rcases hσ with rfl | rfl <;> simp
     simp [this]
   have h := congrArg (fun T : Module.End ℂ (CliffordSchwartz 2) => ‖T φ y‖) hT
-  simp only [Module.End.mul_apply, LinearMap.smul_apply, smul_apply, norm_smul, hc, one_mul,
+  simp only [mul_apply_eq_comp, LinearMap.smul_apply, smul_apply, norm_smul, hc, one_mul,
     norm_schwartzE_pow_apply] at h
   exact h
 

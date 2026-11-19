@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import ClassicalAnalysis.LogFundamental
+public import ClassicalAnalysis.PotentialTheory.LogFundamental
 
 /-!
 # The comparator challenge: [BDKDE04]

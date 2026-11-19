@@ -39,7 +39,7 @@ proves, for `0 < n` and `α > −1`:
   Here no divergence theorem is used: on homogeneous pieces both sides are multiples of Gaussian
   pairings, and the identity is the Gaussian adjointness `⟨(∂ − x) P, Q⟩ = ⟨P, ∂Q⟩`
   (`hermiteInner_dirac_sub_position`), the Gaussian `|x|²`-moment
-  `⟨|x|² R, Q⟩ = (n + r + b) ⟨R, Q⟩` (`hermiteInner_polynomialRadiusSquared_left`) and two
+  `⟨|x|² R, Q⟩ = (n + r + b) ⟨R, Q⟩` (`hermiteInner_polynomialRadiusSq_left`) and two
   `Γ`-recurrences of the ratio (`ballGaussianRatio_eq_mul`, `mul_ballGaussianRatio_add_two`).
 * **Orthogonality** (`gegenbauerInner_cliffordGegenbauer_eq_zero`,
   [DSS92, III.1.1.4, Theorem 3, p. 290]): for homogeneous monogenic `M`, `N` of degrees `k`, `l`,
@@ -486,13 +486,16 @@ theorem gaussianRadialFactor_add_two {j : ℕ} (hj : 0 < j) :
 /-- **The Gaussian `|x|²`-moment**: for `0 < n` and `R`, `Q` homogeneous of degrees `r`, `b`,
 `⟨|x|² R, Q⟩ = (n + r + b) ⟨R, Q⟩` for the Gaussian pairing.  Both sides are multiples of the same
 sphere pairing, `|x|² = 1` on the sphere. -/
-theorem hermiteInner_polynomialRadiusSquared_left (hn : 0 < n) {r b : ℕ}
+theorem hermiteInner_polynomialRadiusSq_left (hn : 0 < n) {r b : ℕ}
     {R Q : CliffordPolynomial n}
     (hR : R ∈ homogeneousCliffordSubmodule n r) (hQ : Q ∈ homogeneousCliffordSubmodule n b) :
-    hermiteInner (polynomialRadiusSquared R) Q = ((n + r + b : ℕ) : ℝ) • hermiteInner R Q := by
-  rw [hermiteInner_eq_smul_sphereInner hn (polynomialRadiusSquared_mem_homogeneous hR) hQ,
-    hermiteInner_eq_smul_sphereInner hn hR hQ, sphereRestrict_polynomialRadiusSquared, smul_smul,
+    hermiteInner (polynomialRadiusSq R) Q = ((n + r + b : ℕ) : ℝ) • hermiteInner R Q := by
+  rw [hermiteInner_eq_smul_sphereInner hn (polynomialRadiusSq_mem_homogeneous hR) hQ,
+    hermiteInner_eq_smul_sphereInner hn hR hQ, sphereRestrict_polynomialRadiusSq, smul_smul,
     show n + (r + 2) + b = (n + r + b) + 2 by ring, gaussianRadialFactor_add_two (by omega)]
+
+@[deprecated (since := "2026-11-18")]
+alias hermiteInner_polynomialRadiusSquared_left := hermiteInner_polynomialRadiusSq_left
 
 
 /-! ## Adjointness of `D_α` and `∂` -/
@@ -558,9 +561,9 @@ theorem hermiteInner_position_position_dirac :
   · have hD : polynomialDirac P ∈ homogeneousCliffordSubmodule n a := by
       simpa using polynomialDirac_mem_homogeneous hP
     have hxx : polynomialPosition (polynomialPosition (polynomialDirac P)) =
-        -polynomialRadiusSquared (polynomialDirac P) := by
-      rw [polynomialRadiusSquared_apply, neg_neg]
-    rw [hxx, hermiteInner_neg_left, hermiteInner_polynomialRadiusSquared_left hn hD hQ,
+        -polynomialRadiusSq (polynomialDirac P) := by
+      rw [polynomialRadiusSq_apply, neg_neg]
+    rw [hxx, hermiteInner_neg_left, hermiteInner_polynomialRadiusSq_left hn hD hQ,
       show n + (a + 1) + b - 1 = n + a + b by omega]
 
 /-- **Adjointness on homogeneous pieces**: `⟨D_β P, Q⟩_β = ⟨P, ∂Q⟩_{β+1}` for `P`, `Q`
@@ -643,7 +646,7 @@ theorem gegenbauerInner_cliffordGegenbauer (hn : 0 < n) {α : ℝ} (hα : -1 < �
   | zero => simp
   | succ s ih =>
       rw [gegenbauerInner_cliffordGegenbauer_succ hn hα, ih (by linarith), pow_succ,
-        Module.End.mul_apply, polynomialDiracLinearMap_apply]
+        mul_apply_eq_comp, polynomialDiracLinearMap_apply]
       congr 1
       push_cast
       ring
@@ -678,7 +681,7 @@ theorem polynomialDirac_pow_cliffordGegenbauer (α : ℝ) (t : ℕ) :
   induction t generalizing α with
   | zero => simp [gegenbauerDiracProduct]
   | succ t ih =>
-      rw [pow_succ, Module.End.mul_apply, polynomialDiracLinearMap_apply,
+      rw [pow_succ, mul_apply_eq_comp, polynomialDiracLinearMap_apply,
         polynomialDirac_cliffordGegenbauer_succ hM hMm, map_smul, ih, smul_smul,
         gegenbauerDiracProduct_succ]
 
@@ -686,8 +689,8 @@ theorem polynomialDirac_pow_cliffordGegenbauer (α : ℝ) (t : ℕ) :
 theorem polynomialDirac_pow_cliffordGegenbauer_of_lt (α : ℝ) {t j : ℕ} (h : t < j) :
     (polynomialDiracLinearMap ^ j) (cliffordGegenbauer α t M) = 0 := by
   obtain ⟨d, rfl⟩ : ∃ d, j = d + 1 + t := ⟨j - t - 1, by omega⟩
-  rw [pow_add, Module.End.mul_apply, polynomialDirac_pow_cliffordGegenbauer hM hMm, map_smul,
-    pow_succ, Module.End.mul_apply, polynomialDiracLinearMap_apply,
+  rw [pow_add, mul_apply_eq_comp, polynomialDirac_pow_cliffordGegenbauer hM hMm, map_smul,
+    pow_succ, mul_apply_eq_comp, polynomialDiracLinearMap_apply,
     show polynomialDirac M = 0 from hMm, map_zero, smul_zero]
 
 end Monogenic

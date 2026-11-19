@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.QuaternionMittagLeffler
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionMittagLeffler
 
 /-!
 # The comparator challenge: [Bra76b]
@@ -55,7 +55,7 @@ theorem theorem_2_1_ii {k : ℕ} {R : ℝ} (hR : 0 < R) {g : EuclideanPoint 4 �
     (hx : x ∈ euclideanBall 0 ((Real.sqrt 2 - 1) * R)) :
     HasSum (fun n => ∑ m ∈ Finset.range (min k (n + 1)), ∑ s : Fin (n - m) → Fin 3,
       (x 0 ^ m / m.factorial * ((n - m).factorial : ℝ)⁻¹) • (fueterProduct s x *
-        quaternionIterPartial (Fin.succ ∘ s) (quaternionDirac^[m] fun x =>
+        quaternionPartialWord (Fin.succ ∘ s) (quaternionDirac^[m] fun x =>
           ∑ j ∈ Finset.range k, (-1 : ℝ) ^ j • quaternionBallFlux 0 R
             (fun y => quaternionKernel (j + 1) (y - x)) (quaternionDirac^[j] g)) 0))
       (∑ j ∈ Finset.range k, (-1 : ℝ) ^ j • quaternionBallFlux 0 R
@@ -100,7 +100,7 @@ theorem theorem_3_1 {k : ℕ} (hk : 0 < k) {r R r₁ R₁ : ℝ} (hr : 0 < r) (h
     (hx : x ∈ euclideanAnnulus 0 ((Real.sqrt 2 + 1) * r₁) ((Real.sqrt 2 - 1) * R₁)) :
     HasSum (fun n => ∑ m ∈ Finset.range (min k (n + 1)), ∑ s : Fin (n - m) → Fin 3,
       (x 0 ^ m / m.factorial * ((n - m).factorial : ℝ)⁻¹) •
-        (fueterProduct s x * quaternionIterPartial (Fin.succ ∘ s) (quaternionDirac^[m] fun y =>
+        (fueterProduct s x * quaternionPartialWord (Fin.succ ∘ s) (quaternionDirac^[m] fun y =>
           ∑ j ∈ Finset.range k, (-1 : ℝ) ^ j • quaternionBallFlux 0 R₁
             (fun u => quaternionKernel (j + 1) (u - y)) (quaternionDirac^[j] f)) 0 -
         quaternionOuterFunction s x * quaternionBallFlux 0 r₁ (fueterProduct s) fun u =>
@@ -117,7 +117,7 @@ theorem theorem_3_2 {k : ℕ} (hk : 0 < k) {r R r₁ R₁ : ℝ} (hr : 0 < r) (h
     (hx : x ∈ euclideanAnnulus 0 ((Real.sqrt 2 + 1) * r₁) ((Real.sqrt 2 - 1) * R₁)) :
     HasSum (fun n => quaternionDirac (fun y => ∑ m ∈ Finset.range (min k (n + 1)),
       ∑ s : Fin (n - m) → Fin 3, (y 0 ^ m / m.factorial * ((n - m).factorial : ℝ)⁻¹) •
-        (fueterProduct s y * quaternionIterPartial (Fin.succ ∘ s) (quaternionDirac^[m] fun z =>
+        (fueterProduct s y * quaternionPartialWord (Fin.succ ∘ s) (quaternionDirac^[m] fun z =>
           ∑ j ∈ Finset.range k, (-1 : ℝ) ^ j • quaternionBallFlux 0 R₁
             (fun u => quaternionKernel (j + 1) (u - z)) (quaternionDirac^[j] f)) 0 -
         quaternionOuterFunction s y * quaternionBallFlux 0 r₁ (fueterProduct s) fun u =>
@@ -189,7 +189,7 @@ theorem theorem_5_1 {k : ℕ} {f : EuclideanPoint 4 → ℍ} (hf : ContDiff ℝ 
     (hD : ∀ x, (quaternionDirac^[k] f) x = 0) (x : EuclideanPoint 4) :
     HasSum (fun n => ∑ m ∈ Finset.range (min k (n + 1)), ∑ s : Fin (n - m) → Fin 3,
       (x 0 ^ m / m.factorial * ((n - m).factorial : ℝ)⁻¹) •
-        (fueterProduct s x * quaternionIterPartial (Fin.succ ∘ s) (quaternionDirac^[m] f) 0))
+        (fueterProduct s x * quaternionPartialWord (Fin.succ ∘ s) (quaternionDirac^[m] f) 0))
       (f x) := sorry
 
 /-- **[Bra76b, Theorem 5.2], p. 145** (Mittag-Leffler): let `S = {a_i : i ∈ ℕ}` have no accumulation

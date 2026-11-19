@@ -26,20 +26,20 @@ namespace CliffordAnalysis
 /-! ### Uniqueness of the iterated harmonic Fischer decomposition -/
 
 /-- The one-step harmonic/radial splitting is unique. -/
-private theorem homogeneousHarmonic_add_radiusSquared_unique
+private theorem homogeneousHarmonic_add_radiusSq_unique
     {n d : ℕ} (hn : 0 < n)
     {h h' q q' : CliffordPolynomial n}
     (hh : h ∈ homogeneousHarmonicSubmodule n (d + 2))
     (hh' : h' ∈ homogeneousHarmonicSubmodule n (d + 2))
     (hq : q ∈ homogeneousCliffordSubmodule n d)
     (hq' : q' ∈ homogeneousCliffordSubmodule n d)
-    (heq : h + polynomialRadiusSquared q =
-      h' + polynomialRadiusSquared q') :
+    (heq : h + polynomialRadiusSq q =
+      h' + polynomialRadiusSq q') :
     h = h' ∧ q = q' := by
-  have hdiff : polynomialRadiusSquared (q' - q) = h - h' :=
-    (map_sub polynomialRadiusSquaredLinearMap q' q).trans
+  have hdiff : polynomialRadiusSq (q' - q) = h - h' :=
+    (map_sub polynomialRadiusSqLinearMap q' q).trans
       (sub_eq_sub_iff_add_eq_add.2 (heq.trans (add_comm _ _)).symm)
-  have hqq' : q = q' := (sub_eq_zero.mp (eq_zero_of_radiusSquared_harmonic hn
+  have hqq' : q = q' := (sub_eq_zero.mp (eq_zero_of_radiusSq_harmonic hn
     (Submodule.sub_mem _ hq' hq) (hdiff ▸ ((mem_homogeneousHarmonicSubmodule _).mp
       (Submodule.sub_mem _ hh hh')).2))).symm
   subst hqq'
@@ -54,18 +54,18 @@ private def homogeneousHarmonicFischerExpansionTail
 
 /-- A finite harmonic Fischer sum separates into its degree-`d` head and one
 squared-radius multiple of the shifted tail. -/
-private theorem homogeneousHarmonicFischer_sum_eq_head_add_radiusSquared_tail
+private theorem homogeneousHarmonicFischer_sum_eq_head_add_radiusSq_tail
     {n : ℕ} (h : ℕ → CliffordPolynomial n) (m : ℕ) :
     Finset.sum (Finset.range (m + 1))
         (fun j => polynomialRadiusPower j (h j)) =
-      h 0 + polynomialRadiusSquared
+      h 0 + polynomialRadiusSq
         (homogeneousHarmonicFischerExpansionTail h m) := by
   induction m with
-  | zero => simp [homogeneousHarmonicFischerExpansionTail, polynomialRadiusSquared]
+  | zero => simp [homogeneousHarmonicFischerExpansionTail, polynomialRadiusSq]
   | succ m ih =>
       rw [Finset.sum_range_succ, ih, homogeneousHarmonicFischerExpansionTail,
         homogeneousHarmonicFischerExpansionTail, Finset.sum_range_succ, add_assoc]
-      exact congrArg (h 0 + ·) (map_add polynomialRadiusSquaredLinearMap _ _).symm
+      exact congrArg (h 0 + ·) (map_add polynomialRadiusSqLinearMap _ _).symm
 
 /-- The shifted tail of a valid degree-`d` harmonic Fischer family is
 homogeneous of degree `d-2`. -/
@@ -97,7 +97,7 @@ theorem homogeneousHarmonicFischer_expansion_unique
           (fun j => polynomialRadiusPower j (h' j))) :
     ∀ j ∈ Finset.range (d / 2 + 1), h j = h' j := by
   induction d using Nat.strong_induction_on generalizing h h' with
-  | h d ih =>
+  | ind d ih =>
     rcases lt_or_ge d 2 with hd | hd
     · rw [Nat.div_eq_of_lt hd] at heq ⊢
       intro j hj
@@ -115,9 +115,9 @@ theorem homogeneousHarmonicFischer_expansion_unique
       have hj := Finset.mem_range.mp hj
       simpa [show d - 2 * (j + 1) = d - 2 - 2 * j by omega] using
         hg (j + 1) (Finset.mem_range.mpr (by omega))
-    rw [homogeneousHarmonicFischer_sum_eq_head_add_radiusSquared_tail,
-      homogeneousHarmonicFischer_sum_eq_head_add_radiusSquared_tail] at heq
-    obtain ⟨h0, htail⟩ := homogeneousHarmonic_add_radiusSquared_unique hn (hhead hh) (hhead hh')
+    rw [homogeneousHarmonicFischer_sum_eq_head_add_radiusSq_tail,
+      homogeneousHarmonicFischer_sum_eq_head_add_radiusSq_tail] at heq
+    obtain ⟨h0, htail⟩ := homogeneousHarmonic_add_radiusSq_unique hn (hhead hh) (hhead hh')
       (homogeneousHarmonicFischerExpansionTail_mem_homogeneous hd hh)
       (homogeneousHarmonicFischerExpansionTail_mem_homogeneous hd hh') heq
     have hrec := ih (d - 2) (by omega) (hshift hh) (hshift hh')

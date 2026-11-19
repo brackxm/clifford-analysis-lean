@@ -123,9 +123,11 @@ theorem smoothCKMonogenicOnNhd_generalizedPowerIntegral_smul_add (hn : 2 ≤ n) 
   have hO : IsOpen {p : ℝ × EuclideanPoint n | p.2 ≠ 0} :=
     isOpen_ne_fun continuous_snd continuous_const
   have h1 := (smoothCKMonogenicOnNhd_generalizedPowerIntegral (by omega) hP hβ hβn).mono
-    fun p (hp : p.2 ≠ 0) => (compl_axis_subset_negHalfAxis_compl hp).1
+    fun p (hp : p ∈ {p : ℝ × EuclideanPoint n | p.2 ≠ 0}) =>
+      (compl_axis_subset_negHalfAxis_compl hp).1
   have h2 := (smoothCKMonogenicOnNhd_generalizedPowerIntegralNeg (by omega) hP hβ hβn).mono
-    fun p (hp : p.2 ≠ 0) => (compl_axis_subset_negHalfAxis_compl hp).2
+    fun p (hp : p ∈ {p : ℝ × EuclideanPoint n | p.2 ≠ 0}) =>
+      (compl_axis_subset_negHalfAxis_compl hp).2
   exact (h1.const_smul hO c).add hO (h2.const_smul hO d)
 
 /-- **The inner generalized powers continue off the axis** [DSS92, III.3.2, pp. 334–335], `n ≥ 2`,
@@ -291,7 +293,7 @@ theorem smoothCKMonogenicOnNhd_ckReflectedInversion_compl_axis
   have hp0 : p ≠ 0 := fun h => hp (by rw [h]; rfl)
   refine SmoothCKMonogenicAt.ckInversion hp0 (SmoothCKMonogenicAt.comp_neg (hF _ ?_))
   show (-ckInversionMap p).2 ≠ 0
-  have hρ : 0 < ckSqNorm p := ckSqNorm_pos hp0
+  have hρ : 0 < ckNormSq p := ckNormSq_pos hp0
   simp only [ckInversionMap, ckConjMap, Prod.snd_neg, Prod.smul_snd,
     ContinuousLinearMap.prod_apply, neg_apply,
     ContinuousLinearMap.coe_snd', smul_neg, neg_neg]

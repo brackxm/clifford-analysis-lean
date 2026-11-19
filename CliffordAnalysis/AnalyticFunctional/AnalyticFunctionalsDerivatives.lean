@@ -91,21 +91,6 @@ theorem smoothPartialWord_congr_of_eventuallyEq {m : ℕ}
     filter_upwards [(smoothPartialWord_congr_of_eventuallyEq h L).eventuallyEq_nhds] with y hy
     exact smoothPartial_congr_of_eventuallyEq i hy
 
-/-- Iterated coordinate derivatives of a smooth function are smooth. -/
-theorem CliffordSmooth.smoothPartialWord {m : ℕ}
-    {g : EuclideanPoint m → EuclideanCliffordAlgebra m} (hg : CliffordSmooth g) :
-    ∀ L : List (Fin m), CliffordSmooth (CliffordAnalysis.smoothPartialWord L g)
-  | [] => hg
-  | i :: L => (hg.smoothPartialWord L).smoothPartial i
-
-/-- Iterated coordinate derivatives preserve smoothness on an open set. -/
-theorem CliffordSmoothOn.smoothPartialWord {m : ℕ}
-    {f : EuclideanPoint m → EuclideanCliffordAlgebra m} {U : Set (EuclideanPoint m)}
-    (hf : CliffordSmoothOn f U) (hU : IsOpen U) :
-    ∀ L : List (Fin m), CliffordSmoothOn (CliffordAnalysis.smoothPartialWord L f) U
-  | [] => hf
-  | i :: L => (hf.smoothPartialWord hU L).smoothPartial hU i
-
 /-- On smooth functions, `∂ᵢ` commutes with an iterated coordinate derivative. -/
 theorem smoothPartial_smoothPartialWord_of_cliffordSmooth {m : ℕ} (i : Fin m)
     {g : EuclideanPoint m → EuclideanCliffordAlgebra m} (hg : CliffordSmooth g) :

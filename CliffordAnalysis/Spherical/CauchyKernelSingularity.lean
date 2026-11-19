@@ -173,7 +173,7 @@ theorem not_integrableOn_sq_cliffordCoordinatesL2_cauchyKernel_sub (hn : 2 ≤ n
         have hxa : x - a ≠ 0 := by intro h; rw [h, norm_zero] at h2; linarith [hr0 j]
         have hlow := hc (x - a) hxa
         have hFx : F x = ‖cliffordCoordinatesL2 (cauchyKernel n) (x - a)‖ ^ 2 := rfl
-        rw [Real.enorm_eq_ofReal (by positivity), hFx]
+        rw [Real.eNorm_eq_ofReal (by positivity), hFx]
         refine ENNReal.ofReal_le_ofReal ?_
         have hpos : 0 < ‖x - a‖ := by linarith [hr0 j]
         have hA : (4 * r j) ^ (2 - 2 * (n : ℝ)) ≤ ‖x - a‖ ^ (2 - 2 * (n : ℝ)) :=
@@ -204,7 +204,7 @@ theorem not_integrableOn_sq_cliffordCoordinatesL2_cauchyKernel_sub (hn : 2 ≤ n
   -- summing
   have htop : ∫⁻ x in ⋃ j, B j, ‖F x‖ₑ = ⊤ := by
     rw [lintegral_iUnion (fun j => measurableSet_ball) hdisj]
-    exact eq_top_mono (ENNReal.tsum_le_tsum hball) (ENNReal.tsum_const_eq_top_of_ne_zero hδ)
+    exact eq_top_mono (tsum_le_tsum hball) (ENNReal.tsum_const_eq_top_of_ne_zero hδ)
   exact absurd (lt_of_le_of_lt (htop ▸ lintegral_mono_set hsub) hfin) (lt_irrefl _)
 
 /-- `∂ᵢ` commutes with translation. -/

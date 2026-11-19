@@ -7,14 +7,14 @@ module
 
 public import CliffordAnalysis.Spherical.MonogenicOperatorDecomposition
 public import CliffordAnalysis.Spherical.HermiteCompleteness
-public import ClassicalAnalysis.DiracWeylEulerLadder
+public import ClassicalAnalysis.DiracWeyl.DiracWeylEulerLadder
 
 /-!
 # Polynomial Clifford–Hermite-monogenic operators
 
 [BDeSS06c, §§3–4].  On the real Clifford polynomials `𝒫`, the partial derivatives `∂ⱼ`, the
 coordinates `xⱼ` and the left multiplications `eⱼ` form a Dirac–Weyl system
-(`polynomialDiracWeyl`, `ClassicalAnalysis/DiracWeylAlgebra.lean`), whose `∂`, `x`, `E`, `Γ` are
+(`polynomialDiracWeyl`, `ClassicalAnalysis/DiracWeyl/DiracWeylAlgebra.lean`), whose `∂`, `x`, `E`, `Γ` are
 the library's `polynomialDirac`, `polynomialPosition`, `polynomialEuler`, `polynomialAngular`
 (`polynomialDiracWeyl_dirac`, `polynomialDiracWeyl_pos`, `polynomialDiracWeyl_euler`,
 `polynomialDiracWeyl_gamma`).
@@ -31,9 +31,10 @@ the library's `polynomialDirac`, `polynomialPosition`, `polynomialEuler`, `polyn
 * `isJointEigenDecomposition_cliffordHermitePoly` — `𝒫 = ⨁ H_{s,k}`, the `H_{s,k}` the joint
   eigenspaces of `∂² + E` and `Γ` with distinct eigenvalues, `m ≥ 1`;
   `isInternal_cliffordHermitePolyPiece` — the basis property, by a proof that does not pass through
-  the Clifford–Hermite functions (`cliffordHermitePolyPiece_isInternal`);
+  the Clifford–Hermite functions, as the second proof `isInternal_cliffordHermitePolyPiece_of_jointEigen`
+  (`IndependentProofs/CliffordHermitePolynomialBasis.lean`) does;
 * `pchMonogenic`, `pchAntiMonogenic` — **`φ⁺_{λ,κ}`, `φ⁻_{λ,κ}`** (Definition 4.1), the ladders
-  and reflected ladders (`ClassicalAnalysis/ReflectedLadderOperators.lean`) of `∂² + E`, `Γ`,
+  and reflected ladders (`ClassicalAnalysis/Operator/ReflectedLadderOperators.lean`) of `∂² + E`, `Γ`,
   `c = m − 1`;
 * `pchOperator_mem_pchMonogenic`, `polynomialAngular_mem_pchMonogenic`,
   `polynomialAngular_mul_position`, `polynomialAngular_mul_dirac`,
@@ -70,7 +71,7 @@ def polynomialDiracWeyl : DiracWeylSystem (Module.End ℝ (CliffordPolynomial m)
   D_comm i j := LinearMap.ext fun f => polynomialPartialDerivative_comm_apply i j f
   X_comm i j := LinearMap.ext fun f => polynomialCoordinateMultiplication_comm_apply i j f
   D_X i j := LinearMap.ext fun f => by
-    rw [Module.End.mul_apply, LinearMap.add_apply, Module.End.mul_apply]
+    rw [mul_apply_eq_comp, LinearMap.add_apply, mul_apply_eq_comp]
     change polynomialPartialDerivative i (polynomialCoordinateMultiplication j f) = _
     rw [polynomialPartialDerivative_coordinateMultiplication_apply]
     split_ifs <;> simp
@@ -114,7 +115,7 @@ theorem polynomialDiracWeyl_gamma : (polynomialDiracWeyl m).gamma = polynomialAn
   rw [DiracWeylSystem.gamma_eq_neg_pos_mul_dirac_sub_euler, polynomialDiracWeyl_euler]
   refine LinearMap.ext fun f => ?_
   rw [polynomialAngularLinearMap_apply, polynomialAngular, LinearMap.sub_apply, LinearMap.neg_apply,
-    Module.End.mul_apply, polynomialDiracWeyl_pos, polynomialDiracWeyl_dirac,
+    mul_apply_eq_comp, polynomialDiracWeyl_pos, polynomialDiracWeyl_dirac,
     polynomialDiracLinearMap_apply]
   rfl
 
@@ -142,7 +143,7 @@ theorem pchOperator_apply (f : CliffordPolynomial m) :
   change ((polynomialDiracWeyl m).dirac * (polynomialDiracWeyl m).dirac +
     (polynomialDiracWeyl m).euler) f = _
   rw [polynomialDiracWeyl_euler, polynomialDiracWeyl_dirac, LinearMap.add_apply,
-    Module.End.mul_apply, polynomialDiracLinearMap_apply, polynomialDiracLinearMap_apply]
+    mul_apply_eq_comp, polynomialDiracLinearMap_apply, polynomialDiracLinearMap_apply]
   rfl
 
 /-- **Proposition 3.2: `[∂² + E, Γ] = 0`.** -/
@@ -185,13 +186,13 @@ theorem cliffordHermiteStep_eigen {v : CliffordPolynomial m} {c ψ : ℝ}
   · have := congrArg (fun L : Module.End ℝ (CliffordPolynomial m) => L v)
       (polynomialDiracWeyl m).diracSqEuler_mul_pos_sub_dirac
     rw [polynomialDiracWeyl_pos_sub_dirac] at this
-    simp only [Module.End.mul_apply, LinearMap.add_apply] at this
+    simp only [mul_apply_eq_comp, LinearMap.add_apply] at this
     rw [this, h₁, map_smul, add_smul, one_smul]
   · have := congrArg (fun L : Module.End ℝ (CliffordPolynomial m) => L v)
       (polynomialDiracWeyl m).gamma_mul_pos_sub_dirac
     rw [polynomialDiracWeyl_pos_sub_dirac, polynomialDiracWeyl_gamma] at this
-    simp only [Module.End.mul_apply, LinearMap.sub_apply, Module.End.natCast_apply,
-      Module.End.one_apply] at this
+    simp only [mul_apply_eq_comp, LinearMap.sub_apply, natCast_apply_eq_smul,
+      one_apply_eq_self] at this
     rw [this, h₂, map_sub, map_sub, map_nsmul, map_smul, ← Nat.cast_smul_eq_nsmul ℝ]
     module
 
@@ -214,7 +215,7 @@ theorem cliffordHermite_eigen {k : ℕ} {P : CliffordPolynomial m}
     · rw [polynomialAngularLinearMap_apply, polynomialAngular_of_homogeneous_monogenic hP'.1 hP'.2]
   | succ s ih =>
     have hs : cliffordHermite (s + 1) P = cliffordHermiteStep m (cliffordHermite s P) := by
-      rw [cliffordHermite, pow_succ', Module.End.mul_apply]; rfl
+      rw [cliffordHermite, pow_succ', mul_apply_eq_comp]; rfl
     obtain ⟨h1, h2⟩ := cliffordHermiteStep_eigen ih.1 ih.2
     rw [hs]
     refine ⟨by rw [h1]; push_cast; ring_nf, ?_⟩
@@ -359,7 +360,7 @@ theorem pchOperator_comm_position_ne (hm : 0 < m) (a : ℝ) :
     · norm_cast at hDx; omega
     · exact hone hDx
   have e1 := congrArg (fun L : Module.End ℝ (CliffordPolynomial m) => L one) h
-  simp only [LinearMap.sub_apply, Module.End.mul_apply, LinearMap.smul_apply,
+  simp only [LinearMap.sub_apply, mul_apply_eq_comp, LinearMap.smul_apply,
     Module.End.ofNat_apply, polynomialDiracLinearMap_apply, hD1, smul_zero, sub_zero] at e1
   change polynomialPosition one = a • polynomialPosition one at e1
   have ha : a = 1 := by
@@ -369,7 +370,7 @@ theorem pchOperator_comm_position_ne (hm : 0 < m) (a : ℝ) :
     · exact absurd e hx1
   subst ha
   have e2 := congrArg (fun L : Module.End ℝ (CliffordPolynomial m) => L (polynomialPosition one)) h
-  simp only [LinearMap.sub_apply, Module.End.mul_apply, LinearMap.smul_apply,
+  simp only [LinearMap.sub_apply, mul_apply_eq_comp, LinearMap.smul_apply,
     Module.End.ofNat_apply, polynomialDiracLinearMap_apply, hDx] at e2
   have e3 : ((2 * m : ℕ) : ℝ) • one = 0 := by
     rw [← Nat.cast_smul_eq_nsmul ℝ] at e2

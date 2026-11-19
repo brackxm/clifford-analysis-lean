@@ -131,7 +131,7 @@ theorem exists_hasSum_multiPowerSeries_of_hasFPowerSeriesOnBall [CompleteSpace E
   have hfib : ∀ α, Summable fun q : {q // seqExponent (n := n) q = α} =>
       ‖multilinearSeriesCoeff p q‖ := fun α => by
     have hu := (summable_norm_mul_pow_sigma p (half_pos hR).le (hnR _ (half_pos hR).le
-      (half_lt_self hR)) hs).subtype {q | seqExponent q = α}
+      (half_lt_self hR)) hs).subtype (fun q => seqExponent q = α)
     refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun q => ?_)
       (hu.mul_right ((R / 2) ^ α.degree)⁻¹)
     have hq : q.1.1 = α.degree := (q.2 ▸ degree_seqExponent q.1).symm
@@ -175,8 +175,8 @@ theorem exists_hasSum_multiPowerSeries_of_hasFPowerSeriesOnBall [CompleteSpace E
       have h2 : ‖x - y‖ < r' := lt_of_lt_of_le hx (by
         rw [hRdef]; exact div_le_self hr'0'.le (by linarith [(n.cast_nonneg : (0 : ℝ) ≤ n)]))
       refine mem_eball_zero_iff.2 (lt_of_le_of_lt ?_ hr'r)
-      rw [enorm_eq_nnnorm]
-      exact ENNReal.coe_le_coe.2 (by rw [← NNReal.coe_le_coe, coe_nnnorm]; exact h2.le)
+      rw [eNorm_eq_nnNorm]
+      exact ENNReal.coe_le_coe.2 (by rw [← NNReal.coe_le_coe, coe_nnNorm]; exact h2.le)
     have hv := hp.hasSum hball
     rw [add_sub_cancel] at hv
     rw [hv.unique hk]

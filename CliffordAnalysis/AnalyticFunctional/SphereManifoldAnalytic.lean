@@ -123,7 +123,7 @@ theorem exists_smoothMonogenicOnNhd_annulus_of_contMDiff (hn : n ≠ 0)
   have hv : ‖(v : EuclideanSpace ℝ (Fin (n + 1)))‖ = 1 := mem_sphere_zero_iff_norm.1 v.2
   have hv0 : (v : EuclideanSpace ℝ (Fin (n + 1))) ≠ 0 := fun h => by
     rw [h, norm_zero] at hv; exact zero_ne_one hv
-  rw [hFf _ (euclideanNormSq_euclideanSpaceEquiv_unitSphere v), hfdef]
+  rw [hFf _ (euclideanNormSq_euclideanSpaceEquiv v), hfdef]
   simp only [ContinuousLinearEquiv.symm_apply_apply, LinearEquiv.apply_symm_apply,
     sphereRadialExtension, hv0, ↓reduceDIte]
   congr 1
@@ -145,7 +145,7 @@ theorem contMDiff_sphere_of_smoothMonogenicOnNhd (hn : 2 ≤ n + 1)
   have := Fact.mk (@finrank_euclideanSpace_fin ℝ _ (n + 1))
   exact (contMDiffOn_iff_contDiffOn.2 (hA.contDiffOn ((hU.preimage
     (euclideanSpaceEquiv (n + 1)).continuous).uniqueDiffOn))).comp_contMDiff contMDiff_coe_sphere
-    fun v => hSU _ (euclideanNormSq_euclideanSpaceEquiv_unitSphere v)
+    fun v => hSU _ (euclideanNormSq_euclideanSpaceEquiv v)
 
 /-- **Analytic on the sphere manifold, in the stereographic charts, and traces of monogenic
 functions** [BDS82, 28.4–28.5, pp. 215–216], `n ≥ 1`: the trace of `f` on `S^n`, read in
@@ -176,7 +176,7 @@ theorem contMDiff_sphere_iff_isStereographicAnalytic (hn : n ≠ 0)
         have h1 : euclideanNorm (x - 0) = 1 := by rw [sub_zero, euclideanNorm, hx, Real.sqrt_one]
         exact ⟨by rw [h1]; linarith, by rw [h1]; linarith⟩) hF
     convert h using 2 with v
-    rw [hFf _ (euclideanNormSq_euclideanSpaceEquiv_unitSphere v)]
+    rw [hFf _ (euclideanNormSq_euclideanSpaceEquiv v)]
 
 /-- **28.7 for functions analytic on the sphere manifold** [BDS82, 28.7, p. 218], `n + 1 ≥ 3`:
 the trace of `f` on `S^n` is analytic on mathlib's analytic manifold `S^n` exactly when it is a

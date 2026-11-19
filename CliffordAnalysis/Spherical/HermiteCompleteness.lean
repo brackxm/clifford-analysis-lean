@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.DiagonalOperator
+public import ClassicalAnalysis.Operator.DiagonalOperator
 public import CliffordAnalysis.Smooth.GaussianDensity
 public import CliffordAnalysis.Spherical.SphericalDirac
 

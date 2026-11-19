@@ -27,10 +27,10 @@ Clifford counterpart for `Dᵐ` is
 
 The same as for `Dᵐ`, with the scalar Fischer decomposition `P_d = ⨁_{2j ≤ d} |x|^{2j} H_{d-2j}`
 (`scalarFischer_isInternal`) and the radial identity
-`Δ(|x|^{2(t+1)} H) = 2(t+1)(2k+n+2t) · |x|^{2t} H` (`scalarLaplacian_scalarRadiusSquared_pow_succ_mul`).
+`Δ(|x|^{2(t+1)} H) = 2(t+1)(2k+n+2t) · |x|^{2t} H` (`scalarLaplacian_scalarRadiusSq_pow_succ_mul`).
 Iterated, it gives `Δᵐ(|x|^{2(t+m)} H) = C · |x|^{2t} H` with the explicit constant
 `radialLaplacianIterateConstant`, nonzero for `0 < n`
-(`scalarLaplacian_iterate_scalarRadiusSquared_pow_add_mul`), while `Δᵐ` kills `|x|^{2j} H` for
+(`scalarLaplacian_iterate_scalarRadiusSq_pow_add_mul`), while `Δᵐ` kills `|x|^{2j} H` for
 `j < m`.  Fischer uniqueness in degree `d − 2m` then gives the homogeneous statement
 `ker Δᵐ ∩ P_d = ⨆_{j<m} |x|^{2j} H_{d-2j}` (`ker_scalarLaplacian_pow_inf_homogeneous`), and
 mathlib's `MvPolynomial.homogeneousComponent`, which commutes with `Δ` up to the shift by two
@@ -63,37 +63,45 @@ theorem radialLaplacianIterateConstant_ne_zero {n : ℕ} (hn : 0 < n) (k t m : �
 
 /-- `Δᵐ(|x|^{2(t+m)} H) = C · |x|^{2t} H` for `H` harmonic of degree `k`, with the explicit
 constant `radialLaplacianIterateConstant`. -/
-theorem scalarLaplacian_iterate_scalarRadiusSquared_pow_add_mul
+theorem scalarLaplacian_iterate_scalarRadiusSq_pow_add_mul
     {n k : ℕ} {H : MvPolynomial (Fin n) ℝ} (hH : H ∈ scalarHarmonicSubmodule n k) (t m : ℕ) :
-    scalarLaplacian^[m] (scalarRadiusSquared n ^ (t + m) * H) =
-      radialLaplacianIterateConstant n k t m • (scalarRadiusSquared n ^ t * H) := by
+    scalarLaplacian^[m] (scalarRadiusSq n ^ (t + m) * H) =
+      radialLaplacianIterateConstant n k t m • (scalarRadiusSq n ^ t * H) := by
   induction m generalizing t with
   | zero => simp [radialLaplacianIterateConstant]
   | succ m ih =>
       rw [Function.iterate_succ_apply', show t + (m + 1) = (t + 1) + m by ring, ih (t + 1),
-        map_nsmul, scalarLaplacian_scalarRadiusSquared_pow_succ_mul t hH, smul_smul]
+        map_nsmul, scalarLaplacian_scalarRadiusSq_pow_succ_mul t hH, smul_smul]
       congr 1
       rw [radialLaplacianIterateConstant, radialLaplacianIterateConstant,
         Finset.prod_range_succ']
       simp only [add_zero, show ∀ i, t + 1 + i = t + (i + 1) from fun i => by ring]
 
+@[deprecated (since := "2026-11-18")]
+alias scalarLaplacian_iterate_scalarRadiusSquared_pow_add_mul :=
+  scalarLaplacian_iterate_scalarRadiusSq_pow_add_mul
+
 /-- `Δᵐ` kills `|x|^{2j} H` for `j < m`, `H` harmonic. -/
-theorem scalarLaplacian_iterate_scalarRadiusSquared_pow_mul_eq_zero
+theorem scalarLaplacian_iterate_scalarRadiusSq_pow_mul_eq_zero
     {n k : ℕ} {H : MvPolynomial (Fin n) ℝ} (hH : H ∈ scalarHarmonicSubmodule n k)
     {j m : ℕ} (hjm : j < m) :
-    scalarLaplacian^[m] (scalarRadiusSquared n ^ j * H) = 0 := by
+    scalarLaplacian^[m] (scalarRadiusSq n ^ j * H) = 0 := by
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_lt hjm
-  have h := scalarLaplacian_iterate_scalarRadiusSquared_pow_add_mul hH 0 j
+  have h := scalarLaplacian_iterate_scalarRadiusSq_pow_add_mul hH 0 j
   rw [zero_add, pow_zero, one_mul] at h
   rw [show j + r + 1 = r + (j + 1) by ring, Function.iterate_add_apply,
     Function.iterate_succ_apply', h, map_nsmul,
     show scalarLaplacian H = 0 from ((mem_scalarHarmonicSubmodule H).mp hH).2, smul_zero]
   exact iterate_map_zero scalarLaplacian r
 
+@[deprecated (since := "2026-11-18")]
+alias scalarLaplacian_iterate_scalarRadiusSquared_pow_mul_eq_zero :=
+  scalarLaplacian_iterate_scalarRadiusSq_pow_mul_eq_zero
+
 /-- The `m`-th power of the Laplacian, as an endomorphism, is its `m`-th iterate. -/
 theorem scalarLaplacian_pow_apply {n : ℕ} (m : ℕ) (p : MvPolynomial (Fin n) ℝ) :
     (scalarLaplacian ^ m) p = scalarLaplacian^[m] p :=
-  Module.End.pow_apply _ m p
+  pow_apply_eq_iterate _ m p
 
 /-! ### The homogeneous Almansi decomposition -/
 
@@ -104,7 +112,7 @@ theorem scalarHarmonicFischer_coeff_eq_zero_of_scalarLaplacian_iterate
     (hH : ∀ j ∈ Finset.range (d / 2 + 1),
       (H j).IsHomogeneous (d - 2 * j) ∧ ScalarHarmonic (H j))
     (hD : scalarLaplacian^[m]
-      (∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSquared n ^ j * H j) = 0)
+      (∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSq n ^ j * H j) = 0)
     {j : ℕ} (hj : j ≤ d / 2) (hmj : m ≤ j) : H j = 0 := by
   obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hmj
   set r := d / 2 - m with hr
@@ -116,14 +124,14 @@ theorem scalarHarmonicFischer_coeff_eq_zero_of_scalarLaplacian_iterate
   swap
   · intro u hu
     rw [scalarLaplacian_pow_apply]
-    exact scalarLaplacian_iterate_scalarRadiusSquared_pow_mul_eq_zero
+    exact scalarLaplacian_iterate_scalarRadiusSq_pow_mul_eq_zero
       (hmem u (by have := Finset.mem_range.mp hu; omega)) (Finset.mem_range.mp hu)
   have hterm : ∀ u ∈ Finset.range (r + 1),
-      (scalarLaplacian ^ m) (scalarRadiusSquared n ^ (m + u) * H (m + u)) =
-        scalarRadiusSquared n ^ u *
+      (scalarLaplacian ^ m) (scalarRadiusSq n ^ (m + u) * H (m + u)) =
+        scalarRadiusSq n ^ u *
           (radialLaplacianIterateConstant n (d - 2 * (m + u)) u m • H (m + u)) := by
     intro u hu
-    have h := scalarLaplacian_iterate_scalarRadiusSquared_pow_add_mul
+    have h := scalarLaplacian_iterate_scalarRadiusSq_pow_add_mul
       (hmem (m + u) (by have := Finset.mem_range.mp hu; omega)) u m
     rw [add_comm u m] at h
     rw [scalarLaplacian_pow_apply, h, mul_smul_comm]
@@ -156,7 +164,7 @@ theorem scalarLaplacian_iterate_eq_zero_iff_mem_iSup_radialHarmonicPiece
   · intro hD
     obtain ⟨H, hH, hsum⟩ := exists_scalarHarmonicFischer_decomposition hn hp
     rw [hsum] at hD ⊢
-    rw [← Fin.sum_univ_eq_sum_range (fun j => scalarRadiusSquared n ^ j * H j) (d / 2 + 1)]
+    rw [← Fin.sum_univ_eq_sum_range (fun j => scalarRadiusSq n ^ j * H j) (d / 2 + 1)]
     refine Submodule.sum_mem _ fun j _ => ?_
     by_cases hjm : (j : ℕ) < m
     · exact Submodule.mem_iSup_of_mem j (Submodule.mem_iSup_of_mem hjm
@@ -171,7 +179,7 @@ theorem scalarLaplacian_iterate_eq_zero_iff_mem_iSup_radialHarmonicPiece
       refine iSup₂_le fun j hj q hq => ?_
       obtain ⟨H, hH, rfl⟩ := mem_radialHarmonicPiece.mp hq
       rw [LinearMap.mem_ker, scalarLaplacian_pow_apply]
-      exact scalarLaplacian_iterate_scalarRadiusSquared_pow_mul_eq_zero hH hj
+      exact scalarLaplacian_iterate_scalarRadiusSq_pow_mul_eq_zero hH hj
     have := hle hmem
     rwa [LinearMap.mem_ker, scalarLaplacian_pow_apply] at this
 
@@ -202,7 +210,7 @@ theorem exists_scalarAlmansi_of_isHomogeneous
     (hD : scalarLaplacian^[m] p = 0) :
     ∃ H : ℕ → MvPolynomial (Fin n) ℝ,
       (∀ j, H j ∈ scalarHarmonicSubmodule n (d - 2 * j)) ∧
-        p = ∑ j ∈ Finset.range m, scalarRadiusSquared n ^ j * H j := by
+        p = ∑ j ∈ Finset.range m, scalarRadiusSq n ^ j * H j := by
   classical
   obtain ⟨H, hH, hsum⟩ := exists_scalarHarmonicFischer_decomposition hn hp
   refine ⟨fun j => if j < d / 2 + 1 then H j else 0, fun j => ?_, ?_⟩
@@ -213,17 +221,17 @@ theorem exists_scalarAlmansi_of_isHomogeneous
   have hzero : ∀ j, m ≤ j → j < d / 2 + 1 → H j = 0 := fun j hmj hjd =>
     scalarHarmonicFischer_coeff_eq_zero_of_scalarLaplacian_iterate hn hH
       (hsum ▸ hD) (Nat.lt_succ_iff.mp hjd) hmj
-  have hL : ∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSquared n ^ j * H j =
+  have hL : ∑ j ∈ Finset.range (d / 2 + 1), scalarRadiusSq n ^ j * H j =
       ∑ j ∈ Finset.range (d / 2 + 1 + m),
-        scalarRadiusSquared n ^ j * (if j < d / 2 + 1 then H j else 0) := by
+        scalarRadiusSq n ^ j * (if j < d / 2 + 1 then H j else 0) := by
     rw [← Finset.sum_subset (Finset.range_subset_range.mpr (Nat.le_add_right (d / 2 + 1) m))
       fun j _ hj => by rw [ite_eq_right (by simpa using hj), mul_zero]]
     refine Finset.sum_congr rfl fun j hj => ?_
     rw [ite_eq_left (Finset.mem_range.mp hj)]
   have hR : ∑ j ∈ Finset.range m,
-        scalarRadiusSquared n ^ j * (if j < d / 2 + 1 then H j else 0) =
+        scalarRadiusSq n ^ j * (if j < d / 2 + 1 then H j else 0) =
       ∑ j ∈ Finset.range (d / 2 + 1 + m),
-        scalarRadiusSquared n ^ j * (if j < d / 2 + 1 then H j else 0) := by
+        scalarRadiusSq n ^ j * (if j < d / 2 + 1 then H j else 0) := by
     refine Finset.sum_subset (Finset.range_subset_range.mpr (Nat.le_add_left _ _)) ?_
     intro j _ hj
     have hmj : m ≤ j := by simpa using hj
@@ -299,20 +307,20 @@ theorem ScalarHarmonic.homogeneousComponent {n : ℕ} {p : MvPolynomial (Fin n) 
 
 /-- **Components against `|x|^{2j}`**: `(|x|^{2j} p)_k = |x|^{2j} p_{k-2j}` for `2j ≤ k`, and
 `0` otherwise. -/
-theorem homogeneousComponent_scalarRadiusSquared_pow_mul {n : ℕ} (k j : ℕ)
+theorem homogeneousComponent_scalarRadiusSq_pow_mul {n : ℕ} (k j : ℕ)
     (p : MvPolynomial (Fin n) ℝ) :
-    homogeneousComponent k (scalarRadiusSquared n ^ j * p) =
-      if 2 * j ≤ k then scalarRadiusSquared n ^ j * homogeneousComponent (k - 2 * j) p
+    homogeneousComponent k (scalarRadiusSq n ^ j * p) =
+      if 2 * j ≤ k then scalarRadiusSq n ^ j * homogeneousComponent (k - 2 * j) p
       else 0 := by
   classical
-  have hR : (scalarRadiusSquared n ^ j).IsHomogeneous (2 * j) := by
-    simpa [mul_comm] using (scalarRadiusSquared_isHomogeneous n).pow j
+  have hR : (scalarRadiusSq n ^ j).IsHomogeneous (2 * j) := by
+    simpa [mul_comm] using (ClassicalAnalysis.isHomogeneous_polyRadiusSq (𝕜 := ℝ) (n := n)).pow j
   conv_lhs => rw [← sum_homogeneousComponent p]
   rw [Finset.mul_sum, map_sum]
   have hterm : ∀ i ∈ Finset.range (p.totalDegree + 1),
-      homogeneousComponent k (scalarRadiusSquared n ^ j * homogeneousComponent i p) =
+      homogeneousComponent k (scalarRadiusSq n ^ j * homogeneousComponent i p) =
         if k - 2 * j = i ∧ 2 * j ≤ k then
-          scalarRadiusSquared n ^ j * homogeneousComponent i p else 0 := by
+          scalarRadiusSq n ^ j * homogeneousComponent i p else 0 := by
     intro i _
     have hprod := hR.mul (homogeneousComponent_isHomogeneous i p)
     rw [homogeneousComponent_of_mem (hprod : _ ∈ homogeneousSubmodule _ _ _)]
@@ -328,18 +336,26 @@ theorem homogeneousComponent_scalarRadiusSquared_pow_mul {n : ℕ} (k j : ℕ)
     · rw [homogeneousComponent_eq_zero _ p (by simp at hmem; omega), mul_zero]
   · simp [hjk]
 
+@[deprecated (since := "2026-11-18")]
+alias homogeneousComponent_scalarRadiusSquared_pow_mul :=
+  homogeneousComponent_scalarRadiusSq_pow_mul
+
 /-! ### The Almansi decomposition of `ker Δᵐ` -/
 
 /-- `Δᵐ` kills `|x|^{2j} h` for `h` harmonic and `j < m`, homogeneous or not. -/
-theorem scalarLaplacian_iterate_scalarRadiusSquared_pow_mul_eq_zero_of_harmonic
+theorem scalarLaplacian_iterate_scalarRadiusSq_pow_mul_eq_zero_of_harmonic
     {n : ℕ} {h : MvPolynomial (Fin n) ℝ} (hh : ScalarHarmonic h) {j m : ℕ} (hjm : j < m) :
-    scalarLaplacian^[m] (scalarRadiusSquared n ^ j * h) = 0 := by
+    scalarLaplacian^[m] (scalarRadiusSq n ^ j * h) = 0 := by
   rw [← sum_homogeneousComponent h, Finset.mul_sum, ← scalarLaplacian_pow_apply, map_sum]
   refine Finset.sum_eq_zero fun d _ => ?_
   rw [scalarLaplacian_pow_apply]
-  exact scalarLaplacian_iterate_scalarRadiusSquared_pow_mul_eq_zero
+  exact scalarLaplacian_iterate_scalarRadiusSq_pow_mul_eq_zero
     ((mem_scalarHarmonicSubmodule _).mpr
       ⟨homogeneousComponent_isHomogeneous d h, hh.homogeneousComponent d⟩) hjm
+
+@[deprecated (since := "2026-11-18")]
+alias scalarLaplacian_iterate_scalarRadiusSquared_pow_mul_eq_zero_of_harmonic :=
+  scalarLaplacian_iterate_scalarRadiusSq_pow_mul_eq_zero_of_harmonic
 
 /-- **Almansi's theorem for the Laplacian** [MR02].  For `0 < n`, a real polynomial satisfies
 `Δᵐ p = 0` exactly when `p = h₀ + |x|² h₁ + ⋯ + |x|^{2(m-1)} h_{m-1}` with every `hⱼ`
@@ -348,7 +364,7 @@ theorem scalarLaplacian_iterate_eq_zero_iff_exists_almansi
     {n : ℕ} (hn : 0 < n) (p : MvPolynomial (Fin n) ℝ) (m : ℕ) :
     scalarLaplacian^[m] p = 0 ↔
       ∃ h : ℕ → MvPolynomial (Fin n) ℝ, (∀ j, ScalarHarmonic (h j)) ∧
-        p = ∑ j ∈ Finset.range m, scalarRadiusSquared n ^ j * h j := by
+        p = ∑ j ∈ Finset.range m, scalarRadiusSq n ^ j * h j := by
   constructor
   · intro hD
     have hcomp : ∀ d, scalarLaplacian^[m] (homogeneousComponent d p) = 0 := by
@@ -385,7 +401,7 @@ theorem scalarLaplacian_iterate_eq_zero_iff_exists_almansi
     rw [← scalarLaplacian_pow_apply, map_sum]
     exact Finset.sum_eq_zero fun j hj => by
       rw [scalarLaplacian_pow_apply]
-      exact scalarLaplacian_iterate_scalarRadiusSquared_pow_mul_eq_zero_of_harmonic (hh j)
+      exact scalarLaplacian_iterate_scalarRadiusSq_pow_mul_eq_zero_of_harmonic (hh j)
         (Finset.mem_range.mp hj)
 
 /-- **The printed (7) fails** [MR02, (7), p. 1545]: with `k = 2m`, as the line before it takes,
@@ -395,13 +411,13 @@ polyharmonic of degree `m`; at `m = 1` already on polynomials, `|x|²` is not ha
 theorem not_forall_scalarLaplacian_iterate_eq_zero_iff_printed {n : ℕ} (hn : 0 < n) :
     ¬ ∀ (m : ℕ) (p : MvPolynomial (Fin n) ℝ), scalarLaplacian^[m] p = 0 ↔
       ∃ h : ℕ → MvPolynomial (Fin n) ℝ, (∀ j, ScalarHarmonic (h j)) ∧
-        p = ∑ j ∈ Finset.range (2 * m), scalarRadiusSquared n ^ j * h j := by
+        p = ∑ j ∈ Finset.range (2 * m), scalarRadiusSq n ^ j * h j := by
   intro H
   have h1 : ScalarHarmonic (1 : MvPolynomial (Fin n) ℝ) :=
     scalarLaplacian_eq_zero_of_isHomogeneous_lt_two (isHomogeneous_one _ _) (by norm_num)
-  have hΔ := (H 1 (scalarRadiusSquared n)).2 ⟨fun j => if j = 1 then 1 else 0,
+  have hΔ := (H 1 (scalarRadiusSq n)).2 ⟨fun j => if j = 1 then 1 else 0,
     fun j => by dsimp only; split_ifs; exacts [h1, map_zero _], by simp⟩
-  have hC := scalarLaplacian_iterate_scalarRadiusSquared_pow_add_mul
+  have hC := scalarLaplacian_iterate_scalarRadiusSq_pow_add_mul
     ((mem_scalarHarmonicSubmodule 1).2 ⟨isHomogeneous_one _ _, h1⟩) 0 1
   rw [zero_add, pow_one, mul_one, hΔ, pow_zero, mul_one, eq_comm, smul_eq_zero] at hC
   exact hC.elim (radialLaplacianIterateConstant_ne_zero hn 0 0 1) one_ne_zero
@@ -411,7 +427,7 @@ every `hⱼ` harmonic, then every `hⱼ` vanishes. -/
 theorem scalarAlmansi_eq_zero
     {n : ℕ} (hn : 0 < n) {m : ℕ} {h : ℕ → MvPolynomial (Fin n) ℝ}
     (hh : ∀ j, ScalarHarmonic (h j))
-    (hsum : ∑ j ∈ Finset.range m, scalarRadiusSquared n ^ j * h j = 0) :
+    (hsum : ∑ j ∈ Finset.range m, scalarRadiusSq n ^ j * h j = 0) :
     ∀ j < m, h j = 0 := by
   classical
   intro j hj
@@ -419,15 +435,15 @@ theorem scalarAlmansi_eq_zero
   set d := i + 2 * j with hd
   have hcomp := congrArg (homogeneousComponent d) hsum
   rw [map_zero, map_sum] at hcomp
-  simp only [homogeneousComponent_scalarRadiusSquared_pow_mul] at hcomp
+  simp only [homogeneousComponent_scalarRadiusSq_pow_mul] at hcomp
   let c : ℕ → MvPolynomial (Fin n) ℝ := fun s =>
     if s < m then homogeneousComponent (d - 2 * s) (h s) else 0
-  have hsame : ∑ s ∈ Finset.range (d / 2 + 1), scalarRadiusSquared n ^ s * c s =
+  have hsame : ∑ s ∈ Finset.range (d / 2 + 1), scalarRadiusSq n ^ s * c s =
       ∑ l ∈ Finset.range m, if 2 * l ≤ d then
-        scalarRadiusSquared n ^ l * homogeneousComponent (d - 2 * l) (h l) else 0 := by
-    have hL : ∑ s ∈ Finset.range (d / 2 + 1), scalarRadiusSquared n ^ s * c s =
+        scalarRadiusSq n ^ l * homogeneousComponent (d - 2 * l) (h l) else 0 := by
+    have hL : ∑ s ∈ Finset.range (d / 2 + 1), scalarRadiusSq n ^ s * c s =
         ∑ s ∈ Finset.range (d / 2 + 1), if s < m then
-          scalarRadiusSquared n ^ s * homogeneousComponent (d - 2 * s) (h s) else 0 := by
+          scalarRadiusSq n ^ s * homogeneousComponent (d - 2 * s) (h s) else 0 := by
       refine Finset.sum_congr rfl fun s _ => ?_
       simp only [c]
       split_ifs <;> simp
@@ -451,14 +467,14 @@ theorem scalarAlmansi_eq_zero
 theorem scalarAlmansi_unique
     {n : ℕ} (hn : 0 < n) {m : ℕ} {h h' : ℕ → MvPolynomial (Fin n) ℝ}
     (hh : ∀ j, ScalarHarmonic (h j)) (hh' : ∀ j, ScalarHarmonic (h' j))
-    (heq : ∑ j ∈ Finset.range m, scalarRadiusSquared n ^ j * h j =
-      ∑ j ∈ Finset.range m, scalarRadiusSquared n ^ j * h' j) :
+    (heq : ∑ j ∈ Finset.range m, scalarRadiusSq n ^ j * h j =
+      ∑ j ∈ Finset.range m, scalarRadiusSq n ^ j * h' j) :
     ∀ j < m, h j = h' j := by
   intro j hj
   have hdiff : ∀ j, ScalarHarmonic (h j - h' j) := fun j => by
     unfold ScalarHarmonic at *
     rw [map_sub, hh j, hh' j, sub_zero]
-  have hsum : ∑ j ∈ Finset.range m, scalarRadiusSquared n ^ j * (h j - h' j) = 0 := by
+  have hsum : ∑ j ∈ Finset.range m, scalarRadiusSq n ^ j * (h j - h' j) = 0 := by
     simp only [mul_sub, Finset.sum_sub_distrib, heq, sub_self]
   exact sub_eq_zero.mp (scalarAlmansi_eq_zero hn hdiff hsum j hj)
 

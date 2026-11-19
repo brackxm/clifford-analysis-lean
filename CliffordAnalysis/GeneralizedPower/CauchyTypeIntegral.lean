@@ -5,13 +5,13 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.GeneralizedTaylor.CauchyKernel
+public import CliffordAnalysis.GeneralizedPower.GeneralizedCauchyKernel
 
 /-!
 # Cauchy type integrals along the axis
 
 [DSS92, III.3.1, p. 333]. Integrating the generalized Cauchy kernel `Eₖ` of
-`GeneralizedTaylor/CauchyKernel.lean` along the half line against a density `f` gives the Cauchy
+`GeneralizedPower/GeneralizedCauchyKernel.lean` along the half line against a density `f` gives the Cauchy
 type integrals
 
 `A_k^± f(x) Pₖ = ±(1/A_{n+1}) ∫₀^∞ (x ± t)‾ Pₖ(x)/|x ± t|^{n+1+2k} f(t) dt`,

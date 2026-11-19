@@ -356,8 +356,8 @@ theorem kernelIntegralSmooth_kernelOddShift (n : ℕ) (c : ℝ) {k : E × E → 
   | zero => rfl
   | succ n ih =>
     have hK := hasTemperateGrowth_kernelOddShift n c hk
-    rw [smoothOddShift, Module.End.mul_apply, ← ih, LinearMap.add_apply, LinearMap.neg_apply,
-      ← kernelIntegralSmooth_kernelGamma hK, LinearMap.smul_apply, Module.End.one_apply]
+    rw [smoothOddShift, mul_apply_eq_comp, ← ih, LinearMap.add_apply, LinearMap.neg_apply,
+      ← kernelIntegralSmooth_kernelGamma hK, LinearMap.smul_apply, one_apply_eq_self]
     refine cliffordSmoothFun.ext fun ξ => ?_
     have i1 : Integrable fun x =>
         -cliffordCoordMulR m (kernelGamma (kernelOddShift n c k) (x, ξ)) (f x) :=
@@ -465,8 +465,8 @@ theorem smoothOddShift_of_gamma_eq {g : cliffordSmoothFun m} {γ : ℝ}
   induction n with
   | zero => simp [smoothOddShift]
   | succ n ih =>
-    rw [smoothOddShift, Module.End.mul_apply, ih, map_smul, LinearMap.add_apply,
-      LinearMap.neg_apply, h, LinearMap.smul_apply, Module.End.one_apply, oddShiftProduct_succ]
+    rw [smoothOddShift, mul_apply_eq_comp, ih, map_smul, LinearMap.add_apply,
+      LinearMap.neg_apply, h, LinearMap.smul_apply, one_apply_eq_self, oddShiftProduct_succ]
     push_cast
     module
 
@@ -497,25 +497,25 @@ theorem smoothReflectC_cliffordHermiteFunction {s k : ℕ} {P : CliffordPolynomi
 /-- `(I + S)/2 g = g` for an even `g`. -/
 theorem smoothEvenPart_of_reflect_eq {g : cliffordSmoothFun m} (h : smoothReflectC g = g) :
     smoothEvenPart m g = g := by
-  rw [smoothEvenPart, LinearMap.smul_apply, LinearMap.add_apply, Module.End.one_apply, h]
+  rw [smoothEvenPart, LinearMap.smul_apply, LinearMap.add_apply, one_apply_eq_self, h]
   module
 
 /-- `(I − S)/2 g = 0` for an even `g`. -/
 theorem smoothOddPart_of_reflect_eq {g : cliffordSmoothFun m} (h : smoothReflectC g = g) :
     smoothOddPart m g = 0 := by
-  rw [smoothOddPart, LinearMap.smul_apply, LinearMap.sub_apply, Module.End.one_apply, h, sub_self,
+  rw [smoothOddPart, LinearMap.smul_apply, LinearMap.sub_apply, one_apply_eq_self, h, sub_self,
     smul_zero]
 
 /-- `(I + S)/2 g = 0` for an odd `g`. -/
 theorem smoothEvenPart_of_reflect_eq_neg {g : cliffordSmoothFun m} (h : smoothReflectC g = -g) :
     smoothEvenPart m g = 0 := by
-  rw [smoothEvenPart, LinearMap.smul_apply, LinearMap.add_apply, Module.End.one_apply, h,
+  rw [smoothEvenPart, LinearMap.smul_apply, LinearMap.add_apply, one_apply_eq_self, h,
     add_neg_cancel, smul_zero]
 
 /-- `(I − S)/2 g = g` for an odd `g`. -/
 theorem smoothOddPart_of_reflect_eq_neg {g : cliffordSmoothFun m} (h : smoothReflectC g = -g) :
     smoothOddPart m g = g := by
-  rw [smoothOddPart, LinearMap.smul_apply, LinearMap.sub_apply, Module.End.one_apply, h]
+  rw [smoothOddPart, LinearMap.smul_apply, LinearMap.sub_apply, one_apply_eq_self, h]
   module
 
 /-- `S φ_{s,P} = φ_{s,P}` when `s + k` is even. -/
@@ -925,7 +925,7 @@ theorem fourierBesselC_two_mul_add_one_of_odd (hm : 2 ≤ m) {k : ℕ} {P : Clif
 theorem smoothEvenPart_add_smoothOddPart (g : cliffordSmoothFun m) :
     smoothEvenPart m g + smoothOddPart m g = g := by
   simp only [smoothEvenPart, smoothOddPart, LinearMap.smul_apply, LinearMap.add_apply,
-    LinearMap.sub_apply, Module.End.one_apply, ← smul_add]
+    LinearMap.sub_apply, one_apply_eq_self, ← smul_add]
   rw [add_add_sub_cancel, ← two_smul ℂ g, smul_smul]
   norm_num
 /-! ## §5.5: the even and odd halves of (8)–(9) -/
@@ -971,7 +971,7 @@ theorem fourierBesselC_schwartzEvenPart (hm : 2 ≤ m) (f : CliffordSchwartz m) 
   constructor <;>
   simp only [schwartzEvenPart, schwartzOddPart, smoothEvenPart, smoothOddPart, map_smul, map_add,
     map_sub, fourierBesselC_reflect, LinearMap.smul_apply, LinearMap.add_apply,
-    LinearMap.sub_apply, Module.End.one_apply]
+    LinearMap.sub_apply, one_apply_eq_self]
 
 theorem smoothOddPart_smoothEvenPart (g : cliffordSmoothFun m) :
     smoothOddPart m (smoothEvenPart m g) = 0 ∧ smoothEvenPart m (smoothEvenPart m g) =
@@ -981,7 +981,7 @@ theorem smoothOddPart_smoothEvenPart (g : cliffordSmoothFun m) :
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
   · refine cliffordSmoothFun.ext fun ξ => ?_
     simp only [smoothEvenPart, smoothOddPart, LinearMap.smul_apply, LinearMap.add_apply,
-      LinearMap.sub_apply, Module.End.one_apply, map_smul, map_add, map_sub, hS,
+      LinearMap.sub_apply, one_apply_eq_self, map_smul, map_add, map_sub, hS,
       cliffordSmoothFun.smul_apply, cliffordSmoothFun.add_apply, cliffordSmoothFun.sub_apply,
       cliffordSmoothFun.zero_apply]
     module

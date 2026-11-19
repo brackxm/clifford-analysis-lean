@@ -436,7 +436,7 @@ fundamental solution of the Cauchy–Riemann operator `D_x = e₃∂̲` in `ℝ�
 `ℝ³` written `(z, x, y)`. -/
 theorem section_4_cauchy_kernel :
     spaceCauchyRiemann (Distribution.ofFun (euclideanOpens 3)
-      (fun x => spaceCoord (spaceCauchyKernel ((ckVectorPoint 2).symm x))) volume ⊤) = spaceDelta := sorry
+      (fun x => spaceCoord (spaceCauchyKernel (ckPointEquiv 2 x))) volume ⊤) = spaceDelta := sorry
 
 /-- **[BDKD06c, Proposition 4.1, P(1)], p. 11**: `𝓗[f(· − t)](x) = 𝓗[f](x − t)`. -/
 theorem proposition_4_1_P1 (f : EuclideanPoint 2 → SigCliffordAlgebra 3 0) (t x : EuclideanPoint 2) :

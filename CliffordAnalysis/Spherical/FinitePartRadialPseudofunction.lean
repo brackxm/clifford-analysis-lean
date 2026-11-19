@@ -6,14 +6,14 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.FinitePartRadialPrincipalValue
-public import ClassicalAnalysis.FinitePartRemovable
+public import ClassicalAnalysis.DistributionTheory.FinitePartRemovable
 
 /-!
 # `T_λ` and `U_λ` at the integer exponents, and the Dirac operator on them
 
 [BDS04, §§4–5]. With `μ = λ + m − 1`, `⟨T_λ, φ⟩ = a_m⟨Fp r₊^μ, Σ⁰[φ]⟩` and
 `⟨U_λ, φ⟩ = a_m⟨Fp r₊^μ, Σ¹[φ]⟩`, `Fp r₊^μ` being the monomial pseudofunction at `μ = −n`
-(`ClassicalAnalysis/MonomialPseudofunction.lean`). Since `a_m Σ⁰[φ]` (`sphereIntegralRadial`) is
+(`ClassicalAnalysis/DistributionTheory/MonomialPseudofunction.lean`). Since `a_m Σ⁰[φ]` (`sphereIntegralRadial`) is
 even and `a_m Σ¹ⱼ[φ]` (`sphereIntegralRadialCoord`) odd, the finite part of the library
 (`radialFinitePart`, `radialFinitePartCoord`) is the pseudofunction at `μ = −2l` for `T` and at
 `μ = −2l − 1` for `U` (`radialFinitePart_eq_pseudofunction`,
@@ -46,8 +46,8 @@ even and `a_m Σ¹ⱼ[φ]` (`sphereIntegralRadialCoord`) odd, the finite part of
 * `finitePartCont_ofReal`, `finitePartGammaCont_ofReal` — **[BDS04, §1] in the complex `μ`** for
   real test functions: `Fp x₊^μ` holomorphic off `{−1, −2, …}` with its residues, equal to the
   finite part on the real strips, and `x₊^μ/Γ(μ + 1)` entire
-  (`ClassicalAnalysis/FinitePartHolomorphic.lean`; the second in
-  `ClassicalAnalysis/FinitePartRemovable.lean`);
+  (`ClassicalAnalysis/DistributionTheory/FinitePartHolomorphic.lean`; the second in
+  `ClassicalAnalysis/DistributionTheory/FinitePartRemovable.lean`);
 * `tendsto_setIntegral_ball_coord_div_rpow_neg`, `tendsto_setIntegral_convolution` — **[BDS04,
   §6.2]**: `U_{−m}` as the improper integral `lim_{R→∞} ∫_{|x|<R} (ω/r^m)(φ − φ(0))`, and the
   convolution `Pv ω̄/r^m ∗ φ` as a principal value about `y`, by the change of variables

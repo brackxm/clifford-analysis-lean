@@ -193,7 +193,7 @@ theorem det_eq_one_and_even_finrank_of_exceptional (hQ : (polarBilin Q).Nondegen
   have hNapp : ∀ y, N y = f y - y := fun y => rfl
   have hN2 : N * N = 0 := by
     refine LinearMap.ext fun y => ?_
-    rw [Module.End.mul_apply, LinearMap.zero_apply, hNapp (N y), hNapp y, sub_eq_zero]
+    rw [mul_apply_eq_comp, LinearMap.zero_apply, hNapp (N y), hNapp y, sub_eq_zero]
     exact hE3 _ fun y' => hiso y' y
   constructor
   · -- `det f = det (1 + N) = 1`
@@ -202,14 +202,14 @@ theorem det_eq_one_and_even_finrank_of_exceptional (hQ : (polarBilin Q).Nondegen
     rw [hnil.charpoly_eq_X_pow_finrank, Polynomial.eval_pow, Polynomial.eval_X, one_pow,
       map_one, sub_neg_eq_add] at hcp
     have hf1 : (1 : Module.End ℝ M) + N = f := LinearMap.ext fun v => by
-      rw [LinearMap.add_apply, Module.End.one_apply, hNapp]
+      rw [LinearMap.add_apply, one_apply_eq_self, hNapp]
       abel
     rw [← hf1, ← hcp]
   · -- `dim W` is even
     set T := LinearMap.range N
     have hTker : T ≤ LinearMap.ker N := by
       rintro _ ⟨y, rfl⟩
-      rw [LinearMap.mem_ker, ← Module.End.mul_apply, hN2, LinearMap.zero_apply]
+      rw [LinearMap.mem_ker, ← mul_apply_eq_comp, hN2, LinearMap.zero_apply]
     have hTW : T ≤ W := by
       rintro _ ⟨y, rfl⟩
       obtain ⟨w, hw, hy⟩ := hNdec y
@@ -269,7 +269,7 @@ theorem exists_quadReflectionProd_eq_of_finrank (hQ : (polarBilin Q).Nondegenera
     intro W hWm _ f _ hfix
     have hW0 : W = ⊥ := Submodule.finrank_eq_zero.1 hWm
     refine ⟨[], by simp, by simp, LinearMap.ext fun a => ?_⟩
-    rw [quadReflectionProd_nil, Module.End.one_apply]
+    rw [quadReflectionProd_nil, one_apply_eq_self]
     refine hfix a (mem_polarOrthogonal_iff.2 fun w hw => ?_)
     rw [hW0, Submodule.mem_bot] at hw
     rw [hw, polar_zero_left]
@@ -345,13 +345,13 @@ theorem exists_quadReflectionProd_eq_of_finrank (hQ : (polarBilin Q).Nondegenera
         have hss : s * s = 1 :=
           LinearMap.ext fun w => quadReflection_quadReflection hgx w
         have hsg : ∀ v, Q ((s * g) v) = Q v := fun v => by
-          rw [Module.End.mul_apply, quadReflection_isometry hgx, hg]
+          rw [mul_apply_eq_comp, quadReflection_isometry hgx, hg]
         have hsgfix : ∀ a ∈ Wp, (s * g) a = a := fun a ha => by
-          rw [Module.End.mul_apply, hgfix a ha]
+          rw [mul_apply_eq_comp, hgfix a ha]
           refine quadReflection_of_polar_eq_zero ?_
           rw [polar_sub_left, hpWWp _ (hfW g hg hgfix x hx) a ha, hpWWp x hx a ha, sub_zero]
         have hsgx : (s * g) x = x := by
-          rw [Module.End.mul_apply]
+          rw [mul_apply_eq_comp]
           exact quadReflection_sub_apply (hg x) hgx
         obtain ⟨l, hl, hlen, hl'⟩ := hfixed (s * g) hsg hsgfix x hx hQx hsgx
         refine ⟨(g x - x) :: l, List.forall_mem_cons.2 ⟨hgx, hl⟩,
@@ -367,9 +367,9 @@ theorem exists_quadReflectionProd_eq_of_finrank (hQ : (polarBilin Q).Nondegenera
       set s := quadReflection Q x
       have hss : s * s = 1 := LinearMap.ext fun w => quadReflection_quadReflection hQx w
       have hsf : ∀ v, Q ((s * f) v) = Q v := fun v => by
-        rw [Module.End.mul_apply, quadReflection_isometry hQx, hf]
+        rw [mul_apply_eq_comp, quadReflection_isometry hQx, hf]
       have hsffix : ∀ a ∈ Wp, (s * f) a = a := fun a ha => by
-        rw [Module.End.mul_apply, hfix a ha]
+        rw [mul_apply_eq_comp, hfix a ha]
         exact quadReflection_of_polar_eq_zero (hpWWp x hx a ha)
       have hdetsf : LinearMap.det (s * f) = -1 := by
         rw [map_mul, det_quadReflection hQx, hdet, mul_one]

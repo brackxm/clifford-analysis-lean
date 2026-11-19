@@ -36,8 +36,8 @@ The paper's own (4.2), `h̃ = x²h̃_{k−1}/(2(2 − m − 2k))` with `h̃_{k�
 
 ## The argument
 
-`q ↦ Δ(x²q)` is injective (`eq_zero_of_scalarLaplacian_scalarRadiusSquared_mul`) and onto each
-homogeneous degree (`exists_isHomogeneous_scalarLaplacian_scalarRadiusSquared_mul_eq`), so it is a
+`q ↦ Δ(x²q)` is injective (`eq_zero_of_scalarLaplacian_scalarRadiusSq_mul`) and onto each
+homogeneous degree (`exists_isHomogeneous_scalarLaplacian_scalarRadiusSq_mul_eq`), so it is a
 linear bijection of the real polynomials in `n ≥ 1` variables; its inverse `fischerCorrection`,
 coefficientwise on Clifford-valued polynomials, gives `u′`, and `G = x² · fischerCorrection` is a
 right inverse of `Δₓ`, so that `H̃` is the potential `ckConjugatePotential G` of
@@ -64,23 +64,23 @@ variable {n : ℕ}
 
 /-- `q ↦ Δₓ(x²q)`, `x² = −|x|²`. -/
 def radiusLaplacian (n : ℕ) : MvPolynomial (Fin n) ℝ →ₗ[ℝ] MvPolynomial (Fin n) ℝ :=
-  scalarLaplacian ∘ₗ LinearMap.mulLeft ℝ (-scalarRadiusSquared n)
+  scalarLaplacian ∘ₗ LinearMap.mulLeft ℝ (-scalarRadiusSq n)
 
 theorem radiusLaplacian_apply (q : MvPolynomial (Fin n) ℝ) :
-    radiusLaplacian n q = scalarLaplacian (-scalarRadiusSquared n * q) :=
+    radiusLaplacian n q = scalarLaplacian (-scalarRadiusSq n * q) :=
   rfl
 
 theorem radiusLaplacian_injective (hn : 0 < n) : Function.Injective (radiusLaplacian n) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
   intro q hq
   rw [radiusLaplacian_apply, neg_mul, map_neg, neg_eq_zero] at hq
-  exact eq_zero_of_scalarLaplacian_scalarRadiusSquared_mul hn hq
+  exact eq_zero_of_scalarLaplacian_scalarRadiusSq_mul hn hq
 
 /-- `Δ(x² ·)` is onto, degree by degree. -/
 theorem exists_isHomogeneous_radiusLaplacian_eq (hn : 0 < n) {d : ℕ} {f : MvPolynomial (Fin n) ℝ}
     (hf : f.IsHomogeneous d) : ∃ u : MvPolynomial (Fin n) ℝ, u.IsHomogeneous d ∧
       radiusLaplacian n u = f := by
-  obtain ⟨u, hu, h⟩ := exists_isHomogeneous_scalarLaplacian_scalarRadiusSquared_mul_eq hn hf
+  obtain ⟨u, hu, h⟩ := exists_isHomogeneous_scalarLaplacian_scalarRadiusSq_mul_eq hn hf
   exact ⟨-u, hu.neg, by rw [radiusLaplacian_apply, neg_mul_neg, h]⟩
 
 theorem radiusLaplacian_surjective (hn : 0 < n) : Function.Surjective (radiusLaplacian n) := by
@@ -118,10 +118,10 @@ theorem isHomogeneous_fischerCorrection {d : ℕ} {f : MvPolynomial (Fin n) ℝ}
 
 /-- `G = x² · u′`, the right inverse of `Δₓ` that the corrigendum's `ũ_{k+1} = x²u′_{k−1}` is. -/
 def fischerRadiusCorrection (n : ℕ) : MvPolynomial (Fin n) ℝ →ₗ[ℝ] MvPolynomial (Fin n) ℝ :=
-  LinearMap.mulLeft ℝ (-scalarRadiusSquared n) ∘ₗ fischerCorrection n
+  LinearMap.mulLeft ℝ (-scalarRadiusSq n) ∘ₗ fischerCorrection n
 
 theorem fischerRadiusCorrection_apply (f : MvPolynomial (Fin n) ℝ) :
-    fischerRadiusCorrection n f = -scalarRadiusSquared n * fischerCorrection n f :=
+    fischerRadiusCorrection n f = -scalarRadiusSq n * fischerCorrection n f :=
   rfl
 
 theorem scalarLaplacian_fischerRadiusCorrection (hn : 0 < n) (f : MvPolynomial (Fin n) ℝ) :
@@ -130,7 +130,7 @@ theorem scalarLaplacian_fischerRadiusCorrection (hn : 0 < n) (f : MvPolynomial (
 
 /-- The correction is the unique `u′` of each homogeneous degree solving `Δₓ(x²u′) = f`. -/
 theorem eq_fischerCorrection_of_scalarLaplacian (hn : 0 < n) {f q : MvPolynomial (Fin n) ℝ}
-    (h : scalarLaplacian (-scalarRadiusSquared n * q) = f) : q = fischerCorrection n f := by
+    (h : scalarLaplacian (-scalarRadiusSq n * q) = f) : q = fischerCorrection n f := by
   rw [← h, ← radiusLaplacian_apply, fischerCorrection_radiusLaplacian hn]
 
 /-! ### Clifford-valued `u′` -/
@@ -139,11 +139,11 @@ theorem eq_fischerCorrection_of_scalarLaplacian (hn : 0 < n) {f q : MvPolynomial
 theorem polynomialPosition_polynomialPosition_tmul (a : EuclideanCliffordAlgebra n)
     (p : MvPolynomial (Fin n) ℝ) :
     polynomialPosition (polynomialPosition (CliffordPolynomial.tmul a p)) =
-      CliffordPolynomial.tmul a (-scalarRadiusSquared n * p) := by
+      CliffordPolynomial.tmul a (-scalarRadiusSq n * p) := by
   have h : polynomialPosition (polynomialPosition (CliffordPolynomial.tmul a p)) =
-      -polynomialRadiusSquared (CliffordPolynomial.tmul a p) := by
-    simp [polynomialRadiusSquared, polynomialRadiusSquaredLinearMap, polynomialPosition]
-  rw [h, polynomialRadiusSquared_tmul, neg_mul]
+      -polynomialRadiusSq (CliffordPolynomial.tmul a p) := by
+    simp [polynomialRadiusSq, polynomialRadiusSqLinearMap, polynomialPosition]
+  rw [h, polynomialRadiusSq_tmul, neg_mul]
   exact (TensorProduct.tmul_neg _ _).symm
 
 /-- `x²` is additive. -/
@@ -479,7 +479,7 @@ def fischerPotential (n : ℕ) :
 
 theorem fischerPotential_eq (u : MvPolynomial (Option (Fin n)) ℝ) :
     fischerPotential n u = timePrimitive n u -
-      rename some (-scalarRadiusSquared n * fischerCorrection n (timeRestriction n (pderiv none u))) :=
+      rename some (-scalarRadiusSq n * fischerCorrection n (timeRestriction n (pderiv none u))) :=
   rfl
 
 /-- The CK potential of a real polynomial is the real potential. -/
@@ -512,7 +512,7 @@ theorem fischerPotential_mem_solidHarmonicSubmodule (hn : 0 < n) {k : ℕ} (hk :
   refine mem_solidHarmonicSubmodule.mpr ⟨?_, ?_⟩
   · rw [fischerPotential_eq]
     refine (isHomogeneous_timePrimitive hhom).sub ?_
-    have hr : (-scalarRadiusSquared n).IsHomogeneous 2 :=
+    have hr : (-scalarRadiusSq n).IsHomogeneous 2 :=
       (IsHomogeneous.sum _ _ _ fun i _ => isHomogeneous_X_pow i 2).neg
     have h := hr.mul (isHomogeneous_fischerCorrection_timeRestriction hhom)
     rw [show 2 + (k - 1) = k + 1 by omega] at h

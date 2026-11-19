@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereKernelL2
-public import ClassicalAnalysis.FibreHilbertSum
+public import ClassicalAnalysis.Operator.FibreHilbertSum
 
 /-!
 # The decomposition of `L₂(Ω̃ × S; V)` along `L₂(S; V) = ⨁̂_{(k)} M_{(k)}`
@@ -21,7 +21,7 @@ on `Ω̃ × S`, and concludes the Lemma `f = ∑_{(k)} Π_{(k)} f`, the terms mu
 
 This file proves these on `L₂(μ × Σ; V)` (`PolyFibreL2`) for any σ-finite measure `μ` on a space
 `X` of radii (in the source, `∏_j r_j^{m_j−1} dr_j` on `Ω̃`), by instantiating
-`ClassicalAnalysis/FibreHilbertSum.lean` with `L₂(S; V) = ⨁̂_{(k)} M_{(k)}`
+`ClassicalAnalysis/Operator/FibreHilbertSum.lean` with `L₂(S; V) = ⨁̂_{(k)} M_{(k)}`
 (`polySphereMonogenicL2_isHilbertSum`) and the integral forms of
 `Harmonic/Polyaxial/PolySphereKernelL2.lean`.
 

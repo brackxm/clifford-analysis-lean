@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.QuaternionFantappie
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionFantappie
 
 /-!
 # [BraHM]: Left-(k)-monogenic functions and a quaternion Hilbert space with reproducing kernel

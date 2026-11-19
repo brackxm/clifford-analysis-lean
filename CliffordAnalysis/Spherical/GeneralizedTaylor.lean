@@ -212,7 +212,7 @@ theorem blockEuler_right_generalizedCKTerm (hST : Disjoint S T) {c : ℝ} {g : C
     blockEuler T ((blockPosition S)^[l] ((blockDirac T)^[l] g)) =
       (c - l) • (blockPosition S)^[l] ((blockDirac T)^[l] g) := by
   rw [blockEuler_blockPosition_iterate_of_disjoint hST.symm, blockEuler_blockDirac_iterate_self hET,
-    ← Module.End.pow_apply, map_smul, Module.End.pow_apply]
+    ← pow_apply_eq_iterate, map_smul, pow_apply_eq_iterate]
 
 theorem blockComponent_generalizedCKExtension (hST : Disjoint S T) {k N : ℕ}
     {g : CliffordPolynomial n}

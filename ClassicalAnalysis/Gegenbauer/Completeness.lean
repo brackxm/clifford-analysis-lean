@@ -110,7 +110,7 @@ theorem span_gegenbauerPolynomial_eq_top {μ : ℝ} (hμ : ∀ k, (ascPochhammer
         have hq : (p - c • gegenbauerPolynomial μ (k + 1)).natDegree ≤ k := by
           rw [natDegree_le_iff_coeff_eq_zero]
           intro N hN
-          rw [coeff_sub, coeff_smul, smul_eq_mul]
+          rw [coeff_sub, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
           rcases (Nat.succ_le_of_lt hN).eq_or_lt with h | h
           · subst h
             show p.coeff (k + 1) - c * (gegenbauerPolynomial μ (k + 1)).coeff (k + 1) = 0
@@ -340,7 +340,8 @@ theorem eq_gegenbauerPolynomial_of_differentialEquation {μ : ℝ} {k : ℕ} {p 
         have hne : ((k : ℝ) - i) * ((k : ℝ) + i + 2 * μ) ≠ 0 :=
           mul_ne_zero (sub_ne_zero.mpr (by exact_mod_cast hik.ne')) (hμ i hik)
         exact (mul_eq_zero.mp h).resolve_left hne
-  exact sub_eq_zero.mp (Polynomial.ext fun i => by rw [coeff_zero]; exact key _ i le_rfl)
+  exact sub_eq_zero.mp (AddMonoidAlgebra.ext <| Finsupp.ext
+      fun i => by rw [coeff_zero]; exact key _ i le_rfl)
 
 /-! ### The Legendre polynomials -/
 

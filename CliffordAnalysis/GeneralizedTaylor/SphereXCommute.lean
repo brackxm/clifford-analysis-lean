@@ -21,7 +21,7 @@ which turns `∑ L_{il}(xᵢ e_l Q)` into `((1 − a) x Q + |x|² ∂_x Q − x 
 
 * `xSlice`, `sliceRealize`, `fderiv_sliceRealize`, `sliceRealize_blockPosition`,
   `sliceRealize_blockDirac`, `sliceRealize_blockEuler` — the slice `y` fixed, `x ↦ (x, y)`.
-* `coordPairing_coordMulLeft_generator` — a generator is skew for the pairing `[p̄ q]`.
+* `coordPairing_cliffordCoordMulLeft_generator` — a generator is skew for the pairing `[p̄ q]`.
 * `norm_sq_smul_single_eq`, `norm_sq_smul_coordPairing_dirac` — **`∂_x` through radial and
   angular derivatives**: `|x|² e_l = x_l x + ∑ᵢ xᵢ L_{il}(x)`, and its paired form.
 * `sum_fderiv_angularField_sliceRealize` — `∑_l ∑_i L_{il}(xᵢ e_l Q̃) =
@@ -142,7 +142,7 @@ theorem xSlice_castAdd (y : EuclideanPoint b) (x : EuclideanSpace ℝ (Fin a)) (
 theorem sliceRealize_blockPosition (P : CliffordPolynomial (a + b)) (y : EuclideanPoint b)
     (x : EuclideanSpace ℝ (Fin a)) :
     sliceRealize (blockPosition (firstBlock a b) P) y x =
-      ∑ l : Fin a, x l • coordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
+      ∑ l : Fin a, x l • cliffordCoordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
         (sliceRealize P y x) := by
   rw [sliceRealize, coords_realize_blockPosition_firstBlock]
   simp only [xSlice_castAdd]
@@ -151,7 +151,7 @@ theorem sliceRealize_blockPosition (P : CliffordPolynomial (a + b)) (y : Euclide
 theorem sliceRealize_blockDirac (P : CliffordPolynomial (a + b)) (y : EuclideanPoint b)
     (x : EuclideanSpace ℝ (Fin a)) :
     sliceRealize (blockDirac (firstBlock a b) P) y x =
-      ∑ l : Fin a, coordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
+      ∑ l : Fin a, cliffordCoordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
         (sliceRealize (polynomialPartialDerivative (Fin.castAdd b l) P) y x) := by
   rw [sliceRealize, coords_realize_blockDirac_firstBlock]
   rfl
@@ -171,16 +171,19 @@ theorem fderiv_sliceRealize_self (P : CliffordPolynomial (a + b)) (y : Euclidean
   rw [fderiv_sliceRealize, sliceRealize_blockEuler]
 
 /-- A generator is skew for the pairing: `[p̄ (e q)] = −[(e p)‾ q]`. -/
-theorem coordPairing_coordMulLeft_generator (j : Fin (a + b))
+theorem coordPairing_cliffordCoordMulLeft_generator (j : Fin (a + b))
     (p q : EuclideanCliffordCoordinates (a + b)) :
-    coordPairing a b p (coordMulLeft (euclideanCliffordGenerator j) q) =
-      -coordPairing a b (coordMulLeft (euclideanCliffordGenerator j) p) q := by
+    coordPairing a b p (cliffordCoordMulLeft (euclideanCliffordGenerator j) q) =
+      -coordPairing a b (cliffordCoordMulLeft (euclideanCliffordGenerator j) p) q := by
   obtain ⟨p, rfl⟩ := (euclideanCliffordCoordinateEquiv (a + b)).surjective p
   obtain ⟨q, rfl⟩ := (euclideanCliffordCoordinateEquiv (a + b)).surjective q
-  rw [coordMulLeft_apply, coordMulLeft_apply, coordPairing_apply, coordPairing_apply,
+  rw [cliffordCoordMulLeft_apply, cliffordCoordMulLeft_apply, coordPairing_apply, coordPairing_apply,
     cliffordConj_mul, cliffordConj_generator, ← map_neg]
   congr 1
   noncomm_ring
+
+@[deprecated (since := "2026-11-18")] alias coordPairing_coordMulLeft_generator :=
+  coordPairing_cliffordCoordMulLeft_generator
 
 /-- `|x|² e_l = x_l x + ∑ᵢ xᵢ L_{il}(x)`, `L_{il}(x) = xᵢ e_l − x_l eᵢ`. -/
 theorem norm_sq_smul_single_eq (x : EuclideanSpace ℝ (Fin a)) (l : Fin a) :
@@ -221,7 +224,7 @@ theorem sliceRealize_smul (c : ℝ) (P : CliffordPolynomial (a + b)) (y : Euclid
     sliceRealize (c • P) y x = c • sliceRealize P y x := by
   simp [sliceRealize, map_smul]
 
-local notation "𝔐" l => coordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
+local notation "𝔐" l => cliffordCoordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
 
 /-- **The Dirac operator `∂_x` through radial and angular derivatives**, paired: for a linear
 `L` (the derivative at `x`) and `D = ∑_l e_l L(e_l)`,
@@ -238,8 +241,8 @@ theorem norm_sq_smul_coordPairing_dirac (x : EuclideanSpace ℝ (Fin a))
     ← Finset.sum_neg_distrib, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [← map_smul, ← map_smul, ← map_smul, norm_sq_smul_single_eq, map_add, map_add, map_add,
-    map_sum, map_sum, map_sum, map_smul, map_smul, map_smul, coordPairing_coordMulLeft_generator]
-  simp only [map_smul, coordPairing_coordMulLeft_generator, smul_neg, Finset.sum_neg_distrib]
+    map_sum, map_sum, map_sum, map_smul, map_smul, map_smul, coordPairing_cliffordCoordMulLeft_generator]
+  simp only [map_smul, coordPairing_cliffordCoordMulLeft_generator, smul_neg, Finset.sum_neg_distrib]
   abel
 
 theorem fderiv_sliceRealize_single (P : CliffordPolynomial (a + b)) (y : EuclideanPoint b)
@@ -456,18 +459,6 @@ theorem polynomialRightMul_blockPosition {n : ℕ} (S : Finset (Fin n))
   simp only [blockPosition_apply, map_sum, polynomialRightMul_smul,
     polynomialRightMul_polynomialCoordinateMultiplication]
 
-theorem polynomialRightMul_blockDirac {n : ℕ} (S : Finset (Fin n))
-    (c : EuclideanCliffordAlgebra n) (f : CliffordPolynomial n) :
-    polynomialRightMul c (blockDirac S f) = blockDirac S (polynomialRightMul c f) := by
-  simp only [blockDirac_apply, map_sum, polynomialRightMul_smul,
-    polynomialRightMul_polynomialPartialDerivative]
-
-theorem polynomialRightMul_blockEuler {n : ℕ} (S : Finset (Fin n))
-    (c : EuclideanCliffordAlgebra n) (f : CliffordPolynomial n) :
-    polynomialRightMul c (blockEuler S f) = blockEuler S (polynomialRightMul c f) := by
-  simp only [blockEuler_apply, map_sum, polynomialRightMul_polynomialPartialDerivative,
-    polynomialRightMul_polynomialCoordinateMultiplication]
-
 theorem polynomialRightMul_polynomialScalarMul {n : ℕ} (g : MvPolynomial (Fin n) ℝ)
     (c : EuclideanCliffordAlgebra n) (f : CliffordPolynomial n) :
     polynomialRightMul c (polynomialScalarMul g f) =
@@ -584,7 +575,7 @@ theorem coords_smoothBlockDirac_xSlice
     cliffordCoordinates_apply,
     ← (euclideanCliffordCoordinateEquiv (a + b)).apply_symm_apply
       ((euclideanCliffordCoordinateEquiv (a + b)) (smoothPartial (Fin.castAdd b l) F (xSlice y x))),
-    LinearEquiv.symm_apply_apply, coordMulLeft_apply]
+    LinearEquiv.symm_apply_apply, cliffordCoordMulLeft_apply]
 
 /-- `f_k` on a sphere `{(ρω, y)}`, `ρ > 0`, is the representative of `D(k) f(ρ ·, y)`. -/
 theorem offAxisGeneralizedTaylorFunction_xSpherePoint (ha : 0 < a) (hb : 0 < b)
@@ -633,7 +624,7 @@ theorem integral_coordPairing_smoothBlockDirac_sub_eq_zero (ha : 0 < a) (hb : 0 
       funext w
       simp [hFdef, cliffordCoordinates, map_sub]
     rw [h, hΩ'def]
-    exact (hf.mono fun z hz => hz.1).sub
+    exact (hf.mono fun z (hz : z ∈ {z | z ∈ Ω ∧ ‖axialXPart z‖ ≠ 0}) => hz.1).sub
       (contDiffOn_offAxisGeneralizedTaylorFunction ha hb hΩ hf hsym k)
   obtain ⟨U, hUdef⟩ : ∃ U : Set (EuclideanSpace ℝ (Fin a)), U = {x | xSlice y x ∈ Ω'} :=
     ⟨_, rfl⟩
@@ -689,21 +680,21 @@ theorem integral_coordPairing_smoothBlockDirac_sub_eq_zero (ha : 0 < a) (hb : 0 
 theorem coords_smoothBlockDirac_eq_sum (S : Finset (Fin (a + b)))
     {F : EuclideanPoint (a + b) → EuclideanCliffordAlgebra (a + b)} {w : EuclideanPoint (a + b)}
     (hF : DifferentiableAt ℝ (cliffordCoordinates F) w) :
-    𝔈 (smoothBlockDirac S F w) = ∑ i ∈ S, coordMulLeft (euclideanCliffordGenerator i)
+    𝔈 (smoothBlockDirac S F w) = ∑ i ∈ S, cliffordCoordMulLeft (euclideanCliffordGenerator i)
       (fderiv ℝ (cliffordCoordinates F) w (standardBasisVector i)) := by
   rw [smoothBlockDirac, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [← cliffordCoordinates_smoothPartial_apply _ _ _ hF, cliffordCoordinates_apply,
-    coordMulLeft_apply]
+    cliffordCoordMulLeft_apply]
 
 theorem continuousOn_coords_smoothBlockDirac (S : Finset (Fin (a + b)))
     {F : EuclideanPoint (a + b) → EuclideanCliffordAlgebra (a + b)}
     {V : Set (EuclideanPoint (a + b))} (hV : IsOpen V)
     (hF : ContDiffOn ℝ 1 (cliffordCoordinates F) V) :
     ContinuousOn (fun w => 𝔈 (smoothBlockDirac S F w)) V := by
-  have hc : ContinuousOn (fun w => ∑ i ∈ S, coordMulLeft (euclideanCliffordGenerator i)
+  have hc : ContinuousOn (fun w => ∑ i ∈ S, cliffordCoordMulLeft (euclideanCliffordGenerator i)
       (fderiv ℝ (cliffordCoordinates F) w (standardBasisVector i))) V :=
-    continuousOn_finsetSum _ fun i _ => (coordMulLeft _).continuous.comp_continuousOn
+    continuousOn_finsetSum _ fun i _ => (cliffordCoordMulLeft _).continuous.comp_continuousOn
       ((hF.continuousOn_fderiv_of_isOpen hV le_rfl).clm_apply continuousOn_const)
   exact hc.congr fun w hw => coords_smoothBlockDirac_eq_sum S
     ((hF.contDiffAt (hV.mem_nhds hw)).differentiableAt one_ne_zero)

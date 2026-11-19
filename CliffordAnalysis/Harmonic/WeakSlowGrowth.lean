@@ -136,7 +136,7 @@ private theorem hasCompactSupport_testBump : HasCompactSupport (testBump (N := N
   simpa [mem_closedBall, dist_zero_right, not_le] using hz
 
 private theorem integral_testBump_pos : 0 < ∫ z, testBump (N := N) z := by
-  refine Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero (x := 0)
+  refine Continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero (x := 0)
     contDiff_testBump.continuous hasCompactSupport_testBump
     (fun z => Real.smoothTransition.nonneg _) ?_
   simp [testBump, Real.smoothTransition.one]

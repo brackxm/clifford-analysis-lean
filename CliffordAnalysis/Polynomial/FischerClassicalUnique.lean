@@ -31,7 +31,7 @@ theorem polynomialRadiusPower_real_smul
     polynomialRadiusPower j (c • f) = c • polynomialRadiusPower j f := by
   induction j with
   | zero => rfl
-  | succ j ih => exact (congrArg polynomialRadiusSquaredLinearMap ih).trans (map_smul _ _ _)
+  | succ j ih => exact (congrArg polynomialRadiusSqLinearMap ih).trans (map_smul _ _ _)
 
 /-- `(−1)^j (−1)^j x = x`. -/
 private theorem neg_one_pow_smul_neg_one_pow_smul {n : ℕ} (j : ℕ) (x : CliffordPolynomial n) :

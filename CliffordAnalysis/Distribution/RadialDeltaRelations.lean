@@ -286,7 +286,7 @@ theorem distNormSqMul_iterate_laplacian_iterate_delta {k l : ℕ} (hl : l ≤ k)
   | succ l ih =>
     obtain ⟨k, rfl⟩ : ∃ k', k = k' + 1 := ⟨k - 1, by omega⟩
     rw [Function.iterate_succ_apply, distNormSqMul_laplacian_iterate_succ_delta,
-      ← Module.End.coe_pow, map_smul, Module.End.coe_pow, ih (by omega), smul_smul,
+      ← FunLike.coe_pow_eq_iterate, map_smul, FunLike.coe_pow_eq_iterate, ih (by omega), smul_smul,
       Finset.prod_range_succ', Finset.prod_range_succ', show k + 1 - (l + 1) = k - l by omega]
     congr 1
     have e₁ : ∀ i ∈ Finset.range l, (2 * ((k + 1 : ℕ) : ℝ) - 2 * ((i + 1 : ℕ) : ℝ)) =
@@ -605,7 +605,7 @@ theorem coordSq_pow_dirac_pow_delta {k l : ℕ} (hl : l ≤ k) :
       ((∏ i ∈ Finset.range l, (2 * (k : ℝ) - 2 * i)) *
           ∏ i ∈ Finset.range l, ((m : ℝ) + 2 * k - 2 - 2 * i)) •
         ((-1 : ℝ) ^ (k - l)) • (distLaplacian m)^[k - l] (deltaLinear m) := by
-  rw [← Module.End.coe_pow, map_smul, Module.End.coe_pow,
+  rw [← FunLike.coe_pow_eq_iterate, map_smul, FunLike.coe_pow_eq_iterate,
     distNormSqMul_iterate_laplacian_iterate_delta hl, smul_smul, smul_smul, smul_smul]
   congr 1
   obtain ⟨n, rfl⟩ := Nat.exists_eq_add_of_le hl
@@ -731,7 +731,8 @@ theorem distCoordMul_laplacian_iterate_succ (j : Fin m) (k : ℕ)
 theorem distCoordMul_laplacian_iterate_succ_delta (j : Fin m) (k : ℕ) :
     distCoordMul m j ((distLaplacian m)^[k + 1] (deltaLinear m)) =
       (-(2 * ((k + 1 : ℕ) : ℝ))) • (distLaplacian m)^[k] (distCoordDeriv m j (deltaLinear m)) := by
-  rw [distCoordMul_laplacian_iterate_succ, distCoordMul_delta, ← Module.End.coe_pow, map_zero,
+  rw [distCoordMul_laplacian_iterate_succ, distCoordMul_delta, ← FunLike.coe_pow_eq_iterate,
+      map_zero,
     zero_sub]
   module
 
@@ -760,12 +761,13 @@ theorem distNormSqMul_iterate_laplacian_iterate_coordDeriv_delta (j : Fin m) {k 
     rw [Function.iterate_succ_apply]
     cases k with
     | zero =>
-      rw [Function.iterate_zero_apply, distNormSqMul_coordDeriv_delta, ← Module.End.coe_pow,
+      rw [Function.iterate_zero_apply, distNormSqMul_coordDeriv_delta, ← FunLike.coe_pow_eq_iterate,
         map_zero, Finset.prod_range_succ']
       simp
     | succ k =>
-      rw [distNormSqMul_laplacian_iterate_succ_coordDeriv_delta, ← Module.End.coe_pow, map_smul,
-        Module.End.coe_pow, ih (by omega), smul_smul, Finset.prod_range_succ',
+      rw [distNormSqMul_laplacian_iterate_succ_coordDeriv_delta, ← FunLike.coe_pow_eq_iterate,
+          map_smul,
+        FunLike.coe_pow_eq_iterate, ih (by omega), smul_smul, Finset.prod_range_succ',
         Finset.prod_range_succ', show k + 1 - (l + 1) = k - l by omega]
       congr 1
       have e₁ : ∀ i ∈ Finset.range l, (2 * ((k + 1 : ℕ) : ℝ) - 2 * ((i + 1 : ℕ) : ℝ)) =
@@ -785,7 +787,7 @@ theorem coordSq_pow_dirac_pow_coordDeriv_delta {k l : ℕ} (hl : l ≤ k) (j : F
       ((∏ i ∈ Finset.range l, (2 * (k : ℝ) - 2 * i)) *
           ∏ i ∈ Finset.range l, ((m : ℝ) + 2 * k - 2 * i)) •
         ((-1 : ℝ) ^ (k - l)) • (distLaplacian m)^[k - l] (distCoordDeriv m j (deltaLinear m)) := by
-  rw [← Module.End.coe_pow, map_smul, Module.End.coe_pow,
+  rw [← FunLike.coe_pow_eq_iterate, map_smul, FunLike.coe_pow_eq_iterate,
     distNormSqMul_iterate_laplacian_iterate_coordDeriv_delta j (by omega : l ≤ k + 1), smul_smul,
     smul_smul, smul_smul]
   congr 1
@@ -814,9 +816,10 @@ theorem coordSq_pow_coordMul_dirac_pow_delta {k l : ℕ} (hl : l ≤ k) (j : Fin
     obtain rfl : l = 0 := by omega
     simp [distCoordMul_delta]
   | succ k =>
-    rw [distCoordMul_laplacian_iterate_succ_delta, smul_smul, ← Module.End.coe_pow, map_smul,
-      Module.End.coe_pow, distNormSqMul_iterate_laplacian_iterate_coordDeriv_delta j hl, smul_smul,
-      smul_smul, smul_smul, show k + 1 - l - 1 = k - l by omega, Finset.prod_range_succ']
+    rw [distCoordMul_laplacian_iterate_succ_delta, smul_smul, ← FunLike.coe_pow_eq_iterate,
+      map_smul, FunLike.coe_pow_eq_iterate,
+      distNormSqMul_iterate_laplacian_iterate_coordDeriv_delta j hl, smul_smul, smul_smul,
+      smul_smul, show k + 1 - l - 1 = k - l by omega, Finset.prod_range_succ']
     congr 1
     have e₁ : ∀ i ∈ Finset.range l, (2 * ((k + 1 : ℕ) : ℝ) - 2 * ((i + 1 : ℕ) : ℝ)) =
         2 * (k : ℝ) - 2 * (i : ℝ) := fun i _ => by push_cast; ring
@@ -867,7 +870,7 @@ theorem coordSq_pow_coordMul_dirac_pow_coordDeriv_delta {k l : ℕ} (hl : l ≤ 
         ← neg_smul]
       congr 1
       ring
-    rw [hsum, ← Module.End.coe_pow, map_smul, Module.End.coe_pow,
+    rw [hsum, ← FunLike.coe_pow_eq_iterate, map_smul, FunLike.coe_pow_eq_iterate,
       distNormSqMul_iterate_laplacian_iterate_delta hl, smul_smul, smul_smul, smul_smul,
       Finset.prod_range_succ']
     congr 1
@@ -892,7 +895,7 @@ theorem coordSq_pow_coordMul_dirac_pow_coordDeriv_delta {k l : ℕ} (hl : l ≤ 
           distCoordMul_laplacian_iterate_succ_delta, distCoordMul_laplacian_iterate_succ_delta,
           map_smul, map_smul, ← distLaplacian_iterate_distCoordDeriv,
           ← distLaplacian_iterate_distCoordDeriv, distCoordDeriv_comm j i, sub_self]
-    rw [h0, ← Module.End.coe_pow, map_zero]
+    rw [h0, ← FunLike.coe_pow_eq_iterate, map_zero]
 
 /-- **[BSV17, Proposition 3 (i)]**: under the iterated relations of Corollary 1, for `l ≤ k`,
 `r^{2l} ∂_r^{2k}δ = (−1)^{k+l} (m + 1)(m + 3)⋯(m + 2k − 1)(m + 2k − 2)(m + 2k − 4)⋯(m + 2k − 2l)
@@ -906,7 +909,8 @@ theorem normSq_pow_radialSecond_pow_delta {P B : ℕ → 𝓓(euclideanOpens m, 
           ∏ i ∈ Finset.range l, ((m : ℝ) + 2 * k - 2 - 2 * i)) •
         ((-1 : ℝ) ^ (k - l)) • (distLaplacian m)^[k - l] (deltaLinear m) := by
   have hf := prod_two_mul_sub_mul_two_pow_factorial (k := k) hl
-  rw [radialSecond_pow_delta_eq h₀ h₁ h₂, ← Module.End.coe_pow, map_smul, Module.End.coe_pow,
+  rw [radialSecond_pow_delta_eq h₀ h₁ h₂, ← FunLike.coe_pow_eq_iterate, map_smul,
+      FunLike.coe_pow_eq_iterate,
     distNormSqMul_iterate_laplacian_iterate_delta hl, smul_smul, smul_smul]
   congr 1
   have hs : (-1 : ℝ) ^ (k + l) * (-1) ^ (k - l) = 1 := by

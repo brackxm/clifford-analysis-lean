@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Smooth.MultivectorDirac
-public import CliffordAnalysis.FunctionTheory.SpinorFormsOpen
+public import CliffordAnalysis.FunctionTheory.SpinorForms.SpinorFormsOpen
 public import ClassicalAnalysis.Forms.ContractiblePoincare
 public import ClassicalAnalysis.Forms.HomogeneousExpansion
 
@@ -104,7 +104,7 @@ theorem mvPointwise_mul_mvRayIntegral
     (L : EuclideanCliffordAlgebra (m + 1) →ₗ[ℝ] EuclideanCliffordAlgebra (m + 1)) (p : ℕ) :
     mvPointwise L * mvRayIntegral hΩo hΩs p = mvRayIntegral hΩo hΩs p * mvPointwise L := by
   refine LinearMap.ext fun F => multivectorOnZero_ext fun x hx => ?_
-  simp only [Module.End.mul_apply, mvPointwise_apply, mvRayIntegral_apply_of_mem hΩo hΩs _ _ hx]
+  simp only [mul_apply_eq_comp, mvPointwise_apply, mvRayIntegral_apply_of_mem hΩo hΩs _ _ hx]
   exact (rayIntegral_comp_linearMap hΩs L ((MultivectorOnZero.smooth F).continuousOn) p hx).symm
 
 /-- **`∂ⱼ J_p = J_{p+2} ∂ⱼ`**. -/
@@ -112,7 +112,7 @@ theorem mvPartial_mul_mvRayIntegral (j : Fin (m + 1)) (p : ℕ) :
     mvPartial Ω hΩo j * mvRayIntegral hΩo hΩs p =
       mvRayIntegral hΩo hΩs (p + 2) * mvPartial Ω hΩo j := by
   refine LinearMap.ext fun F => multivectorOnZero_ext fun x hx => ?_
-  simp only [Module.End.mul_apply, mvPartial_apply_of_mem hΩo _ _ hx,
+  simp only [mul_apply_eq_comp, mvPartial_apply_of_mem hΩo _ _ hx,
     mvRayIntegral_apply_of_mem hΩo hΩs _ _ hx]
   have hloc : (⇑ᵥ (mvRayIntegral hΩo hΩs p F)) =ᶠ[𝓝 x] rayIntegral p (⇑ᵥ F) :=
     Filter.eventually_of_mem (hΩo.mem_nhds hx) fun y hy => mvRayIntegral_apply_of_mem hΩo hΩs p F hy
@@ -138,12 +138,12 @@ theorem dStar_mul_mvRayIntegral (p : ℕ) :
     rw [mul_assoc, mvPartial_mul_mvRayIntegral hΩo hΩs, ← mul_assoc, mvInner,
       mvPointwise_mul_mvRayIntegral hΩo hΩs, mul_assoc]
   refine LinearMap.ext fun F => ?_
-  simp only [FormCalculus.dStar, multivectorCalculus_C, multivectorCalculus_D, Module.End.mul_apply,
+  simp only [FormCalculus.dStar, multivectorCalculus_C, multivectorCalculus_D, mul_apply_eq_comp,
     LinearMap.neg_apply, LinearMap.sum_apply, map_neg, map_sum]
   congr 1
   refine Finset.sum_congr rfl fun j _ => ?_
   have := LinearMap.congr_fun (h j) F
-  simp only [Module.End.mul_apply] at this
+  simp only [mul_apply_eq_comp] at this
   rw [this]
 
 /-- `J_p` preserves the grade. -/
@@ -151,7 +151,7 @@ theorem IsMultivectorGrade.mvRayIntegral {r : ℕ} {F : 𝔼} (hF : IsMultivecto
     IsMultivectorGrade r (mvRayIntegral hΩo hΩs p F) := by
   have h := congrArg (fun T : Module.End ℝ 𝔼 => T F) (mvPointwise_mul_mvRayIntegral hΩo hΩs
     (gradeProj (m + 1) r) p)
-  simp only [Module.End.mul_apply, mvPointwise_gradeProj_of_grade hF] at h
+  simp only [mul_apply_eq_comp, mvPointwise_gradeProj_of_grade hF] at h
   rw [← h]
   exact isMultivectorGrade_mvPointwise_gradeProj r _
 
@@ -179,10 +179,10 @@ theorem d_eulerContract_mvRayIntegral {r : ℕ} (hr : 1 ≤ r) {F : 𝔼} (hF : 
   have hH : IsMultivectorGrade r H := hF.mvRayIntegral hΩo hΩs _
   have hdH : (multivectorCalculus hΩo).d H = 0 := by
     have h := congrArg (fun T : Module.End ℝ 𝔼 => T F) (d_mul_mvRayIntegral hΩo hΩs (2 * r - 1))
-    simp only [Module.End.mul_apply, hdF, map_zero] at h
+    simp only [mul_apply_eq_comp, hdF, map_zero] at h
     exact h
   have hL := congrArg (fun T : Module.End ℝ 𝔼 => T H) (multivectorCalculus hΩo).lieEuler_eq
-  simp only [FormCalculus.lieEuler, LinearMap.add_apply, Module.End.mul_apply, hdH, map_zero,
+  simp only [FormCalculus.lieEuler, LinearMap.add_apply, mul_apply_eq_comp, hdH, map_zero,
     zero_add, multivectorCalculus_degreeOp_of_grade hΩo hH] at hL
   rw [hL]
   exact euler_add_mvRayIntegral hΩo hΩs hr F
@@ -212,10 +212,10 @@ theorem exists_dStar_eq_of_dStar_eq_zero {r : ℕ} (hr : r < m + 1) {F : 𝔼}
   · have hdH : (multivectorCalculus hΩo).dStar H = 0 := by
       have h := congrArg (fun T : Module.End ℝ 𝔼 => T F)
         (dStar_mul_mvRayIntegral hΩo hΩs (2 * (m + 1 - r) - 1))
-      simp only [Module.End.mul_apply, hdF, map_zero] at h
+      simp only [mul_apply_eq_comp, hdF, map_zero] at h
       exact h
     have hL := congrArg (fun T : Module.End ℝ 𝔼 => T H) (multivectorCalculus hΩo).lieEulerStar_eq
-    simp only [FormCalculus.lieEulerStar, LinearMap.add_apply, Module.End.mul_apply, hdH, map_zero,
+    simp only [FormCalculus.lieEulerStar, LinearMap.add_apply, mul_apply_eq_comp, hdH, map_zero,
       zero_add, multivectorCalculus_codegreeOp_of_grade hΩo hH] at hL
     rw [hL, show ((m + 1 : ℕ) : ℝ) - r = ((m + 1 - r : ℕ) : ℝ) by rw [Nat.cast_sub hr.le]]
     exact euler_add_mvRayIntegral hΩo hΩs (by omega) F
@@ -295,7 +295,7 @@ theorem exists_neg_laplacian_eq (hm : 1 ≤ m) (hΩ : IsOpen Ω) {r : ℕ} {F : 
   refine ⟨mvPointwise (gradeProj (m + 1) r) G₀, isMultivectorGrade_mvPointwise_gradeProj r G₀, ?_⟩
   have h := congrArg (fun T : Module.End ℝ 𝔼 => T G₀) (mvPointwise_commute_laplacian hΩ
     (gradeProj (m + 1) r))
-  simp only [Module.End.mul_apply] at h
+  simp only [mul_apply_eq_comp] at h
   rw [← h, ← map_neg, hG₀, mvPointwise_gradeProj_of_grade hF]
 
 /-- **Proposition 5.2, the Helmholtz decomposition**: `F_r = ∂^−A_{r+1} + ∂^+B_{r−1}` with
@@ -307,11 +307,11 @@ theorem exists_helmholtz (hm : 1 ≤ m) (hΩ : IsOpen Ω) {r : ℕ} {F : 𝔼}
       F = (multivectorCalculus hΩ).dStar A + (multivectorCalculus hΩ).d B := by
   obtain ⟨G, hG, hGF⟩ := exists_neg_laplacian_eq hm hΩ hF
   refine ⟨(multivectorCalculus hΩ).d G, (multivectorCalculus hΩ).dStar G, hG.d hΩ, hG.dStar hΩ, ?_, ?_, ?_⟩
-  · rw [← Module.End.mul_apply, (multivectorCalculus hΩ).d_mul_d, LinearMap.zero_apply]
-  · rw [← Module.End.mul_apply, (multivectorCalculus hΩ).dStar_mul_dStar, LinearMap.zero_apply]
+  · rw [← mul_apply_eq_comp, (multivectorCalculus hΩ).d_mul_d, LinearMap.zero_apply]
+  · rw [← mul_apply_eq_comp, (multivectorCalculus hΩ).dStar_mul_dStar, LinearMap.zero_apply]
   · rw [← hGF]
     have h := LinearMap.congr_fun (multivectorCalculus hΩ).d_mul_dStar_add_dStar_mul_d G
-    simp only [LinearMap.add_apply, Module.End.mul_apply, LinearMap.neg_apply] at h
+    simp only [LinearMap.add_apply, mul_apply_eq_comp, LinearMap.neg_apply] at h
     rw [← h]
     exact add_comm _ _
 
@@ -341,7 +341,7 @@ theorem IsMultivectorGrade.dStar_d {s : ℕ} {F : 𝔼} (hF : IsMultivectorGrade
 theorem neg_laplacian_apply (G : 𝔼) :
     -(𝕊).laplacian G = (𝕊).d ((𝕊).dStar G) + (𝕊).dStar ((𝕊).d G) := by
   have h := LinearMap.congr_fun (𝕊).d_mul_dStar_add_dStar_mul_d G
-  simp only [LinearMap.add_apply, Module.End.mul_apply, LinearMap.neg_apply] at h
+  simp only [LinearMap.add_apply, mul_apply_eq_comp, LinearMap.neg_apply] at h
   exact h.symm
 
 theorem modLaplacian_apply (G : 𝔼) :
@@ -354,10 +354,10 @@ theorem IsMultivectorGrade.modLaplacian {s : ℕ} {F : 𝔼} (hF : IsMultivector
   exact (hF.dStar_d hΩo).sub (hF.d_dStar hΩo)
 
 theorem d_d_apply (G : 𝔼) : (𝕊).d ((𝕊).d G) = 0 := by
-  rw [← Module.End.mul_apply, (𝕊).d_mul_d, LinearMap.zero_apply]
+  rw [← mul_apply_eq_comp, (𝕊).d_mul_d, LinearMap.zero_apply]
 
 theorem dStar_dStar_apply (G : 𝔼) : (𝕊).dStar ((𝕊).dStar G) = 0 := by
-  rw [← Module.End.mul_apply, (𝕊).dStar_mul_dStar, LinearMap.zero_apply]
+  rw [← mul_apply_eq_comp, (𝕊).dStar_mul_dStar, LinearMap.zero_apply]
 
 include hm hΩc in
 /-- **Lemma 5.4 (Poincaré)**: for `r ≥ 1` and `∂^+F_r = 0` there is `F_{r−1}` with `∂^−F_{r−1} = 0`
@@ -383,7 +383,7 @@ theorem exists_dStar_eq_d_eq_zero {r : ℕ} (hr : r < m + 1) {F : 𝔼} (hF : Is
   obtain ⟨β, hβ, hβα⟩ := exists_neg_laplacian_eq hm hΩo hα
   refine ⟨α - (𝕊).dStar ((𝕊).d β), hα.sub (hβ.dStar_d hΩo), ?_, ?_⟩
   · have hc := LinearMap.congr_fun (𝕊).d_mul_laplacian β
-    simp only [Module.End.mul_apply] at hc
+    simp only [mul_apply_eq_comp] at hc
     have h1 : (𝕊).d ((𝕊).dStar ((𝕊).d β)) = -(𝕊).laplacian ((𝕊).d β) := by
       rw [neg_laplacian_apply, d_d_apply, map_zero, add_zero]
     have h2 : (𝕊).d α = (𝕊).d ((𝕊).dStar ((𝕊).d β)) := by rw [← hβα, map_neg, hc, h1]

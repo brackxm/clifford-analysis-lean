@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Analyticity
-public import ClassicalAnalysis.Complexification
+public import ClassicalAnalysis.Calculus.Complexification
 
 /-!
 # Complexification of harmonic functions
@@ -123,7 +123,7 @@ theorem exists_analyticOnNhd_complexify (hN : 2 ≤ N) {u : EuclideanSpace ℝ (
     exact ENNReal.ofReal_le_ofReal (hpoly w hw).le
   refine ⟨fun w ↦ q.sum (w - bc), fun w hw ↦ hps.analyticAt_of_mem ?_, fun y hy ↦ ?_,
     fun w hw ↦ ?_⟩
-  · simpa [Metric.mem_eball, edist_eq_enorm_sub] using hmemball w hw
+  · simpa [Metric.mem_eball, eDist_eq_eNorm_sub] using hmemball w hw
   · -- the real points
     set h : EuclideanSpace ℝ (Fin N) := y - b
     have hh : ‖h‖ < R / (2 * N * Real.exp 1) := by

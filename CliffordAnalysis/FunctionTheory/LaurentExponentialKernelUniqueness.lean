@@ -216,44 +216,25 @@ theorem contDiff_slice {G : ℝ × V → E} (hG : ContDiffOn ℝ ∞ G (univ ×�
     (hG.contDiffAt ((isOpen_univ.prod hU).mem_nhds (Set.mk_mem_prod (mem_univ t) hy))).comp t
       (contDiffAt_id.prodMk contDiffAt_const)
 
+-- `[FiniteDimensional ℝ V]` is no longer used, and is kept so that the released statement stands.
+set_option linter.unusedSectionVars false in
 /-- **Differentiation under the integral sign**: for `F` smooth on `ℝ × U`,
-`D_y ∫₀ᵗ F(r, y) dr = ∫₀ᵗ D_y F(r, y) dr`. -/
+`D_y ∫₀ᵗ F(r, y) dr = ∫₀ᵗ D_y F(r, y) dr`; mathlib's
+`intervalIntegral.hasFDerivAt_integral_of_contDiffOn`. -/
+@[nolint unusedArguments]
 theorem hasFDerivAt_integral_slice (hU : IsOpen U) (hF : ContDiffOn ℝ ∞ F (univ ×ˢ U)) {y : V}
     (hy : y ∈ U) (t : ℝ) :
     HasFDerivAt (fun y => ∫ r in (0 : ℝ)..t, F (r, y))
       (∫ r in (0 : ℝ)..t, (fderiv ℝ F (r, y)).comp (ContinuousLinearMap.inr ℝ ℝ V)) y := by
   have hS : IsOpen (univ ×ˢ U) := (isOpen_univ : IsOpen (univ : Set ℝ)).prod hU
-  obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 hU y hy
-  have hsub : closedBall y (ε / 2) ⊆ U :=
-    (closedBall_subset_ball (half_lt_self hε)).trans hball
-  set G : ℝ × V → V →L[ℝ] E := fun p => (fderiv ℝ F p).comp (ContinuousLinearMap.inr ℝ ℝ V)
-  have hGc : ContinuousOn G (univ ×ˢ U) :=
-    ((contDiffOn_infty_iff_fderiv_of_isOpen hS).1 hF).2.continuousOn.clm_comp continuousOn_const
-  have hK : IsCompact (uIcc 0 t ×ˢ closedBall y (ε / 2)) :=
-    isCompact_uIcc.prod (isCompact_closedBall _ _)
-  obtain ⟨C, hC⟩ := hK.exists_bound_of_continuousOn
-    (hGc.mono (prod_mono (subset_univ _) hsub))
-  have hslice : ∀ z ∈ U, Continuous fun r : ℝ => F (r, z) := fun z hz =>
-    (contDiff_slice hF hU hz).continuous
-  have hGslice : Continuous fun r : ℝ => G (r, y) :=
-    hGc.comp_continuous (continuous_id.prodMk continuous_const)
-      fun r => Set.mk_mem_prod (mem_univ r) hy
-  have h := intervalIntegral.hasFDerivAt_integral_of_dominated_of_fderiv_le
-    (μ := MeasureTheory.volume) (a := 0) (b := t) (F := fun z r => F (r, z))
-    (F' := fun z r => G (r, z)) (bound := fun _ => C) (closedBall_mem_nhds y (half_pos hε))
-    (by
-      filter_upwards [hU.mem_nhds hy] with z hz
-      exact (hslice z hz).aestronglyMeasurable)
-    ((hslice y hy).intervalIntegrable _ _) hGslice.aestronglyMeasurable
-    (Eventually.of_forall fun r hr z hz =>
-      hC (r, z) (Set.mk_mem_prod (uIoc_subset_uIcc hr) hz))
-    intervalIntegrable_const
-    (Eventually.of_forall fun r _ z hz => by
-      have hd : DifferentiableAt ℝ F (r, z) :=
-        (hF.contDiffAt (hS.mem_nhds (Set.mk_mem_prod (mem_univ r) (hsub hz)))).differentiableAt
-          (by simp)
-      exact hd.hasFDerivAt.comp z (hasFDerivAt_prodMk_right r z))
-  exact h
+  have hf : ContDiffOn ℝ 1 (Function.uncurry fun (z : V) (r : ℝ) => F (r, z)) (U ×ˢ Set.uIcc 0 t) :=
+    (hF.of_le (by exact_mod_cast le_top)).comp (contDiff_snd.prodMk contDiff_fst).contDiffOn
+      fun q hq => Set.mk_mem_prod (mem_univ _) hq.1
+  refine (intervalIntegral.hasFDerivAt_integral_of_contDiffOn (μ := MeasureTheory.volume)
+    (hU.mem_nhds hy) hf).congr_fderiv (intervalIntegral.integral_congr fun r _ => ?_)
+  have hd : DifferentiableAt ℝ F (r, y) :=
+    (hF.contDiffAt (hS.mem_nhds (Set.mk_mem_prod (mem_univ r) hy))).differentiableAt (by simp)
+  exact (hd.hasFDerivAt.comp y (hasFDerivAt_prodMk_right (𝕜 := ℝ) r y)).fderiv
 
 /-- **Differentiation under the integral sign**, along `v`:
 `D_y ∫₀ᵗ F(r, y) dr v = ∫₀ᵗ D_y F(r, y) v dr`. -/

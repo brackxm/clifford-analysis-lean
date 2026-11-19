@@ -13,7 +13,7 @@ public import CliffordAnalysis.Hardy.DiracEigenHardyModes
 public import CliffordAnalysis.Harmonic.MonogenicModule
 public import CliffordAnalysis.Spherical.MultivectorSphericalMonogenic
 public import CliffordAnalysis.Spherical.SurfaceFischer
-public import ClassicalAnalysis.FourierMultiplierL2
+public import ClassicalAnalysis.Fourier.FourierMultiplierL2
 
 /-!
 # The comparator challenge: [BDKDE05]

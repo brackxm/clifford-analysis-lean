@@ -14,10 +14,10 @@ public import CliffordAnalysis.Transform.FourierCalculus
 hypercomplex Fourier transform `Fφ(x) = ∫ exp(t₁x₁e₁) ⋯ exp(tₙxₙeₙ) φ(t) dt` on `ℝⁿ` decreases
 rapidly with all its derivatives: `|x^β Fφ(x)|` is bounded for every multi-index `β`
 (`exists_prod_abs_mul_norm_boundaryFourier_le`), and so is `|x^β ∂^α Fφ(x)|`
-(`exists_prod_abs_mul_norm_iterLineDeriv_boundaryFourier_le`, first order
+(`exists_prod_abs_mul_norm_coordPartialWord_boundaryFourier_le`, first order
 `exists_prod_abs_mul_norm_lineDeriv_boundaryFourier_le`) — the source's `Fφ ∈ S(ℝᵐ; A)`, each
 `∂^α Fφ` being `c F(ψ) ∘ S_s` for a Clifford number `c`, a reflection `S_s` and a test function `ψ`
-(`exists_iterLineDeriv_boundaryFourier_eq`). From the calculation rules of
+(`exists_coordPartialWord_boundaryFourier_eq`). From the calculation rules of
 `Transform/FourierCalculus.lean`:
 `F(∂ᵢφ)(x) = −xᵢ eᵢ S₁ ⋯ Sᵢ₋₁ Fφ(x)` gives `|xᵢ| |Fφ| ≤ C |F(∂ᵢφ) ∘ S|`
 (`abs_mul_norm_boundaryFourier_le`), the reflections keeping `|x^β|`, and `|Fφ| ≤ C ∫ |φ|`
@@ -154,9 +154,11 @@ theorem exists_prod_abs_mul_norm_lineDeriv_boundaryFourier_le (i : Fin n) (L : L
 /-! ## Derivatives of every order -/
 
 /-- The iterated derivative `∂_{a₁} ⋯ ∂_{aₖ} g` along the coordinate directions of a list. -/
-def iterLineDeriv (A : List (Fin n)) (g : EuclideanPoint n → EuclideanCliffordCoordinates n) :
+def coordPartialWord (A : List (Fin n)) (g : EuclideanPoint n → EuclideanCliffordCoordinates n) :
     EuclideanPoint n → EuclideanCliffordCoordinates n :=
   A.foldr (fun i h => fun x => lineDeriv ℝ h x (standardBasisVector i)) g
+
+@[deprecated (since := "2026-11-18")] alias iterLineDeriv := coordPartialWord
 
 theorem coordReflect_coordReflect (s t : Finset (Fin n)) (x : EuclideanPoint n) :
     coordReflect s (coordReflect t x) = coordReflect (symmDiff s t) x := by
@@ -203,18 +205,18 @@ theorem HasLineDerivAt.clm_apply_left {E F G : Type*} [NormedAddCommGroup E] [No
 
 /-- **The iterated derivatives of `Fφ`** are `c F(ψ)(S_s x)` for a Clifford number `c`, a reflection
 `S_s` and a test function `ψ` [BDS82, 30.7 (iv)], `φ` a test function. -/
-theorem exists_iterLineDeriv_boundaryFourier_eq (A : List (Fin n)) :
+theorem exists_coordPartialWord_boundaryFourier_eq (A : List (Fin n)) :
     ∀ {u : EuclideanPoint n → EuclideanCliffordCoordinates n}, ContDiff ℝ ∞ u →
       HasCompactSupport u → ∃ (c : EuclideanCliffordCoordinates n) (s : Finset (Fin n))
         (v : EuclideanPoint n → EuclideanCliffordCoordinates n), ContDiff ℝ ∞ v ∧
           HasCompactSupport v ∧
-          ∀ x, iterLineDeriv A (boundaryFourier u) x =
+          ∀ x, coordPartialWord A (boundaryFourier u) x =
             𝕄 c (boundaryFourier v (coordReflect s x)) := by
   induction A with
   | nil =>
     intro u hu hs
     refine ⟨𝔈 1, ∅, u, hu, hs, fun x => ?_⟩
-    simp only [iterLineDeriv, List.foldr_nil, coordReflect_empty, cliffordMulCoord_apply_coords,
+    simp only [coordPartialWord, List.foldr_nil, coordReflect_empty, cliffordMulCoord_apply_coords,
       LinearEquiv.symm_apply_apply, one_mul, LinearEquiv.apply_symm_apply]
   | cons i A ih =>
     intro u hu hs
@@ -236,9 +238,9 @@ theorem exists_iterLineDeriv_boundaryFourier_eq (A : List (Fin n)) :
       have hd := (hasLineDerivAt_boundaryFourier i hvi hwi (coordReflect s x))
       have h2 := HasLineDerivAt.comp_coordReflect_of_mem his hd
       have h3 := HasLineDerivAt.clm_apply_left (𝕄 c) h2
-      have hfun : iterLineDeriv A (boundaryFourier u) =
+      have hfun : coordPartialWord A (boundaryFourier u) =
           fun y => 𝕄 c (boundaryFourier v (coordReflect s y)) := funext hA
-      show lineDeriv ℝ (iterLineDeriv A (boundaryFourier u)) x (standardBasisVector i) = _
+      show lineDeriv ℝ (coordPartialWord A (boundaryFourier u)) x (standardBasisVector i) = _
       rw [hfun, h3.lineDeriv, map_neg, ← cliffordMulCoord_assoc, coordReflect_coordReflect]
       simp only [map_neg, neg_apply]
       rfl
@@ -246,19 +248,22 @@ theorem exists_iterLineDeriv_boundaryFourier_eq (A : List (Fin n)) :
       have hd := (hasLineDerivAt_boundaryFourier i hvi hwi (coordReflect s x))
       have h2 := HasLineDerivAt.comp_coordReflect his hd
       have h3 := HasLineDerivAt.clm_apply_left (𝕄 c) h2
-      have hfun : iterLineDeriv A (boundaryFourier u) =
+      have hfun : coordPartialWord A (boundaryFourier u) =
           fun y => 𝕄 c (boundaryFourier v (coordReflect s y)) := funext hA
-      show lineDeriv ℝ (iterLineDeriv A (boundaryFourier u)) x (standardBasisVector i) = _
+      show lineDeriv ℝ (coordPartialWord A (boundaryFourier u)) x (standardBasisVector i) = _
       rw [hfun, h3.lineDeriv, ← cliffordMulCoord_assoc, coordReflect_coordReflect]
+
+@[deprecated (since := "2026-11-18")]
+alias exists_iterLineDeriv_boundaryFourier_eq := exists_coordPartialWord_boundaryFourier_eq
 
 /-- **`Fφ` restricted to `ℝⁿ` is rapidly decreasing with all its derivatives** [BDS82, 30.8,
 p. 247]: for `φ` smooth with compact support, `|x^β ∂^α Fφ(x)|` is bounded for all
 multi-indices, given as lists of coordinates. -/
-theorem exists_prod_abs_mul_norm_iterLineDeriv_boundaryFourier_le (A L : List (Fin n))
+theorem exists_prod_abs_mul_norm_coordPartialWord_boundaryFourier_le (A L : List (Fin n))
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : ContDiff ℝ ∞ u)
     (hs : HasCompactSupport u) :
-    ∃ C, ∀ x, (L.map fun j => |x j|).prod * ‖iterLineDeriv A (boundaryFourier u) x‖ ≤ C := by
-  obtain ⟨c, s, v, hv, hvs, hA⟩ := exists_iterLineDeriv_boundaryFourier_eq A hu hs
+    ∃ C, ∀ x, (L.map fun j => |x j|).prod * ‖coordPartialWord A (boundaryFourier u) x‖ ≤ C := by
+  obtain ⟨c, s, v, hv, hvs, hA⟩ := exists_coordPartialWord_boundaryFourier_eq A hu hs
   obtain ⟨C, hC⟩ := exists_prod_abs_mul_norm_boundaryFourier_le L hv hvs
   refine ⟨‖𝕄 c‖ * C, fun x => ?_⟩
   set y := coordReflect s x
@@ -273,5 +278,9 @@ theorem exists_prod_abs_mul_norm_iterLineDeriv_boundaryFourier_le (A L : List (F
         mul_le_mul_of_nonneg_left ((𝕄 c).le_opNorm _) hP
     _ = ‖𝕄 c‖ * ((L.map fun j => |y j|).prod * ‖boundaryFourier v y‖) := by ring
     _ ≤ ‖𝕄 c‖ * C := mul_le_mul_of_nonneg_left (hC y) (norm_nonneg _)
+
+@[deprecated (since := "2026-11-18")]
+alias exists_prod_abs_mul_norm_iterLineDeriv_boundaryFourier_le :=
+  exists_prod_abs_mul_norm_coordPartialWord_boundaryFourier_le
 
 end CliffordAnalysis

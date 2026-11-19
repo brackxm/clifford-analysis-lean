@@ -23,7 +23,7 @@ are `C_p(0±, ·) = ±½P_p(∂)δ + ½H_p`, with `P_p(∂)δ` (`polyDerivLeft`,
 
 * `isFunctionDist_fourier_polyDerivLeft_delta` — `F[P_p(∂)δ] = (2πi)ᵖℓ(P_p(ξ))` as a function,
   with `F[H_p]` (5.31) as a function from `Spherical/SphericalMonogenicConvolution.lean` and
-  `apply_eq_integral_fourierInv` (`ClassicalAnalysis/TemperedProduct.lean`);
+  `apply_eq_integral_fourierInv` (`ClassicalAnalysis/DistributionTheory/TemperedProduct.lean`);
 * `ckGeneralizedCauchyKernel`, `ckGeneralizedCauchyKernel_zero` — `C_p`, and `C₀ = E` is the Cauchy
   kernel of [BDeS05] (`cauchyConst_zero_eq_sphereMeasure`: `a_{m+1,0} = a_{m+1}`);
 * `tendsto_poissonPart` — **(5.27)**, `(1/a_{m+1,p}) x₀P_p(x)/|x₀ + x|^{m+1+2p} → ±½P_p(∂)δ`;
@@ -111,7 +111,7 @@ theorem cauchyConst_zero_eq_sphereMeasure :
 theorem ckGeneralizedCauchyKernel_zero (z : ℝ × EuclideanSpace ℝ (Fin m)) :
     ckGeneralizedCauchyKernel m 0 onePoly oneCoeff z =
       cauchyKernelE m (z.1, euclideanSpaceEquiv m z.2) := by
-  rw [cauchyKernelE, ckCauchyKernel_eq_smul_conj, ckParavectorConj, ckSqNorm,
+  rw [cauchyKernelE, ckCauchyKernel_eq_smul_conj, ckParavectorConj, ckNormSq,
     ckGeneralizedCauchyKernel, polyAt_one, mul_one, smul_smul, ← cauchyConst_zero_eq_sphereMeasure,
     ← sq_euclideanNorm, euclideanNorm_euclideanSpaceEquiv, Algebra.algebraMap_eq_smul_one]
   congr 2

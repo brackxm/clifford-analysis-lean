@@ -52,11 +52,11 @@ same generating functions at `t = 1`, `r ↦ |r|`.
   `∑ M_k(x)` of its spherical monogenic components `M_k|_S = P(k) f`; outside it the series of the
   outer spherical monogenics `x |x|^{−n−2k} N_k(x)`, `(ω N_k)|_S = −Q(k) f`.
 
-* `add_two_mul_gegenbauerPolynomial_eval_succ`, `sphericalMonogenicKernel_succ_eq_gegenbauer_half`,
-  `sphericalMonogenicProjection_succ_ae_eq_gegenbauer_half` — `(k + 2μ) C_k^μ = 2μ (C_k^{μ+1} − t C_{k−1}^{μ+1})`
-  [DLMF, (18.9.8)], and **the kernel `K_{k+1} = (C_{k+1}^{n/2}(t) + C_k^{n/2}(t) ω η)/σ`** with the
-  integral formula for `P(k + 1)` on `L²` [DSS92, II.1.7, Theorem 1.7.2];
-  `sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half` — the same for `Q(k + 1)`.
+* `add_two_mul_gegenbauerPolynomial_eval_succ`, `sphericalMonogenicKernel_succ_eq_gegenbauer_half` —
+  `(k + 2μ) C_k^μ = 2μ (C_k^{μ+1} − t C_{k−1}^{μ+1})` [DLMF, (18.9.8)], and **the kernel
+  `K_{k+1} = (C_{k+1}^{n/2}(t) + C_k^{n/2}(t) ω η)/σ`**, `n ≥ 3` [DSS92, II.1.7, Theorem 1.7.2];
+  the integral formulas for `P(k + 1)` and `Q(k + 1)` on `L²` it gives, for every `n ≥ 2`, are in
+  `Spherical/ProjectionKernelPlane.lean`.
 * `cliffordMulCoord`, `CliffordSmooth.mul` — the product of `Cl_{0,n}` in coordinates, a
   continuous bilinear map, so products of smooth functions are smooth.
 
@@ -722,29 +722,6 @@ theorem sphericalMonogenicKernel_succ_eq_gegenbauer_half (hn : 3 ≤ n) (k : ℕ
   rw [sphericalMonogenicKernel_succ_eq hn, hc, Algebra.algebraMap_eq_smul_one]
   module
 
-/-- **Theorem 1.7.2** [DSS92, II.1.7, p. 195], `n ≥ 3`, `ν = n/2`: for every `f ∈ L²(S^{n−1}; Cl_{0,n})`,
-`P(k + 1) f (ω) = σ⁻¹ ∫ (C_{k+1}^ν(⟨ω, η⟩) + C_k^ν(⟨ω, η⟩) ω η) f(η) dσ(η)` for almost every `ω`:
-`sphericalMonogenicProjection_ae_eq` with the kernel through `C^{n/2}`. -/
-theorem sphericalMonogenicProjection_succ_ae_eq_gegenbauer_half (hn : 3 ≤ n) (k : ℕ)
-    (f : CliffordSphereL2 n) :
-    sphericalMonogenicProjection n (k + 1) f =ᵐ[sphereMeasure n] fun ω => cliffordEuclideanCoord n
-      (sphereIntegral fun η => (((sphereMeasure n).real Set.univ)⁻¹ •
-        ((gegenbauerPolynomial (((n : ℝ) - 2) / 2 + 1) (k + 1)).eval
-            (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) • (1 : EuclideanCliffordAlgebra n) +
-          (gegenbauerPolynomial (((n : ℝ) - 2) / 2 + 1) k).eval
-            (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) •
-            (CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n ω) *
-              CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n η)))) *
-        sphereL2Clifford f η) := by
-  have hn' : (3 : ℝ) ≤ n := by exact_mod_cast hn
-  have hc : (2 * ((k + 1 : ℕ) : ℝ) + n - 2 : ℝ) ≠ 0 := by
-    have : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-    push_cast
-    linarith
-  have h := sphericalMonogenicProjection_ae_eq (by omega) hc f
-  simp_rw [sphericalMonogenicKernel_succ_eq_gegenbauer_half hn] at h
-  exact h
-
 /-- **`Q(k + 1)` from the Gegenbauer form of its kernel**: wherever
 `K_{k+1}(ω, η) = (C_{k+1}^ν(t) + C_k^ν(t) ω η)/σ` with `K_{k+1}(ω, ·)` continuous, `ν = n/2`,
 `Q(k + 1) f (ω) = −σ⁻¹ ∫ (C_k^ν(⟨ω, η⟩) + C_{k+1}^ν(⟨ω, η⟩) ω η) f(η) dσ(η)` for almost every
@@ -804,23 +781,5 @@ theorem sphericalMonogenicPositionProjection_succ_ae_eq_of_kernel_eq (hn : 2 ≤
   simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_assoc, hsq ω, hsq η,
     neg_mul, neg_neg]
   abel_nf
-
-/-- **Theorem 1.7.2 for `Q(k)`** [DSS92, II.1.7, p. 195], `n ≥ 3`, `ν = n/2`: for every
-`f ∈ L²(S^{n−1}; Cl_{0,n})`, `Q(k + 1) f (ω) = −σ⁻¹ ∫ (C_k^ν(⟨ω, η⟩) + C_{k+1}^ν(⟨ω, η⟩) ω η) f(η) dσ(η)`
-for almost every `ω`: the kernel of `Q(k + 1)` is `−ω K_{k+1}(ω, η) η`, and `ω² = η² = −1`. -/
-theorem sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half (hn : 3 ≤ n) (k : ℕ)
-    (f : CliffordSphereL2 n) :
-    sphericalMonogenicPositionProjection n (k + 1) f =ᵐ[sphereMeasure n] fun ω =>
-      cliffordEuclideanCoord n (sphereIntegral fun η => -(((sphereMeasure n).real Set.univ)⁻¹ •
-        ((gegenbauerPolynomial (((n : ℝ) - 2) / 2 + 1) k).eval
-            (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) • (1 : EuclideanCliffordAlgebra n) +
-          (gegenbauerPolynomial (((n : ℝ) - 2) / 2 + 1) (k + 1)).eval
-            (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) •
-            (CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n ω) *
-              CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n η)))) *
-        sphereL2Clifford f η) :=
-  sphericalMonogenicPositionProjection_succ_ae_eq_of_kernel_eq (by omega) k
-    (sphericalMonogenicKernel_succ_eq_gegenbauer_half hn k)
-    (continuous_euclideanCliffordCoordinateEquiv_sphericalMonogenicKernel hn (k + 1)) f
 
 end CliffordAnalysis

@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.CKBiregularSecondCauchy
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularSecondCauchy
 
 /-!
 # The comparator challenge: [BPbm]

@@ -853,10 +853,10 @@ theorem exists_lipschitzOnWith_boundary {W : Type*} [NormedAddCommGroup W] [Norm
   obtain ⟨R, hR⟩ := D.isCompact_boundary.isBounded.subset_closedBall (0 : 𝔼)
   obtain ⟨C, hC⟩ := (isCompact_closedBall (0 : 𝔼) R).exists_bound_of_continuousOn
     (hh.continuous_fderiv one_ne_zero).continuousOn
-  refine ⟨C.toNNReal, (Convex.lipschitzOnWith_of_nnnorm_fderiv_le
+  refine ⟨C.toNNReal, (Convex.lipschitzOnWith_of_nnNorm_fderiv_le
     (fun x _ => hh.differentiable one_ne_zero x) (fun x hx => ?_) (convex_closedBall 0 R)).mono
     hR⟩
-  rw [Real.le_toNNReal_iff_coe_le ((norm_nonneg _).trans (hC x hx)), coe_nnnorm]
+  rw [Real.le_toNNReal_iff_coe_le ((norm_nonneg _).trans (hC x hx)), coe_nnNorm]
   exact hC x hx
 
 /-- The trace on `∂Ω` of a `C¹` function on `ℝ^{n+1}` is Lipschitz (in coordinates). -/

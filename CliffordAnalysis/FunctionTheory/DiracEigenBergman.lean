@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.PolymonogenicBergmanModule
+public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicBergmanModule
 
 /-!
 # Square-integrable eigenfunctions of the Dirac operator
@@ -21,7 +21,7 @@ off `Ω` form a real Hilbert space `DiracEigenSpace μ hΩ` and a left `ℝ_m`-m
 product (`DiracEigenSpace.isCliffordInner`); the Riesz theorem of
 `Polynomial/CliffordHilbertModule.lean` then gives the reproducing kernel
 (`exists_diracEigenKernel`, Theorem 1.3), as for [DB78] in
-`FunctionTheory/PolymonogenicBergmanModule.lean`. On `ℝⁿ` with the weight `e^{−|x|²/2}`
+`FunctionTheory/Polymonogenic/PolymonogenicBergmanModule.lean`. On `ℝⁿ` with the weight `e^{−|x|²/2}`
 (`IsDiracEigenGaussL2`, `diracEigenGaussNorm`) point evaluation is bounded too
 (`norm_le_diracEigenGaussNorm`), from Theorem 1.1 on a ball, where the weight is bounded below;
 pointwise limits, Theorem 1.3 on unit balls and Fatou make it complete
@@ -36,7 +36,7 @@ polyharmonic ([BCRS89, §2]), reproduced by a bounded radial kernel supported in
 The proof is not the paper's, which uses the Cauchy formula with the Bessel kernel `E_λ`: the lift
 `F(x₀, x) = e^{−λx₀} f(x)` (`diracEigenLift`) satisfies `(∂₀ + ∂ₓ) F = e^{−λx₀}(−λf + ∂ₓf) = 0`
 (`ckPointDirac_diracEigenLift`), so it is monogenic for the CK operator of
-`FunctionTheory/PolymonogenicBergmanModule.lean` on the cylinder `]−(r+1), r+1[ × Ω`
+`FunctionTheory/Polymonogenic/PolymonogenicBergmanModule.lean` on the cylinder `]−(r+1), r+1[ × Ω`
 (`diracEigenLiftDomain`), where its `L₂` norm is `(∫ e^{−2λx₀} dx₀)^{1/2} ‖f‖`
 (`ckBergmanNorm_diracEigenLift`), and [DB78, Theorem 3.2] bounds `F(0, t) = f(t)`. For the
 completeness the lifts of a Cauchy sequence are Cauchy in `ML²₁` of the cylinder, whose limit
@@ -52,6 +52,7 @@ noncomputable section
 
 open MeasureTheory Set Filter Topology
 open scoped ContDiff
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -108,10 +109,12 @@ theorem euclideanClosedBall_subset_diracEigenLiftDomain {Ω : Set (EuclideanPoin
     exact Real.sqrt_le_sqrt (le_add_of_nonneg_left (sq_nonneg _))
 
 /-- `Fin.tail` as a continuous linear map. -/
+@[deprecated "use `(ContinuousLinearMap.snd ℝ ℝ (EuclideanPoint n)).comp (ckPointEquiv n)`"
+  (since := "2026-11-18")]
 def finTailCLM (n : ℕ) : EuclideanPoint (n + 1) →L[ℝ] EuclideanPoint n :=
-  ContinuousLinearMap.pi fun i => ContinuousLinearMap.proj (R := ℝ)
-    (φ := fun _ : Fin (n + 1) => ℝ) i.succ
+  (ContinuousLinearMap.snd ℝ ℝ (EuclideanPoint n)).comp (ckPointEquiv n).toContinuousLinearMap
 
+@[deprecated "use `ckPointEquiv_apply`" (since := "2026-11-18")]
 theorem finTailCLM_apply (y : EuclideanPoint (n + 1)) : finTailCLM n y = Fin.tail y := rfl
 
 /-- **`(∂₀ + ∂ₓ)(e^{−λx₀} f(x)) = e^{−λx₀}(∂ₓf(x) − λf(x))`**. -/
@@ -124,11 +127,12 @@ theorem ckPointDirac_diracEigenLift (μ : ℝ) {f : EuclideanPoint n → Euclide
         (φ := fun _ : Fin (n + 1) => ℝ) 0))) y :=
     ((((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (n + 1) => ℝ) 0).hasFDerivAt).const_smul
       μ).neg).exp
+  set T := (ContinuousLinearMap.snd ℝ ℝ (EuclideanPoint n)).comp (ckPointEquiv n).toContinuousLinearMap
   have hH : HasFDerivAt (fun y => 𝔈 n (f (Fin.tail y)))
-      ((fderiv ℝ (fun x => 𝔈 n (f x)) (Fin.tail y)).comp (finTailCLM n)) y :=
-    hf.hasFDerivAt.comp y (finTailCLM n).hasFDerivAt
+      ((fderiv ℝ (fun x => 𝔈 n (f x)) (Fin.tail y)).comp T) y :=
+    hf.hasFDerivAt.comp y T.hasFDerivAt
   have hG : HasFDerivAt (fun y => 𝔈 n (diracEigenLift μ f y))
-      (Real.exp (-(μ * y 0)) • (fderiv ℝ (fun x => 𝔈 n (f x)) (Fin.tail y)).comp (finTailCLM n) +
+      (Real.exp (-(μ * y 0)) • (fderiv ℝ (fun x => 𝔈 n (f x)) (Fin.tail y)).comp T +
         (Real.exp (-(μ * y 0)) • (-(μ • ContinuousLinearMap.proj (R := ℝ)
           (φ := fun _ : Fin (n + 1) => ℝ) 0))).smulRight (𝔈 n (f (Fin.tail y)))) y := by
     have := hφ.smul hH
@@ -140,7 +144,7 @@ theorem ckPointDirac_diracEigenLift (μ : ℝ) {f : EuclideanPoint n → Euclide
         (Real.exp (-(μ * y 0)) * -(μ * standardBasisVector j 0)) • 𝔈 n (f (Fin.tail y))) :=
     fun j => by
       rw [ckPartial, hG.fderiv]
-      simp [finTailCLM_apply, smul_eq_mul]
+      simp [T, smul_eq_mul]
   have h0 : Fin.tail (standardBasisVector (0 : Fin (n + 1))) = 0 := by
     funext i; simp [Fin.tail, standardBasisVector]
   have hs : ∀ i : Fin n, Fin.tail (standardBasisVector i.succ) = Pi.single i 1 := fun i => by
@@ -152,18 +156,19 @@ theorem ckPointDirac_diracEigenLift (μ : ℝ) {f : EuclideanPoint n → Euclide
   abel
 
 /-- `x ↦ (x₀, (x₁, …, xₙ))`, measure preserving. -/
+@[deprecated "use `measurePreserving_ckPointEquiv`" (since := "2026-11-18")]
 theorem measurePreserving_piFinSuccAbove_zero :
     MeasurePreserving (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0) volume
       (volume.prod volume) :=
   volume_preserving_piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0
 
+@[deprecated "use `ckPointEquiv_apply`" (since := "2026-11-18")]
 theorem piFinSuccAbove_zero_apply (y : EuclideanPoint (n + 1)) :
     MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0 y = (y 0, Fin.tail y) := by
   simp [MeasurableEquiv.piFinSuccAbove]
 
 theorem diracEigenLiftDomain_eq (r : ℝ) (Ω : Set (EuclideanPoint n)) :
-    diracEigenLiftDomain r Ω = MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0 ⁻¹'
-      (Ioo (-(r + 1)) (r + 1) ×ˢ Ω) := by
+    diracEigenLiftDomain r Ω = ckPointEquiv n ⁻¹' (Ioo (-(r + 1)) (r + 1) ×ˢ Ω) := by
   ext y
   simp [diracEigenLiftDomain, abs_lt]
 
@@ -190,24 +195,24 @@ theorem integral_ckSelf_diracEigenLift (μ r : ℝ) {Ω : Set (EuclideanPoint n)
       ∫ y in diracEigenLiftDomain r Ω, ‖ckSelf (diracEigenLift μ f) 0 y‖ ^ 2 =
         (∫ s in Ioo (-(r + 1)) (r + 1), Real.exp (-(μ * s)) ^ 2) *
           ∫ x in Ω, ‖CliffordSelf.ofCl (f x)‖ ^ 2 := by
-  set e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0
+  set e := ckPointEquiv n
   set g : ℝ × EuclideanPoint n → ℝ := fun p =>
     Real.exp (-(μ * p.1)) ^ 2 * ‖CliffordSelf.ofCl (f p.2)‖ ^ 2
   have hfun : (fun y => ‖ckSelf (diracEigenLift μ f) 0 y‖ ^ 2) = g ∘ e := by
     funext y
-    simp only [Function.comp, g, norm_ckSelf_diracEigenLift_sq, e, piFinSuccAbove_zero_apply]
+    simp only [Function.comp, g, norm_ckSelf_diracEigenLift_sq, e, ckPointEquiv_apply]
   have hS : MeasurableSet (Ioo (-(r + 1)) (r + 1) ×ˢ Ω) := measurableSet_Ioo.prod hΩm
   have hres : (volume.prod volume).restrict (Ioo (-(r + 1)) (r + 1) ×ˢ Ω) =
       (volume.restrict (Ioo (-(r + 1)) (r + 1))).prod (volume.restrict Ω) :=
     (Measure.prod_restrict _ _).symm
   rw [hfun, diracEigenLiftDomain_eq]
   refine ⟨?_, ?_⟩
-  · refine (measurePreserving_piFinSuccAbove_zero.integrableOn_comp_preimage
-      e.measurableEmbedding).2 ?_
+  · refine (measurePreserving_ckPointEquiv.integrableOn_comp_preimage
+      e.toHomeomorph.measurableEmbedding).2 ?_
     rw [IntegrableOn, hres]
     exact Integrable.mul_prod (integrableOn_exp_sq μ r) hf
   · change ∫ y in e ⁻¹' (Ioo (-(r + 1)) (r + 1) ×ˢ Ω), g (e y) = _
-    rw [measurePreserving_piFinSuccAbove_zero.setIntegral_preimage_emb e.measurableEmbedding,
+    rw [measurePreserving_ckPointEquiv.setIntegral_preimage_emb e.toHomeomorph.measurableEmbedding,
       hres]
     exact integral_prod_mul (fun s : ℝ => Real.exp (-(μ * s)) ^ 2)
       (fun x => ‖CliffordSelf.ofCl (f x)‖ ^ 2)
@@ -399,12 +404,12 @@ theorem exists_tendsto_diracEigenNorm (hn : 1 ≤ n) {Ω : Set (EuclideanPoint n
         filter_upwards [ae_restrict_mem hD.measurableSet] with y hy
         change ‖CliffordSelf.ofCl (G y)‖ ^ 2 = ‖CliffordSelf.ofCl (diracEigenLift μ g y)‖ ^ 2
         rw [hGg hy]
-      set e := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0
+      set e := ckPointEquiv n
       have hI' : IntegrableOn (fun p : ℝ × EuclideanPoint n =>
           Real.exp (-(μ * p.1)) ^ 2 * ‖CliffordSelf.ofCl (g p.2)‖ ^ 2)
           (Ioo (-(0 + 1 : ℝ)) (0 + 1) ×ˢ Ω) (volume.prod volume) := by
-        refine (measurePreserving_piFinSuccAbove_zero.integrableOn_comp_preimage
-          e.measurableEmbedding).1 ?_
+        refine (measurePreserving_ckPointEquiv.integrableOn_comp_preimage
+          e.toHomeomorph.measurableEmbedding).1 ?_
         rw [← diracEigenLiftDomain_eq]
         have hfun : ((fun p : ℝ × EuclideanPoint n =>
             Real.exp (-(μ * p.1)) ^ 2 * ‖CliffordSelf.ofCl (g p.2)‖ ^ 2) ∘ e) =
@@ -479,25 +484,25 @@ theorem IsDiracEigenL2.add {μ : ℝ} {Ω : Set (EuclideanPoint n)} (hΩ : IsOpe
 theorem IsDiracEigenL2.mul_const {μ : ℝ} {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω)
     {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hf : IsDiracEigenL2 μ Ω f)
     (c : EuclideanCliffordAlgebra n) : IsDiracEigenL2 μ Ω (fun x => f x * c) := by
-  have hcoord : (fun y => 𝔈 n (f y * c)) = fun y => ckMulRightCoord c (𝔈 n (f y)) :=
-    funext fun y => (ckMulRightCoord_apply c (f y)).symm
-  refine ⟨by rw [hcoord]; exact (ckMulRightCoord c).contDiff.comp_contDiffOn hf.1,
+  have hcoord : (fun y => 𝔈 n (f y * c)) = fun y => cliffordCoordMulRight c (𝔈 n (f y)) :=
+    funext fun y => (cliffordCoordMulRight_apply c (f y)).symm
+  refine ⟨by rw [hcoord]; exact (cliffordCoordMulRight c).contDiff.comp_contDiffOn hf.1,
     fun x hx => ?_, ?_⟩
   · rw [smoothDirac_mul_const_apply (hf.differentiableAt hΩ hx), hf.2.1 hx, smul_mul_assoc]
   · obtain ⟨L, hL⟩ : ∃ L : ℝ, ∀ a : EuclideanCliffordAlgebra n,
         ‖CliffordSelf.ofCl (a * c)‖ ≤ L * ‖CliffordSelf.ofCl a‖ := by
       set T : CliffordSelf n →L[ℝ] CliffordSelf n :=
         (cliffordSelfCoordEquiv n : EuclideanCliffordCoordinates n →L[ℝ] CliffordSelf n) ∘L
-          ckMulRightCoord c ∘L
+          cliffordCoordMulRight c ∘L
           ((cliffordSelfCoordEquiv n).symm : CliffordSelf n →L[ℝ] EuclideanCliffordCoordinates n)
       refine ⟨‖T‖, fun a => ?_⟩
       have := T.le_opNorm (CliffordSelf.ofCl a)
       convert this using 2
-      simp [T, ofCl_eq_cliffordSelfCoordEquiv, ckMulRightCoord_apply]
+      simp [T, ofCl_eq_cliffordSelfCoordEquiv, cliffordCoordMulRight_apply]
     have hc : ContinuousOn (fun x => CliffordSelf.ofCl (f x * c)) Ω := by
-      simp_rw [ofCl_eq_cliffordSelfCoordEquiv, ← ckMulRightCoord_apply]
+      simp_rw [ofCl_eq_cliffordSelfCoordEquiv, ← cliffordCoordMulRight_apply]
       exact (cliffordSelfCoordEquiv n).continuous.comp_continuousOn
-        ((ckMulRightCoord c).continuous.comp_continuousOn hf.1.continuousOn)
+        ((cliffordCoordMulRight c).continuous.comp_continuousOn hf.1.continuousOn)
     refine Integrable.mono' (hf.2.2.const_mul (L ^ 2))
       ((hc.norm.pow 2).aestronglyMeasurable hΩ.measurableSet)
       (Filter.Eventually.of_forall fun x => ?_)
@@ -577,40 +582,31 @@ def diracEigenSubmodule (μ : ℝ) {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen �
     rw [e]
     exact ⟨hf.1.mul_const hΩ _, fun x hx => by simp [hf.2 x hx]⟩
 
-/-- **`WL₂(Ω)`** as a type: its functions vanishing off `Ω`. -/
-def DiracEigenSpace (μ : ℝ) {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω) : Type :=
-  diracEigenSubmodule μ hΩ
+instance (μ : ℝ) {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω) :
+    IsMulConstClosed (diracEigenSubmodule μ hΩ) :=
+  ⟨fun _ hf a => ⟨hf.1.mul_const hΩ a, fun x hx => by simp [hf.2 x hx]⟩⟩
+
+/-- **`WL₂(Ω)`** as a type: its functions vanishing off `Ω`, a left `ℝ_m`-module through
+`a · f = f ā` (`FunctionSubspace.val_cliffordSmul`), the right `ℝ_m`-module `WL₂(Ω)` read as a
+left one through the conjugation. -/
+abbrev DiracEigenSpace (μ : ℝ) {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω) : Type :=
+  FunctionSubspace (diracEigenSubmodule μ hΩ)
 
 namespace DiracEigenSpace
 
 variable {μ : ℝ} {Ω : Set (EuclideanPoint n)} {hΩ : IsOpen Ω}
 
-instance : AddCommGroup (DiracEigenSpace μ hΩ) :=
-  inferInstanceAs (AddCommGroup (diracEigenSubmodule μ hΩ))
-
-instance : Module ℝ (DiracEigenSpace μ hΩ) :=
-  inferInstanceAs (Module ℝ (diracEigenSubmodule μ hΩ))
-
-/-- The function of an element. -/
-def val (f : DiracEigenSpace μ hΩ) : EuclideanPoint n → EuclideanCliffordAlgebra n :=
-  Subtype.val (show diracEigenSubmodule μ hΩ from f)
-
 theorem val_mem (f : DiracEigenSpace μ hΩ) : IsDiracEigenL2 μ Ω f.val :=
-  (show diracEigenSubmodule μ hΩ from f).2.1
+  (FunctionSubspace.val_mem f).1
 
 theorem val_eq_zero (f : DiracEigenSpace μ hΩ) {x : EuclideanPoint n} (hx : x ∉ Ω) :
     f.val x = 0 :=
-  (show diracEigenSubmodule μ hΩ from f).2.2 x hx
+  (FunctionSubspace.val_mem f).2 x hx
 
-theorem val_injective : Function.Injective (val : DiracEigenSpace μ hΩ → _) :=
-  fun f g h => Subtype.val_injective (a₁ := (show diracEigenSubmodule μ hΩ from f))
-    (a₂ := (show diracEigenSubmodule μ hΩ from g)) h
-
-theorem val_add (f g : DiracEigenSpace μ hΩ) : (f + g).val = fun x => f.val x + g.val x :=
-  rfl
-
-theorem val_sub (f g : DiracEigenSpace μ hΩ) : (f - g).val = fun x => f.val x - g.val x :=
-  rfl
+@[deprecated (since := "2026-11-18")] alias val_injective := FunctionSubspace.val_injective
+@[deprecated (since := "2026-11-18")] alias val_add := FunctionSubspace.val_add
+@[deprecated (since := "2026-11-18")] alias val_sub := FunctionSubspace.val_sub
+@[deprecated (since := "2026-11-18")] alias val_cliffordSmul := FunctionSubspace.val_cliffordSmul
 
 theorem val_smul (r : ℝ) (f : DiracEigenSpace μ hΩ) :
     (r • f).val = fun x => f.val x * algebraMap ℝ (EuclideanCliffordAlgebra n) r :=
@@ -621,46 +617,11 @@ theorem val_smul (r : ℝ) (f : DiracEigenSpace μ hΩ) :
 /-- The element of a function of `WL₂(Ω)` vanishing off `Ω`. -/
 def mk (f : EuclideanPoint n → EuclideanCliffordAlgebra n) (hf : IsDiracEigenL2 μ Ω f)
     (h0 : ∀ x ∉ Ω, f x = 0) : DiracEigenSpace μ hΩ :=
-  show diracEigenSubmodule μ hΩ from ⟨f, hf, h0⟩
+  FunctionSubspace.mk f ⟨hf, h0⟩
 
 theorem val_mk (f : EuclideanPoint n → EuclideanCliffordAlgebra n) (hf : IsDiracEigenL2 μ Ω f)
     (h0 : ∀ x ∉ Ω, f x = 0) : (mk (hΩ := hΩ) f hf h0).val = f :=
   rfl
-
-/-- The left `ℝ_m`-action `a · f = f ā`: `WL₂(Ω)` is a right `ℝ_m`-module, read as a left one
-through the conjugation. -/
-instance : SMul (EuclideanCliffordAlgebra n) (DiracEigenSpace μ hΩ) :=
-  ⟨fun a f => mk (fun x => f.val x * cliffordConj a) (f.val_mem.mul_const hΩ _)
-    fun x hx => by simp [f.val_eq_zero hx]⟩
-
-theorem val_cliffordSmul (a : EuclideanCliffordAlgebra n) (f : DiracEigenSpace μ hΩ) :
-    (a • f).val = fun x => f.val x * cliffordConj a :=
-  rfl
-
-instance : Module (EuclideanCliffordAlgebra n) (DiracEigenSpace μ hΩ) where
-  one_smul f := val_injective (by rw [val_cliffordSmul, cliffordConj_one]; simp)
-  mul_smul a b f := val_injective (by
-    simp only [val_cliffordSmul, cliffordConj_mul, mul_assoc])
-  smul_zero a := val_injective (by
-    rw [val_cliffordSmul]; funext x; exact zero_mul _)
-  smul_add a f g := val_injective (by
-    simp only [val_cliffordSmul, val_add, add_mul])
-  add_smul a b f := val_injective (by
-    simp only [val_cliffordSmul, val_add, map_add, mul_add])
-  zero_smul f := val_injective (by
-    simp only [val_cliffordSmul, map_zero, mul_zero]; rfl)
-
-instance : IsScalarTower ℝ (EuclideanCliffordAlgebra n) (DiracEigenSpace μ hΩ) where
-  smul_assoc r a f := val_injective (by
-    simp only [val_cliffordSmul, val_smul, map_smul]
-    funext x
-    rw [mul_assoc, Algebra.smul_def, Algebra.commutes])
-
-end DiracEigenSpace
-
-namespace DiracEigenSpace
-
-variable {μ : ℝ} {Ω : Set (EuclideanPoint n)} {hΩ : IsOpen Ω}
 
 /-- `∫_Ω (f, g)₀`, a real inner product (`n ≥ 1`). -/
 instance instCore [hn : Fact (1 ≤ n)] : InnerProductSpace.Core ℝ (DiracEigenSpace μ hΩ) where
@@ -690,7 +651,7 @@ instance instCore [hn : Fact (1 ≤ n)] : InnerProductSpace.Core ℝ (DiracEigen
           (CliffordSelf.ofCl (f.val x))) = 0 := h
       simp only [real_inner_self_eq_norm_sq] at h2
       rw [diracEigenNorm, h2, Real.sqrt_zero]
-    refine val_injective (funext fun x => ?_)
+    refine FunctionSubspace.val_injective (funext fun x => ?_)
     by_cases hx : x ∈ Ω
     · obtain ⟨C, hC⟩ := exists_norm_le_diracEigenNorm hn.out hΩ μ isCompact_singleton
         (singleton_subset_iff.2 hx)
@@ -700,12 +661,6 @@ instance instCore [hn : Fact (1 ≤ n)] : InnerProductSpace.Core ℝ (DiracEigen
     · exact f.val_eq_zero hx
 
 variable [Fact (1 ≤ n)]
-
-instance : NormedAddCommGroup (DiracEigenSpace μ hΩ) :=
-  InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℝ)
-
-instance : InnerProductSpace ℝ (DiracEigenSpace μ hΩ) :=
-  InnerProductSpace.ofCore _
 
 theorem inner_eq (f g : DiracEigenSpace μ hΩ) : inner ℝ f g =
     ∫ x in Ω, inner ℝ (CliffordSelf.ofCl (f.val x)) (CliffordSelf.ofCl (g.val x)) :=
@@ -723,7 +678,7 @@ instance : CompleteSpace (DiracEigenSpace μ hΩ) := by
       obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.1 hu ε hε
       refine ⟨N, fun r hr s hs => ?_⟩
       have := hN r hr s hs
-      rwa [dist_eq_norm, norm_eq, val_sub] at this
+      rwa [dist_eq_norm, norm_eq, FunctionSubspace.val_sub] at this
   set g : DiracEigenSpace μ hΩ := mk (Ω.indicator f) (hf.indicator hΩ)
     fun x hx => indicator_of_notMem hx f
   refine ⟨g, tendsto_iff_norm_sub_tendsto_zero.2 ?_⟩
@@ -734,7 +689,7 @@ instance : CompleteSpace (DiracEigenSpace μ hΩ) := by
     congr 1
     refine setIntegral_congr_fun hΩ.measurableSet fun x hx => ?_
     simp [g, val_mk, indicator_of_mem hx]
-  rw [h1, ← val_sub, ← norm_eq, norm_sub_rev]
+  rw [h1, ← FunctionSubspace.val_sub, ← norm_eq, norm_sub_rev]
 
 /-- **`(f, g)`**, `ℝ_m`-valued, left-linear for `a · f = f ā`. -/
 def cliffordInner (f g : DiracEigenSpace μ hΩ) : EuclideanCliffordAlgebra n :=
@@ -766,7 +721,7 @@ theorem isCliffordInner : IsCliffordInner (cliffordInner (μ := μ) (hΩ := hΩ)
         ∫ x in Ω, cliffordSelfLeftMul a (cliffordSelfConjMul (cliffordSelfConj n
           (CliffordSelf.ofCl (f.val x))) (cliffordSelfConj n (CliffordSelf.ofCl (g.val x)))) := by
       refine integral_congr_ae (.of_forall fun x => ?_)
-      rw [val_cliffordSmul]
+      rw [FunctionSubspace.val_cliffordSmul]
       show CliffordSelf.ofCl (cliffordConj (f.val x * cliffordConj a) *
         cliffordConj (cliffordConj (g.val x))) =
         CliffordSelf.ofCl (a * (cliffordConj (f.val x) * cliffordConj (cliffordConj (g.val x))))
@@ -791,53 +746,27 @@ theorem cliffordInner_comm (f g : DiracEigenSpace μ hΩ) :
       (cliffordConj (cliffordConj (f.val x) * cliffordConj (cliffordConj (g.val x))))
   rw [cliffordConj_mul, cliffordConj_cliffordConj, cliffordConj_cliffordConj]
 
+/-- **[BSVA, Theorem 1.1]**: `|f(t)|₀ ≤ C ‖f‖` at `t ∈ Ω`. -/
+theorem exists_norm_val_le (t : EuclideanPoint n) (ht : t ∈ Ω) :
+    ∃ C, ∀ f : DiracEigenSpace μ hΩ, ‖CliffordSelf.ofCl (f.val t)‖ ≤ C * ‖f‖ := by
+  obtain ⟨C, hC⟩ := exists_norm_le_diracEigenNorm (Fact.out : 1 ≤ n) hΩ μ
+    isCompact_singleton (singleton_subset_iff.2 ht)
+  exact ⟨C, fun f => by rw [norm_eq]; exact hC f.val f.val_mem t rfl⟩
+
 /-- Evaluation at `t ∈ Ω`, bounded by [BSVA, Theorem 1.1]. -/
 def evalCLM (t : EuclideanPoint n) (ht : t ∈ Ω) : DiracEigenSpace μ hΩ →L[ℝ] CliffordSelf n :=
-  LinearMap.mkContinuousOfExistsBound
-    { toFun := fun f => CliffordSelf.ofCl (f.val t)
-      map_add' := fun f g => by rw [val_add]; rfl
-      map_smul' := fun r f => by
-        rw [val_smul, RingHom.id_apply]
-        show CliffordSelf.ofCl (f.val t * algebraMap ℝ _ r) = CliffordSelf.ofCl (r • f.val t)
-        rw [Algebra.smul_def, Algebra.commutes] }
-    (by
-      obtain ⟨C, hC⟩ := exists_norm_le_diracEigenNorm (Fact.out : 1 ≤ n) hΩ μ
-        isCompact_singleton (singleton_subset_iff.2 ht)
-      exact ⟨C, fun f => by
-        rw [norm_eq]
-        exact hC f.val f.val_mem t rfl⟩)
+  FunctionSubspace.evalCLM t (exists_norm_val_le t ht)
 
-/-- `f ↦ \overline{f(t)}`, left `ℝ_m`-linear for `a · f = f ā`. -/
-def evalConj (t : EuclideanPoint n) :
-    DiracEigenSpace μ hΩ →ₗ[EuclideanCliffordAlgebra n] EuclideanCliffordAlgebra n where
-  toFun f := cliffordConj (f.val t)
-  map_add' f g := by rw [val_add]; exact map_add _ _ _
-  map_smul' a f := by
-    rw [val_cliffordSmul, RingHom.id_apply, smul_eq_mul]
-    show cliffordConj (f.val t * cliffordConj a) = a * cliffordConj (f.val t)
-    rw [cliffordConj_mul, cliffordConj_cliffordConj]
+@[deprecated (since := "2026-11-18")] alias evalConj := FunctionSubspace.evalConj
 
 theorem continuous_traceFunctional_evalConj (t : EuclideanPoint n) (ht : t ∈ Ω) :
-    Continuous (traceFunctional ∅ (evalConj (μ := μ) (hΩ := hΩ) t)) := by
-  have h : (traceFunctional ∅ (evalConj (μ := μ) (hΩ := hΩ) t) :
-      DiracEigenSpace μ hΩ → ℝ) = fun f => cliffordSelfTrace (cliffordSelfConj n
-        (evalCLM (μ := μ) (hΩ := hΩ) t ht f)) :=
-    funext fun f => by
-      rw [traceFunctional_apply, euclideanCliffordMonomial_empty, one_mul]
-      rfl
-  rw [h]
-  exact cliffordSelfTrace.continuous.comp ((cliffordSelfConj n).continuous.comp
-    (evalCLM (μ := μ) (hΩ := hΩ) t ht).continuous)
+    Continuous (traceFunctional ∅ (FunctionSubspace.evalConj (S := diracEigenSubmodule μ hΩ) t)) :=
+  FunctionSubspace.continuous_traceFunctional_evalConj t (exists_norm_val_le t ht)
 
 /-- The representer of evaluation at `t`: some `g_t` with `f(t) = (g_t, f)`. -/
 theorem exists_reproducing (t : EuclideanPoint n) (ht : t ∈ Ω) :
-    ∃ g : DiracEigenSpace μ hΩ, ∀ f : DiracEigenSpace μ hΩ, f.val t = cliffordInner g f := by
-  obtain ⟨g, hg⟩ := exists_eq_cliffordInner (isCliffordInner (μ := μ) (hΩ := hΩ))
-    (evalConj t) (continuous_traceFunctional_evalConj t ht)
-  refine ⟨g, fun f => ?_⟩
-  have h := hg f
-  rw [cliffordInner_comm f g, ← h]
-  exact (cliffordConj_cliffordConj _).symm
+    ∃ g : DiracEigenSpace μ hΩ, ∀ f : DiracEigenSpace μ hΩ, f.val t = cliffordInner g f :=
+  FunctionSubspace.exists_reproducing isCliffordInner cliffordInner_comm t (exists_norm_val_le t ht)
 
 end DiracEigenSpace
 
@@ -1017,25 +946,25 @@ theorem IsDiracEigenGaussL2.add {μ : ℝ} {f g : EuclideanPoint n → Euclidean
 theorem IsDiracEigenGaussL2.mul_const {μ : ℝ} {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
     (hf : IsDiracEigenGaussL2 μ f) (c : EuclideanCliffordAlgebra n) :
     IsDiracEigenGaussL2 μ (fun x => f x * c) := by
-  have hcoord : (fun y => 𝔈 n (f y * c)) = fun y => ckMulRightCoord c (𝔈 n (f y)) :=
-    funext fun y => (ckMulRightCoord_apply c (f y)).symm
-  refine ⟨by rw [hcoord]; exact (ckMulRightCoord c).contDiff.comp hf.1, fun x => ?_, ?_⟩
+  have hcoord : (fun y => 𝔈 n (f y * c)) = fun y => cliffordCoordMulRight c (𝔈 n (f y)) :=
+    funext fun y => (cliffordCoordMulRight_apply c (f y)).symm
+  refine ⟨by rw [hcoord]; exact (cliffordCoordMulRight c).contDiff.comp hf.1, fun x => ?_, ?_⟩
   · rw [smoothDirac_mul_const_apply (hf.1.differentiable one_ne_zero x), hf.2.1 x,
       smul_mul_assoc]
   · obtain ⟨L, hL⟩ : ∃ L : ℝ, ∀ a : EuclideanCliffordAlgebra n,
         ‖CliffordSelf.ofCl (a * c)‖ ≤ L * ‖CliffordSelf.ofCl a‖ := by
       set T : CliffordSelf n →L[ℝ] CliffordSelf n :=
         (cliffordSelfCoordEquiv n : EuclideanCliffordCoordinates n →L[ℝ] CliffordSelf n) ∘L
-          ckMulRightCoord c ∘L
+          cliffordCoordMulRight c ∘L
           ((cliffordSelfCoordEquiv n).symm : CliffordSelf n →L[ℝ] EuclideanCliffordCoordinates n)
       refine ⟨‖T‖, fun a => ?_⟩
       have := T.le_opNorm (CliffordSelf.ofCl a)
       convert this using 2
-      simp [T, ofCl_eq_cliffordSelfCoordEquiv, ckMulRightCoord_apply]
+      simp [T, ofCl_eq_cliffordSelfCoordEquiv, cliffordCoordMulRight_apply]
     have hc : Continuous (fun x => CliffordSelf.ofCl (f x * c)) := by
-      simp_rw [ofCl_eq_cliffordSelfCoordEquiv, ← ckMulRightCoord_apply]
+      simp_rw [ofCl_eq_cliffordSelfCoordEquiv, ← cliffordCoordMulRight_apply]
       exact (cliffordSelfCoordEquiv n).continuous.comp
-        ((ckMulRightCoord c).continuous.comp hf.1.continuous)
+        ((cliffordCoordMulRight c).continuous.comp hf.1.continuous)
     refine Integrable.mono' (hf.2.2.const_mul (L ^ 2))
       ((((contDiff_euclideanNormSq (k := (⊤ : ℕ∞))).continuous.div_const 2).neg.rexp.mul
         (hc.norm.pow 2)).aestronglyMeasurable) (Filter.Eventually.of_forall fun x => ?_)
@@ -1304,36 +1233,25 @@ def diracEigenGaussSubmodule (n : ℕ) (μ : ℝ) :
     rw [e]
     exact IsDiracEigenGaussL2.mul_const hf _
 
-/-- **`WL₂(ℝ^m, e^{−r²/2})`** as a type. -/
-def DiracEigenGaussSpace (n : ℕ) (μ : ℝ) : Type :=
-  diracEigenGaussSubmodule n μ
+instance (n : ℕ) (μ : ℝ) : IsMulConstClosed (diracEigenGaussSubmodule n μ) :=
+  ⟨fun _ hf a => IsDiracEigenGaussL2.mul_const hf a⟩
+
+/-- **`WL₂(ℝ^m, e^{−r²/2})`** as a type, a left `ℝ_m`-module through `a · f = f ā`
+(`FunctionSubspace.val_cliffordSmul`). -/
+abbrev DiracEigenGaussSpace (n : ℕ) (μ : ℝ) : Type :=
+  FunctionSubspace (diracEigenGaussSubmodule n μ)
 
 namespace DiracEigenGaussSpace
 
 variable {μ : ℝ}
 
-instance : AddCommGroup (DiracEigenGaussSpace n μ) :=
-  inferInstanceAs (AddCommGroup (diracEigenGaussSubmodule n μ))
-
-instance : Module ℝ (DiracEigenGaussSpace n μ) :=
-  inferInstanceAs (Module ℝ (diracEigenGaussSubmodule n μ))
-
-/-- The function of an element. -/
-def val (f : DiracEigenGaussSpace n μ) : EuclideanPoint n → EuclideanCliffordAlgebra n :=
-  Subtype.val (show diracEigenGaussSubmodule n μ from f)
-
 theorem val_mem (f : DiracEigenGaussSpace n μ) : IsDiracEigenGaussL2 μ f.val :=
-  (show diracEigenGaussSubmodule n μ from f).2
+  FunctionSubspace.val_mem f
 
-theorem val_injective : Function.Injective (val : DiracEigenGaussSpace n μ → _) :=
-  fun f g h => Subtype.val_injective (a₁ := (show diracEigenGaussSubmodule n μ from f))
-    (a₂ := (show diracEigenGaussSubmodule n μ from g)) h
-
-theorem val_add (f g : DiracEigenGaussSpace n μ) : (f + g).val = fun x => f.val x + g.val x :=
-  rfl
-
-theorem val_sub (f g : DiracEigenGaussSpace n μ) : (f - g).val = fun x => f.val x - g.val x :=
-  rfl
+@[deprecated (since := "2026-11-18")] alias val_injective := FunctionSubspace.val_injective
+@[deprecated (since := "2026-11-18")] alias val_add := FunctionSubspace.val_add
+@[deprecated (since := "2026-11-18")] alias val_sub := FunctionSubspace.val_sub
+@[deprecated (since := "2026-11-18")] alias val_cliffordSmul := FunctionSubspace.val_cliffordSmul
 
 theorem val_smul (r : ℝ) (f : DiracEigenGaussSpace n μ) :
     (r • f).val = fun x => f.val x * algebraMap ℝ (EuclideanCliffordAlgebra n) r :=
@@ -1344,38 +1262,11 @@ theorem val_smul (r : ℝ) (f : DiracEigenGaussSpace n μ) :
 /-- The element of a function of `WL₂(ℝ^m, e^{−r²/2})`. -/
 def mk (f : EuclideanPoint n → EuclideanCliffordAlgebra n) (hf : IsDiracEigenGaussL2 μ f) :
     DiracEigenGaussSpace n μ :=
-  show diracEigenGaussSubmodule n μ from ⟨f, hf⟩
+  FunctionSubspace.mk f hf
 
 theorem val_mk (f : EuclideanPoint n → EuclideanCliffordAlgebra n)
     (hf : IsDiracEigenGaussL2 μ f) : (mk f hf).val = f :=
   rfl
-
-/-- The left `ℝ_m`-action `a · f = f ā`. -/
-instance : SMul (EuclideanCliffordAlgebra n) (DiracEigenGaussSpace n μ) :=
-  ⟨fun a f => mk (fun x => f.val x * cliffordConj a) (f.val_mem.mul_const _)⟩
-
-theorem val_cliffordSmul (a : EuclideanCliffordAlgebra n) (f : DiracEigenGaussSpace n μ) :
-    (a • f).val = fun x => f.val x * cliffordConj a :=
-  rfl
-
-instance : Module (EuclideanCliffordAlgebra n) (DiracEigenGaussSpace n μ) where
-  one_smul f := val_injective (by rw [val_cliffordSmul, cliffordConj_one]; simp)
-  mul_smul a b f := val_injective (by
-    simp only [val_cliffordSmul, cliffordConj_mul, mul_assoc])
-  smul_zero a := val_injective (by
-    rw [val_cliffordSmul]; funext x; exact zero_mul _)
-  smul_add a f g := val_injective (by
-    simp only [val_cliffordSmul, val_add, add_mul])
-  add_smul a b f := val_injective (by
-    simp only [val_cliffordSmul, val_add, map_add, mul_add])
-  zero_smul f := val_injective (by
-    simp only [val_cliffordSmul, map_zero, mul_zero]; rfl)
-
-instance : IsScalarTower ℝ (EuclideanCliffordAlgebra n) (DiracEigenGaussSpace n μ) where
-  smul_assoc r a f := val_injective (by
-    simp only [val_cliffordSmul, val_smul, map_smul]
-    funext x
-    rw [mul_assoc, Algebra.smul_def, Algebra.commutes])
 
 /-- `∫ e^{−r²/2} (f, g)₀`, a real inner product (`n ≥ 1`). -/
 instance instCore [hn : Fact (1 ≤ n)] : InnerProductSpace.Core ℝ (DiracEigenGaussSpace n μ) where
@@ -1409,19 +1300,13 @@ instance instCore [hn : Fact (1 ≤ n)] : InnerProductSpace.Core ℝ (DiracEigen
           (CliffordSelf.ofCl (f.val x))) = 0 := h
       simp only [real_inner_self_eq_norm_sq] at h2
       rw [diracEigenGaussNorm, h2, Real.sqrt_zero]
-    refine val_injective (funext fun x => ?_)
+    refine FunctionSubspace.val_injective (funext fun x => ?_)
     obtain ⟨C, hC⟩ := norm_le_diracEigenGaussNorm hn.out μ x
     have := hC f.val f.val_mem
     rw [h1, mul_zero] at this
     exact norm_le_zero_iff.1 this
 
 variable [Fact (1 ≤ n)]
-
-instance : NormedAddCommGroup (DiracEigenGaussSpace n μ) :=
-  InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℝ)
-
-instance : InnerProductSpace ℝ (DiracEigenGaussSpace n μ) :=
-  InnerProductSpace.ofCore _
 
 theorem inner_eq (f g : DiracEigenGaussSpace n μ) : inner ℝ f g =
     ∫ x, Real.exp (-(euclideanNormSq x / 2)) *
@@ -1440,10 +1325,10 @@ instance : CompleteSpace (DiracEigenGaussSpace n μ) := by
       obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.1 hu ε hε
       refine ⟨N, fun r hr s hs => ?_⟩
       have := hN r hr s hs
-      rwa [dist_eq_norm, norm_eq, val_sub] at this
+      rwa [dist_eq_norm, norm_eq, FunctionSubspace.val_sub] at this
   refine ⟨mk f hf, tendsto_iff_norm_sub_tendsto_zero.2 ?_⟩
   refine hlim.congr fun i => ?_
-  rw [norm_sub_rev, norm_eq, val_sub]
+  rw [norm_sub_rev, norm_eq, FunctionSubspace.val_sub]
   rfl
 
 /-- **`(f, g)`**, `ℝ_m`-valued, left-linear for `a · f = f ā`. -/
@@ -1483,7 +1368,7 @@ theorem isCliffordInner : IsCliffordInner (cliffordInner (n := n) (μ := μ)) wh
       beta_reduce
       rw [map_smul]
       congr 1
-      rw [val_cliffordSmul]
+      rw [FunctionSubspace.val_cliffordSmul]
       show CliffordSelf.ofCl (cliffordConj (f.val x * cliffordConj a) *
         cliffordConj (cliffordConj (g.val x))) =
         CliffordSelf.ofCl (a * (cliffordConj (f.val x) * cliffordConj (cliffordConj (g.val x))))
@@ -1512,53 +1397,28 @@ theorem cliffordInner_comm (f g : DiracEigenGaussSpace n μ) :
       (cliffordConj (cliffordConj (f.val x) * cliffordConj (cliffordConj (g.val x))))
   rw [cliffordConj_mul, cliffordConj_cliffordConj, cliffordConj_cliffordConj]
 
+/-- **[BSVA, Theorem 2.1]**: `|f(t)|₀ ≤ C ‖f‖`. -/
+theorem exists_norm_val_le (t : EuclideanPoint n) :
+    ∃ C, ∀ f : DiracEigenGaussSpace n μ, ‖CliffordSelf.ofCl (f.val t)‖ ≤ C * ‖f‖ := by
+  obtain ⟨C, hC⟩ := norm_le_diracEigenGaussNorm (Fact.out : 1 ≤ n) μ t
+  exact ⟨C, fun f => by rw [norm_eq]; exact hC f.val f.val_mem⟩
+
 /-- Evaluation at `t`, bounded by [BSVA, Theorem 2.1]. -/
 def evalCLM (t : EuclideanPoint n) : DiracEigenGaussSpace n μ →L[ℝ] CliffordSelf n :=
-  LinearMap.mkContinuousOfExistsBound
-    { toFun := fun f => CliffordSelf.ofCl (f.val t)
-      map_add' := fun f g => by rw [val_add]; rfl
-      map_smul' := fun r f => by
-        rw [val_smul, RingHom.id_apply]
-        show CliffordSelf.ofCl (f.val t * algebraMap ℝ _ r) = CliffordSelf.ofCl (r • f.val t)
-        rw [Algebra.smul_def, Algebra.commutes] }
-    (by
-      obtain ⟨C, hC⟩ := norm_le_diracEigenGaussNorm (Fact.out : 1 ≤ n) μ t
-      exact ⟨C, fun f => by
-        rw [norm_eq]
-        exact hC f.val f.val_mem⟩)
+  FunctionSubspace.evalCLM t (exists_norm_val_le t)
 
-/-- `f ↦ \overline{f(t)}`, left `ℝ_m`-linear for `a · f = f ā`. -/
-def evalConj (t : EuclideanPoint n) :
-    DiracEigenGaussSpace n μ →ₗ[EuclideanCliffordAlgebra n] EuclideanCliffordAlgebra n where
-  toFun f := cliffordConj (f.val t)
-  map_add' f g := by rw [val_add]; exact map_add _ _ _
-  map_smul' a f := by
-    rw [val_cliffordSmul, RingHom.id_apply, smul_eq_mul]
-    show cliffordConj (f.val t * cliffordConj a) = a * cliffordConj (f.val t)
-    rw [cliffordConj_mul, cliffordConj_cliffordConj]
+@[deprecated (since := "2026-11-18")] alias evalConj := FunctionSubspace.evalConj
 
 theorem continuous_traceFunctional_evalConj (t : EuclideanPoint n) :
-    Continuous (traceFunctional ∅ (evalConj (n := n) (μ := μ) t)) := by
-  have h : (traceFunctional ∅ (evalConj (n := n) (μ := μ) t) :
-      DiracEigenGaussSpace n μ → ℝ) = fun f => cliffordSelfTrace (cliffordSelfConj n
-        (evalCLM (n := n) (μ := μ) t f)) :=
-    funext fun f => by
-      rw [traceFunctional_apply, euclideanCliffordMonomial_empty, one_mul]
-      rfl
-  rw [h]
-  exact cliffordSelfTrace.continuous.comp ((cliffordSelfConj n).continuous.comp
-    (evalCLM (n := n) (μ := μ) t).continuous)
+    Continuous (traceFunctional ∅
+      (FunctionSubspace.evalConj (S := diracEigenGaussSubmodule n μ) t)) :=
+  FunctionSubspace.continuous_traceFunctional_evalConj t (exists_norm_val_le t)
 
 /-- The representer of evaluation at `t`: some `g_t` with `f(t) = (g_t, f)`. -/
 theorem exists_reproducing (t : EuclideanPoint n) :
     ∃ g : DiracEigenGaussSpace n μ, ∀ f : DiracEigenGaussSpace n μ,
-      f.val t = cliffordInner g f := by
-  obtain ⟨g, hg⟩ := exists_eq_cliffordInner (isCliffordInner (n := n) (μ := μ))
-    (evalConj t) (continuous_traceFunctional_evalConj t)
-  refine ⟨g, fun f => ?_⟩
-  have h := hg f
-  rw [cliffordInner_comm f g, ← h]
-  exact (cliffordConj_cliffordConj _).symm
+      f.val t = cliffordInner g f :=
+  FunctionSubspace.exists_reproducing isCliffordInner cliffordInner_comm t (exists_norm_val_le t)
 
 end DiracEigenGaussSpace
 

@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.SphericalTransformIntegral
-public import ClassicalAnalysis.NewtonianPotential
+public import ClassicalAnalysis.PotentialTheory.NewtonianPotential
 
 /-!
 # The harmonic potential of the spherical kernel, and the normal convergence of its expansions
@@ -83,18 +83,13 @@ the source's `||u| y − ū/|u||^{1−m}` in `ℝⁿ`, `n = m + 1`, with `|z|^{2
 def sphericalPotential (n : ℕ) (y u : EuclideanPoint n) : ℝ :=
   euclideanNormSq (euclideanNorm u • y - (euclideanNorm u)⁻¹ • u) ^ ((2 - (n : ℝ)) / 2)
 
-/-- `|u| ≠ 0` for `u ≠ 0`. -/
-theorem euclideanNorm_ne_zero_of_ne_zero {u : EuclideanPoint n} (hu : u ≠ 0) :
-    euclideanNorm u ≠ 0 := by
-  intro h
-  have h2 := sq_euclideanNorm u
-  rw [h, zero_pow two_ne_zero] at h2
-  exact euclideanNormSq_ne_zero hu h2.symm
+@[deprecated (since := "2026-11-18")] alias euclideanNorm_ne_zero_of_ne_zero :=
+  euclideanNorm_ne_zero
 
 /-- `|u| y − u/|u| = |u| (y − u/|u|²)` for `u ≠ 0`. -/
 theorem norm_smul_sub_inv_smul_eq {u : EuclideanPoint n} (hu : u ≠ 0) (y : EuclideanPoint n) :
     euclideanNorm u • y - (euclideanNorm u)⁻¹ • u = euclideanNorm u • (y - inversionMap u) := by
-  have hr := euclideanNorm_ne_zero_of_ne_zero hu
+  have hr := euclideanNorm_ne_zero hu
   rw [inversionMap_eq_smul, ← sq_euclideanNorm, smul_sub, smul_smul]
   congr 2
   field_simp
@@ -112,7 +107,7 @@ theorem sphericalPotential_eq {u : EuclideanPoint n} (hu : u ≠ 0) (y : Euclide
 theorem euclideanNormSq_norm_smul_sub {u : EuclideanPoint n} (hu : u ≠ 0) (y : EuclideanPoint n) :
     euclideanNormSq (euclideanNorm u • y - (euclideanNorm u)⁻¹ • u) =
       euclideanNormSq u * euclideanNormSq y - 2 * ∑ i, u i * y i + 1 := by
-  have hr := euclideanNorm_ne_zero_of_ne_zero hu
+  have hr := euclideanNorm_ne_zero hu
   have h2 := sq_euclideanNorm u
   have hexp : ∀ i, (euclideanNorm u * y i - (euclideanNorm u)⁻¹ * u i) ^ 2 =
       euclideanNorm u ^ 2 * y i ^ 2 - 2 * (u i * y i) + ((euclideanNorm u)⁻¹) ^ 2 * u i ^ 2 :=
@@ -148,7 +143,7 @@ theorem harmonicOnNhd_sphericalPotential_left {u : EuclideanPoint n} (hu : u ≠
       ((euclideanSpaceEquiv n) ⁻¹' {y | y ≠ inversionMap u}) := by
   set e := euclideanSpaceEquiv n
   set r := euclideanNorm u
-  have hr : r ≠ 0 := euclideanNorm_ne_zero_of_ne_zero hu
+  have hr : r ≠ 0 := euclideanNorm_ne_zero hu
   set c : EuclideanSpace ℝ (Fin n) := -e.symm (r⁻¹ • u)
   have hc : ∀ z, c + r • z = e.symm (r • e z - r⁻¹ • u) := fun z => by
     simp only [c, map_sub, map_smul, ContinuousLinearEquiv.symm_apply_apply]

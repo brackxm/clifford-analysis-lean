@@ -145,7 +145,7 @@ theorem polyaxialProjection_eq_prod_blockProjection
         induction L' with
         | nil => simp
         | cons j L' ih =>
-            rw [List.map_cons, List.prod_cons, Module.End.mul_apply, ih]
+            rw [List.map_cons, List.prod_cons, mul_apply_eq_comp, ih]
             split_ifs with h1 h2 h2
             · rw [blockProjection_piece hdisj hne j (k j) hQ]
               simp [h2 j List.mem_cons_self]

@@ -524,10 +524,10 @@ theorem eqOn_planeWaveIntegral_cpow_planeWaveConst (hn : 2 ≤ n)
       PlaneWaveRepS n k M (axialDomain n generalizedPowerDomain ∩ {p | 0 < p.1}) 1 α := by
   refine planeWaveRep_of_gt_neg_one hn hM isOpen_generalizedPowerDomain_inter_pos inter_subset_left
     (fun p hp => ne_of_gt hp.2) 1 (fun β hβ => ⟨fun p hp => ?_, fun p hp => ?_⟩) α
-  · rw [eqOn_planeWaveIntegral_cpow_generalizedPower_of_gt_neg_one hn hβ hM hp,
+  · rw [eqOn_planeWaveIntegral_cpow_generalizedPower hn hβ hM hp,
       funkHeckeCoefficient_re_cpow_eq_planeWaveConstRe hn k hβ,
       funkHeckeCoefficient_im_cpow_eq_planeWaveConstIm hn (k + 1) hβ, one_mul]
-  · rw [eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_gt_neg_one hn hβ hM hp,
+  · rw [eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower hn hβ hM hp,
       funkHeckeCoefficient_re_cpow_eq_planeWaveConstRe hn (k + 1) hβ,
       funkHeckeCoefficient_im_cpow_eq_planeWaveConstIm hn k hβ, one_mul]
 
@@ -540,12 +540,12 @@ theorem eqOn_planeWaveIntegral_cpow_planeWaveConst_neg (hn : 2 ≤ n)
       PlaneWaveRepS n k M (axialDomain n generalizedPowerDomain ∩ {p | p.1 < 0}) (-1) α := by
   refine planeWaveRep_of_gt_neg_one hn hM isOpen_generalizedPowerDomain_inter_neg inter_subset_left
     (fun p hp => ne_of_lt hp.2) (-1) (fun β hβ => ⟨fun p hp => ?_, fun p hp => ?_⟩) α
-  · rw [eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_gt_neg_one hn hβ hM hp,
+  · rw [eqOn_planeWaveIntegral_cpow_generalizedPower_neg hn hβ hM hp,
       funkHeckeCoefficient_re_cpow_eq_planeWaveConstRe hn k hβ,
       funkHeckeCoefficient_im_cpow_eq_planeWaveConstIm hn (k + 1) hβ]
     dsimp only
     module
-  · rw [eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_gt_neg_one hn hβ hM hp,
+  · rw [eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg hn hβ hM hp,
       funkHeckeCoefficient_re_cpow_eq_planeWaveConstRe hn (k + 1) hβ,
       funkHeckeCoefficient_im_cpow_eq_planeWaveConstIm hn k hβ]
     dsimp only

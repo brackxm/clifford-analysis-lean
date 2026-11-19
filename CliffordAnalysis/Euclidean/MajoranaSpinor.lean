@@ -8,7 +8,7 @@ module
 public import ClassicalAnalysis.Algebra.MatrixSkolemNoether
 public import CliffordAnalysis.Euclidean.WeylSpinor
 public import CliffordAnalysis.Euclidean.Periodicity
-public import CliffordAnalysis.Algebra.RealQuaternionicStructure
+public import ClassicalAnalysis.Algebra.RealQuaternionicStructure
 
 /-!
 # Majorana spinors
@@ -46,7 +46,8 @@ then `S⁺` carries no real or quaternionic structure commuting with the even pa
 (`not_exists_weylSpinor_structure`) [DSS92, I.4.5.2, (iii)]: composed with a structure of `S_{2m}`
 it would be a nonzero intertwiner `S⁺ → S⁻` of the even part.
 
-Through the general theory of `Algebra/RealQuaternionicStructure.lean` [DSS92, I.4.1]: the Majorana
+Through the general theory of `ClassicalAnalysis/Algebra/RealQuaternionicStructure.lean` [DSS92,
+I.4.1]: the Majorana
 spinors `Re S_{2m} = {Jv = v}` are a real form of `S_{2m}`, of real dimension `2^m`
 (`finrank_majoranaSpinor`), stable under `Cl_{0,2m}` (`cliffordComplexGenHom_mulVec_mem_majoranaSpinor`);
 a quaternionic structure makes `S_{2m}` a vector space over `ℍ`, so `m ≥ 1`
@@ -487,5 +488,76 @@ theorem ne_zero_of_isSpinorQuaternionicStructure {J : (Fin (2 ^ m) → ℂ) → 
   rw [Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at h
   rintro rfl
   simp at h
+
+/-! ### The names of `Algebra/RealQuaternionicStructure.lean` before 0.3.0
+
+The module moved to the Clifford-free `ClassicalAnalysis/Algebra/RealQuaternionicStructure.lean`,
+namespace `ClassicalAnalysis`. -/
+
+@[deprecated (since := "2026-11-18")] alias ConjSpace := ClassicalAnalysis.ConjSpace
+@[deprecated (since := "2026-11-18")] alias ConjSpace.smul_star :=
+  ClassicalAnalysis.ConjSpace.smul_star
+@[deprecated (since := "2026-11-18")] alias ConjSpace.star := ClassicalAnalysis.ConjSpace.star
+@[deprecated (since := "2026-11-18")] alias I_smul_mem_imagPart_iff :=
+  ClassicalAnalysis.I_smul_mem_imagPart_iff
+@[deprecated (since := "2026-11-18")] alias IsAntilinear := ClassicalAnalysis.IsAntilinear
+@[deprecated (since := "2026-11-18")] alias IsAntilinear.imagPart :=
+  ClassicalAnalysis.IsAntilinear.imagPart
+@[deprecated (since := "2026-11-18")] alias IsAntilinear.map_neg :=
+  ClassicalAnalysis.IsAntilinear.map_neg
+@[deprecated (since := "2026-11-18")] alias IsAntilinear.map_real_smul :=
+  ClassicalAnalysis.IsAntilinear.map_real_smul
+@[deprecated (since := "2026-11-18")] alias IsAntilinear.map_zero :=
+  ClassicalAnalysis.IsAntilinear.map_zero
+@[deprecated (since := "2026-11-18")] alias IsAntilinear.realPart :=
+  ClassicalAnalysis.IsAntilinear.realPart
+@[deprecated (since := "2026-11-18")] alias IsAntilinear.toRealLinear :=
+  ClassicalAnalysis.IsAntilinear.toRealLinear
+@[deprecated (since := "2026-11-18")] alias IsAntilinear.toRealLinear_apply :=
+  ClassicalAnalysis.IsAntilinear.toRealLinear_apply
+@[deprecated (since := "2026-11-18")] alias IsQuaternionicStructure :=
+  ClassicalAnalysis.IsQuaternionicStructure
+@[deprecated (since := "2026-11-18")] alias IsRealStructure := ClassicalAnalysis.IsRealStructure
+@[deprecated (since := "2026-11-18")] alias bijective_realPartComplexify :=
+  ClassicalAnalysis.bijective_realPartComplexify
+@[deprecated (since := "2026-11-18")] alias bijective_realifyComplexify :=
+  ClassicalAnalysis.bijective_realifyComplexify
+@[deprecated (since := "2026-11-18")] alias complexIOperator := ClassicalAnalysis.complexIOperator
+@[deprecated (since := "2026-11-18")] alias complexTensorEquivProd :=
+  ClassicalAnalysis.complexTensorEquivProd
+@[deprecated (since := "2026-11-18")] alias eq_zero_of_conj_intertwining :=
+  ClassicalAnalysis.eq_zero_of_conj_intertwining
+@[deprecated (since := "2026-11-18")] alias even_finrank_of_isQuaternionicStructure :=
+  ClassicalAnalysis.even_finrank_of_isQuaternionicStructure
+@[deprecated (since := "2026-11-18")] alias exists_eq_smul_one_of_commute_irreducible :=
+  ClassicalAnalysis.exists_eq_smul_one_of_commute_irreducible
+@[deprecated (since := "2026-11-18")] alias exists_realEquiv_conj_intertwining :=
+  ClassicalAnalysis.exists_realEquiv_conj_intertwining
+@[deprecated (since := "2026-11-18")] alias finrank_realPart := ClassicalAnalysis.finrank_realPart
+@[deprecated (since := "2026-11-18")] alias isCompl_realPart_imagPart :=
+  ClassicalAnalysis.isCompl_realPart_imagPart
+@[deprecated (since := "2026-11-18")] alias isRealStructure_star :=
+  ClassicalAnalysis.isRealStructure_star
+@[deprecated (since := "2026-11-18")] alias mem_imagPart := ClassicalAnalysis.mem_imagPart
+@[deprecated (since := "2026-11-18")] alias mem_realPart := ClassicalAnalysis.mem_realPart
+@[deprecated (since := "2026-11-18")] alias quaternionicBasis := ClassicalAnalysis.quaternionicBasis
+@[deprecated (since := "2026-11-18")] alias quaternionicHom := ClassicalAnalysis.quaternionicHom
+@[deprecated (since := "2026-11-18")] alias realPartComplexify :=
+  ClassicalAnalysis.realPartComplexify
+@[deprecated (since := "2026-11-18")] alias realPartComplexifyEquiv :=
+  ClassicalAnalysis.realPartComplexifyEquiv
+@[deprecated (since := "2026-11-18")] alias realPartComplexify_tmul :=
+  ClassicalAnalysis.realPartComplexify_tmul
+@[deprecated (since := "2026-11-18")] alias realPartEquivImagPart :=
+  ClassicalAnalysis.realPartEquivImagPart
+@[deprecated (since := "2026-11-18")] alias realifyComplexify := ClassicalAnalysis.realifyComplexify
+@[deprecated (since := "2026-11-18")] alias realifyComplexifyEquiv :=
+  ClassicalAnalysis.realifyComplexifyEquiv
+@[deprecated (since := "2026-11-18")] alias realifyComplexifyInv :=
+  ClassicalAnalysis.realifyComplexifyInv
+@[deprecated (since := "2026-11-18")] alias realifyComplexifyInv_add :=
+  ClassicalAnalysis.realifyComplexifyInv_add
+@[deprecated (since := "2026-11-18")] alias realifyComplexify_tmul :=
+  ClassicalAnalysis.realifyComplexify_tmul
 
 end CliffordAnalysis

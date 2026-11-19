@@ -92,8 +92,8 @@ theorem hasSum_taylorPoly_slice {f : (Fin m → ℂ) → ℂ} {p : FormalMultili
   have hc := hd.hasFPowerSeriesOnBall (R := Rn) (by rw [← NNReal.coe_pos]; exact hR)
   rw [hc.hasFPowerSeriesAt.eq_formalMultilinearSeries (hasFPowerSeriesAt_slice hp z)] at hc
   have hs := hc.hasSum (y := ζ) (by
-    rw [Metric.mem_eball, edist_zero_right, enorm_eq_nnnorm]
-    exact_mod_cast (show ‖ζ‖₊ < Rn by rw [← NNReal.coe_lt_coe, coe_nnnorm]; exact hζ))
+    rw [Metric.mem_eball, edist_zero_right, eNorm_eq_nnNorm]
+    exact_mod_cast (show ‖ζ‖₊ < Rn by rw [← NNReal.coe_lt_coe, coe_nnNorm]; exact hζ))
   simp only [zero_add, compContinuousLinearMap_complexLineMap_apply] at hs
   exact hs
 

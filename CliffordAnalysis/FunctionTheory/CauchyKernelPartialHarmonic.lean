@@ -18,15 +18,15 @@ degree `k + 1` with values in `span{e₀, …, e_m}` and
 
 In this library's model, `ℝⁿ` with `Cl_{0,n}`, `n = m + 1 ≥ 3`, the kernel is
 `E(x) = x/|x|ⁿ = −(n − 2)⁻¹ D |x|^{2−n}`, the Dirac operator `D = ∑ⱼ eⱼ ∂ⱼ`, and the derivatives
-are `∂ᵢ E = ∂_{i₀} ⋯ ∂_{i_{k−1}} E` (`smoothPartialIter`, the `cauchyKernelPartial` of
+are `∂ᵢ E = ∂_{i₀} ⋯ ∂_{i_{k−1}} E` (`smoothPartialWord` of the word `i`, the `cauchyKernelPartial` of
 `FunctionTheory/OuterBasis.lean`). With `|x|^{−b}` for `(∑ xⱼ²)^{−b/2}`:
 
-* `scalarPartialIter_radialPower` — **`∂ᵢ |x|^{2−n} = Hᵢ(x)/|x|^{n+2k−2}`** off the origin, `Hᵢ`
+* `smoothScalarPartialWord_radialPower` — **`∂ᵢ |x|^{2−n} = Hᵢ(x)/|x|^{n+2k−2}`** off the origin, `Hᵢ`
   (`cauchyKernelHarmonicPoly`) real, homogeneous of degree `k` and harmonic
   (`isHomogeneous_cauchyKernelHarmonicPoly`, `scalarLaplacian_cauchyKernelHarmonicPoly`).
-* `smoothPartialIter_cauchyKernel_eq_dirac` — **`∂ᵢ E = −(n − 2)⁻¹ D gᵢ`**,
+* `smoothPartialWord_cauchyKernel_eq_dirac` — **`∂ᵢ E = −(n − 2)⁻¹ D gᵢ`**,
   `gᵢ = Hᵢ/|x|^{n+2k−2}`.
-* `smoothPartialIter_cauchyKernel` — **`∂ᵢ E = H_{k+1}/|x|^{n+2k} = ∑ⱼ Hᵢⱼ(x)/|x|^{n+2k} eⱼ`**, the
+* `smoothPartialWord_cauchyKernel` — **`∂ᵢ E = H_{k+1}/|x|^{n+2k} = ∑ⱼ Hᵢⱼ(x)/|x|^{n+2k} eⱼ`**, the
   `Hᵢⱼ` (`cauchyKernelOuterPoly`) real, homogeneous of degree `k + 1` and harmonic, so `H_{k+1}`
   takes values in `span{e₁, …, eₙ}`.
 * `euclideanNormSq_smul_smoothDirac_cauchyKernelOuterFn`,
@@ -52,7 +52,7 @@ The section on 11.5.3 (ii):
 Everything is a polynomial identity. One derivative of `P |x|^{−b}` is `T_b^i P |x|^{−(b+2)}`,
 `T_b^i P = |x|² ∂ᵢ P − b xᵢ P` (`radialPartialStep`, `hasDerivAt_radialFn_update`), so the
 `k`-th derivatives of `|x|^{2−n}` and of the coordinates `xⱼ |x|^{−n}` of `E` are iterated steps
-(`radialPartialIter`). For `P` homogeneous of degree `d` and `b = n + 2d − 2`,
+(`radialPartialWord`). For `P` homogeneous of degree `d` and `b = n + 2d − 2`,
 `Δ(T_b^i P) = (2n + 4(d − 1) − 2b) ∂ᵢ P + |x|² ∂ᵢ ΔP − b xᵢ ΔP` (Euler's identity), which vanishes
 with `ΔP`: this is the source's `Δ(H/|x|^{m+2k−1}) = ΔH/|x|^{m+2k−1}`, here without the harmonicity
 of `g`. The steps commute, `T_{b+2}^i T_b^j = T_{b+2}^j T_b^i` (`radialPartialStep_comm`), so
@@ -84,27 +84,16 @@ namespace CliffordAnalysis
 
 variable {n : ℕ}
 
-/-- `|x|² = ∑ⱼ xⱼ²` as a polynomial. -/
-def normSqPoly (n : ℕ) : MvPolynomial (Fin n) ℝ := ∑ j, X j ^ 2
-
 /-- One step of the derivatives of `P(x)/|x|^b`:
 `∂ᵢ (P |x|^{−b}) = (|x|² ∂ᵢ P − b xᵢ P) |x|^{−(b+2)}`. -/
 def radialPartialStep (b : ℝ) (i : Fin n) (P : MvPolynomial (Fin n) ℝ) : MvPolynomial (Fin n) ℝ :=
-  normSqPoly n * pderiv i P - C b * X i * P
+  scalarRadiusSq n * pderiv i P - C b * X i * P
 
-/-- `∂ᵢ |x|² = 2 xᵢ`. -/
-theorem pderiv_normSqPoly (i : Fin n) : pderiv i (normSqPoly n) = 2 * X i := by
-  classical
-  simp only [normSqPoly, map_sum, Derivation.leibniz_pow, pderiv_X, Pi.single_apply]
-  simp [Finset.sum_ite_eq', mul_comm]
-
-/-- The polynomial `|x|²` evaluates to `euclideanNormSq`. -/
-theorem eval_normSqPoly (x : EuclideanPoint n) : eval x (normSqPoly n) = euclideanNormSq x := by
-  simp [normSqPoly, euclideanNormSq]
-
-/-- `|x|²` is homogeneous of degree `2`. -/
-theorem isHomogeneous_normSqPoly : (normSqPoly n).IsHomogeneous 2 :=
-  IsHomogeneous.sum _ _ _ fun _ _ => isHomogeneous_X_pow _ _
+@[deprecated (since := "2026-11-18")] alias normSqPoly := scalarRadiusSq
+@[deprecated (since := "2026-11-18")] alias pderiv_normSqPoly := ClassicalAnalysis.pderiv_polyRadiusSq
+@[deprecated (since := "2026-11-18")] alias eval_normSqPoly := eval_scalarRadiusSq
+@[deprecated (since := "2026-11-18")] alias isHomogeneous_normSqPoly :=
+  ClassicalAnalysis.isHomogeneous_polyRadiusSq
 
 /-- The step is linear over constants. -/
 theorem radialPartialStep_C_mul (b c : ℝ) (i : Fin n) (P : MvPolynomial (Fin n) ℝ) :
@@ -125,7 +114,7 @@ theorem isHomogeneous_radialPartialStep {P : MvPolynomial (Fin n) ℝ} {d : ℕ}
   · rw [← totalDegree_zero_iff_isHomogeneous, totalDegree_eq_zero_iff_eq_C] at hP
     rw [hP, pderiv_C, mul_zero]
     exact isHomogeneous_zero _ _ _
-  · have := isHomogeneous_normSqPoly.mul (hP.pderiv (i := i))
+  · have := (ClassicalAnalysis.isHomogeneous_polyRadiusSq (𝕜 := ℝ)).mul (hP.pderiv (i := i))
     rwa [show 2 + (d + 1 - 1) = d + 1 + 1 by omega] at this
 
 /-- Two steps commute: the polynomials of `∂ᵢ ∂ⱼ (P |x|^{−b})` and `∂ⱼ ∂ᵢ (P |x|^{−b})` agree. -/
@@ -133,7 +122,7 @@ theorem radialPartialStep_comm (b : ℝ) (i j : Fin n) (P : MvPolynomial (Fin n)
     radialPartialStep (b + 2) i (radialPartialStep b j P) =
       radialPartialStep (b + 2) j (radialPartialStep b i P) := by
   classical
-  simp only [radialPartialStep, map_sub, Derivation.leibniz, pderiv_normSqPoly, pderiv_C, pderiv_X,
+  simp only [radialPartialStep, map_sub, Derivation.leibniz, ClassicalAnalysis.pderiv_polyRadiusSq, pderiv_C, pderiv_X,
     smul_eq_mul, mvPolynomial_pderiv_comm i j P, C_add, show (C 2 : MvPolynomial (Fin n) ℝ) = 2 from
       map_ofNat C 2]
   by_cases hij : i = j
@@ -142,11 +131,11 @@ theorem radialPartialStep_comm (b : ℝ) (i j : Fin n) (P : MvPolynomial (Fin n)
     ring
 
 /-- The Laplacian of `|x|² Q`: `Δ(|x|² Q) = 2n Q + 4 ∑ⱼ xⱼ ∂ⱼ Q + |x|² Δ Q`. -/
-theorem scalarLaplacian_normSqPoly_mul (Q : MvPolynomial (Fin n) ℝ) :
-    scalarLaplacian (normSqPoly n * Q) =
-      C (2 * n : ℝ) * Q + 4 * ∑ j, X j * pderiv j Q + normSqPoly n * scalarLaplacian Q := by
+theorem scalarLaplacian_scalarRadiusSq_mul (Q : MvPolynomial (Fin n) ℝ) :
+    scalarLaplacian (scalarRadiusSq n * Q) =
+      C (2 * n : ℝ) * Q + 4 * ∑ j, X j * pderiv j Q + scalarRadiusSq n * scalarLaplacian Q := by
   classical
-  simp only [scalarLaplacian_apply, Derivation.leibniz, pderiv_normSqPoly, smul_eq_mul, map_add,
+  simp only [scalarLaplacian_apply, Derivation.leibniz, ClassicalAnalysis.pderiv_polyRadiusSq, smul_eq_mul, map_add,
     pderiv_X, Pi.single_eq_same]
   rw [Finset.mul_sum, Finset.mul_sum, show C (2 * n : ℝ) * Q = ∑ _k : Fin n, 2 * Q from ?_,
     ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
@@ -158,6 +147,9 @@ theorem scalarLaplacian_normSqPoly_mul (Q : MvPolynomial (Fin n) ℝ) :
   · rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, map_mul, map_natCast,
       show (C 2 : MvPolynomial (Fin n) ℝ) = 2 from map_ofNat C 2]
     ring
+
+@[deprecated (since := "2026-11-18")]
+alias scalarLaplacian_normSqPoly_mul := scalarLaplacian_scalarRadiusSq_mul
 
 
 /-- **The step keeps harmonic polynomials harmonic** for the exponent `b = n + 2d − 2`: for `P`
@@ -172,7 +164,7 @@ theorem scalarLaplacian_radialPartialStep {P : MvPolynomial (Fin n) ℝ} {d : �
       rw [map_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [mvPolynomial_pderiv_comm j i, mvPolynomial_pderiv_comm j i], hΔ, map_zero]
-  rw [radialPartialStep, map_sub, mul_assoc, C_mul', map_smul, scalarLaplacian_normSqPoly_mul,
+  rw [radialPartialStep, map_sub, mul_assoc, C_mul', map_smul, scalarLaplacian_scalarRadiusSq_mul,
     scalarLaplacian_X_mul, hΔi, hΔ, mul_zero, mul_zero, add_zero, add_zero, smul_eq_C_mul]
   rcases d with _ | e
   · rw [← totalDegree_zero_iff_isHomogeneous, totalDegree_eq_zero_iff_eq_C] at hP
@@ -185,56 +177,69 @@ theorem scalarLaplacian_radialPartialStep {P : MvPolynomial (Fin n) ℝ} {d : �
       show (C 2 : MvPolynomial (Fin n) ℝ) = 2 from map_ofNat C 2]
     ring
 
-/-- The iterated steps, ordered as `smoothPartialIter`: `i 0` is applied last. -/
-def radialPartialIter (b : ℝ) : {k : ℕ} → (Fin k → Fin n) → MvPolynomial (Fin n) ℝ →
+/-- The iterated steps, ordered as `smoothPartialWord (List.ofFn i)`: `i 0` is applied last. -/
+def radialPartialWord (b : ℝ) : {k : ℕ} → (Fin k → Fin n) → MvPolynomial (Fin n) ℝ →
     MvPolynomial (Fin n) ℝ
   | 0, _, P => P
-  | k + 1, i, P => radialPartialStep (b + 2 * k) (i 0) (radialPartialIter b (Fin.tail i) P)
+  | k + 1, i, P => radialPartialStep (b + 2 * k) (i 0) (radialPartialWord b (Fin.tail i) P)
+
+@[deprecated (since := "2026-11-18")] alias radialPartialIter := radialPartialWord
 
 /-- `k` steps raise the degree of a homogeneous polynomial by `k`. -/
-theorem isHomogeneous_radialPartialIter {P : MvPolynomial (Fin n) ℝ} {d : ℕ}
+theorem isHomogeneous_radialPartialWord {P : MvPolynomial (Fin n) ℝ} {d : ℕ}
     (hP : P.IsHomogeneous d) (b : ℝ) :
-    ∀ {k : ℕ} (i : Fin k → Fin n), (radialPartialIter b i P).IsHomogeneous (d + k)
+    ∀ {k : ℕ} (i : Fin k → Fin n), (radialPartialWord b i P).IsHomogeneous (d + k)
   | 0, _ => hP
   | k + 1, i => by
-    have := isHomogeneous_radialPartialStep (isHomogeneous_radialPartialIter hP b (Fin.tail i))
+    have := isHomogeneous_radialPartialStep (isHomogeneous_radialPartialWord hP b (Fin.tail i))
       (b + 2 * k) (i 0)
     rwa [← add_assoc]
 
+@[deprecated (since := "2026-11-18")]
+alias isHomogeneous_radialPartialIter := isHomogeneous_radialPartialWord
+
 /-- **`k` steps keep harmonic polynomials harmonic**, starting from the exponent `n + 2d − 2`. -/
-theorem scalarLaplacian_radialPartialIter {P : MvPolynomial (Fin n) ℝ} {d : ℕ}
+theorem scalarLaplacian_radialPartialWord {P : MvPolynomial (Fin n) ℝ} {d : ℕ}
     (hP : P.IsHomogeneous d) (hΔ : scalarLaplacian P = 0) :
     ∀ {k : ℕ} (i : Fin k → Fin n),
-      scalarLaplacian (radialPartialIter ((n : ℝ) + 2 * d - 2) i P) = 0
+      scalarLaplacian (radialPartialWord ((n : ℝ) + 2 * d - 2) i P) = 0
   | 0, _ => hΔ
   | k + 1, i => by
-    have h := scalarLaplacian_radialPartialStep (isHomogeneous_radialPartialIter hP
-      ((n : ℝ) + 2 * d - 2) (Fin.tail i)) (scalarLaplacian_radialPartialIter hP hΔ (Fin.tail i))
+    have h := scalarLaplacian_radialPartialStep (isHomogeneous_radialPartialWord hP
+      ((n : ℝ) + 2 * d - 2) (Fin.tail i)) (scalarLaplacian_radialPartialWord hP hΔ (Fin.tail i))
       (i 0)
-    rw [radialPartialIter]
+    rw [radialPartialWord]
     convert h using 3
     push_cast
     ring
 
+@[deprecated (since := "2026-11-18")]
+alias scalarLaplacian_radialPartialIter := scalarLaplacian_radialPartialWord
+
 /-- The iterated steps are linear over constants. -/
-theorem radialPartialIter_C_mul (b c : ℝ) (P : MvPolynomial (Fin n) ℝ) :
-    ∀ {k : ℕ} (i : Fin k → Fin n), radialPartialIter b i (C c * P) = C c * radialPartialIter b i P
+theorem radialPartialWord_C_mul (b c : ℝ) (P : MvPolynomial (Fin n) ℝ) :
+    ∀ {k : ℕ} (i : Fin k → Fin n), radialPartialWord b i (C c * P) = C c * radialPartialWord b i P
   | 0, _ => rfl
   | k + 1, i => by
-    rw [radialPartialIter, radialPartialIter_C_mul b c P (Fin.tail i), radialPartialStep_C_mul]
+    rw [radialPartialWord, radialPartialWord_C_mul b c P (Fin.tail i), radialPartialStep_C_mul]
     rfl
 
+@[deprecated (since := "2026-11-18")] alias radialPartialIter_C_mul := radialPartialWord_C_mul
+
 /-- **The steps commute**: `k` steps after a step `j` are the step `j` after the `k` steps. -/
-theorem radialPartialIter_radialPartialStep (b : ℝ) (j : Fin n) (P : MvPolynomial (Fin n) ℝ) :
-    ∀ {k : ℕ} (i : Fin k → Fin n), radialPartialIter (b + 2) i (radialPartialStep b j P) =
-      radialPartialStep (b + 2 * k) j (radialPartialIter b i P)
-  | 0, _ => by simp [radialPartialIter]
+theorem radialPartialWord_radialPartialStep (b : ℝ) (j : Fin n) (P : MvPolynomial (Fin n) ℝ) :
+    ∀ {k : ℕ} (i : Fin k → Fin n), radialPartialWord (b + 2) i (radialPartialStep b j P) =
+      radialPartialStep (b + 2 * k) j (radialPartialWord b i P)
+  | 0, _ => by simp [radialPartialWord]
   | k + 1, i => by
-    rw [radialPartialIter, radialPartialIter_radialPartialStep b j P (Fin.tail i),
-      show b + 2 + 2 * (k : ℝ) = b + 2 * k + 2 by ring, radialPartialStep_comm, radialPartialIter]
+    rw [radialPartialWord, radialPartialWord_radialPartialStep b j P (Fin.tail i),
+      show b + 2 + 2 * (k : ℝ) = b + 2 * k + 2 by ring, radialPartialStep_comm, radialPartialWord]
     congr 1
     push_cast
     ring
+
+@[deprecated (since := "2026-11-18")]
+alias radialPartialIter_radialPartialStep := radialPartialWord_radialPartialStep
 
 /-! ### Functions `P(x) |x|^{−b}` -/
 
@@ -254,15 +259,17 @@ theorem hasDerivAt_radialFn_update (P : MvPolynomial (Fin n) ℝ) (b : ℝ) {x :
   simp only [Function.update_eq_self] at h
   have h' : HasDerivAt (fun t : ℝ => radialFn P b (Function.update x i t)) _ (x i) := h
   refine h'.congr_deriv ?_
-  simp only [radialFn, radialPartialStep, map_sub, map_mul, eval_normSqPoly, eval_C, eval_X]
+  simp only [radialFn, radialPartialStep, map_sub, map_mul, eval_scalarRadiusSq, eval_C, eval_X]
   rw [show -(b + 2) / 2 = -b / 2 - 1 by ring, Real.rpow_sub_one hN]
   field_simp
   ring
 
 /-- The iterated coordinate derivatives `∂_{i₀} ⋯ ∂_{i_{k−1}}` of a real function. -/
-def scalarPartialIter : {k : ℕ} → (Fin k → Fin n) → (EuclideanPoint n → ℝ) → EuclideanPoint n → ℝ
+def smoothScalarPartialWord : {k : ℕ} → (Fin k → Fin n) → (EuclideanPoint n → ℝ) → EuclideanPoint n → ℝ
   | 0, _, f => f
-  | _ + 1, i, f => smoothScalarPartial (i 0) (scalarPartialIter (Fin.tail i) f)
+  | _ + 1, i, f => smoothScalarPartial (i 0) (smoothScalarPartialWord (Fin.tail i) f)
+
+@[deprecated (since := "2026-11-18")] alias scalarPartialIter := smoothScalarPartialWord
 
 /-- The coordinate line through `x` tends to `x`. -/
 theorem tendsto_update_nhds (x : EuclideanPoint n) (i : Fin n) :
@@ -272,61 +279,64 @@ theorem tendsto_update_nhds (x : EuclideanPoint n) (i : Fin n) :
 
 /-- **`∂_{i₀} ⋯ ∂_{i_{k−1}} (P |x|^{−b}) = Hᵢ(x) |x|^{−(b+2k)}`** off the origin, `Hᵢ` the iterated
 steps applied to `P`. -/
-theorem scalarPartialIter_radialFn (P : MvPolynomial (Fin n) ℝ) (b : ℝ) :
+theorem smoothScalarPartialWord_radialFn (P : MvPolynomial (Fin n) ℝ) (b : ℝ) :
     ∀ {k : ℕ} (i : Fin k → Fin n) {x : EuclideanPoint n}, x ≠ 0 →
-      scalarPartialIter i (radialFn P b) x = radialFn (radialPartialIter b i P) (b + 2 * k) x
-  | 0, _, x, _ => by simp [scalarPartialIter, radialPartialIter]
+      smoothScalarPartialWord i (radialFn P b) x = radialFn (radialPartialWord b i P) (b + 2 * k) x
+  | 0, _, x, _ => by simp [smoothScalarPartialWord, radialPartialWord]
   | k + 1, i, x, hx => by
     have hev : (fun t : ℝ =>
-        scalarPartialIter (Fin.tail i) (radialFn P b) (Function.update x (i 0) t))
-        =ᶠ[𝓝 (x (i 0))] fun t => radialFn (radialPartialIter b (Fin.tail i) P) (b + 2 * k)
+        smoothScalarPartialWord (Fin.tail i) (radialFn P b) (Function.update x (i 0) t))
+        =ᶠ[𝓝 (x (i 0))] fun t => radialFn (radialPartialWord b (Fin.tail i) P) (b + 2 * k)
           (Function.update x (i 0) t) := by
       filter_upwards [tendsto_update_nhds x (i 0) (isOpen_compl_singleton.mem_nhds hx)] with t ht
-      exact scalarPartialIter_radialFn P b (Fin.tail i) ht
-    have hd := (hasDerivAt_radialFn_update (radialPartialIter b (Fin.tail i) P) (b + 2 * k) hx
+      exact smoothScalarPartialWord_radialFn P b (Fin.tail i) ht
+    have hd := (hasDerivAt_radialFn_update (radialPartialWord b (Fin.tail i) P) (b + 2 * k) hx
       (i 0)).congr_of_eventuallyEq hev
     show deriv _ _ = _
-    rw [hd.deriv, radialPartialIter]
+    rw [hd.deriv, radialPartialWord]
     congr 1
     push_cast
     ring
+
+@[deprecated (since := "2026-11-18")]
+alias scalarPartialIter_radialFn := smoothScalarPartialWord_radialFn
 
 
 /-! ### The potential `|x|^{2−n}` and the Cauchy kernel -/
 
 /-- `Hᵢ`, the polynomial of `∂_{i₀} ⋯ ∂_{i_{k−1}} |x|^{2−n} = Hᵢ(x)/|x|^{n+2k−2}`. -/
 def cauchyKernelHarmonicPoly (n : ℕ) {k : ℕ} (i : Fin k → Fin n) : MvPolynomial (Fin n) ℝ :=
-  radialPartialIter ((n : ℝ) - 2) i 1
+  radialPartialWord ((n : ℝ) - 2) i 1
 
 /-- The coordinates `Hᵢⱼ` of the vector-valued polynomial `H_{k+1}` of
 `∂_{i₀} ⋯ ∂_{i_{k−1}} E = ∑ⱼ Hᵢⱼ(x)/|x|^{n+2k} eⱼ`. -/
 def cauchyKernelOuterPoly (n : ℕ) {k : ℕ} (i : Fin k → Fin n) (j : Fin n) :
     MvPolynomial (Fin n) ℝ :=
-  radialPartialIter (n : ℝ) i (X j)
+  radialPartialWord (n : ℝ) i (X j)
 
 /-- `Hᵢ` is homogeneous of degree `k`. -/
 theorem isHomogeneous_cauchyKernelHarmonicPoly {k : ℕ} (i : Fin k → Fin n) :
     (cauchyKernelHarmonicPoly n i).IsHomogeneous k := by
-  have := isHomogeneous_radialPartialIter (isHomogeneous_one (Fin n) ℝ) ((n : ℝ) - 2) i
+  have := isHomogeneous_radialPartialWord (isHomogeneous_one (Fin n) ℝ) ((n : ℝ) - 2) i
   rwa [zero_add] at this
 
 /-- **`Hᵢ` is harmonic** [BDS82, 11.4.4, p. 80]: a spherical harmonic of order `k`. -/
 theorem scalarLaplacian_cauchyKernelHarmonicPoly {k : ℕ} (i : Fin k → Fin n) :
     scalarLaplacian (cauchyKernelHarmonicPoly n i) = 0 := by
-  have := scalarLaplacian_radialPartialIter (isHomogeneous_one (Fin n) ℝ)
+  have := scalarLaplacian_radialPartialWord (isHomogeneous_one (Fin n) ℝ)
     (by simp [scalarLaplacian_apply]) i
   simpa [cauchyKernelHarmonicPoly] using this
 
 /-- `Hᵢⱼ` is homogeneous of degree `k + 1`. -/
 theorem isHomogeneous_cauchyKernelOuterPoly {k : ℕ} (i : Fin k → Fin n) (j : Fin n) :
     (cauchyKernelOuterPoly n i j).IsHomogeneous (k + 1) := by
-  have := isHomogeneous_radialPartialIter (isHomogeneous_X ℝ j) (n : ℝ) i
+  have := isHomogeneous_radialPartialWord (isHomogeneous_X ℝ j) (n : ℝ) i
   rwa [add_comm] at this
 
 /-- **`Hᵢⱼ` is harmonic** [BDS82, 11.4.4, p. 80]. -/
 theorem scalarLaplacian_cauchyKernelOuterPoly {k : ℕ} (i : Fin k → Fin n) (j : Fin n) :
     scalarLaplacian (cauchyKernelOuterPoly n i j) = 0 := by
-  have := scalarLaplacian_radialPartialIter (isHomogeneous_X ℝ j)
+  have := scalarLaplacian_radialPartialWord (isHomogeneous_X ℝ j)
     (by
       rw [scalarLaplacian_apply]
       refine Finset.sum_eq_zero fun a _ => ?_
@@ -338,50 +348,55 @@ theorem scalarLaplacian_cauchyKernelOuterPoly {k : ℕ} (i : Fin k → Fin n) (j
 `∂_{i₀} ⋯ ∂_{i_{k−1}} |x|^{2−n} = Hᵢ(x)/|x|^{n+2k−2}` off the origin, `Hᵢ` a real homogeneous
 polynomial of degree `k` (`isHomogeneous_cauchyKernelHarmonicPoly`) and harmonic
 (`scalarLaplacian_cauchyKernelHarmonicPoly`), a spherical harmonic of order `k`. -/
-theorem scalarPartialIter_radialPower {k : ℕ} (i : Fin k → Fin n) {x : EuclideanPoint n}
+theorem smoothScalarPartialWord_radialPower {k : ℕ} (i : Fin k → Fin n) {x : EuclideanPoint n}
     (hx : x ≠ 0) :
-    scalarPartialIter i (fun y => euclideanNormSq y ^ (-((n : ℝ) - 2) / 2)) x =
+    smoothScalarPartialWord i (fun y => euclideanNormSq y ^ (-((n : ℝ) - 2) / 2)) x =
       eval x (cauchyKernelHarmonicPoly n i) * euclideanNormSq x ^ (-((n : ℝ) + 2 * k - 2) / 2) := by
   have h : (fun y : EuclideanPoint n => euclideanNormSq y ^ (-((n : ℝ) - 2) / 2)) =
       radialFn 1 ((n : ℝ) - 2) := by
     funext y; simp [radialFn]
-  rw [h, scalarPartialIter_radialFn _ _ i hx, radialFn, cauchyKernelHarmonicPoly]
+  rw [h, smoothScalarPartialWord_radialFn _ _ i hx, radialFn, cauchyKernelHarmonicPoly]
   congr 2
   ring
+
+@[deprecated (since := "2026-11-18")]
+alias scalarPartialIter_radialPower := smoothScalarPartialWord_radialPower
 
 /-- **The derivatives of the Cauchy kernel** [BDS82, 11.4.4, p. 80]:
 `∂_{i₀} ⋯ ∂_{i_{k−1}} E(x) = H_{k+1}(x)/|x|^{n+2k} = ∑ⱼ Hᵢⱼ(x)/|x|^{n+2k} eⱼ` off the origin,
 `Hᵢⱼ` real homogeneous of degree `k + 1` (`isHomogeneous_cauchyKernelOuterPoly`) and harmonic
 (`scalarLaplacian_cauchyKernelOuterPoly`). -/
-theorem smoothPartialIter_cauchyKernel :
+theorem smoothPartialWord_cauchyKernel :
     ∀ {k : ℕ} (i : Fin k → Fin n) {x : EuclideanPoint n}, x ≠ 0 →
-      smoothPartialIter i (cauchyKernel n) x = ∑ j, (eval x (cauchyKernelOuterPoly n i j) *
+      smoothPartialWord (List.ofFn i) (cauchyKernel n) x = ∑ j, (eval x (cauchyKernelOuterPoly n i j) *
         euclideanNormSq x ^ (-((n : ℝ) + 2 * k) / 2)) •
           CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector j)
   | 0, _, x, _ => by
-    simp [smoothPartialIter, cauchyKernelOuterPoly, radialPartialIter, cauchyKernel,
+    simp [cauchyKernelOuterPoly, radialPartialWord, cauchyKernel,
       cauchyKernelCoeff]
   | k + 1, i, x, hx => by
-    have hev : smoothPartialIter (Fin.tail i) (cauchyKernel n) =ᶠ[𝓝 x] fun y =>
+    have hev : smoothPartialWord (List.ofFn (Fin.tail i)) (cauchyKernel n) =ᶠ[𝓝 x] fun y =>
         ∑ j, radialFn (cauchyKernelOuterPoly n (Fin.tail i) j) ((n : ℝ) + 2 * k) y •
           CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector j) := by
       filter_upwards [isOpen_compl_singleton.mem_nhds hx] with y hy
-      exact smoothPartialIter_cauchyKernel (Fin.tail i) hy
-    show smoothPartial (i 0) _ x = _
-    rw [smoothPartial_congr_of_eventuallyEq (i 0) hev, smoothPartial_sum_smul_apply (i 0) x _ _ _
+      exact smoothPartialWord_cauchyKernel (Fin.tail i) hy
+    rw [smoothPartialWord_ofFn_succ, smoothPartial_congr_of_eventuallyEq (i 0) hev, smoothPartial_sum_smul_apply (i 0) x _ _ _
       fun j => hasDerivAt_radialFn_update _ _ hx (i 0)]
     refine Finset.sum_congr rfl fun j _ => ?_
-    simp only [radialFn, cauchyKernelOuterPoly, radialPartialIter]
+    simp only [radialFn, cauchyKernelOuterPoly, radialPartialWord]
     congr 3
     push_cast
     ring
 
+@[deprecated (since := "2026-11-18")]
+alias smoothPartialIter_cauchyKernel := smoothPartialWord_cauchyKernel
+
 /-- **`W = D g` with `g` the derivative of the potential** [BDS82, 11.4.4, p. 80], `n ≥ 3`:
 `∂_{i₀} ⋯ ∂_{i_{k−1}} E = −(n − 2)⁻¹ D gᵢ = −(n − 2)⁻¹ ∑ⱼ eⱼ ∂ⱼ gᵢ` off the origin, with
-`gᵢ(x) = Hᵢ(x)/|x|^{n+2k−2}` (`scalarPartialIter_radialPower`). -/
-theorem smoothPartialIter_cauchyKernel_eq_dirac (hn : 3 ≤ n) {k : ℕ} (i : Fin k → Fin n)
+`gᵢ(x) = Hᵢ(x)/|x|^{n+2k−2}` (`smoothScalarPartialWord_radialPower`). -/
+theorem smoothPartialWord_cauchyKernel_eq_dirac (hn : 3 ≤ n) {k : ℕ} (i : Fin k → Fin n)
     {x : EuclideanPoint n} (hx : x ≠ 0) :
-    smoothPartialIter i (cauchyKernel n) x = (-((n : ℝ) - 2)⁻¹) • ∑ j,
+    smoothPartialWord (List.ofFn i) (cauchyKernel n) x = (-((n : ℝ) - 2)⁻¹) • ∑ j,
       smoothScalarPartial j (fun y => eval y (cauchyKernelHarmonicPoly n i) *
         euclideanNormSq y ^ (-((n : ℝ) + 2 * k - 2) / 2)) x •
           CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector j) := by
@@ -400,24 +415,27 @@ theorem smoothPartialIter_cauchyKernel_eq_dirac (hn : 3 ≤ n) {k : ℕ} (i : Fi
     intro j
     simp [radialPartialStep]
     ring
-  rw [smoothPartialIter_cauchyKernel i hx, hg, Finset.smul_sum]
+  rw [smoothPartialWord_cauchyKernel i hx, hg, Finset.smul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [smoothScalarPartial, (hasDerivAt_radialFn_update _ _ hx j).deriv, cauchyKernelHarmonicPoly,
-    ← radialPartialIter_radialPartialStep, hstep, radialPartialIter_C_mul, smul_smul,
+    ← radialPartialWord_radialPartialStep, hstep, radialPartialWord_C_mul, smul_smul,
     show (n : ℝ) - 2 + 2 = n by ring]
   congr 1
   simp only [radialFn, map_mul, eval_C, cauchyKernelOuterPoly]
   field_simp
   ring_nf
 
+@[deprecated (since := "2026-11-18")]
+alias smoothPartialIter_cauchyKernel_eq_dirac := smoothPartialWord_cauchyKernel_eq_dirac
+
 /-- **The printed summary of [BDS82, 11.4.4, p. 80] fails**, `n ≥ 3`: with the exponent of
 `W = D̄[H/|x|^{m+2−1}]`, `∂_{i₀} ⋯ ∂_{i_{k−1}} E = −(n − 2)⁻¹ D[Hᵢ/|x|ⁿ]` fails at `k = 2`,
 `i₀ = i₁` the first coordinate and `x` its unit vector, where the coordinates of the two sides along
 that generator differ by `2(n − 2)⁻¹ H(x) = 2(n − 1)`; the exponent is
-`|x|^{m+2k−1} = |x|^{n+2k−2}`, as in `smoothPartialIter_cauchyKernel_eq_dirac`. -/
-theorem exists_smoothPartialIter_cauchyKernel_ne_printed (hn : 3 ≤ n) :
+`|x|^{m+2k−1} = |x|^{n+2k−2}`, as in `smoothPartialWord_cauchyKernel_eq_dirac`. -/
+theorem exists_smoothPartialWord_cauchyKernel_ne_printed (hn : 3 ≤ n) :
     ∃ (i : Fin 2 → Fin n) (x : EuclideanPoint n), x ≠ 0 ∧
-      smoothPartialIter i (cauchyKernel n) x ≠ (-((n : ℝ) - 2)⁻¹) • ∑ j,
+      smoothPartialWord (List.ofFn i) (cauchyKernel n) x ≠ (-((n : ℝ) - 2)⁻¹) • ∑ j,
         smoothScalarPartial j (fun y => eval y (cauchyKernelHarmonicPoly n i) *
           euclideanNormSq y ^ (-(n : ℝ) / 2)) x •
             CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector j) := by
@@ -431,7 +449,7 @@ theorem exists_smoothPartialIter_cauchyKernel_ne_printed (hn : 3 ≤ n) :
   have hn2 : (n : ℝ) - 2 ≠ 0 := by
     have : (3 : ℝ) ≤ n := by exact_mod_cast hn
     linarith
-  rw [smoothPartialIter_cauchyKernel_eq_dirac hn _ hx] at h
+  rw [smoothPartialWord_cauchyKernel_eq_dirac hn _ hx] at h
   have h' := smul_right_injective _ (neg_ne_zero.mpr (inv_ne_zero hn2)) h
   simp only [← map_smul, ← map_sum] at h'
   have h0 := congrFun (ι_euclidean_injective h') i₀
@@ -451,15 +469,19 @@ theorem exists_smoothPartialIter_cauchyKernel_ne_printed (hn : 3 ≤ n) :
     eval_X] at h0
   have hxi : x i₀ = 1 := by simp [x, standardBasisVector]
   have hH : eval x H = ((n : ℝ) - 2) * ((n : ℝ) - 1) := by
-    simp only [H, cauchyKernelHarmonicPoly, radialPartialIter, radialPartialStep, Fin.tail,
+    simp only [H, cauchyKernelHarmonicPoly, radialPartialWord, radialPartialStep, Fin.tail,
       mul_one, mul_zero, map_mul, pderiv_C, pderiv_X_self, map_sub,
-      eval_C, eval_X, eval_normSqPoly, hN, hxi, Derivation.leibniz, smul_eq_mul]
+      eval_C, eval_X, eval_scalarRadiusSq, hN, hxi, Derivation.leibniz, smul_eq_mul]
     simp only [Derivation.map_one_eq_zero, map_zero, mul_zero, add_zero, map_add, eval_C]
     simp only [zero_mul, map_zero]
     ring
   rw [hxi, hH] at h0
   have h3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
   nlinarith
+
+@[deprecated (since := "2026-11-18")]
+alias exists_smoothPartialIter_cauchyKernel_ne_printed :=
+  exists_smoothPartialWord_cauchyKernel_ne_printed
 
 /-! ### `D H_{k+1} = (n + 2k) x H_{k+1}/|x|²` -/
 
@@ -472,17 +494,17 @@ theorem sum_radialPartialStep_radialPartialStep {G : MvPolynomial (Fin n) ℝ} {
   classical
   set b : ℝ := (n : ℝ) + 2 * k - 2 with hb
   have hterm : ∀ a : Fin n, radialPartialStep (b + 2) a (radialPartialStep b a G) =
-      normSqPoly n ^ 2 * pderiv a (pderiv a G) +
-        C (-2 * b) * normSqPoly n * (X a * pderiv a G) - C b * normSqPoly n * G +
+      scalarRadiusSq n ^ 2 * pderiv a (pderiv a G) +
+        C (-2 * b) * scalarRadiusSq n * (X a * pderiv a G) - C b * scalarRadiusSq n * G +
           C (b * (b + 2)) * G * X a ^ 2 := by
     intro a
-    simp only [radialPartialStep, map_sub, Derivation.leibniz, pderiv_normSqPoly, pderiv_C,
+    simp only [radialPartialStep, map_sub, Derivation.leibniz, ClassicalAnalysis.pderiv_polyRadiusSq, pderiv_C,
       pderiv_X, Pi.single_eq_same, smul_eq_mul, C_add, C_mul, mul_zero, map_neg,
       show (C 2 : MvPolynomial (Fin n) ℝ) = 2 from map_ofNat C 2]
     ring
   rw [Finset.sum_congr rfl fun a _ => hterm a]
   simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
-  rw [← scalarLaplacian_apply, hΔ, hG.sum_X_mul_pderiv, ← normSqPoly, Finset.sum_const,
+  rw [← scalarLaplacian_apply, hΔ, hG.sum_X_mul_pderiv, ← ClassicalAnalysis.polyRadiusSq, Finset.sum_const,
     Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, nsmul_eq_mul]
   rw [hb]
   simp only [map_sub, map_add, map_mul, map_natCast, map_neg,
@@ -500,10 +522,10 @@ theorem radialPartialStep_cauchyKernelOuterPoly {k : ℕ} (i : Fin k → Fin n)
       C (-((n : ℝ) - 2)) * X j := by
     simp [radialPartialStep]
     ring
-  rw [← radialPartialStep_C_mul, cauchyKernelOuterPoly, ← radialPartialIter_C_mul, ← hstep,
+  rw [← radialPartialStep_C_mul, cauchyKernelOuterPoly, ← radialPartialWord_C_mul, ← hstep,
     show ((n : ℝ) + 2 * k - 2 + 2) = (n : ℝ) + 2 * k by ring,
     show ((n : ℝ) + 2 * k - 2) = (n : ℝ) - 2 + 2 * k by ring, cauchyKernelHarmonicPoly,
-    ← radialPartialIter_radialPartialStep ((n : ℝ) - 2) j 1 i, show (n : ℝ) - 2 + 2 = n by ring]
+    ← radialPartialWord_radialPartialStep ((n : ℝ) - 2) j 1 i, show (n : ℝ) - 2 + 2 = n by ring]
 
 /-- The vector-valued polynomial `H_{k+1} = ∑ⱼ Hᵢⱼ eⱼ` as a function. -/
 def cauchyKernelOuterFn (n : ℕ) {k : ℕ} (i : Fin k → Fin n) (x : EuclideanPoint n) :
@@ -556,7 +578,7 @@ theorem euclideanNormSq_smul_smoothDirac_cauchyKernelOuterFn (hn : 3 ≤ n) {k :
   have key := (standardCliffordFrame n).sum_smul_mul_of_symm M hsymm
   have hMe : ∀ a j, M a j = euclideanNormSq x * eval x (pderiv a (cauchyKernelOuterPoly n i j)) -
       ((n : ℝ) + 2 * k) * (x a * eval x (cauchyKernelOuterPoly n i j)) := fun a j => by
-    simp only [hMdef, radialPartialStep, map_sub, map_mul, eval_normSqPoly, eval_C, eval_X]
+    simp only [hMdef, radialPartialStep, map_sub, map_mul, eval_scalarRadiusSq, eval_C, eval_X]
     ring
   rw [← sub_eq_zero]
   have hL : euclideanNormSq x • smoothDirac (cauchyKernelOuterFn n i) x = ∑ a, ∑ j,
@@ -591,7 +613,7 @@ theorem euclideanNormSq_smul_smoothRightDirac_cauchyKernelOuterFn (hn : 3 ≤ n)
     fun j a => hsymm a j
   have hMe : ∀ a j, M a j = euclideanNormSq x * eval x (pderiv a (cauchyKernelOuterPoly n i j)) -
       ((n : ℝ) + 2 * k) * (eval x (cauchyKernelOuterPoly n i j) * x a) := fun a j => by
-    simp only [hMdef, radialPartialStep, map_sub, map_mul, eval_normSqPoly, eval_C, eval_X]
+    simp only [hMdef, radialPartialStep, map_sub, map_mul, eval_scalarRadiusSq, eval_C, eval_X]
     ring
   rw [← sub_eq_zero]
   have hL : euclideanNormSq x • smoothRightDirac (cauchyKernelOuterFn n i) x = ∑ j, ∑ a,
@@ -675,10 +697,10 @@ theorem ballFluxMul_laurentKernel_eq_ite (hn : 1 ≤ n) {l t : ℕ}
         {y | euclideanNorm (y - 0) = R} := by
     intro i
     have hs := cliffordSmoothOn_iff.1
-      ((cliffordSmoothOn_cauchyKernel_compl (n := n)).smoothPartialIter isOpen_compl_singleton i)
+      ((cliffordSmoothOn_cauchyKernel_compl (n := n)).smoothPartialWord isOpen_compl_singleton (List.ofFn i))
     refine (hs.continuousOn.mono hS0).congr fun y hy => ?_
     rw [cliffordCoordinates_apply, cliffordCoordinates_apply,
-      cauchyKernelPartial_eq_smoothPartialIter i 1 (hS0 y hy), mul_one]
+      cauchyKernelPartial_eq_smoothPartialWord i 1 (hS0 y hy), mul_one]
   rw [hcongr, ballFluxMul_sum_smul_left hR.le _ _ hG (hVc.continuousOn.mono (subset_univ _)),
     Finset.smul_sum]
   split_ifs with htl

@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.RadialODE
+public import ClassicalAnalysis.ODE.RadialODE
 public import CliffordAnalysis.Hardy.DiracEigenHardy
 public import CliffordAnalysis.Spherical.CauchyKernelSingularity
 public import CliffordAnalysis.FunctionTheory.DiracEigenBergman
@@ -36,7 +36,7 @@ evaluation on the Hardy module `H²_μ(B(1))` of [BVAbv], without Bessel functio
   (`exists_norm_le_diracEigenHardyNorm_of_mem_ball`, `exists_norm_le_diracEigenHardyNorm_of_isCompact`).
 
 The paper's kernel is `E_λ`, built from Bessel functions of the second kind; here the radial
-factor is the solution of the radial equation constructed in `ClassicalAnalysis/RadialODE.lean`.
+factor is the solution of the radial equation constructed in `ClassicalAnalysis/ODE/RadialODE.lean`.
 
 The paper's own statements: `Literature/BrackxVanAcker1993BoundaryValues.lean`.
 -/
@@ -88,8 +88,7 @@ theorem hasDerivAt_euclideanNorm_update {y : EuclideanPoint (n + 1)} (hy : y ≠
       (euclideanNormSq_ne_zero hy).symm)).ne'
   field_simp
 
-theorem euclideanNorm_pos_of_ne {y : EuclideanPoint (n + 1)} (hy : y ≠ 0) : 0 < euclideanNorm y :=
-  Real.sqrt_pos.2 (lt_of_le_of_ne (euclideanNormSq_nonneg y) (euclideanNormSq_ne_zero hy).symm)
+@[deprecated (since := "2026-11-18")] alias euclideanNorm_pos_of_ne := euclideanNorm_pos_of_ne_zero
 
 theorem sum_sq_eq_euclideanNorm_sq (y : EuclideanPoint (n + 1)) :
     ∑ j, y j ^ 2 = euclideanNorm y ^ 2 := by
@@ -102,7 +101,7 @@ theorem smoothRightDirac_eigenKernel {μ : ℝ} {g g' : ℝ → ℝ} {y : Euclid
       μ ^ 2 * g (euclideanNorm y)) (euclideanNorm y)) :
     smoothRightDirac (eigenKernel μ g g') y = -(μ • eigenKernel μ g g' y) := by
   set r := euclideanNorm y with hr
-  have hr0 : 0 < r := euclideanNorm_pos_of_ne hy
+  have hr0 : 0 < r := euclideanNorm_pos_of_ne_zero hy
   set g2 := -(n / r) * g' r - μ ^ 2 * g r with hg2
   -- `φ = g'/r` and its derivative
   set φ' := (g2 * r - g' r) / r ^ 2 with hφ'
@@ -180,9 +179,8 @@ theorem smoothRightDirac_comp_sub_const (f : EuclideanPoint (n + 1) → Euclidea
     smoothRightDirac (fun y => f (y - a)) x = smoothRightDirac f (x - a) := by
   simp only [smoothRightDirac, smoothPartial_comp_sub_const]
 
-theorem contDiffAt_euclideanNorm_of_ne {y : EuclideanPoint (n + 1)} (hy : y ≠ 0) {k : WithTop ℕ∞} :
-    ContDiffAt ℝ k euclideanNorm y :=
-  contDiff_euclideanNormSq.contDiffAt.sqrt (euclideanNormSq_ne_zero hy)
+@[deprecated (since := "2026-11-18")] alias contDiffAt_euclideanNorm_of_ne :=
+  contDiffAt_euclideanNorm
 
 /-- A function with a derivative on an open interval that is differentiable there is `C¹`. -/
 theorem contDiffOn_one_of_hasDerivAt {a b : ℝ} {g g' : ℝ → ℝ}
@@ -210,9 +208,9 @@ theorem cliffordContDiffOn_eigenKernel {μ R : ℝ} {g g' : ℝ → ℝ}
       exact ((continuousAt_const.div continuousAt_id hr.1.ne').neg.mul h1).sub
         (continuousAt_const.mul h2))
   have hmaps : MapsTo euclideanNorm {y : EuclideanPoint (n + 1) | y ≠ 0 ∧ euclideanNorm y < R}
-      (Ioo 0 R) := fun y hy => ⟨euclideanNorm_pos_of_ne hy.1, hy.2⟩
+      (Ioo 0 R) := fun y hy => ⟨euclideanNorm_pos_of_ne_zero hy.1, hy.2⟩
   have hN : ContDiffOn ℝ 1 euclideanNorm {y : EuclideanPoint (n + 1) | y ≠ 0 ∧ euclideanNorm y < R} :=
-    fun y hy => (contDiffAt_euclideanNorm_of_ne hy.1).contDiffWithinAt
+    fun y hy => (contDiffAt_euclideanNorm hy.1).contDiffWithinAt
   unfold CliffordContDiffOn
   rw [Nat.cast_one]
   have hcc : cliffordCoordinates (eigenKernel μ g g') = fun y =>
@@ -224,7 +222,7 @@ theorem cliffordContDiffOn_eigenKernel {μ R : ℝ} {g g' : ℝ → ℝ}
   cases o with
   | none => exact ((hgc.comp hN hmaps).const_smul μ).neg
   | some j =>
-    refine ((hg'c.comp hN hmaps).div hN fun y hy => (euclideanNorm_pos_of_ne hy.1).ne').mul ?_
+    refine ((hg'c.comp hN hmaps).div hN fun y hy => (euclideanNorm_pos_of_ne_zero hy.1).ne').mul ?_
     exact (contDiff_apply ℝ (fun _ => ℝ) j).contDiffOn
 
 /-! ## The flux through a sphere around a single singular point -/
@@ -433,7 +431,7 @@ theorem smul_cliffordCoordinates_eq_ballFluxMul_eigenKernel {μ R₀ : ℝ} {g g
       eigenKernel μ g g' (y - t) * smoothDirac f y = 0 := by
     intro y hy
     have hz : y - t ≠ 0 := hy.2.1
-    have hr := hd (euclideanNorm (y - t)) ⟨euclideanNorm_pos_of_ne hz, hy.2.2⟩
+    have hr := hd (euclideanNorm (y - t)) ⟨euclideanNorm_pos_of_ne_zero hz, hy.2.2⟩
     rw [smoothRightDirac_comp_sub_const, smoothRightDirac_eigenKernel hz hr.1 hr.2, hD y hy.1,
       mul_smul_comm, neg_mul, smul_mul_assoc, neg_add_cancel]
   have hsub' : euclideanClosedBall c R \ {t} ⊆ U' := fun y hy =>

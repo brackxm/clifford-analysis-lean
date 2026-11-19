@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Ball.CliffordHermiteOperator
-public import ClassicalAnalysis.DiagonalCompact
+public import ClassicalAnalysis.Operator.DiagonalCompact
 
 
 /-!
@@ -29,7 +29,7 @@ acts by `C(s) + C(s + 1) = 2(s + k) + n`, twice the degree of `H_s(M_k)` plus `n
   at most `1/(n − λ)`, a right inverse of `N − λ`;
 * `isCompactOperator_hermiteOscillatorResolvent` — **`∂ D₊ + D₊ ∂` has compact resolvent**: the
   pieces `H_s(M_k)` are finite-dimensional and `2(s + k) + n → ∞` along the cofinite filter of
-  `ℕ × ℕ` (`ClassicalAnalysis/DiagonalCompact.lean`).
+  `ℕ × ℕ` (`ClassicalAnalysis/Operator/DiagonalCompact.lean`).
 * `hermiteOscillatorPolynomialOperator_apply` — **`∂ D₊ + D₊ ∂ = −2Δ + 2E + n`** on the Clifford
   polynomials, `E` the Euler operator, from `∂² = −Δ` and `∂ x + x ∂ = −2E − n`;
 * `hermiteOscillatorPolynomialOperator_comp_creation_sub`,

@@ -472,7 +472,8 @@ theorem bergmanKernel_eq_conjCauchyKernelBall (hn : 3 ≤ n) (ω₀ : unitSphere
     (isOpen_lt continuous_const continuous_id).inter (isOpen_lt (continuous_id.mul continuous_const)
       continuous_const)
   have hUc : Convex ℝ U := by
-    refine (convex_Ioi 0).inter ?_
+    rw [show U = Set.Ioi 0 ∩ {t | t * s < ρ₁} by ext; simp [U]]
+    refine (convex_Ioi (0 : ℝ)).inter ?_
     exact (convex_halfSpace_lt (f := fun t : ℝ => t * s) ⟨fun _ _ => add_mul _ _ _,
       fun c t => by simp [smul_eq_mul, mul_assoc]⟩ ρ₁)
   have h1U : (1 : ℝ) ∈ U := ⟨one_pos, by rw [one_mul]; exact hρ₁.1⟩

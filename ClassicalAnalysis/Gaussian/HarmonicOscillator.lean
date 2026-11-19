@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.Gaussian.HermiteFunctions
-public import ClassicalAnalysis.DiagonalFunctionalCalculus
+public import ClassicalAnalysis.Operator.DiagonalFunctionalCalculus
 public import Mathlib.Analysis.Calculus.ContDiff.Polynomial
 
 
@@ -20,7 +20,7 @@ and are complete; here, in the real `L²(ℝ)`:
   orthogonal and complete in the real `L²(ℝ)` (completeness through the complexification), so
   **`L²(ℝ) = ⨁̂ₖ ℝ hₖ`**, an internal Hilbert sum of lines;
 * `harmonicOscillatorL2`, `isSelfAdjoint_harmonicOscillatorL2` — **the harmonic oscillator**
-  `H = −d²/dy² + y²` as the diagonal operator of `ClassicalAnalysis/DiagonalOperator.lean` with eigenvalue
+  `H = −d²/dy² + y²` as the diagonal operator of `ClassicalAnalysis/Operator/DiagonalOperator.lean` with eigenvalue
   `2k + 1` on `ℝ hₖ`, **self-adjoint**;
 * `harmonicOscillatorL2_hermiteLpR`, `harmonicOscillatorL2_hermiteLpR_eq` — `H hₖ = (2k + 1) hₖ`,
   the class of `−hₖ″ + y² hₖ`;
@@ -30,7 +30,7 @@ and are complete; here, in the real `L²(ℝ)`:
   simple: `H x = μ x`, `x ≠ 0`, forces `μ = 2k + 1` and `x ∈ ℝ hₖ`;
 * `norm_sq_le_inner_harmonicOscillatorL2` — `H ≥ 1`, `⟪H x, x⟫ ≥ ‖x‖²`;
 * `oscillatorSemigroup` — the semigroup `e^{−tH}`, `t ≥ 0`, by the functional calculus of
-  `ClassicalAnalysis/DiagonalFunctionalCalculus.lean`: `e^{−tH} hₖ = e^{−(2k+1)t} hₖ`,
+  `ClassicalAnalysis/Operator/DiagonalFunctionalCalculus.lean`: `e^{−tH} hₖ = e^{−(2k+1)t} hₖ`,
   `e^{−sH} e^{−tH} = e^{−(s+t)H}`, `e^{−0H} = 1`, `‖e^{−tH} x‖ ≤ e^{−t} ‖x‖`, and `e^{−tH} x → x` as
   `t → 0⁺` (`tendsto_oscillatorSemigroup`), a strongly continuous contraction semigroup, whose
   generator is `−H`: `(e^{−tH} x − x)/t → −H x` on the domain (`tendsto_oscillatorSemigroup_sub_div`);

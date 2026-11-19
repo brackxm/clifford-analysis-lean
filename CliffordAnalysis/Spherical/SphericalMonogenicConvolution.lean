@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.SphericalMonogenicStarRelations
-public import ClassicalAnalysis.AlgebraValuedConvolution
+public import ClassicalAnalysis.DistributionTheory.AlgebraValuedConvolution
 
 /-!
 # Convolutions of the families `T*_{λ,p}`, `U*_{λ,p}`
@@ -15,9 +15,9 @@ public import ClassicalAnalysis.AlgebraValuedConvolution
 functionals `ℓ` on `R_{0,m}` (as in `Spherical/SphericalMonogenicWFourier.lean`); their convolution
 `ℓ(A ∗ B) = ∑_{I,J} ℓ(e_Ie_J) A_I ∗ B_J`, `A_I`, `B_J` the coordinates in the basis `e_A`, is genuine
 when each `A_I ∗ B_J` is, through the Fourier transform (`IsTemperedConvolutionSum` of
-`ClassicalAnalysis/TemperedProduct.lean`): `IsCliffordConvolution A B W`, the case of the basis `e_A`
+`ClassicalAnalysis/DistributionTheory/TemperedProduct.lean`): `IsCliffordConvolution A B W`, the case of the basis `e_A`
 of `IsBasisConvolution`, the convolution of distributions valued in any real algebra with a finite
-basis (`ClassicalAnalysis/AlgebraValuedConvolution.lean`; `ℝ_{2,0}` in
+basis (`ClassicalAnalysis/DistributionTheory/AlgebraValuedConvolution.lean`; `ℝ_{2,0}` in
 `Spherical/PlaneSphericalMonogenic.lean`), genuine by `isBasisConvolution_of_fourier` when the
 Fourier transforms are homogeneous functions.
 

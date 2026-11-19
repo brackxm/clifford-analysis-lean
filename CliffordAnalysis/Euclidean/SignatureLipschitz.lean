@@ -185,7 +185,7 @@ theorem twistedActionHom_sigQuadraticForm_eq_one_iff (x : lipschitzGroup (sigQua
   · intro h
     refine exists_eq_algebraMap_of_involute_mul_ι_sigQuadraticForm fun v => ?_
     have hv := congrArg (fun f : Module.End ℝ _ => ι (sigQuadraticForm p q) (f v)) h
-    simp only [Module.End.one_apply] at hv
+    simp only [one_apply_eq_self] at hv
     change ι _ (twistedAction x v) = ι _ v at hv
     rw [ι_twistedAction] at hv
     have := congrArg (· * X) hv

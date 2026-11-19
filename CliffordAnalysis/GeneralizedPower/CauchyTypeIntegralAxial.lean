@@ -108,7 +108,7 @@ theorem generalizedCauchyKernel_eq_axialPolarMul (hP : P ∈ homogeneousClifford
       ρ • CliffordAlgebra.ι (euclideanQuadraticForm n) (ρ⁻¹ • x) := by
     conv_lhs => rw [hxω]
     exact map_smul _ _ _
-  simp only [generalizedCauchyKernel, ckSqNorm, ckParavectorConj, axialPolarMul, cauchyTypeKernelA,
+  simp only [generalizedCauchyKernel, ckNormSq, ckParavectorConj, axialPolarMul, cauchyTypeKernelA,
     cauchyTypeKernelB]
   rw [← hρdef, hρ2, hQ, hι, Algebra.algebraMap_eq_smul_one]
   simp only [sub_mul, smul_mul_assoc, one_mul, mul_smul_comm, smul_sub, smul_smul]

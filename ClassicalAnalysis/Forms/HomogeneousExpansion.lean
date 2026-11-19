@@ -8,12 +8,13 @@ module
 public import ClassicalAnalysis.Forms.PolynomialEuler
 public import ClassicalAnalysis.Forms.CoordinateSmooth
 public import Mathlib.Analysis.Analytic.Uniqueness
+public import ClassicalAnalysis.Calculus.CoordinatePolynomial
 
 /-!
 # The homogeneous expansion of a real-analytic form
 
 [BDS05, §6, pp. 28–29].  A power series `∑ₖ pₖ(x, …, x)` at `0` (`FormalMultilinearSeries`) is a
-series of homogeneous polynomials: `multilinearPoly` (`ClassicalAnalysis/Auxiliary.lean`) turns
+series of homogeneous polynomials: `multilinearPoly` (`ClassicalAnalysis/Calculus/CoordinatePolynomial.lean`) turns
 the `k`-linear map `pₖ` into the polynomial
 `∑_{g : Fin k → Fin n} pₖ(e_{g 1}, …, e_{g k}) x_{g 1} ⋯ x_{g k}`, homogeneous of degree
 `k` (`isHomogeneous_multilinearPoly`) with value `pₖ(x, …, x)` (`eval_multilinearPoly`).  For an

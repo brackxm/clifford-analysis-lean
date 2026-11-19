@@ -152,13 +152,6 @@ theorem exists_forall_norm_integral_fundamentalSolution_mul_lt {K : Set (Euclide
           nlinarith [mul_nonneg ha hB0]
         linarith [mul_add a (ε / (2 * (a + 1))) (B * (ε / (2 * (a * B + 1))))]
 
-/-- A real polynomial in the coordinates is smooth: `ClassicalAnalysis.contDiff_eval_mvPolynomial`
-in `n + 1` real variables. -/
-@[deprecated "use `ClassicalAnalysis.contDiff_eval_mvPolynomial`" (since := "2026-11-13")]
-theorem contDiff_mvPolynomial_eval (p : MvPolynomial (Fin (n + 1)) ℝ) :
-    ContDiff ℝ ∞ fun x : EuclideanPoint (n + 1) => MvPolynomial.eval x p :=
-  ClassicalAnalysis.contDiff_eval_mvPolynomial p
-
 /-- **Smooth functions of compact support are dense in `C(K)`**: a function continuous on a compact `K` is, uniformly
 on `K`, within `ε` of the coordinates of a smooth Clifford-valued function of compact support — in each coordinate a
 real polynomial (Stone–Weierstrass, `denseRange_aeval_of_injective`), times a cutoff equal to `1` near `K`. -/

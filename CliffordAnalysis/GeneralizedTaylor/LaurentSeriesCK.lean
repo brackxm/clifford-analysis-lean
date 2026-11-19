@@ -72,11 +72,11 @@ theorem axisLastPerm_succ (j : Fin n) : axisLastPerm n j.succ = j.castSucc := by
 /-- **`z = (x, x₀) ↦ (x₀, x)`**: the point of the `(x₀, x)` model of a point of `ℝ^{n+1}` with
 the axis coordinate last. -/
 def ckAxisLastMap (n : ℕ) (z : EuclideanPoint (n + 1)) : ℝ × EuclideanPoint n :=
-  ckSplitCLM n (linearSubstMap (permMatrix (axisLastPerm n)) z)
+  ckPointEquiv n (linearSubstMap (permMatrix (axisLastPerm n)) z)
 
 theorem ckAxisLastMap_apply (z : EuclideanPoint (n + 1)) :
     ckAxisLastMap n z = (z (Fin.last n), fun j => z j.castSucc) := by
-  simp only [ckAxisLastMap, ckSplitCLM_apply, linearSubstMap_permMatrix_apply,
+  simp only [ckAxisLastMap, ckPointEquiv_apply, linearSubstMap_permMatrix_apply,
     axisLastPerm_zero]
   congr 1
   funext j
@@ -109,10 +109,10 @@ theorem exists_ckAxisLast_add {G : EuclideanPoint (n + 1) → EuclideanCliffordA
   set σ := axisLastPerm n
   set G' : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1) :=
     fun y => permCliffordHom σ.symm (G (linearSubstMap (permMatrix σ.symm) y)) with hG'
-  have hG'm : SmoothMonogenicOnNhd G' (ckSplitCLM n ⁻¹' Ω) := by
+  have hG'm : SmoothMonogenicOnNhd G' (ckPointEquiv n ⁻¹' Ω) := by
     have h := hG.permCliffordHom_comp σ.symm
     refine h.mono fun y hy => ?_
-    show ckSplitCLM n (linearSubstMap (permMatrix σ) (linearSubstMap (permMatrix σ.symm) y)) ∈ Ω
+    show ckPointEquiv n (linearSubstMap (permMatrix σ) (linearSubstMap (permMatrix σ.symm) y)) ∈ Ω
     rw [linearSubstMap_permMatrix_linearSubstMap_symm]
     exact hy
   obtain ⟨F₁, F₂, hF⟩ := exists_eq_ckIdentification_add G'
@@ -121,7 +121,7 @@ theorem exists_ckAxisLast_add {G : EuclideanPoint (n + 1) → EuclideanCliffordA
   refine ⟨F₁, F₂, h₁, h₂, funext fun z => ?_⟩
   have hz := congrFun hF (linearSubstMap (permMatrix σ) z)
   simp only [hG', linearSubstMap_permMatrix_symm] at hz
-  rw [show ckAxisLastMap n z = ckSplitCLM n (linearSubstMap (permMatrix σ) z) from rfl, ← hz]
+  rw [show ckAxisLastMap n z = ckPointEquiv n (linearSubstMap (permMatrix σ) z) from rfl, ← hz]
   have := permCliffordHom_symm_apply σ.symm (G z)
   rw [Equiv.symm_symm] at this
   exact this.symm

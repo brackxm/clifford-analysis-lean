@@ -5,10 +5,10 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.SignumFourier
-public import ClassicalAnalysis.UnitaryFourier
-public import ClassicalAnalysis.ComplexPochhammer
-public import ClassicalAnalysis.BumpSchwartz
+public import ClassicalAnalysis.Fourier.SignumFourier
+public import ClassicalAnalysis.Fourier.UnitaryFourier
+public import ClassicalAnalysis.SpecialFunctions.ComplexPochhammer
+public import ClassicalAnalysis.DistributionTheory.BumpSchwartz
 public import Mathlib.Analysis.Calculus.BumpFunction.Normed
 
 /-!
@@ -23,7 +23,7 @@ radial distributions
 are built as tempered distributions for every complex `s`, entire in `s`. For `Re s > −d` they are the
 locally integrable functions; for `Re s ≤ −d` they are defined through the Fourier transform,
 `T*_s = T*_{−s−d} ∘ 𝓕⁻` and `U*_s = −i U*_{−s−d} ∘ 𝓕⁻`, the two branches agreeing on the strip
-`−d < Re s < 0` by Riesz's formulas (`ClassicalAnalysis/RieszFourier.lean`) and the identity theorem.
+`−d < Re s < 0` by Riesz's formulas (`ClassicalAnalysis/Fourier/RieszFourier.lean`) and the identity theorem.
 `U*_s` is taken in a direction `v`, `⟨U*_s, φ⟩_v` with the weight `⟨ω, v⟩`; its coordinates are
 `v = eⱼ`. That these are the source's normalizations of the finite parts of [BDS04] is
 `Spherical/NormalizedRadialFinitePart.lean`.

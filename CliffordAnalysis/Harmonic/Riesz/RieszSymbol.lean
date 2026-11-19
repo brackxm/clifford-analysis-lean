@@ -40,9 +40,9 @@ distributions `ρ^α`, their continuation and residues (5.8), (5.10) are
   `(−iy)^α Ω₊ = 1^α ρ^α Ω₊` and `(−iy)^α Ω₋ = (−1)^α ρ^α Ω₋`
   (`rieszSymbol_eq_idempotent`, `rieszSymbol_mul_rieszIdempotentPos`,
   `rieszSymbol_mul_rieszIdempotentNeg`).
-* `rieszKernel_eq_smoothDirac` — [DSS92, III.5.3, p. 356]: the kernel
+* `cliffordRieszKernel_eq_smoothDirac` — [DSS92, III.5.3, p. 356]: the kernel
   `R^{(α)}_m(x) = 2^α π^{−n/2} |x|^{−α−n} [F(α)Γ((n+α)/2)/Γ(−α/2) −
-  G(α)Γ((n+α+1)/2)/Γ((1−α)/2) · x/|x|]` (`rieszKernel`) equals the first form
+  G(α)Γ((n+α+1)/2)/Γ((1−α)/2) · x/|x|]` (`cliffordRieszKernel`) equals the first form
   `2^α π^{−n/2} [F(α)Γ((n+α)/2)/Γ(−α/2) |x|^{−α−n} + G(α)Γ((n+α−1)/2)/(2Γ((1−α)/2)) ∂|x|^{1−α−n}]`
   at `x ≠ 0`, for real `α ≠ 1 − n`, the Dirac derivative taken pointwise
   (`smoothDirac_euclideanNormSq_rpow`: `∂|x|^{1−α−n} = −(n + α − 1)|x|^{−α−n} x/|x|`). The
@@ -460,29 +460,35 @@ theorem smoothDirac_euclideanNormSq_rpow (α : ℝ) {x : EuclideanPoint n} (hx :
 
 /-- The coefficient identity behind the two forms of `R^{(α)}_m` [DSS92, III.5.3, p. 356]:
 `Γ((n+α−1)/2)/(2Γ((1−α)/2)) · (−(n + α − 1)) = −Γ((n+α+1)/2)/Γ((1−α)/2)` for `α ≠ 1 − n`. -/
-theorem gamma_div_mul_rieszKernel (α : ℂ) (h : (n : ℂ) + α - 1 ≠ 0) :
+theorem gamma_div_mul_cliffordRieszKernel (α : ℂ) (h : (n : ℂ) + α - 1 ≠ 0) :
     Complex.Gamma ((n + α - 1) / 2) / (2 * Complex.Gamma ((1 - α) / 2)) * (-(n + α - 1)) =
       -(Complex.Gamma ((n + α + 1) / 2) / Complex.Gamma ((1 - α) / 2)) := by
   have hs : ((n : ℂ) + α - 1) / 2 ≠ 0 := div_ne_zero h two_ne_zero
   rw [show ((n : ℂ) + α + 1) / 2 = (n + α - 1) / 2 + 1 by ring, Complex.Gamma_add_one _ hs]
   ring
 
+@[deprecated (since := "2026-11-18")] alias gamma_div_mul_rieszKernel :=
+  gamma_div_mul_cliffordRieszKernel
+
 /-- **The kernel `R^{(α)}_m(x) = 2^α π^{−n/2} |x|^{−α−n} [F(α)Γ((n+α)/2)/Γ(−α/2) −
 G(α)Γ((n+α+1)/2)/Γ((1−α)/2) · x/|x|]`** [DSS92, III.5.3, p. 356], at `x ≠ 0`, with the exponent
 `−α − n` of the display before it (the last display prints `α − m`). -/
-def rieszKernel (a b : ℤ) (α : ℂ) (x : EuclideanPoint n) : ℂ ⊗[ℝ] EuclideanCliffordAlgebra n :=
+def cliffordRieszKernel (a b : ℤ) (α : ℂ) (x : EuclideanPoint n) : ℂ ⊗[ℝ] EuclideanCliffordAlgebra n
+    :=
   ((2 : ℂ) ^ α * (π : ℂ) ^ (-(n : ℂ) / 2) * rieszRadius x ^ (-α - n)) •
     ((rieszF a b α * Complex.Gamma ((n + α) / 2) / Complex.Gamma (-α / 2)) • 1 -
       (rieszG a b α * Complex.Gamma ((n + α + 1) / 2) / Complex.Gamma ((1 - α) / 2) *
         (rieszRadius x)⁻¹) • ((1 : ℂ) ⊗ₜ[ℝ] CliffordAlgebra.ι (euclideanQuadraticForm n) x))
 
+@[deprecated (since := "2026-11-18")] alias rieszKernel := cliffordRieszKernel
+
 /-- **The two forms of `R^{(α)}_m` agree** [DSS92, III.5.3, p. 356]: at `x ≠ 0`, for real
 `α ≠ 1 − n`, `R^{(α)}_m(x)` is
 `2^α π^{−n/2} [F(α)Γ((n+α)/2)/Γ(−α/2) |x|^{−α−n} + G(α)Γ((n+α−1)/2)/(2Γ((1−α)/2)) D|x|^{1−α−n}]`,
 the Dirac derivative taken pointwise. -/
-theorem rieszKernel_eq_smoothDirac (a b : ℤ) (α : ℝ) (hα : (n : ℝ) + α - 1 ≠ 0)
+theorem cliffordRieszKernel_eq_smoothDirac (a b : ℤ) (α : ℝ) (hα : (n : ℝ) + α - 1 ≠ 0)
     {x : EuclideanPoint n} (hx : x ≠ 0) :
-    rieszKernel a b α x =
+    cliffordRieszKernel a b α x =
       ((2 : ℂ) ^ (α : ℂ) * (π : ℂ) ^ (-(n : ℂ) / 2)) •
         ((rieszF a b α * Complex.Gamma ((n + α) / 2) / Complex.Gamma (-α / 2) *
             rieszRadius x ^ (-(α : ℂ) - n)) • 1 +
@@ -493,7 +499,7 @@ theorem rieszKernel_eq_smoothDirac (a b : ℤ) (α : ℝ) (hα : (n : ℝ) + α 
   have hpos : 0 < euclideanNormSq x :=
     lt_of_le_of_ne (euclideanNormSq_nonneg x) (euclideanNormSq_ne_zero hx).symm
   have hρ := rieszRadius_ne_zero hx
-  have hγ := gamma_div_mul_rieszKernel (n := n) (α : ℂ) (by exact_mod_cast hα)
+  have hγ := gamma_div_mul_cliffordRieszKernel (n := n) (α : ℂ) (by exact_mod_cast hα)
   have hpow : ((euclideanNormSq x ^ ((-α - n) / 2) : ℝ) : ℂ) = rieszRadius x ^ (-(α : ℂ) - n) := by
     rw [rieszRadius, ← Complex.ofReal_natCast, ← Complex.ofReal_neg, ← Complex.ofReal_sub,
       ← Complex.ofReal_cpow (Real.sqrt_nonneg _), Real.sqrt_eq_rpow, ← Real.rpow_mul hpos.le]
@@ -512,8 +518,11 @@ theorem rieszKernel_eq_smoothDirac (a b : ℤ) (α : ℝ) (hα : (n : ℝ) + α 
     rw [hpow, rieszRadius]
     linear_combination (rieszG a b α * ((Real.sqrt (euclideanNormSq x) : ℂ)) ^ (-(α : ℂ) - n) *
       ((Real.sqrt (euclideanNormSq x) : ℂ))⁻¹) * hγ
-  rw [hc, rieszKernel]
+  rw [hc, cliffordRieszKernel]
   module
+
+@[deprecated (since := "2026-11-18")] alias rieszKernel_eq_smoothDirac :=
+  cliffordRieszKernel_eq_smoothDirac
 
 /-- `F(−1) = ½(1^{−1} + (−1)^{−1}) = 0` on every branch. -/
 theorem rieszF_neg_one (a b : ℤ) : rieszF a b (-1) = 0 := by
@@ -554,9 +563,9 @@ theorem printedRieszKernel_ne_smoothDirac (a b : ℤ) (hn : n ≠ 2) {x : Euclid
               (1 : EuclideanCliffordAlgebra n)) x)) := by
   have hα : (n : ℝ) + (-1) - 1 ≠ 0 := by
     intro h; apply hn; exact_mod_cast (by linarith : (n : ℝ) = 2)
-  have h := rieszKernel_eq_smoothDirac a b (-1) hα hx
+  have h := cliffordRieszKernel_eq_smoothDirac a b (-1) hα hx
   simp only [Complex.ofReal_neg, Complex.ofReal_one] at h
-  rw [← h, rieszKernel, rieszF_neg_one, rieszG_neg_one]
+  rw [← h, cliffordRieszKernel, rieszF_neg_one, rieszG_neg_one]
   have hρ := rieszRadius_ne_zero hx
   set v := (1 : ℂ) ⊗ₜ[ℝ] CliffordAlgebra.ι (euclideanQuadraticForm n) x with hv
   have hn0 : n ≠ 0 := by rintro rfl; exact hx (Subsingleton.elim _ _)
@@ -590,7 +599,7 @@ theorem printedRieszKernel_ne_smoothDirac (a b : ℤ) (hn : n ≠ 2) {x : Euclid
     intro h
     have h' := mul_left_cancel₀ hK h
     rw [Complex.cpow_sub _ _ hρ, Complex.cpow_sub _ _ hρ] at h'
-    have h2 := (div_left_inj' hρn).1 h'
+    have h2 := (div_left_inj₀ hρn).1 h'
     rw [neg_neg, Complex.cpow_one, Complex.cpow_neg_one] at h2
     apply hx1
     have h3 : rieszRadius x * rieszRadius x = 1 := by

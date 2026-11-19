@@ -5,16 +5,16 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.CKInversion
+public import CliffordAnalysis.GeneralizedPower.CKInversion
 public import CliffordAnalysis.FunctionTheory.ConjugateHarmonic
 public import CliffordAnalysis.GeneralizedPower.FueterSceNegativePower
-public import ClassicalAnalysis.RieszFourier
+public import ClassicalAnalysis.Fourier.RieszFourier
 
 /-!
 # The Fueter–Sce–Qian map on negative powers through the Fourier transform
 
 [DDG23, (3.1)–(3.3), Theorem 4.4, p. 11, `ℓ = −k`] in every dimension, even `n` included, where `τₙ` is
-the Fourier multiplier `(2π|ξ|)^{n−1}`: the Fourier analysis of `ClassicalAnalysis/RieszFourier.lean`, on an
+the Fourier multiplier `(2π|ξ|)^{n−1}`: the Fourier analysis of `ClassicalAnalysis/Fourier/RieszFourier.lean`, on an
 abstract inner product space, applied to the coordinates of the slice powers `(x₀ + x)^{−k}`.
 
 * `ckParavectorInv`, `ckParavector_mul_ckParavectorInv`, `ckParavectorConj_sq` — `x^{−1} = x̄/|x|²`, with
@@ -59,22 +59,22 @@ local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 
 /-- The paravector inverse `x^{−1} = x̄/|x|²`. -/
 def ckParavectorInv (p : ℝ × EuclideanPoint n) : EuclideanCliffordAlgebra n :=
-  (ckSqNorm p)⁻¹ • ckParavectorConj p
+  (ckNormSq p)⁻¹ • ckParavectorConj p
 
 theorem ckParavector_mul_ckParavectorInv {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) :
     ckParavector p * ckParavectorInv p = 1 := by
   rw [ckParavectorInv, mul_smul_comm, ckParavector_mul_conj, Algebra.algebraMap_eq_smul_one,
-    smul_smul, inv_mul_cancel₀ (ckSqNorm_pos hp).ne', one_smul]
+    smul_smul, inv_mul_cancel₀ (ckNormSq_pos hp).ne', one_smul]
 
 theorem ckParavectorInv_mul_ckParavector {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) :
     ckParavectorInv p * ckParavector p = 1 := by
   rw [ckParavectorInv, smul_mul_assoc, ckParavectorConj_mul, Algebra.algebraMap_eq_smul_one,
-    smul_smul, inv_mul_cancel₀ (ckSqNorm_pos hp).ne', one_smul]
+    smul_smul, inv_mul_cancel₀ (ckNormSq_pos hp).ne', one_smul]
 
 /-- `x̄² = 2x₀ x̄ − |x|²`. -/
 theorem ckParavectorConj_sq (p : ℝ × EuclideanPoint n) :
     ckParavectorConj p * ckParavectorConj p =
-      (2 * p.1) • ckParavectorConj p - algebraMap ℝ _ (ckSqNorm p) := by
+      (2 * p.1) • ckParavectorConj p - algebraMap ℝ _ (ckNormSq p) := by
   have h := congrArg (fun A => ckParavectorConj p * A) (ckParavectorConj_sub p)
   simp only [mul_sub, mul_smul_comm, mul_one, mul_neg, ckParavectorConj_mul] at h
   rw [sub_eq_iff_eq_add] at h
@@ -94,39 +94,39 @@ def ckParavectorConjCoord (n : ℕ) : (ℝ × EuclideanPoint n) →L[ℝ] Euclid
           Algebra.algebraMap_eq_smul_one, smul_sub, smul_smul, smul_eq_mul] }
 
 theorem ckCoordinates_ckParavectorInv (q : ℝ × EuclideanPoint n) :
-    ckCoordinates ckParavectorInv q = (ckSqNorm q)⁻¹ • ckParavectorConjCoord n q := by
+    ckCoordinates ckParavectorInv q = (ckNormSq q)⁻¹ • ckParavectorConjCoord n q := by
   simp [ckCoordinates, ckParavectorInv, ckParavectorConjCoord]
 
 theorem contDiffAt_ckCoordinates_ckParavectorInv {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) :
     ContDiffAt ℝ ∞ (ckCoordinates ckParavectorInv) p := by
-  have hρ : ContDiff ℝ ∞ (ckSqNorm (n := n)) :=
+  have hρ : ContDiff ℝ ∞ (ckNormSq (n := n)) :=
     (contDiff_fst.pow 2).add (contDiff_euclideanNormSq.comp contDiff_snd)
   have : ckCoordinates (ckParavectorInv (n := n)) =
-      fun q => (ckSqNorm q)⁻¹ • ckParavectorConjCoord n q := funext ckCoordinates_ckParavectorInv
+      fun q => (ckNormSq q)⁻¹ • ckParavectorConjCoord n q := funext ckCoordinates_ckParavectorInv
   rw [this]
-  exact (hρ.contDiffAt.inv (ckSqNorm_pos hp).ne').smul (ckParavectorConjCoord n).contDiff.contDiffAt
+  exact (hρ.contDiffAt.inv (ckNormSq_pos hp).ne').smul (ckParavectorConjCoord n).contDiff.contDiffAt
 
 /-- **`∂₀ x^{−1} = −x^{−2}`**, off `0`. -/
 theorem ckDirDeriv_ckParavectorInv {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) :
     ckDirDeriv ckParavectorInv ((1 : ℝ), (0 : EuclideanPoint n)) p =
       -(ckParavectorInv p * ckParavectorInv p) := by
   set e : ℝ × EuclideanPoint n := ((1 : ℝ), (0 : EuclideanPoint n)) with he
-  have hs := ckSqNorm_pos hp
-  set s := ckSqNorm p with hsdef
+  have hs := ckNormSq_pos hp
+  set s := ckNormSq p with hsdef
   -- along the line `t ↦ p + t e`
-  have hline : ∀ t : ℝ, ckSqNorm (p + t • e) = (p.1 + t) ^ 2 + euclideanNormSq p.2 := fun t => by
-    simp [ckSqNorm, he]
+  have hline : ∀ t : ℝ, ckNormSq (p + t • e) = (p.1 + t) ^ 2 + euclideanNormSq p.2 := fun t => by
+    simp [ckNormSq, he]
   have hconj : ∀ t : ℝ, ckParavectorConjCoord n (p + t • e) =
       ckParavectorConjCoord n p + t • 𝔈 1 := fun t => by
     rw [map_add, map_smul]
     congr 2
     simp [ckParavectorConjCoord, ckParavectorConj, he, Algebra.algebraMap_eq_smul_one]
-  have hd1 : HasDerivAt (fun t : ℝ => ckSqNorm (p + t • e)) (2 * p.1) 0 := by
+  have hd1 : HasDerivAt (fun t : ℝ => ckNormSq (p + t • e)) (2 * p.1) 0 := by
     simp_rw [hline]
     have := ((hasDerivAt_id (0 : ℝ)).const_add p.1).pow 2
     simpa using this.add_const (euclideanNormSq p.2)
-  have hd1' : HasDerivAt (fun t : ℝ => (ckSqNorm (p + t • e))⁻¹) (-(2 * p.1) / s ^ 2) 0 := by
-    have h0 : ckSqNorm (p + (0 : ℝ) • e) = s := by simp [hsdef]
+  have hd1' : HasDerivAt (fun t : ℝ => (ckNormSq (p + t • e))⁻¹) (-(2 * p.1) / s ^ 2) 0 := by
+    have h0 : ckNormSq (p + (0 : ℝ) • e) = s := by simp [hsdef]
     have := hd1.inv (by rw [h0]; exact hs.ne')
     rwa [h0] at this
   have hd2 : HasDerivAt (fun t : ℝ => ckParavectorConjCoord n (p + t • e)) (𝔈 1) 0 := by
@@ -144,7 +144,7 @@ theorem ckDirDeriv_ckParavectorInv {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) 
       (-(2 * p.1) / s ^ 2) • ckParavectorConjCoord n p + s⁻¹ • 𝔈 1 := by
     refine hcomp.unique ?_
     have hf : (fun t : ℝ => ckCoordinates ckParavectorInv (p + t • e)) =
-        fun t => (ckSqNorm (p + t • e))⁻¹ • ckParavectorConjCoord n (p + t • e) :=
+        fun t => (ckNormSq (p + t • e))⁻¹ • ckParavectorConjCoord n (p + t • e) :=
       funext fun t => ckCoordinates_ckParavectorInv _
     rw [hf]
     convert hd using 1
@@ -155,7 +155,7 @@ theorem ckDirDeriv_ckParavectorInv {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) 
   have hcc : 𝔈 (ckParavectorConj p) = ckParavectorConjCoord n p := rfl
   rw [hcc]
   have hs0 : s ≠ 0 := hs.ne'
-  have hss : (ckSqNorm p)⁻¹ * (ckSqNorm p)⁻¹ * ckSqNorm p = s⁻¹ := by rw [← hsdef]; field_simp
+  have hss : (ckNormSq p)⁻¹ * (ckNormSq p)⁻¹ * ckNormSq p = s⁻¹ := by rw [← hsdef]; field_simp
   rw [smul_sub, smul_smul, smul_smul, hss, ← hsdef]
   have h2 : -(2 * p.1) / s ^ 2 = -(s⁻¹ * s⁻¹ * (2 * p.1)) := by field_simp
   rw [h2]
@@ -231,9 +231,11 @@ def ckInnerEquiv (n : ℕ) : CKInner n ≃L[ℝ] ℝ × EuclideanPoint n :=
 theorem ckInnerEquiv_apply (p : CKInner n) :
     ckInnerEquiv n p = (p.ofLp.1, fun i => p.ofLp.2 i) := rfl
 
-theorem ckSqNorm_ckInnerEquiv (p : CKInner n) : ckSqNorm (ckInnerEquiv n p) = ‖p‖ ^ 2 := by
-  rw [WithLp.prod_norm_sq_eq_of_L2, EuclideanSpace.norm_sq_eq, ckInnerEquiv_apply, ckSqNorm]
+theorem ckNormSq_ckInnerEquiv (p : CKInner n) : ckNormSq (ckInnerEquiv n p) = ‖p‖ ^ 2 := by
+  rw [WithLp.prod_norm_sq_eq_of_L2, EuclideanSpace.norm_sq_eq, ckInnerEquiv_apply, ckNormSq]
   simp [euclideanNormSq, Real.norm_eq_abs, sq_abs]
+
+@[deprecated (since := "2026-11-18")] alias ckSqNorm_ckInnerEquiv := ckNormSq_ckInnerEquiv
 
 /-- The vector `m_S` with `⟨p, m_S⟩` the `S`-th coordinate of `x̄`: `e₀` for `S = ∅`, `−eᵢ` for
 `S = {i}`, `0` otherwise. -/
@@ -284,7 +286,7 @@ theorem innerNormSqInvDeriv_ckCoordVec (S : Finset (Fin n)) (j : ℕ) {p : CKInn
     simp only [innerNormSqInvDeriv, pow_zero, Nat.factorial_zero, Nat.cast_one, mul_one, one_mul,
       zero_add, pow_one]
     congr 1
-    rw [ckParavectorInv, map_smul, Pi.smul_apply, smul_eq_mul, ckSqNorm_ckInnerEquiv, inner_ckCoordVec,
+    rw [ckParavectorInv, map_smul, Pi.smul_apply, smul_eq_mul, ckNormSq_ckInnerEquiv, inner_ckCoordVec,
       mul_comm]
   | succ j ih =>
     have hq : ckInnerEquiv n p ≠ 0 := fun h => hp ((ckInnerEquiv n).map_eq_zero_iff.1 h)

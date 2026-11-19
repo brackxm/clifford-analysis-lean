@@ -57,7 +57,7 @@ homogeneous extension `x^σ P(x) = (∏ⱼ r_j^{σ_j + k_j}) ω^σ P(ω)`; `Γ_{
 block, so the eigenvalue is the same. The decomposition of `L²(S; V)` (Theorem 2.2.1, which the book
 prints as "Theorem 1.2.1") is `Spherical/Polyaxial/PolyaxialCompleteness.lean` for two blocks and
 `Spherical/Polyaxial/PolyaxialHilbertSum.lean` for any number, the Laurent expansion of 2.3.3 on a ball about
-the origin `Polyaxial/Expansion.lean`; the Laurent equations of 2.3.4 and 2.4.1–2.4.2 are
+the origin `Polyaxial/PolyaxialExpansion.lean`; the Laurent equations of 2.3.4 and 2.4.1–2.4.2 are
 `Polynomial/PolyaxialLaurent.lean`. The block anticommutator
 `∂_{x_j} x_j + x_j ∂_{x_j} = −2E_j − m_j` (`blockDirac_blockPosition_anticomm`) and
 `[E_j, x_j] = x_j` (`blockEuler_blockPosition_self`) are the one-block forms of

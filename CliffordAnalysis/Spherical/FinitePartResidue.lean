@@ -21,7 +21,7 @@ and from the strip `−n < μ < −n + 1` above (`tendsto_mul_finitePart`), and
 ## The argument
 
 In each strip the finite part is the Mellin-form continuation `F_N(μ + 1)` of
-`ClassicalAnalysis/HalfLinePowerResidues.lean` (`ofReal_finitePart_eq_halfLinePowerCont`), and the
+`ClassicalAnalysis/DistributionTheory/HalfLinePowerResidues.lean` (`ofReal_finitePart_eq_halfLinePowerCont`), and the
 continuations for `N = n − 1` and `N = n` agree above `−n` (`halfLinePowerCont_eq_of_le`). Its
 residue at `s = −(n − 1)` is `φ^{(n−1)}(0)/(n − 1)!` (`tendsto_mul_halfLinePowerCont`). For the
 normalization, `Γ(t + 1) = t(t − 1) ⋯ (t − k)Γ(t − k)` (`Gamma_add_one_eq_prod_mul`) gives

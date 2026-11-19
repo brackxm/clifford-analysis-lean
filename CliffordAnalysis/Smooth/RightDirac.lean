@@ -164,6 +164,21 @@ theorem smoothRightDirac_apply_eq_reverse (hf : DifferentiableAt ℝ (cliffordCo
   rw [reverse_smoothDirac_apply (differentiableAt_cliffordCoordinates_smoothReverse hf),
     smoothReverse_smoothReverse]
 
+/-! ## Realization and right multiplication by a constant -/
+
+/-- Realization intertwines right multiplication by a constant: `(P a)(x) = P(x) a`. -/
+theorem cliffordPolynomialRealize_polynomialRightMul (a : EuclideanCliffordAlgebra n)
+    (P : CliffordPolynomial n) (x : EuclideanPoint n) :
+    cliffordPolynomialRealize n (polynomialRightMul a P) x =
+      cliffordPolynomialRealize n P x * a := by
+  induction P using TensorProduct.inductionOn with
+  | tmul b p =>
+      change cliffordPolynomialRealize n (polynomialRightMul a (CliffordPolynomial.tmul b p)) x =
+        cliffordPolynomialRealize n (CliffordPolynomial.tmul b p) x * a
+      rw [polynomialRightMul_tmul, cliffordPolynomialRealize_tmul, cliffordPolynomialRealize_tmul,
+        smul_mul_assoc]
+  | add P Q hP hQ => simp only [map_add, Pi.add_apply, hP, hQ, add_mul]
+
 /-! ## Agreement with the polynomial right Dirac operator -/
 
 /-- Realization commutes with reversion of the Clifford coefficient. -/

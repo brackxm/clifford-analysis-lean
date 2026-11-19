@@ -79,7 +79,7 @@ def dxWedgeLinear : (Finset (Fin m) → S) →ₗ[ℝ] (Finset (Fin m) → S) wh
 
 theorem dxWedgeLinear_pow_apply (n : ℕ) (w : Finset (Fin m) → S) :
     (dxWedgeLinear m S ^ n) w = dxWedge^[n] w := by
-  rw [Module.End.pow_apply]
+  rw [pow_apply_eq_iterate]
   rfl
 
 variable (m S) in

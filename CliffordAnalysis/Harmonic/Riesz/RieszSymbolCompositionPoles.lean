@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Riesz.RieszSymbolPoleValues
-public import ClassicalAnalysis.SimplePoleIteratedCircleAverage
+public import ClassicalAnalysis.Calculus.SimplePoleIteratedCircleAverage
 
 /-!
 # The law `(−iy)^α (−iy)^β = (−iy)^{α+β}` through the poles, `m` even

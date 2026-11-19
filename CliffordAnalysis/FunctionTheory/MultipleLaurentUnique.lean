@@ -92,7 +92,7 @@ theorem analyticOnNhd_tsum_ofReal_mul_pow {c : ℕ → ℝ} {R : ℝ} (hR : 0 < 
   rw [Metric.mem_ball, dist_zero_right] at hz
   rw [Metric.mem_eball, edist_zero_right]
   refine lt_of_lt_of_le ?_ hrad
-  rw [enorm_eq_nnnorm, ENNReal.coe_lt_coe, ← NNReal.coe_lt_coe, coe_nnnorm,
+  rw [eNorm_eq_nnNorm, ENNReal.coe_lt_coe, ← NNReal.coe_lt_coe, coe_nnNorm,
     Real.coe_toNNReal _ hR.le]
   exact hz
 

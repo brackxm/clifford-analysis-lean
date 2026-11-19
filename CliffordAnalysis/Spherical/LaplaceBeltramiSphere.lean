@@ -119,7 +119,7 @@ theorem polynomialHarmonic_fischerHarmonicPart (hn : 0 < n) (m : ℕ) (P : Cliff
 
 /-- `(R ∘ L) P` summed over the harmonic Fischer decompositions of the components of `P`: for a
 real-linear `L` with `R (L (|x|^{2j} Q)) = R (L Q)`, `R (L P) = R (L G)`. -/
-theorem fischerHarmonicPart_aux {V : Type*} [AddCommGroup V] [Module ℝ V]
+theorem map_eq_map_fischerHarmonicPart {V : Type*} [AddCommGroup V] [Module ℝ V]
     (T : CliffordPolynomial n →ₗ[ℝ] V)
     (hT : ∀ j Q, T (polynomialRadiusPower j Q) = T Q) {m : ℕ} {P : CliffordPolynomial n}
     (hP : ∀ k, m < k → cliffordHomogeneousComponent k P = 0) :
@@ -132,11 +132,14 @@ theorem fischerHarmonicPart_aux {V : Type*} [AddCommGroup V] [Module ℝ V]
   rw [map_sum, map_sum]
   exact Finset.sum_congr rfl fun j _ => hT j _
 
+@[deprecated (since := "2026-11-18")] alias fischerHarmonicPart_aux :=
+  map_eq_map_fischerHarmonicPart
+
 /-- The assembled harmonic polynomial agrees with `P` on the sphere. -/
 theorem sphereRestrict_fischerHarmonicPart {m : ℕ} {P : CliffordPolynomial n}
     (hP : ∀ k, m < k → cliffordHomogeneousComponent k P = 0) :
     sphereRestrict n (fischerHarmonicPart m P) = sphereRestrict n P :=
-  (fischerHarmonicPart_aux (sphereRestrict n) sphereRestrict_polynomialRadiusPower hP).symm
+  (map_eq_map_fischerHarmonicPart (sphereRestrict n) sphereRestrict_polynomialRadiusPower hP).symm
 
 /-- **`(Δ_S P)|_S = (Δ_S G)|_S`** for the harmonic `G = fischerHarmonicPart m P`: `Δ_S` commutes
 with `|x|^{2j}`, which is `1` on the sphere.  No hypothesis on `n`. -/
@@ -144,7 +147,8 @@ theorem sphereRestrict_polynomialLaplaceBeltrami_fischerHarmonicPart {m : ℕ}
     {P : CliffordPolynomial n} (hP : ∀ k, m < k → cliffordHomogeneousComponent k P = 0) :
     sphereRestrict n (polynomialLaplaceBeltrami (fischerHarmonicPart m P)) =
       sphereRestrict n (polynomialLaplaceBeltrami P) := by
-  have h := fischerHarmonicPart_aux (sphereRestrict n ∘ₗ polynomialLaplaceBeltramiLinearMap n)
+  have h := map_eq_map_fischerHarmonicPart (sphereRestrict n ∘ₗ polynomialLaplaceBeltramiLinearMap
+      n)
     (fun j Q => by
       simp only [LinearMap.comp_apply, polynomialLaplaceBeltramiLinearMap_apply]
       exact sphereRestrict_polynomialLaplaceBeltrami_polynomialRadiusPower j Q) hP
@@ -354,10 +358,10 @@ theorem polynomialLaplaceBeltrami_tmul (a : EuclideanCliffordAlgebra n)
     rw [polynomialEuler_eq_sum, scalarEuler_apply]
     simp only [polynomialPartialDerivative_tmul, polynomialCoordinateMultiplication_tmul]
     exact (TensorProduct.tmul_sum _ _ _).symm
-  rw [polynomialLaplaceBeltrami, polynomialLaplacian_tmul, polynomialRadiusSquared_tmul, hE,
+  rw [polynomialLaplaceBeltrami, polynomialLaplacian_tmul, polynomialRadiusSq_tmul, hE,
     show ((n : ℝ) - 2) • CliffordPolynomial.tmul a p =
       CliffordPolynomial.tmul a (((n : ℝ) - 2) • p) from (TensorProduct.tmul_smul _ _ _).symm,
-    ← TensorProduct.tmul_add, hE, scalarLaplaceBeltrami, scalarRadiusSquared]
+    ← TensorProduct.tmul_add, hE, scalarLaplaceBeltrami, scalarRadiusSq, ClassicalAnalysis.polyRadiusSq]
   exact (TensorProduct.tmul_sub _ _ _).symm
 
 /-- **`Δ_S` commutes with an orthogonal change of variables** on Clifford polynomials,

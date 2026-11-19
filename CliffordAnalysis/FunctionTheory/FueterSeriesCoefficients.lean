@@ -28,18 +28,18 @@ source's `V_α = CK(x^α/α!)` is `ckBookFueterPolynomial α`, so its coefficien
 
 ## Main results
 
-* `smoothCKMonogenicOnNhd_ckAnalyticSeries_and_ckSpatialMultiDeriv` — [BDS82, 11.3.7] as a
+* `smoothCKMonogenicOnNhd_ckAnalyticSeries_and_ckSpatialPartialMulti` — [BDS82, 11.3.7] as a
   whole: the sum `f` is monogenic on the ball and `α! a_α = ∂^α f(0, c)`.
-* `ckSpatialIteratedDeriv_ckAnalyticSeries` — [BDS82, 11.3.7]: for every sequence
+* `ckSpatialPartialWord_ckAnalyticSeries` — [BDS82, 11.3.7]: for every sequence
   `l ∈ {1,…,n}^k` with exponent `α`, `∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} f(0, c) = α! a_α`, the source's
   `λ_{l₁…l_k}`.
 * `ckAnalyticTerm_eq_ckBookFueterPolynomial_mul` — [BDS82, 11.3.7, "precisely the multiple
   Taylor series"]: every term of the series is `V_α(x₀, x − c) ∂^α f(0, c)` with the source's
   `V_α` (`ckBookFueterPolynomial`) and `∂^α` along the word of `α`
-  (`ckSpatialMultiDeriv`); `ckAnalyticSeries_eq_ckAnalyticSeries_ckSpatialMultiDeriv` sums this.
+  (`ckSpatialPartialMulti`); `ckAnalyticSeries_eq_ckAnalyticSeries_ckSpatialPartialMulti` sums this.
 * `eq_of_eventuallyEq_ckAnalyticSeries` — the coefficients of a convergent Fueter series are
   determined by its sum near `(0, c)`.
-* `ckSpatialIteratedDeriv_eq_of_ckWordExponent_eq` — the spatial derivatives of a function
+* `ckSpatialPartialWord_eq_of_ckWordExponent_eq` — the spatial derivatives of a function
   analytic at a point depend only on the exponent of the sequence `l`.
 
 ## Relation to the source
@@ -176,11 +176,11 @@ theorem card_filter_ckWordExponent_mul {k : ℕ} (l : Fin k → Fin n) :
 /-- **The spatial derivatives depend only on the exponent**: at a point where `F` is analytic,
 `∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} F = ∂_{x_{m₁}} ⋯ ∂_{x_{m_k}} F` when `l` and `m` have the same
 exponent, by the symmetry of the iterated derivative. -/
-theorem ckSpatialIteratedDeriv_eq_of_ckWordExponent_eq
+theorem ckSpatialPartialWord_eq_of_ckWordExponent_eq
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {p : ℝ × EuclideanPoint n}
     (hF : AnalyticAt ℝ (ckCoordinates F) p) {k : ℕ} {l m : Fin k → Fin n}
     (h : ckWordExponent (List.ofFn l) = ckWordExponent (List.ofFn m)) :
-    ckSpatialIteratedDeriv F p l = ckSpatialIteratedDeriv F p m := by
+    ckSpatialPartialWord F p l = ckSpatialPartialWord F p m := by
   have hsort : l ∘ Tuple.sort l = m ∘ Tuple.sort m := by
     apply List.ofFn_injective
     refine List.Perm.eq_of_sortedLE (List.sortedLE_ofFn_iff.2 (Tuple.monotone_sort l))
@@ -188,13 +188,16 @@ theorem ckSpatialIteratedDeriv_eq_of_ckWordExponent_eq
     exact (Equiv.Perm.ofFn_comp_perm _ l).trans
       ((perm_of_ckWordExponent_eq h).trans (Equiv.Perm.ofFn_comp_perm _ m).symm)
   have key : ∀ (q : Fin k → Fin n) (τ : Equiv.Perm (Fin k)),
-      ckSpatialIteratedDeriv F p (q ∘ τ) = ckSpatialIteratedDeriv F p q := by
+      ckSpatialPartialWord F p (q ∘ τ) = ckSpatialPartialWord F p q := by
     intro q τ
-    simp only [ckSpatialIteratedDeriv]
+    simp only [ckSpatialPartialWord]
     congr 1
     exact (hF.contDiffAt (n := ⊤)).iteratedFDeriv_comp_perm
       (fun j => ckSpatialDirection (q j)) τ
   rw [← key l (Tuple.sort l), hsort, key]
+
+@[deprecated (since := "2026-11-18")]
+alias ckSpatialIteratedDeriv_eq_of_ckWordExponent_eq := ckSpatialPartialWord_eq_of_ckWordExponent_eq
 
 /-! ## The coefficients on lines through the centre -/
 
@@ -308,11 +311,11 @@ theorem iteratedFDeriv_ckAnalyticSeries_spatial (hn : n ≠ 0) (c : EuclideanPoi
 `r < R`, the sum `f` of `∑_α V_α(x₀, x − c) a_α` satisfies
 `∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} f(0, c) = α! a_α` for every `l ∈ {1,…,n}^k` with exponent `α`; `α! a_α`
 is the coefficient `λ_α` of the source's `V_α = CK(x^α/α!)`. -/
-theorem ckSpatialIteratedDeriv_ckAnalyticSeries (hn : n ≠ 0) (c : EuclideanPoint n) {R : ℝ}
+theorem ckSpatialPartialWord_ckAnalyticSeries (hn : n ≠ 0) (c : EuclideanPoint n) {R : ℝ}
     (hR : 0 < R) {a : (Fin n →₀ ℕ) → EuclideanCliffordAlgebra n}
     (ha : ∀ r, 0 ≤ r → r < R → Summable fun α => ‖𝔈 (a α)‖ * r ^ α.degree) {k : ℕ}
     (l : Fin k → Fin n) :
-    ckSpatialIteratedDeriv (ckAnalyticSeries c a) (0, c) l =
+    ckSpatialPartialWord (ckAnalyticSeries c a) (0, c) l =
       (ckExponentFactorial (ckWordExponent (List.ofFn l)) : ℝ) •
         a (ckWordExponent (List.ofFn l)) := by
   classical
@@ -325,12 +328,12 @@ theorem ckSpatialIteratedDeriv_ckAnalyticSeries (hn : n ≠ 0) (c : EuclideanPoi
   have hA : AnalyticAt ℝ (ckCoordinates F) (0, c) :=
     analyticOnNhd_ckCoordinates (Nat.one_le_iff_ne_zero.mpr hn) Metric.isOpen_ball hF _ hp₀
   set d : (Fin k → Fin n) → EuclideanCliffordCoordinates n :=
-    fun m => 𝔈 (ckSpatialIteratedDeriv F (0, c) m)
+    fun m => 𝔈 (ckSpatialPartialWord F (0, c) m)
   have hd : ∀ m, d m = iteratedFDeriv ℝ k (ckCoordinates F) (0, c)
       (fun j => ckSpatialDirection (m j)) := fun m => by
-    simp [d, ckSpatialIteratedDeriv]
+    simp [d, ckSpatialPartialWord]
   have hsymm : ∀ m : Fin k → Fin n, ckWordExponent (List.ofFn m) = β → d m = d l :=
-    fun m hm => by simp only [d, ckSpatialIteratedDeriv_eq_of_ckWordExponent_eq hA hm]
+    fun m hm => by simp only [d, ckSpatialPartialWord_eq_of_ckWordExponent_eq hA hm]
   apply (𝔈).injective
   rw [map_smul]
   change d l = _
@@ -382,21 +385,29 @@ theorem ckSpatialIteratedDeriv_ckAnalyticSeries (hn : n ≠ 0) (c : EuclideanPoi
   rw [hc', ← hN]
   ring
 
+@[deprecated (since := "2026-11-18")]
+alias ckSpatialIteratedDeriv_ckAnalyticSeries := ckSpatialPartialWord_ckAnalyticSeries
+
 /-- `∂^α F(p)`: the spatial derivative along the word of `α` (`ckFueterExponentWord`),
 `∂_{x_1}^{α_1} ⋯ ∂_{x_n}^{α_n} F(p)`. -/
-def ckSpatialMultiDeriv (F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n)
+def ckSpatialPartialMulti (F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n)
     (p : ℝ × EuclideanPoint n) (α : Fin n →₀ ℕ) : EuclideanCliffordAlgebra n :=
-  ckSpatialIteratedDeriv F p (ckFueterExponentWord α).get
+  ckSpatialPartialWord F p (ckFueterExponentWord α).get
+
+@[deprecated (since := "2026-11-18")] alias ckSpatialMultiDeriv := ckSpatialPartialMulti
 
 /-- **`∂^α f(0, c) = α! a_α`**, `n ≥ 1` [BDS82, 11.3.7, pp. 75–76]. -/
-theorem ckSpatialMultiDeriv_ckAnalyticSeries (hn : n ≠ 0) (c : EuclideanPoint n) {R : ℝ}
+theorem ckSpatialPartialMulti_ckAnalyticSeries (hn : n ≠ 0) (c : EuclideanPoint n) {R : ℝ}
     (hR : 0 < R) {a : (Fin n →₀ ℕ) → EuclideanCliffordAlgebra n}
     (ha : ∀ r, 0 ≤ r → r < R → Summable fun α => ‖𝔈 (a α)‖ * r ^ α.degree)
     (α : Fin n →₀ ℕ) :
-    ckSpatialMultiDeriv (ckAnalyticSeries c a) (0, c) α =
+    ckSpatialPartialMulti (ckAnalyticSeries c a) (0, c) α =
       (ckExponentFactorial α : ℝ) • a α := by
-  rw [ckSpatialMultiDeriv, ckSpatialIteratedDeriv_ckAnalyticSeries hn c hR ha,
+  rw [ckSpatialPartialMulti, ckSpatialPartialWord_ckAnalyticSeries hn c hR ha,
     ofFn_get_ckFueterExponentWord, ckWordExponent_ckFueterExponentWord]
+
+@[deprecated (since := "2026-11-18")]
+alias ckSpatialMultiDeriv_ckAnalyticSeries := ckSpatialPartialMulti_ckAnalyticSeries
 
 /-- **A convergent Fueter series is the multiple Taylor series of its sum**, termwise, `n ≥ 1`
 [BDS82, 11.3.7, Proposition, pp. 75–76]: the term `V_α(x₀, x − c) a_α` of `f = ckAnalyticSeries c a`
@@ -406,23 +417,27 @@ theorem ckAnalyticTerm_eq_ckBookFueterPolynomial_mul (hn : n ≠ 0) (c : Euclide
     (ha : ∀ r, 0 ≤ r → r < R → Summable fun α => ‖𝔈 (a α)‖ * r ^ α.degree)
     (α : Fin n →₀ ℕ) (p : ℝ × EuclideanPoint n) :
     ckAnalyticTerm c (a α) α p = ckRealize n (ckBookFueterPolynomial α) (p.1, p.2 - c) *
-      ckSpatialMultiDeriv (ckAnalyticSeries c a) (0, c) α := by
-  rw [ckSpatialMultiDeriv_ckAnalyticSeries hn c hR ha, ckBookFueterPolynomial, map_smul,
+      ckSpatialPartialMulti (ckAnalyticSeries c a) (0, c) α := by
+  rw [ckSpatialPartialMulti_ckAnalyticSeries hn c hR ha, ckBookFueterPolynomial, map_smul,
     Pi.smul_apply, smul_mul_smul_comm, inv_mul_cancel₀ (ckExponentFactorial_cast_ne_zero α),
     one_smul, ckAnalyticTerm]
 
 /-- **The Fueter series of `f` with the coefficients `∂^α f(0, c)/α!`**, `n ≥ 1`
 [BDS82, 11.3.7, pp. 75–76]: `f = ∑_α V_α(x₀, x − c) ∂^α f(0, c)/α!` with this library's
 `V_α = CK(x^α)`, the series of `f` being its multiple Taylor series. -/
-theorem ckAnalyticSeries_eq_ckAnalyticSeries_ckSpatialMultiDeriv (hn : n ≠ 0)
+theorem ckAnalyticSeries_eq_ckAnalyticSeries_ckSpatialPartialMulti (hn : n ≠ 0)
     (c : EuclideanPoint n) {R : ℝ} (hR : 0 < R) {a : (Fin n →₀ ℕ) → EuclideanCliffordAlgebra n}
     (ha : ∀ r, 0 ≤ r → r < R → Summable fun α => ‖𝔈 (a α)‖ * r ^ α.degree) :
     ckAnalyticSeries c a = ckAnalyticSeries c fun α =>
-      ((ckExponentFactorial α : ℝ))⁻¹ • ckSpatialMultiDeriv (ckAnalyticSeries c a) (0, c) α := by
+      ((ckExponentFactorial α : ℝ))⁻¹ • ckSpatialPartialMulti (ckAnalyticSeries c a) (0, c) α := by
   congr 1
   funext α
-  rw [ckSpatialMultiDeriv_ckAnalyticSeries hn c hR ha, smul_smul,
+  rw [ckSpatialPartialMulti_ckAnalyticSeries hn c hR ha, smul_smul,
     inv_mul_cancel₀ (ckExponentFactorial_cast_ne_zero α), one_smul]
+
+@[deprecated (since := "2026-11-18")]
+alias ckAnalyticSeries_eq_ckAnalyticSeries_ckSpatialMultiDeriv :=
+  ckAnalyticSeries_eq_ckAnalyticSeries_ckSpatialPartialMulti
 
 /-- **The coefficients of a convergent Fueter series are unique**, `n ≥ 1`
 [BDS82, 11.3.7, pp. 75–76]: two convergent series `∑_α V_α(x₀, x − c) a_α` and
@@ -433,28 +448,32 @@ theorem eq_of_eventuallyEq_ckAnalyticSeries (hn : n ≠ 0) (c : EuclideanPoint n
     (hb : ∀ r, 0 ≤ r → r < R' → Summable fun α => ‖𝔈 (b α)‖ * r ^ α.degree)
     (h : ckAnalyticSeries c a =ᶠ[𝓝 (0, c)] ckAnalyticSeries c b) : a = b := by
   funext α
-  have hd : ckSpatialMultiDeriv (ckAnalyticSeries c a) (0, c) α =
-      ckSpatialMultiDeriv (ckAnalyticSeries c b) (0, c) α := by
+  have hd : ckSpatialPartialMulti (ckAnalyticSeries c a) (0, c) α =
+      ckSpatialPartialMulti (ckAnalyticSeries c b) (0, c) α := by
     have hco : ckCoordinates (ckAnalyticSeries c a) =ᶠ[𝓝 (0, c)]
         ckCoordinates (ckAnalyticSeries c b) := h.fun_comp 𝔈
-    simp only [ckSpatialMultiDeriv, ckSpatialIteratedDeriv,
+    simp only [ckSpatialPartialMulti, ckSpatialPartialWord,
       (hco.iteratedFDeriv ℝ _).eq_of_nhds]
-  rw [ckSpatialMultiDeriv_ckAnalyticSeries hn c hR ha,
-    ckSpatialMultiDeriv_ckAnalyticSeries hn c hR' hb] at hd
+  rw [ckSpatialPartialMulti_ckAnalyticSeries hn c hR ha,
+    ckSpatialPartialMulti_ckAnalyticSeries hn c hR' hb] at hd
   exact smul_right_injective _ (ckExponentFactorial_cast_ne_zero α) hd
 
 /-- **[BDS82, 11.3.7, Proposition, pp. 75–76]**, `n ≥ 1`: if `∑_α |a_α| r^{|α|}` converges for
 `r < R`, the series `∑_α V_α(x₀, x − c) a_α` represents a monogenic function `f` on the ball
 `‖(x₀, x − c)‖ < R/K`, and its coefficients are those of the multiple Taylor series of `f` about
 `(0, c)`: `α! a_α = ∂^α f(0, c)`. -/
-theorem smoothCKMonogenicOnNhd_ckAnalyticSeries_and_ckSpatialMultiDeriv (hn : n ≠ 0)
+theorem smoothCKMonogenicOnNhd_ckAnalyticSeries_and_ckSpatialPartialMulti (hn : n ≠ 0)
     (c : EuclideanPoint n) {R : ℝ} (hR : 0 < R) {a : (Fin n →₀ ℕ) → EuclideanCliffordAlgebra n}
     (ha : ∀ r, 0 ≤ r → r < R → Summable fun α => ‖𝔈 (a α)‖ * r ^ α.degree) :
     SmoothCKMonogenicOnNhd (ckAnalyticSeries c a) (Metric.ball (0, c) (R / ckFueterConst n)) ∧
-      ∀ α, ckSpatialMultiDeriv (ckAnalyticSeries c a) (0, c) α =
+      ∀ α, ckSpatialPartialMulti (ckAnalyticSeries c a) (0, c) α =
         (ckExponentFactorial α : ℝ) • a α :=
   ⟨smoothCKMonogenicOnNhd_ckAnalyticSeries hn c ha,
-    ckSpatialMultiDeriv_ckAnalyticSeries hn c hR ha⟩
+    ckSpatialPartialMulti_ckAnalyticSeries hn c hR ha⟩
+
+@[deprecated (since := "2026-11-18")]
+alias smoothCKMonogenicOnNhd_ckAnalyticSeries_and_ckSpatialMultiDeriv :=
+  smoothCKMonogenicOnNhd_ckAnalyticSeries_and_ckSpatialPartialMulti
 
 end CliffordAnalysis
 

@@ -5,9 +5,9 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.CKBiregularRepresentation
-public import CliffordAnalysis.FunctionTheory.CKBiregularLaurent
-public import CliffordAnalysis.FunctionTheory.CKBiregularHartogs
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularRepresentation
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularLaurent
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularHartogs
 
 /-!
 # [BP86]: Series expansions for the biregular functions of Clifford analysis
@@ -31,7 +31,7 @@ Where the formal statement departs from the paper:
 * Corollary 2.3 is stated with the iterated mean over `B(a, R) × B(b, R)`;
 * Theorem 3.1, Theorem 4.1, Remark (ii) of §4 and Proposition 4.2 use the joint continuity of a
   biregular function, which [BP84, Theorem 2.4], the Hartogs theorem, gives
-  (`FunctionTheory/CKBiregularHartogs.lean`, `locallyBounded_of_isCKBiregular`); they ask `1 ≤ n`,
+  (`FunctionTheory/CK/CKBiregularHartogs.lean`, `locallyBounded_of_isCKBiregular`); they ask `1 ≤ n`,
   which the paper's standing bounds on `m`, `k` (p. 42) imply;
 * the terms of Theorem 3.1 are given by their properties, not by the paper's formulas (3.1) and
   (3.3)–(3.5): biregular in `ℝ^{m+1} × ℝ^{k+1}`, off `{x = 0} ∪ {y = 0}`, off `{y = 0}` and off

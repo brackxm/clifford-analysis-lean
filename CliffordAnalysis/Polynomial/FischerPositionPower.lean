@@ -70,8 +70,8 @@ private theorem polynomialPositionPower_real_smul
 /-- Two position operators are minus one squared-radius multiplication. -/
 private theorem polynomialPositionPower_two
     {n : ℕ} (f : CliffordPolynomial n) :
-    polynomialPositionPower 2 f = -polynomialRadiusSquared f := by
-  simp [polynomialPositionPower, polynomialRadiusSquared_apply]
+    polynomialPositionPower 2 f = -polynomialRadiusSq f := by
+  simp [polynomialPositionPower, polynomialRadiusSq_apply]
 
 /-- Radial powers are even position powers, with the sign coming from
 `X² = -|x|²`. -/
@@ -83,7 +83,7 @@ theorem polynomialRadiusPower_eq_sign_polynomialPositionPower
   | zero => simp
   | succ j ih =>
       rw [polynomialRadiusPower_succ, ih]
-      change polynomialRadiusSquaredLinearMap _ = _
+      change polynomialRadiusSqLinearMap _ = _
       rw [map_smul, show 2 * (j + 1) = 2 + 2 * j by ring, polynomialPositionPower_add,
         polynomialPositionPower_two, smul_neg, pow_succ, mul_neg_one, neg_smul, neg_neg]
       rfl

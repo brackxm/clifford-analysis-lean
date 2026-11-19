@@ -53,11 +53,11 @@ theorem smoothCKDirac_sum_mul_const {ι : Type*} (s : Finset ι)
     {p : ℝ × EuclideanPoint n} (hG : ∀ i ∈ s, DifferentiableAt ℝ (ckCoordinates (G i)) p) :
     smoothCKDirac (fun q => ∑ i ∈ s, G i q * c i) p = ∑ i ∈ s, smoothCKDirac (G i) p * c i := by
   set R : ι → EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n :=
-    fun i => cliffordCoordinateMulRight (c i)
+    fun i => cliffordCoordMulRight (c i)
   have hcoord : ckCoordinates (fun q => ∑ i ∈ s, G i q * c i) =
       fun q => ∑ i ∈ s, R i (ckCoordinates (G i) q) := by
     funext q
-    simp [R, cliffordCoordinateMulRight_apply, ckCoordinates, map_sum]
+    simp [R, cliffordCoordMulRight_eq, ckCoordinates, map_sum]
   have hdiff : ∀ i ∈ s, DifferentiableAt ℝ (fun q => R i (ckCoordinates (G i) q)) p :=
     fun i hi => (R i).differentiableAt.comp p (hG i hi)
   have hD : DifferentiableAt ℝ (ckCoordinates (fun q => ∑ i ∈ s, G i q * c i)) p := by
@@ -69,14 +69,14 @@ theorem smoothCKDirac_sum_mul_const {ι : Type*} (s : Finset ι)
     exact ((R i).hasFDerivAt.comp p (hG i hi).hasFDerivAt).fderiv
   have hcomm : ∀ i j v, cliffordCoordinateMulι j (R i v) = R i (cliffordCoordinateMulι j v) := by
     intro i j v
-    simp [R, cliffordCoordinateMulRight_apply, cliffordCoordinateMulι, mul_assoc]
+    simp [R, cliffordCoordMulRight_eq, cliffordCoordinateMulι, mul_assoc]
   apply (euclideanCliffordCoordinateEquiv n).injective
   rw [euclideanCliffordCoordinateEquiv_smoothCKDirac hD, hfd, map_sum]
   simp only [sum_apply, ContinuousLinearMap.comp_apply, map_sum, hcomm]
   rw [Finset.sum_comm, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun i hi => ?_
   have h1 : 𝔈 (smoothCKDirac (G i) p * c i) = R i (𝔈 (smoothCKDirac (G i) p)) := by
-    simp [R, cliffordCoordinateMulRight_apply]
+    simp [R, cliffordCoordMulRight_eq]
   rw [h1, euclideanCliffordCoordinateEquiv_smoothCKDirac (hG i hi), map_add, map_sum]
 
 /-- `(∂₀ + D)(a + x b)` at a point of `axialDomain n U`, for `a`, `b` smooth on `U` only. -/

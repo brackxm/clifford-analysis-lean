@@ -82,12 +82,14 @@ def vecPolar (x : EuclideanPoint n) (α θ : ℝ) : EuclideanCliffordAlgebra n :
     (euclideanNormSq x ^ ((α - 1) / 2) * sin θ) • CliffordAlgebra.ι (euclideanQuadraticForm n) x
 
 /-- `(a + b e)(c + d e) = (ac − bdr) + (ad + bc) e` when `e² = −r`. -/
-theorem polar_mul_aux (r a b c d : ℝ) (e : EuclideanCliffordAlgebra n)
+theorem smul_one_add_smul_mul_smul_one_add_smul (r a b c d : ℝ) (e : EuclideanCliffordAlgebra n)
     (hee : e * e = (-r) • (1 : EuclideanCliffordAlgebra n)) :
     (a • (1 : EuclideanCliffordAlgebra n) + b • e) * (c • 1 + d • e) =
       (a * c - b * d * r) • (1 : EuclideanCliffordAlgebra n) + (a * d + b * c) • e := by
   simp only [add_mul, mul_add, smul_mul_smul_comm, one_mul, mul_one, hee, smul_smul]
   module
+
+@[deprecated (since := "2026-11-18")] alias polar_mul_aux := smul_one_add_smul_mul_smul_one_add_smul
 
 /-- **The product rule** `ρ^α e^{θω} ρ^β e^{φω} = ρ^{α+β} e^{(θ+φ)ω}`, `x ≠ 0`, by `ω² = −1`
 [DSS92, III.2.3, (2.2), p. 317]. -/
@@ -109,7 +111,8 @@ theorem vecPolar_mul {x : EuclideanPoint n} (hx : x ≠ 0) (α β θ ψ : ℝ) :
     have h := rpow_add hr ((α - 1) / 2 + (β - 1) / 2) 1
     rw [rpow_one] at h
     rw [← rpow_add hr, ← h]; congr 1; ring
-  rw [vecPolar, vecPolar, polar_mul_aux _ _ _ _ _ _ (ι_mul_ι_self x), vecPolar, cos_add, sin_add]
+  rw [vecPolar, vecPolar, smul_one_add_smul_mul_smul_one_add_smul _ _ _ _ _ _ (ι_mul_ι_self x),
+      vecPolar, cos_add, sin_add]
   congr 2
   · linear_combination (cos θ * cos ψ) * h1 - (sin θ * sin ψ) * h4
   · linear_combination (cos θ * sin ψ) * h2 + (sin θ * cos ψ) * h3
@@ -262,7 +265,7 @@ theorem eq_zero_of_smul_one_add_smul_ι_eq_zero {x : EuclideanPoint n} (hx : x �
   have h2 := congrArg (fun y => (a • (1 : EuclideanCliffordAlgebra n) +
     (-b) • CliffordAlgebra.ι (euclideanQuadraticForm n) x) * y) h
   simp only [mul_zero] at h2
-  rw [polar_mul_aux _ _ _ _ _ _ (ι_mul_ι_self x),
+  rw [smul_one_add_smul_mul_smul_one_add_smul _ _ _ _ _ _ (ι_mul_ι_self x),
     show a * b + -b * a = 0 by ring, zero_smul, add_zero] at h2
   have h3 : a * a - -b * b * euclideanNormSq x = 0 := by
     rcases smul_eq_zero.1 h2 with h4 | h4
@@ -308,7 +311,7 @@ theorem exists_eq_vectorPowerBranch_of_continuous' {x : EuclideanPoint n} (hx : 
   have hrec : ∀ α β, A (α + β) = A α * A β - B α * B β * r ∧
       B (α + β) = A α * B β + B α * A β := fun α β => by
     have h := hP1 α β
-    rw [polar_mul_aux _ _ _ _ _ _ (ι_mul_ι_self x)] at h
+    rw [smul_one_add_smul_mul_smul_one_add_smul _ _ _ _ _ _ (ι_mul_ι_self x)] at h
     obtain ⟨h1, h2⟩ := coeff_eq_of_smul_one_add_smul_ι_eq hx h
     exact ⟨h1.symm, h2.symm⟩
   obtain ⟨hA1, hB1⟩ : A 1 = 0 ∧ B 1 = 1 :=

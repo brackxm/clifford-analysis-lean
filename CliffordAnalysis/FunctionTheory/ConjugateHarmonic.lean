@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.CKPrimitive
+public import CliffordAnalysis.FunctionTheory.CK.CKPrimitive
 public import CliffordAnalysis.Harmonic.PolymonogenicRegularity
 
 /-!

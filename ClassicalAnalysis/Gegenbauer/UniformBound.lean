@@ -149,7 +149,7 @@ theorem hasFPowerSeriesOnBall_gegenbauerCircleCoeff (μ : ℝ) {e : ℂ} (he : �
     norm_num
   r_pos := by norm_num
   hasSum := fun {y} hy => by
-    rw [Metric.mem_eball, edist_zero_right, enorm_eq_nnnorm] at hy
+    rw [Metric.mem_eball, edist_zero_right, eNorm_eq_nnNorm] at hy
     have hy' : ‖y‖ < 1 / 2 := by
       have : (‖y‖₊ : ENNReal) < ((1 / 2 : NNReal) : ENNReal) := hy
       exact_mod_cast ENNReal.coe_lt_coe.mp this

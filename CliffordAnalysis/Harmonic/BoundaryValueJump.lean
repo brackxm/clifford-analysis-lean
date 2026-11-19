@@ -222,7 +222,7 @@ theorem jump_eq_of_integral_eq_jump {Ω : Set (EuclideanPoint (n + 1))} (hΩ : I
     rw [h2, ← h1, hint, Pi.zero_apply, mul_zero]
   have iu := continuous_hasCompactSupport_trace hΩ k b.continuous b.hasCompactSupport hbΩ hu
   have hpos : 0 < ∫ y, b (k.insertNth 0 y) * u (k.insertNth 0 y) := by
-    refine Continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero
+    refine Continuous.integral_pos_of_hasCompactSupport_nonneg_ne_zero
       (x := fun j => x₀ (k.succAbove j)) iu.1 iu.2 (fun y => ?_) ?_
     · simp only [Pi.zero_apply]
       by_cases hy : k.insertNth (0 : ℝ) y ∈ tsupport b

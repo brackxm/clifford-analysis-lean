@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.AdjointSplitting
+public import ClassicalAnalysis.Operator.AdjointSplitting
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 
@@ -114,7 +114,7 @@ theorem antisymm_eq_half_trace_smul_spinEps {φ : Fin 2 → Fin 2 → ℂ}
   have h00 : φ 0 0 = 0 := by have := hφ 0 0; linear_combination this / 2
   have h11 : φ 1 1 = 0 := by have := hφ 1 1; linear_combination this / 2
   have h10 := hφ 0 1
-  fin_cases A <;> fin_cases B <;> simp [Fin.sum_univ_two, h00, h11, h10] <;> try ring
+  fin_cases A <;> fin_cases B <;> simp [Fin.sum_univ_two, h00, h11, h10] <;> ring
 
 /-- `φ_Aψ^A = −φ^Aψ_A`. -/
 theorem sum_mul_spinRaise_eq_neg (φ ψ : Fin 2 → ℂ) :

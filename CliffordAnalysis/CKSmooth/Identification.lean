@@ -144,29 +144,15 @@ theorem ckIdentification_injective : Function.Injective (ckIdentification n) := 
   rw [← hl a, ← hl b, h']
 
 /-- The splitting `ℝ^{n+1} → ℝ × ℝⁿ`, `y ↦ (y₀, (y₁, …, yₙ))`. -/
+@[deprecated "use `ckPointEquiv n`" (since := "2026-11-18")]
 noncomputable def ckSplitCLM (n : ℕ) : EuclideanPoint (n + 1) →L[ℝ] ℝ × EuclideanPoint n :=
-  LinearMap.toContinuousLinearMap
-    { toFun := fun y => (y 0, Fin.tail y)
-      map_add' := fun y z => by ext <;> simp [Fin.tail]
-      map_smul' := fun c y => by ext <;> simp [Fin.tail] }
+  ckPointEquiv n
 
-@[simp]
-theorem ckSplitCLM_apply (y : EuclideanPoint (n + 1)) : ckSplitCLM n y = (y 0, Fin.tail y) :=
-  rfl
-
-theorem ckSplitCLM_standardBasisVector_zero :
-    ckSplitCLM n (standardBasisVector 0) = ((1 : ℝ), (0 : EuclideanPoint n)) := by
-  ext j
-  · simp [standardBasisVector]
-  · simp [standardBasisVector, Fin.tail, Fin.succ_ne_zero]
-
-theorem ckSplitCLM_standardBasisVector_succ (j : Fin n) :
-    ckSplitCLM n (standardBasisVector j.succ) = ((0 : ℝ), standardBasisVector j) := by
-  ext k
-  · simp [standardBasisVector, (Fin.succ_ne_zero j).symm]
-  · by_cases hk : k = j
-    · subst hk; simp [standardBasisVector, Fin.tail]
-    · simp [standardBasisVector, Fin.tail, hk, Fin.succ_inj]
+@[deprecated (since := "2026-11-18")] alias ckSplitCLM_apply := ckPointEquiv_apply
+@[deprecated (since := "2026-11-18")]
+alias ckSplitCLM_standardBasisVector_zero := ckPointEquiv_standardBasisVector_zero
+@[deprecated (since := "2026-11-18")]
+alias ckSplitCLM_standardBasisVector_succ := ckPointEquiv_standardBasisVector_succ
 
 /-- `ψ` in coordinates, as a continuous linear map. -/
 noncomputable def ckIdentificationCoordinates (n : ℕ) :
@@ -179,59 +165,56 @@ noncomputable def ckIdentificationCoordinates (n : ℕ) :
 `G(y) = ψ(F(y₀, y₁, …, yₙ))`, `D_{n+1} G(y) = e₀ ψ((∂₀ + D) F(y₀, …))` at every point where the
 coordinates of `F` are differentiable. -/
 theorem smoothDirac_ckIdentification {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
-    {y : EuclideanPoint (n + 1)} (hF : DifferentiableAt ℝ (ckCoordinates F) (ckSplitCLM n y)) :
-    smoothDirac (fun z => ckIdentification n (F (ckSplitCLM n z))) y =
-      ckE0 n * ckIdentification n (smoothCKDirac F (ckSplitCLM n y)) := by
+    {y : EuclideanPoint (n + 1)} (hF : DifferentiableAt ℝ (ckCoordinates F) (ckPointEquiv n y)) :
+    smoothDirac (fun z => ckIdentification n (F (ckPointEquiv n z))) y =
+      ckE0 n * ckIdentification n (smoothCKDirac F (ckPointEquiv n y)) := by
   set e := euclideanCliffordCoordinateEquiv n
-  set D := fderiv ℝ (ckCoordinates F) (ckSplitCLM n y)
+  set D := fderiv ℝ (ckCoordinates F) (ckPointEquiv n y)
   set Ψ := ckIdentificationCoordinates n
-  have hc : cliffordCoordinates (fun z => ckIdentification n (F (ckSplitCLM n z))) =
-      Ψ ∘ ckCoordinates F ∘ ckSplitCLM n := by
+  have hc : cliffordCoordinates (fun z => ckIdentification n (F (ckPointEquiv n z))) =
+      Ψ ∘ ckCoordinates F ∘ ckPointEquiv n := by
     funext z
     simp [Ψ, ckIdentificationCoordinates, cliffordCoordinates, ckCoordinates]
-  have hHas : HasFDerivAt (cliffordCoordinates fun z => ckIdentification n (F (ckSplitCLM n z)))
-      (Ψ.comp (D.comp (ckSplitCLM n))) y := by
+  have hHas : HasFDerivAt (cliffordCoordinates fun z => ckIdentification n (F (ckPointEquiv n z)))
+      (Ψ.comp (D.comp (ckPointEquiv n : _ →L[ℝ] _))) y := by
     rw [hc]
-    exact Ψ.hasFDerivAt.comp y (hF.hasFDerivAt.comp y (ckSplitCLM n).hasFDerivAt)
-  have hpart : ∀ i, smoothPartial i (fun z => ckIdentification n (F (ckSplitCLM n z))) y =
-      ckIdentification n (e.symm (D (ckSplitCLM n (standardBasisVector i)))) := fun i => by
+    exact Ψ.hasFDerivAt.comp y (hF.hasFDerivAt.comp y (ckPointEquiv n).hasFDerivAt)
+  have hpart : ∀ i, smoothPartial i (fun z => ckIdentification n (F (ckPointEquiv n z))) y =
+      ckIdentification n (e.symm (D (ckPointEquiv n (standardBasisVector i)))) := fun i => by
     apply (euclideanCliffordCoordinateEquiv (n + 1)).injective
     rw [← cliffordCoordinates_apply,
       cliffordCoordinates_smoothPartial_apply i _ y hHas.differentiableAt, hHas.fderiv]
     simp [Ψ, ckIdentificationCoordinates, e]
-  have hCK : smoothCKDirac F (ckSplitCLM n y) = e.symm (D ((1 : ℝ), (0 : EuclideanPoint n))) +
+  have hCK : smoothCKDirac F (ckPointEquiv n y) = e.symm (D ((1 : ℝ), (0 : EuclideanPoint n))) +
       ∑ j, CliffordAlgebra.ι _ (standardBasisVector j) *
         e.symm (D ((0 : ℝ), standardBasisVector j)) := by
     apply e.injective
     rw [euclideanCliffordCoordinateEquiv_smoothCKDirac hF]
     simp [cliffordCoordinateMulι, e, D, map_add, map_sum]
   rw [smoothDirac, Fin.sum_univ_succ, hCK, map_add, map_sum, mul_add, Finset.mul_sum]
-  simp only [hpart, smul_eq_mul, ckSplitCLM_standardBasisVector_zero, ckSplitCLM_standardBasisVector_succ,
+  simp only [hpart, smul_eq_mul, ckPointEquiv_standardBasisVector_zero, ckPointEquiv_standardBasisVector_succ,
     ι_succ_eq_ckE0_mul_ckIdentification, map_mul, mul_assoc]
 
 /-- The inverse of the splitting, `(x₀, x) ↦ (x₀, x₁, …, xₙ)`. -/
+@[deprecated "use `(ckPointEquiv n).symm`" (since := "2026-11-18")]
 noncomputable def ckUnsplitCLM (n : ℕ) : ℝ × EuclideanPoint n →L[ℝ] EuclideanPoint (n + 1) :=
-  LinearMap.toContinuousLinearMap
-    { toFun := fun p => Fin.cons p.1 p.2
-      map_add' := fun p q => by ext i; refine Fin.cases ?_ (fun j => ?_) i <;> simp
-      map_smul' := fun c p => by ext i; refine Fin.cases ?_ (fun j => ?_) i <;> simp }
+  (ckPointEquiv n).symm
 
-theorem ckUnsplitCLM_ckSplitCLM (y : EuclideanPoint (n + 1)) : ckUnsplitCLM n (ckSplitCLM n y) = y := by
-  ext i; refine Fin.cases ?_ (fun j => ?_) i <;> simp [ckUnsplitCLM, Fin.tail]
-
-theorem ckSplitCLM_ckUnsplitCLM (p : ℝ × EuclideanPoint n) : ckSplitCLM n (ckUnsplitCLM n p) = p := by
-  simp [ckUnsplitCLM]
+@[deprecated (since := "2026-11-18")]
+alias ckUnsplitCLM_ckSplitCLM := ContinuousLinearEquiv.symm_apply_apply
+@[deprecated (since := "2026-11-18")]
+alias ckSplitCLM_ckUnsplitCLM := ContinuousLinearEquiv.apply_symm_apply
 
 /-- **Monogenicity of `(x₀, x)` is monogenicity on `ℝ^{n+1}` after the `e₀` identification**, at a
 point: `F` is smooth near `(y₀, …)` with `(∂₀ + D) F = 0` there exactly when `G = ψ ∘ F ∘ split` is
 smooth near `y` with `D_{n+1} G(y) = 0`. -/
 theorem smoothCKMonogenicAt_iff_smoothMonogenicAt_ckIdentification
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {y : EuclideanPoint (n + 1)} :
-    SmoothCKMonogenicAt F (ckSplitCLM n y) ↔
-      SmoothMonogenicAt (fun z => ckIdentification n (F (ckSplitCLM n z))) y := by
+    SmoothCKMonogenicAt F (ckPointEquiv n y) ↔
+      SmoothMonogenicAt (fun z => ckIdentification n (F (ckPointEquiv n z))) y := by
   set Ψ := ckIdentificationCoordinates n
-  have hc : cliffordCoordinates (fun z => ckIdentification n (F (ckSplitCLM n z))) =
-      Ψ ∘ ckCoordinates F ∘ ckSplitCLM n := by
+  have hc : cliffordCoordinates (fun z => ckIdentification n (F (ckPointEquiv n z))) =
+      Ψ ∘ ckCoordinates F ∘ ckPointEquiv n := by
     funext z
     simp [Ψ, ckIdentificationCoordinates, cliffordCoordinates, ckCoordinates]
   have hΨ : Function.Injective Ψ := fun a b h => by
@@ -243,19 +226,19 @@ theorem smoothCKMonogenicAt_iff_smoothMonogenicAt_ckIdentification
   obtain ⟨L, hL⟩ := (Ψ : EuclideanCliffordCoordinates n →ₗ[ℝ] EuclideanCliffordCoordinates (n + 1))
     |>.exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 hΨ)
   have hL' : ∀ c, L (Ψ c) = c := fun c => LinearMap.congr_fun hL c
-  have hsmooth : ContDiffAt ℝ ∞ (ckCoordinates F) (ckSplitCLM n y) ↔
-      CliffordSmoothAt (fun z => ckIdentification n (F (ckSplitCLM n z))) y := by
+  have hsmooth : ContDiffAt ℝ ∞ (ckCoordinates F) (ckPointEquiv n y) ↔
+      CliffordSmoothAt (fun z => ckIdentification n (F (ckPointEquiv n z))) y := by
     rw [CliffordSmoothAt, hc]
-    refine ⟨fun h => Ψ.contDiff.contDiffAt.comp y (h.comp y (ckSplitCLM n).contDiff.contDiffAt),
+    refine ⟨fun h => Ψ.contDiff.contDiffAt.comp y (h.comp y (ckPointEquiv n).contDiff.contDiffAt),
       fun h => ?_⟩
     have hF : ckCoordinates F = (LinearMap.toContinuousLinearMap L) ∘
-        (Ψ ∘ ckCoordinates F ∘ ckSplitCLM n) ∘ ckUnsplitCLM n := by
+        (Ψ ∘ ckCoordinates F ∘ ckPointEquiv n) ∘ (ckPointEquiv n).symm := by
       funext p
-      simp only [Function.comp_apply, LinearMap.coe_toContinuousLinearMap', hL', ckSplitCLM_ckUnsplitCLM]
+      simp only [Function.comp_apply, LinearMap.coe_toContinuousLinearMap', hL', ContinuousLinearEquiv.apply_symm_apply]
     rw [hF]
     refine (LinearMap.toContinuousLinearMap L).contDiff.contDiffAt.comp _ (ContDiffAt.comp _ ?_
-      (ckUnsplitCLM n).contDiff.contDiffAt)
-    rwa [ckUnsplitCLM_ckSplitCLM]
+      (ckPointEquiv n).symm.contDiff.contDiffAt)
+    rwa [ContinuousLinearEquiv.symm_apply_apply]
   refine ⟨fun h => ⟨hsmooth.1 h.1, ?_⟩, fun h => ⟨hsmooth.2 h.1, ?_⟩⟩
   · rw [smoothDirac_ckIdentification (h.1.differentiableAt (by simp)), h.2, map_zero, mul_zero]
   · have hd := (hsmooth.2 h.1).differentiableAt (by simp)
@@ -270,19 +253,19 @@ monogenic for the Dirac operator of `ℝ^{n+1}` near the corresponding set. -/
 theorem smoothCKMonogenicOnNhd_iff_smoothMonogenicOnNhd_ckIdentification
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)} :
     SmoothCKMonogenicOnNhd F Ω ↔
-      SmoothMonogenicOnNhd (fun z => ckIdentification n (F (ckSplitCLM n z))) (ckSplitCLM n ⁻¹' Ω) := by
+      SmoothMonogenicOnNhd (fun z => ckIdentification n (F (ckPointEquiv n z))) (ckPointEquiv n ⁻¹' Ω) := by
   refine ⟨fun h y hy => smoothCKMonogenicAt_iff_smoothMonogenicAt_ckIdentification.1 (h _ hy),
     fun h p hp => ?_⟩
   have h' := smoothCKMonogenicAt_iff_smoothMonogenicAt_ckIdentification.2
-    (h (ckUnsplitCLM n p) (by rw [Set.mem_preimage, ckSplitCLM_ckUnsplitCLM]; exact hp))
-  rwa [ckSplitCLM_ckUnsplitCLM] at h'
+    (h ((ckPointEquiv n).symm p) (by rw [Set.mem_preimage, ContinuousLinearEquiv.apply_symm_apply]; exact hp))
+  rwa [ContinuousLinearEquiv.apply_symm_apply] at h'
 
 /-- **CK-monogenic polynomials are monogenic on `ℝ^{n+1}`**: `f` lies in `ker (∂₀ + D)` exactly when
 its realization, carried to `Cl_{0,n+1}` by the `e₀` identification, is monogenic for the Dirac
 operator of `ℝ^{n+1}` on all of `ℝ^{n+1}`. -/
 theorem mem_ckMonogenicSubmodule_iff_smoothMonogenicOnNhd_ckIdentification (f : CKPolynomial n) :
     f ∈ ckMonogenicSubmodule n ↔
-      SmoothMonogenicOnNhd (fun z => ckIdentification n (ckRealize n f (ckSplitCLM n z))) Set.univ := by
+      SmoothMonogenicOnNhd (fun z => ckIdentification n (ckRealize n f (ckPointEquiv n z))) Set.univ := by
   rw [← smoothCKMonogenicOnNhd_univ_ckRealize_iff,
     smoothCKMonogenicOnNhd_iff_smoothMonogenicOnNhd_ckIdentification, Set.preimage_univ]
 
@@ -383,8 +366,8 @@ theorem exists_ckIdentification_add_mul_ckE0 (a : EuclideanCliffordAlgebra (n + 
 /-- The coordinates of `ψ ∘ F ∘ split` are `Ψ ∘ (coordinates of F) ∘ split`. -/
 theorem cliffordCoordinates_ckIdentification_comp
     (F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n) :
-    cliffordCoordinates (fun z => ckIdentification n (F (ckSplitCLM n z))) =
-      ckIdentificationCoordinates n ∘ ckCoordinates F ∘ ckSplitCLM n := by
+    cliffordCoordinates (fun z => ckIdentification n (F (ckPointEquiv n z))) =
+      ckIdentificationCoordinates n ∘ ckCoordinates F ∘ ckPointEquiv n := by
   funext z
   simp [ckIdentificationCoordinates, cliffordCoordinates, ckCoordinates]
 
@@ -394,9 +377,9 @@ theorem cliffordCoordinates_ckIdentification_comp
 `F₂` are monogenic of `(x₀, x)` at `split y`. -/
 theorem smoothMonogenicAt_ckIdentification_add_iff
     {F₁ F₂ : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {y : EuclideanPoint (n + 1)} :
-    SmoothMonogenicAt (fun z => ckIdentification n (F₁ (ckSplitCLM n z)) +
-        ckIdentification n (F₂ (ckSplitCLM n z)) * ckE0 n) y ↔
-      SmoothCKMonogenicAt F₁ (ckSplitCLM n y) ∧ SmoothCKMonogenicAt F₂ (ckSplitCLM n y) := by
+    SmoothMonogenicAt (fun z => ckIdentification n (F₁ (ckPointEquiv n z)) +
+        ckIdentification n (F₂ (ckPointEquiv n z)) * ckE0 n) y ↔
+      SmoothCKMonogenicAt F₁ (ckPointEquiv n y) ∧ SmoothCKMonogenicAt F₂ (ckPointEquiv n y) := by
   set e := euclideanCliffordCoordinateEquiv n
   set e' := euclideanCliffordCoordinateEquiv (n + 1)
   set Φ : EuclideanCliffordCoordinates n × EuclideanCliffordCoordinates n →ₗ[ℝ]
@@ -421,48 +404,48 @@ theorem smoothMonogenicAt_ckIdentification_add_iff
   set LL := LinearMap.toContinuousLinearMap L
   set H : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n × EuclideanCliffordCoordinates n :=
     fun p => (ckCoordinates F₁ p, ckCoordinates F₂ p)
-  have hc : cliffordCoordinates (fun z => ckIdentification n (F₁ (ckSplitCLM n z)) +
-      ckIdentification n (F₂ (ckSplitCLM n z)) * ckE0 n) = ΦL ∘ H ∘ ckSplitCLM n := by
+  have hc : cliffordCoordinates (fun z => ckIdentification n (F₁ (ckPointEquiv n z)) +
+      ckIdentification n (F₂ (ckPointEquiv n z)) * ckE0 n) = ΦL ∘ H ∘ ckPointEquiv n := by
     funext z
     simp only [cliffordCoordinates, Function.comp_apply, ΦL, LinearMap.coe_toContinuousLinearMap',
       hΦ, H, ckCoordinates]
     simp [e, e']
-  have hsmooth : ContDiffAt ℝ ∞ H (ckSplitCLM n y) ↔
-      CliffordSmoothAt (fun z => ckIdentification n (F₁ (ckSplitCLM n z)) +
-        ckIdentification n (F₂ (ckSplitCLM n z)) * ckE0 n) y := by
+  have hsmooth : ContDiffAt ℝ ∞ H (ckPointEquiv n y) ↔
+      CliffordSmoothAt (fun z => ckIdentification n (F₁ (ckPointEquiv n z)) +
+        ckIdentification n (F₂ (ckPointEquiv n z)) * ckE0 n) y := by
     rw [CliffordSmoothAt, hc]
-    refine ⟨fun h => ΦL.contDiff.contDiffAt.comp y (h.comp y (ckSplitCLM n).contDiff.contDiffAt),
+    refine ⟨fun h => ΦL.contDiff.contDiffAt.comp y (h.comp y (ckPointEquiv n).contDiff.contDiffAt),
       fun h => ?_⟩
-    have hH : H = LL ∘ (ΦL ∘ H ∘ ckSplitCLM n) ∘ ckUnsplitCLM n := by
+    have hH : H = LL ∘ (ΦL ∘ H ∘ ckPointEquiv n) ∘ (ckPointEquiv n).symm := by
       funext p
       simp only [Function.comp_apply, LL, ΦL, LinearMap.coe_toContinuousLinearMap', hL',
-        ckSplitCLM_ckUnsplitCLM]
+        ContinuousLinearEquiv.apply_symm_apply]
     rw [hH]
-    refine LL.contDiff.contDiffAt.comp _ (ContDiffAt.comp _ ?_ (ckUnsplitCLM n).contDiff.contDiffAt)
-    rwa [ckUnsplitCLM_ckSplitCLM]
-  have hpair : ContDiffAt ℝ ∞ H (ckSplitCLM n y) ↔ ContDiffAt ℝ ∞ (ckCoordinates F₁) (ckSplitCLM n y) ∧
-      ContDiffAt ℝ ∞ (ckCoordinates F₂) (ckSplitCLM n y) :=
+    refine LL.contDiff.contDiffAt.comp _ (ContDiffAt.comp _ ?_ (ckPointEquiv n).symm.contDiff.contDiffAt)
+    rwa [ContinuousLinearEquiv.symm_apply_apply]
+  have hpair : ContDiffAt ℝ ∞ H (ckPointEquiv n y) ↔ ContDiffAt ℝ ∞ (ckCoordinates F₁) (ckPointEquiv n y) ∧
+      ContDiffAt ℝ ∞ (ckCoordinates F₂) (ckPointEquiv n y) :=
     ⟨fun h => ⟨contDiffAt_fst.comp _ h, contDiffAt_snd.comp _ h⟩, fun h => h.1.prodMk h.2⟩
-  have hD : ∀ (h₁ : DifferentiableAt ℝ (ckCoordinates F₁) (ckSplitCLM n y))
-      (h₂ : DifferentiableAt ℝ (ckCoordinates F₂) (ckSplitCLM n y)),
-      smoothDirac (fun z => ckIdentification n (F₁ (ckSplitCLM n z)) +
-        ckIdentification n (F₂ (ckSplitCLM n z)) * ckE0 n) y =
-      ckE0 n * (ckIdentification n (smoothCKDirac F₁ (ckSplitCLM n y)) +
-        ckIdentification n (smoothCKDirac F₂ (ckSplitCLM n y)) * ckE0 n) := fun h₁ h₂ => by
+  have hD : ∀ (h₁ : DifferentiableAt ℝ (ckCoordinates F₁) (ckPointEquiv n y))
+      (h₂ : DifferentiableAt ℝ (ckCoordinates F₂) (ckPointEquiv n y)),
+      smoothDirac (fun z => ckIdentification n (F₁ (ckPointEquiv n z)) +
+        ckIdentification n (F₂ (ckPointEquiv n z)) * ckE0 n) y =
+      ckE0 n * (ckIdentification n (smoothCKDirac F₁ (ckPointEquiv n y)) +
+        ckIdentification n (smoothCKDirac F₂ (ckPointEquiv n y)) * ckE0 n) := fun h₁ h₂ => by
     have d₁ : DifferentiableAt ℝ
-        (cliffordCoordinates fun z => ckIdentification n (F₁ (ckSplitCLM n z))) y := by
+        (cliffordCoordinates fun z => ckIdentification n (F₁ (ckPointEquiv n z))) y := by
       rw [cliffordCoordinates_ckIdentification_comp]
       exact (ckIdentificationCoordinates n).differentiableAt.comp y
-        (h₁.comp y (ckSplitCLM n).differentiableAt)
+        (h₁.comp y (ckPointEquiv n).differentiableAt)
     have d₂ : DifferentiableAt ℝ
-        (cliffordCoordinates fun z => ckIdentification n (F₂ (ckSplitCLM n z))) y := by
+        (cliffordCoordinates fun z => ckIdentification n (F₂ (ckPointEquiv n z))) y := by
       rw [cliffordCoordinates_ckIdentification_comp]
       exact (ckIdentificationCoordinates n).differentiableAt.comp y
-        (h₂.comp y (ckSplitCLM n).differentiableAt)
+        (h₂.comp y (ckPointEquiv n).differentiableAt)
     have d₃ : DifferentiableAt ℝ
-        (cliffordCoordinates fun z => ckIdentification n (F₂ (ckSplitCLM n z)) * ckE0 n) y := by
-      rw [show (fun z => ckIdentification n (F₂ (ckSplitCLM n z)) * ckE0 n) =
-          fun z => LinearMap.mulRight ℝ (ckE0 n) (ckIdentification n (F₂ (ckSplitCLM n z))) from rfl,
+        (cliffordCoordinates fun z => ckIdentification n (F₂ (ckPointEquiv n z)) * ckE0 n) y := by
+      rw [show (fun z => ckIdentification n (F₂ (ckPointEquiv n z)) * ckE0 n) =
+          fun z => LinearMap.mulRight ℝ (ckE0 n) (ckIdentification n (F₂ (ckPointEquiv n z))) from rfl,
         cliffordCoordinates_comp_linearMap]
       exact (cliffordCoordinateMap _).differentiableAt.comp y d₂
     rw [smoothDirac_add_apply d₁ d₃, smoothDirac_mul_const_apply d₂,
@@ -484,29 +467,29 @@ theorem smoothMonogenicAt_ckIdentification_add_iff
 /-- Every `Cl_{0,n+1}`-valued function on `ℝ^{n+1}` is `ψ ∘ F₁ ∘ split + (ψ ∘ F₂ ∘ split) e₀`. -/
 theorem exists_eq_ckIdentification_add (G : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)) :
     ∃ F₁ F₂ : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n,
-      G = fun z => ckIdentification n (F₁ (ckSplitCLM n z)) +
-        ckIdentification n (F₂ (ckSplitCLM n z)) * ckE0 n := by
+      G = fun z => ckIdentification n (F₁ (ckPointEquiv n z)) +
+        ckIdentification n (F₂ (ckPointEquiv n z)) * ckE0 n := by
   choose b c hbc using fun a : EuclideanCliffordAlgebra (n + 1) =>
     exists_ckIdentification_add_mul_ckE0 a
-  refine ⟨fun p => b (G (ckUnsplitCLM n p)), fun p => c (G (ckUnsplitCLM n p)), funext fun z => ?_⟩
-  simp only [ckUnsplitCLM_ckSplitCLM]
+  refine ⟨fun p => b (G ((ckPointEquiv n).symm p)), fun p => c (G ((ckPointEquiv n).symm p)), funext fun z => ?_⟩
+  simp only [ContinuousLinearEquiv.symm_apply_apply]
   exact hbc (G z)
 
 /-- **On sets**: `ψ ∘ F₁ ∘ split + (ψ ∘ F₂ ∘ split) e₀` is monogenic on `ℝ^{n+1}` near the set
 corresponding to `Ω` exactly when `F₁` and `F₂` solve `(∂₀ + D) F = 0` near `Ω`. -/
 theorem smoothMonogenicOnNhd_ckIdentification_add_iff
     {F₁ F₂ : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)} :
-    SmoothMonogenicOnNhd (fun z => ckIdentification n (F₁ (ckSplitCLM n z)) +
-        ckIdentification n (F₂ (ckSplitCLM n z)) * ckE0 n) (ckSplitCLM n ⁻¹' Ω) ↔
+    SmoothMonogenicOnNhd (fun z => ckIdentification n (F₁ (ckPointEquiv n z)) +
+        ckIdentification n (F₂ (ckPointEquiv n z)) * ckE0 n) (ckPointEquiv n ⁻¹' Ω) ↔
       SmoothCKMonogenicOnNhd F₁ Ω ∧ SmoothCKMonogenicOnNhd F₂ Ω := by
   refine ⟨fun h => ⟨fun p hp => ?_, fun p hp => ?_⟩, fun h y hy =>
     smoothMonogenicAt_ckIdentification_add_iff.2 ⟨h.1 _ hy, h.2 _ hy⟩⟩
   · have h' := (smoothMonogenicAt_ckIdentification_add_iff.1
-      (h (ckUnsplitCLM n p) (by rw [Set.mem_preimage, ckSplitCLM_ckUnsplitCLM]; exact hp))).1
-    rwa [ckSplitCLM_ckUnsplitCLM] at h'
+      (h ((ckPointEquiv n).symm p) (by rw [Set.mem_preimage, ContinuousLinearEquiv.apply_symm_apply]; exact hp))).1
+    rwa [ContinuousLinearEquiv.apply_symm_apply] at h'
   · have h' := (smoothMonogenicAt_ckIdentification_add_iff.1
-      (h (ckUnsplitCLM n p) (by rw [Set.mem_preimage, ckSplitCLM_ckUnsplitCLM]; exact hp))).2
-    rwa [ckSplitCLM_ckUnsplitCLM] at h'
+      (h ((ckPointEquiv n).symm p) (by rw [Set.mem_preimage, ContinuousLinearEquiv.apply_symm_apply]; exact hp))).2
+    rwa [ContinuousLinearEquiv.apply_symm_apply] at h'
 
 /-- **The Cauchy–Kovalevskaya extension for the Dirac operator of `ℝ^{n+1}`**
 [DSS92, II.0.2.4, Theorem, p. 151], `Cl_{0,n+1}`-valued, for polynomial data: for Clifford
@@ -516,16 +499,16 @@ of `ℝ^{n+1}` and equals
 does (`eqOn_ckIdentification_ckExtension`); every polynomial `Cl_{0,n+1}`-valued datum is of this form
 (`exists_ckIdentification_add_mul_ckE0`, pointwise). -/
 theorem smoothMonogenicOnNhd_ckIdentification_ckExtension (g₁ g₂ : CliffordPolynomial n) :
-    SmoothMonogenicOnNhd (fun z => ckIdentification n (ckRealize n (ckExtension g₁) (ckSplitCLM n z)) +
-        ckIdentification n (ckRealize n (ckExtension g₂) (ckSplitCLM n z)) * ckE0 n) Set.univ ∧
+    SmoothMonogenicOnNhd (fun z => ckIdentification n (ckRealize n (ckExtension g₁) (ckPointEquiv n z)) +
+        ckIdentification n (ckRealize n (ckExtension g₂) (ckPointEquiv n z)) * ckE0 n) Set.univ ∧
       ∀ y : EuclideanPoint (n + 1), y 0 = 0 →
-        ckIdentification n (ckRealize n (ckExtension g₁) (ckSplitCLM n y)) +
-            ckIdentification n (ckRealize n (ckExtension g₂) (ckSplitCLM n y)) * ckE0 n =
+        ckIdentification n (ckRealize n (ckExtension g₁) (ckPointEquiv n y)) +
+            ckIdentification n (ckRealize n (ckExtension g₂) (ckPointEquiv n y)) * ckE0 n =
           ckIdentification n (cliffordPolynomialRealize n g₁ (Fin.tail y)) +
             ckIdentification n (cliffordPolynomialRealize n g₂ (Fin.tail y)) * ckE0 n := by
-  refine ⟨?_, fun y hy => by rw [ckSplitCLM_apply, hy, ckRealize_zero_fst, ckRealize_zero_fst,
+  refine ⟨?_, fun y hy => by rw [ckPointEquiv_apply, hy, ckRealize_zero_fst, ckRealize_zero_fst,
     ckBoundaryEval_ckExtension, ckBoundaryEval_ckExtension]⟩
-  rw [← Set.preimage_univ (f := ckSplitCLM n), smoothMonogenicOnNhd_ckIdentification_add_iff]
+  rw [← Set.preimage_univ (f := ckPointEquiv n), smoothMonogenicOnNhd_ckIdentification_add_iff]
   exact ⟨(smoothCKMonogenicOnNhd_univ_ckRealize_iff _).2
       ((mem_ckMonogenicSubmodule).2 (ckDirac_ckExtension g₁)),
     (smoothCKMonogenicOnNhd_univ_ckRealize_iff _).2
@@ -538,20 +521,20 @@ equal to `ψ(g₁) + ψ(g₂) e₀` on an open piece of `{y₀ = 0}`, is `ψ(CK 
 theorem eqOn_ckIdentification_ckExtension (hn : 1 ≤ n) {g₁ g₂ : CliffordPolynomial n}
     {G : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
     {Ω W : Set (ℝ × EuclideanPoint n)} (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω)
-    (hG : SmoothMonogenicOnNhd G (ckSplitCLM n ⁻¹' Ω)) (hW : IsOpen W) (hWΩ : W ⊆ Ω)
+    (hG : SmoothMonogenicOnNhd G (ckPointEquiv n ⁻¹' Ω)) (hW : IsOpen W) (hWΩ : W ⊆ Ω)
     {p₀ : ℝ × EuclideanPoint n} (hp₀W : p₀ ∈ W) (hp₀ : p₀.1 = 0)
-    (h : ∀ p ∈ W, p.1 = 0 → G (ckUnsplitCLM n p) =
+    (h : ∀ p ∈ W, p.1 = 0 → G ((ckPointEquiv n).symm p) =
       ckIdentification n (cliffordPolynomialRealize n g₁ p.2) +
         ckIdentification n (cliffordPolynomialRealize n g₂ p.2) * ckE0 n) :
-    ∀ y ∈ ckSplitCLM n ⁻¹' Ω, G y =
-      ckIdentification n (ckRealize n (ckExtension g₁) (ckSplitCLM n y)) +
-        ckIdentification n (ckRealize n (ckExtension g₂) (ckSplitCLM n y)) * ckE0 n := by
+    ∀ y ∈ ckPointEquiv n ⁻¹' Ω, G y =
+      ckIdentification n (ckRealize n (ckExtension g₁) (ckPointEquiv n y)) +
+        ckIdentification n (ckRealize n (ckExtension g₂) (ckPointEquiv n y)) * ckE0 n := by
   obtain ⟨F₁, F₂, rfl⟩ := exists_eq_ckIdentification_add G
   obtain ⟨h₁, h₂⟩ := smoothMonogenicOnNhd_ckIdentification_add_iff.1 hG
   have hb : ∀ p ∈ W, p.1 = 0 → F₁ p = cliffordPolynomialRealize n g₁ p.2 ∧
       F₂ p = cliffordPolynomialRealize n g₂ p.2 := fun p hp hp0 => by
     have hp := h p hp hp0
-    simp only [ckSplitCLM_ckUnsplitCLM] at hp
+    simp only [ContinuousLinearEquiv.apply_symm_apply] at hp
     have h0 : ckIdentification n (F₁ p - cliffordPolynomialRealize n g₁ p.2) +
         ckIdentification n (F₂ p - cliffordPolynomialRealize n g₂ p.2) * ckE0 n = 0 := by
       rw [map_sub, map_sub, sub_mul, sub_add_sub_comm, hp, sub_self]
@@ -645,8 +628,8 @@ theorem smoothMonogenicOnNhd_ckIdentification_fueterSce (m : ℕ) {U : Set (ℝ 
     (h₀ : ∀ q ∈ U, axialTimeDeriv a q = b q + 2 * q.2 * axialRadialDeriv b q)
     (h₁ : ∀ q ∈ U, axialTimeDeriv b q = -(2 * axialRadialDeriv a q)) :
     SmoothMonogenicOnNhd (fun z => ckIdentification (2 * m + 1)
-        ((smoothCKLaplacian^[m] (smoothAxial (2 * m + 1) a b)) (ckSplitCLM (2 * m + 1) z)))
-      (ckSplitCLM (2 * m + 1) ⁻¹' axialDomain (2 * m + 1) U) :=
+        ((smoothCKLaplacian^[m] (smoothAxial (2 * m + 1) a b)) (ckPointEquiv (2 * m + 1) z)))
+      (ckPointEquiv (2 * m + 1) ⁻¹' axialDomain (2 * m + 1) U) :=
   smoothCKMonogenicOnNhd_iff_smoothMonogenicOnNhd_ckIdentification.1
     (smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_smoothAxial m hU ha hb h₀ h₁)
 
@@ -662,8 +645,8 @@ theorem smoothMonogenicOnNhd_ckIdentification_sommen (m k : ℕ) {U : Set (ℝ �
     {Q : EuclideanPoint (2 * m + 1) → EuclideanCliffordAlgebra (2 * m + 1)}
     (hQ : SmoothMonogenic Q) (hE : ∀ x, smoothEuler Q x = (k : ℝ) • Q x) :
     SmoothMonogenicOnNhd (fun z => ckIdentification (2 * m + 1)
-        ((smoothCKLaplacian^[k + m] (smoothAxialMul (2 * m + 1) a b Q)) (ckSplitCLM (2 * m + 1) z)))
-      (ckSplitCLM (2 * m + 1) ⁻¹' axialDomain (2 * m + 1) U) :=
+        ((smoothCKLaplacian^[k + m] (smoothAxialMul (2 * m + 1) a b Q)) (ckPointEquiv (2 * m + 1) z)))
+      (ckPointEquiv (2 * m + 1) ⁻¹' axialDomain (2 * m + 1) U) :=
   smoothCKMonogenicOnNhd_iff_smoothMonogenicOnNhd_ckIdentification.1
     (smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_smoothAxialMul m k hU ha hb h₀ h₁ hQ hE)
 

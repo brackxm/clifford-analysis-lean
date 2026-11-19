@@ -12,8 +12,8 @@ public import CliffordAnalysis.Hardy.DiracEigenHardyModes
 public import CliffordAnalysis.Harmonic.MonogenicModule
 public import CliffordAnalysis.Spherical.MultivectorSphericalMonogenic
 public import CliffordAnalysis.Spherical.SurfaceFischer
-public import ClassicalAnalysis.FourierMultiplierL2
-public import ClassicalAnalysis.LogFundamental
+public import ClassicalAnalysis.Fourier.FourierMultiplierL2
+public import ClassicalAnalysis.PotentialTheory.LogFundamental
 public import CliffordAnalysis.Hardy.GeneralizedCauchyBoundary
 public import CliffordAnalysis.Hardy.HilbertTransformDilation
 public import CliffordAnalysis.Spherical.GeneralizedHilbertKernels

@@ -214,7 +214,7 @@ theorem integral_inner_ballDiv {F : 𝔼 → 𝔼 →L[ℝ] V} {U : Set 𝔼} (h
   have hdiv : IntegrableOn (ballDiv F) D.inner :=
     (((continuousOn_ballDiv hU hF).mono hsub).integrableOn_compact hcpt).mono_set hin
   have hbd : ContinuousOn (fun ζ => F ζ (D.normal ζ)) D.boundary :=
-    (hF.continuousOn.mono fun x (hx : D.ρ x = 0) => hsub (le_of_eq hx)).clm_apply
+    (hF.continuousOn.mono fun x (hx : x ∈ {x | D.ρ x = 0}) => hsub (le_of_eq hx)).clm_apply
       (D.continuousOn_normal.mono fun x hx => D.gradient_ne_zero x hx)
   have hint := D.integrable_of_continuousOn hbd
   have hdF : ∀ x ∈ U, DifferentiableAt ℝ F x := fun x hx =>
@@ -255,7 +255,7 @@ theorem integral_outer_ballDiv {F : 𝔼 → 𝔼 →L[ℝ] V} {U K : Set 𝔼} 
       (((continuousOn_ballDiv hWo hFW).mono hTW).mono inter_subset_left)
       fun x _ hx => ballDiv_of_eventuallyEq_zero (hloc x hx)).mono_set hout
   have hbd : ContinuousOn (fun ζ => F ζ (D.normal ζ)) D.boundary :=
-    (hFW.continuousOn.mono fun x (hx : D.ρ x = 0) => hTW (ge_of_eq hx)).clm_apply
+    (hFW.continuousOn.mono fun x (hx : x ∈ {x | D.ρ x = 0}) => hTW (ge_of_eq hx)).clm_apply
       (D.continuousOn_normal.mono fun x hx => D.gradient_ne_zero x hx)
   have hint := D.integrable_of_continuousOn hbd
   have hdF : ∀ x ∈ W, DifferentiableAt ℝ F x := fun x hx =>
@@ -687,7 +687,7 @@ theorem integral_shell_ballDiv (hm : 0 < m) {F : 𝔼 → 𝔼 →L[ℝ] V} {U :
     ∫ x in D.outer ∩ ball 0 R, ballDiv F x =
       sphereFlux (fun y => F (0 + y)) R - ∫ ζ, F ζ (D.normal ζ) ∂D.surfaceMeasure := by
   obtain ⟨M, hM0, hMR, hM⟩ := exists_lt_subset_ball_zero (D.isCompact_le zero_le_one)
-    (D.nonempty_inner.mono fun x (hx : D.ρ x < 0) => show D.ρ x ≤ 0 from le_of_lt hx) hR
+    (D.nonempty_inner.mono fun x (hx : x ∈ {x | D.ρ x < 0}) => show D.ρ x ≤ 0 from le_of_lt hx) hR
   set r₁ := (2 * M + R) / 3
   set r₂ := (M + 2 * R) / 3
   have hMr₁ : M < r₁ := by simp only [r₁]; linarith

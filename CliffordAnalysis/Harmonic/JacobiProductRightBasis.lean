@@ -70,7 +70,7 @@ theorem blockRadiusSqMap_pow_mul (S : Finset (Fin n)) (i : ℕ) (F G : CliffordP
   induction i generalizing F with
   | zero => rfl
   | succ i ih =>
-      rw [pow_succ, Module.End.mul_apply, Module.End.mul_apply, blockRadiusSqMap_apply,
+      rw [pow_succ, mul_apply_eq_comp, mul_apply_eq_comp, blockRadiusSqMap_apply,
         blockRadiusSqMap_apply, blockPosition_mul, blockPosition_mul]
       exact (congrArg _ (neg_mul _ G).symm).trans (ih _)
 

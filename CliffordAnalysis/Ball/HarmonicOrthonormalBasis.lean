@@ -45,7 +45,7 @@ this file adds the basis property and (iii).
   its `Dₓ = ē₀ ∂ₓ`). No translation to the CK model is involved: `P ↦ P ē₀` is a linear
   isomorphism from the vector-valued onto the paravector-valued monogenics, with inverse
   `P ↦ P e₀` (`vectorEquivParavectorMonogenic`), and `[(P a, Q a)_B]₀ = [(P, Q)_B]₀` whenever
-  `a ā = 1` (`cliffordScalarCoord_gegenbauerInner_polynomialMulRight`), the source's
+  `a ā = 1` (`cliffordScalarCoord_gegenbauerInner_polynomialRightMul`), the source's
   `Re(v̄ w) = Re(e₀ v̄ w ē₀)`.
 
 The dimensions follow: `dim M⁺(ℝⁿ; ℝ^{0,n}; k) = dim M⁺(ℝ^{m+1}; ℝ ⊕ ē₀ℝ^{0,m}; k) =
@@ -324,54 +324,22 @@ theorem existsUnique_polynomialDirac_ofMvPolynomial_eq {k : ℕ} {P : CliffordPo
 
 /-! ### Right multiplication by a constant -/
 
-/-- Right multiplication `P ↦ P a` of a Clifford-valued polynomial by a constant `a`. -/
-def polynomialMulRight (a : EuclideanCliffordAlgebra n) :
-    CliffordPolynomial n →ₗ[ℝ] CliffordPolynomial n :=
-  LinearMap.rTensor _ (LinearMap.mulRight ℝ a)
+@[deprecated (since := "2026-11-18")] alias polynomialMulRight := polynomialRightMul
+@[deprecated (since := "2026-11-18")] alias polynomialMulRight_tmul := polynomialRightMul_tmul
+@[deprecated (since := "2026-11-18")] alias polynomialMulRight_one := polynomialRightMul_one
+@[deprecated (since := "2026-11-18")] alias cliffordPolynomialRealize_polynomialMulRight :=
+  cliffordPolynomialRealize_polynomialRightMul
 
-theorem polynomialMulRight_tmul (a b : EuclideanCliffordAlgebra n) (p : MvPolynomial (Fin n) ℝ) :
-    polynomialMulRight a (CliffordPolynomial.tmul b p) = CliffordPolynomial.tmul (b * a) p :=
-  rfl
-
+@[deprecated "use `← polynomialRightMul_mul`" (since := "2026-11-18")]
 theorem polynomialMulRight_mul (a b : EuclideanCliffordAlgebra n) (P : CliffordPolynomial n) :
-    polynomialMulRight b (polynomialMulRight a P) = polynomialMulRight (a * b) P := by
-  induction P using TensorProduct.inductionOn with
-  | tmul c p => exact congrArg (fun c => CliffordPolynomial.tmul c p) (mul_assoc c a b)
-  | add P Q hP hQ => simp only [map_add, hP, hQ]
+    polynomialRightMul b (polynomialRightMul a P) = polynomialRightMul (a * b) P :=
+  (polynomialRightMul_mul a b P).symm
 
-theorem polynomialMulRight_one (P : CliffordPolynomial n) : polynomialMulRight 1 P = P := by
-  induction P using TensorProduct.inductionOn with
-  | tmul c p => exact congrArg (fun c => CliffordPolynomial.tmul c p) (mul_one c)
-  | add P Q hP hQ => simp only [map_add, hP, hQ]
-
-/-- `D (P a) = (D P) a`: the Dirac operator acts from the left. -/
+@[deprecated "use `← polynomialRightMul_polynomialDirac`" (since := "2026-11-18")]
 theorem polynomialDirac_polynomialMulRight (a : EuclideanCliffordAlgebra n)
     (P : CliffordPolynomial n) :
-    polynomialDirac (polynomialMulRight a P) = polynomialMulRight a (polynomialDirac P) := by
-  induction P using TensorProduct.inductionOn with
-  | tmul c p =>
-    change polynomialDirac (CliffordPolynomial.tmul (c * a) p) =
-      polynomialMulRight a (polynomialDirac (CliffordPolynomial.tmul c p))
-    simp only [polynomialDirac_eq_sum_generator, map_sum, polynomialPartialDerivative_tmul,
-      CliffordPolynomial.tmul, TensorProduct.smul_tmul', smul_eq_mul]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [← CliffordPolynomial.tmul, polynomialMulRight_tmul, mul_assoc]
-  | add P Q hP hQ =>
-    have hadd : ∀ X Y : CliffordPolynomial n,
-        polynomialDirac (X + Y) = polynomialDirac X + polynomialDirac Y := fun X Y => by
-      simpa [polynomialDiracLinearMap_apply] using map_add polynomialDiracLinearMap X Y
-    rw [map_add, hadd, hP, hQ, hadd, map_add]
-
-theorem cliffordPolynomialRealize_polynomialMulRight (a : EuclideanCliffordAlgebra n)
-    (P : CliffordPolynomial n) (x : EuclideanPoint n) :
-    cliffordPolynomialRealize n (polynomialMulRight a P) x =
-      cliffordPolynomialRealize n P x * a := by
-  induction P using TensorProduct.inductionOn with
-  | tmul c p =>
-    change cliffordPolynomialRealize n (CliffordPolynomial.tmul (c * a) p) x =
-      cliffordPolynomialRealize n (CliffordPolynomial.tmul c p) x * a
-    rw [cliffordPolynomialRealize_tmul, cliffordPolynomialRealize_tmul, smul_mul_assoc]
-  | add P Q hP hQ => simp only [map_add, Pi.add_apply, hP, hQ, add_mul]
+    polynomialDirac (polynomialRightMul a P) = polynomialRightMul a (polynomialDirac P) :=
+  (polynomialRightMul_polynomialDirac a P).symm
 
 /-- A real-linear map of the Clifford algebra commutes with the coordinatewise integral of an
 integrable function. -/
@@ -390,9 +358,9 @@ theorem linearMap_cliffordIntegral (L : EuclideanCliffordAlgebra n →ₗ[ℝ] E
   rw [L'.integral_comp_comm hF]
 
 /-- **The ball pairing under right multiplication**: `(P a, Q a)_B = ā (P, Q)_B a`. -/
-theorem gegenbauerInner_polynomialMulRight (hn : 0 < n) {α : ℝ} (hα : -1 < α)
+theorem gegenbauerInner_polynomialRightMul (hn : 0 < n) {α : ℝ} (hα : -1 < α)
     (a : EuclideanCliffordAlgebra n) (P Q : CliffordPolynomial n) :
-    gegenbauerInner α (polynomialMulRight a P) (polynomialMulRight a Q) =
+    gegenbauerInner α (polynomialRightMul a P) (polynomialRightMul a Q) =
       cliffordConj a * gegenbauerInner α P Q * a := by
   have h := linearMap_cliffordIntegral
     (LinearMap.mulRight ℝ a ∘ₗ LinearMap.mulLeft ℝ (cliffordConj a))
@@ -401,20 +369,26 @@ theorem gegenbauerInner_polynomialMulRight (hn : 0 < n) {α : ℝ} (hα : -1 < �
   rw [gegenbauerInner, ballInner, gegenbauerInner, ballInner, h]
   congr 1
   funext x
-  rw [cliffordPolynomialRealize_polynomialMulRight, cliffordPolynomialRealize_polynomialMulRight,
+  rw [cliffordPolynomialRealize_polynomialRightMul, cliffordPolynomialRealize_polynomialRightMul,
     cliffordConj_mul, mul_smul_comm, smul_mul_assoc, mul_assoc, mul_assoc, mul_assoc]
+
+@[deprecated (since := "2026-11-18")] alias gegenbauerInner_polynomialMulRight :=
+  gegenbauerInner_polynomialRightMul
 
 /-- **The real part of the ball pairing is invariant under right multiplication by a unit
 vector**: `[(P a, Q a)_B]₀ = [(P, Q)_B]₀` when `a ā = 1` ([Del07, Remark 7, p. 1060]:
 `Re(v̄ w) = Re(e₀ v̄ w ē₀)`). -/
-theorem cliffordScalarCoord_gegenbauerInner_polynomialMulRight (hn : 0 < n) {α : ℝ}
+theorem cliffordScalarCoord_gegenbauerInner_polynomialRightMul (hn : 0 < n) {α : ℝ}
     (hα : -1 < α) {a : EuclideanCliffordAlgebra n} (ha : a * cliffordConj a = 1)
     (P Q : CliffordPolynomial n) :
     cliffordScalarCoord n
-        (gegenbauerInner α (polynomialMulRight a P) (polynomialMulRight a Q)) =
+        (gegenbauerInner α (polynomialRightMul a P) (polynomialRightMul a Q)) =
       cliffordScalarCoord n (gegenbauerInner α P Q) := by
-  rw [gegenbauerInner_polynomialMulRight hn hα, mul_assoc, cliffordScalarCoord_mul_comm,
+  rw [gegenbauerInner_polynomialRightMul hn hα, mul_assoc, cliffordScalarCoord_mul_comm,
     mul_assoc, ha, mul_one]
+
+@[deprecated (since := "2026-11-18")] alias cliffordScalarCoord_gegenbauerInner_polynomialMulRight :=
+  cliffordScalarCoord_gegenbauerInner_polynomialRightMul
 
 /-! ### Paravector-valued polynomials in `ℝ^{m+1}` -/
 
@@ -489,27 +463,33 @@ theorem mem_euclideanParavectorMonogenicSubmodule {k : ℕ} {P : CliffordPolynom
     polynomialDiracLinearMap_apply]
 
 /-- `(∑ᵢ eᵢ Fᵢ) ē₀ = F₀ + ē₀ ∑ⱼ eⱼ (−Fⱼ)`. -/
-theorem polynomialMulRight_cliffordVectorField (F : Fin (m + 1) → MvPolynomial (Fin (m + 1)) ℝ) :
-    polynomialMulRight (cliffordConj (euclideanCliffordGenerator 0)) (cliffordVectorField F) =
+theorem polynomialRightMul_cliffordVectorField (F : Fin (m + 1) → MvPolynomial (Fin (m + 1)) ℝ) :
+    polynomialRightMul (cliffordConj (euclideanCliffordGenerator 0)) (cliffordVectorField F) =
       cliffordParavectorField (Fin.cons (F 0) fun j => -F j.succ) := by
   rw [cliffordVectorField, map_sum, Fin.sum_univ_succ, cliffordParavectorField]
-  simp only [polynomialMulRight_tmul, euclideanCliffordGenerator_zero_mul_cliffordConj,
+  simp only [polynomialRightMul_tmul, euclideanCliffordGenerator_zero_mul_cliffordConj,
     euclideanCliffordGenerator_succ_mul_cliffordConj, Fin.cons_zero, Fin.cons_succ]
   congr 1
   refine Finset.sum_congr rfl fun j _ => ?_
   simp only [CliffordPolynomial.tmul, TensorProduct.neg_tmul, TensorProduct.tmul_neg]
 
+@[deprecated (since := "2026-11-18")] alias polynomialMulRight_cliffordVectorField :=
+  polynomialRightMul_cliffordVectorField
+
 /-- `(f₀ + ē₀ ∑ⱼ eⱼ fⱼ) e₀ = e₀ f₀ + ∑ⱼ eⱼ (−fⱼ)`. -/
-theorem polynomialMulRight_cliffordParavectorField
+theorem polynomialRightMul_cliffordParavectorField
     (f : Fin (m + 1) → MvPolynomial (Fin (m + 1)) ℝ) :
-    polynomialMulRight (euclideanCliffordGenerator 0) (cliffordParavectorField f) =
+    polynomialRightMul (euclideanCliffordGenerator 0) (cliffordParavectorField f) =
       cliffordVectorField (Fin.cons (f 0) fun j => -f j.succ) := by
   rw [cliffordParavectorField, map_add, map_sum, cliffordVectorField, Fin.sum_univ_succ]
-  simp only [CliffordPolynomial.ofMvPolynomial, polynomialMulRight_tmul, one_mul,
+  simp only [CliffordPolynomial.ofMvPolynomial, polynomialRightMul_tmul, one_mul,
     cliffordConj_mul_euclideanCliffordGenerator_succ_mul, Fin.cons_zero, Fin.cons_succ]
   congr 1
   refine Finset.sum_congr rfl fun j _ => ?_
   simp only [CliffordPolynomial.tmul, TensorProduct.neg_tmul, TensorProduct.tmul_neg]
+
+@[deprecated (since := "2026-11-18")] alias polynomialMulRight_cliffordParavectorField :=
+  polynomialRightMul_cliffordParavectorField
 
 theorem isHomogeneous_cons_neg {k : ℕ} {F : Fin (m + 1) → MvPolynomial (Fin (m + 1)) ℝ}
     (hF : ∀ v, (F v).IsHomogeneous k) (v : Fin (m + 1)) :
@@ -519,22 +499,28 @@ theorem isHomogeneous_cons_neg {k : ℕ} {F : Fin (m + 1) → MvPolynomial (Fin 
   · simpa using hF 0
   · simpa using (hF j.succ).neg
 
-theorem polynomialMulRight_mem_euclideanParavectorMonogenicSubmodule {k : ℕ}
+theorem polynomialRightMul_mem_euclideanParavectorMonogenicSubmodule {k : ℕ}
     {P : CliffordPolynomial (m + 1)} (hP : P ∈ vectorMonogenicSubmodule (m + 1) k) :
-    polynomialMulRight (cliffordConj (euclideanCliffordGenerator 0)) P ∈
+    polynomialRightMul (cliffordConj (euclideanCliffordGenerator 0)) P ∈
       euclideanParavectorMonogenicSubmodule m k := by
   obtain ⟨⟨F, hF, rfl⟩, hD⟩ := mem_vectorMonogenicSubmodule.mp hP
   refine mem_euclideanParavectorMonogenicSubmodule.mpr ⟨⟨_, isHomogeneous_cons_neg hF,
-    (polynomialMulRight_cliffordVectorField F).symm⟩, ?_⟩
-  rw [polynomialDirac_polynomialMulRight, hD, map_zero]
+    (polynomialRightMul_cliffordVectorField F).symm⟩, ?_⟩
+  rw [← polynomialRightMul_polynomialDirac, hD, map_zero]
 
-theorem polynomialMulRight_mem_vectorMonogenicSubmodule {k : ℕ}
+@[deprecated (since := "2026-11-18")] alias polynomialMulRight_mem_euclideanParavectorMonogenicSubmodule :=
+  polynomialRightMul_mem_euclideanParavectorMonogenicSubmodule
+
+theorem polynomialRightMul_mem_vectorMonogenicSubmodule {k : ℕ}
     {P : CliffordPolynomial (m + 1)} (hP : P ∈ euclideanParavectorMonogenicSubmodule m k) :
-    polynomialMulRight (euclideanCliffordGenerator 0) P ∈ vectorMonogenicSubmodule (m + 1) k := by
+    polynomialRightMul (euclideanCliffordGenerator 0) P ∈ vectorMonogenicSubmodule (m + 1) k := by
   obtain ⟨⟨f, hf, rfl⟩, hD⟩ := mem_euclideanParavectorMonogenicSubmodule.mp hP
   refine mem_vectorMonogenicSubmodule.mpr ⟨⟨_, isHomogeneous_cons_neg hf,
-    (polynomialMulRight_cliffordParavectorField f).symm⟩, ?_⟩
-  rw [polynomialDirac_polynomialMulRight, hD, map_zero]
+    (polynomialRightMul_cliffordParavectorField f).symm⟩, ?_⟩
+  rw [← polynomialRightMul_polynomialDirac, hD, map_zero]
+
+@[deprecated (since := "2026-11-18")] alias polynomialMulRight_mem_vectorMonogenicSubmodule :=
+  polynomialRightMul_mem_vectorMonogenicSubmodule
 
 /-- **[Del07, p. 1050] in the `ℝⁿ` model: `P ↦ P ē₀` is a linear isomorphism from the
 vector-valued onto the paravector-valued homogeneous monogenic polynomials of degree `k`**, with
@@ -542,22 +528,22 @@ inverse `P ↦ P e₀`. -/
 def vectorEquivParavectorMonogenic (m k : ℕ) :
     vectorMonogenicSubmodule (m + 1) k ≃ₗ[ℝ] euclideanParavectorMonogenicSubmodule m k :=
   LinearEquiv.ofLinearMap
-    ((polynomialMulRight (cliffordConj (euclideanCliffordGenerator 0))).restrict fun _ hP =>
-      polynomialMulRight_mem_euclideanParavectorMonogenicSubmodule hP)
-    ((polynomialMulRight (euclideanCliffordGenerator 0)).restrict fun _ hP =>
-      polynomialMulRight_mem_vectorMonogenicSubmodule hP)
+    ((polynomialRightMul (cliffordConj (euclideanCliffordGenerator 0))).restrict fun _ hP =>
+      polynomialRightMul_mem_euclideanParavectorMonogenicSubmodule hP)
+    ((polynomialRightMul (euclideanCliffordGenerator 0)).restrict fun _ hP =>
+      polynomialRightMul_mem_vectorMonogenicSubmodule hP)
     (LinearMap.ext fun P => Subtype.ext <| by
       simp only [LinearMap.comp_apply, LinearMap.restrict_apply, LinearMap.id_apply]
-      rw [polynomialMulRight_mul, euclideanCliffordGenerator_zero_mul_cliffordConj,
-        polynomialMulRight_one])
+      rw [← polynomialRightMul_mul, euclideanCliffordGenerator_zero_mul_cliffordConj,
+        polynomialRightMul_one])
     (LinearMap.ext fun P => Subtype.ext <| by
       simp only [LinearMap.comp_apply, LinearMap.restrict_apply, LinearMap.id_apply]
-      rw [polynomialMulRight_mul, cliffordConj_mul_euclideanCliffordGenerator_zero,
-        polynomialMulRight_one])
+      rw [← polynomialRightMul_mul, cliffordConj_mul_euclideanCliffordGenerator_zero,
+        polynomialRightMul_one])
 
 theorem vectorEquivParavectorMonogenic_apply (k : ℕ) (P : vectorMonogenicSubmodule (m + 1) k) :
     (vectorEquivParavectorMonogenic m k P : CliffordPolynomial (m + 1)) =
-      polynomialMulRight (cliffordConj (euclideanCliffordGenerator 0)) P :=
+      polynomialRightMul (cliffordConj (euclideanCliffordGenerator 0)) P :=
   rfl
 
 end Paravector
@@ -722,7 +708,7 @@ theorem ballParavectorMonogenicBasis_apply {m k : ℕ} {ι : Type*} [Fintype ι]
     (hcard : Fintype.card ι = Module.finrank ℝ (sphericalHarmonicSubmodule (m + 1) (k + 1)))
     (i : ι) :
     (ballParavectorMonogenicBasis hs hON hcard i : CliffordPolynomial (m + 1)) =
-      polynomialMulRight (cliffordConj (euclideanCliffordGenerator 0))
+      polynomialRightMul (cliffordConj (euclideanCliffordGenerator 0))
         ((√((k : ℝ) + 1))⁻¹ • polynomialDirac (CliffordPolynomial.ofMvPolynomial (s i))) := by
   rw [ballParavectorMonogenicBasis, Module.Basis.map_apply, vectorEquivParavectorMonogenic_apply,
     ballVectorMonogenicBasis_apply]
@@ -744,7 +730,7 @@ theorem cliffordScalarCoord_gegenbauerInner_ballParavectorMonogenicBasis {m k : 
       cliffordConj (cliffordConj (euclideanCliffordGenerator 0)) = 1 := by
     rw [cliffordConj_cliffordConj, cliffordConj_mul_euclideanCliffordGenerator_zero]
   rw [ballParavectorMonogenicBasis_apply, ballParavectorMonogenicBasis_apply,
-    cliffordScalarCoord_gegenbauerInner_polynomialMulRight (Nat.succ_pos m) (by norm_num) hu,
+    cliffordScalarCoord_gegenbauerInner_polynomialRightMul (Nat.succ_pos m) (by norm_num) hu,
     ← ballVectorMonogenicBasis_apply (Nat.succ_pos m) hs hON hcard,
     ← ballVectorMonogenicBasis_apply (Nat.succ_pos m) hs hON hcard]
   exact cliffordScalarCoord_gegenbauerInner_ballVectorMonogenicBasis (Nat.succ_pos m) hs hON hcard

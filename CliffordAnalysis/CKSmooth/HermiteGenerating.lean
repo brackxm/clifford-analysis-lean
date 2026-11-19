@@ -9,7 +9,7 @@ public import CliffordAnalysis.Axial.CKFischerOrthogonality
 public import CliffordAnalysis.Axial.AxialExponential
 public import CliffordAnalysis.CKSmooth.Harmonic
 public import CliffordAnalysis.Spherical.InvariantPolynomial
-public import ClassicalAnalysis.LaguerreOrthogonality
+public import ClassicalAnalysis.SpecialFunctions.LaguerreOrthogonality
 
 /-!
 # The Hermite generating function

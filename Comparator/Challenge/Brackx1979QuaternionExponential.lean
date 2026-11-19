@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.QuaternionExponential
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionExponential
 
 /-!
 # The comparator challenge: [Bra79]
@@ -35,7 +35,7 @@ theorem theorem_1 {k : ℕ} {f : EuclideanPoint 4 → ℍ} {U : Set (EuclideanPo
     ∃ V : Set (EuclideanPoint 4), IsOpen V ∧ a ∈ V ∧ ∀ x ∈ V,
       HasSum (fun n => ∑ m ∈ Finset.range (min k (n + 1)), ∑ s : Fin (n - m) → Fin 3,
         ((x 0 - a 0) ^ m / m.factorial * ((n - m).factorial : ℝ)⁻¹) •
-          (fueterProduct s (x - a) * quaternionIterPartial (Fin.succ ∘ s) (quaternionDirac^[m] f) a))
+          (fueterProduct s (x - a) * quaternionPartialWord (Fin.succ ∘ s) (quaternionDirac^[m] f) a))
         (f x) := sorry
 
 /-- **[Bra79, Theorem 2], p. 267**: if `f` is left-`(k)`-entire, then for all `x ∈ ℝ⁴`
@@ -44,7 +44,7 @@ theorem theorem_2 {k : ℕ} {f : EuclideanPoint 4 → ℍ} (hf : ContDiff ℝ k 
     (hD : ∀ x, (quaternionDirac^[k] f) x = 0) (x : EuclideanPoint 4) :
     HasSum (fun n => ∑ m ∈ Finset.range (min k (n + 1)), ∑ s : Fin (n - m) → Fin 3,
       (x 0 ^ m / m.factorial * ((n - m).factorial : ℝ)⁻¹) •
-        (fueterProduct s x * quaternionIterPartial (Fin.succ ∘ s) (quaternionDirac^[m] f) 0))
+        (fueterProduct s x * quaternionPartialWord (Fin.succ ∘ s) (quaternionDirac^[m] f) 0))
       (f x) := sorry
 
 /-- **[Bra79, Theorem 3], p. 267**: the series `∑ₙ ∑_{(l)} (1/n!) z_{l₁} ⋯ z_{lₙ}`, considered as a

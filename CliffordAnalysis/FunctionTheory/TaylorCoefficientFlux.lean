@@ -216,10 +216,10 @@ theorem iteratedFDeriv_zero_eq_ballFluxMul_cauchyKernelPartial (hn : 1 ≤ n) {R
   have hy : (0 : EuclideanPoint (n + 1)) + R • 𝔢 u ≠ 0 := by
     rw [zero_add]
     exact smul_ne_zero hR.ne' (euclideanSpaceEquiv_unitSphere_ne_zero u)
-  rw [cauchyKernelPartial_eq_smoothPartialIter i 1 hy, mul_one, sub_zero]
+  rw [cauchyKernelPartial_eq_smoothPartialWord i 1 hy, mul_one, sub_zero]
   apply (𝔈).injective
   rw [LinearEquiv.apply_symm_apply, ← cliffordCoordinates_apply,
-    cliffordCoordinates_smoothPartialIter cliffordSmoothOn_cauchyKernel_compl
+    cliffordCoordinates_smoothPartialWord_ofFn cliffordSmoothOn_cauchyKernel_compl
       isOpen_compl_singleton i hy]
 
 /-- **The flux of `∂_{l₁} ⋯ ∂_{lₖ} K` against an entire monogenic** [BDS82, 12.1.2 (iii), p. 86],
@@ -270,10 +270,10 @@ theorem ballFluxMul_cauchyKernelPartial_eq_ite (hn : 1 ≤ n)
 theorem smoothReverse_cauchyKernelPartial {k : ℕ} (i : Fin k → Fin (n + 1))
     {y : EuclideanPoint (n + 1)} (hy : y ≠ 0) :
     smoothReverse (cauchyKernelPartial k i 0 1) y = cauchyKernelPartial k i 0 1 y := by
-  have h := smoothReverse_smoothPartialIter_eqOn cliffordSmoothOn_cauchyKernel_compl
-    isOpen_compl_singleton i (show y ∈ ({0}ᶜ : Set (EuclideanPoint (n + 1))) from hy)
+  have h := smoothReverse_smoothPartialWord_eqOn cliffordSmoothOn_cauchyKernel_compl
+    isOpen_compl_singleton (List.ofFn i) (show y ∈ ({0}ᶜ : Set (EuclideanPoint (n + 1))) from hy)
   rw [smoothReverse_cauchyKernel] at h
-  simp only [smoothReverse, cauchyKernelPartial_eq_smoothPartialIter i 1 hy, mul_one] at h ⊢
+  simp only [smoothReverse, cauchyKernelPartial_eq_smoothPartialWord i 1 hy, mul_one] at h ⊢
   exact h
 
 /-- **The Taylor coefficients of a right monogenic function as fluxes** [BDS82, 12.1.2 (iii),

@@ -328,7 +328,7 @@ namespace IsSchwartzAdjoint
 
 theorem mul {A A' B B' : Module.End ℂ (CliffordSchwartz m)} (hA : IsSchwartzAdjoint A A')
     (hB : IsSchwartzAdjoint B B') : IsSchwartzAdjoint (A * B) (B' * A') := fun f g => by
-  rw [Module.End.mul_apply, hA, hB, Module.End.mul_apply]
+  rw [mul_apply_eq_comp, hA, hB, mul_apply_eq_comp]
 
 theorem sub {A A' B B' : Module.End ℂ (CliffordSchwartz m)} (hA : IsSchwartzAdjoint A A')
     (hB : IsSchwartzAdjoint B B') : IsSchwartzAdjoint (A - B) (A' - B') := fun f g => by

@@ -16,8 +16,6 @@ public import CliffordAnalysis.AnalyticFunctional.SphereTrace
 `Qₖ = (x Bₖ)|_S`, `Aₖ, Bₖ ∈ M_k`, with `|Pₖ|, |Qₖ| ≤ C rᵏ` on `S` for some `0 < r < 1`; and
 conversely every such series is analytic on `S`.
 
-* `euclideanNormSq_euclideanSpaceEquiv_unitSphere` — points of `unitSphere (n + 1)` are on the
-  sphere `|x|² = 1` of `EuclideanPoint (n + 1)`.
 * `exists_hasSum_sphereRestrict_of_isStereographicAnalytic` — **the expansion** [BDS82, 28.7]:
   the Cauchy–Kowalewski extension of `f`
   (`exists_smoothMonogenicOnNhd_annulus_of_isStereographicAnalytic`) expanded in its Laurent
@@ -57,10 +55,8 @@ namespace CliffordAnalysis
 
 variable {n : ℕ}
 
-/-- Points of `unitSphere (n + 1)` lie on `|x|² = 1` in `EuclideanPoint (n + 1)`. -/
-theorem euclideanNormSq_euclideanSpaceEquiv_unitSphere (ω : unitSphere (n + 1)) :
-    euclideanNormSq (euclideanSpaceEquiv (n + 1) ω) = 1 := by
-  rw [← sq_euclideanNorm, euclideanNorm_euclideanSpaceEquiv, mem_unitSphere_iff.1 ω.2, one_pow]
+@[deprecated (since := "2026-11-18")] alias euclideanNormSq_euclideanSpaceEquiv_unitSphere :=
+  euclideanNormSq_euclideanSpaceEquiv
 
 /-- **An analytic function on the sphere is a series of surface spherical monogenics**
 [BDS82, 28.7, p. 218], `n + 1 ≥ 3`: if `IsStereographicAnalytic f`, then on `S`,
@@ -91,7 +87,7 @@ theorem exists_hasSum_sphereRestrict_of_isStereographicAnalytic (hn : 2 ≤ n)
       mul_le_mul (le_max_left _ _) (pow_le_pow_left₀ hr0 (le_max_left _ _) k)
         (pow_nonneg hr0 k) (le_max_right _ _)
     exact ⟨(hb k ω).1.trans hle, (hb k ω).2.trans hle⟩
-  · rw [cliffordCoordinates_apply, ← hFf _ (euclideanNormSq_euclideanSpaceEquiv_unitSphere ω)]
+  · rw [cliffordCoordinates_apply, ← hFf _ (euclideanNormSq_euclideanSpaceEquiv ω)]
     exact hsum ω
 
 /-- **28.7 for functions analytic at the points of the sphere** [BDS82, 28.7, p. 218],

@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.QuaternionFantappie
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionFantappie
 
 /-!
 # The comparator challenge: [BraHM]

@@ -71,9 +71,7 @@ local notation "𝔈" => euclideanCliffordCoordinateEquiv m
 
 /-! ## The Euclidean norm away from the origin -/
 
-/-- `|x| > 0` for `x ≠ 0`. -/
-theorem euclideanNorm_pos {x : EuclideanPoint m} (hx : x ≠ 0) : 0 < euclideanNorm x :=
-  Real.sqrt_pos.2 (lt_of_le_of_ne (euclideanNormSq_nonneg x) (euclideanNormSq_ne_zero hx).symm)
+@[deprecated (since := "2026-11-18")] alias euclideanNorm_pos := euclideanNorm_pos_of_ne_zero
 
 /-- The derivative of `|x|` at `x ≠ 0`: `v ↦ ⟨x, v⟩ / |x|`. -/
 theorem hasFDerivAt_euclideanNorm {x : EuclideanPoint m} (hx : x ≠ 0) :
@@ -83,17 +81,12 @@ theorem hasFDerivAt_euclideanNorm {x : EuclideanPoint m} (hx : x ≠ 0) :
   (HasFDerivAt.fun_sum (A := fun i (y : EuclideanPoint m) => y i ^ 2) (u := Finset.univ)
     fun i _ => (hasFDerivAt_apply i x).pow 2).sqrt (euclideanNormSq_ne_zero hx)
 
-/-- `|·|` is `C^∞` away from the origin. -/
-theorem contDiffAt_euclideanNorm {x : EuclideanPoint m} (hx : x ≠ 0) {k : WithTop ℕ∞} :
-    ContDiffAt ℝ k euclideanNorm x :=
-  contDiff_euclideanNormSq.contDiffAt.sqrt (euclideanNormSq_ne_zero hx)
-
 /-- **The gradient of a radial function**: `∇(a(|x|)) = (a'(|x|)/|x|) x`. -/
 theorem coordGradient_comp_euclideanNorm {a : ℝ → ℝ} {x : EuclideanPoint m} (hx : x ≠ 0)
     (ha : DifferentiableAt ℝ a (euclideanNorm x)) :
     coordGradient (fun y => a (euclideanNorm y)) x =
       (deriv a (euclideanNorm x) / euclideanNorm x) • x := by
-  have hN := euclideanNorm_pos hx
+  have hN := euclideanNorm_pos_of_ne_zero hx
   have h := ha.hasDerivAt.comp_hasFDerivAt x (hasFDerivAt_euclideanNorm hx)
   funext i
   rw [coordGradient, show (fun y => a (euclideanNorm y)) = a ∘ euclideanNorm from rfl, h.fderiv]
@@ -556,7 +549,7 @@ theorem eq_zero_of_smoothEuler_eq_smul {ψ : EuclideanPoint m → EuclideanCliff
     (hseg : ∀ t ∈ uIcc c (euclideanNorm x), (t / euclideanNorm x) • x ∈ Ω)
     (h0 : ψ ((c / euclideanNorm x) • x) = 0) : ψ x = 0 := by
   set r := euclideanNorm x
-  have hr : 0 < r := euclideanNorm_pos hx0
+  have hr : 0 < r := euclideanNorm_pos_of_ne_zero hx0
   set q : ℝ → EuclideanCliffordCoordinates m :=
     fun t => t ^ (-lam) • cliffordCoordinates ψ ((t / r) • x) with hq
   have hderiv : ∀ t ∈ uIcc c r, HasDerivAt q 0 t := by
@@ -721,7 +714,7 @@ theorem contDiffOn_sphericalReducedPrimitive (hΩ : IsOpen Ω) (hc : 0 < c)
     (isOpen_ne_fun continuous_fst continuous_const).inter (isOpen_lt continuous_const hρc)
   have hPc : ContinuousOn P W₀ := by
     refine ContinuousOn.smul (ContinuousOn.div hρc.continuousOn (hN.comp_continuousOn
-      continuous_fst.continuousOn) fun q hq => (euclideanNorm_pos hq.1).ne') ?_
+      continuous_fst.continuousOn) fun q (hq : q ∈ W₀) => (euclideanNorm_pos_of_ne_zero hq.1).ne') ?_
     exact continuous_fst.continuousOn
   set W := W₀ ∩ P ⁻¹' Ω
   have hWo : IsOpen W := hPc.isOpen_inter_preimage hW₀o hΩ
@@ -732,7 +725,7 @@ theorem contDiffOn_sphericalReducedPrimitive (hΩ : IsOpen Ω) (hc : 0 < c)
     have hρd : ContDiffAt ℝ ∞ ρ q := (hN1.sub contDiffAt_const).mul contDiffAt_snd |>.add
       contDiffAt_const
     have hPd : ContDiffAt ℝ ∞ P q :=
-      (hρd.div hN1 (euclideanNorm_pos hq.1.1).ne').smul contDiffAt_fst
+      (hρd.div hN1 (euclideanNorm_pos_of_ne_zero hq.1.1).ne').smul contDiffAt_fst
     refine ContDiffAt.contDiffWithinAt ?_
     exact (contDiffAt_zpow_comp hρd hq.1.2.ne' _).mul
       ((hu.contDiffAt (hΩ.mem_nhds hq.2)).comp q hPd)
@@ -743,7 +736,7 @@ theorem contDiffOn_sphericalReducedPrimitive (hΩ : IsOpen Ω) (hc : 0 < c)
     have hpos : 0 < (euclideanNorm y - c) * a + c := by
       rcases mem_uIcc.1 hmem with h | h
       · linarith [h.1]
-      · linarith [h.1, euclideanNorm_pos hy0]
+      · linarith [h.1, euclideanNorm_pos_of_ne_zero hy0]
     exact ⟨⟨hy0, hpos⟩, hseg _ hmem⟩
   have h := contDiffOn_integral_of_contDiffOn (μ := (volume : Measure unitInterval)) hWo hK
     (j := Subtype.val) continuous_subtype_val (c := fun _ => (1 : ℝ)) continuous_const hΩ hmem
@@ -764,7 +757,7 @@ theorem contDiffOn_sphericalConjugatePotential (hΩ : IsOpen Ω) (hc : 0 < c)
   refine ContDiffAt.contDiffWithinAt ?_
   have h : ContDiffAt ℝ ∞ (fun y => euclideanNorm y ^ (2 - (m : ℤ)) *
       ((euclideanNorm y - c) * sphericalReducedPrimitive u c y + C y)) x :=
-    (contDiffAt_zpow_comp hN (euclideanNorm_pos hx0).ne' _).mul (((hN.sub contDiffAt_const).mul
+    (contDiffAt_zpow_comp hN (euclideanNorm_pos_of_ne_zero hx0).ne' _).mul (((hN.sub contDiffAt_const).mul
       (hK.contDiffAt (hΩ.mem_nhds hx))).add (hC.contDiffAt (isOpen_ne.mem_nhds hx0)))
   exact h.congr_of_eventuallyEq
     (Filter.Eventually.of_forall fun y => sphericalConjugatePotential_eq u C c y)
@@ -782,7 +775,7 @@ theorem fderiv_sphericalConjugatePotential_apply_self (hΩ : IsOpen Ω) (hc : 0 
       (2 - (m : ℝ)) * sphericalConjugatePotential u C c x + u x := by
   obtain ⟨hx0, hseg⟩ := hrad x hx
   set r := euclideanNorm x with hr_def
-  have hr : 0 < r := euclideanNorm_pos hx0
+  have hr : 0 < r := euclideanNorm_pos_of_ne_zero hx0
   set f : ℝ → ℝ := fun ρ => ρ ^ ((m : ℤ) - 3) * u ((ρ / r) • x) with hf_def
   set V : Set ℝ := {ρ | 0 < ρ} ∩ (fun ρ => (ρ / r) • x) ⁻¹' Ω
   have hVo : IsOpen V :=
@@ -840,7 +833,7 @@ theorem cliffordSmoothOn_algebraMap_radial {a : ℝ → ℝ}
     CliffordSmoothOn (fun y => 𝔞 (a (euclideanNorm y))) Ω := by
   refine contDiffOn_cliffordCoordinates_linearMap_comp (Algebra.linearMap ℝ _) ?_
   intro y hy
-  exact ((ha _ (euclideanNorm_pos (hΩ0 y hy))).comp y
+  exact ((ha _ (euclideanNorm_pos_of_ne_zero (hΩ0 y hy))).comp y
     (contDiffAt_euclideanNorm (hΩ0 y hy))).contDiffWithinAt
 
 /-- **`u = (E + m − 2) h`** [BDeS04, proof of Theorem 3], in `ℝ_{0,m}`. -/
@@ -909,7 +902,7 @@ theorem smoothEuler_add_smoothLaplaceBeltrami_sphericalConjugatePotential (hΩ :
     module
   -- `ψ = 0` on the sphere `|x| = c`
   obtain ⟨hx0, hseg⟩ := hrad x hx
-  have hr := euclideanNorm_pos hx0
+  have hr := euclideanNorm_pos_of_ne_zero hx0
   set x₀ := (c / euclideanNorm x) • x with hx₀_def
   have hx₀ : x₀ ∈ Ω := hseg c left_mem_uIcc
   have hnx₀ : euclideanNorm x₀ = c := by

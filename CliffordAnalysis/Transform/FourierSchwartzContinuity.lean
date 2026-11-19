@@ -41,13 +41,13 @@ transforms `F_j` of 30.3 are in `Transform/FourierSlotSchwartz.lean`, the right 
 
 The source gives none ("Corollary" of 30.3, whose proof appeals to the classical theory
 componentwise). Here: by 30.7 (iv), `∂^α Fw(x) = c F(t^α w)(S x)` for a Clifford number `c` and a
-reflection `S` depending only on `α` (`exists_iterLineDeriv_boundaryFourier_eq_coordMonomialSMul`);
+reflection `S` depending only on `α` (`exists_coordPartialWord_boundaryFourier_eq_coordMonomialSMul`);
 by 30.7 (i), `|x^β| |Fv(x)| ≤ A^{|β|} B ∫ |∂^β v|`
-(`prod_abs_mul_norm_boundaryFourier_le_integral_iterLineDeriv`); and
+(`prod_abs_mul_norm_boundaryFourier_le_integral_coordPartialWord`); and
 `∫ |v| ≤ I ∑_γ sup |x^{2γ} v|` with `I = ∫ ∏ᵢ (1 + xᵢ²)⁻¹`
 (`IsRapidlyDecreasing.integral_norm_le`). The seminorms of `∂^β(t^α w)` are bounded by those of
 `w` by an explicit Leibniz rule for a coordinate, `∂^α(tᵢw) = tᵢ ∂^α w + ∑_B ∂^B w`
-(`exists_iterLineDeriv_coord_smul_eq_sum`), and the bounds compose
+(`exists_coordPartialWord_coord_smul_eq_sum`), and the bounds compose
 (`IsSeminormBounded.comp`). `F⁻¹ = (2π)⁻ⁿ S ρ F ρ`, `ρ` the reversal of the coordinates, gives
 `F⁻¹`. Finally `p_k` and the monomial seminorms bound each other: `(1 + |x|²)ᵏ ≤ ∑ x^{2γ}`
 (`one_add_sum_sq_pow_le`) and `|x^β| ≤ (1 + |x|²)^{|β|}` (`prod_abs_le_one_add_sum_sq_pow`).
@@ -107,22 +107,22 @@ theorem list_sum_flatMap_map {ι κ : Type*} (P : List ι) (Q : ι → List κ) 
 /-- **The seminorm `sup_x |x^β ∂^α w(x)|`** on `S_(r)(ℝⁿ; A)` [BDS82, 5.1–5.2, p. 32], the
 multi-indices `α` and `β` given as lists of directions and of coordinates. -/
 def monomialSeminorm (A L : List (Fin n)) (w : 𝔽) : ℝ :=
-  ⨆ x, (L.map fun j => |x j|).prod * ‖iterLineDeriv A w x‖
+  ⨆ x, (L.map fun j => |x j|).prod * ‖coordPartialWord A w x‖
 
 theorem monomialSeminorm_nonneg (A L : List (Fin n)) (w : 𝔽) : 0 ≤ monomialSeminorm A L w :=
   Real.iSup_nonneg fun x => mul_nonneg (prod_abs_nonneg L x) (norm_nonneg _)
 
 theorem IsRapidlyDecreasing.le_monomialSeminorm {w : 𝔽} (hw : IsRapidlyDecreasing w)
     (A L : List (Fin n)) (x : EuclideanPoint n) :
-    (L.map fun j => |x j|).prod * ‖CliffordAnalysis.iterLineDeriv A w x‖ ≤
+    (L.map fun j => |x j|).prod * ‖CliffordAnalysis.coordPartialWord A w x‖ ≤
       monomialSeminorm A L w := by
   obtain ⟨C, hC⟩ := hw.2 A L
   exact le_ciSup (f := fun x =>
-      (L.map fun j => |x j|).prod * ‖CliffordAnalysis.iterLineDeriv A w x‖)
+      (L.map fun j => |x j|).prod * ‖CliffordAnalysis.coordPartialWord A w x‖)
     ⟨C, by rintro _ ⟨y, rfl⟩; exact hC y⟩ x
 
 theorem monomialSeminorm_le {A L : List (Fin n)} {w : 𝔽} {C : ℝ} (hC : 0 ≤ C)
-    (h : ∀ x, (L.map fun j => |x j|).prod * ‖iterLineDeriv A w x‖ ≤ C) :
+    (h : ∀ x, (L.map fun j => |x j|).prod * ‖coordPartialWord A w x‖ ≤ C) :
     monomialSeminorm A L w ≤ C :=
   Real.iSup_le h hC
 
@@ -154,7 +154,7 @@ theorem IsSeminormBounded.of_forall {T : 𝔽 → 𝔽}
     (hT : ∀ w, IsRapidlyDecreasing w → IsRapidlyDecreasing (T w))
     (h : ∀ A L : List (Fin n), ∃ (P : List (List (Fin n) × List (Fin n))) (C : ℝ), 0 ≤ C ∧
       ∀ w, IsRapidlyDecreasing w → ∀ x,
-        (L.map fun j => |x j|).prod * ‖iterLineDeriv A (T w) x‖ ≤ C * monomialSeminormSum P w) :
+        (L.map fun j => |x j|).prod * ‖coordPartialWord A (T w) x‖ ≤ C * monomialSeminormSum P w) :
     IsSeminormBounded T :=
   ⟨hT, fun A L => by
     obtain ⟨P, C, hC, h⟩ := h A L
@@ -194,28 +194,31 @@ theorem isSeminormBounded_id : IsSeminormBounded fun w : 𝔽 => w :=
 
 /-! ## Derivatives, reflections, reversal, coordinates -/
 
-theorem isSeminormBounded_iterLineDeriv (B : List (Fin n)) :
-    IsSeminormBounded (iterLineDeriv (n := n) B) :=
-  .of_forall (fun _ hw => hw.iterLineDeriv B) fun A L => ⟨[(A ++ B, L)], 1, zero_le_one,
+theorem isSeminormBounded_coordPartialWord (B : List (Fin n)) :
+    IsSeminormBounded (coordPartialWord (n := n) B) :=
+  .of_forall (fun _ hw => hw.coordPartialWord B) fun A L => ⟨[(A ++ B, L)], 1, zero_le_one,
     fun w hw x => by
-      rw [monomialSeminormSum_singleton, one_mul, ← iterLineDeriv_append]
+      rw [monomialSeminormSum_singleton, one_mul, ← coordPartialWord_append]
       exact hw.le_monomialSeminorm (A ++ B) L x⟩
+
+@[deprecated (since := "2026-11-18")]
+alias isSeminormBounded_iterLineDeriv := isSeminormBounded_coordPartialWord
 
 theorem isSeminormBounded_clm_comp_coordReflect
     (T : EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n)
     (s : Finset (Fin n)) : IsSeminormBounded fun (w : 𝔽) x => T (w (coordReflect s x)) :=
   .of_forall (fun _ hw => hw.clm_comp_coordReflect T s) fun A L => ⟨[(A, L)], ‖T‖,
     norm_nonneg _, fun w hw x => by
-      obtain ⟨ε, hε, hA⟩ := exists_iterLineDeriv_clm_comp_coordReflect_eq hw.1 T s A
+      obtain ⟨ε, hε, hA⟩ := exists_coordPartialWord_clm_comp_coordReflect_eq hw.1 T s A
       rw [hA, monomialSeminormSum_singleton]
       set y := coordReflect s x
       have hprod : (L.map fun j => |x j|).prod = (L.map fun j => |y j|).prod := by
         congr 1; exact List.map_congr_left fun j _ => (abs_coordReflect_apply _ x j).symm
       rw [hprod, norm_smul, Real.norm_eq_abs, hε, one_mul]
-      calc (L.map fun j => |y j|).prod * ‖T (iterLineDeriv A w y)‖
-          ≤ (L.map fun j => |y j|).prod * (‖T‖ * ‖iterLineDeriv A w y‖) :=
+      calc (L.map fun j => |y j|).prod * ‖T (coordPartialWord A w y)‖
+          ≤ (L.map fun j => |y j|).prod * (‖T‖ * ‖coordPartialWord A w y‖) :=
             mul_le_mul_of_nonneg_left (T.le_opNorm _) (prod_abs_nonneg L y)
-        _ = ‖T‖ * ((L.map fun j => |y j|).prod * ‖iterLineDeriv A w y‖) := by ring
+        _ = ‖T‖ * ((L.map fun j => |y j|).prod * ‖coordPartialWord A w y‖) := by ring
         _ ≤ ‖T‖ * monomialSeminorm A L w :=
             mul_le_mul_of_nonneg_left (hw.le_monomialSeminorm A L y) (norm_nonneg _)⟩
 
@@ -224,14 +227,14 @@ theorem isSeminormBounded_indexRevFun : IsSeminormBounded (indexRevFun (n := n))
     ⟨[(A.map Fin.rev, L.map Fin.rev)], ‖(indexRevCoord n).toContinuousLinearMap‖, norm_nonneg _,
       fun w hw x => by
         set K := ‖(indexRevCoord n).toContinuousLinearMap‖
-        rw [iterLineDeriv_indexRevFun hw.1, monomialSeminormSum_singleton]
+        rw [coordPartialWord_indexRevFun hw.1, monomialSeminormSum_singleton]
         have hprod : (L.map fun j => |x j|).prod =
             ((L.map Fin.rev).map fun j => |pointReverse x j|).prod := by
           simp only [List.map_map]
           congr 1
           refine List.map_congr_left fun j _ => ?_
           simp [pointReverse]
-        set v := iterLineDeriv (A.map Fin.rev) w
+        set v := coordPartialWord (A.map Fin.rev) w
         have hn : ‖indexRevFun v x‖ ≤ K * ‖v (pointReverse x)‖ :=
           (indexRevCoord n).toContinuousLinearMap.le_opNorm _
         calc (L.map fun j => |x j|).prod * ‖indexRevFun v x‖
@@ -242,73 +245,82 @@ theorem isSeminormBounded_indexRevFun : IsSeminormBounded (indexRevFun (n := n))
           _ ≤ K * monomialSeminorm (A.map Fin.rev) (L.map Fin.rev) w :=
               mul_le_mul_of_nonneg_left (hw.le_monomialSeminorm _ _ _) (norm_nonneg _)⟩
 
-theorem hasLineDerivAt_listSum_iterLineDeriv {w : 𝔽} (hw : ContDiff ℝ ∞ w) (j : Fin n)
+theorem hasLineDerivAt_listSum_coordPartialWord {w : 𝔽} (hw : ContDiff ℝ ∞ w) (j : Fin n)
     (x : EuclideanPoint n) : ∀ Bs : List (List (Fin n)),
-    HasLineDerivAt ℝ (fun t => (Bs.map fun B => iterLineDeriv B w t).sum)
-      ((Bs.map fun B => iterLineDeriv (j :: B) w x).sum) x (standardBasisVector j)
+    HasLineDerivAt ℝ (fun t => (Bs.map fun B => coordPartialWord B w t).sum)
+      ((Bs.map fun B => coordPartialWord (j :: B) w x).sum) x (standardBasisVector j)
   | [] => by
     simpa using (hasFDerivAt_const (0 : EuclideanCliffordCoordinates n) x).hasLineDerivAt
       (standardBasisVector j)
   | B :: Bs => by
     simp only [List.map_cons, List.sum_cons]
-    exact (hasLineDerivAt_iterLineDeriv hw j B x).add
-      (hasLineDerivAt_listSum_iterLineDeriv hw j x Bs)
+    exact (hasLineDerivAt_coordPartialWord hw j B x).add
+      (hasLineDerivAt_listSum_coordPartialWord hw j x Bs)
 
-theorem contDiff_listSum_iterLineDeriv {w : 𝔽} (hw : ContDiff ℝ ∞ w) :
-    ∀ Bs : List (List (Fin n)), ContDiff ℝ ∞ fun t => (Bs.map fun B => iterLineDeriv B w t).sum
+@[deprecated (since := "2026-11-18")]
+alias hasLineDerivAt_listSum_iterLineDeriv := hasLineDerivAt_listSum_coordPartialWord
+
+theorem contDiff_listSum_coordPartialWord {w : 𝔽} (hw : ContDiff ℝ ∞ w) :
+    ∀ Bs : List (List (Fin n)), ContDiff ℝ ∞ fun t => (Bs.map fun B => coordPartialWord B w t).sum
   | [] => by simpa using contDiff_const
   | B :: Bs => by
     simp only [List.map_cons, List.sum_cons]
-    exact (contDiff_iterLineDeriv hw B).add (contDiff_listSum_iterLineDeriv hw Bs)
+    exact (contDiff_coordPartialWord hw B).add (contDiff_listSum_coordPartialWord hw Bs)
+
+@[deprecated (since := "2026-11-18")]
+alias contDiff_listSum_iterLineDeriv := contDiff_listSum_coordPartialWord
 
 /-- **Leibniz for a coordinate, explicitly**: `∂^α(tᵢw) = tᵢ ∂^α w + ∑_B ∂^B w`, the list of
 the `B` (the `α` with one `i` removed) depending only on `α` and `i`. -/
-theorem exists_iterLineDeriv_coord_smul_eq_sum (i : Fin n) : ∀ A : List (Fin n),
+theorem exists_coordPartialWord_coord_smul_eq_sum (i : Fin n) : ∀ A : List (Fin n),
     ∃ Bs : List (List (Fin n)), ∀ w : 𝔽, ContDiff ℝ ∞ w →
-      iterLineDeriv A (fun t => t i • w t) =
-        fun t => t i • iterLineDeriv A w t + (Bs.map fun B => iterLineDeriv B w t).sum
-  | [] => ⟨[], fun w _ => by funext t; simp [iterLineDeriv]⟩
+      coordPartialWord A (fun t => t i • w t) =
+        fun t => t i • coordPartialWord A w t + (Bs.map fun B => coordPartialWord B w t).sum
+  | [] => ⟨[], fun w _ => by funext t; simp [coordPartialWord]⟩
   | j :: A => by
-    obtain ⟨Bs, hA⟩ := exists_iterLineDeriv_coord_smul_eq_sum i A
+    obtain ⟨Bs, hA⟩ := exists_coordPartialWord_coord_smul_eq_sum i A
     refine ⟨(if i = j then [A] else []) ++ Bs.map (j :: ·), fun w hw => funext fun x => ?_⟩
-    have hg := (contDiff_iterLineDeriv hw A).differentiable (by simp)
-    have hv := (contDiff_listSum_iterLineDeriv hw Bs).differentiable (by simp)
-    show lineDeriv ℝ (iterLineDeriv A (fun t => t i • w t)) x (standardBasisVector j) = _
+    have hg := (contDiff_coordPartialWord hw A).differentiable (by simp)
+    have hv := (contDiff_listSum_coordPartialWord hw Bs).differentiable (by simp)
+    show lineDeriv ℝ (coordPartialWord A (fun t => t i • w t)) x (standardBasisVector j) = _
     rw [hA w hw, lineDeriv_coord_smul_add hg hv,
-      (hasLineDerivAt_listSum_iterLineDeriv hw j x Bs).lineDeriv, List.map_append,
+      (hasLineDerivAt_listSum_coordPartialWord hw j x Bs).lineDeriv, List.map_append,
       List.sum_append, List.map_map]
     by_cases hij : i = j
     · simp only [hij, ite_true, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
         add_zero]
-      rw [iterLineDeriv_cons]
+      rw [coordPartialWord_cons]
       simp only [Function.comp_def]
       abel
     · simp only [hij, ite_false, List.map_nil, List.sum_nil, zero_add]
-      rw [iterLineDeriv_cons]
+      rw [coordPartialWord_cons]
       simp only [Function.comp_def]
+
+@[deprecated (since := "2026-11-18")]
+alias exists_iterLineDeriv_coord_smul_eq_sum := exists_coordPartialWord_coord_smul_eq_sum
 
 theorem isSeminormBounded_coord_smul (i : Fin n) :
     IsSeminormBounded fun (w : 𝔽) t => t i • w t := by
   refine .of_forall (fun _ hw => hw.coord_smul i) fun A L => ?_
-  obtain ⟨Bs, hA⟩ := exists_iterLineDeriv_coord_smul_eq_sum i A
+  obtain ⟨Bs, hA⟩ := exists_coordPartialWord_coord_smul_eq_sum i A
   refine ⟨(A, i :: L) :: Bs.map fun B => (B, L), 1, zero_le_one, fun w hw x => ?_⟩
   rw [hA w hw.1, one_mul]
   simp only [monomialSeminormSum, List.map_cons, List.sum_cons, List.map_map]
   have hP := prod_abs_nonneg L x
   have h1 := hw.le_monomialSeminorm A (i :: L) x
   rw [List.map_cons, List.prod_cons] at h1
-  set S := (Bs.map fun B => iterLineDeriv B w x).sum
+  set S := (Bs.map fun B => coordPartialWord B w x).sum
   have h2 : (L.map fun j => |x j|).prod * ‖S‖ ≤
       (Bs.map ((fun p => monomialSeminorm p.1 p.2 w) ∘ fun B => (B, L))).sum := by
     refine (mul_le_mul_of_nonneg_left
       (List.le_sum_of_subadditive norm norm_zero.le norm_add_le _) hP).trans ?_
     rw [List.map_map, ← List.sum_map_mul_left]
     exact List.sum_le_sum fun B _ => hw.le_monomialSeminorm B L x
-  calc (L.map fun j => |x j|).prod * ‖x i • iterLineDeriv A w x + S‖
-      ≤ (L.map fun j => |x j|).prod * (|x i| * ‖iterLineDeriv A w x‖ + ‖S‖) := by
+  calc (L.map fun j => |x j|).prod * ‖x i • coordPartialWord A w x + S‖
+      ≤ (L.map fun j => |x j|).prod * (|x i| * ‖coordPartialWord A w x‖ + ‖S‖) := by
         refine mul_le_mul_of_nonneg_left ((norm_add_le _ _).trans ?_) hP
         rw [norm_smul, Real.norm_eq_abs]
-    _ = |x i| * (L.map fun j => |x j|).prod * ‖iterLineDeriv A w x‖ +
+    _ = |x i| * (L.map fun j => |x j|).prod * ‖coordPartialWord A w x‖ +
           (L.map fun j => |x j|).prod * ‖S‖ := by ring
     _ ≤ _ := add_le_add h1 h2
 
@@ -338,15 +350,15 @@ theorem isSeminormBounded_coordMonomialSMul :
 /-- **The iterated derivatives of `Fw`, explicitly** [BDS82, 30.7 (iv), p. 248]:
 `∂^α Fw(x) = c F(t^α w)(S_s x)`, the Clifford number `c` and the reflection `S_s` depending only
 on `α`. -/
-theorem exists_iterLineDeriv_boundaryFourier_eq_coordMonomialSMul (A : List (Fin n)) :
+theorem exists_coordPartialWord_boundaryFourier_eq_coordMonomialSMul (A : List (Fin n)) :
     ∃ (c : EuclideanCliffordCoordinates n) (s : Finset (Fin n)), ∀ u : 𝔽,
-      IsRapidlyDecreasing u → ∀ x, iterLineDeriv A (boundaryFourier u) x =
+      IsRapidlyDecreasing u → ∀ x, coordPartialWord A (boundaryFourier u) x =
         𝕄 c (boundaryFourier (coordMonomialSMul A u) (coordReflect s x)) := by
   induction A with
   | nil =>
     refine ⟨𝔈 1, ∅, fun u _ x => ?_⟩
     rw [coordMonomialSMul_nil]
-    simp only [iterLineDeriv, List.foldr_nil, coordReflect_empty, cliffordMulCoord_apply_coords,
+    simp only [coordPartialWord, List.foldr_nil, coordReflect_empty, cliffordMulCoord_apply_coords,
       LinearEquiv.symm_apply_apply, one_mul, LinearEquiv.apply_symm_apply]
   | cons i A ih =>
     obtain ⟨c, s, hA⟩ := ih
@@ -358,10 +370,10 @@ theorem exists_iterLineDeriv_boundaryFourier_eq_coordMonomialSMul (A : List (Fin
         (coordReflect s x)
       have h3 := HasLineDerivAt.clm_apply_left (𝕄 c)
         (HasLineDerivAt.comp_coordReflect_of_mem his hd)
-      have hfun : iterLineDeriv A (boundaryFourier u) =
+      have hfun : coordPartialWord A (boundaryFourier u) =
           fun y => 𝕄 c (boundaryFourier (coordMonomialSMul A u) (coordReflect s y)) :=
         funext (hA u hu)
-      show lineDeriv ℝ (iterLineDeriv A (boundaryFourier u)) x (standardBasisVector i) = _
+      show lineDeriv ℝ (coordPartialWord A (boundaryFourier u)) x (standardBasisVector i) = _
       rw [hfun, h3.lineDeriv, map_neg, ← cliffordMulCoord_assoc, coordReflect_coordReflect,
         coordMonomialSMul_cons]
       simp only [map_neg, neg_apply]
@@ -371,30 +383,34 @@ theorem exists_iterLineDeriv_boundaryFourier_eq_coordMonomialSMul (A : List (Fin
       have hd := hasLineDerivAt_boundaryFourier i hv.integrable (hv.coord_smul i).integrable
         (coordReflect s x)
       have h3 := HasLineDerivAt.clm_apply_left (𝕄 c) (HasLineDerivAt.comp_coordReflect his hd)
-      have hfun : iterLineDeriv A (boundaryFourier u) =
+      have hfun : coordPartialWord A (boundaryFourier u) =
           fun y => 𝕄 c (boundaryFourier (coordMonomialSMul A u) (coordReflect s y)) :=
         funext (hA u hu)
-      show lineDeriv ℝ (iterLineDeriv A (boundaryFourier u)) x (standardBasisVector i) = _
+      show lineDeriv ℝ (coordPartialWord A (boundaryFourier u)) x (standardBasisVector i) = _
       rw [hfun, h3.lineDeriv, ← cliffordMulCoord_assoc, coordReflect_coordReflect,
         coordMonomialSMul_cons]
+
+@[deprecated (since := "2026-11-18")]
+alias exists_iterLineDeriv_boundaryFourier_eq_coordMonomialSMul :=
+  exists_coordPartialWord_boundaryFourier_eq_coordMonomialSMul
 
 /-- **`|x^β| ‖Fw(x)‖ ≤ A^{|β|} B ∫ ‖∂^β w‖`** for `w` rapidly decreasing [BDS82, 30.7 (i),
 p. 247], with the constants of `prod_abs_mul_norm_boundaryFourier_le_integral` and `∂^β` taken
 in the reversed order of the list `β`. -/
-theorem prod_abs_mul_norm_boundaryFourier_le_integral_iterLineDeriv (L : List (Fin n)) :
+theorem prod_abs_mul_norm_boundaryFourier_le_integral_coordPartialWord (L : List (Fin n)) :
     ∀ {u : 𝔽}, IsRapidlyDecreasing u → ∀ x,
       (L.map fun j => |x j|).prod * ‖boundaryFourier u x‖ ≤
         unitMulBound n ^ L.length * (‖𝕄‖ * (‖𝔈 1‖ * (‖𝕄‖ * cliffordExpFactorBound n) ^ n)) *
-          ∫ t, ‖iterLineDeriv L.reverse u t‖ := by
+          ∫ t, ‖coordPartialWord L.reverse u t‖ := by
   induction L with
   | nil =>
     intro u hu x
-    simpa [iterLineDeriv] using norm_boundaryFourier_le hu.integrable x
+    simpa [coordPartialWord] using norm_boundaryFourier_le hu.integrable x
   | cons i L ih =>
     intro u hu x
-    have hu' := hu.iterLineDeriv [i]
+    have hu' := hu.coordPartialWord [i]
     have h1 := abs_mul_norm_boundaryFourier_le i hu.integrable hu'.integrable
-      (fun t => hasLineDerivAt_iterLineDeriv hu.1 i [] t) x
+      (fun t => hasLineDerivAt_coordPartialWord hu.1 i [] t) x
     set y := coordReflect (Finset.univ.filter (· < i)) x
     have h2 := ih hu' y
     have hprod : (L.map fun j => |x j|).prod = (L.map fun j => |y j|).prod := by
@@ -402,18 +418,22 @@ theorem prod_abs_mul_norm_boundaryFourier_le_integral_iterLineDeriv (L : List (F
     have hP := prod_abs_nonneg L y
     set B := ‖𝕄‖ * (‖𝔈 1‖ * (‖𝕄‖ * cliffordExpFactorBound n) ^ n)
     have hA := unitMulBound_nonneg (n := n)
-    rw [List.map_cons, List.prod_cons, List.length_cons, List.reverse_cons, iterLineDeriv_append]
+    rw [List.map_cons, List.prod_cons, List.length_cons, List.reverse_cons, coordPartialWord_append]
     calc |x i| * (L.map fun j => |x j|).prod * ‖boundaryFourier u x‖
         = (L.map fun j => |y j|).prod * (|x i| * ‖boundaryFourier u x‖) := by rw [hprod]; ring
       _ ≤ (L.map fun j => |y j|).prod *
-            (‖𝕄 (𝔈 (𝔢 i))‖ * ‖boundaryFourier (iterLineDeriv [i] u) y‖) :=
+            (‖𝕄 (𝔈 (𝔢 i))‖ * ‖boundaryFourier (coordPartialWord [i] u) y‖) :=
           mul_le_mul_of_nonneg_left h1 hP
       _ = ‖𝕄 (𝔈 (𝔢 i))‖ *
-            ((L.map fun j => |y j|).prod * ‖boundaryFourier (iterLineDeriv [i] u) y‖) := by ring
+            ((L.map fun j => |y j|).prod * ‖boundaryFourier (coordPartialWord [i] u) y‖) := by ring
       _ ≤ unitMulBound n * (unitMulBound n ^ L.length * B *
-            ∫ t, ‖iterLineDeriv L.reverse (iterLineDeriv [i] u) t‖) :=
+            ∫ t, ‖coordPartialWord L.reverse (coordPartialWord [i] u) t‖) :=
           mul_le_mul (norm_unitMul_le i) h2 (mul_nonneg hP (norm_nonneg _)) hA
       _ = _ := by ring
+
+@[deprecated (since := "2026-11-18")]
+alias prod_abs_mul_norm_boundaryFourier_le_integral_iterLineDeriv :=
+  prod_abs_mul_norm_boundaryFourier_le_integral_coordPartialWord
 
 /-- The monomials `x^{2γ}`, `γ ⊆ {1, …, n}`, of `∏ᵢ (1 + xᵢ²)`, as pairs `(∅, 2γ)`. -/
 def sqWeightPairs (n : ℕ) : List (List (Fin n) × List (Fin n)) :=
@@ -450,7 +470,7 @@ theorem IsRapidlyDecreasing.integral_norm_le {w : 𝔽} (hw : IsRapidlyDecreasin
 `sup |x^β ∂^α Fw|` is bounded by finitely many `sup |x^{β'} ∂^{α'} w|`, uniformly in `w`. -/
 theorem isSeminormBounded_boundaryFourier : IsSeminormBounded (boundaryFourier (n := n)) := by
   refine ⟨fun w hw => hw.boundaryFourier, fun A L => ?_⟩
-  obtain ⟨c, s, hA⟩ := exists_iterLineDeriv_boundaryFourier_eq_coordMonomialSMul A
+  obtain ⟨c, s, hA⟩ := exists_coordPartialWord_boundaryFourier_eq_coordMonomialSMul A
   set K := unitMulBound n ^ L.length *
     (‖𝕄‖ * (‖𝔈 1‖ * (‖𝕄‖ * cliffordExpFactorBound n) ^ n))
   set I := ∫ x : EuclideanPoint n, ∏ i, (1 + x i ^ 2)⁻¹
@@ -459,7 +479,7 @@ theorem isSeminormBounded_boundaryFourier : IsSeminormBounded (boundaryFourier (
     have := cliffordExpFactorBound_nonneg (n := n)
     positivity
   have hI : 0 ≤ I := integral_nonneg fun x => Finset.prod_nonneg fun i _ => by positivity
-  have hT := (isSeminormBounded_iterLineDeriv L.reverse).comp
+  have hT := (isSeminormBounded_coordPartialWord L.reverse).comp
     (isSeminormBounded_coordMonomialSMul A)
   have hC : 0 ≤ ‖𝕄 c‖ * K * I := by positivity
   refine hT.exists_le_of_le (P := sqWeightPairs n) hC fun w hw => ?_
@@ -469,15 +489,15 @@ theorem isSeminormBounded_boundaryFourier : IsSeminormBounded (boundaryFourier (
   set y := coordReflect s x
   have hprod : (L.map fun j => |x j|).prod = (L.map fun j => |y j|).prod := by
     congr 1; exact List.map_congr_left fun j _ => (abs_coordReflect_apply _ x j).symm
-  have hint := (hg.iterLineDeriv L.reverse).integral_norm_le
-  have hdec := prod_abs_mul_norm_boundaryFourier_le_integral_iterLineDeriv L hg y
+  have hint := (hg.coordPartialWord L.reverse).integral_norm_le
+  have hdec := prod_abs_mul_norm_boundaryFourier_le_integral_coordPartialWord L hg y
   rw [hA w hw x, hprod]
   calc (L.map fun j => |y j|).prod * ‖𝕄 c (boundaryFourier g y)‖
       ≤ (L.map fun j => |y j|).prod * (‖𝕄 c‖ * ‖boundaryFourier g y‖) :=
         mul_le_mul_of_nonneg_left ((𝕄 c).le_opNorm _) (prod_abs_nonneg L y)
     _ = ‖𝕄 c‖ * ((L.map fun j => |y j|).prod * ‖boundaryFourier g y‖) := by ring
     _ ≤ ‖𝕄 c‖ * (K * (I * monomialSeminormSum (sqWeightPairs n)
-          (iterLineDeriv L.reverse g))) :=
+          (coordPartialWord L.reverse g))) :=
         mul_le_mul_of_nonneg_left (hdec.trans (mul_le_mul_of_nonneg_left hint hK))
           (norm_nonneg _)
     _ = _ := by ring
@@ -521,12 +541,12 @@ theorem nil_mem_listsUpTo (k : ℕ) : ([] : List (Fin n)) ∈ listsUpTo n k :=
 `p_k(w) = sup_{|α| ≤ k} sup_x (1 + |x|²)ᵏ ‖∂^α w(x)‖`, `|x|² = ∑ᵢ xᵢ²`. -/
 def rapidlyDecreasingSeminorm (k : ℕ) (w : 𝔽) : ℝ :=
   ⨆ x : EuclideanPoint n, (listsUpTo n k).sup' ⟨[], nil_mem_listsUpTo k⟩
-    fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖iterLineDeriv A w x‖
+    fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖coordPartialWord A w x‖
 
 theorem rapidlyDecreasingSeminorm_nonneg (k : ℕ) (w : 𝔽) :
     0 ≤ rapidlyDecreasingSeminorm k w :=
   Real.iSup_nonneg fun x => (mul_nonneg (by positivity) (norm_nonneg _)).trans
-    (Finset.le_sup' (fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖iterLineDeriv A w x‖)
+    (Finset.le_sup' (fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖coordPartialWord A w x‖)
       (nil_mem_listsUpTo k))
 
 /-- The monomials `x^{2γ}`, `|γ| ≤ k`, whose sum dominates `(1 + |x|²)ᵏ`. -/
@@ -563,9 +583,9 @@ def weightPairs (n k : ℕ) : List (List (Fin n) × List (Fin n)) :=
 /-- `(1 + |x|²)ᵏ ‖∂^α w(x)‖ ≤ ∑ sup |x^{2γ} ∂^{α'} w|` for `|α| ≤ k`. -/
 theorem IsRapidlyDecreasing.weight_mul_norm_le {w : 𝔽} (hw : IsRapidlyDecreasing w) {k : ℕ}
     {A : List (Fin n)} (hA : A ∈ listsUpTo n k) (x : EuclideanPoint n) :
-    (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.iterLineDeriv A w x‖ ≤
+    (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.coordPartialWord A w x‖ ≤
       monomialSeminormSum (weightPairs n k) w := by
-  have h1 : (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.iterLineDeriv A w x‖ ≤
+  have h1 : (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.coordPartialWord A w x‖ ≤
       ((weightMonomials n k).map fun M => monomialSeminorm A M w).sum := by
     refine (mul_le_mul_of_nonneg_right (one_add_sum_sq_pow_le x k) (norm_nonneg _)).trans ?_
     rw [← List.sum_map_mul_right]
@@ -609,13 +629,13 @@ theorem IsRapidlyDecreasing.monomialSeminorm_le_rapidlyDecreasingSeminorm {w : �
   refine monomialSeminorm_le (rapidlyDecreasingSeminorm_nonneg k w) fun x => ?_
   have hbdd : BddAbove (Set.range fun x : EuclideanPoint n =>
       (listsUpTo n k).sup' ⟨[], nil_mem_listsUpTo k⟩
-        fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.iterLineDeriv A w x‖) :=
+        fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.coordPartialWord A w x‖) :=
     ⟨_, by
       rintro _ ⟨y, rfl⟩
       exact Finset.sup'_le _ _ fun _ hA => hw.weight_mul_norm_le hA y⟩
   refine le_trans ?_ (le_ciSup hbdd x)
   refine le_trans ?_ (Finset.le_sup'
-    (fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.iterLineDeriv A w x‖)
+    (fun A => (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.coordPartialWord A w x‖)
     (mem_listsUpTo.2 hA))
   have h1 : (1 : ℝ) ≤ 1 + ∑ i, x i ^ 2 :=
     le_add_of_nonneg_right (Finset.sum_nonneg fun i _ => sq_nonneg _)

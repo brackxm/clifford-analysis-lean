@@ -71,25 +71,18 @@ theorem SmoothCKMonogenicAt.comp_sub {F : ℝ × EuclideanPoint n → EuclideanC
     fderiv_comp_sub, ← euclideanCliffordCoordinateEquiv_smoothCKDirac
       (hF.1.differentiableAt (by simp)), hF.2, map_zero]
 
-/-- Right multiplication by `c`, read in coordinates. -/
-def cliffordCoordinateMulRight (c : EuclideanCliffordAlgebra n) :
-    EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n :=
-  LinearMap.toContinuousLinearMap
-    ((euclideanCliffordCoordinateEquiv n).toLinearMap ∘ₗ LinearMap.mulRight ℝ c ∘ₗ
-      (euclideanCliffordCoordinateEquiv n).symm.toLinearMap)
-
-theorem cliffordCoordinateMulRight_apply (c : EuclideanCliffordAlgebra n)
-    (v : EuclideanCliffordCoordinates n) :
-    cliffordCoordinateMulRight c v = 𝔈 ((𝔈).symm v * c) := rfl
+@[deprecated (since := "2026-11-18")] alias cliffordCoordinateMulRight := cliffordCoordMulRight
+@[deprecated (since := "2026-11-18")] alias cliffordCoordinateMulRight_apply :=
+  cliffordCoordMulRight_eq
 
 /-- **Monogenicity is invariant under right multiplication by a constant.** -/
 theorem SmoothCKMonogenicAt.mul_const {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
     {p : ℝ × EuclideanPoint n} (hF : SmoothCKMonogenicAt F p) (c : EuclideanCliffordAlgebra n) :
     SmoothCKMonogenicAt (fun q => F q * c) p := by
-  set R := cliffordCoordinateMulRight (n := n) c
+  set R := cliffordCoordMulRight (n := n) c
   have hc : ckCoordinates (fun q => F q * c) = R ∘ ckCoordinates F := by
     funext q
-    simp [R, cliffordCoordinateMulRight_apply, ckCoordinates]
+    simp [R, cliffordCoordMulRight_eq, ckCoordinates]
   have hd : ContDiffAt ℝ ∞ (ckCoordinates (fun q => F q * c)) p := by
     rw [hc]
     exact R.contDiff.contDiffAt.comp p hF.1
@@ -101,7 +94,7 @@ theorem SmoothCKMonogenicAt.mul_const {F : ℝ × EuclideanPoint n → Euclidean
     exact (R.hasFDerivAt.comp p hF1.hasFDerivAt).fderiv
   have hcomm : ∀ j v, cliffordCoordinateMulι j (R v) = R (cliffordCoordinateMulι j v) := by
     intro j v
-    simp [R, cliffordCoordinateMulRight_apply, cliffordCoordinateMulι, mul_assoc]
+    simp [R, cliffordCoordMulRight_eq, cliffordCoordinateMulι, mul_assoc]
   have h0 := congrArg (euclideanCliffordCoordinateEquiv n) hF.2
   rw [euclideanCliffordCoordinateEquiv_smoothCKDirac hF1, map_zero] at h0
   rw [euclideanCliffordCoordinateEquiv_smoothCKDirac (hd.differentiableAt (by simp)), map_zero, hfd]

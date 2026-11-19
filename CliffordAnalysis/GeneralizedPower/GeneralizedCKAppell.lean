@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CKSmooth.GeneralizedCKAxial
-public import CliffordAnalysis.FunctionTheory.CKPrimitive
+public import CliffordAnalysis.FunctionTheory.CK.CKPrimitive
 
 /-!
 # The Appell property of the generalized CK extension
@@ -46,11 +46,11 @@ theorem smoothCKTimeDerivative_sum_mul_const {ι : Type*} (s : Finset ι)
     smoothCKTimeDerivative (fun q => ∑ i ∈ s, G i q * c i) p =
       ∑ i ∈ s, smoothCKTimeDerivative (G i) p * c i := by
   set R : ι → EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n :=
-    fun i => cliffordCoordinateMulRight (c i)
+    fun i => cliffordCoordMulRight (c i)
   have hcoord : ckCoordinates (fun q => ∑ i ∈ s, G i q * c i) =
       fun q => ∑ i ∈ s, R i (ckCoordinates (G i) q) := by
     funext q
-    simp [R, cliffordCoordinateMulRight_apply, ckCoordinates, map_sum]
+    simp [R, cliffordCoordMulRight_eq, ckCoordinates, map_sum]
   have hdiff : ∀ i ∈ s, DifferentiableAt ℝ (fun q => R i (ckCoordinates (G i) q)) p :=
     fun i hi => (R i).differentiableAt.comp p (hG i hi)
   have hD : DifferentiableAt ℝ (ckCoordinates (fun q => ∑ i ∈ s, G i q * c i)) p := by
@@ -63,7 +63,7 @@ theorem smoothCKTimeDerivative_sum_mul_const {ι : Type*} (s : Finset ι)
   rw [show (fun q => R i (ckCoordinates (G i) q)) = (R i) ∘ ckCoordinates (G i) from rfl,
     ((R i).hasFDerivAt.comp p (hG i hi).hasFDerivAt).fderiv, ContinuousLinearMap.comp_apply,
     ← euclideanCliffordCoordinateEquiv_smoothCKTimeDerivative (hG i hi)]
-  simp [R, cliffordCoordinateMulRight_apply]
+  simp [R, cliffordCoordMulRight_eq]
 
 /-- `∂₀ (a + x b) = ∂₀ a + x ∂₀ b` at a point of `axialDomain n U`, for `a`, `b` smooth on `U`. -/
 theorem smoothCKTimeDerivative_smoothAxial_of_mem {U : Set (ℝ × ℝ)} (hU : IsOpen U)

@@ -60,12 +60,12 @@ theorem contDiffOn_ckCoordinates_of_isSliceMonogenicOn {D : Set ℂ} (hD : IsOpe
     rw [axialSliceDomain_eq_axialDomain hsymm]
     exact contDiffOn_ckCoordinates_smoothCKLaplacian_iterate_holomorphic hD
       (differentiableOn_sliceComponent hsymm hf η₀ A) 0
-  have hsum : ContDiffOn ℝ ∞ (fun q => ∑ A, cliffordCoordinateMulRight (euclideanCliffordBasis n A)
+  have hsum : ContDiffOn ℝ ∞ (fun q => ∑ A, cliffordCoordMulRight (euclideanCliffordBasis n A)
       (ckCoordinates (smoothAxial n (holA (sliceComponent f η₀ A))
         (holB (sliceComponent f η₀ A))) q)) (axialSliceDomain D) :=
-    ContDiffOn.sum fun A _ => (cliffordCoordinateMulRight _).contDiff.comp_contDiffOn (hG A)
+    ContDiffOn.sum fun A _ => (cliffordCoordMulRight _).contDiff.comp_contDiffOn (hG A)
   refine hsum.congr fun q hq => ?_
-  simp only [ckCoordinates, heq hq, map_sum, cliffordCoordinateMulRight_apply,
+  simp only [ckCoordinates, heq hq, map_sum, cliffordCoordMulRight_eq,
     LinearEquiv.symm_apply_apply]
 
 /-! ## Plane waves of slice monogenic functions -/
@@ -78,11 +78,11 @@ theorem slicePoint_planeWave (η : unitSphere n) (q : ℝ × EuclideanPoint n) :
 
 /-- `∑ⱼ ωⱼ eⱼ c = ω c` in coordinates. -/
 theorem sum_smul_cliffordCoordinateMulι (η : unitSphere n) (e : EuclideanCliffordCoordinates n) :
-    ∑ j, spherePoint η j • cliffordCoordinateMulι j e = coordLeftMul (sliceUnit η) e := by
+    ∑ j, spherePoint η j • cliffordCoordinateMulι j e = cliffordCoordMulLeft (sliceUnit η) e := by
   have hv : spherePoint η = ∑ j, spherePoint η j • standardBasisVector j := by
     funext i
     simp [standardBasisVector, Pi.single_apply, Finset.sum_apply]
-  rw [coordLeftMul_apply, sliceUnit]
+  rw [cliffordCoordMulLeft_eq, sliceUnit]
   conv_rhs => rw [hv]
   rw [map_sum, Finset.sum_mul, map_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -320,8 +320,8 @@ theorem hasSum_of_isSliceMonogenicOn {D : Set ℂ} (hD : IsOpen D) (hc : IsPreco
         (algebraMap ℝ _ ((j.factorial : ℝ)⁻¹ * (iteratedDeriv j (F A) p.1).re) * b A)))
         (𝔈 (sliceExtension (F A) p * b A)) := fun A => by
       have h := (hasSum_sliceExtension ((hFd A).mono hR) (fun z _ => sliceComponent_conj f η₀ A z)
-        hp η₀).mapL (cliffordCoordinateMulRight (b A))
-      simp only [cliffordCoordinateMulRight_apply, LinearEquiv.symm_apply_apply] at h
+        hp η₀).mapL (cliffordCoordMulRight (b A))
+      simp only [cliffordCoordMulRight_eq, LinearEquiv.symm_apply_apply] at h
       simpa only [mul_assoc] using h
     have htot := hasSum_sum (s := Finset.univ) fun A _ => hsum A
     rw [eq_sum_sliceExtension_sliceComponent hD hc hsymm hx₀ hf η₀ hpD, map_sum]

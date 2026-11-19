@@ -55,7 +55,7 @@ def quaternionRightConj : Quaternion ℝ →ₐ[ℝ] Module.End ℝ (Quaternion 
   map_one' := by ext x <;> simp
   map_mul' r s := by
     refine LinearMap.ext fun x => ?_
-    simp [Module.End.mul_apply, star_mul, mul_assoc]
+    simp [star_mul, mul_assoc]
   map_zero' := by ext x <;> simp
   map_add' r s := by
     refine LinearMap.ext fun x => ?_
@@ -74,11 +74,11 @@ def quaternionTensorHom : Quaternion ℝ ⊗[ℝ] Quaternion ℝ →ₐ[ℝ] Mod
     fun q r => by
       unfold Commute SemiconjBy
       refine LinearMap.ext fun x => ?_
-      simp [Module.End.mul_apply, mul_assoc]
+      simp [mul_assoc]
 
 theorem quaternionTensorHom_tmul (q r x : Quaternion ℝ) :
     quaternionTensorHom (q ⊗ₜ r) x = q * x * star r := by
-  rw [quaternionTensorHom, Algebra.TensorProduct.lift_tmul, Module.End.mul_apply,
+  rw [quaternionTensorHom, Algebra.TensorProduct.lift_tmul, mul_apply_eq_comp,
     quaternionRightConj_apply]
   simp [mul_assoc]
 

@@ -91,11 +91,11 @@ theorem smoothLaplacian_sum_mul_const {ι : Type*} (s : Finset ι)
     (hg : ∀ i ∈ s, ContDiffAt ℝ 2 (cliffordCoordinatesL2 (g i)) ((euclideanSpaceEquiv n).symm x)) :
     smoothLaplacian (fun y => ∑ i ∈ s, g i y * c i) x = ∑ i ∈ s, smoothLaplacian (g i) x * c i := by
   set R : ι → EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n :=
-    fun i => cliffordCoordinateMulRight (c i)
+    fun i => cliffordCoordMulRight (c i)
   have hcoord : cliffordCoordinatesL2 (fun y => ∑ i ∈ s, g i y * c i) =
       fun y => ∑ i ∈ s, R i (cliffordCoordinatesL2 (g i) y) := by
     funext y
-    simp [R, cliffordCoordinateMulRight_apply, cliffordCoordinatesL2, cliffordCoordinates, map_sum]
+    simp [R, cliffordCoordMulRight_eq, cliffordCoordinatesL2, cliffordCoordinates, map_sum]
   apply (𝔈).injective
   rw [smoothLaplacian, LinearEquiv.apply_symm_apply, hcoord,
     laplacian_finset_sum (g := fun i y => R i (cliffordCoordinatesL2 (g i) y)) s
@@ -103,7 +103,7 @@ theorem smoothLaplacian_sum_mul_const {ι : Type*} (s : Finset ι)
   refine Finset.sum_congr rfl fun i hi => ?_
   rw [show (fun y => R i (cliffordCoordinatesL2 (g i) y)) = (R i) ∘ cliffordCoordinatesL2 (g i)
     from rfl, (hg i hi).laplacian_CLM_comp_left]
-  simp [R, cliffordCoordinateMulRight_apply, smoothLaplacian]
+  simp [R, cliffordCoordMulRight_eq, smoothLaplacian]
 
 /-- **`Δ (∑ᵢ Gᵢ cᵢ) = ∑ᵢ (Δ Gᵢ) cᵢ`** at a point of an open set where the `Gᵢ` are smooth. -/
 theorem smoothCKLaplacian_sum_mul_const {ι : Type*} (s : Finset ι)
@@ -258,12 +258,12 @@ theorem smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_of_isSliceMonogenicOn (
   have hsmooth : ContDiffAt ℝ ∞
       (ckCoordinates fun q => ∑ A, smoothCKLaplacian^[m] (G A) q * b A) q := by
     have hcoord : ckCoordinates (fun q => ∑ A, smoothCKLaplacian^[m] (G A) q * b A) =
-        fun q => ∑ A, cliffordCoordinateMulRight (b A)
+        fun q => ∑ A, cliffordCoordMulRight (b A)
           (ckCoordinates (smoothCKLaplacian^[m] (G A)) q) := by
       funext q
-      simp [cliffordCoordinateMulRight_apply, ckCoordinates, map_sum]
+      simp [cliffordCoordMulRight_eq, ckCoordinates, map_sum]
     rw [hcoord]
-    exact ContDiffAt.sum fun A _ => (cliffordCoordinateMulRight (b A)).contDiff.contDiffAt.comp q
+    exact ContDiffAt.sum fun A _ => (cliffordCoordMulRight (b A)).contDiff.contDiffAt.comp q
       ((hGs A).contDiffAt (hV.mem_nhds hq))
   have hckev : ckCoordinates (smoothCKLaplacian^[m] f) =ᶠ[𝓝 q]
       ckCoordinates fun q => ∑ A, smoothCKLaplacian^[m] (G A) q * b A := by

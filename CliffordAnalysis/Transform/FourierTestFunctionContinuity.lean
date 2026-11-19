@@ -56,7 +56,7 @@ theorem exists_rapidlyDecreasingSeminorm_le_of_tsupport {T : 𝔽 → 𝔽} {k :
     ∃ (k' : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ w : 𝔽, ContDiff ℝ ∞ w → ∀ {R M : ℝ},
       tsupport w ⊆ closedBall 0 R → 0 ≤ M →
       (∀ A ∈ listsUpTo n k', ∀ x ∈ closedBall (0 : EuclideanPoint n) R,
-        ‖iterLineDeriv A w x‖ ≤ M) →
+        ‖coordPartialWord A w x‖ ≤ M) →
       rapidlyDecreasingSeminorm k (T w) ≤ C * ((1 + n * R ^ 2) ^ k' * M) := by
   obtain ⟨k', C, hC, hTC⟩ := hT
   refine ⟨k', C, hC, fun w hw R M hR hM hbound => ?_⟩
@@ -73,7 +73,7 @@ theorem exists_rapidlyDecreasingSeminorm_boundaryFourier_le_of_tsupport (k : ℕ
     ∃ (k' : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ w : 𝔽, ContDiff ℝ ∞ w → ∀ {R M : ℝ},
       tsupport w ⊆ closedBall 0 R → 0 ≤ M →
       (∀ A ∈ listsUpTo n k', ∀ x ∈ closedBall (0 : EuclideanPoint n) R,
-        ‖iterLineDeriv A w x‖ ≤ M) →
+        ‖coordPartialWord A w x‖ ≤ M) →
       rapidlyDecreasingSeminorm k (boundaryFourier w) ≤ C * ((1 + n * R ^ 2) ^ k' * M) :=
   exists_rapidlyDecreasingSeminorm_le_of_tsupport
     (exists_rapidlyDecreasingSeminorm_boundaryFourier_le k)
@@ -85,7 +85,7 @@ theorem exists_rapidlyDecreasingSeminorm_boundaryFourierInv_le_of_tsupport (k : 
     ∃ (k' : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ w : 𝔽, ContDiff ℝ ∞ w → ∀ {R M : ℝ},
       tsupport w ⊆ closedBall 0 R → 0 ≤ M →
       (∀ A ∈ listsUpTo n k', ∀ x ∈ closedBall (0 : EuclideanPoint n) R,
-        ‖iterLineDeriv A w x‖ ≤ M) →
+        ‖coordPartialWord A w x‖ ≤ M) →
       rapidlyDecreasingSeminorm k (boundaryFourierInv w) ≤ C * ((1 + n * R ^ 2) ^ k' * M) :=
   exists_rapidlyDecreasingSeminorm_le_of_tsupport
     (exists_rapidlyDecreasingSeminorm_boundaryFourierInv_le k)
@@ -100,7 +100,7 @@ theorem tendsto_rapidlyDecreasingSeminorm_sub_of_tsupport {T : 𝔽 → 𝔽}
     (hws : ∀ m, HasCompactSupport (w m)) (hw₀ : ContDiff ℝ ∞ w₀) (hw₀s : HasCompactSupport w₀)
     {R : ℝ} (hR : ∀ m, tsupport (w m - w₀) ⊆ closedBall 0 R)
     (h : ∀ k, ∀ ε > 0, ∀ᶠ m in l, ∀ A ∈ listsUpTo n k, ∀ x ∈ closedBall (0 : EuclideanPoint n) R,
-      ‖iterLineDeriv A (w m - w₀) x‖ ≤ ε) (k : ℕ) :
+      ‖coordPartialWord A (w m - w₀) x‖ ≤ ε) (k : ℕ) :
     Tendsto (fun m => rapidlyDecreasingSeminorm k (T (w m) - T w₀)) l (𝓝 0) := by
   obtain ⟨k', C, hC, hTC⟩ := exists_rapidlyDecreasingSeminorm_le_of_tsupport (hT k)
   set B := C * (1 + n * R ^ 2) ^ k' with hB
@@ -129,7 +129,7 @@ theorem tendsto_rapidlyDecreasingSeminorm_boundaryFourier_sub_of_tsupport {ι : 
     (hws : ∀ m, HasCompactSupport (w m)) (hw₀ : ContDiff ℝ ∞ w₀) (hw₀s : HasCompactSupport w₀)
     {R : ℝ} (hR : ∀ m, tsupport (w m - w₀) ⊆ closedBall 0 R)
     (h : ∀ k, ∀ ε > 0, ∀ᶠ m in l, ∀ A ∈ listsUpTo n k, ∀ x ∈ closedBall (0 : EuclideanPoint n) R,
-      ‖iterLineDeriv A (w m - w₀) x‖ ≤ ε) (k : ℕ) :
+      ‖coordPartialWord A (w m - w₀) x‖ ≤ ε) (k : ℕ) :
     Tendsto (fun m => rapidlyDecreasingSeminorm k (boundaryFourier (w m) - boundaryFourier w₀))
       l (𝓝 0) :=
   tendsto_rapidlyDecreasingSeminorm_sub_of_tsupport
@@ -146,7 +146,7 @@ theorem tendsto_rapidlyDecreasingSeminorm_boundaryFourierInv_sub_of_tsupport {ι
     (hws : ∀ m, HasCompactSupport (w m)) (hw₀ : ContDiff ℝ ∞ w₀) (hw₀s : HasCompactSupport w₀)
     {R : ℝ} (hR : ∀ m, tsupport (w m - w₀) ⊆ closedBall 0 R)
     (h : ∀ k, ∀ ε > 0, ∀ᶠ m in l, ∀ A ∈ listsUpTo n k, ∀ x ∈ closedBall (0 : EuclideanPoint n) R,
-      ‖iterLineDeriv A (w m - w₀) x‖ ≤ ε) (k : ℕ) :
+      ‖coordPartialWord A (w m - w₀) x‖ ≤ ε) (k : ℕ) :
     Tendsto (fun m => rapidlyDecreasingSeminorm k
       (boundaryFourierInv (w m) - boundaryFourierInv w₀)) l (𝓝 0) :=
   tendsto_rapidlyDecreasingSeminorm_sub_of_tsupport

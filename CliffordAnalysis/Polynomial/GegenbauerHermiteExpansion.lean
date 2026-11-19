@@ -98,7 +98,7 @@ theorem exists_eq_sum_smul_of_triangular {g : ℕ → ℝ[X]}
       obtain ⟨a, ha⟩ := ih (p - (p.coeff d / (g d).coeff d) • g d) (by
         rw [degree_lt_iff_coeff_zero]
         intro m hm
-        rw [coeff_sub, coeff_smul, smul_eq_mul]
+        rw [coeff_sub, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
         rcases hm.lt_or_eq with h | rfl
         · rw [hzero d m h, mul_zero, sub_zero]
           exact (degree_lt_iff_coeff_zero p (d + 1)).1 (by exact_mod_cast hp) m h
@@ -125,8 +125,8 @@ theorem eq_of_sum_smul_eq_of_triangular {g : ℕ → ℝ[X]}
       have hc : ∀ c : ℕ → ℝ, (∑ j ∈ range (d + 1), c j • g j).coeff d = c d * (g d).coeff d := by
         intro c
         rw [finsetSum_coeff, sum_range_succ, sum_eq_zero fun j hj => by
-          rw [coeff_smul, hzero j d (mem_range.1 hj), smul_zero]]
-        rw [zero_add, coeff_smul, smul_eq_mul]
+          rw [AddMonoidAlgebra.coeff_smul_apply, hzero j d (mem_range.1 hj), smul_zero]]
+        rw [zero_add, AddMonoidAlgebra.coeff_smul_apply, smul_eq_mul]
       have hd : a d = b d := by
         have := congrArg (fun q : ℝ[X] => q.coeff d) h
         simp only [hc] at this
@@ -330,7 +330,7 @@ theorem cliffordGegenbauer_two_mul_add_one_eq_position {k : ℕ} {M : CliffordPo
           (gegenbauerRadial α (n + 2 * (k + 1)) (2 * p)) M) := by
   rw [cliffordGegenbauer_eq_aeval_gegenbauerRadial hM hmono, gegenbauerRadial_two_mul_add_one,
     show n + 2 * k + 2 = n + 2 * (k + 1) by ring]
-  simp only [map_mul, Polynomial.aeval_C, Polynomial.aeval_X, Module.End.mul_apply,
+  simp only [map_mul, Polynomial.aeval_C, Polynomial.aeval_X, mul_apply_eq_comp,
     Module.algebraMap_end_apply]
   rfl
 

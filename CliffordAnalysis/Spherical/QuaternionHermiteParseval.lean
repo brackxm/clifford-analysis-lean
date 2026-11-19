@@ -6,8 +6,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.QuaternionHermiteWavelet
-public import ClassicalAnalysis.HaarScaling
-public import ClassicalAnalysis.QuaternionIntegral
+public import ClassicalAnalysis.Fourier.HaarScaling
+public import ClassicalAnalysis.Calculus.QuaternionIntegral
 
 /-!
 # The Parseval formula of the `ℍ`-Hermite continuous wavelet transform
@@ -23,7 +23,7 @@ quaternion-valued pairing, by the source's own route.
 ## Proof
 
 * Complex quaternions are handled in their complex coordinates `ℂ⁴` (`quaternionToCoordC`,
-  `ClassicalAnalysis/ComplexQuaternion.lean`), where
+  `ClassicalAnalysis/Algebra/ComplexQuaternion.lean`), where
   the quaternion product is a continuous bilinear map (`quaternionMulC`) and `(p, q) ↦ p̄ q` a
   continuous sesquilinear one (`quaternionPairingC`), so that mathlib's convolution theorem and its
   Plancherel theorem for sesquilinear forms (`integral_sesq_fourier_fourier`) apply;

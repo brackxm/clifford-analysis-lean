@@ -104,11 +104,12 @@ theorem planeWaveIntegral_cpow_eq_generalizedPowerIntegral_of_eqOn (hn : 2 ≤ n
   have hPos : IsOpen {p : ℝ × EuclideanPoint n | 0 < p.1} :=
     isOpen_lt continuous_const continuous_fst
   have hC := (smoothCKMonogenicOnNhd_planeWaveIntegral_cpow (α : ℂ) (sphereRestrictCoord n M)).mono
-    (fun p (hp : 0 < p.1) => ne_of_gt hp)
+    (fun p (hp : p ∈ {p : ℝ × EuclideanPoint n | 0 < p.1}) => ne_of_gt hp)
   have hΛ : SmoothCKMonogenicOnNhd (fun p => (c / betaHalf (α + k + n) (((n : ℝ) + 1) / 2 + k)) •
       generalizedPowerIntegral (α + k + n - 1) k M p) {p | 0 < p.1} :=
     ((smoothCKMonogenicOnNhd_generalizedPowerIntegral (by omega) hM hη hηn).mono
-      fun p (hp : 0 < p.1) hH => by have := hH.2; linarith).const_smul hPos _
+      fun p (hp : p ∈ {p : ℝ × EuclideanPoint n | 0 < p.1}) => Set.mem_compl fun hH => by
+        have : 0 < p.1 := hp; have := hH.2; linarith).const_smul hPos _
   have hU := isOpen_generalizedPowerDomain_inter_pos (n := n)
   obtain ⟨p₀, hp₀⟩ := nonempty_generalizedPowerDomain_inter_pos (n := n) (by omega)
   have hloc : EqOn (planeWaveIntegral n (fun z => z ^ (α : ℂ)) (sphereRestrictCoord n M))
@@ -151,7 +152,7 @@ theorem planeWaveIntegral_cpow_eq_generalizedPowerIntegral (hn : 2 ≤ n) {k : �
       {p | 0 < p.1} :=
   planeWaveIntegral_cpow_eq_generalizedPowerIntegral_of_eqOn hn hM (by linarith) hαk'
     (betaHalf_mul_funkHeckeCoefficient_im_cpow hn k hα hαk hαk')
-    (eqOn_planeWaveIntegral_cpow_generalizedPower hn hα hM)
+    (eqOn_planeWaveIntegral_cpow_generalizedPower_of_pos hn hα hM)
 
 /-- `planeWaveIntegral_cpow_eq_generalizedPowerIntegralNeg` for `−1 < α < k`, given (4.11), lower
 signs, and Sommen's ratio at `α`. -/
@@ -182,11 +183,12 @@ theorem planeWaveIntegral_cpow_eq_generalizedPowerIntegralNeg_of_eqOn (hn : 2 �
   have hNeg : IsOpen {p : ℝ × EuclideanPoint n | p.1 < 0} :=
     isOpen_lt continuous_fst continuous_const
   have hC := (smoothCKMonogenicOnNhd_planeWaveIntegral_cpow (α : ℂ) (sphereRestrictCoord n M)).mono
-    (fun p (hp : p.1 < 0) => ne_of_lt hp)
+    (fun p (hp : p ∈ {p : ℝ × EuclideanPoint n | p.1 < 0}) => ne_of_lt hp)
   have hΛ : SmoothCKMonogenicOnNhd (fun p => (-(c / betaHalf (α + k + n) (((n : ℝ) + 1) / 2 + k))) •
       generalizedPowerIntegralNeg (α + k + n - 1) k M p) {p | p.1 < 0} :=
     ((smoothCKMonogenicOnNhd_generalizedPowerIntegralNeg (by omega) hM hη hηn).mono
-      fun p (hp : p.1 < 0) hH => by
+      fun p (hp : p ∈ {p : ℝ × EuclideanPoint n | p.1 < 0}) => Set.mem_compl fun hH => by
+        have : p.1 < 0 := hp
         have := hH.2
         simp only [Prod.fst_neg] at this
         linarith).const_smul hNeg _
@@ -240,6 +242,6 @@ theorem planeWaveIntegral_cpow_eq_generalizedPowerIntegralNeg (hn : 2 ≤ n) {k 
       {p | p.1 < 0} :=
   planeWaveIntegral_cpow_eq_generalizedPowerIntegralNeg_of_eqOn hn hM (by linarith) hαk'
     (betaHalf_mul_funkHeckeCoefficient_im_cpow hn k hα hαk hαk')
-    (eqOn_planeWaveIntegral_cpow_generalizedPower_neg hn hα hM)
+    (eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_pos hn hα hM)
 
 end CliffordAnalysis

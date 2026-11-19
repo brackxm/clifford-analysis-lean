@@ -5,8 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.QuaternionBergmanInductiveLimit
-public import CliffordAnalysis.FunctionTheory.QuaternionBergmanSeparable
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionBergmanInductiveLimit
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionBergmanSeparable
 
 /-!
 # [Bra74]: On the inductive limit of quaternion Hilbert spaces with reproducing kernel

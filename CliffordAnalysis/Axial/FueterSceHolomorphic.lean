@@ -7,7 +7,7 @@ module
 
 public import CliffordAnalysis.Axial.FueterSceSlice
 public import Mathlib.Analysis.Complex.CauchyIntegral
-public import ClassicalAnalysis.ParametricSmooth
+public import ClassicalAnalysis.Calculus.ParametricSmooth
 
 /-!
 # Fueter–Sce for intrinsic holomorphic functions
@@ -278,9 +278,9 @@ theorem cauchy_circle_even (hR : 0 < R) (hg : DifferentiableOn ℂ g (closedBall
     field_simp
     ring
   have i1 : CircleIntegrable (fun z => (1 / 2 : ℂ) • ((z - c)⁻¹ • g z)) 0 R :=
-    (circleIntegrable_inv_sub_smul hR hg.continuousOn hc).const_smul
+    (circleIntegrable_inv_sub_smul hR hg.continuousOn hc).const_fun_smul
   have i2 : CircleIntegrable (fun z => (1 / 2 : ℂ) • ((z - -c)⁻¹ • g z)) 0 R :=
-    (circleIntegrable_inv_sub_smul hR hg.continuousOn hc').const_smul
+    (circleIntegrable_inv_sub_smul hR hg.continuousOn hc').const_fun_smul
   rw [circleIntegral.integral_congr hR.le hk, circleIntegral.integral_add i1 i2,
     circleIntegral.integral_smul, circleIntegral.integral_smul, smul_add, smul_comm _ (1 / 2 : ℂ),
     smul_comm _ (1 / 2 : ℂ), cauchy_circle hg hc, cauchy_circle hg hc']
@@ -304,9 +304,9 @@ theorem cauchy_circle_odd (hR : 0 < R) (hg : DifferentiableOn ℂ g (closedBall 
     field_simp
     ring
   have i1 : CircleIntegrable (fun z => (1 / (2 * c)) • ((z - c)⁻¹ • g z)) 0 R :=
-    (circleIntegrable_inv_sub_smul hR hg.continuousOn hc).const_smul
+    (circleIntegrable_inv_sub_smul hR hg.continuousOn hc).const_fun_smul
   have i2 : CircleIntegrable (fun z => (1 / (2 * c)) • ((z - -c)⁻¹ • g z)) 0 R :=
-    (circleIntegrable_inv_sub_smul hR hg.continuousOn hc').const_smul
+    (circleIntegrable_inv_sub_smul hR hg.continuousOn hc').const_fun_smul
   rw [circleIntegral.integral_congr hR.le hk, circleIntegral.integral_sub i1 i2,
     circleIntegral.integral_smul, circleIntegral.integral_smul, smul_sub, smul_comm _ (1 / (2 * c)),
     smul_comm _ (1 / (2 * c)), cauchy_circle hg hc, cauchy_circle hg hc']

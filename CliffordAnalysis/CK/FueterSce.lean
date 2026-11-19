@@ -8,6 +8,7 @@ module
 
 public import CliffordAnalysis.CK.Gegenbauer
 public import CliffordAnalysis.CK.HarmonicScalarPart
+public import Mathlib.Data.Nat.Factorial.BigOperators
 
 /-!
 # The Fueter–Sce theorem on polynomials
@@ -653,7 +654,7 @@ def fueterSceConstant (m s : ℕ) : ℝ :=
   (-2 : ℝ) ^ m * m.factorial * ∏ i ∈ Finset.range m, (2 * ((s / 2 : ℕ) : ℝ) + 2 + 2 * i)
 
 /-- The product of Sce's factors, `−2(m+1) ∏_{t<m} (2 − 2(m+1) + 2t) = (−2)^{m+1} (m+1)!`. -/
-private theorem sce_prefactor (m : ℕ) :
+theorem sce_prefactor (m : ℕ) :
     (-2 * ((m + 1 : ℕ) : ℝ)) * ∏ t ∈ Finset.range m, (2 - 2 * ((m + 1 : ℕ) : ℝ) + 2 * t) =
       (-2 : ℝ) ^ (m + 1) * (m + 1).factorial := by
   have h : ∏ t ∈ Finset.range m, (2 - 2 * ((m + 1 : ℕ) : ℝ) + 2 * t) =

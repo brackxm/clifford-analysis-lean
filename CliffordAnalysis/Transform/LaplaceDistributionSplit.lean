@@ -74,7 +74,7 @@ theorem exists_isFiniteOrderFunctional_cutoff_compl
     {k : ℕ} {C : ℝ} (hT : IsTemperedFunctional T k C)
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) {r R : ℝ} (hr : 0 < r) (hrR : r ≤ R)
-    (hα1 : ∀ t, r ≤ euclideanAbs t → α t = 1) :
+    (hα1 : ∀ t, r ≤ euclideanNorm t → α t = 1) :
     ∃ C', IsFiniteOrderFunctional (fun w => T fun t => (1 - α t) • w t) k
       {t | √(∑ j, t j ^ 2) ≤ R} C' := by
   choose A hA using hαb
@@ -113,14 +113,14 @@ theorem exists_isFiniteOrderFunctional_cutoff_compl
     have hB0 : 0 ≤ B := by
       have := Finset.sum_nonneg fun j (_ : j ∈ Finset.range (k + 1)) => abs_nonneg (A j)
       simp only [B]; linarith
-    by_cases ht : euclideanAbs t ≤ r
+    by_cases ht : euclideanNorm t ≤ r
     · have htR : √(∑ j, t j ^ 2) ≤ R := ht.trans hrR
       have hL := norm_iteratedFDerivWithin_smul_le_of_le uniqueDiffOn_univ hf.contDiffOn
         hw.contDiffOn (mem_univ t) i (A := B) (B := M)
         (fun j hj => by rw [iteratedFDerivWithin_univ]; exact hB j (hj.trans hi) t)
         (fun j hj => by rw [iteratedFDerivWithin_univ]; exact hM j (hj.trans hi) t htR)
       rw [iteratedFDerivWithin_univ] at hL
-      have htn : ‖t‖ ≤ R := (norm_le_euclideanAbs t).trans htR
+      have htn : ‖t‖ ≤ R := (norm_le_euclideanNorm t).trans htR
       calc (1 + ‖t‖) ^ k * ‖iteratedFDeriv ℝ i (fun t => (1 - α t) • w t) t‖
           ≤ (1 + R) ^ k * (2 ^ i * B * M) :=
             mul_le_mul (pow_le_pow_left₀ (by positivity) (by linarith) k) hL (norm_nonneg _)
@@ -131,8 +131,8 @@ theorem exists_isFiniteOrderFunctional_cutoff_compl
         _ = _ := by ring
     · replace ht := not_le.1 ht
       have hev : (fun t => (1 - α t) • w t) =ᶠ[𝓝 t] fun _ => 0 := by
-        have hopen : IsOpen {s : EuclideanPoint n | r < euclideanAbs s} :=
-          isOpen_lt continuous_const continuous_euclideanAbs
+        have hopen : IsOpen {s : EuclideanPoint n | r < euclideanNorm s} :=
+          isOpen_lt continuous_const continuous_euclideanNorm
         filter_upwards [hopen.mem_nhds ht] with s hs
         rw [hα1 s (le_of_lt hs), sub_self, zero_smul]
       rw [(hev.iteratedFDeriv ℝ i).eq_of_nhds, iteratedFDeriv_fun_zero, Pi.zero_apply,
@@ -187,12 +187,12 @@ theorem smoothCKMonogenicOnNhd_cliffordLaplaceDistSplit
       ContDiff ℝ ∞ w →
         T (fun t => cliffordCoordinateMulι j (w t)) = cliffordCoordinateMulι j (T w))
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) {r : ℝ}
-    (hα1 : ∀ t, r ≤ euclideanAbs t → α t = 1) :
+    (hα1 : ∀ t, r ≤ euclideanNorm t → α t = 1) :
     SmoothCKMonogenicOnNhd (cliffordLaplaceDistSplit T α) {p | p.1 ≠ 0} := by
   have hr : 0 < max r ρ := lt_max_of_lt_right hρ
-  have hα1' : ∀ t, max r ρ ≤ euclideanAbs t → α t = 1 := fun t ht =>
+  have hα1' : ∀ t, max r ρ ≤ euclideanNorm t → α t = 1 := fun t ht =>
     hα1 t ((le_max_left _ _).trans ht)
   obtain ⟨C', hT₂⟩ := exists_isFiniteOrderFunctional_cutoff_compl hT hα hαb hr le_rfl hα1'
   have hF := (smoothCKMonogenicOnNhd_cliffordFourierDist hT₂
@@ -222,15 +222,15 @@ theorem exists_norm_cliffordLaplaceDistSplit_le
     {T : (EuclideanPoint n → EuclideanCliffordCoordinates n) → EuclideanCliffordCoordinates n}
     {k : ℕ} {C : ℝ} (hT : IsTemperedFunctional T k C)
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) {r : ℝ}
-    (hα1 : ∀ t, r ≤ euclideanAbs t → α t = 1) {R : ℝ} (hrR : r ≤ R) (hρR : ρ ≤ R) :
+    (hα1 : ∀ t, r ≤ euclideanNorm t → α t = 1) {R : ℝ} (hrR : r ≤ R) (hρR : ρ ≤ R) :
     ∃ C' : ℝ, ∃ K : ℕ, ∀ p : ℝ × EuclideanPoint n, p.1 ≠ 0 →
       ‖𝔈 (cliffordLaplaceDistSplit T α p)‖ ≤
         C' * (1 + |p.1|⁻¹) ^ k * (1 + ‖p‖) ^ K * Real.exp (R * |p.1|) := by
   obtain ⟨C₁, hC₁⟩ := exists_norm_cliffordLaplaceUpperDist_le hT.norm_le hα hρ hα0 hαb
   obtain ⟨C₂, hC₂⟩ := exists_norm_cliffordLaplaceLowerDist_le hT.norm_le hα hρ hα0 hαb
-  have hα1' : ∀ t, max r ρ ≤ euclideanAbs t → α t = 1 := fun t ht =>
+  have hα1' : ∀ t, max r ρ ≤ euclideanNorm t → α t = 1 := fun t ht =>
     hα1 t ((le_max_left _ _).trans ht)
   obtain ⟨C', hT₂⟩ := exists_isFiniteOrderFunctional_cutoff_compl hT hα hαb
     (lt_max_of_lt_right hρ) (max_le hrR hρR) hα1'

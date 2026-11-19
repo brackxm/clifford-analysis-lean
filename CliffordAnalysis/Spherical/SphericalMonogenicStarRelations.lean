@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.SphericalMonogenicWFourier
-public import ClassicalAnalysis.SolidHarmonicProduct
+public import ClassicalAnalysis.DistributionTheory.SolidHarmonicProduct
 
 /-!
 # The relations between `T*_{λ,p}`, `U*_{λ,p}`, `V*_{λ,p}` and `W*_{λ,p}`
@@ -46,15 +46,16 @@ and for a vector-valued `P_p` (`IsVectorMonogenicHomogeneous`):
   xP_pxW*_{λ−2}`;
 * `tendsto_cliffordMulLeftX_sphericalT`, `tendsto_cliffordMulRightX_sphericalT`,
   `tendsto_cliffordMulRightX_sphericalW` — `lim_{λ→−m−2p} xT_{λ,p} = U_{−m−2p+1,p}`,
-  `T_{λ,p}x → V_{−m−2p+1,p}`, `W_{λ,p}x → −U_{−m−2p+1,p}`; `tendsto_remark_4_2_left` —
+  `T_{λ,p}x → V_{−m−2p+1,p}`, `W_{λ,p}x → −U_{−m−2p+1,p}`;
+  `tendsto_sphericalW_add_sphericalT_cliffordDiracLeft` —
   `∂V_{−m−2p+1,p} = lim ((λ − 1)W_{λ−1,p} + (m − 2)T_{λ−1,p})`;
 * `tendsto_finitePartCont_sub_finitePartPow`, `tendsto_weightedFinitePartCont_sub` — **the
   constant Laurent coefficient of `Fp x₊^μ` at `μ = −n − 1` is the monomial pseudofunction
-  `Fp x₊^{−n−1}`** (the first in `ClassicalAnalysis/FinitePartRemovable.lean`), so the
+  `Fp x₊^{−n−1}`** (the first in `ClassicalAnalysis/DistributionTheory/FinitePartRemovable.lean`), so the
   distributions of [BDS03] at their poles are the constant coefficients;
   `dual_sphericalMonogenicT` — `ℓ(T_{λ,p})` as a weighted finite part; `radialResidueCoeff_eq` —
   `a_m/((2j)! C(j)) = 2π^{m/2}/(2^{2j} j! Γ(m/2 + j))`;
-* `tendsto_remark_4_2_eq` — `lim_{λ→−m−2p+1} ((λ − 1)W_{λ−1,p} + (m − 2)T_{λ−1,p}) =
+* `tendsto_sphericalW_add_sphericalT` — `lim_{λ→−m−2p+1} ((λ − 1)W_{λ−1,p} + (m − 2)T_{λ−1,p}) =
   (m − 2)T_{−m−2p,p} − (m + 2p)W_{−m−2p,p} + Res_{λ=−m−2p}W_{λ,p}`, and
   `cliffordDiracRight_sphericalUStar_neg`, `cliffordDiracLeft_sphericalVStar_neg` — **`U*_{−m−2p+1,p}∂ =
   ∂V*_{−m−2p+1,p} = π((m − 2)T_{−m−2p,p} − (m + 2p)W_{−m−2p,p}) + 2πW*_{−m−2p,p}`**, which fills the
@@ -940,7 +941,8 @@ theorem dual_sphericalMonogenicT (hcs : HasCompactSupport φ)
 /-- **`∂V_{−m−2p+1,p} = lim_{λ→−m−2p+1} ((λ − 1)W_{λ−1,p} + (m − 2)T_{λ−1,p})`** on test
 functions, coordinate `ℓ`, for the continuations in `λ`, `∂V_{−m−2p+1,p} = ∂V*_{−m−2p+1,p}/π`: the
 left-hand twin of [BDKD06b, Remark 4.2]. -/
-theorem tendsto_remark_4_2_left (hm : 0 < m) (ℓ : Module.Dual ℝ (EuclideanCliffordAlgebra m)) :
+theorem tendsto_sphericalW_add_sphericalT_cliffordDiracLeft (hm : 0 < m)
+    (ℓ : Module.Dual ℝ (EuclideanCliffordAlgebra m)) :
     Tendsto (fun z : ℂ => (z - 1) * weightedFinitePartCont m (p % 2) (weightW P ℓ) φ
         (z - 1 + m - 1 + ((2 * (p / 2) : ℕ) : ℂ)) + ((m : ℂ) - 2) *
           weightedFinitePartCont m (p % 2) (weightT P 𝐠 ℓ) φ
@@ -996,6 +998,9 @@ theorem tendsto_remark_4_2_left (hm : 0 < m) (ℓ : Module.Dual ℝ (EuclideanCl
   rw [div_eq_iff hN2']
   apply mul_left_cancel₀ hzz
   linear_combination hU - 2 * ((z - 1) * A + (m - 2) * B) * hN2
+
+@[deprecated (since := "2026-11-18")] alias tendsto_remark_4_2_left :=
+  tendsto_sphericalW_add_sphericalT_cliffordDiracLeft
 
 /-- **`lim_{λ→−m−2p} W_{λ,p}x = −U_{−m−2p+1,p}`** on test functions, coordinate `ℓ`, with
 `⟨W_{λ,p}x, φ⟩ = ∑ⱼ ⟨W_{λ,p}, xⱼφ⟩eⱼ` for the continuation in `λ` and `U_{−m−2p+1,p} =
@@ -1218,7 +1223,8 @@ Res_{λ=−m−2p}W_{λ,p}` on test functions, coordinate `ℓ`, the continuatio
 [BDS03]'s `T_{−m−2p,p}`, `W_{−m−2p,p}` on the right (the monomial pseudofunctions at the pole, the
 constant Laurent coefficients, `tendsto_weightedFinitePartCont_sub`), with the residue
 `a_m/((2p + 2)! C(p + 1)) xP_pxΔ^{p+1}δ` of [BDKD06b, Proposition 3.5]. -/
-theorem tendsto_remark_4_2_eq (hm : 0 < m) (ℓ : Module.Dual ℝ (EuclideanCliffordAlgebra m)) :
+theorem tendsto_sphericalW_add_sphericalT (hm : 0 < m)
+    (ℓ : Module.Dual ℝ (EuclideanCliffordAlgebra m)) :
     Tendsto (fun z : ℂ => (z - 1) * weightedFinitePartCont m (p % 2) (weightW P ℓ) φ
         (z - 1 + m - 1 + ((2 * (p / 2) : ℕ) : ℂ)) + ((m : ℂ) - 2) *
           weightedFinitePartCont m (p % 2) (weightT P 𝐠 ℓ) φ
@@ -1244,7 +1250,7 @@ theorem tendsto_remark_4_2_eq (hm : 0 < m) (ℓ : Module.Dual ℝ (EuclideanClif
     (p % 2) n₀).comp hsh
   have hB := (tendsto_weightedFinitePartCont_sub hφ hcs (hP.contDiff_weightT ℓ).continuous
     (p % 2) n₀).comp hsh
-  have hL := hP.tendsto_remark_4_2 hφ hcs hm ℓ
+  have hL := hP.tendsto_sphericalW_add_sphericalT_cliffordDiracRight hφ hcs hm ℓ
   have hR := hP.residue_W_pole hφ hcs hm ℓ 0
   simp only [Nat.cast_zero, mul_zero, sub_zero, add_zero] at hR
   have hsh2 : Tendsto (fun z : ℂ => z + -1) (𝓝[≠] z₀) (𝓝[≠] (-(m : ℂ) - 2 * p)) := by
@@ -1319,10 +1325,14 @@ theorem tendsto_remark_4_2_eq (hm : 0 < m) (ℓ : Module.Dual ℝ (EuclideanClif
   field_simp
   linear_combination (-1 : ℂ) * hrel
 
+@[deprecated (since := "2026-11-18")] alias tendsto_remark_4_2_eq :=
+  tendsto_sphericalW_add_sphericalT
+
 /-- **`U*_{−m−2p+1,p}∂ = π((m − 2)T_{−m−2p,p} − (m + 2p)W_{−m−2p,p}) + 2πW*_{−m−2p,p}`** on test
 functions, coordinate `ℓ`, with [BDS03]'s `T_{−m−2p,p}`, `W_{−m−2p,p}` at their pole (the monomial
 pseudofunctions): the value the entire family `λ ↦ U*_{λ,p}∂` takes in the hiatus of [BDKD06b,
-Lemma 4.1 (ii)], from `tendsto_remark_4_2`, `tendsto_remark_4_2_eq` and
+Lemma 4.1 (ii)], from `tendsto_sphericalW_add_sphericalT_cliffordDiracRight`,
+`tendsto_sphericalW_add_sphericalT` and
 `Res_{λ=−m−2p}W_{λ,p} = 2W*_{−m−2p,p}`. -/
 theorem cliffordDiracRight_sphericalUStar_neg (hm : 0 < m)
     (ℓ : Module.Dual ℝ (EuclideanCliffordAlgebra m)) :
@@ -1331,8 +1341,9 @@ theorem cliffordDiracRight_sphericalUStar_neg (hm : 0 < m)
       Real.pi * (((m : ℂ) - 2) * (ℓ (sphericalMonogenicT m p P (-(m : ℝ) - 2 * p) φ) : ℂ) -
         ((m : ℂ) + 2 * p) * (ℓ (sphericalMonogenicW m p P (-(m : ℝ) - 2 * p) φ) : ℂ)) +
       2 * Real.pi * sphericalWStarCoord m p P ℓ (-m - 2 * p) (testSchwartz hφ hcs) := by
-  have h := tendsto_nhds_unique (hP.tendsto_remark_4_2 hφ hcs hm ℓ)
-    (hP.tendsto_remark_4_2_eq hφ hcs hm ℓ)
+  have h := tendsto_nhds_unique (hP.tendsto_sphericalW_add_sphericalT_cliffordDiracRight hφ hcs hm
+      ℓ)
+    (hP.tendsto_sphericalW_add_sphericalT hφ hcs hm ℓ)
   have hW := hP.sphericalWStarCoord_testSchwartz_exceptional hφ hcs hm ℓ 0
   simp only [Nat.cast_zero, mul_zero, sub_zero, add_zero, pow_zero, Nat.factorial_zero,
     Nat.cast_one, one_mul] at hW
@@ -1351,8 +1362,8 @@ theorem cliffordDiracLeft_sphericalVStar_neg (hm : 0 < m)
       Real.pi * (((m : ℂ) - 2) * (ℓ (sphericalMonogenicT m p P (-(m : ℝ) - 2 * p) φ) : ℂ) -
         ((m : ℂ) + 2 * p) * (ℓ (sphericalMonogenicW m p P (-(m : ℝ) - 2 * p) φ) : ℂ)) +
       2 * Real.pi * sphericalWStarCoord m p P ℓ (-m - 2 * p) (testSchwartz hφ hcs) := by
-  have h := tendsto_nhds_unique (hP.tendsto_remark_4_2_left hφ hcs hm ℓ)
-    (hP.tendsto_remark_4_2_eq hφ hcs hm ℓ)
+  have h := tendsto_nhds_unique (hP.tendsto_sphericalW_add_sphericalT_cliffordDiracLeft hφ hcs hm ℓ)
+    (hP.tendsto_sphericalW_add_sphericalT hφ hcs hm ℓ)
   have hW := hP.sphericalWStarCoord_testSchwartz_exceptional hφ hcs hm ℓ 0
   simp only [Nat.cast_zero, mul_zero, sub_zero, add_zero, pow_zero, Nat.factorial_zero,
     Nat.cast_one, one_mul] at hW

@@ -591,19 +591,6 @@ theorem starProjection_cliffordSphericalHarmonicL2_sphereOrthogonalL2
 
 /-! ## Right multiplication by a unitary constant -/
 
-/-- Realization intertwines right multiplication by a constant: `(P a)(x) = P(x) a`. -/
-theorem cliffordPolynomialRealize_polynomialRightMul (a : EuclideanCliffordAlgebra n)
-    (P : CliffordPolynomial n) (x : EuclideanPoint n) :
-    cliffordPolynomialRealize n (polynomialRightMul a P) x =
-      cliffordPolynomialRealize n P x * a := by
-  induction P using TensorProduct.inductionOn with
-  | tmul b p =>
-      change cliffordPolynomialRealize n (polynomialRightMul a (CliffordPolynomial.tmul b p)) x =
-        cliffordPolynomialRealize n (CliffordPolynomial.tmul b p) x * a
-      rw [polynomialRightMul_tmul, cliffordPolynomialRealize_tmul, cliffordPolynomialRealize_tmul,
-        smul_mul_assoc]
-  | add P Q hP hQ => simp only [map_add, Pi.add_apply, hP, hQ, add_mul]
-
 /-- Restriction intertwines right multiplication by a constant. -/
 theorem sphereRestrict_polynomialRightMul (a : EuclideanCliffordAlgebra n)
     (P : CliffordPolynomial n) (u : unitSphere n) :

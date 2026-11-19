@@ -33,7 +33,7 @@ This file relates the two models and proves (13.2) and (13.4) with the products 
 * `ckToVector` — the linear map `Φ(a) = ē₀ θ(a)` from `Cl_{0,n}` to `Cl_{0,n+1}`, `θ` the
   algebra isomorphism `eⱼ ↦ e₀ eⱼ` of `Cl_{0,n}` onto `Cl⁺_{0,n+1}` (`ckVectorAlgHom`, from
   `euclideanEvenEquiv`), `ē₀ = −e₀`; it is injective (`ckToVector_injective`), and the point
-  `(x₀, x)` of `ℝ × ℝⁿ` is the point `(x₀, x₁, …, xₙ)` of `ℝ^{n+1}` (`ckVectorPoint`).
+  `(x₀, x)` of `ℝ × ℝⁿ` is the point `(x₀, x₁, …, xₙ)` of `ℝ^{n+1}` (`(ckPointEquiv n).symm`).
 * `ckToVector_ckCauchyKernel` — `Φ(x̄/|x|^{n+1}) = σ E(x)`, `E(x) = −σ⁻¹ x/|x|^{n+1}` the Cauchy
   kernel of `ℝ^{n+1}`, `σ = ω_{m+1}`.
 * `ckToVector_sum_fueter_mul`, `ckToVector_sum_mul_fueter` — **the terms of (11.10) and (11.11)
@@ -58,7 +58,7 @@ CK model is the `k`-th iterated derivative of its coordinates; composing on the 
 coordinate form of `Φ` and on the right with `(x₀, x) ↦ (x₀, x₁, …, xₙ)` turns it into the
 `k`-th iterated derivative of `E` at `y` in the direction `−x`, which is `k! Tₖ(y, x)`
 (`ckToVector_ckTaylorTerm_ckCauchyKernel_sub`); the sums over combinations are `1/k!` times that
-Taylor term (`sum_ckFueterSymmetrized_mul_ckSpatialIteratedDeriv`). (13.2) and (13.4) are then
+Taylor term (`sum_ckFueterSymmetrized_mul_ckSpatialPartialWord`). (13.2) and (13.4) are then
 `hasSum_sphericalKernel` and `hasSum_sphericalKernel_outer` with `qₖ(x, y)` and `qₖ(y, x)`
 rewritten through `laurentKernel_eq_neg_ckToVector`, as (13.1) and (13.3) are rewritten through
 `K_{k,m+1,y}` in `AnalyticFunctional/SphericalKernelGegenbauer.lean`.
@@ -99,12 +99,11 @@ local notation "ι'" => CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
 /-! ## From the CK model to the vector model -/
 
 /-- The point `(x₀, x)` of `ℝ × ℝⁿ` as the point `(x₀, x₁, …, xₙ)` of `ℝ^{n+1}`. -/
+@[deprecated "use `(ckPointEquiv n).symm`" (since := "2026-11-18")]
 def ckVectorPoint (n : ℕ) : (ℝ × EuclideanPoint n) ≃L[ℝ] EuclideanPoint (n + 1) :=
-  (ckSpaceEquiv n).symm.trans (euclideanSpaceEquiv (n + 1))
+  (ckPointEquiv n).symm
 
-theorem ckVectorPoint_apply (p : ℝ × EuclideanPoint n) :
-    ckVectorPoint n p = Fin.cons p.1 p.2 :=
-  rfl
+@[deprecated (since := "2026-11-18")] alias ckVectorPoint_apply := ckPointEquiv_symm_apply
 
 /-- The generator `e₀` of `Cl_{0,n+1}`. -/
 def ckAxisGen (n : ℕ) : EuclideanCliffordAlgebra (n + 1) :=
@@ -149,31 +148,36 @@ theorem ckToVector_injective : Function.Injective (ckToVector n) := by
   exact ckVectorAlgHom_injective h'
 
 /-- `ι(x₀, x) = x₀ e₀ + ι(0, x)`. -/
-theorem ι_ckVectorPoint (p : ℝ × EuclideanPoint n) :
-    ι' (ckVectorPoint n p) = p.1 • ckAxisGen n + ι' (Fin.cons 0 p.2) := by
-  rw [ckAxisGen, ← map_smul, ← map_add, ckVectorPoint_apply]
+theorem ι_ckPointEquiv_symm (p : ℝ × EuclideanPoint n) :
+    ι' ((ckPointEquiv n).symm p) = p.1 • ckAxisGen n + ι' (Fin.cons 0 p.2) := by
+  rw [ckAxisGen, ← map_smul, ← map_add, ckPointEquiv_symm_apply]
   congr 1
   ext i
   refine Fin.cases ?_ (fun j => ?_) i <;> simp
 
+@[deprecated (since := "2026-11-18")] alias ι_ckVectorPoint := ι_ckPointEquiv_symm
+
 /-- **`Φ(x̄) = −(x₀ e₀ + x)`**. -/
 theorem ckToVector_ckParavectorConj (p : ℝ × EuclideanPoint n) :
-    ckToVector n (ckParavectorConj p) = -ι' (ckVectorPoint n p) := by
+    ckToVector n (ckParavectorConj p) = -ι' ((ckPointEquiv n).symm p) := by
   rw [ckToVector_apply, ckParavectorConj, map_sub, AlgHom.commutes, ckVectorAlgHom_ι,
-    ι_ckVectorPoint, Algebra.algebraMap_eq_smul_one, mul_sub, mul_smul_comm, mul_one,
+    ι_ckPointEquiv_symm, Algebra.algebraMap_eq_smul_one, mul_sub, mul_smul_comm, mul_one,
     ← mul_assoc, ckAxisGen_mul_self, neg_one_mul]
   abel
 
 /-- `|x|² = x₀² + |x|²` in both models. -/
-theorem ckSqNorm_eq_euclideanNormSq (p : ℝ × EuclideanPoint n) :
-    ckSqNorm p = euclideanNormSq (ckVectorPoint n p) := by
-  simp [ckSqNorm, euclideanNormSq, ckVectorPoint_apply, Fin.sum_univ_succ]
+theorem ckNormSq_eq_euclideanNormSq (p : ℝ × EuclideanPoint n) :
+    ckNormSq p = euclideanNormSq ((ckPointEquiv n).symm p) := by
+  simp [ckNormSq, euclideanNormSq, ckPointEquiv_symm_apply, Fin.sum_univ_succ]
+
+@[deprecated (since := "2026-11-18")]
+alias ckSqNorm_eq_euclideanNormSq := ckNormSq_eq_euclideanNormSq
 
 /-- `Φ(x̄/|x|^{n+1}) = −x/|x|^{n+1}`, the Cauchy kernel of `ℝ^{n+1}` without `−σ⁻¹`. -/
 theorem ckToVector_ckCauchyKernel_eq_neg (p : ℝ × EuclideanPoint n) :
-    ckToVector n (ckCauchyKernel n p) = -cauchyKernel (n + 1) (ckVectorPoint n p) := by
+    ckToVector n (ckCauchyKernel n p) = -cauchyKernel (n + 1) ((ckPointEquiv n).symm p) := by
   rw [ckCauchyKernel_eq_smul_conj, map_smul, ckToVector_ckParavectorConj, cauchyKernel_eq_smul_ι,
-    ckSqNorm_eq_euclideanNormSq, smul_neg]
+    ckNormSq_eq_euclideanNormSq, smul_neg]
   push_cast
   rfl
 
@@ -184,19 +188,24 @@ private theorem sphereMeasure_real_univ_succ_ne_zero : (sphereMeasure (n + 1)).r
 to `σ` times the Cauchy kernel `E(x) = −σ⁻¹ x/|x|^{n+1}` of `ℝ^{n+1}`, `σ = σ(Sⁿ)`. -/
 theorem ckToVector_ckCauchyKernel (p : ℝ × EuclideanPoint n) :
     ckToVector n (ckCauchyKernel n p) =
-      (sphereMeasure (n + 1)).real univ • fundamentalSolution (n + 1) (ckVectorPoint n p) := by
+      (sphereMeasure (n + 1)).real univ • fundamentalSolution (n + 1) ((ckPointEquiv n).symm p) := by
   rw [ckToVector_ckCauchyKernel_eq_neg, fundamentalSolution, smul_smul, mul_neg,
     mul_inv_cancel₀ sphereMeasure_real_univ_succ_ne_zero, neg_one_smul]
 
 /-- `(ckSpaceEquiv n).symm` of the CK point of `z ∈ ℝ^{n+1}` is `z` in mathlib's model. -/
-theorem ckSpaceEquiv_symm_ckVectorPoint_symm (z : EuclideanPoint (n + 1)) :
-    (ckSpaceEquiv n).symm ((ckVectorPoint n).symm z) = (euclideanSpaceEquiv (n + 1)).symm z := by
-  rw [ckVectorPoint, ContinuousLinearEquiv.symm_trans_apply, ContinuousLinearEquiv.symm_symm,
-    ContinuousLinearEquiv.symm_apply_apply]
+theorem ckSpaceEquiv_symm_ckPointEquiv (z : EuclideanPoint (n + 1)) :
+    (ckSpaceEquiv n).symm (ckPointEquiv n z) = (euclideanSpaceEquiv (n + 1)).symm z := by
+  rw [ckSpaceEquiv, ContinuousLinearEquiv.symm_trans_apply, ContinuousLinearEquiv.symm_apply_apply]
 
-theorem euclideanSpaceEquiv_symm_ckVectorPoint (p : ℝ × EuclideanPoint n) :
-    (euclideanSpaceEquiv (n + 1)).symm (ckVectorPoint n p) = (ckSpaceEquiv n).symm p := by
-  simp [ckVectorPoint]
+@[deprecated (since := "2026-11-18")]
+alias ckSpaceEquiv_symm_ckVectorPoint_symm := ckSpaceEquiv_symm_ckPointEquiv
+
+theorem euclideanSpaceEquiv_symm_ckPointEquiv_symm (p : ℝ × EuclideanPoint n) :
+    (euclideanSpaceEquiv (n + 1)).symm ((ckPointEquiv n).symm p) = (ckSpaceEquiv n).symm p := by
+  rw [ckSpaceEquiv, ContinuousLinearEquiv.symm_trans_apply]
+
+@[deprecated (since := "2026-11-18")]
+alias euclideanSpaceEquiv_symm_ckVectorPoint := euclideanSpaceEquiv_symm_ckPointEquiv_symm
 
 /-! ## The terms of the expansion of the Cauchy kernel in the two models -/
 
@@ -208,7 +217,7 @@ theorem ckToVector_ckTaylorTerm_ckCauchyKernel_sub (hn : 1 ≤ n) {q : ℝ × Eu
     (hq : q ≠ 0) (k : ℕ) (p : ℝ × EuclideanPoint n) :
     ckToVector n (ckTaylorTerm (fun u => ckCauchyKernel n (q - u)) 0 k p) =
       ((sphereMeasure (n + 1)).real univ * k.factorial) •
-        outerKernel n k (ckVectorPoint n q) (ckVectorPoint n p) := by
+        outerKernel n k ((ckPointEquiv n).symm q) ((ckPointEquiv n).symm p) := by
   have hσ := sphereMeasure_real_univ_succ_ne_zero (n := n)
   have hk : (k.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k)
   set Φc : EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates (n + 1) :=
@@ -251,7 +260,7 @@ theorem ckToVector_ckTaylorTerm_ckCauchyKernel_sub (hn : 1 ≤ n) {q : ℝ × Eu
       Φc (iteratedFDeriv ℝ k F 0 fun _ => p) := by
     simp [hΦc, ckTaylorTerm, F]
   rw [hL, ← hmain, map_smul, euclideanCliffordCoordinateEquiv_outerKernel,
-    euclideanSpaceEquiv_symm_ckVectorPoint, euclideanSpaceEquiv_symm_ckVectorPoint, laurentKernel,
+    euclideanSpaceEquiv_symm_ckPointEquiv_symm, euclideanSpaceEquiv_symm_ckPointEquiv_symm, laurentKernel,
     cliffordCoordinatesL2_cliffordTaylorTerm, smul_smul, smul_smul]
   simp only [ν, ContinuousLinearEquiv.trans_apply, ContinuousLinearEquiv.neg_apply]
   rw [show (sphereMeasure (n + 1)).real univ * (k.factorial : ℝ) *
@@ -267,7 +276,7 @@ theorem sum_ckBookFueterPolynomial_mul_eq_ckTaylorTerm (hn : 1 ≤ n) {q : ℝ �
   have hk : (k.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k)
   rw [ckTaylorTerm_ckCauchyKernel_sub hn hq]
   simp only [ckCauchyKernelDeriv]
-  rw [sum_ckFueterSymmetrized_mul_ckSpatialIteratedDeriv
+  rw [sum_ckFueterSymmetrized_mul_ckSpatialPartialWord
     (analyticAt_ckCoordinates_ckCauchyKernel_sub hn hq), smul_smul, inv_mul_cancel₀ hk, one_smul]
   rfl
 
@@ -280,7 +289,7 @@ theorem sum_ckCauchyKernelMultiDeriv_mul_eq_ckTaylorTerm (hn : 1 ≤ n)
   have hk : (k.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k)
   rw [ckTaylorTerm_ckCauchyKernel_sub hn hq, sum_fueter_mul_ckCauchyKernelDeriv_comm hn hq]
   simp only [ckCauchyKernelDeriv]
-  rw [sum_ckSpatialIteratedDeriv_mul_ckFueterSymmetrized
+  rw [sum_ckSpatialPartialWord_mul_ckFueterSymmetrized
     (analyticAt_ckCoordinates_ckCauchyKernel_sub hn hq), smul_smul, inv_mul_cancel₀ hk, one_smul]
   rfl
 
@@ -292,7 +301,7 @@ theorem ckToVector_sum_fueter_mul (hn : 1 ≤ n) {q : ℝ × EuclideanPoint n} (
     ckToVector n (∑ α ∈ ckWordExponents n k,
         ckRealize n (ckBookFueterPolynomial α) p * ckCauchyKernelMultiDeriv q α) =
       (sphereMeasure (n + 1)).real univ •
-        outerKernel n k (ckVectorPoint n q) (ckVectorPoint n p) := by
+        outerKernel n k ((ckPointEquiv n).symm q) ((ckPointEquiv n).symm p) := by
   have hk : (k.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Nat.factorial_ne_zero k)
   rw [sum_ckBookFueterPolynomial_mul_eq_ckTaylorTerm hn hq, map_smul,
     ckToVector_ckTaylorTerm_ckCauchyKernel_sub hn hq, smul_smul]
@@ -306,12 +315,14 @@ theorem ckToVector_sum_mul_fueter (hn : 1 ≤ n) {q : ℝ × EuclideanPoint n} (
     ckToVector n (∑ α ∈ ckWordExponents n k,
         ckCauchyKernelMultiDeriv q α * ckRealize n (ckBookFueterPolynomial α) p) =
       (sphereMeasure (n + 1)).real univ •
-        outerKernel n k (ckVectorPoint n q) (ckVectorPoint n p) := by
+        outerKernel n k ((ckPointEquiv n).symm q) ((ckPointEquiv n).symm p) := by
   rw [sum_ckCauchyKernelMultiDeriv_mul_eq_ckTaylorTerm hn hq,
     ← sum_ckBookFueterPolynomial_mul_eq_ckTaylorTerm hn hq, ckToVector_sum_fueter_mul hn hq]
 
-theorem ckVectorPoint_ne_zero {q : ℝ × EuclideanPoint n} (hq : q ≠ 0) : ckVectorPoint n q ≠ 0 :=
-  fun h => hq ((ckVectorPoint n).injective (h.trans (map_zero _).symm))
+theorem ckPointEquiv_symm_ne_zero {q : ℝ × EuclideanPoint n} (hq : q ≠ 0) : (ckPointEquiv n).symm q ≠ 0 :=
+  fun h => hq ((ckPointEquiv n).symm.injective (h.trans (map_zero _).symm))
+
+@[deprecated (since := "2026-11-18")] alias ckVectorPoint_ne_zero := ckPointEquiv_symm_ne_zero
 
 /-- **`∑_{|α| = k} V_α(x) W_α(y)` through `K_{k,m+1,y}`** [BDS82, 11.4.3, p. 79], `m = n ≥ 2`,
 `y ≠ 0`: `Φ(∑_{|α| = k} V_α(x) W_α(y)) = C(k+m−1, k+1) |y|^{−(m+k)} K_{k,m+1,y}(x)`, the source's
@@ -321,11 +332,11 @@ theorem ckToVector_sum_fueter_mul_eq_cauchyKernelK (hn : 2 ≤ n) {q : ℝ × Eu
     (hq : q ≠ 0) (k : ℕ) (p : ℝ × EuclideanPoint n) :
     ckToVector n (∑ α ∈ ckWordExponents n k,
         ckRealize n (ckBookFueterPolynomial α) p * ckCauchyKernelMultiDeriv q α) =
-      (((k + n - 1).choose (k + 1) : ℝ) * (euclideanNorm (ckVectorPoint n q) ^ (n + k))⁻¹) •
-        cauchyKernelK n k (ckVectorPoint n q) (ckVectorPoint n p) := by
+      (((k + n - 1).choose (k + 1) : ℝ) * (euclideanNorm ((ckPointEquiv n).symm q) ^ (n + k))⁻¹) •
+        cauchyKernelK n k ((ckPointEquiv n).symm q) ((ckPointEquiv n).symm p) := by
   have hσ := sphereMeasure_real_univ_succ_ne_zero (n := n)
   rw [ckToVector_sum_fueter_mul (by omega) hq,
-    outerKernel_eq_cauchyKernelK hn (ckVectorPoint_ne_zero hq), smul_smul]
+    outerKernel_eq_cauchyKernelK hn (ckPointEquiv_symm_ne_zero hq), smul_smul]
   congr 1
   field_simp
 
@@ -337,7 +348,7 @@ theorem laurentKernel_eq_neg_ckToVector (hn : 1 ≤ n) {q : ℝ × EuclideanPoin
       -𝔈 (n + 1) (ckToVector n (∑ α ∈ ckWordExponents n k,
         ckCauchyKernelMultiDeriv q α * ckRealize n (ckBookFueterPolynomial α) p)) := by
   rw [ckToVector_sum_mul_fueter hn hq, map_smul, euclideanCliffordCoordinateEquiv_outerKernel,
-    euclideanSpaceEquiv_symm_ckVectorPoint, euclideanSpaceEquiv_symm_ckVectorPoint, smul_smul,
+    euclideanSpaceEquiv_symm_ckPointEquiv_symm, euclideanSpaceEquiv_symm_ckPointEquiv_symm, smul_smul,
     mul_neg, mul_inv_cancel₀ sphereMeasure_real_univ_succ_ne_zero, neg_one_smul, neg_neg]
 
 /-! ## The expansions (13.2) and (13.4) -/
@@ -353,12 +364,12 @@ theorem hasSum_sphericalKernel_fueter (hn : 2 ≤ n) {y u : EuclideanPoint (n + 
     HasSum (fun k : ℕ => 𝔈 (n + 1) ((-(((n : ℝ) - 1 + 2 * k) / ((n : ℝ) - 1) *
         ((sphereMeasure (n + 1)).real univ)⁻¹ * (euclideanNorm u ^ (n + 1))⁻¹)) •
         (ckToVector n (∑ α ∈ ckWordExponents n k,
-          ckCauchyKernelMultiDeriv ((ckVectorPoint n).symm y) α *
-            ckRealize n (ckBookFueterPolynomial α) ((ckVectorPoint n).symm (inversionMap u))) *
+          ckCauchyKernelMultiDeriv (ckPointEquiv n y) α *
+            ckRealize n (ckBookFueterPolynomial α) (ckPointEquiv n (inversionMap u))) *
           ι' u)))
       (𝔈 (n + 1) (sphericalKernel (n + 1) y u)) := by
-  have hy : (ckVectorPoint n).symm y ≠ 0 := fun h => by
-    obtain rfl : y = 0 := by simpa using congrArg (ckVectorPoint n) h
+  have hy : ckPointEquiv n y ≠ 0 := fun h => by
+    obtain rfl : y = 0 := (map_eq_zero_iff _ (ckPointEquiv n).injective).1 h
     have h0 : euclideanNorm (0 : EuclideanPoint (n + 1)) = 0 := by
       rw [← norm_euclideanSpaceEquiv_symm, map_zero, norm_zero]
     norm_num [h0] at hyu
@@ -366,8 +377,8 @@ theorem hasSum_sphericalKernel_fueter (hn : 2 ≤ n) {y u : EuclideanPoint (n + 
     ((euclideanNorm_inversionMap_lt_iff hu).2 hyu)
   convert h using 1
   funext k
-  rw [← ckSpaceEquiv_symm_ckVectorPoint_symm (inversionMap u),
-    ← ckSpaceEquiv_symm_ckVectorPoint_symm y, laurentKernel_eq_neg_ckToVector (by omega) hy,
+  rw [← ckSpaceEquiv_symm_ckPointEquiv (inversionMap u),
+    ← ckSpaceEquiv_symm_ckPointEquiv y, laurentKernel_eq_neg_ckToVector (by omega) hy,
     ContinuousLinearMap.map_neg, neg_apply, cliffordMulCoord_apply,
     euclideanNormSq_rpow_neg_half, smul_neg, ← map_smul, ← map_neg, ← neg_smul]
   congr 2
@@ -385,19 +396,19 @@ theorem hasSum_neg_sphericalKernel_fueter (hn : 2 ≤ n) {y u : EuclideanPoint (
     HasSum (fun k : ℕ => 𝔈 (n + 1) (((((n : ℝ) + 1 + 2 * k) / ((n : ℝ) - 1) *
         ((sphereMeasure (n + 1)).real univ)⁻¹ * (euclideanNorm u ^ (n + 1))⁻¹)) •
         (ckToVector n (∑ α ∈ ckWordExponents n k,
-          ckRealize n (ckBookFueterPolynomial α) ((ckVectorPoint n).symm y) *
-            ckCauchyKernelMultiDeriv ((ckVectorPoint n).symm (inversionMap u)) α) *
+          ckRealize n (ckBookFueterPolynomial α) (ckPointEquiv n y) *
+            ckCauchyKernelMultiDeriv (ckPointEquiv n (inversionMap u)) α) *
           ι' u)))
       (𝔈 (n + 1) (-sphericalKernel (n + 1) y u)) := by
-  have hx : (ckVectorPoint n).symm (inversionMap u) ≠ 0 := fun h =>
-    inversionMap_ne_zero hu (by simpa using congrArg (ckVectorPoint n) h)
+  have hx : ckPointEquiv n (inversionMap u) ≠ 0 := fun h =>
+    inversionMap_ne_zero hu ((map_eq_zero_iff _ (ckPointEquiv n).injective).1 h)
   have h := (hasSum_sphericalKernel_outer (n := n + 1) (by omega) hu
     ((lt_euclideanNorm_inversionMap_iff hu).2 hyu)).neg
   rw [← map_neg] at h
   convert h using 1
   funext k
-  rw [← ckSpaceEquiv_symm_ckVectorPoint_symm (inversionMap u),
-    ← ckSpaceEquiv_symm_ckVectorPoint_symm y, laurentKernel_eq_neg_ckToVector (by omega) hx,
+  rw [← ckSpaceEquiv_symm_ckPointEquiv (inversionMap u),
+    ← ckSpaceEquiv_symm_ckPointEquiv y, laurentKernel_eq_neg_ckToVector (by omega) hx,
     sum_ckCauchyKernelMultiDeriv_mul_eq_ckTaylorTerm (by omega) hx,
     ← sum_ckBookFueterPolynomial_mul_eq_ckTaylorTerm (by omega) hx,
     ContinuousLinearMap.map_neg, neg_apply, cliffordMulCoord_apply,

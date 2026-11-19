@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.NormalizedRadial.Convolution
-public import ClassicalAnalysis.FourierMultiplierL2
+public import ClassicalAnalysis.Fourier.FourierMultiplierL2
 
 /-!
 # `T*_λ`, `U*_λ` and the Riesz transforms in the plane

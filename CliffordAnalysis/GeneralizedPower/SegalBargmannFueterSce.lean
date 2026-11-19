@@ -867,7 +867,6 @@ theorem integrable_sliceExtension_density_iff (hn : n ≠ 0) {F : ℂ → ℂ} (
   · rintro ⟨h1, h2⟩
     exact ⟨h1.mono fun x₀ hx => (hA x₀).2 hx, h2.const_mul _⟩
 
-
 /-- **`H_s` is the space of slice functions of intrinsic entire functions in `L²(dvₙ)`**
 [DDG23, Theorem 6.3, p. 18], `n ≥ 1`: `S_C[F] = U_s f` for a real `f ∈ L²(ℝ)`, `F = U[f]`, exactly when
 `F` is entire and intrinsic and `|S_C[F]|² e^{−|x|²} |x|^{1−n}` is integrable on `ℝ × ℝⁿ`. -/
@@ -1201,9 +1200,6 @@ theorem norm_sq_cliffordCoeffVector_sum_mul_basis (a b : Finset (Fin n) → ℝ)
     hP, hvQ, cliffordScalarCoord_cliffordConj_mul_comm (v * Q) P, Finset.sum_add_distrib,
     ← Finset.sum_mul]
   ring
-
-theorem euclideanNorm_neg (x : EuclideanPoint n) : euclideanNorm (-x) = euclideanNorm x := by
-  simp [euclideanNorm, euclideanNormSq]
 
 /-- **`U_s` on Clifford-valued functions** [DDG23, (6.4), p. 18], `f = ∑_A F_A e_A`:
 `U_s f = ∑_A S_C[U[F_A]] e_A`. -/

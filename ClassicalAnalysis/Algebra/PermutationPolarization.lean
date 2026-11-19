@@ -23,7 +23,7 @@ products over all words `w : [n] → ε` (`pow_fintype_sum_eq_orderedFunctionSum
 exclusion over `ε` keeps exactly the words onto `[n]`, the permutations.
 
 Clifford-free; used for Fueter's symmetrized polynomials
-(`FunctionTheory/QuaternionFueterMonogenic.lean`).
+(`FunctionTheory/Quaternion/QuaternionFueterMonogenic.lean`).
 
 See the reference key in `references.md`.
 -/

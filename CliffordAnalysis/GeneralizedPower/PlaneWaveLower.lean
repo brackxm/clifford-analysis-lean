@@ -18,7 +18,7 @@ real axis (`lowerPow`, `lowerPow_of_im_neg`). So for `α > 0`, `n ≥ 2` and `P�
 
 `∫ ψ_ω((⟨x, ω⟩ + i x₀)^α) Pₖ(ω) dσ(ω) =
 λ_k(Re t^α) CK(|x|^{α−k} Pₖ) + λ_{k+1}(Im t^α) CK(x |x|^{α−k−1} Pₖ)`
-  (`eqOn_planeWaveIntegral_cpow_generalizedPower_neg`),
+  (`eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_pos`),
 
 the source's `C_α^−(Pₖ) = A_{m−1}(C_k(α) p_α + S_k(α) q_α) Pₖ(ξ)`: the sign of the imaginary
 constant flips. Against `ω Pₖ(ω)`, by the Funk–Hecke formulas for `ω Pₖ`
@@ -26,7 +26,7 @@ constant flips. Against `ω Pₖ(ω)`, by the Funk–Hecke formulas for `ω Pₖ
 
 `∫ ψ_ω((⟨x, ω⟩ + i x₀)^α) ω Pₖ(ω) dσ(ω) =
 λ_{k+1}(Re t^α) CK(x |x|^{α−k−1} Pₖ) − λ_k(Im t^α) CK(|x|^{α−k} Pₖ)`
-  (`eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg`),
+  (`eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_pos`),
 
 the source's `S_α^−(Pₖ)`. The argument is that of `GeneralizedPower/PlaneWaveCK.lean` mirrored: the
 difference, continued by `0` above `x₀ = 0` through the clamp `x₀ ↦ min(x₀, 0)`, is continuous on
@@ -217,7 +217,8 @@ p. 341, lower signs], `n ≥ 2`, `α > 0`: on `{−|x| < x₀ < 0}`,
 `∫ ψ_ω((⟨x, ω⟩ + i x₀)^α) Pₖ(ω) dσ(ω) =
 λ_k(Re t^α) CK(|x|^{α−k} Pₖ) + λ_{k+1}(Im t^α) CK(x |x|^{α−k−1} Pₖ)`, the source's
 `A_{m−1}(C_k(α) p_α + S_k(α) q_α) Pₖ(ξ)`. -/
-theorem eqOn_planeWaveIntegral_cpow_generalizedPower_neg (hn : 2 ≤ n) {α : ℝ} (hα : 0 < α) {k : ℕ}
+theorem eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_pos (hn : 2 ≤ n) {α : ℝ} (hα : 0 < α)
+    {k : ℕ}
     {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) :
     EqOn (planeWaveIntegral n (fun z => z ^ (α : ℂ)) (sphereRestrictCoord n M))
       (fun p => funkHeckeCoefficient n k (fun t => ((t : ℂ) ^ (α : ℂ)).re) •
@@ -316,7 +317,7 @@ p. 341, lower signs], `n ≥ 2`, `α > 0`: on `{−|x| < x₀ < 0}`,
 `∫ ψ_ω((⟨x, ω⟩ + i x₀)^α) ω Pₖ(ω) dσ(ω) =
 λ_{k+1}(Re t^α) CK(x |x|^{α−k−1} Pₖ) − λ_k(Im t^α) CK(|x|^{α−k} Pₖ)`, the source's
 `S_α^−(Pₖ) = A_{m−1}(C_{k+1}(α) q_α − S_{k−1}(α) p_α) Pₖ(ξ)`. -/
-theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg (hn : 2 ≤ n) {α : ℝ}
+theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_pos (hn : 2 ≤ n) {α : ℝ}
     (hα : 0 < α) {k : ℕ} {M : CliffordPolynomial n} (hM : M ∈ homogeneousMonogenicSubmodule n k) :
     EqOn (planeWaveIntegral n (fun z => z ^ (α : ℂ)) (sphereMulWeight (sphereRestrictCoord n M)))
       (fun p => funkHeckeCoefficient n (k + 1) (fun t => ((t : ℂ) ^ (α : ℂ)).re) •

@@ -9,7 +9,7 @@ module
 public import CliffordAnalysis.Spherical.FinitePartResidue
 public import CliffordAnalysis.Hardy.DiracEigenHardyModes
 public import CliffordAnalysis.Harmonic.MonogenicModule
-public import ClassicalAnalysis.PrincipalValueInverse
+public import ClassicalAnalysis.DistributionTheory.PrincipalValueInverse
 public import CliffordAnalysis.Spherical.SphericalMonogenicPrincipalValue
 
 /-!

@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.GridDifference
+public import ClassicalAnalysis.Grid.GridDifference
 public import CliffordAnalysis.Euclidean.FockSpace
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
@@ -33,7 +33,7 @@ in an algebra over a commutative ring `R`, with a metric scalar `g ∈ R`, subje
   `polar_fbForm` — its polar form; `fbForm_nondegenerate_iff` — **non-degenerate iff
   `g ≠ −1/4` and `g ≠ 1/(4(m − 1))`**, `m ≥ 2`;
 * the curvature vectors as an umbrella, `−1/4 ≤ g ≤ 1/(4(m − 1))` (`umbrella_bounds`,
-  `ClassicalAnalysis/UmbrellaVectors.lean`);
+  `ClassicalAnalysis/Grid/UmbrellaVectors.lean`);
 * `wittPlus`, `wittMinus` — **the Witt basis** `fⱼ = ½(eⱼ − i e_{m+j})`,
   `−fⱼ† = ½(eⱼ + i e_{m+j})` of `ℂ ⊗ Cl_{0,2m}`; `isForwardBackwardBasis_witt` — the
   case `g = 0`.

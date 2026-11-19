@@ -853,7 +853,7 @@ theorem plemelj_sokhotzki (hn : 3 ≤ n) {U : EuclideanPoint n → EuclideanClif
         F (𝔢 ξ) := by
       rw [hFξ]; congr 1; module
     rw [hval]
-    refine ((hFc (𝔢 ξ) (by simp [hξn ξ])).mono fun x (hx : euclideanNorm x < 1) =>
+    refine ((hFc (𝔢 ξ) (by simp [hξn ξ])).mono fun x (hx : x ∈ {x | euclideanNorm x < 1}) =>
       show euclideanNorm x ≤ 1 from hx.le).tendsto.congr' ?_
     filter_upwards [self_mem_nhdsWithin] with x hx
     exact (hFin x hx).symm

@@ -58,14 +58,14 @@ def generalizedCKAxisSeries (a : (Fin n →₀ ℕ) → EuclideanCliffordAlgebra
 theorem blockEuler_generalizedCKPowerInput {S : Finset (Fin n)} {k : ℕ} {P : CliffordPolynomial n}
     (hPE : blockEuler S P = (k : ℝ) • P) {a : (Fin n →₀ ℕ) → EuclideanCliffordAlgebra n}
     (ha : ∀ α, a α ≠ 0 → ∀ s ∈ S, α s = 0) (α : Fin n →₀ ℕ) :
-    blockEuler S (polyScalarMul (MvPolynomial.monomial α 1) (polyMulRight (a α) P)) =
-      (k : ℝ) • polyScalarMul (MvPolynomial.monomial α 1) (polyMulRight (a α) P) := by
+    blockEuler S (polyScalarMul (MvPolynomial.monomial α 1) (polynomialRightMul (a α) P)) =
+      (k : ℝ) • polyScalarMul (MvPolynomial.monomial α 1) (polynomialRightMul (a α) P) := by
   by_cases h0 : a α = 0
-  · have : polyMulRight (a α) P = 0 := by rw [h0]; exact polyMulRight_zero P
+  · have : polynomialRightMul (a α) P = 0 := by rw [h0]; exact polynomialRightMul_zero_left P
     rw [this, map_zero, map_zero, smul_zero]
   · have hq : ∀ s ∈ S, MvPolynomial.pderiv s (MvPolynomial.monomial α (1 : ℝ)) = 0 :=
       fun s hs => pderiv_monomial_eq_zero (ha α h0 s hs) 1
-    rw [blockEuler_polyScalarMul_of_pderiv_eq_zero hq, blockEuler_polyMulRight, hPE, map_smul,
+    rw [blockEuler_polyScalarMul_of_pderiv_eq_zero hq, ← polynomialRightMul_blockEuler, hPE, map_smul,
       LinearMap.map_smul_of_tower]
 
 /-- `ρ^{−k} GCK(P y^α a_α)(ρ x_S, y) = ∑_l ρ^l c_l (x_S^l ∂_T^l (y^α P a_α))(x, y)`. -/
@@ -78,16 +78,16 @@ theorem generalizedCKPowerTerm_blockScale {S T : Finset (Fin n)} (hST : Disjoint
       ∑ l ∈ range (α.degree + 1), ρ ^ l • 𝔈 (cliffordPolynomialRealize n
           (generalizedCKCoeff S.card k l •
         (blockPosition S)^[l] ((blockDirac T)^[l]
-          (polyScalarMul (MvPolynomial.monomial α 1) (polyMulRight (a α) P)))) z) := by
+          (polyScalarMul (MvPolynomial.monomial α 1) (polynomialRightMul (a α) P)))) z) := by
   have hES := blockEuler_generalizedCKPowerInput hPE ha α
   rw [generalizedCKPowerTerm, generalizedCKExtension, map_sum, Finset.sum_apply, map_sum,
       Finset.smul_sum]
   refine Finset.sum_congr rfl fun l _ => ?_
   have hE := blockEuler_left_generalizedCKTerm hST hES l
   have hE' : blockEuler S (generalizedCKCoeff S.card k l • (blockPosition S)^[l] ((blockDirac T)^[l]
-      (polyScalarMul (MvPolynomial.monomial α 1) (polyMulRight (a α) P)))) =
+      (polyScalarMul (MvPolynomial.monomial α 1) (polynomialRightMul (a α) P)))) =
       ((k + l : ℕ) : ℝ) • (generalizedCKCoeff S.card k l • (blockPosition S)^[l] ((blockDirac T)^[l]
-        (polyScalarMul (MvPolynomial.monomial α 1) (polyMulRight (a α) P)))) := by
+        (polyScalarMul (MvPolynomial.monomial α 1) (polynomialRightMul (a α) P)))) := by
     rw [map_smul, hE, smul_comm]
   rw [cliffordPolynomialRealize_blockScale_of_blockEuler S hE', map_smul, smul_smul, pow_add,
     inv_mul_cancel_left₀ (pow_ne_zero _ hρ)]
@@ -120,11 +120,11 @@ theorem tendsto_generalizedCKPowerSeries_blockScale {S T : Finset (Fin n)} (hST 
   set v : (Fin n →₀ ℕ) → ℕ → EuclideanCliffordCoordinates n := fun α l =>
     𝔈 (cliffordPolynomialRealize n (generalizedCKCoeff S.card k l •
         (blockPosition S)^[l] ((blockDirac T)^[l]
-      (polyScalarMul (MvPolynomial.monomial α 1) (polyMulRight (a α) P)))) z) with hv
+      (polyScalarMul (MvPolynomial.monomial α 1) (polynomialRightMul (a α) P)))) z) with hv
   set F : ℝ → (Fin n →₀ ℕ) → EuclideanCliffordCoordinates n := fun ρ α =>
     ∑ l ∈ range (α.degree + 1), ρ ^ l • v α l with hF
-  have hPaT : ∀ α, ∀ t ∈ T, polynomialPartialDerivative t (polyMulRight (a α) P) = 0 := fun α t ht => by
-    rw [polynomialPartialDerivative_polyMulRight, hPT t ht, map_zero]
+  have hPaT : ∀ α, ∀ t ∈ T, polynomialPartialDerivative t (polynomialRightMul (a α) P) = 0 := fun α t ht => by
+    rw [← polynomialRightMul_polynomialPartialDerivative, hPT t ht, map_zero]
   -- the left-hand side is `∑' α, F ρ α` for `ρ > 0`
   have hlhs : ∀ᶠ ρ in 𝓝[>] (0 : ℝ),
       ∑' α, F ρ α = 𝔈 ((ρ ^ k)⁻¹ • generalizedCKPowerSeries S T k P a (blockScale S ρ z)) := by
@@ -149,7 +149,7 @@ theorem tendsto_generalizedCKPowerSeries_blockScale {S T : Finset (Fin n)} (hST 
   have hbound : ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ∀ α, ‖F ρ α‖ ≤ u α := by
     filter_upwards [Ioc_mem_nhdsGT (zero_lt_one' ℝ)] with ρ hρ α
     have hs := sum_norm_realize_generalizedCKExtension_term_le hS1 k (norm_nonneg z) hzi α (hPaT α)
-    rw [cliffordPolynomialRealize_polyMulRight] at hs
+    rw [cliffordPolynomialRealize_polynomialRightMul] at hs
     calc ‖F ρ α‖ ≤ ∑ l ∈ range (α.degree + 1), ‖ρ ^ l • v α l‖ := norm_sum_le _ _
       _ ≤ ∑ l ∈ range (α.degree + 1), ‖v α l‖ := Finset.sum_le_sum fun l _ => by
           rw [norm_smul, Real.norm_eq_abs, abs_pow, abs_of_pos hρ.1]
@@ -170,7 +170,7 @@ theorem tendsto_generalizedCKPowerSeries_blockScale {S T : Finset (Fin n)} (hST 
   set Φ := cliffordMulCoord n (𝔈 (cliffordPolynomialRealize n P z)) with hΦ
   have hv0 : ∀ α, v α 0 = Φ (w α) := fun α => by
     simp only [hv, hw, Function.iterate_zero, id, generalizedCKCoeff, one_smul]
-    rw [cliffordPolynomialRealize_polyScalarMul, cliffordPolynomialRealize_polyMulRight, map_smul,
+    rw [cliffordPolynomialRealize_polyScalarMul, cliffordPolynomialRealize_polynomialRightMul, map_smul,
       map_smul, hΦ, cliffordMulCoord_apply]
   have hlim : ∑' α, v α 0 = 𝔈 (cliffordPolynomialRealize n P z * generalizedCKAxisSeries a z) := by
     rw [tsum_congr hv0, ← Φ.map_tsum hws, hΦ, ← cliffordMulCoord_apply, generalizedCKAxisSeries,

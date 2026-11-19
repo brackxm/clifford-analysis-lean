@@ -166,7 +166,7 @@ theorem ballFluxMul_conj_smoothInversion_eq_sphereInner {ε : ℝ} (hε0 : 0 < �
     congr 1
     funext u
     have hu : euclideanNormSq (euclideanSpaceEquiv (n + 1) u) = 1 :=
-      euclideanNormSq_euclideanSpaceEquiv_unitSphere u
+      euclideanNormSq_euclideanSpaceEquiv u
     have hJ : inversionMap (euclideanSpaceEquiv (n + 1) u) = euclideanSpaceEquiv (n + 1) u := by
       funext j; simp [inversionMap, hu]
     simp only [zero_add, one_smul, cliffordCoordinates_apply, smoothInversion, hJ,
@@ -307,7 +307,7 @@ theorem continuous_sphereCoordinates_of_smoothMonogenicOnNhd
       f (euclideanSpaceEquiv (n + 1) u)) :=
   continuous_iff_continuousAt.2 fun u =>
     ContinuousAt.comp (g := cliffordCoordinates f)
-      ((hf _ (hSU _ (euclideanNormSq_euclideanSpaceEquiv_unitSphere u))).1.continuousAt)
+      ((hf _ (hSU _ (euclideanNormSq_euclideanSpaceEquiv u))).1.continuousAt)
       ((euclideanSpaceEquiv (n + 1)).continuous.comp continuous_subtype_val).continuousAt
 
 /-- **The inner product on `a(S^n)` is positive definite** [BDS82, 28.11.1, p. 223], `n ≥ 1`:
@@ -341,7 +341,7 @@ theorem cliffordScalarCoord_sphereInner_self (hn : n ≠ 0) {ε : ℝ} (hε0 : 0
   · intro h0
     funext u
     exact h0 (mem_euclideanAnnulus_of_euclideanNormSq_eq_one hε0
-      (euclideanNormSq_euclideanSpaceEquiv_unitSphere u))
+      (euclideanNormSq_euclideanSpaceEquiv u))
 
 /-- **28.11.2 for analytic functions** [BDS82, 28.11.2, pp. 223–224], `n + 1 ≥ 3`: for `f`, `g`
 analytic on the sphere there are expansions `f|_S = ∑ₖ (Aₖ + x Bₖ)|_S`, `g|_S = ∑ₖ (A'ₖ + x B'ₖ)|_S`

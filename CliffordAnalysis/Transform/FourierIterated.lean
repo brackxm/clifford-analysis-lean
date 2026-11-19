@@ -186,7 +186,6 @@ theorem headFourier_succ {k : ℕ} (hk : k < n)
     (hmp.symm e).integrable_comp_emb e.symm.measurableEmbedding |>.2 hF
   have hesymm : ∀ (r : ℝ) (s : Fin k → ℝ), e.symm (r, s) = Fin.snoc s r := fun r s => by
     simp [e, MeasurableEquiv.piFinSuccAbove]
-    rfl
   have h1 : headFourier (k + 1) hk u x = ∫ s : Fin k → ℝ, ∫ r : ℝ, F (Fin.snoc s r) := by
     have h2 := integral_prod_symm (F ∘ e.symm) hFe
     have h3 := (hmp.symm e).integral_comp e.symm.measurableEmbedding F

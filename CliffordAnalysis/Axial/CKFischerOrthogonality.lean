@@ -6,6 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Axial.RealizationIntertwining
+public import CliffordAnalysis.Axial.CKPointModel
 public import CliffordAnalysis.Spherical.Orthogonality
 
 /-!
@@ -36,7 +37,7 @@ for odd `m − 1`, integrates everything to `0`; the range should be `[0, π]`, 
 unaffected.
 
 For the sphere, `ℝ × ℝⁿ ≃ ℝ^{n+1}` preserves measure and turns `e^{−x₀²/2} e^{−|x|²/2}` into the
-Gaussian of `ℝ^{n+1}` (`ckSplit`, `measurePreserving_ckSplit`); the realized pieces are homogeneous
+Gaussian of `ℝ^{n+1}` (`ckPointEquiv`, `measurePreserving_ckPointEquiv`); the realized pieces are homogeneous
 of degree `s + k` (`ckRealize_ckExtension_polynomialPositionPower_smul`), so polar integration in
 dimension `n + 1` makes the Gaussian pairing a positive multiple of the pairing on `Sⁿ`
 (`ckGaussianInner_eq_smul_ckSphereInner`), which therefore vanishes too.
@@ -135,34 +136,35 @@ theorem ckGaussianInner_ckExtension_polynomialPositionPower_eq_zero_of_ne {k l :
 
 /-! ## On the sphere `Sⁿ` -/
 
-/-- The splitting `ℝ^{n+1} ≃ ℝ × ℝⁿ`, `x ↦ (x₀, (x₁, …, xₙ))`, measure preserving. -/
+/-- The splitting `ℝ^{n+1} ≃ ℝ × ℝⁿ`, `x ↦ (x₀, (x₁, …, xₙ))`, as a measurable equivalence. -/
+@[deprecated "use `ckPointEquiv n`" (since := "2026-11-18")]
 def ckSplit (n : ℕ) : EuclideanPoint (n + 1) ≃ᵐ ℝ × EuclideanPoint n :=
-  MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0
+  (ckPointEquiv n).toHomeomorph.toMeasurableEquiv
 
-theorem ckSplit_apply (x : EuclideanPoint (n + 1)) : ckSplit n x = (x 0, fun j => x j.succ) := by
-  simp [ckSplit, MeasurableEquiv.piFinSuccAbove]
-  rfl
+@[deprecated (since := "2026-11-18")] alias ckSplit_apply := ckPointEquiv_apply
 
-theorem ckSplit_smul (r : ℝ) (x : EuclideanPoint (n + 1)) : ckSplit n (r • x) = r • ckSplit n x := by
-  simp only [ckSplit_apply, Prod.smul_mk, Pi.smul_apply, smul_eq_mul]
-  rfl
+@[deprecated "use `map_smul (ckPointEquiv n)`" (since := "2026-11-18")]
+theorem ckSplit_smul (r : ℝ) (x : EuclideanPoint (n + 1)) : ckSplit n (r • x) = r • ckSplit n x :=
+  map_smul (ckPointEquiv n) r x
 
-theorem measurePreserving_ckSplit :
-    MeasurePreserving (ckSplit n) volume (volume.prod volume) :=
-  volume_preserving_piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0
+@[deprecated (since := "2026-11-18")] alias measurePreserving_ckSplit := measurePreserving_ckPointEquiv
 
 /-- The Gaussian of `ℝ^{n+1}` is `e^{−x₀²/2}` times the Gaussian of `ℝⁿ`. -/
-theorem gaussian_eq_exp_mul_gaussian_ckSplit (x : EuclideanPoint (n + 1)) :
-    gaussian x = Real.exp (-(ckSplit n x).1 ^ 2 / 2) * gaussian (ckSplit n x).2 := by
-  rw [gaussian_eq_prod, gaussian_eq_prod, Fin.prod_univ_succ, ckSplit_apply]
+theorem gaussian_eq_exp_mul_gaussian_ckPointEquiv (x : EuclideanPoint (n + 1)) :
+    gaussian x = Real.exp (-(ckPointEquiv n x).1 ^ 2 / 2) * gaussian (ckPointEquiv n x).2 := by
+  rw [gaussian_eq_prod, gaussian_eq_prod, Fin.prod_univ_succ, ckPointEquiv_apply]
+  rfl
+
+@[deprecated (since := "2026-11-18")]
+alias gaussian_eq_exp_mul_gaussian_ckSplit := gaussian_eq_exp_mul_gaussian_ckPointEquiv
 
 /-- **The pairing on `Sⁿ`** of `Cl_{0,n}`-valued functions of `(x₀, x)`: `∫_{Sⁿ} \overline{F} G dσ`,
 coordinatewise. -/
 def ckSphereInner (F G : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n) :
     EuclideanCliffordAlgebra n :=
   (euclideanCliffordCoordinateEquiv n).symm (∫ ω, euclideanCliffordCoordinateEquiv n
-    (cliffordConj (F (ckSplit n (euclideanSpaceEquiv (n + 1) ω))) *
-      G (ckSplit n (euclideanSpaceEquiv (n + 1) ω))) ∂sphereMeasure (n + 1))
+    (cliffordConj (F (ckPointEquiv n (euclideanSpaceEquiv (n + 1) ω))) *
+      G (ckPointEquiv n (euclideanSpaceEquiv (n + 1) ω))) ∂sphereMeasure (n + 1))
 
 /-- **The Gaussian pairing on `ℝ × ℝⁿ` is a sphere pairing on `Sⁿ`** when `\overline{F} G` is
 positively homogeneous of degree `d`: `⟨F, G⟩ = 2^{(n+1+d)/2−1} Γ((n+1+d)/2) ∫_{Sⁿ} \overline{F} G`. -/
@@ -175,14 +177,14 @@ theorem ckGaussianInner_eq_smul_ckSphereInner {F G : ℝ × EuclideanPoint n →
     euclideanCliffordCoordinateEquiv n (cliffordConj (F p) * G p)
   have hlift : ∫ p, euclideanCliffordCoordinateEquiv n
       ((Real.exp (-p.1 ^ 2 / 2) * gaussian p.2) • (cliffordConj (F p) * G p)) =
-      ∫ x : EuclideanPoint (n + 1), gaussian x • H (ckSplit n x) := by
+      ∫ x : EuclideanPoint (n + 1), gaussian x • H (ckPointEquiv n x) := by
     rw [show (volume : Measure (ℝ × EuclideanPoint n)) = volume.prod volume from rfl,
-      ← measurePreserving_ckSplit.integral_comp']
+      ← measurePreserving_ckPointEquiv.integral_comp (ckPointEquiv n).toHomeomorph.measurableEmbedding]
     refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-    simp only [H, map_smul, gaussian_eq_exp_mul_gaussian_ckSplit]
+    simp only [H, map_smul, gaussian_eq_exp_mul_gaussian_ckPointEquiv]
   have hpolar := integral_gaussian_smul_homogeneous (n := n + 1) (Nat.succ_pos n)
-    (fun x => H (ckSplit n x)) d fun ω r hr => by
-      simp only [H, ckSplit_smul, hFG _ r hr, map_smul]
+    (fun x => H (ckPointEquiv n x)) d fun ω r hr => by
+      simp only [H, map_smul, hFG _ r hr]
   rw [ckGaussianInner, hlift, hpolar, map_smul, ckSphereInner, gaussianRadialFactor]
   push_cast
   rfl

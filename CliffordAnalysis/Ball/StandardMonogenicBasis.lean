@@ -31,7 +31,7 @@ divided by its positive `L²(S²)` norm.
 
 * `scalarLaplacian_axialFactor_mul`: `Q_{L,m} u` is harmonic for every `u` harmonic, homogeneous
   of degree `m` and free of `x₀`, from `Δ(x₀ᵃ Wᵇ u) = u (a(a − 1) x₀ᵃ⁻² Wᵇ + 4b(b + m) x₀ᵃ Wᵇ⁻¹)`
-  (`scalarLaplacian_X_pow_mul_axialRadiusSquared_pow_mul`), `W = x₁² + x₂²`; `(x₁ + i x₂)^m` is
+  (`scalarLaplacian_X_pow_mul_axialRadiusSq_pow_mul`), `W = x₁² + x₂²`; `(x₁ + i x₂)^m` is
   harmonic by the Cauchy–Riemann equations (`scalarLaplacian_spatialPlane`).
 * `spherePolyPairing_rotating`: the rotations about the `x₀`-axis (`axisRotation`) turn
   `(Q Re, Q Im)` by `mα` and preserve the pairing `∫_{S²} f g dσ`; rotating by `π/(m + m')` and
@@ -150,34 +150,42 @@ theorem scalarGradientPairing_mul_left {n : ℕ} (u v w : MvPolynomial (Fin n) �
   exact Finset.sum_congr rfl fun i _ => by ring
 
 /-- `Γ(W, u) = 2 m u` for `u` of degree `m` free of `x₀`, `W = x₁² + x₂²`. -/
-theorem scalarGradientPairing_axialRadiusSquared_of_isHomogeneous {m : ℕ} {u : ℝ[X₀₁₂]}
+theorem scalarGradientPairing_axialRadiusSq_of_isHomogeneous {m : ℕ} {u : ℝ[X₀₁₂]}
     (hu : u.IsHomogeneous m) (h0 : pderiv 0 u = 0) :
-    scalarGradientPairing (axialRadiusSquared 0) u = 2 * (m : ℝ[X₀₁₂]) * u := by
+    scalarGradientPairing (axialRadiusSq 0) u = 2 * (m : ℝ[X₀₁₂]) * u := by
   have he := hu.sum_X_mul_pderiv
-  simp only [scalarGradientPairing, pderiv_axialRadiusSquared]
+  simp only [scalarGradientPairing, pderiv_axialRadiusSq]
   rw [Fin.sum_univ_three] at he ⊢
   simp only [h0, mul_zero, zero_add, show (1 : Fin 3) ≠ 0 by decide,
     show (2 : Fin 3) ≠ 0 by decide, ↓reduceIte, sub_zero] at he ⊢
   rw [nsmul_eq_mul] at he
   linear_combination 2 * he
 
+@[deprecated (since := "2026-11-18")]
+alias scalarGradientPairing_axialRadiusSquared_of_isHomogeneous :=
+  scalarGradientPairing_axialRadiusSq_of_isHomogeneous
+
 /-- **The Laplacian of `x₀ᵃ Wᵇ u`**, `u` harmonic, homogeneous of degree `m`, free of `x₀`:
 `u (a(a − 1) x₀ᵃ⁻² Wᵇ + 4b(b + m) x₀ᵃ Wᵇ⁻¹)`. -/
-theorem scalarLaplacian_X_pow_mul_axialRadiusSquared_pow_mul {m : ℕ} {u : ℝ[X₀₁₂]}
+theorem scalarLaplacian_X_pow_mul_axialRadiusSq_pow_mul {m : ℕ} {u : ℝ[X₀₁₂]}
     (hu : u.IsHomogeneous m) (h0 : pderiv 0 u = 0) (hΔ : scalarLaplacian u = 0) (a b : ℕ) :
-    scalarLaplacian (X 0 ^ a * axialRadiusSquared 0 ^ b * u) =
+    scalarLaplacian (X 0 ^ a * axialRadiusSq 0 ^ b * u) =
       u * ((a : ℝ[X₀₁₂]) * ((a : ℝ[X₀₁₂]) - 1) * X 0 ^ (a - 2) *
-          axialRadiusSquared 0 ^ b +
+          axialRadiusSq 0 ^ b +
         4 * (b : ℝ[X₀₁₂]) * ((b : ℝ[X₀₁₂]) + (m : ℝ[X₀₁₂])) * X 0 ^ a *
-          axialRadiusSquared 0 ^ (b - 1)) := by
-  rw [scalarLaplacian_mul, hΔ, scalarLaplacian_X_pow_mul_axialRadiusSquared_pow,
+          axialRadiusSq 0 ^ (b - 1)) := by
+  rw [scalarLaplacian_mul, hΔ, scalarLaplacian_X_pow_mul_axialRadiusSq_pow,
     scalarGradientPairing_mul_left, scalarGradientPairing_pow_left, scalarGradientPairing_pow_left,
-    scalarGradientPairing_axialRadiusSquared_of_isHomogeneous hu h0]
+    scalarGradientPairing_axialRadiusSq_of_isHomogeneous hu h0]
   have hX0 : scalarGradientPairing (X 0 : ℝ[X₀₁₂]) u = 0 := by
     simp [scalarGradientPairing, pderiv_X, Pi.single_apply, h0]
   rw [hX0]
   push_cast
   ring
+
+@[deprecated (since := "2026-11-18")]
+alias scalarLaplacian_X_pow_mul_axialRadiusSquared_pow_mul :=
+  scalarLaplacian_X_pow_mul_axialRadiusSq_pow_mul
 
 /-! ### The associated Legendre factor -/
 
@@ -190,31 +198,31 @@ def axialCoeff (L m : ℕ) : ℕ → ℝ
 
 /-- The axial factor `Q_{L,m} = ∑_k c_k x₀^{L−2k} Wᵏ`, `W = x₁² + x₂²`. -/
 def axialFactor (L m : ℕ) : ℝ[X₀₁₂] :=
-  ∑ k ∈ Finset.range (L + 1), C (axialCoeff L m k) * X 0 ^ (L - 2 * k) * axialRadiusSquared 0 ^ k
+  ∑ k ∈ Finset.range (L + 1), C (axialCoeff L m k) * X 0 ^ (L - 2 * k) * axialRadiusSq 0 ^ k
 
 /-- **`Q_{L,m} u` is harmonic** for `u` harmonic of degree `m` free of `x₀`. -/
 theorem scalarLaplacian_axialFactor_mul {L m : ℕ} {u : ℝ[X₀₁₂]}
     (hu : u.IsHomogeneous m) (h0 : pderiv 0 u = 0) (hΔ : scalarLaplacian u = 0) :
     scalarLaplacian (axialFactor L m * u) = 0 := by
-  have hterm := scalarLaplacian_X_pow_mul_axialRadiusSquared_pow_mul hu h0 hΔ
+  have hterm := scalarLaplacian_X_pow_mul_axialRadiusSq_pow_mul hu h0 hΔ
   simp only [axialFactor, Finset.sum_mul, map_sum]
   have : ∀ k ∈ Finset.range (L + 1), scalarLaplacian (C (axialCoeff L m k) * X 0 ^ (L - 2 * k) *
-      axialRadiusSquared 0 ^ k * u) = C (axialCoeff L m k) * scalarLaplacian (X 0 ^ (L - 2 * k) *
-        axialRadiusSquared 0 ^ k * u) := fun k _ => by
-    rw [show C (axialCoeff L m k) * X 0 ^ (L - 2 * k) * axialRadiusSquared 0 ^ k * u =
-      axialCoeff L m k • (X 0 ^ (L - 2 * k) * axialRadiusSquared 0 ^ k * u) by
+      axialRadiusSq 0 ^ k * u) = C (axialCoeff L m k) * scalarLaplacian (X 0 ^ (L - 2 * k) *
+        axialRadiusSq 0 ^ k * u) := fun k _ => by
+    rw [show C (axialCoeff L m k) * X 0 ^ (L - 2 * k) * axialRadiusSq 0 ^ k * u =
+      axialCoeff L m k • (X 0 ^ (L - 2 * k) * axialRadiusSq 0 ^ k * u) by
         rw [smul_eq_C_mul]; ring, map_smul, smul_eq_C_mul]
   rw [Finset.sum_congr rfl this]
   simp_rw [hterm]
   -- factor out `u`
   have hfac : ∀ k ∈ Finset.range (L + 1), C (axialCoeff L m k) * (u * ((((L - 2 * k : ℕ) : ℕ) :
       ℝ[X₀₁₂]) * ((((L - 2 * k : ℕ) : ℕ) : ℝ[X₀₁₂]) - 1) * X 0 ^ (L - 2 * k - 2) *
-        axialRadiusSquared 0 ^ k + 4 * (k : ℝ[X₀₁₂]) * ((k : ℝ[X₀₁₂]) +
-          (m : ℝ[X₀₁₂])) * X 0 ^ (L - 2 * k) * axialRadiusSquared 0 ^ (k - 1))) =
+        axialRadiusSq 0 ^ k + 4 * (k : ℝ[X₀₁₂]) * ((k : ℝ[X₀₁₂]) +
+          (m : ℝ[X₀₁₂])) * X 0 ^ (L - 2 * k) * axialRadiusSq 0 ^ (k - 1))) =
       u * (C (axialCoeff L m k * (((L - 2 * k : ℕ) : ℝ) * ((L - 2 * k - 1 : ℕ) : ℝ))) *
-        X 0 ^ (L - 2 * k - 2) * axialRadiusSquared 0 ^ k) +
+        X 0 ^ (L - 2 * k - 2) * axialRadiusSq 0 ^ k) +
       u * (C (axialCoeff L m k * (4 * (k : ℝ) * ((k : ℝ) + m))) * X 0 ^ (L - 2 * k) *
-        axialRadiusSquared 0 ^ (k - 1)) := fun k _ => by
+        axialRadiusSq 0 ^ (k - 1)) := fun k _ => by
     have hnat : (((L - 2 * k : ℕ) : ℝ[X₀₁₂]) * (((L - 2 * k : ℕ) : ℝ[X₀₁₂]) - 1)) =
         ((L - 2 * k : ℕ) : ℝ[X₀₁₂]) * ((L - 2 * k - 1 : ℕ) : ℝ[X₀₁₂]) := by
       rcases Nat.eq_zero_or_pos (L - 2 * k) with h | h
@@ -225,7 +233,7 @@ theorem scalarLaplacian_axialFactor_mul {L m : ℕ} {u : ℝ[X₀₁₂]}
     ring
   rw [Finset.sum_congr rfl hfac, Finset.sum_add_distrib, Finset.sum_range_succ,
     Finset.sum_range_succ' (fun k => u * (C (axialCoeff L m k * (4 * (k : ℝ) * ((k : ℝ) + m))) *
-      X 0 ^ (L - 2 * k) * axialRadiusSquared 0 ^ (k - 1)))]
+      X 0 ^ (L - 2 * k) * axialRadiusSq 0 ^ (k - 1)))]
   simp only [CharP.cast_eq_zero, mul_zero, zero_mul, map_zero, add_zero]
   rw [show L - 2 * L = 0 by omega]
   simp only [CharP.cast_eq_zero, zero_mul, mul_zero, map_zero, add_zero]
@@ -263,11 +271,15 @@ theorem scalarLinearSubst_axisRotation_X (α : ℝ) :
   simp only [scalarLinearSubst_X, orthogonalMatrix, axisRotation, Fin.sum_univ_three]
   simp [sub_eq_add_neg]
 
-theorem scalarLinearSubst_axisRotation_axialRadiusSquared (α : ℝ) :
-    scalarLinearSubst (orthogonalMatrix (axisRotation α)) (axialRadiusSquared 0) =
-      axialRadiusSquared 0 := by
-  rw [axialRadiusSquared, map_sub, scalarLinearSubst_scalarRadiusSquared, map_pow,
+theorem scalarLinearSubst_axisRotation_axialRadiusSq (α : ℝ) :
+    scalarLinearSubst (orthogonalMatrix (axisRotation α)) (axialRadiusSq 0) =
+      axialRadiusSq 0 := by
+  rw [axialRadiusSq, map_sub, scalarLinearSubst_scalarRadiusSq, map_pow,
     (scalarLinearSubst_axisRotation_X α).1]
+
+@[deprecated (since := "2026-11-18")]
+alias scalarLinearSubst_axisRotation_axialRadiusSquared :=
+  scalarLinearSubst_axisRotation_axialRadiusSq
 
 /-- **The rotation turns `(x₁ + i x₂)^m` by `mα`**. -/
 theorem scalarLinearSubst_axisRotation_spatialPlane (α : ℝ) (m : ℕ) :
@@ -294,7 +306,7 @@ theorem scalarLinearSubst_axisRotation_spatialPlane (α : ℝ) (m : ℕ) :
 theorem scalarLinearSubst_axisRotation_axialFactor (α : ℝ) (L m : ℕ) :
     scalarLinearSubst (orthogonalMatrix (axisRotation α)) (axialFactor L m) = axialFactor L m := by
   simp only [axialFactor, map_sum, map_mul, map_pow, scalarLinearSubst_C,
-    (scalarLinearSubst_axisRotation_X α).1, scalarLinearSubst_axisRotation_axialRadiusSquared]
+    (scalarLinearSubst_axisRotation_X α).1, scalarLinearSubst_axisRotation_axialRadiusSq]
 
 /-! ### The pairing on `S²` -/
 
@@ -410,9 +422,12 @@ theorem spherePolyPairing_rotating {m m' : ℕ} {f g f' g' : ℝ[X₀₁₂]}
 
 /-! ### The standard harmonics -/
 
-theorem axialRadiusSquared_zero_three :
-    axialRadiusSquared (0 : Fin 3) = X 1 ^ 2 + X 2 ^ 2 := by
-  rw [axialRadiusSquared, scalarRadiusSquared, Fin.sum_univ_three]; ring
+theorem axialRadiusSq_zero_three :
+    axialRadiusSq (0 : Fin 3) = X 1 ^ 2 + X 2 ^ 2 := by
+  rw [axialRadiusSq, scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, Fin.sum_univ_three]; ring
+
+@[deprecated (since := "2026-11-18")]
+alias axialRadiusSquared_zero_three := axialRadiusSq_zero_three
 
 theorem axialCoeff_eq_zero {L m k : ℕ} (hk : L < 2 * k) : axialCoeff L m k = 0 := by
   induction k with
@@ -427,8 +442,8 @@ theorem isHomogeneous_axialFactor (L m : ℕ) : (axialFactor L m).IsHomogeneous 
   refine IsHomogeneous.sum _ _ _ fun k _ => ?_
   by_cases h : L < 2 * k
   · rw [axialCoeff_eq_zero h, map_zero, zero_mul, zero_mul]; exact isHomogeneous_zero _ _ _
-  · have hW : (axialRadiusSquared 0 : ℝ[X₀₁₂]).IsHomogeneous 2 := by
-      rw [axialRadiusSquared_zero_three]
+  · have hW : (axialRadiusSq 0 : ℝ[X₀₁₂]).IsHomogeneous 2 := by
+      rw [axialRadiusSq_zero_three]
       exact ((isHomogeneous_X ℝ 1).pow 2).add ((isHomogeneous_X ℝ 2).pow 2)
     have := ((isHomogeneous_C (Fin 3) (axialCoeff L m k)).mul
       ((isHomogeneous_X ℝ 0).pow (L - 2 * k))).mul (hW.pow k)
@@ -436,9 +451,9 @@ theorem isHomogeneous_axialFactor (L m : ℕ) : (axialFactor L m).IsHomogeneous 
 
 theorem eval_axialFactor (L m : ℕ) : eval ![1, 0, 0] (axialFactor L m) = 1 := by
   rw [axialFactor, map_sum, Finset.sum_eq_single 0]
-  · simp [axialCoeff, axialRadiusSquared_zero_three]
+  · simp [axialCoeff, axialRadiusSq_zero_three]
   · intro k _ hk
-    simp [axialRadiusSquared_zero_three, zero_pow hk]
+    simp [axialRadiusSq_zero_three, zero_pow hk]
   · simp
 
 theorem eval_spatialPlane (m : ℕ) :
@@ -619,7 +634,7 @@ def standardParavectorMonogenicBasis (k : ℕ) :
 
 theorem standardParavectorMonogenicBasis_apply (k : ℕ) (i : StandardIndex (k + 1)) :
     (standardParavectorMonogenicBasis k i : CliffordPolynomial 3) =
-      polynomialMulRight (cliffordConj (euclideanCliffordGenerator 0))
+      polynomialRightMul (cliffordConj (euclideanCliffordGenerator 0))
         ((√((k : ℝ) + 1))⁻¹ • polynomialDirac
           (CliffordPolynomial.ofMvPolynomial (standardOrthonormalHarmonic (k + 1) i))) :=
   ballParavectorMonogenicBasis_apply _ _ _ i

@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.RadialPowerResidues
-public import ClassicalAnalysis.TaylorPolynomial
+public import ClassicalAnalysis.Calculus.TaylorPolynomial
 
 /-!
 # The Taylor coefficients of the spherical integral

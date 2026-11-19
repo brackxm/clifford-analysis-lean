@@ -505,7 +505,7 @@ theorem exists_generalizedTaylorCoefficient_eq (k : ℕ) {y : EuclideanPoint b}
       euclideanCliffordCoordinateEquiv_cliffordPolynomialRealize, eval_sliceFirst]
   have : FiniteDimensional ℝ V := Submodule.finiteDimensional_of_le hVQ
   have hclosed : IsClosed (V : Set (EuclideanPoint a → EuclideanCliffordCoordinates (a + b))) :=
-    V.closed_of_finiteDimensional
+    V.isClosed_of_finiteDimensional
   -- the partial sums: their parts of `x`-degree `k` lie in `M` and converge to `T_k(f)(·, y)`
   set H : ℕ → CliffordPolynomial (a + b) := fun N => blockComponent (firstBlock a b) k
     (∑ d ∈ Finset.range N, blockProjection (twoBlocks a b) 0 k (taylorPolynomial f 0 d))

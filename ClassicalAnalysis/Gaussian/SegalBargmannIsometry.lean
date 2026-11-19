@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.Gaussian.SegalBargmann
-public import ClassicalAnalysis.Plancherel
+public import ClassicalAnalysis.Fourier.Plancherel
 public import Mathlib.Analysis.Complex.CauchyIntegral
 
 /-!
@@ -19,7 +19,7 @@ onto its image", the square-integrable holomorphic functions for `e^{−y²} dx�
 * `segalBargmann_add_mul_I` — `U[f](x + iy) = (2π)^{−1/2} e^{y²/2 − ixy} 𝓕 h_x(−y/2π)` with
   `h_x(t) = e^{−(x − t)²/2} f(t)` (`bargmannSection`), which lies in `L¹ ∩ L²`;
 * `integral_norm_sq_segalBargmann_line` — `∫ |U[f](x + iy)|² e^{−y²} dy = ∫ e^{−(x − t)²} f(t)² dt`,
-  by Plancherel's theorem for `h_x` (`ClassicalAnalysis/Plancherel.lean`);
+  by Plancherel's theorem for `h_x` (`ClassicalAnalysis/Fourier/Plancherel.lean`);
 * `integral_integral_norm_sq_segalBargmann` — **Bargmann's isometry**,
   `∫∫ |U[f](x + iy)|² e^{−y²} dy dx = √π ∫ f²`, the `x`-integral a convolution with the Gaussian;
 * `integrable_norm_sq_segalBargmann`, `integral_prod_norm_sq_segalBargmann` — the density

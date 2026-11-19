@@ -411,7 +411,7 @@ theorem vectorWedge_append_singleton (l₁ l₂ : List (Fin n → ℝ)) (v : Fin
 def vectorOuterEnd :
     ExteriorAlgebra ℝ (Fin n → ℝ) →ₐ[ℝ] Module.End ℝ (EuclideanCliffordAlgebra n) :=
   ExteriorAlgebra.lift ℝ ⟨cliffordOuter ∘ₗ ιₙ, fun u => LinearMap.ext fun a => by
-    rw [Module.End.mul_apply, LinearMap.comp_apply, cliffordOuter_ι, cliffordOuter_ι,
+    rw [mul_apply_eq_comp, LinearMap.comp_apply, cliffordOuter_ι, cliffordOuter_ι,
       vectorOuter_vectorOuter, LinearMap.zero_apply]⟩
 
 theorem vectorOuterEnd_prod_apply_one (l : List (Fin n → ℝ)) :
@@ -419,7 +419,7 @@ theorem vectorOuterEnd_prod_apply_one (l : List (Fin n → ℝ)) :
   induction l with
   | nil => simp
   | cons v l ih =>
-      rw [List.map_cons, List.prod_cons, map_mul, Module.End.mul_apply, ih, vectorOuterEnd,
+      rw [List.map_cons, List.prod_cons, map_mul, mul_apply_eq_comp, ih, vectorOuterEnd,
         ExteriorAlgebra.lift_ι_apply, LinearMap.comp_apply, vectorWedge_cons]
 
 /-- `(v₁, …, v_k) ↦ v₁ ∧ ⋯ ∧ v_k` as an alternating map, through the exterior algebra. -/

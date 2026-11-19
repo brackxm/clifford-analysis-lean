@@ -67,7 +67,7 @@ theorem apply_eq_zero_of_pow_apply_eq_zero {T : Module.End K V} (h : ∀ v, T (T
   | succ k ih =>
     rcases Nat.eq_zero_or_pos k with rfl | hk'
     · simpa using hv
-    · rw [pow_succ, Module.End.mul_apply] at hv
+    · rw [pow_succ, mul_apply_eq_comp] at hv
       exact h v (ih hk' hv)
 
 /-- **The projection onto the range along the kernel is a polynomial without constant term**:
@@ -86,9 +86,9 @@ theorem exists_polynomial_projection [FiniteDimensional K V] (T : Module.End K V
     have h0 : aeval T (minpoly K T) = 0 := minpoly.aeval K T
     rw [hμ, map_mul, map_pow, aeval_X] at h0
     have hv := congrArg (fun S : Module.End K V => S v) h0
-    simp only [Module.End.mul_apply, LinearMap.zero_apply] at hv
+    simp only [mul_apply_eq_comp, LinearMap.zero_apply] at hv
     rcases Nat.eq_zero_or_pos ((minpoly K T).rootMultiplicity 0) with he | he
-    · rw [he, pow_zero, Module.End.one_apply] at hv
+    · rw [he, pow_zero, one_apply_eq_self] at hv
       rw [hv, map_zero]
     · exact apply_eq_zero_of_pow_apply_eq_zero h he hv
   have hcomm : T * aeval T q = aeval T q * T := by
@@ -99,16 +99,16 @@ theorem exists_polynomial_projection [FiniteDimensional K V] (T : Module.End K V
     rwa [map_mul, map_mul, aeval_X] at this
   refine ⟨1 - C (q.coeff 0)⁻¹ * q, by simp [hq0], fun v => ?_, fun v hv => ?_⟩
   · have hc : aeval T q (T v) = T (aeval T q v) := by
-      rw [← Module.End.mul_apply, ← Module.End.mul_apply, hcomm]
-    rw [map_sub, map_one, map_mul, aeval_C, LinearMap.sub_apply, Module.End.one_apply,
-      Module.End.mul_apply, hc, hTq, map_zero, sub_zero]
+      rw [← mul_apply_eq_comp, ← mul_apply_eq_comp, hcomm]
+    rw [map_sub, map_one, map_mul, aeval_C, LinearMap.sub_apply, one_apply_eq_self,
+      mul_apply_eq_comp, hc, hTq, map_zero, sub_zero]
   · have hqv : aeval T q v = q.coeff 0 • v := by
       conv_lhs => rw [← X_mul_divX_add q]
-      rw [map_add, map_mul, aeval_X, aeval_C, LinearMap.add_apply, Module.End.mul_apply,
-        Module.algebraMap_end_apply, ← Module.End.mul_apply, hcomm', Module.End.mul_apply, hv,
+      rw [map_add, map_mul, aeval_X, aeval_C, LinearMap.add_apply, mul_apply_eq_comp,
+        Module.algebraMap_end_apply, ← mul_apply_eq_comp, hcomm', mul_apply_eq_comp, hv,
         map_zero, zero_add]
-    rw [map_sub, map_one, map_mul, aeval_C, LinearMap.sub_apply, Module.End.one_apply,
-      Module.End.mul_apply, hqv, Module.algebraMap_end_apply, smul_smul, inv_mul_cancel₀ hq0,
+    rw [map_sub, map_one, map_mul, aeval_C, LinearMap.sub_apply, one_apply_eq_self,
+      mul_apply_eq_comp, hqv, Module.algebraMap_end_apply, smul_smul, inv_mul_cancel₀ hq0,
       one_smul, sub_self]
 
 /-- **Polynomials in intertwined endomorphisms are intertwined**: if `A C = C B`, then
@@ -119,12 +119,12 @@ theorem aeval_apply_of_comp_eq {W : Type*} [AddCommGroup W] [Module K W] {A : Mo
   induction p using Polynomial.induction_on' with
   | add p q hp hq => simp only [map_add, LinearMap.add_apply, hp, hq]
   | monomial k a =>
-    simp only [Polynomial.aeval_monomial, Module.End.mul_apply, Module.algebraMap_end_apply,
+    simp only [Polynomial.aeval_monomial, mul_apply_eq_comp, Module.algebraMap_end_apply,
       map_smul]
     congr 1
     induction k generalizing w with
     | zero => rfl
-    | succ k ih => rw [pow_succ, pow_succ, Module.End.mul_apply, Module.End.mul_apply, h, ih]
+    | succ k ih => rw [pow_succ, pow_succ, mul_apply_eq_comp, mul_apply_eq_comp, h, ih]
 
 /-- `p(T′)` is `p(T)` on a submodule where `T′` is `T`. -/
 theorem coe_aeval_of_coe_apply {U : Submodule K V} {T : Module.End K V} {T' : Module.End K U}
@@ -142,13 +142,13 @@ theorem aeval_apply_comm (T : Module.End K V) (q : K[X]) (v : V) :
     aeval T q (T v) = T (aeval T q v) := by
   have h := congrArg (aeval T) (mul_comm X q)
   rw [map_mul, map_mul, aeval_X] at h
-  rw [← Module.End.mul_apply, ← h, Module.End.mul_apply]
+  rw [← mul_apply_eq_comp, ← h, mul_apply_eq_comp]
 
 /-- For `p(0) = 0`, `T (p/X)(T) = p(T)`: Fischer's `R(a₁R⁰ + ⋯ + a_r R^{r−1}) = a₁R + ⋯ + a_r Rʳ`. -/
 theorem aeval_divX_apply_eq {T : Module.End K V} {p : K[X]} (hp0 : p.coeff 0 = 0) (v : V) :
     T (aeval T p.divX v) = aeval T p v := by
   conv_rhs => rw [← X_mul_divX_add p, hp0, map_zero, add_zero]
-  rw [map_mul, aeval_X, Module.End.mul_apply]
+  rw [map_mul, aeval_X, mul_apply_eq_comp]
 
 end Generic
 
@@ -223,14 +223,14 @@ theorem exists_polynomial_fischerOperator_eq {f : ι → MvPolynomial (Fin n) �
     rwa [map_mul, map_mul, Polynomial.aeval_X] at this
   have hq : Polynomial.aeval T p.divX (T F) = Polynomial.aeval T p F := by
     conv_rhs => rw [hpX]
-    rw [map_mul, Polynomial.aeval_X, Module.End.mul_apply, ← Module.End.mul_apply, ← hcomm,
-      Module.End.mul_apply]
+    rw [map_mul, Polynomial.aeval_X, mul_apply_eq_comp, ← mul_apply_eq_comp, ← hcomm,
+      mul_apply_eq_comp]
   -- `F − p(R) F` lies in the kernel of `R`
   have hker : T (F - Polynomial.aeval T p F) = 0 := by
     have hc : T (Polynomial.aeval T p F) = Polynomial.aeval T p (T F) := by
       have := congrArg (Polynomial.aeval T) (mul_comm Polynomial.X p)
       rw [map_mul, map_mul, Polynomial.aeval_X] at this
-      rw [← Module.End.mul_apply, this, Module.End.mul_apply]
+      rw [← mul_apply_eq_comp, this, mul_apply_eq_comp]
     rw [map_sub, hc, hpR, sub_self]
   have hΦ : fischerOperator n (f i) (F - Polynomial.aeval T p F : homogeneousSubmodule (Fin n) ℝ d) =
       0 := by
@@ -297,7 +297,7 @@ theorem aeval_fischerNormalOperator_add_eq {f : ι → MvPolynomial (Fin n) ℝ}
     exact Finset.sum_eq_zero fun i _ => by rw [hΦ i, mul_zero]
   have hpΦ : Polynomial.aeval (fischerNormalOperator f) p Φ = 0 := by
     conv_lhs => rw [← Polynomial.X_mul_divX_add p, hp0, map_zero, add_zero, mul_comm]
-    rw [map_mul, Polynomial.aeval_X, Module.End.mul_apply, hRΦ, map_zero]
+    rw [map_mul, Polynomial.aeval_X, mul_apply_eq_comp, hRΦ, map_zero]
   rw [map_add, hpΦ, hM, add_zero]
 
 end Fischer

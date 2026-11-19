@@ -427,16 +427,10 @@ theorem exists_unitSphere_realize_ne_zero (hn : 0 < n)
     rw [sphereRestrict_apply, hcon u]
     rfl))
 
-/-- A point of the sphere has `|w|² = 1`. -/
-private theorem euclideanNormSq_unitSphere (u : unitSphere n) :
-    euclideanNormSq (euclideanSpaceEquiv n u.1) = 1 := by
-  simpa [euclideanNormSq, euclideanSpaceEquiv] using
-    sum_sq_of_mem_unitSphere u.2
-
 /-- A point of the sphere has `|w|² = 1`, and `|ρ w| = ρ` for `ρ ≥ 0`. -/
 theorem sqrt_euclideanNormSq_smul_unitSphere (u : unitSphere n) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     √(euclideanNormSq (ρ • euclideanSpaceEquiv n u.1)) = ρ := by
-  have hw := euclideanNormSq_unitSphere u
+  have hw := euclideanNormSq_euclideanSpaceEquiv u
   simp only [euclideanNormSq] at hw
   simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow,
     ← Finset.mul_sum, hw, mul_one, Real.sqrt_sq hρ]
@@ -459,7 +453,7 @@ theorem smoothCKMonogenicOnNhd_axialPolarMul_iff (hn : 0 < n) (hV : IsOpen V)
   · rintro ⟨-, hD⟩ ⟨t, ρ⟩ hq
     have hρ : 0 < ρ := hVpos _ hq
     obtain ⟨u, hu⟩ := exists_unitSphere_realize_ne_zero hn hP hP0
-    have hw := euclideanNormSq_unitSphere u
+    have hw := euclideanNormSq_euclideanSpaceEquiv u
     have hnorm := sqrt_euclideanNormSq_smul_unitSphere u hρ.le
     set w := euclideanSpaceEquiv n u.1
     have hpt : ((t, ρ • w) : ℝ × EuclideanPoint n) ∈ axialPolarDomain n V := by
@@ -490,7 +484,7 @@ theorem contDiffOn_of_eqOn_axialPolarMul (hn : 0 < n) (hVpos : ∀ q ∈ V, 0 < 
   obtain ⟨u, hu⟩ := exists_unitSphere_realize_ne_zero hn hP hP0
   set w := euclideanSpaceEquiv n u.1
   set Y := cliffordPolynomialRealize n P w
-  have hw : euclideanNormSq w = 1 := euclideanNormSq_unitSphere u
+  have hw : euclideanNormSq w = 1 := euclideanNormSq_euclideanSpaceEquiv u
   set L : ℝ × ℝ →ₗ[ℝ] EuclideanCliffordAlgebra n :=
     (LinearMap.fst ℝ ℝ ℝ).smulRight Y +
       (LinearMap.snd ℝ ℝ ℝ).smulRight (CliffordAlgebra.ι (euclideanQuadraticForm n) w * Y)

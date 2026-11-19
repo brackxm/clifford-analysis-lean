@@ -52,16 +52,16 @@ variable {n : ℕ}
 
 /-- `(x₀, x) ↦ (x, x₀)`, the inverse of `ckAxisLastMap`. -/
 def ckAxisLastInv (n : ℕ) (p : ℝ × EuclideanPoint n) : EuclideanPoint (n + 1) :=
-  linearSubstMap (permMatrix (axisLastPerm n).symm) (ckUnsplitCLM n p)
+  linearSubstMap (permMatrix (axisLastPerm n).symm) ((ckPointEquiv n).symm p)
 
 theorem ckAxisLastMap_ckAxisLastInv (p : ℝ × EuclideanPoint n) :
     ckAxisLastMap n (ckAxisLastInv n p) = p := by
   rw [ckAxisLastMap, ckAxisLastInv, linearSubstMap_permMatrix_linearSubstMap_symm,
-    ckSplitCLM_ckUnsplitCLM]
+    ContinuousLinearEquiv.apply_symm_apply]
 
 theorem ckAxisLastInv_ckAxisLastMap (z : EuclideanPoint (n + 1)) :
     ckAxisLastInv n (ckAxisLastMap n z) = z := by
-  rw [ckAxisLastMap, ckAxisLastInv, ckUnsplitCLM_ckSplitCLM]
+  rw [ckAxisLastMap, ckAxisLastInv, ContinuousLinearEquiv.symm_apply_apply]
   exact linearSubstMap_permMatrix_symm _ z
 
 /-- `ckAxisLastMap` as a homeomorphism. -/
@@ -70,8 +70,8 @@ def ckAxisLastHomeomorph (n : ℕ) : EuclideanPoint (n + 1) ≃ₜ ℝ × Euclid
   invFun := ckAxisLastInv n
   left_inv := ckAxisLastInv_ckAxisLastMap
   right_inv := ckAxisLastMap_ckAxisLastInv
-  continuous_toFun := (ckSplitCLM n).continuous.comp (linearSubstMap _).continuous
-  continuous_invFun := (linearSubstMap _).continuous.comp (ckUnsplitCLM n).continuous
+  continuous_toFun := (ckPointEquiv n).continuous.comp (linearSubstMap _).continuous
+  continuous_invFun := (linearSubstMap _).continuous.comp (ckPointEquiv n).symm.continuous
 
 /-! ## The components `Cl_{0,n+1} = ψ(Cl_{0,n}) ⊕ ψ(Cl_{0,n}) e₀` -/
 

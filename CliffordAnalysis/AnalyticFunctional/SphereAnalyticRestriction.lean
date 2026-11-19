@@ -157,11 +157,11 @@ theorem isStereographicAnalytic_of_analyticAt (hn : n ≠ 0)
       rw [← hΦ, hLdef]
       exact (LinearEquiv.ofBijective Φ hΦb).apply_symm_apply a
   -- the reflection is analytic on the hyperplane
-  have hz : ∀ y : EuclideanPoint n, ckUnsplitCLM n ((0 : ℝ), y) 0 = 0 := fun y => by
-    simp [ckUnsplitCLM]
+  have hz : ∀ y : EuclideanPoint n, (ckPointEquiv n).symm ((0 : ℝ), y) 0 = 0 := fun y => by
+    simp
   have hg : ∀ y : EuclideanPoint n, AnalyticAt ℝ
       (cliffordCoordinates (smoothSphereReflection (Pi.single 0 s) (Real.sqrt 2) f))
-        (ckUnsplitCLM n ((0 : ℝ), y)) := fun y => by
+        ((ckPointEquiv n).symm ((0 : ℝ), y)) := fun y => by
     refine analyticAt_cliffordCoordinates_smoothSphereReflection (by omega) (fun h => hs0 ?_)
       (hf _ (euclideanNormSq_sphereReflectionPoint_of_zero hs (hz y)))
     have := congrFun h 0
@@ -169,22 +169,23 @@ theorem isStereographicAnalytic_of_analyticAt (hn : n ≠ 0)
   have hP : ∀ P : (EuclideanCliffordAlgebra n × EuclideanCliffordAlgebra n) →ₗ[ℝ]
       EuclideanCliffordAlgebra n, ∀ y, HasMultiPowerSeriesAt (fun y' =>
         P (L (smoothSphereReflection (Pi.single 0 s) (Real.sqrt 2) f
-          (ckUnsplitCLM n ((0 : ℝ), y'))))) y := fun P y => by
+          ((ckPointEquiv n).symm ((0 : ℝ), y'))))) y := fun P y => by
     refine hasMultiPowerSeriesAt_of_analyticAt ?_
     obtain ⟨T, hT⟩ : ∃ T : EuclideanCliffordCoordinates (n + 1) →L[ℝ]
         EuclideanCliffordCoordinates n, T = LinearMap.toContinuousLinearMap
           ((euclideanCliffordCoordinateEquiv n).toLinearMap ∘ₗ P ∘ₗ L.toLinearMap ∘ₗ
             (euclideanCliffordCoordinateEquiv (n + 1)).symm.toLinearMap) := ⟨_, rfl⟩
-    have hi : AnalyticAt ℝ (fun y' : EuclideanPoint n => ckUnsplitCLM n ((0 : ℝ), y')) y :=
-      ((ckUnsplitCLM n).comp (ContinuousLinearMap.inr ℝ ℝ (EuclideanPoint n))).analyticAt y
+    have hi : AnalyticAt ℝ (fun y' : EuclideanPoint n => (ckPointEquiv n).symm ((0 : ℝ), y')) y :=
+      (((ckPointEquiv n).symm : ℝ × EuclideanPoint n →L[ℝ] EuclideanPoint (n + 1)).comp
+        (ContinuousLinearMap.inr ℝ ℝ (EuclideanPoint n))).analyticAt y
     have h1 : AnalyticAt ℝ (fun y' : EuclideanPoint n => cliffordCoordinates
         (smoothSphereReflection (Pi.single 0 s) (Real.sqrt 2) f)
-          (ckUnsplitCLM n ((0 : ℝ), y'))) y :=
+          ((ckPointEquiv n).symm ((0 : ℝ), y'))) y :=
       AnalyticAt.comp (g := cliffordCoordinates
           (smoothSphereReflection (Pi.single 0 s) (Real.sqrt 2) f))
-        (f := fun y' : EuclideanPoint n => ckUnsplitCLM n ((0 : ℝ), y')) (hg y) hi
+        (f := fun y' : EuclideanPoint n => (ckPointEquiv n).symm ((0 : ℝ), y')) (hg y) hi
     have h := AnalyticAt.comp (g := T) (f := fun y' : EuclideanPoint n => cliffordCoordinates
-        (smoothSphereReflection (Pi.single 0 s) (Real.sqrt 2) f) (ckUnsplitCLM n ((0 : ℝ), y')))
+        (smoothSphereReflection (Pi.single 0 s) (Real.sqrt 2) f) ((ckPointEquiv n).symm ((0 : ℝ), y')))
       (T.analyticAt _) h1
     convert h using 1
     funext y'
@@ -201,7 +202,7 @@ theorem IsStereographicAnalytic.congr_sphere
   refine ⟨h₁, h₂, hh₁, hh₂, fun y => ?_⟩
   rw [← hgh y]
   exact smoothSphereReflection_congr_point (hfg _
-    (euclideanNormSq_sphereReflectionPoint_of_zero hs (by simp [ckUnsplitCLM]))).symm
+    (euclideanNormSq_sphereReflectionPoint_of_zero hs (by simp))).symm
 
 /-- **The Cauchy–Kowalewski extension of an analytic function on the unit sphere** [BDS82, 28.4,
 p. 215], `n ≥ 1`, with analyticity in mathlib's sense: if the coordinates of `f` are analytic at

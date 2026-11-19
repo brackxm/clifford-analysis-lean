@@ -5,8 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.FourierMultiplierL2
-public import ClassicalAnalysis.LogFundamental
+public import ClassicalAnalysis.Fourier.FourierMultiplierL2
+public import ClassicalAnalysis.PotentialTheory.LogFundamental
 public import CliffordAnalysis.Hardy.DiracEigenHardyModes
 public import CliffordAnalysis.Hardy.GeneralizedCauchyBoundary
 public import CliffordAnalysis.Hardy.HalfSpaceConjugateHarmonic
@@ -37,7 +37,7 @@ paper is in the corpus.
 
 The setting: `R_{0,m}` (`EuclideanCliffordAlgebra m`) on `ℝ^m = EuclideanSpace ℝ (Fin m)`, the Radon
 transform `R[f](n, s) = ∫_{n^⊥} f(sn + y) dy` over the hyperplane `⟨x, n⟩ = s`, `|n| = 1`
-(`radonTransform`, `ClassicalAnalysis/HyperplaneRadon.lean`; `cliffordRadon` in the coordinates
+(`radonTransform`, `ClassicalAnalysis/Fourier/HyperplaneRadon.lean`; `cliffordRadon` in the coordinates
 `e_A`), and on Schwartz functions `radonSchwartz`, `R[f](n, ·) = F⁻¹[q ↦ F[f](qn)]`; the
 Hilbert transform of the line `𝓗_{u→s}[g] = i(1/π) Pv(1/u) ∗ g`, `(1/π) Pv(1/u) = (1/π)U*_{−1}`
 (`uStar ℝ 1 (-1)`, `temperedConvolve`); the Clifford-valued kernels `H` (`hilbertFamily`), `H_p`

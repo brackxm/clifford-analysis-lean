@@ -420,14 +420,14 @@ theorem massEPlusRaw_massEMinusMul {φ : SpinField} (hφ : φ ∈ symField) :
     massEPlusRaw (massEMinusMul φ) = massDPlusMulRaw (massDMinus φ) := by
   have h10 : φ 1 0 = φ 0 1 := hφ 1 0
   funext A B
-  fin_cases A <;> fin_cases B <;> spin_unfold <;> spin_norm <;> (try simp only [h10]) <;>
+  fin_cases A <;> fin_cases B <;> spin_unfold <;> spin_norm <;> simp only [h10] <;>
     spin_close
 
 theorem massEMinusRaw_massEPlusMul {φ : SpinField} (hφ : φ ∈ symField) :
     massEMinusRaw (massEPlusMul φ) = massDMinusMulRaw (massDPlus φ) := by
   have h10 : φ 1 0 = φ 0 1 := hφ 1 0
   funext A B
-  fin_cases A <;> fin_cases B <;> spin_unfold <;> spin_norm <;> (try simp only [h10]) <;>
+  fin_cases A <;> fin_cases B <;> spin_unfold <;> spin_norm <;> simp only [h10] <;>
     spin_close
 
 theorem massF_massEMinusMul {φ : SpinField} (hφ : φ ∈ symField) :

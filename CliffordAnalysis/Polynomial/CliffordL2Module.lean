@@ -104,7 +104,7 @@ instance : NormedAddCommGroup (CliffordSelf n) :=
 instance : InnerProductSpace ℝ (CliffordSelf n) :=
   InnerProductSpace.ofCore (cliffordSelfCore n).toCore
 
-instance : CompleteSpace (CliffordSelf n) := FiniteDimensional.complete ℝ _
+instance : CompleteSpace (CliffordSelf n) := FiniteDimensional.completeSpace ℝ _
 
 theorem inner_cliffordSelf (a b : CliffordSelf n) :
     inner ℝ a b = cliffordInnerZero n a.toCl b.toCl := rfl

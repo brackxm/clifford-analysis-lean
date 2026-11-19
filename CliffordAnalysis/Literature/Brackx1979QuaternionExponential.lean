@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.QuaternionExponential
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionExponential
 
 /-!
 # [Bra79]: The exponential function of a quaternion variable
@@ -18,7 +18,7 @@ of the library.  The setting is [Bra76a]'s: `f : ℝ⁴ → ℍ`, `D = ∂₀ + 
 left (`quaternionDirac`) and on the right (`quaternionRightDirac`); `f` is left-`(k)`-monogenic in
 `Ω` when `f ∈ C_k(Ω)` and `Dᵏf = 0` there, and left-`(k)`-entire when that holds in `ℝ⁴`
 (Definitions 1–2, read as these hypotheses). Theorems 1–2 recall [Bra76a, Theorem 9.1 (ii)] and
-[Bra76b, Theorem 5.1]. The library builds `exp` in `FunctionTheory/QuaternionExponential.lean` as
+[Bra76b, Theorem 5.1]. The library builds `exp` in `FunctionTheory/Quaternion/QuaternionExponential.lean` as
 the quaternion exponential of `W(x) = z₁ + z₂ + z₃`, the sum over all sequences of the products
 `z_{l₁} ⋯ z_{lₙ}` being `Wⁿ`.
 
@@ -66,7 +66,7 @@ theorem theorem_1 {k : ℕ} {f : EuclideanPoint 4 → ℍ} {U : Set (EuclideanPo
     ∃ V : Set (EuclideanPoint 4), IsOpen V ∧ a ∈ V ∧ ∀ x ∈ V,
       HasSum (fun n => ∑ m ∈ Finset.range (min k (n + 1)), ∑ s : Fin (n - m) → Fin 3,
         ((x 0 - a 0) ^ m / m.factorial * ((n - m).factorial : ℝ)⁻¹) •
-          (fueterProduct s (x - a) * quaternionIterPartial (Fin.succ ∘ s) (quaternionDirac^[m] f) a))
+          (fueterProduct s (x - a) * quaternionPartialWord (Fin.succ ∘ s) (quaternionDirac^[m] f) a))
         (f x) :=
   have ⟨V, hV, hVo, haV⟩ := eventually_nhds_iff.1 (eventually_hasSum_fueterSeries hU hf hD ha)
   ⟨V, hVo, haV, hV⟩
@@ -77,7 +77,7 @@ theorem theorem_2 {k : ℕ} {f : EuclideanPoint 4 → ℍ} (hf : ContDiff ℝ k 
     (hD : ∀ x, (quaternionDirac^[k] f) x = 0) (x : EuclideanPoint 4) :
     HasSum (fun n => ∑ m ∈ Finset.range (min k (n + 1)), ∑ s : Fin (n - m) → Fin 3,
       (x 0 ^ m / m.factorial * ((n - m).factorial : ℝ)⁻¹) •
-        (fueterProduct s x * quaternionIterPartial (Fin.succ ∘ s) (quaternionDirac^[m] f) 0))
+        (fueterProduct s x * quaternionPartialWord (Fin.succ ∘ s) (quaternionDirac^[m] f) 0))
       (f x) :=
   hasSum_fueterSeries_of_entire hf hD x
 

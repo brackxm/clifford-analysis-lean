@@ -589,7 +589,7 @@ theorem corollary_3_11_i {m p s : ℕ} {ι : Type*} [Fintype ι] {P : ι → Euc
       smoothDirac
         (fun y => (-((p : ℝ) - s + m)⁻¹) • vectorOuter y (∑ k, P k y • b k)) x =
           ∑ k, P k x • b k :=
-  hP.corollary_outer hb hκ x
+  hP.smul_vectorOuter_position_properties hb hκ x
 
 /-- **[BDKD05, Corollary 3.11 (ii)], p. 10**: `T_{p+1}^{(s−1)} = −x • P_p^{(s)}/(p + s)` is an
 `(s − 1)`-vector valued harmonic homogeneous polynomial of degree `p + 1` with
@@ -614,7 +614,7 @@ theorem corollary_3_11_ii {m p s : ℕ} (hs : 1 ≤ s) {ι : Type*} [Fintype ι]
       smoothDirac
         (fun y => (-((p : ℝ) + s)⁻¹) • vectorInner y (∑ k, P k y • b k)) x =
           ∑ k, P k x • b k :=
-  hP.corollary_inner hs hb x
+  hP.smul_vectorInner_position_properties hs hb x
 
 /-- **[BDKD05, Corollary 3.11 (iii), (iv)], p. 10**: `xP_p^{(s)} + (−1)^sP_p^{(s)}x =
 2x ∧ P_p^{(s)}` and `xP_p^{(s)} + (−1)^{s+1}P_p^{(s)}x = 2x • P_p^{(s)}`; with

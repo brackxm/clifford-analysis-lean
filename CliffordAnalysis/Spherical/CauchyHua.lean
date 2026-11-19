@@ -175,7 +175,7 @@ theorem integral_gegenbauerPolynomial_mul_scalarSphereRestrict (hm : 2 ≤ m) {n
       (sphereMeasure m).real Set.univ * scalarSphereRestrict m p η := by
   obtain ⟨H, hH⟩ := scalarFischerAssembly_surjective (n := m) (d := n) (by omega)
     ⟨p, (MvPolynomial.mem_homogeneousSubmodule n p).2 hp⟩
-  have hpH : p = ∑ j : Fin (n / 2 + 1), scalarRadiusSquared m ^ (j : ℕ) * (H j).1 := by
+  have hpH : p = ∑ j : Fin (n / 2 + 1), scalarRadiusSq m ^ (j : ℕ) * (H j).1 := by
     have := congrArg Subtype.val hH
     rw [scalarFischerAssembly_apply] at this
     exact this.symm
@@ -183,7 +183,7 @@ theorem integral_gegenbauerPolynomial_mul_scalarSphereRestrict (hm : 2 ≤ m) {n
       ∑ j : Fin (n / 2 + 1), scalarSphereRestrict m (H j).1 ω := fun ω => by
     conv_lhs => rw [hpH]
     rw [map_sum, Finset.sum_apply]
-    simp only [scalarSphereRestrict_scalarRadiusSquared_pow_mul]
+    simp only [scalarSphereRestrict_scalarRadiusSq_pow_mul]
   have hint : ∀ (k : ℕ) (q : MvPolynomial (Fin m) ℝ),
       Integrable (fun ω => zonalKernel m k η ω * scalarSphereRestrict m q ω) (sphereMeasure m) :=
     fun k q => integrable_sphereMeasure_of_continuous
@@ -322,7 +322,7 @@ def sphereCoord (j : Fin m) : C(unitSphere m, ℂ) :=
 the sphere. -/
 def cauchyHuaPolyFamily (m n : ℕ) : MvPolynomial (Fin m) C(unitSphere m, ℂ) :=
   ∑ i ∈ range (n / 2 + 1),
-    MvPolynomial.C (ContinuousMap.const _ ((gegenbauerTermCoeff ((m : ℝ) / 2) n i : ℝ) : ℂ)) *
+    MvPolynomial.C (ContinuousMap.const _ ((gegenbauerCoeff ((m : ℝ) / 2) n i : ℝ) : ℂ)) *
       (∑ j, MvPolynomial.C (sphereCoord j) * MvPolynomial.X j) ^ (n - 2 * i) *
       (∑ j, MvPolynomial.X j ^ 2) ^ i
 

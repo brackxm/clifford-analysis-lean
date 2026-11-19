@@ -90,7 +90,8 @@ theorem generalizedPowerMatrixG_eq (n k : ℕ) (α : ℝ) : generalizedPowerMatr
       -((k : ℝ) + ((n : ℝ) - 1) / 2), -(α + ((k : ℝ) + ((n : ℝ) - 1) / 2))] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    (simp [generalizedPowerMatrixG, generalizedPowerMatrixI, generalizedPowerMatrixJ]; try ring)
+    simp [generalizedPowerMatrixG, generalizedPowerMatrixI, generalizedPowerMatrixJ]
+  ring
 
 /-- The coefficient rows of `(Ix)^β`: `x^β = |x|^β (cos(πβ/2) + ω sin(πβ/2))` and
 `(−x)^β = |x|^β (cos(πβ/2) − ω sin(πβ/2))` [DSS92, III.2.3, (2.7), (2.8), pp. 322–323], read in

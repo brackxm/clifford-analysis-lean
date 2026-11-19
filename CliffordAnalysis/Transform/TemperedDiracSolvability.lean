@@ -16,8 +16,8 @@ the source writes `T = ∂^α g` (5.4) with `g` continuous of slow growth, solve
 of slow growth (19.4) and takes `S = ∂^α f`. Here, for `T = ∂^α g` on the tempered type of
 `TemperedCliffordFunctional` (functionals on `IsRapidlyDecreasing` with the seminorms `p_k`):
 
-* `iterLineDeriv_append_singleton` — coordinate derivatives commute (`lineDeriv_lineDeriv_comm`
-  of `ClassicalAnalysis/Auxiliary.lean`) on `S`, `∂^{α ++ [i]} w = ∂ᵢ ∂^α w`;
+* `coordPartialWord_append_singleton` — coordinate derivatives commute (`lineDeriv_lineDeriv_comm`
+  of `ClassicalAnalysis/Calculus/ElementaryAnalysis.lean`) on `S`, `∂^{α ++ [i]} w = ∂ᵢ ∂^α w`;
 * `symmCube`, `norm_integral_face_le` — face integrals over the cubes `[−R, R]^{n+1}` of a field
   bounded by `C (1 + |y|²)^{−(n+2)}` are `O((1 + R²)⁻¹)`;
 * `integral_smoothRightDirac_mul_add_mul_smoothDirac_eq_zero_of_decay` — **integration by
@@ -43,7 +43,7 @@ of slow growth (19.4) and takes `S = ∂^α f`. Here, for `T = ∂^α g` on the 
   the identity is obtained by pairing the whole of `(u D) f + u (D f)`, `u = ∂^α w`, with
   Stokes on growing cubes, which needs only `f` and `D f = g` of slow growth.
 * The companion on the library's distributions, for `g` smooth, is
-  `exists_distributionalDirac_eq_distributionalIterDeriv_of_norm_le`; this module works on the
+  `exists_distributionalDirac_eq_distributionalPartialWord_of_norm_le`; this module works on the
   tempered type.
 
 See the reference key in `references.md`.
@@ -64,16 +64,19 @@ variable {n : ℕ}
 
 /-- **A coordinate derivative moves to the front**: `∂^{α} ∂ᵢ w = ∂ᵢ ∂^α w` for `w` rapidly
 decreasing. -/
-theorem iterLineDeriv_append_singleton
+theorem coordPartialWord_append_singleton
     {w : EuclideanPoint n → EuclideanCliffordCoordinates n} (hw : IsRapidlyDecreasing w)
-    (i : Fin n) : ∀ A : List (Fin n), iterLineDeriv (A ++ [i]) w = iterLineDeriv (i :: A) w
+    (i : Fin n) : ∀ A : List (Fin n), coordPartialWord (A ++ [i]) w = coordPartialWord (i :: A) w
   | [] => rfl
   | a :: A => by
-    have ih := iterLineDeriv_append_singleton hw i A
-    rw [List.cons_append, iterLineDeriv_cons, ih, iterLineDeriv_cons, iterLineDeriv_cons]
+    have ih := coordPartialWord_append_singleton hw i A
+    rw [List.cons_append, coordPartialWord_cons, ih, coordPartialWord_cons, coordPartialWord_cons]
     funext x
-    rw [iterLineDeriv_cons]
-    exact ClassicalAnalysis.lineDeriv_lineDeriv_comm (hw.iterLineDeriv A).1 _ _ x
+    rw [coordPartialWord_cons]
+    exact ClassicalAnalysis.lineDeriv_lineDeriv_comm (hw.coordPartialWord A).1 _ _ x
+
+@[deprecated (since := "2026-11-18")]
+alias iterLineDeriv_append_singleton := coordPartialWord_append_singleton
 
 /-! ## Integration by parts on the whole space -/
 
@@ -201,7 +204,7 @@ theorem cliffordCoordinates_smoothRightDirac_mul_add
     (x : EuclideanPoint (n + 1)) :
     cliffordCoordinates (fun y => smoothRightDirac (fun z => (𝔈).symm (u z)) y * f y +
       (𝔈).symm (u y) * smoothDirac f y) x =
-      ∑ i, 𝕄 (iterLineDeriv [i] u x) (𝕄 (𝔈 (ιv i)) (cliffordCoordinates f x)) +
+      ∑ i, 𝕄 (coordPartialWord [i] u x) (𝕄 (𝔈 (ιv i)) (cliffordCoordinates f x)) +
         𝕄 (u x) (cliffordCoordinates (smoothDirac f) x) := by
   have hcu : cliffordCoordinates (fun z => (𝔈).symm (u z)) = u := by
     funext z; simp [cliffordCoordinates_apply]
@@ -209,7 +212,7 @@ theorem cliffordCoordinates_smoothRightDirac_mul_add
   have hdu : DifferentiableAt ℝ (cliffordCoordinates (fun z => (𝔈).symm (u z))) x := by
     rw [hcu]; exact hdx
   have hP : ∀ i, smoothPartial i (fun z => (𝔈).symm (u z)) x =
-      (𝔈).symm (iterLineDeriv [i] u x) := fun i => by
+      (𝔈).symm (coordPartialWord [i] u x) := fun i => by
     apply (𝔈).injective
     rw [LinearEquiv.apply_symm_apply, ← cliffordCoordinates_apply,
       cliffordCoordinates_smoothPartial_apply i _ x hdu, hcu]
@@ -233,8 +236,8 @@ theorem temperedDirac_cliffordDerivFunctional_of_smoothDirac (A : List (Fin (n +
     (hw : IsRapidlyDecreasing w) :
     temperedDirac (cliffordDerivFunctional A (cliffordCoordinates f)) w =
       cliffordDerivFunctional A (cliffordCoordinates g) w := by
-  set u := iterLineDeriv A w
-  have hu : IsRapidlyDecreasing u := hw.iterLineDeriv A
+  set u := coordPartialWord A w
+  have hu : IsRapidlyDecreasing u := hw.coordPartialWord A
   set F := cliffordCoordinates f
   set G := cliffordCoordinates g
   have hFc : Continuous F := continuousOn_univ.1 hf.continuousOn
@@ -255,48 +258,48 @@ theorem temperedDirac_cliffordDerivFunctional_of_smoothDirac (A : List (Fin (n +
     refine (integrable_inv_one_add_norm_sq_pow (n := n + 1)).mono'
       (by fun_prop) (Eventually.of_forall fun y => ?_)
     have hsq : ‖y‖ ^ 2 ≤ ∑ j, y j ^ 2 := by
-      rw [← euclideanAbs_sq]
-      exact pow_le_pow_left₀ (norm_nonneg _) (norm_le_euclideanAbs y) 2
+      rw [← euclideanNormSq.eq_1, ← sq_euclideanNorm]
+      exact pow_le_pow_left₀ (norm_nonneg _) (norm_le_euclideanNorm y) 2
     rw [Real.norm_of_nonneg (by positivity)]
     change ((1 + ∑ j, y j ^ 2) ^ (n + 2))⁻¹ ≤ _
     gcongr
   have hbu : ∀ (B : List (Fin (n + 1))), B.length ≤ K → ∀ y,
-      ‖iterLineDeriv B u y‖ * (c * (1 + ∑ j, y j ^ 2) ^ l) ≤ c * P * wt y := fun B hB y => by
+      ‖coordPartialWord B u y‖ * (c * (1 + ∑ j, y j ^ 2) ^ l) ≤ c * P * wt y := fun B hB y => by
     have hq : 0 < 1 + ∑ j, y j ^ 2 := by positivity
-    have h := hu.weight_mul_norm_iterLineDeriv_le hB y
+    have h := hu.weight_mul_norm_coordPartialWord_le hB y
     have hwt : wt y = (1 + ∑ j, y j ^ 2) ^ l / (1 + ∑ j, y j ^ 2) ^ K := by
       simp only [wt, K]
       rw [pow_add, pow_add, div_eq_mul_inv]
       field_simp
       ring
     rw [hwt]
-    have h' : ‖iterLineDeriv B u y‖ ≤ P / (1 + ∑ j, y j ^ 2) ^ K := by
+    have h' : ‖coordPartialWord B u y‖ ≤ P / (1 + ∑ j, y j ^ 2) ^ K := by
       rw [le_div_iff₀ (by positivity), mul_comm]; exact h
-    calc ‖iterLineDeriv B u y‖ * (c * (1 + ∑ j, y j ^ 2) ^ l)
+    calc ‖coordPartialWord B u y‖ * (c * (1 + ∑ j, y j ^ 2) ^ l)
         ≤ P / (1 + ∑ j, y j ^ 2) ^ K * (c * (1 + ∑ j, y j ^ 2) ^ l) := by gcongr
       _ = c * P * ((1 + ∑ j, y j ^ 2) ^ l / (1 + ∑ j, y j ^ 2) ^ K) := by ring
   -- the terms
-  have hT1 : ∀ (i : Fin (n + 1)) y, ‖𝕄 (iterLineDeriv [i] u y) (𝕄 (𝔈 (ιv i)) (F y))‖ ≤
+  have hT1 : ∀ (i : Fin (n + 1)) y, ‖𝕄 (coordPartialWord [i] u y) (𝕄 (𝔈 (ιv i)) (F y))‖ ≤
       ‖𝕄‖ * ‖𝕄‖ * E * (c * P * wt y) := fun i y => by
-    calc _ ≤ ‖𝕄‖ * ‖iterLineDeriv [i] u y‖ * ‖𝕄 (𝔈 (ιv i)) (F y)‖ := (𝕄).le_opNorm₂ _ _
-      _ ≤ ‖𝕄‖ * ‖iterLineDeriv [i] u y‖ * (‖𝕄‖ * E * (c * (1 + ∑ j, y j ^ 2) ^ l)) := by
+    calc _ ≤ ‖𝕄‖ * ‖coordPartialWord [i] u y‖ * ‖𝕄 (𝔈 (ιv i)) (F y)‖ := (𝕄).le_opNorm₂ _ _
+      _ ≤ ‖𝕄‖ * ‖coordPartialWord [i] u y‖ * (‖𝕄‖ * E * (c * (1 + ∑ j, y j ^ 2) ^ l)) := by
           gcongr
           refine ((𝕄).le_opNorm₂ _ _).trans ?_
           gcongr
           · exact hE i
           · exact hfb y
-      _ = ‖𝕄‖ * ‖𝕄‖ * E * (‖iterLineDeriv [i] u y‖ * (c * (1 + ∑ j, y j ^ 2) ^ l)) := by ring
+      _ = ‖𝕄‖ * ‖𝕄‖ * E * (‖coordPartialWord [i] u y‖ * (c * (1 + ∑ j, y j ^ 2) ^ l)) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (hbu [i] (by simp [K]) y) (by positivity)
   have hT2 : ∀ y, ‖𝕄 (u y) (G y)‖ ≤ ‖𝕄‖ * (c * P * wt y) := fun y => by
     calc _ ≤ ‖𝕄‖ * ‖u y‖ * ‖G y‖ := (𝕄).le_opNorm₂ _ _
       _ ≤ ‖𝕄‖ * ‖u y‖ * (c * (1 + ∑ j, y j ^ 2) ^ l) := by gcongr; exact hgb y
-      _ = ‖𝕄‖ * (‖iterLineDeriv [] u y‖ * (c * (1 + ∑ j, y j ^ 2) ^ l)) := by
+      _ = ‖𝕄‖ * (‖coordPartialWord [] u y‖ * (c * (1 + ∑ j, y j ^ 2) ^ l)) := by
           rw [mul_assoc]; rfl
       _ ≤ _ := mul_le_mul_of_nonneg_left (hbu [] (by simp) y) (by positivity)
-  have hdu : ∀ i : Fin (n + 1), Continuous (iterLineDeriv [i] u) := fun i =>
-    (hu.iterLineDeriv [i]).1.continuous
+  have hdu : ∀ i : Fin (n + 1), Continuous (coordPartialWord [i] u) := fun i =>
+    (hu.coordPartialWord [i]).1.continuous
   have hI1 : ∀ i : Fin (n + 1), Integrable fun y =>
-      𝕄 (iterLineDeriv [i] u y) (𝕄 (𝔈 (ιv i)) (F y)) := fun i =>
+      𝕄 (coordPartialWord [i] u y) (𝕄 (𝔈 (ιv i)) (F y)) := fun i =>
     (hwtint.const_mul (‖𝕄‖ * ‖𝕄‖ * E * (c * P))).mono'
       ((𝕄).continuous₂.comp ((hdu i).prodMk ((𝕄 _).continuous.comp hFc))).aestronglyMeasurable
       (Eventually.of_forall fun y => (hT1 i y).trans_eq (by ring))
@@ -309,7 +312,7 @@ theorem temperedDirac_cliffordDerivFunctional_of_smoothDirac (A : List (Fin (n +
     funext x; simp only [cliffordCoordinates_apply, G, hfg]
   have hstar : cliffordCoordinates (fun y => smoothRightDirac (fun z => (𝔈).symm (u z)) y * f y +
       (fun z => (𝔈).symm (u z)) y * smoothDirac f y) = fun y =>
-      ∑ i, 𝕄 (iterLineDeriv [i] u y) (𝕄 (𝔈 (ιv i)) (F y)) + 𝕄 (u y) (G y) := by
+      ∑ i, 𝕄 (coordPartialWord [i] u y) (𝕄 (𝔈 (ιv i)) (F y)) + 𝕄 (u y) (G y) := by
     funext y
     rw [cliffordCoordinates_smoothRightDirac_mul_add hu.1 f y, hfG]
   have hg' : CliffordContDiffOn 1 (fun z => (𝔈).symm (u z)) univ := by
@@ -331,7 +334,7 @@ theorem temperedDirac_cliffordDerivFunctional_of_smoothDirac (A : List (Fin (n +
             gcongr
             exact hE i
           · exact hfb y
-      _ = ‖𝕄‖ * ‖𝕄‖ * E * (‖iterLineDeriv [] u y‖ * (c * (1 + ∑ j, y j ^ 2) ^ l)) := by
+      _ = ‖𝕄‖ * ‖𝕄‖ * E * (‖coordPartialWord [] u y‖ * (c * (1 + ∑ j, y j ^ 2) ^ l)) := by
           change _ = ‖𝕄‖ * ‖𝕄‖ * E * (‖u y‖ * (c * (1 + ∑ j, y j ^ 2) ^ l))
           ring
       _ ≤ ‖𝕄‖ * ‖𝕄‖ * E * (c * P * wt y) :=
@@ -350,9 +353,9 @@ theorem temperedDirac_cliffordDerivFunctional_of_smoothDirac (A : List (Fin (n +
   rw [temperedDirac_cliffordDerivFunctional A F hw]
   unfold cliffordDerivFunctional
   have hterm : ∀ i : Fin (n + 1), ((-1 : ℝ) ^ (A ++ [i]).length) • ∫ x,
-      𝕄 (iterLineDeriv (A ++ [i]) w x) (𝕄 (𝔈 (ιv i)) (F x)) =
-      (-(-1 : ℝ) ^ A.length) • ∫ x, 𝕄 (iterLineDeriv [i] u x) (𝕄 (𝔈 (ιv i)) (F x)) := fun i => by
-    rw [iterLineDeriv_append_singleton hw i A, List.length_append, List.length_singleton,
+      𝕄 (coordPartialWord (A ++ [i]) w x) (𝕄 (𝔈 (ιv i)) (F x)) =
+      (-(-1 : ℝ) ^ A.length) • ∫ x, 𝕄 (coordPartialWord [i] u x) (𝕄 (𝔈 (ιv i)) (F x)) := fun i => by
+    rw [coordPartialWord_append_singleton hw i A, List.length_append, List.length_singleton,
       pow_succ, mul_neg_one]
     rfl
   simp_rw [hterm]

@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polyaxial.Block.BlockLeftAction
-public import CliffordAnalysis.Polyaxial.NBlockSeparatelyMonogenicTaylorDerivatives
+public import CliffordAnalysis.Polyaxial.Block.NBlockSeparatelyMonogenicTaylorDerivatives
 
 /-!
 # The basis `V_{(s)} e_A` and the Taylor series of `N` blocks in `Cl_{0,m}`
@@ -43,7 +43,7 @@ The source indexes its basis by combinations `(i)_{j,k_j}` (multisets); here the
 uniqueness reads: two symmetric families giving the same function coincide. Convergence is in the
 coordinates of `Cl_{0,m}` (`euclideanCliffordCoordinateEquiv`), which carry the norm; blocks have
 dimension `a_j + 1 ≥ 2` for the series, and `f` is continuous on the closed product and `C¹` in
-each block, as in `Polyaxial/NBlockSeparatelyMonogenicTaylor.lean`.
+each block, as in `Polyaxial/Block/NBlockSeparatelyMonogenicTaylor.lean`.
 
 See the reference key in `references.md`.
 -/

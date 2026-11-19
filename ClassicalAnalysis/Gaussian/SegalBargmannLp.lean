@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.Auxiliary
+public import ClassicalAnalysis.Calculus.ElementaryAnalysis
 public import ClassicalAnalysis.Gaussian.SegalBargmannIsometry
 public import Mathlib.Analysis.Complex.MeanValue
 public import Mathlib.Analysis.SpecialFunctions.PolarCoord
@@ -976,7 +976,7 @@ theorem integral_eq_integral_Ioi_integral_Ioo {h : ℂ → ℂ} (hc : Continuous
     calc ∫⁻ p in Ioi (0 : ℝ) ×ˢ Ioo (-π) π, ‖p.1 • h (Complex.polarCoord.symm p)‖ₑ
         = ∫⁻ p in Ioi (0 : ℝ) ×ˢ Ioo (-π) π, ENNReal.ofReal p.1 • ‖h (Complex.polarCoord.symm p)‖ₑ := by
           refine setLIntegral_congr_fun (measurableSet_Ioi.prod measurableSet_Ioo) fun p hp => ?_
-          rw [enorm_smul, Real.enorm_eq_ofReal (le_of_lt hp.1), smul_eq_mul]
+          rw [eNorm_smul, Real.eNorm_eq_ofReal (le_of_lt hp.1), smul_eq_mul]
       _ = ∫⁻ z, ‖h z‖ₑ := hl
       _ < ⊤ := hi.2
   rw [Measure.volume_eq_prod, setIntegral_prod _ hint]
@@ -1676,7 +1676,7 @@ theorem eq_zero_of_integral_conj_bargmannMonomial_mul {F : ℂ → ℂ} (hF : Di
           rw [← hb2]; gcongr
       _ = _ := by ring
   have hlin : ∑' k, ∫⁻ z, ‖f k z‖ₑ ≠ ⊤ := by
-    rw [← lintegral_tsum fun k => (hcm k).aestronglyMeasurable.enorm]
+    rw [← lintegral_tsum fun k => (hcm k).aestronglyMeasurable.eNorm]
     have : ∀ z, ∑' k, ‖f k z‖ₑ = ENNReal.ofReal (K z * rexp (|s| * ‖z‖ / 2)) := fun z => by
       simp_rw [← ofReal_norm]
       rw [← ENNReal.ofReal_tsum_of_nonneg (fun k => norm_nonneg _) (hB z).summable, (hB z).tsum_eq]

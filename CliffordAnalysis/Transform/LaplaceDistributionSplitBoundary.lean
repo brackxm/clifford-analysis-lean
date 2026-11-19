@@ -69,15 +69,15 @@ theorem tendsto_integral_smul_cliffordLaplaceDistSplit_jump
     {T : (EuclideanPoint n → EuclideanCliffordCoordinates n) → EuclideanCliffordCoordinates n}
     {k : ℕ} {C : ℝ} (hT : IsTemperedFunctional T k C)
     {α : EuclideanPoint n → ℝ} (hα : ContDiff ℝ ∞ α) {ρ : ℝ} (hρ : 0 < ρ)
-    (hα0 : ∀ t, euclideanAbs t ≤ ρ → α t = 0)
+    (hα0 : ∀ t, euclideanNorm t ≤ ρ → α t = 0)
     (hαb : ∀ j, ∃ A, ∀ t, ‖iteratedFDeriv ℝ j α t‖ ≤ A) {r : ℝ}
-    (hα1 : ∀ t, r ≤ euclideanAbs t → α t = 1)
+    (hα1 : ∀ t, r ≤ euclideanNorm t → α t = 1)
     {φ : EuclideanPoint n → ℝ} (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ) :
     Tendsto (fun y => ∫ x, φ x • (𝔈 (cliffordLaplaceDistSplit T α (y, x)) -
       𝔈 (cliffordLaplaceDistSplit T α (-y, x)))) (𝓝[>] 0)
       (𝓝 (T (boundaryFourierScalar φ))) := by
   have hφ0 := hφ.continuous
-  have hα1' : ∀ t, max r ρ ≤ euclideanAbs t → α t = 1 := fun t ht =>
+  have hα1' : ∀ t, max r ρ ≤ euclideanNorm t → α t = 1 := fun t ht =>
     hα1 t ((le_max_left _ _).trans ht)
   obtain ⟨C', hT₂⟩ := exists_isFiniteOrderFunctional_cutoff_compl hT hα hαb
     (lt_max_of_lt_right hρ) le_rfl hα1'

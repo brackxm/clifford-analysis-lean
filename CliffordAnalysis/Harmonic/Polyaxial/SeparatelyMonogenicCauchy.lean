@@ -253,7 +253,7 @@ theorem actFlux_fundamentalSolution_sub [FiniteDimensional ℝ W]
         smul_eq_mul, ← Algebra.commutes, ← Algebra.smul_def]
     simp only [hDu, coordPartial_clm_comp _ (hdiff y hyU), Finset.mul_sum, mul_smul_comm, map_sum,
       map_smul, map_mul, LinearMap.sum_apply, LinearMap.smul_apply,
-      Module.End.mul_apply]
+      mul_apply_eq_comp]
     rw [Finset.sum_comm]
     have h0 := hD y hyU
     unfold actDirac at h0

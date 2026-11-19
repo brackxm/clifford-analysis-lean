@@ -51,7 +51,7 @@ theorem integral_norm_le_norm_mul_sqrt_sphere (f : CliffordSphereL2 n) :
   have hμ : sphereMeasure n Set.univ < ⊤ := measure_lt_top _ _
   have h := eLpNorm_le_eLpNorm_mul_rpow_measure_univ (μ := sphereMeasure n) (p := 1) (q := 2)
     one_le_two (Lp.aestronglyMeasurable f)
-  rw [integral_norm_eq_lintegral_enorm (Lp.aestronglyMeasurable f), ← eLpNorm_one_eq_lintegral_enorm,
+  rw [integral_norm_eq_lintegral_eNorm (Lp.aestronglyMeasurable f), ← eLpNorm_one_eq_lintegral_eNorm,
     Lp.norm_def]
   have hne : eLpNorm (f : unitSphere n → EuclideanSpace ℝ (Finset (Fin n))) 2 (sphereMeasure n) *
       sphereMeasure n Set.univ ^ (1 / (1 : ENNReal).toReal - 1 / (2 : ENNReal).toReal) ≠ ⊤ :=

@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Algebra.Frame
+public import CliffordAnalysis.Algebra.CliffordFrame
 public import CliffordAnalysis.Axial.Basic
 public import CliffordAnalysis.Axial.CKFischerOrthogonality
 public import CliffordAnalysis.Axial.FueterSceHolomorphic
@@ -136,6 +136,8 @@ public import Comparator.Challenge.BrackxEtAl2010FischerDecompositions
 public import Comparator.Challenge.BrackxEtAl2010CliffordFourierKernel
 public import Comparator.Challenge.BrackxEtAl2010CylindricalFourier
 public import Comparator.Challenge.BrackxEtAl2008CylindricalFourierSpectrum
+public import Comparator.Challenge.BrackxEtAl2012GoursatDecomposition
+public import Comparator.Challenge.BrackxEtAl2012HardyRieszMoisilTeodorescu
 public import Comparator.Challenge.Delanghe2007RieszSystem
 public import Comparator.Challenge.BrackxEtAl2002ConjugateHarmonic
 public import Comparator.Challenge.MalonekRen2002Almansi
@@ -297,7 +299,7 @@ theorem scalarLaplacian_iterate_eq_zero_iff_exists_almansi
     (m : ℕ) :
     (⇑scalarLaplacian)^[m] p = 0 ↔
         ∃ (h : ℕ → MvPolynomial (Fin n) ℝ),
-          (∀ (j : ℕ), ScalarHarmonic (h j)) ∧ p = ∑ j ∈ Finset.range m, scalarRadiusSquared n ^ j * h j := sorry
+          (∀ (j : ℕ), ScalarHarmonic (h j)) ∧ p = ∑ j ∈ Finset.range m, scalarRadiusSq n ^ j * h j := sorry
 
 theorem exists_fischer_decomposition_all
     {n : ℕ}

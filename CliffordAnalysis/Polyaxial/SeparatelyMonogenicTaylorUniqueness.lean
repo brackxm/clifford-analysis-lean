@@ -34,7 +34,7 @@ of these expansions is `Polyaxial/SeparatelyMonogenicTaylorCoefficients.lean` an
 ## Deviations from the source
 
 Two blocks, each of dimension at least `2` for the Taylor series, not `n` (the algebraic
-statements for `N` blocks are `Polyaxial/Block/BlockFueterExpansion.lean`); combinations are read as
+statements for `N` blocks are `Polyaxial/Block/NBlockFueterExpansion.lean`); combinations are read as
 words with coefficient families symmetric in each word, as in `Harmonic/Polyaxial/BlockFueterBasis.lean`.
 
 See the reference key in `references.md`.

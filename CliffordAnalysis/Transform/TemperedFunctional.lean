@@ -17,7 +17,7 @@ converse, `T = ∂^α g`. Here, on the library's rapidly decreasing functions (`
 with the seminorms `p_k` (`rapidlyDecreasingSeminorm`):
 
 * `IsTemperedCliffordFunctional` — a functional real-linear on `S` with `‖T w‖ ≤ C p_k(w)`;
-* `cliffordDerivFunctional`, `iterLineDeriv_smul_add`, `integrable_inv_one_add_norm_sq_pow`,
+* `cliffordDerivFunctional`, `coordPartialWord_smul_add`, `integrable_inv_one_add_norm_sq_pow`,
   `isTemperedCliffordFunctional_cliffordDerivFunctional` — **the converse of Theorem 5.4**:
   `⟨∂^α g, w⟩ = (−1)^{|α|} ∫ ∂^α w(x) g(x) dx` with `g` continuous of slow growth,
   `‖g(x)‖ ≤ c (1 + |x|²)^l`, is tempered of order `|α| + l + n + 1`;
@@ -75,19 +75,21 @@ function on the left, as in `isFiniteOrderFunctional_integral`. -/
 def cliffordDerivFunctional (A : List (Fin n))
     (g : EuclideanPoint n → EuclideanCliffordCoordinates n)
     (w : EuclideanPoint n → EuclideanCliffordCoordinates n) : EuclideanCliffordCoordinates n :=
-  ((-1 : ℝ) ^ A.length) • ∫ x, 𝕄 (iterLineDeriv A w x) (g x)
+  ((-1 : ℝ) ^ A.length) • ∫ x, 𝕄 (coordPartialWord A w x) (g x)
 
-theorem iterLineDeriv_smul_add {w₁ w₂ : EuclideanPoint n → EuclideanCliffordCoordinates n}
+theorem coordPartialWord_smul_add {w₁ w₂ : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (h₁ : ContDiff ℝ ∞ w₁) (h₂ : ContDiff ℝ ∞ w₂) (c : ℝ) (A : List (Fin n)) :
-    iterLineDeriv A (c • w₁ + w₂) = c • iterLineDeriv A w₁ + iterLineDeriv A w₂ := by
-  rw [iterLineDeriv_add (f := c • w₁) (g := w₂) (h₁.const_smul c) h₂]
+    coordPartialWord A (c • w₁ + w₂) = c • coordPartialWord A w₁ + coordPartialWord A w₂ := by
+  rw [coordPartialWord_add (f := c • w₁) (g := w₂) (h₁.const_smul c) h₂]
   congr 1
   funext x
-  have h := iterLineDeriv_clm_comp_of_isOpen isOpen_univ h₁.contDiffOn
+  have h := coordPartialWord_clm_comp_of_isOpen isOpen_univ h₁.contDiffOn
     (c • ContinuousLinearMap.id ℝ (EuclideanCliffordCoordinates n)) A x (mem_univ x)
   simp only [FunLike.coe_smul, ContinuousLinearMap.coe_id', Pi.smul_apply,
     id_eq] at h
   exact h
+
+@[deprecated (since := "2026-11-18")] alias iterLineDeriv_smul_add := coordPartialWord_smul_add
 
 /-- The weight `(1 + ‖x‖²)^{−(n+1)}` is integrable on `ℝⁿ`. -/
 theorem integrable_inv_one_add_norm_sq_pow :
@@ -117,20 +119,20 @@ theorem isTemperedCliffordFunctional_cliffordDerivFunctional (A : List (Fin n))
     exact nonneg_of_mul_nonneg_left this h1
   -- the pointwise bound
   have hpt : ∀ w, IsRapidlyDecreasing w → ∀ x : EuclideanPoint n,
-      ‖𝕄 (iterLineDeriv A w x) (g x)‖ ≤
+      ‖𝕄 (coordPartialWord A w x) (g x)‖ ≤
         ‖𝕄‖ * c * rapidlyDecreasingSeminorm k w * ((1 + ‖x‖ ^ 2) ^ (n + 1))⁻¹ := by
     intro w hw x
     have hq : 0 < 1 + ∑ i, x i ^ 2 := by positivity
     have hsq : ‖x‖ ^ 2 ≤ ∑ i, x i ^ 2 := by
-      rw [← euclideanAbs_sq]
-      exact pow_le_pow_left₀ (norm_nonneg _) (norm_le_euclideanAbs x) 2
-    have hw' : ‖iterLineDeriv A w x‖ ≤
+      rw [← euclideanNormSq.eq_1, ← sq_euclideanNorm]
+      exact pow_le_pow_left₀ (norm_nonneg _) (norm_le_euclideanNorm x) 2
+    have hw' : ‖coordPartialWord A w x‖ ≤
         rapidlyDecreasingSeminorm k w / (1 + ∑ i, x i ^ 2) ^ k := by
       rw [le_div_iff₀ (by positivity), mul_comm]
-      exact hw.weight_mul_norm_iterLineDeriv_le (by omega) x
+      exact hw.weight_mul_norm_coordPartialWord_le (by omega) x
     have hp : 0 ≤ rapidlyDecreasingSeminorm k w := rapidlyDecreasingSeminorm_nonneg _ _
-    calc ‖𝕄 (iterLineDeriv A w x) (g x)‖
-        ≤ ‖𝕄‖ * ‖iterLineDeriv A w x‖ * ‖g x‖ := (𝕄).le_opNorm₂ _ _
+    calc ‖𝕄 (coordPartialWord A w x) (g x)‖
+        ≤ ‖𝕄‖ * ‖coordPartialWord A w x‖ * ‖g x‖ := (𝕄).le_opNorm₂ _ _
       _ ≤ ‖𝕄‖ * (rapidlyDecreasingSeminorm k w / (1 + ∑ i, x i ^ 2) ^ k) *
           (c * (1 + ∑ i, x i ^ 2) ^ l) := by gcongr; exact hgb x
       _ = ‖𝕄‖ * c * rapidlyDecreasingSeminorm k w *
@@ -146,20 +148,20 @@ theorem isTemperedCliffordFunctional_cliffordDerivFunctional (A : List (Fin n))
                   (le_add_of_nonneg_right (Finset.sum_nonneg fun i _ => sq_nonneg (x i)))
                   (by omega)
   have hint : ∀ w, IsRapidlyDecreasing w →
-      Integrable fun x => 𝕄 (iterLineDeriv A w x) (g x) := fun w hw =>
+      Integrable fun x => 𝕄 (coordPartialWord A w x) (g x) := fun w hw =>
     (integrable_inv_one_add_norm_sq_pow.const_mul
       (‖𝕄‖ * c * rapidlyDecreasingSeminorm k w)).mono'
-      (((𝕄).continuous₂.comp ((hw.iterLineDeriv A).1.continuous.prodMk hg)).aestronglyMeasurable)
+      (((𝕄).continuous₂.comp ((hw.coordPartialWord A).1.continuous.prodMk hg)).aestronglyMeasurable)
       (Eventually.of_forall (hpt w hw))
   refine ⟨‖𝕄‖ * c * I, fun c' w₁ w₂ h₁ h₂ => ?_, fun w hw => ?_⟩
   · unfold cliffordDerivFunctional
-    rw [iterLineDeriv_smul_add h₁.1 h₂.1 c' A]
+    rw [coordPartialWord_smul_add h₁.1 h₂.1 c' A]
     simp only [Pi.add_apply, Pi.smul_apply, map_add, map_smul, add_apply, smul_apply]
-    have h1' : Integrable fun x => c' • 𝕄 (iterLineDeriv A w₁ x) (g x) := (hint w₁ h₁).smul c'
+    have h1' : Integrable fun x => c' • 𝕄 (coordPartialWord A w₁ x) (g x) := (hint w₁ h₁).smul c'
     rw [integral_add h1' (hint w₂ h₂), integral_smul, smul_add, smul_comm]
   · unfold cliffordDerivFunctional
     rw [norm_smul, norm_pow, norm_neg, norm_one, one_pow, one_mul]
-    calc ‖∫ x, 𝕄 (iterLineDeriv A w x) (g x)‖
+    calc ‖∫ x, 𝕄 (coordPartialWord A w x) (g x)‖
         ≤ ∫ x, ‖𝕄‖ * c * rapidlyDecreasingSeminorm k w * ((1 + ‖x‖ ^ 2) ^ (n + 1))⁻¹ :=
           norm_integral_le_of_norm_le
             (integrable_inv_one_add_norm_sq_pow.const_mul _)
@@ -177,10 +179,10 @@ theorem IsRapidlyDecreasing.rapidlyDecreasingSeminorm_mono
     (rapidlyDecreasingSeminorm_nonneg _ _)
   have h1 : (1 : ℝ) ≤ 1 + ∑ i, x i ^ 2 :=
     le_add_of_nonneg_right (Finset.sum_nonneg fun i _ => sq_nonneg (x i))
-  calc (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.iterLineDeriv A w x‖
-      ≤ (1 + ∑ i, x i ^ 2) ^ k' * ‖CliffordAnalysis.iterLineDeriv A w x‖ := by
+  calc (1 + ∑ i, x i ^ 2) ^ k * ‖CliffordAnalysis.coordPartialWord A w x‖
+      ≤ (1 + ∑ i, x i ^ 2) ^ k' * ‖CliffordAnalysis.coordPartialWord A w x‖ := by
         gcongr
-    _ ≤ _ := hw.weight_mul_norm_iterLineDeriv_le ((mem_listsUpTo.1 hA).trans hk) x
+    _ ≤ _ := hw.weight_mul_norm_coordPartialWord_le ((mem_listsUpTo.1 hA).trans hk) x
 
 /-- The right multiplication by the generator `eᵢ` in coordinates. -/
 def cliffordRightMulGenerator (i : Fin n) :
@@ -190,12 +192,12 @@ def cliffordRightMulGenerator (i : Fin n) :
 /-- The term `(∂ᵢ w) eᵢ` of `w D = ∑ᵢ (∂ᵢ w) eᵢ`. -/
 def rightDiracTerm (i : Fin n) (w : EuclideanPoint n → EuclideanCliffordCoordinates n) :
     EuclideanPoint n → EuclideanCliffordCoordinates n :=
-  fun x => cliffordRightMulGenerator i (iterLineDeriv [i] w x)
+  fun x => cliffordRightMulGenerator i (coordPartialWord [i] w x)
 
 theorem isSeminormBounded_rightDiracTerm (i : Fin n) :
     IsSeminormBounded (rightDiracTerm (n := n) i) := by
   have h := (isSeminormBounded_clm_comp_coordReflect (cliffordRightMulGenerator i) ∅).comp
-    (isSeminormBounded_iterLineDeriv [i])
+    (isSeminormBounded_coordPartialWord [i])
   simp only [coordReflect_empty] at h
   exact h
 
@@ -222,7 +224,7 @@ theorem isTemperedCliffordFunctional_temperedDirac
       rightDiracTerm i (c • w₁ + w₂) = c • rightDiracTerm i w₁ + rightDiracTerm i w₂ :=
     fun i c w₁ w₂ h₁ h₂ => by
       funext x
-      simp only [rightDiracTerm, iterLineDeriv_smul_add h₁.1 h₂.1 c [i], Pi.add_apply,
+      simp only [rightDiracTerm, coordPartialWord_smul_add h₁.1 h₂.1 c [i], Pi.add_apply,
         Pi.smul_apply, map_add, map_smul]
   refine ⟨K', ∑ i, |C| * D i, fun c w₁ w₂ h₁ h₂ => ?_, fun w hw => ?_⟩
   · unfold temperedDirac
@@ -262,14 +264,14 @@ theorem temperedDirac_cliffordDerivFunctional (A : List (Fin n))
   unfold temperedDirac cliffordDerivFunctional
   rw [← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
-  have hpt : ∀ x, 𝕄 (iterLineDeriv A (rightDiracTerm i w) x) (g x) =
-      𝕄 (iterLineDeriv (A ++ [i]) w x)
+  have hpt : ∀ x, 𝕄 (coordPartialWord A (rightDiracTerm i w) x) (g x) =
+      𝕄 (coordPartialWord (A ++ [i]) w x)
         (𝕄 (𝔈 (CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i))) (g x)) :=
     fun x => by
-      have h := iterLineDeriv_clm_comp_of_isOpen isOpen_univ
-        (hw.iterLineDeriv [i]).1.contDiffOn (cliffordRightMulGenerator i) A x (mem_univ x)
-      rw [show rightDiracTerm i w = fun y => cliffordRightMulGenerator i (iterLineDeriv [i] w y)
-        from rfl, h, iterLineDeriv_append, cliffordRightMulGenerator,
+      have h := coordPartialWord_clm_comp_of_isOpen isOpen_univ
+        (hw.coordPartialWord [i]).1.contDiffOn (cliffordRightMulGenerator i) A x (mem_univ x)
+      rw [show rightDiracTerm i w = fun y => cliffordRightMulGenerator i (coordPartialWord [i] w y)
+        from rfl, h, coordPartialWord_append, cliffordRightMulGenerator,
         ContinuousLinearMap.flip_apply]
       simp only [cliffordMulCoord_apply_coords, LinearEquiv.symm_apply_apply, mul_assoc]
   simp_rw [hpt]

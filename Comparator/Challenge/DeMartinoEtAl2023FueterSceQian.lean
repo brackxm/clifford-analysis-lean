@@ -334,19 +334,19 @@ theorem remark_4_8 (m : ℕ) :
 (iii) `∑ⱼ T_j^k(m) = 1`; and `Q_k^m(x₀ + 0) = x₀ᵏ`. -/
 theorem equation_4_8 {n : ℕ} (hn : n ≠ 0) (k : ℕ) :
     ∑ j ∈ Finset.range (k + 1),
-        ddg23AppellCoeff n k j • (ckPosition n ^ (k - j) * ckConjPosition n ^ j) =
+        appellPochhammerCoeff n k j • (ckPosition n ^ (k - j) * ckConjPosition n ^ j) =
       ckAppellPolynomial n k ∧
     ckDirac (ckAppellPolynomial n k) = 0 ∧
     (1 / 2 : ℝ) • ckConjugateDirac (ckAppellPolynomial n (k + 1)) =
       ((k : ℝ) + 1) • ckAppellPolynomial n k ∧
-    ∑ j ∈ Finset.range (k + 1), ddg23AppellCoeff n k j = 1 ∧
+    ∑ j ∈ Finset.range (k + 1), appellPochhammerCoeff n k j = 1 ∧
     ∀ t : ℝ, ckRealize n (ckAppellPolynomial n k) (t, 0) = t ^ k • 1 := sorry
 
 /-- **[DDG23, (4.8)], p. 14**, as printed: `∑ⱼ T_j^k(m) x̄^{k−j} xʲ` is not monogenic for any
 `k ≥ 1`, against (4.8) (i). -/
 theorem equation_4_8_printed {n : ℕ} (hn : n ≠ 0) {k : ℕ} (hk : k ≠ 0) :
     ckDirac (∑ j ∈ Finset.range (k + 1),
-      ddg23AppellCoeff n k j • (ckConjPosition n ^ (k - j) * ckPosition n ^ j)) ≠ 0 := sorry
+      appellPochhammerCoeff n k j • (ckConjPosition n ^ (k - j) * ckPosition n ^ j)) ≠ 0 := sorry
 
 /-- **[DDG23, Corollary 4.9], p. 14**, odd `m`: `τ_m[x^{m−1+k}] = γ_m (m − 1 + k)!/k! Q_k^m(x)`,
 `γ_m = (−1)^{(m−1)/2} (m − 1)!!/(m − 2)!!`. -/

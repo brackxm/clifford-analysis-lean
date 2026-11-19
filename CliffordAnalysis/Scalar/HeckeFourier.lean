@@ -6,8 +6,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Scalar.Fischer
-public import ClassicalAnalysis.RieszFourier
-public import ClassicalAnalysis.UnitaryFourier
+public import ClassicalAnalysis.Fourier.RieszFourier
+public import ClassicalAnalysis.Fourier.UnitaryFourier
 public import Mathlib.Topology.Algebra.MvPolynomial
 
 /-!
@@ -31,13 +31,13 @@ Plan item 6, step `6a`. For a harmonic polynomial `H` homogeneous of degree `p` 
 * `fourierPolyGauss_of_harmonic` — **the Hecke identity** `𝓕[H e^{−π|x|²}] = (−i)ᵖ H e^{−π|ξ|²}`, by
   induction on `p`: `e^{π|ξ|²}𝓕[H e^{−π|x|²}] − (−i)ᵖ H` has zero gradient and vanishes at `0`;
 * `unitaryFourier_polyEval_mul_gaussian` — the Hecke identity for the unitary transform of
-  `ClassicalAnalysis/UnitaryFourier.lean`: `F[H e^{−|x|²/2}] = (−i)ᵖ H e^{−|y|²/2}`;
+  `ClassicalAnalysis/Fourier/UnitaryFourier.lean`: `F[H e^{−|x|²/2}] = (−i)ᵖ H e^{−|y|²/2}`;
 * `fourier_comp_smul`, `integral_gaussian_polyEval_smul_fourier` — scaling, and
   `∫ e^{−πt|x|²} H 𝓕φ = (−i)ᵖ t^{−d/2−p} ∫ e^{−π|ξ|²/t} H φ`;
 * `integrable_norm_rpow_neg_polyEval_smul`, `integral_norm_rpow_neg_polyEval_smul_fourier` —
   **the Fourier transform of `|x|^{−a} H`**, `p < a < d + p`: `(−i)ᵖ π^{a−d/2−p}
   Γ((d + 2p − a)/2)/Γ(a/2) |ξ|^{a−d−2p} H(ξ)`, as tempered distributions, by Gaussian subordination
-  and Fubini twice as in `ClassicalAnalysis/RieszFourier.lean`, which is the case `p = 0` [BDKD06, §4].
+  and Fubini twice as in `ClassicalAnalysis/Fourier/RieszFourier.lean`, which is the case `p = 0` [BDKD06, §4].
 
 The Hecke identity is classical; the proof here is an induction on the degree that needs only the
 two derivative identities of the Fourier transform. The source pinned is [BDKD06, §4], whose proof of

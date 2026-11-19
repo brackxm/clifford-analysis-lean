@@ -124,7 +124,8 @@ theorem exists_continuousOn_fundamentalSolution_mul_restrict {K : Set 𝔼} (c :
   refine ⟨fun a => if ha : a ∉ K then ⟨_, hc a ha⟩ else 0, fun a ha x => by simp [ha, hΓdef], ?_⟩
   refine ContinuousMap.continuousOn_of_continuousOn_uncurry _ ?_
   refine (hΓ.comp ((continuous_subtype_val.comp continuous_snd).sub continuous_fst).continuousOn
-    fun p hp => mem_compl_singleton_iff.2 (sub_ne_zero.2 fun h => hp.1 (h ▸ p.2.2))).congr fun p hp => ?_
+    fun p (hp : p ∈ Kᶜ ×ˢ univ) => mem_compl_singleton_iff.2 (sub_ne_zero.2
+      fun h => hp.1 (h ▸ p.2.2))).congr fun p hp => ?_
   obtain ⟨a, x⟩ := p
   have ha : a ∉ K := hp.1
   simp [Function.uncurry, ha]
@@ -1067,7 +1068,7 @@ theorem exists_norm_sub_lt_of_isOpen (hn : 2 ≤ n + 1) {K Ω : Set 𝔼} (hK : 
     have hWK : connectedComponentIn Kᶜ a ⊆ Kᶜ := connectedComponentIn_subset _ _
     have haW := mem_connectedComponentIn (show a ∈ Kᶜ from ha)
     have hW' : connectedComponentIn (Ω \ K) a = connectedComponentIn Kᶜ a :=
-      (connectedComponentIn_mono a fun y hy => hy.2).antisymm
+      (connectedComponentIn_mono a fun y (hy : y ∈ Ω \ K) => hy.2).antisymm
         (isPreconnected_connectedComponentIn.subset_connectedComponentIn haW fun y hy => ⟨hWΩ hy, hWK hy⟩)
     refine hrel a ⟨hWΩ haW, ha⟩ ⟨?_, ?_⟩
     · rw [hW']

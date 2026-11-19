@@ -134,8 +134,8 @@ theorem sum_abs_letterCoef_mul (r : ℝ) (y x : EuclideanPoint N) :
 theorem hasSum_choose_mul_pow (a : ℝ) {z : ℝ} (hz : |z| < 1) :
     HasSum (fun j => Ring.choose a j * z ^ j) ((1 + z) ^ a) := by
   have hmem : (z : ℂ) ∈ Metric.eball (0 : ℂ) 1 := by
-    rw [Metric.mem_eball, edist_zero_right, enorm_eq_nnnorm, ENNReal.coe_lt_one_iff, ← NNReal.coe_lt_coe,
-      coe_nnnorm, Complex.norm_real, Real.norm_eq_abs, NNReal.coe_one]
+    rw [Metric.mem_eball, edist_zero_right, eNorm_eq_nnNorm, ENNReal.coe_lt_one_iff, ← NNReal.coe_lt_coe,
+      coe_nnNorm, Complex.norm_real, Real.norm_eq_abs, NNReal.coe_one]
     exact hz
   have h := (Complex.one_add_cpow_hasFPowerSeriesOnBall_zero (a := (a : ℂ))).hasSum hmem
   simp only [binomialSeries_apply, List.ofFn_const, List.prod_replicate, zero_add, smul_eq_mul] at h
@@ -330,13 +330,6 @@ theorem ballFluxMul_fundamentalSolution_integrand_eq (r : ℝ) (x : EuclideanPoi
   congr 1
   simp only [Pi.sub_apply]
   ring
-
-/-- `|rω|² = r²` on the unit sphere. -/
-theorem euclideanNormSq_smul_euclideanSpaceEquiv (r : ℝ) (u : unitSphere (n + 1)) :
-    euclideanNormSq (r • 𝔢 u) = r ^ 2 := by
-  have h := euclideanNormSq_euclideanSpaceEquiv u
-  simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow, ← Finset.mul_sum] at h ⊢
-  rw [h, mul_one]
 
 /-- `ρ = ∑ᵢ (2|yᵢ||xᵢ| + xᵢ²)/r² ≤ (2r|x| + |x|²)/r²` for `|y| = r`. -/
 theorem sum_abs_letter_le {r : ℝ} (hr : 0 < r) {y : EuclideanPoint N} (hy : euclideanNormSq y = r ^ 2)
@@ -673,7 +666,7 @@ theorem summable_norm_cauchyFluxCoeff_fiber {r : ℝ} (hr : 0 < r)
       _ = (Real.sqrt 2 - 1) * r / 2 := Real.sqrt_sq (by have := hr.le; nlinarith)
       _ < (Real.sqrt 2 - 1) * r := by nlinarith
   have h := (hasSum_ballFluxMul_fundamentalSolution hr hfc hxt).2.subtype
-    {p : Fin (n + 1) × KerIndex (n + 1) | kerDeg p.1 p.2 = α}
+    (· ∈ {p : Fin (n + 1) × KerIndex (n + 1) | kerDeg p.1 p.2 = α})
   have hpos : 0 < t ^ (∑ i, α i) := pow_pos ht0 _
   refine (h.mul_left (t ^ (∑ i, α i))⁻¹).congr fun p => ?_
   simp only [Function.comp_apply, norm_smul, Real.norm_eq_abs]

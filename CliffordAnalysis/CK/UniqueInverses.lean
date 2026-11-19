@@ -15,12 +15,12 @@ one `g ∈ |x|² P` with `Δ g = f`, `n ≥ 1`.
 
 * `exists_polynomialMonogenic_add_polynomialPosition` — every polynomial is `m + x q`, `m` monogenic: the classical
   Fischer expansion `∑ₛ xˢ Mₛ` of each homogeneous component (`homogeneousCliffordFischer_classical_exists`).
-* `polynomialPosition_eq_zero_of_polynomialDirac_eq_zero`, `polynomialRadiusSquared_eq_zero_of_polynomialLaplacian_eq_zero`
+* `polynomialPosition_eq_zero_of_polynomialDirac_eq_zero`, `polynomialRadiusSq_eq_zero_of_polynomialLaplacian_eq_zero`
   — `D (x q) = 0` forces `x q = 0`, and `Δ (|x|² q) = 0` forces `|x|² q = 0`: the Fischer adjointness
   `⟨x q, x q⟩ = −⟨q, D (x q)⟩`, `⟨|x|² q, |x|² q⟩ = ⟨q, Δ (|x|² q)⟩`, and definiteness.
 * `existsUnique_polynomialDirac_eq` — **the unique `g ∈ x P` with `D g = f`**: `D` is onto (`polynomialDirac_surjective`)
   and `D g₀ = D (x q)` for `g₀ = m + x q`.
-* `exists_polynomialHarmonic_add_polynomialRadiusSquared` — every polynomial is `h + |x|² q`, `h` harmonic.
+* `exists_polynomialHarmonic_add_polynomialRadiusSq` — every polynomial is `h + |x|² q`, `h` harmonic.
 * `existsUnique_polynomialLaplacian_eq` — **the unique `g ∈ |x|² P` with `Δ g = f`**: `Δ = −D²` is onto, and
   `Δ g₀ = Δ (|x|² q)` for `g₀ = h + |x|² q`.
 * `exists_scalarHarmonic_expansion` — a real polynomial of degree at most `m` is `∑_{j ≤ m/2} |x|^{2j} hⱼ`, `hⱼ`
@@ -72,10 +72,14 @@ theorem polynomialPosition_eq_zero_of_polynomialDirac_eq_zero {q : CliffordPolyn
     cliffordFischerInner_zero_right, neg_zero, map_zero]
 
 /-- `Δ (|x|² q) = 0` forces `|x|² q = 0`: `⟨|x|² q, |x|² q⟩ = ⟨q, Δ (|x|² q)⟩` and the Fischer form is definite. -/
-theorem polynomialRadiusSquared_eq_zero_of_polynomialLaplacian_eq_zero {q : CliffordPolynomial n}
-    (h : polynomialLaplacian (polynomialRadiusSquared q) = 0) : polynomialRadiusSquared q = 0 := by
-  rw [← cliffordScalarCoord_cliffordFischerInner_self_eq_zero_iff, cliffordFischerInner_polynomialRadiusSquared, h,
+theorem polynomialRadiusSq_eq_zero_of_polynomialLaplacian_eq_zero {q : CliffordPolynomial n}
+    (h : polynomialLaplacian (polynomialRadiusSq q) = 0) : polynomialRadiusSq q = 0 := by
+  rw [← cliffordScalarCoord_cliffordFischerInner_self_eq_zero_iff, cliffordFischerInner_polynomialRadiusSq, h,
     cliffordFischerInner_zero_right, map_zero]
+
+@[deprecated (since := "2026-11-18")]
+alias polynomialRadiusSquared_eq_zero_of_polynomialLaplacian_eq_zero :=
+  polynomialRadiusSq_eq_zero_of_polynomialLaplacian_eq_zero
 
 /-- **The unique inverse of `D` in `x P`** [BCRS89, §5, p. 302], `n ≥ 1`: for every polynomial `f` exactly one `x`-multiple
 `g` has `D g = f`. -/
@@ -101,12 +105,12 @@ theorem existsUnique_polynomialDirac_eq (hn : 0 < n) (f : CliffordPolynomial n) 
     exact h0
 
 /-- **Every polynomial is a harmonic polynomial plus an `|x|²`-multiple**, `n ≥ 1`: each homogeneous component of degree
-at least `2` splits (`homogeneous_exists_harmonic_add_radiusSquared`), and those of degree `0`, `1` are harmonic. -/
-theorem exists_polynomialHarmonic_add_polynomialRadiusSquared (hn : 0 < n) (g : CliffordPolynomial n) :
-    ∃ h q : CliffordPolynomial n, PolynomialHarmonic h ∧ g = h + polynomialRadiusSquared q := by
+at least `2` splits (`homogeneous_exists_harmonic_add_radiusSq`), and those of degree `0`, `1` are harmonic. -/
+theorem exists_polynomialHarmonic_add_polynomialRadiusSq (hn : 0 < n) (g : CliffordPolynomial n) :
+    ∃ h q : CliffordPolynomial n, PolynomialHarmonic h ∧ g = h + polynomialRadiusSq q := by
   set K : Submodule ℝ (CliffordPolynomial n) :=
     LinearMap.ker ((polynomialLaplacianLinearMap (n := n)).restrictScalars ℝ) ⊔
-      LinearMap.range (polynomialRadiusSquaredLinearMap (n := n))
+      LinearMap.range (polynomialRadiusSqLinearMap (n := n))
   have hK : ∀ d, cliffordHomogeneousComponent d g ∈ K := by
     intro d
     rcases Nat.lt_or_ge d 2 with hd | hd
@@ -114,9 +118,9 @@ theorem exists_polynomialHarmonic_add_polynomialRadiusSquared (hn : 0 < n) (g : 
       rw [LinearMap.mem_ker, LinearMap.restrictScalars_apply, polynomialLaplacianLinearMap_apply]
       exact polynomialLaplacian_cliffordHomogeneousComponent_eq_zero_of_lt_two hd g
     · obtain ⟨d', rfl⟩ := Nat.exists_eq_add_of_le' hd
-      obtain ⟨h, q, hhq⟩ := homogeneous_exists_harmonic_add_radiusSquared hn
+      obtain ⟨h, q, hhq⟩ := homogeneous_exists_harmonic_add_radiusSq hn
         ⟨_, cliffordHomogeneousComponent_mem (d' + 2) g⟩
-      rw [show cliffordHomogeneousComponent (d' + 2) g = h.1 + polynomialRadiusSquared q.1 from hhq]
+      rw [show cliffordHomogeneousComponent (d' + 2) g = h.1 + polynomialRadiusSq q.1 from hhq]
       refine K.add_mem (Submodule.mem_sup_left ?_) (Submodule.mem_sup_right ⟨q.1, rfl⟩)
       rw [LinearMap.mem_ker, LinearMap.restrictScalars_apply, polynomialLaplacianLinearMap_apply]
       exact ((mem_homogeneousHarmonicSubmodule _).1 h.2).2
@@ -129,27 +133,31 @@ theorem exists_polynomialHarmonic_add_polynomialRadiusSquared (hn : 0 < n) (g : 
   rw [LinearMap.mem_ker, LinearMap.restrictScalars_apply, polynomialLaplacianLinearMap_apply] at hh
   exact hh
 
+@[deprecated (since := "2026-11-18")]
+alias exists_polynomialHarmonic_add_polynomialRadiusSquared :=
+  exists_polynomialHarmonic_add_polynomialRadiusSq
+
 /-- **The unique inverse of `Δ` in `|x|² P`** [BCRS89, §5, p. 302], `n ≥ 1`: for every polynomial `f` exactly one
 `|x|²`-multiple `g` has `Δ g = f`. `Δ = −D²` is onto, and `g₀ = h + |x|² q` with `h` harmonic. -/
 theorem existsUnique_polynomialLaplacian_eq (hn : 0 < n) (f : CliffordPolynomial n) :
-    ∃! g : CliffordPolynomial n, (∃ q, g = polynomialRadiusSquared q) ∧ polynomialLaplacian g = f := by
+    ∃! g : CliffordPolynomial n, (∃ q, g = polynomialRadiusSq q) ∧ polynomialLaplacian g = f := by
   obtain ⟨g₁, h₁⟩ := polynomialDirac_surjective hn (-f)
   obtain ⟨g₂, h₂⟩ := polynomialDirac_surjective hn g₁
   have hΔ : polynomialLaplacian g₂ = f := by
     have h := polynomialDirac_sq g₂
     rw [h₂, h₁] at h
     exact neg_inj.1 h.symm
-  obtain ⟨h, q, hh, rfl⟩ := exists_polynomialHarmonic_add_polynomialRadiusSquared hn g₂
-  have hq : polynomialLaplacian (polynomialRadiusSquared q) = f := by
+  obtain ⟨h, q, hh, rfl⟩ := exists_polynomialHarmonic_add_polynomialRadiusSq hn g₂
+  have hq : polynomialLaplacian (polynomialRadiusSq q) = f := by
     rw [← hΔ, polynomialLaplacian_add, show polynomialLaplacian h = 0 from hh, zero_add]
-  refine ⟨polynomialRadiusSquared q, ⟨⟨q, rfl⟩, hq⟩, ?_⟩
+  refine ⟨polynomialRadiusSq q, ⟨⟨q, rfl⟩, hq⟩, ?_⟩
   rintro g ⟨⟨q', rfl⟩, hq'⟩
-  have hL : polynomialLaplacian (polynomialRadiusSquared (q' - q)) = 0 := by
-    rw [polynomialRadiusSquared, map_sub, ← polynomialRadiusSquared, ← polynomialRadiusSquared,
+  have hL : polynomialLaplacian (polynomialRadiusSq (q' - q)) = 0 := by
+    rw [polynomialRadiusSq, map_sub, ← polynomialRadiusSq, ← polynomialRadiusSq,
       ← polynomialLaplacianLinearMap_apply, map_sub, polynomialLaplacianLinearMap_apply,
       polynomialLaplacianLinearMap_apply, hq', hq, sub_self]
-  have h0 := polynomialRadiusSquared_eq_zero_of_polynomialLaplacian_eq_zero hL
-  rw [polynomialRadiusSquared, map_sub, sub_eq_zero] at h0
+  have h0 := polynomialRadiusSq_eq_zero_of_polynomialLaplacian_eq_zero hL
+  rw [polynomialRadiusSq, map_sub, sub_eq_zero] at h0
   exact h0
 
 /-! ### The decompositions of [BCRS89, §§1–2] and the degree of the inverse of `D` -/
@@ -162,7 +170,7 @@ theorem exists_scalarHarmonic_expansion (hn : 0 < n) {m : ℕ} {p : MvPolynomial
     (hp : p.totalDegree ≤ m) :
     ∃ h : ℕ → MvPolynomial (Fin n) ℝ,
       (∀ j, ScalarHarmonic (h j) ∧ (h j).totalDegree ≤ m - 2 * j) ∧
-        p = ∑ j ∈ Finset.range (m / 2 + 1), scalarRadiusSquared n ^ j * h j := by
+        p = ∑ j ∈ Finset.range (m / 2 + 1), scalarRadiusSq n ^ j * h j := by
   classical
   choose H hH hsum using fun d =>
     exists_scalarHarmonicFischer_decomposition hn (homogeneousComponent_isHomogeneous d p)
@@ -184,7 +192,7 @@ theorem exists_scalarHarmonic_expansion (hn : 0 < n) {m : ℕ} {p : MvPolynomial
       exact homogeneousComponent_eq_zero d p (by simp at hd hd'; omega)
     have hd : ∀ d ∈ Finset.range (m + 1), homogeneousComponent d p =
         ∑ j ∈ Finset.range (m / 2 + 1),
-          if 2 * j ≤ d then scalarRadiusSquared n ^ j * H d j else 0 := by
+          if 2 * j ≤ d then scalarRadiusSq n ^ j * H d j else 0 := by
       intro d hdm
       rw [hsum d, ← Finset.sum_filter]
       refine Finset.sum_congr ?_ fun _ _ => rfl

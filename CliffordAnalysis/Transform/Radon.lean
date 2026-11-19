@@ -14,17 +14,19 @@ public import CliffordAnalysis.Hardy.CauchyTransform
 [BDS82, 33.10–33.11, pp. 290–291], for densities on the real parameter space. For `φ` continuous
 with compact support in `ℝⁿ`, the generalized Radon transform
 
-`𝒫φ(x) = ∫ P(x, t) φ(t) dt`   (`radonTransform`),
+`𝒫φ(x) = ∫ P(x, t) φ(t) dt`   (`generalizedRadonTransform`),
 
 `P` the kernel of `CKSmooth/RadonKernel.lean`, is monogenic wherever `P(·, t)` is regular for every
-`t ∈ supp φ` (`smoothCKMonogenicOnNhd_radonTransform`): for `supp φ ⊆ {|tⱼ| ≤ Rⱼ}`, off `x₀ = 0`
-and in `∑ⱼ |xⱼ| Rⱼ < 1` (`smoothCKMonogenicOnNhd_radonTransform_of_subset`). In the source's region
+`t ∈ supp φ` (`smoothCKMonogenicOnNhd_generalizedRadonTransform`): for `supp φ ⊆ {|tⱼ| ≤ Rⱼ}`, off
+`x₀ = 0`
+and in `∑ⱼ |xⱼ| Rⱼ < 1` (`smoothCKMonogenicOnNhd_generalizedRadonTransform_of_subset`). In the
+source's region
 `Π(R) = {|x₀| |R| + ∑ⱼ |xⱼ| Rⱼ < 1}` it is the series of inner spherical monogenics
 
-`𝒫φ(x) = ∑ₖ ∫ p(x, t)ᵏ φ(t) dt`   (`hasSum_radonTransform`),
+`𝒫φ(x) = ∑ₖ ∫ p(x, t)ᵏ φ(t) dt`   (`hasSum_generalizedRadonTransform`),
 
 the source's (33.1) before its multinomial expansion: on the support `|ζ| ≤ q < 1`
-(`hasSum_radonTransform_of_le`, with `∑ₖ ‖∫ p(x, t)ᵏ φ(t) dt‖ < ∞`),
+(`hasSum_generalizedRadonTransform_of_le`, with `∑ₖ ‖∫ p(x, t)ᵏ φ(t) dt‖ < ∞`),
 `‖p(x, t)ᵏ‖ ≤ B |ζ|ᵏ` uniformly in `t` (`exists_norm_planeWavePoly_pow_le`, through a bound on the
 plane-wave homomorphisms uniform over the sphere, `exists_norm_planeWaveHom_le`), and the geometric
 series is integrated term by term. The source's analytic functionals on complex polydiscs and the
@@ -65,9 +67,11 @@ theorem radonDen_radonParam (t : EuclideanPoint n) (p : ℝ × EuclideanPoint n)
 
 /-- **The generalized Radon transform of a density** [BDS82, 33.10, p. 290], real parameter:
 `𝒫φ(x) = ∫ P(x, t) φ(t) dt`. -/
-def radonTransform (u : EuclideanPoint n → EuclideanCliffordCoordinates n)
+def generalizedRadonTransform (u : EuclideanPoint n → EuclideanCliffordCoordinates n)
     (p : ℝ × EuclideanPoint n) : EuclideanCliffordAlgebra n :=
   (𝔈).symm (∫ t, 𝕄 (𝔈 (radonKernel (radonParam t) p)) (u t))
+
+@[deprecated (since := "2026-11-18")] alias radonTransform := generalizedRadonTransform
 
 theorem radonKernel_zero (p : ℝ × EuclideanPoint n) : radonKernel (0 : 𝔼) p = 1 := by
   simp [radonKernel, radonDen, radonInner]
@@ -79,11 +83,11 @@ theorem euclideanCliffordCoordinateEquiv_radonKernel_radonParam (t : EuclideanPo
   rw [radonKernel, map_smul, map_sub, map_smul, map_smul, radonInner, radonParam_apply]
 
 /-- **The Radon transform is monogenic** wherever `P(·, t)` is regular for every `t ∈ supp φ`. -/
-theorem smoothCKMonogenicOnNhd_radonTransform
+theorem smoothCKMonogenicOnNhd_generalizedRadonTransform
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : Continuous u)
     (huc : HasCompactSupport u) {U : Set (ℝ × EuclideanPoint n)} (hU : IsOpen U)
     (hUW : ∀ p ∈ U, ∀ t ∈ tsupport u, radonDen (radonParam t) p ≠ 0) :
-    SmoothCKMonogenicOnNhd (radonTransform u) U := by
+    SmoothCKMonogenicOnNhd (generalizedRadonTransform u) U := by
   have hden : ContDiff ℝ ∞ fun q : (ℝ × EuclideanPoint n) × EuclideanPoint n =>
       radonDen (radonParam q.2) q.1 := by
     simp only [radonDen_radonParam]
@@ -117,14 +121,17 @@ theorem smoothCKMonogenicOnNhd_radonTransform
       rfl
     · exact smoothCKMonogenicOnNhd_radonKernel ht q.1 hq
 
+@[deprecated (since := "2026-11-18")] alias smoothCKMonogenicOnNhd_radonTransform :=
+  smoothCKMonogenicOnNhd_generalizedRadonTransform
+
 /-- **The Radon transform of a density supported in `|tⱼ| ≤ Rⱼ` is monogenic off `x₀ = 0` and in
 `∑ⱼ |xⱼ| Rⱼ < 1`** [BDS82, 33.11, p. 290, the monogenicity]. -/
-theorem smoothCKMonogenicOnNhd_radonTransform_of_subset
+theorem smoothCKMonogenicOnNhd_generalizedRadonTransform_of_subset
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : Continuous u)
     (huc : HasCompactSupport u) {R : Fin n → ℝ} (hsupp : tsupport u ⊆ {t | ∀ j, |t j| ≤ R j}) :
-    SmoothCKMonogenicOnNhd (radonTransform u)
+    SmoothCKMonogenicOnNhd (generalizedRadonTransform u)
       ({p | p.1 ≠ 0} ∪ {p | ∑ j, |p.2 j| * R j < 1}) := by
-  refine smoothCKMonogenicOnNhd_radonTransform hu huc
+  refine smoothCKMonogenicOnNhd_generalizedRadonTransform hu huc
     ((isOpen_ne_fun continuous_fst continuous_const).union
       (isOpen_lt (by fun_prop) continuous_const)) fun p hp t ht => ?_
   rw [radonDen_radonParam]
@@ -153,6 +160,9 @@ theorem smoothCKMonogenicOnNhd_radonTransform_of_subset
     have h2 : 0 ≤ p.1 ^ 2 * ∑ j, t j ^ 2 :=
       mul_nonneg (sq_nonneg _) (Finset.sum_nonneg fun j _ => sq_nonneg _)
     exact (add_pos_of_pos_of_nonneg h1 h2).ne'
+
+@[deprecated (since := "2026-11-18")] alias smoothCKMonogenicOnNhd_radonTransform_of_subset :=
+  smoothCKMonogenicOnNhd_generalizedRadonTransform_of_subset
 
 /-- A bound for the plane-wave homomorphisms uniform over the sphere. -/
 theorem exists_norm_planeWaveHom_le :
@@ -229,12 +239,13 @@ theorem radonInner_sq_add_le_of_le {t : EuclideanPoint n} {p : ℝ × EuclideanP
 `|⟨x, t⟩| + |x₀| |t| ≤ q < 1` on the support: `𝒫φ(x) = ∑ₖ ∫ p(x, t)ᵏ φ(t) dt`, in coordinates,
 and `∑ₖ ‖∫ p(x, t)ᵏ φ(t) dt‖ < ∞`; the common step of [BDS82, 33.11, proof, p. 291] and
 [BDS82, 33.12, p. 292]. -/
-theorem hasSum_radonTransform_of_le {u : EuclideanPoint n → EuclideanCliffordCoordinates n}
+theorem hasSum_generalizedRadonTransform_of_le
+    {u : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hu : Continuous u) (huc : HasCompactSupport u) {p : ℝ × EuclideanPoint n} {q : ℝ}
     (hq0 : 0 ≤ q) (hq1 : q < 1)
     (hbound : ∀ t ∈ tsupport u, |∑ j, p.2 j * t j| + |p.1| * √(∑ j, t j ^ 2) ≤ q) :
     HasSum (fun k => ∫ t, 𝕄 (𝔈 (planeWavePoly (radonParam t) p ^ k)) (u t))
-        (𝔈 (radonTransform u p)) ∧
+        (𝔈 (generalizedRadonTransform u p)) ∧
       Summable fun k => ‖∫ t, 𝕄 (𝔈 (planeWavePoly (radonParam t) p ^ k)) (u t)‖ := by
   obtain ⟨B, hB0, hB⟩ := exists_norm_planeWavePoly_pow_le (n := n)
   have hζ : ∀ t ∈ tsupport u,
@@ -306,20 +317,23 @@ theorem hasSum_radonTransform_of_le {u : EuclideanPoint n → EuclideanCliffordC
   refine ⟨?_, Summable.of_nonneg_of_le (fun k => norm_nonneg _)
     (fun k => norm_integral_le_integral_norm _) hsum⟩
   have h := hasSum_integral_of_summable_integral_norm hFint hsum
-  rw [radonTransform, LinearEquiv.apply_symm_apply]
+  rw [generalizedRadonTransform, LinearEquiv.apply_symm_apply]
   convert h using 1
   exact integral_congr_ae (Eventually.of_forall fun t => (hpt t).tsum_eq.symm)
+
+@[deprecated (since := "2026-11-18")] alias hasSum_radonTransform_of_le :=
+  hasSum_generalizedRadonTransform_of_le
 
 /-- **The Radon transform as a series of inner spherical monogenics** [BDS82, 33.11, (33.1),
 p. 291]: for a density supported in `|tⱼ| ≤ Rⱼ` and `|x₀| |R| + ∑ⱼ |xⱼ| Rⱼ < 1`,
 `𝒫φ(x) = ∑ₖ ∫ p(x, t)ᵏ φ(t) dt`, in coordinates. -/
-theorem hasSum_radonTransform {u : EuclideanPoint n → EuclideanCliffordCoordinates n}
+theorem hasSum_generalizedRadonTransform {u : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hu : Continuous u) (huc : HasCompactSupport u) {R : Fin n → ℝ} (hR : ∀ j, 0 ≤ R j)
     (hsupp : tsupport u ⊆ {t | ∀ j, |t j| ≤ R j}) {p : ℝ × EuclideanPoint n}
     (hp : |p.1| * √(∑ j, R j ^ 2) + ∑ j, |p.2 j| * R j < 1) :
     HasSum (fun k => ∫ t, 𝕄 (𝔈 (planeWavePoly (radonParam t) p ^ k)) (u t))
-      (𝔈 (radonTransform u p)) := by
-  refine (hasSum_radonTransform_of_le hu huc (add_nonneg (by positivity)
+      (𝔈 (generalizedRadonTransform u p)) := by
+  refine (hasSum_generalizedRadonTransform_of_le hu huc (add_nonneg (by positivity)
     (Finset.sum_nonneg fun j _ => mul_nonneg (abs_nonneg _) (hR j))) hp fun t ht => ?_).1
   have hA : |∑ j, p.2 j * t j| ≤ ∑ j, |p.2 j| * R j := by
     refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun j _ => ?_)
@@ -330,5 +344,8 @@ theorem hasSum_radonTransform {u : EuclideanPoint n → EuclideanCliffordCoordin
       have := hsupp ht j
       nlinarith [abs_nonneg (t j), sq_abs (t j)])
   linarith [mul_le_mul_of_nonneg_left hT (abs_nonneg p.1)]
+
+@[deprecated (since := "2026-11-18")] alias hasSum_radonTransform :=
+  hasSum_generalizedRadonTransform
 
 end CliffordAnalysis

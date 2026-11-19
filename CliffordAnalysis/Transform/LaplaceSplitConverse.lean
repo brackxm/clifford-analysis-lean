@@ -87,9 +87,9 @@ continuous with compact support in `|t| ≤ R₂`,
 theorem exists_norm_cliffordLaplaceSplit_le
     {u₁ u₂ : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hu₁ : Continuous u₁) (hu₁c : HasCompactSupport u₁) {R₁ : ℝ} (hR₁ : 0 < R₁)
-    (hu₁R : ∀ t, euclideanAbs t ≤ R₁ → u₁ t = 0)
+    (hu₁R : ∀ t, euclideanNorm t ≤ R₁ → u₁ t = 0)
     (hu₂ : Continuous u₂) (hu₂c : HasCompactSupport u₂) {R₂ : ℝ}
-    (hu₂R : ∀ t, u₂ t ≠ 0 → euclideanAbs t ≤ R₂) :
+    (hu₂R : ∀ t, u₂ t ≠ 0 → euclideanNorm t ≤ R₂) :
     ∃ C₁ C₂ : ℝ, 0 ≤ C₁ ∧ 0 ≤ C₂ ∧ ∀ p : ℝ × EuclideanPoint n,
       ‖𝔈 (cliffordLaplaceSplit u₁ u₂ p)‖ ≤
         C₁ * Real.exp (-(R₁ * |p.1|)) + C₂ * Real.exp (R₂ * |p.1|) := by
@@ -132,9 +132,9 @@ continuous with compact support vanishing on `|t| ≥ R − ε/2`, `‖Lu(x)‖ 
 theorem exists_norm_cliffordLaplaceSplit_le_exp
     {u₁ u₂ : EuclideanPoint n → EuclideanCliffordCoordinates n} {R ε : ℝ} (hε : 0 < ε)
     (hεR : ε < R) (hu₁ : Continuous u₁) (hu₁c : HasCompactSupport u₁)
-    (hu₁R : ∀ t, euclideanAbs t ≤ R - ε → u₁ t = 0)
+    (hu₁R : ∀ t, euclideanNorm t ≤ R - ε → u₁ t = 0)
     (hu₂ : Continuous u₂) (hu₂c : HasCompactSupport u₂)
-    (hu₂R : ∀ t, R - ε / 2 ≤ euclideanAbs t → u₂ t = 0) :
+    (hu₂R : ∀ t, R - ε / 2 ≤ euclideanNorm t → u₂ t = 0) :
     ∃ C : ℝ, ∀ p : ℝ × EuclideanPoint n,
       ‖𝔈 (cliffordLaplaceSplit u₁ u₂ p)‖ ≤ C * Real.exp (R * |p.1|) := by
   obtain ⟨C₁, C₂, hC₁, hC₂, hC⟩ := exists_norm_cliffordLaplaceSplit_le hu₁ hu₁c
@@ -277,9 +277,9 @@ theorem exists_entire_eq_sub_cliffordLaplaceSplit (hn : 1 ≤ n)
 theorem exists_entire_eq_sub_cliffordLaplaceSplit_of_norm_le (hn : 1 ≤ n)
     {u₁ u₂ : EuclideanPoint n → EuclideanCliffordCoordinates n} {R ε : ℝ} (hε : 0 < ε)
     (hεR : ε < R) (hu₁ : Continuous u₁) (hu₁c : HasCompactSupport u₁)
-    (hu₁R : ∀ t, euclideanAbs t ≤ R - ε → u₁ t = 0)
+    (hu₁R : ∀ t, euclideanNorm t ≤ R - ε → u₁ t = 0)
     (hu₂ : Continuous u₂) (hu₂c : HasCompactSupport u₂)
-    (hu₂R : ∀ t, R - ε / 2 ≤ euclideanAbs t → u₂ t = 0)
+    (hu₂R : ∀ t, R - ε / 2 ≤ euclideanNorm t → u₂ t = 0)
     {h : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
     (hh : SmoothCKMonogenicOnNhd h {p | p.1 ≠ 0})
     {bp bm : EuclideanPoint n → EuclideanCliffordCoordinates n}

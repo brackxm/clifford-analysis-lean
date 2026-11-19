@@ -5,15 +5,15 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.HyperplaneRadonKernels
+public import ClassicalAnalysis.Fourier.HyperplaneRadonKernels
 public import CliffordAnalysis.Spherical.GeneralizedHilbertSobolev
 public import CliffordAnalysis.Hardy.HilbertDiracBoundary
-public import ClassicalAnalysis.PrincipalValueInverse
+public import ClassicalAnalysis.DistributionTheory.PrincipalValueInverse
 
 /-!
 # The Radon transform of the Clifford–Hilbert transforms
 
-[BDKD07, §5]. The Radon transform of `ClassicalAnalysis/HyperplaneRadon.lean` on Clifford-valued
+[BDKD07, §5]. The Radon transform of `ClassicalAnalysis/Fourier/HyperplaneRadon.lean` on Clifford-valued
 functions: in the coordinates `e_A` (`cliffordRadon`, linear in the sense of [BDKD07, (5.1)],
 `cliffordRadon_eq_sum`), and, for the convolution of a Clifford-valued tempered distribution `A`
 with `f = ∑_J f_J e_J`, `f_J` complex Schwartz functions, read through every `ℓ`:
@@ -365,7 +365,7 @@ theorem coords_hilbertKernel_euclideanSpaceEquiv (x : 𝔼) :
           ((‖x‖ ^ 2) ^ (-((m : ℝ) + 1) / 2) • x)) := by
   rw [hilbertKernel, map_smul, coords_ckCauchyKernel_zero, map_smul, map_smul,
     ContinuousLinearMap.comp_apply]
-  simp only [ckSqNorm, ContinuousLinearEquiv.coe_coe, ← sq_euclideanNorm,
+  simp only [ckNormSq, ContinuousLinearEquiv.coe_coe, ← sq_euclideanNorm,
     euclideanNorm_euclideanSpaceEquiv]
   rw [smul_neg, neg_smul]
   norm_num

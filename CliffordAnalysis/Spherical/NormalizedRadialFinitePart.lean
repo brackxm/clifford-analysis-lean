@@ -19,7 +19,7 @@ complex Schwartz function (`testSchwartz`):
 * `tStar_testSchwartz_eq_finitePartCont`, `uStar_testSchwartz_eq_finitePartCont` — for complex `λ`
   off `{−m − k}`, with `T_λ`, `U_λ` the continuations `finitePartCont` in `λ`, by the identity theorem
   on the complement of a countable set (`eqOn_compl_of_eqOn_real_Ioo`, with
-  `eq_mul_pseudofunction_of_removable` in `ClassicalAnalysis/FinitePartRemovable.lean`);
+  `eq_mul_pseudofunction_of_removable` in `ClassicalAnalysis/DistributionTheory/FinitePartRemovable.lean`);
 * `tStar_testSchwartz_eq_radialFinitePart`, `uStar_testSchwartz_eq_radialFinitePartCoord` — for every
   real `λ` off `{−m − 2l}`, resp. `{−m − 2l − 1}`; at the removable points `λ = −m − 2l − 1`, resp.
   `−m − 2l`, the source's limits are the monomial pseudofunctions (`eq_mul_pseudofunction_of_removable`);

@@ -478,7 +478,7 @@ def helmholtzModeSum (μ : ℝ) (S : ℕ → CliffordPolynomial (n + 1)) (x : Eu
 theorem helmholtzMode_smul_apply (μ : ℝ) {k : ℕ} {S : CliffordPolynomial (n + 1)}
     (hS : S ∈ homogeneousCliffordSubmodule (n + 1) k) (R : ℝ) (u : unitSphere (n + 1)) :
     helmholtzMode μ k S (R • 𝔢 u) = modeRadialU n μ k R • sphereRestrict (n + 1) S u := by
-  rw [helmholtzMode, euclideanNormSq_smul_unitSphere,
+  rw [helmholtzMode, euclideanNormSq_smul_euclideanSpaceEquiv,
     cliffordPolynomialRealize_smul_of_mem_homogeneous hS, sphereRestrict_apply, smul_smul,
     modeRadialU, mul_comm]
 
@@ -755,7 +755,7 @@ theorem IsHelmholtzHardy.exists_expansion (hn : 1 ≤ n) {μ : ℝ} (hμ : μ �
   obtain ⟨S, hS, hN, hsum⟩ := exists_helmholtzMode_expansion hn hμ hg2 hΔ
   have hslice : ∀ R ∈ Ioo (0 : ℝ) 1, hardySlice g R = hardySlice (helmholtzModeSum μ S) R :=
     fun R hR => hardySlice_congr fun u => eq_helmholtzModeSum (hsum _ (by
-      rw [euclideanNormSq_smul_unitSphere]; nlinarith [hR.1, hR.2]))
+      rw [euclideanNormSq_smul_euclideanSpaceEquiv]; nlinarith [hR.1, hR.2]))
   have hIoo : ∀ᶠ R in 𝓝[<] (1 : ℝ), R ∈ Ioo (0 : ℝ) 1 := Ioo_mem_nhdsLT one_pos
   have hgc : ContinuousOn (cliffordCoordinates g) {x | euclideanNormSq x < 1} :=
     hg2.continuousOn
@@ -936,7 +936,7 @@ theorem IsHelmholtzHardy.eq_sphereIntegral_helmholtzPoissonKernel (hn : 1 ≤ n)
   obtain ⟨S, hS, -, hsum, F₀, hF₀, hT⟩ := hg.exists_expansion hn hμ
   obtain rfl : F = F₀ := tendsto_nhds_unique hF hT
   have hx : euclideanNormSq (r • 𝔢 w) < 1 := by
-    rw [euclideanNormSq_smul_unitSphere]; nlinarith
+    rw [euclideanNormSq_smul_euclideanSpaceEquiv]; nlinarith
   have hL := hsum _ hx
   simp only [helmholtzMode_smul_apply μ ((mem_homogeneousHarmonicSubmodule _).1 (hS _)).1,
     map_smul] at hL
@@ -1503,7 +1503,7 @@ theorem exists_isHelmholtzHardy_tendsto_zero (hn : 1 ≤ n) {μ : ℝ} {k : ℕ}
     have hRε : dist R 0 < ε := by
       rw [Real.dist_eq, sub_zero, abs_of_pos hR0]
       linarith [min_le_left (ε / 2) (1 / 2)]
-    refine ⟨R • 𝔢 w, by rw [euclideanNormSq_smul_unitSphere]; nlinarith, ?_⟩
+    refine ⟨R • 𝔢 w, by rw [euclideanNormSq_smul_euclideanSpaceEquiv]; nlinarith, ?_⟩
     show helmholtzMode μ k P (R • 𝔢 w) ≠ 0
     rw [helmholtzMode_smul_apply μ hPh, modeRadialU]
     exact smul_ne_zero (mul_ne_zero (pow_ne_zero _ hR0.ne') (hεα hRε).ne') hw

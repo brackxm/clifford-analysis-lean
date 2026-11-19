@@ -84,8 +84,10 @@ def ckEuler (F : CKPolynomial n) : CKPolynomial n :=
   ∑ v, ckCoordinateMultiplication v (ckPartialDerivative v F)
 
 /-- Multiplication by `|x|² = ∑_v x_v²`. -/
-def ckRadiusSquared (F : CKPolynomial n) : CKPolynomial n :=
+def ckRadiusSqMul (F : CKPolynomial n) : CKPolynomial n :=
   ∑ v, ckCoordinateMultiplication v (ckCoordinateMultiplication v F)
+
+@[deprecated (since := "2026-11-18")] alias ckRadiusSquared := ckRadiusSqMul
 
 /-- Left multiplication by the conjugate paravector `x̄ = x₀ − ∑ᵢ xᵢ eᵢ`. -/
 def ckConjugatePosition (F : CKPolynomial n) : CKPolynomial n :=
@@ -100,7 +102,7 @@ def ckSphericalCauchyRiemann (F : CKPolynomial n) : CKPolynomial n :=
 /-- The **Laplace–Beltrami operator** of `S^n` on CK polynomials, `Δ_ω = |x|² Δ − E(E + n − 1)`:
 [DSS92, II.0.1.4, (0.15), p. 139] in the `n + 1` CK variables, multiplied by `r²`. -/
 def ckLaplaceBeltrami (F : CKPolynomial n) : CKPolynomial n :=
-  ckRadiusSquared (ckLaplacian F) - ckEuler (ckEuler F + ((n : ℝ) - 1) • F)
+  ckRadiusSqMul (ckLaplacian F) - ckEuler (ckEuler F + ((n : ℝ) - 1) • F)
 
 /-! ### The coordinate form (0.19) -/
 
@@ -290,14 +292,17 @@ theorem ckIdentificationPolynomial_ckLaplacian (F : CKPolynomial n) :
     polynomialPartialDerivative i (polynomialPartialDerivative i (ckIdentificationPolynomial n F))
 
 /-- `Φ |x|² = |x|² Φ`. -/
-theorem ckIdentificationPolynomial_ckRadiusSquared (F : CKPolynomial n) :
-    ckIdentificationPolynomial n (ckRadiusSquared F) =
-      polynomialRadiusSquared (ckIdentificationPolynomial n F) := by
-  rw [ckRadiusSquared, map_sum, polynomialRadiusSquared_eq_sum]
+theorem ckIdentificationPolynomial_ckRadiusSqMul (F : CKPolynomial n) :
+    ckIdentificationPolynomial n (ckRadiusSqMul F) =
+      polynomialRadiusSq (ckIdentificationPolynomial n F) := by
+  rw [ckRadiusSqMul, map_sum, polynomialRadiusSq_eq_sum]
   simp only [ckIdentificationPolynomial_ckCoordinateMultiplication]
   exact sum_ckVariableEmbedding fun i =>
     polynomialCoordinateMultiplication i
       (polynomialCoordinateMultiplication i (ckIdentificationPolynomial n F))
+
+@[deprecated (since := "2026-11-18")]
+alias ckIdentificationPolynomial_ckRadiusSquared := ckIdentificationPolynomial_ckRadiusSqMul
 
 /-- `eⱼ₊₁ e₀ = ψ(eⱼ)`. -/
 theorem euclideanCliffordGenerator_succ_mul_ckE0 (j : Fin n) :
@@ -338,7 +343,7 @@ theorem ckIdentificationPolynomial_ckSphericalCauchyRiemann (F : CKPolynomial n)
 theorem ckIdentificationPolynomial_ckLaplaceBeltrami (F : CKPolynomial n) :
     ckIdentificationPolynomial n (ckLaplaceBeltrami F) =
       polynomialLaplaceBeltrami (ckIdentificationPolynomial n F) := by
-  rw [ckLaplaceBeltrami, map_sub, ckIdentificationPolynomial_ckRadiusSquared,
+  rw [ckLaplaceBeltrami, map_sub, ckIdentificationPolynomial_ckRadiusSqMul,
     ckIdentificationPolynomial_ckLaplacian, ckIdentificationPolynomial_ckEuler, map_add,
     ckIdentificationPolynomial_ckEuler, map_smul, polynomialLaplaceBeltrami]
   congr 3

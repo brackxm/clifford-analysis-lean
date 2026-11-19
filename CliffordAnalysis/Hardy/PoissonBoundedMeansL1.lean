@@ -8,9 +8,9 @@ module
 public import CliffordAnalysis.Hardy.PoissonBoundedMeans
 public import CliffordAnalysis.Hardy.ConjugatePoissonBall
 public import CliffordAnalysis.Harmonic.SubharmonicPoisson
-public import CliffordAnalysis.FunctionTheory.CKSubconstant
-public import ClassicalAnalysis.SteinWeiss
-public import ClassicalAnalysis.WeakL1Limit
+public import CliffordAnalysis.FunctionTheory.CK.CKSubconstant
+public import ClassicalAnalysis.PotentialTheory.SteinWeiss
+public import ClassicalAnalysis.Lp.WeakL1Limit
 
 /-!
 # Monogenic functions with bounded `L¹` means
@@ -448,7 +448,7 @@ theorem exists_poisson_majorant (hn : 1 ≤ n)
     intro r k
     simp only [g]; split_ifs with hr
     · have hc := continuous_norm_ofCl_slice hf hr.1.le hr.2
-      rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by simpa using hs0) ENNReal.ofReal_ne_top
+      rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hs0) ENNReal.ofReal_ne_top
         (hc.rpow_const fun _ => Or.inr hq0.le).aestronglyMeasurable, ENNReal.toReal_ofReal hs0.le]
       gcongr
       have hci : Integrable (fun u : unitSphere (n + 1) => ‖𝔈 (n + 1) (f (r • 𝔢 (n + 1) u))‖) σ :=
@@ -457,7 +457,7 @@ theorem exists_poisson_majorant (hn : 1 ≤ n)
       calc ∫⁻ u, ‖‖CliffordSelf.ofCl (f (r • 𝔢 (n + 1) u))‖ ^ q‖ₑ ^ s ∂σ
           ≤ ∫⁻ u, ENNReal.ofReal (2 ^ (n + 1) * ‖𝔈 (n + 1) (f (r • 𝔢 (n + 1) u))‖) ∂σ := by
             refine lintegral_mono fun u => ?_
-            rw [Real.enorm_eq_ofReal (by positivity), ENNReal.ofReal_rpow_of_nonneg (by positivity)
+            rw [Real.eNorm_eq_ofReal (by positivity), ENNReal.ofReal_rpow_of_nonneg (by positivity)
               hs0.le, ← Real.rpow_mul (norm_nonneg _), hqs, Real.rpow_one]
             exact ENNReal.ofReal_le_ofReal (norm_ofCl_le _)
         _ = ENNReal.ofReal (2 ^ (n + 1) * ∫ u, ‖𝔈 (n + 1) (f (r • 𝔢 (n + 1) u))‖ ∂σ) := by

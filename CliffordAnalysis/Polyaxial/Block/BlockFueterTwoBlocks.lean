@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Polyaxial.Block.BlockFueterMultisetBasis
+public import CliffordAnalysis.Polyaxial.Block.NBlockFueterMultisetBasis
 public import CliffordAnalysis.Spherical.Polyaxial.SeparatelyMonogenicDimension
 
 /-!
@@ -15,7 +15,7 @@ public import CliffordAnalysis.Spherical.Polyaxial.SeparatelyMonogenicDimension
 `dim M⁺_{(k,l)} = dim M⁺(m₁; k) · dim M⁺(m₂; l)`; the library proves it for the separately
 monogenic Clifford polynomials of `Polynomial/` (`finrank_separatelyMonogenicSubmodule_eq_mul`,
 `Spherical/Polyaxial/SeparatelyMonogenicDimension.lean`) through the bihomogeneous Fischer decomposition.
-`Polyaxial/Block/BlockFueterMultisetBasis.lean` counts the inner separately spherical monogenic
+`Polyaxial/Block/NBlockFueterMultisetBasis.lean` counts the inner separately spherical monogenic
 functions of `N` blocks through the basis `V_{(α)} e_A` of [DSS92, II.3.3, Theorem 3.3.1 (ii),
 p. 245]. This file checks that the two counts agree for `N = 2`.
 

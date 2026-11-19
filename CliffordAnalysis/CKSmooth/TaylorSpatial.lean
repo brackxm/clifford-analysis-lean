@@ -22,14 +22,14 @@ the boundary value; this file identifies them with the spatial derivatives.
 
 ## Main results
 
-* `ckSpatialIteratedDeriv` — `∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} F(a)`, the `k`-th derivative of `F` at `a` in
+* `ckSpatialPartialWord` — `∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} F(a)`, the `k`-th derivative of `F` at `a` in
   the directions `(0, e_{l₁}), …, (0, e_{l_k})`, read through the coordinates.
-* `ckTaylorTerm_eq_sum_ckSpatialIteratedDeriv` — [BDS82, 11.3.4, (11.4); 11.3.8], the
+* `ckTaylorTerm_eq_sum_ckSpatialPartialWord` — [BDS82, 11.3.4, (11.4); 11.3.8], the
   coefficients: the `k`-th Taylor term at `a` is
   `∑_{l ∈ {1,…,n}^k} V_{l₁…l_k} ∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} F(a)`, each term `1/k!` times this.
-* `eq_smul_ckRealize_sum_ckSpatialIteratedDeriv` — [BDS82, 11.2.5]: a monogenic function on
+* `eq_smul_ckRealize_sum_ckSpatialPartialWord` — [BDS82, 11.2.5]: a monogenic function on
   `ℝ^{n+1}`, homogeneous of degree `k`, is `(1/k!) ∑_{l} V_{l₁…l_k} ∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} P(0)`.
-* `eqOn_zero_iff_exists_ckSpatialIteratedDeriv` — [BDS82, 11.3.9]: on a connected open set,
+* `eqOn_zero_iff_exists_ckSpatialPartialWord` — [BDS82, 11.3.9]: on a connected open set,
   `F ≡ 0` if and only if at some point all `∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} F(a)`, `k ≥ 0`, vanish.
 
 ## Relation to the source
@@ -73,10 +73,12 @@ def ckSpatialDirection (i : Fin n) : ℝ × EuclideanPoint n :=
 
 /-- The iterated spatial derivative `∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} F(a)`, read through the coordinates:
 the `k`-th derivative of `F` at `a` in the directions `(0, e_{l₁}), …, (0, e_{l_k})`. -/
-def ckSpatialIteratedDeriv (F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n)
+def ckSpatialPartialWord (F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n)
     (a : ℝ × EuclideanPoint n) {k : ℕ} (l : Fin k → Fin n) : EuclideanCliffordAlgebra n :=
   (euclideanCliffordCoordinateEquiv n).symm
     (iteratedFDeriv ℝ k (ckCoordinates F) a fun j => ckSpatialDirection (l j))
+
+@[deprecated (since := "2026-11-18")] alias ckSpatialIteratedDeriv := ckSpatialPartialWord
 
 /-- A `k`-linear map on `ℝ × ℝⁿ` evaluated on the spatial vector `(0, x)` in every slot is the
 sum over all index sequences of `x_{l₁} ⋯ x_{l_k}` times its values on the directions
@@ -107,39 +109,42 @@ theorem prod_X_eq_monomial_ckWordExponent {k : ℕ} (l : Fin k → Fin n) :
 `∑_{l ∈ {1,…,n}^k} V_{l₁…l_k}(q) ∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} F(a)`, with `V_{l₁…l_k}` the
 symmetrized product of the Fueter variables `z_{l₁}, …, z_{l_k}` (`ckFueterSymmetrized`), which is
 `α!` times the source's `V_α` for the exponent `α` of `l`. -/
-theorem ckTaylorTerm_eq_sum_ckSpatialIteratedDeriv (hn : 1 ≤ n)
+theorem ckTaylorTerm_eq_sum_ckSpatialPartialWord (hn : 1 ≤ n)
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
     (hΩ : IsOpen Ω) (hF : SmoothCKMonogenicOnNhd F Ω) {a : ℝ × EuclideanPoint n} (ha : a ∈ Ω)
     (k : ℕ) :
     ckTaylorTerm F a k = ckRealize n (∑ l : Fin k → Fin n,
-      ckRightMul (ckSpatialIteratedDeriv F a l) (ckFueterSymmetrized (List.ofFn l))) := by
+      ckRightMul (ckSpatialPartialWord F a l) (ckFueterSymmetrized (List.ofFn l))) := by
   obtain ⟨f, -, hbd, hT⟩ := exists_ckRealize_ckExtension_eq_ckTaylorTerm hn hΩ hF ha k
-  have hf : f = ∑ l : Fin k → Fin n, CliffordPolynomial.tmul (ckSpatialIteratedDeriv F a l)
+  have hf : f = ∑ l : Fin k → Fin n, CliffordPolynomial.tmul (ckSpatialPartialWord F a l)
       (∏ j, MvPolynomial.X (l j)) := by
     apply cliffordPolynomialRealize_injective n
     funext x
     rw [hbd, map_sum, Finset.sum_apply]
     simp only [ckTaylorTerm, continuousMultilinearMap_apply_spatial, map_sum, map_smul,
       cliffordPolynomialRealize_tmul, MvPolynomial.eval_prod, MvPolynomial.eval_X,
-      ckSpatialIteratedDeriv]
+      ckSpatialPartialWord]
   rw [← hT, hf, ckExtension_finset_sum]
   congr 1
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [ckFueterSymmetrized_eq_ckFueterMonomial, ← ckFueterMonomial_eq_ckRightMul, ckFueterMonomial,
     prod_X_eq_monomial_ckWordExponent]
 
+@[deprecated (since := "2026-11-18")]
+alias ckTaylorTerm_eq_sum_ckSpatialIteratedDeriv := ckTaylorTerm_eq_sum_ckSpatialPartialWord
+
 /-- **A homogeneous monogenic function in its spatial derivatives at the origin**, `n ≥ 1`
 [BDS82, 11.2.5, Proposition, pp. 69–70]: if `P` is monogenic on `ℝ^{n+1}` and homogeneous of
 degree `k`, then `P = (1/k!) ∑_{l ∈ {1,…,n}^k} V_{l₁…l_k} ∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} P(0)`, with
 `V_{l₁…l_k}` the symmetrized product of `z_{l₁}, …, z_{l_k}` (`ckFueterSymmetrized`), `α!` times
 the source's `V_α`; regrouped by exponents this is the source's `∑_α V_α ∂^α P`. -/
-theorem eq_smul_ckRealize_sum_ckSpatialIteratedDeriv (hn : 1 ≤ n)
+theorem eq_smul_ckRealize_sum_ckSpatialPartialWord (hn : 1 ≤ n)
     {P : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
     (hP : SmoothCKMonogenicOnNhd P Set.univ) {k : ℕ}
     (hhom : ∀ (t : ℝ) (q : ℝ × EuclideanPoint n), P (t • q) = t ^ k • P q) :
     P = ((k.factorial : ℝ))⁻¹ • ckRealize n (∑ l : Fin k → Fin n,
-      ckRightMul (ckSpatialIteratedDeriv P 0 l) (ckFueterSymmetrized (List.ofFn l))) := by
-  rw [← ckTaylorTerm_eq_sum_ckSpatialIteratedDeriv hn isOpen_univ hP (Set.mem_univ 0) k]
+      ckRightMul (ckSpatialPartialWord P 0 l) (ckFueterSymmetrized (List.ofFn l))) := by
+  rw [← ckTaylorTerm_eq_sum_ckSpatialPartialWord hn isOpen_univ hP (Set.mem_univ 0) k]
   funext q
   apply (euclideanCliffordCoordinateEquiv n).injective
   funext s
@@ -173,27 +178,33 @@ theorem eq_smul_ckRealize_sum_ckSpatialIteratedDeriv (hn : 1 ≤ n)
   rw [Pi.smul_apply, map_smul, Pi.smul_apply, smul_eq_mul]
   exact hk.symm
 
+@[deprecated (since := "2026-11-18")]
+alias eq_smul_ckRealize_sum_ckSpatialIteratedDeriv := eq_smul_ckRealize_sum_ckSpatialPartialWord
+
 /-- A Taylor term whose spatial derivatives of its order all vanish is zero, `n ≥ 1`. -/
-theorem ckTaylorTerm_eq_zero_of_ckSpatialIteratedDeriv (hn : 1 ≤ n)
+theorem ckTaylorTerm_eq_zero_of_ckSpatialPartialWord (hn : 1 ≤ n)
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
     (hΩ : IsOpen Ω) (hF : SmoothCKMonogenicOnNhd F Ω) {a : ℝ × EuclideanPoint n} (ha : a ∈ Ω)
-    {k : ℕ} (h : ∀ l : Fin k → Fin n, ckSpatialIteratedDeriv F a l = 0) :
+    {k : ℕ} (h : ∀ l : Fin k → Fin n, ckSpatialPartialWord F a l = 0) :
     ckTaylorTerm F a k = 0 := by
-  rw [ckTaylorTerm_eq_sum_ckSpatialIteratedDeriv hn hΩ hF ha k]
+  rw [ckTaylorTerm_eq_sum_ckSpatialPartialWord hn hΩ hF ha k]
   simp [h, ckRightMul_zero_left]
+
+@[deprecated (since := "2026-11-18")]
+alias ckTaylorTerm_eq_zero_of_ckSpatialIteratedDeriv := ckTaylorTerm_eq_zero_of_ckSpatialPartialWord
 
 /-- A monogenic function all of whose spatial derivatives vanish at a point vanishes near it,
 `n ≥ 1`. -/
-theorem eventuallyEq_zero_of_ckSpatialIteratedDeriv (hn : 1 ≤ n)
+theorem eventuallyEq_zero_of_ckSpatialPartialWord (hn : 1 ≤ n)
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
     (hΩ : IsOpen Ω) (hF : SmoothCKMonogenicOnNhd F Ω) {a : ℝ × EuclideanPoint n} (ha : a ∈ Ω)
-    (h : ∀ (k : ℕ) (l : Fin k → Fin n), ckSpatialIteratedDeriv F a l = 0) :
+    (h : ∀ (k : ℕ) (l : Fin k → Fin n), ckSpatialPartialWord F a l = 0) :
     F =ᶠ[𝓝 a] fun _ => 0 := by
   have h0 : ∀ᶠ q in 𝓝 (0 : ℝ × EuclideanPoint n), ckCoordinates F (a + q) = 0 := by
     filter_upwards [eventually_hasSum_ckTaylorTerm hn hΩ hF ha] with q hq
     refine hq.unique ?_
     convert hasSum_zero with k
-    rw [ckTaylorTerm_eq_zero_of_ckSpatialIteratedDeriv hn hΩ hF ha (h k)]
+    rw [ckTaylorTerm_eq_zero_of_ckSpatialPartialWord hn hΩ hF ha (h k)]
     simp [ckCoordinates]
   have hlim : Tendsto (fun p => p - a) (𝓝 a) (𝓝 (0 : ℝ × EuclideanPoint n)) := by
     simpa using ((continuous_sub_right a).tendsto a)
@@ -201,33 +212,42 @@ theorem eventuallyEq_zero_of_ckSpatialIteratedDeriv (hn : 1 ≤ n)
   rw [add_sub_cancel] at hp
   exact (euclideanCliffordCoordinateEquiv n).injective (by simpa [ckCoordinates] using hp)
 
+@[deprecated (since := "2026-11-18")]
+alias eventuallyEq_zero_of_ckSpatialIteratedDeriv := eventuallyEq_zero_of_ckSpatialPartialWord
+
 /-- **A monogenic function on a connected open set all of whose spatial derivatives vanish at
 one point vanishes identically**, `n ≥ 1` [BDS82, 11.3.9, (ii) ⇒ (i), pp. 76–77]. -/
-theorem eqOn_zero_of_ckSpatialIteratedDeriv (hn : 1 ≤ n)
+theorem eqOn_zero_of_ckSpatialPartialWord (hn : 1 ≤ n)
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω) (hF : SmoothCKMonogenicOnNhd F Ω)
     {a : ℝ × EuclideanPoint n} (ha : a ∈ Ω)
-    (h : ∀ (k : ℕ) (l : Fin k → Fin n), ckSpatialIteratedDeriv F a l = 0) :
+    (h : ∀ (k : ℕ) (l : Fin k → Fin n), ckSpatialPartialWord F a l = 0) :
     Set.EqOn F (fun _ => 0) Ω :=
   eqOn_of_smoothCKMonogenicOnNhd_of_eventuallyEq hn hΩ hΩc hF smoothCKMonogenicOnNhd_zero ha
-    (eventuallyEq_zero_of_ckSpatialIteratedDeriv hn hΩ hF ha h)
+    (eventuallyEq_zero_of_ckSpatialPartialWord hn hΩ hF ha h)
+
+@[deprecated (since := "2026-11-18")]
+alias eqOn_zero_of_ckSpatialIteratedDeriv := eqOn_zero_of_ckSpatialPartialWord
 
 /-- **The identity theorem through spatial derivatives** [BDS82, 11.3.9, Theorem, pp. 76–77],
 `n ≥ 1`: a monogenic function on a connected open set vanishes identically if and only if, at
 some point `a` of the set, `∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} F(a) = 0` for every `k` and every
 `(l₁, …, l_k) ∈ {1, …, n}^k`. -/
-theorem eqOn_zero_iff_exists_ckSpatialIteratedDeriv (hn : 1 ≤ n)
+theorem eqOn_zero_iff_exists_ckSpatialPartialWord (hn : 1 ≤ n)
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
     (hΩ : IsOpen Ω) (hΩc : IsConnected Ω) (hF : SmoothCKMonogenicOnNhd F Ω) :
     Set.EqOn F (fun _ => 0) Ω ↔
-      ∃ a ∈ Ω, ∀ (k : ℕ) (l : Fin k → Fin n), ckSpatialIteratedDeriv F a l = 0 := by
-  refine ⟨fun hz => ?_, fun ⟨a, ha, h⟩ => eqOn_zero_of_ckSpatialIteratedDeriv hn hΩ
+      ∃ a ∈ Ω, ∀ (k : ℕ) (l : Fin k → Fin n), ckSpatialPartialWord F a l = 0 := by
+  refine ⟨fun hz => ?_, fun ⟨a, ha, h⟩ => eqOn_zero_of_ckSpatialPartialWord hn hΩ
     hΩc.isPreconnected hF ha h⟩
   obtain ⟨a, ha⟩ := hΩc.nonempty
   refine ⟨a, ha, fun k l => ?_⟩
   have hev : ckCoordinates F =ᶠ[𝓝 a] fun _ => 0 := by
     filter_upwards [hΩ.mem_nhds ha] with p hp
     simp [ckCoordinates, hz hp]
-  simp [ckSpatialIteratedDeriv, (hev.iteratedFDeriv ℝ k).eq_of_nhds]
+  simp [ckSpatialPartialWord, (hev.iteratedFDeriv ℝ k).eq_of_nhds]
+
+@[deprecated (since := "2026-11-18")]
+alias eqOn_zero_iff_exists_ckSpatialIteratedDeriv := eqOn_zero_iff_exists_ckSpatialPartialWord
 
 end CliffordAnalysis

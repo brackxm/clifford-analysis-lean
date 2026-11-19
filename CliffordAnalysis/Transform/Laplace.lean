@@ -81,7 +81,7 @@ theorem smoothCKMonogenicOnNhd_integral_kernel_of_mem
   have hK : ContDiffOn ℝ ∞ K W' := by
     have h1 : ContDiffOn ℝ ∞ (fun q : (ℝ × EuclideanPoint n) ×
         (EuclideanPoint n × EuclideanCliffordCoordinates n) => 𝔈 (G q.2.1 q.1)) W' := by
-      have h := hG.comp hp.contDiffOn (fun q hq => hq)
+      have h := hG.comp hp.contDiffOn (fun q (hq : q ∈ W') => hq)
       exact h
     exact ((cliffordMulCoord n).contDiff.comp_contDiffOn h1).clm_apply
       contDiff_snd.snd.contDiffOn

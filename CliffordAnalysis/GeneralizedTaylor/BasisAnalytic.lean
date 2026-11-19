@@ -174,7 +174,7 @@ theorem contDiffOn_generalizedTaylorCoefficient (k : ℕ) (x : EuclideanPoint a)
   have h := ((contDiffOn_iteratedDirDeriv isOpen_ball
     (contDiffOn_generalizedTaylorFunction_coord ha hb hΩ hf hD hB k s)
     (List.replicate k ((euclideanSpaceEquiv (a + b)).symm (Fin.append x 0)))).comp
-      hg.contDiffOn (fun y hy => hy)).div_const (k.factorial : ℝ)
+      hg.contDiffOn (Set.mapsTo_preimage _ _)).div_const (k.factorial : ℝ)
   exact h.congr fun y hy =>
     generalizedTaylorCoefficient_eq_iteratedDirDeriv ha hb hΩ hf hD hB k x hy s
 
@@ -235,7 +235,7 @@ theorem analyticOnNhd_generalizedTaylorCoefficient (k : ℕ) (x : EuclideanPoint
   have h := (analyticOnNhd_const (v := ((k.factorial : ℝ))⁻¹)).mul
     (((analyticOnNhd_iteratedDirDeriv hu
       (List.replicate k ((euclideanSpaceEquiv (a + b)).symm (Fin.append x 0)))).comp
-      ((axisEmbedding a b).comp_analyticOnNhd analyticOnNhd_id) fun y hy => hy))
+      ((axisEmbedding a b).comp_analyticOnNhd analyticOnNhd_id) (Set.mapsTo_preimage _ _)))
   refine h.congr hA fun y hy => ?_
   rw [generalizedTaylorCoefficient_eq_iteratedDirDeriv ha hb hΩ hf hD hB k x hy s]
   simp only [Function.comp_apply, axisEmbedding_apply]

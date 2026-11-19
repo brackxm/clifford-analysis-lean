@@ -20,7 +20,7 @@ operators `∂ⱼ − xⱼ` into the polynomial.
 
 ## Main results
 
-* `smoothScalarMultiPartial α f` — `∂^α f` for real-valued `f`, the last coordinate
+* `smoothScalarPartialMulti α f` — `∂^α f` for real-valued `f`, the last coordinate
   differentiated first, the real counterpart of `smoothPartialMulti` (`Smooth/Derivative.lean`);
 * `scalarPolynomialDiffOp p f = ∑_α p_α ∂^α f` and `cliffordPolynomialDiffOp P f`, the
   substitution `x ↦ ∂ₓ` in a real polynomial `p` and in a Clifford polynomial
@@ -64,15 +64,17 @@ variable {n : ℕ}
 
 /-- The partial derivative `∂^α f = ∂^{α₀}/∂x₀^{α₀} ⋯ ∂^{α_{n−1}}/∂x_{n−1}^{α_{n−1}} f` of a
 real-valued function, the last coordinate differentiated first. -/
-def smoothScalarMultiPartial (α : Fin n → ℕ) (f : EuclideanPoint n → ℝ) :
+def smoothScalarPartialMulti (α : Fin n → ℕ) (f : EuclideanPoint n → ℝ) :
     EuclideanPoint n → ℝ :=
   ClassicalAnalysis.multiIndexIterate smoothScalarPartial α f
+
+@[deprecated (since := "2026-11-18")] alias smoothScalarMultiPartial := smoothScalarPartialMulti
 
 /-- **`p(∂) f = ∑_α p_α ∂^α f`**: the real polynomial `p` with the partial derivatives
 substituted for the variables, applied to a real-valued function. -/
 def scalarPolynomialDiffOp (p : MvPolynomial (Fin n) ℝ) (f : EuclideanPoint n → ℝ) :
     EuclideanPoint n → ℝ :=
-  ∑ α ∈ p.support, p.coeff α • smoothScalarMultiPartial α f
+  ∑ α ∈ p.support, p.coeff α • smoothScalarPartialMulti α f
 
 /-- The bilinear map `(a, p) ↦ a · p(∂) f` underlying `cliffordPolynomialDiffOp`. -/
 def cliffordPolynomialDiffOpBilinear (f : EuclideanPoint n → EuclideanCliffordAlgebra n) :
@@ -197,10 +199,10 @@ theorem gaussianOperator_X_mul (j : Fin n) (p q : MvPolynomial (Fin n) ℝ) :
     simp only [map_add, LinearMap.add_apply, hp, hr]
     ring
   | mul_X p i hp =>
-    rw [map_mul (gaussianOperator n) p, Module.End.mul_apply, gaussianOperator_X,
+    rw [map_mul (gaussianOperator n) p, mul_apply_eq_comp, gaussianOperator_X,
       MvPolynomial.pderiv_mul, MvPolynomial.pderiv_X, map_add,
       map_mul (gaussianOperator n) (MvPolynomial.pderiv j p), LinearMap.add_apply,
-      Module.End.mul_apply, gaussianOperator_X, Module.End.mul_apply]
+      mul_apply_eq_comp, gaussianOperator_X, mul_apply_eq_comp]
     by_cases h : i = j
     · subst h
       have hT : gaussianPartialEnd n i (MvPolynomial.X i * q) =
@@ -240,7 +242,7 @@ theorem gaussianOperator_one_of_harmonic (k : ℕ) :
       intro j
       have h1 : gaussianPartialEnd n j 1 = -(MvPolynomial.X j * 1) := by
         rw [gaussianPartialEnd_apply, MvPolynomial.pderiv_one, zero_sub]
-      rw [mul_comm, map_mul (gaussianOperator n), Module.End.mul_apply, gaussianOperator_X, h1,
+      rw [mul_comm, map_mul (gaussianOperator n), mul_apply_eq_comp, gaussianOperator_X, h1,
           map_neg,
         gaussianOperator_X_mul, ih _ hS.pderiv (scalarHarmonic_pderiv hH j)]
       ring
@@ -298,20 +300,23 @@ theorem iterate_smoothScalarPartial_gaussian_mul_eval (j : Fin n) (k : ℕ)
   | zero => simp
   | succ k ih =>
     rw [Function.iterate_succ_apply', ih, smoothScalarPartial_gaussian_mul_eval, pow_succ',
-      Module.End.mul_apply]
+      mul_apply_eq_comp]
 
 /-- `∂^α (V q) = V (∂ − x)^α q`. -/
-theorem smoothScalarMultiPartial_gaussian_mul_eval (α : Fin n →₀ ℕ)
+theorem smoothScalarPartialMulti_gaussian_mul_eval (α : Fin n →₀ ℕ)
     (q : MvPolynomial (Fin n) ℝ) :
-    smoothScalarMultiPartial α (fun x => gaussian x * MvPolynomial.eval x q) =
+    smoothScalarPartialMulti α (fun x => gaussian x * MvPolynomial.eval x q) =
       fun x => gaussian x *
         MvPolynomial.eval x (gaussianOperator n (MvPolynomial.monomial α 1) q) := by
-  rw [gaussianOperator_monomial, smoothScalarMultiPartial, ClassicalAnalysis.multiIndexIterate]
+  rw [gaussianOperator_monomial, smoothScalarPartialMulti, ClassicalAnalysis.multiIndexIterate]
   induction (List.finRange n) with
   | nil => simp
   | cons j l ih =>
     rw [List.foldr_cons, ih, iterate_smoothScalarPartial_gaussian_mul_eval, List.map_cons,
-      List.prod_cons, Module.End.mul_apply]
+      List.prod_cons, mul_apply_eq_comp]
+
+@[deprecated (since := "2026-11-18")]
+alias smoothScalarMultiPartial_gaussian_mul_eval := smoothScalarPartialMulti_gaussian_mul_eval
 
 /-- **The transfer**: `p(∂)(V q) = V · p(∂ − x) q` for real polynomials `p`, `q`. -/
 theorem scalarPolynomialDiffOp_gaussian_mul_eval (p q : MvPolynomial (Fin n) ℝ) :
@@ -321,7 +326,7 @@ theorem scalarPolynomialDiffOp_gaussian_mul_eval (p q : MvPolynomial (Fin n) ℝ
   rw [scalarPolynomialDiffOp, gaussianOperator_eq_sum p, LinearMap.sum_apply, map_sum,
     Finset.mul_sum, Finset.sum_apply]
   refine Finset.sum_congr rfl fun α _ => ?_
-  rw [Pi.smul_apply, smoothScalarMultiPartial_gaussian_mul_eval, LinearMap.smul_apply,
+  rw [Pi.smul_apply, smoothScalarPartialMulti_gaussian_mul_eval, LinearMap.smul_apply,
     MvPolynomial.smul_eval, smul_eq_mul]
   ring
 
@@ -379,7 +384,7 @@ theorem iterate_smoothPartial_gaussian_smul_realize (j : Fin n) (k : ℕ)
   | zero => simp [Module.End.one_eq_id, LinearMap.lTensor_id]
   | succ k ih =>
     rw [Function.iterate_succ_apply', ih, smoothPartial_gaussian_smul_realize, pow_succ',
-      LinearMap.lTensor_mul, Module.End.mul_apply]
+      LinearMap.lTensor_mul, mul_apply_eq_comp]
 
 /-- `∂^α (V Q) = V (∂ − x)^α Q` for a Clifford polynomial `Q`. -/
 theorem smoothPartialMulti_gaussian_smul_realize (α : Fin n →₀ ℕ) (Q : CliffordPolynomial n) :
@@ -393,7 +398,7 @@ theorem smoothPartialMulti_gaussian_smul_realize (α : Fin n →₀ ℕ) (Q : Cl
   | nil => simp [Module.End.one_eq_id, LinearMap.lTensor_id]
   | cons j l ih =>
     rw [List.foldr_cons, ih, iterate_smoothPartial_gaussian_smul_realize, List.map_cons,
-      List.prod_cons, LinearMap.lTensor_mul, Module.End.mul_apply]
+      List.prod_cons, LinearMap.lTensor_mul, mul_apply_eq_comp]
 
 /-- `P ↦ P(∂ − x)` on Clifford polynomials: `(a ⊗ p)(∂ − x) = (a ·) ⊗ p(∂ − x)`, the
 Clifford coefficient multiplying on the left. -/
@@ -525,7 +530,7 @@ theorem cliffordGaussianOperator_lTensor_comm (P : CliffordPolynomial n) (j : Fi
     (Q : CliffordPolynomial n) :
     cliffordGaussianOperator n P ((gaussianPartialEnd n j).lTensor _ Q) =
       (gaussianPartialEnd n j).lTensor _ (cliffordGaussianOperator n P Q) := by
-  rw [lTensor_gaussianPartialEnd_eq, ← Module.End.mul_apply, ← Module.End.mul_apply,
+  rw [lTensor_gaussianPartialEnd_eq, ← mul_apply_eq_comp, ← mul_apply_eq_comp,
     ← cliffordGaussianOperator_mul, ← cliffordGaussianOperator_mul,
     (CliffordPolynomial.commute_ofMvPolynomial _ P).eq]
 
@@ -566,9 +571,9 @@ theorem cliffordGaussianOperator_position_pow (s : ℕ) (Q : CliffordPolynomial 
       (-1 : ℝ) ^ s • cliffordHermite s Q := by
   induction s with
   | zero => rw [pow_zero, cliffordGaussianOperator_one, pow_zero, one_smul, cliffordHermite_zero,
-      Module.End.one_apply]
+      one_apply_eq_self]
   | succ s ih =>
-    rw [pow_succ', cliffordGaussianOperator_mul, Module.End.mul_apply, ih, map_smul,
+    rw [pow_succ', cliffordGaussianOperator_mul, mul_apply_eq_comp, ih, map_smul,
       cliffordGaussianOperator_position, cliffordHermite_succ, pow_succ, mul_neg_one]
     module
 
@@ -594,7 +599,7 @@ theorem iterate_smoothDirac_gaussian_smul_cliffordPolynomialRealize (s : ℕ)
   | zero => simp [cliffordGaussianOperator_one]
   | succ s ih =>
     rw [Function.iterate_succ_apply', ih, smoothDirac_gaussian_smul_realize, pow_succ',
-      cliffordGaussianOperator_mul, Module.End.mul_apply]
+      cliffordGaussianOperator_mul, mul_apply_eq_comp]
 
 /-- Realization of `Q c` for a constant `c`. -/
 theorem cliffordPolynomialRealize_mul_ofClifford (Q : CliffordPolynomial n)
@@ -681,7 +686,7 @@ theorem iterate_cliffordGaussianRightDirac (s : ℕ) (P : CliffordPolynomial n) 
   | zero => rw [Function.iterate_zero, id, pow_zero, mul_one]
   | succ s ih =>
     rw [Function.iterate_succ_apply', ih, cliffordGaussianRightDirac_cliffordGaussianOperator,
-      cliffordGaussianRightDirac_one, ← Module.End.mul_apply, ← cliffordGaussianOperator_mul,
+      cliffordGaussianRightDirac_one, ← mul_apply_eq_comp, ← cliffordGaussianOperator_mul,
       pow_succ, mul_assoc]
 
 /-! ### Directional derivatives -/
@@ -715,7 +720,7 @@ theorem lineDeriv_gaussian_mul_eval (u : EuclideanPoint n) (q : MvPolynomial (Fi
     smoothScalarPartial_gaussian_mul_eval]
   rw [← hu, map_sum, LinearMap.sum_apply, map_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [map_mul (gaussianOperator n), Module.End.mul_apply, gaussianOperator_C, gaussianOperator_X,
+  rw [map_mul (gaussianOperator n), mul_apply_eq_comp, gaussianOperator_C, gaussianOperator_X,
     MvPolynomial.smul_eval]
   ring
 
@@ -730,6 +735,6 @@ theorem iterate_lineDeriv_gaussian_mul_eval (u : EuclideanPoint n) (k : ℕ)
   | succ k ih =>
     rw [Function.iterate_succ_apply', ih]
     funext x
-    rw [lineDeriv_gaussian_mul_eval, pow_succ', map_mul (gaussianOperator n), Module.End.mul_apply]
+    rw [lineDeriv_gaussian_mul_eval, pow_succ', map_mul (gaussianOperator n), mul_apply_eq_comp]
 
 end CliffordAnalysis

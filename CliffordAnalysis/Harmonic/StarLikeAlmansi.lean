@@ -156,7 +156,8 @@ theorem hasFDerivAt_rayIntegral (hΩo : IsOpen Ω) (hΩ : StarConvex ℝ 0 Ω)
   · refine ((by fun_prop : Continuous fun q : EuclideanPoint n × I =>
       2 * (q.2 : ℝ) ^ p).continuousOn).smul ?_
     refine (hdf.comp (by fun_prop : Continuous fun q : EuclideanPoint n × I =>
-      (q.2 : ℝ) ^ 2 • q.1).continuousOn fun q hq => starConvex_sq_smul_mem hΩ hq.1 q.2).clm_comp ?_
+      (q.2 : ℝ) ^ 2 • q.1).continuousOn
+        fun q hq => starConvex_sq_smul_mem hΩ (Set.mem_prod.1 hq).1 q.2).clm_comp ?_
     exact (by fun_prop : Continuous fun q : EuclideanPoint n × I =>
       ((q.2 : ℝ) ^ 2) • ContinuousLinearMap.id ℝ (EuclideanPoint n)).continuousOn
   · intro y hy u

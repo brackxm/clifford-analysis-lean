@@ -277,21 +277,21 @@ theorem blockProjection_blockPosition_firstBlock (ha : 0 < a) (hb : 0 < b) (k : 
 theorem coords_realize_blockDirac_firstBlock (P : CliffordPolynomial (a + b))
     (w : EuclideanPoint (a + b)) :
     𝔈 (cliffordPolynomialRealize (a + b) (blockDirac (firstBlock a b) P) w) =
-      ∑ l : Fin a, coordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
+      ∑ l : Fin a, cliffordCoordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
         (𝔈 (cliffordPolynomialRealize (a + b)
           (polynomialPartialDerivative (Fin.castAdd b l) P) w)) := by
   rw [blockDirac_apply, firstBlock, Finset.sum_map]
   simp only [map_sum, Finset.sum_apply, cliffordPolynomialRealize_clifford_smul, Pi.smul_apply,
-    smul_eq_mul, coordMulLeft_apply, Fin.castAddEmb_apply]
+    smul_eq_mul, cliffordCoordMulLeft_apply, Fin.castAddEmb_apply]
 
 theorem coords_realize_blockPosition_firstBlock (P : CliffordPolynomial (a + b))
     (w : EuclideanPoint (a + b)) :
     𝔈 (cliffordPolynomialRealize (a + b) (blockPosition (firstBlock a b) P) w) =
-      ∑ l : Fin a, w (Fin.castAdd b l) • coordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
+      ∑ l : Fin a, w (Fin.castAdd b l) • cliffordCoordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
         (𝔈 (cliffordPolynomialRealize (a + b) P w)) := by
   rw [blockPosition_apply, firstBlock, Finset.sum_map]
   simp only [map_sum, Finset.sum_apply, cliffordPolynomialRealize_clifford_smul, Pi.smul_apply,
-    smul_eq_mul, coordMulLeft_apply, Fin.castAddEmb_apply,
+    smul_eq_mul, cliffordCoordMulLeft_apply, Fin.castAddEmb_apply,
     cliffordPolynomialRealize_polynomialCoordinateMultiplication, mul_smul_comm, map_smul]
 
 theorem axialXPart_xSpherePoint (ρ : ℝ) (y : EuclideanPoint b) (ω : unitSphere a) :
@@ -391,10 +391,10 @@ theorem smoothBlockDirac_offAxis_mem_xSphereDegreeC (ha : 0 < a) (hb : 0 < b)
       rw [hv, map_smul, smul_eq_mul]
     -- the block Dirac operator
     have hD : 𝔈 (smoothBlockDirac (firstBlock a b) (offAxisGeneralizedTaylorFunction ha hb f k) w) =
-        ∑ l : Fin a, coordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
+        ∑ l : Fin a, cliffordCoordMulLeft (euclideanCliffordGenerator (Fin.castAdd b l))
           (𝔈 (smoothPartial (Fin.castAdd b l) (offAxisGeneralizedTaylorFunction ha hb f k) w)) := by
       simp only [smoothBlockDirac, firstBlock, Finset.sum_map, map_sum, Fin.castAddEmb_apply]
-      exact Finset.sum_congr rfl fun l _ => (coordMulLeft_apply _ _).symm
+      exact Finset.sum_congr rfl fun l _ => (cliffordCoordMulLeft_apply _ _).symm
     rw [hD]
     simp only [hpart, map_sum, map_add, map_smul, hF, ContinuousMap.coe_sum, Finset.sum_apply,
       ContinuousMap.add_apply, ContinuousMap.coe_smul, Pi.smul_apply, xSphereRestrictCoord,

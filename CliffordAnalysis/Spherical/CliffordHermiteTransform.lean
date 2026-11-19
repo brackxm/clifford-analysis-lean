@@ -53,7 +53,7 @@ identities, together with the generalized polynomials `H_{n,k}` and constants `�
 
 [BDeSS03, (5)] takes "`P` a sampling grid in `ℝᵐ`".  Here `P` is any set of points with
 `∑_{p ∈ P} V^σ(x − p)` summable, the sum being the weight; for the lattice `Tℤᵐ` it is
-`hermiteWeightMulti` of `ClassicalAnalysis/HermiteTransformMultiPattern.lean` up to its
+`hermiteWeightMulti` of `ClassicalAnalysis/HermiteTransform/HermiteTransformMultiPattern.lean` up to its
 normalizing constant.
 
 See the reference key in `references.md`.
@@ -144,7 +144,7 @@ theorem cliffordPolynomialRealize_aeval_polynomialPosition (h : Polynomial ℝ)
   | add p q hp hq =>
     rw [map_add, LinearMap.add_apply, map_add, Pi.add_apply, hp, hq, map_add, add_mul]
   | monomial j a =>
-    rw [Polynomial.aeval_monomial, Polynomial.aeval_monomial, Module.End.mul_apply,
+    rw [Polynomial.aeval_monomial, Polynomial.aeval_monomial, mul_apply_eq_comp,
       Module.algebraMap_end_apply, polynomialPositionLinearMap_pow_apply, map_smul,
       Pi.smul_apply, cliffordPolynomialRealize_polynomialPositionPower,
       Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul, smul_mul_assoc]
@@ -564,11 +564,11 @@ theorem cliffordHermiteCoeff_eq_integral_filter (σ : ℝ) (L : EuclideanPoint m
 /-- The profile `h(|y|²)` of `H_{n}` in `ℝ^N` as a polynomial in `y`. -/
 def hermiteRadialProfilePoly (N n : ℕ) : MvPolynomial (Fin m) ℝ :=
   ∑ i ∈ Finset.range (n / 2 + 1),
-    MvPolynomial.C (hermiteCoeff N (n % 2) (n / 2) i) * (-scalarRadiusSquared m) ^ i
+    MvPolynomial.C (hermiteCoeff N (n % 2) (n / 2) i) * (-scalarRadiusSq m) ^ i
 
 /-- The polynomial `h(|y|²)` evaluated. -/
 theorem eval_hermiteRadialProfilePoly (N n : ℕ) (y : EuclideanPoint m) :
     MvPolynomial.eval y (hermiteRadialProfilePoly N n) = hermiteRadialProfile N n (euclideanNormSq y) := by
-  simp [hermiteRadialProfilePoly, hermiteRadialProfile, scalarRadiusSquared, euclideanNormSq]
+  simp [hermiteRadialProfilePoly, hermiteRadialProfile, scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, euclideanNormSq]
 
 end CliffordAnalysis

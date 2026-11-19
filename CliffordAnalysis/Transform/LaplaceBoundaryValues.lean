@@ -134,7 +134,7 @@ theorem integrable_orientationOp_of_integrable (hu : Continuous u) (hui : Integr
   simp only [orientationOp, Finset.smul_sum, smul_smul]
   refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => ?_)
   rw [norm_smul, Real.norm_eq_abs]
-  exact mul_le_of_le_one_left (norm_nonneg _) (abs_inv_euclideanAbs_mul_le_one t j)
+  exact mul_le_of_le_one_left (norm_nonneg _) (abs_inv_euclideanNorm_mul_le_one t j)
 
 /-- `P₊u` is continuous and integrable with `u`. -/
 theorem orientationUpper_continuous_integrable (hu : Continuous u) (hui : Integrable u)
@@ -153,18 +153,18 @@ theorem orientationLower_continuous_integrable (hu : Continuous u) (hui : Integr
 /-- `‖e^{−|t| y} w(t)‖ ≤ ‖w(t)‖` for `y ≥ 0`. -/
 theorem norm_exp_neg_smul_le (w : EuclideanPoint n → EuclideanCliffordCoordinates n) {y : ℝ}
     (hy : 0 ≤ y) (t : EuclideanPoint n) :
-    ‖Real.exp (-(euclideanAbs t * y)) • w t‖ ≤ ‖w t‖ := by
+    ‖Real.exp (-(euclideanNorm t * y)) • w t‖ ≤ ‖w t‖ := by
   rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
   refine mul_le_of_le_one_left (norm_nonneg _) (Real.exp_le_one_iff.2 ?_)
   have := mul_nonneg (Real.sqrt_nonneg (∑ i, t i ^ 2)) hy
-  simp only [euclideanAbs] at this ⊢
+  simp only [euclideanNorm, euclideanNormSq] at this ⊢
   linarith
 
 /-- `e^{−|t| y} u` is integrable for `y ≥ 0`. -/
 theorem integrable_exp_neg_smul (hu : Continuous u) (hui : Integrable u) {y : ℝ} (hy : 0 ≤ y) :
-    Integrable fun t => Real.exp (-(euclideanAbs t * y)) • u t :=
+    Integrable fun t => Real.exp (-(euclideanNorm t * y)) • u t :=
   hui.norm.mono' ((by fun_prop : Continuous fun t : EuclideanPoint n =>
-    Real.exp (-(euclideanAbs t * y))).smul hu).aestronglyMeasurable
+    Real.exp (-(euclideanNorm t * y))).smul hu).aestronglyMeasurable
     (Eventually.of_forall (norm_exp_neg_smul_le u hy))
 
 /-- `L₊u(y, ·) = F(e^{−|t| y} P₊u)` on `y ≥ 0`, for `u` continuous, integrable and vanishing near
@@ -172,7 +172,7 @@ the origin. -/
 theorem cliffordLaplaceUpper_slice_eq (hu : Continuous u) (hui : Integrable u)
     (h0 : (0 : EuclideanPoint n) ∉ tsupport u) {y : ℝ} (hy : 0 ≤ y) :
     (fun x => 𝔈 (cliffordLaplaceUpper u (y, x))) =
-      boundaryFourier (fun t => Real.exp (-(euclideanAbs t * y)) • orientationUpper u t) :=
+      boundaryFourier (fun t => Real.exp (-(euclideanNorm t * y)) • orientationUpper u t) :=
   funext fun x => cliffordLaplaceUpper_eq_boundaryFourier_of_integrable hu h0 (y, x)
     (integrable_exp_neg_smul hu hui hy)
 
@@ -180,9 +180,9 @@ theorem cliffordLaplaceUpper_slice_eq (hu : Continuous u) (hui : Integrable u)
 theorem cliffordLaplaceLower_slice_eq (hu : Continuous u) (hui : Integrable u)
     (h0 : (0 : EuclideanPoint n) ∉ tsupport u) {y : ℝ} (hy : 0 ≤ y) :
     (fun x => 𝔈 (cliffordLaplaceLower u (-y, x))) =
-      -boundaryFourier (fun t => Real.exp (-(euclideanAbs t * y)) • orientationLower u t) := by
+      -boundaryFourier (fun t => Real.exp (-(euclideanNorm t * y)) • orientationLower u t) := by
   funext x
-  have hi : Integrable fun t => Real.exp (euclideanAbs t * (-y, x).1) • u t := by
+  have hi : Integrable fun t => Real.exp (euclideanNorm t * (-y, x).1) • u t := by
     simpa only [mul_neg] using integrable_exp_neg_smul hu hui hy
   have h := cliffordLaplaceLower_eq_neg_boundaryFourier_of_integrable hu h0 (-y, x) hi
   rw [Pi.neg_apply, h]
@@ -192,7 +192,7 @@ theorem cliffordLaplaceLower_slice_eq (hu : Continuous u) (hui : Integrable u)
 integrable and vanishing in `B̄(0, R)`, `‖L₊u(x)‖ ≤ C e^{−R x₀}` on `x₀ ≥ 0`, with
 `C = B ∫ ‖P₊u‖`. -/
 theorem norm_cliffordLaplaceUpper_le (hu : Continuous u) (hui : Integrable u) {R : ℝ}
-    (hR0 : 0 < R) (hR : ∀ t, euclideanAbs t ≤ R → u t = 0) {p : ℝ × EuclideanPoint n}
+    (hR0 : 0 < R) (hR : ∀ t, euclideanNorm t ≤ R → u t = 0) {p : ℝ × EuclideanPoint n}
     (hp : 0 ≤ p.1) :
     ‖𝔈 (cliffordLaplaceUpper u p)‖ ≤
       ‖𝕄‖ * (‖𝔈 1‖ * (‖𝕄‖ * cliffordExpFactorBound n) ^ n) * (∫ t, ‖orientationUpper u t‖) *
@@ -202,7 +202,7 @@ theorem norm_cliffordLaplaceUpper_le (hu : Continuous u) (hui : Integrable u) {R
   have h0 := zero_notMem_tsupport_of_le hR0 hR
   obtain ⟨hc, hi⟩ := orientationUpper_continuous_integrable hu hui h0
   have h : 𝔈 (cliffordLaplaceUpper u (y, x)) = boundaryFourier
-      (fun t => Real.exp (-(euclideanAbs t * y)) • orientationUpper u t) x :=
+      (fun t => Real.exp (-(euclideanNorm t * y)) • orientationUpper u t) x :=
     congrFun (cliffordLaplaceUpper_slice_eq hu hui h0 hp) x
   rw [h]
   refine (norm_boundaryFourier_le (integrable_exp_neg_smul hc hi hp) x).trans ?_
@@ -210,7 +210,7 @@ theorem norm_cliffordLaplaceUpper_le (hu : Continuous u) (hui : Integrable u) {R
   refine mul_le_mul_of_nonneg_left (integral_mono (integrable_exp_neg_smul hc hi hp).norm
     (hi.norm.mul_const _) fun t => ?_) boundaryFourierBound_nonneg
   rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le, mul_comm (Real.exp _)]
-  by_cases ht : euclideanAbs t ≤ R
+  by_cases ht : euclideanNorm t ≤ R
   · rw [orientationUpper_eq_zero_of_le hR ht, norm_zero, zero_mul, zero_mul]
   · refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (norm_nonneg _)
     have := mul_le_mul_of_nonneg_right (not_le.1 ht).le hp
@@ -219,7 +219,7 @@ theorem norm_cliffordLaplaceUpper_le (hu : Continuous u) (hui : Integrable u) {R
 /-- **The estimate of Theorem 31.9 for functions, lower part**: `‖L₋u(x)‖ ≤ C e^{R x₀}` on
 `x₀ ≤ 0`, with `C = B ∫ ‖P₋u‖`. -/
 theorem norm_cliffordLaplaceLower_le (hu : Continuous u) (hui : Integrable u) {R : ℝ}
-    (hR0 : 0 < R) (hR : ∀ t, euclideanAbs t ≤ R → u t = 0) {p : ℝ × EuclideanPoint n}
+    (hR0 : 0 < R) (hR : ∀ t, euclideanNorm t ≤ R → u t = 0) {p : ℝ × EuclideanPoint n}
     (hp : p.1 ≤ 0) :
     ‖𝔈 (cliffordLaplaceLower u p)‖ ≤
       ‖𝕄‖ * (‖𝔈 1‖ * (‖𝕄‖ * cliffordExpFactorBound n) ^ n) * (∫ t, ‖orientationLower u t‖) *
@@ -230,7 +230,7 @@ theorem norm_cliffordLaplaceLower_le (hu : Continuous u) (hui : Integrable u) {R
   obtain ⟨hc, hi⟩ := orientationLower_continuous_integrable hu hui h0
   have hp' : 0 ≤ -y := by linarith
   have h : 𝔈 (cliffordLaplaceLower u (-(-y), x)) = -boundaryFourier
-      (fun t => Real.exp (-(euclideanAbs t * -y)) • orientationLower u t) x :=
+      (fun t => Real.exp (-(euclideanNorm t * -y)) • orientationLower u t) x :=
     congrFun (cliffordLaplaceLower_slice_eq hu hui h0 hp') x
   rw [neg_neg] at h
   rw [h, norm_neg]
@@ -239,7 +239,7 @@ theorem norm_cliffordLaplaceLower_le (hu : Continuous u) (hui : Integrable u) {R
   refine mul_le_mul_of_nonneg_left (integral_mono (integrable_exp_neg_smul hc hi hp').norm
     (hi.norm.mul_const _) fun t => ?_) boundaryFourierBound_nonneg
   rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le, mul_comm (Real.exp _)]
-  by_cases ht : euclideanAbs t ≤ R
+  by_cases ht : euclideanNorm t ≤ R
   · rw [orientationLower_eq_zero_of_le hR ht, norm_zero, zero_mul, zero_mul]
   · refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (norm_nonneg _)
     have := mul_le_mul_of_nonneg_right (not_le.1 ht).le hp'
@@ -310,14 +310,14 @@ theorem tendsto_integral_mul_cliffordLaplace_jump (hu : Continuous u) (hui : Int
   set C := B * (∫ t, ‖orientationUpper u t‖) + B * ∫ t, ‖orientationLower u t‖
   have hslice : ∀ y : ℝ, 0 < y → ∀ x,
       𝔈 (cliffordLaplaceUpper u (y, x)) - 𝔈 (cliffordLaplaceLower u (-y, x)) =
-      boundaryFourier (fun t => Real.exp (-(euclideanAbs t * y)) • orientationUpper u t) x +
-        boundaryFourier (fun t => Real.exp (-(euclideanAbs t * y)) • orientationLower u t) x :=
+      boundaryFourier (fun t => Real.exp (-(euclideanNorm t * y)) • orientationUpper u t) x +
+        boundaryFourier (fun t => Real.exp (-(euclideanNorm t * y)) • orientationLower u t) x :=
     fun y hy x => by
       have h1 : 𝔈 (cliffordLaplaceUpper u (y, x)) = boundaryFourier
-          (fun t => Real.exp (-(euclideanAbs t * y)) • orientationUpper u t) x :=
+          (fun t => Real.exp (-(euclideanNorm t * y)) • orientationUpper u t) x :=
         congrFun (cliffordLaplaceUpper_slice_eq hu hui h0 hy.le) x
       have h2 : 𝔈 (cliffordLaplaceLower u (-y, x)) = -boundaryFourier
-          (fun t => Real.exp (-(euclideanAbs t * y)) • orientationLower u t) x :=
+          (fun t => Real.exp (-(euclideanNorm t * y)) • orientationLower u t) x :=
         congrFun (cliffordLaplaceLower_slice_eq hu hui h0 hy.le) x
       rw [h1, h2, sub_neg_eq_add]
   refine tendsto_integral_filter_of_dominated_convergence (fun x => ‖𝕄‖ * ‖ψ x‖ * C) ?_ ?_
@@ -391,9 +391,9 @@ theorem existsUnique_isRapidlyDecreasing_eq_cliffordLaplace_of_monogenic
     (hf : SmoothCKMonogenicOnNhd f {p | p.1 ≠ 0}) {R : ℝ} (hR0 : 0 < R)
     (hgrowth : ∀ ε, 0 < ε → ε < R → ∀ (A : List (Option (Fin n))) (L : List (Fin n)), ∃ C,
       ∀ p : ℝ × EuclideanPoint n, p.1 ≠ 0 → (L.map fun j => |p.2 j|).prod *
-        ‖ckIterDeriv A (ckCoordinates f) p‖ ≤ C * Real.exp ((ε - R) * |p.1|)) :
+        ‖ckCoordPartialWord A (ckCoordinates f) p‖ ≤ C * Real.exp ((ε - R) * |p.1|)) :
     ∃! u : EuclideanPoint n → EuclideanCliffordCoordinates n, IsRapidlyDecreasing u ∧
-      (∀ t, euclideanAbs t ≤ R → u t = 0) ∧
+      (∀ t, euclideanNorm t ≤ R → u t = 0) ∧
       (∀ p : ℝ × EuclideanPoint n, 0 < p.1 → f p = cliffordLaplaceUpper u p) ∧
       (∀ p : ℝ × EuclideanPoint n, p.1 < 0 → f p = cliffordLaplaceLower u p) := by
   obtain ⟨u, hu, -, -, hu0, -, -, hLu, hLl⟩ :=
@@ -622,8 +622,8 @@ theorem exists_cliffordLaplace_splitting
     {u : EuclideanPoint n → EuclideanCliffordCoordinates n} (hu : ContDiff ℝ ∞ u)
     (huc : HasCompactSupport u) {R ε : ℝ} (hε : 0 < ε) (hεR : ε < R) :
     ∃ u₁ u₂ : EuclideanPoint n → EuclideanCliffordCoordinates n,
-      ContDiff ℝ ∞ u₁ ∧ HasCompactSupport u₁ ∧ (∀ t, euclideanAbs t ≤ R - ε → u₁ t = 0) ∧
-      ContDiff ℝ ∞ u₂ ∧ HasCompactSupport u₂ ∧ (∀ t, R - ε / 2 ≤ euclideanAbs t → u₂ t = 0) ∧
+      ContDiff ℝ ∞ u₁ ∧ HasCompactSupport u₁ ∧ (∀ t, euclideanNorm t ≤ R - ε → u₁ t = 0) ∧
+      ContDiff ℝ ∞ u₂ ∧ HasCompactSupport u₂ ∧ (∀ t, R - ε / 2 ≤ euclideanNorm t → u₂ t = 0) ∧
       u₁ + u₂ = u := by
   obtain ⟨d, hd_def⟩ : ∃ d, d = (R - ε / 2) ^ 2 - (R - ε) ^ 2 := ⟨_, rfl⟩
   have hd : 0 < d := by
@@ -637,7 +637,7 @@ theorem exists_cliffordLaplace_splitting
   refine ⟨a • u, (fun t => 1 - a t) • u, ha.smul hu, huc.smul_left, fun t ht => ?_,
     (contDiff_const.sub ha).smul hu, huc.smul_left, fun t ht => ?_, ?_⟩
   · have h2 : ∑ i, t i ^ 2 ≤ (R - ε) ^ 2 := by
-      rw [← euclideanAbs_sq]
+      rw [← euclideanNormSq.eq_1, ← sq_euclideanNorm]
       exact pow_le_pow_left₀ (Real.sqrt_nonneg _) ht 2
     have h3 : ((∑ i, t i ^ 2) - (R - ε) ^ 2) / d ≤ 0 :=
       div_nonpos_of_nonpos_of_nonneg (by linarith) hd.le
@@ -645,7 +645,7 @@ theorem exists_cliffordLaplace_splitting
     beta_reduce
     rw [Real.smoothTransition.zero_of_nonpos h3, zero_smul]
   · have h2 : (R - ε / 2) ^ 2 ≤ ∑ i, t i ^ 2 := by
-      rw [← euclideanAbs_sq]
+      rw [← euclideanNormSq.eq_1, ← sq_euclideanNorm]
       exact pow_le_pow_left₀ (by linarith) ht 2
     have h3 : 1 ≤ ((∑ i, t i ^ 2) - (R - ε) ^ 2) / d :=
       (one_le_div hd).2 (by rw [hd_def]; linarith)

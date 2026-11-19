@@ -88,7 +88,7 @@ variable {α : ℝ} {k : ℕ} {M : CliffordPolynomial n}
   {GI GO : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
 
 /-- (4.11), lower signs, against `ω Pₖ`, for every real `α > −1`. -/
-theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_gt_neg_one (hn : 2 ≤ n)
+theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg (hn : 2 ≤ n)
     {α : ℝ} (hα : -1 < α) {k : ℕ} {M : CliffordPolynomial n}
     (hM : M ∈ homogeneousMonogenicSubmodule n k) :
     EqOn (planeWaveIntegral n (fun z => z ^ (α : ℂ)) (sphereMulWeight (sphereRestrictCoord n M)))
@@ -98,8 +98,12 @@ theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_gt_n
           innerGeneralizedPower (α - k) k M p)
       (axialDomain n generalizedPowerDomain ∩ {p | p.1 < 0}) := by
   rcases le_or_gt α 0 with h | h
-  · exact eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_neg_one_lt hn hα h hM
-  · exact eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg hn h hM
+  · exact eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_mem_Ioc hn hα h hM
+  · exact eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_pos hn h hM
+
+@[deprecated (since := "2026-11-18")]
+alias eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_gt_neg_one :=
+  eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg
 
 /-- **(4.11) on the upper half space** [DSS92, III.4.3, (4.11), p. 341, upper signs], `n ≥ 2`,
 `α > −1`: with continuations `G_I`, `G_O` of `CK(|x|^{α−k} Pₖ)`, `CK(x |x|^{α−k−1} Pₖ)` to
@@ -118,15 +122,18 @@ theorem eqOn_planeWaveIntegral_cpow_halfSpace_pos (hn : 2 ≤ n) (hα : -1 < α)
       {p | p.1 ∈ Ioi 0 ∧ p.2 ≠ 0} := by
   have hΩ : IsOpen {p : ℝ × EuclideanPoint n | p.1 ∈ Ioi 0 ∧ p.2 ≠ 0} :=
     (isOpen_Ioi.preimage continuous_fst).inter (isOpen_ne_fun continuous_snd continuous_const)
+  have hsub₁ : {q : ℝ × EuclideanPoint n | q.1 ∈ Ioi 0 ∧ q.2 ≠ 0} ⊆ {q | q.1 ≠ 0} :=
+    fun q hq => ne_of_gt hq.1
+  have hsub₂ : {q : ℝ × EuclideanPoint n | q.1 ∈ Ioi 0 ∧ q.2 ≠ 0} ⊆ {q | q.2 ≠ 0} :=
+    fun q hq => hq.2
   refine eqOn_halfSpace_of_eqOn_cone hn isOpen_Ioi isPreconnected_Ioi
-    ((smoothCKMonogenicOnNhd_planeWaveIntegral_cpow _ _).mono fun p hp => ne_of_gt hp.1)
-    (((hGI.mono fun p hp => hp.2).const_smul hΩ _).sub hΩ
-      ((hGO.mono fun p hp => hp.2).const_smul hΩ _))
+    ((smoothCKMonogenicOnNhd_planeWaveIntegral_cpow _ _).mono hsub₁)
+    (((hGI.mono hsub₂).const_smul hΩ _).sub hΩ ((hGO.mono hsub₂).const_smul hΩ _))
     (p₀ := ((1 : ℝ) / 2, Pi.single ⟨0, by omega⟩ 1))
     ⟨mem_generalizedPowerDomain_halfSpace (by omega) _ (by norm_num), show (0 : ℝ) < 1 /
         2 by norm_num⟩
     fun p hp => ?_
-  rw [eqOn_planeWaveIntegral_cpow_generalizedPower_of_gt_neg_one hn hα hM ⟨hp.1, hp.2⟩]
+  rw [eqOn_planeWaveIntegral_cpow_generalizedPower hn hα hM ⟨hp.1, hp.2⟩]
   dsimp only
   rw [hGIe hp.1, hGOe hp.1]
 
@@ -146,15 +153,18 @@ theorem eqOn_planeWaveIntegral_cpow_halfSpace_neg (hn : 2 ≤ n) (hα : -1 < α)
       {p | p.1 ∈ Iio 0 ∧ p.2 ≠ 0} := by
   have hΩ : IsOpen {p : ℝ × EuclideanPoint n | p.1 ∈ Iio 0 ∧ p.2 ≠ 0} :=
     (isOpen_Iio.preimage continuous_fst).inter (isOpen_ne_fun continuous_snd continuous_const)
+  have hsub₁ : {q : ℝ × EuclideanPoint n | q.1 ∈ Iio 0 ∧ q.2 ≠ 0} ⊆ {q | q.1 ≠ 0} :=
+    fun q hq => ne_of_lt hq.1
+  have hsub₂ : {q : ℝ × EuclideanPoint n | q.1 ∈ Iio 0 ∧ q.2 ≠ 0} ⊆ {q | q.2 ≠ 0} :=
+    fun q hq => hq.2
   refine eqOn_halfSpace_of_eqOn_cone hn isOpen_Iio isPreconnected_Iio
-    ((smoothCKMonogenicOnNhd_planeWaveIntegral_cpow _ _).mono fun p hp => ne_of_lt hp.1)
-    (((hGI.mono fun p hp => hp.2).const_smul hΩ _).add hΩ
-      ((hGO.mono fun p hp => hp.2).const_smul hΩ _))
+    ((smoothCKMonogenicOnNhd_planeWaveIntegral_cpow _ _).mono hsub₁)
+    (((hGI.mono hsub₂).const_smul hΩ _).add hΩ ((hGO.mono hsub₂).const_smul hΩ _))
     (p₀ := ((-1 : ℝ) / 2, Pi.single ⟨0, by omega⟩ 1))
     ⟨mem_generalizedPowerDomain_halfSpace (by omega) _ (by norm_num), show (-1 : ℝ) / 2 <
         0 by norm_num⟩
     fun p hp => ?_
-  rw [eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_gt_neg_one hn hα hM ⟨hp.1, hp.2⟩]
+  rw [eqOn_planeWaveIntegral_cpow_generalizedPower_neg hn hα hM ⟨hp.1, hp.2⟩]
   dsimp only
   rw [hGIe hp.1, hGOe hp.1]
 
@@ -174,15 +184,18 @@ theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_halfSpace_pos (hn : 2 ≤ n)
       {p | p.1 ∈ Ioi 0 ∧ p.2 ≠ 0} := by
   have hΩ : IsOpen {p : ℝ × EuclideanPoint n | p.1 ∈ Ioi 0 ∧ p.2 ≠ 0} :=
     (isOpen_Ioi.preimage continuous_fst).inter (isOpen_ne_fun continuous_snd continuous_const)
+  have hsub₁ : {q : ℝ × EuclideanPoint n | q.1 ∈ Ioi 0 ∧ q.2 ≠ 0} ⊆ {q | q.1 ≠ 0} :=
+    fun q hq => ne_of_gt hq.1
+  have hsub₂ : {q : ℝ × EuclideanPoint n | q.1 ∈ Ioi 0 ∧ q.2 ≠ 0} ⊆ {q | q.2 ≠ 0} :=
+    fun q hq => hq.2
   refine eqOn_halfSpace_of_eqOn_cone hn isOpen_Ioi isPreconnected_Ioi
-    ((smoothCKMonogenicOnNhd_planeWaveIntegral_cpow _ _).mono fun p hp => ne_of_gt hp.1)
-    (((hGO.mono fun p hp => hp.2).const_smul hΩ _).add hΩ
-      ((hGI.mono fun p hp => hp.2).const_smul hΩ _))
+    ((smoothCKMonogenicOnNhd_planeWaveIntegral_cpow _ _).mono hsub₁)
+    (((hGO.mono hsub₂).const_smul hΩ _).add hΩ ((hGI.mono hsub₂).const_smul hΩ _))
     (p₀ := ((1 : ℝ) / 2, Pi.single ⟨0, by omega⟩ 1))
     ⟨mem_generalizedPowerDomain_halfSpace (by omega) _ (by norm_num), show (0 : ℝ) < 1 /
         2 by norm_num⟩
     fun p hp => ?_
-  rw [eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_gt_neg_one hn hα hM
+  rw [eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower hn hα hM
       ⟨hp.1, hp.2⟩]
   dsimp only
   rw [hGIe hp.1, hGOe hp.1]
@@ -203,15 +216,18 @@ theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_halfSpace_neg (hn : 2 ≤ n)
       {p | p.1 ∈ Iio 0 ∧ p.2 ≠ 0} := by
   have hΩ : IsOpen {p : ℝ × EuclideanPoint n | p.1 ∈ Iio 0 ∧ p.2 ≠ 0} :=
     (isOpen_Iio.preimage continuous_fst).inter (isOpen_ne_fun continuous_snd continuous_const)
+  have hsub₁ : {q : ℝ × EuclideanPoint n | q.1 ∈ Iio 0 ∧ q.2 ≠ 0} ⊆ {q | q.1 ≠ 0} :=
+    fun q hq => ne_of_lt hq.1
+  have hsub₂ : {q : ℝ × EuclideanPoint n | q.1 ∈ Iio 0 ∧ q.2 ≠ 0} ⊆ {q | q.2 ≠ 0} :=
+    fun q hq => hq.2
   refine eqOn_halfSpace_of_eqOn_cone hn isOpen_Iio isPreconnected_Iio
-    ((smoothCKMonogenicOnNhd_planeWaveIntegral_cpow _ _).mono fun p hp => ne_of_lt hp.1)
-    (((hGO.mono fun p hp => hp.2).const_smul hΩ _).sub hΩ
-      ((hGI.mono fun p hp => hp.2).const_smul hΩ _))
+    ((smoothCKMonogenicOnNhd_planeWaveIntegral_cpow _ _).mono hsub₁)
+    (((hGO.mono hsub₂).const_smul hΩ _).sub hΩ ((hGI.mono hsub₂).const_smul hΩ _))
     (p₀ := ((-1 : ℝ) / 2, Pi.single ⟨0, by omega⟩ 1))
     ⟨mem_generalizedPowerDomain_halfSpace (by omega) _ (by norm_num), show (-1 : ℝ) / 2 <
         0 by norm_num⟩
     fun p hp => ?_
-  rw [eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_gt_neg_one hn hα hM
+  rw [eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg hn hα hM
     ⟨hp.1, hp.2⟩]
   dsimp only
   rw [hGIe hp.1, hGOe hp.1]

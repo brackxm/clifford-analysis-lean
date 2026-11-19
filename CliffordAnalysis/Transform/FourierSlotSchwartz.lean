@@ -114,7 +114,7 @@ theorem IsRapidlyDecreasing.one_add_sq_mul_norm_le {w : 𝔽} (hw : IsRapidlyDec
     (1 + t j ^ 2) * ‖w t‖ ≤ monomialSeminormSum (slotWeightPairs j) w := by
   have h1 := hw.le_monomialSeminorm [] [] t
   have h2 := hw.le_monomialSeminorm [] [j, j] t
-  have h0 : CliffordAnalysis.iterLineDeriv [] w = w := rfl
+  have h0 : CliffordAnalysis.coordPartialWord [] w = w := rfl
   rw [h0] at h1 h2
   simp only [List.map_nil, List.prod_nil, one_mul, List.map_cons, List.prod_cons,
     mul_one] at h1 h2
@@ -171,12 +171,12 @@ theorem norm_slotFourier_le {v : 𝔽} (hv : Continuous v) {j : Fin n} {B : ℝ}
 /-- `r ↦ v(x₁, …, r, …, xₙ)` has the derivative `∂ⱼ v`. -/
 theorem hasDerivAt_update_line {v : 𝔽} (hv : ContDiff ℝ ∞ v) (j : Fin n) (x : EuclideanPoint n)
     (r : ℝ) : HasDerivAt (fun r => v (Function.update x j r))
-      (iterLineDeriv [j] v (Function.update x j r)) r := by
+      (coordPartialWord [j] v (Function.update x j r)) r := by
   have hd := (hv.differentiable (by simp)) (Function.update x j r)
   have h := hd.hasFDerivAt.comp_hasDerivAt r (hasDerivAt_update x j r)
-  have he : iterLineDeriv [j] v (Function.update x j r) =
+  have he : coordPartialWord [j] v (Function.update x j r) =
       fderiv ℝ v (Function.update x j r) (Pi.single j 1) := by
-    rw [iterLineDeriv_cons]
+    rw [coordPartialWord_cons]
     exact hd.lineDeriv_eq_fderiv
   rw [he]
   exact h
@@ -189,11 +189,11 @@ theorem coord_smul_slotFourier {i j : Fin n} (hij : i ≠ j) (v : 𝔽) (x : Euc
   simp only [slotFourier, Function.update_of_ne hij, map_smul, integral_smul]
 
 /-- **`Fⱼ(∂ⱼ v) = −xⱼ eⱼ Fⱼ v`** [BDS82, 30.7 (i), p. 247, in one variable], by parts. -/
-theorem slotFourier_iterLineDeriv_self (j : Fin n) {v : 𝔽} (hv : IsRapidlyDecreasing v)
+theorem slotFourier_coordPartialWord_self (j : Fin n) {v : 𝔽} (hv : IsRapidlyDecreasing v)
     (x : EuclideanPoint n) :
-    slotFourier j (iterLineDeriv [j] v) x = -(x j • 𝕄 (𝔈 (𝔢 j)) (slotFourier j v x)) := by
+    slotFourier j (coordPartialWord [j] v) x = -(x j • 𝕄 (𝔈 (𝔢 j)) (slotFourier j v x)) := by
   set a := x j
-  have hv' := hv.iterLineDeriv [j]
+  have hv' := hv.coordPartialWord [j]
   have hB := hv.one_add_sq_mul_norm_le j
   have hB' := hv'.one_add_sq_mul_norm_le j
   have hu : ∀ r : ℝ, HasDerivAt (fun r : ℝ => 𝔈 (expFactor (r * a) j))
@@ -221,22 +221,25 @@ theorem slotFourier_iterLineDeriv_self (j : Fin n) {v : 𝔽} (hv : IsRapidlyDec
   unfold slotFourier
   rw [h]
 
+@[deprecated (since := "2026-11-18")]
+alias slotFourier_iterLineDeriv_self := slotFourier_coordPartialWord_self
+
 /-- **`xⱼ Fⱼ v = eⱼ Fⱼ(∂ⱼ v)`**. -/
 theorem coord_smul_slotFourier_self (j : Fin n) {v : 𝔽} (hv : IsRapidlyDecreasing v)
     (x : EuclideanPoint n) :
-    x j • slotFourier j v x = 𝕄 (𝔈 (𝔢 j)) (slotFourier j (iterLineDeriv [j] v) x) := by
-  rw [slotFourier_iterLineDeriv_self j hv x, map_neg, map_smul, cliffordCoordMul_ι_ι, smul_neg,
+    x j • slotFourier j v x = 𝕄 (𝔈 (𝔢 j)) (slotFourier j (coordPartialWord [j] v) x) := by
+  rw [slotFourier_coordPartialWord_self j hv x, map_neg, map_smul, cliffordCoordMul_ι_ι, smul_neg,
     neg_neg]
 
 /-! ## The derivatives of `Fⱼ w` -/
 
 /-- `Tᵢ w = tⱼ w` for `i = j` and `Tᵢ w = ∂ᵢ w` for `i ≠ j`, so that `∂ᵢ Fⱼ w = cᵢ Fⱼ(Tᵢ w)`. -/
 def slotDerivOp (j i : Fin n) (w : 𝔽) : 𝔽 :=
-  if i = j then fun t => t j • w t else iterLineDeriv [i] w
+  if i = j then fun t => t j • w t else coordPartialWord [i] w
 
 /-- `Mᵢ w = ∂ⱼ w` for `i = j` and `Mᵢ w = tᵢ w` for `i ≠ j`, so that `xᵢ Fⱼ w = cᵢ Fⱼ(Mᵢ w)`. -/
 def slotMulOp (j i : Fin n) (w : 𝔽) : 𝔽 :=
-  if i = j then iterLineDeriv [j] w else fun t => t i • w t
+  if i = j then coordPartialWord [j] w else fun t => t i • w t
 
 /-- `cᵢ = eⱼ` for `i = j` and `cᵢ = 1` for `i ≠ j`. -/
 def slotCoeff (j i : Fin n) : EuclideanCliffordCoordinates n :=
@@ -247,15 +250,15 @@ theorem isSeminormBounded_slotDerivOp (j i : Fin n) : IsSeminormBounded (slotDer
   · rw [show slotDerivOp j i = fun (w : 𝔽) t => t j • w t from
       funext fun w => by simp [slotDerivOp, h]]
     exact isSeminormBounded_coord_smul j
-  · rw [show slotDerivOp j i = iterLineDeriv [i] from
+  · rw [show slotDerivOp j i = coordPartialWord [i] from
       funext fun w => by simp [slotDerivOp, h]]
-    exact isSeminormBounded_iterLineDeriv [i]
+    exact isSeminormBounded_coordPartialWord [i]
 
 theorem isSeminormBounded_slotMulOp (j i : Fin n) : IsSeminormBounded (slotMulOp j i) := by
   by_cases h : i = j
-  · rw [show slotMulOp j i = iterLineDeriv [j] from
+  · rw [show slotMulOp j i = coordPartialWord [j] from
       funext fun w => by simp [slotMulOp, h]]
-    exact isSeminormBounded_iterLineDeriv [j]
+    exact isSeminormBounded_coordPartialWord [j]
   · rw [show slotMulOp j i = fun (w : 𝔽) t => t i • w t from
       funext fun w => by simp [slotMulOp, h]]
     exact isSeminormBounded_coord_smul i
@@ -341,8 +344,8 @@ theorem hasFDerivAt_slotFourier_integrand (j : Fin n) {w : 𝔽} (hw : ContDiff 
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_smul, map_smul]
   congr 1
-  have hdi : fderiv ℝ w z (standardBasisVector i) = iterLineDeriv [i] w z := by
-    rw [iterLineDeriv_cons]
+  have hdi : fderiv ℝ w z (standardBasisVector i) = coordPartialWord [i] w z := by
+    rw [coordPartialWord_cons]
     exact hd.lineDeriv_eq_fderiv.symm
   have hP := slotUpdateCLM_standardBasisVector j i
   by_cases hij : i = j
@@ -457,22 +460,25 @@ theorem contDiff_slotFourier_infty (j : Fin n) {w : 𝔽} (hw : IsRapidlyDecreas
 
 /-- **The iterated derivatives of `Fⱼ w`**: `∂^α Fⱼ w = c Fⱼ(T w)` for a Clifford number `c` and
 an operator `T` bounded for the seminorms, both depending only on `α`. -/
-theorem exists_iterLineDeriv_slotFourier_eq (j : Fin n) : ∀ A : List (Fin n),
+theorem exists_coordPartialWord_slotFourier_eq (j : Fin n) : ∀ A : List (Fin n),
     ∃ (c : EuclideanCliffordCoordinates n) (T : 𝔽 → 𝔽), IsSeminormBounded T ∧
       ∀ w, IsRapidlyDecreasing w →
-        iterLineDeriv A (slotFourier j w) = fun x => 𝕄 c (slotFourier j (T w) x)
+        coordPartialWord A (slotFourier j w) = fun x => 𝕄 c (slotFourier j (T w) x)
   | [] => ⟨𝔈 1, fun w => w, isSeminormBounded_id, fun w _ => by
       funext x
       rw [cliffordCoordMul_one_left]
       rfl⟩
   | i :: A => by
-    obtain ⟨c, T, hT, hA⟩ := exists_iterLineDeriv_slotFourier_eq j A
+    obtain ⟨c, T, hT, hA⟩ := exists_coordPartialWord_slotFourier_eq j A
     refine ⟨𝕄 c (slotCoeff j i), fun w => slotDerivOp j i (T w),
       (isSeminormBounded_slotDerivOp j i).comp hT, fun w hw => funext fun x => ?_⟩
     have h := HasLineDerivAt.clm_apply_left (𝕄 c)
       (hasLineDerivAt_slotFourier j i (hT.1 w hw) x)
-    show lineDeriv ℝ (iterLineDeriv A (slotFourier j w)) x (standardBasisVector i) = _
+    show lineDeriv ℝ (coordPartialWord A (slotFourier j w)) x (standardBasisVector i) = _
     rw [hA w hw, h.lineDeriv, ← cliffordMulCoord_assoc]
+
+@[deprecated (since := "2026-11-18")]
+alias exists_iterLineDeriv_slotFourier_eq := exists_coordPartialWord_slotFourier_eq
 
 /-- **The monomial multiples of `Fⱼ w`**: `x^β Fⱼ w = c Fⱼ(T w)` for a Clifford number `c` and an
 operator `T` bounded for the seminorms, both depending only on `β`. -/
@@ -491,9 +497,9 @@ theorem exists_monomial_smul_slotFourier_eq (j : Fin n) : ∀ L : List (Fin n),
 
 theorem exists_bound_slotFourier (j : Fin n) (A L : List (Fin n)) :
     ∃ (C : ℝ) (T : 𝔽 → 𝔽), 0 ≤ C ∧ IsSeminormBounded T ∧ ∀ w, IsRapidlyDecreasing w → ∀ x,
-      (L.map fun i => |x i|).prod * ‖iterLineDeriv A (slotFourier j w) x‖ ≤
+      (L.map fun i => |x i|).prod * ‖coordPartialWord A (slotFourier j w) x‖ ≤
         C * monomialSeminormSum (slotWeightPairs j) (T w) := by
-  obtain ⟨c, T, hT, hA⟩ := exists_iterLineDeriv_slotFourier_eq j A
+  obtain ⟨c, T, hT, hA⟩ := exists_coordPartialWord_slotFourier_eq j A
   obtain ⟨c', T', hT', hL⟩ := exists_monomial_smul_slotFourier_eq j L
   refine ⟨‖𝕄 c‖ * ‖𝕄 c'‖ * (‖𝕄‖ * cliffordExpFactorBound n * Real.pi),
     fun w => T' (T w), ?_, hT'.comp hT, fun w hw x => ?_⟩

@@ -6,9 +6,9 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.Gaussian.GaussianSchwartz
-public import ClassicalAnalysis.TemperateKernelIntegral
+public import ClassicalAnalysis.DistributionTheory.TemperateKernelIntegral
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
-public import ClassicalAnalysis.SolidHarmonic
+public import ClassicalAnalysis.PotentialTheory.SolidHarmonic
 
 /-!
 # Gaussian moments of harmonic homogeneous functions
@@ -108,7 +108,7 @@ theorem sum_fderiv_fderiv_lineDeriv_eq_zero {E : Type*} [NormedAddCommGroup E] [
 /-- **A harmonic homogeneous function of degree `k`** on `ℝᵐ`: of temperate growth (hence `C^∞`),
 `P(t x) = tᵏ P(x)` for every real `t`, and `∑ⱼ ∂ⱼ∂ⱼ P = 0`.  It is vector-valued (the
 Clifford–Hermite functions use it with Clifford values); a real solid harmonic
-(`IsSolidHarmonic`, `ClassicalAnalysis/SolidHarmonic.lean`) is one
+(`IsSolidHarmonic`, `ClassicalAnalysis/PotentialTheory/SolidHarmonic.lean`) is one
 (`IsSolidHarmonic.isHarmonicHomogeneous`). -/
 structure IsHarmonicHomogeneous (k : ℕ) (P : EuclideanSpace ℝ (Fin m) → V) : Prop where
   /-- `P` has temperate growth. -/

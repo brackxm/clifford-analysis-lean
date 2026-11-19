@@ -100,7 +100,8 @@ theorem integral_norm_le_of_lp_two (f : Lp V 2 μ) :
     (by norm_num) hm
   have h2 : eLpNorm f 2 μ ≠ ⊤ := (Lp.eLpNorm_lt_top f).ne
   have hu : μ univ ≠ ⊤ := measure_ne_top μ univ
-  rw [integral_norm_eq_lintegral_enorm hm, ← eLpNorm_one_eq_lintegral_enorm hm, Lp.norm_def]
+  rw [MeasureTheory.integral_norm_eq_lintegral_eNorm hm,
+      ← MeasureTheory.eLpNorm_one_eq_lintegral_eNorm hm, Lp.norm_def]
   have h3 : (1 / (1 : ℝ≥0∞).toReal - 1 / (2 : ℝ≥0∞).toReal) = (1 / 2 : ℝ) := by norm_num
   rw [h3] at h
   calc (eLpNorm f 1 μ).toReal ≤ (eLpNorm f 2 μ * μ univ ^ (1 / 2 : ℝ)).toReal :=

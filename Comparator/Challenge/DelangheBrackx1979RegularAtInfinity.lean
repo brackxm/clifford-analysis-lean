@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.CKRegularAtInfinityLimit
+public import CliffordAnalysis.FunctionTheory.CK.CKRegularAtInfinityLimit
 
 /-!
 # The comparator challenge: [DB79]

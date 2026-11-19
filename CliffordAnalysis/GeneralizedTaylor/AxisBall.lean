@@ -180,7 +180,8 @@ theorem tendstoLocallyUniformlyOn_sum_generalizedTaylorFunctionAt :
   obtain ⟨hf', hD'⟩ := monogenic_comp_add hf hD c
   have h := (tendstoLocallyUniformlyOn_sum_generalizedTaylorFunction ha hb
     (isOpen_preimage_add hΩ c) hf' hD' (ball_zero_subset_preimage_add hB)).comp
-    (fun v => v - (euclideanSpaceEquiv (a + b)).symm c) (fun v hv => by
+    (fun v => v - (euclideanSpaceEquiv (a + b)).symm c)
+    (fun v (hv : v ∈ ball ((euclideanSpaceEquiv (a + b)).symm c) R) => by
       rwa [mem_ball_zero_iff, ← dist_eq_norm]) (continuous_sub_right _).continuousOn
   refine (h.congr fun N v _ => ?_).congr_right fun v _ => ?_
   · simp only [Function.comp_apply, cliffordCoordinatesL2_generalizedTaylorFunctionAt]
@@ -346,7 +347,7 @@ theorem taylorPolynomial_mem_of_mem_axis {c : EuclideanPoint (a + b)}
       (homogeneousCliffordSubmodule (a + b) m).restrictScalars ℝ from fun G hG => hG.1)
   have hclosed : IsClosed ((generalizedTaylorPolynomialSpace a b k m).map L :
       Set (EuclideanSpace ℝ (Fin (a + b)) → EuclideanCliffordCoordinates (a + b))) :=
-    Submodule.closed_of_finiteDimensional _
+    Submodule.isClosed_of_finiteDimensional _
   have hA : ∀ N, L (∑ d ∈ Finset.range N, cliffordHomogeneousComponent m
       (polynomialTranslate c (taylorPolynomial g 0 d))) ∈
         (generalizedTaylorPolynomialSpace a b k m).map L := fun N =>

@@ -6,14 +6,14 @@ Authors: Michael Brackx
 module
 
 public import Mathlib.GroupTheory.Perm.DomMulAct
-public import CliffordAnalysis.Polyaxial.Block.BlockFueterMultisetBasis
+public import CliffordAnalysis.Polyaxial.Block.NBlockFueterMultisetBasis
 
 /-!
 # The coefficients of the `N`-block Fueter basis over the multisets
 
 [DSS92, II.3.3, Theorem 3.3.1 (ii), p. 245]: in the decomposition
 `P_{(k)}(x) = ∑_{(α)} V_{(α)}(x) a_{(α)}` over the tuples of combinations, the coefficient is the
-mixed derivative at the origin divided by `α! = ∏ⱼ α_j!`. `Polyaxial/Block/BlockFueterMultisetBasis.lean`
+mixed derivative at the origin divided by `α! = ∏ⱼ α_j!`. `Polyaxial/Block/NBlockFueterMultisetBasis.lean`
 leaves the coefficient `c_{(α)}(F)` as `(∏ⱼ k_j!)⁻¹` times the sum of the mixed derivatives over
 the tuples of words of `(α)`; this file shows that these derivatives coincide and reduces
 `c_{(α)}(F)` to one of them.
@@ -27,7 +27,7 @@ the tuples of words of `(α)`; this file shows that these derivatives coincide a
 * `polyBlockTaylorCoeff_eq_smul_polyFueterSymCoeff`,
   `polyBlockTaylorCoeff_eq_of_polySymOfWord_eq` — for `F` an inner separately spherical
   monogenic, the mixed derivative `a_{(s)}(F)` depends only on the tuple of multisets of `(s)`; by
-  the uniqueness of `Polyaxial/Block/BlockFueterExpansion.lean` (`eq_polyBlockTaylorCoeff_of_eq_sum`)
+  the uniqueness of `Polyaxial/Block/NBlockFueterExpansion.lean` (`eq_polyBlockTaylorCoeff_of_eq_sum`)
   applied to a family constant on the fibres.
 * `polyFueterSymCoeff_eq` — `c_{(α)}(F) = (1/α!) ∂^{(α)} F(0)`, `α! = ∏ⱼ α_j!`.
 * `eq_sum_polyFueterSymProduct_polyBlockTaylorCoeff` — **Theorem 3.3.1 (ii) with the source's

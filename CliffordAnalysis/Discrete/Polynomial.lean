@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Discrete.Dirac
-public import ClassicalAnalysis.AlgebraValuedPolynomial
+public import ClassicalAnalysis.Grid.AlgebraValuedPolynomial
 
 /-!
 # Discrete monogenic polynomials
@@ -33,7 +33,7 @@ operator `∂ = ∑ⱼ eⱼ⁺Δⱼ⁺ + eⱼ⁻Δⱼ⁻`, compared with the Dir
   `Qₖ + Lₖ₋₁`, and uniquely a sum of inner spherical discrete monogenics of degrees `k, …, 0`**.
 
 The key fact is that `∂ₓx` is a bijection of the homogeneous polynomials of each degree
-(`ClassicalAnalysis/AlgebraValuedPolynomial.lean`), while `∂ − ∂ₓ` lowers degrees by two.
+(`ClassicalAnalysis/Grid/AlgebraValuedPolynomial.lean`), while `∂ − ∂ₓ` lowers degrees by two.
 
 See the reference key in `references.md`.
 -/

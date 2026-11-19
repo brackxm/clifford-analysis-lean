@@ -175,7 +175,7 @@ theorem pderiv_mvEuler {n : ℕ} (i : Fin n) (p : MvPolynomial (Fin n) ℝ) :
     · simp
   · refine Finset.sum_congr rfl fun j _ => ?_
     have := LinearMap.congr_fun (pderivEnd_commute n i j).eq p
-    simp only [Module.End.mul_apply, pderivEnd_apply] at this
+    simp only [mul_apply_eq_comp, pderivEnd_apply] at this
     rw [this]
 
 /-! ### The Euler operator on `R_{p,q}`-valued polynomials -/
@@ -196,7 +196,7 @@ theorem pseudoEuler_tmul (a : CliffordAlgebra (pseudoQuadraticForm β))
 theorem pseudoDirac_tmul (a : CliffordAlgebra (pseudoQuadraticForm β))
     (p : MvPolynomial (Fin n) ℝ) :
     pseudoDirac β (a ⊗ₜ p) = ∑ i, (pseudoBasisInv β i * a) ⊗ₜ pderiv i p := by
-  simp [pseudoDirac, LinearMap.sum_apply, Module.End.mul_apply]
+  simp [pseudoDirac, LinearMap.sum_apply]
 
 /-- `x (a ⊗ p) = ∑ eⱼ a ⊗ xⱼ p`. -/
 theorem pseudoPosition_mul_tmul (a : CliffordAlgebra (pseudoQuadraticForm β))
@@ -521,13 +521,13 @@ theorem exists_pseudoMonogenic_step (hβ : ∀ i, β i ≠ 0) (hn : 0 < n) {k : 
   | htmul a p hp =>
       obtain ⟨q, h, hq, hh, hker, rfl⟩ : ∃ q h,
           pseudoPosition β * (a ⊗ₜ q) ∈ pseudoHomogeneous β k ∧ h.IsHomogeneous (k + 1) ∧
-            pseudoLaplacian β h = 0 ∧ p = pseudoRadiusSquared β * q + h := by
+            pseudoLaplacian β h = 0 ∧ p = pseudoRadiusSq β * q + h := by
         rcases k with _ | j
         · exact ⟨0, p, by simp, hp, pseudoLaplacian_eq_zero_of_lt hβ hp (by norm_num),
             by simp⟩
         · obtain ⟨q, h, hq, hh, hker, heq⟩ := exists_pseudoHarmonic_step hβ hn hp
           exact ⟨q, h, pseudoPosition_mul_mem (tmul_mem_pseudoHomogeneous a hq), hh, hker, heq⟩
-      have hsplit : a ⊗ₜ (pseudoRadiusSquared β * q + h) =
+      have hsplit : a ⊗ₜ (pseudoRadiusSq β * q + h) =
           pseudoPosition β * (pseudoPosition β * (a ⊗ₜ q)) + a ⊗ₜ h := by
         rw [← mul_assoc, pseudoPosition_mul_self, Algebra.TensorProduct.tmul_mul_tmul, one_mul,
           TensorProduct.tmul_add]
@@ -539,7 +539,7 @@ theorem exists_pseudoMonogenic_step (hβ : ∀ i, β i ≠ 0) (hn : 0 < n) {k : 
         Submodule.smul_mem _ _ (pseudoDirac_mem_pseudoHomogeneous
           (tmul_mem_pseudoHomogeneous a hh))
       have hDm' : pseudoDirac β m' = 0 := by
-        rw [hm', map_smul, ← Module.End.mul_apply, pseudoDirac_mul_self hβ,
+        rw [hm', map_smul, ← mul_apply_eq_comp, pseudoDirac_mul_self hβ,
           LinearMap.lTensor_tmul, hker, TensorProduct.tmul_zero, smul_zero]
       have hxm' : pseudoDirac β (pseudoPosition β * m') = ((n : ℝ) + 2 * k) • m' := by
         have := pseudoDirac_pseudoPosition_mul_add hβ m'
@@ -668,24 +668,24 @@ real polynomial `f` exactly one `g = r̃² g'` has `Δ̃ g = f`.  The pseudo-Euc
 procedure `IL` (`existsUnique_polynomialLaplacian_eq`). -/
 theorem existsUnique_pseudoLaplacian_eq (hβ : ∀ i, β i ≠ 0) (hn : 0 < n)
     (f : MvPolynomial (Fin n) ℝ) :
-    ∃! g, (∃ g', g = pseudoRadiusSquared β * g') ∧ pseudoLaplacian β g = f := by
+    ∃! g, (∃ g', g = pseudoRadiusSq β * g') ∧ pseudoLaplacian β g = f := by
   have hc : ∀ i, pseudoScaling β i ≠ 0 := pseudoScaling_ne_zero hβ
   have hinj := diagonalScaling_injective hc
   obtain ⟨H, hH⟩ := fischerOperator_surjective (signedForm_ne_zero hβ hn)
     (diagonalScaling (pseudoScaling β) f)
   obtain ⟨G, K, hK, rfl⟩ := exists_fischer_decomposition_all (signedForm_isHomogeneous β)
     (signedForm_ne_zero hβ hn) H
-  have hT : ∀ g', diagonalScaling (pseudoScaling β) (pseudoRadiusSquared β * g') =
+  have hT : ∀ g', diagonalScaling (pseudoScaling β) (pseudoRadiusSq β * g') =
       signedForm β * diagonalScaling (pseudoScaling β) g' := fun g' => by
-    rw [map_mul, diagonalScaling_pseudoRadiusSquared]
-  have hG : pseudoLaplacian β (pseudoRadiusSquared β *
+    rw [map_mul, diagonalScaling_pseudoRadiusSq]
+  have hG : pseudoLaplacian β (pseudoRadiusSq β *
       diagonalScaling (fun i => (pseudoScaling β i)⁻¹) G) = f := by
     refine hinj ?_
     rw [← fischerOperator_signedForm hβ, hT, diagonalScaling_inv_comp hc, ← hH, map_add, hK,
       add_zero]
   refine ⟨_, ⟨⟨_, rfl⟩, hG⟩, ?_⟩
   rintro g ⟨⟨g', rfl⟩, hg⟩
-  have hdiff : pseudoLaplacian β (pseudoRadiusSquared β *
+  have hdiff : pseudoLaplacian β (pseudoRadiusSq β *
       (g' - diagonalScaling (fun i => (pseudoScaling β i)⁻¹) G)) = 0 := by
     rw [mul_sub, map_sub, hg, hG, sub_self]
   have h0 := (pseudoLaplacian_eq_zero_iff hβ _).mp hdiff
@@ -703,7 +703,7 @@ theorem pseudoDirac_surjective (hβ : ∀ i, β i ≠ 0) (hn : 0 < n) :
   intro f
   obtain ⟨w, hw⟩ := LinearMap.lTensor_surjective (CliffordAlgebra (pseudoQuadraticForm β))
     (pseudoLaplacian_surjective hβ hn) f
-  exact ⟨pseudoDirac β w, by rw [← Module.End.mul_apply, pseudoDirac_mul_self hβ, hw]⟩
+  exact ⟨pseudoDirac β w, by rw [← mul_apply_eq_comp, pseudoDirac_mul_self hβ, hw]⟩
 
 /-- `D̃ (x q) = 0` forces `x q = 0`: two pseudo-monogenic expansions of `x q`. -/
 theorem pseudoPosition_mul_eq_zero_of_pseudoDirac_eq_zero (hβ : ∀ i, β i ≠ 0) (hn : 0 < n)
@@ -775,7 +775,7 @@ theorem pseudoDirac_pow_succ_pseudoPosition_pow_mul (hβ : ∀ i, β i ≠ 0) (s
   induction s generalizing m with
   | zero => simpa using hm
   | succ s ih =>
-      rw [pow_succ, Module.End.mul_apply, pseudoDirac_pseudoPosition_pow_succ_mul hβ s hm]
+      rw [pow_succ, mul_apply_eq_comp, pseudoDirac_pseudoPosition_pow_succ_mul hβ s hm]
       exact ih (pseudoDirac_smul_add_smul_pseudoEuler hm)
 
 /-- `D̃ˡ (xˢ m) = 0` for `D̃ m = 0` and `s < l`. -/
@@ -783,7 +783,7 @@ theorem pseudoDirac_pow_pseudoPosition_pow_mul_of_lt (hβ : ∀ i, β i ≠ 0) {
     (hsl : s < l) {m : PseudoCliffordPolynomial β} (hm : pseudoDirac β m = 0) :
     (pseudoDirac β ^ l) (pseudoPosition β ^ s * m) = 0 := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt hsl
-  rw [show s + d + 1 = d + (s + 1) by omega, pow_add, Module.End.mul_apply,
+  rw [show s + d + 1 = d + (s + 1) by omega, pow_add, mul_apply_eq_comp,
     pseudoDirac_pow_succ_pseudoPosition_pow_mul hβ s hm, map_zero]
 
 /-- `D̃ˡ w = 0` forces `w = ∑_{s<l} xˢ pₛ` with `D̃ pₛ = 0`, `n ≥ 1`: by induction on `l`, solving
@@ -794,11 +794,11 @@ theorem mem_pseudoMonogenicExpansions_of_pseudoDirac_pow (hβ : ∀ i, β i ≠ 
   classical
   induction l generalizing w with
   | zero =>
-      rw [pow_zero, Module.End.one_apply] at hw
+      rw [pow_zero, one_apply_eq_self] at hw
       rw [hw]
       exact Submodule.zero_mem _
   | succ l ih =>
-      rw [pow_succ, Module.End.mul_apply] at hw
+      rw [pow_succ, mul_apply_eq_comp] at hw
       obtain ⟨q, hq, hDw⟩ := ih hw
       have hr : ∀ s, ∃ r, pseudoDirac β r = 0 ∧ pseudoDiracPowerCoeff n s • r +
           pseudoDiracPowerEulerCoeff s • pseudoEuler β r = q s := by
@@ -1001,14 +1001,17 @@ theorem mem_pseudoHomogeneous_of_pseudoDirac_eq (hβ : ∀ i, β i ≠ 0) (hn : 
 end Clifford
 
 /-- `E (r̃² p) = r̃² (2 p + E p)`. -/
-theorem mvEuler_pseudoRadiusSquared_mul {n : ℕ} (β : Fin n → ℝ) (p : MvPolynomial (Fin n) ℝ) :
-    mvEuler n (pseudoRadiusSquared β * p) = pseudoRadiusSquared β * ((2 : ℝ) • p + mvEuler n p) := by
-  simp only [pseudoRadiusSquared, Finset.sum_mul, map_sum]
+theorem mvEuler_pseudoRadiusSq_mul {n : ℕ} (β : Fin n → ℝ) (p : MvPolynomial (Fin n) ℝ) :
+    mvEuler n (pseudoRadiusSq β * p) = pseudoRadiusSq β * ((2 : ℝ) • p + mvEuler n p) := by
+  simp only [pseudoRadiusSq, Finset.sum_mul, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   have h : C (β i) * X i ^ 2 * p = (β i) • (X i * (X i * p)) := by
     rw [MvPolynomial.smul_eq_C_mul]; ring
   rw [h, map_smul, mvEuler_X_mul, mvEuler_X_mul, MvPolynomial.smul_eq_C_mul, two_smul]
   ring
+
+@[deprecated (since := "2026-11-18")]
+alias mvEuler_pseudoRadiusSquared_mul := mvEuler_pseudoRadiusSq_mul
 
 /-- `Δ̃ E p = E Δ̃ p + 2 Δ̃ p`. -/
 theorem pseudoLaplacian_mvEuler {n : ℕ} (β : Fin n → ℝ) (p : MvPolynomial (Fin n) ℝ) :
@@ -1022,10 +1025,10 @@ theorem pseudoLaplacian_mvEuler {n : ℕ} (β : Fin n → ℝ) (p : MvPolynomial
 degree `m`, the unique `g = r̃² g'` with `Δ̃ g = f` is homogeneous of degree `m + 2`. -/
 theorem isHomogeneous_of_pseudoLaplacian_eq {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0) (hn : 0 < n)
     {m : ℕ} {f : MvPolynomial (Fin n) ℝ} (hf : f.IsHomogeneous m) {g g' : MvPolynomial (Fin n) ℝ}
-    (hg : g = pseudoRadiusSquared β * g') (hD : pseudoLaplacian β g = f) : g.IsHomogeneous (m + 2) := by
+    (hg : g = pseudoRadiusSq β * g') (hD : pseudoLaplacian β g = f) : g.IsHomogeneous (m + 2) := by
   set g₂ := mvEuler n g - ((m + 2 : ℕ) : ℝ) • g with hg₂
-  have hform : g₂ = pseudoRadiusSquared β * (mvEuler n g' - (m : ℝ) • g') := by
-    rw [hg₂, hg, mvEuler_pseudoRadiusSquared_mul, mul_sub, mul_add]
+  have hform : g₂ = pseudoRadiusSq β * (mvEuler n g' - (m : ℝ) • g') := by
+    rw [hg₂, hg, mvEuler_pseudoRadiusSq_mul, mul_sub, mul_add]
     simp only [mul_smul_comm]
     push_cast
     module

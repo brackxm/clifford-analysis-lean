@@ -18,7 +18,7 @@ degrees `qₐ ≥ 1`, the principal value `Pv Ω(ω)/r^m` extends to a tempered 
 Fourier transform is the function `σ(ξ/|ξ|)`, `σ = ∑ₐ i^{−qₐ}π^{m/2}Γ(qₐ/2)/Γ((m + qₐ)/2) wₐ`
 (`HasPrincipalValueFourier`, `hasPrincipalValueFourier_sum`): Horváth's formula
 (`hasPrincipalValueFourier_harmonic`), with `K = ∑ₐ Γ(qₐ/2)/π^{qₐ/2} T*_{−m−qₐ,wₐ}` built on the
-entire family of `ClassicalAnalysis/SolidHarmonicFourier.lean`:
+entire family of `ClassicalAnalysis/Fourier/SolidHarmonicFourier.lean`:
 
 * `solidHarmonicTStar_neg_testSchwartz` — `T*_{−m−q,w} = π^{q/2}/Γ(q/2) ⟨Fp r₊^{−1}, M_w[φ]⟩` on test
   functions, the removable point of the finite part, its residue `φ(0)∫_{S^{m−1}} w` vanishing

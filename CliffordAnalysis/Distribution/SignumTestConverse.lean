@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.PolarTestFunction
+public import ClassicalAnalysis.DistributionTheory.PolarTestFunction
 public import CliffordAnalysis.Distribution.Signum
 
 /-!
@@ -22,7 +22,7 @@ Helgason: a smooth `φ(r, ω)` on `ℝ × ℝ^m` whose support is bounded in `r`
 ## The argument
 
 Through the isometry `ℝ^m ≅ EuclideanSpace ℝ (Fin m)` this is
-`exists_contDiff_hasCompactSupport_smul_eq` (`ClassicalAnalysis/PolarTestFunction.lean`), with
+`exists_contDiff_hasCompactSupport_smul_eq` (`ClassicalAnalysis/DistributionTheory/PolarTestFunction.lean`), with
 `Qₙ(v) = Pₙ(v)`, smooth (`ClassicalAnalysis.contDiff_eval_mvPolynomial`) and homogeneous
 (`mvPolynomial_eval_smul_of_isHomogeneous`).
 
@@ -40,13 +40,6 @@ namespace CliffordAnalysis
 open ClassicalAnalysis
 
 variable {m : ℕ}
-
-/-- A real polynomial is a smooth function: `ClassicalAnalysis.contDiff_eval_mvPolynomial` on
-`ℝ^m`. -/
-@[deprecated "use `ClassicalAnalysis.contDiff_eval_mvPolynomial`" (since := "2026-11-13")]
-theorem contDiff_eval_mvPolynomial' (P : MvPolynomial (Fin m) ℝ) :
-    ContDiff ℝ ∞ fun x : EuclideanPoint m => MvPolynomial.eval x P :=
-  ClassicalAnalysis.contDiff_eval_mvPolynomial P
 
 /-- **[Bra19, Lemma 1], the direction from `V` to `D(ℝ^m)`** (after Helgason): `ψ(r, ω)` smooth on
 `ℝ × ℝ^m`, vanishing for large `|r|` on the Euclidean unit sphere, even, with `∂_rⁿψ(0, ω)` a

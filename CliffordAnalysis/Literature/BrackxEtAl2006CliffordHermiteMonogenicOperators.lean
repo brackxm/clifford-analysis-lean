@@ -31,8 +31,8 @@ The paper's results the library proves, each stated as the paper states it and p
 declaration of the library.  The setting: `ℝᵐ` is `EuclideanSpace ℝ (Fin m)`, `ℂ_m` the coordinate
 space `CliffordCoordVec m` of `ℂ ⊗ ℝ_{0,m}`; the operators `∂`, `x`, `eⱼ`, `xⱼ`, `∂ⱼ`, `E`, `Γ`,
 `O₁ = ½(∂ − x)(∂ + x)`, `O₂ = ½(∂ + x)(∂ − x)` act on the `ℂ_m`-valued Schwartz functions as the
-Dirac–Weyl system `schwartzDiracWeyl m` (`ClassicalAnalysis/DiracWeylAlgebra.lean`,
-`ClassicalAnalysis/DiracWeylLadder.lean`), with `½(∂² − x²) = halfOsc`, `τⱼ = tau j`,
+Dirac–Weyl system `schwartzDiracWeyl m` (`ClassicalAnalysis/DiracWeyl/DiracWeylAlgebra.lean`,
+`ClassicalAnalysis/DiracWeyl/DiracWeylLadder.lean`), with `½(∂² − x²) = halfOsc`, `τⱼ = tau j`,
 `δⱼ = delta j`.  `φ_{s,P}(x) = exp(−|x|²/2) H_{s,m,k}(√2x) P(√2x)` is `cliffordHermiteFunction m s P`
 for `P ∈ M⁺_ℓ(k)` (`homogeneousMonogenicSubmodule m k`), `C_{s,m,k}` is
 `positionPowerDiracConstant m k s` (as an integer, `chConst m k s`); `𝓜_{s,k}` is
@@ -203,7 +203,7 @@ of Clifford polynomials: the Clifford polynomials are the internal direct sum of
 `H_{s,m,k} M⁺_ℓ(k)`, `(s, k) ∈ ℕ²`, `m ≥ 1`. -/
 theorem section_3_polynomial_basis (hm : 0 < m) :
     DirectSum.IsInternal (cliffordHermitePolyPiece m) :=
-  cliffordHermitePolyPiece_isInternal hm
+  isInternal_cliffordHermitePolyPiece hm
 
 /-- **[BDeSS06b, §3], p. 10**: every Clifford differential operator with polynomial coefficients
 transforms an element of `𝓜` into an element of `𝓜`, `m ≥ 1`. -/

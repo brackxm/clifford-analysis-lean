@@ -578,7 +578,7 @@ def scalarOrthogonalActionHom (n : ℕ) :
     rw [scalarOrthogonalAction_apply, inv_one, orthogonalMatrix_one, scalarLinearSubst_idMatrix]
     rfl
   map_mul' A B := LinearMap.ext fun p => by
-    rw [Module.End.mul_apply, scalarOrthogonalAction_apply, scalarOrthogonalAction_apply,
+    rw [mul_apply_eq_comp, scalarOrthogonalAction_apply, scalarOrthogonalAction_apply,
       scalarOrthogonalAction_apply, scalarLinearSubst_comp, mul_inv_rev, orthogonalMatrix_mul]
 
 /-- **`O(n)` acts on each space of homogeneous harmonic polynomials.** -/
@@ -620,7 +620,7 @@ def orthogonalActionHom (n : ℕ) :
     rw [orthogonalAction_apply, inv_one, orthogonalMatrix_one, cliffordLinearSubst_idMatrix]
     rfl
   map_mul' A B := LinearMap.ext fun f => by
-    rw [Module.End.mul_apply, orthogonalAction_apply, orthogonalAction_apply,
+    rw [mul_apply_eq_comp, orthogonalAction_apply, orthogonalAction_apply,
       orthogonalAction_apply, cliffordLinearSubst_comp, mul_inv_rev, orthogonalMatrix_mul]
 
 /-- **`O(n)` acts on each space of Clifford-valued homogeneous harmonic polynomials.** -/

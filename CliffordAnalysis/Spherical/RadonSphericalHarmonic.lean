@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.FunkHeckeContinuous
-public import ClassicalAnalysis.HyperplaneRadon
+public import ClassicalAnalysis.Fourier.HyperplaneRadon
 public import CliffordAnalysis.Scalar.HeckeFourier
 
 /-!
