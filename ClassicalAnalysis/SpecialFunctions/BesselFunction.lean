@@ -28,7 +28,8 @@ the profile `Φ_μ = Γ(μ + 1) Λ_μ` of `ClassicalAnalysis/SpecialFunctions/Be
   `besselProfile_half_eq_besselJ`, `besselProfile_three_halves_eq_besselJ`,
   `besselProfile_five_halves_eq_besselJ` — the half-integer orders `−1/2, 1/2, 3/2, 5/2`.
 * `hasDerivAt_besselJ`, `besselJ_sub_recurrence` — `J_ν′ = J_{ν−1} − (ν/z) J_ν` and
-  `J_{ν−1} − (2ν/z) J_ν = −J_{ν+1}`; `besselJ_half`, `besselJ_neg_half` —
+  `J_{ν−1} − (2ν/z) J_ν = −J_{ν+1}`; `hasDerivAt_besselJ_succ` — `J_ν′ = −J_{ν+1} + (ν/z) J_ν` for
+  `ν > −1` [BDeSS09, p. 6]; `besselJ_eq_rpow_mul_tsum_I` — the series with `(iz/2)^{2ℓ}` [BDeSS09, (3)]; `besselJ_half`, `besselJ_neg_half` —
   `J_{1/2}(z) = (πz/2)^{−1/2} sin z`, `J_{−1/2}(z) = (πz/2)^{−1/2} cos z`.
 
 See the reference key in `references.md`.
@@ -151,5 +152,38 @@ theorem besselJ_neg_half {z : ℝ} (hz : 0 < z) :
   have hp : 0 < √(π / 2) := Real.sqrt_pos.2 (by positivity)
   rw [pi_mul_div_two_rpow_neg_half hz, ← hc, h, div_mul_eq_mul_div, eq_div_iff hp.ne']
   linear_combination -(√(π / 2) * besselJ (-1 / 2) z) * ha
+
+/-- **`J_ν′ = −J_{ν+1} + (ν/z) J_ν`** for `ν > −1`, `z > 0`. -/
+theorem hasDerivAt_besselJ_succ {ν z : ℝ} (hν : -1 < ν) (hz : 0 < z) :
+    HasDerivAt (besselJ ν) (-besselJ (ν + 1) z + ν / z * besselJ ν z) z := by
+  have h1 := ((hasDerivAt_id z).div_const 2).rpow_const (p := ν) (Or.inl (by simp [hz.ne']))
+  have h2 := (hasDerivAt_normalizedBessel hν (z ^ 2)).comp z (hasDerivAt_pow 2 z)
+  have hw : (z / 2) ^ ν = (z / 2) ^ (ν - 1) * (z / 2) := by
+    rw [← Real.rpow_add_one (by positivity), sub_add_cancel]
+  have hd : HasDerivAt (besselJ ν) _ z := (h1.mul h2).congr_of_eventuallyEq (by
+    filter_upwards [Ioi_mem_nhds hz] with y hy
+    rw [besselJ_eq_rpow_mul_normalizedBessel ν hy]; rfl)
+  refine hd.congr_deriv ?_
+  simp only [id, Function.comp_apply, Nat.cast_ofNat, show (2 : ℕ) - 1 = 1 from rfl, pow_one]
+  rw [besselJ_eq_rpow_mul_normalizedBessel _ hz, besselJ_eq_rpow_mul_normalizedBessel _ hz,
+    Real.rpow_add_one (by positivity), hw]
+  field_simp
+  ring
+
+/-- **(3)**: `J_ν(z) = (z/2)^ν ∑_ℓ (iz/2)^{2ℓ}/(ℓ! Γ(ν + ℓ + 1))` for `z > 0`. -/
+theorem besselJ_eq_rpow_mul_tsum_I {ν z : ℝ} (hz : 0 < z) :
+    (besselJ ν z : ℂ) = (((z / 2) ^ ν : ℝ) : ℂ) *
+      ∑' l : ℕ, (Complex.I * z / 2) ^ (2 * l) / ((l.factorial : ℂ) * (Gamma (ν + l + 1) : ℂ)) := by
+  rw [besselJ_eq_rpow_mul_tsum hz, Complex.ofReal_mul, Complex.ofReal_tsum]
+  congr 1
+  refine tsum_congr fun l => ?_
+  rw [pow_mul (Complex.I * z / 2), show (Complex.I * z / 2) ^ 2 = -((z : ℂ) / 2) ^ 2 by
+    rw [mul_div_assoc, mul_pow, Complex.I_sq]; ring, neg_pow]
+  push_cast
+  rw [show (l : ℝ) + ν + 1 = ν + l + 1 by ring]
+  ring_nf
+  rw [show ((-1 : ℂ) / 4) ^ l = (-1) ^ l * (1 / 2) ^ (l * 2) by
+    rw [mul_comm l 2, pow_mul, ← mul_pow]; norm_num]
+  ring
 
 end ClassicalAnalysis

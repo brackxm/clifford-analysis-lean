@@ -155,6 +155,51 @@ theorem integrable_weight_mul_schwartz {w : V → ℂ} (hw : AEStronglyMeasurabl
   rw [norm_mul, ← mul_assoc]
   exact mul_le_mul_of_nonneg_right (hb x) (norm_nonneg _)
 
+/-- **A function bounded by a sum of powers `∑ Cᵢ|x|^{σᵢ}`, `σᵢ > −d`, times a Schwartz function
+is integrable.** -/
+theorem integrable_mul_schwartz_of_norm_le_sum {f : V → ℂ} (hf : AEStronglyMeasurable f)
+    (ψ : 𝓢(V, ℂ)) {ι : Type*} (s : Finset ι) (C σ : ι → ℝ)
+    (hσ : ∀ i ∈ s, -(Module.finrank ℝ V : ℝ) < σ i)
+    (hb : ∀ᵐ x, ‖f x‖ ≤ ∑ i ∈ s, C i * ‖x‖ ^ σ i) :
+    Integrable fun x => f x * ψ x := by
+  have hi : Integrable fun x => ∑ i ∈ s, C i * (‖x‖ ^ σ i * ‖ψ x‖) :=
+    integrable_finsetSum _ fun i hi => (integrable_norm_rpow_mul_schwartz ψ (hσ i hi)).const_mul _
+  refine hi.mono' (hf.mul ψ.continuous.aestronglyMeasurable) ?_
+  filter_upwards [hb] with x hx
+  rw [norm_mul]
+  calc ‖f x‖ * ‖ψ x‖ ≤ (∑ i ∈ s, C i * ‖x‖ ^ σ i) * ‖ψ x‖ :=
+        mul_le_mul_of_nonneg_right hx (norm_nonneg _)
+    _ = _ := by rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun i _ => by ring
+
+/-- **Dominated convergence against Schwartz functions** with a bound by powers of `|x|`:
+`|F_t(x)| ≤ ∑ Cᵢ|x|^{σᵢ}`, `σᵢ > −d`, for `0 < t ≤ 1`, `x ≠ 0`, and `F_t → f` off the origin. -/
+theorem tendsto_integral_of_le_sum_rpow [Nontrivial V] {F : ℝ → V → ℝ} {f : V → ℝ}
+    (ψ : 𝓢(V, ℂ)) (hF : ∀ t, Measurable (F t)) {ι : Type*} (s : Finset ι) (C σ : ι → ℝ)
+    (hC : ∀ i ∈ s, 0 ≤ C i) (hσ : ∀ i ∈ s, -(Module.finrank ℝ V : ℝ) < σ i)
+    (hb : ∀ t ∈ Ioc (0 : ℝ) 1, ∀ x : V, x ≠ 0 → |F t x| ≤ ∑ i ∈ s, C i * ‖x‖ ^ σ i)
+    (hlim : ∀ x : V, x ≠ 0 → Tendsto (fun t => F t x) (𝓝[>] 0) (𝓝 (f x))) :
+    Tendsto (fun t => ∫ x, (F t x : ℂ) * ψ x) (𝓝[>] 0) (𝓝 (∫ x, (f x : ℂ) * ψ x)) := by
+  have hae : ∀ᵐ x : V, x ≠ 0 := Measure.ae_ne volume 0
+  have hpos : ∀ x : V, 0 ≤ ∑ i ∈ s, C i * ‖x‖ ^ σ i := fun x =>
+    Finset.sum_nonneg fun i hi => mul_nonneg (hC i hi) (by positivity)
+  refine tendsto_integral_filter_of_dominated_convergence
+    (fun x => ‖((∑ i ∈ s, C i * ‖x‖ ^ σ i : ℝ) : ℂ) * ψ x‖) ?_ ?_ ?_ ?_
+  · exact Eventually.of_forall fun t => (Complex.measurable_ofReal.comp
+      (hF t)).aestronglyMeasurable.mul ψ.continuous.aestronglyMeasurable
+  · filter_upwards [Ioc_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)] with t ht
+    filter_upwards [hae] with x hx
+    rw [norm_mul, norm_mul, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs,
+      Real.norm_eq_abs, abs_of_nonneg (hpos x)]
+    gcongr
+    exact hb t ht x hx
+  · refine Integrable.norm (integrable_mul_schwartz_of_norm_le_sum ?_ ψ s C σ hσ
+      (Eventually.of_forall fun x => ?_))
+    · exact (Complex.measurable_ofReal.comp (Finset.measurable_sum _ fun i _ =>
+        (measurable_norm.pow_const _).const_mul _)).aestronglyMeasurable
+    · rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (hpos x)]
+  · filter_upwards [hae] with x hx
+    exact ((Complex.continuous_ofReal.tendsto _).comp (hlim x hx)).mul_const _
+
 /-- **The weighted integral as a tempered functional**: `φ ↦ ∫ w φ` for `|w(x)| ≤ C|x|^σ`,
 `σ > −d`, continuous on the Schwartz space. -/
 def weightCLM {w : V → ℂ} (hw : AEStronglyMeasurable w) {σ C : ℝ}

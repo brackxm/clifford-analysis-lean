@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -18,8 +18,15 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
   coordinates, and the continuous extension of a function continuous on `[−1, 1]`.
 * `hasSum_pow_div_factorial_exp` — `∑ⱼ xʲ/j! = eˣ`; `starConvex_ball_zero` — a ball about `0` is
   star-shaped about `0`.
+* `hasSum_smul_tsum_fiber` — regrouping an absolutely convergent series by a degree.
+* `eq_of_hasDerivAt_of_tendsto_filter` — two functions on `(0, ∞)` with the same derivative and
+  the same limit along a filter living in `(0, ∞)` (such as `𝓝[>] 0` or `atTop`) are equal.
 * `tendsto_mul_left_nhdsGT_zero`, `finrank_pos_real`, `tendsto_add_const_nhdsNE`,
   `two_cpow_ne_zero`, `pi_cpow_ne_zero` — small facts used across the Fourier modules.
+* `exp_pi_mul_I_intCast`, `hasDerivAt_cexp_pi_mul_I` — `e^{iπn} = (−1)ⁿ` and its relatives;
+  `tendsto_mul_of_hasDerivAt_of_eq_zero` — a simple zero cancels a simple pole;
+  `ne_of_intCast_ne`, `ne_neg_natCast_sub_two_mul` and their relatives — complex numbers off the
+  exceptional sequences `−m − 2l`, `−m − 2l − 1` of the normalized distributions.
 
 Clifford-free; stated so that they can be offered to mathlib as they stand.
 -/
@@ -106,5 +113,212 @@ theorem two_cpow_ne_zero (a : ℂ) : (2 : ℂ) ^ a ≠ 0 :=
 
 theorem pi_cpow_ne_zero (a : ℂ) : (Real.pi : ℂ) ^ a ≠ 0 :=
   Complex.cpow_ne_zero_iff.2 (Or.inl (by exact_mod_cast Real.pi_ne_zero))
+
+/-- `|ln x| ≤ 2x^{−1/2} + x` for `x ≥ 0`. -/
+theorem abs_log_le_two_mul_rpow_add (x : ℝ) (hx : 0 ≤ x) :
+    |Real.log x| ≤ 2 * x ^ (-(1 / 2 : ℝ)) + x := by
+  rcases hx.eq_or_lt with rfl | hx
+  · simp
+  rcases le_or_gt x 1 with h1 | h1
+  · have h := Real.abs_log_mul_self_rpow_lt x (1 / 2) hx h1 (by norm_num)
+    rw [abs_mul, abs_of_pos (Real.rpow_pos_of_pos hx _)] at h
+    have hp : 0 < x ^ (1 / 2 : ℝ) := Real.rpow_pos_of_pos hx _
+    rw [Real.rpow_neg hx.le]
+    have : |Real.log x| < 2 * (x ^ (1 / 2 : ℝ))⁻¹ := by
+      rw [← div_eq_mul_inv, lt_div_iff₀ hp]
+      norm_num at h
+      linarith
+    linarith
+  · have h0 : 0 ≤ Real.log x := Real.log_nonneg h1.le
+    have h2 : Real.log x ≤ x - 1 := Real.log_le_sub_one_of_pos hx
+    rw [abs_of_nonneg h0]
+    have : 0 ≤ 2 * x ^ (-(1 / 2 : ℝ)) := by positivity
+    linarith
+
+/-! ## Regrouping an absolutely convergent series -/
+
+/-- **Regrouping by a degree**: an absolutely summable family `w(deg i) gᵢ`, whose fibres
+`∑_{deg i = b} gᵢ` converge absolutely, sums to `∑_b w(b) ∑_{deg i = b} gᵢ`, again absolutely. -/
+theorem hasSum_smul_tsum_fiber {ι β E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [CompleteSpace E] (deg : ι → β) (g : ι → E) (w : β → ℝ)
+    (hfib : ∀ b, Summable fun i : {i // deg i = b} => ‖g i‖)
+    (hs : Summable fun i => ‖w (deg i) • g i‖) :
+    HasSum (fun b => w b • ∑' i : {i // deg i = b}, g i) (∑' i, w (deg i) • g i) ∧
+      Summable fun b => ‖w b • ∑' i : {i // deg i = b}, g i‖ := by
+  have hsum : Summable fun i => w (deg i) • g i := hs.of_norm
+  have hterm : ∀ b (c : {i // deg i = b}), w (deg c.1) • g c.1 = w b • g c.1 := fun b c => by
+    rw [c.2]
+  have hfibsum : ∀ b, HasSum (fun c : {i // deg i = b} =>
+      (fun i => w (deg i) • g i) (Equiv.sigmaFiberEquiv deg ⟨b, c⟩))
+      (w b • ∑' i : {i // deg i = b}, g i) := fun b => by
+    simp only [Equiv.sigmaFiberEquiv_apply, hterm]
+    exact ((hfib b).of_norm.hasSum).const_smul (w b)
+  have hs' : Summable fun q : Σ b, {i // deg i = b} =>
+      ‖(fun i => w (deg i) • g i) (Equiv.sigmaFiberEquiv deg q)‖ :=
+    (Equiv.sigmaFiberEquiv deg).summable_iff.2 hs
+  refine ⟨((Equiv.sigmaFiberEquiv deg).hasSum_iff.2 hsum.hasSum).sigma hfibsum, ?_⟩
+  refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun b => ?_)
+    ((summable_sigma_of_nonneg fun _ => norm_nonneg _).1 hs').2
+  rw [← (hfibsum b).tsum_eq]
+  exact norm_tsum_le_tsum_norm ((summable_sigma_of_nonneg fun _ => norm_nonneg _).1 hs' |>.1 b)
+
+/-! ## Uniqueness of a primitive with a prescribed limit -/
+
+open Filter Topology Set in
+/-- **Two primitives with the same limit agree**: two functions with the same derivative on
+`(0, ∞)` and the same limit along a filter `l ≠ ⊥` living in `(0, ∞)` (`𝓝[>] 0`, `atTop`) are equal
+on `(0, ∞)`. -/
+theorem eq_of_hasDerivAt_of_tendsto_filter {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {l : Filter ℝ} [l.NeBot] (hl : ∀ᶠ s in l, 0 < s) {f g f' : ℝ → F} {c : F}
+    (hf : ∀ t, 0 < t → HasDerivAt f (f' t) t) (hg : ∀ t, 0 < t → HasDerivAt g (f' t) t)
+    (hfl : Tendsto f l (𝓝 c)) (hgl : Tendsto g l (𝓝 c)) {t : ℝ} (ht : 0 < t) : f t = g t := by
+  have hd : ∀ s ∈ Ioi (0 : ℝ), HasDerivAt (fun s => f s - g s) 0 s := fun s hs => by
+    have h := (hf s hs).sub (hg s hs)
+    rwa [sub_self] at h
+  have hc : ∀ s ∈ Ioi (0 : ℝ), f s - g s = f t - g t := fun s hs =>
+    isOpen_Ioi.is_const_of_deriv_eq_zero isPreconnected_Ioi
+      (fun s hs => (hd s hs).differentiableAt.differentiableWithinAt)
+      (fun s hs => (hd s hs).deriv) hs ht
+  have hlim : Tendsto (fun s => f s - g s) l (𝓝 (f t - g t)) :=
+    tendsto_const_nhds.congr' (hl.mono fun s hs => (hc s hs).symm)
+  have h0 := tendsto_nhds_unique hlim (by simpa using hfl.sub hgl)
+  exact sub_eq_zero.1 h0
+
+/-! ## Signs: `(−1)^{−n}`, `(−1)^{n±1}`, `(−1)ⁿ(−1)ⁿ` for `n ∈ ℤ` in a division ring -/
+
+section Signs
+
+variable {α : Type*} [DivisionRing α]
+
+/-- `(−1)^{−n} = (−1)ⁿ`. -/
+theorem neg_one_zpow_neg (n : ℤ) : (-1 : α) ^ (-n) = (-1) ^ n := by
+  rw [zpow_neg, ← inv_zpow, inv_neg_one]
+
+/-- `(−1)^{n+1} = −(−1)ⁿ`. -/
+theorem neg_one_zpow_add_one (n : ℤ) : (-1 : α) ^ (n + 1) = -(-1) ^ n := by
+  rw [zpow_add_one₀ (neg_ne_zero.2 one_ne_zero), mul_neg_one]
+
+/-- `(−1)^{n−1} = −(−1)ⁿ`. -/
+theorem neg_one_zpow_sub_one (n : ℤ) : (-1 : α) ^ (n - 1) = -(-1) ^ n := by
+  rw [zpow_sub_one₀ (neg_ne_zero.2 one_ne_zero), inv_neg_one, mul_neg_one]
+
+/-- `(−1)ⁿ(−1)ⁿ = 1`. -/
+theorem neg_one_zpow_mul_self (n : ℤ) : (-1 : α) ^ n * (-1) ^ n = 1 := by
+  rcases Int.even_or_odd n with h | h
+  · rw [h.neg_one_zpow, mul_one]
+  · rw [h.neg_one_zpow, mul_neg_one, neg_neg]
+
+end Signs
+
+section ComplexFacts
+
+open Filter Topology
+
+/-! ## Complex exponentials and a removable pole -/
+
+/-- `exp(iπn) = (−1)ⁿ` for `n ∈ ℤ`. -/
+theorem exp_pi_mul_I_intCast (n : ℤ) :
+    Complex.exp (Real.pi * Complex.I * n) = (-1) ^ n := by
+  rw [mul_comm, Complex.exp_int_mul, Complex.exp_pi_mul_I]
+
+/-- `exp(iπ(λ − 1)) = −exp(iπλ)`. -/
+theorem exp_pi_mul_I_sub_one (s : ℂ) :
+    Complex.exp (Real.pi * Complex.I * (s - 1)) = -Complex.exp (Real.pi * Complex.I * s) := by
+  rw [mul_sub, mul_one, Complex.exp_sub, Complex.exp_pi_mul_I, div_neg, div_one]
+
+theorem exp_pi_mul_I_of_odd {n : ℤ} (hn : Odd n) {s : ℂ} (hs : s = n) :
+    Complex.exp (Real.pi * Complex.I * s) = -1 := by
+  rw [hs, exp_pi_mul_I_intCast, hn.neg_one_zpow]
+
+theorem exp_pi_mul_I_of_even {n : ℤ} (hn : Even n) {s : ℂ} (hs : s = n) :
+    Complex.exp (Real.pi * Complex.I * s) = 1 := by
+  rw [hs, exp_pi_mul_I_intCast, hn.neg_one_zpow]
+
+theorem hasDerivAt_cexp_pi_mul_I (z : ℂ) :
+    HasDerivAt (fun s : ℂ => Complex.exp (Real.pi * Complex.I * s))
+      (Complex.exp (Real.pi * Complex.I * z) * (Real.pi * Complex.I)) z := by
+  simpa using ((hasDerivAt_id z).const_mul ((Real.pi : ℂ) * Complex.I)).cexp
+
+/-- A simple zero cancels a simple pole: if `c(z₀) = 0`, `c'(z₀) = c'` and `(z − z₀)F(z) → R` as
+`z → z₀`, then `c(z)F(z) → c'R`. -/
+theorem tendsto_mul_of_hasDerivAt_of_eq_zero {c F : ℂ → ℂ} {z₀ c' R : ℂ}
+    (hc : HasDerivAt c c' z₀) (h0 : c z₀ = 0)
+    (hF : Tendsto (fun z => (z - z₀) * F z) (𝓝[≠] z₀) (𝓝 R)) :
+    Tendsto (fun z => c z * F z) (𝓝[≠] z₀) (𝓝 (c' * R)) := by
+  refine ((hasDerivAt_iff_tendsto_slope.1 hc).mul hF).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with z hz
+  have hz' : z - z₀ ≠ 0 := sub_ne_zero.2 hz
+  rw [slope_def_field, h0, sub_zero]
+  field_simp
+
+/-! ## Exceptional values: complex numbers off the sequences `−m − 2l`, `−m − 2l − 1` -/
+
+/-- Two complex numbers that are the casts of distinct integers are distinct. -/
+theorem ne_of_intCast_ne {a b : ℤ} (h : a ≠ b) {x y : ℂ} (hx : (a : ℂ) = x)
+    (hy : (b : ℂ) = y) : x ≠ y := by
+  rintro rfl
+  exact h (Int.cast_injective (hx.trans hy.symm))
+
+theorem natCast_ne_two_mul_add_one_neg {m : ℕ} (l : ℕ) : -(m : ℂ) ≠ 2 * l + 1 := fun h => by
+  have := congrArg Complex.re h
+  simp at this
+  linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m), (Nat.cast_nonneg l : (0 : ℝ) ≤ l)]
+
+theorem zero_ne_neg_sub {m : ℕ} (hm : 0 < m) (l : ℕ) : (0 : ℂ) ≠ -(m : ℂ) - 2 * l := fun h => by
+  have := congrArg Complex.re h
+  simp at this
+  have : (0 : ℝ) < m := by exact_mod_cast hm
+  linarith [(Nat.cast_nonneg l : (0 : ℝ) ≤ l)]
+
+/-- `s ≠ −m − 2l` for `Re s > −m`. -/
+theorem ne_neg_natCast_sub_two_mul {m : ℕ} {s : ℂ} (h : -(m : ℝ) < s.re) (l : ℕ) :
+    s ≠ -(m : ℂ) - 2 * l := fun e => by
+  have := congrArg Complex.re e
+  simp at this
+  linarith [(Nat.cast_nonneg l : (0 : ℝ) ≤ l)]
+
+/-- `s ≠ −m − 2l − 1` for `Re s > −m − 1`. -/
+theorem ne_neg_natCast_sub_two_mul_sub_one {m : ℕ} {s : ℂ} (h : -(m : ℝ) - 1 < s.re) (l : ℕ) :
+    s ≠ -(m : ℂ) - 2 * l - 1 := fun e => by
+  have := congrArg Complex.re e
+  simp at this
+  linarith [(Nat.cast_nonneg l : (0 : ℝ) ≤ l)]
+
+/-- `−m ≠ −m − 2l + 1`. -/
+theorem neg_natCast_ne_sub_two_mul_add_one {m : ℕ} (l : ℕ) : -(m : ℂ) ≠ -(m : ℂ) - 2 * l + 1 := fun h => by
+  have h2 : ((2 * l : ℕ) : ℂ) = ((1 : ℕ) : ℂ) := by push_cast; linear_combination h
+  have := Nat.cast_injective h2
+  omega
+
+/-- `−m − 1 ≠ −m − 2l`. -/
+theorem neg_natCast_sub_one_ne_sub_two_mul {m : ℕ} (l : ℕ) : -(m : ℂ) - 1 ≠ -(m : ℂ) - 2 * l := fun h => by
+  have h2 : ((2 * l : ℕ) : ℂ) = ((1 : ℕ) : ℂ) := by push_cast; linear_combination h
+  have := Nat.cast_injective h2
+  omega
+
+theorem half_ne_neg_natCast {s : ℂ} {a : ℂ} (hs : ∀ l : ℕ, s ≠ -a - 2 * l) (n : ℕ) :
+    (s + a) / 2 ≠ -n := fun h => hs n (by linear_combination 2 * h)
+
+/-- `c ≠ −m − 2l + d` for all `l`, from the real parts: `c` and `d` real, `c − d + m` not a
+nonnegative even integer. -/
+theorem ne_neg_sub_two_mul_add_of_re {m : ℕ} {c d : ℂ} (h : ∀ l : ℕ, c.re ≠ -(m : ℝ) - 2 * l + d.re) :
+    ∀ l : ℕ, c ≠ -(m : ℂ) - 2 * l + d := fun l he => h l (by
+  have := congrArg Complex.re he
+  simpa using this)
+
+theorem two_sub_ne_exceptional {m : ℕ} (l : ℕ) : (2 : ℂ) - m ≠ -(m : ℂ) - 2 * l := fun he => by
+  have := congrArg Complex.re he
+  simp at this
+  have : (0 : ℝ) ≤ l := l.cast_nonneg
+  linarith
+
+/-- The derivative of a real function read in `ℂ` is the real derivative read in `ℂ`. -/
+theorem fderiv_ofReal_comp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ}
+    {q : E} (hf : DifferentiableAt ℝ f q) (v : E) : fderiv ℝ (fun q => (f q : ℂ)) q v = (fderiv ℝ f q v : ℂ) := by
+  have h := Complex.ofRealCLM.hasFDerivAt.comp q hf.hasFDerivAt
+  rw [show (fun q => (f q : ℂ)) = Complex.ofRealCLM ∘ f from rfl, h.fderiv]
+  rfl
+
+end ComplexFacts
 
 end ClassicalAnalysis

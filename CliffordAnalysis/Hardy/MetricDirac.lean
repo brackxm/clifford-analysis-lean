@@ -281,10 +281,6 @@ theorem metricLaplacian_comp_linearMap {Gt : Matrix (Fin n) (Fin n) ℝ}
 
 /-! ## The fundamental solution and the Cauchy kernel -/
 
-variable (n) in
-/-- `a_n`, the area of the unit sphere `S^{n−1}` of `ℝⁿ`. -/
-abbrev sphereArea : ℝ := (sphereMeasure n).real univ
-
 /-- **The fundamental solution of `∂_g`** `E_g(x) = (1/a_n) x̄/|x|_g^n` [BDKD07b, §2]. -/
 def metricFundamentalSolution (Gt : Matrix (Fin n) (Fin n) ℝ) (x : EuclideanPoint n) :
     EuclideanCliffordAlgebra n :=
@@ -767,20 +763,6 @@ theorem metricDistributionalCauchyRiemann_cliffordOfFun_metricCauchyKernel
     LinearMap.mulRight_apply, one_mul]
 
 /-! ## The printed fundamental solutions -/
-
-variable (n) in
-/-- A smooth bump about the origin, `1` on the unit ball. -/
-def originBump : ContDiffBump (0 : EuclideanPoint n) := ⟨1, 2, one_pos, one_lt_two⟩
-
-variable (n) in
-/-- The bump as a test function. -/
-def originBumpTest : 𝓓(euclideanOpens n, ℝ) :=
-  ⟨originBump n, (originBump n).contDiff, (originBump n).hasCompactSupport, by simp⟩
-
-theorem originBump_zero : originBump n 0 = 1 :=
-  (originBump n).one_of_mem_closedBall (by simp [originBump])
-
-theorem originBumpTest_zero : originBumpTest n 0 = 1 := originBump_zero
 
 /-- `4·1` is a metric with `√det = 2ⁿ`. -/
 theorem posDef_four_smul_one : ((4 : ℝ) • (1 : Matrix (Fin n) (Fin n) ℝ)).PosDef :=

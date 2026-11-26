@@ -39,7 +39,9 @@ deformation (`ε = 0.6`, `S(x, x) ≈ 0.187`) `1.4·10⁻⁶`, `1.3·10⁻⁶`, 
 `D = 6, 8, 10, 12`, still decreasing but not converged; on the ball the method reproduces
 `1/(2π²(1 − |x|²)³)` to eight digits. Pointwise on `∂Ω`, `[S̄ S]₄` does not tend to `0`: the
 cancellation is in the integral only, so a proof needs a global identity, not the printed
-pointwise one. The evidence favours the statement for generic domains; it is not a proof.
+pointwise one. The numerics do not settle it: at the stronger deformation `|b|` is not converged.
+The author judges the statement likely false for `m ≥ 4` (2026-11-23), so a refutation, a domain
+with `b ≠ 0`, is as much the open task as a proof; it stays here as printed until one is found.
 
 This module is not part of the library: it lives in the `Open` library, outside the default build
 target, and nothing imports it.

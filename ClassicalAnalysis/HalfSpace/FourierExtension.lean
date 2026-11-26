@@ -85,6 +85,20 @@ theorem integrable_one_add_norm_mul_exp_mul_norm {G : EuclideanSpace ℝ (Fin n)
     Integrable fun ξ => (1 + ‖ξ‖) * Real.exp (-(2 * π * ‖ξ‖ * z)) * ‖G ξ‖ :=
   (memLp_one_add_norm_mul_exp hz).integrable_mul hG.norm
 
+/-- **An admissible symbol** for the extension: `G` is a.e. strongly measurable and
+`(1 + |ξ|) e^{−2π|ξ|z} |G(ξ)|` is integrable for every `z > 0`, so that `𝓕⁻(e^{−2π|ξ|z} G)` can be
+differentiated under the integral sign. Every `G ∈ L²` is one (`MemLp.halfSpaceSymbol`), and so is
+every locally integrable `G` of polynomial growth. -/
+def HalfSpaceSymbol (G : EuclideanSpace ℝ (Fin n) → F) : Prop :=
+  AEStronglyMeasurable G ∧ ∀ z : ℝ, 0 < z →
+    Integrable fun ξ => (1 + ‖ξ‖) * Real.exp (-(2 * π * ‖ξ‖ * z)) * ‖G ξ‖
+
+omit [InnerProductSpace ℂ F] in
+/-- **Every `G ∈ L²` is an admissible symbol** (Cauchy–Schwarz against `(1 + |ξ|)e^{−2π|ξ|z}`). -/
+theorem _root_.MeasureTheory.MemLp.halfSpaceSymbol {G : EuclideanSpace ℝ (Fin n) → F}
+    (hG : MemLp G 2) : HalfSpaceSymbol G :=
+  ⟨hG.aestronglyMeasurable, fun _ hz => integrable_one_add_norm_mul_exp_mul_norm hG hz⟩
+
 /-! ## The extension and its traces -/
 
 /-- The Poisson–Fourier extension `U(x, z) = 𝓕⁻(e^{−2π|ξ|z} G)(x)` of `G` (think of `G` as `f̂`)
@@ -105,16 +119,21 @@ theorem memLp_exp_smul (hG : MemLp G 2) {z : ℝ} (hz : 0 ≤ z) :
         have := norm_nonneg ξ; have := Real.pi_pos
         rw [neg_nonpos]; positivity)))
 
-/-- `e^{−2π|ξ|z} G` is integrable for `G ∈ L²` and `z > 0`. -/
-theorem integrable_exp_smul (hG : MemLp G 2) {z : ℝ} (hz : 0 < z) :
+/-- `e^{−2π|ξ|z} G` is integrable for an admissible symbol `G` and `z > 0`. -/
+theorem HalfSpaceSymbol.integrable_exp_smul (hG : HalfSpaceSymbol G) {z : ℝ} (hz : 0 < z) :
     Integrable fun ξ => Real.exp (-(2 * Real.pi * ‖ξ‖ * z)) • G ξ :=
-  (integrable_one_add_norm_mul_exp_mul_norm hG hz).mono'
-    (memLp_exp_smul hG hz.le).aestronglyMeasurable
+  (hG.2 z hz).mono' ((by fun_prop : Continuous fun ξ : EuclideanSpace ℝ (Fin n) =>
+      Real.exp (-(2 * Real.pi * ‖ξ‖ * z))).aestronglyMeasurable.smul hG.1)
     (Eventually.of_forall fun ξ => by
       rw [norm_smul, Real.norm_of_nonneg (Real.exp_pos _).le]
       have := norm_nonneg ξ
       gcongr
       exact le_mul_of_one_le_left (Real.exp_pos _).le (by linarith))
+
+/-- `e^{−2π|ξ|z} G` is integrable for `G ∈ L²` and `z > 0`. -/
+theorem integrable_exp_smul (hG : MemLp G 2) {z : ℝ} (hz : 0 < z) :
+    Integrable fun ξ => Real.exp (-(2 * Real.pi * ‖ξ‖ * z)) • G ξ :=
+  hG.halfSpaceSymbol.integrable_exp_smul hz
 
 section L2
 
@@ -298,11 +317,11 @@ theorem halfSpaceExt_eq_integral (G : EuclideanSpace ℝ (Fin n) → F)
   simp only
   rw [cexp_halfSpaceExponent, Circle.smul_def, mul_smul, Complex.coe_smul]
 
-theorem aestronglyMeasurable_cexp_smul (hG : MemLp G 2) (q : EuclideanSpace ℝ (Fin n) × ℝ) :
+theorem aestronglyMeasurable_cexp_smul (hG : HalfSpaceSymbol G) (q : EuclideanSpace ℝ (Fin n) × ℝ) :
     AEStronglyMeasurable (fun ξ => Complex.exp (halfSpaceExponent ξ q) • G ξ) volume :=
-  (continuous_cexp_halfSpaceExponent q).aestronglyMeasurable.smul hG.aestronglyMeasurable
+  (continuous_cexp_halfSpaceExponent q).aestronglyMeasurable.smul hG.1
 
-theorem aestronglyMeasurable_smulRight_cexp_smul (hG : MemLp G 2)
+theorem aestronglyMeasurable_smulRight_cexp_smul (hG : HalfSpaceSymbol G)
     (q : EuclideanSpace ℝ (Fin n) × ℝ) :
     AEStronglyMeasurable (fun ξ => (halfSpaceExponent ξ).smulRight
       (Complex.exp (halfSpaceExponent ξ q) • G ξ)) volume :=
@@ -328,7 +347,7 @@ theorem norm_smulRight_cexp_smul_le (ξ : EuclideanSpace ℝ (Fin n))
 
 /-- **Differentiation under the integral sign**: at `(x, z)` with `z > 0`, `U` has the derivative
 `(v, t) ↦ ∫ (2πi⟨ξ, v⟩ − 2π|ξ|t) e^{2πi⟨ξ, x⟩ − 2π|ξ|z} G(ξ) dξ`. -/
-theorem hasFDerivAt_halfSpaceExt (hG : MemLp G 2) {q : EuclideanSpace ℝ (Fin n) × ℝ}
+theorem hasFDerivAt_halfSpaceExt (hG : HalfSpaceSymbol G) {q : EuclideanSpace ℝ (Fin n) × ℝ}
     (hq : 0 < q.2) :
     HasFDerivAt (halfSpaceExt G) (∫ ξ, (halfSpaceExponent ξ).smulRight
       (Complex.exp (halfSpaceExponent ξ q) • G ξ)) q := by
@@ -341,15 +360,15 @@ theorem hasFDerivAt_halfSpaceExt (hG : MemLp G 2) {q : EuclideanSpace ℝ (Fin n
     (Eventually.of_forall fun p => aestronglyMeasurable_cexp_smul hG p) ?_
     (aestronglyMeasurable_smulRight_cexp_smul hG q)
     (Eventually.of_forall fun ξ p hp => norm_smulRight_cexp_smul_le ξ (le_of_lt hp) (G ξ))
-    ((integrable_one_add_norm_mul_exp_mul_norm hG (half_pos hq)).const_mul _)
+    ((hG.2 _ (half_pos hq)).const_mul _)
     (Eventually.of_forall fun ξ p _ => hasFDerivAt_cexp_halfSpaceExponent_smul ξ p (G ξ))
-  refine (integrable_exp_smul hG hq).norm.mono' (aestronglyMeasurable_cexp_smul hG q)
+  refine (hG.integrable_exp_smul hq).norm.mono' (aestronglyMeasurable_cexp_smul hG q)
     (Eventually.of_forall fun ξ => le_of_eq ?_)
   rw [norm_smul, norm_smul, norm_cexp_halfSpaceExponent,
     Real.norm_of_nonneg (Real.exp_pos _).le]
 
 /-- **`U` is `C¹` on the open upper half space.** -/
-theorem contDiffOn_halfSpaceExt (hG : MemLp G 2) :
+theorem contDiffOn_halfSpaceExt (hG : HalfSpaceSymbol G) :
     ContDiffOn ℝ 1 (halfSpaceExt G) {q | 0 < q.2} := by
   have hS : IsOpen {q : EuclideanSpace ℝ (Fin n) × ℝ | 0 < q.2} :=
     isOpen_lt continuous_const continuous_snd
@@ -368,7 +387,7 @@ theorem contDiffOn_halfSpaceExt (hG : MemLp G 2) :
   refine continuousAt_of_dominated
     (bound := fun ξ => 4 * π * ((1 + ‖ξ‖) * Real.exp (-(2 * π * ‖ξ‖ * (q.2 / 2))) * ‖G ξ‖))
     (Eventually.of_forall fun p => aestronglyMeasurable_smulRight_cexp_smul hG p) ?_
-    ((integrable_one_add_norm_mul_exp_mul_norm hG (half_pos hq)).const_mul _)
+    ((hG.2 _ (half_pos hq)).const_mul _)
     (Eventually.of_forall fun ξ => ?_)
   · filter_upwards [hs] with p hp
     exact Eventually.of_forall fun ξ => norm_smulRight_cexp_smul_le ξ (le_of_lt hp) (G ξ)
@@ -378,14 +397,15 @@ theorem contDiffOn_halfSpaceExt (hG : MemLp G 2) :
 
 /-- **The derivative of `U`**: at `(x, z)` with `z > 0`, in the direction `(v, t)`,
 `DU(x, z)(v, t) = 𝓕⁻((2πi⟨ξ, v⟩ − 2π|ξ|t) e^{−2π|ξ|z} G)(x)`. -/
-theorem fderiv_halfSpaceExt (hG : MemLp G 2) {q : EuclideanSpace ℝ (Fin n) × ℝ} (hq : 0 < q.2)
+theorem fderiv_halfSpaceExt (hG : HalfSpaceSymbol G) {q : EuclideanSpace ℝ (Fin n) × ℝ}
+    (hq : 0 < q.2)
     (v : EuclideanSpace ℝ (Fin n)) (t : ℝ) :
     fderiv ℝ (halfSpaceExt G) q (v, t) =
       𝓕⁻ (fun ξ => ((2 * Real.pi * Complex.I * (inner ℝ ξ v : ℂ) - (2 * Real.pi * ‖ξ‖ * t : ℝ)) *
         (Real.exp (-(2 * Real.pi * ‖ξ‖ * q.2)) : ℂ)) • G ξ) q.1 := by
   have hint : Integrable (fun ξ => (halfSpaceExponent ξ).smulRight
       (Complex.exp (halfSpaceExponent ξ q) • G ξ)) :=
-    ((integrable_one_add_norm_mul_exp_mul_norm hG hq).const_mul (4 * π)).mono'
+    ((hG.2 _ hq).const_mul (4 * π)).mono'
       (aestronglyMeasurable_smulRight_cexp_smul hG q)
       (Eventually.of_forall fun ξ => norm_smulRight_cexp_smul_le ξ le_rfl (G ξ))
   rw [(hasFDerivAt_halfSpaceExt hG hq).fderiv, ContinuousLinearMap.integral_apply hint,

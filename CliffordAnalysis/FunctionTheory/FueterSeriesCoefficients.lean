@@ -277,7 +277,8 @@ theorem iteratedFDeriv_ckAnalyticSeries_spatial (hn : n ≠ 0) (c : EuclideanPoi
           = ‖𝔈 (a α)‖ * (|α.prod fun i e => x i ^ e| * |t| ^ α.degree) := by ring
         _ ≤ ‖𝔈 (a α)‖ * (‖x‖ ^ α.degree * |t| ^ α.degree) := by gcongr
         _ = ‖𝔈 (a α)‖ * (|t| * ‖x‖) ^ α.degree := by rw [mul_pow]; ring
-    have hreg := (hasSum_smul_tsum_fiber Finsupp.degree g (fun j => t ^ j) hfib hs).1
+    have hreg :=
+      (ClassicalAnalysis.hasSum_smul_tsum_fiber Finsupp.degree g (fun j => t ^ j) hfib hs).1
     have hfibsum : ∀ j, ∑' α : {α : Fin n →₀ ℕ // α.degree = j}, g α = v j := by
       intro j
       calc ∑' α : {α : Fin n →₀ ℕ // α.degree = j}, g α

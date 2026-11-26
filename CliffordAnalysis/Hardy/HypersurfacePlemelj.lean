@@ -2180,21 +2180,6 @@ theorem hasGradientAt_norm_sub_rpow {E : Type*} [NormedAddCommGroup E] [InnerPro
   push_cast
   ring
 
-/-- `u · v = −⟪u, v⟫` for vectors: `vectorInner u (ι v) = −(∑ uᵢ vᵢ) · 1`. -/
-theorem vectorInner_ι {m : ℕ} (u v : Fin m → ℝ) :
-    vectorInner u (CliffordAlgebra.ι (euclideanQuadraticForm m) v) =
-      (-∑ i, u i * v i) • (1 : EuclideanCliffordAlgebra m) := by
-  have hpol := CliffordAlgebra.ι_mul_ι_add_swap (Q := euclideanQuadraticForm m) u v
-  have hpolar : QuadraticMap.polar (euclideanQuadraticForm m) u v = -(2 * ∑ i, u i * v i) := by
-    have h2 : ∑ i, 2 * u i * v i = 2 * ∑ i, u i * v i := by
-      rw [Finset.mul_sum]; simp only [mul_assoc]
-    simp only [QuadraticMap.polar, euclideanQuadraticForm_apply, euclideanNormSq, Pi.add_apply,
-      add_sq, Finset.sum_add_distrib]
-    rw [h2]; ring
-  rw [vectorInner, CliffordAlgebra.involute_ι, neg_mul, sub_neg_eq_add, hpol, hpolar,
-    Algebra.algebraMap_eq_smul_one, smul_smul]
-  congr 1; ring
-
 /-- The scalar coordinate of `1` is `1`. -/
 theorem coord_one_empty (m : ℕ) :
     euclideanCliffordCoordinateEquiv m 1 ∅ = 1 := by

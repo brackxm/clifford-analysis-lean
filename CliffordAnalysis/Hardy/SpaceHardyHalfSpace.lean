@@ -437,7 +437,7 @@ theorem IsSpaceHilbertFixed.exists_hardy {f : 𝔼 → ℝ₃} (hf : IsSpaceHilb
   set F : 𝔼 × ℝ → ℝ₃ := fun q => spaceRe (U q)
   have hFc : (fun q => spaceCoord (F q)) = fun q => spaceReCoord (U q) := by
     funext q; exact spaceCoord_spaceRe _
-  have hUc := contDiffOn_halfSpaceExt hG
+  have hUc := contDiffOn_halfSpaceExt hG.halfSpaceSymbol
   have hbound : ∀ z, 0 < z → ∫ x, ‖spaceC (F (x, z))‖ ^ 2 ≤ ∫ ξ, ‖G ξ‖ ^ 2 := fun z hz =>
     (integral_mono_of_nonneg (Eventually.of_forall fun x => by positivity)
       ((memLp_halfSpaceExt hG hz).integrable_norm_pow two_ne_zero)
@@ -453,7 +453,7 @@ theorem IsSpaceHilbertFixed.exists_hardy {f : 𝔼 → ℝ₃} (hf : IsSpaceHilb
       have hf := (spaceReCoord.hasFDerivAt.comp q hd.hasFDerivAt).fderiv
       rw [spaceUpperDeriv, hFc, show (fun q => spaceReCoord (U q)) = ⇑spaceReCoord ∘ U from rfl, hf]
       rfl
-    have hsys := fderiv_halfSpaceExt_system hG hdec hq
+    have hsys := fderiv_halfSpaceExt_system hG.halfSpaceSymbol hdec hq
     have hz : spaceRe (fderiv ℝ U q (0, 1)) =
         -(spaceGen 2 * spaceGen 0) * spaceRe (fderiv ℝ U q (EuclideanSpace.single 0 1, 0)) +
           -(spaceGen 2 * spaceGen 1) * spaceRe (fderiv ℝ U q (EuclideanSpace.single 1 1, 0)) := by

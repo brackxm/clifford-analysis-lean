@@ -21,12 +21,17 @@ scalar part and its vector components; its Fourier symbol `(2π|ξ|)^μ(z⁺_μ 
   `isFunctionDist_fourier_diracPowVector` — the kernel of `∂^μ` and its symbol;
 * `temperedConvolve_diracPowScalar`, `temperedConvolve_diracPowVector` — `∂^μ f` through
   `temperedConvolve_eq_fourierInv_of_isFunctionDist` (`ClassicalAnalysis/DistributionTheory/TemperedProduct.lean`);
-* `tStar_two_mul_sub_finrank_fundamental`, `uStar_fundamental_odd` — `E_{2l}`, `E_{2l+1}` for
+* `fundamental_even`, `fundamental_odd` — `E_{2l}`, `E_{2l+1}` for
   `μ = 1, …, m − 1`;
-* `isTemperedConvolution_fundamental_complex` — `∂^μ E_μ = δ` for `|Re μ| < m`, genuine.
+* `fundamental_complex_scalar`, `fundamental_complex_vector` — `∂^μ E_μ = δ` for `|Re μ| < m`, genuine.
+* `integral_newtonKernel_mul_laplacian` — Newton's kernel `−Γ(m/2 − 1)/(4π^{m/2})|y|^{2−m}` is the
+  fundamental solution of `Δ`, `m ≥ 3` ([BDeBDeS14b, Remarks 3.1, 4.1] at `m = 3, 4`).
 * `ttConv_neg_finrank_sub_add`, `uuConv_neg_finrank_sub_add`, `powConstA_smul_utConv`,
   `powConstB_smul_utConv` — [BDKDE06, §7.3]: `T* ∗ T*`, `U* ∗ U*` and the two mixed terms of
   `∂^μE_μ`.
+* `exists_differentiable_zPlus_powConstA_of_odd`, `differentiableAt_zPlus_powConstA` — [Bra24c, §24
+  (i)–(ii)]: the coefficients `z⁺_μ a_μ`, `z⁻_μ b_μ` are entire off their removable points for odd
+  `m` (by `sin(πs)Γ(s) = π/Γ(1 − s)`), holomorphic off `−m, −m − 1, …` in every dimension.
 
 Clifford-free.
 -/
@@ -195,16 +200,29 @@ theorem negLaplacian_iterate_tStar_eq_delta (n : ℕ) (z : ℂ)
     simp at this; linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)], hz]
   field_simp
 
-/-- **[BDKDE04, (6.12)], `μ = 2l < m`**: `E_{2l} = Γ(m/2 − l)/(2^{2l}π^{m/2+l}) T*_{−m+2l}` is a
-fundamental solution of `∂^{2l} = (−Δ)ˡ`. -/
-theorem fundamental_even (l : ℕ) (hl : 2 * l < finrank ℝ V) :
+omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
+/-- `Γ(m/2 − l) ≠ 0` for odd `m`, or for `2l < m`. -/
+theorem Gamma_half_finrank_sub_ne_zero {l : ℕ} (h : Odd (finrank ℝ V) ∨ 2 * l < finrank ℝ V) :
+    Complex.Gamma ((finrank ℝ V : ℂ) / 2 - l) ≠ 0 := by
+  rcases h with ⟨j, hj⟩ | hl
+  · refine Complex.Gamma_ne_zero fun n hn => ?_
+    have := congrArg Complex.re hn
+    rw [hj] at this
+    simp at this
+    have h1 : (2 : ℝ) * ((j : ℝ) - l + n) = -1 := by linarith
+    have h2 : (2 : ℤ) * ((j : ℤ) - l + n) = -1 := by exact_mod_cast h1
+    omega
+  · have hl' : (2 * l : ℝ) < finrank ℝ V := by exact_mod_cast hl
+    exact Complex.Gamma_ne_zero_of_re_pos (by simp; linarith)
+
+/-- **`E_{2l} = Γ(m/2 − l)/(2^{2l}π^{m/2+l}) T*_{−m+2l}` is a fundamental solution of `(−Δ)ˡ`**
+whenever `Γ(m/2 − l) ≠ 0`: for odd `m` every `l`, for even `m` every `2l < m`. -/
+theorem fundamental_even_of_Gamma_ne_zero (l : ℕ)
+    (hG : Complex.Gamma ((finrank ℝ V : ℂ) / 2 - l) ≠ 0) :
     (fun S : 𝓢'(V, ℂ) => -Δ S)^[l]
         ((Complex.Gamma ((finrank ℝ V : ℂ) / 2 - l) *
           ((2 : ℂ) ^ (2 * l) * (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2 + l))⁻¹) •
             tStar V (-(finrank ℝ V : ℂ) + 2 * l)) = TemperedDistribution.delta (0 : V) := by
-  have hl' : (2 * l : ℝ) < finrank ℝ V := by exact_mod_cast hl
-  have hG : Complex.Gamma ((finrank ℝ V : ℂ) / 2 - l) ≠ 0 :=
-    Complex.Gamma_ne_zero_of_re_pos (by simp; linarith)
   have hπ : (π : ℂ) ≠ 0 := by exact_mod_cast pi_ne_zero
   rw [negLaplacian_iterate_smul, show -(finrank ℝ V : ℂ) + 2 * l =
     -2 * ((finrank ℝ V : ℂ) / 2 - l) by ring,
@@ -219,11 +237,83 @@ theorem fundamental_even (l : ℕ) (hl : 2 * l < finrank ℝ V) :
   field_simp
   norm_num
 
-/-- **[BDKDE04, (6.13)], `μ = 2l + 1 < m`**: `E_{2l+1} = −Γ(m/2 − l)/(2^{2l+1}π^{m/2+l+1})
-U*_{−m+2l+1}` is a fundamental solution of `∂^{2l+1}`: the scalar part
-`(−Δ)ˡ(−∑ᵢ ∂_{bᵢ}E_{bᵢ}) = δ`, and the bivector part `∂_u E_v − ∂_v E_u` vanishes. -/
-theorem fundamental_odd {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V) (l : ℕ)
-    (hl : 2 * l + 1 < finrank ℝ V) :
+/-- **[BDKDE04, (6.12)], `μ = 2l < m`**: `E_{2l} = Γ(m/2 − l)/(2^{2l}π^{m/2+l}) T*_{−m+2l}` is a
+fundamental solution of `∂^{2l} = (−Δ)ˡ`. -/
+theorem fundamental_even (l : ℕ) (hl : 2 * l < finrank ℝ V) :
+    (fun S : 𝓢'(V, ℂ) => -Δ S)^[l]
+        ((Complex.Gamma ((finrank ℝ V : ℂ) / 2 - l) *
+          ((2 : ℂ) ^ (2 * l) * (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2 + l))⁻¹) •
+            tStar V (-(finrank ℝ V : ℂ) + 2 * l)) = TemperedDistribution.delta (0 : V) :=
+  fundamental_even_of_Gamma_ne_zero l (Gamma_half_finrank_sub_ne_zero (Or.inr hl))
+
+/-- **Newton's kernel is the fundamental solution of `Δ`** in dimension `d ≥ 3`:
+`Δ(−Γ(d/2 − 1)/(4π^{d/2}) |y|^{2−d}) = δ`, i.e. `∫ −Γ(d/2 − 1)/(4π^{d/2}) |y|^{2−d} Δφ = φ(0)`. -/
+theorem integral_newtonKernel_mul_laplacian (hd : 2 < finrank ℝ V) (φ : 𝓢(V, ℂ)) :
+    ∫ y, (-(Complex.Gamma ((finrank ℝ V : ℂ) / 2 - 1) / (4 * (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2))) *
+      (‖y‖ : ℂ) ^ (2 - (finrank ℝ V : ℂ))) * (Δ φ) y = φ 0 := by
+  have h := congrArg (fun T : 𝓢'(V, ℂ) => T φ) (fundamental_even (V := V) 1 (by omega))
+  simp only [Function.iterate_one, TemperedDistribution.delta_apply] at h
+  have hs : -(finrank ℝ V : ℝ) < (-(finrank ℝ V : ℂ) + 2 * (1 : ℕ)).re := by simp
+  rw [show (-Δ ((Complex.Gamma ((finrank ℝ V : ℂ) / 2 - (1 : ℕ)) * ((2 : ℂ) ^ (2 * 1) *
+      (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2 + (1 : ℕ)))⁻¹) • tStar V (-(finrank ℝ V : ℂ) + 2 * (1 : ℕ))))
+      φ = _ from negLaplacian_iterate_apply 1 _ φ] at h
+  simp only [Function.iterate_one, smul_apply, smul_eq_mul, tStar_apply_of_lt hs,
+    radialPowerFunctional_apply hs] at h
+  have hN : radialNormalizer V (-(finrank ℝ V : ℂ) + 2 * (1 : ℕ)) = π := by
+    rw [radialNormalizer, show (-(finrank ℝ V : ℂ) + 2 * (1 : ℕ) + finrank ℝ V) / 2 = 1 by
+      push_cast; ring, Complex.cpow_one, Complex.Gamma_one, inv_one, mul_one]
+  have hπ : (π : ℂ) ≠ 0 := by exact_mod_cast pi_ne_zero
+  have hG : Complex.Gamma ((finrank ℝ V : ℂ) / 2 - 1) ≠ 0 :=
+    Complex.Gamma_ne_zero_of_re_pos (by simp; have : (2 : ℝ) < finrank ℝ V := by exact_mod_cast hd
+                                        linarith)
+  have hp := pi_cpow_ne_zero ((finrank ℝ V : ℂ) / 2)
+  have e : (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2 + (1 : ℕ)) = (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2) * π := by
+    rw [Complex.cpow_add _ _ hπ]; simp
+  simp only [neg_apply, mul_neg, MeasureTheory.integral_neg, hN, e] at h
+  simp_rw [mul_assoc]
+  rw [MeasureTheory.integral_const_mul, ← h,
+    show -(finrank ℝ V : ℂ) + 2 * ((1 : ℕ) : ℂ) = 2 - finrank ℝ V by push_cast; ring]
+  push_cast
+  field_simp
+  ring
+
+omit [Nontrivial V] in
+/-- **Newton's kernel of `ℝ³`**: `Δ(−1/(4π|y|)) = δ`. -/
+theorem integral_newtonKernel_three_mul_laplacian (φ : 𝓢(EuclideanSpace ℝ (Fin 3), ℂ)) :
+    ∫ y, (-(1 / (4 * π)) * (1 / ‖y‖) : ℂ) * (Δ φ) y = φ 0 := by
+  have h := integral_newtonKernel_mul_laplacian (V := EuclideanSpace ℝ (Fin 3)) (by simp) φ
+  rw [finrank_euclideanSpace_fin] at h
+  rw [← h]
+  congr 1
+  funext y
+  have hπ : (π : ℂ) ≠ 0 := by exact_mod_cast pi_ne_zero
+  have hp := pi_cpow_ne_zero (1 / 2 : ℂ)
+  rw [show ((3 : ℕ) : ℂ) / 2 - 1 = 1 / 2 by norm_num, Complex.Gamma_one_half_eq,
+    show ((3 : ℕ) : ℂ) / 2 = 1 + 1 / 2 by norm_num, Complex.cpow_add _ _ hπ, Complex.cpow_one,
+    show (2 : ℂ) - ((3 : ℕ) : ℂ) = -1 by norm_num, Complex.cpow_neg_one]
+  field_simp
+
+omit [Nontrivial V] in
+/-- **Newton's kernel of `ℝ⁴`**: `Δ(−1/(4π²|y|²)) = δ`. -/
+theorem integral_newtonKernel_four_mul_laplacian (φ : 𝓢(EuclideanSpace ℝ (Fin 4), ℂ)) :
+    ∫ y, (-(1 / (4 * π ^ 2)) * (1 / ‖y‖ ^ 2) : ℂ) * (Δ φ) y = φ 0 := by
+  have h := integral_newtonKernel_mul_laplacian (V := EuclideanSpace ℝ (Fin 4)) (by simp) φ
+  rw [finrank_euclideanSpace_fin] at h
+  rw [← h]
+  congr 1
+  funext y
+  rw [show ((4 : ℕ) : ℂ) / 2 - 1 = 1 by norm_num, Complex.Gamma_one,
+    show ((4 : ℕ) : ℂ) / 2 = ((2 : ℕ) : ℂ) by norm_num, Complex.cpow_natCast,
+    show (2 : ℂ) - ((4 : ℕ) : ℂ) = -((2 : ℕ) : ℂ) by norm_num, Complex.cpow_neg,
+    Complex.cpow_natCast]
+  field_simp
+
+/-- **[BDKDE04, (6.13)]**: `E_{2l+1} = −Γ(m/2 − l)/(2^{2l+1}π^{m/2+l+1}) U*_{−m+2l+1}` is a
+fundamental solution of `∂^{2l+1}` whenever `Γ(m/2 − l) ≠ 0` (for odd `m` every `l`, for even `m` every
+`2l < m`): the scalar part `(−Δ)ˡ(−∑ᵢ ∂_{bᵢ}E_{bᵢ}) = δ`, and the bivector part `∂_u E_v − ∂_v E_u`
+vanishes. -/
+theorem fundamental_odd_of_Gamma_ne_zero {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V)
+    (l : ℕ) (hG : Complex.Gamma ((finrank ℝ V : ℂ) / 2 - l) ≠ 0) :
     (fun S : 𝓢'(V, ℂ) => -Δ S)^[l] (-∑ i, ∂_{b i}
         ((-(Complex.Gamma ((finrank ℝ V : ℂ) / 2 - l) *
           ((2 : ℂ) ^ (2 * l + 1) * (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2 + l + 1))⁻¹)) •
@@ -236,11 +326,25 @@ theorem fundamental_odd {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V
   simp_rw [LineDeriv.lineDerivOp_smul]
   rw [← Finset.smul_sum, sum_lineDerivOp_uStar, smul_smul, ← neg_smul,
     show -(finrank ℝ V : ℂ) + 2 * l + 1 - 1 = -(finrank ℝ V : ℂ) + 2 * l by ring]
-  convert fundamental_even (V := V) l (by omega) using 3
+  convert fundamental_even_of_Gamma_ne_zero (V := V) l hG using 3
   have := pi_cpow_ne_zero ((finrank ℝ V : ℂ) / 2 + l)
   rw [show (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2 + l + 1) = (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2 + l) * π by
     rw [Complex.cpow_add _ _ hπ, Complex.cpow_one], pow_succ]
   field_simp
+
+/-- **[BDKDE04, (6.13)], `μ = 2l + 1 < m`**: `E_{2l+1} = −Γ(m/2 − l)/(2^{2l+1}π^{m/2+l+1})
+U*_{−m+2l+1}` is a fundamental solution of `∂^{2l+1}`: the scalar part
+`(−Δ)ˡ(−∑ᵢ ∂_{bᵢ}E_{bᵢ}) = δ`, and the bivector part `∂_u E_v − ∂_v E_u` vanishes. -/
+theorem fundamental_odd {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V) (l : ℕ)
+    (hl : 2 * l + 1 < finrank ℝ V) :
+    (fun S : 𝓢'(V, ℂ) => -Δ S)^[l] (-∑ i, ∂_{b i}
+        ((-(Complex.Gamma ((finrank ℝ V : ℂ) / 2 - l) *
+          ((2 : ℂ) ^ (2 * l + 1) * (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2 + l + 1))⁻¹)) •
+            uStar V (b i) (-(finrank ℝ V : ℂ) + 2 * l + 1))) =
+        TemperedDistribution.delta (0 : V) ∧
+      ∀ u v : V, ∂_{u} (uStar V v (-(finrank ℝ V : ℂ) + 2 * l + 1)) =
+        ∂_{v} (uStar V u (-(finrank ℝ V : ℂ) + 2 * l + 1)) :=
+  fundamental_odd_of_Gamma_ne_zero b l (Gamma_half_finrank_sub_ne_zero (Or.inr (by omega)))
 
 /-! ## Odd dimension, `μ = m + k`: [BDKDE04, §6.2] -/
 
@@ -951,5 +1055,368 @@ theorem powConstB_smul_utConv (v : V) {μ : ℂ}
     show -(-(finrank ℝ V : ℂ) - μ - 1) / 2 = (finrank ℝ V + μ + 1) / 2 by ring,
     show -(-(finrank ℝ V : ℂ) + μ) / 2 = (finrank ℝ V - μ) / 2 by ring]
   field_simp
+
+/-! ## The coefficients `z^±_μ` and the constants `a_μ`, `b_μ`: [BDeBDeS13] -/
+
+/-- **[BDeBDeS13, Proposition 4.1], the scalar coefficient**: `z⁺_μz⁺_ν + z⁻_μz⁻_ν = z⁺_{μ+ν}`. -/
+theorem zPlus_mul_add_zMinus_mul (μ ν : ℂ) :
+    zPlus μ * zPlus ν + zMinus μ * zMinus ν = zPlus (μ + ν) := by
+  rw [zPlus, zPlus, zPlus, zMinus, zMinus, show Complex.I * π * (μ + ν) =
+    Complex.I * π * μ + Complex.I * π * ν by ring, Complex.exp_add]
+  ring
+
+/-- **[BDeBDeS13, Proposition 4.1], the vector coefficient**: `z⁺_μz⁻_ν + z⁻_μz⁺_ν = z⁻_{μ+ν}`. -/
+theorem zPlus_mul_zMinus_add_zMinus_mul_zPlus (μ ν : ℂ) :
+    zPlus μ * zMinus ν + zMinus μ * zPlus ν = zMinus (μ + ν) := by
+  rw [zPlus, zPlus, zMinus, zMinus, zMinus, show Complex.I * π * (μ + ν) =
+    Complex.I * π * μ + Complex.I * π * ν by ring, Complex.exp_add]
+  ring
+
+theorem exp_I_pi_two_mul_int (k : ℤ) : Complex.exp (Complex.I * π * (2 * k : ℂ)) = 1 :=
+  Complex.exp_eq_one_iff.2 ⟨k, by ring⟩
+
+theorem exp_I_pi_two_mul_int_add_one (k : ℤ) :
+    Complex.exp (Complex.I * π * (2 * k + 1 : ℂ)) = -1 := by
+  rw [show Complex.I * π * (2 * k + 1 : ℂ) = Complex.I * π * (2 * k : ℂ) + π * Complex.I by ring,
+    Complex.exp_add, exp_I_pi_two_mul_int, Complex.exp_pi_mul_I, one_mul]
+
+@[simp] theorem zPlus_zero : zPlus 0 = 1 := by simp [zPlus]
+
+@[simp] theorem zMinus_zero : zMinus 0 = 0 := by simp [zMinus]
+
+/-- `z⁺_{2k} = 1`, `z⁻_{2k} = 0` for every integer `k`. -/
+theorem zPlus_zMinus_two_mul_int (k : ℤ) : zPlus (2 * k) = 1 ∧ zMinus (2 * k) = 0 := by
+  rw [zPlus, zMinus, exp_I_pi_two_mul_int]; norm_num
+
+/-- `z⁺_{2k+1} = 0`, `z⁻_{2k+1} = 1` for every integer `k`. -/
+theorem zPlus_zMinus_two_mul_int_add_one (k : ℤ) :
+    zPlus (2 * k + 1) = 0 ∧ zMinus (2 * k + 1) = 1 := by
+  rw [zPlus, zMinus, exp_I_pi_two_mul_int_add_one]; norm_num
+
+omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
+theorem powConstA_ne_zero {μ : ℂ} (h : 0 < ((finrank ℝ V : ℂ) + μ).re) : powConstA V μ ≠ 0 := by
+  have hG := Complex.Gamma_ne_zero_of_re_pos (s := (finrank ℝ V + μ) / 2) (by
+    simp only [Complex.div_re] at h ⊢; simpa using h)
+  have := pi_cpow_ne_zero ((finrank ℝ V - μ) / 2)
+  have h2 : (2 : ℂ) ^ μ ≠ 0 := Complex.cpow_ne_zero_iff.2 (Or.inl two_ne_zero)
+  rw [powConstA]; exact mul_ne_zero (mul_ne_zero h2 hG) (inv_ne_zero this)
+
+omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
+theorem powConstB_ne_zero {μ : ℂ} (h : 0 < ((finrank ℝ V : ℂ) + μ + 1).re) :
+    powConstB V μ ≠ 0 := by
+  have hG := Complex.Gamma_ne_zero_of_re_pos (s := (finrank ℝ V + μ + 1) / 2) (by
+    simp only [Complex.div_re] at h ⊢; simpa using h)
+  have := pi_cpow_ne_zero ((finrank ℝ V - μ + 1) / 2)
+  have h2 : (2 : ℂ) ^ μ ≠ 0 := Complex.cpow_ne_zero_iff.2 (Or.inl two_ne_zero)
+  rw [powConstB]; exact mul_ne_zero (mul_ne_zero h2 hG) (inv_ne_zero this)
+
+/-! ## Where the coefficients of `∂^μ` are defined: [Bra24c, §24] -/
+
+/-- `sin(πs)Γ(s) = π/Γ(1 − s)` off the poles of `Γ`. -/
+theorem sin_mul_Gamma_eq {s : ℂ} (hs : ∀ n : ℕ, s ≠ -n) :
+    Complex.sin (π * s) * Complex.Gamma s = π * (Complex.Gamma (1 - s))⁻¹ := by
+  by_cases hsin : Complex.sin (π * s) = 0
+  · obtain ⟨k, hk⟩ := Complex.sin_eq_zero_iff.1 hsin
+    have hπ : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 Real.pi_ne_zero
+    have hsk : s = k := by
+      apply mul_left_cancel₀ hπ; rw [hk]; ring
+    have hk1 : 1 ≤ k := by
+      by_contra h
+      apply hs (-k).toNat
+      rw [hsk, ← Int.cast_natCast, Int.toNat_of_nonneg (by omega : 0 ≤ -k)]; push_cast; ring
+    have : 1 - s = -(((k - 1).toNat : ℕ) : ℂ) := by
+      rw [hsk, show (((k - 1).toNat : ℕ) : ℂ) = ((k - 1 : ℤ) : ℂ) by
+        rw [← Int.cast_natCast, Int.toNat_of_nonneg (by omega)]]
+      push_cast; ring
+    rw [hsin, this, Complex.Gamma_neg_nat_eq_zero]; simp
+  · have h := Complex.Gamma_mul_Gamma_one_sub s
+    have hG : Complex.Gamma (1 - s) ≠ 0 := fun h0 => by
+      rw [h0, mul_zero, eq_comm, div_eq_zero_iff] at h
+      exact h.elim (Complex.ofReal_ne_zero.2 Real.pi_ne_zero) hsin
+    rw [eq_div_iff hsin] at h
+    field_simp
+    linear_combination h
+
+/-- `(1 − e^{2πis})/2 = −ie^{iπs} sin(πs)`. -/
+theorem one_sub_exp_two_mul_div_two (s : ℂ) :
+    (1 - Complex.exp (Complex.I * π * (2 * s))) / 2 =
+      -Complex.I * Complex.exp (Complex.I * π * s) * Complex.sin (π * s) := by
+  rw [Complex.sin, show Complex.I * π * (2 * s) = Complex.I * π * s + Complex.I * π * s by ring,
+    Complex.exp_add, show -(π * s) * Complex.I = -(Complex.I * π * s) by ring,
+    show (π * s) * Complex.I = Complex.I * π * s by ring, Complex.exp_neg]
+  have := Complex.exp_ne_zero (Complex.I * π * s)
+  field_simp
+  linear_combination (-(Complex.exp (Complex.I * π * s)) ^ 2 + 1) * Complex.I_sq
+
+/-- For odd `m`: `z⁺_μ = −ie^{iπs} sin(πs)`, `s = (m + μ)/2`. -/
+theorem zPlus_eq_of_odd {m : ℕ} (hm : Odd m) (μ : ℂ) :
+    zPlus μ = -Complex.I * Complex.exp (Complex.I * π * ((m + μ) / 2)) *
+      Complex.sin (π * ((m + μ) / 2)) := by
+  obtain ⟨j, rfl⟩ := hm
+  rw [← one_sub_exp_two_mul_div_two, zPlus, show Complex.I * π * (2 * ((((2 * j + 1 : ℕ) : ℂ) + μ) /
+    2)) = Complex.I * π * μ + Complex.I * π * (2 * (j : ℤ) + 1 : ℂ) by push_cast; ring,
+    Complex.exp_add, exp_I_pi_two_mul_int_add_one]
+  ring
+
+/-- For odd `m`: `z⁻_μ = −ie^{iπs} sin(πs)`, `s = (m + μ + 1)/2`. -/
+theorem zMinus_eq_of_odd {m : ℕ} (hm : Odd m) (μ : ℂ) :
+    zMinus μ = -Complex.I * Complex.exp (Complex.I * π * ((m + μ + 1) / 2)) *
+      Complex.sin (π * ((m + μ + 1) / 2)) := by
+  obtain ⟨j, rfl⟩ := hm
+  rw [← one_sub_exp_two_mul_div_two, zMinus, show Complex.I * π * (2 * ((((2 * j + 1 : ℕ) : ℂ) + μ +
+    1) / 2)) = Complex.I * π * μ + Complex.I * π * (2 * ((j + 1 : ℤ) : ℂ)) by push_cast; ring,
+    Complex.exp_add, exp_I_pi_two_mul_int, mul_one]
+
+omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
+/-- **[Bra24c, §24 (i)]**: for odd `m` the coefficients `z⁺_μ a_μ` and `z⁻_μ b_μ` of (50) are, off
+the poles `μ = −m − n` of the Gamma factors, the values of entire functions. -/
+theorem exists_differentiable_zPlus_powConstA_of_odd (hm : Odd (finrank ℝ V)) :
+    ∃ g h : ℂ → ℂ, Differentiable ℂ g ∧ Differentiable ℂ h ∧
+      ∀ μ : ℂ, (∀ n : ℕ, μ ≠ -(finrank ℝ V : ℂ) - n) →
+        g μ = zPlus μ * powConstA V μ ∧ h μ = zMinus μ * powConstB V μ := by
+  set m := finrank ℝ V
+  have hπ : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 Real.pi_ne_zero
+  have hA : ∀ z : ℂ, Differentiable ℂ fun μ : ℂ => ((π : ℂ) ^ ((m - μ + z) / 2))⁻¹ := fun z =>
+    ((by fun_prop : Differentiable ℂ fun μ : ℂ => ((m : ℂ) - μ + z) / 2).const_cpow
+      (Or.inl hπ)).inv fun μ => pi_cpow_ne_zero _
+  have h2 : Differentiable ℂ fun μ : ℂ => (2 : ℂ) ^ μ :=
+    differentiable_id.const_cpow (Or.inl two_ne_zero)
+  have hΓ : ∀ z : ℂ, Differentiable ℂ fun μ : ℂ => (Complex.Gamma (1 - (m + μ + z) / 2))⁻¹ :=
+    fun z => Complex.differentiable_one_div_Gamma.comp
+      (f := fun μ : ℂ => 1 - ((m : ℂ) + μ + z) / 2) (by fun_prop)
+  refine ⟨fun μ => -Complex.I * Complex.exp (Complex.I * π * ((m + μ) / 2)) *
+      (π * (Complex.Gamma (1 - (m + μ + 0) / 2))⁻¹) * (2 : ℂ) ^ μ *
+        ((π : ℂ) ^ ((m - μ + 0) / 2))⁻¹,
+    fun μ => -Complex.I * Complex.exp (Complex.I * π * ((m + μ + 1) / 2)) *
+      (π * (Complex.Gamma (1 - (m + μ + 1) / 2))⁻¹) * (2 : ℂ) ^ μ *
+        ((π : ℂ) ^ ((m - μ + 1) / 2))⁻¹, ?_, ?_, fun μ hμ => ⟨?_, ?_⟩⟩
+  · exact ((((by fun_prop : Differentiable ℂ fun μ : ℂ =>
+      -Complex.I * Complex.exp (Complex.I * π * ((m + μ) / 2)))).mul
+      ((differentiable_const _).mul (hΓ 0))).mul h2).mul (hA 0)
+  · exact ((((by fun_prop : Differentiable ℂ fun μ : ℂ =>
+      -Complex.I * Complex.exp (Complex.I * π * ((m + μ + 1) / 2)))).mul
+      ((differentiable_const _).mul (hΓ 1))).mul h2).mul (hA 1)
+  · have hs : ∀ n : ℕ, ((m : ℂ) + μ) / 2 ≠ -n := fun n h' => hμ (2 * n) (by
+      push_cast; linear_combination 2 * h')
+    simp only [add_zero]
+    rw [zPlus_eq_of_odd hm, powConstA, ← sin_mul_Gamma_eq hs]
+    ring
+  · have hs : ∀ n : ℕ, ((m : ℂ) + μ + 1) / 2 ≠ -n := fun n h' => hμ (2 * n + 1) (by
+      push_cast; linear_combination 2 * h')
+    beta_reduce
+    rw [zMinus_eq_of_odd hm, powConstB, ← sin_mul_Gamma_eq hs]
+    ring
+
+omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
+/-- **[Bra24c, §24 (ii)]**: the coefficients `z⁺_μ a_μ` and `z⁻_μ b_μ` of (50) are holomorphic off
+`μ = −m, −m − 1, −m − 2, …`, in every dimension (for even `m` these are poles). -/
+theorem differentiableAt_zPlus_powConstA {μ : ℂ} (hμ : ∀ n : ℕ, μ ≠ -(finrank ℝ V : ℂ) - n) :
+    DifferentiableAt ℂ (fun μ => zPlus μ * powConstA V μ) μ ∧
+      DifferentiableAt ℂ (fun μ => zMinus μ * powConstB V μ) μ := by
+  set m := finrank ℝ V
+  have hπ : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 Real.pi_ne_zero
+  have hs : ∀ n : ℕ, ((m : ℂ) + μ) / 2 ≠ -n := fun n h' => hμ (2 * n) (by
+    push_cast; linear_combination 2 * h')
+  have hs' : ∀ n : ℕ, ((m : ℂ) + μ + 1) / 2 ≠ -n := fun n h' => hμ (2 * n + 1) (by
+    push_cast; linear_combination 2 * h')
+  have h2 : DifferentiableAt ℂ (fun μ : ℂ => (2 : ℂ) ^ μ) μ :=
+    differentiableAt_id.const_cpow (Or.inl two_ne_zero)
+  have hA : ∀ z : ℂ, DifferentiableAt ℂ (fun μ : ℂ => ((π : ℂ) ^ ((m - μ + z) / 2))⁻¹) μ :=
+    fun z => (((by fun_prop : Differentiable ℂ fun μ : ℂ => ((m : ℂ) - μ + z) / 2).const_cpow
+      (Or.inl hπ)) μ).inv (pi_cpow_ne_zero _)
+  have hz : Differentiable ℂ zPlus := by unfold zPlus; fun_prop
+  have hz' : Differentiable ℂ zMinus := by unfold zMinus; fun_prop
+  refine ⟨?_, ?_⟩
+  · have hG : DifferentiableAt ℂ (fun μ : ℂ => Complex.Gamma ((m + μ) / 2)) μ :=
+      (Complex.differentiableAt_Gamma _ hs).comp μ (by fun_prop)
+    have := (hz μ).mul ((h2.mul hG).mul (hA 0))
+    exact this.congr_of_eventuallyEq (Filter.Eventually.of_forall fun ν => by
+      simp only [Pi.mul_apply, powConstA, add_zero]; ring)
+  · have hG : DifferentiableAt ℂ (fun μ : ℂ => Complex.Gamma ((m + μ + 1) / 2)) μ :=
+      (Complex.differentiableAt_Gamma _ hs').comp μ (by fun_prop)
+    have := (hz' μ).mul ((h2.mul hG).mul (hA 1))
+    exact this.congr_of_eventuallyEq (Filter.Eventually.of_forall fun ν => by
+      simp only [Pi.mul_apply, powConstB]; ring)
+
+/-! ## Definitions 33–34 of [Bra24c]: `∂^{−2l}T = E_{2l} ∗ T` as a genuine convolution -/
+
+omit [Nontrivial V] in
+/-- **`δ ∗ T = T`**, a genuine convolution, for every tempered `T`. -/
+theorem isTemperedConvolution_delta (T : 𝓢'(V, ℂ)) :
+    IsTemperedConvolution (TemperedDistribution.delta (0 : V)) T T := by
+  have := isTemperedProduct_of_temperate_left (Q := 𝓕 T) (Function.HasTemperateGrowth.const 1)
+    isFunctionDist_fourier_delta_zero
+  unfold IsTemperedConvolution
+  rwa [TemperedDistribution.smulLeftCLM_const, one_smul] at this
+
+omit [Nontrivial V] in
+/-- `𝓕[−ΔS] = 4π²|ξ|² 𝓕S`. -/
+theorem fourier_neg_laplacian_tempered (S : 𝓢'(V, ℂ)) :
+    𝓕 (-Δ S) = TemperedDistribution.smulLeftCLM ℂ
+      (fun ξ : V => ((2 * π) ^ 2 : ℂ) * ((‖ξ‖ ^ 2 : ℝ) : ℂ)) (𝓕 S) := by
+  rw [TemperedDistribution.laplacian_eq_fourierMultiplierCLM,
+    TemperedDistribution.fourierMultiplierCLM_apply, smulLeftCLM_const_mul _ (by fun_prop)]
+  rw [neg_smul, neg_neg, ← Complex.coe_smul, FourierTransform.fourier_smul,
+    FourierTransform.fourier_fourierInv_eq]
+  push_cast
+  rfl
+
+omit [Nontrivial V] in
+/-- **The derivation rule `−Δ(S ∗ T) = (−ΔS) ∗ T`** for a genuine convolution. -/
+theorem IsTemperedConvolution.negLaplacian_left {S T W : 𝓢'(V, ℂ)}
+    (h : IsTemperedConvolution S T W) : IsTemperedConvolution (-Δ S) T (-Δ W) := by
+  unfold IsTemperedConvolution at h ⊢
+  rw [fourier_neg_laplacian_tempered, fourier_neg_laplacian_tempered]
+  exact IsTemperedProductSum.smulLeftCLM_left h (by fun_prop)
+
+omit [Nontrivial V] in
+theorem IsTemperedConvolution.negLaplacian_iterate_left {S T W : 𝓢'(V, ℂ)}
+    (h : IsTemperedConvolution S T W) (l : ℕ) :
+    IsTemperedConvolution ((fun S : 𝓢'(V, ℂ) => -Δ S)^[l] S) T
+      ((fun S : 𝓢'(V, ℂ) => -Δ S)^[l] W) := by
+  induction l with
+  | zero => exact h
+  | succ l ih =>
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
+    exact ih.negLaplacian_left
+
+omit [Nontrivial V] in
+/-- **`∂^{2l}(E ∗ T) = T`** for a fundamental solution `E` of `(−Δ)ˡ` and a genuine convolution
+`W = E ∗ T`. -/
+theorem negLaplacian_iterate_eq_of_isTemperedConvolution {l : ℕ} {E T W : 𝓢'(V, ℂ)}
+    (hE : (fun S : 𝓢'(V, ℂ) => -Δ S)^[l] E = TemperedDistribution.delta 0)
+    (h : IsTemperedConvolution E T W) : (fun S : 𝓢'(V, ℂ) => -Δ S)^[l] W = T := by
+  have h' := h.negLaplacian_iterate_left l
+  rw [hE] at h'
+  exact h'.unique (isTemperedConvolution_delta T)
+
+/-- **[Bra24c, Definition 34], `n = 2l < m`**: `∂^{2l}(E_{2l} ∗ T) = T`, i.e. `(−Δ)ˡW = T` whenever
+`W = E_{2l} ∗ T` is a genuine convolution, `E_{2l} = Γ(m/2 − l)/(2^{2l}π^{m/2+l}) T*_{−m+2l}`. -/
+theorem negLaplacian_iterate_eq_of_isTemperedConvolution_fundamental {l : ℕ}
+    (hl : Odd (finrank ℝ V) ∨ 2 * l < finrank ℝ V) {T W : 𝓢'(V, ℂ)}
+    (h : IsTemperedConvolution ((Complex.Gamma ((finrank ℝ V : ℂ) / 2 - l) *
+      ((2 : ℂ) ^ (2 * l) * (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2 + l))⁻¹) •
+        tStar V (-(finrank ℝ V : ℂ) + 2 * l)) T W) :
+    (fun S : 𝓢'(V, ℂ) => -Δ S)^[l] W = T :=
+  negLaplacian_iterate_eq_of_isTemperedConvolution
+    (fundamental_even_of_Gamma_ne_zero l (Gamma_half_finrank_sub_ne_zero hl)) h
+
+omit [Nontrivial V] in
+theorem IsTemperedConvolution.negLaplacian_iterate_right {S T W : 𝓢'(V, ℂ)}
+    (h : IsTemperedConvolution S T W) (l : ℕ) :
+    IsTemperedConvolution S ((fun S : 𝓢'(V, ℂ) => -Δ S)^[l] T)
+      ((fun S : 𝓢'(V, ℂ) => -Δ S)^[l] W) :=
+  (h.symm.negLaplacian_iterate_left l).symm
+
+omit [Nontrivial V] in
+/-- **`S ∗ ∂^{2l}δ = ∂^{2l}S`**, a genuine convolution, `∂^{2l} = (−Δ)ˡ`. -/
+theorem isTemperedConvolution_negLaplacian_iterate_delta (S : 𝓢'(V, ℂ)) (l : ℕ) :
+    IsTemperedConvolution S ((fun S : 𝓢'(V, ℂ) => -Δ S)^[l] (TemperedDistribution.delta 0))
+      ((fun S : 𝓢'(V, ℂ) => -Δ S)^[l] S) :=
+  (isTemperedConvolution_delta S).symm.negLaplacian_iterate_right l
+
+omit [Nontrivial V] in
+/-- **`S ∗ ∂_v∂^{2l}δ = ∂_v∂^{2l}S`**, a genuine convolution. -/
+theorem isTemperedConvolution_lineDerivOp_negLaplacian_iterate_delta (S : 𝓢'(V, ℂ)) (l : ℕ)
+    (v : V) :
+    IsTemperedConvolution S (∂_{v} ((fun S : 𝓢'(V, ℂ) => -Δ S)^[l] (TemperedDistribution.delta 0)))
+      (∂_{v} ((fun S : 𝓢'(V, ℂ) => -Δ S)^[l] S)) :=
+  (isTemperedConvolution_negLaplacian_iterate_delta S l).lineDerivOp_right v
+
+/-- **[Bra24c, p. 5319], `n = 2l`: `Eₙ ∗ ∂ⁿδ = ∂ⁿEₙ = δ`**, a genuine convolution: `∂ⁿδ = E_{−n}` is the
+fundamental solution of `∂^{−n}`. -/
+theorem isTemperedConvolution_fundamental_even_delta {l : ℕ}
+    (hl : Odd (finrank ℝ V) ∨ 2 * l < finrank ℝ V) :
+    IsTemperedConvolution ((Complex.Gamma ((finrank ℝ V : ℂ) / 2 - l) *
+      ((2 : ℂ) ^ (2 * l) * (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2 + l))⁻¹) •
+        tStar V (-(finrank ℝ V : ℂ) + 2 * l))
+      ((fun S : 𝓢'(V, ℂ) => -Δ S)^[l] (TemperedDistribution.delta 0))
+      (TemperedDistribution.delta 0) := by
+  have := isTemperedConvolution_negLaplacian_iterate_delta ((Complex.Gamma ((finrank ℝ V : ℂ) / 2 -
+    l) * ((2 : ℂ) ^ (2 * l) * (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2 + l))⁻¹) •
+      tStar V (-(finrank ℝ V : ℂ) + 2 * l)) l
+  rwa [fundamental_even_of_Gamma_ne_zero l (Gamma_half_finrank_sub_ne_zero hl)] at this
+
+/-- `E_{2l+1} = ∂E_{2l+2}` in components: `∂_v E_{2l+2} = E_{2l+1,v}`. -/
+theorem lineDerivOp_fundamental_even_succ (v : V) {l : ℕ}
+    (hl : Odd (finrank ℝ V) ∨ 2 * (l + 1) < finrank ℝ V) :
+    ∂_{v} ((Complex.Gamma ((finrank ℝ V : ℂ) / 2 - (l + 1 : ℕ)) *
+      ((2 : ℂ) ^ (2 * (l + 1)) * (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2 + (l + 1 : ℕ)))⁻¹) •
+        tStar V (-(finrank ℝ V : ℂ) + 2 * (l + 1 : ℕ))) =
+      (-(Complex.Gamma ((finrank ℝ V : ℂ) / 2 - l) *
+        ((2 : ℂ) ^ (2 * l + 1) * (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2 + l + 1))⁻¹)) •
+          uStar V v (-(finrank ℝ V : ℂ) + 2 * l + 1) := by
+  have hG := Gamma_half_finrank_sub_ne_zero (V := V) hl
+  set z : ℂ := (finrank ℝ V : ℂ) / 2 - (l + 1 : ℕ) with hz
+  have hz0 : z ≠ 0 := fun h0 => hG (by rw [h0, Complex.Gamma_zero])
+  have hΓ : Complex.Gamma ((finrank ℝ V : ℂ) / 2 - l) = z * Complex.Gamma z := by
+    rw [← Complex.Gamma_add_one z hz0, hz]; congr 1; push_cast; ring
+  have hπ : (π : ℂ) ≠ 0 := by exact_mod_cast pi_ne_zero
+  rw [LineDeriv.lineDerivOp_smul, lineDerivOp_tStar, smul_smul, hΓ,
+    show -(finrank ℝ V : ℂ) + 2 * ((l + 1 : ℕ) : ℂ) - 1 = -(finrank ℝ V : ℂ) + 2 * l + 1 by
+      push_cast; ring,
+    show (finrank ℝ V : ℂ) / 2 + ((l + 1 : ℕ) : ℂ) = (finrank ℝ V : ℂ) / 2 + l + 1 by
+      push_cast; ring]
+  congr 1
+  have := pi_cpow_ne_zero ((finrank ℝ V : ℂ) / 2 + l + 1)
+  rw [show -(finrank ℝ V : ℂ) + 2 * ((l + 1 : ℕ) : ℂ) = -2 * z by rw [hz]; push_cast; ring,
+    pow_succ, show 2 * (l + 1) = 2 * l + 1 + 1 by ring, pow_succ]
+  field_simp
+  ring
+
+omit [Nontrivial V] in
+/-- **`∂^{2l+1}(E′ ∗ T) = T` in components**: for `E` a fundamental solution of `(−Δ)^{l+1}` and
+`Kᵢ = ∂_{bᵢ}E`, genuine convolutions `U = E ∗ T` and `Wᵢ = Kᵢ ∗ T` give the scalar part
+`(−Δ)ˡ(−∑ᵢ∂_{bᵢ}Wᵢ) = T` and `∂_{bᵢ}Wⱼ = ∂_{bⱼ}Wᵢ`. -/
+theorem negLaplacian_iterate_sum_eq_of_isTemperedConvolution {ι : Type*} [Fintype ι]
+    (b : OrthonormalBasis ι ℝ V) {l : ℕ} {E T U : 𝓢'(V, ℂ)} {K W : ι → 𝓢'(V, ℂ)}
+    (hE : (fun S : 𝓢'(V, ℂ) => -Δ S)^[l + 1] E = TemperedDistribution.delta 0)
+    (hK : ∀ i, ∂_{b i} E = K i) (hU : IsTemperedConvolution E T U)
+    (hW : ∀ i, IsTemperedConvolution (K i) T (W i)) :
+    (fun S : 𝓢'(V, ℂ) => -Δ S)^[l] (-∑ i, ∂_{b i} (W i)) = T ∧
+      ∀ i j, ∂_{b i} (W j) = ∂_{b j} (W i) := by
+  have hWU : ∀ i, W i = ∂_{b i} U := fun i => (hW i).unique (by
+    rw [← hK i]; exact hU.lineDerivOp_left (b i))
+  refine ⟨?_, fun i j => by rw [hWU, hWU, lineDerivOp_lineDerivOp_comm]⟩
+  simp only [hWU]
+  rw [← TemperedDistribution.laplacian_eq_sum b]
+  change (fun S : 𝓢'(V, ℂ) => -Δ S)^[l] ((fun S : 𝓢'(V, ℂ) => -Δ S) U) = T
+  rw [← Function.iterate_succ_apply]
+  exact negLaplacian_iterate_eq_of_isTemperedConvolution hE hU
+
+omit [Nontrivial V] in
+/-- **`∂^{2l+1}E′ = δ` in components** for `E′ᵥ = ∂_vE`, `E` a fundamental solution of
+`(−Δ)^{l+1}`: the scalar part `(−Δ)ˡ(−∑ᵢ∂_{bᵢ}E′_{bᵢ}) = δ` and `∂_uE′_v = ∂_vE′_u`. -/
+theorem fundamental_odd_of_lineDerivOp {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V)
+    {l : ℕ} {E : 𝓢'(V, ℂ)} {K : V → 𝓢'(V, ℂ)}
+    (hE : (fun S : 𝓢'(V, ℂ) => -Δ S)^[l + 1] E = TemperedDistribution.delta 0)
+    (hK : ∀ v, ∂_{v} E = K v) :
+    (fun S : 𝓢'(V, ℂ) => -Δ S)^[l] (-∑ i, ∂_{b i} (K (b i))) = TemperedDistribution.delta 0 ∧
+      ∀ u v : V, ∂_{u} (K v) = ∂_{v} (K u) := by
+  refine ⟨?_, fun u v => by rw [← hK, ← hK, lineDerivOp_lineDerivOp_comm]⟩
+  simp only [← hK]
+  rw [← TemperedDistribution.laplacian_eq_sum b]
+  change (fun S : 𝓢'(V, ℂ) => -Δ S)^[l] ((fun S : 𝓢'(V, ℂ) => -Δ S) E) = _
+  rw [← Function.iterate_succ_apply]
+  exact hE
+
+/-- **[Bra24c, Definition 34], `n = 2l + 1`**, the convolution with the vector kernel read in
+components as in [BDKDE06] (`utConv`, `uuConv`): `∂^{2l+1}(E_{2l+1} ∗ T) = T` for
+`W = ∑ₖ eₖ(E_{2l+1,k} ∗ T)`, each `E_{2l+1,k} ∗ T` a genuine convolution, whenever `E_{2l+2} ∗ T` is
+one too: the scalar part `(−Δ)ˡ(−∑ᵢ ∂_{bᵢ}Wᵢ) = T` and the bivector part `∂_{bᵢ}Wⱼ − ∂_{bⱼ}Wᵢ`
+vanishes. -/
+theorem fundamental_odd_isTemperedConvolution {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℝ V)
+    {l : ℕ} (hl : Odd (finrank ℝ V) ∨ 2 * (l + 1) < finrank ℝ V) {T U : 𝓢'(V, ℂ)} {W : ι → 𝓢'(V, ℂ)}
+    (hU : IsTemperedConvolution ((Complex.Gamma ((finrank ℝ V : ℂ) / 2 - (l + 1 : ℕ)) *
+      ((2 : ℂ) ^ (2 * (l + 1)) * (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2 + (l + 1 : ℕ)))⁻¹) •
+        tStar V (-(finrank ℝ V : ℂ) + 2 * (l + 1 : ℕ))) T U)
+    (hW : ∀ i, IsTemperedConvolution ((-(Complex.Gamma ((finrank ℝ V : ℂ) / 2 - l) *
+        ((2 : ℂ) ^ (2 * l + 1) * (π : ℂ) ^ ((finrank ℝ V : ℂ) / 2 + l + 1))⁻¹)) •
+          uStar V (b i) (-(finrank ℝ V : ℂ) + 2 * l + 1)) T (W i)) :
+    (fun S : 𝓢'(V, ℂ) => -Δ S)^[l] (-∑ i, ∂_{b i} (W i)) = T ∧
+      ∀ i j, ∂_{b i} (W j) = ∂_{b j} (W i) :=
+  negLaplacian_iterate_sum_eq_of_isTemperedConvolution b
+    (fundamental_even_of_Gamma_ne_zero (l + 1) (Gamma_half_finrank_sub_ne_zero hl))
+    (fun i => lineDerivOp_fundamental_even_succ (b i) hl) hU hW
 
 end ClassicalAnalysis

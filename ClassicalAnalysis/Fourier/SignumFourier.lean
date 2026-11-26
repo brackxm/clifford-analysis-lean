@@ -45,9 +45,9 @@ with Schwartz test functions:
 
 Functionals are linear, without topology, as in `Distribution/Signum.lean`; the source's
 `ωφ` is a vector, represented here by the functional `v ↦ φ(x)⟨ω(x), v⟩`. Example 9 is proved on the
-strip only, where `T_λ` is the function `|x|^λ`: past it `F[T_λ]` needs the continuation of plan item
-6b. The Hilbert transform of signumdistributions [Bra24b, §7] rests on `H ∗ H = δ` and on products
-and convolutions of tempered distributions, which are not built.
+strip only, where `T_λ` is the function `|x|^λ`; complex `λ`, values in `ℂ ⊗ ℝ_{0,m}`, products,
+convolutions and the Hilbert transform of [Bra24b, §§2–7] are in
+`CliffordAnalysis/Distribution/TemperedClifford.lean` and the modules built on it.
 
 See the reference key in `references.md`.
 -/

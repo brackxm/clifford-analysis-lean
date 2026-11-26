@@ -65,14 +65,14 @@ theorem eq_zero_of_radiusSq_harmonic
 alias eq_zero_of_radiusSquared_harmonic := eq_zero_of_radiusSq_harmonic
 
 /-- The squared-radius image of the degree-`d` homogeneous piece. -/
-private def homogeneousRadiusSqSubmodule (n d : ℕ) :
+def homogeneousRadiusSqSubmodule (n d : ℕ) :
     Submodule ℝ (CliffordPolynomial n) :=
   ((homogeneousCliffordSubmodule n d).restrictScalars ℝ).map
     (polynomialRadiusSqLinearMap (n := n))
 
 /-- In positive dimension, the harmonic piece and the squared-radius image
 of the preceding-by-two homogeneous piece have trivial intersection. -/
-private theorem homogeneousHarmonic_disjoint_radiusSq
+theorem homogeneousHarmonic_disjoint_radiusSq
     {n d : ℕ} (hn : 0 < n) :
     Disjoint
       (homogeneousHarmonicSubmodule n (d + 2))
@@ -84,7 +84,7 @@ private theorem homogeneousHarmonic_disjoint_radiusSq
 
 /-- The degree-`d+2` homogeneous piece is the sum of its harmonic part and
 the squared-radius image of the degree-`d` homogeneous piece. -/
-private theorem homogeneousCliffordSubmodule_eq_sup_harmonic_radiusSq
+theorem homogeneousCliffordSubmodule_eq_sup_harmonic_radiusSq
     {n d : ℕ} (hn : 0 < n) :
     (homogeneousCliffordSubmodule n (d + 2)).restrictScalars ℝ =
       homogeneousHarmonicSubmodule n (d + 2) ⊔
@@ -98,7 +98,7 @@ private theorem homogeneousCliffordSubmodule_eq_sup_harmonic_radiusSq
     exact polynomialRadiusSq_mem_homogeneous hq
 
 /-- The homogeneous harmonic/radial Fischer splitting as a direct sum. -/
-private theorem homogeneousHarmonic_radial_fischer_directSum
+theorem homogeneousHarmonic_radial_fischer_directSum
     {n d : ℕ} (hn : 0 < n) :
     (homogeneousCliffordSubmodule n (d + 2)).restrictScalars ℝ =
         homogeneousHarmonicSubmodule n (d + 2) ⊔

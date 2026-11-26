@@ -1058,7 +1058,7 @@ theorem exists_eq_halfSpaceExt_of_harmonic (hn : 0 < n) (hU : ContDiffOn ℝ 2 U
     have hc1 : Continuous fun x => U (x, t) :=
       hU.continuousOn.comp_continuous (continuous_id.prodMk continuous_const) fun _ => ht
     have hc2 : Continuous fun x => halfSpaceExt G (x, t) :=
-      (contDiffOn_halfSpaceExt hG).continuousOn.comp_continuous
+      (contDiffOn_halfSpaceExt hG.halfSpaceSymbol).continuousOn.comp_continuous
         (continuous_id.prodMk continuous_const) fun _ => ht
     exact congrFun ((Continuous.ae_eq_iff_eq volume hc1 hc2).1 hae) x
   -- and everywhere by continuity
@@ -1076,7 +1076,7 @@ theorem exists_eq_halfSpaceExt_of_harmonic (hn : 0 < n) (hU : ContDiffOn ℝ 2 U
   have hq' : Tendsto (fun k => (q.1, t k)) atTop (𝓝 q) := by
     simpa using (tendsto_const_nhds (x := q.1)).prodMk_nhds ht
   have h1 := ((hU.continuousOn.continuousAt (hS.mem_nhds hq)).tendsto).comp hq'
-  have h2 := (((contDiffOn_halfSpaceExt hG).continuousOn.continuousAt
+  have h2 := (((contDiffOn_halfSpaceExt hG.halfSpaceSymbol).continuousOn.continuousAt
     (hS.mem_nhds hq)).tendsto).comp hq'
   refine tendsto_nhds_unique h1 (h2.congr fun k => ?_)
   exact (hlat _ k q.1).symm
@@ -1157,17 +1157,10 @@ def halfSpaceExtSymbol (s : ℝ) (y : EuclideanSpace ℝ (Fin n) × ℝ)
   (2 * Real.pi * Complex.I * (inner ℝ ξ y.1 : ℂ) - (2 * Real.pi * ‖ξ‖ * y.2 : ℝ)) *
     (Real.exp (-(2 * Real.pi * ‖ξ‖ * s)) : ℂ)
 
-omit [CompleteSpace F] in
-/-- **The damped symbol is bounded**, so `e^{−2π|ξ|s}σ G ∈ L²` for `G ∈ L²`, `s > 0`. -/
-theorem memLp_halfSpaceExtSymbol_smul (hG : MemLp G 2) {s : ℝ} (hs : 0 < s) (y : 𝔼 × ℝ) :
-    MemLp (fun ξ => halfSpaceExtSymbol s y ξ • G ξ) 2 := by
+/-- **The damped symbol is bounded** for `s > 0`. -/
+theorem norm_halfSpaceExtSymbol_le {s : ℝ} (hs : 0 < s) (y : 𝔼 × ℝ) (ξ : 𝔼) :
+    ‖halfSpaceExtSymbol s y ξ‖ ≤ 2 * Real.pi * (‖y.1‖ + |y.2|) * (1 + 1 / (2 * Real.pi * s)) := by
   have hπ := Real.pi_pos
-  refine hG.of_le_mul (c := 2 * Real.pi * (‖y.1‖ + |y.2|) * (1 + 1 / (2 * Real.pi * s)))
-    ((by simp only [halfSpaceExtSymbol]; fun_prop : Continuous fun ξ : 𝔼 =>
-      halfSpaceExtSymbol s y ξ).aestronglyMeasurable.smul hG.aestronglyMeasurable)
-    (ae_of_all _ fun ξ => ?_)
-  rw [norm_smul]
-  refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
   have h1 : ‖(2 * Real.pi * Complex.I * (inner ℝ ξ y.1 : ℂ) - (2 * Real.pi * ‖ξ‖ * y.2 : ℝ))‖ ≤
       2 * Real.pi * (‖y.1‖ + |y.2|) * (1 + ‖ξ‖) := by
     refine (norm_sub_le _ _).trans ?_
@@ -1197,13 +1190,35 @@ theorem memLp_halfSpaceExtSymbol_smul (hG : MemLp G 2) {s : ℝ} (hs : 0 < s) (y
     _ ≤ _ := by gcongr
 
 omit [CompleteSpace F] in
+/-- **The damped symbol keeps a symbol admissible**: `e^{−2π|ξ|s}σ G` is admissible for an
+admissible `G`, `s > 0`. -/
+theorem HalfSpaceSymbol.halfSpaceExtSymbol_smul (hG : HalfSpaceSymbol G) {s : ℝ} (hs : 0 < s)
+    (y : 𝔼 × ℝ) : HalfSpaceSymbol fun ξ => halfSpaceExtSymbol s y ξ • G ξ := by
+  have hm : AEStronglyMeasurable (fun ξ : 𝔼 => halfSpaceExtSymbol s y ξ) volume :=
+    (by simp only [halfSpaceExtSymbol]; fun_prop : Continuous fun ξ : 𝔼 =>
+      halfSpaceExtSymbol s y ξ).aestronglyMeasurable
+  refine ⟨hm.smul hG.1, fun z hz => ((hG.2 z hz).const_mul
+    (2 * Real.pi * (‖y.1‖ + |y.2|) * (1 + 1 / (2 * Real.pi * s)))).mono'
+    ((by fun_prop : Continuous fun ξ : 𝔼 => (1 + ‖ξ‖) * Real.exp (-(2 * Real.pi * ‖ξ‖ * z))
+      ).aestronglyMeasurable.mul (hm.smul hG.1).norm) (ae_of_all _ fun ξ => ?_)⟩
+  rw [Real.norm_of_nonneg (by positivity), norm_smul]
+  have h := norm_halfSpaceExtSymbol_le hs y ξ
+  have h0 : 0 ≤ (1 + ‖ξ‖) * Real.exp (-(2 * Real.pi * ‖ξ‖ * z)) := by positivity
+  calc (1 + ‖ξ‖) * Real.exp (-(2 * Real.pi * ‖ξ‖ * z)) * (‖halfSpaceExtSymbol s y ξ‖ * ‖G ξ‖)
+      ≤ (1 + ‖ξ‖) * Real.exp (-(2 * Real.pi * ‖ξ‖ * z)) *
+          ((2 * Real.pi * (‖y.1‖ + |y.2|) * (1 + 1 / (2 * Real.pi * s))) * ‖G ξ‖) := by
+        gcongr
+    _ = _ := by ring
+
+omit [CompleteSpace F] in
 /-- **The derivatives of the extension are extensions**: for `0 < s < p.2`,
 `DU(p)(v, t) = 𝓕⁻(e^{−2π|ξ|(p.2 − s)} σ G)(p.1)`, `σ = (2πi⟨ξ, v⟩ − 2π|ξ|t)e^{−2π|ξ|s}`. -/
-theorem fderiv_halfSpaceExt_eq_shift (hG : MemLp G 2) {s : ℝ} (hs : 0 < s) {p : 𝔼 × ℝ}
+theorem fderiv_halfSpaceExt_eq_shift (hG : HalfSpaceSymbol G) {s : ℝ} (hs : 0 < s) {p : 𝔼 × ℝ}
     (hp : s < p.2) (y : 𝔼 × ℝ) :
     fderiv ℝ (halfSpaceExt G) p y =
       halfSpaceExt (fun ξ => halfSpaceExtSymbol s y ξ • G ξ) (p + (0, -s)) := by
-  rw [show y = (y.1, y.2) from rfl, fderiv_halfSpaceExt hG (by linarith) y.1 y.2, halfSpaceExt]
+  rw [show y = (y.1, y.2) from rfl, fderiv_halfSpaceExt hG (by linarith) y.1 y.2,
+    halfSpaceExt]
   simp only [Prod.fst_add, Prod.snd_add, add_zero]
   refine congrArg (fun f : 𝔼 → F => 𝓕⁻ f p.1) (funext fun ξ => ?_)
   rw [← Complex.coe_smul, smul_smul, halfSpaceExtSymbol]
@@ -1217,7 +1232,7 @@ theorem fderiv_halfSpaceExt_eq_shift (hG : MemLp G 2) {s : ℝ} (hs : 0 < s) {p 
   ring
 
 omit [CompleteSpace F] in
-theorem contDiffOn_fderiv_halfSpaceExt_apply (hG : MemLp G 2) (y : 𝔼 × ℝ) :
+theorem contDiffOn_fderiv_halfSpaceExt_apply (hG : HalfSpaceSymbol G) (y : 𝔼 × ℝ) :
     ContDiffOn ℝ 1 (fun p => fderiv ℝ (halfSpaceExt G) p y) {q | 0 < q.2} := by
   intro q hq
   have hq : (0 : ℝ) < q.2 := hq
@@ -1225,7 +1240,7 @@ theorem contDiffOn_fderiv_halfSpaceExt_apply (hG : MemLp G 2) (y : 𝔼 × ℝ) 
   have hO : IsOpen {p : 𝔼 × ℝ | q.2 / 2 < p.2} := isOpen_lt continuous_const continuous_snd
   have hc : ContDiffOn ℝ 1 (fun p => halfSpaceExt (fun ξ => halfSpaceExtSymbol (q.2 / 2) y ξ • G ξ)
       (p + (0, -(q.2 / 2)))) {p : 𝔼 × ℝ | q.2 / 2 < p.2} :=
-    (contDiffOn_halfSpaceExt (memLp_halfSpaceExtSymbol_smul hG hs y)).comp
+    (contDiffOn_halfSpaceExt (hG.halfSpaceExtSymbol_smul hs y)).comp
       (contDiff_id.add contDiff_const).contDiffOn fun p hp => by
         change q.2 / 2 < p.2 at hp
         change 0 < p.2 + -(q.2 / 2)
@@ -1235,17 +1250,18 @@ theorem contDiffOn_fderiv_halfSpaceExt_apply (hG : MemLp G 2) (y : 𝔼 × ℝ) 
 
 omit [CompleteSpace F] in
 /-- **The extension is `C²`** on the open upper half space. -/
-theorem contDiffOn_two_halfSpaceExt (hG : MemLp G 2) :
+theorem contDiffOn_two_halfSpaceExt (hG : HalfSpaceSymbol G) :
     ContDiffOn ℝ 2 (halfSpaceExt G) {q | 0 < q.2} := by
   have hS : IsOpen {q : 𝔼 × ℝ | 0 < q.2} := isOpen_lt continuous_const continuous_snd
   rw [show (2 : WithTop ℕ∞) = 1 + 1 by norm_num, contDiffOn_succ_iff_fderiv_of_isOpen hS]
-  refine ⟨fun q hq => (hasFDerivAt_halfSpaceExt hG hq).differentiableAt.differentiableWithinAt,
+  refine ⟨fun q hq =>
+    (hasFDerivAt_halfSpaceExt hG hq).differentiableAt.differentiableWithinAt,
     by simp, ?_⟩
   exact contDiffOn_clm_apply.2 fun y => contDiffOn_fderiv_halfSpaceExt_apply hG y
 
 omit [CompleteSpace F] in
 /-- The second derivative of the extension, `D(DU(·)(v, t))(p)(w, r)`, through the shift. -/
-theorem fderiv_fderiv_halfSpaceExt (hG : MemLp G 2) {p : 𝔼 × ℝ} (hp : 0 < p.2) (y y' : 𝔼 × ℝ) :
+theorem fderiv_fderiv_halfSpaceExt (hG : HalfSpaceSymbol G) {p : 𝔼 × ℝ} (hp : 0 < p.2) (y y' : 𝔼 × ℝ) :
     fderiv ℝ (fun p => fderiv ℝ (halfSpaceExt G) p y) p y' =
       𝓕⁻ (fun ξ => ((2 * Real.pi * Complex.I * (inner ℝ ξ y'.1 : ℂ) -
         (2 * Real.pi * ‖ξ‖ * y'.2 : ℝ)) * (Real.exp (-(2 * Real.pi * ‖ξ‖ * (p.2 / 2))) : ℂ)) •
@@ -1257,7 +1273,7 @@ theorem fderiv_fderiv_halfSpaceExt (hG : MemLp G 2) {p : 𝔼 × ℝ} (hp : 0 < 
     Filter.eventually_of_mem (hO.mem_nhds (by change p.2 / 2 < p.2; linarith))
       fun q hq => fderiv_halfSpaceExt_eq_shift hG hs hq y
   rw [hev.fderiv_eq, fderiv_comp_add_right, show y' = (y'.1, y'.2) from rfl,
-    fderiv_halfSpaceExt (memLp_halfSpaceExtSymbol_smul hG hs y) (by
+    fderiv_halfSpaceExt (hG.halfSpaceExtSymbol_smul hs y) (by
       simp only [Prod.snd_add]; linarith) y'.1 y'.2]
   simp only [Prod.fst_add, Prod.snd_add, add_zero]
   rw [show p.2 + -(p.2 / 2) = p.2 / 2 by ring]
@@ -1265,14 +1281,15 @@ theorem fderiv_fderiv_halfSpaceExt (hG : MemLp G 2) {p : 𝔼 × ℝ} (hp : 0 < 
 omit [CompleteSpace F] in
 /-- **The extension is harmonic**: `ΔU = 0` on the open upper half space, the symbols adding up
 to `(2π|ξ|)² + ∑ⱼ (2πiξⱼ)² = 0`. -/
-theorem halfSpaceLaplacian_halfSpaceExt (hG : MemLp G 2) {q : 𝔼 × ℝ} (hq : 0 < q.2) :
+theorem halfSpaceLaplacian_halfSpaceExt (hG : HalfSpaceSymbol G) {q : 𝔼 × ℝ} (hq : 0 < q.2) :
     halfSpaceLaplacian (halfSpaceExt G) q = 0 := by
   have hs : 0 < q.2 / 2 := half_pos hq
   have hint : ∀ (y : 𝔼 × ℝ) (v : 𝔼) (t : ℝ), Integrable fun ξ =>
       ((2 * Real.pi * Complex.I * (inner ℝ ξ v : ℂ) - (2 * Real.pi * ‖ξ‖ * t : ℝ)) *
         (Real.exp (-(2 * Real.pi * ‖ξ‖ * (q.2 / 2))) : ℂ)) •
           halfSpaceExtSymbol (q.2 / 2) y ξ • G ξ := fun y v t =>
-    integrable_fderiv_halfSpaceExt_integrand (memLp_halfSpaceExtSymbol_smul hG hs y) hs v t
+    integrable_fderiv_halfSpaceExt_integrand (hG.halfSpaceExtSymbol_smul hs y) hs
+      v t
   rw [halfSpaceLaplacian]
   simp only [fderiv_fderiv_halfSpaceExt hG hq]
   rw [← fourierInv_sum_of_integrable _
@@ -1314,7 +1331,7 @@ theorem halfSpaceLaplacian_halfSpaceExt (hG : MemLp G 2) {q : 𝔼 × ℝ} (hq :
 
 omit [CompleteSpace F] in
 /-- **The extension of `G ∈ L²` is harmonic and `C²`** on the open upper half space. -/
-theorem harmonic_halfSpaceExt (hG : MemLp G 2) :
+theorem harmonic_halfSpaceExt (hG : HalfSpaceSymbol G) :
     ContDiffOn ℝ 2 (halfSpaceExt G) {q | 0 < q.2} ∧
       ∀ q : 𝔼 × ℝ, 0 < q.2 → halfSpaceLaplacian (halfSpaceExt G) q = 0 :=
   ⟨contDiffOn_two_halfSpaceExt hG, fun _ hq => halfSpaceLaplacian_halfSpaceExt hG hq⟩

@@ -185,18 +185,6 @@ theorem integral_one_sub_sq_rpow_mul_gegenbauer_odd (α lam : ℝ) (j : ℕ) :
 
 /-! ### Even `k` -/
 
-/-- `(2y)_{2j} = 4^j (y)_j (y + 1/2)_j`. -/
-theorem ascPochhammer_eval_two_mul (y : ℝ) (j : ℕ) :
-    (ascPochhammer ℝ (2 * j)).eval (2 * y) =
-      4 ^ j * (ascPochhammer ℝ j).eval y * (ascPochhammer ℝ j).eval (y + 1 / 2) := by
-  induction j with
-  | zero => simp
-  | succ j ih =>
-    rw [show 2 * (j + 1) = 2 * j + 1 + 1 by ring, ascPochhammer_succ_eval, ascPochhammer_succ_eval,
-      ih, ascPochhammer_succ_eval, ascPochhammer_succ_eval]
-    push_cast
-    ring
-
 /-- `(2j)! = 4^j j! (1/2)_j`. -/
 theorem factorial_two_mul_eq (j : ℕ) :
     (((2 * j) ! : ℕ) : ℝ) = 4 ^ j * (j ! : ℝ) * (ascPochhammer ℝ j).eval (1 / 2) := by

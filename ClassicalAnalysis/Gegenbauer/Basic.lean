@@ -8,12 +8,12 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Pochhammer
 public import Mathlib.Algebra.Polynomial.Derivative
-public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Polynomial.Roots
 public import Mathlib.Algebra.CharZero.Infinite
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.LinearCombination
+public import Mathlib.LinearAlgebra.Complex.Module
 
 /-!
 # The Gegenbauer polynomials `C_k^μ` on the real line
@@ -44,7 +44,13 @@ by the three-term recurrence [DLMF, (18.9.1) and Table 18.9.1]
   (`gegenbauerPolynomial_eval_one`);
 * the derivative `d/dt C_{k+1}^μ = 2μ C_k^{μ+1}` [DLMF, (18.9.19)];
 * the Gegenbauer differential equation `(1 − t²) y'' − (2μ + 1) t y' + k(k + 2μ) y = 0`
-  [DLMF, Table 18.8.1].
+  [DLMF, Table 18.8.1];
+* lowering the parameter, `2(μ − 1)((1 − t²)C_k^μ′ + (1 − 2μ)t C_k^μ)
+  = −(k + 1)(k + 2μ − 1)C_{k+1}^{μ−1}` (`gegenbauerPolynomial_sub_one_succ`), and at the imaginary
+  point, for `f_k(w) = i^k C_k^μ(iw)`: `2(μ − 1)((1 + w²)f_k′ − (1 − 2μ)w f_k)
+  = −(k + 1)(k + 2μ − 1)i^{k+1}C_{k+1}^{μ−1}(iw)` (`gegenbauerPolynomial_sub_one_succ_I`), the
+  recurrence of the downstream potentials of [BDeBDeS14, §4.3]
+  (`ClassicalAnalysis/HalfSpace/PotentialGegenbauer.lean`).
 
 Everything is proved on coefficients, with no hypothesis on `μ`.  The generating function
 is in `Gegenbauer/GeneratingFunction.lean`; orthogonality on `(−1, 1)` is in
@@ -551,6 +557,123 @@ theorem gegenbauerPolynomial_eval_one (μ : ℝ) :
       have : (0 : ℝ) < k.factorial := by positivity
       field_simp
       ring
+
+/-! ### Lowering the parameter -/
+
+/-- The coefficients of `(1 − t²)p′ + a t p`: `p₁` at `t⁰`, `(i + 2)p_{i+2} + (a − i)p_i` at
+`t^{i+1}`. -/
+theorem coeff_one_sub_X_sq_mul_derivative_add (p : ℝ[X]) (a : ℝ) (i : ℕ) :
+    ((1 - X ^ 2) * derivative p + C a * X * p).coeff (i + 1) =
+      ((i : ℝ) + 2) * p.coeff (i + 2) + (a - i) * p.coeff i := by
+  rw [sub_mul, one_mul, coeff_add, coeff_sub, mul_assoc, coeff_C_mul, coeff_X_mul,
+    coeff_derivative, coeff_X_pow_mul']
+  rcases i with _ | i
+  · simp
+    ring
+  · rw [ite_eq_left (by omega), show i + 1 + 1 - 2 = i by omega, coeff_derivative]
+    push_cast
+    ring
+
+/-- The constant coefficient of `(1 − t²)p′ + a t p` is `p₁`. -/
+theorem coeff_zero_one_sub_X_sq_mul_derivative_add (p : ℝ[X]) (a : ℝ) :
+    ((1 - X ^ 2) * derivative p + C a * X * p).coeff 0 = p.coeff 1 := by
+  simp [coeff_derivative]
+
+/-- **Lowering the parameter**: `2(μ − 1)((1 − t²)C_k^μ′ + (1 − 2μ)t C_k^μ)
+= −(k + 1)(k + 2μ − 1) C_{k+1}^{μ−1}`. -/
+theorem gegenbauerPolynomial_sub_one_succ (μ : ℝ) (k : ℕ) :
+    C (2 * (μ - 1)) * ((1 - X ^ 2) * derivative (gegenbauerPolynomial μ k) +
+        C (1 - 2 * μ) * X * gegenbauerPolynomial μ k) =
+      C (-(((k : ℝ) + 1) * (k + 2 * μ - 1))) * gegenbauerPolynomial (μ - 1) (k + 1) := by
+  have hP : ∀ n : ℕ, (ascPochhammer ℝ (n + 1)).eval (μ - 1) =
+      (μ - 1) * (ascPochhammer ℝ n).eval μ := fun n => by
+    rw [eval_ascPochhammer_succ_eq_mul_eval_add_one, sub_add_cancel]
+  ext n
+  rw [coeff_C_mul, coeff_C_mul]
+  rcases n with _ | i
+  · rw [coeff_zero_one_sub_X_sq_mul_derivative_add]
+    rcases Nat.even_or_odd (k + 1) with ⟨j, hj⟩ | ⟨j, hj⟩
+    · obtain ⟨j, rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
+      obtain rfl : k = 1 + 2 * j := by omega
+      rw [coeff_gegenbauerPolynomial_add_two_mul,
+        show 1 + 2 * j + 1 = 0 + 2 * (j + 1) by ring, coeff_gegenbauerPolynomial_add_two_mul,
+        show 0 + (j + 1) = j + 1 by ring, hP, show 1 + j = j + 1 by ring,
+        ascPochhammer_succ_eval]
+      simp only [Nat.factorial_succ, pow_succ, Nat.factorial_zero]
+      push_cast
+      have : (0 : ℝ) < j.factorial := by positivity
+      field_simp
+      ring
+    · obtain rfl : k = 2 * j := by omega
+      rw [show 2 * j + 1 = 0 + 2 * j + 1 by ring, coeff_gegenbauerPolynomial_add_two_mul_add_one]
+      rcases j with _ | j
+      · rw [coeff_gegenbauerPolynomial_of_lt μ (by omega)]; ring
+      · rw [show 2 * (j + 1) = 1 + 2 * j + 1 by ring,
+          coeff_gegenbauerPolynomial_add_two_mul_add_one]; ring
+  · rw [coeff_one_sub_X_sq_mul_derivative_add]
+    rcases lt_or_ge k i with h | h
+    · rw [coeff_gegenbauerPolynomial_of_lt μ (by omega), coeff_gegenbauerPolynomial_of_lt μ h,
+        coeff_gegenbauerPolynomial_of_lt _ (by omega)]
+      ring
+    obtain ⟨d, rfl⟩ : ∃ d, k = i + d := ⟨k - i, by omega⟩
+    rcases Nat.even_or_odd d with ⟨j, rfl⟩ | ⟨j, rfl⟩
+    · rw [show i + (j + j) = i + 2 * j by ring, coeff_gegenbauerPolynomial_add_two_mul,
+        show i + 2 * j + 1 = (i + 1) + 2 * j by ring, coeff_gegenbauerPolynomial_add_two_mul,
+        show i + 1 + j = (i + j) + 1 by ring, hP]
+      rcases j with _ | j
+      · rw [coeff_gegenbauerPolynomial_of_lt μ (by omega)]
+        simp only [Nat.factorial_succ, pow_succ, Nat.factorial_zero]
+        push_cast
+        have : (0 : ℝ) < i.factorial := by positivity
+        field_simp
+        ring
+      · rw [show i + 2 * (j + 1) = (i + 2) + 2 * j by ring, coeff_gegenbauerPolynomial_add_two_mul,
+          show i + 2 + j = (i + (j + 1)) + 1 by ring, ascPochhammer_succ_eval]
+        simp only [Nat.factorial_succ, pow_succ]
+        push_cast
+        have : (0 : ℝ) < i.factorial := by positivity
+        have : (0 : ℝ) < j.factorial := by positivity
+        field_simp
+        ring
+    · rw [show i + (2 * j + 1) = i + 2 * j + 1 by ring,
+        coeff_gegenbauerPolynomial_add_two_mul_add_one,
+        show i + 2 * j + 1 + 1 = (i + 1) + 2 * j + 1 by ring,
+        coeff_gegenbauerPolynomial_add_two_mul_add_one]
+      rcases j with _ | j
+      · rw [coeff_gegenbauerPolynomial_of_lt μ (by omega)]; ring
+      · rw [show i + 2 * (j + 1) + 1 = (i + 2) + 2 * j + 1 by ring,
+          coeff_gegenbauerPolynomial_add_two_mul_add_one]; ring
+
+
+open Complex in
+/-- **At the imaginary point**: `f_k(w) = i^k C_k^μ(iw)` satisfies
+`2(μ − 1)((1 + w²)f_k′ − (1 − 2μ)w f_k) = −(k + 1)(k + 2μ − 1) i^{k+1}C_{k+1}^{μ−1}(iw)`. -/
+theorem gegenbauerPolynomial_sub_one_succ_I (μ : ℝ) (k : ℕ) :
+    C ((2 * (μ - 1) : ℝ) : ℂ) * ((1 + X ^ 2) * derivative (C (I ^ k) *
+        ((gegenbauerPolynomial μ k).map (algebraMap ℝ ℂ)).comp (C I * X)) -
+      C ((1 - 2 * μ : ℝ) : ℂ) * X * (C (I ^ k) *
+        ((gegenbauerPolynomial μ k).map (algebraMap ℝ ℂ)).comp (C I * X))) =
+      C ((-(((k : ℝ) + 1) * (k + 2 * μ - 1)) : ℝ) : ℂ) * (C (I ^ (k + 1)) *
+        ((gegenbauerPolynomial (μ - 1) (k + 1)).map (algebraMap ℝ ℂ)).comp (C I * X)) := by
+  have h := congrArg (fun p : ℝ[X] => ((p.map (algebraMap ℝ ℂ)).comp (C I * X)).eval)
+    (gegenbauerPolynomial_sub_one_succ μ k)
+  refine Polynomial.funext fun z => ?_
+  have hz := congrFun h z
+  simp only [Polynomial.map_mul, Polynomial.map_add, Polynomial.map_sub, Polynomial.map_C,
+    Polynomial.map_X, Polynomial.map_pow, Polynomial.map_one, mul_comp, add_comp,
+    sub_comp, C_comp, X_comp, pow_comp, one_comp, eval_mul, eval_add, eval_sub, eval_C, eval_X,
+    eval_pow, eval_one, eval_comp, coe_algebraMap] at hz
+  simp only [derivative_mul, derivative_C, zero_mul, zero_add, derivative_comp, derivative_X,
+    mul_one, eval_mul, eval_add, eval_sub, eval_C, eval_X, eval_pow, eval_one, eval_comp,
+    derivative_map]
+  rw [pow_succ I k]
+  push_cast at hz ⊢
+  generalize eval (I * z) (map (algebraMap ℝ ℂ) (derivative (gegenbauerPolynomial μ k))) = a at hz ⊢
+  generalize eval (I * z) (map (algebraMap ℝ ℂ) (gegenbauerPolynomial μ k)) = b at hz ⊢
+  generalize eval (I * z) (map (algebraMap ℝ ℂ) (gegenbauerPolynomial (μ - 1) (k + 1))) = c at hz ⊢
+  generalize I ^ k = p
+  linear_combination (p * I) * hz +
+    (2 * (μ - 1) * p * I * a * z ^ 2 - 2 * (μ - 1) * (1 - 2 * μ) * z * p * b) * I_sq
 
 /-! ### Deprecated coefficients -/
 

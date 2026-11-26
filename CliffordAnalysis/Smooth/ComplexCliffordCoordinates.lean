@@ -132,9 +132,37 @@ theorem cliffordMulRightC_mul (b b' : EuclideanCliffordAlgebra m) :
   refine ContinuousLinearMap.coe_injective (cliffordCoordVec_linearMap_ext fun a => ?_)
   simp [cliffordMulRightC_cliffordC, mul_assoc]
 
+theorem cliffordMulRightC_cliffordMulRightC (b c : EuclideanCliffordAlgebra m) (v : CliffordCoordVec m) :
+    cliffordMulRightC c (cliffordMulRightC b v) = cliffordMulRightC (b * c) v := by
+  rw [← cliffordMulRightC_mul]; rfl
+
+/-- Right multiplication by `1` is the identity. -/
+theorem cliffordMulRightC_one :
+    cliffordMulRightC (1 : EuclideanCliffordAlgebra m) = ContinuousLinearMap.id ℂ _ :=
+  ContinuousLinearMap.coe_injective (cliffordCoordVec_linearMap_ext fun a => by
+    simp [cliffordMulRightC_cliffordC])
+
+theorem cliffordMulRightC_one_apply (v : CliffordCoordVec m) :
+    cliffordMulRightC (1 : EuclideanCliffordAlgebra m) v = v := by
+  rw [cliffordMulRightC_one]; rfl
+
 theorem cliffordMulC_one : cliffordMulC (1 : EuclideanCliffordAlgebra m) = ContinuousLinearMap.id ℂ _ := by
   refine ContinuousLinearMap.coe_injective (cliffordCoordVec_linearMap_ext fun a => ?_)
   simp [cliffordMulC_cliffordC]
+
+/-- Left multiplication by an invertible `b` as a continuous linear equivalence. -/
+def cliffordMulCEquiv {b c : EuclideanCliffordAlgebra m} (h1 : b * c = 1) (h2 : c * b = 1) :
+    CliffordCoordVec m ≃L[ℂ] CliffordCoordVec m :=
+  ContinuousLinearEquiv.equivOfInverse (cliffordMulC b) (cliffordMulC c)
+    (fun v => by rw [← ContinuousLinearMap.comp_apply, cliffordMulC_mul, h2, cliffordMulC_one]; rfl)
+    (fun v => by rw [← ContinuousLinearMap.comp_apply, cliffordMulC_mul, h1, cliffordMulC_one]; rfl)
+
+/-- Right multiplication by an invertible `b` as a continuous linear equivalence. -/
+def cliffordMulRightCEquiv {b c : EuclideanCliffordAlgebra m} (h1 : b * c = 1) (h2 : c * b = 1) :
+    CliffordCoordVec m ≃L[ℂ] CliffordCoordVec m :=
+  ContinuousLinearEquiv.equivOfInverse (cliffordMulRightC b) (cliffordMulRightC c)
+    (fun v => by rw [cliffordMulRightC_cliffordMulRightC, h1, cliffordMulRightC_one_apply])
+    (fun v => by rw [cliffordMulRightC_cliffordMulRightC, h2, cliffordMulRightC_one_apply])
 
 theorem cliffordMulC_neg (b : EuclideanCliffordAlgebra m) : cliffordMulC (-b) = -cliffordMulC b := by
   refine ContinuousLinearMap.coe_injective (cliffordCoordVec_linearMap_ext fun a => ?_)

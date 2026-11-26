@@ -148,6 +148,43 @@ theorem isFunctionDist_of_hasTemperateGrowth {g : V → ℂ} (hg : g.HasTemperat
   change ∫ x, φ x • g x = _
   simp only [smul_eq_mul, mul_comm]
 
+/-- `𝓕δ = 1` as a function. -/
+theorem isFunctionDist_fourier_delta_zero :
+    IsFunctionDist (𝓕 (TemperedDistribution.delta (0 : V))) fun _ => 1 := by
+  rw [TemperedDistribution.fourier_delta_zero]
+  refine fun φ => ⟨by simpa using φ.integrable, ?_⟩
+  simp only [one_mul]
+  rfl
+
+/-- The constant function `1` is the tempered distribution `∫ ·`. -/
+theorem isFunctionDist_volume_one :
+    IsFunctionDist (volume.toTemperedDistribution : 𝓢'(V, ℂ)) (fun _ => 1) := fun φ => by
+  refine ⟨by simpa only [one_mul] using φ.integrable (μ := volume), ?_⟩
+  change ∫ x, φ x = _
+  simp only [one_mul]
+
+/-- Two tempered distributions whose Fourier transforms are the same function are equal. -/
+theorem eq_of_isFunctionDist_fourier {T T' : 𝓢'(V, ℂ)} {g : V → ℂ} (h : IsFunctionDist (𝓕 T) g)
+    (h' : IsFunctionDist (𝓕 T') g) : T = T' := by
+  ext φ
+  rw [apply_eq_integral_fourierInv h, apply_eq_integral_fourierInv h']
+
+/-- `|x| g φ` is integrable when `g` is a function distribution, from `|x| ≤ 1 + |x|²`. -/
+theorem integrable_norm_mul_of_isFunctionDist {T : 𝓢'(V, ℂ)} {g : V → ℂ} (h : IsFunctionDist T g)
+    (φ : 𝓢(V, ℂ)) : Integrable (fun x => ((‖x‖ : ℝ) : ℂ) * (g x * φ x)) := by
+  have hw : (fun x : V => ((1 + ‖x‖ ^ 2 : ℝ) : ℂ)).HasTemperateGrowth :=
+    (Complex.ofRealCLM.hasTemperateGrowth).comp
+      ((Function.HasTemperateGrowth.const 1).add (Function.hasTemperateGrowth_norm_sq V))
+  refine (h.integrable (SchwartzMap.smulLeftCLM ℂ (fun x : V => ((1 + ‖x‖ ^ 2 : ℝ) : ℂ)) φ)).mono
+    ((Complex.continuous_ofReal.comp continuous_norm).aestronglyMeasurable.mul
+      (h.integrable φ).aestronglyMeasurable) (Filter.Eventually.of_forall fun x => ?_)
+  rw [SchwartzMap.smulLeftCLM_apply_apply hw, smul_eq_mul, norm_mul, norm_mul, norm_mul, norm_mul,
+    Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs, abs_norm,
+    abs_of_pos (by positivity)]
+  have h1 : ‖x‖ ≤ 1 + ‖x‖ ^ 2 := by nlinarith [sq_nonneg (‖x‖ - 1)]
+  have h0 := mul_nonneg (norm_nonneg (g x)) (norm_nonneg (φ x))
+  nlinarith [mul_le_mul_of_nonneg_right h1 h0]
+
 /-- `T · g` for a function distribution `T = f` and `g` of temperate growth is the function
 `f g`. -/
 theorem IsFunctionDist.smulLeftCLM {T : 𝓢'(V, ℂ)} {f g : V → ℂ} (h : IsFunctionDist T f)

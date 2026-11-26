@@ -35,7 +35,8 @@ the kernel coefficients at `x`, homogeneous of degree `−(n + k)` for `p` of de
 ## The argument
 
 Along the ray `t ↦ tx`, `x` in the shell, the series regroup by degree
-(`hasSum_smul_tsum_fiber`) into the Laurent series `∑ₖ tᵏ Pₖ(x) + ∑ₖ t^{−(n+k)} Qₖ(x)` in `t`,
+(`ClassicalAnalysis.hasSum_smul_tsum_fiber`) into the Laurent series
+`∑ₖ tᵏ Pₖ(x) + ∑ₖ t^{−(n+k)} Qₖ(x)` in `t`,
 `Pₖ` the degree-`k` part of the inner series and `Qₖ` that of the outer one, for `t` in an
 interval around `1`. After a functional, the complex extension `F(z) + z^{−n} G(1/z)` is analytic
 on an annulus and vanishes on a real segment, so on the annulus (identity theorem; the annulus is
@@ -416,10 +417,10 @@ theorem hasSum_multipleLaurent_ray
       (t ^ (n + ∑ i, kerDeg p.1 p.2 i))⁻¹ • (kerCoef p.1 (euclideanNorm x) x p.2 • μ p) =
         kerCoef p.1 (euclideanNorm (t • x)) (t • x) p.2 • μ p := fun p => by
     rw [euclideanNorm_smul, abs_of_pos ht, kerCoef_mul_smul _ hx0 ht, mul_smul]
-  have hin := hasSum_smul_tsum_fiber (fun α : Fin (n + 1) → ℕ => ∑ i, α i)
+  have hin := ClassicalAnalysis.hasSum_smul_tsum_fiber (fun α : Fin (n + 1) → ℕ => ∑ i, α i)
     (fun α => monomialPow α x • a α) (fun k => t ^ k) (fun k => ha.subtype _)
     (by simpa only [hterm] using hat)
-  have hout := hasSum_smul_tsum_fiber (fun p : Fin (n + 1) × KerIndex (n + 1) =>
+  have hout := ClassicalAnalysis.hasSum_smul_tsum_fiber (fun p : Fin (n + 1) × KerIndex (n + 1) =>
       ∑ i, kerDeg p.1 p.2 i) (fun p => kerCoef p.1 (euclideanNorm x) x p.2 • μ p)
     (fun k => (t ^ (n + k))⁻¹) (fun k => hμ.subtype _) (by simpa only [hW] using hμt)
   simp only [hterm, tsum_fiber_eq_multiDegreePart a] at hin

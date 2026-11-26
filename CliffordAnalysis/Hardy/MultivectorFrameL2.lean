@@ -193,10 +193,17 @@ def reOp (m : ℕ) : Module.End ℝ (EuclideanCliffordAlgebra (m + 1)) :=
 def imOp (m : ℕ) : Module.End ℝ (EuclideanCliffordAlgebra (m + 1)) :=
   dotOp 0
 
+/-- `ē₀ = −e₀`. -/
+abbrev conjGenZero (m : ℕ) : EuclideanCliffordAlgebra (m + 1) :=
+  cliffordConj (CliffordAlgebra.ι (euclideanQuadraticForm (m + 1)) (standardBasisVector 0))
+
 /-- Left multiplication by `ē₀ = −e₀`. -/
 def conjGenZeroOp (m : ℕ) : Module.End ℝ (EuclideanCliffordAlgebra (m + 1)) :=
   LinearMap.mulLeft ℝ (cliffordConj (CliffordAlgebra.ι (euclideanQuadraticForm (m + 1))
     (standardBasisVector 0)))
+
+/-- `conjGenZeroOp` is left multiplication by `conjGenZero`. -/
+theorem conjGenZeroOp_eq_mulLeft : conjGenZeroOp m = LinearMap.mulLeft ℝ (conjGenZero m) := rfl
 
 theorem conjGenZeroOp_apply (a : Cl) :
     conjGenZeroOp m a = -(wedgeOp 0 a + dotOp 0 a) := by

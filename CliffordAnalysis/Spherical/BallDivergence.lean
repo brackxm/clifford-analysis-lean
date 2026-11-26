@@ -668,4 +668,40 @@ theorem integral_annulus_ballDiv_center [CompleteSpace V] (hn : 0 < n) {F : 𝔼
 
 end Divergence
 
+
+section SecondMoments
+
+/-! ## The second moments of the sphere -/
+
+/-- **`∫_{S^{m−1}} ω_α ω_β dσ = δ_{αβ} a_m/m`**, by the divergence theorem for `x ↦ x_α e_β` on the
+unit ball. -/
+theorem integral_sphere_coord_mul_coord (hn : 0 < n) (α β : Fin n) :
+    ∫ w, (w : EuclideanSpace ℝ (Fin n)) α * (w : EuclideanSpace ℝ (Fin n)) β ∂sphereMeasure n =
+      if α = β then sphereArea n / n else 0 := by
+  set L : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ :=
+    (EuclideanSpace.proj α).smulRight (EuclideanSpace.proj β) with hL
+  have hdiv : ∀ x, ballDiv (⇑L) x = if α = β then 1 else 0 := fun x => by
+    rw [ballDiv, L.fderiv, hL]
+    simp only [ContinuousLinearMap.smulRight_apply, FunLike.coe_smul, Pi.smul_apply,
+      PiLp.proj_apply, PiLp.single_apply, smul_eq_mul]
+    split_ifs with h
+    · subst h; simp
+    · exact Finset.sum_eq_zero fun i _ => by split_ifs <;> simp_all
+  have h := integral_ball_ballDiv (V := ℝ) (F := ⇑L) hn isOpen_univ L.contDiff.contDiffOn
+    zero_lt_one (subset_univ _)
+  rw [setIntegral_congr_fun measurableSet_ball (fun x _ => hdiv x)] at h
+  simp only [sphereFlux, one_pow, one_smul, hL, ContinuousLinearMap.smulRight_apply,
+    FunLike.coe_smul, Pi.smul_apply, PiLp.proj_apply, smul_eq_mul, one_mul] at h
+  rw [← h, setIntegral_const, smul_eq_mul]
+  have hv : (volume (ball (0 : EuclideanSpace ℝ (Fin n)) 1)).toReal = sphereArea n / n := by
+    rw [sphereArea, measureReal_def, sphereMeasure_univ, ENNReal.toReal_mul]
+    have : (0 : ℝ) < n := by exact_mod_cast hn
+    simp only [ENNReal.toReal_natCast]
+    field_simp
+  rw [measureReal_def, hv]
+  split_ifs <;> simp
+
+
+end SecondMoments
+
 end CliffordAnalysis

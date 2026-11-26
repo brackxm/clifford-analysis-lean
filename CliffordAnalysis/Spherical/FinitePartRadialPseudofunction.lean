@@ -493,27 +493,6 @@ theorem tendsto_setIntegral_add_sum_log (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ)
 
 /-! ## `∂ ln r = U_{−1}` -/
 
-/-- `|ln x| ≤ 2x^{−1/2} + x` for `x ≥ 0`. -/
-theorem abs_log_le_two_mul_rpow_add (x : ℝ) (hx : 0 ≤ x) :
-    |Real.log x| ≤ 2 * x ^ (-(1 / 2 : ℝ)) + x := by
-  rcases hx.eq_or_lt with rfl | hx
-  · simp
-  rcases le_or_gt x 1 with h1 | h1
-  · have h := Real.abs_log_mul_self_rpow_lt x (1 / 2) hx h1 (by norm_num)
-    rw [abs_mul, abs_of_pos (Real.rpow_pos_of_pos hx _)] at h
-    have hp : 0 < x ^ (1 / 2 : ℝ) := Real.rpow_pos_of_pos hx _
-    rw [Real.rpow_neg hx.le]
-    have : |Real.log x| < 2 * (x ^ (1 / 2 : ℝ))⁻¹ := by
-      rw [← div_eq_mul_inv, lt_div_iff₀ hp]
-      norm_num at h
-      linarith
-    linarith
-  · have h0 : 0 ≤ Real.log x := Real.log_nonneg h1.le
-    have h2 : Real.log x ≤ x - 1 := Real.log_le_sub_one_of_pos hx
-    rw [abs_of_nonneg h0]
-    have : 0 ≤ 2 * x ^ (-(1 / 2 : ℝ)) := by positivity
-    linarith
-
 /-- `ln|y| ψ(y)` is integrable for `ψ` smooth with compact support. -/
 theorem integrable_log_euclideanNorm_mul (hm : 0 < m) {ψ : EuclideanPoint m → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hcs : HasCompactSupport ψ) :

@@ -49,11 +49,11 @@ theorem isHarmonicHardyHS_poissonL2 {L : Module.End ℝ Cl} (g : L2)
   have he : ∀ q : 𝔼 × ℝ, 0 < q.2 →
       halfSpaceExt ((𝓕 g : L2) : 𝔼 → CliffordC m) q = poissonL2 m g q :=
     fun q hq => (poissonL2_eq_halfSpaceExt g hq).symm
-  refine ⟨(contDiffOn_two_halfSpaceExt hG).congr fun q hq => (he q hq).symm, fun q hq => ?_, hL,
+  refine ⟨(contDiffOn_two_halfSpaceExt hG.halfSpaceSymbol).congr fun q hq => (he q hq).symm, fun q hq => ?_, hL,
     fun z hz => (memLp_halfSpaceExt hG hz).ae_eq (ae_of_all _ fun x => he (x, z) hz),
     ⟨∫ ξ, ‖(𝓕 g : L2) ξ‖ ^ 2, ?_⟩⟩
   · rw [← halfSpaceLaplacian_congr he hq]
-    exact halfSpaceLaplacian_halfSpaceExt hG hq
+    exact halfSpaceLaplacian_halfSpaceExt hG.halfSpaceSymbol hq
   · rintro r ⟨z, hz, rfl⟩
     calc ∫ x, ‖poissonL2 m g (x, z)‖ ^ 2
         = ∫ x, ‖halfSpaceExt ((𝓕 g : L2) : 𝔼 → CliffordC m) (x, z)‖ ^ 2 :=

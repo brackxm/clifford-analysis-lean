@@ -276,4 +276,21 @@ theorem PolynomialMonogenic.polynomialRightMul
   show polynomialDirac (CliffordAnalysis.polynomialRightMul a f) = 0
   rw [← polynomialRightMul_polynomialDirac, hf, map_zero]
 
+/-- Right multiplication commutes with the coordinate multiplications. -/
+theorem polynomialRightMul_polynomialCoordinateMultiplication {n : ℕ} (i : Fin n)
+    (a : EuclideanCliffordAlgebra n) (f : CliffordPolynomial n) :
+    polynomialRightMul a (polynomialCoordinateMultiplication i f) =
+      polynomialCoordinateMultiplication i (polynomialRightMul a f) := by
+  induction f using TensorProduct.inductionOn with
+  | tmul b p => rfl
+  | add f g hf hg => simp only [map_add, hf, hg]
+
+/-- Right multiplication commutes with `X`. -/
+theorem polynomialRightMul_polynomialPosition {n : ℕ} (a : EuclideanCliffordAlgebra n)
+    (f : CliffordPolynomial n) :
+    polynomialRightMul a (polynomialPosition f) = polynomialPosition (polynomialRightMul a f) := by
+  rw [polynomialPosition_eq_sum, polynomialPosition_eq_sum, map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [polynomialRightMul_smul, polynomialRightMul_polynomialCoordinateMultiplication]
+
 end CliffordAnalysis

@@ -163,6 +163,12 @@ theorem euclideanWedge_neg_left (x ξ : E) : euclideanWedge (-x) ξ = -euclidean
 theorem euclideanWedge_swap (x ξ : E) : euclideanWedge ξ x = -euclideanWedge x ξ :=
     wedgeBivector_swap _ _
 
+/-- `x ∧ x = 0`. -/
+theorem euclideanWedge_self (x : E) : euclideanWedge x x = 0 := by
+  have h := euclideanWedge_swap x x
+  have : (2 : ℝ) • euclideanWedge x x = 0 := by rw [two_smul]; nth_rw 1 [h]; abel
+  exact (smul_eq_zero.1 this).resolve_left two_ne_zero
+
 /-- The conjugate of the bivector `x ∧ ξ` is `−(x ∧ ξ)`. -/
 theorem cliffordConj_euclideanWedge (x ξ : E) : cliffordConj (euclideanWedge x ξ) =
     -euclideanWedge x ξ := by

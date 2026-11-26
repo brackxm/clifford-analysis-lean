@@ -401,6 +401,12 @@ theorem factorial_two_mul_eq_doubleFactorial (n : ℕ) :
     push_cast
     ring
 
+/-- `(2l + 1)! = 2ˡ l! (2l + 1)!!`. -/
+theorem factorial_two_mul_add_one_eq_doubleFactorial (l : ℕ) :
+    ((2 * l + 1)! : ℝ) = 2 ^ l * (l ! : ℝ) * ((2 * l + 1)‼ : ℝ) := by
+  rw [Nat.factorial_eq_mul_doubleFactorial (2 * l), Nat.doubleFactorial_two_mul]
+  push_cast; ring
+
 /-- `Γ(1/2 − n) = (−1)ⁿ √π 2^{2n} n! / (2n)!`. -/
 theorem Gamma_half_sub_nat (n : ℕ) :
     Real.Gamma (1 / 2 - n) = (-1) ^ n * √π * 2 ^ (2 * n) * n ! / (2 * n)! := by

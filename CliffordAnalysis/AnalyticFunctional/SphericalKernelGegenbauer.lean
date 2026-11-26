@@ -89,11 +89,8 @@ variable {n : ℕ}
 
 /-- `(|u|²)^{−N/2} = |u|^{−N}`. -/
 theorem euclideanNormSq_rpow_neg_half {N : ℕ} (u : EuclideanPoint N) :
-    euclideanNormSq u ^ (-(N : ℝ) / 2) = (euclideanNorm u ^ N)⁻¹ := by
-  rw [← sq_euclideanNorm, ← Real.rpow_natCast (euclideanNorm u) 2,
-    ← Real.rpow_mul (euclideanNorm_nonneg u),
-    show ((2 : ℕ) : ℝ) * (-(N : ℝ) / 2) = -(N : ℝ) by push_cast; ring,
-    Real.rpow_neg (euclideanNorm_nonneg u), Real.rpow_natCast]
+    euclideanNormSq u ^ (-(N : ℝ) / 2) = (euclideanNorm u ^ N)⁻¹ :=
+  euclideanNormSq_rpow_neg_natCast_div_two u N
 
 /-- **`qₖ(ω, η) = σ K_k(ω, η) η`** on the unit sphere, `N ≥ 3`: `qₖ(ω, η) η = −σ K_k(ω, η)`
 (`rightMulCoord_laurentKernel`) and `η² = −1`. -/

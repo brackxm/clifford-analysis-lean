@@ -286,4 +286,77 @@ theorem sum_gen_mul_mul_gen_of_mem_euclideanGrade {r : ℕ} {a : EuclideanCliffo
   | smul c x _ hx =>
     simp only [mul_smul_comm, smul_mul_assoc, ← Finset.smul_sum, hx, smul_comm c]
 
+/-! ### Two vectors: the dot and wedge parts of their product -/
+
+/-- **`u · v = ½(uv + vu)`** for vectors [BDeSLES12, §2]. -/
+theorem vectorInner_ι_eq (u v : Fin n → ℝ) :
+    vectorInner u (ιₙ v) = (2⁻¹ : ℝ) • (ιₙ u * ιₙ v + ιₙ v * ιₙ u) := by
+  rw [vectorInner, involute_ι, neg_mul, sub_neg_eq_add]
+
+/-- **`u ∧ v = ½(uv − vu)`** for vectors [BDeSLES12, §2]. -/
+theorem vectorOuter_ι_eq (u v : Fin n → ℝ) :
+    vectorOuter u (ιₙ v) = (2⁻¹ : ℝ) • (ιₙ u * ιₙ v - ιₙ v * ιₙ u) := by
+  rw [vectorOuter, involute_ι, neg_mul, ← sub_eq_add_neg]
+
+/-- `u · v = −⟪u, v⟫` for vectors: `vectorInner u (ι v) = −(∑ uᵢ vᵢ) · 1`. -/
+theorem vectorInner_ι (u v : Fin n → ℝ) :
+    vectorInner u (ιₙ v) = (-∑ i, u i * v i) • (1 : EuclideanCliffordAlgebra n) := by
+  rw [vectorInner_ι_eq, ι_mul_ι_add_ι_mul_ι, Algebra.algebraMap_eq_smul_one, smul_smul,
+    dotProduct]
+  congr 1; ring
+
+/-- The dot product `u · v` of two vectors is not `∑ uᵢ vᵢ` (`n ≥ 1`): it is `−∑ uᵢ vᵢ`; the printed
+form of [BDeSLES12, §2, p. 3] fails. -/
+theorem not_forall_vectorInner_ι_eq_sum (hn : 0 < n) :
+    ¬ ∀ u v : Fin n → ℝ, vectorInner u (ιₙ v) = (∑ i, u i * v i) • (1 : EuclideanCliffordAlgebra n) := by
+  intro h
+  have h1 := h (standardBasisVector ⟨0, hn⟩) (standardBasisVector ⟨0, hn⟩)
+  rw [vectorInner_ι, neg_smul, neg_eq_iff_add_eq_zero, ← two_smul ℝ, smul_smul] at h1
+  have hs : ∑ i, standardBasisVector (⟨0, hn⟩ : Fin n) i * standardBasisVector ⟨0, hn⟩ i = 1 := by
+    simp [standardBasisVector, Pi.single_apply]
+  rw [hs, mul_one, smul_eq_zero] at h1
+  rcases h1 with h1 | h1
+  · norm_num at h1
+  · exact one_ne_zero h1
+
+/-- **`u ∧ v = ∑_{α<β} (u_α v_β − v_α u_β) e_α e_β`** for vectors [BDeSLES12, §2]. -/
+theorem vectorOuter_ι_eq_sum (u v : Fin n → ℝ) :
+    vectorOuter u (ιₙ v) = ∑ p ∈ Finset.univ.filter (fun p : Fin n × Fin n => p.1 < p.2),
+      (u p.1 * v p.2 - v p.1 * u p.2) •
+        (ιₙ (standardBasisVector p.1) * ιₙ (standardBasisVector p.2)) := by
+  classical
+  set S : Fin n × Fin n → EuclideanCliffordAlgebra n := fun p =>
+    (u p.1 * v p.2 - v p.1 * u p.2) • (ιₙ (standardBasisVector p.1) * ιₙ (standardBasisVector p.2))
+  have hexp : ιₙ u * ιₙ v - ιₙ v * ιₙ u = ∑ p : Fin n × Fin n, S p := by
+    rw [ι_eq_sum_smul_generator u, ι_eq_sum_smul_generator v, Fintype.sum_prod_type]
+    simp only [S, Finset.sum_mul, Finset.mul_sum, smul_mul_smul_comm, sub_smul,
+      Finset.sum_sub_distrib]
+    congr 1 <;> exact Finset.sum_comm
+  have hswap : ∀ p : Fin n × Fin n, S p.swap = S p := fun p => by
+    rcases eq_or_ne p.1 p.2 with h | h
+    · simp only [S, Prod.fst_swap, Prod.snd_swap, h]
+    · simp only [S, Prod.fst_swap, Prod.snd_swap, ι_standardBasisVector_mul_comm h.symm, smul_neg,
+        ← neg_smul]
+      congr 1; ring
+  have hgt : ∑ p ∈ Finset.univ.filter (fun p : Fin n × Fin n => p.2 < p.1), S p =
+      ∑ p ∈ Finset.univ.filter (fun p : Fin n × Fin n => p.1 < p.2), S p :=
+    Finset.sum_nbij' Prod.swap Prod.swap (by simp) (by simp) (by simp) (by simp)
+      fun p _ => (hswap p).symm
+  have hsplit : ∑ p : Fin n × Fin n, S p =
+      ∑ p ∈ Finset.univ.filter (fun p : Fin n × Fin n => p.1 < p.2), S p +
+        ∑ p ∈ Finset.univ.filter (fun p : Fin n × Fin n => p.2 < p.1), S p := by
+    rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun p : Fin n × Fin n => p.1 < p.2),
+      ← Finset.sum_filter_add_sum_filter_not (Finset.univ.filter fun p : Fin n × Fin n => ¬p.1 < p.2)
+        (fun p : Fin n × Fin n => p.2 < p.1), Finset.filter_filter, Finset.filter_filter]
+    have hz : ∑ p ∈ Finset.univ.filter (fun p : Fin n × Fin n => ¬p.1 < p.2 ∧ ¬p.2 < p.1), S p =
+        0 := Finset.sum_eq_zero fun p hp => by
+      rw [Finset.mem_filter] at hp
+      have h : p.1 = p.2 := le_antisymm (not_lt.1 hp.2.2) (not_lt.1 hp.2.1)
+      simp only [S, h, mul_comm (v p.2), sub_self, zero_smul]
+    rw [hz, add_zero]
+    congr 2
+    exact Finset.filter_congr fun p _ => ⟨fun h => h.2, fun h => ⟨not_lt.2 h.le, h⟩⟩
+  rw [vectorOuter_ι_eq, hexp, hsplit, hgt, ← two_smul ℝ, smul_smul]
+  norm_num
+
 end CliffordAnalysis

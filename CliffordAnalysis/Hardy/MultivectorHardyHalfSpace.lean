@@ -203,12 +203,12 @@ theorem cauchyTransformL2_eq_halfSpaceExt' (f : L2) {q : 𝔼 × ℝ} (hq : 0 < 
         (2⁻¹ : ℂ) • conjGenZeroGenC m j
           (rieszCoordSymbol j ξ • ((𝓕 f : L2) : 𝔼 → CliffordC m) ξ) :=
     funext fun ξ => by rw [neg_one_smul, sub_eq_add_neg]
-  rw [e, halfSpaceExt_add hA hB hq, halfSpaceExt_smul, halfSpaceExt_smul,
-    halfSpaceExt_sum _ (fun j _ => hS j) hq, ← poissonL2_eq_halfSpaceExt f hq, neg_one_smul,
+  rw [e, halfSpaceExt_add hA.halfSpaceSymbol hB.halfSpaceSymbol hq, halfSpaceExt_smul, halfSpaceExt_smul,
+    halfSpaceExt_sum _ (fun j _ => (hS j).halfSpaceSymbol) hq, ← poissonL2_eq_halfSpaceExt f hq, neg_one_smul,
     cauchyTransformL2_eq_sub f hq, sub_eq_add_neg]
   congr 2
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [halfSpaceExt_smul, halfSpaceExt_clm _ (memLp_rieszCoordSymbol_smul j (𝓕 f)) hq,
+  rw [halfSpaceExt_smul, halfSpaceExt_clm _ (memLp_rieszCoordSymbol_smul j (𝓕 f)).halfSpaceSymbol hq,
     integral_conjPoisson_eq_halfSpaceExt j f hq]
 
 /-- The Fourier transform of `H f`. -/
@@ -450,9 +450,10 @@ theorem mem_euclideanHardyL2_iff_halfSpaceProj (g : L2) :
 theorem isHardyUpperHS_halfSpaceExt {G : 𝔼 → CliffordC m} (hG : MemLp G 2)
     (hdec : ∀ᵐ ξ, halfSpaceProj (systemHS m) 1 ξ (G ξ) = 0) :
     IsHardyUpperHS (halfSpaceExt G) := by
-  refine ⟨⟨contDiffOn_halfSpaceExt hG, fun q hq => ?_⟩, fun z hz => memLp_halfSpaceExt hG hz,
+  refine ⟨⟨contDiffOn_halfSpaceExt hG.halfSpaceSymbol, fun q hq => ?_⟩,
+    fun z hz => memLp_halfSpaceExt hG hz,
     ⟨∫ ξ, ‖G ξ‖ ^ 2, ?_⟩⟩
-  · exact (diracHS_eq_zero_iff _ q).2 (fderiv_halfSpaceExt_system hG hdec hq)
+  · exact (diracHS_eq_zero_iff _ q).2 (fderiv_halfSpaceExt_system hG.halfSpaceSymbol hdec hq)
   · rintro r ⟨z, hz, rfl⟩
     exact integral_norm_sq_halfSpaceExt_le hG hz
 
@@ -727,11 +728,11 @@ theorem partTransformL2_eq (K : (Fin (m + 1) → ℝ) →ₗ[ℝ] Module.End ℝ
     have := ((cliffordLift m (K (standardBasisVector j.succ))).comp_memLp' (hS j)).const_smul
       (-1 : ℂ)
     exact this
-  rw [e, halfSpaceExt_sum _ (fun j _ => hS' j) hq, Finset.smul_sum]
+  rw [e, halfSpaceExt_sum _ (fun j _ => (hS' j).halfSpaceSymbol) hq, Finset.smul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [integral_smul, (cliffordLift m _).integral_comp_comm (hQ j),
     integral_conjPoisson_eq_halfSpaceExt j f hq, halfSpaceExt_smul,
-    halfSpaceExt_clm _ (hS j) hq, smul_smul]
+    halfSpaceExt_clm _ (hS j).halfSpaceSymbol hq, smul_smul]
   norm_num
 
 theorem coeFn_fourier_hilbertPlusL2 (g : L2) :
@@ -857,7 +858,8 @@ theorem steinWeiss_poissonL2_rieszL2 (v : L2) {q : 𝔼 × ℝ} (hq : 0 < q.2) :
   have hS := fun j : Fin m => memLp_rieszCoordSymbol_smul j (𝓕 v)
   simp only [fderiv_poissonL2_rieszL2 _ _ hq]
   simp only [fderiv_poissonL2 _ hq]
-  simp only [fderiv_halfSpaceExt hV hq, fderiv_halfSpaceExt (hS _) hq]
+  simp only [fderiv_halfSpaceExt hV.halfSpaceSymbol hq,
+    fderiv_halfSpaceExt (hS _).halfSpaceSymbol hq]
   set V := ((𝓕 v : L2) : 𝔼 → CliffordC m)
   have hsum : ∀ ξ : 𝔼, ∑ j : Fin m, (ξ j : ℂ) * rieszCoordSymbol j ξ = -Complex.I * (‖ξ‖ : ℂ) := by
     intro ξ
@@ -873,9 +875,10 @@ theorem steinWeiss_poissonL2_rieszL2 (v : L2) {q : 𝔼 × ℝ} (hq : 0 < q.2) :
       -Complex.I / (‖ξ‖ : ℂ) * ∑ j : Fin m, ((ξ j : ℂ)) ^ 2 by
         rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun j _ => by ring, hc]
     field_simp
-  have hI := fun (w : 𝔼) (t : ℝ) => integrable_fderiv_halfSpaceExt_integrand hV hq w t
+  have hI := fun (w : 𝔼) (t : ℝ) =>
+    integrable_fderiv_halfSpaceExt_integrand hV.halfSpaceSymbol hq w t
   have hIS := fun (j : Fin m) (w : 𝔼) (t : ℝ) =>
-    integrable_fderiv_halfSpaceExt_integrand (hS j) hq w t
+    integrable_fderiv_halfSpaceExt_integrand (hS j).halfSpaceSymbol hq w t
   refine ⟨?_, fun j => Real.fourierInv_congr_ae (Filter.Eventually.of_forall fun ξ => ?_) q.1,
     fun j k => Real.fourierInv_congr_ae (Filter.Eventually.of_forall fun ξ => ?_) q.1⟩
   · rw [← fourierInv_sum_of_integrable _ (fun j _ => hIS j _ _),
@@ -936,9 +939,9 @@ theorem spatialDiracPlusHS_poissonL2 (u : L2) {q : 𝔼 × ℝ} (hq : 0 < q.2) :
       Real.exp (-(2 * Real.pi * ‖ξ‖ * q.2)) : ℝ) : ℂ) •
         ((𝓕 (hilbertPlusL2 m u) : L2) : 𝔼 → CliffordC m) ξ) q.1 := by
   have hV := Lp.memLp (𝓕 u)
-  have hI := fun (j : Fin m) => integrable_fderiv_halfSpaceExt_integrand hV hq
+  have hI := fun (j : Fin m) => integrable_fderiv_halfSpaceExt_integrand hV.halfSpaceSymbol hq
     (EuclideanSpace.single j 1) 0
-  simp only [spatialDiracPlusHS, fderiv_poissonL2 _ hq, fderiv_halfSpaceExt hV hq]
+  simp only [spatialDiracPlusHS, fderiv_poissonL2 _ hq, fderiv_halfSpaceExt hV.halfSpaceSymbol hq]
   rw [Finset.sum_congr rfl fun j _ => continuousLinearMap_apply_fourierInv _ (hI j) q.1,
     ← fourierInv_sum_of_integrable _ fun j _ => (cliffordLift m (wedgeOp j.succ)).integrable_comp
       (hI j)]
@@ -1392,5 +1395,68 @@ theorem sum_coordDeriv_rieszL2_schwartz (f : 𝓢(𝔼, CliffordC m)) :
   exact exists_memLp_fourierInv_twoPiNorm f
 
 end AfterTransforms
+
+/-! ## Monogenicity under constants and restriction -/
+
+open Topology
+
+theorem cliffordLift_comm_apply {L L' : Module.End ℝ Cl} (h : L * L' = L' * L) (w : CliffordC m) :
+    cliffordLift m L (cliffordLift m L' w) = cliffordLift m L' (cliffordLift m L w) := by
+  rw [← mul_apply_eq_comp, ← map_mul, h, map_mul, mul_apply_eq_comp]
+
+/-- **Right multiplication by a constant preserves monogenicity** in an open set. -/
+theorem IsMonogenicHS.mulRight {F : 𝔼 × ℝ → CliffordC m} {S : Set (𝔼 × ℝ)} (hS : IsOpen S)
+    (hF : IsMonogenicHS F S) (a : Cl) :
+    IsMonogenicHS (fun q => cliffordLift m (LinearMap.mulRight ℝ a) (F q)) S := by
+  set L := cliffordLift m (LinearMap.mulRight ℝ a)
+  refine ⟨(L.restrictScalars ℝ).contDiff.comp_contDiffOn hF.1, fun q hq => ?_⟩
+  have hd : DifferentiableAt ℝ F q :=
+    (hF.1.differentiableOn (by norm_num)).differentiableAt (hS.mem_nhds hq)
+  have hD : fderiv ℝ (fun q => L (F q)) q = (L.restrictScalars ℝ).comp (fderiv ℝ F q) :=
+    ((L.restrictScalars ℝ).hasFDerivAt.comp q hd.hasFDerivAt).fderiv
+  have hc : ∀ x : Cl, cliffordLift m (Algebra.lmul ℝ Cl x) ∘ L = L ∘ cliffordLift m
+      (Algebra.lmul ℝ Cl x) := fun x => funext fun w =>
+    cliffordLift_comm_apply (LinearMap.commute_mulLeft_right x a).eq w
+  have h0 := hF.2 q hq
+  simp only [diracHS, hD, ContinuousLinearMap.comp_apply,
+    ContinuousLinearMap.coe_restrictScalars'] at h0 ⊢
+  rw [show ∀ x v, cliffordLift m (Algebra.lmul ℝ Cl x) (L v) = L (cliffordLift m
+    (Algebra.lmul ℝ Cl x) v) from fun x v => congrFun (hc x) v]
+  simp only [show ∀ x v, cliffordLift m (Algebra.lmul ℝ Cl x) (L v) = L (cliffordLift m
+    (Algebra.lmul ℝ Cl x) v) from fun x v => congrFun (hc x) v, ← map_sum, ← map_add, h0,
+    map_zero]
+
+/-- **A constant multiple of a monogenic function is monogenic.** -/
+theorem IsMonogenicHS.const_smul {F : 𝔼 × ℝ → CliffordC m} {S : Set (𝔼 × ℝ)} (hS : IsOpen S)
+    (hF : IsMonogenicHS F S) (s : ℂ) : IsMonogenicHS (fun q => s • F q) S := by
+  have h := hF.mulRight hS 1
+  have h1 : cliffordLift m (LinearMap.mulRight ℝ (1 : Cl)) = ContinuousLinearMap.id ℂ _ := by
+    rw [LinearMap.mulRight_one]; exact map_one _
+  simp only [h1, ContinuousLinearMap.id_apply] at h
+  refine ⟨h.1.const_smul s, fun q hq => ?_⟩
+  have hd : DifferentiableAt ℝ F q :=
+    (hF.1.differentiableOn (by norm_num)).differentiableAt (hS.mem_nhds hq)
+  have hD : fderiv ℝ (fun q => s • F q) q = s • fderiv ℝ F q := fderiv_const_smul hd s
+  have h0 := hF.2 q hq
+  simp only [diracHS, hD, smul_apply, map_smul, ← Finset.smul_sum,
+    ← smul_add] at h0 ⊢
+  rw [h0, smul_zero]
+
+/-- A function monogenic on an open set `S` and equal on an open `T ⊆ S` to `G` makes `G`
+monogenic on `T`. -/
+theorem IsMonogenicHS.congr_of_subset {F G : 𝔼 × ℝ → CliffordC m} {S T : Set (𝔼 × ℝ)}
+    (hF : IsMonogenicHS F S) (hT : IsOpen T) (hTS : T ⊆ S) (h : ∀ q ∈ T, F q = G q) :
+    IsMonogenicHS G T := by
+  refine ⟨(hF.1.mono hTS).congr fun q hq => (h q hq).symm, fun q hq => ?_⟩
+  have hev : G =ᶠ[𝓝 q] F := by
+    filter_upwards [hT.mem_nhds hq] with p hp
+    exact (h p hp).symm
+  have := hF.2 q (hTS hq)
+  simp only [diracHS, hev.fderiv_eq] at this ⊢
+  exact this
+
+theorem isOpen_upperHS : IsOpen {q : 𝔼 × ℝ | 0 < q.2} := isOpen_lt continuous_const continuous_snd
+
+theorem isOpen_lowerHS : IsOpen {q : 𝔼 × ℝ | q.2 < 0} := isOpen_lt continuous_snd continuous_const
 
 end CliffordAnalysis

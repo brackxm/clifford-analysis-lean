@@ -8,8 +8,8 @@ module
 
 public import CliffordAnalysis.Euclidean.Basis
 public import Mathlib.Analysis.Calculus.Deriv.Add
-public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 /-!
@@ -149,6 +149,13 @@ theorem sq_euclideanNorm {n : ℕ} (x : EuclideanPoint n) : euclideanNorm x ^ 2 
 
 theorem euclideanNorm_nonneg {n : ℕ} (x : EuclideanPoint n) : 0 ≤ euclideanNorm x :=
   Real.sqrt_nonneg _
+
+/-- `(|z|²)^{−k/2} = |z|^{−k}`. -/
+theorem euclideanNormSq_rpow_neg_natCast_div_two {n : ℕ} (z : EuclideanPoint n) (k : ℕ) :
+    euclideanNormSq z ^ (-(k : ℝ) / 2) = (euclideanNorm z ^ k)⁻¹ := by
+  rw [euclideanNorm, Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul
+    (euclideanNormSq_nonneg z), neg_div, Real.rpow_neg (euclideanNormSq_nonneg z)]
+  ring_nf
 
 /-- `|t y| = |t| |y|`. -/
 theorem euclideanNorm_smul {n : ℕ} (t : ℝ) (y : EuclideanPoint n) :

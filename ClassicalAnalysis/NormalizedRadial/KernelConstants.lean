@@ -389,4 +389,41 @@ theorem cpow_norm_mul_sq {ξ : EuclideanSpace ℝ (Fin m)} (hξ : ξ ≠ 0) (a :
   have hn : (‖ξ‖ : ℂ) ≠ 0 := by exact_mod_cast norm_ne_zero_iff.2 hξ
   rw [Complex.cpow_add _ _ hn, show (2 : ℂ) = ((2 : ℕ) : ℂ) by norm_num, Complex.cpow_natCast]
 
+/-! ## `N(1 − m)` and `cT*_s`, `cU*_s` as functions on `ℝᵐ` -/
+
+section FunctionForms
+
+open MeasureTheory
+
+set_option hygiene false in
+local notation "𝔼" => EuclideanSpace ℝ (Fin m)
+
+/-- `N(1 − m) = π^{1/2}/Γ(1/2) = 1` on `ℝᵐ`. -/
+theorem radialNormalizer_one_sub : radialNormalizer 𝔼 (1 - (m : ℂ)) = 1 := by
+  rw [show (1 : ℂ) - m = ((1 - (m : ℝ) : ℝ) : ℂ) by push_cast; ring, radialNormalizer_ofReal,
+    finrank_euclideanSpace_fin, show (1 - (m : ℝ) + m) / 2 = 1 / 2 by ring, Real.Gamma_one_half_eq,
+    ← Real.sqrt_eq_rpow, div_self (Real.sqrt_pos.2 pi_pos).ne', Complex.ofReal_one]
+
+/-- `c T*_s` is the function `g` if `c N(s)|x|^s = g(x)` off the origin, `Re s > −m`. -/
+theorem isFunctionDist_smul_tStar (hm : 0 < m) {c s : ℝ} (hs : -(m : ℝ) < s) {g : 𝔼 → ℂ}
+    (hg : ∀ x : 𝔼, x ≠ 0 → (c : ℂ) * (radialNormalizer 𝔼 s * (‖x‖ : ℂ) ^ (s : ℂ)) = g x) :
+    IsFunctionDist ((c : ℂ) • tStar 𝔼 s) g := by
+  have : Nontrivial 𝔼 := Module.nontrivial_of_finrank_pos (R := ℝ) (by simpa using hm)
+  refine ((isFunctionDist_tStar (V := 𝔼) (s := s) (by simpa using hs)).smul _).congr_ae ?_
+  filter_upwards [Measure.ae_ne volume 0] with x hx using hg x hx
+
+/-- `c U*_s` is the function `g` if `c N(s + 1)|x|^s xⱼ/|x| = g(x)` off the origin. -/
+theorem isFunctionDist_smul_uStar (hm : 0 < m) {c s : ℝ} (hs : -(m : ℝ) < s) (j : Fin m)
+    {g : 𝔼 → ℂ} (hg : ∀ x : 𝔼, x ≠ 0 → (c : ℂ) * (radialNormalizer 𝔼 (s + 1) *
+      ((‖x‖ : ℂ) ^ (s : ℂ) * ((x j / ‖x‖ : ℝ) : ℂ))) = g x) :
+    IsFunctionDist ((c : ℂ) • uStar 𝔼 (EuclideanSpace.single j 1) s) g := by
+  have : Nontrivial 𝔼 := Module.nontrivial_of_finrank_pos (R := ℝ) (by simpa using hm)
+  refine ((isFunctionDist_uStar (V := 𝔼) (EuclideanSpace.single j 1) (s := s)
+    (by simpa using hs)).smul _).congr_ae ?_
+  filter_upwards [Measure.ae_ne volume 0] with x hx
+  rw [← hg x hx, EuclideanSpace.inner_single_right]
+  simp
+
+end FunctionForms
+
 end ClassicalAnalysis

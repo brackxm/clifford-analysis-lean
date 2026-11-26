@@ -9,6 +9,7 @@ module
 public import CliffordAnalysis.Smooth.FDeriv
 public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 public import Mathlib.Analysis.Distribution.Distribution
+public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 /-!
 # Clifford-valued distributions on Euclidean space
@@ -212,5 +213,21 @@ theorem lineDerivCLM_cliffordOfFun (i : Fin n)
   · exact φ.integrable_smul hfli
   · exact fun x _ => hφ x
   · exact fun x _ => hf.differentiable_cliffordCoordinates x
+
+/-! ## A bump about the origin -/
+
+variable (n) in
+/-- A smooth bump about the origin, `1` on the unit ball. -/
+def originBump : ContDiffBump (0 : EuclideanPoint n) := ⟨1, 2, one_pos, one_lt_two⟩
+
+variable (n) in
+/-- The bump as a test function. -/
+def originBumpTest : 𝓓(euclideanOpens n, ℝ) :=
+  ⟨originBump n, (originBump n).contDiff, (originBump n).hasCompactSupport, by simp⟩
+
+theorem originBump_zero : originBump n 0 = 1 :=
+  (originBump n).one_of_mem_closedBall (by simp [originBump])
+
+theorem originBumpTest_zero : originBumpTest n 0 = 1 := originBump_zero
 
 end CliffordAnalysis

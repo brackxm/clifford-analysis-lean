@@ -181,7 +181,9 @@ degree-`d` homogeneous polynomials are the internal direct sum of the radial-har
 `|x|^{2j} · H_{d-2j}`: the pieces are independent and they span.
 
 This is the classical statement `P_d = ⨁_j |x|^{2j} H_{d-2j}`, and it is the half of the audit
-finding `S5` that the dimension formula did not close. -/
+finding `S5` that the dimension formula did not close. The same statement over `ℝ` or `ℂ`, for
+every `n`, is `ClassicalAnalysis.harmonicLayer_degree`
+(`ClassicalAnalysis/PotentialTheory/HarmonicDirectSum.lean`). -/
 theorem scalarFischer_internal_directSum {n : ℕ} (hn : 0 < n) (d : ℕ) :
     iSupIndep (radialHarmonicPiece n d) ∧
       ⨆ j, radialHarmonicPiece n d j =

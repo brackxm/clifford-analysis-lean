@@ -186,6 +186,12 @@ theorem IsBasisConvolution.smul {𝔄 : Type*} [Ring 𝔄] [Algebra ℝ 𝔄] {�
   simp only [smul_smul, mul_comm _ c] at h2 ⊢
   convert h2 using 2
 
+/-- **The genuine convolution is unique.** -/
+theorem IsBasisConvolution.unique {𝔄 : Type*} [Ring 𝔄] [Algebra ℝ 𝔄] {κ : Type*} [Fintype κ]
+    {bs : Module.Basis κ ℝ 𝔄} {A B W W' : Module.Dual ℝ 𝔄 → 𝓢'(EuclideanSpace ℝ (Fin m), ℂ)}
+    (h : IsBasisConvolution bs A B W) (h' : IsBasisConvolution bs A B W') : W = W' :=
+  funext fun ℓ => IsTemperedConvolutionSum.unique (h ℓ) (h' ℓ)
+
 /-! ## Algebra-valued distributions by their coordinates -/
 
 section Basis

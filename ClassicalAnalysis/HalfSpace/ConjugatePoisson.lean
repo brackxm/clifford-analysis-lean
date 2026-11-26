@@ -187,8 +187,9 @@ theorem hasDerivAt_fourierInv_mul_expC {G : 𝔼 → ℂ} (hGm : AEStronglyMeasu
   have hq : 0 < (x, t - s₀).2 := by change 0 < t - t / 2; linarith
   have hin : HasDerivAt (fun τ : ℝ => (x, τ - s₀)) ((0 : 𝔼), (1 : ℝ)) t :=
     (hasDerivAt_const t x).prodMk ((hasDerivAt_id t).sub_const s₀)
-  have hD' := (hasFDerivAt_halfSpaceExt hH hq).differentiableAt.hasFDerivAt.comp_hasDerivAt t hin
-  rw [fderiv_halfSpaceExt hH hq] at hD'
+  have hD' := (hasFDerivAt_halfSpaceExt hH.halfSpaceSymbol hq).differentiableAt.hasFDerivAt.comp_hasDerivAt
+    t hin
+  rw [fderiv_halfSpaceExt hH.halfSpaceSymbol hq] at hD'
   have he : (fun τ => 𝓕⁻ (fun ξ => G ξ * expC τ ξ) x) =ᶠ[𝓝 t]
       (halfSpaceExt H ∘ fun τ : ℝ => (x, τ - s₀)) := by
     filter_upwards with τ
@@ -218,9 +219,10 @@ theorem fourierInv_coord_mul_expC (j : Fin n) {t : ℝ} (ht : 0 < t) (x : 𝔼) 
   have hin : HasDerivAt (fun r : ℝ => (x + r • EuclideanSpace.single j (1 : ℝ), t - s₀))
       (EuclideanSpace.single j (1 : ℝ), (0 : ℝ)) 0 := hv.prodMk (hasDerivAt_const _ _)
   have hq0 : (x, t - s₀) = (x + (0 : ℝ) • EuclideanSpace.single j (1 : ℝ), t - s₀) := by simp
-  have hD := (hasFDerivAt_halfSpaceExt hH hq).differentiableAt.hasFDerivAt.comp_hasDerivAt_of_eq
+  have hD := (hasFDerivAt_halfSpaceExt hH.halfSpaceSymbol hq).differentiableAt.hasFDerivAt
+    |>.comp_hasDerivAt_of_eq
     (0 : ℝ) hin hq0
-  rw [fderiv_halfSpaceExt hH hq] at hD
+  rw [fderiv_halfSpaceExt hH.halfSpaceSymbol hq] at hD
   have hP : (halfSpaceExt (expC s₀) ∘ fun r : ℝ => (x + r • EuclideanSpace.single j (1 : ℝ),
       t - s₀)) = fun r => ((halfSpacePoisson n t (x + r • EuclideanSpace.single j 1) : ℝ) : ℂ) := by
     funext r
@@ -443,18 +445,18 @@ variable {n : ℕ} {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] 
 /-! ## Linearity of the extension -/
 
 omit [CompleteSpace F] in
-theorem integrable_cexp_halfSpaceExponent_smul {G : EuclideanSpace ℝ (Fin n) → F} (hG : MemLp G 2)
-    {q : EuclideanSpace ℝ (Fin n) × ℝ} (hq : 0 < q.2) :
+theorem integrable_cexp_halfSpaceExponent_smul {G : EuclideanSpace ℝ (Fin n) → F}
+    (hG : HalfSpaceSymbol G) {q : EuclideanSpace ℝ (Fin n) × ℝ} (hq : 0 < q.2) :
     Integrable fun ξ => Complex.exp (halfSpaceExponent ξ q) • G ξ :=
-  (integrable_exp_smul hG hq).norm.mono'
-    ((continuous_cexp_halfSpaceExponent q).aestronglyMeasurable.smul hG.aestronglyMeasurable)
+  (hG.integrable_exp_smul hq).norm.mono'
+    ((continuous_cexp_halfSpaceExponent q).aestronglyMeasurable.smul hG.1)
     (ae_of_all _ fun ξ => by
       rw [norm_smul, norm_cexp_halfSpaceExponent, norm_smul,
         Real.norm_of_nonneg (Real.exp_pos _).le])
 
 omit [CompleteSpace F] in
-theorem halfSpaceExt_add {G G' : EuclideanSpace ℝ (Fin n) → F} (hG : MemLp G 2) (hG' : MemLp G' 2)
-    {q : EuclideanSpace ℝ (Fin n) × ℝ} (hq : 0 < q.2) :
+theorem halfSpaceExt_add {G G' : EuclideanSpace ℝ (Fin n) → F} (hG : HalfSpaceSymbol G)
+    (hG' : HalfSpaceSymbol G') {q : EuclideanSpace ℝ (Fin n) × ℝ} (hq : 0 < q.2) :
     halfSpaceExt (fun ξ => G ξ + G' ξ) q = halfSpaceExt G q + halfSpaceExt G' q := by
   simp only [halfSpaceExt_eq_integral, smul_add]
   exact integral_add (integrable_cexp_halfSpaceExponent_smul hG hq)
@@ -462,12 +464,13 @@ theorem halfSpaceExt_add {G G' : EuclideanSpace ℝ (Fin n) → F} (hG : MemLp G
 
 omit [CompleteSpace F] in
 theorem halfSpaceExt_sum {ι : Type*} (s : Finset ι) {G : ι → EuclideanSpace ℝ (Fin n) → F}
-    (hG : ∀ i ∈ s, MemLp (G i) 2) {q : EuclideanSpace ℝ (Fin n) × ℝ} (hq : 0 < q.2) :
+    (hG : ∀ i ∈ s, HalfSpaceSymbol (G i)) {q : EuclideanSpace ℝ (Fin n) × ℝ} (hq : 0 < q.2) :
     halfSpaceExt (fun ξ => ∑ i ∈ s, G i ξ) q = ∑ i ∈ s, halfSpaceExt (G i) q := by
   simp only [halfSpaceExt_eq_integral, Finset.smul_sum]
   exact integral_finsetSum _ fun i hi => integrable_cexp_halfSpaceExponent_smul (hG i hi) hq
 
-theorem halfSpaceExt_clm (L : F →L[ℂ] F) {G : EuclideanSpace ℝ (Fin n) → F} (hG : MemLp G 2)
+theorem halfSpaceExt_clm {F' : Type*} [NormedAddCommGroup F'] [InnerProductSpace ℂ F']
+    [CompleteSpace F'] (L : F →L[ℂ] F') {G : EuclideanSpace ℝ (Fin n) → F} (hG : HalfSpaceSymbol G)
     {q : EuclideanSpace ℝ (Fin n) × ℝ} (hq : 0 < q.2) :
     halfSpaceExt (fun ξ => L (G ξ)) q = L (halfSpaceExt G q) := by
   simp only [halfSpaceExt_eq_integral, ← map_smul]
@@ -479,5 +482,18 @@ theorem halfSpaceExt_smul (c : ℂ) (G : EuclideanSpace ℝ (Fin n) → F)
     halfSpaceExt (fun ξ => c • G ξ) q = c • halfSpaceExt G q := by
   simp only [halfSpaceExt_eq_integral, smul_comm _ c]
   exact integral_smul c _
+
+omit [CompleteSpace F] in
+/-- `g w` is admissible with `g`, for a constant vector `w`. -/
+theorem HalfSpaceSymbol.smul_const {g : EuclideanSpace ℝ (Fin n) → ℂ} (hg : HalfSpaceSymbol g) (w : F) : HalfSpaceSymbol fun ξ => g ξ • w :=
+  ⟨hg.1.smul aestronglyMeasurable_const, fun z hz => ((hg.2 z hz).mul_const ‖w‖).congr
+    (ae_of_all _ fun ξ => by simp only [norm_smul]; ring)⟩
+
+/-- `𝓕⁻(g w) = (𝓕⁻g) w` for a constant vector `w`. -/
+theorem halfSpaceExt_smul_const (g : EuclideanSpace ℝ (Fin n) → ℂ) (w : F)
+    (q : EuclideanSpace ℝ (Fin n) × ℝ) :
+    halfSpaceExt (fun ξ => g ξ • w) q = halfSpaceExt g q • w := by
+  simp only [halfSpaceExt_eq_integral, smul_smul, ← smul_eq_mul]
+  rw [← integral_smul_const]
 
 end ClassicalAnalysis

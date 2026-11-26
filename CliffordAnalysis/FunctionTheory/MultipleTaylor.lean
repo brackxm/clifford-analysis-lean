@@ -22,7 +22,8 @@ read as a multiple power series `∑_α x^α a_α` in the real variables, conver
   `(|yₗ| + |xₗ|) r^{−N} ∑ⱼ |C(−N/2, j)| ρʲ`, `ρ = ∑ᵢ (2|yᵢ||xᵢ| + xᵢ²)/r² < 1`, `|y| = r`.
 * `hasSum_ballFluxMul_fundamentalSolution`, `hasSum_monomialPow_smul_cauchyMultiCoeff` — **the Cauchy integral as a
   multiple power series** [BDS82, (11.13′)], for `|x| < (√2 − 1) r`, collected by multi-index.
-* `hasSum_smul_tsum_fiber` — regrouping an absolutely convergent series by a degree.
+* `ClassicalAnalysis.hasSum_smul_tsum_fiber` — regrouping an absolutely convergent series by a
+  degree (moved there from this file).
 * `multiDegreePart_cauchyMultiCoeff` — the degree-`k` part is the `k`-th Taylor term;
   `eq_of_multiDegreePart_eq` — the coefficients of a homogeneous polynomial function are unique.
 * `exists_hasSum_monomialPow_smul` — **multiple Taylor series** [BDS82, 11.5.3 (iii)].
@@ -596,30 +597,8 @@ theorem hasSum_kerCoef_smul_laurentMoment {r : ℝ} (hr : 0 < r)
 
 end Expansion
 
-/-! ## Regrouping an absolutely convergent series -/
-
-/-- **Regrouping by a degree**: an absolutely summable family `w(deg i) gᵢ`, whose fibres `∑_{deg i = b} gᵢ` converge
-absolutely, sums to `∑_b w(b) ∑_{deg i = b} gᵢ`, again absolutely. -/
-theorem hasSum_smul_tsum_fiber {ι β E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    (deg : ι → β) (g : ι → E) (w : β → ℝ) (hfib : ∀ b, Summable fun i : {i // deg i = b} => ‖g i‖)
-    (hs : Summable fun i => ‖w (deg i) • g i‖) :
-    HasSum (fun b => w b • ∑' i : {i // deg i = b}, g i) (∑' i, w (deg i) • g i) ∧
-      Summable fun b => ‖w b • ∑' i : {i // deg i = b}, g i‖ := by
-  have hsum : Summable fun i => w (deg i) • g i := hs.of_norm
-  have hterm : ∀ b (c : {i // deg i = b}), w (deg c.1) • g c.1 = w b • g c.1 := fun b c => by rw [c.2]
-  have hfibsum : ∀ b, HasSum (fun c : {i // deg i = b} =>
-      (fun i => w (deg i) • g i) (Equiv.sigmaFiberEquiv deg ⟨b, c⟩)) (w b • ∑' i : {i // deg i = b}, g i) :=
-    fun b => by
-      simp only [Equiv.sigmaFiberEquiv_apply, hterm]
-      exact ((hfib b).of_norm.hasSum).const_smul (w b)
-  have hs' : Summable fun q : Σ b, {i // deg i = b} =>
-      ‖(fun i => w (deg i) • g i) (Equiv.sigmaFiberEquiv deg q)‖ :=
-    (Equiv.sigmaFiberEquiv deg).summable_iff.2 hs
-  refine ⟨((Equiv.sigmaFiberEquiv deg).hasSum_iff.2 hsum.hasSum).sigma hfibsum, ?_⟩
-  refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun b => ?_)
-    ((summable_sigma_of_nonneg fun _ => norm_nonneg _).1 hs').2
-  rw [← (hfibsum b).tsum_eq]
-  exact norm_tsum_le_tsum_norm ((summable_sigma_of_nonneg fun _ => norm_nonneg _).1 hs' |>.1 b)
+@[deprecated ClassicalAnalysis.hasSum_smul_tsum_fiber (since := "2026-11-23")]
+alias hasSum_smul_tsum_fiber := ClassicalAnalysis.hasSum_smul_tsum_fiber
 
 /-- `(tx)^α = t^{|α|} x^α`. -/
 theorem monomialPow_smul (α : Fin N → ℕ) (t : ℝ) (x : EuclideanPoint N) :
@@ -682,7 +661,7 @@ theorem hasSum_monomialPow_smul_cauchyMultiCoeff {r : ℝ} (hr : 0 < r)
         (ballFluxMul 0 r (fun y => fundamentalSolution (n + 1) (y - x)) f) ∧
       Summable fun α => ‖monomialPow α x • cauchyMultiCoeff r f α‖ := by
   obtain ⟨h1, h2⟩ := hasSum_ballFluxMul_fundamentalSolution hr hfc hx
-  have h := hasSum_smul_tsum_fiber (fun p : Fin (n + 1) × KerIndex (n + 1) => kerDeg p.1 p.2) (cauchyFluxCoeff r f)
+  have h := ClassicalAnalysis.hasSum_smul_tsum_fiber (fun p : Fin (n + 1) × KerIndex (n + 1) => kerDeg p.1 p.2) (cauchyFluxCoeff r f)
     (fun α => monomialPow α x) (summable_norm_cauchyFluxCoeff_fiber hr hfc) h2
   rw [h1.tsum_eq] at h
   exact h
@@ -747,7 +726,7 @@ theorem hasSum_pow_smul_multiDegreePart
   have hterm : ∀ α : Fin (n + 1) → ℕ, t ^ (∑ i, α i) • (monomialPow α z • cauchyMultiCoeff r f α) =
       monomialPow α (t • z) • cauchyMultiCoeff r f α := fun α => by
     rw [monomialPow_smul, mul_smul]
-  have h := hasSum_smul_tsum_fiber (fun α : Fin (n + 1) → ℕ => ∑ i, α i)
+  have h := ClassicalAnalysis.hasSum_smul_tsum_fiber (fun α : Fin (n + 1) → ℕ => ∑ i, α i)
     (fun α => monomialPow α z • cauchyMultiCoeff r f α) (fun k => t ^ k)
     (fun k => (hA hz).2.subtype _) (by simpa only [hterm] using (hA htz).2)
   simp only [hterm, (hA htz).1.tsum_eq] at h

@@ -1266,10 +1266,8 @@ def deltaFamily (ℓ : Module.Dual ℝ (EuclideanCliffordAlgebra m)) :
 /-- `F[δ] = 1` as a function. -/
 theorem isFunctionDist_fourier_delta :
     IsFunctionDist (𝓕 (TemperedDistribution.delta (0 : EuclideanSpace ℝ (Fin m))))
-      (fun _ => (1 : ℂ)) := fun φ => by
-  refine ⟨by simpa using φ.integrable, ?_⟩
-  rw [TemperedDistribution.fourier_delta_zero]
-  simp [MeasureTheory.Measure.toTemperedDistribution_apply]
+      (fun _ => (1 : ℂ)) :=
+  isFunctionDist_fourier_delta_zero
 
 namespace IsCliffordMonogenicHomogeneous
 

@@ -72,6 +72,15 @@ theorem smoothPartialWord_ofFn_succ {m k : ℕ} (i : Fin (k + 1) → Fin m)
     smoothPartialWord (List.ofFn i) f = smoothPartial (i 0) (smoothPartialWord (List.ofFn (Fin.tail i)) f) := by
   rw [List.ofFn_succ]; rfl
 
+/-- `∂ᵢ` iterated `k` times is the word `(i, …, i)`. -/
+theorem smoothPartialWord_ofFn_const {m : ℕ} (i : Fin m)
+    (F : EuclideanPoint m → EuclideanCliffordAlgebra m) :
+    ∀ k : ℕ, smoothPartialWord (List.ofFn fun _ : Fin k => i) F = (smoothPartial i)^[k] F
+  | 0 => rfl
+  | k + 1 => by
+    rw [smoothPartialWord_ofFn_succ, Function.iterate_succ_apply']
+    exact congrArg (smoothPartial i) (smoothPartialWord_ofFn_const i F k)
+
 /-- The word `0^{β₀} 1^{β₁} ⋯ (m−1)^{β_{m−1}}` of a multi-index `β ∈ ℕ^m`. -/
 def multiIndexWord {m : ℕ} (β : Fin m → ℕ) : List (Fin m) :=
   (List.finRange m).flatMap fun i => List.replicate (β i) i

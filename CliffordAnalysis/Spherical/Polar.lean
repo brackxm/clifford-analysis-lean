@@ -31,6 +31,7 @@ statement is for functions with values in an arbitrary real normed space.
   property `σ(A) = n · vol((0, 1) · A)`.
 * `sphereMeasure_real_univ`, `sphereMeasure_real_univ_eq_two_mul` — its total mass
   `n π^{n/2} / Γ(n/2 + 1) = 2 π^{n/2} / Γ(n/2)`, for every `n` (both sides vanish at `n = 0`).
+* `sphereArea` — `a_n = σ(S^{n−1})`, with `sphereArea_pos` and `sphereArea_three` (`a₃ = 4π`).
 * `integral_eq_integral_unitSphere_prod`, `integrable_iff_integrable_unitSphere_prod` — for
   `0 < n`, integration and integrability on `ℝⁿ` are those on `S^{n−1} × (0, ∞)` for
   `σ ⊗ r^{n−1} dr`; the integral statement needs no integrability hypothesis.
@@ -201,6 +202,16 @@ theorem sphereMeasure_real_univ_pos (hn : 0 < n) : 0 < (sphereMeasure n).real un
   have : 0 < Real.Gamma ((n : ℝ) / 2) := Real.Gamma_pos_of_pos (by positivity)
   have : 0 < Real.sqrt Real.pi := Real.sqrt_pos.2 Real.pi_pos
   positivity
+
+variable (n) in
+/-- **`a_n`**, the area `σ(S^{n−1})` of the unit sphere of `ℝⁿ`. -/
+abbrev sphereArea : ℝ := (sphereMeasure n).real univ
+
+/-- For `n ≥ 1`, `a_n > 0`. -/
+theorem sphereArea_pos (hn : 0 < n) : 0 < sphereArea n := sphereMeasure_real_univ_pos hn
+
+/-- `a₃ = 4π`. -/
+theorem sphereArea_three : sphereArea 3 = 4 * Real.pi := sphereMeasure_real_univ_three
 
 /-! ## Polar integration -/
 
@@ -404,5 +415,14 @@ theorem integral_gaussian_eq_sqrt_two_pi_pow (hn : 0 < n) :
   field_simp
 
 end Polar
+
+/-- **`a_{2n} = 2πⁿ/(n − 1)!`**, the area of `S^{2n−1} ⊂ ℝ^{2n}`, `n ≥ 1`. -/
+theorem sphereArea_add_self {k : ℕ} (hk : 0 < k) :
+    sphereArea (k + k) = 2 * Real.pi ^ k / (k - 1).factorial := by
+  rw [sphereArea, sphereMeasure_real_univ_eq_two_mul]
+  obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+  rw [show ((j + 1 + (j + 1) : ℕ) : ℝ) / 2 = (j : ℝ) + 1 by push_cast; ring,
+    Real.Gamma_nat_eq_factorial, show j + 1 + (j + 1) = 2 * (j + 1) by ring, pow_mul,
+    Real.sq_sqrt Real.pi_pos.le, Nat.add_sub_cancel]
 
 end CliffordAnalysis

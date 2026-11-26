@@ -210,6 +210,14 @@ theorem spinConj_apply (s : spinGroup (euclideanQuadraticForm n)) (f : CliffordP
       polynomialRightMul (star (s : EuclideanCliffordAlgebra n)) (spinActionLinear s f) :=
   rfl
 
+/-- **`[∂, H(s)] = 0`** [BDS10, §2]: the Dirac operator commutes with the conjugation action
+`H(s) f(x) = s f(s̄ x s) s̄`, `s ∈ Spin(n)`. -/
+theorem polynomialDirac_spinConj (s : spinGroup (euclideanQuadraticForm n))
+    (f : CliffordPolynomial n) :
+    polynomialDirac (spinConj s f) = spinConj s (polynomialDirac f) := by
+  rw [spinConj_apply, spinConj_apply, ← polynomialRightMul_polynomialDirac,
+    polynomialDirac_spinActionLinear]
+
 /-- **`L(s) Ψ(p) = Ψ(p ∘ A_s) s`** for the monogenic part `Ψ p = ((k + n − 2) − Γ) p` of a real
 polynomial. -/
 theorem spinActionLinear_scalarMonogenicPart (k : ℕ) (s : spinGroup (euclideanQuadraticForm n))

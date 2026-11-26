@@ -6,10 +6,10 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Spherical.HarmonicPolynomialIrreducibility
-public import CliffordAnalysis.Spherical.HarmonicPolynomialInequivalence
 public import CliffordAnalysis.Spherical.UnitaryInvariantPolynomial
-public import CliffordAnalysis.Spherical.MonogenicEquivariant
+public import CliffordAnalysis.Spherical.HarmonicPolynomialComplexIrreducibility
+public import CliffordAnalysis.Spherical.SpinorMonogenicInequivalence
+public import CliffordAnalysis.Spherical.Spin.PinInvariantPolynomial
 
 /-!
 # The comparator challenge: [BDS10]
@@ -20,9 +20,50 @@ its statements, word for word, with `sorry`, importing what it imports.
 
 public section
 
-open ClassicalAnalysis
+open ClassicalAnalysis TensorProduct
 
 namespace CliffordAnalysis.Comparator.BDS10
+
+/-! ### §2: Clifford algebra, the basics -/
+
+/-- **[BDS10, §2], p. 3**: `e_α² = −1` and `e_α e_β + e_β e_α = 0` for `α ≠ β`, as
+`e_α e_β + e_β e_α = −2δ_{αβ}`. -/
+theorem section_2_relations {m : ℕ} (α β : Fin m) :
+    euclideanCliffordGenerator α * euclideanCliffordGenerator β +
+        euclideanCliffordGenerator β * euclideanCliffordGenerator α =
+      if α = β then -2 else 0 := sorry
+
+/-- **[BDS10, §2], p. 3**: for `m ≥ 1` every `s ∈ Pin(m)` is a product `ω₁ ⋯ ω_k` of unit
+vectors. -/
+theorem section_2_pin {m : ℕ} (hm : 0 < m) (s : pinGroup (euclideanQuadraticForm m)) :
+    ∃ w : List (Fin m → ℝ), (∀ u ∈ w, ∑ k, u k ^ 2 = 1) ∧
+      (s : EuclideanCliffordAlgebra m) =
+        (w.map (CliffordAlgebra.ι (euclideanQuadraticForm m))).prod := sorry
+
+/-- **[BDS10, §2], p. 3**: for `m ≥ 1` every `s ∈ Spin(m)` is a product `ω₁ ⋯ ω_{2k}` of an even
+number of unit vectors. -/
+theorem section_2_spin {m : ℕ} (hm : 0 < m) (s : spinGroup (euclideanQuadraticForm m)) :
+    ∃ w : List (Fin m → ℝ), Even w.length ∧ (∀ u ∈ w, ∑ k, u k ^ 2 = 1) ∧
+      (s : EuclideanCliffordAlgebra m) =
+        (w.map (CliffordAlgebra.ι (euclideanQuadraticForm m))).prod := sorry
+
+/-- **[BDS10, §2], p. 3**: `Spin(m)` covers `SO(m)`: every `g ∈ SO(m)` is `X ↦ s_g X s_g⁻¹` for some
+`s_g ∈ Spin(m)` (`spinOrthogonal s`, the matrix of `X ↦ s X s̄`, `s̄ = s⁻¹`). -/
+theorem section_2_covering {m : ℕ} (A : Matrix.orthogonalGroup (Fin m) ℝ)
+    (hA : (A : Matrix (Fin m) (Fin m) ℝ).det = 1) :
+    ∃ s : spinGroup (euclideanQuadraticForm m), spinOrthogonal s = A := sorry
+
+/-- **[BDS10, §2], p. 4**: `[∂, L(s)] = 0` for the `L`-representation `L(s) F(X) = s F(s⁻¹ X s)`,
+`s ∈ Pin(m)` ("a similar observation applies to `Pin(E)`"), `s⁻¹ = s̄`. -/
+theorem section_2_dirac_L {m : ℕ} (s : pinGroup (euclideanQuadraticForm m))
+    (f : CliffordPolynomial m) :
+    polynomialDirac (pinActionLinear s f) = pinActionLinear s (polynomialDirac f) := sorry
+
+/-- **[BDS10, §2], p. 4**: `[∂, H(s)] = 0` for the `H`-representation
+`H(s) F(X) = s F(s⁻¹ X s) s⁻¹`, `s ∈ Spin(m)`. -/
+theorem section_2_dirac_H {m : ℕ} (s : spinGroup (euclideanQuadraticForm m))
+    (f : CliffordPolynomial m) :
+    polynomialDirac (spinConj s f) = spinConj s (polynomialDirac f) := sorry
 
 /-! ### §3–§4: the Fischer decompositions; §7: dimensional analysis -/
 
@@ -142,5 +183,221 @@ theorem dim_M_add_dim_M {n k : ℕ} (hn : 0 < n) :
     Module.finrank ℝ (HomogeneousMonogenicPolynomial n (k + 1)) +
         Module.finrank ℝ (HomogeneousMonogenicPolynomial n k) =
       Module.finrank ℝ (HomogeneousHarmonicPolynomial n (k + 1)) := sorry
+
+
+/-! ### §3: complex-valued polynomials -/
+
+/-- **[BDS10, (4)], p. 7**, with (1), p. 1: `P(ℝ^m; ℂ) = ⨁_k ⨁_p r^{2p} H_k(ℝ^m; ℂ)`, an internal
+direct sum. -/
+theorem equation_4_complex (m : ℕ) : DirectSum.IsInternal (harmonicLayer ℂ m) := sorry
+
+/-- **[BDS10, §3], p. 7**, the display after (4):
+`P_k(ℝ^m; ℂ) = ⨁_{p=0}^{⌊k/2⌋} r^{2p} H_{k−2p}(ℝ^m; ℂ)`, the pieces independent and spanning. -/
+theorem section_3_P_k_complex (m k : ℕ) :
+    iSupIndep (fun p : Fin (k / 2 + 1) => harmonicLayer ℂ m (k - 2 * (p : ℕ), (p : ℕ))) ∧
+      ⨆ p : Fin (k / 2 + 1), harmonicLayer ℂ m (k - 2 * (p : ℕ), (p : ℕ)) =
+        MvPolynomial.homogeneousSubmodule (Fin m) ℂ k := sorry
+
+/-- **[BDS10, (4)], p. 7**: each `O(m)`-module `H_k(ℝ^m; ℂ)` is irreducible: an `O(m)`-invariant
+complex subspace is `0` or `H_k(ℝ^m; ℂ)`. -/
+theorem equation_4_complex_irreducible {m k : ℕ} (V : Submodule ℂ (MvPolynomial (Fin m) ℂ))
+    (hV : V ≤ harmonicSubmodule ℂ m k)
+    (hA : ∀ (A : Matrix.orthogonalGroup (Fin m) ℝ) p, p ∈ V →
+      complexLinearSubst (orthogonalMatrix A) p ∈ V) :
+    V = ⊥ ∨ V = harmonicSubmodule ℂ m k := sorry
+
+/-- **[BDS10, (4)], p. 7**: the `H_k(ℝ^m; ℂ)` are mutually inequivalent: for `k ≠ l` a complex
+linear map `H_k → H_l` commuting with `O(m)` is zero. -/
+theorem equation_4_complex_inequivalent {m k l : ℕ} (hkl : k ≠ l)
+    (T : MvPolynomial (Fin m) ℂ →ₗ[ℂ] MvPolynomial (Fin m) ℂ)
+    (hT : ∀ p ∈ harmonicSubmodule ℂ m k, T p ∈ harmonicSubmodule ℂ m l)
+    (hA : ∀ (A : Matrix.orthogonalGroup (Fin m) ℝ) p, p ∈ harmonicSubmodule ℂ m k →
+      T (complexLinearSubst (orthogonalMatrix A) p) =
+        complexLinearSubst (orthogonalMatrix A) (T p)) :
+    ∀ p ∈ harmonicSubmodule ℂ m k, T p = 0 := sorry
+
+/-! ### §4: spinor-valued polynomials -/
+
+/-- **[BDS10, §4], p. 8**: `ŝ⁻¹ = s̃` for `s ∈ Pin(m)`, `ŝ` the main involution. -/
+theorem section_4_hat_inv {m : ℕ} (s : pinGroup (euclideanQuadraticForm m)) :
+    CliffordAlgebra.involute (s : EuclideanCliffordAlgebra m) *
+      CliffordAlgebra.reverse (s : EuclideanCliffordAlgebra m) = 1 := sorry
+
+/-- **[BDS10, §4], p. 8**: the `L`-action `L(s) P(X) = s P(ŝ⁻¹ X s)` of `Pin(m)`: since
+`ŝ⁻¹ X s = ±s̄ X s`, on polynomials of degree `d` it is `(±1)^d` times `s P(s̄ X s)` (§2). -/
+theorem section_4_L_action {m d : ℕ} (s : pinGroup (euclideanQuadraticForm m))
+    {f : CliffordPolynomial m} (hf : f ∈ homogeneousCliffordSubmodule m d) :
+    pinHatActionLinear s f = pinParity s ^ d • pinActionLinear s f := sorry
+
+/-- **[BDS10, §4], p. 9**, corrected: for `m ≥ 2`, the polynomials invariant under the graded
+action `s f₀(ŝ⁻¹ X s) s⁻¹ + s f₁(ŝ⁻¹ X s) ŝ⁻¹` of `Pin(m)` have the basis `1, X, X², …`; read for
+`Cl_{0,m}`-valued polynomials. -/
+theorem section_4_invariants {m : ℕ} (hm : 2 ≤ m) (f : CliffordPolynomial m) :
+    PinGradedInvariantFun (cliffordPolynomialRealize m f) ↔
+      ∃ (N : ℕ) (a : ℕ → ℝ), f = ∑ p ∈ Finset.range N,
+        polynomialPositionPower p (CliffordPolynomial.ofClifford (algebraMap ℝ _ (a p))) := sorry
+
+/-- **[BDS10, §4], p. 9**: the superalgebra `span(1, X², X⁴, …) ⊕ span(X, X³, X⁵, …)`: `Xᵖ` lies
+in the even part for even `p` and in the odd part for odd `p`. -/
+theorem section_4_superalgebra {m : ℕ} (x : EuclideanPoint m) (p : ℕ) :
+    CliffordAlgebra.ι (euclideanQuadraticForm m) x ^ p ∈
+      CliffordAlgebra.evenOdd (euclideanQuadraticForm m) (p : ZMod 2) := sorry
+
+/-- **[BDS10, (6)], p. 9**, with (2), p. 2, degree by degree, spinor-valued: for `m ≥ 1`,
+`P_d(ℝ^m; S) = ⨁_{p=0}^{d} X^p M_{d−p}(ℝ^m; S)`, the pieces independent and spanning. -/
+theorem equation_6_spinor {m : ℕ} (hm : 0 < m) {I : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m}
+    (hI : I * I = I) (d : ℕ) :
+    iSupIndep (spinorPositionMonogenicPiece I d) ∧
+      ⨆ s, spinorPositionMonogenicPiece I d s = spinorHomogeneousSubmodule I d := sorry
+
+/-- **[BDS10, §4], p. 9**: for `m ≥ 1` and `I` primitive, each `X^p M_k(ℝ^m; S)` is an irreducible
+invariant subspace under the action `L(s) P(X) = s P(ŝ⁻¹ X s)` of `Pin(m)`. -/
+theorem equation_6_irreducible {m : ℕ} (hm : 0 < m) {I : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m}
+    (hI : I * I = I)
+    (hprim : ∀ c : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m, ∃ z : ℂ, I * c * I = z • I) {k p : ℕ}
+    {V : Submodule ℂ (ComplexCliffordPolynomial m)}
+    (hV : V ≤ (spinorMonogenicSubmodule I k).map (complexPolynomialPositionPower m p))
+    (hL : ∀ s : pinGroup (euclideanQuadraticForm m), ∀ f ∈ V,
+      (pinHatActionLinear s).baseChange ℂ f ∈ V) :
+    V = ⊥ ∨ V = (spinorMonogenicSubmodule I k).map (complexPolynomialPositionPower m p) := sorry
+
+/-- **[BDS10, (6)], p. 9**: the `Pin(m)`-modules `M_k(ℝ^m; S)` are mutually inequivalent, `m ≥ 1`:
+for `k ≠ l`, a complex linear map `M_k(S) → M_l(S)` commuting with every `L(s)` is zero. -/
+theorem equation_6_inequivalent {m : ℕ} (hm : 0 < m) {I : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m}
+    {k l : ℕ} (hkl : k ≠ l) (T : ComplexCliffordPolynomial m →ₗ[ℂ] ComplexCliffordPolynomial m)
+    (hT : ∀ f ∈ spinorMonogenicSubmodule I k, T f ∈ spinorMonogenicSubmodule I l)
+    (hA : ∀ s : pinGroup (euclideanQuadraticForm m), ∀ f ∈ spinorMonogenicSubmodule I k,
+      T ((pinHatActionLinear s).baseChange ℂ f) = (pinHatActionLinear s).baseChange ℂ (T f)) :
+    ∀ f ∈ spinorMonogenicSubmodule I k, T f = 0 := sorry
+
+/-- **[BDS10, (7)], p. 9**, spinor-valued, with (3), p. 2: for `m ≥ 1`,
+`H_{k+1}(S) = M_{k+1}(S) ⊕ X M_k(S)`, the sum direct. -/
+theorem equation_7_spinor {m : ℕ} (hm : 0 < m) {I : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m}
+    (hI : I * I = I) (k : ℕ) :
+    spinorHarmonicSubmodule I (k + 1) =
+        spinorMonogenicSubmodule I (k + 1) ⊔ spinorMonogenicPositionSubmodule I k ∧
+      Disjoint (spinorMonogenicSubmodule I (k + 1)) (spinorMonogenicPositionSubmodule I k) := sorry
+
+/-- **[BDS10, (7)], p. 9**: `H_k(ℝ^m; S) = H_k(ℝ^m; ℂ) ⊗ S`, as dimensions, `m ≥ 1`. -/
+theorem equation_7_tensor {m : ℕ} (hm : 0 < m) {I : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m}
+    (hI : I * I = I) (k : ℕ) :
+    Module.finrank ℂ (spinorHarmonicSubmodule I k) =
+      Module.finrank ℂ (harmonicSubmodule ℂ m k) * Module.finrank ℂ (spinorSpace I) := sorry
+
+/-- **[BDS10, p. 9]**, the display after (7), spinor-valued: for `m ≥ 1` and `H_k ∈ H_k(ℝ^m; S)`,
+`H_k = (1 + X∂/(m + 2k − 2)) H_k − X∂/(m + 2k − 2) H_k` with the first term in `M_k(S)` and the
+second in `X M_{k−1}(S)`; stated in degree `k + 1`. -/
+theorem equation_7_projection_spinor {m k : ℕ} (hm : 0 < m)
+    {I : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m} {f : ComplexCliffordPolynomial m}
+    (hf : f ∈ spinorHarmonicSubmodule I (k + 1)) (hc : (2 * ((k + 1 : ℕ) : ℝ) + m - 2) ≠ 0) :
+    f + (2 * ((k + 1 : ℕ) : ℝ) + m - 2)⁻¹ •
+        complexPolynomialPosition m (complexPolynomialDirac m f) ∈
+      spinorMonogenicSubmodule I (k + 1) ∧
+    (2 * ((k + 1 : ℕ) : ℝ) + m - 2)⁻¹ • complexPolynomialPosition m (complexPolynomialDirac m f) ∈
+      spinorMonogenicPositionSubmodule I k := sorry
+
+/-! ### §7: dimensional analysis, spinor-valued -/
+
+/-- **[BDS10, §7], p. 17**: `dim P_k(ℝ^m; ℂ) = D^k_m = C(m + k − 1, k)`. -/
+theorem dim_P_complex (m k : ℕ) :
+    Module.finrank ℂ (MvPolynomial.homogeneousSubmodule (Fin m) ℂ k) = (m + k - 1).choose k := sorry
+
+/-- **[BDS10, §7], p. 17**: `dim S = 2ⁿ` on `ℝ^{2n}`, for the spinor space `S = ℂ_{2n} I` of a
+primitive idempotent. -/
+theorem dim_S {n : ℕ} {I : ℂ ⊗[ℝ] EuclideanCliffordAlgebra (2 * n)} (hI0 : I ≠ 0)
+    (hprim : ∀ c, ∃ z : ℂ, I * c * I = z • I) :
+    Module.finrank ℂ (spinorSpace I) = 2 ^ n := sorry
+
+/-- **[BDS10, §7], p. 17**: `dim P_k(ℝ^{2n}; S) = 2ⁿ D^k_{2n}`. -/
+theorem dim_P_spinor {n : ℕ} {I : ℂ ⊗[ℝ] EuclideanCliffordAlgebra (2 * n)} (hI : I * I = I)
+    (hI0 : I ≠ 0) (hprim : ∀ c, ∃ z : ℂ, I * c * I = z • I) (k : ℕ) :
+    Module.finrank ℂ (spinorHomogeneousSubmodule I k) = 2 ^ n * (2 * n + k - 1).choose k := sorry
+
+/-- **[BDS10, §7], p. 18**, from (1): `P_k(ℝ^m; S) = H_k(ℝ^m; S) ⊕ r² P_{k−2}(ℝ^m; S)`, `m ≥ 1`,
+stated in degree `d + 2`. -/
+theorem section_7_harmonic_fischer {m : ℕ} (hm : 0 < m) {I : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m}
+    (hI : I * I = I) (d : ℕ) :
+    spinorHomogeneousSubmodule I (d + 2) =
+        spinorHarmonicSubmodule I (d + 2) ⊔
+          (spinorHomogeneousSubmodule I d).map (complexPolynomialRadiusSq m) ∧
+      Disjoint (spinorHarmonicSubmodule I (d + 2))
+        ((spinorHomogeneousSubmodule I d).map (complexPolynomialRadiusSq m)) := sorry
+
+/-- **[BDS10, §7], p. 18**: for `n ≥ 1` and `k ≥ 2`, `h_k = dim P_k − dim P_{k−2}
+= 2ⁿ (D^k_{2n} − D^{k−2}_{2n}) = 2ⁿ (2n + 2k − 2)/(2n + k − 2) C(2n + k − 2, k)`. -/
+theorem dim_H_spinor {n : ℕ} (hn : 0 < n) {I : ℂ ⊗[ℝ] EuclideanCliffordAlgebra (2 * n)}
+    (hI : I * I = I) (hI0 : I ≠ 0) (hprim : ∀ c, ∃ z : ℂ, I * c * I = z • I) {k : ℕ}
+    (hk : 2 ≤ k) :
+    Module.finrank ℂ (spinorHarmonicSubmodule I k) =
+        Module.finrank ℂ (spinorHomogeneousSubmodule I k) -
+          Module.finrank ℂ (spinorHomogeneousSubmodule I (k - 2)) ∧
+      Module.finrank ℂ (spinorHarmonicSubmodule I k) =
+        2 ^ n * ((2 * n + k - 1).choose k - (2 * n + (k - 2) - 1).choose (k - 2)) ∧
+      (Module.finrank ℂ (spinorHarmonicSubmodule I k) : ℝ) =
+        2 ^ n * (((2 * n + 2 * k - 2 : ℕ) : ℝ) / ((2 * n + k - 2 : ℕ) : ℝ)) *
+          ((2 * n + k - 2).choose k : ℝ) := sorry
+
+/-- **[BDS10, §7], p. 18**: `h₀ = 2ⁿ`, `h₁ = 2^{n+1} n`. -/
+theorem dim_H_spinor_zero_one {n : ℕ} {I : ℂ ⊗[ℝ] EuclideanCliffordAlgebra (2 * n)}
+    (hI : I * I = I) (hI0 : I ≠ 0) (hprim : ∀ c, ∃ z : ℂ, I * c * I = z • I) :
+    Module.finrank ℂ (spinorHarmonicSubmodule I 0) = 2 ^ n ∧
+      Module.finrank ℂ (spinorHarmonicSubmodule I 1) = 2 ^ (n + 1) * n := sorry
+
+/-- **[BDS10, §7], p. 18**, from (2): `P_k(ℝ^m; S) = M_k(ℝ^m; S) ⊕ X P_{k−1}(ℝ^m; S)`, `m ≥ 1`,
+stated in degree `d + 1`. -/
+theorem section_7_monogenic_fischer {m : ℕ} (hm : 0 < m) {I : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m}
+    (hI : I * I = I) (d : ℕ) :
+    spinorHomogeneousSubmodule I (d + 1) =
+        spinorMonogenicSubmodule I (d + 1) ⊔
+          (spinorHomogeneousSubmodule I d).map (complexPolynomialPosition m) ∧
+      Disjoint (spinorMonogenicSubmodule I (d + 1))
+        ((spinorHomogeneousSubmodule I d).map (complexPolynomialPosition m)) := sorry
+
+/-- **[BDS10, §7], p. 18**: for `n ≥ 1` and `k > 0`, `m_k = dim P_k − dim P_{k−1}
+= 2ⁿ (D^k_{2n} − D^{k−1}_{2n}) = 2ⁿ D^k_{2n−1} = 2ⁿ C(2n + k − 2, k)`, while `m₀ = h₀ = 2ⁿ`. -/
+theorem dim_M_spinor {n : ℕ} (hn : 0 < n) {I : ℂ ⊗[ℝ] EuclideanCliffordAlgebra (2 * n)}
+    (hI : I * I = I) (hI0 : I ≠ 0) (hprim : ∀ c, ∃ z : ℂ, I * c * I = z • I) :
+    (∀ k, 0 < k →
+      Module.finrank ℂ (spinorMonogenicSubmodule I k) =
+          Module.finrank ℂ (spinorHomogeneousSubmodule I k) -
+            Module.finrank ℂ (spinorHomogeneousSubmodule I (k - 1)) ∧
+        Module.finrank ℂ (spinorMonogenicSubmodule I k) =
+          2 ^ n * ((2 * n + k - 1).choose k - (2 * n + (k - 1) - 1).choose (k - 1)) ∧
+        Module.finrank ℂ (spinorMonogenicSubmodule I k) =
+          2 ^ n * ((2 * n - 1) + k - 1).choose k ∧
+        Module.finrank ℂ (spinorMonogenicSubmodule I k) = 2 ^ n * (2 * n + k - 2).choose k) ∧
+      Module.finrank ℂ (spinorMonogenicSubmodule I 0) = 2 ^ n ∧
+      Module.finrank ℂ (spinorMonogenicSubmodule I 0) =
+        Module.finrank ℂ (spinorHarmonicSubmodule I 0) := sorry
+
+/-- **[BDS10, §7], p. 18**, in accordance with (7): for `n ≥ 1` and `k ≥ 2`,
+`dim M_k + dim M_{k−1} = 2ⁿ (D^k_{2n} − D^{k−2}_{2n}) = dim H_k`. -/
+theorem dim_M_add_dim_M_spinor {n : ℕ} (hn : 0 < n)
+    {I : ℂ ⊗[ℝ] EuclideanCliffordAlgebra (2 * n)} (hI : I * I = I) (hI0 : I ≠ 0)
+    (hprim : ∀ c, ∃ z : ℂ, I * c * I = z • I) {k : ℕ} (hk : 2 ≤ k) :
+    Module.finrank ℂ (spinorMonogenicSubmodule I k) +
+        Module.finrank ℂ (spinorMonogenicSubmodule I (k - 1)) =
+      2 ^ n * ((2 * n + k - 1).choose k - (2 * n + (k - 2) - 1).choose (k - 2)) ∧
+    Module.finrank ℂ (spinorMonogenicSubmodule I k) +
+        Module.finrank ℂ (spinorMonogenicSubmodule I (k - 1)) =
+      Module.finrank ℂ (spinorHarmonicSubmodule I k) := sorry
+
+/-- **[BDS10, §7], p. 18**, in accordance with (7), every degree: for `m ≥ 1`,
+`dim H_{k+1}(S) = dim M_{k+1}(S) + dim M_k(S)`. -/
+theorem dim_M_add_dim_M_spinor_succ {m : ℕ} (hm : 0 < m)
+    {I : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m} (hI : I * I = I) (k : ℕ) :
+    Module.finrank ℂ (spinorHarmonicSubmodule I (k + 1)) =
+      Module.finrank ℂ (spinorMonogenicSubmodule I (k + 1)) +
+        Module.finrank ℂ (spinorMonogenicSubmodule I k) := sorry
+
+/-! ### Errata -/
+
+/-- **[BDS10, §4], p. 9, as printed — false**: for `m ≥ 1`, the polynomials invariant under
+`[s · f](X) = s f(ŝ⁻¹ X s) ŝ⁻¹` are not those with basis `1, X, X², …`: `1` is not invariant,
+`e₁ · 1 · ê₁⁻¹ = −1`.  Corrected in `section_4_invariants`. -/
+theorem section_4_invariants_printed {m : ℕ} (hm : 0 < m) :
+    ¬ ∀ f : CliffordPolynomial m, PinInvariantFunPrinted (cliffordPolynomialRealize m f) ↔
+      ∃ (N : ℕ) (a : ℕ → ℝ), f = ∑ p ∈ Finset.range N,
+        polynomialPositionPower p (CliffordPolynomial.ofClifford (algebraMap ℝ _ (a p))) := sorry
 
 end CliffordAnalysis.Comparator.BDS10

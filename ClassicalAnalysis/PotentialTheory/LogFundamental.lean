@@ -536,4 +536,9 @@ theorem pOdd_qOdd (m k : ℕ) :
     field_simp
     ring
 
+/-- **The starting values** `p₀ = −1/(2^{m−1}π^m)`, `q₀ = 0` [BDeBDeS15, Proposition 2.1]. -/
+theorem pEven_zero_qEven_zero (m : ℕ) :
+    pEven m 0 = -1 / (2 ^ (m - 1) * (π : ℂ) ^ m) ∧ qEven m 0 = 0 := by
+  simp [pEven, pZero, qEven]
+
 end ClassicalAnalysis

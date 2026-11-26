@@ -7,6 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Scalar.FischerOperator
+public import ClassicalAnalysis.PotentialTheory.HermitianFischer
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 
 /-!
@@ -29,8 +30,10 @@ The source states the theorem for finitely many forms `f₁, …, f_k`, and so d
 argument fails, since `q ↦ Σ fᵢ(∂)(fⱼ qⱼ)` has a kernel, so existence is the Fischer-orthogonal
 complement of the degree-`d` part of the ideal in the finite-dimensional `P_d`
 (`LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate`), which adjointness identifies
-with `⋂ᵢ ker fᵢ(∂) ∩ P_d`.  The source's complex coefficients and `f̄ᵢ(∂)` lie outside the
-library's real coefficient model.
+with `⋂ᵢ ker fᵢ(∂) ∩ P_d`.  The source's complex coefficients and `f̄ᵢ(∂)` are treated for one
+form only: over `ℝ` the operator is the field-generic `ClassicalAnalysis.polyDiffOperator`
+(`fischerOperator_eq_polyDiffOperator`), with which `ClassicalAnalysis/PotentialTheory/
+HermitianFischer.lean` proves the one-form theorem over `ℂ` in Fischer's form `f̄(∂) h = 0`.
 
 The scalar Fischer splitting `P_{j+2} = |x|² P_j ⊕ H_{j+2}` is the case `p = |x|²`, since
 `|x|²(∂) = Δ` (`fischerOperator_scalarRadiusSq`, `scalarRadiusSq_fischer_splitting`).
@@ -46,6 +49,13 @@ forces `⟨pq, pq⟩ = 0`, so `pq = 0`, so `q = 0`.  For `p` homogeneous of degr
 `coeff_fischerOperator`), so `q ↦ p(∂)(p q)` is an injective endomorphism of the
 finite-dimensional `P_j`, hence surjective: given `f`, solve `p(∂)(p q) = p(∂) f` and put
 `h = f − p q`.  No orthogonal complement and no `InnerProductSpace` instance is used.
+
+Since `fischerOperator n p` is the ring-generic `ClassicalAnalysis.polyDiffOperator p` over `ℝ`
+(`fischerOperator_eq_polyDiffOperator`), `fischerOperator_scalarRadiusSq`, the degree statements
+`MvPolynomial.IsHomogeneous.fischerOperator`, `fischerOperator_eq_zero_of_lt` and Fischer's
+theorem `exists_fischer_decomposition`, `fischer_decomposition_unique` are read off the versions
+over `ℝ` or `ℂ` in `ClassicalAnalysis/PotentialTheory/HermitianFischer.lean` (`q* = q` over `ℝ`,
+`map_starRingEnd_real`).
 
 ## Fischer's normalized representation
 
@@ -109,12 +119,28 @@ theorem fischerOperator_sum_apply {n : ℕ} {ι : Type*} (s : Finset ι)
     fischerOperator n (∑ i ∈ s, f i) h = ∑ i ∈ s, fischerOperator n (f i) h := by
   simp [fischerOperator, map_sum, LinearMap.sum_apply]
 
+/-- `fischerOperator` is the field-generic `ClassicalAnalysis.polyDiffOperator` over `ℝ`. -/
+theorem fischerOperator_eq_polyDiffOperator {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
+    fischerOperator n p = ClassicalAnalysis.polyDiffOperator p := by
+  induction p using MvPolynomial.induction_on with
+  | C a =>
+    refine LinearMap.ext fun h => ?_
+    rw [fischerOperator_C, ClassicalAnalysis.polyDiffOperator_C]
+  | add p q hp hq => rw [fischerOperator_add, ClassicalAnalysis.polyDiffOperator_add, hp, hq]
+  | mul_X p i ih =>
+    rw [fischerOperator_mul, ClassicalAnalysis.polyDiffOperator_mul, ih]
+    congr 1
+
+/-- A real polynomial is its own conjugate. -/
+theorem map_starRingEnd_real {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
+    MvPolynomial.map (starRingEnd ℝ) p = p := by
+  ext; simp [MvPolynomial.coeff_map]
+
 /-- **`|x|²(∂) = Δ`.** -/
 theorem fischerOperator_scalarRadiusSq {n : ℕ} (h : MvPolynomial (Fin n) ℝ) :
     fischerOperator n (scalarRadiusSq n) h = scalarLaplacian h := by
-  rw [scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, scalarLaplacian_apply, fischerOperator_sum_apply]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [pow_two, fischerOperator_mul_apply, fischerOperator_X, fischerOperator_X]
+  rw [fischerOperator_eq_polyDiffOperator]
+  exact ClassicalAnalysis.polyDiffOperator_polyRadiusSq h
 
 @[deprecated (since := "2026-11-18")]
 alias fischerOperator_scalarRadiusSquared := fischerOperator_scalarRadiusSq
@@ -160,24 +186,18 @@ degree `d`, `p(∂) h` is homogeneous of degree `d − k`. -/
 theorem _root_.MvPolynomial.IsHomogeneous.fischerOperator {n k d : ℕ}
     {p h : MvPolynomial (Fin n) ℝ} (hp : p.IsHomogeneous k) (hh : h.IsHomogeneous d) :
     (CliffordAnalysis.fischerOperator n p h).IsHomogeneous (d - k) := by
-  intro β hβ
-  obtain ⟨α, hα, hβα⟩ := exists_of_coeff_fischerOperator_ne_zero hβ
-  have h1 := hp hα
-  have h2 := hh hβα
-  rw [map_add] at h2
-  omega
+  rw [CliffordAnalysis.fischerOperator_eq_polyDiffOperator]
+  rcases le_or_gt k d with hkd | hdk
+  · exact hp.polyDiffOperator (by rwa [Nat.sub_add_cancel hkd])
+  · rw [ClassicalAnalysis.polyDiffOperator_eq_zero_of_lt hp hh hdk]
+    exact isHomogeneous_zero _ _ _
 
 /-- `p(∂)` kills every polynomial of degree below `deg p`. -/
 theorem fischerOperator_eq_zero_of_lt {n k d : ℕ}
     {p h : MvPolynomial (Fin n) ℝ} (hp : p.IsHomogeneous k) (hh : h.IsHomogeneous d)
     (hdk : d < k) : fischerOperator n p h = 0 := by
-  ext β
-  by_contra hβ
-  obtain ⟨α, hα, hβα⟩ := exists_of_coeff_fischerOperator_ne_zero hβ
-  have h1 := hp hα
-  have h2 := hh hβα
-  rw [map_add] at h2
-  omega
+  rw [fischerOperator_eq_polyDiffOperator]
+  exact ClassicalAnalysis.polyDiffOperator_eq_zero_of_lt hp hh hdk
 
 /-! ### Fischer's theorem on homogeneous polynomials -/
 
@@ -250,28 +270,20 @@ theorem exists_fischer_decomposition {n k j : ℕ} {p f : MvPolynomial (Fin n) �
     (hp : p.IsHomogeneous k) (hp0 : p ≠ 0) (hf : f.IsHomogeneous (j + k)) :
     ∃ q h, q.IsHomogeneous j ∧ h.IsHomogeneous (j + k) ∧ fischerOperator n p h = 0 ∧
       f = p * q + h := by
-  have hpf : fischerOperator n p f ∈ homogeneousSubmodule (Fin n) ℝ j := by
-    rw [mem_homogeneousSubmodule]
-    simpa using hp.fischerOperator hf
-  obtain ⟨q, hq⟩ := fischerGram_surjective hp hp0 j ⟨_, hpf⟩
-  have hq' : fischerOperator n p (p * q) = fischerOperator n p f := congrArg Subtype.val hq
-  have hqj : (q : MvPolynomial (Fin n) ℝ).IsHomogeneous j := (mem_homogeneousSubmodule _ _).mp q.2
-  refine ⟨q, f - p * q, hqj, ?_, ?_, by ring⟩
-  · exact hf.sub (by simpa [add_comm k j] using hp.mul hqj)
-  · rw [map_sub, hq', sub_self]
+  have _ := hp0 -- not needed: the existence holds for `p = 0` too
+  obtain ⟨Q, R, hQ, hR, hQ0, rfl⟩ :=
+    ClassicalAnalysis.exists_hermitian_fischer_decomposition (𝕜 := ℝ) hp hf
+  refine ⟨R, Q, hR, hQ, ?_, add_comm _ _⟩
+  rw [fischerOperator_eq_polyDiffOperator]
+  simpa [map_starRingEnd_real] using hQ0
 
 /-- **Fischer's theorem, uniqueness.** -/
 theorem fischer_decomposition_unique {n : ℕ} {p q q' h h' : MvPolynomial (Fin n) ℝ}
     (hp0 : p ≠ 0) (hh : fischerOperator n p h = 0) (hh' : fischerOperator n p h' = 0)
     (heq : p * q + h = p * q' + h') : q = q' ∧ h = h' := by
-  have hdiff : p * (q - q') = h' - h := by
-    rw [mul_sub, sub_eq_sub_iff_add_eq_add, heq, add_comm]
-  have hk : fischerOperator n p (p * (q - q')) = 0 := by rw [hdiff, map_sub, hh, hh', sub_self]
-  have hz := mul_eq_zero_of_fischerOperator_mul_eq_zero hk
-  have hqq : q = q' := sub_eq_zero.mp ((mul_eq_zero.mp hz).resolve_left hp0)
-  refine ⟨hqq, ?_⟩
-  subst hqq
-  exact add_left_cancel heq
+  rw [fischerOperator_eq_polyDiffOperator, ← map_starRingEnd_real p] at hh hh'
+  exact (ClassicalAnalysis.hermitian_fischer_decomposition_unique hp0 hh hh'
+    (by rw [add_comm, heq, add_comm])).symm
 
 /-- **Fischer's theorem as a direct sum**: for `p ≠ 0` homogeneous of degree `k`,
 `P_{j+k} = p · P_j ⊕ (ker p(∂) ∩ P_{j+k})`. -/

@@ -767,7 +767,7 @@ theorem exists_eq_halfSpaceExt (hn : 0 < n)
     have hc1 : Continuous fun x => u (x, z) :=
       hu.continuousOn.comp_continuous (continuous_id.prodMk continuous_const) fun _ => hq
     have hc2 : Continuous fun x => halfSpaceExt G (x, z) :=
-      (contDiffOn_halfSpaceExt hG).continuousOn.comp_continuous
+      (contDiffOn_halfSpaceExt hG.halfSpaceSymbol).continuousOn.comp_continuous
         (continuous_id.prodMk continuous_const) fun _ => hq
     have := congrFun ((Continuous.ae_eq_iff_eq volume hc1 hc2).1 hae) q.1
     simpa using this
@@ -781,15 +781,15 @@ theorem exists_eq_halfSpaceExt (hn : 0 < n)
 /-! ## The extension solves the system -/
 
 omit [CompleteSpace F] in
-theorem integrable_fderiv_halfSpaceExt_integrand {G : 𝔼 → F} (hG : MemLp G 2) {z : ℝ} (hz : 0 < z)
-    (v : 𝔼) (t : ℝ) :
+theorem integrable_fderiv_halfSpaceExt_integrand {G : 𝔼 → F} (hG : HalfSpaceSymbol G) {z : ℝ}
+    (hz : 0 < z) (v : 𝔼) (t : ℝ) :
     Integrable fun ξ => ((2 * Real.pi * Complex.I * (inner ℝ ξ v : ℂ) -
       (2 * Real.pi * ‖ξ‖ * t : ℝ)) * (Real.exp (-(2 * Real.pi * ‖ξ‖ * z)) : ℂ)) • G ξ := by
-  refine ((integrable_one_add_norm_mul_exp_mul_norm hG hz).const_mul
+  refine ((hG.2 _ hz).const_mul
     (2 * Real.pi * (‖v‖ + |t|))).mono' ((by fun_prop : Continuous fun ξ : 𝔼 =>
       ((2 * Real.pi * Complex.I * (inner ℝ ξ v : ℂ) - (2 * Real.pi * ‖ξ‖ * t : ℝ)) *
         (Real.exp (-(2 * Real.pi * ‖ξ‖ * z)) : ℂ))).aestronglyMeasurable.smul
-          hG.aestronglyMeasurable) (Eventually.of_forall fun ξ => ?_)
+          hG.1) (Eventually.of_forall fun ξ => ?_)
   have hπ := Real.pi_pos
   have h1 : ‖(2 * Real.pi * Complex.I * (inner ℝ ξ v : ℂ) - (2 * Real.pi * ‖ξ‖ * t : ℝ))‖ ≤
       2 * Real.pi * (‖v‖ + |t|) * (1 + ‖ξ‖) := by
@@ -816,7 +816,7 @@ theorem continuousLinearMap_apply_fourierInv (L : F →L[ℂ] F) {f : 𝔼 → F
 
 /-- **The extension of a `G` in the decaying eigenspace solves the system**: if
 `G + iA(ξ/|ξ|)G = 0` almost everywhere, then `∂_z U = ∑ⱼ Aⱼ∂ⱼU` for `U = 𝓕⁻(e^{−2π|ξ|z}G)`. -/
-theorem fderiv_halfSpaceExt_system {G : 𝔼 → F} (hG : MemLp G 2)
+theorem fderiv_halfSpaceExt_system {G : 𝔼 → F} (hG : HalfSpaceSymbol G)
     (hdec : ∀ᵐ ξ, halfSpaceProj A 1 ξ (G ξ) = 0) {q : 𝔼 × ℝ} (hq : 0 < q.2) :
     fderiv ℝ (halfSpaceExt G) q (0, 1) =
       ∑ j, A j (fderiv ℝ (halfSpaceExt G) q (EuclideanSpace.single j 1, 0)) := by

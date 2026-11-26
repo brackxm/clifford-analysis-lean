@@ -22,9 +22,11 @@ temperate growth with a distribution, and genuine convolutions through the Fouri
   `π^{(s+m)/2}/Γ((s+m)/2) |x|^s` and `π^{(s+m+1)/2}/Γ((s+m+1)/2) |x|^s ω` for `Re s > −m`;
   `isFunctionDist_tStar_two_mul`, `isFunctionDist_uStar_two_mul_add_one` — the polynomials
   `T*_{2k}`, `U*_{2k+1}`;
-* `smulLeftCLM_normSqPow_tStar`, `smulLeftCLM_normSqPow_uStar` — `|x|^{2k} T*_s`, `|x|^{2k} U*_s`;
+* `smulLeftCLM_normSqPowC_tStar`, `smulLeftCLM_normSqPowC_uStar` — `|x|^{2k} T*_s`, `|x|^{2k} U*_s`;
   `laplacian_tStar`, `laplacian_iterate_tStar`, `laplacian_uStar` — `ΔT*_λ = 2πλT*_{λ−2}`,
   `Δ^kT*_λ = (4π)^k (λ/2)(λ/2 − 1)⋯(λ/2 − k + 1) T*_{λ−2k}`, `ΔU*_λ = 2π(λ − 1)U*_{λ−2}`;
+  `negLaplacian_iterate_tStar`, `negLaplacian_iterate_uStar`, `uStar_negLaplacian_iterate` —
+  `(−Δ)ⁿT*_s = (4π)ⁿ(−s/2)_n T*_{s−2n}`, `(−Δ)ⁿU*_s = (4π)ⁿ((1 − s)/2)_n U*_{s−2n}`;
 * `convConst`, `convConstUU` — `c_m(α, β) = π^{m/2}Γ(−(α + β + m)/2)/(Γ(−α/2)Γ(−β/2))` and
   `π^{m/2+1}Γ(−(α + β + m)/2)/(Γ((1 − α)/2)Γ((1 − β)/2))`;
 * `isTemperedConvolution_tStar_tStar`, `isTemperedConvolution_uStar_tStar`,
@@ -222,6 +224,26 @@ theorem negLaplacian_iterate_tStar (n : ℕ) (s : ℂ) :
       ← neg_smul, pochC_succ, show s - 2 * n - 2 = s - 2 * ((n + 1 : ℕ) : ℂ) by push_cast; ring]
     congr 1
     rw [pow_succ]; ring
+
+/-- **`(−Δ)ⁿU*_s = (4π)ⁿ((1 − s)/2)_n U*_{s−2n}`**, in the direction `v`. -/
+theorem negLaplacian_iterate_uStar (n : ℕ) (v : V) (s : ℂ) :
+    (fun S : 𝓢'(V, ℂ) => -Δ S)^[n] (uStar V v s) =
+      ((4 * π) ^ n * pochC ((1 - s) / 2) n) • uStar V v (s - 2 * n) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', ih, negLaplacian_smul, laplacian_uStar, smul_neg, smul_smul,
+      ← neg_smul, pochC_succ, show s - 2 * n - 2 = s - 2 * ((n + 1 : ℕ) : ℂ) by push_cast; ring]
+    congr 1
+    rw [pow_succ]; ring
+
+/-- `⟨U*_s, (−Δ)ⁿφ⟩_v = (4π)ⁿ((1 − s)/2)_n ⟨U*_{s−2n}, φ⟩_v`. -/
+theorem uStar_negLaplacian_iterate (n : ℕ) (v : V) (s : ℂ) (φ : 𝓢(V, ℂ)) :
+    uStar V v s ((fun ψ : 𝓢(V, ℂ) => -Δ ψ)^[n] φ) =
+      (4 * π) ^ n * pochC ((1 - s) / 2) n * uStar V v (s - 2 * n) φ := by
+  have := congrArg (fun T : 𝓢'(V, ℂ) => T φ) (negLaplacian_iterate_uStar (V := V) n v s)
+  simp only [negLaplacian_iterate_apply, smul_apply, smul_eq_mul] at this
+  exact this
 
 /-- **[BDKDE04, (4.4)]: `Δᵏ T*_λ = (4π)ᵏ (λ/2)(λ/2 − 1)⋯(λ/2 − k + 1) T*_{λ−2k}`** for every complex
 `λ`, the product being `Γ(λ/2 + 1)/Γ(λ/2 − k + 1)`; `(−1)ᵏ` times `negLaplacian_iterate_tStar`. -/

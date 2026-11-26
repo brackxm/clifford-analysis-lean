@@ -386,17 +386,14 @@ theorem finrank_scalarHarmonic_succ_eq_factorial {m : ℕ} (hm : 1 ≤ m) (k : �
     field_simp
     ring
 
-/-- **The dimension of the Clifford-valued `H_k(ℝⁿ)` as a quotient** [BDS10, §7, p. 18]: for
-`n ≥ 1` and `k ≥ 2`, `2ⁿ (n + 2k − 2)/(n + k − 2) C(n + k − 2, k)`. -/
-theorem finrank_homogeneousHarmonic_eq_two_pow_mul_div_mul_choose {n k : ℕ} (hn : 0 < n)
-    (hk : 2 ≤ k) :
-    (Module.finrank ℝ (HomogeneousHarmonicPolynomial n k) : ℝ) =
-      2 ^ n * (((n + 2 * k - 2 : ℕ) : ℝ) / ((n + k - 2 : ℕ) : ℝ)) * ((n + k - 2).choose k : ℝ) := by
+/-- **The dimension of `H_k(ℝⁿ)` as a quotient** [BDS10, §7, p. 18]: for `n ≥ 1` and `k ≥ 2`,
+`dim H_k = (n + 2k − 2)/(n + k − 2) C(n + k − 2, k)`. -/
+theorem finrank_scalarHarmonic_eq_div_mul_choose {n k : ℕ} (hn : 0 < n) (hk : 2 ≤ k) :
+    (Module.finrank ℝ (scalarHarmonicSubmodule n k) : ℝ) =
+      (((n + 2 * k - 2 : ℕ) : ℝ) / ((n + k - 2 : ℕ) : ℝ)) * ((n + k - 2).choose k : ℝ) := by
   obtain ⟨d, rfl⟩ : ∃ d, k = d + 2 := ⟨k - 2, by omega⟩
-  rw [finrank_homogeneousHarmonic_eq_two_pow_mul_scalar hn d, Nat.cast_mul,
-    finrank_scalarHarmonic_eq_choose_sub_choose hn d, show n + (d + 2) - 2 = n + d by omega,
+  rw [finrank_scalarHarmonic_eq_choose_sub_choose hn d, show n + (d + 2) - 2 = n + d by omega,
     show n + 2 * (d + 2) - 2 = n + 2 * d + 2 by omega]
-  push_cast
   obtain ⟨p, rfl⟩ : ∃ p, n = p + 1 := ⟨n - 1, by omega⟩
   cases p with
   | zero =>
@@ -411,6 +408,7 @@ theorem finrank_homogeneousHarmonic_eq_two_pow_mul_div_mul_choose {n k : ℕ} (h
       Nat.cast_choose ℝ (by omega : d + 2 ≤ q + d + 2),
       show q + d + 3 - (d + 2) = q + 1 by omega, show q + d + 1 - d = q + 1 by omega,
       show q + d + 2 - (d + 2) = q by omega]
+    push_cast
     simp only [Nat.factorial_succ, Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat]
     have h1 : ((q + d).factorial : ℝ) ≠ 0 := by positivity
     have h2 : (q.factorial : ℝ) ≠ 0 := by positivity
@@ -418,5 +416,17 @@ theorem finrank_homogeneousHarmonic_eq_two_pow_mul_div_mul_choose {n k : ℕ} (h
     have h4 : ((q : ℝ) + 1 + 1 + d) ≠ 0 := by positivity
     field_simp
     ring
+
+/-- **The dimension of the Clifford-valued `H_k(ℝⁿ)` as a quotient** [BDS10, §7, p. 18]: for
+`n ≥ 1` and `k ≥ 2`, `2ⁿ (n + 2k − 2)/(n + k − 2) C(n + k − 2, k)`. -/
+theorem finrank_homogeneousHarmonic_eq_two_pow_mul_div_mul_choose {n k : ℕ} (hn : 0 < n)
+    (hk : 2 ≤ k) :
+    (Module.finrank ℝ (HomogeneousHarmonicPolynomial n k) : ℝ) =
+      2 ^ n * (((n + 2 * k - 2 : ℕ) : ℝ) / ((n + k - 2 : ℕ) : ℝ)) * ((n + k - 2).choose k : ℝ) := by
+  obtain ⟨d, rfl⟩ : ∃ d, k = d + 2 := ⟨k - 2, by omega⟩
+  rw [finrank_homogeneousHarmonic_eq_two_pow_mul_scalar hn d, Nat.cast_mul,
+    finrank_scalarHarmonic_eq_div_mul_choose hn (by omega), mul_assoc]
+  push_cast
+  rfl
 
 end CliffordAnalysis
