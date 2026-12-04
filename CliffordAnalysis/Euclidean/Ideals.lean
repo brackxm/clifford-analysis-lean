@@ -35,6 +35,8 @@ open scoped symmDiff
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

@@ -9,8 +9,7 @@ public import ClassicalAnalysis.Gegenbauer.Homogenization
 public import ClassicalAnalysis.Gegenbauer.Rodrigues
 public import CliffordAnalysis.Euclidean.BivectorLie
 public import CliffordAnalysis.Polynomial.PositionPowerDirac
-public import CliffordAnalysis.Smooth.RightDirac
-public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import CliffordAnalysis.Smooth.CauchyKernel
 
 /-!
 # The Fischer decomposition of `⟨u, x⟩^k/k!` into zonal monogenics
@@ -528,17 +527,8 @@ theorem cliffordSmooth_sum_smul_const {ι : Type*} [Fintype ι] {φ : ι → Euc
   simp only [map_sum, map_smul]
   exact ContDiff.sum fun i _ => ((hφ i).of_le le_top).smul contDiff_const
 
-/-- `∂ₗ (∑ᵢ φᵢ Gᵢ) = ∑ᵢ (∂ₗ φᵢ) Gᵢ` at a point, for constants `Gᵢ`. -/
-theorem smoothPartial_sum_smul_const_apply {ι : Type*} [Fintype ι] (l : Fin m)
-    (u : EuclideanPoint m) (φ : ι → EuclideanPoint m → ℝ) (φ' : ι → ℝ)
-    (G : ι → EuclideanCliffordAlgebra m)
-    (hφ : ∀ i, HasDerivAt (fun t => φ i (Function.update u l t)) (φ' i) (u l)) :
-    smoothPartial l (fun y => ∑ i, φ i y • G i) u = ∑ i, φ' i • G i := by
-  apply (euclideanCliffordCoordinateEquiv m).injective
-  rw [smoothPartial, LinearEquiv.apply_symm_apply]
-  funext s
-  simp only [map_sum, map_smul, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
-  exact (HasDerivAt.fun_sum fun i _ => (hφ i).mul_const _).deriv
+@[deprecated CliffordAnalysis.smoothPartial_sum_smul_apply (since := "2026-12-02")]
+alias smoothPartial_sum_smul_const_apply := CliffordAnalysis.smoothPartial_sum_smul_apply
 
 /-- `a + b (y ∧ x) = (a + b⟨y, x⟩) + ∑ᵢ (b yᵢ) eᵢ x`. -/
 theorem algebraMap_add_smul_wedgeBivector_eq_sum (a b : ℝ) (y x : EuclideanPoint m) :
@@ -609,7 +599,7 @@ theorem smoothDirac_zonalForm (a b : ℕ) (f g : ℝ[X]) (x u : EuclideanPoint m
     have hcoord : ∀ i, HasDerivAt (fun t => Function.update u l t i)
         ((Pi.single l (1 : ℝ) : Fin m → ℝ) i) (u l) :=
       fun i => hasDerivAt_pi.1 (hasDerivAt_update u l (u l)) i
-    rw [smoothPartial_sum_smul_const_apply l u _
+    rw [CliffordAnalysis.smoothPartial_sum_smul_apply l u _
       (fun o => o.elim ((QA * x l + PA * (2 * u l * euclideanNormSq x)) +
           ((QB * x l + PB * (2 * u l * euclideanNormSq x)) * q + B * x l))
         fun i => (QB * x l + PB * (2 * u l * euclideanNormSq x)) * u i +

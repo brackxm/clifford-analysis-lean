@@ -23,6 +23,8 @@ open scoped BigOperators
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 /-! ### Harmonic/radial splitting of a homogeneous piece -/
 
 /-- The tail summand obtained after factoring one squared-radius operator out
@@ -115,10 +117,6 @@ theorem homogeneous_eq_harmonicProjection_add_radiusSq_remainder
     rw [map_neg]
   rw [hneg]
   abel
-
-@[deprecated (since := "2026-11-18")]
-alias homogeneous_eq_harmonicProjection_add_radiusSquared_remainder :=
-  homogeneous_eq_harmonicProjection_add_radiusSq_remainder
 
 /-- Every positive Laplacian power vanishes on a harmonic polynomial. -/
 private theorem polynomialLaplacianPower_succ_eq_zero_of_harmonic
@@ -232,8 +230,5 @@ theorem homogeneous_exists_harmonic_add_radiusSq
     ⟨homogeneousHarmonicProjectionRemainder n (d + 2) f.1, hqHom⟩
   refine ⟨h, q, ?_⟩
   exact homogeneous_eq_harmonicProjection_add_radiusSq_remainder f.1
-
-@[deprecated (since := "2026-11-18")]
-alias homogeneous_exists_harmonic_add_radiusSquared := homogeneous_exists_harmonic_add_radiusSq
 
 end CliffordAnalysis

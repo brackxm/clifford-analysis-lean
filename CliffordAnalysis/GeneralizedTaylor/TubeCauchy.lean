@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Spherical.TubeDivergence
+public import ClassicalAnalysis.Sphere.TubeDivergence
 public import CliffordAnalysis.FunctionTheory.CK.CKPrimitive
 public import CliffordAnalysis.CKSmooth.Exponential
 public import CliffordAnalysis.GeneralizedTaylor.LaurentSeriesCK
@@ -45,7 +45,7 @@ sphere bundle with `dσ = ρⁿ ξ dΣ dx₀`, the source's `ρ^{p−1} ξ dΣ d
 The source's `ℝ^m = ℝ^p × ℝ^q` with `q = 1` is the `(x₀, x)` model with `x₀` the axis and
 `p = n + 1`; the boundary integral is written out as the sphere-bundle and cap integrals, in
 coordinates, and Cauchy's theorem on the tube is deduced slice by slice
-(`Spherical/TubeDivergence.lean`).
+(`ClassicalAnalysis/Sphere/TubeDivergence.lean`).
 
 See the reference key in `references.md`.
 -/
@@ -55,6 +55,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 open Set Filter Topology Metric MeasureTheory
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

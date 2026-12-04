@@ -68,6 +68,8 @@ noncomputable section
 open Finset Filter Set
 open scoped Nat
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ### The binomial series of `s^N` about `t₀`, `N ∈ ℤ` -/

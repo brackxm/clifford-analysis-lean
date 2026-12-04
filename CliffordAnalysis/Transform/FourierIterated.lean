@@ -41,6 +41,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set CliffordAlgebra
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -127,7 +129,7 @@ theorem continuous_headKernel (x : EuclideanPoint n) :
       h1.comp (continuous_pi fun i => continuous_apply _)
     have h := ((𝕄).continuous.comp h3).clm_apply h2
     refine h.congr fun s => ?_
-    simp only [Function.comp_apply, headKernel_succ, euclideanCliffordCoordinateEquiv_mul]
+    simp only [Function.comp_apply, headKernel_succ, CliffordAnalysis.coords_mul]
 
 theorem continuous_headMerge (k : ℕ) (x : EuclideanPoint n) :
     Continuous fun s : Fin k → ℝ => headMerge k s x := by

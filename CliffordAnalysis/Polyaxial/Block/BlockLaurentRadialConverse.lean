@@ -53,6 +53,8 @@ noncomputable section
 
 open Filter Topology
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {N : ℕ} {m : Fin N → ℕ}

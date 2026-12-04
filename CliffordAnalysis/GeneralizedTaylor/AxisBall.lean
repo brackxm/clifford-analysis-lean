@@ -55,6 +55,8 @@ noncomputable section
 open Filter Topology Metric
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Translates of monogenic functions -/

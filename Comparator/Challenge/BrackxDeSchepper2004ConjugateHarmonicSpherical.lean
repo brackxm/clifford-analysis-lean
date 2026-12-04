@@ -19,6 +19,8 @@ public section
 
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Comparator.BDeS04
 
 variable {m : ℕ}

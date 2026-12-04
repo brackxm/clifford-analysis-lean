@@ -40,6 +40,8 @@ noncomputable section
 open Filter Topology Set Complex ComplexConjugate
 open scoped ContDiff Nat
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

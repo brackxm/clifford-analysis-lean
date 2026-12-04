@@ -32,6 +32,8 @@ noncomputable section
 open CliffordAlgebra
 open Matrix
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "ι₃" => ι (euclideanQuadraticForm 3)

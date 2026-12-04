@@ -43,6 +43,8 @@ open MvPolynomial
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-- The sphere pairing `∫ [f̄ g]₀ dσ` on the spherical monogenics of degree `k`, as a real

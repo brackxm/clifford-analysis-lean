@@ -64,6 +64,8 @@ noncomputable section
 
 open scoped Nat ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## A Leibniz bound -/

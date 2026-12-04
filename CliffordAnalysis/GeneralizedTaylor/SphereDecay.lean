@@ -47,6 +47,8 @@ noncomputable section
 
 open Filter Topology Metric MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {a b : ℕ}
@@ -125,9 +127,6 @@ theorem cliffordCoordMulLeft_generator_generator (i j : Fin a) (v : EuclideanCli
     congr 1
     exact eq_neg_of_add_eq_zero_right h
 
-@[deprecated (since := "2026-11-18")] alias coordMulLeft_generator_generator :=
-  cliffordCoordMulLeft_generator_generator
-
 /-- **The spherical Dirac operator `Γ_x` on functions of `x`**:
 `Γ_x g = −½ ∑_{i,j} eᵢ e_j L_{ij} g`, `L_{ij} = xᵢ ∂_j − x_j ∂ᵢ` ([DSS92, II.1.12.1, eq. (1.39)(iv),
 p. 215]). -/
@@ -174,9 +173,6 @@ theorem coordPairing_cliffordCoordMulLeft_two (i j : Fin a) (p q : EuclideanClif
     coordPairing a b ((𝔐 i) ((𝔐 j) p)) q = coordPairing a b p ((𝔐 j) ((𝔐 i) q)) := by
   rw [← neg_neg (coordPairing a b ((𝔐 i) ((𝔐 j) p)) q),
     ← coordPairing_cliffordCoordMulLeft_generator, ← coordPairing_cliffordCoordMulLeft_generator]
-
-@[deprecated (since := "2026-11-18")] alias coordPairing_coordMulLeft_two :=
-  coordPairing_cliffordCoordMulLeft_two
 
 theorem contDiffOn_sliceGamma {U : Set (EuclideanSpace ℝ (Fin a))} (hU : IsOpen U)
     {g : EuclideanSpace ℝ (Fin a) → EuclideanCliffordCoordinates (a + b)}

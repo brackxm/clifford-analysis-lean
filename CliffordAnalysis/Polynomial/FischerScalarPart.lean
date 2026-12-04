@@ -50,6 +50,8 @@ open Finset
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-! ### Orthogonality of the monomials for the scalar part -/

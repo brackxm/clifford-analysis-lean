@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.CauchyBox
-public import CliffordAnalysis.Spherical.BallDivergence
+public import ClassicalAnalysis.Sphere.BallDivergence
 
 /-!
 # Cauchy's theorem and formula on balls
@@ -16,7 +16,7 @@ For the ball `|y − c| < R` of `ℝ^{n+1}` (`euclideanBall`) and its sphere, wi
 
 * **Stokes' theorem** [BDS82, 9.2, p. 52], `∫_{|y − c| = R} g dσ f = ∫_{|y − c| < R} ((g D) f + g (D f))` for `f`,
   `g` of class `C¹` near the closed ball (`ballFluxMul_eq_integral`), from the divergence theorem on balls
-  (`Spherical/BallDivergence.lean`) for the field `v ↦ g v f` (`mulFieldBilin`, `ballDiv_mulFieldBilin`);
+  (`ClassicalAnalysis/Sphere/BallDivergence.lean`) for the field `v ↦ g v f` (`mulFieldBilin`, `ballDiv_mulFieldBilin`);
   hence **Cauchy's theorem** [BDS82, 9.3, p. 52] (`ballFluxMul_eq_zero`);
 * **the Cauchy–Pompeiu formula** [BDS82, 9.5, p. 53],
   `f(x) = ∫_{|y − c| = R} E(y − x) dσ_y f(y) − ∫_{|y − c| < R} E(y − x) D f(y) dy`
@@ -76,6 +76,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Metric Set
 open scoped ContDiff Convolution
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -150,23 +152,6 @@ theorem ballDiv_mulFieldBilin {g f : EuclideanPoint (n + 1) → EuclideanCliffor
     Finset.sum_add_distrib, mul_assoc, standardBasisVector]
   exact add_comm _ _
 
-/-- The closed Euclidean ball `|x − c| ≤ R`. -/
-def euclideanClosedBall (c : EuclideanPoint n) (R : ℝ) : Set (EuclideanPoint n) :=
-  {x | euclideanNorm (x - c) ≤ R}
-
-theorem mem_euclideanBall_iff {c : EuclideanPoint n} {R : ℝ} {y : EuclideanSpace ℝ (Fin n)} :
-    euclideanSpaceEquiv n y ∈ euclideanBall c R ↔ y ∈ ball ((euclideanSpaceEquiv n).symm c) R := by
-  change euclideanNorm _ < R ↔ _
-  rw [mem_ball, dist_eq_norm, ← norm_euclideanSpaceEquiv_symm, map_sub,
-    ContinuousLinearEquiv.symm_apply_apply]
-
-theorem mem_euclideanClosedBall_iff {c : EuclideanPoint n} {R : ℝ} {y : EuclideanSpace ℝ (Fin n)} :
-    euclideanSpaceEquiv n y ∈ euclideanClosedBall c R ↔
-      y ∈ closedBall ((euclideanSpaceEquiv n).symm c) R := by
-  change euclideanNorm _ ≤ R ↔ _
-  rw [mem_closedBall, dist_eq_norm, ← norm_euclideanSpaceEquiv_symm, map_sub,
-    ContinuousLinearEquiv.symm_apply_apply]
-
 /-- The field `v ↦ g v f` of the Stokes formulas, in the coordinates of `EuclideanSpace`, is `C¹`
 where `f` and `g` are. -/
 theorem contDiffOn_mulFieldBilin_comp
@@ -222,26 +207,6 @@ theorem ballFluxMul_eq_integral {c : EuclideanPoint (n + 1)} {R : ℝ} (hR : 0 <
   refine integral_congr_ae (Eventually.of_forall fun u => ?_)
   simp only [mulFieldBilin_apply, map_add, map_smul, ContinuousLinearEquiv.apply_symm_apply,
     cliffordCoordinates_apply, cliffordVectorCoord_apply, cliffordMulCoord_apply]
-
-theorem euclideanBall_subset_euclideanClosedBall (c : EuclideanPoint n) (R : ℝ) :
-    euclideanBall c R ⊆ euclideanClosedBall c R := fun _ hx => show euclideanNorm _ ≤ R from le_of_lt hx
-
-theorem isCompact_euclideanClosedBall (c : EuclideanPoint n) (R : ℝ) :
-    IsCompact (euclideanClosedBall c R) := by
-  have h : euclideanClosedBall c R =
-      euclideanSpaceEquiv n '' closedBall ((euclideanSpaceEquiv n).symm c) R := by
-    ext x
-    constructor
-    · intro hx
-      refine ⟨(euclideanSpaceEquiv n).symm x, mem_euclideanClosedBall_iff.1 ?_, by simp⟩
-      simpa using hx
-    · rintro ⟨y, hy, rfl⟩
-      exact mem_euclideanClosedBall_iff.2 hy
-  rw [h]
-  exact (isCompact_closedBall _ _).image (euclideanSpaceEquiv n).continuous
-
-theorem isOpen_euclideanBall (c : EuclideanPoint n) (R : ℝ) : IsOpen (euclideanBall c R) :=
-  isOpen_lt (continuous_euclideanNorm.comp (continuous_id.sub continuous_const)) continuous_const
 
 /-- **Cauchy's theorem on a ball**: `∫_{|y − c| = R} g dσ f = 0` for `g` right and `f` left monogenic,
 of class `C¹` near the closed ball. -/
@@ -1516,10 +1481,6 @@ theorem exists_euclideanClosedBall_subset {V : Set (EuclideanPoint (n + 1))} (hV
   rw [mem_ball, dist_eq_norm]
   have : euclideanNorm (z - x) ≤ δ / 2 := hz
   exact lt_of_le_of_lt ((norm_le_euclideanNorm _).trans this) (by linarith)
-
-theorem isClosed_euclideanClosedBall (c : EuclideanPoint (n + 1)) (R : ℝ) :
-    IsClosed (euclideanClosedBall c R) :=
-  isClosed_le (continuous_euclideanNorm.comp (continuous_id.sub continuous_const)) continuous_const
 
 /-- **The Cauchy integral formula on a ball with holes** [BDS82, 9.6, p. 54]: for `f` monogenic of class `C¹` on a
 neighbourhood of the closed ball `|y − c| ≤ R` minus finitely many points `a_j`, surrounded by disjoint closed balls

@@ -40,6 +40,8 @@ noncomputable section
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- CK coordinate derivatives commute. -/

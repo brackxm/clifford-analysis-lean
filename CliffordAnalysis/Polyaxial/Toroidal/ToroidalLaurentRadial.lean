@@ -50,6 +50,8 @@ noncomputable section
 
 open Metric
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## `∂_{r_j}` as a Fréchet derivative -/

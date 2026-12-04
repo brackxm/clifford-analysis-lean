@@ -8,9 +8,8 @@ module
 
 public import CliffordAnalysis.Smooth.Rodrigues
 public import CliffordAnalysis.Polynomial.FischerInner
+public import ClassicalAnalysis.Sphere.Moments
 public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
-public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-public import Mathlib.MeasureTheory.Integral.Pi
 
 /-!
 # Orthogonality of the Clifford–Hermite polynomials in `L²(ℝⁿ; e^{−|x|²/2})`
@@ -48,10 +47,10 @@ multiplications by constants (`cliffordIntegral_finsetSum`, `cliffordIntegral_mu
 
 Completeness — that the `H_s(M_k)` span a dense subspace of `L²(ℝⁿ; e^{−|x|²/2})`
 ([DSS92, III.1.2.3, Theorem 5]) — is `Spherical/HermiteCompleteness.lean`, through the density of
-polynomials of `Smooth/GaussianDensity.lean`.  The closed-form norms are not derived
+polynomials of `ClassicalAnalysis/Gaussian/GaussianDensity.lean`.  The closed-form norms are not derived
 in this file, which proves only the recursion: they are in `Spherical/HermiteNorm.lean`, through the
 factorization of a Gaussian integral of a homogeneous function, `integral_gaussian_smul_homogeneous`
-(`Spherical/Polar.lean`), into a sphere integral and `Γ` [DSS92, III.1.2.3, Theorem 6].
+(`ClassicalAnalysis/Sphere/Polar.lean`), into a sphere integral and `Γ` [DSS92, III.1.2.3, Theorem 6].
 -/
 
 @[expose] public section
@@ -61,55 +60,11 @@ noncomputable section
 open scoped BigOperators
 open MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
-
-/-! ## Polynomials times the Gaussian are integrable -/
-
-/-- `t^k e^{−t²/2}` is integrable on `ℝ`. -/
-theorem integrable_pow_mul_exp_neg_sq_div_two (k : ℕ) :
-    Integrable fun t : ℝ => t ^ k * Real.exp (-t ^ 2 / 2) := by
-  have hk : (-1 : ℝ) < k := by
-    have := (Nat.cast_nonneg k : (0 : ℝ) ≤ k)
-    linarith
-  refine (integrable_rpow_mul_exp_neg_mul_sq (b := 1 / 2) (by norm_num) hk).congr
-    (Filter.Eventually.of_forall fun t => ?_)
-  simp only [Real.rpow_natCast]
-  congr 2
-  ring
-
-/-- The Gaussian is the product of its one-variable factors. -/
-theorem gaussian_eq_prod (x : EuclideanPoint n) :
-    gaussian x = ∏ i, Real.exp (-x i ^ 2 / 2) := by
-  rw [gaussian, euclideanNormSq, ← Real.exp_sum]
-  congr 1
-  rw [neg_div, Finset.sum_div, ← Finset.sum_neg_distrib]
-  exact Finset.sum_congr rfl fun i _ => by ring
-
-/-- A monomial times the Gaussian is integrable on `ℝⁿ`. -/
-theorem integrable_prod_pow_mul_gaussian (α : Fin n → ℕ) :
-    Integrable fun x : EuclideanPoint n => (∏ i, x i ^ α i) * gaussian x := by
-  have h := Integrable.fintype_prod (μ := fun _ : Fin n => (volume : Measure ℝ))
-    (f := fun i (t : ℝ) => t ^ α i * Real.exp (-t ^ 2 / 2))
-    (fun i => integrable_pow_mul_exp_neg_sq_div_two (α i))
-  rw [← volume_pi] at h
-  refine h.congr (Filter.Eventually.of_forall fun x => ?_)
-  simp only [gaussian_eq_prod, ← Finset.prod_mul_distrib]
-
-/-- **A polynomial times the Gaussian is integrable on `ℝⁿ`.** -/
-theorem integrable_eval_mul_gaussian (p : MvPolynomial (Fin n) ℝ) :
-    Integrable fun x : EuclideanPoint n => MvPolynomial.eval x p * gaussian x := by
-  induction p using MvPolynomial.induction_on' with
-  | monomial u a =>
-      refine ((integrable_prod_pow_mul_gaussian u).const_mul a).congr
-        (Filter.Eventually.of_forall fun x => ?_)
-      simp only [MvPolynomial.eval_monomial,
-        Finsupp.prod_fintype _ _ (fun i => pow_zero (x i))]
-      ring
-  | add p q hp hq =>
-      refine (hp.add hq).congr (Filter.Eventually.of_forall fun x => ?_)
-      simp only [Pi.add_apply, map_add, add_mul]
 
 /-! ## Realized polynomials in the Clifford basis -/
 
@@ -596,19 +551,6 @@ theorem hermiteInner_cliffordHermite_self {k : ℕ} {M N : CliffordPolynomial n}
         mul_comm]
 
 /-! ## The pairing is not degenerate -/
-
-/-- The Gaussian integrates to `(2π)^{n/2}`. -/
-theorem integral_gaussian_eq : ∫ x : EuclideanPoint n, gaussian x = Real.sqrt (2 * Real.pi) ^ n := by
-  simp_rw [gaussian_eq_prod]
-  rw [integral_fintype_prod_volume_eq_pow (fun t : ℝ => Real.exp (-t ^ 2 / 2)), Fintype.card_fin]
-  congr 1
-  have h := integral_gaussian (1 / 2)
-  rw [show Real.pi / (1 / 2) = 2 * Real.pi by ring] at h
-  rw [← h]
-  congr 1
-  funext t
-  congr 1
-  ring
 
 /-- **`⟨1, 1⟩ = (2π)^{n/2}`**: the Gaussian pairing is a genuine integral, not a junk value. -/
 theorem hermiteInner_one_one :

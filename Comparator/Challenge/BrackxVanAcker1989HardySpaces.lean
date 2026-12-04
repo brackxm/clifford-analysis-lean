@@ -19,6 +19,8 @@ public section
 
 open MeasureTheory Filter Topology Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Comparator.BVA89
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv

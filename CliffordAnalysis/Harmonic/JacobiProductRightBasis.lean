@@ -49,6 +49,8 @@ noncomputable section
 
 open Finset TensorProduct
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ### `S_{s,k,ℓ}` commutes with right multiplication -/

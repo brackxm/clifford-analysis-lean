@@ -45,6 +45,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -249,8 +251,6 @@ theorem norm_sq_le_ckNormSq (q : ℝ × EuclideanPoint n) : ‖q‖ ^ 2 ≤ ckNo
   rcases le_total |q.1| ‖q.2‖ with h | h
   · rw [max_eq_right h]; show ‖q.2‖ ^ 2 ≤ q.1 ^ 2 + euclideanNormSq q.2; nlinarith [sq_nonneg q.1]
   · rw [max_eq_left h]; nlinarith
-
-@[deprecated (since := "2026-11-18")] alias norm_sq_le_ckSqNorm := norm_sq_le_ckNormSq
 
 /-- `‖E(q)‖ ≤ C ‖q‖^{−n}` off the origin. -/
 theorem exists_norm_ckCauchyKernel_le :

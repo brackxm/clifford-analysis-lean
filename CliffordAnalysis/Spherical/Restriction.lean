@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.Polynomial.MonogenicDimension
 public import CliffordAnalysis.Smooth.Laplacian
-public import ClassicalAnalysis.Calculus.CoordinatePolynomial
 
 /-!
 # Restriction to the unit sphere, and spherical monogenics
@@ -24,12 +23,9 @@ is injective on each homogeneous piece, which is what this file proves.
 
 ## Main results
 
-* `mvPolynomial_eval_smul_of_isHomogeneous` — a homogeneous scalar polynomial of degree `d`
-  satisfies `p (c • x) = c ^ d * p x`.
-* `cliffordPolynomialRealize_smul_of_mem_homogeneous` — the same scaling law for the realized
-  Clifford-valued polynomial.
-* `mvPolynomial_eq_zero_of_eval_eq_zero_on_unitSphere` — the scalar core: for `0 < n`, a
-  homogeneous real polynomial vanishing on `S^{n-1}` is the zero polynomial.
+* `cliffordPolynomialRealize_smul_of_mem_homogeneous` — the scaling law
+  `p (c • x) = c ^ d * p x` of a homogeneous polynomial for the realized Clifford-valued
+  polynomial.
 * `eq_zero_of_sphereRestrict_eq_zero` — for `0 < n`, a *homogeneous* Clifford polynomial whose
   realization vanishes on `S^{n-1}` is zero.  Homogeneity is essential, not technical:
   `not_injective_sphereRestrict` exhibits `|x|²` and `1` restricting to the same function.
@@ -46,7 +42,10 @@ so its metric balls and spheres are cubes, not round spheres.  The sphere must t
 taken in mathlib's inner-product model `EuclideanSpace ℝ (Fin n)`, and the two are identified by
 `euclideanSpaceEquiv` — exactly the identification `CliffordAnalysis.Smooth.Laplacian` already
 uses to state `D² = -Δ` against `InnerProductSpace.laplacian`.  `sphereRestrict` is realization
-followed by that identification, so `unitSphere n` really is the round sphere `S^{n-1}`.
+followed by that identification, so `unitSphere n` really is the round sphere `S^{n-1}`.  The
+sphere itself, the scaling law of homogeneous real polynomials and the vanishing of a
+homogeneous real polynomial that vanishes on `S^{n−1}` are Clifford-free
+(`ClassicalAnalysis/Sphere/UnitSphere.lean`).
 
 ## What is and is not proved here
 
@@ -55,8 +54,8 @@ monogenics — *defined* here as the image of `homogeneousMonogenicSubmodule n d
 restriction — form a real vector space of dimension `2 ^ n * (n + d - 2).choose d`.
 
 Not proved, and not claimed: nothing about the sphere as a measure space or a manifold here.
-The surface measure of `unitSphere n` and polar integration are `Spherical/Polar.lean`, the
-`L²(σ)` pairings `Spherical/SphereIntegral.lean`, orthogonality of degrees `Spherical/Orthogonality.lean`.  The spherical harmonics are `Spherical/Harmonics.lean`, defined the same way; the
+The surface measure of `unitSphere n` and polar integration are `ClassicalAnalysis/Sphere/Polar.lean`, the
+`L²(σ)` pairings `Spherical/SphereIntegral.lean`, orthogonality of degrees `Spherical/Orthogonality.lean`.  The spherical harmonics are `ClassicalAnalysis/SphericalHarmonics/Harmonics.lean`, defined the same way; the
 `Spin` action acts on polynomials and smooth functions (`Polynomial/SpinAction.lean`,
 `Smooth/LinearSubstitution.lean`), and on the sphere in `Spherical/Spin/Rotation.lean`.  "Spherical monogenic" here means precisely
 "restriction of a homogeneous monogenic polynomial", which is the classical definition, and the
@@ -72,17 +71,11 @@ open scoped BigOperators
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Homogeneous polynomials under scaling of the point -/
-
-/-- A homogeneous polynomial of degree `d` scales by `c ^ d` under scaling of the evaluation
-point; `eval_smul_of_isHomogeneous` on `EuclideanPoint n`. -/
-theorem mvPolynomial_eval_smul_of_isHomogeneous
-    {n d : ℕ} {p : MvPolynomial (Fin n) ℝ} (hp : p.IsHomogeneous d)
-    (c : ℝ) (x : EuclideanPoint n) :
-    MvPolynomial.eval (c • x) p = c ^ d * MvPolynomial.eval x p :=
-  ClassicalAnalysis.eval_smul_of_isHomogeneous hp c x
 
 /-- The realization of a degree-`d` homogeneous Clifford polynomial is positively homogeneous of
 degree `d`: `f (c • x) = c ^ d • f x`.  The Clifford coefficient is inert, so this is the scalar
@@ -98,79 +91,6 @@ theorem cliffordPolynomialRealize_smul_of_mem_homogeneous
         cliffordPolynomialRealize_tmul, mvPolynomial_eval_smul_of_isHomogeneous p.2 c x,
         mul_smul]
   | add t₁ t₂ h₁ h₂ => simp [map_add, h₁, h₂, smul_add]
-
-/-! ## The unit sphere -/
-
-/-- The unit sphere `S^{n-1} ⊆ ℝ^n`, taken in mathlib's Euclidean inner-product model.  The
-coordinate model `EuclideanPoint n` carries the supremum norm, so its unit sphere is a cube and
-is *not* the intended object; see the module docstring. -/
-abbrev unitSphere (n : ℕ) : Set (EuclideanSpace ℝ (Fin n)) :=
-  Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1
-
-/-- Membership in the unit sphere is the norm condition; true by `rfl` up to mathlib's
-`mem_sphere_zero_iff_norm`, which is what `Metric.sphere` unfolds to. -/
-theorem mem_unitSphere_iff {n : ℕ} {u : EuclideanSpace ℝ (Fin n)} :
-    u ∈ unitSphere n ↔ ‖u‖ = 1 :=
-  mem_sphere_zero_iff_norm
-
-theorem norm_coe_unitSphere {n : ℕ} (ω : unitSphere n) : ‖(ω : EuclideanSpace ℝ (Fin n))‖ = 1 :=
-  mem_unitSphere_iff.1 ω.2
-
-/-- The defining equation of the sphere, read in coordinates: a point of `S^{n-1}` has
-coordinate squares summing to one. -/
-theorem sum_sq_of_mem_unitSphere
-    {n : ℕ} {u : EuclideanSpace ℝ (Fin n)} (hu : u ∈ unitSphere n) :
-    ∑ i : Fin n, u i ^ 2 = 1 := by
-  have h := EuclideanSpace.real_norm_sq_eq u
-  rw [mem_unitSphere_iff.mp hu] at h
-  simpa using h.symm
-
-/-- A point of the sphere has `|x|² = 1`, in the coordinate model. -/
-theorem euclideanNormSq_euclideanSpaceEquiv {n : ℕ} (u : unitSphere n) :
-    euclideanNormSq (euclideanSpaceEquiv n u.1) = 1 := by
-  simpa [euclideanNormSq, euclideanSpaceEquiv] using sum_sq_of_mem_unitSphere u.2
-
-/-- `|rω|² = r²` on the unit sphere. -/
-theorem euclideanNormSq_smul_euclideanSpaceEquiv {n : ℕ} (r : ℝ) (u : unitSphere n) :
-    euclideanNormSq (r • euclideanSpaceEquiv n u) = r ^ 2 := by
-  rw [euclideanNormSq_smul, euclideanNormSq_euclideanSpaceEquiv, mul_one]
-
-/-- The unit sphere of `ℝ^n` is nonempty exactly because there is a coordinate direction to
-point in; this is where `0 < n` enters every statement below. -/
-theorem unitSphere_nonempty {n : ℕ} (hn : 0 < n) : (unitSphere n).Nonempty := by
-  refine ⟨EuclideanSpace.single ⟨0, hn⟩ (1 : ℝ), ?_⟩
-  rw [mem_unitSphere_iff]
-  simp
-
-/-- Polar decomposition of a Euclidean point: every point is a nonnegative multiple of a point
-of the unit sphere.  The origin is covered by the zero multiple, which is why the sphere has to
-be nonempty. -/
-theorem exists_smul_mem_unitSphere
-    {n : ℕ} (hn : 0 < n) (y : EuclideanSpace ℝ (Fin n)) :
-    ∃ r : ℝ, ∃ u ∈ unitSphere n, y = r • u := by
-  rcases eq_or_ne y 0 with rfl | hy
-  · obtain ⟨u, hu⟩ := unitSphere_nonempty hn
-    exact ⟨0, u, hu, by simp⟩
-  · have hy' : ‖y‖ ≠ 0 := norm_ne_zero_iff.mpr hy
-    refine ⟨‖y‖, ‖y‖⁻¹ • y, ?_, ?_⟩
-    · rw [mem_unitSphere_iff, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hy']
-    · rw [smul_smul, mul_inv_cancel₀ hy', one_smul]
-
-/-- **A homogeneous polynomial vanishing on the unit sphere vanishes identically.**  This is
-the scalar core of everything below: the sphere meets every ray through the origin, and
-homogeneity propagates the value along the ray.  Stated for `0 < n` because `S^{-1} = ∅`. -/
-theorem mvPolynomial_eq_zero_of_eval_eq_zero_on_unitSphere
-    {n d : ℕ} (hn : 0 < n) {p : MvPolynomial (Fin n) ℝ} (hp : p.IsHomogeneous d)
-    (h : ∀ u ∈ unitSphere n, MvPolynomial.eval (euclideanSpaceEquiv n u) p = 0) :
-    p = 0 := by
-  apply MvPolynomial.funext
-  intro x
-  obtain ⟨r, u, hu, hru⟩ := exists_smul_mem_unitSphere hn ((euclideanSpaceEquiv n).symm x)
-  have hx : x = r • euclideanSpaceEquiv n u := by
-    have hcongr := congrArg (fun z => euclideanSpaceEquiv n z) hru
-    simpa using hcongr
-  rw [hx, mvPolynomial_eval_smul_of_isHomogeneous hp, h u hu]
-  simp
 
 /-! ## Restriction of polynomials to the sphere -/
 
@@ -235,14 +155,6 @@ theorem sphereRestrict_domRestrict_injective {n d : ℕ} (hn : 0 < n) :
   exact Subtype.ext (sphereRestrict_injOn_homogeneous hn hf hg hfg)
 
 /-! ## Homogeneity is essential -/
-
-/-- Reading a Euclidean point through the identification of the two models does not change its
-coordinates; `euclideanSpaceEquiv` is the identity on underlying functions. -/
-@[simp]
-theorem euclideanSpaceEquiv_apply_coord
-    {n : ℕ} (u : EuclideanSpace ℝ (Fin n)) (i : Fin n) :
-    euclideanSpaceEquiv n u i = u i :=
-  rfl
 
 /-- On the unit sphere, `|x|² = ∑ᵢ xᵢ²` restricts to the constant `1`.  This is the defining
 equation of the sphere, read through polynomial realization. -/

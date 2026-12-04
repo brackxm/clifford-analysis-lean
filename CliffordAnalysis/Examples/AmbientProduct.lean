@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.CK.Algebra
+public import CliffordAnalysis.FunctionTheory.NonMonogenicExamples
 
 /-!
 # Worked example: the ambient product does not preserve CK-monogenicity
@@ -42,15 +42,16 @@ At `n = 1` no such counterexample exists: `Cl_{0,1} ≅ ℂ`, the CK equation is
 Cauchy–Riemann system, and products of monogenics are monogenic.  Two spatial
 variables is the minimum.
 
-The nonvanishing is proved by evaluating at the point `t = x₁ = x₂ = 1`, which
-turns the CK polynomial into the Clifford number `2 e₀ e₁`; `e₀ e₁ ≠ 0` then
-follows from `Cl_{0,2}` being nontrivial, which the canonical basis of
-`Euclidean.Basis` supplies.
+The nonvanishing is `ckDirac_ckFueterVariable_mul_ne_zero` of `FunctionTheory/NonMonogenicExamples.lean`
+(evaluation at the point `t = x₁ = x₂ = 1`, which turns the CK polynomial into the Clifford number
+`2 e₀ e₁ ≠ 0`).
 -/
 
 @[expose] public section
 
 noncomputable section
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -58,47 +59,11 @@ namespace Examples
 
 open MvPolynomial
 
-/-- The `i`th Euclidean Clifford generator in two spatial variables. -/
-abbrev gen₂ (i : Fin 2) : EuclideanCliffordAlgebra 2 :=
-  CliffordAlgebra.ι (euclideanQuadraticForm 2) (standardBasisVector i)
-
-/-! ### Nontriviality of `Cl_{0,2}` and of `e₀ e₁` -/
-
-/-- The bivector `e₀ e₁` is nonzero.  If it vanished then multiplying by `e₀`
-would force `e₁ = 0`, and then `e₁² = -1` would collapse the algebra. -/
-theorem gen₂_mul_gen₂_ne_zero : gen₂ 0 * gen₂ 1 ≠ 0 := by
-  intro h
-  have h1 : gen₂ 0 * (gen₂ 0 * gen₂ 1) = 0 := by rw [h, mul_zero]
-  rw [← mul_assoc,
-    show gen₂ 0 * gen₂ 0 = -1 from (standardCliffordFrame 2).gen_sq 0,
-    neg_one_mul, neg_eq_zero] at h1
-  have h2 : gen₂ 1 * gen₂ 1 = -1 := (standardCliffordFrame 2).gen_sq 1
-  rw [h1, mul_zero] at h2
-  exact euclideanClifford_one_ne_zero (neg_eq_zero.mp h2.symm)
-
-/-! ### Evaluation of CK polynomials at a point -/
-
-/-- Evaluate a CK polynomial at a point of `ℝ^{1+n}`, producing a Clifford
-number.  This is only a device for exhibiting a nonzero CK polynomial; it is
-`ℝ`-linear, not an algebra map over the Clifford coefficients. -/
-def ckEval₂ (v : Option (Fin 2) → ℝ) :
-    CKPolynomial 2 →ₗ[ℝ] EuclideanCliffordAlgebra 2 :=
-  (TensorProduct.rid ℝ (EuclideanCliffordAlgebra 2)).toLinearMap ∘ₗ
-    TensorProduct.map LinearMap.id (MvPolynomial.aeval v).toLinearMap
-
-/-- Value of `ckEval₂` on a pure tensor; true by `rfl`, since the map is *defined* as
-`TensorProduct.map` followed by the right unitor. -/
-@[simp]
-theorem ckEval₂_tmul (v : Option (Fin 2) → ℝ) (a : EuclideanCliffordAlgebra 2)
-    (p : MvPolynomial (Option (Fin 2)) ℝ) :
-    ckEval₂ v (CKPolynomial.tmul a p) = MvPolynomial.eval v p • a :=
-  rfl
-
 /-! ### The two Fueter variables, written out -/
 
 /-- The degree-one Fueter variable in explicit pure-tensor form. -/
 def fueterVar (i : Fin 2) : CKPolynomial 2 :=
-  CKPolynomial.tmul 1 (X (some i)) - CKPolynomial.tmul (gen₂ i) (X none)
+  CKPolynomial.tmul 1 (X (some i)) - CKPolynomial.tmul (nonMonogenicGen i) (X none)
 
 /-- `fueterVar` is the library's `ckFueterVariable`. -/
 theorem fueterVar_eq_ckFueterVariable (i : Fin 2) :
@@ -110,58 +75,14 @@ theorem ckDirac_fueterVar (i : Fin 2) : ckDirac (fueterVar i) = 0 := by
   rw [fueterVar_eq_ckFueterVariable]
   exact ckDirac_ckFueterVariable i
 
-/-! ### The ambient product and its Dirac derivative -/
+/-! ### The ambient product -/
 
-/-- The pointwise product of the two Fueter variables, expanded. -/
-theorem fueterVar_mul_expand :
-    fueterVar 0 * fueterVar 1 =
-      CKPolynomial.tmul 1 (X (some (0 : Fin 2)) * X (some 1)) -
-        CKPolynomial.tmul (gen₂ 1) (X (some (0 : Fin 2)) * X none) -
-        CKPolynomial.tmul (gen₂ 0) (X (none : Option (Fin 2)) * X (some 1)) +
-        CKPolynomial.tmul (gen₂ 0 * gen₂ 1)
-          (X (none : Option (Fin 2)) * X none) := by
-  rw [fueterVar, fueterVar, sub_mul, mul_sub, mul_sub]
-  simp only [CKPolynomial.tmul, Algebra.TensorProduct.tmul_mul_tmul, one_mul,
-    mul_one]
-  abel
-
-/-- **The computation.**  Evaluated at `t = x₁ = x₂ = 1`, the CK Dirac
-derivative of the ambient product is the nonzero bivector `2 e₀ e₁`.  The three
-`e₀`- and `e₁`-terms cancel; the bivector terms do not. -/
-theorem ckEval₂_ckDirac_fueterVar_mul :
-    ckEval₂ (fun _ => (1 : ℝ)) (ckDirac (fueterVar 0 * fueterVar 1)) =
-      gen₂ 0 * gen₂ 1 + gen₂ 0 * gen₂ 1 := by
-  rw [fueterVar_mul_expand, ckDirac, ckSpatialDirac_eq_sum, Fin.sum_univ_two]
-  simp only [map_add, map_sub, ckTimeDerivative_tmul,
-    ckSpatialPartialDerivative_tmul, smul_add, smul_sub]
-  simp only [Derivation.leibniz, pderiv_X_self,
-    pderiv_X_of_ne (show (some (0 : Fin 2)) ≠ none by decide),
-    pderiv_X_of_ne (show (some (1 : Fin 2)) ≠ none by decide),
-    pderiv_X_of_ne (show (none : Option (Fin 2)) ≠ some (0 : Fin 2) by decide),
-    pderiv_X_of_ne (show (none : Option (Fin 2)) ≠ some (1 : Fin 2) by decide),
-    pderiv_X_of_ne (show (some (0 : Fin 2)) ≠ some (1 : Fin 2) by decide),
-    pderiv_X_of_ne (show (some (1 : Fin 2)) ≠ some (0 : Fin 2) by decide),
-    smul_eq_mul, mul_zero, mul_one, add_zero, zero_add]
-  simp only [TensorProduct.smul_tmul', smul_eq_mul, ckEval₂_tmul, map_add,
-    MvPolynomial.eval_X, map_zero, zero_smul, sub_zero, zero_sub, add_smul,
-    one_smul, add_zero, mul_one]
-  rw [show gen₂ 1 * gen₂ 0 = -(gen₂ 0 * gen₂ 1) from
-    eq_neg_of_add_eq_zero_left ((standardCliffordFrame 2).gen_anticommute
-      (by decide : (1 : Fin 2) ≠ 0))]
-  abel
-
-/-- **The ambient product is not CK-monogenic.** -/
+/-- **The ambient product is not CK-monogenic**: `ckDirac_ckFueterVariable_mul_ne_zero` of
+`FunctionTheory/NonMonogenicExamples.lean`, which evaluates `D(F₀F₁)` at `t = x₁ = x₂ = 1` to `2 e₀ e₁ ≠ 0`. -/
 theorem ckDirac_ambient_mul_ne_zero :
     ckDirac (fueterVar 0 * fueterVar 1) ≠ 0 := by
-  intro h
-  have hsum : (gen₂ 0 * gen₂ 1 + gen₂ 0 * gen₂ 1) = 0 := by
-    rw [← ckEval₂_ckDirac_fueterVar_mul, h, map_zero]
-  have hsmul : (2 : ℝ) • (gen₂ 0 * gen₂ 1) = 0 := by
-    rw [two_smul]
-    exact hsum
-  rcases smul_eq_zero.mp hsmul with h2 | hz
-  · exact absurd h2 (by norm_num)
-  · exact gen₂_mul_gen₂_ne_zero hz
+  rw [fueterVar_eq_ckFueterVariable, fueterVar_eq_ckFueterVariable]
+  exact ckDirac_ckFueterVariable_mul_ne_zero.2.2
 
 /-- **The CK/Fueter product is not the ambient product.**  Hence the transported
 multiplication of `CK.Product` is not a redundant repackaging. -/

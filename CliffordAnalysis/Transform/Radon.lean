@@ -43,6 +43,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set Complex
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -70,8 +72,6 @@ theorem radonDen_radonParam (t : EuclideanPoint n) (p : ℝ × EuclideanPoint n)
 def generalizedRadonTransform (u : EuclideanPoint n → EuclideanCliffordCoordinates n)
     (p : ℝ × EuclideanPoint n) : EuclideanCliffordAlgebra n :=
   (𝔈).symm (∫ t, 𝕄 (𝔈 (radonKernel (radonParam t) p)) (u t))
-
-@[deprecated (since := "2026-11-18")] alias radonTransform := generalizedRadonTransform
 
 theorem radonKernel_zero (p : ℝ × EuclideanPoint n) : radonKernel (0 : 𝔼) p = 1 := by
   simp [radonKernel, radonDen, radonInner]
@@ -121,9 +121,6 @@ theorem smoothCKMonogenicOnNhd_generalizedRadonTransform
       rfl
     · exact smoothCKMonogenicOnNhd_radonKernel ht q.1 hq
 
-@[deprecated (since := "2026-11-18")] alias smoothCKMonogenicOnNhd_radonTransform :=
-  smoothCKMonogenicOnNhd_generalizedRadonTransform
-
 /-- **The Radon transform of a density supported in `|tⱼ| ≤ Rⱼ` is monogenic off `x₀ = 0` and in
 `∑ⱼ |xⱼ| Rⱼ < 1`** [BDS82, 33.11, p. 290, the monogenicity]. -/
 theorem smoothCKMonogenicOnNhd_generalizedRadonTransform_of_subset
@@ -160,9 +157,6 @@ theorem smoothCKMonogenicOnNhd_generalizedRadonTransform_of_subset
     have h2 : 0 ≤ p.1 ^ 2 * ∑ j, t j ^ 2 :=
       mul_nonneg (sq_nonneg _) (Finset.sum_nonneg fun j _ => sq_nonneg _)
     exact (add_pos_of_pos_of_nonneg h1 h2).ne'
-
-@[deprecated (since := "2026-11-18")] alias smoothCKMonogenicOnNhd_radonTransform_of_subset :=
-  smoothCKMonogenicOnNhd_generalizedRadonTransform_of_subset
 
 /-- A bound for the plane-wave homomorphisms uniform over the sphere. -/
 theorem exists_norm_planeWaveHom_le :
@@ -321,9 +315,6 @@ theorem hasSum_generalizedRadonTransform_of_le
   convert h using 1
   exact integral_congr_ae (Eventually.of_forall fun t => (hpt t).tsum_eq.symm)
 
-@[deprecated (since := "2026-11-18")] alias hasSum_radonTransform_of_le :=
-  hasSum_generalizedRadonTransform_of_le
-
 /-- **The Radon transform as a series of inner spherical monogenics** [BDS82, 33.11, (33.1),
 p. 291]: for a density supported in `|tⱼ| ≤ Rⱼ` and `|x₀| |R| + ∑ⱼ |xⱼ| Rⱼ < 1`,
 `𝒫φ(x) = ∑ₖ ∫ p(x, t)ᵏ φ(t) dt`, in coordinates. -/
@@ -344,8 +335,5 @@ theorem hasSum_generalizedRadonTransform {u : EuclideanPoint n → EuclideanClif
       have := hsupp ht j
       nlinarith [abs_nonneg (t j), sq_abs (t j)])
   linarith [mul_le_mul_of_nonneg_left hT (abs_nonneg p.1)]
-
-@[deprecated (since := "2026-11-18")] alias hasSum_radonTransform :=
-  hasSum_generalizedRadonTransform
 
 end CliffordAnalysis

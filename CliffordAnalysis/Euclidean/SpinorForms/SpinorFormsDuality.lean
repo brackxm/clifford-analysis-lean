@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.SpinorForms.SpinorFormsDecomposition
-public import Mathlib.Tactic.LinearCombination
 
 /-!
 # The decomposition of `(m − k)`-forms and `ℰ^{m−k,k}`
@@ -54,6 +53,8 @@ See the reference key in `references.md`.
 @[expose] public section
 
 open Finset
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

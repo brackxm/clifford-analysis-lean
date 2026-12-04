@@ -5,10 +5,9 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Distribution.DeltaRadialCalculus
 public import CliffordAnalysis.Distribution.RadialFamiliesMeromorphic
-public import CliffordAnalysis.Distribution.RadialFamiliesPhysics
 public import CliffordAnalysis.Distribution.RadialFamiliesSpecial
+public import CliffordAnalysis.Distribution.RotationInvariance
 
 /-!
 # [Bra25]: Clifford distributions revisited
@@ -77,13 +76,20 @@ Where the formal statement departs from the paper (as for [Bra24a]):
   distributions, `∂ⱼ` on signumdistributions) is a set, the class of all solutions (`divX`,
   `divNormSq`, …), and the paper's formula `P X = Y` for it is stated as `Y ∈ P X`; "for arbitrary
   constants `c`" is `∀ c`; uniquely determined actions are stated as equalities;
-* signumdistributions are modelled coarsely by their pairing `φ ↦ ⟨ˢU, ωφ⟩` on `Ω ≅ D(ℝ^m)`: the
-  topology of `Ω` (through the spaces `V`, `W` of [Bra19]) is not built, and neither distributions
-  nor signumdistributions carry a topology; test functions are real-valued, values lie in
+* signumdistributions are modelled by their pairing `φ ↦ ⟨ˢU, ωφ⟩` on `Ω ≅ D(ℝ^m)`, and
+  distributions and signumdistributions are linear functionals, continuity a hypothesis where a
+  statement needs it (`IsContinuousD`); the topology of `Ω` through the spaces `V`, `W` of [Bra19]
+  is built and is that of `D(ℝ^m)`, a signumdistribution in the paper's sense being one whose
+  associated distribution is continuous (`IsSignumDistribution`, `isSignumDistribution_iff_wedge`,
+  `Distribution/SignumContinuity.lean`); test functions are real-valued, values lie in
   `ℂ ⊗ ℝ_{0,m}`;
 * radiality (Definition 10) is read infinitesimally, as `L_{jk}T = 0` for every angular momentum
   (`IsRadialD`), and for signumdistributions only through the associated distribution
-  (`IsSignumRadial`);
+  (`IsSignumRadial`); with the rotation group itself, invariance under every `Q ∈ SO(m)`
+  (`IsRotationInvariantD`, `IsRotationInvariantSignum`), a continuous (signum)distribution is
+  radial if and only if it is radial in the infinitesimal reading (`definition_10_group`,
+  `definition_10_group_signum`), so that §6 applies to it, and `T_λ`, `ˢU_λ` are rotation
+  invariant for every `λ` (`definition_10_distT_group`, `definition_10_signumU_group`);
 * holomorphy, meromorphy, residues and the limits in `λ` (Appendix 2, §§10.3–10.4) are stated test
   function by test function, for `λ ↦ ⟨T_λ, φ⟩`;
 * the pairs `j ≠ k` and `j = k` of §9 are one statement, `if j = k then … else 0` being the extra
@@ -108,8 +114,10 @@ Where the formal statement departs from the paper (as for [Bra24a]):
   Lemma 1 and Proposition 2 (`S + δc`, `S + δc + Σⱼ∂ⱼδcⱼ`): at most one member of the prescribed
   kind (`section_6_i` … `section_6_v`); signum-radial distributions (`T = ωf(r)`) and radial
   signumdistributions are read through the spherical Dirac operator, `ΓT = (m − 1)T`
-  (`IsSignumRadialD`, `IsRadialSignum`). On the full class of all solutions (ii) and (iii) fail for
-  `m ≥ 2` (Errata); there, members with a radial difference still coincide
+  (`IsSignumRadialD`, `IsRadialSignum`). On the full class of all solutions (i), (iv) and (v) hold
+  for its continuous members (`IsContinuousD`; `section_6_i_full`, `section_6_iv_full`,
+  `section_6_v_full`), through the structure of the distributions supported at the origin, and
+  (ii) and (iii) fail for `m ≥ 2` (Errata); there, members with a radial difference still coincide
   (`section_6_ii_radial_difference`);
 * the spherical means of `ωφ` (Lemma 7) are taken for `r > 0`, where `ωφ = (x/|x|)φ` is smooth;
   Lemmas 7–9, Clifford-valued in the paper, are stated in coordinates, Lemmas 8–9 for `a_mΣ⁰`,
@@ -400,6 +408,31 @@ theorem definition_10_signum {m : ℕ} (S : CliffordSignum m) :
     IsSignumRadial S ↔ IsRadialD (wedge S) :=
   Iff.rfl
 
+/-- **[Bra25, Definition 10 (i)], p. 15** with the rotation group: a distribution is radial when it is
+`SO(m)`-invariant, `T(Qx) = T(x)` for every `Q ∈ SO(m)`; a continuous one is so if and only if it
+is radial in the infinitesimal reading of §6, `L_{jk}T = 0`. -/
+theorem definition_10_group {m : ℕ} {T : CliffordDist m} (hc : IsContinuousD T) :
+    IsRotationInvariantD T ↔ IsRadialD T :=
+  isRotationInvariantD_iff_isRadialD hc
+
+/-- **[Bra25, Definition 10 (ii)], p. 15** with the rotation group: a signumdistribution is
+signum-radial when its associated distribution is rotation invariant; with that distribution
+continuous, it is so if and only if it is signum-radial in the infinitesimal reading. -/
+theorem definition_10_group_signum {m : ℕ} {S : CliffordSignum m}
+    (hc : IsContinuousD (wedge S)) :
+    IsRotationInvariantSignum S ↔ IsSignumRadial S :=
+  isRotationInvariantSignum_iff_isSignumRadial hc
+
+/-- **[Bra25, Definition 10 (i)], p. 15** with the rotation group: **`T_λ` is invariant under `SO(m)`**
+for every `λ ∈ ℂ`. -/
+theorem definition_10_distT_group {m : ℕ} (s : ℂ) : IsRotationInvariantD (distT m s) :=
+  isRotationInvariantD_distT s
+
+/-- **[Bra25, Definition 10 (ii)], p. 15** with the rotation group: **`ˢU_λ` is signum-radial under
+`SO(m)`** for every `λ ∈ ℂ`. -/
+theorem definition_10_signumU_group {m : ℕ} (s : ℂ) : IsRotationInvariantSignum (signumU m s) :=
+  isRotationInvariantSignum_signumU s
+
 /-- **[Bra25, §6]**: `T` is homogeneous of degree `k` when `ET = kT`. -/
 theorem section_6_homogeneous {m : ℕ} (k : ℂ) (T : CliffordDist m) :
     IsHomogeneousD k T ↔ eulerD T = k • T :=
@@ -471,6 +504,33 @@ most one signum-radial member homogeneous of degree `k − 2` (`m ≥ 2`), `δc`
 theorem section_6_v {m : ℕ} (hm : 2 ≤ m) {k : ℂ} (hk : k ≠ -(m : ℂ) + 1) (S : CliffordDist m) :
     {R ∈ deltaCoset2 S | IsSignumRadialD R ∧ IsHomogeneousD (k - 2) R}.Subsingleton :=
   subsingleton_deltaCoset2_isSignumRadialD hm hk S
+
+/-- **[Bra25, §6 (i)] on the full class of all solutions**: for `m ≥ 2` the class
+`[x⁻¹T] = {S : xS = T}` has at most one signum-radial member, the distributions continuous
+(`IsContinuousD`): two differ by a null-solution `D` of `x`, supported at the origin, with
+`ED = −D` (`ΓD = (m − 1)D` and `∂xD = −ED + ΓD − mD`), a degree no distribution supported at the
+origin has. -/
+theorem section_6_i_full {m : ℕ} (hm : 2 ≤ m) (T : CliffordDist m) :
+    {S ∈ divX T | IsContinuousD S ∧ IsSignumRadialD S}.Subsingleton :=
+  subsingleton_divX_isSignumRadialD hm T
+
+/-- **[Bra25, §6 (iv)] on the full class of all solutions**: for `k ≠ −m + 2` and `m ≥ 2`,
+`[r⁻²T] = {S : r²S = T}` has at most one continuous radial member homogeneous of degree
+`k − 2`: the difference `D` of two has `(μ + 2)(μ + m)D = 0`, `μ = k − 2`, by `Δr² = r²Δ + 4E + 2m`
+and `r²Δ = E(E − 1) + (m − 1)E + Δ*`, and `−2 ≠ −m` is not a degree at the origin. -/
+theorem section_6_iv_full {m : ℕ} (hm : 2 ≤ m) {k : ℂ} (hk : k ≠ -(m : ℂ) + 2)
+    (T : CliffordDist m) :
+    {S ∈ divNormSq T | IsContinuousD S ∧ IsRadialD S ∧ IsHomogeneousD (k - 2) S}.Subsingleton :=
+  subsingleton_divNormSq_isRadialD hm hk T
+
+/-- **[Bra25, §6 (v)] on the full class of all solutions**: for `k ≠ −m + 1` and `m ≥ 2` the class
+`[r⁻²T] = {S : r²S = T}` has at most one continuous signum-radial member homogeneous of degree
+`k − 2`: now `(μ + 1)(μ + m + 1)D = 0`, and `−1` is not a degree at the origin. -/
+theorem section_6_v_full {m : ℕ} (hm : 2 ≤ m) {k : ℂ} (hk : k ≠ -(m : ℂ) + 1)
+    (T : CliffordDist m) :
+    {S ∈ divNormSq T | IsContinuousD S ∧ IsSignumRadialD S ∧
+      IsHomogeneousD (k - 2) S}.Subsingleton :=
+  subsingleton_divNormSq_isSignumRadialD hm hk T
 
 /-! ### §7: cartesian derivatives of signumdistributions (pp. 16–17) -/
 

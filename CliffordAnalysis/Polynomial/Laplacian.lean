@@ -60,8 +60,6 @@ theorem polynomialLaplacian_real_smul
     _ = c • polynomialLaplacian f := by
       rw [polynomialLaplacianLinearMap_apply]
 
-
-
 /-- On a homogeneous polynomial, commuting one Dirac operator through two
 position operators leaves the universal correction term `-2 X f`. -/
 private theorem polynomialDirac_polynomialPosition_sq_of_homogeneous
@@ -238,9 +236,5 @@ theorem polynomialLaplacian_radiusSq_of_homogeneous
     _ = polynomialRadiusSq (polynomialLaplacian f) +
         (2 : ℕ) • ((2 * k + n) • f) := by
           rw [polynomialRadiusSq_apply]
-
-@[deprecated (since := "2026-11-18")]
-alias polynomialLaplacian_radiusSquared_of_homogeneous :=
-  polynomialLaplacian_radiusSq_of_homogeneous
 
 end CliffordAnalysis

@@ -65,9 +65,6 @@ section VecMul
 
 variable {M : ℕ}
 
-@[deprecated (since := "2026-11-18")] alias cliffordLeftCLM := cliffordEuclideanMulLeft
-@[deprecated (since := "2026-11-18")] alias cliffordLeftCLM_apply := cliffordEuclideanMulLeft_eq
-
 variable {Z : Type*} [MeasurableSpace Z] {ρ : Measure Z}
 
 /-- **Left multiplication by the vector `v(z) = ∑_{i ∈ S} c_i(z) e_i`** on `L₂(ρ; Cl_{0,M})`,

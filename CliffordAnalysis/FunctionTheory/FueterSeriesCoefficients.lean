@@ -76,6 +76,8 @@ open Filter Topology
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -195,9 +197,6 @@ theorem ckSpatialPartialWord_eq_of_ckWordExponent_eq
     exact (hF.contDiffAt (n := ⊤)).iteratedFDeriv_comp_perm
       (fun j => ckSpatialDirection (q j)) τ
   rw [← key l (Tuple.sort l), hsort, key]
-
-@[deprecated (since := "2026-11-18")]
-alias ckSpatialIteratedDeriv_eq_of_ckWordExponent_eq := ckSpatialPartialWord_eq_of_ckWordExponent_eq
 
 /-! ## The coefficients on lines through the centre -/
 
@@ -386,16 +385,11 @@ theorem ckSpatialPartialWord_ckAnalyticSeries (hn : n ≠ 0) (c : EuclideanPoint
   rw [hc', ← hN]
   ring
 
-@[deprecated (since := "2026-11-18")]
-alias ckSpatialIteratedDeriv_ckAnalyticSeries := ckSpatialPartialWord_ckAnalyticSeries
-
 /-- `∂^α F(p)`: the spatial derivative along the word of `α` (`ckFueterExponentWord`),
 `∂_{x_1}^{α_1} ⋯ ∂_{x_n}^{α_n} F(p)`. -/
 def ckSpatialPartialMulti (F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n)
     (p : ℝ × EuclideanPoint n) (α : Fin n →₀ ℕ) : EuclideanCliffordAlgebra n :=
   ckSpatialPartialWord F p (ckFueterExponentWord α).get
-
-@[deprecated (since := "2026-11-18")] alias ckSpatialMultiDeriv := ckSpatialPartialMulti
 
 /-- **`∂^α f(0, c) = α! a_α`**, `n ≥ 1` [BDS82, 11.3.7, pp. 75–76]. -/
 theorem ckSpatialPartialMulti_ckAnalyticSeries (hn : n ≠ 0) (c : EuclideanPoint n) {R : ℝ}
@@ -406,9 +400,6 @@ theorem ckSpatialPartialMulti_ckAnalyticSeries (hn : n ≠ 0) (c : EuclideanPoin
       (ckExponentFactorial α : ℝ) • a α := by
   rw [ckSpatialPartialMulti, ckSpatialPartialWord_ckAnalyticSeries hn c hR ha,
     ofFn_get_ckFueterExponentWord, ckWordExponent_ckFueterExponentWord]
-
-@[deprecated (since := "2026-11-18")]
-alias ckSpatialMultiDeriv_ckAnalyticSeries := ckSpatialPartialMulti_ckAnalyticSeries
 
 /-- **A convergent Fueter series is the multiple Taylor series of its sum**, termwise, `n ≥ 1`
 [BDS82, 11.3.7, Proposition, pp. 75–76]: the term `V_α(x₀, x − c) a_α` of `f = ckAnalyticSeries c a`
@@ -435,10 +426,6 @@ theorem ckAnalyticSeries_eq_ckAnalyticSeries_ckSpatialPartialMulti (hn : n ≠ 0
   funext α
   rw [ckSpatialPartialMulti_ckAnalyticSeries hn c hR ha, smul_smul,
     inv_mul_cancel₀ (ckExponentFactorial_cast_ne_zero α), one_smul]
-
-@[deprecated (since := "2026-11-18")]
-alias ckAnalyticSeries_eq_ckAnalyticSeries_ckSpatialMultiDeriv :=
-  ckAnalyticSeries_eq_ckAnalyticSeries_ckSpatialPartialMulti
 
 /-- **The coefficients of a convergent Fueter series are unique**, `n ≥ 1`
 [BDS82, 11.3.7, pp. 75–76]: two convergent series `∑_α V_α(x₀, x − c) a_α` and
@@ -471,10 +458,6 @@ theorem smoothCKMonogenicOnNhd_ckAnalyticSeries_and_ckSpatialPartialMulti (hn : 
         (ckExponentFactorial α : ℝ) • a α :=
   ⟨smoothCKMonogenicOnNhd_ckAnalyticSeries hn c ha,
     ckSpatialPartialMulti_ckAnalyticSeries hn c hR ha⟩
-
-@[deprecated (since := "2026-11-18")]
-alias smoothCKMonogenicOnNhd_ckAnalyticSeries_and_ckSpatialMultiDeriv :=
-  smoothCKMonogenicOnNhd_ckAnalyticSeries_and_ckSpatialPartialMulti
 
 end CliffordAnalysis
 

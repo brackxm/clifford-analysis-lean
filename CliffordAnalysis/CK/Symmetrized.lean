@@ -104,6 +104,8 @@ noncomputable section
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- Local restatement of `mul_neg`.  On `CKPolynomial n` the `Neg` coming from

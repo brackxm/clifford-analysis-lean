@@ -6,7 +6,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Hardy.MetricHilbertTransform
-public import CliffordAnalysis.Hardy.MetricRieszPrincipalValue
+public import ClassicalAnalysis.Fourier.MetricRieszPrincipalValue
+public import CliffordAnalysis.Spherical.HarmonicSphericalMeans
 
 /-!
 # The anisotropic Hilbert transform on `L²`

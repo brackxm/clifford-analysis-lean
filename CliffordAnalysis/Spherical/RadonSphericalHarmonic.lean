@@ -7,7 +7,7 @@ module
 
 public import CliffordAnalysis.Spherical.FunkHeckeContinuous
 public import ClassicalAnalysis.Fourier.HyperplaneRadon
-public import CliffordAnalysis.Scalar.HeckeFourier
+public import ClassicalAnalysis.PolynomialFischer.HeckeFourier
 
 /-!
 # Deans' formula: the Radon transform of `g(r)S_p(ω)`

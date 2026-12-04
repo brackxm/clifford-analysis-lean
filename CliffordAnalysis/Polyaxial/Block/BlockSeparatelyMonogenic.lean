@@ -62,6 +62,8 @@ open Filter Topology Metric
 
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## The block Dirac operator on Taylor terms -/

@@ -32,6 +32,8 @@ noncomputable section
 open CliffordAlgebra
 open scoped ContDiff Laplacian
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "𝐠" => euclideanCliffordGenerator

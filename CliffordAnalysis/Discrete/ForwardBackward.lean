@@ -7,7 +7,6 @@ module
 
 public import ClassicalAnalysis.Grid.GridDifference
 public import CliffordAnalysis.Euclidean.FockSpace
-public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
 # Forward and backward Clifford basis vectors

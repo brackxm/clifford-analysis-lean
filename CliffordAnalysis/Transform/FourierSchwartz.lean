@@ -8,6 +8,7 @@ module
 public import CliffordAnalysis.Transform.FourierRightInverse
 public import CliffordAnalysis.Transform.FourierPaleyWiener
 public import ClassicalAnalysis.Calculus.IteratedFDerivSymmetric
+public import CliffordAnalysis.FunctionTheory.CK.CKGoursat
 
 /-!
 # Inversion of the hypercomplex Fourier transform on rapidly decreasing functions
@@ -62,6 +63,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set CliffordAlgebra
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -77,9 +80,9 @@ theorem cliffordConjCoordinates_cliffordCoordMul (a b : EuclideanCliffordCoordin
     ℭ (𝕄 a b) = 𝕄 (ℭ b) (ℭ a) := by
   obtain ⟨a, rfl⟩ := (𝔈).surjective a
   obtain ⟨b, rfl⟩ := (𝔈).surjective b
-  rw [← euclideanCliffordCoordinateEquiv_mul, cliffordConjCoordinates_apply,
+  rw [← CliffordAnalysis.coords_mul, cliffordConjCoordinates_apply,
     cliffordConjCoordinates_apply, cliffordConjCoordinates_apply, cliffordConj_mul,
-    euclideanCliffordCoordinateEquiv_mul]
+    CliffordAnalysis.coords_mul]
 
 theorem cliffordConjCoordinates_cliffordConjCoordinates (a : EuclideanCliffordCoordinates n) :
     ℭ (ℭ a) = a := by
@@ -479,14 +482,10 @@ theorem coordPartialWord_cons (i : Fin n) (A : List (Fin n))
     coordPartialWord (i :: A) w = fun x => lineDeriv ℝ (coordPartialWord A w) x (standardBasisVector i) :=
   rfl
 
-@[deprecated (since := "2026-11-18")] alias iterLineDeriv_cons := coordPartialWord_cons
-
 theorem coordPartialWord_append (A B : List (Fin n))
     (w : EuclideanPoint n → EuclideanCliffordCoordinates n) :
     coordPartialWord (A ++ B) w = coordPartialWord A (coordPartialWord B w) := by
   simp only [coordPartialWord, List.foldr_append]
-
-@[deprecated (since := "2026-11-18")] alias iterLineDeriv_append := coordPartialWord_append
 
 theorem contDiff_coordPartialWord {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : ContDiff ℝ ∞ w) : ∀ A : List (Fin n), ContDiff ℝ ∞ (coordPartialWord A w)
@@ -501,8 +500,6 @@ theorem contDiff_coordPartialWord {w : EuclideanPoint n → EuclideanCliffordCoo
     rw [h]
     exact (ih.fderiv_right (m := ∞) le_rfl).clm_apply contDiff_const
 
-@[deprecated (since := "2026-11-18")] alias contDiff_iterLineDeriv := contDiff_coordPartialWord
-
 theorem hasLineDerivAt_coordPartialWord {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : ContDiff ℝ ∞ w) (i : Fin n) (A : List (Fin n)) (x : EuclideanPoint n) :
     HasLineDerivAt ℝ (coordPartialWord A w) (coordPartialWord (i :: A) w x) x
@@ -510,9 +507,6 @@ theorem hasLineDerivAt_coordPartialWord {w : EuclideanPoint n → EuclideanCliff
   rw [coordPartialWord_cons]
   exact (((contDiff_coordPartialWord hw A).differentiable (by simp)) x).lineDifferentiableAt
     |>.hasLineDerivAt
-
-@[deprecated (since := "2026-11-18")]
-alias hasLineDerivAt_iterLineDeriv := hasLineDerivAt_coordPartialWord
 
 theorem IsRapidlyDecreasing.coordPartialWord {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : IsRapidlyDecreasing w) (B : List (Fin n)) :
@@ -632,9 +626,6 @@ theorem coordPartialWord_indexRevFun {w : EuclideanPoint n → EuclideanClifford
     rw [lineDeriv_indexRevFun ((contDiff_coordPartialWord hw _).differentiable (by simp))]
     rfl
 
-@[deprecated (since := "2026-11-18")]
-alias iterLineDeriv_indexRevFun := coordPartialWord_indexRevFun
-
 theorem IsRapidlyDecreasing.indexRevFun {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : IsRapidlyDecreasing w) : IsRapidlyDecreasing (indexRevFun w) := by
   refine ⟨contDiff_indexRevFun hw.1, fun A L => ?_⟩
@@ -680,10 +671,8 @@ theorem IsRapidlyDecreasing.boundaryFourier_boundaryFourierInv
 
 /-! ## Smoothness of the transforms -/
 
-theorem eq_sum_smul_standardBasisVector (h : EuclideanPoint n) :
-    h = ∑ i, h i • standardBasisVector i := by
-  funext j
-  simp [standardBasisVector, Finset.sum_apply, Pi.single_apply]
+@[deprecated CliffordAnalysis.euclideanPoint_eq_sum_smul_standardBasisVector (since := "2026-12-02")]
+alias eq_sum_smul_standardBasisVector := CliffordAnalysis.euclideanPoint_eq_sum_smul_standardBasisVector
 
 /-- `∂ᵢ` of the kernel in `x`: `tᵢ eᵢ exp(t₁(S x)₁e₁) ⋯ exp(tₙ(S x)ₙeₙ)`, `S = S₁ ⋯ Sᵢ₋₁`. -/
 theorem fderiv_cliffordExpBoundary_apply (t x : EuclideanPoint n) (i : Fin n) :
@@ -711,11 +700,11 @@ theorem hasFDerivAt_boundaryFourier_integrand
   have hd := ((cliffordSmooth_cliffordExpBoundary t).differentiable (by simp)) x
   refine (((𝕄).flip (u t)).hasFDerivAt.comp x hd.hasFDerivAt).congr_fderiv ?_
   refine ContinuousLinearMap.ext fun h => ?_
-  rw [ContinuousLinearMap.comp_apply, eq_sum_smul_standardBasisVector h, map_sum, map_sum]
+  rw [ContinuousLinearMap.comp_apply, CliffordAnalysis.euclideanPoint_eq_sum_smul_standardBasisVector h, map_sum, map_sum]
   simp only [map_smul, fderiv_cliffordExpBoundary_apply, boundaryFourierDerivIntegrand,
     sum_apply, ContinuousLinearMap.smulRight_apply,
     ContinuousLinearMap.proj_apply, ContinuousLinearMap.flip_apply,
-    euclideanCliffordCoordinateEquiv_mul, ← cliffordMulCoord_assoc]
+    CliffordAnalysis.coords_mul, ← cliffordMulCoord_assoc]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_apply]
   simp [standardBasisVector, Pi.single_apply, smul_smul, mul_comm]
@@ -915,8 +904,6 @@ theorem coordPartialWord_cons_cons {w : EuclideanPoint n → EuclideanCliffordCo
   rw [(hdd j x).lineDeriv_eq_fderiv, (hdd i x).lineDeriv_eq_fderiv, hd j, hd i]
   exact ClassicalAnalysis.fderiv_fderiv_apply_comm hg (by simp) x _ _
 
-@[deprecated (since := "2026-11-18")] alias iterLineDeriv_cons_cons := coordPartialWord_cons_cons
-
 /-- **Derivatives as ordered lists are derivatives by multi-indices**: for a smooth `w`, the
 iterated directional derivative along a list of coordinate directions depends only on the list up
 to permutation, that is on how often each direction occurs. -/
@@ -931,14 +918,9 @@ theorem coordPartialWord_perm {w : EuclideanPoint n → EuclideanCliffordCoordin
   | swap x y l => exact coordPartialWord_cons_cons hw y x l
   | trans _ _ ih₁ ih₂ => exact ih₁.trans ih₂
 
-@[deprecated (since := "2026-11-18")] alias iterLineDeriv_perm := coordPartialWord_perm
-
 theorem coordPartialWord_eq_of_count_eq {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : ContDiff ℝ ∞ w) {A B : List (Fin n)} (h : ∀ i, A.count i = B.count i) :
     coordPartialWord A w = coordPartialWord B w :=
   coordPartialWord_perm hw (List.perm_iff_count.2 h)
-
-@[deprecated (since := "2026-11-18")]
-alias iterLineDeriv_eq_of_count_eq := coordPartialWord_eq_of_count_eq
 
 end CliffordAnalysis

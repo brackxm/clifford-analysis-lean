@@ -8,6 +8,7 @@ module
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsBidual
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsDerivatives
 public import CliffordAnalysis.Harmonic.MonogenicSchwartz
+public import CliffordAnalysis.Hardy.HypersurfaceRegularity
 
 /-!
 # The bidual of the monogenic functions: `I` is onto, at the level of functions
@@ -81,6 +82,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Metric Set
 open scoped ContDiff
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -426,21 +429,11 @@ theorem eq_fantappiePairing_of_isIndicatrixFunctional (hn : 2 ≤ n + 1) {Ω : S
 
 /-! ## The derivatives of `E` -/
 
-/-- The coordinates of `E` are smooth off the origin. -/
-theorem contDiffAt_cliffordCoordinates_fundamentalSolution {z : 𝕏} (hz : z ≠ 0) :
-    ContDiffAt ℝ ∞ 𝒢 z := by
-  have h : 𝒢 = fun z => (-((sphereMeasure (n + 1)).real univ)⁻¹) •
-      cliffordCoordinates (cauchyKernel (n + 1)) z := by
-    funext z; simp [cliffordCoordinates_apply, fundamentalSolution]
-  rw [h]
-  exact (cliffordSmoothAt_iff.1 (cliffordSmoothAt_cauchyKernel hz)).const_smul _
+@[deprecated CliffordAnalysis.contDiffAt_fundamentalSolution (since := "2026-12-02")]
+alias contDiffAt_cliffordCoordinates_fundamentalSolution := CliffordAnalysis.contDiffAt_fundamentalSolution
 
-/-- The derivative of the coordinates of `E` is continuous off the origin. -/
-theorem continuousOn_fderiv_cliffordCoordinates_fundamentalSolution :
-    ContinuousOn (fderiv ℝ 𝒢) {0}ᶜ :=
-  ContDiffOn.continuousOn_fderiv_of_isOpen (n := ∞)
-    (fun _ hz => (contDiffAt_cliffordCoordinates_fundamentalSolution hz).contDiffWithinAt)
-    isOpen_compl_singleton (by exact_mod_cast le_top)
+@[deprecated CliffordAnalysis.continuousOn_fderiv_fundamentalSolution (since := "2026-12-02")]
+alias continuousOn_fderiv_cliffordCoordinates_fundamentalSolution := CliffordAnalysis.continuousOn_fderiv_fundamentalSolution
 
 /-- `E` is homogeneous of degree `−n` on `ℝ^{n+1}`: `E(r y) = r^{−n} E(y)` for `r > 0`. -/
 theorem cliffordCoordinates_fundamentalSolution_smul {r : ℝ} (hr : 0 < r) (y : 𝕏) :
@@ -455,13 +448,13 @@ theorem smul_fderiv_cliffordCoordinates_fundamentalSolution_smul {r : ℝ} (hr :
   have hry : r • y ≠ 0 := smul_ne_zero hr.ne' hy
   have h1 : HasFDerivAt (fun y => 𝒢 (r • y))
       ((fderiv ℝ 𝒢 (r • y)).comp (r • ContinuousLinearMap.id ℝ 𝕏)) y :=
-    ((contDiffAt_cliffordCoordinates_fundamentalSolution hry).differentiableAt
+    ((CliffordAnalysis.contDiffAt_fundamentalSolution hry).differentiableAt
       (by simp)).hasFDerivAt.comp y ((hasFDerivAt_id y).const_smul r)
   have h2 : HasFDerivAt (fun y => 𝒢 (r • y)) (r ^ (-(n : ℝ)) • fderiv ℝ 𝒢 y) y := by
     have : (fun y => 𝒢 (r • y)) = fun y => r ^ (-(n : ℝ)) • 𝒢 y :=
       funext (cliffordCoordinates_fundamentalSolution_smul hr)
     rw [this]
-    exact ((contDiffAt_cliffordCoordinates_fundamentalSolution hy).differentiableAt
+    exact ((CliffordAnalysis.contDiffAt_fundamentalSolution hy).differentiableAt
       (by simp)).hasFDerivAt.const_smul (r ^ (-(n : ℝ)))
   rw [← h1.unique h2]
   ext v : 1
@@ -472,7 +465,7 @@ homogeneity. -/
 theorem tendsto_fderiv_cliffordCoordinates_fundamentalSolution_cocompact :
     Tendsto (fderiv ℝ 𝒢) (cocompact 𝕏) (𝓝 0) := by
   obtain ⟨M, hM⟩ := (isCompact_sphere (0 : 𝕏) 1).exists_bound_of_continuousOn
-    (continuousOn_fderiv_cliffordCoordinates_fundamentalSolution.mono fun _ hz =>
+    (CliffordAnalysis.continuousOn_fderiv_fundamentalSolution.mono fun _ hz =>
       ne_of_mem_sphere hz one_ne_zero)
   have hbound : ∀ z : 𝕏, 1 ≤ ‖z‖ → ‖fderiv ℝ 𝒢 z‖ ≤ M * ‖z‖ ^ (-((n : ℝ) + 1)) := by
     intro z hz
@@ -500,7 +493,7 @@ theorem cliffordCoordinates_smoothPartial_fundamentalSolution_sub {b t : 𝕏} (
     cliffordCoordinates (smoothPartial i fun s => fundamentalSolution (n + 1) (b - s)) t =
       -fderiv ℝ 𝒢 (b - t) (standardBasisVector i) := by
   have hbt : b - t ≠ 0 := sub_ne_zero.2 (Ne.symm ht)
-  have hG := ((contDiffAt_cliffordCoordinates_fundamentalSolution hbt).differentiableAt
+  have hG := ((CliffordAnalysis.contDiffAt_fundamentalSolution hbt).differentiableAt
     (by simp)).hasFDerivAt
   have hco : (cliffordCoordinates fun s => fundamentalSolution (n + 1) (b - s)) =
       fun s => 𝒢 (b - s) := by
@@ -576,7 +569,7 @@ theorem exists_forall_norm_fundamentalSolution_taylor_le {Q : Set 𝕏} (hQ : Is
       linarith
   obtain ⟨η, hη, hηA⟩ := Metric.uniformContinuousOn_iff.1
     (hA.uniformContinuousOn_of_continuous
-      (continuousOn_fderiv_cliffordCoordinates_fundamentalSolution.mono hA0)) ε hε
+      (CliffordAnalysis.continuousOn_fderiv_fundamentalSolution.mono hA0)) ε hε
   refine ⟨min η (d / 2), lt_min hη (half_pos hd), fun h hh t ht => ?_⟩
   have hbA : b - t ∈ A := hmem b (mem_ball_self (half_pos hd)) t ht
   have hzA : ∀ z ∈ ball (b - t) (min η (d / 2)), z ∈ A := fun z hz => by
@@ -600,7 +593,7 @@ theorem exists_forall_norm_fundamentalSolution_taylor_le {Q : Set 𝕏} (hQ : Is
     (f := fun z => 𝒢 z - fderiv ℝ 𝒢 (b - t) z)
     (f' := fun z => fderiv ℝ 𝒢 z - fderiv ℝ 𝒢 (b - t))
     (s := ball (b - t) (min η (d / 2))) (C := ε)
-    (fun z hz => (((contDiffAt_cliffordCoordinates_fundamentalSolution
+    (fun z hz => (((CliffordAnalysis.contDiffAt_fundamentalSolution
       (hA0 (hzA z hz))).differentiableAt (by simp)).hasFDerivAt.sub
         (fderiv ℝ 𝒢 (b - t)).hasFDerivAt).hasFDerivWithinAt)
     hnear (convex_ball _ _) (mem_ball_self (lt_min hη (half_pos hd))) hbht
@@ -916,7 +909,7 @@ theorem forall_norm_fundamentalSolution_sub_le_and_eq_fantappiePairing {K Ω : S
   refine ⟨fun Q hQ hKQ => ?_, fun f hf φ hφ a ha =>
     cliffordCoordinates_eq_fantappiePairing_fundamentalSolution hΩ hf hφ ha⟩
   have hc : ContinuousOn (fun p : 𝕏 × 𝕏 => 𝒢 (p.1 - p.2)) (K ×ˢ Q) := fun p hp =>
-    ((contDiffAt_cliffordCoordinates_fundamentalSolution (sub_ne_zero.2
+    ((CliffordAnalysis.contDiffAt_fundamentalSolution (sub_ne_zero.2
       (hKQ.ne_of_mem hp.1 hp.2))).continuousAt.comp (f := fun q : 𝕏 × 𝕏 => q.1 - q.2)
         (continuous_fst.sub continuous_snd).continuousAt).continuousWithinAt
   obtain ⟨M, hM⟩ := (hK.prod hQ).exists_bound_of_continuousOn hc

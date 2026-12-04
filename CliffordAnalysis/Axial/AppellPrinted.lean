@@ -29,6 +29,8 @@ See the reference key in `references.md`.
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -39,14 +41,10 @@ def printedAppellOne (n : ℕ) : CKPolynomial n :=
   (((n : ℝ) + 1) / (2 * n)) • (ckAxialMonomial n 1 0 - ckAxialMonomial n 0 1) +
     (((n : ℝ) - 1) / (2 * n)) • (ckAxialMonomial n 1 0 + ckAxialMonomial n 0 1)
 
-@[deprecated (since := "2026-11-18")] alias ddg23PrintedAppellOne := printedAppellOne
-
 /-- **`Q_1` with the bars exchanged**: `T_0^1 x + T_1^1 x̄`. -/
 def correctedAppellOne (n : ℕ) : CKPolynomial n :=
   (((n : ℝ) + 1) / (2 * n)) • (ckAxialMonomial n 1 0 + ckAxialMonomial n 0 1) +
     (((n : ℝ) - 1) / (2 * n)) • (ckAxialMonomial n 1 0 - ckAxialMonomial n 0 1)
-
-@[deprecated (since := "2026-11-18")] alias ddg23CorrectedAppellOne := correctedAppellOne
 
 /-- `ckAxialSum` over `[0, 2)²` with only `c(1, 0)` and `c(0, 1)` nonzero. -/
 theorem ckAxialSum_two_eq (c : ℕ → ℕ → ℝ) (h00 : c 0 0 = 0) (h11 : c 1 1 = 0) :
@@ -81,8 +79,6 @@ theorem printedAppellOne_eq (hn : n ≠ 0) :
     field_simp; ring
   linear_combination (norm := module) e1 • ckAxialMonomial n 1 0 + e2 • ckAxialMonomial n 0 1
 
-@[deprecated (since := "2026-11-18")] alias ddg23PrintedAppellOne_eq := printedAppellOne_eq
-
 /-- **`Q_1` with the bars exchanged is the library's `Q_1`**: `x₀ + x/n`. -/
 theorem correctedAppellOne_eq (hn : n ≠ 0) :
     correctedAppellOne n = ckAppellPolynomial n 1 := by
@@ -96,8 +92,6 @@ theorem correctedAppellOne_eq (hn : n ≠ 0) :
   have e2 : ((n : ℝ) + 1) / (2 * n) - ((n : ℝ) - 1) / (2 * n) = 1 / (n : ℝ) := by
     field_simp; ring
   linear_combination (norm := module) e1 • ckAxialMonomial n 1 0 + e2 • ckAxialMonomial n 0 1
-
-@[deprecated (since := "2026-11-18")] alias ddg23CorrectedAppellOne_eq := correctedAppellOne_eq
 
 /-- **The printed `Q_1` of [DDG23, (4.8)] is not monogenic**, `n ≥ 1`: it is axial and `x₀` on
 the axis, so if it were monogenic it would be `Q_1 = x₀ + x/n`, whereas it is `x₀ − x/n`. -/
@@ -131,8 +125,5 @@ theorem ckDirac_printedAppellOne_ne_zero (hn : n ≠ 0) :
   have hι := ι_mul_ι_self_of_unit he
   rw [h, zero_mul] at hι
   exact one_ne_zero (neg_eq_zero.1 hι.symm)
-
-@[deprecated (since := "2026-11-18")] alias ckDirac_ddg23PrintedAppellOne_ne_zero :=
-  ckDirac_printedAppellOne_ne_zero
 
 end CliffordAnalysis

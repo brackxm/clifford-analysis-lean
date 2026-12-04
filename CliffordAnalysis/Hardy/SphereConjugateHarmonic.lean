@@ -10,7 +10,6 @@ public import CliffordAnalysis.Hardy.ConjugatePoissonBall
 public import CliffordAnalysis.FunctionTheory.SphericalConjugatePotential
 public import CliffordAnalysis.Spherical.MonogenicEquivariant
 public import ClassicalAnalysis.Operator.HilbertLikeOperator
-public import CliffordAnalysis.Euclidean.BivectorLie
 
 /-!
 # Conjugate harmonicity in the unit ball through Hilbert-like operators
@@ -211,7 +210,7 @@ theorem mem_hardyL2_iff_cauchyTransform_eq_ballPoissonL2 (hn : 3 ≤ n) (h : Cli
         exact sub_eq_self.1 e.symm
     have g0 : g = 0 := eq_zero_of_cauchyTransform_eq_zero hn hg fun x hx0 hx => by
       have e := congrArg (ιₙ x * ·) (hxg x hx)
-      simp only [mul_zero, ← mul_assoc, ι_mul_ι_self_eq_neg_normSq, smul_mul_assoc, one_mul] at e
+      simp only [mul_zero, ← mul_assoc, CliffordAnalysis.ι_mul_ι_self, smul_mul_assoc, one_mul] at e
       have hs : euclideanNormSq x ≠ 0 := by
         exact fun e0 => hx0 (euclideanNormSq_eq_zero_iff.1 e0)
       exact (smul_eq_zero.1 e).resolve_left (neg_ne_zero.2 hs)
@@ -265,7 +264,7 @@ theorem half_poisson_add_half_conjPoisson_kernel (x ξ : EuclideanPoint n) :
         ((1 - euclideanNormSq x) / euclideanNorm (x - ξ) ^ n) +
       (1 / 2 : ℝ) • ((euclideanNorm (x - ξ) ^ n)⁻¹ • (1 - ιₙ x * ιₙ x + (2 : ℝ) • (ιₙ x * ιₙ ξ))) =
       (euclideanNorm (x - ξ) ^ n)⁻¹ • (1 + ιₙ x * ιₙ ξ) := by
-  rw [ι_mul_ι_self_eq_neg_normSq, Algebra.algebraMap_eq_smul_one, div_eq_mul_inv]
+  rw [CliffordAnalysis.ι_mul_ι_self, Algebra.algebraMap_eq_smul_one, div_eq_mul_inv]
   module
 
 /-- **The decomposition of `Q`** [BDKDE05, §2.2]: for `|ξ| = 1`,
@@ -286,7 +285,7 @@ theorem conjPoisson_kernel_eq_add_wedge {ξ : EuclideanPoint n} (hξ : euclidean
   have hxy : ιₙ x * ιₙ ξ = algebraMap ℝ _ (-∑ i, x i * ξ i) + cliffordOuter (ιₙ x) (ιₙ ξ) := by
     rw [cliffordOuter_ι_ι, ← wedgeBivector, ι_mul_ι_eq_wedgeBivector, map_neg, dotProduct]
     abel
-  rw [ι_mul_ι_self_eq_neg_normSq, hxy, Algebra.algebraMap_eq_smul_one]
+  rw [CliffordAnalysis.ι_mul_ι_self, hxy, Algebra.algebraMap_eq_smul_one]
   have hz : euclideanNorm (x - ξ) ^ (n : ℤ) = euclideanNorm (x - ξ) ^ (n - 2 : ℤ) *
       euclideanNorm (x - ξ) ^ 2 := by
     rw [← zpow_natCast _ 2, ← zpow_add₀ hpos.ne']; congr 1; push_cast; ring
@@ -591,10 +590,10 @@ theorem not_ballConjPoisson_printed :
       module
     intro h0
     have := congrArg (· * CliffordAlgebra.ι (euclideanQuadraticForm 3) y) h0
-    simp only [zero_mul, hWe, mul_assoc, ι_mul_ι_self_eq_neg_normSq, hy2, neg_smul, one_smul,
+    simp only [zero_mul, hWe, mul_assoc, CliffordAnalysis.ι_mul_ι_self, hy2, neg_smul, one_smul,
       mul_neg, mul_one, neg_eq_zero] at this
     have h2 := congrArg (· * CliffordAlgebra.ι (euclideanQuadraticForm 3) x) this
-    simp only [zero_mul, ι_mul_ι_self_eq_neg_normSq, hx2] at h2
+    simp only [zero_mul, CliffordAnalysis.ι_mul_ι_self, hx2] at h2
     have h3 := congrArg (fun a => euclideanCliffordCoordinateEquiv 3 a ∅) h2
     simp only [map_zero, Pi.zero_apply, map_smul, Pi.smul_apply, smul_eq_mul] at h3
     rw [← map_one (algebraMap ℝ (EuclideanCliffordAlgebra 3)),
@@ -708,7 +707,7 @@ theorem not_outerSphericalMonogenic_restrict_printed :
   rw [hr, mul_one] at h2
   have h3 := (smul_eq_zero.1 h2).resolve_left two_ne_zero
   have h4 := congrArg (· * CliffordAlgebra.ι (euclideanQuadraticForm 1) ω) h3
-  simp only [zero_mul, ι_mul_ι_self_eq_neg_normSq] at h4
+  simp only [zero_mul, CliffordAnalysis.ι_mul_ι_self] at h4
   have hn : euclideanNormSq ω = 1 := by rw [← sq_euclideanNorm, hω, one_pow]
   rw [hn, neg_smul, one_smul, neg_eq_zero] at h4
   exact one_ne_zero h4

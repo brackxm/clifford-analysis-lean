@@ -16,7 +16,7 @@ kernels `K₁`, `K₂` of `FunctionTheory/CK/CKBochnerMartinelli.lean`.
 
 * **Stokes' theorem** (`ckBMStokes`, [BPbm, Lemma 2.2]): for `f, g, h, k` of class `C¹` near the
   closed ball `M`, `∫_{∂M} (f ν̃_v g + h ν̃_u k) dS = ∫_M ((f D_v) g + f (D_v g) + (h D_u) k + h (D_u k))`:
-  the divergence theorem on balls (`Spherical/BallDivergence.lean`) for the field
+  the divergence theorem on balls (`ClassicalAnalysis/Sphere/BallDivergence.lean`) for the field
   `ν ↦ f ν̃_v g + h ν̃_u k` (`ckBMField`), whose divergence is the integrand
   (`ballDiv_ckBMField`), transported along `ℝ^{2n+2} ≃ ℝ^{n+1} × ℝ^{n+1}` (`ckBMSplitEquiv`, measure
   preserving).
@@ -25,7 +25,8 @@ kernels `K₁`, `K₂` of `FunctionTheory/CK/CKBochnerMartinelli.lean`.
   K₂(q − z)(D_u f))` is `f(z)` in `M̊` and `0` off `M`.  Off `z` the divergence of the field of
   `(f, K₁(· − z), K₂(· − z), f)` is the volume integrand, `D_v K₁ + K₂ D_u = 0` being
   [BPbm, Proposition 2.1] (`ballDiv_ckBMField_kernel`); the divergence theorem on `M` minus a small
-  ball (`integral_ball_sdiff_ball_ballDiv`, through a bump function) leaves the flux over the small
+  ball (`integral_ball_sdiff_ball_ballDiv` of `ClassicalAnalysis/Sphere/BallDivergence.lean`,
+  through a bump function) leaves the flux over the small
   sphere, which is exactly the mean of `f` there (`sphereFlux_ckBMField_kernel`); the volume term
   is integrable, `|K₁|, |K₂| ≤ C|q − z|^{−(2n+1)}` (`integrableOn_ckBMVolume`).
 * **`dk = δ`** (`neg_integral_ckBMKernel_eq`, [BPbm, Proposition 3.3]): the formula on a ball
@@ -39,6 +40,8 @@ noncomputable section
 
 open MeasureTheory Set Filter Topology Metric
 open scoped ContDiff
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -373,77 +376,6 @@ theorem ckBMStokes {Ω : Set (EuclideanPoint (n + 1) × EuclideanPoint (n + 1))}
     rw [← ckBMSplitEquiv_apply, map_add, map_smul, ContinuousLinearEquiv.apply_symm_apply]
     rfl
   simp only [ckBMField_apply, show n + 1 + (n + 1) - 1 = n + 1 + n by omega, hsplit]
-
-/-! ## A ball with a hole -/
-
-section Punctured
-
-variable {N : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
-
-/-- **The divergence theorem on a ball with a hole**: for `F` of class `C¹` off `z₀` near the
-closed ball `B̄(c, R)`, and `B̄(z₀, ε) ⊆ B(c, R)`,
-`∫_{B(c, R) ∖ B(z₀, ε)} div F = R^{N−1} ∫ F(c + Rω) ω dσ − ε^{N−1} ∫ F(z₀ + εω) ω dσ`: the
-ball theorem twice, for `(1 − χ) F`, `χ` a bump equal to `1` near `z₀`. -/
-theorem integral_ball_sdiff_ball_ballDiv (hN : 0 < N)
-    {F : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N) →L[ℝ] V}
-    {U : Set (EuclideanSpace ℝ (Fin N))} (hU : IsOpen U) {z₀ : EuclideanSpace ℝ (Fin N)}
-    (hF : ContDiffOn ℝ 1 F (U \ {z₀})) {c : EuclideanSpace ℝ (Fin N)} {R ε : ℝ} (hR : 0 < R)
-    (hε : 0 < ε) (hball : closedBall c R ⊆ U) (hz : closedBall z₀ ε ⊆ ball c R) :
-    ∫ x in ball c R \ ball z₀ ε, ballDiv F x =
-      sphereFlux (fun y => F (c + y)) R - sphereFlux (fun y => F (z₀ + y)) ε := by
-  let χ : ContDiffBump z₀ := ⟨ε / 4, ε / 2, by positivity, by linarith⟩
-  set G : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N) →L[ℝ] V := fun x => (1 - χ x) • F x
-  have hFG : ∀ x, ε / 2 < dist x z₀ → G =ᶠ[𝓝 x] F := fun x hx => by
-    filter_upwards [isOpen_lt continuous_const (continuous_id.dist continuous_const) |>.mem_nhds hx]
-      with y hy
-    have h0 : χ y = 0 := χ.zero_of_le_dist (show ε / 2 ≤ dist y z₀ from le_of_lt hy)
-    simp only [G, h0, sub_zero, one_smul]
-  have hG : ContDiffOn ℝ 1 G U := by
-    intro x hx
-    by_cases hx0 : x ∈ ball z₀ (ε / 4)
-    · have hev : G =ᶠ[𝓝 x] fun _ => 0 := by
-        filter_upwards [isOpen_ball.mem_nhds hx0] with y hy
-        simp only [G, χ.one_of_mem_closedBall (ball_subset_closedBall hy), sub_self, zero_smul]
-      exact (contDiffAt_const.congr_of_eventuallyEq hev).contDiffWithinAt
-    · have hxz : x ≠ z₀ := fun h => hx0 (h ▸ mem_ball_self (by positivity))
-      have hxU : U \ {z₀} ∈ 𝓝 x := (hU.sdiff isClosed_singleton).mem_nhds ⟨hx, hxz⟩
-      exact ((contDiffAt_const.sub χ.contDiffAt).smul (hF.contDiffAt hxU)).contDiffWithinAt
-  have hzU : closedBall z₀ ε ⊆ U := hz.trans (ball_subset_closedBall.trans hball)
-  have h1 := integral_ball_ballDiv_center hN hU hG c hR hball
-  have h2 := integral_ball_ballDiv_center hN hU hG z₀ hε hzU
-  have hint : IntegrableOn (ballDiv G) (ball c R) :=
-    ((continuousOn_ballDiv hU hG).mono hball).integrableOn_compact (isCompact_closedBall c R)
-      |>.mono_set ball_subset_closedBall
-  have hsub : ball z₀ ε ⊆ ball c R := ball_subset_closedBall.trans hz
-  have heq : ∫ x in ball c R \ ball z₀ ε, ballDiv F x = ∫ x in ball c R \ ball z₀ ε, ballDiv G x := by
-    refine setIntegral_congr_fun (measurableSet_ball.diff measurableSet_ball) fun x hx => ?_
-    have hd : ε / 2 < dist x z₀ := by
-      have := hx.2; rw [mem_ball, not_lt] at this; linarith
-    simp only [ballDiv, (hFG x hd).fderiv_eq]
-  rw [heq, setIntegral_sdiff measurableSet_ball hint hsub, h1, h2]
-  congr 1
-  · refine integral_congr_ae (Eventually.of_forall fun u => ?_)
-    have hd : ε / 2 < dist (c + R • (u : EuclideanSpace ℝ (Fin N))) z₀ := by
-      have hnot : c + R • (u : EuclideanSpace ℝ (Fin N)) ∉ closedBall z₀ ε := fun h => by
-        have := hz h
-        rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg hR.le,
-          norm_coe_unitSphere, mul_one] at this
-        exact lt_irrefl _ this
-      rw [mem_closedBall, not_le] at hnot
-      linarith
-    have h0 : χ (c + R • (u : EuclideanSpace ℝ (Fin N))) = 0 :=
-      χ.zero_of_le_dist (show ε / 2 ≤ _ from hd.le)
-    simp only [G, h0, sub_zero, one_smul]
-  · refine integral_congr_ae (Eventually.of_forall fun u => ?_)
-    have hd : ε / 2 < dist (z₀ + ε • (u : EuclideanSpace ℝ (Fin N))) z₀ := by
-      rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg hε.le,
-        norm_coe_unitSphere, mul_one]
-      linarith
-    have h0 : χ (z₀ + ε • (u : EuclideanSpace ℝ (Fin N))) = 0 :=
-      χ.zero_of_le_dist (show ε / 2 ≤ _ from hd.le)
-    simp only [G, h0, sub_zero, one_smul]
-
-end Punctured
 
 /-! ## The Bochner–Martinelli field -/
 

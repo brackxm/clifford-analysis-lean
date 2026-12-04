@@ -8,7 +8,6 @@ module
 public import CliffordAnalysis.Euclidean.Ideals
 public import Mathlib.Algebra.Quaternion
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
-public import Mathlib.LinearAlgebra.Complex.Module
 
 /-!
 # `Cl_{0,4} ≅ ℍ(2)`

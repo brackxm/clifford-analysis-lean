@@ -21,6 +21,8 @@ open MeasureTheory Set
 
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Comparator.BPbm
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv

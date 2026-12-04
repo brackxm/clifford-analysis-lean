@@ -46,6 +46,8 @@ noncomputable section
 
 open Finset TensorProduct
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {a b : ℕ}

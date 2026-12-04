@@ -272,4 +272,45 @@ theorem iSupIndep_of_iSupIndep_map {R V W ι : Type*} [Semiring R] [AddCommMonoi
   have := Submodule.disjoint_def.1 (h i) _ h1 h2
   exact hg (this.trans (map_zero g).symm)
 
+/-- **Pairwise trivial intersections do not make a sum direct** ([DSS92, II.2.3.4, p. 239], as
+printed): over a field of characteristic `0`, four subspaces indexed by `{0, 1}²` with pairwise
+trivial intersections can carry nonzero vectors with sum `0` — the lines through `(1, s_σ)`,
+`s_σ = σ₀ + 2σ₁`, in `K²`, with the coefficients `(−1)^{σ₀+σ₁}`. -/
+theorem not_forall_eq_zero_of_pairwise_inf_eq_bot (K : Type) [Field K] [CharZero K] :
+    ¬ ∀ (V : Type) [AddCommGroup V] [Module K V] (M : (Fin 2 → Fin 2) → Submodule K V)
+      (v : (Fin 2 → Fin 2) → V), (∀ σ τ, σ ≠ τ → M σ ⊓ M τ = ⊥) → (∀ σ, v σ ∈ M σ) →
+        ∑ σ, v σ = 0 → ∀ σ, v σ = 0 := by
+  intro H
+  set s : (Fin 2 → Fin 2) → K := fun σ => ((σ 0 : ℕ) : K) + 2 * ((σ 1 : ℕ) : K) with hs
+  have hinj : ∀ σ τ, s σ = s τ → σ = τ := by
+    intro σ τ h
+    have h' : ((σ 0 : ℕ) + 2 * (σ 1 : ℕ) : ℕ) = ((τ 0 : ℕ) + 2 * (τ 1 : ℕ) : ℕ) := by
+      exact_mod_cast (show ((σ 0 : ℕ) : K) + 2 * ((σ 1 : ℕ) : K) =
+        ((τ 0 : ℕ) : K) + 2 * ((τ 1 : ℕ) : K) from h)
+    funext i
+    fin_cases i <;> apply Fin.ext <;> simp <;> omega
+  set u : (Fin 2 → Fin 2) → (Fin 2 → K) := fun σ => ![1, s σ]
+  set c : (Fin 2 → Fin 2) → K := fun σ => (-1) ^ ((σ 0 : ℕ) + (σ 1 : ℕ))
+  have hM : ∀ σ τ, σ ≠ τ → K ∙ u σ ⊓ K ∙ u τ = ⊥ := by
+    intro σ τ hστ
+    rw [Submodule.eq_bot_iff]
+    intro x hx
+    obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.1 (Submodule.mem_inf.1 hx).1
+    obtain ⟨b, hb⟩ := Submodule.mem_span_singleton.1 (Submodule.mem_inf.1 hx).2
+    have h0 := congrFun hb 0
+    have h1 := congrFun hb 1
+    simp [u] at h0 h1
+    subst h0
+    have : b = 0 := by
+      by_contra hb0
+      exact hστ (hinj σ τ (mul_left_cancel₀ hb0 h1).symm)
+    simp [this]
+  have := H (Fin 2 → K) (fun σ => K ∙ u σ) (fun σ => c σ • u σ) hM
+    (fun σ => Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)) ?_
+    (fun _ => 0)
+  · simp [c, u] at this
+  · rw [← (piFinTwoEquiv fun _ => Fin 2).symm.sum_comp, Fintype.sum_prod_type]
+    ext i
+    fin_cases i <;> simp [Fin.sum_univ_two, c, u, s]
+
 end ClassicalAnalysis

@@ -27,7 +27,8 @@ the generalized Clifford–Hermite functions:
 * a polynomial radial weight `q(r²)` in the radial–angular series of [BDeSS10b]
   (`hasSum_integral_Ioi_profile_series_eval`), and the radial factor `∑ᵢ qᵢ 2ⁱ (x)ᵢ`
   (`radialFactor`) by which `∫₀^∞ e^{−r²/2} rᴺ q(r²) dr` exceeds `∫₀^∞ e^{−r²/2} rᴺ dr`
-  (`Transform/CylindricalFourierHermite.lean`); for `q = 2ᵖ p! L_p^{c−1}` (`hermiteLaguerre`) it is
+  (`integral_exp_mul_pow_mul_eval_eq`, `SpecialFunctions/CylindricalSpectrumIntegrals.lean`); for
+  `q = 2ᵖ p! L_p^{c−1}` (`hermiteLaguerre`) it is
   `2ᵖ (c)_p ₂F₁(−p, x; c; 2)` (`radialFactor_hermiteLaguerre`), and against a Kummer series it sums
   to `2ᵖ (c)_p ∑ᵤ C(p, u)(−2)ᵘ ₂F₂(c + u, a; c, b; z)` (`hasSum_radialFactor_hermiteLaguerre_mul`);
 * the `cos` integral against the Gegenbauer weight: `∫_{−1}^{1} cos(a√(1 − t²)) (1 − t²)^β dt
@@ -36,7 +37,7 @@ the generalized Clifford–Hermite functions:
 * `(α)_ℓ = Γ(α + ℓ)/Γ(α)` and Legendre's duplication formula in the paper's form.
 
 [GR, p. 427, formula 4] is `integral_rpow_mul_one_sub_sq_rpow_mul_cos` in
-`Transform/CylindricalFourierHermite.lean`, beside the Beta integral it uses.
+`SpecialFunctions/CylindricalSpectrumIntegrals.lean`.
 
 See the reference key in `references.md`.
 -/

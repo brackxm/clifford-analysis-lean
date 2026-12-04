@@ -6,9 +6,11 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Spherical.ZonalCircle
+public import ClassicalAnalysis.SphericalHarmonics.ZonalCircle
 public import CliffordAnalysis.Spherical.Moments
 public import ClassicalAnalysis.Gegenbauer.Completeness
+public import CliffordAnalysis.Spherical.HilbertSum
+public import CliffordAnalysis.Spherical.Spin.Rotation
 
 /-!
 # The Funk–Hecke formula
@@ -16,7 +18,7 @@ public import ClassicalAnalysis.Gegenbauer.Completeness
 For a function `F` of one real variable and a pole `η ∈ S^{n−1}`, the function
 `ω ↦ F(⟨ω, η⟩)` is invariant under the rotations fixing `η`, and so is its projection onto the
 spherical harmonics `H_k` of degree `k`; the invariant elements of `H_k` are the multiples of the
-zonal harmonic `Z_k(·, η)` of `Spherical/Zonal.lean`.  Pairing with `Y ∈ H_k` sees only that
+zonal harmonic `Z_k(·, η)` of `ClassicalAnalysis/SphericalHarmonics/Zonal.lean`.  Pairing with `Y ∈ H_k` sees only that
 projection, hence **the Funk–Hecke formula**
 
   `∫_{S^{n−1}} F(⟨ω, η⟩) Y(ω) dσ(ω) = λ_k(F) Y(η)`,

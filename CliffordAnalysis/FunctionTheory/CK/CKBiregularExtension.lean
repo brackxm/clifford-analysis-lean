@@ -46,6 +46,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -189,11 +191,6 @@ theorem ckPointRightDirac_ckPointDirac_comm
     ckLeftDiracCoord_comp_ckRightDiracCoord]
 
 /-! ## Locality of `D` -/
-
-@[deprecated (since := "2026-11-18")] alias ckPointDirac_congr := ckPointDirac_eq_of_eventuallyEq
-
-@[deprecated (since := "2026-11-18")] alias ckPointRightDirac_congr :=
-  ckPointRightDirac_eq_of_eventuallyEq
 
 /-- `D (g − g') = D g − D g'` at a point where both are differentiable. -/
 theorem ckPointDirac_sub {g g' : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}

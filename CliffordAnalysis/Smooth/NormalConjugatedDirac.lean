@@ -48,6 +48,8 @@ bivector is simple; it fails from `m = 4` on: for `a = e₁e₂ + e₃e₄`,
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 open Filter Topology

@@ -144,12 +144,6 @@ theorem eigenRadialB_identity (μ : ℝ) (k : ℕ) (s : ℝ) :
   unfold besselOrder
   ring
 
-/-- `e^{1/4} − 1 ≤ 1/2`. -/
-theorem exp_quarter_sub_one_le : Real.exp (1 / 4) - 1 ≤ 1 / 2 := by
-  have h := Real.exp_bound_div_one_sub_of_interval' (x := 1 / 4) (by norm_num) (by norm_num)
-  norm_num at h
-  linarith
-
 /-- `|Γ(ν + 1) Λ_ν(t) − 1| ≤ 1/2` for `|t| ≤ ν + 1`. -/
 theorem abs_gamma_mul_normalizedBessel_sub_one_le_half {ν t : ℝ} (hν : -1 < ν)
     (ht : |t| ≤ ν + 1) : |Real.Gamma (ν + 1) * normalizedBessel ν t - 1| ≤ 1 / 2 := by
@@ -292,6 +286,18 @@ theorem cliffordCoordinates_diracEigenMode (μ : ℝ) (k : ℕ) (P : CliffordPol
           cliffordCoordinates (cliffordPolynomialRealize (n + 1) (polynomialPosition P)) x := by
   funext x
   simp [cliffordCoordinates_apply, diracEigenMode, map_sub, map_smul]
+
+theorem polynomialPosition_smul (c : ℝ) (P : CliffordPolynomial (n + 1)) :
+    polynomialPosition (c • P) = c • polynomialPosition P := by
+  simp only [polynomialPosition, map_smul]
+
+/-- The modes are linear in the polynomial. -/
+theorem diracEigenMode_smul (μ : ℝ) (k : ℕ) (c : ℝ) (P : CliffordPolynomial (n + 1))
+    (x : EuclideanPoint (n + 1)) :
+    diracEigenMode μ k (c • P) x = c • diracEigenMode μ k P x := by
+  rw [diracEigenMode, diracEigenMode, polynomialPosition, map_smul, map_smul, map_smul,
+    ← polynomialPosition]
+  simp only [Pi.smul_apply, smul_sub, smul_comm c]
 
 /-- The modes are smooth. -/
 theorem contDiff_diracEigenMode (μ : ℝ) (k : ℕ) (P : CliffordPolynomial (n + 1)) :
@@ -522,9 +528,6 @@ theorem exists_sphereCoeff_eq_mul (hn : 1 ≤ n) {μ : ℝ}
       (fun R hR => sphereCoeff_stokes_monogenic hf hD hP hR)
       (fun R hR => sphereCoeff_stokes_position hf hD hP hR) hR
   · exact hasDerivAt_modeRadial μ k hR.1.ne'
-
-@[deprecated (since := "2026-11-18")] alias euclideanNormSq_smul_unitSphere :=
-  euclideanNormSq_smul_euclideanSpaceEquiv
 
 /-- **The mode on the sphere `|x| = R`**: `u_k(R) P(ω) + v_k(R) ω P(ω)`. -/
 theorem diracEigenMode_smul_apply (μ : ℝ) {k : ℕ} {P : CliffordPolynomial (n + 1)}

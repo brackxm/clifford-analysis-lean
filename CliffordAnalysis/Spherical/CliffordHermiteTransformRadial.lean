@@ -79,27 +79,15 @@ theorem eval_aeval_scalarRadiusSq (h : Polynomial ℝ) (y : EuclideanPoint m) :
   | add p q hp hq => rw [map_add, map_add, hp, hq, Polynomial.eval_add]
   | monomial n a => simp [Polynomial.aeval_monomial]
 
-@[deprecated (since := "2026-11-18")]
-alias eval_aeval_scalarRadiusSquared := eval_aeval_scalarRadiusSq
-
 /-- `|y|^{2t}` is homogeneous of degree `2t`. -/
 theorem isHomogeneous_scalarRadiusSq_pow (t : ℕ) : ((scalarRadiusSq m) ^ t).IsHomogeneous (2 * t) := by
   simpa [mul_comm] using (ClassicalAnalysis.isHomogeneous_polyRadiusSq (𝕜 := ℝ) (n := m)).pow t
-
-@[deprecated (since := "2026-11-18")]
-alias isHomogeneous_scalarRadiusSquared_pow := isHomogeneous_scalarRadiusSq_pow
-
-@[deprecated (since := "2026-11-18")] alias euclideanNormSq_unitSphere_eq_one :=
-  euclideanNormSq_euclideanSpaceEquiv
 
 /-- `∫_{S^{m−1}} |ω|^{2t} dσ = A_m`. -/
 theorem spherePolyIntegral_scalarRadiusSq_pow (t : ℕ) :
     spherePolyIntegral ((scalarRadiusSq m) ^ t) = (sphereMeasure m).real Set.univ := by
   simp only [spherePolyIntegral, map_pow, eval_scalarRadiusSq, euclideanNormSq_euclideanSpaceEquiv,
     one_pow, integral_const, smul_eq_mul, mul_one]
-
-@[deprecated (since := "2026-11-18")]
-alias spherePolyIntegral_scalarRadiusSquared_pow := spherePolyIntegral_scalarRadiusSq_pow
 
 /-- **A radial function against a homogeneous polynomial**:
 `∫ e^{−|y|²/2} φ(|y|) q(y) dy = (∫₀^∞ r^{m−1+d} φ(r) e^{−r²/2} dr) ∫_{S^{m−1}} q dσ`. -/
@@ -305,10 +293,6 @@ theorem gaussianPolynomialLp_scalarRadiusSq_pow_mem_span (t : ℕ) :
         exact W.smul_mem _ (ih i (Finset.mem_range.1 hi))
     have := W.sub_mem hP hrest
     rwa [hsum, add_sub_cancel_right] at this
-
-@[deprecated (since := "2026-11-18")]
-alias gaussianPolynomialLp_scalarRadiusSquared_pow_mem_span :=
-  gaussianPolynomialLp_scalarRadiusSq_pow_mem_span
 
 /-- The radial part of a polynomial lies in the span of the `h_{2i}(|y|²)`. -/
 theorem gaussianPolynomialLp_radialPoly_mem_span (q : MvPolynomial (Fin m) ℝ) :

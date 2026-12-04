@@ -240,8 +240,6 @@ def euclideanPartialMulti (α : Fin m → ℕ) (f : EuclideanSpace ℝ (Fin m) �
     EuclideanSpace ℝ (Fin m) → ℝ :=
   multiIndexIterate euclideanPartial α f
 
-@[deprecated (since := "2026-11-18")] alias euclideanMultiPartial := euclideanPartialMulti
-
 /-- **The partial derivative of a product** `∏ᵢ φᵢ(xᵢ)` in `xⱼ` differentiates the `j`-th
 factor. -/
 theorem euclideanPartial_prod (j : Fin m) (φ : Fin m → ℝ → ℝ) (x : EuclideanSpace ℝ (Fin m)) :
@@ -300,8 +298,6 @@ theorem euclideanPartialMulti_prod (α : Fin m → ℕ) (φ : Fin m → ℝ → 
   unfold euclideanPartialMulti multiIndexIterate
   rw [key _ (List.nodup_finRange m)]
   simp
-
-@[deprecated (since := "2026-11-18")] alias euclideanMultiPartial_prod := euclideanPartialMulti_prod
 
 end Partial
 
@@ -571,9 +567,6 @@ theorem hermiteFilterMulti_eq_euclideanPartialMulti {σ : ℝ} (hσ : 0 < σ) (�
     Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, Finset.prod_const, Finset.card_univ,
     Fintype.card_fin, mul_comm (√π) σ]
   ring
-
-@[deprecated (since := "2026-11-18")]
-alias hermiteFilterMulti_eq_euclideanMultiPartial := hermiteFilterMulti_eq_euclideanPartialMulti
 
 /-- **The Hermite coefficients are a convolution with the filter function** [BDeSS03, §3]:
 `L_α^σ(t) = ∫ L(x) D_α^σ(t − x) dx`. -/

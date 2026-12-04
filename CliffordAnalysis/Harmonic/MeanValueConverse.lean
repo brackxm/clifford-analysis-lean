@@ -34,6 +34,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Metric InnerProductSpace
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

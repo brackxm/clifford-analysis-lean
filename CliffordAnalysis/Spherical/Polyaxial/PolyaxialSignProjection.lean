@@ -40,6 +40,8 @@ noncomputable section
 
 open MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 section Polynomials

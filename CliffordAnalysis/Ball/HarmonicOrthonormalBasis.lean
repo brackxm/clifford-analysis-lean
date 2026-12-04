@@ -66,7 +66,11 @@ noncomputable section
 
 open MvPolynomial MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -324,23 +328,6 @@ theorem existsUnique_polynomialDirac_ofMvPolynomial_eq {k : ℕ} {P : CliffordPo
 
 /-! ### Right multiplication by a constant -/
 
-@[deprecated (since := "2026-11-18")] alias polynomialMulRight := polynomialRightMul
-@[deprecated (since := "2026-11-18")] alias polynomialMulRight_tmul := polynomialRightMul_tmul
-@[deprecated (since := "2026-11-18")] alias polynomialMulRight_one := polynomialRightMul_one
-@[deprecated (since := "2026-11-18")] alias cliffordPolynomialRealize_polynomialMulRight :=
-  cliffordPolynomialRealize_polynomialRightMul
-
-@[deprecated "use `← polynomialRightMul_mul`" (since := "2026-11-18")]
-theorem polynomialMulRight_mul (a b : EuclideanCliffordAlgebra n) (P : CliffordPolynomial n) :
-    polynomialRightMul b (polynomialRightMul a P) = polynomialRightMul (a * b) P :=
-  (polynomialRightMul_mul a b P).symm
-
-@[deprecated "use `← polynomialRightMul_polynomialDirac`" (since := "2026-11-18")]
-theorem polynomialDirac_polynomialMulRight (a : EuclideanCliffordAlgebra n)
-    (P : CliffordPolynomial n) :
-    polynomialDirac (polynomialRightMul a P) = polynomialRightMul a (polynomialDirac P) :=
-  (polynomialRightMul_polynomialDirac a P).symm
-
 /-- A real-linear map of the Clifford algebra commutes with the coordinatewise integral of an
 integrable function. -/
 theorem linearMap_cliffordIntegral (L : EuclideanCliffordAlgebra n →ₗ[ℝ] EuclideanCliffordAlgebra n)
@@ -372,9 +359,6 @@ theorem gegenbauerInner_polynomialRightMul (hn : 0 < n) {α : ℝ} (hα : -1 < �
   rw [cliffordPolynomialRealize_polynomialRightMul, cliffordPolynomialRealize_polynomialRightMul,
     cliffordConj_mul, mul_smul_comm, smul_mul_assoc, mul_assoc, mul_assoc, mul_assoc]
 
-@[deprecated (since := "2026-11-18")] alias gegenbauerInner_polynomialMulRight :=
-  gegenbauerInner_polynomialRightMul
-
 /-- **The real part of the ball pairing is invariant under right multiplication by a unit
 vector**: `[(P a, Q a)_B]₀ = [(P, Q)_B]₀` when `a ā = 1` ([Del07, Remark 7, p. 1060]:
 `Re(v̄ w) = Re(e₀ v̄ w ē₀)`). -/
@@ -386,9 +370,6 @@ theorem cliffordScalarCoord_gegenbauerInner_polynomialRightMul (hn : 0 < n) {α 
       cliffordScalarCoord n (gegenbauerInner α P Q) := by
   rw [gegenbauerInner_polynomialRightMul hn hα, mul_assoc, cliffordScalarCoord_mul_comm,
     mul_assoc, ha, mul_one]
-
-@[deprecated (since := "2026-11-18")] alias cliffordScalarCoord_gegenbauerInner_polynomialMulRight :=
-  cliffordScalarCoord_gegenbauerInner_polynomialRightMul
 
 /-! ### Paravector-valued polynomials in `ℝ^{m+1}` -/
 
@@ -473,9 +454,6 @@ theorem polynomialRightMul_cliffordVectorField (F : Fin (m + 1) → MvPolynomial
   refine Finset.sum_congr rfl fun j _ => ?_
   simp only [CliffordPolynomial.tmul, TensorProduct.neg_tmul, TensorProduct.tmul_neg]
 
-@[deprecated (since := "2026-11-18")] alias polynomialMulRight_cliffordVectorField :=
-  polynomialRightMul_cliffordVectorField
-
 /-- `(f₀ + ē₀ ∑ⱼ eⱼ fⱼ) e₀ = e₀ f₀ + ∑ⱼ eⱼ (−fⱼ)`. -/
 theorem polynomialRightMul_cliffordParavectorField
     (f : Fin (m + 1) → MvPolynomial (Fin (m + 1)) ℝ) :
@@ -487,9 +465,6 @@ theorem polynomialRightMul_cliffordParavectorField
   congr 1
   refine Finset.sum_congr rfl fun j _ => ?_
   simp only [CliffordPolynomial.tmul, TensorProduct.neg_tmul, TensorProduct.tmul_neg]
-
-@[deprecated (since := "2026-11-18")] alias polynomialMulRight_cliffordParavectorField :=
-  polynomialRightMul_cliffordParavectorField
 
 theorem isHomogeneous_cons_neg {k : ℕ} {F : Fin (m + 1) → MvPolynomial (Fin (m + 1)) ℝ}
     (hF : ∀ v, (F v).IsHomogeneous k) (v : Fin (m + 1)) :
@@ -508,9 +483,6 @@ theorem polynomialRightMul_mem_euclideanParavectorMonogenicSubmodule {k : ℕ}
     (polynomialRightMul_cliffordVectorField F).symm⟩, ?_⟩
   rw [← polynomialRightMul_polynomialDirac, hD, map_zero]
 
-@[deprecated (since := "2026-11-18")] alias polynomialMulRight_mem_euclideanParavectorMonogenicSubmodule :=
-  polynomialRightMul_mem_euclideanParavectorMonogenicSubmodule
-
 theorem polynomialRightMul_mem_vectorMonogenicSubmodule {k : ℕ}
     {P : CliffordPolynomial (m + 1)} (hP : P ∈ euclideanParavectorMonogenicSubmodule m k) :
     polynomialRightMul (euclideanCliffordGenerator 0) P ∈ vectorMonogenicSubmodule (m + 1) k := by
@@ -518,9 +490,6 @@ theorem polynomialRightMul_mem_vectorMonogenicSubmodule {k : ℕ}
   refine mem_vectorMonogenicSubmodule.mpr ⟨⟨_, isHomogeneous_cons_neg hf,
     (polynomialRightMul_cliffordParavectorField f).symm⟩, ?_⟩
   rw [← polynomialRightMul_polynomialDirac, hD, map_zero]
-
-@[deprecated (since := "2026-11-18")] alias polynomialMulRight_mem_vectorMonogenicSubmodule :=
-  polynomialRightMul_mem_vectorMonogenicSubmodule
 
 /-- **[Del07, p. 1050] in the `ℝⁿ` model: `P ↦ P ē₀` is a linear isomorphism from the
 vector-valued onto the paravector-valued homogeneous monogenic polynomials of degree `k`**, with

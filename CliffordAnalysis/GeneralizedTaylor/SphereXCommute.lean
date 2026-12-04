@@ -58,7 +58,11 @@ noncomputable section
 
 open Filter Topology Metric MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {a b : ℕ}
 
@@ -181,9 +185,6 @@ theorem coordPairing_cliffordCoordMulLeft_generator (j : Fin (a + b))
     cliffordConj_mul, cliffordConj_generator, ← map_neg]
   congr 1
   noncomm_ring
-
-@[deprecated (since := "2026-11-18")] alias coordPairing_coordMulLeft_generator :=
-  coordPairing_cliffordCoordMulLeft_generator
 
 /-- `|x|² e_l = x_l x + ∑ᵢ xᵢ L_{il}(x)`, `L_{il}(x) = xᵢ e_l − x_l eᵢ`. -/
 theorem norm_sq_smul_single_eq (x : EuclideanSpace ℝ (Fin a)) (l : Fin a) :

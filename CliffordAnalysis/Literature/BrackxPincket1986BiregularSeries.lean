@@ -62,6 +62,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.BP86
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv

@@ -59,9 +59,9 @@ public import CliffordAnalysis.Polynomial.HomogeneousDirac
 public import CliffordAnalysis.Polynomial.Monogenic
 public import CliffordAnalysis.Polynomial.Position
 public import CliffordAnalysis.Polynomial.PositionDirac
-public import CliffordAnalysis.Scalar.Fischer
-public import CliffordAnalysis.Scalar.FischerInner
-public import CliffordAnalysis.Scalar.FischerOperator
+public import ClassicalAnalysis.PolynomialFischer.Fischer
+public import ClassicalAnalysis.PolynomialFischer.FischerInner
+public import ClassicalAnalysis.PolynomialFischer.FischerOperator
 public import CliffordAnalysis.Smooth.Basic
 public import CliffordAnalysis.Smooth.BasisIndependence
 public import CliffordAnalysis.Smooth.CauchyKernel
@@ -69,7 +69,7 @@ public import CliffordAnalysis.Smooth.Derivative
 public import CliffordAnalysis.Smooth.Dirac
 public import CliffordAnalysis.Smooth.Euler
 public import CliffordAnalysis.Smooth.FDeriv
-public import CliffordAnalysis.Smooth.GaussianDensity
+public import ClassicalAnalysis.Gaussian.GaussianDensity
 public import CliffordAnalysis.Smooth.HermiteOrthogonality
 public import CliffordAnalysis.Smooth.Inversion
 public import CliffordAnalysis.Smooth.Laplacian
@@ -84,11 +84,11 @@ public import CliffordAnalysis.Spherical.MeanValue
 public import CliffordAnalysis.Spherical.OmegaMultiplication
 public import CliffordAnalysis.Spherical.OuterMonogenic
 public import CliffordAnalysis.Spherical.Poisson
-public import CliffordAnalysis.Spherical.Polar
+public import ClassicalAnalysis.Sphere.Polar
 public import CliffordAnalysis.Spherical.Restriction
 public import CliffordAnalysis.Spherical.Spin.Rotation
 public import CliffordAnalysis.Spherical.SphereIntegral
-public import CliffordAnalysis.Spherical.Zonal
+public import ClassicalAnalysis.SphericalHarmonics.Zonal
 
 public import Comparator.Challenge.Brackx1976KMonogenic
 public import Comparator.Challenge.Brackx1976NonKMonogenicPoints
@@ -120,6 +120,7 @@ public import Comparator.Challenge.BrackxDeSchepper2009HilbertTransformSphere
 public import Comparator.Challenge.BrackxEtAl2017RadialDerivativeDelta
 public import Comparator.Challenge.BrackxEtAl1982CliffordAnalysis
 public import Comparator.Challenge.DelangheEtAl1992SpinorValuedFunctions
+public import Comparator.Challenge.Brackx2018DistributionsSphericalCoordinates
 public import Comparator.Challenge.Brackx2019RadialAngularDerivatives
 public import Comparator.Challenge.DeMartinoEtAl2023FueterSceQian
 public import Comparator.Challenge.BrackxEtAl2006DistributionsOverview
@@ -140,6 +141,24 @@ public import Comparator.Challenge.BrackxEtAl1989HarmonicMonogenicDecomposition
 public import Comparator.Challenge.BrackxEtAl2010FischerDecompositions
 public import Comparator.Challenge.BrackxEtAl2010CliffordFourierKernel
 public import Comparator.Challenge.BrackxEtAl2009FourierBesselTransform
+public import Comparator.Challenge.BrackxSommen2000CliffordHermiteWavelets
+public import Comparator.Challenge.BrackxSommen2001ContinuousWaveletTransform
+public import Comparator.Challenge.BrackxSommen2001GeneralizedCliffordHermiteTransform
+public import Comparator.Challenge.BrackxSommenContinuousCliffordHermiteTransform
+public import Comparator.Challenge.BrackxSommen2002CliffordBesselWavelets
+public import Comparator.Challenge.BrackxSommen2002BenchmarkingCliffordWavelets
+public import Comparator.Challenge.BrackxEtAl2004CliffordLaguerreTransform
+public import Comparator.Challenge.BrackxEtAl2004CliffordGegenbauerTransform
+public import Comparator.Challenge.BrackxEtAl2006CliffordJacobiTransform
+public import Comparator.Challenge.BrackxEtAl2008TwoIndexCliffordHermite
+public import Comparator.Challenge.BrackxEtAl2003BiaxialCliffordHermite
+public import Comparator.Challenge.BrackxEtAl2006CliffordGaborFilters
+public import Comparator.Challenge.BrackxEtAl2007MehlerFormula
+public import Comparator.Challenge.BrackxEtAl2006MetricDependentClifford
+public import Comparator.Challenge.BrackxEtAl2004NewMultivariablePolynomials
+public import Comparator.Challenge.BrackxEtAl2013HistoryFourierWavelets
+public import Comparator.Challenge.BrackxEtAl2009FourierTransformCliffordAnalysis
+public import Comparator.Challenge.BrackxEtAl2003ContinuousWaveletTransform
 public import Comparator.Challenge.BrackxEtAl2010CylindricalFourier
 public import Comparator.Challenge.BrackxEtAl2008CylindricalFourierSpectrum
 public import Comparator.Challenge.BrackxEtAl2012GoursatDecomposition
@@ -208,7 +227,11 @@ meaning of mathlib's scoped `∞`, since `⊤ : WithTop ℕ∞` would be analyti
 
 public section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Comparator
+
+open ClassicalAnalysis
 
 theorem dirac_sq.{u_1, u_2, u_3}
     {M : Type u_1}

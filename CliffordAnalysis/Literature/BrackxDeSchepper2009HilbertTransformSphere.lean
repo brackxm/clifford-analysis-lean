@@ -80,6 +80,8 @@ noncomputable section
 
 open Filter Topology
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.BDeS09
 
 variable {m : ℕ}

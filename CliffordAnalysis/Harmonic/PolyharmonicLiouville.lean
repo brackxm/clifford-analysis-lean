@@ -41,6 +41,8 @@ noncomputable section
 open MeasureTheory Filter Topology Metric Set
 open scoped fwdDiff ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {N : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

@@ -7,6 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.Basic
+public import ClassicalAnalysis.Calculus.PolynomialRealization
 
 /-!
 # Coordinate derivatives of Clifford-valued polynomials
@@ -19,6 +20,8 @@ packages this directly as a Clifford-linear endomorphism.
 @[expose] public section
 
 noncomputable section
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -42,21 +45,6 @@ theorem polynomialPartialDerivative_tmul
     polynomialPartialDerivative i (CliffordPolynomial.tmul a p) =
       CliffordPolynomial.tmul a (MvPolynomial.pderiv i p) := by
   rfl
-
-/-- Formal partial derivatives of scalar multivariate polynomials commute, over any set of
-variables.  Stated for an arbitrary `σ` because the CK layer needs it on `Option (Fin n)`
-(`ckPartialDerivative_comm_apply`); mathlib has no such lemma. -/
-theorem mvPolynomial_pderiv_comm
-    {σ : Type*} (i j : σ) (p : MvPolynomial σ ℝ) :
-    MvPolynomial.pderiv i (MvPolynomial.pderiv j p) =
-      MvPolynomial.pderiv j (MvPolynomial.pderiv i p) := by
-  classical
-  by_cases hij : i = j
-  · subst j
-    rfl
-  ext m
-  simp [MvPolynomial.coeff_pderiv, hij, Ne.symm hij,
-    add_comm, add_left_comm, mul_comm, mul_left_comm]
 
 /-- The Clifford-linear coordinate derivatives commute as linear maps. -/
 theorem polynomialPartialDerivative_comm

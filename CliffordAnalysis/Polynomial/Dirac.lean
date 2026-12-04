@@ -22,6 +22,8 @@ noncomputable section
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- The Euclidean Dirac operator on Clifford-valued polynomials. -/

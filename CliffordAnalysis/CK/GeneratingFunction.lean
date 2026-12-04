@@ -7,7 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CK.FueterClassical
-public import Mathlib.Data.Nat.Choose.Multinomial
+public import ClassicalAnalysis.PolynomialFischer.PlaneWaveSpan
 
 /-!
 # The generating function of the Fueter polynomials
@@ -31,6 +31,10 @@ identity reduces to the multinomial theorem for the **commutative** boundary pol
 expansion of `(∑ tᵢ zᵢ)^d` into words — the route the docstring of `CK/Symmetrized.lean` once
 sketched — is never needed.  The multinomial coefficient is `Nat.multinomial Finset.univ k`
 for `k : Fin n → ℕ` with `∑ k = d`, i.e. `d!/∏ kᵢ!`.
+
+The multinomial theorem for `⟨t,x⟩^d` itself (`sum_smul_X_pow_eq_sum_monomial`) is
+`ClassicalAnalysis/PolynomialFischer/PlaneWaveSpan.lean`, split from this file on 2026-12-02
+(decision D26).
 -/
 
 @[expose] public section
@@ -38,6 +42,8 @@ for `k : Fin n → ℕ` with `∑ k = d`, i.e. `d!/∏ kᵢ!`.
 open scoped BigOperators
 
 noncomputable section
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -51,30 +57,6 @@ theorem sum_smul_coordinate_pow_eq_ofMvPolynomial {n : ℕ} (t : Fin n → ℝ) 
       CliffordPolynomial.tmul, TensorProduct.tmul_sum, TensorProduct.tmul_smul]
   rw [h1, CliffordPolynomial.ofMvPolynomial, CliffordPolynomial.ofMvPolynomial,
     CliffordPolynomial.tmul, CliffordPolynomial.tmul, Algebra.TensorProduct.tmul_pow, one_pow]
-
-/-- A product of powers of the variables is a monomial. -/
-theorem prod_X_pow_eq_monomial_equivFunOnFinite {n : ℕ} (k : Fin n → ℕ) :
-    (∏ i, MvPolynomial.X i ^ k i : MvPolynomial (Fin n) ℝ) =
-      MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm k) 1 := by
-  rw [MvPolynomial.monomial_eq, map_one, one_mul,
-    Finsupp.prod_fintype _ _ (fun i => pow_zero _)]
-  simp
-
-/-- **The multinomial theorem on the boundary**: `⟨t,x⟩^d = ∑_{|k|=d} (d!/k!) t^k x^k`. -/
-theorem sum_smul_X_pow_eq_sum_monomial {n : ℕ} (t : Fin n → ℝ) (d : ℕ) :
-    (∑ i, t i • MvPolynomial.X i : MvPolynomial (Fin n) ℝ) ^ d =
-      ∑ k ∈ Finset.piAntidiag Finset.univ d,
-        ((Nat.multinomial Finset.univ k : ℝ) * ∏ i, t i ^ k i) •
-          MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm k) 1 := by
-  rw [Finset.sum_pow_eq_sum_piAntidiag]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  have hprod : (∏ i, (t i • MvPolynomial.X i : MvPolynomial (Fin n) ℝ) ^ k i) =
-      MvPolynomial.C (∏ i, t i ^ k i) *
-        MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm k) 1 := by
-    rw [← prod_X_pow_eq_monomial_equivFunOnFinite, map_prod, ← Finset.prod_mul_distrib]
-    refine Finset.prod_congr rfl fun i _ => ?_
-    rw [MvPolynomial.smul_eq_C_mul, mul_pow, map_pow]
-  rw [hprod, ← MvPolynomial.C_eq_natCast, ← mul_assoc, ← map_mul, ← MvPolynomial.smul_eq_C_mul]
 
 /-- **The generating function of the Fueter polynomials**:
 `(⟨t,x⟩ - x₀e_t)^d = ∑_{|k| = d} (d!/k!) t^k V_k`, for every real direction `t` and every

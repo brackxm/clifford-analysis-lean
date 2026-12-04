@@ -131,6 +131,11 @@ theorem iteratedFDeriv_comp_perm_of_contDiff {g : E → F} (hg : ContDiff ℝ �
     · intro a b _ _ ha hb v
       rw [Perm.coe_mul, ← comp_assoc, hb, ha]
 
+/-- `y ↦ Dφ(y)(e)` is `C^∞` with `φ`. -/
+theorem contDiff_fderiv_apply_const {φ : E → F} (hφ : ContDiff ℝ ∞ φ) (e : E) :
+    ContDiff ℝ ∞ fun y => fderiv ℝ φ y e :=
+  (hφ.fderiv_right (m := ∞) (by simp)).clm_apply contDiff_const
+
 /-- **A directional derivative inside `D^n`**: `D^n(y ↦ Dψ(y)(w))(x)(v) = D^{n+1}ψ(x)(w, v)`, for
 `ψ` of class `C^∞`; the derivative taken first lands in the first slot by the symmetry. -/
 theorem iteratedFDeriv_fderiv_apply_const {ψ : E → F} (hψ : ContDiff ℝ ∞ ψ) (n : ℕ) (x w : E)

@@ -29,6 +29,8 @@ noncomputable section
 open Complex Filter Topology Set
 open scoped Nat
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

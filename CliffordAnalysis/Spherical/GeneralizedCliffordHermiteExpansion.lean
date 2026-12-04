@@ -8,7 +8,7 @@ module
 public import CliffordAnalysis.Spherical.GeneralizedCliffordHermiteTransform
 public import CliffordAnalysis.Spherical.CliffordHermiteTransformExpansion
 public import CliffordAnalysis.Polynomial.BasisConstruction
-public import CliffordAnalysis.Spherical.BallDivergence
+public import ClassicalAnalysis.Sphere.BallDivergence
 public import Mathlib.Analysis.Real.Pi.Irrational
 
 /-!
@@ -33,7 +33,7 @@ by `1` and `e₁e₂`; the rotation by `t = 1` gives `e^{il} ≠ 1` for `l ≥ 1
 * `planeVarPolynomial`, `planeVarPolynomial_pow_mem` — `zˡ ∈ M⁺(m; l)` (the two-dimensional
   `polynomialMonogenic_planeVariable_pow_mul` of `Polynomial/BasisConstruction.lean`, in `ℝᵐ`);
 * `coordPlaneRotation`, `measurePreserving_coordPlaneRotation` — the rotations of a coordinate
-  plane of `ℝᵐ` (`planeRotationIsometry` of `Spherical/BallDivergence.lean`) preserve Lebesgue measure;
+  plane of `ℝᵐ` (`planeRotationIsometry` of `ClassicalAnalysis/Sphere/BallDivergence.lean`) preserve Lebesgue measure;
 * `integral_mul_coordPlaneComplex_pow_eq_zero` — rotation averaging:
   `∫ G Re wˡ = ∫ G Im wˡ = 0` for `G` invariant under a rotation by `t` with `e^{ilt} ≠ 1`;
 * `genCliffordHermiteCoeff_planeVarWitness_eq_zero` — `L_{j,l}^σ(0) = 0` for
@@ -162,22 +162,8 @@ theorem planeVarPolynomial_pow_mem {i₀ i₁ : Fin m} (l : ℕ) :
 
 /-! ## Realizing `zˡ` -/
 
-/-- Realization is multiplicative. -/
-theorem cliffordPolynomialRealize_mul_eq_mul (F G : CliffordPolynomial m) (x : EuclideanPoint m) :
-    cliffordPolynomialRealize m (F * G) x =
-      cliffordPolynomialRealize m F x * cliffordPolynomialRealize m G x := by
-  induction F using TensorProduct.inductionOn with
-  | tmul a p =>
-      induction G using TensorProduct.inductionOn with
-      | tmul c q =>
-          simp only [Algebra.TensorProduct.tmul_mul_tmul]
-          change cliffordPolynomialRealize m (CliffordPolynomial.tmul _ _) x =
-            cliffordPolynomialRealize m (CliffordPolynomial.tmul _ _) x *
-              cliffordPolynomialRealize m (CliffordPolynomial.tmul _ _) x
-          rw [cliffordPolynomialRealize_tmul, cliffordPolynomialRealize_tmul,
-            cliffordPolynomialRealize_tmul, MvPolynomial.eval_mul, smul_mul_smul_comm, mul_smul]
-      | add G₁ G₂ h₁ h₂ => simp only [mul_add, map_add, Pi.add_apply, h₁, h₂]
-  | add F₁ F₂ h₁ h₂ => simp only [add_mul, map_add, Pi.add_apply, h₁, h₂]
+@[deprecated CliffordAnalysis.cliffordPolynomialRealize_mul (since := "2026-12-02")]
+alias cliffordPolynomialRealize_mul_eq_mul := CliffordAnalysis.cliffordPolynomialRealize_mul
 
 /-- `z(x) = x_{i₁} + x_{i₀} e_{i₀} e_{i₁}`. -/
 theorem cliffordPolynomialRealize_planeVarPolynomial (i₀ i₁ : Fin m) (x : EuclideanPoint m) :
@@ -196,7 +182,7 @@ theorem cliffordPolynomialRealize_planeVarPolynomial_pow_coordReflection {i₀ i
       cliffordPolynomialRealize m (CliffordPolynomial.tmul 1 1) _
     simp [cliffordPolynomialRealize_tmul]
   | succ l ih =>
-    rw [pow_succ, cliffordPolynomialRealize_mul_eq_mul, cliffordPolynomialRealize_mul_eq_mul, ih,
+    rw [pow_succ, CliffordAnalysis.cliffordPolynomialRealize_mul, CliffordAnalysis.cliffordPolynomialRealize_mul, ih,
       cliffordPolynomialRealize_planeVarPolynomial, cliffordPolynomialRealize_planeVarPolynomial,
       coordReflection_apply, coordReflection_apply, ite_eq_right (Ne.symm h0), ite_eq_right (Ne.symm h1)]
 
@@ -212,7 +198,7 @@ theorem planeVarPolynomial_pow_ne_zero {i₀ i₁ : Fin m} (h01 : i₀ ≠ i₁)
       change cliffordPolynomialRealize m (CliffordPolynomial.tmul 1 1) _ = 1
       rw [cliffordPolynomialRealize_tmul, map_one, one_smul]
     | succ l ih =>
-      rw [pow_succ, cliffordPolynomialRealize_mul_eq_mul, ih, one_mul,
+      rw [pow_succ, CliffordAnalysis.cliffordPolynomialRealize_mul, ih, one_mul,
         cliffordPolynomialRealize_planeVarPolynomial]
       simp [h01]
   have := hx l
@@ -266,7 +252,6 @@ theorem cexp_ofReal_one_mul_I_pow_ne_one {l : ℕ} (hl : l ≠ 0) : Complex.exp 
   push_cast
   field_simp
   linarith
-
 
 /-- Substituting `c xᵢ` for `xᵢ`: `q(c x)` as a polynomial in `x`. -/
 theorem eval_aeval_C_mul_X (c : ℝ) (q : MvPolynomial (Fin m) ℝ) (x : EuclideanPoint m) :
@@ -391,7 +376,7 @@ theorem cliffordPolynomialRealize_planeVarPolynomial_pow {i₀ i₁ : Fin m} (h0
     change cliffordPolynomialRealize m (CliffordPolynomial.tmul 1 1) _ = _
     simp [cliffordPolynomialRealize_tmul]
   | succ l ih =>
-    rw [pow_succ, cliffordPolynomialRealize_mul_eq_mul, ih, cliffordPolynomialRealize_planeVarPolynomial,
+    rw [pow_succ, CliffordAnalysis.cliffordPolynomialRealize_mul, ih, cliffordPolynomialRealize_planeVarPolynomial,
       pow_succ, Complex.mul_re, Complex.mul_im]
     simp only [add_mul, mul_add, smul_mul_smul_comm, one_mul, mul_one, planeVar_bivector_sq h01,
       coordPlaneComplex]

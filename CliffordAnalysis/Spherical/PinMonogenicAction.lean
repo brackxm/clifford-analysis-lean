@@ -208,7 +208,7 @@ theorem pinActionLinear_mem_homogeneousMonogenicSubmodule (s : pinGroup (euclide
     pinActionLinear s f ∈ homogeneousMonogenicSubmodule n k := by
   rw [mem_homogeneousMonogenicSubmodule] at hf ⊢
   refine ⟨(homogeneousCliffordSubmodule n k).smul_mem _
-    (cliffordLinearSubst_mem_homogeneousCliffordSubmodule _ hf.1), ?_⟩
+    (CliffordAnalysis.cliffordLinearSubst_mem_homogeneous _ hf.1), ?_⟩
   unfold PolynomialMonogenic at hf ⊢
   rw [pinActionLinear_polynomialDirac, hf.2, map_zero]
 

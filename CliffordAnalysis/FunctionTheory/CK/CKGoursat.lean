@@ -11,6 +11,7 @@ public import CliffordAnalysis.Hardy.BoundaryValuePrimitives
 public import CliffordAnalysis.Polynomial.CliffordHStar
 public import CliffordAnalysis.Ball.HarmonicOrthonormal
 public import CliffordAnalysis.Smooth.NormalConjugatedDirac
+public import CliffordAnalysis.Spherical.CliffordHermiteTransformFourier
 
 /-!
 # The Goursat decomposition of polyharmonic functions
@@ -187,19 +188,15 @@ theorem cliffordConj_ckParavectorConj (p : ℝ × EuclideanPoint m) :
     cliffordConj (ckParavectorConj p) = ckParavector p := by
   simp [ckParavectorConj, ckParavector, map_sub, cliffordConj_algebraMap, sub_neg_eq_add]
 
-/-- Conjugation commutes with powers. -/
-theorem cliffordConj_pow_eq_pow (a : EuclideanCliffordAlgebra m) (j : ℕ) :
-    cliffordConj (a ^ j) = cliffordConj a ^ j := by
-  induction j with
-  | zero => simp
-  | succ j ih => rw [pow_succ, cliffordConj_mul, ih, ← pow_succ']
+@[deprecated CliffordAnalysis.cliffordConj_pow (since := "2026-12-02")]
+alias cliffordConj_pow_eq_pow := CliffordAnalysis.cliffordConj_pow
 
 /-- **`Scal[zʲX̄] = Scal[z̄ʲX]`**: conjugation and the trace property of the scalar part. -/
 theorem cliffordScalarCoord_ckParavector_pow_mul_cliffordConj (p : ℝ × EuclideanPoint m) (j : ℕ)
     (X : EuclideanCliffordAlgebra m) :
     cliffordScalarCoord m (ckParavector p ^ j * cliffordConj X) =
       cliffordScalarCoord m (ckParavectorConj p ^ j * X) := by
-  rw [← cliffordScalarCoord_cliffordConj (ckParavectorConj p ^ j * X), cliffordConj_mul, cliffordConj_pow_eq_pow,
+  rw [← cliffordScalarCoord_cliffordConj (ckParavectorConj p ^ j * X), cliffordConj_mul, CliffordAnalysis.cliffordConj_pow,
     cliffordConj_ckParavectorConj, cliffordScalarCoord_mul_comm]
 
 /-- `ρ²` read in `ℝ × ℝᵐ`. -/

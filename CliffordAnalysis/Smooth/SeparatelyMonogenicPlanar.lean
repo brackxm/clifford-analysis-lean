@@ -78,6 +78,8 @@ noncomputable section
 
 open TensorProduct
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 section Algebra

@@ -10,7 +10,6 @@ public import ClassicalAnalysis.Gegenbauer.Basic
 public import CliffordAnalysis.CK.PositionPowerExtension
 public import CliffordAnalysis.Polynomial.CliffordHermite
 public import CliffordAnalysis.CK.ConjugateDirac
-public import CliffordAnalysis.Scalar.Fischer
 
 /-!
 # The CK extension of `x^s P_k` through Gegenbauer polynomials
@@ -198,8 +197,6 @@ theorem gegenbauerNorm_succ {μ : ℝ} (hμ : 0 < μ) (s : ℕ) :
     ring
 
 /-! ### Boundary values -/
-
-@[deprecated (since := "2026-11-18")] alias spatialRadiusSq := scalarRadiusSq
 
 /-- `G_s^μ` at `x₀ = 0`, term by term. -/
 theorem ckBoundaryScalarEval_ckGegenbauer (μ : ℝ) (s : ℕ) :
@@ -466,28 +463,5 @@ The explicit sum `gegenbauer` was the Gegenbauer polynomial `gegenbauerPolynomia
 (`gegenbauerPolynomial_eq_sum_gegenbauerCoeff`); its coefficient `gegenbauerCoeff` and the
 coefficient identities moved to `ClassicalAnalysis/Gegenbauer/Basic.lean` (protected aliases, so
 that bare names inside `CliffordAnalysis` reach the new constants). -/
-
-@[deprecated (since := "2026-11-18")]
-protected alias gegenbauerCoeff := ClassicalAnalysis.gegenbauerCoeff
-@[deprecated (since := "2026-11-18")]
-protected alias gegenbauerCoeff_of_lt := ClassicalAnalysis.gegenbauerCoeff_of_lt
-@[deprecated (since := "2026-11-18")]
-protected alias gegenbauerCoeff_succ := ClassicalAnalysis.gegenbauerCoeff_succ
-@[deprecated (since := "2026-11-18")] alias gegenbauer := gegenbauerPolynomial
-@[deprecated (since := "2026-11-18")] alias gegenbauer_zero := gegenbauerPolynomial_zero
-@[deprecated (since := "2026-11-18")] alias gegenbauer_one := gegenbauerPolynomial_one
-@[deprecated (since := "2026-11-18")]
-alias gegenbauer_eval_zero_even := gegenbauerPolynomial_eval_zero_even
-@[deprecated (since := "2026-11-18")]
-alias eval_ckGegenbauer_eq_gegenbauerPolynomial := eval_ckGegenbauer
-@[deprecated (since := "2026-11-18")]
-alias derivative_gegenbauer_succ := derivative_gegenbauerPolynomial
-
-/-- The explicit sum of the former `gegenbauer μ s` is `gegenbauerPolynomial μ s`. -/
-@[deprecated "use `gegenbauerPolynomial_eq_sum_gegenbauerCoeff`" (since := "2026-11-18")]
-theorem gegenbauer_eq_gegenbauerPolynomial (μ : ℝ) (s : ℕ) :
-    ∑ l ∈ range (s + 1), Polynomial.C (ClassicalAnalysis.gegenbauerCoeff μ s l) *
-        Polynomial.X ^ (s - 2 * l) = gegenbauerPolynomial μ s :=
-  (gegenbauerPolynomial_eq_sum_gegenbauerCoeff μ s).symm
 
 end CliffordAnalysis

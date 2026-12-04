@@ -43,6 +43,8 @@ noncomputable section
 
 open MvPolynomial
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {a b : ℕ}

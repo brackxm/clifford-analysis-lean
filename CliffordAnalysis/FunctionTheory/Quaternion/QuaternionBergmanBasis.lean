@@ -110,7 +110,6 @@ theorem isQuaternionBergman_quaternionLinePower (hk : 0 < k)
   · rw [hD j hj0]
     simp
 
-
 namespace QuaternionBergmanSpace
 
 variable {hΩ : IsOpen Ω} [Fact (0 < k)]
@@ -254,9 +253,6 @@ theorem IsQOrthonormal.countable {S : Set (QuaternionBergmanSpace k hΩ)} (hS : 
     rw [@norm_sub_sq_real, hi, hn s hs, hn s' hs']; ring
   rw [dist_eq_norm]
   nlinarith [norm_nonneg (s - s')]
-
-@[deprecated (since := "2026-11-18")] alias val_zero_eq := FunctionSubspace.val_zero
-@[deprecated (since := "2026-11-18")] alias val_sum := FunctionSubspace.val_sum
 
 /-- The polynomial `z₁(x − c)ᵐ` as an element of `A_k(Ω, ℍ)`. -/
 def linePower (hk : 0 < k) (hb : Bornology.IsBounded Ω) (c : EuclideanPoint 4) (m : ℕ) :

@@ -29,7 +29,7 @@ Theorem 2.1, the Almansi theorem for `Dᵏ` (`Harmonic/StarLikeAlmansi.lean`), t
 
 The sum is written with `(−|x|²)ⁱ = x^{2i}`, the sign `(−1)ⁱ` absorbed in `uᵢ`; values in `Cl_{0,n}`,
 real-valued `f` being the scalar parts. For polynomials the decomposition is
-`Scalar/Almansi.lean`.
+`ClassicalAnalysis/PolynomialFischer/Almansi.lean`.
 
 See the reference key in `references.md`.
 -/
@@ -40,6 +40,8 @@ noncomputable section
 
 open Set Filter Topology
 open scoped ContDiff
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

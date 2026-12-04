@@ -31,6 +31,8 @@ namespace CliffordAnalysis
 
 namespace Examples
 
+open ClassicalAnalysis
+
 /-- **`H₂(1) = x² + n`**. -/
 theorem cliffordHermite_two_polynomialOne (n : ℕ) :
     cliffordHermite 2 (polynomialOne n) =

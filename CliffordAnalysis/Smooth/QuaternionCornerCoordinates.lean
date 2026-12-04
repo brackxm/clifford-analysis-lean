@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Smooth.Basic
 public import CliffordAnalysis.Euclidean.QuaternionCorner
-public import Mathlib.Analysis.Quaternion
 
 /-!
 # The corner `ℍ ⊂ Cl_{0,3}` in coordinates

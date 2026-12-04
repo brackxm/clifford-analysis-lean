@@ -8,6 +8,7 @@ module
 
 public import CliffordAnalysis.Smooth.Basic
 public import ClassicalAnalysis.Operator.MultiIndexIterate
+public import ClassicalAnalysis.Calculus.PolynomialRealization
 
 /-!
 # Coordinate derivatives of Euclidean Clifford-valued functions
@@ -22,7 +23,9 @@ Clifford algebra itself.
 
 The iterated derivatives `smoothPartialWord L f` along a word `L` of coordinates and
 `smoothPartialMulti β f = ∂^β f` along the word `0^{β₀} ⋯ (m−1)^{β_{m−1}}` of a multi-index
-(`multiIndexWord`) are defined here; `smoothPartialMulti_eq_multiIndexIterate` reads `∂^β` as
+(`multiIndexWord`, with the scalar `smoothScalarPartial` in
+`ClassicalAnalysis/Calculus/PolynomialRealization.lean`) are defined here;
+`smoothPartialMulti_eq_multiIndexIterate` reads `∂^β` as
 the multi-index power `multiIndexIterate` of `ClassicalAnalysis/Operator/MultiIndexIterate.lean`.
 -/
 
@@ -30,12 +33,9 @@ the multi-index power `multiIndexIterate` of `ClassicalAnalysis/Operator/MultiIn
 
 noncomputable section
 
-namespace CliffordAnalysis
+open ClassicalAnalysis
 
-/-- The `i`th coordinate derivative of a scalar-valued Euclidean function. -/
-def smoothScalarPartial {n : ℕ} (i : Fin n)
-    (f : EuclideanPoint n → ℝ) : EuclideanPoint n → ℝ :=
-  fun x => deriv (fun t : ℝ => f (Function.update x i t)) (x i)
+namespace CliffordAnalysis
 
 /-- The `i`th coordinate derivative of a Clifford-valued Euclidean function,
 computed coordinatewise in the canonical finite Clifford basis. -/
@@ -80,16 +80,6 @@ theorem smoothPartialWord_ofFn_const {m : ℕ} (i : Fin m)
   | k + 1 => by
     rw [smoothPartialWord_ofFn_succ, Function.iterate_succ_apply']
     exact congrArg (smoothPartial i) (smoothPartialWord_ofFn_const i F k)
-
-/-- The word `0^{β₀} 1^{β₁} ⋯ (m−1)^{β_{m−1}}` of a multi-index `β ∈ ℕ^m`. -/
-def multiIndexWord {m : ℕ} (β : Fin m → ℕ) : List (Fin m) :=
-  (List.finRange m).flatMap fun i => List.replicate (β i) i
-
-/-- The word of `β` has length `|β| = ∑ᵢ βᵢ`. -/
-theorem length_multiIndexWord {m : ℕ} (β : Fin m → ℕ) :
-    (multiIndexWord β).length = ∑ i, β i := by
-  rw [multiIndexWord, List.length_flatMap, Fin.sum_univ_def]
-  simp only [List.length_replicate]
 
 /-- **The derivative `∂^β f = ∂₀^{β₀} ∂₁^{β₁} ⋯ f`** of a multi-index `β`
 [BDS82, 22.6, p. 172]. -/

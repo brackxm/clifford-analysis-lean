@@ -100,6 +100,8 @@ read.
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.BDeSS03
 
 /-! ## §2: the classical one-dimensional Hermite transform -/

@@ -8,6 +8,7 @@ module
 
 public import CliffordAnalysis.Smooth.Dirac
 public import CliffordAnalysis.Smooth.FDeriv
+public import ClassicalAnalysis.Sphere.UnitSphere
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Basic
 
 /-!
@@ -43,25 +44,13 @@ open Laplacian
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
 
 /-! ## The two models of Euclidean space -/
-
-/-- The canonical identification of mathlib's Euclidean inner product space with the coordinate
-model `EuclideanPoint n` used by the smooth layer. -/
-def euclideanSpaceEquiv (n : ℕ) : EuclideanSpace ℝ (Fin n) ≃L[ℝ] EuclideanPoint n :=
-  PiLp.continuousLinearEquiv 2 ℝ fun _ : Fin n => ℝ
-
-/-- The identification of the two models sends `EuclideanSpace.single` to `Pi.single`.
-True by `rfl` — `euclideanSpaceEquiv` is `PiLp.continuousLinearEquiv`, the identity on
-underlying functions — so this lemma is bookkeeping and carries no metric information.
-The statement that does carry it is `euclideanSpaceEquiv_basisFun`. -/
-@[simp]
-theorem euclideanSpaceEquiv_single (i : Fin n) (a : ℝ) :
-    euclideanSpaceEquiv n (EuclideanSpace.single i a) = Pi.single i a :=
-  rfl
 
 /-- **The load-bearing compatibility lemma of the smooth layer.**  The
 identification `euclideanSpaceEquiv` carries mathlib's standard orthonormal basis

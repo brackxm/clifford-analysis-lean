@@ -35,6 +35,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set Complex
 open scoped FourierTransform Real
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- The cosine transform `C f(x) = ∫ cos(t x) f(t) dt`. -/

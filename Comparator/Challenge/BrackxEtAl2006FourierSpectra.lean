@@ -7,7 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.SphericalMonogenicFourier
-public import CliffordAnalysis.Scalar.HeckeFourier
+public import ClassicalAnalysis.PolynomialFischer.HeckeFourier
 public import CliffordAnalysis.Harmonic.MonogenicModule
 public import CliffordAnalysis.Distribution.FundamentalSolution
 

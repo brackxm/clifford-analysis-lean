@@ -54,9 +54,6 @@ local notation "ιₙ" => CliffordAlgebra.ι (euclideanQuadraticForm n)
 
 /-! ## Linearity of `D` -/
 
-@[deprecated (since := "2026-11-18")] alias ckMulRightCoord := cliffordCoordMulRight
-@[deprecated (since := "2026-11-18")] alias ckMulRightCoord_apply := cliffordCoordMulRight_apply
-
 theorem ckPartial_add {f g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
     {x : EuclideanPoint (n + 1)} (hf : DifferentiableAt ℝ (fun y => 𝔈 n (f y)) x)
     (hg : DifferentiableAt ℝ (fun y => 𝔈 n (g y)) x) (j : Fin (n + 1)) :
@@ -845,11 +842,6 @@ theorem val_eq_zero (f : CKBergmanSpace k hn hΩ) {x : EuclideanPoint (n + 1)} (
     f.val x = 0 :=
   (FunctionSubspace.val_mem f).2 x hx
 
-@[deprecated (since := "2026-11-18")] alias val_injective := FunctionSubspace.val_injective
-@[deprecated (since := "2026-11-18")] alias val_add := FunctionSubspace.val_add
-@[deprecated (since := "2026-11-18")] alias val_sub := FunctionSubspace.val_sub
-@[deprecated (since := "2026-11-18")] alias val_cliffordSmul := FunctionSubspace.val_cliffordSmul
-
 theorem val_smul (r : ℝ) (f : CKBergmanSpace k hn hΩ) :
     (r • f).val = fun x => f.val x * algebraMap ℝ (EuclideanCliffordAlgebra n) r :=
   funext fun x => by
@@ -1008,7 +1000,6 @@ theorem cliffordInner_comm (f g : CKBergmanSpace k hn hΩ) :
 
 end CKBergmanSpace
 
-
 namespace CKBergmanSpace
 
 variable {hn : 1 ≤ n} {hΩ : IsOpen Ω} [Fact (0 < k)]
@@ -1028,8 +1019,6 @@ def evalCLM (t : EuclideanPoint (n + 1)) (ht : t ∈ Ω) :
 theorem evalCLM_apply (t : EuclideanPoint (n + 1)) (ht : t ∈ Ω) (f : CKBergmanSpace k hn hΩ) :
     evalCLM t ht f = CliffordSelf.ofCl (f.val t) :=
   rfl
-
-@[deprecated (since := "2026-11-18")] alias evalConj := FunctionSubspace.evalConj
 
 theorem continuous_traceFunctional_evalConj (t : EuclideanPoint (n + 1)) (ht : t ∈ Ω) :
     Continuous (traceFunctional ∅
@@ -1062,7 +1051,6 @@ theorem exists_ckBergmanKernel {k : ℕ} (hk : 0 < k) (hn : 1 ≤ n) {Ω : Set (
   rw [CKBergmanSpace.val_mk, indicator_of_mem ht] at h
   rw [h]
   exact ckBergmanInner_congr_right hΩ _ fun x hx => by simp [CKBergmanSpace.val_mk, indicator_of_mem hx]
-
 
 /-- `τ(e_A c) = 0` for every `A` forces `c = 0`. -/
 theorem eq_zero_of_forall_cliffordTrace_monomial_mul_eq_zero {c : EuclideanCliffordAlgebra n}
@@ -1118,7 +1106,6 @@ instance : TopologicalSpace.SeparableSpace (CKBergmanSpace k hn hΩ) := by
   exact TopologicalSpace.isSeparable_univ_iff.1 hsep
 
 end CKBergmanSpace
-
 
 /-- **[DB78, Proposition 3.1]**, closedness: a `‖·‖_k`-limit in `ML²_k(Ω; A)` of functions of
 `ML²_i(Ω; A)`, `i < k`, belongs to `ML²_i(Ω; A)`. -/

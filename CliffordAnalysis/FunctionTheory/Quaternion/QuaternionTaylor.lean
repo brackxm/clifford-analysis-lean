@@ -41,6 +41,8 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "ℍ" => Quaternion ℝ
@@ -187,9 +189,6 @@ theorem quaternionPartialWord_const_smul {d : ℕ} (s : Fin d → Fin 4) (c : �
   simp only [← map_smul, ckPartialWord_quaternionCorner] at h
   exact funext fun x => quaternionCorner_injective (congrFun h x)
 
-@[deprecated (since := "2026-11-18")]
-alias quaternionIterPartial_const_smul := quaternionPartialWord_const_smul
-
 /-- **`∂_s T_d[g] = d! ∂_s g(a)`** for `s` of length `d`, `g` analytic near `a`. -/
 theorem quaternionPartialWord_quaternionTaylorTerm {g : EuclideanPoint 4 → ℍ}
     {U : Set (EuclideanPoint 4)} (hg : AnalyticOnNhd ℝ g U) {a : EuclideanPoint 4} (ha : a ∈ U)
@@ -200,9 +199,6 @@ theorem quaternionPartialWord_quaternionTaylorTerm {g : EuclideanPoint 4 → ℍ
   have := ckPartialWord_ckPointTaylorTerm (analyticOnNhd_coords_quaternionCorner hg) ha s h
   simpa only [ckPointTaylorTerm_quaternionCorner (hg a ha).contDiffAt,
     ckPartialWord_quaternionCorner, map_smul] using this
-
-@[deprecated (since := "2026-11-18")]
-alias quaternionIterPartial_quaternionTaylorTerm := quaternionPartialWord_quaternionTaylorTerm
 
 /-! ## The expansion -/
 
@@ -251,7 +247,6 @@ theorem hasSum_fueterSeries_of_hasSum_taylor {k : ℕ} {f : EuclideanPoint 4 →
         (fueterProduct s (x - a) * quaternionPartialWord (Fin.succ ∘ s) (quaternionDirac^[m] f) a))
       (f x) := by
   exact hS.congr_fun fun n => fueterSeries_term_eq_taylor hU hA hD ha n x
-
 
 /-- **[Bra76a, Theorem 9.1 (ii), p. 21]**, the second Taylor expansion: for `f` left-`(k)`-monogenic
 on `U` open and `a ∈ U`, near `a`,

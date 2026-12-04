@@ -998,6 +998,39 @@ theorem smul_sphericalMonogenicProjection_sphereRestrictL2_of_mem {k : ℕ}
       push_cast
       module
 
+/-- **[DSS92, II.1.3, Corollary 1.3.3, p. 164, and p. 165], as printed, fails**: the fraction
+`P_k S_k = (k + m − 1 − Γ)/(2k + m − 1) S_k`, `m = n − 1`, for every `k` and `m ≥ 1`, read with
+`0⁻¹ = 0`, gives `P_0 S_0 = 0` at `k = 0`, `m = 1`, where it is `0/0`; but `P_0 1 = 1 ≠ 0` on `S¹`.
+Multiplied out it holds (`smul_sphericalMonogenicProjection_sphereRestrictL2_of_mem`). -/
+theorem not_forall_sphericalMonogenicProjection_sphereRestrictL2_eq_printed :
+    ¬ ∀ (m k : ℕ) (h : CliffordPolynomial (m + 1)), 1 ≤ m →
+      h ∈ homogeneousHarmonicSubmodule (m + 1) k →
+        sphericalMonogenicProjection (m + 1) k (sphereRestrictL2 (m + 1) h) =
+          sphereRestrictL2 (m + 1) (((2 * k + m - 1 : ℝ))⁻¹ •
+            (((k + m - 1 : ℝ)) • h - polynomialAngular h)) := by
+  intro H
+  have hmem : CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra (1 + 1)) ∈
+      homogeneousMonogenicSubmodule (1 + 1) 0 :=
+    (mem_homogeneousMonogenicSubmodule _).2
+      ⟨CliffordPolynomial.ofClifford_mem_degree_zero 1, polynomialDirac_ofClifford 1⟩
+  have h := H 1 0 _ le_rfl (by rwa [homogeneousHarmonicSubmodule_zero])
+  rw [sphericalMonogenicProjection, Submodule.starProjection_eq_self_iff.2
+    (show sphereRestrictL2 (1 + 1) _ ∈ sphericalMonogenicL2 (1 + 1) 0 from
+      Submodule.mem_map_of_mem hmem)] at h
+  norm_num at h
+  have h' : sphereRestrict (1 + 1) (CliffordPolynomial.ofClifford 1) = 0 := by
+    have hi := inner_sphereRestrictL2
+      (CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra 2))
+      (CliffordPolynomial.ofClifford 1)
+    rw [h, inner_zero_left] at hi
+    exact (sphereScalarInner_self_eq_zero_iff (continuous_sphereCoordinates_sphereRestrict _)).1
+      hi.symm
+  have h0 := eq_zero_of_sphereRestrict_eq_zero (by omega)
+    (CliffordPolynomial.ofClifford_mem_degree_zero 1) h'
+  have h1 := congrArg (fun P => cliffordPolynomialRealize (1 + 1) P 0) h0
+  simp only [cliffordPolynomialRealize_ofClifford_one] at h1
+  exact one_ne_zero (h1.trans (by simp))
+
 /-- **[DSS92, II.1.3, Corollary 1.3.3, p. 164], `Q_{k−1}`**: for `h` homogeneous harmonic of
 degree `k + 1`, `(2k + m + 1) Q(k) (h|_S) = ((k + 1 + Γ) h)|_S`, `m = n − 1`. -/
 theorem smul_sphericalMonogenicPositionProjection_sphereRestrictL2_of_mem {k : ℕ}

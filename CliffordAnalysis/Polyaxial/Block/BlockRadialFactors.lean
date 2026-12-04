@@ -51,6 +51,8 @@ noncomputable section
 
 open Finset
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 section Coefficients

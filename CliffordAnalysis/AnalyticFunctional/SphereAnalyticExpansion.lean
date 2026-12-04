@@ -51,12 +51,11 @@ noncomputable section
 
 open Filter Topology Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
-
-@[deprecated (since := "2026-11-18")] alias euclideanNormSq_euclideanSpaceEquiv_unitSphere :=
-  euclideanNormSq_euclideanSpaceEquiv
 
 /-- **An analytic function on the sphere is a series of surface spherical monogenics**
 [BDS82, 28.7, p. 218], `n + 1 ≥ 3`: if `IsStereographicAnalytic f`, then on `S`,

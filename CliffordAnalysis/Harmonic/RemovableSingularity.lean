@@ -8,7 +8,7 @@ module
 public import CliffordAnalysis.Harmonic.PoissonRepresentation
 public import ClassicalAnalysis.PotentialTheory.NewtonianPotential
 public import CliffordAnalysis.Spherical.OuterHarmonic
-public import CliffordAnalysis.Spherical.RadialIntegrability
+public import ClassicalAnalysis.Sphere.RadialIntegrability
 
 /-!
 # Removable singularities, and the converse of Kelvin's characterization

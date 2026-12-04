@@ -147,9 +147,6 @@ theorem sphericalMonogenicProjection_succ_ae_eq_gegenbauer_half (hn : 2 ≤ n) (
   simp_rw [sphericalMonogenicKernel_succ_eq_gegenbauer_half' hn] at h
   exact h
 
-@[deprecated (since := "2026-11-18")] alias sphericalMonogenicProjection_succ_ae_eq_gegenbauer_half' :=
-  sphericalMonogenicProjection_succ_ae_eq_gegenbauer_half
-
 /-- `cliffordEuclideanCoord` of a sphere integral of an `L²` class is the integral of the class. -/
 theorem cliffordEuclideanCoord_sphereIntegral_sphereL2Clifford (f : CliffordSphereL2 n) :
     cliffordEuclideanCoord n (sphereIntegral (sphereL2Clifford f)) = ∫ η, f η ∂sphereMeasure n := by
@@ -299,9 +296,6 @@ theorem sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half (hn : 2 
   sphericalMonogenicPositionProjection_succ_ae_eq_of_kernel_eq hn k
     (sphericalMonogenicKernel_succ_eq_gegenbauer_half' hn k)
     (continuous_euclideanCliffordCoordinateEquiv_sphericalMonogenicKernel_succ hn k) f
-
-@[deprecated (since := "2026-11-18")] alias sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half' :=
-  sphericalMonogenicPositionProjection_succ_ae_eq_gegenbauer_half
 
 /-! ## The projections in the form `−σ⁻¹ ω ∫ (C_k^ν(t) ω − C_{k−1}^ν(t) η) f(η) dσ(η)` -/
 

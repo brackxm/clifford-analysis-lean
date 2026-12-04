@@ -61,9 +61,6 @@ theorem eq_zero_of_radiusSq_harmonic
   exact polynomialRadiusSq_laplacian_add_nsmul_eq_zero_imp_eq_zero
     (by omega : 0 < 2 * (2 * d + n)) hf hRadial.symm
 
-@[deprecated (since := "2026-11-18")]
-alias eq_zero_of_radiusSquared_harmonic := eq_zero_of_radiusSq_harmonic
-
 /-- The squared-radius image of the degree-`d` homogeneous piece. -/
 def homogeneousRadiusSqSubmodule (n d : ℕ) :
     Submodule ℝ (CliffordPolynomial n) :=

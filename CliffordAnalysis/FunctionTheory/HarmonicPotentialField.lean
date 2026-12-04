@@ -895,24 +895,11 @@ theorem cauchyRiemann_riesz_iff {m : ℕ} {u : Fin (m + 1) → EuclideanPoint (m
 
 /-! ### [BD03, Remark 3.1, (3.2)]: the iterated decomposition -/
 
-@[deprecated (since := "2026-11-18")] alias ckUnsplitCLM_apply := ckPointEquiv_symm_apply
-
-@[deprecated "use `ContinuousLinearEquiv.symm_apply_apply`" (since := "2026-11-18")]
-theorem ckUnsplitCLM_split {N : ℕ} (y : EuclideanPoint (N + 1)) :
-    ckUnsplitCLM N (y 0, Fin.tail y) = y :=
-  (ckPointEquiv N).symm_apply_apply y
-
-@[deprecated (since := "2026-11-18")] alias ckUnsplitCLM_one_zero := ckPointEquiv_symm_one_zero
-@[deprecated (since := "2026-11-18")]
-alias ckUnsplitCLM_zero_standardBasisVector := ckPointEquiv_symm_zero_standardBasisVector
-
 theorem ckPointEquiv_symm_mem_ball_iff {N : ℕ} {r : ℝ} (hr : 0 < r) (p : ℝ × EuclideanPoint N) :
     (ckPointEquiv N).symm p ∈ Metric.ball (0 : EuclideanPoint (N + 1)) r ↔
       p ∈ Metric.ball (0 : ℝ × EuclideanPoint N) r := by
   simp only [Metric.mem_ball, dist_zero_right, pi_norm_lt_iff hr, Fin.forall_fin_succ,
     ckPointEquiv_symm_apply, Fin.cons_zero, Fin.cons_succ, Prod.norm_def, max_lt_iff]
-
-@[deprecated (since := "2026-11-18")] alias ckUnsplitCLM_mem_ball_iff := ckPointEquiv_symm_mem_ball_iff
 
 theorem snd_image_ball {N : ℕ} {r : ℝ} (hr : 0 < r) :
     Prod.snd '' Metric.ball (0 : ℝ × EuclideanPoint N) r = Metric.ball (0 : EuclideanPoint N) r := by
@@ -941,18 +928,6 @@ theorem normal_ball {N : ℕ} {r : ℝ} (hr : 0 < r) :
   refine ⟨hS ▸ isPreconnected_Ioo, ?_⟩
   rw [Metric.mem_ball, dist_zero_right, Prod.norm_def, max_lt_iff, norm_zero]
   exact ⟨hr, hx⟩
-
-/-- **The CK operators through the coordinates of `ℝ^{N+1}`**: for `f` on `ℝ^{N+1}`,
-`∂₀(f ∘ cons) = ∂₀f` and `∂ₓ(f ∘ cons) = ∑ⱼ eⱼ∂ⱼ₊₁f`. -/
-@[deprecated "use `smoothCKTimeDerivative_comp_ckPointEquiv_symm` and \
-  `smoothCKSpatialDirac_comp_ckPointEquiv_symm`" (since := "2026-11-18")]
-theorem smoothCK_comp_ckUnsplitCLM {N : ℕ} {f : EuclideanPoint (N + 1) → EuclideanCliffordAlgebra N}
-    {p : ℝ × EuclideanPoint N}
-    (hf : DifferentiableAt ℝ (fun y => euclideanCliffordCoordinateEquiv N (f y)) (ckUnsplitCLM N p)) :
-    smoothCKTimeDerivative (fun q => f (ckUnsplitCLM N q)) p = ckPartial 0 f (ckUnsplitCLM N p) ∧
-      smoothCKSpatialDirac (fun q => f (ckUnsplitCLM N q)) p =
-        ∑ j, euclideanCliffordGenerator j * ckPartial j.succ f (ckUnsplitCLM N p) :=
-  ⟨smoothCKTimeDerivative_comp_ckPointEquiv_symm hf, smoothCKSpatialDirac_comp_ckPointEquiv_symm hf⟩
 
 /-- `∂₀F(0, x)` is smooth in `x` for `F` smooth. -/
 theorem cliffordSmoothOn_smoothCKTimeDerivative_zero {N : ℕ} {Ω : Set (ℝ × EuclideanPoint N)}

@@ -37,6 +37,8 @@ noncomputable section
 open Set Filter Topology Metric MeasureTheory
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "ℍ" => Quaternion ℝ
@@ -170,7 +172,7 @@ theorem quaternionBallFlux_one_quaternionKernel_one_mul {ρ : ℝ} (hρ : 0 < ρ
     congr 1
     field_simp
   rw [quaternionBallFlux, integral_congr_ae (Eventually.of_forall hpt), integral_const, smul_smul,
-    sphereMeasure_real_univ_four, mul_inv_cancel₀ (by positivity), one_smul]
+    ClassicalAnalysis.SzegoDiagonals.ExistingNormalization.realSphereArea_four, mul_inv_cancel₀ (by positivity), one_smul]
 
 /-- **The data of the residue of `E_m` collapse**: `∑_{j<k} ((−u₀)ʲ/j!) DʲE_m(u) = δ_{m0} Q_∅(u) b_m`. -/
 theorem sum_quaternionDirac_iterate_quaternionAxialKernel {m k : ℕ} (hmk : m < k)
@@ -407,8 +409,6 @@ theorem quaternionPartialWord_eqOn {U : Set (EuclideanPoint 4)} (hU : IsOpen U) 
       simp only [quaternionPartial,
         (Filter.eventuallyEq_of_mem (hU.mem_nhds hx) h).fderiv_eq]
     exact quaternionPartialWord_eqOn hU (Fin.tail s) hp
-
-@[deprecated (since := "2026-11-18")] alias quaternionIterPartial_eqOn := quaternionPartialWord_eqOn
 
 /-- The paper's `f(x) = ∑_{m<k} ∑_{(l)} (x₀ᵐ/m!) P_{l₁…l_{n−m}}(x) a^{(m)}_{l₁…l_{n−m}}`, `n` fixed,
 `P_l = (1/(n−m)!) ∑_σ z_{l∘σ}`. -/

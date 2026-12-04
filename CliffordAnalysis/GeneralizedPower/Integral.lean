@@ -56,6 +56,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Set Real
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## A Beta integral -/
@@ -302,8 +304,6 @@ theorem exists_ckNormSq_shift_ge {K : Set (ℝ × EuclideanPoint n)} (hK : IsCom
     calc min (1 / 4) (φ q₀) * (1 + t) ^ 2 ≤ 1 / 4 * (1 + t) ^ 2 :=
           mul_le_mul_of_nonneg_right (min_le_left _ _) (by positivity)
       _ ≤ _ := by simp only [ckNormSq]; nlinarith
-
-@[deprecated (since := "2026-11-18")] alias exists_ckSqNorm_shift_ge := exists_ckNormSq_shift_ge
 
 /-- **The kernel along the half line decays like `(1 + t)^{−(n+2k)}`**, uniformly on a compact set
 off the half line. -/

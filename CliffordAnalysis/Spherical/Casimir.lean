@@ -6,6 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.SphericalDiracL2
+public import CliffordAnalysis.Spherical.GeneralizedCliffordHermiteExpansion
 
 /-!
 # The Casimir operators
@@ -216,7 +217,7 @@ theorem polynomialAngular_eq_sum (f : CliffordPolynomial n) :
       simp only [CliffordPolynomial.tmul]
       rw [TensorProduct.neg_tmul, TensorProduct.smul_tmul', smul_eq_mul, mul_assoc,
         TensorProduct.tmul_sub, sub_eq_add_neg]
-    rw [polynomialAngular, hD, hX, hE, Finset.sum_comm, sum_sum_eq_sum_diag_add_sum_Ioi]
+    rw [polynomialAngular, hD, hX, hE, Finset.sum_comm, ClassicalAnalysis.sum_sum_eq_diag_add_lt]
     simp only [hdiag, Finset.sum_neg_distrib]
     rw [Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl (hoff i)]
     abel
@@ -267,21 +268,8 @@ theorem sum_sum_Ioi_one : ∑ i : Fin n, ∑ _j ∈ Finset.Ioi i, (1 : ℝ) = n 
   rw [← Finset.sum_congr rfl fun i _ => hIoi i]
   linarith
 
-/-- `(eᵢ eⱼ)² = −1` for `i ≠ j`. -/
-theorem euclideanCliffordGenerator_mul_sq {i j : Fin n} (hij : i ≠ j) :
-    euclideanCliffordGenerator i * euclideanCliffordGenerator j *
-      (euclideanCliffordGenerator i * euclideanCliffordGenerator j) = -1 := by
-  have hanti : euclideanCliffordGenerator j * euclideanCliffordGenerator i =
-      -(euclideanCliffordGenerator i * euclideanCliffordGenerator j) :=
-    eq_neg_of_add_eq_zero_left (by rw [add_comm]; exact euclideanCliffordGenerator_anticommute hij)
-  calc euclideanCliffordGenerator i * euclideanCliffordGenerator j *
-        (euclideanCliffordGenerator i * euclideanCliffordGenerator j)
-      = euclideanCliffordGenerator i * (euclideanCliffordGenerator j * euclideanCliffordGenerator i) *
-          euclideanCliffordGenerator j := by noncomm_ring
-    _ = -1 := by
-      rw [hanti]
-      simp only [mul_neg, neg_mul, ← mul_assoc, euclideanCliffordGenerator_sq, neg_neg]
-      rw [mul_assoc, euclideanCliffordGenerator_sq, one_mul]
+@[deprecated CliffordAnalysis.planeVar_bivector_sq (since := "2026-12-02")]
+alias euclideanCliffordGenerator_mul_sq := CliffordAnalysis.planeVar_bivector_sq
 
 /-- **`C_B(L) = Δ_S + Γ − n(n − 1)/8`** [DSS92, II.1.11.3, Theorem 1 (ii), p. 211], with
 `n = m + 1`: `dL(½ eᵢ eⱼ)² = L_{ij}² − eᵢ eⱼ L_{ij} − ¼`. -/
@@ -301,7 +289,7 @@ theorem polynomialCasimirL_eq (f : CliffordPolynomial n) :
       simp only [polynomialSpinGenerator, map_add, map_neg, map_smul, LinearMap.map_smul_of_tower, L, c]
     have h2 : c • polynomialSpinGenerator i j f = -(c • L f) + (1 / 2 : ℝ) • (-f) := by
       simp only [polynomialSpinGenerator, smul_add, smul_neg, L, c]
-      rw [smul_comm _ (1 / 2 : ℝ), smul_smul, euclideanCliffordGenerator_mul_sq hij, neg_smul,
+      rw [smul_comm _ (1 / 2 : ℝ), smul_smul, CliffordAnalysis.planeVar_bivector_sq hij, neg_smul,
         one_smul, smul_neg]
     rw [polynomialSpinGenerator, h1, h2]
     generalize L (L f) = u

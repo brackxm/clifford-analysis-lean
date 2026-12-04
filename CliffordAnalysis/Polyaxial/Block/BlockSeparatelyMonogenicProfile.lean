@@ -45,6 +45,8 @@ noncomputable section
 
 open Filter Topology Metric
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- **Every solution of the per-`j` equations solves their signed sum** ([DSS92, II.3.4.1,

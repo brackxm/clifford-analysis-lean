@@ -28,6 +28,8 @@ noncomputable section
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- Leibniz rule for multiplying the scalar tensor factor of a CK polynomial. -/

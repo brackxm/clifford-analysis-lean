@@ -12,6 +12,7 @@ public import ClassicalAnalysis.DistributionTheory.RealLineDelta
 public import ClassicalAnalysis.PotentialTheory.LogFundamentalConvolution
 public import CliffordAnalysis.Harmonic.CauchyTransform
 public import CliffordAnalysis.Distribution.SphericalCoordinateOperators
+public import CliffordAnalysis.Distribution.PointSupportClasses
 
 /-!
 # [Bra24c]: Calculus for the delta distribution
@@ -52,7 +53,8 @@ Where the formal statement departs from the paper:
   the paper's `P X = Y` is `Y ∈ P X`, as in [Bra24a]; "uniquely determined" is read on the class as
   the source parametrizes it (`S + δc`, `S + δc + Σⱼ∂ⱼδcⱼ`, and on the line `S + Σ_{i<j}cᵢδ⁽ⁱ⁾`): at
   most one member homogeneous of the degree of the value (and radial, for `∂_r²`, `r⁻¹∂_r`);
-  homogeneity is `ET = kT`;
+  homogeneity is `ET = kT`; §15 (i), (iv), (v) also hold on the full classes of all solutions, for
+  their continuous members (`section_15_i_full`, `section_15_iv_full`, `section_15_v_full`);
 * the chains `(ω∂_r)ᵏδ`, `∂_r^{2k}δ`, `(r⁻¹∂_r)ᵏδ` are the values the classes take step by step
   (`radialDiracChain_succ_mem`, `radialSecondPowDelta_succ_mem`, `radialFirstPowDelta_succ_mem`),
   `∂_r^{2k} = (−1)ᵏ(ω∂_r)^{2k}` and `ω∂_r^{2k+1} = (−1)ᵏ(ω∂_r)^{2k+1}` (Corollary 3) being taken as
@@ -1733,6 +1735,29 @@ theorem section_15_iv {m : ℕ} (hm : 2 ≤ m) {k : ℂ} (hk : k ≠ -(m : ℂ) 
 theorem section_15_v {m : ℕ} (hm : 2 ≤ m) {k : ℂ} (hk : k ≠ -(m : ℂ) + 1) (S : CliffordDist m) :
     {R ∈ deltaCoset2 S | IsSignumRadialD R ∧ IsHomogeneousD (k - 2) R}.Subsingleton :=
   subsingleton_deltaCoset2_isSignumRadialD hm hk S
+
+/-- **[Bra24c, §15 (i)] on the full class of all solutions**: `[x⁻¹T] = {S : xS = T}` has at most
+one continuous signum-radial member (`m ≥ 2`), as in [Bra24a, §6 (i)]. -/
+theorem section_15_i_full {m : ℕ} (hm : 2 ≤ m) (T : CliffordDist m) :
+    {S ∈ divX T | IsContinuousD S ∧ IsSignumRadialD S}.Subsingleton :=
+  subsingleton_divX_isSignumRadialD hm T
+
+/-- **[Bra24c, §15 (iv)] on the full class of all solutions**: for `k ≠ −m + 2`,
+`[r⁻²T] = {S : r²S = T}` has at most one continuous radial member homogeneous of degree `k − 2`
+(`m ≥ 2`). -/
+theorem section_15_iv_full {m : ℕ} (hm : 2 ≤ m) {k : ℂ} (hk : k ≠ -(m : ℂ) + 2)
+    (T : CliffordDist m) :
+    {S ∈ divNormSq T | IsContinuousD S ∧ IsRadialD S ∧ IsHomogeneousD (k - 2) S}.Subsingleton :=
+  subsingleton_divNormSq_isRadialD hm hk T
+
+/-- **[Bra24c, §15 (v)] on the full class of all solutions**: for `k ≠ −m + 1`,
+`[r⁻²T] = {S : r²S = T}` has at most one continuous signum-radial member homogeneous of degree
+`k − 2` (`m ≥ 2`). -/
+theorem section_15_v_full {m : ℕ} (hm : 2 ≤ m) {k : ℂ} (hk : k ≠ -(m : ℂ) + 1)
+    (T : CliffordDist m) :
+    {S ∈ divNormSq T | IsContinuousD S ∧ IsSignumRadialD S ∧
+      IsHomogeneousD (k - 2) S}.Subsingleton :=
+  subsingleton_divNormSq_isSignumRadialD hm hk T
 
 /-- **[Bra24c, §15]**: uniqueness passes to the signum-partner classes. -/
 theorem section_15_partner {m : ℕ} {A : Set (CliffordDist m)} (h : A.Subsingleton) :

@@ -20,7 +20,7 @@ obtained as a corollary to another form of the Mittag-Leffler theorem", the cocy
 * `exists_smoothMonogenicOnNhd_eq_add_of_forall_not_accPt` — **Mittag-Leffler's theorem**
   [BDS82, 21.5, pp. 168–169] in the source's setting: for `S ⊆ ℝ^{n+1}` without limit point and
   `Gₐ` monogenic off `a ∈ S`, some `f` is monogenic off `S` with `f − Gₐ` monogenic near each `a`.
-* `exists_hasSingularParts_of_cocycle` — **12.3.6 from 21.2** [BDS82, 21.1, p. 167; 12.3.6,
+* `CliffordAnalysis.exists_hasSingularParts` — **12.3.6 from 21.2** [BDS82, 21.1, p. 167; 12.3.6,
   pp. 95–97]: for distinct `aᵢ` with `|aᵢ| → ∞` and `Gᵢ` `C²` with `D Gᵢ = 0` off `aᵢ`, there is
   `f` with the singular parts `Gᵢ` (`HasSingularParts`, the conclusion of `exists_mittagLeffler`),
   obtained from the cocycle form and not from the Taylor approximation.
@@ -51,6 +51,8 @@ noncomputable section
 
 open Filter Topology Metric Set Function
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- **Mittag-Leffler's theorem** [BDS82, 21.5, pp. 168–169], `n + 1 ≥ 2`, in the source's
@@ -78,36 +80,7 @@ theorem exists_smoothMonogenicOnNhd_eq_add_of_forall_not_accPt {n : ℕ} (hn : 2
     exists_smoothMonogenicOnNhd_eq_add_of_discrete hn isOpen_univ (subset_univ S) hS' hG
   exact ⟨f, by simpa [compl_eq_univ_sdiff] using hf, hfa⟩
 
-/-- **The classical Mittag-Leffler theorem from the cocycle form** [BDS82, 21.1, p. 167; 12.3.6,
-pp. 95–97], `n ≥ 2`: for distinct points `aᵢ` of `ℝⁿ` with `|aᵢ| → ∞` and functions `Gᵢ`, `C²`
-with `D Gᵢ = 0` off `aᵢ`, some `f` has the singular parts `Gᵢ` at the `aᵢ` — the statement of
-`exists_hasSingularParts`, here derived from Mittag-Leffler's theorem for an open cover
-[BDS82, 21.2] through 21.5 (`exists_smoothMonogenicOnNhd_eq_add_of_forall_not_accPt`). -/
-theorem exists_hasSingularParts_of_cocycle {n : ℕ} (hn : 2 ≤ n) (a : ℕ → EuclideanPoint n)
-    (ha : Injective a) (hlim : Tendsto (fun i => euclideanNorm (a i)) atTop atTop)
-    (G : ℕ → EuclideanPoint n → EuclideanCliffordAlgebra n)
-    (hG : ∀ i, CliffordContDiffOn 2 (G i) {a i}ᶜ ∧ Set.EqOn (smoothDirac (G i)) 0 {a i}ᶜ) :
-    ∃ f, HasSingularParts a G f := by
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  -- the singular part at a point of `range a`
-  have hG' : ∀ b ∈ range a, SmoothMonogenicOnNhd (G (invFun a b)) {b}ᶜ := by
-    rintro b ⟨i, rfl⟩
-    rw [leftInverse_invFun ha i]
-    exact smoothMonogenicOnNhd_of_cliffordContDiffOn hn isOpen_compl_singleton (hG i).1 (hG i).2
-  obtain ⟨f, hf, hfa⟩ := exists_smoothMonogenicOnNhd_eq_add_of_forall_not_accPt hn
-    (not_accPt_range_of_tendsto hlim) hG'
-  obtain ⟨hfs, hfD⟩ :=
-    (smoothMonogenicOnNhd_iff_of_isOpen (isOpen_compl_range_of_tendsto hlim)).1 hf
-  refine ⟨f, hfs.cliffordContDiffOn 2, hfD, fun i => ?_⟩
-  obtain ⟨r, hr, h, hh, hfh⟩ := hfa (a i) ⟨i, rfl⟩
-  obtain ⟨hhs, hhD⟩ := (smoothMonogenicOnNhd_iff_of_isOpen isOpen_ball).1 hh
-  have hsub : {x : EuclideanPoint (m + 1) | euclideanNorm (x - a i) < r} ⊆ ball (a i) r :=
-    fun x hx => by
-      rw [mem_ball, dist_eq_norm]
-      exact (norm_le_euclideanNorm _).trans_lt hx
-  refine ⟨r, hr, h, (show ContDiffOn ℝ 2 _ _ from hhs.cliffordContDiffOn 2).mono hsub,
-    hhD.mono hsub, fun x hxa hx => ?_⟩
-  rw [hfh x ⟨hsub hx, hxa⟩, leftInverse_invFun ha i]
-  exact add_comm _ _
+@[deprecated CliffordAnalysis.exists_hasSingularParts (since := "2026-12-02")]
+alias exists_hasSingularParts_of_cocycle := CliffordAnalysis.exists_hasSingularParts
 
 end CliffordAnalysis

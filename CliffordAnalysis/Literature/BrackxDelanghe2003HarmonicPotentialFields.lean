@@ -111,7 +111,11 @@ open Set InnerProductSpace MvPolynomial
 
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.BD03
+
+open ClassicalAnalysis
 
 /-! ### §2: conjugate harmonic functions in `ℝ^{m+1}` -/
 

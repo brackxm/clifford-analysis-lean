@@ -56,6 +56,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -74,9 +76,6 @@ theorem coordPartialWord_append_singleton
     funext x
     rw [coordPartialWord_cons]
     exact ClassicalAnalysis.lineDeriv_lineDeriv_comm (hw.coordPartialWord A).1 _ _ x
-
-@[deprecated (since := "2026-11-18")]
-alias iterLineDeriv_append_singleton := coordPartialWord_append_singleton
 
 /-! ## Integration by parts on the whole space -/
 

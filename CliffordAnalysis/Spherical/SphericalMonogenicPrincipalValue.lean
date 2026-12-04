@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.SphericalMonogenicCalculus
-public import CliffordAnalysis.Spherical.FinitePartRadialPseudofunction
+public import ClassicalAnalysis.RadialDistribution.FinitePartRadialPseudofunction
 
 /-!
 # Principal values and poles of `T_{λ,p}`, `U_{λ,p}`, `V_{λ,p}`

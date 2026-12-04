@@ -49,6 +49,8 @@ open scoped Topology
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {m : ℕ} (Ω : Set (EuclideanPoint m))
@@ -146,8 +148,6 @@ def smoothOnSubmodulePartial (hΩ : IsOpen Ω) (i : Fin m) :
   map_smul' a f := by
     rw [RingHom.id_apply, ← Submodule.Quotient.mk_smul, mk_eq_mk_iff]
     exact smoothPartial_clifford_smul_of_cliffordSmoothOn hΩ f.2 a i
-
-@[deprecated (since := "2026-11-18")] alias smoothPartialOnAux := smoothOnSubmodulePartial
 
 /-- **The coordinate derivative `∂_i` of `C^∞(Ω; Cl_{0,m})`**, a Clifford-linear map. -/
 def smoothPartialOn (hΩ : IsOpen Ω) (i : Fin m) :

@@ -60,6 +60,8 @@ noncomputable section
 open Complex MeasureTheory Set
 open scoped Matrix
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

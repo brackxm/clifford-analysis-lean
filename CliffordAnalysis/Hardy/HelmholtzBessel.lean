@@ -818,13 +818,6 @@ theorem zonalEvalL2_apply {N : ℕ} (k : ℕ) (w : unitSphere N) (G : CliffordSp
   · intro i _
     exact (hint i).smul (sphericalHarmonicEval N k w (zonalBasis N k i))
 
-/-- The class of a restricted polynomial is the restriction, almost everywhere. -/
-theorem sphereL2Clifford_sphereRestrictL2_ae_eq {N : ℕ} (P : CliffordPolynomial N) :
-    sphereL2Clifford (sphereRestrictL2 N P) =ᵐ[sphereMeasure N] sphereRestrict N P := by
-  filter_upwards [sphereRestrictL2_ae_eq P] with u h
-  rw [sphereL2Clifford, h]
-  simp [cliffordEuclideanCoord]
-
 /-- **`Z_k` reproduces `H_k` and annihilates `H_j`, `j ≠ k`**, on `L²` classes. -/
 theorem zonalEvalL2_sphereRestrictL2 {N j k : ℕ} {S : CliffordPolynomial N}
     (hS : S ∈ homogeneousHarmonicSubmodule N j) (w : unitSphere N) :

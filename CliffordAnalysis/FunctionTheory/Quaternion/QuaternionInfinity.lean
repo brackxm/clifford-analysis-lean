@@ -43,6 +43,8 @@ noncomputable section
 open Set Filter Topology Metric
 open scoped ContDiff fwdDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "ℍ" => Quaternion ℝ
@@ -524,8 +526,5 @@ theorem quaternionDirac_iterate_entire_eq_const_of_tendsto {k : ℕ} (hk : 0 < k
     have hfac : (m.factorial : ℝ) ≠ 0 := by positivity
     rw [axisPower, div_eq_mul_inv, mul_comm, mul_smul] at this
     exact (smul_eq_zero.1 this).resolve_left (inv_ne_zero hfac)
-
-@[deprecated (since := "2026-11-18")] alias quaternion_infinity_core :=
-  quaternionDirac_iterate_entire_eq_const_of_tendsto
 
 end CliffordAnalysis

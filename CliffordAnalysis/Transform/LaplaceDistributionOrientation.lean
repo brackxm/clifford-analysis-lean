@@ -71,6 +71,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -213,9 +215,6 @@ theorem eq_of_eqOn_euclideanNorm_ge {w₁ w₂ : EuclideanPoint n → EuclideanC
     rw [Pi.sub_apply, h t ht, sub_self]
   rw [hsub _ _ h₁ h₂] at hz
   exact sub_eq_zero.1 hz
-
-@[deprecated (since := "2026-11-18")] alias eq_of_eqOn_euclideanAbs_ge :=
-  eq_of_eqOn_euclideanNorm_ge
 
 variable {β : EuclideanPoint n → ℝ} (hβ : ContDiff ℝ ∞ β) {ρ : ℝ} (hρ : 0 < ρ)
   (hβ0 : ∀ t, euclideanNorm t ≤ ρ → β t = 0) {r : ℝ} (hr : r < R)

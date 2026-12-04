@@ -6,15 +6,14 @@ Authors: Michael Brackx
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
-public import ClassicalAnalysis.Gaussian.HarmonicOscillator
-
+public import ClassicalAnalysis.Gaussian.FractionalFourier
 
 /-!
 # The Hermite polynomials and the Gaussian measure
 
 For mathlib's probabilists' Hermite polynomials `Heₙ` (`Polynomial.hermite`):
 
-* `derivative_derivative_hermite_sub` — **Hermite's differential equation**
+* `ClassicalAnalysis.hermite_ode` — **Hermite's differential equation**
   `Heₙ″ − X Heₙ′ + n Heₙ = 0`, from `Heₙ₊₁′ = (n + 1) Heₙ` (`derivative_hermite_succ`) and
   mathlib's recurrence;
 * `integral_aeval_hermite_mul_aeval_hermite_mul_exp` — **orthogonality**,
@@ -40,15 +39,8 @@ open MeasureTheory Polynomial Real ProbabilityTheory
 
 namespace ClassicalAnalysis
 
-/-- **Hermite's differential equation** `Heₙ″ − X Heₙ′ + n Heₙ = 0`. -/
-theorem derivative_derivative_hermite_sub (n : ℕ) :
-    derivative (derivative (hermite n)) - X * derivative (hermite n) + (n : ℤ[X]) * hermite n = 0 := by
-  rcases n with _ | m
-  · simp
-  · rw [derivative_hermite_succ, derivative_mul, derivative_natCast, zero_mul, zero_add,
-      hermite_succ m]
-    push_cast
-    ring
+@[deprecated ClassicalAnalysis.hermite_ode (since := "2026-12-02")]
+alias derivative_derivative_hermite_sub := ClassicalAnalysis.hermite_ode
 
 /-- **The orthogonality of the Hermite polynomials**:
 `∫ Heⱼ(x) Heₖ(x) e^{−x²/2} dx = √(2π) k! δⱼₖ`, from that of the Hermite functions by `x = √2 y`. -/

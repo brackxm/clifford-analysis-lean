@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsSurjective
-public import CliffordAnalysis.FunctionTheory.Runge
 
 /-!
 # The indicatrices of the zero functional
@@ -65,6 +64,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Metric Set
 open scoped ContDiff
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

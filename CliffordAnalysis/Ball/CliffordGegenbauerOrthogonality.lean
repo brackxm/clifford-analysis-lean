@@ -8,7 +8,7 @@ module
 
 public import CliffordAnalysis.Polynomial.CliffordGegenbauer
 public import CliffordAnalysis.Spherical.Orthogonality
-public import CliffordAnalysis.Spherical.RadialIntegrability
+public import ClassicalAnalysis.Sphere.RadialIntegrability
 public import ClassicalAnalysis.Gegenbauer.Orthogonality
 public import CliffordAnalysis.Polynomial.DiracTermination
 
@@ -277,7 +277,6 @@ theorem integrable_ballTerm (hn : 0 < n) {α : ℝ} (hα : -1 < α) (P Q : Cliff
     (isCompact_euclideanNorm_le 2) fun x (hx : euclideanNorm x < 2) =>
       (show euclideanNorm x ≤ 2 from hx.le)
 
-
 /-! ## The inner product on the ball -/
 
 /-- **The weighted inner product on the unit ball** of [DSS92, III.1.1.2, p. 285]:
@@ -494,10 +493,6 @@ theorem hermiteInner_polynomialRadiusSq_left (hn : 0 < n) {r b : ℕ}
     hermiteInner_eq_smul_sphereInner hn hR hQ, sphereRestrict_polynomialRadiusSq, smul_smul,
     show n + (r + 2) + b = (n + r + b) + 2 by ring, gaussianRadialFactor_add_two (by omega)]
 
-@[deprecated (since := "2026-11-18")]
-alias hermiteInner_polynomialRadiusSquared_left := hermiteInner_polynomialRadiusSq_left
-
-
 /-! ## Adjointness of `D_α` and `∂` -/
 
 section Adjoint
@@ -610,7 +605,6 @@ theorem gegenbauerInner_cliffordGegenbauerStep (hn : 0 < n) {α : ℝ} (hα : -1
   rw [polynomialDiracLinearMap_apply]
   exact gegenbauerInner_cliffordGegenbauerStep_of_mem_homogeneous hn hα
     (cliffordHomogeneousComponent_mem a P) (cliffordHomogeneousComponent_mem b Q)
-
 
 /-! ## The source's Proposition 1: `x^a M_k ⊥ x^b M_l` for `k ≠ l` -/
 
@@ -886,7 +880,6 @@ theorem cliffordScalarCoord_gegenbauerInner_cliffordGegenbauer_self_pos (hn : 0 
 
 end Monogenic
 
-
 /-! ## The norms in `Γ` form -/
 
 /-- `Γ(y/2) ρ(y, p) = 2^p Γ(y/2 + p)` for `y > 0`. -/
@@ -1019,7 +1012,6 @@ theorem gegenbauerInner_cliffordGegenbauer_two_mul_add_one_self_eq_gamma (hn : 0
 
 end Monogenic
 
-
 /-! ## `⟨1, 1⟩_α` -/
 
 /-- **`⟨1, 1⟩_α = π^{n/2} Γ(α + 1) / Γ(n/2 + α + 1)`** for `0 < n` and `α > −1`, the weighted
@@ -1061,5 +1053,37 @@ theorem integral_ballWeight_zero_eq_volume (hn : 0 < n) :
   have hΓ : Real.Gamma ((n : ℝ) / 2) ≠ 0 := (Real.Gamma_pos_of_pos (by positivity)).ne'
   have hΓ' : Real.Gamma ((n : ℝ) / 2 + 1) ≠ 0 := (Real.Gamma_pos_of_pos (by positivity)).ne'
   field_simp
+
+/-! ## The printed norm of the source -/
+
+/-- **[DSS92, III.1.1.5, (1.26), p. 301], as printed, fails**: the printed
+`⟨P_k, P_k⟩_α = (1/2) A_n B(n/2 + k, α + 1)`, `A_n = σ(S^{n−1})`, `B(a, b) = Γ(a)Γ(b)/Γ(a + b)`, for
+`P_k` normalized on p. 290 by `∫_{S^{n−1}} P̄_k P_k dσ = 1`, puts `A_n` where the normalization
+gives `1` (`gegenbauerInner_eq_smul_sphereInner`).  For `0 < n`, `α > −1` and `A_n ≠ 1` it fails,
+here for a constant `P_0`. -/
+theorem not_forall_gegenbauerInner_self_eq_printed (hn : 0 < n) {α : ℝ} (hα : -1 < α)
+    (hA : (sphereMeasure n).real univ ≠ 1) :
+    ¬ ∀ (k : ℕ) (P : CliffordPolynomial n), P ∈ homogeneousMonogenicSubmodule n k →
+      sphereInner (sphereRestrict n P) (sphereRestrict n P) = 1 →
+        gegenbauerInner α P P = ((1 / 2) * (sphereMeasure n).real univ *
+          (Real.Gamma ((n : ℝ) / 2 + k) * Real.Gamma (α + 1) /
+            Real.Gamma ((n : ℝ) / 2 + k + (α + 1)))) • 1 := by
+  intro H
+  obtain ⟨P, hP, h1⟩ := exists_mem_homogeneousMonogenicSubmodule_zero_sphereInner_self_eq_one hn
+  have h := H 0 P hP h1
+  have hP0 := ((mem_homogeneousMonogenicSubmodule P).1 hP).1
+  rw [gegenbauerInner_eq_smul_sphereInner hn hα hP0 hP0, h1] at h
+  have h' := smul_left_injective ℝ (one_ne_zero (α := EuclideanCliffordAlgebra n)) h
+  have hpos := ballRadialFactor_pos hα (m := n + 0 + 0) (by omega)
+  simp only [add_zero, Nat.cast_zero] at h' hpos
+  rw [ballRadialFactor] at h' hpos
+  have hG : Real.Gamma ((n : ℝ) / 2 + (α + 1)) = Real.Gamma ((n : ℝ) / 2 + α + 1) := by ring_nf
+  rw [hG] at h'
+  field_simp at h'
+  have hΓ : Real.Gamma (α + 1) ≠ 0 := (Real.Gamma_pos_of_pos (by linarith)).ne'
+  have hG2 : Real.Gamma (((n : ℝ) + 2 * α + 2) / 2) ≠ 0 :=
+    (Real.Gamma_pos_of_pos (by have : (0 : ℝ) ≤ n := n.cast_nonneg; linarith)).ne'
+  rw [div_left_inj₀ hG2] at h'
+  exact hA (mul_left_cancel₀ hΓ (by rw [mul_one]; exact h'.symm))
 
 end CliffordAnalysis

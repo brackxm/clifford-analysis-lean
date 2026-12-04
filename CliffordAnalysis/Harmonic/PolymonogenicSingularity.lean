@@ -36,6 +36,8 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ} {Ω : Set (EuclideanPoint n)}

@@ -49,7 +49,11 @@ noncomputable section
 
 open Filter Topology Metric MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {a b : ℕ}
 

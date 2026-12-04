@@ -5,7 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Spherical.Polar
+public import ClassicalAnalysis.Sphere.Polar
+public import CliffordAnalysis.Spherical.Restriction
 
 /-!
 # Bounded sphere means and the right module `ML₂(∂B)`
@@ -18,7 +19,7 @@ sphere integrals of `f + gλ` stay bounded with those of `f` and `g`, and `ML₂
 unitary right `A`-module.
 
 Here `R = 1`, in mathlib's Euclidean model of `ℝⁿ` with the unit sphere `S^{n−1}` and its surface
-measure `σ` (`Spherical/Polar.lean`). The sphere integral at radius `r` is read on `S^{n−1}`,
+measure `σ` (`ClassicalAnalysis/Sphere/Polar.lean`). The sphere integral at radius `r` is read on `S^{n−1}`,
 `∫_{∂B_r} |f|₀² dS = r^{n−1} ∫_{S^{n−1}} |f(rω)|₀² dσ(ω)`, and `|a|₀² = 2ⁿ ∑_A a_A²` in the
 coordinates of the basis `e_A` (the normalization of [BDS82, 24.16, p. 191]).
 
@@ -59,6 +60,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 open MeasureTheory Metric
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

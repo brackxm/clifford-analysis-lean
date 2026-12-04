@@ -6,8 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Spherical.DiracDeltaPowerMul
-public import CliffordAnalysis.Spherical.NormalizedRadialFinitePart
+public import ClassicalAnalysis.RadialDistribution.DiracDeltaPowerMul
+public import ClassicalAnalysis.NormalizedRadial.FinitePart
 
 /-!
 # The comparator challenge: [BDeS04b]

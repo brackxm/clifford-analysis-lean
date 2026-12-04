@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Scalar.Fischer
+public import ClassicalAnalysis.PolynomialFischer.Fischer
 
 /-!
 # Worked example: the harmonic Fischer decomposition of `x₀²` in two variables
@@ -36,6 +36,8 @@ noncomputable section
 open scoped BigOperators
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 namespace Examples
 

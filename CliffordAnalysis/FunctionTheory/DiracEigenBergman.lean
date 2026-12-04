@@ -108,15 +108,6 @@ theorem euclideanClosedBall_subset_diracEigenLiftDomain {Ω : Set (EuclideanPoin
     rw [euclideanNorm, euclideanNorm, hsq]
     exact Real.sqrt_le_sqrt (le_add_of_nonneg_left (sq_nonneg _))
 
-/-- `Fin.tail` as a continuous linear map. -/
-@[deprecated "use `(ContinuousLinearMap.snd ℝ ℝ (EuclideanPoint n)).comp (ckPointEquiv n)`"
-  (since := "2026-11-18")]
-def finTailCLM (n : ℕ) : EuclideanPoint (n + 1) →L[ℝ] EuclideanPoint n :=
-  (ContinuousLinearMap.snd ℝ ℝ (EuclideanPoint n)).comp (ckPointEquiv n).toContinuousLinearMap
-
-@[deprecated "use `ckPointEquiv_apply`" (since := "2026-11-18")]
-theorem finTailCLM_apply (y : EuclideanPoint (n + 1)) : finTailCLM n y = Fin.tail y := rfl
-
 /-- **`(∂₀ + ∂ₓ)(e^{−λx₀} f(x)) = e^{−λx₀}(∂ₓf(x) − λf(x))`**. -/
 theorem ckPointDirac_diracEigenLift (μ : ℝ) {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
     {y : EuclideanPoint (n + 1)} (hf : DifferentiableAt ℝ (fun x => 𝔈 n (f x)) (Fin.tail y)) :
@@ -154,18 +145,6 @@ theorem ckPointDirac_diracEigenLift (μ : ℝ) {f : EuclideanPoint n → Euclide
     Finset.smul_sum]
   rw [mul_smul]
   abel
-
-/-- `x ↦ (x₀, (x₁, …, xₙ))`, measure preserving. -/
-@[deprecated "use `measurePreserving_ckPointEquiv`" (since := "2026-11-18")]
-theorem measurePreserving_piFinSuccAbove_zero :
-    MeasurePreserving (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0) volume
-      (volume.prod volume) :=
-  volume_preserving_piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0
-
-@[deprecated "use `ckPointEquiv_apply`" (since := "2026-11-18")]
-theorem piFinSuccAbove_zero_apply (y : EuclideanPoint (n + 1)) :
-    MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => ℝ) 0 y = (y 0, Fin.tail y) := by
-  simp [MeasurableEquiv.piFinSuccAbove]
 
 theorem diracEigenLiftDomain_eq (r : ℝ) (Ω : Set (EuclideanPoint n)) :
     diracEigenLiftDomain r Ω = ckPointEquiv n ⁻¹' (Ioo (-(r + 1)) (r + 1) ×ˢ Ω) := by
@@ -603,11 +582,6 @@ theorem val_eq_zero (f : DiracEigenSpace μ hΩ) {x : EuclideanPoint n} (hx : x 
     f.val x = 0 :=
   (FunctionSubspace.val_mem f).2 x hx
 
-@[deprecated (since := "2026-11-18")] alias val_injective := FunctionSubspace.val_injective
-@[deprecated (since := "2026-11-18")] alias val_add := FunctionSubspace.val_add
-@[deprecated (since := "2026-11-18")] alias val_sub := FunctionSubspace.val_sub
-@[deprecated (since := "2026-11-18")] alias val_cliffordSmul := FunctionSubspace.val_cliffordSmul
-
 theorem val_smul (r : ℝ) (f : DiracEigenSpace μ hΩ) :
     (r • f).val = fun x => f.val x * algebraMap ℝ (EuclideanCliffordAlgebra n) r :=
   funext fun x => by
@@ -756,8 +730,6 @@ theorem exists_norm_val_le (t : EuclideanPoint n) (ht : t ∈ Ω) :
 /-- Evaluation at `t ∈ Ω`, bounded by [BSVA, Theorem 1.1]. -/
 def evalCLM (t : EuclideanPoint n) (ht : t ∈ Ω) : DiracEigenSpace μ hΩ →L[ℝ] CliffordSelf n :=
   FunctionSubspace.evalCLM t (exists_norm_val_le t ht)
-
-@[deprecated (since := "2026-11-18")] alias evalConj := FunctionSubspace.evalConj
 
 theorem continuous_traceFunctional_evalConj (t : EuclideanPoint n) (ht : t ∈ Ω) :
     Continuous (traceFunctional ∅ (FunctionSubspace.evalConj (S := diracEigenSubmodule μ hΩ) t)) :=
@@ -1248,11 +1220,6 @@ variable {μ : ℝ}
 theorem val_mem (f : DiracEigenGaussSpace n μ) : IsDiracEigenGaussL2 μ f.val :=
   FunctionSubspace.val_mem f
 
-@[deprecated (since := "2026-11-18")] alias val_injective := FunctionSubspace.val_injective
-@[deprecated (since := "2026-11-18")] alias val_add := FunctionSubspace.val_add
-@[deprecated (since := "2026-11-18")] alias val_sub := FunctionSubspace.val_sub
-@[deprecated (since := "2026-11-18")] alias val_cliffordSmul := FunctionSubspace.val_cliffordSmul
-
 theorem val_smul (r : ℝ) (f : DiracEigenGaussSpace n μ) :
     (r • f).val = fun x => f.val x * algebraMap ℝ (EuclideanCliffordAlgebra n) r :=
   funext fun x => by
@@ -1406,8 +1373,6 @@ theorem exists_norm_val_le (t : EuclideanPoint n) :
 /-- Evaluation at `t`, bounded by [BSVA, Theorem 2.1]. -/
 def evalCLM (t : EuclideanPoint n) : DiracEigenGaussSpace n μ →L[ℝ] CliffordSelf n :=
   FunctionSubspace.evalCLM t (exists_norm_val_le t)
-
-@[deprecated (since := "2026-11-18")] alias evalConj := FunctionSubspace.evalConj
 
 theorem continuous_traceFunctional_evalConj (t : EuclideanPoint n) :
     Continuous (traceFunctional ∅

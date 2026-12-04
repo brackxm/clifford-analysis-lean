@@ -49,6 +49,8 @@ noncomputable section
 
 open Complex
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- **`Cl_{0,1} → ℂ`**, `e₁ ↦ i`: the lift of `v ↦ v₀ i`, whose square is `−v₀² = Q(v)`. -/

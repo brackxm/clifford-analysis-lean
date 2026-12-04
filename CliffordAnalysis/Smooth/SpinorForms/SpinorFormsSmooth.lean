@@ -39,6 +39,8 @@ See the reference key in `references.md`.
 
 open Finset
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {m : ℕ}
@@ -92,14 +94,10 @@ def primitiveFormWitnessLinear (A : Finset (Fin 3)) : EuclideanPoint 3 →ₗ[�
   if A = {0} then (LinearMap.proj 1).smulRight (𝔢₃ 1)
   else if A = {1} then (LinearMap.proj 1).smulRight (𝔢₃ 0) else 0
 
-@[deprecated (since := "2026-11-18")] alias lemma26WitnessLinear := primitiveFormWitnessLinear
-
 /-- **The witness** `p = y₁ e₁ dx₀ + y₁ e₀ dx₁`, a primitive `1`-form on `ℝ³` with
 `d p = −e₁ dx₀ ∧ dx₁` (coordinates indexed from `0`). -/
 def primitiveFormWitness (A : Finset (Fin 3)) : smoothCliffordSubmodule 3 :=
   ⟨fun y => primitiveFormWitnessLinear A y, contDiff_cliffordCoordinates_linearMap _⟩
-
-@[deprecated (since := "2026-11-18")] alias lemma26Witness := primitiveFormWitness
 
 theorem isPrimitiveForm_primitiveFormWitness : IsPrimitiveForm 1 primitiveFormWitness := by
   refine ⟨fun A hA => ?_, ?_⟩
@@ -114,9 +112,6 @@ theorem isPrimitiveForm_primitiveFormWitness : IsPrimitiveForm 1 primitiveFormWi
       Pi.smul_apply, primitiveFormWitness, smul_eq_mul, ZeroMemClass.coe_zero, Pi.zero_apply]
     fin_cases A <;> simp (config := {decide := true}) [primitiveFormWitnessLinear, formSign,
       Fin.sum_univ_three, hanti]
-
-@[deprecated (since := "2026-11-18")] alias isPrimitiveForm_lemma26Witness :=
-  isPrimitiveForm_primitiveFormWitness
 
 theorem diracContract_diracContract_formDeriv_primitiveFormWitness_ne_zero :
     diracContract (diracContract (formDeriv (smoothPartialLinear 3) primitiveFormWitness)) ≠ 0 := by
@@ -142,10 +137,6 @@ theorem diracContract_diracContract_formDeriv_primitiveFormWitness_ne_zero :
         ((1 / 2 : ℝ) + 1 / 2) • (1 : EuclideanCliffordAlgebra 3) := by norm_num
     _ = (1 / 2 : ℝ) • ((1 : EuclideanCliffordAlgebra 3) + 1) := by rw [add_smul, smul_add]
     _ = 0 := by rw [h2, smul_zero]
-
-@[deprecated (since := "2026-11-18")]
-alias diracContract_diracContract_formDeriv_lemma26Witness_ne_zero :=
-  diracContract_diracContract_formDeriv_primitiveFormWitness_ne_zero
 
 /-- **The printed `∂_x^{(j−1)}` of Lemma 2.6 fails** [DSS92, IV.2, Lemma 2.6, p. 371]: for smooth
 forms on `ℝ³`, `j = 1`, `k = 2`, `w = dx ∧ p` with the primitive `p = y₁ e₁ dx₀ + y₁ e₀ dx₁`,

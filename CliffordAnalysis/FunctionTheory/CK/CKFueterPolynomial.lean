@@ -39,6 +39,8 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv
@@ -186,8 +188,6 @@ def ckPartialWord : {d : ℕ} → (Fin d → Fin (n + 1)) →
   | 0, _, Q => Q
   | _ + 1, s, Q => ckPartialWord (Fin.tail s) (ckPartial (s 0) Q)
 
-@[deprecated (since := "2026-11-18")] alias ckIterPartial := ckPartialWord
-
 theorem contDiff_coords_ckPartialWord {d : ℕ} (s : Fin d → Fin (n + 1))
     {Q : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
     (hQ : ContDiff ℝ ∞ (fun y => 𝔈 n (Q y))) :
@@ -195,9 +195,6 @@ theorem contDiff_coords_ckPartialWord {d : ℕ} (s : Fin d → Fin (n + 1))
   induction d generalizing Q with
   | zero => exact hQ
   | succ d ih => exact ih (Fin.tail s) (contDiff_coords_ckPartial hQ (s 0))
-
-@[deprecated (since := "2026-11-18")]
-alias contDiff_coords_ckIterPartial := contDiff_coords_ckPartialWord
 
 /-! ## Homogeneous functions -/
 
@@ -292,8 +289,6 @@ theorem ckPartialWord_eq_const {d : ℕ} {Q : EuclideanPoint (n + 1) → Euclide
   | succ d ih =>
     exact ih (contDiff_coords_ckPartial hQ _)
       (by simpa using ckHomogeneous_ckPartial hQ hh (s 0)) (Fin.tail s)
-
-@[deprecated (since := "2026-11-18")] alias ckIterPartial_eq_const := ckPartialWord_eq_const
 
 /-! ## Fueter's formula -/
 
@@ -483,9 +478,6 @@ theorem ckPartialWord_ckAxisMonomial_smul {d : ℕ} (s : Fin d → Fin n) (j : �
       ih (Fin.tail s) (contDiff_coords_ckPartial hP _)]
     rfl
 
-@[deprecated (since := "2026-11-18")]
-alias ckIterPartial_ckAxisMonomial_smul := ckPartialWord_ckAxisMonomial_smul
-
 theorem ckPartialWord_finset_sum {d : ℕ} (s : Fin d → Fin (n + 1)) {ι : Type*} (t : Finset ι)
     {F : ι → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
     (hF : ∀ i ∈ t, ContDiff ℝ ∞ (fun y => 𝔈 n (F i y))) :
@@ -500,15 +492,11 @@ theorem ckPartialWord_finset_sum {d : ℕ} (s : Fin d → Fin (n + 1)) {ι : Typ
     rw [h, ih (Fin.tail s) fun i hi => contDiff_coords_ckPartial (hF i hi) _]
     rfl
 
-@[deprecated (since := "2026-11-18")] alias ckIterPartial_finset_sum := ckPartialWord_finset_sum
-
 theorem ckPartialWord_zero_fun {d : ℕ} (s : Fin d → Fin (n + 1)) :
     ckPartialWord s (fun _ : EuclideanPoint (n + 1) => (0 : EuclideanCliffordAlgebra n)) =
       fun _ => 0 := by
   have := ckPartialWord_finset_sum s (∅ : Finset ℕ) (F := fun _ _ => 0) (by simp)
   simpa using this
-
-@[deprecated (since := "2026-11-18")] alias ckIterPartial_zero_fun := ckPartialWord_zero_fun
 
 /-- **Fueter's formula for `Dᵏ`** [DB78, Proposition 2.3, Corollary 1]: a smooth `Q`, homogeneous of
 degree `d`, with `DᵏQ = 0`, `k ≤ d + 1`, is

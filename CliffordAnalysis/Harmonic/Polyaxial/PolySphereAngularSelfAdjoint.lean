@@ -5,9 +5,10 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereAngularSymmetry
+public import ClassicalAnalysis.Sphere.PolySphereAngularSymmetry
 public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialSignLaurent
 public import CliffordAnalysis.Polynomial.HarmonicScalarPart
+public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereKernelL2
 
 /-!
 # `Γ_{ω_j}` is symmetric on a product of spheres
@@ -33,6 +34,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 open MeasureTheory Set
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

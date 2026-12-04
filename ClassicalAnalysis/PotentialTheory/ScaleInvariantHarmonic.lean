@@ -26,7 +26,7 @@ degree-zero function is a function on `S^{n-1}`, harmonic becomes annihilated by
 Laplace–Beltrami operator, and integrating against the function itself on the sphere
 kills its gradient.  That needs a Laplace–Beltrami operator and Green's formula on the
 sphere, which neither mathlib nor the library has (the library's surface measure,
-`Spherical/Polar.lean`, came later and carries neither), so the proof here integrates over `E`
+`ClassicalAnalysis/Sphere/Polar.lean`, came later and carries neither), so the proof here integrates over `E`
 instead, against a radial cut-off supported in an annulus.
 
 **The argument.**  Fix `x₀ ≠ 0`, and let `φ x = ψ (‖x‖²)` for a bump `ψ` equal to `1` at

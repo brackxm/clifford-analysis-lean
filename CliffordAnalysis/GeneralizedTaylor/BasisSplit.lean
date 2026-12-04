@@ -51,6 +51,8 @@ noncomputable section
 
 open MvPolynomial
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 section Words

@@ -48,6 +48,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- **The coefficients of a power series in the radius**: if `∑ⱼ Rʲ aⱼ = Rᵏ b` for every `R ∈ (0, ρ)`, with
@@ -225,7 +227,6 @@ theorem laurentKernel_eq_sum_iteratedFDeriv (k : ℕ) (u y : 𝔼) :
   simp only
   rw [hu, ContinuousMultilinearMap.map_sum]
   simp only [ContinuousMultilinearMap.map_smul_univ, Finset.smul_sum, smul_smul]
-
 
 /-- The points of the unit sphere are nonzero. -/
 theorem euclideanSpaceEquiv_unitSphere_ne_zero (u : unitSphere (n + 1)) : 𝔢 (u : 𝔼) ≠ 0 := fun h => by
@@ -420,21 +421,12 @@ theorem exists_eq_sum_cauchyKernelPartial_of_isOuterSphericalMonogenic (hn : 1 �
 
 /-! ### The derivatives of the Cauchy kernel are outer spherical monogenics -/
 
-/-- Iterated coordinate derivatives `∂_{i₀} ∂_{i₁} ⋯ ∂_{i_{k−1}} f`. -/
-@[deprecated "use `smoothPartialWord (List.ofFn i)`" (since := "2026-11-18")]
-def smoothPartialIter {m k : ℕ} (i : Fin k → Fin m) (f : EuclideanPoint m → EuclideanCliffordAlgebra m) :
-    EuclideanPoint m → EuclideanCliffordAlgebra m :=
-  smoothPartialWord (List.ofFn i) f
-
 /-- Iterated coordinate derivatives of a monogenic function are monogenic on an open set. -/
 theorem SmoothMonogenicOnNhd.smoothPartialWord {m : ℕ} {f : EuclideanPoint m → EuclideanCliffordAlgebra m}
     {Ω : Set (EuclideanPoint m)} (hf : SmoothMonogenicOnNhd f Ω) (hΩ : IsOpen Ω) :
     ∀ L : List (Fin m), SmoothMonogenicOnNhd (CliffordAnalysis.smoothPartialWord L f) Ω
   | [] => hf
   | i :: L => smoothMonogenicOnNhd_smoothPartial (hf.smoothPartialWord hΩ L) hΩ i
-
-@[deprecated (since := "2026-11-18")]
-alias SmoothMonogenicOnNhd.smoothPartialIter := SmoothMonogenicOnNhd.smoothPartialWord
 
 /-- **Iterated coordinate derivatives are the iterated derivative on the basis vectors**, on an open set where `f` is
 smooth. -/
@@ -461,9 +453,6 @@ theorem cliffordCoordinates_smoothPartialWord_ofFn {m : ℕ} {f : EuclideanPoint
       fderiv_continuousMultilinear_apply_const_apply hfd, iteratedFDeriv_succ_apply_left]
     rfl
 
-@[deprecated (since := "2026-11-18")]
-alias cliffordCoordinates_smoothPartialIter := cliffordCoordinates_smoothPartialWord_ofFn
-
 /-- The iterated derivative of `f ∘ g`, `g` linear, at a point mapped into an open set on which `f` is smooth. -/
 theorem iteratedFDeriv_comp_continuousLinearMap_of_isOpen {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G] (g : G →L[ℝ] E)
@@ -473,7 +462,6 @@ theorem iteratedFDeriv_comp_continuousLinearMap_of_isOpen {E F G : Type*} [Norme
   rw [← iteratedFDerivWithin_of_isOpen k hs' hx, ← iteratedFDerivWithin_of_isOpen k hs hx]
   exact g.iteratedFDerivWithin_comp_right hf hs.uniqueDiffOn hs'.uniqueDiffOn hx
     (by exact_mod_cast (ENat.natCast_lt_top k).le)
-
 
 /-- The Cauchy kernel is smooth off the origin, in coordinates on `ℝ^{n+1}` and on `𝔼`. -/
 theorem cliffordSmoothOn_cauchyKernel_compl : CliffordSmoothOn (cauchyKernel (n + 1)) {0}ᶜ :=
@@ -501,9 +489,6 @@ theorem cauchyKernelPartial_eq_smoothPartialWord {k : ℕ} (i : Fin k → Fin (n
     iteratedFDeriv_comp_continuousLinearMap_of_isOpen _ isOpen_compl_singleton
       (cliffordSmoothOn_iff.1 cliffordSmoothOn_cauchyKernel_compl) (by simpa using hy)]
   simp [euclideanSpaceEquiv_single]
-
-@[deprecated (since := "2026-11-18")]
-alias cauchyKernelPartial_eq_smoothPartialIter := cauchyKernelPartial_eq_smoothPartialWord
 
 /-- **Homogeneity of the derivatives of the Cauchy kernel**: `∂_{i₁} ⋯ ∂_{iₖ} E(tY) = t^{−(k+n)} ∂_{i₁} ⋯ ∂_{iₖ} E(Y)`,
 `t > 0`, `Y ≠ 0`, from `E(tY) = t^{−n} E(Y)` and the chain rule for `Y ↦ tY`. -/
@@ -577,7 +562,6 @@ theorem outerSphericalMonogenicSubmodule_eq_span_cauchyKernelPartial (hn : 1 ≤
   · rintro _ ⟨⟨i, c⟩, rfl⟩
     exact isOuterSphericalMonogenic_cauchyKernelPartial hn i c
 
-
 /-! ### Right monogenicity -/
 
 /-- **Reversion commutes with coordinate derivatives** on an open set where `f` is smooth. -/
@@ -607,9 +591,6 @@ theorem smoothReverse_smoothPartialWord_eqOn {m : ℕ} {f : EuclideanPoint m →
       smoothReverse_smoothPartial_eqOn (hf.smoothPartialWord hΩ L) hΩ i hx]
     exact smoothPartial_eqOn_of_eqOn hΩ (smoothReverse_smoothPartialWord_eqOn hf hΩ L) i hx
 
-@[deprecated (since := "2026-11-18")]
-alias smoothReverse_smoothPartialIter_eqOn := smoothReverse_smoothPartialWord_eqOn
-
 /-- **Coordinate derivatives of right monogenic functions are right monogenic** on an open set, by reversion. -/
 theorem SmoothRightMonogenicOnNhd.smoothPartialWord {m : ℕ} {f : EuclideanPoint m → EuclideanCliffordAlgebra m}
     {Ω : Set (EuclideanPoint m)} (hf : SmoothRightMonogenicOnNhd f Ω) (hΩ : IsOpen Ω) (L : List (Fin m)) :
@@ -624,9 +605,6 @@ theorem SmoothRightMonogenicOnNhd.smoothPartialWord {m : ℕ} {f : EuclideanPoin
   exact (smoothMonogenicOnNhd_congr hΩ (smoothReverse_smoothPartialWord_eqOn hs hΩ L)).2
     (hf.smoothPartialWord hΩ L)
 
-@[deprecated (since := "2026-11-18")]
-alias SmoothRightMonogenicOnNhd.smoothPartialIter := SmoothRightMonogenicOnNhd.smoothPartialWord
-
 /-- **The derivatives of the Cauchy kernel are right monogenic as well** [BDS82, 12.1.5, p. 87]: the
 `∂_{i₁} ⋯ ∂_{iₖ} E` are left and right outer spherical monogenics, `E` being two-sided monogenic off the origin. -/
 theorem smoothRightMonogenicOnNhd_cauchyKernelPartial_one {k : ℕ} (i : Fin k → Fin (n + 1)) :
@@ -635,7 +613,6 @@ theorem smoothRightMonogenicOnNhd_cauchyKernelPartial_one {k : ℕ} (i : Fin k �
   rw [smoothRightMonogenicOnNhd_iff_smoothMonogenicOnNhd_smoothReverse] at h ⊢
   refine (smoothMonogenicOnNhd_congr isOpen_compl_singleton fun y hy => ?_).1 h
   simp only [smoothReverse, cauchyKernelPartial_eq_smoothPartialWord i 1 hy, mul_one]
-
 
 /-! ### The independence half of [BDS82, 12.1.6] -/
 

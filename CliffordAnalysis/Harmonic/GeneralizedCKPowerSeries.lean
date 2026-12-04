@@ -48,6 +48,8 @@ noncomputable section
 open Finset Filter Topology Set
 open scoped ENNReal NNReal
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -68,9 +70,6 @@ theorem polyScalarMul_tmul (q : MvPolynomial (Fin n) ℝ) (a : EuclideanClifford
     polyScalarMul q (CliffordPolynomial.tmul a p) = CliffordPolynomial.tmul a (q * p) :=
   rfl
 
-@[deprecated (since := "2026-11-18")] alias polyMulRight := polynomialRightMul
-@[deprecated (since := "2026-11-18")] alias polyMulRight_tmul := polynomialRightMul_tmul
-
 /-- Induction on Clifford polynomials through the pure tensors `CliffordPolynomial.tmul a p`. -/
 @[elab_as_elim]
 private theorem tmul_induction {motive : CliffordPolynomial n → Prop} (F : CliffordPolynomial n)
@@ -88,9 +87,6 @@ theorem cliffordPolynomialRealize_polyScalarMul (q : MvPolynomial (Fin n) ℝ) (
         MvPolynomial.eval_mul, mul_smul]
   | add F G hF hG => simp only [map_add, Pi.add_apply, hF, hG, smul_add]
 
-@[deprecated (since := "2026-11-18")] alias cliffordPolynomialRealize_polyMulRight :=
-  cliffordPolynomialRealize_polynomialRightMul
-
 theorem polyScalarMul_zero_left (F : CliffordPolynomial n) : polyScalarMul 0 F = 0 := by
   induction F using tmul_induction with
   | tmul a p => rw [polyScalarMul_tmul, zero_mul, CliffordPolynomial.tmul_zero]
@@ -102,8 +98,6 @@ theorem polyScalarMul_neg_left (q : MvPolynomial (Fin n) ℝ) (F : CliffordPolyn
   | tmul a p =>
       simp only [polyScalarMul_tmul, CliffordPolynomial.tmul, neg_mul, TensorProduct.tmul_neg]
   | add F G hF hG => rw [map_add, map_add, hF, hG, neg_add]
-
-@[deprecated (since := "2026-11-18")] alias polyMulRight_zero := polynomialRightMul_zero_left
 
 /-- **Leibniz' rule** `∂ᵢ(q F) = (∂ᵢ q) F + q ∂ᵢ F`. -/
 theorem polynomialPartialDerivative_polyScalarMul (i : Fin n) (q : MvPolynomial (Fin n) ℝ)
@@ -126,22 +120,6 @@ theorem polynomialCoordinateMultiplication_polyScalarMul (i : Fin n) (q : MvPoly
       simp only [polyScalarMul_tmul, polynomialCoordinateMultiplication_tmul, mul_left_comm]
   | add F G hF hG => rw [map_add, map_add, hF, hG, map_add, map_add]
 
-@[deprecated "use `← polynomialRightMul_polynomialPartialDerivative`" (since := "2026-11-18")]
-theorem polynomialPartialDerivative_polyMulRight (i : Fin n) (c : EuclideanCliffordAlgebra n)
-    (F : CliffordPolynomial n) :
-    polynomialPartialDerivative i (polynomialRightMul c F) =
-      polynomialRightMul c (polynomialPartialDerivative i F) :=
-  (polynomialRightMul_polynomialPartialDerivative i c F).symm
-
-@[deprecated "use `← polynomialRightMul_polynomialCoordinateMultiplication`" (since := "2026-11-18")]
-theorem polynomialCoordinateMultiplication_polyMulRight (i : Fin n) (c : EuclideanCliffordAlgebra n)
-    (F : CliffordPolynomial n) :
-    polynomialCoordinateMultiplication i (polynomialRightMul c F) =
-      polynomialRightMul c (polynomialCoordinateMultiplication i F) :=
-  (polynomialRightMul_polynomialCoordinateMultiplication i c F).symm
-
-@[deprecated (since := "2026-11-18")] alias polyMulRight_smul := polynomialRightMul_smul
-
 theorem polynomialRightMul_blockDirac (S : Finset (Fin n)) (c : EuclideanCliffordAlgebra n)
     (f : CliffordPolynomial n) :
     polynomialRightMul c (blockDirac S f) = blockDirac S (polynomialRightMul c f) := by
@@ -153,18 +131,6 @@ theorem polynomialRightMul_blockEuler (S : Finset (Fin n)) (c : EuclideanCliffor
     polynomialRightMul c (blockEuler S f) = blockEuler S (polynomialRightMul c f) := by
   simp only [blockEuler_apply, map_sum, polynomialRightMul_polynomialPartialDerivative,
     polynomialRightMul_polynomialCoordinateMultiplication]
-
-@[deprecated "use `← polynomialRightMul_blockDirac`" (since := "2026-11-18")]
-theorem blockDirac_polyMulRight (U : Finset (Fin n)) (c : EuclideanCliffordAlgebra n)
-    (F : CliffordPolynomial n) :
-    blockDirac U (polynomialRightMul c F) = polynomialRightMul c (blockDirac U F) :=
-  (polynomialRightMul_blockDirac U c F).symm
-
-@[deprecated "use `← polynomialRightMul_blockEuler`" (since := "2026-11-18")]
-theorem blockEuler_polyMulRight (U : Finset (Fin n)) (c : EuclideanCliffordAlgebra n)
-    (F : CliffordPolynomial n) :
-    blockEuler U (polynomialRightMul c F) = polynomialRightMul c (blockEuler U F) :=
-  (polynomialRightMul_blockEuler U c F).symm
 
 /-- `∂_U (q F) = ∑_{i ∈ U} eᵢ (∂ᵢ q) F + q ∂_U F`. -/
 theorem blockDirac_polyScalarMul (U : Finset (Fin n)) (q : MvPolynomial (Fin n) ℝ)

@@ -7,6 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.MonogenicDimension
+public import ClassicalAnalysis.PolynomialFischer.HarmonicDimension
 
 /-!
 # Dimension of the homogeneous harmonic Clifford polynomials
@@ -16,7 +17,7 @@ This file counts `homogeneousHarmonicSubmodule n d`, the degree-`d` homogeneous
 
 `finrank ℝ (homogeneousHarmonicSubmodule n (d+2)) = 2^n * (C(n+d+1, d+2) - C(n+d-1, d))`.
 
-It is the Clifford-valued counterpart of `CliffordAnalysis.Scalar.HarmonicDimension`, and the
+It is the Clifford-valued counterpart of `ClassicalAnalysis.PolynomialFischer.HarmonicDimension`, and the
 proof is the same telescoping: the *harmonic* Fischer decomposition
 `f = ∑_{2j ≤ d} |x|^{2j} h_{d-2j}` exists (`homogeneousHarmonicFischer_reconstruction` together
 with `homogeneousHarmonicFischer_reconstruction_components`) and its coefficients are unique
@@ -53,6 +54,8 @@ open scoped BigOperators
 noncomputable section
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-! ### Radial powers as a linear map -/
 
@@ -311,5 +314,31 @@ theorem homogeneousHarmonicSubmodule_ne_bot {n : ℕ} (hn : 2 ≤ n) (d : ℕ) :
   obtain ⟨hhom, hmono⟩ := (mem_homogeneousMonogenicSubmodule f).mp hf
   exact (mem_homogeneousHarmonicSubmodule f).mpr
     ⟨hhom, PolynomialMonogenic.polynomialHarmonic f hmono⟩
+
+/-! ### Comparison with the Clifford-valued count
+
+The Clifford coefficients are inert for the Laplacian, so the Clifford-valued harmonic space
+should be `2 ^ n` copies of the scalar one.  Both closed forms are known, so this is arithmetic
+rather than a new decomposition — but it is the statement a reader will want, and having it
+proved stops the two formulas from drifting apart. -/
+
+/-- The Clifford-valued harmonic dimension is `2 ^ n` times the scalar one. -/
+theorem finrank_homogeneousHarmonic_eq_two_pow_mul_scalar
+    {n : ℕ} (hn : 0 < n) (d : ℕ) :
+    Module.finrank ℝ (HomogeneousHarmonicPolynomial n (d + 2)) =
+      2 ^ n * Module.finrank ℝ ↥(scalarHarmonicSubmodule n (d + 2)) := by
+  rw [finrank_homogeneousHarmonic_closedForm hn d, finrank_scalarHarmonic_closedForm hn d]
+
+/-- **The dimension of the Clifford-valued `H_k(ℝⁿ)` as a quotient** [BDS10, §7, p. 18]: for
+`n ≥ 1` and `k ≥ 2`, `2ⁿ (n + 2k − 2)/(n + k − 2) C(n + k − 2, k)`. -/
+theorem finrank_homogeneousHarmonic_eq_two_pow_mul_div_mul_choose {n k : ℕ} (hn : 0 < n)
+    (hk : 2 ≤ k) :
+    (Module.finrank ℝ (HomogeneousHarmonicPolynomial n k) : ℝ) =
+      2 ^ n * (((n + 2 * k - 2 : ℕ) : ℝ) / ((n + k - 2 : ℕ) : ℝ)) * ((n + k - 2).choose k : ℝ) := by
+  obtain ⟨d, rfl⟩ : ∃ d, k = d + 2 := ⟨k - 2, by omega⟩
+  rw [finrank_homogeneousHarmonic_eq_two_pow_mul_scalar hn d, Nat.cast_mul,
+    finrank_scalarHarmonic_eq_div_mul_choose hn (by omega), mul_assoc]
+  push_cast
+  rfl
 
 end CliffordAnalysis

@@ -7,8 +7,9 @@ module
 
 public import ClassicalAnalysis.Calculus.PolydiscCauchy
 public import CliffordAnalysis.Distribution.FundamentalSolutionComponents
-public import CliffordAnalysis.FunctionTheory.BochnerMartinelliBall
+public import ClassicalAnalysis.PotentialTheory.BochnerMartinelliBall
 public import CliffordAnalysis.Smooth.MultivectorDirac
+public import CliffordAnalysis.FunctionTheory.CK.CKBochnerMartinelliFormula
 
 /-!
 # [BDeSLES12]: On fundamental solutions in Clifford analysis

@@ -35,6 +35,8 @@ noncomputable section
 
 open Filter Topology Metric Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -75,7 +77,6 @@ theorem exists_polynomialMonogenic_norm_sub_lt (hn : 2 ≤ n)
     simp only [cliffordCoordinatesL2, cliffordCoordinates, map_sum, map_smul, Finset.sum_apply,
       Pi.smul_apply, hQf, sub_zero]
 
-
 /-- **A uniformly dominated series of monogenic functions is monogenic** [DSS92, II.0.2.2, Corollary 1], `n ≥ 2`:
 for `Fₖ` `C²` with `D Fₖ = 0` on an open `Ω` and `|Fₖ| ≤ uₖ` there with `∑ uₖ < ∞`, the sum `∑ₖ Fₖ` is `C²` with
 `D = 0` on `Ω`, by the Weierstrass M-test and `smoothDirac_eqOn_zero_of_tendstoLocallyUniformlyOn_sum`. -/
@@ -94,28 +95,11 @@ theorem monogenicOn_tsum (hn : 2 ≤ n) {F : ℕ → EuclideanPoint n → Euclid
   · funext y
     simp only [cliffordCoordinatesL2, cliffordCoordinates_apply, LinearEquiv.apply_symm_apply]
 
-
 theorem euclideanNorm_le_sub_add (x c : EuclideanPoint n) :
     euclideanNorm x ≤ euclideanNorm (x - c) + euclideanNorm c := by
   rw [← norm_euclideanSpaceEquiv_symm, ← norm_euclideanSpaceEquiv_symm, ← norm_euclideanSpaceEquiv_symm]
   calc ‖(𝔢).symm x‖ = ‖(𝔢).symm (x - c) + (𝔢).symm c‖ := by rw [← map_add, sub_add_cancel]
     _ ≤ _ := norm_add_le _ _
-
-/-- The closed Euclidean ball `|x − c| ≤ r` of the coordinate model is compact. -/
-theorem isCompact_euclideanNorm_sub_le (c : EuclideanPoint n) (r : ℝ) :
-    IsCompact {x : EuclideanPoint n | euclideanNorm (x - c) ≤ r} := by
-  have h : {x : EuclideanPoint n | euclideanNorm (x - c) ≤ r} = 𝔢 '' closedBall ((𝔢).symm c) r := by
-    ext x
-    simp only [mem_ofPred_eq, mem_image, mem_closedBall, dist_eq_norm]
-    constructor
-    · intro hx
-      refine ⟨(𝔢).symm x, ?_, by simp⟩
-      rw [← map_sub, norm_euclideanSpaceEquiv_symm]; exact hx
-    · rintro ⟨y, hy, rfl⟩
-      rw [← euclideanNorm_euclideanSpaceEquiv, map_sub, ContinuousLinearEquiv.apply_symm_apply] at hy
-      exact hy
-  rw [h]
-  exact (isCompact_closedBall _ _).image (𝔢).continuous
 
 /-- Points `aₖ` with `|aₖ| → ∞` are separated from any `y`: for a set `E` of indices containing
 those with `aₖ = y`, a closed ball around `y` misses every `aₖ`, `k ∉ E`. -/

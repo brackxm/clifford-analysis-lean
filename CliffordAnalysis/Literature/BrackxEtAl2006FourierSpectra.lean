@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.SphericalMonogenicFourier
-public import CliffordAnalysis.Scalar.HeckeFourier
+public import ClassicalAnalysis.PolynomialFischer.HeckeFourier
 public import CliffordAnalysis.Harmonic.MonogenicModule
 public import CliffordAnalysis.Distribution.FundamentalSolution
 
@@ -64,7 +64,7 @@ Where the formal statement departs from the paper:
   (3.6) for `l < p` on test functions, `Δˡ(Pₖφ)(0) = 0`;
 * Theorem 2's proof cases (i)–(iii) are its statement for `λ ∈ Ω`, `λ = −m − 2p − 2l`, `λ = 2l`; (4.2)
   is stated with `T*_{2l,p}` written out;
-* (4.1) is stated as in `Scalar/HeckeFourier.lean`, for a harmonic polynomial, with `λ = −a`;
+* (4.1) is stated as in `ClassicalAnalysis/PolynomialFischer/HeckeFourier.lean`, for a harmonic polynomial, with `λ = −a`;
 * §2 is stated in the facts it recalls that the paper uses: `∂E_m = δ`, monogenic functions are
   harmonic, the formulas for `∂(xP_p)`, `∂(P_px)`, `ΔP_p`, `Δ(xP_p)`, `Δ(P_px)`, and the five
   Fourier formulas; the rest of §2 (the algebra `R_{0,m}`, conjugation, spherical co-ordinates) is

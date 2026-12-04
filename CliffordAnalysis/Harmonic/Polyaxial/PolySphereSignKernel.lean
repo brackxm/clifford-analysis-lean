@@ -56,6 +56,8 @@ noncomputable section
 
 open MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- Realizing `c • G`, `c ∈ Cl_{0,n}`, multiplies the values by `c` on the left. -/

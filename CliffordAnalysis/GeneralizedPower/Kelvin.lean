@@ -37,6 +37,8 @@ noncomputable section
 open Filter Topology Set
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -128,12 +130,6 @@ theorem ckReflectedInversion_zero_fst (f : ℝ × EuclideanPoint n → Euclidean
       -(euclideanNormSq x ^ (-((n : ℝ) + 1) / 2) • ιₙ x) * f (0, (euclideanNormSq x)⁻¹ • x) := by
   simp only [ckInversion]
   rw [ckCauchyKernel_zero_fst, neg_ckInversionMap_zero_fst]
-
-@[deprecated "use `euclideanNormSq_normSq_inv_smul`, which needs no hypothesis"
-  (since := "2026-11-18"), nolint unusedArguments]
-theorem euclideanNormSq_inv_smul {x : EuclideanPoint n} (_hx : 0 < euclideanNormSq x) :
-    euclideanNormSq ((euclideanNormSq x)⁻¹ • x) = (euclideanNormSq x)⁻¹ :=
-  euclideanNormSq_normSq_inv_smul x
 
 /-- **The inversion of the inner generalized powers** [DSS92, III.2.3, Remarks 2.3.2 (3), (2.11),
 pp. 322–323], `n ≥ 2`: on `{|x₀| < |x|}`, `J [CK(|x|^α Pₖ)] = −CK(x |x|^{−n−1−α−2k} Pₖ)`. -/

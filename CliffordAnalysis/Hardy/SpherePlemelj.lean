@@ -725,7 +725,7 @@ theorem spherePositionL2_sphereSmoothL2 {U : EuclideanPoint n → EuclideanCliff
     spherePositionL2 n (sphereSmoothL2 hU) = sphereSmoothL2 hU' := by
   have h : sphereL2Clifford (spherePositionL2 n (sphereSmoothL2 hU)) =ᵐ[sphereMeasure n]
       sphereL2Clifford (sphereSmoothL2 hU') := by
-    filter_upwards [sphereL2Clifford_spherePositionL2 (sphereSmoothL2 hU),
+    filter_upwards [CliffordAnalysis.sphereL2Clifford_spherePositionL2_ae_eq (sphereSmoothL2 hU),
       sphereL2Clifford_sphereSmoothL2 hU, sphereL2Clifford_sphereSmoothL2 hU'] with η h1 h2 h3
     rw [h1, h2, h3]
   exact Lp.ext (h.mono fun η hη => (cliffordEuclideanCoord n).symm.injective hη)

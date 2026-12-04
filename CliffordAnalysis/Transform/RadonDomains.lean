@@ -49,6 +49,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -74,9 +76,6 @@ theorem smoothCKMonogenicOnNhd_generalizedRadonTransform_of_lt
     have : 0 < 1 - ∑ j, p.2 j * t j := by linarith
     positivity
   exact (add_pos_of_pos_of_nonneg h1 (by positivity)).ne'
-
-@[deprecated (since := "2026-11-18")] alias smoothCKMonogenicOnNhd_radonTransform_of_lt :=
-  smoothCKMonogenicOnNhd_generalizedRadonTransform_of_lt
 
 /-! ### The domain `Π̃(R)` -/
 
@@ -129,10 +128,6 @@ theorem smoothCKMonogenicOnNhd_generalizedRadonTransform_radonDomainTilde
       obtain ⟨q, -, hq1, hq⟩ := exists_bound_radonDomainTilde hR hp
       exact (hq t (hsupp ht)).trans_lt hq1
 
-@[deprecated (since := "2026-11-18")]
-alias smoothCKMonogenicOnNhd_radonTransform_radonDomainTilde :=
-  smoothCKMonogenicOnNhd_generalizedRadonTransform_radonDomainTilde
-
 /-- **The Radon transform on `Π̃(R)` as an absolutely convergent series** [BDS82, 33.12,
 p. 292]: for a density supported in `∑ⱼ Rⱼ |tⱼ| ≤ 1`, `Rⱼ > 0`, and `x ∈ Π̃(R)`,
 `𝒫φ(x) = ∑ₖ ∫ p(x, t)ᵏ φ(t) dt`, in coordinates, with `∑ₖ ‖∫ p(x, t)ᵏ φ(t) dt‖ < ∞`. -/
@@ -146,9 +141,6 @@ theorem hasSum_generalizedRadonTransform_radonDomainTilde
       Summable fun k => ‖∫ t, 𝕄 (𝔈 (planeWavePoly (radonParam t) p ^ k)) (u t)‖ := by
   obtain ⟨q, hq0, hq1, hq⟩ := exists_bound_radonDomainTilde hR hp
   exact hasSum_generalizedRadonTransform_of_le hu huc hq0 hq1 fun t ht => hq t (hsupp ht)
-
-@[deprecated (since := "2026-11-18")] alias hasSum_radonTransform_radonDomainTilde :=
-  hasSum_generalizedRadonTransform_radonDomainTilde
 
 /-! ### The domain `Π*(R)` -/
 
@@ -183,9 +175,6 @@ theorem smoothCKMonogenicOnNhd_generalizedRadonTransform_radonDomainStar
     fun p hp _ ht => (abs_sum_mul_add_le_radonDomainStar p (hsupp ht)).trans_lt
       (radonDomainStar_bound_lt_one hR hp)
 
-@[deprecated (since := "2026-11-18")] alias smoothCKMonogenicOnNhd_radonTransform_radonDomainStar :=
-  smoothCKMonogenicOnNhd_generalizedRadonTransform_radonDomainStar
-
 /-- **The Radon transform on `Π*(R)` as an absolutely convergent series** [BDS82, 33.12,
 p. 292]: for a density supported in `|t| ≤ R`, `R > 0`, and `x ∈ Π*(R)`,
 `𝒫φ(x) = ∑ₖ ∫ p(x, t)ᵏ φ(t) dt`, in coordinates, with `∑ₖ ‖∫ p(x, t)ᵏ φ(t) dt‖ < ∞`. -/
@@ -200,8 +189,5 @@ theorem hasSum_generalizedRadonTransform_radonDomainStar
   hasSum_generalizedRadonTransform_of_le hu huc (mul_nonneg hR.le (by positivity))
     (radonDomainStar_bound_lt_one hR hp)
     fun t ht => abs_sum_mul_add_le_radonDomainStar p (hsupp ht)
-
-@[deprecated (since := "2026-11-18")] alias hasSum_radonTransform_radonDomainStar :=
-  hasSum_generalizedRadonTransform_radonDomainStar
 
 end CliffordAnalysis

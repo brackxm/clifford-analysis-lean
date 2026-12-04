@@ -81,7 +81,7 @@ def gamma : R := -∑ i, ∑ j ∈ Ioi i, S.G i * S.G j * (S.X i * S.D j - S.X j
 theorem sum_sum_G_mul_G (T : Fin m → Fin m → R) :
     ∑ i, ∑ j, S.G i * S.G j * T i j =
       -∑ i, T i i + ∑ i, ∑ j ∈ Ioi i, S.G i * S.G j * (T i j - T j i) := by
-  rw [sum_sum_eq_sum_diag_add_sum_Ioi, ← sum_neg_distrib]
+  rw [ClassicalAnalysis.sum_sum_eq_diag_add_lt, ← sum_neg_distrib]
   congr 1
   · exact sum_congr rfl fun i _ => by rw [S.G_sq, neg_one_mul]
   · refine sum_congr rfl fun i _ => sum_congr rfl fun j hj => ?_

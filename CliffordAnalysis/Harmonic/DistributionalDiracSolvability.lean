@@ -50,6 +50,8 @@ open scoped Distributions ContDiff
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -71,8 +73,6 @@ abbrev distributionalLineDeriv (v : EuclideanPoint n) :
     CliffordDistribution n →L[ℝ] CliffordDistribution n :=
   Distribution.lineDerivCLM v
 
-@[deprecated (since := "2026-11-18")] alias distLineDeriv := distributionalLineDeriv
-
 /-- **Distributional line derivatives commute.** -/
 theorem distributionalLineDeriv_comm (v w : EuclideanPoint n) (T : CliffordDistribution n) :
     distributionalLineDeriv v (distributionalLineDeriv w T) = distributionalLineDeriv w (distributionalLineDeriv v T) := by
@@ -80,8 +80,6 @@ theorem distributionalLineDeriv_comm (v w : EuclideanPoint n) (T : CliffordDistr
   change -(-T (testLineDeriv w (testLineDeriv v φ))) =
     -(-T (testLineDeriv v (testLineDeriv w φ)))
   rw [testLineDeriv_comm]
-
-@[deprecated (since := "2026-11-18")] alias distLineDeriv_comm := distributionalLineDeriv_comm
 
 /-- `mapCLM` commutes with the distributional line derivatives. -/
 theorem mapCLM_distributionalLineDeriv
@@ -92,23 +90,16 @@ theorem mapCLM_distributionalLineDeriv
   change A (-T (testLineDeriv v φ)) = -A (T (testLineDeriv v φ))
   rw [map_neg]
 
-@[deprecated (since := "2026-11-18")] alias mapCLM_distLineDeriv := mapCLM_distributionalLineDeriv
-
 /-- **`D` commutes with the line derivatives**: `D ∂_v T = ∂_v D T`. -/
 theorem distributionalDirac_distributionalLineDeriv (v : EuclideanPoint n) (T : CliffordDistribution n) :
     distributionalDirac n (distributionalLineDeriv v T) = distributionalLineDeriv v (distributionalDirac n T) :=
   ClassicalAnalysis.distributionalDiracWith_lineDerivCLM _ _ v T
-
-@[deprecated (since := "2026-11-18")]
-alias distributionalDirac_distLineDeriv := distributionalDirac_distributionalLineDeriv
 
 /-- The iterated distributional derivative `∂_{e_{A₁}} ⋯ ∂_{e_{Aₖ}} T` along coordinate
 directions. -/
 def distributionalPartialWord (A : List (Fin n)) (T : CliffordDistribution n) :
     CliffordDistribution n :=
   A.foldr (fun i S => distributionalLineDeriv (standardBasisVector i) S) T
-
-@[deprecated (since := "2026-11-18")] alias distributionalIterDeriv := distributionalPartialWord
 
 /-- **`D` commutes with `∂^α`.** -/
 theorem distributionalDirac_distributionalPartialWord (A : List (Fin n))
@@ -120,9 +111,6 @@ theorem distributionalDirac_distributionalPartialWord (A : List (Fin n))
   | cons i A ih =>
     simp only [distributionalPartialWord, List.foldr_cons] at ih ⊢
     rw [distributionalDirac_distributionalLineDeriv, ih]
-
-@[deprecated (since := "2026-11-18")]
-alias distributionalDirac_distributionalIterDeriv := distributionalDirac_distributionalPartialWord
 
 /-! ## `D S = T` -/
 
@@ -141,10 +129,6 @@ theorem exists_distributionalDirac_eq_distributionalPartialWord (hn : 2 ≤ n + 
   refine ⟨f, hf', ?_⟩
   rw [distributionalDirac_distributionalPartialWord, distributionalDirac_cliffordOfFun hf',
     show smoothDirac f = g from funext hfD]
-
-@[deprecated (since := "2026-11-18")]
-alias exists_distributionalDirac_eq_distributionalIterDeriv :=
-  exists_distributionalDirac_eq_distributionalPartialWord
 
 /-- **Theorem 19.5 for `T = ∂^α g`, `g` of slow growth** [BDS82, 19.5, p. 163]: for `g` smooth on
 `ℝ^{n+1}`, `n + 1 ≥ 2`, with `‖g(x)‖ ≤ c (1 + |x|)^l`, and every `α`, there is `f` smooth with
@@ -166,9 +150,5 @@ theorem exists_distributionalDirac_eq_distributionalPartialWord_of_norm_le (hn :
   refine ⟨f, hf', hgrowth, ?_⟩
   rw [distributionalDirac_distributionalPartialWord, distributionalDirac_cliffordOfFun hf',
     show smoothDirac f = g from funext hfD]
-
-@[deprecated (since := "2026-11-18")]
-alias exists_distributionalDirac_eq_distributionalIterDeriv_of_norm_le :=
-  exists_distributionalDirac_eq_distributionalPartialWord_of_norm_le
 
 end CliffordAnalysis

@@ -10,7 +10,6 @@ public import CliffordAnalysis.Euclidean.Quaternion
 public import CliffordAnalysis.Polynomial.FischerScalarPart
 public import CliffordAnalysis.Polynomial.SpinAction
 public import Mathlib.LinearAlgebra.CrossProduct
-public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!
 # `Spin(3) ≅ Sp(1)`, and `Spin(3) = {w v : w, v ∈ S²}`
@@ -37,6 +36,8 @@ noncomputable section
 open CliffordAlgebra
 open Matrix
 open scoped symmDiff
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

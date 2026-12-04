@@ -5,8 +5,9 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Spherical.Polar
+public import ClassicalAnalysis.Sphere.Polar
 public import CliffordAnalysis.Smooth.Euler
+public import CliffordAnalysis.Spherical.Restriction
 
 /-!
 # The spherical form of the Dirac operator
@@ -27,6 +28,8 @@ See the reference key in `references.md`.
 @[expose] public section
 
 noncomputable section
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

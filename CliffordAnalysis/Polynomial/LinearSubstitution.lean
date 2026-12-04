@@ -7,6 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.Position
+public import ClassicalAnalysis.Sphere.LinearSubstitution
 
 /-!
 # Linear changes of variables, and the chain rule
@@ -19,8 +20,10 @@ makes it useful, the chain rule
 `∂ᵢ (p ∘ A) = ∑ⱼ Aⱼᵢ (∂ⱼ p) ∘ A`.
 
 mathlib has `MvPolynomial.aeval` and `pderiv`, and `pderiv_rename` for a *renaming* of
-variables, but no chain rule for a general substitution; this is proved here by induction on the
-polynomial.  The Clifford-valued statements are the scalar ones tensored with `Cl_{0,n}`.
+variables, but no chain rule for a general substitution; the real one (`scalarLinearSubst`,
+`pderiv_scalarLinearSubst`, `matrixMul`, `reflectionMatrix`) is
+`ClassicalAnalysis/Sphere/LinearSubstitution.lean`, and the Clifford-valued statements here are the
+scalar ones tensored with `Cl_{0,n}`.
 
 The matrix convention is `(A x)ⱼ = ∑ₖ Aⱼₖ xₖ`, so `scalarLinearSubst A (X j) = ∑ₖ Aⱼₖ X ₖ` and
 the chain rule carries the **transpose** of `A`, as it must.
@@ -49,67 +52,13 @@ noncomputable section
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 open MvPolynomial
 
 variable {n : ℕ}
-
-/-- Substitution of the linear forms `∑ₖ Aⱼₖ xₖ` for the variables `xⱼ`. -/
-def scalarLinearSubst (A : Fin n → Fin n → ℝ) :
-    MvPolynomial (Fin n) ℝ →ₐ[ℝ] MvPolynomial (Fin n) ℝ :=
-  aeval fun j => ∑ k, C (A j k) * X k
-
-@[simp]
-theorem scalarLinearSubst_X (A : Fin n → Fin n → ℝ) (j : Fin n) :
-    scalarLinearSubst A (X j) = ∑ k, C (A j k) * X k := by
-  simp [scalarLinearSubst]
-
-/-- Constants are fixed.  Not a `simp` lemma: `simp` already knows it, from
-`MvPolynomial.algHom_C`. -/
-theorem scalarLinearSubst_C (A : Fin n → Fin n → ℝ) (r : ℝ) :
-    scalarLinearSubst A (C r) = C r := by
-  simp [scalarLinearSubst]
-
-/-- **The chain rule for a linear substitution**: `∂ᵢ (p ∘ A) = ∑ⱼ Aⱼᵢ ((∂ⱼ p) ∘ A)`. -/
-theorem pderiv_scalarLinearSubst (A : Fin n → Fin n → ℝ) (i : Fin n)
-    (p : MvPolynomial (Fin n) ℝ) :
-    pderiv i (scalarLinearSubst A p) =
-      ∑ j, C (A j i) * scalarLinearSubst A (pderiv j p) := by
-  induction p using MvPolynomial.induction_on with
-  | C r => simp
-  | add p q hp hq => simp [hp, hq, Finset.sum_add_distrib, mul_add]
-  | mul_X p k hp =>
-      have hX : (pderiv i) (∑ l, C (A k l) * X l) = C (A k i) := by
-        rw [map_sum, Finset.sum_eq_single i]
-        · simp
-        · intro l _ hl
-          simp [Derivation.leibniz, pderiv_X, Ne.symm hl]
-        · simp
-      have hR : ∀ j, (pderiv j) (p * X k) =
-          p * (if j = k then (1 : MvPolynomial (Fin n) ℝ) else 0) + X k * (pderiv j) p := by
-        intro j
-        rw [Derivation.leibniz, pderiv_X]
-        simp only [smul_eq_mul, Pi.single_apply]
-        by_cases h : j = k
-        · simp [h]
-        · simp [h, Ne.symm h]
-      have hsum1 : ∑ j, C (A j i) *
-          (scalarLinearSubst A) (p * (if j = k then (1 : MvPolynomial (Fin n) ℝ) else 0)) =
-          C (A k i) * scalarLinearSubst A p := by
-        rw [Finset.sum_eq_single k]
-        · simp
-        · intro l _ hl
-          simp [hl]
-        · simp
-      have hsum2 : ∑ j, C (A j i) * (scalarLinearSubst A) (X k * (pderiv j) p) =
-          (scalarLinearSubst A) (X k) * (pderiv i) ((scalarLinearSubst A) p) := by
-        rw [hp, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun j _ => by rw [map_mul]; ring
-      rw [map_mul, scalarLinearSubst_X, Derivation.leibniz, hX]
-      simp only [hR, map_add, mul_add, Finset.sum_add_distrib, hsum1, hsum2,
-        scalarLinearSubst_X, smul_eq_mul]
-      ring
 
 /-! ## Clifford-valued substitution -/
 
@@ -179,26 +128,6 @@ theorem polynomialDirac_cliffordLinearSubst (A : Fin n → Fin n → ℝ) (f : C
 
 /-! ## Composing substitutions -/
 
-/-- The matrix product, in the convention `(A B)ⱼₗ = ∑ₖ Aⱼₖ Bₖₗ`. -/
-def matrixMul (A B : Fin n → Fin n → ℝ) : Fin n → Fin n → ℝ :=
-  fun j l => ∑ k, A j k * B k l
-
-/-- **Substitutions compose**: `(p ∘ A) ∘ B = p ∘ (A B)`.  Reading both sides as functions,
-`y ↦ p(A (B y))`. -/
-theorem scalarLinearSubst_comp (A B : Fin n → Fin n → ℝ) (p : MvPolynomial (Fin n) ℝ) :
-    scalarLinearSubst B (scalarLinearSubst A p) = scalarLinearSubst (matrixMul A B) p := by
-  have h : ((scalarLinearSubst B).comp (scalarLinearSubst A)) =
-      scalarLinearSubst (matrixMul A B) := by
-    apply MvPolynomial.algHom_ext
-    intro j
-    rw [AlgHom.comp_apply, scalarLinearSubst_X, scalarLinearSubst_X, map_sum]
-    simp only [map_mul, scalarLinearSubst_C, scalarLinearSubst_X, matrixMul, Finset.mul_sum]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun l _ => ?_
-    rw [map_sum, Finset.sum_mul]
-    exact Finset.sum_congr rfl fun k _ => by rw [map_mul, mul_assoc]
-  exact congrArg (fun T : MvPolynomial (Fin n) ℝ →ₐ[ℝ] MvPolynomial (Fin n) ℝ => T p) h
-
 theorem cliffordLinearSubst_comp (A B : Fin n → Fin n → ℝ) (f : CliffordPolynomial n) :
     cliffordLinearSubst B (cliffordLinearSubst A f) = cliffordLinearSubst (matrixMul A B) f := by
   induction f using TensorProduct.inductionOn with
@@ -253,11 +182,6 @@ theorem cliffordLinearSubst_polynomialPosition (A : Fin n → Fin n → ℝ)
     rw [map_smul, cliffordLinearSubst_coordinateMultiplication]
 
 /-! ## Reflections -/
-
-/-- The matrix of the reflection `x ↦ x − 2⟨x, w⟩ w` in the hyperplane `w^⊥`.  For a unit `w`
-this is the map `x ↦ w x w` of the Clifford algebra; see `cliffordSandwich_standardBasisVector`. -/
-def reflectionMatrix (w : Fin n → ℝ) : Fin n → Fin n → ℝ :=
-  fun j k => (if j = k then (1 : ℝ) else 0) - 2 * w j * w k
 
 /-- A unit vector squares to `−1`: `Q(w) = −∑ wₖ² = −1`. -/
 theorem ι_mul_ι_self_of_unit {w : Fin n → ℝ} (hw : ∑ k, w k ^ 2 = 1) :
@@ -442,14 +366,6 @@ theorem ι_ne_zero_of_unit {w : Fin n → ℝ} (hw : ∑ k, w k ^ 2 = 1) :
   have h1 : (1 : EuclideanCliffordAlgebra n) = 0 := neg_eq_zero.mp h.symm
   exact (one_ne_zero : (1 : EuclideanCliffordAlgebra n) ≠ 0) h1
 
-/-- The reflection matrix is symmetric. -/
-theorem reflectionMatrix_symm (w : Fin n → ℝ) (j k : Fin n) :
-    reflectionMatrix w j k = reflectionMatrix w k j := by
-  by_cases h : j = k
-  · subst h; rfl
-  · simp only [reflectionMatrix, h, Ne.symm h, ite_false]
-    ring
-
 /-- **The position operator under a reflection**: `X (R_w f) = −R_w (X f)` for a unit `w`, the
 same anticommutation as for `D`. -/
 theorem polynomialPosition_polynomialReflection {w : Fin n → ℝ} (hw : ∑ k, w k ^ 2 = 1)
@@ -613,5 +529,18 @@ theorem polynomialMonogenic_polynomialReflectionList {ws : List (Fin n → ℝ)}
       rw [polynomialReflectionList_cons]
       exact polynomialMonogenic_polynomialReflection (hws w (List.mem_cons_self ..))
         (ih fun v hv => hws v (List.mem_cons_of_mem w hv))
+
+/-- A linear substitution preserves the homogeneous Clifford polynomials of each degree. -/
+theorem cliffordLinearSubst_mem_homogeneous (A : Fin n → Fin n → ℝ) {k : ℕ}
+    {f : CliffordPolynomial n} (hf : f ∈ homogeneousCliffordSubmodule n k) :
+    cliffordLinearSubst A f ∈ homogeneousCliffordSubmodule n k := by
+  obtain ⟨t, rfl⟩ : ∃ t, homogeneousCliffordInclusion n k t = f := hf
+  induction t using TensorProduct.inductionOn with
+  | tmul a q =>
+      rw [homogeneousCliffordInclusion_tmul, cliffordLinearSubst_tmul]
+      exact ⟨a ⊗ₜ[ℝ] ⟨ClassicalAnalysis.scalarLinearSubst A q.1, (MvPolynomial.mem_homogeneousSubmodule _ _).2
+        (ClassicalAnalysis.isHomogeneous_scalarLinearSubst A ((MvPolynomial.mem_homogeneousSubmodule _ _).1 q.2))⟩,
+        rfl⟩
+  | add t₁ t₂ h₁ h₂ => rw [map_add, map_add]; exact add_mem h₁ h₂
 
 end CliffordAnalysis

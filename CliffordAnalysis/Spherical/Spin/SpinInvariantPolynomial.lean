@@ -39,6 +39,8 @@ noncomputable section
 open CliffordAlgebra
 open scoped symmDiff Matrix
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

@@ -171,8 +171,6 @@ theorem cylKernelR_smul_unit_eq {x : E} (hx : x ≠ 0) {η : E} (hη : ‖η‖ 
   congr 2
   field_simp
 
-@[deprecated (since := "2026-11-18")] alias equation_2_decomposition := cylKernelR_smul_unit_eq
-
 /-! ## The Funk–Hecke theorem against the Gaussian -/
 
 /-- `x ↦ P(x)` has temperate growth. -/
@@ -548,8 +546,6 @@ theorem cylFourier_gaussMonogenic_even_gegenbauer (hm : 3 ≤ m) {k : ℕ} (hk :
   congr 1
   ring
 
-@[deprecated (since := "2026-11-18")] alias equation_3 := cylFourier_gaussMonogenic_even_gegenbauer
-
 /-- Every `ξ ∈ ℝᵐ`, `m ≥ 1`, is `ρη` with `ρ ≥ 0`, `|η| = 1`. -/
 theorem exists_eq_smul_unit (hm : 0 < m) (ξ : E) :
     ∃ (ρ : ℝ) (η : E), 0 ≤ ρ ∧ ‖η‖ = 1 ∧ ξ = ρ • η := by
@@ -564,13 +560,6 @@ theorem cliffordC_realize_smul {k : ℕ} {P : CliffordPolynomial m}
     cliffordC m (cliffordPolynomialRealize m P (WithLp.ofLp (ρ • η))) =
       ρ ^ k • cliffordC m (cliffordPolynomialRealize m P (WithLp.ofLp η)) := by
   rw [WithLp.ofLp_smul, cliffordPolynomialRealize_smul_of_mem_homogeneous hP, map_smul]
-
-/-- `∫₀^∞ e^{−r²/2} r^N dr = 2^{(N+1)/2 − 1} Γ((N + 1)/2)`. -/
-theorem integral_exp_mul_pow (N : ℕ) :
-    ∫ r in Ioi (0 : ℝ), Real.exp (-r ^ 2 / 2) * r ^ N =
-      2 ^ (((N : ℝ) + 1) / 2 - 1) * Gamma (((N : ℝ) + 1) / 2) := by
-  rw [← integral_Ioi_pow_mul_exp_neg_sq_div_two N]
-  congr 1; funext r; ring
 
 /-- **The angular integrals of the even series vanish below `k`**: for `2ℓ < k = 2j`,
 `∫_{−1}^{1} (1 − t²)^{(2ℓ+m−3)/2} C_k^{(m−2)/2}(t) dt = 0`. -/

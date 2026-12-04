@@ -65,7 +65,11 @@ open Filter Topology
 
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -143,17 +147,6 @@ theorem ckIdentification_injective : Function.Injective (ckIdentification n) := 
     fun x => AlgHom.congr_fun (CliffordAlgebra.ofEven_comp_toEven _) x
   rw [← hl a, ← hl b, h']
 
-/-- The splitting `ℝ^{n+1} → ℝ × ℝⁿ`, `y ↦ (y₀, (y₁, …, yₙ))`. -/
-@[deprecated "use `ckPointEquiv n`" (since := "2026-11-18")]
-noncomputable def ckSplitCLM (n : ℕ) : EuclideanPoint (n + 1) →L[ℝ] ℝ × EuclideanPoint n :=
-  ckPointEquiv n
-
-@[deprecated (since := "2026-11-18")] alias ckSplitCLM_apply := ckPointEquiv_apply
-@[deprecated (since := "2026-11-18")]
-alias ckSplitCLM_standardBasisVector_zero := ckPointEquiv_standardBasisVector_zero
-@[deprecated (since := "2026-11-18")]
-alias ckSplitCLM_standardBasisVector_succ := ckPointEquiv_standardBasisVector_succ
-
 /-- `ψ` in coordinates, as a continuous linear map. -/
 noncomputable def ckIdentificationCoordinates (n : ℕ) :
     EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates (n + 1) :=
@@ -194,16 +187,6 @@ theorem smoothDirac_ckIdentification {F : ℝ × EuclideanPoint n → EuclideanC
   rw [smoothDirac, Fin.sum_univ_succ, hCK, map_add, map_sum, mul_add, Finset.mul_sum]
   simp only [hpart, smul_eq_mul, ckPointEquiv_standardBasisVector_zero, ckPointEquiv_standardBasisVector_succ,
     ι_succ_eq_ckE0_mul_ckIdentification, map_mul, mul_assoc]
-
-/-- The inverse of the splitting, `(x₀, x) ↦ (x₀, x₁, …, xₙ)`. -/
-@[deprecated "use `(ckPointEquiv n).symm`" (since := "2026-11-18")]
-noncomputable def ckUnsplitCLM (n : ℕ) : ℝ × EuclideanPoint n →L[ℝ] EuclideanPoint (n + 1) :=
-  (ckPointEquiv n).symm
-
-@[deprecated (since := "2026-11-18")]
-alias ckUnsplitCLM_ckSplitCLM := ContinuousLinearEquiv.symm_apply_apply
-@[deprecated (since := "2026-11-18")]
-alias ckSplitCLM_ckUnsplitCLM := ContinuousLinearEquiv.apply_symm_apply
 
 /-- **Monogenicity of `(x₀, x)` is monogenicity on `ℝ^{n+1}` after the `e₀` identification**, at a
 point: `F` is smooth near `(y₀, …)` with `(∂₀ + D) F = 0` there exactly when `G = ψ ∘ F ∘ split` is

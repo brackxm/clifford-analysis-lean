@@ -48,6 +48,8 @@ noncomputable section
 
 open Filter Topology Metric Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

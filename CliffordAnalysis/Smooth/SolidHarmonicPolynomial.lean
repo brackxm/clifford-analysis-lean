@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Smooth.ScalarHarmonic
-public import CliffordAnalysis.Scalar.HeckeFourier
+public import ClassicalAnalysis.PolynomialFischer.HeckeFourier
 public import ClassicalAnalysis.Fourier.SolidHarmonicFourier
 
 /-!
@@ -14,7 +14,7 @@ public import ClassicalAnalysis.Fourier.SolidHarmonicFourier
 
 A solid harmonic `Q` of degree `p` on `ℝ^d` (`IsSolidHarmonic` of
 `ClassicalAnalysis/Fourier/SolidHarmonicFourier.lean`: smooth, homogeneous, harmonic) is the evaluation of
-a homogeneous scalar harmonic polynomial, so the Hecke identity of `Scalar/HeckeFourier.lean`
+a homogeneous scalar harmonic polynomial, so the Hecke identity of `ClassicalAnalysis/PolynomialFischer/HeckeFourier.lean`
 applies to it; with Gaussian subordination this gives the distributional limits behind the
 boundary values of the generalized Cauchy kernels of [BDKD05bb, Proposition 5.3]
 (`Hardy/GeneralizedCauchyBoundary.lean`):

@@ -41,6 +41,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology InnerProductSpace Laplacian
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -250,11 +252,6 @@ theorem continuousAt_ckFundamentalSolution {z : EuclideanPoint (n + 1)} (hz : z 
 theorem coords_mul (a b : EuclideanCliffordAlgebra n) :
     𝔈 n (a * b) = cliffordMulCoord n (𝔈 n a) (𝔈 n b) :=
   (cliffordMulCoord_apply a b).symm
-
-@[deprecated "use `euclideanNorm_sphere_point`, for `0 ≤ ρ`" (since := "2026-11-18")]
-theorem euclideanNorm_add_smul_sub (a : EuclideanPoint (n + 1)) {ρ : ℝ} (hρ : 0 < ρ)
-    (w₁ : unitSphere (n + 1)) : euclideanNorm (a + ρ • 𝔢 w₁ - a) = ρ :=
-  euclideanNorm_sphere_point hρ.le w₁
 
 theorem continuous_add_smul_unitSphere (a : EuclideanPoint (n + 1)) (ρ : ℝ) :
     Continuous fun w : unitSphere (n + 1) => a + ρ • 𝔢 w := by

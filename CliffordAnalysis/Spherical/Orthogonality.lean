@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.Completeness
-public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 
 /-!
@@ -83,7 +82,11 @@ noncomputable section
 open scoped BigOperators
 open MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -439,11 +442,6 @@ theorem inner_sphericalHarmonicLp_eq_zero_of_ne {k l : ℕ} {f g : Lp ℝ 2 (sph
   filter_upwards [sphereRestrictLp_ae_eq p, sphereRestrictLp_ae_eq q] with u hpu hqu
   rw [hpu, hqu]
   simp [mul_comm]
-
-/-- The degree-`k` spherical harmonics in `L²(σ)` are finite-dimensional. -/
-instance sphericalHarmonicLp.instFiniteDimensional (k : ℕ) :
-    FiniteDimensional ℝ (sphericalHarmonicLp n k) :=
-  Module.Finite.map _ _
 
 /-- The spherical harmonics of the different degrees form an orthogonal family in `L²(σ)`. -/
 theorem sphericalHarmonicLp_orthogonalFamily :

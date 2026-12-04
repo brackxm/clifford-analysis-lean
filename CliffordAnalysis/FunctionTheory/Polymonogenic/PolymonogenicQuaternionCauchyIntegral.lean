@@ -177,10 +177,6 @@ variable {α P : Type*} [TopologicalSpace α] [CompactSpace α] [MeasurableSpace
   [OpensMeasurableSpace α] [SecondCountableTopology α] {μ : Measure α} [IsFiniteMeasure μ]
   [NormedAddCommGroup P] [NormedSpace ℝ P]
 
-/-- The four real coordinates of `ℍ`. -/
-def quaternionTuple : ℍ ≃L[ℝ] (Fin 4 → ℝ) :=
-  (QuaternionAlgebra.linearEquivTuple (R := ℝ) (-1) 0 (-1)).toContinuousLinearEquiv
-
 -- `[SecondCountableTopology α]` is no longer used, and is kept so that the released statement
 -- stands.
 set_option linter.unusedSectionVars false in

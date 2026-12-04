@@ -19,6 +19,8 @@ public section
 
 open ComplexConjugate
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Comparator.Som00
 
 /-- **[Som00, Theorem 1], p. 900**: for odd `m`, `f(x₀ + x)` holomorphic and `Pₖ` spherical

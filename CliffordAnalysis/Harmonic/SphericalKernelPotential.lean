@@ -83,9 +83,6 @@ the source's `||u| y − ū/|u||^{1−m}` in `ℝⁿ`, `n = m + 1`, with `|z|^{2
 def sphericalPotential (n : ℕ) (y u : EuclideanPoint n) : ℝ :=
   euclideanNormSq (euclideanNorm u • y - (euclideanNorm u)⁻¹ • u) ^ ((2 - (n : ℝ)) / 2)
 
-@[deprecated (since := "2026-11-18")] alias euclideanNorm_ne_zero_of_ne_zero :=
-  euclideanNorm_ne_zero
-
 /-- `|u| y − u/|u| = |u| (y − u/|u|²)` for `u ≠ 0`. -/
 theorem norm_smul_sub_inv_smul_eq {u : EuclideanPoint n} (hu : u ≠ 0) (y : EuclideanPoint n) :
     euclideanNorm u • y - (euclideanNorm u)⁻¹ • u = euclideanNorm u • (y - inversionMap u) := by

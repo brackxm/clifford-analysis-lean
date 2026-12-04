@@ -59,6 +59,8 @@ noncomputable section
 
 open MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Separable kernels -/

@@ -100,6 +100,12 @@ theorem cliffordSpectralExp_zero (μ : ℕ × ℕ → ℝ) :
     rw [cliffordSpectralExp_of_mem hm _ _ hv]
     simp
 
+/-- Two multipliers agree when their phases do: `t μ_i = t' ν_i` for every `i`. -/
+theorem cliffordSpectralExp_congr {μ ν : ℕ × ℕ → ℝ} {t t' : ℝ} (h : ∀ i, t * μ i = t' * ν i) :
+    cliffordSpectralExp hm μ t = cliffordSpectralExp hm ν t' :=
+  continuousLinearMap_ext_of_isHilbertSum (cliffordHermitePiece_isHilbertSum hm) fun i v hv => by
+    rw [cliffordSpectralExp_of_mem hm _ _ hv, cliffordSpectralExp_of_mem hm _ _ hv, h i]
+
 /-- Two diagonal exponentials commute. -/
 theorem cliffordSpectralExp_comm (μ ν : ℕ × ℕ → ℝ) (t t' : ℝ) :
     (cliffordSpectralExp hm μ t).comp (cliffordSpectralExp hm ν t') =

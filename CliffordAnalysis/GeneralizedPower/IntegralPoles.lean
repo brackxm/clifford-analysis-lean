@@ -63,6 +63,8 @@ noncomputable section
 
 open Set Filter Topology MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## The order of a simple pole -/

@@ -39,7 +39,11 @@ noncomputable section
 
 open Filter Topology Metric MeasureTheory MvPolynomial
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {a b : ℕ}
 

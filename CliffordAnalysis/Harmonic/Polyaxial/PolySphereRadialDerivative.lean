@@ -43,6 +43,8 @@ noncomputable section
 
 open MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Differentiating a family of continuous functions on a compact space -/

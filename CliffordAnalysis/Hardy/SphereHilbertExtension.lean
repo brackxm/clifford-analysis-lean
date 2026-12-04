@@ -75,14 +75,8 @@ theorem sphereL2Clifford_smul (c : ℝ) (f : CliffordSphereL2 n) :
   filter_upwards [Lp.coeFn_smul c f] with η h
   simp only [sphereL2Clifford, h, Pi.smul_apply, map_smul]
 
-/-- The class `ζ f` is represented by `ζ ↦ ζ f(ζ)`. -/
-theorem sphereL2Clifford_spherePositionL2 (f : CliffordSphereL2 n) :
-    sphereL2Clifford (spherePositionL2 n f) =ᵐ[sphereMeasure n]
-      fun η => ιₙ (𝔢 η) * sphereL2Clifford f η := by
-  filter_upwards [spherePositionL2_ae_eq f] with η h
-  obtain ⟨a, ha⟩ := (cliffordEuclideanCoord n).surjective (f η)
-  simp only [sphereL2Clifford, h, ← ha, cliffordMulLeftIsometry_cliffordEuclideanCoord,
-    LinearEquiv.symm_apply_apply, coe_spherePointUnitary]
+@[deprecated CliffordAnalysis.sphereL2Clifford_spherePositionL2_ae_eq (since := "2026-12-02")]
+alias sphereL2Clifford_spherePositionL2 := CliffordAnalysis.sphereL2Clifford_spherePositionL2_ae_eq
 
 theorem integrable_coord_sphereL2Clifford (f : CliffordSphereL2 n) :
     Integrable (fun u => 𝔈 (sphereL2Clifford f u)) (sphereMeasure n) :=
@@ -163,7 +157,7 @@ theorem kernel_combination {ζ : EuclideanPoint n} (hζ : euclideanNormSq ζ = 1
     ιₙ (x - ζ) * ιₙ ζ * a + ε • (ιₙ x * (ιₙ (x - ζ) * ιₙ ζ * (ιₙ ζ * a))) =
       (ιₙ x * ιₙ ζ + 1 + ε • (euclideanNormSq x • 1 + ιₙ x * ιₙ ζ)) * a := by
   have hu := ι_mul_ι_self_of_euclideanNormSq_eq_one hζ
-  have hx := ι_mul_ι_self_eq_neg_normSq x
+  have hx := CliffordAnalysis.ι_mul_ι_self x
   have e1 : ιₙ (x - ζ) * ιₙ ζ = ιₙ x * ιₙ ζ + 1 := by
     rw [map_sub, sub_mul, hu, sub_neg_eq_add]
   have e2 : ιₙ x * (ιₙ (x - ζ) * ιₙ ζ * (ιₙ ζ * a)) =
@@ -203,7 +197,7 @@ theorem smul_cauchyTransform_add_ι_mul (hn : 1 ≤ n) (f : CliffordSphereL2 n)
     ballCauchyIntegral, ballCauchyIntegral, ← L.integral_comp_comm h2, ← integral_smul,
     ← integral_add h1 h3]
   refine integral_congr_ae ?_
-  filter_upwards [sphereL2Clifford_spherePositionL2 f] with u hu
+  filter_upwards [CliffordAnalysis.sphereL2Clifford_spherePositionL2_ae_eq f] with u hu
   rw [hu, map_smul, hLa, smul_comm ε, ← smul_add]
   congr 1
   rw [← kernel_combination (euclideanNormSq_euclideanSpaceEquiv u), map_add, map_smul]
@@ -265,7 +259,7 @@ theorem harmonicExtension_interior (hn : 3 ≤ n) (f : CliffordSphereL2 n) {x : 
     simp only [one_smul] at h
     rw [h, smul_sphereIntegral_kernel (by omega)]
     refine integral_congr_ae (.of_forall fun u => ?_)
-    rw [ι_mul_ι_self_eq_neg_normSq]
+    rw [CliffordAnalysis.ι_mul_ι_self]
     beta_reduce
     congr 3
     module
@@ -313,7 +307,7 @@ theorem harmonicExtension_exterior (hn : 3 ≤ n) (f : CliffordSphereL2 n) {x : 
     simp only [one_smul] at h
     rw [add_comm, h, smul_sphereIntegral_kernel (by omega)]
     refine integral_congr_ae (.of_forall fun u => ?_)
-    rw [ι_mul_ι_self_eq_neg_normSq]
+    rw [CliffordAnalysis.ι_mul_ι_self]
     beta_reduce
     congr 3
     module

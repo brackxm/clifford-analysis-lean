@@ -24,6 +24,8 @@ open MeasureTheory Set Filter Topology
 
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Comparator.DB78
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv

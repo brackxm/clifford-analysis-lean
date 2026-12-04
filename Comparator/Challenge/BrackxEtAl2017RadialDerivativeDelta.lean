@@ -6,7 +6,9 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Distribution.RadialDeltaRelations
+public import ClassicalAnalysis.RadialDistribution.RadialDeltaRelations
+public import CliffordAnalysis.Distribution.Basic
+public import CliffordAnalysis.Spherical.Spin.Rotation
 
 /-!
 # The comparator challenge: [BSV17]
@@ -18,6 +20,8 @@ its statements, word for word, with `sorry`, importing what it imports.
 public section
 
 open scoped Distributions
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis.Comparator.BSV17
 

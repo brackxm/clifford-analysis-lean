@@ -6,7 +6,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polyaxial.UniformConvergence
-public import CliffordAnalysis.Axial.SpecialOrthogonal
+public import ClassicalAnalysis.Sphere.SpecialOrthogonal
+public import CliffordAnalysis.Axial.Domain
 
 /-!
 # Invariant domains are described by their radii
@@ -42,6 +43,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 open MeasureTheory Set Filter Topology
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

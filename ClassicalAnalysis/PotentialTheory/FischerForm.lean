@@ -28,8 +28,8 @@ For both, multiplication by `xᵢ` is adjoint to `∂ᵢ` (`weightedFischer_X_mu
 "immediate corollary" `(xₐp, q) = (p, ∂ₐq)`.  Polynomials of different degrees are orthogonal
 (`weightedFischer_eq_zero_of_isHomogeneous`).
 
-The real Fischer form `CliffordAnalysis.fischerInner` of `CliffordAnalysis/Scalar/FischerInner.lean`
-is `bilinFischer` over `ℝ` (`CliffordAnalysis.fischerInner_eq_bilinFischer`).
+The real Fischer form `ClassicalAnalysis.fischerInner` of `CliffordAnalysis/Scalar/FischerInner.lean`
+is `bilinFischer` over `ℝ` (`ClassicalAnalysis.fischerInner_eq_bilinFischer`).
 
 See the reference key in `references.md`.
 -/

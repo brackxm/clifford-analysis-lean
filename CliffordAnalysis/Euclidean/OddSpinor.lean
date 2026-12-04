@@ -34,6 +34,8 @@ noncomputable section
 
 open CliffordAlgebra Matrix TensorProduct
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {m : ℕ}

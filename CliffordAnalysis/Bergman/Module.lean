@@ -42,14 +42,13 @@ noncomputable section
 
 open MeasureTheory Filter Topology Metric
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
 
 local notation "𝔼" => EuclideanSpace ℝ (Fin n)
-
-@[deprecated (since := "2026-11-18")] alias rightMulEuclid := cliffordEuclideanMulRight
-@[deprecated (since := "2026-11-18")] alias rightMulEuclid_apply := cliffordEuclideanMulRight_apply
 
 /-- **Right multiplication by `a ∈ Cl_{0,n}` on `L²(B(0,1); Cl_{0,n})`**. -/
 def ballRightMul (n : ℕ) (a : EuclideanCliffordAlgebra n) : CliffordUnitBallL2 n →L[ℝ] CliffordUnitBallL2 n :=
@@ -293,9 +292,6 @@ theorem inner_cliffordEuclideanMulRight_monomial (T : Finset (Fin n)) (v w : Euc
     inner_cliffordCoordinatesEuclideanEquiv_euclideanCliffordCoordinateEquiv, cliffordConj_mul,
     mul_assoc, cliffordScalarCoord_mul_comm, mul_assoc, mul_assoc,
     euclideanCliffordMonomial_mul_cliffordConj_self, mul_one]
-
-@[deprecated (since := "2026-11-18")] alias inner_rightMulEuclid_monomial :=
-  inner_cliffordEuclideanMulRight_monomial
 
 /-- and on `L²(B(0,1))`. -/
 theorem inner_ballRightMul_monomial (T : Finset (Fin n)) (F G : CliffordUnitBallL2 n) :

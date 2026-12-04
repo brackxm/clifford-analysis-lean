@@ -70,6 +70,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set CliffordAlgebra
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -369,18 +371,12 @@ theorem ckCoordPartialWord_none_eq_of_monogenic {f : ℝ × EuclideanPoint n →
   rw [hD hp, Pi.zero_apply, map_zero] at h
   exact eq_neg_of_add_eq_zero_left h.symm
 
-@[deprecated (since := "2026-11-18")]
-alias ckIterDeriv_none_eq_of_monogenic := ckCoordPartialWord_none_eq_of_monogenic
-
 /-- `t ↦ e^{|t|} w(t)` is smooth for `w` smooth and vanishing in `B̄(0, R)`, `R > 0`. -/
 theorem contDiff_exp_euclideanNorm_smul {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : ContDiff ℝ ∞ w) {R : ℝ} (hR0 : 0 < R) (hR : ∀ t, euclideanNorm t ≤ R → w t = 0) :
     ContDiff ℝ ∞ fun t => Real.exp (euclideanNorm t) • w t :=
   contDiff_smul_of_contDiffOn_ne_zero (Real.contDiff_exp.comp_contDiffOn contDiffOn_euclideanNorm)
     hw (zero_notMem_tsupport_of_le hR0 hR)
-
-@[deprecated (since := "2026-11-18")] alias contDiff_exp_euclideanAbs_smul :=
-  contDiff_exp_euclideanNorm_smul
 
 /-- **[BDS82, 31.5, proof, p. 255] on the Fourier side, `x₀ > 0`, with the orientation**: for `f`
 left monogenic on `x₀ > 0` with `|x^β ∂^α f(x)| ≤ C e^{(ε − R) x₀}` there for `0 < ε < R`, `R > 0`,
@@ -521,17 +517,12 @@ theorem exists_boundaryFourierInv_slice_eq_orientation_neg
 
 /-! ## The self-adjointness of `Ω` beyond compact supports -/
 
-@[deprecated (since := "2026-11-18")] alias abs_le_euclideanAbs := abs_apply_le_euclideanNorm
-
 theorem abs_inv_euclideanNorm_mul_le_one (t : EuclideanPoint n) (j : Fin n) :
     |(euclideanNorm t)⁻¹ * t j| ≤ 1 := by
   rw [abs_mul, abs_inv, abs_of_nonneg (euclideanNorm_nonneg _)]
   rcases eq_or_lt_of_le (euclideanNorm_nonneg t) with h | h
   · rw [← h, inv_zero, zero_mul]; exact zero_le_one
   · rw [inv_mul_le_iff₀ h, mul_one]; exact abs_apply_le_euclideanNorm t j
-
-@[deprecated (since := "2026-11-18")] alias abs_inv_euclideanAbs_mul_le_one :=
-  abs_inv_euclideanNorm_mul_le_one
 
 theorem reflectBefore_zero (j : Fin n) : reflectBefore j (0 : EuclideanPoint n) = 0 := by
   funext i; simp [reflectBefore, coordReflect]

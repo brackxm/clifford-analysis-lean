@@ -74,6 +74,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set CliffordAlgebra
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -89,9 +91,9 @@ theorem reverseCoordEquiv_cliffordCoordMul (a b : EuclideanCliffordCoordinates n
     ℜ (𝕄 a b) = 𝕄 (ℜ b) (ℜ a) := by
   obtain ⟨a, rfl⟩ := (𝔈).surjective a
   obtain ⟨b, rfl⟩ := (𝔈).surjective b
-  rw [← euclideanCliffordCoordinateEquiv_mul, reverseCoordEquiv_euclideanCliffordCoordinateEquiv,
+  rw [← CliffordAnalysis.coords_mul, reverseCoordEquiv_euclideanCliffordCoordinateEquiv,
     reverseCoordEquiv_euclideanCliffordCoordinateEquiv, reverseCoordEquiv_euclideanCliffordCoordinateEquiv,
-    reverse.map_mul, euclideanCliffordCoordinateEquiv_mul]
+    reverse.map_mul, CliffordAnalysis.coords_mul]
 
 /-- `exp(a eⱼ)~ = exp(a eⱼ)`. -/
 theorem reverse_expFactor (a : ℝ) (j : Fin n) : reverse (expFactor a j) = expFactor a j := by

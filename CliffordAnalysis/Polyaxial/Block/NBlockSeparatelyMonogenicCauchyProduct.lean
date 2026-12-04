@@ -44,6 +44,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- Splitting off the first factor of a product measure on `∀ j : Fin (N + 1), α j`:

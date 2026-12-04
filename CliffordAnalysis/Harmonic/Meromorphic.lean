@@ -47,6 +47,8 @@ noncomputable section
 
 open Filter Topology Metric Set Function
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Sets without accumulation point -/

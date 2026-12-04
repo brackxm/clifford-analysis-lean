@@ -37,6 +37,8 @@ noncomputable section
 open Set Filter Topology MeasureTheory
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "ℍ" => Quaternion ℝ
@@ -101,9 +103,6 @@ theorem quaternionPartialWord_smul_left {c : ℝ} (hc : c ≠ 0) :
     rw [h, quaternionPartialWord_smul_left hc (Fin.tail s)]
     rfl
 
-@[deprecated (since := "2026-11-18")]
-alias quaternionIterPartial_smul_left := quaternionPartialWord_smul_left
-
 theorem quaternionPartialWord_comp_smul {t : ℝ} (ht : t ≠ 0) :
     ∀ {d : ℕ} (s : Fin d → Fin 4) (F : EuclideanPoint 4 → ℍ),
       quaternionPartialWord s (fun y => F (t • y)) = fun y => t ^ d • quaternionPartialWord s F (t • y)
@@ -124,9 +123,6 @@ theorem quaternionPartialWord_comp_smul {t : ℝ} (ht : t ≠ 0) :
     funext y
     simp only [smul_smul, pow_succ]
     rfl
-
-@[deprecated (since := "2026-11-18")]
-alias quaternionIterPartial_comp_smul := quaternionPartialWord_comp_smul
 
 theorem quaternionKernel_one_smul {t : ℝ} (ht : 0 < t) (y : EuclideanPoint 4) :
     quaternionKernel 1 (t • y) = (t ^ 3)⁻¹ • quaternionKernel 1 y := by
@@ -456,7 +452,6 @@ theorem tendsto_quaternionCauchyTypeIntegral {k : ℕ} {ρ : ℝ} (hρ : 0 ≤ �
     exact this.le
   simpa using (hsup.const_mul (ρ ^ 3 * Mφ)).mul_const ((sphereMeasure 4).real univ)
 
-
 /-! ## Outer functions: their inner integrals vanish -/
 
 /-- A function of outer type off `B̄(0, r)`: smooth and left-`(k)`-monogenic in `|x| > r`, with
@@ -664,7 +659,6 @@ theorem quaternionCauchyTypeIntegral_eq_of_laurent {k : ℕ} (hk : 0 < k) {r R :
     quaternionCauchyTypeIntegral k 0 ρ₁ (fun j => quaternionDirac^[j] fun y => I y - O y) x at hC
   rw [hF2, sub_right_inj] at hC
   exact hC.symm
-
 
 /-! ## The series of Theorem 3.3 -/
 

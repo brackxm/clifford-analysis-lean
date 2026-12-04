@@ -13,7 +13,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 [Bra24c, §3]: the delta distribution `δ(t)` on the real line, its derivatives `δ⁽ᵏ⁾(t)`, their
 products by powers of `t` and their quotients by powers of `t`. As in
-`CliffordAnalysis/Distribution/RadialDeltaRelations.lean`, a distribution is a linear functional on
+`ClassicalAnalysis/RadialDistribution/RadialDeltaRelations.lean`, a distribution is a linear functional on
 the test functions `𝓓(ℝ)`, without topology (`LineDist`).
 
 * `lineDelta`, `lineDerivD`, `lineMulD`, `lineDeltaDeriv k` — `δ`, `T ↦ T′`, `T ↦ tT` and `δ⁽ᵏ⁾`,

@@ -21,6 +21,8 @@ public section
 
 open Filter Topology MeasureTheory Complex
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Comparator.BDSVA
 
 variable {m : ℕ}

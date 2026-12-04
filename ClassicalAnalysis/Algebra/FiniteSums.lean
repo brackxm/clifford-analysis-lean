@@ -8,12 +8,13 @@ module
 public import Mathlib.RingTheory.Polynomial.Pochhammer
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.IntervalCases
+public import ClassicalAnalysis.Grid.GridDifference
 
 /-!
 # Finite sums and products, and small algebraic facts
 
-* `sum_sum_eq_sum_diag_add_sum_Ioi`, `sum_sum_eq_two_smul_sum_Ioi`, `sum_sum_eq_zero_of_antisymm` —
+* `ClassicalAnalysis.sum_sum_eq_diag_add_lt`, `sum_sum_eq_two_smul_sum_Ioi`, `sum_sum_eq_zero_of_antisymm` —
   a double sum over `Fin n` as the diagonal plus the pairs `i < j`.
 * `natCast_two_mul_div_two_add_mod_two` — `p = p_e + e` in any additive monoid with one;
   `sum_range_eq_sum_range_half`, `sum_range_eq_sum_range_two_mul` — a sum whose odd terms vanish
@@ -29,6 +30,7 @@ public import Mathlib.Basic.Real.Basic
   progressions; `list_prod_map_mul_prod_map`, `list_prod_map_eq_of_eq_one` — products along lists
   without repetitions; `sum_injective_eq_sum_powersetCard` — a sum over the injections
   `Fin p → Fin q` as a sum over the complements and the bijections onto them.
+* `odd_choose_two_iff` — `n(n − 1)/2` is odd exactly for `n ≡ 2, 3 (mod 4)`.
 
 Clifford-free; stated so that they can be offered to mathlib as they stand.
 -/
@@ -69,37 +71,21 @@ theorem sum_range_choose_hockey {a : ℕ} (ha : 0 < a) (k : ℕ) :
 
 /-! ## Sums over pairs `i < j` -/
 
-/-- A double sum over `Fin n` split into the diagonal and the pairs `i < j`. -/
-theorem sum_sum_eq_sum_diag_add_sum_Ioi {n : ℕ} {M : Type*} [AddCommMonoid M]
-    (g : Fin n → Fin n → M) :
-    ∑ i, ∑ j, g i j = ∑ i, g i i + ∑ i, ∑ j ∈ Finset.Ioi i, (g i j + g j i) := by
-  have hsplit : ∀ i, ∑ j, g i j =
-      g i i + (∑ j ∈ Finset.Ioi i, g i j + ∑ j ∈ Finset.Iio i, g i j) := by
-    intro i
-    rw [← Finset.sum_union (Finset.disjoint_left.2 fun j hj hj' =>
-      absurd ((Finset.mem_Ioi.1 hj).trans (Finset.mem_Iio.1 hj')) (lt_irrefl _)),
-      ← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
-    refine congrArg _ (Finset.sum_congr (by
-      ext j
-      simp only [Finset.mem_erase, Finset.mem_univ, and_true, Finset.mem_union, Finset.mem_Ioi,
-        Finset.mem_Iio]
-      exact ⟨fun h => (lt_or_gt_of_ne h).symm, fun h => h.elim ne_of_gt ne_of_lt⟩) fun _ _ => rfl)
-  simp_rw [hsplit, Finset.sum_add_distrib]
-  congr 2
-  rw [Finset.sum_comm' (s' := fun j => Finset.Ioi j) (t' := Finset.univ) (fun i j => by simp)]
+@[deprecated ClassicalAnalysis.sum_sum_eq_diag_add_lt (since := "2026-12-02")]
+alias sum_sum_eq_sum_diag_add_sum_Ioi := ClassicalAnalysis.sum_sum_eq_diag_add_lt
 
 /-- A double sum of a symmetric family vanishing on the diagonal is twice its sum over `i < j`. -/
 theorem sum_sum_eq_two_smul_sum_Ioi {n : ℕ} {M : Type*} [AddCommMonoid M] (f : Fin n → Fin n → M)
     (hsymm : ∀ i j, f i j = f j i) (hdiag : ∀ i, f i i = 0) :
     ∑ i, ∑ j, f i j = 2 • ∑ i, ∑ j ∈ Finset.Ioi i, f i j := by
-  rw [sum_sum_eq_sum_diag_add_sum_Ioi]
+  rw [ClassicalAnalysis.sum_sum_eq_diag_add_lt]
   simp only [hdiag, Finset.sum_const_zero, zero_add, Finset.smul_sum, two_smul]
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by rw [hsymm j i]
 
 /-- `∑ᵢⱼ Tᵢⱼ = 0` when `Tᵢᵢ = 0` and `Tᵢⱼ = −Tⱼᵢ`. -/
 theorem sum_sum_eq_zero_of_antisymm {n : ℕ} {M : Type*} [AddCommGroup M] (T : Fin n → Fin n → M)
     (hd : ∀ i, T i i = 0) (ha : ∀ i j, i ≠ j → T i j = -T j i) : ∑ i, ∑ j, T i j = 0 := by
-  rw [sum_sum_eq_sum_diag_add_sum_Ioi]
+  rw [ClassicalAnalysis.sum_sum_eq_diag_add_lt]
   simp only [hd, Finset.sum_const_zero, zero_add]
   refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j hj => ?_
   rw [ha i j (ne_of_lt (Finset.mem_Ioi.1 hj)), neg_add_cancel]
@@ -359,5 +345,20 @@ theorem sum_injective_eq_sum_powersetCard {M : Type*} [AddCommMonoid M] {p s q :
       Finset.card_image_of_injective _ (Finset.mem_filter.1 hι).2, Finset.card_univ,
       Fintype.card_fin]
     omega
+
+/-- `n(n − 1)/2` is odd exactly for `n ≡ 2, 3 (mod 4)`. -/
+theorem odd_choose_two_iff (n : ℕ) : Odd (n.choose 2) ↔ n % 4 = 2 ∨ n % 4 = 3 := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    rcases Nat.lt_or_ge n 4 with hn | hn
+    · interval_cases n <;> decide
+    · obtain ⟨k, rfl⟩ : ∃ k, n = k + 4 := ⟨n - 4, by omega⟩
+      have h1 : ∀ n : ℕ, (n + 1).choose 2 = n.choose 2 + n := fun n => by
+        rw [Nat.choose_succ_succ', Nat.choose_one_right, add_comm]
+      have hc : (k + 4).choose 2 = k.choose 2 + 2 * (2 * k + 3) := by
+        rw [show k + 4 = k + 3 + 1 by rfl, h1, h1, h1, h1]; ring
+      rw [hc, Nat.odd_add, ih k (by omega)]
+      simp only [even_two, Even.mul_right, iff_true]
+      omega
 
 end ClassicalAnalysis

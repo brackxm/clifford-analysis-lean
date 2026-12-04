@@ -46,6 +46,8 @@ the paragraph is kept only so the record shows when it stopped being true.
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 namespace Examples

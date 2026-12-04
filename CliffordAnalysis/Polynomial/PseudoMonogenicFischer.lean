@@ -6,14 +6,15 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Scalar.PseudoHarmonicFischer
+public import ClassicalAnalysis.PolynomialFischer.PseudoHarmonicFischer
 public import Mathlib.RingTheory.Flat.Equalizer
+public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
 
 /-!
 # The pseudo-monogenic decompositions and the inverses of `Δ̃` and `D̃`
 
 [BCRS89, §4, p. 301], after the pseudo-harmonic decomposition and `D̃² = Δ̃`
-(`Scalar/PseudoHarmonicFischer.lean`), says that "in a completely similar way, as described in
+(`ClassicalAnalysis/PolynomialFischer/PseudoHarmonicFischer.lean`), says that "in a completely similar way, as described in
 sections 2 and 3" one arrives at four decompositions of `R_{p,q}`-valued polynomials, and
 [BCRS89, §5, p. 302] that "similar results hold" for the inverses of the pseudo-operators.  Here,
 for non-zero `βᵢ`, `n ≥ 1`, `x = ∑ xᵢ eᵢ` and `D̃ = ∑ eᵢ⁻¹ ∂_{xᵢ}`:
@@ -48,14 +49,14 @@ degree `k + 1` split as `h = m + x m'`, `m' = D̃ h / (n + 2k)` (`exists_pseudoM
 For (c)–(d) the terms are bracketed together `l` by `l` as in [BCRS89, §3, p. 300]; uniqueness
 because `D̃ˡ w = 0` forces `w = ∑_{s<l} xˢ pₛ` with `D̃ pₛ = 0`
 (`mem_pseudoMonogenicExpansions_of_pseudoDirac_pow`).  For §5, `Δ̃` is onto through the Fischer
-transport of `Scalar/PseudoHarmonicFischer.lean` (`pseudoLaplacian_surjective`), hence so is `D̃`
+transport of `ClassicalAnalysis/PolynomialFischer/PseudoHarmonicFischer.lean` (`pseudoLaplacian_surjective`), hence so is `D̃`
 (`D̃² = Δ̃`); then `g = m + x q` with `D̃ m = 0` gives the inverse, and uniqueness is that of the
 expansion.  The Laplacian case is Fischer's theorem for the signed form `q = T r̃²`:
 `q(∂)(q u) = 0` forces `q u = 0`.
 
 ## Deviations from the source
 
-* As in `Scalar/PseudoHarmonicFischer.lean`, any family of non-zero `βᵢ` is allowed, and
+* As in `ClassicalAnalysis/PolynomialFischer/PseudoHarmonicFischer.lean`, any family of non-zero `βᵢ` is allowed, and
   `R_{p,q}`-valued polynomials are `R_{p,q} ⊗ ℝ[x₁, …, xₙ]`; homogeneity of degree `k` is
   membership in `R_{p,q} ⊗ P_k` (`pseudoHomogeneous`).
 * The source names REDUCE procedures (`HGMD`, `GMD`, `HPGMD`, `PGMD`, `IGL`, `IGD`) and states
@@ -68,7 +69,7 @@ expansion.  The Laplacian case is Fischer's theorem for the signed form `q = T r
 * §5 (c) is printed as "`ğ₁ = x g'₁` satisfying `Δ̃ ğ₁ = f`"; `Δ̃` lowers degrees by two, so a
   polynomial of degree `m + 1` cannot satisfy it for `f` of degree `m`, and the procedure `IGD`
   inverts `D̃`, as `ID` inverts `D` in (a): the statement proved is `D̃ ğ₁ = f`.
-* §5 (b) is stated for real polynomials, the setting of `Δ̃` in `Scalar/PseudoHarmonicFischer.lean`.
+* §5 (b) is stated for real polynomials, the setting of `Δ̃` in `ClassicalAnalysis/PolynomialFischer/PseudoHarmonicFischer.lean`.
 -/
 
 @[expose] public section
@@ -79,7 +80,187 @@ noncomputable section
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 open MvPolynomial
+
+/-! ### The Clifford algebra `R_{p,q}`, `x² = r̃²` and `D̃² = Δ̃` -/
+
+/-- The quadratic form `Q(x) = ∑ βᵢ xᵢ²` on `ℝⁿ`; its Clifford algebra is the source's
+`R_{p,q}` [BCRS89, §4, p. 301]. -/
+abbrev pseudoQuadraticForm {n : ℕ} (β : Fin n → ℝ) : QuadraticForm ℝ (Fin n → ℝ) :=
+  QuadraticMap.weightedSumSquares ℝ β
+
+/-- The generators `eᵢ` of `R_{p,q}`. -/
+def pseudoBasis {n : ℕ} (β : Fin n → ℝ) (i : Fin n) : CliffordAlgebra (pseudoQuadraticForm β) :=
+  CliffordAlgebra.ι _ (Pi.single i 1)
+
+/-- **`eᵢeⱼ + eⱼeᵢ = 2δᵢⱼβᵢ`** [BCRS89, §4, p. 301], the case `i = j`: `eᵢ² = βᵢ`. -/
+theorem pseudoBasis_mul_self {n : ℕ} (β : Fin n → ℝ) (i : Fin n) :
+    pseudoBasis β i * pseudoBasis β i = algebraMap ℝ _ (β i) := by
+  classical
+  rw [pseudoBasis, CliffordAlgebra.ι_sq_scalar, QuadraticMap.weightedSumSquares_apply]
+  congr 1
+  rw [Finset.sum_eq_single i]
+  · simp
+  · intro k _ hk
+    simp [hk]
+  · simp
+
+/-- **`eᵢeⱼ + eⱼeᵢ = 2δᵢⱼβᵢ`** [BCRS89, §4, p. 301], the case `i ≠ j`. -/
+theorem pseudoBasis_mul_add_swap {n : ℕ} (β : Fin n → ℝ) {i j : Fin n} (hij : i ≠ j) :
+    pseudoBasis β i * pseudoBasis β j + pseudoBasis β j * pseudoBasis β i = 0 := by
+  classical
+  refine CliffordAlgebra.ι_mul_ι_add_swap_of_isOrtho ?_
+  rw [QuadraticMap.isOrtho_def]
+  simp only [QuadraticMap.weightedSumSquares_apply, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  by_cases hki : k = i
+  · subst hki
+    simp [hij]
+  · by_cases hkj : k = j
+    · subst hkj
+      simp [hki]
+    · simp [hki, hkj]
+
+/-- The inverse `eᵢ⁻¹ = eᵢ / βᵢ`. -/
+def pseudoBasisInv {n : ℕ} (β : Fin n → ℝ) (i : Fin n) :
+    CliffordAlgebra (pseudoQuadraticForm β) :=
+  (β i)⁻¹ • pseudoBasis β i
+
+/-- `eᵢ⁻¹ eᵢ = 1`. -/
+theorem pseudoBasisInv_mul_pseudoBasis {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0)
+    (i : Fin n) : pseudoBasisInv β i * pseudoBasis β i = 1 := by
+  rw [pseudoBasisInv, smul_mul_assoc, pseudoBasis_mul_self, Algebra.smul_def, ← map_mul,
+    inv_mul_cancel₀ (hβ i), map_one]
+
+/-- `eᵢ eᵢ⁻¹ = 1`. -/
+theorem pseudoBasis_mul_pseudoBasisInv {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0)
+    (i : Fin n) : pseudoBasis β i * pseudoBasisInv β i = 1 := by
+  rw [pseudoBasisInv, mul_smul_comm, pseudoBasis_mul_self, Algebra.smul_def, ← map_mul,
+    inv_mul_cancel₀ (hβ i), map_one]
+
+/-- `R_{p,q}`-valued polynomials, `R_{p,q} ⊗ ℝ[x₁, …, xₙ]`. -/
+abbrev PseudoCliffordPolynomial {n : ℕ} (β : Fin n → ℝ) :=
+  CliffordAlgebra (pseudoQuadraticForm β) ⊗[ℝ] MvPolynomial (Fin n) ℝ
+
+/-- The vector variable `x = ∑ xᵢ eᵢ`. -/
+def pseudoPosition {n : ℕ} (β : Fin n → ℝ) : PseudoCliffordPolynomial β :=
+  ∑ i, pseudoBasis β i ⊗ₜ X i
+
+/-- **`x² = r̃²`** [BCRS89, §4, p. 301]. -/
+theorem pseudoPosition_mul_self {n : ℕ} (β : Fin n → ℝ) :
+    pseudoPosition β * pseudoPosition β = 1 ⊗ₜ pseudoRadiusSq β := by
+  classical
+  have hx : pseudoPosition β = ∑ i, (pseudoBasis β i ⊗ₜ 1) * (1 ⊗ₜ X i) := by
+    simp [pseudoPosition, Algebra.TensorProduct.tmul_mul_tmul]
+  rw [hx, sum_mul_sum_eq_of_anticommute]
+  · simp only [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul, pseudoBasis_mul_self,
+      pseudoRadiusSq, TensorProduct.tmul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul, smul_eq_C_mul, pow_two]
+  · intro i j
+    simp [Algebra.TensorProduct.tmul_mul_tmul]
+  · intro i j
+    simp [Algebra.TensorProduct.tmul_mul_tmul, mul_comm]
+  · intro i j hij
+    rw [Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul,
+      ← TensorProduct.add_tmul, pseudoBasis_mul_add_swap β hij, TensorProduct.zero_tmul]
+
+/-- The pseudo-Dirac operator `D̃ = ∑ eᵢ⁻¹ ∂_{xᵢ}` [BCRS89, §4, p. 301], acting by `∂ᵢ` on the
+polynomial factor and by left multiplication by `eᵢ⁻¹` on the Clifford factor. -/
+def pseudoDirac {n : ℕ} (β : Fin n → ℝ) : Module.End ℝ (PseudoCliffordPolynomial β) :=
+  ∑ i, LinearMap.rTensor _ (LinearMap.mulLeft ℝ (pseudoBasisInv β i)) *
+    LinearMap.lTensor _ (pderiv i).toLinearMap
+
+/-- `eᵢ⁻¹ eᵢ⁻¹ = 1/βᵢ`. -/
+theorem pseudoBasisInv_mul_self {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0) (i : Fin n) :
+    pseudoBasisInv β i * pseudoBasisInv β i = algebraMap ℝ _ (β i)⁻¹ := by
+  rw [pseudoBasisInv, smul_mul_smul_comm, pseudoBasis_mul_self, Algebra.smul_def, ← map_mul]
+  congr 1
+  field_simp [hβ i]
+
+/-- The `eᵢ⁻¹` anticommute pairwise. -/
+theorem pseudoBasisInv_mul_add_swap {n : ℕ} (β : Fin n → ℝ) {i j : Fin n} (hij : i ≠ j) :
+    pseudoBasisInv β i * pseudoBasisInv β j + pseudoBasisInv β j * pseudoBasisInv β i = 0 := by
+  rw [pseudoBasisInv, pseudoBasisInv, smul_mul_smul_comm, smul_mul_smul_comm, mul_comm (β j)⁻¹,
+    ← smul_add, pseudoBasis_mul_add_swap β hij, smul_zero]
+
+/-- **`D̃² = Δ̃`** [BCRS89, §4, p. 301]: the pseudo-Dirac operator factorizes the
+pseudo-Laplacian, acting on the polynomial factor. -/
+theorem pseudoDirac_mul_self {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0) :
+    pseudoDirac β * pseudoDirac β = LinearMap.lTensor _ (pseudoLaplacian β) := by
+  classical
+  rw [pseudoDirac, sum_mul_sum_eq_of_anticommute
+    (fun i => LinearMap.rTensor _ (LinearMap.mulLeft ℝ (pseudoBasisInv β i)))
+    (fun i => LinearMap.lTensor _ (pderiv i).toLinearMap)]
+  · refine TensorProduct.ext' fun a p => ?_
+    rw [LinearMap.sum_apply, LinearMap.lTensor_tmul, pseudoLaplacian, LinearMap.sum_apply,
+      TensorProduct.tmul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    simp only [mul_apply_eq_comp, LinearMap.lTensor_tmul, LinearMap.rTensor_tmul,
+      LinearMap.mulLeft_apply, LinearMap.smul_apply, LinearMap.coe_comp, Function.comp_apply,
+      Derivation.coeFn_coe, ← mul_assoc, pseudoBasisInv_mul_self hβ,
+      ← Algebra.smul_def]
+    rw [TensorProduct.smul_tmul]
+  · intro i j
+    refine TensorProduct.ext' fun a p => ?_
+    simp [LinearMap.lTensor_tmul, LinearMap.rTensor_tmul]
+  · intro i j
+    refine TensorProduct.ext' fun a p => ?_
+    have := LinearMap.congr_fun (pderivEnd_commute n i j).eq p
+    simp only [mul_apply_eq_comp, pderivEnd_apply] at this
+    simp [LinearMap.lTensor_tmul, this]
+  · intro i j hij
+    refine TensorProduct.ext' fun a p => ?_
+    simp only [LinearMap.add_apply, mul_apply_eq_comp, LinearMap.rTensor_tmul,
+      LinearMap.mulLeft_apply, LinearMap.zero_apply, ← TensorProduct.add_tmul, ← mul_assoc,
+      ← add_mul, pseudoBasisInv_mul_add_swap β hij, zero_mul, TensorProduct.zero_tmul]
+
+/-- **The printed pseudo-Dirac operator fails** [BCRS89, §4, p. 301]: for `n = p + q`, `q ≥ 1`,
+`∑_{i=1}^{p} eᵢ⁻¹∂_{xᵢ}`, the sum printed first on the line, does not square to `Δ̃`: it kills
+`x_{p+1}²`, which `Δ̃` sends to `2/β_{p+1} ≠ 0`. -/
+theorem pseudoDirac_printed_mul_self_ne {p q : ℕ} (hq : 0 < q) {β : Fin (p + q) → ℝ}
+    (hβ : ∀ i, β i ≠ 0) :
+    (∑ i ∈ Finset.univ.filter (fun i : Fin (p + q) => (i : ℕ) < p),
+        LinearMap.rTensor _ (LinearMap.mulLeft ℝ (pseudoBasisInv β i)) *
+          LinearMap.lTensor _ (pderiv i).toLinearMap) *
+      (∑ i ∈ Finset.univ.filter (fun i : Fin (p + q) => (i : ℕ) < p),
+        LinearMap.rTensor _ (LinearMap.mulLeft ℝ (pseudoBasisInv β i)) *
+          LinearMap.lTensor _ (pderiv i).toLinearMap) ≠
+      LinearMap.lTensor _ (pseudoLaplacian β) := by
+  classical
+  intro h
+  set j : Fin (p + q) := ⟨p, by omega⟩
+  have hj := LinearMap.congr_fun h ((1 : CliffordAlgebra (pseudoQuadraticForm β)) ⊗ₜ (X j ^ 2))
+  have h0 : ∀ i ∈ Finset.univ.filter (fun i : Fin (p + q) => (i : ℕ) < p),
+      pderiv i (X j ^ 2 : MvPolynomial (Fin (p + q)) ℝ) = 0 := fun i hi => by
+    have hij : i ≠ j := fun hij => by
+      have := (Finset.mem_filter.1 hi).2; rw [hij] at this; exact lt_irrefl _ this
+    simp [pderiv_X, hij.symm]
+  have hD : (∑ i ∈ Finset.univ.filter (fun i : Fin (p + q) => (i : ℕ) < p),
+      LinearMap.rTensor _ (LinearMap.mulLeft ℝ (pseudoBasisInv β i)) *
+        LinearMap.lTensor _ (pderiv i).toLinearMap : Module.End ℝ (PseudoCliffordPolynomial β))
+      ((1 : CliffordAlgebra (pseudoQuadraticForm β)) ⊗ₜ (X j ^ 2)) = 0 := by
+    rw [LinearMap.sum_apply]
+    exact Finset.sum_eq_zero fun i hi => by
+      rw [mul_apply_eq_comp, LinearMap.lTensor_tmul, Derivation.coeFn_coe, h0 i hi,
+        TensorProduct.tmul_zero, map_zero]
+  rw [mul_apply_eq_comp, hD, map_zero, LinearMap.lTensor_tmul, pseudoLaplacian_apply] at hj
+  have hL : ∑ i, (β i)⁻¹ • pderiv i (pderiv i (X j ^ 2 : MvPolynomial (Fin (p + q)) ℝ)) =
+      2 * C (β j)⁻¹ := by
+    have h2 : pderiv j (2 : MvPolynomial (Fin (p + q)) ℝ) = 0 := by
+      rw [← map_ofNat C 2, pderiv_C]
+    rw [Finset.sum_eq_single j]
+    · simp [pderiv_X, smul_eq_C_mul, h2, mul_comm]
+    · intro i _ hij; simp [pderiv_X, Ne.symm hij]
+    · simp
+  rw [hL] at hj
+  have := Algebra.TensorProduct.includeRight_injective (A := CliffordAlgebra (pseudoQuadraticForm β))
+    (B := MvPolynomial (Fin (p + q)) ℝ) (algebraMap ℝ _).injective
+    (a₁ := 2 * C (β j)⁻¹) (a₂ := 0) (by simpa using hj.symm)
+  simp [hβ j] at this
+
 
 /-! ### The scalar Euler operator -/
 
@@ -1009,9 +1190,6 @@ theorem mvEuler_pseudoRadiusSq_mul {n : ℕ} (β : Fin n → ℝ) (p : MvPolynom
     rw [MvPolynomial.smul_eq_C_mul]; ring
   rw [h, map_smul, mvEuler_X_mul, mvEuler_X_mul, MvPolynomial.smul_eq_C_mul, two_smul]
   ring
-
-@[deprecated (since := "2026-11-18")]
-alias mvEuler_pseudoRadiusSquared_mul := mvEuler_pseudoRadiusSq_mul
 
 /-- `Δ̃ E p = E Δ̃ p + 2 Δ̃ p`. -/
 theorem pseudoLaplacian_mvEuler {n : ℕ} (β : Fin n → ℝ) (p : MvPolynomial (Fin n) ℝ) :

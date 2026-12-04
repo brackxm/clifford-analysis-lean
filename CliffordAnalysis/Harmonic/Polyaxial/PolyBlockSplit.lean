@@ -54,6 +54,8 @@ noncomputable section
 
 open MvPolynomial
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {N : ℕ} (m : Fin N → ℕ) (j : Fin N)

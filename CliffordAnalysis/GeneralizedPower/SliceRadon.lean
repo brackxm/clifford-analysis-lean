@@ -38,6 +38,8 @@ noncomputable section
 open Complex ComplexConjugate Filter Topology Set MeasureTheory
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

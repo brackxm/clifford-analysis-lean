@@ -47,6 +47,8 @@ noncomputable section
 open MeasureTheory Filter Topology Metric Set
 open scoped ContDiff Manifold
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

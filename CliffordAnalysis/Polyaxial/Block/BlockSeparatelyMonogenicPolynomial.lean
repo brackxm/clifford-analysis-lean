@@ -61,6 +61,8 @@ noncomputable section
 
 open Filter Topology Metric
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Real-variable lemmas on the radial domain -/

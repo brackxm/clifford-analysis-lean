@@ -36,6 +36,8 @@ open Finset
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "e₀" => CliffordAlgebra.ι (euclideanQuadraticForm 2) (standardBasisVector (0 : Fin 2))

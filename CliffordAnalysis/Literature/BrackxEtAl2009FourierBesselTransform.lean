@@ -12,7 +12,6 @@ public import CliffordAnalysis.Transform.PlaneCliffordFourierSeminorm
 public import CliffordAnalysis.Transform.EvenCliffordFourierSchwartz
 public import CliffordAnalysis.Spherical.MultivectorSphericalMonogenic
 public import CliffordAnalysis.Spherical.Spin.PinInvariantPolynomial
-public import ClassicalAnalysis.SpecialFunctions.WatsonSummation
 
 /-!
 # [BDeSS09]: The Fourier–Bessel transform

@@ -33,7 +33,11 @@ noncomputable section
 open Set Filter Topology Metric
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-- **Along a ray, a homogeneous expansion is the Taylor series**: if `F` is analytic at `0` and
 `F(tx) = ∑ₖ Hₖ(tx)` for `|t| ≤ 1`, the `Hₖ` homogeneous of degree `k`, then

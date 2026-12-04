@@ -65,6 +65,8 @@ open Set
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {m : ℕ} {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]

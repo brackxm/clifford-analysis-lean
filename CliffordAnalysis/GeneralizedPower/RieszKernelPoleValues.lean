@@ -5,9 +5,10 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Harmonic.Riesz.RieszSymbolPoles
+public import ClassicalAnalysis.RadialDistribution.RieszSymbolPoles
 public import CliffordAnalysis.GeneralizedPower.IntegralPoles
 public import ClassicalAnalysis.Calculus.SimplePoleCircleAverage
+public import CliffordAnalysis.Harmonic.Riesz.RieszSymbol
 
 /-!
 # The Riesz kernel `R^{(α)}` through its singularities

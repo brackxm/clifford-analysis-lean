@@ -50,6 +50,8 @@ noncomputable section
 
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.BDeS04
 
 variable {m : ℕ}

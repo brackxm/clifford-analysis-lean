@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.Gaussian.MehlerKernel
-public import ClassicalAnalysis.Gaussian.HermiteSchwartzPointwise
 
 
 /-!

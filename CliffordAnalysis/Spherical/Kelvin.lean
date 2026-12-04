@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Scalar.Almansi
+public import ClassicalAnalysis.PolynomialFischer.Almansi
 public import CliffordAnalysis.Smooth.ScalarHarmonic
 public import CliffordAnalysis.Smooth.Inversion
 public import CliffordAnalysis.Spherical.HomogeneousMonogenic
@@ -80,7 +80,11 @@ noncomputable section
 open scoped BigOperators ContDiff
 open Filter Topology
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -349,7 +353,7 @@ theorem smoothLaplacian_outerSphericalHarmonic {k : ℕ} {p : MvPolynomial (Fin 
     (contDiffAt_two_cliffordPolynomialRealize _ x)
     (eventually_homogeneous_of_forall fun t _ =>
       realize_ofMvPolynomial_smul_of_isHomogeneous hp.1 t x),
-    hp.2.smoothLaplacian_realize_eq_zero]
+    ScalarHarmonic.smoothLaplacian_realize_eq_zero hp.2]
   have hc : (2 - (n : ℝ) - 2 * k) + n - 2 + 2 * k = 0 := by ring
   simp [hc]
 
@@ -372,7 +376,7 @@ theorem smoothLaplacian_rpow_smul_eqOn_zero_iff (hn : 1 ≤ n) {k : ℕ}
     rw [smoothLaplacian_rpow_smul_of_homogeneous hx (contDiffAt_two_cliffordPolynomialRealize _ x)
       (eventually_homogeneous_of_forall fun t _ =>
         realize_ofMvPolynomial_smul_of_isHomogeneous hp.1 t x),
-      hp.2.smoothLaplacian_realize_eq_zero]
+      ScalarHarmonic.smoothLaplacian_realize_eq_zero hp.2]
     simp
   have hcoef : a * (a + n - 2 + 2 * k) = 0 ↔ a = 0 ∨ a = 2 - n - 2 * k := by
     rw [mul_eq_zero]
@@ -799,7 +803,7 @@ theorem smoothLaplacian_kelvinTransform_realize {p : MvPolynomial (Fin n) ℝ}
       (kelvinTransform (cliffordPolynomialRealize n (CliffordPolynomial.ofMvPolynomial p))) x =
       0 := by
   rw [smoothLaplacian_kelvinTransform_apply hx (contDiffAt_two_cliffordPolynomialRealize _ _)]
-  simp [kelvinTransform, hp.smoothLaplacian_realize_eq_zero]
+  simp [kelvinTransform, ScalarHarmonic.smoothLaplacian_realize_eq_zero hp]
 
 /-- **`K[h_k] = |x|^{2−n−2k} h_k`** off the origin, for `h_k` homogeneous of degree `k`: the
 Kelvin transform carries `H_k` onto the outer spherical harmonics of degree `k`. -/

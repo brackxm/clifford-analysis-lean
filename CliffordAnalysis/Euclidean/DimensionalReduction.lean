@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Euclidean.QuaternionMatrix
 public import CliffordAnalysis.Euclidean.VectorAlgebraThree
-public import Mathlib.RingTheory.TensorProduct.Maps
 
 /-!
 # `Cl_{0,4+n} ≅ Cl_{0,4} ⊗ Cl_{0,n}` and periodicity modulo `8`
@@ -36,6 +35,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 open CliffordAlgebra TensorProduct
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

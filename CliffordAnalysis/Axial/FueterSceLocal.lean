@@ -7,6 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Axial.Sommen
+public import ClassicalAnalysis.Sphere.AxialDomain
 
 /-!
 # The Fueter–Sce and Sommen theorems on axially symmetric open sets
@@ -37,7 +38,8 @@ and the Cauchy–Riemann equations on `U` only:
 `axialDomain n U` is open and invariant under the rotations of `x`, and meets the axis exactly
 where `U` meets `s = 0`; `U` may avoid the axis altogether.  Every open set `Ω` invariant under
 the rotations of `x` is of this form, with `U` the preimage of `Ω` under the continuous map
-`(u, s) ↦ (u, √(max s 0) e₁)`; `Axial/Domain.lean` proves it and restates the theorems.
+`(u, s) ↦ (u, √(max s 0) e₁)`; `ClassicalAnalysis/Sphere/AxialDomain.lean` defines `axialDomain` and
+proves it, and `Axial/Domain.lean` restates the theorems.
 
 ## Local monogenicity in `ℝ^{n+1}`
 
@@ -86,6 +88,8 @@ open scoped BigOperators ContDiff Topology
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -128,36 +132,6 @@ theorem SmoothCKMonogenicOnNhd.mono {F : ℝ × EuclideanPoint n → EuclideanCl
   fun p hp => hF p (h hp)
 
 /-! ### Axially symmetric open sets -/
-
-/-- **The axially symmetric set over `U`**: the points `(x₀, x)` of `ℝ^{n+1}` with
-`(x₀, |x|²) ∈ U`, for `U` a set of the coefficient plane `(x₀, s)`. -/
-def axialDomain (n : ℕ) (U : Set (ℝ × ℝ)) : Set (ℝ × EuclideanPoint n) :=
-  {p | (p.1, euclideanNormSq p.2) ∈ U}
-
-theorem mem_axialDomain {U : Set (ℝ × ℝ)} {p : ℝ × EuclideanPoint n} :
-    p ∈ axialDomain n U ↔ (p.1, euclideanNormSq p.2) ∈ U :=
-  Iff.rfl
-
-@[simp]
-theorem axialDomain_univ : axialDomain n Set.univ = Set.univ :=
-  rfl
-
-/-- The map `(x₀, x) ↦ (x₀, |x|²)` to the coefficient plane is smooth. -/
-theorem contDiff_axialPoint :
-    ContDiff ℝ ∞ (fun p : ℝ × EuclideanPoint n => (p.1, euclideanNormSq p.2)) :=
-  contDiff_fst.prodMk (contDiff_euclideanNormSq.comp contDiff_snd)
-
-/-- `axialDomain n U` is open when `U` is. -/
-theorem isOpen_axialDomain {U : Set (ℝ × ℝ)} (hU : IsOpen U) : IsOpen (axialDomain n U) :=
-  hU.preimage contDiff_axialPoint.continuous
-
-/-- `axialDomain n U` is invariant under every map of `x` preserving `|x|²`, in particular under
-the rotations of `x`. -/
-theorem axialDomain_invariant {U : Set (ℝ × ℝ)} {T : EuclideanPoint n → EuclideanPoint n}
-    (hT : ∀ x, euclideanNormSq (T x) = euclideanNormSq x) {p : ℝ × EuclideanPoint n}
-    (hp : p ∈ axialDomain n U) : (p.1, T p.2) ∈ axialDomain n U := by
-  rw [mem_axialDomain, hT]
-  exact hp
 
 /-! ### The CK operators are local -/
 

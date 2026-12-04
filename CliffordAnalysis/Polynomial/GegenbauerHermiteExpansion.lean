@@ -71,6 +71,8 @@ open scoped BigOperators
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 open Finset
 
 variable {n : ℕ}

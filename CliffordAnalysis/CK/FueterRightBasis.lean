@@ -43,6 +43,8 @@ noncomputable section
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 /-- The degree-`d` monomial `x^α`, as an element of the boundary space viewed as a right
 Clifford module. -/
 def homogeneousCliffordRightMonomial (n d : ℕ) (α : HomogeneousExponent n d) :

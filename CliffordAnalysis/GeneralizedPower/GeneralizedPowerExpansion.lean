@@ -70,6 +70,8 @@ noncomputable section
 
 open Filter Topology Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Binomial bounds for the coefficients -/

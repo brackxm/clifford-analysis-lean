@@ -8,6 +8,7 @@ module
 public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicMeanValue
 public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicCKRegularity
 public import CliffordAnalysis.Smooth.QuaternionCornerCoordinates
+public import ClassicalAnalysis.SzegoDiagonals.Adapters.Normalization
 
 /-!
 # (k)-monogenic functions of a quaternion variable
@@ -60,6 +61,8 @@ noncomputable section
 
 open MeasureTheory Set
 open scoped Distributions
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -187,12 +190,8 @@ theorem integral_quaternionCorner (s : Set (EuclideanPoint (3 + 1)))
 
 /-! ## The kernels -/
 
-/-- `ω₄ = σ(S³) = 2π²`. -/
-theorem sphereMeasure_real_univ_four : (sphereMeasure 4).real univ = 2 * Real.pi ^ 2 := by
-  rw [sphereMeasure_real_univ_eq_two_mul]
-  norm_num [show (4 : ℝ) / 2 = 1 + 1 by norm_num, Real.Gamma_one, Real.Gamma_add_one,
-    show Real.sqrt Real.pi ^ 4 = (Real.sqrt Real.pi ^ 2) ^ 2 by ring,
-    Real.sq_sqrt Real.pi_pos.le]
+@[deprecated ClassicalAnalysis.SzegoDiagonals.ExistingNormalization.realSphereArea_four (since := "2026-12-02")]
+alias sphereMeasure_real_univ_four := ClassicalAnalysis.SzegoDiagonals.ExistingNormalization.realSphereArea_four
 
 theorem quaternionCornerHom_ckParavectorConj (x : EuclideanPoint 4) :
     quaternionCornerHom (ckParavectorConj (ckPointEquiv 3 x)) = star (quaternionPoint x) := by
@@ -206,7 +205,7 @@ theorem quaternionCornerHom_ckPolyFundamentalSolution (k : ℕ) (x : EuclideanPo
   rw [ckPolyFundamentalSolution, ckFundamentalSolution, ckCauchyKernelPoint,
     ckCauchyKernel_eq_smul_conj, ckNormSq_eq_euclideanNormSq, ContinuousLinearEquiv.symm_apply_apply,
     map_smul, map_smul, map_smul, quaternionCornerHom_ckParavectorConj, smul_smul, smul_smul,
-    quaternionKernel, sphereMeasure_real_univ_four, ckAxisMonomial, Nat.add_sub_cancel,
+    quaternionKernel, ClassicalAnalysis.SzegoDiagonals.ExistingNormalization.realSphereArea_four, ckAxisMonomial, Nat.add_sub_cancel,
     show -((3 : ℕ) + 1 : ℝ) / 2 = -((2 : ℕ) : ℝ) by norm_num,
     Real.rpow_neg hs, Real.rpow_natCast]
   congr 1
@@ -308,7 +307,7 @@ theorem eq_smul_sum_integral {k : ℕ} (hk : 0 < k) {a : EuclideanPoint 4} {t : 
   have h := ckCoords_eq_volume_inv_smul_sum m ht hU hsub (contDiffOn_quaternionCornerCoord hf)
     (eqOn_ckPointDirac_iterate_quaternionCorner hD)
   simp only [ckPointDirac_iterate_quaternionCorner, ← map_smul, integral_quaternionCorner,
-    volume_real_euclideanBall (by norm_num : 0 < 4) a ht.le, sphereMeasure_real_univ_four,
+    volume_real_euclideanBall (by norm_num : 0 < 4) a ht.le, ClassicalAnalysis.SzegoDiagonals.ExistingNormalization.realSphereArea_four,
     ckAxisMonomial, Pi.sub_apply] at h
   rw [quaternionCornerCoord_apply, h, map_smul, map_sum]
   simp only [map_smul]
@@ -753,7 +752,6 @@ theorem quaternionDirac_iterate_quaternionKernel (k : ℕ) {x : EuclideanPoint 4
         rw [Filter.EventuallyEq.fderiv_eq (Filter.eventually_of_mem (hO.mem_nhds hy) ihj)]
     rw [heq (k + 1) x hx, ih hx]
 
-
 /-- `x ↦ x̄ = x₀ − x₁i − x₂j − x₃k`, as a continuous linear map. -/
 def quaternionConjPointCLM : EuclideanPoint 4 →L[ℝ] ℍ :=
   LinearMap.toContinuousLinearMap
@@ -776,7 +774,6 @@ theorem analyticOnNhd_quaternionKernel (k : ℕ) :
     ((h0.pow _).div_const).div (analyticAt_const.mul (hN.pow 2))
       (mul_ne_zero (by positivity) (pow_ne_zero 2 (euclideanNormSq_ne_zero hx)))
   exact hs.smul (quaternionConjPointCLM.analyticAt x)
-
 
 /-- **`D g_k = g_{k−1}` in `ℝ⁴ ∖ {0}`** for `k > 1` [Bra76a, §3 (ii)]. -/
 theorem quaternionDirac_quaternionKernel_of_one_lt {k : ℕ} (hk : 1 < k) {x : EuclideanPoint 4}

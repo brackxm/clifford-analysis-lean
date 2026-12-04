@@ -343,13 +343,6 @@ theorem val_eq_zero (f : CKSzegoSpace n R) {x : EuclideanPoint (n + 1)}
     (hx : x ∉ euclideanBall 0 R) : f.val x = 0 :=
   (FunctionSubspace.val_mem f).2 x hx
 
-@[deprecated (since := "2026-11-18")] alias val_injective := FunctionSubspace.val_injective
-@[deprecated (since := "2026-11-18")] alias val_add := FunctionSubspace.val_add
-@[deprecated (since := "2026-11-18")] alias val_sub := FunctionSubspace.val_sub
-@[deprecated (since := "2026-11-18")] alias val_smul := FunctionSubspace.val_smul
-@[deprecated (since := "2026-11-18")] alias val_zero := FunctionSubspace.val_zero
-@[deprecated (since := "2026-11-18")] alias val_cliffordSmul := FunctionSubspace.val_cliffordSmul
-
 /-- The element of a function of `ML²(∂B_R; A)` vanishing off `B_R`. -/
 def mk (f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n) (hf : IsCKSzego R f)
     (h0 : ∀ x ∉ euclideanBall 0 R, f x = 0) : CKSzegoSpace n R :=
@@ -515,8 +508,6 @@ theorem exists_norm_val_le (t : EuclideanPoint (n + 1)) (ht : t ∈ euclideanBal
 def evalCLM (t : EuclideanPoint (n + 1)) (ht : t ∈ euclideanBall 0 R) :
     CKSzegoSpace n R →L[ℝ] CliffordSelf n :=
   FunctionSubspace.evalCLM t (exists_norm_val_le t ht)
-
-@[deprecated (since := "2026-11-18")] alias evalConj := FunctionSubspace.evalConj
 
 theorem continuous_traceFunctional_evalConj (t : EuclideanPoint (n + 1))
     (ht : t ∈ euclideanBall 0 R) :

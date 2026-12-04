@@ -58,7 +58,11 @@ noncomputable section
 
 open MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -402,6 +406,13 @@ theorem sphereRestrict_neg_polynomialPosition_sphericalMonogenicKernelPoly (k : 
 /-- A class of `L²(S^{n−1}; Cl_{0,n})` read as a Clifford-valued function. -/
 def sphereL2Clifford (f : CliffordSphereL2 n) : unitSphere n → EuclideanCliffordAlgebra n :=
   fun η => (cliffordEuclideanCoord n).symm (f η)
+
+/-- The class of a restricted polynomial is the restriction, almost everywhere. -/
+theorem sphereL2Clifford_sphereRestrictL2_ae_eq {N : ℕ} (P : CliffordPolynomial N) :
+    sphereL2Clifford (sphereRestrictL2 N P) =ᵐ[sphereMeasure N] sphereRestrict N P := by
+  filter_upwards [sphereRestrictL2_ae_eq P] with u h
+  rw [sphereL2Clifford, h]
+  simp [cliffordEuclideanCoord]
 
 theorem sphereCoordinates_sphereL2Clifford (f : CliffordSphereL2 n) :
     sphereCoordinates (sphereL2Clifford f) =

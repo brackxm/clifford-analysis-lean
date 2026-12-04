@@ -36,6 +36,8 @@ noncomputable section
 open CliffordAlgebra Finset
 open scoped symmDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 section Signature

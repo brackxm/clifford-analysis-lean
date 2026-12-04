@@ -32,6 +32,8 @@ noncomputable section
 
 open Set Filter Topology
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -48,10 +50,6 @@ theorem eqOn_planeWaveIntegral_cpow_generalizedPower_neg (hn : 2 ≤ n) {α : �
   rcases le_or_gt α 0 with h | h
   · exact eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_mem_Ioc hn hα h hM
   · exact eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_pos hn h hM
-
-@[deprecated (since := "2026-11-18")]
-alias eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_gt_neg_one :=
-  eqOn_planeWaveIntegral_cpow_generalizedPower_neg
 
 /-- **The plane-wave integrals are Cauchy type integrals above the hyperplane** [Som88, Theorem 1,
 p. 107; DSS92, III.4.3, Theorem 4.3.1, p. 341], `n ≥ 2`, `−1 < α`, `k − 1 < α < k`: on `x₀ > 0`,

@@ -40,7 +40,7 @@ support:
 The source's `μ` is complex and the rules hold for every `μ ∉ {0, −1, −2, …}`; the real `μ` here
 cover every such real exponent. The continuation of `μ ↦ ∫₀^∞ x^μ φ` in Mellin form, with the
 Taylor polynomial subtracted on `(0, 1]` only, is `ClassicalAnalysis/DistributionTheory/HalfLinePowerResidues.lean`
-[DSS92, III.5.2]; `Spherical/FinitePartRadial.lean` proves that the two agree in every strip.
+[DSS92, III.5.2]; `ClassicalAnalysis/RadialDistribution/FinitePartRadial.lean` proves that the two agree in every strip.
 -/
 
 @[expose] public section

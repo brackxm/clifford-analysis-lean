@@ -38,6 +38,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Metric Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ} {f : EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (EuclideanPoint n)}

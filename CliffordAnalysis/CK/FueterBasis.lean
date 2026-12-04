@@ -25,6 +25,8 @@ vectors are the Clifford-coefficient Fueter polynomials
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- The explicit degree-one Fueter basis of CK-monogenic polynomials. -/

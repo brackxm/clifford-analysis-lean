@@ -6,11 +6,9 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.Centre
-public import Mathlib.Algebra.Quaternion
+public import ClassicalAnalysis.Algebra.QuaternionRotation
 public import Mathlib.LinearAlgebra.CrossProduct
-public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Star
-public import Mathlib.Tactic.NoncommRing
 
 /-!
 # Vector algebra in `Cl_{0,3}`
@@ -51,32 +49,7 @@ open CliffordAlgebra
 
 namespace CliffordAnalysis
 
-/-- The pure quaternion `v₁ i + v₂ j + v₃ k`, linear in `v`. -/
-def pureQuaternion : (Fin 3 → ℝ) →ₗ[ℝ] Quaternion ℝ where
-  toFun v := ⟨0, v 0, v 1, v 2⟩
-  map_add' v w := by ext <;> simp
-  map_smul' c v := by ext <;> simp
-
-theorem pureQuaternion_apply (v : Fin 3 → ℝ) : pureQuaternion v = ⟨0, v 0, v 1, v 2⟩ := rfl
-
-@[simp] theorem re_pureQuaternion (v : Fin 3 → ℝ) : (pureQuaternion v).re = 0 := rfl
-@[simp] theorem imI_pureQuaternion (v : Fin 3 → ℝ) : (pureQuaternion v).imI = v 0 := rfl
-@[simp] theorem imJ_pureQuaternion (v : Fin 3 → ℝ) : (pureQuaternion v).imJ = v 1 := rfl
-@[simp] theorem imK_pureQuaternion (v : Fin 3 → ℝ) : (pureQuaternion v).imK = v 2 := rfl
-
-theorem star_pureQuaternion (v : Fin 3 → ℝ) : star (pureQuaternion v) = -pureQuaternion v := by
-  ext <;> simp
-
-theorem pureQuaternion_add (v w : Fin 3 → ℝ) :
-    pureQuaternion (v + w) = pureQuaternion v + pureQuaternion w :=
-  map_add _ v w
-
-theorem pureQuaternion_smul (c : ℝ) (v : Fin 3 → ℝ) :
-    pureQuaternion (c • v) = c • pureQuaternion v :=
-  map_smul _ c v
-
-theorem pureQuaternion_neg (v : Fin 3 → ℝ) : pureQuaternion (-v) = -pureQuaternion v :=
-  map_neg _ v
+open ClassicalAnalysis
 
 /-- `v̂² = −|v|²`. -/
 theorem pureQuaternion_mul_self (v : Fin 3 → ℝ) :

@@ -79,6 +79,8 @@ noncomputable section
 open Set Filter Topology Metric
 open scoped ENNReal ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -116,9 +118,6 @@ theorem coordPartialWord_eventuallyEq {f g : 𝔽} {x : EuclideanPoint n} (h : f
     filter_upwards [(coordPartialWord_eventuallyEq h A).eventuallyEq_nhds] with y hy
     exact hy.lineDeriv_eq
 
-@[deprecated (since := "2026-11-18")]
-alias iterLineDeriv_eventuallyEq := coordPartialWord_eventuallyEq
-
 /-- The derivatives of `φ ∈ E(Ω;A)` are smooth in `Ω`. -/
 theorem contDiffOn_coordPartialWord_of_isOpen {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω)
     {w : 𝔽} (hw : ContDiffOn ℝ ∞ w Ω) :
@@ -133,9 +132,6 @@ theorem contDiffOn_coordPartialWord_of_isOpen {Ω : Set (EuclideanPoint n)} (hΩ
     show lineDeriv ℝ (coordPartialWord A w) x (standardBasisVector i) = _
     exact ((ih.differentiableOn (by simp)).differentiableAt
       (hΩ.mem_nhds hx)).lineDeriv_eq_fderiv
-
-@[deprecated (since := "2026-11-18")]
-alias contDiffOn_iterLineDeriv_of_isOpen := contDiffOn_coordPartialWord_of_isOpen
 
 /-- `∂^α (φ + ψ) = ∂^α φ + ∂^α ψ` in `Ω` for `φ, ψ ∈ E(Ω;A)`. -/
 theorem coordPartialWord_add_of_isOpen {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω) {u v : 𝔽}
@@ -157,9 +153,6 @@ theorem coordPartialWord_add_of_isOpen {Ω : Set (EuclideanPoint n)} (hΩ : IsOp
     rw [hev.lineDeriv_eq, (hF.add hG).lineDeriv_eq_fderiv, hF.lineDeriv_eq_fderiv,
       hG.lineDeriv_eq_fderiv, fderiv_add hF hG]
     rfl
-
-@[deprecated (since := "2026-11-18")]
-alias iterLineDeriv_add_of_isOpen := coordPartialWord_add_of_isOpen
 
 /-- `∂^α (T ∘ φ) = T ∘ ∂^α φ` in `Ω` for `φ ∈ E(Ω;A)` and `T` real-linear. -/
 theorem coordPartialWord_clm_comp_of_isOpen {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen Ω) {w : 𝔽}
@@ -183,9 +176,6 @@ theorem coordPartialWord_clm_comp_of_isOpen {Ω : Set (EuclideanPoint n)} (hΩ :
       T (lineDeriv ℝ (coordPartialWord A w) x (standardBasisVector i))
     rw [hev.lineDeriv_eq, h3.lineDeriv, hF.lineDeriv_eq_fderiv]
 
-@[deprecated (since := "2026-11-18")]
-alias iterLineDeriv_clm_comp_of_isOpen := coordPartialWord_clm_comp_of_isOpen
-
 /-- The derivatives of a function vanishing in an open `U` vanish in `U`. -/
 theorem coordPartialWord_eq_zero_of_eqOn_zero {U : Set (EuclideanPoint n)} (hU : IsOpen U)
     {w : 𝔽} (hw : EqOn w 0 U) (A : List (Fin n)) {x : EuclideanPoint n} (hx : x ∈ U) :
@@ -193,9 +183,6 @@ theorem coordPartialWord_eq_zero_of_eqOn_zero {U : Set (EuclideanPoint n)} (hU :
   rw [(coordPartialWord_eventuallyEq (Filter.eventuallyEq_of_mem (hU.mem_nhds hx) hw) A).eq_of_nhds,
     coordPartialWord_zero]
   rfl
-
-@[deprecated (since := "2026-11-18")]
-alias iterLineDeriv_eq_zero_of_eqOn_zero := coordPartialWord_eq_zero_of_eqOn_zero
 
 /-! ## The seminorms `p_{s,k}` [BDS82, 6.2] -/
 
@@ -342,9 +329,6 @@ theorem hasCompactSupport_coordPartialWord {w : 𝔽} (hw : ContDiff ℝ ∞ w)
     rw [h]
     exact (hasCompactSupport_coordPartialWord hw hs A).fderiv_apply (𝕜 := ℝ) _
 
-@[deprecated (since := "2026-11-18")]
-alias hasCompactSupport_iterLineDeriv := hasCompactSupport_coordPartialWord
-
 theorem tsupport_coordPartialWord_subset {w : 𝔽} (hw : ContDiff ℝ ∞ w) :
     ∀ A : List (Fin n), tsupport (coordPartialWord A w) ⊆ tsupport w
   | [] => subset_rfl
@@ -355,9 +339,6 @@ theorem tsupport_coordPartialWord_subset {w : 𝔽} (hw : ContDiff ℝ ∞ w) :
       exact (((contDiff_coordPartialWord hw A).differentiable (by simp)) x).lineDeriv_eq_fderiv
     rw [h]
     exact (tsupport_fderiv_apply_subset ℝ _).trans (tsupport_coordPartialWord_subset hw A)
-
-@[deprecated (since := "2026-11-18")]
-alias tsupport_iterLineDeriv_subset := tsupport_coordPartialWord_subset
 
 /-- **`D(ℝⁿ;A) ⊂ S(ℝⁿ;A)`** [BDS82, 6.3, p. 34]: a smooth function with compact support is
 rapidly decreasing. -/

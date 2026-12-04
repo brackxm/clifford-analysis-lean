@@ -8,7 +8,6 @@ module
 public import CliffordAnalysis.Hardy.CauchyTransformJump
 public import CliffordAnalysis.FunctionTheory.ConjugateHarmonic
 public import CliffordAnalysis.CKSmooth.Painleve
-public import CliffordAnalysis.CKSmooth.Classical
 
 /-!
 # Monogenic functions determined by their jump across `x₀ = 0`
@@ -53,6 +52,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 open Filter Topology Set
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

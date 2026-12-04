@@ -131,6 +131,8 @@ open Laplacian
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ} {f g : EuclideanPoint n → EuclideanCliffordAlgebra n}
@@ -547,9 +549,6 @@ theorem CliffordSmoothOn.smoothPartialWord {m : ℕ}
     ∀ L : List (Fin m), CliffordSmoothOn (CliffordAnalysis.smoothPartialWord L f) U
   | [] => hf
   | i :: L => (hf.smoothPartialWord hU L).smoothPartial hU i
-
-@[deprecated (since := "2026-11-18")]
-alias CliffordSmoothOn.smoothPartialIter := CliffordSmoothOn.smoothPartialWord
 
 /-! ## The local Dirac square -/
 

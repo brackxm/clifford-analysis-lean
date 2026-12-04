@@ -40,6 +40,8 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "ℍ" => Quaternion ℝ
@@ -70,8 +72,6 @@ def quaternionPartialWord : {n : ℕ} → (Fin n → Fin 4) → (EuclideanPoint 
     EuclideanPoint 4 → ℍ
   | 0, _, Q => Q
   | _ + 1, s, Q => quaternionPartialWord (Fin.tail s) (quaternionPartial (s 0) Q)
-
-@[deprecated (since := "2026-11-18")] alias quaternionIterPartial := quaternionPartialWord
 
 /-! ## Homogeneous functions -/
 
@@ -192,9 +192,6 @@ theorem quaternionPartialWord_eq_const {n : ℕ} {Q : EuclideanPoint 4 → ℍ} 
   have := ckPartialWord_eq_const (Q := fun y => quaternionCorner (Q y))
     (quaternionCornerCoord.contDiff.comp hQ) (ckHomogeneous_quaternionCorner_iff.2 hh) s x
   simpa only [ckPartialWord_quaternionCorner] using this
-
-@[deprecated (since := "2026-11-18")]
-alias quaternionIterPartial_eq_const := quaternionPartialWord_eq_const
 
 /-! ## Products with powers of `x₀` -/
 
@@ -349,9 +346,6 @@ theorem quaternionPartialWord_axisPower_smul {d : ℕ} (s : Fin d → Fin 3) (j 
     ckPartialWord_quaternionCorner, ← quaternionCorner_axisPower_smul] at h
   exact funext fun x => quaternionCorner_injective (congrFun h x)
 
-@[deprecated (since := "2026-11-18")]
-alias quaternionIterPartial_axisPower_smul := quaternionPartialWord_axisPower_smul
-
 /-- Partials of finite sums of smooth functions. -/
 theorem quaternionPartialWord_finset_sum {d : ℕ} (s : Fin d → Fin 4) {ι : Type*} (t : Finset ι)
     {F : ι → EuclideanPoint 4 → ℍ} (hF : ∀ i ∈ t, ContDiff ℝ ∞ (F i)) :
@@ -361,9 +355,6 @@ theorem quaternionPartialWord_finset_sum {d : ℕ} (s : Fin d → Fin 4) {ι : T
     fun i hi => quaternionCornerCoord.contDiff.comp (hF i hi)
   simp only [← map_sum, ckPartialWord_quaternionCorner] at h
   exact funext fun x => quaternionCorner_injective (congrFun h x)
-
-@[deprecated (since := "2026-11-18")]
-alias quaternionIterPartial_finset_sum := quaternionPartialWord_finset_sum
 
 theorem quaternionDirac_iterate_zero (r : ℕ) :
     (quaternionDirac^[r] fun _ : EuclideanPoint 4 => (0 : ℍ)) = fun _ => 0 := by

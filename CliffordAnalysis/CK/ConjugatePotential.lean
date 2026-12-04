@@ -7,7 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.CK.HarmonicScalarPart
-public import CliffordAnalysis.Scalar.LaplacianSurjective
+public import ClassicalAnalysis.PolynomialFischer.LaplacianSurjective
 
 /-!
 # Conjugate harmonic polynomials
@@ -52,7 +52,7 @@ maps, it passes to the Clifford-valued case by the tensor product.  Then `∂₀
 satisfies [BDS02, (7), p. 1558] through `D̲² = −∑ᵢ ∂ᵢ²`.
 
 The source takes `h` from the surjectivity of `Δ_x` on `C^∞(Ω̃)` (Trèves); here it is
-`scalarLaplacian_surjective` (`Scalar/LaplacianSurjective.lean`), which needs `n ≥ 1`.
+`scalarLaplacian_surjective` (`ClassicalAnalysis/PolynomialFischer/LaplacianSurjective.lean`), which needs `n ≥ 1`.
 
 ## Scope
 
@@ -73,6 +73,8 @@ noncomputable section
 open scoped BigOperators
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 open MvPolynomial
 

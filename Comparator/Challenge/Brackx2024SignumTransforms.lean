@@ -7,7 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Distribution.SignumHilbertTransform
-public import CliffordAnalysis.Distribution.SignumTestConverse
+public import ClassicalAnalysis.RadialDistribution.SignumTestConverse
 
 /-!
 # The comparator challenge: [Bra24b]

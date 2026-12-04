@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.Gaussian.GaussianHarmonicMoments
-public import CliffordAnalysis.Spherical.DiracDeltaPowerMul
+public import ClassicalAnalysis.RadialDistribution.DiracDeltaPowerMul
 public import CliffordAnalysis.Spherical.HarmonicSphericalMeans
 
 /-!
@@ -664,7 +664,6 @@ theorem fourier_sphericalWStarCoord_mul (hm : 0 < m) (ℓ : Module.Dual ℝ (Euc
   simp only [smul_apply, add_apply, sub_apply, smul_eq_mul]
   field_simp
   ring
-
 
 /-- **[BDKD06b, Theorem 4.3]**: for `λ ≠ 0`, `F[W*_{λ,p}] = i^{−p−2}(1/λ)((m − 2)T*_{−λ−m−2p,p} −
 (λ + m + 2p)W*_{−λ−m−2p,p})`, read through every `ℓ`. -/
@@ -1454,9 +1453,6 @@ theorem tendsto_sphericalW_add_sphericalT_cliffordDiracRight (hm : 0 < m)
   rw [div_eq_iff hN2']
   apply mul_left_cancel₀ hzz
   linear_combination hU - 2 * ((z - 1) * A + (m - 2) * B) * hN2
-
-@[deprecated (since := "2026-11-18")] alias tendsto_remark_4_2 :=
-  tendsto_sphericalW_add_sphericalT_cliffordDiracRight
 
 end IsVectorMonogenicHomogeneous
 

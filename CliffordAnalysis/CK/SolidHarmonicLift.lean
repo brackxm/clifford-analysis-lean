@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.CK.RieszBasis
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 # Delanghe's basis algorithm for the solid harmonics
@@ -34,7 +33,7 @@ coefficient formula forcing `x₀ ∉ vars H`, so it is a renamed spatial polyno
 in `0` because `∂₀` kills `W`, and every `H` is `∑ cₚ Ũₚ` plus an element of the kernel.
 
 The source proves Lemma 2.1 by induction on the dimension, with this lift in the inductive step;
-here the surjectivity of `Δₓ` (`Scalar/LaplacianSurjective.lean`) replaces the induction.
+here the surjectivity of `Δₓ` (`ClassicalAnalysis/PolynomialFischer/LaplacianSurjective.lean`) replaces the induction.
 
 See the reference key in `references.md`.
 -/
@@ -44,6 +43,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 open MvPolynomial
 
@@ -256,7 +257,6 @@ theorem finrank_solidHarmonicSubmodule_succ (hn : 1 ≤ n) (k : ℕ) :
     (Module.finBasis ℝ (scalarHarmonicSubmodule n (k + 1)))), Fintype.card_sum, Fintype.card_fin,
     Fintype.card_fin]
 
-
 /-- **`Δ(|x|² ·)` is injective**, `n ≥ 1`: `Δ(|x|²q) = 0` forces `q = 0`, as
 `⟨|x|²q, |x|²q⟩ = ⟨q, Δ(|x|²q)⟩` and the Fischer form is definite. -/
 theorem eq_zero_of_scalarLaplacian_scalarRadiusSq_mul (hn : 0 < n) {q : MvPolynomial (Fin n) ℝ}
@@ -268,10 +268,6 @@ theorem eq_zero_of_scalarLaplacian_scalarRadiusSq_mul (hn : 0 < n) {q : MvPolyno
   have he := congrArg (eval fun _ : Fin n => (1 : ℝ)) hr
   simp [scalarRadiusSq, ClassicalAnalysis.polyRadiusSq] at he
   omega
-
-@[deprecated (since := "2026-11-18")]
-alias eq_zero_of_scalarLaplacian_scalarRadiusSquared_mul :=
-  eq_zero_of_scalarLaplacian_scalarRadiusSq_mul
 
 /-- **A right inverse of `Δ` in `|x|²P_d`**, `n ≥ 1`: every homogeneous `f` of degree `d` is
 `Δ(|x|²u)` for a homogeneous `u` of degree `d`, `u = ∑ⱼ cⱼ⁻¹|x|^{2j}Hⱼ` from the harmonic Fischer
@@ -300,10 +296,6 @@ theorem exists_isHomogeneous_scalarLaplacian_scalarRadiusSq_mul_eq (hn : 0 < n) 
       scalarLaplacian_scalarRadiusSq_pow_succ_mul j
         ((mem_scalarHarmonicSubmodule _).mpr (hH j hj)),
       ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, inv_mul_cancel₀ (hc0 j), one_smul]
-
-@[deprecated (since := "2026-11-18")]
-alias exists_isHomogeneous_scalarLaplacian_scalarRadiusSquared_mul_eq :=
-  exists_isHomogeneous_scalarLaplacian_scalarRadiusSq_mul_eq
 
 /-- **The correction of [Del07, (2.3)], p. 1052**, `n ≥ 1`: for a solid harmonic `U` of degree `k`
 there is exactly one homogeneous `u′` of degree `k − 1` in the spatial variables with

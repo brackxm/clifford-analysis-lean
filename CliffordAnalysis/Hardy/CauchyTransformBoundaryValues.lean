@@ -76,6 +76,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set Metric
 open scoped NNReal
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -115,8 +117,6 @@ theorem ckNormSq_rpow_le {x₀ : ℝ} {y : EuclideanPoint n} (hy : y ≠ 0) :
         congr 1
         push_cast
         ring
-
-@[deprecated (since := "2026-11-18")] alias ckSqNorm_rpow_le := ckNormSq_rpow_le
 
 /-! ### The singular part -/
 

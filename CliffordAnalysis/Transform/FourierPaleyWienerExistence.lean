@@ -47,6 +47,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set CliffordAlgebra InnerProductSpace Laplacian
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -68,14 +70,10 @@ def ckCoordPartialWord (A : List (Option (Fin n)))
     ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n :=
   A.foldr (fun d h p => fderiv ℝ h p (ckDir d)) G
 
-@[deprecated (since := "2026-11-18")] alias ckIterDeriv := ckCoordPartialWord
-
 theorem ckCoordPartialWord_cons (d : Option (Fin n)) (A : List (Option (Fin n)))
     (G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n) :
     ckCoordPartialWord (d :: A) G = fun p => fderiv ℝ (ckCoordPartialWord A G) p (ckDir d) :=
   rfl
-
-@[deprecated (since := "2026-11-18")] alias ckIterDeriv_cons := ckCoordPartialWord_cons
 
 theorem contDiff_ckCoordPartialWord {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hG : ContDiff ℝ ∞ G) : ∀ A : List (Option (Fin n)), ContDiff ℝ ∞ (ckCoordPartialWord A G)
@@ -83,8 +81,6 @@ theorem contDiff_ckCoordPartialWord {G : ℝ × EuclideanPoint n → EuclideanCl
   | d :: A => by
     rw [ckCoordPartialWord_cons]
     exact ((contDiff_ckCoordPartialWord hG A).fderiv_right (m := ∞) le_rfl).clm_apply contDiff_const
-
-@[deprecated (since := "2026-11-18")] alias contDiff_ckIterDeriv := contDiff_ckCoordPartialWord
 
 /-- **Spatial derivatives of a slice**: `∂^α` of `x ↦ G(x₀, x)` is the slice of `∂^α G`. -/
 theorem coordPartialWord_slice {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n}
@@ -101,8 +97,6 @@ theorem coordPartialWord_slice {G : ℝ × EuclideanPoint n → EuclideanCliffor
     rw [(h.hasLineDerivAt (standardBasisVector i)).lineDeriv]
     rfl
 
-@[deprecated (since := "2026-11-18")] alias iterLineDeriv_slice := coordPartialWord_slice
-
 /-- **The `x₀`-derivative of a slice**: `d/dx₀ ∂^α G(x₀, x) = ∂₀ ∂^α G(x₀, x)`. -/
 theorem hasDerivAt_ckCoordPartialWord_fst {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hG : ContDiff ℝ ∞ G) (A : List (Option (Fin n))) (x₀ : ℝ) (x : EuclideanPoint n) :
@@ -111,9 +105,6 @@ theorem hasDerivAt_ckCoordPartialWord_fst {G : ℝ × EuclideanPoint n → Eucli
   have hl : HasDerivAt (fun y : ℝ => (y, x)) ((1 : ℝ), (0 : EuclideanPoint n)) x₀ :=
     (hasDerivAt_id x₀).prodMk (hasDerivAt_const x₀ x)
   exact hK.hasFDerivAt.comp_hasDerivAt x₀ hl
-
-@[deprecated (since := "2026-11-18")]
-alias hasDerivAt_ckIterDeriv_fst := hasDerivAt_ckCoordPartialWord_fst
 
 /-- `∂_d ∂_d G = D²G(d, d)`. -/
 theorem ckCoordPartialWord_pair {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n}
@@ -127,8 +118,6 @@ theorem ckCoordPartialWord_pair {G : ℝ × EuclideanPoint n → EuclideanCliffo
     fderiv ℝ G) p (ckDir d) = _
   rw [h.fderiv]
   rfl
-
-@[deprecated (since := "2026-11-18")] alias ckIterDeriv_pair := ckCoordPartialWord_pair
 
 /-- **Monogenic functions are harmonic**, in the coordinates of `ℝ × ℝⁿ`:
 `∂₀²G + ∑ⱼ ∂ⱼ²G = 0` for the coordinates `G` of `f` monogenic on `ℝ^{n+1}`. -/
@@ -147,9 +136,6 @@ theorem ckCoordPartialWord_laplacian_eq_zero
   simp only [ckCoordPartialWord_pair hG]
   exact h0
 
-@[deprecated (since := "2026-11-18")]
-alias ckIterDeriv_laplacian_eq_zero := ckCoordPartialWord_laplacian_eq_zero
-
 /-! ## The inverse transform of a second derivative -/
 
 /-- **[BDS82, 30.7 (i), p. 247], twice**: `F(∂ₖ²u)(y) = −yₖ² Fu(y)`. -/
@@ -164,9 +150,6 @@ theorem boundaryFourier_coordPartialWord_two {u : EuclideanPoint n → Euclidean
   rw [coordReflect_involutive, coordReflect_apply_of_not_mem (by simp)] at h1
   rw [h2, h1, map_neg, map_smul, cliffordCoordMul_ι_ι]
   module
-
-@[deprecated (since := "2026-11-18")]
-alias boundaryFourier_iterLineDeriv_two := boundaryFourier_coordPartialWord_two
 
 /-- **The inverse transform of `∂ⱼ²v`**: `F⁻¹(∂ⱼ²v)(t) = −tⱼ² F⁻¹v(t)`, for `v` smooth with `v`,
 `∂ⱼv`, `∂ⱼ²v` integrable; through the reversal `F⁻¹v(t) = (2π)⁻ⁿ ρ(F(ρv)(−tₙ, …, −t₁))`. -/
@@ -187,9 +170,6 @@ theorem boundaryFourierInv_coordPartialWord_two
   rw [boundaryFourierInv_apply_eq, boundaryFourierInv_apply_eq, h, map_smul, smul_comm]
   congr 2
   simp [pointReverse]
-
-@[deprecated (since := "2026-11-18")]
-alias boundaryFourierInv_iterLineDeriv_two := boundaryFourierInv_coordPartialWord_two
 
 /-! ## A second-order equation in `x₀` -/
 

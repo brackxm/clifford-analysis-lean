@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Euclidean.ComplexStructure
 public import CliffordAnalysis.Euclidean.PureSpinor
 public import CliffordAnalysis.Spherical.Spin.PinSurjective
 
@@ -17,7 +16,7 @@ spinors up to scale. For `s ∈ Pin(2m)`, `ŝ = ε s` with `ε = ±1`, so `s e�
 orthogonal matrix `A` of `s` (`mul_gen_mul_star_eq`), and `v ↦ γ(s) v γ(s̄)` is `ε` times the
 complexified `Aᵀ` (`fockVectorConj_eq`, `pinFockMatrix`); so the annihilator of `γ(s) 1` is the
 image of the vacuum's under `Aᵀ` (`fockAnnihilator_cliffordFockHom_one`). As `O(2m)` is transitive
-on the maximal isotropic subspaces (`Euclidean/ComplexStructure.lean`) and `Pin(2m) → O(2m)` is onto
+on the maximal isotropic subspaces (`ClassicalAnalysis/Algebra/ComplexStructure.lean`) and `Pin(2m) → O(2m)` is onto
 (`Spherical/Spin/PinSurjective.lean`), every maximal isotropic `W` is the annihilator of some
 `γ(s) 1` (`exists_pinGroup_fockAnnihilator_eq`), a pure spinor determined up to scale by `W`
 (`exists_pureSpinor_of_isotropic`, with `Euclidean/PureSpinor.lean`). Conversely every pure spinor
@@ -45,6 +44,8 @@ noncomputable section
 open CliffordAlgebra Matrix
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {m : ℕ}
 

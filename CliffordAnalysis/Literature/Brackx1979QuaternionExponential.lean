@@ -52,6 +52,8 @@ noncomputable section
 open Filter Set Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Bra79
 
 local notation "ℍ" => Quaternion ℝ

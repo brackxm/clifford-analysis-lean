@@ -7,7 +7,7 @@ module
 
 public import CliffordAnalysis.CKSmooth.Harmonic
 public import CliffordAnalysis.Axial.AppellPolynomial
-public import CliffordAnalysis.Spherical.RadialIntegrability
+public import ClassicalAnalysis.Sphere.RadialIntegrability
 
 /-!
 # The generalized CK extension of a power series
@@ -49,6 +49,8 @@ noncomputable section
 open Filter Topology
 open scoped ContDiff NNReal ENNReal
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -70,10 +72,6 @@ theorem SmoothCKMonogenicAt.comp_sub {F : ℝ × EuclideanPoint n → EuclideanC
   rw [euclideanCliffordCoordinateEquiv_smoothCKDirac (hd.differentiableAt (by simp)), map_zero, hc,
     fderiv_comp_sub, ← euclideanCliffordCoordinateEquiv_smoothCKDirac
       (hF.1.differentiableAt (by simp)), hF.2, map_zero]
-
-@[deprecated (since := "2026-11-18")] alias cliffordCoordinateMulRight := cliffordCoordMulRight
-@[deprecated (since := "2026-11-18")] alias cliffordCoordinateMulRight_apply :=
-  cliffordCoordMulRight_eq
 
 /-- **Monogenicity is invariant under right multiplication by a constant.** -/
 theorem SmoothCKMonogenicAt.mul_const {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}

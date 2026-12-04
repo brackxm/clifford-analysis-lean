@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.AnalyticFunctional.SphereAnalyticFunctionalsRepresentation
-public import CliffordAnalysis.AnalyticFunctional.SphericalKernelGegenbauer
 
 /-!
 # The Laurent decomposition of the Cauchy transform of an analytic functional on the sphere
@@ -54,6 +53,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 open MeasureTheory Filter Topology Metric Set
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

@@ -5,9 +5,9 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Scalar.FischerProjection
-public import CliffordAnalysis.Scalar.FischerBijection
-public import CliffordAnalysis.Scalar.FischerPolar
+public import ClassicalAnalysis.PolynomialFischer.FischerProjection
+public import ClassicalAnalysis.PolynomialFischer.FischerBijection
+public import ClassicalAnalysis.PolynomialFischer.FischerPolar
 
 /-!
 # [Fis18]: Über die Differentiationsprozesse der Algebra
@@ -85,6 +85,8 @@ noncomputable section
 open MvPolynomial
 
 namespace CliffordAnalysis.Fis18
+
+open ClassicalAnalysis
 
 /-! ### Einleitung I: the normalized representation -/
 

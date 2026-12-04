@@ -49,6 +49,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -88,8 +90,6 @@ theorem coordPartialWord_smul_add {w₁ w₂ : EuclideanPoint n → EuclideanCli
   simp only [FunLike.coe_smul, ContinuousLinearMap.coe_id', Pi.smul_apply,
     id_eq] at h
   exact h
-
-@[deprecated (since := "2026-11-18")] alias iterLineDeriv_smul_add := coordPartialWord_smul_add
 
 /-- The weight `(1 + ‖x‖²)^{−(n+1)}` is integrable on `ℝⁿ`. -/
 theorem integrable_inv_one_add_norm_sq_pow :

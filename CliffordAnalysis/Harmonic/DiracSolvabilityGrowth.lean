@@ -45,6 +45,8 @@ noncomputable section
 open MeasureTheory Filter Topology Metric Set
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -397,8 +399,6 @@ theorem sum_range_growth_bound_le {A K₀ c S₂ r : ℝ} {l L Kp p : ℕ} (hL :
         ≤ 8 * K₀ * c * 3 ^ (l + 1) * ((2 * A) ^ (L + 1) * Λ ^ (2 * l + 4)) * S₂ := by gcongr
       _ = _ := by ring
   linarith
-
-@[deprecated (since := "2026-11-18")] alias growth_bound_aux := sum_range_growth_bound_le
 
 /-- **`D f = g` with slow growth** [BDS82, 19.4, p. 162], `n + 1 ≥ 2`: for `g` of class `C¹` on `ℝ^{n+1}` with
 `|g(x)| ≤ c (1 + |x|)^l` there is `f` with `D f = g`, of class `C^m` whenever `g` is, and

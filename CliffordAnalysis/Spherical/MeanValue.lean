@@ -7,7 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.Moments
-public import CliffordAnalysis.Spherical.RadialIntegrability
+public import ClassicalAnalysis.Sphere.RadialIntegrability
 public import Mathlib.Algebra.MvPolynomial.Monad
 
 /-!
@@ -24,7 +24,7 @@ the radius.
   and monogenic polynomials follow coordinatewise.
 * **Balls.**  For the Euclidean ball `B(c, r) = {x : |x − c| < r}` (`euclideanBall`; the norm of
   `EuclideanPoint n` is the sup norm), translation invariance of Lebesgue measure and the polar
-  integration formula of `Spherical/Polar.lean`, cut off at `ρ = r`, give
+  integration formula of `ClassicalAnalysis/Sphere/Polar.lean`, cut off at `ρ = r`, give
   `∫_{B(c, r)} f = ∫₀^r ρ^{n−1} ∫_{S^{n−1}} f(c + ρω) dσ(ω) dρ` for continuous `f`.  For
   harmonic `h` every sphere contributes `σ(S^{n−1}) h(c)`, and the constant `1` gives the
   volume, so `∫_{B(c, r)} h = vol B(c, r) · h(c)`.
@@ -67,7 +67,11 @@ noncomputable section
 open scoped BigOperators
 open MeasureTheory Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -123,7 +127,7 @@ theorem integral_eval_add_smul_of_scalarHarmonic {p : MvPolynomial (Fin n) ℝ}
     (hp : ScalarHarmonic p) (c : EuclideanPoint n) (r : ℝ) :
     ∫ ω, MvPolynomial.eval (c + r • euclideanSpaceEquiv n ω) p ∂sphereMeasure n =
       (sphereMeasure n).real univ * MvPolynomial.eval c p := by
-  have h := integral_eval_smul_of_scalarHarmonic (hp.scalarTranslate c) r
+  have h := integral_eval_smul_of_scalarHarmonic (ScalarHarmonic.scalarTranslate hp c) r
   simp only [eval_scalarTranslate, zero_add] at h
   simpa only [add_comm c] using h
 
@@ -163,17 +167,6 @@ theorem sphereIntegral_realize_add_smul_of_polynomialMonogenic {P : CliffordPoly
     (PolynomialMonogenic.polynomialHarmonic P hP) c r
 
 /-! ## Balls in polar coordinates -/
-
-/-- The open Euclidean ball `B(c, r) = {x : |x − c| < r}` of `EuclideanPoint n`, for the
-Euclidean norm (not the sup norm of `EuclideanPoint n`). -/
-def euclideanBall (c : EuclideanPoint n) (r : ℝ) : Set (EuclideanPoint n) :=
-  {x | euclideanNorm (x - c) < r}
-
-/-- Euclidean balls are measurable. -/
-theorem measurableSet_euclideanBall (c : EuclideanPoint n) (r : ℝ) :
-    MeasurableSet (euclideanBall c r) :=
-  measurableSet_lt ((continuous_euclideanNorm.comp (continuous_id.sub continuous_const)).measurable)
-    measurable_const
 
 /-- The Euclidean ball lies in the sup-norm ball of the same radius: `|xᵢ − cᵢ| ≤ |x − c|`. -/
 theorem euclideanBall_subset_closedBall (c : EuclideanPoint n) (r : ℝ) :

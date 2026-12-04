@@ -47,6 +47,8 @@ noncomputable section
 
 open Filter Topology Metric Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -113,9 +115,6 @@ theorem eqOn_zero_of_eqOn_zero_sphere_one_side (hn : 2 ≤ n + 1)
   have h := heq hx
   rw [hg] at h
   simpa [hxA] using h
-
-@[deprecated (since := "2026-11-18")] alias eqOn_zero_of_eqOn_zero_sphere_aux :=
-  eqOn_zero_of_eqOn_zero_sphere_one_side
 
 /-- **A monogenic function vanishing on a sphere vanishes** [BDS82, 28.4, p. 216], `n + 1 ≥ 2`:
 for `U` open and connected, containing points `p` inside and `q` outside the sphere

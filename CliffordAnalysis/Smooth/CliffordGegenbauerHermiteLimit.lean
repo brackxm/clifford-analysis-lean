@@ -5,7 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Polynomial.GegenbauerHermiteLimit
+public import ClassicalAnalysis.SpecialFunctions.GegenbauerHermiteLimit
+public import CliffordAnalysis.Polynomial.CliffordGegenbauer
 public import CliffordAnalysis.Smooth.Local
 
 /-!
@@ -52,6 +53,8 @@ noncomputable section
 open Finset Filter Topology Polynomial
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-! ## The coefficients -/
 

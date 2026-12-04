@@ -8,8 +8,6 @@ module
 public import CliffordAnalysis.Algebra.CliffordCartanDieudonne
 public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.LinearAlgebra.Eigenspace.Zero
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Algebra.CharP.Invertible
 
 /-!
 # The Cartan–Dieudonné theorem

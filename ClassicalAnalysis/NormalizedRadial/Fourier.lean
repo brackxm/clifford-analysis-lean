@@ -26,7 +26,7 @@ locally integrable functions; for `Re s ≤ −d` they are defined through the F
 `−d < Re s < 0` by Riesz's formulas (`ClassicalAnalysis/Fourier/RieszFourier.lean`) and the identity theorem.
 `U*_s` is taken in a direction `v`, `⟨U*_s, φ⟩_v` with the weight `⟨ω, v⟩`; its coordinates are
 `v = eⱼ`. That these are the source's normalizations of the finite parts of [BDS04] is
-`Spherical/NormalizedRadialFinitePart.lean`.
+`ClassicalAnalysis/NormalizedRadial/FinitePart.lean`.
 
 * `weightCLM`, `radialPowerFunctional`, `radialDirFunctional` — `φ ↦ ∫ w φ` for `|w| ≤ C|x|^σ`,
   `σ > −d`, continuous on `𝓢`; `differentiableOn_integral_cpow_mul` — holomorphy in the exponent;

@@ -6,14 +6,14 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Distribution.ComplexCliffordDistribution
-public import CliffordAnalysis.Spherical.FinitePartRadialComplex
+public import ClassicalAnalysis.RadialDistribution.FinitePartRadialComplex
 
 /-!
 # The distributions `T_λ`, `U_λ` with values in `ℂ ⊗ ℝ_{0,m}`, and the cartesian operators on them
 
 [Bra24a, Definition 1, §§8.1–8.4]. For `λ ∈ ℂ`, `T_λ = Fp r^λ` (scalar) and `U_λ = ω Fp r^λ`
 (vector) are the distributions `distT λ`, `distU λ` of `CliffordDist m`, through the spherical means
-and the complex finite part of `Spherical/FinitePartRadialComplex.lean`:
+and the complex finite part of `ClassicalAnalysis/RadialDistribution/FinitePartRadialComplex.lean`:
 
 * `scalarD` — a complex-valued functional read as a scalar distribution; scalar distributions
   commute with Clifford constants (`lmulD_scalarD`) and stay scalar under `xⱼ`, `∂ⱼ`;
@@ -23,7 +23,7 @@ and the complex finite part of `Spherical/FinitePartRadialComplex.lean`:
   `coordDerivD_distT`, `coordDerivD_distT_exceptional` — `∂ⱼT_λ = λxⱼT_{λ−2}` off
   `λ = −m − 2l`, and `∂ⱼT_{−m−2l} = −(m + 2l)xⱼT_{−m−2l−2} − a_m/C(m, l) ∂ⱼΔˡδ`;
 * `cmlCoeff` — `C(m, l) = 2^{2l+1} l! Γ(m/2 + l + 1)/Γ(m/2)` (with `a_m` = `sphereArea m` of
-  `Spherical/Polar.lean`);
+  `ClassicalAnalysis/Sphere/Polar.lean`);
 * from these, by the algebra of `Distribution/ComplexCliffordDistribution.lean`, the formulas of §§8.1–8.4,
   with the `ℓ = 0` cases (11), (17) of (9), (15) as `diracD_distT_neg`, `lapD_distT_neg`.
 

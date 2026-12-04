@@ -7,7 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionTaylorUnique
-public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionAnalytic
+public import ClassicalAnalysis.Calculus.QuaternionAnalytic
 
 /-!
 # The comparator challenge: [Bra76a]
@@ -19,6 +19,8 @@ its statements, word for word, with `sorry`, importing what it imports.
 public section
 
 open MeasureTheory Set
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis.Comparator.Bra76a
 

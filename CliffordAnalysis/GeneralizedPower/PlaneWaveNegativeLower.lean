@@ -48,6 +48,8 @@ noncomputable section
 
 open Complex MeasureTheory Set Filter Topology ComplexConjugate
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -234,9 +236,6 @@ theorem planeWaveIntegral_lowerPow_zero_fst_of_mem_Ioc (hn : 2 ≤ n) {α : ℝ}
   rw [hxη]
   linear_combination (norm := module) -hc
 
-@[deprecated (since := "2026-11-18")] alias planeWaveIntegral_lowerPow_zero_fst_of_neg_one_lt :=
-  planeWaveIntegral_lowerPow_zero_fst_of_mem_Ioc
-
 /-- On `x₀ = 0`, for `−1 < α ≤ 0`, the plane-wave integral of `lowerPow α` against `ω Pₖ`. -/
 theorem planeWaveIntegral_lowerPow_sphereMulWeight_zero_fst_of_mem_Ioc (hn : 2 ≤ n) {α : ℝ}
     (hα : -1 < α) (hα0 : α ≤ 0) {k : ℕ} {M : CliffordPolynomial n}
@@ -270,10 +269,6 @@ theorem planeWaveIntegral_lowerPow_sphereMulWeight_zero_fst_of_mem_Ioc (hn : 2 �
   rw [hxη]
   linear_combination (norm := module) -hc
 
-@[deprecated (since := "2026-11-18")]
-alias planeWaveIntegral_lowerPow_sphereMulWeight_zero_fst_of_neg_one_lt :=
-  planeWaveIntegral_lowerPow_sphereMulWeight_zero_fst_of_mem_Ioc
-
 /-- **(4.11) below the hyperplane for `−1 < α ≤ 0`** [DSS92, III.4.3, (4.11), p. 341, lower signs],
 `n ≥ 2`: on `{−|x| < x₀ < 0}`, `∫ ψ_ω((⟨x, ω⟩ + i x₀)^α) Pₖ(ω) dσ(ω) =
 λ_k(Re t^α) CK(|x|^{α−k} Pₖ) + λ_{k+1}(Im t^α) CK(x |x|^{α−k−1} Pₖ)`. -/
@@ -298,10 +293,6 @@ theorem eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_mem_Ioc (hn : 2 ≤ 
       ((smoothCKMonogenicOnNhd_outerGeneralizedPower (α - k - 1) hM).const_smul hO _))
     fun x hx => planeWaveIntegral_lowerPow_zero_fst_of_mem_Ioc hn hα hα0 hM hx
 
-@[deprecated (since := "2026-11-18")]
-alias eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_neg_one_lt :=
-  eqOn_planeWaveIntegral_cpow_generalizedPower_neg_of_mem_Ioc
-
 /-- **(4.11) against `ω Pₖ` below the hyperplane for `−1 < α ≤ 0`** [DSS92, III.4.3, (4.11), p. 341,
 lower signs], `n ≥ 2`: on `{−|x| < x₀ < 0}`, `∫ ψ_ω((⟨x, ω⟩ + i x₀)^α) ω Pₖ(ω) dσ(ω) =
 λ_{k+1}(Re t^α) CK(x |x|^{α−k−1} Pₖ) − λ_k(Im t^α) CK(|x|^{α−k} Pₖ)`. -/
@@ -324,10 +315,6 @@ theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_mem_
     (((smoothCKMonogenicOnNhd_outerGeneralizedPower (α - k - 1) hM).const_smul hO _).sub hO
       ((smoothCKMonogenicOnNhd_innerGeneralizedPower (α - k) hM).const_smul hO _))
     fun x hx => planeWaveIntegral_lowerPow_sphereMulWeight_zero_fst_of_mem_Ioc hn hα hα0 hM hx
-
-@[deprecated (since := "2026-11-18")]
-alias eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_neg_one_lt :=
-  eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_mem_Ioc
 
 /-! ## On `R^m`, for every `α > −1` -/
 

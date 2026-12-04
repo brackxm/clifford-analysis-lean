@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Euclidean.Grade
 public import CliffordAnalysis.Euclidean.Centre
-public import Mathlib.Tactic.NoncommRing
 
 /-!
 # Inner and outer products with a vector
@@ -37,6 +36,8 @@ noncomputable section
 
 open CliffordAlgebra
 open scoped symmDiff
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

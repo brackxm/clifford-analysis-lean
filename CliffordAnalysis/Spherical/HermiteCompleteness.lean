@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.Operator.DiagonalOperator
-public import CliffordAnalysis.Smooth.GaussianDensity
+public import ClassicalAnalysis.Gaussian.GaussianDensity
 public import CliffordAnalysis.Spherical.SphericalDirac
 
 /-!
@@ -26,7 +26,7 @@ their orthogonality (`Smooth/HermiteOrthogonality.lean`) this is the Hilbert sum
   Clifford-valued `L²` space in the Euclidean coordinates of `Cl_{0,n}`, whose inner product on
   realized polynomials is the scalar part `[⟨P, Q⟩]₀` of the Gaussian inner product.
 * `orthogonal_range_cliffordGaussianL2Realize`, `topologicalClosure_range_cliffordGaussianL2Realize`
-  — the Clifford polynomials are dense, coordinatewise from `Smooth/GaussianDensity.lean`.
+  — the Clifford polynomials are dense, coordinatewise from `ClassicalAnalysis/Gaussian/GaussianDensity.lean`.
 * `cliffordHermiteL2_orthogonalFamily`, `cliffordHermiteL2_isHilbertSum` — **the Hilbert sum
   `⨁̂_{s,k} H_s(M_k)`**, `n ≥ 1`.
 * `hermiteOperatorL2`, `isSelfAdjoint_hermiteOperatorL2`, `inner_hermiteOperatorL2_self_nonneg`,

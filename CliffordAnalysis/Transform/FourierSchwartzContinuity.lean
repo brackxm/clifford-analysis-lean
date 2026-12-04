@@ -62,6 +62,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set CliffordAlgebra
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -201,9 +203,6 @@ theorem isSeminormBounded_coordPartialWord (B : List (Fin n)) :
       rw [monomialSeminormSum_singleton, one_mul, ← coordPartialWord_append]
       exact hw.le_monomialSeminorm (A ++ B) L x⟩
 
-@[deprecated (since := "2026-11-18")]
-alias isSeminormBounded_iterLineDeriv := isSeminormBounded_coordPartialWord
-
 theorem isSeminormBounded_clm_comp_coordReflect
     (T : EuclideanCliffordCoordinates n →L[ℝ] EuclideanCliffordCoordinates n)
     (s : Finset (Fin n)) : IsSeminormBounded fun (w : 𝔽) x => T (w (coordReflect s x)) :=
@@ -257,18 +256,12 @@ theorem hasLineDerivAt_listSum_coordPartialWord {w : 𝔽} (hw : ContDiff ℝ �
     exact (hasLineDerivAt_coordPartialWord hw j B x).add
       (hasLineDerivAt_listSum_coordPartialWord hw j x Bs)
 
-@[deprecated (since := "2026-11-18")]
-alias hasLineDerivAt_listSum_iterLineDeriv := hasLineDerivAt_listSum_coordPartialWord
-
 theorem contDiff_listSum_coordPartialWord {w : 𝔽} (hw : ContDiff ℝ ∞ w) :
     ∀ Bs : List (List (Fin n)), ContDiff ℝ ∞ fun t => (Bs.map fun B => coordPartialWord B w t).sum
   | [] => by simpa using contDiff_const
   | B :: Bs => by
     simp only [List.map_cons, List.sum_cons]
     exact (contDiff_coordPartialWord hw B).add (contDiff_listSum_coordPartialWord hw Bs)
-
-@[deprecated (since := "2026-11-18")]
-alias contDiff_listSum_iterLineDeriv := contDiff_listSum_coordPartialWord
 
 /-- **Leibniz for a coordinate, explicitly**: `∂^α(tᵢw) = tᵢ ∂^α w + ∑_B ∂^B w`, the list of
 the `B` (the `α` with one `i` removed) depending only on `α` and `i`. -/
@@ -295,9 +288,6 @@ theorem exists_coordPartialWord_coord_smul_eq_sum (i : Fin n) : ∀ A : List (Fi
     · simp only [hij, ite_false, List.map_nil, List.sum_nil, zero_add]
       rw [coordPartialWord_cons]
       simp only [Function.comp_def]
-
-@[deprecated (since := "2026-11-18")]
-alias exists_iterLineDeriv_coord_smul_eq_sum := exists_coordPartialWord_coord_smul_eq_sum
 
 theorem isSeminormBounded_coord_smul (i : Fin n) :
     IsSeminormBounded fun (w : 𝔽) t => t i • w t := by
@@ -390,10 +380,6 @@ theorem exists_coordPartialWord_boundaryFourier_eq_coordMonomialSMul (A : List (
       rw [hfun, h3.lineDeriv, ← cliffordMulCoord_assoc, coordReflect_coordReflect,
         coordMonomialSMul_cons]
 
-@[deprecated (since := "2026-11-18")]
-alias exists_iterLineDeriv_boundaryFourier_eq_coordMonomialSMul :=
-  exists_coordPartialWord_boundaryFourier_eq_coordMonomialSMul
-
 /-- **`|x^β| ‖Fw(x)‖ ≤ A^{|β|} B ∫ ‖∂^β w‖`** for `w` rapidly decreasing [BDS82, 30.7 (i),
 p. 247], with the constants of `prod_abs_mul_norm_boundaryFourier_le_integral` and `∂^β` taken
 in the reversed order of the list `β`. -/
@@ -430,10 +416,6 @@ theorem prod_abs_mul_norm_boundaryFourier_le_integral_coordPartialWord (L : List
             ∫ t, ‖coordPartialWord L.reverse (coordPartialWord [i] u) t‖) :=
           mul_le_mul (norm_unitMul_le i) h2 (mul_nonneg hP (norm_nonneg _)) hA
       _ = _ := by ring
-
-@[deprecated (since := "2026-11-18")]
-alias prod_abs_mul_norm_boundaryFourier_le_integral_iterLineDeriv :=
-  prod_abs_mul_norm_boundaryFourier_le_integral_coordPartialWord
 
 /-- The monomials `x^{2γ}`, `γ ⊆ {1, …, n}`, of `∏ᵢ (1 + xᵢ²)`, as pairs `(∅, 2γ)`. -/
 def sqWeightPairs (n : ℕ) : List (List (Fin n) × List (Fin n)) :=

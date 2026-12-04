@@ -27,6 +27,8 @@ open scoped BigOperators
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 /-- The canonical CK/Fueter monomial with Clifford coefficient `a` and spatial
 exponent vector `α`. -/
 def ckFueterMonomial

@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedPower.PlaneWaveGlobal
-public import CliffordAnalysis.CKSmooth.Exponential
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularAnalytic
 
 /-!
 # The generalized Fourier transform
@@ -42,6 +42,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Set
 open scoped ContDiff Nat
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -105,9 +107,8 @@ variable {n : ℕ}
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 
-theorem euclideanCliffordCoordinateEquiv_mul (a b : EuclideanCliffordAlgebra n) :
-    𝔈 (a * b) = cliffordMulCoord n (𝔈 a) (𝔈 b) := by
-  rw [cliffordMulCoord_apply_coords, LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
+@[deprecated CliffordAnalysis.coords_mul (since := "2026-12-02")]
+alias euclideanCliffordCoordinateEquiv_mul := CliffordAnalysis.coords_mul
 
 /-- The ordered products `∏_{j ∈ L} exp(tⱼ xⱼ eⱼ)` are smooth in `(t, x)` jointly. -/
 theorem contDiff_cliffordExpProduct (L : List (Fin n)) :
@@ -116,7 +117,7 @@ theorem contDiff_cliffordExpProduct (L : List (Fin n)) :
   induction L with
   | nil => simp only [cliffordExpProduct, List.map_nil, List.prod_nil]; exact contDiff_const
   | cons j L ih =>
-    simp only [cliffordExpProduct_cons, euclideanCliffordCoordinateEquiv_mul]
+    simp only [cliffordExpProduct_cons, CliffordAnalysis.coords_mul]
     have hf : ContDiff ℝ ∞ fun q : EuclideanPoint n × EuclideanPoint n =>
         𝔈 (cliffordExpFactor q.1 j q.2) := by
       simp only [cliffordExpFactor, map_add, map_smul]

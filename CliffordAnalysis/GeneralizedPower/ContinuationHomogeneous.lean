@@ -31,6 +31,8 @@ noncomputable section
 open Set
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

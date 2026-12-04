@@ -27,7 +27,8 @@ defined here through the Bessel profiles `Φ_{−1/2}(z²) = cos z`, `Φ_{1/2}(z
 
 * `cylKernelR_eq_cos_sinc` — **Proposition 1** `e^{x ∧ ξ} = cos|x ∧ ξ| + (x ∧ ξ) sinc|x ∧ ξ|`;
   `hasSum_cylKernelR` — **Definition 1**, the exponential series `∑_r (x ∧ ξ)^r/r!` sums to it;
-  `hasSum_sinc` — the odd part of the series, `∑ (−1)^ℓ z^{2ℓ}/(2ℓ + 1)! = sinc z`.
+  the odd part of the series, `∑ (−1)^ℓ z^{2ℓ}/(2ℓ + 1)! = sinc z`, is `ClassicalAnalysis.hasSum_sinc`
+  (`SpecialFunctions/NormalizedBesselBounds`).
 * `wedgeNorm_eq_norm_mul_sin_angle`, `wedgeNorm_eq_norm_mul_norm_sub` — `|x ∧ ξ| = |x||ξ| sin(x, ξ)`
   `= |ξ| dist(x, ℝξ)`: for fixed `ξ` the phase is constant on the cylinders with axis `ℝξ`.
 * `cliffordConj_cylKernelR_mul_self`, `norm_cliffordMulC_cylKernelR` — the kernel is a unit,
@@ -90,29 +91,6 @@ theorem cylKernelR_eq_cos_sinc (x ξ : E) :
     cylKernelR x ξ = Real.cos (wedgeNorm x ξ) • (1 : EuclideanCliffordAlgebra m) +
       Real.sinc (wedgeNorm x ξ) • euclideanWedge x ξ := by
   rw [cylKernelR, ← wedgeNorm_sq, besselProfile_neg_half_sq, besselProfile_half_sq_eq_sinc]
-
-/-- `sinc z · z = sin z`. -/
-theorem sinc_mul_self (z : ℝ) : Real.sinc z * z = Real.sin z := by
-  rcases eq_or_ne z 0 with rfl | hz
-  · simp
-  · rw [Real.sinc_of_ne_zero hz]; field_simp
-
-/-- **The odd part of the exponential series**: `∑_ℓ (−1)^ℓ z^{2ℓ}/(2ℓ + 1)! = sinc z`. -/
-theorem hasSum_sinc (z : ℝ) :
-    HasSum (fun ℓ : ℕ => (-1) ^ ℓ * z ^ (2 * ℓ) / (2 * ℓ + 1).factorial) (Real.sinc z) := by
-  rcases eq_or_ne z 0 with rfl | hz
-  · rw [Real.sinc_zero]
-    have : (fun ℓ : ℕ => (-1 : ℝ) ^ ℓ * (0 : ℝ) ^ (2 * ℓ) / (2 * ℓ + 1).factorial) =
-        fun ℓ => if ℓ = 0 then 1 else 0 := by
-      funext ℓ
-      rcases ℓ with _ | ℓ
-      · simp
-      · simp [Nat.mul_succ, pow_succ]
-    rw [this]; exact hasSum_ite_eq 0 1
-  · have h := (Real.hasSum_sin z).div_const z
-    rw [Real.sinc_of_ne_zero hz]
-    refine h.congr_fun fun ℓ => ?_
-    rw [pow_succ]; field_simp
 
 /-- **The proof of Proposition 1**: the even and odd parts of the series, with
 `(x ∧ ξ)² = −|x ∧ ξ|²`, are `∑ (−1)^ℓ |x ∧ ξ|^{2ℓ}/(2ℓ)! = cos|x ∧ ξ|` and
@@ -184,9 +162,6 @@ theorem wedgeNorm_eq_norm_mul_norm_sub (x ξ : E) :
   ring
 
 /-! ## The kernel is a unit -/
-
-@[deprecated (since := "2026-11-18")] alias cliffordConj_euclideanWedge_eq_neg :=
-  cliffordConj_euclideanWedge
 
 /-- **`\overline{e^{x ∧ ξ}} e^{x ∧ ξ} = 1`**: `cos² + sinc² |x ∧ ξ|² = 1`. -/
 theorem cliffordConj_cylKernelR_mul_self (x ξ : E) :

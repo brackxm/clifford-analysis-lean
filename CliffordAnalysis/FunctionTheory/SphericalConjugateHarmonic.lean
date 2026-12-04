@@ -39,6 +39,8 @@ The paper's own statements: `Literature/BrackxDeSchepper2004ConjugateHarmonicSph
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

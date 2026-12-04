@@ -48,6 +48,8 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ} {Ω : Set (EuclideanPoint n)}
@@ -291,6 +293,31 @@ theorem smoothLaplacian_iterate_eqOn_of_eqOn (hΩ : IsOpen Ω)
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
     exact smoothLaplacian_congr_of_eventuallyEq
       (Filter.eventually_of_mem (hΩ.mem_nhds hy) fun z hz => ih hz)
+
+/-- **[BCRS89, §2, p. 299], as printed**: the components of an `(l)`-monogenic function are
+`2[(l + 1)/2]`-harmonic, `Δ^{2[(l+1)/2]} f_A = 0` in `Ω` — true, and weaker than
+`Δ^{[(l+1)/2]} f_A = 0` (`euclideanCliffordCoordinateEquiv_smoothLaplacian_iterate_eq_zero`), whose
+further Laplacians vanish on the open `Ω`. -/
+theorem euclideanCliffordCoordinateEquiv_smoothLaplacian_iterate_two_mul_eq_zero {l : ℕ}
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} (hΩ : IsOpen Ω)
+    (hf : CliffordContDiffOn l f Ω) (hD : ∀ y ∈ Ω, (smoothDirac^[l] f) y = 0)
+    (A : Finset (Fin n)) {x : EuclideanPoint n} (hx : x ∈ Ω) :
+    euclideanCliffordCoordinateEquiv n ((smoothLaplacian^[2 * ((l + 1) / 2)] f) x) A = 0 := by
+  have h0 := smoothLaplacian_iterate_eqOn_zero_of_smoothDirac_iterate hΩ hf hD
+  have h := smoothLaplacian_iterate_eqOn_of_eqOn hΩ (G := 0) h0 ((l + 1) / 2) hx
+  have hz : ∀ k, smoothLaplacian^[k] (0 : EuclideanPoint n → EuclideanCliffordAlgebra n) = 0 := by
+    intro k
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      rw [Function.iterate_succ_apply', ih]
+      have hcoord : cliffordCoordinatesL2 (0 : EuclideanPoint n → EuclideanCliffordAlgebra n) =
+          fun _ => euclideanCliffordCoordinateEquiv n 0 := rfl
+      funext y
+      simp only [smoothLaplacian, hcoord, InnerProductSpace.laplacian_const, Pi.zero_apply,
+        map_zero]
+  rw [two_mul, Function.iterate_add_apply, h, hz]
+  simp
 
 /-- **`Δ(L ∘ F) = L ∘ ΔF`** for a linear map `L` of the coefficients, where `F` is `C²`. -/
 theorem smoothLaplacian_comp_linearMap_apply

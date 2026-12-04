@@ -6,7 +6,9 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Axial.Realization
-public import CliffordAnalysis.Spherical.PlaneWaveIntegral
+public import ClassicalAnalysis.SphericalHarmonics.PlaneWaveIntegral
+public import CliffordAnalysis.CK.PlaneWave
+public import CliffordAnalysis.Spherical.SphereIntegral
 
 /-!
 # The CK extension as an integral of monogenic plane waves
@@ -40,6 +42,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 open MeasureTheory MvPolynomial
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

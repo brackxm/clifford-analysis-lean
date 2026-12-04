@@ -6,6 +6,7 @@ Authors: Michael Brackx
 
 module
 
+public import CliffordAnalysis.Ball.CliffordGegenbauerOrthogonality
 public import CliffordAnalysis.CKSmooth.ExponentialPlaneWave
 public import CliffordAnalysis.CKSmooth.GeneralizedTaylorFunctionBessel
 public import CliffordAnalysis.CKSmooth.HermiteGenerating
@@ -13,7 +14,7 @@ public import CliffordAnalysis.Harmonic.SpinorForms.SpinorFormsCauchyMiddle
 public import CliffordAnalysis.GeneralizedPower.IntegralPoles
 public import CliffordAnalysis.Harmonic.MonogenicMeanValue
 public import CliffordAnalysis.Harmonic.Riesz.RieszSymbol
-public import CliffordAnalysis.Polynomial.GegenbauerHermiteLimit
+public import ClassicalAnalysis.SpecialFunctions.GegenbauerHermiteLimit
 public import CliffordAnalysis.Polynomial.SeparatelyMonogenic
 public import CliffordAnalysis.Spherical.SurfaceFischer
 
@@ -411,5 +412,68 @@ theorem iv_6_2_theorem_6_2_3_printed :
       IsRightMonogenicForm false 0 (zeroForm μ) ∧
         IsMonogenicForm (smoothPartialLinear 2) false 1 ν ∧
         formDeriv (smoothPartialLinear 2) (smoothFormWedge (zeroForm μ) ν) ≠ 0 := sorry
+
+/-- **[DSS92, II.1.3, Corollary 1.3.3, p. 164, and p. 165]**, as printed:
+`P_k S_k = (k + m − 1 − Γ)/(2k + m − 1) S_k` for every `k ∈ ℕ`, `S_k` the restriction of a
+harmonic `h` of degree `k`, and `m = 1` admitted in Chapter II (the operator `P(k)` of p. 165 is
+the same fraction times `S(k)`), fails at `k = 0`, `m = 1`: the fraction is then `0/0`, read
+`0⁻¹ = 0`, and gives `P_0 S_0 = 0`, while `P_0 S_0 = S_0 ≠ 0` for `S_0 = 1` on `S¹`. -/
+theorem ii_1_3_corollary_1_3_3_printed :
+    ¬ ∀ (m k : ℕ) (h : CliffordPolynomial (m + 1)), 1 ≤ m →
+      h ∈ homogeneousHarmonicSubmodule (m + 1) k →
+        sphericalMonogenicProjection (m + 1) k (sphereRestrictL2 (m + 1) h) =
+          sphereRestrictL2 (m + 1) (((2 * k + m - 1 : ℝ))⁻¹ •
+            (((k + m - 1 : ℝ)) • h - polynomialAngular h)) := sorry
+
+/-- **[DSS92, II.2.3.4, p. 239]**, as printed: from `∑_σ ω^σ B_σ = 0` with `ω^σ B_σ ∈ M^σ_(k)`,
+"as for any `σ, τ ∈ {0, 1}ⁿ` with `σ ≠ τ`, `M^σ_(k) ∩ M^τ_(k) = {0}`, we find that for all `σ`"
+the terms vanish: the inference fails for `n = 2`, four real subspaces with pairwise trivial
+intersections carrying nonzero vectors with sum `0` (four lines in a plane). -/
+theorem ii_2_3_4_printed :
+    ¬ ∀ (V : Type) [AddCommGroup V] [Module ℝ V] (M : (Fin 2 → Fin 2) → Submodule ℝ V)
+      (B : (Fin 2 → Fin 2) → V), (∀ σ τ, σ ≠ τ → M σ ⊓ M τ = ⊥) → (∀ σ, B σ ∈ M σ) →
+        ∑ σ, B σ = 0 → ∀ σ, B σ = 0 := sorry
+
+/-- **[DSS92, III.1.1.5, (1.26), p. 301]**, as printed:
+`γ^α_{0,m,k} = ⟨P_k, P_k⟩_α = (1/2) A_m B(m/2 + k, α + 1)`, `B(a, b) = Γ(a)Γ(b)/Γ(a + b)`, for the
+`P_k` normalized on p. 290 by `∫_{S^{m−1}} P̄_k P_k dΣ = 1`, fails for `m = 3`, `A_3 = 4π`: such a
+`P_0` has `γ^α_{0,3,0} = (1/2) B(3/2, α + 1)`. -/
+theorem iii_1_1_5_equation_1_26_printed {α : ℝ} (hα : -1 < α) :
+    ¬ ∀ (k : ℕ) (P : CliffordPolynomial 3), P ∈ homogeneousMonogenicSubmodule 3 k →
+      sphereInner (sphereRestrict 3 P) (sphereRestrict 3 P) = 1 →
+        gegenbauerInner α P P = ((1 / 2) * (sphereMeasure 3).real univ *
+          (Real.Gamma (((3 : ℕ) : ℝ) / 2 + k) * Real.Gamma (α + 1) /
+            Real.Gamma (((3 : ℕ) : ℝ) / 2 + k + (α + 1)))) • 1 := sorry
+
+/-- **[DSS92, III.1.2.3, proof of Theorem 6, p. 307]**, as printed:
+`γ_{0,m,k} = ⟨P_k, P_k⟩ = ∫₀^∞ r^{m−1+2k} e^{−r²/2} A_m dr`, the sphere integral
+`∫_{S^{m−1}} P̄_k P_k dσ` taken as the area `A_m`, fails for `m = 3`, `A_3 = 4π`: a `P_0` with
+`∫ P̄_0 P_0 dσ = 1` has `⟨P_0, P_0⟩ = ∫₀^∞ r² e^{−r²/2} dr`. -/
+theorem iii_1_2_3_theorem_6_printed :
+    ¬ ∀ (k : ℕ) (P : CliffordPolynomial 3), P ∈ homogeneousMonogenicSubmodule 3 k →
+      sphereInner (sphereRestrict 3 P) (sphereRestrict 3 P) = 1 →
+        hermiteInner P P = (∫ r in Ioi (0 : ℝ),
+          r ^ (3 - 1 + 2 * k) * Real.exp (-r ^ 2 / 2) * (sphereMeasure 3).real univ) • 1 := sorry
+
+/-- **[DSS92, III.2.2, proof of Theorem 2.2.3 (ii), p. 316]**, as printed: putting
+`ω = cos θ + sin θ ω̲`, `ω̲ ∈ S^{m−1}`, `θ ∈ [−π, π]`,
+`∫_{S^m} f dΣ = ∫_{−π}^{π} sin^{m−1} θ ∫_{S^{m−1}} f(cos θ, sin θ ω̲) dΣ(ω̲) dθ` fails for every
+even `m ≥ 2`, at `f = 1`: the right side is `0`, `sin^{m−1}` being odd, the left `A_{m+1} > 0`.  The
+point `(x₀, x̲)` of `ℝ^{m+1}` is `Fin.cons x₀ x̲`. -/
+theorem iii_2_2_theorem_2_2_3_ii_printed {m : ℕ} (hm : Even m) (hm0 : 0 < m) :
+    ¬ ∀ f : EuclideanPoint (m + 1) → ℝ, Continuous f →
+      ∫ ω, f (euclideanSpaceEquiv (m + 1) ω) ∂sphereMeasure (m + 1) =
+        ∫ θ in (-Real.pi)..Real.pi, Real.sin θ ^ (m - 1) *
+          ∫ ω, f (Fin.cons (Real.cos θ) (Real.sin θ • euclideanSpaceEquiv m ω))
+            ∂sphereMeasure m := sorry
+
+/-- **[DSS92, III.5.2, p. 353]**, as printed: "it thus suffices to put `1^α = e^{2ℓπiα}`,
+`1^β = e^{2nπiβ}`, `(−1)^α = e^{(2ℓ'+1)πiα}`, `(−1)^β = e^{(2n'+1)πiβ}`" (the first printed
+`ℓ^{2ℓπiα}`), with `ℓ, n, ℓ', n'` independent, "to arrive at" `(−iy)^α (−iy)^β = (−iy)^{α+β}`: this
+fails at every `y ≠ 0` on every branch of `(−iy)^{α+β}`, for `α = β = 1/2`, `ℓ = 0`, `n = 1`,
+`ℓ' = n' = 0`, where `1^α 1^β = −1`. -/
+theorem iii_5_2_branches_printed {m : ℕ} {y : EuclideanPoint m} (hy : y ≠ 0) :
+    ¬ ∀ (l n l' n' : ℤ) (α β : ℂ), ∃ a b : ℤ,
+      rieszSymbol l l' α y * rieszSymbol n n' β y = rieszSymbol a b (α + β) y := sorry
 
 end CliffordAnalysis.Comparator.DSS92

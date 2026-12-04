@@ -58,6 +58,8 @@ noncomputable section
 open Set Filter Topology Metric
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Power series in one variable -/

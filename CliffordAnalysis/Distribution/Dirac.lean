@@ -42,6 +42,8 @@ open scoped Distributions
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

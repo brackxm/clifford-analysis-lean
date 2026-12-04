@@ -39,6 +39,8 @@ open CliffordAlgebra
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 local notation "𝔢" i:max => CliffordAlgebra.ι (euclideanQuadraticForm 3) (standardBasisVector i)
 
 /-- `q ↦ q₀ + q₁e₁ + q₂e₂ + q₃e₃`. -/

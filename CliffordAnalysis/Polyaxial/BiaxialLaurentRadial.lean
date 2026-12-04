@@ -51,6 +51,8 @@ noncomputable section
 
 open Metric
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- `σ ↦ σ ± e_0` on `{0, 1}²`. -/

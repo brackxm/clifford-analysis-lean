@@ -59,6 +59,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -264,9 +266,6 @@ theorem norm_coordPartialWord_le_norm_iteratedFDeriv
         simp only [standardBasisVector, Pi.single_apply]
         split_ifs <;> simp
   exact (mul_le_mul_of_nonneg_left hp (norm_nonneg _)).trans_eq (mul_one _)
-
-@[deprecated (since := "2026-11-18")]
-alias norm_iterLineDeriv_le_norm_iteratedFDeriv := norm_coordPartialWord_le_norm_iteratedFDeriv
 
 /-- **The seminorms of `f v` for `f` vanishing on a ball**: if `f` is smooth with derivatives of
 order `≤ k` bounded by `B` and `f = 0` on `|t| < r`, `r ≥ 0`, then

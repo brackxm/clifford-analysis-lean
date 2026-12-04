@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.FischerScalarPart
-public import Mathlib.Basic.Complex.BigOperators
 
 
 /-!

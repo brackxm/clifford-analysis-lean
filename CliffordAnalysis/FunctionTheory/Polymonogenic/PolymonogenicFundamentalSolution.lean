@@ -63,6 +63,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped Distributions ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

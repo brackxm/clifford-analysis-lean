@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Hardy.HarmonicPotentialChain
 public import ClassicalAnalysis.HalfSpace.PotentialGegenbauer
-public import CliffordAnalysis.Ball.HarmonicOrthonormal
 
 /-!
 # The potentials of the chain and their boundary values, in the paper's terms

@@ -55,6 +55,8 @@ noncomputable section
 open Metric Set
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Division by `t^c` -/

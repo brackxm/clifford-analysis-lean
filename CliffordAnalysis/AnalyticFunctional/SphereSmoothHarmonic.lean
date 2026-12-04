@@ -41,6 +41,8 @@ noncomputable section
 open Set Metric
 open scoped ContDiff Nat Manifold
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

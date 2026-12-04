@@ -7,6 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Algebra.CliffordFrame
+public import ClassicalAnalysis.Sphere.EuclideanPoint
 
 /-!
 # The standard Euclidean Clifford frame
@@ -18,11 +19,16 @@ The quadratic form is
 
 so the standard coordinate vectors have square `-1` and are pairwise orthogonal; their images
 `euclideanCliffordGenerator i` in `Cl_{0,n}` are the standard generators.
+
+The standard coordinate vectors `standardBasisVector i = Pi.single i 1` are defined in
+`ClassicalAnalysis/Sphere/EuclideanPoint.lean` (moved there on 2026-12-02, decision D26).
 -/
 
 @[expose] public section
 
 open scoped BigOperators
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -38,10 +44,6 @@ polynomial layer forced `Euclidean/Basis.lean` to import that layer, which was t
 public import making `Euclidean` and `Polynomial` mutually dependent. -/
 abbrev EuclideanCliffordAlgebra (n : ℕ) :=
   CliffordAlgebra (euclideanQuadraticForm n)
-
-/-- The `i`th standard coordinate vector in `Fin n → ℝ`. -/
-def standardBasisVector {n : ℕ} (i : Fin n) : Fin n → ℝ :=
-  Pi.single i 1
 
 /-- The Euclidean quadratic form in coordinates: `Q(v) = −∑ vₖ²`. -/
 theorem euclideanQuadraticForm_eq_neg_sum {n : ℕ} (v : Fin n → ℝ) :

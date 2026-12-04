@@ -42,7 +42,11 @@ noncomputable section
 
 open MvPolynomial MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

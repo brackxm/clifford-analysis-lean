@@ -20,7 +20,7 @@ named as submodules.  This file names them and proves them pairwise orthogonal.
 
 ## The argument
 
-It is the scalar argument of `Scalar/FischerOrthogonal.lean`, run directly on the Clifford
+It is the scalar argument of `ClassicalAnalysis/PolynomialFischer/FischerOrthogonal.lean`, run directly on the Clifford
 identity `Δ(|x|^{2(m+1)} K) = |x|^{2(m+1)} ΔK + 2(m+1)(2k+n+2m) |x|^{2m} K`
 (`polynomialLaplacian_radiusPower_succ_of_homogeneous`): for `K` harmonic the first term dies,
 so `Δ(|x|^{2(m+1)} K)` is a natural multiple of `|x|^{2m} K`.  With `⟨|x|² f, g⟩ = ⟨f, Δ g⟩`

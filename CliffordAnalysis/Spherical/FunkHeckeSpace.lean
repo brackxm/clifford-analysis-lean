@@ -21,7 +21,7 @@ P_{k,m}(t) dt) S_k(η)`,
 
 `A_{m−1} = 2π^{(m−1)/2}/Γ((m − 1)/2)` the area of `S^{m−2}`, `P_{k,m}` the Legendre polynomial of
 degree `k` in `ℝᵐ` (`legendreSpace`: `C_k^{(m−2)/2}/C_k^{(m−2)/2}(1)` for `m ≥ 3`, Chebyshev's
-`T_k` for `m = 2`).  The proof is polar integration (`Spherical/Polar.lean`,
+`T_k` for `m = 2`).  The proof is polar integration (`ClassicalAnalysis/Sphere/Polar.lean`,
 `integral_eq_integral_unitSphere_prod`, carried to `EuclideanSpace ℝ (Fin m)`) and the Funk–Hecke
 formula on the sphere (`Spherical/FunkHecke.lean`, `Spherical/FunkHeckeContinuous.lean`).
 

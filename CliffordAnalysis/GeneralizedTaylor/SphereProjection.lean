@@ -53,6 +53,8 @@ noncomputable section
 
 open Filter Topology Metric MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Limits of integrals on a compact space -/

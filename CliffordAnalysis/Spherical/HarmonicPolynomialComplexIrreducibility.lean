@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Spherical.HarmonicPolynomialIrreducibility
 public import CliffordAnalysis.Spherical.HarmonicPolynomialInequivalence
 public import CliffordAnalysis.Spherical.MonogenicEquivariant
 public import ClassicalAnalysis.PotentialTheory.HarmonicComplexification

@@ -25,7 +25,7 @@ declaration of the library.  The setting: `R_{0,m}`, `eⱼ² = −1`, the Dirac 
 library's CK model: `Cl_{0,m}`-valued functions of `(x₀, x)`), and the distributions
 `T_λ = Fp r^λ`, `U_λ = Fp r^λ ω` of [BDS04] (`radialFinitePart m λ`, `radialFinitePartCoord m j λ`),
 normalized in §3 as `T*_λ` and `U*_λ` (on real test functions `normalizedRadialT m λ`, the
-coordinates `normalizedRadialUCoord m j λ`, `Spherical/NormalizedRadialDistributions.lean`; as
+coordinates `normalizedRadialUCoord m j λ`, `ClassicalAnalysis/NormalizedRadial/Distributions.lean`; as
 tempered distributions `tStar V λ`, `uStar V v λ` of [BDeS04b]), with
 `T*_{−m−2l} = π^{m/2−l}/(2^{2l}Γ(m/2 + l)) (−Δ)ˡδ` and
 `U*_{−m−2l−1} = −π^{m/2−l}/(2^{2l+1}Γ(m/2 + l + 1)) ∂^{2l+1}δ`.  Test functions `φ` are real, smooth

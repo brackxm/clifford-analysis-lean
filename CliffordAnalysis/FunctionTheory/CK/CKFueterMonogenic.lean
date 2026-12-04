@@ -396,18 +396,12 @@ theorem ckPartialWord_succ_eq_ckSpatialDeriv {q : ℕ} (s : Fin q → Fin n)
       ← foldr_ckPartial_single isOpen_univ _ (s 0) hG.contDiffOn _ (List.nodup_finRange n)
         (List.mem_finRange _) (mem_univ x)]
 
-@[deprecated (since := "2026-11-18")]
-alias ckIterPartial_succ_eq_ckSpatialDeriv := ckPartialWord_succ_eq_ckSpatialDeriv
-
 theorem ckPartialWord_succ_comp_perm {q : ℕ} (s : Fin q → Fin n) (σ : Equiv.Perm (Fin q))
     {G : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
     (hG : ContDiff ℝ ∞ (fun y => 𝔈 n (G y))) :
     ckPartialWord (Fin.succ ∘ (s ∘ σ)) G = ckPartialWord (Fin.succ ∘ s) G := by
   rw [ckPartialWord_succ_eq_ckSpatialDeriv _ hG, ckPartialWord_succ_eq_ckSpatialDeriv _ hG,
     ckLetterCount_comp_perm]
-
-@[deprecated (since := "2026-11-18")]
-alias ckIterPartial_succ_comp_perm := ckPartialWord_succ_comp_perm
 
 /-- **Every sequence is a distinguishable permutation of exactly one combination**: a sum over
 `{1,…,m}^q` regroups into a sum over the nondecreasing sequences `c` of the sums over the

@@ -40,6 +40,8 @@ open scoped BigOperators
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 open MvPolynomial

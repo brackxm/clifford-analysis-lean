@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Hardy.MultivectorHarmonicConjugate
 public import ClassicalAnalysis.HalfSpace.PotentialChain
-public import CliffordAnalysis.Smooth.ComplexCliffordCoordinates
 
 /-!
 # The chain of harmonic and monogenic potentials in `ℝ₊^{m+1}`

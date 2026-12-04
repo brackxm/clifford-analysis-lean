@@ -7,14 +7,13 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.Orthogonality
-public import CliffordAnalysis.Scalar.Almansi
-public import Mathlib.Topology.Algebra.MvPolynomial
+public import ClassicalAnalysis.PolynomialFischer.Almansi
 
 /-!
 # Moments of the sphere and the mean-value property
 
 Three classical computations of integrals of polynomials over the unit sphere `S^{n−1}`, for the
-surface measure `σ = sphereMeasure n` of `Spherical/Polar.lean`.
+surface measure `σ = sphereMeasure n` of `ClassicalAnalysis/Sphere/Polar.lean`.
 
 * **The moments of the sphere.**  For a multi-index `α`,
 
@@ -38,16 +37,13 @@ surface measure `σ = sphereMeasure n` of `Spherical/Polar.lean`.
   For `p` homogeneous of degree `d`, the Fischer decomposition `p = ∑ⱼ |x|^{2j} Hⱼ`
   (`exists_scalarHarmonicFischer_decomposition`) restricts on the sphere to `∑ⱼ Hⱼ`, whose mean
   is `H_{d/2}(0)` by the mean-value property, while `Δ^{d/2} p = C · H_{d/2}` with `C` the
-  iterated radial constant `radialLaplacianIterateConstant n 0 0 (d/2)` of `Scalar/Almansi.lean`.
+  iterated radial constant `radialLaplacianIterateConstant n 0 0 (d/2)` of `ClassicalAnalysis/PolynomialFischer/Almansi.lean`.
 
 ## Main results
 
-* `integral_pow_mul_exp_neg_sq_div_two_of_odd`, `integral_pow_mul_exp_neg_sq_div_two_of_even` —
-  the one-variable Gaussian moments; `integral_prod_pow_mul_gaussian` — their product is the
-  Gaussian integral of a monomial on `ℝⁿ`.
-* `integral_unitSphere_prod_pow` — **the moments of the sphere**, for every `n` (at `n = 0` the
-  sphere is empty and mathlib's `Γ(0) = 0`); `integral_scalarSphereRestrict_monomial` — the same
-  for the monomials of `MvPolynomial`.
+* `integral_scalarSphereRestrict_monomial` — the moments of the sphere
+  (`integral_unitSphere_prod_pow`, `ClassicalAnalysis/Sphere/Moments.lean`) for the monomials of
+  `MvPolynomial`.
 * `integral_scalarSphereRestrict_eq_zero_of_mem_scalarHarmonicSubmodule`,
   `integral_eq_zero_of_mem_sphericalHarmonicSubmodule` — spherical harmonics of positive degree
   have mean zero.
@@ -80,95 +76,13 @@ noncomputable section
 open scoped BigOperators
 open MeasureTheory Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
 
-/-! ## One-variable Gaussian moments -/
-
-/-- **Odd Gaussian moments vanish**: `∫_ℝ t^a e^{−t²/2} dt = 0` for odd `a`, the integrand
-being odd. -/
-theorem integral_pow_mul_exp_neg_sq_div_two_of_odd {a : ℕ} (ha : Odd a) :
-    ∫ t : ℝ, t ^ a * Real.exp (-t ^ 2 / 2) = 0 := by
-  have h := integral_neg_eq_self (fun t : ℝ => t ^ a * Real.exp (-t ^ 2 / 2)) volume
-  simp only [ha.neg_pow, neg_sq, neg_mul, integral_neg] at h
-  linarith
-
-/-- **Even Gaussian moments**: `∫_ℝ t^a e^{−t²/2} dt = 2^{(a+1)/2} Γ((a+1)/2)` for even `a`,
-twice the half-line moment `integral_Ioi_pow_mul_exp_neg_sq_div_two`. -/
-theorem integral_pow_mul_exp_neg_sq_div_two_of_even {a : ℕ} (ha : Even a) :
-    ∫ t : ℝ, t ^ a * Real.exp (-t ^ 2 / 2) =
-      2 ^ (((a : ℝ) + 1) / 2) * Real.Gamma (((a : ℝ) + 1) / 2) := by
-  have h := integral_comp_abs (f := fun t : ℝ => t ^ a * Real.exp (-t ^ 2 / 2))
-  simp only [ha.pow_abs, sq_abs] at h
-  rw [h, integral_Ioi_pow_mul_exp_neg_sq_div_two, Real.rpow_sub (by norm_num), Real.rpow_one]
-  ring
-
-/-! ## Gaussian moments on `ℝⁿ` -/
-
-/-- **Gaussian integrals of monomials factor**:
-`∫_{ℝⁿ} x^α e^{−|x|²/2} dx = ∏ᵢ ∫_ℝ t^{αᵢ} e^{−t²/2} dt` (Fubini). -/
-theorem integral_prod_pow_mul_gaussian (α : Fin n → ℕ) :
-    ∫ x : EuclideanPoint n, (∏ i, x i ^ α i) * gaussian x =
-      ∏ i, ∫ t : ℝ, t ^ α i * Real.exp (-t ^ 2 / 2) := by
-  simp_rw [gaussian_eq_prod, ← Finset.prod_mul_distrib]
-  exact integral_fintype_prod_volume_eq_prod (fun i (t : ℝ) => t ^ α i * Real.exp (-t ^ 2 / 2))
-
 /-! ## Moments of the sphere -/
-
-/-- A monomial `x^α` is homogeneous of degree `|α|` along rays. -/
-theorem prod_pow_smul (α : Fin n → ℕ) (r : ℝ) (x : EuclideanPoint n) :
-    ∏ i, (r • x) i ^ α i = r ^ (∑ i, α i) * ∏ i, x i ^ α i := by
-  rw [← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib]
-  refine Finset.prod_congr rfl fun i _ => ?_
-  rw [Pi.smul_apply, smul_eq_mul, mul_pow]
-
-/-- **The moments of the sphere.**  For a multi-index `α`,
-
-`∫_{S^{n−1}} ω^α dσ(ω) = 2 ∏ᵢ Γ((αᵢ + 1)/2) / Γ((|α| + n)/2)`  if every `αᵢ` is even,
-
-and `0` otherwise.  The Gaussian integral of `x^α` is a product of one-variable moments
-(`integral_prod_pow_mul_gaussian`), and also `2^{(n+|α|)/2−1} Γ((n+|α|)/2)` times the sphere
-integral (`integral_gaussian_smul_homogeneous`).  True for every `n`: at `n = 0` the sphere is
-empty and `Γ(0) = 0` in mathlib. -/
-theorem integral_unitSphere_prod_pow (α : Fin n → ℕ) :
-    ∫ ω, ∏ i, euclideanSpaceEquiv n ω i ^ α i ∂sphereMeasure n =
-      if ∀ i, Even (α i) then
-        2 * (∏ i, Real.Gamma (((α i : ℝ) + 1) / 2)) /
-          Real.Gamma ((((∑ i, α i : ℕ) : ℝ) + n) / 2)
-      else 0 := by
-  rcases Nat.eq_zero_or_pos n with rfl | hn
-  · simp [Measure.eq_zero_of_isEmpty (sphereMeasure 0)]
-  set k := ∑ i, α i
-  have hkey := integral_gaussian_smul_homogeneous hn (fun x : EuclideanPoint n => ∏ i, x i ^ α i)
-    k (fun ω r _ => by simp only [prod_pow_smul, smul_eq_mul]; rfl)
-  simp only [smul_eq_mul] at hkey
-  rw [show (fun x : EuclideanPoint n => gaussian x * ∏ i, x i ^ α i) =
-      fun x => (∏ i, x i ^ α i) * gaussian x from funext fun x => mul_comm _ _,
-    integral_prod_pow_mul_gaussian] at hkey
-  set I := ∫ ω, ∏ i, euclideanSpaceEquiv n ω i ^ α i ∂sphereMeasure n
-  have hC : 0 < 2 ^ (((n : ℝ) + k) / 2 - 1) * Real.Gamma (((n : ℝ) + k) / 2) :=
-    mul_pos (Real.rpow_pos_of_pos (by norm_num) _) (Real.Gamma_pos_of_pos (by positivity))
-  split_ifs with hα
-  · rw [Finset.prod_congr rfl fun i _ => integral_pow_mul_exp_neg_sq_div_two_of_even (hα i),
-      Finset.prod_mul_distrib, ← Real.rpow_sum_of_pos (by norm_num)] at hkey
-    have hsum : ∑ i, ((α i : ℝ) + 1) / 2 = ((n : ℝ) + k) / 2 := by
-      rw [← Finset.sum_div, Finset.sum_add_distrib]
-      simp [k, add_comm]
-    rw [hsum] at hkey
-    have hΓ : Real.Gamma (((n : ℝ) + k) / 2) ≠ 0 := (Real.Gamma_pos_of_pos (by positivity)).ne'
-    have h2 : (2 : ℝ) ^ (((n : ℝ) + k) / 2) = 2 ^ (((n : ℝ) + k) / 2 - 1) * 2 := by
-      rw [Real.rpow_sub (by norm_num), Real.rpow_one, div_mul_cancel₀ _ (by norm_num)]
-    have h2' : (0 : ℝ) < 2 ^ (((n : ℝ) + k) / 2 - 1) := Real.rpow_pos_of_pos (by norm_num) _
-    rw [add_comm (k : ℝ)]
-    rw [h2] at hkey
-    field_simp
-    nlinarith [hkey]
-  · push Not at hα
-    obtain ⟨i, hi⟩ := hα
-    rw [Finset.prod_eq_zero (Finset.mem_univ i)
-      (integral_pow_mul_exp_neg_sq_div_two_of_odd hi)] at hkey
-    exact (mul_eq_zero.1 hkey.symm).resolve_left hC.ne'
 
 /-- **The moments of the sphere, for monomials**: `integral_unitSphere_prod_pow` read on the
 restriction of the monomial `x^α` of `MvPolynomial`. -/
@@ -184,12 +98,6 @@ theorem integral_scalarSphereRestrict_monomial (α : Fin n →₀ ℕ) :
     Finsupp.prod_fintype _ _ (fun i => pow_zero _)]
 
 /-! ## The mean-value property -/
-
-/-- Restrictions of real polynomials, read at any radius, are continuous on the sphere. -/
-theorem continuous_eval_smul_euclideanSpaceEquiv (r : ℝ) (p : MvPolynomial (Fin n) ℝ) :
-    Continuous fun ω : unitSphere n => MvPolynomial.eval (r • euclideanSpaceEquiv n ω) p :=
-  (MvPolynomial.continuous_eval p).comp
-    (((euclideanSpaceEquiv n).continuous.comp continuous_subtype_val).const_smul r)
 
 /-- Restrictions of real polynomials are continuous on the sphere. -/
 theorem continuous_scalarSphereRestrict (p : MvPolynomial (Fin n) ℝ) :
@@ -210,7 +118,6 @@ theorem integral_scalarSphereRestrict_eq_zero_of_mem_scalarHarmonicSubmodule {k 
       scalarLaplacian_eq_zero_of_isHomogeneous_lt_two (MvPolynomial.isHomogeneous_one _ _)
         (by norm_num)⟩
   simpa using integral_scalarSphereRestrict_mul_eq_zero_of_ne hp h1 hk
-
 
 /-- The same on the sphere: a spherical harmonic of degree `k ≠ 0` has mean zero. -/
 theorem integral_eq_zero_of_mem_sphericalHarmonicSubmodule {k : ℕ} (hk : k ≠ 0)
@@ -333,13 +240,6 @@ theorem sphereIntegral_sphereRestrict_of_polynomialMonogenic {P : CliffordPolyno
 
 /-! ## Pizzetti's formula -/
 
-/-- A homogeneous polynomial of positive degree vanishes at the origin. -/
-theorem eval_zero_eq_zero_of_isHomogeneous {d : ℕ} {p : MvPolynomial (Fin n) ℝ}
-    (hp : p.IsHomogeneous d) (hd : d ≠ 0) : MvPolynomial.eval 0 p = 0 := by
-  rw [MvPolynomial.eval_zero, MvPolynomial.constantCoeff_eq]
-  by_contra h
-  exact hd (by simpa using (hp h).symm)
-
 /-- `Δʲ p` vanishes at the origin for `p` homogeneous of degree `d`, unless `j = ⌊d/2⌋`: below,
 `Δʲ p` is homogeneous of positive degree; above, `Δʲ p = 0`. -/
 theorem eval_zero_scalarLaplacian_iterate_eq_zero {d j : ℕ} {p : MvPolynomial (Fin n) ℝ}
@@ -353,7 +253,7 @@ theorem eval_zero_scalarLaplacian_iterate_eq_zero {d j : ℕ} {p : MvPolynomial 
         (by omega), iterate_map_zero, map_zero]
 
 /-- The denominator of Pizzetti's formula: `Δᵐ |x|^{2m} = 2ᵐ m! n(n+2)⋯(n+2m−2)`, the iterated
-radial constant `radialLaplacianIterateConstant n 0 0 m` of `Scalar/Almansi.lean`. -/
+radial constant `radialLaplacianIterateConstant n 0 0 m` of `ClassicalAnalysis/PolynomialFischer/Almansi.lean`. -/
 theorem radialLaplacianIterateConstant_zero_zero (m : ℕ) :
     radialLaplacianIterateConstant n 0 0 m =
       2 ^ m * m.factorial * ∏ i ∈ Finset.range m, (n + 2 * i) := by

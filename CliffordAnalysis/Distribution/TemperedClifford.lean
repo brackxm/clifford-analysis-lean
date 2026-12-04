@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Distribution.SignumCalculus
-public import CliffordAnalysis.Spherical.NormalizedRadialFinitePart
+public import ClassicalAnalysis.NormalizedRadial.FinitePart
 public import Mathlib.Analysis.Distribution.SchwartzSpace.CompactSupport
 public import ClassicalAnalysis.DistributionTheory.TemperedReflection
 

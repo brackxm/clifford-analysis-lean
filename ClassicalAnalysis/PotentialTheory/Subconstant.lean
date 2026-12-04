@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import Mathlib.Topology.Instances.EReal.Lemmas
-public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Analysis.Normed.Group.Continuity
 
 /-!
 # Subconstant functions and convex hulls with respect to a family
@@ -68,6 +68,81 @@ theorem familyConvexHull_familyConvexHull {Ω : Set X} (F : Set (X → V)) (K : 
 theorem familyConvexHull_anti {Ω : Set X} {F₁ F₂ : Set (X → V)} (h : F₁ ⊆ F₂) (K : Set X) :
     familyConvexHull Ω F₂ K ⊆ familyConvexHull Ω F₁ K := fun _ hp =>
   ⟨hp.1, fun f hf => hp.2 f (h hf)⟩
+
+/-- **The hull is relatively closed** for a family of functions continuous on the open `Ω`: a
+point of `Ω` in its closure lies in it. -/
+theorem familyConvexHull_of_mem_closure [TopologicalSpace X] {Ω : Set X} (hΩ : IsOpen Ω)
+    {F : Set (X → V)} (hF : ∀ f ∈ F, ContinuousOn f Ω) {K : Set X} {q : X} (hq : q ∈ Ω)
+    (hcl : q ∈ closure (familyConvexHull Ω F K)) : q ∈ familyConvexHull Ω F K := by
+  refine ⟨hq, fun f hf => ?_⟩
+  have hcq : ContinuousAt (fun r => ((‖f r‖₊ : NNReal) : ENNReal)) q :=
+    ENNReal.continuous_coe.continuousAt.comp
+      (continuous_nnNorm.continuousAt.comp ((hF f hf).continuousAt (hΩ.mem_nhds hq)))
+  have hne : (𝓝[familyConvexHull Ω F K] q).NeBot := mem_closure_iff_nhdsWithin_neBot.1 hcl
+  refine le_of_tendsto (hcq.tendsto.mono_left (nhdsWithin_le_nhds (s := familyConvexHull Ω F K)))
+    ?_
+  filter_upwards [self_mem_nhdsWithin] with r hr using hr.2 f hf
+
+/-- **`F`-convexity** [BPdom, Definition 2.12]: every compact `K ⊆ Ω` has a compact `F`-convex
+hull. -/
+def IsFamilyConvex [TopologicalSpace X] (Ω : Set X) (F : Set (X → V)) : Prop :=
+  ∀ K ⊆ Ω, IsCompact K → IsCompact (familyConvexHull Ω F K)
+
+/-- **[BPdom, Proposition 2.13 (i)]**: an `F`-convex `Ω` is `F'`-convex for `F' ⊇ F`, the
+members of `F'` continuous on the open `Ω`. -/
+theorem IsFamilyConvex.mono [TopologicalSpace X] [T2Space X] {Ω : Set X} (hΩ : IsOpen Ω)
+    {F F' : Set (X → V)} (h : IsFamilyConvex Ω F) (hFF : F ⊆ F')
+    (hF' : ∀ f ∈ F', ContinuousOn f Ω) : IsFamilyConvex Ω F' := by
+  intro K hKΩ hK
+  have hsub := familyConvexHull_anti hFF K (Ω := Ω)
+  refine (h K hKΩ hK).of_isClosed_subset (isClosed_of_closure_subset fun q hq => ?_) hsub
+  have hq' : q ∈ familyConvexHull Ω F K :=
+    closure_minimal hsub (h K hKΩ hK).isClosed hq
+  exact familyConvexHull_of_mem_closure hΩ hF' hq'.1 hq
+
+/-- **[BPdom, Proposition 2.13 (ii)]**: an `F`-convex `Ω` is `F'`-convex for `F'` dense in `F`
+(each `f ∈ F` is uniformly approximated on each compact `K ⊆ Ω` by members of `F'`), the members
+of `F'` continuous on the open `Ω`. -/
+theorem IsFamilyConvex.of_dense [TopologicalSpace X] [T2Space X] {Ω : Set X} (hΩ : IsOpen Ω)
+    {F F' : Set (X → V)} (h : IsFamilyConvex Ω F)
+    (hdense : ∀ f ∈ F, ∀ K ⊆ Ω, IsCompact K → ∀ ε : ℝ, 0 < ε →
+      ∃ f' ∈ F', ∀ p ∈ K, ‖f' p - f p‖ < ε)
+    (hF' : ∀ f ∈ F', ContinuousOn f Ω) : IsFamilyConvex Ω F' := by
+  intro K hKΩ hK
+  have hsub : familyConvexHull Ω F' K ⊆ familyConvexHull Ω F K := by
+    intro p hp
+    refine ⟨hp.1, fun f hf => ?_⟩
+    refine ENNReal.le_of_forall_pos_le_add fun ε hε _ => ?_
+    obtain ⟨f', hf', hclose⟩ := hdense f hf (insert p K) (insert_subset hp.1 hKΩ)
+      (hK.insert p) (ε / 2) (by positivity)
+    have hle : ∀ q ∈ insert p K, (‖f q‖₊ : ENNReal) ≤ ‖f' q‖₊ + ((ε / 2 : NNReal) : ENNReal) ∧
+        (‖f' q‖₊ : ENNReal) ≤ ‖f q‖₊ + ((ε / 2 : NNReal) : ENNReal) := by
+      intro q hq
+      have h1 := hclose q hq
+      constructor
+      · rw [← ENNReal.coe_add, ENNReal.coe_le_coe, ← NNReal.coe_le_coe, NNReal.coe_add,
+          coe_nnNorm, coe_nnNorm, NNReal.coe_div]
+        have := norm_sub_norm_le (f q) (f' q)
+        rw [norm_sub_rev] at this
+        push_cast; linarith
+      · rw [← ENNReal.coe_add, ENNReal.coe_le_coe, ← NNReal.coe_le_coe, NNReal.coe_add,
+          coe_nnNorm, coe_nnNorm, NNReal.coe_div]
+        have := norm_sub_norm_le (f' q) (f q)
+        push_cast; linarith
+    calc (‖f p‖₊ : ENNReal) ≤ ‖f' p‖₊ + ((ε / 2 : NNReal) : ENNReal) :=
+          (hle p (mem_insert p K)).1
+      _ ≤ (⨆ q ∈ K, (‖f' q‖₊ : ENNReal)) + ((ε / 2 : NNReal) : ENNReal) := by
+          gcongr; exact hp.2 f' hf'
+      _ ≤ (⨆ q ∈ K, (‖f q‖₊ : ENNReal)) + ((ε / 2 : NNReal) : ENNReal) +
+            ((ε / 2 : NNReal) : ENNReal) :=
+          add_le_add (iSup₂_le fun q hq => (hle q (mem_insert_of_mem p hq)).2.trans
+            (add_le_add (le_iSup₂ (f := fun q (_ : q ∈ K) => (‖f q‖₊ : ENNReal)) q hq) le_rfl))
+            le_rfl
+      _ = (⨆ q ∈ K, (‖f q‖₊ : ENNReal)) + ε := by
+          rw [add_assoc, ← ENNReal.coe_add, add_halves]
+  exact (h K hKΩ hK).of_isClosed_subset (isClosed_of_closure_subset fun q hq =>
+    familyConvexHull_of_mem_closure hΩ hF'
+      (closure_minimal hsub (h K hKΩ hK).isClosed hq).1 hq) hsub
 
 end Hull
 

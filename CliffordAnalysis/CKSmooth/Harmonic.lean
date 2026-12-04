@@ -44,6 +44,8 @@ noncomputable section
 open Filter Topology Metric InnerProductSpace Laplacian
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

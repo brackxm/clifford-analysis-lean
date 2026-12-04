@@ -6,8 +6,10 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Distribution.SignumTestConverse
-public import CliffordAnalysis.Spherical.RadialPowerResidueLaplacianIterate
+public import ClassicalAnalysis.RadialDistribution.SignumTestConverse
+public import ClassicalAnalysis.RadialDistribution.RadialPowerResidueLaplacianIterate
+public import CliffordAnalysis.Distribution.Basic
+public import CliffordAnalysis.Spherical.Spin.Rotation
 
 /-!
 # The comparator challenge: [Bra19]
@@ -19,6 +21,8 @@ its statements, word for word, with `sorry`, importing what it imports.
 public section
 
 open scoped Distributions
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis.Comparator.Bra19
 

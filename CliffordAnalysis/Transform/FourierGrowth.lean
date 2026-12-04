@@ -69,6 +69,8 @@ open MeasureTheory Filter Topology Set CliffordAlgebra
 open scoped ContDiff Nat
 open InnerProductSpace
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Derivatives of the entire functions `C` and `S` -/

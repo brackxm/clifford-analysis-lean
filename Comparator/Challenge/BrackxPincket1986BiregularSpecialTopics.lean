@@ -20,6 +20,8 @@ public section
 
 open Complex MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Comparator.BPst
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv

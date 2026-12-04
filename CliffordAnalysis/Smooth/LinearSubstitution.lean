@@ -23,7 +23,8 @@ The one analytic input is the chain rule for `smoothPartial` under a linear chan
 
 which needs only differentiability of `f` at the single point `A x`: it is mathlib's
 `HasFDerivAt.comp` read through `cliffordCoordinates_smoothPartial_apply`.  The matrix convention
-is `(A x)ⱼ = ∑ₖ Aⱼₖ xₖ`, that of `scalarLinearSubst`, and realization intertwines the two
+is `(A x)ⱼ = ∑ₖ Aⱼₖ xₖ`, that of `scalarLinearSubst` and `linearSubstMap`
+(`ClassicalAnalysis/Sphere/LinearSubstitution.lean`), and realization intertwines the two
 substitutions (`cliffordPolynomialRealize_cliffordLinearSubst`).
 
 Everything else is one statement.  If `a, b ∈ Cl_{0,n}` and the rows of `A` satisfy
@@ -54,21 +55,14 @@ open scoped BigOperators ContDiff
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ} {f : EuclideanPoint n → EuclideanCliffordAlgebra n}
   {Ω : Set (EuclideanPoint n)} {x : EuclideanPoint n}
 
 /-! ## The change of variables -/
-
-/-- The linear change of variables `x ↦ A x`, with `(A x)ⱼ = ∑ₖ Aⱼₖ xₖ` as in
-`scalarLinearSubst`. -/
-def linearSubstMap (A : Fin n → Fin n → ℝ) : EuclideanPoint n →L[ℝ] EuclideanPoint n :=
-  LinearMap.toContinuousLinearMap (Matrix.of A).mulVecLin
-
-theorem linearSubstMap_apply (A : Fin n → Fin n → ℝ) (y : EuclideanPoint n) (j : Fin n) :
-    linearSubstMap A y j = ∑ k, A j k * y k := by
-  simp [linearSubstMap, Matrix.mulVec, dotProduct]
 
 /-- The image of a basis vector is a column: `A eᵢ = ∑ⱼ Aⱼᵢ eⱼ`. -/
 theorem linearSubstMap_standardBasisVector (A : Fin n → Fin n → ℝ) (i : Fin n) :
@@ -77,19 +71,6 @@ theorem linearSubstMap_standardBasisVector (A : Fin n → Fin n → ℝ) (i : Fi
   funext j
   rw [linearSubstMap_apply, Finset.sum_apply]
   simp [standardBasisVector, Pi.single_apply]
-
-/-- Substitutions compose as the matrices multiply: `(A B) y = A (B y)`. -/
-theorem linearSubstMap_matrixMul (A B : Fin n → Fin n → ℝ) (y : EuclideanPoint n) :
-    linearSubstMap (matrixMul A B) y = linearSubstMap A (linearSubstMap B y) := by
-  funext j
-  simp only [linearSubstMap_apply, matrixMul, Finset.sum_mul, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => by ring
-
-theorem linearSubstMap_idMatrix (y : EuclideanPoint n) : linearSubstMap (idMatrix n) y = y := by
-  classical
-  funext j
-  simp [linearSubstMap_apply, idMatrix]
 
 /-- **Realization intertwines the two substitutions**: the polynomial `f ∘ A` realizes to the
 function `y ↦ f(A y)`. -/
@@ -293,34 +274,6 @@ theorem SmoothMonogenicOnNhd.smoothReflection {w : Fin n → ℝ} (hw : ∑ k, w
     (hf : SmoothMonogenicOnNhd f Ω) :
     SmoothMonogenicOnNhd (smoothReflection w f) (linearSubstMap (reflectionMatrix w) ⁻¹' Ω) :=
   hf.mul_comp_linearSubstMap (sum_reflectionMatrix_smul_ι_mul_eq_neg_mul hw)
-
-/-- **A reflection is an involution**: `x ↦ x − 2⟨x, w⟩ w` applied twice is the identity for a
-unit `w`. -/
-theorem linearSubstMap_reflectionMatrix_involutive {w : Fin n → ℝ} (hw : ∑ k, w k ^ 2 = 1) :
-    Function.Involutive (linearSubstMap (reflectionMatrix w)) := by
-  have hR : ∀ y : EuclideanPoint n, ∀ j, linearSubstMap (reflectionMatrix w) y j =
-      y j - 2 * (∑ k, w k * y k) * w j := by
-    intro y j
-    rw [linearSubstMap_apply]
-    have h1 : ∀ k, reflectionMatrix w j k * y k =
-        (if j = k then y k else 0) - 2 * w j * (w k * y k) := fun k => by
-      simp only [reflectionMatrix]
-      split_ifs <;> ring
-    rw [Finset.sum_congr rfl fun k _ => h1 k, Finset.sum_sub_distrib, Finset.sum_ite_eq,
-      ← Finset.mul_sum]
-    simp only [Finset.mem_univ, ite_true]
-    ring
-  intro y
-  funext j
-  set S := ∑ k, w k * y k with hS
-  have hsum : ∑ k, w k * linearSubstMap (reflectionMatrix w) y k = -S := by
-    simp only [hR]
-    rw [Finset.sum_congr rfl fun k _ =>
-        show w k * (y k - 2 * S * w k) = w k * y k - 2 * S * w k ^ 2 by ring,
-      Finset.sum_sub_distrib, ← Finset.mul_sum, hw, ← hS]
-    ring
-  rw [hR, hsum, hR]
-  ring
 
 /-- **Reflections preserve monogenicity near a set, stated on the reflected set**: the preimage
 in `SmoothMonogenicOnNhd.smoothReflection` is the image, a reflection being an involution. -/

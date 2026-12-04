@@ -5,10 +5,11 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Spherical.WeightedSphereMean
+public import ClassicalAnalysis.RadialDistribution.WeightedSphereMean
 public import CliffordAnalysis.Polynomial.HarmonicScalarPart
 public import CliffordAnalysis.Spherical.DiracSpherical
 public import CliffordAnalysis.Euclidean.InnerOuter
+public import CliffordAnalysis.Spherical.Spin.Rotation
 
 /-!
 # The distributions `T_{λ,p}`, `U_{λ,p}`, `V_{λ,p}` and the Dirac operator
@@ -66,7 +67,7 @@ constants `bₖ` satisfying `∑ᵢ eᵢbₖeᵢ = c bₖ`, which [BDKD05] uses 
 * `exists_dirac_sphericalMonogenicT_ne_printed` — the printed sign of [BDS04, Remark 10.4],
   `∂(P_{2k+1}(ω)/r^{m−2}) = −(m + 2k − 1)a_mE_mP_{2k+1}(ω)` with `E_m = x̄/(a_m|x|^m)`, fails.
 
-The coordinate identities are those of `Spherical/WeightedSphereMean.lean`; the Clifford ones are
+The coordinate identities are those of `ClassicalAnalysis/RadialDistribution/WeightedSphereMean.lean`; the Clifford ones are
 `(∑ xⱼeⱼ)² = −|x|²`, `∂P_p = P_p∂ = 0` and the ones above, assembled by
 `sum_weightedFinitePart_smul_congr`.
 

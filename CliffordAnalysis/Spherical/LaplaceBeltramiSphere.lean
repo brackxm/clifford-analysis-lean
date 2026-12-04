@@ -72,7 +72,11 @@ noncomputable section
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 
@@ -131,9 +135,6 @@ theorem map_eq_map_fischerHarmonicPart {V : Type*} [AddCommGroup V] [Module ℝ 
     (cliffordHomogeneousComponent d P)]
   rw [map_sum, map_sum]
   exact Finset.sum_congr rfl fun j _ => hT j _
-
-@[deprecated (since := "2026-11-18")] alias fischerHarmonicPart_aux :=
-  map_eq_map_fischerHarmonicPart
 
 /-- The assembled harmonic polynomial agrees with `P` on the sphere. -/
 theorem sphereRestrict_fischerHarmonicPart {m : ℕ} {P : CliffordPolynomial n}

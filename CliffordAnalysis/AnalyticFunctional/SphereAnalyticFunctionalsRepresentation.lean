@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.AnalyticFunctional.SphereAnalyticFunctionals
-public import CliffordAnalysis.FunctionTheory.OuterTermFlux
 
 /-!
 # Analytic functionals on the unit sphere are represented by their Cauchy transform
@@ -56,6 +55,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 open MeasureTheory Filter Topology Metric Set
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

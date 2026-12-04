@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Distribution.SignumHilbertTransform
-public import CliffordAnalysis.Distribution.SignumTestConverse
+public import ClassicalAnalysis.RadialDistribution.SignumTestConverse
 
 /-!
 # [Bra24b]: Integral transforms of signumdistributions
@@ -52,9 +52,10 @@ signumdistribution is `G[ˢU] = signumFourierD ˢU = (F[ˢU^∧])^∨`. The cons
 
 Where the formal statement departs from the manuscript:
 
-* distributions and signumdistributions are linear functionals without topology, as in [Bra24a]:
-  the manuscript's topology on `Ω` through the spaces `V`, `W` of p. 2 is not built, so Definition 1
-  is the type `SignumDistribution m` (`CliffordSignum m` from (5) on); Lemma 1 is stated in its two
+* distributions and signumdistributions are linear functionals, as in [Bra24a], Definition 1
+  being the type `SignumDistribution m` (`CliffordSignum m` from (5) on); the manuscript's topology on
+  `Ω` through the spaces `V`, `W` of p. 2 is that of `D(ℝ^m)` (`IsSignumDistribution`,
+  `Distribution/SignumContinuity.lean`), and boundedness is not carried by the type; Lemma 1 is stated in its two
   directions on the test functions themselves (`lemma_1`, `lemma_1_converse`, the latter with a test
   function on `ℝ × S^{m−1}` read as a smooth function on `ℝ × ℝ^m` taken on the Euclidean sphere);
   in §1 they are real-valued, as the manuscript's scalar-valued `T`;

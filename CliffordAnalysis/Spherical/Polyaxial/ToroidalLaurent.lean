@@ -60,6 +60,8 @@ noncomputable section
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ### The Laurent equations (2.9) as first order equations in the radii -/
@@ -142,8 +144,6 @@ def boolProdNatEquivInt : Bool × ℕ ≃ ℤ where
     by_cases hz : z < 0
     · simp [hz]
     · simp [hz]; omega
-
-@[deprecated (since := "2026-11-18")] alias toroidalIndexEquivAux := boolProdNatEquivInt
 
 /-- **The toroidal reindexing is a bijection** ([DSS92, II.2.4.3, p. 242]):
 `(σ, (k)) ↦ γ` maps `{0, 1}ᴺ × ℕᴺ` bijectively onto `ℤᴺ`, so the `A_γ`, `γ ∈ ℤᴺ`, are the

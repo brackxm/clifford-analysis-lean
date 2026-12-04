@@ -33,6 +33,8 @@ noncomputable section
 open Set Filter Topology MeasureTheory
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "ℍ" => Quaternion ℝ
@@ -150,9 +152,6 @@ theorem contDiffOn_quaternionPartialWord {V : Set (EuclideanPoint 4)} (hV : IsOp
   | _ + 1, s, _, hg =>
     contDiffOn_quaternionPartialWord hV (Fin.tail s) (contDiffOn_quaternionPartial hV hg (s 0))
 
-@[deprecated (since := "2026-11-18")]
-alias contDiffOn_quaternionIterPartial := contDiffOn_quaternionPartialWord
-
 /-- `∂ₐ∂_b f(x) = D²f(x)(e_a, e_b)`, `f` smooth near `x`. -/
 theorem quaternionPartial_quaternionPartial_of_contDiffAt {f : EuclideanPoint 4 → ℍ}
     {x : EuclideanPoint 4} (hf : ContDiffAt ℝ ∞ f x) (a b : Fin 4) :
@@ -208,10 +207,6 @@ theorem quaternionDirac_quaternionPartialWord_eqOn_zero {V : Set (EuclideanPoint
       Filter.eventuallyEq_of_mem (hV.mem_nhds hy) hD
     simp only [quaternionPartial, hz.fderiv_eq]
     simp
-
-@[deprecated (since := "2026-11-18")]
-alias quaternionDirac_quaternionIterPartial_eqOn_zero :=
-  quaternionDirac_quaternionPartialWord_eqOn_zero
 
 theorem contDiffOn_quaternionOuterFunction {n : ℕ} (s : Fin n → Fin 3) :
     ContDiffOn ℝ ∞ (quaternionOuterFunction s) {x | x ≠ 0} :=

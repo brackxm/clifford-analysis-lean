@@ -5,8 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import Mathlib.LinearAlgebra.QuadraticForm.Basic
-public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 
 /-!
 # Reflections of a quadratic module and products of reflections
@@ -27,7 +26,11 @@ reflection in the hyperplane orthogonal to a vector `v` is `s_v(w) = w − (pola
 * `exists_quadReflectionProd_eq`: **every isometry is a product of reflections** (the
   Cartan–Dieudonné theorem with the bound `2n`): if `M` has a basis `b` indexed by `Fin n` of
   pairwise orthogonal non-null vectors, every linear `f` with `Q ∘ f = Q` is a product of at most
-  `2n` reflections in non-null vectors [DSS92, I.1.10.1, p. 70].
+  `2n` reflections in non-null vectors [DSS92, I.1.10.1, p. 70];
+* `reflection_orthogonal_singleton_apply`, `prod_reflections_filter`, `det_prod_reflections`: in a
+  real inner product space, mathlib's reflection in `v^⊥` is `y − 2⟨v, y⟩/|v|² v`, zero vectors
+  contribute identities to a product of such reflections, and a product of reflections in nonzero
+  vectors has determinant `(−1)` to their number.
 
 Source pin: [DSS92, I.1.10.1, p. 70].
 
@@ -234,5 +237,55 @@ theorem exists_quadReflectionProd_eq [Invertible (2 : K)] {n : ℕ} (b : Module.
   calc f = (quadReflectionProd Q l.reverse * quadReflectionProd Q l) * f := by
         rw [quadReflectionProd_reverse_mul hl, one_mul]
     _ = quadReflectionProd Q l.reverse := by rw [mul_assoc, hid, mul_one]
+
+section InnerProduct
+
+variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+
+/-- The reflection in `v^⊥`: `y − 2⟨v, y⟩/|v|² v`, in any real inner product space. -/
+theorem reflection_orthogonal_singleton_apply (v y : F) :
+    Submodule.reflection (ℝ ∙ v)ᗮ y = y - (2 * inner ℝ v y / ‖v‖ ^ 2) • v := by
+  rw [Submodule.reflection_orthogonal, LinearIsometryEquiv.trans_apply,
+    Submodule.reflection_singleton_apply]
+  simp only [LinearIsometryEquiv.coe_neg, RCLike.ofReal_real_eq_id, id, neg_sub]
+  rw [two_smul, two_mul, add_div, add_smul]
+
+/-- Zero vectors contribute identities. -/
+theorem prod_reflections_filter [DecidableEq F] (l : List F) :
+    (l.map fun v => Submodule.reflection (ℝ ∙ v)ᗮ).prod =
+      ((l.filter fun v => v ≠ 0).map fun v => Submodule.reflection (ℝ ∙ v)ᗮ).prod := by
+  induction l with
+  | nil => rfl
+  | cons v l ih =>
+    by_cases hv : v = 0
+    · have h1 : Submodule.reflection (ℝ ∙ v)ᗮ = 1 := by
+        subst hv
+        exact LinearIsometryEquiv.ext fun y => by rw [reflection_orthogonal_singleton_apply]; simp
+      rw [List.map_cons, List.prod_cons, h1, one_mul, List.filter_cons_of_neg (by simpa using hv), ih]
+    · simp [hv, ih]
+
+variable [FiniteDimensional ℝ F]
+
+/-- **The determinant of a product of reflections** in hyperplanes is `(−1)` to their number. -/
+theorem det_prod_reflections (l : List F) (h0 : ∀ v ∈ l, v ≠ 0) :
+    LinearMap.det ((l.map fun v => Submodule.reflection (ℝ ∙ v)ᗮ).prod.toLinearEquiv :
+      F →ₗ[ℝ] F) = (-1) ^ l.length := by
+  induction l with
+  | nil => exact LinearMap.det_id
+  | cons v l ih =>
+    have hv := h0 v (by simp)
+    have hdet : LinearMap.det ((Submodule.reflection (ℝ ∙ v)ᗮ).toLinearEquiv : F →ₗ[ℝ] F) = -1 := by
+      have := Submodule.det_reflection (𝕜 := ℝ) (ℝ ∙ v)ᗮ
+      rw [Submodule.orthogonal_orthogonal, finrank_span_singleton hv, pow_one] at this
+      exact this
+    have hcomp : ((Submodule.reflection (ℝ ∙ v)ᗮ *
+        (l.map fun v => Submodule.reflection (ℝ ∙ v)ᗮ).prod).toLinearEquiv : F →ₗ[ℝ] F) =
+        ((Submodule.reflection (ℝ ∙ v)ᗮ).toLinearEquiv : F →ₗ[ℝ] F) ∘ₗ
+          ((l.map fun v => Submodule.reflection (ℝ ∙ v)ᗮ).prod.toLinearEquiv : F →ₗ[ℝ] F) := rfl
+    rw [List.map_cons, List.prod_cons, hcomp, LinearMap.det_comp, hdet,
+      ih fun w hw => h0 w (by simp [hw]), List.length_cons, pow_succ]
+    ring
+
+end InnerProduct
 
 end ClassicalAnalysis

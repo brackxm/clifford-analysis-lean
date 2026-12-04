@@ -6,7 +6,6 @@ Authors: Michael Brackx
 
 module
 
-public import ClassicalAnalysis.Algebra.InternalDirectSum
 public import CliffordAnalysis.Polynomial.MonogenicDimension
 
 /-!
@@ -25,7 +24,7 @@ as a decomposition into **submodules**, which the audits record as the still-ope
 `R7`: the one-step splitting `H_{k+1} = M_{k+1} ⊕ X M_k` is exposed, the fully graded sum is
 not.  This file proves it in mathlib's spelling — the family is `iSupIndep` and its supremum is
 the degree-`d` homogeneous piece — and is the Clifford counterpart of
-`CliffordAnalysis.Scalar.FischerDirectSum`.
+`ClassicalAnalysis.PolynomialFischer.FischerDirectSum`.
 
 ## What is and is not proved
 

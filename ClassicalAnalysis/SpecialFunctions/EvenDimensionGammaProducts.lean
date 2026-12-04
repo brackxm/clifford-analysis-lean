@@ -359,9 +359,6 @@ theorem sqrt_pi_mul_Gamma_div_Gamma_mul_Gamma_of_even_of_odd {m : ℕ} (hm : Eve
   field_simp
   linear_combination (-(t * G * π)) * hs + (t * G) * hpi
 
-@[deprecated (since := "2026-11-18")] alias eigenvalue_even_odd_aux :=
-  sqrt_pi_mul_Gamma_div_Gamma_mul_Gamma_of_even_of_odd
-
 /-- **The eigenvalue for `m` even and `k` odd, sign `(−1)^{(k−1)/2}`**:
 `(−1)^{(k−1)/2} √π Γ((m − 1)/2) / (Γ(−k/2) Γ((k + m)/2)) = −2^{m/2−1} Γ((m − 1)/2)/√π · Q(k + 1)⁻¹`.
 -/

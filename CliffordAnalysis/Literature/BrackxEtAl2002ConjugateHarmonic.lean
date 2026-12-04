@@ -60,6 +60,8 @@ noncomputable section
 
 open Set InnerProductSpace
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.BDS02
 
 /-! ### §2: conjugate harmonic functions -/

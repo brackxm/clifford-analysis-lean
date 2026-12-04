@@ -89,6 +89,8 @@ noncomputable section
 
 open Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -97,13 +99,6 @@ local notation "𝔈" => euclideanCliffordCoordinateEquiv
 local notation "ι'" => CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
 
 /-! ## From the CK model to the vector model -/
-
-/-- The point `(x₀, x)` of `ℝ × ℝⁿ` as the point `(x₀, x₁, …, xₙ)` of `ℝ^{n+1}`. -/
-@[deprecated "use `(ckPointEquiv n).symm`" (since := "2026-11-18")]
-def ckVectorPoint (n : ℕ) : (ℝ × EuclideanPoint n) ≃L[ℝ] EuclideanPoint (n + 1) :=
-  (ckPointEquiv n).symm
-
-@[deprecated (since := "2026-11-18")] alias ckVectorPoint_apply := ckPointEquiv_symm_apply
 
 /-- The generator `e₀` of `Cl_{0,n+1}`. -/
 def ckAxisGen (n : ℕ) : EuclideanCliffordAlgebra (n + 1) :=
@@ -155,8 +150,6 @@ theorem ι_ckPointEquiv_symm (p : ℝ × EuclideanPoint n) :
   ext i
   refine Fin.cases ?_ (fun j => ?_) i <;> simp
 
-@[deprecated (since := "2026-11-18")] alias ι_ckVectorPoint := ι_ckPointEquiv_symm
-
 /-- **`Φ(x̄) = −(x₀ e₀ + x)`**. -/
 theorem ckToVector_ckParavectorConj (p : ℝ × EuclideanPoint n) :
     ckToVector n (ckParavectorConj p) = -ι' ((ckPointEquiv n).symm p) := by
@@ -169,9 +162,6 @@ theorem ckToVector_ckParavectorConj (p : ℝ × EuclideanPoint n) :
 theorem ckNormSq_eq_euclideanNormSq (p : ℝ × EuclideanPoint n) :
     ckNormSq p = euclideanNormSq ((ckPointEquiv n).symm p) := by
   simp [ckNormSq, euclideanNormSq, ckPointEquiv_symm_apply, Fin.sum_univ_succ]
-
-@[deprecated (since := "2026-11-18")]
-alias ckSqNorm_eq_euclideanNormSq := ckNormSq_eq_euclideanNormSq
 
 /-- `Φ(x̄/|x|^{n+1}) = −x/|x|^{n+1}`, the Cauchy kernel of `ℝ^{n+1}` without `−σ⁻¹`. -/
 theorem ckToVector_ckCauchyKernel_eq_neg (p : ℝ × EuclideanPoint n) :
@@ -197,15 +187,9 @@ theorem ckSpaceEquiv_symm_ckPointEquiv (z : EuclideanPoint (n + 1)) :
     (ckSpaceEquiv n).symm (ckPointEquiv n z) = (euclideanSpaceEquiv (n + 1)).symm z := by
   rw [ckSpaceEquiv, ContinuousLinearEquiv.symm_trans_apply, ContinuousLinearEquiv.symm_apply_apply]
 
-@[deprecated (since := "2026-11-18")]
-alias ckSpaceEquiv_symm_ckVectorPoint_symm := ckSpaceEquiv_symm_ckPointEquiv
-
 theorem euclideanSpaceEquiv_symm_ckPointEquiv_symm (p : ℝ × EuclideanPoint n) :
     (euclideanSpaceEquiv (n + 1)).symm ((ckPointEquiv n).symm p) = (ckSpaceEquiv n).symm p := by
   rw [ckSpaceEquiv, ContinuousLinearEquiv.symm_trans_apply]
-
-@[deprecated (since := "2026-11-18")]
-alias euclideanSpaceEquiv_symm_ckVectorPoint := euclideanSpaceEquiv_symm_ckPointEquiv_symm
 
 /-! ## The terms of the expansion of the Cauchy kernel in the two models -/
 
@@ -321,8 +305,6 @@ theorem ckToVector_sum_mul_fueter (hn : 1 ≤ n) {q : ℝ × EuclideanPoint n} (
 
 theorem ckPointEquiv_symm_ne_zero {q : ℝ × EuclideanPoint n} (hq : q ≠ 0) : (ckPointEquiv n).symm q ≠ 0 :=
   fun h => hq ((ckPointEquiv n).symm.injective (h.trans (map_zero _).symm))
-
-@[deprecated (since := "2026-11-18")] alias ckVectorPoint_ne_zero := ckPointEquiv_symm_ne_zero
 
 /-- **`∑_{|α| = k} V_α(x) W_α(y)` through `K_{k,m+1,y}`** [BDS82, 11.4.3, p. 79], `m = n ≥ 2`,
 `y ≠ 0`: `Φ(∑_{|α| = k} V_α(x) W_α(y)) = C(k+m−1, k+1) |y|^{−(m+k)} K_{k,m+1,y}(x)`, the source's

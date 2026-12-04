@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.GeneralizedPower.GeneralizedCKCauchyPlaneWave
-public import CliffordAnalysis.Spherical.RadialPowerResidues
+public import ClassicalAnalysis.RadialDistribution.RadialPowerResidues
 
 /-!
 # Slice monogenic functions
@@ -49,6 +49,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 open Complex ComplexConjugate Filter Topology Set
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -264,9 +266,6 @@ variable {n : ℕ}
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 
-@[deprecated (since := "2026-11-18")] alias coordLeftMul := cliffordCoordMulLeft
-@[deprecated (since := "2026-11-18")] alias coordLeftMul_apply := cliffordCoordMulLeft_eq
-
 /-- The unit vector `ω` of the slice `ℂ_ω` as a Clifford number. -/
 abbrev sliceUnit (ω : unitSphere n) : EuclideanCliffordAlgebra n :=
   CliffordAlgebra.ι (euclideanQuadraticForm n) (spherePoint ω)
@@ -278,9 +277,6 @@ theorem cliffordCoordMulLeft_sliceUnit_sq (ω : unitSphere n) (e : EuclideanClif
     cliffordCoordMulLeft (sliceUnit ω) (cliffordCoordMulLeft (sliceUnit ω) e) = -e := by
   rw [cliffordCoordMulLeft_eq, cliffordCoordMulLeft_eq, LinearEquiv.symm_apply_apply, ← mul_assoc,
     sliceUnit_mul_self, neg_one_mul, map_neg, LinearEquiv.apply_symm_apply]
-
-@[deprecated (since := "2026-11-18")] alias coordLeftMul_sliceUnit_sq :=
-  cliffordCoordMulLeft_sliceUnit_sq
 
 /-- The point `u + vω` of the slice `ℂ_ω`, `z = u + iv`, in the model `ℝ × ℝⁿ`. -/
 def slicePoint (ω : unitSphere n) (z : ℂ) : ℝ × EuclideanPoint n :=

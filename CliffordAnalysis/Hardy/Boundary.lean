@@ -8,8 +8,9 @@ module
 public import CliffordAnalysis.Harmonic.OuterExpansion
 public import CliffordAnalysis.Spherical.HilbertRiesz
 public import CliffordAnalysis.Spherical.SupBound
-public import CliffordAnalysis.Spherical.PlaneWaveIntegral
+public import ClassicalAnalysis.SphericalHarmonics.PlaneWaveIntegral
 public import Mathlib.Analysis.Normed.Group.Tannery
+public import CliffordAnalysis.CK.PlaneWave
 
 /-!
 # The Hardy spaces of the sphere as boundary values of monogenic functions

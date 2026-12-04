@@ -30,6 +30,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "ℍ" => Quaternion ℝ
@@ -356,7 +358,7 @@ theorem norm_le_quaternionBergmanNorm (hk : 0 < k) (hΩ : IsOpen Ω) {f : Euclid
   set N : ℕ → ℝ := fun j => √(∫ x in Ω, ‖(quaternionDirac^[j] f) x‖ ^ 2)
   have hN0 : ∀ j, 0 ≤ N j := fun j => Real.sqrt_nonneg _
   have hvol : volume.real B = Real.pi ^ 2 / 2 * r ^ 4 := by
-    rw [volume_real_euclideanBall (by norm_num) t hr.le, sphereMeasure_real_univ_four]
+    rw [volume_real_euclideanBall (by norm_num) t hr.le, ClassicalAnalysis.SzegoDiagonals.ExistingNormalization.realSphereArea_four]
     push_cast
     ring
   have hsqrtvol : √(volume.real B) = Real.pi * r ^ 2 / √2 := by

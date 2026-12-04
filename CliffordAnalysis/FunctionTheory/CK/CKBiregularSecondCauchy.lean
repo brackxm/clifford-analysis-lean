@@ -41,6 +41,8 @@ noncomputable section
 open MeasureTheory Set Metric InnerProductSpace
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv

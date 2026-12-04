@@ -103,9 +103,6 @@ variable {ι E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Comple
   {V : ι → Submodule ℝ E} [∀ k, (V k).HasOrthogonalProjection]
   (hH : IsHilbertSum ℝ (fun k => V k) fun k => (V k).subtypeₗᵢ) (μ : ι → ℝ)
 
-@[deprecated (since := "2026-11-18")] alias eq_of_forall_starProjection_eq :=
-  ClassicalAnalysis.eq_of_starProjection_eq
-
 /-- **Eigenvectors of a diagonal operator**: `T x = λ x` iff `x` has no component on the pieces
 with `μₖ ≠ λ`. -/
 theorem diagonalOperator_eq_smul_iff (x : (diagonalOperator hH.OrthogonalFamily μ).domain)

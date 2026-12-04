@@ -7,7 +7,8 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Algebra.CliffordFrame
-public import ClassicalAnalysis
+public import CliffordAnalysis.Hardy.HypersurfaceSzegoCounterexample
+public import CliffordAnalysis.Spherical.ClassicalAliases
 public import CliffordAnalysis.Euclidean.FrameMonogenic
 public import CliffordAnalysis.Euclidean.FrameDirac
 public import CliffordAnalysis.Euclidean.FrameDiracSquare
@@ -29,7 +30,6 @@ public import CliffordAnalysis.Euclidean.WeylSpinor
 public import CliffordAnalysis.Euclidean.OddSpinor
 public import CliffordAnalysis.Euclidean.OddSpinorEquivalence
 public import CliffordAnalysis.Euclidean.FockHermitian
-public import CliffordAnalysis.Euclidean.ComplexStructure
 public import CliffordAnalysis.Euclidean.FockSpace
 public import CliffordAnalysis.Euclidean.PureSpinor
 public import CliffordAnalysis.Euclidean.Periodicity
@@ -128,8 +128,11 @@ public import CliffordAnalysis.Polynomial.PlaneWittFischer
 public import CliffordAnalysis.Polynomial.Almansi
 public import CliffordAnalysis.Polynomial.PolymonogenicFischer
 public import CliffordAnalysis.Polynomial.PseudoMonogenicFischer
+public import CliffordAnalysis.Polynomial.ScalarFischerBridge
+public import CliffordAnalysis.Polynomial.ScalarFischerDeprecated
 public import CliffordAnalysis.Polynomial.CliffordHStar
 public import CliffordAnalysis.Polynomial.CliffordFunctionals
+public import CliffordAnalysis.Polynomial.CliffordFamily
 public import CliffordAnalysis.Polynomial.CliffordRightFunctionals
 public import CliffordAnalysis.Polynomial.CliffordModuleDuals
 public import CliffordAnalysis.Polynomial.QuadraticSpaceRealDual
@@ -147,7 +150,6 @@ public import CliffordAnalysis.Polynomial.TwoSided
 public import CliffordAnalysis.Polynomial.PositionPowerDirac
 public import CliffordAnalysis.Polynomial.CliffordHermite
 public import CliffordAnalysis.Polynomial.CliffordGegenbauer
-public import CliffordAnalysis.Polynomial.GegenbauerHermiteLimit
 public import CliffordAnalysis.Polynomial.GegenbauerHermiteExpansion
 public import CliffordAnalysis.Polynomial.Angular
 public import CliffordAnalysis.Polynomial.AngularSpectrum
@@ -268,7 +270,6 @@ public import CliffordAnalysis.Smooth.Inversion
 public import CliffordAnalysis.Smooth.SphereReflection
 public import CliffordAnalysis.Smooth.Rodrigues
 public import CliffordAnalysis.Smooth.HermiteOrthogonality
-public import CliffordAnalysis.Smooth.GaussianDensity
 public import CliffordAnalysis.Smooth.Euler
 public import CliffordAnalysis.Smooth.SeparatelyMonogenic
 public import CliffordAnalysis.Smooth.SeparatelyMonogenicPlanar
@@ -284,16 +285,12 @@ public import CliffordAnalysis.Axial.PolarAxialSeries
 public import CliffordAnalysis.Axial.Domain
 public import CliffordAnalysis.Axial.FueterSceSlice
 public import CliffordAnalysis.Axial.FueterSceHolomorphic
-public import CliffordAnalysis.Axial.SpecialOrthogonal
 public import CliffordAnalysis.Distribution.Basic
 public import CliffordAnalysis.Distribution.Families
 public import CliffordAnalysis.Distribution.Dirac
 public import CliffordAnalysis.Distribution.RightDirac
 public import CliffordAnalysis.Distribution.FundamentalSolution
 public import CliffordAnalysis.Distribution.FundamentalSolutionComponents
-public import CliffordAnalysis.Distribution.Signum
-public import CliffordAnalysis.Distribution.SignumTestConverse
-public import CliffordAnalysis.Distribution.RadialDeltaRelations
 public import CliffordAnalysis.Distribution.ComplexCliffordDistribution
 public import CliffordAnalysis.Distribution.RadialFamilies
 public import CliffordAnalysis.Distribution.SignumCalculus
@@ -316,29 +313,20 @@ public import CliffordAnalysis.Distribution.SphericalCoordinateOperators
 public import CliffordAnalysis.Distribution.SignumFourierTransform
 public import CliffordAnalysis.Distribution.TemperedCliffordProduct
 public import CliffordAnalysis.Distribution.SignumHilbertTransform
+public import CliffordAnalysis.Distribution.PointSupportClasses
+public import CliffordAnalysis.Distribution.RadialDerivativeDeltaAgreement
+public import CliffordAnalysis.Distribution.SphericalCoordinateActions
+public import CliffordAnalysis.Distribution.RotationInvariance
+public import CliffordAnalysis.Distribution.SignumContinuity
 public import CliffordAnalysis.Spherical.Restriction
-public import CliffordAnalysis.Spherical.Harmonics
 public import CliffordAnalysis.Spherical.HomogeneousMonogenic
 public import CliffordAnalysis.Spherical.OuterMonogenic
 public import CliffordAnalysis.Spherical.SphericalTransform
 public import CliffordAnalysis.Spherical.Kelvin
 public import CliffordAnalysis.Spherical.OuterHarmonic
-public import CliffordAnalysis.Spherical.Polar
 public import CliffordAnalysis.Spherical.DiracSpherical
 public import CliffordAnalysis.Spherical.CauchyKernelSingularity
 public import CliffordAnalysis.Spherical.SphereIntegral
-public import CliffordAnalysis.Spherical.RadialIntegrability
-public import CliffordAnalysis.Spherical.RadialPowerResidues
-public import CliffordAnalysis.Spherical.SphereIntegralRadialTaylor
-public import CliffordAnalysis.Spherical.SphereIntegralRadialCoordTaylor
-public import CliffordAnalysis.Spherical.FinitePartRadial
-public import CliffordAnalysis.Spherical.FinitePartRadialDirac
-public import CliffordAnalysis.Spherical.NormalizedRadialDistributions
-public import CliffordAnalysis.Spherical.FinitePartRadialPrincipalValue
-public import CliffordAnalysis.Spherical.FinitePartRadialPseudofunction
-public import CliffordAnalysis.Spherical.FinitePartResidue
-public import CliffordAnalysis.Spherical.FinitePartRadialComplex
-public import CliffordAnalysis.Spherical.WeightedSphereMean
 public import CliffordAnalysis.Spherical.SphericalMonogenicDistributions
 public import CliffordAnalysis.Spherical.SphericalMonogenicCalculus
 public import CliffordAnalysis.Spherical.SphericalMonogenicPrincipalValue
@@ -353,18 +341,6 @@ public import CliffordAnalysis.Spherical.SphericalMonogenicStarRelations
 public import CliffordAnalysis.Spherical.SphericalMonogenicConvolution
 public import CliffordAnalysis.Spherical.GeneralizedHilbertKernels
 public import CliffordAnalysis.Spherical.GeneralizedHilbertSobolev
-public import CliffordAnalysis.Spherical.RadialDelta
-public import CliffordAnalysis.Spherical.RadialPowerResidueLaplacian
-public import CliffordAnalysis.Spherical.SphereMomentsFactorial
-public import CliffordAnalysis.Spherical.GaussianMultilinearMoments
-public import CliffordAnalysis.Spherical.RadialPowerResidueLaplacianIterate
-public import CliffordAnalysis.Spherical.HessianTraceCoordMul
-public import CliffordAnalysis.Spherical.DiracDeltaPowerMul
-public import CliffordAnalysis.Spherical.NormalizedRadialFinitePart
-public import CliffordAnalysis.Harmonic.Riesz.RieszSymbolResidues
-public import CliffordAnalysis.Harmonic.Riesz.RieszSymbolResiduesDirac
-public import CliffordAnalysis.Harmonic.Riesz.RieszSymbolPoleValues
-public import CliffordAnalysis.Harmonic.Riesz.RieszSymbolCompositionPoles
 public import CliffordAnalysis.Harmonic.Riesz.RieszKernelComplex
 public import CliffordAnalysis.Spherical.HermiteNorm
 public import CliffordAnalysis.Smooth.ComplexCliffordCoordinates
@@ -394,23 +370,18 @@ public import CliffordAnalysis.Spherical.Spin.PinQuotient
 public import CliffordAnalysis.Spherical.Spin.PureSpinorOrbit
 public import CliffordAnalysis.Spherical.Spin.CliffordGroup
 public import CliffordAnalysis.Spherical.Spin.CliffordGroupQuotient
-public import CliffordAnalysis.Spherical.KustaanheimoStiefel
 public import CliffordAnalysis.Spherical.Spin.QuaternionSU2
 public import CliffordAnalysis.Spherical.Spin.PinThree
 public import CliffordAnalysis.Spherical.Spin.SpinFour
 public import CliffordAnalysis.Spherical.Spin.SpinFive
-public import CliffordAnalysis.Spherical.Spin.QuaternionRotation
 public import CliffordAnalysis.Spherical.Spin.SpinThree
 public import CliffordAnalysis.Spherical.InvariantPolynomial
-public import CliffordAnalysis.Spherical.UnitaryInvariantPolynomial
 public import CliffordAnalysis.Spherical.Spin.SpinInvariantPolynomial
 public import CliffordAnalysis.Spherical.Spin.PinInvariantPolynomial
-public import CliffordAnalysis.Spherical.BallDivergence
 public import CliffordAnalysis.Spherical.HilbertSum
 public import CliffordAnalysis.Spherical.SurfaceFischer
 public import CliffordAnalysis.Spherical.HilbertSumActions
 public import CliffordAnalysis.Spherical.OmegaMultiplication
-public import CliffordAnalysis.Spherical.Zonal
 public import CliffordAnalysis.Spherical.Poisson
 public import CliffordAnalysis.Spherical.PlaneSphericalMonogenic
 public import CliffordAnalysis.Spherical.CauchyHua
@@ -420,7 +391,6 @@ public import CliffordAnalysis.Harmonic.PoissonRepresentation
 public import CliffordAnalysis.Harmonic.MonogenicMeanValue
 public import CliffordAnalysis.Harmonic.RemovableSingularity
 public import CliffordAnalysis.Harmonic.HarmonicConvergence
-public import CliffordAnalysis.Spherical.Irreducibility
 public import CliffordAnalysis.Harmonic.Liouville
 public import CliffordAnalysis.Harmonic.Harnack
 public import CliffordAnalysis.Harmonic.HarmonicRegularity
@@ -440,7 +410,6 @@ public import CliffordAnalysis.Harmonic.Polyaxial.PolyaxialDomainCommutation
 public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereRadialDerivative
 public import CliffordAnalysis.Harmonic.Polyaxial.PolyaxialDomainKernel
 public import CliffordAnalysis.Harmonic.Polyaxial.PolyaxialDomainRadialDerivative
-public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereAngularSymmetry
 public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereAngularSelfAdjoint
 public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereAngularProjection
 public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereDiracLaurent
@@ -480,7 +449,6 @@ public import CliffordAnalysis.Harmonic.MonogenicSpace
 public import CliffordAnalysis.Harmonic.WeightedAlmansi
 public import CliffordAnalysis.Harmonic.AngularAdjoint
 public import CliffordAnalysis.Harmonic.Riesz.RieszSymbol
-public import CliffordAnalysis.Harmonic.Riesz.RieszSymbolPoles
 public import CliffordAnalysis.Harmonic.StarLikeAlmansi
 public import CliffordAnalysis.Harmonic.PolyharmonicAlmansi
 public import CliffordAnalysis.Harmonic.PolymonogenicRegularity
@@ -502,7 +470,6 @@ public import CliffordAnalysis.Harmonic.MittagLeffler
 public import CliffordAnalysis.Harmonic.Meromorphic
 public import CliffordAnalysis.Harmonic.CauchyTransform
 public import CliffordAnalysis.Harmonic.TeodorescuComponents
-public import CliffordAnalysis.Harmonic.TeodorescuComplexKernel
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionals
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsBidual
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsCauchy
@@ -557,6 +524,8 @@ public import CliffordAnalysis.Hardy.DiracEigenHardyModes
 public import CliffordAnalysis.Hardy.DiracEigenHardyModule
 public import CliffordAnalysis.Hardy.DiracEigenBessel
 public import CliffordAnalysis.Hardy.DiracEigenSzego
+public import CliffordAnalysis.Hardy.DiracEigenSobolevHardy
+public import CliffordAnalysis.Hardy.DiracEigenSobolevKernel
 public import CliffordAnalysis.Hardy.HelmholtzBessel
 public import CliffordAnalysis.Hardy.HelmholtzHardyModule
 public import CliffordAnalysis.Hardy.BesselFrobenius
@@ -582,7 +551,6 @@ public import CliffordAnalysis.Hardy.HypersurfaceHarmonicHardy
 public import CliffordAnalysis.Hardy.MetricDirac
 public import CliffordAnalysis.Hardy.MetricPlemelj
 public import CliffordAnalysis.Hardy.MetricHilbertTransform
-public import CliffordAnalysis.Hardy.MetricRieszPrincipalValue
 public import CliffordAnalysis.Hardy.MetricHilbertL2
 public import CliffordAnalysis.Hardy.MultivectorFrameL2
 public import CliffordAnalysis.Hardy.MultivectorHilbertL2
@@ -785,7 +753,6 @@ public import CliffordAnalysis.GeneralizedTaylor.CauchyTransform
 public import CliffordAnalysis.GeneralizedTaylor.CauchyTransformParts
 public import CliffordAnalysis.GeneralizedTaylor.LaurentOrder
 public import CliffordAnalysis.GeneralizedTaylor.LaurentCoefficientSum
-public import CliffordAnalysis.Spherical.TubeDivergence
 public import CliffordAnalysis.GeneralizedTaylor.TubeCauchy
 public import CliffordAnalysis.GeneralizedTaylor.CKOrderTest
 public import CliffordAnalysis.GeneralizedTaylor.LaurentCoefficientTube
@@ -805,6 +772,7 @@ public import CliffordAnalysis.GeneralizedPower.FueterSceQianGeneralizedCK
 public import CliffordAnalysis.GeneralizedPower.FueterSceQianLaurent
 public import CliffordAnalysis.GeneralizedPower.FueterSceQianHolomorphic
 public import CliffordAnalysis.GeneralizedPower.FueterSceQianFourier
+public import CliffordAnalysis.GeneralizedPower.FueterSceQianFinitePart
 public import CliffordAnalysis.GeneralizedPower.SliceMonogenic
 public import CliffordAnalysis.GeneralizedPower.SliceFueterSce
 public import CliffordAnalysis.GeneralizedPower.SliceRadon
@@ -824,6 +792,7 @@ public import CliffordAnalysis.CKSmooth.AbelLemma
 public import CliffordAnalysis.CKSmooth.AxialUniquenessClifford
 public import CliffordAnalysis.CKSmooth.AnalyticCKExtension
 public import CliffordAnalysis.CKSmooth.SphereCKExtension
+public import CliffordAnalysis.CKSmooth.SurfaceCKExtension
 public import CliffordAnalysis.GeneralizedTaylor.MultiPowerSeriesOfAnalytic
 public import CliffordAnalysis.GeneralizedTaylor.CKBoundaryAnalytic
 public import CliffordAnalysis.AnalyticFunctional.SphereAnalyticTrace
@@ -859,7 +828,6 @@ public import CliffordAnalysis.GeneralizedPower.ContinuationKelvin
 public import CliffordAnalysis.GeneralizedPower.OuterSpherical
 public import CliffordAnalysis.FunctionTheory.OuterMonogenicCK
 public import CliffordAnalysis.GeneralizedPower.PlaneWaveConstantsEntire
-public import CliffordAnalysis.GeneralizedPower.PlaneWaveConstantsNegativeZeros
 public import CliffordAnalysis.GeneralizedPower.PlaneWaveNegativeInteger
 public import CliffordAnalysis.GeneralizedPower.CauchyKernelPlaneWaveNegative
 public import CliffordAnalysis.GeneralizedPower.PlaneWaveReflection
@@ -879,6 +847,9 @@ public import CliffordAnalysis.FunctionTheory.CliffordHeavisideIntegral
 public import CliffordAnalysis.FunctionTheory.CliffordOrthogonalPolynomials
 public import CliffordAnalysis.FunctionTheory.RadialConjugate
 public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicFundamentalSolution
+public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicADistribution
+public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicRegularExtension
+public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicDomainCauchy
 public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicCauchy
 public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicMeanValue
 public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicCKRegularity
@@ -893,17 +864,23 @@ public import CliffordAnalysis.FunctionTheory.CK.CKBergmanNonempty
 public import CliffordAnalysis.FunctionTheory.CK.CKFueterPolynomial
 public import CliffordAnalysis.FunctionTheory.CK.CKFueterMonogenic
 public import CliffordAnalysis.FunctionTheory.CK.CKTaylorFueter
-public import CliffordAnalysis.Spherical.SphereLebesguePoint
 public import CliffordAnalysis.FunctionTheory.CK.CKCauchyTransformMeasure
+public import CliffordAnalysis.FunctionTheory.CK.CKCauchyTransformMonogenic
 public import CliffordAnalysis.FunctionTheory.CK.CKRegularAtInfinityLimit
 public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicBergmanModule
 public import CliffordAnalysis.FunctionTheory.DiracEigenBergman
+public import CliffordAnalysis.FunctionTheory.DiracEigenBergmanBall
+public import CliffordAnalysis.FunctionTheory.DiracEigenBergmanGauss
+public import CliffordAnalysis.FunctionTheory.PolymonogenicBergmanGauss
 public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicNewtonianPotential
 public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicNewtonianPotentialSmooth
 public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicNewtonianPotentialBound
 public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicNewtonianPotentialStrong
 public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicNewtonianPotentialHolder
 public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicWeakRegularity
+public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicDistributionalSolution
+public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicNonExtendable
+public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicSolutionDerivatives
 public import CliffordAnalysis.FunctionTheory.CK.CKBiregular
 public import CliffordAnalysis.FunctionTheory.CK.CKBiregularRepresentation
 public import CliffordAnalysis.FunctionTheory.CK.CKBiregularInhomogeneous
@@ -912,10 +889,13 @@ public import CliffordAnalysis.FunctionTheory.CK.CKBiregularBounded
 public import CliffordAnalysis.FunctionTheory.CK.CKBiregularSeries
 public import CliffordAnalysis.FunctionTheory.CK.CKBiregularHartogs
 public import CliffordAnalysis.FunctionTheory.CK.CKBiregularExtension
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularDomains
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularMetricConvexity
+public import CliffordAnalysis.FunctionTheory.CK.CKKernelDerivatives
+public import CliffordAnalysis.FunctionTheory.CK.CKPlurisubconstantDomains
 public import CliffordAnalysis.FunctionTheory.CK.CKBiregularLaurent
 public import CliffordAnalysis.FunctionTheory.CK.CKBochnerMartinelli
 public import CliffordAnalysis.FunctionTheory.CK.CKBochnerMartinelliFormula
-public import CliffordAnalysis.FunctionTheory.BochnerMartinelliBall
 public import CliffordAnalysis.FunctionTheory.CK.CKBiregularSecondCauchy
 public import CliffordAnalysis.FunctionTheory.CK.CKLogarithmExample
 public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicQuaternion
@@ -959,10 +939,10 @@ public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionBergmanSepara
 public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionBergmanBasis
 public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionFantappie
 public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionBergmanInductiveLimit
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionBergmanFunctionalCompletion
 public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionFueterMonogenic
 public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionFueterBasis
 public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionTaylorUnique
-public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionAnalytic
 public import CliffordAnalysis.FunctionTheory.FueterQuaternion
 public import CliffordAnalysis.Polyaxial.PolyaxialExpansion
 public import CliffordAnalysis.Polyaxial.Block.BlockExpansion
@@ -1086,6 +1066,8 @@ public import CliffordAnalysis.CKSmooth.PlaneWavePolyOptimal
 public import CliffordAnalysis.CKSmooth.PlaneWaveRegions
 public import CliffordAnalysis.CKSmooth.RadonDomainsOptimal
 public import CliffordAnalysis.CKSmooth.RadonOptimalCKExtension
+public import CliffordAnalysis.CKSmooth.FantappieRadon
+public import CliffordAnalysis.CKSmooth.FantappieRadonDomains
 public import CliffordAnalysis.CKSmooth.RadonKernel
 public import CliffordAnalysis.CKSmooth.ConjExpParts
 public import CliffordAnalysis.CKSmooth.ElementaryMonogenic
@@ -1094,7 +1076,6 @@ public import CliffordAnalysis.CKSmooth.Quaternionic
 public import CliffordAnalysis.CKSmooth.SphericalCauchyRiemann
 public import CliffordAnalysis.Spherical.Moments
 public import CliffordAnalysis.Spherical.MeanValue
-public import CliffordAnalysis.Spherical.ZonalCircle
 public import CliffordAnalysis.Spherical.Dirichlet
 public import CliffordAnalysis.Spherical.LaplaceBeltrami
 public import CliffordAnalysis.Spherical.LaplaceBeltramiSphere
@@ -1112,7 +1093,6 @@ public import CliffordAnalysis.Spherical.RadonSphericalHarmonic
 public import CliffordAnalysis.Spherical.MonogenicKernel
 public import CliffordAnalysis.Spherical.MonogenicIrreducibility
 public import CliffordAnalysis.Spherical.HarmonicPolynomialComplexIrreducibility
-public import CliffordAnalysis.Spherical.HarmonicPolynomialIrreducibility
 public import CliffordAnalysis.Spherical.HarmonicPolynomialInequivalence
 public import CliffordAnalysis.Spherical.MonogenicInvariantSubmodule
 public import CliffordAnalysis.Spherical.MonogenicEquivariant
@@ -1130,7 +1110,6 @@ public import CliffordAnalysis.Spherical.SpinorMonogenicInequivalence
 public import CliffordAnalysis.Spherical.PolynomialCliffordHermiteMonogenicDecomposition
 public import CliffordAnalysis.Spherical.MonogenicInvariantClassification
 public import CliffordAnalysis.Spherical.FunkHeckeContinuous
-public import CliffordAnalysis.Spherical.PlaneWaveIntegral
 public import CliffordAnalysis.Spherical.MonogenicFunkHecke
 public import CliffordAnalysis.Spherical.HilbertRiesz
 public import CliffordAnalysis.Spherical.SupBound
@@ -1155,7 +1134,6 @@ public import CliffordAnalysis.Spherical.Polyaxial.BiSphereSupBound
 public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialProjectionProduct
 public import CliffordAnalysis.Spherical.Polyaxial.PolySphereRadialProjection
 public import CliffordAnalysis.Spherical.Polyaxial.PolySphereSupBound
-public import CliffordAnalysis.Spherical.Polyaxial.PolySpherePolar
 public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialSignProjection
 public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialSignLaurent
 public import CliffordAnalysis.Spherical.SphericalDiracFunctionalCalculus
@@ -1165,36 +1143,9 @@ public import CliffordAnalysis.Spherical.GeneralizedCliffordHermiteTransform
 public import CliffordAnalysis.Spherical.HermiteFilterCliffordExpansion
 public import CliffordAnalysis.Spherical.HermiteFilterGaussianFourier
 public import CliffordAnalysis.Spherical.HermiteFilterZonalExpansion
-public import CliffordAnalysis.Scalar.FischerDirectSum
-public import CliffordAnalysis.Scalar.FischerInner
-public import CliffordAnalysis.Scalar.FischerOrthogonal
-public import CliffordAnalysis.Scalar.FischerOperator
-public import CliffordAnalysis.Scalar.Fischer
 public import CliffordAnalysis.Smooth.ScalarHarmonic
 public import CliffordAnalysis.Smooth.SolidHarmonicPolynomial
 public import CliffordAnalysis.Smooth.ZonalMonogenic
-public import CliffordAnalysis.Scalar.HarmonicBasis
-public import CliffordAnalysis.Scalar.Almansi
-public import CliffordAnalysis.Scalar.FischerTheorem
-public import CliffordAnalysis.Scalar.IsobaricFischer
-public import CliffordAnalysis.Scalar.PseudoHarmonicFischer
-public import CliffordAnalysis.Scalar.FischerPolar
-public import CliffordAnalysis.Scalar.FischerPolarUnique
-public import CliffordAnalysis.Scalar.FischerIsobaricPolar
-public import CliffordAnalysis.Scalar.FischerKernel
-public import CliffordAnalysis.Scalar.FischerPolarProduct
-public import CliffordAnalysis.Scalar.FischerPolarSystems
-public import CliffordAnalysis.Scalar.FischerKernelGram
-public import CliffordAnalysis.Scalar.FischerTwoRowRank
-public import CliffordAnalysis.Scalar.FischerTwoRowDet
-public import CliffordAnalysis.Scalar.FischerRelations
-public import CliffordAnalysis.Scalar.FischerBijection
-public import CliffordAnalysis.Scalar.FischerProjection
-public import CliffordAnalysis.Scalar.FischerIsobaricRelations
-public import CliffordAnalysis.Scalar.LaplacianSurjective
-public import CliffordAnalysis.Scalar.PlaneHarmonic
-public import CliffordAnalysis.Scalar.HeckeFourier
-public import CliffordAnalysis.Scalar.HarmonicDimension
 public import CliffordAnalysis.Ball.CliffordGegenbauerOrthogonality
 public import CliffordAnalysis.Ball.CliffordGegenbauerCompleteness
 public import CliffordAnalysis.Ball.HarmonicOrthonormal
@@ -1257,6 +1208,7 @@ public import CliffordAnalysis.Literature.BrackxDeSchepper2009HilbertTransformSp
 public import CliffordAnalysis.Literature.BrackxEtAl2017RadialDerivativeDelta
 public import CliffordAnalysis.Literature.BrackxEtAl1982CliffordAnalysis
 public import CliffordAnalysis.Literature.DelangheEtAl1992SpinorValuedFunctions
+public import CliffordAnalysis.Literature.Brackx2018DistributionsSphericalCoordinates
 public import CliffordAnalysis.Literature.Brackx2019RadialAngularDerivatives
 public import CliffordAnalysis.Literature.DeMartinoEtAl2023FueterSceQian
 public import CliffordAnalysis.Literature.BrackxEtAl2006DistributionsOverview
@@ -1280,6 +1232,24 @@ public import CliffordAnalysis.Literature.BrackxEtAl1989HarmonicMonogenicDecompo
 public import CliffordAnalysis.Literature.BrackxEtAl2010FischerDecompositions
 public import CliffordAnalysis.Literature.BrackxEtAl2010CliffordFourierKernel
 public import CliffordAnalysis.Literature.BrackxEtAl2009FourierBesselTransform
+public import CliffordAnalysis.Literature.BrackxSommen2000CliffordHermiteWavelets
+public import CliffordAnalysis.Literature.BrackxSommen2001ContinuousWaveletTransform
+public import CliffordAnalysis.Literature.BrackxSommen2001GeneralizedCliffordHermiteTransform
+public import CliffordAnalysis.Literature.BrackxSommenContinuousCliffordHermiteTransform
+public import CliffordAnalysis.Literature.BrackxSommen2002CliffordBesselWavelets
+public import CliffordAnalysis.Literature.BrackxSommen2002BenchmarkingCliffordWavelets
+public import CliffordAnalysis.Literature.BrackxEtAl2004CliffordLaguerreTransform
+public import CliffordAnalysis.Literature.BrackxEtAl2004CliffordGegenbauerTransform
+public import CliffordAnalysis.Literature.BrackxEtAl2006CliffordJacobiTransform
+public import CliffordAnalysis.Literature.BrackxEtAl2008TwoIndexCliffordHermite
+public import CliffordAnalysis.Literature.BrackxEtAl2003BiaxialCliffordHermite
+public import CliffordAnalysis.Literature.BrackxEtAl2006CliffordGaborFilters
+public import CliffordAnalysis.Literature.BrackxEtAl2007MehlerFormula
+public import CliffordAnalysis.Literature.BrackxEtAl2006MetricDependentClifford
+public import CliffordAnalysis.Literature.BrackxEtAl2004NewMultivariablePolynomials
+public import CliffordAnalysis.Literature.BrackxEtAl2013HistoryFourierWavelets
+public import CliffordAnalysis.Literature.BrackxEtAl2009FourierTransformCliffordAnalysis
+public import CliffordAnalysis.Literature.BrackxEtAl2003ContinuousWaveletTransform
 public import CliffordAnalysis.Literature.BrackxEtAl2010CylindricalFourier
 public import CliffordAnalysis.Literature.BrackxEtAl2008CylindricalFourierSpectrum
 public import CliffordAnalysis.Literature.BrackxEtAl2012GoursatDecomposition
@@ -1392,22 +1362,22 @@ any compatible norm, so nothing in the layer depends on the chosen coordinates.
 case `Ω = univ`, and proves the classical statement that a function monogenic on `Ω` is harmonic
 on `Ω` against mathlib's `InnerProductSpace.HarmonicOnNhd`.
 
-`Scalar/` specializes the harmonic Fischer decomposition to ordinary real polynomials, with
+`ClassicalAnalysis/PolynomialFischer/` (the former `Scalar/`) specializes the harmonic Fischer decomposition to ordinary real polynomials, with
 uniqueness, non-trivial harmonic submodules, and the identification of its formal Laplacian with
-mathlib's, so scalar harmonic polynomials realize as harmonic functions.  `Scalar/HarmonicDimension.lean`
+mathlib's, so scalar harmonic polynomials realize as harmonic functions.  `ClassicalAnalysis/PolynomialFischer/HarmonicDimension.lean`
 counts them: reading that decomposition as a linear equivalence and telescoping gives the classical
 `dim H_k = C(n+k-1,k) - C(n+k-3,k-2)` for `2 ≤ k`, with the two degenerate degrees stated separately.
-`Scalar/FischerDirectSum.lean` states the decomposition as one of *submodules*: the radial-harmonic
+`ClassicalAnalysis/PolynomialFischer/FischerDirectSum.lean` states the decomposition as one of *submodules*: the radial-harmonic
 pieces `|x|^{2j} H_{d-2j}` are independent and span the degree-`d` homogeneous polynomials.
-`Scalar/FischerInner.lean` supplies the form the decomposition is named after, the Fischer inner
+`ClassicalAnalysis/PolynomialFischer/FischerInner.lean` supplies the form the decomposition is named after, the Fischer inner
 product `<p,q> = (p(d)q)(0) = sum_a a! (coeff a p)(coeff a q)`: it is a positive definite symmetric
 bilinear form in which `X_i` is adjoint to `d_i`, hence multiplication by `|x|^2` is adjoint to the
 Laplacian, hence a harmonic polynomial is orthogonal to every multiple of `|x|^2`.  That is the
-*orthogonality* of the scalar Fischer decomposition, completed in `Scalar/FischerOrthogonal.lean`:
+*orthogonality* of the scalar Fischer decomposition, completed in `ClassicalAnalysis/PolynomialFischer/FischerOrthogonal.lean`:
 iterating the adjointness against the radial Laplacian identity `Δ(|x|^{2(m+1)}H) = c·|x|^{2m}H`
-makes the radial-harmonic pieces pairwise orthogonal; `Scalar/FischerOperator.lean` constructs
+makes the radial-harmonic pieces pairwise orthogonal; `ClassicalAnalysis/PolynomialFischer/FischerOperator.lean` constructs
 `p(d)` by substituting the coordinate derivations for the variables in the commutative algebra
-they generate, and proves `<p,q> = (p(d)q)(0)`.  `Scalar/FischerTheorem.lean` makes `p ↦ p(d)` adjoint to
+they generate, and proves `<p,q> = (p(d)q)(0)`.  `ClassicalAnalysis/PolynomialFischer/FischerTheorem.lean` makes `p ↦ p(d)` adjoint to
 multiplication by `p` and proves Fischer's theorem: for `p ≠ 0` homogeneous, every polynomial is
 uniquely `p q + h` with `p(d)h = 0`, the scalar Fischer splitting being the case `p = |x|^2`.  `Polynomial/FischerInner.lean` then builds
 the Clifford-valued form `<a⊗p, b⊗q> = <p,q>·(conj a)b` from the Clifford conjugation: it is
@@ -1470,7 +1440,7 @@ non-triviality results did not cover.
 polynomials, which is the graded direct sum the one-step splitting did not give.
 `Polynomial/Almansi.lean` reads that decomposition through `D(x^{t+1}M) = -κ(t+1) x^t M` to get
 Almansi's theorem for the Dirac operator: `D^m f = 0` exactly when `f = ∑_{j<m} x^j g_j` with
-every `g_j` monogenic, uniquely, i.e. `ker D^m = ⨁_{j<m} x^j · ker D`; `Scalar/Almansi.lean` does
+every `g_j` monogenic, uniquely, i.e. `ker D^m = ⨁_{j<m} x^j · ker D`; `ClassicalAnalysis/PolynomialFischer/Almansi.lean` does
 the same for the Laplacian, `ker Δ^m = ⨁_{j<m} |x|^{2j} · ker Δ`.
 
 `Spherical/Restriction.lean` restricts Clifford polynomials to the unit sphere `S^{n-1}` of
@@ -1478,7 +1448,7 @@ mathlib's Euclidean inner-product model and proves that restriction is injective
 homogeneous piece — a homogeneous polynomial vanishing on the sphere is zero, while `|x|²` and
 `1` show that homogeneity cannot be dropped.  The degree-`d` *spherical monogenics* are defined
 as the image of the homogeneous monogenic polynomials, and inherit the classical dimension
-`2 ^ n * (n + d - 2).choose d`.  `Spherical/Harmonics.lean` does the same for the scalar theory:
+`2 ^ n * (n + d - 2).choose d`.  `ClassicalAnalysis/SphericalHarmonics/Harmonics.lean` does the same for the scalar theory:
 the degree-`k` *spherical harmonics* are the restrictions of the homogeneous harmonic polynomials,
 with the classical dimension and the familiar values `2k+1` on `S²` and `2` on `S¹`.
 `Spherical/OuterMonogenic.lean` obtains the *outer* spherical monogenics — monogenic on
@@ -1522,12 +1492,12 @@ expansion `f = ∑ S(k) f` in `L²(σ)`; the Clifford-valued `L²(σ; Cl_{0,n})`
 coordinate norm, whose inner product is `∫ [f̄ g]₀ dσ`, as the Hilbert sums `⨁̂ (M_k ⊕ ω M_k)` and
 `⨁̂ (M_k ⊕ ω M_{k−1})`, with Parseval for the monogenic projections; and, through
 `I* f(ω) = ω f(ω)` on the sphere, `ω M_k` as the restrictions of the outer spherical monogenics
-for `n ≥ 2`.  `Spherical/Zonal.lean` builds the reproducing kernel `Z_k(ω, η)` of `H_k`
+for `n ≥ 2`.  `ClassicalAnalysis/SphericalHarmonics/Zonal.lean` builds the reproducing kernel `Z_k(ω, η)` of `H_k`
 (`∑ⱼ Yⱼ(ω) Yⱼ(η)` for any orthonormal basis, `∫ Z_k(ω, η) f(η) dσ(η) = (S(k) f)(ω)`, rotation
 invariant, `Z_k(ω, ω) = dim H_k / σ(S^{n−1})`), proves that it depends only on `⟨ω, η⟩`, and for
 `n ≥ 3` the addition theorem `Z_k(ω, η) = (2k + n − 2)/((n − 2) σ(S^{n−1})) C_k^{(n−2)/2}(⟨ω, η⟩)`
 (Chebyshev for `n = 2`), through the Gegenbauer differential equation;
-`Spherical/ZonalCircle.lean` proves the uniqueness of the zonal harmonic `T_k(⟨ω, ξ⟩)` on `S¹`.
+`ClassicalAnalysis/SphericalHarmonics/ZonalCircle.lean` proves the uniqueness of the zonal harmonic `T_k(⟨ω, ξ⟩)` on `S¹`.
 `Spherical/FunkHecke.lean` proves the Funk–Hecke formula `∫ F(⟨ω, η⟩) Y(ω) dσ(ω) = λ_k(F) Y(η)`
 for continuous `F` and `Y ∈ H_k`, every `n`, the expansion `F(⟨ω, η⟩) = ∑ λ_k(F) Z_k(ω, η)` for
 polynomial `F`, and, for `n ≥ 3` (Chebyshev for `n = 2`), `λ_k(F)` as a sphere integral against
@@ -1632,7 +1602,7 @@ x ∂_s^{k+m} b) P_k` — Sommen's theorem [Som00, Theorem 1] for smooth axial d
 equations on `U` only, with local monogenicity in `ℝ^{n+1}` (`SmoothCKMonogenicOnNhd`) defined
 as `Smooth/Local.lean` defines it in `ℝⁿ`.  `Axial/Domain.lean` shows that these sets are
 exactly the open sets invariant under `O(n)` acting on `x` — `O(n)` is transitive on spheres —
-and restates both theorems on every such set; `Axial/SpecialOrthogonal.lean` shows that
+and restates both theorems on every such set; `ClassicalAnalysis/Sphere/SpecialOrthogonal.lean` shows that
 `SO(n)` suffices for `n ≠ 1`, and not for `n = 1`.
 `Axial/RealizationIntertwining.lean` connects the two sides on all of `ℝ^{n+1}`: the realization
 of every CK polynomial is smooth, carries `∂₀`, `D`, `∂₀ ± D` and `Δ_{n+1}` to their smooth
@@ -1660,7 +1630,7 @@ action, finitely many directions sufficing.
 `CK/ConjugatePotential.lean` constructs conjugate harmonics [BDS02, Theorem 1]: for `n ≥ 1` every
 `Cl_{0,n}`-valued harmonic polynomial `U` in the `n + 1` CK variables is `∂₀H` for a harmonic `H`,
 and `V = −D̲H` solves the generalized Cauchy–Riemann system `∂₀V + D̲U = 0`, `D̲V + ∂₀U = 0`, so
-`U + V = D̄H` is monogenic; it rests on `Scalar/LaplacianSurjective.lean`, the Laplacian being onto
+`U + V = D̄H` is monogenic; it rests on `ClassicalAnalysis/PolynomialFischer/LaplacianSurjective.lean`, the Laplacian being onto
 on real polynomials in `n ≥ 1` variables.  `CK/RieszSystem.lean` proves Riesz's observation that a
 paravector-valued `f₀ + ∑ eⱼfⱼ` is monogenic exactly when `(f₀, −f₁, …, −fₙ)` solves the Riesz
 system `div = 0`, `curl = 0` [Del07, (1.4)], and that `D̄` is a linear isomorphism from the solid

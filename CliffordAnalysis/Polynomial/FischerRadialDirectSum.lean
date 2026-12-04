@@ -17,7 +17,7 @@ finding `W21` records that their independence and spanning were left in the line
 spelling of `harmonicFischerAssemblyEquiv`.  This file restates them in mathlib's: the family
 is `iSupIndep`, its supremum is the degree-`d` homogeneous piece, and the two together are
 `DirectSum.IsInternal` inside that piece — the same packaging that
-`Polynomial/FischerDirectSum.lean` gives the monogenic grading and `Scalar/FischerDirectSum.lean`
+`Polynomial/FischerDirectSum.lean` gives the monogenic grading and `ClassicalAnalysis/PolynomialFischer/FischerDirectSum.lean`
 the scalar one.
 
 Both facts are read off the assembly map: independence from its injectivity

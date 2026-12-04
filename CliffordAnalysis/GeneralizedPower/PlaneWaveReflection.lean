@@ -48,6 +48,8 @@ noncomputable section
 
 open Complex Set MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## The reflection `ω ↦ −ω` -/

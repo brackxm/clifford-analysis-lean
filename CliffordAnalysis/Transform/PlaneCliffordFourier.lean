@@ -1524,13 +1524,6 @@ theorem hasSum_planeGamma_planeWave {s ε : ℝ} (hs : s = 1 ∨ s = -1) (x y : 
 
 /-! ## `P^±` as elements of `ℂ₂`: Lemma 4.1 -/
 
-theorem cliffordCoordMul_cliffordC_one_right (x : ℂ₂) : cliffordCoordMul x (cliffordC 2 1) = x := by
-  rw [cliffordCoordMul_cliffordC_right]
-  have h1 : cliffordMulRightC (1 : EuclideanCliffordAlgebra 2) = ContinuousLinearMap.id ℂ _ := by
-    refine ContinuousLinearMap.coe_injective (cliffordCoordVec_linearMap_ext fun a => ?_)
-    simp [cliffordMulRightC_cliffordC]
-  rw [h1]; rfl
-
 /-- **[BDeSS06, Lemma 4.1 (i)]**: `P^+ + P^− = 1`, `(P^±)² = P^±`, `P^+P^− = P^−P^+ = 0`; and
 `P^±` are self-adjoint, `(P^±)† = P^±`. -/
 theorem idem_relations :

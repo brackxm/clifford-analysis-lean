@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.DiracEigenBergman
+public import CliffordAnalysis.FunctionTheory.PolymonogenicBergmanGauss
 
 /-!
 # [BSVA]: Reproducing Bergman kernels in Clifford analysis
@@ -35,10 +35,34 @@ Where the formal statement departs from the paper:
   `(f, g) = ∫ e^{−r²/2} \overline{f} g` (`diracEigenGaussInner`), the kernel as in Theorem 1.3;
 * Theorem 3.1 is stated as the bound `|f(x)| ≤ C(x) ‖f‖` that its proof verifies, and from which it
   concludes, with `m ≥ 2` and `f ∈ C^p(ℝ^m)`;
-* not stated: the Bergman kernel of the unit ball for monogenic functions (§1, p. 2), Theorems 1.4,
-  2.2 and 3.2 (the kernels as series of Bessel functions, confluent hypergeometric functions and
-  generalized Hermite polynomials, not legible in the OCR of the typescript), and the plane case of
-  p. 16; nothing of [BSVA] is left in `Open/`.
+* in Theorems 1.4 and 2.2, `λ > 0` (for the paper's Bessel functions of positive arguments) and
+  `m = n + 1 ≥ 3` (for the Gegenbauer form of the kernels of `M_k`; the kernels exist and reproduce
+  for every real `λ` and `m ≥ 2`, `FunctionTheory/DiracEigenBergmanBall.lean`,
+  `FunctionTheory/DiracEigenBergmanGauss.lean`); the kernel is a function `B(ρ, ω′, x)` of the point
+  `ρω′` and of `x`, its values at `x = rω` the sums of the printed series, `B(ρ, ω′, ·)` in the
+  module, and `f(ρω′) = (B(ρ, ω′, ·), f)`; in Theorem 1.4, `0 < ρ, r < 1`; `A_{m−1} = σ(S^{m−1})`,
+  `C_{−1} = 0`, and the bars over the real `J_ν(λρ)` are dropped;
+* the notice after Theorem 1.4, the limit `λ → 0` "formally", is stated as a limit in the
+  coordinates of `ℝ_m`, for `0 ≤ ρ < 1`, `0 ≤ r ≤ 1`;
+* in Theorem 2.2 the paper's hypothesis `|λ| < √2/2`, the radius of convergence of the series
+  `₃F₃(…; −2λ²)` through which it evaluates the normalizing integral, is not needed: the integral
+  is Kummer's form for every `λ` (`ClassicalAnalysis/SpecialFunctions/BesselGaussianSquare.lean`);
+  `Φ(a; c; z)` is `kummerM a c z`;
+* in Theorem 3.2 the module `ML_p2(ℝ^m, e^{−r²/2})` is read as in Theorem 3.1 (`f` of class `C^p`,
+  `∂ₓ^p f = 0`, `∫ e^{−|x|²/2} |f|² < ∞`, `(f, g) = diracEigenGaussInner f g`), `m = n + 1 ≥ 3`,
+  `H_{ℓ,m,k}` is `cliffordHermiteRadial (n + 1) k ℓ` (`H_{ℓ,m,k} P_k = e^{|x|²/2} (−∂)^ℓ
+  (e^{−|x|²/2} P_k)`), `ℓ = 2j` and `ℓ = 2j + 1` in the two sums, `A_{m−1} = σ(S^{m−1})`,
+  `C_{−1} = 0`, the bar `cliffordConj`; the kernel is a function `K(ρ, ω′, x)`, its values at
+  `x = rω` the sums of the printed series.  The paper starts from Sommen's decomposition of a
+  square-integrable polymonogenic function into `H_{ℓ,m,k} P_{k,ℓ}`, `ℓ < p`, which it cites from its
+  [8] (F. Sommen, 1988); the library proves what is used of it
+  (`FunctionTheory/PolymonogenicBergmanGauss.lean`): by Almansi's decomposition and the expansion
+  of monogenic functions in `ℝ^m`, `f = ∑_k F_k` with `F_k = ∑_{ℓ<p} xˡ M_{ℓ,k}`, and on every sphere
+  the degree-`k` projections of `f` are those of `F_k`;
+* not stated: the Bergman kernel of the unit ball for monogenic functions (§1, p. 2), which is
+  the notice after Theorem 1.4 at `λ = 0`, the special cases `p = 1` and `m = 2` after Theorem 3.2,
+  and the intermediate normalizations of the proofs (the constant `c_{k,2n+1}` of p. 15 has
+  `2^{2n+m/2+k+1}`, where the kernel it leads to on p. 16, stated here, has `2^{2n+m/2+k}`).
 
 Each declaration's docstring gives the page. This file is [BSVA]'s reference key: `references.md`
 points here and records how the paper was read.
@@ -48,9 +72,15 @@ points here and records how the paper was read.
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.BSVA
 
+open Filter Topology
+
 variable {n : ℕ}
+
+local notation "𝔈" => euclideanCliffordCoordinateEquiv
 
 /-- **[BSVA, Theorem 1.1], p. 4**: let `t ∈ Ω` be fixed; then there exists a constant `C_t(λ) > 0`
 such that `|f(t)| ≤ C_t(λ) ‖f‖` for all `f ∈ WL₂(Ω)`. -/
@@ -78,6 +108,66 @@ theorem theorem_1_3 (hn : 1 ≤ n) {Ω : Set (EuclideanPoint n)} (hΩ : IsOpen �
         f t = diracEigenInner Ω (fun x => B x t) f :=
   exists_diracEigenKernel hn hΩ μ
 
+/-- **[BSVA, Theorem 1.4], pp. 6–8**: the reproducing kernel for the Hilbert module
+`WL₂(B_m(1))` is given by `B_λ(ρω′, rω) = ((rρ)^{1−m/2}/A_{m−1}) ∑_k [J_{k+m/2−1}(λr) −
+ω J_{k+m/2}(λr)] [C_k^{m/2}(t) + ω ω′ C_{k−1}^{m/2}(t)] [J_{k+m/2−1}(λρ) + ω′ J_{k+m/2}(λρ)] /
+(J_{k+m/2−1}(λ)² + J_{k+m/2}(λ)² − ((2k + m − 1)/λ) J_{k+m/2−1}(λ) J_{k+m/2}(λ))`,
+`t = ⟨ω, ω′⟩`; here `m = n + 1`. -/
+theorem theorem_1_4 (hn : 2 ≤ n) {μ : ℝ} (hμ : 0 < μ) :
+    ∃ B : ℝ → unitSphere (n + 1) → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+      (∀ ρ ∈ Set.Ioo (0 : ℝ) 1, ∀ r ∈ Set.Ioo (0 : ℝ) 1, ∀ w ω : unitSphere (n + 1),
+        HasSum (fun k => 𝔈 (n + 1) (((r * ρ) ^ ((1 - (n : ℝ)) / 2) /
+          ((sphereMeasure (n + 1)).real Set.univ *
+            (besselJ (besselOrder n k) μ ^ 2 + besselJ (besselOrder n k + 1) μ ^ 2 -
+              (2 * k + n) / μ * besselJ (besselOrder n k) μ *
+                besselJ (besselOrder n k + 1) μ))) •
+          ((besselJ (besselOrder n k) (μ * r) • (1 : EuclideanCliffordAlgebra (n + 1)) -
+              besselJ (besselOrder n k + 1) (μ * r) •
+                CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                  (euclideanSpaceEquiv (n + 1) ω)) *
+            ((gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1) k).eval
+                (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w) •
+                (1 : EuclideanCliffordAlgebra (n + 1)) +
+              (if k = 0 then 0 else (gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1)
+                (k - 1)).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w)) •
+                (CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                  (euclideanSpaceEquiv (n + 1) ω) *
+                  CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                    (euclideanSpaceEquiv (n + 1) w))) *
+            (besselJ (besselOrder n k) (μ * ρ) • (1 : EuclideanCliffordAlgebra (n + 1)) +
+              besselJ (besselOrder n k + 1) (μ * ρ) •
+                CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                  (euclideanSpaceEquiv (n + 1) w)))))
+          (𝔈 (n + 1) (B ρ w (r • euclideanSpaceEquiv (n + 1) ω)))) ∧
+      (∀ ρ ∈ Set.Ioo (0 : ℝ) 1, ∀ w : unitSphere (n + 1),
+        IsDiracEigenL2 μ {x | euclideanNormSq x < 1} (B ρ w)) ∧
+      ∀ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+        IsDiracEigenL2 μ {x | euclideanNormSq x < 1} f → ∀ ρ ∈ Set.Ioo (0 : ℝ) 1,
+          ∀ w : unitSphere (n + 1), f (ρ • euclideanSpaceEquiv (n + 1) w) =
+            diracEigenInner {x | euclideanNormSq x < 1} (B ρ w) f :=
+  exists_diracEigenBergmanKernel_besselJ hn hμ
+
+/-- **[BSVA, notice after Theorem 1.4], p. 8**: taking the limit `λ → 0` one recovers the Bergman
+kernel of the monogenic functions in `B_m(1)`,
+`lim_{λ→0} B_λ(ρω′, rω) = (1/A_{m−1}) ∑_k (2k + m)(ρr)^k [C_k^{m/2}(t) + ω ω′ C_{k−1}^{m/2}(t)]`;
+here `m = n + 1`. -/
+theorem notice_1_4 (hn : 2 ≤ n) {ρ r : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hr0 : 0 ≤ r)
+    (hr1 : r ≤ 1) (w ω : unitSphere (n + 1)) :
+    Tendsto (fun μ => 𝔈 (n + 1)
+        (diracEigenBergmanKernel μ ρ w (r • euclideanSpaceEquiv (n + 1) ω)))
+      (𝓝 0) (𝓝 (∑' k : ℕ, 𝔈 (n + 1) (((2 * (k : ℝ) + (n + 1)) * (ρ * r) ^ k *
+        ((sphereMeasure (n + 1)).real Set.univ)⁻¹) •
+          ((gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1) k).eval
+              (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w) •
+              (1 : EuclideanCliffordAlgebra (n + 1)) +
+            (if k = 0 then 0 else (gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1)
+              (k - 1)).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w)) •
+              (CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                (euclideanSpaceEquiv (n + 1) ω) *
+                CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                  (euclideanSpaceEquiv (n + 1) w)))))) :=
+  tendsto_diracEigenBergmanKernel_zero hn hρ0 hρ1 hr0 hr1 w ω
+
 /-- **[BSVA, Theorem 2.1], p. 9**: `WL₂(ℝ^m, e^{−r²/2})` is a Hilbert module with reproducing
 kernel. -/
 theorem theorem_2_1 (hn : 1 ≤ n) (μ : ℝ) :
@@ -86,6 +176,49 @@ theorem theorem_2_1 (hn : 1 ≤ n) (μ : ℝ) :
       ∀ f : EuclideanPoint n → EuclideanCliffordAlgebra n, IsDiracEigenGaussL2 μ f → ∀ t,
         f t = diracEigenGaussInner (fun x => B x t) f :=
   exists_diracEigenGaussKernel hn μ
+
+/-- **[BSVA, Theorem 2.2], pp. 9–12**: the reproducing kernel for `WL₂(ℝ^m, e^{−r²/2})` is given
+by `K^λ(ρω′, rω) = ((rρ)^{1−m/2}/A_{m−1}) ∑_k [J_{k+m/2−1}(λr) − ω J_{k+m/2}(λr)]
+[C_k^{m/2}(t) + ω ω′ C_{k−1}^{m/2}(t)] [J_{k+m/2−1}(λρ) + ω′ J_{k+m/2}(λρ)] /
+(λ^{2k+m−2}/(2^{k+m/2−1} Γ(k + m/2)) Φ(k + (m−1)/2; 2k + m − 1; −2λ²) +
+λ^{2k+m}/(2^{k+m/2} Γ(k + m/2 + 1)) Φ(k + (m+1)/2; 2k + m + 1; −2λ²))`, `t = ⟨ω, ω′⟩`; here
+`m = n + 1`. -/
+theorem theorem_2_2 (hn : 2 ≤ n) {μ : ℝ} (hμ : 0 < μ) :
+    ∃ K : ℝ → unitSphere (n + 1) → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+      (∀ ρ : ℝ, 0 < ρ → ∀ r : ℝ, 0 < r → ∀ w ω : unitSphere (n + 1),
+        HasSum (fun k => 𝔈 (n + 1) (((r * ρ) ^ ((1 - (n : ℝ)) / 2) /
+          ((sphereMeasure (n + 1)).real Set.univ *
+            (μ ^ (2 * k + (n + 1) - 2) / (2 ^ ((k : ℝ) + ((n + 1 : ℕ) : ℝ) / 2 - 1) *
+                Real.Gamma ((k : ℝ) + ((n + 1 : ℕ) : ℝ) / 2)) *
+              kummerM ((k : ℝ) + (((n + 1 : ℕ) : ℝ) - 1) / 2) (2 * k + ((n + 1 : ℕ) : ℝ) - 1)
+                (-2 * μ ^ 2) +
+            μ ^ (2 * k + (n + 1)) / (2 ^ ((k : ℝ) + ((n + 1 : ℕ) : ℝ) / 2) *
+                Real.Gamma ((k : ℝ) + ((n + 1 : ℕ) : ℝ) / 2 + 1)) *
+              kummerM ((k : ℝ) + (((n + 1 : ℕ) : ℝ) + 1) / 2) (2 * k + ((n + 1 : ℕ) : ℝ) + 1)
+                (-2 * μ ^ 2)))) •
+          ((besselJ (besselOrder n k) (μ * r) • (1 : EuclideanCliffordAlgebra (n + 1)) -
+              besselJ (besselOrder n k + 1) (μ * r) •
+                CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                  (euclideanSpaceEquiv (n + 1) ω)) *
+            ((gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1) k).eval
+                (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w) •
+                (1 : EuclideanCliffordAlgebra (n + 1)) +
+              (if k = 0 then 0 else (gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1)
+                (k - 1)).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w)) •
+                (CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                  (euclideanSpaceEquiv (n + 1) ω) *
+                  CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                    (euclideanSpaceEquiv (n + 1) w))) *
+            (besselJ (besselOrder n k) (μ * ρ) • (1 : EuclideanCliffordAlgebra (n + 1)) +
+              besselJ (besselOrder n k + 1) (μ * ρ) •
+                CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                  (euclideanSpaceEquiv (n + 1) w)))))
+          (𝔈 (n + 1) (K ρ w (r • euclideanSpaceEquiv (n + 1) ω)))) ∧
+      (∀ ρ : ℝ, 0 < ρ → ∀ w : unitSphere (n + 1), IsDiracEigenGaussL2 μ (K ρ w)) ∧
+      ∀ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1), IsDiracEigenGaussL2 μ f →
+        ∀ ρ : ℝ, 0 < ρ → ∀ w : unitSphere (n + 1),
+          f (ρ • euclideanSpaceEquiv (n + 1) w) = diracEigenGaussInner (K ρ w) f :=
+  exists_diracEigenGaussKernel_besselJ hn hμ
 
 /-- **[BSVA, Theorem 3.1], p. 13**, the bound its proof verifies: for every `x ∈ ℝ^m` there is a
 constant `C(x) > 0` with `|f(x)| ≤ C(x) ‖f‖` for every `f` polymonogenic of order `p` in `ℝ^m`
@@ -98,5 +231,58 @@ theorem theorem_3_1 (hn : 2 ≤ n) {p : ℕ} (x : EuclideanPoint n) :
         ‖CliffordSelf.ofCl (f y)‖ ^ 2) →
         ‖CliffordSelf.ofCl (f x)‖ ≤ C * diracEigenGaussNorm f :=
   norm_le_diracEigenGaussNorm_of_polymonogenic hn x
+
+/-- **[BSVA, Theorem 3.2], pp. 13–16**: the reproducing kernel for `ML_p2(ℝ^m, e^{−r²/2})` is
+given by `K_p(ρω′, rω) = (1/A_{m−1}) ∑_k (rρ)^k [∑_{ℓ<p, ℓ=2n} H_{2n,m,k}(rω)
+(C_k^{m/2}(t) + ω ω′ C_{k−1}^{m/2}(t)) \overline{H_{2n,m,k}(ρω′)} / (2^{2n+m/2+k−1} n! Γ(m/2 + k + n))
++ ∑_{ℓ<p, ℓ=2n+1} H_{2n+1,m,k}(rω) (C_k^{m/2}(t) + ω ω′ C_{k−1}^{m/2}(t))
+\overline{H_{2n+1,m,k}(ρω′)} / (2^{2n+m/2+k} n! Γ(m/2 + k + n + 1))]`, `t = ⟨ω, ω′⟩`; here
+`m = n + 1` and `ℓ = 2j`, `ℓ = 2j + 1`. -/
+theorem theorem_3_2 (hn : 2 ≤ n) {p : ℕ} :
+    ∃ K : ℝ → unitSphere (n + 1) → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+      (∀ ρ : ℝ, 0 < ρ → ∀ r : ℝ, 0 < r → ∀ w ω : unitSphere (n + 1),
+        HasSum (fun k : ℕ => 𝔈 (n + 1) (((sphereMeasure (n + 1)).real Set.univ)⁻¹ • ((r * ρ) ^ k •
+          ((∑ l ∈ (Finset.range p).filter Even,
+              ((2 : ℝ) ^ ((l : ℝ) + ((n + 1 : ℕ) : ℝ) / 2 + k - 1) * ((l / 2).factorial : ℝ) *
+                Real.Gamma (((n + 1 : ℕ) : ℝ) / 2 + k + ((l / 2 : ℕ) : ℝ)))⁻¹ •
+              (cliffordHermiteRadial (n + 1) k l (r • euclideanSpaceEquiv (n + 1) ω) *
+                ((gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1) k).eval
+                    (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w) •
+                    (1 : EuclideanCliffordAlgebra (n + 1)) +
+                  (if k = 0 then 0 else (gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1)
+                    (k - 1)).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w)) •
+                    (CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                      (euclideanSpaceEquiv (n + 1) ω) *
+                      CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                        (euclideanSpaceEquiv (n + 1) w))) *
+                cliffordConj (cliffordHermiteRadial (n + 1) k l
+                  (ρ • euclideanSpaceEquiv (n + 1) w))) +
+            ∑ l ∈ (Finset.range p).filter Odd,
+              ((2 : ℝ) ^ ((l : ℝ) - 1 + ((n + 1 : ℕ) : ℝ) / 2 + k) * ((l / 2).factorial : ℝ) *
+                Real.Gamma (((n + 1 : ℕ) : ℝ) / 2 + k + ((l / 2 : ℕ) : ℝ) + 1))⁻¹ •
+              (cliffordHermiteRadial (n + 1) k l (r • euclideanSpaceEquiv (n + 1) ω) *
+                ((gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1) k).eval
+                    (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w) •
+                    (1 : EuclideanCliffordAlgebra (n + 1)) +
+                  (if k = 0 then 0 else (gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1)
+                    (k - 1)).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w)) •
+                    (CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                      (euclideanSpaceEquiv (n + 1) ω) *
+                      CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                        (euclideanSpaceEquiv (n + 1) w))) *
+                cliffordConj (cliffordHermiteRadial (n + 1) k l
+                  (ρ • euclideanSpaceEquiv (n + 1) w))))))))
+          (𝔈 (n + 1) (K ρ w (r • euclideanSpaceEquiv (n + 1) ω)))) ∧
+      (∀ ρ : ℝ, 0 < ρ → ∀ w : unitSphere (n + 1),
+        ContDiff ℝ p (fun y => 𝔈 (n + 1) (K ρ w y)) ∧ (∀ y, smoothDirac^[p] (K ρ w) y = 0) ∧
+          MeasureTheory.Integrable (fun y => Real.exp (-(euclideanNormSq y / 2)) *
+            ‖CliffordSelf.ofCl (K ρ w y)‖ ^ 2)) ∧
+      ∀ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+        ContDiff ℝ p (fun y => 𝔈 (n + 1) (f y)) → (∀ y, smoothDirac^[p] f y = 0) →
+        MeasureTheory.Integrable (fun y => Real.exp (-(euclideanNormSq y / 2)) *
+          ‖CliffordSelf.ofCl (f y)‖ ^ 2) →
+        ∀ ρ : ℝ, 0 < ρ → ∀ w : unitSphere (n + 1),
+          f (ρ • euclideanSpaceEquiv (n + 1) w) = diracEigenGaussInner (K ρ w) f :=
+  exists_polyGaussKernel_printed hn p
 
 end CliffordAnalysis.BSVA

@@ -42,6 +42,8 @@ noncomputable section
 open MeasureTheory Set
 open scoped RealInnerProductSpace
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {N : ℕ} {m : Fin N → ℕ}

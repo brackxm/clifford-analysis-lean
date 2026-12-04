@@ -6,14 +6,14 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Spherical.Polar
 public import CliffordAnalysis.Smooth.HermiteOrthogonality
 public import CliffordAnalysis.Polynomial.FischerScalarPart
+public import CliffordAnalysis.Spherical.Restriction
 
 /-!
 # Clifford-valued integration and the `L²` pairing on `S^{n−1}`
 
-`Spherical/Polar.lean` supplies the surface measure `σ = sphereMeasure n` of the unit sphere and
+`ClassicalAnalysis/Sphere/Polar.lean` supplies the surface measure `σ = sphereMeasure n` of the unit sphere and
 the factorization of Gaussian integrals of homogeneous functions over `ℝⁿ`; everything there is
 for functions with values in a real normed space.  `Cl_{0,n}` carries no norm in this library,
 so this file integrates Clifford-valued functions on the sphere the way
@@ -33,10 +33,9 @@ Gaussian inner product `gaussianInner` on `ℝⁿ`, and the bridge between the t
   (`sphereIntegral_add`, `sphereIntegral_smul`, …), constants (`sphereIntegral_const`),
   conjugation (`cliffordConj_sphereIntegral`, no hypothesis) and constant Clifford factors on
   either side (`sphereIntegral_mul_left`, `sphereIntegral_mul_right`).
-* `integrable_sphereMeasure_of_continuous` — every continuous function on the compact sphere is
-  `σ`-integrable; `continuous_sphereCoordinates_sphereRestrict` — restrictions of Clifford
-  polynomials are continuous, hence integrable.
-* `sphereMeasure.instIsOpenPosMeasure` — `σ` charges every nonempty open set (full support).
+* `continuous_sphereCoordinates_sphereRestrict` — restrictions of Clifford polynomials are
+  continuous, hence integrable (`integrable_sphereMeasure_of_continuous`,
+  `ClassicalAnalysis/Sphere/Polar.lean`).
 * `sphereInner`, `cliffordConj_sphereInner` — the Clifford-valued pairing and its conjugate
   symmetry `⟨f, g⟩‾ = ⟨g, f⟩`; bilinearity (`sphereInner_add_right`, `sphereInner_smul_right`,
   and the left-hand versions).
@@ -72,6 +71,8 @@ noncomputable section
 open scoped BigOperators
 open MeasureTheory Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -90,17 +91,6 @@ theorem sphereCoordinates_apply (F : unitSphere n → EuclideanCliffordAlgebra n
     (ω : unitSphere n) :
     sphereCoordinates F ω = euclideanCliffordCoordinateEquiv n (F ω) :=
   rfl
-
-/-- **The surface measure has full support**: `σ` charges every nonempty open subset of
-`S^{n−1}`.  Mathlib's `Measure.toSphere` inherits this from Lebesgue measure. -/
-instance sphereMeasure.instIsOpenPosMeasure : (sphereMeasure n).IsOpenPosMeasure := by
-  unfold sphereMeasure; infer_instance
-
-/-- **Continuous functions on the sphere are integrable**: `S^{n−1}` is compact and `σ` is
-finite, so a continuous function is bounded and hence `σ`-integrable. -/
-theorem integrable_sphereMeasure_of_continuous {E : Type*} [NormedAddCommGroup E]
-    {φ : unitSphere n → E} (hφ : Continuous φ) : Integrable φ (sphereMeasure n) :=
-  hφ.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace φ)
 
 /-! ## The Clifford-valued integral over `σ` -/
 
@@ -439,16 +429,6 @@ theorem sphereScalarInner_self_pos {f : unitSphere n → EuclideanCliffordAlgebr
 
 /-! ## The bridge from the Gaussian inner product -/
 
-/-- The radial Gaussian factor `2^{m/2−1} Γ(m/2) = ∫₀^∞ r^{m−1} e^{−r²/2} dr`, which appears
-when a Gaussian integral of a function homogeneous of total degree `m − n` is reduced to the
-sphere. -/
-def gaussianRadialFactor (m : ℕ) : ℝ :=
-  2 ^ ((m : ℝ) / 2 - 1) * Real.Gamma ((m : ℝ) / 2)
-
-/-- The radial factor is positive for `0 < m`. -/
-theorem gaussianRadialFactor_pos {m : ℕ} (hm : 0 < m) : 0 < gaussianRadialFactor m :=
-  mul_pos (Real.rpow_pos_of_pos (by norm_num) _) (Real.Gamma_pos_of_pos (by positivity))
-
 /-- **The Gaussian inner product of homogeneous polynomials is a sphere pairing.**  For `0 < n`
 and Clifford polynomials `P`, `Q` homogeneous of degrees `k`, `l`,
 
@@ -497,6 +477,27 @@ theorem cliffordScalarCoord_hermiteInner_eq_mul_sphereScalarInner (hn : 0 < n) {
     sphereScalarInner_eq_cliffordScalarCoord_sphereInner
       (continuous_sphereCoordinates_sphereRestrict P)
       (continuous_sphereCoordinates_sphereRestrict Q)]
+
+/-- **A normalized constant**: for `0 < n`, the constant `P = σ(S^{n−1})^{−1/2}` is a homogeneous
+monogenic of degree `0` with `∫_{S^{n−1}} P̄ P dσ = 1`, the normalization of [DSS92, III.1.1.4,
+p. 290]. -/
+theorem exists_mem_homogeneousMonogenicSubmodule_zero_sphereInner_self_eq_one (hn : 0 < n) :
+    ∃ P ∈ homogeneousMonogenicSubmodule n 0,
+      sphereInner (sphereRestrict n P) (sphereRestrict n P) = 1 := by
+  have hA := sphereMeasure_real_univ_pos hn
+  set c := (Real.sqrt ((sphereMeasure n).real univ))⁻¹
+  refine ⟨CliffordPolynomial.ofClifford (c • (1 : EuclideanCliffordAlgebra n)),
+    (mem_homogeneousMonogenicSubmodule _).2
+      ⟨CliffordPolynomial.ofClifford_mem_degree_zero _, polynomialDirac_ofClifford _⟩, ?_⟩
+  have hr : sphereRestrict n
+      (CliffordPolynomial.ofClifford (c • (1 : EuclideanCliffordAlgebra n))) =
+        fun _ => c • (1 : EuclideanCliffordAlgebra n) := by
+    funext u
+    simp [CliffordPolynomial.ofClifford]
+  have hc : (sphereMeasure n).real univ * (c * c) = 1 := by
+    rw [← mul_inv, Real.mul_self_sqrt hA.le, mul_inv_cancel₀ hA.ne']
+  rw [hr, sphereInner_const, map_smul, cliffordConj_one, smul_mul_smul_comm, one_mul, smul_smul,
+    hc, one_smul]
 
 /-! ## Clifford-valued integrals against a measure, in coordinates -/
 

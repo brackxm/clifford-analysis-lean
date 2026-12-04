@@ -29,6 +29,8 @@ noncomputable section
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- Left multiplication by a Clifford element, regarded as a real-linear map. -/

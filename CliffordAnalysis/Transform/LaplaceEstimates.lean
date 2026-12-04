@@ -70,6 +70,8 @@ open MeasureTheory Filter Topology Set
 open scoped ContDiff Nat
 open InnerProductSpace
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -80,12 +82,6 @@ local notation "𝕖₀" =>
   (EuclideanSpace.single (0 : Fin (n + 1)) (1 : ℝ) : EuclideanSpace ℝ (Fin (n + 1)))
 
 /-! ## Smoothness off the origin -/
-
-@[deprecated (since := "2026-11-18")] alias continuous_euclideanAbs := continuous_euclideanNorm
-
-@[deprecated (since := "2026-11-18")] alias contDiffAt_euclideanAbs := contDiffAt_euclideanNorm
-
-@[deprecated (since := "2026-11-18")] alias contDiffOn_euclideanAbs := contDiffOn_euclideanNorm
 
 /-- `a • w` is smooth for `a` smooth off the origin and `w` smooth and vanishing near it. -/
 theorem contDiff_smul_of_contDiffOn_ne_zero {a : EuclideanPoint n → ℝ}
@@ -163,9 +159,6 @@ theorem le_euclideanNorm_of_mem_tsupport {W : Type*} [Zero W] {w : EuclideanPoin
   by_contra h
   exact hs (hR s (not_le.1 h).le)
 
-@[deprecated (since := "2026-11-18")] alias le_euclideanAbs_of_mem_tsupport :=
-  le_euclideanNorm_of_mem_tsupport
-
 theorem zero_notMem_tsupport_of_le {W : Type*} [Zero W] {w : EuclideanPoint n → W} {R : ℝ}
     (hR0 : 0 < R) (hR : ∀ t, euclideanNorm t ≤ R → w t = 0) :
     (0 : EuclideanPoint n) ∉ tsupport w := fun h => by
@@ -194,9 +187,6 @@ theorem exists_norm_iteratedFDerivWithin_euclideanNorm_le {K : Set (EuclideanPoi
           (Finset.mem_range.2 (Nat.lt_succ_of_le hik))
         linarith
     _ ≤ (1 + ∑ i ∈ Finset.range (k + 1), |C i|) ^ i := le_self_pow₀ (by linarith) (by omega)
-
-@[deprecated (since := "2026-11-18")] alias exists_norm_iteratedFDerivWithin_euclideanAbs_le :=
-  exists_norm_iteratedFDerivWithin_euclideanNorm_le
 
 /-- **The integrals of the derivatives of `e^{−|t| y} w(t)`** are `O((1 + |y|)ᵏ e^{−R y})` on
 `y ≥ −1`, for `w` a test function vanishing in `B̄(0, R)`, `R > 0`. -/
@@ -755,15 +745,10 @@ theorem contDiffOn_ckCoordPartialWord {G : ℝ × EuclideanPoint n → Euclidean
     exact ((contDiffOn_ckCoordPartialWord hU hG A).fderiv_of_isOpen hU (m := ∞) le_rfl).clm_apply
       contDiffOn_const
 
-@[deprecated (since := "2026-11-18")] alias contDiffOn_ckIterDeriv := contDiffOn_ckCoordPartialWord
-
 theorem contDiffAt_ckCoordPartialWord_of_pos {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hG : ContDiffOn ℝ ∞ G {p | 0 < p.1}) (A : List (Option (Fin n)))
     {p : ℝ × EuclideanPoint n} (hp : 0 < p.1) : ContDiffAt ℝ ∞ (ckCoordPartialWord A G) p :=
   (contDiffOn_ckCoordPartialWord isOpen_upperHalf hG A).contDiffAt (isOpen_upperHalf.mem_nhds hp)
-
-@[deprecated (since := "2026-11-18")]
-alias contDiffAt_ckIterDeriv_of_pos := contDiffAt_ckCoordPartialWord_of_pos
 
 theorem contDiff_slice_of_pos {K : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hK : ContDiffOn ℝ ∞ K {p | 0 < p.1}) {y : ℝ} (hy : 0 < y) :
@@ -786,9 +771,6 @@ theorem coordPartialWord_slice_of_pos {G : ℝ × EuclideanPoint n → Euclidean
     rw [(h.hasLineDerivAt (standardBasisVector i)).lineDeriv]
     rfl
 
-@[deprecated (since := "2026-11-18")]
-alias iterLineDeriv_slice_of_pos := coordPartialWord_slice_of_pos
-
 theorem hasDerivAt_ckCoordPartialWord_fst_of_pos
     {G : ℝ × EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hG : ContDiffOn ℝ ∞ G {p | 0 < p.1}) (A : List (Option (Fin n))) {x₀ : ℝ} (hx₀ : 0 < x₀)
@@ -798,9 +780,6 @@ theorem hasDerivAt_ckCoordPartialWord_fst_of_pos
   have hl : HasDerivAt (fun y : ℝ => (y, x)) ((1 : ℝ), (0 : EuclideanPoint n)) x₀ :=
     (hasDerivAt_id x₀).prodMk (hasDerivAt_const x₀ x)
   exact hK.hasFDerivAt.comp_hasDerivAt x₀ hl
-
-@[deprecated (since := "2026-11-18")]
-alias hasDerivAt_ckIterDeriv_fst_of_pos := hasDerivAt_ckCoordPartialWord_fst_of_pos
 
 /-- **Monogenic functions on `x₀ > 0` are harmonic there**, in the coordinates of `ℝ × ℝⁿ`. -/
 theorem ckCoordPartialWord_laplacian_eq_zero_of_pos
@@ -828,9 +807,6 @@ theorem ckCoordPartialWord_laplacian_eq_zero_of_pos
     rfl
   simp only [hpair]
   exact h0
-
-@[deprecated (since := "2026-11-18")]
-alias ckIterDeriv_laplacian_eq_zero_of_pos := ckCoordPartialWord_laplacian_eq_zero_of_pos
 
 /-- From the weights `x^β` to `∏ (1 + xᵢ²)` on a set. -/
 theorem exists_prod_one_add_sq_mul_norm_le_on
@@ -1045,8 +1021,6 @@ theorem eq_zero_of_exp_mul_norm_le {V : Type*} [NormedAddCommGroup V] {v : V} {s
     simpa using (Real.tendsto_exp_atBot.comp h1).const_mul (K * Real.exp (-s))
   exact norm_le_zero_iff.1 (ge_of_tendsto hlim ((eventually_gt_atTop 0).mono hle))
 
-@[deprecated (since := "2026-11-18")] alias euclideanAbs_smul := euclideanNorm_smul
-
 /-- **[BDS82, 31.5, proof, p. 255] on the Fourier side, upper half-space**: let `G` be smooth on
 `x₀ > 0` with `∂₀²G + ∑ⱼ ∂ⱼ²G = 0` there and, for `0 < ε < R` and all multi-indices `β ∈ ℕⁿ`,
 `α ∈ ℕ^{n+1}`, `|x^β ∂^α G(x)| ≤ C e^{(ε − R) x₀}` on `x₀ > 0`, `R > 0`. Then there is a
@@ -1250,9 +1224,6 @@ theorem ckCoordPartialWord_comp_reflectFst {G : ℝ × EuclideanPoint n → Eucl
       Function.comp_apply, reflectFst_ckDir, map_smul, smul_smul]
     congr 1
     cases d <;> simp [pow_succ]
-
-@[deprecated (since := "2026-11-18")]
-alias ckIterDeriv_comp_reflectFst := ckCoordPartialWord_comp_reflectFst
 
 /-- **Lemma [BDS82, 31.5, pp. 255–256] on the Fourier side, `x₀ < 0`**: for `f` left monogenic on
 `x₀ < 0` with `|x^β ∂^α f(x)| ≤ C e^{(ε − R)|x₀|}` there for `0 < ε < R`, `R > 0`, and all

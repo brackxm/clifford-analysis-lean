@@ -65,6 +65,8 @@ open MeasureTheory
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-! ## The projection of `H_k` onto `M_k` -/

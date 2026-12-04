@@ -47,6 +47,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set CliffordAlgebra
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -100,7 +102,7 @@ theorem slotFourier_of_hasDerivAt (j : Fin n)
   have hk' : Continuous fun r : ℝ => x j • 𝔈 (𝔢 j * expFactor (r * x j) j) := by
     have h : (fun r : ℝ => x j • 𝔈 (𝔢 j * expFactor (r * x j) j)) =
         fun r => x j • 𝕄 (𝔈 (𝔢 j)) (𝔈 (expFactor (r * x j) j)) := by
-      funext r; rw [euclideanCliffordCoordinateEquiv_mul]
+      funext r; rw [CliffordAnalysis.coords_mul]
     rw [h]; exact (continuous_const (y := x j)).smul ((𝕄 (𝔈 (𝔢 j))).continuous.comp hk)
   have hb : ∀ r, ‖𝔈 (expFactor (r * x j) j)‖ ≤ cliffordExpFactorBound n := fun r =>
     norm_expFactor_le _ _
@@ -403,7 +405,7 @@ theorem continuous_invKernel (t : EuclideanPoint n) :
       h1.comp (continuous_pi fun i => continuous_apply _)
     have h := ((𝕄).continuous.comp h2).clm_apply h3
     refine h.congr fun x => ?_
-    simp only [Function.comp_apply, invKernel_succ, euclideanCliffordCoordinateEquiv_mul]
+    simp only [Function.comp_apply, invKernel_succ, CliffordAnalysis.coords_mul]
 
 theorem norm_invKernel_le (t : EuclideanPoint n) :
     ∀ (k : ℕ) (hk : k ≤ n) (x : Fin k → ℝ),

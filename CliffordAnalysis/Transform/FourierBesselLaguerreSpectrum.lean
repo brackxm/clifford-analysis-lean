@@ -8,7 +8,6 @@ module
 public import CliffordAnalysis.Transform.FourierBesselKernelCalculus
 public import CliffordAnalysis.Transform.CylindricalFourierHermite
 public import ClassicalAnalysis.SpecialFunctions.BesselGegenbauerIntegral
-public import ClassicalAnalysis.SpecialFunctions.HankelLaguerre
 
 /-!
 # The Fourier–Bessel spectrum through the Funk–Hecke theorem

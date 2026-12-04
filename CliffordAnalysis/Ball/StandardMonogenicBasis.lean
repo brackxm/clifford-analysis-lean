@@ -8,7 +8,8 @@ module
 public import CliffordAnalysis.Ball.HarmonicOrthonormalBasis
 public import CliffordAnalysis.Spherical.LaplaceBeltrami
 public import CliffordAnalysis.Spherical.Moments
-public import CliffordAnalysis.Spherical.Zonal
+public import ClassicalAnalysis.SphericalHarmonics.Zonal
+public import CliffordAnalysis.Spherical.HilbertSum
 
 /-!
 # The standard spherical harmonics of `S²` and a basis of the paravector-valued monogenics
@@ -56,14 +57,18 @@ noncomputable section
 
 open MvPolynomial MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-- Real polynomials on `ℝ³`. -/
 local notation "ℝ[X₀₁₂]" => MvPolynomial (Fin 3) ℝ
 
 /-! ### The powers of `x₁ + i x₂` -/
 
-/-- `(Re, Im) (x₁ + i x₂)^m` as real polynomials on `ℝ³`: `Scalar/PlaneHarmonic.lean`'s
+/-- `(Re, Im) (x₁ + i x₂)^m` as real polynomials on `ℝ³`: `ClassicalAnalysis/PolynomialFischer/PlaneHarmonic.lean`'s
 `planePow` in the variables `x₁, x₂` of `ℝ³`. -/
 def spatialPlanePair : ℕ → ℝ[X₀₁₂] × ℝ[X₀₁₂]
   | 0 => (1, 0)
@@ -161,10 +166,6 @@ theorem scalarGradientPairing_axialRadiusSq_of_isHomogeneous {m : ℕ} {u : ℝ[
   rw [nsmul_eq_mul] at he
   linear_combination 2 * he
 
-@[deprecated (since := "2026-11-18")]
-alias scalarGradientPairing_axialRadiusSquared_of_isHomogeneous :=
-  scalarGradientPairing_axialRadiusSq_of_isHomogeneous
-
 /-- **The Laplacian of `x₀ᵃ Wᵇ u`**, `u` harmonic, homogeneous of degree `m`, free of `x₀`:
 `u (a(a − 1) x₀ᵃ⁻² Wᵇ + 4b(b + m) x₀ᵃ Wᵇ⁻¹)`. -/
 theorem scalarLaplacian_X_pow_mul_axialRadiusSq_pow_mul {m : ℕ} {u : ℝ[X₀₁₂]}
@@ -182,10 +183,6 @@ theorem scalarLaplacian_X_pow_mul_axialRadiusSq_pow_mul {m : ℕ} {u : ℝ[X₀�
   rw [hX0]
   push_cast
   ring
-
-@[deprecated (since := "2026-11-18")]
-alias scalarLaplacian_X_pow_mul_axialRadiusSquared_pow_mul :=
-  scalarLaplacian_X_pow_mul_axialRadiusSq_pow_mul
 
 /-! ### The associated Legendre factor -/
 
@@ -276,10 +273,6 @@ theorem scalarLinearSubst_axisRotation_axialRadiusSq (α : ℝ) :
       axialRadiusSq 0 := by
   rw [axialRadiusSq, map_sub, scalarLinearSubst_scalarRadiusSq, map_pow,
     (scalarLinearSubst_axisRotation_X α).1]
-
-@[deprecated (since := "2026-11-18")]
-alias scalarLinearSubst_axisRotation_axialRadiusSquared :=
-  scalarLinearSubst_axisRotation_axialRadiusSq
 
 /-- **The rotation turns `(x₁ + i x₂)^m` by `mα`**. -/
 theorem scalarLinearSubst_axisRotation_spatialPlane (α : ℝ) (m : ℕ) :
@@ -425,9 +418,6 @@ theorem spherePolyPairing_rotating {m m' : ℕ} {f g f' g' : ℝ[X₀₁₂]}
 theorem axialRadiusSq_zero_three :
     axialRadiusSq (0 : Fin 3) = X 1 ^ 2 + X 2 ^ 2 := by
   rw [axialRadiusSq, scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, Fin.sum_univ_three]; ring
-
-@[deprecated (since := "2026-11-18")]
-alias axialRadiusSquared_zero_three := axialRadiusSq_zero_three
 
 theorem axialCoeff_eq_zero {L m k : ℕ} (hk : L < 2 * k) : axialCoeff L m k = 0 := by
   induction k with

@@ -33,6 +33,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set CliffordAlgebra
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -158,8 +160,6 @@ def coordPartialWord (A : List (Fin n)) (g : EuclideanPoint n → EuclideanCliff
     EuclideanPoint n → EuclideanCliffordCoordinates n :=
   A.foldr (fun i h => fun x => lineDeriv ℝ h x (standardBasisVector i)) g
 
-@[deprecated (since := "2026-11-18")] alias iterLineDeriv := coordPartialWord
-
 theorem coordReflect_coordReflect (s t : Finset (Fin n)) (x : EuclideanPoint n) :
     coordReflect s (coordReflect t x) = coordReflect (symmDiff s t) x := by
   funext j
@@ -253,9 +253,6 @@ theorem exists_coordPartialWord_boundaryFourier_eq (A : List (Fin n)) :
       show lineDeriv ℝ (coordPartialWord A (boundaryFourier u)) x (standardBasisVector i) = _
       rw [hfun, h3.lineDeriv, ← cliffordMulCoord_assoc, coordReflect_coordReflect]
 
-@[deprecated (since := "2026-11-18")]
-alias exists_iterLineDeriv_boundaryFourier_eq := exists_coordPartialWord_boundaryFourier_eq
-
 /-- **`Fφ` restricted to `ℝⁿ` is rapidly decreasing with all its derivatives** [BDS82, 30.8,
 p. 247]: for `φ` smooth with compact support, `|x^β ∂^α Fφ(x)|` is bounded for all
 multi-indices, given as lists of coordinates. -/
@@ -278,9 +275,5 @@ theorem exists_prod_abs_mul_norm_coordPartialWord_boundaryFourier_le (A L : List
         mul_le_mul_of_nonneg_left ((𝕄 c).le_opNorm _) hP
     _ = ‖𝕄 c‖ * ((L.map fun j => |y j|).prod * ‖boundaryFourier v y‖) := by ring
     _ ≤ ‖𝕄 c‖ * C := mul_le_mul_of_nonneg_left (hC y) (norm_nonneg _)
-
-@[deprecated (since := "2026-11-18")]
-alias exists_prod_abs_mul_norm_iterLineDeriv_boundaryFourier_le :=
-  exists_prod_abs_mul_norm_coordPartialWord_boundaryFourier_le
 
 end CliffordAnalysis

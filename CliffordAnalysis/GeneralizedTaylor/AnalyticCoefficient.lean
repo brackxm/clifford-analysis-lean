@@ -61,6 +61,8 @@ noncomputable section
 open Filter Topology Metric Finset
 open scoped ENNReal NNReal
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 section MultiIndex

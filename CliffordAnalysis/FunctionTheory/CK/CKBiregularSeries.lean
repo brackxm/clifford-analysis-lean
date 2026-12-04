@@ -47,6 +47,8 @@ noncomputable section
 open Set Filter Topology MeasureTheory
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -58,25 +60,6 @@ local notation "ιₙ" => CliffordAlgebra.ι (euclideanQuadraticForm n)
 
 /-- The space `W = Cl_{0,n} × Cl_{0,n}`, in coordinates. -/
 abbrev BiCoord (n : ℕ) := EuclideanCliffordCoordinates n × EuclideanCliffordCoordinates n
-
-/-- `a ↦ (x ↦ a x)` in coordinates. -/
-@[deprecated "use `fun a => (cliffordCoordMulLeft a).toLinearMap`" (since := "2026-11-18")]
-def leftCoordLin (n : ℕ) :
-    EuclideanCliffordAlgebra n →ₗ[ℝ] Module.End ℝ (EuclideanCliffordCoordinates n) where
-  toFun a := (cliffordCoordMulLeft a).toLinearMap
-  map_add' a b := by ext v; simp [cliffordCoordMulLeft_eq, add_mul]
-  map_smul' c a := by ext v; simp [cliffordCoordMulLeft_eq]
-
-/-- `a ↦ (x ↦ x a)` in coordinates. -/
-@[deprecated "use `fun a => (cliffordCoordMulRight a).toLinearMap`" (since := "2026-11-18")]
-def rightCoordLin (n : ℕ) :
-    EuclideanCliffordAlgebra n →ₗ[ℝ] Module.End ℝ (EuclideanCliffordCoordinates n) where
-  toFun a := (cliffordCoordMulRight a).toLinearMap
-  map_add' a b := by ext v; simp [cliffordCoordMulRight_eq, mul_add]
-  map_smul' c a := by ext v; simp [cliffordCoordMulRight_eq]
-
-@[deprecated (since := "2026-11-18")] alias leftCoordLin_apply := cliffordCoordMulLeft_apply
-@[deprecated (since := "2026-11-18")] alias rightCoordLin_apply := cliffordCoordMulRight_apply
 
 /-- The main involution in coordinates. -/
 def involuteCoord (n : ℕ) : Module.End ℝ (EuclideanCliffordCoordinates n) :=
@@ -273,10 +256,6 @@ theorem actDirac_biRightAction {g h : EuclideanPoint (n + 1) → EuclideanCliffo
   ext <;> simp [Prod.fst_sum, Prod.snd_sum, map_sum]
 
 /-! ## Biregular functions as separately monogenic pairs -/
-
-@[deprecated (since := "2026-11-18")] alias ckPointDirac_const_zero := ckPointDirac_zero
-
-@[deprecated (since := "2026-11-18")] alias ckPointRightDirac_const_zero := ckPointRightDirac_zero
 
 /-- `f ↦ (𝔈 f, 𝔈 0)`, valued in `W = Cl_{0,n} × Cl_{0,n}` in coordinates. -/
 def biSep (f : EuclideanPoint (n + 1) × EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n)

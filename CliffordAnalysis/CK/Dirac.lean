@@ -25,6 +25,8 @@ noncomputable section
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- The spatial Euclidean Dirac operator acting on CK polynomials. -/

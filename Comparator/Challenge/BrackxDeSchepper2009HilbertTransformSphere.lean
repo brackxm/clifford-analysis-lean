@@ -19,6 +19,8 @@ public section
 
 open Filter Topology
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Comparator.BDeS09
 
 variable {m : ℕ}

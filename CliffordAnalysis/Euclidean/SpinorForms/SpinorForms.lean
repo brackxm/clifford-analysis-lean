@@ -42,6 +42,8 @@ See the reference key in `references.md`.
 
 open Finset
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {m : ℕ} {S : Type*} [AddCommGroup S] [Module (EuclideanCliffordAlgebra m) S]

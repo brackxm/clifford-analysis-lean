@@ -181,9 +181,7 @@ theorem sum_appellPochT (c : ℝ) (k : ℕ) :
   push_cast
   field_simp
 
-
 /-! ## The identity behind monogenicity -/
-
 
 theorem sub_mul_sum_appellTerm {R : Type*} [CommRing R] [Algebra ℝ R] (A B : R) (c : ℝ) (k : ℕ)
     (t : ℕ → ℝ) (ht : t (k + 1) = 0)
@@ -544,16 +542,12 @@ def appellPochhammerCoeff (n k j : ℕ) : ℝ :=
     ((ascPochhammer ℝ (k - j)).eval (((n : ℝ) + 1) / 2) *
       (ascPochhammer ℝ j).eval (((n : ℝ) - 1) / 2)) / ((k - j).factorial * j.factorial)
 
-@[deprecated (since := "2026-11-18")] alias ddg23AppellCoeff := appellPochhammerCoeff
-
 theorem appellPochhammerCoeff_eq {k j : ℕ} (hj : j ≤ k) :
     appellPochhammerCoeff n k j = k.factorial / (ascPochhammer ℝ k).eval (n : ℝ) *
       appellPochT (((n : ℝ) - 1) / 2) k j := by
   rw [appellPochhammerCoeff, appellPochT, ite_eq_left hj, appellPochU, appellPochW,
     show ((n : ℝ) - 1) / 2 + 1 = ((n : ℝ) + 1) / 2 by ring]
   field_simp
-
-@[deprecated (since := "2026-11-18")] alias ddg23AppellCoeff_eq := appellPochhammerCoeff_eq
 
 /-- **`∑_j T_j^k(n) = 1`** [DDG23, (4.8) iii), p. 14], `n ≥ 1`: Chu–Vandermonde,
 `∑_j ((n+1)/2)_{k−j} ((n−1)/2)_j/((k−j)! j!) = (n)_k/k!`. -/
@@ -567,14 +561,10 @@ theorem sum_appellPochhammerCoeff (hn : n ≠ 0) (k : ℕ) :
   have : (k.factorial : ℝ) ≠ 0 := by positivity
   field_simp
 
-@[deprecated (since := "2026-11-18")] alias sum_ddg23AppellCoeff := sum_appellPochhammerCoeff
-
 /-- **The Appell polynomial of [DDG23, (4.8)] with the bars exchanged**:
 `∑_j T_j^k(n) xᵏ⁻ʲ x̄ʲ`, `x = x₀ + x`, `x̄ = x₀ − x`. -/
 def appellPochhammerPolynomial (n k : ℕ) : CKPolynomial n :=
   ∑ j ∈ range (k + 1), appellPochhammerCoeff n k j • (ckPosition n ^ (k - j) * ckConjPosition n ^ j)
-
-@[deprecated (since := "2026-11-18")] alias ddg23AppellPolynomial := appellPochhammerPolynomial
 
 theorem appellPochhammerPolynomial_eq_axialModel (k : ℕ) :
     appellPochhammerPolynomial n k = axialModel n ((k.factorial / (ascPochhammer ℝ k).eval (n : ℝ))
@@ -584,9 +574,6 @@ theorem appellPochhammerPolynomial_eq_axialModel (k : ℕ) :
   refine sum_congr rfl fun j hj => ?_
   rw [appellPochhammerCoeff_eq (by have := mem_range.1 hj; omega), smul_smul, map_smul, map_mul,
     map_pow, map_pow, axialModel_modelPosition, axialModel_modelConjPosition]
-
-@[deprecated (since := "2026-11-18")] alias ddg23AppellPolynomial_eq_axialModel :=
-  appellPochhammerPolynomial_eq_axialModel
 
 /-- **The Appell polynomials in Pochhammer form** [DDG23, (4.8), p. 14], `n ≥ 1`:
 `∑_j T_j^k(n) xᵏ⁻ʲ x̄ʲ = Q_k`, the library's Appell polynomial; so it is monogenic, `x₀ᵏ` on the
@@ -611,9 +598,6 @@ theorem appellPochhammerPolynomial_eq (hn : n ≠ 0) (k : ℕ) :
     rw [sum_congr rfl fun j hj => by
       rw [show k - j + j = k by have := mem_range.1 hj; omega], ← sum_mul, ← mul_assoc, h1,
       one_mul]
-
-@[deprecated (since := "2026-11-18")] alias ddg23AppellPolynomial_eq :=
-  appellPochhammerPolynomial_eq
 
 /-! ## The printed form -/
 
@@ -690,9 +674,6 @@ theorem eq_of_ckAxialSum_eq (hn : n ≠ 0) {N : ℕ} {c d : ℕ → ℕ → ℝ}
 def printedAppellPochhammerPolynomial (n k : ℕ) : CKPolynomial n :=
   ∑ j ∈ range (k + 1), appellPochhammerCoeff n k j • (ckConjPosition n ^ (k - j) * ckPosition n ^ j)
 
-@[deprecated (since := "2026-11-18")] alias ddg23PrintedAppellPolynomial :=
-  printedAppellPochhammerPolynomial
-
 /-- **The printed (4.8) is not monogenic for any `k ≥ 1`**, `n ≥ 1`: it is `Q_k(x₀, −x)`, axial and
 `x₀ᵏ` on the axis, so if it were monogenic it would be `Q_k` itself, whose coefficient of
 `x₀ᵏ⁻¹ x` is `k/n ≠ 0`. -/
@@ -731,8 +712,5 @@ theorem ckDirac_printedAppellPochhammerPolynomial_ne_zero (hn : n ≠ 0) {k : �
   have h2 : ((k - 1).factorial : ℝ) * appellDenominator n 1 ≠ 0 :=
     mul_ne_zero (by positivity) (appellDenominator_ne_zero hn 1)
   exact (div_ne_zero (by positivity) h2) h1
-
-@[deprecated (since := "2026-11-18")] alias ckDirac_ddg23PrintedAppellPolynomial_ne_zero :=
-  ckDirac_printedAppellPochhammerPolynomial_ne_zero
 
 end CliffordAnalysis

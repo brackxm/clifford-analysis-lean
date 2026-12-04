@@ -45,6 +45,8 @@ noncomputable section
 
 open Filter Topology Metric MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {a b : ℕ}
@@ -148,10 +150,6 @@ theorem blockProjection_generator_smul (ha : 0 < a) (hb : 0 < b) (k : ℕ) (j : 
   · simp
 
 /-! ## On `L₂(S^{a−1}; Cl_{0,a+b})` -/
-
-@[deprecated (since := "2026-11-18")] alias coordMulLeft := cliffordCoordMulLeft
-@[deprecated (since := "2026-11-18")] alias coordMulLeft_apply := cliffordCoordMulLeft_apply
-@[deprecated (since := "2026-11-18")] alias euclideanMulLeft := cliffordEuclideanMulLeft
 
 /-- Left multiplication by `c`, on `L₂(S^{a−1}; Cl_{0,a+b})`. -/
 def xSphereMulLeft (c : EuclideanCliffordAlgebra (a + b)) : XSphereL2 a b →L[ℝ] XSphereL2 a b :=

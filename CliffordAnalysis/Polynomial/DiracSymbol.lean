@@ -5,11 +5,10 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Euclidean.ComplexStructure
+public import ClassicalAnalysis.Algebra.ComplexStructure
 public import CliffordAnalysis.Polynomial.CliffordHStar
 public import CliffordAnalysis.Polynomial.SpinAction
-public import CliffordAnalysis.Scalar.FischerTheorem
-public import Mathlib.Algebra.MvPolynomial.Funext
+public import ClassicalAnalysis.PolynomialFischer.FischerTheorem
 
 /-!
 # The symbol of the Dirac operator
@@ -26,11 +25,11 @@ invertible for `ξ ≠ 0`.
 * `det_mulLeft_ι` — **`det θ(ξ) = |ξ|^{2ⁿ}`**, `n ≥ 1`, with its sign: for a unit `u` the matrix of
   `θ(u)` in the basis `e_A` is an orthogonal complex structure, `θ(u)² = −1`, `θ(u)ᵀ = θ(ū) = −θ(u)`
   (`leftMulMatrix_cliffordConj`), so of determinant `1` (`det_mulLeft_ι_of_unit`, through
-  `Euclidean/ComplexStructure.lean`).
+  `ClassicalAnalysis/Algebra/ComplexStructure.lean`).
 * `coe_det_diracSymbolMatrix_derivation` — **`det θ(D) = Δ^{2^{n−1}}`**, the source's statement: the
   polynomial matrix `Θ(X) = ∑ᵢ Xᵢ θ(eᵢ)` (`diracSymbolMatrix`) has `det Θ = |X|^{2ⁿ}`
   (`det_diracSymbolMatrix`, both sides agreeing at every real point), and substituting the commuting
-  derivations `∂ᵢ` for the `Xᵢ` (`Scalar/FischerOperator.lean`) turns `|X|²` into `Δ`.
+  derivations `∂ᵢ` for the `Xᵢ` (`ClassicalAnalysis/PolynomialFischer/FischerOperator.lean`) turns `|X|²` into `Δ`.
 
 See the reference key in `references.md`.
 -/
@@ -42,6 +41,8 @@ noncomputable section
 open Matrix
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {n : ℕ}
 

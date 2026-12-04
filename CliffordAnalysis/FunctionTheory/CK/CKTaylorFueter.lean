@@ -37,6 +37,8 @@ noncomputable section
 open Set Filter Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv
@@ -193,8 +195,6 @@ theorem ckPartialWord_const_smul {d : ℕ} (s : Fin d → Fin (n + 1)) (c : ℝ)
     rw [h, ih (Fin.tail s) (contDiff_coords_ckPartial hF _)]
     rfl
 
-@[deprecated (since := "2026-11-18")] alias ckIterPartial_const_smul := ckPartialWord_const_smul
-
 /-- **`∂_s T_d[g] = d! ∂_s g(a)`** for `s` of length `d`, `g` analytic near `a`. -/
 theorem ckPartialWord_ckPointTaylorTerm {g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
     {U : Set (EuclideanPoint (n + 1))} (hg : AnalyticOnNhd ℝ (fun y => 𝔈 n (g y)) U)
@@ -213,9 +213,6 @@ theorem ckPartialWord_ckPointTaylorTerm {g : EuclideanPoint (n + 1) → Euclidea
     rw [ih (analyticOnNhd_coords_ckPartial hg (s 0)) (Fin.tail s), smul_smul, Nat.factorial_succ,
       Nat.cast_mul]
     rfl
-
-@[deprecated (since := "2026-11-18")]
-alias ckIterPartial_ckPointTaylorTerm := ckPartialWord_ckPointTaylorTerm
 
 /-- **Each Taylor term of a left-`(k)`-monogenic function is left-`(min k (p+1))`-monogenic.** -/
 theorem ckPointDirac_iterate_ckPointTaylorTerm_eq_zero {k : ℕ}

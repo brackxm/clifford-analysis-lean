@@ -53,12 +53,13 @@ Where the formal statement departs from the paper:
   `D̃g₁ = f`;
 * the components of an `(l)`-monogenic function, `f ∈ Cˡ(Ω)` with `Dˡf = 0` (p. 299), are stated
   `[(l + 1)/2]`-harmonic, the exponent the paper's reason `D² = −Δ` gives; it prints
-  `Δ^{2[(l+1)/2]} f_A = 0`, which this implies (README errata);
+  `Δ^{2[(l+1)/2]} f_A = 0`, which this implies and *Errata* states as printed;
 * not restated: the REDUCE procedures and their examples; and the basis and the relations of `R_n`
   (p. 299), which are the library's definitions.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
+its failure, each proved by one declaration (`decisions.md` D25), and the printed polyharmonicity
+of §2, true but weaker than its reason, as printed and proved; the README's errors found in the
 sources lists them with the corrected forms.
 
 This file is [BCRS89]'s reference key: `references.md` points here and records how the paper was
@@ -71,7 +72,11 @@ noncomputable section
 
 open MvPolynomial
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.BCRS89
+
+open ClassicalAnalysis
 
 /-! ### §1: harmonic polynomials -/
 
@@ -430,5 +435,27 @@ theorem section5_c_printed {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠
     ¬ ∃ g ∈ pseudoHomogeneous β (0 + 1), (∃ g', g = pseudoPosition β * g') ∧
       LinearMap.lTensor _ (pseudoLaplacian β) g = 1 :=
   not_exists_pseudoLaplacian_eq_one_printed hβ
+
+/-- **[BCRS89, §2], p. 299**, as printed: the components `f_A` of an `(l)`-monogenic function,
+`f ∈ Cˡ(Ω)` with `Dˡf = 0` in `Ω`, "are `2[(l + 1)/2]`-harmonic, i.e. `Δ^{2[(l+1)/2]} f_A = 0` in
+`Ω`".  The printed claim holds: it is weaker than `Δ^{[(l+1)/2]} f_A = 0`, which the printed
+reason `D² = −Δ` gives (`components_polyharmonic`). -/
+theorem section2_polyharmonic_printed {n l : ℕ}
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (EuclideanPoint n)}
+    (hΩ : IsOpen Ω) (hf : CliffordContDiffOn l f Ω) (hD : ∀ y ∈ Ω, (smoothDirac^[l] f) y = 0)
+    (A : Finset (Fin n)) {x : EuclideanPoint n} (hx : x ∈ Ω) :
+    euclideanCliffordCoordinateEquiv n ((smoothLaplacian^[2 * ((l + 1) / 2)] f) x) A = 0 :=
+  euclideanCliffordCoordinateEquiv_smoothLaplacian_iterate_two_mul_eq_zero hΩ hf hD A hx
+
+/-- **[BCRS89, §3, (4)], p. 300**, as printed: "a unique decomposition … in terms of
+`(l)`-monogenic polynomials `f_k = v_k + x^l v_{k−1} + ⋯`, `D^l v_j = 0`", the coefficient of
+`x^{lj}` of degree `k − j` (§4 (c)–(d), p. 301, print the same), fails to exist for `l = 2`,
+`k = 2`, `f_2 = x²`, `n ≥ 1`: the degree-`2` part of the sum is `v_2`, and `D² x² = 2n ≠ 0`. -/
+theorem equation_4_printed {n : ℕ} (hn : 0 < n) :
+    ¬ ∀ (l k : ℕ) (f : CliffordPolynomial n), 0 < l → f ∈ homogeneousCliffordSubmodule n k →
+      ∃ v : ℕ → CliffordPolynomial n,
+        (∀ j, v j ∈ homogeneousCliffordSubmodule n j ∧ polynomialDiracIterate l (v j) = 0) ∧
+          f = ∑ j ∈ Finset.range (k + 1), polynomialPositionPower (l * j) (v (k - j)) :=
+  not_forall_polymonogenic_decomposition_printed hn
 
 end CliffordAnalysis.BCRS89

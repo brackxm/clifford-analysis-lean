@@ -213,6 +213,15 @@ theorem integral_dagger_fourierBessel_mul (hm : 2 ≤ m) (f g : CliffordSchwartz
 def spinSandwich (s : spinGroup (euclideanQuadraticForm m)) : E ≃ₗᵢ[ℝ] E :=
   orthogonalIsometry (spinOrthogonal (star s))
 
+/-- `(st) x (st)‾ = s (t x t̄) s̄` on vectors. -/
+theorem spinSandwich_mul (s t : spinGroup (euclideanQuadraticForm m)) (y : E) :
+    spinSandwich (s * t) y = spinSandwich s (spinSandwich t y) := by
+  rw [spinSandwich, spinSandwich, spinSandwich, star_mul, spinOrthogonal_mul, orthogonalIsometry_mul]
+
+/-- `x ↦ 1 x 1̄` is the identity. -/
+theorem spinSandwich_one (x : E) : spinSandwich (1 : spinGroup (euclideanQuadraticForm m)) x = x := by
+  rw [spinSandwich, star_one, spinOrthogonal_one, orthogonalIsometry_one]
+
 /-- `s x s̄` is the vector `spinSandwich s x`. -/
 theorem euclideanVec_spinSandwich (s : spinGroup (euclideanQuadraticForm m)) (x : E) :
     euclideanVec (spinSandwich s x) =

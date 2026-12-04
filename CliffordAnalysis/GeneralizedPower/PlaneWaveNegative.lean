@@ -45,6 +45,8 @@ noncomputable section
 
 open Complex MeasureTheory Set Filter Topology
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -310,10 +312,6 @@ theorem eqOn_planeWaveIntegral_cpow_generalizedPower_of_mem_Ioc (hn : 2 ≤ n) {
       ((smoothCKMonogenicOnNhd_outerGeneralizedPower (α - k - 1) hM).const_smul hO _))
     fun x hx => planeWaveIntegral_cpow_zero_fst_of_neg_one_lt hn hα hM hx
 
-@[deprecated (since := "2026-11-18")]
-alias eqOn_planeWaveIntegral_cpow_generalizedPower_of_neg_one_lt :=
-  eqOn_planeWaveIntegral_cpow_generalizedPower_of_mem_Ioc
-
 /-- On `x₀ = 0`, for `−1 < α ≤ 0`, the plane-wave integral against `ω Pₖ` is the combination of
 generalized powers. -/
 theorem planeWaveIntegral_cpow_sphereMulWeight_zero_fst_of_mem_Ioc (hn : 2 ≤ n) {α : ℝ}
@@ -351,10 +349,6 @@ theorem planeWaveIntegral_cpow_sphereMulWeight_zero_fst_of_mem_Ioc (hn : 2 ≤ n
   rw [hxη]
   linear_combination (norm := module) -hc
 
-@[deprecated (since := "2026-11-18")]
-alias planeWaveIntegral_cpow_sphereMulWeight_zero_fst_of_neg_one_lt :=
-  planeWaveIntegral_cpow_sphereMulWeight_zero_fst_of_mem_Ioc
-
 /-- **(4.11) against `ω Pₖ` for `−1 < α ≤ 0`** [DSS92, III.4.3, (4.11), p. 341, upper signs],
 `n ≥ 2`: on `{0 < x₀ < |x|}`, `∫ ψ_ω((⟨x, ω⟩ + i x₀)^α) ω Pₖ(ω) dσ(ω) =
 λ_{k+1}(Re t^α) CK(x |x|^{α−k−1} Pₖ) + λ_k(Im t^α) CK(|x|^{α−k} Pₖ)`. -/
@@ -377,9 +371,5 @@ theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_mem_Ioc
     (((smoothCKMonogenicOnNhd_outerGeneralizedPower (α - k - 1) hM).const_smul hO _).add hO
       ((smoothCKMonogenicOnNhd_innerGeneralizedPower (α - k) hM).const_smul hO _))
     fun x hx => planeWaveIntegral_cpow_sphereMulWeight_zero_fst_of_mem_Ioc hn hα hα0 hM hx
-
-@[deprecated (since := "2026-11-18")]
-alias eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_neg_one_lt :=
-  eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_mem_Ioc
 
 end CliffordAnalysis

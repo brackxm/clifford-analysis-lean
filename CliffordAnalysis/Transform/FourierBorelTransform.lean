@@ -77,6 +77,8 @@ noncomputable section
 open MeasureTheory Filter Topology Metric Set
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Joint continuity of `H(u, y)` -/

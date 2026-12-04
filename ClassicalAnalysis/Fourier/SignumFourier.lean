@@ -43,7 +43,7 @@ with Schwartz test functions:
 
 ## Deviations from the source
 
-Functionals are linear, without topology, as in `Distribution/Signum.lean`; the source's
+Functionals are linear, without topology, as in `ClassicalAnalysis/RadialDistribution/Signum.lean`; the source's
 `ωφ` is a vector, represented here by the functional `v ↦ φ(x)⟨ω(x), v⟩`. Example 9 is proved on the
 strip only, where `T_λ` is the function `|x|^λ`; complex `λ`, values in `ℂ ⊗ ℝ_{0,m}`, products,
 convolutions and the Hilbert transform of [Bra24b, §§2–7] are in

@@ -88,7 +88,11 @@ noncomputable section
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-! ## The operator identity, abstractly -/
 
@@ -186,9 +190,6 @@ theorem polynomialRadiusSq_polynomialLaplacian (f : CliffordPolynomial n) :
   rw [polynomialLaplaceBeltrami]
   abel
 
-@[deprecated (since := "2026-11-18")]
-alias polynomialRadiusSquared_polynomialLaplacian := polynomialRadiusSq_polynomialLaplacian
-
 /-- **`Δ_S = ((n − 2) − Γ) Γ`** on all Clifford-valued polynomials
 ([DSS92, II.0.1.4, eq. (0.16), p. 140], `Δ_ξ = ((m − 1) − Γ_ξ) Γ_ξ` with `m + 1 = n`). -/
 theorem polynomialLaplaceBeltrami_eq_angular (f : CliffordPolynomial n) :
@@ -235,9 +236,6 @@ theorem polynomialAngular_polynomialRadiusSq (f : CliffordPolynomial n) :
     polynomialAngular_eq_linearMaps, polynomialAngular_eq_linearMaps]
   exact congrArg Neg.neg h
 
-@[deprecated (since := "2026-11-18")]
-alias polynomialAngular_polynomialRadiusSquared := polynomialAngular_polynomialRadiusSq
-
 private theorem polynomialAngular_smul (c : ℝ) (f : CliffordPolynomial n) :
     polynomialAngular (c • f) = c • polynomialAngular f := by
   rw [← polynomialAngularLinearMap_apply, ← polynomialAngularLinearMap_apply, map_smul]
@@ -265,10 +263,6 @@ theorem polynomialLaplaceBeltrami_polynomialRadiusSq (f : CliffordPolynomial n) 
   rw [polynomialLaplaceBeltrami_eq_angular, polynomialLaplaceBeltrami_eq_angular,
     polynomialAngular_polynomialRadiusSq, polynomialAngular_polynomialRadiusSq,
     polynomialRadiusSq_sub, polynomialRadiusSq_smul]
-
-@[deprecated (since := "2026-11-18")]
-alias polynomialLaplaceBeltrami_polynomialRadiusSquared :=
-  polynomialLaplaceBeltrami_polynomialRadiusSq
 
 /-- `Δ_S` commutes with `|x|^{2j}`. -/
 theorem polynomialLaplaceBeltrami_polynomialRadiusPower (j : ℕ) (f : CliffordPolynomial n) :
@@ -406,9 +400,6 @@ theorem scalarRadiusSq_mul_scalarLaplacian (p : MvPolynomial (Fin n) ℝ) :
   rw [scalarLaplaceBeltrami]
   abel
 
-@[deprecated (since := "2026-11-18")]
-alias scalarRadiusSquared_mul_scalarLaplacian := scalarRadiusSq_mul_scalarLaplacian
-
 /-- The embedding `p ↦ 1 ⊗ p` intertwines the real and the Clifford Laplace–Beltrami
 operators. -/
 theorem ofMvPolynomial_scalarLaplaceBeltrami (p : MvPolynomial (Fin n) ℝ) :
@@ -445,9 +436,6 @@ theorem scalarLaplaceBeltrami_scalarRadiusSq_mul (p : MvPolynomial (Fin n) ℝ) 
     ← polynomialRadiusSq_ofMvPolynomial, polynomialLaplaceBeltrami_polynomialRadiusSq,
     ofMvPolynomial_scalarLaplaceBeltrami]
 
-@[deprecated (since := "2026-11-18")]
-alias scalarLaplaceBeltrami_scalarRadiusSquared_mul := scalarLaplaceBeltrami_scalarRadiusSq_mul
-
 /-- `Δ_S` commutes with `|x|^{2j}` on real polynomials. -/
 theorem scalarLaplaceBeltrami_scalarRadiusSq_pow_mul (j : ℕ) (p : MvPolynomial (Fin n) ℝ) :
     scalarLaplaceBeltrami n (scalarRadiusSq n ^ j * p) =
@@ -456,10 +444,6 @@ theorem scalarLaplaceBeltrami_scalarRadiusSq_pow_mul (j : ℕ) (p : MvPolynomial
   | zero => simp
   | succ j ih =>
       rw [pow_succ', mul_assoc, scalarLaplaceBeltrami_scalarRadiusSq_mul, ih, mul_assoc]
-
-@[deprecated (since := "2026-11-18")]
-alias scalarLaplaceBeltrami_scalarRadiusSquared_pow_mul :=
-  scalarLaplaceBeltrami_scalarRadiusSq_pow_mul
 
 /-- **`Δ_S` preserves each homogeneous degree** of real polynomials. -/
 theorem scalarLaplaceBeltrami_mem_homogeneousSubmodule {k : ℕ} {p : MvPolynomial (Fin n) ℝ}
@@ -479,10 +463,6 @@ theorem scalarLaplaceBeltrami_scalarRadiusSq_pow_mul_of_harmonic {k : ℕ}
       -((k : ℝ) * (k + n - 2)) • (scalarRadiusSq n ^ j * h) := by
   rw [scalarLaplaceBeltrami_scalarRadiusSq_pow_mul,
     scalarLaplaceBeltrami_of_mem_scalarHarmonicSubmodule hh, mul_smul_comm]
-
-@[deprecated (since := "2026-11-18")]
-alias scalarLaplaceBeltrami_scalarRadiusSquared_pow_mul_of_harmonic :=
-  scalarLaplaceBeltrami_scalarRadiusSq_pow_mul_of_harmonic
 
 /-- **`Δ_S` is diagonal in the scalar Fischer decomposition**: on
 `∑_j |x|^{2j} H_{d−2j}` it multiplies the `j`-th piece by `−(d − 2j)(d − 2j + n − 2)`. -/
@@ -529,9 +509,6 @@ theorem scalarLinearSubst_scalarRadiusSq (A : Matrix.orthogonalGroup (Fin n) ℝ
   rw [eval_scalarLinearSubst]
   simpa [scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, euclideanNormSq] using h
 
-@[deprecated (since := "2026-11-18")]
-alias scalarLinearSubst_scalarRadiusSquared := scalarLinearSubst_scalarRadiusSq
-
 /-- **`Δ_S` commutes with an orthogonal change of variables**: `Δ_S (p ∘ A) = (Δ_S p) ∘ A` for
 `A ∈ O(n)`. -/
 theorem scalarLaplaceBeltrami_scalarLinearSubst (A : Matrix.orthogonalGroup (Fin n) ℝ)
@@ -559,19 +536,12 @@ theorem scalarSphereRestrict_scalarRadiusSq_mul (p : MvPolynomial (Fin n) ℝ) :
   funext u
   simp [scalarRadiusSq, ClassicalAnalysis.polyRadiusSq, sum_sq_of_mem_unitSphere u.2]
 
-@[deprecated (since := "2026-11-18")]
-alias scalarSphereRestrict_scalarRadiusSquared_mul := scalarSphereRestrict_scalarRadiusSq_mul
-
 /-- The restriction of `Δ_S p` to the sphere does not change when `p` is multiplied by `|x|²`. -/
 theorem scalarSphereRestrict_scalarLaplaceBeltrami_scalarRadiusSq_mul
     (p : MvPolynomial (Fin n) ℝ) :
     scalarSphereRestrict n (scalarLaplaceBeltrami n (scalarRadiusSq n * p)) =
       scalarSphereRestrict n (scalarLaplaceBeltrami n p) := by
   rw [scalarLaplaceBeltrami_scalarRadiusSq_mul, scalarSphereRestrict_scalarRadiusSq_mul]
-
-@[deprecated (since := "2026-11-18")]
-alias scalarSphereRestrict_scalarLaplaceBeltrami_scalarRadiusSquared_mul :=
-  scalarSphereRestrict_scalarLaplaceBeltrami_scalarRadiusSq_mul
 
 /-- **The spherical harmonics are eigenfunctions of the Laplace–Beltrami operator**: for
 `h ∈ H_k`, the restriction of `Δ_S h` to `S^{n−1}` is `−k(k + n − 2) · h|_S`

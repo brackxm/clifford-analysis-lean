@@ -10,7 +10,6 @@ public import ClassicalAnalysis.Algebra.Complexification
 public import CliffordAnalysis.Polynomial.FischerDirectSum
 public import CliffordAnalysis.Polynomial.RightModule
 public import Mathlib.RingTheory.Flat.Basic
-public import ClassicalAnalysis.PotentialTheory.HarmonicPolynomial
 
 /-!
 # The Fischer decomposition of complex Clifford and spinor valued polynomials

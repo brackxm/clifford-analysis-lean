@@ -50,6 +50,8 @@ noncomputable section
 
 open MeasureTheory Set Filter Topology
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- **An `L²` bound at a point for monogenic functions**: for `g` of class `C¹` with `D g = 0` on

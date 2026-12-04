@@ -115,4 +115,9 @@ theorem exp_neg_mul_kummerM (a : ℝ) {b : ℝ} (hb : 0 < b) (z : ℝ) :
   field_simp
   linear_combination (-(z ^ j * z ^ i * (ascPochhammer ℝ i).eval a)) * hsq i
 
+/-- Kummer's transformation at `z = y²/2`: `₁F₁(a; b; y²/2) e^{−y²/2} = ₁F₁(b − a; b; −y²/2)`. -/
+theorem kummerM_mul_exp_neg_half (a : ℝ) {b : ℝ} (hb : 0 < b) (y : ℝ) :
+    kummerM a b (y ^ 2 / 2) * Real.exp (-y ^ 2 / 2) = kummerM (b - a) b (-y ^ 2 / 2) := by
+  rw [mul_comm, show -y ^ 2 / 2 = -(y ^ 2 / 2) by ring, exp_neg_mul_kummerM a hb]
+
 end ClassicalAnalysis

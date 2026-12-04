@@ -351,10 +351,6 @@ theorem hermiteFilterMulti_eq_euclideanPartialMulti_hermiteFilterGenerating {σ 
   have : 0 < √(∏ j, ((α j).factorial : ℝ)) := Real.sqrt_pos.2 (by positivity)
   field_simp
 
-@[deprecated (since := "2026-11-18")]
-alias hermiteFilterMulti_eq_euclideanMultiPartial_hermiteFilterGenerating :=
-  hermiteFilterMulti_eq_euclideanPartialMulti_hermiteFilterGenerating
-
 /-- **The generating functions `F̃_i`** [BDeSS03, §3]:
 `F̃_i(u; x) = 2^{i/2} ∑_{|α| = i} u^α/√α! D_α^σ(x)`. -/
 theorem hermiteFilterGeneratingTerm_eq {σ : ℝ} (hσ : 0 < σ) (i : ℕ)
@@ -435,10 +431,6 @@ theorem hermiteFilterGeneratingTerm_eq_euclideanPartialMulti {σ : ℝ} (hσ : 0
   have hpi : 0 < √π := Real.sqrt_pos.2 Real.pi_pos
   field_simp
 
-@[deprecated (since := "2026-11-18")]
-alias hermiteFilterGeneratingTerm_eq_euclideanMultiPartial :=
-  hermiteFilterGeneratingTerm_eq_euclideanPartialMulti
-
 /-- **The generating function is the sum of the `F̃_i`** [BDeSS03, §3]:
 `F̃(u; x) = ∑_i 2^{−i/2} F̃_i(u; x)`. -/
 theorem hasSum_hermiteFilterGeneratingTerm {σ : ℝ} (hσ : 0 < σ)
@@ -500,10 +492,6 @@ theorem hermiteFilterMulti_eq_euclideanPartialMulti_hermiteFilterGeneratingTerm 
       have : ∑ j, β j = 0 := by omega
       exact (Finset.sum_eq_zero_iff.1 this) j (Finset.mem_univ j)
     rw [this, mul_zero, zero_mul]
-
-@[deprecated (since := "2026-11-18")]
-alias hermiteFilterMulti_eq_euclideanMultiPartial_hermiteFilterGeneratingTerm :=
-  hermiteFilterMulti_eq_euclideanPartialMulti_hermiteFilterGeneratingTerm
 
 end Multi
 
@@ -678,10 +666,6 @@ theorem hermiteCoefficientMulti_eq_euclideanPartialMulti_hermiteCoefficientGener
   rw [← hA]
   field_simp
 
-@[deprecated (since := "2026-11-18")]
-alias hermiteCoefficientMulti_eq_euclideanMultiPartial_hermiteCoefficientGenerating :=
-  hermiteCoefficientMulti_eq_euclideanPartialMulti_hermiteCoefficientGenerating
-
 /-- The Taylor terms of `L^σ(·; t)`: `u^α/α! (∂_u^α L^σ)(0; t) = u^α/√α! L_α^σ(t)`. -/
 theorem euclideanMonomial_div_mul_euclideanPartialMulti_hermiteCoefficientGenerating {σ : ℝ}
     (hσ : 0 < σ) {L : EuclideanSpace ℝ (Fin m) → ℝ} (hL : MemLp L 2 volume) (α : Fin m → ℕ)
@@ -698,10 +682,6 @@ theorem euclideanMonomial_div_mul_euclideanPartialMulti_hermiteCoefficientGenera
   rw [← hA]
   field_simp
 
-@[deprecated (since := "2026-11-18")]
-alias euclideanMonomial_div_mul_euclideanMultiPartial_hermiteCoefficientGenerating :=
-  euclideanMonomial_div_mul_euclideanPartialMulti_hermiteCoefficientGenerating
-
 /-- **The generating function of the Hermite coefficients as a Taylor series** [BDeSS03, §3]:
 for `L ∈ L²(ℝᵐ)`, `L̃^σ(u; t) = ∑_α u^α/α! (∂_u^α L^σ)(0; t) = ∑_α u^α/√α! L_α^σ(t)`, both equal to
 `L^σ(u; t)`. -/
@@ -712,10 +692,6 @@ theorem hasSum_euclideanPartialMulti_hermiteCoefficientGenerating {σ : ℝ} (h�
       (hermiteCoefficientGenerating σ L u t) := by
   simp_rw [euclideanMonomial_div_mul_euclideanPartialMulti_hermiteCoefficientGenerating hσ hL]
   exact hasSum_hermiteCoefficientGenerating hσ hL u t
-
-@[deprecated (since := "2026-11-18")]
-alias hasSum_euclideanMultiPartial_hermiteCoefficientGenerating :=
-  hasSum_euclideanPartialMulti_hermiteCoefficientGenerating
 
 end Coefficients
 

@@ -42,6 +42,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Metric Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -116,5 +118,25 @@ theorem integral_mul_fundamentalSolution_eq_zero_of_mem (hn : 2 ≤ n + 1)
     ∫ x, cliffordCoordinates (fun x => g x * fundamentalSolution (n + 1) (a - x)) x = 0 :=
   let ⟨h1, h2, h3⟩ := fundamentalSolution_sub_mem_of_mem hn ha
   h _ h1 h2 h3
+
+/-- **One zero does not make an analytic function vanish** ([BDS82, 18.19, proof, p. 158], as
+printed): the inference "`μ ⋆ E(aᵢ) = 0`, `ωᵢ` being connected and `μ ⋆ E` analytic, so
+`μ ⋆ E = 0` in `ωᵢ`" fails: `x ↦ x₀` is analytic on the connected open `ℝ^{n+1}`, zero at the
+origin and not identically zero (coordinates indexed from `0`). -/
+theorem not_forall_eqOn_zero_of_analyticOnNhd_of_apply_eq_zero (n : ℕ) :
+    ¬ ∀ (ω : Set (EuclideanPoint (n + 1)))
+      (g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)) (a : EuclideanPoint (n + 1)),
+        IsOpen ω → IsConnected ω → AnalyticOnNhd ℝ (cliffordCoordinates g) ω → a ∈ ω →
+          g a = 0 → EqOn g 0 ω := by
+  intro H
+  set L : EuclideanPoint (n + 1) →L[ℝ] EuclideanCliffordCoordinates (n + 1) :=
+    (ContinuousLinearMap.proj 0).smulRight (euclideanCliffordCoordinateEquiv (n + 1) 1)
+  have hg : cliffordCoordinates
+      (fun x : EuclideanPoint (n + 1) => x 0 • (1 : EuclideanCliffordAlgebra (n + 1))) = L := by
+    funext x
+    simp [cliffordCoordinates, L, map_smul]
+  have h := H univ (fun x => x 0 • 1) 0 isOpen_univ isConnected_univ
+    (by rw [hg]; exact L.analyticOnNhd _) (mem_univ _) (by simp) (mem_univ (Pi.single 0 1))
+  simp at h
 
 end CliffordAnalysis

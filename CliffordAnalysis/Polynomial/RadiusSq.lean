@@ -37,15 +37,10 @@ def polynomialRadiusSqLinearMap {n : ℕ} :
   -((polynomialPositionLinearMap (n := n)).comp
     (polynomialPositionLinearMap (n := n)))
 
-@[deprecated (since := "2026-11-18")]
-alias polynomialRadiusSquaredLinearMap := polynomialRadiusSqLinearMap
-
 /-- Multiply a Clifford polynomial by the squared Euclidean radius. -/
 def polynomialRadiusSq {n : ℕ} (f : CliffordPolynomial n) :
     CliffordPolynomial n :=
   polynomialRadiusSqLinearMap f
-
-@[deprecated (since := "2026-11-18")] alias polynomialRadiusSquared := polynomialRadiusSq
 
 /-- Radial multiplication unfolds to minus the square of the position operator.
 
@@ -62,9 +57,6 @@ theorem polynomialRadiusSq_apply
     polynomialRadiusSq f =
       -polynomialPosition (polynomialPosition f) :=
   rfl
-
-@[deprecated (since := "2026-11-18")]
-alias polynomialRadiusSquared_apply := polynomialRadiusSq_apply
 
 /-- Expansion of `X (X f)` as a Clifford double sum, in the same shape as the
 Dirac-position double sums. -/
@@ -158,9 +150,6 @@ theorem polynomialRadiusSq_eq_sum
         (polynomialCoordinateMultiplication i f) := by
   rw [polynomialRadiusSq_apply, polynomialPosition_sq_eq_neg_sum, neg_neg]
 
-@[deprecated (since := "2026-11-18")]
-alias polynomialRadiusSquared_eq_sum := polynomialRadiusSq_eq_sum
-
 /-- Pure-tensor formula for radial multiplication. This identifies the intrinsic
 definition `-X²` with multiplication by the scalar polynomial `∑ i, xᵢ²`, which is
 the squared Euclidean radius. -/
@@ -178,8 +167,6 @@ theorem polynomialRadiusSq_tmul
   intro i _
   rw [sq, mul_assoc]
 
-@[deprecated (since := "2026-11-18")] alias polynomialRadiusSquared_tmul := polynomialRadiusSq_tmul
-
 /-- Radial multiplication raises homogeneous degree by two. -/
 theorem polynomialRadiusSq_mem_homogeneous
     {n k : ℕ} {f : CliffordPolynomial n}
@@ -190,8 +177,5 @@ theorem polynomialRadiusSq_mem_homogeneous
   simpa [Nat.add_assoc] using
     polynomialPosition_mem_homogeneous
       (polynomialPosition_mem_homogeneous hf)
-
-@[deprecated (since := "2026-11-18")]
-alias polynomialRadiusSquared_mem_homogeneous := polynomialRadiusSq_mem_homogeneous
 
 end CliffordAnalysis

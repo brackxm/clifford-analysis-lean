@@ -59,6 +59,8 @@ noncomputable section
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -250,7 +252,6 @@ theorem spinMatrix_ι_mul_ι {v w : Fin n → ℝ} (hv : ∑ k, v k ^ 2 = 1) (hw
   rw [← cliffordSandwich_standardBasisVector hw]
   noncomm_ring
 
-
 /-! ## The action as a monoid homomorphism -/
 
 /-- Rows are determined by the vector they represent, since `ι` is injective. -/
@@ -272,9 +273,6 @@ theorem spinMatrix_spec (s : spinGroup (euclideanQuadraticForm n)) (j : Fin n) :
       (s : EuclideanCliffordAlgebra n) *
         CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector j) * star s :=
   Classical.choose_spec (exists_spinMatrix s.2) j
-
-/-- The identity matrix, in this file's convention. -/
-def idMatrix (n : ℕ) : Fin n → Fin n → ℝ := fun j i => if j = i then 1 else 0
 
 theorem cliffordLinearSubst_idMatrix (f : CliffordPolynomial n) :
     cliffordLinearSubst (idMatrix n) f = f := by

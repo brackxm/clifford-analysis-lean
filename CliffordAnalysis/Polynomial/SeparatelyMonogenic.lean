@@ -9,7 +9,6 @@ module
 public import CliffordAnalysis.Polynomial.BasisConstruction
 public import CliffordAnalysis.Polynomial.HomogeneousComponent
 public import CliffordAnalysis.Polynomial.Polyaxial
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # The spaces `M⁺_{(k,ℓ)}`, the first members of Theorem 4.5, and the polar form of `z₁^ℓ`

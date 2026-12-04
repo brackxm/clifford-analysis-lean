@@ -7,7 +7,7 @@ module
 
 public import CliffordAnalysis.FunctionTheory.SphericalConjugateHarmonic
 public import CliffordAnalysis.FunctionTheory.RadialConjugate
-public import CliffordAnalysis.Harmonic.StarLikeAlmansi
+public import CliffordAnalysis.Harmonic.HarmonicMonogenicSplit
 
 /-!
 # The spherical conjugate harmonic of [BDeS04, Theorem 3]
@@ -70,8 +70,6 @@ local notation "𝔞" => algebraMap ℝ (EuclideanCliffordAlgebra m)
 local notation "𝔈" => euclideanCliffordCoordinateEquiv m
 
 /-! ## The Euclidean norm away from the origin -/
-
-@[deprecated (since := "2026-11-18")] alias euclideanNorm_pos := euclideanNorm_pos_of_ne_zero
 
 /-- The derivative of `|x|` at `x ≠ 0`: `v ↦ ⟨x, v⟩ / |x|`. -/
 theorem hasFDerivAt_euclideanNorm {x : EuclideanPoint m} (hx : x ≠ 0) :
@@ -217,15 +215,8 @@ theorem differentiableAt_cliffordCoordinates_const_smul
     DifferentiableAt ℝ (cliffordCoordinates fun y => a • f y) x := by
   rw [CliffordAnalysis.cliffordCoordinates_const_smul]; exact hf.const_smul a
 
-/-- `E` is homogeneous at points of differentiability. -/
-theorem smoothEuler_const_smul_apply (hf : DifferentiableAt ℝ (cliffordCoordinates f) x)
-    (a : ℝ) : smoothEuler (fun y => a • f y) x = a • smoothEuler f x := by
-  apply (𝔈).injective
-  rw [cliffordCoordinates_smoothEuler_apply (differentiableAt_cliffordCoordinates_const_smul hf a),
-    map_smul,
-    cliffordCoordinates_smoothEuler_apply hf, cliffordCoordinates_const_smul,
-    fderiv_const_smul hf]
-  rfl
+@[deprecated CliffordAnalysis.smoothEuler_fun_const_smul_apply (since := "2026-12-02")]
+alias smoothEuler_const_smul_apply := CliffordAnalysis.smoothEuler_fun_const_smul_apply
 
 /-- `E` commutes with differences at points of differentiability. -/
 theorem smoothEuler_sub_apply (hf : DifferentiableAt ℝ (cliffordCoordinates f) x)
@@ -262,7 +253,7 @@ theorem smoothAngular_sub_apply (hf : DifferentiableAt ℝ (cliffordCoordinates 
 /-- `Γ` is homogeneous at points of differentiability. -/
 theorem smoothAngular_const_smul_apply (hf : DifferentiableAt ℝ (cliffordCoordinates f) x)
     (a : ℝ) : smoothAngular (fun y => a • f y) x = a • smoothAngular f x := by
-  simp only [smoothAngular, smoothDirac_const_smul_apply hf, smoothEuler_const_smul_apply hf,
+  simp only [smoothAngular, smoothDirac_const_smul_apply hf, CliffordAnalysis.smoothEuler_fun_const_smul_apply hf,
     mul_smul_comm, smul_sub, smul_neg]
 
 /-- `Γ` is odd at points of differentiability. -/
@@ -362,7 +353,7 @@ theorem smoothEuler_smoothLaplaceBeltrami (hf : CliffordSmooth f) (x : Euclidean
   rw [h1, smoothEuler_sub_apply (differentiableAt_cliffordCoordinates_const_smul
       (hΓ.differentiable_cliffordCoordinates x) _)
       (hΓ.smoothAngular.differentiable_cliffordCoordinates x),
-    smoothEuler_const_smul_apply (hΓ.differentiable_cliffordCoordinates x),
+    CliffordAnalysis.smoothEuler_fun_const_smul_apply (hΓ.differentiable_cliffordCoordinates x),
     smoothEuler_smoothAngular hΓ x, hEΓ,
     smoothLaplaceBeltrami_apply_of_cliffordSmooth hf.smoothEuler]
 
@@ -891,7 +882,7 @@ theorem smoothEuler_add_smoothLaplaceBeltrami_sphericalConjugatePotential (hΩ :
     have h2 := hUs.euclideanNormSq_smul_smoothLaplacian_eq_add hΩ hy
     rw [hΔu y hy, smul_zero, smoothEuler_add_apply (differentiableAt_cliffordCoordinates_const_smul
       (hUs.differentiableAt hΩ hy) _) (hEU.differentiableAt hΩ hy),
-      smoothEuler_const_smul_apply (hUs.differentiableAt hΩ hy)] at h2
+      CliffordAnalysis.smoothEuler_fun_const_smul_apply (hUs.differentiableAt hΩ hy)] at h2
     rw [smoothEuler_add_apply (hEU.differentiableAt hΩ hy) (hLH.differentiableAt hΩ hy),
       hHs.smoothEuler_smoothLaplaceBeltrami hΩ hy, smoothLaplaceBeltrami_congr_of_eventuallyEq h1,
       hUs.smoothLaplaceBeltrami_add_const_smul hHs hΩ hy]

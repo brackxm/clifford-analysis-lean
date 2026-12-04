@@ -276,9 +276,9 @@ abstract: >-
   A theorem/reference audit records, statement by statement, which
   theorems carry mathematical content, which hold by definition, and which
   classical statements are absent, and covers every module. Every
-  conclusion a citing reader needs from it is stated in README.md. The
+  conclusion a citing reader needs from it is stated in docs/verification.md. The
   cited works have been read where the library's statements live, and
-  references.md pins each statement to the item and page that states it.
+  docs/references.md pins each statement to the item and page that states it.
 keywords:
   - Clifford analysis
   - Clifford algebra
@@ -295,8 +295,8 @@ keywords:
   - mathlib
   - formalized mathematics
   - interactive theorem proving
-version: 0.3.1
-date-released: 2026-11-26
+version: 0.4.0
+date-released: 2026-12-04
 doi: "10.5281/zenodo.22814355"
 license: Apache-2.0
 references:

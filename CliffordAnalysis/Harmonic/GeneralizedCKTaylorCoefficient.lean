@@ -44,6 +44,8 @@ noncomputable section
 open Finset Filter Topology Set
 open scoped ENNReal NNReal
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

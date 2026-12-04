@@ -10,7 +10,6 @@ public import CliffordAnalysis.Hardy.HalfSpaceConjugateHarmonic
 public import CliffordAnalysis.Spherical.ProjectionKernelPlane
 public import CliffordAnalysis.Spherical.SurfaceFischer
 public import CliffordAnalysis.Spherical.MultivectorSphericalMonogenic
-public import CliffordAnalysis.Hardy.DiracEigenHardyModes
 
 /-!
 # [BDeSE06]: A new Hilbert transform on the unit sphere in `ℝᵐ`

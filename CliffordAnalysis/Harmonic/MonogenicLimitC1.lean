@@ -35,6 +35,8 @@ noncomputable section
 
 open Filter Topology Metric Set MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 section Flux

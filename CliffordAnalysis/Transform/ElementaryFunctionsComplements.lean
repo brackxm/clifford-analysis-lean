@@ -8,7 +8,6 @@ module
 public import CliffordAnalysis.CKSmooth.GaussianCKExtension
 public import CliffordAnalysis.Transform.ExponentialExpansion
 public import CliffordAnalysis.Transform.Laplace
-public import CliffordAnalysis.FunctionTheory.CauchyKernelTerms
 
 /-!
 # The right Gaussian extensions and the bounded factors of the exponential function
@@ -67,6 +66,8 @@ noncomputable section
 
 open Filter Topology
 open scoped BigOperators ContDiff
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

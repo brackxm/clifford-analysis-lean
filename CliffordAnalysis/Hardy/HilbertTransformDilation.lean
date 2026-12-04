@@ -34,6 +34,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Set Metric
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -94,9 +96,6 @@ theorem setIntegral_hilbertKernel_comp_smul {a : ℝ} (ha : 0 < a)
   rw [← integral_indicator (hmeas _), ← integral_indicator (hmeas _)]
   have hne : (a ^ n)⁻¹ ≠ 0 := inv_ne_zero (pow_ne_zero _ ha.ne')
   exact smul_right_injective _ hne hint
-
-@[deprecated (since := "2026-11-18")] alias tendsto_const_mul_nhdsGT :=
-  ClassicalAnalysis.tendsto_mul_left_nhdsGT_zero
 
 /-- **P(2): the Hilbert transform is dilation invariant**, `H[f(a·)](x) = H[f](ax)` for `a > 0`,
 `n ≥ 1`, `f` a Clifford-valued test function. -/

@@ -6,11 +6,10 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Hardy.CauchyTransformBoundaryValues
-public import CliffordAnalysis.Spherical.NormalizedRadialDistributions
+public import ClassicalAnalysis.NormalizedRadial.Distributions
 public import CliffordAnalysis.Harmonic.Riesz.RieszKernelComplex
 public import CliffordAnalysis.FunctionTheory.CliffordHeaviside
 public import ClassicalAnalysis.Fourier.HilbertDiracPowerFourier
-public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicFundamentalSolution
 public import CliffordAnalysis.Transform.TemperedDiracSolvability
 
 /-!
@@ -60,6 +59,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set Metric
 open scoped ContDiff NNReal Distributions
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -69,8 +70,6 @@ local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 theorem ckNormSq_zero_neg (y : EuclideanPoint n) :
     ckNormSq (((0 : ℝ), -y) : ℝ × EuclideanPoint n) = ckNormSq (((0 : ℝ), y) : ℝ × EuclideanPoint n) := by
   simp [ckNormSq, euclideanNormSq]
-
-@[deprecated (since := "2026-11-18")] alias ckSqNorm_zero_neg := ckNormSq_zero_neg
 
 /-- **The principal value is the singular part**, `n ≥ 1`: for `φ` Hölder with compact support,
 `∫_{|y|>ε} (|y|²)^{−(n+1)/2} y φ(t − y) dy → S(0, t)` as `ε → 0+`. -/
@@ -182,7 +181,6 @@ theorem tendsto_setIntegral_cliffordCauchySingular (hn : 1 ≤ n) {C r : ℝ≥0
   filter_upwards [self_mem_nhdsWithin] with ε hε
   rw [integral_indicator (hmeasA ε), heq ε hε]
 
-
 /-! ## The Cauchy kernel, the Hilbert kernel and the Plemelj–Sokhotski formula -/
 
 variable (n) in
@@ -289,7 +287,6 @@ theorem tendsto_cauchyTransform_plemelj (hn : 1 ≤ n) {f : EuclideanPoint n →
     have := hlim.comp hmap
     rw [limit_value_neg ha] at this
     exact this
-
 
 /-- **`E(0±, ·) = ±½δ + ½𝓗`** [BDeS05, §4.1, p. 5], on Clifford-valued test functions, `n ≥ 1`:
 `⟨𝓗, Ψ⟩ = lim_{ε→0+} ∫_{|x|>ε} 𝓗(x)Ψ(x) dV(x)` exists and
@@ -512,9 +509,6 @@ theorem cliffordSmooth_diracPow_smul_one {φ : EuclideanPoint n → ℝ} (hφ : 
     simp only [cliffordCoordinates] at h ⊢
     rw [map_smul, h, smul_zero]
 
-
-
-
 /-- **[BDeS05, Proposition 4.1]**, `n ≥ 1`: `E^{(p)}(0±, x) = lim_{x₀→0±} E(x₀, x)∂ᵖ =
 ±½∂ᵖδ(x) + ½𝓗∂ᵖ(x)`, on a real test function `φ`: `⟨E(x₀, ·)∂ᵖ, φ⟩ = (−1)ᵖ⟨E(x₀, ·), ∂ᵖφ⟩`,
 `⟨∂ᵖδ, φ⟩ = (−1)ᵖ∂ᵖφ(0)` and `⟨𝓗∂ᵖ, φ⟩ = (−1)ᵖ⟨𝓗, ∂ᵖφ⟩`, the principal value. -/
@@ -729,7 +723,6 @@ theorem tendsto_conjPoisson_scalar (hn : 1 ≤ n) {ψ : EuclideanPoint n → ℝ
   · funext x₀; field_simp
   · field_simp
 
-
 /-! ## [BDeS05, Corollaries 4.1–4.2] at `p = 1` -/
 
 /-- `∂ⱼ(c + |x|²)^r = 2r xⱼ(c + |x|²)^{r−1}`, `c > 0`. -/
@@ -794,7 +787,6 @@ theorem tendsto_poisson_dirac (hn : 1 ≤ n) {φ : EuclideanPoint n → ℝ} (h�
   simp only [← hd]
   rw [integral_coordDeriv_mul (contDiff_const.mul (contDiff_const.mul
     (contDiff_add_euclideanNormSq_rpow hε2 _))) hφ hcs j]
-
 
 /-- **[BDeS05, Corollary 4.1], `p = 1`, as printed**: `∂δ = lim_{ε→0+} ((m + 1)/a_{m+1})
 2εx/|ε + x|^{m+3}` fails: this limit is `−∂δ`. For `φ(x) = x₁b(x)`, `b` a bump equal to `1` near
@@ -892,7 +884,6 @@ theorem tendsto_poisson_hilbertDirac (hn : 1 ≤ n) {φ : EuclideanPoint n → �
   simp only [mul_assoc]
   ring
 
-
 /-! ## The `(p)`-Cauchy kernels -/
 
 variable (n) in
@@ -934,11 +925,7 @@ theorem smoothCKMonogenicOnNhd_cauchyKernelDiracPow (p : ℕ) :
     rw [((smoothCKMonogenicOnNhd_iff_of_isOpen isOpen_ne_zero_ck).1 (hG l)).2 hq, Pi.zero_apply,
       zero_mul]
 
-
 /-! ## `(∂_{x₀} + ∂)E^{(p)} = ∂ᵖδ` as distributions on `ℝ^{m+1}` -/
-
-@[deprecated (since := "2026-11-18")]
-protected alias testFunction_lineDerivCLM_comm := ClassicalAnalysis.testFunction_lineDerivCLM_comm
 
 variable (n) in
 /-- **The distributional Dirac operator from the right in the space variables**,
@@ -975,7 +962,6 @@ theorem ckDistributionalDirac_cauchyKernelDiracPow (p : ℕ) :
   | succ p ih =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
       ckDistributionalDirac_spatialRightDirac, ih]
-
 
 /-! ## The Hilbert transform commutes with the Dirac operator -/
 
@@ -1091,7 +1077,6 @@ theorem cliffordCauchySingular_eq_sum (hn : 1 ≤ n) {u : EuclideanPoint n → E
   rw [cliffordCoordMulRight_eq, show (Pi.single A 1 : EuclideanCliffordCoordinates n) =
     𝔈 (E A) by simp [E]]
   simp [cliffordGeneratorCoordinateMap, cliffordCoordinateMap_apply]
-
 
 theorem update_sub_self (x : EuclideanPoint n) (i : Fin n) (t : ℝ) :
     Function.update x i t - x = Pi.single i (t - x i) := by
@@ -1313,12 +1298,10 @@ theorem smoothDirac_hilbertTransform (hn : 1 ≤ n) {f : EuclideanPoint n → Eu
   simp only [map_sum]
   exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by rw [hV b a]
 
-
 /-- **`(iω)² = 1`**, the symbol of `H² = 1`: `(iω)² = i²ω² = (−1)(−1)`. -/
 theorem iVec_unitDirection_mul_self {x : EuclideanPoint n} (hx : x ≠ 0) :
     iVec (unitDirection x) * iVec (unitDirection x) = 1 := by
   rw [iVec_mul_self, euclideanNormSq_unitDirection hx, Complex.ofReal_one, one_smul]
-
 
 /-- **`H[f]` is the principal value** `H[f](x) = lim_{ε→0+} ∫_{|u|>ε} 𝓗(u)f(x − u) dV(u)`. -/
 theorem tendsto_hilbertTransform (hn : 1 ≤ n) {f : EuclideanPoint n → EuclideanCliffordAlgebra n}

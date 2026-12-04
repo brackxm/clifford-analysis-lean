@@ -94,6 +94,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ContDiff Nat
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -176,9 +178,6 @@ theorem exists_norm_iteratedFDerivWithin_euclideanNorm_le_of_le {i : ℕ} (hi : 
     (fun c hc t => by rw [euclideanNorm_smul, abs_of_pos hc, zpow_one, smul_eq_mul])
     (by exact_mod_cast hi) hρ
 
-@[deprecated (since := "2026-11-18")] alias exists_norm_iteratedFDerivWithin_euclideanAbs_le_of_le :=
-  exists_norm_iteratedFDerivWithin_euclideanNorm_le_of_le
-
 /-- The derivatives of `|t|⁻¹` are bounded on `|t| ≥ ρ`. -/
 theorem exists_norm_iteratedFDerivWithin_inv_euclideanNorm_le (i : ℕ) {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ B, 0 ≤ B ∧ ∀ t : EuclideanPoint n, ρ ≤ euclideanNorm t →
@@ -192,9 +191,6 @@ theorem exists_norm_iteratedFDerivWithin_inv_euclideanNorm_le (i : ℕ) {ρ : �
     (by omega) hρ
   have : 0 < euclideanNorm t := Real.sqrt_pos.2 (sum_sq_pos_of_ne_zero ht)
   exact this.ne'
-
-@[deprecated (since := "2026-11-18")] alias exists_norm_iteratedFDerivWithin_inv_euclideanAbs_le :=
-  exists_norm_iteratedFDerivWithin_inv_euclideanNorm_le
 
 /-! ## A Leibniz bound within a set -/
 
@@ -324,9 +320,6 @@ theorem exists_norm_iteratedFDerivWithin_exp_euclideanNorm_le (N : ℕ) {ρ : �
   have hc0 : 0 ≤ (1 + x₀) ^ N * Real.exp (-(euclideanNorm t * x₀)) := by positivity
   refine mul_le_mul (mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.factorial_le hj) hc0)
     (pow_le_pow_right₀ hD1 hj) (by positivity) (by positivity)
-
-@[deprecated (since := "2026-11-18")] alias exists_norm_iteratedFDerivWithin_exp_euclideanAbs_le :=
-  exists_norm_iteratedFDerivWithin_exp_euclideanNorm_le
 
 /-- `(1 + |t|)^N e^{−|t| x₀} ≤ C (1 + ρ)^N (1 + x₀⁻¹)^N e^{−ρ x₀}` on `|t| ≥ ρ`, `x₀ > 0`. -/
 theorem exists_one_add_pow_mul_exp_le_of_le (N : ℕ) :
@@ -862,9 +855,6 @@ theorem exists_norm_iteratedFDerivWithin_euclideanNorm_smul_le
   exists_norm_iteratedFDerivWithin_smul_le_of_homogeneous_one contDiffOn_euclideanNorm
     (fun c hc t => by rw [euclideanNorm_smul, abs_of_pos hc, zpow_one, smul_eq_mul])
     (fun t => (abs_of_nonneg (Real.sqrt_nonneg _)).le) hb hρ hbB N
-
-@[deprecated (since := "2026-11-18")] alias exists_norm_iteratedFDerivWithin_euclideanAbs_smul_le :=
-  exists_norm_iteratedFDerivWithin_euclideanNorm_smul_le
 
 /-- **`∂₀ E₂ = −|t| E₂`** in coordinates. -/
 theorem hasDerivAt_cliffordExpUpper_fst (t : EuclideanPoint n) (x₀ : ℝ) (x : EuclideanPoint n) :

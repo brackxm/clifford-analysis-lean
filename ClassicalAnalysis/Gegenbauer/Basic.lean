@@ -644,7 +644,6 @@ theorem gegenbauerPolynomial_sub_one_succ (μ : ℝ) (k : ℕ) :
       · rw [show i + 2 * (j + 1) + 1 = (i + 2) + 2 * j + 1 by ring,
           coeff_gegenbauerPolynomial_add_two_mul_add_one]; ring
 
-
 open Complex in
 /-- **At the imaginary point**: `f_k(w) = i^k C_k^μ(iw)` satisfies
 `2(μ − 1)((1 + w²)f_k′ − (1 − 2μ)w f_k) = −(k + 1)(k + 2μ − 1) i^{k+1}C_{k+1}^{μ−1}(iw)`. -/
@@ -676,16 +675,5 @@ theorem gegenbauerPolynomial_sub_one_succ_I (μ : ℝ) (k : ℕ) :
     (2 * (μ - 1) * p * I * a * z ^ 2 - 2 * (μ - 1) * (1 - 2 * μ) * z * p * b) * I_sq
 
 /-! ### Deprecated coefficients -/
-
-/-- The coefficient of `t^i` in `C_{i+2j}^μ`, now `gegenbauerCoeff μ (i + 2j) j`. -/
-@[deprecated "use `gegenbauerCoeff μ (i + 2 * j) j`" (since := "2026-11-18")]
-def gegenbauerPolynomialCoeff (μ : ℝ) (i j : ℕ) : ℝ :=
-  (-1) ^ j * (ascPochhammer ℝ (i + j)).eval μ * 2 ^ i / ((j.factorial : ℝ) * (i.factorial : ℝ))
-
-/-- The coefficient of `t^{n−2i}` in `C_n^μ(t)`, now `gegenbauerCoeff μ n i`. -/
-@[deprecated gegenbauerCoeff (since := "2026-11-18")]
-def gegenbauerTermCoeff (μ : ℝ) (n i : ℕ) : ℝ :=
-  (-1) ^ i * (ascPochhammer ℝ (n - i)).eval μ /
-    ((i.factorial : ℝ) * ((n - 2 * i).factorial : ℝ)) * 2 ^ (n - 2 * i)
 
 end ClassicalAnalysis

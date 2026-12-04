@@ -39,6 +39,8 @@ noncomputable section
 
 open MeasureTheory Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -195,19 +197,6 @@ theorem sphereIntegral_comp_inner_smul_position_of_mem_homogeneousMonogenic_of_i
     (fun _ hY => integral_comp_inner_mul_sphericalHarmonic_of_integrable hFm hFi hY) hM
 
 /-! ## `|⟨·, η⟩|^α` is integrable for `α > −1` -/
-
-/-- `u ↦ u^β (1 − u²)^γ` is integrable on `[0, 1]` for `β, γ > −1`: its integral is a positive
-Beta value. -/
-theorem intervalIntegrable_rpow_mul_one_sub_sq_rpow {β γ : ℝ} (hβ : -1 < β) (hγ : -1 < γ) :
-    IntervalIntegrable (fun u : ℝ => u ^ β * (1 - u ^ 2) ^ γ) volume 0 1 := by
-  refine intervalIntegral.intervalIntegrable_of_integral_ne_zero ?_
-  rw [integral_rpow_mul_one_sub_sq_rpow hβ hγ]
-  have h1 : 0 < (β + 1) / 2 := by linarith
-  have h2 : 0 < γ + 1 := by linarith
-  have := Real.Gamma_pos_of_pos h1
-  have := Real.Gamma_pos_of_pos h2
-  have := Real.Gamma_pos_of_pos (by linarith : 0 < (β + 1) / 2 + γ + 1)
-  positivity
 
 /-- **`ω ↦ |⟨ω, η⟩|^α` is integrable on the sphere** for `α > −1`, `n ≥ 2`. -/
 theorem integrable_abs_inner_rpow (hn : 2 ≤ n) {α : ℝ} (hα : -1 < α) (η : unitSphere n) :

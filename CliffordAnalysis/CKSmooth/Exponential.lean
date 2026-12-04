@@ -61,6 +61,8 @@ noncomputable section
 open Complex
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

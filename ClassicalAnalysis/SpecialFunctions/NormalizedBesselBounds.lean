@@ -33,7 +33,8 @@ temperate growth.
 * `abs_iteratedDeriv_normalizedBessel_le` — `|Λ_ν⁽ⁿ⁾(u)| ≤ 4⁻ⁿ/Γ(ν + n + 1)` for `ν ≥ −1/2`,
   `u ≥ 0`.
 * `gamma_mul_normalizedBessel_neg_half_sq`, `mul_gamma_mul_normalizedBessel_half_sq` —
-  `Γ(1/2) Λ_{−1/2}(z²) = cos z` and `z Γ(3/2) Λ_{1/2}(z²) = sin z`.
+  `Γ(1/2) Λ_{−1/2}(z²) = cos z` and `z Γ(3/2) Λ_{1/2}(z²) = sin z`; `hasSum_sinc`, `sinc_mul_self` —
+  `∑_ℓ (−1)^ℓ z^{2ℓ}/(2ℓ + 1)! = sinc z` and `sinc z · z = sin z`.
 * `hasDerivAt_rpow_mul_normalizedBessel`, `rpow_mul_normalizedBessel_recurrence` — for `ν > 0`,
   `z > 0` and `J_ν(z) = (z/2)^ν Λ_ν(z²)`: `J_ν′ = J_{ν−1} − (ν/z) J_ν` and
   `J_{ν−1} − (2ν/z) J_ν = −J_{ν+1}`.
@@ -225,6 +226,29 @@ theorem mul_gamma_mul_normalizedBessel_half_sq (z : ℝ) :
   rw [normalizedBesselCoeff, show (j : ℝ) + 1 / 2 + 1 = j + 3 / 2 by ring, hf2, ← pow_mul,
     pow_succ, neg_pow, div_pow, one_pow]
   field_simp
+
+/-- `sinc z · z = sin z`. -/
+theorem sinc_mul_self (z : ℝ) : Real.sinc z * z = Real.sin z := by
+  rcases eq_or_ne z 0 with rfl | hz
+  · simp
+  · rw [Real.sinc_of_ne_zero hz]; field_simp
+
+/-- **The odd part of the exponential series**: `∑_ℓ (−1)^ℓ z^{2ℓ}/(2ℓ + 1)! = sinc z`. -/
+theorem hasSum_sinc (z : ℝ) :
+    HasSum (fun ℓ : ℕ => (-1) ^ ℓ * z ^ (2 * ℓ) / (2 * ℓ + 1).factorial) (Real.sinc z) := by
+  rcases eq_or_ne z 0 with rfl | hz
+  · rw [Real.sinc_zero]
+    have : (fun ℓ : ℕ => (-1 : ℝ) ^ ℓ * (0 : ℝ) ^ (2 * ℓ) / (2 * ℓ + 1).factorial) =
+        fun ℓ => if ℓ = 0 then 1 else 0 := by
+      funext ℓ
+      rcases ℓ with _ | ℓ
+      · simp
+      · simp [Nat.mul_succ, pow_succ]
+    rw [this]; exact hasSum_ite_eq 0 1
+  · have h := (Real.hasSum_sin z).div_const z
+    rw [Real.sinc_of_ne_zero hz]
+    refine h.congr_fun fun ℓ => ?_
+    rw [pow_succ]; field_simp
 
 /-- **`J_ν′ = J_{ν−1} − (ν/z) J_ν`** for `J_ν(z) = (z/2)^ν Λ_ν(z²)`, `ν > 0`, `z > 0`. -/
 theorem hasDerivAt_rpow_mul_normalizedBessel (hν : 0 < ν) {z : ℝ} (hz : 0 < z) :

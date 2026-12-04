@@ -59,18 +59,12 @@ theorem quaternionPartialWord_eq_iteratedFDeriv {Q : EuclideanPoint 4 → ℍ} (
     rw [← Fin.cons_self_tail (fun i => standardBasisVector (s i) : Fin (d + 1) → EuclideanPoint 4)]
     rfl
 
-@[deprecated (since := "2026-11-18")]
-alias quaternionIterPartial_eq_iteratedFDeriv := quaternionPartialWord_eq_iteratedFDeriv
-
 /-- **The iterated partials are symmetric.** -/
 theorem quaternionPartialWord_comp_perm {Q : EuclideanPoint 4 → ℍ} (hQ : ContDiff ℝ ∞ Q) {d : ℕ}
     (s : Fin d → Fin 4) (σ : Equiv.Perm (Fin d)) (x : EuclideanPoint 4) :
     quaternionPartialWord (s ∘ σ) Q x = quaternionPartialWord s Q x := by
   rw [quaternionPartialWord_eq_iteratedFDeriv hQ, quaternionPartialWord_eq_iteratedFDeriv hQ]
   exact iteratedFDeriv_comp_perm_of_contDiff hQ x σ (fun i => standardBasisVector (s i))
-
-@[deprecated (since := "2026-11-18")]
-alias quaternionIterPartial_comp_perm := quaternionPartialWord_comp_perm
 
 /-- `n!P_s` does not depend on the order of `s`. -/
 theorem fueterSym_comp_perm {d : ℕ} (s : Fin d → Fin 3) (σ : Equiv.Perm (Fin d))

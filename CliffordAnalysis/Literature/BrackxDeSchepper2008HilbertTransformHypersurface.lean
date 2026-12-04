@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Hardy.HypersurfaceHarmonicHardy
-public import CliffordAnalysis.Hardy.HypersurfaceRegularity
+public import CliffordAnalysis.Hardy.HypersurfaceSzegoCounterexample
 public import CliffordAnalysis.Spherical.MultivectorSphericalMonogenic
 
 /-!
@@ -102,9 +102,9 @@ Where the formal statement departs from the paper:
   `S(x, x)` is self-conjugate, `S(x, x) = ⟨S(·, x), S(·, x)⟩`, and `[c̄ S(x, x) c]₀ > 0` for every
   `c ≠ 0` (`proposition_6_3`); as a positive real number it is proved for `m ≤ 3`
   (`proposition_6_3_scalar`); for every `m`, `S(x, x)` is even, without parts of grade `1`, `2`,
-  `3`; for `m ≥ 4` the vanishing of its parts of grade `4k`, `k ≥ 1`, is open
-  (`Open/BrackxDeSchepper2008HilbertTransformHypersurface.lean`, `proposition_6_3_positive_real`;
-  the printed argument fails, see *Errata*);
+  `3`; for every `m ≥ 4` a smooth domain has a non-scalar diagonal
+  (`proposition_6_3_positive_real_printed`), refuting the positive-real interpretation;
+  the printed argument also fails, see *Errata*;
 * Lemma 9.1 and the identities of `∂*` are stated for any field `N` with `N² = −1` on an open set,
   such as `N` on `∂Ω̃` (`section_9_normal_sq`); Lemma 9.1 reads `∂*(N F) = 0` for the printed
   `∂*(N f) = 0` (a typo); Proposition 9.3 (ii) is stated with its true consequence `(∂*)² F₂ = 0`
@@ -899,6 +899,14 @@ theorem proposition_6_3_scalar (D : SmoothDomain (n + 1)) (hn : 2 ≤ n + 1) (hm
     hypersurfaceSzegoKernel D hn x x = algebraMap ℝ _ (‖szegoKernelL2 D hn x‖ ^ 2) ∧
       0 < ‖szegoKernelL2 D hn x‖ ^ 2 :=
   hypersurfaceSzegoKernel_self_eq_algebraMap (D := D) hn hm hx
+
+/-- **[BDeS08, Proposition 6.3], p. 10**, as printed, read as a positive real number:
+the assertion fails in every ambient dimension at least four. -/
+theorem proposition_6_3_positive_real_printed (hn : 2 ≤ n + 1) (hm : 4 ≤ n + 1) :
+    ¬ (∀ (D : SmoothDomain (n + 1)) (x : EuclideanPoint (n + 1)),
+      x ∈ domainInner D →
+        ∃ r : ℝ, 0 < r ∧ hypersurfaceSzegoKernel D hn x x = algebraMap ℝ _ r) :=
+  not_forall_hypersurfaceSzegoKernel_self_positive_real hn hm
 
 /-- **[BDeS08, Proposition 6.3], p. 10**, every `m`: the scalar part of `S(x, x)` is positive for
 `x ∈ Ω⁺`. -/

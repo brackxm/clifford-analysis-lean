@@ -66,6 +66,8 @@ noncomputable section
 
 open Metric
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {N : ℕ}

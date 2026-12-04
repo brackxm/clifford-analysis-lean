@@ -80,6 +80,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Set Real
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## An approximate identity about an interior point -/

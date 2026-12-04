@@ -49,6 +49,8 @@ noncomputable section
 open Filter Topology Set Complex ComplexConjugate
 open scoped ContDiff Nat
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## The axial Cauchy–Riemann system on the axis -/

@@ -30,6 +30,8 @@ noncomputable section
 
 open scoped TensorProduct Distributions
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

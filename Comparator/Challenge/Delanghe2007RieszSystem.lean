@@ -11,7 +11,7 @@ public import CliffordAnalysis.Ball.StandardMonogenicBasis
 public import CliffordAnalysis.CK.FueterRearrangement
 public import CliffordAnalysis.CK.QuaternionicFueterBasis
 public import CliffordAnalysis.CKSmooth.Quaternionic
-public import CliffordAnalysis.Scalar.PlaneHarmonic
+public import ClassicalAnalysis.PolynomialFischer.PlaneHarmonic
 
 /-!
 # The comparator challenge: [Del07]
@@ -24,7 +24,13 @@ public section
 
 open MvPolynomial
 
+open ClassicalAnalysis
+
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Comparator.Del07
+
+open ClassicalAnalysis
 
 /-! ### §1–§2 -/
 

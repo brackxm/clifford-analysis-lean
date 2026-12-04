@@ -32,6 +32,8 @@ noncomputable section
 
 open CliffordAlgebra
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "ι₅" => ι (euclideanQuadraticForm 5)

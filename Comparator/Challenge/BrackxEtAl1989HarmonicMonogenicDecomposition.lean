@@ -22,7 +22,13 @@ public section
 
 open MvPolynomial
 
+open ClassicalAnalysis
+
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Comparator.BCRS89
+
+open ClassicalAnalysis
 
 /-! ### §1: harmonic polynomials -/
 
@@ -334,5 +340,25 @@ theorem section4_pseudoDirac_printed {p q : ℕ} (hq : 0 < q) {β : Fin (p + q) 
 theorem section5_c_printed {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 0) :
     ¬ ∃ g ∈ pseudoHomogeneous β (0 + 1), (∃ g', g = pseudoPosition β * g') ∧
       LinearMap.lTensor _ (pseudoLaplacian β) g = 1 := sorry
+
+/-- **[BCRS89, §2], p. 299**, as printed: the components `f_A` of an `(l)`-monogenic function,
+`f ∈ Cˡ(Ω)` with `Dˡf = 0` in `Ω`, "are `2[(l + 1)/2]`-harmonic, i.e. `Δ^{2[(l+1)/2]} f_A = 0` in
+`Ω`".  The printed claim holds: it is weaker than `Δ^{[(l+1)/2]} f_A = 0`, which the printed
+reason `D² = −Δ` gives (`components_polyharmonic`). -/
+theorem section2_polyharmonic_printed {n l : ℕ}
+    {f : EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (EuclideanPoint n)}
+    (hΩ : IsOpen Ω) (hf : CliffordContDiffOn l f Ω) (hD : ∀ y ∈ Ω, (smoothDirac^[l] f) y = 0)
+    (A : Finset (Fin n)) {x : EuclideanPoint n} (hx : x ∈ Ω) :
+    euclideanCliffordCoordinateEquiv n ((smoothLaplacian^[2 * ((l + 1) / 2)] f) x) A = 0 := sorry
+
+/-- **[BCRS89, §3, (4)], p. 300**, as printed: "a unique decomposition … in terms of
+`(l)`-monogenic polynomials `f_k = v_k + x^l v_{k−1} + ⋯`, `D^l v_j = 0`", the coefficient of
+`x^{lj}` of degree `k − j` (§4 (c)–(d), p. 301, print the same), fails to exist for `l = 2`,
+`k = 2`, `f_2 = x²`, `n ≥ 1`: the degree-`2` part of the sum is `v_2`, and `D² x² = 2n ≠ 0`. -/
+theorem equation_4_printed {n : ℕ} (hn : 0 < n) :
+    ¬ ∀ (l k : ℕ) (f : CliffordPolynomial n), 0 < l → f ∈ homogeneousCliffordSubmodule n k →
+      ∃ v : ℕ → CliffordPolynomial n,
+        (∀ j, v j ∈ homogeneousCliffordSubmodule n j ∧ polynomialDiracIterate l (v j) = 0) ∧
+          f = ∑ j ∈ Finset.range (k + 1), polynomialPositionPower (l * j) (v (k - j)) := sorry
 
 end CliffordAnalysis.Comparator.BCRS89

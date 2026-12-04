@@ -37,6 +37,8 @@ noncomputable section
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-- `Δ^k` on a real polynomial is the real `Δ^k`. -/

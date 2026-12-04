@@ -463,7 +463,7 @@ def harmonicDimensionFormula (n k : ℕ) : ℝ :=
 
 /-- **`N(n, k)` against `C_k^{(n−2)/2}(1)`**: for `n ≥ 3`,
 `(n − 2) N(n, k) = (2k + n − 2) C_k^{(n−2)/2}(1)` (the same product as `dim H_k` in
-`finrank_scalarHarmonic_mul_eq`, `Spherical/Zonal.lean`). -/
+`finrank_scalarHarmonic_mul_eq`, `ClassicalAnalysis/SphericalHarmonics/Zonal.lean`). -/
 theorem sub_two_mul_harmonicDimensionFormula {n : ℕ} (hn : 3 ≤ n) (k : ℕ) :
     ((n : ℝ) - 2) * harmonicDimensionFormula n k =
       (2 * k + n - 2) * (gegenbauerPolynomial (((n : ℝ) - 2) / 2) k).eval 1 := by

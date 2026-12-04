@@ -58,6 +58,8 @@ noncomputable section
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 /-- Exponent vectors of fixed degree form a finite type; this makes them an index of finite
 sums.  Classical, since the underlying `Finite` instance is. -/
 noncomputable instance homogeneousExponentFintype (n d : ℕ) :

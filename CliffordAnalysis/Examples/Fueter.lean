@@ -27,6 +27,8 @@ Low-dimension, low-degree instances of the CK layer:
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 namespace Examples

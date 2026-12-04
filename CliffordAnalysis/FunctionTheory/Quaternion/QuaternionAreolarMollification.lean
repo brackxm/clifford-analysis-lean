@@ -50,6 +50,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology Metric
 open scoped ContDiff Convolution
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "ℍ" => Quaternion ℝ
@@ -462,9 +464,6 @@ theorem integral_mul_eq_neg_of_areolar {Ω : Set (EuclideanPoint 4)} (hΩ : IsOp
   exact tendsto_nhds_unique hL hR.neg
 
 /-! ## Proposition 2.5 -/
-
-@[deprecated (since := "2026-11-18")] alias quaternionRightDirac_congr_of_eventuallyEq :=
-  quaternionRightDirac_eq_of_eventuallyEq
 
 /-- `|z| ≤ 2‖z‖` in `ℝ⁴`, `‖·‖` the sup norm. -/
 theorem euclideanNorm_le_two_mul_norm (z : EuclideanPoint 4) : euclideanNorm z ≤ 2 * ‖z‖ := by

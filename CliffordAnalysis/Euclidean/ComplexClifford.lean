@@ -41,6 +41,8 @@ noncomputable section
 
 open CliffordAlgebra TensorProduct Matrix Kronecker
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 section Complexification

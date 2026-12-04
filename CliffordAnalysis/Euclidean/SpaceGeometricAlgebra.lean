@@ -37,6 +37,8 @@ noncomputable section
 
 open CliffordAlgebra
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ### `ℝ_{3,0}` -/

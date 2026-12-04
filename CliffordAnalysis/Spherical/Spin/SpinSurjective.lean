@@ -7,6 +7,7 @@ module
 
 public import CliffordAnalysis.Spherical.Spin.SpinKernel
 public import CliffordAnalysis.Euclidean.SignatureLipschitz
+public import ClassicalAnalysis.Algebra.KustaanheimoStiefel
 public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 /-!
@@ -71,56 +72,6 @@ theorem ι_mul_ι_mul_ι (a b : EuclideanPoint n) :
     Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul, mul_smul_comm, mul_one]
   module
 
-section General
-
-variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-
-/-- The reflection in `v^⊥`: `y − 2⟨v, y⟩/|v|² v`, in any real inner product space. -/
-theorem reflection_orthogonal_singleton_apply (v y : F) :
-    Submodule.reflection (ℝ ∙ v)ᗮ y = y - (2 * inner ℝ v y / ‖v‖ ^ 2) • v := by
-  rw [Submodule.reflection_orthogonal, LinearIsometryEquiv.trans_apply,
-    Submodule.reflection_singleton_apply]
-  simp only [LinearIsometryEquiv.coe_neg, RCLike.ofReal_real_eq_id, id, neg_sub]
-  rw [two_smul, two_mul, add_div, add_smul]
-
-/-- Zero vectors contribute identities. -/
-theorem prod_reflections_filter [DecidableEq F] (l : List F) :
-    (l.map fun v => Submodule.reflection (ℝ ∙ v)ᗮ).prod =
-      ((l.filter fun v => v ≠ 0).map fun v => Submodule.reflection (ℝ ∙ v)ᗮ).prod := by
-  induction l with
-  | nil => rfl
-  | cons v l ih =>
-    by_cases hv : v = 0
-    · have h1 : Submodule.reflection (ℝ ∙ v)ᗮ = 1 := by
-        subst hv
-        exact LinearIsometryEquiv.ext fun y => by rw [reflection_orthogonal_singleton_apply]; simp
-      rw [List.map_cons, List.prod_cons, h1, one_mul, List.filter_cons_of_neg (by simpa using hv), ih]
-    · simp [hv, ih]
-
-variable [FiniteDimensional ℝ F]
-
-/-- **The determinant of a product of reflections** in hyperplanes is `(−1)` to their number. -/
-theorem det_prod_reflections (l : List F) (h0 : ∀ v ∈ l, v ≠ 0) :
-    LinearMap.det ((l.map fun v => Submodule.reflection (ℝ ∙ v)ᗮ).prod.toLinearEquiv :
-      F →ₗ[ℝ] F) = (-1) ^ l.length := by
-  induction l with
-  | nil => exact LinearMap.det_id
-  | cons v l ih =>
-    have hv := h0 v (by simp)
-    have hdet : LinearMap.det ((Submodule.reflection (ℝ ∙ v)ᗮ).toLinearEquiv : F →ₗ[ℝ] F) = -1 := by
-      have := Submodule.det_reflection (𝕜 := ℝ) (ℝ ∙ v)ᗮ
-      rw [Submodule.orthogonal_orthogonal, finrank_span_singleton hv, pow_one] at this
-      exact this
-    have hcomp : ((Submodule.reflection (ℝ ∙ v)ᗮ *
-        (l.map fun v => Submodule.reflection (ℝ ∙ v)ᗮ).prod).toLinearEquiv : F →ₗ[ℝ] F) =
-        ((Submodule.reflection (ℝ ∙ v)ᗮ).toLinearEquiv : F →ₗ[ℝ] F) ∘ₗ
-          ((l.map fun v => Submodule.reflection (ℝ ∙ v)ᗮ).prod.toLinearEquiv : F →ₗ[ℝ] F) := rfl
-    rw [List.map_cons, List.prod_cons, hcomp, LinearMap.det_comp, hdet,
-      ih fun w hw => h0 w (by simp [hw]), List.length_cons, pow_succ]
-    ring
-
-end General
-
 /-- The reflection in `v^⊥` is `y ↦ g y g`, `g = v/|v|`. -/
 theorem ι_reflection_orthogonal {v : 𝔼} (hv : v ≠ 0) (y : 𝔼) :
     ιₙ (euclideanSpaceEquiv n (Submodule.reflection (ℝ ∙ v)ᗮ y)) =
@@ -181,7 +132,6 @@ theorem exists_spinGroup_reflections (k : ℕ) (l : List 𝔼) (hl : l.length = 
     rw [ι_reflection_orthogonal ha, ι_reflection_orthogonal hb, hs' y, hga, hgb]
     simp only [spinGroup.coe_star, Submonoid.coe_mul, star_mul, star_ι]
     noncomm_ring
-
 
 /-- The determinant of `y ↦ A y` is `det A`. -/
 theorem det_orthogonalIsometry (A : Matrix.orthogonalGroup (Fin n) ℝ) :

@@ -65,9 +65,6 @@ theorem smul_mem_metricOuter {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} {a : 
     Real.sqrt_sq ha.le]
   exact mul_lt_mul_iff_of_pos_left ha
 
-@[deprecated (since := "2026-11-18")] alias tendsto_mul_nhdsGT :=
-  ClassicalAnalysis.tendsto_mul_left_nhdsGT_zero
-
 /-- **(P2)** `H_g ∗ f(a ·)(x̲) = (H_g ∗ f)(a x̲)`, `a > 0`. -/
 theorem metricHilbertConv_comp_smul {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ}
     (hG : Gt.PosDef) {f : EuclideanPoint m → EuclideanCliffordAlgebra (m + 1)}

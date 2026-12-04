@@ -9,7 +9,7 @@ module
 public import ClassicalAnalysis.PotentialTheory.LogFundamental
 public import CliffordAnalysis.Hardy.DiracEigenHardyModes
 public import CliffordAnalysis.Harmonic.MonogenicModule
-public import CliffordAnalysis.Spherical.NormalizedRadialDistributions
+public import ClassicalAnalysis.NormalizedRadial.Distributions
 
 /-!
 # The comparator challenge: [BDKDE06]

@@ -19,7 +19,7 @@ this is the source's pair of exact sequences `1 → ℤ₂ → Pin(n) → O(n) �
 `1 → ℤ₂ → Spin(n) → SO(n) → 1`.
 Consequently mathlib's `Pin(n)` and `Spin(n)` are the source's: the products of unit vectors, of
 an even number of them for `Spin(n)` [DSS92, I.1.10.3] (`exists_eq_prod_of_mem_pinGroup`,
-`exists_eq_prod_of_mem_spinGroup`).
+`exists_eq_prod_of_mem_spinGroup`, and conversely `list_prod_map_ι_mem_spinGroup`).
 
 ## The argument
 
@@ -400,5 +400,15 @@ theorem exists_eq_prod_of_mem_spinGroup (hn : 0 < n) (s : spinGroup (euclideanQu
   have h1 := spinGroup.star_mul_self_of_mem s.2
   rw [h0, mul_zero] at h1
   exact zero_ne_one h1
+
+/-- **Conversely, a product of an even number of unit vectors lies in `Spin(n)`**. -/
+theorem list_prod_map_ι_mem_spinGroup {w : List (Fin n → ℝ)} (he : Even w.length)
+    (hw : ∀ u ∈ w, ∑ k, u k ^ 2 = 1) : (w.map ιₙ).prod ∈ spinGroup (euclideanQuadraticForm n) := by
+  refine spinGroup.mem_iff.2 ⟨Submonoid.list_prod_mem _ fun x hx => ?_, ?_⟩
+  · obtain ⟨u, hu, rfl⟩ := List.mem_map.1 hx
+    exact ι_mem_pinGroup (hw u hu)
+  · have hmem := list_prod_map_ι_mem_evenOdd (n := n) w
+    rw [(ZMod.natCast_eq_zero_iff_even).mpr he] at hmem
+    rwa [← SetLike.mem_coe, ← Subalgebra.coe_toSubmodule, even_toSubmodule, SetLike.mem_coe]
 
 end CliffordAnalysis

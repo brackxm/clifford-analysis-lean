@@ -44,6 +44,8 @@ noncomputable section
 
 open Set Real
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

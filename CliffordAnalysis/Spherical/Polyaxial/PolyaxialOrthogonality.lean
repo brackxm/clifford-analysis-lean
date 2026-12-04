@@ -75,6 +75,10 @@ Lemma 2.3.2 (`Π_{(k)}` commuting with `∂_{r_j}`, `R_j`, `Γ_{ω_j}`, `Ω_j`) 
 polynomials, and Theorem 2.3.3 (pp. 237–238) on a ball about the origin is
 `Polyaxial/PolyaxialExpansion.lean`.
 
+The two-block sphere `S^{a−1} × S^{b−1}` with its measure `biSphereMeasure`, the blocks
+`firstBlock`, `secondBlock`, the scaling `blockScale` and `appendMeasurableEquiv` are
+`ClassicalAnalysis/Sphere/PolySphere.lean`, split from this file on 2026-12-02 (decision D26).
+
 See the reference key in `references.md`.
 -/
 
@@ -84,6 +88,8 @@ noncomputable section
 
 open scoped BigOperators
 open MeasureTheory
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -348,28 +354,6 @@ theorem blockPositionMonomial_eq_zero_of_eq {N : ℕ} (M : Fin N → Finset (Fin
 
 /-! ## Homogeneity in one block -/
 
-/-- Scaling the coordinates of one block, `x ↦ (t x_S, x_{Sᶜ})`. -/
-def blockScale (S : Finset (Fin n)) (t : ℝ) (x : EuclideanPoint n) : EuclideanPoint n :=
-  fun i => if i ∈ S then t * x i else x i
-
-/-- The coefficients of the scalar block Euler operator `∑_{i ∈ S} xᵢ ∂ᵢ`:
-the coefficient of `x^α` is multiplied by `∑_{i ∈ S} αᵢ`. -/
-theorem coeff_sum_X_mul_pderiv (S : Finset (Fin n)) (p : MvPolynomial (Fin n) ℝ)
-    (α : Fin n →₀ ℕ) :
-    (∑ i ∈ S, MvPolynomial.X i * MvPolynomial.pderiv i p).coeff α =
-      (∑ i ∈ S, (α i : ℝ)) * p.coeff α := by
-  classical
-  induction p using MvPolynomial.induction_on' with
-  | monomial β c =>
-      simp only [MvPolynomial.X_mul_pderiv_monomial, MvPolynomial.coeff_sum,
-        MvPolynomial.coeff_smul, MvPolynomial.coeff_monomial, Finset.sum_mul]
-      by_cases h : β = α <;> simp [h]
-  | add p q hp hq =>
-      have h : ∀ r r' : MvPolynomial (Fin n) ℝ, (r + r').coeff α = r.coeff α + r'.coeff α :=
-        fun r r' => by simp
-      simp only [map_add, mul_add, Finset.sum_add_distrib]
-      rw [h, h, hp, hq, mul_add]
-
 /-- A scalar polynomial whose monomials all have degree `d` in the block scales by `t^d`. -/
 private theorem eval_blockScale_of_support (S : Finset (Fin n)) {p : MvPolynomial (Fin n) ℝ}
     {d : ℕ} (hp : ∀ α ∈ p.support, ∑ i ∈ S, α i = d) (t : ℝ) (x : EuclideanPoint n) :
@@ -448,113 +432,6 @@ theorem blockEuler_blockPositionMonomial {N : ℕ} (M : Fin N → Finset (Fin n)
 section TwoBlocks
 
 variable {a b : ℕ}
-
-/-- The first block `M₁ = {1, …, a}` of `ℝ^{a+b} = ℝ^a × ℝ^b`. -/
-def firstBlock (a b : ℕ) : Finset (Fin (a + b)) :=
-  Finset.univ.map (Fin.castAddEmb b)
-
-/-- The second block `M₂ = {a + 1, …, a + b}` of `ℝ^{a+b} = ℝ^a × ℝ^b`. -/
-def secondBlock (a b : ℕ) : Finset (Fin (a + b)) :=
-  Finset.univ.map (Fin.natAddEmb a)
-
-/-- The splitting `ℝ^{a+b} = ℝ^a × ℝ^b` as a family of two blocks. -/
-def twoBlocks (a b : ℕ) : Fin 2 → Finset (Fin (a + b)) :=
-  ![firstBlock a b, secondBlock a b]
-
-theorem castAdd_mem_firstBlock (i : Fin a) : Fin.castAdd b i ∈ firstBlock a b := by
-  simp [firstBlock]
-
-theorem natAdd_not_mem_firstBlock (j : Fin b) : Fin.natAdd a j ∉ firstBlock a b := by
-  simp only [firstBlock, Finset.mem_map, Finset.mem_univ, true_and, Fin.castAddEmb_apply,
-    not_exists]
-  intro i h
-  have := congrArg Fin.val h
-  simp only [Fin.val_castAdd, Fin.val_natAdd] at this
-  omega
-
-theorem natAdd_mem_secondBlock (j : Fin b) : Fin.natAdd a j ∈ secondBlock a b := by
-  simp [secondBlock]
-
-theorem castAdd_not_mem_secondBlock (i : Fin a) : Fin.castAdd b i ∉ secondBlock a b := by
-  simp only [secondBlock, Finset.mem_map, Finset.mem_univ, true_and, Fin.natAddEmb_apply,
-    not_exists]
-  intro j h
-  have := congrArg Fin.val h
-  simp only [Fin.val_castAdd, Fin.val_natAdd] at this
-  omega
-
-/-- The two blocks are disjoint. -/
-theorem twoBlocks_disjoint (a b : ℕ) :
-    ∀ j j', j ≠ j' → Disjoint (twoBlocks a b j) (twoBlocks a b j') := by
-  have h : Disjoint (firstBlock a b) (secondBlock a b) := Finset.disjoint_left.2 fun _ hx hy => by
-    obtain ⟨i, -, rfl⟩ := Finset.mem_map.mp hx
-    exact castAdd_not_mem_secondBlock i hy
-  intro j j' hjj'
-  fin_cases j <;> fin_cases j' <;> first | exact absurd rfl hjj' | exact h | exact h.symm
-
-/-- Scaling the first block of `(u, v)`. -/
-theorem blockScale_firstBlock_append (t : ℝ) (u : EuclideanPoint a) (v : EuclideanPoint b) :
-    blockScale (firstBlock a b) t (Fin.append u v) = Fin.append (t • u) v := by
-  funext i
-  refine Fin.addCases (fun i => ?_) (fun j => ?_) i <;>
-    simp [blockScale, castAdd_mem_firstBlock, natAdd_not_mem_firstBlock]
-
-/-- Scaling the second block of `(u, v)`. -/
-theorem blockScale_secondBlock_append (t : ℝ) (u : EuclideanPoint a) (v : EuclideanPoint b) :
-    blockScale (secondBlock a b) t (Fin.append u v) = Fin.append u (t • v) := by
-  funext i
-  refine Fin.addCases (fun i => ?_) (fun j => ?_) i <;>
-    simp [blockScale, castAdd_not_mem_secondBlock, natAdd_mem_secondBlock]
-
-/-- `ℝ^a × ℝ^b ≃ ℝ^{a+b}`, `(u, v) ↦ (u, v)`, as a measurable equivalence. -/
-def appendMeasurableEquiv (a b : ℕ) :
-    EuclideanPoint a × EuclideanPoint b ≃ᵐ EuclideanPoint (a + b) :=
-  (MeasurableEquiv.sumPiEquivProdPi fun _ : Fin a ⊕ Fin b => ℝ).symm.trans
-    (MeasurableEquiv.piCongrLeft (fun _ : Fin (a + b) => ℝ) finSumFinEquiv)
-
-theorem appendMeasurableEquiv_apply (p : EuclideanPoint a × EuclideanPoint b) :
-    appendMeasurableEquiv a b p = Fin.append p.1 p.2 := by
-  funext i
-  refine Fin.addCases (fun i => ?_) (fun j => ?_) i <;>
-    simp [appendMeasurableEquiv, MeasurableEquiv.coe_piCongrLeft, Equiv.piCongrLeft_apply,
-      MeasurableEquiv.coe_sumPiEquivProdPi_symm]
-
-/-- **Lebesgue measure on `ℝ^{a+b}` is the product of those on `ℝ^a` and `ℝ^b`.** -/
-theorem measurePreserving_appendMeasurableEquiv :
-    MeasurePreserving (appendMeasurableEquiv a b) :=
-  (volume_measurePreserving_sumPiEquivProdPi_symm _).trans
-    (volume_measurePreserving_piCongrLeft _ _)
-
-/-- The Gaussian of `(u, v)` is the product of those of `u` and `v`. -/
-theorem gaussian_append (u : EuclideanPoint a) (v : EuclideanPoint b) :
-    gaussian (Fin.append u v) = gaussian u * gaussian v := by
-  rw [gaussian_eq_prod, gaussian_eq_prod, gaussian_eq_prod, Fin.prod_univ_add]
-  simp
-
-/-- The point `ω = (ω₁, ω₂)` of `S = S^{a−1} × S^{b−1} ⊂ ℝ^{a+b}` ([DSS92, II.2.1, p. 229]). -/
-def biSpherePoint (p : unitSphere a × unitSphere b) : EuclideanPoint (a + b) :=
-  Fin.append (euclideanSpaceEquiv a p.1) (euclideanSpaceEquiv b p.2)
-
-theorem continuous_biSpherePoint : Continuous (biSpherePoint (a := a) (b := b)) := by
-  refine continuous_pi fun i => Fin.addCases (fun i => ?_) (fun j => ?_) i
-  · simp only [biSpherePoint, Fin.append_left]
-    exact (continuous_apply i).comp ((euclideanSpaceEquiv a).continuous.comp
-      (continuous_subtype_val.comp continuous_fst))
-  · simp only [biSpherePoint, Fin.append_right]
-    exact (continuous_apply j).comp ((euclideanSpaceEquiv b).continuous.comp
-      (continuous_subtype_val.comp continuous_snd))
-
-/-- The surface measure `dΣ(ω) = dΣ(ω₁) dΣ(ω₂)` of `S = S^{a−1} × S^{b−1}`
-([DSS92, II.2.1, p. 229]). -/
-def biSphereMeasure (a b : ℕ) : Measure (unitSphere a × unitSphere b) :=
-  (sphereMeasure a).prod (sphereMeasure b)
-
-instance : IsFiniteMeasure (biSphereMeasure a b) := by
-  unfold biSphereMeasure; infer_instance
-
-/-- The product of the surface measures charges every nonempty open subset of `S`. -/
-instance : (biSphereMeasure a b).IsOpenPosMeasure := by
-  unfold biSphereMeasure; infer_instance
 
 /-- The restriction `P(ω)` to `S = S^{a−1} × S^{b−1}` of a Clifford polynomial on `ℝ^{a+b}`. -/
 def biSphereRestrict (P : CliffordPolynomial (a + b)) :

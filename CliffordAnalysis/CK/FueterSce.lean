@@ -8,7 +8,6 @@ module
 
 public import CliffordAnalysis.CK.Gegenbauer
 public import CliffordAnalysis.CK.HarmonicScalarPart
-public import Mathlib.Data.Nat.Factorial.BigOperators
 
 /-!
 # The Fueter–Sce theorem on polynomials

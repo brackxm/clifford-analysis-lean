@@ -58,6 +58,8 @@ noncomputable section
 open Filter Topology Set Real
 open scoped Matrix
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

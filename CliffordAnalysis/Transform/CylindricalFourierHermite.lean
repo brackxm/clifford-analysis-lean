@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Transform.CylindricalFourierSpectrum
-public import ClassicalAnalysis.SpecialFunctions.HypergeometricIntegrals
+public import ClassicalAnalysis.SpecialFunctions.CylindricalSpectrumIntegrals
 public import CliffordAnalysis.GeneralizedPower.FunkHeckeIntegrable
 public import CliffordAnalysis.FunctionTheory.CliffordOrthogonalPolynomials
 
@@ -28,7 +28,7 @@ The paper's computation, for every polynomial radial factor:
   `x P` and `x² P = −|x|² P`, `cylFourier_gaussRadialVecMonogenic_odd_funkHecke`,
   `cylFourier_gaussRadialVecMonogenic_even_funkHecke`);
 * the series in `ρ = |ξ|`: the radial integrals `∫ e^{−r²/2} r^{2ℓ+N} q(r²) dr` are those of `q = 1`
-  times `∑ᵢ qᵢ 2ⁱ ((2ℓ + N + 1)/2)ᵢ` (`integral_exp_mul_pow_mul_eval_eq`), so the coefficients are
+  times `∑ᵢ qᵢ 2ⁱ ((2ℓ + N + 1)/2)ᵢ` (`ClassicalAnalysis.integral_exp_mul_pow_mul_eval_eq`), so the coefficients are
   those of [BDeSS10b] times that factor (`hasSum_cylEvenProfile`, `hasSum_cylOddProfile`);
 * for the Laguerre factor `2ᵖ p! L_p^{c−1}` the factor is `2ᵖ (c)_p ₂F₁(−p, n + c; c; 2)`
   ([MOS, p. 245]) and the spectrum is the sum
@@ -42,8 +42,8 @@ The paper's computation, for every polynomial radial factor:
   (`cylFourier_gaussRadialVecMonogenic_hermiteLaguerre_odd`, `_even`).
 
 Remark 1 of the paper (`k = 0`): [GR, p. 427, formula 4]
-(`integral_rpow_mul_one_sub_sq_rpow_mul_cos`, Clifford-free, placed here beside the Beta
-integral `integral_rpow_mul_one_sub_sq_rpow` it uses), the transform of
+(`ClassicalAnalysis.integral_rpow_mul_one_sub_sq_rpow_mul_cos`, Clifford-free, in
+`ClassicalAnalysis/SpecialFunctions/CylindricalSpectrumIntegrals`), the transform of
 `H_{2p,0}(√2 x) e^{−|x|²/2}` as a `₁F₂` integral (`cylFourier_hermiteLaguerre_zero`) and as the
 `₂F₂` sum (`cylFourier_hermiteLaguerre_zero_closed`), and the integral formula the two give
 (`integral_generalizedLaguerre_mul_hyp1F2`).  Also the orthonormality of the normalized basis
@@ -87,14 +87,6 @@ theorem gaussRadialMonogenic_one (P : CliffordPolynomial m) :
 theorem gaussRadialVecMonogenic_one (P : CliffordPolynomial m) :
     gaussRadialVecMonogenic 1 P = gaussVecMonogenic P := by
   funext x; simp [gaussRadialVecMonogenic]
-
-/-- `|√2 x|²/2 = |x|²`. -/
-theorem euclideanNormSq_sqrt_two_smul_ofLp (x : E) :
-    euclideanNormSq (√2 • WithLp.ofLp x) / 2 = ‖x‖ ^ 2 := by
-  rw [EuclideanSpace.norm_sq_eq, euclideanNormSq]
-  simp only [Pi.smul_apply, smul_eq_mul, mul_pow, Real.sq_sqrt zero_le_two, ← Finset.mul_sum,
-    Real.norm_eq_abs, sq_abs]
-  ring
 
 /-- **[BDeSS08, (1)–(2)]**: `φ_{2p,P}(x) = 2^{k/2} H_{2p,k}(√2 x) P(x) e^{−|x|²/2}` with
 `H_{2p,k}(√2 x) = 2ᵖ p! L_p^{m/2+k−1}(|x|²)`. -/
@@ -524,32 +516,6 @@ theorem cylFourier_gaussRadialVecMonogenic_even_oddProfile (hm : 3 ≤ m) {k : �
   simp only [hc, integral_const_mul]
   ring
 
-/-! ## The radial integrals -/
-
-/-- `∫₀^∞ e^{−r²/2} r^{N+2i} dr = 2ⁱ ((N + 1)/2)ᵢ ∫₀^∞ e^{−r²/2} rᴺ dr`. -/
-theorem integral_exp_mul_pow_add_two_mul (N i : ℕ) :
-    ∫ r in Ioi (0 : ℝ), Real.exp (-r ^ 2 / 2) * r ^ (N + 2 * i) =
-      2 ^ i * (ascPochhammer ℝ i).eval (((N : ℝ) + 1) / 2) *
-        ∫ r in Ioi (0 : ℝ), Real.exp (-r ^ 2 / 2) * r ^ N := by
-  have hx : (0 : ℝ) < ((N : ℝ) + 1) / 2 := by positivity
-  have hG := Gamma_add_nat_eq_ascPochhammer_mul hx i
-  rw [integral_exp_mul_pow, integral_exp_mul_pow,
-    show (((N + 2 * i : ℕ) : ℝ) + 1) / 2 = ((N : ℝ) + 1) / 2 + i by push_cast; ring, hG,
-    show ((N : ℝ) + 1) / 2 + i - 1 = (((N : ℝ) + 1) / 2 - 1) + i by ring,
-    Real.rpow_add two_pos, Real.rpow_natCast]
-  ring
-
-/-- **The radial integral against `q(r²)`**: `∫₀^∞ e^{−r²/2} rᴺ q(r²) dr
-= [∑ᵢ qᵢ 2ⁱ ((N + 1)/2)ᵢ] ∫₀^∞ e^{−r²/2} rᴺ dr`. -/
-theorem integral_exp_mul_pow_mul_eval_eq (N : ℕ) (q : ℝ[X]) :
-    ∫ r in Ioi (0 : ℝ), Real.exp (-r ^ 2 / 2) * r ^ N * q.eval (r ^ 2) =
-      radialFactor q (((N : ℝ) + 1) / 2) *
-        ∫ r in Ioi (0 : ℝ), Real.exp (-r ^ 2 / 2) * r ^ N := by
-  rw [integral_exp_mul_pow_mul_eval, radialFactor, sum_mul]
-  refine sum_congr rfl fun i _ => ?_
-  rw [integral_exp_mul_pow_add_two_mul]
-  ring
-
 /-! ## The series -/
 
 /-- **The even profile as a series**, `k = 2j`, `m ≥ 3`: with `c = k + m/2`,
@@ -919,10 +885,6 @@ theorem cylFourier_gaussRadialMonogenic_hermiteLaguerre_even_gegenbauer (hm : 3 
   rw [integral_mul_weight_legendreSpace hm]
   simp only [hL, hC, hκ, mul_comm, mul_assoc, mul_left_comm]
 
-@[deprecated (since := "2026-11-18")]
-alias cylFourier_gaussRadialMonogenic_hermiteLaguerre_equation_4 :=
-  cylFourier_gaussRadialMonogenic_hermiteLaguerre_even_gegenbauer
-
 /-- **[BDeSS08, p. 3], A) `k` even**, the series after (4), `m ≥ 3`:
 `𝓕_cyl[H_{2p,k}(√2 x) P_k(x) e^{−|x|²/2}](ξ) = 2^{p+k/2}√π Γ(m/2 + k + p)/(Γ((1 − k)/2)
 Γ((k + m − 1)/2) Γ(m/2 + k)) P_k(ξ)
@@ -975,68 +937,6 @@ theorem cylFourier_gaussRadialMonogenic_hermiteLaguerre_even_series (hm : 3 ≤ 
   linear_combination (-(ρ ^ (2 * j) * 2 ^ p * A * T * ρ ^ (2 * n))) * hcoef
 
 /-! ## Remark 1: `k = 0` -/
-
-/-- **[GR, p. 427, formula 4 with `u = 1`]**: for `ν, μ > 0`,
-`∫₀¹ x^{2ν−1} (1 − x²)^{μ−1} cos(ax) dx = ½ Γ(μ) Γ(ν)/Γ(μ + ν) ₁F₂(ν; 1/2, ν + μ; −a²/4)`, the
-`cos` series integrated term by term against the Beta integrals
-`∫₀¹ x^{2ν+2n−1} (1 − x²)^{μ−1} dx = Γ(ν + n) Γ(μ)/(2Γ(ν + n + μ))`. -/
-theorem integral_rpow_mul_one_sub_sq_rpow_mul_cos {ν μ : ℝ} (hν : 0 < ν) (hμ : 0 < μ) (a : ℝ) :
-    ∫ x in (0 : ℝ)..1, x ^ (2 * ν - 1) * (1 - x ^ 2) ^ (μ - 1) * Real.cos (a * x) =
-      1 / 2 * (Gamma μ * Gamma ν / Gamma (μ + ν)) * hyp1F2 ν (1 / 2) (ν + μ) (-a ^ 2 / 4) := by
-  rw [show 1 / 2 * (Gamma μ * Gamma ν / Gamma (μ + ν)) = Gamma μ * Gamma ν / (2 * Gamma (μ + ν)) by
-    ring]
-  set F : ℝ → ℝ := fun x => x ^ (2 * ν - 1) * (1 - x ^ 2) ^ (μ - 1) with hF
-  have hFi : IntervalIntegrable F volume 0 1 :=
-    intervalIntegrable_rpow_mul_one_sub_sq_rpow (by linarith) (by linarith)
-  have hmeas := (intervalIntegrable_iff.1 hFi).aestronglyMeasurable
-  have key := intervalIntegral.hasSum_integral_of_dominated_convergence
-    (F := fun n x => F x * ((-1) ^ n * (a * x) ^ (2 * n) / ((2 * n)! : ℝ)))
-    (f := fun x => F x * Real.cos (a * x))
-    (fun n x => |F x| * (|a| ^ (2 * n) / ((2 * n)! : ℝ)))
-    (fun n => hmeas.mul (Continuous.aestronglyMeasurable (by fun_prop)))
-    (fun n => Eventually.of_forall fun x hx => by
-      rw [uIoc_of_le zero_le_one] at hx
-      rw [Real.norm_eq_abs, abs_mul]
-      refine mul_le_mul_of_nonneg_left ?_ (abs_nonneg _)
-      rw [abs_div, abs_mul, abs_pow, abs_pow, abs_neg, abs_one, one_pow, one_mul, abs_mul,
-        Nat.abs_cast]
-      refine div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity)
-        (mul_le_of_le_one_right (abs_nonneg a) ?_) _) (by positivity)
-      rw [abs_of_pos hx.1]; exact hx.2)
-    (Eventually.of_forall fun x _ => ((Real.hasSum_cosh |a|).mul_left |F x|).summable)
-    (by
-      have he : (fun x => ∑' n, |F x| * (|a| ^ (2 * n) / ((2 * n)! : ℝ))) =
-          fun x => Real.cosh |a| * |F x| := funext fun x => by
-        rw [((Real.hasSum_cosh |a|).mul_left |F x|).tsum_eq]; ring
-      rw [he]
-      exact hFi.abs.const_mul _)
-    (Eventually.of_forall fun x _ =>
-      ((Real.hasSum_cos (a * x)).mul_left (F x)).congr_fun fun n => by ring)
-  have hT := (hasSum_hyp1F2 ν (by norm_num : (0 : ℝ) < 1 / 2) (by linarith : 0 < ν + μ)
-    (-a ^ 2 / 4)).mul_left (Gamma μ * Gamma ν / (2 * Gamma (μ + ν)))
-  refine key.unique (hT.congr_fun fun n => ?_)
-  have hmom : ∫ x in (0 : ℝ)..1, F x * ((-1) ^ n * (a * x) ^ (2 * n) / ((2 * n)! : ℝ)) =
-      (-1) ^ n * a ^ (2 * n) / ((2 * n)! : ℝ) *
-        ∫ x in (0 : ℝ)..1, x ^ (2 * ν - 1 + (2 * n : ℕ)) * (1 - x ^ 2) ^ (μ - 1) := by
-    rw [← intervalIntegral.integral_const_mul]
-    refine intervalIntegral.integral_congr_ae (Eventually.of_forall fun x hx => ?_)
-    rw [uIoc_of_le zero_le_one] at hx
-    rw [Real.rpow_add hx.1, Real.rpow_natCast, hF]
-    ring
-  have hB := integral_rpow_mul_one_sub_sq_rpow (β := 2 * ν - 1 + (2 * n : ℕ)) (γ := μ - 1)
-    (by have := (2 * n : ℕ).cast_nonneg (α := ℝ); linarith) (by linarith)
-  rw [show (2 * ν - 1 + ((2 * n : ℕ) : ℝ) + 1) / 2 = ν + n by push_cast; ring,
-    show μ - 1 + 1 = μ by ring, show ν + n + (μ - 1) + 1 = ν + μ + n by ring] at hB
-  have e1 := Gamma_add_nat_eq_ascPochhammer_mul hν n
-  have e2 := Gamma_add_nat_eq_ascPochhammer_mul (x := ν + μ) (by linarith) n
-  have hf := factorial_two_mul_eq n
-  have hp1 := (ascPochhammer_pos n (1 / 2 : ℝ) (by norm_num)).ne'
-  have hp2 := (ascPochhammer_pos n (ν + μ) (by linarith)).ne'
-  have hG := (Gamma_pos_of_pos (by linarith : 0 < ν + μ)).ne'
-  have hl : (n ! : ℝ) ≠ 0 := by positivity
-  rw [hmom, hB, e1, e2, hf, show (-a ^ 2 / 4) ^ n = (-1) ^ n * a ^ (2 * n) / 4 ^ n by
-    rw [pow_mul, div_pow, neg_pow], show μ + ν = ν + μ by ring]
-  field_simp
 
 /-- `P_{0,m} = 1`. -/
 theorem legendreSpace_zero_eval (m : ℕ) (t : ℝ) : (legendreSpace m 0).eval t = 1 := by

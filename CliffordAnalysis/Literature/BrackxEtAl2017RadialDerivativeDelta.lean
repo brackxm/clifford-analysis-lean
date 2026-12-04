@@ -5,7 +5,9 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Distribution.RadialDeltaRelations
+public import ClassicalAnalysis.RadialDistribution.RadialDeltaRelations
+public import CliffordAnalysis.Distribution.Basic
+public import CliffordAnalysis.Spherical.Spin.Rotation
 
 /-!
 # [BSV17]: On the radial derivative of the delta distribution
@@ -67,7 +69,7 @@ Where the formal statement departs from the paper:
 * not restated: Corollary 1 apart from its scalar formula `(−1)ᵏ∂_r^{2k}δ = …∂^{2k}δ`, that is
   `(ω∂_r)^{2k}δ`, `(ω∂_r)^{2k+1}δ` and the formulas for `(ω∂_r)∂^{2k}δ`, `(ω∂_r)∂^{2k+1}δ`, which
   involve multiplication by `ω`; Proposition 3 (ii)–(iv), with odd powers of `r` or `∂_r`, which
-  are signumdistributions (§7) — the signumdistributions of `Distribution/Signum.lean` are
+  are signumdistributions (§7) — the signumdistributions of `ClassicalAnalysis/RadialDistribution/Signum.lean` are
   functionals on `ωD(ℝ^m)` and do not give `rT`, `ωT` or `∂_r` of a (signum)distribution; the
   invariances `δ(Ax) = δ(x)`, `A ∈ SO(m)`, `δ(−x) = δ(x)` and `δ(ax) = |a|^{−m}δ(x)` of §1, which need
   the composition of a distribution with a linear map; `∂_ωδ = 0` and `Δ*δ = 0` of §3, which need
@@ -85,6 +87,8 @@ read.
 noncomputable section
 
 open scoped Distributions
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis.BSV17
 

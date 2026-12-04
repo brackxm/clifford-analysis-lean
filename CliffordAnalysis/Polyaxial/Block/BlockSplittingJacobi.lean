@@ -38,6 +38,8 @@ noncomputable section
 
 open Finset
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- The blocks of `![a + 1, b + 1]` are `twoBlocks (a + 1) (b + 1)`. -/

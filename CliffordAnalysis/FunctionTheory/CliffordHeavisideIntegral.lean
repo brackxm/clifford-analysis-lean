@@ -45,6 +45,8 @@ noncomputable section
 
 open TensorProduct Polynomial MeasureTheory Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

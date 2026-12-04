@@ -55,6 +55,8 @@ noncomputable section
 open scoped BigOperators
 open MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

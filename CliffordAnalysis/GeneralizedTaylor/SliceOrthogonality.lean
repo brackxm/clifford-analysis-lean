@@ -50,6 +50,8 @@ noncomputable section
 
 open MvPolynomial MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {a b : ℕ}

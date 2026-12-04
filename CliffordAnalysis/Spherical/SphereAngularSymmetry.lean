@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Spherical.BallDivergence
+public import ClassicalAnalysis.Sphere.BallDivergence
 public import CliffordAnalysis.Spherical.SphericalDiracL2
 public import CliffordAnalysis.Spherical.CauchyKernel
 

@@ -24,6 +24,8 @@ its statements, word for word, with `sorry`, importing what it imports.
 
 public section
 
+open ClassicalAnalysis
+
 open Real Polynomial MeasureTheory ClassicalAnalysis
 
 open ClassicalAnalysis Real MeasureTheory

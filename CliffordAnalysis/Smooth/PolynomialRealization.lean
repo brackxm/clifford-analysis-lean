@@ -8,16 +8,13 @@ module
 
 public import CliffordAnalysis.Polynomial.Position
 public import CliffordAnalysis.Smooth.Derivative
-public import Mathlib.Algebra.MvPolynomial.Funext
-public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 /-!
 # Smooth realization of Euclidean Clifford polynomials
 
-This file first treats scalar multivariate polynomials as ordinary real-valued functions.
-The key bridge theorem identifies the analytic coordinate derivative of evaluation with
-formal `MvPolynomial.pderiv`.  The Clifford-valued tensor realization is then built by
-tensor-product linearity from `(a ⊗ p)♯(x) = p(x) • a`.
+The scalar realization `scalarPolynomialRealize`, whose coordinate derivatives are the formal
+`MvPolynomial.pderiv` (`ClassicalAnalysis/Calculus/PolynomialRealization.lean`), extends to
+Clifford polynomials by tensor-product linearity from `(a ⊗ p)♯(x) = p(x) • a`.
 -/
 
 @[expose] public section
@@ -26,73 +23,9 @@ open scoped ContDiff
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
-
-/-- Realize a real multivariate polynomial as its Euclidean evaluation function. -/
-def scalarPolynomialRealize (n : ℕ) :
-    MvPolynomial (Fin n) ℝ →ₗ[ℝ] (EuclideanPoint n → ℝ) where
-  toFun p := fun x => MvPolynomial.eval x p
-  map_add' p q := by
-    funext x
-    simp
-  map_smul' c p := by
-    funext x
-    simp [MvPolynomial.smul_eq_C_mul]
-
-/-- Value of scalar polynomial realization; true by `rfl`, since `scalarPolynomialRealize`
-is *defined* by this formula. -/
-@[simp]
-theorem scalarPolynomialRealize_apply
-    {n : ℕ} (p : MvPolynomial (Fin n) ℝ) (x : EuclideanPoint n) :
-    scalarPolynomialRealize n p x = MvPolynomial.eval x p :=
-  rfl
-
-/-- Along the `v`-th coordinate line, evaluation of a real polynomial in any set of variables has
-the derivative obtained by evaluating the formal partial derivative. -/
-theorem mvPolynomial_hasDerivAt_update {σ : Type*} [DecidableEq σ] (q : MvPolynomial σ ℝ)
-    (v : σ) (y : σ → ℝ) :
-    HasDerivAt (fun t : ℝ => MvPolynomial.eval (Function.update y v t) q)
-      (MvPolynomial.eval y (MvPolynomial.pderiv v q)) (y v) := by
-  induction q using MvPolynomial.induction_on with
-  | C a =>
-      convert! (hasDerivAt_const (y v) a) using 1 <;> simp
-  | add p q hp hq =>
-      convert! hp.add hq using 1
-      · funext t
-        simp
-      · simp
-  | mul_X p w hp =>
-      by_cases hwv : w = v
-      · subst w
-        convert! hp.mul (hasDerivAt_id (𝕜 := ℝ) (y v)) using 1
-        · funext t
-          simp
-        · simp [add_comm, mul_comm]
-      · convert! hp.mul (hasDerivAt_const (y v) (y w)) using 1
-        · funext t
-          simp [hwv]
-        · simp [hwv, mul_comm]
-
-/-- Coordinate differentiation commutes with scalar polynomial realization. -/
-theorem smoothScalarPartial_scalarPolynomialRealize
-    {n : ℕ} (i : Fin n) (p : MvPolynomial (Fin n) ℝ) :
-    smoothScalarPartial i (scalarPolynomialRealize n p) =
-      scalarPolynomialRealize n (MvPolynomial.pderiv i p) := by
-  funext x
-  exact (mvPolynomial_hasDerivAt_update p i x).deriv
-
-/-- Every scalar polynomial realization is smooth. -/
-theorem scalarPolynomialRealize_contDiff
-    {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
-    ContDiff ℝ ∞ (scalarPolynomialRealize n p) := by
-  change ContDiff ℝ ∞ (fun x : EuclideanPoint n => MvPolynomial.eval x p)
-  induction p using MvPolynomial.induction_on with
-  | C a =>
-      convert! (contDiff_const : ContDiff ℝ ∞ (fun _ : EuclideanPoint n => a)) using 1 ; simp
-  | add p q hp hq =>
-      convert! hp.add hq using 1 ; simp
-  | mul_X p j hp =>
-      convert! hp.mul (contDiff_apply ℝ (fun _ => ℝ) j) using 1 ; simp
 
 /-- The bilinear map underlying realization of Clifford-valued polynomials. -/
 def cliffordPolynomialRealizeBilinear (n : ℕ) :
@@ -135,6 +68,12 @@ theorem cliffordPolynomialRealize_tmul
     cliffordPolynomialRealize n (CliffordPolynomial.tmul a p) x =
       MvPolynomial.eval x p • a := by
   rfl
+
+/-- The realized constant `1`. -/
+theorem cliffordPolynomialRealize_ofClifford_one {n : ℕ} (x : EuclideanPoint n) :
+    cliffordPolynomialRealize n (CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra n)) x = 1 := by
+  rw [CliffordPolynomial.ofClifford, cliffordPolynomialRealize_tmul]
+  simp
 
 /-- Realization is multiplicative: `(FG)(x) = F(x) G(x)`. -/
 theorem cliffordPolynomialRealize_mul {n : ℕ} (F G : CliffordPolynomial n) (x : EuclideanPoint n) :

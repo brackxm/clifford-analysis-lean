@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Hardy.PoissonConeLimit
 public import ClassicalAnalysis.Lp.WeakLpLimit
-public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 
 /-!
 # Monogenic functions with bounded `Lᵖ` means, `1 < p < ∞`
@@ -40,6 +39,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Set
 open scoped ENNReal BoundedContinuousFunction
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

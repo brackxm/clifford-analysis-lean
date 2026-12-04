@@ -37,6 +37,8 @@ open scoped BigOperators
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 /-- Every classical Fueter polynomial is CK-monogenic. -/
 theorem ckDirac_ckFueterPolynomial {n : ℕ} (α : Fin n →₀ ℕ) :
     ckDirac (ckFueterPolynomial α) = 0 :=

@@ -100,6 +100,11 @@ theorem cliffordCoordMul_cliffordC_right (x : CliffordCoordVec m) (b : Euclidean
     cliffordCoordMul x (cliffordC m b) = cliffordMulRightC b x := by
   rw [cliffordCoordMul_def, cliffordMulRightCC_cliffordC]
 
+/-- `μ 1 = μ` in `ℂ_m`. -/
+theorem cliffordCoordMul_cliffordC_one_right (x : CliffordCoordVec m) :
+    cliffordCoordMul x (cliffordC m 1) = x := by
+  rw [cliffordCoordMul_cliffordC_right, cliffordMulRightC_one_apply]
+
 theorem cliffordCoordMul_cliffordC_left (b : EuclideanCliffordAlgebra m) (x : CliffordCoordVec m) :
     cliffordCoordMul (cliffordC m b) x = cliffordMulC b x := by
   have h : (cliffordCoordMulL m (cliffordC m b) : CliffordCoordVec m →ₗ[ℂ] CliffordCoordVec m) =
@@ -111,6 +116,10 @@ theorem cliffordCoordMul_cliffordC_left (b : EuclideanCliffordAlgebra m) (x : Cl
 
 theorem cliffordCoordMul_add_left (x x' y : CliffordCoordVec m) :
     cliffordCoordMul (x + x') y = cliffordCoordMul x y + cliffordCoordMul x' y := by
+  simp [cliffordCoordMul]
+
+theorem cliffordCoordMul_sub_left (x x' y : CliffordCoordVec m) :
+    cliffordCoordMul (x - x') y = cliffordCoordMul x y - cliffordCoordMul x' y := by
   simp [cliffordCoordMul]
 
 theorem cliffordCoordMul_add_right (x y y' : CliffordCoordVec m) :

@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Smooth.PolynomialRealization
-public import Mathlib.Analysis.Calculus.Deriv.Shift
 
 /-!
 # The smooth Euclidean Dirac operator
@@ -25,6 +24,8 @@ smooth monogenic function.  `D` commutes with translations (`smoothDirac_comp_ad
 @[expose] public section
 
 noncomputable section
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

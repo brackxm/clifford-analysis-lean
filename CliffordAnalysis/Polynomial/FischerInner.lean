@@ -8,12 +8,14 @@ module
 
 public import CliffordAnalysis.Polynomial.FischerDirectSum
 public import CliffordAnalysis.Polynomial.RightDirac
-public import CliffordAnalysis.Scalar.FischerInner
+public import ClassicalAnalysis.PolynomialFischer.FischerInner
+public import CliffordAnalysis.Polynomial.ScalarFischerBridge
+public import CliffordAnalysis.Polynomial.HarmonicDimension
 
 /-!
 # The Clifford-valued Fischer form
 
-`Scalar/FischerInner.lean` supplies the real Fischer inner product `⟨p, q⟩ = ∑_α α!(coeff α p)
+`ClassicalAnalysis/PolynomialFischer/FischerInner.lean` supplies the real Fischer inner product `⟨p, q⟩ = ∑_α α!(coeff α p)
 (coeff α q)` on `MvPolynomial (Fin n) ℝ`.  Audit finding `W12` records what it leaves out: the
 Fischer form of the Clifford-analysis literature is **`Cl_{0,n}`-valued**, built from the
 Clifford conjugation `a ↦ ā`, and it is the form for which the *monogenic* Fischer decomposition
@@ -88,6 +90,8 @@ open scoped BigOperators
 noncomputable section
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-! ## Clifford conjugation -/
 
@@ -456,19 +460,12 @@ theorem cliffordFischerInner_polynomialRadiusSq
     cliffordFischerInner_polynomialPosition, cliffordFischerInner_polynomialPosition,
     polynomialDirac_sq, cliffordFischerInner_neg_right, neg_neg, neg_neg]
 
-@[deprecated (since := "2026-11-18")]
-alias cliffordFischerInner_polynomialRadiusSquared := cliffordFischerInner_polynomialRadiusSq
-
 /-- A harmonic Clifford polynomial is orthogonal to every `|x|²`-multiple. -/
 theorem cliffordFischerInner_polynomialRadiusSq_eq_zero_of_harmonic
     {n : ℕ} {g : CliffordPolynomial n} (hg : PolynomialHarmonic g) (f : CliffordPolynomial n) :
     cliffordFischerInner (polynomialRadiusSq f) g = 0 := by
   rw [cliffordFischerInner_polynomialRadiusSq, show polynomialLaplacian g = 0 from hg,
     cliffordFischerInner_zero_right]
-
-@[deprecated (since := "2026-11-18")]
-alias cliffordFischerInner_polynomialRadiusSquared_eq_zero_of_harmonic :=
-  cliffordFischerInner_polynomialRadiusSq_eq_zero_of_harmonic
 
 /-- A harmonic Clifford polynomial is orthogonal to every positive radial power: the
 orthogonality of the harmonic summand in the Clifford-valued harmonic Fischer decomposition. -/

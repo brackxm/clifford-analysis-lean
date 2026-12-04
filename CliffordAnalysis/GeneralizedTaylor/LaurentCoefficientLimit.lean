@@ -69,6 +69,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## The four pieces of `ϕ dσ f` -/

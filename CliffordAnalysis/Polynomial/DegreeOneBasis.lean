@@ -27,6 +27,8 @@ noncomputable section
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 /-- The coordinate basis of scalar homogeneous polynomials of degree one. -/
 noncomputable def scalarHomogeneousLinearBasis (n : ℕ) :
     Module.Basis (Fin n) ℝ (ScalarHomogeneousPolynomial n 1) :=

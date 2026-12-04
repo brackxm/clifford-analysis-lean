@@ -1459,4 +1459,60 @@ theorem isOpen_upperHS : IsOpen {q : 𝔼 × ℝ | 0 < q.2} := isOpen_lt continu
 
 theorem isOpen_lowerHS : IsOpen {q : 𝔼 × ℝ | q.2 < 0} := isOpen_lt continuous_snd continuous_const
 
+/-! ## The kernel of the Cauchy transform -/
+
+/-- `C⁺[g − ē₀H g] = 0`, `m ≥ 1`: `g − ē₀H g ∈ H²(ℝᵐ)^⊥`. -/
+theorem cauchyPlusL2_sub_conjGenZeroL2_hilbertL2 (hm : 0 < m) (g : L2) :
+    cauchyPlusL2 m (g - cliffordL2 m (conjGenZeroOp m) (hilbertL2 m g)) = 0 := by
+  rw [cauchyPlusL2_apply, map_sub, map_sub, hilbertL2_conjGenZeroL2, map_neg, conjGenZeroL2_conjGenZeroL2,
+    neg_neg, hilbertL2_hilbertL2 hm]
+  simp
+
+/-- **The Cauchy transform on `L²(ℝᵐ)` is not injective on `x₀ > 0`**, `m ≥ 1`: some `f ≠ 0` (in `H²(ℝᵐ)^⊥`) has
+`C[f] = 0` on the upper half space. -/
+theorem exists_ne_zero_cauchyTransformL2_eq_zero (hm : 0 < m) :
+    ∃ f : L2, f ≠ 0 ∧ ∀ q : 𝔼 × ℝ, 0 < q.2 → cauchyTransformL2 m f q = 0 := by
+  have hC : ∀ g : L2, ∀ q : 𝔼 × ℝ, 0 < q.2 →
+      cauchyTransformL2 m (g - cliffordL2 m (conjGenZeroOp m) (hilbertL2 m g)) q = 0 := fun g q hq => by
+    rw [cauchyTransformL2_eq_poissonL2 _ hq, cauchyPlusL2_sub_conjGenZeroL2_hilbertL2 hm,
+      ← zero_smul ℂ (0 : L2), poissonL2_smul, zero_smul]
+  by_contra! h
+  have hfix : ∀ g : L2, cliffordL2 m (conjGenZeroOp m) (hilbertL2 m g) = g := fun g => by
+    by_contra hg
+    exact (h _ (sub_ne_zero.2 (Ne.symm hg))).elim fun q hq => hq.2 (hC g q hq.1)
+  have h0 : ∀ g : L2, g = 0 := fun g => by
+    have h1 := hfix (cliffordL2 m (conjGenZeroOp m) g)
+    rw [hilbertL2_conjGenZeroL2, map_neg, conjGenZeroL2_conjGenZeroL2, neg_neg] at h1
+    have h2 := hfix g
+    rw [h1, conjGenZeroL2_conjGenZeroL2] at h2
+    have h3 : (2 : ℂ) • g = 0 := by
+      rw [two_smul]; nth_rewrite 1 [← h2]; exact neg_add_cancel g
+    exact (smul_eq_zero.1 h3).resolve_left two_ne_zero
+  have hb : volume (Metric.ball (0 : 𝔼) 1) ≠ ⊤ := measure_ball_lt_top.ne
+  have hb0 : volume (Metric.ball (0 : 𝔼) 1) ≠ 0 := (Metric.measure_ball_pos volume _ one_pos).ne'
+  obtain ⟨c, hc⟩ := exists_ne (0 : CliffordC m)
+  have := h0 (indicatorConstLp 2 measurableSet_ball hb c)
+  rw [← norm_eq_zero, norm_indicatorConstLp two_ne_zero ENNReal.ofNat_ne_top] at this
+  rcases mul_eq_zero.1 this with h3 | h3
+  · exact hc (norm_eq_zero.1 h3)
+  · exact (Real.rpow_pos_of_pos (ENNReal.toReal_pos hb0 hb) _).ne' h3
+
+/-- **The Cauchy integral and `H²(ℝ₊^{m+1}) ≅ H²(ℝᵐ)`**, `m ≥ 1`: `C[f] ∈ H²(ℝ₊^{m+1})` for `f ∈ L²(ℝᵐ)`; every
+`F ∈ H²(ℝ₊^{m+1})` is `C[g]` for some `g ∈ H²(ℝᵐ)`; and `C` is injective on `H²(ℝᵐ)`. -/
+theorem cauchyTransformL2_hardy_iso (hm : 0 < m) :
+    (∀ f : L2, IsHardyUpperHS (cauchyTransformL2 m f)) ∧
+    (∀ F : 𝔼 × ℝ → CliffordC m, IsHardyUpperHS F →
+      ∃ g ∈ euclideanHardyL2 m, ∀ q : 𝔼 × ℝ, 0 < q.2 → F q = cauchyTransformL2 m g q) ∧
+    ∀ g ∈ euclideanHardyL2 m, ∀ g' ∈ euclideanHardyL2 m,
+      (∀ q : 𝔼 × ℝ, 0 < q.2 → cauchyTransformL2 m g q = cauchyTransformL2 m g' q) → g = g' := by
+  refine ⟨isHardyUpperHS_cauchyTransformL2 hm, fun F hF => ?_, fun g hg g' hg' h => ?_⟩
+  · obtain ⟨g, hg, hC, -, -⟩ := hF.exists_boundary hm
+    exact ⟨g, hg, hC⟩
+  · refine eq_of_tendsto_L2 (isHardyUpperHS_cauchyTransformL2 hm g).2.1 (tendsto_cauchyTransformL2 hg)
+      ((tendsto_cauchyTransformL2 hg').congr' ?_)
+    filter_upwards [self_mem_nhdsWithin] with z (hz : 0 < z)
+    refine integral_congr_ae (Eventually.of_forall fun x => ?_)
+    simp only
+    rw [h (x, z) hz]
+
 end CliffordAnalysis

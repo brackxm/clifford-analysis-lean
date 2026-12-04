@@ -8,7 +8,8 @@ module
 
 public import CliffordAnalysis.Distribution.RightDirac
 public import CliffordAnalysis.Smooth.Inversion
-public import CliffordAnalysis.Spherical.RadialIntegrability
+public import ClassicalAnalysis.Sphere.RadialIntegrability
+public import CliffordAnalysis.Spherical.Restriction
 
 /-!
 # `D E = E D = δ`: the Cauchy kernel is a fundamental solution
@@ -22,13 +23,13 @@ locally integrable, property (3), and, as a left and as a right distribution, sa
 `fundamentalSolution n x = −x / (σ(S^{n−1}) |x|ⁿ) = −σ(S^{n−1})⁻¹ · cauchyKernel n x`,
 
 where `cauchyKernel n x = x/|x|ⁿ` is the unnormalized kernel of `Smooth/CauchyKernel.lean` and
-`σ(S^{n−1}) = 2π^{n/2}/Γ(n/2)` is `(sphereMeasure n).real univ` (`Spherical/Polar.lean`).
+`σ(S^{n−1}) = 2π^{n/2}/Γ(n/2)` is `(sphereMeasure n).real univ` (`ClassicalAnalysis/Sphere/Polar.lean`).
 
 ## Main results
 
 * `locallyIntegrable_cliffordCoordinates_cauchyKernel` — the kernel is locally integrable on
   `ℝⁿ`, for every `n` (property (3)); its size is `|x|^{1−n}`
-  (`Spherical/RadialIntegrability.lean`).
+  (`ClassicalAnalysis/Sphere/RadialIntegrability.lean`).
 * `distributionalDirac_cliffordOfFun_cauchyKernel` — `D (x/|x|ⁿ) = −σ(S^{n−1}) δ`, for every
   `n` (at `n = 0` both sides are `0`), and `distributionalRightDirac_cliffordOfFun_cauchyKernel`,
   `(x/|x|ⁿ) D = −σ(S^{n−1}) δ`.
@@ -78,6 +79,8 @@ noncomputable section
 
 open MeasureTheory Set Filter Topology TopologicalSpace
 open scoped Distributions ContDiff
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -313,9 +316,6 @@ theorem hasDerivAt_pow_mul_sq_add_one_rpow (hn : 0 < n) (r : ℝ) :
   simp only [Nat.add_sub_cancel, pow_succ]
   push_cast
   ring
-
-@[deprecated (since := "2026-11-18")] alias hasDerivAt_radialPrimitive :=
-  hasDerivAt_pow_mul_sq_add_one_rpow
 
 /-- The radial primitive tends to `1` at infinity. -/
 theorem tendsto_radialPrimitive :

@@ -41,7 +41,11 @@ noncomputable section
 
 open Finset TensorProduct
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-! ### The grade involution of Clifford polynomials -/
 

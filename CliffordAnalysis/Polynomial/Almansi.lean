@@ -10,7 +10,7 @@ public import CliffordAnalysis.Polynomial.DiracTermination
 public import CliffordAnalysis.Polynomial.FischerDirectSum
 public import CliffordAnalysis.Polynomial.HomogeneousComponent
 public import CliffordAnalysis.Polynomial.PositionPowerDirac
-public import CliffordAnalysis.Scalar.Almansi
+public import ClassicalAnalysis.PolynomialFischer.Almansi
 
 /-!
 # The Almansi decomposition of `ker Dᵐ`
@@ -51,7 +51,7 @@ one degree at a time.
 
 `n = 0` is excluded: there `D = 0` and `x = 0`, so `ker Dᵐ` is everything while the right-hand
 side is the constants.  The scalar half, `ker Δᵐ = ⨁_{j<m} |x|^{2j} · ker Δ`, is
-`CliffordAnalysis.Scalar.Almansi`.
+`ClassicalAnalysis.PolynomialFischer.Almansi`.
 -/
 
 @[expose] public section
@@ -579,9 +579,6 @@ theorem almansiPiece_iSupIndep {n : ℕ} (hn : 0 < n) (m : ℕ) :
   have hj := almansi_unique hn hG hG' hGsum j j.2
   simp only [G, G', j.2, ↓reduceDIte, Fin.eta] at hj
   rw [← hg' j, ← hg₂' j, hj]
-
-@[deprecated (since := "2026-11-18")] alias positionMonogenicPiece_iSupIndep_and_iSup :=
-  cliffordFischer_internal_directSum
 
 /-- **Almansi's theorem as an internal direct sum**: `ker Dᵐ = ⨁_{j<m} xʲ · ker D`, read inside
 `ker Dᵐ`, where mathlib's predicate lives. -/

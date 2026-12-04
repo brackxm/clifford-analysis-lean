@@ -36,6 +36,8 @@ See the reference key in `references.md`.
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {n : ℕ}
 
 /-- **Every polynomial is a monogenic polynomial plus an `x`-multiple**, `n ≥ 1`: the classical Fischer expansion
@@ -76,10 +78,6 @@ theorem polynomialRadiusSq_eq_zero_of_polynomialLaplacian_eq_zero {q : CliffordP
     (h : polynomialLaplacian (polynomialRadiusSq q) = 0) : polynomialRadiusSq q = 0 := by
   rw [← cliffordScalarCoord_cliffordFischerInner_self_eq_zero_iff, cliffordFischerInner_polynomialRadiusSq, h,
     cliffordFischerInner_zero_right, map_zero]
-
-@[deprecated (since := "2026-11-18")]
-alias polynomialRadiusSquared_eq_zero_of_polynomialLaplacian_eq_zero :=
-  polynomialRadiusSq_eq_zero_of_polynomialLaplacian_eq_zero
 
 /-- **The unique inverse of `D` in `x P`** [BCRS89, §5, p. 302], `n ≥ 1`: for every polynomial `f` exactly one `x`-multiple
 `g` has `D g = f`. -/
@@ -132,10 +130,6 @@ theorem exists_polynomialHarmonic_add_polynomialRadiusSq (hn : 0 < n) (g : Cliff
   refine ⟨h, q, ?_, hhy.symm⟩
   rw [LinearMap.mem_ker, LinearMap.restrictScalars_apply, polynomialLaplacianLinearMap_apply] at hh
   exact hh
-
-@[deprecated (since := "2026-11-18")]
-alias exists_polynomialHarmonic_add_polynomialRadiusSquared :=
-  exists_polynomialHarmonic_add_polynomialRadiusSq
 
 /-- **The unique inverse of `Δ` in `|x|² P`** [BCRS89, §5, p. 302], `n ≥ 1`: for every polynomial `f` exactly one
 `|x|²`-multiple `g` has `Δ g = f`. `Δ = −D²` is onto, and `g₀ = h + |x|² q` with `h` harmonic. -/

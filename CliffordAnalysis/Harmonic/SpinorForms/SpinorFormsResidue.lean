@@ -26,7 +26,7 @@ The integrals are fluxes. A family of fields `F = (F₀, …, F_n)` has the flux
 * `fieldSphereFlux`, `fieldDiv`, `fieldSphereFlux_congr`, `continuousOn_fieldDiv` — the flux and the
   divergence of a field.
 * `fieldCLM`, `ballDiv_fieldCLM`, `fieldSphereFlux_eq_integral` — **Stokes' theorem on a ball** for a
-  `C¹` field, from the divergence theorem on balls (`Spherical/BallDivergence.lean`).
+  `C¹` field, from the divergence theorem on balls (`ClassicalAnalysis/Sphere/BallDivergence.lean`).
 * `fieldSphereFlux_eq_sum` — **the residue theorem for a divergence-free field**: around finitely
   many points `a_j` of the ball surrounded by disjoint closed balls inside it, the flux through
   `|y − c| = R` is the sum of the fluxes through `|y − a_j| = r_j`, through a smooth cutoff
@@ -70,6 +70,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Metric Set
 open scoped ContDiff
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

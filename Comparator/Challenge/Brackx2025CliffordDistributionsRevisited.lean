@@ -6,10 +6,9 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Distribution.DeltaRadialCalculus
 public import CliffordAnalysis.Distribution.RadialFamiliesMeromorphic
-public import CliffordAnalysis.Distribution.RadialFamiliesPhysics
 public import CliffordAnalysis.Distribution.RadialFamiliesSpecial
+public import CliffordAnalysis.Distribution.RotationInvariance
 
 /-!
 # The comparator challenge: [Bra25]
@@ -238,6 +237,27 @@ distribution is radial. -/
 theorem definition_10_signum {m : ℕ} (S : CliffordSignum m) :
     IsSignumRadial S ↔ IsRadialD (wedge S) := sorry
 
+/-- **[Bra25, Definition 10 (i)], p. 15** with the rotation group: a distribution is radial when it is
+`SO(m)`-invariant, `T(Qx) = T(x)` for every `Q ∈ SO(m)`; a continuous one is so if and only if it
+is radial in the infinitesimal reading of §6, `L_{jk}T = 0`. -/
+theorem definition_10_group {m : ℕ} {T : CliffordDist m} (hc : IsContinuousD T) :
+    IsRotationInvariantD T ↔ IsRadialD T := sorry
+
+/-- **[Bra25, Definition 10 (ii)], p. 15** with the rotation group: a signumdistribution is
+signum-radial when its associated distribution is rotation invariant; with that distribution
+continuous, it is so if and only if it is signum-radial in the infinitesimal reading. -/
+theorem definition_10_group_signum {m : ℕ} {S : CliffordSignum m}
+    (hc : IsContinuousD (wedge S)) :
+    IsRotationInvariantSignum S ↔ IsSignumRadial S := sorry
+
+/-- **[Bra25, Definition 10 (i)], p. 15** with the rotation group: **`T_λ` is invariant under `SO(m)`**
+for every `λ ∈ ℂ`. -/
+theorem definition_10_distT_group {m : ℕ} (s : ℂ) : IsRotationInvariantD (distT m s) := sorry
+
+/-- **[Bra25, Definition 10 (ii)], p. 15** with the rotation group: **`ˢU_λ` is signum-radial under
+`SO(m)`** for every `λ ∈ ℂ`. -/
+theorem definition_10_signumU_group {m : ℕ} (s : ℂ) : IsRotationInvariantSignum (signumU m s) := sorry
+
 /-- **[Bra25, §6]**: `T` is homogeneous of degree `k` when `ET = kT`. -/
 theorem section_6_homogeneous {m : ℕ} (k : ℂ) (T : CliffordDist m) :
     IsHomogeneousD k T ↔ eulerD T = k • T := sorry
@@ -298,6 +318,30 @@ most one signum-radial member homogeneous of degree `k − 2` (`m ≥ 2`), `δc`
 -/
 theorem section_6_v {m : ℕ} (hm : 2 ≤ m) {k : ℂ} (hk : k ≠ -(m : ℂ) + 1) (S : CliffordDist m) :
     {R ∈ deltaCoset2 S | IsSignumRadialD R ∧ IsHomogeneousD (k - 2) R}.Subsingleton := sorry
+
+/-- **[Bra25, §6 (i)] on the full class of all solutions**: for `m ≥ 2` the class
+`[x⁻¹T] = {S : xS = T}` has at most one signum-radial member, the distributions continuous
+(`IsContinuousD`): two differ by a null-solution `D` of `x`, supported at the origin, with
+`ED = −D` (`ΓD = (m − 1)D` and `∂xD = −ED + ΓD − mD`), a degree no distribution supported at the
+origin has. -/
+theorem section_6_i_full {m : ℕ} (hm : 2 ≤ m) (T : CliffordDist m) :
+    {S ∈ divX T | IsContinuousD S ∧ IsSignumRadialD S}.Subsingleton := sorry
+
+/-- **[Bra25, §6 (iv)] on the full class of all solutions**: for `k ≠ −m + 2` and `m ≥ 2`,
+`[r⁻²T] = {S : r²S = T}` has at most one continuous radial member homogeneous of degree
+`k − 2`: the difference `D` of two has `(μ + 2)(μ + m)D = 0`, `μ = k − 2`, by `Δr² = r²Δ + 4E + 2m`
+and `r²Δ = E(E − 1) + (m − 1)E + Δ*`, and `−2 ≠ −m` is not a degree at the origin. -/
+theorem section_6_iv_full {m : ℕ} (hm : 2 ≤ m) {k : ℂ} (hk : k ≠ -(m : ℂ) + 2)
+    (T : CliffordDist m) :
+    {S ∈ divNormSq T | IsContinuousD S ∧ IsRadialD S ∧ IsHomogeneousD (k - 2) S}.Subsingleton := sorry
+
+/-- **[Bra25, §6 (v)] on the full class of all solutions**: for `k ≠ −m + 1` and `m ≥ 2` the class
+`[r⁻²T] = {S : r²S = T}` has at most one continuous signum-radial member homogeneous of degree
+`k − 2`: now `(μ + 1)(μ + m + 1)D = 0`, and `−1` is not a degree at the origin. -/
+theorem section_6_v_full {m : ℕ} (hm : 2 ≤ m) {k : ℂ} (hk : k ≠ -(m : ℂ) + 1)
+    (T : CliffordDist m) :
+    {S ∈ divNormSq T | IsContinuousD S ∧ IsSignumRadialD S ∧
+      IsHomogeneousD (k - 2) S}.Subsingleton := sorry
 
 /-! ### §7: cartesian derivatives of signumdistributions (pp. 16–17) -/
 

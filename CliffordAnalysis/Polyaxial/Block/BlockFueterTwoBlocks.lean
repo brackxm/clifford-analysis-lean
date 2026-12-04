@@ -35,6 +35,8 @@ See the reference key in `references.md`.
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- **Two blocks against Lemma 4.1** [DSS92, II.4, Lemma 4.1, p. 254]: for

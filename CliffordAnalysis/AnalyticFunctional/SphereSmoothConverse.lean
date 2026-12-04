@@ -58,6 +58,8 @@ noncomputable section
 open Set
 open scoped Manifold ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

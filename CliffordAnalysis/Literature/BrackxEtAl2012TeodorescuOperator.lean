@@ -8,8 +8,10 @@ module
 public import ClassicalAnalysis.Calculus.PolydiscCauchy
 public import CliffordAnalysis.Distribution.FundamentalSolutionComponents
 public import CliffordAnalysis.Euclidean.InnerOuter
-public import CliffordAnalysis.FunctionTheory.BochnerMartinelliBall
-public import CliffordAnalysis.Harmonic.TeodorescuComplexKernel
+public import ClassicalAnalysis.PotentialTheory.BochnerMartinelliBall
+public import ClassicalAnalysis.PotentialTheory.TeodorescuComplexKernel
+public import CliffordAnalysis.FunctionTheory.CK.CKBochnerMartinelliFormula
+public import CliffordAnalysis.Harmonic.TeodorescuComponents
 
 /-!
 # [BDeSLES12b]: The Teodorescu operator in Clifford analysis

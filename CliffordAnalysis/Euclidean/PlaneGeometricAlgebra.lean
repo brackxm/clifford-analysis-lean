@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.SignatureTransfer
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
 # The geometric algebra `ℝ_{2,0}` of the plane

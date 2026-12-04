@@ -19,6 +19,8 @@ public section
 
 open Set InnerProductSpace
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Comparator.BDS02
 
 /-! ### §2: conjugate harmonic functions -/

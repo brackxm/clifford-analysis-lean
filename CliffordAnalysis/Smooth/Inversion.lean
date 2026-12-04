@@ -54,6 +54,8 @@ noncomputable section
 
 open scoped BigOperators ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ} {f : EuclideanPoint n → EuclideanCliffordAlgebra n}

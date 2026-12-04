@@ -999,9 +999,6 @@ theorem tendsto_sphericalW_add_sphericalT_cliffordDiracLeft (hm : 0 < m)
   apply mul_left_cancel₀ hzz
   linear_combination hU - 2 * ((z - 1) * A + (m - 2) * B) * hN2
 
-@[deprecated (since := "2026-11-18")] alias tendsto_remark_4_2_left :=
-  tendsto_sphericalW_add_sphericalT_cliffordDiracLeft
-
 /-- **`lim_{λ→−m−2p} W_{λ,p}x = −U_{−m−2p+1,p}`** on test functions, coordinate `ℓ`, with
 `⟨W_{λ,p}x, φ⟩ = ∑ⱼ ⟨W_{λ,p}, xⱼφ⟩eⱼ` for the continuation in `λ` and `U_{−m−2p+1,p} =
 U*_{−m−2p+1,p}/π`: the right-hand twin of [BDKD06b, Proposition 3.6 (iii)]. -/
@@ -1324,9 +1321,6 @@ theorem tendsto_sphericalW_add_sphericalT (hm : 0 < m)
     (z - 1) * A z + ((m : ℂ) - 2) * B z
   field_simp
   linear_combination (-1 : ℂ) * hrel
-
-@[deprecated (since := "2026-11-18")] alias tendsto_remark_4_2_eq :=
-  tendsto_sphericalW_add_sphericalT
 
 /-- **`U*_{−m−2p+1,p}∂ = π((m − 2)T_{−m−2p,p} − (m + 2p)W_{−m−2p,p}) + 2πW*_{−m−2p,p}`** on test
 functions, coordinate `ℓ`, with [BDS03]'s `T_{−m−2p,p}`, `W_{−m−2p,p}` at their pole (the monomial

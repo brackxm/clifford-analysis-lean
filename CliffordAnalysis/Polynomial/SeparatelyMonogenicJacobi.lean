@@ -7,6 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.SeparatelyMonogenic
+public import ClassicalAnalysis.SpecialFunctions.JacobiPolynomial
 
 /-!
 # Lemma 4.4 for every codegree: the Jacobi factors `S_{s,k,ℓ}`
@@ -666,5 +667,19 @@ theorem jacobiFactor_mem (hST : Disjoint S T) (hcov : S ∪ T = univ)
     exact jacobiFactorOdd_mem hST hcov hf N (by omega)
 
 end Members
+
+/-! ### The bridge to `ClassicalAnalysis.jacobiP` -/
+
+/-- `realChoose` is mathlib's binomial coefficient `Ring.choose` on `ℝ`. -/
+theorem realChoose_eq_ringChoose (x : ℝ) (r : ℕ) : realChoose x r = Ring.choose x r := by
+  induction r with
+  | zero => simp
+  | succ r ih => rw [realChoose_succ, ClassicalAnalysis.ringChoose_succ_real, ih]
+
+/-- `jacobiPolynomial` is the Jacobi polynomial `ClassicalAnalysis.jacobiP` of the line theory
+(`ClassicalAnalysis/SpecialFunctions/JacobiPolynomialLine.lean`). -/
+theorem jacobiPolynomial_eq_jacobiP (N : ℕ) (a b : ℝ) :
+    jacobiPolynomial N a b = ClassicalAnalysis.jacobiP N a b := by
+  simp only [jacobiPolynomial, ClassicalAnalysis.jacobiP, realChoose_eq_ringChoose]
 
 end CliffordAnalysis

@@ -58,6 +58,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -69,8 +71,6 @@ local notation "𝔢 " k:max => CliffordAlgebra.ι (euclideanQuadraticForm n) (s
 /-- The reflection `S₁ ⋯ Sⱼ₋₁` in the coordinates before `j`. -/
 abbrev reflectBefore (j : Fin n) (t : EuclideanPoint n) : EuclideanPoint n :=
   coordReflect (Finset.univ.filter (· < j)) t
-
-@[deprecated (since := "2026-11-18")] alias euclideanAbs := euclideanNorm
 
 theorem reflectBefore_apply_self (j : Fin n) (t : EuclideanPoint n) :
     reflectBefore j t j = t j := by
@@ -88,15 +88,6 @@ theorem sum_sq_reflectBefore (j : Fin n) (t : EuclideanPoint n) :
 theorem euclideanNorm_reflectBefore (j : Fin n) (t : EuclideanPoint n) :
     euclideanNorm (reflectBefore j t) = euclideanNorm t := by
   simp only [euclideanNorm, euclideanNormSq, sum_sq_reflectBefore]
-
-@[deprecated (since := "2026-11-18")] alias euclideanAbs_reflectBefore :=
-  euclideanNorm_reflectBefore
-
-@[deprecated (since := "2026-11-18")] alias euclideanAbs_ne_zero := euclideanNorm_ne_zero
-
-@[deprecated (since := "2026-11-18")] alias euclideanAbs_sq := sq_euclideanNorm
-
-@[deprecated (since := "2026-11-18")] alias norm_le_euclideanAbs := norm_le_euclideanNorm
 
 /-! ## The orientation operator -/
 
@@ -367,9 +358,6 @@ theorem continuousOn_euclideanNorm_inv :
     ContinuousOn (fun t : EuclideanPoint n => (euclideanNorm t)⁻¹) {t | t ≠ 0} := by
   refine ContinuousOn.inv₀ ?_ fun t ht => euclideanNorm_ne_zero ht
   exact (Real.continuous_sqrt.comp (by fun_prop)).continuousOn
-
-@[deprecated (since := "2026-11-18")] alias continuousOn_euclideanAbs_inv :=
-  continuousOn_euclideanNorm_inv
 
 theorem reflectBefore_ne_zero {j : Fin n} {t : EuclideanPoint n} (ht : t ≠ 0) :
     reflectBefore j t ≠ 0 := fun h => ht (by

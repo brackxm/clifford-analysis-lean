@@ -43,6 +43,8 @@ noncomputable section
 
 open Real Set Filter Topology
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -140,8 +142,6 @@ theorem sommenProd_mul_sin_mul_Gamma_eq {α : ℝ} (hα : -1 < α) (hα0 : α < 
         rw [show π * (α + (K + 2)) = π * (α + K) + 2 * π by ring, Real.cos_add_two_pi]
       rw [g1, g2, g3, g4, ts, tc]
       linear_combination ((α - 1 - K) * (α + 1 + K) * (K - α) * (α + K + 2) / 4) * h
-
-@[deprecated (since := "2026-11-18")] alias sommen_core := sommenProd_mul_sin_mul_Gamma_eq
 
 /-- **Sommen's ratio for `−1 < α < 0`, every `k`** [Som88, p. 109; DSS92, III.4.3, Remarks 4.3.2
 (1), (4.15), pp. 343, 345], `n ≥ 2`: `σ(η + 1) λ_{k+1}(Im t^α) = σ(η) λ_k(Re t^α)`,

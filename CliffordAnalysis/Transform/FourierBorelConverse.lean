@@ -65,6 +65,8 @@ noncomputable section
 open MeasureTheory Filter Topology Metric Set Real
 open scoped Nat
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

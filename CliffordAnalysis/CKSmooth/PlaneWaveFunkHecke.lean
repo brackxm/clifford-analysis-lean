@@ -28,6 +28,8 @@ noncomputable section
 
 open Complex Set MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

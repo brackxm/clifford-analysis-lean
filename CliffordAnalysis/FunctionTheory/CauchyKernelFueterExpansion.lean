@@ -68,6 +68,8 @@ open Filter Topology Metric
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

@@ -7,7 +7,6 @@ module
 
 public import CliffordAnalysis.Polynomial.MonogenicProjectionExpansion
 public import CliffordAnalysis.Spherical.Kelvin
-public import CliffordAnalysis.Spherical.MonogenicKernel
 public import CliffordAnalysis.Spherical.PolynomialCliffordHermiteMonogenic
 public import ClassicalAnalysis.DiracWeyl.DiracWeylCasimir
 

@@ -48,6 +48,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set CliffordAlgebra
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -74,8 +76,6 @@ theorem coordPartialWord_zero : ∀ A : List (Fin n),
     exact ((hasFDerivAt_const (0 : EuclideanCliffordCoordinates n) x).hasLineDerivAt
       (standardBasisVector i)).lineDeriv
 
-@[deprecated (since := "2026-11-18")] alias iterLineDeriv_zero := coordPartialWord_zero
-
 theorem isRapidlyDecreasing_zero :
     IsRapidlyDecreasing (0 : EuclideanPoint n → EuclideanCliffordCoordinates n) :=
   ⟨contDiff_const, fun A L => ⟨0, fun x => by simp [coordPartialWord_zero]⟩⟩
@@ -94,8 +94,6 @@ theorem coordPartialWord_add {f g : EuclideanPoint n → EuclideanCliffordCoordi
     rw [coordPartialWord_add hf hg A, (hF.add hG).lineDeriv_eq_fderiv, hF.lineDeriv_eq_fderiv,
       hG.lineDeriv_eq_fderiv, fderiv_add hF hG]
     rfl
-
-@[deprecated (since := "2026-11-18")] alias iterLineDeriv_add := coordPartialWord_add
 
 theorem IsRapidlyDecreasing.add {f g : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hf : IsRapidlyDecreasing f) (hg : IsRapidlyDecreasing g) : IsRapidlyDecreasing (f + g) := by
@@ -159,9 +157,6 @@ theorem exists_coordPartialWord_coord_smul_eq (i : Fin n) : ∀ (A : List (Fin n
       rw [key x]
       simp [hji]
 
-@[deprecated (since := "2026-11-18")]
-alias exists_iterLineDeriv_coord_smul_eq := exists_coordPartialWord_coord_smul_eq
-
 /-- **`tᵢ w` is rapidly decreasing with `w`.** -/
 theorem IsRapidlyDecreasing.coord_smul {w : EuclideanPoint n → EuclideanCliffordCoordinates n}
     (hw : IsRapidlyDecreasing w) (i : Fin n) : IsRapidlyDecreasing fun t => t i • w t := by
@@ -210,10 +205,6 @@ theorem exists_coordPartialWord_clm_comp_coordReflect_eq
       show lineDeriv ℝ (coordPartialWord A (fun x => T (g (coordReflect s x)))) x
         (standardBasisVector j) = _
       rw [hA, h3.lineDeriv, smul_apply]
-
-@[deprecated (since := "2026-11-18")]
-alias exists_iterLineDeriv_clm_comp_coordReflect_eq :=
-  exists_coordPartialWord_clm_comp_coordReflect_eq
 
 /-- `x ↦ T g(S_s x)` is rapidly decreasing with `g`, for `T` continuous linear and `S_s` a
 product of the reflections `Sⱼ` of [BDS82, 30.7, p. 247]. -/
@@ -275,10 +266,6 @@ theorem exists_coordPartialWord_boundaryFourier_eq_of_isRapidlyDecreasing (A : L
       have h3 := HasLineDerivAt.clm_apply_left (𝕄 c) (HasLineDerivAt.comp_coordReflect his hd)
       show lineDeriv ℝ (coordPartialWord A (boundaryFourier u)) x (standardBasisVector i) = _
       rw [hfun, h3.lineDeriv, ← cliffordMulCoord_assoc, coordReflect_coordReflect]
-
-@[deprecated (since := "2026-11-18")]
-alias exists_iterLineDeriv_boundaryFourier_eq_of_isRapidlyDecreasing :=
-  exists_coordPartialWord_boundaryFourier_eq_of_isRapidlyDecreasing
 
 /-- **`F` maps `S_(r)(ℝⁿ; A)` into itself** [BDS82, 30.4, p. 247]: for `w` rapidly decreasing,
 `Fw` is smooth and `|x^β ∂^α Fw(x)|` is bounded for all multi-indices. -/

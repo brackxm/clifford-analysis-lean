@@ -52,6 +52,8 @@ noncomputable section
 open MeasureTheory Set
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.BPbm
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv

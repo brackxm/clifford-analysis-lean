@@ -267,7 +267,4 @@ theorem polynomialPosition_sq_eq_neg_radiusSq
       -polynomialRadiusSq f := by
   simp [polynomialRadiusSq_apply]
 
-@[deprecated (since := "2026-11-18")]
-alias polynomialPosition_sq_eq_neg_radiusSquared := polynomialPosition_sq_eq_neg_radiusSq
-
 end CliffordAnalysis

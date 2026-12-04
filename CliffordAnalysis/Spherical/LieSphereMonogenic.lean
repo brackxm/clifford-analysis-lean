@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.CauchyHua
-public import CliffordAnalysis.Smooth.ComplexCliffordCoordinates
 public import CliffordAnalysis.Spherical.SupBound
 public import CliffordAnalysis.Spherical.OmegaMultiplication
 public import CliffordAnalysis.Spherical.MonogenicEquivariant

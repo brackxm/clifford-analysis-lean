@@ -61,6 +61,8 @@ noncomputable section
 
 open Filter Topology Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ} {Ω : Set (EuclideanPoint n)}

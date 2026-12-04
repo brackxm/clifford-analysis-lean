@@ -59,6 +59,8 @@ open Set Filter Topology
 
 open scoped BigOperators NNReal ENNReal
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 section Bounds

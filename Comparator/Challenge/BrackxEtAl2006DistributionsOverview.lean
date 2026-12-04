@@ -6,8 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Spherical.FinitePartRadialPrincipalValue
-public import CliffordAnalysis.Spherical.FinitePartResidue
+public import ClassicalAnalysis.RadialDistribution.FinitePartRadialPrincipalValue
+public import ClassicalAnalysis.RadialDistribution.FinitePartResidue
 
 /-!
 # The comparator challenge: [BDKS05]

@@ -27,6 +27,9 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
   `tendsto_mul_of_hasDerivAt_of_eq_zero` — a simple zero cancels a simple pole;
   `ne_of_intCast_ne`, `ne_neg_natCast_sub_two_mul` and their relatives — complex numbers off the
   exceptional sequences `−m − 2l`, `−m − 2l − 1` of the normalized distributions.
+* `succ_sq_le_four_pow`, `succ_le_factorial`, `choose_le_mul_succ_pow`, `exp_quarter_sub_one_le`,
+  `sqrt_two_mul_two_rpow`, `hasSum_mul_pow_div_factorial`, `exists_bound_Icc`,
+  `filter_not_even_eq_filter_odd` — elementary bounds and identities used by the Clifford modules.
 
 Clifford-free; stated so that they can be offered to mathlib as they stand.
 -/
@@ -320,5 +323,73 @@ theorem fderiv_ofReal_comp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
   rfl
 
 end ComplexFacts
+
+/-! ## Elementary bounds -/
+
+/-- `(k + 1)² ≤ 4^k`. -/
+theorem succ_sq_le_four_pow (k : ℕ) : ((k : ℝ) + 1) ^ 2 ≤ 4 ^ k := by
+  induction k with
+  | zero => norm_num
+  | succ k ih =>
+    push_cast
+    rw [pow_succ (4 : ℝ)]
+    have h : ((k : ℝ) + 1 + 1) ^ 2 ≤ 4 * ((k : ℝ) + 1) ^ 2 := by
+      nlinarith [Nat.cast_nonneg (α := ℝ) k]
+    nlinarith
+
+/-- `k + 1 ≤ k!` for `k ≥ 3`. -/
+theorem succ_le_factorial {k : ℕ} (hk : 3 ≤ k) : ((k : ℝ) + 1) ≤ k.factorial := by
+  obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+  have h1 : (2 : ℝ) ≤ j.factorial := by
+    have := Nat.self_le_factorial j
+    exact_mod_cast (show 2 ≤ j.factorial by omega)
+  rw [Nat.factorial_succ]
+  push_cast
+  have : (2 : ℝ) ≤ j := by exact_mod_cast (show 2 ≤ j by omega)
+  nlinarith
+
+/-- A continuous function is bounded on `[0, 1]`. -/
+theorem exists_bound_Icc {φ : ℝ → ℝ} (hφ : Continuous φ) :
+    ∃ B : ℝ, ∀ s ∈ Set.Icc (0 : ℝ) 1, φ s ≤ B := by
+  obtain ⟨B, hB⟩ := isCompact_Icc.exists_bound_of_continuousOn hφ.continuousOn
+  exact ⟨B, fun s hs => (le_abs_self _).trans (hB s hs)⟩
+
+/-- `(n + k − 1).choose k ≤ (n (k + 1))^n` for `n ≥ 1`. -/
+theorem choose_le_mul_succ_pow {n : ℕ} (hn : 1 ≤ n) (k : ℕ) :
+    ((n + k - 1).choose k : ℝ) ≤ ((n : ℝ) * ((k : ℝ) + 1)) ^ n := by
+  obtain ⟨j, rfl⟩ : ∃ j, n = j + 1 := ⟨n - 1, by omega⟩
+  rw [show j + 1 + k - 1 = j + k by omega, ← Nat.choose_symm_add]
+  have h1 : ((j + k).choose j : ℝ) ≤ ((j + k : ℕ) : ℝ) ^ j := by
+    exact_mod_cast Nat.choose_le_pow _ _
+  have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  have h2 : ((j + k : ℕ) : ℝ) ≤ ((j + 1 : ℕ) : ℝ) * ((k : ℝ) + 1) := by push_cast; nlinarith
+  have h3 : (1 : ℝ) ≤ ((j + 1 : ℕ) : ℝ) * ((k : ℝ) + 1) := by push_cast; nlinarith
+  calc ((j + k).choose j : ℝ) ≤ ((j + k : ℕ) : ℝ) ^ j := h1
+    _ ≤ (((j + 1 : ℕ) : ℝ) * ((k : ℝ) + 1)) ^ j := pow_le_pow_left₀ (by positivity) h2 j
+    _ ≤ (((j + 1 : ℕ) : ℝ) * ((k : ℝ) + 1)) ^ (j + 1) := pow_le_pow_right₀ h3 (by omega)
+
+/-- `e^{1/4} − 1 ≤ 1/2`. -/
+theorem exp_quarter_sub_one_le : Real.exp (1 / 4) - 1 ≤ 1 / 2 := by
+  have h := Real.exp_bound_div_one_sub_of_interval' (x := 1 / 4) (by norm_num) (by norm_num)
+  norm_num at h
+  linarith
+
+/-- `√2 · 2^s = 2^{s + 1/2}`. -/
+theorem sqrt_two_mul_two_rpow (s : ℝ) : √2 * (2 : ℝ) ^ s = 2 ^ (s + 1 / 2) := by
+  rw [Real.sqrt_eq_rpow, ← Real.rpow_add two_pos, add_comm]
+
+/-- `∑_k D (1 + s) (cs)^k/k! = D (1 + s) e^{cs}`. -/
+theorem hasSum_mul_pow_div_factorial (D s c : ℝ) :
+    HasSum (fun k : ℕ => D * (1 + s) * ((c * s) ^ k / k.factorial))
+      (D * (1 + s) * Real.exp (c * s)) := by
+  have h : HasSum (fun k : ℕ => (c * s) ^ k / k.factorial) (Real.exp (c * s)) := by
+    rw [Real.exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]
+    exact (Real.summable_pow_div_factorial _).hasSum
+  exact h.mul_left _
+
+/-- The odd numbers below `p` are those that are not even. -/
+theorem filter_not_even_eq_filter_odd (p : ℕ) :
+    (Finset.range p).filter (fun l => ¬ Even l) = (Finset.range p).filter Odd :=
+  Finset.filter_congr fun _ _ => Nat.not_even_iff_odd
 
 end ClassicalAnalysis

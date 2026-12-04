@@ -7,6 +7,8 @@ module
 
 public import CliffordAnalysis.Euclidean.SignatureCentre
 public import CliffordAnalysis.Euclidean.SignatureEven
+public import CliffordAnalysis.Algebra.CliffordLipschitz
+public import ClassicalAnalysis.Algebra.FiniteSums
 
 /-!
 # `ℝ_{p,q} ≅ ℝ⁺_{p,q} × ℝ⁺_{p,q}` for `p − q ≡ 1 (mod 4)`
@@ -25,6 +27,9 @@ has `p = 0` (`euclideanSplitEquiv`); here every signature:
 * `sigSplitEquiv`, `sigSplitEquiv_apply` — **`ℝ⁺_{p,q} × ℝ⁺_{p,q} ≅ ℝ_{p,q}`**,
   `(a, b) ↦ (1 + e_N)/2 · a + (1 − e_N)/2 · b`; both factors are simple
   (`isSimpleRing_even_sigQuadraticForm_of_odd`).
+* `odd_choose_two_iff`, `sigPseudoscalar_mul_self_eq_neg_one_iff` — in `ℝ_{n,0}`, `e_N² = −1` exactly
+  for `n ≡ 2, 3 (mod 4)`; `sigPseudoscalar_not_mem_center` — for `n` even and `p > 0`, `e_N` is not
+  central ([BHS13, (2.7), (2.8)]).
 
 ## Deviations from the source
 
@@ -42,6 +47,8 @@ noncomputable section
 open CliffordAlgebra
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable {p q : ℕ}
 
@@ -242,5 +249,38 @@ theorem sigSplitEquiv_apply (hn : Odd (p + q)) (h4 : (p + 3 * q) % 4 = 1)
     sigSplitEquiv hn h4 x =
       (1 / 2 : ℝ) • (1 + sigPseudoscalar p q) * x.1 +
         (1 / 2 : ℝ) • (1 - sigPseudoscalar p q) * x.2 := rfl
+
+/-! ### The square of the pseudoscalar and its centrality -/
+
+/-- **In `ℝ_{n,0}` the pseudoscalar squares to `−1` exactly for `n ≡ 2, 3 (mod 4)`**. -/
+theorem sigPseudoscalar_mul_self_eq_neg_one_iff (n : ℕ) :
+    sigPseudoscalar n 0 * sigPseudoscalar n 0 = -1 ↔ n % 4 = 2 ∨ n % 4 = 3 := by
+  rw [sigPseudoscalar_mul_self, add_zero, add_zero, ← odd_choose_two_iff,
+    ← neg_one_pow_eq_neg_one_iff_odd (R := ℝ) (by norm_num)]
+  refine ⟨fun h => cliffordAlgebraMap_injective (sigQuadraticForm n 0) ?_, fun h => ?_⟩
+  · rw [map_neg, map_one]; exact h
+  · rw [h, map_neg, map_one]
+
+/-- **For `p + q` even and positive the pseudoscalar is not central**: it anticommutes with the
+generators (`ι_mul_sigPseudoscalar`). -/
+theorem sigPseudoscalar_not_mem_center (h : Even (p + q)) (hp : 0 < p) :
+    sigPseudoscalar p q ∉ Subalgebra.center ℝ (SigCliffordAlgebra p q) := by
+  intro hc
+  set e := ι (sigQuadraticForm p q) ((Pi.single (⟨0, hp⟩ : Fin p) 1, 0) : (Fin p → ℝ) × (Fin q → ℝ))
+  have he : e * e = 1 := by
+    simp only [e]
+    rw [CliffordAlgebra.ι_sq_scalar, sigQuadraticForm_apply]
+    simp [Pi.single_apply, Finset.sum_ite_eq']
+  set N := sigPseudoscalar p q
+  have hcomm : e * N = N * e := Subalgebra.mem_center_iff.1 hc e
+  have hanti : e * N = -(N * e) := ι_mul_sigPseudoscalar h _
+  have h0 : N * e = 0 := by
+    have h2 : (2 : ℝ) • (N * e) = 0 := by rw [two_smul]; nth_rw 1 [← hcomm]; rw [hanti, neg_add_cancel]
+    exact (smul_eq_zero.1 h2).resolve_left two_ne_zero
+  have hN : N = 0 := by rw [← mul_one N, ← he, ← mul_assoc, h0, zero_mul]
+  have hsq := sigPseudoscalar_mul_self p q
+  rw [← show N = sigPseudoscalar p q from rfl, hN, zero_mul, ← map_zero (algebraMap ℝ _)] at hsq
+  have := cliffordAlgebraMap_injective (sigQuadraticForm p q) hsq
+  exact absurd this.symm (pow_ne_zero _ (by norm_num))
 
 end CliffordAnalysis

@@ -10,7 +10,7 @@ public import CliffordAnalysis.Ball.StandardMonogenicBasis
 public import CliffordAnalysis.CK.FueterRearrangement
 public import CliffordAnalysis.CK.QuaternionicFueterBasis
 public import CliffordAnalysis.CKSmooth.Quaternionic
-public import CliffordAnalysis.Scalar.PlaneHarmonic
+public import ClassicalAnalysis.PolynomialFischer.PlaneHarmonic
 
 /-!
 # [Del07]: On homogeneous polynomial solutions of the Riesz system and their harmonic potentials
@@ -78,7 +78,11 @@ noncomputable section
 
 open MvPolynomial
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Del07
+
+open ClassicalAnalysis
 
 /-! ### §1–§2 -/
 

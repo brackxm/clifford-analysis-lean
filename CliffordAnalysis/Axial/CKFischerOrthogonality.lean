@@ -51,6 +51,8 @@ noncomputable section
 
 open MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -136,27 +138,11 @@ theorem ckGaussianInner_ckExtension_polynomialPositionPower_eq_zero_of_ne {k l :
 
 /-! ## On the sphere `Sⁿ` -/
 
-/-- The splitting `ℝ^{n+1} ≃ ℝ × ℝⁿ`, `x ↦ (x₀, (x₁, …, xₙ))`, as a measurable equivalence. -/
-@[deprecated "use `ckPointEquiv n`" (since := "2026-11-18")]
-def ckSplit (n : ℕ) : EuclideanPoint (n + 1) ≃ᵐ ℝ × EuclideanPoint n :=
-  (ckPointEquiv n).toHomeomorph.toMeasurableEquiv
-
-@[deprecated (since := "2026-11-18")] alias ckSplit_apply := ckPointEquiv_apply
-
-@[deprecated "use `map_smul (ckPointEquiv n)`" (since := "2026-11-18")]
-theorem ckSplit_smul (r : ℝ) (x : EuclideanPoint (n + 1)) : ckSplit n (r • x) = r • ckSplit n x :=
-  map_smul (ckPointEquiv n) r x
-
-@[deprecated (since := "2026-11-18")] alias measurePreserving_ckSplit := measurePreserving_ckPointEquiv
-
 /-- The Gaussian of `ℝ^{n+1}` is `e^{−x₀²/2}` times the Gaussian of `ℝⁿ`. -/
 theorem gaussian_eq_exp_mul_gaussian_ckPointEquiv (x : EuclideanPoint (n + 1)) :
     gaussian x = Real.exp (-(ckPointEquiv n x).1 ^ 2 / 2) * gaussian (ckPointEquiv n x).2 := by
   rw [gaussian_eq_prod, gaussian_eq_prod, Fin.prod_univ_succ, ckPointEquiv_apply]
   rfl
-
-@[deprecated (since := "2026-11-18")]
-alias gaussian_eq_exp_mul_gaussian_ckSplit := gaussian_eq_exp_mul_gaussian_ckPointEquiv
 
 /-- **The pairing on `Sⁿ`** of `Cl_{0,n}`-valued functions of `(x₀, x)`: `∫_{Sⁿ} \overline{F} G dσ`,
 coordinatewise. -/

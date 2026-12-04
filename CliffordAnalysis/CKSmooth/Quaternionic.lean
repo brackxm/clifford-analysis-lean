@@ -24,6 +24,8 @@ the smooth CK operator `∂₀ + e₁ ∂₁ + e₂ ∂₂`: through `Cl_{0,2} �
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- **The Fueter operator** `∂₀ + i ∂₁ + j ∂₂` on `ℍ`-valued functions of `(x₀, x₁, x₂)`

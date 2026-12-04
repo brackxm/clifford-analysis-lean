@@ -38,6 +38,8 @@ noncomputable section
 
 open Set Filter Topology MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv

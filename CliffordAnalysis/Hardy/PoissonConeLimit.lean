@@ -5,10 +5,9 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Hardy.PoissonCauchyKernel
 public import ClassicalAnalysis.HalfSpace.PoissonNontangential
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsSurjective
-public import CliffordAnalysis.Spherical.SphereLebesguePoint
+public import ClassicalAnalysis.Sphere.SphereLebesguePoint
 
 /-!
 # Cone limits of the Poisson integral at Lebesgue points

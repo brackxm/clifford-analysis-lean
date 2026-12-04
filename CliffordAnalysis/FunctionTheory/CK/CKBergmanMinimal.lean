@@ -304,7 +304,6 @@ theorem ckSpatialDeriv_zero (α : Fin n → ℕ) :
   | nil => rfl
   | cons i L ih => simp only [List.foldr_cons, ih]; exact hit _ _
 
-
 /-- `(∑ cᵢ Fᵢ)^{(α)} = ∑ cᵢ Fᵢ^{(α)}` on an open set where the `Fᵢ` are smooth. -/
 theorem ckSpatialDeriv_sum_const_mul {U : Set (EuclideanPoint (n + 1))} (hU : IsOpen U)
     (α : Fin n → ℕ) {ι : Type*} (s : Finset ι) (c : ι → EuclideanCliffordAlgebra n)
@@ -496,7 +495,6 @@ theorem exists_mul_eq_zero_of_not_isUnit {a : EuclideanCliffordAlgebra n} (ha : 
   rw [hca] at hbc
   exact ha ⟨⟨a, b, hab, hbc⟩, rfl⟩
 
-
 /-- `(f, g)_k` depends only on `f` in `Ω`. -/
 theorem ckBergmanInner_congr_left {k : ℕ} {Ω : Set (EuclideanPoint (n + 1))} (hΩ : IsOpen Ω)
     {f f' : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n} (h : EqOn f f' Ω)
@@ -506,7 +504,6 @@ theorem ckBergmanInner_congr_left {k : ℕ} {Ω : Set (EuclideanPoint (n + 1))} 
   congr 1
   refine setIntegral_congr_fun hΩ.measurableSet fun x hx => Finset.sum_congr rfl fun j _ => ?_
   rw [ckSelf_eqOn_of_eqOn hΩ h j hx]
-
 
 namespace CKBergmanSpace
 
@@ -653,9 +650,6 @@ theorem isMinimalFamily_of {t : EuclideanPoint (n + 1)} (ht : t ∈ Ω) {e : ℕ
   rw [norm_ofFun, norm_eq]
   exact (hg i).2 ⟨F.val_mem, fun j hj => by rw [← spatialAt_val]; exact hF j hj⟩
 
-@[deprecated (since := "2026-11-18")] alias val_zero_eq := FunctionSubspace.val_zero
-@[deprecated (since := "2026-11-18")] alias val_sum := FunctionSubspace.val_sum
-
 /-- **[DB78, Theorem 3.7]**, in the module: `F = h + φ` with `h ⊥ gᵢ` for all `i` and `φ` a limit of
 finite right combinations `∑_{i<N} gᵢ aᵢ`. -/
 theorem exists_orthogonal_add_tendsto {G : ℕ → CKBergmanSpace (k + 1) hn hΩ}
@@ -695,7 +689,6 @@ theorem exists_orthogonal_add_tendsto {G : ℕ → CKBergmanSpace (k + 1) hn hΩ
     simp only [h1]
     have := tendsto_iff_norm_sub_tendsto_zero.1 hlim
     exact this.congr fun m => norm_sub_rev _ _
-
 
 end CKBergmanSpace
 

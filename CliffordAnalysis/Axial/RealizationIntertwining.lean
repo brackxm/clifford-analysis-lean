@@ -49,6 +49,8 @@ open scoped BigOperators ContDiff
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 open MvPolynomial

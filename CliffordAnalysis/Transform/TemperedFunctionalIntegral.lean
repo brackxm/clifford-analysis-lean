@@ -61,6 +61,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ContDiff BoundedContinuousFunction
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Derivatives in `t` of `∫ φ(x) G(x, t) dx` -/

@@ -56,6 +56,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set CliffordAlgebra
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -81,9 +83,6 @@ theorem contDiff_exp_neg_euclideanNorm_mul_smul
   · have h1 : ContDiffAt ℝ ∞ (fun q : ℝ × EuclideanPoint n => euclideanNorm q.2) p :=
       (contDiffAt_euclideanNorm hp).comp p contDiffAt_snd
     exact ((h1.mul contDiffAt_fst).neg.exp).smul ((hw.comp contDiff_snd).contDiffAt)
-
-@[deprecated (since := "2026-11-18")] alias contDiff_exp_neg_euclideanAbs_mul_smul :=
-  contDiff_exp_neg_euclideanNorm_mul_smul
 
 /-- **From the damped functions to the boundary datum**: let `w` vanish in `B̄(0, R)`, `R > 0`,
 with `e^{−|t| x₀} w` rapidly decreasing for every `x₀ > 0` and the bounds
@@ -144,10 +143,6 @@ theorem exists_prod_abs_mul_norm_coordPartialWord_boundaryFourierInv_le
         (hv y hy).boundaryFourierInv.le_monomialSeminorm A L t
     _ ≤ C * monomialSeminormSum P (v y) := h _ (hv y hy)
     _ ≤ _ := mul_le_mul_of_nonneg_left hs hC
-
-@[deprecated (since := "2026-11-18")]
-alias exists_prod_abs_mul_norm_iterLineDeriv_boundaryFourierInv_le :=
-  exists_prod_abs_mul_norm_coordPartialWord_boundaryFourierInv_le
 
 /-- **The boundary datum is rapidly decreasing**: let `G` be smooth on `x₀ > 0` with every
 `|x^β ∂^α G(x)|` bounded there, and `F⁻¹(G(x₀, ·))(t) = e^{−|t| x₀} w(t)` for every `x₀ > 0`, `w`

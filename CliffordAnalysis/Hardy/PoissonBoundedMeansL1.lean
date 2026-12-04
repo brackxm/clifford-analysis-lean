@@ -8,7 +8,6 @@ module
 public import CliffordAnalysis.Hardy.PoissonBoundedMeans
 public import CliffordAnalysis.Hardy.ConjugatePoissonBall
 public import CliffordAnalysis.Harmonic.SubharmonicPoisson
-public import CliffordAnalysis.FunctionTheory.CK.CKSubconstant
 public import ClassicalAnalysis.PotentialTheory.SteinWeiss
 public import ClassicalAnalysis.Lp.WeakL1Limit
 

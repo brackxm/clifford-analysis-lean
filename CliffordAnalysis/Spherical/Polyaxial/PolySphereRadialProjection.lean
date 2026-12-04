@@ -27,6 +27,9 @@ pp. 235–236]). This is the `N`-block form of `starProjection_biSphereRadialRes
 * `hasSum_polySphereRadialRestrictL2_polyaxialProjection` — `f = ∑_{(k)} Π_{(k)} f` in `L₂` of every
   product of spheres (Lemma 2.3.1 for polynomials).
 
+The point `polySphereRadialPoint` is `ClassicalAnalysis/Sphere/PolySphere.lean` (2026-12-02,
+decision D26).
+
 See the reference key in `references.md`.
 -/
 
@@ -36,26 +39,11 @@ noncomputable section
 
 open MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {N : ℕ} {m : Fin N → ℕ}
-
-/-- The point `(ρ_1 ω_1, …, ρ_N ω_N)` of the product of spheres of radii `ρ_j`
-([DSS92, II.2.3.1, p. 235]: `x = ∑_j r_j ω_j`). -/
-def polySphereRadialPoint (m : Fin N → ℕ) (ρ : Fin N → ℝ) (q : PolySphere m) :
-    EuclideanPoint (polyDim m) :=
-  polyFlattenEquiv m fun j => ρ j • euclideanSpaceEquiv (m j) (q j)
-
-theorem continuous_polySphereRadialPoint (ρ : Fin N → ℝ) :
-    Continuous (polySphereRadialPoint m ρ) :=
-  (continuous_polyFlattenEquiv m).comp (continuous_pi fun j => by
-    have h : Continuous fun q : PolySphere m => euclideanSpaceEquiv (m j) (q j) :=
-      (euclideanSpaceEquiv (m j)).continuous.comp (continuous_subtype_val.comp (continuous_apply j))
-    exact (continuous_const (y := ρ j)).smul h)
-
-theorem polySphereRadialPoint_one (q : PolySphere m) :
-    polySphereRadialPoint m (fun _ => 1) q = polySpherePoint m q := by
-  simp [polySphereRadialPoint, polySpherePoint]
 
 /-- **Homogeneity in each block**: if `P` has degree `d_j` in the block `j` for every `j`, then
 scaling the blocks in `T` by `ρ_j` multiplies `P` by `∏_{j ∈ T} ρ_j^{d_j}`. -/

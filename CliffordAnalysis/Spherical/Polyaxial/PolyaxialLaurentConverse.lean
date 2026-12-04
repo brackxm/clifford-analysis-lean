@@ -59,6 +59,8 @@ noncomputable section
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ### Radial multiples on coordinates and realizations -/

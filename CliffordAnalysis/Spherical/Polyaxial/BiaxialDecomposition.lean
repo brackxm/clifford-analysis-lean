@@ -46,6 +46,8 @@ noncomputable section
 
 open Finset
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {a b : ℕ}

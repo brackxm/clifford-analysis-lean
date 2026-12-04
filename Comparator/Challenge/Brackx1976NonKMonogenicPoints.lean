@@ -21,6 +21,8 @@ open Filter Set Topology
 
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Comparator.Bra76b
 
 local notation "ℍ" => Quaternion ℝ

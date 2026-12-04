@@ -25,6 +25,8 @@ noncomputable section
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 /-- Explicit degree-`d` CK-monogenic basis, obtained by finite CK extension of
 the homogeneous Clifford-monomial boundary basis. -/
 noncomputable def homogeneousCKMonogenicMonomialBasis (n d : ℕ) :

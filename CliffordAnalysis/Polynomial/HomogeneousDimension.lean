@@ -27,6 +27,8 @@ noncomputable section
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 /-- Fixed-total-degree exponent vectors are naturally equivalent to multisets
 of cardinality `d` in `n` spatial variables. -/
 noncomputable def homogeneousExponentEquivSym (n d : ℕ) :

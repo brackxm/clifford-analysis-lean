@@ -7,8 +7,8 @@ module
 
 public import CliffordAnalysis.Hardy.MetricDirac
 public import ClassicalAnalysis.PotentialTheory.MetricPoisson
-public import ClassicalAnalysis.Calculus.ParametricSmoothWeighted
 public import CliffordAnalysis.Hardy.CauchyTransformJump
+public import CliffordAnalysis.Euclidean.MetricCliffordToolbox
 
 /-!
 # The anisotropic Plemelj–Sokhotski formulae
@@ -60,10 +60,8 @@ theorem metricInner_dual {n : ℕ} {Gt : Matrix (Fin n) (Fin n) ℝ} (hG : Gt.Po
   rw [metricInner, mulVec_mulVec, mul_nonsing_inv _ hU, one_mulVec]
   simp [dotProduct, Pi.single_apply]
 
-theorem metricInner_comm {n : ℕ} {Gt : Matrix (Fin n) (Fin n) ℝ} (hG : Gt.PosDef)
-    (x y : Fin n → ℝ) : metricInner Gt x y = metricInner Gt y x := by
-  rw [metricInner, metricInner, dotProduct_mulVec, ← mulVec_transpose,
-    hG.isHermitian.isSymm.eq, dotProduct_comm]
+@[deprecated CliffordAnalysis.metricInner_symm (since := "2026-12-02")]
+alias metricInner_comm := CliffordAnalysis.metricInner_symm
 
 /-- **The spatial vector** `x̲ = ∑_{k=1}^m xᵏeₖ` of `x = (x⁰, x̲)`. -/
 def metricSpatialVector (Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ) (x : EuclideanPoint (m + 1)) :
@@ -85,7 +83,7 @@ theorem metricDualBasis_zero_mul_spatial_add {Gt : Matrix (Fin (m + 1)) (Fin (m 
     metricDualBasis Gt 0 * metricSpatialVector Gt x +
       metricSpatialVector Gt x * metricDualBasis Gt 0
       = 0 := by
-  rw [metricDualBasis, metricSpatialVector, metricVector_mul_add hG, metricInner_comm hG,
+  rw [metricDualBasis, metricSpatialVector, metricVector_mul_add hG, CliffordAnalysis.metricInner_symm hG,
     metricInner_dual hG]
   simp
 

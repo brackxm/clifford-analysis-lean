@@ -82,6 +82,8 @@ noncomputable section
 
 open TensorProduct
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- The complex Clifford algebra `ℂ_m = ℝ_{0,m} ⊗ ℂ` [DSS92, II.3.1 (iii), p. 243]. -/

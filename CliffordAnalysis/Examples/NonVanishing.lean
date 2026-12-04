@@ -74,6 +74,8 @@ invertible), so `one_ne_zero` applies with no argument from this library.
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Nontriviality of the Euclidean Clifford algebra -/

@@ -60,6 +60,8 @@ noncomputable section
 open Filter Topology Set
 open scoped ContDiff NNReal ENNReal
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Real power series on `(−1, 1)` -/

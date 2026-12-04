@@ -179,20 +179,6 @@ theorem smul_sphereRestrict_eq_sphereIntegral {μ : ℝ} {F : CliffordSphereL2 (
 
 /-! ## The kernel -/
 
-/-- `(n + k − 1).choose k ≤ (n (k + 1))^n` for `n ≥ 1`. -/
-theorem choose_le_mul_succ_pow (hn : 1 ≤ n) (k : ℕ) :
-    ((n + k - 1).choose k : ℝ) ≤ ((n : ℝ) * ((k : ℝ) + 1)) ^ n := by
-  obtain ⟨j, rfl⟩ : ∃ j, n = j + 1 := ⟨n - 1, by omega⟩
-  rw [show j + 1 + k - 1 = j + k by omega, ← Nat.choose_symm_add]
-  have h1 : ((j + k).choose j : ℝ) ≤ ((j + k : ℕ) : ℝ) ^ j := by
-    exact_mod_cast Nat.choose_le_pow _ _
-  have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
-  have h2 : ((j + k : ℕ) : ℝ) ≤ ((j + 1 : ℕ) : ℝ) * ((k : ℝ) + 1) := by push_cast; nlinarith
-  have h3 : (1 : ℝ) ≤ ((j + 1 : ℕ) : ℝ) * ((k : ℝ) + 1) := by push_cast; nlinarith
-  calc ((j + k).choose j : ℝ) ≤ ((j + k : ℕ) : ℝ) ^ j := h1
-    _ ≤ (((j + 1 : ℕ) : ℝ) * ((k : ℝ) + 1)) ^ j := pow_le_pow_left₀ (by positivity) h2 j
-    _ ≤ (((j + 1 : ℕ) : ℝ) * ((k : ℝ) + 1)) ^ (j + 1) := pow_le_pow_right₀ h3 (by omega)
-
 /-- **A polynomial bound for the monogenic kernels**, `m = n + 1 ≥ 2`:
 `|K_k(ω, η)| ≤ A (k + 1)^{2n+2}`, from `dim_ℝ M_k = 2^m (n + k − 1)!/(k! (n − 1)!)` and
 `dim H_k ≤ (k + 1)^m` (`norm_coord_monogenicBasisKernel_le`). -/
@@ -796,18 +782,13 @@ def diracEigenSzegoBesselTerm (μ r : ℝ) (k : ℕ) (w η : unitSphere (n + 1))
       (besselJ (besselOrder n k) (μ * r) • (1 : EuclideanCliffordAlgebra (n + 1)) +
         besselJ (besselOrder n k + 1) (μ * r) • ι₁ (𝔢 w)))
 
-/-- **The kernel in the paper's form** [BVAbv, Theorem 2.3 (ii)], [BDSVA, §5 (i), p. 8], for
-`λ > 0`, `0 < r < 1`, `m ≥ 3`: `K_λ(rω′, η)` is the sum of the paper's terms
-(`diracEigenSzegoBesselTerm`), with `A_{m−1} = σ(S^{m−1})`.  Each term is the conjugate of
-`diracEigenSzegoTerm` (`rpow_mul_besselJ_eq_modeRadial`,
-`monogenicBasisKernel_eq_gegenbauerHalfFactor`,
+/-- **The paper's term is the conjugate of ours**, `λ > 0`, `0 < r`, `m ≥ 3`
+(`rpow_mul_besselJ_eq_modeRadial`, `monogenicBasisKernel_eq_gegenbauerHalfFactor`,
 `cliffordConj_monogenicBasisKernel`). -/
-theorem hasSum_diracEigenSzegoBesselTerm (hn : 2 ≤ n) {μ r : ℝ} (hμ : 0 < μ) (hr0 : 0 < r)
-    (hr1 : r < 1) (w η : unitSphere (n + 1)) :
-    HasSum (fun k => 𝔈 (diracEigenSzegoBesselTerm μ r k w η))
-      (𝔈 (diracEigenSzegoKernel μ r w η)) := by
-  refine (hasSum_diracEigenSzegoKernel (by omega) μ hr0.le hr1 w η).congr_fun fun k => ?_
-  congr 1
+theorem diracEigenSzegoBesselTerm_eq (hn : 2 ≤ n) {μ r : ℝ} (hμ : 0 < μ) (hr0 : 0 < r) (k : ℕ)
+    (w η : unitSphere (n + 1)) :
+    diracEigenSzegoBesselTerm μ r k w η = cliffordConj (diracEigenSzegoTerm μ k r w η) := by
+  symm
   set a := (1 - (n : ℝ)) / 2
   set s := (2 : ℝ) ^ a * (μ / 2) ^ k
   have hs : 0 < s := by positivity
@@ -856,6 +837,17 @@ theorem hasSum_diracEigenSzegoBesselTerm (hn : 2 ≤ n) {μ r : ℝ} (hμ : 0 < 
   simp only [diracEigenSzegoDenom] at hD ⊢
   field_simp
   ring
+
+/-- **The kernel in the paper's form** [BVAbv, Theorem 2.3 (ii)], [BDSVA, §5 (i), p. 8], for
+`λ > 0`, `0 < r < 1`, `m ≥ 3`: `K_λ(rω′, η)` is the sum of the paper's terms
+(`diracEigenSzegoBesselTerm`), with `A_{m−1} = σ(S^{m−1})`; each term is the conjugate of
+`diracEigenSzegoTerm` (`diracEigenSzegoBesselTerm_eq`). -/
+theorem hasSum_diracEigenSzegoBesselTerm (hn : 2 ≤ n) {μ r : ℝ} (hμ : 0 < μ) (hr0 : 0 < r)
+    (hr1 : r < 1) (w η : unitSphere (n + 1)) :
+    HasSum (fun k => 𝔈 (diracEigenSzegoBesselTerm μ r k w η))
+      (𝔈 (diracEigenSzegoKernel μ r w η)) :=
+  (hasSum_diracEigenSzegoKernel (by omega) μ hr0.le hr1 w η).congr_fun fun k => by
+    rw [diracEigenSzegoBesselTerm_eq hn hμ hr0]
 
 /-- **The reproducing kernel of `H²_λ` in the paper's form** [BVAbv, Theorem 2.3 (ii)],
 [BDSVA, §5 (i), p. 8], `λ > 0`, `m ≥ 3`: a kernel `K` whose values for `0 < r < 1` are the sums of
@@ -950,19 +942,23 @@ theorem norm_coord_diracEigenMode_le_sup {C : ℝ}
   exact (add_le_add le_rfl (mul_le_mul_of_nonneg_left (hC u _) (abs_nonneg _))).trans
     (le_of_eq (by ring))
 
-/-- **`K_λ` belongs to `H²_λ`** [BDSVA, §5 (i), p. 8], read in its second variable, `m ≥ 2`: for
-`x = rω′` in the ball, `η ↦ K_λ(x, η)` is continuous on the sphere and is the boundary value
-(the `L²` limit of the traces) of an element of `H²_λ(B_m(1))`, namely
-`∑_k [α_k − y β_k] Q_k(y)` (`diracEigenSzegoPoly`).  So `f(x) = (K_λ(x, ·), F)` is the
-reproducing property in `H²_λ` (`IsDiracEigenHardy.eq_sphereIntegral_diracEigenSzegoKernel`).
-As a function of its first variable `K_λ(·, η)` is not in `H²_λ`: at `λ = 0` it is the Szegő
-kernel, whose boundary values are not square integrable. -/
-theorem exists_isDiracEigenHardy_tendsto_diracEigenSzegoKernel (hn : 1 ≤ n) (μ : ℝ) {r : ℝ}
-    (hr0 : 0 ≤ r) (hr1 : r < 1) (w : unitSphere (n + 1)) :
-    ∃ g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1), IsDiracEigenHardy μ g ∧
+/-- **Weighted sums of the kernel's modes lie in `H²_λ`**, `m ≥ 2`: for `x = rω′` in the ball and
+bounded real weights `a_k`, `∑_k a_k [α_k − y β_k] Q_k(y)` (`diracEigenSzegoPoly`) converges
+normally, lies in `H²_λ(B_m(1))`, and its boundary value is the continuous function
+`η ↦ ∑_k a_k \overline{T_k(η)}`, `T_k = diracEigenSzegoTerm`.  For `a_k = 1` this is
+`η ↦ K_λ(x, η)` (`exists_isDiracEigenHardy_tendsto_diracEigenSzegoKernel`); the weights
+`c_k^{−2p}` give the kernel of the Sobolev–Hardy module `W_p^λ`
+(`Hardy/DiracEigenSobolevHardy.lean`). -/
+theorem exists_isDiracEigenHardy_tendsto_weighted (hn : 1 ≤ n) (μ : ℝ) {r : ℝ}
+    (hr0 : 0 ≤ r) (hr1 : r < 1) (w : unitSphere (n + 1)) {a : ℕ → ℝ} {B : ℝ}
+    (ha : ∀ k, |a k| ≤ B) :
+    NormalOnUnitBall (fun k => diracEigenMode μ k (a k • diracEigenSzegoPoly μ k r w)) ∧
+      IsDiracEigenHardy μ (diracEigenModeSum μ fun k => a k • diracEigenSzegoPoly μ k r w) ∧
       ∃ T : C(unitSphere (n + 1), EuclideanCliffordCoordinates (n + 1)),
-        (∀ η, T η = 𝔈 (diracEigenSzegoKernel μ r w η)) ∧
-        Tendsto (hardySlice g) (𝓝[<] 1) (𝓝 (sphereContinuousL2 (n + 1) T)) := by
+        (∀ η, HasSum (fun k => 𝔈 (a k • cliffordConj (diracEigenSzegoTerm μ k r w η))) (T η)) ∧
+        Tendsto (hardySlice (diracEigenModeSum μ fun k => a k • diracEigenSzegoPoly μ k r w))
+          (𝓝[<] 1) (𝓝 (sphereContinuousL2 (n + 1) T)) := by
+  have hB0 : 0 ≤ B := (abs_nonneg _).trans (ha 0)
   obtain ⟨C, hC0, hC⟩ := exists_norm_coord_ι_mul_le (n := n)
   set C₁ := max C 1
   have hC₁ : ∀ (u : unitSphere (n + 1)) (a : EuclideanCliffordAlgebra (n + 1)),
@@ -976,9 +972,9 @@ theorem exists_isDiracEigenHardy_tendsto_diracEigenSzegoKernel (hn : 1 ≤ n) (�
   have hCM : 0 ≤ CM := norm_nonneg (cliffordMulCoord (n + 1))
   set E1 := ‖𝔈 (1 : EuclideanCliffordAlgebra (n + 1))‖
   set L := ‖sphereContinuousL2 (n + 1)‖
-  set Q : ℕ → CliffordPolynomial (n + 1) := fun k => diracEigenSzegoPoly μ k r w
+  set Q : ℕ → CliffordPolynomial (n + 1) := fun k => a k • diracEigenSzegoPoly μ k r w
   have hQ : ∀ k, Q k ∈ homogeneousMonogenicSubmodule (n + 1) k := fun k =>
-    diracEigenSzegoPoly_mem μ k r w
+    Submodule.smul_mem _ _ (diracEigenSzegoPoly_mem μ k r w)
   -- the radial bounds on `[0, 1]`
   have hWc : ∀ k, ∃ B : ℝ, ∀ s ∈ Icc (0 : ℝ) 1,
       |modeRadialU n μ k s| + C₁ * |modeRadialV n μ k s| ≤ B := fun k => by
@@ -1011,12 +1007,15 @@ theorem exists_isDiracEigenHardy_tendsto_diracEigenSzegoKernel (hn : 1 ≤ n) (�
         nlinarith [pow_nonneg hs.1 (k + 1), abs_nonneg μ]
       nlinarith
   -- the coefficient polynomials on the sphere
-  set q : ℕ → ℝ := fun k => (diracEigenSzegoDenom n μ k)⁻¹ *
+  set q₀ : ℕ → ℝ := fun k => (diracEigenSzegoDenom n μ k)⁻¹ *
     (CM * (A * ((k : ℝ) + 1) ^ (2 * n + 2)) *
     ((|modeRadialU n μ k r| + C₁ * |modeRadialV n μ k r|) * E1))
-  have hq0 : ∀ k, 0 ≤ q k := fun k =>
+  have hq₀0 : ∀ k, 0 ≤ q₀ k := fun k =>
     mul_nonneg (inv_nonneg.2 (diracEigenSzegoDenom_pos μ k).le) (by positivity)
-  have hQq : ∀ k η, ‖𝔈 (sphereRestrict (n + 1) (Q k) η)‖ ≤ q k := fun k η => by
+  set q : ℕ → ℝ := fun k => B * q₀ k
+  have hq0 : ∀ k, 0 ≤ q k := fun k => mul_nonneg hB0 (hq₀0 k)
+  have hQq₀ : ∀ k η, ‖𝔈 (sphereRestrict (n + 1) (diracEigenSzegoPoly μ k r w) η)‖ ≤ q₀ k :=
+      fun k η => by
     have hc := norm_coord_smul_one_add_le hC₁ (modeRadialU n μ k r) (-modeRadialV n μ k r) w
     rw [abs_neg, neg_smul, ← sub_eq_add_neg] at hc
     rw [sphereRestrict_diracEigenSzegoPoly, map_smul, norm_smul, Real.norm_eq_abs,
@@ -1025,12 +1024,15 @@ theorem exists_isDiracEigenHardy_tendsto_diracEigenSzegoKernel (hn : 1 ≤ n) (�
     refine (norm_euclideanCliffordCoordinateEquiv_mul_le _ _).trans ?_
     gcongr
     exact hA k η w
+  have hQq : ∀ k η, ‖𝔈 (sphereRestrict (n + 1) (Q k) η)‖ ≤ q k := fun k η => by
+    simp only [Q, q, map_smul, Pi.smul_apply, norm_smul, Real.norm_eq_abs]
+    exact mul_le_mul (ha k) (hQq₀ k η) (norm_nonneg _) hB0
   have hW0 : ∀ k, 0 ≤ W k := fun k => (by positivity : (0 : ℝ) ≤ _).trans (hW k 0 ⟨le_rfl,
     zero_le_one⟩)
-  set m : ℕ → ℝ := fun k => W k * q k
-  have hm0 : ∀ k, 0 ≤ m k := fun k => mul_nonneg (hW0 k) (hq0 k)
+  set m₀ : ℕ → ℝ := fun k => W k * q₀ k
+  have hm₀0 : ∀ k, 0 ≤ m₀ k := fun k => mul_nonneg (hW0 k) (hq₀0 k)
   -- summability
-  have hms : Summable m := by
+  have hms₀ : Summable m₀ := by
     set c := 4 * ((3 / 2 + C₁ * |μ|) * (CM * A * ((3 / 2 + C₁ * |μ|) * E1)))
     refine Summable.of_norm_bounded_eventually
       ((summable_succ_pow_mul_pow (2 * n + 2) hr0 hr1).mul_left
@@ -1065,15 +1067,18 @@ theorem exists_isDiracEigenHardy_tendsto_diracEigenSzegoKernel (hn : 1 ≤ n) (�
     have hX0 : 0 ≤ X := by positivity
     set K := CM * (A * ((k : ℝ) + 1) ^ (2 * n + 2)) * E1
     have hK0 : 0 ≤ K := by positivity
-    have hmk : m k = (3 / 2 + C₁ * |μ|) / G k * ((diracEigenSzegoDenom n μ k)⁻¹ * (K * X)) := by
-      simp only [m, hWk, q, K, X]; ring
-    rw [Real.norm_of_nonneg (hm0 k), hmk]
+    have hmk : m₀ k = (3 / 2 + C₁ * |μ|) / G k * ((diracEigenSzegoDenom n μ k)⁻¹ * (K * X)) := by
+      simp only [m₀, hWk, q₀, K, X]; ring
+    rw [Real.norm_of_nonneg (hm₀0 k), hmk]
     calc (3 / 2 + C₁ * |μ|) / G k * ((diracEigenSzegoDenom n μ k)⁻¹ * (K * X))
         ≤ (3 / 2 + C₁ * |μ|) / G k * (4 * G k ^ 2 * (K * X)) := by
           gcongr
       _ = 4 * (3 / 2 + C₁ * |μ|) * K * (G k * X) := by field_simp
       _ ≤ 4 * (3 / 2 + C₁ * |μ|) * K * ((3 / 2 + C₁ * |μ|) * r ^ k) := by gcongr
       _ = c * (((k : ℝ) + 1) ^ (2 * n + 2) * r ^ k) := by simp only [c, K]; ring
+  set m : ℕ → ℝ := fun k => W k * q k
+  have hm0 : ∀ k, 0 ≤ m k := fun k => mul_nonneg (hW0 k) (hq0 k)
+  have hms : Summable m := (hms₀.mul_left B).congr fun k => by simp only [m, m₀, q]; ring
   -- the modes on the closed unit ball
   have hmode : ∀ k x, euclideanNorm x ≤ 1 → ‖𝔈 (diracEigenMode μ k (Q k) x)‖ ≤ m k := by
     intro k x hx
@@ -1113,7 +1118,7 @@ theorem exists_isDiracEigenHardy_tendsto_diracEigenSzegoKernel (hn : 1 ≤ n) (�
     rw [← Finset.mul_sum, mul_pow, sq (∑' j, m j), ← mul_assoc]
     exact mul_le_mul_of_nonneg_left (hms.sum_le_tsum t (fun j _ => hm0 j))
       (mul_nonneg (sq_nonneg L) (tsum_nonneg hm0))
-  refine ⟨diracEigenModeSum μ Q, hg, ?_⟩
+  refine ⟨hN, hg, ?_⟩
   -- the boundary value
   have hGc : ∀ k, Continuous fun η : unitSphere (n + 1) =>
       cliffordCoordinates (diracEigenMode μ k (Q k)) ((1 : ℝ) • 𝔢 η) :=
@@ -1126,12 +1131,12 @@ theorem exists_isDiracEigenHardy_tendsto_diracEigenSzegoKernel (hn : 1 ≤ n) (�
       (by rw [euclideanNorm_smul_euclideanSpaceEquiv zero_le_one])
   have hGs : Summable Gk := Summable.of_norm_bounded hms hGb
   refine ⟨∑' k, Gk k, fun η => ?_, ?_⟩
-  · rw [(ContinuousMap.hasSum_apply hGs.hasSum η).tsum_eq.symm]
-    have e : (fun k => Gk k η) = fun k => 𝔈 (cliffordConj (diracEigenSzegoTerm μ k r w η)) :=
+  · have e : (fun k => Gk k η) = fun k => 𝔈 (a k • cliffordConj (diracEigenSzegoTerm μ k r w η)) :=
       funext fun k => by
-        rw [cliffordConj_diracEigenSzegoTerm]
+        rw [cliffordConj_diracEigenSzegoTerm, ← diracEigenMode_smul]
         rfl
-    rw [e, (hasSum_diracEigenSzegoKernel hn μ hr0 hr1 w η).tsum_eq]
+    rw [← e]
+    exact ContinuousMap.hasSum_apply hGs.hasSum η
   · set f : ℝ → ℕ → CliffordSphereL2 (n + 1) := fun R k =>
       modeRadialU n μ k R • sphereRestrictL2 (n + 1) (Q k) +
         modeRadialV n μ k R • sphereRestrictL2 (n + 1) (polynomialPosition (Q k))
@@ -1167,6 +1172,25 @@ theorem exists_isDiracEigenHardy_tendsto_diracEigenSzegoKernel (hn : 1 ≤ n) (�
     filter_upwards [Ioo_mem_nhdsLT (show (0 : ℝ) < 1 from one_pos)] with R hR
     rw [← (hasSum_hardySlice_diracEigenModeSum hN hR.1.le hR.2).tsum_eq]
     exact tsum_congr fun k => (hslice R k).symm
+
+/-- **`K_λ` belongs to `H²_λ`** [BDSVA, §5 (i), p. 8], read in its second variable, `m ≥ 2`: for
+`x = rω′` in the ball, `η ↦ K_λ(x, η)` is continuous on the sphere and is the boundary value
+(the `L²` limit of the traces) of an element of `H²_λ(B_m(1))`, namely
+`∑_k [α_k − y β_k] Q_k(y)` (`diracEigenSzegoPoly`).  So `f(x) = (K_λ(x, ·), F)` is the
+reproducing property in `H²_λ` (`IsDiracEigenHardy.eq_sphereIntegral_diracEigenSzegoKernel`).
+As a function of its first variable `K_λ(·, η)` is not in `H²_λ`: at `λ = 0` it is the Szegő
+kernel, whose boundary values are not square integrable. -/
+theorem exists_isDiracEigenHardy_tendsto_diracEigenSzegoKernel (hn : 1 ≤ n) (μ : ℝ) {r : ℝ}
+    (hr0 : 0 ≤ r) (hr1 : r < 1) (w : unitSphere (n + 1)) :
+    ∃ g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1), IsDiracEigenHardy μ g ∧
+      ∃ T : C(unitSphere (n + 1), EuclideanCliffordCoordinates (n + 1)),
+        (∀ η, T η = 𝔈 (diracEigenSzegoKernel μ r w η)) ∧
+        Tendsto (hardySlice g) (𝓝[<] 1) (𝓝 (sphereContinuousL2 (n + 1) T)) := by
+  obtain ⟨-, hg, T, hT, hlim⟩ := exists_isDiracEigenHardy_tendsto_weighted hn μ hr0 hr1 w
+    (a := fun _ => 1) (B := 1) fun _ => by simp
+  refine ⟨_, hg, T, fun η => ?_, hlim⟩
+  refine (hT η).unique ?_
+  simpa using hasSum_diracEigenSzegoKernel hn μ hr0 hr1 w η
 
 /-! ## The paper's argument for (M2) fails -/
 
@@ -1227,34 +1251,6 @@ theorem diracEigenSzegoScale_sq_mul_diracEigenSzegoDenom {μ : ℝ} (hμ : 0 < �
   rw [mul_pow] at h1' h2'
   rw [neg_sq, mul_pow] at h2'
   linear_combination -h1' - h2'
-
-/-- `(k + 1)² ≤ 4^k`. -/
-theorem succ_sq_le_four_pow (k : ℕ) : ((k : ℝ) + 1) ^ 2 ≤ 4 ^ k := by
-  induction k with
-  | zero => norm_num
-  | succ k ih =>
-    push_cast
-    rw [pow_succ (4 : ℝ)]
-    have h : ((k : ℝ) + 1 + 1) ^ 2 ≤ 4 * ((k : ℝ) + 1) ^ 2 := by
-      nlinarith [Nat.cast_nonneg (α := ℝ) k]
-    nlinarith
-
-/-- `k + 1 ≤ k!` for `k ≥ 3`. -/
-theorem succ_le_factorial {k : ℕ} (hk : 3 ≤ k) : ((k : ℝ) + 1) ≤ k.factorial := by
-  obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
-  have h1 : (2 : ℝ) ≤ j.factorial := by
-    have := Nat.self_le_factorial j
-    exact_mod_cast (show 2 ≤ j.factorial by omega)
-  rw [Nat.factorial_succ]
-  push_cast
-  have : (2 : ℝ) ≤ j := by exact_mod_cast (show 2 ≤ j by omega)
-  nlinarith
-
-/-- A continuous function is bounded on `[0, 1]`. -/
-theorem exists_bound_Icc {φ : ℝ → ℝ} (hφ : Continuous φ) :
-    ∃ B : ℝ, ∀ s ∈ Icc (0 : ℝ) 1, φ s ≤ B := by
-  obtain ⟨B, hB⟩ := isCompact_Icc.exists_bound_of_continuousOn hφ.continuousOn
-  exact ⟨B, fun s hs => (le_abs_self _).trans (hB s hs)⟩
 
 /-- **The paper's argument for (M2) fails** [BDSVA, §5 (i), p. 7], real `λ ≠ 0`, `m ≥ 2`: the
 paper bounds `∑_k ‖P_k‖²` by `∑_k (|J_{ν_k}(λ)|² + |J_{ν_k+1}(λ)|²) ‖P_k‖²`, claiming
@@ -1490,7 +1486,7 @@ theorem exists_isDiracEigenHardy_not_summable (hn : 1 ≤ n) {μ : ℝ} (hμ : �
     refine (summable_of_ne_finset_zero (s := Finset.range k₀) fun k hk => ?_).add
       (((summable_nat_add_iff 1).2 (Real.summable_one_div_nat_pow.2
         (by norm_num : 1 < 2))).mul_left (4 * (9 / 4 + μ ^ 2)) |>.congr fun k => by
-          push_cast; ring_nf)
+          push_cast; ring)
     rw [Finset.mem_range] at hk
     simp [hk]
   have hE : ∀ R ∈ Ico (0 : ℝ) 1, ∀ t : Finset ℕ, ∑ k ∈ t, (modeRadialU n μ k R ^ 2 +

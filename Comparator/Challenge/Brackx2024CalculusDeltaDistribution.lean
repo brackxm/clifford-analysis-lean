@@ -13,6 +13,7 @@ public import ClassicalAnalysis.DistributionTheory.RealLineDelta
 public import ClassicalAnalysis.PotentialTheory.LogFundamentalConvolution
 public import CliffordAnalysis.Harmonic.CauchyTransform
 public import CliffordAnalysis.Distribution.SphericalCoordinateOperators
+public import CliffordAnalysis.Distribution.PointSupportClasses
 
 /-!
 # The comparator challenge: [Bra24c]
@@ -1394,6 +1395,26 @@ theorem section_15_iv {m : ℕ} (hm : 2 ≤ m) {k : ℂ} (hk : k ≠ -(m : ℂ) 
 `k − 2` (`m ≥ 2`). -/
 theorem section_15_v {m : ℕ} (hm : 2 ≤ m) {k : ℂ} (hk : k ≠ -(m : ℂ) + 1) (S : CliffordDist m) :
     {R ∈ deltaCoset2 S | IsSignumRadialD R ∧ IsHomogeneousD (k - 2) R}.Subsingleton := sorry
+
+/-- **[Bra24c, §15 (i)] on the full class of all solutions**: `[x⁻¹T] = {S : xS = T}` has at most
+one continuous signum-radial member (`m ≥ 2`), as in [Bra24a, §6 (i)]. -/
+theorem section_15_i_full {m : ℕ} (hm : 2 ≤ m) (T : CliffordDist m) :
+    {S ∈ divX T | IsContinuousD S ∧ IsSignumRadialD S}.Subsingleton := sorry
+
+/-- **[Bra24c, §15 (iv)] on the full class of all solutions**: for `k ≠ −m + 2`,
+`[r⁻²T] = {S : r²S = T}` has at most one continuous radial member homogeneous of degree `k − 2`
+(`m ≥ 2`). -/
+theorem section_15_iv_full {m : ℕ} (hm : 2 ≤ m) {k : ℂ} (hk : k ≠ -(m : ℂ) + 2)
+    (T : CliffordDist m) :
+    {S ∈ divNormSq T | IsContinuousD S ∧ IsRadialD S ∧ IsHomogeneousD (k - 2) S}.Subsingleton := sorry
+
+/-- **[Bra24c, §15 (v)] on the full class of all solutions**: for `k ≠ −m + 1`,
+`[r⁻²T] = {S : r²S = T}` has at most one continuous signum-radial member homogeneous of degree
+`k − 2` (`m ≥ 2`). -/
+theorem section_15_v_full {m : ℕ} (hm : 2 ≤ m) {k : ℂ} (hk : k ≠ -(m : ℂ) + 1)
+    (T : CliffordDist m) :
+    {S ∈ divNormSq T | IsContinuousD S ∧ IsSignumRadialD S ∧
+      IsHomogeneousD (k - 2) S}.Subsingleton := sorry
 
 /-- **[Bra24c, §15]**: uniqueness passes to the signum-partner classes. -/
 theorem section_15_partner {m : ℕ} {A : Set (CliffordDist m)} (h : A.Subsingleton) :

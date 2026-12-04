@@ -585,10 +585,8 @@ theorem IsClosed.extendable {s : Set C(Real.Angle, ℂ)} (e : ∀ f, f ∈ s →
         simp_rw [← (gs _).b]
         exact fF.tendsto_at z }
 
-theorem toCircle_neg {T : ℝ} (x : AddCircle T) : (-x).toCircle = x.toCircle⁻¹ := by
-  induction x using QuotientAddGroup.induction_on
-  rw [←AddCircle.coe_neg]
-  simp only [AddCircle.toCircle, Function.Periodic.lift_coe, mul_neg, Circle.exp_neg]
+@[deprecated AddCircle.toCircle_neg (since := "2026-12-02")]
+alias toCircle_neg := AddCircle.toCircle_neg
 
 theorem toCircle_smul {T : ℝ} (n : ℕ) (x : AddCircle T) : (n • x).toCircle = x.toCircle ^ n := by
   refine QuotientAddGroup.induction_on x fun z ↦ ?_
@@ -621,7 +619,7 @@ theorem fourierExtend' (rp : r > 0) (n : ℤ) : Extendable (fourier n) c r := by
         b := by
           intro t; rw [rir rp]
           apply Eq.trans fourier_apply
-          simp only [neg_smul, natCast_zsmul, toCircle_neg, toCircle_smul, Circle.coe_inv,
+          simp only [neg_smul, natCast_zsmul, AddCircle.toCircle_neg, toCircle_smul, Circle.coe_inv,
             Circle.coe_pow, Complex.inv_def, map_pow, Circle.normSq_coe, one_pow, inv_one,
             Complex.ofReal_one, mul_one] }
 

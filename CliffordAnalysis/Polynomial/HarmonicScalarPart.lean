@@ -52,6 +52,8 @@ open scoped BigOperators
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 open MvPolynomial
 
 variable {n : ℕ}

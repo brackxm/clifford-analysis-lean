@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Smooth.ComplexCliffordCoordinates
-public import CliffordAnalysis.Scalar.HeckeFourier
+public import ClassicalAnalysis.PolynomialFischer.HeckeFourier
 public import CliffordAnalysis.Spherical.MonogenicKernel
 public import ClassicalAnalysis.DiracWeyl.DiracWeylAlgebra
 public import ClassicalAnalysis.Gaussian.GaussianSchwartz
@@ -44,7 +44,7 @@ The generalized Clifford–Hermite functions [Som88; DSS92, III.1.2]
   `O₂φ_s = C(s + 1)φ_s`, `𝓗φ_s = (s + k)φ_s`, `Γφ_s = −k φ_s` (`s` even), `(m − 1 + k)φ_s` (`s` odd),
   `𝓗^±φ_s = C^±φ_s`;
 * `unitaryFourier_cliffordHermiteFunction` — **`F[φ_s] = (−i)^{s+k} φ_s`**, from the Hecke identity
-  `F[e^{−|x|²/2} P] = (−i)ᵏ e^{−|y|²/2} P` (`Scalar/HeckeFourier.lean`) and `F(∂ − x) = −i(∂ − x)F`.
+  `F[e^{−|x|²/2} P] = (−i)ᵏ e^{−|y|²/2} P` (`ClassicalAnalysis/PolynomialFischer/HeckeFourier.lean`) and `F(∂ − x) = −i(∂ − x)F`.
 
 See the reference key in `references.md`.
 -/
@@ -329,10 +329,8 @@ theorem schwartzCliffordOp_G (j : Fin m) (a : EuclideanCliffordAlgebra m) (f : C
       schwartzCliffordOp (euclideanCliffordGenerator j * a) f := by
   rw [← schwartzCliffordOp_mul, mul_apply_eq_comp]; rfl
 
-theorem polynomialPosition_tmul_eq (a : EuclideanCliffordAlgebra m) (p : MvPolynomial (Fin m) ℝ) :
-    polynomialPosition (CliffordPolynomial.tmul a p) =
-      ∑ j, CliffordPolynomial.tmul (euclideanCliffordGenerator j * a) (MvPolynomial.X j * p) :=
-  polynomialPosition_tmul a p
+@[deprecated CliffordAnalysis.polynomialPosition_tmul (since := "2026-12-02")]
+alias polynomialPosition_tmul_eq := CliffordAnalysis.polynomialPosition_tmul
 
 theorem polynomialDirac_tmul_eq (a : EuclideanCliffordAlgebra m) (p : MvPolynomial (Fin m) ℝ) :
     polynomialDirac (CliffordPolynomial.tmul a p) =
@@ -354,7 +352,7 @@ theorem pos_gaussPoly (Q : CliffordPolynomial m) :
       map_add, smul_add]
   | tmul a p =>
     change _ = _ • gaussPoly m (polynomialPosition (CliffordPolynomial.tmul a p))
-    rw [polynomialPosition_tmul_eq, map_sum, Finset.smul_sum, DiracWeylSystem.pos,
+    rw [CliffordAnalysis.polynomialPosition_tmul, map_sum, Finset.smul_sum, DiracWeylSystem.pos,
       LinearMap.sum_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [mul_apply_eq_comp, gaussPoly_tmul, gaussPoly_tmul, coordOp_schwartzCliffordOp,

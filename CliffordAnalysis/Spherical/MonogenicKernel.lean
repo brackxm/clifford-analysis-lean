@@ -12,7 +12,7 @@ public import CliffordAnalysis.Spherical.FunkHecke
 /-!
 # The reproducing kernel of the spherical monogenics
 
-The zonal kernel `Z_k` reproduces the degree-`k` spherical harmonics (`Spherical/Zonal.lean`).
+The zonal kernel `Z_k` reproduces the degree-`k` spherical harmonics (`ClassicalAnalysis/SphericalHarmonics/Zonal.lean`).
 On `H_k = M_k ⊕ x M_{k−1}` the spherical Dirac operator `Γ` is `−k` on `M_k` and `k + n − 2` on
 `x M_{k−1}`, so `P(k) = ((k + n − 2) − Γ)/(2k + n − 2)` projects `H_k` onto `M_k`
 [DSS92, II.1.3, Corollary 1.3.3, p. 164]. Applying it to `Z_k(·, η)` gives the Clifford-valued

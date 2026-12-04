@@ -30,7 +30,7 @@ The generalized Clifford–Hermite functions `φ_{s,P}(x) = e^{−|x|²/2} H_{s,
 * `cliffordHermitePiece_isHilbertSum` — **`L²(ℝᵐ; ℂ_m) = ⨁̂_{s,k} 𝒱_{s,k}`**, `m ≥ 1`: a function
   orthogonal to every `φ_{s,P}` is orthogonal to every `e^{−|x|²/2} Q(√2 x)`, the `H_s(M_k)` spanning
   the Clifford polynomials (`span_cliffordHermiteSet`), and vanishes by the density of the
-  polynomials in `L²(e^{−|u|²/2} du)` (`Smooth/GaussianDensity.lean`).
+  polynomials in `L²(e^{−|u|²/2} du)` (`ClassicalAnalysis/Gaussian/GaussianDensity.lean`).
 
 See the reference key in `references.md`.
 -/

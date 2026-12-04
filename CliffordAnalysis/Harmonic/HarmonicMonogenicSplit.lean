@@ -65,6 +65,8 @@ noncomputable section
 
 open Filter Topology Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -235,9 +237,6 @@ theorem smoothMonogenic_add_neg_one_smul (hΩo : IsOpen Ω)
     ((hvs.real_smul _).differentiableAt hΩo hy),
     smoothDirac_const_smul_apply (hvs.differentiableAt hΩo hy), huD hy, hvD hy]
   simp
-
-@[deprecated (since := "2026-11-18")] alias smoothMonogenic_sub_aux :=
-  smoothMonogenic_add_neg_one_smul
 
 /-- **Uniqueness of `f = g + x h`** [MR02, (9), p. 1545, "a unique decomposition"]: monogenic
 `g'`, `h'` with `f = g' + x h'` on `Ω` are the `g`, `h` of (10). -/

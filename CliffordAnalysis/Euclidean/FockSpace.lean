@@ -6,10 +6,9 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.ComplexClifford
+public import ClassicalAnalysis.Algebra.ComplexStructure
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 public import Mathlib.Algebra.Central.End
-public import Mathlib.LinearAlgebra.Matrix.BilinearForm
-public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 
 /-!
 # The Fock space realization of the spinors
@@ -46,6 +45,8 @@ noncomputable section
 open CliffordAlgebra TensorProduct
 
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 variable (m : ℕ)
 
@@ -441,48 +442,10 @@ theorem fockVector_one_eq_zero_iff (v : Fin 2 × Fin m → ℂ) :
   rw [hsum, ← map_zero (ExteriorAlgebra.ι ℂ), ExteriorAlgebra.ι_inj, funext_iff]
   rfl
 
-/-- The linear map `v ↦ (v₀ⱼ + i v₁ⱼ)ⱼ`, whose kernel annihilates the vacuum. -/
-def vacuumConstraint : (Fin 2 × Fin m → ℂ) →ₗ[ℂ] Fin m → ℂ where
-  toFun v j := v (0, j) + Complex.I * v (1, j)
-  map_add' v w := funext fun j => by simp only [Pi.add_apply]; ring
-  map_smul' c v := funext fun j => by simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
-
-/-- **The annihilator of the vacuum has dimension `m`**, half of `2m`: a maximal isotropic
-subspace [DSS92, I.4.9.2, p. 128]. -/
-theorem finrank_ker_vacuumConstraint :
-    Module.finrank ℂ (LinearMap.ker (vacuumConstraint (m := m))) = m := by
-  have hsurj : Function.Surjective (vacuumConstraint (m := m)) := fun y =>
-    ⟨fun p => if p.1 = 0 then y p.2 else 0, funext fun j => by simp [vacuumConstraint]⟩
-  have h := LinearMap.finrank_range_add_finrank_ker (vacuumConstraint (m := m))
-  rw [LinearMap.range_eq_top.mpr hsurj, finrank_top, Module.finrank_fin_fun,
-    Module.finrank_fintype_fun_eq_card, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin] at h
-  omega
-
 theorem fockVector_one_eq_zero_iff_mem_ker (v : Fin 2 × Fin m → ℂ) :
     fockVector v 1 = 0 ↔ v ∈ LinearMap.ker (vacuumConstraint (m := m)) := by
   rw [fockVector_one_eq_zero_iff, LinearMap.mem_ker, funext_iff]
   rfl
-
-/-- **An isotropic subspace of `ℂ^{2m}` has dimension at most `m`**: it lies in its own orthogonal,
-of dimension `2m` minus its own, the form `∑ vₚ wₚ` being nondegenerate. -/
-theorem finrank_le_of_isotropic (W : Submodule ℂ (Fin 2 × Fin m → ℂ))
-    (hW : ∀ v ∈ W, ∀ w ∈ W, ∑ p, v p * w p = 0) : Module.finrank ℂ W ≤ m := by
-  set B := Matrix.toBilin' (1 : Matrix (Fin 2 × Fin m) (Fin 2 × Fin m) ℂ)
-  have hB : B.Nondegenerate :=
-    (Matrix.nondegenerate_toBilin'_iff).mpr (Matrix.nondegenerate_of_det_ne_zero (by simp))
-  have hBapply : ∀ v w : Fin 2 × Fin m → ℂ, B v w = ∑ p, v p * w p := fun v w => by
-    simp [B, Matrix.toBilin'_apply, Matrix.one_apply, Finset.sum_ite_eq, mul_comm]
-  have hle : W ≤ B.orthogonal W := fun w hw => by
-    rw [LinearMap.BilinForm.mem_orthogonal_iff]
-    intro v hv
-    show B v w = 0
-    rw [hBapply]
-    exact hW v hv w hw
-  have h1 := Submodule.finrank_mono hle
-  have h2 := LinearMap.BilinForm.finrank_orthogonal hB W
-  have h3 : Module.finrank ℂ (Fin 2 × Fin m → ℂ) = 2 * m := by simp
-  rw [h3] at h2
-  omega
 
 /-- **The vacuum is a pure spinor** [DSS92, I.4.9.2, p. 128]: its annihilator is a maximal isotropic
 subspace, isotropic and of the largest possible dimension `m`. -/

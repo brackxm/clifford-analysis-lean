@@ -10,7 +10,7 @@ public import CliffordAnalysis.CKSmooth.RadonDomainsOptimal
 public import CliffordAnalysis.CKSmooth.SphericalCauchyRiemann
 public import CliffordAnalysis.Euclidean.OuterProduct
 public import CliffordAnalysis.FunctionTheory.CauchyKernelPartialHarmonic
-public import CliffordAnalysis.FunctionTheory.CauchyKernelTerms
+public import CliffordAnalysis.Harmonic.RungeAnnihilator
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsDerivatives
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsSphere
 public import CliffordAnalysis.Spherical.SurfaceFischer
@@ -192,6 +192,17 @@ theorem section_11_4_4_printed {n : ℕ} (hn : 3 ≤ n) :
           euclideanNormSq y ^ (-(n : ℝ) / 2)) x •
             CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector j) :=
   exists_smoothPartialWord_cauchyKernel_ne_printed hn
+
+/-- **[BDS82, 18.19, proof], p. 158**, as printed: from `μ ⋆ E(aᵢ) = 0` at one point
+`aᵢ ∈ ωᵢ ∩ K`, "`ωᵢ` being connected and `μ ⋆ E` being an `A`-valued analytic function", `μ ⋆ E = 0`
+in `ωᵢ`: the inference fails, an `A`-valued function analytic on a connected open set vanishing at
+a point without vanishing there, `x ↦ x₀` on `ℝ^{n+1}` (coordinates indexed from `0`). -/
+theorem item_18_19_printed (n : ℕ) :
+    ¬ ∀ (ω : Set (EuclideanPoint (n + 1)))
+      (g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)) (a : EuclideanPoint (n + 1)),
+        IsOpen ω → IsConnected ω → AnalyticOnNhd ℝ (cliffordCoordinates g) ω → a ∈ ω →
+          g a = 0 → EqOn g 0 ω :=
+  not_forall_eqOn_zero_of_analyticOnNhd_of_apply_eq_zero n
 
 /-- **[BDS82, 22.7], p. 173**, as printed: the indicatrix `F₁(x) = (−1)^{|β|} ∂_x^β E(a − x)` of
 `T₁ f = ∂^β f(a)` equal to `∂_x^β E(x − a)` fails at `β = 0`, `a = 0` and `x` the first unit

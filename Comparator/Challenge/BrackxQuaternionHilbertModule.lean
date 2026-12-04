@@ -21,6 +21,8 @@ open MeasureTheory Set Filter Topology
 
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Comparator.BraHM
 
 local notation "ℍ" => Quaternion ℝ

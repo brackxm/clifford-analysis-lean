@@ -5,8 +5,10 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Distribution.SignumTestConverse
-public import CliffordAnalysis.Spherical.RadialPowerResidueLaplacianIterate
+public import ClassicalAnalysis.RadialDistribution.SignumTestConverse
+public import ClassicalAnalysis.RadialDistribution.RadialPowerResidueLaplacianIterate
+public import CliffordAnalysis.Distribution.Basic
+public import CliffordAnalysis.Spherical.Spin.Rotation
 
 /-!
 # [Bra19]: Radial and angular derivatives of distributions
@@ -35,10 +37,11 @@ Where the formal statement departs from the paper:
 * the pairings `⟨δ(r), Σ⁰[φ](r)⟩` and `⟨−∂_r^{2ℓ+1}δ(r), Σ⁰[φ](r)⟩` with the delta distribution on
   the real line, of (2) and p. 2, are written out as `Σ⁰[φ](0)` and `{∂_r^{2ℓ+1}Σ⁰[φ](r)}|_{r=0}`;
   (2) is stated for `m ≥ 1`, where `a_m > 0`;
-* distributions and signumdistributions are real linear functionals without topology: the
-  paper's spaces `V`, `W` of pp. 2–4, their induced topologies and the boundedness of the
-  functionals on `Ω` are not built, so a signumdistribution is an element of the type
-  `SignumDistribution m`;
+* distributions and signumdistributions are real linear functionals, a signumdistribution an
+  element of the type `SignumDistribution m`; the topology of `V` induced by `D(ℝ × S^{m−1})`, its
+  seminorms read through the extension `(r, v) ↦ φ(rv)` on `ℝ × ℝ^m`, is that of `D(ℝ^m)`
+  (`isBoundedOnV_iff_continuous`, `ClassicalAnalysis/RadialDistribution/SphericalTestTopology.lean`),
+  and boundedness on `Ω` is not carried by the type;
 * the spherical representations `T(r, ω) ∈ D′(ℝ × S^{m−1})` of a distribution and the restriction
   `Ũ ∈ W′` of p. 4 are not built: `T^∨` is defined by (6), so (6) holds by definition, and
   Proposition 1 is stated as the uniqueness the paper reads off (6): a signumdistribution `ˢS`
@@ -67,6 +70,8 @@ read.
 noncomputable section
 
 open scoped Distributions
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis.Bra19
 

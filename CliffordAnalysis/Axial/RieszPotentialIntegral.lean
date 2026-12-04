@@ -57,6 +57,8 @@ noncomputable section
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 open MvPolynomial
 
 variable {n : ℕ}
@@ -224,9 +226,9 @@ theorem HomogeneousExponent.eq_single_of_fin_one {k : ℕ} (α : HomogeneousExpo
   fin_cases i
   simp [h]
 
-instance (k : ℕ) : Unique (HomogeneousExponent 1 k) where
+instance homogeneousExponentOneUnique (k : ℕ) : Unique (HomogeneousExponent 1 k) where
   default := ⟨Finsupp.single 0 k, Finsupp.degree_single _ _⟩
-  uniq α := Subtype.ext α.eq_single_of_fin_one
+  uniq α := Subtype.ext (HomogeneousExponent.eq_single_of_fin_one α)
 
 /-- In the plane the index set of [Del07, Theorem 3.5] has two points: `β = k + 1` first, then
 `α = k`. -/

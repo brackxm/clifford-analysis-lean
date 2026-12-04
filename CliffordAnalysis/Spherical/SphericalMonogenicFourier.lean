@@ -6,9 +6,9 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.Fourier.SolidHarmonicFourier
-public import CliffordAnalysis.Spherical.NormalizedRadialDistributions
+public import ClassicalAnalysis.NormalizedRadial.Distributions
 public import CliffordAnalysis.Spherical.SphericalMonogenicPrincipalValue
-public import CliffordAnalysis.Spherical.FinitePartResidue
+public import ClassicalAnalysis.RadialDistribution.FinitePartResidue
 
 /-!
 # The Fourier spectra of `T*_{λ,p}`, `U*_{λ,p}`, `V*_{λ,p}`
@@ -930,8 +930,6 @@ theorem exists_analyticOnNhd_eq_finitePartCont (hm : 0 < m) (k : ι) :
       rw [h1, mul_comm, ← mul_assoc, inv_mul_cancel₀ (hN z hz''), one_mul]
     exact ⟨hW.trans (hP.weightedFinitePartCont_eq_finitePartCont_mul hb hφ hcs hm k hz), hW⟩
 
-@[deprecated (since := "2026-11-18")] alias remark_2 := exists_analyticOnNhd_eq_finitePartCont
-
 end IsCliffordMonogenicHomogeneous
 
 /-- **[BDKD06, Proposition 1] as printed fails for `p ≥ 1`**: the printed
@@ -956,9 +954,6 @@ theorem not_forall_iterate_hessianTrace_eq_iteratedDeriv_sphereIntegralRadialWei
   simp only [iteratedDeriv_zero,pow_zero, Function.iterate_zero, id_eq, hb0, one_mul, one_smul, Nat.one_mod, pow_one,
     zero_mul, zero_smul, Finset.sum_const_zero, smul_zero] at h0
   exact euclideanClifford_one_ne_zero h0
-
-@[deprecated (since := "2026-11-18")] alias not_forall_proposition_1_printed :=
-  not_forall_iterate_hessianTrace_eq_iteratedDeriv_sphereIntegralRadialWeight_printed
 
 /-- **The residue of `Γ((λ + m + 2p)/2)`** [BDKD06, §3.3]: at `λ = −m − 2p − 2l`,
 `(λ + m + 2p + 2l) Γ((λ + m + 2p)/2) → 2(−1)ˡ/l!`, `λ` real. -/

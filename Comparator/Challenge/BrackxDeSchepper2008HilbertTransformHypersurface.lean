@@ -7,7 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Hardy.HypersurfaceHarmonicHardy
-public import CliffordAnalysis.Hardy.HypersurfaceRegularity
+public import CliffordAnalysis.Hardy.HypersurfaceSzegoCounterexample
 public import CliffordAnalysis.Spherical.MultivectorSphericalMonogenic
 
 /-!
@@ -682,6 +682,13 @@ theorem proposition_6_3_scalar (D : SmoothDomain (n + 1)) (hn : 2 ≤ n + 1) (hm
     {x : EuclideanPoint (n + 1)} (hx : x ∈ domainInner D) :
     hypersurfaceSzegoKernel D hn x x = algebraMap ℝ _ (‖szegoKernelL2 D hn x‖ ^ 2) ∧
       0 < ‖szegoKernelL2 D hn x‖ ^ 2 := sorry
+
+/-- **[BDeS08, Proposition 6.3], p. 10**, as printed, read as a positive real number:
+the assertion fails in every ambient dimension at least four. -/
+theorem proposition_6_3_positive_real_printed (hn : 2 ≤ n + 1) (hm : 4 ≤ n + 1) :
+    ¬ (∀ (D : SmoothDomain (n + 1)) (x : EuclideanPoint (n + 1)),
+      x ∈ domainInner D →
+        ∃ r : ℝ, 0 < r ∧ hypersurfaceSzegoKernel D hn x x = algebraMap ℝ _ r) := sorry
 
 /-- **[BDeS08, Proposition 6.3], p. 10**, every `m`: the scalar part of `S(x, x)` is positive for
 `x ∈ Ω⁺`. -/

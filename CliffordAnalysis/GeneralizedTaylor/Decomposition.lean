@@ -52,6 +52,8 @@ noncomputable section
 open Filter Topology Metric
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Taylor polynomials through directional derivatives -/

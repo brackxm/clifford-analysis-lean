@@ -5,10 +5,11 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Distribution.Signum
+public import ClassicalAnalysis.RadialDistribution.Signum
 public import CliffordAnalysis.Harmonic.Riesz.RieszSymbol
 public import CliffordAnalysis.Polynomial.ComplexCliffordInner
 public import Mathlib.RingTheory.TensorProduct.Free
+public import CliffordAnalysis.Distribution.Basic
 
 /-!
 # The Clifford–Heaviside functions and functions of `ix`
@@ -42,6 +43,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 open TensorProduct Polynomial Topology
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -87,8 +90,6 @@ theorem euclideanNorm_smul_unitDirection (x : EuclideanPoint n) :
   by_cases hx : x = 0
   · simp [hx, unitDirection]
   · rw [unitDirection, smul_smul, mul_inv_cancel₀ (euclideanNorm_ne_zero hx), one_smul]
-
-@[deprecated (since := "2026-11-18")] alias euclideanNorm_neg_eq := euclideanNorm_neg
 
 theorem unitDirection_neg (x : EuclideanPoint n) : unitDirection (-x) = -unitDirection x := by
   rw [unitDirection, unitDirection, euclideanNorm_neg, smul_neg]

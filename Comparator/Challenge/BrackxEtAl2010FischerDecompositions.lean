@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Spherical.UnitaryInvariantPolynomial
+public import ClassicalAnalysis.SphericalHarmonics.UnitaryInvariantPolynomial
 public import CliffordAnalysis.Spherical.HarmonicPolynomialComplexIrreducibility
 public import CliffordAnalysis.Spherical.SpinorMonogenicInequivalence
 public import CliffordAnalysis.Spherical.Spin.PinInvariantPolynomial

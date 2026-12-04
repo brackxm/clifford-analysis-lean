@@ -384,14 +384,8 @@ theorem sphereHilbert_one_normal {one : CliffordSphereL2 n}
 
 /-! ## The Szegő, Garabedian, Poisson and conjugate Poisson kernels -/
 
-/-- `x² = −|x|²` with `|x|² = euclideanNormSq x`. -/
-theorem ι_mul_ι_self_eq_neg_normSq (x : EuclideanPoint n) :
-    ιₙ x * ιₙ x = -(euclideanNormSq x) • (1 : EuclideanCliffordAlgebra n) := by
-  rw [CliffordAlgebra.ι_sq_scalar, Algebra.algebraMap_eq_smul_one]
-  congr 1
-  simp only [euclideanQuadraticForm, QuadraticMap.weightedSumSquares_apply, smul_eq_mul,
-    euclideanNormSq, ← Finset.sum_neg_distrib]
-  exact Finset.sum_congr rfl fun i _ => by ring
+@[deprecated CliffordAnalysis.ι_mul_ι_self (since := "2026-12-02")]
+alias ι_mul_ι_self_eq_neg_normSq := CliffordAnalysis.ι_mul_ι_self
 
 /-- **The Cauchy kernel on the sphere** [BDeS09, §3, p. 3]: `(x − ζ) ζ = 1 + x ζ` for `|ζ| = 1`. -/
 theorem ι_sub_mul_ι_of_normSq_eq_one {ζ : EuclideanPoint n} (hζ : euclideanNormSq ζ = 1)
@@ -418,7 +412,7 @@ theorem algebraMap_poisson_eq_szego_sub (ζ x : EuclideanPoint n) :
         ((1 - euclideanNormSq x) / euclideanNorm (ζ - x) ^ n) =
       (euclideanNorm (ζ - x) ^ n)⁻¹ • (1 + ιₙ ζ * ιₙ x) -
         ((euclideanNorm (ζ - x) ^ n)⁻¹ • ιₙ (ζ - x)) * ιₙ x := by
-  rw [smul_mul_assoc, map_sub, sub_mul, ι_mul_ι_self_eq_neg_normSq,
+  rw [smul_mul_assoc, map_sub, sub_mul, CliffordAnalysis.ι_mul_ι_self,
     Algebra.algebraMap_eq_smul_one, div_eq_mul_inv]
   module
 
@@ -472,7 +466,7 @@ theorem szegoKernel_self (hn : 1 ≤ n) {x : EuclideanPoint n} (hx : euclideanNo
       algebraMap ℝ (EuclideanCliffordAlgebra n) (1 / (1 - euclideanNormSq x) ^ (n - 1)) := by
   have hs : 0 < 1 - euclideanNormSq x := by linarith
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
-  rw [ι_mul_ι_self_eq_neg_normSq, Algebra.algebraMap_eq_smul_one, Nat.add_sub_cancel,
+  rw [CliffordAnalysis.ι_mul_ι_self, Algebra.algebraMap_eq_smul_one, Nat.add_sub_cancel,
     show (1 : EuclideanCliffordAlgebra (k + 1)) + -euclideanNormSq x • 1 =
       (1 - euclideanNormSq x) • (1 : EuclideanCliffordAlgebra (k + 1)) by module, smul_smul]
   congr 1

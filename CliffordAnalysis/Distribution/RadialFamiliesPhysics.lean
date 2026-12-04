@@ -17,7 +17,7 @@ of the source's value.
 * §12.2 — Lemma 3: `coordMulD_coordMulD_lapD_deltaD` (`xⱼ²Δδ = 2δ`, `xⱼxₖΔδ = 0`),
   `normSqMulD_lapD_deltaD` (`r²Δδ = 2mδ`), `smul_lapD_deltaD_mem_divNormSq`
   (`r⁻²δ ∋ (1/(2m))Δδ`, `(xⱼ²/r²)δ ∋ (1/m)δ`, `(xⱼxₖ/r²)δ ∋ 0`); `coordDerivD_coordDerivD_distT_neg_one_three` — (109), (110) at
-  `m = 3` (`sphereArea_three` of `Spherical/Polar.lean`: `a₃ = 4π`), which with Lemma 3 are
+  `m = 3` (`sphereArea_three` of `ClassicalAnalysis/Sphere/Polar.lean`: `a₃ = 4π`), which with Lemma 3 are
   (111), (112) (`exists_coordDerivD_coordDerivD_distT_neg_one_three`, with a member of the class `(xⱼxₖ/r²)δ`);
 * §12.3 — `diracD_distT_neg_three_three`: `∂T_{−3} = −3U_{−4} − (4π/3)∂δ`, `(1/3)∂δ ∈ x⁻¹δ`, and the radial
   signumdistribution `−ω(∂T_{−3})`;
@@ -40,7 +40,7 @@ of the source's value.
   `ωⱼωₖT_{−m+1} = xⱼxₖT_{−m−1}`.
 
 Appendix 1 (Lemmas 4–6, (116), the monomial pseudofunction) is in
-`CliffordAnalysis/Spherical/FinitePartRadialComplex.lean`.
+`ClassicalAnalysis/RadialDistribution/FinitePartRadialComplex.lean`.
 
 Misprint refuted (D25): p. 98, the third line of the computation of `∂E`, `½a_mΣⱼpⱼxⱼΔδ`, has
 the wrong sign (`diracD_dipoleField_printed`; the first, second and last lines are right).

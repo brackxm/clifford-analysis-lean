@@ -13,7 +13,6 @@ public import CliffordAnalysis.Transform.PlaneCliffordFourierSeminorm
 public import CliffordAnalysis.Transform.EvenCliffordFourierSchwartz
 public import CliffordAnalysis.Spherical.MultivectorSphericalMonogenic
 public import CliffordAnalysis.Spherical.Spin.PinInvariantPolynomial
-public import ClassicalAnalysis.SpecialFunctions.WatsonSummation
 
 /-!
 # The comparator challenge: [BDeSS09]

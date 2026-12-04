@@ -441,17 +441,6 @@ section Vector
 
 open scoped ContDiff
 
-/-- The coordinates of `1`: `e_∅`. -/
-theorem euclideanCliffordCoordinateEquiv_one (n : ℕ) :
-    euclideanCliffordCoordinateEquiv n 1 = Pi.single ∅ 1 := by
-  classical
-  rw [← euclideanCliffordBasis_empty]
-  funext s
-  rw [show euclideanCliffordCoordinateEquiv n (euclideanCliffordBasis n ∅) s =
-      (euclideanCliffordBasis n).repr (euclideanCliffordBasis n ∅) s from rfl, Module.Basis.repr_self,
-    Finsupp.single_apply, Pi.single_apply]
-  simp [eq_comm]
-
 /-- The coordinates of `eᵢ`: `e_{{i}}`. -/
 theorem euclideanCliffordCoordinateEquiv_ι_standardBasisVector {n : ℕ} (i : Fin n) :
     euclideanCliffordCoordinateEquiv n (CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector i)) =

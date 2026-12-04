@@ -7,8 +7,10 @@ module
 
 public import CliffordAnalysis.Axial.AppellPolynomial
 public import CliffordAnalysis.Spherical.Moments
-public import CliffordAnalysis.Spherical.PlaneWaveIntegral
-public import CliffordAnalysis.Spherical.Zonal
+public import ClassicalAnalysis.SphericalHarmonics.PlaneWaveIntegral
+public import ClassicalAnalysis.SphericalHarmonics.Zonal
+public import CliffordAnalysis.Spherical.HilbertSum
+public import CliffordAnalysis.CK.PlaneWave
 
 /-!
 # `Q_k` as the mean of the plane waves `(x₀ + ⟨x, ω⟩ ω)ᵏ`
@@ -42,6 +44,8 @@ The coefficient of `x₀^{k−b} xᵇ` is then `C(k, b) M_{2⌈b/2⌉} = M₀ k!
 noncomputable section
 
 open MeasureTheory
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

@@ -63,6 +63,8 @@ noncomputable section
 open Complex Set Finset
 open scoped Nat
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

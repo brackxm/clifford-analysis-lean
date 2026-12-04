@@ -34,6 +34,8 @@ noncomputable section
 open Set Filter Topology Metric
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "ℍ" => Quaternion ℝ
@@ -52,9 +54,6 @@ theorem quaternionPartialWord_comp_sub (a : EuclideanPoint 4) :
     rw [h, quaternionPartialWord_comp_sub a (Fin.tail s)]
     rfl
 
-@[deprecated (since := "2026-11-18")]
-alias quaternionIterPartial_comp_sub := quaternionPartialWord_comp_sub
-
 theorem quaternionPartialWord_neg :
     ∀ {d : ℕ} (s : Fin d → Fin 4) (F : EuclideanPoint 4 → ℍ) (y : EuclideanPoint 4),
       quaternionPartialWord s (fun u => -F u) y = -quaternionPartialWord s F y
@@ -67,8 +66,6 @@ theorem quaternionPartialWord_neg :
         rw [show (fun u => -F u) = -F from rfl, fderiv_neg]; rfl
     rw [h, quaternionPartialWord_neg (Fin.tail s)]
     rfl
-
-@[deprecated (since := "2026-11-18")] alias quaternionIterPartial_neg := quaternionPartialWord_neg
 
 theorem quaternionPartialWord_comp_neg :
     ∀ {d : ℕ} (s : Fin d → Fin 4) (F : EuclideanPoint 4 → ℍ) (y : EuclideanPoint 4),
@@ -86,9 +83,6 @@ theorem quaternionPartialWord_comp_neg :
     rw [h, quaternionPartialWord_comp_neg (Fin.tail s) G, hG, quaternionPartialWord_neg, pow_succ]
     change _ = ((-1 : ℝ) ^ d * -1) • quaternionPartialWord (Fin.tail s) (quaternionPartial (s 0) F) (-y)
     rw [mul_neg_one, neg_smul, smul_neg]
-
-@[deprecated (since := "2026-11-18")]
-alias quaternionIterPartial_comp_neg := quaternionPartialWord_comp_neg
 
 /-! ## The kernel -/
 
@@ -123,10 +117,6 @@ theorem quaternionPartialWord_quaternionKernel_one_sub {n : ℕ} (s : Fin n → 
   rw [quaternionOuterFunction, h2, smul_neg, smul_smul, ← pow_add,
     show n + 1 + n = 2 * n + 1 by ring, pow_succ, pow_mul]
   simp
-
-@[deprecated (since := "2026-11-18")]
-alias quaternionIterPartial_quaternionKernel_one_sub :=
-  quaternionPartialWord_quaternionKernel_one_sub
 
 theorem analyticOnNhd_quaternionKernel_one_sub (x : EuclideanPoint 4) :
     AnalyticOnNhd ℝ (fun u => quaternionKernel 1 (u - x)) {u | u ≠ x} := fun u hu => by

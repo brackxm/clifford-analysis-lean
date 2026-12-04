@@ -7,8 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.PositionPowerDirac
-public import ClassicalAnalysis.Algebra.FiniteSums
-public import Mathlib.Tactic.LinearCombination
+public import ClassicalAnalysis.SpecialFunctions.RadialHermiteGegenbauer
 
 /-!
 # Clifford–Hermite polynomials
@@ -67,117 +66,13 @@ open scoped BigOperators
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 open Finset
 
 variable {n : ℕ}
 
 /-! ### The coefficients -/
-
-/-- `a_l = 2l + 2k + n`, the odd position-power constant `D(x^{2l+1} M) = −a_l x^{2l} M`. -/
-def hermiteFactor (n k l : ℕ) : ℝ := ((2 * l + 2 * k + n : ℕ) : ℝ)
-
-/-- The coefficient of `x^{2i}` in `H_{2p}` on a monogenic of degree `k`:
-`C(p, i) ∏_{i ≤ l < p} (2l + 2k + n)`. -/
-def hermiteCoeff (n k p i : ℕ) : ℝ :=
-  (p.choose i : ℝ) * ∏ l ∈ Ico i p, hermiteFactor n k l
-
-/-- `a_l(k + 1) = a_{l+1}(k)`. -/
-theorem hermiteFactor_succ (n k l : ℕ) : hermiteFactor n (k + 1) l = hermiteFactor n k (l + 1) := by
-  simp only [hermiteFactor]; congr 1; ring
-
-/-- Shifting `k` by one shifts the product window by one. -/
-theorem prod_hermiteFactor_succ (n k i p : ℕ) :
-    ∏ l ∈ Ico i p, hermiteFactor n (k + 1) l = ∏ l ∈ Ico (i + 1) (p + 1), hermiteFactor n k l := by
-  simp only [hermiteFactor_succ]
-  exact prod_Ico_add' (fun l => hermiteFactor n k l) i p 1
-
-/-- **The leading coefficient is `1`.** -/
-theorem hermiteCoeff_self (n k p : ℕ) : hermiteCoeff n k p p = 1 := by
-  simp [hermiteCoeff]
-
-/-- Coefficients past the degree vanish. -/
-theorem hermiteCoeff_of_lt {n k p i : ℕ} (h : p < i) : hermiteCoeff n k p i = 0 := by
-  simp [hermiteCoeff, Nat.choose_eq_zero_of_lt h]
-
-/-- Even to odd: `c_{k+1}(p, i) = c_k(p, i) + (2i + 2) c_k(p, i + 1)`. -/
-theorem hermiteCoeff_succ_k (n k p i : ℕ) :
-    hermiteCoeff n (k + 1) p i =
-      hermiteCoeff n k p i + (2 * i + 2) * hermiteCoeff n k p (i + 1) := by
-  rcases lt_trichotomy i p with h | rfl | h
-  · simp only [hermiteCoeff, prod_hermiteFactor_succ]
-    rw [prod_Ico_succ_top (by omega : i + 1 ≤ p), prod_eq_prod_Ico_succ_bot h]
-    have hc : ((p.choose (i + 1) : ℕ) : ℝ) * (i + 1) = (p.choose i : ℝ) * ((p - i : ℕ) : ℝ) := by
-      exact_mod_cast Nat.choose_succ_right_eq p i
-    have hpi : ((p - i : ℕ) : ℝ) = p - i := by rw [Nat.cast_sub h.le]
-    rw [hpi] at hc
-    simp only [hermiteFactor]
-    push_cast
-    linear_combination (-2 * ∏ l ∈ Ico (i + 1) p, (2 * (l : ℝ) + 2 * k + n)) * hc
-  · rw [hermiteCoeff_self, hermiteCoeff_self, hermiteCoeff_of_lt (Nat.lt_succ_self i)]
-    ring
-  · rw [hermiteCoeff_of_lt h, hermiteCoeff_of_lt h, hermiteCoeff_of_lt (by omega)]
-    ring
-
-/-- Odd to even, the constant term: `c_k(p + 1, 0) = a_0 c_{k+1}(p, 0)`. -/
-theorem hermiteCoeff_succ_zero (n k p : ℕ) :
-    hermiteCoeff n k (p + 1) 0 = hermiteFactor n k 0 * hermiteCoeff n (k + 1) p 0 := by
-  simp only [hermiteCoeff, Nat.choose_zero_right, Nat.cast_one, one_mul, prod_hermiteFactor_succ]
-  exact prod_eq_prod_Ico_succ_bot (Nat.succ_pos p) _
-
-/-- Odd to even: `c_k(p + 1, i + 1) = c_{k+1}(p, i) + a_{i+1} c_{k+1}(p, i + 1)`. -/
-theorem hermiteCoeff_succ_succ (n k p i : ℕ) :
-    hermiteCoeff n k (p + 1) (i + 1) =
-      hermiteCoeff n (k + 1) p i +
-        hermiteFactor n k (i + 1) * hermiteCoeff n (k + 1) p (i + 1) := by
-  rcases lt_trichotomy i p with h | rfl | h
-  · simp only [hermiteCoeff, prod_hermiteFactor_succ]
-    rw [prod_eq_prod_Ico_succ_bot (by omega : i + 1 < p + 1), Nat.choose_succ_succ']
-    push_cast
-    ring
-  · rw [hermiteCoeff_self, hermiteCoeff_self, hermiteCoeff_of_lt (Nat.lt_succ_self i)]
-    ring
-  · rw [hermiteCoeff_of_lt (by omega : p + 1 < i + 1), hermiteCoeff_of_lt h,
-      hermiteCoeff_of_lt (by omega : p < i + 1)]
-    ring
-
-/-- The odd Dirac constant: `c_{k+1}(p, i) a_i = a_p c_k(p, i)`. -/
-theorem hermiteCoeff_succ_k_mul_hermiteFactor (n k p i : ℕ) :
-    hermiteCoeff n (k + 1) p i * hermiteFactor n k i =
-      hermiteFactor n k p * hermiteCoeff n k p i := by
-  rcases le_or_gt i p with h | h
-  · simp only [hermiteCoeff, prod_hermiteFactor_succ]
-    have h1 : ∏ l ∈ Ico i (p + 1), hermiteFactor n k l =
-        hermiteFactor n k i * ∏ l ∈ Ico (i + 1) (p + 1), hermiteFactor n k l :=
-      prod_eq_prod_Ico_succ_bot (by omega) _
-    have h2 : ∏ l ∈ Ico i (p + 1), hermiteFactor n k l =
-        (∏ l ∈ Ico i p, hermiteFactor n k l) * hermiteFactor n k p :=
-      prod_Ico_succ_top h _
-    linear_combination (p.choose i : ℝ) * (h2 - h1)
-  · rw [hermiteCoeff_of_lt h, hermiteCoeff_of_lt h]
-    ring
-
-/-- The even Dirac constant: `c_k(p + 1, i + 1) (2i + 2) = (2p + 2) c_{k+1}(p, i)`. -/
-theorem hermiteCoeff_succ_succ_mul (n k p i : ℕ) :
-    hermiteCoeff n k (p + 1) (i + 1) * (2 * i + 2) = (2 * p + 2) * hermiteCoeff n (k + 1) p i := by
-  simp only [hermiteCoeff, prod_hermiteFactor_succ]
-  have hc : ((p + 1 : ℕ) : ℝ) * (p.choose i : ℝ) =
-      ((p + 1).choose (i + 1) : ℝ) * ((i + 1 : ℕ) : ℝ) := by
-    exact_mod_cast Nat.add_one_mul_choose_eq p i
-  push_cast at hc
-  linear_combination (-2 * ∏ l ∈ Ico (i + 1) (p + 1), hermiteFactor n k l) * hc
-
-/-- **The coefficients as Pochhammer symbols**:
-`c_k(p, i) = 2^{p−i} C(p, i) (n/2 + k + i)_{p−i}`.  This is the form in which the coefficients
-of `2^p (n/2 + k)_p ₁F₁(−p; n/2 + k; −x²/2)` come out, since
-`(b)_p / (b)_i = (b + i)_{p−i}` and `(−p)_i (−1/2)^i 2^p / i! = C(p, i) 2^{p−i}`. -/
-theorem hermiteCoeff_eq_ascPochhammer (n k p i : ℕ) :
-    hermiteCoeff n k p i =
-      2 ^ (p - i) * (p.choose i : ℝ) * (ascPochhammer ℝ (p - i)).eval ((n : ℝ) / 2 + k + i) := by
-  rw [hermiteCoeff, ClassicalAnalysis.ascPochhammer_eval_eq_prod_range, prod_Ico_eq_prod_range]
-  have : ∀ j ∈ range (p - i), hermiteFactor n k (i + j) = 2 * ((n : ℝ) / 2 + k + i + j) :=
-    fun j _ => by simp only [hermiteFactor]; push_cast; ring
-  rw [prod_congr rfl this, prod_mul_distrib, prod_const, card_range]
-  ring
 
 /-! ### The Hermite operator -/
 
@@ -395,32 +290,6 @@ theorem polynomialDirac_sub_polynomialPosition_cliffordHermite (s : ℕ) :
 end Monogenic
 
 /-! ### The dimension shift `H_{s,n,k} = H_{s,n+2k,0}` -/
-
-/-- A coefficient on a monogenic of degree `k` in `ℝⁿ` is the coefficient on a constant in
-`ℝ^{n+2k}`: `c_k(p, i)` depends on `n` and `k` only through `n + 2k`. -/
-theorem hermiteCoeff_eq_hermiteCoeff_add (n k p i : ℕ) :
-    hermiteCoeff n k p i = hermiteCoeff (n + 2 * k) 0 p i := by
-  simp only [hermiteCoeff, hermiteFactor]
-  congr 1
-  refine Finset.prod_congr rfl fun l _ => ?_
-  push_cast
-  ring
-
-/-- The odd coefficients: `c_{k+1}` in `ℝⁿ` is `c_1` in `ℝ^{n+2k}`. -/
-theorem hermiteCoeff_succ_eq_hermiteCoeff_add (n k p i : ℕ) :
-    hermiteCoeff n (k + 1) p i = hermiteCoeff (n + 2 * k) 1 p i := by
-  simp only [hermiteCoeff, hermiteFactor]
-  congr 1
-  refine Finset.prod_congr rfl fun l _ => ?_
-  push_cast
-  ring
-
-/-- **The radial Hermite polynomial** of `ℝ^N`: the real polynomial `h` with
-`H_s(1) = h(x) · 1` in `ℝ^N`, namely `∑_{i ≤ p} c_0(p, i) t^{2i}` for `s = 2p` and
-`∑_{i ≤ p} c_1(p, i) t^{2i+1}` for `s = 2p + 1` (the source's `H_{s,N,0}`). -/
-def hermiteRadial (N s : ℕ) : Polynomial ℝ :=
-  ∑ i ∈ range (s / 2 + 1),
-    Polynomial.C (hermiteCoeff N (s % 2) (s / 2) i) * Polynomial.X ^ (2 * i + s % 2)
 
 /-- The powers of the position operator are `polynomialPositionPower`. -/
 theorem polynomialPositionLinearMap_pow_apply (j : ℕ) (f : CliffordPolynomial n) :

@@ -42,6 +42,8 @@ open MeasureTheory Filter Topology
 
 open scoped Nat
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

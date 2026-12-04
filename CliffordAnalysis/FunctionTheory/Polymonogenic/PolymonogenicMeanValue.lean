@@ -40,6 +40,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -72,8 +74,6 @@ theorem ckParavectorConjLinear_mul_ckParavectorPoint (x : EuclideanPoint (n + 1)
   rw [ckNormSq_eq_euclideanNormSq, ckPointEquiv_symm_apply, Fin.cons_self_tail] at h
   rw [ckParavectorConjLinear_apply]
   exact h
-
-@[deprecated (since := "2026-11-18")] alias ckVectorPoint_symm_apply := ckPointEquiv_apply
 
 /-- `(t²)^{−(n+1)/2} = t^{−(n+1)}`. -/
 theorem sq_rpow_neg_succ_div_two {t : ℝ} (ht : 0 < t) :

@@ -21,6 +21,8 @@ boundary value is `xᵢ`, and the CK equation gives the explicit polynomial
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- Negation in the scalar tensor factor agrees with negation of the CK

@@ -44,6 +44,8 @@ noncomputable section
 open Complex ComplexConjugate Filter Topology Set
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 local notation "ℍ" => Quaternion ℝ

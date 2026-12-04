@@ -106,6 +106,8 @@ noncomputable section
 open Filter Topology Set Metric
 open scoped ContDiff BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

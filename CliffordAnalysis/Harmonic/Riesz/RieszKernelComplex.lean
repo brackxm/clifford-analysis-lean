@@ -43,6 +43,8 @@ noncomputable section
 
 open Real TensorProduct
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -133,8 +135,5 @@ theorem cliffordRieszKernel_eq_complexScalarDirac (a b : ℤ) (α : ℂ) (hα : 
     linear_combination (rieszG a b α * rieszRadius x ^ (-α - n) * (rieszRadius x)⁻¹) * hγ
   rw [hc, cliffordRieszKernel]
   module
-
-@[deprecated (since := "2026-11-18")] alias rieszKernel_eq_complexScalarDirac :=
-  cliffordRieszKernel_eq_complexScalarDirac
 
 end CliffordAnalysis

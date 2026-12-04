@@ -48,6 +48,8 @@ noncomputable section
 open Set Filter Topology MeasureTheory
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -87,8 +89,6 @@ theorem hasDerivAt_euclideanNorm_update {y : EuclideanPoint (n + 1)} (hy : y ≠
     (Real.sqrt_pos.2 (lt_of_le_of_ne (euclideanNormSq_nonneg y)
       (euclideanNormSq_ne_zero hy).symm)).ne'
   field_simp
-
-@[deprecated (since := "2026-11-18")] alias euclideanNorm_pos_of_ne := euclideanNorm_pos_of_ne_zero
 
 theorem sum_sq_eq_euclideanNorm_sq (y : EuclideanPoint (n + 1)) :
     ∑ j, y j ^ 2 = euclideanNorm y ^ 2 := by
@@ -178,9 +178,6 @@ theorem smoothRightDirac_comp_sub_const (f : EuclideanPoint (n + 1) → Euclidea
     (a x : EuclideanPoint (n + 1)) :
     smoothRightDirac (fun y => f (y - a)) x = smoothRightDirac f (x - a) := by
   simp only [smoothRightDirac, smoothPartial_comp_sub_const]
-
-@[deprecated (since := "2026-11-18")] alias contDiffAt_euclideanNorm_of_ne :=
-  contDiffAt_euclideanNorm
 
 /-- A function with a derivative on an open interval that is differentiable there is `C¹`. -/
 theorem contDiffOn_one_of_hasDerivAt {a b : ℝ} {g g' : ℝ → ℝ}

@@ -5,8 +5,8 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Spherical.DiracDeltaPowerMul
-public import CliffordAnalysis.Spherical.NormalizedRadialFinitePart
+public import ClassicalAnalysis.RadialDistribution.DiracDeltaPowerMul
+public import ClassicalAnalysis.NormalizedRadial.FinitePart
 
 /-!
 # [BDeS04b]: On the Fourier transform of distributions and differential operators
@@ -147,21 +147,21 @@ theorem lemma_3_1_iv_comm {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContD
     (a b : Fin m) :
     coordDeriv a (hessianTrace^[l] (fun y => normSqPow m k y * (y b * φ y))) 0 =
       coordDeriv b (hessianTrace^[l] (fun y => normSqPow m k y * (y a * φ y))) 0 :=
-  CliffordAnalysis.coordDeriv_iterate_hessianTrace_normSqPow_mul_coord_mul_zero_comm hφ k l a b
+  ClassicalAnalysis.coordDeriv_iterate_hessianTrace_normSqPow_mul_coord_mul_zero_comm hφ k l a b
 
 /-- **[BDeS04b, Remark 3.2], p. 4**: `x^{2l}∂^{2l}δ = 2^{2l} l! Γ(m/2 + l)/Γ(m/2) δ`. -/
 theorem remark_3_2_even {m : ℕ} (hm : 0 < m) {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (l : ℕ) :
     hessianTrace^[l] (fun y => normSqPow m l y * φ y) 0 =
       2 ^ (2 * l) * l.factorial * (Real.Gamma (m / 2 + l) / Real.Gamma (m / 2)) * φ 0 :=
-  CliffordAnalysis.iterate_hessianTrace_normSqPow_self_mul_zero hm hφ l
+  ClassicalAnalysis.iterate_hessianTrace_normSqPow_self_mul_zero hm hφ l
 
 /-- **[BDeS04b, Remark 3.2], p. 4**: `x^{2l+1}∂^{2l+1}δ = 2^{2l+1} l! Γ(m/2 + l + 1)/Γ(m/2) δ`. -/
 theorem remark_3_2_odd {m : ℕ} (hm : 0 < m) {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (l : ℕ) :
     ∑ a, coordDeriv a (hessianTrace^[l] (fun y => normSqPow m l y * (y a * φ y))) 0 =
       2 ^ (2 * l + 1) * l.factorial * (Real.Gamma (m / 2 + l + 1) / Real.Gamma (m / 2)) * φ 0 :=
-  CliffordAnalysis.sum_coordDeriv_iterate_hessianTrace_normSqPow_self_mul_coord_mul_zero hm hφ l
+  ClassicalAnalysis.sum_coordDeriv_iterate_hessianTrace_normSqPow_self_mul_coord_mul_zero hm hφ l
 
 /-- **[BDeS04b, Remark 3.2], p. 4**: `x^{p+1}∂^pδ = 0`, for `p = 2l` in coordinates and for
 `p = 2l + 1` in coordinates. -/

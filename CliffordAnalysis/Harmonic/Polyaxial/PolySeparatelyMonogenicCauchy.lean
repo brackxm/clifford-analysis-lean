@@ -48,6 +48,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]

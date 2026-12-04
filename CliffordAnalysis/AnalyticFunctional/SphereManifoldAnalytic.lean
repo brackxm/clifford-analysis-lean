@@ -52,6 +52,8 @@ noncomputable section
 open Set Metric TopologicalSpace
 open scoped Manifold ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

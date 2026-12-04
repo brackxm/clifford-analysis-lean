@@ -35,6 +35,8 @@ noncomputable section
 
 open Set Filter Topology
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -100,10 +102,6 @@ theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg (hn : 2
   rcases le_or_gt α 0 with h | h
   · exact eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_mem_Ioc hn hα h hM
   · exact eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_pos hn h hM
-
-@[deprecated (since := "2026-11-18")]
-alias eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg_of_gt_neg_one :=
-  eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_neg
 
 /-- **(4.11) on the upper half space** [DSS92, III.4.3, (4.11), p. 341, upper signs], `n ≥ 2`,
 `α > −1`: with continuations `G_I`, `G_O` of `CK(|x|^{α−k} Pₖ)`, `CK(x |x|^{α−k−1} Pₖ)` to

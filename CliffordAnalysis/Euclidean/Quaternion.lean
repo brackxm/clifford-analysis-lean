@@ -31,6 +31,8 @@ noncomputable section
 
 open CliffordAlgebra
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- `Q_2` and mathlib's `Q(−1, −1)` on `ℝ × ℝ` are isometric. -/

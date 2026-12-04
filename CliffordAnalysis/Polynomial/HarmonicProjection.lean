@@ -7,6 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.RadiusPower
+public import ClassicalAnalysis.PolynomialFischer.Fischer
 
 /-!
 # The homogeneous harmonic projection
@@ -24,64 +25,12 @@ open scoped BigOperators
 
 namespace CliffordAnalysis
 
-/-! ### Harmonic projection coefficients -/
+open ClassicalAnalysis
 
-/-- The radial-Laplacian coefficient attached to the `(j+1)`st correction
-term for a degree-`d` homogeneous polynomial. -/
-def harmonicProjectionDenominator (n d j : ℕ) : ℕ :=
-  2 * (j + 1) * (2 * (d - 2 * (j + 1)) + n + 2 * j)
+/-! ### Harmonic projection terms
 
-/-- The denominator in the harmonic-projection recurrence is positive in
-positive dimension. -/
-private theorem harmonicProjectionDenominator_pos
-    {n : ℕ} (hn : 0 < n) (d j : ℕ) :
-    0 < harmonicProjectionDenominator n d j := by
-  unfold harmonicProjectionDenominator
-  exact Nat.mul_pos
-    (Nat.mul_pos (by norm_num) (Nat.succ_pos j))
-    (by omega)
-
-/-- Coefficients of the finite harmonic projector. They are normalized by
-`c₀ = 1` and recursively chosen to cancel adjacent Laplacian terms. -/
-def harmonicProjectionCoefficient (n d : ℕ) : ℕ → ℝ
-  | 0 => 1
-  | j + 1 =>
-      -harmonicProjectionCoefficient n d j /
-        (harmonicProjectionDenominator n d j : ℝ)
-
-/-- Defining equation of `harmonicProjectionCoefficient` at `0`; true by `rfl`.  That the
-coefficients do cancel adjacent Laplacian terms is proved downstream, not here. -/
-@[simp]
-theorem harmonicProjectionCoefficient_zero
-    (n d : ℕ) :
-    harmonicProjectionCoefficient n d 0 = 1 :=
-  rfl
-
-/-- Defining equation of `harmonicProjectionCoefficient` at a successor; true by `rfl`. -/
-@[simp]
-theorem harmonicProjectionCoefficient_succ
-    (n d j : ℕ) :
-    harmonicProjectionCoefficient n d (j + 1) =
-      -harmonicProjectionCoefficient n d j /
-        (harmonicProjectionDenominator n d j : ℝ) :=
-  rfl
-
-/-- The recursive projector coefficients cancel the radial correction
-coefficient from the iterated Laplacian formula. -/
-private theorem harmonicProjectionCoefficient_mul_denominator
-    {n : ℕ} (hn : 0 < n) (d j : ℕ) :
-    harmonicProjectionCoefficient n d (j + 1) *
-        (harmonicProjectionDenominator n d j : ℝ) =
-      -harmonicProjectionCoefficient n d j := by
-  have hNat :
-      harmonicProjectionDenominator n d j ≠ 0 :=
-    ne_of_gt (harmonicProjectionDenominator_pos hn d j)
-  have hReal :
-      (harmonicProjectionDenominator n d j : ℝ) ≠ 0 := by
-    exact_mod_cast hNat
-  rw [harmonicProjectionCoefficient_succ]
-  exact div_mul_cancel₀ _ hReal
-
+The coefficients `harmonicProjectionCoefficient` and `harmonicProjectionDenominator` are those of
+the scalar harmonic projection, `ClassicalAnalysis.PolynomialFischer.Fischer`. -/
 
 /-- The `j`th radial-Laplacian summand in the degree-`d` harmonic
 projector. -/

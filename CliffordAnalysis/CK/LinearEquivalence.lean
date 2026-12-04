@@ -24,6 +24,8 @@ noncomputable section
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- The spatial CK Dirac operator commutes with real scalar multiplication. -/

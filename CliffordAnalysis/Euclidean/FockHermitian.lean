@@ -8,7 +8,6 @@ module
 public import ClassicalAnalysis.Algebra.MatrixSkolemNoether
 public import CliffordAnalysis.Euclidean.FockSpace
 public import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
-public import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
 # A Hermitian structure on the Fock space

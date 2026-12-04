@@ -41,6 +41,8 @@ noncomputable section
 open Filter Topology Set
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -53,13 +55,9 @@ local notation "ιₙ" => CliffordAlgebra.ι (euclideanQuadraticForm n)
 /-- `|x|² = x₀² + |x|²` for `x = (x₀, x)`. -/
 def ckNormSq (p : ℝ × EuclideanPoint n) : ℝ := p.1 ^ 2 + euclideanNormSq p.2
 
-@[deprecated (since := "2026-11-18")] alias ckSqNorm := ckNormSq
-
 theorem continuous_ckNormSq : Continuous (ckNormSq (n := n)) := by
   unfold ckNormSq euclideanNormSq
   fun_prop
-
-@[deprecated (since := "2026-11-18")] alias continuous_ckSqNorm := continuous_ckNormSq
 
 /-- The paravector `x₀ + x`. -/
 def ckParavector (p : ℝ × EuclideanPoint n) : EuclideanCliffordAlgebra n :=
@@ -88,8 +86,6 @@ theorem ckNormSq_pos {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) : 0 < ckNormSq
       (euclideanNormSq_nonneg _).lt_of_ne' fun h => h2 (euclideanNormSq_eq_zero_iff.1 h)
     unfold ckNormSq
     positivity
-
-@[deprecated (since := "2026-11-18")] alias ckSqNorm_pos := ckNormSq_pos
 
 theorem mem_ckKernelDomain {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) :
     p ∈ axialDomain n ckKernelDomain := ckNormSq_pos hp
@@ -159,15 +155,11 @@ theorem hasFDerivAt_ckNormSq (p : ℝ × EuclideanPoint n) :
   refine h.congr_of_eventuallyEq (Eventually.of_forall fun q => ?_)
   simp [ckNormSq, euclideanNormSq]
 
-@[deprecated (since := "2026-11-18")] alias hasFDerivAt_ckSqNorm := hasFDerivAt_ckNormSq
-
 /-- The derivative `Dρ(p)` of `ρ = |x|²`. -/
 def ckNormSqDeriv (p : ℝ × EuclideanPoint n) : (ℝ × EuclideanPoint n) →L[ℝ] ℝ :=
   (2 * p.1) • ContinuousLinearMap.fst ℝ ℝ (EuclideanPoint n) +
     ∑ i, (2 * p.2 i) • (ContinuousLinearMap.proj i).comp
       (ContinuousLinearMap.snd ℝ ℝ (EuclideanPoint n))
-
-@[deprecated (since := "2026-11-18")] alias ckSqNormDeriv := ckNormSqDeriv
 
 /-- The derivative of the inversion: `Dφ(p) v = ρ⁻¹ v̄ − ρ⁻² Dρ(v) p̄`. -/
 def ckInversionDeriv (p : ℝ × EuclideanPoint n) :
@@ -183,13 +175,9 @@ theorem ckNormSqDeriv_fst (p : ℝ × EuclideanPoint n) :
     ckNormSqDeriv p ((1 : ℝ), (0 : EuclideanPoint n)) = 2 * p.1 := by
   simp [ckNormSqDeriv]
 
-@[deprecated (since := "2026-11-18")] alias ckSqNormDeriv_fst := ckNormSqDeriv_fst
-
 theorem ckNormSqDeriv_snd (p : ℝ × EuclideanPoint n) (j : Fin n) :
     ckNormSqDeriv p ((0 : ℝ), standardBasisVector j) = 2 * p.2 j := by
   simp [ckNormSqDeriv, standardBasisVector, Pi.single_apply]
-
-@[deprecated (since := "2026-11-18")] alias ckSqNormDeriv_snd := ckNormSqDeriv_snd
 
 theorem hasFDerivAt_ckInversionMap {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) :
     HasFDerivAt ckInversionMap (ckInversionDeriv p) p := by
@@ -497,8 +485,6 @@ theorem ckNormSq_ckInversionMap (p : ℝ × EuclideanPoint n) :
       Pi.neg_apply, smul_eq_mul, mul_pow, neg_sq, ← Finset.mul_sum]
     field_simp
 
-@[deprecated (since := "2026-11-18")] alias ckSqNorm_ckInversionMap := ckNormSq_ckInversionMap
-
 /-- The inversion map is an involution off the origin. -/
 theorem ckInversionMap_ckInversionMap {p : ℝ × EuclideanPoint n} (hp : p ≠ 0) :
     ckInversionMap (ckInversionMap p) = p := by
@@ -548,16 +534,12 @@ theorem ckNormSq_nonneg (p : ℝ × EuclideanPoint n) : 0 ≤ ckNormSq p := by
   unfold ckNormSq
   positivity
 
-@[deprecated (since := "2026-11-18")] alias ckSqNorm_nonneg := ckNormSq_nonneg
-
 /-- `|λx|² = λ² |x|²`. -/
 theorem ckNormSq_smul (c : ℝ) (p : ℝ × EuclideanPoint n) :
     ckNormSq (c • p) = c ^ 2 * ckNormSq p := by
   simp only [ckNormSq, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, euclideanNormSq,
     Pi.smul_apply, mul_pow, ← Finset.mul_sum]
   ring
-
-@[deprecated (since := "2026-11-18")] alias ckSqNorm_smul := ckNormSq_smul
 
 /-- The Cauchy kernel is homogeneous of degree `−n`. -/
 theorem ckCauchyKernel_smul {c : ℝ} (hc : 0 < c) (p : ℝ × EuclideanPoint n) :

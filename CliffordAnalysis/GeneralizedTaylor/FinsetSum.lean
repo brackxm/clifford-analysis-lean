@@ -38,6 +38,8 @@ noncomputable section
 
 open Filter Topology Metric
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 section Sums

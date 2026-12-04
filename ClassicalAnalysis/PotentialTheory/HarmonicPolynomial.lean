@@ -22,9 +22,9 @@ homogeneous polynomials of degree `k` form `P_k` (`homogeneousSubmodule`), of di
 form.
 
 The real scalar theory of `CliffordAnalysis/Scalar/` is the case `𝕜 = ℝ`:
-`CliffordAnalysis.scalarLaplacian`, `CliffordAnalysis.scalarRadiusSq` and
-`CliffordAnalysis.scalarHarmonicSubmodule` are `polyLaplacian ℝ n`, `polyRadiusSq ℝ n` and
-`harmonicSubmodule ℝ n k` by definition (`CliffordAnalysis.scalarLaplacian_eq_polyLaplacian`, …).
+`ClassicalAnalysis.scalarLaplacian`, `ClassicalAnalysis.scalarRadiusSq` and
+`ClassicalAnalysis.scalarHarmonicSubmodule` are `polyLaplacian ℝ n`, `polyRadiusSq ℝ n` and
+`harmonicSubmodule ℝ n k` by definition (`ClassicalAnalysis.scalarLaplacian_eq_polyLaplacian`, …).
 
 ## Main results
 

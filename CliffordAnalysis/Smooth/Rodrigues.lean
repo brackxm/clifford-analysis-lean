@@ -38,6 +38,8 @@ noncomputable section
 
 open scoped BigOperators ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -76,20 +78,6 @@ theorem cliffordPolynomialRealize_polynomialPositionPower (j : ℕ) (P : Cliffor
   | succ j ih =>
     rw [polynomialPositionPower_succ, cliffordPolynomialRealize_polynomialPosition, smoothPosition,
       ih, pow_succ', mul_assoc]
-
-/-- The Gaussian is smooth. -/
-theorem contDiff_gaussian : ContDiff ℝ ∞ (gaussian (n := n)) := by
-  unfold gaussian
-  exact Real.contDiff_exp.comp ((contDiff_euclideanNormSq.neg).div_const 2)
-
-/-- `∂ᵢ γ = −xᵢ γ` along the coordinate line. -/
-theorem hasDerivAt_gaussian_update (x : EuclideanPoint n) (i : Fin n) :
-    HasDerivAt (fun t : ℝ => gaussian (Function.update x i t)) (-(x i) * gaussian x) (x i) := by
-  have h := (((hasDerivAt_euclideanNormSq_update x i).neg).div_const 2).exp
-  convert h using 1
-  · funext t; rfl
-  · simp only [Pi.neg_apply, Function.update_eq_self, gaussian]
-    ring
 
 /-- The coordinates of the Clifford-valued Gaussian `γ(y) · 1`. -/
 theorem cliffordCoordinates_gaussian_smul_one :

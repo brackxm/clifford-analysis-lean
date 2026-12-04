@@ -7,8 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Smooth.TwoSided
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import ClassicalAnalysis.PotentialTheory.CauchyKernelCoefficient
 
 /-!
 # The Cauchy kernel is monogenic away from the origin
@@ -50,6 +49,10 @@ left and right monogenicity (`Smooth/RightDirac.lean`).
 
 `D E = δ` (property (4), `[BDS82, 8.8 (ii)]`) is `Distribution/FundamentalSolution.lean`, for the
 kernel normalized by `−σ(S^{n−1})⁻¹`.
+
+The scalar coefficients `cauchyKernelCoeff` and their derivatives along the coordinate lines are
+`ClassicalAnalysis/PotentialTheory/CauchyKernelCoefficient.lean`, split from this file on 2026-12-02
+(decision D26).
 -/
 
 @[expose] public section
@@ -58,20 +61,11 @@ noncomputable section
 
 open scoped BigOperators ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
-
-theorem euclideanNormSq_ne_zero {x : EuclideanPoint n} (hx : x ≠ 0) : euclideanNormSq x ≠ 0 := by
-  intro h
-  refine hx (funext fun i => ?_)
-  have := (Finset.sum_eq_zero_iff_of_nonneg (fun i _ => sq_nonneg (x i))).mp h i
-    (Finset.mem_univ i)
-  simpa using this
-
-/-- The scalar coefficient `xⱼ |x|⁻ⁿ` of the Cauchy kernel. -/
-def cauchyKernelCoeff (n : ℕ) (j : Fin n) (x : EuclideanPoint n) : ℝ :=
-  x j * euclideanNormSq x ^ (-(n : ℝ) / 2)
 
 /-- The Cauchy kernel `x / |x|ⁿ = ∑ⱼ xⱼ |x|⁻ⁿ eⱼ` (without the normalizing constant). -/
 def cauchyKernel (n : ℕ) (x : EuclideanPoint n) : EuclideanCliffordAlgebra n :=
@@ -79,32 +73,6 @@ def cauchyKernel (n : ℕ) (x : EuclideanPoint n) : EuclideanCliffordAlgebra n :
     (standardBasisVector j)
 
 /-! ### Derivatives along coordinate lines -/
-
-/-- The coordinate line through `x` in direction `i`, at parameter `x i`, has velocity `eᵢ`,
-coordinatewise. -/
-theorem hasDerivAt_update_apply (x : EuclideanPoint n) (i k : Fin n) :
-    HasDerivAt (fun t : ℝ => Function.update x i t k) (standardBasisVector i k) (x i) :=
-  hasDerivAt_pi.mp (hasDerivAt_update x i (x i)) k
-
-/-- `∂ᵢ (yⱼ ρ^a) = δᵢⱼ ρ^a + 2a xᵢ xⱼ ρ^(a−1)` along the coordinate line through `x ≠ 0`,
-`ρ = |y|²`. -/
-theorem hasDerivAt_coord_mul_rpow_update {x : EuclideanPoint n} (hx : x ≠ 0) (a : ℝ)
-    (i j : Fin n) :
-    HasDerivAt (fun t : ℝ => Function.update x i t j * euclideanNormSq (Function.update x i t) ^ a)
-      (standardBasisVector i j * euclideanNormSq x ^ a +
-        x j * (2 * x i * a * euclideanNormSq x ^ (a - 1))) (x i) := by
-  have hρ := (hasDerivAt_euclideanNormSq_update x i).rpow_const (p := a)
-    (Or.inl (by rw [Function.update_eq_self]; exact euclideanNormSq_ne_zero hx))
-  have h := (hasDerivAt_update_apply x i j).mul hρ
-  simp only [Function.update_eq_self] at h
-  exact h
-
-/-- `∂ᵢ φⱼ = δᵢⱼ ρ^a + 2a xᵢ xⱼ ρ^(a−1)` along the coordinate line, `a = −n/2`. -/
-theorem hasDerivAt_cauchyKernelCoeff_update {x : EuclideanPoint n} (hx : x ≠ 0) (i j : Fin n) :
-    HasDerivAt (fun t : ℝ => cauchyKernelCoeff n j (Function.update x i t))
-      (standardBasisVector i j * euclideanNormSq x ^ (-(n : ℝ) / 2) +
-        x j * (2 * x i * (-(n : ℝ) / 2) * euclideanNormSq x ^ (-(n : ℝ) / 2 - 1))) (x i) :=
-  hasDerivAt_coord_mul_rpow_update hx _ i j
 
 /-! ### Coordinate derivatives of `∑ⱼ gⱼ · aⱼ` -/
 

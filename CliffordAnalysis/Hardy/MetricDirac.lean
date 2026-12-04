@@ -5,9 +5,9 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Euclidean.MetricClifford
-public import CliffordAnalysis.Spherical.FinitePartRadialDirac
+public import ClassicalAnalysis.RadialDistribution.FinitePartRadialDirac
 public import CliffordAnalysis.Harmonic.CauchyTransform
+public import CliffordAnalysis.Polynomial.MetricPolynomial
 
 /-!
 # The anisotropic Dirac and Laplace operators and their fundamental solutions
@@ -216,32 +216,11 @@ theorem metricHarmonicOn_of_metricMonogenicOn {Gt : Matrix (Fin n) (Fin n) ℝ} 
 
 /-! ## The transfer to `Cl_{0,n}` -/
 
-/-- `L G̃⁻¹ Lᵀ = 1`. -/
-theorem metricFactor_mul_inv_mul_transpose {Gt : Matrix (Fin n) (Fin n) ℝ} (hG : Gt.PosDef) :
-    metricFactor Gt * Gt⁻¹ * (metricFactor Gt)ᵀ = 1 := by
-  have hU : IsUnit (metricFactor Gt).det := isUnit_iff_ne_zero.2 (det_metricFactor_ne_zero hG)
-  have hUT : IsUnit (metricFactor Gt)ᵀ.det := by rwa [det_transpose]
-  rw [show Gt⁻¹ = ((metricFactor Gt)ᵀ * metricFactor Gt)⁻¹ by
-      rw [metricFactor_transpose_mul_self hG], Matrix.mul_inv_rev, ← Matrix.mul_assoc,
-    mul_nonsing_inv _ hU, Matrix.one_mul, nonsing_inv_mul _ hUT]
+@[deprecated CliffordAnalysis.metricFactor_mul_inv_mul_transpose_eq_one (since := "2026-12-02")]
+alias metricFactor_mul_inv_mul_transpose := CliffordAnalysis.metricFactor_mul_inv_mul_transpose_eq_one
 
-/-- `∑ₖ Lⱼₖ eᵏ = ε_j`, the `j`th orthonormal generator. -/
-theorem sum_metricFactor_smul_metricDualBasis {Gt : Matrix (Fin n) (Fin n) ℝ} (hG : Gt.PosDef)
-    (j : Fin n) :
-    ∑ k, metricFactor Gt j k • metricDualBasis Gt k =
-      CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector j) := by
-  have hv : ∀ v : Fin n → ℝ, ∑ k, v k • (Pi.single k 1 : Fin n → ℝ) = v := fun v => by
-    ext i; simp [Pi.single_apply]
-  have h1 : ∑ k, metricFactor Gt j k • (metricFactor Gt *ᵥ (Gt⁻¹ *ᵥ Pi.single k 1)) =
-      (metricFactor Gt * Gt⁻¹ * (metricFactor Gt)ᵀ) *ᵥ Pi.single j 1 := by
-    rw [← Matrix.mulVec_mulVec, ← hv ((metricFactor Gt)ᵀ *ᵥ Pi.single j 1), mulVec_sum]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [mulVec_smul, mulVec_mulVec]
-    congr 1
-    simp [mulVec, dotProduct, Pi.single_apply]
-  simp only [metricDualBasis, metricVector, ← map_smul, ← map_sum]
-  rw [h1, metricFactor_mul_inv_mul_transpose hG, one_mulVec]
-  rfl
+@[deprecated CliffordAnalysis.sum_metricFactor_smul_metricDualBasis_eq (since := "2026-12-02")]
+alias sum_metricFactor_smul_metricDualBasis := CliffordAnalysis.sum_metricFactor_smul_metricDualBasis_eq
 
 /-- **The transfer of the Dirac operator**: `∂_g(F ∘ L) = (∂F) ∘ L` wherever `F` is
 differentiable at `Lx`. -/
@@ -257,7 +236,7 @@ theorem metricDirac_comp_metricFactor {Gt : Matrix (Fin n) (Fin n) ℝ} (hG : Gt
   rw [Finset.sum_comm]
   simp only [smoothDirac, ← smul_mul_assoc, ← Finset.sum_mul, smul_eq_mul]
   exact Finset.sum_congr rfl fun j _ => by
-    rw [sum_metricFactor_smul_metricDualBasis hG]
+    rw [CliffordAnalysis.sum_metricFactor_smul_metricDualBasis_eq hG]
 
 /-! ## Linear maps commute with `Δ_g` -/
 
@@ -439,7 +418,7 @@ theorem metricDualBasis_eq_sum_inv {Gt : Matrix (Fin n) (Fin n) ℝ} (hG : Gt.Po
       CliffordAlgebra.ι (euclideanQuadraticForm n) (standardBasisVector j) := by
   have hU : IsUnit (metricFactor Gt).det := isUnit_iff_ne_zero.2 (det_metricFactor_ne_zero hG)
   have hinv : metricFactor Gt * Gt⁻¹ = ((metricFactor Gt)⁻¹)ᵀ := by
-    have h := metricFactor_mul_inv_mul_transpose hG
+    have h := CliffordAnalysis.metricFactor_mul_inv_mul_transpose_eq_one hG
     have hUT : IsUnit (metricFactor Gt)ᵀ.det := by rwa [det_transpose]
     calc metricFactor Gt * Gt⁻¹ = metricFactor Gt * Gt⁻¹ * (metricFactor Gt)ᵀ *
           ((metricFactor Gt)ᵀ)⁻¹ := by

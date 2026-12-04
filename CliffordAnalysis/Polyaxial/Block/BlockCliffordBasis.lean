@@ -54,6 +54,8 @@ noncomputable section
 
 open Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- The coordinates of `∑_A t_A e_A` are `t`. -/

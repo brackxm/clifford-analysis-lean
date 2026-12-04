@@ -42,6 +42,8 @@ noncomputable section
 
 open Complex MeasureTheory Set Filter Topology ComplexConjugate
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

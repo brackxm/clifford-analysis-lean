@@ -33,6 +33,8 @@ See the reference key in `references.md`.
 
 open Finset
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {m : ℕ}

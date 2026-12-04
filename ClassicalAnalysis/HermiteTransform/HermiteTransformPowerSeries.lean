@@ -344,10 +344,6 @@ theorem euclideanPartialMulti_tsum_mul_euclideanMonomial (α : Fin m → ℕ)
         exact summable_iterate_euclideanPowerSeriesShift j (α j) ih.2
   exact (key _).1
 
-@[deprecated (since := "2026-11-18")]
-alias euclideanMultiPartial_tsum_mul_euclideanMonomial :=
-  euclideanPartialMulti_tsum_mul_euclideanMonomial
-
 /-- `c^{(n eⱼ)}_β = (βⱼ + n)!/βⱼ! c_{β + n eⱼ}`. -/
 theorem iterate_euclideanPowerSeriesShift_apply (j : Fin m) (n : ℕ) :
     ∀ (c : (Fin m → ℕ) → ℝ) (β : Fin m → ℕ),
@@ -429,10 +425,6 @@ theorem euclideanPartialMulti_tsum_mul_euclideanMonomial_zero (α : Fin m → �
   rw [euclideanPartialMulti_tsum_mul_euclideanMonomial α hc]
   dsimp only
   rw [tsum_mul_euclideanMonomial_zero, euclideanPowerSeriesMultiShift_zero]
-
-@[deprecated (since := "2026-11-18")]
-alias euclideanMultiPartial_tsum_mul_euclideanMonomial_zero :=
-  euclideanPartialMulti_tsum_mul_euclideanMonomial_zero
 
 end Multi
 

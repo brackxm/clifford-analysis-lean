@@ -245,4 +245,57 @@ theorem polyharmonicFischer_isInternal {n m : ℕ} (hn : 0 < n) (hm : 0 < m) (d 
   directSum_isInternal_comap_subtype
     (polyharmonicPiece_iSupIndep hn hm d) (iSup_polyharmonicPiece hn hm d)
 
+/-! ### The printed indices -/
+
+/-- **[BCRS89, §3, (4), p. 300], as printed, fails**: the decomposition
+`f_k = v_k + x^l v_{k−1} + ⋯`, the coefficient of `x^{lj}` homogeneous of degree `k − j` with
+`Dˡ v = 0`, does not exist for `l = 2`, `k = 2`, `f = x²`, `n ≥ 1`: the degree-`2` part of the sum
+is `v_2`, so `x² = v_2`, while `D² x² = 2n ≠ 0`.  The degrees force `v_{k−lj}`
+(`polymonogenicFischer_isInternal`). -/
+theorem not_forall_polymonogenic_decomposition_printed {n : ℕ} (hn : 0 < n) :
+    ¬ ∀ (l k : ℕ) (f : CliffordPolynomial n), 0 < l → f ∈ homogeneousCliffordSubmodule n k →
+      ∃ v : ℕ → CliffordPolynomial n,
+        (∀ j, v j ∈ homogeneousCliffordSubmodule n j ∧ polynomialDiracIterate l (v j) = 0) ∧
+          f = ∑ j ∈ Finset.range (k + 1), polynomialPositionPower (l * j) (v (k - j)) := by
+  intro H
+  set one := CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra n)
+  have h1 : one ∈ homogeneousCliffordSubmodule n 0 :=
+    CliffordPolynomial.ofClifford_mem_degree_zero 1
+  have hx2 : polynomialPositionPower 2 one ∈ homogeneousCliffordSubmodule n 2 := by
+    simpa using polynomialPositionPower_mem_homogeneous 2 h1
+  obtain ⟨v, hv, heq⟩ := H 2 2 _ two_pos hx2
+  have hc := congrArg (cliffordHomogeneousComponent 2) heq
+  simp only [cliffordHomogeneousComponent_of_mem hx2, ↓reduceIte, map_sum] at hc
+  have h0 : ∀ j ∈ Finset.range (2 + 1), cliffordHomogeneousComponent 2
+      (polynomialPositionPower (2 * j) (v (2 - j))) = if j = 0 then v 2 else 0 := by
+    intro j hj
+    rw [cliffordHomogeneousComponent_polynomialPositionPower]
+    rcases j with _ | _ | _ | j
+    · simp [cliffordHomogeneousComponent_of_mem (hv 2).1, polynomialPositionPower_zero]
+    · simp [cliffordHomogeneousComponent_of_mem (hv 1).1]
+      show polynomialPositionLinearMap (polynomialPositionLinearMap 0) = 0
+      simp
+    · simp
+    · simp at hj; omega
+  rw [Finset.sum_congr rfl h0, Finset.sum_ite_eq'] at hc
+  simp only [Finset.mem_range, show 0 < 2 + 1 by omega, ↓reduceIte] at hc
+  have hm : PolynomialMonogenic one := polynomialDirac_ofClifford 1
+  have hD1 := polynomialDirac_polynomialPositionPower_odd h1 hm 0
+  have hD2 := polynomialDirac_polynomialPositionPower_even h1 hm 0
+  simp only [mul_zero, zero_add, add_zero] at hD1 hD2
+  have hD := (hv 2).2
+  rw [← hc, show polynomialDiracIterate 2 (polynomialPositionPower 2 one) =
+    polynomialDirac (polynomialDirac (polynomialPositionPower 2 one)) from rfl, hD2,
+    ← polynomialDiracLinearMap_apply, map_neg, map_smul, polynomialDiracLinearMap_apply, hD1,
+    polynomialPositionPower_zero] at hD
+  have h2 : ((2 : ℝ) * n) • one = 0 := by
+    rw [← hD]; push_cast; module
+  rcases smul_eq_zero.1 h2 with h | h
+  · have : (0 : ℝ) < n := by exact_mod_cast hn
+    linarith
+  · have h3 := congrArg (fun P => TensorProduct.rid ℝ (EuclideanCliffordAlgebra n)
+      (LinearMap.lTensor (EuclideanCliffordAlgebra n)
+        (MvPolynomial.aeval (fun _ : Fin n => (0 : ℝ))).toLinearMap P)) h
+    simp [one, CliffordPolynomial.ofClifford] at h3
+
 end CliffordAnalysis

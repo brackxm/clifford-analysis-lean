@@ -8,6 +8,7 @@ module
 
 public import CliffordAnalysis.Polynomial.Derivative
 public import Mathlib.RingTheory.MvPolynomial.EulerIdentity
+public import ClassicalAnalysis.PolynomialFischer.Homogeneous
 
 /-!
 # Homogeneous Clifford-valued polynomials
@@ -25,9 +26,7 @@ noncomputable section
 
 namespace CliffordAnalysis
 
-/-- Scalar-valued homogeneous polynomials of degree `k` in `n` variables. -/
-abbrev ScalarHomogeneousPolynomial (n k : ℕ) :=
-  MvPolynomial.homogeneousSubmodule (Fin n) ℝ k
+open ClassicalAnalysis
 
 /-- A tensor presentation of the degree-`k` Clifford-valued homogeneous piece. -/
 abbrev HomogeneousCliffordTensor (n k : ℕ) :=

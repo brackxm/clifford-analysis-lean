@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polyaxial.Block.BlockSeparatelyMonogenicPolynomial
-public import CliffordAnalysis.FunctionTheory.OuterBasis
+public import CliffordAnalysis.Hardy.SphereDTransformScheme
 
 /-!
 # The Taylor series of a separately monogenic function in separately spherical monogenics
@@ -49,6 +49,8 @@ noncomputable section
 
 open Filter Topology Metric
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Homogeneous polynomials on a ball -/
@@ -57,13 +59,8 @@ section Homogeneous
 
 variable {n : ℕ}
 
-/-- The coordinates of the realization of a homogeneous polynomial of degree `d` scale by `t^d`. -/
-theorem cliffordCoordinatesL2_realize_smul_of_homogeneous {d : ℕ} {Q : CliffordPolynomial n}
-    (hQ : Q ∈ homogeneousCliffordSubmodule n d) (t : ℝ) (v : EuclideanSpace ℝ (Fin n)) :
-    cliffordCoordinatesL2 (cliffordPolynomialRealize n Q) (t • v) =
-      t ^ d • cliffordCoordinatesL2 (cliffordPolynomialRealize n Q) v := by
-  simp only [cliffordCoordinatesL2, cliffordCoordinates, map_smul,
-    cliffordPolynomialRealize_smul_of_mem_homogeneous hQ]
+@[deprecated CliffordAnalysis.cliffordCoordinatesL2_realize_smul_of_mem_homogeneous (since := "2026-12-02")]
+alias cliffordCoordinatesL2_realize_smul_of_homogeneous := CliffordAnalysis.cliffordCoordinatesL2_realize_smul_of_mem_homogeneous
 
 /-- **Homogeneous polynomials agreeing on a ball are equal**: if `Q₁`, `Q₂` are homogeneous of
 degree `d` and their realizations agree on `B(0, R)`, `R > 0`, then `Q₁ = Q₂`, every point being
@@ -86,8 +83,8 @@ theorem eq_of_cliffordCoordinatesL2_realize_eq {d : ℕ} {Q₁ Q₂ : CliffordPo
     rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
     nlinarith [norm_nonneg v]
   have h2 := h _ hmem
-  rw [cliffordCoordinatesL2_realize_smul_of_homogeneous hQ₁,
-    cliffordCoordinatesL2_realize_smul_of_homogeneous hQ₂] at h2
+  rw [CliffordAnalysis.cliffordCoordinatesL2_realize_smul_of_mem_homogeneous hQ₁,
+    CliffordAnalysis.cliffordCoordinatesL2_realize_smul_of_mem_homogeneous hQ₂] at h2
   have h3 := smul_right_injective _ (pow_ne_zero d ht0.ne') h2
   exact (euclideanCliffordCoordinateEquiv n).injective h3
 
@@ -190,9 +187,9 @@ theorem polyaxialProjection_taylorPolynomial_eq_of_separatelyMonogenic (k : Fin 
       mem_ball_zero_iff.2 (htv.trans_lt (mem_ball_zero_iff.1 hv))
     have h1 := (hsum _ htv).hasSum
     rw [← cliffordCoordinatesL2_polyBlockComponent, hPeq _ hmem,
-      cliffordCoordinatesL2_realize_smul_of_homogeneous hPh] at h1
+      CliffordAnalysis.cliffordCoordinatesL2_realize_smul_of_mem_homogeneous hPh] at h1
     rw [ha]
-    simpa only [cliffordCoordinatesL2_realize_smul_of_homogeneous (hTh _)] using h1
+    simpa only [CliffordAnalysis.cliffordCoordinatesL2_realize_smul_of_mem_homogeneous (hTh _)] using h1
   have hc := eq_of_hasSum_pow_smul (k := ∑ j, k j) (ρ := 1) (C := B) (r := 1) one_pos zero_le_one
     (fun d => by rw [one_pow, mul_one]; exact hB' d) hpow d
   rw [ha] at hc
@@ -301,7 +298,7 @@ theorem eq_polyaxialProjection_taylorPolynomial_of_hasSum
         rw [mem_ball_zero_iff, norm_smul, Real.norm_of_nonneg ht0.le]
         exact (mul_le_of_le_one_left (norm_nonneg _) ht1.le).trans_lt (mem_ball_zero_iff.1 hv)
       rw [smul_zero]
-      simpa only [cliffordCoordinatesL2_realize_smul_of_homogeneous (hGh _)] using hGsum _ hmem
+      simpa only [CliffordAnalysis.cliffordCoordinatesL2_realize_smul_of_mem_homogeneous (hGh _)] using hGsum _ hmem
     have hc := eq_of_hasSum_pow_smul (k := 0) (ρ := 1) (C := B) (r := 1) one_pos zero_le_one
       (fun d => by rw [one_pow, mul_one]; exact hB' d) hpow d
     rw [hc]

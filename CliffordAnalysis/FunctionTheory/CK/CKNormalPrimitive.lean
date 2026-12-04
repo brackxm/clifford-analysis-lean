@@ -55,6 +55,8 @@ noncomputable section
 
 open Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -174,8 +176,6 @@ def smoothCKPartialMulti (α : Option (Fin n) → ℕ)
     (F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n) :
     ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n :=
   (ckMultiIndexList α).foldr smoothCKPartial F
-
-@[deprecated (since := "2026-11-18")] alias ckMultiIndexDeriv := smoothCKPartialMulti
 
 /-- **Theorem 20.5** [BDS82, 20.5, p. 167], `n + 1 ≥ 2`, `J = ∅`: for `Ω ⊆ ℝ × ℝ^{n+1}` open and
 normal with respect to the origin, `g` monogenic on `Ω` and a multi-index `α`, some `f` monogenic

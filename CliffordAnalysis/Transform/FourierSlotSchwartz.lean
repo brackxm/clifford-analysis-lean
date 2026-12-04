@@ -63,6 +63,8 @@ noncomputable section
 open MeasureTheory Filter Topology Set CliffordAlgebra
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -82,7 +84,7 @@ theorem hasDerivAt_expFactor_self (j : Fin n) (a : ℝ) :
     funext a; simp [expFactor, map_add, map_smul]
   have he : 𝕄 (𝔈 (𝔢 j)) (𝔈 (expFactor a j)) =
       -Real.sin a • 𝔈 1 + Real.cos a • 𝔈 (𝔢 j) := by
-    rw [← euclideanCliffordCoordinateEquiv_mul, expFactor, mul_add, mul_smul_comm, mul_smul_comm,
+    rw [← CliffordAnalysis.coords_mul, expFactor, mul_add, mul_smul_comm, mul_smul_comm,
       mul_one, gen_mul_gen_self, map_add, map_smul, map_smul, map_neg]
     module
   rw [h, he]
@@ -199,7 +201,7 @@ theorem slotFourier_coordPartialWord_self (j : Fin n) {v : 𝔽} (hv : IsRapidly
   have hu : ∀ r : ℝ, HasDerivAt (fun r : ℝ => 𝔈 (expFactor (r * a) j))
       (a • 𝕄 (𝔈 (𝔢 j)) (𝔈 (expFactor (r * a) j))) r := fun r => by
     have h := hasDerivAt_expFactor a j r
-    rwa [euclideanCliffordCoordinateEquiv_mul] at h
+    rwa [CliffordAnalysis.coords_mul] at h
   have hbd : ∀ r : ℝ, ‖a • 𝕄 (𝔈 (𝔢 j)) (𝔈 (expFactor (r * a) j))‖ ≤
       |a| * (‖𝕄 (𝔈 (𝔢 j))‖ * cliffordExpFactorBound n) := fun r => by
     rw [norm_smul, Real.norm_eq_abs]
@@ -220,9 +222,6 @@ theorem slotFourier_coordPartialWord_self (j : Fin n) {v : 𝔽} (hv : IsRapidly
     (integrable_slotFourier_integrand hv.1.continuous hB x a)] at h
   unfold slotFourier
   rw [h]
-
-@[deprecated (since := "2026-11-18")]
-alias slotFourier_iterLineDeriv_self := slotFourier_coordPartialWord_self
 
 /-- **`xⱼ Fⱼ v = eⱼ Fⱼ(∂ⱼ v)`**. -/
 theorem coord_smul_slotFourier_self (j : Fin n) {v : 𝔽} (hv : IsRapidlyDecreasing v)
@@ -340,7 +339,7 @@ theorem hasFDerivAt_slotFourier_integrand (j : Fin n) {w : 𝔽} (hw : ContDiff 
   have hv := hd.hasFDerivAt.comp x (hasFDerivAt_update_left j r x)
   refine ((𝕄).hasFDerivAt_of_bilinear hk hv).congr_fderiv ?_
   refine ContinuousLinearMap.ext fun h => ?_
-  rw [eq_sum_smul_standardBasisVector h, map_sum, map_sum]
+  rw [CliffordAnalysis.euclideanPoint_eq_sum_smul_standardBasisVector h, map_sum, map_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_smul, map_smul]
   congr 1
@@ -476,9 +475,6 @@ theorem exists_coordPartialWord_slotFourier_eq (j : Fin n) : ∀ A : List (Fin n
       (hasLineDerivAt_slotFourier j i (hT.1 w hw) x)
     show lineDeriv ℝ (coordPartialWord A (slotFourier j w)) x (standardBasisVector i) = _
     rw [hA w hw, h.lineDeriv, ← cliffordMulCoord_assoc]
-
-@[deprecated (since := "2026-11-18")]
-alias exists_iterLineDeriv_slotFourier_eq := exists_coordPartialWord_slotFourier_eq
 
 /-- **The monomial multiples of `Fⱼ w`**: `x^β Fⱼ w = c Fⱼ(T w)` for a Clifford number `c` and an
 operator `T` bounded for the seminorms, both depending only on `β`. -/

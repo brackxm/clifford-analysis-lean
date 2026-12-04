@@ -132,7 +132,7 @@ theorem isInternal_harmonicLayer : DirectSum.IsInternal (harmonicLayer 𝕜 n) :
 
 /-- **`P_d = ⨁_{j ≤ ⌊d/2⌋} |x|^{2j} H_{d−2j}`**, degree by degree [BDS10, §3]: the layers
 `(d − 2j, j)` are independent and span the homogeneous polynomials of degree `d`. Over `ℝ` and for
-`n > 0` this is `CliffordAnalysis.scalarFischer_internal_directSum`
+`n > 0` this is `ClassicalAnalysis.scalarFischer_internal_directSum`
 (`CliffordAnalysis/Scalar/FischerDirectSum.lean`), whose pieces `radialHarmonicPiece n d j` are
 `harmonicLayer ℝ n (d − 2j, j)` (`scalarHarmonicSubmodule_eq_harmonicSubmodule`). -/
 theorem harmonicLayer_degree (d : ℕ) :

@@ -82,6 +82,8 @@ open Filter Topology
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -142,9 +144,6 @@ theorem ckSpatialPartialWord_comp_cast
   subst hk
   rfl
 
-@[deprecated (since := "2026-11-18")]
-alias ckSpatialIteratedDeriv_comp_cast := ckSpatialPartialWord_comp_cast
-
 /-- **The derivative along a sequence is the derivative along its combination**: at a point
 where `F` is analytic, `∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} F(p) = ∂^α F(p)`, `α` the exponent of `l`. -/
 theorem ckSpatialPartialWord_eq_ckSpatialPartialMulti
@@ -161,9 +160,6 @@ theorem ckSpatialPartialWord_eq_ckSpatialPartialMulti
       ckFueterExponentWord α := by
     apply List.ext_get <;> simp [hlen]
   rw [h, ckWordExponent_ckFueterExponentWord]
-
-@[deprecated (since := "2026-11-18")]
-alias ckSpatialIteratedDeriv_eq_ckSpatialMultiDeriv := ckSpatialPartialWord_eq_ckSpatialPartialMulti
 
 /-- **A Fueter sum over sequences is `k!` times the sum over combinations**: at a point `p` where
 `F` is analytic, `∑_{l ∈ {1,…,n}^k} V_l(x) ∂_l F(p) = k! ∑_{|α| = k} V_α(x) ∂^α F(p)`, with
@@ -187,10 +183,6 @@ theorem sum_ckFueterSymmetrized_mul_ckSpatialPartialWord
   rw [ckBookFueterPolynomial, map_smul, Pi.smul_apply, smul_mul_assoc, smul_smul,
     div_eq_mul_inv]
 
-@[deprecated (since := "2026-11-18")]
-alias sum_ckFueterSymmetrized_mul_ckSpatialIteratedDeriv :=
-  sum_ckFueterSymmetrized_mul_ckSpatialPartialWord
-
 /-- The same with the derivatives on the left:
 `∑_{l ∈ {1,…,n}^k} ∂_l F(p) V_l(x) = k! ∑_{|α| = k} ∂^α F(p) V_α(x)`. -/
 theorem sum_ckSpatialPartialWord_mul_ckFueterSymmetrized
@@ -210,10 +202,6 @@ theorem sum_ckSpatialPartialWord_mul_ckFueterSymmetrized
   refine Finset.sum_congr rfl fun α _ => ?_
   rw [ckBookFueterPolynomial, map_smul, Pi.smul_apply, mul_smul_comm, smul_smul,
     div_eq_mul_inv]
-
-@[deprecated (since := "2026-11-18")]
-alias sum_ckSpatialIteratedDeriv_mul_ckFueterSymmetrized :=
-  sum_ckSpatialPartialWord_mul_ckFueterSymmetrized
 
 /-! ## The Taylor expansion (11.4) over combinations -/
 
@@ -279,9 +267,6 @@ theorem eqOn_zero_iff_exists_ckSpatialPartialMulti (hn : 1 ≤ n)
   refine ⟨fun h α => h _ _, fun h k l => ?_⟩
   rw [ckSpatialPartialWord_eq_ckSpatialPartialMulti (analyticOnNhd_ckCoordinates hn hΩ hF a ha)]
   exact h _
-
-@[deprecated (since := "2026-11-18")]
-alias eqOn_zero_iff_exists_ckSpatialMultiDeriv := eqOn_zero_iff_exists_ckSpatialPartialMulti
 
 /-! ## The expansions (11.10) and (11.11) over combinations -/
 

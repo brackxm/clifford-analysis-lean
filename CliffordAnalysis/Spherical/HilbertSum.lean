@@ -92,17 +92,6 @@ open ClassicalAnalysis
 
 variable {n : ℕ}
 
-/-- The **orthogonal projection `S(k)` of `L²(σ)` onto the spherical harmonics of degree `k`**
-([DSS92, II.1.3, p. 164]); `H_k` is finite-dimensional, hence closed. -/
-def sphericalHarmonicProjection (n k : ℕ) :
-    Lp ℝ 2 (sphereMeasure n) →L[ℝ] Lp ℝ 2 (sphereMeasure n) :=
-  (sphericalHarmonicLp n k).starProjection
-
-/-- `S(k) f` is a spherical harmonic of degree `k`. -/
-theorem sphericalHarmonicProjection_mem (k : ℕ) (f : Lp ℝ 2 (sphereMeasure n)) :
-    sphericalHarmonicProjection n k f ∈ sphericalHarmonicLp n k :=
-  Submodule.starProjection_apply_mem _ f
-
 /-- **The expansion of `L²(S^{n−1})` in spherical harmonics**: `f = ∑_k S(k) f`, convergent in
 `L²(σ)`. -/
 theorem hasSum_sphericalHarmonicProjection (f : Lp ℝ 2 (sphereMeasure n)) :

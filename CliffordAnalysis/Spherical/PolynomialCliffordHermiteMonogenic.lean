@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Spherical.MonogenicOperatorDecomposition
-public import CliffordAnalysis.Spherical.HermiteCompleteness
 public import ClassicalAnalysis.DiracWeyl.DiracWeylEulerLadder
 
 /-!

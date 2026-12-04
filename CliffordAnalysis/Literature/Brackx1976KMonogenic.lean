@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionTaylorUnique
-public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionAnalytic
+public import ClassicalAnalysis.Calculus.QuaternionAnalytic
 
 /-!
 # [Bra76a]: On (k)-monogenic functions of a quaternion variable
@@ -29,7 +29,7 @@ proves Theorems 6.1 and 7.1 in `ℍ`, `FunctionTheory/Quaternion/QuaternionTaylo
 `FunctionTheory/Quaternion/QuaternionFueterMonogenic.lean` Theorem 9.2, through the monogenicity of Fueter's
 polynomials, `FunctionTheory/Quaternion/QuaternionFueterBasis.lean` Lemmas 7.2–7.3 and Theorem 7.2, 
 `FunctionTheory/Quaternion/QuaternionTaylorUnique.lean` the remark after Theorem 9.2, and
-`FunctionTheory/Quaternion/QuaternionAnalytic.lean` §8, Definition 8.1 and the first Taylor expansion.
+`ClassicalAnalysis/Calculus/QuaternionAnalytic.lean` §8, Definition 8.1 and the first Taylor expansion.
 
 Where the formal statement departs from the paper:
 
@@ -74,6 +74,8 @@ points here and records how the paper was read.
 noncomputable section
 
 open MeasureTheory Set
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis.Bra76a
 

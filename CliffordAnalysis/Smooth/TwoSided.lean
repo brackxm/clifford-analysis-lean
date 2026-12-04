@@ -41,6 +41,8 @@ functions.  The definition and its invariances, so that later work has a name to
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ} {f : EuclideanPoint n → EuclideanCliffordAlgebra n}

@@ -62,6 +62,8 @@ noncomputable section
 open Filter Topology
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## CK powers and the sum of squares -/

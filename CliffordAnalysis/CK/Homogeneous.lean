@@ -25,6 +25,8 @@ noncomputable section
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 /-- Scalar CK polynomials homogeneous of total degree `d`. -/
 abbrev CKScalarHomogeneousPolynomial (n d : ℕ) :=
   MvPolynomial.homogeneousSubmodule (Option (Fin n)) ℝ d

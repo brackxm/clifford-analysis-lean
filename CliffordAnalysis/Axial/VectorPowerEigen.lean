@@ -67,6 +67,8 @@ noncomputable section
 open Real
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -88,8 +90,6 @@ theorem smul_one_add_smul_mul_smul_one_add_smul (r a b c d : ℝ) (e : Euclidean
       (a * c - b * d * r) • (1 : EuclideanCliffordAlgebra n) + (a * d + b * c) • e := by
   simp only [add_mul, mul_add, smul_mul_smul_comm, one_mul, mul_one, hee, smul_smul]
   module
-
-@[deprecated (since := "2026-11-18")] alias polar_mul_aux := smul_one_add_smul_mul_smul_one_add_smul
 
 /-- **The product rule** `ρ^α e^{θω} ρ^β e^{φω} = ρ^{α+β} e^{(θ+φ)ω}`, `x ≠ 0`, by `ω² = −1`
 [DSS92, III.2.3, (2.2), p. 317]. -/

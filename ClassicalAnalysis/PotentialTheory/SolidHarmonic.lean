@@ -178,9 +178,6 @@ theorem hasTemperateGrowth_of_homogeneous_max_univ {V : Type u} [NormedAddCommGr
     gcongr
     linarith [norm_nonneg x]
 
-@[deprecated (since := "2026-11-18")] alias hasTemperateGrowth_of_homogeneous_aux :=
-  hasTemperateGrowth_of_homogeneous_max_univ
-
 /-- **A smooth homogeneous function has temperate growth**: its derivatives are homogeneous, hence
 of polynomial growth. -/
 theorem hasTemperateGrowth_of_homogeneous {p : ℕ} {f : V → F} (hf : ContDiff ℝ ∞ f)

@@ -32,6 +32,8 @@ noncomputable section
 
 open Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

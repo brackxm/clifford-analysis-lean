@@ -81,6 +81,8 @@ noncomputable section
 open Filter Set Topology MeasureTheory
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.Bra78
 
 local notation "ℍ" => Quaternion ℝ

@@ -77,8 +77,6 @@ theorem contDiffOn_eqOn_eigen_add {μ : ℝ} {f g : EuclideanPoint m → Euclide
     (differentiableAt_of_contDiffOn_ball hg1 hx), hf2 hx, hg2 hx]
   simp only [smul_add]
 
-@[deprecated (since := "2026-11-18")] alias eigen_add_aux := contDiffOn_eqOn_eigen_add
-
 /-- A right multiple of an eigenfunction is one, `C¹` where it is. -/
 theorem contDiffOn_eqOn_eigen_mul_const {μ : ℝ} {f : EuclideanPoint m → EuclideanCliffordAlgebra m}
     (hf1 : ContDiffOn ℝ 1 (fun x => 𝔈 m (f x)) {x | euclideanNormSq x < 1})
@@ -92,9 +90,6 @@ theorem contDiffOn_eqOn_eigen_mul_const {μ : ℝ} {f : EuclideanPoint m → Euc
     fun x hx => ?_⟩
   rw [smoothDirac_mul_const_apply (differentiableAt_of_contDiffOn_ball hf1 hx), hf2 hx,
     smul_mul_assoc]
-
-@[deprecated (since := "2026-11-18")] alias eigen_mul_const_aux :=
-  contDiffOn_eqOn_eigen_mul_const
 
 /-- A difference of eigenfunctions is one. -/
 theorem contDiffOn_eqOn_eigen_sub {μ : ℝ} {f g : EuclideanPoint m → EuclideanCliffordAlgebra m}
@@ -110,8 +105,6 @@ theorem contDiffOn_eqOn_eigen_sub {μ : ℝ} {f g : EuclideanPoint m → Euclide
   simp only [mul_neg_one, ← sub_eq_add_neg] at h3 h4
   exact ⟨h3, h4⟩
 
-@[deprecated (since := "2026-11-18")] alias eigen_sub_aux := contDiffOn_eqOn_eigen_sub
-
 theorem IsDiracEigenHardy.contDiffOn_eqOn_add {μ : ℝ}
     {f g : EuclideanPoint m → EuclideanCliffordAlgebra m}
     (hf : IsDiracEigenHardy μ f) (hg : IsDiracEigenHardy μ g) :
@@ -120,18 +113,12 @@ theorem IsDiracEigenHardy.contDiffOn_eqOn_add {μ : ℝ}
         {x | euclideanNormSq x < 1} :=
   contDiffOn_eqOn_eigen_add hf.1 hf.2.1 hg.1 hg.2.1
 
-@[deprecated (since := "2026-11-18")] alias IsDiracEigenHardy.add_aux :=
-  IsDiracEigenHardy.contDiffOn_eqOn_add
-
 theorem IsDiracEigenHardy.contDiffOn_eqOn_mul_const {μ : ℝ}
     {f : EuclideanPoint m → EuclideanCliffordAlgebra m}
     (hf : IsDiracEigenHardy μ f) (a : EuclideanCliffordAlgebra m) :
     ContDiffOn ℝ 1 (fun x => 𝔈 m (f x * a)) {x | euclideanNormSq x < 1} ∧
       EqOn (smoothDirac fun x => f x * a) (fun x => μ • (f x * a)) {x | euclideanNormSq x < 1} :=
   contDiffOn_eqOn_eigen_mul_const hf.1 hf.2.1 a
-
-@[deprecated (since := "2026-11-18")] alias IsDiracEigenHardy.mul_const_aux :=
-  IsDiracEigenHardy.contDiffOn_eqOn_mul_const
 
 /-- `|x a|₀ ≤ L |x|₀` for a fixed `a`. -/
 theorem exists_norm_ofCl_mul_le (a : EuclideanCliffordAlgebra m) :
@@ -807,12 +794,6 @@ theorem val_eq_zero (f : DiracEigenHardySpace n μ) {x : EuclideanPoint (n + 1)}
     (hx : ¬ euclideanNormSq x < 1) : f.val x = 0 :=
   (FunctionSubspace.val_mem f).2 x hx
 
-@[deprecated (since := "2026-11-18")] alias val_injective := FunctionSubspace.val_injective
-@[deprecated (since := "2026-11-18")] alias val_add := FunctionSubspace.val_add
-@[deprecated (since := "2026-11-18")] alias val_sub := FunctionSubspace.val_sub
-@[deprecated (since := "2026-11-18")] alias val_smul := FunctionSubspace.val_smul
-@[deprecated (since := "2026-11-18")] alias val_cliffordSmul := FunctionSubspace.val_cliffordSmul
-
 /-- The element of a function of `H²_λ` vanishing off the unit ball. -/
 def mk (f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)) (hf : IsDiracEigenHardy μ f)
     (h0 : ∀ x, ¬ euclideanNormSq x < 1 → f x = 0) : DiracEigenHardySpace n μ :=
@@ -977,8 +958,6 @@ theorem exists_norm_val_le (t : EuclideanPoint (n + 1)) (ht : euclideanNormSq t 
 def evalCLM (t : EuclideanPoint (n + 1)) (ht : euclideanNormSq t < 1) :
     DiracEigenHardySpace n μ →L[ℝ] CliffordSelf (n + 1) :=
   FunctionSubspace.evalCLM t (exists_norm_val_le t ht)
-
-@[deprecated (since := "2026-11-18")] alias evalConj := FunctionSubspace.evalConj
 
 theorem continuous_traceFunctional_evalConj (t : EuclideanPoint (n + 1))
     (ht : euclideanNormSq t < 1) : Continuous (traceFunctional ∅

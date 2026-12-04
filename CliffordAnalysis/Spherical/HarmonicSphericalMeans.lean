@@ -31,7 +31,6 @@ times `a_m` are `rᵉM_w[φ]` with `w = S_q` or `xⱼS_q` (`sphereIntegralRadial
 * `IsVectorMonogenicHomogeneous.dual_sum_solidMul_lineDerivOp_negLapPowDelta` — **[BDeS04cb,
   Lemma 4.1 (ii)–(iii)]**, `P_p(x)∂^{2l+1}δ` and `∂^{2l+1}δP_p(x)` read through every functional `ℓ`;
 * `principalValue_kernel_homogeneous` — the kernels `Ω(ω)/r^m` are homogeneous of degree `−m`;
-* `tendsto_principalValue_uStar` — `U*_{−m} = Pv ω/r^m`, coordinatewise, on test functions;
 * the witnesses of two errata: `not_forall_solidMul_lineDerivOp_negLapPowDelta_printed`
   ([BDeS04cb, Lemma 4.2 (ii)] with `∂^{2l−2p}δ` for `∂^{2l−2p−1}δ`) and
   `not_forall_hilbertDirac_even_printed` ([BDeS04c, §3], `U*_{−m−2k−1}` for `U*_{−m−2k}`).
@@ -472,26 +471,6 @@ theorem IsVectorMonogenicHomogeneous.dual_sum_solidMul_lineDerivOp_negLapPowDelt
     rw [Finset.sum_comm] at h
     rw [← h]
     exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => mul_comm _ _
-
-/-! ## `U*_{−m} = Pv ω/r^m` on test functions -/
-
-/-- **`U*_{−m}` is the principal value `Pv ω/r^m`** in each coordinate:
-`⟨U*_{−m}, φ⟩ⱼ = lim_{ε→0⁺} ∫_{|x|>ε} (xⱼ/|x|) φ(x)/|x|^m dx` (for `m = 1`, `Pv 1/x`). -/
-theorem tendsto_principalValue_uStar (hm : 0 < m) {φ : EuclideanPoint m → ℝ}
-    (hφ : ContDiff ℝ ∞ φ) (hcs : HasCompactSupport φ) (j : Fin m) :
-    Tendsto (fun ε : ℝ => ((∫ y in {y : EuclideanPoint m | ε < euclideanNorm y},
-        y j / euclideanNorm y * (euclideanNorm y ^ (-(m : ℝ)) * φ y) : ℝ) : ℂ)) (𝓝[>] 0)
-      (𝓝 (uStar (EuclideanSpace ℝ (Fin m)) (EuclideanSpace.single j 1) (-(m : ℂ))
-        (testSchwartz hφ hcs))) := by
-  have h := uStar_testSchwartz_eq_radialFinitePartCoord hm hφ hcs j (s := -(m : ℝ))
-    (fun l h => by linarith [(Nat.cast_nonneg l : (0 : ℝ) ≤ l)])
-  rw [show ((-(m : ℝ) : ℝ) : ℂ) = -(m : ℂ) by push_cast; ring,
-    show (-(m : ℂ)) + 1 = (((1 : ℝ) - m : ℝ) : ℂ) by push_cast; ring, radialNormalizer_ofReal,
-    finrank_euclideanSpace_fin, show ((1 : ℝ) - m + m) / 2 = 1 / 2 by ring,
-    Real.Gamma_one_half_eq, ← Real.sqrt_eq_rpow, div_self (Real.sqrt_pos.2 Real.pi_pos).ne',
-    Complex.ofReal_one, one_mul] at h
-  rw [h]
-  exact (Complex.continuous_ofReal.tendsto _).comp (tendsto_setIntegral_coord_div_rpow_neg hm hφ hcs j)
 
 /-! ## The errata -/
 

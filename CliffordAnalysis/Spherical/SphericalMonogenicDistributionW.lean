@@ -30,7 +30,7 @@ constants `bₖ` satisfying `∑ᵢ eᵢbₖeᵢ = c bₖ`, which [BDKD05] uses 
   `∂_r^{2l}Σ²_p[φ](0) = (2l)!/((2K)! C(K)) Δ^K(xP_pxφ)(0)`, `K = k + l + 1`, `k = ⌊p/2⌋`;
 * `mul_sandwichMean_rightDirac`, `mul_sandwichMean_leftDirac` — **[BDS03, Proposition 4.2]**:
   `rΣ¹_p[∂φ] = rΣ³_p[φ∂] = (r∂_r + m + p_e)Σ²_p[φ] − (m − 2)Σ⁰_p[φ]`, from the flux identity of
-  `Spherical/WeightedSphereMean.lean` and `(xP_p)∂ = ∂(P_px) = (m − 2)P_p`;
+  `ClassicalAnalysis/RadialDistribution/WeightedSphereMean.lean` and `(xP_p)∂ = ∂(P_px) = (m − 2)P_p`;
 * `rightDirac_cliffordSphericalU`, `leftDirac_cliffordSphericalV` — **`U_{λ,p}∂ = ∂V_{λ,p} =
   (λ − 1)W_{λ−1,p} + (m − 2)T_{λ−1,p}`** for every real `λ`, plus the pole term of the derivative
   rule of `Fp r₊^ν` at `ν = λ + m − 1 + p_e`; `dirac_cliffordSphericalUV_W_of_ne`,

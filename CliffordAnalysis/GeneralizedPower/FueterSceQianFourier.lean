@@ -36,7 +36,8 @@ abstract inner product space, applied to the coordinates of the slice powers `(x
 
 The source's factor `(−1)^{(1−n)/2} sgn(−x₀)^{n−1}` is left out, as in the library's other Theorem 4.4
 statements. For `k > n` the function `x^{−k}` is not locally integrable, and the distributions are the
-derivatives above; that they are the finite-part regularizations of [BDKS05, §5] is not proved here.
+derivatives above; for `n` even, `[x^{−k}]_S` is the finite-part regularization of [BDKS05, §5]
+(`GeneralizedPower/FueterSceQianFinitePart.lean`).
 
 See the reference key in `references.md`.
 -/
@@ -234,8 +235,6 @@ theorem ckInnerEquiv_apply (p : CKInner n) :
 theorem ckNormSq_ckInnerEquiv (p : CKInner n) : ckNormSq (ckInnerEquiv n p) = ‖p‖ ^ 2 := by
   rw [WithLp.prod_norm_sq_eq_of_L2, EuclideanSpace.norm_sq_eq, ckInnerEquiv_apply, ckNormSq]
   simp [euclideanNormSq, Real.norm_eq_abs, sq_abs]
-
-@[deprecated (since := "2026-11-18")] alias ckSqNorm_ckInnerEquiv := ckNormSq_ckInnerEquiv
 
 /-- The vector `m_S` with `⟨p, m_S⟩` the `S`-th coordinate of `x̄`: `e₀` for `S = ∅`, `−eᵢ` for
 `S = {i}`, `0` otherwise. -/

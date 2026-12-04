@@ -90,6 +90,8 @@ read.
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.BDeSSqh
 
 open Real MeasureTheory

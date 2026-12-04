@@ -63,6 +63,8 @@ open Filter Topology
 
 open scoped BigOperators
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -77,8 +79,6 @@ def ckSpatialPartialWord (F : ℝ × EuclideanPoint n → EuclideanCliffordAlgeb
     (a : ℝ × EuclideanPoint n) {k : ℕ} (l : Fin k → Fin n) : EuclideanCliffordAlgebra n :=
   (euclideanCliffordCoordinateEquiv n).symm
     (iteratedFDeriv ℝ k (ckCoordinates F) a fun j => ckSpatialDirection (l j))
-
-@[deprecated (since := "2026-11-18")] alias ckSpatialIteratedDeriv := ckSpatialPartialWord
 
 /-- A `k`-linear map on `ℝ × ℝⁿ` evaluated on the spatial vector `(0, x)` in every slot is the
 sum over all index sequences of `x_{l₁} ⋯ x_{l_k}` times its values on the directions
@@ -130,9 +130,6 @@ theorem ckTaylorTerm_eq_sum_ckSpatialPartialWord (hn : 1 ≤ n)
   rw [ckFueterSymmetrized_eq_ckFueterMonomial, ← ckFueterMonomial_eq_ckRightMul, ckFueterMonomial,
     prod_X_eq_monomial_ckWordExponent]
 
-@[deprecated (since := "2026-11-18")]
-alias ckTaylorTerm_eq_sum_ckSpatialIteratedDeriv := ckTaylorTerm_eq_sum_ckSpatialPartialWord
-
 /-- **A homogeneous monogenic function in its spatial derivatives at the origin**, `n ≥ 1`
 [BDS82, 11.2.5, Proposition, pp. 69–70]: if `P` is monogenic on `ℝ^{n+1}` and homogeneous of
 degree `k`, then `P = (1/k!) ∑_{l ∈ {1,…,n}^k} V_{l₁…l_k} ∂_{x_{l₁}} ⋯ ∂_{x_{l_k}} P(0)`, with
@@ -178,9 +175,6 @@ theorem eq_smul_ckRealize_sum_ckSpatialPartialWord (hn : 1 ≤ n)
   rw [Pi.smul_apply, map_smul, Pi.smul_apply, smul_eq_mul]
   exact hk.symm
 
-@[deprecated (since := "2026-11-18")]
-alias eq_smul_ckRealize_sum_ckSpatialIteratedDeriv := eq_smul_ckRealize_sum_ckSpatialPartialWord
-
 /-- A Taylor term whose spatial derivatives of its order all vanish is zero, `n ≥ 1`. -/
 theorem ckTaylorTerm_eq_zero_of_ckSpatialPartialWord (hn : 1 ≤ n)
     {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {Ω : Set (ℝ × EuclideanPoint n)}
@@ -189,9 +183,6 @@ theorem ckTaylorTerm_eq_zero_of_ckSpatialPartialWord (hn : 1 ≤ n)
     ckTaylorTerm F a k = 0 := by
   rw [ckTaylorTerm_eq_sum_ckSpatialPartialWord hn hΩ hF ha k]
   simp [h, ckRightMul_zero_left]
-
-@[deprecated (since := "2026-11-18")]
-alias ckTaylorTerm_eq_zero_of_ckSpatialIteratedDeriv := ckTaylorTerm_eq_zero_of_ckSpatialPartialWord
 
 /-- A monogenic function all of whose spatial derivatives vanish at a point vanishes near it,
 `n ≥ 1`. -/
@@ -212,9 +203,6 @@ theorem eventuallyEq_zero_of_ckSpatialPartialWord (hn : 1 ≤ n)
   rw [add_sub_cancel] at hp
   exact (euclideanCliffordCoordinateEquiv n).injective (by simpa [ckCoordinates] using hp)
 
-@[deprecated (since := "2026-11-18")]
-alias eventuallyEq_zero_of_ckSpatialIteratedDeriv := eventuallyEq_zero_of_ckSpatialPartialWord
-
 /-- **A monogenic function on a connected open set all of whose spatial derivatives vanish at
 one point vanishes identically**, `n ≥ 1` [BDS82, 11.3.9, (ii) ⇒ (i), pp. 76–77]. -/
 theorem eqOn_zero_of_ckSpatialPartialWord (hn : 1 ≤ n)
@@ -225,9 +213,6 @@ theorem eqOn_zero_of_ckSpatialPartialWord (hn : 1 ≤ n)
     Set.EqOn F (fun _ => 0) Ω :=
   eqOn_of_smoothCKMonogenicOnNhd_of_eventuallyEq hn hΩ hΩc hF smoothCKMonogenicOnNhd_zero ha
     (eventuallyEq_zero_of_ckSpatialPartialWord hn hΩ hF ha h)
-
-@[deprecated (since := "2026-11-18")]
-alias eqOn_zero_of_ckSpatialIteratedDeriv := eqOn_zero_of_ckSpatialPartialWord
 
 /-- **The identity theorem through spatial derivatives** [BDS82, 11.3.9, Theorem, pp. 76–77],
 `n ≥ 1`: a monogenic function on a connected open set vanishes identically if and only if, at
@@ -246,8 +231,5 @@ theorem eqOn_zero_iff_exists_ckSpatialPartialWord (hn : 1 ≤ n)
     filter_upwards [hΩ.mem_nhds ha] with p hp
     simp [ckCoordinates, hz hp]
   simp [ckSpatialPartialWord, (hev.iteratedFDeriv ℝ k).eq_of_nhds]
-
-@[deprecated (since := "2026-11-18")]
-alias eqOn_zero_iff_exists_ckSpatialIteratedDeriv := eqOn_zero_iff_exists_ckSpatialPartialWord
 
 end CliffordAnalysis

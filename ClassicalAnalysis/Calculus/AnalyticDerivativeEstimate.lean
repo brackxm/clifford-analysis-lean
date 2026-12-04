@@ -26,7 +26,7 @@ derivatives obey the Cauchy estimates `‖Dⁿf(x)‖ ≤ n! C Aⁿ`
   elements numbering at most `2^{k+l}`; and `Dᵏf(x₀ + z)` is the symmetrization of the `k`-th term
   (`exists_norm_iteratedFDeriv_le_of_analyticAt`). Finitely many such balls cover a compact set.
 
-Clifford-free; used for [Bra76a, Definition 8.1] (`FunctionTheory/Quaternion/QuaternionAnalytic.lean`).
+Clifford-free; used for [Bra76a, Definition 8.1] (`ClassicalAnalysis/Calculus/QuaternionAnalytic.lean`).
 
 See the reference key in `references.md`.
 -/

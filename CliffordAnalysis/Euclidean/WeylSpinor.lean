@@ -8,7 +8,6 @@ module
 public import CliffordAnalysis.Euclidean.ComplexClifford
 public import CliffordAnalysis.Euclidean.Grade
 public import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
-public import Mathlib.LinearAlgebra.UnitaryGroup
 
 /-!
 # Dirac and Weyl spinors
@@ -46,6 +45,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 open CliffordAlgebra Matrix TensorProduct
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

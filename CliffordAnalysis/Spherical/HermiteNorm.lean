@@ -63,6 +63,8 @@ noncomputable section
 open scoped BigOperators
 open MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -302,5 +304,30 @@ theorem hermiteInner_cliffordHermite_one_self (hn : 0 < n) (s : ℕ) :
     (polynomialDirac_ofClifford 1) hn s
   rw [h, CliffordPolynomial.ofClifford, hermiteInner_one_one, smul_smul]
   norm_num
+
+/-! ## The printed norm of the source -/
+
+/-- **[DSS92, III.1.2.3, proof of Theorem 6, p. 307], as printed, fails**: the printed
+`⟨P_k, P_k⟩ = ∫₀^∞ r^{n−1+2k} e^{−r²/2} A_n dr`, `A_n = σ(S^{n−1})`, takes `∫_{S^{n−1}} P̄_k P_k dσ`
+to be `A_n`.  For `0 < n` with `A_n ≠ 1` it fails for every `P_k` normalized by
+`∫ P̄_k P_k dσ = 1` (`hermiteInner_self_eq_smul_sphereInner`), here a constant `P_0`. -/
+theorem not_forall_hermiteInner_self_eq_printed (hn : 0 < n)
+    (hA : (sphereMeasure n).real Set.univ ≠ 1) :
+    ¬ ∀ (k : ℕ) (P : CliffordPolynomial n), P ∈ homogeneousMonogenicSubmodule n k →
+      sphereInner (sphereRestrict n P) (sphereRestrict n P) = 1 →
+        hermiteInner P P = (∫ r in Set.Ioi (0 : ℝ),
+          r ^ (n - 1 + 2 * k) * Real.exp (-r ^ 2 / 2) * (sphereMeasure n).real Set.univ) • 1 := by
+  intro H
+  obtain ⟨P, hP, h1⟩ := exists_mem_homogeneousMonogenicSubmodule_zero_sphereInner_self_eq_one hn
+  have h := H 0 P hP h1
+  rw [hermiteInner_self_eq_smul_sphereInner hn ((mem_homogeneousMonogenicSubmodule P).1 hP).1, h1,
+    integral_mul_const, integral_Ioi_pow_mul_exp_neg_sq_div_two] at h
+  have h' := smul_left_injective ℝ (one_ne_zero (α := EuclideanCliffordAlgebra n)) h
+  have hcast : ((n - 1 + 2 * 0 : ℕ) : ℝ) + 1 = ((n + 2 * 0 : ℕ) : ℝ) := by
+    rw [mul_zero, add_zero, add_zero, Nat.cast_sub hn]; push_cast; ring
+  simp only [hcast] at h'
+  have hpos := gaussianRadialFactor_pos (m := n + 2 * 0) (by omega)
+  rw [gaussianRadialFactor] at h' hpos
+  exact hA (mul_left_cancel₀ hpos.ne' (by rw [mul_one]; exact h'.symm))
 
 end CliffordAnalysis

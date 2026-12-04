@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicNewtonianPotentialHolder
-public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicWeakRegularity
+public import CliffordAnalysis.FunctionTheory.Polymonogenic.PolymonogenicNonExtendable
 
 /-!
 # [BP82]: The Newtonian potential for a generalized Cauchy–Riemann operator in Euclidean space
@@ -21,7 +21,9 @@ bound below is up to a constant; `D = ∑_{i=0}^m eᵢ ∂/∂xᵢ`, `e₀ = 1`,
 (`ckPointDirac`) and on the right (`ckPointRightDirac`);
 `E_k(x) = (1/ω_{m+1}) (1/(k−1)!) x̄ x₀^{k−1}/|x|^{m+1}` (`ckPolyFundamentalSolution n (k − 1)`); the
 Newtonian potential `Φ_S = E_k ∗ ρδ_S` (`ckNewtonianPotential`); a weak solution of `Dᵏu = f`
-in `Ω` (`IsCKWeakSolution`).
+in `Ω` (`IsCKWeakSolution`); a left `A`-distribution `U ∈ 𝓓'(Ω; A)` in coordinates, `D` acting on
+it (`ckDiracOn`), `⟨U, φ⟩` for `φ = ∑_A φ_A e_A ∈ 𝓓(Ω; A)` (`ckLeftForm`), and a distributional
+solution of `Dᵏu = f` (`IsCKDistributionalSolution`).
 
 Where the formal statement departs from the paper:
 
@@ -41,15 +43,47 @@ Where the formal statement departs from the paper:
 * in Property 1 `M_{(r)}^{(k)}(co S; A)` is read as `C^∞` with `D^{k+1}Φ_S = 0` off `supp ρ`;
 * Property 2 (i) is stated without `k < m + 1` and `p < (m + 1)/k`, which only make the range of
   `r₀` bounded: the proof does not use them;
-* Property 2 (iii), Property 4, Theorem 3.8 and 5.2 are stated for `m ≥ 1` (`1 ≤ n`), which the
-  proofs use: a line through the singularity of `E_k` is then a null set, and `E_k` is reproduced by
-  a radial kernel; Theorem 3.8 is stated without `Ω` connected, which the proof does not use, and with its
-  conclusions "`u` agrees a.e. with a function of class `C_r`";
+* Property 2 (iii), Property 4, Theorems 3.6 and 3.8, Corollary 3.7 and 5.2 are stated for
+  `m ≥ 1` (`1 ≤ n`), which the proofs use: a line through the singularity of `E_k` is then a null
+  set, and `E_k` is reproduced by a radial kernel; Theorems 3.6 and 3.8 and Corollary 3.7 are stated
+  without `Ω` connected, which the proofs do not use; Theorem 3.8 with its conclusions "`u` agrees
+  a.e. with a function of class `C_r`", Corollary 3.7 as "`U` is a function of class `C_r`";
+* in Definition 3.2 (i), Theorem 3.6 and Corollary 3.7 the test functions of `𝓓_(1)(Ω; A)` are the
+  families `φ = ∑_A φ_A e_A` of real test functions, `∫ φ(x) u(x) dx` is taken in coordinates, and
+  `⟨U, φ(−D)ᵏ⟩` is `(−1)ᵏ⟨U, φDᵏ⟩`; in Theorem 3.6 `Ω_ε = {x ∈ Ω : d(x, ∁Ω) > ε}` is the set of the
+  points with a ball of radius greater than `ε` in `Ω` (`shrinkOpens`, all of `ℝ^{m+1}` when
+  `Ω = ℝ^{m+1}`), the mollifier `α_ε` of 3.2 is a smooth bump equal to `1` on `|x| ≤ ε/2` and `0` on
+  `|x| ≥ ε` (`ckCutoff`, `ε' = ε/2`), `((1 − α_ε)E_k(y − x))D_y^k` is `H(y − x)`,
+  `H = ((1 − α_ε)E_k)Dᵏ` (`ckCutoffDirac`, `ckKernelTest`), and the representation of `u` in `Ω_ε`
+  holds almost everywhere, `u` being a class of `L₁^{loc}(Ω; A)`;
 * in Property 4 `ρ ∈ Lip_α(S; A)` is `|ρ(x) − ρ(y)| ≤ C|x − y|^α` on `S`, `0 < α ≤ 1`, and a
   strong `C_k`-solution in `S̊` is `Φ_S` of class `C_k` there with `DᵏΦ_S = ρ`;
-* not stated, because the library has no left `A`-distributions on an open `Ω`: Definition 3.2 (i), Theorem 3.6,
-  Corollary 3.7 (whose regularity Theorem 3.8 repeats for weak solutions) and 5.3–5.4; nor the
-  `(j+1)`-fold layer potentials of 4.2, of which the paper proves nothing.
+* in Theorems 3.6 and 3.8 `∂^β`, `|β| = i`, is the `i`-th Fréchet derivative in the directions
+  `β : Fin i → ℝ^{m+1}` (the multi-index `(β₀, …, β_m)` being the directions `eⱼ` repeated `βⱼ`
+  times), and `∂^βu ∈ L_{q_β}^{loc}(Ω; A)` is a function `v` with `∫ ∂^βφ u = (−1)^{|β|} ∫ φ v` for
+  the real test functions `φ` on `Ω`, in coordinates, `|v|^q ∈ L₁^{loc}(Ω)`; `q₀ = +∞` and
+  `q_β = +∞` (`k ≥ m + 1`, `k − |β| ≥ m + 1`) are read as every finite `q ≥ 1`; the derivative
+  `∂^β_y((1 − α_ε)E_k(y − x))D_y^k` is `∂^βH(y − x)` (`ckKernelDerivTest`, `ckCutoffDiracDeriv`),
+  and the formulae hold a.e. in `Ω_ε`; Theorem 3.8's representation formulae are stated for `Ω`
+  open, and need not `m ≥ 1`;
+* in 5.3–5.4 "`f` of slow growth in `Ω`" is "`f` extends to an `A`-distribution on `ℝ^{m+1}`"
+  (`IsCKExtendable`); 5.3's first sentence, "in general, this function cannot be extended", is
+  stated by an example, `exp(1/(R − ‖x − c‖))` on a ball for the sup norm; in 5.4 `Ω` is bounded,
+  as in 5.1, and the cut-off of `f` is the indicator of `Ω_ε`: as printed it is "the same mollifier
+  `α_ε` as in 3.2", supported in `|x| < ε`, and then `E_k ∗ α_εf` need not solve `Dᵏu = f` in
+  `Ω_ε` (`section_5_4_printed`);
+* in 5.3's characterization `Ω` is bounded, as in 5.1, and `f` is any function, the equivalences
+  not using `f ∈ L₁^{loc}(Ω; A)`; "a differential operator `∂^β`" is the derivative in directions
+  `β : Fin i → ℝ^{m+1}`, and "`f = ∂^βh` in `Ω`" is meant in distributional sense,
+  `∫ φf = (−1)^{|β|} ∫ ∂^βφ h` for the test functions supported in `Ω`; "a distribution `T` of slow
+  growth in `Ω`: `T ∈ S*(Ω; A) = 𝓓*(Ω̄; A)`" is an `A`-distribution on `ℝ^{m+1}` supported in `Ω̄`;
+  the `h` found from an extension is continuous on all of `ℝ^{m+1}` and `∂^β = ∂^{(k,…,k)}`, by
+  [Sch66, III §6, Théorème XXI];
+* in 5.3's last paragraph `T̃_f` is taken in `𝓓*(Ω̄; A)`, as the sentence before it introduces
+  `T`, for `E_k ∗ T̃_f` to be defined (`ckConvLeft` of a distribution with compact support);
+  "`Dᵏ(E_k ∗ T̃_f) = f` in `𝓓(Ω; A)`" is said of the restriction of `E_k ∗ T̃_f` to `Ω`
+  (`ckRestrict`), and the conclusion from Theorem 3.6 is stated for `m ≥ 1`, as there;
+* not stated: the `(j+1)`-fold layer potentials of 4.2, of which the paper proves nothing.
 
 Each declaration's docstring gives the page. This file is [BP82]'s reference key: `references.md`
 points here and records how the paper was read.
@@ -59,12 +93,15 @@ points here and records how the paper was read.
 
 noncomputable section
 
-open MeasureTheory Set Filter Topology
-open scoped ContDiff ENNReal
+open MeasureTheory Set Filter Topology TopologicalSpace
+open scoped ContDiff ENNReal Distributions
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis.BP82
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv
+local notation "𝔢" => euclideanCliffordBasis
 
 variable {n : ℕ}
 
@@ -151,6 +188,98 @@ theorem section_2_2_derivatives (k i : ℕ) (hi : i ≤ k) :
     fun _ _ hq hqk =>
       locallyIntegrable_norm_iteratedFDeriv_ckPolyFundamentalSolution_rpow_of_mul_lt hi (zero_le_one.trans hq) hqk⟩
 
+/-! ## §3, Definition 3.2 (i), Theorem 3.6 and Corollary 3.7 -/
+
+/-- **[BP82, Definition 3.2 (i)], p. 226**: the left `A`-distribution `U ∈ 𝓓'(Ω; A)` is a
+distributional solution of `Dᵏu = f` iff `⟨DᵏU, φ⟩ = ∫ φ(x) f(x) dx` for every test function
+`φ = ∑_A φ_A e_A ∈ 𝓓(Ω; A)`. -/
+theorem definition_3_2_i (k : ℕ) {Ω : Opens (EuclideanPoint (n + 1))}
+    (U : 𝓓'(Ω, EuclideanCliffordCoordinates n)) {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
+    (hf : LocallyIntegrableOn (fun x => 𝔈 n (f x)) Ω) :
+    IsCKDistributionalSolution k Ω U f ↔ ∀ φ : Finset (Fin n) → 𝓓(Ω, ℝ),
+      ckLeftForm ((ckDiracOn Ω)^[k + 1] U) (CliffordFamily.mk φ) =
+        (𝔈 n).symm (∫ x, 𝔈 n ((∑ A, φ A x • 𝔢 n A) * f x)) :=
+  isCKDistributionalSolution_iff k U hf
+
+/-- **[BP82, Definition 3.2 (i)], p. 226**: `⟨DᵏU, φ⟩ = ⟨U, φ(−D)ᵏ⟩`. -/
+theorem definition_3_2_i_adjoint (k : ℕ) {Ω : Opens (EuclideanPoint (n + 1))}
+    (U : 𝓓'(Ω, EuclideanCliffordCoordinates n)) (φ : Finset (Fin n) → 𝓓(Ω, ℝ)) :
+    ckLeftForm ((ckDiracOn Ω)^[k + 1] U) (CliffordFamily.mk φ) =
+      (-1 : ℝ) ^ (k + 1) • ckLeftForm U (CliffordFamily.mk ((ckRightDiracFamily Ω)^[k + 1] φ)) :=
+  ckLeftForm_ckDiracOn_iterate (k + 1) U φ
+
+/-- **[BP82, Theorem 3.6], p. 228**: a distributional solution `U` of `Dᵏu = f` in `Ω`,
+`f ∈ L₁^{loc}(Ω; A)`, is a function `u ∈ L_{q₀}^{loc}(Ω; A)`: `⟨U, φ⟩ = ∫ φ(x) u(x) dx` for all
+`φ ∈ 𝓓(Ω; A)`, and in `Ω_ε`, for every `ε > 0`,
+`u(y) = ⟨U_x, ((1 − α_ε)E_k(y − x))D_y^k⟩ + α_εE_k ∗ f(y)`. -/
+theorem theorem_3_6 (hn : 1 ≤ n) (k : ℕ) {Ω : Opens (EuclideanPoint (n + 1))}
+    {U : 𝓓'(Ω, EuclideanCliffordCoordinates n)} {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
+    (hf : LocallyIntegrableOn (fun x => 𝔈 n (f x)) Ω) (hU : IsCKDistributionalSolution k Ω U f) :
+    ∃ u : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n,
+      LocallyIntegrableOn (fun x => 𝔈 n (u x)) Ω ∧
+      (∀ q : ℝ, 1 ≤ q → q * (n - k) < n + 1 → LocallyIntegrableOn (fun x => ‖𝔈 n (u x)‖ ^ q) Ω) ∧
+      (∀ φ : Finset (Fin n) → 𝓓(Ω, ℝ), ckLeftForm U (CliffordFamily.mk φ) =
+        (𝔈 n).symm (∫ x, 𝔈 n ((∑ A, φ A x • 𝔢 n A) * u x))) ∧
+      ∀ (ε : ℝ) (hε : 0 < ε), ∀ᵐ y ∂volume.restrict (shrinkOpens Ω ε),
+        u y = ckLeftForm U (CliffordFamily.mk fun C => ckKernelTest Ω k hε C y) +
+          (𝔈 n).symm (∫ x, 𝔈 n (ckCutoffKernel k hε (y - x) * f x)) := by
+  obtain ⟨u, hloc, hq, hUu, hae, -⟩ := exists_ckDistSolution hn k U hf hU
+  exact ⟨u, hloc, hq, fun φ => by rw [hUu, ckLeftForm_ckOfFunOn_eq_integral hloc], hae⟩
+
+/-- **[BP82, Corollary 3.7 (i)], p. 229**: if `f ∈ L_∞^{loc}(Ω; A)` then `u ∈ C_{k−1}(Ω; A)`. -/
+theorem corollary_3_7_i (hn : 1 ≤ n) (k : ℕ) {Ω : Opens (EuclideanPoint (n + 1))}
+    {U : 𝓓'(Ω, EuclideanCliffordCoordinates n)} {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
+    (hf : LocallyIntegrableOn (fun x => 𝔈 n (f x)) Ω)
+    (hfb : ∀ K ⊆ (Ω : Set (EuclideanPoint (n + 1))), IsCompact K →
+      ∃ C : ℝ, ∀ᵐ x ∂volume.restrict K, ‖𝔈 n (f x)‖ ≤ C)
+    (hU : IsCKDistributionalSolution k Ω U f) :
+    ∃ u : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n,
+      ContDiffOn ℝ k (fun x => 𝔈 n (u x)) Ω ∧ ∀ φ : Finset (Fin n) → 𝓓(Ω, ℝ),
+        ckLeftForm U (CliffordFamily.mk φ) = (𝔈 n).symm (∫ x, 𝔈 n ((∑ A, φ A x • 𝔢 n A) * u x)) :=
+  exists_contDiffOn_of_isCKDistributionalSolution hn k hf hU fun _ hu hw =>
+    exists_contDiffOn_ae_eq_of_isCKWeakSolution_bounded hn k Ω.isOpen hu hf hfb hw
+
+/-- **[BP82, Corollary 3.7 (ii)], p. 229**: if `f ∈ C_r(Ω; A)` then `u ∈ C_{r+k−1}(Ω; A)`. -/
+theorem corollary_3_7_ii (hn : 1 ≤ n) (k r : ℕ) {Ω : Opens (EuclideanPoint (n + 1))}
+    {U : 𝓓'(Ω, EuclideanCliffordCoordinates n)} {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
+    (hf : ContDiffOn ℝ r (fun x => 𝔈 n (f x)) Ω) (hU : IsCKDistributionalSolution k Ω U f) :
+    ∃ u : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n,
+      ContDiffOn ℝ (r + k : ℕ) (fun x => 𝔈 n (u x)) Ω ∧ ∀ φ : Finset (Fin n) → 𝓓(Ω, ℝ),
+        ckLeftForm U (CliffordFamily.mk φ) = (𝔈 n).symm (∫ x, 𝔈 n ((∑ A, φ A x • 𝔢 n A) * u x)) :=
+  exists_contDiffOn_of_isCKDistributionalSolution hn k (hf.continuousOn.locallyIntegrableOn Ω.isOpen.measurableSet) hU
+    fun _ hu hw => exists_contDiffOn_ae_eq_of_isCKWeakSolution_of_contDiffOn hn k r Ω.isOpen hu hf hw
+
+/-- **[BP82, Corollary 3.7 (iii)], p. 229**: if `f ∈ C_∞(Ω; A)` then `u ∈ C_∞(Ω; A)`. -/
+theorem corollary_3_7_iii (hn : 1 ≤ n) (k : ℕ) {Ω : Opens (EuclideanPoint (n + 1))}
+    {U : 𝓓'(Ω, EuclideanCliffordCoordinates n)} {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
+    (hf : ContDiffOn ℝ ∞ (fun x => 𝔈 n (f x)) Ω) (hU : IsCKDistributionalSolution k Ω U f) :
+    ∃ u : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n,
+      ContDiffOn ℝ ∞ (fun x => 𝔈 n (u x)) Ω ∧ ∀ φ : Finset (Fin n) → 𝓓(Ω, ℝ),
+        ckLeftForm U (CliffordFamily.mk φ) = (𝔈 n).symm (∫ x, 𝔈 n ((∑ A, φ A x • 𝔢 n A) * u x)) :=
+  exists_contDiffOn_of_isCKDistributionalSolution hn k (hf.continuousOn.locallyIntegrableOn Ω.isOpen.measurableSet) hU
+    fun _ hu hw => exists_contDiffOn_ae_eq_of_isCKWeakSolution_of_contDiffOn_infty hn k Ω.isOpen hu hf hw
+
+/-- **[BP82, Theorem 3.6], p. 228**, the derivatives: `u` has `∂^βu ∈ L_{q_β}^{loc}(Ω; A)`,
+`|β| ≤ k − 1`, `1 ≤ q_β < (m+1)/(m+1−k+|β|)` if `k − |β| < m + 1`, and in `Ω_ε`, for every
+`ε > 0`, `∂^βu(y) = ⟨U_x, ∂^β_y((1 − α_ε)E_k(y − x))D_y^k⟩ + ∂^β(α_εE_k) ∗ f(y)`. -/
+theorem theorem_3_6_derivatives (k : ℕ) {Ω : Opens (EuclideanPoint (n + 1))}
+    {U : 𝓓'(Ω, EuclideanCliffordCoordinates n)} {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
+    (hf : LocallyIntegrableOn (fun x => 𝔈 n (f x)) Ω) (hU : IsCKDistributionalSolution k Ω U f) :
+    ∃ u : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n,
+      LocallyIntegrableOn (fun x => 𝔈 n (u x)) Ω ∧
+      (∀ φ : Finset (Fin n) → 𝓓(Ω, ℝ), ckLeftForm U (CliffordFamily.mk φ) =
+        (𝔈 n).symm (∫ x, 𝔈 n ((∑ A, φ A x • 𝔢 n A) * u x))) ∧
+      ∀ i ≤ k, ∀ β : Fin i → EuclideanPoint (n + 1),
+        ∃ v : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n,
+          (∀ q : ℝ, 1 ≤ q → q * (n - (k - i : ℕ)) < n + 1 →
+            LocallyIntegrableOn (fun x => ‖𝔈 n (v x)‖ ^ q) Ω) ∧
+          (∀ φ : 𝓓(Ω, ℝ), ∫ x, iteratedFDeriv ℝ i φ x β • 𝔈 n (u x) =
+            (-1 : ℝ) ^ i • ∫ x, φ x • 𝔈 n (v x)) ∧
+          ∀ (ε : ℝ) (hε : 0 < ε), ∀ᵐ y ∂volume.restrict (shrinkOpens Ω ε),
+            v y = ckLeftForm U (CliffordFamily.mk fun C => ckKernelDerivTest Ω k hε β C y) +
+              (𝔈 n).symm (∫ x, 𝔈 n (ckCutoffKernelDeriv k hε β (y - x) * f x)) :=
+  exists_ckDistSolution_deriv_formula k U hf hU
+
 /-! ## §3, Theorem 3.8 -/
 
 
@@ -192,6 +321,38 @@ theorem theorem_3_8_iii (hn : 1 ≤ n) (k : ℕ) {Ω : Set (EuclideanPoint (n + 
     ∃ v : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n,
       ContDiffOn ℝ ∞ (fun x => 𝔈 n (v x)) Ω ∧ u =ᵐ[volume.restrict Ω] v :=
   exists_contDiffOn_ae_eq_of_isCKWeakSolution_of_contDiffOn_infty hn k hΩ hu hf hw
+
+/-- **[BP82, Theorem 3.8], p. 230**, the representation formula: a weak solution
+`u ∈ L₁^{loc}(Ω; A)` of `Dᵏu = f` is given in `Ω_ε`, for every `ε > 0`, by
+`u(y) = ∫ ((1 − α_ε)E_k(y − x))D_y^k · u(x) dx + α_εE_k ∗ f(y)`. -/
+theorem theorem_3_8_representation (k : ℕ) {Ω : Opens (EuclideanPoint (n + 1))}
+    {u f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
+    (hu : LocallyIntegrableOn (fun x => 𝔈 n (u x)) Ω)
+    (hf : LocallyIntegrableOn (fun x => 𝔈 n (f x)) Ω) (hw : IsCKWeakSolution k Ω u f)
+    (ε : ℝ) (hε : 0 < ε) :
+    ∀ᵐ y ∂volume.restrict (shrinkOpens Ω ε),
+      u y = (𝔈 n).symm (∫ x, 𝔈 n (ckCutoffDirac k hε (y - x) * u x)) +
+        (𝔈 n).symm (∫ x, 𝔈 n (ckCutoffKernel k hε (y - x) * f x)) :=
+  (isCKWeakSolution_representation k hu hf hw).1 ε hε
+
+/-- **[BP82, Theorem 3.8], p. 230**, the derivatives: `∂^βu ∈ L_{q_β}^{loc}(Ω; A)`,
+`|β| ≤ k − 1`, "while analogous formulae hold for the derivatives of `u` in `Ω_ε`":
+`∂^βu(y) = ∫ ∂^β_y((1 − α_ε)E_k(y − x))D_y^k · u(x) dx + ∂^β(α_εE_k) ∗ f(y)`. -/
+theorem theorem_3_8_derivatives (k : ℕ) {Ω : Opens (EuclideanPoint (n + 1))}
+    {u f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
+    (hu : LocallyIntegrableOn (fun x => 𝔈 n (u x)) Ω)
+    (hf : LocallyIntegrableOn (fun x => 𝔈 n (f x)) Ω) (hw : IsCKWeakSolution k Ω u f) :
+    ∀ i ≤ k, ∀ β : Fin i → EuclideanPoint (n + 1),
+      ∃ v : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n,
+        (∀ q : ℝ, 1 ≤ q → q * (n - (k - i : ℕ)) < n + 1 →
+          LocallyIntegrableOn (fun x => ‖𝔈 n (v x)‖ ^ q) Ω) ∧
+        (∀ φ : 𝓓(Ω, ℝ), ∫ x, iteratedFDeriv ℝ i φ x β • 𝔈 n (u x) =
+          (-1 : ℝ) ^ i • ∫ x, φ x • 𝔈 n (v x)) ∧
+        ∀ (ε : ℝ) (hε : 0 < ε), ∀ᵐ y ∂volume.restrict (shrinkOpens Ω ε),
+          v y = (𝔈 n).symm (∫ x, 𝔈 n (ckCutoffDiracDeriv k hε β (y - x) * u x)) +
+            (𝔈 n).symm (∫ x, 𝔈 n (ckCutoffKernelDeriv k hε β (y - x) * f x)) := fun i hi β => by
+  obtain ⟨v, -, hv2, hv3, hv4⟩ := (isCKWeakSolution_representation k hu hf hw).2 i hi β
+  exact ⟨v, hv2, hv3, hv4⟩
 
 /-! ## §4 -/
 
@@ -382,4 +543,73 @@ theorem section_5_2 (hn : 1 ≤ n) (k r : ℕ) (hr : 1 ≤ r) {Ω : Set (Euclide
       EqOn (ckPointDirac^[k + 1] (ckNewtonianPotential k (Ω.indicator f))) f Ω :=
   contDiffOn_and_ckPointDirac_iterate_ckNewtonianPotential_indicator hn k r hr hΩ hb hf hfi
 
+
+/-- **[BP82, 5.3], p. 243**: "If `f ∈ L₁^{loc}(Ω; A)` then, in general, this function cannot be
+extended to a distribution in `ℝ^{m+1}`": `exp(1/(R − ‖x − c‖))` on the ball `‖x − c‖ < R` is in
+`L₁^{loc}` there and is not of slow growth. -/
+theorem section_5_3 (c : EuclideanPoint (n + 1)) {R : ℝ} (hR : 0 < R) :
+    LocallyIntegrableOn (fun x => 𝔈 n (ckExpInvBoundary c R x)) (Metric.ball c R) ∧
+      ¬ IsCKExtendable ⟨Metric.ball c R, Metric.isOpen_ball⟩ (ckExpInvBoundary c R) :=
+  ⟨locallyIntegrableOn_ckExpInvBoundary c R, not_isCKExtendable_ckExpInvBoundary c hR⟩
+
+/-- **[BP82, 5.3], pp. 243–244**: for `Ω` open and bounded, `f` can be extended to a distribution
+in `ℝ^{m+1}` "if and only if there exists a differential operator `∂^β` and a function `h` which is
+continuous in `Ω̄` such that `f = ∂^βh` in `Ω`, or equivalently if and only if `f` can be extended
+to a distribution `T` of slow growth in `Ω`: `T ∈ S*(Ω; A) = 𝓓*(Ω̄; A)`". -/
+theorem section_5_3_characterization {Ω : Opens (EuclideanPoint (n + 1))}
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanPoint (n + 1))))
+    (f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n) :
+    List.TFAE [IsCKExtendable Ω f,
+      ∃ (i : ℕ) (β : Fin i → EuclideanPoint (n + 1))
+        (h : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n),
+        ContinuousOn (fun x => 𝔈 n (h x)) (closure Ω) ∧
+        ∀ φ : 𝓓(euclideanOpens (n + 1), ℝ), tsupport φ ⊆ Ω →
+          ∫ x, φ x • 𝔈 n (f x) = ((-1 : ℝ) ^ i) • ∫ x, iteratedFDeriv ℝ i φ x β • 𝔈 n (h x),
+      ∃ T : CKDistribution n, Distribution.dsupport T ⊆ closure Ω ∧
+        ∀ φ : 𝓓(euclideanOpens (n + 1), ℝ), tsupport φ ⊆ Ω → T φ = ∫ x, φ x • 𝔈 n (f x)] :=
+  isCKExtendable_tfae hΩ f
+
+/-- **[BP82, 5.3], p. 244**: "So assume that `f ∈ L₁^{loc}(Ω; A)` is extensible to a distribution
+`T̃_f`. Then we have in distributional sense `Dᵏ(E_k ∗ T̃_f) = T̃_f` in `𝓓(ℝ^{m+1}; A)` and
+`Dᵏ(E_k ∗ T̃_f) = f` in `𝓓(Ω; A)`. This means that `g = E_k ∗ T̃_f` is a distributional solution
+of (1). But then we know from Theorem 3.6 that `g` is in fact a weak solution which is in
+`L_{q₀}^{loc}(Ω; A)`", for `T̃_f ∈ 𝓓*(Ω̄; A)`. -/
+theorem section_5_3_solution (hn : 1 ≤ n) (k : ℕ) {Ω : Opens (EuclideanPoint (n + 1))}
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanPoint (n + 1))))
+    {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
+    (hf : LocallyIntegrableOn (fun x => 𝔈 n (f x)) Ω) {T : CKDistribution n}
+    (hT : Distribution.dsupport T ⊆ closure Ω)
+    (hTf : ∀ φ : 𝓓(euclideanOpens (n + 1), ℝ), tsupport φ ⊆ Ω → T φ = ∫ x, φ x • 𝔈 n (f x)) :
+    (ckDistributionalDirac n)^[k + 1] (ckConvLeft (ckFundDist n k) T) = T ∧
+      IsCKDistributionalSolution k Ω (ckRestrict Ω (ckConvLeft (ckFundDist n k) T)) f ∧
+      ∃ u : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n,
+        LocallyIntegrableOn (fun x => 𝔈 n (u x)) Ω ∧
+        (∀ q : ℝ, 1 ≤ q → q * (n - k) < n + 1 →
+          LocallyIntegrableOn (fun x => ‖𝔈 n (u x)‖ ^ q) Ω) ∧
+        ckRestrict Ω (ckConvLeft (ckFundDist n k) T) = ckOfFunOn Ω u ∧ IsCKWeakSolution k Ω u f :=
+  exists_ckDistSolution_ckRestrict_ckConvLeft hn k hΩ hf hT hTf
+
+/-- **[BP82, 5.4], p. 244**: for `f ∈ L₁^{loc}(Ω; A)`, `Ω` bounded, a solution of `Dᵏu = f` is
+constructed in `Ω_ε` for every `ε > 0`: `E_k ∗ α_εf`, `α_εf ∈ L₁^{comp}(ℝ^{m+1}; A)`, is a weak
+solution of `Dᵏu = f` in `Ω_ε`, the cut-off `α_ε` read as the indicator of `Ω_ε`. -/
+theorem section_5_4 (k : ℕ) {Ω : Opens (EuclideanPoint (n + 1))}
+    (hΩ : Bornology.IsBounded (Ω : Set (EuclideanPoint (n + 1))))
+    {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
+    (hf : LocallyIntegrableOn (fun x => 𝔈 n (f x)) Ω) {ε : ℝ} (hε : 0 < ε) :
+    IsCKWeakSolution k (shrinkOpens Ω ε)
+      (ckNewtonianPotential k ((shrinkOpens Ω ε : Set (EuclideanPoint (n + 1))).indicator f)) f :=
+  isCKWeakSolution_ckNewtonianPotential_shrink k hΩ hf hε
+
+/-- **[BP82, 5.4], p. 244**, as printed: "if `f ∈ L₁^{loc}(Ω; A)` and `f` is not of slow growth in
+`Ω` … with the same mollifier `α_ε` as in 3.2 … `Φ = E_k ∗ α_εf` is a weak solution of (1) in
+`Ω_ε` for each `ε > 0`" fails: `α_ε` is supported in `|x| < ε`, and for `Ω = B(c, 3)`, `‖c‖ = 5`,
+`f = exp(1/(3 − ‖x − c‖))`, not of slow growth, and `ε = 1`, `α_1f = 0`. -/
+theorem section_5_4_printed (k : ℕ) :
+    ¬ ∀ (Ω : Opens (EuclideanPoint (n + 1))), Bornology.IsBounded (Ω : Set (EuclideanPoint (n + 1))) →
+      ∀ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n,
+        LocallyIntegrableOn (fun x => 𝔈 n (f x)) Ω → ¬ IsCKExtendable Ω f →
+        ∀ (ε : ℝ) (hε : 0 < ε), IsCKWeakSolution k (shrinkOpens Ω ε)
+          (ckNewtonianPotential k (fun x => (ckCutoff hε x : ℝ) •
+            (Ω : Set (EuclideanPoint (n + 1))).indicator f x)) f :=
+  not_forall_isCKWeakSolution_cutoff_printed k
 end CliffordAnalysis.BP82

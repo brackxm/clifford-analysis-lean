@@ -7,9 +7,10 @@ module
 
 public import CliffordAnalysis.GeneralizedTaylor.CKBoundaryAnalytic
 public import CliffordAnalysis.CKSmooth.PyramidCKExtension
-public import CliffordAnalysis.CKSmooth.RadonOptimalCKExtension
 public import CliffordAnalysis.CKSmooth.SphereCKExtension
 public import CliffordAnalysis.CK.ConjugateDiracExtension
+public import CliffordAnalysis.CKSmooth.SurfaceCKExtension
+public import CliffordAnalysis.CKSmooth.FantappieRadonDomains
 
 /-!
 # [BDS84]: Cauchy–Kowalewski theorems in Clifford analysis: a survey
@@ -40,13 +41,44 @@ Where the formal statement departs from the survey:
 * the CK product (i)–(iv) is stated for polynomials, a real algebra on the monogenic CK
   polynomials;
 * the exponential `E(t, x)` is stated as a monogenic function equal to `∏ⱼ exp(tⱼxⱼeⱼ)` on `x₀ = 0`;
-* §7 is stated for `Σ = Sᵐ`, the extension living on an annulus, for `Cl_{0,n+1}`-valued
+* §7's analytic surface `Σ` (`IsAnalyticSurface`) is, near each of its points, the zero set of a
+  function `φ` analytic on an open `U` with `Dφ ≠ 0` there, its unit normal `N = ∇φ/|∇φ|` on
+  `Σ ∩ U`, so that `Σ` is embedded and oriented by `N`, as the survey's `N(p)` presumes; `g` is
+  analytic in `Σ` (`IsSurfaceAnalytic`) when near each point of `Σ` its coordinates are the trace
+  of a function analytic at that point;
+* Definition 5 (i) asks `(p_x, n_x)` unique among the pairs whose normal segment (iii) lies in
+  `ω` (`IsNormalNhd`): read among all `p ∈ Σ`, `t ∈ ℝ` (`IsNormalNhdPrinted`) no open set
+  containing `Sᵐ` is normal (`definition_5_printed`), against the survey's own case `Σ = Sᵐ`;
+  (iii)'s segment is taken closed, `p_x ∈ Σ ⊆ ω` anyway;
+* Theorem 4's maximal normal neighbourhood is maximal under inclusion among the normal
+  neighbourhoods carrying a monogenic extension of `g`, and the extension is unique on it;
+* §7 is also stated for `Σ = Sᵐ`, the extension living on an annulus, for `Cl_{0,n+1}`-valued
   functions on `ℝ^{n+1}`; §8's optimality is stated for the three regions `Π(R)`, `Π̃(R)`,
   `Π*(R)`, and Theorem 6 for the polydisc `Λ(R)`, the data given by coefficients;
-* not stated: Theorem 4 on a general analytic surface, Definitions 5–6 and the structure formula of §7, which
-  need analytic surfaces and their normal neighbourhoods; the isomorphism of Theorem 5 and
-  Theorem 6 for `Λ̃(R)` and the Lie ball, which need the analytic functionals `𝒪'_{(ℓ)}(Ω*; Aᶜ)`;
-  the formula of Proposition 2 for analytic `f⃗`; the CK product of entire functions.
+* §8's `Aᶜ = ℂ ⊗ A` is taken in coordinates (`ComplexCliffordCoordinates`), left multiplication
+  by `eⱼ` the complexified one (`ccGenMul`), and an `Aᶜ`-valued function is left monogenic when
+  its real and imaginary parts are (`ComplexCKMonogenicOn`); the kernel is monogenic in `u` in
+  that sense (`section_8_kernel_monogenic`);
+* `𝒪'_{(ℓ)}(Ω̄*; Aᶜ)` is read on scalar germs: a left `Aᶜ`-linear functional on `Aᶜ`-valued germs
+  is determined by `T φ = T̃(φ · 1)`, `T̃(∑_A φ_A e_A) = ∑_A e_A T φ_A`, so `T` is an `Aᶜ`-valued
+  `ℂ`-linear functional on the germs of holomorphic functions near `Ω̄*`, continuous for
+  `lim ind_{ε > 0} 𝒪(Ω*_ε)` as `|T φ| ≤ C sup_K |φ|`, `K` a compact subset of `Ω*_ε`
+  (`IsAnalyticFunctional`), and `⟨T_ζ, P(u, ζ)⟩ = T(P_∅(u, ·)) + ∑ⱼ eⱼ T(Pⱼ(u, ·))`
+  (`fantappieRadon`); the multiple Taylor series is a family `b_β`, `β ∈ ℕ^{n+1}`, with
+  `∑_β |u^β b_β| < ∞` and `∑_β u^β b_β = 𝒫(T)(u)`; `n ≥ 1`;
+* `B*(0, R)` is the printed `{∑ⱼ |ζⱼ|² < R²}` (`hermitianBall`); Theorem 5 pairs it with
+  `Π*(R) = {|x₀| + |x| < 1/R}` as [BDS82, 33.12] does, the printed `Π*(R⁻¹) = {|x₀| + |x| < R}`
+  being refuted for `R = 2` (`theorem_5_ball_printed`);
+* Theorem 6 extends `f⃗` from `Ω*_rest` to the region with that trace, `Π̃(R)` for `Λ(R)`, `Π(R)`
+  for `Λ̃(R)` and `Π*(R⁻¹)` for `B*(0, R)`, as [BDS82, 33.16] does: the survey's "respectively"
+  would pair `Λ(R)` with `Π(R)` and `Λ̃(R)` with `Π̃(R)`, whose traces are not `Ω*_rest`;
+* the isomorphism announced before Theorem 5 is stated as Theorem 5's two halves, `𝒫` into the
+  left monogenic functions with an absolutely convergent multiple Taylor series and onto them;
+* not stated: Definition 6 and the structure formula of §7, `f(x) = ∑ n_xᵏ f_k(x)` with the
+  operators `Γ_k`, which the survey describes without a statement to prove beyond Theorem 4 and
+  Proposition 2; the formula of Proposition 2 for analytic `f⃗`, which Theorem 6 quotes; the CK
+  product of entire functions; the one-variable model `P(T)(u) = ⟨T_ζ, 1/(1 − uζ)⟩` and
+  Hayman's theorem [8], which §8 quotes as motivation.
 
 Each declaration's docstring gives the page. This file is [BDS84]'s reference key:
 `references.md` points here and records how the paper was read.
@@ -58,6 +90,8 @@ noncomputable section
 
 open Set Filter Topology Metric InnerProductSpace
 open scoped ContDiff
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis.BDS84
 
@@ -235,6 +269,30 @@ theorem section_7_sphere (hn : n ≠ 0)
         ∀ x, euclideanNormSq x = 1 → F x = f x :=
   exists_smoothMonogenicOnNhd_annulus_of_isStereographicAnalytic hn hf
 
+/-- **[BDS84, Definition 5 (i)], p. 64**, as printed: with `(p_x, n_x)` unique among all
+`p ∈ Σ`, `n ∈ ℝ` with `x = p + n N(p)`, the unit sphere `Sᵐ`, an analytic surface with unit
+normal `N(x) = x`, has no normal neighbourhood: `(1 + ε, 0)` lies on the normals at `(±1, 0)`. -/
+theorem definition_5_printed :
+    IsAnalyticSurface (ckUnitSphere n) id ∧ ¬ ∃ Ω, IsNormalNhdPrinted (ckUnitSphere n) id Ω :=
+  ⟨isAnalyticSurface_ckUnitSphere, not_isNormalNhdPrinted_ckUnitSphere⟩
+
+/-- **[BDS84, Theorem 4], p. 65**: let `g` be analytic in `Σ`; then there exists a unique left
+monogenic function `f` in a maximal normal open neighbourhood `Ω` of `Σ` such that `f|Σ = g`. -/
+theorem theorem_4 (hn : n ≠ 0) {S : Set (ℝ × EuclideanPoint n)}
+    {N : ℝ × EuclideanPoint n → ℝ × EuclideanPoint n} (hS : IsAnalyticSurface S N)
+    {g : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n}
+    (hg : IsSurfaceAnalytic S (ckCoordinates g)) :
+    ∃ Ω, IsNormalNhd S N Ω ∧
+      (∃ f : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n,
+        SmoothCKMonogenicOnNhd f Ω ∧ ∀ p ∈ S, f p = g p) ∧
+      (∀ f₁ f₂ : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n,
+        SmoothCKMonogenicOnNhd f₁ Ω → SmoothCKMonogenicOnNhd f₂ Ω →
+        (∀ p ∈ S, f₁ p = g p) → (∀ p ∈ S, f₂ p = g p) → EqOn f₁ f₂ Ω) ∧
+      ∀ Ω', IsNormalNhd S N Ω' → Ω ⊆ Ω' →
+        (∃ f : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n,
+          SmoothCKMonogenicOnNhd f Ω' ∧ ∀ p ∈ S, f p = g p) → Ω' = Ω :=
+  surfaceCKExtension hn hS hg
+
 /-- **[BDS84, §8], p. 69**: the region `Π(R)` is optimal with respect to absolute convergence. -/
 theorem section_8_optimal {R : EuclideanSpace ℝ (Fin n)}
     (hR : ∀ j, 0 ≤ euclideanSpaceEquiv n R j) : IsAbsConvOptimal (radonDomain R) :=
@@ -266,5 +324,165 @@ theorem theorem_6 (hn : n ≠ 0) {R : EuclideanPoint n} (hR : ∀ j, 0 < R j)
           (𝔈 n (ckAnalyticSeries 0 a p))) ∧
       IsAbsConvOptimal (radonDomainTilde R) :=
   ckAnalyticSeries_radonDomainTilde hn hR ha
+
+/-- **[BDS84, §8], p. 67**, the kernel: where `∑ⱼ |uⱼ| |ζⱼ| + |u₀| |ζ| < 1`, the denominator
+`d = (1 − ⟨u, ζ⟩)² + u₀² ∑ⱼ ζⱼ²` does not vanish and
+`P(u, ζ) = (1 − ⟨u, ζ⟩ − u₀ ζ)/d = ∑ₖ (⟨u, ζ⟩ e₀ − u₀ ζ)ᵏ`: with
+`(⟨u, ζ⟩ − u₀ ζ)ᵏ = Sₖ + Vₖ ζ`, `∑ₖ Sₖ = (1 − ⟨u, ζ⟩)/d` and `∑ₖ Vₖ = −u₀/d`. -/
+theorem section_8_kernel {u : Fin (n + 1) → ℝ} {ζ : Fin n → ℂ} (h : kernelRadius u ζ < 1) :
+    kernelDen u ζ ≠ 0 ∧
+      HasSum (fun k => kernelEval u ζ (kernelScalar n k))
+        ((1 - kernelInnerVal u ζ) / kernelDen u ζ) ∧
+      HasSum (fun k => kernelEval u ζ (kernelVector n k)) (-(u 0 : ℂ) / kernelDen u ζ) :=
+  hasSum_kernelEval h
+
+/-- **[BDS84, §8], p. 67**: the kernel is holomorphic in `ζ` off the zeros `S` of its
+denominator. -/
+theorem section_8_kernel_holomorphic (p : ℝ × EuclideanPoint n) {ζ : Fin n → ℂ}
+    (hd : kernelDen (ckVec p) ζ ≠ 0) :
+    DifferentiableAt ℂ (radonKernelScalarC p) ζ ∧
+      ∀ j, DifferentiableAt ℂ (radonKernelVectorC p j) ζ :=
+  differentiableAt_radonKernel p hd
+
+/-- **[BDS84, §8], p. 67**: the kernel is monogenic in `u` off the zeros `S` of its
+denominator: the real and imaginary parts of `P(u, ζ) = P_∅ + ∑ⱼ eⱼ Pⱼ` are. -/
+theorem section_8_kernel_monogenic (ζ : Fin n → ℂ) {p : ℝ × EuclideanPoint n}
+    (hd : kernelDen (ckVec p) ζ ≠ 0) :
+    SmoothCKMonogenicAt (smoothCKParavector fun v q => (radonKernelComp ζ v q).re) p ∧
+      SmoothCKMonogenicAt (smoothCKParavector fun v q => (radonKernelComp ζ v q).im) p :=
+  ⟨by simpa using smoothCKMonogenicAt_radonKernel ζ hd Complex.reCLM,
+    by simpa using smoothCKMonogenicAt_radonKernel ζ hd Complex.imCLM⟩
+
+/-- **[BDS84, Theorem 5], p. 68**, `Ω* = Λ(R)`: let `T ∈ 𝒪'_{(ℓ)}(Λ̄(R); Aᶜ)`; then
+`𝒫(T)(u) = ⟨T_ζ, P(u, ζ)⟩` is left monogenic in `Π(R) = {|x₀| |R| + ∑ⱼ Rⱼ |xⱼ| < 1}` and its
+multiple Taylor series expansion about the origin converges absolutely in `Π(R)`. -/
+theorem theorem_5_polydisc (hn : n ≠ 0) {R : EuclideanSpace ℝ (Fin n)}
+    (hR : ∀ j, 0 < euclideanSpaceEquiv n R j)
+    {T : ((Fin n → ℂ) → ℂ) → ComplexCliffordCoordinates n}
+    (hT : IsAnalyticFunctional (closure (openPolydisc 0 (euclideanSpaceEquiv n R))) T) :
+    ComplexCKMonogenicOn (fantappieRadon T) (radonDomain R) ∧
+      ∀ p ∈ radonDomain R,
+        Summable (fun β => ‖planeWaveMonomial p β • fantappieTaylorCoeff T β‖) ∧
+        HasSum (fun β => planeWaveMonomial p β • fantappieTaylorCoeff T β) (fantappieRadon T p) :=
+  fantappieRadon_polydisc hn hR hT
+
+/-- **[BDS84, Theorem 5], p. 68**, `Ω* = Λ(R)`, conversely: if `f` is left monogenic in `Π(R)`
+such that its multiple Taylor series converges absolutely in `Π(R)`, then there exists
+`T ∈ 𝒪'_{(ℓ)}(Λ̄(R); Aᶜ)` such that `𝒫(T) = f`. -/
+theorem theorem_5_polydisc_converse (hn : n ≠ 0) {R : EuclideanSpace ℝ (Fin n)}
+    (hR : ∀ j, 0 < euclideanSpaceEquiv n R j)
+    {f : ℝ × EuclideanPoint n → ComplexCliffordCoordinates n}
+    (hf : ComplexCKMonogenicOn f (radonDomain R))
+    {b : (Fin (n + 1) → ℕ) → ComplexCliffordCoordinates n}
+    (hb : ∀ p ∈ radonDomain R, Summable (fun β => ‖planeWaveMonomial p β • b β‖) ∧
+      HasSum (fun β => planeWaveMonomial p β • b β) (f p)) :
+    ∃ T, IsAnalyticFunctional (closure (openPolydisc 0 (euclideanSpaceEquiv n R))) T ∧
+      ∀ p ∈ radonDomain R, fantappieRadon T p = f p :=
+  exists_fantappieRadon_eq_polydisc hn hR hf hb
+
+/-- **[BDS84, Theorem 5], p. 68**, `Ω* = Λ̃(R)`: let `T ∈ 𝒪'_{(ℓ)}(cl Λ̃(R); Aᶜ)`,
+`Λ̃(R) = {∑ⱼ Rⱼ |ζⱼ| < 1}`; then `𝒫(T)` is left monogenic in `Π̃(R) = ⋂ⱼ {|x₀| + |xⱼ| < Rⱼ}` and its
+multiple Taylor series expansion about the origin converges absolutely in `Π̃(R)`. -/
+theorem theorem_5_simplex (hn : n ≠ 0) {R : EuclideanPoint n} (hR : ∀ j, 0 < R j)
+    {T : ((Fin n → ℂ) → ℂ) → ComplexCliffordCoordinates n}
+    (hT : IsAnalyticFunctional (closure (reinhardtSimplex R)) T) :
+    ComplexCKMonogenicOn (fantappieRadon T) (radonDomainTilde R) ∧
+      ∀ p ∈ radonDomainTilde R,
+        Summable (fun β => ‖planeWaveMonomial p β • fantappieTaylorCoeff T β‖) ∧
+        HasSum (fun β => planeWaveMonomial p β • fantappieTaylorCoeff T β) (fantappieRadon T p) :=
+  fantappieRadon_simplex hn hR hT
+
+/-- **[BDS84, Theorem 5], p. 68**, `Ω* = Λ̃(R)`, conversely: a left monogenic `f` in `Π̃(R)` whose
+multiple Taylor series converges absolutely there is `𝒫(T)`, `T ∈ 𝒪'_{(ℓ)}(cl Λ̃(R); Aᶜ)`. -/
+theorem theorem_5_simplex_converse (hn : n ≠ 0) {R : EuclideanPoint n} (hR : ∀ j, 0 < R j)
+    {f : ℝ × EuclideanPoint n → ComplexCliffordCoordinates n}
+    (hf : ComplexCKMonogenicOn f (radonDomainTilde R))
+    {b : (Fin (n + 1) → ℕ) → ComplexCliffordCoordinates n}
+    (hb : ∀ p ∈ radonDomainTilde R, Summable (fun β => ‖planeWaveMonomial p β • b β‖) ∧
+      HasSum (fun β => planeWaveMonomial p β • b β) (f p)) :
+    ∃ T, IsAnalyticFunctional (closure (reinhardtSimplex R)) T ∧
+      ∀ p ∈ radonDomainTilde R, fantappieRadon T p = f p :=
+  exists_fantappieRadon_eq_simplex hn hR hf hb
+
+/-- **[BDS84, Theorem 5], p. 68**, `Ω* = B*(0, R)`, with the region `Π*(R) = {|x₀| + |x| < 1/R}`
+(the printed `Π*(R⁻¹) = {|x₀| + |x| < R}` is refuted by `theorem_5_ball_printed`): let
+`T ∈ 𝒪'_{(ℓ)}(B̄*(0, R); Aᶜ)`; then `𝒫(T)` is left monogenic in `Π*(R)` and its multiple Taylor
+series expansion about the origin converges absolutely there. -/
+theorem theorem_5_ball (hn : n ≠ 0) {R : ℝ} (hR : 0 < R)
+    {T : ((Fin n → ℂ) → ℂ) → ComplexCliffordCoordinates n}
+    (hT : IsAnalyticFunctional (closure (hermitianBall R)) T) :
+    ComplexCKMonogenicOn (fantappieRadon T) (radonDomainStar R) ∧
+      ∀ p ∈ radonDomainStar R,
+        Summable (fun β => ‖planeWaveMonomial p β • fantappieTaylorCoeff T β‖) ∧
+        HasSum (fun β => planeWaveMonomial p β • fantappieTaylorCoeff T β) (fantappieRadon T p) :=
+  fantappieRadon_hermitian hn hR hT
+
+/-- **[BDS84, Theorem 5], p. 68**, `Ω* = B*(0, R)`, conversely, with `Π*(R) = {|x₀| + |x| < 1/R}`:
+a left monogenic `f` in `Π*(R)` whose multiple Taylor series converges absolutely there is
+`𝒫(T)`, `T ∈ 𝒪'_{(ℓ)}(B̄*(0, R); Aᶜ)`. -/
+theorem theorem_5_ball_converse (hn : n ≠ 0) {R : ℝ} (hR : 0 < R)
+    {f : ℝ × EuclideanPoint n → ComplexCliffordCoordinates n}
+    (hf : ComplexCKMonogenicOn f (radonDomainStar R))
+    {b : (Fin (n + 1) → ℕ) → ComplexCliffordCoordinates n}
+    (hb : ∀ p ∈ radonDomainStar R, Summable (fun β => ‖planeWaveMonomial p β • b β‖) ∧
+      HasSum (fun β => planeWaveMonomial p β • b β) (f p)) :
+    ∃ T, IsAnalyticFunctional (closure (hermitianBall R)) T ∧
+      ∀ p ∈ radonDomainStar R, fantappieRadon T p = f p :=
+  exists_fantappieRadon_eq_hermitian hn hR hf hb
+
+/-- **[BDS84, Theorem 5], p. 68**, `Ω* = B*(0, R)`, as printed: with `Π*(R⁻¹) = {|x₀| + |x| < R}`
+the transform of `T ∈ 𝒪'_{(ℓ)}(B̄*(0, R); Aᶜ)` need not be left monogenic in `Π*(R⁻¹)`: for `R = 2`
+the evaluation at `(2, 0, …, 0)` gives `1/(1 − 2x₁)` on the `x₁`-axis. -/
+theorem theorem_5_ball_printed (hn : n ≠ 0) :
+    ¬ ∀ R : ℝ, 0 < R → ∀ T : ((Fin n → ℂ) → ℂ) → ComplexCliffordCoordinates n,
+      IsAnalyticFunctional (closure (hermitianBall R)) T →
+        ComplexCKMonogenicOn (fantappieRadon T) (radonDomainStar R⁻¹) := fun h => by
+  obtain ⟨T, hT, hnot⟩ := not_complexCKMonogenicOn_fantappieRadon_hermitian hn
+  exact hnot (h 2 two_pos T hT)
+
+/-- **[BDS84, Theorem 6], p. 69**, `Ω* = Λ̃(R)`: let `f⃗(ζ)` be an `Aᶜ`-valued holomorphic function in
+`Λ̃(R)` and `f⃗(x)` its restriction to `Λ̃(R)_rest = {∑ⱼ Rⱼ |xⱼ| < 1}`; then `f⃗(x)` admits a unique
+left monogenic extension `f(x)` to `Π(R)`; its multiple Taylor series expansion about the origin
+converges absolutely in `Π(R)`, which is optimal with respect to absolute convergence. -/
+theorem theorem_6_simplex (hn : n ≠ 0) {R : EuclideanPoint n} (hR : ∀ j, 0 < R j)
+    {g : (Fin n → ℂ) → ComplexCliffordCoordinates n}
+    (hg : DifferentiableOn ℂ g (reinhardtSimplex R)) :
+    ∃ f : ℝ × EuclideanPoint n → ComplexCliffordCoordinates n,
+      ComplexCKMonogenicOn f (radonDomain ((euclideanSpaceEquiv n).symm R)) ∧
+      (∀ x : EuclideanPoint n, ((0 : ℝ), x) ∈ radonDomain ((euclideanSpaceEquiv n).symm R) →
+        f (0, x) = g fun j => (x j : ℂ)) ∧
+      (∀ f' : ℝ × EuclideanPoint n → ComplexCliffordCoordinates n,
+        ComplexCKMonogenicOn f' (radonDomain ((euclideanSpaceEquiv n).symm R)) →
+        (∀ x : EuclideanPoint n, ((0 : ℝ), x) ∈ radonDomain ((euclideanSpaceEquiv n).symm R) →
+          f' (0, x) = g fun j => (x j : ℂ)) →
+        EqOn f' f (radonDomain ((euclideanSpaceEquiv n).symm R))) ∧
+      (∃ b : (Fin (n + 1) → ℕ) → ComplexCliffordCoordinates n,
+        ∀ p ∈ radonDomain ((euclideanSpaceEquiv n).symm R),
+          Summable (fun β => ‖planeWaveMonomial p β • b β‖) ∧
+          HasSum (fun β => planeWaveMonomial p β • b β) (f p)) ∧
+      IsAbsConvOptimal (radonDomain ((euclideanSpaceEquiv n).symm R)) :=
+  fantappie_theorem_6_simplex hn hR hg
+
+/-- **[BDS84, Theorem 6], p. 69**, `Ω* = B*(0, R)`: let `f⃗(ζ)` be an `Aᶜ`-valued holomorphic
+function in `B*(0, R)` and `f⃗(x)` its restriction to `B*(0, R)_rest = {|x| < R}`; then `f⃗(x)`
+admits a unique left monogenic extension `f(x)` to `Π*(R⁻¹) = {|x₀| + |x| < R}`; its multiple
+Taylor series expansion about the origin converges absolutely there, which is optimal with
+respect to absolute convergence. -/
+theorem theorem_6_ball (hn : n ≠ 0) {R : ℝ} (hR : 0 < R)
+    {g : (Fin n → ℂ) → ComplexCliffordCoordinates n}
+    (hg : DifferentiableOn ℂ g (hermitianBall R)) :
+    ∃ f : ℝ × EuclideanPoint n → ComplexCliffordCoordinates n,
+      ComplexCKMonogenicOn f (radonDomainStar R⁻¹) ∧
+      (∀ x : EuclideanPoint n, ((0 : ℝ), x) ∈ radonDomainStar (n := n) R⁻¹ →
+        f (0, x) = g fun j => (x j : ℂ)) ∧
+      (∀ f' : ℝ × EuclideanPoint n → ComplexCliffordCoordinates n,
+        ComplexCKMonogenicOn f' (radonDomainStar R⁻¹) →
+        (∀ x : EuclideanPoint n, ((0 : ℝ), x) ∈ radonDomainStar (n := n) R⁻¹ →
+          f' (0, x) = g fun j => (x j : ℂ)) → EqOn f' f (radonDomainStar R⁻¹)) ∧
+      (∃ b : (Fin (n + 1) → ℕ) → ComplexCliffordCoordinates n,
+        ∀ p ∈ radonDomainStar R⁻¹, Summable (fun β => ‖planeWaveMonomial p β • b β‖) ∧
+          HasSum (fun β => planeWaveMonomial p β • b β) (f p)) ∧
+      IsAbsConvOptimal (radonDomainStar (n := n) R⁻¹) :=
+  fantappie_theorem_6_hermitian hn hR hg
 
 end CliffordAnalysis.BDS84

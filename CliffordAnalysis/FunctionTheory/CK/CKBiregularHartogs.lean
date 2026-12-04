@@ -62,6 +62,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology Metric InnerProductSpace Laplacian
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 section Slices

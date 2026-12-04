@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsSurjective
-public import CliffordAnalysis.Polynomial.CliffordFunctionals
 public import CliffordAnalysis.Polynomial.CliffordRieszRepresentation
 
 /-!
@@ -67,6 +66,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Metric Set
 open scoped ContDiff NNReal ENNReal
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -343,14 +344,6 @@ section Jordan
 
 variable {n : ℕ}
 
-/-- `𝔈⁻¹ v = ∑_A v_A e_A`. -/
-theorem euclideanCliffordCoordinateEquiv_symm_apply_eq_sum (v : EuclideanCliffordCoordinates n) :
-    (euclideanCliffordCoordinateEquiv n).symm v = ∑ A, v A • euclideanCliffordBasis n A := by
-  apply (euclideanCliffordCoordinateEquiv n).injective
-  rw [LinearEquiv.apply_symm_apply, map_sum]
-  funext D
-  simp [euclideanCliffordCoordinateEquiv, Pi.single_apply]
-
 /-- The coordinates of a Bochner integral in `EuclideanCliffordCoordinates n`. -/
 theorem integral_cliffordCoordinates_apply {Y : Type*} [MeasurableSpace Y] {ν : Measure Y}
     {g : Y → EuclideanCliffordCoordinates n} (hg : Integrable g ν) (A : Finset (Fin n)) :
@@ -464,10 +457,8 @@ theorem measureIndicatrix_eq_neg_cliffordMeasureIntegralRight (K : Set 𝕏)
   rw [← cliffordMeasureIntegralRight_neg, measureIndicatrix]
   simp_rw [fundamentalSolution_sub_comm _ t]
 
-/-- `E` is continuous off the origin, in coordinates. -/
-theorem continuousOn_cliffordCoordinates_fundamentalSolution : ContinuousOn 𝒢 {0}ᶜ :=
-  fun _ hz => (contDiffAt_cliffordCoordinates_fundamentalSolution hz).continuousAt
-    |>.continuousWithinAt
+@[deprecated CliffordAnalysis.continuousOn_compl_zero_cliffordCoordinates_fundamentalSolution (since := "2026-12-02")]
+alias continuousOn_cliffordCoordinates_fundamentalSolution := CliffordAnalysis.continuousOn_compl_zero_cliffordCoordinates_fundamentalSolution
 
 /-- A function continuous off the origin is bounded on every annulus `δ ≤ |z| ≤ R`, `δ > 0`. -/
 theorem exists_bound_of_continuousOn_compl_zero {E : Type*} [NormedAddCommGroup E] {g : 𝕏 → E}
@@ -508,7 +499,7 @@ theorem exists_annulus_of_notMem {K : Set 𝕏} (hK : IsCompact K) {t₀ : 𝕏}
 theorem hasFDerivAt_cliffordCoordinates_fundamentalSolution_sub {x t : 𝕏} (hxt : x - t ≠ 0) :
     HasFDerivAt (fun s => 𝒢 (x - s))
       ((fderiv ℝ 𝒢 (x - t)).comp (-ContinuousLinearMap.id ℝ 𝕏)) t :=
-  ((contDiffAt_cliffordCoordinates_fundamentalSolution hxt).differentiableAt
+  ((CliffordAnalysis.contDiffAt_fundamentalSolution hxt).differentiableAt
     (by simp)).hasFDerivAt.comp t ((hasFDerivAt_id t).const_sub x)
 
 section FiniteMeasure
@@ -524,9 +515,9 @@ theorem hasFDerivAt_integral_fundamentalSolution_sub {K : Set 𝕏} (ν : Measur
   have hne : ∀ x : K, ∀ t ∈ ball t₀ δ, (x : 𝕏) - t ≠ 0 := fun x t ht h =>
     (hann x x.2 t ht).1.not_gt (by rwa [h, norm_zero])
   obtain ⟨M, hM⟩ := exists_bound_of_continuousOn_compl_zero
-    continuousOn_fderiv_cliffordCoordinates_fundamentalSolution hδ R
+    CliffordAnalysis.continuousOn_fderiv_fundamentalSolution hδ R
   have hcont : ∀ t ∈ ball t₀ δ, Continuous fun x : K => 𝒢 ((x : 𝕏) - t) := fun t ht =>
-    continuousOn_cliffordCoordinates_fundamentalSolution.comp_continuous
+    CliffordAnalysis.continuousOn_compl_zero_cliffordCoordinates_fundamentalSolution.comp_continuous
       (continuous_subtype_val.sub continuous_const) fun x => hne x t ht
   refine hasFDerivAt_integral_of_dominated_of_fderiv_le (𝕜 := ℝ)
     (F := fun t (x : K) => 𝒢 ((x : 𝕏) - t))
@@ -537,7 +528,7 @@ theorem hasFDerivAt_integral_fundamentalSolution_sub {K : Set 𝕏} (ν : Measur
   · filter_upwards [ball_mem_nhds t₀ hδ] with t ht
     exact (hcont t ht).aestronglyMeasurable
   · exact integrable_of_continuous_of_compactSpace ν (hcont t₀ (mem_ball_self hδ))
-  · exact ((continuousOn_fderiv_cliffordCoordinates_fundamentalSolution.comp_continuous
+  · exact ((CliffordAnalysis.continuousOn_fderiv_fundamentalSolution.comp_continuous
       (continuous_subtype_val.sub continuous_const) fun x => hne x t₀ (mem_ball_self hδ)).clm_comp
         continuous_const).aestronglyMeasurable
   · refine Eventually.of_forall fun x t ht => (ContinuousLinearMap.opNorm_comp_le _ _).trans ?_
@@ -558,11 +549,11 @@ theorem continuousOn_integral_fderiv_fundamentalSolution_sub {K : Set 𝕏} (ν 
   have hne : ∀ x : K, ∀ t ∈ ball t₀ δ, (x : 𝕏) - t ≠ 0 := fun x t ht h =>
     (hann x x.2 t ht).1.not_gt (by rwa [h, norm_zero])
   obtain ⟨M, hM⟩ := exists_bound_of_continuousOn_compl_zero
-    continuousOn_fderiv_cliffordCoordinates_fundamentalSolution hδ R
+    CliffordAnalysis.continuousOn_fderiv_fundamentalSolution hδ R
   refine continuousAt_of_dominated (bound := fun _ => M * ‖-ContinuousLinearMap.id ℝ 𝕏‖) ?_ ?_
     (integrable_const (μ := ν) _) ?_
   · filter_upwards [ball_mem_nhds t₀ hδ] with t ht
-    exact ((continuousOn_fderiv_cliffordCoordinates_fundamentalSolution.comp_continuous
+    exact ((CliffordAnalysis.continuousOn_fderiv_fundamentalSolution.comp_continuous
       (continuous_subtype_val.sub continuous_const) fun x => hne x t ht).clm_comp
         continuous_const).aestronglyMeasurable
   · filter_upwards [ball_mem_nhds t₀ hδ] with t ht
@@ -570,7 +561,7 @@ theorem continuousOn_integral_fderiv_fundamentalSolution_sub {K : Set 𝕏} (ν 
     exact mul_le_mul_of_nonneg_right (hM _ (hann x x.2 t ht).1 (hann x x.2 t ht).2)
       (norm_nonneg _)
   · refine Eventually.of_forall fun x => ContinuousAt.clm_comp ?_ continuousAt_const
-    exact (continuousOn_fderiv_cliffordCoordinates_fundamentalSolution.continuousAt
+    exact (CliffordAnalysis.continuousOn_fderiv_fundamentalSolution.continuousAt
       (isOpen_compl_singleton.mem_nhds (hne x t₀ (mem_ball_self hδ)))).comp
         (continuousAt_const.sub continuousAt_id)
 
@@ -634,7 +625,7 @@ local notation "𝒢" => cliffordCoordinates (fundamentalSolution (n + 1))
 /-- `x ↦ E(x − t)` has continuous coordinates on `K ∌ t`. -/
 theorem continuous_fundamentalSolution_sub_of_notMem {K : Set 𝕏} {t : 𝕏} (ht : t ∉ K) :
     Continuous fun x : K => 𝔈 (fundamentalSolution (n + 1) ((x : 𝕏) - t)) :=
-  continuousOn_cliffordCoordinates_fundamentalSolution.comp_continuous
+  CliffordAnalysis.continuousOn_compl_zero_cliffordCoordinates_fundamentalSolution.comp_continuous
     (continuous_subtype_val.sub continuous_const) fun x h =>
       ht (by rw [mem_singleton_iff, sub_eq_zero] at h; exact h ▸ x.2)
 
@@ -669,7 +660,7 @@ theorem smoothPartial_measureIndicatrix {K : Set 𝕏} (hK : IsCompact K)
     simp
   have hcF' : Continuous fun x : K =>
       (fderiv ℝ 𝒢 ((x : 𝕏) - t)).comp (-ContinuousLinearMap.id ℝ 𝕏) :=
-    (continuousOn_fderiv_cliffordCoordinates_fundamentalSolution.comp_continuous
+    (CliffordAnalysis.continuousOn_fderiv_fundamentalSolution.comp_continuous
       (continuous_subtype_val.sub continuous_const) hne).clm_comp continuous_const
   have hc : Continuous fun x : K =>
       𝔈 (smoothPartial i (fun s => fundamentalSolution (n + 1) ((x : 𝕏) - s)) t) := by
@@ -713,7 +704,7 @@ theorem smoothRightDirac_measureIndicatrix {K : Set 𝕏} (hK : IsCompact K)
       rw [← cliffordCoordinates_apply,
         cliffordCoordinates_smoothPartial_fundamentalSolution_sub (hxt x) i]
     rw [h]
-    exact ((continuousOn_fderiv_cliffordCoordinates_fundamentalSolution.comp_continuous
+    exact ((CliffordAnalysis.continuousOn_fderiv_fundamentalSolution.comp_continuous
       (continuous_subtype_val.sub continuous_const) fun x h =>
         hxt x (sub_eq_zero.1 h).symm).clm_apply continuous_const).neg
   have hci : ∀ i : Fin (n + 1), Continuous fun x : K =>
@@ -818,7 +809,7 @@ theorem cliffordCoordinates_cliffordMeasureIntegralRight_eq_fantappiePairing
       rw [hH]
       have h1 : ContinuousAt (fun q : K × 𝕏 => 𝒢 ((q.1 : 𝕏) - q.2)) p :=
         ContinuousAt.comp (f := fun q : K × 𝕏 => (q.1 : 𝕏) - q.2)
-          (continuousOn_cliffordCoordinates_fundamentalSolution.continuousAt
+          (CliffordAnalysis.continuousOn_compl_zero_cliffordCoordinates_fundamentalSolution.continuousAt
             (isOpen_compl_singleton.mem_nhds hne))
           ((continuous_subtype_val.comp continuous_fst).sub continuous_snd).continuousAt
       exact (ContinuousAt.comp (f := fun q : K × 𝕏 => 𝒢 ((q.1 : 𝕏) - q.2))

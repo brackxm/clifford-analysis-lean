@@ -38,6 +38,8 @@ open Complex ComplexConjugate Filter Topology Set
 open scoped ContDiff
 open Laplacian
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

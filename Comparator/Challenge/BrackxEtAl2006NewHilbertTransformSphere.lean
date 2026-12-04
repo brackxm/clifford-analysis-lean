@@ -11,7 +11,6 @@ public import CliffordAnalysis.Hardy.HalfSpaceConjugateHarmonic
 public import CliffordAnalysis.Spherical.ProjectionKernelPlane
 public import CliffordAnalysis.Spherical.SurfaceFischer
 public import CliffordAnalysis.Spherical.MultivectorSphericalMonogenic
-public import CliffordAnalysis.Hardy.DiracEigenHardyModes
 
 /-!
 # The comparator challenge: [BDeSE06]

@@ -65,10 +65,6 @@ theorem eqOn_planeWaveIntegral_cpow_generalizedPower (hn : 2 ≤ n) {α : ℝ}
   · exact eqOn_planeWaveIntegral_cpow_generalizedPower_of_mem_Ioc hn hα h hM
   · exact eqOn_planeWaveIntegral_cpow_generalizedPower_of_pos hn h hM
 
-@[deprecated (since := "2026-11-18")]
-alias eqOn_planeWaveIntegral_cpow_generalizedPower_of_gt_neg_one :=
-  eqOn_planeWaveIntegral_cpow_generalizedPower
-
 /-- (4.11), upper signs, against `ω Pₖ`, for every real `α > −1`. -/
 theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower
     (hn : 2 ≤ n) {α : ℝ}
@@ -83,10 +79,6 @@ theorem eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower
   rcases le_or_gt α 0 with h | h
   · exact eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_mem_Ioc hn hα h hM
   · exact eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_pos hn h hM
-
-@[deprecated (since := "2026-11-18")]
-alias eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower_of_gt_neg_one :=
-  eqOn_planeWaveIntegral_cpow_sphereMulWeight_generalizedPower
 
 /-- **The recurrences from `D C_{α+1} = (α + 1) S_α`** [DSS92, III.4.3, Theorem 4.3.3 and
 Corollary 4.3.4, pp. 343–344; Som88, Corollary 1, p. 108], `n ≥ 2`, `α > −1`, every `k`:

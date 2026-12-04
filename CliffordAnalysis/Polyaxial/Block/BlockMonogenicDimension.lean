@@ -48,6 +48,8 @@ noncomputable section
 
 open Finset
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- Splitting a sum over the tuples `x ∈ ℕ^{N+1}` with `∑ x = s` by the first entry. -/

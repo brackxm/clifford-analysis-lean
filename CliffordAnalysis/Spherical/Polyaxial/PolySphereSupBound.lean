@@ -55,7 +55,11 @@ noncomputable section
 
 open MeasureTheory MvPolynomial
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 /-! ## A product bound by Fubini -/
 

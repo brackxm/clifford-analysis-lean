@@ -36,7 +36,7 @@ public import CliffordAnalysis.Spherical.Kelvin
   `tendsto_convolution_sphericalMonogenic` — **the convolution operators**
   `K ∗ φ(y) = lim_{ε→0⁺} ∫_{|y−x|>ε} K(y − x) φ(x) dV(x)`, `K(x) = k(ω)/r^m`, are the four
   principal value distributions applied to `φ(y − ·)`, by the change of variables
-  `tendsto_setIntegral_convolution_of_tendsto` of `Spherical/FinitePartRadialPseudofunction.lean`.
+  `tendsto_setIntegral_convolution_of_tendsto` of `ClassicalAnalysis/RadialDistribution/FinitePartRadialPseudofunction.lean`.
 
 See the reference key in `references.md`.
 -/

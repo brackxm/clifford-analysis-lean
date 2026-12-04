@@ -7,6 +7,7 @@ module
 
 public import CliffordAnalysis.Hardy.HypersurfaceHilbertL2
 public import CliffordAnalysis.Hardy.PoissonBoundedMeans
+public import CliffordAnalysis.Polynomial.MetricFischerBasis
 
 /-!
 # The Szegő and Garabedian kernels of a smooth closed hypersurface
@@ -258,27 +259,12 @@ theorem cliffordConj_involute (a : EuclideanCliffordAlgebra m) :
     cliffordConj (α a) = α (cliffordConj a) := by
   rw [cliffordConj_apply, cliffordConj_apply, CliffordAlgebra.reverse_involute]
 
-/-- The main involution fixes the scalar part: `[a']₀ = [a]₀`. -/
-theorem cliffordScalarCoord_involute (a : EuclideanCliffordAlgebra m) :
-    cliffordScalarCoord m (α a) = cliffordScalarCoord m a := by
-  conv_lhs => rw [← (euclideanCliffordBasis m).sum_repr a]
-  conv_rhs => rw [← (euclideanCliffordBasis m).sum_repr a]
-  simp only [map_sum, map_smul, euclideanCliffordBasis_eq_monomial,
-    involute_euclideanCliffordMonomial]
-  refine Finset.sum_congr rfl fun s _ => ?_
-  by_cases hs : s = ∅
-  · subst hs
-    simp
-  · have h0 : cliffordScalarCoord m (euclideanCliffordMonomial m s) = 0 := by
-      rw [cliffordScalarCoord_euclideanCliffordMonomial, ite_eq_right_iff.2 fun h => absurd h hs]
-    rw [h0, smul_zero, smul_zero]
-
 /-- **The main involution in coordinates**: `(a')_T = (−1)^{|T|} a_T`. -/
 theorem euclideanCliffordCoordinateEquiv_involute (a : EuclideanCliffordAlgebra m)
     (T : Finset (Fin m)) : 𝔈 (α a) T = (-1 : ℝ) ^ T.card * 𝔈 a T := by
   rw [euclideanCliffordCoordinateEquiv_apply_eq_cliffordScalarCoord,
     euclideanCliffordCoordinateEquiv_apply_eq_cliffordScalarCoord,
-    ← cliffordScalarCoord_involute, map_mul, CliffordAlgebra.involute_involute,
+    ← CliffordAnalysis.cliffordScalarCoord_involute, map_mul, CliffordAlgebra.involute_involute,
     ← cliffordConj_involute, involute_euclideanCliffordMonomial, map_smul, smul_mul_assoc,
     map_smul, smul_eq_mul]
 
@@ -339,7 +325,7 @@ def involuteE2 : EuclideanSpace ℝ (Finset (Fin m)) ≃ₗᵢ[ℝ] EuclideanSpa
     obtain ⟨b, rfl⟩ := (κ).surjective w
     simp only [LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply, AlgEquiv.toLinearEquiv_apply,
       CliffordAlgebra.involuteEquiv_apply, inner_cliffordEuclideanCoord, cliffordConj_involute,
-      ← map_mul, cliffordScalarCoord_involute]
+      ← map_mul, CliffordAnalysis.cliffordScalarCoord_involute]
 
 /-- `involuteE2` is the main involution. -/
 theorem involuteE2_apply (a : EuclideanCliffordAlgebra m) : involuteE2 m (κ a) = κ (α a) := by

@@ -46,6 +46,8 @@ noncomputable section
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 open MvPolynomial
 
 variable {n : ℕ}
@@ -133,7 +135,7 @@ theorem rieszPotentialFamily_inl {k : ℕ} (α : HomogeneousExponent n k) (l : F
     (rieszPotentialFamily n k (Sum.inl α) : MvPolynomial (Option (Fin n)) ℝ) =
       -((α.1 l : ℝ) + 1)⁻¹ • ckCoord {l} (ckFueterMonomial 1 (α.1 + Finsupp.single l 1)) := by
   obtain ⟨H, hHdef⟩ : ∃ H, H = (solidHarmonicEquivParavectorMonogenic n (k + 1)).symm
-      ⟨_, ckFueterMonomial_one_mem_paravectorMonogenicSubmodule (α.succ l)⟩ := ⟨_, rfl⟩
+      ⟨_, ckFueterMonomial_one_mem_paravectorMonogenicSubmodule (HomogeneousExponent.succ α l)⟩ := ⟨_, rfl⟩
   have hD : ckConjugateDirac (CKPolynomial.ofMvPolynomial (H : MvPolynomial (Option (Fin n)) ℝ)) =
       ckFueterMonomial 1 (α.1 + Finsupp.single l 1) := by
     rw [← solidHarmonicEquivParavectorMonogenic_apply, hHdef, LinearEquiv.apply_symm_apply]

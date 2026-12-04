@@ -31,10 +31,10 @@ with the kernel (10), proved in weak form: both sides are tested against `𝒟`.
   `𝓢(ℝᵐ; ℂ_m)`, by Fubini (`integrable_inner_evenCliffordFourierKernel`);
   `exists_norm_evenCliffordFourierIntegral_le` — it grows at most polynomially.
 * **Uniqueness** — `ae_eq_zero_of_integral_inner_gaussPoly`, from
-  `ae_eq_zero_of_integral_eval_sqrt_two_mul_gaussian_weighted` of `Smooth/GaussianDensity.lean`: a
+  `ae_eq_zero_of_integral_eval_sqrt_two_mul_gaussian_weighted` of `ClassicalAnalysis/Gaussian/GaussianDensity.lean`: a
   function with `∫ |w|² e^{−|x|²/2} < ∞` orthogonal to
   every `e^{−|x|²/2} Q(√2 x)` vanishes, by the density of the polynomials in
-  `L²(e^{−|x|²/2} dx)` (`Smooth/GaussianDensity.lean`).
+  `L²(e^{−|x|²/2} dx)` (`ClassicalAnalysis/Gaussian/GaussianDensity.lean`).
 * **Theorem 1** — `evenCliffordFourierL2_toLp_ae_eq_integral`: `𝓕_{𝓗^σ}[f] = (2π)^{−m/2} ∫ K_σ(x, ·)
   f(x) dx` almost everywhere, for every Schwartz `f`; `memLp_evenCliffordFourierIntegral`,
   `evenCliffordFourierL2_toLp_eq_toLp` — the integral is square integrable and is `𝓕_{𝓗^σ}[f]` in

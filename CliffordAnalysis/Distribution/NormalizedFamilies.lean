@@ -15,7 +15,7 @@ public import CliffordAnalysis.Distribution.CliffordPowers
 * `distTStar`, `distUStar` — `T*_λ = π^{(λ+m)/2}T_λ/Γ((λ + m)/2)`,
   `T*_{−m−2ℓ} = π^{m/2−ℓ}/(2^{2ℓ}Γ(m/2 + ℓ)) ∂^{2ℓ}δ`, `U*_λ = π^{(λ+m+1)/2}U_λ/Γ((λ + m + 1)/2)`,
   `U*_{−m−2ℓ−1} = −π^{m/2−ℓ}/(2^{2ℓ+1}Γ(m/2 + ℓ + 1)) ∂^{2ℓ+1}δ` (the constants are
-  `tStarDeltaCoeff`, `uStarDeltaCoeff` of `Spherical/NormalizedRadialDistributions.lean`);
+  `tStarDeltaCoeff`, `uStarDeltaCoeff` of `ClassicalAnalysis/NormalizedRadial/Distributions.lean`);
   `signumTStar`, `signumUStar` — `ˢT*_λ`, `ˢU*_λ`;
 * (i)–(iii) for all `λ`: `vecMulD_distTStar` (`xT*_λ = (λ + m)/(2π) U*_{λ+1}`), `vecMulD_distUStar`
   (`xU*_λ = −T*_{λ+1}`), `diracD_distTStar` (`∂T*_λ = λU*_{λ−1}`), `diracD_distUStar`
@@ -41,6 +41,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 open scoped Distributions
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

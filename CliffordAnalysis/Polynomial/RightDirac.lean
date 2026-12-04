@@ -55,6 +55,8 @@ open scoped BigOperators
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Reversion on polynomials -/

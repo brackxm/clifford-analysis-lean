@@ -5,7 +5,9 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Distribution.RadialDeltaRelations
+public import ClassicalAnalysis.RadialDistribution.RadialDeltaRelations
+public import CliffordAnalysis.Distribution.Basic
+public import CliffordAnalysis.Spherical.Spin.Rotation
 
 /-!
 # Distributions with values in the complex Clifford algebra, and the cartesian operators
@@ -15,7 +17,7 @@ public import CliffordAnalysis.Distribution.RadialDeltaRelations
 Clifford algebra over `ℂ` of `Q(z) = −∑ zⱼ²` with generators `eⱼ`, `eⱼ² = −1`,
 `eⱼeₖ = −eₖeⱼ` (`cliffordE`, `cliffordE_mul_self`, `cliffordE_mul_comm_of_ne`). A distribution is
 a real-linear functional `CliffordDist m` on the real test functions `𝓓(ℝ^m)`, without topology
-(as in `Distribution/RadialDeltaRelations.lean`); Clifford constants act from the left and from
+(as in `ClassicalAnalysis/RadialDistribution/RadialDeltaRelations.lean`); Clifford constants act from the left and from
 the right (`lmulD`, `rmulD`), `ℂ` acts by scalars.
 
 * `coordMulD`, `coordDerivD` — `xⱼT` and `∂ⱼT`, `⟨xⱼT, φ⟩ = ⟨T, xⱼφ⟩`, `⟨∂ⱼT, φ⟩ = −⟨T, ∂ⱼφ⟩`;
@@ -42,6 +44,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 open scoped Distributions
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

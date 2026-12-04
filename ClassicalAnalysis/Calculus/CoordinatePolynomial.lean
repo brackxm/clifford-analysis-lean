@@ -15,7 +15,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 * `aeval_range_separatesPoints`, `aeval_range_topologicalClosure_eq_top`,
   `denseRange_aeval_of_injective` — **Stone–Weierstrass for polynomials in coordinates**: on a
   compact space, real polynomials in finitely or infinitely many continuous coordinate functions
-  that together separate points are dense in `C(X, ℝ)`.  The sphere (`Spherical/Completeness.lean`)
+  that together separate points are dense in `C(X, ℝ)`.  The sphere (`SphericalHarmonics/Completeness.lean`)
   and the closed ball (`Ball/CliffordGegenbauerCompleteness.lean`) are the two instances.
 * `eval_smul_of_isHomogeneous` — `R(cz) = cᵏ R(z)` for `R` homogeneous of degree `k`.
 * `multilinearPoly`, `eval_multilinearPoly`, `isHomogeneous_multilinearPoly` — a `k`-linear form

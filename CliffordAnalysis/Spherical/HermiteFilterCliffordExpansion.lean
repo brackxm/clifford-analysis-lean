@@ -479,9 +479,6 @@ theorem smoothScalarPartialMulti_comp_toLp (α : Fin m → ℕ) (g : EuclideanSp
   | nil => rfl
   | cons j l ih => rw [List.foldr_cons, ih, hit, List.foldr_cons]
 
-@[deprecated (since := "2026-11-18")]
-alias smoothScalarMultiPartial_comp_toLp := smoothScalarPartialMulti_comp_toLp
-
 /-- Directional derivatives commute with `toLp`, for every `g`. -/
 theorem iterate_lineDeriv_comp_toLp (k : ℕ) (u : EuclideanPoint m)
     (g : EuclideanSpace ℝ (Fin m) → ℝ) :

@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Scalar.Fischer
+public import CliffordAnalysis.Polynomial.ScalarFischerBridge
 public import CliffordAnalysis.Smooth.Laplacian
 
 /-!
@@ -40,7 +40,11 @@ finite-dimensional.
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
+
+open ClassicalAnalysis
 
 open Laplacian
 open scoped ContDiff
@@ -204,6 +208,6 @@ theorem ScalarHarmonic.harmonicAtL2
     rw [← scalarCoordinateCLM_cliffordCoordinatesL2_ofMvPolynomial p]
     exact (scalarCoordinateCLM n).contDiff.comp_contDiffAt y
       ((hsmooth.contDiff_cliffordCoordinatesL2.of_le (by simp)).contDiffAt)
-  · rw [hp.laplacian_scalarRealizeL2_eq_zero]
+  · rw [ScalarHarmonic.laplacian_scalarRealizeL2_eq_zero hp]
 
 end CliffordAnalysis

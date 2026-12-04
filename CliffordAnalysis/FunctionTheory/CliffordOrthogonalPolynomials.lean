@@ -266,12 +266,6 @@ theorem ofClifford_one_mem_homogeneousMonogenicSubmodule :
   (mem_homogeneousMonogenicSubmodule _).2
     ⟨CliffordPolynomial.ofClifford_mem_degree_zero 1, polynomialDirac_ofClifford 1⟩
 
-theorem cliffordPolynomialRealize_ofClifford_one (x : EuclideanPoint m) :
-    cliffordPolynomialRealize m (CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra m)) x =
-      1 := by
-  rw [CliffordPolynomial.ofClifford, cliffordPolynomialRealize_tmul]
-  simp
-
 /-- **[BDeSS05, §4]**: `H_{2n,m}(x) = 2ⁿ n! L_n^{(m/2−1)}(−x²/2)` and
 `H_{2n+1,m}(x) = 2ⁿ n! x L_n^{(m/2)}(−x²/2)`, `−x²/2 = |x|²/2`, for [DSS92]'s `H_s(1) = (x − ∂)ˢ 1`. -/
 theorem cliffordHermite_one_laguerre (s : ℕ) (x : EuclideanPoint m) :

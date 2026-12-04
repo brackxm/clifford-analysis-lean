@@ -219,7 +219,7 @@ theorem one_add_ι_mul_eq_inversion {x ζ : EuclideanPoint n} (hx : euclideanNor
     (hζ : euclideanNormSq ζ = 1) :
     ιₙ (x - ζ) * ιₙ ζ = ιₙ x * (ιₙ ((euclideanNormSq x)⁻¹ • x - ζ) * ιₙ ζ * ιₙ ζ) := by
   have hu := ι_mul_ι_self_of_euclideanNormSq_eq_one hζ
-  have hxx := ι_mul_ι_self_eq_neg_normSq x
+  have hxx := CliffordAnalysis.ι_mul_ι_self x
   rw [mul_assoc _ (ιₙ ζ) (ιₙ ζ), hu, mul_neg_one, map_sub, sub_mul, hu, map_sub, map_smul,
     neg_sub, mul_sub, mul_smul_comm, hxx, smul_smul, mul_neg, inv_mul_cancel₀ hx, neg_smul,
     one_smul]
@@ -252,7 +252,7 @@ theorem cauchyTransform_eq_inversion (hn : 1 ≤ n) (f : CliffordSphereL2 n) {x 
     ← L.integral_comp_comm (integrable_ballCauchyIntegrand
       (integrable_coord_sphereL2Clifford _) hy), ← integral_smul]
   refine integral_congr_ae ?_
-  filter_upwards [sphereL2Clifford_spherePositionL2 f] with u hu
+  filter_upwards [CliffordAnalysis.sphereL2Clifford_spherePositionL2_ae_eq f] with u hu
   have hun := euclideanNormSq_euclideanSpaceEquiv u
   rw [hu, map_smul, hLa, smul_smul, euclideanNorm_sub_inv_smul hx0 hun, ← mul_assoc, ← mul_assoc,
     one_add_ι_mul_eq_inversion hs0 hun, euclideanNorm_sub_comm x]

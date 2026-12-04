@@ -181,10 +181,6 @@ theorem val_eq_zero (f : QuaternionBergmanSpace k hΩ) {x : EuclideanPoint 4} (h
     f.val x = 0 :=
   (FunctionSubspace.val_mem f).2 x hx
 
-@[deprecated (since := "2026-11-18")] alias val_injective := FunctionSubspace.val_injective
-@[deprecated (since := "2026-11-18")] alias val_add := FunctionSubspace.val_add
-@[deprecated (since := "2026-11-18")] alias val_sub := FunctionSubspace.val_sub
-
 theorem val_smul (r : ℝ) (f : QuaternionBergmanSpace k hΩ) :
     (r • f).val = fun x => f.val x * (r : ℍ) :=
   funext fun _ => (Quaternion.mul_coe_eq_smul _ _).symm

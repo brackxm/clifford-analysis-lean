@@ -36,6 +36,8 @@ noncomputable section
 
 open scoped Distributions ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {m : ℕ}

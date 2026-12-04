@@ -9,6 +9,7 @@ public import CliffordAnalysis.Hardy.HypersurfaceBoundaryValues
 public import CliffordAnalysis.Hardy.HypersurfaceSzego
 public import CliffordAnalysis.Smooth.NormalConjugatedDirac
 public import CliffordAnalysis.FunctionTheory.RadialConjugate
+public import ClassicalAnalysis.SmoothDomain.UnitBallDomain
 
 /-!
 # Extension of the unit normal off a smooth closed hypersurface
@@ -55,6 +56,10 @@ Errata and departures:
   (`exists_not_smoothMonogenicOnNhd_szegoExtension`), not for all: for `f ∈ H₂⁺(∂Ω)`,
   `F = C[f]` (`szegoExtension_of_mem_hardyPlusBoundary`).
 
+The collar `normalCollar` and the unit ball `unitBallDomain`, Clifford-free, are
+`ClassicalAnalysis/SmoothDomain/UnitBallDomain.lean`, split from this file on 2026-12-02 (decision
+D26).
+
 See the reference key in `references.md`.
 -/
 
@@ -75,11 +80,6 @@ section NormalExtension
 
 variable {m : ℕ} (D : SmoothDomain m)
 
-/-- **The collar `Ñ` of `∂Ω`** on which the normal extends: the open set where `∇ρ ≠ 0`, in the
-coordinates `EuclideanPoint m`. -/
-def normalCollar : Set (EuclideanPoint m) :=
-  (euclideanSpaceEquiv m).symm ⁻¹' {x | gradient D.ρ x ≠ 0}
-
 /-- **The extended unit normal** `N(x) = ∇ρ(x)/|∇ρ(x)|` [BDeS08, p. 17], as a Clifford vector
 (`0` where `∇ρ = 0`). -/
 def normalExtension (x : EuclideanPoint m) : EuclideanCliffordAlgebra m :=
@@ -92,10 +92,6 @@ def definingDirac (x : EuclideanPoint m) : EuclideanCliffordAlgebra m :=
     (D.ρ ((euclideanSpaceEquiv m).symm y))) x
 
 variable {D}
-
-/-- The collar is open. -/
-theorem isOpen_normalCollar : IsOpen (normalCollar D) :=
-  D.isOpen_gradient_ne_zero.preimage (euclideanSpaceEquiv m).symm.continuous
 
 /-- The collar contains the boundary. -/
 theorem domainBoundary_subset_normalCollar : domainBoundary D ⊆ normalCollar D :=
@@ -605,38 +601,6 @@ end Extension
 
 section UnitBall
 
-/-- The defining function `ρ(x) = |x|² − 1` of the unit ball. -/
-def unitBallDefining (m : ℕ) (x : EuclideanSpace ℝ (Fin m)) : ℝ := ‖x‖ ^ 2 - 1
-
-/-- `∇(|x|² − 1) = 2x`. -/
-theorem gradient_unitBallDefining {m : ℕ} (x : EuclideanSpace ℝ (Fin m)) :
-    gradient (unitBallDefining m) x = (2 : ℝ) • x := by
-  have h : HasFDerivAt (unitBallDefining m) (2 • innerSL ℝ x) x :=
-    (hasStrictFDerivAt_norm_sq x).hasFDerivAt.sub_const 1
-  rw [hasFDerivAt_iff_hasGradientAt] at h
-  rw [h.gradient]
-  apply (toDual ℝ (EuclideanSpace ℝ (Fin m))).injective
-  rw [LinearIsometryEquiv.apply_symm_apply]
-  ext y
-  simp [toDual_apply_apply, two_mul]
-
-/-- **The unit ball** `{|x| < 1}` as a smooth domain, with `ρ(x) = |x|² − 1`. -/
-def unitBallDomain (m : ℕ) : SmoothDomain m where
-  ρ := unitBallDefining m
-  contDiff := (contDiff_norm_sq ℝ).sub contDiff_const
-  isCompact_le_one := by
-    refine (isCompact_closedBall (0 : EuclideanSpace ℝ (Fin m)) 2).of_isClosed_subset
-      (isClosed_le ((continuous_norm.pow 2).sub continuous_const) continuous_const) fun x hx => ?_
-    simp only [mem_ofPred_eq, unitBallDefining] at hx
-    rw [mem_closedBall, dist_zero_right]
-    nlinarith [norm_nonneg x]
-  gradient_ne_zero x hx := by
-    rw [gradient_unitBallDefining]
-    intro h
-    have hx0 : x = 0 := (smul_eq_zero.1 h).resolve_left two_ne_zero
-    simp [unitBallDefining, hx0] at hx
-  exists_neg := ⟨0, by simp [unitBallDefining]⟩
-
 variable {n : ℕ}
 
 local notation "𝔢" => euclideanSpaceEquiv (n + 1)
@@ -659,14 +623,6 @@ theorem normalExtension_unitBallDomain :
     rw [euclideanNorm]
     norm_num
     field_simp
-
-/-- **The collar of the unit ball is `ℝ^{n+1} ∖ {0}`**. -/
-theorem normalCollar_unitBallDomain : normalCollar (unitBallDomain (n + 1)) = {0}ᶜ := by
-  ext x
-  have hρ : (unitBallDomain (n + 1)).ρ = unitBallDefining (n + 1) := rfl
-  simp only [normalCollar, mem_preimage, mem_ofPred_eq, hρ, gradient_unitBallDefining,
-    mem_compl_iff, mem_singleton_iff, ne_eq, smul_eq_zero, two_ne_zero, false_or]
-  exact (map_eq_zero_iff _ (𝔢).symm.injective).not
 
 /-- The point `½ e₁` lies in `Ñ ∩ Ω⁺` for the unit ball. -/
 theorem half_mem_normalCollar_inter_domainInner_unitBallDomain :

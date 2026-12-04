@@ -74,6 +74,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## The Cauchy integral formula on an annulus, for `W`-valued functions -/

@@ -26,6 +26,8 @@ noncomputable section
 
 open CliffordAlgebra
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

@@ -43,6 +43,8 @@ open CliffordAlgebra
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 variable {m : ℕ}
 
 /-- `v ↦ ∑ vₚ γₚ`, as a `ℂ`-linear map. -/

@@ -6,8 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionBergmanInductiveLimit
-public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionBergmanSeparable
+public import CliffordAnalysis.FunctionTheory.Quaternion.QuaternionBergmanFunctionalCompletion
 
 /-!
 # The comparator challenge: [Bra74]
@@ -18,7 +17,9 @@ its statements, word for word, with `sorry`, importing what it imports.
 
 public section
 
-open MeasureTheory Set Filter Topology
+open MeasureTheory Set Filter Topology UniformSpace
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis.Comparator.Bra74
 
@@ -98,5 +99,104 @@ theorem definition_4_3 {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω) {x t : Eu
     (hcx : Tendsto (fun k => (quaternionBergmanKernel k Ω x x).re) atTop (𝓝 c))
     (hct : Tendsto (fun k => (quaternionBergmanKernel k Ω t t).re) atTop (𝓝 d)) :
     ∃ L : ℍ, Tendsto (fun k => quaternionBergmanKernel (k + 1) Ω x t) atTop (𝓝 L) := sorry
+
+/-- **[Bra74, §4], p. 570**: the completed space `Â(Ω, ℍ)` of `A(Ω, ℍ)` with
+`⟨f̂, ĝ⟩_Â = lim ⟨fₙ, gₙ⟩` and `‖f̂‖_Â = lim ‖fₙ‖`, for Cauchy sequences `fₙ ∈ A_{kₙ}`,
+`gₙ ∈ A_{lₙ}` with classes `f̂`, `ĝ`, is a Hilbert space containing `A` as a dense subspace. -/
+theorem section_4_completion {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω) {kk ll : ℕ → ℕ}
+    {F G : ℕ → EuclideanPoint 4 → ℍ} (hF : ∀ n, IsQuaternionBergman (kk n) Ω (F n))
+    (hG : ∀ n, IsQuaternionBergman (ll n) Ω (G n)) {f g : Completion (QuaternionBergmanUnion hΩ)}
+    (hf : Tendsto (fun n => (QuaternionBergmanUnion.ofBergman (hF n) :
+      Completion (QuaternionBergmanUnion hΩ))) atTop (𝓝 f))
+    (hg : Tendsto (fun n => (QuaternionBergmanUnion.ofBergman (hG n) :
+      Completion (QuaternionBergmanUnion hΩ))) atTop (𝓝 g)) :
+    (Tendsto (fun n => quaternionBergmanInner (max (kk n) (ll n)) Ω (F n) (G n)) atTop
+        (𝓝 (QuaternionFunctionalCompletion.completionQuaternionInner f g)) ∧
+      Tendsto (fun n => quaternionBergmanNorm (kk n) Ω (F n)) atTop (𝓝 ‖f‖)) ∧
+    CompleteSpace (Completion (QuaternionBergmanUnion hΩ)) ∧
+      DenseRange ((↑) : QuaternionBergmanUnion hΩ → Completion (QuaternionBergmanUnion hΩ)) := sorry
+
+/-- **[Bra74, Definition 4.1], p. 571**: a Cauchy sequence `f = (fₙ)` of `A` generates the function
+`f_r(y) = lim fₙ(y)`, `y ∈ Ω₀`, of `A_r(Ω, ℍ)`, and `A_r = {f_r : f ∈ Â which generates f_r}`. -/
+theorem definition_4_1 {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω) :
+    (∀ (kk : ℕ → ℕ) (F : ℕ → EuclideanPoint 4 → ℍ), (∀ n, IsQuaternionBergman (kk n) Ω (F n)) →
+      (∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N,
+        quaternionBergmanNorm (max (kk m) (kk n)) Ω (fun x => F m x - F n x) < ε) →
+      ∃ f_r : QuaternionFunctionalCompletion hΩ, ∀ y : quaternionOmegaZero Ω,
+        Tendsto (fun n => F n y) atTop (𝓝 (f_r y))) ∧
+    ∀ f_r : QuaternionFunctionalCompletion hΩ, ∃ (kk : ℕ → ℕ) (F : ℕ → EuclideanPoint 4 → ℍ),
+      (∀ n, IsQuaternionBergman (kk n) Ω (F n)) ∧ (∀ ε > 0, ∃ N, ∀ m ≥ N, ∀ n ≥ N,
+        quaternionBergmanNorm (max (kk m) (kk n)) Ω (fun x => F m x - F n x) < ε) ∧
+      ∀ y : quaternionOmegaZero Ω, Tendsto (fun n => F n y) atTop (𝓝 (f_r y)) := sorry
+
+/-- **[Bra74, Lemma 4.3], p. 571**: the subspace `L` of `Â`, the Cauchy sequences with
+`lim fₙ(t) = 0` for all `t ∈ Ω₀`, is closed in `Â`. -/
+theorem lemma_4_3 {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω) {kk : ℕ → ℕ}
+    {F : ℕ → EuclideanPoint 4 → ℍ} (hF : ∀ n, IsQuaternionBergman (kk n) Ω (F n))
+    {f : Completion (QuaternionBergmanUnion hΩ)}
+    (hf : Tendsto (fun n => (QuaternionBergmanUnion.ofBergman (hF n) :
+      Completion (QuaternionBergmanUnion hΩ))) atTop (𝓝 f)) :
+    (f ∈ FunctionalCompletion.nullSpace (quaternionEval hΩ) ↔
+      ∀ t : quaternionOmegaZero Ω, Tendsto (fun n => F n t) atTop (𝓝 0)) ∧
+    IsClosed (FunctionalCompletion.nullSpace (quaternionEval hΩ) :
+      Set (Completion (QuaternionBergmanUnion hΩ))) := sorry
+
+/-- **[Bra74, Corollary 4.3], p. 571**: each `f ∈ Â` has a unique decomposition `f = Qf + Pf`,
+`Qf ∈ L`, `Pf ∈ L^⊥`. -/
+theorem corollary_4_3 {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω)
+    (f : Completion (QuaternionBergmanUnion hΩ)) :
+    ∃! p : Completion (QuaternionBergmanUnion hΩ) × Completion (QuaternionBergmanUnion hΩ),
+      p.1 ∈ FunctionalCompletion.nullSpace (quaternionEval hΩ) ∧
+        p.2 ∈ (FunctionalCompletion.nullSpace (quaternionEval hΩ))ᗮ ∧ f = p.1 + p.2 := sorry
+
+/-- **[Bra74, Lemma 4.4], pp. 571–572**: two Cauchy sequences `f` and `g` of `A` generate the same
+function in `A_r` iff `f − g ∈ L`. -/
+theorem lemma_4_4 {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω) {kk ll : ℕ → ℕ}
+    {F G : ℕ → EuclideanPoint 4 → ℍ} (hF : ∀ n, IsQuaternionBergman (kk n) Ω (F n))
+    (hG : ∀ n, IsQuaternionBergman (ll n) Ω (G n)) {f g : Completion (QuaternionBergmanUnion hΩ)}
+    (hf : Tendsto (fun n => (QuaternionBergmanUnion.ofBergman (hF n) :
+      Completion (QuaternionBergmanUnion hΩ))) atTop (𝓝 f))
+    (hg : Tendsto (fun n => (QuaternionBergmanUnion.ofBergman (hG n) :
+      Completion (QuaternionBergmanUnion hΩ))) atTop (𝓝 g)) :
+    (∀ y : quaternionOmegaZero Ω, Tendsto (fun n => F n y - G n y) atTop (𝓝 0)) ↔
+      f - g ∈ FunctionalCompletion.nullSpace (quaternionEval hΩ) := sorry
+
+/-- **[Bra74, Definition 4.2], p. 572**: if `f` (resp. `g`) generates `f_r` (resp. `g_r`),
+`⟨f_r, g_r⟩_r = ⟨Pf, Pg⟩_Â` and `‖f_r‖_r = ‖Pf‖_Â`; these are an inner product and its norm. -/
+theorem definition_4_2 {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω)
+    (f g : Completion (QuaternionBergmanUnion hΩ)) :
+    QuaternionFunctionalCompletion.quaternionInner
+        (FunctionalCompletion.ofCompletion (quaternionEval hΩ) f)
+        (FunctionalCompletion.ofCompletion (quaternionEval hΩ) g) =
+      QuaternionFunctionalCompletion.completionQuaternionInner
+        ((FunctionalCompletion.nullSpace (quaternionEval hΩ))ᗮ.starProjection f)
+        ((FunctionalCompletion.nullSpace (quaternionEval hΩ))ᗮ.starProjection g) ∧
+    ‖FunctionalCompletion.ofCompletion (quaternionEval hΩ) f‖ =
+      ‖(FunctionalCompletion.nullSpace (quaternionEval hΩ))ᗮ.starProjection f‖ := sorry
+
+/-- **[Bra74, Theorem 4.1], p. 572**: `A_r(Ω, ℍ)` is complete. -/
+theorem theorem_4_1 {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω) :
+    CompleteSpace (QuaternionFunctionalCompletion hΩ) := sorry
+
+/-- **[Bra74, Theorem 4.2], p. 573**: `K_∞(x, t)` is the reproducing kernel of `A_r(Ω, ℍ)`: for
+`t ∈ Ω₀`, `K_∞(·, t) ∈ A_r` and `⟨K_∞(x, t), f_r(x)⟩_r = f_r(t)` for every `f_r ∈ A_r`. -/
+theorem theorem_4_2 {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω) (t : quaternionOmegaZero Ω) :
+    ∃ K : QuaternionFunctionalCompletion hΩ,
+      (∀ x : quaternionOmegaZero Ω, K x = quaternionBergmanKernelLim Ω x t) ∧
+      ∀ f_r : QuaternionFunctionalCompletion hΩ,
+        QuaternionFunctionalCompletion.quaternionInner K f_r = f_r t := sorry
+
+/-- **[Bra74, Theorem 4.3], p. 573**: `A₀(Ω, ℍ) = {f₀ : ∃ f ∈ A(Ω, ℍ), f(x) = f₀(x), x ∈ Ω₀}` is a
+dense subspace of `A_r(Ω, ℍ)`. -/
+theorem theorem_4_3 {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω) :
+    (∀ (k : ℕ) (f : EuclideanPoint 4 → ℍ), IsQuaternionBergman k Ω f →
+      ∃ f₀ : QuaternionFunctionalCompletion hΩ, ∀ x : quaternionOmegaZero Ω, f₀ x = f x) ∧
+    ∀ (f_r : QuaternionFunctionalCompletion hΩ), ∀ ε > 0, ∃ (k : ℕ) (f : EuclideanPoint 4 → ℍ),
+      IsQuaternionBergman k Ω f ∧ ∃ f₀ : QuaternionFunctionalCompletion hΩ,
+        (∀ x : quaternionOmegaZero Ω, f₀ x = f x) ∧ ‖f_r - f₀‖ < ε := sorry
+
+/-- **[Bra74, Theorem 4.4], p. 574**: `A_r(Ω, ℍ)` is separable. -/
+theorem theorem_4_4 {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω) :
+    TopologicalSpace.SeparableSpace (QuaternionFunctionalCompletion hΩ) := sorry
 
 end CliffordAnalysis.Comparator.Bra74

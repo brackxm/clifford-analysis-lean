@@ -36,6 +36,8 @@ open scoped BigOperators
 
 namespace CliffordAnalysis
 
+open ClassicalAnalysis
+
 /-- `Cl_{0,m} → Cl_{0,m+1}`, `eⱼ ↦ eⱼ₊₁`: the algebra of `ℝ^m` in that of `ℝ^{m+1} = ℝ × ℝ^m`. -/
 def cliffordShift (m : ℕ) : EuclideanCliffordAlgebra m →ₐ[ℝ] EuclideanCliffordAlgebra (m + 1) :=
   CliffordAlgebra.map

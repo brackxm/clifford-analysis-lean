@@ -22,7 +22,7 @@ the principal power `t^α`, `α > 0`, are Beta integrals: for `n ≥ 2`, with `�
 and `S_0(α) = −(sin πα)/2 B(α/2 + 1, (m−1)/2)`; the integral over `[−1, 0]` is turned over by
 `t ↦ −t`, where `(−u)^β = u^β e^{iπβ}`, and
 `∫₀¹ u^β (1 − u²)^γ du = Γ((β+1)/2) Γ(γ+1)/(2Γ((β+1)/2+γ+1))` by `u = √s`
-(`integral_rpow_mul_one_sub_sq_rpow`); for `n = 2` the weight is Chebyshev's `(1 − t²)^{−1/2}` and
+(`ClassicalAnalysis.integral_rpow_mul_one_sub_sq_rpow`, `Gegenbauer/Orthogonality`); for `n = 2` the weight is Chebyshev's `(1 − t²)^{−1/2}` and
 `σ(S⁰) = 2` (`funkHeckeCoefficient_zero_eq_intervalIntegral`). The recurrences of
 `GeneralizedPower/PlaneWaveRecurrence.lean` then give, for every `k` and `α > 0`, `n ≥ 2`,
 
@@ -47,60 +47,6 @@ namespace CliffordAnalysis
 open ClassicalAnalysis
 
 variable {n : ℕ}
-
-/-- **`∫₀¹ u^β (1 − u²)^γ du = Γ((β+1)/2) Γ(γ+1) / (2 Γ((β+1)/2 + γ + 1))`**, `β, γ > −1`: the Beta
-integral after `u = √s`. -/
-theorem integral_rpow_mul_one_sub_sq_rpow {β γ : ℝ} (hβ : -1 < β) (hγ : -1 < γ) :
-    ∫ u in (0 : ℝ)..1, u ^ β * (1 - u ^ 2) ^ γ =
-      Real.Gamma ((β + 1) / 2) * Real.Gamma (γ + 1) /
-        (2 * Real.Gamma ((β + 1) / 2 + γ + 1)) := by
-  set a : ℝ := (β - 1) / 2
-  set g : ℝ → ℝ := (Iio (1 : ℝ)).indicator fun y => y ^ a * (1 - y) ^ γ
-  have hsub := integral_comp_rpow_Ioi_of_pos (g := g) (p := 2) (by norm_num)
-  have hR : ∫ y in Ioi (0 : ℝ), g y = ∫ y in (0 : ℝ)..1, y ^ a * (1 - y) ^ γ := by
-    rw [setIntegral_indicator measurableSet_Iio, Ioi_inter_Iio, intervalIntegral.integral_of_le
-      zero_le_one, integral_Ioc_eq_integral_Ioo]
-  have hL : ∫ x in Ioi (0 : ℝ), ((2 : ℝ) * x ^ ((2 : ℝ) - 1)) • g (x ^ (2 : ℝ)) =
-      2 * ∫ u in (0 : ℝ)..1, u ^ β * (1 - u ^ 2) ^ γ := by
-    have hpt : ∀ x ∈ Ioi (0 : ℝ), ((2 : ℝ) * x ^ ((2 : ℝ) - 1)) • g (x ^ (2 : ℝ)) =
-        (Iio (1 : ℝ)).indicator (fun u => 2 * (u ^ β * (1 - u ^ 2) ^ γ)) x := by
-      intro x hx
-      have hx0 : 0 < x := hx
-      have hx2 : x ^ (2 : ℝ) = x ^ 2 := by rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num,
-        Real.rpow_natCast]
-      simp only [g, hx2, smul_eq_mul]
-      by_cases h1 : x < 1
-      · have h2 : x ^ 2 < 1 := by nlinarith
-        rw [indicator_of_mem (show x ^ 2 ∈ Iio (1 : ℝ) from h2),
-          indicator_of_mem (show x ∈ Iio (1 : ℝ) from h1)]
-        have e : (x ^ 2) ^ a = x ^ (β - 1) := by
-          rw [← Real.rpow_natCast x 2, ← Real.rpow_mul hx0.le]
-          congr 1; simp only [a]; push_cast; ring
-        rw [e, show (2 : ℝ) - 1 = 1 by norm_num, Real.rpow_one]
-        have e2 : x * x ^ (β - 1) = x ^ β := by
-          have := Real.rpow_add hx0 1 (β - 1)
-          rw [Real.rpow_one] at this
-          rw [← this]; congr 1; ring
-        calc 2 * x * (x ^ (β - 1) * (1 - x ^ 2) ^ γ)
-            = 2 * ((x * x ^ (β - 1)) * (1 - x ^ 2) ^ γ) := by ring
-          _ = _ := by rw [e2]
-      · have h2 : ¬ x ^ 2 < 1 := by push Not at h1 ⊢; nlinarith
-        rw [indicator_of_notMem (show x ^ 2 ∉ Iio (1 : ℝ) from h2),
-          indicator_of_notMem (show x ∉ Iio (1 : ℝ) from h1), mul_zero]
-    rw [setIntegral_congr_fun measurableSet_Ioi hpt, setIntegral_indicator measurableSet_Iio,
-      Ioi_inter_Iio, ← integral_Ioc_eq_integral_Ioo, ← intervalIntegral.integral_of_le zero_le_one,
-      intervalIntegral.integral_const_mul]
-  have hB := integral_rpow_mul_one_sub_rpow (a := a) (b := γ) (by simp only [a]; linarith) hγ
-  rw [hL, hR, hB] at hsub
-  have ha1 : a + 1 = (β + 1) / 2 := by simp only [a]; ring
-  have ha2 : a + γ + 2 = (β + 1) / 2 + γ + 1 := by simp only [a]; ring
-  rw [ha1, ha2] at hsub
-  have hΓ : 0 < Real.Gamma ((β + 1) / 2 + γ + 1) := Real.Gamma_pos_of_pos (by linarith)
-  rw [eq_div_iff (by positivity)]
-  calc (∫ u in (0 : ℝ)..1, u ^ β * (1 - u ^ 2) ^ γ) * (2 * Real.Gamma ((β + 1) / 2 + γ + 1))
-      = (2 * ∫ u in (0 : ℝ)..1, u ^ β * (1 - u ^ 2) ^ γ) * Real.Gamma ((β + 1) / 2 + γ + 1) := by
-        ring
-    _ = _ := by rw [hsub, div_mul_cancel₀ _ hΓ.ne']
 
 /-! ## The principal power on the real line -/
 

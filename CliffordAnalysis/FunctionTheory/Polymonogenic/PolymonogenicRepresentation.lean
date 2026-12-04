@@ -35,6 +35,8 @@ noncomputable section
 open MeasureTheory Set Filter Topology
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}
@@ -197,17 +199,6 @@ theorem ckCoords_eq_integral_of_hasCompactSupport (k : ℕ)
     rw [show x - t = -(t - x) by abel, ckPolyFundamentalSolution_neg, smul_mul_assoc, map_smul]
   · rw [ckPointDirac_iterate_eq_zero_of_notMem_tsupport (k + 1)
       (hsupp t (not_lt.1 fun h => ht h)), mul_zero, map_zero, smul_zero]
-
-/-- `ψf` is of class `C^{k+1}` on `ℝ^{n+1}` for `f ∈ C_{k+1}(Ω)` and `ψ` smooth with
-`tsupport ψ ⊆ Ω`: `ClassicalAnalysis.contDiff_smul_of_tsupport_subset` in the coordinates. -/
-@[deprecated "use `ClassicalAnalysis.contDiff_smul_of_tsupport_subset`" (since := "2026-11-18")]
-theorem contDiff_smul_of_tsupport_subset {m : ℕ} {Ω : Set (EuclideanPoint (n + 1))}
-    (hΩ : IsOpen Ω) {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra n}
-    (hf : ContDiffOn ℝ m (fun y => 𝔈 n (f y)) Ω) {ψ : EuclideanPoint (n + 1) → ℝ}
-    (hψ : ContDiff ℝ ∞ ψ) (hψΩ : tsupport ψ ⊆ Ω) :
-    ContDiff ℝ m (fun y => 𝔈 n (ψ y • f y)) := by
-  simpa only [map_smul] using ClassicalAnalysis.contDiff_smul_of_tsupport_subset hΩ
-    (hψ.of_le (by exact_mod_cast le_top)) hψΩ hf
 
 /-- **[DB79, Theorem 4.1]**, the representation formula on a compact set: for `f ∈ C_{k+1}(Ω)` and
 `ψ` smooth with compact support in `Ω`, `ψ(x) = 1`, `f(x) = ∫ g_{k+1}(x − t) D^{k+1}(ψf)(t) dt`. -/

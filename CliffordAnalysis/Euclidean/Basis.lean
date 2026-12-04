@@ -7,7 +7,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Euclidean.Frame
-public import Mathlib.Algebra.CharP.Invertible
 public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
 
@@ -45,6 +44,8 @@ structure and are candidates for mathlib.
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-- The standard Euclidean vector-space basis used to coordinatize the
@@ -70,7 +71,7 @@ product `e_{i₁} ⋯ e_{i_k}` over `s` in increasing order.  So every basis wri
 `e_S ⊗ x^α` downstream — `Polynomial/MonomialBasis.lean`,
 `Polynomial/DegreeOneBasis.lean`, `Polynomial/HomogeneousBasis.lean`, `CK/Basis.lean`,
 `CK/FueterBasis.lean` — is explicit in the classical sense, and `cliffordScalarCoord`
-(`Scalar/Fischer.lean`) is the coefficient of `e_∅ = 1`. -/
+(`ClassicalAnalysis/PolynomialFischer/Fischer.lean`) is the coefficient of `e_∅ = 1`. -/
 def euclideanCliffordBasis (n : ℕ) :
     Module.Basis (Finset (Fin n)) ℝ (EuclideanCliffordAlgebra n) :=
   ((euclideanVectorBasis n).ExteriorAlgebra).map

@@ -7,6 +7,7 @@ module
 
 public import ClassicalAnalysis.Subharmonic.CircleMean
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import Mathlib.MeasureTheory.Integral.CircleAverage
 
 /-!
 # Integration over a closed disc in polar coordinates
@@ -150,9 +151,8 @@ theorem square_eq {c : ℂ} {r0 r1 : ℝ} (r0p : 0 ≤ r0) :
   simp only [Function.comp] at im
   simp only [e, im, i]
 
-/-- `exp (t * I) = cos t + sin t * I` -/
-theorem exp_of_im (t : ℝ) : exp (t * I) = cos t + sin t * I := by
-  simp [Complex.ext_iff, Complex.cos_ofReal_re, Complex.sin_ofReal_re]
+@[deprecated Complex.exp_ofReal_mul_I (since := "2026-12-02")]
+alias exp_of_im := Complex.exp_ofReal_mul_I
 
 theorem Complex.cos_eq_cos (t : ℝ) : Complex.cos t = ↑(Real.cos t) := by simp
 
@@ -179,7 +179,7 @@ theorem arg_exp_of_im (t : ℝ) : ∃ n : ℤ, arg (exp (t * I)) = t - 2 * π * 
         _ ≥ π + 2 * π * (t * (2 * π)⁻¹ - 1 / 2) := by bound
         _ = 2 * π * (2 * π)⁻¹ * t := by ring
         _ = t := by field_simp [Real.two_pi_pos.ne']
-  rw [e, exp_of_im, ← Complex.cos_eq_cos, ← Complex.sin_eq_sin, Complex.arg_cos_add_sin_mul_I ts]
+  rw [e, Complex.exp_ofReal_mul_I, ← Complex.cos_eq_cos, ← Complex.sin_eq_sin, Complex.arg_cos_add_sin_mul_I ts]
 
 /-- `realCircleMap` is injective on the square -/
 theorem rcm_inj {c : ℂ} {r0 r1 : ℝ} (r0p : 0 ≤ r0) : InjOn (realCircleMap c) (square r0 r1) := by
@@ -213,11 +213,8 @@ end FubiniHelper
 open RealCircleMap
 open FubiniHelper
 
-/-- `circleMap c` is jointly continuous in the radius and the angle (`ray`'s
-`continuous_circleMap_full`, `Ray/Misc/Circle.lean`). -/
-theorem continuous_circleMap_full {c : ℂ} :
-    Continuous fun x : ℝ × ℝ ↦ circleMap c x.1 x.2 := by
-  unfold circleMap; fun_prop
+@[deprecated Real.circleMap.continuous (since := "2026-12-02")]
+alias continuous_circleMap_full := Real.circleMap.continuous
 
 /-- Inverse lemma for fubini_ball -/
 theorem measurable_symm_equiv_inverse {z : ℂ} :
@@ -257,7 +254,7 @@ theorem fubini_annulus {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     apply ContinuousOn.integrableOn_compact
     · exact IsCompact.prod isCompact_Icc isCompact_Icc
     · apply ContinuousOn.smul continuous_fst.continuousOn
-      apply fc.comp continuous_circleMap_full.continuousOn
+      apply fc.comp Real.circleMap.continuous.continuousOn
       intro x xs
       simp only [Icc_prod_Icc, mem_Icc, Prod.le_def] at xs
       have x0 : 0 ≤ x.1 := by linarith

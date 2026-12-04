@@ -58,6 +58,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Metric
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Passing first-order operators to the limit -/

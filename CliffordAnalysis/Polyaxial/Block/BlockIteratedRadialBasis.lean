@@ -52,6 +52,8 @@ noncomputable section
 
 open Finset
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Two blocks -/

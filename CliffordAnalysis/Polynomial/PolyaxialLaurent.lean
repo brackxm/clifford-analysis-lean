@@ -7,6 +7,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polynomial.Polyaxial
+public import ClassicalAnalysis.Sphere.PolySphere
 
 /-!
 # The Laurent equations for polyaxially monogenic polynomials
@@ -55,6 +56,9 @@ is `Spherical/Polyaxial/PolyaxialOrthogonality.lean`. The `L²` decomposition on
 `C⁺_{m_j,k_j}` is `Harmonic/Polyaxial/PolySphereSignKernel.lean`; the locally uniform convergence of Theorem 2.3.3 on a ball about
 the origin is `Polyaxial/PolyaxialExpansion.lean`.
 
+The block radius `blockRadiusSq S = ∑_{j ∈ S} x_j²` is `ClassicalAnalysis/Sphere/PolySphere.lean`
+(2026-12-02, decision D26).
+
 See the reference key in `references.md`.
 -/
 
@@ -63,6 +67,8 @@ See the reference key in `references.md`.
 noncomputable section
 
 open scoped BigOperators
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
@@ -172,29 +178,11 @@ theorem blockDirac_scalarMul {n : ℕ} (S : Finset (Fin n)) (g : MvPolynomial (F
 
 /-! ### Radial factors -/
 
-/-- The squared block radius `r_S² = ∑_{i ∈ S} xᵢ²`. -/
-def blockRadiusSq {n : ℕ} (S : Finset (Fin n)) : MvPolynomial (Fin n) ℝ :=
-  ∑ i ∈ S, MvPolynomial.X i ^ 2
-
 /-- The radial polynomial `G(r_1², …, r_N²)` of a real polynomial `G` in `N` variables, for
 blocks `M_j`. -/
 def blockRadial {n N : ℕ} (M : Fin N → Finset (Fin n)) (G : MvPolynomial (Fin N) ℝ) :
     MvPolynomial (Fin n) ℝ :=
   MvPolynomial.aeval (fun j => blockRadiusSq (M j)) G
-
-/-- `∂ᵢ r_S² = 2xᵢ` for `i ∈ S` and `0` otherwise. -/
-theorem pderiv_blockRadiusSq {n : ℕ} (S : Finset (Fin n)) (i : Fin n) :
-    MvPolynomial.pderiv i (blockRadiusSq S) =
-      if i ∈ S then 2 * MvPolynomial.X i else 0 := by
-  classical
-  rw [blockRadiusSq, map_sum, Finset.sum_congr rfl fun b _ =>
-    (show MvPolynomial.pderiv i (MvPolynomial.X b ^ 2 : MvPolynomial (Fin n) ℝ) =
-        if b = i then 2 * MvPolynomial.X i else 0 by
-      by_cases hb : b = i
-      · subst hb
-        simp
-      · simp [MvPolynomial.pderiv_X_of_ne hb, hb])]
-  simp [Finset.sum_ite_eq']
 
 /-- **The chain rule for radial factors**: for `i ∈ M_j` and disjoint blocks,
 `∂ᵢ G(r²) = 2 xᵢ (∂_j G)(r²)`. -/

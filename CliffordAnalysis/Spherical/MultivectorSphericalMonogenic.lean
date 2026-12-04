@@ -404,7 +404,6 @@ theorem smoothPartial_position_mul_mul_position (j : Fin m) (x : EuclideanPoint 
     ((hP.contDiff_sandwich a.1 a.2.1 a.2.2).differentiable (by simp)) x j]
   simp only [Fintype.sum_prod_type]
 
-
 omit hP in
 /-- `−a(F x)x − c xF(x)` in coordinates. -/
 theorem smul_mul_position_sub_smul_position_mul_eq_sum (a c : ℝ) (x : EuclideanPoint m) :
@@ -524,7 +523,6 @@ theorem sum_sandwich_right_sphere {ι : Type*} [Fintype ι] (u : unitSphere m) (
         rw [Finset.mul_sum, Finset.smul_sum, ← Finset.sum_neg_distrib]
         refine Finset.sum_congr rfl fun k _ => ?_
         rw [mul_smul_comm, smul_neg, smul_smul]
-
 
 /-! ## [BDKD05, Proposition 5.7] -/
 
@@ -693,7 +691,6 @@ theorem mul_sandwichMean_dirac_right (hm : 0 < m) (hP : IsCliffordMonogenicHomog
   module
 
 end Means
-
 
 /-! ## The Dirac operator on `W_{λ,p}`: [BDKD05, Propositions 9.1–9.3] -/
 
@@ -941,7 +938,6 @@ theorem dirac_cliffordSphericalW_at_odd (hm : 0 < m) (hP : IsCliffordMonogenicHo
 
 end DiracW
 
-
 /-! ## [BDKD05, Proposition 5.2]: the means of `∂f` and `∂_ωf` for a Clifford-valued `f` -/
 
 section CliffordMeans
@@ -1007,7 +1003,6 @@ theorem sum_sphereIntegralRadialCoord_angularDeriv_smul (hf : ∀ a, ContDiff �
 
 end CliffordMeans
 
-
 /-! ## [BDKD05, Corollary 3.11]: `S_{p+1}^{(s+1)}` and `T_{p+1}^{(s−1)}` -/
 
 namespace IsCliffordMonogenicHomogeneous
@@ -1072,8 +1067,6 @@ theorem smul_vectorOuter_position_properties (hb : ∀ k, b k ∈ euclideanGrade
     rw [show -((p : ℝ) - s + m)⁻¹ * -((p : ℝ) - s + m) = 1 by field_simp, one_smul]
   · rw [ho', ho, smul_zero]
 
-@[deprecated (since := "2026-11-18")] alias corollary_outer := smul_vectorOuter_position_properties
-
 /-- **[BDKD05, Corollary 3.11 (ii)]**: `T_{p+1}^{(s−1)} = −x • P_p/(p + s)` is an
 `(s − 1)`-vector valued harmonic homogeneous polynomial of degree `p + 1` with
 `∂^−T_{p+1} = 0`, `∂^+T_{p+1} = P_p` and `∂T_{p+1} = P_p`; `s ≥ 1`. -/
@@ -1116,8 +1109,6 @@ theorem smul_vectorInner_position_properties (hs : 1 ≤ s) (hb : ∀ k, b k ∈
   · rw [ho', ho, smul_smul]
     rw [show -((p : ℝ) + s)⁻¹ * -((p : ℝ) + s) = 1 by field_simp, one_smul]
 
-@[deprecated (since := "2026-11-18")] alias corollary_inner := smul_vectorInner_position_properties
-
 /-- **`r^pP_p(ω) = P_p(x)`** at `x = rω ≠ 0` [BDKD05, p. 7]. -/
 theorem rpow_smul_sphere {x : EuclideanPoint m} (hx : x ≠ 0) :
     euclideanNorm x ^ p • ∑ k, P k ((euclideanNorm x)⁻¹ • x) • b k = ∑ k, P k x • b k := by
@@ -1129,7 +1120,6 @@ theorem rpow_smul_sphere {x : EuclideanPoint m} (hx : x ≠ 0) :
   rw [← mul_assoc, ← mul_pow, mul_inv_cancel₀ hr.ne', one_pow, one_mul]
 
 end IsCliffordMonogenicHomogeneous
-
 
 /-! ## [BDKD05, Propositions 9.2, 9.3 (i)] in the source's parametrization; `x ∧ y` -/
 
@@ -1239,7 +1229,6 @@ theorem isVectorMonogenicHomogeneous_gradientSaddleSpace :
     simp only [smoothRightDirac, Pi.zero_apply, hgen]
     simp only [smoothPartial_vector hP, coordDeriv_gradientSaddleSpace]
     simp [Fin.sum_univ_three]
-
 
 /-- The bivectors `e_N eₖ` of `Cl_{0,3}`, `e_N = e₀e₁e₂`. -/
 def pseudoscalarGenerator (k : Fin 3) : EuclideanCliffordAlgebra 3 :=
@@ -1582,7 +1571,6 @@ theorem not_forall_rightDirac_cliffordSphericalU_printed :
   refine cliffordSphericalT_gradientSaddleSpace_ne_zero (n := 1) le_rfl (by norm_num) ?_
   rw [show -((1 : ℕ) : ℝ) - 2 = -3 by norm_num]
   exact h3
-
 
 /-- **[BDKD05, Proposition 8.3 (i)] as printed fails**: with `(−1)^s(m − 2s)T`; false at `m = 3`,
 `s = 1`, `p = 1`, `l = 1`, `P = (x₀, −x₁, 0)`, `φ = φ_o`, where `T_{−5,1}φ_o ≠ 0`. -/

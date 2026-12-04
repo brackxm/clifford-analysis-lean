@@ -41,6 +41,8 @@ See the reference key in `references.md`.
 
 noncomputable section
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 section Polynomials

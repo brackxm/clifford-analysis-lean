@@ -89,7 +89,8 @@ Where the formal statement departs from the paper:
   restrictions of intrinsic holomorphic functions only); Theorem 4.4 for even `m`, whose factor
   `(−1)^{(1−m)/2}` is not real and whose `τ_m` of (3.3) is the Fourier multiplier on all of
   `R^{m+1}`, which the library has coordinatewise for `ℓ = −k` only
-  (`GeneralizedPower/FueterSceQianFourier.lean`; `τ_m[x^ℓ]` is otherwise the library's definition,
+  (`GeneralizedPower/FueterSceQianFourier.lean`, for even `m` with `x^{−k}` the finite part of [BDKS05, §5]
+  in `GeneralizedPower/FueterSceQianFinitePart.lean`; `τ_m[x^ℓ]` is otherwise the library's definition,
   `fueterSceQianPow`); Theorems 3.2, 4.2, 4.7 and 5.3 on the whole of `Ω` rather than near the
   axis, which need `τ_m` (even `m`) and `GCK` off the convergence of their series; Remarks 6.2 and
   6.4, on `C_m`-valued functions, which need the complex Clifford algebra; and the diagrams

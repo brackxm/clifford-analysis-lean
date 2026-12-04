@@ -64,18 +64,12 @@ def printedHermiteFourierConstant (m : ℕ) : ℝ :=
   (sphereMeasure m).real Set.univ * Real.Gamma (((m : ℝ) - 1) / 2) /
     (2 * π ^ (((m : ℝ) - 1) / 2))
 
-@[deprecated (since := "2026-11-18")] alias bdessPropositionConstant :=
-  printedHermiteFourierConstant
-
 /-- At `m = 3` the printed constant is `2`, not `1`. -/
 theorem printedHermiteFourierConstant_three : printedHermiteFourierConstant 3 = 2 := by
   rw [printedHermiteFourierConstant, sphereMeasure_real_univ_three]
   norm_num [Real.Gamma_one]
   field_simp
   ring
-
-@[deprecated (since := "2026-11-18")] alias bdessPropositionConstant_three :=
-  printedHermiteFourierConstant_three
 
 /-- **The printed Proposition is false** [BDeSS03, §5], p. 11:
 `S_k(∂ₓ) e^{−|x|²/2} = (−1)ᵏ/(2π^{(m−1)/2}) A_{m−1} Γ((m−1)/2) S_k(x) e^{−|x|²/2}` fails at
@@ -323,7 +317,6 @@ theorem not_forall_integral_cexp_mul_polyEval_gaussian_printed : ¬ ∀ m : ℕ,
 
 end Fourier
 
-
 /-! ### The printed expansions -/
 
 /-- The witness `Z_{0,0} = 1`: `(1/0!)⟨u, x⟩⁰ = u⁰ · 1 · x⁰`. -/
@@ -470,8 +463,6 @@ def printedHermiteFilterConstant (m : ℕ) (σ : ℝ) (i : ℕ) : ℝ :=
   (sphereMeasure m).real Set.univ * Real.Gamma (((m : ℝ) - 1) / 2) /
     (π ^ ((m : ℝ) - 1 / 2) * 2 ^ ((m : ℝ) / 2 + 1) * σ ^ (m + i))
 
-@[deprecated (since := "2026-11-18")] alias bdessFilterConstant := printedHermiteFilterConstant
-
 /-- At `m = 3`, `σ = 1`, `i = 0` the printed constant is `2/(2π)^{3/2}`, twice the true one. -/
 theorem printedHermiteFilterConstant_three :
     printedHermiteFilterConstant 3 1 0 = 2 * (1 / ((2 * π) ^ ((3 : ℕ) / 2 : ℝ) * 1 ^ (3 + 0))) := by
@@ -492,9 +483,6 @@ theorem printedHermiteFilterConstant_three :
   have : 0 < √π := Real.sqrt_pos.2 pi_pos
   have : 0 < √2 := by positivity
   field_simp
-
-@[deprecated (since := "2026-11-18")] alias bdessFilterConstant_three :=
-  printedHermiteFilterConstant_three
 
 /-- **The printed final formula of p. 14 is false** [BDeSS03, §5]:
 `D_α^{√2σ}(x) = A_{m−1}Γ((m−1)/2)/(π^{m−1/2} 2^{m/2+1} σ^{m+i₁}) (α!)^{−1/2}

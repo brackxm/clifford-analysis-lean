@@ -11,7 +11,7 @@ public import ClassicalAnalysis.Gegenbauer.GeneratingFunction
 # `C_k^μ(1)` from the generating function
 
 A second proof of `C_k^μ(1) = (2μ)_k / k!` [DLMF, Table 18.6.1] (`gegenbauerPolynomial_eval_one`,
-`Spherical/Zonal.lean`, by induction on the recurrence), independent of it: at `t = 1` the
+`ClassicalAnalysis/SphericalHarmonics/Zonal.lean`, by induction on the recurrence), independent of it: at `t = 1` the
 generating function of `ClassicalAnalysis/Gegenbauer/GeneratingFunction.lean` is `(1 − 2z + z²)^{−μ} = (1 − z)^{−2μ}`,
 whose Taylor coefficients are mathlib's binomial ones, and power-series coefficients at `0` are
 unique.  It checks the generating function against a value computed without it.

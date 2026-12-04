@@ -6,7 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereFibreL2
-public import CliffordAnalysis.Spherical.Polyaxial.PolySpherePolar
+public import ClassicalAnalysis.Sphere.PolySpherePolar
 
 /-!
 # The decomposition of `L₂(Ω; V)` on a polyaxial domain
@@ -39,7 +39,7 @@ Here `Ω = Ω_D = {x : |x_j| > 0 for all j, (|x_1|, …, |x_N|) ∈ D}` for a me
 
 As in `Harmonic/Polyaxial/PolySphereFibreL2.lean`: `V = Cl_{0,m}`, `m_j ≥ 1`, and (2.5) needs
 `2k_j + m_j − 2 ≠ 0`. The source's `Ω` is open and `Spin(m_1) × ⋯ × Spin(m_n)`-invariant; here
-`Ω_D` is any domain described by its block radii (`Spherical/Polyaxial/PolySpherePolar.lean`), which is
+`Ω_D` is any domain described by its block radii (`ClassicalAnalysis/Sphere/PolySpherePolar.lean`), which is
 how the source uses its hypothesis. The source's inner product on `L₂(Ω; V)` is written in the
 coordinates `Ω̃ × S`; here the two are related by the measure-preserving polar map. Statement
 (2.5) holds for almost every radius, not for every fixed radius as the source's
@@ -54,6 +54,8 @@ noncomputable section
 
 open MeasureTheory Set
 open scoped RealInnerProductSpace
+
+open ClassicalAnalysis
 
 namespace CliffordAnalysis
 

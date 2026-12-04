@@ -61,7 +61,4 @@ theorem isInternal_cliffordHermitePolyPiece_of_jointEigen (hm : 0 < m) :
     rintro _ ⟨s, k, M, hM, rfl⟩
     exact Submodule.mem_iSup_of_mem (s, k) ⟨M, hM, rfl⟩
 
-@[deprecated (since := "2026-11-18")] alias cliffordHermitePolyPiece_isInternal :=
-  isInternal_cliffordHermitePolyPiece_of_jointEigen
-
 end CliffordAnalysis

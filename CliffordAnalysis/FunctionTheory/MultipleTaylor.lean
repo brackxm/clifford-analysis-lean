@@ -57,6 +57,8 @@ noncomputable section
 open Filter Topology MeasureTheory Set
 open scoped NNReal ENNReal
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {N : ℕ}

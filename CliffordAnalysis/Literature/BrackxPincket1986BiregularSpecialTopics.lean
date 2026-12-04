@@ -47,6 +47,8 @@ noncomputable section
 
 open Complex MeasureTheory
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.BPst
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv

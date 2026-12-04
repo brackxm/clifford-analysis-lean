@@ -46,6 +46,8 @@ noncomputable section
 
 open MeasureTheory Filter Topology Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis.BVA89
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv

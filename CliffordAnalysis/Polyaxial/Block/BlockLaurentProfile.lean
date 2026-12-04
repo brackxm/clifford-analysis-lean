@@ -51,6 +51,8 @@ noncomputable section
 open MeasureTheory Filter Topology Metric
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Finite independence sets -/

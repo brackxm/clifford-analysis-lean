@@ -58,6 +58,8 @@ noncomputable section
 
 open MeasureTheory Filter Set
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## The pairing of `L²(S^{n−1}; Cl_{0,n})` through representatives -/

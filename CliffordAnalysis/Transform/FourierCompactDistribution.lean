@@ -82,6 +82,8 @@ noncomputable section
 open MeasureTheory Set
 open scoped Nat ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 variable {n : ℕ}

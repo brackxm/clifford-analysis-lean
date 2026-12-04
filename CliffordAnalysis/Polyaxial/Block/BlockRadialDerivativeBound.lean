@@ -50,6 +50,8 @@ noncomputable section
 open Metric Set
 open scoped ContDiff
 
+open ClassicalAnalysis
+
 namespace CliffordAnalysis
 
 /-! ## Calculus of iterated directional derivatives -/
