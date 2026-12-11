@@ -305,6 +305,153 @@ theorem laplacian_eq (a : A) :
     (-(F.r * F.rinv + 1) * F.laplacian a + (F.r * F.rinv + 1) * F.radial (F.radial a) +
       ((m : A) - 1) * F.rinv * F.radial a) * F.r_mul_rinv
 
+/-- **`E(E − 1) = ∑ⱼ∑ₖ xⱼxₖ∂ⱼ∂ₖ`** [Bra18, Lemma 3]. -/
+theorem euler_euler_sub_euler (a : A) :
+    F.euler (F.euler a) - F.euler a = ∑ j, ∑ k, F.X j * F.X k * F.d j (F.d k a) := by
+  have h1 : F.euler (F.euler a) = ∑ j, F.X j * F.d j (F.euler a) := rfl
+  have h2 : ∀ j, F.euler (F.d j a) = ∑ k, F.X k * F.d k (F.d j a) := fun j => rfl
+  rw [h1]
+  simp only [d_euler, h2, mul_add, Finset.sum_add_distrib, Finset.mul_sum]
+  rw [show ∑ j, F.X j * F.d j a = F.euler a from rfl, add_sub_cancel_left]
+  exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => by rw [F.comm k j]; ring
+
+/-- `E(xⱼxₖb) = xⱼxₖ(Eb + 2b)`. -/
+theorem euler_X_mul_X_mul (j k : Fin m) (b : A) :
+    F.euler (F.X j * F.X k * b) = F.X j * F.X k * (F.euler b + 2 * b) := by
+  rw [euler_mul, euler_mul, euler_X, euler_X]; ring
+
+/-- **`E(E − 1)(E − 2) = ∑ⱼ∑ₖ∑ₗ xⱼxₖxₗ∂ⱼ∂ₖ∂ₗ`** [Bra18, §4, p. 11]. -/
+theorem euler_cubic_eq_sum (a : A) :
+    F.euler (F.euler (F.euler a)) - 3 * F.euler (F.euler a) + 2 * F.euler a =
+      ∑ j, ∑ k, ∑ l, F.X j * F.X k * F.X l * F.d j (F.d k (F.d l a)) := by
+  have hE : F.euler (∑ j, ∑ k, F.X j * F.X k * F.d j (F.d k a)) =
+      ∑ j, ∑ k, F.X j * F.X k * (∑ l, F.X l * F.d l (F.d j (F.d k a))) +
+        2 * ∑ j, ∑ k, F.X j * F.X k * F.d j (F.d k a) := by
+    have hs : ∀ b c : A, F.euler (b + c) = F.euler b + F.euler c := F.euler_add
+    have hsum : ∀ (s : Finset (Fin m)) (g : Fin m → A),
+        F.euler (∑ i ∈ s, g i) = ∑ i ∈ s, F.euler (g i) := fun s g => by
+      classical
+      induction s using Finset.induction_on with
+      | empty =>
+        simp only [Finset.sum_empty]
+        have := F.euler_add 0 0; simpa using this
+      | insert i s hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, hs, ih]
+    rw [hsum]
+    simp only [hsum, euler_X_mul_X_mul, mul_add, Finset.sum_add_distrib]
+    congr 1
+    rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun j _ => ?_
+    rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun k _ => ?_
+    ring
+  have h3 := F.euler_euler_sub_euler a
+  have h4 : ∑ j, ∑ k, F.X j * F.X k * (∑ l, F.X l * F.d l (F.d j (F.d k a))) =
+      ∑ j, ∑ k, ∑ l, F.X j * F.X k * F.X l * F.d j (F.d k (F.d l a)) := by
+    simp only [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ =>
+      Finset.sum_congr rfl fun l _ => ?_
+    rw [F.comm l j, F.comm l k]; ring
+  rw [← h4]
+  have h5 := congrArg F.euler h3
+  rw [euler_sub, hE] at h5
+  linear_combination h5 - 2 * h3
+
+/-- **`r³∂_r³ = E(E − 1)(E − 2)`** [Bra18, §4, p. 11]. -/
+theorem r_cube_radial_cube (a : A) :
+    F.r * F.r * F.r * F.radial (F.radial (F.radial a)) =
+      F.euler (F.euler (F.euler a)) - 3 * F.euler (F.euler a) + 2 * F.euler a := by
+  have h1 := F.r_mul_r_mul_radial_radial (F.radial a)
+  have h2 : F.euler (F.radial a) = F.rinv * (F.euler (F.euler a) - F.euler a) := by
+    rw [radial, euler_mul, euler_rinv]; ring
+  have h3 : F.euler (F.rinv * (F.euler (F.euler a) - F.euler a)) =
+      F.rinv * (F.euler (F.euler (F.euler a)) - 2 * F.euler (F.euler a) + F.euler a) := by
+    rw [euler_mul, euler_rinv, euler_sub]; ring
+  rw [h2, h3] at h1
+  linear_combination F.r * h1 + (F.euler (F.euler (F.euler a)) - 3 * F.euler (F.euler a) +
+    2 * F.euler a) * F.r_mul_rinv
+
+/-- `L_{jk}L_{jk}a` in cartesian form. -/
+theorem angMom_angMom (j k : Fin m) (a : A) :
+    F.angMom j k (F.angMom j k a) = F.X j * F.X j * F.d k (F.d k a) +
+      F.X k * F.X k * F.d j (F.d j a) - 2 * (F.X j * F.X k * F.d j (F.d k a)) -
+        F.X j * F.d j a - F.X k * F.d k a +
+          ((if k = j then F.X j * F.d k a else 0) + if j = k then F.X k * F.d j a else 0) := by
+  simp only [angMom, map_sub, Derivation.leibniz, smul_eq_mul, F.dX, F.comm k j]
+  split_ifs <;> ring
+
+/-- `∑ⱼ∑ₖ L_{jk}² = 2(r²Δ − E² − (m − 2)E)`. -/
+theorem sum_sum_angMom_angMom (a : A) :
+    ∑ j, ∑ k, F.angMom j k (F.angMom j k a) =
+      2 * (F.r * F.r * F.laplacian a - F.euler (F.euler a) - ((m : A) - 2) * F.euler a) := by
+  simp only [angMom_angMom, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_ite_eq,
+    Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+  have hΔ : ∑ j, ∑ k, F.X j * F.X j * F.d k (F.d k a) = F.r * F.r * F.laplacian a := by
+    rw [F.r_mul_r, laplacian, Finset.sum_mul_sum]
+  have hΔ' : ∑ j, ∑ k, F.X k * F.X k * F.d j (F.d j a) = F.r * F.r * F.laplacian a := by
+    rw [Finset.sum_comm]; exact hΔ
+  have h2 : ∑ j, ∑ k, 2 * (F.X j * F.X k * F.d j (F.d k a)) =
+      2 * ∑ j, ∑ k, F.X j * F.X k * F.d j (F.d k a) := by simp only [Finset.mul_sum]
+  have hE : ∑ j, F.X j * F.d j a = F.euler a := rfl
+  have hE1 : ∑ j : Fin m, ∑ _k : Fin m, F.X j * F.d j a = (m : A) * F.euler a := by
+    rw [Finset.sum_comm]
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; rfl
+  have hE2 : ∑ _j : Fin m, ∑ k : Fin m, F.X k * F.d k a = (m : A) * F.euler a := by
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; rfl
+  rw [hΔ, hΔ', h2, hE1, hE2, hE, ← F.euler_euler_sub_euler a]
+  ring
+
+/-- **`Δ* = ∑_{j<k} L_{jk}²`** [Bra18, Proposition 3]. -/
+theorem lapBeltrami_eq_sum_angMom_sq (a : A) :
+    F.lapBeltrami a = ∑ p ∈ Finset.univ.filter (fun p : Fin m × Fin m => p.1 < p.2),
+      F.angMom p.1 p.2 (F.angMom p.1 p.2 a) := by
+  classical
+  have hsym : ∀ j k, F.angMom k j (F.angMom k j a) = F.angMom j k (F.angMom j k a) := by
+    intro j k; simp only [angMom, map_sub]; ring
+  have hdiag : ∀ j, F.angMom j j (F.angMom j j a) = 0 := by
+    intro j; simp [angMom]
+  have hsplit : ∑ j, ∑ k, F.angMom j k (F.angMom j k a) =
+      2 * ∑ p ∈ Finset.univ.filter (fun p : Fin m × Fin m => p.1 < p.2),
+        F.angMom p.1 p.2 (F.angMom p.1 p.2 a) := by
+    rw [← Finset.sum_product' (f := fun j k => F.angMom j k (F.angMom j k a)),
+      Finset.univ_product_univ]
+    have hU : (Finset.univ : Finset (Fin m × Fin m)) =
+        Finset.univ.filter (fun p : Fin m × Fin m => p.1 < p.2) ∪
+          (Finset.univ.filter (fun p : Fin m × Fin m => p.2 < p.1) ∪
+            Finset.univ.filter (fun p : Fin m × Fin m => p.1 = p.2)) := by
+      ext p; simp only [Finset.mem_univ, Finset.mem_union, Finset.mem_filter, true_and, true_iff]
+      rcases lt_trichotomy p.1 p.2 with h | h | h <;> simp [h]
+    conv_lhs => rw [hU, Finset.sum_union (by
+      rw [Finset.disjoint_union_right, Finset.disjoint_filter, Finset.disjoint_filter]
+      exact ⟨fun p _ h h' => absurd h' (lt_asymm h), fun p _ h h' => absurd h' (ne_of_lt h)⟩),
+      Finset.sum_union (by
+      rw [Finset.disjoint_filter]; intro p _ h h'; exact absurd h' (ne_of_gt h))]
+    have hswap : ∑ p ∈ Finset.univ.filter (fun p : Fin m × Fin m => p.2 < p.1),
+        F.angMom p.1 p.2 (F.angMom p.1 p.2 a) =
+        ∑ p ∈ Finset.univ.filter (fun p : Fin m × Fin m => p.1 < p.2),
+          F.angMom p.1 p.2 (F.angMom p.1 p.2 a) :=
+      Finset.sum_bij' (fun p _ => p.swap) (fun p _ => p.swap) (by simp) (by simp) (by simp)
+        (by simp) (fun p _ => hsym p.2 p.1)
+    have hzero : ∑ p ∈ Finset.univ.filter (fun p : Fin m × Fin m => p.1 = p.2),
+        F.angMom p.1 p.2 (F.angMom p.1 p.2 a) = 0 :=
+      Finset.sum_eq_zero fun p hp => by
+        rw [(Finset.mem_filter.1 hp).2]; exact hdiag p.2
+    rw [hswap, hzero]; ring
+  have hinv : ((1 / 2 : ℝ) • (1 : A)) * 2 = 1 := by
+    rw [show (2 : A) = (2 : ℝ) • (1 : A) by rw [two_smul, one_add_one_eq_two],
+      smul_mul_smul_comm, mul_one, show (1 / 2 : ℝ) * 2 = 1 by norm_num, one_smul]
+  have h := F.sum_sum_angMom_angMom a
+  rw [hsplit] at h
+  rw [lapBeltrami_eq]
+  linear_combination (-((1 / 2 : ℝ) • (1 : A))) * h +
+    (∑ p ∈ Finset.univ.filter (fun p : Fin m × Fin m => p.1 < p.2),
+      F.angMom p.1 p.2 (F.angMom p.1 p.2 a) - (F.r * F.r * F.laplacian a - F.euler (F.euler a) -
+        ((m : A) - 2) * F.euler a)) * hinv
+
+/-- **`Δ* = L₁₂²`** for `m = 2` [Bra18, §5, p. 16]. -/
+theorem lapBeltrami_two (F : SphericalFrame A 2) (a : A) :
+    F.lapBeltrami a = F.angMom 0 1 (F.angMom 0 1 a) := by
+  rw [lapBeltrami_eq_sum_angMom_sq,
+    show (Finset.univ.filter fun p : Fin 2 × Fin 2 => p.1 < p.2) = {((0 : Fin 2), (1 : Fin 2))} by
+      decide, Finset.sum_singleton]
+
 end SphericalFrame
 
 /-! ## The smooth functions on `ℝᵐ ∖ {0}` -/
@@ -595,6 +742,17 @@ theorem hasDerivAt_planeRotationCoord_angMom (f : puncturedSmooth m) (x : punctu
   refine (hasDerivAt_planeRotationCoord (puncturedSmooth_differentiableAt f x.2) j k).congr_deriv ?_
   simp only [SphericalFrame.angMom, map_sub, map_mul]
   rfl
+
+/-- **[Bra18, §5, p. 16], `m = 2`: `Δ* = ∂_θ²`**: `L₁₂ = ∂_θ` along the rotation in the plane, and
+`Δ* = L₁₂²` is the derivative along it of `L₁₂f`. -/
+theorem hasDerivAt_planeRotationCoord_lapBeltrami_two (f : puncturedSmooth 2) (x : punctured 2) :
+    HasDerivAt (fun θ => extendPunct (f : punctured 2 → ℝ) (planeRotationCoord 0 1 θ x))
+        (puncturedEval x ((puncturedFrame 2).angMom 0 1 f)) 0 ∧
+      HasDerivAt (fun θ => extendPunct ((puncturedFrame 2).angMom 0 1 f : punctured 2 → ℝ)
+        (planeRotationCoord 0 1 θ x)) (puncturedEval x ((puncturedFrame 2).lapBeltrami f)) 0 := by
+  rw [(puncturedFrame 2).lapBeltrami_two]
+  exact ⟨hasDerivAt_planeRotationCoord_angMom f x 0 1,
+    hasDerivAt_planeRotationCoord_angMom _ x 0 1⟩
 
 /-! ## Dimension 2: polar coordinates -/
 

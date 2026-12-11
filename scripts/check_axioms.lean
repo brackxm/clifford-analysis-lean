@@ -4,11 +4,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Michael Brackx
 -/
 import CliffordAnalysis
+import ClassicalAnalysis
 
 /-!
 # The axiom gate
 
-Every theorem declared in a `CliffordAnalysis` or `ClassicalAnalysis` module may depend only on the
+Every theorem declared in a `CliffordAnalysis` or `ClassicalAnalysis` module (both roots are imported, so a
+Clifford-free module that no Clifford module imports is checked too) may depend only on the
 three axioms of mathlib's classical logic: `propext`, `Classical.choice` and `Quot.sound`. Anything
 else — `sorryAx` from a `sorry` that slipped past the build, an `axiom` declared in the library, a
 native-code axiom from `native_decide` — fails the check. Run from the repository root after

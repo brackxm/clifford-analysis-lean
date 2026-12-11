@@ -186,6 +186,14 @@ theorem theorem_4_2 {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω) (t : quatern
       ∀ f_r : QuaternionFunctionalCompletion hΩ,
         QuaternionFunctionalCompletion.quaternionInner K f_r = f_r t := sorry
 
+/-- **[Bra74, Theorem 4.2], proof, p. 573**: the reproducing kernel is unique: an element `K` of
+`A_r(Ω, ℍ)` with `⟨K(x), f_r(x)⟩_r = f_r(t)` for every `f_r ∈ A_r` is `K_∞(·, t)` on `Ω₀`. -/
+theorem theorem_4_2_unique {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω) (t : quaternionOmegaZero Ω)
+    {K : QuaternionFunctionalCompletion hΩ}
+    (hK : ∀ f_r : QuaternionFunctionalCompletion hΩ,
+      QuaternionFunctionalCompletion.quaternionInner K f_r = f_r t) :
+    ∀ x : quaternionOmegaZero Ω, K x = quaternionBergmanKernelLim Ω x t := sorry
+
 /-- **[Bra74, Theorem 4.3], p. 573**: `A₀(Ω, ℍ) = {f₀ : ∃ f ∈ A(Ω, ℍ), f(x) = f₀(x), x ∈ Ω₀}` is a
 dense subspace of `A_r(Ω, ℍ)`. -/
 theorem theorem_4_3 {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω) :

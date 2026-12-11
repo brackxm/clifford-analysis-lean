@@ -392,4 +392,20 @@ theorem filter_not_even_eq_filter_odd (p : ℕ) :
     (Finset.range p).filter (fun l => ¬ Even l) = (Finset.range p).filter Odd :=
   Finset.filter_congr fun _ _ => Nat.not_even_iff_odd
 
+open Filter Topology Set in
+/-- A function of `r > 0` with a limit at `0` and continuous on `(0, ∞)` is bounded on `(0, L]`. -/
+theorem exists_abs_le_of_tendsto_nhdsGT {φ : ℝ → ℝ} {ℓ : ℝ} (hφ : Tendsto φ (𝓝[>] 0) (𝓝 ℓ))
+    (hc : ContinuousOn φ (Ioi 0)) (L : ℝ) : ∃ C, ∀ r ∈ Ioc 0 L, |φ r| ≤ C := by
+  have hev : ∀ᶠ r in 𝓝[>] (0 : ℝ), |φ r| < |ℓ| + 1 :=
+    (continuous_abs.tendsto ℓ |>.comp hφ).eventually (gt_mem_nhds (by linarith))
+  obtain ⟨δ, hδ, hδs⟩ := (mem_nhdsGT_iff_exists_Ioo_subset.1 hev)
+  obtain ⟨M, hM⟩ := (isCompact_Icc (a := δ / 2) (b := L)).exists_bound_of_continuousOn
+    (hc.mono fun r hr => show (0 : ℝ) < r by have := hr.1; simp only [mem_Ioi] at hδ; linarith)
+  refine ⟨max (|ℓ| + 1) M, fun r hr => ?_⟩
+  by_cases hrδ : r < δ
+  · exact (hδs ⟨hr.1, hrδ⟩).le.trans (le_max_left _ _)
+  · have h := hM r ⟨by simp only [mem_Ioi] at hδ; linarith [not_lt.1 hrδ], hr.2⟩
+    rw [Real.norm_eq_abs] at h
+    exact h.trans (le_max_right _ _)
+
 end ClassicalAnalysis

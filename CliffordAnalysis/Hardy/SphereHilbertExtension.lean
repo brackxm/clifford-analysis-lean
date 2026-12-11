@@ -75,9 +75,6 @@ theorem sphereL2Clifford_smul (c : ℝ) (f : CliffordSphereL2 n) :
   filter_upwards [Lp.coeFn_smul c f] with η h
   simp only [sphereL2Clifford, h, Pi.smul_apply, map_smul]
 
-@[deprecated CliffordAnalysis.sphereL2Clifford_spherePositionL2_ae_eq (since := "2026-12-02")]
-alias sphereL2Clifford_spherePositionL2 := CliffordAnalysis.sphereL2Clifford_spherePositionL2_ae_eq
-
 theorem integrable_coord_sphereL2Clifford (f : CliffordSphereL2 n) :
     Integrable (fun u => 𝔈 (sphereL2Clifford f u)) (sphereMeasure n) :=
   integrable_sphereCoordinates_sphereL2Clifford f

@@ -384,9 +384,6 @@ theorem sphereHilbert_one_normal {one : CliffordSphereL2 n}
 
 /-! ## The Szegő, Garabedian, Poisson and conjugate Poisson kernels -/
 
-@[deprecated CliffordAnalysis.ι_mul_ι_self (since := "2026-12-02")]
-alias ι_mul_ι_self_eq_neg_normSq := CliffordAnalysis.ι_mul_ι_self
-
 /-- **The Cauchy kernel on the sphere** [BDeS09, §3, p. 3]: `(x − ζ) ζ = 1 + x ζ` for `|ζ| = 1`. -/
 theorem ι_sub_mul_ι_of_normSq_eq_one {ζ : EuclideanPoint n} (hζ : euclideanNormSq ζ = 1)
     (x : EuclideanPoint n) : ιₙ (x - ζ) * ιₙ ζ = 1 + ιₙ x * ιₙ ζ := by

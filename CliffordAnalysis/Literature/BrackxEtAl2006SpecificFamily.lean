@@ -58,7 +58,9 @@ Where the formal statement departs from the paper:
   taken in the complex `λ` and their values are [BDS03]'s `W_{λ₀,p}` with the pseudofunction;
 * CASE B's chain `xP_px∂^{2K}δ = 2K xP_p∂^{2K−1}δ = 2K[(xP_p∂^{2K−2}δ)∂ − (m − 2)P_p∂^{2K−2}δ]` is
   stated on test functions, the printed `P_p∂^{p_e+2l}` read as `P_p∂^{p_e+2l}δ`; its "does not
-  vanish for general `m`" is not stated (for `m = 2` and `l = p − p_e/2` it does vanish);
+  vanish for general `m`" (for `p_e/2 + l ≥ p`) is stated by the case `p = 0`, `P_0 = e_{k₀}`,
+  `l = 0`, where the residue at `λ = −m` is `C̃(1) · 2(m − 2)ℓ(e_{k₀})φ(0)`, not zero for `m ≠ 2`
+  (`case_B_nonvanishing`; `Δ(xe_{k₀}x) = 2(m − 2)e_{k₀}`), and vanishes for `m = 2`;
 * Proposition 3.6 (iii) is read as `lim_{λ→−m−2p} xW_{λ,p} = −V_{−m−2p+1,p}` (printed
   `x W_{−m−2p}`), on test functions, `xW_{λ,p}` acting by `∑ⱼ eⱼ⟨W_{λ,p}, xⱼφ⟩` and
   `V_{−m−2p+1,p}` the value `V*_{−m−2p+1,p}/π` of the continuation of
@@ -427,6 +429,23 @@ theorem case_B_limit {m p : ℕ} (hm : 0 < m) {P : Fin m → EuclideanPoint m �
       (𝓝 (ℓ (sphericalMonogenicW m p P (-(m : ℝ) - ((2 * (p / 2) : ℕ) : ℝ) - (2 * l : ℕ)) φ) :
         ℂ)) :=
   hP.tendsto_weightedFinitePartCont_weightW_even hφ hcs hm ℓ hl
+
+/-- **CASE B of [BDKD06b, §3]**, p. 5: the residue "does not vanish if `p_e/2 + l ≥ p` for general
+`m`": for `p = 0`, `P_0 = e_{k₀}` and `l = 0` the residue of `⟨W_{λ,0}, φ⟩` at `λ = −m`,
+coordinate `ℓ`, is `C̃(1) · 2(m − 2)ℓ(e_{k₀})φ(0)`, not zero for `m ≠ 2`, `ℓ(e_{k₀}) ≠ 0`,
+`φ(0) ≠ 0`. -/
+theorem case_B_nonvanishing {m : ℕ} (hm : 0 < m) (k₀ : Fin m) {φ : EuclideanPoint m → ℝ}
+    (hφ : ContDiff ℝ ∞ φ) (hcs : HasCompactSupport φ)
+    (ℓ : Module.Dual ℝ (EuclideanCliffordAlgebra m)) :
+    Tendsto (fun z : ℂ => (z - (-(m : ℂ))) * weightedFinitePartCont m 0
+        (weightW (fun k (_ : EuclideanPoint m) => if k = k₀ then (1 : ℝ) else 0) ℓ) φ
+        (z + m - 1)) (𝓝[≠] (-(m : ℂ)))
+      (𝓝 ((radialResidueCoeff m 1 *
+        (2 * ((m : ℝ) - 2) * (ℓ (euclideanCliffordGenerator k₀) * φ 0)) : ℝ) : ℂ)) ∧
+    (m ≠ 2 → ℓ (euclideanCliffordGenerator k₀) ≠ 0 → φ 0 ≠ 0 →
+      radialResidueCoeff m 1 * (2 * ((m : ℝ) - 2) * (ℓ (euclideanCliffordGenerator k₀) * φ 0)) ≠
+        0) :=
+  IsVectorMonogenicHomogeneous.residue_W_case_B_const hφ hcs hm k₀ ℓ
 
 /-- **[BDKD06b, Proposition 3.5]**, p. 5: `W_{λ,p}` has simple poles at `λ = −m − 2p − 2l` with
 residue `a_m/((2p + 2l + 2)! C(p + l + 1)) xP_pxΔ^{p+l+1}δ`, coordinate `ℓ`. -/

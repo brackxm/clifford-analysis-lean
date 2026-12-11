@@ -52,7 +52,10 @@ frontier, is at most `M` throughout (`ClassicalAnalysis.le_of_forall_frontier_le
 `ClassicalAnalysis/PotentialTheory/MaximumPrinciple.lean`); hence two harmonic functions, or two `C²`
 monogenic ones, continuous on the closure and equal on the frontier are equal
 (`ClassicalAnalysis.eqOn_closure_of_eqOn_frontier`,
-`CliffordAnalysis.eqOn_closure_of_eqOn_frontier_of_smoothDirac`). For `n ≥ 2` a function harmonic
+`CliffordAnalysis.eqOn_closure_of_eqOn_frontier_of_smoothDirac`). On an open set, bounded or not,
+continuity on the closure may be replaced by limits: a harmonic function tending to `0` at every
+frontier point from inside and at infinity vanishes (`ClassicalAnalysis.eq_zero_of_tendsto_frontier`);
+[BDKDeS08, §4] uses it for `C[g] − C|[g]` in `Γ^±`. For `n ≥ 2` a function harmonic
 in the open unit ball and continuous on the closed ball is the Poisson integral of its boundary
 values (`CliffordAnalysis.eq_poissonIntegral_of_harmonicOnNhd`,
 `CliffordAnalysis/Harmonic/PoissonRepresentation.lean`). With rescaling

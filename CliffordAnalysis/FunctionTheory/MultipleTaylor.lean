@@ -599,9 +599,6 @@ theorem hasSum_kerCoef_smul_laurentMoment {r : ℝ} (hr : 0 < r)
 
 end Expansion
 
-@[deprecated ClassicalAnalysis.hasSum_smul_tsum_fiber (since := "2026-11-23")]
-alias hasSum_smul_tsum_fiber := ClassicalAnalysis.hasSum_smul_tsum_fiber
-
 /-- `(tx)^α = t^{|α|} x^α`. -/
 theorem monomialPow_smul (α : Fin N → ℕ) (t : ℝ) (x : EuclideanPoint N) :
     monomialPow α (t • x) = t ^ (∑ i, α i) * monomialPow α x := by

@@ -117,11 +117,6 @@ theorem cliffordPolynomialDiffOp_gaussian_of_harmonic {k : ℕ} {S : CliffordPol
 def cliffordHermiteFactorBar (s k : ℕ) (x : EuclideanPoint m) : EuclideanCliffordAlgebra m :=
   (-1 : ℝ) ^ s • cliffordHermiteRadial m k s x
 
-/-- `H_{0,k} = 1`. -/
-theorem cliffordHermiteRadial_index_zero (k : ℕ) (x : EuclideanPoint m) :
-    cliffordHermiteRadial m k 0 x = 1 := by
-  simp [cliffordHermiteRadial, hermiteRadial, hermiteCoeff_self]
-
 /-- **The generalized Clifford–Hermite polynomials** [BDeSS03, §5], p. 13:
 `∂ₓⁿ(V(x) Pₖ(x)) = (−1)ⁿ V(x) H_{n,k}(x) Pₖ(x)` for `Pₖ ∈ M_l(k)`. -/
 theorem iterate_smoothDirac_gaussian_smul_monogenic {k : ℕ} {P : CliffordPolynomial m}

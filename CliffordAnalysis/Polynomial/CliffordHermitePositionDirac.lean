@@ -44,6 +44,15 @@ theorem two_mul_positionPowerDiracConstant_sub (k ℓ : ℕ) :
   unfold positionPowerDiracConstant hermitePositionDiracConstant
   split_ifs <;> ring
 
+/-- **`a_s − C_s = −C_{s+1}`**. -/
+theorem hermitePositionDiracConstant_sub_positionPowerDiracConstant (k s : ℕ) :
+    hermitePositionDiracConstant n k s - positionPowerDiracConstant n k s =
+      -positionPowerDiracConstant n k (s + 1) := by
+  unfold positionPowerDiracConstant hermitePositionDiracConstant
+  rcases Nat.even_or_odd s with h | h
+  · simp [h, Nat.even_add_one]; ring
+  · simp [Nat.not_even_iff_odd.2 h, h]; ring
+
 section Monogenic
 
 variable {k : ℕ} {M : CliffordPolynomial n} (hM : M ∈ homogeneousCliffordSubmodule n k)
@@ -116,6 +125,75 @@ theorem cliffordHermite_succ_sub (ℓ : ℕ) :
     simp [hD, positionPowerDiracConstant]
   · rw [polynomialDirac_cliffordHermite_succ hM hmono, Nat.add_sub_cancel]
     module
+
+/-- **The induction step of the annihilation equation**, line by line [BDeSS09b, proof of
+Proposition 2.5 (ii)]: with `H_ℓ = H_{ℓ,k}M`, `ℓ = s + 2`,
+`∂H_ℓ = ∂(xH_{ℓ−1}) − ∂²H_{ℓ−1} = ∂(xH_{ℓ−1}) + C_{ℓ−1}∂H_{ℓ−2}
+= a_{ℓ−1}H_{ℓ−1} + x∂H_{ℓ−1} + C_{ℓ−1}∂H_{ℓ−2} = a_{ℓ−1}H_{ℓ−1} − C_{ℓ−1}(x − ∂)H_{ℓ−2} = −C_ℓH_{ℓ−1}`. -/
+theorem polynomialDirac_cliffordHermite_add_two_chain (s : ℕ) :
+    polynomialDirac (cliffordHermite (s + 2) M) =
+        polynomialDirac (polynomialPosition (cliffordHermite (s + 1) M)) -
+          polynomialDirac (polynomialDirac (cliffordHermite (s + 1) M)) ∧
+      polynomialDirac (polynomialPosition (cliffordHermite (s + 1) M)) -
+          polynomialDirac (polynomialDirac (cliffordHermite (s + 1) M)) =
+        polynomialDirac (polynomialPosition (cliffordHermite (s + 1) M)) +
+          positionPowerDiracConstant n k (s + 1) • polynomialDirac (cliffordHermite s M) ∧
+      polynomialDirac (polynomialPosition (cliffordHermite (s + 1) M)) +
+          positionPowerDiracConstant n k (s + 1) • polynomialDirac (cliffordHermite s M) =
+        hermitePositionDiracConstant n k (s + 1) • cliffordHermite (s + 1) M +
+          polynomialPosition (polynomialDirac (cliffordHermite (s + 1) M)) +
+          positionPowerDiracConstant n k (s + 1) • polynomialDirac (cliffordHermite s M) ∧
+      hermitePositionDiracConstant n k (s + 1) • cliffordHermite (s + 1) M +
+          polynomialPosition (polynomialDirac (cliffordHermite (s + 1) M)) +
+          positionPowerDiracConstant n k (s + 1) • polynomialDirac (cliffordHermite s M) =
+        hermitePositionDiracConstant n k (s + 1) • cliffordHermite (s + 1) M -
+          positionPowerDiracConstant n k (s + 1) •
+            (polynomialPosition (cliffordHermite s M) - polynomialDirac (cliffordHermite s M)) ∧
+      hermitePositionDiracConstant n k (s + 1) • cliffordHermite (s + 1) M -
+          positionPowerDiracConstant n k (s + 1) •
+            (polynomialPosition (cliffordHermite s M) - polynomialDirac (cliffordHermite s M)) =
+        -(positionPowerDiracConstant n k (s + 2) • cliffordHermite (s + 1) M) := by
+  have hD := polynomialDirac_cliffordHermite_succ hM hmono s
+  have hpos : polynomialPosition (positionPowerDiracConstant n k (s + 1) • cliffordHermite s M) =
+      positionPowerDiracConstant n k (s + 1) • polynomialPosition (cliffordHermite s M) := by
+    simp only [polynomialPosition, map_smul]
+  have hlin : ∀ f g : CliffordPolynomial n,
+      polynomialDirac (f - g) = polynomialDirac f - polynomialDirac g :=
+    fun f g => by simp only [← polynomialDiracLinearMap_apply, map_sub]
+  have hneg : ∀ (c : ℝ) (f : CliffordPolynomial n),
+      polynomialDirac (-(c • f)) = -(c • polynomialDirac f) :=
+    fun c f => by simp only [← polynomialDiracLinearMap_apply, map_neg, map_smul]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [cliffordHermite_succ (s + 1) M, hlin]
+  · rw [hD, hneg, sub_neg_eq_add]
+  · rw [polynomialDirac_polynomialPosition_cliffordHermite hM hmono (s + 1)]
+  · rw [hD, polynomialPosition, map_neg, ← polynomialPosition, hpos]; module
+  · rw [← cliffordHermite_succ]
+    have h := hermitePositionDiracConstant_sub_positionPowerDiracConstant (n := n) k (s + 1)
+    calc _ = (hermitePositionDiracConstant n k (s + 1) - positionPowerDiracConstant n k (s + 1)) •
+          cliffordHermite (s + 1) M := by module
+      _ = _ := by rw [h]; module
+
+/-- **The second order equation, line by line** [BDeSS09b, proof of Proposition 2.5 (iii)]:
+`∂²H_ℓ − x∂H_ℓ = −C_ℓ∂H_{ℓ−1} + C_ℓxH_{ℓ−1} = C_ℓ(x − ∂)H_{ℓ−1} = C_ℓH_ℓ`, `ℓ = s + 1`. -/
+theorem polynomialDirac_sub_polynomialPosition_cliffordHermite_chain (s : ℕ) :
+    polynomialDirac (polynomialDirac (cliffordHermite (s + 1) M)) -
+        polynomialPosition (polynomialDirac (cliffordHermite (s + 1) M)) =
+      -(positionPowerDiracConstant n k (s + 1) • polynomialDirac (cliffordHermite s M)) +
+        positionPowerDiracConstant n k (s + 1) • polynomialPosition (cliffordHermite s M) ∧
+    -(positionPowerDiracConstant n k (s + 1) • polynomialDirac (cliffordHermite s M)) +
+        positionPowerDiracConstant n k (s + 1) • polynomialPosition (cliffordHermite s M) =
+      positionPowerDiracConstant n k (s + 1) •
+        (polynomialPosition (cliffordHermite s M) - polynomialDirac (cliffordHermite s M)) ∧
+    positionPowerDiracConstant n k (s + 1) •
+        (polynomialPosition (cliffordHermite s M) - polynomialDirac (cliffordHermite s M)) =
+      positionPowerDiracConstant n k (s + 1) • cliffordHermite (s + 1) M := by
+  have hD := polynomialDirac_cliffordHermite_succ hM hmono s
+  refine ⟨?_, by module, by rw [← cliffordHermite_succ]⟩
+  rw [hD]
+  simp only [← polynomialDiracLinearMap_apply, polynomialPosition, map_neg, map_smul]
+  abel
+
 
 end Monogenic
 

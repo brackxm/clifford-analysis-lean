@@ -24,6 +24,10 @@ Riesz symbols, and the substitutions `η = Bᵀζ` in the Fourier integrals and 
 principal values carry the Euclidean statement of the library (`temperedConvolve_riesz`,
 `tendsto_principalValue_uStar`) to the metric one.
 
+The sign of the Euclidean symbol, `−iξⱼ/|ξ|` for the kernel `+(2/a_{m+1}) wⱼ/|w|^{m+1}`, is pinned down by
+`not_forall_tendsto_rieszPrincipalValue_I_symbol`: the symbol `+iξⱼ/|ξ|` printed in [BDeSDeSS08b, p. 93]
+fails on a positive bump.
+
 See the reference key in `references.md`.
 -/
 
@@ -405,5 +409,117 @@ theorem metricRieszL2_testSchwartz (hm : 0 < m) {G : Matrix (Fin m) (Fin m) ℝ}
   filter_upwards [coeFn_fourierInv_toLp_ae_eq hF hF2] with y hy
   rw [hy]
   exact fourierInv_metricRieszSymbol_mul_eq hm hG k hψ hc y
+
+/-! ## The sign of the Riesz symbol -/
+
+/-- **A positive Riesz principal value**: for a bump `ψ ≥ 0` around `−2eⱼ` the integrals
+`∫_{|w|>ε} wⱼ|w|^{−m−1} ψ(−w) dw` are, for `0 < ε < 1`, one positive number. -/
+theorem exists_rieszPrincipalValue_pos (hm : 0 < m) :
+    ∃ (ψ : EuclideanPoint m → ℝ) (_ : ContDiff ℝ ∞ ψ) (_ : HasCompactSupport ψ) (j : Fin m) (L : ℝ),
+      0 < L ∧ ∀ ε : ℝ, 0 < ε → ε < 1 →
+        (∫ w in {w : EuclideanPoint m | ε < euclideanNorm w},
+          w j / euclideanNorm w * (euclideanNorm w ^ (-(m : ℝ)) * ψ (𝔢 0 - w))) = L := by
+  set j : Fin m := ⟨0, hm⟩
+  set c : EuclideanPoint m := Pi.single j (-2)
+  let φ : ContDiffBump c := ⟨1 / 2, 1, by norm_num, by norm_num⟩
+  set f : EuclideanPoint m → ℝ := fun w =>
+    w j / euclideanNorm w * (euclideanNorm w ^ (-(m : ℝ)) * φ (𝔢 0 - w))
+  have h0 : ∀ w : EuclideanPoint m, 𝔢 0 - w = -w := fun w => by simp
+  -- where the bump of `-w` is nonzero, `w_j > 1`
+  have hsupp : ∀ w : EuclideanPoint m, φ (-w) ≠ 0 → 1 < w j := fun w hw => by
+    have hmem : -w ∈ Metric.ball c 1 := by
+      rw [← φ.support_eq]; exact hw
+    rw [Metric.mem_ball, dist_eq_norm] at hmem
+    have h := (norm_le_pi_norm (-w - c) j).trans_lt hmem
+    simp only [Pi.sub_apply, Pi.neg_apply, c, Pi.single_eq_same, Real.norm_eq_abs] at h
+    rw [abs_lt] at h
+    linarith [h.1, h.2]
+  have hnn : 0 ≤ f := fun w => by
+    simp only [f, h0]
+    by_cases hw : φ (-w) = 0
+    · rw [hw, mul_zero, mul_zero]; rfl
+    · have := hsupp w hw
+      exact mul_nonneg (div_nonneg (by linarith) (euclideanNorm_nonneg w))
+        (mul_nonneg (Real.rpow_nonneg (euclideanNorm_nonneg w) _) φ.nonneg)
+  have hzero : ∀ w : EuclideanPoint m, euclideanNorm w < 1 → f w = 0 := fun w hw => by
+    simp only [f, h0]
+    by_contra hne
+    have hφ : φ (-w) ≠ 0 := fun h => hne (by rw [h, mul_zero, mul_zero])
+    have := hsupp w hφ
+    have := (le_abs_self (w j)).trans (abs_apply_le_euclideanNorm w j)
+    linarith
+  have hcont : Continuous f := by
+    refine continuous_iff_continuousAt.2 fun w => ?_
+    by_cases hw : w = 0
+    · subst hw
+      refine (continuousAt_const (y := (0 : ℝ))).congr ?_
+      filter_upwards [(continuous_euclideanNorm.tendsto (0 : EuclideanPoint m)).eventually
+        (gt_mem_nhds (show euclideanNorm (0 : EuclideanPoint m) < 1 by
+          simp [euclideanNorm, euclideanNormSq]))] with v hv
+      exact (hzero v hv).symm
+    · have hn := euclideanNorm_ne_zero hw
+      refine ((continuous_apply j).continuousAt.div continuous_euclideanNorm.continuousAt hn).mul
+        ((continuous_euclideanNorm.continuousAt.rpow_const (Or.inl hn)).mul ?_)
+      exact (φ.continuous.comp (continuous_const.sub continuous_id)).continuousAt
+  have hcs : HasCompactSupport f := by
+    have : HasCompactSupport fun w : EuclideanPoint m => φ (𝔢 0 - w) := by
+      simp only [h0]; exact φ.hasCompactSupport.comp_homeomorph (Homeomorph.neg _)
+    exact (this.mul_left).mul_left
+  have hint : Integrable f := hcont.integrable_of_hasCompactSupport hcs
+  refine ⟨φ, φ.contDiff, φ.hasCompactSupport, j, ∫ w, f w, ?_, fun ε hε hε1 => ?_⟩
+  · rw [integral_pos_iff_support_of_nonneg hnn hint]
+    refine (hcont.isOpen_support).measure_pos _ ⟨Pi.single j 2, ?_⟩
+    have hφ : φ (-(Pi.single j 2 : EuclideanPoint m)) = 1 :=
+      φ.one_of_mem_closedBall (by
+        rw [Metric.mem_closedBall, show -(Pi.single j 2 : EuclideanPoint m) = c by
+          ext i; by_cases hi : i = j
+          · subst hi; simp [c]
+          · simp [c, Pi.single_eq_of_ne hi]]
+        simp [φ])
+    have hpos : 0 < euclideanNorm (Pi.single j 2 : EuclideanPoint m) :=
+      euclideanNorm_pos_of_ne_zero (by simp)
+    simp only [Function.mem_support, f, h0, hφ, mul_one, Pi.single_eq_same]
+    exact (mul_pos (div_pos two_pos hpos) (Real.rpow_pos_of_pos hpos _)).ne'
+  · refine setIntegral_eq_integral_of_forall_compl_eq_zero fun w hw => hzero w ?_
+    simp only [Set.mem_ofPred_eq, not_lt] at hw
+    linarith
+
+/-- **The Euclidean Riesz principal value does not have the symbol `+iξⱼ/|ξ|`**, `m ≥ 1`: the limit
+`lim_{ε→0+} (2/a_{m+1}) ∫_{|w|>ε} wⱼ|w|^{−m−1} ψ(z − w) dw` is `𝓕⁻(−iξⱼ/|ξ| 𝓕ψ)(z)`
+(`tendsto_fourierInv_rieszL2Symbol_mul`), and for a bump `ψ ≥ 0` around `−2eⱼ` it is positive at `z = 0`,
+so it is not also `𝓕⁻(iξⱼ/|ξ| 𝓕ψ)(0) = −𝓕⁻(−iξⱼ/|ξ| 𝓕ψ)(0)`. -/
+theorem not_forall_tendsto_rieszPrincipalValue_I_symbol (hm : 0 < m) :
+    ¬ ∀ (ψ : EuclideanPoint m → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hc : HasCompactSupport ψ) (j : Fin m)
+      (z : EuclideanSpace ℝ (Fin m)),
+      Tendsto (fun ε : ℝ => (((2 / sphereArea (m + 1)) *
+          ∫ w in {w : EuclideanPoint m | ε < euclideanNorm w},
+            w j / euclideanNorm w * (euclideanNorm w ^ (-(m : ℝ)) * ψ (𝔢 z - w)) : ℝ) : ℂ))
+        (𝓝[>] 0) (𝓝 (𝓕⁻ (fun ξ => Complex.I * ((⟪ξ, EuclideanSpace.single j (1 : ℝ)⟫_ℝ / ‖ξ‖ : ℝ) : ℂ) *
+          𝓕 (testSchwartz hψ hc : EuclideanSpace ℝ (Fin m) → ℂ) ξ) z)) := by
+  intro h
+  obtain ⟨ψ, hψ, hc, j, L, hL, hεL⟩ := exists_rieszPrincipalValue_pos hm
+  have hT := tendsto_fourierInv_rieszL2Symbol_mul hm hψ hc j 0
+  have hP := h ψ hψ hc j 0
+  have hconst : Tendsto (fun ε : ℝ => (((2 / sphereArea (m + 1)) *
+      ∫ w in {w : EuclideanPoint m | ε < euclideanNorm w},
+        w j / euclideanNorm w * (euclideanNorm w ^ (-(m : ℝ)) * ψ (𝔢 0 - w)) : ℝ) : ℂ))
+      (𝓝[>] 0) (𝓝 (((2 / sphereArea (m + 1)) * L : ℝ) : ℂ)) := by
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [Ioo_mem_nhdsGT (zero_lt_one' ℝ)] with ε hε
+    rw [hεL ε hε.1 hε.2]
+  have e1 := tendsto_nhds_unique hT hconst
+  have e2 := tendsto_nhds_unique hP hconst
+  have hneg : (fun ξ => Complex.I * ((⟪ξ, EuclideanSpace.single j (1 : ℝ)⟫_ℝ / ‖ξ‖ : ℝ) : ℂ) *
+      𝓕 (testSchwartz hψ hc : EuclideanSpace ℝ (Fin m) → ℂ) ξ) = fun ξ =>
+      -(rieszL2Symbol (EuclideanSpace ℝ (Fin m)) (EuclideanSpace.single j 1) ξ *
+        𝓕 (testSchwartz hψ hc : EuclideanSpace ℝ (Fin m) → ℂ) ξ) := by
+    funext ξ; simp only [rieszL2Symbol]; ring
+  rw [hneg, Real.fourierInv_eq, integral_congr_ae (Filter.Eventually.of_forall fun ξ => smul_neg _ _),
+    integral_neg, ← Real.fourierInv_eq, e1] at e2
+  have hA : 0 < sphereArea (m + 1) := sphereArea_pos (Nat.succ_pos m)
+  have : (0 : ℝ) < 2 / sphereArea (m + 1) * L := mul_pos (div_pos two_pos hA) hL
+  have h2 : ((2 / sphereArea (m + 1) * L : ℝ) : ℂ) = 0 := by
+    linear_combination (-1 / 2 : ℂ) * e2
+  exact this.ne' (by exact_mod_cast h2)
 
 end ClassicalAnalysis

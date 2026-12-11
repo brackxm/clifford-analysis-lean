@@ -60,7 +60,12 @@ Where the formal statement departs from the paper:
 * (3.4) and (3.6) are stated as printed on the disc of convergence of mathlib's `₂F₁` (a power
   series), and for every argument in Pfaff's form `(1 − z)^{−b}₂F₁(c − a, b; c; z/(z − 1))`, which
   is the printed `₂F₁` continued beyond the disc;
-* §4.3: `P̃_k`, `Q̃_k` are the polynomials `downPoly m 1` of `P_k`, `Q_k` at `|x̲| = 1`;
+* §4.3: `P_k(x₀, u)`, `Q_k(x₀, u)` are `downPoly m u X (k − 1)`, `downPoly m u (C (−1)) k`
+  evaluated at `x₀`; the intertwined relations of p. 18, which the paper derives from the harmonic
+  conjugacy, are proved from the recurrences alone, with the operators `x̲∂` and `∂(·)x̲` on a
+  function of `|x̲|²` read as `−2|x̲|²∂_u`, which by the homogeneity of `P_k` (degree `k`, `u` of
+  weight `2`) is `−(kP_k − x₀∂_{x₀}P_k)` (the Euler form), and for `u = |x̲|² ≠ 0`;
+  `P̃_k`, `Q̃_k` are the polynomials `downPoly m 1` of `P_k`, `Q_k` at `|x̲| = 1`;
   `C_k^μ` is `gegenbauerPolynomial μ k`, defined by the three-term recurrence for every real `μ`,
   here `μ < 0`, evaluated at the imaginary point; the `Γ`-ratios taken at the poles of `Γ`,
   `Γ(−m − 2k + 2)/Γ(−m − k + 2)` for every `m`, `Γ(−m/2 + 3/2)/Γ(−m/2 + 3/2 − k)` for odd `m`, …, are
@@ -74,9 +79,7 @@ Where the formal statement departs from the paper:
 
 Not stated: the definitions; Remarks 2.1, 2.2, 5.1 and 5.2 (commentary); the unnumbered `L²` and
 Sobolev remarks of §§4.2, 5.2 (non-tangential limits of `A_k[f]` for `f ∈ W₂ᵏ`), commentary on
-the operators, the `L²` case being [BDDeS12]'s; the intertwined relations between `P_k` and `Q_k`
-of §4.3 (p. 18), which the paper derives from the harmonic conjugacy and does not use; §6, a
-summary and an outlook with no new claim.
+the operators, the `L²` case being [BDDeS12]'s; §6, a summary and an outlook with no new claim.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
 its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
@@ -694,6 +697,21 @@ theorem section_4_3_explicit {m : ℕ} (hm : 0 < m) {t : ℝ} (ht : 0 < t) (j : 
   rw [two_div_sphereAreaHS]; exact ⟨chainKernelA_neg_three_eq hm ht x,
     chainKernelA_neg_four_eq hm ht x, chainKernelB_neg_three_eq hm ht j x,
     chainKernelB_neg_four_eq hm ht j x⟩
+
+/-- **[BDeBDeS14, §4.3], p. 18**: the intertwined relations
+`Q_k(x₀, |x̲|²) = (m + 2k − 1)P_k + ((x₀² + |x̲|²)/|x̲|²) x̲∂P_k` and
+`P_{k+1}(x₀, |x̲|²) = (mx₀² − (2k − 1)|x̲|²)Q_{k−1} − (x₀² + |x̲|²) ∂Q_{k−1}x̲`, `k ≥ 1`, `u = |x̲|² ≠ 0`,
+with `x̲∂P_k = −(kP_k − x₀∂_{x₀}P_k)` and `∂Q_{k−1}x̲ = −((k − 1)Q_{k−1} − x₀∂_{x₀}Q_{k−1})`. -/
+theorem section_4_3_intertwined (m : ℕ) {u : ℝ} (hu : u ≠ 0) {k : ℕ} (hk : 1 ≤ k) (t : ℝ) :
+    (downPoly m u (Polynomial.C (-1)) k).eval t =
+        ((m : ℝ) + 2 * k - 1) * (downPoly m u Polynomial.X (k - 1)).eval t +
+          (t ^ 2 + u) / u * -((k : ℝ) * (downPoly m u Polynomial.X (k - 1)).eval t -
+            t * (Polynomial.derivative (downPoly m u Polynomial.X (k - 1))).eval t) ∧
+    (downPoly m u Polynomial.X k).eval t =
+        ((m : ℝ) * t ^ 2 - (2 * k - 1) * u) * (downPoly m u (Polynomial.C (-1)) (k - 1)).eval t -
+          (t ^ 2 + u) * -(((k : ℝ) - 1) * (downPoly m u (Polynomial.C (-1)) (k - 1)).eval t -
+            t * (Polynomial.derivative (downPoly m u (Polynomial.C (-1)) (k - 1))).eval t) :=
+  downPoly_intertwined_eval m hu hk t
 
 /-- **[BDeBDeS14, §4.3], p. 19**: `P_k(t, u²) = u^k P̃_k(t/u)`, `Q_k(t, u²) = u^k Q̃_k(t/u)`, `P̃_k`,
 `Q̃_k` the polynomials at `u = 1`, which satisfy the recurrences of `P_k`, `Q_k` with `u = 1`

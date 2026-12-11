@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.SphericalConjugatePotential
+public import CliffordAnalysis.Hardy.SphericalConjugateExamples
 
 /-!
 # The comparator challenge: [BDeS04]
@@ -26,6 +26,9 @@ namespace CliffordAnalysis.Comparator.BDeS04
 variable {m : ℕ}
 
 local notation "𝔞" => algebraMap ℝ (EuclideanCliffordAlgebra m)
+local notation "ιₘ" => CliffordAlgebra.ι (euclideanQuadraticForm m)
+local notation "𝔈" => euclideanCliffordCoordinateEquiv m
+local notation "𝐞" k:max => CliffordAlgebra.ι (euclideanQuadraticForm m) (standardBasisVector k)
 
 /-- **[BDeS04, Lemma 1], p. 6**: `r² Δ = (E + Γ)(m − 2 + E − Γ)`. -/
 theorem lemma_1 {f : EuclideanPoint m → EuclideanCliffordAlgebra m} (hf : CliffordSmooth f)
@@ -115,5 +118,141 @@ theorem corollary_4 {Ω : Set (EuclideanPoint m)} (hΩ : IsOpen Ω) {c : ℝ} (h
           -(smoothAngular (fun y => -smoothAngular
               (fun z => 𝔞 (sphericalConjugatePotential u C c z)) y) x -
             ((m : ℝ) - 2) • -smoothAngular (fun z => 𝔞 (sphericalConjugatePotential u C c z)) x) := sorry
+
+/-- **[BDeS04, Example 1], p. 12**: for `u = x₁ = rω₁` (here `xᵢ`, `eᵢ` for the paper's `x₁`,
+`e₁`), with `c = 0` and `C = 0`, `h = r^{2−m}∫₀ʳ ρ^{m−3}ρω₁ dρ = x₁/(m − 1)` and
+`w = −Γ[h] = (r/(m − 1))(ωe₁ + ω₁) = (x e₁ + x₁)/(m − 1)`. -/
+theorem example_1 (hm : 2 ≤ m) (i : Fin m) (x : EuclideanPoint m) :
+    sphericalConjugatePotential (fun y => y i) (fun _ => 0) 0 x = x i / ((m : ℝ) - 1) ∧
+      -smoothAngular (fun y => 𝔞 (sphericalConjugatePotential (fun y => y i) (fun _ => 0) 0 y)) x =
+        ((m : ℝ) - 1)⁻¹ • (ιₘ x * 𝐞 i + 𝔞 (x i)) := sorry
+
+/-- **[BDeS04, Example 1], p. 12**, corrected: the tangential conjugate
+`v = −e_r w = (r/(m − 1))[(1 − ω₁²)e₁ − ω₁ω₂e₂ − … − ω₁ωₘeₘ]`, `x ≠ 0`; the paper prints the
+factors `ω₁` of the last terms dropped (`example_1_v_printed`). -/
+theorem example_1_v (i : Fin m) {x : EuclideanPoint m} (hx : x ≠ 0) :
+    -(ιₘ ((euclideanNorm x)⁻¹ • x) * (((m : ℝ) - 1)⁻¹ • (ιₘ x * 𝐞 i + 𝔞 (x i)))) =
+      (euclideanNorm x / ((m : ℝ) - 1)) • ((1 - (x i / euclideanNorm x) ^ 2) • 𝐞 i -
+        ∑ k ∈ Finset.univ.erase i, (x i / euclideanNorm x * (x k / euclideanNorm x)) • 𝐞 k) := sorry
+
+/-- **[BDeS04, Example 1], p. 12**, as printed: `v = (r/(m − 1))[(1 − ω₁²)e₁ − ω₂e₂ − … − ωₘeₘ]`
+fails at `x = e₂`. -/
+theorem example_1_v_printed (hm : 2 ≤ m) (i : Fin m) :
+    ¬ ∀ x : EuclideanPoint m, x ≠ 0 →
+      -(ιₘ ((euclideanNorm x)⁻¹ • x) * (((m : ℝ) - 1)⁻¹ • (ιₘ x * 𝐞 i + 𝔞 (x i)))) =
+        (euclideanNorm x / ((m : ℝ) - 1)) • ((1 - (x i / euclideanNorm x) ^ 2) • 𝐞 i -
+          ∑ k ∈ Finset.univ.erase i, (x k / euclideanNorm x) • 𝐞 k) := sorry
+
+/-- **[BDeS04, Example 1], pp. 12–13**: `f = u + w = x₁ + (1/(m − 1))(x₂e₂ + … + xₘeₘ)e₁` is
+monogenic, and, by direct calculation, `E[u] = u`, `Γ[u] = −x e₁ − x₁`, `E[w] = w`,
+`Γ[w] = −x₁ + ((m − 2)/(m − 1))(x₂e₂ + … + xₘeₘ)e₁`. -/
+theorem example_1_f (hm : 2 ≤ m) (i : Fin m) (x : EuclideanPoint m) :
+    𝔞 (x i) + ((m : ℝ) - 1)⁻¹ • (ιₘ x * 𝐞 i + 𝔞 (x i)) =
+        𝔞 (x i) + ((m : ℝ) - 1)⁻¹ • ∑ k ∈ Finset.univ.erase i, x k • (𝐞 k * 𝐞 i) ∧
+      smoothDirac (fun y => 𝔞 (y i) + ((m : ℝ) - 1)⁻¹ • (ιₘ y * 𝐞 i + 𝔞 (y i))) x = 0 ∧
+      smoothEuler (fun y => 𝔞 (y i)) x = 𝔞 (x i) ∧
+      smoothAngular (fun y => 𝔞 (y i)) x = -(ιₘ x * 𝐞 i) - 𝔞 (x i) ∧
+      smoothEuler (fun y => ((m : ℝ) - 1)⁻¹ • (ιₘ y * 𝐞 i + 𝔞 (y i))) x =
+        ((m : ℝ) - 1)⁻¹ • (ιₘ x * 𝐞 i + 𝔞 (x i)) ∧
+      smoothAngular (fun y => ((m : ℝ) - 1)⁻¹ • (ιₘ y * 𝐞 i + 𝔞 (y i))) x =
+        -𝔞 (x i) + (((m : ℝ) - 2) / ((m : ℝ) - 1)) •
+          ∑ k ∈ Finset.univ.erase i, x k • (𝐞 k * 𝐞 i) := sorry
+
+/-- **[BDeS04, Example 1], p. 13**: `g = x₁ + x₂e₂e₁ = u + w̃` (here `xᵢ + xⱼeⱼeᵢ`, `j ≠ i`) is
+monogenic, with `E[w̃] = w̃` and `Γ[w̃] = −x₁ + (x₃e₃ + … + xₘeₘ)e₁`. -/
+theorem example_1_g (i j : Fin m) (hij : j ≠ i) (x : EuclideanPoint m) :
+    smoothDirac (fun y => 𝔞 (y i) + y j • (𝐞 j * 𝐞 i)) x = 0 ∧
+      smoothEuler (fun y => y j • (𝐞 j * 𝐞 i)) x = x j • (𝐞 j * 𝐞 i) ∧
+      smoothAngular (fun y => y j • (𝐞 j * 𝐞 i)) x =
+        -𝔞 (x i) + ∑ k ∈ (Finset.univ.erase i).erase j, x k • (𝐞 k * 𝐞 i) := sorry
+
+/-- **[BDeS04, Example 1], p. 13**: `E[u] + (Γ − m + 2)[w̃] = [−(m − 2)x₂e₂ + x₃e₃ + … + xₘeₘ]e₁
+= (E + m − 2)[w − w̃]` and `Γ[u] + (E + m − 2)[w̃] = [(m − 2)x₂e₂ − x₃e₃ − … − xₘeₘ]e₁
+= −(E + m − 2)[w − w̃]`, in agreement with (8) and (9). -/
+theorem example_1_eight_nine (hm : 2 ≤ m) (i j : Fin m) (hij : j ≠ i) (x : EuclideanPoint m) :
+    (smoothEuler (fun y => 𝔞 (y i)) x +
+        (smoothAngular (fun y => y j • (𝐞 j * 𝐞 i)) x - ((m : ℝ) - 2) • (x j • (𝐞 j * 𝐞 i))) =
+      -((m : ℝ) - 2) • (x j • (𝐞 j * 𝐞 i)) + ∑ k ∈ (Finset.univ.erase i).erase j, x k • (𝐞 k * 𝐞 i) ∧
+    -((m : ℝ) - 2) • (x j • (𝐞 j * 𝐞 i)) + ∑ k ∈ (Finset.univ.erase i).erase j, x k • (𝐞 k * 𝐞 i) =
+      smoothEuler (fun y => ((m : ℝ) - 1)⁻¹ • (ιₘ y * 𝐞 i + 𝔞 (y i)) - y j • (𝐞 j * 𝐞 i)) x +
+        ((m : ℝ) - 2) • (((m : ℝ) - 1)⁻¹ • (ιₘ x * 𝐞 i + 𝔞 (x i)) - x j • (𝐞 j * 𝐞 i))) ∧
+    (smoothAngular (fun y => 𝔞 (y i)) x +
+        (smoothEuler (fun y => y j • (𝐞 j * 𝐞 i)) x + ((m : ℝ) - 2) • (x j • (𝐞 j * 𝐞 i))) =
+      ((m : ℝ) - 2) • (x j • (𝐞 j * 𝐞 i)) - ∑ k ∈ (Finset.univ.erase i).erase j, x k • (𝐞 k * 𝐞 i) ∧
+    ((m : ℝ) - 2) • (x j • (𝐞 j * 𝐞 i)) - ∑ k ∈ (Finset.univ.erase i).erase j, x k • (𝐞 k * 𝐞 i) =
+      -(smoothEuler (fun y => ((m : ℝ) - 1)⁻¹ • (ιₘ y * 𝐞 i + 𝔞 (y i)) - y j • (𝐞 j * 𝐞 i)) x +
+        ((m : ℝ) - 2) • (((m : ℝ) - 1)⁻¹ • (ιₘ x * 𝐞 i + 𝔞 (x i)) - x j • (𝐞 j * 𝐞 i)))) := sorry
+
+/-- **[BDeS04, Example 1], p. 13**: `Γ[w − w̃] = ((m − 2)/(m − 1))x₂e₂e₁
+− (1/(m − 1))(x₃e₃ + … + xₘeₘ)e₁ = −E[w − w̃]`. -/
+theorem example_1_gamma (hm : 2 ≤ m) (i j : Fin m) (hij : j ≠ i) (x : EuclideanPoint m) :
+    smoothAngular (fun y => ((m : ℝ) - 1)⁻¹ • (ιₘ y * 𝐞 i + 𝔞 (y i)) - y j • (𝐞 j * 𝐞 i)) x =
+      (((m : ℝ) - 2) / ((m : ℝ) - 1)) • (x j • (𝐞 j * 𝐞 i)) -
+        (1 / ((m : ℝ) - 1)) • ∑ k ∈ (Finset.univ.erase i).erase j, x k • (𝐞 k * 𝐞 i) ∧
+    smoothAngular (fun y => ((m : ℝ) - 1)⁻¹ • (ιₘ y * 𝐞 i + 𝔞 (y i)) - y j • (𝐞 j * 𝐞 i)) x =
+      -smoothEuler (fun y => ((m : ℝ) - 1)⁻¹ • (ιₘ y * 𝐞 i + 𝔞 (y i)) - y j • (𝐞 j * 𝐞 i)) x := sorry
+
+/-- **[BDeS04, Example 2], p. 13**: for `u₁ = x₁/rᵐ = ω₁/r^{m−1}`, harmonic in `ℝᵐ ∖ {0}`, with
+the limit case `c = +∞` and `C = 0`, `h = r^{2−m}∫_{+∞}^r ρ^{m−3}ω₁/ρ^{m−1} dρ = −ω₁/r^{m−1}`, and
+`w = −Γ[h] = −(1/r^{m−1})(ωe₁ + ω₁) = −(x e₁ + x₁)/rᵐ`; the paper prints `w = Γ[h]`
+(`example_2_printed`). -/
+theorem example_2 (i : Fin m) {x : EuclideanPoint m} (hx : x ≠ 0) :
+    euclideanNorm x ^ (2 - (m : ℤ)) * -∫ ρ in Set.Ioi (euclideanNorm x), ρ ^ ((m : ℤ) - 3) *
+      (((ρ / euclideanNorm x) • x) i / euclideanNorm ((ρ / euclideanNorm x) • x) ^ m) =
+      -(x i / euclideanNorm x ^ m) ∧
+    -smoothAngular (fun y => 𝔞 (-(y i / euclideanNorm y ^ m))) x =
+      -(euclideanNorm x ^ m)⁻¹ • (ιₘ x * 𝐞 i + 𝔞 (x i)) := sorry
+
+/-- **[BDeS04, Example 2], p. 13**, as printed: "`w = Γ[h] = −ω∂_ω[ω₁/r^{m−1}] =
+−(1/r^{m−1})(ωe₁ + ω₁)`"; `Γ[h]` is the opposite, the first equality fails at `x = e₂`. -/
+theorem example_2_printed (hm : 2 ≤ m) (i : Fin m) :
+    ¬ ∀ x : EuclideanPoint m, x ≠ 0 →
+      smoothAngular (fun y => 𝔞 (-(y i / euclideanNorm y ^ m))) x =
+        -(euclideanNorm x ^ m)⁻¹ • (ιₘ x * 𝐞 i + 𝔞 (x i)) := sorry
+
+/-- **[BDeS04, Example 2], p. 13**: the tangential conjugate
+`v = −e_r w = (1/r^{m−1})[(ω₁² − 1)e₁ + ω₁ω₂e₂ + … + ω₁ωₘeₘ]` and the monogenic
+`f = u + w = −(1/r^{m−1})(ω₁e₁ + … + ωₘeₘ)e₁ = (x̄/rᵐ)e₁`, in `ℝᵐ ∖ {0}`. -/
+theorem example_2_f (i : Fin m) {x : EuclideanPoint m} (hx : x ≠ 0) :
+    -(ιₘ ((euclideanNorm x)⁻¹ • x) * (-(euclideanNorm x ^ m)⁻¹ • (ιₘ x * 𝐞 i + 𝔞 (x i)))) =
+        (euclideanNorm x ^ (m - 1))⁻¹ • (((x i / euclideanNorm x) ^ 2 - 1) • 𝐞 i +
+          ∑ k ∈ Finset.univ.erase i, (x i / euclideanNorm x * (x k / euclideanNorm x)) • 𝐞 k) ∧
+      𝔞 (x i / euclideanNorm x ^ m) + -(euclideanNorm x ^ m)⁻¹ • (ιₘ x * 𝐞 i + 𝔞 (x i)) =
+        -(euclideanNorm x ^ m)⁻¹ • (ιₘ x * 𝐞 i) ∧
+      smoothDirac (fun y => 𝔞 (y i / euclideanNorm y ^ m) +
+        -(euclideanNorm y ^ m)⁻¹ • (ιₘ y * 𝐞 i + 𝔞 (y i))) x = 0 := sorry
+
+/-- **[BDeS04, Example 4], p. 15**: for the Poisson kernel
+`P(x, η) = (1/a_m)(1 − |x|²)/|x − η|ᵐ` (here without `1/a_m`) with `c = 0` and `C = 0`,
+`h(rω) = r^{2−m}∫₀ʳ ρ^{m−3}P(ρω, η) dρ` gives the angular conjugate
+`Q(rω, η) = −Γ[h] = −(1/r^{m−2})∫₀ʳ ρ^{m−3}Γ[P(ρω, η)] dρ` in `B(0, 1)`, which is [BVA93]'s
+`Q(x, η) = (2/|x − η|ᵐ − ((m − 2)/|x|^{m−1})F(r, ⟨ω, η⟩)) x ∧ η`, `F(0, t) = 0`,
+`∂_rF = r^{m−2}/(1 − 2rt + r²)^{m/2}`; `0 < |x| < 1`, `m ≥ 3`. The paper prints
+`∂_rF = r^{m/2}/(…)^{m/2}` (`example_4_printed`). -/
+theorem example_4 (hm : 3 ≤ m) {η : EuclideanPoint m} (hη : euclideanNormSq η = 1)
+    {x : EuclideanPoint m} (hx0 : x ≠ 0) (hx : euclideanNormSq x < 1) :
+    -smoothAngular (fun z => 𝔞 (sphericalConjugatePotential
+      (fun z => (1 - euclideanNormSq z) / euclideanNorm (z - η) ^ m) (fun _ => 0) 0 z)) x =
+        ballConjPoisson x η ∧
+    𝔈 (ballConjPoisson x η) = -(euclideanNorm x ^ (2 - (m : ℤ))) • ∫ ρ in (0 : ℝ)..euclideanNorm x,
+      ρ ^ ((m : ℤ) - 3) • 𝔈 (smoothAngular
+        (fun z => 𝔞 ((1 - euclideanNormSq z) / euclideanNorm (z - η) ^ m))
+        ((ρ / euclideanNorm x) • x)) ∧
+    ballConjPoisson x η =
+      (2 / euclideanNorm (η - x) ^ m - ((m : ℝ) - 2) / euclideanNorm x ^ (m - 1) *
+        conjPoissonPrimitive m (euclideanNorm x) ((∑ i, x i * η i) / euclideanNorm x)) •
+      cliffordOuter (ιₘ x) (ιₘ η) := sorry
+
+/-- **[BDeS04, Example 4], p. 15**, as printed: with `F(0, t) = 0` and
+`∂_rF = r^{m/2}/(1 − 2rt + r²)^{m/2}`, the closed form is not `Q`. -/
+theorem example_4_printed :
+    ¬ ∀ n : ℕ, 2 ≤ n → ∀ x y : EuclideanPoint n, x ≠ 0 → euclideanNormSq x < 1 →
+      euclideanNormSq y = 1 →
+      ballConjPoisson x y =
+        (2 / euclideanNorm (y - x) ^ n - ((n : ℝ) - 2) / euclideanNorm x ^ (n - 1) *
+          conjPoissonPrimitivePrinted n (euclideanNorm x)
+            ((∑ i, x i * y i) / euclideanNorm x)) •
+        cliffordOuter (CliffordAlgebra.ι (euclideanQuadraticForm n) x)
+          (CliffordAlgebra.ι (euclideanQuadraticForm n) y) := sorry
 
 end CliffordAnalysis.Comparator.BDeS04

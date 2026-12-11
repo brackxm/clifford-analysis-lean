@@ -190,9 +190,6 @@ theorem integral_quaternionCorner (s : Set (EuclideanPoint (3 + 1)))
 
 /-! ## The kernels -/
 
-@[deprecated ClassicalAnalysis.SzegoDiagonals.ExistingNormalization.realSphereArea_four (since := "2026-12-02")]
-alias sphereMeasure_real_univ_four := ClassicalAnalysis.SzegoDiagonals.ExistingNormalization.realSphereArea_four
-
 theorem quaternionCornerHom_ckParavectorConj (x : EuclideanPoint 4) :
     quaternionCornerHom (ckParavectorConj (ckPointEquiv 3 x)) = star (quaternionPoint x) := by
   rw [ckPointEquiv_apply, ckParavectorConj, map_sub, AlgHom.commutes, quaternionCornerHom_ι]

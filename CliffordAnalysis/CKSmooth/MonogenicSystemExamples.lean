@@ -327,4 +327,40 @@ theorem smoothCKMonogenicOnNhd_vectorField_iff {g : Fin n → EuclideanPoint n �
   · exact (smoothCKDirac_vectorField_eq_zero_iff
       fun i => (hg i).differentiable (by simp) p.2).2 (h p hp)
 
+/-! ### The Riesz system as a Stein–Weiss system -/
+
+/-- The Stein–Weiss field `F* = (f₀, −f₁, …, −fₙ)` of a paravector-valued `f₀ + ∑ᵢ eᵢfᵢ`. -/
+def steinWeissField (f : Option (Fin n) → ℝ × EuclideanPoint n → ℝ) (v : Option (Fin n)) :
+    ℝ × EuclideanPoint n → ℝ :=
+  Option.elim v (f none) fun i => -f (some i)
+
+/-- **The Riesz system as a Stein–Weiss system** [BDS02, Remark 5 (1)]: `f₀ + ∑ᵢ eᵢfᵢ` is
+monogenic at `p` iff `F* = (f₀, −f₁, …, −fₙ)` has `div F* = 0` and `curl F* = 0` there. -/
+theorem smoothCKDirac_smoothCKParavector_eq_zero_iff_steinWeiss
+    {f : Option (Fin n) → ℝ × EuclideanPoint n → ℝ} {p : ℝ × EuclideanPoint n}
+    (hf : ∀ v, DifferentiableAt ℝ (f v) p) :
+    smoothCKDirac (smoothCKParavector f) p = 0 ↔
+      ∑ v, fderiv ℝ (steinWeissField f v) p (ckDirection v) = 0 ∧
+        ∀ v w, fderiv ℝ (steinWeissField f w) p (ckDirection v) =
+          fderiv ℝ (steinWeissField f v) p (ckDirection w) := by
+  rw [smoothCKDirac_smoothCKParavector_eq_zero_iff hf, Fintype.sum_option]
+  simp only [steinWeissField, Option.elim_none, Option.elim_some]
+  simp only [fderiv_neg, neg_apply, Finset.sum_neg_distrib, ← sub_eq_add_neg]
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    refine ⟨h1, fun v w => ?_⟩
+    rcases v with _ | i <;> rcases w with _ | j <;>
+      simp only [Option.elim_none, Option.elim_some, fderiv_neg, neg_apply]
+    · have := h2 j; linarith
+    · have := h2 i; linarith
+    · rw [h3]
+  · rintro ⟨h1, h2⟩
+    refine ⟨h1, fun j => ?_, fun i j => ?_⟩
+    · have := h2 none (some j)
+      simp only [Option.elim_none, Option.elim_some, fderiv_neg, neg_apply] at this
+      linarith
+    · have := h2 (some i) (some j)
+      simp only [Option.elim_some, fderiv_neg, neg_apply] at this
+      linarith
+
 end CliffordAnalysis

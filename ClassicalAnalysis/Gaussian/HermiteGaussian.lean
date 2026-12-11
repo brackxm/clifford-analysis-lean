@@ -39,9 +39,6 @@ open MeasureTheory Polynomial Real ProbabilityTheory
 
 namespace ClassicalAnalysis
 
-@[deprecated ClassicalAnalysis.hermite_ode (since := "2026-12-02")]
-alias derivative_derivative_hermite_sub := ClassicalAnalysis.hermite_ode
-
 /-- **The orthogonality of the Hermite polynomials**:
 `∫ Heⱼ(x) Heₖ(x) e^{−x²/2} dx = √(2π) k! δⱼₖ`, from that of the Hermite functions by `x = √2 y`. -/
 theorem integral_aeval_hermite_mul_aeval_hermite_mul_exp (j k : ℕ) :

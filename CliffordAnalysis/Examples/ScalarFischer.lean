@@ -43,22 +43,6 @@ namespace Examples
 
 open MvPolynomial
 
-/-- A formal partial derivative kills every numeral.  Needed because the `simp`
-normal form of `pderiv i (X i ^ k)` reintroduces the exponent as a numeral, and
-`Derivation.map_natCast` is stated for `Nat.cast` rather than `OfNat`.
-
-There is no `Derivation.map_ofNat` to appeal to: mathlib's `map_ofNat` is for
-`RingHomClass`, and a derivation is not a ring hom.  The `ofNat(k)` spelling is
-what makes one lemma cover every literal — stating it as `OfNat.ofNat k` elaborates
-to an instance that does not match the numerals appearing in goals, and `simp`
-then reports the lemma as unused while leaving `(pderiv i) 4` in place. -/
-@[simp]
-private theorem pderiv_ofNat {n : ℕ} (i : Fin n) (k : ℕ) [k.AtLeastTwo] :
-    (pderiv i) (ofNat(k) : MvPolynomial (Fin n) ℝ) = 0 := by
-  have h : (ofNat(k) : MvPolynomial (Fin n) ℝ) = ((k : ℕ) : MvPolynomial (Fin n) ℝ) := by
-    norm_cast
-  rw [h, Derivation.map_natCast]
-
 /-! ### `x₀²` in two variables -/
 
 /-- The explicit harmonic Fischer data of `x₀²` in two variables:

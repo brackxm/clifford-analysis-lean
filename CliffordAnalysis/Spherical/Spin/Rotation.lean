@@ -145,9 +145,6 @@ theorem sphereScalarInner_comp_orthogonalSphereHomeomorph (A : Matrix.orthogonal
 
 /-! ## Orthogonal changes of variables on polynomials -/
 
-@[deprecated CliffordAnalysis.cliffordLinearSubst_mem_homogeneous (since := "2026-12-02")]
-alias cliffordLinearSubst_mem_homogeneousCliffordSubmodule := CliffordAnalysis.cliffordLinearSubst_mem_homogeneous
-
 /-- **The Clifford Laplacian commutes with an orthogonal change of variables**:
 `Δ (f ∘ A) = (Δ f) ∘ A` for `A ∈ O(n)`. -/
 theorem polynomialLaplacian_cliffordLinearSubst {A : Fin n → Fin n → ℝ}

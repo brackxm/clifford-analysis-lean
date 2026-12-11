@@ -6,11 +6,8 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.Hardy.SphereConjugateHarmonic
 public import CliffordAnalysis.Hardy.HalfSpaceConjugateHarmonic
-public import CliffordAnalysis.Hardy.SpherePlemelj
-public import CliffordAnalysis.Hardy.DiracEigenHardyModes
-public import CliffordAnalysis.Harmonic.MonogenicModule
+public import CliffordAnalysis.Hardy.SphereFourierComplements
 public import CliffordAnalysis.Spherical.MultivectorSphericalMonogenic
 public import CliffordAnalysis.Spherical.SurfaceFischer
 public import ClassicalAnalysis.Fourier.FourierMultiplierL2
@@ -538,6 +535,48 @@ theorem example_5_3_decomposition_b {n : ℕ} (hn : 0 < n) {k : ℕ} {A B : Clif
         polynomialAngular (A + polynomialPosition B)) = polynomialPosition B ∧
       (((n : ℝ) + k - 1) ≠ 0 → -(((n : ℝ) + k - 1)⁻¹ • polynomialAngular (A + polynomialPosition B)) =
         (((k : ℝ) + 1) / ((n : ℝ) + k - 1)) • A - polynomialPosition B) := sorry
+
+/-- **[BDKDE05b, Example 5.3], p. 12**: `P_k[f](ω) = −(1/a_{m+1}) ω ∫_{S^m} {C_k^{(m+1)/2}(t) ω −
+C_{k−1}^{(m+1)/2}(t) η} f(η) dη`, `t = ⟨ω, η⟩`, at `k + 1`, `n = m + 1 ≥ 2`. -/
+theorem example_5_3_projection_P_b {n : ℕ} (hn : 2 ≤ n) (k : ℕ) (f : CliffordSphereL2 n) :
+    (sphericalDiracPiece n (.inl (k + 1))).starProjection f =ᵐ[sphereMeasure n] fun ω =>
+      cliffordEuclideanCoord n
+        (-(((sphereMeasure n).real Set.univ)⁻¹ • CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n ω)) *
+          sphereIntegral fun η =>
+            ((gegenbauerPolynomial ((n : ℝ) / 2) (k + 1)).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) •
+                CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n ω) -
+              (gegenbauerPolynomial ((n : ℝ) / 2) k).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) •
+                CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n η)) * sphereL2Clifford f η) := sorry
+
+/-- **[BDKDE05b, Example 5.3], p. 12**: `P_0[f](ω) = −(1/a_{m+1}) ω ∫ C_0^{(m+1)/2}(t) ω f(η) dη`
+(`C_{−1} = 0`), `n = m + 1 ≥ 1`. -/
+theorem example_5_3_projection_P_zero_b {n : ℕ} (hn : 1 ≤ n) (f : CliffordSphereL2 n) :
+    (sphericalDiracPiece n (.inl 0)).starProjection f =ᵐ[sphereMeasure n] fun ω =>
+      cliffordEuclideanCoord n
+        (-(((sphereMeasure n).real Set.univ)⁻¹ • CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n ω)) *
+          sphereIntegral fun η =>
+            ((gegenbauerPolynomial ((n : ℝ) / 2) 0).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) •
+                CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n ω)) * sphereL2Clifford f η) := sorry
+
+/-- **[BDKDE05b, Example 5.3], p. 12**: `Q_k[f](ω) = −(1/a_{m+1}) ∫_{S^m} {C_k^{(m+1)/2}(t) ω −
+C_{k−1}^{(m+1)/2}(t) η} η f(η) dη`, at `k + 1`, `n = m + 1 ≥ 2`. -/
+theorem example_5_3_projection_Q_b {n : ℕ} (hn : 2 ≤ n) (k : ℕ) (f : CliffordSphereL2 n) :
+    (sphericalDiracPiece n (.inr (k + 1))).starProjection f =ᵐ[sphereMeasure n] fun ω =>
+      cliffordEuclideanCoord n (-((sphereMeasure n).real Set.univ)⁻¹ • sphereIntegral fun η =>
+        (((gegenbauerPolynomial ((n : ℝ) / 2) (k + 1)).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) •
+            CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n ω) -
+          (gegenbauerPolynomial ((n : ℝ) / 2) k).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) •
+            CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n η)) * CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n η)) *
+          sphereL2Clifford f η) := sorry
+
+/-- **[BDKDE05b, Example 5.3], p. 12**: `Q_0[f](ω) = −(1/a_{m+1}) ∫ C_0^{(m+1)/2}(t) ω η f(η) dη`,
+`n = m + 1 ≥ 1`. -/
+theorem example_5_3_projection_Q_zero_b {n : ℕ} (hn : 1 ≤ n) (f : CliffordSphereL2 n) :
+    (sphericalDiracPiece n (.inr 0)).starProjection f =ᵐ[sphereMeasure n] fun ω =>
+      cliffordEuclideanCoord n (-((sphereMeasure n).real Set.univ)⁻¹ • sphereIntegral fun η =>
+        (((gegenbauerPolynomial ((n : ℝ) / 2) 0).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) •
+            CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n ω)) * CliffordAlgebra.ι (euclideanQuadraticForm n) (euclideanSpaceEquiv n η)) *
+          sphereL2Clifford f η) := sorry
 
 /-- **[BDKDE05b, Definition 5.4], p. 12**: the interior `D`-transform
 `D^int[f] = ∑_k (k/(m + k − 1)) P_k[f] − Q_k[f]`, `n = m + 1 ≥ 2`. -/

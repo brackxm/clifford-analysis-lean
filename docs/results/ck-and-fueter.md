@@ -14,7 +14,7 @@
 - `ClassicalAnalysis/Algebra/PermutationPolarization.lean` — in any ring, ∑_σ a_{σ1}⋯a_{σn} = ∑_{ε ⊆ [n]} (−1)^{n−|ε|} (∑_{i∈ε} aᵢ)ⁿ
 - `ClassicalAnalysis/Algebra/PderivSurjective.lean` — partial derivatives are onto the polynomials in characteristic zero
 - `CliffordAnalysis/Polynomial/DiracTermination.lean` — high polynomial Dirac iterates vanish
-- `CliffordAnalysis/Polynomial/FischerInner.lean` — Clifford-valued Fischer inner product
+- `CliffordAnalysis/Polynomial/FischerInner.lean` — Clifford-valued Fischer inner product; ⟨f, g⟩ the constant term of f̄(∂)g [BCRS89, (∗)]
 - `CliffordAnalysis/Polynomial/HarmonicScalarPart.lean` — harmonic polynomials as monogenic scalar parts
 - `ClassicalAnalysis/PolynomialFischer/LaplacianSurjective.lean` — scalar Laplacian onto real polynomials
 - `ClassicalAnalysis/PolynomialFischer/PlaneHarmonic.lean` — Re zᵏ, Im zᵏ: a basis of the harmonics of degree k in the plane
@@ -87,7 +87,7 @@
 - `CliffordAnalysis/CKSmooth/Classical.lean` — Liouville, maximum modulus, mean value, removability
 - `CliffordAnalysis/CKSmooth/Harmonic.lean` — smooth CK uniqueness, unique continuation
 - `CliffordAnalysis/CKSmooth/ComplexPlane.lean` — for n = 1, Cl_{0,1} ≅ ℂ and the CK equation is the Cauchy–Riemann equation
-- `CliffordAnalysis/CKSmooth/MonogenicSystemExamples.lean` — D(f₀ + ∑ eᵢfᵢ) in components; Cauchy–Riemann for n = m = 1; vector fields monogenic iff div = curl = 0 [BDS82, 8.3]
+- `CliffordAnalysis/CKSmooth/MonogenicSystemExamples.lean` — D(f₀ + ∑ eᵢfᵢ) in components; Cauchy–Riemann for n = m = 1; vector fields monogenic iff div = curl = 0 [BDS82, 8.3]; f₀ + ∑ eᵢfᵢ monogenic iff the Stein–Weiss field F* = (f₀, −f₁, …, −fₙ) has div F* = 0 and curl F* = 0 [BDS02, Remark 5]
 - `CliffordAnalysis/CKSmooth/Morera.lean` — Stokes' formula, Cauchy's and Morera's theorems on boxes in the (x₀, x) model
 - `CliffordAnalysis/CKSmooth/MonogenicC1.lean` — C¹ solutions of (∂₀ + D)F = 0 on an open set are monogenic, by Stokes' formula and Morera
 - `CliffordAnalysis/CKSmooth/Painleve.lean` — Painlevé's theorem across x₀ = 0 with boundary limits; the vertical limits do not suffice
@@ -123,7 +123,7 @@
 - `ClassicalAnalysis/PDE/CauchyKowalevskiLinear.lean` — Cauchy–Kowalevski for the linear system `∂_t u = ∑ⱼ Aⱼ(x, t) ∂_{xⱼ} u`, `u : ℝⁿ × ℝ → V` with `V` a finite coordinate space and the `Aⱼ` operator-valued and analytic: an analytic solution near the origin, and two analytic solutions with the same data agree near it
 - `ClassicalAnalysis/Calculus/PlaneCauchyKowalevski.lean` — [Bra10, Proposition 2] the holomorphic CK series `exp(iy d/dx)[f₀] = ∑_k ((iy)^k/k!) f₀^{(k)}(x)`: a function real-analytic on a set of `ℝ` extends holomorphically to an open set of `ℂ`; the series is holomorphic on an open `Ω ⊇ (−a, a)` and equals `f₀` there, and on the rhombus `|Re z| + |Im z| < a` when `f₀` extends to the disc; holomorphy in `|z| < a` fails for `1/(1 + x²)`, `a = 2`
 - `ClassicalAnalysis/PotentialTheory/PlaneHarmonicCauchyKowalevski.lean` — [Bra10, Proposition 2] the harmonic CK series `∑_j ((−1)^j/(2j)!) y^{2j} f₀^{(2j)}(x) + ∑_j ((−1)^j/(2j+1)!) y^{2j+1} f₁^{(2j)}(x)`: harmonic on an open `Ω ⊇ (−a, a)`, with `G = f₀`, `∂G/∂y = f₁` there; harmonicity in `|z| < a` fails for `f₀ = 1/(1 + x²)`, `f₁ = 0`, `a = 2`
-- `CliffordAnalysis/FunctionTheory/DiracHyperplaneCK.lean` — [Bra10, Theorem 1] the monogenic CK extension for `∂ = ∑ e_α ∂_{X_α}` from the hyperplane `X_m = 0`: an `ℝ_{0,m}`-valued `f̃` real-analytic on an open `Ω̃ ⊆ ℝ^{m−1}` has a monogenic extension to an open neighbourhood normal for `X_m` (`IsLastNormalNhd`), unique there, and near the origin `f = exp(X_m e_m ∂̃)[f̃] = ∑_k (X_m^k/k!) (e_m ∂̃)^k f̃`
+- `CliffordAnalysis/FunctionTheory/DiracHyperplaneCK.lean` — [Bra10, Theorem 1] the monogenic CK extension for `∂ = ∑ e_α ∂_{X_α}` from the hyperplane `X_m = 0`: an `ℝ_{0,m}`-valued `f̃` real-analytic on an open `Ω̃ ⊆ ℝ^{m−1}` has a monogenic extension to an open neighbourhood normal for `X_m` (`IsLastNormalNhd`), unique there, and near the origin `f = exp(X_m e_m ∂̃)[f̃] = ∑_k (X_m^k/k!) (e_m ∂̃)^k f̃`; [BDeSLS11, (4)]: `(e_m ∂̃)² = −Δ̃` on smooth functions of the hyperplane, so `(e_m ∂̃)^{2s} = (−Δ̃)^s` and `(e_m ∂̃)^{2s+1} = (e_m ∂̃)(−Δ̃)^s`
 - `CliffordAnalysis/CKSmooth/PyramidCKExtension.lean` — the CK extension on the pyramid C_{m+1}(c, 2^{−m/2}ρ) and on the maximal x₀-normal neighbourhood [BDS82, 14.2, 14.4]
 - `CliffordAnalysis/CKSmooth/GeneralizedCKAxial.lean` — the generalized CK extension is axial with smooth Clifford-valued coefficients, and the only axial monogenic extension; double power series are analytic
 - `CliffordAnalysis/CKSmooth/GeneralizedCKAxisSeries.lean` — the generalized CK extension as ∑ⱼ xʲ f₀⁽ʲ⁾(x₀)/P(j), the source's (2.8) expanded, for every real-analytic f₀; termwise derivatives of power series

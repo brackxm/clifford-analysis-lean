@@ -151,9 +151,6 @@ theorem square_eq {c : ℂ} {r0 r1 : ℝ} (r0p : 0 ≤ r0) :
   simp only [Function.comp] at im
   simp only [e, im, i]
 
-@[deprecated Complex.exp_ofReal_mul_I (since := "2026-12-02")]
-alias exp_of_im := Complex.exp_ofReal_mul_I
-
 theorem Complex.cos_eq_cos (t : ℝ) : Complex.cos t = ↑(Real.cos t) := by simp
 
 theorem Complex.sin_eq_sin (t : ℝ) : Complex.sin t = ↑(Real.sin t) := by simp
@@ -212,9 +209,6 @@ theorem rcm_inj {c : ℂ} {r0 r1 : ℝ} (r0p : 0 ≤ r0) : InjOn (realCircleMap 
 end FubiniHelper
 open RealCircleMap
 open FubiniHelper
-
-@[deprecated Real.circleMap.continuous (since := "2026-12-02")]
-alias continuous_circleMap_full := Real.circleMap.continuous
 
 /-- Inverse lemma for fubini_ball -/
 theorem measurable_symm_equiv_inverse {z : ℂ} :

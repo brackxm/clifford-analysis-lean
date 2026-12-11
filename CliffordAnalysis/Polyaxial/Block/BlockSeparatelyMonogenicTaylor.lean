@@ -59,9 +59,6 @@ section Homogeneous
 
 variable {n : ℕ}
 
-@[deprecated CliffordAnalysis.cliffordCoordinatesL2_realize_smul_of_mem_homogeneous (since := "2026-12-02")]
-alias cliffordCoordinatesL2_realize_smul_of_homogeneous := CliffordAnalysis.cliffordCoordinatesL2_realize_smul_of_mem_homogeneous
-
 /-- **Homogeneous polynomials agreeing on a ball are equal**: if `Q₁`, `Q₂` are homogeneous of
 degree `d` and their realizations agree on `B(0, R)`, `R > 0`, then `Q₁ = Q₂`, every point being
 a positive multiple of a point of the ball. -/

@@ -395,7 +395,6 @@ theorem exists_sum_spinNabla_spinNablaUp_ne_printed :
   have hΔ : polyLaplacian ℂ 4 (X 0 ^ 2 : MvPolynomial (Fin 4) ℂ) = 2 := by
     rw [polyLaplacian_apply, Fin.sum_univ_four]
     simp [Derivation.leibniz_pow, pderiv_X]
-    rw [← map_ofNat C 2, pderiv_C]
   rw [hΔ] at h
   have := congrArg (fun q : MvPolynomial (Fin 4) ℂ => q.coeff 0) h
   simp at this

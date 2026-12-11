@@ -60,9 +60,6 @@ theorem metricInner_dual {n : ℕ} {Gt : Matrix (Fin n) (Fin n) ℝ} (hG : Gt.Po
   rw [metricInner, mulVec_mulVec, mul_nonsing_inv _ hU, one_mulVec]
   simp [dotProduct, Pi.single_apply]
 
-@[deprecated CliffordAnalysis.metricInner_symm (since := "2026-12-02")]
-alias metricInner_comm := CliffordAnalysis.metricInner_symm
-
 /-- **The spatial vector** `x̲ = ∑_{k=1}^m xᵏeₖ` of `x = (x⁰, x̲)`. -/
 def metricSpatialVector (Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ) (x : EuclideanPoint (m + 1)) :
     EuclideanCliffordAlgebra (m + 1) :=

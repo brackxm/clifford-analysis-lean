@@ -66,7 +66,12 @@ Where the formal statement departs from the paper:
   `k = 0`, `0/0`, is `0`; "bounded linear" is linearity with `‖D f‖ ≤ C‖f‖`; in the proof of Theorem
   2 the double sums are sums over `ℕ × ℕ`;
 * §5: `P^ext[f] = ∑ K(S_k[f])` with `K(S_k)(rω) = r^{2−k−m} S_k(ω)` stated as two theorems; the
-  harmonic complement of `P^ext[f]` ("obtained in a similar way") is not stated; remark (ii)'s
+  harmonic complement of `P^ext[f]` ("obtained in a similar way") is not stated: the paper prints
+  no formula for it, and the reading by analogy with §4, through Definition 3's `D^ext` (which has
+  no `−P₀` term), fails on constants (`P^ext[1] = r^{2−m}` is not monogenic for `m ≥ 3`, while
+  `D^ext[1] = 0`); the exterior construction is stated through `H⁻` in [BDeS09, Proposition 7.4
+  (ii)] (`BDeS09.proposition_7_4_ii`), and since the paper's own reading is ambiguous, it is
+  recorded here as a departure, not as an erratum; remark (ii)'s
   "reduce to the circular Hilbert transform" is stated on the harmonics of degree `k ≥ 1`:
   `D^int[p|_S] = −e₁e₂ q|_S` for the harmonic conjugate `q` of `p` (`i = −e₁e₂`), constants going to
   `0`; remark (iii) and the commentary (the scheme diagrams, the terminology "harmonic complement")

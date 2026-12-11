@@ -135,8 +135,10 @@ Where the formal statement departs from the survey:
 Not stated: the history, motivation and applications, the figures, the commutative hypercomplex
 transform `F^h` (commuting `ẽⱼ`, outside the library) and the other authors' three-dimensional
 transforms and convolution theorems, the definition of (anti-)causality, the remark that CK products
-build the Taylor series, the intermediate product-rule and induction displays of the proofs of
-Propositions 2.5 and 2.6 (their end points are stated), the informal comparisons of §5.2.4.
+build the Taylor series, the product-rule lines of the proof of Proposition 2.5 (i) on the
+scalar factor `H_{ℓ,k}` (the library writes `H_{ℓ,k}P_k` as one polynomial; the end points are
+stated) and the `L²` approximation lines of the proof of Proposition 2.6 (its end point, the
+orthonormal basis, is stated), the informal comparisons of §5.2.4.
 
 Errata (`_printed`): the Cauchy integral as an isomorphism `L² ≅ H²(ℝ^{m+1}_±)` (p. 21, as in
 [BDeSS06d]); the transform of the Hilbert kernel `iξ/|ξ|` (p. 21), with the survey's own (2.6)
@@ -1206,10 +1208,58 @@ theorem proposition_2_5_proof_ii_one {m k : ℕ} {P : CliffordPolynomial m} (hP 
 (here at `ℓ = s + 1`). -/
 theorem proposition_2_5_proof_ii_constants (m k s : ℕ) :
     hermitePositionDiracConstant m k s - positionPowerDiracConstant m k s =
-      -positionPowerDiracConstant m k (s + 1) := by
-  rcases Nat.even_or_odd s with h | h
-  · simp [hermitePositionDiracConstant, positionPowerDiracConstant, h, Nat.even_add_one]; ring
-  · simp [hermitePositionDiracConstant, positionPowerDiracConstant, Nat.not_even_iff_odd.2 h, h]; ring
+      -positionPowerDiracConstant m k (s + 1) :=
+  hermitePositionDiracConstant_sub_positionPowerDiracConstant k s
+
+/-- **[BDeSS09b, proof of Proposition 2.5 (ii)]**, p. 18, the induction step at `ℓ = s + 2`: by (2.9)
+and the hypothesis `∂ₓ[H_{ℓ−1,k}P_k] = −C_{ℓ−1,k}H_{ℓ−2,k}P_k`,
+`∂ₓ[H_{ℓ,k}P_k] = ∂ₓ[xH_{ℓ−1,k}P_k] − ∂ₓ²[H_{ℓ−1,k}P_k] = ∂ₓ[xH_{ℓ−1,k}P_k] + C_{ℓ−1,k}∂ₓ[H_{ℓ−2,k}P_k]`
+and, by (i), `= a_{ℓ−1,k}H_{ℓ−1,k}P_k + x∂ₓ[H_{ℓ−1,k}P_k] + C_{ℓ−1,k}∂ₓ[H_{ℓ−2,k}P_k]
+= a_{ℓ−1,k}H_{ℓ−1,k}P_k − C_{ℓ−1,k}(x − ∂ₓ)[H_{ℓ−2,k}P_k]
+= a_{ℓ−1,k}H_{ℓ−1,k}P_k − C_{ℓ−1,k}H_{ℓ−1,k}P_k = −C_{ℓ,k}H_{ℓ−1,k}P_k`. -/
+theorem proposition_2_5_proof_ii_induction {m k : ℕ} {P : CliffordPolynomial m}
+    (hP : P ∈ homogeneousCliffordSubmodule m k) (hPm : PolynomialMonogenic P) (s : ℕ) :
+    polynomialDirac (cliffordHermite (s + 2) P) =
+        polynomialDirac (polynomialPosition (cliffordHermite (s + 1) P)) -
+          polynomialDirac (polynomialDirac (cliffordHermite (s + 1) P)) ∧
+      polynomialDirac (polynomialPosition (cliffordHermite (s + 1) P)) -
+          polynomialDirac (polynomialDirac (cliffordHermite (s + 1) P)) =
+        polynomialDirac (polynomialPosition (cliffordHermite (s + 1) P)) +
+          positionPowerDiracConstant m k (s + 1) • polynomialDirac (cliffordHermite s P) ∧
+      polynomialDirac (polynomialPosition (cliffordHermite (s + 1) P)) +
+          positionPowerDiracConstant m k (s + 1) • polynomialDirac (cliffordHermite s P) =
+        hermitePositionDiracConstant m k (s + 1) • cliffordHermite (s + 1) P +
+          polynomialPosition (polynomialDirac (cliffordHermite (s + 1) P)) +
+          positionPowerDiracConstant m k (s + 1) • polynomialDirac (cliffordHermite s P) ∧
+      hermitePositionDiracConstant m k (s + 1) • cliffordHermite (s + 1) P +
+          polynomialPosition (polynomialDirac (cliffordHermite (s + 1) P)) +
+          positionPowerDiracConstant m k (s + 1) • polynomialDirac (cliffordHermite s P) =
+        hermitePositionDiracConstant m k (s + 1) • cliffordHermite (s + 1) P -
+          positionPowerDiracConstant m k (s + 1) •
+            (polynomialPosition (cliffordHermite s P) - polynomialDirac (cliffordHermite s P)) ∧
+      hermitePositionDiracConstant m k (s + 1) • cliffordHermite (s + 1) P -
+          positionPowerDiracConstant m k (s + 1) •
+            (polynomialPosition (cliffordHermite s P) - polynomialDirac (cliffordHermite s P)) =
+        -(positionPowerDiracConstant m k (s + 2) • cliffordHermite (s + 1) P) :=
+  polynomialDirac_cliffordHermite_add_two_chain hP hPm s
+
+/-- **[BDeSS09b, proof of Proposition 2.5 (iii)]**, p. 18: by (ii) and (2.9),
+`∂ₓ²[H_{ℓ,k}P_k] − x∂ₓ[H_{ℓ,k}P_k] = −C_{ℓ,k}∂ₓ[H_{ℓ−1,k}P_k] + C_{ℓ,k}xH_{ℓ−1,k}P_k
+= C_{ℓ,k}(x − ∂ₓ)[H_{ℓ−1,k}P_k] = C_{ℓ,k}H_{ℓ,k}P_k` (here at `ℓ = s + 1`). -/
+theorem proposition_2_5_proof_iii {m k : ℕ} {P : CliffordPolynomial m}
+    (hP : P ∈ homogeneousCliffordSubmodule m k) (hPm : PolynomialMonogenic P) (s : ℕ) :
+    polynomialDirac (polynomialDirac (cliffordHermite (s + 1) P)) -
+        polynomialPosition (polynomialDirac (cliffordHermite (s + 1) P)) =
+      -(positionPowerDiracConstant m k (s + 1) • polynomialDirac (cliffordHermite s P)) +
+        positionPowerDiracConstant m k (s + 1) • polynomialPosition (cliffordHermite s P) ∧
+    -(positionPowerDiracConstant m k (s + 1) • polynomialDirac (cliffordHermite s P)) +
+        positionPowerDiracConstant m k (s + 1) • polynomialPosition (cliffordHermite s P) =
+      positionPowerDiracConstant m k (s + 1) •
+        (polynomialPosition (cliffordHermite s P) - polynomialDirac (cliffordHermite s P)) ∧
+    positionPowerDiracConstant m k (s + 1) •
+        (polynomialPosition (cliffordHermite s P) - polynomialDirac (cliffordHermite s P)) =
+      positionPowerDiracConstant m k (s + 1) • cliffordHermite (s + 1) P :=
+  polynomialDirac_sub_polynomialPosition_cliffordHermite_chain hP hPm s
 
 /-- **[BDeSS09b, §2.4.2]**, p. 18: the classical `Heₙ″ − x Heₙ′ + n Heₙ = 0`. -/
 theorem section_2_4_2_he_ode (n : ℕ) :

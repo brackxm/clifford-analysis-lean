@@ -71,9 +71,6 @@ theorem sum_range_choose_hockey {a : ℕ} (ha : 0 < a) (k : ℕ) :
 
 /-! ## Sums over pairs `i < j` -/
 
-@[deprecated ClassicalAnalysis.sum_sum_eq_diag_add_lt (since := "2026-12-02")]
-alias sum_sum_eq_sum_diag_add_sum_Ioi := ClassicalAnalysis.sum_sum_eq_diag_add_lt
-
 /-- A double sum of a symmetric family vanishing on the diagonal is twice its sum over `i < j`. -/
 theorem sum_sum_eq_two_smul_sum_Ioi {n : ℕ} {M : Type*} [AddCommMonoid M] (f : Fin n → Fin n → M)
     (hsymm : ∀ i j, f i j = f j i) (hdiag : ∀ i, f i i = 0) :

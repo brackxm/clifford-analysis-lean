@@ -974,4 +974,42 @@ theorem tendsto_diracEigenBergmanKernel_zero (hn : 2 ≤ n) {ρ r : ℝ} (hρ0 :
   have hμ' : |μ| ≤ 1 := by simpa [Metric.mem_closedBall, Real.dist_eq] using hμ
   exact hc μ hμ' ρ ⟨hρ0, hρ1.le⟩ k w _ hx
 
+/-- **The Bergman kernel of the monogenic functions in the unit ball** [BSVA, §1, p. 2], `m ≥ 3`,
+`0 ≤ ρ < 1`, `0 ≤ r ≤ 1`: the kernel `B_λ` at `λ = 0` is
+`B(ρω′, rω) = (1/A_{m−1}) ∑_k (2k + m)(ρr)^k (C_k^{m/2}(t) + ω ω′ C_{k−1}^{m/2}(t))`. -/
+theorem hasSum_diracEigenBergmanKernel_zero (hn : 2 ≤ n) {ρ r : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
+    (hr0 : 0 ≤ r) (hr1 : r ≤ 1) (w ω : unitSphere (n + 1)) :
+    HasSum (fun k : ℕ => 𝔈 (((2 * (k : ℝ) + (n + 1)) * (ρ * r) ^ k *
+        ((sphereMeasure (n + 1)).real univ)⁻¹) • gegenbauerHalfFactor n k ω w))
+      (𝔈 (diracEigenBergmanKernel 0 ρ w (r • 𝔢 ω))) := by
+  have hx : euclideanNorm (r • 𝔢 ω) ≤ 1 := by
+    rw [euclideanNorm_smul_euclideanSpaceEquiv hr0]; exact hr1
+  have h := hasSum_diracEigenBergmanKernel (by omega) 0 hρ0 hρ1 w hx
+  convert h using 1
+  funext k
+  rw [diracEigenMode_diracEigenBergmanPoly_zero, monogenicBasisKernel_eq_gegenbauerHalfFactor hn,
+    smul_smul]
+  congr 2
+  ring
+
+/-- **The Bergman kernel of the monogenic functions in the unit ball** [BSVA, §1, p. 2], `m ≥ 3`:
+it belongs to `ML₂(B_m(1))`, reproduces, and is the series of
+`hasSum_diracEigenBergmanKernel_zero`. -/
+theorem exists_monogenicBergmanKernel_ball (hn : 2 ≤ n) :
+    ∃ B : ℝ → unitSphere (n + 1) → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+      (∀ ρ ∈ Ico (0 : ℝ) 1, ∀ r ∈ Icc (0 : ℝ) 1, ∀ w ω : unitSphere (n + 1),
+        HasSum (fun k : ℕ => 𝔈 (((2 * (k : ℝ) + (n + 1)) * (ρ * r) ^ k *
+          ((sphereMeasure (n + 1)).real univ)⁻¹) • gegenbauerHalfFactor n k ω w))
+          (𝔈 (B ρ w (r • 𝔢 ω)))) ∧
+      (∀ ρ ∈ Ico (0 : ℝ) 1, ∀ w : unitSphere (n + 1),
+        IsDiracEigenL2 0 {x | euclideanNormSq x < 1} (B ρ w)) ∧
+      ∀ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+        IsDiracEigenL2 0 {x | euclideanNormSq x < 1} f → ∀ ρ ∈ Ico (0 : ℝ) 1,
+          ∀ w : unitSphere (n + 1),
+            f (ρ • 𝔢 w) = diracEigenInner {x | euclideanNormSq x < 1} (B ρ w) f :=
+  ⟨diracEigenBergmanKernel 0, fun _ hρ _ hr w ω =>
+    hasSum_diracEigenBergmanKernel_zero hn hρ.1 hρ.2 hr.1 hr.2 w ω,
+    fun _ hρ w => isDiracEigenL2_diracEigenBergmanKernel (by omega) 0 hρ.1 hρ.2 w,
+    fun _ hf _ hρ w => hf.eq_diracEigenInner_diracEigenBergmanKernel (by omega) hρ.1 hρ.2 w⟩
+
 end CliffordAnalysis

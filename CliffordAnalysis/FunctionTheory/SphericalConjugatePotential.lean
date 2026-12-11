@@ -124,19 +124,26 @@ theorem smoothAngular_algebraMap_comp {g : EuclideanPoint m → ℝ} {x : Euclid
   rw [smoothAngular, smoothDirac_algebraMap_comp hg, smoothEuler_algebraMap_comp hg,
     fderiv_apply_self_eq_sum]
 
+/-- **`−Γ g = x ∧ ∇g`** for `g` real, differentiable at `x` [BVA93, §3], [BDeS04, Theorem 3]. -/
+theorem neg_smoothAngular_algebraMap_comp_eq {g : EuclideanPoint m → ℝ} {x : EuclideanPoint m}
+    (hg : DifferentiableAt ℝ g x) :
+    -smoothAngular (fun y => 𝔞 (g y)) x = cliffordOuter (ιₘ x) (ιₘ (coordGradient g x)) := by
+  set v := coordGradient g x
+  have h1 : ιₘ v * ιₘ x = 𝔞 (-2 * ∑ i, x i * v i) - ιₘ x * ιₘ v := by
+    rw [← polar_euclideanQuadraticForm_eq_sum, ← CliffordAlgebra.ι_mul_ι_add_swap]
+    abel
+  have h2 : 𝔞 (-2 * ∑ i, x i * v i) = (-2 : ℝ) • 𝔞 (∑ i, x i * v i) := by
+    rw [Algebra.smul_def, ← map_mul]
+  rw [smoothAngular_algebraMap_comp hg, cliffordOuter_ι_ι, h1, h2]
+  module
+
 /-- **`Γ` maps real functions to bivectors** [BDeS04, Theorem 3 (ii)]: `−Γ g = x ∧ ∇g`. -/
 theorem neg_smoothAngular_algebraMap_comp_mem {g : EuclideanPoint m → ℝ} {x : EuclideanPoint m}
     (hg : DifferentiableAt ℝ g x) :
     -smoothAngular (fun y => 𝔞 (g y)) x ∈ euclideanGrade m 2 := by
   set v := coordGradient g x
-  have h1 : ιₘ v * ιₘ x = 𝔞 (-2 * ∑ i, x i * v i) - ιₘ x * ιₘ v := by
-    rw [← polar_euclideanQuadraticForm_eq_sum, ← CliffordAlgebra.ι_mul_ι_add_swap]
-    abel
-  have h : -smoothAngular (fun y => 𝔞 (g y)) x = cliffordOuter (ιₘ x) (ιₘ v) := by
-    have h2 : 𝔞 (-2 * ∑ i, x i * v i) = (-2 : ℝ) • 𝔞 (∑ i, x i * v i) := by
-      rw [Algebra.smul_def, ← map_mul]
-    rw [smoothAngular_algebraMap_comp hg, cliffordOuter_ι_ι, h1, h2]
-    module
+  have h : -smoothAngular (fun y => 𝔞 (g y)) x = cliffordOuter (ιₘ x) (ιₘ v) :=
+    neg_smoothAngular_algebraMap_comp_eq hg
   have hx : ιₘ x ∈ euclideanGrade m 1 := by
     rw [← range_ι_eq_euclideanGrade_one]; exact LinearMap.mem_range_self _ x
   have hv : ιₘ v ∈ euclideanGrade m 1 := by
@@ -214,9 +221,6 @@ theorem differentiableAt_cliffordCoordinates_const_smul
     (hf : DifferentiableAt ℝ (cliffordCoordinates f) x) (a : ℝ) :
     DifferentiableAt ℝ (cliffordCoordinates fun y => a • f y) x := by
   rw [CliffordAnalysis.cliffordCoordinates_const_smul]; exact hf.const_smul a
-
-@[deprecated CliffordAnalysis.smoothEuler_fun_const_smul_apply (since := "2026-12-02")]
-alias smoothEuler_const_smul_apply := CliffordAnalysis.smoothEuler_fun_const_smul_apply
 
 /-- `E` commutes with differences at points of differentiability. -/
 theorem smoothEuler_sub_apply (hf : DifferentiableAt ℝ (cliffordCoordinates f) x)

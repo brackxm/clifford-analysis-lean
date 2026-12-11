@@ -90,6 +90,18 @@ theorem section_3_1_iff (hm : 0 < m) {b : ℕ → ℂ} {W : ℝ → ℂ}
       ∫ r : ℝ, starRingEnd ℂ (p.eval (r : ℂ)) * W r * ((|r| ^ (m - 1) : ℝ) : ℂ) *
         q.eval (r : ℂ) = 0 := sorry
 
+/-- **[BDeSS05, §3.1], p. 9**: in the special case where the dimension `m` is odd, `p_n(ix)`,
+`p_{n'}(ix)` are orthogonal on `ℝᵐ` for `W(ix)` if and only if `p_n(r)`, `p_{n'}(r)` are orthogonal
+on `]−∞, +∞[` for `W(r)r^{m−1}`. -/
+theorem section_3_1_odd (hm : Odd m) {b : ℕ → ℂ} {W : ℝ → ℂ}
+    (hW : ∀ r : ℝ, HasSum (fun j => b j * (r : ℂ) ^ j) (W r)) (p q : ℂ[X])
+    (hint : Integrable fun r : ℝ =>
+      starRingEnd ℂ (p.eval (r : ℂ)) * W r * ((r ^ (m - 1) : ℝ) : ℂ) * q.eval (r : ℂ)) :
+    complexCliffordIntegral (fun x : EuclideanPoint m =>
+        complexCliffordConj m (aeval (iVec x) p) * iVecSeries b x * aeval (iVec x) q) = 0 ↔
+      ∫ r : ℝ, starRingEnd ℂ (p.eval (r : ℂ)) * W r * ((r ^ (m - 1) : ℝ) : ℂ) *
+        q.eval (r : ℂ) = 0 := sorry
+
 /-- **[BDeSS05, §3.2], p. 10**, Type 2:
 `∫_{ℝᵐ} p̄_n(ix) W(ix) P⁺ p_{n'}(ix) dV(x) = (A_m/2) ∫₀^{+∞} p̄_n(r) W(r) r^{m−1} p_{n'}(r) dr`. -/
 theorem section_3_2 (hm : 0 < m) {b : ℕ → ℂ} {W : ℝ → ℂ}
@@ -411,6 +423,21 @@ theorem section_6_phi_2_clifford (hm : 0 < m) {φ : ℕ → ℝ[X]} (hmon : ∀ 
         ((Real.Gamma (((m : ℝ) + 1) / 2) ^ 2 / (2 * Real.Gamma ((m : ℝ) / 2) ^ 2 *
           ((m : ℝ) / 2 - (Real.Gamma (((m : ℝ) + 1) / 2) / Real.Gamma ((m : ℝ) / 2)) ^ 2)) -
           (m : ℝ) / 2 : ℝ) : ℂ) • (1 : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m) := sorry
+
+/-- **[BDeSS05, §6], p. 18**, at `n = 1`: `φ_2(ix) = (ix − α̃₁)φ_1(ix) − β̃₁φ_0(ix)` with
+`β̃₁ = m/2 − α̃₀²` and `α̃₁ = (α̃₀³ − ((m − 1)/2)α̃₀)/(m/2 − α̃₀²)`, `α̃₀ = Γ((m + 1)/2)/Γ(m/2)`. -/
+theorem section_6_coefficients_clifford (hm : 0 < m) {φ : ℕ → ℝ[X]} (hmon : ∀ n, (φ n).Monic)
+    (hdeg : ∀ n, (φ n).natDegree = n)
+    (horth : ∀ n n', n ≠ n' →
+      ∫ x in Ioi (0 : ℝ), x ^ ((m : ℝ) - 1) * Real.exp (-x ^ 2) * (φ n).eval x * (φ n').eval x = 0)
+    (x : EuclideanPoint m) :
+    aeval (iVec x) ((φ 2).map (algebraMap ℝ ℂ)) =
+      (iVec x - ((((Real.Gamma (((m : ℝ) + 1) / 2) / Real.Gamma ((m : ℝ) / 2)) ^ 3 -
+          ((m : ℝ) - 1) / 2 * (Real.Gamma (((m : ℝ) + 1) / 2) / Real.Gamma ((m : ℝ) / 2))) /
+        ((m : ℝ) / 2 - (Real.Gamma (((m : ℝ) + 1) / 2) / Real.Gamma ((m : ℝ) / 2)) ^ 2) : ℝ) : ℂ) •
+          (1 : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m)) * aeval (iVec x) ((φ 1).map (algebraMap ℝ ℂ)) -
+        (((m : ℝ) / 2 - (Real.Gamma (((m : ℝ) + 1) / 2) / Real.Gamma ((m : ℝ) / 2)) ^ 2 : ℝ) : ℂ) •
+          aeval (iVec x) ((φ 0).map (algebraMap ℝ ℂ)) := sorry
 
 /-- **[BDeSS05, §6], p. 18**: the half-range Clifford–Hermite polynomials satisfy
 `φ_{n+1}(ix) = (ix − α̃ₙ) φ_n(ix) − β̃ₙ φ_{n−1}(ix)`, `φ_{−1}(ix) = 0`, `φ_0(ix) = 1`, with

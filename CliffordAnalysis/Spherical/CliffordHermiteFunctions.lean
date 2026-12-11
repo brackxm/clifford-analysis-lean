@@ -329,9 +329,6 @@ theorem schwartzCliffordOp_G (j : Fin m) (a : EuclideanCliffordAlgebra m) (f : C
       schwartzCliffordOp (euclideanCliffordGenerator j * a) f := by
   rw [← schwartzCliffordOp_mul, mul_apply_eq_comp]; rfl
 
-@[deprecated CliffordAnalysis.polynomialPosition_tmul (since := "2026-12-02")]
-alias polynomialPosition_tmul_eq := CliffordAnalysis.polynomialPosition_tmul
-
 theorem polynomialDirac_tmul_eq (a : EuclideanCliffordAlgebra m) (p : MvPolynomial (Fin m) ℝ) :
     polynomialDirac (CliffordPolynomial.tmul a p) =
       ∑ j, CliffordPolynomial.tmul (euclideanCliffordGenerator j * a) (MvPolynomial.pderiv j p) := by

@@ -99,6 +99,57 @@ theorem definition_4 (f : EuclideanPoint 4 → ℍ) (x : EuclideanPoint 4) :
         (quaternionPartial 0 f x * (-(1 / Real.sqrt 3) • (⟨0, 1, 1, 1⟩ : ℍ))) ∧
       quaternionDDxRight f x = (1 / 3 : ℝ) • (quaternionPartial 0 f x * (⟨0, 1, 1, 1⟩ : ℍ))) := sorry
 
+/-- **[Bra79, Remark after Definition 4], p. 272**: between `D = ∑ₐ eₐ∂ₐ` and `d/dx`,
+`d/dx = (1/3)(e₁ + e₂ + e₃)(D − ∑ᵢ eᵢ∂ᵢ) = (1/3)(D − ∑ᵢ eᵢ∂ᵢ)(e₁ + e₂ + e₃)`, the second as the
+operator `f ↦ (D − ∑ᵢ eᵢ∂ᵢ)[(e₁ + e₂ + e₃)f]` on `f` differentiable at `x`. -/
+theorem remark_definition_4 {f : EuclideanPoint 4 → ℍ} {x : EuclideanPoint 4}
+    (hf : DifferentiableAt ℝ f x) :
+    quaternionDDx f x = (1 / 3 : ℝ) • ((⟨0, 1, 1, 1⟩ : ℍ) * (quaternionDirac f x -
+      ∑ i : Fin 3, quaternionImagUnit i * quaternionPartial i.succ f x)) ∧
+    quaternionDDx f x = (1 / 3 : ℝ) • (quaternionDirac (fun y => (⟨0, 1, 1, 1⟩ : ℍ) * f y) x -
+      ∑ i : Fin 3, quaternionImagUnit i *
+        quaternionPartial i.succ (fun y => (⟨0, 1, 1, 1⟩ : ℍ) * f y) x) := sorry
+
+/-- **[Bra79, p. 273]**: "after some computation", `d/dx = (1/3)(div + rot) + (1/3)(e₁ + e₂ + e₃)D`
+and `d/dx = (1/3)(div − rot) + (1/3)D·(e₁ + e₂ + e₃)` on the right, with
+`div = (∂₁ + ∂₂ + ∂₃)e₀` and `rot = (∂₂ − ∂₃)e₁ + (∂₃ − ∂₁)e₂ + (∂₁ − ∂₂)e₃`. -/
+theorem page_273 (f : EuclideanPoint 4 → ℍ) (x : EuclideanPoint 4) :
+    quaternionDDx f x = (1 / 3 : ℝ) • (quaternionDiv f x + quaternionRot f x) +
+        (1 / 3 : ℝ) • ((⟨0, 1, 1, 1⟩ : ℍ) * quaternionDirac f x) ∧
+      quaternionDDxRight f x = (1 / 3 : ℝ) • (quaternionDiv f x - quaternionRotRight f x) +
+        (1 / 3 : ℝ) • (quaternionRightDirac f x * (⟨0, 1, 1, 1⟩ : ℍ)) := sorry
+
+/-- **[Bra79, p. 273]**, the "supplementary result": `f ∈ C₁(Ω)` is left-`(1)`-monogenic in `Ω` iff
+`df/dx = (1/3)(div f + rot f)` in `Ω`, and right-`(1)`-monogenic in `Ω` iff
+`f d/dx = (1/3)(f div − f rot)` in `Ω`. -/
+theorem supplementary_result (f : EuclideanPoint 4 → ℍ) (U : Set (EuclideanPoint 4)) :
+    (EqOn (quaternionDirac^[1] f) 0 U ↔
+      ∀ x ∈ U, quaternionDDx f x = (1 / 3 : ℝ) • (quaternionDiv f x + quaternionRot f x)) ∧
+    (EqOn (quaternionRightDirac^[1] f) 0 U ↔
+      ∀ x ∈ U, quaternionDDxRight f x =
+        (1 / 3 : ℝ) • (quaternionDiv f x - quaternionRotRight f x)) := sorry
+
+/-- **[Bra79, pp. 273–274]**: the right-`d/dx`-derivative of a left-`(1)`-monogenic function: if
+`f` is left-`(1)`-monogenic in the open set `Ω ∋ a` with Taylor coefficients
+`a_{l₁…lₙ} = ∂ⁿf/∂x_{l₁}⋯∂x_{lₙ}(a)` (Theorem 1), then near `a`
+`f d/dx(x) = ∑ₙ ∑_{(l₁,…,l_{n−1})} p_{l₁…l_{n−1}}(x − a) a'_{l₁…l_{n−1}}` with
+`a'_{l₁…l_{n−1}} = −(1/3) ∑ᵢ eᵢ a_{l₁…l_{n−1}i}(e₁ + e₂ + e₃)`. -/
+theorem page_274 {f : EuclideanPoint 4 → ℍ} {U : Set (EuclideanPoint 4)} (hU : IsOpen U)
+    (hf : ContDiffOn ℝ 1 f U) (hD : EqOn (quaternionDirac^[1] f) 0 U)
+    {a : EuclideanPoint 4} (ha : a ∈ U) :
+    ∃ V : Set (EuclideanPoint 4), IsOpen V ∧ a ∈ V ∧ ∀ x ∈ V,
+      HasSum (fun n => ∑ s : Fin n → Fin 3, (n.factorial : ℝ)⁻¹ •
+        (fueterProduct s (x - a) * (-(1 / 3 : ℝ) • ∑ i : Fin 3, quaternionImagUnit i *
+          quaternionPartialWord (Fin.succ ∘ Fin.cons i s) f a * (⟨0, 1, 1, 1⟩ : ℍ))))
+        (quaternionDDxRight f x) := sorry
+
+/-- **[Bra79, p. 274]**, first display, as printed: "the polynomials `p_{l₁…lₙ}` are
+two-sided-`(1)`-entire, and thus `∂p/∂x₀ = −∑ᵢ (∂p/∂x₀)·eᵢ`"; it fails for `p = z₁`. The right
+monogenicity of `p` gives `−∑ᵢ (∂p/∂xᵢ)eᵢ`, the form the next display uses. -/
+theorem page_274_printed :
+    ¬ ∀ x : EuclideanPoint 4, quaternionPartial 0 (quaternionZ 0) x =
+      -∑ i : Fin 3, quaternionPartial 0 (quaternionZ 0) x * quaternionImagUnit i := sorry
+
 /-- **[Bra79, Theorem 4], p. 274**: the exponential function satisfies
 `(d/dx) exp = exp (d/dx) = exp` in the whole `ℝ⁴`. -/
 theorem theorem_4 (x : EuclideanPoint 4) :

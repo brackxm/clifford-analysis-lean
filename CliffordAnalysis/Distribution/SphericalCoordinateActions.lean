@@ -107,21 +107,8 @@ theorem rmulD_deltaD_inj {c c' : ComplexClifford m} :
     rmulD c (deltaD m) = rmulD c' (deltaD m) ↔ c = c' := by
   rw [← sub_eq_zero, ← rmulD_sub_left, rmulD_deltaD_eq_zero_iff, sub_eq_zero]
 
-/-- **[Bra18, Example 3], the entanglement condition**: the representatives
-`(m − 1)T_{−m} + δc₀ ∈ (ω∂_r)U_{1−m}` and `−(m − 1)T_{−m} + δc₁ ∈ (r⁻¹∂_ω)U_{1−m}` add up to
-`∂U_{1−m} = −a_mδ` if and only if `c₀ + c₁ = −a_m`. -/
-theorem entanglement_iff_distU_one_sub (c₀ c₁ : ComplexClifford m) :
-    ((m : ℂ) - 1) • distT m (-(m : ℂ)) + rmulD c₀ (deltaD m) +
-        (-((m : ℂ) - 1) • distT m (-(m : ℂ)) + rmulD c₁ (deltaD m)) = diracD (distU m (1 - m)) ↔
-      c₀ + c₁ = -((sphereArea m : ℝ) : ℂ) • (1 : ComplexClifford m) := by
-  have h : ((m : ℂ) - 1) • distT m (-(m : ℂ)) + rmulD c₀ (deltaD m) +
-      (-((m : ℂ) - 1) • distT m (-(m : ℂ)) + rmulD c₁ (deltaD m)) = rmulD (c₀ + c₁) (deltaD m) := by
-    rw [← rmulD_add_rmulD]; module
-  have h' : diracD (distU m (1 - m)) =
-      rmulD (-((sphereArea m : ℝ) : ℂ) • (1 : ComplexClifford m)) (deltaD m) := by
-    rw [diracD_distU_one_sub, rmulD_smul_deltaD]
-    congr 1; ext φ; simp
-  rw [h, h', rmulD_deltaD_inj]
+@[deprecated entanglement_distU_one_sub (since := "2026-12-10")]
+alias entanglement_iff_distU_one_sub := entanglement_distU_one_sub
 
 /-! ## §6: the radial and angular derivatives -/
 

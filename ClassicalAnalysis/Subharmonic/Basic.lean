@@ -585,9 +585,6 @@ theorem IsClosed.extendable {s : Set C(Real.Angle, ℂ)} (e : ∀ f, f ∈ s →
         simp_rw [← (gs _).b]
         exact fF.tendsto_at z }
 
-@[deprecated AddCircle.toCircle_neg (since := "2026-12-02")]
-alias toCircle_neg := AddCircle.toCircle_neg
-
 theorem toCircle_smul {T : ℝ} (n : ℕ) (x : AddCircle T) : (n • x).toCircle = x.toCircle ^ n := by
   refine QuotientAddGroup.induction_on x fun z ↦ ?_
   rw [←AddCircle.coe_nsmul]; simp only [AddCircle.toCircle, Function.Periodic.lift_coe]

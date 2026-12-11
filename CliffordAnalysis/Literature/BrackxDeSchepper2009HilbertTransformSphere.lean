@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Hardy.SpherePlemelj
+public import CliffordAnalysis.Hardy.SphereFourierComplements
 
 /-!
 # [BDeS09]: The Hilbert transform on the unit sphere in `ℝᵐ`
@@ -64,10 +64,18 @@ Where the formal statement departs from the paper:
   `|x|^{2−m} P[·](x/|x|²)` in `B⁻`; a monogenic function is `C²` with `∂ₓg = 0`; the angular
   conjugacy of Propositions 7.2 (ii) and 7.4 (ii) is stated as the paper glosses it, the sum
   being left-monogenic;
-* not stated: the direct value of the double layer potential in §3, the Kerzman–Stein operator,
-  the Szegő kernel as reproducing kernel beyond `C[f] = C[P f]` in `B⁺`, the reproducing kernel
-  `−C(ζ, x)` of `H₂⁻`, the Gegenbauer formulae of the projections in §6, Remark 6.1's series, and
-  §8 (the complex plane).
+* the direct value of the double layer in §3 is stated for `u` the restriction of a smooth `U`;
+  the Gegenbauer formulae of §6 at `k + 1` and at `k = 0` (`C_{−1} = 0`), almost everywhere;
+* Remark 6.1 reads `f^±` and `H[f]^±` as in §7: `f⁺`, `H[f]⁺` the Poisson integrals
+  `ballPoissonIntegral` (without `1/a_m`, so each term carries `a_m`) of `f` and `H[f]`, `f⁻`, `H[f]⁻`
+  their Kelvin inversions; its series are over `ℕ ⊕ ℕ`, `P_k[f](x)` at `inl k` and `x R_k[f](x)` at
+  `inr k`, `R_k[f]` the spherical monogenic with `Q_k[f] = ζ R_k[f]`
+  (`sphericalDiracPieceMonogenic`), in coordinates;
+* not stated: the Kerzman–Stein operator, the Szegő kernel as reproducing kernel beyond
+  `C[f] = C[P f]` in `B⁺`, the reproducing kernel `−C(ζ, x)` of `H₂⁻`, and §8 (the complex plane).
+
+The paper prints `Q_k[f](ζ) = −(1/a_m) ζ ∫ {C_k^{m/2}(t) ζ − C_{k−1}^{m/2}(t) ω} ω f(ω) dS(ω)`, a
+factor `ζ` too many: the right-hand side is `ζ Q_k[f](ζ)` (`section_6_projection_Q_printed`).
 
 Each declaration's docstring gives the page of the 2008 preprint, 26 pp., the volume's
 pp. 11–36. This file is [BDeS09]'s reference key: `references.md` points here and records how
@@ -125,6 +133,18 @@ theorem section_3_plemelj_sokhotzki (hm : 3 ≤ m) {U : EuclideanPoint m → Euc
       ∀ᵐ ξ ∂sphereMeasure m,
         sphereL2Clifford (sphereHilbert m (sphereContinuousL2 m u)) ξ = Hu ξ :=
   plemelj_sokhotzki hm hU u hu
+
+/-- **[BDeS09, §3], pp. 4–5**: the direct value of the double-layer potential with density `u` on
+`S^{m−1}`, `W̃(ξ) = −(m − 2) ∫ (1 + ξ∘ζ)/|ξ − ζ|ᵐ u(ζ) dS(ζ)`, `ξ∘ζ = ½(ξζ + ζξ)`, is a continuous
+function on `S^{m−1}`, for `u` the restriction of a smooth `U`, `m ≥ 2`. -/
+theorem section_3_double_layer (hm : 2 ≤ m) {U : EuclideanPoint m → EuclideanCliffordAlgebra m}
+    (hU : CliffordSmooth U) :
+    Continuous fun ξ : unitSphere m => euclideanCliffordCoordinateEquiv m
+      ((-((m : ℝ) - 2)) • sphereIntegral fun ζ : unitSphere m => (‖(ξ : 𝔼) - ζ‖ ^ m)⁻¹ •
+        ((1 + (1 / 2 : ℝ) • (ιₘ (euclideanSpaceEquiv m ξ) * ιₘ (euclideanSpaceEquiv m ζ) +
+          ιₘ (euclideanSpaceEquiv m ζ) * ιₘ (euclideanSpaceEquiv m ξ))) *
+            U (euclideanSpaceEquiv m ζ))) :=
+  continuous_sphereDoubleLayer hm hU
 
 /-! ## §4: the Hardy spaces `H₂^±(S^{m−1})` -/
 
@@ -385,11 +405,138 @@ theorem section_5_harmonic_exterior (hm : 3 ≤ m) (f : CliffordSphereL2 m) {x :
 
 /-! ## §6: the Fourier expansion -/
 
+/-- **[BDeS09, §6], p. 16**: the projection onto `M_k⁺`,
+`P_k[f](ζ) = −(1/a_m) ζ ∫ {C_k^{m/2}(t) ζ − C_{k−1}^{m/2}(t) ω} f(ω) dS(ω)`, `t = ⟨ζ, ω⟩`, at `k + 1`,
+`m ≥ 2`. -/
+theorem section_6_projection_P (hm : 2 ≤ m) (k : ℕ) (f : CliffordSphereL2 m) :
+    (sphericalDiracPiece m (.inl (k + 1))).starProjection f =ᵐ[sphereMeasure m] fun ζ =>
+      cliffordEuclideanCoord m
+        (-(((sphereMeasure m).real Set.univ)⁻¹ • ιₘ (euclideanSpaceEquiv m ζ)) *
+          sphereIntegral fun ω =>
+            ((gegenbauerPolynomial ((m : ℝ) / 2) (k + 1)).eval (inner ℝ (ζ : 𝔼) ω) •
+                ιₘ (euclideanSpaceEquiv m ζ) -
+              (gegenbauerPolynomial ((m : ℝ) / 2) k).eval (inner ℝ (ζ : 𝔼) ω) •
+                ιₘ (euclideanSpaceEquiv m ω)) * sphereL2Clifford f ω) :=
+  sphericalMonogenicProjection_succ_ae_eq_neg_mul_half hm k f
+
+/-- **[BDeS09, §6], p. 16**: `P_0[f](ζ) = −(1/a_m) ζ ∫ C_0^{m/2}(t) ζ f(ω) dS(ω)` (`C_{−1} = 0`),
+`m ≥ 1`. -/
+theorem section_6_projection_P_zero (hm : 1 ≤ m) (f : CliffordSphereL2 m) :
+    (sphericalDiracPiece m (.inl 0)).starProjection f =ᵐ[sphereMeasure m] fun ζ =>
+      cliffordEuclideanCoord m
+        (-(((sphereMeasure m).real Set.univ)⁻¹ • ιₘ (euclideanSpaceEquiv m ζ)) *
+          sphereIntegral fun ω =>
+            ((gegenbauerPolynomial ((m : ℝ) / 2) 0).eval (inner ℝ (ζ : 𝔼) ω) •
+                ιₘ (euclideanSpaceEquiv m ζ)) * sphereL2Clifford f ω) :=
+  sphericalMonogenicProjection_zero_ae_eq_neg_mul_half hm f
+
+/-- **[BDeS09, §6], p. 16**: the projection onto `M_k⁻ = ζ M_k⁺`,
+`Q_k[f](ζ) = −(1/a_m) ∫ {C_k^{m/2}(t) ζ − C_{k−1}^{m/2}(t) ω} ω f(ω) dS(ω)`, at `k + 1`, `m ≥ 2`; the
+paper prints a factor `ζ` in front of the integral (`section_6_projection_Q_printed`). -/
+theorem section_6_projection_Q (hm : 2 ≤ m) (k : ℕ) (f : CliffordSphereL2 m) :
+    (sphericalDiracPiece m (.inr (k + 1))).starProjection f =ᵐ[sphereMeasure m] fun ζ =>
+      cliffordEuclideanCoord m (-((sphereMeasure m).real Set.univ)⁻¹ • sphereIntegral fun ω =>
+        (((gegenbauerPolynomial ((m : ℝ) / 2) (k + 1)).eval (inner ℝ (ζ : 𝔼) ω) •
+            ιₘ (euclideanSpaceEquiv m ζ) -
+          (gegenbauerPolynomial ((m : ℝ) / 2) k).eval (inner ℝ (ζ : 𝔼) ω) •
+            ιₘ (euclideanSpaceEquiv m ω)) * ιₘ (euclideanSpaceEquiv m ω)) * sphereL2Clifford f ω) :=
+  sphericalMonogenicPositionProjection_succ_ae_eq_half hm k f
+
+/-- **[BDeS09, §6], p. 16**: `Q_0[f](ζ) = −(1/a_m) ∫ C_0^{m/2}(t) ζ ω f(ω) dS(ω)`, `m ≥ 1`. -/
+theorem section_6_projection_Q_zero (hm : 1 ≤ m) (f : CliffordSphereL2 m) :
+    (sphericalDiracPiece m (.inr 0)).starProjection f =ᵐ[sphereMeasure m] fun ζ =>
+      cliffordEuclideanCoord m (-((sphereMeasure m).real Set.univ)⁻¹ • sphereIntegral fun ω =>
+        (((gegenbauerPolynomial ((m : ℝ) / 2) 0).eval (inner ℝ (ζ : 𝔼) ω) •
+            ιₘ (euclideanSpaceEquiv m ζ)) * ιₘ (euclideanSpaceEquiv m ω)) * sphereL2Clifford f ω) :=
+  sphericalMonogenicPositionProjection_zero_ae_eq_half hm f
+
+/-- **[BDeS09, §6], p. 16**, as printed: `Q_k[f](ζ) = −(1/a_m) ζ ∫ {C_k^{m/2}(t) ζ −
+C_{k−1}^{m/2}(t) ω} ω f(ω) dS(ω)` fails at `k = 0`, `f = ζ`, `m ≥ 1`: the printed right-hand side
+is `ζ Q_0[f](ζ)`. -/
+theorem section_6_projection_Q_printed (hm : 1 ≤ m) :
+    ¬ ∀ f : CliffordSphereL2 m, (sphericalDiracPiece m (.inr 0)).starProjection f =ᵐ[sphereMeasure m]
+      fun ζ => cliffordEuclideanCoord m
+        (-(((sphereMeasure m).real Set.univ)⁻¹ • ιₘ (euclideanSpaceEquiv m ζ)) *
+          sphereIntegral fun ω =>
+            (((gegenbauerPolynomial ((m : ℝ) / 2) 0).eval (inner ℝ (ζ : 𝔼) ω) •
+              ιₘ (euclideanSpaceEquiv m ζ)) * ιₘ (euclideanSpaceEquiv m ω)) *
+                sphereL2Clifford f ω) :=
+  not_forall_sphericalMonogenicPositionProjection_zero_ae_eq_mul_half_printed hm
+
 /-- **[BDeS09, (6.5)], p. 16**: `H[f] = P₀[f] + ∑_{k≥1} P_k[f] − Q_{k−1}[f]`. -/
 theorem equation_6_5 (f : CliffordSphereL2 m) :
     HasSum (fun i : ℕ ⊕ ℕ => Sum.elim (fun k => (sphericalDiracPiece m (.inl k)).starProjection f)
       (fun k => -(sphericalDiracPiece m (.inr k)).starProjection f) i) (sphereHilbert m f) :=
   hasSum_sphereHilbert f
+
+/-- **[BDeS09, Remark 6.1], p. 18**, in `B⁺`: the harmonic extensions of `f` and of `H[f]` (Poisson
+integrals) are `f⁺(x) = P_0[f] + ∑_{k≥1} P_k[f](x) + x R_{k−1}[f](x)` and
+`H[f]⁺(x) = P_0[f] + ∑_{k≥1} P_k[f](x) − x R_{k−1}[f](x)`, summed over `ℕ ⊕ ℕ` with `R_k[f]` at
+`inr k`, `m ≥ 2`. -/
+theorem remark_6_1_interior (hm : 2 ≤ m) (f : CliffordSphereL2 m) {x : EuclideanPoint m}
+    (hx : euclideanNorm x < 1) :
+    HasSum (fun i => (sphereMeasure m).real Set.univ • euclideanCliffordCoordinateEquiv m
+        (Sum.elim (fun k => cliffordPolynomialRealize m (sphericalDiracPieceMonogenic m (.inl k) f) x)
+          (fun k => ιₘ x * cliffordPolynomialRealize m (sphericalDiracPieceMonogenic m (.inr k) f) x)
+          i))
+      (ballPoissonIntegral (sphereL2Clifford f) x) ∧
+    HasSum (fun i => (sphereMeasure m).real Set.univ • euclideanCliffordCoordinateEquiv m
+        (Sum.elim (fun k => cliffordPolynomialRealize m (sphericalDiracPieceMonogenic m (.inl k) f) x)
+          (fun k => -(ιₘ x *
+            cliffordPolynomialRealize m (sphericalDiracPieceMonogenic m (.inr k) f) x)) i))
+      (ballPoissonIntegral (sphereL2Clifford (sphereHilbert m f)) x) :=
+  hasSum_ballPoissonIntegral_sum_elim hm f hx
+
+/-- **[BDeS09, Remark 6.1], p. 18**, in `B⁻`: the harmonic extensions vanishing at infinity (Kelvin
+inversions of the Poisson integrals) are `f⁻(x) = P_0[f]/r^{m−2} + ∑_{k≥1} P_k[f](x)/r^{m+2k−2} +
+x R_{k−1}[f](x)/r^{m+2k−2}` and `H[f]⁻(x)` with `−x R_{k−1}[f](x)/r^{m+2k−2}`, `r = |x|`, `m ≥ 2`. -/
+theorem remark_6_1_exterior (hm : 2 ≤ m) (f : CliffordSphereL2 m) {x : EuclideanPoint m}
+    (hx : 1 < euclideanNorm x) :
+    HasSum (fun i => (sphereMeasure m).real Set.univ • euclideanCliffordCoordinateEquiv m
+        (Sum.elim (fun k => (euclideanNorm x ^ (m + 2 * k - 2))⁻¹ •
+            cliffordPolynomialRealize m (sphericalDiracPieceMonogenic m (.inl k) f) x)
+          (fun k => (euclideanNorm x ^ (m + 2 * k))⁻¹ •
+            (ιₘ x * cliffordPolynomialRealize m (sphericalDiracPieceMonogenic m (.inr k) f) x)) i))
+      ((euclideanNorm x ^ (m - 2))⁻¹ •
+        ballPoissonIntegral (sphereL2Clifford f) ((euclideanNormSq x)⁻¹ • x)) ∧
+    HasSum (fun i => (sphereMeasure m).real Set.univ • euclideanCliffordCoordinateEquiv m
+        (Sum.elim (fun k => (euclideanNorm x ^ (m + 2 * k - 2))⁻¹ •
+            cliffordPolynomialRealize m (sphericalDiracPieceMonogenic m (.inl k) f) x)
+          (fun k => -((euclideanNorm x ^ (m + 2 * k))⁻¹ •
+            (ιₘ x * cliffordPolynomialRealize m (sphericalDiracPieceMonogenic m (.inr k) f) x))) i))
+      ((euclideanNorm x ^ (m - 2))⁻¹ •
+        ballPoissonIntegral (sphereL2Clifford (sphereHilbert m f)) ((euclideanNormSq x)⁻¹ • x)) :=
+  hasSum_kelvin_ballPoissonIntegral_sum_elim hm f hx
+
+/-- **[BDeS09, Remark 6.1], pp. 18–19**: `½(f⁺ + H[f]⁺)(x) = P_0[f] + ∑_{k≥1} r^k P_k[f](ζ)` in `B⁺`
+and `½(f⁻ − H[f]⁻)(x) = ∑_{k≥1} ζ R_{k−1}[f](ζ)/r^{m+k−2}` in `B⁻`, `x = rζ`, written
+`x R_{k−1}[f](x)/r^{m+2k−2}`, `m ≥ 2`. -/
+theorem remark_6_1_monogenic (hm : 2 ≤ m) (f : CliffordSphereL2 m) :
+    (∀ {x : EuclideanPoint m}, euclideanNorm x < 1 →
+      HasSum (fun k => (sphereMeasure m).real Set.univ • euclideanCliffordCoordinateEquiv m
+          (cliffordPolynomialRealize m (sphericalDiracPieceMonogenic m (.inl k) f) x))
+        ((1 / 2 : ℝ) • (ballPoissonIntegral (sphereL2Clifford f) x +
+          ballPoissonIntegral (sphereL2Clifford (sphereHilbert m f)) x))) ∧
+    (∀ {x : EuclideanPoint m}, 1 < euclideanNorm x →
+      HasSum (fun k => (sphereMeasure m).real Set.univ • euclideanCliffordCoordinateEquiv m
+          ((euclideanNorm x ^ (m + 2 * k))⁻¹ •
+            (ιₘ x * cliffordPolynomialRealize m (sphericalDiracPieceMonogenic m (.inr k) f) x)))
+        ((1 / 2 : ℝ) • ((euclideanNorm x ^ (m - 2))⁻¹ •
+          ballPoissonIntegral (sphereL2Clifford f) ((euclideanNormSq x)⁻¹ • x) -
+          (euclideanNorm x ^ (m - 2))⁻¹ •
+          ballPoissonIntegral (sphereL2Clifford (sphereHilbert m f))
+            ((euclideanNormSq x)⁻¹ • x)))) :=
+  hasSum_half_ballPoissonIntegral_add_sphereHilbert hm f
+
+/-- **[BDeS09, Remark 6.1], p. 19**: the analytic signal `P[f] = ½(f + H[f]) = P_0[f] + ∑ P_k[f]`
+and the anti-analytic signal `P^⊥[f] = ½(f − H[f]) = ∑ Q_{k−1}[f]`. -/
+theorem remark_6_1_signals (f : CliffordSphereL2 m) :
+    hardyProjection m f = (1 / 2 : ℝ) • (f + sphereHilbert m f) ∧
+      HasSum (fun k => (sphericalDiracPiece m (.inl k)).starProjection f) (hardyProjection m f) ∧
+    hardyOuterProjection m f = (1 / 2 : ℝ) • (f - sphereHilbert m f) ∧
+      HasSum (fun k => (sphericalDiracPiece m (.inr k)).starProjection f)
+        (hardyOuterProjection m f) :=
+  hasSum_hardyProjection_pieces f
 
 /-! ## §7: an alternative Hilbert transform -/
 

@@ -429,12 +429,6 @@ theorem eq_fantappiePairing_of_isIndicatrixFunctional (hn : 2 ≤ n + 1) {Ω : S
 
 /-! ## The derivatives of `E` -/
 
-@[deprecated CliffordAnalysis.contDiffAt_fundamentalSolution (since := "2026-12-02")]
-alias contDiffAt_cliffordCoordinates_fundamentalSolution := CliffordAnalysis.contDiffAt_fundamentalSolution
-
-@[deprecated CliffordAnalysis.continuousOn_fderiv_fundamentalSolution (since := "2026-12-02")]
-alias continuousOn_fderiv_cliffordCoordinates_fundamentalSolution := CliffordAnalysis.continuousOn_fderiv_fundamentalSolution
-
 /-- `E` is homogeneous of degree `−n` on `ℝ^{n+1}`: `E(r y) = r^{−n} E(y)` for `r > 0`. -/
 theorem cliffordCoordinates_fundamentalSolution_smul {r : ℝ} (hr : 0 < r) (y : 𝕏) :
     𝒢 (r • y) = r ^ (-(n : ℝ)) • 𝒢 y := by

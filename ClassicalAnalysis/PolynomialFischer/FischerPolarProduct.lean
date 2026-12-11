@@ -178,9 +178,6 @@ theorem polarOperator_transpose_eq_kernelOp {S : Finset (Fin n →₀ ℕ)}
   rw [map_mul, rename_sumComm_twoRowUnitKernel]
   exact polarOperator_eq_kernelOp hS _
 
-@[deprecated ClassicalAnalysis.fischerInner_polarOperator (since := "2026-12-02")]
-alias fischerInner_polarOperator_of_kernelOp := ClassicalAnalysis.fischerInner_polarOperator
-
 /-! ### Footnote `*` on p. 45: products of nonzero polar processes are nonzero -/
 
 /-- The shift `α − β ∈ ℤⁿ` of the term `x^α ∂^β`: it sends `x^π` to a multiple of

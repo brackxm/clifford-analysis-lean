@@ -6,6 +6,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.DistributionTheory.IntegralExchange
+public import ClassicalAnalysis.DistributionTheory.TestFunctionDerivatives
 public import ClassicalAnalysis.Calculus.IteratedFDerivSymmetric
 public import ClassicalAnalysis.Lp.YoungConvolution
 public import ClassicalAnalysis.Sphere.RadialIntegrability
@@ -48,12 +49,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-omit [BorelSpace E] [μ.IsAddHaarMeasure] in
-/-- A continuous linear image of a locally integrable function is locally integrable. -/
+omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] in
+@[deprecated locallyIntegrable_clm_comp +typeChanged (since := "2026-12-07")]
 theorem LocallyIntegrable.clm_comp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {f : E → F} (hf : LocallyIntegrable f μ) (L : F →L[ℝ] G) :
     LocallyIntegrable (fun x => L (f x)) μ :=
-  locallyIntegrable_iff.2 fun _ hK => L.integrable_comp (hf.integrableOn_isCompact hK)
+  locallyIntegrable_clm_comp L hf
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [μ.IsAddHaarMeasure] in
 /-- `D^{i+1}φ(x)(w) = Dⁱ(y ↦ Dφ(y)(w₀))(x)(w₁, …, wᵢ)`. -/
@@ -294,10 +295,10 @@ theorem integral_iteratedFDeriv_smul_eq_of_singular [Nontrivial E] {g : E → F}
           iteratedFDeriv_succ_apply_left]
     have hne : ∀ᵐ x ∂μ, x ≠ 0 := by
       rw [ae_iff]; simp [measure_singleton]
-    have hG'i : LocallyIntegrable G' μ := LocallyIntegrable.clm_comp (hgi i (Nat.le_succ i)) ev
+    have hG'i : LocallyIntegrable G' μ := locallyIntegrable_clm_comp ev (hgi i (Nat.le_succ i))
     have hdG'i : LocallyIntegrable (fun x => fderiv ℝ G' x (w 0)) μ := by
-      have h1 := LocallyIntegrable.clm_comp (hgi (i + 1) le_rfl)
-        (ContinuousMultilinearMap.apply ℝ (fun _ : Fin (i + 1) => E) F w)
+      have h1 := locallyIntegrable_clm_comp
+        (ContinuousMultilinearMap.apply ℝ (fun _ : Fin (i + 1) => E) F w) (hgi (i + 1) le_rfl)
       refine (locallyIntegrable_congr ?_).1 h1
       filter_upwards [hne] with x hx
       exact (hdG' x hx).symm
@@ -485,28 +486,6 @@ theorem continuousOn_apply_translate {Ω : Opens E} (T : 𝓓'(Ω, ℝ)) {h : E 
   refine this.trans_lt ?_
   rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
   nlinarith
-
-/-! ## The derivatives of a test function -/
-
-omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [μ.IsAddHaarMeasure] in
-theorem tsupport_iteratedFDeriv_apply_subset {φ : E → ℝ} (i : ℕ) (w : Fin i → E) :
-    tsupport (fun x => iteratedFDeriv ℝ i φ x w) ⊆ tsupport φ :=
-  (tsupport_comp_subset (g := fun A : E [×i]→L[ℝ] ℝ => A w) (by simp)
-    (iteratedFDeriv ℝ i φ)).trans (tsupport_iteratedFDeriv_subset i)
-
-omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [μ.IsAddHaarMeasure] in
-/-- **`x ↦ Dⁱφ(x)(w)` as a test function on `Ω`.** -/
-def testIteratedDeriv {Ω : Opens E} (φ : 𝓓(Ω, ℝ)) (i : ℕ) (w : Fin i → E) : 𝓓(Ω, ℝ) :=
-  ⟨fun x => iteratedFDeriv ℝ i φ x w,
-    (ContinuousMultilinearMap.apply ℝ (fun _ : Fin i => E) ℝ w).contDiff.comp
-      (ContDiff.iteratedFDeriv_right (m := ∞) (i := i) φ.contDiff (by simp)),
-    φ.hasCompactSupport.mono' ((subset_tsupport _).trans (tsupport_iteratedFDeriv_apply_subset i w)),
-    (tsupport_iteratedFDeriv_apply_subset i w).trans φ.tsupport_subset⟩
-
-omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [μ.IsAddHaarMeasure] in
-@[simp]
-theorem testIteratedDeriv_apply {Ω : Opens E} (φ : 𝓓(Ω, ℝ)) (i : ℕ) (w : Fin i → E) (x : E) :
-    testIteratedDeriv φ i w x = iteratedFDeriv ℝ i φ x w := rfl
 
 /-! ## Vector-valued distributions -/
 

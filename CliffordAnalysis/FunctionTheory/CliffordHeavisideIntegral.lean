@@ -328,6 +328,22 @@ theorem complexCliffordIntegral_eq_zero_iff (hn : 0 < n) {b : ℕ → ℂ}
     positivity
   simp [hA]
 
+/-- **[BDeSS05, §3.1], p. 9**, `n` odd: `p(ix)`, `q(ix)` are orthogonal on `ℝⁿ` for `W(ix)` exactly
+when `p(r)`, `q(r)` are orthogonal on `ℝ` for `W(r)r^{n−1}`, as `|r|^{n−1} = r^{n−1}`. -/
+theorem complexCliffordIntegral_eq_zero_iff_of_odd (hn : Odd n) {b : ℕ → ℂ}
+    {W : ℝ → ℂ} (hW : ∀ r : ℝ, HasSum (fun j => b j * (r : ℂ) ^ j) (W r)) (p q : ℂ[X])
+    (hint : Integrable fun r : ℝ =>
+      starRingEnd ℂ (p.eval (r : ℂ)) * W r * ((r ^ (n - 1) : ℝ) : ℂ) * q.eval (r : ℂ)) :
+    complexCliffordIntegral (fun x : EuclideanPoint n =>
+        complexCliffordConj n (aeval (iVec x) p) * iVecSeries b x * aeval (iVec x) q) = 0 ↔
+      ∫ r : ℝ, starRingEnd ℂ (p.eval (r : ℂ)) * W r * ((r ^ (n - 1) : ℝ) : ℂ) *
+        q.eval (r : ℂ) = 0 := by
+  have he : Even (n - 1) := by
+    obtain ⟨k, hk⟩ := hn; exact ⟨k, by omega⟩
+  have habs : ∀ r : ℝ, |r| ^ (n - 1) = r ^ (n - 1) := fun r => he.pow_abs r
+  have key := complexCliffordIntegral_eq_zero_iff hn.pos hW p q (by simpa only [habs] using hint)
+  simpa only [habs] using key
+
 /-- The integrand of Type 2, `p̄(ix) W(ix) P⁺ q(ix) = G(r) P⁺`, `x ≠ 0`. -/
 theorem conj_aeval_mul_iVecSeries_mul_cliffordHeavisidePos_mul_aeval {b : ℕ → ℂ} {W : ℝ → ℂ}
     (hW : ∀ r : ℝ, HasSum (fun j => b j * (r : ℂ) ^ j) (W r)) (p q : ℂ[X]) {x : EuclideanPoint n}

@@ -287,6 +287,25 @@ theorem polynomialDirac_sub_polynomialPosition_cliffordHermite (s : ℕ) :
     rw [smul_sub]
     abel
 
+/-- **The commutator `x D − D x` on a Clifford–Hermite polynomial**:
+`(x D − D x) H_s(M) = (C(s + 1) − C(s)) H_s(M)` ([BDeSDeSS07, §2]: the radial `H_ℓ` are eigenfunctions
+of `x∂ − ∂x` with eigenvalues `α_{2p} = m`, `α_{2p+1} = 2 − m` for `k = 0`). -/
+theorem polynomialPosition_polynomialDirac_sub_cliffordHermite (s : ℕ) :
+    polynomialPosition (polynomialDirac (cliffordHermite s M)) -
+        polynomialDirac (polynomialPosition (cliffordHermite s M)) =
+      (positionPowerDiracConstant n k (s + 1) - positionPowerDiracConstant n k s) •
+        cliffordHermite s M := by
+  have hX : polynomialPosition (cliffordHermite s M) =
+      cliffordHermite (s + 1) M + polynomialDirac (cliffordHermite s M) := by
+    rw [cliffordHermite_succ]; abel
+  have hD := polynomialDirac_cliffordHermite_succ hM hmono s
+  have hE := polynomialDirac_sub_polynomialPosition_cliffordHermite hM hmono s
+  have hadd : ∀ a b : CliffordPolynomial n,
+      polynomialDirac (a + b) = polynomialDirac a + polynomialDirac b := fun a b => by
+    simpa [polynomialDiracLinearMap_apply] using (polynomialDiracLinearMap (n := n)).map_add a b
+  rw [hX, hadd, hD]
+  linear_combination (norm := module) (-1 : ℝ) • hE
+
 end Monogenic
 
 /-! ### The dimension shift `H_{s,n,k} = H_{s,n+2k,0}` -/
@@ -342,5 +361,36 @@ theorem cliffordHermite_ofClifford_one (N s : ℕ) :
         (CliffordPolynomial.ofClifford 1) := by
   simpa using cliffordHermite_eq_aeval_hermiteRadial
     (CliffordPolynomial.ofClifford_mem_degree_zero 1) (polynomialDirac_ofClifford 1) s
+
+/-- **The radial constants** ([BDeSDeSS07, §2]): `C(2p) = 2p`, `C(2p + 1) = 2p + n` for `k = 0`. -/
+theorem positionPowerDiracConstant_zero_radial (p : ℕ) :
+    positionPowerDiracConstant n 0 (2 * p) = 2 * p ∧
+      positionPowerDiracConstant n 0 (2 * p + 1) = 2 * p + n := by
+  have hodd : ¬ Even (2 * p + 1) := Nat.not_even_iff_odd.mpr (odd_two_mul_add_one p)
+  refine ⟨?_, ?_⟩
+  · simp [positionPowerDiracConstant]
+  · simp only [positionPowerDiracConstant, hodd, ↓reduceIte]
+    push_cast; ring
+
+/-- **The radial `H_ℓ` are eigenfunctions of `x D − D x`** ([BDeSDeSS07, §2]): the eigenvalues are
+`n` for `ℓ = 2p` and `2 − n` for `ℓ = 2p + 1`. -/
+theorem polynomialPosition_polynomialDirac_sub_cliffordHermite_one (p : ℕ) :
+    polynomialPosition (polynomialDirac (cliffordHermite (2 * p)
+          (CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra n)))) -
+        polynomialDirac (polynomialPosition (cliffordHermite (2 * p) (CliffordPolynomial.ofClifford 1))) =
+      (n : ℝ) • cliffordHermite (2 * p) (CliffordPolynomial.ofClifford 1) ∧
+    polynomialPosition (polynomialDirac (cliffordHermite (2 * p + 1)
+          (CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra n)))) -
+        polynomialDirac (polynomialPosition (cliffordHermite (2 * p + 1)
+          (CliffordPolynomial.ofClifford 1))) =
+      (-(n : ℝ) + 2) • cliffordHermite (2 * p + 1) (CliffordPolynomial.ofClifford 1) := by
+  have h := fun s => polynomialPosition_polynomialDirac_sub_cliffordHermite
+    (CliffordPolynomial.ofClifford_mem_degree_zero (1 : EuclideanCliffordAlgebra n))
+    (polynomialDirac_ofClifford 1) s
+  obtain ⟨c0, c1⟩ := positionPowerDiracConstant_zero_radial (n := n) p
+  obtain ⟨c2, -⟩ := positionPowerDiracConstant_zero_radial (n := n) (p + 1)
+  refine ⟨?_, ?_⟩
+  · rw [h, c1, c0]; congr 1; ring
+  · rw [h, show 2 * p + 1 + 1 = 2 * (p + 1) by ring, c2, c1]; congr 1; push_cast; ring
 
 end CliffordAnalysis

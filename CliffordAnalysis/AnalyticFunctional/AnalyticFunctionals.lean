@@ -114,15 +114,6 @@ theorem smoothDirac_smul_eq_zero_of_notMem_tsupport {φ : EuclideanPoint (n + 1)
     filter_upwards [notMem_tsupport_iff_eventuallyEq.1 hx] with z hz
     simp [hz])
 
-/-- The product in coordinates. -/
-theorem cliffordCoordinates_mul_eq
-    (u g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)) :
-    cliffordCoordinates (fun y => u y * g y) =
-      fun z => cliffordMulCoord (n + 1) (cliffordCoordinates u z) (cliffordCoordinates g z) := by
-  funext z
-  rw [cliffordCoordinates_apply, cliffordCoordinates_apply, cliffordCoordinates_apply,
-    cliffordMulCoord_apply]
-
 /-- A cutoff of `Φ(K)` lives in `Ω`: a point where `φ = 1` lies in `Ω`. -/
 theorem mem_of_tsupport_subset_of_eq_one {Ω : Set (EuclideanPoint (n + 1))}
     {φ : EuclideanPoint (n + 1) → ℝ}

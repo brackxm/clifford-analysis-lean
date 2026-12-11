@@ -8,7 +8,7 @@ module
 
 public import CliffordAnalysis.Polynomial.FischerDirectSum
 public import CliffordAnalysis.Polynomial.RightDirac
-public import ClassicalAnalysis.PolynomialFischer.FischerInner
+public import ClassicalAnalysis.PolynomialFischer.FischerOperator
 public import CliffordAnalysis.Polynomial.ScalarFischerBridge
 public import CliffordAnalysis.Polynomial.HarmonicDimension
 
@@ -92,6 +92,7 @@ noncomputable section
 namespace CliffordAnalysis
 
 open ClassicalAnalysis
+open scoped TensorProduct
 
 /-! ## Clifford conjugation -/
 
@@ -545,5 +546,59 @@ theorem cliffordFischerInner_positionMonogenicPiece_eq_zero_of_ne
   · exact cliffordFischerInner_polynomialPositionPower_eq_zero_of_lt hMm hNh hNm s t h
   · rw [← cliffordFischerInner_conj,
       cliffordFischerInner_polynomialPositionPower_eq_zero_of_lt hNm hMh hMm t s h, map_zero]
+
+/-! ## `f̄(∂ₓ)g` [BCRS89, (∗)] -/
+
+/-- `(p₁ + p₂)(∂) = p₁(∂) + p₂(∂)`. -/
+theorem fischerOperator_add_apply {n : ℕ} (p₁ p₂ q : MvPolynomial (Fin n) ℝ) :
+    fischerOperator n (p₁ + p₂) q = fischerOperator n p₁ q + fischerOperator n p₂ q := by
+  simp [fischerOperator, map_add]
+
+/-- `(c p)(∂) = c p(∂)`. -/
+theorem fischerOperator_smul_apply {n : ℕ} (c : ℝ) (p q : MvPolynomial (Fin n) ℝ) :
+    fischerOperator n (c • p) q = c • fischerOperator n p q := by
+  simp [fischerOperator, map_smul]
+
+/-- The right factor `b ⊗ q ↦ (ā b) ⊗ p(∂)q` of `f̄(∂)g`. -/
+def cliffordFischerOperatorRight {n : ℕ} (a : EuclideanCliffordAlgebra n)
+    (p : MvPolynomial (Fin n) ℝ) : CliffordPolynomial n →ₗ[ℝ] CliffordPolynomial n :=
+  TensorProduct.lift
+    (LinearMap.mk₂ ℝ (fun b q => (cliffordConj a * b) ⊗ₜ[ℝ] fischerOperator n p q)
+      (fun b₁ b₂ q => by rw [mul_add, TensorProduct.add_tmul])
+      (fun c b q => by rw [mul_smul_comm, TensorProduct.smul_tmul'])
+      (fun b q₁ q₂ => by rw [map_add, TensorProduct.tmul_add])
+      (fun c b q => by rw [map_smul, TensorProduct.tmul_smul]))
+
+/-- **`f̄(∂ₓ)g`** for Clifford polynomials [BCRS89, (∗)]: on pure tensors
+`(a ⊗ p)‾(∂)(b ⊗ q) = (ā b) ⊗ p(∂)q`. -/
+def cliffordFischerOperator (n : ℕ) :
+    CliffordPolynomial n →ₗ[ℝ] CliffordPolynomial n →ₗ[ℝ] CliffordPolynomial n :=
+  TensorProduct.lift
+    (LinearMap.mk₂ ℝ (cliffordFischerOperatorRight (n := n))
+      (fun a₁ a₂ p => TensorProduct.ext' fun b q => by
+        simp [cliffordFischerOperatorRight, map_add, add_mul, TensorProduct.add_tmul])
+      (fun c a p => TensorProduct.ext' fun b q => by
+        simp [cliffordFischerOperatorRight, map_smul, TensorProduct.smul_tmul'])
+      (fun a p₁ p₂ => TensorProduct.ext' fun b q => by
+        simp [cliffordFischerOperatorRight, fischerOperator_add_apply, TensorProduct.tmul_add])
+      (fun c a p => TensorProduct.ext' fun b q => by
+        simp [cliffordFischerOperatorRight, fischerOperator_smul_apply, TensorProduct.tmul_smul]))
+
+/-- The constant term of a Clifford polynomial. -/
+def cliffordConstantTerm (n : ℕ) : CliffordPolynomial n →ₗ[ℝ] EuclideanCliffordAlgebra n :=
+  (TensorProduct.rid ℝ (EuclideanCliffordAlgebra n)).toLinearMap ∘ₗ
+    LinearMap.lTensor _ (MvPolynomial.lcoeff ℝ (0 : Fin n →₀ ℕ))
+
+/-- **[BCRS89, (∗), p. 299]**: `⟨f, g⟩ = [f̄(∂ₓ)g]₀`, the Clifford-valued Fischer form is the
+constant term of `f̄(∂ₓ)g`. -/
+theorem cliffordConstantTerm_cliffordFischerOperator {n : ℕ} (f g : CliffordPolynomial n) :
+    cliffordConstantTerm n (cliffordFischerOperator n f g) = cliffordFischerInner f g := by
+  have h : (cliffordFischerOperator n).compr₂ (cliffordConstantTerm n) = cliffordFischerBilin n := by
+    refine TensorProduct.ext' fun a p => TensorProduct.ext' fun b q => ?_
+    show cliffordConstantTerm n ((cliffordConj a * b) ⊗ₜ[ℝ] fischerOperator n p q) =
+      fischerInner p q • (cliffordConj a * b)
+    rw [← coeff_zero_fischerOperator]
+    simp [cliffordConstantTerm]
+  exact LinearMap.congr_fun₂ h f g
 
 end CliffordAnalysis

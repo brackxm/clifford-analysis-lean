@@ -54,6 +54,12 @@ open MvPolynomial Module
 
 namespace ClassicalAnalysis
 
+/-- A numeral has no partial derivatives. -/
+@[simp]
+theorem pderiv_ofNat {R σ : Type*} [CommSemiring R] (i : σ) (k : ℕ) [k.AtLeastTwo] :
+    pderiv i (no_index (OfNat.ofNat k : MvPolynomial σ R)) = 0 := by
+  rw [← map_ofNat C k, pderiv_C]
+
 variable {𝕜 : Type*} {n : ℕ}
 
 section CommRing
@@ -118,7 +124,7 @@ theorem polyLaplacian_polyRadiusSq_mul {k : ℕ} {p : MvPolynomial (Fin n) 𝕜}
     intro a
     simp only [Derivation.leibniz, pderiv_polyRadiusSq, smul_eq_mul, pderiv_X, Pi.single_eq_same,
       map_add]
-    rw [show pderiv a (2 : MvPolynomial (Fin n) 𝕜) = 0 by rw [← map_ofNat C 2, pderiv_C]]
+    rw [pderiv_ofNat]
     ring
   rw [polyLaplacian_apply, polyLaplacian_apply, Finset.sum_congr rfl fun a _ => hterm a,
     Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,

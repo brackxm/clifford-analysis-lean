@@ -6,7 +6,7 @@ Authors: Michael Brackx
 
 module
 
-public import CliffordAnalysis.FunctionTheory.CK.CKPlurisubconstantDomains
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularProductDomains
 
 /-!
 # The comparator challenge: [BPdom]
@@ -375,5 +375,13 @@ theorem theorem_4_4 {n : ℕ} (hn : 1 ≤ n)
     {Ω : Set (EuclideanPoint (n + 1) × EuclideanPoint (n + 1))} (hΩo : IsOpen Ω)
     (hΩc : IsConnected Ω) (h : IsCKSquareBiregularConvex Ω) :
     ∃ f, IsCKBiregular Ω f ∧ IsCKBiregularExistenceDomain Ω f := sorry
+
+/-- **[BPdom, Examples 4.5 (i)], p. 14**: the cartesian product of a left-monogenic and a
+right-monogenic existence domain in `ℝ^{m+1}` and `ℝ^{k+1}` respectively becomes a biregular
+existence domain in `ℝ^{m+k+2}`. -/
+theorem examples_4_5_i {n : ℕ} {Ω₁ Ω₂ : Set (EuclideanPoint (n + 1))} (hΩ₁ : IsOpen Ω₁)
+    (hΩ₂ : IsOpen Ω₂) (h₁ : ∃ g, IsCKMonogenicOn Ω₁ g ∧ IsCKMonogenicExistenceDomain Ω₁ g)
+    (h₂ : ∃ h, IsCKRightMonogenicOn Ω₂ h ∧ IsCKRightMonogenicExistenceDomain Ω₂ h) :
+    ∃ F, IsCKBiregular (Ω₁ ×ˢ Ω₂) F ∧ IsCKBiregularExistenceDomain (Ω₁ ×ˢ Ω₂) F := sorry
 
 end CliffordAnalysis.Comparator.BPdom

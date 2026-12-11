@@ -671,9 +671,6 @@ theorem IsRapidlyDecreasing.boundaryFourier_boundaryFourierInv
 
 /-! ## Smoothness of the transforms -/
 
-@[deprecated CliffordAnalysis.euclideanPoint_eq_sum_smul_standardBasisVector (since := "2026-12-02")]
-alias eq_sum_smul_standardBasisVector := CliffordAnalysis.euclideanPoint_eq_sum_smul_standardBasisVector
-
 /-- `∂ᵢ` of the kernel in `x`: `tᵢ eᵢ exp(t₁(S x)₁e₁) ⋯ exp(tₙ(S x)ₙeₙ)`, `S = S₁ ⋯ Sᵢ₋₁`. -/
 theorem fderiv_cliffordExpBoundary_apply (t x : EuclideanPoint n) (i : Fin n) :
     fderiv ℝ (fun x => 𝔈 (cliffordExpBoundary t x)) x (standardBasisVector i) =

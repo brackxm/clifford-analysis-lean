@@ -23,7 +23,8 @@ Clifford–Hermite polynomials,
 the series converging for every `(x₀, x)` (`existsUnique_ckExtension_gaussian`,
 `hasSum_hermiteGenerating`). In Laguerre form, `H_{2p}(M) = 2ᵖ p! L_p^{a−1}(|x|²/2) M` and
 `H_{2p+1}(M) = 2ᵖ p! x L_p^a(|x|²/2) M`, `a = k + n/2`
-(`cliffordPolynomialRealize_cliffordHermite_two_mul`, `…_two_mul_add_one`), so that
+(`cliffordPolynomialRealize_cliffordHermite_two_mul`, `…_two_mul_add_one`; for `M = 1`, the radial
+[BDeSDeSS07, (2.1)], `cliffordHermite_one_laguerre`), so that
 `CK(e^{−|x|²/2} M) = e^{−|x|²/2} ∑_ℓ (2x₀²)^ℓ ℓ!/(2ℓ)! (L_ℓ^{a−1} + x₀ x/(2ℓ + 1) L_ℓ^a) M`
 (`hasSum_hermiteGenerating_laguerre`). The source prints `(−2)^ℓ` and `(−2x₀²)^ℓ` (pp. 331–332),
 as at III.1.2.4; at `ℓ = 1` the printed form gives `|x|² − n` for `H_2(1) = n − |x|²`
@@ -620,6 +621,31 @@ theorem cliffordPolynomialRealize_cliffordHermite_two_mul_add_one {k : ℕ}
   rw [map_smul, Pi.smul_apply, cliffordPolynomialRealize_polynomialPositionPower, ι_pow_eq_parity,
     ite_eq_right (Nat.not_even_iff_odd.mpr (odd_two_mul_add_one i)),
     show (2 * i + 1) / 2 = i by omega, smul_mul_assoc, smul_smul, hsq]
+
+/-- **The radial Clifford–Hermite polynomials in Laguerre form** ([BDeSS05, §4],
+[BDeSDeSS07, (2.1)]): `H_{2p}(x) = 2ᵖ p! L_p^{n/2−1}(|x|²/2)` and
+`H_{2p+1}(x) = 2ᵖ p! L_p^{n/2}(|x|²/2) x`, for [DSS92]'s `H_s(1) = (x − ∂)ˢ 1`. -/
+theorem cliffordHermite_one_laguerre (p : ℕ) (x : EuclideanPoint n) :
+    cliffordPolynomialRealize n (cliffordHermite (2 * p)
+        (CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra n))) x =
+      (2 ^ p * p.factorial * (generalizedLaguerre ((n : ℝ) / 2 - 1) p).eval (euclideanNormSq x / 2)) •
+        (1 : EuclideanCliffordAlgebra n) ∧
+    cliffordPolynomialRealize n (cliffordHermite (2 * p + 1)
+        (CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra n))) x =
+      (2 ^ p * p.factorial * (generalizedLaguerre ((n : ℝ) / 2) p).eval (euclideanNormSq x / 2)) •
+        ιₙ x := by
+  have h1 : CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra n) ∈
+      homogeneousMonogenicSubmodule n 0 :=
+    (mem_homogeneousMonogenicSubmodule _).2
+      ⟨CliffordPolynomial.ofClifford_mem_degree_zero 1, polynomialDirac_ofClifford 1⟩
+  have e1 := cliffordPolynomialRealize_cliffordHermite_two_mul h1 p x
+  have e2 := cliffordPolynomialRealize_cliffordHermite_two_mul_add_one h1 p x
+  have hr : cliffordPolynomialRealize n (CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra n))
+      x = 1 := by
+    rw [CliffordPolynomial.ofClifford, cliffordPolynomialRealize_tmul]
+    simp
+  simp only [hr, mul_one, Nat.cast_zero, zero_add] at e1 e2
+  exact ⟨e1, e2⟩
 
 /-- **The printed sign fails** at `p = 1`, `k = 0`: `(−2)¹ 1! L_1^{n/2−1}(|x|²/2) = |x|² − n`, while
 `H_2(1) = x² + n = n − |x|²`; at `x = 0`, `−n` against `n`. -/

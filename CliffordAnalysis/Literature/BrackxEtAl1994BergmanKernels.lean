@@ -59,10 +59,14 @@ Where the formal statement departs from the paper:
   (`FunctionTheory/PolymonogenicBergmanGauss.lean`): by Almansi's decomposition and the expansion
   of monogenic functions in `ℝ^m`, `f = ∑_k F_k` with `F_k = ∑_{ℓ<p} xˡ M_{ℓ,k}`, and on every sphere
   the degree-`k` projections of `f` are those of `F_k`;
-* not stated: the Bergman kernel of the unit ball for monogenic functions (§1, p. 2), which is
-  the notice after Theorem 1.4 at `λ = 0`, the special cases `p = 1` and `m = 2` after Theorem 3.2,
-  and the intermediate normalizations of the proofs (the constant `c_{k,2n+1}` of p. 15 has
-  `2^{2n+m/2+k+1}`, where the kernel it leads to on p. 16, stated here, has `2^{2n+m/2+k}`).
+* the Bergman kernel of the unit ball for monogenic functions (§1, p. 2) is the kernel of
+  Theorem 1.4 at `λ = 0`, `m ≥ 3`, for `0 ≤ ρ < 1`, `0 ≤ r ≤ 1`; the special case `p = 1` after
+  Theorem 3.2 is stated for `m ≥ 3`, `H_{0,m,k} = 1`;
+* not stated: the special case `m = 2` after Theorem 3.2 (the complex plane, the Chebyshev
+  polynomials `U_k = C_k^1`), which needs the Gegenbauer form of the kernels of `M_k` for `m = 2`,
+  the library having it for `m ≥ 3`; and the intermediate normalizations of the proofs (the constant
+  `c_{k,2n+1}` of p. 15 has `2^{2n+m/2+k+1}`, where the kernel it leads to on p. 16, stated here,
+  has `2^{2n+m/2+k}`).
 
 Each declaration's docstring gives the page. This file is [BSVA]'s reference key: `references.md`
 points here and records how the paper was read.
@@ -167,6 +171,32 @@ theorem notice_1_4 (hn : 2 ≤ n) {ρ r : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
                 CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
                   (euclideanSpaceEquiv (n + 1) w)))))) :=
   tendsto_diracEigenBergmanKernel_zero hn hρ0 hρ1 hr0 hr1 w ω
+
+/-- **[BSVA, §1], p. 2**: the Bergman kernel of the monogenic functions in the unit ball `B_m(1)`,
+`B(ρω′, rω) = (1/A_{m−1}) ∑_k (2k + m)(ρr)^k [C_k^{m/2}(t) + ω ω′ C_{k−1}^{m/2}(t)]`, `t = ⟨ω, ω′⟩`,
+reproducing `ML₂(B_m(1)) = WL₂(B_m(1))` at `λ = 0`; here `m = n + 1`, `0 ≤ ρ < 1`, `0 ≤ r ≤ 1`. -/
+theorem section_1_bergman_kernel (hn : 2 ≤ n) :
+    ∃ B : ℝ → unitSphere (n + 1) → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+      (∀ ρ ∈ Set.Ico (0 : ℝ) 1, ∀ r ∈ Set.Icc (0 : ℝ) 1, ∀ w ω : unitSphere (n + 1),
+        HasSum (fun k : ℕ => 𝔈 (n + 1) (((2 * (k : ℝ) + (n + 1)) * (ρ * r) ^ k *
+          ((sphereMeasure (n + 1)).real Set.univ)⁻¹) •
+          ((gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1) k).eval
+              (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w) •
+              (1 : EuclideanCliffordAlgebra (n + 1)) +
+            (if k = 0 then 0 else (gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1)
+              (k - 1)).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w)) •
+              (CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                (euclideanSpaceEquiv (n + 1) ω) *
+                CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                  (euclideanSpaceEquiv (n + 1) w)))))
+          (𝔈 (n + 1) (B ρ w (r • euclideanSpaceEquiv (n + 1) ω)))) ∧
+      (∀ ρ ∈ Set.Ico (0 : ℝ) 1, ∀ w : unitSphere (n + 1),
+        IsDiracEigenL2 0 {x | euclideanNormSq x < 1} (B ρ w)) ∧
+      ∀ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+        IsDiracEigenL2 0 {x | euclideanNormSq x < 1} f → ∀ ρ ∈ Set.Ico (0 : ℝ) 1,
+          ∀ w : unitSphere (n + 1), f (ρ • euclideanSpaceEquiv (n + 1) w) =
+            diracEigenInner {x | euclideanNormSq x < 1} (B ρ w) f :=
+  exists_monogenicBergmanKernel_ball hn
 
 /-- **[BSVA, Theorem 2.1], p. 9**: `WL₂(ℝ^m, e^{−r²/2})` is a Hilbert module with reproducing
 kernel. -/
@@ -284,5 +314,37 @@ theorem theorem_3_2 (hn : 2 ≤ n) {p : ℕ} :
         ∀ ρ : ℝ, 0 < ρ → ∀ w : unitSphere (n + 1),
           f (ρ • euclideanSpaceEquiv (n + 1) w) = diracEigenGaussInner (K ρ w) f :=
   exists_polyGaussKernel_printed hn p
+
+/-- **[BSVA, after Theorem 3.2], p. 16**, `p = 1`: the reproducing kernel of the monogenic
+`L₂`-functions in `ℝ^m` (weight `e^{−r²/2}`) is
+`K₁(ρω′, rω) = (1/A_{m−1}) ∑_k (rρ)^k/(2^{k+m/2−1} Γ(k + m/2)) [C_k^{m/2}(t) + ω ω′ C_{k−1}^{m/2}(t)]`,
+`t = ⟨ω, ω′⟩`; here `m = n + 1`. -/
+theorem section_3_monogenic (hn : 2 ≤ n) :
+    ∃ K : ℝ → unitSphere (n + 1) → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+      (∀ ρ : ℝ, 0 < ρ → ∀ r : ℝ, 0 < r → ∀ w ω : unitSphere (n + 1),
+        HasSum (fun k : ℕ => 𝔈 (n + 1) (((sphereMeasure (n + 1)).real Set.univ)⁻¹ • ((r * ρ) ^ k •
+          (((2 : ℝ) ^ ((k : ℝ) + ((n + 1 : ℕ) : ℝ) / 2 - 1) *
+            Real.Gamma ((k : ℝ) + ((n + 1 : ℕ) : ℝ) / 2))⁻¹ •
+          ((gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1) k).eval
+              (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w) •
+              (1 : EuclideanCliffordAlgebra (n + 1)) +
+            (if k = 0 then 0 else (gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1)
+              (k - 1)).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w)) •
+              (CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                (euclideanSpaceEquiv (n + 1) ω) *
+                CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                  (euclideanSpaceEquiv (n + 1) w)))))))
+          (𝔈 (n + 1) (K ρ w (r • euclideanSpaceEquiv (n + 1) ω)))) ∧
+      (∀ ρ : ℝ, 0 < ρ → ∀ w : unitSphere (n + 1),
+        ContDiff ℝ 1 (fun y => 𝔈 (n + 1) (K ρ w y)) ∧ (∀ y, smoothDirac (K ρ w) y = 0) ∧
+          MeasureTheory.Integrable (fun y => Real.exp (-(euclideanNormSq y / 2)) *
+            ‖CliffordSelf.ofCl (K ρ w y)‖ ^ 2)) ∧
+      ∀ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+        ContDiff ℝ 1 (fun y => 𝔈 (n + 1) (f y)) → (∀ y, smoothDirac f y = 0) →
+        MeasureTheory.Integrable (fun y => Real.exp (-(euclideanNormSq y / 2)) *
+          ‖CliffordSelf.ofCl (f y)‖ ^ 2) →
+        ∀ ρ : ℝ, 0 < ρ → ∀ w : unitSphere (n + 1),
+          f (ρ • euclideanSpaceEquiv (n + 1) w) = diracEigenGaussInner (K ρ w) f :=
+  exists_monogenicGaussKernel_printed hn
 
 end CliffordAnalysis.BSVA

@@ -295,8 +295,8 @@ keywords:
   - mathlib
   - formalized mathematics
   - interactive theorem proving
-version: 0.4.0
-date-released: 2026-12-04
+version: 0.5.0
+date-released: 2026-12-11
 doi: "10.5281/zenodo.22814355"
 license: Apache-2.0
 references:

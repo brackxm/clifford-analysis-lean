@@ -5,6 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
+public import ClassicalAnalysis.DistributionTheory.MeasureConvolution
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionalsSurjective
 public import CliffordAnalysis.Polynomial.CliffordRieszRepresentation
 
@@ -457,19 +458,9 @@ theorem measureIndicatrix_eq_neg_cliffordMeasureIntegralRight (K : Set 𝕏)
   rw [← cliffordMeasureIntegralRight_neg, measureIndicatrix]
   simp_rw [fundamentalSolution_sub_comm _ t]
 
-@[deprecated CliffordAnalysis.continuousOn_compl_zero_cliffordCoordinates_fundamentalSolution (since := "2026-12-02")]
-alias continuousOn_cliffordCoordinates_fundamentalSolution := CliffordAnalysis.continuousOn_compl_zero_cliffordCoordinates_fundamentalSolution
-
-/-- A function continuous off the origin is bounded on every annulus `δ ≤ |z| ≤ R`, `δ > 0`. -/
-theorem exists_bound_of_continuousOn_compl_zero {E : Type*} [NormedAddCommGroup E] {g : 𝕏 → E}
-    (hg : ContinuousOn g {0}ᶜ) {δ : ℝ} (hδ : 0 < δ) (R : ℝ) :
-    ∃ M, ∀ z : 𝕏, δ ≤ ‖z‖ → ‖z‖ ≤ R → ‖g z‖ ≤ M := by
-  obtain ⟨M, hM⟩ := ((isCompact_closedBall (0 : 𝕏) R).diff (isOpen_ball (x := 0) (ε := δ)))
-    |>.exists_bound_of_continuousOn (hg.mono fun z hz (h0 : z = 0) => by
-      subst h0; exact hz.2 (mem_ball_self hδ))
-  refine ⟨M, fun z hz hzR => hM z ⟨?_, ?_⟩⟩
-  · rwa [mem_closedBall, dist_zero_right]
-  · rw [mem_ball, dist_zero_right, not_lt]; exact hz
+@[deprecated ClassicalAnalysis.exists_bound_of_continuousOn_compl_zero (since := "2026-12-10")]
+alias exists_bound_of_continuousOn_compl_zero :=
+  ClassicalAnalysis.exists_bound_of_continuousOn_compl_zero
 
 /-- Points near `t₀ ∉ K` stay away from the closed `K`: `δ ≤ |x − t|` for `x ∈ K`,
 `|t − t₀| < δ`. -/
@@ -514,7 +505,7 @@ theorem hasFDerivAt_integral_fundamentalSolution_sub {K : Set 𝕏} (ν : Measur
   obtain ⟨δ, hδ, R, hann⟩ := exists_annulus_of_notMem hK ht₀
   have hne : ∀ x : K, ∀ t ∈ ball t₀ δ, (x : 𝕏) - t ≠ 0 := fun x t ht h =>
     (hann x x.2 t ht).1.not_gt (by rwa [h, norm_zero])
-  obtain ⟨M, hM⟩ := exists_bound_of_continuousOn_compl_zero
+  obtain ⟨M, hM⟩ := ClassicalAnalysis.exists_bound_of_continuousOn_compl_zero
     CliffordAnalysis.continuousOn_fderiv_fundamentalSolution hδ R
   have hcont : ∀ t ∈ ball t₀ δ, Continuous fun x : K => 𝒢 ((x : 𝕏) - t) := fun t ht =>
     CliffordAnalysis.continuousOn_compl_zero_cliffordCoordinates_fundamentalSolution.comp_continuous
@@ -548,7 +539,7 @@ theorem continuousOn_integral_fderiv_fundamentalSolution_sub {K : Set 𝕏} (ν 
   obtain ⟨δ, hδ, R, hann⟩ := exists_annulus_of_notMem hK ht₀
   have hne : ∀ x : K, ∀ t ∈ ball t₀ δ, (x : 𝕏) - t ≠ 0 := fun x t ht h =>
     (hann x x.2 t ht).1.not_gt (by rwa [h, norm_zero])
-  obtain ⟨M, hM⟩ := exists_bound_of_continuousOn_compl_zero
+  obtain ⟨M, hM⟩ := ClassicalAnalysis.exists_bound_of_continuousOn_compl_zero
     CliffordAnalysis.continuousOn_fderiv_fundamentalSolution hδ R
   refine continuousAt_of_dominated (bound := fun _ => M * ‖-ContinuousLinearMap.id ℝ 𝕏‖) ?_ ?_
     (integrable_const (μ := ν) _) ?_

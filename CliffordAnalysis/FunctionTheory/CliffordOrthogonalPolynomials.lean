@@ -266,23 +266,6 @@ theorem ofClifford_one_mem_homogeneousMonogenicSubmodule :
   (mem_homogeneousMonogenicSubmodule _).2
     ⟨CliffordPolynomial.ofClifford_mem_degree_zero 1, polynomialDirac_ofClifford 1⟩
 
-/-- **[BDeSS05, §4]**: `H_{2n,m}(x) = 2ⁿ n! L_n^{(m/2−1)}(−x²/2)` and
-`H_{2n+1,m}(x) = 2ⁿ n! x L_n^{(m/2)}(−x²/2)`, `−x²/2 = |x|²/2`, for [DSS92]'s `H_s(1) = (x − ∂)ˢ 1`. -/
-theorem cliffordHermite_one_laguerre (s : ℕ) (x : EuclideanPoint m) :
-    cliffordPolynomialRealize m (cliffordHermite (2 * s) (CliffordPolynomial.ofClifford 1)) x =
-        (2 ^ s * s.factorial * (generalizedLaguerre ((m : ℝ) / 2 - 1) s).eval
-          (euclideanNormSq x / 2)) • (1 : EuclideanCliffordAlgebra m) ∧
-      cliffordPolynomialRealize m (cliffordHermite (2 * s + 1) (CliffordPolynomial.ofClifford 1)) x =
-        (2 ^ s * s.factorial * (generalizedLaguerre ((m : ℝ) / 2) s).eval
-          (euclideanNormSq x / 2)) • CliffordAlgebra.ι (euclideanQuadraticForm m) x := by
-  have h0 := cliffordPolynomialRealize_cliffordHermite_two_mul
-    ofClifford_one_mem_homogeneousMonogenicSubmodule s x
-  have h1 := cliffordPolynomialRealize_cliffordHermite_two_mul_add_one
-    ofClifford_one_mem_homogeneousMonogenicSubmodule s x
-  rw [cliffordPolynomialRealize_ofClifford_one, Nat.cast_zero, zero_add] at h0 h1
-  rw [mul_one] at h1
-  exact ⟨h0, h1⟩
-
 /-- **[BDeSS05, §4]**: `H_{2n,m}(√2 x) = 2ⁿ n! L_n^{(m/2−1)}(|x|²)` and
 `H_{2n+1,m}(√2 x) = 2ⁿ n! √2 x L_n^{(m/2)}(|x|²)`. -/
 theorem cliffordHermite_one_sqrt_two (s : ℕ) (x : EuclideanPoint m) :
@@ -631,6 +614,30 @@ theorem halfRange_two_iVec (hm : 0 < m) {φ : ℕ → ℝ[X]} (hmon : ∀ n, (φ
     map_pow, aeval_X, aeval_C, aeval_C, algebraMap_real_mul_complexClifford,
     ← ofReal_smul_one_complexClifford, show ((m : ℝ) - 1) / 2 + 1 = ((m : ℝ) + 1) / 2 by ring,
     show ((m : ℝ) - 1 + 1) / 2 = (m : ℝ) / 2 by ring, show (1 + ((m : ℝ) - 1)) / 2 = (m : ℝ) / 2 by ring]
+
+/-- **[BDeSS05, §6], p. 18**, at `n = 1`: `φ_2(ix) = (ix − α̃₁)φ_1(ix) − β̃₁φ_0(ix)` with
+`β̃₁ = m/2 − α̃₀²`, `α̃₁ = (α̃₀³ − ((m − 1)/2)α̃₀)/(m/2 − α̃₀²)`, `α̃₀ = Γ((m + 1)/2)/Γ(m/2)`: §6's
+`β₁`, `α₁` at `γ = m − 1`. -/
+theorem halfRange_two_eq_recurrence_iVec (hm : 0 < m) {φ : ℕ → ℝ[X]} (hmon : ∀ n, (φ n).Monic)
+    (hdeg : ∀ n, (φ n).natDegree = n)
+    (horth : ∀ n n', n ≠ n' →
+      ∫ x in Ioi (0 : ℝ), x ^ ((m : ℝ) - 1) * Real.exp (-x ^ 2) * (φ n).eval x * (φ n').eval x = 0)
+    (x : EuclideanPoint m) :
+    aeval (iVec x) ((φ 2).map (algebraMap ℝ ℂ)) =
+      (iVec x - ((((Real.Gamma (((m : ℝ) + 1) / 2) / Real.Gamma ((m : ℝ) / 2)) ^ 3 -
+          ((m : ℝ) - 1) / 2 * (Real.Gamma (((m : ℝ) + 1) / 2) / Real.Gamma ((m : ℝ) / 2))) /
+        ((m : ℝ) / 2 - (Real.Gamma (((m : ℝ) + 1) / 2) / Real.Gamma ((m : ℝ) / 2)) ^ 2) : ℝ) : ℂ) •
+          (1 : ℂₘ)) * aeval (iVec x) ((φ 1).map (algebraMap ℝ ℂ)) -
+        (((m : ℝ) / 2 - (Real.Gamma (((m : ℝ) + 1) / 2) / Real.Gamma ((m : ℝ) / 2)) ^ 2 : ℝ) : ℂ) •
+          aeval (iVec x) ((φ 0).map (algebraMap ℝ ℂ)) := by
+  have hm' : (0 : ℝ) < m := by exact_mod_cast hm
+  have h := halfRange_two_eq_recurrence (γ := (m : ℝ) - 1) (by linarith) hmon hdeg horth
+  rw [show ((m : ℝ) - 1) / 2 + 1 = ((m : ℝ) + 1) / 2 by ring,
+    show ((m : ℝ) - 1 + 1) / 2 = (m : ℝ) / 2 by ring,
+    show (1 + ((m : ℝ) - 1)) / 2 = (m : ℝ) / 2 by ring] at h
+  simp only [aeval_map_algebraMap]
+  rw [h, map_sub, map_mul, map_mul, map_sub, aeval_X, aeval_C, aeval_C,
+    algebraMap_real_mul_complexClifford, ← ofReal_smul_one_complexClifford]
 
 /-- **[BDeSS05, §6], p. 18**: the half-range Clifford–Hermite polynomials satisfy
 `φ_{n+1}(ix) = (ix − α̃ₙ)φₙ(ix) − β̃ₙφ_{n−1}(ix)`, with Ball's relations for `γ = m − 1`: the

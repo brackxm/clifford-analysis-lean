@@ -216,12 +216,6 @@ theorem metricHarmonicOn_of_metricMonogenicOn {Gt : Matrix (Fin n) (Fin n) ℝ} 
 
 /-! ## The transfer to `Cl_{0,n}` -/
 
-@[deprecated CliffordAnalysis.metricFactor_mul_inv_mul_transpose_eq_one (since := "2026-12-02")]
-alias metricFactor_mul_inv_mul_transpose := CliffordAnalysis.metricFactor_mul_inv_mul_transpose_eq_one
-
-@[deprecated CliffordAnalysis.sum_metricFactor_smul_metricDualBasis_eq (since := "2026-12-02")]
-alias sum_metricFactor_smul_metricDualBasis := CliffordAnalysis.sum_metricFactor_smul_metricDualBasis_eq
-
 /-- **The transfer of the Dirac operator**: `∂_g(F ∘ L) = (∂F) ∘ L` wherever `F` is
 differentiable at `Lx`. -/
 theorem metricDirac_comp_metricFactor {Gt : Matrix (Fin n) (Fin n) ℝ} (hG : Gt.PosDef)

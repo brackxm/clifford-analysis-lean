@@ -109,6 +109,84 @@ theorem downPoly_C_mul (m : ℕ) (u c : ℝ) (p₀ : ℝ[X]) (n : ℕ) :
     rw [downPoly, ih, downPoly, derivative_C_mul]
     ring
 
+/-! ## The intertwined relations of `P_k` and `Q_k` -/
+
+/-- **[BDeBDeS14, §4.3]**, the first intertwined relation in Euler form, `P_{k+1} = p_k` with
+`p₀ = X`, `Q_{k+1} = q_{k+1}` with `q₀ = −1`:
+`u Q_{k+1} = (m + 2k + 1)u P_{k+1} − (X² + u)((k + 1)P_{k+1} − X P_{k+1}′)`. -/
+theorem downPoly_intertwined_Q (m : ℕ) (u : ℝ) (k : ℕ) :
+    C u * downPoly m u (C (-1)) (k + 1) =
+      C ((m : ℝ) + 2 * k + 1) * C u * downPoly m u X k -
+        (X ^ 2 + C u) * (C ((k : ℝ) + 1) * downPoly m u X k - X * derivative (downPoly m u X k)) := by
+  induction k with
+  | zero =>
+    simp only [downPoly, derivative_C, mul_zero, zero_sub, derivative_X, CharP.cast_eq_zero]
+    simp only [map_add, map_one, map_natCast, map_neg, map_zero]
+    ring
+  | succ k ih =>
+    have key : C u * downPoly m u (C (-1)) (k + 1 + 1) =
+        (X ^ 2 + C u) * derivative (C u * downPoly m u (C (-1)) (k + 1)) -
+          C ((m : ℝ) + 2 * ((k + 1 : ℕ) : ℝ) + 1) * X * (C u * downPoly m u (C (-1)) (k + 1)) := by
+      rw [downPoly, derivative_C_mul]
+      ring
+    rw [key, ih]
+    conv_rhs => rw [downPoly]
+    simp only [derivative_mul, derivative_sub, derivative_add, derivative_X_pow, derivative_C,
+      derivative_X]
+    simp only [map_add, map_mul, map_one, map_natCast, map_ofNat]
+    push_cast
+    ring
+
+/-- **[BDeBDeS14, §4.3]**, the second intertwined relation in Euler form:
+`P_{k+2} = (mX² − (2k + 1)u) Q_k + (X² + u)(k Q_k − X Q_k′)`. -/
+theorem downPoly_intertwined_P (m : ℕ) (u : ℝ) (k : ℕ) :
+    downPoly m u X (k + 1) =
+      (C (m : ℝ) * X ^ 2 - C (2 * (k : ℝ) + 1) * C u) * downPoly m u (C (-1)) k +
+        (X ^ 2 + C u) * (C (k : ℝ) * downPoly m u (C (-1)) k -
+          X * derivative (downPoly m u (C (-1)) k)) := by
+  induction k with
+  | zero =>
+    simp only [downPoly, derivative_X, derivative_C, mul_zero, CharP.cast_eq_zero, map_zero,
+      zero_mul, sub_zero, mul_one]
+    simp only [map_add, map_one, map_natCast, map_neg, map_zero]
+    ring
+  | succ k ih =>
+    rw [downPoly, ih]
+    conv_rhs => rw [downPoly]
+    simp only [derivative_mul, derivative_sub, derivative_add, derivative_X_pow, derivative_C,
+      derivative_X]
+    simp only [map_add, map_mul, map_one, map_natCast, map_ofNat, map_neg]
+    push_cast
+    ring
+
+/-- **[BDeBDeS14, §4.3], the intertwined relations**, evaluated, `k ≥ 1`, `u = |x̲|² ≠ 0`:
+`Q_k = (m + 2k − 1)P_k + ((t² + u)/u)(−(kP_k − tP_k′))` and
+`P_{k+1} = (mt² − (2k − 1)u)Q_{k−1} − (t² + u)(−((k − 1)Q_{k−1} − tQ_{k−1}′))`, the paper's
+`x̲∂P_k` and `∂Q_{k−1}x̲` being `−2u∂_uP_k = −(kP_k − tP_k′)` and `−((k − 1)Q_{k−1} − tQ_{k−1}′)` by
+homogeneity. -/
+theorem downPoly_intertwined_eval (m : ℕ) {u : ℝ} (hu : u ≠ 0) {k : ℕ} (hk : 1 ≤ k) (t : ℝ) :
+    (downPoly m u (C (-1)) k).eval t =
+        ((m : ℝ) + 2 * k - 1) * (downPoly m u X (k - 1)).eval t +
+          (t ^ 2 + u) / u * -((k : ℝ) * (downPoly m u X (k - 1)).eval t -
+            t * (derivative (downPoly m u X (k - 1))).eval t) ∧
+    (downPoly m u X k).eval t =
+        ((m : ℝ) * t ^ 2 - (2 * k - 1) * u) * (downPoly m u (C (-1)) (k - 1)).eval t -
+          (t ^ 2 + u) * -(((k : ℝ) - 1) * (downPoly m u (C (-1)) (k - 1)).eval t -
+            t * (derivative (downPoly m u (C (-1)) (k - 1))).eval t) := by
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' hk
+  simp only [Nat.add_sub_cancel]
+  constructor
+  · have h := congrArg (eval t) (downPoly_intertwined_Q m u j)
+    simp only [eval_mul, eval_C, eval_sub, eval_add, eval_pow, eval_X] at h
+    field_simp
+    push_cast
+    linear_combination h
+  · have h := congrArg (eval t) (downPoly_intertwined_P m u j)
+    simp only [eval_mul, eval_C, eval_sub, eval_add, eval_pow, eval_X] at h
+    rw [h]
+    push_cast
+    ring
+
 /-- **The `k`-th derivative of `p₀(w)(1 + w²)^{−(m+1)/2}`** is
 `p_k(w)(1 + w²)^{−(m+2k+1)/2}`, `p_k = downPoly m 1 p₀ k`. -/
 theorem iteratedDeriv_eval_mul_rpow (m : ℕ) (p₀ : ℝ[X]) (k : ℕ) :

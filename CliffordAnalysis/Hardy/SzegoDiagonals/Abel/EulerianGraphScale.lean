@@ -370,9 +370,20 @@ def rapidAbel (m : ℕ) (r : ℝ) (f : Rapid m) : Rapid m :=
     ⟨sphereAbelL2_mem_hardyL2 r (rapid_mem f).1,
       fun s => sphereAbelL2_mem_diagonalDomain (degreeWeight m s) r ((rapid_mem f).2 s)⟩⟩
 
+/-- The first component of the Abel-regularized graph vector, by rewriting through
+`LinearMap.mkContinuous` rather than by `rfl`. With a closing `rfl`, `hardyDegreeAbel_rapidGraph`
+took `leanchecker` past 45 GB (2026-12-07). Proved through these rewrites, it replays in
+52 s and 0.8 GB. -/
+theorem hardyGraphAbel_apply_fst (μ : ℕ ⊕ ℕ → ℝ) (r : ℝ) (f : hardyDiagonalGraph m μ) :
+    (hardyGraphAbel m μ r f).1.1 = sphereAbelL2 m r f.1.1 := by
+  simp only [hardyGraphAbel, LinearMap.mkContinuous_apply, LinearMap.coe_mk, AddHom.coe_mk]
+
+theorem rapidAbel_val (r : ℝ) (f : Rapid m) : (rapidAbel m r f).1 = sphereAbelL2 m r f.1 := by
+  simp only [rapidAbel]
+
 theorem hardyDegreeAbel_rapidGraph (s : ℕ) (r : ℝ) (f : Rapid m) :
     hardyDegreeAbel m s r (rapidGraph s f) = rapidGraph s (rapidAbel m r f) := by
   apply graph_ext_first
-  rfl
+  rw [hardyGraphAbel_apply_fst, rapidGraph_first, rapidGraph_first, rapidAbel_val]
 
 end CliffordAnalysis.SzegoDiagonals.ExistingEulerianGraphScale

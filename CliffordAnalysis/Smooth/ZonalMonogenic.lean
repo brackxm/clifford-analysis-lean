@@ -527,9 +527,6 @@ theorem cliffordSmooth_sum_smul_const {ι : Type*} [Fintype ι] {φ : ι → Euc
   simp only [map_sum, map_smul]
   exact ContDiff.sum fun i _ => ((hφ i).of_le le_top).smul contDiff_const
 
-@[deprecated CliffordAnalysis.smoothPartial_sum_smul_apply (since := "2026-12-02")]
-alias smoothPartial_sum_smul_const_apply := CliffordAnalysis.smoothPartial_sum_smul_apply
-
 /-- `a + b (y ∧ x) = (a + b⟨y, x⟩) + ∑ᵢ (b yᵢ) eᵢ x`. -/
 theorem algebraMap_add_smul_wedgeBivector_eq_sum (a b : ℝ) (y x : EuclideanPoint m) :
     algebraMap ℝ _ a + b • wedgeBivector y x =

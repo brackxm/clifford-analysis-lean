@@ -512,6 +512,15 @@ theorem quaternionInner_kernelLim (t : quaternionOmegaZero Ω)
   rw [quaternionInner, kernelLim, (kernelLimit_mem t).2, completionQuaternionInner, hc, hc, hc, h1]
   ext <;> simp
 
+/-- **The reproducing kernel is unique** (the step of the proof of [Bra74, Theorem 4.2]): an
+element `K` of `A_r(Ω, ℍ)` with `⟨K, f_r⟩_r = f_r(t)` for every `f_r` is `K_∞(·, t)`, since the
+real parts of the two inner products are the real inner products. -/
+theorem eq_kernelLim_of_quaternionInner (t : quaternionOmegaZero Ω)
+    {K : QuaternionFunctionalCompletion hΩ} (hK : ∀ f, quaternionInner K f = f t) :
+    K = kernelLim hΩ t :=
+  ext_inner_right ℝ fun f => by
+    rw [← re_quaternionInner, ← re_quaternionInner, hK, quaternionInner_kernelLim]
+
 /-! ## Density and separability -/
 
 /-- **[Bra74, Theorem 4.3]**: the restrictions to `Ω₀` of the functions of `A(Ω, ℍ)` belong to

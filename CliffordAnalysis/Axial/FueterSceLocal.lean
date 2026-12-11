@@ -131,6 +131,39 @@ theorem SmoothCKMonogenicOnNhd.mono {F : ℝ × EuclideanPoint n → EuclideanCl
     SmoothCKMonogenicOnNhd F Ω' :=
   fun p hp => hF p (h hp)
 
+/-! ### Translation in `x₀` -/
+
+/-- `∂₀` commutes with the translation `x₀ ↦ x₀ + c`. -/
+theorem smoothCKTimeDerivative_comp_add_const
+    (F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n) (c : ℝ) (p : ℝ × EuclideanPoint n) :
+    smoothCKTimeDerivative (fun q => F (q.1 + c, q.2)) p =
+      smoothCKTimeDerivative F (p.1 + c, p.2) := by
+  simp only [smoothCKTimeDerivative]
+  congr 1
+  funext s
+  exact deriv_comp_add_const
+    (f := fun t => euclideanCliffordCoordinateEquiv n (F (t, p.2)) s) c p.1
+
+/-- `D` commutes with the translation `x₀ ↦ x₀ + c`. -/
+theorem smoothCKDirac_comp_add_const
+    (F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n) (c : ℝ) (p : ℝ × EuclideanPoint n) :
+    smoothCKDirac (fun q => F (q.1 + c, q.2)) p = smoothCKDirac F (p.1 + c, p.2) := by
+  simp only [smoothCKDirac]
+  rw [smoothCKTimeDerivative_comp_add_const]
+  rfl
+
+/-- **Translation in `x₀` preserves monogenicity**: if `F` is monogenic at `(x₀ + c, x)`, then
+`F(· + c, ·)` is monogenic at `(x₀, x)`. -/
+theorem SmoothCKMonogenicAt.comp_add_const
+    {F : ℝ × EuclideanPoint n → EuclideanCliffordAlgebra n} {c : ℝ} {p : ℝ × EuclideanPoint n}
+    (hF : SmoothCKMonogenicAt F (p.1 + c, p.2)) :
+    SmoothCKMonogenicAt (fun q => F (q.1 + c, q.2)) p := by
+  refine ⟨?_, by rw [smoothCKDirac_comp_add_const]; exact hF.2⟩
+  have hc : ckCoordinates (fun q => F (q.1 + c, q.2)) =
+      ckCoordinates F ∘ fun q : ℝ × EuclideanPoint n => (q.1 + c, q.2) := rfl
+  rw [hc]
+  exact hF.1.comp p (by fun_prop)
+
 /-! ### Axially symmetric open sets -/
 
 /-! ### The CK operators are local -/

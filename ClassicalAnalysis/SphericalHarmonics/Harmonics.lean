@@ -7,7 +7,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.PolynomialFischer.HarmonicDimension
-public import ClassicalAnalysis.Sphere.UnitSphere
+public import ClassicalAnalysis.Sphere.Moments
 
 /-!
 # Spherical harmonics
@@ -75,6 +75,13 @@ theorem scalarSphereRestrict_apply
     {n : ℕ} (p : MvPolynomial (Fin n) ℝ) (u : unitSphere n) :
     scalarSphereRestrict n p u = MvPolynomial.eval (euclideanSpaceEquiv n u.1) p :=
   rfl
+
+/-- Restrictions of real polynomials are continuous on the sphere. -/
+theorem continuous_scalarSphereRestrict {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
+    Continuous (scalarSphereRestrict n p) := by
+  have h := continuous_eval_smul_euclideanSpaceEquiv (n := n) 1 p
+  simp only [one_smul] at h
+  exact h
 
 /-- Restriction to the unit sphere is injective on the degree-`d` homogeneous polynomials.
 This is `mvPolynomial_eq_zero_of_eval_eq_zero_on_unitSphere` applied to a difference. -/

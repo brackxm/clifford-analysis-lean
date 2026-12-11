@@ -135,6 +135,11 @@ variable `x` of `ℝᵐ`.  For `k = 0` it is the radial `H_n(x) = (x − ∂)ⁿ
 def cliffordHermiteRadial (k n : ℕ) (x : EuclideanPoint m) : EuclideanCliffordAlgebra m :=
   Polynomial.aeval (ιₘ x) (hermiteRadial (m + 2 * k) n)
 
+/-- `H_{0,k} = 1`. -/
+theorem cliffordHermiteRadial_index_zero (k : ℕ) (x : EuclideanPoint m) :
+    cliffordHermiteRadial m k 0 x = 1 := by
+  simp [cliffordHermiteRadial, hermiteRadial, hermiteCoeff_self]
+
 /-- Realizing `h(x) P` gives `h(x) P(x)`. -/
 theorem cliffordPolynomialRealize_aeval_polynomialPosition (h : Polynomial ℝ)
     (P : CliffordPolynomial m) (x : EuclideanPoint m) :
@@ -334,6 +339,18 @@ theorem hermiteInner_cliffordHermite_one_self_eq_const (hm : 0 < m) (n : ℕ) :
     Real.rpow_add two_pos, Real.rpow_natCast, Real.sqrt_eq_rpow, ← Real.rpow_natCast _ m,
     ← Real.rpow_mul (by positivity), Real.mul_rpow zero_le_two Real.pi_pos.le]
   ring_nf
+
+/-- **The orthogonality relation** of the radial `H_ℓ` ([BDeSDeSS07, (2.3)]):
+`⟨H_ℓ, H_t⟩ = γ_ℓ δ_{ℓt}`. -/
+theorem hermiteInner_cliffordHermite_one (hm : 0 < m) (ℓ t : ℕ) :
+    hermiteInner (cliffordHermite ℓ (CliffordPolynomial.ofClifford (1 : EuclideanCliffordAlgebra m)))
+        (cliffordHermite t (CliffordPolynomial.ofClifford 1)) =
+      if ℓ = t then cliffordHermiteTransformConst m ℓ 0 • (1 : EuclideanCliffordAlgebra m) else 0 := by
+  split_ifs with h
+  · subst h; exact hermiteInner_cliffordHermite_one_self_eq_const hm ℓ
+  · exact hermiteInner_cliffordHermite_eq_zero (CliffordPolynomial.ofClifford_mem_degree_zero 1)
+      (polynomialDirac_ofClifford 1) (CliffordPolynomial.ofClifford_mem_degree_zero 1)
+      (polynomialDirac_ofClifford 1) (Or.inl h)
 
 /-! ## Vector-valued integrals -/
 

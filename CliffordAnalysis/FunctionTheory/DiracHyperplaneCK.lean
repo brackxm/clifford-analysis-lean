@@ -37,6 +37,10 @@ with `X_m` the last coordinate, `x̃ ↦ (x̃, 0)` is `Fin.snoc x̃ 0`, and the 
 * `exists_mem_nhds_hasSum_hyperplaneCKOperator_iterate` — **[Bra10, Theorem 1], the series**:
   for `0 ∈ Ω̃`, near `0`, `f(X) = ∑_k X_m^k / k! · (e_m ∂̃)^k f̃ (X₁, …, X_{m−1})`, in coordinates;
   `exists_isLastNormalNhd_smoothMonogenicOnNhd_snoc_eq_hasSum` puts the two halves together.
+* `hyperplaneCKOperator_hyperplaneCKOperator` — **`(e_m ∂̃)² = −Δ̃`** on smooth `f̃`
+  (`hyperplaneLaplacian`), through the lift `f̃ ∘ init` (`hyperplaneLift`), on which `∂ = ∂̃` and
+  `∂² = −Δ`; `hyperplaneCKOperator_iterate_even_odd` — [BDeSLS11, (4)], the scalar and bivector
+  parts `(e_m ∂̃)^{2s} = (−Δ̃)^s`, `(e_m ∂̃)^{2s+1} = (e_m ∂̃)(−Δ̃)^s` of `exp(X_m e_m ∂̃)`.
 
 The proof is the transfer to the `(x₀, x)` model: `axisLastPerm` and `permCliffordHom` move `X_m`
 to the first place, `ckIdentification` and `ckPairEquiv` split a `Cl_{0,n+1}`-valued function
@@ -445,5 +449,149 @@ theorem exists_isLastNormalNhd_smoothMonogenicOnNhd_snoc_eq_hasSum (hn : n ≠ 0
     exists_isLastNormalNhd_smoothMonogenicOnNhd_snoc_eq hn hΩ₀ hf₀
   exact ⟨Ω, hΩ, f, hf, hres, huniq,
     exists_mem_nhds_hasSum_hyperplaneCKOperator_iterate hn hΩ₀ h0 hΩ.1 hΩ.2.1 hf hres⟩
+
+/-! ## The scalar and bivector parts of `exp(X_m e_m ∂̃)` -/
+
+/-- **`Δ̃ = ∑_{j<n} ∂̃ⱼ²`**, the Laplacian of the hyperplane. -/
+def hyperplaneLaplacian (g : EuclideanPoint n → EuclideanCliffordAlgebra (n + 1)) :
+    EuclideanPoint n → EuclideanCliffordAlgebra (n + 1) :=
+  fun x => ∑ j : Fin n, hyperplanePartial j (hyperplanePartial j g) x
+
+/-- A function on the hyperplane as a function on `ℝ^{n+1}` independent of `X_{n+1}`. -/
+def hyperplaneLift (g : EuclideanPoint n → EuclideanCliffordAlgebra (n + 1)) :
+    EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1) :=
+  fun x => g (Fin.init x)
+
+theorem hyperplaneLift_injective : Function.Injective (@hyperplaneLift n) := by
+  intro g h e
+  funext x
+  have := congrFun e (Fin.snoc x 0)
+  simpa [hyperplaneLift, Fin.init_snoc] using this
+
+theorem smoothPartial_castSucc_hyperplaneLift (j : Fin n)
+    (g : EuclideanPoint n → EuclideanCliffordAlgebra (n + 1)) :
+    smoothPartial j.castSucc (hyperplaneLift g) = hyperplaneLift (hyperplanePartial j g) := by
+  funext x
+  unfold smoothPartial hyperplanePartial hyperplaneLift
+  congr 1
+  funext s
+  congr 1
+  funext t
+  rw [Fin.init_update_castSucc]
+
+theorem smoothPartial_last_hyperplaneLift
+    (g : EuclideanPoint n → EuclideanCliffordAlgebra (n + 1)) :
+    smoothPartial (Fin.last n) (hyperplaneLift g) = fun _ => 0 := by
+  funext x
+  simp only [smoothPartial, hyperplaneLift, Fin.init_update_last, deriv_const]
+  exact map_zero _
+
+/-- **`∂ (f̃ ∘ init) = (∂̃ f̃) ∘ init`**, with no differentiability needed. -/
+theorem smoothDirac_hyperplaneLift (g : EuclideanPoint n → EuclideanCliffordAlgebra (n + 1)) :
+    smoothDirac (hyperplaneLift g) = hyperplaneLift (hyperplaneDirac g) := by
+  funext x
+  simp only [smoothDirac, Fin.sum_univ_castSucc, smoothPartial_castSucc_hyperplaneLift,
+    smoothPartial_last_hyperplaneLift, smul_zero, add_zero]
+  rfl
+
+theorem hyperplaneLift_hyperplaneCKOperator
+    (g : EuclideanPoint n → EuclideanCliffordAlgebra (n + 1)) :
+    hyperplaneLift (hyperplaneCKOperator g) =
+      fun x => ιₘ (standardBasisVector (Fin.last n)) • smoothDirac (hyperplaneLift g) x := by
+  rw [smoothDirac_hyperplaneLift]
+  rfl
+
+theorem hyperplaneLift_hyperplaneLaplacian
+    (g : EuclideanPoint n → EuclideanCliffordAlgebra (n + 1)) :
+    hyperplaneLift (hyperplaneLaplacian g) =
+      fun x => ∑ i, smoothPartial i (smoothPartial i (hyperplaneLift g)) x := by
+  funext x
+  simp only [Fin.sum_univ_castSucc, smoothPartial_castSucc_hyperplaneLift,
+    smoothPartial_last_hyperplaneLift, smoothPartial_const, add_zero]
+  rfl
+
+open scoped ContDiff in
+theorem cliffordSmooth_hyperplaneLift {g : EuclideanPoint n → EuclideanCliffordAlgebra (n + 1)}
+    (hg : ContDiff ℝ ∞ (fun x => euclideanCliffordCoordinateEquiv (n + 1) (g x))) :
+    CliffordSmooth (hyperplaneLift g) :=
+  hg.comp (contDiff_pi.2 fun i => show ContDiff ℝ ∞ fun x : EuclideanPoint (n + 1) => x i.castSucc
+    from contDiff_pi.1 contDiff_id i.castSucc)
+
+theorem CliffordSmooth.hyperplaneLift_laplacian
+    {g : EuclideanPoint n → EuclideanCliffordAlgebra (n + 1)}
+    (hg : CliffordSmooth (hyperplaneLift g)) :
+    CliffordSmooth (hyperplaneLift (hyperplaneLaplacian g)) := by
+  rw [hyperplaneLift_hyperplaneLaplacian]
+  exact CliffordSmooth.sum Finset.univ fun i _ => (hg.smoothPartial i).smoothPartial i
+
+theorem CliffordSmooth.hyperplaneLift_ckOperator
+    {g : EuclideanPoint n → EuclideanCliffordAlgebra (n + 1)}
+    (hg : CliffordSmooth (hyperplaneLift g)) :
+    CliffordSmooth (hyperplaneLift (hyperplaneCKOperator g)) := by
+  rw [hyperplaneLift_hyperplaneCKOperator]
+  exact hg.smoothDirac.clifford_smul _
+
+theorem CliffordSmooth.hyperplaneLift_neg
+    {g : EuclideanPoint n → EuclideanCliffordAlgebra (n + 1)}
+    (hg : CliffordSmooth (hyperplaneLift g)) :
+    CliffordSmooth (hyperplaneLift fun x => -g x) := by
+  have := hg.clifford_smul (-1)
+  show CliffordSmooth fun x => -g (Fin.init x)
+  simpa [hyperplaneLift] using this
+
+/-- **`(e_m ∂̃)² = −Δ̃`** on smooth functions on the hyperplane: `e_m eⱼ e_m = eⱼ` for `j < n`, and
+`∂ ∂ = −Δ` on the lift, which does not depend on `X_m`. -/
+theorem hyperplaneCKOperator_hyperplaneCKOperator
+    {g : EuclideanPoint n → EuclideanCliffordAlgebra (n + 1)}
+    (hg : CliffordSmooth (hyperplaneLift g)) :
+    hyperplaneCKOperator (hyperplaneCKOperator g) = fun x => -hyperplaneLaplacian g x := by
+  apply hyperplaneLift_injective
+  set e := ιₘ (standardBasisVector (Fin.last n))
+  have hH : CliffordSmooth (smoothDirac (hyperplaneLift g)) := hg.smoothDirac
+  have hlast : smoothPartial (Fin.last n) (smoothDirac (hyperplaneLift g)) = fun _ => 0 := by
+    rw [smoothDirac_hyperplaneLift, smoothPartial_last_hyperplaneLift]
+  have hej : ∀ j : Fin n, e * ιₘ (standardBasisVector j.castSucc) * e =
+      ιₘ (standardBasisVector j.castSucc) := fun j => by
+    rw [ι_standardBasisVector_mul_comm (Fin.castSucc_lt_last j).ne', neg_mul, mul_assoc]
+    have h2 : e * e = -1 := euclideanCliffordGenerator_sq (Fin.last n)
+    rw [h2, mul_neg_one, neg_neg]
+  rw [hyperplaneLift_hyperplaneCKOperator, hyperplaneLift_hyperplaneCKOperator]
+  have hsq := smoothDirac_sq hg
+  rw [smoothLaplacian_eq_sum hg] at hsq
+  funext x
+  have hL := congrFun (hyperplaneLift_hyperplaneLaplacian g) x
+  have hx := congrFun hsq x
+  simp only [Pi.neg_apply] at hx
+  change e • smoothDirac (fun y => e • smoothDirac (hyperplaneLift g) y) x =
+    -(hyperplaneLift (hyperplaneLaplacian g) x)
+  rw [hL, ← hx, smoothDirac.eq_1 (fun y => e • smoothDirac (hyperplaneLift g) y),
+    smoothDirac.eq_1 (smoothDirac (hyperplaneLift g))]
+  simp only [smoothPartial_clifford_smul _ hH]
+  rw [Fin.sum_univ_castSucc, Fin.sum_univ_castSucc, hlast]
+  simp only [smul_eq_mul, mul_zero, add_zero, Finset.mul_sum, ← mul_assoc, hej]
+
+/-- **[BDeSLS11, (4)], p. 3**, term by term: for `f̃` smooth on the hyperplane,
+`(e_m ∂̃)^{2s} f̃ = (−Δ̃)^s f̃` and `(e_m ∂̃)^{2s+1} f̃ = (e_m ∂̃)(−Δ̃)^s f̃`, so
+`exp(X_m e_m ∂̃) = ∑_s ((−1)^s/(2s)!) X_m^{2s} Δ̃^s + ((−1)^s/(2s+1)!) X_m^{2s+1} (e_m ∂̃) Δ̃^s`. -/
+theorem hyperplaneCKOperator_iterate_even_odd
+    {g : EuclideanPoint n → EuclideanCliffordAlgebra (n + 1)}
+    (hg : CliffordSmooth (hyperplaneLift g)) (s : ℕ) :
+    hyperplaneCKOperator^[2 * s] g = (fun h x => -hyperplaneLaplacian h x)^[s] g ∧
+      hyperplaneCKOperator^[2 * s + 1] g =
+        hyperplaneCKOperator ((fun h x => -hyperplaneLaplacian h x)^[s] g) := by
+  have even : ∀ s (g : EuclideanPoint n → EuclideanCliffordAlgebra (n + 1)),
+      CliffordSmooth (hyperplaneLift g) →
+        hyperplaneCKOperator^[2 * s] g = (fun h x => -hyperplaneLaplacian h x)^[s] g := by
+    intro s
+    induction s with
+    | zero => intro g _; rfl
+    | succ s ih =>
+      intro g hg
+      rw [show 2 * (s + 1) = 2 * s + 2 by ring, Function.iterate_add_apply,
+        show hyperplaneCKOperator^[2] g = hyperplaneCKOperator (hyperplaneCKOperator g) from rfl,
+        hyperplaneCKOperator_hyperplaneCKOperator hg,
+        ih _ hg.hyperplaneLift_laplacian.hyperplaneLift_neg, Function.iterate_succ_apply]
+  refine ⟨even s g hg, ?_⟩
+  rw [Function.iterate_succ_apply', even s g hg]
 
 end CliffordAnalysis

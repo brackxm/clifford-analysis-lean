@@ -262,7 +262,6 @@ theorem coords_ckDistRepresentationDeriv (U : 𝓓'(Ω, EuclideanCliffordCoordin
 
 variable {Ω}
 
-set_option maxRecDepth 4000 in
 /-- **[BP82, Theorem 3.6, proof], the derivatives**: on `Ω_ε`,
 `∫ ∂^wφ u_ε = (−1)^{|w|} ∫ φ ∂^w u_ε`, the derivative given by the representation, `|w| ≤ k`:
 differentiation under the distribution sign by the exchange lemma, and the distributional
@@ -348,6 +347,8 @@ theorem ckDistRepresentationDeriv_spec (U : 𝓓'(Ω, EuclideanCliffordCoordinat
     have hweak : ∀ ψ : EuclideanPoint (n + 1) → ℝ, ContDiff ℝ ∞ ψ → HasCompactSupport ψ →
         ∫ x, iteratedFDeriv ℝ i ψ x w • 𝔊 x = (-1 : ℝ) ^ i • ∫ x, ψ x • 𝔊w x :=
       fun ψ hψ hψc => integral_iteratedFDeriv_smul_ckCutoffKernel k hε hi hψ hψc w
+    -- `M` opaque: otherwise checking `h` below unfolds `cliffordMulCoord` past `maxRecDepth`
+    clear_value M
     have h := integral_iteratedFDeriv_smul_integral_eq (μ := volume) M h𝔊 h𝔊w i w hweak hFK
       φ.contDiff φ.hasCompactSupport
     calc ∫ y, a y • ∫ x, 𝔈 n (ckCutoffKernel k hε (y - x) * f x)

@@ -782,4 +782,13 @@ theorem sphericalMonogenicPositionProjection_succ_ae_eq_of_kernel_eq (hn : 2 ≤
     neg_mul, neg_neg]
   abel_nf
 
+/-- The product in coordinates. -/
+theorem cliffordCoordinates_mul_eq
+    (u g : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)) :
+    cliffordCoordinates (fun y => u y * g y) =
+      fun z => cliffordMulCoord (n + 1) (cliffordCoordinates u z) (cliffordCoordinates g z) := by
+  funext z
+  rw [cliffordCoordinates_apply, cliffordCoordinates_apply, cliffordCoordinates_apply,
+    cliffordMulCoord_apply]
+
 end CliffordAnalysis

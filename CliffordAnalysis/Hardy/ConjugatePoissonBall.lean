@@ -191,15 +191,38 @@ theorem coordGradient_comp_symm {q : EuclideanSpace ℝ (Fin m) → ℝ}
     rw [standardBasisVector, ← euclideanSpaceEquiv_single, ContinuousLinearEquiv.symm_apply_apply]
   simp [hs, EuclideanSpace.inner_single_right]
 
-/-- **[BVA93, §4], p. 8**: `Q_m` is a conjugate Poisson kernel: for `|y| = 1`,
-`x ↦ P_m(x, y) + Q_m(x, y)` is monogenic in the unit ball, `m ≥ 2`.  `Q_m` is the radial conjugate
-`x ∧ ∫₀¹ s^{m−2} ∇ₓP_m(sx, y) ds` of the harmonic `P_m(·, y)`
-(`smoothMonogenicOnNhd_add_radialConjugate`). -/
-theorem smoothMonogenicOnNhd_poisson_add_ballConjPoisson (hm : 2 ≤ m) {y : EuclideanPoint m}
-    (hy : euclideanNormSq y = 1) :
-    SmoothMonogenicOnNhd
-      (fun x => 𝔞 ((1 - euclideanNormSq x) / euclideanNorm (x - y) ^ m) + ballConjPoisson x y)
+/-- The unit ball is star-shaped with respect to `0`. -/
+theorem smul_mem_unitBall {x : EuclideanPoint m} (hx : euclideanNormSq x < 1) {s : ℝ}
+    (hs : s ∈ Icc (0 : ℝ) 1) : euclideanNormSq (s • x) < 1 := by
+  have h0 : 0 ≤ euclideanNormSq x := Finset.sum_nonneg fun i _ => sq_nonneg (x i)
+  have hsq : euclideanNormSq (s • x) = s ^ 2 * euclideanNormSq x := by
+    simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow, Finset.mul_sum]
+  rw [hsq]
+  have hs2 : s ^ 2 ≤ 1 := by nlinarith [hs.1, hs.2]
+  nlinarith [mul_le_mul_of_nonneg_right hs2 h0]
+
+/-- The Poisson kernel `(1 − |z|²)/|z − y|ᵐ` is `C^∞` in the unit ball, `|y| = 1`. -/
+theorem contDiffOn_poisson {y : EuclideanPoint m} (hy : euclideanNormSq y = 1) :
+    ContDiffOn ℝ ∞ (fun z => (1 - euclideanNormSq z) / euclideanNorm (z - y) ^ m)
       {x | euclideanNormSq x < 1} := by
+  have hne : ∀ z ∈ {x : EuclideanPoint m | euclideanNormSq x < 1}, (𝔢).symm z ≠ (𝔢).symm y :=
+    fun z hz h => by
+      have : z = y := (𝔢).symm.injective h
+      have hz' : euclideanNormSq z < 1 := hz
+      rw [this, hy] at hz'
+      exact lt_irrefl _ hz'
+  have h := (contDiffOn_poissonKernelFun (m : ℝ) ((𝔢).symm y)).comp (𝔢).symm.contDiff.contDiffOn
+    fun z hz => hne z hz
+  refine h.congr fun z _ => ?_
+  exact poisson_eq_poissonKernelFun y z
+
+/-- **[BVA93, §4]**: `Q_m(x, y)` is the radial conjugate `x ∧ ∫₀¹ s^{m−2} ∇ₓP_m(sx, y) ds` of the
+Poisson kernel, `|x| < 1`, `|y| = 1`. -/
+theorem cliffordOuter_radialConjugateField_poisson {y : EuclideanPoint m}
+    (hy : euclideanNormSq y = 1) {x : EuclideanPoint m} (hx : euclideanNormSq x < 1) :
+    cliffordOuter (ιₘ x) (ιₘ (radialConjugateField m
+      (coordGradient fun z => (1 - euclideanNormSq z) / euclideanNorm (z - y) ^ m) x)) =
+      ballConjPoisson x y := by
   set B : Set (EuclideanPoint m) := {x | euclideanNormSq x < 1}
   set w₀ := (𝔢).symm y
   have hw₀ : ‖w₀‖ = 1 := by
@@ -224,22 +247,9 @@ theorem smoothMonogenicOnNhd_poisson_add_ballConjPoisson (hm : 2 ≤ m) {y : Euc
   set p : EuclideanPoint m → ℝ := fun z => poissonKernelFun (m : ℝ) w₀ ((𝔢).symm z)
   have hp : ContDiffOn ℝ ∞ p B :=
     (contDiffOn_poissonKernelFun (m : ℝ) w₀).comp (𝔢).symm.contDiff.contDiffOn fun z hz => hne z hz
-  have hfin : ((Module.finrank ℝ (EuclideanSpace ℝ (Fin m)) : ℕ) : ℝ) = m := by simp
-  have hΔ : ∀ z ∈ B, smoothLaplacian (fun y => 𝔞 (p y)) z = 0 := by
-    intro z hz
-    have hq : ContDiffAt ℝ 2 (poissonKernelFun (m : ℝ) w₀) ((𝔢).symm z) :=
-      ((contDiffOn_poissonKernelFun (m : ℝ) w₀).contDiffAt (isOpen_ne.mem_nhds (hne z hz))).of_le
-        (by simp)
-    rw [smoothLaplacian_algebraMap_comp_symm hq]
-    have h := laplacian_poissonKernelFun_eq_zero hw₀ (hne z hz)
-    rw [hfin] at h
-    rw [h, map_zero]
-  have hmono := smoothMonogenicOnNhd_add_radialConjugate hm hB hstar hp hΔ
-  refine (smoothMonogenicOnNhd_congr hB fun x hx => ?_).1 hmono
-  have hx' : euclideanNormSq x < 1 := hx
-  simp only [p]
-  rw [← poisson_eq_poissonKernelFun]
-  congr 1
+  have hpe : (fun z => (1 - euclideanNormSq z) / euclideanNorm (z - y) ^ m) = p :=
+    funext fun z => poisson_eq_poissonKernelFun y z
+  rw [hpe]
   -- the conjugate is `Q_m`
   set Ψ : EuclideanPoint m →ₗ[ℝ] EuclideanCliffordAlgebra m := cliffordOuter (ιₘ x) ∘ₗ ιₘ
   set O := cliffordOuter (ιₘ x) (ιₘ y)
@@ -297,6 +307,59 @@ theorem smoothMonogenicOnNhd_poisson_add_ballConjPoisson (hm : 2 ≤ m) {y : Euc
       rw [hpt s hs, map_smul],
     intervalIntegral.integral_smul_const, hcoef, ballConjPoisson, map_smul]
 
+
+/-- **[BVA93, §4], p. 8**: `Q_m` is a conjugate Poisson kernel: for `|y| = 1`,
+`x ↦ P_m(x, y) + Q_m(x, y)` is monogenic in the unit ball, `m ≥ 2`.  `Q_m` is the radial conjugate
+`x ∧ ∫₀¹ s^{m−2} ∇ₓP_m(sx, y) ds` of the harmonic `P_m(·, y)`
+(`smoothMonogenicOnNhd_add_radialConjugate`). -/
+theorem smoothMonogenicOnNhd_poisson_add_ballConjPoisson (hm : 2 ≤ m) {y : EuclideanPoint m}
+    (hy : euclideanNormSq y = 1) :
+    SmoothMonogenicOnNhd
+      (fun x => 𝔞 ((1 - euclideanNormSq x) / euclideanNorm (x - y) ^ m) + ballConjPoisson x y)
+      {x | euclideanNormSq x < 1} := by
+  set B : Set (EuclideanPoint m) := {x | euclideanNormSq x < 1}
+  set w₀ := (𝔢).symm y
+  have hw₀ : ‖w₀‖ = 1 := by
+    have h := (norm_sq_euclideanSpaceEquiv_symm y).symm
+    rw [hy] at h
+    nlinarith [norm_nonneg w₀]
+  have hB : IsOpen B := isOpen_lt (contDiff_euclideanNormSq (k := 0)).continuous continuous_const
+  have hsq : ∀ (s : ℝ) (x : EuclideanPoint m), euclideanNormSq (s • x) = s ^ 2 * euclideanNormSq x :=
+    fun s x => by simp only [euclideanNormSq, Pi.smul_apply, smul_eq_mul, mul_pow, Finset.mul_sum]
+  have hstar : ∀ x ∈ B, ∀ s ∈ Icc (0 : ℝ) 1, s • x ∈ B := fun x hx s hs => by
+    show euclideanNormSq (s • x) < 1
+    have hx' : euclideanNormSq x < 1 := hx
+    have h0 : 0 ≤ euclideanNormSq x := Finset.sum_nonneg fun i _ => sq_nonneg (x i)
+    rw [hsq]
+    have hs2 : s ^ 2 ≤ 1 := by nlinarith [hs.1, hs.2]
+    nlinarith [mul_le_mul_of_nonneg_right hs2 h0]
+  have hne : ∀ z ∈ B, (𝔢).symm z ≠ w₀ := fun z hz h => by
+    have : z = y := (𝔢).symm.injective h
+    have hz' : euclideanNormSq z < 1 := hz
+    rw [this, hy] at hz'
+    exact lt_irrefl _ hz'
+  set p : EuclideanPoint m → ℝ := fun z => poissonKernelFun (m : ℝ) w₀ ((𝔢).symm z)
+  have hp : ContDiffOn ℝ ∞ p B :=
+    (contDiffOn_poissonKernelFun (m : ℝ) w₀).comp (𝔢).symm.contDiff.contDiffOn fun z hz => hne z hz
+  have hfin : ((Module.finrank ℝ (EuclideanSpace ℝ (Fin m)) : ℕ) : ℝ) = m := by simp
+  have hΔ : ∀ z ∈ B, smoothLaplacian (fun y => 𝔞 (p y)) z = 0 := by
+    intro z hz
+    have hq : ContDiffAt ℝ 2 (poissonKernelFun (m : ℝ) w₀) ((𝔢).symm z) :=
+      ((contDiffOn_poissonKernelFun (m : ℝ) w₀).contDiffAt (isOpen_ne.mem_nhds (hne z hz))).of_le
+        (by simp)
+    rw [smoothLaplacian_algebraMap_comp_symm hq]
+    have h := laplacian_poissonKernelFun_eq_zero hw₀ (hne z hz)
+    rw [hfin] at h
+    rw [h, map_zero]
+  have hmono := smoothMonogenicOnNhd_add_radialConjugate hm hB hstar hp hΔ
+  refine (smoothMonogenicOnNhd_congr hB fun x hx => ?_).1 hmono
+  have hx' : euclideanNormSq x < 1 := hx
+  simp only [p]
+  rw [← poisson_eq_poissonKernelFun]
+  congr 1
+  rw [← cliffordOuter_radialConjugateField_poisson hy hx]
+  congr 4
+  exact funext fun z => (poisson_eq_poissonKernelFun y z).symm
 end Monogenic
 
 end CliffordAnalysis

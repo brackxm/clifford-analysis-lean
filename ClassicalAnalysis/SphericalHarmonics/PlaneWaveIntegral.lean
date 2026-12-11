@@ -6,9 +6,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.PolynomialFischer.PlaneWaveSpan
-public import ClassicalAnalysis.Sphere.Polar
 public import ClassicalAnalysis.SphericalHarmonics.Harmonics
-public import Mathlib.Topology.Algebra.MvPolynomial
 
 /-!
 # Homogeneous polynomials as integrals of plane waves

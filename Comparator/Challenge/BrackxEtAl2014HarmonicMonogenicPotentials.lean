@@ -541,6 +541,20 @@ theorem section_4_3_explicit {m : ℕ} (hm : 0 < m) {t : ℝ} (ht : 0 < t) (j : 
       chainKernelB (-4) j (x, t) = ((2 / sphereAreaHS m * x j * ((m + 1) * (m + 3) * ((m + 2) *
         t ^ 3 - 3 * t * ‖x‖ ^ 2)) * (t ^ 2 + ‖x‖ ^ 2) ^ (-((m : ℝ) + 7) / 2) : ℝ) : ℂ) := sorry
 
+/-- **[BDeBDeS14, §4.3], p. 18**: the intertwined relations
+`Q_k(x₀, |x̲|²) = (m + 2k − 1)P_k + ((x₀² + |x̲|²)/|x̲|²) x̲∂P_k` and
+`P_{k+1}(x₀, |x̲|²) = (mx₀² − (2k − 1)|x̲|²)Q_{k−1} − (x₀² + |x̲|²) ∂Q_{k−1}x̲`, `k ≥ 1`, `u = |x̲|² ≠ 0`,
+with `x̲∂P_k = −(kP_k − x₀∂_{x₀}P_k)` and `∂Q_{k−1}x̲ = −((k − 1)Q_{k−1} − x₀∂_{x₀}Q_{k−1})`. -/
+theorem section_4_3_intertwined (m : ℕ) {u : ℝ} (hu : u ≠ 0) {k : ℕ} (hk : 1 ≤ k) (t : ℝ) :
+    (downPoly m u (Polynomial.C (-1)) k).eval t =
+        ((m : ℝ) + 2 * k - 1) * (downPoly m u Polynomial.X (k - 1)).eval t +
+          (t ^ 2 + u) / u * -((k : ℝ) * (downPoly m u Polynomial.X (k - 1)).eval t -
+            t * (Polynomial.derivative (downPoly m u Polynomial.X (k - 1))).eval t) ∧
+    (downPoly m u Polynomial.X k).eval t =
+        ((m : ℝ) * t ^ 2 - (2 * k - 1) * u) * (downPoly m u (Polynomial.C (-1)) (k - 1)).eval t -
+          (t ^ 2 + u) * -(((k : ℝ) - 1) * (downPoly m u (Polynomial.C (-1)) (k - 1)).eval t -
+            t * (Polynomial.derivative (downPoly m u (Polynomial.C (-1)) (k - 1))).eval t) := sorry
+
 /-- **[BDeBDeS14, §4.3], p. 19**: `P_k(t, u²) = u^k P̃_k(t/u)`, `Q_k(t, u²) = u^k Q̃_k(t/u)`, `P̃_k`,
 `Q̃_k` the polynomials at `u = 1`, which satisfy the recurrences of `P_k`, `Q_k` with `u = 1`
 (`downPoly m 1`); here `k = n + 1` for `P` and `k = n` for `Q`, `u ≠ 0`. -/

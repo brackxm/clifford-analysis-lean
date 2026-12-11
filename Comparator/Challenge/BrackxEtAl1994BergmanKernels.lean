@@ -108,6 +108,31 @@ theorem notice_1_4 (hn : 2 ≤ n) {ρ r : ℝ} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
                 CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
                   (euclideanSpaceEquiv (n + 1) w)))))) := sorry
 
+/-- **[BSVA, §1], p. 2**: the Bergman kernel of the monogenic functions in the unit ball `B_m(1)`,
+`B(ρω′, rω) = (1/A_{m−1}) ∑_k (2k + m)(ρr)^k [C_k^{m/2}(t) + ω ω′ C_{k−1}^{m/2}(t)]`, `t = ⟨ω, ω′⟩`,
+reproducing `ML₂(B_m(1)) = WL₂(B_m(1))` at `λ = 0`; here `m = n + 1`, `0 ≤ ρ < 1`, `0 ≤ r ≤ 1`. -/
+theorem section_1_bergman_kernel (hn : 2 ≤ n) :
+    ∃ B : ℝ → unitSphere (n + 1) → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+      (∀ ρ ∈ Set.Ico (0 : ℝ) 1, ∀ r ∈ Set.Icc (0 : ℝ) 1, ∀ w ω : unitSphere (n + 1),
+        HasSum (fun k : ℕ => 𝔈 (n + 1) (((2 * (k : ℝ) + (n + 1)) * (ρ * r) ^ k *
+          ((sphereMeasure (n + 1)).real Set.univ)⁻¹) •
+          ((gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1) k).eval
+              (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w) •
+              (1 : EuclideanCliffordAlgebra (n + 1)) +
+            (if k = 0 then 0 else (gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1)
+              (k - 1)).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w)) •
+              (CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                (euclideanSpaceEquiv (n + 1) ω) *
+                CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                  (euclideanSpaceEquiv (n + 1) w)))))
+          (𝔈 (n + 1) (B ρ w (r • euclideanSpaceEquiv (n + 1) ω)))) ∧
+      (∀ ρ ∈ Set.Ico (0 : ℝ) 1, ∀ w : unitSphere (n + 1),
+        IsDiracEigenL2 0 {x | euclideanNormSq x < 1} (B ρ w)) ∧
+      ∀ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+        IsDiracEigenL2 0 {x | euclideanNormSq x < 1} f → ∀ ρ ∈ Set.Ico (0 : ℝ) 1,
+          ∀ w : unitSphere (n + 1), f (ρ • euclideanSpaceEquiv (n + 1) w) =
+            diracEigenInner {x | euclideanNormSq x < 1} (B ρ w) f := sorry
+
 /-- **[BSVA, Theorem 2.1], p. 9**: `WL₂(ℝ^m, e^{−r²/2})` is a Hilbert module with reproducing
 kernel. -/
 theorem theorem_2_1 (hn : 1 ≤ n) (μ : ℝ) :
@@ -216,6 +241,37 @@ theorem theorem_3_2 (hn : 2 ≤ n) {p : ℕ} :
             ‖CliffordSelf.ofCl (K ρ w y)‖ ^ 2)) ∧
       ∀ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
         ContDiff ℝ p (fun y => 𝔈 (n + 1) (f y)) → (∀ y, smoothDirac^[p] f y = 0) →
+        MeasureTheory.Integrable (fun y => Real.exp (-(euclideanNormSq y / 2)) *
+          ‖CliffordSelf.ofCl (f y)‖ ^ 2) →
+        ∀ ρ : ℝ, 0 < ρ → ∀ w : unitSphere (n + 1),
+          f (ρ • euclideanSpaceEquiv (n + 1) w) = diracEigenGaussInner (K ρ w) f := sorry
+
+/-- **[BSVA, after Theorem 3.2], p. 16**, `p = 1`: the reproducing kernel of the monogenic
+`L₂`-functions in `ℝ^m` (weight `e^{−r²/2}`) is
+`K₁(ρω′, rω) = (1/A_{m−1}) ∑_k (rρ)^k/(2^{k+m/2−1} Γ(k + m/2)) [C_k^{m/2}(t) + ω ω′ C_{k−1}^{m/2}(t)]`,
+`t = ⟨ω, ω′⟩`; here `m = n + 1`. -/
+theorem section_3_monogenic (hn : 2 ≤ n) :
+    ∃ K : ℝ → unitSphere (n + 1) → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+      (∀ ρ : ℝ, 0 < ρ → ∀ r : ℝ, 0 < r → ∀ w ω : unitSphere (n + 1),
+        HasSum (fun k : ℕ => 𝔈 (n + 1) (((sphereMeasure (n + 1)).real Set.univ)⁻¹ • ((r * ρ) ^ k •
+          (((2 : ℝ) ^ ((k : ℝ) + ((n + 1 : ℕ) : ℝ) / 2 - 1) *
+            Real.Gamma ((k : ℝ) + ((n + 1 : ℕ) : ℝ) / 2))⁻¹ •
+          ((gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1) k).eval
+              (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w) •
+              (1 : EuclideanCliffordAlgebra (n + 1)) +
+            (if k = 0 then 0 else (gegenbauerPolynomial ((((n + 1 : ℕ) : ℝ) - 2) / 2 + 1)
+              (k - 1)).eval (inner ℝ (ω : EuclideanSpace ℝ (Fin (n + 1))) w)) •
+              (CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                (euclideanSpaceEquiv (n + 1) ω) *
+                CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
+                  (euclideanSpaceEquiv (n + 1) w)))))))
+          (𝔈 (n + 1) (K ρ w (r • euclideanSpaceEquiv (n + 1) ω)))) ∧
+      (∀ ρ : ℝ, 0 < ρ → ∀ w : unitSphere (n + 1),
+        ContDiff ℝ 1 (fun y => 𝔈 (n + 1) (K ρ w y)) ∧ (∀ y, smoothDirac (K ρ w) y = 0) ∧
+          MeasureTheory.Integrable (fun y => Real.exp (-(euclideanNormSq y / 2)) *
+            ‖CliffordSelf.ofCl (K ρ w y)‖ ^ 2)) ∧
+      ∀ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+        ContDiff ℝ 1 (fun y => 𝔈 (n + 1) (f y)) → (∀ y, smoothDirac f y = 0) →
         MeasureTheory.Integrable (fun y => Real.exp (-(euclideanNormSq y / 2)) *
           ‖CliffordSelf.ofCl (f y)‖ ^ 2) →
         ∀ ρ : ℝ, 0 < ρ → ∀ w : unitSphere (n + 1),

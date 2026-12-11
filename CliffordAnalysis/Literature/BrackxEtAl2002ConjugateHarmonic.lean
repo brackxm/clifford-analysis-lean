@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.ConjugateHarmonic
+public import CliffordAnalysis.FunctionTheory.HarmonicPotentialField
 
 /-!
 # [BDS02]: On conjugate harmonic functions in Euclidean space
@@ -44,8 +44,11 @@ Cauchy transform (4) and its properties (i)–(iv), and the Gilbert–Murray iso
 `C : L^p(ℝ^m; R_{0,m}) → H^p(ℝ^{m+1}_+; R_{0,m+1})`; and the equivalence of `∂ₓF = 0` with (7) for
 `F = U + e̅₀V` (p. 1558), which needs the splitting `R_{0,m+1} = R_{0,m} ⊕ e₀R_{0,m}` (3) that the CK
 model, reading `e₀` as the identity, does not keep — its direction from (7) is `section_2_harmonic`.
-Remark 5 is not restated: it reads Theorem 1 (iii) and Corollary 1 (iii) through `grad H`, the Riesz
-system of a paravector-valued monogenic function (`smoothCKDirac_smoothCKParavector_eq_zero_iff`).
+In Remark 5, (1) is stated for the paravector `U + ∑ⱼ eⱼVⱼ` at a point, `F* = (U, −V₁, …, −Vₘ)`
+(`steinWeissField`), `div F* = ∑_v ∂_vF*_v` and `curl F* = 0` as the symmetry
+`∂_vF*_w = ∂_wF*_v`; (2) is stated for `F* = grad H` through the directional derivatives `∂_vH` (`ckDirDeriv`),
+`curl F* = 0` as the symmetry `∂_w∂_vH = ∂_v∂_wH`, with `∂_{x₀}H = U` and `V = −∑ⱼ eⱼ∂ⱼH`, as
+[BD03, Remarks 2.1 and 2.3] states the same field.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
 its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
@@ -59,6 +62,7 @@ This file is [BDS02]'s reference key: `references.md` points here and records ho
 noncomputable section
 
 open Set InnerProductSpace
+open scoped ContDiff
 
 open ClassicalAnalysis
 
@@ -254,6 +258,42 @@ theorem corollary_1_potential {m : ℕ} (hm : 1 ≤ m) {Ω : Set (ℝ × Euclide
     SmoothCKMonogenicOnNhd (smoothCKConjugateDirac (fun q =>
         ((∫ t in x₀s..q.1, u (t, q.2)) - h q.2) • (1 : EuclideanCliffordAlgebra m))) Ω :=
   ckTimePotential_real hm hΩ hnormal hu hh hΔ
+
+/-! ### Remark 5: the Stein–Weiss reading -/
+
+/-- **[BDS02, Remark 5 (1)], p. 1561**: for `F = U + e̅₀V`, `U` real and `V = ∑ⱼ eⱼVⱼ`
+vector-valued (in the CK model the paravector `U + ∑ⱼ eⱼVⱼ`), the monogenicity of `F` at `p` means
+that `F* = (U, −V₁, …, −Vₘ)` is a system of conjugate harmonic functions in the sense of
+Stein–Weiss: `div F* = 0` and `curl F* = 0` there. -/
+theorem remark_5_i {n : ℕ} {f : Option (Fin n) → ℝ × EuclideanPoint n → ℝ}
+    {p : ℝ × EuclideanPoint n} (hf : ∀ v, DifferentiableAt ℝ (f v) p) :
+    smoothCKDirac (smoothCKParavector f) p = 0 ↔
+      ∑ v, fderiv ℝ (steinWeissField f v) p (ckDirection v) = 0 ∧
+        ∀ v w, fderiv ℝ (steinWeissField f w) p (ckDirection v) =
+          fderiv ℝ (steinWeissField f v) p (ckDirection w) :=
+  smoothCKDirac_smoothCKParavector_eq_zero_iff_steinWeiss hf
+
+/-- **[BDS02, Remark 5 (2)], p. 1561**: with `U`, `H`, `V` as in Theorem 1, `U = ∂_{x₀}H` and
+`V = −∂ₓH = ∑ⱼ eⱼ(−∂_{xⱼ}H)`, and `F* = grad H = ∑_A (grad H_A)e_A` satisfies `div F* = 0` and
+`curl F* = 0` in `Ω`; `U + e̅₀V` is `∂ₓe̅₀H` (in the CK model `U + V = D̄H`). -/
+theorem remark_5_ii {m : ℕ} (hm : 1 ≤ m) {Ω : Set (ℝ × EuclideanPoint m)} (hΩ : IsOpen Ω)
+    {x₀s : ℝ} (hnormal : ∀ x ∈ Prod.snd '' Ω, IsPreconnected {t : ℝ | (t, x) ∈ Ω} ∧ (x₀s, x) ∈ Ω)
+    {U : ℝ × EuclideanPoint m → EuclideanCliffordAlgebra m}
+    (hU : HarmonicOnNhd (ckCoordinates U ∘ ckSpaceEquiv m) (ckSpaceEquiv m ⁻¹' Ω))
+    {h : EuclideanPoint m → EuclideanCliffordAlgebra m} (hh : CliffordSmoothOn h (Prod.snd '' Ω))
+    (hΔ : ∀ x ∈ Prod.snd '' Ω, smoothLaplacian h x = smoothCKTimeDerivative U (x₀s, x))
+    {H : ℝ × EuclideanPoint m → EuclideanCliffordAlgebra m}
+    (hH : H = fun q => (euclideanCliffordCoordinateEquiv m).symm
+      (∫ t in x₀s..q.1, ckCoordinates U (t, q.2)) - h q.2) :
+    (∀ v, ContDiffOn ℝ ∞ (ckCoordinates (ckDirDeriv H (ckDirection v))) Ω) ∧
+      (∀ p ∈ Ω, ∑ v, ckDirDeriv (ckDirDeriv H (ckDirection v)) (ckDirection v) p = 0) ∧
+      (∀ p ∈ Ω, ∀ v w, ckDirDeriv (ckDirDeriv H (ckDirection v)) (ckDirection w) p =
+        ckDirDeriv (ckDirDeriv H (ckDirection w)) (ckDirection v) p) ∧
+      ∀ p ∈ Ω, U p = ckDirDeriv H (ckDirection none) p ∧
+        -smoothCKSpatialDirac H p = -∑ j, CliffordAlgebra.ι (euclideanQuadraticForm m)
+          (standardBasisVector j) * ckDirDeriv H (ckDirection (some j)) p ∧
+        U p + -smoothCKSpatialDirac H p = smoothCKConjugateDirac H p :=
+  ckTimePotential_steinWeiss hm hΩ hnormal hU hh hΔ hH
 
 /-! ### Errata: the printed forms that fail -/
 

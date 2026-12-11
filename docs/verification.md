@@ -21,6 +21,29 @@ for the sandbox requirements.
 lake comparator
 ```
 
+The full configuration is judged in batches. `comparator.json` names 8,937 theorems. The sandboxed exporter receives one command-line argument per name, plus about 90
+fixed ones, and bubblewrap accepts at most 9,000. Continuous integration therefore runs
+[scripts/comparator_batched.py](../scripts/comparator_batched.py), which judges the names in
+batches. Each batch is a separate `lake comparator --config <batch file>` run, and
+`comparator.json` itself is never modified:
+
+```bash
+python3 -B scripts/comparator_batched.py                       # every name, batches of 500
+python3 -B scripts/comparator_batched.py --batch-size 2000     # as continuous integration runs it
+python3 -B scripts/comparator_batched.py --start 0 --end 200   # names 0 to 199 only
+```
+
+The script watches the machine's available memory. If it falls below the threshold given by
+`--min-available-gb` (default 6 GB), the script kills that batch's processes and records the batch
+as OOM-KILLED. `<out-dir>/summary.txt` lists each batch with its verdict, time and peak memory.
+It also lists every name that was not accepted and the total time. The default `<out-dir>` is
+`.lake/comparator-batched/`. The exit status is 0 only if every batch is accepted. On NixOS,
+lake's sandbox hides `/run`, so the script puts the real directories of `git`, `env` and the shell
+utilities first on `PATH`. It also sets `COMPARATOR_BWRAP` to the Nix store's `bwrap`. On other
+Linux systems these steps change nothing. On a system without `bwrap`, pass `--no-sandbox`. This
+makes `lake` run unsandboxed, which is safe only for a solution you built yourself. Measured on
+7 December 2026, a batch of 1,000 names peaked at 6.5 GB and took six minutes.
+
 `formalization.yaml` describes the project in the [formalization.yaml](https://github.com/mathlib-initiative/formalization.yaml) v0.4 format.
 
 ## Theorem and reference review

@@ -99,13 +99,6 @@ theorem integral_scalarSphereRestrict_monomial (α : Fin n →₀ ℕ) :
 
 /-! ## The mean-value property -/
 
-/-- Restrictions of real polynomials are continuous on the sphere. -/
-theorem continuous_scalarSphereRestrict (p : MvPolynomial (Fin n) ℝ) :
-    Continuous (scalarSphereRestrict n p) := by
-  have h := continuous_eval_smul_euclideanSpaceEquiv (n := n) 1 p
-  simp only [one_smul] at h
-  exact h
-
 /-- **A spherical harmonic of positive degree has mean zero**: for `p` homogeneous harmonic of
 degree `k ≠ 0`, `∫_{S^{n−1}} p dσ = 0`.  This is its orthogonality to the constant `1 ∈ H₀`
 (`integral_scalarSphereRestrict_mul_eq_zero_of_ne`). -/

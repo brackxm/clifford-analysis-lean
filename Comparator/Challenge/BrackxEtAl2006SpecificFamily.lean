@@ -316,6 +316,22 @@ theorem case_B_limit {m p : ℕ} (hm : 0 < m) {P : Fin m → EuclideanPoint m �
       (𝓝 (ℓ (sphericalMonogenicW m p P (-(m : ℝ) - ((2 * (p / 2) : ℕ) : ℝ) - (2 * l : ℕ)) φ) :
         ℂ)) := sorry
 
+/-- **CASE B of [BDKD06b, §3]**, p. 5: the residue "does not vanish if `p_e/2 + l ≥ p` for general
+`m`": for `p = 0`, `P_0 = e_{k₀}` and `l = 0` the residue of `⟨W_{λ,0}, φ⟩` at `λ = −m`,
+coordinate `ℓ`, is `C̃(1) · 2(m − 2)ℓ(e_{k₀})φ(0)`, not zero for `m ≠ 2`, `ℓ(e_{k₀}) ≠ 0`,
+`φ(0) ≠ 0`. -/
+theorem case_B_nonvanishing {m : ℕ} (hm : 0 < m) (k₀ : Fin m) {φ : EuclideanPoint m → ℝ}
+    (hφ : ContDiff ℝ ∞ φ) (hcs : HasCompactSupport φ)
+    (ℓ : Module.Dual ℝ (EuclideanCliffordAlgebra m)) :
+    Tendsto (fun z : ℂ => (z - (-(m : ℂ))) * weightedFinitePartCont m 0
+        (weightW (fun k (_ : EuclideanPoint m) => if k = k₀ then (1 : ℝ) else 0) ℓ) φ
+        (z + m - 1)) (𝓝[≠] (-(m : ℂ)))
+      (𝓝 ((radialResidueCoeff m 1 *
+        (2 * ((m : ℝ) - 2) * (ℓ (euclideanCliffordGenerator k₀) * φ 0)) : ℝ) : ℂ)) ∧
+    (m ≠ 2 → ℓ (euclideanCliffordGenerator k₀) ≠ 0 → φ 0 ≠ 0 →
+      radialResidueCoeff m 1 * (2 * ((m : ℝ) - 2) * (ℓ (euclideanCliffordGenerator k₀) * φ 0)) ≠
+        0) := sorry
+
 /-- **[BDKD06b, Proposition 3.5]**, p. 5: `W_{λ,p}` has simple poles at `λ = −m − 2p − 2l` with
 residue `a_m/((2p + 2l + 2)! C(p + l + 1)) xP_pxΔ^{p+l+1}δ`, coordinate `ℓ`. -/
 theorem proposition_3_5 {m p : ℕ} (hm : 0 < m) {P : Fin m → EuclideanPoint m → ℝ}

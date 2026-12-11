@@ -44,8 +44,8 @@ Where the formal statement departs from the paper:
   `N(m + 1; k + 1)`, for `m ≥ 1`; the count (3.7) gives it as `K(m, k) + K(m, k + 1)`;
 * (2.3): a lift `H̃` exists, the paper's `h̃ = x²u′` replaced by any solution of `Δₓh̃ = ∂₀U(0, x)`;
   the paper's correction `u′` itself, unique and homogeneous of degree `k − 1`, and its lift
-  `H̃ = ∫₀^{x₀} U(t, x) dt − x²u′` are stated apart;
-  the formula itself is not stated;
+  `H̃ = ∫₀^{x₀} U(t, x) dt − x²u′`, the formula (2.3) itself, are stated apart
+  (`equation_2_3_correction`, `equation_2_3_formula`);
 * Lemma 3.1 is stated in degree `k + 1` and, separately, in degree `0`, the single `u₀ = 1`; Theorems 3.4–3.5
   for `m ≥ 1`;
 * the sums in (3.4)–(3.6) run to `l ≤ k` rather than `l ≤ [|α|/2]`, the extra terms vanishing;

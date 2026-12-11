@@ -80,7 +80,4 @@ theorem exists_smoothMonogenicOnNhd_eq_add_of_forall_not_accPt {n : ℕ} (hn : 2
     exists_smoothMonogenicOnNhd_eq_add_of_discrete hn isOpen_univ (subset_univ S) hS' hG
   exact ⟨f, by simpa [compl_eq_univ_sdiff] using hf, hfa⟩
 
-@[deprecated CliffordAnalysis.exists_hasSingularParts (since := "2026-12-02")]
-alias exists_hasSingularParts_of_cocycle := CliffordAnalysis.exists_hasSingularParts
-
 end CliffordAnalysis

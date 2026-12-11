@@ -107,9 +107,6 @@ variable {n : ℕ}
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv n
 
-@[deprecated CliffordAnalysis.coords_mul (since := "2026-12-02")]
-alias euclideanCliffordCoordinateEquiv_mul := CliffordAnalysis.coords_mul
-
 /-- The ordered products `∏_{j ∈ L} exp(tⱼ xⱼ eⱼ)` are smooth in `(t, x)` jointly. -/
 theorem contDiff_cliffordExpProduct (L : List (Fin n)) :
     ContDiff ℝ ∞ fun q : EuclideanPoint n × EuclideanPoint n =>

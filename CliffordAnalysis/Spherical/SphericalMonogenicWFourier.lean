@@ -1570,6 +1570,17 @@ theorem sum_coordDeriv_hessianTrace_iterate_weightU
     rw [← Finset.sum_mul, hP.sum_coordDeriv_weightU]; ring,
     hessianTrace_iterate_const_mul ((hP.contDiff_weightT ℓ).mul hφ)]
 
+/-- **[BDKD06b, §3, CASE B] at `K = 1`**: `xP_px∂²δ = 2[(xP_pδ)∂ − (m − 2)P_pδ]` acts by
+`Δ(ℓ(xP_px)φ)(0) = 2(m − 2)ℓ(P_p(0))φ(0)`, the term `(xP_pδ)∂` vanishing with `x` at the origin. -/
+theorem hessianTrace_weightW_mul_apply_zero (ℓ : Module.Dual ℝ (EuclideanCliffordAlgebra m)) :
+    hessianTrace (fun x => weightW P ℓ x * φ x) 0 = 2 * ((m : ℝ) - 2) * (weightT P 𝐠 ℓ 0 * φ 0) := by
+  have h := hP.hessianTrace_iterate_weightW_eq_sum hφ ℓ 0
+  rw [hP.sum_coordDeriv_hessianTrace_iterate_weightU hφ ℓ 0] at h
+  simp only [zero_add, Function.iterate_one, Function.iterate_zero, id_eq] at h
+  rw [h]
+  simp [weightU]
+  ring
+
 end IsVectorMonogenicHomogeneous
 
 end CaseB
@@ -1643,6 +1654,36 @@ theorem sphericalWStarCoord_testSchwartz_exceptional' (hm : 0 < m)
     show (m : ℝ) / 2 + ((p + l + 1 : ℕ) : ℝ) = m / 2 + p + l + 1 by push_cast; ring, ← hpow]
   push_cast
   ring
+
+omit hP in
+/-- **CASE B of [BDKD06b, §3] does not vanish for general `m`**: for `p = 0`, `P_0` a constant
+vector `e_{k₀}` and `l = 0`, the residue of `⟨W_{λ,0}, φ⟩` at `λ = −m`, coordinate `ℓ`, is
+`C̃(1) · 2(m − 2)ℓ(e_{k₀})φ(0)`, which is not zero for `m ≠ 2`, `ℓ(e_{k₀}) ≠ 0` and `φ(0) ≠ 0`
+(`Δ(xe_{k₀}x) = 2(m − 2)e_{k₀}`). -/
+theorem residue_W_case_B_const (hm : 0 < m) (k₀ : Fin m)
+    (ℓ : Module.Dual ℝ (EuclideanCliffordAlgebra m)) :
+    Tendsto (fun z : ℂ => (z - (-(m : ℂ))) * weightedFinitePartCont m 0
+        (weightW (fun k (_ : EuclideanPoint m) => if k = k₀ then (1 : ℝ) else 0) ℓ) φ
+        (z + m - 1)) (𝓝[≠] (-(m : ℂ)))
+      (𝓝 ((radialResidueCoeff m 1 * (2 * ((m : ℝ) - 2) * (ℓ (𝐠 k₀) * φ 0)) : ℝ) : ℂ)) ∧
+    (m ≠ 2 → ℓ (𝐠 k₀) ≠ 0 → φ 0 ≠ 0 →
+      radialResidueCoeff m 1 * (2 * ((m : ℝ) - 2) * (ℓ (𝐠 k₀) * φ 0)) ≠ 0) := by
+  have hP := isVectorMonogenicHomogeneous_const m k₀
+  have hT : weightT (fun k (_ : EuclideanPoint m) => if k = k₀ then (1 : ℝ) else 0) 𝐠 ℓ 0 =
+      ℓ (𝐠 k₀) := by
+    simp [weightT]
+  refine ⟨?_, fun hm2 hℓ hφ0 => ?_⟩
+  · have h := hP.residue_W_case_B hφ hcs hm ℓ 0
+    simp only [Nat.zero_div, mul_zero, Nat.cast_zero, sub_zero, add_zero, zero_add,
+      Function.iterate_one] at h
+    rwa [hP.hessianTrace_weightW_mul_apply_zero hφ ℓ, hT] at h
+  · have hC : radialResidueCoeff m 1 ≠ 0 := by
+      have := sphericalMeanCoeff_pos hm 1
+      have := sphereMeasure_real_univ_pos hm
+      unfold radialResidueCoeff
+      positivity
+    have hm2' : (m : ℝ) - 2 ≠ 0 := sub_ne_zero.2 (by exact_mod_cast hm2)
+    exact mul_ne_zero hC (mul_ne_zero (mul_ne_zero two_ne_zero hm2') (mul_ne_zero hℓ hφ0))
 
 end IsVectorMonogenicHomogeneous
 

@@ -44,8 +44,8 @@ Where the formal statement departs from the paper:
   product is `Re ⟨·, ·⟩_r`, its quaternion one `⟨f_r, g_r⟩_r = ⟨Pf̂, Pĝ⟩`
   (`QuaternionFunctionalCompletion.quaternionInner`);
 * in Lemma 4.4 "generate the same function" is `fₙ(y) − gₙ(y) → 0` on `Ω₀`;
-* in Theorem 4.2, `K_∞(·, t)` belongs to `A_r(Ω, ℍ)` and reproduces; the uniqueness the proof
-  invokes is not stated; in Theorem 4.3 "`A₀` a dense subspace of `A_r`" is: each restriction to `Ω₀`
+* in Theorem 4.2, `K_∞(·, t)` belongs to `A_r(Ω, ℍ)` and reproduces, and the uniqueness the
+  proof invokes is stated on its own (`theorem_4_2_unique`); in Theorem 4.3 "`A₀` a dense subspace of `A_r`" is: each restriction to `Ω₀`
   of an `f ∈ A_k(Ω, ℍ)` is a function of `A_r(Ω, ℍ)`, and they come within any `ε` of every
   `g ∈ A_r(Ω, ℍ)`.
 
@@ -248,6 +248,16 @@ theorem theorem_4_2 {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω) (t : quatern
         QuaternionFunctionalCompletion.quaternionInner K f_r = f_r t :=
   ⟨_, fun x => QuaternionFunctionalCompletion.kernelLim_apply t x,
     QuaternionFunctionalCompletion.quaternionInner_kernelLim t⟩
+
+/-- **[Bra74, Theorem 4.2], proof, p. 573**: the reproducing kernel is unique: an element `K` of
+`A_r(Ω, ℍ)` with `⟨K(x), f_r(x)⟩_r = f_r(t)` for every `f_r ∈ A_r` is `K_∞(·, t)` on `Ω₀`. -/
+theorem theorem_4_2_unique {Ω : Set (EuclideanPoint 4)} (hΩ : IsOpen Ω) (t : quaternionOmegaZero Ω)
+    {K : QuaternionFunctionalCompletion hΩ}
+    (hK : ∀ f_r : QuaternionFunctionalCompletion hΩ,
+      QuaternionFunctionalCompletion.quaternionInner K f_r = f_r t) :
+    ∀ x : quaternionOmegaZero Ω, K x = quaternionBergmanKernelLim Ω x t := fun x => by
+  rw [QuaternionFunctionalCompletion.eq_kernelLim_of_quaternionInner t hK,
+    QuaternionFunctionalCompletion.kernelLim_apply]
 
 /-- **[Bra74, Theorem 4.3], p. 573**: `A₀(Ω, ℍ) = {f₀ : ∃ f ∈ A(Ω, ℍ), f(x) = f₀(x), x ∈ Ω₀}` is a
 dense subspace of `A_r(Ω, ℍ)`. -/

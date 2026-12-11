@@ -126,7 +126,7 @@
 - `CliffordAnalysis/Polynomial/FischerFull.lean` — The full homogeneous Clifford Fischer decomposition
 - `CliffordAnalysis/Polynomial/FischerHarmonic.lean` — The iterated harmonic Fischer decomposition
 - `CliffordAnalysis/Polynomial/FischerHarmonicUnique.lean` — Uniqueness of the iterated harmonic Fischer decomposition
-- `CliffordAnalysis/Polynomial/FischerInner.lean` — Clifford-valued Fischer form; ⟨xf,g⟩ = −⟨f,Dg⟩
+- `CliffordAnalysis/Polynomial/FischerInner.lean` — Clifford-valued Fischer form; ⟨xf,g⟩ = −⟨f,Dg⟩; f̄(∂)g (`cliffordFischerOperator`), whose constant term is ⟨f, g⟩ [BCRS89, (∗)]
 - `CliffordAnalysis/Polynomial/FischerMonogenic.lean` — H_{k+1} = M_{k+1} ⊕ X M_k
 - `CliffordAnalysis/Polynomial/SpinorFischer.lean` — [Bra10, p. 2, (2)] `ℂ_m`-valued polynomials `ℂ ⊗ (ℝ_{0,m} ⊗ ℝ[x])` with `∂`, `Δ`, `X`, `X^s` and `∂² = −Δ`; `P_d(ℂ_m) = ⨁_s X^s M_{d−s}(ℂ_m)` and `H_{k+1}(ℂ_m) = M_{k+1}(ℂ_m) ⊕ X M_k(ℂ_m)`; the spinor-valued polynomials `f I = f`, `S = ℂ_m I`, with the Fischer decomposition (2) `P_d(S) = ⨁_s X^s M_{d−s}(S)`, `H_{k+1}(S) = M_{k+1}(S) ⊕ X M_k(S)` and `∂² = −Δ` on them; `M_k(S) ≠ 0` and `X^p M_k(S) ≠ 0` for `m ≥ 2`
 - `CliffordAnalysis/Polynomial/PlaneWittFischer.lean` — [Bra20, pp. 2–3] the `ℂ_n`-valued polynomials `p(x) a` of a complex polynomial `p` and a constant `a ∈ ℂ_n`, with `∂(p a) = ∑ⱼ (∂ⱼp) eⱼ a` and `X`, `X^s` and right multiplication as products; the Witt basis `𝔣 = ½(e₁ − i e₂)`, `𝔣† = −½(e₁ + i e₂)` of `ℂ₂` with `𝔣² = (𝔣†)² = 0`, `𝔣𝔣† + 𝔣†𝔣 = 1`, and `𝔣𝔣†` a primitive idempotent; `X = z𝔣 − z^c𝔣†` and the decomposition `x² 𝔣𝔣† = M₂ + X M₁ + X² M₀` in `P(ℝ²; ℂ₂𝔣𝔣†)`, `M₂ = ¼ (z^c)² 𝔣𝔣†`, `M₁ = ¼ z 𝔣†`, `M₀ = −½ 𝔣𝔣†`, each `M_k` a spinor-valued spherical monogenic of degree `k`; with `M₁ = −¼ z 𝔣` the identity fails
@@ -164,8 +164,8 @@
 - `CliffordAnalysis/Polynomial/OperatorRelations.lean` — X² = −|x|², [E,X] = X, [E,D] = −D
 - `CliffordAnalysis/Polynomial/PolymonogenicFischer.lean` — P_d = ⨁_j x^{lj} (ker D^l)_{d−lj}; the polyharmonic case
 - `CliffordAnalysis/Polynomial/PseudoMonogenicFischer.lean` — x² = r̃² and D̃² = Δ̃ in R_{p,q} [BCRS89, §4]; pseudo-monogenic decompositions: f = ∑ xʲp_j with D̃p_j = 0 and f = ∑ x^{lt}v_t with D̃ˡv_t = 0, uniquely; the inversions g = r̃²g', Δ̃g = f and g = xg', D̃g = f, of degrees m + 2 and m + 1 for f of degree m [BCRS89, §4–§5]
+- `CliffordAnalysis/Polynomial/ExplicitMonogenicDecomposition.lean` — the coordinates p₀ + e₁p₁ + e₂p₂ + e₁e₂p₁₂ of R₂-valued polynomials, on which x and D act explicitly; the monogenic decomposition (x₁³ + x₂³)e₀ = x³m₀ + x²m₁ + xm₂ + m₃ computed out, its (2)- and (3)-monogenic regroupings, and the pseudo-monogenic decomposition of x₁³ + x₂³ in R_{1,1} [BCRS89, Examples 2.1, 3.1, 4.2]
 - `CliffordAnalysis/Polynomial/ScalarFischerBridge.lean` — the scalar Fischer decomposition inside the Clifford one: the retraction to the scalar part, the embedding p ↦ 1 ⊗ p, and the Clifford Fischer components of 1 ⊗ p equal to 1 ⊗ Hⱼ p
-- `CliffordAnalysis/Polynomial/ScalarFischerDeprecated.lean` — the names of 0.3.1 for the scalar Fischer theory, deprecated aliases
 - `CliffordAnalysis/Polynomial/Position.lean` — The polynomial position-vector operator
 - `CliffordAnalysis/Polynomial/PositionDirac.lean` — DX + XD = −2E − n
 - `CliffordAnalysis/Polynomial/PositionPowerDirac.lean` — D(x^{s+1}N) with explicit constants
@@ -189,6 +189,7 @@
 - `ClassicalAnalysis/PolynomialFischer/FischerTheorem.lean` — Fischer's Spaltungssatz, one and several forms; p(∂) onto ℝ[x] for p ≠ 0; the normalized representation
 - `ClassicalAnalysis/PolynomialFischer/IsobaricFischer.lean` — Fischer's Spaltungssatz for an isobaric form, positive real weights; f(∂) isobaric iff f is; for isobaric f₁, …, f_k, R bijective on each weight of the ideal, (46), (47), the Spaltung of functions and of systems, and the two consequences of Satz 16 [Fis18, §5 III, §6 I–II]
 - `ClassicalAnalysis/PolynomialFischer/PseudoHarmonicFischer.lean` — the pseudo-Euclidean harmonic decomposition f_k = ∑ (r̃²)^i h̃_{k−2i} [BCRS89, §4]; (∑ aᵢbᵢ)² = ∑ aᵢ²bᵢ² for anticommuting aᵢ
+- `ClassicalAnalysis/PolynomialFischer/ExplicitHarmonicDecomposition.lean` — the harmonic decompositions of x₁³ + x₂³ and of x₁ + x₂ + x₁³ + x₂³ in ℝ², the pseudo-harmonic decomposition of x₁³ + x₂³ for Δ̃ = −a₁⁻¹∂₁² + a₂⁻¹∂₂², and the inverse g = r²g' of Δ on x₁³ + x₂³, computed out [BCRS89, Examples 1.1, 1.2, 4.1, 5.1]
 - `ClassicalAnalysis/PolynomialFischer/FischerPolar.lean` — Fischer's Satz 23: transposed polar processes are adjoint
 - `ClassicalAnalysis/PolynomialFischer/FischerKernel.lean` — Fischer's kernels of linear operations: (AF)(p) = ⟨A(p; ·), F⟩, Sätze 26–31, the unit kernel [Fis18, §10]
 - `ClassicalAnalysis/PolynomialFischer/FischerTwoRowRank.lean` — Fischer's rank of a two-row function A(ξ; x) as the least ρ in ∑ Qₖ(ξ)Pₖ(x), equal to the dimension of either Schar, and two-row functions over given Scharen [Fis18, §9]
@@ -505,6 +506,16 @@ For the pseudo-Euclidean form `r̃² = ∑βᵢxᵢ²`, `βᵢ ≠ 0`, every hom
 `D̃ = ∑eᵢ⁻¹∂ᵢ` squares to `Δ̃` in `ℝ_{p,q}` [BCRS89, §4, pp. 300–301] (`ClassicalAnalysis.exists_pseudoHarmonic_decomposition`,
 `ClassicalAnalysis/PolynomialFischer/PseudoHarmonicFischer.lean`; `CliffordAnalysis.pseudoDirac_mul_self`,
 `CliffordAnalysis/Polynomial/PseudoMonogenicFischer.lean`).
+The worked examples of [BCRS89] are these decompositions computed out for `x₁³ + x₂³` in two
+variables: `x₁³ + x₂³ = h₃ + r²h₁` with `h₃ = ¼x₁³ + ¼x₂³ − ¾x₁²x₂ − ¾x₁x₂²`, `h₁ = ¾(x₁ + x₂)`, its
+pseudo-harmonic analogue for `β = (−a₁, a₂)`, the inverse `g = r²g′` of `Δ` on it [BCRS89,
+Examples 1.1–1.2, 4.1, 5.1, pp. 298–302] (`ClassicalAnalysis.sum_cubes_harmonic_decomposition`,
+`ClassicalAnalysis.sum_cubes_laplacian_inverse`, `ClassicalAnalysis/PolynomialFischer/ExplicitHarmonicDecomposition.lean`),
+and in `R₂` the monogenic decomposition `(x₁³ + x₂³)e₀ = x³m₀ + x²m₁ + xm₂ + m₃` with its `(2)`- and
+`(3)`-monogenic regroupings and the pseudo-monogenic decomposition in `R_{1,1}` [BCRS89, Examples 2.1,
+3.1, 4.2, pp. 300–301] (`CliffordAnalysis.sum_cubes_monogenic_decomposition`,
+`CliffordAnalysis.sum_cubes_trimonogenic_decomposition`,
+`CliffordAnalysis/Polynomial/ExplicitMonogenicDecomposition.lean`).
 For every real `f ≠ 0`, isobaric or not, `G′ ↦ f(∂)(f_{min}G′)` is a bijection of `ℝ[x]`, `f_{min}` its
 component of least weight [Fis18, §6 III, eq. (50), p. 42] (`ClassicalAnalysis.fischerBijectionMap_bijective`,
 `ClassicalAnalysis/PolynomialFischer/FischerBijection.lean`).

@@ -7,6 +7,7 @@ module
 
 public import ClassicalAnalysis.DistributionTheory.DistributionalDirac
 public import ClassicalAnalysis.DistributionTheory.EuclideanOpens
+public import ClassicalAnalysis.DistributionTheory.TestFunctionDerivatives
 public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 
 /-!
@@ -20,9 +21,10 @@ space:
   the line derivatives (`mapCLM_lineDerivCLM`) and its value on a locally integrable function
   (`mapCLM_ofFun_euclidean`); the distribution of a finite sum of locally integrable functions
   (`ofFun_finsetSum`) and the value of a finite sum of test functions (`testFunction_finsetSum_apply`);
-* the derivative `∂_{v₁} ⋯ ∂_{v_j}` along a list of directions, of test functions (`testIterDeriv`)
-  and of distributions (`distIterDeriv`), with `⟨∂_{v₁} ⋯ ∂_{v_j} T, φ⟩ = (−1)ʲ ⟨T, ∂_{v₁} ⋯ ∂_{v_j} φ⟩`
-  (`distIterDeriv_apply`), and the list of directions of a multi-index (`multiIndexDirections`);
+* the derivative `∂_{v₁} ⋯ ∂_{v_j}` of a distribution along a list of directions
+  (`distIterDeriv`), with `⟨∂_{v₁} ⋯ ∂_{v_j} T, φ⟩ = (−1)ʲ ⟨T, ∂_{v₁} ⋯ ∂_{v_j} φ⟩`
+  (`distIterDeriv_apply`; that of a test function, `testIterDeriv`, is in
+  `ClassicalAnalysis/DistributionTheory/TestFunctionDerivatives.lean`), and the list of directions of a multi-index (`multiIndexDirections`);
 * **the distributional derivative of a `C¹` function is its derivative**
   (`lineDerivCLM_ofFun`): `∂_v g = (x ↦ Dg(x) v)` as distributions, by integration by parts
   ([Sch66, II §1, (II, 1; 4), p. 35]).
@@ -87,15 +89,7 @@ section Functions
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
   [BorelSpace E] [FiniteDimensional ℝ E] {μ : Measure E}
 
-omit [BorelSpace E] in
-theorem locallyIntegrable_clm_comp {F₁ F₂ : Type*} [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
-    [NormedAddCommGroup F₂] [NormedSpace ℝ F₂] (A : F₁ →L[ℝ] F₂) {h : E → F₁}
-    (hh : LocallyIntegrable h μ) : LocallyIntegrable (fun x => A (h x)) μ :=
-  (hh.smul (‖A‖ : ℝ)).mono (A.continuous.comp_aestronglyMeasurable hh.aestronglyMeasurable)
-    (Filter.Eventually.of_forall fun x => by
-      rw [Pi.smul_apply, norm_smul, Real.norm_of_nonneg (norm_nonneg A)]
-      exact A.le_opNorm _)
-
+omit [FiniteDimensional ℝ E] in
 /-- `mapCLM A` of the distribution of `h` is the distribution of `A ∘ h`. -/
 theorem mapCLM_ofFun_euclidean {F₁ F₂ : Type*} [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
     [NormedAddCommGroup F₂] [NormedSpace ℝ F₂] [CompleteSpace F₁] [CompleteSpace F₂]
@@ -160,10 +154,6 @@ section IteratedDerivatives
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {Ω : Opens E}
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-/-- The derivative `∂_{v₁} ⋯ ∂_{v_j}` of a test function along a list of directions. -/
-def testIterDeriv (l : List E) (φ : 𝓓(Ω, ℝ)) : 𝓓(Ω, ℝ) :=
-  l.foldr (fun v ψ => TestFunction.lineDerivCLM ℝ v ψ) φ
 
 /-- The derivative `∂_{v₁} ⋯ ∂_{v_j}` of a distribution. -/
 def distIterDeriv (l : List E) (T : 𝓓'(Ω, F)) : 𝓓'(Ω, F) :=

@@ -188,9 +188,6 @@ theorem cliffordConj_ckParavectorConj (p : ℝ × EuclideanPoint m) :
     cliffordConj (ckParavectorConj p) = ckParavector p := by
   simp [ckParavectorConj, ckParavector, map_sub, cliffordConj_algebraMap, sub_neg_eq_add]
 
-@[deprecated CliffordAnalysis.cliffordConj_pow (since := "2026-12-02")]
-alias cliffordConj_pow_eq_pow := CliffordAnalysis.cliffordConj_pow
-
 /-- **`Scal[zʲX̄] = Scal[z̄ʲX]`**: conjugation and the trace property of the scalar part. -/
 theorem cliffordScalarCoord_ckParavector_pow_mul_cliffordConj (p : ℝ × EuclideanPoint m) (j : ℕ)
     (X : EuclideanCliffordAlgebra m) :

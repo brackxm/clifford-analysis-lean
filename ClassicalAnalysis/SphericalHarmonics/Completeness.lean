@@ -6,7 +6,6 @@ Authors: Michael Brackx
 
 module
 public import ClassicalAnalysis.SphericalHarmonics.Harmonics
-public import ClassicalAnalysis.Sphere.Polar
 public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.MeasureTheory.Function.L2Space
 

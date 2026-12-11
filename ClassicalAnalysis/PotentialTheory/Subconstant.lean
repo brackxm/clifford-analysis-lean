@@ -144,6 +144,34 @@ theorem IsFamilyConvex.of_dense [TopologicalSpace X] [T2Space X] {Ω : Set X} (h
     familyConvexHull_of_mem_closure hΩ hF'
       (closure_minimal hsub (h K hKΩ hK).isClosed hq).1 hq) hsub
 
+/-- **The hull is relatively closed in `Ω`** [DBP, Proposition 3.2 (i)], for a family of
+functions continuous on the open `Ω`: `K̂(F) = Ω ∩ C` with `C` closed. -/
+theorem exists_isClosed_familyConvexHull_eq_inter_of_continuousOn [TopologicalSpace X]
+    {Ω : Set X} (hΩ : IsOpen Ω) {F : Set (X → V)} (hF : ∀ f ∈ F, ContinuousOn f Ω) (K : Set X) :
+    ∃ C, IsClosed C ∧ familyConvexHull Ω F K = Ω ∩ C :=
+  ⟨closure (familyConvexHull Ω F K), isClosed_closure, Subset.antisymm
+    (fun _ hp => ⟨hp.1, subset_closure hp⟩)
+    fun _ hp => familyConvexHull_of_mem_closure hΩ hF hp.1 hp.2⟩
+
+/-- **`sup_K |f| = sup_{K̂(F)} |f|`** for `f ∈ F` and `K ⊆ Ω` [DBP, Proposition 3.2 (ii)]. -/
+theorem iSup_familyConvexHull {Ω : Set X} {F : Set (X → V)} {K : Set X} (hK : K ⊆ Ω)
+    {f : X → V} (hf : f ∈ F) :
+    ⨆ q ∈ familyConvexHull Ω F K, (‖f q‖₊ : ENNReal) = ⨆ q ∈ K, (‖f q‖₊ : ENNReal) :=
+  le_antisymm (iSup₂_le fun _ hq => hq.2 f hf)
+    (iSup₂_le fun q hq => le_iSup₂ (f := fun q (_ : q ∈ familyConvexHull Ω F K) =>
+      (‖f q‖₊ : ENNReal)) q (subset_familyConvexHull F hK hq))
+
+/-- A bound `|f| ≤ M` on `K` holds on `K̂(F)`, for `f ∈ F`. -/
+theorem norm_le_of_mem_familyConvexHull {Ω : Set X} {F : Set (X → V)} {K : Set X} {p : X}
+    (hp : p ∈ familyConvexHull Ω F K) {f : X → V} (hf : f ∈ F) {M : ℝ} (hM0 : 0 ≤ M)
+    (hM : ∀ q ∈ K, ‖f q‖ ≤ M) : ‖f p‖ ≤ M := by
+  set B : NNReal := ⟨M, hM0⟩
+  have h3 : (⨆ q ∈ K, (‖f q‖₊ : ENNReal)) ≤ (B : ENNReal) :=
+    iSup₂_le fun q hq => by
+      rw [ENNReal.coe_le_coe, ← NNReal.coe_le_coe, coe_nnNorm]; exact hM q hq
+  have h4 := (hp.2 f hf).trans h3
+  rwa [ENNReal.coe_le_coe, ← NNReal.coe_le_coe, coe_nnNorm] at h4
+
 end Hull
 
 /-! ## Subconstant functions -/

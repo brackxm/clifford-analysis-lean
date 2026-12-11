@@ -162,9 +162,6 @@ theorem planeVarPolynomial_pow_mem {i₀ i₁ : Fin m} (l : ℕ) :
 
 /-! ## Realizing `zˡ` -/
 
-@[deprecated CliffordAnalysis.cliffordPolynomialRealize_mul (since := "2026-12-02")]
-alias cliffordPolynomialRealize_mul_eq_mul := CliffordAnalysis.cliffordPolynomialRealize_mul
-
 /-- `z(x) = x_{i₁} + x_{i₀} e_{i₀} e_{i₁}`. -/
 theorem cliffordPolynomialRealize_planeVarPolynomial (i₀ i₁ : Fin m) (x : EuclideanPoint m) :
     cliffordPolynomialRealize m (planeVarPolynomial i₀ i₁) x = x i₁ • 1 + x i₀ • (𝐞 i₀ * 𝐞 i₁) := by
@@ -356,14 +353,6 @@ theorem integral_mul_coordPlaneComplex_pow_eq_zero {i j : Fin m} (hij : i ≠ j)
     linear_combination (ζ.re - 1) * h2 - ζ.im * h1
 
 /-! ## The coefficients of the witness vanish -/
-
-/-- `(e_{i₀} e_{i₁})² = −1`. -/
-theorem planeVar_bivector_sq {i₀ i₁ : Fin m} (h01 : i₀ ≠ i₁) :
-    𝐞 i₀ * 𝐞 i₁ * (𝐞 i₀ * 𝐞 i₁) = -1 := by
-  have ha : 𝐞 i₁ * 𝐞 i₀ = -(𝐞 i₀ * 𝐞 i₁) :=
-    eq_neg_of_add_eq_zero_left (euclideanCliffordGenerator_anticommute (Ne.symm h01))
-  rw [mul_assoc, ← mul_assoc (𝐞 i₁), ha, neg_mul, mul_neg, mul_assoc, euclideanCliffordGenerator_sq,
-    ← mul_assoc, mul_neg_one, euclideanCliffordGenerator_sq, neg_neg]
 
 /-- `zˡ(x) = Re wˡ + Im wˡ e_{i₀} e_{i₁}`, `w = x_{i₁} + x_{i₀} i`. -/
 theorem cliffordPolynomialRealize_planeVarPolynomial_pow {i₀ i₁ : Fin m} (h01 : i₀ ≠ i₁) (l : ℕ)

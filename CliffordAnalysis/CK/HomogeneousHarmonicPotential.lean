@@ -693,10 +693,8 @@ theorem sum_pderiv_pderiv_timePrimitive (U : MvPolynomial (Option (Fin n)) ℝ) 
     pderiv_some_timePrimitive]
   abel
 
-theorem mvPolynomial_pderiv_ofNat {σ : Type*} (i : σ) (c : ℕ) [c.AtLeastTwo] :
-    pderiv i (no_index (OfNat.ofNat c) : MvPolynomial σ ℝ) = 0 := by
-  have h := (pderiv (R := ℝ) i).map_natCast c
-  exact h
+@[deprecated ClassicalAnalysis.pderiv_ofNat (since := "2026-12-08")]
+alias mvPolynomial_pderiv_ofNat := ClassicalAnalysis.pderiv_ofNat
 
 /-- The solid harmonic `x₀x₁` of degree `2` on `ℝ²`. -/
 theorem mem_solidHarmonicSubmodule_X_none_mul_X :
@@ -713,7 +711,7 @@ theorem mem_solidHarmonicSubmodule_cubic :
     have h := ((isHomogeneous_C _ (3 : ℝ)).mul (isHomogeneous_X ℝ (none : Option (Fin 1)))).mul
       (isHomogeneous_X_pow (some 0 : Option (Fin 1)) 2)
     simpa using h
-  · simp [Fintype.sum_option, Derivation.leibniz, Derivation.leibniz_pow, pderiv_X, mvPolynomial_pderiv_ofNat,
+  · simp [Fintype.sum_option, Derivation.leibniz, Derivation.leibniz_pow, pderiv_X, pderiv_ofNat,
       map_ofNat]
     ring
 
@@ -734,7 +732,7 @@ theorem scalarLaplacian_timeRestriction_cubic_ne_zero :
   intro h
   have := congrArg (eval fun _ => (1 : ℝ)) h
   simp [scalarLaplacian_apply, Derivation.leibniz, Derivation.leibniz_pow, pderiv_X,
-    mvPolynomial_pderiv_ofNat] at this
+    pderiv_ofNat] at this
 
 /-- **The paper's (4.2) fails**: for `U = x₀³ − 3x₀x₁²` (`m = 1`, `k = 3`),
 `h̃₄ = x²h̃₂/(2(2 − m − 2k))` has `Δₓh̃₄ = −(18/5)x₁² ≠ −3x₁² = h̃₂`. -/
@@ -748,7 +746,7 @@ theorem scalarLaplacian_printed_correction_cubic_ne :
   intro h
   have := congrArg (eval fun _ => (1 : ℝ)) h
   simp [scalarLaplacian_apply, Derivation.leibniz, Derivation.leibniz_pow, pderiv_X,
-    mvPolynomial_pderiv_ofNat] at this
+    pderiv_ofNat] at this
   norm_num at this
 
 /-- **The first formula of [BD03, p. 272] fails**: for `u = x₀x₁` (`m = 1`, `k = 2`), the printed

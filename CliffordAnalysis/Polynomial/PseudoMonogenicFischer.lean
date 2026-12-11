@@ -249,10 +249,8 @@ theorem pseudoDirac_printed_mul_self_ne {p q : ℕ} (hq : 0 < q) {β : Fin (p + 
   rw [mul_apply_eq_comp, hD, map_zero, LinearMap.lTensor_tmul, pseudoLaplacian_apply] at hj
   have hL : ∑ i, (β i)⁻¹ • pderiv i (pderiv i (X j ^ 2 : MvPolynomial (Fin (p + q)) ℝ)) =
       2 * C (β j)⁻¹ := by
-    have h2 : pderiv j (2 : MvPolynomial (Fin (p + q)) ℝ) = 0 := by
-      rw [← map_ofNat C 2, pderiv_C]
     rw [Finset.sum_eq_single j]
-    · simp [pderiv_X, smul_eq_C_mul, h2, mul_comm]
+    · simp [pderiv_X, smul_eq_C_mul, mul_comm]
     · intro i _ hij; simp [pderiv_X, Ne.symm hij]
     · simp
   rw [hL] at hj

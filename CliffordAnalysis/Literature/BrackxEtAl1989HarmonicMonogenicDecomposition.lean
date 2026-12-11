@@ -7,8 +7,8 @@ module
 
 public import CliffordAnalysis.CK.UniqueInverses
 public import CliffordAnalysis.Polynomial.PolymonogenicFischer
-public import CliffordAnalysis.Polynomial.PseudoMonogenicFischer
 public import CliffordAnalysis.Harmonic.PolymonogenicRegularity
+public import CliffordAnalysis.Polynomial.ExplicitMonogenicDecomposition
 
 /-!
 # [BCRS89]: On the harmonic and monogenic decomposition of polynomials
@@ -42,8 +42,9 @@ Where the formal statement departs from the paper:
   `D(x m_{j−1}) = (2 − n − 2j) m_{j−1}` with `k = j − 1`, as `D(x m) = −(2k + n) m`;
 * the inner products are the library's: `⟨f, g⟩_k = ∑ α! f_α g_α` (`fischerInner`) and its
   `R_n`-valued form `∑ α! f̄_α g_α` (`cliffordFischerInner`); `⟨f, g⟩_k = f(∂)g` is stated as the
-  constant term of `f(∂)g`, for all real polynomials; the `R_n`-valued `f̄(∂)g` of (∗) is not
-  restated;
+  constant term of `f(∂)g`, for all real polynomials, and the `R_n`-valued `(f, g)_k = f̄(∂)g` of (∗)
+  likewise, `f̄(∂)g` defined on pure tensors by `(a ⊗ p)‾(∂)(b ⊗ q) = (āb) ⊗ p(∂)q`
+  (`cliffordFischerOperator`);
 * (4) regrouped harmonically for even `l = 2m` is stated for real polynomials;
 * in §4 the `βᵢ` are any nonzero reals, in any order, `R_{p,q}` being the Clifford algebra of
   `∑ βᵢxᵢ²` and `aᵢ = |βᵢ|` not used; `D̃` sums over all `n = p + q` indices, the paper printing `p`
@@ -54,7 +55,16 @@ Where the formal statement departs from the paper:
 * the components of an `(l)`-monogenic function, `f ∈ Cˡ(Ω)` with `Dˡf = 0` (p. 299), are stated
   `[(l + 1)/2]`-harmonic, the exponent the paper's reason `D² = −Δ` gives; it prints
   `Δ^{2[(l+1)/2]} f_A = 0`, which this implies and *Errata* states as printed;
-* not restated: the REDUCE procedures and their examples; and the basis and the relations of `R_n`
+* the Examples 1.1–5.1 state what a procedure prints as the decomposition it computes: the
+  printed terms lie in their spaces (homogeneous of the degree, harmonic, monogenic,
+  `(l)`-monogenic, `Δ̃`- or `D̃ˡ`-null) and sum to the input, which by the uniqueness theorems
+  above makes them the decomposition; each term is named by a variable equal to the printed
+  expression; `xᵢ` is `X (i − 1)`, `e₀` is `1`, `e₁, e₂` are `euclideanCliffordGenerator 0, 1`, the
+  input of `HPMD(f₃, …)` in Example 3.1 is read as `f₃ = (x₁³ + x₂³)e₀`, the input of Example 2.1,
+  and in Examples 4.1–4.2 `β = (−a₁, a₂)` with `aᵢ > 0`; the inverse of Example 5.1 is stated
+  as `Δg = f`, `g = |x|²g'` and homogeneous of degree `m + 2`, which `section5_laplacian` makes
+  unique; the execution times are not stated;
+* not restated: the REDUCE procedures (§6); and the basis and the relations of `R_n`
   (p. 299), which are the library's definitions.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
@@ -176,6 +186,13 @@ theorem proposition_orthogonal {n : ℕ} {g : CliffordPolynomial n} (hg : Polyno
 theorem position_adjoint {n : ℕ} (f g : CliffordPolynomial n) :
     cliffordFischerInner (polynomialPosition f) g = -cliffordFischerInner f (polynomialDirac g) :=
   cliffordFischerInner_polynomialPosition f g
+
+/-- **[BCRS89, §2, (∗)], p. 299**: the inner product `(f, g)_k = ∑ α! f̄_α g_α` "may also be written
+as `(f, g)_k = f̄(∂ₓ)g`", `f̄(∂ₓ)` obtained by substituting `∂_{xᵢ}` for `xᵢ` in `f̄`: stated as the
+constant term of `f̄(∂ₓ)g`, for all `R_n`-valued polynomials. -/
+theorem equation_star {n : ℕ} (f g : CliffordPolynomial n) :
+    cliffordConstantTerm n (cliffordFischerOperator n f g) = cliffordFischerInner f g :=
+  cliffordConstantTerm_cliffordFischerOperator f g
 
 /-- **[BCRS89, (3)], p. 299**: for `n ≥ 1`, every `f_k ∈ 𝒫_k` is
 `f_k = m_k + x m_{k−1} + x² m_{k−2} + ⋯ + x^k m_0` with `m_j ∈ 𝓜_j`. -/
@@ -414,6 +431,127 @@ theorem section5_c_degree {n : ℕ} {β : Fin n → ℝ} (hβ : ∀ i, β i ≠ 
     (hD : pseudoDirac β g = f) : g ∈ pseudoHomogeneous β (m + 1) :=
   mem_pseudoHomogeneous_of_pseudoDirac_eq hβ hn hf hg hD
 
+/-! ### The worked examples (§§1–5) -/
+
+/-- **[BCRS89, Example 1.1], p. 298**: `HHD(x₁³ + x₂³, 3, x, 2, r²) = ¼x₁³ + ¼x₂³ − ¾x₁²x₂ − ¾x₁x₂²
++ r²(¾x₁ + ¾x₂)`: the two terms are the decomposition (1) of `x₁³ + x₂³` in `ℝ²`, `h₃ ∈ ℋ₃`,
+`h₁ ∈ ℋ₁`. -/
+theorem example_1_1 (h₃ h₁ : MvPolynomial (Fin 2) ℝ)
+    (h₃_eq : h₃ = C (1 / 4) * X 0 ^ 3 + C (1 / 4) * X 1 ^ 3 - C (3 / 4) * X 0 ^ 2 * X 1 -
+      C (3 / 4) * X 0 * X 1 ^ 2)
+    (h₁_eq : h₁ = C (3 / 4) * X 0 + C (3 / 4) * X 1) :
+    X 0 ^ 3 + X 1 ^ 3 = h₃ + scalarRadiusSq 2 * h₁ ∧
+      h₃ ∈ scalarHarmonicSubmodule 2 3 ∧ h₁ ∈ scalarHarmonicSubmodule 2 1 :=
+  sum_cubes_harmonic_decomposition h₃ h₁ h₃_eq h₁_eq
+
+/-- **[BCRS89, Example 1.2], p. 298**: `HD(x₁ + x₂ + x₁³ + x₂³, x, 2, r²) =
+¼x₂³ − ¾x₂²x₁ − ¾x₂x₁² + x₂ + ¼x₁³ + x₁ + r²(¾x₂ + ¾x₁)`: the two terms are the decomposition
+(2), `m = 3`, harmonic of degrees at most `3` and `1`. -/
+theorem example_1_2 (h h' : MvPolynomial (Fin 2) ℝ)
+    (h_eq : h = C (1 / 4) * X 1 ^ 3 - C (3 / 4) * X 1 ^ 2 * X 0 - C (3 / 4) * X 1 * X 0 ^ 2 +
+      X 1 + C (1 / 4) * X 0 ^ 3 + X 0)
+    (h'_eq : h' = C (3 / 4) * X 1 + C (3 / 4) * X 0) :
+    X 0 + X 1 + X 0 ^ 3 + X 1 ^ 3 = h + scalarRadiusSq 2 * h' ∧
+      (ScalarHarmonic h ∧ h.totalDegree ≤ 3) ∧ (ScalarHarmonic h' ∧ h'.totalDegree ≤ 1) :=
+  sum_cubes_add_linear_harmonic_expansion h h' h_eq h'_eq
+
+/-- **[BCRS89, Example 2.1], p. 300**: `HMD((x₁³ + x₂³)e₀, 3, x, 2, x)`, the four terms printed are
+the decomposition (3), `m_j ∈ 𝓜_j`. -/
+theorem example_2_1 (m₀ m₁ m₂ m₃ : CliffordPolynomial 2)
+    (m₀_eq : m₀ = ((3 / 8 : ℝ) • euclideanCliffordGenerator 0 +
+      (3 / 8 : ℝ) • euclideanCliffordGenerator 1) ⊗ₜ 1)
+    (m₁_eq : m₁ = ((3 / 8 : ℝ) • (euclideanCliffordGenerator 0 * euclideanCliffordGenerator 1)) ⊗ₜ
+      (X 1 - X 0) - ((3 / 8 : ℝ) • 1) ⊗ₜ (X 0 + X 1))
+    (m₂_eq : m₂ = ((1 / 8 : ℝ) • euclideanCliffordGenerator 1) ⊗ₜ (X 0 ^ 2 - X 1 ^ 2) +
+      ((1 / 8 : ℝ) • euclideanCliffordGenerator 0) ⊗ₜ (X 1 ^ 2 - X 0 ^ 2) +
+      ((1 / 4 : ℝ) • (euclideanCliffordGenerator 0 + euclideanCliffordGenerator 1)) ⊗ₜ
+        (X 0 * X 1))
+    (m₃_eq : m₃ = ((1 / 8 : ℝ) • (euclideanCliffordGenerator 0 * euclideanCliffordGenerator 1 + 1))
+        ⊗ₜ (X 1 ^ 3) +
+      ((1 / 8 : ℝ) • (-(euclideanCliffordGenerator 0 * euclideanCliffordGenerator 1) + 1)) ⊗ₜ
+        (X 0 ^ 3) +
+      ((3 / 8 : ℝ) • (euclideanCliffordGenerator 0 * euclideanCliffordGenerator 1)) ⊗ₜ
+        (X 0 * X 1 ^ 2 - X 0 ^ 2 * X 1) -
+      ((3 / 8 : ℝ) • 1) ⊗ₜ (X 0 * X 1 ^ 2 + X 0 ^ 2 * X 1)) :
+    (1 : EuclideanCliffordAlgebra 2) ⊗ₜ (X 0 ^ 3 + X 1 ^ 3) =
+        polynomialPositionPower 3 m₀ + polynomialPositionPower 2 m₁ + polynomialPosition m₂ + m₃ ∧
+      m₀ ∈ homogeneousMonogenicSubmodule 2 0 ∧ m₁ ∈ homogeneousMonogenicSubmodule 2 1 ∧
+        m₂ ∈ homogeneousMonogenicSubmodule 2 2 ∧ m₃ ∈ homogeneousMonogenicSubmodule 2 3 :=
+  sum_cubes_monogenic_decomposition m₀ m₁ m₂ m₃ m₀_eq m₁_eq m₂_eq m₃_eq
+
+/-- **[BCRS89, Example 3.1], p. 300**, first line: `HPMD(x₁³ + x₂³, 3, x, 2, x², 2) =
+x²(−¾x₁ − ¾x₂) + (¼(x₁³ + x₂³) − ¾(x₁²x₂ + x₁x₂²))`: the decomposition (4), `l = 2`, the
+terms annihilated by `D²`. -/
+theorem example_3_1_l2 (v₁ v₃ : CliffordPolynomial 2)
+    (v₁_eq : v₁ = (1 : EuclideanCliffordAlgebra 2) ⊗ₜ ((-(3 / 4) : ℝ) • X 0 - (3 / 4 : ℝ) • X 1))
+    (v₃_eq : v₃ = (1 : EuclideanCliffordAlgebra 2) ⊗ₜ ((1 / 4 : ℝ) • (X 0 ^ 3 + X 1 ^ 3) -
+      (3 / 4 : ℝ) • (X 0 ^ 2 * X 1 + X 0 * X 1 ^ 2))) :
+    (1 : EuclideanCliffordAlgebra 2) ⊗ₜ (X 0 ^ 3 + X 1 ^ 3) = polynomialPositionPower 2 v₁ + v₃ ∧
+      (v₁ ∈ homogeneousCliffordSubmodule 2 1 ∧ polynomialDiracIterate 2 v₁ = 0) ∧
+        (v₃ ∈ homogeneousCliffordSubmodule 2 3 ∧ polynomialDiracIterate 2 v₃ = 0) :=
+  sum_cubes_biharmonic_decomposition v₁ v₃ v₁_eq v₃_eq
+
+/-- **[BCRS89, Example 3.1], p. 300**, second line, corrected: `HPMD(f₃, 3, x, 2, x³, 3)` for
+`f₃ = (x₁³ + x₂³)e₀` is `x³(⅜e₁ + ⅜e₂) + ((⅝e₀ − ⅜e₁e₂)x₂³ + (⅝e₀ + ⅜e₁e₂)x₁³ + (⅜e₁e₂ − ⅜e₀)x₁x₂²
+− (⅜e₁e₂ + ⅜e₀)x₁²x₂)`, the decomposition (4), `l = 3`; the paper prints `⅜e₀` for `⅝e₀` in the
+first two terms (`example_3_1_l3_printed`). -/
+theorem example_3_1_l3 (v₀ v₃ : CliffordPolynomial 2)
+    (v₀_eq : v₀ = ((3 / 8 : ℝ) • euclideanCliffordGenerator 0 +
+      (3 / 8 : ℝ) • euclideanCliffordGenerator 1) ⊗ₜ 1)
+    (v₃_eq : v₃ = ((5 / 8 : ℝ) • 1 -
+        (3 / 8 : ℝ) • (euclideanCliffordGenerator 0 * euclideanCliffordGenerator 1)) ⊗ₜ (X 1 ^ 3) +
+      ((5 / 8 : ℝ) • 1 +
+        (3 / 8 : ℝ) • (euclideanCliffordGenerator 0 * euclideanCliffordGenerator 1)) ⊗ₜ (X 0 ^ 3) +
+      ((3 / 8 : ℝ) • (euclideanCliffordGenerator 0 * euclideanCliffordGenerator 1) -
+        (3 / 8 : ℝ) • 1) ⊗ₜ (X 0 * X 1 ^ 2) -
+      ((3 / 8 : ℝ) • (euclideanCliffordGenerator 0 * euclideanCliffordGenerator 1) +
+        (3 / 8 : ℝ) • 1) ⊗ₜ (X 0 ^ 2 * X 1)) :
+    (1 : EuclideanCliffordAlgebra 2) ⊗ₜ (X 0 ^ 3 + X 1 ^ 3) = polynomialPositionPower 3 v₀ + v₃ ∧
+      (v₀ ∈ homogeneousCliffordSubmodule 2 0 ∧ polynomialDiracIterate 3 v₀ = 0) ∧
+        (v₃ ∈ homogeneousCliffordSubmodule 2 3 ∧ polynomialDiracIterate 3 v₃ = 0) :=
+  sum_cubes_trimonogenic_decomposition v₀ v₃ v₀_eq v₃_eq
+
+/-- **[BCRS89, Example 4.1], p. 301**: `HGHD(x₁³ + x₂³, 3, x, 1, 1, a, r̃²) =
+[r̃²(−¾a₂x₁ + ¾a₁x₂) + ¾a₂²x₂²x₁ + ¼a₂a₁x₂³ + ¼a₂a₁x₁³ + ¾a₁²x₂x₁²]/(a₁a₂)`: for `p = q = 1`,
+`β = (−a₁, a₂)`, the two terms are the pseudo-harmonic decomposition of §4. -/
+theorem example_4_1 {a₁ a₂ : ℝ} (ha₁ : 0 < a₁) (ha₂ : 0 < a₂)
+    (h₃ h₁ : MvPolynomial (Fin 2) ℝ)
+    (h₃_eq : h₃ = C (a₁ * a₂)⁻¹ * (C (3 / 4 * a₂ ^ 2) * X 1 ^ 2 * X 0 +
+      C (1 / 4 * a₂ * a₁) * X 1 ^ 3 + C (1 / 4 * a₂ * a₁) * X 0 ^ 3 +
+      C (3 / 4 * a₁ ^ 2) * X 1 * X 0 ^ 2))
+    (h₁_eq : h₁ = C (a₁ * a₂)⁻¹ * (C (-(3 / 4) * a₂) * X 0 + C (3 / 4 * a₁) * X 1)) :
+    X 0 ^ 3 + X 1 ^ 3 = h₃ + pseudoRadiusSq ![-a₁, a₂] * h₁ ∧
+      (h₃.IsHomogeneous 3 ∧ pseudoLaplacian ![-a₁, a₂] h₃ = 0) ∧
+        (h₁.IsHomogeneous 1 ∧ pseudoLaplacian ![-a₁, a₂] h₁ = 0) :=
+  sum_cubes_pseudoHarmonic_decomposition ha₁ ha₂ h₃ h₁ h₃_eq h₁_eq
+
+/-- **[BCRS89, Example 4.2], p. 301**: `HPGMD(x₁³ + x₂³, 3, x, 1, 1, a, x², 2) =
+(x²(−¾a₂x₁ + ¾a₁x₂) + (¾a₂²x₂²x₁ + ¼a₂a₁x₂³ + ¼a₂a₁x₁³ + ¾a₁²x₂x₁²))/(a₁a₂)`: in `R_{1,1}`, the
+decomposition of §4 (c), `l = 2`, the terms annihilated by `D̃²`. -/
+theorem example_4_2 {a₁ a₂ : ℝ} (ha₁ : 0 < a₁) (ha₂ : 0 < a₂)
+    (h₃ h₁ : MvPolynomial (Fin 2) ℝ)
+    (h₃_eq : h₃ = C (a₁ * a₂)⁻¹ * (C (3 / 4 * a₂ ^ 2) * X 1 ^ 2 * X 0 +
+      C (1 / 4 * a₂ * a₁) * X 1 ^ 3 + C (1 / 4 * a₂ * a₁) * X 0 ^ 3 +
+      C (3 / 4 * a₁ ^ 2) * X 1 * X 0 ^ 2))
+    (h₁_eq : h₁ = C (a₁ * a₂)⁻¹ * (C (-(3 / 4) * a₂) * X 0 + C (3 / 4 * a₁) * X 1)) :
+    (1 : CliffordAlgebra (pseudoQuadraticForm ![-a₁, a₂])) ⊗ₜ (X 0 ^ 3 + X 1 ^ 3) =
+        pseudoPosition ![-a₁, a₂] ^ 2 * (1 ⊗ₜ h₁) + 1 ⊗ₜ h₃ ∧
+      ((1 ⊗ₜ h₁ : PseudoCliffordPolynomial ![-a₁, a₂]) ∈ pseudoHomogeneous ![-a₁, a₂] 1 ∧
+        (pseudoDirac ![-a₁, a₂] ^ 2) (1 ⊗ₜ h₁) = 0) ∧
+      ((1 ⊗ₜ h₃ : PseudoCliffordPolynomial ![-a₁, a₂]) ∈ pseudoHomogeneous ![-a₁, a₂] 3 ∧
+        (pseudoDirac ![-a₁, a₂] ^ 2) (1 ⊗ₜ h₃) = 0) :=
+  sum_cubes_pseudoMonogenic_decomposition ha₁ ha₂ h₃ h₁ h₃_eq h₁_eq
+
+/-- **[BCRS89, Example 5.1], p. 302**: `IL(x₁³ + x₂³, x, 2) = 3/64 x₂⁵ − 1/64 x₂⁴x₁ + 1/32 x₂³x₁²
++ 1/32 x₂²x₁³ − 1/64 x₂x₁⁴ + 3/64 x₁⁵`: this `g` is homogeneous of degree `m + 2 = 5`, of the
+form `g = |x|²g'`, and `Δg = x₁³ + x₂³`, so it is the `g` of `section5_laplacian`. -/
+theorem example_5_1 (g : MvPolynomial (Fin 2) ℝ)
+    (g_eq : g = C (3 / 64) * X 1 ^ 5 - C (1 / 64) * X 1 ^ 4 * X 0 + C (1 / 32) * X 1 ^ 3 * X 0 ^ 2 +
+      C (1 / 32) * X 1 ^ 2 * X 0 ^ 3 - C (1 / 64) * X 1 * X 0 ^ 4 + C (3 / 64) * X 0 ^ 5) :
+    g.IsHomogeneous 5 ∧ (∃ g', g = scalarRadiusSq 2 * g') ∧
+      scalarLaplacian g = X 0 ^ 3 + X 1 ^ 3 :=
+  sum_cubes_laplacian_inverse g g_eq
+
 /-! ### Errata: the printed forms that fail -/
 
 /-- **[BCRS89, §4], p. 301**, as printed: the pseudo-Dirac operator `D̃ = ∑_{i=1}^{p} eᵢ⁻¹∂_{xᵢ}`
@@ -457,5 +595,21 @@ theorem equation_4_printed {n : ℕ} (hn : 0 < n) :
         (∀ j, v j ∈ homogeneousCliffordSubmodule n j ∧ polynomialDiracIterate l (v j) = 0) ∧
           f = ∑ j ∈ Finset.range (k + 1), polynomialPositionPower (l * j) (v (k - j)) :=
   not_forall_polymonogenic_decomposition_printed hn
+
+/-- **[BCRS89, Example 3.1], p. 300**, second line, as printed: the degree-`3` part
+`(⅜e₀ − ⅜e₁e₂)x₂³ + (⅜e₀ + ⅜e₁e₂)x₁³ + (⅜e₁e₂ − ⅜e₀)x₁x₂² − (⅜e₁e₂ + ⅜e₀)x₁²x₂` is not
+`(3)`-monogenic, `D³v₃ = ³⁄₂(e₁ + e₂) ≠ 0`, whatever `f₃` is; the decomposition has `⅝e₀` for the
+first two `⅜e₀` (`example_3_1_l3`). -/
+theorem example_3_1_l3_printed (v₃ : CliffordPolynomial 2)
+    (v₃_eq : v₃ = ((3 / 8 : ℝ) • 1 -
+        (3 / 8 : ℝ) • (euclideanCliffordGenerator 0 * euclideanCliffordGenerator 1)) ⊗ₜ (X 1 ^ 3) +
+      ((3 / 8 : ℝ) • 1 +
+        (3 / 8 : ℝ) • (euclideanCliffordGenerator 0 * euclideanCliffordGenerator 1)) ⊗ₜ (X 0 ^ 3) +
+      ((3 / 8 : ℝ) • (euclideanCliffordGenerator 0 * euclideanCliffordGenerator 1) -
+        (3 / 8 : ℝ) • 1) ⊗ₜ (X 0 * X 1 ^ 2) -
+      ((3 / 8 : ℝ) • (euclideanCliffordGenerator 0 * euclideanCliffordGenerator 1) +
+        (3 / 8 : ℝ) • 1) ⊗ₜ (X 0 ^ 2 * X 1)) :
+    polynomialDiracIterate 3 v₃ ≠ 0 :=
+  polynomialDiracIterate_three_ne_zero v₃ v₃_eq
 
 end CliffordAnalysis.BCRS89

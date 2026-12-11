@@ -1,12 +1,12 @@
 # Clifford Analysis in Lean
 
-A Lean and mathlib formalization of Euclidean Clifford analysis. It develops the Dirac
-factorization, Fischer decompositions, Cauchy–Kovalevskaya extension and Fueter polynomials,
-and the smooth theory on Euclidean space, the sphere, and the ball. It also covers axial
-functions, special polynomials, integral transforms, and Clifford-valued distributions.
+A Lean 4 and mathlib formalization of Euclidean Clifford analysis. Starting with the
+factorization `D² = −Δ` for the Dirac operator on `Cl_{0,n}`-valued functions, the library
+develops polynomial and smooth function theory, analysis on spheres and domains, integral
+transforms, and distributions.
 
-The project has two Lean libraries. [`ClassicalAnalysis`](ClassicalAnalysis.lean) develops
-the Clifford-free mathematics used by [`CliffordAnalysis`](CliffordAnalysis.lean).
+[`CliffordAnalysis`](CliffordAnalysis.lean) builds on [`ClassicalAnalysis`](ClassicalAnalysis.lean),
+which develops Clifford-free results in harmonic analysis, potential theory, and distribution theory.
 
 ## Build
 
@@ -21,26 +21,58 @@ artifacts before building.
 lake build
 ```
 
-CI checks that the library builds without warnings or `sorry` and uses only the standard
-Lean axioms `propext`, `Classical.choice` and `Quot.sound`. On Linux with `bubblewrap` and
-unprivileged user namespaces enabled, `lake comparator` checks the separately stated headline
-and literature results. See the [verification guide](docs/verification.md) for setup and scope.
-
 ## Main results
 
-- [Polynomials and Fischer decompositions](docs/results/polynomials-and-fischer.md)
-- [Cauchy–Kovalevskaya extension and Fueter polynomials](docs/results/ck-and-fueter.md)
-- [Smooth functions and the local theory](docs/results/smooth-and-local.md)
-- [Analysis on the sphere and the ball](docs/results/sphere-and-ball.md)
-- [Axial functions and distributions](docs/results/axial-and-distributions.md)
+- The [polynomial theory](docs/results/polynomials-and-fischer.md) includes Fischer and Almansi
+  decompositions, monogenic projections, dimension formulas, and the Spin action.
+- [Cauchy–Kovalevskaya extension](docs/results/ck-and-fueter.md) recovers monogenic polynomials from
+  boundary data and gives the symmetrized Fueter polynomials. The [smooth and local theory](docs/results/smooth-and-local.md)
+  develops the Cauchy kernel, inversion, and local monogenicity.
+- [Analysis on the sphere and the ball](docs/results/sphere-and-ball.md) includes spherical harmonics
+  and monogenics, the Funk–Hecke formula, Poisson integrals, and Hardy and Bergman spaces. In every
+  ambient dimension at least four, a smooth bounded domain with strictly convex closure has a
+  [non-scalar Szegő diagonal](docs/results/sphere-integrals-and-operators.md#the-szegő-diagonal-on-smooth-domains).
+- The [axial and distributional theory](docs/results/axial-and-distributions.md) includes the
+  Fueter–Sce–Qian map, fundamental solutions of the Dirac operator, and radial distributions and
+  signumdistributions in spherical coordinates.
+- The [Clifford–Fourier transform](CliffordAnalysis/Transform/CliffordFourierPairCalculus.lean) has
+  inversion formulas, and the [continuous wavelet transform](CliffordAnalysis/Transform/CliffordWaveletRotationParseval.lean)
+  has Parseval and reconstruction formulas for admissible wavelets. The wavelet theory includes
+  Clifford–Hermite, Bessel, Laguerre, Gegenbauer, and Jacobi families.
+- [Hermitean Clifford analysis](CliffordAnalysis/Hermitian/) on `ℝ^{2n}` covers the Witt basis,
+  the Hermitean Dirac operators and `h`-monogenic functions, Fischer decompositions and the Howe
+  dual pair, Cauchy, Martinelli–Bochner and Koppelman integral formulae, Hilbert transforms, the
+  Cauchy–Kovalevskaya extension, generalized Taylor series, and Hermitean Clifford–Hermite
+  polynomials and wavelets.
+- In [several complex variables](ClassicalAnalysis/SeveralComplex/), the `∂̄`-problem for smooth
+  `(0, q)`-forms is solved on polydiscs and on `ℂⁿ`, with Hartogs' extension theorem.
+- Every open set of `ℝ^{n+1}` is a [domain of monogenicity](CliffordAnalysis/Literature/DelangheEtAl1985DomainsMonogenicity.lean).
+- The library also covers [quaternionic function theory](CliffordAnalysis/Literature/Brackx1976KMonogenic.lean),
+  [biregular functions](CliffordAnalysis/FunctionTheory/CK/CKBiregular.lean),
+  [discrete Clifford analysis](CliffordAnalysis/Discrete/), and
+  [Fischer decompositions for spinors](CliffordAnalysis/Polynomial/SpinorFischer.lean).
 
-The [results overview](docs/results/README.md) links to theorem statements and module inventories.
+The [results catalogue](docs/results/README.md) links to theorem statements and module inventories.
+
+## Verification
+
+CI checks that `ClassicalAnalysis` and `CliffordAnalysis` build without warnings or `sorry` and
+that their theorems use only `propext`, `Classical.choice` and `Quot.sound`.
+
+The [literature formalizations](CliffordAnalysis/Literature/) state numbered results in the
+notation and setting of their sources. The comparator checks the proofs against separately stated
+challenges, where `sorry` serves as a placeholder.
+
+For 0.5.0, batched runs accepted all 9,923 configured theorems, with kernel replay: the 106
+headline theorems and the 9,817 statements of the literature formalizations.
+
+See the [verification guide](docs/verification.md) for comparator setup, the scope of the source
+review, and AI-assisted development.
 
 ## Documentation
 
 - [Mathematical conventions and polynomial model](docs/conventions.md)
 - [Source layout and design principles](docs/source-layout.md)
-- [Verification, citation caveats, and AI-assisted development](docs/verification.md)
 - [Mathematical references](docs/literature.md) and [statement-level source references](docs/references.md)
 - [Errors found in the sources](docs/errata.md)
 

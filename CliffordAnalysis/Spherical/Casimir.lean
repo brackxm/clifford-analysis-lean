@@ -268,9 +268,6 @@ theorem sum_sum_Ioi_one : ∑ i : Fin n, ∑ _j ∈ Finset.Ioi i, (1 : ℝ) = n 
   rw [← Finset.sum_congr rfl fun i _ => hIoi i]
   linarith
 
-@[deprecated CliffordAnalysis.planeVar_bivector_sq (since := "2026-12-02")]
-alias euclideanCliffordGenerator_mul_sq := CliffordAnalysis.planeVar_bivector_sq
-
 /-- **`C_B(L) = Δ_S + Γ − n(n − 1)/8`** [DSS92, II.1.11.3, Theorem 1 (ii), p. 211], with
 `n = m + 1`: `dL(½ eᵢ eⱼ)² = L_{ij}² − eᵢ eⱼ L_{ij} − ¼`. -/
 theorem polynomialCasimirL_eq (f : CliffordPolynomial n) :

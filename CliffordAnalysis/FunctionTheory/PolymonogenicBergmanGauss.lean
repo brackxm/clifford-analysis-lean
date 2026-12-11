@@ -1487,4 +1487,40 @@ theorem exists_polyGaussKernel_printed (hn : 2 ≤ n) (p : ℕ) :
       integrable_polyGaussKernel (by omega) p hρ.le w⟩,
     fun _ hf hD hint _ hρ w => eq_diracEigenGaussInner_polyGaussKernel (by omega) hf hD hint hρ.le w⟩
 
+/-- **The reproducing kernel of the monogenic functions in `L₂(ℝ^m, e^{−r²/2})`** [BSVA, after
+Theorem 3.2, p. 16], `p = 1`, `m ≥ 3`: `K₁(ρω′, rω) = (1/A_{m−1}) ∑_k (rρ)^k/(2^{k+m/2−1}
+Γ(k + m/2)) (C_k^{m/2}(t) + ω ω′ C_{k−1}^{m/2}(t))`. -/
+theorem exists_monogenicGaussKernel_printed (hn : 2 ≤ n) :
+    ∃ K : ℝ → unitSphere (n + 1) → EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+      (∀ ρ : ℝ, 0 < ρ → ∀ r : ℝ, 0 < r → ∀ w ω : unitSphere (n + 1),
+        HasSum (fun k : ℕ => 𝔈 (((sphereMeasure (n + 1)).real Set.univ)⁻¹ • ((r * ρ) ^ k •
+          (((2 : ℝ) ^ ((k : ℝ) + ((n + 1 : ℕ) : ℝ) / 2 - 1) *
+            Real.Gamma ((k : ℝ) + ((n + 1 : ℕ) : ℝ) / 2))⁻¹ • gegenbauerHalfFactor n k ω w))))
+          (𝔈 (K ρ w (r • 𝔢 ω)))) ∧
+      (∀ ρ : ℝ, 0 < ρ → ∀ w : unitSphere (n + 1),
+        ContDiff ℝ 1 (fun y => 𝔈 (K ρ w y)) ∧ (∀ y, smoothDirac (K ρ w) y = 0) ∧
+          Integrable (fun y => Real.exp (-(euclideanNormSq y / 2)) *
+            ‖CliffordSelf.ofCl (K ρ w y)‖ ^ 2)) ∧
+      ∀ f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1),
+        ContDiff ℝ 1 (fun y => 𝔈 (f y)) → (∀ y, smoothDirac f y = 0) →
+        Integrable (fun y => Real.exp (-(euclideanNormSq y / 2)) *
+          ‖CliffordSelf.ofCl (f y)‖ ^ 2) →
+        ∀ ρ : ℝ, 0 < ρ → ∀ w : unitSphere (n + 1),
+          f (ρ • 𝔢 w) = diracEigenGaussInner (K ρ w) f := by
+  obtain ⟨K, h1, h2, h3⟩ := exists_polyGaussKernel_printed hn 1
+  have hev : (Finset.range 1).filter Even = {0} := by decide
+  have hod : (Finset.range 1).filter Odd = ∅ := by decide
+  refine ⟨K, fun ρ hρ r hr w ω => ?_, fun ρ hρ w => ?_, fun f hf hD hint ρ hρ w => ?_⟩
+  · convert h1 ρ hρ r hr w ω using 1
+    funext k
+    rw [hev, hod, Finset.sum_singleton, Finset.sum_empty, add_zero,
+      cliffordHermiteRadial_index_zero, cliffordHermiteRadial_index_zero, cliffordConj_one, one_mul,
+      mul_one]
+    congr 4
+    push_cast
+    ring_nf
+  · obtain ⟨a, b, c⟩ := h2 ρ hρ w
+    exact ⟨by exact_mod_cast a, fun y => by simpa using b y, c⟩
+  · exact h3 f (by exact_mod_cast hf) (fun y => by simpa using hD y) hint ρ hρ w
+
 end CliffordAnalysis

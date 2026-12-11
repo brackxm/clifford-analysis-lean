@@ -24,6 +24,9 @@ as they stand (`plan.md` §4, M2).
   harmonic `u`, `|u| ≤ M` on the frontier bounds `|u|` on the closure
   (`abs_le_of_forall_frontier_abs_le`), and two harmonic functions equal on the frontier are equal
   on the closure (`eqOn_closure_of_eqOn_frontier`).
+* **With boundary limits** (`le_zero_of_tendsto_frontier`, `eq_zero_of_tendsto_frontier`): on an
+  open `Ω`, bounded or not, `u → 0` at the frontier from inside and at infinity within `Ω` replaces
+  continuity on the closure.
 
 See the reference key in `references.md`.
 -/
@@ -181,5 +184,100 @@ theorem eqOn_closure_of_eqOn_frontier [Nontrivial E] {Ω : Set E} (hΩ : IsOpen 
     (fun y hy => HarmonicAt.sub (hu' y hy) (hv' y hy)) (M := 0)
     (fun y hy => by simp [h hy]) hx
   simpa [sub_eq_zero] using hw
+
+/-- **The weak maximum principle with boundary limits**: a `C²` function with `Δu ≥ 0` on an open
+`Ω`, tending to `0` at every frontier point from inside `Ω` and at infinity within `Ω`, is `≤ 0`
+on `Ω`.  The set `K = {u ≥ δ/2}` of a point with `u = δ > 0` is compact (closed by the frontier
+limits, bounded by the limit at infinity), and a maximum of `u + ε‖x‖²` on `K` would be an
+interior local maximum, where the Laplacian is both `≤ 0` and `≥ 2ε dim E`. -/
+theorem le_zero_of_tendsto_frontier [Nontrivial E] {Ω : Set E} (hΩ : IsOpen Ω) {u : E → ℝ}
+    (h2 : ∀ x ∈ Ω, ContDiffAt ℝ 2 u x) (hΔ : ∀ x ∈ Ω, 0 ≤ Δ u x)
+    (hfr : ∀ ξ ∈ frontier Ω, Tendsto u (𝓝[Ω] ξ) (𝓝 0))
+    (hinf : Tendsto u (cocompact E ⊓ 𝓟 Ω) (𝓝 0)) {x₁ : E} (hx₁ : x₁ ∈ Ω) : u x₁ ≤ 0 := by
+  by_contra hpos
+  push Not at hpos
+  set δ := u x₁
+  set K : Set E := {x | x ∈ Ω ∧ δ / 2 ≤ u x}
+  have hlt : ∀ᶠ x in cocompact E ⊓ 𝓟 Ω, u x < δ / 2 :=
+    hinf.eventually (Iio_mem_nhds (by linarith))
+  obtain ⟨C, hCc, hC⟩ : ∃ C, IsCompact C ∧ ∀ x ∈ Ω, x ∉ C → u x < δ / 2 := by
+    rw [Filter.eventually_inf_principal, Filter.Eventually, Filter.mem_cocompact] at hlt
+    obtain ⟨C, hCc, hC⟩ := hlt
+    exact ⟨C, hCc, fun x hx hxC => hC hxC hx⟩
+  have hKC : K ⊆ C := fun x (hx : x ∈ Ω ∧ δ / 2 ≤ u x) => by
+    by_contra hxC; exact absurd hx.2 (not_le.2 (hC x hx.1 hxC))
+  have hcont : ∀ x ∈ Ω, ContinuousAt u x := fun x hx => (h2 x hx).continuousAt
+  have hKcl : IsClosed K := by
+    refine isClosed_of_closure_subset fun y hy => ?_
+    by_cases hyΩ : y ∈ Ω
+    · refine ⟨hyΩ, ?_⟩
+      have hK' : K ⊆ {x | δ / 2 ≤ u x} := fun x hx => hx.2
+      have hy' : y ∈ closure {x | δ / 2 ≤ u x} := closure_mono hK' hy
+      by_contra hneg
+      push Not at hneg
+      have hnb : ∀ᶠ x in 𝓝 y, u x < δ / 2 := (hcont y hyΩ).eventually (Iio_mem_nhds hneg)
+      obtain ⟨x, hx1, hx2⟩ := mem_closure_iff_nhds.1 hy' _ hnb
+      exact absurd (show δ / 2 ≤ u x from hx2) (not_le.2 hx1)
+    · have hyfr : y ∈ frontier Ω := by
+        rw [frontier, hΩ.interior_eq]
+        exact ⟨closure_mono (show K ⊆ Ω from fun x hx => hx.1) hy, hyΩ⟩
+      have hev : ∀ᶠ x in 𝓝[Ω] y, u x < δ / 2 := (hfr y hyfr).eventually (Iio_mem_nhds (by linarith))
+      rw [eventually_nhdsWithin_iff] at hev
+      obtain ⟨x, hx1, hx2⟩ := mem_closure_iff_nhds.1 hy _ hev
+      exact absurd hx2.2 (not_le.2 (hx1 hx2.1))
+  have hK : IsCompact K := hCc.of_isClosed_subset hKcl hKC
+  obtain ⟨R, hR⟩ := hCc.isBounded.exists_norm_le
+  have hR0 : 0 ≤ R := (norm_nonneg _).trans (hR x₁ (hKC ⟨hx₁, by simp only [δ]; linarith⟩))
+  set ε : ℝ := δ / (4 * (R + 1) ^ 2) with hε
+  have hεpos : 0 < ε := by positivity
+  have hεR : ε * (R + 1) ^ 2 = δ / 4 := by rw [hε]; field_simp
+  set v : E → ℝ := fun x => u x + ε * ‖x‖ ^ 2
+  have hvc : ContinuousOn v K := fun x hx =>
+    ((hcont x hx.1).add (by fun_prop : ContinuousAt (fun x : E => ε * ‖x‖ ^ 2) x)).continuousWithinAt
+  have hx₁K : x₁ ∈ K := ⟨hx₁, by simp only [δ]; linarith⟩
+  obtain ⟨p, hpK, hpmax⟩ := hK.exists_isMaxOn ⟨x₁, hx₁K⟩ hvc
+  have hvp : δ ≤ v p := le_trans (by simp only [v, δ]; nlinarith [sq_nonneg ‖x₁‖]) (hpmax hx₁K)
+  have hpR : ‖p‖ ≤ R := hR p (hKC hpK)
+  have hloc : IsLocalMax v p := by
+    have hball : Metric.ball p 1 ∩ Ω ∈ 𝓝 p :=
+      Filter.inter_mem (Metric.ball_mem_nhds p one_pos) (hΩ.mem_nhds hpK.1)
+    refine Filter.mem_of_superset hball fun x hx => ?_
+    by_cases hxK : x ∈ K
+    · exact hpmax hxK
+    · have hux : u x < δ / 2 := by
+        by_contra h; exact hxK ⟨hx.2, not_lt.1 h⟩
+      have hxn : ‖x‖ ≤ R + 1 := by
+        have := norm_le_norm_add_norm_sub' x p
+        have h1 : ‖x - p‖ < 1 := by rw [← dist_eq_norm]; exact hx.1
+        linarith
+      have hsq : ‖x‖ ^ 2 ≤ (R + 1) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) hxn 2
+      show v x ≤ v p
+      simp only [v]
+      nlinarith
+  have hq : ContDiffAt ℝ 2 (fun x : E => ε * ‖x‖ ^ 2) p :=
+    ((contDiff_norm_sq ℝ).const_smul ε).contDiffAt
+  have hvΔ : Δ v p = Δ u p + ε * (2 * Module.finrank ℝ E) := by
+    have := (h2 p hpK.1).laplacian_add hq
+    rw [show v = u + fun x : E => ε * ‖x‖ ^ 2 from rfl, this]
+    congr 1
+    rw [show (fun x : E => ε * ‖x‖ ^ 2) = ε • fun x : E => ‖x‖ ^ 2 from rfl,
+      laplacian_smul ε (contDiff_norm_sq ℝ).contDiffAt, laplacian_norm_sq]
+    simp
+  have hneg := laplacian_nonpos_of_isLocalMax hloc ((h2 p hpK.1).add hq)
+  have hdim : (0 : ℝ) < Module.finrank ℝ E := by exact_mod_cast Module.finrank_pos
+  nlinarith [hΔ p hpK.1]
+
+/-- **Uniqueness with boundary limits**: a function harmonic on an open `Ω`, tending to `0` at every
+frontier point from inside `Ω` and at infinity within `Ω`, vanishes on `Ω`. -/
+theorem eq_zero_of_tendsto_frontier [Nontrivial E] {Ω : Set E} (hΩ : IsOpen Ω) {u : E → ℝ}
+    (hu : HarmonicOnNhd u Ω) (hfr : ∀ ξ ∈ frontier Ω, Tendsto u (𝓝[Ω] ξ) (𝓝 0))
+    (hinf : Tendsto u (cocompact E ⊓ 𝓟 Ω) (𝓝 0)) {x : E} (hx : x ∈ Ω) : u x = 0 := by
+  have hΔ : ∀ y ∈ Ω, Δ u y = 0 := fun y hy => (hu y hy).2.self_of_nhds
+  refine le_antisymm (le_zero_of_tendsto_frontier hΩ (fun y hy => (hu y hy).1)
+    (fun y hy => (hΔ y hy).symm.le) hfr hinf hx) ?_
+  have := le_zero_of_tendsto_frontier hΩ (u := fun y => -u y) (fun y hy => (hu y hy).1.neg)
+    (fun y hy => by rw [show (fun y => -u y) = -u from rfl, laplacian_neg]; simp [hΔ y hy])
+    (fun ξ hξ => by simpa using (hfr ξ hξ).neg) (by simpa using hinf.neg) hx
+  simpa using this
 
 end ClassicalAnalysis

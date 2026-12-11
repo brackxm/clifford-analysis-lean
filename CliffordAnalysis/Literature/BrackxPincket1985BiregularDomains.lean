@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.FunctionTheory.CK.CKPlurisubconstantDomains
+public import CliffordAnalysis.FunctionTheory.CK.CKBiregularProductDomains
 
 /-!
 # [BPdom]: Domains of biregularity in Clifford analysis
@@ -30,9 +30,10 @@ hypercomplex variables, Proposition 2.6 (ii) and Theorem 2.14
 `PSC⁺(Ω)`, Theorems 3.7, 3.10 and 3.14 (`FunctionTheory/CK/CKBiregularDomains.lean`);
 Proposition 3.8, plurisubconstant domains (Definition 3.11) and Theorems 3.12, 3.13 and 3.15
 (`FunctionTheory/CK/CKPlurisubconstantDomains.lean`,
-`ClassicalAnalysis/PotentialTheory/ConvexSubconstant.lean`); and all of §4 but Examples 4.5:
+`ClassicalAnalysis/PotentialTheory/ConvexSubconstant.lean`); and all of §4 but Examples 4.5 (ii):
 biregular existence domains, Remark 4.2 with the coincidence of the weak and the strong notions,
-the family `₂B(Ω)` and Theorem 4.4.
+the family `₂B(Ω)`, Theorem 4.4 and Examples 4.5 (i), the product of a left and a right monogenic
+existence domain ([DBP], `FunctionTheory/CK/CKBiregularProductDomains.lean`).
 
 Where the formal statement departs from the paper:
 
@@ -54,8 +55,13 @@ Where the formal statement departs from the paper:
 * Definition 3.9: the subdomains `S_α` of the slices `U_{y_α}` or `V_{x_α}` are open connected
   `S_α ⊆ ℝ^{n+1}` placed in `ℝ^{n+1} × ℝ^{n+1}` by `x ↦ (x, y_α)` or `y ↦ (x_α, y)`
   (`ckSliceEmbed`), `T_α` the image of `∂S_α`;
-* Theorem 4.4: the paper refers its proof to [DBP, Theorems 4.5–4.7]; it is proved here by the
-  construction of Cartan and Thullen, described in `FunctionTheory/CK/CKBiregularDomains.lean`;
+* Theorem 4.4: the paper refers its proof to [DBP, Theorems 4.5–4.7] (printed there as
+  Theorem 4.4, Proposition 4.5 and Theorem 4.6); it is proved here by the construction of Cartan
+  and Thullen, described in `FunctionTheory/CK/CKBiregularDomains.lean`;
+* Examples 4.5 (i): `m = k = n`; a left (right) monogenic existence domain is one for some left
+  (right) monogenic function, [DBP, Definition 4.1 (ii), (iii)] (for `f D` on the right); the
+  paper names no biregular function for the product, and the one here is `g(x) + h(y)`, `g`, `h`
+  the functions of the factors; `Ω₁`, `Ω₂` open;
 * Lemma 2.1, Remark 2.2: `(l)_r` is a multiset `α` of `{1, …, m}` of size `r` (`Sym (Fin n) r`),
   `ν₁! ⋯ ν_m! = symFactorial α`, the distinguishable permutations the words with multiset `α`;
   the sum over `(l)_r` in Remark 2.2 runs over all such multisets;
@@ -92,8 +98,8 @@ Where the formal statement departs from the paper:
   of `∂Ω` having arbitrarily small open neighbourhoods `V` with `V ∩ Ω` connected
   (`ClassicalAnalysis.IsLocallyConnectedAtFrontier`): as printed the hypothesis is vacuous, every
   open subset of `ℝ^{2n+2}` being locally connected; a departure, not an erratum;
-* not stated: Examples 4.5 ((i) needs the monogenic existence domains of [DBP]; (ii) the
-  holomorphic existence domains of `ℂ²`, the pseudoconvex case being the Levi problem).
+* not stated: Examples 4.5 (ii), which needs the holomorphic existence domains of `ℂ²`, the
+  pseudoconvex case being the Levi problem.
 
 Each declaration's docstring gives the page. This file is [BPdom]'s reference key:
 `references.md` points here and records how the paper was read.
@@ -512,5 +518,14 @@ theorem theorem_4_4 {n : ℕ} (hn : 1 ≤ n)
     (hΩc : IsConnected Ω) (h : IsCKSquareBiregularConvex Ω) :
     ∃ f, IsCKBiregular Ω f ∧ IsCKBiregularExistenceDomain Ω f :=
   exists_isCKBiregularExistenceDomain hn hΩo hΩc h
+
+/-- **[BPdom, Examples 4.5 (i)], p. 14**: the cartesian product of a left-monogenic and a
+right-monogenic existence domain in `ℝ^{m+1}` and `ℝ^{k+1}` respectively becomes a biregular
+existence domain in `ℝ^{m+k+2}`. -/
+theorem examples_4_5_i {n : ℕ} {Ω₁ Ω₂ : Set (EuclideanPoint (n + 1))} (hΩ₁ : IsOpen Ω₁)
+    (hΩ₂ : IsOpen Ω₂) (h₁ : ∃ g, IsCKMonogenicOn Ω₁ g ∧ IsCKMonogenicExistenceDomain Ω₁ g)
+    (h₂ : ∃ h, IsCKRightMonogenicOn Ω₂ h ∧ IsCKRightMonogenicExistenceDomain Ω₂ h) :
+    ∃ F, IsCKBiregular (Ω₁ ×ˢ Ω₂) F ∧ IsCKBiregularExistenceDomain (Ω₁ ×ˢ Ω₂) F :=
+  exists_isCKBiregularExistenceDomain_prod hΩ₁ hΩ₂ h₁ h₂
 
 end CliffordAnalysis.BPdom

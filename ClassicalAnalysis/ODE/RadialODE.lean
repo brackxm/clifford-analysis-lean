@@ -640,56 +640,109 @@ theorem exists_radial_singular_local (hN : 1 ≤ N) (μ : ℝ) :
           linarith [mul_nonneg hrN.le hv0]
       _ = |Cj| * 4 * (r * Real.log ρ - Real.log r * r) := by ring
 
+/-- `V u(r)` depends only on `u` on `[a, r]`. -/
+private theorem radialVolterra_congr {r : ℝ} (hr : a ≤ r) {u w : ℝ → ℝ} (h : EqOn u w (Icc a r)) :
+    radialVolterra N a u r = radialVolterra N a w r := by
+  unfold radialVolterra
+  refine integral_congr fun s hs => ?_
+  rw [uIcc_of_le hr] at hs
+  unfold radialPrimitive
+  congr 1
+  refine integral_congr fun τ hτ => ?_
+  rw [uIcc_of_le hs.1] at hτ
+  simp only [h ⟨hτ.1, hτ.2.trans hs.2⟩]
+
+/-- **Solutions of the integral equation on `[a, ∞)`**: the solutions on the intervals `[a, a + m]`
+agree on their common part (`eqOn_zero_of_eq_neg_radialVolterra`), so they glue. -/
+theorem exists_radialVolterra_fixed_Ici (ha : 0 ≤ a) (μ : ℝ) {y₀ : ℝ → ℝ}
+    (hy₀ : ContinuousOn y₀ (Ici a)) :
+    ∃ y : ℝ → ℝ, ContinuousOn y (Ici a) ∧
+      ∀ r ∈ Ici a, y r = y₀ r - μ ^ 2 * radialVolterra N a y r := by
+  have hle : ∀ m : ℕ, a ≤ a + m := fun m => by linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
+  choose Y hYc hYfix using fun m : ℕ =>
+    exists_radialVolterra_fixed (N := N) ha (hle m) μ (hy₀.mono Icc_subset_Ici_self)
+  -- consistency
+  have hcons : ∀ m m' : ℕ, m ≤ m' → ∀ r ∈ Icc a (a + m), Y m r = Y m' r := by
+    intro m m' hmm' r hr
+    have hsub : Icc a (a + m) ⊆ Icc a (a + m') :=
+      Icc_subset_Icc le_rfl (by linarith [(Nat.cast_le (α := ℝ)).2 hmm'])
+    have hc' := (hYc m').mono hsub
+    have hz := eqOn_zero_of_eq_neg_radialVolterra (N := N) ha μ ((hYc m).sub hc') fun s hs => by
+      show Y m s - Y m' s = -(μ ^ 2 * radialVolterra N a (fun τ => Y m τ - Y m' τ) s)
+      rw [radialVolterra_sub ha hs (hYc m) hc', hYfix m s hs, hYfix m' s (hsub hs)]
+      ring
+    exact sub_eq_zero.1 (hz r hr)
+  set y : ℝ → ℝ := fun r => Y ⌈r - a⌉₊ r with hy
+  have hyY : ∀ m : ℕ, EqOn y (Y m) (Icc a (a + m)) := fun m r hr => by
+    have h1 : ⌈r - a⌉₊ ≤ m := Nat.ceil_le.2 (by linarith [hr.2])
+    have h2 : r ∈ Icc a (a + ⌈r - a⌉₊) := ⟨hr.1, by linarith [Nat.le_ceil (r - a)]⟩
+    exact hcons _ _ h1 r h2
+  refine ⟨y, fun r hr => ?_, fun r hr => ?_⟩
+  · set m := ⌈r - a⌉₊ + 1
+    have hrm : r < a + m := by
+      have := Nat.le_ceil (r - a)
+      simp only [m, Nat.cast_add, Nat.cast_one]; linarith
+    have hc : ContinuousWithinAt y (Icc a (a + m)) r :=
+      ((hYc m).congr (hyY m)) r ⟨hr, hrm.le⟩
+    have hmem : Icc a (a + m) ∈ 𝓝[Ici a] r := by
+      have : Iio (a + m) ∈ 𝓝 r := Iio_mem_nhds hrm
+      filter_upwards [inter_mem_nhdsWithin (Ici a) this] with s hs using ⟨hs.1, hs.2.le⟩
+    exact hc.mono_of_mem_nhdsWithin hmem
+  · set m := ⌈r - a⌉₊
+    have hrm : r ∈ Icc a (a + m) := ⟨hr, by linarith [Nat.le_ceil (r - a)]⟩
+    rw [hyY m hrm, hYfix m r hrm,
+      radialVolterra_congr (N := N) hr fun s hs => (hyY m ⟨hs.1, hs.2.trans hrm.2⟩).symm]
+
 variable (N) in
-/-- **The singular solution of the radial Helmholtz equation** on `(0, R)`, `N ≥ 1`:
+/-- **The singular solution of the radial Helmholtz equation** on `(0, ∞)`, `N ≥ 1`:
 `g'' + (N/r) g' + μ² g = 0` with `r^N g'(r) → −1` and `r^N g(r) → 0` at the origin.  Near the
 origin it is the solution of `exists_radial_singular_local`; beyond, the solution of the integral
-equation with its data at `ρ/4`, the two agreeing on `[ρ/4, 3ρ/4]`. -/
-theorem exists_radial_singular (hN : 1 ≤ N) (μ R : ℝ) :
+equation on `[ρ/4, ∞)` with its data at `ρ/4` (`exists_radialVolterra_fixed_Ici`), the two agreeing
+on `[ρ/4, 3ρ/4]`. -/
+theorem exists_radial_singular_global (hN : 1 ≤ N) (μ : ℝ) :
     ∃ g g' : ℝ → ℝ,
-      (∀ r ∈ Ioo 0 R, HasDerivAt g (g' r) r ∧ HasDerivAt g' (-(N / r) * g' r - μ ^ 2 * g r) r) ∧
+      (∀ r ∈ Ioi 0, HasDerivAt g (g' r) r ∧ HasDerivAt g' (-(N / r) * g' r - μ ^ 2 * g r) r) ∧
       Tendsto (fun r => r ^ N * g' r) (𝓝[>] 0) (𝓝 (-1)) ∧
       Tendsto (fun r => r ^ N * g r) (𝓝[>] 0) (𝓝 0) := by
   obtain ⟨ρ, hρ, g₀, g₀', hd₀, hlim', hlim⟩ := exists_radial_singular_local N hN μ
   set a := ρ / 4 with ha
   set b := ρ / 2 with hb
   set b' := 3 * ρ / 4 with hb'
-  set R' := max R ρ with hR'
   have ha0 : 0 < a := by positivity
   have hab : a < b := by rw [ha, hb]; linarith
   have hbb' : b < b' := by rw [hb, hb']; linarith
   have hb'ρ : b' < ρ := by rw [hb']; linarith
-  have hρR' : ρ ≤ R' := le_max_right _ _
-  have haR' : a ≤ R' := by linarith
   set c := a ^ N * g₀' a with hc
   set y₀ : ℝ → ℝ := fun r => g₀ a + c * ∫ s in a..r, (s ^ N)⁻¹ with hy₀
   have hinvc : ContinuousOn (fun s : ℝ => (s ^ N)⁻¹) (Ioi 0) := fun s hs =>
     ((continuous_pow N).continuousAt.inv₀ (pow_pos (show (0 : ℝ) < s from hs) N).ne').continuousWithinAt
-  have hy₀c : ContinuousOn y₀ (Icc a R') := by
-    refine continuousOn_const.add (continuousOn_const.mul ?_)
-    have hi : IntegrableOn (fun s : ℝ => (s ^ N)⁻¹) (uIcc a R') volume := by
-      rw [uIcc_of_le haR']
-      exact (hinvc.mono fun s (hs : s ∈ Icc a R') => ha0.trans_le hs.1).integrableOn_Icc
-    have := intervalIntegral.continuousOn_primitive_interval (μ := volume) hi
-    rwa [uIcc_of_le haR'] at this
-  obtain ⟨Y, hYc, hYfix⟩ := exists_radialVolterra_fixed (N := N) ha0.le haR' μ hy₀c
+  have hW : ∀ r, 0 < r → HasDerivAt (fun r => ∫ s in a..r, (s ^ N)⁻¹) (r ^ N)⁻¹ r := fun r hr0 =>
+    integral_hasDerivAt_right ((hinvc.mono fun s hs => by
+        rw [mem_uIcc] at hs
+        rcases hs with hs | hs
+        · exact ha0.trans_le hs.1
+        · exact hr0.trans_le hs.1).intervalIntegrable)
+      ((hinvc.mono fun s (hs : s ∈ Ioi 0) => hs).stronglyMeasurableAtFilter isOpen_Ioi r hr0)
+      (hinvc.continuousAt (Ioi_mem_nhds hr0))
+  have hy₀c : ContinuousOn y₀ (Ici a) := fun r hr =>
+    (continuousAt_const.add (continuousAt_const.mul
+      (hW r (ha0.trans_le hr)).continuousAt)).continuousWithinAt
+  obtain ⟨Y, hYc, hYfix⟩ := exists_radialVolterra_fixed_Ici (N := N) ha0.le μ hy₀c
   set Y' : ℝ → ℝ := fun r => c * (r ^ N)⁻¹ - μ ^ 2 * radialPrimitive N a Y r with hY'
-  have hYd : ∀ r ∈ Ioo a R', HasDerivAt Y (Y' r) r ∧
+  have hYd : ∀ r ∈ Ioi a, HasDerivAt Y (Y' r) r ∧
       HasDerivAt Y' (-(N / r) * Y' r - μ ^ 2 * Y r) r := by
     intro r hr
-    have hr0 : 0 < r := ha0.trans hr.1
-    have hW : HasDerivAt (fun r => ∫ s in a..r, (s ^ N)⁻¹) (r ^ N)⁻¹ r :=
-      integral_hasDerivAt_right ((hinvc.mono
-        fun s (hs : s ∈ Icc a r) => ha0.trans_le hs.1).intervalIntegrable_of_Icc
-        hr.1.le) ((hinvc.mono fun s (hs : s ∈ Ioi a) => ha0.trans hs).stronglyMeasurableAtFilter
-          isOpen_Ioi r hr.1) (hinvc.continuousAt (Ioi_mem_nhds hr0))
+    have hr0 : 0 < r := ha0.trans hr
+    have hr' : r ∈ Ioo a (r + 1) := ⟨hr, by linarith⟩
+    have hYc' : ContinuousOn Y (Icc a (r + 1)) := hYc.mono Icc_subset_Ici_self
     refine ⟨?_, ?_⟩
-    · exact hasDerivAt_of_radialVolterra_fixed (N := N) ha0.le hYc hYfix hr
-        ((hasDerivAt_const r (g₀ a)).add (hW.const_mul c) |>.congr_deriv (by simp))
+    · exact hasDerivAt_of_radialVolterra_fixed (N := N) ha0.le hYc'
+        (fun s hs => hYfix s hs.1) hr'
+        ((hasDerivAt_const r (g₀ a)).add ((hW r hr0).const_mul c) |>.congr_deriv (by simp))
     · have hinv : HasDerivAt (fun s : ℝ => (s ^ N)⁻¹) (-(N * r ^ (N - 1)) / (r ^ N) ^ 2) r :=
         (hasDerivAt_pow N r).inv (pow_pos hr0 N).ne'
-      convert (hinv.const_mul c).sub ((hasDerivAt_radialPrimitive_of_continuousOn (N := N) ha0.le hYc
-        hr).const_mul (μ ^ 2)) using 1
+      convert (hinv.const_mul c).sub ((hasDerivAt_radialPrimitive_of_continuousOn (N := N) ha0.le
+        hYc' hr').const_mul (μ ^ 2)) using 1
       simp only [hY']
       have : r ^ N = r * r ^ (N - 1) := by rw [← pow_succ']; congr 1; omega
       have hr0' : r ≠ 0 := hr0.ne'
@@ -704,20 +757,18 @@ theorem exists_radial_singular (hN : 1 ≤ N) (μ R : ℝ) :
   have hg₀fix := eq_radialVolterra_of_hasDerivAt (N := N) (μ := μ) ha0 hg₀c hg₀'c
     (fun s hs => (hd₀ s ⟨ha0.trans hs.1, hs.2.trans hb'ρ⟩).1)
     (fun s hs => (hd₀ s ⟨ha0.trans hs.1, hs.2.trans hb'ρ⟩).2)
-  have hb'R' : b' ≤ R' := by linarith
-  have hYc' : ContinuousOn Y (Icc a b') := hYc.mono (Icc_subset_Icc le_rfl hb'R')
+  have hYc' : ContinuousOn Y (Icc a b') := hYc.mono Icc_subset_Ici_self
   have heq : ∀ r ∈ Icc a b', g₀ r = Y r := by
     have hz := eqOn_zero_of_eq_neg_radialVolterra (N := N) ha0.le μ (hg₀c.sub hYc')
       fun r hr => by
         show g₀ r - Y r = -(μ ^ 2 * radialVolterra N a (fun τ => g₀ τ - Y τ) r)
-        rw [radialVolterra_sub ha0.le hr hg₀c hYc', hg₀fix r hr,
-          hYfix r ⟨hr.1, hr.2.trans hb'R'⟩]
+        rw [radialVolterra_sub ha0.le hr hg₀c hYc', hg₀fix r hr, hYfix r hr.1]
         simp only [hy₀, hc]
         ring
     exact fun r hr => sub_eq_zero.1 (hz r hr)
   have heq' : ∀ r ∈ Ioo a b', g₀' r = Y' r := fun r hr => by
     have h1 := (hd₀ r ⟨ha0.trans hr.1, hr.2.trans hb'ρ⟩).1
-    have h2 := (hYd r ⟨hr.1, hr.2.trans_le hb'R'⟩).1
+    have h2 := (hYd r hr.1).1
     refine h1.unique (h2.congr_of_eventuallyEq ?_)
     filter_upwards [isOpen_Ioo.mem_nhds hr] with s hs
     exact heq s (Ioo_subset_Icc_self hs)
@@ -726,7 +777,7 @@ theorem exists_radial_singular (hN : 1 ≤ N) (μ R : ℝ) :
   set g' : ℝ → ℝ := fun r => if r ≤ b then g₀' r else Y' r with hg'
   have hnear0 : ∀ r < b, (g =ᶠ[𝓝 r] g₀) ∧ (g' =ᶠ[𝓝 r] g₀') := fun r hr => by
     constructor <;> filter_upwards [Iio_mem_nhds hr] with s hs <;> simp [hg, hg', hs.le]
-  have hnearY : ∀ r, a < r → r < R' → (g =ᶠ[𝓝 r] Y) ∧ (g' =ᶠ[𝓝 r] Y') := fun r hr hrR => by
+  have hnearY : ∀ r, a < r → (g =ᶠ[𝓝 r] Y) ∧ (g' =ᶠ[𝓝 r] Y') := fun r hr => by
     have hU : Ioi a ∈ 𝓝 r := Ioi_mem_nhds hr
     constructor <;> filter_upwards [hU] with s hs
     · by_cases hsb : s ≤ b
@@ -738,14 +789,13 @@ theorem exists_radial_singular (hN : 1 ≤ N) (μ R : ℝ) :
   refine ⟨g, g', fun r hr => ?_, ?_, ?_⟩
   · by_cases hrb : r < b
     · obtain ⟨h1, h2⟩ := hnear0 r hrb
-      obtain ⟨d1, d2⟩ := hd₀ r ⟨hr.1, hrb.trans (by rw [hb]; linarith)⟩
+      obtain ⟨d1, d2⟩ := hd₀ r ⟨hr, hrb.trans (by rw [hb]; linarith)⟩
       refine ⟨(d1.congr_of_eventuallyEq h1).congr_deriv (h2.self_of_nhds).symm, ?_⟩
       refine (d2.congr_of_eventuallyEq h2).congr_deriv ?_
       rw [h2.self_of_nhds, h1.self_of_nhds]
     · have hra : a < r := lt_of_lt_of_le hab (not_lt.1 hrb)
-      have hrR : r < R' := hr.2.trans_le (le_max_left _ _)
-      obtain ⟨h1, h2⟩ := hnearY r hra hrR
-      obtain ⟨d1, d2⟩ := hYd r ⟨hra, hrR⟩
+      obtain ⟨h1, h2⟩ := hnearY r hra
+      obtain ⟨d1, d2⟩ := hYd r hra
       refine ⟨(d1.congr_of_eventuallyEq h1).congr_deriv (h2.self_of_nhds).symm, ?_⟩
       refine (d2.congr_of_eventuallyEq h2).congr_deriv ?_
       rw [h2.self_of_nhds, h1.self_of_nhds]
@@ -755,5 +805,16 @@ theorem exists_radial_singular (hN : 1 ≤ N) (μ R : ℝ) :
   · refine hlim.congr' ?_
     filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < b by positivity)] with r hr
     rw [(hnear0 r hr.2).1.self_of_nhds]
+
+variable (N) in
+/-- **The singular solution of the radial Helmholtz equation** on `(0, R)`, `N ≥ 1`: the
+restriction of `exists_radial_singular_global`. -/
+theorem exists_radial_singular (hN : 1 ≤ N) (μ R : ℝ) :
+    ∃ g g' : ℝ → ℝ,
+      (∀ r ∈ Ioo 0 R, HasDerivAt g (g' r) r ∧ HasDerivAt g' (-(N / r) * g' r - μ ^ 2 * g r) r) ∧
+      Tendsto (fun r => r ^ N * g' r) (𝓝[>] 0) (𝓝 (-1)) ∧
+      Tendsto (fun r => r ^ N * g r) (𝓝[>] 0) (𝓝 0) := by
+  obtain ⟨g, g', hd, h1, h2⟩ := exists_radial_singular_global N hN μ
+  exact ⟨g, g', fun r hr => hd r hr.1, h1, h2⟩
 
 end ClassicalAnalysis

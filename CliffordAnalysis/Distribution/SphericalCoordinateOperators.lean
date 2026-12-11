@@ -476,4 +476,27 @@ theorem gamma_sphThree (f : (Fin 3 → ℝ) → ℝ) (r θ φ : ℝ) (hs : Real.
     neg_smul, Complex.ofReal_neg, neg_smul]
   abel
 
+/-- **[Bra18, §5, p. 17], `m = 3`**: `−Γ = ∂_ω ∧ ∂_ω = e₁e₂∂_φ + e₁e₃(−cos φ∂_θ + (sin φ/tan θ)∂_φ) +
+e₂e₃(−sin φ∂_θ − (cos φ/tan θ)∂_φ)`. -/
+theorem neg_gamma_sphThree (f : (Fin 3 → ℝ) → ℝ) (r θ φ : ℝ) (hs : Real.sin θ ≠ 0) :
+    ∑ p ∈ Finset.univ.filter (fun p : Fin 3 × Fin 3 => p.1 < p.2),
+        ((angMomAt f (sphThree r θ φ) p.1 p.2 : ℝ) : ℂ) • (cliffordE p.1 * cliffordE p.2) =
+      ((phiDerivThree f r θ φ : ℝ) : ℂ) • (cliffordE (m := 3) 0 * cliffordE 1) +
+        ((-Real.cos φ * thetaDerivThree f r θ φ +
+          Real.sin φ / Real.tan θ * phiDerivThree f r θ φ : ℝ) : ℂ) •
+            (cliffordE (m := 3) 0 * cliffordE 2) +
+        ((-Real.sin φ * thetaDerivThree f r θ φ -
+          Real.cos φ / Real.tan θ * phiDerivThree f r θ φ : ℝ) : ℂ) •
+            (cliffordE (m := 3) 1 * cliffordE 2) := by
+  have h := gamma_sphThree f r θ φ hs
+  rw [cliffordE_mul_comm_of_ne (show (2 : Fin 3) ≠ 0 by decide)] at h
+  rw [← neg_neg (∑ p ∈ _, _), h, Real.tan_eq_sin_div_cos]
+  have e1 : Real.sin φ / (Real.sin θ / Real.cos θ) = Real.cos θ / Real.sin θ * Real.sin φ := by
+    field_simp
+  have e2 : Real.cos φ / (Real.sin θ / Real.cos θ) = Real.cos θ / Real.sin θ * Real.cos φ := by
+    field_simp
+  rw [e1, e2]
+  push_cast
+  module
+
 end CliffordAnalysis

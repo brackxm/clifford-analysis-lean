@@ -11,6 +11,7 @@ public import CliffordAnalysis.Distribution.SphericalCoordinateOperators
 public import CliffordAnalysis.Distribution.DeltaRadialQuotients
 public import ClassicalAnalysis.RadialDistribution.SignumTestConverse
 public import CliffordAnalysis.Distribution.SignumContinuity
+public import CliffordAnalysis.Distribution.DeltaCoordinateQuotients
 
 /-!
 # The comparator challenge: [Bra18]
@@ -324,6 +325,25 @@ theorem section_4_ang {m : ℕ} (f : ClassicalAnalysis.puncturedSmooth m)
           sphDiracVec (ClassicalAnalysis.puncturedFrame m) (ClassicalAnalysis.puncturedEval x) f) =
       -gammaVec (ClassicalAnalysis.puncturedFrame m) (ClassicalAnalysis.puncturedEval x) f := sorry
 
+/-- **[Bra18, Lemma 3], p. 17, and §4, p. 11**: `r²∂_r² = E(E − 1) = ∑ⱼ∑ₖ xⱼxₖ∂ⱼ∂ₖ` on the
+smooth functions off the origin. -/
+theorem lemma_3 {m : ℕ} (f : ClassicalAnalysis.puncturedSmooth m) :
+    (ClassicalAnalysis.puncturedFrame m).r * (ClassicalAnalysis.puncturedFrame m).r * (ClassicalAnalysis.puncturedFrame m).radial ((ClassicalAnalysis.puncturedFrame m).radial f) =
+        (ClassicalAnalysis.puncturedFrame m).euler ((ClassicalAnalysis.puncturedFrame m).euler f) - (ClassicalAnalysis.puncturedFrame m).euler f ∧
+      (ClassicalAnalysis.puncturedFrame m).euler ((ClassicalAnalysis.puncturedFrame m).euler f) - (ClassicalAnalysis.puncturedFrame m).euler f =
+        ∑ j, ∑ k, (ClassicalAnalysis.puncturedFrame m).X j * (ClassicalAnalysis.puncturedFrame m).X k * (ClassicalAnalysis.puncturedFrame m).d j ((ClassicalAnalysis.puncturedFrame m).d k f) := sorry
+
+/-- **[Bra18, §4], p. 11**: `r³∂_r³ = E(E − 1)(E − 2) = ∑ⱼ∑ₖ∑ₗ xⱼxₖxₗ∂ⱼ∂ₖ∂ₗ` on the smooth
+functions off the origin, `E(E − 1)(E − 2) = E³ − 3E² + 2E`. -/
+theorem section_4_r_cube {m : ℕ} (f : ClassicalAnalysis.puncturedSmooth m) :
+    (ClassicalAnalysis.puncturedFrame m).r * (ClassicalAnalysis.puncturedFrame m).r * (ClassicalAnalysis.puncturedFrame m).r * (ClassicalAnalysis.puncturedFrame m).radial ((ClassicalAnalysis.puncturedFrame m).radial ((ClassicalAnalysis.puncturedFrame m).radial f)) =
+        (ClassicalAnalysis.puncturedFrame m).euler ((ClassicalAnalysis.puncturedFrame m).euler ((ClassicalAnalysis.puncturedFrame m).euler f)) - 3 * (ClassicalAnalysis.puncturedFrame m).euler ((ClassicalAnalysis.puncturedFrame m).euler f) +
+          2 * (ClassicalAnalysis.puncturedFrame m).euler f ∧
+      (ClassicalAnalysis.puncturedFrame m).euler ((ClassicalAnalysis.puncturedFrame m).euler ((ClassicalAnalysis.puncturedFrame m).euler f)) - 3 * (ClassicalAnalysis.puncturedFrame m).euler ((ClassicalAnalysis.puncturedFrame m).euler f) +
+          2 * (ClassicalAnalysis.puncturedFrame m).euler f =
+        ∑ j, ∑ k, ∑ l, (ClassicalAnalysis.puncturedFrame m).X j * (ClassicalAnalysis.puncturedFrame m).X k * (ClassicalAnalysis.puncturedFrame m).X l *
+          (ClassicalAnalysis.puncturedFrame m).d j ((ClassicalAnalysis.puncturedFrame m).d k ((ClassicalAnalysis.puncturedFrame m).d l f)) := sorry
+
 /-- **[Bra18, Definition 1, (9)], p. 12**: `∂_radT = (ω∂_r)T = [−x⁻¹ET]`. -/
 theorem definition_1 {m : ℕ} (T : CliffordDist m) : radialDiracD T = divX (-eulerD T) := sorry
 
@@ -526,6 +546,32 @@ theorem section_5_sphDirac_sq {m : ℕ} (f : ClassicalAnalysis.puncturedSmooth m
           (ClassicalAnalysis.puncturedFrame m).ang j ((ClassicalAnalysis.puncturedFrame m).ang k f) -
             (ClassicalAnalysis.puncturedFrame m).ang k ((ClassicalAnalysis.puncturedFrame m).ang j f)) := sorry
 
+/-- **[Bra18, §5], p. 16**, `m = 2`: `Δ* = |∂_ω|² = ∂_θ²`: `L₁₂ = ∂_θ` is the derivative along the
+rotation in the plane, and `Δ*f` the derivative along it of `L₁₂f`. -/
+theorem section_5_lapBeltrami_two (f : ClassicalAnalysis.puncturedSmooth 2)
+    (x : ClassicalAnalysis.punctured 2) :
+    HasDerivAt (fun θ => ClassicalAnalysis.extendPunct (f : ClassicalAnalysis.punctured 2 → ℝ)
+        (ClassicalAnalysis.planeRotationCoord 0 1 θ x))
+        (ClassicalAnalysis.puncturedEval x ((ClassicalAnalysis.puncturedFrame 2).angMom 0 1 f)) 0 ∧
+      HasDerivAt (fun θ => ClassicalAnalysis.extendPunct
+        ((ClassicalAnalysis.puncturedFrame 2).angMom 0 1 f : ClassicalAnalysis.punctured 2 → ℝ)
+        (ClassicalAnalysis.planeRotationCoord 0 1 θ x))
+        (ClassicalAnalysis.puncturedEval x ((ClassicalAnalysis.puncturedFrame 2).lapBeltrami f)) 0 := sorry
+
+/-- **[Bra18, §5], p. 17**, `m = 3`: `−Γ = ∂_ω ∧ ∂_ω = e₁e₂∂_φ + e₁e₃(−cos φ∂_θ + (sin φ/tan θ)∂_φ) +
+e₂e₃(−sin φ∂_θ − (cos φ/tan θ)∂_φ)`. -/
+theorem section_5_gamma_three (f : (Fin 3 → ℝ) → ℝ) (r θ φ : ℝ) (hs : Real.sin θ ≠ 0) :
+    ∑ p ∈ Finset.univ.filter (fun p : Fin 3 × Fin 3 => p.1 < p.2),
+        ((ClassicalAnalysis.angMomAt f (ClassicalAnalysis.sphThree r θ φ) p.1 p.2 : ℝ) : ℂ) •
+          (cliffordE p.1 * cliffordE p.2) =
+      ((ClassicalAnalysis.phiDerivThree f r θ φ : ℝ) : ℂ) • (cliffordE (m := 3) 0 * cliffordE 1) +
+        ((-Real.cos φ * ClassicalAnalysis.thetaDerivThree f r θ φ +
+          Real.sin φ / Real.tan θ * ClassicalAnalysis.phiDerivThree f r θ φ : ℝ) : ℂ) •
+            (cliffordE (m := 3) 0 * cliffordE 2) +
+        ((-Real.sin φ * ClassicalAnalysis.thetaDerivThree f r θ φ -
+          Real.cos φ / Real.tan θ * ClassicalAnalysis.phiDerivThree f r θ φ : ℝ) : ℂ) •
+            (cliffordE (m := 3) 1 * cliffordE 2) := sorry
+
 /-- **[Bra18, Proposition 2], p. 17**: `∂_ω² = Γ² − (m − 1)Γ`. -/
 theorem proposition_2 {m : ℕ} (T : CliffordDist m) : angularSqD T = gammaD (gammaD T) -
     ((m : ℂ) - 1) • gammaD T := sorry
@@ -533,6 +579,17 @@ theorem proposition_2 {m : ℕ} (T : CliffordDist m) : angularSqD T = gammaD (ga
 /-- **[Bra18, Proposition 2], p. 17**: `Δ* = (m − 2)Γ − Γ²`. -/
 theorem proposition_2_lapBeltrami {m : ℕ} (T : CliffordDist m) : -gammaD T - angularSqD T =
     lapBeltramiD T := sorry
+
+/-- **[Bra18, Proposition 3], p. 17**: `Δ* = ∑_{j<k} L_{jk}² = ∑_{j<k} ∂²_{θ_{jk}}` on the smooth
+functions off the origin, `L_{jk} = xⱼ∂ₖ − xₖ∂ⱼ` being the derivative `∂_{θ_{jk}}` along the rotation
+in the `(xⱼ, xₖ)`-plane. -/
+theorem proposition_3 {m : ℕ} (f : ClassicalAnalysis.puncturedSmooth m) :
+    (ClassicalAnalysis.puncturedFrame m).lapBeltrami f = ∑ p ∈ Finset.univ.filter (fun p : Fin m × Fin m => p.1 < p.2),
+      (ClassicalAnalysis.puncturedFrame m).angMom p.1 p.2 ((ClassicalAnalysis.puncturedFrame m).angMom p.1 p.2 f) ∧
+      ∀ (g : ClassicalAnalysis.puncturedSmooth m) (x : ClassicalAnalysis.punctured m) (j k : Fin m),
+        HasDerivAt (fun θ => ClassicalAnalysis.extendPunct (g : ClassicalAnalysis.punctured m → ℝ)
+          (ClassicalAnalysis.planeRotationCoord j k θ x))
+          (ClassicalAnalysis.puncturedEval x ((ClassicalAnalysis.puncturedFrame m).angMom j k g)) 0 := sorry
 
 /-- **[Bra18, Proposition 4], p. 18**: `∂_r²T = [r⁻²E(E − 1)T]`. -/
 theorem proposition_4 {m : ℕ} (T : CliffordDist m) :
@@ -868,6 +925,54 @@ theorem example_16_pow {m : ℕ} (hm : 0 < m) (k n : ℕ) :
     (∏ i ∈ Finset.range k, deltaMulCoeff m (n + k - i))⁻¹ • diracDeltaPow m (n + k) ∈
       divXPow k (diracDeltaPow m n) := sorry
 
+/-- **[Bra18, Example 16], p. 37**: the component `(−xⱼ/r²)` of `x⁻¹ = −x/r²`, read as in `dⱼ`
+(the class of `−xⱼB`, `r²B = T`): `(−xⱼ/r²)∂^{2ℓ}δ = (1/(2ℓ + m))∂ⱼ∂^{2ℓ}δ`. -/
+theorem example_16_coord_even {m : ℕ} (hm : 0 < m) (j : Fin m) (l : ℕ) :
+    ∃ B ∈ divNormSq (diracDeltaPow m (2 * l)),
+      -coordMulD j B = (1 / ((m : ℂ) + 2 * l)) • coordDerivD j (diracDeltaPow m (2 * l)) := sorry
+
+/-- **[Bra18, Example 16], p. 37**: `(−xⱼ/r²)δ = (1/m)∂ⱼδ`. -/
+theorem example_16_coord_delta {m : ℕ} (hm : 0 < m) (j : Fin m) :
+    ∃ B ∈ divNormSq (deltaD m), -coordMulD j B = (1 / (m : ℂ)) • coordDerivD j (deltaD m) := sorry
+
+/-- **[Bra18, Example 16], p. 38**: `xⱼ∂^{2ℓ+3}δ = −∂^{2ℓ+2}δeⱼ + (2ℓ + 2)∂ⱼ∂^{2ℓ+1}δ`. -/
+theorem example_16_coordMul_odd {m : ℕ} (j : Fin m) (l : ℕ) :
+    coordMulD j (diracDeltaPow m (2 * l + 3)) =
+      -rmulD (cliffordE j) (diracDeltaPow m (2 * l + 2)) +
+        (2 * (l : ℂ) + 2) • coordDerivD j (diracDeltaPow m (2 * l + 1)) := sorry
+
+/-- **[Bra18, Example 16], p. 38**: `−r⁻²∂^{2ℓ+1}δ = ∂^{2ℓ+3}δ/((2ℓ + 2)(m + 2ℓ + 2))` and
+`(−xⱼ/r²)∂^{2ℓ+1}δ = (1/(m + 2ℓ + 2))∂ⱼ∂^{2ℓ+1}δ − 1/((2ℓ + 2)(m + 2ℓ + 2)) ∂^{2ℓ+2}δeⱼ`. -/
+theorem example_16_coord_odd {m : ℕ} (j : Fin m) (l : ℕ) :
+    ∃ B ∈ divNormSq (diracDeltaPow m (2 * l + 1)),
+      -B = (1 / ((2 * (l : ℂ) + 2) * ((m : ℂ) + 2 * l + 2))) • diracDeltaPow m (2 * l + 3) ∧
+      -coordMulD j B =
+        (1 / ((m : ℂ) + 2 * l + 2)) • coordDerivD j (diracDeltaPow m (2 * l + 1)) -
+          (1 / ((2 * (l : ℂ) + 2) * ((m : ℂ) + 2 * l + 2))) •
+            rmulD (cliffordE j) (diracDeltaPow m (2 * l + 2)) := sorry
+
+/-- **[Bra18, Example 16], p. 38**: the components of `∂^{2ℓ+1}δ`:
+`(−xⱼ/r²)∂ₖ∂^{2ℓ}δ = (1/(m + 2ℓ + 2))∂ⱼ∂ₖ∂^{2ℓ}δ = (−xₖ/r²)∂ⱼ∂^{2ℓ}δ` (`j ≠ k`) and
+`(−xⱼ/r²)∂ⱼ∂^{2ℓ}δ = (1/(m + 2ℓ + 2))∂ⱼ²∂^{2ℓ}δ − 1/((2ℓ + 2)(m + 2ℓ + 2)) ∂^{2ℓ+2}δ`, through
+`r⁻²∂ₖ∂^{2ℓ}δ ∋ −∂ₖ∂^{2ℓ+2}δ/((2ℓ + 2)(m + 2ℓ + 2))`. -/
+theorem example_16_coord_components {m : ℕ} (j k : Fin m) (l : ℕ) :
+    -(1 / ((2 * (l : ℂ) + 2) * ((m : ℂ) + 2 * l + 2))) •
+        coordDerivD k (diracDeltaPow m (2 * l + 2)) ∈
+      divNormSq (coordDerivD k (diracDeltaPow m (2 * l))) ∧
+      -coordMulD j (-(1 / ((2 * (l : ℂ) + 2) * ((m : ℂ) + 2 * l + 2))) •
+        coordDerivD k (diracDeltaPow m (2 * l + 2))) =
+        (1 / ((m : ℂ) + 2 * l + 2)) • coordDerivD j (coordDerivD k (diracDeltaPow m (2 * l))) -
+          if j = k then (1 / ((2 * (l : ℂ) + 2) * ((m : ℂ) + 2 * l + 2))) •
+            diracDeltaPow m (2 * l + 2) else 0 := sorry
+
+/-- **[Bra18, Example 16], p. 38**: `x⁻¹∂ₖ∂^{2ℓ}δ = (1/(m + 2ℓ + 2))∂ₖ∂^{2ℓ+1}δ −
+1/((2ℓ + 2)(m + 2ℓ + 2)) ∂^{2ℓ+2}δeₖ`. -/
+theorem example_16_divX_components {m : ℕ} (k : Fin m) (l : ℕ) :
+    (1 / ((m : ℂ) + 2 * l + 2)) • coordDerivD k (diracDeltaPow m (2 * l + 1)) -
+        (1 / ((2 * (l : ℂ) + 2) * ((m : ℂ) + 2 * l + 2))) •
+          rmulD (cliffordE k) (diracDeltaPow m (2 * l + 2)) ∈
+      divX (coordDerivD k (diracDeltaPow m (2 * l))) := sorry
+
 /-- **[Bra18, Example 17], p. 39**: for `x = U₁` (`m ≥ 1`): `x⁻¹x = 1`, `(ω∂_r)x = −1`,
 `(r⁻¹∂_ω)x = −m + 1`, in agreement with `∂x = −m`. -/
 theorem example_17 {m : ℕ} (hm : 0 < m) :
@@ -1067,6 +1172,20 @@ theorem example_23 {m : ℕ} (j k : Fin m) (s : ℂ) : sCoordMul j
     (signumT m (s - 1)) ∈ omegaCoordD j (distT m s) ∧ coordMulD k (coordMulD j (distT m (s - 2))) ∈
     sOmegaCoord k (sCoordMul j (signumT m (s - 1))) := sorry
 
+/-- **[Bra18, Example 22 (i)], p. 51**: `ωⱼxₖ = ωₖxⱼ`, at `λ = 1`: `ωⱼ(xₖT_{λ−1})` and
+`ωₖ(xⱼT_{λ−1})` both contain `xₖxⱼˢT_{λ−2}`. -/
+theorem example_22_i {m : ℕ} (j k : Fin m) (s : ℂ) :
+    sCoordMul k (sCoordMul j (signumT m (s - 2))) ∈ omegaCoordD j (coordMulD k (distT m (s - 1))) ∧
+      sCoordMul k (sCoordMul j (signumT m (s - 2))) ∈
+        omegaCoordD k (coordMulD j (distT m (s - 1))) := sorry
+
+/-- **[Bra18, Example 23], p. 51**: `ωₖ(ˢr ωⱼω) = ωⱼωₖx`, at `λ = 1`: `ωⱼU_λ ∋ xⱼˢU_{λ−1}` and
+`ωₖ(xⱼˢU_{λ−1}) ∋ xₖxⱼU_{λ−2}` (`ωⱼ²x` for `k = j`). -/
+theorem example_23_vector {m : ℕ} (j k : Fin m) (s : ℂ) :
+    sCoordMul j (signumU m (s - 1)) ∈ omegaCoordD j (distU m s) ∧
+      coordMulD k (coordMulD j (distU m (s - 2))) ∈
+        sOmegaCoord k (sCoordMul j (signumU m (s - 1))) := sorry
+
 /-! ### §13: cartesian derivatives of signumdistributions (pp. 53–55) -/
 
 /-- **[Bra18, Definition 16], p. 53**: `dⱼ = ω∂ⱼ(−ω)`, the signum-partner of `∂ⱼ`. -/
@@ -1106,6 +1225,39 @@ theorem example_24 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 *
 theorem example_25 {m : ℕ} (hm : 0 < m) (j : Fin m) :
     rmulD (cliffordE j) (((1 : ℂ) / m) • diracDeltaPow m 1) +
       (((m : ℂ) + 1) / m) • coordDerivD j (deltaD m) ∈ dCoordD j (deltaD m) := sorry
+
+/-- **[Bra18, Example 25], p. 54**: `dⱼ∂ₖδ = (1/(m + 2))∂ₖ∂δeⱼ − ½(1/(m + 2))∂²δeₖeⱼ +
+((m + 3)/(m + 2))∂ⱼ∂ₖδ = −(1/(m + 2))eⱼ∂ₖ∂δ + ½(1/(m + 2))∂²δeⱼeₖ + ((m + 1)/(m + 2))∂ⱼ∂ₖδ`
+(`j ≠ k`) and `dⱼ∂ⱼδ = (1/(m + 2))∂ⱼ∂δeⱼ + ((m + 3)/(m + 2))∂ⱼ²δ = −(1/(m + 2))eⱼ∂ⱼ∂δ +
+((m + 1)/(m + 2))∂ⱼ²δ`, members of the classes. -/
+theorem example_25_first {m : ℕ} (j k : Fin m) :
+    (1 / ((m : ℂ) + 2)) • rmulD (cliffordE j) (coordDerivD k (diracDeltaPow m 1)) -
+        (if j = k then 0 else (1 / 2 * (1 / ((m : ℂ) + 2))) •
+          rmulD (cliffordE k * cliffordE j) (diracDeltaPow m 2)) +
+        (((m : ℂ) + 3) / ((m : ℂ) + 2)) • coordDerivD j (coordDerivD k (deltaD m)) ∈
+      dCoordD j (coordDerivD k (deltaD m)) ∧
+    (1 / ((m : ℂ) + 2)) • rmulD (cliffordE j) (coordDerivD k (diracDeltaPow m 1)) -
+        (if j = k then 0 else (1 / 2 * (1 / ((m : ℂ) + 2))) •
+          rmulD (cliffordE k * cliffordE j) (diracDeltaPow m 2)) +
+        (((m : ℂ) + 3) / ((m : ℂ) + 2)) • coordDerivD j (coordDerivD k (deltaD m)) =
+      -(1 / ((m : ℂ) + 2)) • lmulD (cliffordE j) (coordDerivD k (diracDeltaPow m 1)) +
+        (if j = k then 0 else (1 / 2 * (1 / ((m : ℂ) + 2))) •
+          rmulD (cliffordE j * cliffordE k) (diracDeltaPow m 2)) +
+        (((m : ℂ) + 1) / ((m : ℂ) + 2)) • coordDerivD j (coordDerivD k (deltaD m)) := sorry
+
+/-- **[Bra18, Example 25], pp. 54–55**: `dⱼ∂ₖΔˡδ = (−1)ˡ(1/(m + 2ℓ + 2))∂ₖ∂^{2ℓ+1}δeⱼ +
+(−1)^{ℓ+1}1/((2ℓ + 2)(m + 2ℓ + 2)) ∂^{2ℓ+2}δeₖeⱼ + (−1)ˡ((m + 2ℓ + 3)/(m + 2ℓ + 2))∂ⱼ∂ₖ∂^{2ℓ}δ`
+(`j ≠ k`) and `dⱼ∂ⱼΔˡδ = (−1)ˡ(1/(m + 2ℓ + 2))∂ⱼ∂^{2ℓ+1}δeⱼ +
+(−1)ˡ((m + 2ℓ + 3)/(m + 2ℓ + 2))∂ⱼ²∂^{2ℓ}δ`, members of the classes. -/
+theorem example_25_general {m : ℕ} (j k : Fin m) (l : ℕ) :
+    ((-1 : ℂ) ^ l * (1 / ((m : ℂ) + 2 * l + 2))) •
+          rmulD (cliffordE j) (coordDerivD k (diracDeltaPow m (2 * l + 1))) +
+        (if j = k then 0 else ((-1 : ℂ) ^ (l + 1) *
+          (1 / ((2 * (l : ℂ) + 2) * ((m : ℂ) + 2 * l + 2)))) •
+            rmulD (cliffordE k * cliffordE j) (diracDeltaPow m (2 * l + 2))) +
+        ((-1 : ℂ) ^ l * (((m : ℂ) + 2 * l + 3) / ((m : ℂ) + 2 * l + 2))) •
+          coordDerivD j (coordDerivD k (diracDeltaPow m (2 * l))) ∈
+      dCoordD j (coordDerivD k (lapD^[l] (deltaD m))) := sorry
 
 /-! ### §14: the angular derivatives `∂_{ωⱼ}` (pp. 57–58) -/
 

@@ -393,8 +393,8 @@ theorem mem_angularDiracD_distU_one_sub (c₂ : ComplexClifford m) :
   have := neg_smul_distT_mem_angularDiracD_distU (m := m) (1 - m)
   rwa [show (1 : ℂ) - m - 1 = -(m : ℂ) by ring] at this
 
-/-- **[Bra24a, (42)], the entanglement condition**: the representatives (40) and (41) add up to
-`∂U_{−m+1} = −a_mδ` if and only if `c₁ + c₂ = −a_m`. -/
+/-- **[Bra24a, (42)], [Bra18, Example 3], the entanglement condition**: the representatives (40)
+and (41) add up to `∂U_{−m+1} = −a_mδ` if and only if `c₁ + c₂ = −a_m`. -/
 theorem entanglement_distU_one_sub (c₁ c₂ : ComplexClifford m) :
     ((m : ℂ) - 1) • distT m (-(m : ℂ)) + rmulD c₁ (deltaD m) +
         (-((m : ℂ) - 1) • distT m (-(m : ℂ)) + rmulD c₂ (deltaD m)) = diracD (distU m (1 - m)) ↔

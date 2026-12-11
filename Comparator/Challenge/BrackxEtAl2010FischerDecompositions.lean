@@ -10,6 +10,7 @@ public import ClassicalAnalysis.SphericalHarmonics.UnitaryInvariantPolynomial
 public import CliffordAnalysis.Spherical.HarmonicPolynomialComplexIrreducibility
 public import CliffordAnalysis.Spherical.SpinorMonogenicInequivalence
 public import CliffordAnalysis.Spherical.Spin.PinInvariantPolynomial
+public import CliffordAnalysis.Hermitian.SpinorDegreeDimension
 
 /-!
 # The comparator challenge: [BDS10]
@@ -390,6 +391,281 @@ theorem dim_M_add_dim_M_spinor_succ {m : ℕ} (hm : 0 < m)
       Module.finrank ℂ (spinorMonogenicSubmodule I (k + 1)) +
         Module.finrank ℂ (spinorMonogenicSubmodule I k) := sorry
 
+/-! ### Hermitean Clifford analysis (§§2–3, 5–6) -/
+
+/-- **[BDS10, §2], pp. 5–6**: the Witt basis `𝔣ⱼ = ½(eⱼ − i e_{n+j})`, `𝔣ⱼ† = −½(eⱼ + i e_{n+j})`,
+the Grassmann relations `𝔣ⱼ𝔣ₖ + 𝔣ₖ𝔣ⱼ = 0 = 𝔣ⱼ†𝔣ₖ† + 𝔣ₖ†𝔣ⱼ†` and the duality
+`𝔣ⱼ𝔣ₖ† + 𝔣ₖ†𝔣ⱼ = δⱼₖ`. -/
+theorem section_2_witt {R : Type*} [Ring R] [Algebra ℂ R] {n : ℕ} (S : DiracWeylSystem R (n + n))
+    (j k : Fin n) :
+    S.witt j = (1 / 2 : ℂ) • (S.G (Fin.castAdd n j) - Complex.I • S.G (Fin.natAdd n j)) ∧
+    S.wittDagger j = -((1 / 2 : ℂ) • (S.G (Fin.castAdd n j) + Complex.I • S.G (Fin.natAdd n j))) ∧
+    S.witt j * S.witt k + S.witt k * S.witt j = 0 ∧
+    S.wittDagger j * S.wittDagger k + S.wittDagger k * S.wittDagger j = 0 ∧
+    S.witt j * S.wittDagger k + S.wittDagger k * S.witt j = if j = k then 1 else 0 := sorry
+
+/-- **[BDS10, §2], p. 6**: `X = z − z†`, `∂ = 2(∂_z† − ∂_z)`, `∂_J = −2i(∂_z† + ∂_z)` (equivalently
+`2∂_z† = ½∂ + (i/2)∂_J`, `2∂_z = −½∂ + (i/2)∂_J`), `z² = (z†)² = ∂_z² = (∂_z†)² = 0`,
+`Δ = 4(∂_z∂_z† + ∂_z†∂_z)` and `z z† + z† z = |z|²`. -/
+theorem section_2_hermitean {R : Type*} [Ring R] [Algebra ℂ R] {n : ℕ}
+    (S : DiracWeylSystem R (n + n)) :
+    S.pos = S.hz - S.hzDagger ∧ S.dirac = (2 : ℂ) • (S.hDiracDagger - S.hDirac) ∧
+    S.twistedDirac = (-2 * Complex.I) • (S.hDiracDagger + S.hDirac) ∧
+    S.hz * S.hz = 0 ∧ S.hzDagger * S.hzDagger = 0 ∧ S.hDirac * S.hDirac = 0 ∧
+    S.hDiracDagger * S.hDiracDagger = 0 ∧
+    S.laplacian = (4 : ℂ) • (S.hDirac * S.hDiracDagger + S.hDiracDagger * S.hDirac) ∧
+    S.hz * S.hzDagger + S.hzDagger * S.hz = S.hNormSq := sorry
+
+/-- **[BDS10, (5)], p. 8**: `P(ℝ^{2n}; ℂ) = ⨁_{p,a,b} r^{2p} H_{a,b}`, for `n ≥ 1`. -/
+theorem equation_5 {n : ℕ} (hn : 0 < n) :
+    ⨆ x : ℕ × ℕ × ℕ, hPolyRadial ℂ n x.1 x.2.1 x.2.2 = ⊤ ∧
+      iSupIndep fun x : ℕ × ℕ × ℕ => hPolyRadial ℂ n x.1 x.2.1 x.2.2 := sorry
+
+section Hermitean
+
+variable {n : ℕ} {A : Type*} [Ring A] [Algebra ℂ A] (𝔊 : CliffordGens A (n + n))
+
+/-- **[BDS10, §2], p. 6**: `h`-monogenicity, `∂F = 0 = ∂_J F`, is `∂_z F = 0 = ∂_z† F`. -/
+theorem section_2_h_monogenic (F : HPoly A n) :
+    (hPolyDW 𝔊).dirac • F = 0 ∧ (hPolyDW 𝔊).twistedDirac • F = 0 ↔
+      (hPolyDW 𝔊).hDirac • F = 0 ∧ (hPolyDW 𝔊).hDiracDagger • F = 0 := sorry
+
+/-- **[BDS10, §5], p. 10**: `P(ℝ^{2n}; S) = ⨁_{a,b} ⨁_{v=0}^{n} P^{(v)}_{a,b}`: the pieces are
+independent, span, and `P_{a,b} = ⨁_{v=0}^{n} P^{(v)}_{a,b}`. -/
+theorem section_5_decomposition :
+    DirectSum.IsInternal (fun x : ℤ × ℤ × ℤ => hPolySpin 𝔊 x.1 x.2.1 x.2.2) ∧
+    ∀ a b : ℤ, hPolyHom A n a b ≤ ⨆ v ∈ Finset.Icc 0 (n : ℤ), hPolySpin 𝔊 a b v := sorry
+
+/-- **[BDS10, §5], p. 10**, the Fischer decomposition of [BDeSES10]: the polynomials of degree
+`(k, l)` are the direct sum of the `M_{·,·,j}` and the `w_s^{(i)} M_{·,·,j}`. -/
+theorem section_5_fischer [FiniteDimensional ℂ A] {ι : Type*} [Fintype ι]
+    (b : Module.Basis ι ℂ A)
+    (hG : ∀ a x y, basisInner b (𝔊.G a * x) y = -basisInner b x (𝔊.G a * y)) (k l : ℤ) :
+    ⨆ x : ℕ × Bool × ℕ, hPolyWordPiece 𝔊 k l x.1 x.2.1 x.2.2 = hPolyHom A n k l ∧
+      iSupIndep fun x : ℕ × Bool × ℕ => hPolyWordPiece 𝔊 k l x.1 x.2.1 x.2.2 := sorry
+
+/-- **[BDS10, (8)], p. 11**: `H^{(v)}_{a,b} = M^{(v)}_{a,b} ⊕ z M^{(v−1)}_{a−1,b} ⊕
+z† M^{(v+1)}_{a,b−1} ⊕ (z z†/(b − 1 + v) − z† z/(a − 1 + n − v)) M^{(v)}_{a−1,b−1}`, reduced to
+`z z† M` when `b − 1 + v = 0` and to `z† z M` when `a − 1 + n − v = 0`. -/
+theorem equation_8 (a b v : ℤ) :
+    hHarmSpin 𝔊 a b v = hMonSpin 𝔊 a b v ⊔ (hMonSpin 𝔊 (a - 1) b (v - 1)).map (hPolyDW 𝔊).hz ⊔
+      (hMonSpin 𝔊 a (b - 1) (v + 1)).map (hPolyDW 𝔊).hzDagger ⊔
+        (hMonSpin 𝔊 (a - 1) (b - 1) v).map (hTop 𝔊 a b v) ∧
+    ∀ {x₁ x₂ x₃ x₄ : HPoly A n}, x₁ ∈ hMonSpin 𝔊 a b v →
+      x₂ ∈ (hMonSpin 𝔊 (a - 1) b (v - 1)).map (hPolyDW 𝔊).hz →
+      x₃ ∈ (hMonSpin 𝔊 a (b - 1) (v + 1)).map (hPolyDW 𝔊).hzDagger →
+      x₄ ∈ (hMonSpin 𝔊 (a - 1) (b - 1) v).map (hTop 𝔊 a b v) → x₁ + x₂ + x₃ + x₄ = 0 →
+        x₁ = 0 ∧ x₂ = 0 ∧ x₃ = 0 ∧ x₄ = 0 := sorry
+
+/-- **[BDS10, §5], p. 11**: for `v = 0` `h`-monogenicity means holomorphy (`b = 0`), for `v = n`
+anti-holomorphy (`a = 0`). -/
+theorem section_5_holomorphic (a b : ℤ) :
+    (b ≠ 0 → hMonSpin 𝔊 a b 0 = ⊥) ∧ (a ≠ 0 → hMonSpin 𝔊 a b n = ⊥) := sorry
+
+/-- **[BDS10, §5], p. 11, `v = 0`**: `H^{(0)}_{a,0} = M^{(0)}_{a,0}`,
+`H^{(0)}_{a,1} = z† M^{(1)}_{a,0} ⊕ z z† M^{(0)}_{a−1,0}`, `H^{(0)}_{a,b} = z† M^{(1)}_{a,b−1}`
+(`b ≠ 0, 1`). -/
+theorem section_5_v_zero (a b : ℤ) :
+    hHarmSpin 𝔊 a 0 0 = hMonSpin 𝔊 a 0 0 ∧
+    hHarmSpin 𝔊 a 1 0 = (hMonSpin 𝔊 a 0 1).map (hPolyDW 𝔊).hzDagger ⊔
+      (hMonSpin 𝔊 (a - 1) 0 0).map ((hPolyDW 𝔊).hz * (hPolyDW 𝔊).hzDagger) ∧
+    (b ≠ 0 → b ≠ 1 → hHarmSpin 𝔊 a b 0 = (hMonSpin 𝔊 a (b - 1) 1).map (hPolyDW 𝔊).hzDagger) := sorry
+
+/-- **[BDS10, §5], p. 11, `v = n`** (`n ≥ 1`): `H^{(n)}_{0,b} = M^{(n)}_{0,b}`,
+`H^{(n)}_{1,b} = z M^{(n−1)}_{0,b} ⊕ z† z M^{(n)}_{0,b−1}`, `H^{(n)}_{a,b} = z M^{(n−1)}_{a−1,b}`
+(`a ≠ 0, 1`). -/
+theorem section_5_v_n (hn : 0 < n) (a b : ℤ) :
+    hHarmSpin 𝔊 0 b n = hMonSpin 𝔊 0 b n ∧
+    hHarmSpin 𝔊 1 b n = (hMonSpin 𝔊 0 b (n - 1)).map (hPolyDW 𝔊).hz ⊔
+      (hMonSpin 𝔊 0 (b - 1) n).map ((hPolyDW 𝔊).hzDagger * (hPolyDW 𝔊).hz) ∧
+    (a ≠ 0 → a ≠ 1 → hHarmSpin 𝔊 a b n = (hMonSpin 𝔊 (a - 1) b (n - 1)).map (hPolyDW 𝔊).hz) := sorry
+
+/-- **[BDS10, (9)], p. 12**: a polynomial of degree `k` is the sum of its components
+`P^{(v)}_{a,k−a}`, `a ≤ k`, `v ≤ n`; `∂_z` maps `P^{(v)}_{a,b}` to `P^{(v−1)}_{a−1,b}` and `∂_z†`
+to `P^{(v+1)}_{a,b−1}`. -/
+theorem equation_9 {k : ℤ} {f : HPoly A n} (hf : f ∈ hPolyDeg A n k) :
+    f = ∑ a ∈ Finset.Icc 0 k, ∑ v ∈ Finset.Icc 0 (n : ℤ), hComp 𝔊 (a, k - a, v) f ∧
+    (∀ x, hComp 𝔊 x f ∈ hPolySpin 𝔊 x.1 x.2.1 x.2.2) ∧
+    ∀ {a b v : ℤ} {g : HPoly A n}, g ∈ hPolySpin 𝔊 a b v →
+      (hPolyDW 𝔊).hDirac g ∈ hPolySpin 𝔊 (a - 1) b (v - 1) ∧
+        (hPolyDW 𝔊).hDiracDagger g ∈ hPolySpin 𝔊 a (b - 1) (v + 1) := sorry
+
+/-- **[BDS10, Lemma 1], p. 12**: on each `P_{a,b}` monogenicity and `h`-monogenicity coincide. -/
+theorem lemma_1 {a b : ℤ} {f : HPoly A n} (hf : f ∈ hPolyHom A n a b) :
+    (hPolyDW 𝔊).dirac f = 0 ↔ (hPolyDW 𝔊).hDirac f = 0 ∧ (hPolyDW 𝔊).hDiracDagger f = 0 := sorry
+
+/-- **[BDS10, (10)], p. 12**: `⨁_{a ≤ k} ⨁_{v ≤ n} M^{(v)}_{a,k−a} ⊂ HM_k ⊂ M_k`. -/
+theorem equation_10 (k : ℤ) :
+    (⨆ a ∈ Finset.Icc 0 k, ⨆ v ∈ Finset.Icc 0 (n : ℤ), hMonSpin 𝔊 a (k - a) v) ≤
+        hHMonDeg 𝔊 k ∧ hHMonDeg 𝔊 k ≤ hMonDeg 𝔊 k := sorry
+
+/-- **[BDS10, Proposition 1], p. 12**: `HM_k = Ker ∂̃_z = Ker ∂̃_z† = ⨁_{a=0}^{k} ⨁_{v=0}^{n}
+M^{(v)}_{a,k−a}`, the sum direct. -/
+theorem proposition_1 (k : ℤ) :
+    hHMonDeg 𝔊 k = hMonDeg 𝔊 k ⊓ LinearMap.ker (hPolyDW 𝔊).hDirac ∧
+    hHMonDeg 𝔊 k = hMonDeg 𝔊 k ⊓ LinearMap.ker (hPolyDW 𝔊).hDiracDagger ∧
+    hHMonDeg 𝔊 k = ⨆ a ∈ Finset.Icc 0 k, ⨆ v ∈ Finset.Icc 0 (n : ℤ), hMonSpin 𝔊 a (k - a) v ∧
+    iSupIndep fun x : ℤ × ℤ × ℤ => hMonSpin 𝔊 x.1 x.2.1 x.2.2 := sorry
+
+/-- **[BDS10, Remark 1], p. 13**: the components of a spherical monogenic are in `Ker ∂_z∂_z†`
+and in `Ker ∂_z†∂_z`. -/
+theorem remark_1 {k : ℤ} {f : HPoly A n} (hf : f ∈ hMonDeg 𝔊 k) (x : ℤ × ℤ × ℤ) :
+    (hPolyDW 𝔊).hDirac ((hPolyDW 𝔊).hDiracDagger (hComp 𝔊 x f)) = 0 ∧
+      (hPolyDW 𝔊).hDiracDagger ((hPolyDW 𝔊).hDirac (hComp 𝔊 x f)) = 0 := sorry
+
+/-- **[BDS10, Lemma 2, (11)], p. 13**: for `M_k ∈ M_k` with components `P^{(v)}_{a,b}`:
+`∂_z P^{(1)}_{a+1,k−a−1} = 0`, `∂_z† P^{(n−1)}_{a,k−a} = 0`,
+`∂_z P^{(v+1)}_{a+1,k−a−1} = ∂_z† P^{(v−1)}_{a,k−a} ∈ M^{(v)}_{a,k−a−1}`, and
+`Im ∂̃_z ⊂ ⨁_{a=0}^{k−1} ⨁_{v=1}^{n−1} M^{(v)}_{a,k−a−1}`. -/
+theorem lemma_2 {k : ℤ} {f : HPoly A n} (hf : f ∈ hMonDeg 𝔊 k) (a v : ℤ) :
+    (hPolyDW 𝔊).hDirac (hComp 𝔊 (a + 1, k - a - 1, 1) f) = 0 ∧
+    (hPolyDW 𝔊).hDiracDagger (hComp 𝔊 (a, k - a, n - 1) f) = 0 ∧
+    ((hPolyDW 𝔊).hDirac (hComp 𝔊 (a + 1, k - a - 1, v + 1) f) =
+        (hPolyDW 𝔊).hDiracDagger (hComp 𝔊 (a, k - a, v - 1) f) ∧
+      (hPolyDW 𝔊).hDirac (hComp 𝔊 (a + 1, k - a - 1, v + 1) f) ∈ hMonSpin 𝔊 a (k - a - 1) v) ∧
+    (hMonDeg 𝔊 k).map (hPolyDW 𝔊).hDirac ≤
+      ⨆ a ∈ Finset.Icc 0 (k - 1), ⨆ v ∈ Finset.Icc 1 ((n : ℤ) - 1), hMonSpin 𝔊 a (k - a - 1) v := sorry
+
+/-- **[BDS10, Lemma 3], p. 14**: for `φ ∈ M^{(v)}_{a,k−a−1}` and nonzero denominators,
+`ψ = (z/(a + n − v) + z†/(k − a − 1 + v)) φ` is in `M_k` with `∂_z ψ = ∂_z† ψ = φ`; with the
+anticommutators `{∂_z, z} = E_z + n − β^c`, `{∂_z, z†} = 0 = {∂_z†, z}`,
+`{∂_z†, z†} = E_{z†} + β^c` (`β = n − β^c`). -/
+theorem lemma_3 {k a v : ℤ} {φ : HPoly A n} (hφ : φ ∈ hMonSpin 𝔊 a (k - a - 1) v)
+    (h₁ : (a : ℂ) + n - v ≠ 0) (h₂ : (k : ℂ) - a - 1 + v ≠ 0) :
+    (hPsi 𝔊 k a v φ ∈ hMonDeg 𝔊 k ∧ (hPolyDW 𝔊).hDirac (hPsi 𝔊 k a v φ) = φ ∧
+      (hPolyDW 𝔊).hDiracDagger (hPsi 𝔊 k a v φ) = φ) ∧
+    ((hPolyDW 𝔊).hz * (hPolyDW 𝔊).hDirac + (hPolyDW 𝔊).hDirac * (hPolyDW 𝔊).hz =
+        (hPolyDW 𝔊).spinEuler + (hPolyDW 𝔊).hEuler ∧
+      (hPolyDW 𝔊).hzDagger * (hPolyDW 𝔊).hDirac + (hPolyDW 𝔊).hDirac * (hPolyDW 𝔊).hzDagger = 0 ∧
+      (hPolyDW 𝔊).hz * (hPolyDW 𝔊).hDiracDagger + (hPolyDW 𝔊).hDiracDagger * (hPolyDW 𝔊).hz = 0 ∧
+      (hPolyDW 𝔊).hzDagger * (hPolyDW 𝔊).hDiracDagger +
+          (hPolyDW 𝔊).hDiracDagger * (hPolyDW 𝔊).hzDagger =
+        ((n : Module.End ℂ (HPoly A n)) - (hPolyDW 𝔊).spinEuler) + (hPolyDW 𝔊).hEulerDagger) := sorry
+
+/-- **[BDS10, Proposition 2], p. 14**: `Im ∂̃_z = Im ∂̃_z† = ⨁_{a=0}^{k−1} ⨁_{v=1}^{n−1}
+M^{(v)}_{a,k−a−1}`. -/
+theorem proposition_2 (k : ℤ) :
+    (hMonDeg 𝔊 k).map (hPolyDW 𝔊).hDirac = (hMonDeg 𝔊 k).map (hPolyDW 𝔊).hDiracDagger ∧
+    (hMonDeg 𝔊 k).map (hPolyDW 𝔊).hDirac =
+      ⨆ a ∈ Finset.Icc 0 (k - 1), ⨆ v ∈ Finset.Icc 1 ((n : ℤ) - 1), hMonSpin 𝔊 a (k - a - 1) v := sorry
+
+/-- **[BDS10, Theorem 1, (12)], p. 15**: `M_k = (⨁_{a=0}^{k} ⨁_{v=0}^{n} M^{(v)}_{a,k−a}) ⊕
+⨁_{a=0}^{k−1} ⨁_{v=1}^{n−1} (z/(a + n − v) + z†/(k − a − 1 + v)) M^{(v)}_{a,k−a−1}`, every sum
+direct. -/
+theorem theorem_1 (k : ℤ) :
+    hMonDeg 𝔊 k = hHMonDeg 𝔊 k ⊔ hPsiSum 𝔊 k ∧ Disjoint (hHMonDeg 𝔊 k) (hPsiSum 𝔊 k) ∧
+    hHMonDeg 𝔊 k = ⨆ a ∈ Finset.Icc 0 k, ⨆ v ∈ Finset.Icc 0 (n : ℤ), hMonSpin 𝔊 a (k - a) v ∧
+    iSupIndep (fun x : ℤ × ℤ × ℤ => hMonSpin 𝔊 x.1 x.2.1 x.2.2) ∧
+    iSupIndep fun x : {x : ℤ × ℤ //
+        x.1 ∈ Finset.Icc 0 (k - 1) ∧ x.2 ∈ Finset.Icc 1 ((n : ℤ) - 1)} =>
+      (hMonSpin 𝔊 x.1.1 (k - x.1.1 - 1) x.1.2).map (hPsi 𝔊 k x.1.1 x.1.2) := sorry
+
+/-- **[BDS10, §6], p. 15**, the projections of Theorem 1: for the component `P^{(v)}_{a,k−a}` of
+`M_k ∈ M_k`, `g^{(v−1)}_{a−1,k−a} = ∂_z P^{(v)}_{a,k−a}`,
+`g^{(v+1)}_{a,k−a−1} = ∂_z† P^{(v)}_{a,k−a}` and
+`f^{(v)}_{a,k−a} = (1 − z∂_z/(a + n − v) − z†∂_z†/(k − a + v)) P^{(v)}_{a,k−a}` are spherical
+Hermitean monogenics. -/
+theorem theorem_1_projection {k : ℤ} {f : HPoly A n} (hf : f ∈ hMonDeg 𝔊 k) (a v : ℤ) :
+    (hPolyDW 𝔊).hDirac (hComp 𝔊 (a, k - a, v) f) ∈ hMonSpin 𝔊 (a - 1) (k - a) (v - 1) ∧
+    (hPolyDW 𝔊).hDiracDagger (hComp 𝔊 (a, k - a, v) f) ∈ hMonSpin 𝔊 a (k - a - 1) (v + 1) ∧
+    hComp 𝔊 (a, k - a, v) f -
+        ((a : ℂ) + n - v)⁻¹ • (hPolyDW 𝔊).hz ((hPolyDW 𝔊).hDirac (hComp 𝔊 (a, k - a, v) f)) -
+        ((k : ℂ) - a + v)⁻¹ •
+          (hPolyDW 𝔊).hzDagger ((hPolyDW 𝔊).hDiracDagger (hComp 𝔊 (a, k - a, v) f)) ∈
+      hMonSpin 𝔊 a (k - a) v := sorry
+
+/-- **[BDS10, §6], pp. 16–17**, (8) from (7) and (12), with the projections: for
+`H ∈ H^{(v)}_{a,b}`, `k = a + b`, `u = (∂_z† ∧ ∂_z) H/(k + n − 1)`,
+`G₁ = (∂_z − z†/(b − 1 + v) ∂_z† ∧ ∂_z) H/(a + n − v)`,
+`G₂ = (∂_z† + z/(a − 1 + n − v) ∂_z† ∧ ∂_z) H/(b + v)` and
+`f = H − z G₁ − z† G₂ − (z z†/(b − 1 + v) − z† z/(a − 1 + n − v)) u` are in
+`M^{(v)}_{a−1,b−1}`, `M^{(v−1)}_{a−1,b}`, `M^{(v+1)}_{a,b−1}`, `M^{(v)}_{a,b}`. -/
+theorem section_6_projection_8 {a b v : ℤ} {H : HPoly A n} (hH : H ∈ hHarmSpin 𝔊 a b v) :
+    ((a : ℂ) + b + n - 1)⁻¹ • (hPolyDW 𝔊).hDiracDagger ((hPolyDW 𝔊).hDirac H) ∈
+        hMonSpin 𝔊 (a - 1) (b - 1) v ∧
+    ((a : ℂ) + n - v)⁻¹ • ((hPolyDW 𝔊).hDirac H - ((b : ℂ) - 1 + v)⁻¹ •
+        (hPolyDW 𝔊).hzDagger ((hPolyDW 𝔊).hDiracDagger ((hPolyDW 𝔊).hDirac H))) ∈
+        hMonSpin 𝔊 (a - 1) b (v - 1) ∧
+    ((b : ℂ) + v)⁻¹ • ((hPolyDW 𝔊).hDiracDagger H + ((a : ℂ) - 1 + n - v)⁻¹ •
+        (hPolyDW 𝔊).hz ((hPolyDW 𝔊).hDiracDagger ((hPolyDW 𝔊).hDirac H))) ∈
+        hMonSpin 𝔊 a (b - 1) (v + 1) ∧
+    H - (hPolyDW 𝔊).hz (((a : ℂ) + n - v)⁻¹ • ((hPolyDW 𝔊).hDirac H - ((b : ℂ) - 1 + v)⁻¹ •
+        (hPolyDW 𝔊).hzDagger ((hPolyDW 𝔊).hDiracDagger ((hPolyDW 𝔊).hDirac H)))) -
+      (hPolyDW 𝔊).hzDagger (((b : ℂ) + v)⁻¹ • ((hPolyDW 𝔊).hDiracDagger H +
+        ((a : ℂ) - 1 + n - v)⁻¹ •
+          (hPolyDW 𝔊).hz ((hPolyDW 𝔊).hDiracDagger ((hPolyDW 𝔊).hDirac H)))) -
+      hTop 𝔊 a b v (((a : ℂ) + b + n - 1)⁻¹ •
+        (hPolyDW 𝔊).hDiracDagger ((hPolyDW 𝔊).hDirac H)) ∈ hMonSpin 𝔊 a b v := sorry
+
+end Hermitean
+
+/-! ### §7: the Hermitean dimensions, in `ℂ[z, zᶜ] ⊗ ℂ_{2n}` with `S = ℂ_{2n} I` -/
+
+section HermiteanDimensions
+
+variable {n : ℕ}
+
+/-- **[BDS10, §7], p. 17**: `dim S^{(v)} = C(n, v)`, `S^{(v)}` the part of `S = ℂ_{2n} I` where
+`β` acts as `n − v`. -/
+theorem dim_S_v {v : ℕ} (hv : v ≤ n) :
+    Module.finrank ℂ (spinorPart (complexEucGens (n + n)) (complexEucGens (n + n)).hermIdem v) =
+      n.choose v := sorry
+
+/-- **[BDS10, §7], p. 17**: `dim P^{(v)}_{a,b} = D^a_n D^b_n dim S^{(v)} = C(n, v) D^a_n D^b_n`,
+`D^a_n = C(n + a − 1, a)`. -/
+theorem dim_P_v {v : ℕ} (hv : v ≤ n) (a b : ℕ) :
+    Module.finrank ℂ ↥(hPolySpin (complexEucGens (n + n)) a b v ⊓
+        hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem) =
+      (n + a - 1).choose a * (n + b - 1).choose b *
+        Module.finrank ℂ (spinorPart (complexEucGens (n + n)) (complexEucGens (n + n)).hermIdem v) ∧
+    Module.finrank ℂ ↥(hPolySpin (complexEucGens (n + n)) a b v ⊓
+        hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem) =
+      n.choose v * (n + a - 1).choose a * (n + b - 1).choose b := sorry
+
+/-- **[BDS10, §7], p. 18**, from (4) of [BDeSES10]: for `n ≥ 1` and `a, b > 0`,
+`h^{(v)}_{a,b} = dim H^{(v)}_{a,b}(ℝ^{2n}; S) = C(n, v) (D^a_n D^b_n − D^{a−1}_n D^{b−1}_n)`. -/
+theorem dim_H_v (hn : 0 < n) {v : ℕ} (hv : v ≤ n) {a b : ℕ} (ha : 0 < a) (hb : 0 < b) :
+    Module.finrank ℂ ↥(hHarmSpin (complexEucGens (n + n)) a b v ⊓
+        hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem) =
+      n.choose v * ((n + a - 1).choose a * (n + b - 1).choose b -
+        (n + (a - 1) - 1).choose (a - 1) * (n + (b - 1) - 1).choose (b - 1)) := sorry
+
+/-- **[BDS10, §7], p. 18, (13), corrected**: from (8), for `a, b ≥ 0`, `0 ≤ v ≤ n`,
+`h^{(v)}_{a,b} = m^{(v)}_{a,b} + m^{(v−1)}_{a−1,b} + m^{(v+1)}_{a,b−1} + m^{(v)}_{a−1,b−1}`, the
+last term dropped when `b − 1 + v = 0` or `a − 1 + n − v = 0`. -/
+theorem equation_13 {a b v : ℤ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hv0 : 0 ≤ v) (hvn : v ≤ n) :
+    Module.finrank ℂ ↥(hHarmSpin (complexEucGens (n + n)) a b v ⊓
+        hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem) =
+      Module.finrank ℂ ↥(hMonSpin (complexEucGens (n + n)) a b v ⊓
+          hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem) +
+        Module.finrank ℂ ↥(hMonSpin (complexEucGens (n + n)) (a - 1) b (v - 1) ⊓
+          hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem) +
+        Module.finrank ℂ ↥(hMonSpin (complexEucGens (n + n)) a (b - 1) (v + 1) ⊓
+          hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem) +
+        (if b - 1 + v = 0 ∨ a - 1 + n - v = 0 then 0 else
+          Module.finrank ℂ ↥(hMonSpin (complexEucGens (n + n)) (a - 1) (b - 1) v ⊓
+            hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem)) := sorry
+
+/-- **[BDS10, §7], p. 20**: for `n ≥ 1` and `0 < v < n`,
+`m^{(v)}_{a,b} = (a + b + n)/(a + n − v) · C(b + v − 1, b) C(b + n − 1, n − v − 1) C(a + n − 1, a)`,
+the closed form the paper obtains from the Weyl dimension formula with hook numbers and checks
+against (13). -/
+theorem section_7_closed_form (hn : 0 < n) {a b v : ℕ} (hv : 0 < v) (hvn : v < n) :
+    (Module.finrank ℂ ↥(hMonSpin (complexEucGens (n + n)) a b v ⊓
+        hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem) : ℚ) =
+      ((a : ℚ) + b + n) / ((a : ℚ) + n - v) * ((b + v - 1).choose b : ℚ) *
+        ((b + n - 1).choose (n - v - 1) : ℚ) * ((a + n - 1).choose a : ℚ) := sorry
+
+/-- **[BDS10, §7], p. 20**: `m^{(0)}_{a,0} = dim P^{(0)}_{a,0} = D^a_n = C(a + n − 1, a)` and
+`m^{(n)}_{0,b} = dim P^{(n)}_{0,b} = D^b_n = C(b + n − 1, b)`, `n ≥ 1`. -/
+theorem section_7_zero_top (hn : 0 < n) (a b : ℕ) :
+    Module.finrank ℂ ↥(hMonSpin (complexEucGens (n + n)) a 0 0 ⊓
+        hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem) = (a + n - 1).choose a ∧
+      Module.finrank ℂ ↥(hMonSpin (complexEucGens (n + n)) 0 b n ⊓
+        hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem) = (b + n - 1).choose b := sorry
+
+end HermiteanDimensions
+
 /-! ### Errata -/
 
 /-- **[BDS10, §4], p. 9, as printed — false**: for `m ≥ 1`, the polynomials invariant under
@@ -399,5 +675,22 @@ theorem section_4_invariants_printed {m : ℕ} (hm : 0 < m) :
     ¬ ∀ f : CliffordPolynomial m, PinInvariantFunPrinted (cliffordPolynomialRealize m f) ↔
       ∃ (N : ℕ) (a : ℕ → ℝ), f = ∑ p ∈ Finset.range N,
         polynomialPositionPower p (CliffordPolynomial.ofClifford (algebraMap ℝ _ (a p))) := sorry
+
+/-- **[BDS10, §7], p. 18, (13) as printed — false**: for `n ≥ 1`, `h^{(v)}_{a,b} =
+m^{(v)}_{a,b} + m^{(v−1)}_{a−1,b} + m^{(v+1)}_{a,b−1} + m^{(v)}_{a−1,b−1}` fails at `a = b = 1`,
+`v = 0`, where the last term counts `z z† M^{(0)}_{0,0}`, which is `{0}`, with
+`m^{(0)}_{0,0} = 1`.  Corrected in `equation_13`. -/
+theorem equation_13_printed {n : ℕ} (hn : 0 < n) :
+    ¬ ∀ a b v : ℤ, 0 ≤ a → 0 ≤ b → 0 ≤ v → v ≤ n →
+      Module.finrank ℂ ↥(hHarmSpin (complexEucGens (n + n)) a b v ⊓
+          hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem) =
+        Module.finrank ℂ ↥(hMonSpin (complexEucGens (n + n)) a b v ⊓
+            hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem) +
+          Module.finrank ℂ ↥(hMonSpin (complexEucGens (n + n)) (a - 1) b (v - 1) ⊓
+            hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem) +
+          Module.finrank ℂ ↥(hMonSpin (complexEucGens (n + n)) a (b - 1) (v + 1) ⊓
+            hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem) +
+          Module.finrank ℂ ↥(hMonSpin (complexEucGens (n + n)) (a - 1) (b - 1) v ⊓
+            hSpinorVal (n := n) (complexEucGens (n + n)).hermIdem) := sorry
 
 end CliffordAnalysis.Comparator.BDS10
