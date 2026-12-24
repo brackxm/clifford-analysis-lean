@@ -76,15 +76,15 @@ private theorem zlVar_ne_zlcVar (j k : Fin m) : zlVar m j ≠ zlcVar m k := by
 private theorem zLastVar_ne_zcLastVar : zLastVar m ≠ zcLastVar m := by
   simp [Fin.ext_iff]
 
-private theorem pderiv_zLast_zlNormSq : pderiv (zLastVar m) (zlNormSq m) = 0 := by
+theorem pderiv_zLast_zlNormSq : pderiv (zLastVar m) (zlNormSq m) = 0 := by
   simp only [zlNormSq, map_sum, Derivation.leibniz, pderiv_X_of_ne (zlVar_ne_zLastVar _),
     pderiv_X_of_ne (zlcVar_ne_zLastVar _), smul_zero, add_zero, Finset.sum_const_zero]
 
-private theorem pderiv_zcLast_zlNormSq : pderiv (zcLastVar m) (zlNormSq m) = 0 := by
+theorem pderiv_zcLast_zlNormSq : pderiv (zcLastVar m) (zlNormSq m) = 0 := by
   simp only [zlNormSq, map_sum, Derivation.leibniz, pderiv_X_of_ne (zlVar_ne_zcLastVar _),
     pderiv_X_of_ne (zlcVar_ne_zcLastVar _), smul_zero, add_zero, Finset.sum_const_zero]
 
-private theorem pderiv_zlVar_zlNormSq (j : Fin m) :
+theorem pderiv_zlVar_zlNormSq (j : Fin m) :
     pderiv (zlVar m j) (zlNormSq m) = X (zlcVar m j) := by
   simp only [zlNormSq, map_sum, Derivation.leibniz, smul_eq_mul]
   rw [Finset.sum_eq_single j]
@@ -95,7 +95,7 @@ private theorem pderiv_zlVar_zlNormSq (j : Fin m) :
     rw [pderiv_X_of_ne h1, pderiv_X_of_ne (zlVar_ne_zlcVar j k).symm]; ring
   · simp
 
-private theorem pderiv_zlcVar_zlNormSq (j : Fin m) :
+theorem pderiv_zlcVar_zlNormSq (j : Fin m) :
     pderiv (zlcVar m j) (zlNormSq m) = X (zlVar m j) := by
   simp only [zlNormSq, map_sum, Derivation.leibniz, smul_eq_mul]
   rw [Finset.sum_eq_single j]
@@ -106,22 +106,22 @@ private theorem pderiv_zlcVar_zlNormSq (j : Fin m) :
     rw [pderiv_X_of_ne h1, pderiv_X_of_ne (zlVar_ne_zlcVar k j)]; ring
   · simp
 
-private theorem pderiv_zlVar_zLast (j : Fin m) : pderiv (zlVar m j) (X (zLastVar m) : HZPoly (m + 1)) = 0 :=
+theorem pderiv_zlVar_zLast (j : Fin m) : pderiv (zlVar m j) (X (zLastVar m) : HZPoly (m + 1)) = 0 :=
   pderiv_X_of_ne (zlVar_ne_zLastVar j).symm
 
-private theorem pderiv_zlVar_zcLast (j : Fin m) : pderiv (zlVar m j) (X (zcLastVar m) : HZPoly (m + 1)) = 0 :=
+theorem pderiv_zlVar_zcLast (j : Fin m) : pderiv (zlVar m j) (X (zcLastVar m) : HZPoly (m + 1)) = 0 :=
   pderiv_X_of_ne (zlVar_ne_zcLastVar j).symm
 
-private theorem pderiv_zlcVar_zLast (j : Fin m) : pderiv (zlcVar m j) (X (zLastVar m) : HZPoly (m + 1)) = 0 :=
+theorem pderiv_zlcVar_zLast (j : Fin m) : pderiv (zlcVar m j) (X (zLastVar m) : HZPoly (m + 1)) = 0 :=
   pderiv_X_of_ne (zlcVar_ne_zLastVar j).symm
 
-private theorem pderiv_zlcVar_zcLast (j : Fin m) : pderiv (zlcVar m j) (X (zcLastVar m) : HZPoly (m + 1)) = 0 :=
+theorem pderiv_zlcVar_zcLast (j : Fin m) : pderiv (zlcVar m j) (X (zcLastVar m) : HZPoly (m + 1)) = 0 :=
   pderiv_X_of_ne (zlcVar_ne_zcLastVar j).symm
 
-private theorem pderiv_zLast_zcLast : pderiv (zLastVar m) (X (zcLastVar m) : HZPoly (m + 1)) = 0 :=
+theorem pderiv_zLast_zcLast : pderiv (zLastVar m) (X (zcLastVar m) : HZPoly (m + 1)) = 0 :=
   pderiv_X_of_ne zLastVar_ne_zcLastVar.symm
 
-private theorem pderiv_zcLast_zLast : pderiv (zcLastVar m) (X (zLastVar m) : HZPoly (m + 1)) = 0 :=
+theorem pderiv_zcLast_zLast : pderiv (zcLastVar m) (X (zLastVar m) : HZPoly (m + 1)) = 0 :=
   pderiv_X_of_ne zLastVar_ne_zcLastVar
 
 /-! ## The monomials `|z̲|^{2i} z_n^{p−i} (z_nᶜ)^{q−i}` -/

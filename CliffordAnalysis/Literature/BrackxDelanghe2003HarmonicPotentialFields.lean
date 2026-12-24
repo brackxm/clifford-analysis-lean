@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.CK.HomogeneousHarmonicPotential
 public import CliffordAnalysis.FunctionTheory.HarmonicPotentialField
 
 /-!
@@ -91,7 +90,7 @@ it from [3] ([BDS02]); Remark 2.2 (history); the identification of Remark 2.4 an
 `ε₁ = ē₀e₁` with `i` (commentary).
 
 The section *Errata* states, for the paper's and the corrigendum's errors that the library
-refutes, the printed form and its failure, each proved by one declaration (`decisions.md` D25).
+refutes, the printed form and its failure, each proved by one declaration.
 The paper's (4.2) fails because `h̃_{k−1} = ∂₀U(0, x)`, asserted on p. 270 (and again in the
 corrigendum, p. 2) to be harmonic, is not: for harmonic `h̃_{k−1}` the printed (4.2) would solve
 (4.1).  The original (4.4), (4.8) and Theorem 4.2's claim that `H̃_{k+1}` is harmonic, and the

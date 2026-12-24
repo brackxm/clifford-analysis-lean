@@ -550,6 +550,41 @@ theorem hSphereForm_brWordSet_eq_zero {c d c' d' s s' : ℕ} {N N' : HPoly A (k 
       map_smul]
     rw [hSphereForm_hzListOp_eq_zero b hG' (by omega) hH hD hDd hH' hD' hDd' hβ' h0, smul_zero]
 
+/-- **The summands of the branching (13) are orthogonal** ([BDeSL12, Theorem 2, p. 306]): for
+`h`-monogenics `N`, `N'` of `ℂ^{n−1}` killed by `𝔣_n`, of bidegrees and spinor degrees `(c, d, s)`,
+`(c', d', s')` with `(c, d, s) ≠ (c', d', s')`, the summands `X^{n,r,s}_{a,b,c,d} N`,
+`X^{n,r,s'}_{a,b,c',d'} N'` (`brOp`, lifted) are orthogonal in `L²(S^{2n−1})`. -/
+theorem hSphereForm_brOp_hLift_eq_zero {r a b₀ s s' : ℕ} {x x' : Fin (a + 1) × Fin (b₀ + 1) × Fin 2}
+    {N N' : HPoly A (k + 1)}
+    (hN : N ∈ hMonSpin (hckRestrictGens 𝔊) x.1 x.2.1 (((k + 1 : ℕ) : ℤ) - s))
+    (hN' : N' ∈ hMonSpin (hckRestrictGens 𝔊) x'.1 x'.2.1 (((k + 1 : ℕ) : ℤ) - s'))
+    (hw : coefOp (𝔊.witt (Fin.last (k + 1))) N = 0)
+    (hw' : coefOp (𝔊.witt (Fin.last (k + 1))) N' = 0)
+    (hne : ((x.1 : ℕ), (x.2.1 : ℕ), s) ≠ ((x'.1 : ℕ), (x'.2.1 : ℕ), s')) :
+    hSphereForm b (brOp 𝔊 r a b₀ x (hLift A (k + 1) N)) (brOp 𝔊 r a b₀ x' (hLift A (k + 1) N')) = 0 := by
+  obtain ⟨hH, hβ, hD, hDd⟩ := mem_hMonSpin_restrict_iff.1 hN
+  obtain ⟨hH', hβ', hD', hDd'⟩ := mem_hMonSpin_restrict_iff.1 hN'
+  have hG' := hckRestrictGens_skew b hG
+  have hhom : ∀ {c d : ℕ} (y : Fin (a + 1) × Fin (b₀ + 1) × Fin 2) {M : HPoly A (k + 1)},
+      M ∈ hPolyHom A (k + 1) c d → (y.1 : ℕ) = c → (y.2.1 : ℕ) = d →
+      brOp 𝔊 r a b₀ y (hLift A (k + 1) M) ∈ hPolyHom A (k + 1 + 1) a b₀ := by
+    intro c d y M hM h1 h2
+    have hL := hLift_mem_hPolyHom (k := (c : ℤ)) (l := (d : ℤ)) hM
+    rw [← h1, ← h2] at hL
+    unfold brOp
+    split_ifs
+    · exact brX_mem_hPolyHom r a b₀ _ _ hL
+    · exact brXd_mem_hPolyHom r a b₀ _ _ hL
+  rw [← hGaussForm_eq_zero_iff b (by omega) (hhom x hH rfl rfl) (hhom x' hH' rfl rfl)]
+  have h0 : hSphereForm b N N' = 0 := by
+    by_cases hcd : (x.1 : ℕ) = x'.1 ∧ (x.2.1 : ℕ) = x'.2.1
+    · have hs : s ≠ s' := fun h => hne (by rw [hcd.1, hcd.2, h])
+      exact hSphereForm_eq_zero_of_spinEuler_ne b hG' hβ hβ' hs
+    · exact hSphereForm_eq_zero_of_bidegree_ne b hH hD hDd hH' hD' hDd' hcd
+  exact hGaussForm_eq_zero_of_mem_span b (by omega) (brWordSet_mem_hPolyHom hH)
+    (brWordSet_mem_hPolyHom hH') (hSphereForm_brWordSet_eq_zero b hG hN hN' hw hw' h0)
+    (brOp_hLift_mem_span r a b₀ x _) (brOp_hLift_mem_span r a b₀ x' _)
+
 end Branching
 
 /-! ## The orthogonality -/

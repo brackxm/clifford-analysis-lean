@@ -26,7 +26,7 @@ the spherical monogenics of each degree and is unitary for the sphere pairings o
 The real statements — `orthogonalIsometry`, `orthogonalSphereHomeomorph`, the rotation invariance of
 `σ` (`measurePreserving_orthogonalSphereHomeomorph`), `scalarLaplacian_scalarLinearSubst`,
 `scalarOrthogonalActionHom` and the unitary action `sphereOrthogonalLp` on `L²(σ)` — are
-`ClassicalAnalysis/SphericalHarmonics/Rotation.lean`, split from this file on 2026-12-02 (decision D26).
+`ClassicalAnalysis/SphericalHarmonics/Rotation.lean`, split from this file on 2026-12-02.
 Here:
 
 * `of_spinMatrix_mem_orthogonalGroup`, `orthogonalMatrix_spinOrthogonal` — the conjugation matrices

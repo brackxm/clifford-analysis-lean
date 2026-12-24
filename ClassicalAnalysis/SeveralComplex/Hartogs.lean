@@ -12,7 +12,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 /-!
 # The Hartogs extension theorem
 
-Stage S2a of the `∂̄`-problem (plan item 82), its second half: **Hartogs' extension theorem**
+The second step of the `∂̄`-problem, its second half: **Hartogs' extension theorem**
 (Hörmander, *An Introduction to Complex Analysis in Several Variables*, Theorem 2.3.2). For
 `Ω ⊆ ℂⁿ` open, `n ≥ 2`, `K ⊆ Ω` compact with `Ω ∖ K` connected, every function holomorphic on
 `Ω ∖ K` is the restriction of a function holomorphic on `Ω`.

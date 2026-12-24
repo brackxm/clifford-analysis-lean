@@ -89,7 +89,7 @@ the Dirac operator, monogenicity, the spherical means `Σ⁰_p`, the distributio
 the commentary of the conclusions.
 
 The section *Errata* states, for the papers' errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25).
+its failure, each proved by one declaration.
 
 This file is [BDeS04c]'s reference key: `references.md` points here and records how the papers were
 read.

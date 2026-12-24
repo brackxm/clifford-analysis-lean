@@ -66,8 +66,10 @@ theorem aestronglyMeasurable_comp_weight {L M : Type*} [NormedAddCommGroup L]
   have hc : ContinuousOn (fun y => k (x, y)) S := hk.comp (by fun_prop) fun y hy => hx y hy
   exact hg.comp_aestronglyMeasurable₂ (hc.aestronglyMeasurable hSm) hw.restrict
 
-/-- **Differentiation under the integral against an integrable weight.** -/
-theorem hasFDerivAt_integral_clm_apply (hW : IsOpen W) (hK : ContDiffOn ℝ ∞ K W)
+/-- **Differentiation under the integral against an integrable weight**, for a kernel of class
+`C¹` on `W`. -/
+theorem hasFDerivAt_integral_clm_apply_of_contDiffOn_one (hW : IsOpen W)
+    (hK : ContDiffOn ℝ 1 K W)
     (hS : IsCompact S) (hw : Integrable w μ) (hwS : ∀ y ∉ S, w y = 0) (B : E →L[ℝ] F →L[ℝ] G)
     (hU : IsOpen U) (hUW : ∀ x ∈ U, ∀ y ∈ S, (x, y) ∈ W) {x₀ : H} (hx₀ : x₀ ∈ U) :
     Integrable (fun y => (B.flip (w y)).comp ((fderiv ℝ K (x₀, y)).comp
@@ -142,6 +144,17 @@ theorem hasFDerivAt_integral_clm_apply (hW : IsOpen W) (hK : ContDiffOn ℝ ∞ 
       exact (B.flip (w y)).hasFDerivAt.comp x (hd.comp x hl)
     · simp only [F', hwS y hy, map_zero, ContinuousLinearMap.zero_comp]
       exact hasFDerivAt_const 0 x
+
+/-- **Differentiation under the integral against an integrable weight.** -/
+theorem hasFDerivAt_integral_clm_apply (hW : IsOpen W) (hK : ContDiffOn ℝ ∞ K W)
+    (hS : IsCompact S) (hw : Integrable w μ) (hwS : ∀ y ∉ S, w y = 0) (B : E →L[ℝ] F →L[ℝ] G)
+    (hU : IsOpen U) (hUW : ∀ x ∈ U, ∀ y ∈ S, (x, y) ∈ W) {x₀ : H} (hx₀ : x₀ ∈ U) :
+    Integrable (fun y => (B.flip (w y)).comp ((fderiv ℝ K (x₀, y)).comp
+      (ContinuousLinearMap.inl ℝ H P))) μ ∧
+    HasFDerivAt (fun x => ∫ y, B (K (x, y)) (w y) ∂μ)
+      (∫ y, (B.flip (w y)).comp ((fderiv ℝ K (x₀, y)).comp (ContinuousLinearMap.inl ℝ H P)) ∂μ)
+      x₀ :=
+  hasFDerivAt_integral_clm_apply_of_contDiffOn_one hW (hK.of_le (by simp)) hS hw hwS B hU hUW hx₀
 
 /-- **The directional derivative under the integral**:
 `∂ᵥ ∫ B(K(x, y), w(y)) dμ(y) = ∫ B(DK(x, y)(v, 0), w(y)) dμ(y)`. -/

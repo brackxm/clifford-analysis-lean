@@ -32,7 +32,7 @@ Here, for every such algebra and basis (the Clifford algebras `R_{0,m}` and `ℝ
 
 Moved out of `CliffordAnalysis/Spherical/SphericalMonogenicConvolution.lean` and
 `CliffordAnalysis/Spherical/GeneralizedHilbertSobolev.lean`, which use no Clifford algebra for it
-(decision D26).
+(to the Clifford-free library).
 
 See the reference key in `references.md`.
 -/

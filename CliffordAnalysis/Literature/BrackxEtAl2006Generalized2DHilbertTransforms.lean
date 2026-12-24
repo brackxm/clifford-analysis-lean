@@ -114,7 +114,7 @@ remark on notation); the spherical means
 `Σ⁽ᵏ⁾_p` enter through the finite parts: `section_3_normalization_T` is `T*_{λ,p}` as
 `⟨Fp r₊^{λ+p_e+1}, Σ⁰_p[φ]⟩` (`weightedFinitePart`, `r^{p−p_e} = r^{p % 2}`).
 
-The section *Errata* states the printed forms the library refutes (`decisions.md` D25).  Several are
+The section *Errata* states the printed forms the library refutes.  Several are
 [BDKD05bb]'s, kept at `m = 2` (Lemma 5.4, Proposition 5.3 (i), "no analogue of `P(4)`", Remark 5.8);
 the others come from carrying `Cl_{0,m}`'s signs (`eⱼ² = −1`) into `ℝ_{2,0}`: the sign of
 Proposition 3.5 (iii), of (5.2), of the exceptional values `(−1)ᵖ` for `(−1)ˡ` (`T*_{−4} = −¼Δδ`,

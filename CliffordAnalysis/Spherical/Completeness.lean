@@ -24,7 +24,7 @@ polynomials.  This file proves that, taken over all degrees, they are **complete
 The real statements — Stone–Weierstrass on the sphere, the density of the spherical harmonics in
 `C(S^{n−1}, ℝ)` and in `L²(σ)` (`iSup_sphericalHarmonicLp_topologicalClosure`) — are
 `ClassicalAnalysis/SphericalHarmonics/Completeness.lean`, split from this file on 2026-12-02
-(decision D26).  Here:
+(to the Clifford-free library).  Here:
 
 * `exists_harmonic_sphereRestrict_eq`, `sphereRestrict_mem_sphericalMonogenicSpan` — the
   Clifford-valued versions: every Clifford polynomial agrees on the sphere with a harmonic one,

@@ -23,11 +23,11 @@ algebra over the operator relations the library already has.
 The identity needs nothing but `D² = −Δ`, the anticommutator `DX + XD = −2E − n`, and the
 commutator `[E, D] = −D`: the Euler terms cancel and the `n f` terms cancel, leaving
 `2 D f`.  It is the first consumer of `Polynomial/OperatorRelations.lean`, which
-`docs/plan.md` §5 records as once advertised as a foundation and used by nothing.
+was once advertised as a foundation and used by nothing.
 
 The smooth-level statement, which is the source's, is `Smooth/Position.lean`, through its
 product rule for `x f`; the inversion, which the source reaches through this criterion and the
-Kelvin transform, is proved directly in `Smooth/Inversion.lean`.  See `docs/decisions.md` D5.
+Kelvin transform, is proved directly in `Smooth/Inversion.lean`.
 -/
 
 @[expose] public section

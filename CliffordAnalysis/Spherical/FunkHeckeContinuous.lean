@@ -336,7 +336,7 @@ theorem funkHeckeCoefficient_eq_intervalIntegral_of_continuousOn (hn : 3 ≤ n) 
   set η : unitSphere n := ⟨u, hu⟩
   obtain ⟨F', hF', hFF'⟩ := exists_continuous_eqOn_Icc hF
   rw [funkHeckeCoefficient_congr_Icc hFF', funkHeckeCoefficient_eq_integral_gegenbauerPolynomial
-    hn hF' k η, integral_comp_inner_eq_intervalIntegral (by omega) (G := fun t => F' t *
+    hn k η, integral_comp_inner_eq_intervalIntegral (by omega) (G := fun t => F' t *
       (gegenbauerPolynomial (((n : ℝ) - 2) / 2) k).eval t)
       (hF'.mul (Polynomial.continuous _)).continuousOn η, mul_div_assoc,
     ← intervalIntegral.integral_div]

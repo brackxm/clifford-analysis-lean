@@ -63,7 +63,7 @@ exponent: the law (5.5) needs `1^α 1^β = 1^{α+β}`, which fails for the indep
 The scalar part — the branches `branchOnePow`, `branchNegOnePow`, the coefficients `rieszF`,
 `rieszG` with `rieszF_add`, `rieszG_add` and their zeros, and `rieszRadius` — is
 `ClassicalAnalysis/SpecialFunctions/RieszBranches.lean`, split from this file on 2026-12-02
-(decision D26).
+(to the Clifford-free library).
 
 See the reference key in `references.md`.
 -/

@@ -24,7 +24,7 @@ public import ClassicalAnalysis.Sphere.EuclideanPoint
 
 The branches enter as two integers `a` (for `1^α`) and `b` (for `(−1)^α`), the same for every
 exponent: the law (5.5) needs `1^α 1^β = 1^{α+β}`.  Split out of
-`CliffordAnalysis/Harmonic/Riesz/RieszSymbol.lean` on 2026-12-02 (decision D26), where the symbol in
+`CliffordAnalysis/Harmonic/Riesz/RieszSymbol.lean` on 2026-12-02, where the symbol in
 `ℂ ⊗ Cl_{0,n}` stays.
 
 See the reference key in `references.md`.

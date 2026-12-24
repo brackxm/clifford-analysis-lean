@@ -27,8 +27,8 @@ pp. 235–236]). This is the `N`-block form of `starProjection_biSphereRadialRes
 * `hasSum_polySphereRadialRestrictL2_polyaxialProjection` — `f = ∑_{(k)} Π_{(k)} f` in `L₂` of every
   product of spheres (Lemma 2.3.1 for polynomials).
 
-The point `polySphereRadialPoint` is `ClassicalAnalysis/Sphere/PolySphere.lean` (2026-12-02,
-decision D26).
+The point `polySphereRadialPoint` is `ClassicalAnalysis/Sphere/PolySphere.lean` (moved on
+2026-12-02).
 
 See the reference key in `references.md`.
 -/

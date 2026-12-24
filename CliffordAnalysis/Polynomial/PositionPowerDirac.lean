@@ -165,4 +165,27 @@ theorem polynomialDirac_polynomialPositionPower_succ
     have heven : Even (2 * j + 2) := ⟨j + 1, by ring⟩
     simp only [positionPowerDiracConstant, heven, ↓reduceIte]
 
+/-- **[PS10, Theorem 5, proof], odd `t`**: for `M` homogeneous monogenic of degree `k − t`,
+`t ≤ k`, `D(xᵗ M) = −(2k + n − t − 1) xᵗ⁻¹ M`. -/
+theorem polynomialDirac_polynomialPositionPower_of_odd {n k t : ℕ} {M : CliffordPolynomial n}
+    (hM : M ∈ homogeneousCliffordSubmodule n (k - t)) (hmono : PolynomialMonogenic M) (ht : t ≤ k)
+    (hodd : Odd t) :
+    polynomialDirac (polynomialPositionPower t M) =
+      -(((2 * k + n - t - 1 : ℕ) : ℝ) • polynomialPositionPower (t - 1) M) := by
+  obtain ⟨j, rfl⟩ := hodd
+  rw [polynomialDirac_polynomialPositionPower_odd hM hmono j, show 2 * j + 1 - 1 = 2 * j by omega,
+    show 2 * k + n - (2 * j + 1) - 1 = 2 * (k - (2 * j + 1)) + n + 2 * j by omega]
+
+/-- **[PS10, Theorem 5, proof], even `t`**: for `M` homogeneous monogenic,
+`D(xᵗ M) = −t xᵗ⁻¹ M`. -/
+theorem polynomialDirac_polynomialPositionPower_of_even {n l t : ℕ} {M : CliffordPolynomial n}
+    (hM : M ∈ homogeneousCliffordSubmodule n l) (hmono : PolynomialMonogenic M) (heven : Even t) :
+    polynomialDirac (polynomialPositionPower t M) =
+      -((t : ℝ) • polynomialPositionPower (t - 1) M) := by
+  obtain ⟨j, rfl⟩ := heven
+  rcases j with _ | j
+  · simpa [polynomialPositionPower, PolynomialMonogenic] using hmono
+  · rw [show j + 1 + (j + 1) = 2 * j + 2 by omega,
+      polynomialDirac_polynomialPositionPower_even hM hmono j, show 2 * j + 2 - 1 = 2 * j + 1 by omega]
+
 end CliffordAnalysis

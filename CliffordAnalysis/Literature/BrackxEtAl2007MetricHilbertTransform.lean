@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Hardy.MetricHilbertL2
+public import CliffordAnalysis.Hardy.MetricHilbertPlaneWave
 
 /-!
 # [BDKD07b]: A metric dependent Hilbert transform in Clifford analysis
@@ -19,6 +19,31 @@ pp. 447–448: the metric dependent Clifford toolbox, (1)–(2) (p. 447), `∂_g
 and their limits on `x⁰ = 0`. §4, pp. 450–451: `𝓗_g`, (3) (p. 450), the anisotropic Fourier
 transform (p. 450), (P1) (p. 450), (P2)–(P6) with (4) and the unitary `𝓗̃_g` (p. 451). §5,
 pp. 451–452: concluding remark, the mother metric (p. 452).
+
+**The conference version**, "A multidimensional Hilbert transform in anisotropic Clifford
+analysis," in K. Gürlebeck and C. Könke (eds.), *17th International Conference on the Application
+of Computer Science and Mathematics in Architecture and Civil Engineering* (IKM 2006), Weimar,
+12–14 July 2006 (bibliographic data from the PDF's header), was read in full as a version of the
+same paper (15 pp., cited by its PDF pages): the same sections, with the numbering Lemma 2.1,
+Remark 2.2, Lemmas 3.1–3.2, Proposition 3.3, (3.1)–(3.7), Proposition 3.4 = (P1)–(P6), §4 a plane
+wave example and §5 the concluding remarks. Its statements shared with the journal version are the
+declarations above: Lemma 3.1 = (3.1) is `section_5_det` (p. 7); Proposition 3.3 is
+`section_3_poisson_limit`, `section_3_hilbert_kernel` and the corrected
+`section_3_conj_poisson_limit` (p. 9; the conference version prints the same limit
+`H_g/√det G̃`, `section_3_conj_poisson_limit_printed`), and the limits of `𝒫_g[f]`, `𝒬_g[f]`
+after it (p. 10) are `section_3_poisson_transform_limit` and
+`section_3_conj_poisson_transform_limit` (printed as in the journal); (3.3) (p. 10) is
+`equation_3`, which the conference version prints correctly, `±½f` (its split of `C_g` and the
+limit of `Q_g` miss `ē₀e⁰` and `wδ`, and the two errors cancel); (3.4)–(3.6) (pp. 10–11) are
+`section_4_fourier`; Proposition 3.4 (p. 11) is `property_1`–`property_6`, (3.7) is `equation_4`,
+and the unitary `𝓗̃_g` (p. 12) is `section_4_unitary`; the isotropic `F[H] = i x̲/|x̲|` of the
+proof of (P3) (p. 12) and the isotropic half of the example (p. 13) are [BDKD07]'s
+`BDKD07.equation_6_1`, `BDKD07.equation_6_3` and `BDKD07.example_6_1`; §5 (pp. 14–15) is
+`section_5_det`, `section_5_two_solutions` and `section_5_mother_metric`. The section *The
+conference version* states what the journal version does not print: Lemma 2.1 with (2.2)–(2.7),
+Remark 2.2, `xy = −⟨x, y⟩_g + x ∧ y`, the second forms of `C_g`, `P_g`, `Q_g` (true for
+`g₀₁ = ⋯ = g₀ₘ = 0`), the proofs of Lemmas 3.1–3.2, (3.2) and the mass of Proposition 3.3's `h`,
+the anisotropic half of the example, and the conference version's errata.
 
 The paper's results the library proves, each stated as the paper states it and proved by one
 declaration of the library. The setting: the metric tensor `G̃ = (g_{kl})` on `ℝⁿ`, `n = m + 1`
@@ -78,12 +103,22 @@ Where the formal statement departs from the paper:
 * in §5 the second solution `(det G̃/det G + (G⁻¹)₁₁, (1, 0, …, 0))` is indexed from `0`; "the
   Hilbert transform does not determine `G̃`" is stated as: every `(g₀₀, u)` with
   `g₀₀ − uᵀG⁻¹u = c²/det G` gives a positive definite `G̃` with the same Hilbert kernel;
+* conference version: `|x⁰ + e⁰x̲|` is read as `((x⁰ + e⁰x̲)(x⁰ + e⁰x̲)‾)^{1/2}` (the frame norm
+  gives the same); the proof of Lemma 3.2 is stated through `G = BᵀB` (`metricFactor`) in place of
+  the eigenbasis `A` and `diag(μⱼ)`, its volume factor through `integral_metricSq_add_rpow`; the
+  plane wave `f` of §4 is a tempered distribution outside `L²`, and `𝓗_g[f] = c f` is stated as
+  `⟨𝓗_g f, φ⟩ = ⟨c f, φ⟩` through the transpose `−𝓗_g` of `𝓗_g = ∑ₖ aₖ ⊗ Rₖ` on the Schwartz `φ`
+  whose Fourier transform has compact support off the origin, in `ℂ ⊗ ℝ_{0,m+1}`; the intermediate
+  `F_g[f] = δ(G y̲ − a̲)` and `F_g⁻¹[δ(G y̲ − a̲)]` are not stated separately (the printed `F_g⁻¹`
+  lacks the factor `det G`, the source of the printed `(det G)³`); Remark 2.2's "for `m = 2` the
+  case of [Felsberg]" and §5's remarks (1)–(2) are not stated, nor the slip `𝓗_g[f] = H_g ∗ f`
+  (p. 14, for `ē⁰H_g ∗ f`);
 * not stated: §1, the signal-processing remarks, the name `g`-conjugate harmonic, the equivalence
   of (P3) with the boundedness of the symbol and of (P2) with the homogeneity of the kernel (each
   side is stated), and "many others may be found straightaway".
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25).
+its failure, each proved by one declaration.
 
 This file is [BDKD07b]'s reference key: `references.md` points here and records how the paper was
 read.
@@ -95,7 +130,9 @@ noncomputable section
 
 open Filter MeasureTheory Set Topology Matrix
 
-open scoped ContDiff Distributions ComplexInnerProductSpace TensorProduct
+open scoped ContDiff Distributions ComplexInnerProductSpace InnerProductSpace TensorProduct
+
+open scoped SchwartzMap FourierTransform
 
 open ClassicalAnalysis
 
@@ -617,5 +654,306 @@ theorem equation_3_printed :
             (-((1 / 2 : ℝ) • (cliffordConj (metricBasis Gt 0) * metricDualBasis Gt 0 * f x)) +
               (1 / 2 : ℝ) • metricHilbertTransform Gt f x))))) :=
   not_tendsto_metricCauchyIntegral_printed
+
+/-! ## The conference version ([BDKD07b, conference version], IKM 2006, pp. 1–15)
+
+The statements and claim-making displays of the conference version that the journal version does
+not print; the others are the journal version's statements above (see the module docstring). -/
+
+/-- **[BDKD07b, conference version, Lemma 2.1], p. 3**: `(gᵏˡ)_{k,l=1,…,m} = G⁻¹` if and only if
+(C1) `g₀₀g⁰⁰ = 1` and (C2) `g₀₁ = ⋯ = g₀ₘ = 0`. -/
+theorem conference_lemma_2_1 {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} (hG : Gt.PosDef) :
+    (Gt⁻¹).submatrix Fin.succ Fin.succ = (spatialBlock Gt)⁻¹ ↔
+      Gt 0 0 * Gt⁻¹ 0 0 = 1 ∧ mixedRow Gt = 0 :=
+  inv_submatrix_succ_eq_iff hG
+
+/-- **[BDKD07b, conference version, proof of Lemma 2.1], p. 3**: (C2) implies
+`g⁰¹ = ⋯ = g⁰ᵐ = 0`. -/
+theorem conference_lemma_2_1_dual {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} (hG : Gt.PosDef)
+    (hu : mixedRow Gt = 0) (k : Fin m) : Gt⁻¹ 0 k.succ = 0 := by
+  rw [inv_zero_succ hG, metricShift, hu, mulVec_zero, Pi.zero_apply, mul_zero, neg_zero]
+
+/-- **[BDKD07b, conference version, (2.2)–(2.6)], pp. 3–4**: the entries of `G̃G̃⁻¹ = 𝟏`,
+`∑ₛ gₖₛgˢˡ = δₖˡ`. -/
+theorem conference_equation_2_2 {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} (hG : Gt.PosDef)
+    (k l : Fin (m + 1)) : ∑ s, Gt k s * Gt⁻¹ s l = if k = l then 1 else 0 := by
+  simpa [Matrix.mul_apply, Matrix.one_apply] using
+    congrFun (congrFun (mul_nonsing_inv Gt (hG.isUnit.map Matrix.detMonoidHom)) k) l
+
+/-- **[BDKD07b, conference version, (2.7)], p. 4**: if `(gᵏˡ)_{k,l≥1} = G⁻¹`, then
+`g_{k0}g^{0l} = 0` for `k, l ≥ 1`. -/
+theorem conference_equation_2_7 {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} (hG : Gt.PosDef)
+    (h : (Gt⁻¹).submatrix Fin.succ Fin.succ = (spatialBlock Gt)⁻¹) (k l : Fin m) :
+    Gt k.succ 0 * Gt⁻¹ 0 l.succ = 0 :=
+  mul_inv_zero_succ_eq_zero hG h k l
+
+/-- **[BDKD07b, conference version, Remark 2.2], p. 4**: `(gᵏˡ)_{k,l≥1} = G⁻¹` exactly when the
+`e₀`-direction is orthogonal to `e₁, …, eₘ`, and exactly when `e⁰` is orthogonal to
+`e¹, …, eᵐ`. -/
+theorem conference_remark_2_2 {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} (hG : Gt.PosDef) :
+    ((Gt⁻¹).submatrix Fin.succ Fin.succ = (spatialBlock Gt)⁻¹ ↔ ∀ k : Fin m,
+      metricBasis Gt 0 * metricBasis Gt k.succ + metricBasis Gt k.succ * metricBasis Gt 0 = 0) ∧
+    ((Gt⁻¹).submatrix Fin.succ Fin.succ = (spatialBlock Gt)⁻¹ ↔ ∀ k : Fin m,
+      metricDualBasis Gt 0 * metricDualBasis Gt k.succ +
+        metricDualBasis Gt k.succ * metricDualBasis Gt 0 = 0) :=
+  ⟨(inv_submatrix_succ_eq_iff_mixedRow hG).trans (mixedRow_eq_zero_iff_metricBasis hG),
+    (inv_submatrix_succ_eq_iff_mixedRow hG).trans (mixedRow_eq_zero_iff_metricDualBasis hG)⟩
+
+/-- **[BDKD07b, conference version, §2], p. 5**: `xy = −⟨x, y⟩_g + x ∧ y`,
+`x ∧ y = ½ xᵏyˡ(eₖeₗ − eₗeₖ)`. -/
+theorem conference_section_2_wedge {n : ℕ} {Gt : Matrix (Fin n) (Fin n) ℝ} (hG : Gt.PosDef)
+    (x y : Fin n → ℝ) :
+    metricVector Gt x * metricVector Gt y = algebraMap ℝ (EuclideanCliffordAlgebra n)
+        (-metricInner Gt x y) + (1 / 2 : ℝ) • ∑ k, ∑ l, (x k * y l) •
+          (metricBasis Gt k * metricBasis Gt l - metricBasis Gt l * metricBasis Gt k) :=
+  metricVector_mul_eq_wedge hG x y
+
+/-- **[BDKD07b, conference version, §2], p. 6**: the norm in `C_g`'s second form,
+`|x⁰ + e⁰x̲|² = (x⁰ + e⁰x̲)(x⁰ + e⁰x̲)‾ = (x⁰)² + g⁰⁰|x̲|²_G`. -/
+theorem conference_section_2_norm {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} (hG : Gt.PosDef)
+    (t : ℝ) (y : EuclideanPoint m) :
+    (algebraMap ℝ (EuclideanCliffordAlgebra (m + 1)) t +
+        metricDualBasis Gt 0 * metricVector Gt (Fin.cons 0 y)) *
+      cliffordConj (algebraMap ℝ (EuclideanCliffordAlgebra (m + 1)) t +
+        metricDualBasis Gt 0 * metricVector Gt (Fin.cons 0 y)) =
+      algebraMap ℝ (EuclideanCliffordAlgebra (m + 1))
+        (t ^ 2 + Gt⁻¹ 0 0 * metricSq (spatialBlock Gt) y) :=
+  mul_cliffordConj_add_metricDualBasis_mul hG t y
+
+/-- **[BDKD07b, conference version, §2], p. 6**, for `g₀₁ = ⋯ = g₀ₘ = 0`:
+`C_g(x) = (g⁰⁰)^{(m+1)/2}(1/a_{m+1})(x⁰ + e⁰x̲)/|x⁰ + e⁰x̲|^{m+1}` (as printed, for every `G̃`,
+`conference_section_2_cauchy_kernel_printed`). -/
+theorem conference_section_2_cauchy_kernel {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ}
+    (hG : Gt.PosDef) (hu : mixedRow Gt = 0) (t : ℝ) (y : EuclideanPoint m) :
+    metricCauchyKernel Gt (Fin.cons t y) = ((sphereArea (m + 1))⁻¹ *
+      Gt⁻¹ 0 0 ^ (((m : ℝ) + 1) / 2) *
+        (t ^ 2 + Gt⁻¹ 0 0 * metricSq (spatialBlock Gt) y) ^ (-((m : ℝ) + 1) / 2)) •
+      (algebraMap ℝ (EuclideanCliffordAlgebra (m + 1)) t +
+        metricDualBasis Gt 0 * metricVector Gt (Fin.cons 0 y)) :=
+  metricCauchyKernel_cons_of_mixedRow_eq_zero hG hu t y
+
+/-- **[BDKD07b, conference version, §3], p. 6**, for `g₀₁ = ⋯ = g₀ₘ = 0`:
+`P_g(x) = (2/a_{m+1})(g⁰⁰)^{(m+1)/2} x⁰/|x⁰ + e⁰x̲|^{m+1}` (as printed, for every `G̃`,
+`conference_section_3_poisson_kernel_printed`). -/
+theorem conference_section_3_poisson_kernel {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ}
+    (hG : Gt.PosDef) (hu : mixedRow Gt = 0) (t : ℝ) (y : EuclideanPoint m) :
+    metricPoissonKernel Gt (Fin.cons t y) = 2 / sphereArea (m + 1) *
+      Gt⁻¹ 0 0 ^ (((m : ℝ) + 1) / 2) *
+        (t * (t ^ 2 + Gt⁻¹ 0 0 * metricSq (spatialBlock Gt) y) ^ (-((m : ℝ) + 1) / 2)) :=
+  metricPoissonKernel_cons_of_mixedRow_eq_zero hG hu t y
+
+/-- **[BDKD07b, conference version, §3], p. 7**, for `g₀₁ = ⋯ = g₀ₘ = 0`:
+`Q_g(x) = (2/a_{m+1})(g⁰⁰)^{(m+1)/2} x̲̄/|x⁰ + e⁰x̲|^{m+1}` (as printed, for every `G̃`,
+`conference_section_3_conj_poisson_kernel_printed`). -/
+theorem conference_section_3_conj_poisson_kernel {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ}
+    (hG : Gt.PosDef) (hu : mixedRow Gt = 0) (t : ℝ) (y : EuclideanPoint m) :
+    metricConjPoissonKernel Gt (Fin.cons t y) = (2 / sphereArea (m + 1) *
+      Gt⁻¹ 0 0 ^ (((m : ℝ) + 1) / 2) *
+        (t ^ 2 + Gt⁻¹ 0 0 * metricSq (spatialBlock Gt) y) ^ (-((m : ℝ) + 1) / 2)) •
+      cliffordConj (metricVector Gt (Fin.cons 0 y)) :=
+  metricConjPoissonKernel_cons_of_mixedRow_eq_zero hG hu t y
+
+/-- **[BDKD07b, conference version, proof of Lemma 3.1], p. 7**: the factorization
+`G̃ = (1, 0ᵀ; 0, Bᵀ)(g₀₀, vᵀ; v, 𝔼ₘ)(1, 0ᵀ; 0, B)`, `G = BᵀB`, `v = (Bᵀ)⁻¹u`. -/
+theorem conference_lemma_3_1_factorization {B : Matrix (Fin m) (Fin m) ℝ} (hB : B.det ≠ 0)
+    (g₀₀ : ℝ) (u : Fin m → ℝ) :
+    blockMetric g₀₀ u (Bᵀ * B) =
+      blockMetric 1 0 Bᵀ * blockMetric g₀₀ (Bᵀ⁻¹ *ᵥ u) 1 * blockMetric 1 0 B :=
+  blockMetric_transpose_mul_self hB g₀₀ u
+
+/-- **[BDKD07b, conference version, proof of Lemma 3.1], p. 7**: `det(1, 0ᵀ; 0, B) = det B` and
+`vᵀv = uᵀG⁻¹u`. -/
+theorem conference_lemma_3_1_det (B : Matrix (Fin m) (Fin m) ℝ) (u : Fin m → ℝ) :
+    (blockMetric 1 0 B).det = B.det ∧
+      (Bᵀ⁻¹ *ᵥ u) ⬝ᵥ (Bᵀ⁻¹ *ᵥ u) = u ⬝ᵥ ((Bᵀ * B)⁻¹ *ᵥ u) :=
+  ⟨det_blockMetric_one_zero B, dotProduct_inv_transpose_mulVec B u⟩
+
+/-- **[BDKD07b, conference version, Lemma 3.2], p. 8**: for `x̂ = e₀ + x̲`,
+`∫_{ℝᵐ} dV(x̲)/|x̂|^{m+1} = a_{m+1}/(2√det G̃)`. -/
+theorem conference_lemma_3_2 {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} (hG : Gt.PosDef) :
+    ∫ y : EuclideanPoint m, metricSq Gt (Fin.cons 1 y) ^ (-((m : ℝ) + 1) / 2) =
+      sphereArea (m + 1) / (2 * √Gt.det) := by
+  rw [integral_metricSq_cons_one_rpow hG, poissonMass_eq_half_sphereArea]
+  ring
+
+/-- **[BDKD07b, conference version, proof of Lemma 3.2], p. 8**: `|x̂|² = |x̲ + G⁻¹u|²_G +
+(g₀₀ − uᵀG⁻¹u)`, the first display read without the eigenbasis `A`. -/
+theorem conference_lemma_3_2_square {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} (hG : Gt.PosDef)
+    (y : EuclideanPoint m) :
+    metricSq Gt (Fin.cons 1 y) =
+      metricSq (spatialBlock Gt) (y + metricShift Gt) + schurComplement Gt := by
+  simpa using metricSq_cons hG.isHermitian (posDef_spatialBlock hG) 1 y
+
+/-- **[BDKD07b, conference version, proof of Lemma 3.2], p. 8**: for
+`x̲ = √(det G̃/det G) B⁻¹x̲'' − G⁻¹u`, `|x̂|² = (det G̃/det G)(∑ⱼ (x''ʲ)² + 1)`. -/
+theorem conference_lemma_3_2_scaled {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} (hG : Gt.PosDef)
+    (z : Fin m → ℝ) :
+    metricSq Gt (Fin.cons 1 (√(Gt.det / (spatialBlock Gt).det) •
+        ((metricFactor (spatialBlock Gt))⁻¹ *ᵥ z) - metricShift Gt)) =
+      Gt.det / (spatialBlock Gt).det * (z ⬝ᵥ z + 1) :=
+  metricSq_cons_one_scaled hG z
+
+/-- **[BDKD07b, conference version, proof of Lemma 3.2], p. 9**: the classical result
+`∫_{ℝᵐ} dV(x̲'')/[1 + ∑ⱼ (x''ʲ)²]^{(m+1)/2} = a_{m+1}/2`. -/
+theorem conference_lemma_3_2_classical :
+    ∫ z : Fin m → ℝ, (1 + z ⬝ᵥ z) ^ (-((m : ℝ) + 1) / 2) = sphereArea (m + 1) / 2 :=
+  poissonMass_eq_half_sphereArea
+
+/-- **[BDKD07b, conference version, (3.2)], p. 9**: for `h` integrable with `∫ h = 1`,
+`h̃(x⁰, x̲) = (x⁰)^{−m}h(x̲/x⁰) → δ` as `x⁰ → 0+`, against continuous `φ` of compact support. -/
+theorem conference_equation_3_2 {h : (Fin m → ℝ) → ℝ} (hh : Integrable h) (h1 : ∫ v, h v = 1)
+    {φ : (Fin m → ℝ) → ℝ} (hφ : Continuous φ) (hc : HasCompactSupport φ) :
+    Tendsto (fun t : ℝ => ∫ y, (t ^ m)⁻¹ * h (t⁻¹ • y) * φ y) (𝓝[>] 0) (𝓝 (φ 0)) :=
+  tendsto_integral_dilate_mul hh h1 hφ hc
+
+/-- **[BDKD07b, conference version, proof of Proposition 3.3], p. 9**: by Lemma 3.2,
+`h(x̲) = (2√det G̃/a_{m+1}) 1/|x̂|^{m+1}` satisfies (3.2). -/
+theorem conference_proposition_3_3_mass {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ}
+    (hG : Gt.PosDef) :
+    ∫ y : EuclideanPoint m, 2 * √Gt.det / sphereArea (m + 1) *
+      metricSq Gt (Fin.cons 1 y) ^ (-((m : ℝ) + 1) / 2) = 1 := by
+  rw [integral_const_mul, conference_lemma_3_2 hG]
+  field_simp [(sphereArea_pos (Nat.succ_pos m)).ne', (Real.sqrt_pos.2 hG.det_pos).ne']
+
+/-- **[BDKD07b, conference version, §4], p. 13**: `|G⁻¹a| = [(G⁻¹a)ᵀG(G⁻¹a)]^{1/2} =
+[aᵀG⁻¹a]^{1/2}`. -/
+theorem conference_section_4_norm {G : Matrix (Fin m) (Fin m) ℝ} (hG : G.PosDef) (a : Fin m → ℝ) :
+    metricSq G (G⁻¹ *ᵥ a) = metricSq G⁻¹ a :=
+  metricSq_inv_mulVec hG a
+
+/-- **[BDKD07b, conference version, §4], p. 13**, corrected: for the tempered distribution
+`f(x̲) = exp(2πi⟨a, x̲⟩)`, `𝓗_g[f] = i ē⁰ √(det G̃/det G) (G⁻¹a)/|G⁻¹a| f`, as distributions on the
+test functions `φ` with Fourier transform of compact support off the origin, through
+`𝓗_g = ∑ₖ aₖ ⊗ Rₖ`, `aₖ = −√det G̃ ē⁰ e_{k+1}` (the printed `√(det G̃/(det G)³)` is
+`conference_section_4_example_printed`). -/
+theorem conference_section_4_example {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ}
+    (hG : Gt.PosDef) (a : EuclideanSpace ℝ (Fin m)) {φ : 𝓢(EuclideanSpace ℝ (Fin m), ℂ)}
+    (hφc : HasCompactSupport ⇑(𝓕 φ : 𝓢(EuclideanSpace ℝ (Fin m), ℂ)))
+    (hφ0 : (0 : EuclideanSpace ℝ (Fin m)) ∉ tsupport ⇑(𝓕 φ : 𝓢(EuclideanSpace ℝ (Fin m), ℂ))) :
+    -∑ k : Fin m, (∫ x, Complex.exp (↑(2 * Real.pi * ⟪a, x⟫_ℝ) * Complex.I) *
+        (metricRieszL2 (spatialBlock Gt) k (φ.toLp 2) : EuclideanSpace ℝ (Fin m) → ℂ) x) ⊗ₜ[ℝ]
+          metricHilbertCoeff Gt k =
+      (Complex.I * ∫ x, Complex.exp (↑(2 * Real.pi * ⟪a, x⟫_ℝ) * Complex.I) * φ x) ⊗ₜ[ℝ]
+        ((√(Gt.det / (spatialBlock Gt).det) /
+            √(metricSq (spatialBlock Gt) ((spatialBlock Gt)⁻¹ *ᵥ a.ofLp))) •
+          (cliffordConj (metricDualBasis Gt 0) *
+            metricVector Gt (Fin.cons 0 ((spatialBlock Gt)⁻¹ *ᵥ a.ofLp)))) :=
+  metricHilbert_planeWave hG a hφc hφ0
+
+/-! ### Errata of the conference version -/
+
+/-- **[BDKD07b, conference version, §2], p. 6**, as printed: "`D_g = ē₀∂_g = ∂ₓ₀ + ē₀∂̲_g`"
+fails for `G̃ = (2, e₁ᵀ; e₁, 𝟏)` and `f = x⁰`; it is `ē₀e⁰∂ₓ₀ + ē₀∂̲_g`
+(`section_2_cauchy_riemann`). -/
+theorem conference_section_2_cauchy_riemann_printed :
+    ¬ ∀ Gt : Matrix (Fin (m + 1 + 1)) (Fin (m + 1 + 1)) ℝ, Gt.PosDef →
+      ∀ f : EuclideanPoint (m + 1 + 1) → EuclideanCliffordAlgebra (m + 1 + 1),
+        ContDiff ℝ ∞ (fun y => euclideanCliffordCoordinateEquiv (m + 1 + 1) (f y)) →
+        ∀ x, metricCauchyRiemann Gt f x =
+          smoothPartial 0 f x + cliffordConj (metricBasis Gt 0) * metricSpatialDirac Gt f x :=
+  not_forall_metricCauchyRiemann_eq_printed
+
+/-- **[BDKD07b, conference version, §2], p. 6**, as printed: "`∂_g = e⁰D_g`" fails for the same
+`G̃` and `f = x⁰`: `e⁰ē₀ ≠ 1` unless `g₀₁ = ⋯ = g₀ₘ = 0` (`D_g f = 0 ⟺ ∂_g f = 0` holds,
+`section_2_cauchy_riemann_monogenic`). -/
+theorem conference_section_2_dirac_printed :
+    ¬ ∀ Gt : Matrix (Fin (m + 1 + 1)) (Fin (m + 1 + 1)) ℝ, Gt.PosDef →
+      ∀ f : EuclideanPoint (m + 1 + 1) → EuclideanCliffordAlgebra (m + 1 + 1),
+        ContDiff ℝ ∞ (fun y => euclideanCliffordCoordinateEquiv (m + 1 + 1) (f y)) →
+        ∀ x, metricDirac Gt f x = metricDualBasis Gt 0 * metricCauchyRiemann Gt f x :=
+  not_forall_metricDirac_eq_printed
+
+/-- **[BDKD07b, conference version, §2], p. 6**, as printed: "`C_g(x) = (g⁰⁰)^{(m+1)/2}
+(1/a_{m+1})(x⁰ + e⁰x̲)/|x⁰ + e⁰x̲|^{m+1}`" fails for `G̃ = (2, e₁ᵀ; e₁, 𝟏)` at `x = (1, 0)`; it
+holds for `g₀₁ = ⋯ = g₀ₘ = 0` (`conference_section_2_cauchy_kernel`). -/
+theorem conference_section_2_cauchy_kernel_printed :
+    ¬ ∀ Gt : Matrix (Fin (m + 1 + 1)) (Fin (m + 1 + 1)) ℝ, Gt.PosDef →
+      ∀ (t : ℝ) (y : EuclideanPoint (m + 1)), t ≠ 0 →
+        metricCauchyKernel Gt (Fin.cons t y) = ((sphereArea (m + 1 + 1))⁻¹ *
+          Gt⁻¹ 0 0 ^ ((((m + 1 : ℕ) : ℝ) + 1) / 2) *
+            (t ^ 2 + Gt⁻¹ 0 0 * metricSq (spatialBlock Gt) y) ^
+              (-(((m + 1 : ℕ) : ℝ) + 1) / 2)) •
+          (algebraMap ℝ (EuclideanCliffordAlgebra (m + 1 + 1)) t +
+            metricDualBasis Gt 0 * metricVector Gt (Fin.cons 0 y)) :=
+  not_forall_metricCauchyKernel_cons_eq_printed
+
+/-- **[BDKD07b, conference version, §3], p. 6**, as printed: "`C_g = ½(P_g + ē⁰Q_g)`" fails for
+`G̃ = (2, e₁ᵀ; e₁, 𝟏)` at `x = (1, 0)`; it is `½(ē₀e⁰P_g + ē⁰Q_g)` (`section_3_split`). -/
+theorem conference_section_3_split_printed :
+    ¬ ∀ Gt : Matrix (Fin (m + 1 + 1)) (Fin (m + 1 + 1)) ℝ, Gt.PosDef →
+      ∀ x : EuclideanPoint (m + 1 + 1), x 0 ≠ 0 →
+        metricCauchyKernel Gt x = (1 / 2 : ℝ) •
+          (algebraMap ℝ (EuclideanCliffordAlgebra (m + 1 + 1)) (metricPoissonKernel Gt x) +
+            cliffordConj (metricDualBasis Gt 0) * metricConjPoissonKernel Gt x) :=
+  not_forall_metricCauchyKernel_eq_split_printed
+
+/-- **[BDKD07b, conference version, §3], p. 6**, as printed: "`P_g(x) = (2/a_{m+1})
+(g⁰⁰)^{(m+1)/2} x⁰/|x⁰ + e⁰x̲|^{m+1}`" fails for `G̃ = (2, e₁ᵀ; e₁, 𝟏)` at `x = (1, 0)`; it holds
+for `g₀₁ = ⋯ = g₀ₘ = 0` (`conference_section_3_poisson_kernel`). -/
+theorem conference_section_3_poisson_kernel_printed :
+    ¬ ∀ Gt : Matrix (Fin (m + 1 + 1)) (Fin (m + 1 + 1)) ℝ, Gt.PosDef →
+      ∀ (t : ℝ) (y : EuclideanPoint (m + 1)), t ≠ 0 →
+        metricPoissonKernel Gt (Fin.cons t y) = 2 / sphereArea (m + 1 + 1) *
+          Gt⁻¹ 0 0 ^ ((((m + 1 : ℕ) : ℝ) + 1) / 2) *
+            (t * (t ^ 2 + Gt⁻¹ 0 0 * metricSq (spatialBlock Gt) y) ^
+              (-(((m + 1 : ℕ) : ℝ) + 1) / 2)) :=
+  not_forall_metricPoissonKernel_cons_eq_printed
+
+/-- **[BDKD07b, conference version, §3], p. 7**, as printed: "`Q_g(x) = (2/a_{m+1})
+(g⁰⁰)^{(m+1)/2} x̲̄/|x⁰ + e⁰x̲|^{m+1}`" fails for `G̃ = (2, e₁ᵀ; e₁, 𝟏)` at `x = (1, −e₁)`; it holds
+for `g₀₁ = ⋯ = g₀ₘ = 0` (`conference_section_3_conj_poisson_kernel`). -/
+theorem conference_section_3_conj_poisson_kernel_printed :
+    ¬ ∀ Gt : Matrix (Fin (m + 1 + 1)) (Fin (m + 1 + 1)) ℝ, Gt.PosDef →
+      ∀ (t : ℝ) (y : EuclideanPoint (m + 1)), t ≠ 0 →
+        metricConjPoissonKernel Gt (Fin.cons t y) = (2 / sphereArea (m + 1 + 1) *
+          Gt⁻¹ 0 0 ^ ((((m + 1 : ℕ) : ℝ) + 1) / 2) *
+            (t ^ 2 + Gt⁻¹ 0 0 * metricSq (spatialBlock Gt) y) ^
+              (-(((m + 1 : ℕ) : ℝ) + 1) / 2)) •
+          cliffordConj (metricVector Gt (Fin.cons 0 y)) :=
+  not_forall_metricConjPoissonKernel_cons_eq_printed
+
+/-- **[BDKD07b, conference version, §3], p. 7**, as printed: "`𝒞_g[f] = ½𝒫_g[f] +
+(ē⁰/2)𝒬_g[f]`" fails for `G̃ = (2, e₁ᵀ; e₁, 𝟏)` and `f` a bump; it is
+`(ē₀e⁰/2)𝒫_g[f] + (ē⁰/2)𝒬_g[f]` (`section_3_transform_split`). -/
+theorem conference_section_3_transform_split_printed :
+    ¬ ∀ Gt : Matrix (Fin (m + 1 + 1)) (Fin (m + 1 + 1)) ℝ, Gt.PosDef →
+      ∀ f : EuclideanPoint (m + 1) → EuclideanCliffordAlgebra (m + 1 + 1),
+        Continuous (fun y => euclideanCliffordCoordinateEquiv (m + 1 + 1) (f y)) →
+        HasCompactSupport (fun y => euclideanCliffordCoordinateEquiv (m + 1 + 1) (f y)) →
+        ∀ x ∈ offHyperplane (m + 1), metricCauchyIntegral Gt f x =
+          (1 / 2 : ℝ) • (metricPoissonTransform Gt f x +
+            cliffordConj (metricDualBasis Gt 0) * metricConjPoissonTransform Gt f x) :=
+  not_forall_metricCauchyIntegral_eq_split_printed
+
+/-- **[BDKD07b, conference version, §4], p. 13**, as printed: "`𝓗_g[f] = i ē⁰
+√(det G̃/(det G)³) (G⁻¹a)/|G⁻¹a| f`" fails for `G̃ = 4·𝟏`, `m ≥ 1`; the factor is
+`√(det G̃/det G)` (`conference_section_4_example`). -/
+theorem conference_section_4_example_printed :
+    ¬ ∀ Gt : Matrix (Fin (m + 1 + 1)) (Fin (m + 1 + 1)) ℝ, Gt.PosDef →
+      ∀ (a : EuclideanSpace ℝ (Fin (m + 1))) (φ : 𝓢(EuclideanSpace ℝ (Fin (m + 1)), ℂ)),
+        HasCompactSupport ⇑(𝓕 φ : 𝓢(EuclideanSpace ℝ (Fin (m + 1)), ℂ)) →
+        (0 : EuclideanSpace ℝ (Fin (m + 1))) ∉
+          tsupport ⇑(𝓕 φ : 𝓢(EuclideanSpace ℝ (Fin (m + 1)), ℂ)) →
+        -∑ k : Fin (m + 1), (∫ x, Complex.exp (↑(2 * Real.pi * ⟪a, x⟫_ℝ) * Complex.I) *
+            (metricRieszL2 (spatialBlock Gt) k (φ.toLp 2) :
+              EuclideanSpace ℝ (Fin (m + 1)) → ℂ) x) ⊗ₜ[ℝ] metricHilbertCoeff Gt k =
+          (Complex.I * ∫ x, Complex.exp (↑(2 * Real.pi * ⟪a, x⟫_ℝ) * Complex.I) * φ x) ⊗ₜ[ℝ]
+            ((√(Gt.det / (spatialBlock Gt).det ^ 3) /
+                √(metricSq (spatialBlock Gt) ((spatialBlock Gt)⁻¹ *ᵥ a.ofLp))) •
+              (cliffordConj (metricDualBasis Gt 0) *
+                metricVector Gt (Fin.cons 0 ((spatialBlock Gt)⁻¹ *ᵥ a.ofLp)))) :=
+  not_forall_metricHilbert_planeWave_printed
+
+/-- **[BDKD07b, conference version, §5], p. 15**, as printed: "`g₀₀ − uᵀG⁻¹u = c/det G`" for the
+Hilbert kernel `c (2/a_{m+1}) Pv x̲̄/|x̲|^{m+1}` fails for `G = 𝟏`, `c = 4`; it is `c²/det G`
+(`section_5_mother_metric`). -/
+theorem conference_section_5_printed :
+    ¬ ∀ G : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ, G.PosDef → ∀ c : ℝ, 0 < c →
+      ∀ (g₀₀ : ℝ) (u : Fin (m + 1) → ℝ), g₀₀ - u ⬝ᵥ (G⁻¹ *ᵥ u) = c / G.det →
+        ∀ z : EuclideanPoint (m + 1),
+          metricHilbertKernel (blockMetric g₀₀ u G) z = c • ((2 / sphereArea (m + 1 + 1) *
+            metricSq G z ^ (-(((m + 1 : ℕ) : ℝ) + 1) / 2)) •
+              cliffordConj (metricVector (blockMetric g₀₀ u G) (Fin.cons 0 z))) :=
+  not_forall_metricHilbertKernel_blockMetric_printed
 
 end CliffordAnalysis.BDKD07b

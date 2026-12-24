@@ -15,6 +15,9 @@ public import CliffordAnalysis.Axial.Realization
 public import CliffordAnalysis.Axial.Sommen
 public import CliffordAnalysis.Ball.CliffordGegenbauerCompleteness
 public import CliffordAnalysis.Ball.CliffordGegenbauerOrthogonality
+public import CliffordAnalysis.Hermitian.BallCompletedCalculus
+public import CliffordAnalysis.Hermitian.BallMatrixSobolev
+public import CliffordAnalysis.Hermitian.MatrixCauchy
 public import CliffordAnalysis.CK.Boundary
 public import CliffordAnalysis.CK.ConjugateDirac
 public import CliffordAnalysis.CK.Dirac
@@ -96,6 +99,8 @@ public import Comparator.Challenge.Brackx1978BehaviourAtInfinity
 public import Comparator.Challenge.Brackx1979QuaternionExponential
 public import Comparator.Challenge.BrackxIntegralForms
 public import Comparator.Challenge.DelangheBrackx1979RegularAtInfinity
+public import Comparator.Challenge.DelangheBrackx1980Duality
+public import Comparator.Challenge.DelangheBrackx1980Runge
 public import Comparator.Challenge.BrackxQuaternionHilbertModule
 public import Comparator.Challenge.Brackx1974QuaternionHilbertSpaces
 public import Comparator.Challenge.DelangheBrackx1978HilbertModules
@@ -115,6 +120,7 @@ public import Comparator.Challenge.BrackxVanAcker1993BoundaryValues
 public import Comparator.Challenge.BrackxEtAl1993ReproducingKernelsSphere
 public import Comparator.Challenge.BrackxDeSchepper2004ConjugateHarmonicSpherical
 public import Comparator.Challenge.BrackxDeSchepper2004FourierDistributions
+public import Comparator.Challenge.BrackxEtAl2004CliffordOrthogonalPolynomialsBall
 public import Comparator.Challenge.BrackxEtAl2005CliffordOrthogonalPolynomials
 
 public import Comparator.Challenge.BrackxDeSchepper2009HilbertTransformSphere
@@ -165,6 +171,11 @@ public import Comparator.Challenge.BrackxEtAl2008CylindricalFourierSpectrum
 public import Comparator.Challenge.BrackxEtAl2008HermiteanToolbox
 public import Comparator.Challenge.BrackxEtAl2005HermitianWaveletBasics
 public import Comparator.Challenge.BrackxEtAl2008HermitianCliffordHermiteWavelets
+public import Comparator.Challenge.BrackxEtAl2006HermitianCliffordHermiteWavelets
+public import Comparator.Challenge.BrackxEtAl2009GeneralizedHermiteanCliffordHermite
+public import Comparator.Challenge.BrackxEtAl2007GeneralizedHermiteanCliffordHermiteCWT
+public import Comparator.Challenge.BrackxEtAl2008OrthogonalityGeneralizedHermitean
+public import Comparator.Challenge.BrackxEtAl2011ComplexCliffordStructure
 public import Comparator.Challenge.BrackxEtAl2007HermiteanComplexStructure
 public import Comparator.Challenge.BrackxEtAl2007HermiteanSplitting
 public import Comparator.Challenge.BrackxEtAlOrthogonalToHermitean
@@ -177,10 +188,22 @@ public import Comparator.Challenge.BrackxEtAl2013PrimitivesConjugateHarmonic
 public import Comparator.Challenge.BrackxEtAl2009IntegralRepresentation
 public import Comparator.Challenge.BrackxEtAl2008DifferentialFormsHermitean
 public import Comparator.Challenge.BrackxEtAl2015GeneralizedTaylorHermitean
+public import Comparator.Challenge.BrackxEtAl2015EmbeddingFactorsBranching
 public import Comparator.Challenge.BrackxEtAl2011DifferentialFormsMultivector
+public import Comparator.Challenge.AltavillaEtAl2021ZonalFueter
 public import Comparator.Challenge.AbreuBlayaEtAl2014DirichletTypeProblems
 public import Comparator.Challenge.AbreuBlayaEtAl2012HolderNormEstimate
 public import Comparator.Challenge.AbreuBlayaEtAl2012HermitianHelmholtz
+public import Comparator.Challenge.AbreuBlayaEtAl2012QuaternionicCauchy
+public import Comparator.Challenge.AbreuBlayaEtAl2013QuaternionicMatrixHilbert
+public import Comparator.Challenge.AbreuBlayaEtAl2012QuaternionicBoundaryValue
+public import Comparator.Challenge.BrackxEtAl2014QuaternionicFundamentsI
+public import Comparator.Challenge.BrackxEtAl2014SymplecticFischer
+public import Comparator.Challenge.BrackxEtAl2015OspMonogenicity
+public import Comparator.Challenge.BrackxEtAl2016OspFischer
+public import Comparator.Challenge.BrackxEtAl2017QuaternionicFundamentsII
+public import Comparator.Challenge.BrackxEtAl2020OspCauchy
+public import Comparator.Challenge.BrackxEtAl2018SymplecticFischer
 public import Comparator.Challenge.Sommen2008FourierBorelDualFischer
 public import Comparator.Challenge.BrackxEtAl2009HermiteanHilbertDirac
 public import Comparator.Challenge.BrackxEtAl2008HermiteanMonogenicProjection
@@ -211,6 +234,8 @@ public import Comparator.Challenge.BrackxEtAl2005GeneralizedHilbertTransforms
 public import Comparator.Challenge.BrackxEtAl2006Generalized2DHilbertTransforms
 public import Comparator.Challenge.BrackxEtAl2007HilbertRadon
 public import Comparator.Challenge.BrackxEtAl2007MetricHilbertTransform
+public import Comparator.Challenge.BrackxEtAl2010HilbertTransformsSurvey
+public import Comparator.Challenge.BrackxEtAl2012BranchingMonogenicPolynomials
 public import Comparator.Challenge.BrackxEtAl2009DiscreteFunctionTheory
 public import Comparator.Challenge.BrackxEtAl2009DiscreteOverview
 public import Comparator.Challenge.BrackxEtAl2008MonogenicProjections
@@ -224,6 +249,25 @@ public import Comparator.Challenge.BrackxEtAlQuaternionHermiteTransform
 public import Comparator.Challenge.Brackx1978SeminormedDifferentiability
 public import Comparator.Challenge.BrackxEtAl2006NewHilbertTransformSphere
 public import Comparator.Challenge.BrackxDeSchepper2008HilbertTransformHypersurface
+public import Comparator.Challenge.PenaPenaSommen2010FueterSaga
+public import Comparator.Challenge.Delanghe2010MoisilTheodoresco
+public import Comparator.Challenge.DelangheEtAl2011MoisilTheodorescoHodgeDeRham
+public import Comparator.Challenge.DelangheEtAl2012HodgeDeRhamFischer
+public import Comparator.Challenge.Lavicka2010HActionFischer
+public import Comparator.Challenge.MalonekEtAl2009InframonogenicCK
+public import Comparator.Challenge.PenaPenaSommen2009MonogenicGaussian
+public import Comparator.Challenge.MalonekEtAl2010InframonogenicFischer
+public import Comparator.Challenge.PenaPenaSommen2011BiregularFueter
+public import Comparator.Challenge.PenaPenaSommen2015BiaxialFunkHecke
+public import Comparator.Challenge.PenaPenaEtAl2017BiaxialFueter
+public import Comparator.Challenge.DeMartinoEtAl2023CliffordAppell
+public import Comparator.Challenge.DeMartinoGuzmanAdan2026HarmonicCK
+public import Comparator.Challenge.ColomboEtAl2014InverseFueter
+public import Comparator.Challenge.DeBieEtAl2011CliffordFourierClass
+public import Comparator.Challenge.PenaPenaEtAl2017TwoSidedAxial
+public import Comparator.Challenge.PenaPena2013ShiftedAppell
+public import Comparator.Challenge.DeBieEtAl2014GeneratingFunctions
+public import Comparator.Challenge.PenaPenaSommen2012TwoSidedVekua
 
 /-!
 # The comparator challenge: the paper's headline theorems, stated
@@ -232,7 +276,7 @@ The headline theorems are stated here; the numbered results of each source with 
 `CliffordAnalysis/Literature/` are stated in `Comparator/Challenge/`, one module per source, and
 imported above.
 
-Every theorem a `theorem` environment of `paper/main.tex` names, in the paper's order, stated
+Every theorem a `theorem` environment of the paper names, in the paper's order, stated
 again here and proved by `sorry`; the definitions the paper names alongside them
 (`ckBoundaryLinearEquiv`, `homogeneousCKExtensionLinearEquiv`, `smoothInversionLinearEquiv`,
 `sphereSpinL2`) are not theorems and are not judged.  `lake comparator`, configured by
@@ -244,7 +288,7 @@ declaration, so the comparison is between this file and the library.
 To trust the headline theorems a reader therefore reads this file and the definitions it
 mentions, in the modules imported above, and not the proofs.  The comparison is syntactic: each
 statement here must elaborate to exactly the library's statement, not merely to a definitionally
-equal one (`scripts/check_comparator.py` checks only that the lists of names agree).  Where the
+equal one (the repository's consistency check compares only the lists of names).  Where the
 library's statement was elaborated under fewer imports than this file has, the instance it found
 is pinned by a `local instance` below; smoothness is written `((⊤ : ℕ∞) : WithTop ℕ∞)`, the
 meaning of mathlib's scoped `∞`, since `⊤ : WithTop ℕ∞` would be analyticity.
@@ -1027,6 +1071,58 @@ theorem cliffordGegenbauerL2_isHilbertSum
     (hα : -1 < α) :
     IsHilbertSum ℝ (fun (i : ℕ × ℕ) ↦ ↥(cliffordGegenbauerL2 hn hα i.1 i.2)) fun (i : ℕ × ℕ) ↦
         (cliffordGegenbauerL2 hn hα i.1 i.2).subtypeₗᵢ := sorry
+
+theorem ballMat_dirichlet_dirac
+    {n : ℕ}
+    {k : ℕ}
+    {F : BallMatDist n}
+    {G : SphereMatDist n}
+    (hF : F ∈ ballMatSobolev n (k + 1))
+    (hG : G ∈ sphereMatSobolev n (k + 1)) :
+    ((∃ U ∈ ballMatSobolev n 1, ballMatD n U = F ∧ ballMatTr n U = G) ↔
+        hermConst n • G - ballMatTr n (ballCV n G) = ballMatTr n (ballTV n F)) ∧
+      ∀ U ∈ ballMatSobolev n 1, ballMatD n U = F → ballMatTr n U = G →
+        U = (hermConst n)⁻¹ • (ballCV n G + ballTV n F) ∧ U ∈ ballMatSobolev n (k + 1) := sorry
+
+theorem ballMat_bergman_decomposition
+    {n : ℕ}
+    {k : ℕ}
+    {U : BallMatDist n}
+    (hU : U ∈ ballMatSobolev n (k + 1)) :
+    (∃ g ∈ sphereMatSobolev n (k + 1), hermConst n • g = ballMatTr n (ballCV n g) ∧
+        ballMatTr n (ballTV n (ballCV n g)) = ballMatTr n (ballTV n U)) ∧
+      ∀ g ∈ sphereMatSobolev n (k + 1),
+        ballMatTr n (ballTV n (ballCV n g)) = ballMatTr n (ballTV n U) →
+        ballCV n g ∈ ballMatSobolev n (k + 1) ∧ ballMatD n (ballCV n g) = 0 ∧
+          (∃ s ∈ ballMatSobolev n (k + 2), ballMatTr n s = 0 ∧ U = ballCV n g + ballMatD n s) ∧
+          ∀ A ∈ ballMatSobolev n 0, ∀ s ∈ ballMatSobolev n 1, ballMatD n A = 0 →
+            ballMatTr n s = 0 → U = A + ballMatD n s → A = ballCV n g := sorry
+
+theorem ballMat_dirichlet_dirac_sq
+    {n : ℕ}
+    {k : ℕ}
+    {F H A A' s s' : BallMatDist n}
+    (hF : F ∈ ballMatSobolev n k)
+    (hH : H ∈ ballMatSobolev n (k + 2))
+    (hA : A ∈ ballMatSobolev n 0)
+    (hDA : ballMatD n A = 0)
+    (hs : s ∈ ballMatSobolev n 1)
+    (hts : ballMatTr n s = 0)
+    (hDH : ballMatD n H = A + ballMatD n s)
+    (hA' : A' ∈ ballMatSobolev n 0)
+    (hDA' : ballMatD n A' = 0)
+    (hs' : s' ∈ ballMatSobolev n 1)
+    (hts' : ballMatTr n s' = 0)
+    (hTF : ballTV n F = A' + ballMatD n s') :
+    ((hermConst n)⁻¹ • (ballCV n (ballMatTr n H) + ballTV n A) +
+          ((hermConst n)⁻¹) ^ 2 • ballTV n (ballMatD n s') ∈ ballMatSobolev n (k + 2) ∧
+      ballMatTr n ((hermConst n)⁻¹ • (ballCV n (ballMatTr n H) + ballTV n A) +
+          ((hermConst n)⁻¹) ^ 2 • ballTV n (ballMatD n s')) = ballMatTr n H ∧
+      ballMatD n (ballMatD n ((hermConst n)⁻¹ • (ballCV n (ballMatTr n H) + ballTV n A) +
+          ((hermConst n)⁻¹) ^ 2 • ballTV n (ballMatD n s'))) = F) ∧
+    ∀ U ∈ ballMatSobolev n 1, ballMatD n (ballMatD n U) = F → ballMatTr n U = ballMatTr n H →
+      U = (hermConst n)⁻¹ • (ballCV n (ballMatTr n H) + ballTV n A) +
+          ((hermConst n)⁻¹) ^ 2 • ballTV n (ballMatD n s') := sorry
 
 theorem smoothCKDirac_smoothCKLaplacian_iterate_smoothAxial
     (m : ℕ)

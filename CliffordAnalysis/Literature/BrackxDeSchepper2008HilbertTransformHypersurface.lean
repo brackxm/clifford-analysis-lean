@@ -120,7 +120,7 @@ Where the formal statement departs from the paper:
   the boundedness of `C⁺` (p. 15), the open problem of Remark 9.4 and §10.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25).
+its failure, each proved by one declaration.
 
 This file is [BDeS08]'s reference key: `references.md` points here and records how the paper was
 read.

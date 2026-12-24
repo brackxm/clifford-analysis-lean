@@ -62,7 +62,7 @@ Where the formal statement departs from the paper:
   (stated where proved, in the Literature files of [BDeSS08b], [BBDeSESS07] and [BDKDeSPS09]), and
   the remarks after Theorems 3 and 9.
 
-The section *Errata* states the printed forms that fail (`decisions.md` D25).
+The section *Errata* states the printed forms that fail.
 
 This file is [BDeSLES09]'s reference key: `references.md` points here and records how the paper
 was read.

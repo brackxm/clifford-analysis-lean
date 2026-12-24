@@ -11,7 +11,7 @@ public import ClassicalAnalysis.Sphere.SphereIntegralRadialTaylor
 /-!
 # Signumdistributions
 
-[Bra19, §§1, 3, 6; Bra24b, §1] (plan item 10, `F5`). A test function in spherical coordinates,
+[Bra19, §§1, 3, 6; Bra24b, §1]. A test function in spherical coordinates,
 `φ̃(r, ω) = φ(rω)`, is even in `(r, ω)` and its radial derivatives at `r = 0` are homogeneous
 polynomials in `ω` [Bra19, Lemma 1, after Helgason]; multiplying by the signum `ω = x/|x|` gives the
 odd vector-valued functions `ωφ` of `Ω(ℝ^m; ℝ^m)`, and a **signumdistribution** is a functional on

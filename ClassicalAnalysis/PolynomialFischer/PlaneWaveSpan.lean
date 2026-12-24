@@ -20,7 +20,7 @@ powers `⟨t, x⟩ᵏ`, `t ∈ ℝⁿ`, span the homogeneous polynomials of degr
 (`exists_finset_span_sum_smul_X_pow_eq_homogeneousSubmodule`); a homogeneous polynomial
 Fischer-orthogonal to all of them is zero (`eq_zero_of_forall_fischerInner_sum_smul_X_pow_eq_zero`),
 since `⟨p, ⟨t, ·⟩ᵏ⟩ = k! p(t)` for `p` homogeneous of degree `k` (`fischerInner_sum_smul_X_pow`).  Split out
-of `CliffordAnalysis/CK/GeneratingFunction.lean` and `CK/PlaneWave.lean` on 2026-12-02 (decision D26),
+of `CliffordAnalysis/CK/GeneratingFunction.lean` and `CK/PlaneWave.lean` on 2026-12-02,
 where the CK-monogenic plane waves `(⟨x, t⟩ − x₀ t)ᵏ` and their spanning stay.
 
 See the reference key in `references.md`.

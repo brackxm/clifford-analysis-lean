@@ -75,7 +75,7 @@ Where the formal statement departs from the paper:
   (`IsLastNormalNhd`: every line `X + ℝe_m` meets `Ω` in an interval through a point of `Ω̃`),
   which the uniqueness needs; the series is stated in coordinates, near `0`.
 
-Not stated (`decisions.md` D1, Hermitean Clifford analysis): the complex structure `J`, the Witt
+Not stated (Hermitean Clifford analysis): the complex structure `J`, the Witt
 basis `𝔣_j`, `𝔣_j^†` and its relations, the Hermitean variables `z`, `z^†` and Dirac operators
 `∂_z`, `∂_{z^†}`, `Δ_{2n} = 4(∂_z∂_{z^†} + ∂_{z^†}∂_z)`, `z z^† + z^† z = |z|²`, the spinor space
 `S_n = ℂ_{2n}I` and its homogeneous parts `S_n^{(r)}` (p. 1); Hermitean monogenicity and the
@@ -86,7 +86,7 @@ two illustrations after Proposition 1 (the Cauchy–Riemann and Laplace equation
 it, p. 3), which are Proposition 2's subject.
 
 The section *Errata* states the paper's printed forms that the library refutes, each proved by
-one declaration (`decisions.md` D25); the README's errors found in the sources lists them with the
+one declaration; the README's errors found in the sources lists them with the
 corrected forms.
 
 This file is [Bra10]'s reference key: `references.md` points here and records how the paper was

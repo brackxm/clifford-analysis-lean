@@ -11,11 +11,13 @@ public import Mathlib.MeasureTheory.Group.Integral
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
-# Continuity of translation in `L¹`
+# Continuity of translation in `L¹` and `Lᵖ`
 
 [BP82, Lemma 4.6, p. 233]: for `f` integrable on a finite-dimensional real normed space with an
 additive Haar measure, `∫ |f(x + h) − f(x)| dx → 0` as `h → 0`
-(`tendsto_integral_norm_comp_add_sub`).
+(`tendsto_integral_norm_comp_add_sub`); for `f ∈ Lᵖ`, `1 ≤ p < ∞`,
+`‖f(· + h) − f‖_p → 0` (`tendsto_eLpNorm_comp_add_sub`), by the same density argument with
+`MemLp.exists_hasCompactSupport_eLpNorm_sub_le`.
 
 ## The argument
 
@@ -31,6 +33,7 @@ preserves the `L¹` distance.
 noncomputable section
 
 open MeasureTheory Filter Topology Metric Set Pointwise
+open scoped ENNReal
 
 namespace ClassicalAnalysis
 
@@ -102,5 +105,80 @@ theorem tendsto_integral_norm_comp_add_sub [NormedSpace ℝ E] {f : G → E} (hf
       _ ≤ _ := (norm_sub_le _ _).trans (add_le_add_left (norm_add_le _ _) _)
   rw [Real.dist_eq, sub_zero, abs_of_nonneg hnn]
   linarith
+
+/-- `∫ |g(x + h) − g(x)|ᵖ → 0` as `h → 0` for `g` continuous with compact support, `p > 0`. -/
+private theorem tendsto_lintegral_eNorm_comp_add_sub_rpow_of_hasCompactSupport {g : G → E}
+    (hg : Continuous g) (hgc : HasCompactSupport g) {p : ℝ} (hp : 0 < p) :
+    Tendsto (fun h => ∫⁻ x, ‖g (x + h) - g x‖ₑ ^ p ∂μ) (𝓝 0) (𝓝 0) := by
+  have : ProperSpace G := FiniteDimensional.proper ℝ G
+  set K := tsupport g + closedBall (0 : G) 1
+  have hK : IsCompact K := hgc.isCompact.add (isCompact_closedBall 0 1)
+  obtain ⟨C, hC⟩ := hg.bounded_above_of_compact_support hgc
+  have h0 : (0 : ℝ≥0∞) = ∫⁻ x, ‖g (x + 0) - g x‖ₑ ^ p ∂μ := by simp [hp]
+  rw [h0]
+  refine tendsto_lintegral_filter_of_dominated_convergence
+    (K.indicator fun _ => ENNReal.ofReal (2 * C) ^ p) ?_ ?_ ?_ ?_
+  · exact Eventually.of_forall fun h =>
+      ((hg.comp (continuous_id.add continuous_const : Continuous fun x : G => x + h)).sub
+        hg).eNorm.measurable.pow_const p
+  · filter_upwards [closedBall_mem_nhds (0 : G) one_pos] with h hh
+    refine Eventually.of_forall fun x => ?_
+    by_cases hx : x ∈ K
+    · rw [indicator_of_mem hx]
+      gcongr
+      rw [← ofReal_norm]
+      exact ENNReal.ofReal_le_ofReal ((norm_sub_le _ _).trans (by linarith [hC (x + h), hC x]))
+    · rw [indicator_of_notMem hx]
+      have h1 : x ∉ tsupport g := fun hm => hx ⟨x, hm, 0, mem_closedBall_self zero_le_one,
+        add_zero x⟩
+      have h2 : x + h ∉ tsupport g := fun hm => hx ⟨x + h, hm, -h, by simpa using hh,
+        add_neg_cancel_right x h⟩
+      rw [image_eq_zero_of_notMem_tsupport h1, image_eq_zero_of_notMem_tsupport h2]
+      simp [hp]
+  · rw [lintegral_indicator hK.measurableSet, setLIntegral_const]
+    exact ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_nonneg hp.le ENNReal.ofReal_ne_top)
+      (hK.measure_lt_top (μ := μ)).ne
+  · refine Eventually.of_forall fun x => ?_
+    exact (((hg.tendsto (x + 0)).comp (tendsto_const_nhds.add tendsto_id)).sub_const
+      (g x)).eNorm.ennrpow_const p
+
+/-- **Translation is continuous in `Lᵖ`**, `1 ≤ p < ∞`: `‖f(· + h) − f‖_p → 0` as `h → 0` for
+`f ∈ Lᵖ`. -/
+theorem tendsto_eLpNorm_comp_add_sub [NormedSpace ℝ E] {p : ℝ≥0∞} (hp : 1 ≤ p) (hpt : p ≠ ∞)
+    {f : G → E} (hf : MemLp f p μ) :
+    Tendsto (fun h => eLpNorm (fun x => f (x + h) - f x) p μ) (𝓝 0) (𝓝 0) := by
+  have : ProperSpace G := FiniteDimensional.proper ℝ G
+  have hp0 : p ≠ 0 := (zero_lt_one.trans_le hp).ne'
+  have hpr : 0 < p.toReal := ENNReal.toReal_pos hp0 hpt
+  have hcs : ∀ g : G → E, Continuous g → HasCompactSupport g →
+      Tendsto (fun h => eLpNorm (fun x => g (x + h) - g x) p μ) (𝓝 0) (𝓝 0) := by
+    intro g hg hgc
+    have := (tendsto_lintegral_eNorm_comp_add_sub_rpow_of_hasCompactSupport (μ := μ) hg hgc
+      hpr).ennrpow_const (1 / p.toReal)
+    rw [ENNReal.zero_rpow_of_pos (by positivity)] at this
+    refine this.congr fun h => ?_
+    have hτ : AEStronglyMeasurable (fun x => g (x + h) - g x) μ :=
+      ((hg.comp (continuous_id.add continuous_const : Continuous fun x : G => x + h)).sub
+        hg).aestronglyMeasurable
+    rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hp0 hpt hτ]
+  rw [ENNReal.tendsto_nhds_zero]
+  intro ε hε
+  have hε3 : ε / 3 ≠ 0 := (ENNReal.div_pos hε.ne' ENNReal.ofNat_ne_top).ne'
+  obtain ⟨g, hgc, hfg, hg, hgm⟩ := hf.exists_hasCompactSupport_eLpNorm_sub_le hpt hε3
+  filter_upwards [(ENNReal.tendsto_nhds_zero.1 (hcs g hg hgc)) (ε / 3) (pos_iff_ne_zero.2 hε3)]
+    with h hh
+  have htr : eLpNorm (fun x => f (x + h) - g (x + h)) p μ = eLpNorm (f - g) p μ :=
+    eLpNorm_comp_measurePreserving (g := f - g) (hf.aestronglyMeasurable.sub hgm.aestronglyMeasurable)
+      (measurePreserving_add_right μ h)
+  have e : (fun x => f (x + h) - f x) = ((fun x => f (x + h) - g (x + h)) +
+      (fun x => g (x + h) - g x)) + (g - f) := by
+    funext x
+    simp only [Pi.add_apply, Pi.sub_apply]
+    abel
+  rw [e]
+  refine (eLpNorm_add_le hp).trans ?_
+  refine (add_le_add (eLpNorm_add_le hp) le_rfl).trans ?_
+  rw [htr, eLpNorm_sub_comm g f, ← ENNReal.add_thirds ε]
+  exact add_le_add (add_le_add hfg hh) hfg
 
 end ClassicalAnalysis

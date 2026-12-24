@@ -208,4 +208,65 @@ theorem cauchyKowalevski_linear_germ_unique
   filter_upwards [key] with q hq
   exact T.injective hq
 
+/-! ## A zeroth-order term -/
+
+/-- The zeroth-order term `B(x, t) u` in the coordinates `Fin N → ℝ`, as a function of
+`(x, t, Y)`. -/
+def linearZerothTerm (B : EuclideanSpace ℝ (Fin n) × ℝ → (ι → ℝ) →L[ℝ] (ι → ℝ)) :
+    EuclideanSpace ℝ (Fin n) × ℝ × (Fin (Fintype.card ι) → ℝ) → (Fin (Fintype.card ι) → ℝ) :=
+  fun y => finCoordEquiv ι (B (y.1, y.2.1) ((finCoordEquiv ι).symm y.2.2))
+
+theorem analyticAt_linearZerothTerm {B : EuclideanSpace ℝ (Fin n) × ℝ → (ι → ℝ) →L[ℝ] (ι → ℝ)}
+    {z : EuclideanSpace ℝ (Fin n) × ℝ × (Fin (Fintype.card ι) → ℝ)}
+    (hB : AnalyticAt ℝ B (z.1, z.2.1)) : AnalyticAt ℝ (linearZerothTerm B) z := by
+  have hπ : AnalyticAt ℝ (fun y : EuclideanSpace ℝ (Fin n) × ℝ × (Fin (Fintype.card ι) → ℝ) =>
+      (y.1, y.2.1)) z := analyticAt_fst.prod (analyticAt_fst.comp analyticAt_snd)
+  have hB' := AnalyticAt.comp (g := B) (f := fun y : EuclideanSpace ℝ (Fin n) × ℝ ×
+    (Fin (Fintype.card ι) → ℝ) => (y.1, y.2.1)) hB hπ
+  have hY : AnalyticAt ℝ (fun y : EuclideanSpace ℝ (Fin n) × ℝ × (Fin (Fintype.card ι) → ℝ) =>
+      (finCoordEquiv ι).symm y.2.2) z :=
+    ((finCoordEquiv ι).symm.toContinuousLinearMap.analyticAt _).comp
+      (analyticAt_snd.comp analyticAt_snd)
+  have happ := (ContinuousLinearMap.id ℝ ((ι → ℝ) →L[ℝ] (ι → ℝ))).analyticAt_bilinear
+    (B (z.1, z.2.1), (finCoordEquiv ι).symm z.2.2)
+  have h := AnalyticAt.comp (g := fun q : ((ι → ℝ) →L[ℝ] (ι → ℝ)) × (ι → ℝ) => q.1 q.2)
+    (f := fun y : EuclideanSpace ℝ (Fin n) × ℝ × (Fin (Fintype.card ι) → ℝ) =>
+      (B (y.1, y.2.1), (finCoordEquiv ι).symm y.2.2)) happ (hB'.prod hY)
+  exact analyticAt_finCoordEquiv_comp h
+
+/-- **The Cauchy–Kowalevski theorem for linear systems with a zeroth-order term.** For
+`Aⱼ, B : ℝⁿ × ℝ → L(V)` analytic at `0` and `u₀ : ℝⁿ → V` analytic at `0`, `V = ι → ℝ`, the system
+`∂_t u = ∑ⱼ Aⱼ(x, t) ∂_{xⱼ} u + B(x, t) u` with `u(x, 0) = u₀(x)` has a solution analytic on an
+open neighbourhood of the origin. -/
+theorem cauchyKowalevski_linear_add
+    (A : Fin n → EuclideanSpace ℝ (Fin n) × ℝ → (ι → ℝ) →L[ℝ] (ι → ℝ))
+    (B : EuclideanSpace ℝ (Fin n) × ℝ → (ι → ℝ) →L[ℝ] (ι → ℝ))
+    (u₀ : EuclideanSpace ℝ (Fin n) → (ι → ℝ)) (hA : ∀ j, AnalyticAt ℝ (A j) 0)
+    (hB : AnalyticAt ℝ B 0) (hu₀ : AnalyticAt ℝ u₀ 0) :
+    ∃ U, IsOpen U ∧ ((0 : EuclideanSpace ℝ (Fin n)), (0 : ℝ)) ∈ U ∧
+      ∃ u : EuclideanSpace ℝ (Fin n) × ℝ → (ι → ℝ), AnalyticOnNhd ℝ u U ∧
+        (∀ x, (x, (0 : ℝ)) ∈ U → u (x, 0) = u₀ x) ∧
+        ∀ p ∈ U, fderiv ℝ u p (0, 1) =
+          ∑ j, A j p (fderiv ℝ u p (EuclideanSpace.single j 1, 0)) + B p (u p) := by
+  set T := finCoordEquiv ι
+  obtain ⟨U, hUo, -, hU0, w, hw, hwD, hwP, -⟩ := cauchyKowalevski_quasilinear
+    (fun j => linearCoeffMatrix (A j)) (linearZerothTerm B) (fun x => T (u₀ x))
+    (fun j => analyticAt_linearCoeffMatrix (hA j)) (analyticAt_linearZerothTerm hB)
+    (analyticAt_finCoordEquiv_comp hu₀)
+  refine ⟨U, hUo, hU0, fun q => T.symm (w q), fun p hp =>
+    analyticAt_finCoordEquiv_symm_comp (hw p hp), fun x hx => ?_, fun p hp => ?_⟩
+  · change T.symm (w (x, 0)) = u₀ x
+    rw [hwD x hx, ContinuousLinearEquiv.symm_apply_apply]
+  · have hwd : DifferentiableAt ℝ w p := (hw p hp).differentiableAt
+    have hd : ∀ v, fderiv ℝ (fun q => T.symm (w q)) p v = T.symm (fderiv ℝ w p v) := fun v => by
+      have h := (T.symm.toContinuousLinearMap.hasFDerivAt.comp p hwd.hasFDerivAt).fderiv
+      rw [show (fun q => T.symm (w q)) = T.symm.toContinuousLinearMap ∘ w from rfl, h]
+      rfl
+    simp only [hd]
+    apply T.injective
+    rw [ContinuousLinearEquiv.apply_symm_apply, hwP p hp, map_add, map_sum]
+    congr 1
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [linearCoeffMatrix_mulVec]
+
 end ClassicalAnalysis

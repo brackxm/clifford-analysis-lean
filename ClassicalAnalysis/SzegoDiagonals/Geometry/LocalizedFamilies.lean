@@ -13,7 +13,7 @@ public import ClassicalAnalysis.SzegoDiagonals.Coefficient.CapIntegral
 The four normalized radial cap profiles at the explicit centers (`profiles`), disjointly supported,
 of integral one and positive at their centers, and the limit of the concrete cap integral
 (`concrete_cap_limit`, `ClassicalAnalysis.SzegoDiagonals.ExistingCapIntegral.eventually_pos_localizedCapIntegral_inDimension`).  Split out of
-`CliffordAnalysis/Hardy/SzegoDiagonals/Geometry/LocalizedFamilies.lean` on 2026-12-02 (decision D26),
+`CliffordAnalysis/Hardy/SzegoDiagonals/Geometry/LocalizedFamilies.lean` on 2026-12-02,
 where the localized bump families built on the Szegő kernel stay.
 -/
 

@@ -84,7 +84,7 @@ step function", "of the block function", p. 11), plots of the computed transform
 claim; the conclusion (p. 12).
 
 The section *Errata* states the printed forms that the library refutes, each proved by one
-declaration (`decisions.md` D25).
+declaration.
 
 This file is [BS02b]'s reference key: `references.md` points here and records how the paper was read.
 -/

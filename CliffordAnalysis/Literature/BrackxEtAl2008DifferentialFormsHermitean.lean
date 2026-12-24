@@ -51,7 +51,7 @@ Where the formal statement departs from the paper:
   [BBDeSESS07] and [BBDeSESS07b] (`Literature/BrackxEtAl2007HermiteanComplexStructure.lean`,
   `Literature/BrackxEtAl2007HermiteanSplitting.lean`), not restated.
 
-The section *Errata* states the printed forms the library refutes (`decisions.md` D25): the
+The section *Errata* states the printed forms the library refutes: the
 potential `U = ½|z|²` of `Ω = (i/2)∂∂ᶜU` (p. 2; the potential is `|z|²`, as the paper's own
 `Ω̃ ∧` uses), and the diagonal `j − k = 2t − n`, anti-diagonal `j + k = 2s − n` (p. 4; with `s` the
 eigenvalue of `β` from the right and `t` that of `βᶜ` from the left, as the paper says, they are

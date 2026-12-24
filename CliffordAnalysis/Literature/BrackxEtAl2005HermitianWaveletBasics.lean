@@ -112,7 +112,7 @@ recollection; §8's self-adjointness of the operators `D_{2p+2}` and mutual adjo
 are read through the conjugation of the polynomials they generate.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25); the reader guide's errata list them
+its failure, each proved by one declaration; the reader guide's errata list them
 with the corrected forms.
 
 This file is [BDeSS05c]'s reference key: `references.md` points here and records how the paper was

@@ -82,7 +82,7 @@ monogenicity, of inner spherical monogenics and of `x₀`-normal neighbourhoods 
 Remark 4.1 (methodological remarks on the CK technique and the comparison with the ball polynomials of the paper's reference [18]),
 and "candidates for mother wavelets".
 
-The section *Errata* states the printed forms that the library refutes (`decisions.md` D25): the Parseval
+The section *Errata* states the printed forms that the library refutes: the Parseval
 formula on the line with `C_ψ` (p. 186; the integral over `a > 0` gives `C_ψ/2`, as in [BSch]); the Cauchy
 integral as an isomorphism of `L₂(ℝᵐ)` onto `H²(ℝ₊^{m+1})` (p. 189; its kernel is `H²(ℝᵐ)^⊥`); the display
 `∂ˡ((1 + |x|²)^β(1 + x)) = (1 + |x|²)^{β−ℓ}(1 + x)J_{ℓ,β}` without `(−1)ˡ` (p. 192); and the claim that both half

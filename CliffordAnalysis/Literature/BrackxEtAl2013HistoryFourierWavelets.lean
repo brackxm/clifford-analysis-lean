@@ -88,8 +88,8 @@ cited in §§1.2 and 2.1 ([54], [58]–[66], [76], [77]), the commutative hyperc
 and its convolution theorem (an algebra with commuting `ẽⱼ`, `ẽⱼ² = −1`, outside the library), Li,
 McIntosh and Qian's holomorphic extension of the kernel, the series and Bessel kernels of `F_{α,β}`
 of [35], the open problem in odd dimension, the links with `𝔰𝔩₂` and `𝔬𝔰𝔭(1|2)` and the list (i)–(vi)
-beyond the fractional and Clifford–Fourier transforms, the Hermitian wavelets of §3.1 (`decisions.md`
-D1), and the survey of other authors' wavelets in §3.2.  The constructions of §3.1 (the Clifford
+beyond the fractional and Clifford–Fourier transforms, the Hermitian wavelets of §3.1 (Hermitean
+Clifford analysis), and the survey of other authors' wavelets in §3.2.  The constructions of §3.1 (the Clifford
 wavelets grafted on Hermite, Laguerre, Gegenbauer and Jacobi polynomials and Bessel functions) are
 [BS01b], [BDeSS04], [BDeSS04b], [BDeSS06d] and [BS02], whose reference keys state them.
 

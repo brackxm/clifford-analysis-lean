@@ -113,7 +113,7 @@ Not stated:
   convolution with `N⃗_α` gives the vectorial Riesz potentials.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25).  All seven are errors of
+its failure, each proved by one declaration.  All seven are errors of
 [BDKDE04] or [BDKDE04b] that the paper keeps: the coefficients of `iω` and `r` on `T*`, `U*` (§6,
 p. 12), the sign of `Δδ` (§6, p. 12), and `E_m`, `p₀` without their powers of `π` (§7.2, p. 14);
 their witnesses are [BDKDE04]'s.

@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Complex.Liouville
 /-!
 # The `∂̄`-problem for compactly supported `(0, 1)`-forms on `ℂⁿ`, `n ≥ 2`
 
-Stage S2a of the `∂̄`-problem (plan item 82): the classical Hartogs phenomenon for the `∂̄`-problem
+The second step of the `∂̄`-problem: the classical Hartogs phenomenon for the `∂̄`-problem
 (Hörmander, *An Introduction to Complex Analysis in Several Variables*, Theorem 2.3.1). A `(0, 1)`-form `f = ∑ fⱼ dz̄ⱼ` on `ℂⁿ` is the family `f : Fin n → ℂⁿ → ℂ`
 of its coefficients, `∂̄`-closed when `∂̄ₖfⱼ = ∂̄ⱼfₖ`.
 

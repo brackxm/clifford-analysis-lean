@@ -34,6 +34,11 @@ open Finset
 
 namespace ClassicalAnalysis
 
+/-- `[ab, x] = a{b, x} − {a, x}b`. -/
+theorem mul_mul_sub_eq_anticomm {R : Type*} [Ring R] (a b x : R) :
+    a * b * x - x * (a * b) = a * (b * x + x * b) - (a * x + x * a) * b := by
+  noncomm_ring
+
 /-- Closes an equality of `ℂ`-linear combinations whose coefficients agree once `i² = −1`. -/
 macro (name := hermScalars) "herm_scalars" : tactic =>
   `(tactic| (match_scalars <;> (ring_nf; try simp only [Complex.I_sq]; try ring_nf)))

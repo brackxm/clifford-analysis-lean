@@ -107,9 +107,6 @@ theorem rmulD_deltaD_inj {c c' : ComplexClifford m} :
     rmulD c (deltaD m) = rmulD c' (deltaD m) ↔ c = c' := by
   rw [← sub_eq_zero, ← rmulD_sub_left, rmulD_deltaD_eq_zero_iff, sub_eq_zero]
 
-@[deprecated entanglement_distU_one_sub (since := "2026-12-10")]
-alias entanglement_iff_distU_one_sub := entanglement_distU_one_sub
-
 /-! ## §6: the radial and angular derivatives -/
 
 /-- **[Bra18, Remark 5]**: for a radial `T`, `∂_rT ∋ (−∂T)^∨`: `x(−∂T) = ET + ΓT = ET`. -/

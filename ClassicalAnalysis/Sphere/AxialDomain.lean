@@ -31,7 +31,7 @@ the open sets of `ℝ^{n+1} = ℝ × ℝⁿ` invariant under the orthogonal grou
 [DDG23, Theorem 3.2, p. 8] states the Fueter–Sce theorem on the axially symmetric sets
 `Ω₂ × S^{m−1} = {(x₀, x) : (x₀, |x|) ∈ Ω₂}`; that the open ones are exactly the open sets invariant
 under the orthogonal group of the `x`-variables is not in the source.  Split out of
-`CliffordAnalysis/Axial/FueterSceLocal.lean` and `Axial/Domain.lean` on 2026-12-02 (decision D26),
+`CliffordAnalysis/Axial/FueterSceLocal.lean` and `Axial/Domain.lean` on 2026-12-02,
 where the Fueter–Sce and Sommen theorems on these sets stay.
 -/
 

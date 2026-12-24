@@ -277,6 +277,11 @@ theorem mem_domainBoundary_euclideanSpaceEquiv {ζ : EuclideanSpace ℝ (Fin m)}
     euclideanSpaceEquiv m ζ ∈ domainBoundary D ↔ ζ ∈ D.boundary := by
   simp [domainBoundary]
 
+/-- A point off the boundary differs from every boundary point: `ζ − Y ≠ 0`. -/
+theorem sub_ne_zero_of_mem_boundary {Y : EuclideanPoint m} (hY : Y ∉ domainBoundary D)
+    {ζ : EuclideanSpace ℝ (Fin m)} (hζ : ζ ∈ D.boundary) : euclideanSpaceEquiv m ζ - Y ≠ 0 :=
+  fun h => hY (by rw [← sub_eq_zero.1 h]; exact (mem_domainBoundary_euclideanSpaceEquiv D).2 hζ)
+
 /-- `Ω⁺` is open. -/
 theorem isOpen_domainInner : IsOpen (domainInner D) :=
   D.isOpen_inner.preimage (euclideanSpaceEquiv m).symm.continuous

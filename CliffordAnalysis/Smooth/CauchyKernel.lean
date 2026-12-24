@@ -52,7 +52,7 @@ kernel normalized by `−σ(S^{n−1})⁻¹`.
 
 The scalar coefficients `cauchyKernelCoeff` and their derivatives along the coordinate lines are
 `ClassicalAnalysis/PotentialTheory/CauchyKernelCoefficient.lean`, split from this file on 2026-12-02
-(decision D26).
+(to the Clifford-free library).
 -/
 
 @[expose] public section

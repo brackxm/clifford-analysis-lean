@@ -1,10 +1,12 @@
 name: Build release
-run-name: Build release 0.5.0
+run-name: Build release 0.6.0
 
-# Manual only: Actions → "Build release" → Run workflow, with "Use workflow from" set to the tag
-# v0.5.0.  Builds this release's sources as deposited on Zenodo; each release tag carries
-# its own version of this file.
+# Runs on the release candidate pushed to release/0.6.0, and by hand: Actions → "Build
+# release" → Run workflow, with "Use workflow from" set to the tag v0.6.0.  Builds this
+# release's sources as deposited on Zenodo; each release tag carries its own version of this file.
 on:
+  push:
+    branches: ['release/**']
   workflow_dispatch:
 
 permissions:
@@ -43,13 +45,7 @@ jobs:
           lake --version
 
       - name: Download precompiled mathlib
-        id: cache
-        continue-on-error: true
         run: lake exe cache get
-
-      - name: Warn when the mathlib cache was unavailable
-        if: steps.cache.outcome == 'failure'
-        run: echo "::warning::'lake exe cache get' failed; mathlib is compiled from source."
 
       - name: Build ClassicalAnalysis and CliffordAnalysis
         shell: bash
@@ -83,3 +79,21 @@ jobs:
       # Built to show that every statement elaborates; their `sorry`s are expected.
       - name: Build Comparator and Open
         run: lake build Comparator Open
+
+      # `lake comparator` checks that each solution proves exactly its Comparator/Challenge
+      # statement with no axiom beyond the three, and replays it through the kernel; sandboxed
+      # with bwrap, which Ubuntu 24.04 allows only once AppArmor's userns restriction is lifted.
+      - name: Judge the headline theorems with lake comparator
+        run: |
+          sudo apt-get install -y bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          python3 -B scripts/comparator_batched.py --batch-size 2000 --min-available-gb 1
+
+      - name: Upload the comparator summary
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: comparator-summary
+          path: .lake/comparator-batched/
+          if-no-files-found: ignore
+          retention-days: 90

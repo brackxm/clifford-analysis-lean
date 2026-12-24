@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Transform.BiaxialCliffordHermiteWavelet
-public import CliffordAnalysis.Spherical.Spin.PinSurjective
 public import CliffordAnalysis.Transform.HermiteWaveletLine
 
 /-!
@@ -61,7 +60,7 @@ and `Spin(m)` (mathlib's `spinGroup`); "good candidates for mother wavelets", th
 form", "more details can be recognized", the "linear case" `a ≪ 1 ≪ b`) and the poly-axial outlook, which make no
 mathematical claim.
 
-The section *Errata* states the printed forms that the library refutes (D25): the Parseval formula on the line with
+The section *Errata* states the printed forms that the library refutes: the Parseval formula on the line with
 `C_g` (p. 3; the integral over `a > 0` gives `C_g/2`); the constant of `S_k(∂ₓ) e^{−|x|²/2}` (p. 15,
 `A_{p−1} Γ((p−1)/2)/(2π^{(p−1)/2})` for `1`, as in [BDeSS03, §5]); and the constant
 `2^{p+q−4} π² (A_{p−1} A_{q−1} Γ((p−1)/2) Γ((q−1)/2))²` for `(2π)^{p+q}` it carries into `ψ̂ψ̂‾` (p. 15) and

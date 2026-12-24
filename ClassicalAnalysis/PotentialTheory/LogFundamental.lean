@@ -221,6 +221,38 @@ theorem fundamental_even_dim_m_printed {j : ℕ} (hm : finrank ℝ V = 2 * (j + 
   have h5 : (1 : ℝ) < π ^ (j + 1) := one_lt_pow₀ (by linarith [pi_gt_three]) (by omega)
   linarith
 
+/-- **The plane, `m = 2`**: `θ = ln|x|/(2π)` is the fundamental solution of the Laplacian,
+`⟨θ, Δφ⟩ = φ(0)` (`fundamental_even_dim_m` at `j = 0`). -/
+theorem integral_log_norm_div_mul_laplacian (hm : finrank ℝ V = 2) (φ : 𝓢(V, ℂ)) :
+    ∫ x, Complex.log ‖x‖ / (2 * π) * (Δ φ) x = φ 0 := by
+  have h := fundamental_even_dim_m (V := V) (j := 0) (by rw [hm]) φ
+  simp only [hm, zero_add, Function.iterate_one] at h
+  have hπ : (π : ℂ) ≠ 0 := by exact_mod_cast pi_ne_zero
+  have h2 : ∫ x, Complex.log ‖x‖ * (-Δ φ) x = -∫ x, Complex.log ‖x‖ * (Δ φ) x := by
+    rw [← integral_neg]; congr 1; funext x; simp [mul_neg]
+  have h3 : ∫ x, Complex.log ‖x‖ / (2 * π) * (Δ φ) x =
+      (2 * π : ℂ)⁻¹ * ∫ x, Complex.log ‖x‖ * (Δ φ) x := by
+    rw [← integral_const_mul]; congr 1; funext x; ring
+  rw [h2] at h
+  rw [h3]
+  norm_num at h
+  field_simp at h ⊢
+  linear_combination h
+
+omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
+/-- **The fundamental solution of the plane is unbounded at the origin**: `ln|x|/(2π)` is not
+`O(1)` as `x → 0`, `x ≠ 0`, i.e. not bounded on any punctured neighbourhood of `0` (in any
+dimension; in the plane it is the fundamental solution, `integral_log_norm_div_mul_laplacian`). -/
+theorem not_isBigO_log_norm_div_one :
+    ¬ (fun x : V => Real.log ‖x‖ / (2 * π)) =O[𝓝[≠] 0] fun _ => (1 : ℝ) := by
+  have ht : Tendsto (fun x : V => ‖Real.log ‖x‖ / (2 * π)‖) (𝓝[≠] 0) atTop := by
+    have h1 : Tendsto (fun x : V => Real.log ‖x‖) (𝓝[≠] 0) atBot :=
+      Real.tendsto_log_nhdsGT_zero.comp tendsto_norm_nhdsNE_zero
+    exact (tendsto_abs_atBot_atTop.comp (h1.atBot_div_const (by positivity))).congr fun x =>
+      (Real.norm_eq_abs _).symm
+  rw [Asymptotics.isBigO_one_iff]
+  exact not_isBoundedUnder_of_tendsto_atTop ht
+
 /-- The printed `p₀ = −1/(2^{m−1}Γ(m/2))` of [BDKDE04, Proposition 6.1]. -/
 def pZeroPrinted (m : ℕ) : ℂ := -1 / (2 ^ (m - 1) * Complex.Gamma ((m : ℂ) / 2))
 

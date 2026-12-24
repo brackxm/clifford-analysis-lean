@@ -38,7 +38,7 @@ The library already contains a dimension formula that *looks* like this one and 
   pieces in all complementary degrees, and the closed form drops out by telescoping.
 
 The two binomial indices differ by one (`n + d - 1` versus `n + d - 2`) and the two spaces have
-different ambient dimensions. Neither statement implies the other. This is audit finding `F1`:
+different ambient dimensions. Neither statement implies the other. The review noted this:
 only the second one is the classical spherical-monogenic count in ambient dimension `n`.
 
 Nothing here is *spherical*: no sphere, no restriction map and no surface measure occur. The
@@ -359,7 +359,7 @@ theorem finrank_homogeneousMonogenic_closedForm {n : ℕ} (hn : 0 < n) (d : ℕ)
 
 /-! ### Low-degree sanity checks
 
-The closed form at values known independently (`F1`: a plausible formula can be the wrong one).
+The closed form at values known independently (a plausible formula can be the wrong one).
 The proofs only evaluate the closed form; the independent derivations are docstring prose. -/
 
 /-- Every constant is monogenic, so the degree-`0` monogenic space is all of `Cl_{0,n}`. -/

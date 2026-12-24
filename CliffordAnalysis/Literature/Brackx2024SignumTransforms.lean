@@ -91,7 +91,7 @@ Where the formal statement departs from the manuscript:
   differing by the factor `(λ + m − 1)/λ`.
 
 The section *Errata* states, for the manuscript's errors that the library refutes, the printed form
-and its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in
+and its failure, each proved by one declaration; the README's errors found in
 the sources lists them with the corrected forms. Example 1 is stated there on `D(ℝ^m)`, its
 `U_{−λ+1−m}` and `T_{−λ−m}` through Definition 2 in coordinates, `yⱼT` acting by
 `⟨yⱼT, φ⟩ = ⟨T, xⱼφ⟩`; its corrected form is `example_1`.

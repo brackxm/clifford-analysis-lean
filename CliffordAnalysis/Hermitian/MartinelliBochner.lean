@@ -177,7 +177,7 @@ private theorem hasFDerivAt_re_smul_sub {φ : 𝔼 → ℂ} {x : 𝔼} (hφ : Di
     ((Complex.imCLM.hasFDerivAt.comp x hφ.hasFDerivAt).smul_const v)
 
 /-- `∂ₖ` of `Re(φ A)`. -/
-private theorem smoothPartial_reF_smul {φ : 𝔼 → ℂ} {x : 𝔼} (hφ : DifferentiableAt ℝ φ x) (A : 𝔸)
+theorem smoothPartial_reF_smul {φ : 𝔼 → ℂ} {x : 𝔼} (hφ : DifferentiableAt ℝ φ x) (A : 𝔸)
     (k : Fin (n + 1 + n + 1)) :
     smoothPartial k (reF (fun y => φ y • A)) x =
       (fderiv ℝ φ x (standardBasisVector k)).re • complexifyRe A -
@@ -190,7 +190,7 @@ private theorem smoothPartial_reF_smul {φ : 𝔼 → ℂ} {x : 𝔼} (hφ : Dif
   simp [map_sub, map_smul]
 
 /-- `∂ₖ` of `Im(φ A)`. -/
-private theorem smoothPartial_imF_smul {φ : 𝔼 → ℂ} {x : 𝔼} (hφ : DifferentiableAt ℝ φ x) (A : 𝔸)
+theorem smoothPartial_imF_smul {φ : 𝔼 → ℂ} {x : 𝔼} (hφ : DifferentiableAt ℝ φ x) (A : 𝔸)
     (k : Fin (n + 1 + n + 1)) :
     smoothPartial k (imF (fun y => φ y • A)) x =
       (fderiv ℝ φ x (standardBasisVector k)).re • complexifyIm A +

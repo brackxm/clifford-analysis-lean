@@ -111,7 +111,7 @@ Where the formal statement departs from the paper:
   beyond their form.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form
-and its failure, each proved by one declaration (`decisions.md` D25).
+and its failure, each proved by one declaration.
 
 The paper also prints `S_{p+1}(x) = R_{p+1}(x) − xP_p(x)/(m + 2k)` on p. 5, with `k` undefined
 there, for the `m + 2p` it prints on p. 17 (`section_2_scalar_decomposition`), a misprint with no

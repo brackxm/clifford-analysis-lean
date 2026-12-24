@@ -66,7 +66,7 @@ mathematical claim; the definitions of the windowed Fourier transform, the Marr 
 two-dimensional CWT with rotation angle (p. 4: the case `m = 2` of §4).
 
 The section *Errata* states the printed forms that the library refutes, each proved by one
-declaration (`decisions.md` D25).
+declaration.
 
 This file is [BS01]'s reference key: `references.md` points here and records how the paper was read.
 -/

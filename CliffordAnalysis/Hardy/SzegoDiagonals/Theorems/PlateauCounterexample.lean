@@ -20,8 +20,8 @@ formerly recorded in `Open/`.
 
 Imported from Michael Brackx, *Non-scalar diagonals of Clifford Szegő kernels*,
 verification supplement, DOI 10.5281/zenodo.24529480. Only the dependency closure of
-the plateau-profile counterexample is included; see the integration record in
-`docs/audit-0.3.1.md` for provenance and verification scope.
+the plateau-profile counterexample is included; the verification supplement gives
+its provenance and verification scope.
 -/
 
 noncomputable section

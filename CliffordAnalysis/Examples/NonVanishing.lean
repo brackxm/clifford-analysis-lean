@@ -16,7 +16,7 @@ public import CliffordAnalysis.Smooth.Local
 who knows what `D` is.  It exists because the formalization did not say it, and
 a formalization that does not say it does not mean what it appears to mean.
 
-This is finding `N2` of `docs/audit-distribution-fueter.md`.  Before this file, nothing
+This is a gap an earlier review found.  Before this file, nothing
 in the library ruled out
 
 `polynomialDirac = 0`,  `smoothDirac = 0`,  `distributionalDirac n = 0`.
@@ -49,7 +49,7 @@ bottom rung propagates to the top for free.
 
 **Every statement needs `0 < n`, and says so.**  In dimension zero
 `Cl_{0,0} ≅ ℝ`, there are no coordinates, the empty frame sum is `0`, and
-`polynomialDirac` really *is* the zero map: the vacuity the audit warns about is
+`polynomialDirac` really *is* the zero map: the vacuity the review warns about is
 a theorem when `n = 0`.  The hypothesis is therefore not bureaucratic.  Where a
 statement is indexed by an `i : Fin n` the hypothesis is carried by `i` itself
 and is not repeated.
@@ -190,7 +190,7 @@ theorem exists_smooth_not_smoothMonogenic {n : ℕ} (hn : 0 < n) :
 
 /-! ## Rung 3: the distributional Dirac operator
 
-This is the rung finding `N2` names explicitly. -/
+This is the rung the earlier review named explicitly. -/
 
 /-- The distribution induced by `x ↦ xᵢ` is not killed by the distributional Dirac
 operator.
@@ -204,8 +204,8 @@ theorem distributionalDirac_coordinateFunction_ne_zero {n : ℕ} (i : Fin n) :
     (SmoothMonogenic.of_distributionalMonogenic (cliffordSmooth_coordinateFunction i) hzero)
 
 /-- **The distributional Dirac operator is not the zero map** in positive
-dimension.  This is the statement finding `N2` of `docs/audit-distribution-fueter.md`
-asks for. -/
+dimension.  This is the statement an earlier review
+asked for. -/
 theorem distributionalDirac_ne_zero {n : ℕ} (hn : 0 < n) :
     distributionalDirac n ≠ 0 := by
   intro hzero
@@ -245,7 +245,7 @@ end Examples
 
 /-! ### The local predicate is not determined by the restriction
 
-Audit finding `N10`: `SmoothMonogenicOnNhd f Ω` is a condition on `f` *near* `Ω`, not on `f|_Ω`.
+A review finding: `SmoothMonogenicOnNhd f Ω` is a condition on `f` *near* `Ω`, not on `f|_Ω`.
 For a non-open `Ω` two globally smooth functions can agree on `Ω` and disagree on the predicate.
 That is unavoidable for a differential operator and is not a defect — what the `OnNhd` suffix
 does is announce it, following mathlib's convention for `HarmonicOnNhd`.  This theorem is the

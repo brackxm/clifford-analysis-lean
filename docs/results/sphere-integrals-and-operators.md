@@ -69,7 +69,9 @@ on `F|_{[−1,1]}` (`CliffordAnalysis.integral_comp_inner_mul_sphericalHarmonic_
 `CliffordAnalysis.funkHeckeCoefficient_congr_Icc`), and for every such `F` the constants have the
 one-variable form above (`CliffordAnalysis.funkHeckeCoefficient_eq_intervalIntegral_of_continuousOn`,
 `n ≥ 3`; `CliffordAnalysis.funkHeckeCoefficient_two_eq_intervalIntegral_of_continuousOn`,
-`n = 2`). Coordinatewise the formula holds for Clifford-valued spherical harmonics, so for a
+`n = 2`). For `n ≥ 3` it holds, with the Gegenbauer form of the constant, for every `F` with
+`∫_{−1}^{1} |F(t)|(1 − t²)^{(n−3)/2} dt < ∞` [PS15, Theorem 3, p. 8]
+(`CliffordAnalysis.integral_comp_inner_mul_sphericalHarmonic_of_integrableOn`, `CliffordAnalysis/Spherical/FunkHeckeIntegrable.lean`). Coordinatewise the formula holds for Clifford-valued spherical harmonics, so for a
 spherical monogenic `M ∈ 𝓜ₖ` [DSS92, III.4, (4.4), p. 338]
 
 ```math

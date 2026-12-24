@@ -19,7 +19,7 @@ the closed formula `2 ^ n * (n + d - 1).choose d` against arithmetic that a
 reader can check by hand, and it regresses the two `Nat`-subtraction edge cases
 at `n = 0` and `d = 0` where `n + d - 1` truncates.
 
-**Read the dimension formula with care.** As recorded in `docs/audit.md` (`F1`),
+**Read the dimension formula with care.** As an earlier review noted,
 `2 ^ n * (n + d - 1).choose d` is *not* the classical dimension of the space of
 spherical monogenics. It is the real dimension of the degree-`d` homogeneous
 *boundary-data* space `HomogeneousCliffordPolynomial n d`, transported across

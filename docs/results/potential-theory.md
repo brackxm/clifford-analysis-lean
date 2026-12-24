@@ -376,6 +376,96 @@ both spheres (`CliffordAnalysis.ballFluxMul_eq_ballFluxMul_of_annulus`), and the
 stated once for any domain with Stokes' theorem (`CliffordAnalysis.cauchyPompeiu_of_stokes`), and outside a
 ball, `f(x) = A−∫_{|y−c|=R}E(y−x) dσ_y f(y)` for `f` monogenic on `|y−c| ≥ R` with limit `A` at
 infinity [BDS82, 9.8, p. 55] (`CliffordAnalysis.cliffordCoordinates_eq_sub_ballFluxMul_of_tendsto`).
+**On piecewise-smooth domains.** For a `C¹` family `V` near the image of the unit cube under a `C²` map
+`φ`, injective on the cube with `det Dφ > 0`, `∫_{φ(I)} div V = ∫_{∂φ} ι_V dx`, the boundary being the
+cubical chain of the faces of `φ` and `ι_V dx` the flux form
+(`ClassicalAnalysis.setIntegral_image_familyDiv`, `ClassicalAnalysis/Forms/CubeDivergence.lean`), from Stokes'
+theorem on the cube and for cubical chains (`ClassicalAnalysis.cubeIntegral_extDeriv`,
+`ClassicalAnalysis.cubeChainIntegral_extDeriv`, `ClassicalAnalysis/Forms/CubeStokes.lean`), and on a finite union
+of such images meeting in null sets, interior faces cancelling in the boundary chain
+(`ClassicalAnalysis.setIntegral_iUnion_familyDiv`). The flux through a face is `∫_{Iⁿ}∑ⱼNⱼVⱼ(τ u) du`, `N` the
+generalized cross product of the columns of `Dτ` (`ClassicalAnalysis.singularCubeIntegral_fluxForm`). On such a
+domain `K` the Clifford–Stokes theorem `∫_{∂c}g dσ f = ∫_K((gD)f+g(Df))` and Cauchy's theorem hold
+(`CliffordAnalysis.cubeChainFluxMul_eq_integral`, `CliffordAnalysis.cubeChainFluxMul_eq_zero`), and, the regularized
+kernel argument applying unchanged, the Cauchy–Pompeiu formula and the Cauchy integral formula
+`f(x) = ∫_{∂c}E(y−x) dσ_y f(y)` for `x` inside `K` off the boundary faces
+(`CliffordAnalysis.cliffordCoordinates_eq_cubeChainFluxMul_fundamentalSolution_sub`,
+`CliffordAnalysis.cubeChainFluxMul_fundamentalSolution_sub`, `CliffordAnalysis/Harmonic/CauchyCubeChain.lean`), at
+every point of the open cube for a single cube image
+(`CliffordAnalysis.cubeChainFluxMul_fundamentalSolution_sub_image`).
+The integral over a face does not depend on its parametrization up to orientation,
+`∫_{τ∘ψ} ω = ±∫_τ ω` for a `C²` self-map `ψ` of the cube, the sign that of `det Dψ`
+(`ClassicalAnalysis.singularCubeIntegral_reparam`, `ClassicalAnalysis/Forms/CubeReparam.lean`), so faces glued
+through different parametrizations cancel (`ClassicalAnalysis.cubeChainIntegral_eq_zero_of_mem_cubeReparamNull`),
+and on a cube image with `det Dφ < 0`, `∫_{φ(I)} div V = −∫_{∂φ} ι_V dx`
+(`ClassicalAnalysis.setIntegral_image_familyDiv_of_det_neg`). The normal `N` of a face is orthogonal to it and
+`|N|² = det(DτᵀDτ)`, the area element (`ClassicalAnalysis.sum_faceNormal_mul_fderiv_eq_zero`,
+`ClassicalAnalysis.sum_faceNormal_sq`, `ClassicalAnalysis/Forms/FaceArea.lean`). The class is the structure
+`ClassicalAnalysis.PiecewiseSmoothDomain`, its boundary an outer chain equal to `∂(∑ₖφₖ)` up to reparametrized
+faces, with the divergence theorem `∫_Ω div V = ∫_{∂Ω} ι_V dx`
+(`ClassicalAnalysis.PiecewiseSmoothDomain.setIntegral_familyDiv`), domains from cubes of either orientation
+(`ClassicalAnalysis.PiecewiseSmoothDomain.ofSigned`), the box as one affine cube, and Green's identities
+`∫_Ω(⟨∇u, ∇v⟩ + uΔv) = ∫_{∂Ω} ι_{u∇v} dx`, `∫_Ω(uΔv − vΔu) = ∫_{∂Ω} ι_{u∇v − v∇u} dx`
+(`ClassicalAnalysis.PiecewiseSmoothDomain.setIntegral_green_first`,
+`ClassicalAnalysis.PiecewiseSmoothDomain.setIntegral_green_second`,
+`ClassicalAnalysis/Forms/PiecewiseSmoothDomain.lean`). On it the Cauchy integral formula holds through the outer
+boundary, at every interior point off the outer faces
+(`ClassicalAnalysis.PiecewiseSmoothDomain.fluxMul_fundamentalSolution_sub`), the exterior formula
+`∫_{∂Ω} E(y−x) dσ_y f(y) = ∫_Ω E(y−x) Df(y) dy` for `x ∉ Ω̄`
+(`ClassicalAnalysis.PiecewiseSmoothDomain.fluxMul_fundamentalSolution_sub_of_notMem`), and on a box the flux is the
+box flux (`ClassicalAnalysis.PiecewiseSmoothDomain.fluxMul_box_eq_boxFluxMul`,
+`CliffordAnalysis/Harmonic/CauchyPiecewiseSmooth.lean`). Green's representation formula holds on it,
+`σ(Sⁿ) u(x) = ∫_{∂Ω} ι_{u∇Γ(·−x) − Γ(·−x)∇u} dx + ∫_Ω Γ(y−x) Δu(y) dy` for `u` of class `C²` near `Ω̄` and `x`
+inside off the outer faces, `Γ(z) = |z|^{1−n}/(1 − n)` the Newtonian kernel of `ℝ^{n+1}` (`log |z|` in the plane),
+so a harmonic `u` is `σ(Sⁿ)⁻¹` times the boundary integral
+(`ClassicalAnalysis.PiecewiseSmoothDomain.greenRepresentation`,
+`ClassicalAnalysis.PiecewiseSmoothDomain.greenRepresentation_of_harmonic`), from the divergence theorem for the
+regularized kernels `Γ_ε(z) = h(|z|² + ε²)`, whose gradient is the regularized Cauchy kernel
+(`CliffordAnalysis.greenRepresentation_of_stokes`, `CliffordAnalysis/Harmonic/GreenPiecewiseSmooth.lean`). Where
+the class meets the domains with a smooth defining function, `Ω̄` a.e. equal to `{ρ < 0}`, the chain integral over
+the outer boundary is the surface-measure flux, `∫_{∂Ω} ι_V dx = ∫ ⟨V, ν⟩ dσ`
+(`ClassicalAnalysis.PiecewiseSmoothDomain.cubeChainIntegral_fluxForm_eq_surfaceMeasure`,
+`ClassicalAnalysis/Forms/PiecewiseSmoothSurface.lean`), and so are the Clifford fluxes and the Cauchy integrals
+(`ClassicalAnalysis.PiecewiseSmoothDomain.fluxMul_eq_boundaryFlux`,
+`ClassicalAnalysis.PiecewiseSmoothDomain.fluxMul_fundamentalSolution_sub_eq`,
+`CliffordAnalysis/Hardy/PiecewiseSmoothHypersurface.lean`); face by face, on a face lying in `∂Ω` the area element
+is the density of `σ`, `∫_{τ(Iⁿ)} f dσ = ∫_{Iⁿ} |N^τ(u)| f(τ u) du`
+(`ClassicalAnalysis.SmoothDomain.setIntegral_surfaceMeasure_face`, `ClassicalAnalysis/Forms/FaceAreaFormula.lean`),
+through graph charts of `∂Ω` in which `dσ = |∇ρ|/|∂ₖρ| dx'`
+(`ClassicalAnalysis.SmoothDomain.GraphChart.surfaceMeasure_image_graph`,
+`ClassicalAnalysis/SmoothDomain/GraphChart.lean`). The closed unit ball is in the class, an inner cube and `2(n + 1)`
+pieces between its faces and the sphere, its boundary flux the sphere flux
+(`ClassicalAnalysis.PiecewiseSmoothDomain.ball_flux_eq_sphereFlux`,
+`ClassicalAnalysis/Forms/PiecewiseSmoothBall.lean`); the interior faces of its boundary chain cancel, `∂(∑ₖ oₖ φₖ)`
+being the outer chain on the sphere exactly (`ClassicalAnalysis.cubeChainBoundary_ballPiece`), so the Cauchy–Pompeiu
+and Cauchy integral formulas hold at every point of the open ball
+(`ClassicalAnalysis.PiecewiseSmoothDomain.ball_cliffordCoordinates_eq_fluxMul_fundamentalSolution_sub`,
+`ClassicalAnalysis.PiecewiseSmoothDomain.ball_fluxMul_fundamentalSolution_sub`,
+`CliffordAnalysis/Harmonic/CauchyPiecewiseSmoothBall.lean`).
+Beyond the class, **the divergence theorem holds on Lipschitz
+domains**: above the graph of a Lipschitz `φ`, `∫_{x_k > φ(x')} div V = ∫_{ℝⁿ} ⟨V, (∇φ, −1)⟩(x', φ(x')) dx'` for `V` of
+class `C¹` with compact support, `∇φ` existing a.e. by Rademacher's theorem
+(`ClassicalAnalysis.setIntegral_epigraphSet_familyDiv`, `ClassicalAnalysis/Forms/LipschitzGraph.lean`), and on a
+domain given by such charts under rigid motions with a partition of unity, `∫_Ω div V` is the sum of the chart
+fluxes for `V` of class `C¹` near `Ω̄`, the sum independent of the charts
+(`ClassicalAnalysis.LipschitzDomain.setIntegral_familyDiv`, `ClassicalAnalysis.LipschitzDomain.flux_eq_flux`,
+`ClassicalAnalysis/Forms/LipschitzDomain.lean`); there the Cauchy–Pompeiu and Cauchy integral formulas hold at every
+point of `Ω`, with the exterior formulas (`ClassicalAnalysis.LipschitzDomain.fluxMul_fundamentalSolution_sub`,
+`CliffordAnalysis/Harmonic/CauchyLipschitz.lean`). **The boundary measure `σ` of a Lipschitz domain**, the images of
+`√(1 + |∇φᵢ|²) dx'` under the graph maps on a Borel partition of `∂Ω`, does not depend on the charts, and the flux is
+`∫_{∂Ω} ⟨V, ν⟩ dσ` with the outward unit normal `ν` (`ClassicalAnalysis.LipschitzDomain.boundaryMeasure_eq`,
+`ClassicalAnalysis.LipschitzDomain.integral_normal_boundaryMeasure`,
+`ClassicalAnalysis/Forms/LipschitzBoundaryMeasure.lean`); Green's identities and Green's representation formula hold
+there at every point of `Ω` (`ClassicalAnalysis.LipschitzDomain.greenRepresentation`,
+`CliffordAnalysis/Harmonic/GreenLipschitz.lean`). The smooth domains of `SmoothDomain` are Lipschitz domains with
+`σ` their surface measure (`ClassicalAnalysis.SmoothDomain.boundaryMeasure_toLipschitzDomain`,
+`ClassicalAnalysis/Forms/LipschitzSmoothDomain.lean`), and so are the open boxes, with the piecewise-smooth flux
+(`ClassicalAnalysis.LipschitzDomain.flux_box`, `ClassicalAnalysis/Forms/LipschitzBox.lean`), every bounded convex
+open set, the convex polytopes and the star-shaped domains `{c + rω : 0 ≤ r < R(ω)}` with `R` Lipschitz and positive
+on the unit sphere (`ClassicalAnalysis.LipschitzDomain.ofConvex`, `ClassicalAnalysis.LipschitzDomain.polytope`,
+`ClassicalAnalysis.LipschitzDomain.ofRadial`, `ClassicalAnalysis/Forms/LipschitzStar.lean`), the flux equal to the
+piecewise-smooth flux wherever both classes describe the same domain, the parallelepiped among them
+(`ClassicalAnalysis.LipschitzDomain.flux_eq_cubeChainIntegral`, `ClassicalAnalysis.LipschitzDomain.flux_parallelepiped`).
 Hence **the Laurent series in an annulus** [BDS82, 12.2.2, p. 90], `n+1 ≥ 3`: for `f` monogenic of class `C¹`
 on `R₁ < |x| < R₂`, `f(x) = ∑ₖAₖ(x)+∑ₖ x Bₖ(x)/|x|^{n+1+2k}` there, with `Aₖ`, `Bₖ` homogeneous
 monogenic of degree `k`, both series converging normally on every sphere `|x| = ρ` inside

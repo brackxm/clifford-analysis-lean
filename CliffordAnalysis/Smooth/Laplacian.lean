@@ -32,7 +32,7 @@ As a consequence, smooth monogenic functions are harmonic in mathlib's sense
 
 `Δ = ∑ i, ∂ᵢ ∂ᵢ` and `D (D f) = -Δ f` are also proved for `C²` functions, the regularity at which
 they are classically stated (`smoothLaplacian_eq_sum_of_cliffordContDiff`,
-`smoothDirac_sq_of_cliffordContDiff`); this closes finding `F5` of `docs/audit-smooth.md`.  The
+`smoothDirac_sq_of_cliffordContDiff`); this closes a gap an earlier review found.  The
 `C^∞` statement `smoothDirac_sq` keeps its own proof as an instance of the abstract `dirac_sq`,
 which the `C²` statement cannot be.
 -/
@@ -329,7 +329,7 @@ theorem smoothDirac_sq
     Submodule.coe_neg] using hsq
 
 /-- **The Dirac operator squares to minus the Laplacian on `C²` functions** — the classical
-statement, at its classical regularity.  This closes finding `F5` of `docs/audit-smooth.md`
+statement, at its classical regularity.  This closes a gap an earlier review found
 for the Dirac square.
 
 `dirac_sq` cannot be instantiated here: `∂ᵢ` sends `C²` functions to `C¹` functions, so it is

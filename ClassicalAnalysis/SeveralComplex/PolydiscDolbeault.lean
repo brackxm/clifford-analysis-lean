@@ -11,7 +11,7 @@ public import ClassicalAnalysis.Calculus.PolydiscCauchy
 /-!
 # The Dolbeault–Grothendieck lemma on polydiscs
 
-Stage S2b of the `∂̄`-problem (plan item 82), its second part: **the Dolbeault–Grothendieck lemma**
+The third step of the `∂̄`-problem, its second part: **the Dolbeault–Grothendieck lemma**
 (Hörmander, *An Introduction to Complex Analysis in Several Variables*, Theorem 2.3.3) on a smaller
 polydisc. For an open polydisc `D = ∏ⱼ B(cⱼ, Rⱼ)` of `ℂⁿ` and radii `0 < R'ⱼ < Rⱼ`, a smooth
 `∂̄`-closed form `f` on `D` without a component of degree `0` is `∂̄u` on `D' = ∏ⱼ B(cⱼ, R'ⱼ)` for a
@@ -144,18 +144,23 @@ theorem coordCauchyTransform_eq_zero_of_line {g : (Fin n → ℂ) → ℂ} {k : 
     (h : ∀ w : ℂ, g (z - w • Pi.single k (1 : ℂ)) = 0) : coordCauchyTransform k g z = 0 := by
   simp [coordCauchyTransform, h]
 
-/-- **The induction of the Dolbeault–Grothendieck lemma**: on the largest `k` with `dz̄ₖ` in `f`. -/
+/-- **The induction of the Dolbeault–Grothendieck lemma**: on the largest `k` with `dz̄ₖ` in `f`.
+The solution is free of `dz̄ⱼ`, `j ≥ k`, and its coefficients are holomorphic in `zⱼ`, `j ≥ k`, on
+the smaller polydisc. -/
 theorem exists_dbarForm_eq_of_le_eq_zero (c : Fin n → ℂ) (k : ℕ) :
     ∀ (R R' : Fin n → ℝ) (f : DbarForm n), (∀ i, 0 < R' i) → (∀ i, R' i < R i) →
       (∀ K, ContDiff ℝ ∞ (f K)) → f ∅ = 0 → (∀ K, ∀ i ∈ K, k ≤ i.val → f K = 0) →
       (∀ K, EqOn (dbarForm f K) 0 (openPolydisc c R)) →
       ∃ u : DbarForm n, (∀ K, ContDiff ℝ ∞ (u K)) ∧
-        ∀ K, EqOn (dbarForm u K) (f K) (openPolydisc c R') := by
+        (∀ K, EqOn (dbarForm u K) (f K) (openPolydisc c R')) ∧
+        (∀ K, ∀ i ∈ K, k ≤ i.val → u K = 0) ∧
+        ∀ K (j : Fin n), k ≤ j.val → ∀ z ∈ openPolydisc c R', partialDbar (u K) j z = 0 := by
   classical
   induction k with
   | zero =>
     intro R R' f _ _ _ hf0 hk _
-    refine ⟨fun _ _ => 0, fun _ => contDiff_const, fun K z _ => ?_⟩
+    refine ⟨fun _ _ => 0, fun _ => contDiff_const, fun K z _ => ?_, fun _ _ _ _ => rfl,
+      fun _ _ _ _ _ => by simp [partialDbar]⟩
     rw [dbarForm_zero]
     rcases K.eq_empty_or_nonempty with rfl | ⟨i, hi⟩
     · rw [hf0]; rfl
@@ -163,7 +168,10 @@ theorem exists_dbarForm_eq_of_le_eq_zero (c : Fin n → ℂ) (k : ℕ) :
   | succ k ih =>
     intro R R' f hR' hRR hf hf0 hk hcl
     by_cases hkn : n ≤ k
-    · exact ih R R' f hR' hRR hf hf0 (fun K i _ hi => absurd i.2 (by omega)) hcl
+    · obtain ⟨u, hu, hdu, hfree, hhol⟩ :=
+        ih R R' f hR' hRR hf hf0 (fun K i _ hi => absurd i.2 (by omega)) hcl
+      exact ⟨u, hu, hdu, fun K i hi hki => hfree K i hi (by omega),
+        fun K j hj => hhol K j (by omega)⟩
     push Not at hkn
     set kk : Fin n := ⟨k, hkn⟩
     set Rm : Fin n → ℝ := fun i => (R i + R' i) / 2
@@ -295,8 +303,20 @@ theorem exists_dbarForm_eq_of_le_eq_zero (c : Fin n → ℂ) (k : ℕ) :
           (fun L => (contDiff_dbarForm hu₁ L).differentiable (by simp) z),
         hcl K (hmD hz), dbarForm_dbarForm (fun L => (hu₁ L).of_le (by simp)), Pi.zero_apply,
         sub_zero]
-    obtain ⟨u₂, hu₂, hdu₂⟩ := ih Rm R' f'' hR' hRm' hf'' hf''0 hk'' hcl''
-    refine ⟨fun K y => u₁ K y + u₂ K y, fun K => (hu₁ K).add (hu₂ K), fun K z hz => ?_⟩
+    obtain ⟨u₂, hu₂, hdu₂, hfree₂, hhol₂⟩ := ih Rm R' f'' hR' hRm' hf'' hf''0 hk'' hcl''
+    refine ⟨fun K y => u₁ K y + u₂ K y, fun K => (hu₁ K).add (hu₂ K), fun K z hz => ?_,
+      fun K i hi hki => ?_, fun K j hj z hz => ?_⟩
+    rotate_left
+    · funext y
+      simp only [hE1 K ⟨i, hi, by omega⟩, hfree₂ K i hi (by omega), add_zero, Pi.zero_apply]
+    · have hzm : z ∈ openPolydisc c Rm := openPolydisc_mono (fun j => (hRm' j).le) hz
+      rw [partialDbar_add ((hu₁ K).differentiable (by simp) z) ((hu₂ K).differentiable (by simp) z),
+        hhol₂ K j (by omega) z hz, add_zero]
+      by_cases hI : ∀ i ∈ K, i.val < k
+      · exact hE3 K hI j (by omega) z hzm
+      · push Not at hI
+        rw [hE1 K hI]
+        simp [partialDbar]
     have hzm : z ∈ openPolydisc c Rm := openPolydisc_mono (fun j => (hRm' j).le) hz
     rw [dbarForm_add (fun L => (hu₁ L).differentiable (by simp) z)
       (fun L => (hu₂ L).differentiable (by simp) z), hdu₂ K hz, hE'' z hzm K]
@@ -311,17 +331,24 @@ theorem exists_dbarForm_eq_on_polydisc {c : Fin n → ℂ} {R R' : Fin n → ℝ
     (hcl : ∀ K, EqOn (dbarForm f K) 0 (openPolydisc c R)) :
     ∃ u : DbarForm n, (∀ K, ContDiff ℝ ∞ (u K)) ∧
       ∀ K, EqOn (dbarForm u K) (f K) (openPolydisc c R') :=
-  exists_dbarForm_eq_of_le_eq_zero c n R R' f hR' hRR hf hf0 (fun _ i _ hi => absurd i.2 (by omega)) hcl
+  let ⟨u, hu, hdu, _⟩ := exists_dbarForm_eq_of_le_eq_zero c n R R' f hR' hRR hf hf0
+    (fun _ i _ hi => absurd i.2 (by omega)) hcl
+  ⟨u, hu, hdu⟩
 
-/-- **The Dolbeault–Grothendieck lemma on a smaller polydisc** (Hörmander, Theorem 2.3.3): a form `f`
-smooth on the polydisc `D = ∏ⱼ B(cⱼ, Rⱼ)`, `∂̄`-closed there, with `f_∅ = 0`, is `∂̄u` on
-`D' = ∏ⱼ B(cⱼ, R'ⱼ)`, `0 < R'ⱼ < Rⱼ`, for a form `u` smooth on `ℂⁿ`. -/
-theorem exists_dbarForm_eq_on_smaller_polydisc {c : Fin n → ℂ} {R R' : Fin n → ℝ}
-    (hR' : ∀ i, 0 < R' i) (hRR : ∀ i, R' i < R i) {f : DbarForm n}
+/-- **The Dolbeault–Grothendieck lemma on a smaller polydisc, with parameters** (Hörmander, proof
+of Theorem 2.3.3): a form `f` smooth on the polydisc `D = ∏ⱼ B(cⱼ, Rⱼ)`, `∂̄`-closed there, with
+`f_∅ = 0` and free of `dz̄ⱼ`, `j ≥ k` (so that its coefficients are holomorphic in `zⱼ`, `j ≥ k`), is
+`∂̄u` on `D' = ∏ⱼ B(cⱼ, R'ⱼ)`, `0 < R'ⱼ < Rⱼ`, for a form `u` smooth on `ℂⁿ`, free of `dz̄ⱼ`,
+`j ≥ k`, with coefficients holomorphic in `zⱼ`, `j ≥ k`, on `D'`. -/
+theorem exists_dbarForm_eq_on_smaller_polydisc_of_le {c : Fin n → ℂ} {R R' : Fin n → ℝ}
+    (hR' : ∀ i, 0 < R' i) (hRR : ∀ i, R' i < R i) {k : ℕ} {f : DbarForm n}
     (hf : ∀ K, ContDiffOn ℝ ∞ (f K) (openPolydisc c R)) (hf0 : EqOn (f ∅) 0 (openPolydisc c R))
+    (hk : ∀ K, ∀ i ∈ K, k ≤ i.val → EqOn (f K) 0 (openPolydisc c R))
     (hcl : ∀ K, EqOn (dbarForm f K) 0 (openPolydisc c R)) :
     ∃ u : DbarForm n, (∀ K, ContDiff ℝ ∞ (u K)) ∧
-      ∀ K, EqOn (dbarForm u K) (f K) (openPolydisc c R') := by
+      (∀ K, EqOn (dbarForm u K) (f K) (openPolydisc c R')) ∧
+      (∀ K, ∀ i ∈ K, k ≤ i.val → u K = 0) ∧
+      ∀ K (j : Fin n), k ≤ j.val → ∀ z ∈ openPolydisc c R', partialDbar (u K) j z = 0 := by
   classical
   set Rm : Fin n → ℝ := fun i => (R i + R' i) / 2
   set Ro : Fin n → ℝ := fun i => (R i + Rm i) / 2
@@ -361,9 +388,28 @@ theorem exists_dbarForm_eq_on_smaller_polydisc {c : Fin n → ℂ} {R R' : Fin n
         simp [g, hχ1 y hy]
     rw [dbarForm_congr hloc]
     exact hcl K (openPolydisc_mono (fun j => (hRmo j).le.trans (hRoR j).le) hz)
-  obtain ⟨u, hu, hdu⟩ := exists_dbarForm_eq_on_polydisc hR' hRm' hg hg0 hcl'
-  refine ⟨u, hu, fun K z hz => ?_⟩
+  have hgk : ∀ K, ∀ i ∈ K, k ≤ i.val → g K = 0 := fun K i hi hki => by
+    funext y
+    by_cases hy : y ∈ openPolydisc c R
+    · simp [g, hk K i hi hki hy]
+    · simp [g, hχC y fun h => hy (hCD h)]
+  obtain ⟨u, hu, hdu, hfree, hhol⟩ :=
+    exists_dbarForm_eq_of_le_eq_zero c k Rm R' g hR' hRm' hg hg0 hgk hcl'
+  refine ⟨u, hu, fun K z hz => ?_, hfree, hhol⟩
   rw [hdu K hz]
   simp [g, hχ1 z (openPolydisc_mono (fun j => (hRm' j).le) hz)]
+
+/-- **The Dolbeault–Grothendieck lemma on a smaller polydisc** (Hörmander, Theorem 2.3.3): a form `f`
+smooth on the polydisc `D = ∏ⱼ B(cⱼ, Rⱼ)`, `∂̄`-closed there, with `f_∅ = 0`, is `∂̄u` on
+`D' = ∏ⱼ B(cⱼ, R'ⱼ)`, `0 < R'ⱼ < Rⱼ`, for a form `u` smooth on `ℂⁿ`. -/
+theorem exists_dbarForm_eq_on_smaller_polydisc {c : Fin n → ℂ} {R R' : Fin n → ℝ}
+    (hR' : ∀ i, 0 < R' i) (hRR : ∀ i, R' i < R i) {f : DbarForm n}
+    (hf : ∀ K, ContDiffOn ℝ ∞ (f K) (openPolydisc c R)) (hf0 : EqOn (f ∅) 0 (openPolydisc c R))
+    (hcl : ∀ K, EqOn (dbarForm f K) 0 (openPolydisc c R)) :
+    ∃ u : DbarForm n, (∀ K, ContDiff ℝ ∞ (u K)) ∧
+      ∀ K, EqOn (dbarForm u K) (f K) (openPolydisc c R') :=
+  let ⟨u, hu, hdu, _⟩ := exists_dbarForm_eq_on_smaller_polydisc_of_le hR' hRR (k := n) hf hf0
+    (fun _ i _ hi => absurd i.2 (by omega)) hcl
+  ⟨u, hu, hdu⟩
 
 end ClassicalAnalysis.SeveralComplex

@@ -80,7 +80,7 @@ Where the formal statement departs from the paper:
   `u`: `u = x₁` in `ℝ³`, with the potential of §4 (`c = 0`, `C = 0`, `h = x₁/2`).
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25).
+its failure, each proved by one declaration.
 
 This file is [BDeSE06]'s reference key: `references.md` points here and records how the paper was
 read.

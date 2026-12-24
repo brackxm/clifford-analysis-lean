@@ -6,7 +6,6 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.Polyaxial.UniformConvergence
-public import ClassicalAnalysis.Sphere.SpecialOrthogonal
 public import CliffordAnalysis.Axial.Domain
 
 /-!

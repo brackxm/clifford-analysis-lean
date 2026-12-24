@@ -260,10 +260,10 @@ theorem tendsto_cliffordCoordinates_regularizedCauchyKernel (z : EuclideanPoint 
   exact (h1.rpow_const (Or.inl hρ.ne')).smul_const _
 
 /-- The approximate identity of mass `σ(S^{n−1})`:
-`∫ cⁿ m(c (x − y)) g(y) dy → σ(S^{n−1}) g(x)` as `c → ∞`, for `g` integrable and continuous at `x`. -/
-theorem tendsto_integral_cauchyMollifier_smul {x : EuclideanPoint (n + 1)}
-    {g : EuclideanPoint (n + 1) → EuclideanCliffordCoordinates (n + 1)} (hg : Integrable g)
-    (hgx : ContinuousAt g x) :
+`∫ cⁿ m(c (x − y)) g(y) dy → σ(S^{n−1}) g(x)` as `c → ∞`, `g` integrable, continuous at `x`, Banach. -/
+theorem tendsto_integral_cauchyMollifier_smul {x : EuclideanPoint (n + 1)} {F : Type*}
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {g : EuclideanPoint (n + 1) → F}
+    (hg : Integrable g) (hgx : ContinuousAt g x) :
     Tendsto (fun c : ℝ => ∫ y, (c ^ (n + 1) * cauchyMollifier (n + 1) (c • (x - y))) • g y)
       atTop (𝓝 ((sphereMeasure (n + 1)).real univ • g x)) := by
   set σ := (sphereMeasure (n + 1)).real univ

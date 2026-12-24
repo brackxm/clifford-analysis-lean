@@ -53,7 +53,7 @@ Where the formal statement departs from the paper:
 * Lemma 2 is stated for every dimension `m ≥ 1`, its six cases read off `∂ₖEⱼ`, `k = j` and
   `k ≠ j`, at `m = n + n`, `n ≥ 1`; the constants `1/(2n)` and `2n/a_{2n}` are `1/m` and `m/a_m`.
 
-Not stated (`decisions.md` D1, Hermitean Clifford analysis): the complex structure `J`, the Witt basis
+Not stated (Hermitean Clifford analysis): the complex structure `J`, the Witt basis
 `𝔣ⱼ`, `𝔣ⱼ^†` and its relations, the Hermitean conjugation, the twisted vector `X|` and Lemma 1 (i)–(iv),
 the Hermitean variables `z`, `z^†`, the Hermitean and twisted Dirac operators `∂_z`, `∂_{z^†}`, `∂_{X|}`
 and their relations, the group `Ũ(n)` and the idempotent (5) (§2); the twisted fundamental solution
@@ -63,7 +63,7 @@ Lemma 3 (i)–(vi), Proposition 4 (i)–(viii), the fundamental solutions `2𝓔
 and the matrix approach).  Also not restated: the definitions of §2 (the basis `e_A`, the `k`-vector
 parts, monogenicity, `Δ_m = −∂²`), which are the library's.
 
-The section *Errata* states the printed form the library refutes (`decisions.md` D25); the README's
+The section *Errata* states the printed form the library refutes; the README's
 errors found in the sources lists it with the corrected form.
 
 This file is [BDeSLES12]'s reference key: `references.md` points here and records how the paper was

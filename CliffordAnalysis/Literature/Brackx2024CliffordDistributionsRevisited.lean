@@ -101,7 +101,7 @@ diagram); Remark 7 and Remark 9 (comments on a choice and on notation); the conv
 `appendix_3_p119`); the display number (23) of p. 30, which labels an empty line.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
+its failure, each proved by one declaration; the README's errors found in the
 sources lists them with the corrected forms.
 
 This file is [Bra24a]'s reference key: `references.md` points here and records how the paper was

@@ -44,6 +44,8 @@ compact support:
   instances for the finite parts and for the values and derivatives of `rᵉM_w[φ]` at `r`;
 * `mul_pow_mul_sphereIntegralRadialWeight_coordDeriv` — the flux identity times `rᵉ`:
   `r(rᵉM_w[∂ⱼφ]) = r∂_r(rᵉM_{xⱼw}[φ]) + (q + m − 1 − e)rᵉM_{xⱼw}[φ] − rᵉM_{∂ⱼw}[φ]`;
+* `weightedFinitePart_eq_sphereArea_mul` — `⟨Fp r₊^ν, rᵉM_w[φ]⟩ = a_m⟨Fp r₊^ν, (rᵉ/a_m)M_w[φ]⟩`, the
+  normalization of the spherical means `Σ_p` of [BDKD10, (83)–(86)];
 * `weightedFinitePart_eq_integral` — **above the poles the finite part is a locally integrable
   function**: for `ν + e > −1`, `⟨Fp r₊^ν, rᵉM_w[φ]⟩ = ∫ |y|^{ν+e−m+1} w(y/|y|) φ(y) dy`;
 * `tendsto_setIntegral_weight_div_rpow_neg` — **at `ν = −1` it is a principal value** when
@@ -265,6 +267,20 @@ theorem hasCompactSupport_pow_mul_sphereIntegralRadialWeight (w : EuclideanPoint
     (hcs : HasCompactSupport φ) (e : ℕ) :
     HasCompactSupport (fun r => r ^ e * sphereIntegralRadialWeight m w φ r) :=
   (hasCompactSupport_sphereIntegralRadialWeight w hcs).mul_left
+
+/-- **The spherical means of [BDKD10, (83)–(86)] carry `1/a_m`**: `⟨Fp r₊^ν, rᵉM_w[φ]⟩ =
+a_m⟨Fp r₊^ν, (rᵉ/a_m)M_w[φ]⟩`, `a_m = σ(S^{m−1})`, `m ≥ 1`. -/
+theorem weightedFinitePart_eq_sphereArea_mul (hm : 0 < m) {w : EuclideanPoint m → ℝ}
+    (hw : Continuous w) (hφ : ContDiff ℝ ∞ φ) (hcs : HasCompactSupport φ) (e : ℕ) (ν : ℝ) :
+    weightedFinitePart m e ν w φ = sphereArea m *
+      finitePartPow ν (fun r => r ^ e / sphereArea m * sphereIntegralRadialWeight m w φ r) := by
+  have ha : sphereArea m ≠ 0 := (sphereArea_pos hm).ne'
+  have e1 : (fun r => r ^ e / sphereArea m * sphereIntegralRadialWeight m w φ r) =
+      fun r => (sphereArea m)⁻¹ * (r ^ e * sphereIntegralRadialWeight m w φ r) :=
+    funext fun r => by ring
+  rw [e1, finitePartPow_const_mul (contDiff_pow_mul_sphereIntegralRadialWeight hw hφ e)
+    (hasCompactSupport_pow_mul_sphereIntegralRadialWeight w hcs e), ← mul_assoc, mul_inv_cancel₀ ha,
+    one_mul, weightedFinitePart]
 
 /-- **The Dirac rule in one coordinate**, for every real `ν`: for `w` smooth and homogeneous of
 degree `q`, `−⟨Fp r^ν, rᵉM_w[∂ⱼφ]⟩ = (ν − (q + m − 1 − e))⟨Fp r^{ν−1}, rᵉM_{xⱼw}[φ]⟩ +

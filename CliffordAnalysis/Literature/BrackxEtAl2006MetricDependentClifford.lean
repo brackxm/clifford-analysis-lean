@@ -108,7 +108,7 @@ intermediate substitution lines of the proofs of Propositions 2.47–2.48, Theor
 Parseval chain of §4.3 (their conclusions are stated), the limit and `≈` steps of the proof of
 Theorem 4.2.
 
-The section *Errata* states the printed forms that the library refutes (`decisions.md` D25): the
+The section *Errata* states the printed forms that the library refutes: the
 converse of Proposition 2.39 (p. 28; at `m = 1`, `Q̃ ≡ 1` is a solid outer spherical monogenic of
 order `0` but `x/‖x‖` is no inner one; proved for `m ≥ 2`), and Theorem 3.12 (i) "for all `k` and
 `t`" (p. 48; at `m = 1`, `t = k = 0`, `P = Q = 1`, the integral is `2`; proved for `t + k + m ≠ 1`).

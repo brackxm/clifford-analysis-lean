@@ -12,7 +12,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 # The Newtonian potential and the comparison on punctured balls
 
 Clifford-free statements on a finite-dimensional real inner product space `E`, `d = dim E`,
-offered to mathlib as they stand (`plan.md` §4, M2).
+offered to mathlib as they stand.
 
 * `Δ (‖x‖²)^a = 2a (2a + d − 2) (‖x‖²)^{a−1}` off the origin (`laplacian_norm_sq_rpow`); at
   `a = (2 − d)/2` the **Newtonian potential** `|x|^{2−d}` is harmonic off the origin

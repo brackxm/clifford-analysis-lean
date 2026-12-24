@@ -207,7 +207,7 @@ theorem tendsto_ixPow_coeff_of_odd (hm : Odd m) (hφ : ContDiff ℝ ∞ φ)
     simp only [Pi.mul_apply, he]
     ring
 
-/-- **[Bra24a, §10.3]** (misprint, D25), `m` odd: "`(ix)^λ` is an entire function of `λ ∈ ℂ`
+/-- **[Bra24a, §10.3]** (misprint), `m` odd: "`(ix)^λ` is an entire function of `λ ∈ ℂ`
 showing no singularities" fails: the scalar coefficient `½(1 + e^{iπλ})⟨T_λ, φ⟩` of `(ix)^λ` is not
 continuous at `λ₀ = −m − 2ℓ` (witness `ℓ = 0` and the bump `φ`, `φ(0) = 1`); see
 `tendsto_ixPow_coeff_of_odd`. -/
@@ -266,7 +266,7 @@ theorem tendsto_sIxPow_coeff_of_even (hm : Even m) (hm0 : 0 < m) (hφ : ContDiff
     simp only [Pi.mul_apply, he]
     ring
 
-/-- **[Bra24a, §10.4]** (misprint, D25), `m` even: "`ˢ(ix)^λ` is an entire function of `λ ∈ ℂ`"
+/-- **[Bra24a, §10.4]** (misprint), `m` even: "`ˢ(ix)^λ` is an entire function of `λ ∈ ℂ`"
 fails: the coefficient `i½(1 − e^{iπλ})⟨T_λ, φ⟩` of `ˢ(ix)^λ` is not continuous at
 `λ₀ = −m − 2ℓ` (witness `ℓ = 0` and the bump); see `tendsto_sIxPow_coeff_of_even`. -/
 theorem sIxPow_continuousAt_printed (hm : Even m) (hm0 : 0 < m) :

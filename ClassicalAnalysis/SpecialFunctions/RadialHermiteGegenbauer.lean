@@ -25,7 +25,7 @@ monogenic `M` of degree `k` in `ℝⁿ` (`CliffordAnalysis/Polynomial/CliffordHe
   Pochhammer forms, and the printed recurrences of [DSS92] they refute; `gegenbauerRadial α N s` —
   **the radial Gegenbauer polynomial** `g_α`.
 
-Clifford-free (D26): moved here from the two Clifford modules on 2026-12-02. See the reference key
+Clifford-free: moved here from the two Clifford modules on 2026-12-02. See the reference key
 in `references.md`.
 -/
 

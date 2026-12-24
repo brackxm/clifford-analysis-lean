@@ -19,7 +19,7 @@ profiles below are actual smooth, compactly supported radial bumps, normalized w
 existing surface measure. No constant-family substitute is used.
 
 The cap profiles, the radial domains and the normalized profiles are
-`ClassicalAnalysis/SzegoDiagonals/Geometry/RadialFamily.lean` (moved 2026-12-02, decision D26); only
+`ClassicalAnalysis/SzegoDiagonals/Geometry/RadialFamily.lean` (moved 2026-12-02); only
 the Szegő interface `localizedFamilies` stays here.
 -/
 

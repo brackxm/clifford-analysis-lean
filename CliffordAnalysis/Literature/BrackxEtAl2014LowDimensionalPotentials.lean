@@ -63,7 +63,7 @@ recursions of the coefficients in the proofs of Propositions 3.1 and 4.1, which 
 (4.2)–(4.9); the note that `B_{j−1} = −∂A_j` (a definition); §5, a summary.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
+its failure, each proved by one declaration; the README's errors found in the
 sources lists them with the corrected forms.
 
 This file is [BDeBDeS14b]'s reference key: `references.md` points here and records how the paper

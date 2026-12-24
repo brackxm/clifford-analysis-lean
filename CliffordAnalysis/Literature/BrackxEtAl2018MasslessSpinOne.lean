@@ -94,7 +94,7 @@ picture the decompositions; the remark after Theorem 6.1 on reading its decompos
 Scheme 4.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form
-and its failure, each proved by one declaration (`decisions.md` D25):
+and its failure, each proved by one declaration:
 
 * (1) prints `s_B = −s^Aε_{AB}` for `s_B = s^Aε_{AB}` (`equation_1_printed`), and (3) prints
   `ε_{AB}ε^{BC} = δ_A^C` for `−δ_A^C` (`equation_3_printed`): the two signs agree with each other

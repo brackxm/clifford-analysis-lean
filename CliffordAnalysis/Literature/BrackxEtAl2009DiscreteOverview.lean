@@ -94,7 +94,7 @@ Where the formal statement departs from the paper:
   erratum of [BDeSSV09, Theorems 4.6–4.7] does not recur.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25).
+its failure, each proved by one declaration.
 
 This file is [BDeSSV09b]'s reference key.
 -/

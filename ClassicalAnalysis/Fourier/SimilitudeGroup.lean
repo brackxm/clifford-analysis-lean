@@ -10,7 +10,7 @@ public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 /-!
 # The similitude group of a Euclidean space and its invariant measure
 
-The group behind the continuous wavelet transform in higher dimension (plan item 62): the
+The group behind the continuous wavelet transform in higher dimension: the
 similitudes `x ↦ a R x + b` of a finite-dimensional real inner product space `E`, `a > 0` a
 dilation, `R` a linear isometry (a rotation, or `s x s̄` for `s ∈ Spin(m)` in the Clifford setting)
 and `b ∈ E` a translation.

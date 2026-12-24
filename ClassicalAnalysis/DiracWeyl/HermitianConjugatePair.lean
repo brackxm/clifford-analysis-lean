@@ -334,11 +334,11 @@ theorem witt_last_hDiracDaggerTilde_apply (x : M) :
     S.witt (Fin.last n) (S.hDiracDaggerTilde x) = -S.hDiracDaggerTilde (S.witt (Fin.last n) x) :=
   LinearMap.congr_fun S.witt_last_mul_hDiracDaggerTilde x
 
-private theorem witt_last_dz_apply (j : Fin (n + 1)) (x : M) :
+theorem witt_last_dz_apply (j : Fin (n + 1)) (x : M) :
     S.witt (Fin.last n) (S.dz j x) = S.dz j (S.witt (Fin.last n) x) :=
   LinearMap.congr_fun (S.witt_commute_dz _ _) x
 
-private theorem witt_last_dzc_apply (j : Fin (n + 1)) (x : M) :
+theorem witt_last_dzc_apply (j : Fin (n + 1)) (x : M) :
     S.witt (Fin.last n) (S.dzc j x) = S.dzc j (S.witt (Fin.last n) x) :=
   LinearMap.congr_fun (S.witt_commute_dzc _ _) x
 

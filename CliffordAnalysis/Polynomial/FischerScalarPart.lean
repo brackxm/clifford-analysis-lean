@@ -13,8 +13,8 @@ public import CliffordAnalysis.Polynomial.FischerInner
 # The scalar part of `ā a` is positive definite
 
 `Polynomial/FischerInner.lean` builds the Clifford-valued Fischer form from the conjugation
-`ā`, and every orthogonality theorem about it is an equality in `Cl_{0,n}`.  Audit `W14`
-records the gap: the scalar part `⟨·⟩₀` was never extracted, so no real positive definite
+`ā`, and every orthogonality theorem about it is an equality in `Cl_{0,n}`.  The review
+recorded the gap: the scalar part `⟨·⟩₀` was never extracted, so no real positive definite
 form was derived, and "orthogonal" yielded no independence on its own.  The ingredient it
 named is the multiplication table of the monomials, `Euclidean/MonomialProduct.lean`.
 
@@ -37,7 +37,7 @@ basis of its Clifford factor (`sum_tmul_cliffordCoordinate`, with `f_S = cliffor
 the form is `⟨f, g⟩ = ∑_{S,T} ⟨f_S, g_T⟩ • ē_S e_T` (`cliffordFischerInner_eq_sum`), and its scalar
 part is **`⟨f, f⟩₀ = ∑_S ⟨f_S, f_S⟩`** (`cliffordScalarCoord_cliffordFischerInner_self`), a sum of
 scalar Fischer norms: nonnegative, and zero only at `f = 0`.  This is the real positive definite
-form `W14` asked for, and it turns every `Cl_{0,n}`-valued orthogonality of
+form the review asked for, and it turns every `Cl_{0,n}`-valued orthogonality of
 `Polynomial/FischerInner.lean` into an orthogonality for a genuine inner product.
 -/
 
@@ -239,7 +239,7 @@ theorem cliffordFischerInner_eq_sum (f g : CliffordPolynomial n) :
   exact Finset.sum_comm
 
 /-- **The scalar part of the Clifford Fischer form is a sum of scalar Fischer norms**:
-`⟨f, f⟩₀ = ∑_S ⟨f_S, f_S⟩`.  This closes audit `W14`. -/
+`⟨f, f⟩₀ = ∑_S ⟨f_S, f_S⟩`.  This closes that gap. -/
 theorem cliffordScalarCoord_cliffordFischerInner_self (f : CliffordPolynomial n) :
     cliffordScalarCoord n (cliffordFischerInner f f) =
       ∑ S : Finset (Fin n), fischerInner (cliffordCoordinate n S f) (cliffordCoordinate n S f) := by

@@ -60,7 +60,9 @@ section Rotor
 
 variable {R : Type*} [Ring R] [Algebra ℝ R] {x y z w : R}
 
-private theorem rotor_mul_left_mul_rotor (hx : x * x = -1) (hy : y * y = -1) (hxy : x * y = -(y * x))
+/-- The rotor `c + d xy` turns `x` into `(c² − d²) x + 2cd y`, for anticommuting `x`, `y` with
+`x² = y² = −1`. -/
+theorem rotor_mul_left_mul_rotor (hx : x * x = -1) (hy : y * y = -1) (hxy : x * y = -(y * x))
     (c d : ℝ) :
     (c • 1 + d • (x * y)) * x * (c • 1 - d • (x * y)) = (c ^ 2 - d ^ 2) • x + (2 * c * d) • y := by
   have h1 : x * y * x = y := by rw [hxy, neg_mul, mul_assoc, hx, mul_neg, mul_one, neg_neg]
@@ -71,7 +73,9 @@ private theorem rotor_mul_left_mul_rotor (hx : x * x = -1) (hy : y * y = -1) (hx
   simp only [add_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, h1, h2, h4]
   module
 
-private theorem rotor_mul_right_mul_rotor (hx : x * x = -1) (hy : y * y = -1) (hxy : x * y = -(y * x))
+/-- The rotor `c + d xy` turns `y` into `(c² − d²) y − 2cd x`, for anticommuting `x`, `y` with
+`x² = y² = −1`. -/
+theorem rotor_mul_right_mul_rotor (hx : x * x = -1) (hy : y * y = -1) (hxy : x * y = -(y * x))
     (c d : ℝ) :
     (c • 1 + d • (x * y)) * y * (c • 1 - d • (x * y)) = (c ^ 2 - d ^ 2) • y - (2 * c * d) • x := by
   have h1 : x * y * y = -x := by rw [mul_assoc, hy, mul_neg, mul_one]
@@ -105,14 +109,12 @@ end Rotor
 
 /-! ## `s_J` -/
 
-private theorem gen_mul_gen_anticomm {a b : Fin (n + n)} (h : a ≠ b) : 𝔢 a * 𝔢 b = -(𝔢 b * 𝔢 a) :=
-  eq_neg_of_add_eq_zero_left (euclideanCliffordGenerator_anticommute h)
-
 /-- **`sⱼ = (1 − eⱼ e_{n+j})/√2`**. -/
 def sPara (j : Fin n) : EuclideanCliffordAlgebra (n + n) :=
   (Real.sqrt 2 / 2) • 1 + (-(Real.sqrt 2 / 2)) • (𝔢 (Fin.castAdd n j) * 𝔢 (Fin.natAdd n j))
 
-private theorem cos_sin_neg_pi_div_two :
+/-- `cos(−π/4) = √2/2`, `sin(−π/4) = −√2/2`, as the half angle of `−π/2`. -/
+theorem cos_sin_neg_pi_div_two :
     Real.cos (-(Real.pi / 2) / 2) = Real.sqrt 2 / 2 ∧
       Real.sin (-(Real.pi / 2) / 2) = -(Real.sqrt 2 / 2) := by
   rw [show -(Real.pi / 2) / 2 = -(Real.pi / 4) by ring, Real.cos_neg, Real.sin_neg,
@@ -137,7 +139,7 @@ private theorem sqrt_two_div_two_sq : (Real.sqrt 2 / 2) ^ 2 = 1 / 2 := by
 private theorem sPara_conj_castAdd (j : Fin n) :
     sPara j * 𝔢 (Fin.castAdd n j) * star (sPara j) = -𝔢 (Fin.natAdd n j) := by
   rw [star_sPara, sPara, rotor_mul_left_mul_rotor (euclideanCliffordGenerator_sq _)
-    (euclideanCliffordGenerator_sq _) (gen_mul_gen_anticomm (CliffordGens.castAdd_ne_natAdd j j))]
+    (euclideanCliffordGenerator_sq _) (euclideanCliffordGenerator_mul_anticomm (CliffordGens.castAdd_ne_natAdd j j))]
   have h := sqrt_two_div_two_sq
   rw [show (Real.sqrt 2 / 2) ^ 2 - (-(Real.sqrt 2 / 2)) ^ 2 = 0 by rw [neg_sq]; ring,
     show 2 * (Real.sqrt 2 / 2) * -(Real.sqrt 2 / 2) = -1 by nlinarith [h], zero_smul, zero_add,
@@ -146,7 +148,7 @@ private theorem sPara_conj_castAdd (j : Fin n) :
 private theorem sPara_conj_natAdd (j : Fin n) :
     sPara j * 𝔢 (Fin.natAdd n j) * star (sPara j) = 𝔢 (Fin.castAdd n j) := by
   rw [star_sPara, sPara, rotor_mul_right_mul_rotor (euclideanCliffordGenerator_sq _)
-    (euclideanCliffordGenerator_sq _) (gen_mul_gen_anticomm (CliffordGens.castAdd_ne_natAdd j j))]
+    (euclideanCliffordGenerator_sq _) (euclideanCliffordGenerator_mul_anticomm (CliffordGens.castAdd_ne_natAdd j j))]
   have h := sqrt_two_div_two_sq
   rw [show (Real.sqrt 2 / 2) ^ 2 - (-(Real.sqrt 2 / 2)) ^ 2 = 0 by rw [neg_sq]; ring,
     show 2 * (Real.sqrt 2 / 2) * -(Real.sqrt 2 / 2) = -1 by nlinarith [h], zero_smul, zero_sub,
@@ -155,7 +157,7 @@ private theorem sPara_conj_natAdd (j : Fin n) :
 private theorem sPara_commute_gen (j : Fin n) {a : Fin (n + n)} (h₁ : a ≠ Fin.castAdd n j)
     (h₂ : a ≠ Fin.natAdd n j) : Commute (sPara j) (𝔢 a) := by
   have hb : Commute (𝔢 (Fin.castAdd n j) * 𝔢 (Fin.natAdd n j)) (𝔢 a) :=
-    commute_bivector (gen_mul_gen_anticomm h₁) (gen_mul_gen_anticomm h₂)
+    commute_bivector (euclideanCliffordGenerator_mul_anticomm h₁) (euclideanCliffordGenerator_mul_anticomm h₂)
   exact ((Commute.one_left _).smul_left _).add_left (hb.smul_left _)
 
 private theorem sPara_commute (j k : Fin n) : Commute (sPara j) (sPara k) := by
@@ -166,8 +168,8 @@ private theorem sPara_commute (j k : Fin n) : Commute (sPara j) (sPara k) := by
       h (Fin.castAdd_injective _ _ e)
     have hne' : ∀ {a b : Fin n}, a ≠ b → Fin.natAdd n a ≠ Fin.natAdd n b := fun h e =>
       h (Fin.natAdd_injective _ _ e)
-    exact bivector_commute (gen_mul_gen_anticomm (hne hjk)) (gen_mul_gen_anticomm (CliffordGens.castAdd_ne_natAdd _ _))
-      (gen_mul_gen_anticomm (CliffordGens.natAdd_ne_castAdd _ _)) (gen_mul_gen_anticomm (hne' hjk))
+    exact bivector_commute (euclideanCliffordGenerator_mul_anticomm (hne hjk)) (euclideanCliffordGenerator_mul_anticomm (CliffordGens.castAdd_ne_natAdd _ _))
+      (euclideanCliffordGenerator_mul_anticomm (CliffordGens.natAdd_ne_castAdd _ _)) (euclideanCliffordGenerator_mul_anticomm (hne' hjk))
   have h1 := ((Commute.one_left (𝔢 (Fin.castAdd n k) * 𝔢 (Fin.natAdd n k))).smul_left
     (Real.sqrt 2 / 2)).add_left (hb.smul_left (-(Real.sqrt 2 / 2)))
   exact ((Commute.one_right _).smul_right (Real.sqrt 2 / 2)).add_right
@@ -316,7 +318,7 @@ theorem sPara_mem_spinJ (j : Fin n) : sPara j ∈ spinJ n := by
   rw [mem_spinJ_iff_cliffordJ]
   refine ⟨sPara_mem_spinGroup j, ?_⟩
   rw [sPara, map_add, map_smul, map_smul, map_one, map_mul, cliffordJ_generator_castAdd,
-    cliffordJ_generator_natAdd, neg_mul, gen_mul_gen_anticomm (CliffordGens.natAdd_ne_castAdd j j), neg_neg]
+    cliffordJ_generator_natAdd, neg_mul, euclideanCliffordGenerator_mul_anticomm (CliffordGens.natAdd_ne_castAdd j j), neg_neg]
 
 theorem spinJGenOne_mem_spinJ {j k : Fin n} (hjk : j ≠ k) : spinJGenOne j k ∈ spinJ n := by
   rw [mem_spinJ_iff_cliffordJ]
@@ -324,9 +326,9 @@ theorem spinJGenOne_mem_spinJ {j k : Fin n} (hjk : j ≠ k) : spinJGenOne j k �
   · rw [spinJGenOne, ← rotor_mul_rotor_eq (cast_ne_cast hjk) (nat_ne_nat hjk)]
     exact Submonoid.mul_mem _ (Subtype.prop _) (Subtype.prop _)
   · have hc : Commute (𝔢 (Fin.castAdd n j) * 𝔢 (Fin.castAdd n k)) (𝔢 (Fin.natAdd n j) * 𝔢 (Fin.natAdd n k)) :=
-      bivector_commute (gen_mul_gen_anticomm (CliffordGens.castAdd_ne_natAdd _ _))
-        (gen_mul_gen_anticomm (CliffordGens.castAdd_ne_natAdd _ _)) (gen_mul_gen_anticomm (CliffordGens.castAdd_ne_natAdd _ _))
-        (gen_mul_gen_anticomm (CliffordGens.castAdd_ne_natAdd _ _))
+      bivector_commute (euclideanCliffordGenerator_mul_anticomm (CliffordGens.castAdd_ne_natAdd _ _))
+        (euclideanCliffordGenerator_mul_anticomm (CliffordGens.castAdd_ne_natAdd _ _)) (euclideanCliffordGenerator_mul_anticomm (CliffordGens.castAdd_ne_natAdd _ _))
+        (euclideanCliffordGenerator_mul_anticomm (CliffordGens.castAdd_ne_natAdd _ _))
     rw [spinJGenOne, map_smul, map_mul, map_sub, map_sub, map_one, map_mul, map_mul,
       cliffordJ_generator_castAdd, cliffordJ_generator_castAdd, cliffordJ_generator_natAdd, cliffordJ_generator_natAdd,
       neg_mul_neg]
@@ -340,17 +342,17 @@ theorem spinJGenTwo_mem_spinJ {j k : Fin n} (hjk : j ≠ k) : spinJGenTwo j k �
   · rw [spinJGenTwo, ← rotor_mul_rotor_eq (CliffordGens.castAdd_ne_natAdd j k) (CliffordGens.castAdd_ne_natAdd k j)]
     exact Submonoid.mul_mem _ (Subtype.prop _) (Subtype.prop _)
   · have hc : Commute (𝔢 (Fin.castAdd n j) * 𝔢 (Fin.natAdd n k)) (𝔢 (Fin.castAdd n k) * 𝔢 (Fin.natAdd n j)) :=
-      bivector_commute (gen_mul_gen_anticomm (cast_ne_cast hjk))
-        (gen_mul_gen_anticomm (CliffordGens.castAdd_ne_natAdd _ _)) (gen_mul_gen_anticomm (CliffordGens.natAdd_ne_castAdd _ _))
-        (gen_mul_gen_anticomm (nat_ne_nat hjk.symm))
+      bivector_commute (euclideanCliffordGenerator_mul_anticomm (cast_ne_cast hjk))
+        (euclideanCliffordGenerator_mul_anticomm (CliffordGens.castAdd_ne_natAdd _ _)) (euclideanCliffordGenerator_mul_anticomm (CliffordGens.natAdd_ne_castAdd _ _))
+        (euclideanCliffordGenerator_mul_anticomm (nat_ne_nat hjk.symm))
     have h1 : cliffordJ n (𝔢 (Fin.castAdd n j) * 𝔢 (Fin.natAdd n k)) =
         𝔢 (Fin.castAdd n k) * 𝔢 (Fin.natAdd n j) := by
       rw [map_mul, cliffordJ_generator_castAdd, cliffordJ_generator_natAdd, neg_mul,
-        gen_mul_gen_anticomm (CliffordGens.natAdd_ne_castAdd j k), neg_neg]
+        euclideanCliffordGenerator_mul_anticomm (CliffordGens.natAdd_ne_castAdd j k), neg_neg]
     have h2 : cliffordJ n (𝔢 (Fin.castAdd n k) * 𝔢 (Fin.natAdd n j)) =
         𝔢 (Fin.castAdd n j) * 𝔢 (Fin.natAdd n k) := by
       rw [map_mul, cliffordJ_generator_castAdd, cliffordJ_generator_natAdd, neg_mul,
-        gen_mul_gen_anticomm (CliffordGens.natAdd_ne_castAdd k j), neg_neg]
+        euclideanCliffordGenerator_mul_anticomm (CliffordGens.natAdd_ne_castAdd k j), neg_neg]
     rw [spinJGenTwo, map_smul, map_mul, map_sub, map_sub, map_one, h1, h2]
     congr 1
     simp only [sub_mul, mul_sub, one_mul, mul_one, hc.eq]

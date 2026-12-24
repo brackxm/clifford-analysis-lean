@@ -97,6 +97,18 @@ def cDirac (F : 𝔼 → 𝔸) (x : 𝔼) : 𝔸 := cplx (smoothDirac (reF F) x)
 def cDiracJ (F : 𝔼 → 𝔸) (x : 𝔼) : 𝔸 :=
   cplx (rotDirac (sJSpin n) (reF F) x) (rotDirac (sJSpin n) (imF F) x)
 
+theorem reF_cDirac (F : 𝔼 → 𝔸) : reF (cDirac F) = smoothDirac (reF F) :=
+  funext fun x => by simp [reF, cDirac]
+
+theorem imF_cDirac (F : 𝔼 → 𝔸) : imF (cDirac F) = smoothDirac (imF F) :=
+  funext fun x => by simp [imF, cDirac]
+
+theorem reF_cDiracJ (F : 𝔼 → 𝔸) : reF (cDiracJ F) = rotDirac (sJSpin n) (reF F) :=
+  funext fun x => by simp [reF, cDiracJ]
+
+theorem imF_cDiracJ (F : 𝔼 → 𝔸) : imF (cDiracJ F) = rotDirac (sJSpin n) (imF F) :=
+  funext fun x => by simp [imF, cDiracJ]
+
 /-- **`∂_Z = −¼(∂_X − i ∂_{X|})`**. -/
 def hDiracZ (F : 𝔼 → 𝔸) (x : 𝔼) : 𝔸 := (-(1 / 4 : ℂ)) • (cDirac F x - Complex.I • cDiracJ F x)
 

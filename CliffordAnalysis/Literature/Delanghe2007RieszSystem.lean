@@ -66,7 +66,7 @@ Where the formal statement departs from the paper:
 * not restated: (1.5)–(1.6) and (3.1), quoted from the paper's references.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
+its failure, each proved by one declaration; the README's errors found in the
 sources lists them with the corrected forms.
 
 This file is [Del07]'s reference key: `references.md` points here and records how the paper was read.

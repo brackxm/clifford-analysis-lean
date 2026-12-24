@@ -15,7 +15,7 @@ public import CliffordAnalysis.CK.Symmetrized
 `V_l = (1/d!) ∑_{σ} z_{l_{σ 1}} ⋯ z_{l_{σ d}}` and proves the identification `V_α = CK(x^α)`
 *conditionally on* `D V_α = 0`, together with that monogenicity for words of length at most three
 and for a single repeated letter.  This file proves the monogenicity for every word, which
-closes audit finding `R2`: the classical Fueter polynomials **are** the library's Fueter
+closes a gap the review found: the classical Fueter polynomials **are** the library's Fueter
 monomials `CK(x^α)`.
 
 ## The argument
@@ -400,7 +400,7 @@ theorem ckDirac_ckFueterSymmetrized {n : ℕ} (l : List (Fin n)) :
 
 /-- **The general classical Fueter identification** `V_α = CK(x^α)`: every symmetrized ambient
 Fueter polynomial is the Cauchy–Kovalevskaya extension of its boundary monomial.  This closes
-audit finding `R2`. -/
+a gap the review found. -/
 theorem ckFueterPolynomial_eq_ckFueterMonomial
     {n : ℕ} (α : Fin n →₀ ℕ) :
     ckFueterPolynomial α = ckFueterMonomial 1 α :=

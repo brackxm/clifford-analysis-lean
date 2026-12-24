@@ -243,6 +243,18 @@ theorem cliffordPolynomialCoordinate_tmul
       euclideanCliffordCoordinateEquiv n a s • p :=
   rfl
 
+/-- The coordinate polynomials of `∂ᵢ F` are the partial derivatives of those of `F`. -/
+theorem cliffordPolynomialCoordinate_polynomialPartialDerivative {n : ℕ} (i : Fin n)
+    (F : CliffordPolynomial n) (s : Finset (Fin n)) :
+    cliffordPolynomialCoordinate n (polynomialPartialDerivative i F) s =
+      MvPolynomial.pderiv i (cliffordPolynomialCoordinate n F s) := by
+  induction F using TensorProduct.inductionOn with
+  | tmul a p =>
+      rw [show (a ⊗ₜ[ℝ] p : CliffordPolynomial n) = CliffordPolynomial.tmul a p from rfl,
+        polynomialPartialDerivative_tmul]
+      simp only [CliffordPolynomial.tmul, cliffordPolynomialCoordinate_tmul, Derivation.map_smul]
+  | add F G hF hG => simp only [map_add, Pi.add_apply, hF, hG]
+
 /-- A Clifford-valued polynomial is reconstructed from its coordinate polynomials. -/
 theorem sum_tmul_cliffordPolynomialCoordinate
     {n : ℕ} (P : CliffordPolynomial n) :

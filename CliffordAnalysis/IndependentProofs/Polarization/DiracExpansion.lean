@@ -11,8 +11,8 @@ public import CliffordAnalysis.IndependentProofs.Polarization.FueterContextRelab
 /-!
 # The positional expansion of the Dirac operator on a Fueter word
 
-This file supplies the theorem audit part 8 records as missing, and on which the whole context
-sub-layer depends for its meaning (`P2`, `P7`, `P8`).
+This file supplies the theorem that was missing, and on which the whole context
+sub-layer depends for its meaning.
 
 `CK/Symmetrized.lean` proves the right-product rule
 
@@ -28,9 +28,9 @@ with `W` the ordered ambient Fueter word product.  This is the *single*-letter e
 pair expansion that identifies `ckDirac (ckFueterSymmetrizedSum l)` with the context sum is
 built on it.
 
-## Closing `P2`
+## The key identity
 
-`P2` asks for
+The key identity is
 
 `ckDirac (ckFueterSymmetrizedSum l) = ckFueterPairContextsSum (ckFueterPermutationPairContexts l)`.
 
@@ -54,7 +54,7 @@ trailing block, and `[e_b, W m]` against the new contexts ending at `b`.
 ## What this makes true
 
 `FueterContextRelabel.lean` proves the context obstruction sum vanishes; until this file, the
-identification of that sum with the Dirac image was stated nowhere (audit finding `P2`).
+identification of that sum with the Dirac image was stated nowhere.
 `ckDirac_ckFueterSymmetrizedSum_eq_ckFueterPairContextsSum` supplies it, and
 `ckDirac_ckFueterSymmetrizedSum_of_context` draws the conclusion: the context-swap involution
 now discharges monogenicity on its own.
@@ -72,8 +72,8 @@ this file's `import` line does.
 
 One thing this file does *not* need is the positional expansion at its top: the commutator half
 is proved by `cons` induction directly against `ckGeneratorCommutator_ckFueterWordProduct_cons`.
-`ckGeneratorCommutator_ckFueterWordProduct_expansion` is kept because it is what audit part 8
-records as promised-but-never-written at `CK/Symmetrized.lean`, and it stands on that merit.
+`ckGeneratorCommutator_ckFueterWordProduct_expansion` is kept because it is what the review found
+promised-but-never-written at `CK/Symmetrized.lean`, and it stands on that merit.
 -/
 
 @[expose] public section
@@ -291,7 +291,7 @@ theorem ckFueterPairContextsSum_map_ckContextPrepend {n : ℕ} (a : Fin n) (L : 
 
 This is the half of the per-word identity that the appended letter contributes.  It is proved
 by `cons` induction directly against `ckGeneratorCommutator_ckFueterWordProduct_cons`, which is
-why the positional expansion at the top of this file is *not* needed for `P2`. -/
+why the positional expansion at the top of this file is *not* needed for the key identity. -/
 theorem ckFueterPairContextsSum_map_ckContextOfTailSplit {n : ℕ}
     (b : Fin n) (m : List (Fin n)) :
     ckFueterPairContextsSum ((ckPairSplits m).map (ckContextOfTailSplit b)) =
@@ -312,7 +312,7 @@ theorem ckFueterPairContextsSum_map_ckContextOfTailSplit {n : ℕ}
       rw [ckFueterPairObstruction]
       simp
 
-/-- **`P2`, per word.** The Dirac operator applied to an ordered Fueter word is the sum of the
+/-- **Per word.** The Dirac operator applied to an ordered Fueter word is the sum of the
 pair obstructions of its contexts. -/
 theorem ckDirac_ckFueterWordProduct {n : ℕ} (m : List (Fin n)) :
     ckDirac (ckFueterWordProduct m) =
@@ -324,7 +324,7 @@ theorem ckDirac_ckFueterWordProduct {n : ℕ} (m : List (Fin n)) :
         ckFueterPairContextsSum_concat, ckFueterPairContextsSum_map_ckContextExtend,
         ckFueterPairContextsSum_map_ckContextOfTailSplit]
 
-/-! ### `P2`, and the identification the context route was missing -/
+/-! ### The key identity, which the context route was missing -/
 
 theorem ckFueterPairContextsSum_append {n : ℕ} (A B : List (List (Fin n) × Fin n × List (Fin n) × Fin n × List (Fin n))) :
     ckFueterPairContextsSum (A ++ B) =
@@ -342,9 +342,9 @@ theorem ckDirac_sum_map_ckFueterWordProduct {n : ℕ} (ws : List (List (Fin n)))
       rw [List.map_cons, List.sum_cons, ckDirac_add, ih, List.flatMap_cons,
         ckFueterPairContextsSum_append, ckDirac_ckFueterWordProduct]
 
-/-- **`P2`.** The Dirac image of the symmetrized Fueter sum *is* the context obstruction sum.
+/-- **Key identity.** The Dirac image of the symmetrized Fueter sum is the context obstruction sum.
 
-Audit part 8 recorded this as the central gap: both sides were separately proved zero, by two
+The review recorded this as the central gap: both sides were separately proved zero, by two
 independent routes, and the identity connecting them was stated nowhere in the library. -/
 theorem ckDirac_ckFueterSymmetrizedSum_eq_ckFueterPairContextsSum {n : ℕ} (l : List (Fin n)) :
     ckDirac (ckFueterSymmetrizedSum l) =
@@ -354,8 +354,8 @@ theorem ckDirac_ckFueterSymmetrizedSum_eq_ckFueterPairContextsSum {n : ℕ} (l :
 /-- **Monogenicity of the symmetrized Fueter sum, by the context route.**
 
 `FueterContextRelabel.lean` proves the context obstruction sum vanishes; its identification
-with the Dirac image, stated nowhere before this file (audit finding `P2`), is
-`P2` above, which supplies it, so the context-swap involution now discharges monogenicity
+with the Dirac image, stated nowhere before this file, is
+the key identity above, which supplies it, so the context-swap involution discharges monogenicity
 on its own rather than cancelling a sum with no stated meaning. -/
 theorem ckDirac_ckFueterSymmetrizedSum_of_context {n : ℕ} (l : List (Fin n)) :
     ckDirac (ckFueterSymmetrizedSum l) = 0 := by

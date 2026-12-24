@@ -14,7 +14,7 @@ public import CliffordAnalysis.Polynomial.FischerInner
 `Polynomial/FischerInner.lean` proves that the *monogenic* Fischer decomposition
 `P_d = ⨁_s xˢ M_{d-s}` is orthogonal for the Clifford-valued Fischer form, and leaves the
 *harmonic* grading `P_d = ⨁_j |x|^{2j} H_{d-2j}` with only its first summand shown orthogonal to
-the rest (audit finding `W16`).  That grading exists in the library as a linear equivalence
+the rest (a gap the review found).  That grading exists in the library as a linear equivalence
 (`harmonicFischerAssemblyEquiv`, `Polynomial/HarmonicDimension.lean`) but its pieces were not
 named as submodules.  This file names them and proves them pairwise orthogonal.
 
@@ -33,7 +33,7 @@ Orthogonality only.  Independence and spanning of the pieces are the content of
 `harmonicFischerAssemblyEquiv`; `Polynomial/FischerRadialDirectSum.lean` reads them off as an
 `iSupIndep`/`iSup` pair and as `DirectSum.IsInternal`, so the harmonic grading is an orthogonal
 direct sum in both spellings.  As everywhere for this form, "orthogonal" means `⟨f, g⟩ = 0` in
-`Cl_{0,n}`; no real inner product is extracted (`W14`).
+`Cl_{0,n}`; no real inner product is extracted.
 -/
 
 @[expose] public section

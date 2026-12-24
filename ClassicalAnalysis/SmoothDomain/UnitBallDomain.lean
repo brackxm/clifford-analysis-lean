@@ -16,7 +16,7 @@ The open collar `Ñ = {∇ρ ≠ 0} ⊇ ∂Ω` of a smooth domain `Ω = {ρ < 0}
 `isOpen_normalCollar`), on which the normal `∇ρ/|∇ρ|` extends, and the unit ball `{|x| < 1}` as a
 smooth domain with `ρ(x) = |x|² − 1` (`unitBallDomain`, `∇ρ = 2x` by `gradient_unitBallDefining`),
 whose collar is `ℝ^{n+1} ∖ {0}` (`normalCollar_unitBallDomain`).  Split out of
-`CliffordAnalysis/Hardy/HypersurfaceNormalExtension.lean` on 2026-12-02 (decision D26), where the
+`CliffordAnalysis/Hardy/HypersurfaceNormalExtension.lean` on 2026-12-02, where the
 Clifford-valued normal extension and the Szegő extension on these sets stay.
 -/
 

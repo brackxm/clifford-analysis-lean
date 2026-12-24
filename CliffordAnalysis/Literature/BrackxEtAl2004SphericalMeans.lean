@@ -151,7 +151,7 @@ Where the formal statements of Part II depart from the paper:
   commentary on the conventions that the written-out form above settles.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form
-and its failure, each proved by one declaration (`decisions.md` D25).
+and its failure, each proved by one declaration.
 
 The paper also prints `V_{−k,2k}∂` for `V_{−2k,2k}∂` in Example 11.3, p. 31, a misprint with no
 false statement behind it, not refuted.

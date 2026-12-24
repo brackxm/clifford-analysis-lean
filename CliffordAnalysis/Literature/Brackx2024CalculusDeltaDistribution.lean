@@ -115,7 +115,7 @@ Where the formal statement departs from the paper:
   (odd `m`) and holomorphic off `−m, −m − 1, …` (every `m`).
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
+its failure, each proved by one declaration; the README's errors found in the
 sources lists them with the corrected forms.
 
 This file is [Bra24c]'s reference key: `references.md` points here and records how the paper was

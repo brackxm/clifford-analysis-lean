@@ -149,12 +149,18 @@ matrix operators on distributions in `CliffordAnalysis/Hermitian/HelmholtzRieman
 boundary values `[·]^±` (`bvp`, `bvm`) on the Hölder space `B = C^{0,ν}(Γ)`, the Cauchy integrals
 `C^K_Γ` (`Cp`, `Cm`) and `C_Γ` (`C0p`, `C0m`) in `Ω^±`, the Hilbert transform `H_Γ` (`H0`), the
 weakly singular boundary operator `W[g] = ∫_Γ (𝓔_K − 𝓔)N g` (`Wb`), the Teodorescu transform
-`T^K_Ω` evaluated in `Ω^±` (`Tp`, `Tm`), the class `C¹(Ω̄)` (`dom`) and the constant `c`, with the
-properties the paper quotes or takes from the unperturbed case: Theorems 3–4 for `C_Γ`, `H_Γ`;
-the continuity of the weakly singular part across `Γ`; the operator forms on `C^{0,ν}(Γ)` of
-Proposition 1 (corrected) and Proposition 3, which hold for smooth functions
-(`CliffordAnalysis/Hermitian/HelmholtzPompeiu.lean`); the Cauchy formulae for null solutions of `𝒟^𝒦` continuous up to `Γ`, in `Ω⁺` and,
-vanishing at infinity, in `Ω⁻`; the commutation with the constants `A`. -/
+`T^K_Ω` evaluated in `Ω^±` (`Tp`, `Tm`), the class `C¹(Ω̄)` (`dom`), the functions continuous up to
+`Γ` with a boundary value in `C^{0,ν}(Γ)` in `Ω⁺` (`domp`) and, under the radiation condition, in
+`Ω⁻` (`domm`), and the constant `c`, with the properties the paper quotes or takes from the
+unperturbed case: Theorems 3–4 for `C_Γ`, `H_Γ`; the continuity of the weakly singular part across
+`Γ`; the operator forms on `C^{0,ν}(Γ)` of Proposition 1 (corrected) and Proposition 3, which hold
+for smooth functions (`CliffordAnalysis/Hermitian/HelmholtzPompeiu.lean`), on `C¹(Ω̄)`; the
+factorization (4)–(5) for `u` with `𝒟^𝒦 u ∈ C¹(Ω̄)` (the functions `T^K G + F` of Theorem 7);
+`C^K_Γ[g]` continuous up to `Γ` from both sides (Proposition 5), and the Cauchy formulae for null
+solutions of `𝒟^𝒦` continuous up to `Γ`, in `Ω⁺` and, under the radiation condition, in `Ω⁻`;
+the commutation with the constants `A`. Each identity holds on the class on which the paper uses
+it, not on all of `Vp`, `Vm`: in a concrete calculus `Vp` must be closed under `𝒟^𝒦`, `T^K_Ω` and
+`C^K_Γ`, which no single class of functions continuous up to `Γ` is. -/
 structure RiemannCalculus (A B Vp Vm : Type*) [CommRing A] [Algebra ℂ A] [NormedRing B]
     [NormedAlgebra ℂ B] [Algebra A B] [IsScalarTower ℂ A B] [AddCommGroup Vp] [Module ℂ Vp]
     [Module A Vp] [AddCommGroup Vm] [Module ℂ Vm] [Module A Vm] where
@@ -190,14 +196,23 @@ structure RiemannCalculus (A B Vp Vm : Type*) [CommRing A] [Algebra ℂ A] [Norm
   Tp : Vp →ₗ[ℂ] Vp
   /-- The Teodorescu transform `T^K_Ω` in `Ω⁻`. -/
   Tm : Vp →ₗ[ℂ] Vm
-  /-- `C¹(Ω̄)`. -/
+  /-- `C¹(Ω̄)`: the class of the Borel–Pompeiu formula and of `T^K_Ω`. -/
   dom : Submodule ℂ Vp
+  /-- The functions in `Ω⁺` continuous up to `Γ` with a boundary value in `C^{0,ν}(Γ)`: the class of
+  the Cauchy formula in `Ω⁺`. -/
+  domp : Submodule ℂ Vp
+  /-- The functions in `Ω⁻` continuous up to `Γ` with a boundary value in `C^{0,ν}(Γ)` that satisfy
+  the radiation condition: the class of the Cauchy formula in `Ω⁻`. -/
+  domm : Submodule ℂ Vm
   /-- The constant `(−1)^{n(n+1)/2}(2i)ⁿ`. -/
   c : ℂ
   c_ne_zero : c ≠ 0
   one_le_norm_c : 1 ≤ ‖c‖
   Dp_eq : Dp = D0p + Kp
-  four_Ddp_Dp : ∀ u, (4 : ℂ) • Ddp (Dp u) = Lp u
+  four_Ddp_Dp : ∀ u, Dp u ∈ dom → (4 : ℂ) • Ddp (Dp u) = Lp u
+  Kp_mem : ∀ u ∈ dom, Kp u ∈ dom
+  Cp_mem : ∀ g, Cp g ∈ domp
+  Cm_mem : ∀ g, Cm g ∈ domm
   Wb_compact : IsCompactOperator Wb
   plemelj0_plus : ∀ g, bvp (C0p g) = c • ((1 / 2 : ℂ) • g + (1 / 2 : ℂ) • H0 g)
   plemelj0_minus : ∀ g, bvm (C0m g) = c • (-(1 / 2 : ℂ) • g + (1 / 2 : ℂ) • H0 g)
@@ -207,10 +222,10 @@ structure RiemannCalculus (A B Vp Vm : Type*) [CommRing A] [Algebra ℂ A] [Norm
   Dm_Cm : ∀ g, Dm (Cm g) = 0
   borelPompeiu_plus : ∀ u ∈ dom, Cp (bvp u) + Tp (Dp u) = c • u
   borelPompeiu_minus : ∀ u ∈ dom, Cm (bvp u) + Tm (Dp u) = 0
-  Dp_Tp : ∀ u, Dp (Tp u) = c • u
-  Dm_Tm : ∀ u, Dm (Tm u) = 0
-  cauchy_plus : ∀ u, Dp u = 0 → Cp (bvp u) = c • u ∧ Cm (bvp u) = 0
-  cauchy_minus : ∀ v, Dm v = 0 → Cp (bvm v) = 0 ∧ Cm (bvm v) = -(c • v)
+  Dp_Tp : ∀ u ∈ dom, Dp (Tp u) = c • u
+  Dm_Tm : ∀ u ∈ dom, Dm (Tm u) = 0
+  cauchy_plus : ∀ u ∈ domp, Dp u = 0 → Cp (bvp u) = c • u ∧ Cm (bvp u) = 0
+  cauchy_minus : ∀ v ∈ domm, Dm v = 0 → Cp (bvm v) = 0 ∧ Cm (bvm v) = -(c • v)
   Dp_smul : ∀ (a : A) u, Dp (a • u) = a • Dp u
   Dm_smul : ∀ (a : A) v, Dm (a • v) = a • Dm v
   bvp_smul : ∀ (a : A) u, bvp (a • u) = a • bvp u
@@ -282,35 +297,40 @@ theorem pPlus_sub_pMinus (g : B) : S.pPlus g - S.pMinus g = S.c • g := by
   congr 1
   module
 
-/-- `P⁺_K` reproduces `c` times the traces of the null solutions of `𝒟^𝒦` in `Ω⁺`. -/
-theorem pPlus_bvp {u : Vp} (hu : S.Dp u = 0) : S.pPlus (S.bvp u) = S.c • S.bvp u := by
-  rw [pPlus_apply, (S.cauchy_plus u hu).1, map_smul]
+/-- `P⁺_K` reproduces `c` times the traces of the null solutions of `𝒟^𝒦` in `Ω⁺` continuous up
+to `Γ`. -/
+theorem pPlus_bvp {u : Vp} (hmem : u ∈ S.domp) (hu : S.Dp u = 0) :
+    S.pPlus (S.bvp u) = S.c • S.bvp u := by
+  rw [pPlus_apply, (S.cauchy_plus u hmem hu).1, map_smul]
 
-/-- `P⁻_K` reproduces `−c` times the traces of the null solutions of `𝒟^𝒦` in `Ω⁻`. -/
-theorem pMinus_bvm {v : Vm} (hv : S.Dm v = 0) : S.pMinus (S.bvm v) = -(S.c • S.bvm v) := by
-  rw [pMinus_apply, (S.cauchy_minus v hv).2, map_neg, map_smul]
+/-- `P⁻_K` reproduces `−c` times the traces of the null solutions of `𝒟^𝒦` in `Ω⁻` continuous up
+to `Γ` under the radiation condition. -/
+theorem pMinus_bvm {v : Vm} (hmem : v ∈ S.domm) (hv : S.Dm v = 0) :
+    S.pMinus (S.bvm v) = -(S.c • S.bvm v) := by
+  rw [pMinus_apply, (S.cauchy_minus v hmem hv).2, map_neg, map_smul]
 
-/-- `P⁺_K` annihilates the traces of the null solutions of `𝒟^𝒦` in `Ω⁻`. -/
-theorem pPlus_bvm {v : Vm} (hv : S.Dm v = 0) : S.pPlus (S.bvm v) = 0 := by
-  rw [pPlus_apply, (S.cauchy_minus v hv).1, map_zero]
+/-- `P⁺_K` annihilates the traces of the null solutions of `𝒟^𝒦` in `Ω⁻` continuous up to `Γ`
+under the radiation condition. -/
+theorem pPlus_bvm {v : Vm} (hmem : v ∈ S.domm) (hv : S.Dm v = 0) : S.pPlus (S.bvm v) = 0 := by
+  rw [pPlus_apply, (S.cauchy_minus v hmem hv).1, map_zero]
 
-/-- `P⁻_K` annihilates the traces of the null solutions of `𝒟^𝒦` in `Ω⁺`. -/
-theorem pMinus_bvp {u : Vp} (hu : S.Dp u = 0) : S.pMinus (S.bvp u) = 0 := by
-  rw [pMinus_apply, (S.cauchy_plus u hu).2, map_zero]
+/-- `P⁻_K` annihilates the traces of the null solutions of `𝒟^𝒦` in `Ω⁺` continuous up to `Γ`. -/
+theorem pMinus_bvp {u : Vp} (hmem : u ∈ S.domp) (hu : S.Dp u = 0) : S.pMinus (S.bvp u) = 0 := by
+  rw [pMinus_apply, (S.cauchy_plus u hmem hu).2, map_zero]
 
 /-- **`(P⁺_K)² = cP⁺_K`**. -/
 theorem pPlus_pPlus (g : B) : S.pPlus (S.pPlus g) = S.c • S.pPlus g :=
-  S.pPlus_bvp (S.Dp_Cp g)
+  S.pPlus_bvp (S.Cp_mem g) (S.Dp_Cp g)
 
 /-- **`(P⁻_K)² = −cP⁻_K`**. -/
 theorem pMinus_pMinus (g : B) : S.pMinus (S.pMinus g) = -(S.c • S.pMinus g) :=
-  S.pMinus_bvm (S.Dm_Cm g)
+  S.pMinus_bvm (S.Cm_mem g) (S.Dm_Cm g)
 
 /-- **`P⁻_K P⁺_K = 0`**. -/
-theorem pMinus_pPlus (g : B) : S.pMinus (S.pPlus g) = 0 := S.pMinus_bvp (S.Dp_Cp g)
+theorem pMinus_pPlus (g : B) : S.pMinus (S.pPlus g) = 0 := S.pMinus_bvp (S.Cp_mem g) (S.Dp_Cp g)
 
 /-- **`P⁺_K P⁻_K = 0`**. -/
-theorem pPlus_pMinus (g : B) : S.pPlus (S.pMinus g) = 0 := S.pPlus_bvm (S.Dm_Cm g)
+theorem pPlus_pMinus (g : B) : S.pPlus (S.pMinus g) = 0 := S.pPlus_bvm (S.Cm_mem g) (S.Dm_Cm g)
 
 /-! ## Theorem 5 and Corollary 2 -/
 
@@ -326,7 +346,7 @@ theorem hilbert_hilbert (g : B) : S.hilbert (S.hilbert g) = g := by
   exact sub_eq_zero.1 ((smul_eq_zero_iff_right hc).1 ((smul_eq_zero_iff_right hc).1 h2))
 
 /-- **[ABBDeSS12b, Theorem 5]**: `H^K_Γ` is bounded on `C^{0,ν}(Γ)`:
-`‖H^K_Γ[g]‖ ≤ c_Γ ‖g‖`. -/
+`‖H^K_Γ[g]‖ ≤ c_Γ ‖g‖`, since `H_Γ` and `W` are continuous (data of the calculus). -/
 theorem exists_norm_hilbert_le : ∃ C : ℝ, ∀ g, ‖S.hilbert g‖ ≤ C * ‖g‖ :=
   ⟨‖S.hilbert‖, S.hilbert.le_opNorm⟩
 
@@ -343,29 +363,33 @@ theorem exists_norm_pMinus_le : ∃ C : ℝ, ∀ g, ‖S.pMinus g‖ ≤ C * ‖
 
 /-! ## Theorem 7 -/
 
-/-- **[ABBDeSS12b, Theorem 7]**: for `F` with `𝒟^𝒦 F = 0`, `J = T^K_Ω G + F` solves the Helmholtz
-equation `(Δ + k²)J = 0` in `Ω` iff `(𝒟^𝒦)† G = 0` (Proposition 3 and the factorization
-(4)–(5)). -/
-theorem helmholtz_eq_zero_iff {F : Vp} (hF : S.Dp F = 0) (G : Vp) :
+/-- **[ABBDeSS12b, Theorem 7]**: for `F` with `𝒟^𝒦 F = 0` and `G ∈ C¹(Ω̄)`, `J = T^K_Ω G + F` solves
+the Helmholtz equation `(Δ + k²)J = 0` in `Ω` iff `(𝒟^𝒦)† G = 0` (Proposition 3 and the
+factorization (4)–(5)). -/
+theorem helmholtz_eq_zero_iff {F : Vp} (hF : S.Dp F = 0) (G : Vp) (hG : G ∈ S.dom) :
     S.Lp (S.Tp G + F) = 0 ↔ S.Ddp G = 0 := by
-  rw [← S.four_Ddp_Dp, map_add, S.Dp_Tp, hF, add_zero, map_smul, smul_smul]
+  have hJ : S.Dp (S.Tp G + F) ∈ S.dom := by
+    rw [map_add, S.Dp_Tp G hG, hF, add_zero]; exact S.dom.smul_mem _ hG
+  rw [← S.four_Ddp_Dp _ hJ, map_add, S.Dp_Tp G hG, hF, add_zero, map_smul, smul_smul]
   exact ⟨fun h => (smul_eq_zero_iff_right (mul_ne_zero (by norm_num) S.c_ne_zero)).1 h,
     fun h => by rw [h, smul_zero]⟩
 
 /-! ## The Riemann boundary value problem (11) -/
 
 /-- **The transmission problem (11)**: `Φ` is a null solution of `𝒟^𝒦` in `Ω⁺` and in `Ω⁻`
-(vanishing at infinity) with `[Φ]⁺ = G[Φ]⁻ + F` on `Γ`. -/
+(under the radiation condition), continuous up to `Γ` from both sides, with `[Φ]⁺ = G[Φ]⁻ + F`
+on `Γ`. -/
 def IsRiemannSolution (G F : B) (Φp : Vp) (Φm : Vm) : Prop :=
-  S.Dp Φp = 0 ∧ S.Dm Φm = 0 ∧ S.bvp Φp = G * S.bvm Φm + F
+  Φp ∈ S.domp ∧ Φm ∈ S.domm ∧ S.Dp Φp = 0 ∧ S.Dm Φm = 0 ∧ S.bvp Φp = G * S.bvm Φm + F
 
-/-- **Every solution is a Cauchy integral, (13)**: a null solution of `𝒟^𝒦` in `Ω^±` is
-`C^K_Γ[φ]` with `φ = c⁻¹([Φ]⁺ − [Φ]⁻)`. -/
-theorem eq_cauchy {Φp : Vp} {Φm : Vm} (hp : S.Dp Φp = 0) (hm : S.Dm Φm = 0) :
+/-- **Every solution is a Cauchy integral, (13)**: a null solution of `𝒟^𝒦` in `Ω^±` continuous
+up to `Γ` (in `Ω⁻` under the radiation condition) is `C^K_Γ[φ]` with `φ = c⁻¹([Φ]⁺ − [Φ]⁻)`. -/
+theorem eq_cauchy {Φp : Vp} {Φm : Vm} (hpm : Φp ∈ S.domp) (hmm : Φm ∈ S.domm)
+    (hp : S.Dp Φp = 0) (hm : S.Dm Φm = 0) :
     S.Cp (S.c⁻¹ • (S.bvp Φp - S.bvm Φm)) = Φp ∧
       S.Cm (S.c⁻¹ • (S.bvp Φp - S.bvm Φm)) = Φm := by
-  obtain ⟨h1, h2⟩ := S.cauchy_plus Φp hp
-  obtain ⟨h3, h4⟩ := S.cauchy_minus Φm hm
+  obtain ⟨h1, h2⟩ := S.cauchy_plus Φp hpm hp
+  obtain ⟨h3, h4⟩ := S.cauchy_minus Φm hmm hm
   simp only [map_smul, map_sub, h1, h2, h3, h4, sub_zero, zero_sub, neg_neg,
     inv_smul_smul₀ S.c_ne_zero, and_self]
 
@@ -376,7 +400,7 @@ theorem jump (φ : B) : S.bvp (S.Cp φ) - S.bvm (S.Cm φ) = S.c • φ := S.pPlu
 equation `P⁺_K[φ] = G P⁻_K[φ] + F`. -/
 theorem riemann_cauchy_iff (G F φ : B) :
     S.IsRiemannSolution G F (S.Cp φ) (S.Cm φ) ↔ S.pPlus φ = G * S.pMinus φ + F := by
-  simp only [IsRiemannSolution, S.Dp_Cp, S.Dm_Cm, true_and]; rfl
+  simp only [IsRiemannSolution, S.Cp_mem, S.Cm_mem, S.Dp_Cp, S.Dm_Cm, true_and]; rfl
 
 /-- **[ABBDeSS12b, (15)]**: (14) is `cφ = (G − 1)P⁻_K[φ] + F`. -/
 theorem sie_iff (G F φ : B) :
@@ -385,31 +409,25 @@ theorem sie_iff (G F φ : B) :
   exact ⟨fun h => by rw [h]; abel,
     fun h => by rw [← sub_add_cancel (S.pPlus φ) (S.pMinus φ), h]; abel⟩
 
-/-- The difference of two solutions with the same data, divided by `G` in `Ω⁺`, has no jump. -/
+/-- Two solutions with the same data agree: the boundary value of their difference in `Ω⁺` is `G`
+times that in `Ω⁻`, and the Cauchy formulae in `Ω^±` make both parts vanish. -/
 theorem riemann_unique_const (G : Aˣ) {F : B} {Φp Ψp : Vp} {Φm Ψm : Vm}
     (hΦ : S.IsRiemannSolution (algebraMap A B G) F Φp Φm)
     (hΨ : S.IsRiemannSolution (algebraMap A B G) F Ψp Ψm) : Φp = Ψp ∧ Φm = Ψm := by
-  obtain ⟨hΦp, hΦm, hΦb⟩ := hΦ
-  obtain ⟨hΨp, hΨm, hΨb⟩ := hΨ
-  set θp := ((G⁻¹ : Aˣ) : A) • (Φp - Ψp)
-  have hθp : S.Dp θp = 0 := by rw [S.Dp_smul, map_sub, hΦp, hΨp, sub_self, smul_zero]
+  obtain ⟨hΦp', hΦm', hΦp, hΦm, hΦb⟩ := hΦ
+  obtain ⟨hΨp', hΨm', hΨp, hΨm, hΨb⟩ := hΨ
+  have hθp : S.Dp (Φp - Ψp) = 0 := by rw [map_sub, hΦp, hΨp, sub_self]
   have hθm : S.Dm (Φm - Ψm) = 0 := by rw [map_sub, hΦm, hΨm, sub_self]
-  have hbv : S.bvp θp = S.bvm (Φm - Ψm) := by
-    rw [S.bvp_smul, map_sub, hΦb, hΨb, add_sub_add_right_eq_sub, ← mul_sub, ← map_sub,
-      ← Algebra.smul_def, smul_smul, Units.inv_mul, one_smul]
-  obtain ⟨h1, h2⟩ := S.cauchy_plus θp hθp
-  obtain ⟨h3, h4⟩ := S.cauchy_minus _ hθm
-  rw [hbv] at h1 h2
-  have e1 : θp = 0 := (smul_eq_zero_iff_right S.c_ne_zero).1 (h1.symm.trans h3)
-  have e2 : Φm - Ψm = 0 := by
-    have := h4.symm.trans h2
-    rw [neg_eq_zero] at this
-    exact (smul_eq_zero_iff_right S.c_ne_zero).1 this
-  refine ⟨?_, sub_eq_zero.1 e2⟩
-  have : ((G : Aˣ) : A) • θp = Φp - Ψp := by
-    rw [smul_smul, Units.mul_inv, one_smul]
-  rw [e1, smul_zero] at this
-  exact (sub_eq_zero.1 this.symm)
+  have hbv : S.bvp (Φp - Ψp) = ((G : Aˣ) : A) • S.bvm (Φm - Ψm) := by
+    rw [map_sub, hΦb, hΨb, add_sub_add_right_eq_sub, ← mul_sub, ← map_sub, Algebra.smul_def]
+  obtain ⟨h1, h2⟩ := S.cauchy_plus _ (sub_mem hΦp' hΨp') hθp
+  obtain ⟨h3, h4⟩ := S.cauchy_minus _ (sub_mem hΦm' hΨm') hθm
+  rw [hbv, S.Cp_smul, h3, smul_zero] at h1
+  rw [hbv, S.Cm_smul, h4] at h2
+  refine ⟨sub_eq_zero.1 ((smul_eq_zero_iff_right S.c_ne_zero).1 h1.symm), ?_⟩
+  have h5 := congrArg (((G⁻¹ : Aˣ) : A) • ·) h2
+  simp only [smul_smul, Units.inv_mul, one_smul, smul_zero, neg_eq_zero] at h5
+  exact sub_eq_zero.1 ((smul_eq_zero_iff_right S.c_ne_zero).1 h5)
 
 /-- **[ABBDeSS12b, Theorem 8]**: for a constant invertible `G`, the problem (11) has the unique
 solution `Φ = c⁻¹ X C^K_Γ[G⁻¹F]`, `X = G` in `Ω⁺`, `X = 1` in `Ω⁻` (12). -/
@@ -417,7 +435,8 @@ theorem riemann_const (G : Aˣ) (F : B) :
     S.IsRiemannSolution (algebraMap A B G) F
       (S.c⁻¹ • ((G : A) • S.Cp (((G⁻¹ : Aˣ) : A) • F)))
       (S.c⁻¹ • S.Cm (((G⁻¹ : Aˣ) : A) • F)) := by
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨S.domp.smul_mem _ (by rw [← S.Cp_smul]; exact S.Cp_mem _),
+    S.domm.smul_mem _ (S.Cm_mem _), ?_, ?_, ?_⟩
   · rw [map_smul, S.Dp_smul, S.Dp_Cp, smul_zero, smul_zero]
   · rw [map_smul, S.Dm_Cm, smul_zero]
   · have h := S.pPlus_sub_pMinus (((G⁻¹ : Aˣ) : A) • F)
@@ -474,8 +493,8 @@ theorem existsUnique_riemann [CompleteSpace B] (G F : B) {cΓ : ℝ}
   have hφ₀ : S.chi G F φ₀ = φ₀ := ContractingWith.fixedPoint_isFixedPt hK
   refine ⟨(S.Cp φ₀, S.Cm φ₀), (S.riemann_cauchy_iff G F φ₀).2 ((S.chi_fixed_iff G F φ₀).1 hφ₀),
     fun p hp => ?_⟩
-  have ⟨hpp, hpm, _⟩ := hp
-  obtain ⟨e1, e2⟩ := S.eq_cauchy hpp hpm
+  have ⟨hp1, hp2, hpp, hpm, _⟩ := hp
+  obtain ⟨e1, e2⟩ := S.eq_cauchy hp1 hp2 hpp hpm
   set φ := S.c⁻¹ • (S.bvp p.1 - S.bvm p.2)
   have hsol : S.IsRiemannSolution G F (S.Cp φ) (S.Cm φ) := by rw [e1, e2]; exact hp
   have hfix : S.chi G F φ = φ := (S.chi_fixed_iff G F φ).2 ((S.riemann_cauchy_iff G F φ).1 hsol)
@@ -492,7 +511,7 @@ theorem borelPompeiu_printed (hK : ∀ u, S.Kp u = 0 → u = 0) {u : Vp} (hu : u
     (h : S.Cp (S.bvp u) + S.Tp (S.D0p u) = S.c • u) : u = 0 := by
   have h1 := S.borelPompeiu_plus u hu
   rw [S.Dp_eq, LinearMap.add_apply, map_add, ← add_assoc, h, add_eq_left] at h1
-  have h2 := S.Dp_Tp (S.Kp u)
+  have h2 := S.Dp_Tp (S.Kp u) (S.Kp_mem u hu)
   rw [h1, map_zero] at h2
   exact hK u ((smul_eq_zero_iff_right S.c_ne_zero).1 h2.symm)
 
@@ -502,8 +521,8 @@ problem (11) only for `F = 0` (its jump condition reads `[Φ]⁺ − G[Φ]⁻ = 
 theorem riemann_const_printed (hc : S.c ≠ 1) (G : Aˣ) (F : B)
     (h : S.IsRiemannSolution (algebraMap A B G) F ((G : A) • S.Cp (((G⁻¹ : Aˣ) : A) • F))
       (S.Cm (((G⁻¹ : Aˣ) : A) • F))) : F = 0 := by
-  obtain ⟨-, -, h2⟩ := S.riemann_const G F
-  obtain ⟨-, -, h1⟩ := h
+  obtain ⟨-, -, -, -, h2⟩ := S.riemann_const G F
+  obtain ⟨-, -, -, -, h1⟩ := h
   rw [← Algebra.smul_def] at h1
   rw [map_smul S.bvp S.c⁻¹, map_smul S.bvm S.c⁻¹, ← Algebra.smul_def, smul_comm (G : A) S.c⁻¹,
     h1, smul_add, add_right_inj] at h2
@@ -568,11 +587,16 @@ def RiemannCalculus.model (c : ℂ) (hc : 1 ≤ ‖c‖) : RiemannCalculus ℂ �
   Tp := c • seqShiftR
   Tm := 0
   dom := ⊤
+  domp := ⊤
+  domm := ⊤
   c := c
   c_ne_zero := norm_pos_iff.1 (one_pos.trans_le hc)
   one_le_norm_c := hc
   Dp_eq := (add_zero _).symm
-  four_Ddp_Dp _ := by simp
+  four_Ddp_Dp _ _ := by simp
+  Kp_mem _ _ := trivial
+  Cp_mem _ := trivial
+  Cm_mem _ := trivial
   Wb_compact := isCompactOperator_zero
   plemelj0_plus g := by
     simp only [LinearMap.proj_apply, seqHead_apply, ContinuousLinearMap.id_apply, ite_true,
@@ -587,16 +611,16 @@ def RiemannCalculus.model (c : ℂ) (hc : 1 ≤ ‖c‖) : RiemannCalculus ℂ �
     funext k
     rcases k with _ | k <;> simp [seqShiftL, seqShiftR, seqHead_apply]
   borelPompeiu_minus _ _ := rfl
-  Dp_Tp u := by funext k; simp [seqShiftL, seqShiftR]
-  Dm_Tm _ := rfl
-  cauchy_plus u hu := by
+  Dp_Tp u _ := by funext k; simp [seqShiftL, seqShiftR]
+  Dm_Tm _ _ := rfl
+  cauchy_plus u _ hu := by
     refine ⟨funext fun k => ?_, rfl⟩
     rcases k with _ | k
     · simp [seqHead_apply]
     · have := congrFun hu k
       simp only [seqShiftL, LinearMap.coe_mk, AddHom.coe_mk, Pi.zero_apply] at this
       simp [seqHead_apply, this]
-  cauchy_minus _ _ := ⟨by simp, rfl⟩
+  cauchy_minus _ _ _ := ⟨by simp, rfl⟩
   Dp_smul a u := map_smul _ a u
   Dm_smul a v := map_smul _ a v
   bvp_smul a u := map_smul _ a u

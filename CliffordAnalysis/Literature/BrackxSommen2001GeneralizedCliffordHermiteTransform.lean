@@ -73,7 +73,7 @@ mathematical claim; the definitions of the one-dimensional CWT, of the Marr wave
 subalgebra and of `Γ(m)`, `Γ⁺`, `Spin(m)` (mathlib's `spinGroup`).
 
 The section *Errata* states the printed forms that the library refutes, each proved by one
-declaration (`decisions.md` D25).
+declaration.
 
 This file is [BS01b]'s reference key: `references.md` points here and records how the paper was read.
 -/

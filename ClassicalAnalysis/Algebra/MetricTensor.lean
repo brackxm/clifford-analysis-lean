@@ -28,7 +28,13 @@ A symmetric positive definite `G̃ ∈ ℝ^{n×n}` (`Matrix.PosDef`) gives the q
   `det_eq_det_mul_schurComplement` — **`det G̃ = det G (g₀₀ − uᵀG⁻¹u)`** [BDKD07b, §5];
   `inv_zero_succ` — `g^{0k} = −g⁰⁰ wₖ`;
 * `blockMetric` — `(g₀₀, uᵀ; u, G)` from its blocks, positive definite when `G` is and
-  `g₀₀ − uᵀG⁻¹u > 0` (`posDef_blockMetric`).
+  `g₀₀ − uᵀG⁻¹u > 0` (`posDef_blockMetric`);
+* [BDKD07b, conference version]: `inv_submatrix_succ_eq_iff` — **Lemma 2.1**, the spatial block of
+  `G̃⁻¹` is `G⁻¹` exactly when `g₀₀g⁰⁰ = 1` and `u = 0` (`inv_submatrix_succ_eq_iff_mixedRow`), with
+  (2.7) `mul_inv_zero_succ_eq_zero`; `blockMetric_transpose_mul_self` — the factorization
+  `G̃ = (1, 0; 0, Bᵀ)(g₀₀, vᵀ; v, 𝟏)(1, 0; 0, B)` of the proof of Lemma 3.1, with
+  `det_blockMetric_one_zero` and `dotProduct_inv_transpose_mulVec`; `metricSq_cons_one_scaled` —
+  `|(1, y)|²_g = c(|z|² + 1)` in the proof of Lemma 3.2.
 
 Clifford-free. See the reference key in `references.md`.
 -/
@@ -450,5 +456,120 @@ theorem schurComplement_two_solutions (G : Matrix (Fin (m + 1)) (Fin (m + 1)) �
   simp only [blockMetric, of_apply, Fin.cases_zero, Fin.cases_succ, Pi.zero_apply,
     Pi.single_eq_same] at this
   exact zero_ne_one this
+
+/-! ## The spatial block of `G̃⁻¹` and the factorization of `G̃` -/
+
+/-- **`G X = 𝟏 − u (g^{0,l})ₗ`**, `X = (gᵏˡ)_{k,l ≥ 1}` the spatial block of `G̃⁻¹`: the entries
+`k, l ≥ 1` of `G̃G̃⁻¹ = 𝟏`. -/
+private theorem spatialBlock_mul_inv_submatrix {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ}
+    (hG : Gt.PosDef) (k l : Fin m) :
+    (spatialBlock Gt * (Gt⁻¹).submatrix Fin.succ Fin.succ) k l =
+      (if k = l then 1 else 0) - mixedRow Gt k * Gt⁻¹ 0 l.succ := by
+  have hU : IsUnit Gt.det := hG.isUnit.map Matrix.detMonoidHom
+  have h := congrFun (congrFun (mul_nonsing_inv Gt hU) k.succ) l.succ
+  simp only [Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply, Fin.succ_inj] at h
+  have hcol : Gt k.succ 0 = mixedRow Gt k := hG.isHermitian.isSymm.apply 0 k.succ
+  rw [hcol] at h
+  simp only [Matrix.mul_apply, spatialBlock, submatrix_apply]
+  linarith
+
+/-- **The spatial block of `G̃⁻¹` is `G⁻¹` exactly when `u = 0`**. -/
+theorem inv_submatrix_succ_eq_iff_mixedRow {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ}
+    (hG : Gt.PosDef) :
+    (Gt⁻¹).submatrix Fin.succ Fin.succ = (spatialBlock Gt)⁻¹ ↔ mixedRow Gt = 0 := by
+  have hGs := posDef_spatialBlock hG
+  have hUs : IsUnit (spatialBlock Gt).det := hGs.isUnit.map Matrix.detMonoidHom
+  have h00 : 0 < Gt⁻¹ 0 0 := hG.inv.diag_pos
+  constructor
+  · intro h
+    have hkl : ∀ k l : Fin m, mixedRow Gt k * metricShift Gt l = 0 := fun k l => by
+      have h1 := spatialBlock_mul_inv_submatrix hG k l
+      rw [h, mul_nonsing_inv _ hUs, Matrix.one_apply, inv_zero_succ hG] at h1
+      have h2 : Gt⁻¹ 0 0 * (mixedRow Gt k * metricShift Gt l) = 0 := by linarith
+      exact (mul_eq_zero.1 h2).resolve_left h00.ne'
+    by_contra hu
+    have hpos := metricSq_pos hGs.inv hu
+    have hz : metricSq (spatialBlock Gt)⁻¹ (mixedRow Gt) = 0 := by
+      rw [metricSq, ← metricShift]
+      exact Finset.sum_eq_zero fun k _ => hkl k k
+    exact hpos.ne' hz
+  · intro hu
+    refine (inv_eq_right_inv ?_).symm
+    ext k l
+    rw [spatialBlock_mul_inv_submatrix hG, hu, Pi.zero_apply, zero_mul, sub_zero, Matrix.one_apply]
+
+/-- **The spatial block of `G̃⁻¹` is `G⁻¹`** [BDKD07b, conference version, Lemma 2.1] exactly when
+`g₀₀g⁰⁰ = 1` and `g₀₁ = ⋯ = g₀ₘ = 0`. -/
+theorem inv_submatrix_succ_eq_iff {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} (hG : Gt.PosDef) :
+    (Gt⁻¹).submatrix Fin.succ Fin.succ = (spatialBlock Gt)⁻¹ ↔
+      Gt 0 0 * Gt⁻¹ 0 0 = 1 ∧ mixedRow Gt = 0 := by
+  rw [inv_submatrix_succ_eq_iff_mixedRow hG]
+  refine ⟨fun hu => ⟨?_, hu⟩, fun h => h.2⟩
+  have h := schurComplement_mul_inv_zero_zero hG
+  rwa [schurComplement, metricShift, hu, mulVec_zero, dotProduct_zero, sub_zero] at h
+
+/-- **`g_{k0} g^{0l} = 0`** for `k, l ≥ 1` when the spatial block of `G̃⁻¹` is `G⁻¹`
+[BDKD07b, conference version, (2.7)]. -/
+theorem mul_inv_zero_succ_eq_zero {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} (hG : Gt.PosDef)
+    (h : (Gt⁻¹).submatrix Fin.succ Fin.succ = (spatialBlock Gt)⁻¹) (k l : Fin m) :
+    Gt k.succ 0 * Gt⁻¹ 0 l.succ = 0 := by
+  have hUs : IsUnit (spatialBlock Gt).det :=
+    (posDef_spatialBlock hG).isUnit.map Matrix.detMonoidHom
+  have h1 := spatialBlock_mul_inv_submatrix hG k l
+  rw [h, mul_nonsing_inv _ hUs, Matrix.one_apply] at h1
+  rw [hG.isHermitian.isSymm.apply 0 k.succ]
+  change mixedRow Gt k * _ = 0
+  linarith
+
+/-- **The factorization** [BDKD07b, conference version, proof of Lemma 3.1]:
+`(g₀₀, uᵀ; u, BᵀB) = (1, 0; 0, Bᵀ)(g₀₀, vᵀ; v, 𝟏)(1, 0; 0, B)` with `v = (Bᵀ)⁻¹u`. -/
+theorem blockMetric_transpose_mul_self {B : Matrix (Fin m) (Fin m) ℝ} (hB : B.det ≠ 0)
+    (g₀₀ : ℝ) (u : Fin m → ℝ) :
+    blockMetric g₀₀ u (Bᵀ * B) =
+      blockMetric 1 0 Bᵀ * blockMetric g₀₀ (Bᵀ⁻¹ *ᵥ u) 1 * blockMetric 1 0 B := by
+  have hBT : IsUnit Bᵀ.det := by rw [det_transpose]; exact isUnit_iff_ne_zero.2 hB
+  have hv : Bᵀ *ᵥ (Bᵀ⁻¹ *ᵥ u) = u := by rw [mulVec_mulVec, mul_nonsing_inv _ hBT, one_mulVec]
+  have hv' : ∀ l, ∑ j, (Bᵀ⁻¹ *ᵥ u) j * B j l = u l := fun l => by
+    rw [← congrFun hv l]
+    simp only [mulVec, dotProduct, transpose_apply]
+    exact Finset.sum_congr rfl fun j _ => mul_comm _ _
+  have hv'' : ∀ k, ∑ j, B j k * (Bᵀ⁻¹ *ᵥ u) j = u k := fun k => by
+    rw [← congrFun hv k]
+    simp [mulVec, dotProduct, transpose_apply]
+  ext i j
+  refine Fin.cases ?_ (fun k => ?_) i <;> refine Fin.cases ?_ (fun l => ?_) j <;>
+    simp [blockMetric, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply, hv', hv'']
+
+/-- `vᵀv = uᵀG⁻¹u` for `G = BᵀB`, `v = (Bᵀ)⁻¹u` [BDKD07b, conference version, proof of
+Lemma 3.1]. -/
+theorem dotProduct_inv_transpose_mulVec (B : Matrix (Fin m) (Fin m) ℝ) (u : Fin m → ℝ) : (Bᵀ⁻¹ *ᵥ u) ⬝ᵥ (Bᵀ⁻¹ *ᵥ u) = u ⬝ᵥ ((Bᵀ * B)⁻¹ *ᵥ u) := by
+  have h : vecMul u B⁻¹ = Bᵀ⁻¹ *ᵥ u := by rw [← transpose_nonsing_inv, mulVec_transpose]
+  rw [Matrix.mul_inv_rev, ← mulVec_mulVec, dotProduct_mulVec u B⁻¹, h]
+
+/-- `det (1, 0; 0, B) = det B`. -/
+theorem det_blockMetric_one_zero (B : Matrix (Fin m) (Fin m) ℝ) :
+    (blockMetric 1 0 B).det = B.det := by
+  rw [det_succ_row_zero, Fin.sum_univ_succ]
+  simp [blockMetric]
+  congr 1
+
+/-- **`|(1, y)|²_g = c(|z|² + 1)`** for `y = √c B⁻¹z − w`, `G = BᵀB`, `c = det G̃/det G`
+[BDKD07b, conference version, proof of Lemma 3.2]. -/
+theorem metricSq_cons_one_scaled {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ} (hG : Gt.PosDef)
+    (z : Fin m → ℝ) :
+    metricSq Gt (Fin.cons 1 (√(Gt.det / (spatialBlock Gt).det) •
+        ((metricFactor (spatialBlock Gt))⁻¹ *ᵥ z) - metricShift Gt)) =
+      Gt.det / (spatialBlock Gt).det * (z ⬝ᵥ z + 1) := by
+  have hGs := posDef_spatialBlock hG
+  have hB := det_metricFactor_ne_zero hGs
+  have hU : IsUnit (metricFactor (spatialBlock Gt)).det := isUnit_iff_ne_zero.2 hB
+  have hc : Gt.det / (spatialBlock Gt).det = schurComplement Gt := by
+    rw [det_eq_det_mul_schurComplement hG]
+    field_simp [hGs.det_pos.ne']
+  have hcp : 0 ≤ schurComplement Gt := (schurComplement_pos hG).le
+  rw [metricSq_cons hG.isHermitian hGs, one_smul, sub_add_cancel, metricSq_eq_dotProduct hGs,
+    mulVec_smul, mulVec_mulVec, mul_nonsing_inv _ hU, one_mulVec, smul_dotProduct,
+    dotProduct_smul, smul_eq_mul, smul_eq_mul, ← mul_assoc, hc, Real.mul_self_sqrt hcp]
+  ring
 
 end ClassicalAnalysis

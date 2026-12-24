@@ -13,28 +13,79 @@ public import CliffordAnalysis.Distribution.RotationInvariance
 # [Bra25]: Clifford distributions revisited
 
 F. Brackx, "Clifford distributions revisited," *Axioms* **14** (2025), 533,
-doi:10.3390/axioms14070533. Read in the author's version dated 2025-06-14 (109 pages, page numbers
-as printed), checked against the rendered pages. It is a revision of [Bra24a] (arXiv:2402.03825,
-read in its version of 2024-03-21): the two texts share about 31,100 of their about 33,300 words, the
-displays (1)–(116) keep their numbers, and so do Definitions 1–16, Propositions 1–8, Remarks 1–12
-and Example 1. The paper's statements: Definitions 1–17, Lemmas 1–11, Propositions 1–8, Remarks
-1–12, Example 1 and the displays (1)–(116). Its sections: §1 introduction (pp. 1–3); §2
-signumdistributions (pp. 3–4); §3 cartesian operators (pp. 4–8); §4 signum-pairs and cross-pairs
-(pp. 8–11); §5 spherical operators (pp. 11–14); §6 action uniqueness (pp. 15–16); §7 cartesian
-derivatives of signumdistributions (pp. 16–17); §8 the actions on `T_λ`, `U_λ` (§§8.1–8.9, pp.
-17–51); §9 their cartesian derivatives (pp. 52–65); §10 powers of `x` (pp. 65–79); §11 physics in
-`ℝ³` (pp. 79–89); §12 conclusion; Appendix 1, `Fp x₊^μ` (pp. 90–91); Appendix 2, `T_λ`, `U_λ` and
-their normalizations `T*_λ`, `U*_λ` (pp. 92–98); Appendix 3, the spherical means (pp. 98–99);
-Appendix 4, some specific distributions (pp. 99–107).
+doi:10.3390/axioms14070533. Read in full in the published version (90 pages, page numbers as
+printed, "n of 90"), checked against the rendered pages; every page pin, statement number and
+display number below is the published version's. The file was first written from the author's
+version dated 2025-06-14 (109 pages) and its declaration names keep that version's numbering (see
+*Concordance* below). The author's version is a revision of [Bra24a] (arXiv:2402.03825, read in its
+version of 2024-03-21): the two texts share about 31,100 of their about 33,300 words, the displays
+(1)–(116) keep their numbers, and so do Definitions 1–16, Propositions 1–8, Remarks 1–12 and
+Example 1. The published paper's statements: Definitions 1–15 and A1–A3, Lemmas 1–2 and A1–A9,
+Propositions 1–3 and A1–A5, Remarks 1–11 and A1, Example 1 and the displays (1)–(117) and (A1).
+Its sections: §1 introduction (pp. 1–3); §2 signumdistributions (pp. 3–4); §3 cartesian operators
+(pp. 4–9); §4 signum-pairs and cross-pairs (pp. 9–12); §5 spherical operators (pp. 12–15); §6
+action uniqueness (pp. 15–16); §7 cartesian derivatives of signumdistributions (pp. 16–17); §8 the
+actions on `T_λ`, `U_λ` (§§8.1–8.9, pp. 17–42); §9 their cartesian derivatives (pp. 42–55); §10
+powers of `x` (pp. 55–65); §11 physics in `ℝ³` (pp. 65–75); §12 conclusions (p. 75); Appendix A,
+`Fp x₊^μ` (pp. 75–77); Appendix B, `T_λ`, `U_λ` and their normalizations `T*_λ`, `U*_λ` (pp.
+77–83); Appendix C, the spherical means (pp. 83–84); Appendix D, some specific distributions (pp.
+84–88); Appendix E, Clifford algebra and Clifford analysis (pp. 88–89).
 
 Against [Bra24a]: [Bra24a]'s §11 (the normalized distributions, Lemma 2, Propositions 4–8, Remark
-12) is the second half of Appendix 2, its Lemma 2 now Lemma 6, its list of properties (i)–(iv) of
-`T*_λ`, `U*_λ` now (i), (ii), (v), (vi) with the new (iii) `ET*_λ = λT*_λ`, `EU*_λ = λU*_λ` and (iv)
-`ΓT*_λ = 0`, `ΓU*_λ = (m − 1)U*_λ`; [Bra24a]'s §12 is §11 (§§12.1–12.6 now §§11.1–11.6), its
-Lemma 3 now Lemma 2, its Lemmas 4–6 now Lemmas 3–5, its Appendix 3 now Appendix 4; Definition 16
-now defines the spherical means it uses; Appendix 3 (Definition 17, Lemmas 7–11) is new, the
-spherical means of [BDS04, §3] and [Bra24c, §11, Lemmas 5–9]; Lemma 1 adds "`c` being an
-arbitrary vector constant"; §2 states the product rules as `eⱼ² = −1`, `eᵢeⱼ = −eⱼeᵢ` (`i ≠ j`).
+12) is the second half of Appendix B, its Lemma 2 now Lemma A4, its Propositions 4–8 now
+Propositions A1–A5, its Remark 12 now Remark A1, its list of properties (i)–(iv) of `T*_λ`, `U*_λ`
+now (i), (ii), (v), (vi) with the new (iii) `ET*_λ = λT*_λ`, `EU*_λ = λU*_λ` and (iv) `ΓT*_λ = 0`,
+`ΓU*_λ = (m − 1)U*_λ`; [Bra24a]'s §12 is §11 (§§12.1–12.6 now §§11.1–11.6), its Lemma 3 now Lemma
+2, its Lemmas 4–6 now Lemmas A1–A3, its Appendix 3 now Appendix D; Definition A1 now defines the
+spherical means it uses; Appendix C (Definition A2, Lemmas A5–A9) is new, the spherical means of
+[BDS04, §3] and [Bra24c, §11, Lemmas 5–9]; Lemma 1 adds "`c` being an arbitrary vector constant";
+§2 states the product rules as `eⱼ² = −1`, `eᵢeⱼ = −eⱼeᵢ` (`i ≠ j`).
+
+The published version against the author's version of 2025-06-14: the same sections in the same
+order, the text copy-edited, the pages shifted (§4 from p. 9 instead of p. 8, §8.1 from p. 18
+instead of p. 20, §9 from p. 42 instead of p. 52, §11 from p. 65 instead of p. 79, the appendices
+from p. 75 instead of p. 90);
+the appendices lettered, Appendices 1–4 now Appendices A–D, and a new Appendix E (the basics of
+Clifford algebra and Clifford analysis, Definition A3 of monogenicity); the appendix statements
+renumbered, Definitions 16–17 now Definitions A1–A2, Lemmas 3–11 now Lemmas A1–A9, Propositions 4–8
+now Propositions A1–A5, Remark 12 now Remark A1; Definitions 1–15, Lemmas 1–2, Propositions 1–3,
+Remarks 1–11 and Example 1 keep their numbers. The displays: (1)–(22) keep their numbers, the
+empty display label (23) is merged into (22), (24)–(30) are now (23)–(29), (31) is split into (30)
+(`EU_{−m−2ℓ+1}`) and (31) (`ΓU_{−m−2ℓ+1}`), (32)–(104) keep their numbers, §9.3 numbers two
+formulas of the author's version as (105), (106) (`∂ₖ∂ⱼT_{−m+2}`, `∂ⱼ²T_{−m+2}`), (105)–(115) are
+now (107)–(117), and (116) is (A1). Every numbered statement and display of the author's version
+is in the published version, and the eight errata below and the index misprints listed under the
+departures are all still printed there.
+
+*Concordance.* The declaration names are those of the author's version and stay as released; in the
+published numbering:
+
+* `definition_16` is Definition A1 (p. 77), `definition_17` Definition A2 (p. 83);
+* `lemma_3`, `lemma_3_mul` are Lemma A1, `lemma_4`, `lemma_4_zero`, `lemma_4_neg` Lemma A2,
+  `lemma_5` Lemma A3 (p. 77); `lemma_6`, `lemma_6_U` Lemma A4 (p. 82); `lemma_7*`, `lemma_8*`,
+  `lemma_9*` Lemmas A5, A6, A7 (p. 83); `lemma_10*`, `lemma_11*` Lemmas A8, A9 (p. 84);
+* `proposition_4` … `proposition_8` are Propositions A1–A5 (pp. 80–83), `remark_12` Remark A1
+  (p. 81);
+* `appendix_1` is in Appendix A, `appendix_2*` in Appendix B, `appendix_3_*` in Appendix C,
+  `appendix_4_*` in Appendix D;
+* `equation_22` is (22); `equation_24` … `equation_27` are (23)–(26); `equation_28_30` is (27),
+  (29); `equation_28`, `equation_29` are (27), (28); `equation_29_31_33` is (28), (31), (33);
+  `equation_30`, `equation_30_succ` are (29); `equation_31` is (30); `equation_105` … `equation_108`
+  are (107)–(110); `equation_109_110` is (111), (112); `equation_111_112` is (113), (114);
+  `equation_113` is (115); `equation_114`, `equation_114_three` are (116); `equation_115` is (117);
+  `equation_116` is (A1); every other `equation_N` is (N), and the new (105), (106) are
+  `section_9_3_coordDerivD_coordDerivD_distT_two_sub`;
+* the names carrying a page of the author's version: `section_8_p19`,
+  `section_8_p19_radialFamilyT_removable_eq`, `section_8_p19_finitePartComplex_removable` and
+  `section_8_p20_continuousAt_radialFamilyU_removable` are on p. 17,
+  `section_8_p20_radialFamilyU_removable_eq` on p. 18; `section_8_2_p23_T_zero`,
+  `section_8_2_p23_log` on p. 20; `section_8_7_p39` on p. 32; `section_9_p52_commutator_printed`,
+  `section_9_p52_sum_sq_printed` on p. 42; `section_10_3_p70_entire_printed` on p. 58;
+  `section_10_4_p75_entire_printed` on p. 62; `section_11_4_p84`, `section_11_4_p84_rightVecMulD`,
+  `section_11_4_p84_divergence`, `section_11_4_p84_printed` on p. 70, `section_11_4_p85` on p. 71;
+  `appendix_2_p93`, `appendix_2_p93_residue`, `appendix_2_p94`, `appendix_2_p94_U` on p. 79
+  (Appendix B); `appendix_4_p101_fundamental` on p. 85, `appendix_4_p103_fundamental` on p. 86,
+  `appendix_4_p107` on p. 88 (Appendix D).
 
 The setting: test functions `φ ∈ D(ℝ^m)` are `𝓓(euclideanOpens m, ℝ)` on `EuclideanPoint m`; a
 distribution is an `ℝ`-linear functional with values in `ℂ ⊗ ℝ_{0,m}` (`CliffordDist m`, values in
@@ -44,9 +95,9 @@ the paper's objects as follows (`Distribution/ComplexCliffordDistribution.lean`,
 `Distribution/RadialFamiliesSignum.lean` and the modules after them):
 
 * `T_λ`, `U_λ` (Definition 1) are `distT m s`, `distU m s`, through the complex finite part
-  `Fp r₊^μ` (`finitePartComplex`, Appendix 1) of the spherical means `a_mΣ⁰[φ]`, `a_mΣ¹[φ]`;
+  `Fp r₊^μ` (`finitePartComplex`, Appendix A) of the spherical means `a_mΣ⁰[φ]`, `a_mΣ¹[φ]`;
   `a_m` is `sphereArea m`, `C(m, ℓ)` is `cmlCoeff m ℓ`; `δ` is `deltaD m`, `∂ᵏδ` is
-  `diracDeltaPow m k`; the spherical means `Σ⁰[φ]`, `Σ¹[φ]` (Definitions 16–17) are
+  `diracDeltaPow m k`; the spherical means `Σ⁰[φ]`, `Σ¹[φ]` (Definitions A1–A2) are
   `sphericalMean m φ` and, coordinate by coordinate, `sphericalMeanCoord m j φ`, and
   `a_mΣ⁰[φ]`, `a_mΣ¹[φ]` are `sphereIntegralRadial m φ`, `sphereIntegralRadialCoord m j φ`;
 * `x`, `∂`, `E`, `Γ`, `Δ`, `r²`, `xⱼ`, `∂ⱼ`, `L_{jk}` are `vecMulD`, `diracD`, `eulerD`, `gammaD`,
@@ -63,7 +114,7 @@ the paper's objects as follows (`Distribution/ComplexCliffordDistribution.lean`,
   their partners `sOmega`, `sRadialMul`, `sRadialDeriv`, `sAngularDeriv`, `sRadialDiv`,
   `sOmegaCoord j`;
 * the powers of §10 are `fpPow m k` (`Fp x^k`), `sFpPow m k`, `ixPow m s` (`(ix)^λ`), `sIxPow m s`;
-  the normalized distributions of Appendix 2 are `distTStar`, `distUStar`, `signumTStar`,
+  the normalized distributions of Appendix B are `distTStar`, `distUStar`, `signumTStar`,
   `signumUStar`.
 
 Numbered statements are tagged with their page; the section headers give the page ranges.
@@ -90,20 +141,27 @@ Where the formal statement departs from the paper (as for [Bra24a]):
   radial if and only if it is radial in the infinitesimal reading (`definition_10_group`,
   `definition_10_group_signum`), so that §6 applies to it, and `T_λ`, `ˢU_λ` are rotation
   invariant for every `λ` (`definition_10_distT_group`, `definition_10_signumU_group`);
-* holomorphy, meromorphy, residues and the limits in `λ` (Appendix 2, §§10.3–10.4) are stated test
+* holomorphy, meromorphy, residues and the limits in `λ` (Appendix B, §§10.3–10.4) are stated test
   function by test function, for `λ ↦ ⟨T_λ, φ⟩`;
 * the pairs `j ≠ k` and `j = k` of §9 are one statement, `if j = k then … else 0` being the extra
   term of `∂ⱼ²`, `dⱼ²`; where the paper indexes by `ℓ = 1, 2, …` the statement is at `ℓ + 1`;
-* the ill-typed index misprints of [Bra24a] that [Bra25] keeps are corrected silently: p. 36
-  `U_{−m+1}` for `U_{−m−2ℓ+1}`; p. 38 `T_{m−2ℓ}`, `ˢU_{m−2ℓ}` for `T_{−m−2ℓ}`, `ˢU_{−m−2ℓ}`; p. 48
-  `r⁻²Z*U_{−m+2}` for `r⁻²Z*ˢU_{−m+2}`; p. 50 `U_{−m+2ℓ−1}` for `U_{−m−2ℓ−1}`; p. 51
-  `ˢT_{−m+2ℓ−1}` for `ˢT_{−m−2ℓ−1}`; p. 54 `ET_{−m−2ℓ+1}` for `ET_{−m−2ℓ}`; p. 55 `Σ^m_{ℓ=1}` for
-  `Σ^m_{j=1}`; p. 57 `EU_{−m+2ℓ+1}` for `EU_{−m−2ℓ+1}`; p. 58 `Σ^ℓ_{j=1}` for `Σ^m_{j=1}`; p. 77
-  `∂Fp ˢx^{−m−2ℓ−1} = (2ℓ + 2)Fp x^{−m−2ℓ−2}` for `Fp ˢx^{−m−2ℓ−2}`; p. 91, the second bullet of
-  Lemma 5, `⟨Fp x₊ⁿ, φ/x^k⟩ = ⟨Fp x₊^{μ−k}, φ⟩` for `⟨Fp x₊^{n−k}, φ⟩`; in the proofs, p. 95
-  `x⁻¹U_{−m−2ℓ−1}` for `x⁻¹U*_{−m−2ℓ−1}` in (ii′) of Proposition 4 and p. 96 the stray factor
-  `∂^{2ℓ+1}` before the bracket in (ii′) of Proposition 5;
-* Appendix 2 refers the Fourier transform to "property (iv)"; it is property (vi)
+* the ill-typed index misprints of [Bra24a] that [Bra25] keeps, all still printed in the published
+  version, are corrected silently: p. 31 `U_{−m+1}` for `U_{−m−2ℓ+1}`; p. 32 `T_{m−2ℓ}`,
+  `ˢU_{m−2ℓ}` for `T_{−m−2ℓ}`, `ˢU_{−m−2ℓ}`; p. 41 `U_{−m+2ℓ−1}` for `U_{−m−2ℓ−1}` and
+  `ˢT_{−m+2ℓ−1}` for `ˢT_{−m−2ℓ−1}`; p. 43 `ET_{−m−2ℓ+1}` for
+  `ET_{−m−2ℓ}`; p. 45 `Σ^m_{ℓ=1}` for `Σ^m_{j=1}`; p. 46 `EU_{−m+2ℓ+1}` for `EU_{−m−2ℓ+1}`; p. 47
+  `Σ^ℓ_{j=1}` for `Σ^m_{j=1}`; p. 64 `∂Fp ˢx^{−m−2ℓ−1} = (2ℓ + 2)Fp x^{−m−2ℓ−2}` for
+  `Fp ˢx^{−m−2ℓ−2}`; p. 77, the second bullet of Lemma A3, `⟨Fp x₊ⁿ, φ/x^k⟩ = ⟨Fp x₊^{μ−k}, φ⟩`
+  for `⟨Fp x₊^{n−k}, φ⟩`; in the proofs, p. 81 `x⁻¹U_{−m−2ℓ−1}` for `x⁻¹U*_{−m−2ℓ−1}` in (ii′) of
+  Proposition A1 and p. 81 the stray factor `∂^{2ℓ+1}` before the bracket in (ii′) of Proposition
+  A2;
+* p. 40 prints `r⁻²Z*U_{−m+2} = 0` and `r⁻²Z*U_{−m} = 0` (the author's version alike, pp. 48 and 49)
+  in the lists for `ˢU_{−m+2}` and `ˢU_{−m}`, whose other three lines carry the `ˢ`. The printed
+  forms are true, `section_8_9_lapParts_distU` at `λ = −m + 2` and `λ = −m`, so they are no errata;
+  the lists are read on `ˢU`, `r⁻²Z*ˢU_{−m+2} ∋ 0` and `r⁻²Z*ˢU_{−m} ∋ 0`
+  (`section_8_9_lapParts_signumU_two_sub`, `section_8_9_lapParts_signumU_neg`), as the signum pair
+  `(Δ*, Z*)` gives them from `r⁻²Δ*T_{−m+2} ∋ 0`, `r⁻²Δ*T_{−m} ∋ 0`;
+* Appendix B (p. 80) refers the Fourier transform to "property (iv)"; it is property (vi)
   (`appendix_2_vi`), (iv) being `ΓT*_λ = 0`, `ΓU*_λ = (m − 1)U*_λ` since the revision;
 * Remark 6 is read on distributions, where `dⱼ`, `D`, `x⁻¹`, `r⁻²` act by classes: the
   printed value is a member built from one `B ∈ [r⁻²T]` (`remark_6`, `remark_6_D`), and for the
@@ -119,23 +177,24 @@ Where the formal statement departs from the paper (as for [Bra24a]):
   `section_6_v_full`), through the structure of the distributions supported at the origin, and
   (ii) and (iii) fail for `m ≥ 2` (Errata); there, members with a radial difference still coincide
   (`section_6_ii_radial_difference`);
-* the spherical means of `ωφ` (Lemma 7) are taken for `r > 0`, where `ωφ = (x/|x|)φ` is smooth;
-  Lemmas 7–9, Clifford-valued in the paper, are stated in coordinates, Lemmas 8–9 for `a_mΣ⁰`,
-  `a_mΣ¹` and Lemma 9 times `r`, as in [Bra24c]; `{∂^{2ℓ}φ}(0) = (−1)^ℓΔ^ℓφ(0)` and
-  `{∂^{2ℓ+1}φ}ⱼ(0) = (−1)^ℓ∂ⱼΔ^ℓφ(0)` in Lemmas 10–11.
+* the spherical means of `ωφ` (Lemma A5) are taken for `r > 0`, where `ωφ = (x/|x|)φ` is smooth;
+  Lemmas A5–A7, Clifford-valued in the paper, are stated in coordinates, Lemmas A6–A7 for `a_mΣ⁰`,
+  `a_mΣ¹` and Lemma A7 times `r`, as in [Bra24c]; `{∂^{2ℓ}φ}(0) = (−1)^ℓΔ^ℓφ(0)` and
+  `{∂^{2ℓ+1}φ}ⱼ(0) = (−1)^ℓ∂ⱼΔ^ℓφ(0)` in Lemmas A8–A9.
 
 Not stated: §1's introduction and survey; Table 1 (a list of the signum-pairs, each stated where it
 is used); Remark 3 (the action of `ωⱼ` on Clifford-valued (signum)distributions is defined by
 linearity in the components: notation); Remark 5 (defines `−ω∂_{ωⱼ}` through a commutative
 diagram); Remark 7 and Remark 9 (comments on a choice and on notation); the convolution operators
-`H`, `(−Δ)^{1/2}` and `HD` of Appendix 4 (pp. 105–107; their kernels are stated,
-`appendix_4_p107`); the display number (23) of p. 25, which labels an empty line; §12, the
-conclusion.
+`H`, `(−Δ)^{1/2}` and `HD` of Appendix D (pp. 87–88; their kernels are stated,
+`appendix_4_p107`); §12, the conclusions; Appendix E (the basics of Clifford algebra and Clifford
+analysis, recalled).
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
+its failure, each proved by one declaration; the README's errors found in the
 sources lists them with the corrected forms. All eight printed forms refuted in [Bra24a] are kept
-in [Bra25], with the same declarations refuting them.
+in [Bra25], in the author's version and in the published version alike, with the same declarations
+refuting them.
 
 This file is [Bra25]'s reference key: `references.md` points here and records how the paper was
 read.
@@ -152,7 +211,7 @@ namespace CliffordAnalysis.Bra25
 
 /-! ### §1: the distributions `T_λ`, `U_λ` (pp. 1–2) -/
 
-/-- **[Bra25, Definition 1, p. 2]**: for all `λ ∈ ℂ` and test functions `φ`,
+/-- **[Bra25, Definition 1, p. 1]**: for all `λ ∈ ℂ` and test functions `φ`,
 `⟨T_λ, φ⟩ = a_m⟨Fp r₊^{λ+m−1}, Σ⁰[φ]⟩`, the spherical mean `a_mΣ⁰[φ]` being
 `sphereIntegralRadial m φ` and `Fp r₊^μ` the complex finite part `finitePartComplex`. -/
 theorem definition_1 {m : ℕ} (s : ℂ) (φ : 𝓓(euclideanOpens m, ℝ)) :
@@ -220,14 +279,14 @@ theorem section_2_wedge_vee {m : ℕ} (T : CliffordDist m) : wedge (vee T) = T :
 theorem section_2_vee_wedge {m : ℕ} (S : CliffordSignum m) : vee (wedge S) = S :=
   vee_wedge S
 
-/-- **[Bra25, (1), p. 4; Definition 3, p. 11]**: the signumdistribution `T^∨ = ωT` associated to `T`,
+/-- **[Bra25, (1), p. 4; Definition 3, p. 12]**: the signumdistribution `T^∨ = ωT` associated to `T`,
 `⟨T^∨, ωφ⟩ = −⟨T, φ⟩`. -/
 theorem equation_1 {m : ℕ} (T : CliffordDist m) (φ : 𝓓(euclideanOpens m, ℝ)) : vee T φ = -T φ :=
   vee_apply T φ
 
-/-! ### §3: cartesian operators (pp. 4–8) -/
+/-! ### §3: cartesian operators (pp. 4–9) -/
 
-/-- **[Bra25, §3, Remark 1, p. 8]**: **`r²Δ = E(E − 1) + (m − 1)E + Δ*`**, `Δ* = (m − 2)Γ − Γ²`: the
+/-- **[Bra25, §3, Remark 1, p. 9]**: **`r²Δ = E(E − 1) + (m − 1)E + Δ*`**, `Δ* = (m − 2)Γ − Γ²`: the
 cartesian form of `Δ = ∂_r² + (m − 1)r⁻¹∂_r + r⁻²Δ*`. -/
 theorem section_3 {m : ℕ} (T : CliffordDist m) : normSqMulD (lapD T) = eulerD (eulerD T) - eulerD T
     + ((m : ℂ) - 1) • eulerD T + lapBeltramiD T :=
@@ -248,11 +307,11 @@ theorem equation_2 {m : ℕ} (T : CliffordDist m) : vecMulD (diracD T) = -eulerD
 theorem equation_3 {m : ℕ} (T : CliffordDist m) : radialDiracD T = divX (-eulerD T) :=
   rfl
 
-/-- **[Bra25, (4), Definition 2, p. 6]**: `(r⁻¹∂_ω)T = [−x⁻¹ΓT]`. -/
+/-- **[Bra25, (4), Definition 2, p. 7]**: `(r⁻¹∂_ω)T = [−x⁻¹ΓT]`. -/
 theorem equation_4 {m : ℕ} (T : CliffordDist m) : angularDiracD T = divX (-gammaD T) :=
   rfl
 
-/-- **[Bra25, (5), p. 6], the entanglement condition**: for `S₁ ∈ (ω∂_r)T`, `S₂ ∈ (r⁻¹∂_ω)T`, the
+/-- **[Bra25, (5), p. 7], the entanglement condition**: for `S₁ ∈ (ω∂_r)T`, `S₂ ∈ (r⁻¹∂_ω)T`, the
 difference `∂T − S₁ − S₂` is a null-solution of `x`, as `x∂ = −E − Γ`. -/
 theorem equation_5 {m : ℕ} {T S₁ S₂ : CliffordDist m} (h₁ : S₁ ∈ radialDiracD T)
     (h₂ : S₂ ∈ angularDiracD T) : diracD T - S₁ - S₂ ∈ divX 0 :=
@@ -268,14 +327,14 @@ theorem proposition_1_lapBeltrami {m : ℕ} (T : CliffordDist m) : -gammaD T - a
     lapBeltramiD T :=
   neg_gammaD_sub_angularSqD T
 
-/-- **[Bra25, Proposition 2 (i), p. 7]**: for `xS₁ = −ET`, `xS₂ = ES₁` and any constants,
+/-- **[Bra25, Proposition 2 (i), p. 8]**: for `xS₁ = −ET`, `xS₂ = ES₁` and any constants,
 `S₂ + δc₂ − ∑ⱼ ∂ⱼδ c₁ⱼ ∈ ∂_r²T`. -/
 theorem proposition_2_i {m : ℕ} {T S₁ S₂ : CliffordDist m} (h₁ : vecMulD S₁ = -eulerD T)
     (h₂ : vecMulD S₂ = eulerD S₁) (c₂ : ComplexClifford m) (c₁ : Fin m → ComplexClifford m) : S₂ +
     rmulD c₂ (deltaD m) - ∑ j, rmulD (c₁ j) (coordDerivD j (deltaD m)) ∈ radialSecondD T :=
   mem_radialSecondD h₁ h₂ c₂ c₁
 
-/-- **[Bra25, Proposition 2 (ii), p. 7]**: for `xS₁ = −ET`, `xS₃ = S₁` and any constants,
+/-- **[Bra25, Proposition 2 (ii), p. 8]**: for `xS₁ = −ET`, `xS₃ = S₁` and any constants,
 `S₃ + (1/m)∑ⱼ ∂ⱼδ c₁ⱼ + δc₃ ∈ r⁻¹∂_rT`. -/
 theorem proposition_2_ii {m : ℕ} {T S₁ S₃ : CliffordDist m} (h₁ : vecMulD S₁ = -eulerD T)
     (h₃ : vecMulD S₃ = S₁) (c₁ : Fin m → ComplexClifford m) (c₃ : ComplexClifford m) : S₃ +
@@ -283,21 +342,21 @@ theorem proposition_2_ii {m : ℕ} {T S₁ S₃ : CliffordDist m} (h₁ : vecMul
     radialFirstOverRD T :=
   mem_radialFirstOverRD h₁ h₃ c₁ c₃
 
-/-- **[Bra25, Proposition 2 (iii), p. 7]**: for `r²S₄ = Δ*T` and any constants,
+/-- **[Bra25, Proposition 2 (iii), p. 8]**: for `r²S₄ = Δ*T` and any constants,
 `S₄ + δc₄ + ∑ⱼ ∂ⱼδ c₅ⱼ ∈ r⁻²Δ*T`. -/
 theorem proposition_2_iii {m : ℕ} {T S₄ : CliffordDist m} (h₄ : normSqMulD S₄ = lapBeltramiD T)
     (c₄ : ComplexClifford m) (c₅ : Fin m → ComplexClifford m) : S₄ + rmulD c₄ (deltaD m) + ∑ j,
     rmulD (c₅ j) (coordDerivD j (deltaD m)) ∈ lapBeltramiOverR2D T :=
   mem_lapBeltramiOverR2D h₄ c₄ c₅
 
-/-- **[Bra25, Remark 1, p. 8]**: representatives of `∂_r²T`, `r⁻¹∂_rT`, `r⁻²Δ*T` add up to `ΔT` up to the
+/-- **[Bra25, Remark 1, p. 9]**: representatives of `∂_r²T`, `r⁻¹∂_rT`, `r⁻²Δ*T` add up to `ΔT` up to the
 kernel of `r²`: `r²(A + (m − 1)B + C) = r²ΔT`. -/
 theorem remark_1 {m : ℕ} {T A B C : CliffordDist m} (hA : A ∈ radialSecondD T)
     (hB : B ∈ radialFirstOverRD T) (hC : C ∈ lapBeltramiOverR2D T) : normSqMulD
     (A + ((m : ℂ) - 1) • B + C) = normSqMulD (lapD T) :=
   normSqMulD_entanglement hA hB hC
 
-/-! ### §4: signum-pairs and cross-pairs of operators (pp. 8–11) -/
+/-! ### §4: signum-pairs and cross-pairs of operators (pp. 9–12) -/
 
 /-- **[Bra25, §4]**: the signum-partner `P^∨ = ωP(−ω)` of an operator `P`,
 `P^∨ˢU = (PˢU^∧)^∨`. -/
@@ -311,31 +370,31 @@ theorem remark_2 {m : ℕ} (P : CliffordDist m →ₗ[ℂ] CliffordDist m) (T : 
     signumPartner P (vee T) = vee (P T) :=
   signumPartner_vee P T
 
-/-- **[Bra25, Proposition 3, p. 10]**: `−r⁻¹∂_ωT + (m − 1)r⁻¹ωT ⊆ x⁻¹(Γ − (m − 1))T`, with `r⁻¹ω = −x⁻¹`.
+/-- **[Bra25, Proposition 3, p. 11]**: `−r⁻¹∂_ωT + (m − 1)r⁻¹ωT ⊆ x⁻¹(Γ − (m − 1))T`, with `r⁻¹ω = −x⁻¹`.
 -/
 theorem proposition_3 {m : ℕ} {T A B : CliffordDist m} (hA : A ∈ angularDiracD T) (hB : B ∈ divX T)
     : -A - ((m : ℂ) - 1) • B ∈ angularDiracPartnerD T :=
   neg_add_mem_angularDiracPartnerD hA hB
 
-/-- **[Bra25, Proposition 3, p. 10]**: `D = ∂ + x⁻¹(2Γ − (m − 1))`. -/
+/-- **[Bra25, Proposition 3, p. 11]**: `D = ∂ + x⁻¹(2Γ − (m − 1))`. -/
 theorem proposition_3_eq {m : ℕ} (T : CliffordDist m) : signumDiracD T = (diracD T + ·) '' divX
     ((2 : ℂ) • gammaD T - ((m : ℂ) - 1) • T) :=
   signumDiracD_eq_diracD_add T
 
-/-- **[Bra25, Proposition 3, p. 10]**: `D = −∂ + x⁻¹(−2E − (m − 1))`. -/
+/-- **[Bra25, Proposition 3, p. 11]**: `D = −∂ + x⁻¹(−2E − (m − 1))`. -/
 theorem proposition_3_eq_neg {m : ℕ} (T : CliffordDist m) : signumDiracD T = (-diracD T + ·) '' divX
     (-(2 : ℂ) • eulerD T - ((m : ℂ) - 1) • T) :=
   signumDiracD_eq_neg_diracD_add T
 
-/-- **[Bra25, Proposition 3, p. 10]**: `DT = [x⁻¹(−E + Γ − (m − 1))T]`, the signum-partner of `∂`
+/-- **[Bra25, Proposition 3, p. 11]**: `DT = [x⁻¹(−E + Γ − (m − 1))T]`, the signum-partner of `∂`
 on distributions. -/
 theorem proposition_3_def {m : ℕ} (T : CliffordDist m) :
     signumDiracD T = divX (-eulerD T + gammaD T - ((m : ℂ) - 1) • T) :=
   rfl
 
-/-! ### §5: spherical operators (pp. 11–14) -/
+/-! ### §5: spherical operators (pp. 12–15) -/
 
-/-- **[Bra25, Definition 3, p. 11]**: `⟨ωT, ωφ⟩ = −⟨T, φ⟩`. -/
+/-- **[Bra25, Definition 3, p. 12]**: `⟨ωT, ωφ⟩ = −⟨T, φ⟩`. -/
 theorem definition_3 {m : ℕ} (T : CliffordDist m) (φ : 𝓓(euclideanOpens m, ℝ)) : omegaD T φ = -T
     φ :=
   omegaD_apply T φ
@@ -350,7 +409,7 @@ theorem definition_5 {m : ℕ} (T : CliffordDist m) (φ : 𝓓(euclideanOpens m,
     vecMulD T φ :=
   radialMulD_apply T φ
 
-/-- **[Bra25, Definition 6, p. 12]**: `[∂_rT] = [x⁻¹ET]^∨`. -/
+/-- **[Bra25, Definition 6, p. 13]**: `[∂_rT] = [x⁻¹ET]^∨`. -/
 theorem definition_6 {m : ℕ} (T : CliffordDist m) : radialDerivD T = vee '' divX (eulerD T) :=
   rfl
 
@@ -369,20 +428,20 @@ theorem definition_8 {m : ℕ} (j : Fin m) (T : CliffordDist m) :
       (fun S => radialMulD (coordDerivD j T) - S) '' omegaCoordD j (eulerD T) :=
   rfl
 
-/-- **[Bra25, Remark 4 (i), p. 13]**: `∂_ωT = r∂T − ωET`, from `−ΓT = x∂T + ET`. -/
+/-- **[Bra25, Remark 4 (i), p. 14]**: `∂_ωT = r∂T − ωET`, from `−ΓT = x∂T + ET`. -/
 theorem remark_4_i {m : ℕ} (T : CliffordDist m) : angularDerivD T = radialMulD (diracD T) - omegaD
     (eulerD T) :=
   angularDerivD_eq T
 
-/-- **[Bra25, Definition 9, p. 13]**: `[r⁻¹T] = [x⁻¹T]^∨`. -/
+/-- **[Bra25, Definition 9, p. 14]**: `[r⁻¹T] = [x⁻¹T]^∨`. -/
 theorem definition_9 {m : ℕ} (T : CliffordDist m) : radialDivD T = vee '' divX T :=
   rfl
 
-/-- **[Bra25, Example 1, p. 14]**: `∂_ωδ = 0`, and `r∂δ + mωδ = 0`. -/
+/-- **[Bra25, Example 1, p. 15]**: `∂_ωδ = 0`, and `r∂δ + mωδ = 0`. -/
 theorem example_1 {m : ℕ} : angularDerivD (deltaD m) = 0 :=
   angularDerivD_deltaD
 
-/-- **[Bra25, Example 1, p. 14], componentwise**: `0 ∈ ∂_{ωⱼ}δ`, the representative `x⁻¹δ ∋ ∂δ/m`. -/
+/-- **[Bra25, Example 1, p. 15], componentwise**: `0 ∈ ∂_{ωⱼ}δ`, the representative `x⁻¹δ ∋ ∂δ/m`. -/
 theorem example_1_omega {m : ℕ} (j : Fin m) : (0 : CliffordSignum m) ∈ angularDerivCoordD j
     (deltaD m) :=
   zero_mem_angularDerivCoordD_deltaD j
@@ -592,44 +651,44 @@ theorem definition_11_class {m : ℕ} (j : Fin m) (S : CliffordSignum m) :
     sCoordDerivClass j S = signumPartnerSet (dCoordD j) S :=
   rfl
 
-/-! ### §8: actions on `T_λ` and `U_λ` (pp. 17–20) -/
+/-! ### §8: actions on `T_λ` and `U_λ` (pp. 17–18) -/
 
-/-- **[Bra25, §8, p. 19; Appendix 2]**: the singular points `λ = −m − 2ℓ − 1` of `T_λ` are
+/-- **[Bra25, §8, p. 17; Appendix B]**: the singular points `λ = −m − 2ℓ − 1` of `T_λ` are
 removable, `⟨T_λ, φ⟩ → ⟨T_{−m−2ℓ−1}, φ⟩`, since `Σ⁰[φ]` has vanishing odd derivatives at `0`. -/
 theorem section_8_p19 {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hcs : HasCompactSupport φ) (l : ℕ) : ContinuousAt (fun s => radialFamilyT m s φ)
     (-(m : ℂ) - 2 * l - 1) :=
   continuousAt_radialFamilyT_removable hφ hcs l
 
-/-- **[Bra25, §8, p. 19]**: "remarkably, this limit is precisely `a_m⟨Fp r₊^{−2ℓ−2}, Σ⁰[φ]⟩`", the
+/-- **[Bra25, §8, p. 17]**: "remarkably, this limit is precisely `a_m⟨Fp r₊^{−2ℓ−2}, Σ⁰[φ]⟩`", the
 monomial pseudofunction. -/
 theorem section_8_p19_radialFamilyT_removable_eq {m : ℕ} {φ : EuclideanPoint m → ℝ}
     (hφ : ContDiff ℝ ∞ φ) (hcs : HasCompactSupport φ) (l : ℕ) : radialFamilyT m
     (-(m : ℂ) - 2 * l - 1) φ = pseudofunction (2 * l + 2) (sphereIntegralRadial m φ) :=
   radialFamilyT_removable_eq hφ hcs l
 
-/-- **[Bra25, §8, p. 19; Appendix 2]**: the singular points `λ = −m − 2ℓ` of `U_λ` are removable,
+/-- **[Bra25, §8, p. 17; Appendix B]**: the singular points `λ = −m − 2ℓ` of `U_λ` are removable,
 `⟨U_λ, φ⟩ⱼ → ⟨U_{−m−2ℓ}, φ⟩ⱼ`, since `Σ¹[φ]` has vanishing even derivatives at `0`. -/
 theorem section_8_p20_continuousAt_radialFamilyU_removable {m : ℕ} {φ : EuclideanPoint m → ℝ}
     (hφ : ContDiff ℝ ∞ φ) (hcs : HasCompactSupport φ) (j : Fin m) (l : ℕ) : ContinuousAt
     (fun s => radialFamilyU m j s φ) (-(m : ℂ) - 2 * l) :=
   continuousAt_radialFamilyU_removable hφ hcs j l
 
-/-- **[Bra25, §8, p. 19]**: the limit at `λ = −m − 2ℓ` is `a_m⟨Fp r₊^{−2ℓ−1}, Σ¹[φ]⟩`, the monomial
+/-- **[Bra25, §8, p. 18]**: the limit at `λ = −m − 2ℓ` is `a_m⟨Fp r₊^{−2ℓ−1}, Σ¹[φ]⟩`, the monomial
 pseudofunction. -/
 theorem section_8_p20_radialFamilyU_removable_eq {m : ℕ} {φ : EuclideanPoint m → ℝ}
     (hφ : ContDiff ℝ ∞ φ) (hcs : HasCompactSupport φ) (j : Fin m) (l : ℕ) : radialFamilyU m j
     (-(m : ℂ) - 2 * l) φ = pseudofunction (2 * l + 1) (sphereIntegralRadialCoord m j φ) :=
   radialFamilyU_removable_eq hφ hcs j l
 
-/-- **[Bra25, §8, p. 19; Appendix 2]**: **A removable singularity of `Fp x₊^μ`**: if `g⁽ⁿ⁾(0) = 0`,
+/-- **[Bra25, §8, p. 17; Appendix B]**: **A removable singularity of `Fp x₊^μ`**: if `g⁽ⁿ⁾(0) = 0`,
 `μ ↦ ⟨Fp x₊^μ, g⟩` is continuous at `μ = −n − 1`, the limit being its value there, the monomial
 pseudofunction. -/
 theorem section_8_p19_finitePartComplex_removable {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupport g) {n : ℕ}
     (h0 : iteratedDeriv n g 0 = 0) : ContinuousAt (fun μ => finitePartComplex μ g) (-(n : ℂ) - 1) :=
   continuousAt_finitePartComplex_of_removable hg hc h0
 
-/-! ### §8.1: the operators `x`, `r` and `r²` (pp. 20–22) -/
+/-! ### §8.1: the operators `x`, `r` and `r²` (pp. 18–19) -/
 
 /-- **[Bra25, §8.1]**: `rT_λ = ˢT_{λ+1}`. -/
 theorem section_8_1 {m : ℕ} (s : ℂ) : radialMulD (distT m s) = signumT m (s + 1) :=
@@ -673,15 +732,15 @@ theorem section_8_1_radialMulD_normSqMulD_iterate {m : ℕ} (l : ℕ) (s : ℂ) 
     (normSqMulD^[l] (distU m s)) = signumU m (s + 2 * l + 1) :=
   radialMulD_normSqMulD_iterate l s
 
-/-- **[Bra25, (6), p. 20]**: `xT_λ = U_{λ+1}` for every `λ ∈ ℂ`. -/
+/-- **[Bra25, (6), p. 18]**: `xT_λ = U_{λ+1}` for every `λ ∈ ℂ`. -/
 theorem equation_6 {m : ℕ} (s : ℂ) : vecMulD (distT m s) = distU m (s + 1) :=
   vecMulD_distT s
 
-/-- **[Bra25, (6), p. 20]**: `xU_λ = −T_{λ+1}` for every `λ ∈ ℂ`. -/
+/-- **[Bra25, (6), p. 18]**: `xU_λ = −T_{λ+1}` for every `λ ∈ ℂ`. -/
 theorem equation_6_U {m : ℕ} (s : ℂ) : vecMulD (distU m s) = -distT m (s + 1) :=
   vecMulD_distU s
 
-/-! ### §8.2: the operators `∂` and `Δ` (pp. 22–26) -/
+/-! ### §8.2: the operators `∂` and `Δ` (pp. 19–22) -/
 
 /-- **[Bra25, §8.2]**: `C(m, l) = 2ˡ l! m(m + 2)⋯(m + 2l)`. -/
 theorem section_8_2 {m : ℕ} (hm : 0 < m) (l : ℕ) : cmlCoeff m l = 2 ^ l * l.factorial * ∏ i ∈
@@ -718,31 +777,31 @@ theorem section_8_2_sDirac_signumT_one_sub {m : ℕ} : sDirac (signumT m (1 - m)
     ((sphereArea m : ℝ) : ℂ) • omegaD (deltaD m) :=
   sDirac_signumT_one_sub
 
-/-- **[Bra25, (7), p. 22]**: **`∂ⱼT_λ = λU_{λ−1,j}`** for `λ ∈ ℂ ∖ {−m, −m − 2, …}`:
+/-- **[Bra25, (7), p. 19]**: **`∂ⱼT_λ = λU_{λ−1,j}`** for `λ ∈ ℂ ∖ {−m, −m − 2, …}`:
 `−⟨T_λ, ∂ⱼφ⟩ = λ⟨U_{λ−1}, φ⟩ⱼ`. -/
 theorem equation_7_coordinates {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hcs : HasCompactSupport φ) (j : Fin m) {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l) :
     -radialFamilyT m s (coordDeriv j φ) = s * radialFamilyU m j (s - 1) φ :=
   neg_radialFamilyT_coordDeriv hφ hcs j hs
 
-/-- **[Bra25, (7), p. 22]**: `∂T_λ = λU_{λ−1}` for `λ ∉ {−m, −m − 2, …}`. -/
+/-- **[Bra25, (7), p. 19]**: `∂T_λ = λU_{λ−1}` for `λ ∉ {−m, −m − 2, …}`. -/
 theorem equation_7 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l) : diracD (distT m s) = s •
     distU m (s - 1) :=
   diracD_distT hs
 
-/-- **[Bra25, (8), p. 22]**: **The scalar part of `∂U_λ = −(λ + m − 1)T_{λ−1}`** for
+/-- **[Bra25, (8), p. 19]**: **The scalar part of `∂U_λ = −(λ + m − 1)T_{λ−1}`** for
 `λ ∈ ℂ ∖ {−m + 1, −m − 1, …}`: `∑ⱼ ⟨U_λ, ∂ⱼφ⟩ⱼ = −(λ + m − 1)⟨T_{λ−1}, φ⟩`. -/
 theorem equation_8_coordinates {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hcs : HasCompactSupport φ) {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l + 1) : ∑ j,
     radialFamilyU m j s (coordDeriv j φ) = -((s + m - 1) * radialFamilyT m (s - 1) φ) :=
   sum_radialFamilyU_coordDeriv hφ hcs hs
 
-/-- **[Bra25, (8), p. 22]**: `∂U_λ = −(λ + m − 1)T_{λ−1}` for `λ ∉ {−m + 1, −m − 1, …}`. -/
+/-- **[Bra25, (8), p. 19]**: `∂U_λ = −(λ + m − 1)T_{λ−1}` for `λ ∉ {−m + 1, −m − 1, …}`. -/
 theorem equation_8 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l + 1) : diracD (distU m s) =
     -(s + m - 1) • distT m (s - 1) :=
   diracD_distU hs
 
-/-- **[Bra25, (9), p. 22], in coordinates**: `∂ⱼT_{−m−2l} = −(m + 2l)U_{−m−2l−1,j} + (−1)^{l+1} 2(l +
+/-- **[Bra25, (9), p. 20], in coordinates**: `∂ⱼT_{−m−2l} = −(m + 2l)U_{−m−2l−1,j} + (−1)^{l+1} 2(l +
 1)C̃(l + 1)⟨∂^{2l+1}δ, φ⟩ⱼ`, `⟨∂^{2l+1}δ, φ⟩ⱼ = −(−1)ˡ∂ⱼΔˡφ(0)`. -/
 theorem equation_9_coordinates {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ)
     (hcs : HasCompactSupport φ) (j : Fin m) (l : ℕ) : -radialFamilyT m (-(m : ℂ) - 2 * l)
@@ -751,13 +810,13 @@ theorem equation_9_coordinates {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0
     (-(-1) ^ l * coordDeriv j (hessianTrace^[l] φ) 0) : ℝ) : ℂ) :=
   neg_radialFamilyT_coordDeriv_exceptional hm hφ hcs j l
 
-/-- **[Bra25, (9), p. 22]**: `∂T_{−m−2l} = −(m + 2l)U_{−m−2l−1} + (−1)^{l+1} a_m/C(m, l) ∂^{2l+1}δ`. -/
+/-- **[Bra25, (9), p. 20]**: `∂T_{−m−2l} = −(m + 2l)U_{−m−2l−1} + (−1)^{l+1} a_m/C(m, l) ∂^{2l+1}δ`. -/
 theorem equation_9 {m : ℕ} (hm : 0 < m) (l : ℕ) : diracD (distT m (-(m : ℂ) - 2 * l)) =
     -((m : ℂ) + 2 * l) • distU m (-(m : ℂ) - 2 * l - 1) +
     (((-1) ^ (l + 1) * sphereArea m / cmlCoeff m l : ℝ) : ℂ) • diracDeltaPow m (2 * l + 1) :=
   diracD_distT_exceptional hm l
 
-/-- **[Bra25, (10), p. 22] for `l ≥ 1`, the scalar part, in coordinates**: `∑ⱼ ⟨U_{−m−2l−1}, ∂ⱼφ⟩ⱼ = (2l +
+/-- **[Bra25, (10), p. 20] for `l ≥ 1`, the scalar part, in coordinates**: `∑ⱼ ⟨U_{−m−2l−1}, ∂ⱼφ⟩ⱼ = (2l +
 2)⟨T_{−m−2l−2}, φ⟩ − C̃(l + 1)Δ^{l+1}φ(0)`. -/
 theorem equation_10_coordinates {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0 < m)
     (hφ : ContDiff ℝ ∞ φ) (hcs : HasCompactSupport φ) (l : ℕ) : ∑ j, radialFamilyU m j
@@ -766,7 +825,7 @@ theorem equation_10_coordinates {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 
     ((radialResidueCoeff m (l + 1) * (hessianTrace^[l + 1] φ) 0 : ℝ) : ℂ) :=
   sum_radialFamilyU_coordDeriv_exceptional hm hφ hcs l
 
-/-- **[Bra25, (10), p. 22] at `l + 1`**: `∂U_{−m−2l−1} = (2l + 2)T_{−m−2l−2} + (−1)ˡ (m + 2l + 2) a_m/C(m,
+/-- **[Bra25, (10), p. 20] at `l + 1`**: `∂U_{−m−2l−1} = (2l + 2)T_{−m−2l−2} + (−1)ˡ (m + 2l + 2) a_m/C(m,
 l + 1) ∂^{2l+2}δ`. -/
 theorem equation_10 {m : ℕ} (hm : 0 < m) (l : ℕ) : diracD (distU m (-(m : ℂ) - 2 * l - 1)) =
     (2 * (l : ℂ) + 2) • distT m (-(m : ℂ) - 2 * l - 2) +
@@ -774,33 +833,33 @@ theorem equation_10 {m : ℕ} (hm : 0 < m) (l : ℕ) : diracD (distU m (-(m : �
     (2 * l + 2) :=
   diracD_distU_exceptional hm l
 
-/-- **[Bra25, (11), p. 23]**: `∂T_{−m} = −mU_{−m−1} − (1/m)a_m∂δ`, (9) at `ℓ = 0`. -/
+/-- **[Bra25, (11), p. 20]**: `∂T_{−m} = −mU_{−m−1} − (1/m)a_m∂δ`, (9) at `ℓ = 0`. -/
 theorem equation_11 {m : ℕ} (hm : 0 < m) : diracD (distT m (-(m : ℂ))) = -(m : ℂ) • distU m
     (-(m : ℂ) - 1) - ((1 / m * sphereArea m : ℝ) : ℂ) • diracDeltaPow m 1 :=
   diracD_distT_neg hm
 
-/-- **[Bra25, (12), p. 23], in coordinates**: the scalar part of `∂U_{−m+1} = −a_mδ`,
+/-- **[Bra25, (12), p. 20], in coordinates**: the scalar part of `∂U_{−m+1} = −a_mδ`,
 `∑ⱼ ⟨U_{1−m}, ∂ⱼφ⟩ⱼ = −a_mφ(0)`. -/
 theorem equation_12_coordinates {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hcs : HasCompactSupport φ) : ∑ j, radialFamilyU m j (1 - m) (coordDeriv j φ) =
     -(((sphereMeasure m).real univ * φ 0 : ℝ) : ℂ) :=
   sum_radialFamilyU_coordDeriv_one_sub hφ hcs
 
-/-- **[Bra25, (12), p. 23]**: `∂U_{−m+1} = −a_mδ`. -/
+/-- **[Bra25, (12), p. 20]**: `∂U_{−m+1} = −a_mδ`. -/
 theorem equation_12 {m : ℕ} : diracD (distU m (1 - m)) = -((sphereArea m : ℝ) : ℂ) • deltaD m :=
   diracD_distU_one_sub
 
-/-- **[Bra25, (13), p. 24]**: `ΔT_λ = λ(λ + m − 2)T_{λ−2}` for `λ ∉ {−m + 2, −m, −m − 2, …}`. -/
+/-- **[Bra25, (13), p. 21]**: `ΔT_λ = λ(λ + m − 2)T_{λ−2}` for `λ ∉ {−m + 2, −m, −m − 2, …}`. -/
 theorem equation_13 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l + 2) : lapD (distT m s) =
     (s * (s + m - 2)) • distT m (s - 2) :=
   lapD_distT hs
 
-/-- **[Bra25, (14), p. 24]**: `ΔU_λ = (λ − 1)(λ + m − 1)U_{λ−2}` for `λ ∉ {−m + 1, −m − 1, …}`. -/
+/-- **[Bra25, (14), p. 21]**: `ΔU_λ = (λ − 1)(λ + m − 1)U_{λ−2}` for `λ ∉ {−m + 1, −m − 1, …}`. -/
 theorem equation_14 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l + 1) : lapD (distU m s) =
     ((s - 1) * (s + m - 1)) • distU m (s - 2) :=
   lapD_distU hs
 
-/-- **[Bra25, (15), p. 24]**: `ΔT_{−m−2l} = (m + 2l)(2l + 2)T_{−m−2l−2} + (−1)ˡ a_m (m + 4l + 2)(m + 2l +
+/-- **[Bra25, (15), p. 21]**: `ΔT_{−m−2l} = (m + 2l)(2l + 2)T_{−m−2l−2} + (−1)ˡ a_m (m + 4l + 2)(m + 2l +
 2)/C(m, l + 1) ∂^{2l+2}δ`. -/
 theorem equation_15 {m : ℕ} (hm : 0 < m) (l : ℕ) : lapD (distT m (-(m : ℂ) - 2 * l)) =
     (((m : ℂ) + 2 * l) * (2 * l + 2)) • distT m (-(m : ℂ) - 2 * l - 2) +
@@ -808,7 +867,7 @@ theorem equation_15 {m : ℕ} (hm : 0 < m) (l : ℕ) : lapD (distT m (-(m : ℂ)
     diracDeltaPow m (2 * l + 2) :=
   lapD_distT_exceptional hm l
 
-/-- **[Bra25, (16), p. 24] at `l + 1`**: `ΔU_{−m−2l−1} = (m + 2l + 2)(2l + 2)U_{−m−2l−3} + (−1)^{l+1} a_m
+/-- **[Bra25, (16), p. 21] at `l + 1`**: `ΔU_{−m−2l−1} = (m + 2l + 2)(2l + 2)U_{−m−2l−3} + (−1)^{l+1} a_m
 (m + 4l + 4)/C(m, l + 1) ∂^{2l+3}δ`. -/
 theorem equation_16 {m : ℕ} (hm : 0 < m) (l : ℕ) : lapD (distU m (-(m : ℂ) - 2 * l - 1)) =
     (((m : ℂ) + 2 * l + 2) * (2 * l + 2)) • distU m (-(m : ℂ) - 2 * l - 3) +
@@ -816,32 +875,32 @@ theorem equation_16 {m : ℕ} (hm : 0 < m) (l : ℕ) : lapD (distU m (-(m : ℂ)
     m (2 * l + 3) :=
   lapD_distU_exceptional hm l
 
-/-- **[Bra25, (17), p. 24]**: `ΔT_{−m} = 2mT_{−m−2} + (m + 2)/(2m) a_m∂²δ`, (15) at `ℓ = 0`. -/
+/-- **[Bra25, (17), p. 21]**: `ΔT_{−m} = 2mT_{−m−2} + (m + 2)/(2m) a_m∂²δ`, (15) at `ℓ = 0`. -/
 theorem equation_17 {m : ℕ} (hm : 0 < m) : lapD (distT m (-(m : ℂ))) = (2 * (m : ℂ)) • distT m
     (-(m : ℂ) - 2) + (((m + 2) / (2 * m) * sphereArea m : ℝ) : ℂ) • diracDeltaPow m 2 :=
   lapD_distT_neg hm
 
-/-- **[Bra25, (18), p. 24]**: `ΔU_{−m+1} = a_m∂δ`. -/
+/-- **[Bra25, (18), p. 21]**: `ΔU_{−m+1} = a_m∂δ`. -/
 theorem equation_18 {m : ℕ} : lapD (distU m (1 - m)) = ((sphereArea m : ℝ) : ℂ) • diracDeltaPow m
     1 :=
   lapD_distU_one_sub
 
-/-- **[Bra25, (19), p. 24]**: `ΔT_{−m+2} = −(m − 2)a_mδ`. -/
+/-- **[Bra25, (19), p. 21]**: `ΔT_{−m+2} = −(m − 2)a_mδ`. -/
 theorem equation_19 {m : ℕ} : lapD (distT m (2 - m)) = (-((m : ℂ) - 2) * ((sphereArea m : ℝ) : ℂ)) •
     deltaD m :=
   lapD_distT_two_sub
 
-/-- **[Bra25, (20), p. 25]**: `ZˢU_λ = λ(λ + m − 2)ˢU_{λ−2}` for `λ ∉ {−m + 2, −m, …}`. -/
+/-- **[Bra25, (20), p. 22]**: `ZˢU_λ = λ(λ + m − 2)ˢU_{λ−2}` for `λ ∉ {−m + 2, −m, …}`. -/
 theorem equation_20 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l + 2) : sLap (signumU m s) =
     (s * (s + m - 2)) • signumU m (s - 2) :=
   sLap_signumU hs
 
-/-- **[Bra25, (21), p. 25]**: `ZˢT_λ = (λ − 1)(λ + m − 1)ˢT_{λ−2}` for `λ ∉ {−m + 1, −m − 1, …}`. -/
+/-- **[Bra25, (21), p. 22]**: `ZˢT_λ = (λ − 1)(λ + m − 1)ˢT_{λ−2}` for `λ ∉ {−m + 1, −m − 1, …}`. -/
 theorem equation_21 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l + 1) : sLap (signumT m s) =
     ((s - 1) * (s + m - 1)) • signumT m (s - 2) :=
   sLap_signumT hs
 
-/-- **[Bra25, (22), p. 25]**: `ZˢU_{−m−2l} = (m + 2l)(2l + 2)ˢU_{−m−2l−2} + (−1)ˡ a_m (m + 4l + 2)(m + 2l
+/-- **[Bra25, (22), p. 22]**: `ZˢU_{−m−2l} = (m + 2l)(2l + 2)ˢU_{−m−2l−2} + (−1)ˡ a_m (m + 4l + 2)(m + 2l
 + 2)/C(m, l + 1) ω∂^{2l+2}δ`. -/
 theorem equation_22 {m : ℕ} (hm : 0 < m) (l : ℕ) : sLap (signumU m (-(m : ℂ) - 2 * l)) =
     (((m : ℂ) + 2 * l) * (2 * l + 2)) • signumU m (-(m : ℂ) - 2 * l - 2) +
@@ -849,7 +908,7 @@ theorem equation_22 {m : ℕ} (hm : 0 < m) (l : ℕ) : sLap (signumU m (-(m : �
     omegaD (diracDeltaPow m (2 * l + 2)) :=
   sLap_signumU_exceptional hm l
 
-/-- **[Bra25, (24), p. 25] at `l + 1`**: `ZˢT_{−m−2l−1} = (m + 2l + 2)(2l + 2)ˢT_{−m−2l−3} + (−1)^{l+2}
+/-- **[Bra25, (23), p. 22] at `l + 1`**: `ZˢT_{−m−2l−1} = (m + 2l + 2)(2l + 2)ˢT_{−m−2l−3} + (−1)^{l+2}
 a_m (m + 4l + 4)/C(m, l + 1) ω∂^{2l+3}δ`. -/
 theorem equation_24 {m : ℕ} (hm : 0 < m) (l : ℕ) : sLap (signumT m (-(m : ℂ) - 2 * l - 1)) =
     (((m : ℂ) + 2 * l + 2) * (2 * l + 2)) • signumT m (-(m : ℂ) - 2 * l - 3) +
@@ -857,30 +916,30 @@ theorem equation_24 {m : ℕ} (hm : 0 < m) (l : ℕ) : sLap (signumT m (-(m : �
     (diracDeltaPow m (2 * l + 3)) :=
   sLap_signumT_exceptional hm l
 
-/-- **[Bra25, (25), p. 26]**: `ZˢU_{−m} = 2mˢU_{−m−2} + (m + 2)/(2m) a_mω∂²δ`, (22) at `ℓ = 0`. -/
+/-- **[Bra25, (24), p. 22]**: `ZˢU_{−m} = 2mˢU_{−m−2} + (m + 2)/(2m) a_mω∂²δ`, (22) at `ℓ = 0`. -/
 theorem equation_25 {m : ℕ} (hm : 0 < m) : sLap (signumU m (-(m : ℂ))) = (2 * (m : ℂ)) • signumU m
     (-(m : ℂ) - 2) + (((m + 2) / (2 * m) * sphereArea m : ℝ) : ℂ) • omegaD (diracDeltaPow m 2) :=
   sLap_signumU_neg hm
 
-/-- **[Bra25, (26), p. 26]**: `ZˢT_{−m+1} = a_m∂_rδ`, `∂_rδ = −ω∂δ`. -/
+/-- **[Bra25, (25), p. 22]**: `ZˢT_{−m+1} = a_m∂_rδ`, `∂_rδ = −ω∂δ`. -/
 theorem equation_26 {m : ℕ} : sLap (signumT m (1 - m)) = -((sphereArea m : ℝ) : ℂ) • omegaD
     (diracDeltaPow m 1) :=
   sLap_signumT_one_sub
 
-/-- **[Bra25, (27), p. 26]**: `ZˢU_{−m+2} = −(m − 2)a_mωδ`. -/
+/-- **[Bra25, (26), p. 22]**: `ZˢU_{−m+2} = −(m − 2)a_mωδ`. -/
 theorem equation_27 {m : ℕ} : sLap (signumU m (2 - m)) = (-((m : ℂ) - 2) * ((sphereArea m : ℝ) : ℂ))
     • omegaD (deltaD m) :=
   sLap_signumU_two_sub
 
-/-- **[Bra25, §8.2, p. 23]**: **`∂T₀ = 0`**: `T₀ = 1`. -/
+/-- **[Bra25, §8.2, p. 20]**: **`∂T₀ = 0`**: `T₀ = 1`. -/
 theorem section_8_2_p23_T_zero {m : ℕ} (hm : 0 < m) : diracD (distT m 0) = 0 :=
   diracD_distT_zero hm
 
-/-- **[Bra25, §8.2, p. 23]**: **`∂ ln r = U_{−1}`**. -/
+/-- **[Bra25, §8.2, p. 20]**: **`∂ ln r = U_{−1}`**. -/
 theorem section_8_2_p23_log {m : ℕ} (hm : 0 < m) : diracD (logD m hm) = distU m (-1) :=
   diracD_logD hm
 
-/-! ### §8.3: the operators `E`, `Γ` and `∂_ω` (pp. 26–28) -/
+/-! ### §8.3: the operators `E`, `Γ` and `∂_ω` (pp. 22–24) -/
 
 /-- **[Bra25, §8.3]**: `EˢU_λ = λˢU_λ` for `λ ∉ {−m, −m − 2, …}`. -/
 theorem section_8_3 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l) : sEuler (signumU m s) = s
@@ -933,63 +992,63 @@ theorem section_8_3_angularDerivD_sOmega_signumT {m : ℕ} (s : ℂ) : angularDe
     (angularDerivD (sOmega (signumT m s))) = -((m : ℂ) - 1) • distU m s :=
   angularDerivD_sOmega_signumT s
 
-/-- **[Bra25, (28), (30), p. 26]**: **`ΓT_λ = 0`** for every `λ ∈ ℂ`. -/
+/-- **[Bra25, (27), (29), pp. 22–23]**: **`ΓT_λ = 0`** for every `λ ∈ ℂ`. -/
 theorem equation_28_30 {m : ℕ} (s : ℂ) : gammaD (distT m s) = 0 :=
   gammaD_distT s
 
-/-- **[Bra25, (28), p. 26]**: `ET_λ = λT_λ` for `λ ∉ {−m, −m − 2, …}`. -/
+/-- **[Bra25, (27), p. 22]**: `ET_λ = λT_λ` for `λ ∉ {−m, −m − 2, …}`. -/
 theorem equation_28 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l) : eulerD (distT m s) = s •
     distT m s :=
   eulerD_distT hs
 
-/-- **[Bra25, (29), p. 26]**: `EU_λ = λU_λ` for `λ ∉ {−m + 1, −m − 1, …}`. -/
+/-- **[Bra25, (28), p. 22]**: `EU_λ = λU_λ` for `λ ∉ {−m + 1, −m − 1, …}`. -/
 theorem equation_29 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l + 1) : eulerD (distU m s) =
     s • distU m s :=
   eulerD_distU hs
 
-/-- **[Bra25, (29), (31), (33), p. 26]**: **`ΓU_λ = (m − 1)U_λ` for every `λ ∈ ℂ`**. -/
+/-- **[Bra25, (28), (31), (33), pp. 22–23]**: **`ΓU_λ = (m − 1)U_λ` for every `λ ∈ ℂ`**. -/
 theorem equation_29_31_33 {m : ℕ} (s : ℂ) : gammaD (distU m s) = ((m : ℂ) - 1) • distU m s :=
   gammaD_distU s
 
-/-- **[Bra25, (30), p. 26]**: `ET_{−m−2l} = −(m + 2l)T_{−m−2l} + (−1)ˡ (m + 2l)a_m/C(m, l) ∂^{2l}δ`. -/
+/-- **[Bra25, (29), p. 23]**: `ET_{−m−2l} = −(m + 2l)T_{−m−2l} + (−1)ˡ (m + 2l)a_m/C(m, l) ∂^{2l}δ`. -/
 theorem equation_30 {m : ℕ} (hm : 0 < m) (l : ℕ) : eulerD (distT m (-(m : ℂ) - 2 * l)) =
     -((m : ℂ) + 2 * l) • distT m (-(m : ℂ) - 2 * l) +
     (((-1) ^ l * (m + 2 * l) * sphereArea m / cmlCoeff m l : ℝ) : ℂ) • diracDeltaPow m (2 * l) :=
   eulerD_distT_exceptional hm l
 
-/-- **[Bra25, (30), p. 26]**: `ET_{−m−2l−2}`, at `l + 1`. -/
+/-- **[Bra25, (29), p. 23]**: `ET_{−m−2l−2}`, at `l + 1`. -/
 theorem equation_30_succ {m : ℕ} (hm : 0 < m) (l : ℕ) : eulerD (distT m (-(m : ℂ) - 2 * l - 2)) =
     -((m : ℂ) + 2 * l + 2) • distT m (-(m : ℂ) - 2 * l - 2) +
     (((-1) ^ (l + 1) * (m + 2 * l + 2) * sphereArea m / cmlCoeff m (l + 1) : ℝ) : ℂ) • diracDeltaPow
     m (2 * l + 2) :=
   eulerD_distT_exceptional_succ hm l
 
-/-- **[Bra25, (31), p. 26] at `l + 1`**: `EU_{−m−2l−1} = −(m + 2l + 1)U_{−m−2l−1} + (−1)^{l+1} a_m/C(m, l)
+/-- **[Bra25, (30), p. 23] at `l + 1`**: `EU_{−m−2l−1} = −(m + 2l + 1)U_{−m−2l−1} + (−1)^{l+1} a_m/C(m, l)
 ∂^{2l+1}δ`. -/
 theorem equation_31 {m : ℕ} (hm : 0 < m) (l : ℕ) : eulerD (distU m (-(m : ℂ) - 2 * l - 1)) =
     -((m : ℂ) + 2 * l + 1) • distU m (-(m : ℂ) - 2 * l - 1) +
     (((-1) ^ (l + 1) * sphereArea m / cmlCoeff m l : ℝ) : ℂ) • diracDeltaPow m (2 * l + 1) :=
   eulerD_distU_exceptional hm l
 
-/-- **[Bra25, (32), p. 26]**: `ET_{−m} = −mT_{−m} + a_mδ`. -/
+/-- **[Bra25, (32), p. 23]**: `ET_{−m} = −mT_{−m} + a_mδ`. -/
 theorem equation_32 {m : ℕ} (hm : 0 < m) : eulerD (distT m (-(m : ℂ))) = -(m : ℂ) • distT m
     (-(m : ℂ)) + ((sphereArea m : ℝ) : ℂ) • deltaD m :=
   eulerD_distT_neg hm
 
-/-- **[Bra25, (33), p. 26]**: `EU_{−m+1} = (−m + 1)U_{−m+1}`. -/
+/-- **[Bra25, (33), p. 23]**: `EU_{−m+1} = (−m + 1)U_{−m+1}`. -/
 theorem equation_33 {m : ℕ} (hm : 0 < m) : eulerD (distU m (1 - m)) = (1 - (m : ℂ)) • distU m
     (1 - m) :=
   eulerD_distU_one_sub hm
 
-/-- **[Bra25, (34), p. 27]**: `ΓˢU_λ = (m − 1)ˢU_λ` for every `λ ∈ ℂ`. -/
+/-- **[Bra25, (34), p. 24]**: `ΓˢU_λ = (m − 1)ˢU_λ` for every `λ ∈ ℂ`. -/
 theorem equation_34 {m : ℕ} (s : ℂ) : sGamma (signumU m s) = ((m : ℂ) - 1) • signumU m s :=
   sGamma_signumU s
 
-/-- **[Bra25, (35), p. 27]**: `ΓˢT_λ = 0` for every `λ ∈ ℂ`. -/
+/-- **[Bra25, (35), p. 24]**: `ΓˢT_λ = 0` for every `λ ∈ ℂ`. -/
 theorem equation_35 {m : ℕ} (s : ℂ) : sGamma (signumT m s) = 0 :=
   sGamma_signumT s
 
-/-! ### §8.4: the operators `∂_ωω`, `ω∂_ωω`, `Δ*` and `Z*` (pp. 28–29) -/
+/-! ### §8.4: the operators `∂_ωω`, `ω∂_ωω`, `Δ*` and `Z*` (pp. 24–25) -/
 
 /-- **[Bra25, §8.4]**: `∂_ωω T_λ = −(m − 1)T_λ`, `∂_ωω U_λ = 0` for every `λ ∈ ℂ`. -/
 theorem section_8_4 {m : ℕ} (s : ℂ) : angOmegaD (distT m s) = -((m : ℂ) - 1) • distT m s ∧ angOmegaD
@@ -1003,25 +1062,25 @@ theorem section_8_4_omegaD_angOmegaD_sAngularDeriv {m : ℕ} (s : ℂ) : omegaD 
     omegaD (angOmegaD (distU m s)) = 0 ∧ sAngularDeriv (signumT m s) = 0 :=
   omegaD_angOmegaD_sAngularDeriv s
 
-/-- **[Bra25, (36), p. 29]**: `Δ*T_λ = 0` and `Z*ˢU_λ = 0`. -/
+/-- **[Bra25, (36), p. 25]**: `Δ*T_λ = 0` and `Z*ˢU_λ = 0`. -/
 theorem equation_36 {m : ℕ} (s : ℂ) : lapBeltramiD (distT m s) = 0 ∧ sZStar (signumU m s) = 0 :=
   lapBeltramiD_distT_sZStar s
 
-/-- **[Bra25, (37), p. 29]**: `Δ*U_λ = −(m − 1)U_λ` and `Z*ˢT_λ = −(m − 1)ˢT_λ`. -/
+/-- **[Bra25, (37), p. 25]**: `Δ*U_λ = −(m − 1)U_λ` and `Z*ˢT_λ = −(m − 1)ˢT_λ`. -/
 theorem equation_37 {m : ℕ} (s : ℂ) : lapBeltramiD (distU m s) = -((m : ℂ) - 1) • distU m s ∧ sZStar
     (signumT m s) = -((m : ℂ) - 1) • signumT m s :=
   lapBeltramiD_distU_sZStar s
 
-/-- **[Bra25, (38), p. 29]**: `Δ*ˢT_λ = 0` and `Z*U_λ = 0`. -/
+/-- **[Bra25, (38), p. 25]**: `Δ*ˢT_λ = 0` and `Z*U_λ = 0`. -/
 theorem equation_38 {m : ℕ} (s : ℂ) : sLapBeltrami (signumT m s) = 0 ∧ zStarD (distU m s) = 0 :=
   sLapBeltrami_signumT_zStarD s
 
-/-- **[Bra25, (39), p. 29]**: `Δ*ˢU_λ = −(m − 1)ˢU_λ` and `Z*T_λ = −(m − 1)T_λ`. -/
+/-- **[Bra25, (39), p. 25]**: `Δ*ˢU_λ = −(m − 1)ˢU_λ` and `Z*T_λ = −(m − 1)T_λ`. -/
 theorem equation_39 {m : ℕ} (s : ℂ) : sLapBeltrami (signumU m s) = -((m : ℂ) - 1) • signumU m s ∧
     zStarD (distT m s) = -((m : ℂ) - 1) • distT m s :=
   sLapBeltrami_signumU_zStarD s
 
-/-! ### §8.5: the operators `x⁻¹`, `r⁻¹` and `r⁻²` (pp. 29–31) -/
+/-! ### §8.5: the operators `x⁻¹`, `r⁻¹` and `r⁻²` (pp. 25–26) -/
 
 /-- **[Bra25, §8.5]**: `x⁻¹T_λ ∋ −U_{λ−1}` for every `λ ∈ ℂ`. -/
 theorem section_8_5 {m : ℕ} (s : ℂ) : -distU m (s - 1) ∈ divX (distT m s) :=
@@ -1092,7 +1151,7 @@ theorem section_8_5_mem_divNormSq_distT_two_sub {m : ℕ} (c : ComplexClifford m
     (rmulD c (deltaD m)) ∈ sDivNormSq (signumU m (2 - m)) :=
   mem_divNormSq_distT_two_sub c
 
-/-! ### §8.6: the operators `ωⱼ` (pp. 31–32) -/
+/-! ### §8.6: the operators `ωⱼ` (pp. 26–27) -/
 
 /-- **[Bra25, §8.6]**: `ωⱼT_λ ∋ xⱼˢT_{λ−1}` for every `λ ∈ ℂ`. -/
 theorem section_8_6 {m : ℕ} (j : Fin m) (s : ℂ) : sCoordMul j (signumT m (s - 1)) ∈ omegaCoordD j
@@ -1155,7 +1214,7 @@ theorem section_8_6_omegaCoord_omegaCoord_signumU {m : ℕ} (j k : Fin m) (s : �
     ∈ omegaCoordD k (coordMulD j (distU m (s - 1))) :=
   omegaCoord_omegaCoord_signumU j k s
 
-/-! ### §8.7: the operators `ω∂_r`, `r⁻¹∂_ω` and `∂_r` (pp. 32–39) -/
+/-! ### §8.7: the operators `ω∂_r`, `r⁻¹∂_ω` and `∂_r` (pp. 27–32) -/
 
 /-- **[Bra25, §8.7]**, for `λ ∉ {−m, −m − 2, …}`: `∂_rT_λ ∋ λˢT_{λ−1}`, `∂_rˢU_λ ∋ λU_{λ−1}`,
 `(ω∂_r)ˢU_λ ∋ −λˢT_{λ−1}` [(47)]. -/
@@ -1220,7 +1279,7 @@ theorem section_8_7_lapD_recovery_distT_two_sub {m : ℕ} (hm : 0 < m) : (2 - (m
 2)(m + 2l + 2)/C(m, l + 1) a_m∂^{2l+1}δ`, `(ω∂_r)²T_{−m−2l} ∋ −(m + 2l)(m + 2l + 1)T_{−m−2l−2} +
 (−1)^{l+1}(m + 2l + 2)(2m + 4l + 1)/C(m, l + 1) a_m∂^{2l+2}δ`, `(r⁻¹∂_ω)(ω∂_r)T_{−m−2l} ∋ −(m +
 2l)(1 − m)T_{−m−2l−2} + (−1)^{l+1}(m + 2l + 2)(1 − m)/C(m, l + 1) a_m∂^{2l+2}δ`, confirming [Bra25,
-(15), p. 24]. -/
+(15), p. 21]. -/
 theorem section_8_7_lapD_recovery_distT_exceptional {m : ℕ} (hm : 0 < m) (l : ℕ) :
     (let A₀ : CliffordDist m := -((m : ℂ) + 2 * l) • distU m (-(m : ℂ) - 2 * l - 1) +
        (((-1) ^ (l + 1) * (2 * l + 2) * (m + 2 * l + 2) * sphereArea m / cmlCoeff m (l + 1) : ℝ) :
@@ -1275,7 +1334,7 @@ theorem section_8_7_lapD_recovery_distU_one_sub {m : ℕ} (hm : 0 < m) : ((m : �
 `U_{−m−2ℓ+1}` in the four lines): `(ω∂_r)²U_{−m−2l−1} ∋ −(m + 2l + 1)(m + 2l + 2)U_{−m−2l−3} + (−1)ˡ
 (2m + 4l + 3)/C(m, l + 1) a_m∂^{2l+3}δ`, `(r⁻¹∂_ω)(ω∂_r)U_{−m−2l−1} ∋ 0`, `(ω∂_r)(r⁻¹∂_ω)U_{−m−2l−1}
 ∋ (m + 2l + 2)(m − 1)U_{−m−2l−3} + (−1)^{l+1} (m − 1)/C(m, l + 1) a_m∂^{2l+3}δ`,
-`(r⁻¹∂_ω)²U_{−m−2l−1} ∋ 0`, confirming [Bra25, (16), p. 24]. -/
+`(r⁻¹∂_ω)²U_{−m−2l−1} ∋ 0`, confirming [Bra25, (16), p. 21]. -/
 theorem section_8_7_lapD_recovery_distU_exceptional {m : ℕ} (hm : 0 < m) (l : ℕ) :
     (let A₀ : CliffordDist m := ((m : ℂ) + 2 * l + 1) • distT m (-(m : ℂ) - 2 * l - 2) +
        (((-1) ^ l * (m + 2 * l + 2) * sphereArea m / cmlCoeff m (l + 1) : ℝ) : ℂ) •
@@ -1353,24 +1412,24 @@ theorem section_8_7_angular_distU_signumT_one_sub {m : ℕ} (c₂ : ComplexCliff
     angularDiracD (signumT m (1 - m)) :=
   angular_distU_signumT_one_sub c₂
 
-/-- **[Bra25, (40), p. 34]**: `(ω∂_r)U_{−m+1} ∋ (m − 1)T_{−m} + δc₁` for every constant `c₁`. -/
+/-- **[Bra25, (40), p. 29]**: `(ω∂_r)U_{−m+1} ∋ (m − 1)T_{−m} + δc₁` for every constant `c₁`. -/
 theorem equation_40 {m : ℕ} (hm : 0 < m) (c₁ : ComplexClifford m) : ((m : ℂ) - 1) • distT m
     (-(m : ℂ)) + rmulD c₁ (deltaD m) ∈ radialDiracD (distU m (1 - m)) :=
   mem_radialDiracD_distU_one_sub hm c₁
 
-/-- **[Bra25, (41), p. 34]**: `(r⁻¹∂_ω)U_{−m+1} ∋ −(m − 1)T_{−m} + δc₂` for every constant `c₂`. -/
+/-- **[Bra25, (41), p. 29]**: `(r⁻¹∂_ω)U_{−m+1} ∋ −(m − 1)T_{−m} + δc₂` for every constant `c₂`. -/
 theorem equation_41 {m : ℕ} (c₂ : ComplexClifford m) : -((m : ℂ) - 1) • distT m (-(m : ℂ)) + rmulD
     c₂ (deltaD m) ∈ angularDiracD (distU m (1 - m)) :=
   mem_angularDiracD_distU_one_sub c₂
 
-/-- **[Bra25, (42), p. 35], the entanglement condition**: the representatives (40) and (41) add up to
+/-- **[Bra25, (42), p. 29], the entanglement condition**: the representatives (40) and (41) add up to
 `∂U_{−m+1} = −a_mδ` if and only if `c₁ + c₂ = −a_m`. -/
 theorem equation_42 {m : ℕ} (c₁ c₂ : ComplexClifford m) : ((m : ℂ) - 1) • distT m (-(m : ℂ)) + rmulD
     c₁ (deltaD m) + (-((m : ℂ) - 1) • distT m (-(m : ℂ)) + rmulD c₂ (deltaD m)) = diracD
     (distU m (1 - m)) ↔ c₁ + c₂ = -((sphereArea m : ℝ) : ℂ) • (1 : ComplexClifford m) :=
   entanglement_distU_one_sub c₁ c₂
 
-/-- **[Bra25, §8.7, p. 39]**: the class `x⁻¹U_{−m+1}` may not be replaced by one fixed value `V`:
+/-- **[Bra25, §8.7, p. 32]**: the class `x⁻¹U_{−m+1}` may not be replaced by one fixed value `V`:
 with `(ω∂_r)U_{−m+1} ∋ (m − 1)V` and `(r⁻¹∂_ω)U_{−m+1} ∋ −(m − 1)V` the sum would be
 `0 ≠ ∂U_{−m+1} = −a_mδ`. -/
 theorem section_8_7_p39 {m : ℕ} (hm : 0 < m) {V : CliffordDist m} (hV : V ∈ divX (distU m (1 - m)))
@@ -1378,7 +1437,7 @@ theorem section_8_7_p39 {m : ℕ} (hm : 0 < m) {V : CliffordDist m} (hV : V ∈ 
     (distU m (1 - m)) ∧ ((m : ℂ) - 1) • V + -((m : ℂ) - 1) • V ≠ diracD (distU m (1 - m)) :=
   fixed_divX_distU_one_sub_ne hm hV
 
-/-! ### §8.8: the operators `D` and `Z` (pp. 39–45) -/
+/-! ### §8.8: the operators `D` and `Z` (pp. 32–38) -/
 
 /-- **[Bra25, §8.8]**, `λ = −m + 1` before the choice of constants: for all `c₁`, `c₂`, `c*`,
 `(ω∂_r)U_{−m+1} ∋ (m − 1)T_{−m} + δc₁`, `(r⁻¹∂_ω)U_{−m+1} ∋ −(m − 1)T_{−m} + δc₂`,
@@ -1396,23 +1455,23 @@ theorem section_8_8 {m : ℕ} (hm : 0 < m) (c₁ c₂ c : ComplexClifford m) : (
     (-(m : ℂ)) - omegaD (rmulD c (deltaD m)) ∈ sDiracClass (signumT m (1 - m)) :=
   dirac_distU_signumT_one_sub hm c₁ c₂ c
 
-/-- **[Bra25, §8.7, (43), p. 39]**: `(ω∂_r)T_λ ∋ λU_{λ−1}` for `λ ∉ {−m, −m − 2, …}`. -/
+/-- **[Bra25, §8.7, (43), p. 33]**: `(ω∂_r)T_λ ∋ λU_{λ−1}` for `λ ∉ {−m, −m − 2, …}`. -/
 theorem equation_43 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l) : s • distU m (s - 1) ∈
     radialDiracD (distT m s) :=
   smul_distU_mem_radialDiracD_distT hs
 
-/-- **[Bra25, (43)–(46), p. 39]**, `λ ∉ {−m, −m − 2, …}`: `(ω∂_r)T_λ ∋ λU_{λ−1}`, `(r⁻¹∂_ω)T_λ ∋ 0`,
+/-- **[Bra25, (43)–(46), p. 33]**, `λ ∉ {−m, −m − 2, …}`: `(ω∂_r)T_λ ∋ λU_{λ−1}`, `(r⁻¹∂_ω)T_λ ∋ 0`,
 `∂T_λ = λU_{λ−1}`, `DT_λ ∋ (λ + m − 1)U_{λ−1}`. -/
 theorem equations_43_46 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l) : s • distU m (s - 1) ∈
     radialDiracD (distT m s) ∧ (0 : CliffordDist m) ∈ angularDiracD (distT m s) ∧ diracD (distT m s)
     = s • distU m (s - 1) ∧ (s + m - 1) • distU m (s - 1) ∈ signumDiracD (distT m s) :=
   dirac_distT hs
 
-/-- **[Bra25, §8.7, (44), (52), (60), pp. 39–40]**: `(r⁻¹∂_ω)T_λ ∋ 0` for every `λ ∈ ℂ`. -/
+/-- **[Bra25, §8.7, (44), (52), (60), p. 33]**: `(r⁻¹∂_ω)T_λ ∋ 0` for every `λ ∈ ℂ`. -/
 theorem equation_44_52_60 {m : ℕ} (s : ℂ) : (0 : CliffordDist m) ∈ angularDiracD (distT m s) :=
   zero_mem_angularDiracD_distT s
 
-/-- **[Bra25, (47)–(50), p. 40]**, `λ ∉ {−m, −m − 2, …}`: `(ω∂_r)ˢU_λ ∋ −λˢT_{λ−1}`,
+/-- **[Bra25, (47)–(50), p. 33]**, `λ ∉ {−m, −m − 2, …}`: `(ω∂_r)ˢU_λ ∋ −λˢT_{λ−1}`,
 `(r⁻¹∂_ω)ˢU_λ ∋ −(m − 1)ˢT_{λ−1}`, `DˢU_λ = −λˢT_{λ−1}`, `∂ˢU_λ ∋ −(λ + m − 1)ˢT_{λ−1}`. -/
 theorem equations_47_50 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l) : -s • signumT m
     (s - 1) ∈ signumPartnerSet radialDiracD (signumU m s) ∧ -((m : ℂ) - 1) • signumT m (s - 1) ∈
@@ -1420,12 +1479,12 @@ theorem equations_47_50 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) 
     (s - 1) ∧ -(s + m - 1) • signumT m (s - 1) ∈ sDiracClass (signumU m s) :=
   dirac_signumU hs
 
-/-- **[Bra25, §8.7, (51), p. 40]**: `(ω∂_r)T_{−m} ∋ −mU_{−m−1} − (1/m)a_m∂δ`. -/
+/-- **[Bra25, §8.7, (51), p. 33]**: `(ω∂_r)T_{−m} ∋ −mU_{−m−1} − (1/m)a_m∂δ`. -/
 theorem equation_51 {m : ℕ} (hm : 0 < m) : -(m : ℂ) • distU m (-(m : ℂ) - 1) -
     ((sphereArea m / m : ℝ) : ℂ) • diracDeltaPow m 1 ∈ radialDiracD (distT m (-(m : ℂ))) :=
   mem_radialDiracD_distT_neg hm
 
-/-- **[Bra25, (51)–(54), p. 40]**, `λ = −m`: `(ω∂_r)T_{−m} ∋ −mU_{−m−1} − (1/m)a_m∂δ`,
+/-- **[Bra25, (51)–(54), p. 33]**, `λ = −m`: `(ω∂_r)T_{−m} ∋ −mU_{−m−1} − (1/m)a_m∂δ`,
 `(r⁻¹∂_ω)T_{−m} ∋ 0`, `∂T_{−m} = −mU_{−m−1} − (1/m)a_m∂δ`, `DT_{−m} ∋ −U_{−m−1} − (1/m)a_m∂δ`. -/
 theorem equations_51_54 {m : ℕ} (hm : 0 < m) : -(m : ℂ) • distU m (-(m : ℂ) - 1) -
     ((sphereArea m / m : ℝ) : ℂ) • diracDeltaPow m 1 ∈ radialDiracD (distT m (-(m : ℂ))) ∧
@@ -1435,7 +1494,7 @@ theorem equations_51_54 {m : ℕ} (hm : 0 < m) : -(m : ℂ) • distU m (-(m : �
     (distT m (-(m : ℂ))) :=
   dirac_distT_neg hm
 
-/-- **[Bra25, (55)–(58), p. 40]**, `λ = −m`: `(ω∂_r)ˢU_{−m} ∋ mˢT_{−m−1} + (1/m)a_m∂_rδ`,
+/-- **[Bra25, (55)–(58), p. 33]**, `λ = −m`: `(ω∂_r)ˢU_{−m} ∋ mˢT_{−m−1} + (1/m)a_m∂_rδ`,
 `(r⁻¹∂_ω)ˢU_{−m} ∋ −(m − 1)ˢT_{−m−1}`, `DˢU_{−m} = mˢT_{−m−1} + (1/m)a_m∂_rδ`,
 `∂ˢU_{−m} ∋ ˢT_{−m−1} + (1/m)a_m∂_rδ`. -/
 theorem equations_55_58 {m : ℕ} (hm : 0 < m) : (m : ℂ) • signumT m (-(m : ℂ) - 1) +
@@ -1446,14 +1505,14 @@ theorem equations_55_58 {m : ℕ} (hm : 0 < m) : (m : ℂ) • signumT m (-(m : 
     + ((sphereArea m / m : ℝ) : ℂ) • radialDerivDelta m ∈ sDiracClass (signumU m (-(m : ℂ))) :=
   dirac_signumU_neg hm
 
-/-- **[Bra25, §8.7, (59), p. 40]**: `(ω∂_r)T_{−m−2l} ∋ −(m + 2l)U_{−m−2l−1} + (−1)^{l+1} a_m/C(m, l)
+/-- **[Bra25, §8.7, (59), p. 33]**: `(ω∂_r)T_{−m−2l} ∋ −(m + 2l)U_{−m−2l−1} + (−1)^{l+1} a_m/C(m, l)
 ∂^{2l+1}δ`. -/
 theorem equation_59 {m : ℕ} (hm : 0 < m) (l : ℕ) : -((m : ℂ) + 2 * l) • distU m
     (-(m : ℂ) - 2 * l - 1) + (((-1) ^ (l + 1) * sphereArea m / cmlCoeff m l : ℝ) : ℂ) •
     diracDeltaPow m (2 * l + 1) ∈ radialDiracD (distT m (-(m : ℂ) - 2 * l)) :=
   mem_radialDiracD_distT_exceptional hm l
 
-/-- **[Bra25, (59)–(62), p. 40]**, `λ = −m − 2l`: `(ω∂_r)T_{−m−2l} ∋ −(m + 2l)U_{−m−2l−1} + (−1)^{l+1}
+/-- **[Bra25, (59)–(62), p. 33]**, `λ = −m − 2l`: `(ω∂_r)T_{−m−2l} ∋ −(m + 2l)U_{−m−2l−1} + (−1)^{l+1}
 a_m/C(m, l) ∂^{2l+1}δ`, `(r⁻¹∂_ω)T_{−m−2l} ∋ 0`, `∂T_{−m−2l}` by (9), and `DT_{−m−2l} ∋ −(2l +
 1)U_{−m−2l−1} + (−1)^{l+1} a_m/C(m, l) ∂^{2l+1}δ`. -/
 theorem equations_59_62 {m : ℕ} (hm : 0 < m) (l : ℕ) : -((m : ℂ) + 2 * l) • distU m
@@ -1467,7 +1526,7 @@ theorem equations_59_62 {m : ℕ} (hm : 0 < m) (l : ℕ) : -((m : ℂ) + 2 * l) 
     signumDiracD (distT m (-(m : ℂ) - 2 * l)) :=
   dirac_distT_exceptional hm l
 
-/-- **[Bra25, (63)–(66), p. 41]**, `λ = −m − 2l`: `(ω∂_r)ˢU_{−m−2l} ∋ (m + 2l)ˢT_{−m−2l−1} + (−1)^{l+1}
+/-- **[Bra25, (63)–(66), p. 34]**, `λ = −m − 2l`: `(ω∂_r)ˢU_{−m−2l} ∋ (m + 2l)ˢT_{−m−2l−1} + (−1)^{l+1}
 a_m/C(m, l) ω∂^{2l+1}δ`, `(r⁻¹∂_ω)ˢU_{−m−2l} ∋ −(m − 1)ˢT_{−m−2l−1}`, `DˢU_{−m−2l}` by §8.2, and
 `∂ˢU_{−m−2l} ∋ (2l + 1)ˢT_{−m−2l−1} + (−1)^{l+1} a_m/C(m, l) ω∂^{2l+1}δ`. -/
 theorem equations_63_66 {m : ℕ} (hm : 0 < m) (l : ℕ) : ((m : ℂ) + 2 * l) • signumT m
@@ -1481,12 +1540,12 @@ theorem equations_63_66 {m : ℕ} (hm : 0 < m) (l : ℕ) : ((m : ℂ) + 2 * l) �
     ∈ sDiracClass (signumU m (-(m : ℂ) - 2 * l)) :=
   dirac_signumU_exceptional hm l
 
-/-- **[Bra25, §8.7, (67), p. 41]**: `(ω∂_r)U_λ ∋ −λT_{λ−1}` for `λ ∉ {−m + 1, −m − 1, …}`. -/
+/-- **[Bra25, §8.7, (67), p. 34]**: `(ω∂_r)U_λ ∋ −λT_{λ−1}` for `λ ∉ {−m + 1, −m − 1, …}`. -/
 theorem equation_67 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l + 1) : -s • distT m (s - 1)
     ∈ radialDiracD (distU m s) :=
   neg_smul_distT_mem_radialDiracD_distU hs
 
-/-- **[Bra25, (67)–(70), p. 41]**, `λ ∉ {−m + 1, −m − 1, …}`: `(ω∂_r)U_λ ∋ −λT_{λ−1}`,
+/-- **[Bra25, (67)–(70), p. 34]**, `λ ∉ {−m + 1, −m − 1, …}`: `(ω∂_r)U_λ ∋ −λT_{λ−1}`,
 `(r⁻¹∂_ω)U_λ ∋ −(m − 1)T_{λ−1}`, `∂U_λ = −(λ + m − 1)T_{λ−1}`, `DU_λ ∋ −λT_{λ−1}`. -/
 theorem equations_67_70 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l + 1) : -s • distT m
     (s - 1) ∈ radialDiracD (distU m s) ∧ -((m : ℂ) - 1) • distT m (s - 1) ∈ angularDiracD
@@ -1494,12 +1553,12 @@ theorem equations_67_70 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) 
     signumDiracD (distU m s) :=
   dirac_distU hs
 
-/-- **[Bra25, §8.7, (68), (76), (84), pp. 41–43]**: `(r⁻¹∂_ω)U_λ ∋ −(m − 1)T_{λ−1}` for every `λ ∈ ℂ`. -/
+/-- **[Bra25, §8.7, (68), (76), (84), pp. 34–35]**: `(r⁻¹∂_ω)U_λ ∋ −(m − 1)T_{λ−1}` for every `λ ∈ ℂ`. -/
 theorem equation_68_76_84 {m : ℕ} (s : ℂ) : -((m : ℂ) - 1) • distT m (s - 1) ∈ angularDiracD
     (distU m s) :=
   neg_smul_distT_mem_angularDiracD_distU s
 
-/-- **[Bra25, (71)–(74), p. 41]**, `λ ∉ {−m + 1, −m − 1, …}`: `(ω∂_r)ˢT_λ ∋ λˢU_{λ−1}`,
+/-- **[Bra25, (71)–(74), p. 34]**, `λ ∉ {−m + 1, −m − 1, …}`: `(ω∂_r)ˢT_λ ∋ λˢU_{λ−1}`,
 `(r⁻¹∂_ω)ˢT_λ ∋ 0`, `DˢT_λ = (λ + m − 1)ˢU_{λ−1}`, `∂ˢT_λ ∋ λˢU_{λ−1}`. -/
 theorem equations_71_74 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l + 1) : s • signumU m
     (s - 1) ∈ signumPartnerSet radialDiracD (signumT m s) ∧ (0 : CliffordSignum m) ∈
@@ -1507,7 +1566,7 @@ theorem equations_71_74 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) 
     signumU m (s - 1) ∧ s • signumU m (s - 1) ∈ sDiracClass (signumT m s) :=
   dirac_signumT hs
 
-/-- **[Bra25, §8.7, (75), p. 41] at `ℓ = l + 1`**: `(ω∂_r)U_{−m−2l−1} ∋ (m + 2l + 1)T_{−m−2l−2} + (−1)ˡ (m
+/-- **[Bra25, §8.7, (75), p. 34] at `ℓ = l + 1`**: `(ω∂_r)U_{−m−2l−1} ∋ (m + 2l + 1)T_{−m−2l−2} + (−1)ˡ (m
 + 2l + 2)a_m/C(m, l + 1) ∂^{2l+2}δ`. -/
 theorem equation_75 {m : ℕ} (hm : 0 < m) (l : ℕ) : ((m : ℂ) + 2 * l + 1) • distT m
     (-(m : ℂ) - 2 * l - 2) +
@@ -1515,7 +1574,7 @@ theorem equation_75 {m : ℕ} (hm : 0 < m) (l : ℕ) : ((m : ℂ) + 2 * l + 1) �
     (2 * l + 2) ∈ radialDiracD (distU m (-(m : ℂ) - 2 * l - 1)) :=
   mem_radialDiracD_distU_exceptional hm l
 
-/-- **[Bra25, (75)–(78), p. 41] at `ℓ = l + 1`**: `(ω∂_r)U_{−m−2l−1} ∋ (m + 2l + 1)T_{−m−2l−2} + (−1)ˡ(m +
+/-- **[Bra25, (75)–(78), p. 34] at `ℓ = l + 1`**: `(ω∂_r)U_{−m−2l−1} ∋ (m + 2l + 1)T_{−m−2l−2} + (−1)ˡ(m +
 2l + 2)/C(m, l + 1) a_m∂^{2l+2}δ`, `(r⁻¹∂_ω)U_{−m−2l−1} ∋ −(m − 1)T_{−m−2l−2}`, `∂U_{−m−2l−1}` by
 (10), and `DU_{−m−2l−1}` contains the same value as `(ω∂_r)U_{−m−2l−1}`. -/
 theorem equations_75_78 {m : ℕ} (hm : 0 < m) (l : ℕ) : ((m : ℂ) + 2 * l + 1) • distT m
@@ -1530,7 +1589,7 @@ theorem equations_75_78 {m : ℕ} (hm : 0 < m) (l : ℕ) : ((m : ℂ) + 2 * l + 
     (2 * l + 2) ∈ signumDiracD (distU m (-(m : ℂ) - 2 * l - 1)) :=
   dirac_distU_exceptional hm l
 
-/-- **[Bra25, (79)–(82), p. 42] at `ℓ = l + 1`**: `(ω∂_r)ˢT_{−m−2l−1} ∋ −(m + 2l + 1)ˢU_{−m−2l−2} +
+/-- **[Bra25, (79)–(82), p. 34] at `ℓ = l + 1`**: `(ω∂_r)ˢT_{−m−2l−1} ∋ −(m + 2l + 1)ˢU_{−m−2l−2} +
 (−1)^{l+1}(m + 2l + 2)/C(m, l + 1) a_mω∂^{2l+2}δ`, `(r⁻¹∂_ω)ˢT_{−m−2l−1} ∋ 0`, `DˢT_{−m−2l−1}` by
 §8.2, and `∂ˢT_{−m−2l−1}` contains the same value as `(ω∂_r)ˢT_{−m−2l−1}`. -/
 theorem equations_79_82 {m : ℕ} (hm : 0 < m) (l : ℕ) : -((m : ℂ) + 2 * l + 1) • signumU m
@@ -1546,7 +1605,7 @@ theorem equations_79_82 {m : ℕ} (hm : 0 < m) (l : ℕ) : -((m : ℂ) + 2 * l +
     (diracDeltaPow m (2 * l + 2)) ∈ sDiracClass (signumT m (-(m : ℂ) - 2 * l - 1)) :=
   dirac_signumT_exceptional hm l
 
-/-- **[Bra25, Definition 12, (83)–(86), p. 43]**: the chosen values are representatives,
+/-- **[Bra25, Definition 12, (83)–(86), p. 35]**: the chosen values are representatives,
 `(ω∂_r)U_{−m+1} ∋ (m − 1)T_{−m} − a_mδ`, `(r⁻¹∂_ω)U_{−m+1} ∋ −(m − 1)T_{−m}`, `∂U_{−m+1} = −a_mδ`,
 `DU_{−m+1} ∋ (m − 1)T_{−m} − a_mδ`, and they satisfy the entanglement condition (42):
 `(ω∂_r)U_{−m+1} + (r⁻¹∂_ω)U_{−m+1} = ∂U_{−m+1}`. -/
@@ -1556,7 +1615,7 @@ theorem equations_83_86 {m : ℕ} (hm : 0 < m) : radialDiracUOneSub m ∈ radial
     radialDiracUOneSub m + angularDiracUOneSub m = diracD (distU m (1 - m)) :=
   mem_diracClasses_distU_one_sub hm
 
-/-- **[Bra25, Definition 12, (87)–(90), p. 43]**: `(ω∂_r)ˢT_{−m+1} ∋ −(m − 1)ˢU_{−m} + a_mωδ`,
+/-- **[Bra25, Definition 12, (87)–(90), p. 35]**: `(ω∂_r)ˢT_{−m+1} ∋ −(m − 1)ˢU_{−m} + a_mωδ`,
 `(r⁻¹∂_ω)ˢT_{−m+1} ∋ 0`, `DˢT_{−m+1} = a_mωδ`, `∂ˢT_{−m+1} ∋ −(m − 1)ˢU_{−m} + a_mωδ`; the chosen
 value is the signum-associate of (83). -/
 theorem equations_87_90 {m : ℕ} (hm : 0 < m) : sRadialDiracTOneSub m ∈ signumPartnerSet radialDiracD
@@ -1566,26 +1625,26 @@ theorem equations_87_90 {m : ℕ} (hm : 0 < m) : sRadialDiracTOneSub m ∈ signu
     (-radialDiracUOneSub m) :=
   mem_diracClasses_signumT_one_sub hm
 
-/-- **[Bra25, Definition 12, p. 43]**: the chosen `(ω∂_r)U_{−m+1} = DU_{−m+1} = (m − 1)T_{−m} − a_mδ`
+/-- **[Bra25, Definition 12, p. 35]**: the chosen `(ω∂_r)U_{−m+1} = DU_{−m+1} = (m − 1)T_{−m} − a_mδ`
 (83), (86). -/
 theorem definition_12 (m : ℕ) :
     radialDiracUOneSub m =
       ((m : ℂ) - 1) • distT m (-(m : ℂ)) - ((sphereArea m : ℝ) : ℂ) • deltaD m :=
   rfl
 
-/-- **[Bra25, Definition 12, p. 43]**: the chosen `(r⁻¹∂_ω)U_{−m+1} = −(m − 1)T_{−m}` (84). -/
+/-- **[Bra25, Definition 12, p. 35]**: the chosen `(r⁻¹∂_ω)U_{−m+1} = −(m − 1)T_{−m}` (84). -/
 theorem definition_12_angular (m : ℕ) :
     angularDiracUOneSub m = -((m : ℂ) - 1) • distT m (-(m : ℂ)) :=
   rfl
 
-/-- **[Bra25, Definition 12, p. 43]**: the chosen `(ω∂_r)ˢT_{−m+1} = ∂ˢT_{−m+1} = −(m − 1)ˢU_{−m} + a_mωδ`
+/-- **[Bra25, Definition 12, p. 35]**: the chosen `(ω∂_r)ˢT_{−m+1} = ∂ˢT_{−m+1} = −(m − 1)ˢU_{−m} + a_mωδ`
 (87), (90). -/
 theorem definition_12_signum (m : ℕ) :
     sRadialDiracTOneSub m =
       -((m : ℂ) - 1) • signumU m (-(m : ℂ)) + ((sphereArea m : ℝ) : ℂ) • omegaD (deltaD m) :=
   rfl
 
-/-- **[Bra25, (91), p. 43]**, `λ ∉ {−m + 2, −m, …}`: `ZT_λ = −D(DT_λ) ∋ (λ − 1)(λ + m − 1)T_{λ−2}`,
+/-- **[Bra25, (91), p. 36]**, `λ ∉ {−m + 2, −m, …}`: `ZT_λ = −D(DT_λ) ∋ (λ − 1)(λ + m − 1)T_{λ−2}`,
 through `DT_λ ∋ (λ + m − 1)U_{λ−1}` and `D((λ + m − 1)U_{λ−1}) ∋ −(λ − 1)(λ + m − 1)T_{λ−2}`. -/
 theorem equation_91 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l + 2) : (s + m - 1) • distU m
     (s - 1) ∈ signumDiracD (distT m s) ∧ -((s - 1) * (s + m - 1)) • distT m (s - 2) ∈ signumDiracD
@@ -1593,24 +1652,24 @@ theorem equation_91 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 
     (distT m s) :=
   signumLapD_distT hs
 
-/-- **[Bra25, (92), p. 43]**, `λ ∉ {−m + 2, −m, …}`: `ΔˢU_λ ∋ (λ − 1)(λ + m − 1)ˢU_{λ−2}`. -/
+/-- **[Bra25, (92), p. 36]**, `λ ∉ {−m + 2, −m, …}`: `ΔˢU_λ ∋ (λ − 1)(λ + m − 1)ˢU_{λ−2}`. -/
 theorem equation_92 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l + 2) :
     ((s - 1) * (s + m - 1)) • signumU m (s - 2) ∈ sLapClass (signumU m s) :=
   sLapClass_signumU hs
 
-/-- **[Bra25, (93), p. 44]**: `ZT_{−m+2} ∋ −(m − 1)T_{−m} + a_mδ`, through `DT_{−m+2} ∋ U_{−m+1}` and
+/-- **[Bra25, (93), p. 36]**: `ZT_{−m+2} ∋ −(m − 1)T_{−m} + a_mδ`, through `DT_{−m+2} ∋ U_{−m+1}` and
 `DU_{−m+1} ∋ (m − 1)T_{−m} − a_mδ` (Definition 12). -/
 theorem equation_93 {m : ℕ} (hm : 0 < m) : distU m (1 - m) ∈ signumDiracD (distT m (2 - m)) ∧
     radialDiracUOneSub m ∈ signumDiracD (distU m (1 - m)) ∧ -((m : ℂ) - 1) • distT m (-(m : ℂ)) +
     ((sphereArea m : ℝ) : ℂ) • deltaD m ∈ signumLapD (distT m (2 - m)) :=
   signumLapD_distT_two_sub hm
 
-/-- **[Bra25, (94), p. 44]**: `ΔˢU_{−m+2} ∋ −(m − 1)ˢU_{−m} + a_mωδ`. -/
+/-- **[Bra25, (94), p. 36]**: `ΔˢU_{−m+2} ∋ −(m − 1)ˢU_{−m} + a_mωδ`. -/
 theorem equation_94 {m : ℕ} (hm : 0 < m) : -((m : ℂ) - 1) • signumU m (-(m : ℂ)) +
     ((sphereArea m : ℝ) : ℂ) • omegaD (deltaD m) ∈ sLapClass (signumU m (2 - m)) :=
   sLapClass_signumU_two_sub hm
 
-/-- **[Bra25, (95), p. 44]**: `ZT_{−m} ∋ (m + 1)T_{−m−2} + (m + 2)/(2m) a_m∂²δ`, through
+/-- **[Bra25, (95), p. 36]**: `ZT_{−m} ∋ (m + 1)T_{−m−2} + (m + 2)/(2m) a_m∂²δ`, through
 `DT_{−m} ∋ −U_{−m−1} − (1/m)a_m∂δ` (54). -/
 theorem equation_95 {m : ℕ} (hm : 0 < m) : -distU m (-(m : ℂ) - 1) - ((sphereArea m / m : ℝ) : ℂ) •
     diracDeltaPow m 1 ∈ signumDiracD (distT m (-(m : ℂ))) ∧
@@ -1621,13 +1680,13 @@ theorem equation_95 {m : ℕ} (hm : 0 < m) : -distU m (-(m : ℂ) - 1) - ((spher
     signumLapD (distT m (-(m : ℂ))) :=
   signumLapD_distT_neg hm
 
-/-- **[Bra25, (96), p. 44]**: `ΔˢU_{−m} ∋ (m + 1)ˢU_{−m−2} + (m + 2)/(2m) a_mω∂²δ`. -/
+/-- **[Bra25, (96), p. 36]**: `ΔˢU_{−m} ∋ (m + 1)ˢU_{−m−2} + (m + 2)/(2m) a_mω∂²δ`. -/
 theorem equation_96 {m : ℕ} (hm : 0 < m) : ((m : ℂ) + 1) • signumU m (-(m : ℂ) - 2) +
     (((m + 2) / (2 * m) * sphereArea m : ℝ) : ℂ) • omegaD (diracDeltaPow m 2) ∈ sLapClass
     (signumU m (-(m : ℂ))) :=
   sLapClass_signumU_neg hm
 
-/-- **[Bra25, (97), p. 44]**: `ZT_{−m−2l} ∋ (m + 2l + 1)(2l + 1)T_{−m−2l−2} + (−1)ˡ(m + 4l + 2)(m + 2l +
+/-- **[Bra25, (97), p. 37]**: `ZT_{−m−2l} ∋ (m + 2l + 1)(2l + 1)T_{−m−2l−2} + (−1)ˡ(m + 4l + 2)(m + 2l +
 2)/C(m, l + 1) a_m∂^{2l+2}δ`, through (62). -/
 theorem equation_97 {m : ℕ} (hm : 0 < m) (l : ℕ) :
     (let S : CliffordDist m := -(2 * (l : ℂ) + 1) • distU m (-(m : ℂ) - 2 * l - 1) +
@@ -1640,7 +1699,7 @@ theorem equation_97 {m : ℕ} (hm : 0 < m) (l : ℕ) :
        R ∈ signumLapD (distT m (-(m : ℂ) - 2 * l))) :=
   signumLapD_distT_exceptional hm l
 
-/-- **[Bra25, (98), p. 44]**: `ΔˢU_{−m−2l} ∋ (m + 2l + 1)(2l + 1)ˢU_{−m−2l−2} + (−1)ˡ(m + 4l + 2)(m + 2l +
+/-- **[Bra25, (98), p. 37]**: `ΔˢU_{−m−2l} ∋ (m + 2l + 1)(2l + 1)ˢU_{−m−2l−2} + (−1)ˡ(m + 4l + 2)(m + 2l +
 2)/C(m, l + 1) a_mω∂^{2l+2}δ`. -/
 theorem equation_98 {m : ℕ} (hm : 0 < m) (l : ℕ) : (((m : ℂ) + 2 * l + 1) * (2 * l + 1)) • signumU m
     (-(m : ℂ) - 2 * l - 2) +
@@ -1648,19 +1707,19 @@ theorem equation_98 {m : ℕ} (hm : 0 < m) (l : ℕ) : (((m : ℂ) + 2 * l + 1) 
     omegaD (diracDeltaPow m (2 * l + 2)) ∈ sLapClass (signumU m (-(m : ℂ) - 2 * l)) :=
   sLapClass_signumU_exceptional hm l
 
-/-- **[Bra25, (99), p. 45]**, `λ ∉ {−m + 1, −m − 1, …}`: `ZU_λ ∋ λ(λ + m − 2)U_{λ−2}`, through
+/-- **[Bra25, (99), p. 37]**, `λ ∉ {−m + 1, −m − 1, …}`: `ZU_λ ∋ λ(λ + m − 2)U_{λ−2}`, through
 `DU_λ ∋ −λT_{λ−1}` (70). -/
 theorem equation_99 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l + 1) : -s • distT m (s - 1)
     ∈ signumDiracD (distU m s) ∧ -(s * (s + m - 2)) • distU m (s - 2) ∈ signumDiracD
     (-s • distT m (s - 1)) ∧ (s * (s + m - 2)) • distU m (s - 2) ∈ signumLapD (distU m s) :=
   signumLapD_distU hs
 
-/-- **[Bra25, (100), p. 45]**, `λ ∉ {−m + 1, −m − 1, …}`: `ΔˢT_λ ∋ λ(λ + m − 2)ˢT_{λ−2}`. -/
+/-- **[Bra25, (100), p. 37]**, `λ ∉ {−m + 1, −m − 1, …}`: `ΔˢT_λ ∋ λ(λ + m − 2)ˢT_{λ−2}`. -/
 theorem equation_100 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l + 1) : (s * (s + m - 2)) •
     signumT m (s - 2) ∈ sLapClass (signumT m s) :=
   sLapClass_signumT hs
 
-/-- **[Bra25, (101), p. 45]**: `ZU_{−m+1} ∋ (m − 1)U_{−m−1} + a_m∂δ`, through
+/-- **[Bra25, (101), p. 37]**: `ZU_{−m+1} ∋ (m − 1)U_{−m−1} + a_m∂δ`, through
 `DU_{−m+1} ∋ (m − 1)T_{−m} − a_mδ` (Definition 12, (86)). -/
 theorem equation_101 {m : ℕ} (hm : 0 < m) : radialDiracUOneSub m ∈ signumDiracD (distU m (1 - m)) ∧
     -(((m : ℂ) - 1) • distU m (-(m : ℂ) - 1) + ((sphereArea m : ℝ) : ℂ) • diracDeltaPow m 1) ∈
@@ -1668,12 +1727,12 @@ theorem equation_101 {m : ℕ} (hm : 0 < m) : radialDiracUOneSub m ∈ signumDir
     ((sphereArea m : ℝ) : ℂ) • diracDeltaPow m 1 ∈ signumLapD (distU m (1 - m)) :=
   signumLapD_distU_one_sub hm
 
-/-- **[Bra25, (102), p. 45]**: `ΔˢT_{−m+1} ∋ (m − 1)ˢT_{−m−1} − a_mω∂δ`. -/
+/-- **[Bra25, (102), p. 37]**: `ΔˢT_{−m+1} ∋ (m − 1)ˢT_{−m−1} − a_mω∂δ`. -/
 theorem equation_102 {m : ℕ} (hm : 0 < m) : ((m : ℂ) - 1) • signumT m (-(m : ℂ) - 1) -
     ((sphereArea m : ℝ) : ℂ) • omegaD (diracDeltaPow m 1) ∈ sLapClass (signumT m (1 - m)) :=
   sLapClass_signumT_one_sub hm
 
-/-- **[Bra25, (103), p. 45] at `ℓ = l + 1`**: `ZU_{−m−2l−1} ∋ (m + 2l + 1)(2l + 3)U_{−m−2l−3} +
+/-- **[Bra25, (103), p. 38] at `ℓ = l + 1`**: `ZU_{−m−2l−1} ∋ (m + 2l + 1)(2l + 3)U_{−m−2l−3} +
 (−1)^{l+1}(m + 4l + 4)/C(m, l + 1) a_m∂^{2l+3}δ`, through (78). At `ℓ = 0` the source's formula is
 (101). -/
 theorem equation_103 {m : ℕ} (hm : 0 < m) (l : ℕ) :
@@ -1688,7 +1747,7 @@ theorem equation_103 {m : ℕ} (hm : 0 < m) (l : ℕ) :
        R ∈ signumLapD (distU m (-(m : ℂ) - 2 * l - 1))) :=
   signumLapD_distU_exceptional hm l
 
-/-- **[Bra25, (104), p. 45] at `ℓ = l + 1`**: `ΔˢT_{−m−2l−1} ∋ (m + 2l + 1)(2l + 3)ˢT_{−m−2l−3} + (−1)ˡ(m
+/-- **[Bra25, (104), p. 38] at `ℓ = l + 1`**: `ΔˢT_{−m−2l−1} ∋ (m + 2l + 1)(2l + 3)ˢT_{−m−2l−3} + (−1)ˡ(m
 + 4l + 4)/C(m, l + 1) a_mω∂^{2l+3}δ`. -/
 theorem equation_104 {m : ℕ} (hm : 0 < m) (l : ℕ) : (((m : ℂ) + 2 * l + 1) * (2 * l + 3)) • signumT
     m (-(m : ℂ) - 2 * l - 3) +
@@ -1696,7 +1755,7 @@ theorem equation_104 {m : ℕ} (hm : 0 < m) (l : ℕ) : (((m : ℂ) + 2 * l + 1)
     (diracDeltaPow m (2 * l + 3)) ∈ sLapClass (signumT m (-(m : ℂ) - 2 * l - 1)) :=
   sLapClass_signumT_exceptional hm l
 
-/-! ### §8.9: the operators `∂_r²`, `r⁻¹∂_r`, `r⁻²Δ*` and `r⁻²Z*` (pp. 45–51) -/
+/-! ### §8.9: the operators `∂_r²`, `r⁻¹∂_r`, `r⁻²Δ*` and `r⁻²Z*` (pp. 38–42) -/
 
 /-- **[Bra25, §8.9]**, `λ ∉ {−m + 2, −m, …}`: `∂_r²T_λ ∋ λ(λ − 1)T_{λ−2}`, `r⁻¹∂_rT_λ ∋ λT_{λ−2}`,
 `r⁻²Δ*T_λ ∋ 0`, `r⁻²Z*T_λ ∋ −(m − 1)T_{λ−2}`, and `∂_r² + (m − 1)r⁻¹∂_r + r⁻²Δ*` gives `ΔT_λ`,
@@ -1823,7 +1882,7 @@ theorem section_8_9_lapParts_distU_one_sub {m : ℕ} (hm : 0 < m) : (((m : ℂ))
 /-- **[Bra25, §8.9]**, `λ = −m + 2` on `ˢU` (the source prints `r⁻²Z*U_{−m+2}` for
 `r⁻²Z*ˢU_{−m+2}`): `∂_r²ˢU_{−m+2} ∋ (m − 1)(m − 2)ˢU_{−m} − (m − 2)a_mωδ`,
 `r⁻¹∂_rˢU_{−m+2} ∋ −(m − 2)ˢU_{−m}`, `r⁻²Z*ˢU_{−m+2} ∋ 0`,
-`r⁻²Δ*ˢU_{−m+2} ∋ −(m − 1)ˢU_{−m} + (m − 1)a_mωδ`, confirming `ZˢU_{−m+2} = −(m − 2)a_mωδ` [(27)]
+`r⁻²Δ*ˢU_{−m+2} ∋ −(m − 1)ˢU_{−m} + (m − 1)a_mωδ`, confirming `ZˢU_{−m+2} = −(m − 2)a_mωδ` [(26)]
 and `ΔˢU_{−m+2} ∋ −(m − 1)ˢU_{−m} + a_mωδ` [(94)]. -/
 theorem section_8_9_lapParts_signumU_two_sub {m : ℕ} (hm : 0 < m) : (((m : ℂ) - 1) * ((m : ℂ) - 2))
     • signumU m (-(m : ℂ)) - (((m : ℂ) - 2) * ((sphereArea m : ℝ) : ℂ)) • omegaD (deltaD m) ∈
@@ -1843,7 +1902,7 @@ theorem section_8_9_lapParts_signumU_two_sub {m : ℕ} (hm : 0 < m) : (((m : ℂ
 /-- **[Bra25, §8.9]**, `λ = −m + 1` on `ˢT`:
 `∂_r²ˢT_{−m+1} ∋ m(m − 1)ˢT_{−m−1} − (2m − 1)/m a_mω∂δ`,
 `r⁻¹∂_rˢT_{−m+1} ∋ −(m − 1)ˢT_{−m−1} + (1/m)a_mω∂δ`, `r⁻²Z*ˢT_{−m+1} ∋ −(m − 1)ˢT_{−m−1}`,
-`r⁻²Δ*ˢT_{−m+1} ∋ 0`, confirming `ZˢT_{−m+1} = −a_mω∂δ` [(26)] and
+`r⁻²Δ*ˢT_{−m+1} ∋ 0`, confirming `ZˢT_{−m+1} = −a_mω∂δ` [(25)] and
 `ΔˢT_{−m+1} ∋ (m − 1)ˢT_{−m−1} − a_mω∂δ` [(102)]. -/
 theorem section_8_9_lapParts_signumT_one_sub {m : ℕ} (hm : 0 < m) : (((m : ℂ)) * ((m : ℂ) - 1)) •
     signumT m (-(m : ℂ) - 1) - (((2 * m - 1) / m * sphereArea m : ℝ) : ℂ) • omegaD
@@ -1881,9 +1940,9 @@ theorem section_8_9_lapParts_distT_neg {m : ℕ} (hm : 0 < m) : ((m : ℂ) * (m 
     -((m : ℂ) - 1) • distT m (-(m : ℂ) - 2) ∈ signumLapD (distT m (-(m : ℂ))) :=
   lapParts_distT_neg hm
 
-/-- **[Bra25, §8.9]**, `λ = −m` on `ˢU`: `∂_r²ˢU_{−m} ∋ m(m + 1)ˢU_{−m−2} + (2m + 1)/(2m) a_mω∂²δ`,
-`r⁻¹∂_rˢU_{−m} ∋ −mˢU_{−m−2} − 1/(2m) a_mω∂²δ`, `r⁻²Z*ˢU_{−m} ∋ 0`,
-`r⁻²Δ*ˢU_{−m} ∋ −(m − 1)ˢU_{−m−2}`. -/
+/-- **[Bra25, §8.9]**, `λ = −m` on `ˢU` (the source prints `r⁻²Z*U_{−m}` for `r⁻²Z*ˢU_{−m}`):
+`∂_r²ˢU_{−m} ∋ m(m + 1)ˢU_{−m−2} + (2m + 1)/(2m) a_mω∂²δ`,
+`r⁻¹∂_rˢU_{−m} ∋ −mˢU_{−m−2} − 1/(2m) a_mω∂²δ`, `r⁻²Z*ˢU_{−m} ∋ 0`, `r⁻²Δ*ˢU_{−m} ∋ −(m − 1)ˢU_{−m−2}`. -/
 theorem section_8_9_lapParts_signumU_neg {m : ℕ} (hm : 0 < m) : ((m : ℂ) * (m + 1)) • signumU m
     (-(m : ℂ) - 2) + (((2 * m + 1) / (2 * m) * sphereArea m : ℝ) : ℂ) • omegaD (diracDeltaPow m 2) ∈
     signumPartnerSet radialSecondD (signumU m (-(m : ℂ))) ∧ -(m : ℂ) • signumU m (-(m : ℂ) - 2) -
@@ -1970,7 +2029,7 @@ theorem section_8_9_lapParts_signumT_exceptional {m : ℕ} (hm : 0 < m) (l : ℕ
     signumPartnerSet lapBeltramiOverR2D (signumT m (-(m : ℂ) - 2 * l - 1)) :=
   lapParts_signumT_exceptional hm l
 
-/-- **[Bra25, Remark 8, p. 51]**, the direct proof of (90): `⟨ωφ, ∂ˢT_{−m+1}⟩ = (m − 1)⟨r⁻¹φ, ˢT_{−m+1}⟩ −
+/-- **[Bra25, Remark 8, p. 41]**, the direct proof of (90): `⟨ωφ, ∂ˢT_{−m+1}⟩ = (m − 1)⟨r⁻¹φ, ˢT_{−m+1}⟩ −
 ⟨ω∂φ, ˢT_{−m+1}⟩`, where the first term is `(m − 1)⟨φ, x⁻¹U_{−m+1}⟩ = (m − 1)⟨φ, T_{−m}⟩` and the
 second `⟨φ, ∂U_{−m+1}⟩ = −a_m⟨φ, δ⟩`; together `⟨ωφ, −(m − 1)ˢU_{−m} + a_mωδ⟩`, a value of
 `∂ˢT_{−m+1}`. -/
@@ -1979,7 +2038,7 @@ theorem remark_8 {m : ℕ} (hm : 0 < m) : distT m (-(m : ℂ)) ∈ divX (distU m
     diracD (distU m (1 - m)) φ) ∧ sRadialDiracTOneSub m ∈ sDiracClass (signumT m (1 - m)) :=
   sRadialDiracTOneSub_apply_mem_sDiracClass hm
 
-/-! ### §9: cartesian derivatives of `T_λ` and `U_λ` (p. 52) -/
+/-! ### §9: cartesian derivatives of `T_λ` and `U_λ` (p. 42) -/
 
 /-- **[Bra25, §9]**: `Σⱼ dⱼ² = Z` on signumdistributions: `Σⱼ dⱼ²ˢU = (ΔˢU^∧)^∨`. -/
 theorem section_9_sum_sq {m : ℕ} (S : CliffordSignum m) : ∑ j, sCoordDeriv j (sCoordDeriv j S) =
@@ -1992,7 +2051,7 @@ theorem section_9 {m : ℕ} (T : CliffordDist m) : zStarD T - lapBeltramiD T = (
     ((m : ℂ) - 1) • T :=
   zStarD_sub_lapBeltramiD T
 
-/-! ### §9.1: first order partial derivatives of `T_λ` (pp. 52–55) -/
+/-! ### §9.1: first order partial derivatives of `T_λ` (pp. 43–45) -/
 
 /-- **[Bra25, §9.1]**: **`∂ⱼT_λ = λxⱼT_{λ−2}`** for `λ ∉ {−m, −m − 2, …}`. -/
 theorem section_9_1 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l) (j : Fin m) : coordDerivD j
@@ -2097,7 +2156,7 @@ theorem section_9_1_omegaD_diracD_lapD_iterate_deltaD {m : ℕ} (l : ℕ) : omeg
     (diracD (lapD^[l] (deltaD m))) = ((-1 : ℂ) ^ l) • omegaD (diracDeltaPow m (2 * l + 1)) :=
   omegaD_diracD_lapD_iterate_deltaD l
 
-/-! ### §9.2: first order partial derivatives of `U_λ` (pp. 55–58) -/
+/-! ### §9.2: first order partial derivatives of `U_λ` (pp. 45–47) -/
 
 /-- **[Bra25, §9.2]**: `∂ⱼU_λ = T_{λ−1}eⱼ + (λ − 1)xⱼU_{λ−2}` for `λ ∉ {−m + 1, −m − 1, …}`. -/
 theorem section_9_2 {m : ℕ} {s : ℂ} (hs : ∀ l : ℕ, s ≠ -(m : ℂ) - 2 * l + 1) (j : Fin m) :
@@ -2173,7 +2232,7 @@ theorem section_9_2_dCoordD_distU_one_sub_fixed {m : ℕ} (hm : 0 < m) (j : Fin 
 
 /-- **[Bra25, §9.2]: `c* = −a_m/m`**. With `∂ⱼˢT_{−m+1} = −(m − 1)xⱼˢT_{−m−1} + c* xⱼ∂_rδ`, summing
 `Σⱼ eⱼ(⋯)` gives `∂ˢT_{−m+1} = −(m − 1)xˢT_{−m−1} + c* x∂_rδ`; this equals the value
-`−(m − 1)ˢU_{−m} + a_m ωδ` of [Bra25, (90), p. 43] if and only if `c* = −a_m/m`. -/
+`−(m − 1)ˢU_{−m} + a_m ωδ` of [Bra25, (90), p. 35] if and only if `c* = −a_m/m`. -/
 theorem section_9_2_cStar_determined {m : ℕ} (hm : 0 < m) (c : ℂ) : -((m : ℂ) - 1) • sVecMul
     (signumT m (-(m : ℂ) - 1)) + c • sVecMul (radialDerivDelta m) = -((m : ℂ) - 1) • signumU m
     (-(m : ℂ)) + ((sphereArea m : ℝ) : ℂ) • omegaD (deltaD m) ↔ c = -((sphereArea m / m : ℝ) : ℂ) :=
@@ -2205,7 +2264,7 @@ theorem section_9_2_sVecMul_omegaD_diracDeltaPow_odd {m : ℕ} (l : ℕ) : sVecM
     (omegaD (diracDeltaPow m (2 * l + 1))) = ((m : ℂ) + 2 * l) • omegaD (diracDeltaPow m (2 * l)) :=
   sVecMul_omegaD_diracDeltaPow_odd l
 
-/-! ### §9.3: second order partial derivatives of `T_λ` (pp. 58–62) -/
+/-! ### §9.3: second order partial derivatives of `T_λ` (pp. 47–51) -/
 
 /-- **[Bra25, §9.3]**: `∂ₖ∂ⱼT_λ = λ(λ − 2)xₖxⱼT_{λ−4}` (`j ≠ k`) and
 `∂ⱼ²T_λ = λ(λ − 2)xⱼ²T_{λ−4} + λT_{λ−2}`, for `λ ∉ {−m + 2, −m, −m − 2, …}`. -/
@@ -2222,8 +2281,8 @@ theorem section_9_3_sCoordDeriv_sCoordDeriv_signumU {m : ℕ} {s : ℂ}
     if j = k then s • signumU m (s - 2) else 0 :=
   sCoordDeriv_sCoordDeriv_signumU hs j k
 
-/-- **[Bra25, §9.3]**, `λ = −m + 2`: `∂ₖ∂ⱼT_{−m+2} = m(m − 2)xₖxⱼT_{−m−2}` (`j ≠ k`) and
-`∂ⱼ²T_{−m+2} = m(m − 2)xⱼ²T_{−m−2} − (m − 2)T_{−m} − ((m − 2)/m)a_m δ`. -/
+/-- **[Bra25, §9.3, (105), (106), p. 48]**, `λ = −m + 2`: `∂ₖ∂ⱼT_{−m+2} = m(m − 2)xₖxⱼT_{−m−2}`
+(`j ≠ k`) and `∂ⱼ²T_{−m+2} = m(m − 2)xⱼ²T_{−m−2} − (m − 2)T_{−m} − ((m − 2)/m)a_m δ`. -/
 theorem section_9_3_coordDerivD_coordDerivD_distT_two_sub {m : ℕ} (hm : 0 < m) (j k : Fin m) :
     coordDerivD k (coordDerivD j (distT m (2 - m))) = ((m : ℂ) * (m - 2)) • coordMulD k
     (coordMulD j (distT m (-(m : ℂ) - 2))) + if j = k then -((m : ℂ) - 2) • distT m (-(m : ℂ)) -
@@ -2452,7 +2511,7 @@ theorem section_9_3_mem_sCoordDerivClass2_signumU_neg {m : ℕ} (hm : 0 < m) (j 
     sCoordDerivClass2 k j (signumU m (-(m : ℂ))) :=
   mem_sCoordDerivClass2_signumU_neg hm j k
 
-/-! ### §9.4: second order partial derivatives of `U_λ` (pp. 62–65) -/
+/-! ### §9.4: second order partial derivatives of `U_λ` (pp. 51–55) -/
 
 /-- **[Bra25, §9.4]**: `∂ₖ∂ⱼU_λ = (λ − 1)(λ − 3)xₖxⱼU_{λ−4} + (λ − 1)T_{λ−3}(xₖeⱼ + xⱼeₖ)`
 (`j ≠ k`) and `∂ⱼ²U_λ = (λ − 1)(λ − 3)xⱼ²U_{λ−4} + 2(λ − 1)T_{λ−3}xⱼeⱼ + (λ − 1)U_{λ−2}`, for
@@ -2610,7 +2669,7 @@ theorem section_9_4_mem_sCoordDerivClass2_signumT_one_sub {m : ℕ} (hm : 0 < m)
     sCoordDerivClass2 k j (signumT m (1 - m)) :=
   mem_sCoordDerivClass2_signumT_one_sub hm j k
 
-/-! ### §10.1: integer powers of `x` as regular (signum)distributions (pp. 66–68) -/
+/-! ### §10.1: integer powers of `x` as regular (signum)distributions (pp. 55–57) -/
 
 /-- **[Bra25, §10.1]**, `2ℓ ≥ −m + 1`: `⟨x^{2ℓ}, φ⟩ = (−1)^ℓ ∫ r^{2ℓ}φ = (−1)^ℓ⟨T_{2ℓ}, φ⟩`, the
 function `x^{2ℓ} = (−1)^ℓ r^{2ℓ}` being `cliffordVec_pow_two_mul`. -/
@@ -2706,7 +2765,7 @@ theorem section_10_1_sDirac_sFpPow_two_mul_add_one {m : ℕ} {l : ℤ} (hl : -(m
     (-wedge (sFpPow m (2 * l + 1))) = -(2 * (l : ℂ) + 1) • -wedge (sFpPow m (2 * l)) :=
   sDirac_sFpPow_two_mul_add_one hl
 
-/-! ### §10.2: integer powers of `x` as finite part (signum)distributions (pp. 68–69) -/
+/-! ### §10.2: integer powers of `x` as finite part (signum)distributions (p. 57) -/
 
 /-- **[Bra25, §10.2]**: `x⁻¹Fp x^{2ℓ} ∋ Fp x^{2ℓ−1}`, for every `ℓ ∈ ℤ`. -/
 theorem section_10_2 {m : ℕ} (l : ℤ) : fpPow m (2 * l - 1) ∈ divX (fpPow m (2 * l)) :=
@@ -2724,26 +2783,26 @@ theorem section_10_2_fpPow_neg_add_deltaD_mem_divX {m : ℕ} (c : ComplexCliffor
     (-(m : ℤ)) + rmulD c (deltaD m) ∈ divX (fpPow m (-(m : ℤ) + 1)) :=
   fpPow_neg_add_deltaD_mem_divX c
 
-/-- **[Bra25, Definition 13, p. 68]**: `Fp x^{2ℓ} = (−1)^ℓ T_{2ℓ}`. -/
+/-- **[Bra25, Definition 13, p. 57]**: `Fp x^{2ℓ} = (−1)^ℓ T_{2ℓ}`. -/
 theorem definition_13 {m : ℕ} (l : ℤ) : fpPow m (2 * l) = ((-1 : ℂ) ^ l) • distT m (2 * l) :=
   fpPow_two_mul l
 
-/-- **[Bra25, Definition 13, p. 68]**: `Fp x^{2ℓ+1} = (−1)^ℓ U_{2ℓ+1}`. -/
+/-- **[Bra25, Definition 13, p. 57]**: `Fp x^{2ℓ+1} = (−1)^ℓ U_{2ℓ+1}`. -/
 theorem definition_13_odd {m : ℕ} (l : ℤ) : fpPow m (2 * l + 1) = ((-1 : ℂ) ^ l) • distU m
     (2 * l + 1) :=
   fpPow_two_mul_add_one l
 
-/-- **[Bra25, Definition 13, p. 68]**: `Fp ˢx^{2ℓ} = (−1)^ℓ ˢT_{2ℓ}`. -/
+/-- **[Bra25, Definition 13, p. 57]**: `Fp ˢx^{2ℓ} = (−1)^ℓ ˢT_{2ℓ}`. -/
 theorem definition_13_signum {m : ℕ} (l : ℤ) : sFpPow m (2 * l) = ((-1 : ℂ) ^ l) • signumT m
     (2 * l) :=
   sFpPow_two_mul l
 
-/-- **[Bra25, Definition 13, p. 68]**: `Fp ˢx^{2ℓ+1} = (−1)^ℓ ˢU_{2ℓ+1}`. -/
+/-- **[Bra25, Definition 13, p. 57]**: `Fp ˢx^{2ℓ+1} = (−1)^ℓ ˢU_{2ℓ+1}`. -/
 theorem definition_13_signum_odd {m : ℕ} (l : ℤ) : sFpPow m (2 * l + 1) = ((-1 : ℂ) ^ l) • signumU m
     (2 * l + 1) :=
   sFpPow_two_mul_add_one l
 
-/-- **[Bra25, Definition 13, p. 68]**: `(Fp x^{2ℓ})^∨ = (−1)^ℓ ˢU_{2ℓ}`,
+/-- **[Bra25, Definition 13, p. 57]**: `(Fp x^{2ℓ})^∨ = (−1)^ℓ ˢU_{2ℓ}`,
 `(Fp x^{2ℓ+1})^∨ = (−1)^{ℓ+1}ˢT_{2ℓ+1}`, `(Fp ˢx^{2ℓ})^∧ = (−1)^{ℓ+1}U_{2ℓ}`,
 `(Fp ˢx^{2ℓ+1})^∧ = (−1)^ℓ T_{2ℓ+1}`, for every `ℓ ∈ ℤ`. -/
 theorem definition_13_vee_wedge {m : ℕ} (l : ℤ) : vee (fpPow m (2 * l)) = ((-1 : ℂ) ^ l) • signumU m
@@ -2752,7 +2811,7 @@ theorem definition_13_vee_wedge {m : ℕ} (l : ℤ) : vee (fpPow m (2 * l)) = ((
     ((-1 : ℂ) ^ l) • distT m (2 * l + 1) :=
   fpPow_vee_wedge l
 
-/-! ### §10.3: complex powers of `x` as distributions (pp. 69–75) -/
+/-! ### §10.3: complex powers of `x` as distributions (pp. 57–62) -/
 
 /-- **[Bra25, §10.3]**, `m` odd: `(ix)^{−m−2ℓ} = iU_{−m−2ℓ}` and `(ix)^{−m−2ℓ−1} = T_{−m−2ℓ−1}`. -/
 theorem section_10_3 {m : ℕ} (hm : Odd m) (l : ℕ) : ixPow m (-(m : ℂ) - 2 * l) = Complex.I • distU m
@@ -2903,20 +2962,20 @@ theorem section_10_3_tendsto_ixPow_coeff_of_odd {m : ℕ} {φ : EuclideanPoint m
     (𝓝[≠] (-(m : ℂ) - 2 * l)) (𝓝 (Complex.I * radialFamilyU m j (-(m : ℂ) - 2 * l) φ)) :=
   tendsto_ixPow_coeff_of_odd hm hφ hcs l
 
-/-- **[Bra25, Definition 14, p. 69]**: `(ix)^λ = ½(1 + e^{iπλ})T_λ + i½(1 − e^{iπλ})U_λ`. -/
+/-- **[Bra25, Definition 14, p. 57]**: `(ix)^λ = ½(1 + e^{iπλ})T_λ + i½(1 − e^{iπλ})U_λ`. -/
 theorem definition_14 (m : ℕ) (s : ℂ) :
     ixPow m s = ((1 + Complex.exp (Real.pi * Complex.I * s)) / 2) • distT m s +
       (Complex.I * ((1 - Complex.exp (Real.pi * Complex.I * s)) / 2)) • distU m s :=
   rfl
 
-/-- **[Bra25, Remark 10, p. 69]**: `(ix)^{2ℓ} = T_{2ℓ} = (−1)^ℓ Fp x^{2ℓ}` and
+/-- **[Bra25, Remark 10, pp. 57–58]**: `(ix)^{2ℓ} = T_{2ℓ} = (−1)^ℓ Fp x^{2ℓ}` and
 `(ix)^{2ℓ+1} = iU_{2ℓ+1} = i(−1)^ℓ Fp x^{2ℓ+1}`, `ℓ ∈ ℤ`. -/
 theorem remark_10 {m : ℕ} (l : ℤ) : ixPow m (2 * l) = distT m (2 * l) ∧ distT m (2 * l) =
     ((-1 : ℂ) ^ l) • fpPow m (2 * l) ∧ ixPow m (2 * l + 1) = Complex.I • distU m (2 * l + 1) ∧
     Complex.I • distU m (2 * l + 1) = Complex.I • ((-1 : ℂ) ^ l) • fpPow m (2 * l + 1) :=
   ixPow_intCast l
 
-/-- **[Bra25, (105), p. 70]**: `∂(ix)^λ = ½(1 − e^{iπ(λ−1)})∂T_λ + i½(1 + e^{iπ(λ−1)})∂U_λ =
+/-- **[Bra25, (107), p. 58]**: `∂(ix)^λ = ½(1 − e^{iπ(λ−1)})∂T_λ + i½(1 + e^{iπ(λ−1)})∂U_λ =
 (−i)λ(ix)^{λ−1} − ½i(m − 1)(1 − e^{iπλ})T_{λ−1}`, for every `λ` if `m` is odd, and for
 `λ ∉ {−m + 1, −m, −m − 1, …}` if `m` is even. -/
 theorem equation_105 {m : ℕ} {s : ℂ} (h : Odd m ∨ ∀ n : ℕ, s ≠ -(m : ℂ) + 1 - n) : diracD
@@ -2926,7 +2985,7 @@ theorem equation_105 {m : ℕ} {s : ℂ} (h : Odd m ∨ ∀ n : ℕ, s ≠ -(m :
     (Complex.I * (m - 1) * ((1 - Complex.exp (Real.pi * Complex.I * s)) / 2)) • distT m (s - 1) :=
   diracD_ixPow h
 
-/-- **[Bra25, (106), p. 73]**: `D(ix)^λ ∋ ½(1 + e^{iπλ})(λ + m − 1)U_{λ−1} − i½(1 − e^{iπλ})λT_{λ−1}` (`D`
+/-- **[Bra25, (108), p. 60]**: `D(ix)^λ ∋ ½(1 + e^{iπλ})(λ + m − 1)U_{λ−1} − i½(1 − e^{iπλ})λT_{λ−1}` (`D`
 on distributions is a class), for every `λ` if `m` is odd, and for `λ ∉ {−m + 1, −m, −m − 1, …}` if
 `m` is even. -/
 theorem equation_106 {m : ℕ} {s : ℂ} (hm : 0 < m) (h : Odd m ∨ ∀ n : ℕ, s ≠ -(m : ℂ) + 1 - n) :
@@ -2935,7 +2994,7 @@ theorem equation_106 {m : ℕ} {s : ℂ} (hm : 0 < m) (h : Odd m ∨ ∀ n : ℕ
     signumDiracD (ixPow m s) :=
   mem_signumDiracD_ixPow hm h
 
-/-! ### §10.4: complex powers of `x` as signumdistributions (pp. 75–79) -/
+/-! ### §10.4: complex powers of `x` as signumdistributions (pp. 62–65) -/
 
 /-- **[Bra25, §10.4]**, `m` even: `ˢ(ix)^{−m−2ℓ} = ˢT_{−m−2ℓ}` and
 `ˢ(ix)^{−m−2ℓ−1} = iˢU_{−m−2ℓ−1}`. -/
@@ -3080,20 +3139,20 @@ theorem section_10_4_tendsto_sIxPow_coeff_of_even {m : ℕ} {φ : EuclideanPoint
     (𝓝[≠] (-(m : ℂ) - 2 * l)) (𝓝 (radialFamilyU m j (-(m : ℂ) - 2 * l) φ)) :=
   tendsto_sIxPow_coeff_of_even hm hm0 hφ hcs l
 
-/-- **[Bra25, Definition 15, p. 75]**: `ˢ(ix)^λ = ½(1 + e^{iπλ})ˢT_λ + i½(1 − e^{iπλ})ˢU_λ`. -/
+/-- **[Bra25, Definition 15, p. 62]**: `ˢ(ix)^λ = ½(1 + e^{iπλ})ˢT_λ + i½(1 − e^{iπλ})ˢU_λ`. -/
 theorem definition_15 (m : ℕ) (s : ℂ) :
     sIxPow m s = ((1 + Complex.exp (Real.pi * Complex.I * s)) / 2) • signumT m s +
       (Complex.I * ((1 - Complex.exp (Real.pi * Complex.I * s)) / 2)) • signumU m s :=
   rfl
 
-/-- **[Bra25, Remark 11, p. 75]**: `ˢ(ix)^{2ℓ} = ˢT_{2ℓ} = (−1)^ℓ Fp ˢx^{2ℓ}` and
+/-- **[Bra25, Remark 11, p. 62]**: `ˢ(ix)^{2ℓ} = ˢT_{2ℓ} = (−1)^ℓ Fp ˢx^{2ℓ}` and
 `ˢ(ix)^{2ℓ+1} = iˢU_{2ℓ+1} = i(−1)^ℓ Fp ˢx^{2ℓ+1}`, `ℓ ∈ ℤ`. -/
 theorem remark_11 {m : ℕ} (l : ℤ) : sIxPow m (2 * l) = signumT m (2 * l) ∧ signumT m (2 * l) =
     ((-1 : ℂ) ^ l) • sFpPow m (2 * l) ∧ sIxPow m (2 * l + 1) = Complex.I • signumU m (2 * l + 1) ∧
     Complex.I • signumU m (2 * l + 1) = Complex.I • ((-1 : ℂ) ^ l) • sFpPow m (2 * l + 1) :=
   sIxPow_intCast l
 
-/-- **[Bra25, (107), p. 76]**: `∂ˢ(ix)^λ ∋ ½(1 + e^{iπλ})λˢU_{λ−1} − i½(1 − e^{iπλ})(λ + m − 1)ˢT_{λ−1}`
+/-- **[Bra25, (109), p. 63]**: `∂ˢ(ix)^λ ∋ ½(1 + e^{iπλ})λˢU_{λ−1} − i½(1 − e^{iπλ})(λ + m − 1)ˢT_{λ−1}`
 (`∂` on signumdistributions is a class), for every `λ` if `m` is even, and for
 `λ ∉ {−m + 1, −m, −m − 1, …}` if `m` is odd. -/
 theorem equation_107 {m : ℕ} {s : ℂ} (hm : 0 < m) (h : Even m ∨ ∀ n : ℕ, s ≠ -(m : ℂ) + 1 - n) :
@@ -3102,7 +3161,7 @@ theorem equation_107 {m : ℕ} {s : ℂ} (hm : 0 < m) (h : Even m ∨ ∀ n : �
     (s - 1) ∈ sDiracClass (sIxPow m s) :=
   mem_sDiracClass_sIxPow hm h
 
-/-- **[Bra25, (108), p. 77]**: `Dˢ(ix)^λ = ½(1 + e^{iπλ})(λ + m − 1)ˢU_{λ−1} − i½(1 − e^{iπλ})λˢT_{λ−1}`,
+/-- **[Bra25, (110), p. 64]**: `Dˢ(ix)^λ = ½(1 + e^{iπλ})(λ + m − 1)ˢU_{λ−1} − i½(1 − e^{iπλ})λˢT_{λ−1}`,
 for every `λ` if `m` is even, and for `λ ∉ {−m + 1, −m, −m − 1, …}` if `m` is odd. -/
 theorem equation_108 {m : ℕ} {s : ℂ} (h : Even m ∨ ∀ n : ℕ, s ≠ -(m : ℂ) + 1 - n) : sDirac
     (sIxPow m s) = ((1 + Complex.exp (Real.pi * Complex.I * s)) / 2 * (s + m - 1)) • signumU m
@@ -3110,41 +3169,41 @@ theorem equation_108 {m : ℕ} {s : ℂ} (h : Even m ∨ ∀ n : ℕ, s ≠ -(m 
     (s - 1) :=
   sDirac_sIxPow h
 
-/-! ### §11: physics in three-dimensional Euclidean space (pp. 79–89) -/
+/-! ### §11: physics in three-dimensional Euclidean space (pp. 65–75) -/
 
 /-- **[Bra25, §11.1]**: `∂ ∧ U_λ = 0` for all `λ ∈ ℂ`, i.e. `∂U_λ` is a scalar distribution
 (`∂U_{−m+1} = −a_mδ` among them). -/
 theorem section_11_1 {m : ℕ} (hm : 0 < m) (s : ℂ) : IsScalarD (diracD (distU m s)) :=
   isScalarD_diracD_distU hm s
 
-/-- **[Bra25, (109), (110), p. 81]**, `m = 3`: `∂ₖ∂ⱼ(1/r) = 3xₖxⱼ/r⁵` (`j ≠ k`) and
+/-- **[Bra25, (111), (112), p. 67]**, `m = 3`: `∂ₖ∂ⱼ(1/r) = 3xₖxⱼ/r⁵` (`j ≠ k`) and
 `∂ⱼ²(1/r) = 3xⱼ²/r⁵ − 1/r³ − (4π/3)δ`, i.e. `∂ₖ∂ⱼT_{−1} = 3xₖxⱼT_{−5}` and
 `∂ⱼ²T_{−1} = 3xⱼ²T_{−5} − T_{−3} − (4π/3)δ`. With Lemma 2 (`(xⱼ²/r²)δ ∋ (1/3)δ`, `(xⱼxₖ/r²)δ ∋ 0`)
-these are the formulas (111), (112) with `−4π(xⱼxₖ/r²)δ`. -/
+these are the formulas (113), (114) with `−4π(xⱼxₖ/r²)δ`. -/
 theorem equation_109_110 (j k : Fin 3) : coordDerivD k (coordDerivD j (distT 3 (-1))) = (3 : ℂ) •
     coordMulD k (coordMulD j (distT 3 (-5))) + if j = k then -distT 3 (-3) -
     ((4 * Real.pi / 3 : ℝ) : ℂ) • deltaD 3 else 0 :=
   coordDerivD_coordDerivD_distT_neg_one_three j k
 
-/-- **[Bra25, (111), (112), p. 81]**, `m = 3`: the formulas of the physics literature with the class
+/-- **[Bra25, (113), (114), p. 67]**, `m = 3`: the formulas of the physics literature with the class
 `(xⱼxₖ/r²)δ`: a member `S` of `r⁻²(xⱼxₖδ)` gives `∂ₖ∂ⱼ(1/r) = 3xₖxⱼ/r⁵ − 4πS` (`j ≠ k`) and
-`∂ⱼ²(1/r) = 3xⱼ²/r⁵ − 4πS − 1/r³`; by Lemma 2 they coincide with (109), (110). -/
+`∂ⱼ²(1/r) = 3xⱼ²/r⁵ − 4πS − 1/r³`; by Lemma 2 they coincide with (111), (112). -/
 theorem equation_111_112 (j k : Fin 3) : ∃ S ∈ divNormSq (coordMulD k (coordMulD j (deltaD 3))),
     coordDerivD k (coordDerivD j (distT 3 (-1))) = (3 : ℂ) • coordMulD k
     (coordMulD j (distT 3 (-5))) - ((4 * Real.pi : ℝ) : ℂ) • S - if j = k then distT 3 (-3) else
     0 :=
   exists_coordDerivD_coordDerivD_distT_neg_one_three j k
 
-/-- **[Bra25, Lemma 2 (i), (ii), p. 81]**: `xⱼ²Δδ = 2δ` and `xⱼxₖΔδ = 0` for `j ≠ k`. -/
+/-- **[Bra25, Lemma 2 (i), (ii), p. 67]**: `xⱼ²Δδ = 2δ` and `xⱼxₖΔδ = 0` for `j ≠ k`. -/
 theorem lemma_2_i_ii {m : ℕ} (j k : Fin m) : coordMulD k (coordMulD j (lapD (deltaD m))) = if j = k
     then (2 : ℂ) • deltaD m else 0 :=
   coordMulD_coordMulD_lapD_deltaD j k
 
-/-- **[Bra25, Lemma 2 (iii), p. 81]**: `r²Δδ = 2mδ`. -/
+/-- **[Bra25, Lemma 2 (iii), p. 67]**: `r²Δδ = 2mδ`. -/
 theorem lemma_2_iii {m : ℕ} : normSqMulD (lapD (deltaD m)) = (2 * (m : ℂ)) • deltaD m :=
   normSqMulD_lapD_deltaD
 
-/-- **[Bra25, Lemma 2 (iv)–(vi), p. 81]**: `r⁻²δ ∋ (1/(2m))Δδ`, and for this member `S`, `xⱼ²S = (1/m)δ`
+/-- **[Bra25, Lemma 2 (iv)–(vi), p. 67]**: `r⁻²δ ∋ (1/(2m))Δδ`, and for this member `S`, `xⱼ²S = (1/m)δ`
 (`(xⱼ²/r²)δ = (1/m)δ`) and `xⱼxₖS = 0` for `j ≠ k` (`(xⱼxₖ/r²)δ = 0`). -/
 theorem lemma_2_iv_vi {m : ℕ} (hm : 0 < m) (j k : Fin m) : ((1 / (2 * m) : ℂ)) • lapD (deltaD m) ∈
     divNormSq (deltaD m) ∧ coordMulD k (coordMulD j (((1 / (2 * m) : ℂ)) • lapD (deltaD m))) = if j
@@ -3213,7 +3272,7 @@ theorem section_11_4_magneticDipoleField_three (M : EuclideanPoint 3) : magnetic
     (distT 3 (-3)) + (3 : ℂ) • ∑ j, ((M j : ℝ) : ℂ) • coordMulD j (distU 3 (-4)) :=
   magneticDipoleField_three M
 
-/-- **[Bra25, (113), p. 82]**, `m = 3`: `∂T_{−3} = −3U_{−4} − (4π/3)∂δ`, with `(1/3)∂δ ∈ x⁻¹δ` (so
+/-- **[Bra25, (115), p. 68]**, `m = 3`: `∂T_{−3} = −3U_{−4} − (4π/3)∂δ`, with `(1/3)∂δ ∈ x⁻¹δ` (so
 `−(4π/3)∂δ = 4π(ω/r)δ`), and `−ω(∂T_{−3}) = −3ˢT_{−4} + (4π/3)ω∂δ`, the radial signumdistribution
 `g(r)` (`∇(1/r³) = −3e_r/r⁴ + 4π e_rδ/r`). -/
 theorem equation_113  : diracD (distT 3 (-3)) = -(3 : ℂ) • distU 3 (-4) -
@@ -3222,7 +3281,7 @@ theorem equation_113  : diracD (distT 3 (-3)) = -(3 : ℂ) • distU 3 (-4) -
     ((4 * Real.pi / 3 : ℝ) : ℂ) • omegaD (diracDeltaPow 3 1) :=
   diracD_distT_neg_three_three
 
-/-- **[Bra25, §11.4, p. 84]**, the third line of the computation of `∂E`, corrected:
+/-- **[Bra25, §11.4, p. 70]**, the third line of the computation of `∂E`, corrected:
 `∂E = −½a_mΣⱼpⱼxⱼΔδ`, which is the printed last line `−a_m(p·∂)δ`. -/
 theorem section_11_4_p84 {m : ℕ} (p : EuclideanPoint m) : diracD
     (-diracD (-vecDotD p (distU m (1 - m)))) = -((sphereArea m / 2 : ℝ) : ℂ) • ∑ j, ((p j : ℝ) : ℂ)
@@ -3245,8 +3304,8 @@ theorem section_11_5_coordDerivD_coordDerivD_distT_neg_two (j k : Fin 3) : coord
     (-4) :=
   coordDerivD_coordDerivD_distT_neg_two j k
 
-/-- **[Bra25, §11.5]**: with `r⁻⁴δ ∋ S = 1/(8m(m + 2)) ∂⁴δ` (`r²S = (1/(2m))Δδ ∈ r⁻²δ`, Lemma 3),
-`ωⱼωₖ r⁻²δ = xⱼxₖ r⁻⁴δ ∋ xₖxⱼS = 1/(m(m + 2)) ∂ₖ∂ⱼδ` for `j ≠ k`, and
+/-- **[Bra25, §11.5]**: with `r⁻⁴δ ∋ S = 1/(8m(m + 2)) ∂⁴δ` (`r²S = (1/(2m))Δδ ∈ r⁻²δ`,
+Lemma 2 (iv)), `ωⱼωₖ r⁻²δ = xⱼxₖ r⁻⁴δ ∋ xₖxⱼS = 1/(m(m + 2)) ∂ₖ∂ⱼδ` for `j ≠ k`, and
 `ωⱼ² r⁻²δ ∋ 1/(2m(m + 2)) Δδ + 1/(m(m + 2)) ∂ⱼ²δ`. -/
 theorem section_11_5_coordMulD_coordMulD_divNormSq_sq_deltaD {m : ℕ} (hm : 0 < m) (j k : Fin m) :
     normSqMulD ((1 / (8 * m * (m + 2)) : ℂ) • diracDeltaPow m 4) = (1 / (2 * m) : ℂ) • lapD
@@ -3262,7 +3321,7 @@ theorem section_11_5_coordMulD_coordMulD_divNormSq_sq_deltaD_three (j k : Fin 3)
     (coordDerivD j (deltaD 3)) + if j = k then (1 / 30 : ℂ) • lapD (deltaD 3) else 0 :=
   coordMulD_coordMulD_divNormSq_sq_deltaD_three j k
 
-/-- **[Bra25, (114), p. 88]** in dimension `m`: with `ωⱼˢT_{−m+1} = xⱼT_{−m}`,
+/-- **[Bra25, (116), p. 73]** in dimension `m`: with `ωⱼˢT_{−m+1} = xⱼT_{−m}`,
 `∂ᵢ(xⱼT_{−m}) = δᵢⱼT_{−m} − m xᵢxⱼT_{−m−2} + δᵢⱼ(a_m/m)δ` (`xⱼ∂ᵢδ = −δᵢⱼδ`). -/
 theorem equation_114 {m : ℕ} (hm : 0 < m) (i j : Fin m) : coordDerivD i
     (coordMulD j (distT m (-(m : ℂ)))) =
@@ -3270,14 +3329,14 @@ theorem equation_114 {m : ℕ} (hm : 0 < m) (i j : Fin m) : coordDerivD i
     coordMulD i (coordMulD j (distT m (-(m : ℂ) - 2))) :=
   coordDerivD_coordMulD_distT_neg hm i j
 
-/-- **[Bra25, (114), p. 88]**, `m = 3`: `∂ᵢ(ωⱼ(1/r²)) = δᵢⱼ/r³ − 3ωᵢωⱼ/r³ + (4π/3)δᵢⱼδ`, i.e.
+/-- **[Bra25, (116), p. 73]**, `m = 3`: `∂ᵢ(ωⱼ(1/r²)) = δᵢⱼ/r³ − 3ωᵢωⱼ/r³ + (4π/3)δᵢⱼδ`, i.e.
 `∂ᵢ(xⱼT_{−3}) = δᵢⱼT_{−3} − 3xᵢxⱼT_{−5} + (4π/3)δᵢⱼδ`. -/
 theorem equation_114_three (i j : Fin 3) : coordDerivD i (coordMulD j (distT 3 (-3))) =
     (if i = j then distT 3 (-3) + ((4 * Real.pi / 3 : ℝ) : ℂ) • deltaD 3 else 0) - (3 : ℂ) •
     coordMulD i (coordMulD j (distT 3 (-5))) :=
   coordDerivD_coordMulD_distT_neg_three_three i j
 
-/-- **[Bra25, (115), p. 88]** in dimension `m`: with `ωⱼωₖT_{−m+1} = xⱼxₖT_{−m−1}`, `∂ᵢ(xⱼxₖT_{−m−1}) =
+/-- **[Bra25, (117), p. 73]** in dimension `m`: with `ωⱼωₖT_{−m+1} = xⱼxₖT_{−m−1}`, `∂ᵢ(xⱼxₖT_{−m−1}) =
 δᵢⱼxₖT_{−m−1} + δᵢₖxⱼT_{−m−1} − (m + 1)xᵢxⱼxₖT_{−m−3}`; at `m = 3` this is
 `∂ᵢ(ωⱼωₖ/r²) = δᵢⱼωₖ/r³ + δᵢₖωⱼ/r³ − 4ωᵢωⱼωₖ/r³`. -/
 theorem equation_115 {m : ℕ} (i j k : Fin m) : coordDerivD i
@@ -3287,19 +3346,19 @@ theorem equation_115 {m : ℕ} (i j k : Fin m) : coordDerivD i
     (coordMulD j (coordMulD k (distT m (-(m : ℂ) - 3)))) :=
   coordDerivD_coordMulD_coordMulD_distT i j k
 
-/-- **[Bra25, §11.4, p. 84]**: `(p·U_λ)x = (p·x)U_λ`, with `p·x = −Σⱼpⱼxⱼ`. -/
+/-- **[Bra25, §11.4, p. 70]**: `(p·U_λ)x = (p·x)U_λ`, with `p·x = −Σⱼpⱼxⱼ`. -/
 theorem section_11_4_p84_rightVecMulD {m : ℕ} (p : EuclideanPoint m) (s : ℂ) : rightVecMulD
     (vecDotD p (distU m s)) = -∑ j, ((p j : ℝ) : ℂ) • coordMulD j (distU m s) :=
   rightVecMulD_vecDotD_distU p s
 
-/-- **[Bra25, §11.4, p. 84]**: the divergence of the dipole field through the potential,
+/-- **[Bra25, §11.4, p. 70]**: the divergence of the dipole field through the potential,
 `∂E = −∂∂φ = Δφ = −p·ΔU_{−m+1} = −a_m p·∂δ`, for `E = −∂φ`, `φ = −p·U_{−m+1}`. -/
 theorem section_11_4_p84_divergence {m : ℕ} (p : EuclideanPoint m) : diracD
     (-diracD (-vecDotD p (distU m (1 - m)))) = lapD (-vecDotD p (distU m (1 - m))) ∧ lapD
     (-vecDotD p (distU m (1 - m))) = -vecDotD p (lapD (distU m (1 - m))) :=
   diracD_dipoleField_eq_lapD p
 
-/-- **[Bra25, §11.4, p. 85]**: `∇∘(x/r^m) = −[∂U_{−m+1}]₀ = a_mδ` and `(M∘∇)(x/r^m) =
+/-- **[Bra25, §11.4, p. 71]**: `∇∘(x/r^m) = −[∂U_{−m+1}]₀ = a_mδ` and `(M∘∇)(x/r^m) =
 ΣⱼMⱼ∂ⱼU_{−m+1} = T_{−m}M − m(ΣⱼMⱼxⱼ)U_{−m−1} + (1/m)a_mδM`. -/
 theorem section_11_4_p85 {m : ℕ} (hm : 0 < m) (M : EuclideanPoint m) : -diracD (distU m (1 - m)) =
     ((sphereArea m : ℝ) : ℂ) • deltaD m ∧ ∑ j, ((M j : ℝ) : ℂ) • coordDerivD j (distU m (1 - m)) =
@@ -3307,9 +3366,9 @@ theorem section_11_4_p85 {m : ℕ} (hm : 0 < m) (M : EuclideanPoint m) : -diracD
     (distU m (-(m : ℂ) - 1)) + ((sphereArea m / m : ℝ) : ℂ) • rmulD (cliffordVec m M) (deltaD m) :=
   neg_diracD_distU_one_sub_and_sum hm M
 
-/-! ### Appendix 1: the distribution `Fp x₊^μ` on the real line (pp. 90–91) -/
+/-! ### Appendix A: the distribution `Fp x₊^μ` on the real line (pp. 75–77) -/
 
-/-- **[Bra25, Appendix 1]**, the monomial pseudofunction: for `n ≥ 1`, `⟨Fp x₊^{−n}, φ⟩ =
+/-- **[Bra25, Appendix A]**, the monomial pseudofunction: for `n ≥ 1`, `⟨Fp x₊^{−n}, φ⟩ =
 lim_{ε→0+} (∫_ε^∞ x^{−n}φ + Σ_{j<n−1} φ^{(j)}(0)/j! ε^{j−n+1}/(j − n + 1) + φ^{(n−1)}(0)/(n − 1)! ln
 ε)`. -/
 theorem appendix_1 {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupport g) {n : ℕ} (hn : 1 ≤ n)
@@ -3319,7 +3378,7 @@ theorem appendix_1 {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactS
     0 / ((n - 1).factorial : ℝ) * Real.log ε) (𝓝[>] 0) (𝓝 (pseudofunction n g)) :=
   pseudofunction_tendsto hg hc hn
 
-/-- **[Bra25, (116), p. 91]**: for `−n − 1 < μ < −n`, `⟨Fp x₊^μ, φ⟩ = lim_{ε→0+} (∫_ε^∞ x^μφ + Σ_{j<n}
+/-- **[Bra25, (A1), p. 76]**: for `−n − 1 < μ < −n`, `⟨Fp x₊^μ, φ⟩ = lim_{ε→0+} (∫_ε^∞ x^μφ + Σ_{j<n}
 φ^{(j)}(0)/j! ε^{μ+j+1}/(μ + j + 1))`, for real `μ`. -/
 theorem equation_116 {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupport g) {n : ℕ} {μ : ℝ}
     (h1 : -(n : ℝ) - 1 < μ) (h2 : μ < -(n : ℝ)) : finitePartComplex μ g =
@@ -3328,13 +3387,13 @@ theorem equation_116 {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompac
     (j.factorial : ℝ) * (ε ^ (μ + j + 1) / (μ + j + 1))) (𝓝[>] 0) (𝓝 (finitePartPow μ g)) :=
   finitePartComplex_ofReal_eq_tendsto hg hc h1 h2
 
-/-- **[Bra25, Lemma 3, p. 91]**: **The multiplication rule**: `x Fp x₊^μ = Fp x₊^{μ+1}` for every `μ ∈ ℂ`,
+/-- **[Bra25, Lemma A1, p. 77]**: **The multiplication rule**: `x Fp x₊^μ = Fp x₊^{μ+1}` for every `μ ∈ ℂ`,
 `⟨Fp x₊^μ, xg⟩ = ⟨Fp x₊^{μ+1}, g⟩`. -/
 theorem lemma_3_mul {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupport g) (μ : ℂ) :
     finitePartComplex μ (fun x => x * g x) = finitePartComplex (μ + 1) g :=
   finitePartComplex_mul_id hg hc μ
 
-/-- **[Bra25, Lemma 3, p. 91]**: `x Fp x₊^μ = Fp x₊^{μ+1}` for every `μ ∈ ℂ` (the source's three bullets:
+/-- **[Bra25, Lemma A1, p. 77]**: `x Fp x₊^μ = Fp x₊^{μ+1}` for every `μ ∈ ℂ` (the source's three bullets:
 `μ ∉ {−1, −2, …}`, `x Fp x₊^{−1} = Fp x₊⁰ = Y`, `x Fp x₊^{−n} = Fp x₊^{−n+1}`), and
 `⟨Fp x₊⁰, g⟩ = lim_{ε→0+} ∫_ε^∞ g = ⟨Y, g⟩`. -/
 theorem lemma_3 {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupport g) :
@@ -3343,7 +3402,7 @@ theorem lemma_3 {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupp
     (fun ε : ℝ => ∫ x in Ioi ε, x ^ (0 : ℝ) * g x) (𝓝[>] 0) (𝓝 (finitePartPow 0 g)) :=
   finitePartComplex_id_mul hg hc
 
-/-- **[Bra25, Lemma 4, p. 91]**: `(d/dx) Fp x₊^μ = μ Fp x₊^{μ−1}`, `−⟨Fp x₊^μ, g′⟩ = μ⟨Fp x₊^{μ−1}, g⟩`,
+/-- **[Bra25, Lemma A2, p. 77]**: `(d/dx) Fp x₊^μ = μ Fp x₊^{μ−1}`, `−⟨Fp x₊^μ, g′⟩ = μ⟨Fp x₊^{μ−1}, g⟩`,
 for complex `μ ∉ {0, −1, −2, …}`; from the real rule `neg_finitePartPow_deriv_of_ne` by the identity
 theorem. -/
 theorem lemma_4 {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupport g) {μ : ℂ}
@@ -3351,12 +3410,12 @@ theorem lemma_4 {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupp
     g :=
   neg_finitePartComplex_deriv hg hc hμ
 
-/-- **[Bra25, Lemma 4, p. 91]**: `(d/dx) Fp x₊⁰ = δ`, `−⟨Fp x₊⁰, g′⟩ = g(0)`. -/
+/-- **[Bra25, Lemma A2, p. 77]**: `(d/dx) Fp x₊⁰ = δ`, `−⟨Fp x₊⁰, g′⟩ = g(0)`. -/
 theorem lemma_4_zero {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupport g) :
     -finitePartComplex 0 (deriv g) = g 0 :=
   neg_finitePartComplex_zero_deriv hg hc
 
-/-- **[Bra25, Lemma 4, p. 91]**: `(d/dx) Fp x₊^{−n} = −n Fp x₊^{−n−1} + (−1)ⁿ/n! δ^{(n)}`, `n ≥ 1`: `−⟨Fp
+/-- **[Bra25, Lemma A2, p. 77]**: `(d/dx) Fp x₊^{−n} = −n Fp x₊^{−n−1} + (−1)ⁿ/n! δ^{(n)}`, `n ≥ 1`: `−⟨Fp
 x₊^{−n}, g′⟩ = −n⟨Fp x₊^{−n−1}, g⟩ + (−1)ⁿ/n! ⟨δ^{(n)}, g⟩`, `⟨δ^{(n)}, g⟩ = (−1)ⁿg^{(n)}(0)` (true
 for `n = 0` as well). -/
 theorem lemma_4_neg {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupport g) (n : ℕ) :
@@ -3364,15 +3423,15 @@ theorem lemma_4_neg {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompact
     (((-1) ^ n / (n.factorial : ℝ) * ((-1) ^ n * iteratedDeriv n g 0) : ℝ) : ℂ) :=
   neg_finitePartComplex_neg_natCast_deriv hg hc n
 
-/-- **[Bra25, Lemma 5, p. 91]**: `⟨Fp x₊^μ, φ/x^k⟩ = ⟨Fp x₊^{μ−k}, φ⟩` when `φ = x^k h` (which is the case
+/-- **[Bra25, Lemma A3, p. 77]**: `⟨Fp x₊^μ, φ/x^k⟩ = ⟨Fp x₊^{μ−k}, φ⟩` when `φ = x^k h` (which is the case
 when `φ(0) = ⋯ = φ^{(k)}(0) = 0`), for every `μ ∈ ℂ`: `⟨Fp x₊^{μ−k}, x^k h⟩ = ⟨Fp x₊^μ, h⟩`. -/
 theorem lemma_5 {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupport g) (μ : ℂ) (k : ℕ) :
     finitePartComplex (μ - k) (fun x => x ^ k * g x) = finitePartComplex μ g :=
   finitePartComplex_sub_natCast_pow_mul hg hc μ k
 
-/-! ### Appendix 2: the distributions `T_λ` and `U_λ` in `ℝ^m` (pp. 92–94) -/
+/-! ### Appendix B: the distributions `T_λ` and `U_λ` in `ℝ^m` (pp. 77–79) -/
 
-/-- **[Bra25, Appendix 2]**: **The residues of `Fp x₊^μ`**, for real `g`, smooth with compact
+/-- **[Bra25, Appendix B]**: **The residues of `Fp x₊^μ`**, for real `g`, smooth with compact
 support: `(μ + n + 1)⟨Fp x₊^μ, g⟩ → g⁽ⁿ⁾(0)/n!` as `μ → −n − 1`, i.e.
 `Res_{μ=−n−1} Fp x₊^μ = (−1)ⁿ/n! δ⁽ⁿ⁾`. -/
 theorem appendix_2 {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupport g) (n : ℕ) : Tendsto
@@ -3380,32 +3439,32 @@ theorem appendix_2 {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactS
     (𝓝 ((iteratedDeriv n g 0 / n.factorial : ℝ) : ℂ)) :=
   tendsto_mul_finitePartComplex hg hc n
 
-/-- **[Bra25, Appendix 2]**: **`Fp x₊^μ` is meromorphic in `μ ∈ ℂ`**: holomorphic off `{−1, −2, …}`
+/-- **[Bra25, Appendix B]**: **`Fp x₊^μ` is meromorphic in `μ ∈ ℂ`**: holomorphic off `{−1, −2, …}`
 and `(μ + n + 1)²⟨Fp x₊^μ, g⟩` holomorphic at `μ = −n − 1`. -/
 theorem appendix_2_meromorphic {g : ℝ → ℝ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupport g) (μ : ℂ)
     : MeromorphicAt (fun ν => finitePartComplex ν g) μ :=
   meromorphicAt_finitePartComplex hg hc μ
 
-/-- **[Bra25, Appendix 2]**: `λ ↦ ⟨T_λ, φ⟩` is meromorphic on `ℂ`. -/
+/-- **[Bra25, Appendix B]**: `λ ↦ ⟨T_λ, φ⟩` is meromorphic on `ℂ`. -/
 theorem appendix_2_meromorphic_T {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hcs : HasCompactSupport φ) (z : ℂ) : MeromorphicAt (fun s => radialFamilyT m s φ) z :=
   meromorphicAt_radialFamilyT hφ hcs z
 
-/-- **[Bra25, Appendix 2]**: `λ ↦ ⟨U_λ, φ⟩ⱼ` is meromorphic on `ℂ`. -/
+/-- **[Bra25, Appendix B]**: `λ ↦ ⟨U_λ, φ⟩ⱼ` is meromorphic on `ℂ`. -/
 theorem appendix_2_meromorphic_U {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hcs : HasCompactSupport φ) (j : Fin m) (z : ℂ) : MeromorphicAt (fun s => radialFamilyU m j s φ)
     z :=
   meromorphicAt_radialFamilyU hφ hcs j z
 
-/-- **[Bra25, Definition 16, p. 92]** (= Definition 1): `⟨T_λ, φ⟩ = a_m⟨Fp r₊^μ, Σ⁰[φ]⟩`,
+/-- **[Bra25, Definition A1, p. 77]** (= Definition 1): `⟨T_λ, φ⟩ = a_m⟨Fp r₊^μ, Σ⁰[φ]⟩`,
 `⟨U_λ, φ⟩ = a_m⟨Fp r₊^μ, Σ¹[φ]⟩`, `μ = λ + m − 1`, the spherical means `Σ⁰[φ]`, `Σ¹[φ]` defined
-there as in Definition 17 (`definition_17`). -/
+there as in Definition A2 (`definition_17`). -/
 theorem definition_16 {m : ℕ} (s : ℂ) (φ : 𝓓(euclideanOpens m, ℝ)) : distT m s φ = finitePartComplex
     (s + m - 1) (sphereIntegralRadial m φ) • (1 : ComplexClifford m) ∧ distU m s φ = ∑ j,
     finitePartComplex (s + m - 1) (sphereIntegralRadialCoord m j φ) • cliffordE j :=
   ⟨rfl, rfl⟩
 
-/-- **[Bra25, Appendix 2, p. 93]**: `Res_{λ=−m−2ℓ}⟨T_λ, φ⟩ = (−1)^ℓ (m + 2ℓ)/C(m, ℓ) a_m
+/-- **[Bra25, Appendix B, p. 79]**: `Res_{λ=−m−2ℓ}⟨T_λ, φ⟩ = (−1)^ℓ (m + 2ℓ)/C(m, ℓ) a_m
 {∂^{2ℓ}φ}(0)`, i.e. `(λ + m + 2ℓ)⟨T_λ, φ⟩` tends to it as `λ → −m − 2ℓ`; here
 `{∂^{2ℓ}φ}(0) = (−1)^ℓΔ^ℓφ(0)`. -/
 theorem appendix_2_p93 {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ)
@@ -3416,7 +3475,7 @@ theorem appendix_2_p93 {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0 < m) (h
     ℝ) : ℂ)) :=
   tendsto_mul_radialFamilyT hm hφ hcs l
 
-/-- **[Bra25, Appendix 2, p. 94]**: `Res_{λ=−m−2ℓ−1}⟨U_λ, φ⟩ = (−1)^{ℓ+1} a_m/C(m, ℓ)
+/-- **[Bra25, Appendix B, p. 79]**: `Res_{λ=−m−2ℓ−1}⟨U_λ, φ⟩ = (−1)^{ℓ+1} a_m/C(m, ℓ)
 {∂^{2ℓ+1}φ}(0)`, in coordinates: `(λ + m + 2ℓ + 1)⟨U_λ, φ⟩ⱼ` tends to it as `λ → −m − 2ℓ − 1`,
 `{∂^{2ℓ+1}φ}ⱼ(0) = −(−1)^ℓ∂ⱼΔ^ℓφ(0)`. -/
 theorem appendix_2_p94_U {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ)
@@ -3427,7 +3486,7 @@ theorem appendix_2_p94_U {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0 < m) 
     (-(-1) ^ l * coordDeriv j (hessianTrace^[l] φ) 0) : ℝ) : ℂ)) :=
   tendsto_mul_radialFamilyU hm hφ hcs j l
 
-/-- **[Bra25, Appendix 2, p. 93]**: `Res_{λ=−m−2ℓ} T_λ = (−1)^ℓ (m + 2ℓ)/C(m, ℓ) a_m ∂^{2ℓ}δ`: for
+/-- **[Bra25, Appendix B, p. 79]**: `Res_{λ=−m−2ℓ} T_λ = (−1)^ℓ (m + 2ℓ)/C(m, ℓ) a_m ∂^{2ℓ}δ`: for
 every test function the residue of `⟨T_λ, φ⟩` exists and is
 `⟨(−1)^ℓ (m + 2ℓ)/C(m, ℓ) a_m ∂^{2ℓ}δ, φ⟩`. -/
 theorem appendix_2_p93_residue {m : ℕ} (hm : 0 < m) (l : ℕ) (φ : 𝓓(euclideanOpens m, ℝ)) : ∃ z : ℂ,
@@ -3436,7 +3495,7 @@ theorem appendix_2_p93_residue {m : ℕ} (hm : 0 < m) (l : ℕ) (φ : 𝓓(eucli
     diracDeltaPow m (2 * l) φ :=
   residue_distT hm l φ
 
-/-- **[Bra25, Appendix 2, p. 94]**: `Res_{λ=−m−2ℓ−1} U_λ = (−1)^{ℓ+1} a_m/C(m, ℓ) ∂^{2ℓ+1}δ`: for
+/-- **[Bra25, Appendix B, p. 79]**: `Res_{λ=−m−2ℓ−1} U_λ = (−1)^{ℓ+1} a_m/C(m, ℓ) ∂^{2ℓ+1}δ`: for
 every test function the residues of the coordinates `⟨U_λ, φ⟩ⱼ` exist and assemble to
 `⟨(−1)^{ℓ+1} a_m/C(m, ℓ) ∂^{2ℓ+1}δ, φ⟩`. -/
 theorem appendix_2_p94 {m : ℕ} (hm : 0 < m) (l : ℕ) (φ : 𝓓(euclideanOpens m, ℝ)) : ∃ z : Fin m → ℂ,
@@ -3445,69 +3504,69 @@ theorem appendix_2_p94 {m : ℕ} (hm : 0 < m) (l : ℕ) (φ : 𝓓(euclideanOpen
     (((-1) ^ (l + 1) / cmlCoeff m l * sphereArea m : ℝ) : ℂ) • diracDeltaPow m (2 * l + 1) φ :=
   residue_distU hm l φ
 
-/-! ### Appendix 2, continued: the normalized distributions `T*_λ`, `U*_λ` (pp. 94–98) -/
+/-! ### Appendix B, continued: the normalized distributions `T*_λ`, `U*_λ` (pp. 79–83) -/
 
-/-- **[Bra25, Appendix 2, (ii), p. 94]**: `∂T*_λ = λU*_{λ−1}` for all `λ ∈ ℂ`. -/
+/-- **[Bra25, Appendix B, (ii), p. 80]**: `∂T*_λ = λU*_{λ−1}` for all `λ ∈ ℂ`. -/
 theorem appendix_2_ii {m : ℕ} (hm : 0 < m) (s : ℂ) : diracD (distTStar m s) = s • distUStar m
     (s - 1) :=
   diracD_distTStar hm s
 
-/-- **[Bra25, Appendix 2, (ii), p. 94]**: `∂U*_λ = −2πT*_{λ−1}` for all `λ ∈ ℂ`. -/
+/-- **[Bra25, Appendix B, (ii), p. 80]**: `∂U*_λ = −2πT*_{λ−1}` for all `λ ∈ ℂ`. -/
 theorem appendix_2_ii_diracD_distUStar {m : ℕ} (s : ℂ) : diracD (distUStar m s) =
     (-2 * (Real.pi : ℂ)) • distTStar m (s - 1) :=
   diracD_distUStar s
 
-/-- **[Bra25, Appendix 2, (i), p. 94]**: `xT*_λ = (λ + m)/(2π) U*_{λ+1}` for all `λ ∈ ℂ`. -/
+/-- **[Bra25, Appendix B, (i), p. 80]**: `xT*_λ = (λ + m)/(2π) U*_{λ+1}` for all `λ ∈ ℂ`. -/
 theorem appendix_2_i {m : ℕ} (s : ℂ) : vecMulD (distTStar m s) = ((s + m) / (2 * Real.pi)) •
     distUStar m (s + 1) :=
   vecMulD_distTStar s
 
-/-- **[Bra25, Appendix 2, (i), p. 94]**: `xU*_λ = −T*_{λ+1}` for all `λ ∈ ℂ`. -/
+/-- **[Bra25, Appendix B, (i), p. 80]**: `xU*_λ = −T*_{λ+1}` for all `λ ∈ ℂ`. -/
 theorem appendix_2_i_vecMulD_distUStar {m : ℕ} (hm : 0 < m) (s : ℂ) : vecMulD (distUStar m s) =
     -distTStar m (s + 1) :=
   vecMulD_distUStar hm s
 
-/-- **[Bra25, Appendix 2, (i), p. 94]**: `U*_λx = xU*_λ = −T*_{λ+1}` for all `λ ∈ ℂ` (`x` acting from the right).
+/-- **[Bra25, Appendix B, (i), p. 80]**: `U*_λx = xU*_λ = −T*_{λ+1}` for all `λ ∈ ℂ` (`x` acting from the right).
 -/
 theorem appendix_2_i_rightVecMulD_distUStar {m : ℕ} (hm : 0 < m) (s : ℂ) : rightVecMulD
     (distUStar m s) = -distTStar m (s + 1) :=
   rightVecMulD_distUStar hm s
 
-/-- **[Bra25, Appendix 2, (ii), p. 94]**: `U*_λ∂ = ∂U*_λ = −2πT*_{λ−1}` for all `λ ∈ ℂ` (`∂` acting from the
+/-- **[Bra25, Appendix B, (ii), p. 80]**: `U*_λ∂ = ∂U*_λ = −2πT*_{λ−1}` for all `λ ∈ ℂ` (`∂` acting from the
 right). -/
 theorem appendix_2_ii_rightDiracD_distUStar {m : ℕ} (s : ℂ) : rightDiracD (distUStar m s) =
     (-2 * (Real.pi : ℂ)) • distTStar m (s - 1) :=
   rightDiracD_distUStar s
 
-/-- **[Bra25, Appendix 2, (iii), p. 95]**: `ET*_λ = λT*_λ` for all `λ ∈ ℂ` (new in [Bra25]). -/
+/-- **[Bra25, Appendix B, (iii), p. 80]**: `ET*_λ = λT*_λ` for all `λ ∈ ℂ` (new in [Bra25]). -/
 theorem appendix_2_iii {m : ℕ} (s : ℂ) : eulerD (distTStar m s) = s • distTStar m s :=
   eulerD_distTStar s
 
-/-- **[Bra25, Appendix 2, (iii), p. 95]**: `EU*_λ = λU*_λ` for all `λ ∈ ℂ` (new in [Bra25]). -/
+/-- **[Bra25, Appendix B, (iii), p. 80]**: `EU*_λ = λU*_λ` for all `λ ∈ ℂ` (new in [Bra25]). -/
 theorem appendix_2_iii_eulerD_distUStar {m : ℕ} (hm : 0 < m) (s : ℂ) :
     eulerD (distUStar m s) = s • distUStar m s :=
   eulerD_distUStar hm s
 
-/-- **[Bra25, Appendix 2, (iv), p. 95]**: `ΓT*_λ = 0` for all `λ ∈ ℂ` (new in [Bra25]). -/
+/-- **[Bra25, Appendix B, (iv), p. 80]**: `ΓT*_λ = 0` for all `λ ∈ ℂ` (new in [Bra25]). -/
 theorem appendix_2_iv {m : ℕ} (s : ℂ) : gammaD (distTStar m s) = 0 :=
   gammaD_distTStar s
 
-/-- **[Bra25, Appendix 2, (iv), p. 95]**: `ΓU*_λ = (m − 1)U*_λ` for all `λ ∈ ℂ` (new in [Bra25]). -/
+/-- **[Bra25, Appendix B, (iv), p. 80]**: `ΓU*_λ = (m − 1)U*_λ` for all `λ ∈ ℂ` (new in [Bra25]). -/
 theorem appendix_2_iv_gammaD_distUStar {m : ℕ} (s : ℂ) :
     gammaD (distUStar m s) = ((m : ℂ) - 1) • distUStar m s :=
   gammaD_distUStar s
 
-/-- **[Bra25, Appendix 2, (v), p. 95]**: `ΔT*_λ = 2πλT*_{λ−2}` for all `λ ∈ ℂ`. -/
+/-- **[Bra25, Appendix B, (v), p. 80]**: `ΔT*_λ = 2πλT*_{λ−2}` for all `λ ∈ ℂ`. -/
 theorem appendix_2_v {m : ℕ} (hm : 0 < m) (s : ℂ) : lapD (distTStar m s) = (2 * Real.pi * s : ℂ) •
     distTStar m (s - 2) :=
   lapD_distTStar hm s
 
-/-- **[Bra25, Appendix 2, (v), p. 95]**: `ΔU*_λ = 2π(λ − 1)U*_{λ−2}` for all `λ ∈ ℂ`. -/
+/-- **[Bra25, Appendix B, (v), p. 80]**: `ΔU*_λ = 2π(λ − 1)U*_{λ−2}` for all `λ ∈ ℂ`. -/
 theorem appendix_2_v_lapD_distUStar {m : ℕ} (hm : 0 < m) (s : ℂ) : lapD (distUStar m s) =
     (2 * Real.pi * (s - 1) : ℂ) • distUStar m (s - 2) :=
   lapD_distUStar hm s
 
-/-- **[Bra25, Appendix 2, (vi), p. 95]**: `F[T*_λ] = T*_{−λ−m}`, through the tempered `tStar`: `T*_λ` and
+/-- **[Bra25, Appendix B, (vi), p. 80]**: `F[T*_λ] = T*_{−λ−m}`, through the tempered `tStar`: `T*_λ` and
 `T*_{−λ−m}` are `tStar_λ`, `tStar_{−λ−m}` on test functions, and `F[tStar_λ] = tStar_{−λ−m}`
 (`fourier_tStar`, `F[f](y) = ∫ f(x)e^{−2πi⟨x, y⟩}dx`, the transform the paper attaches to
 "property (iv)"). -/
@@ -3521,7 +3580,7 @@ theorem appendix_2_vi {m : ℕ} (hm : 0 < m) (s : ℂ) :
     (testSchwartz φ.contDiff φ.hasCompactSupport) • (1 : ComplexClifford m) :=
   fourier_distTStar hm s
 
-/-- **[Bra25, Appendix 2, (vi), p. 95]**: `F[U*_λ] = −iU*_{−λ−m}`, through the tempered `uStar`, coordinatewise:
+/-- **[Bra25, Appendix B, (vi), p. 80]**: `F[U*_λ] = −iU*_{−λ−m}`, through the tempered `uStar`, coordinatewise:
 `F[uStar_{λ,j}] = −i uStar_{−λ−m,j}` (`fourier_uStar`). -/
 theorem appendix_2_vi_fourier_distUStar {m : ℕ} (hm : 0 < m) (s : ℂ) :
     (∀ φ : 𝓓(euclideanOpens m, ℝ), distUStar m s φ = ∑ j, ClassicalAnalysis.uStar
@@ -3535,13 +3594,13 @@ theorem appendix_2_vi_fourier_distUStar {m : ℕ} (hm : 0 < m) (s : ℂ) :
     (testSchwartz φ.contDiff φ.hasCompactSupport) • cliffordE j :=
   fourier_distUStar hm s
 
-/-- **[Bra25, Proposition 4, p. 95]**: `x⁻¹T*_λ ∋ −U*_{λ−1}` for all `λ`, and
+/-- **[Bra25, Proposition A1, p. 80]**: `x⁻¹T*_λ ∋ −U*_{λ−1}` for all `λ`, and
 `x⁻¹U*_λ ∋ 2π/(λ + m − 1) T*_{λ−1}` for `λ ≠ −m + 1`. -/
 theorem proposition_4 {m : ℕ} (hm : 0 < m) (s : ℂ) : -distUStar m (s - 1) ∈ divX (distTStar m s) ∧
     (s ≠ 1 - m → ((2 * Real.pi) / (s + m - 1) : ℂ) • distTStar m (s - 1) ∈ divX (distUStar m s)) :=
   divX_distTStar_distUStar hm s
 
-/-- **[Bra25, Remark 12, p. 96]**: `U*_{−m+1} = πU_{−m+1}`, `x⁻¹U_{−m+1} ∋ T_{−m} + δc` for all `c`, and
+/-- **[Bra25, Remark A1, p. 81]**: `U*_{−m+1} = πU_{−m+1}`, `x⁻¹U_{−m+1} ∋ T_{−m} + δc` for all `c`, and
 `δ = T*_{−m}/(π^{m/2}/Γ(m/2))`, so that the class `x⁻¹U*_{−m+1}` contains `πT_{−m}`, which is not in
 the family `T*_λ`. -/
 theorem remark_12 {m : ℕ} (c : ComplexClifford m) : distUStar m (1 - m) = (Real.pi : ℂ) • distU m
@@ -3549,7 +3608,7 @@ theorem remark_12 {m : ℕ} (c : ComplexClifford m) : distUStar m (1 - m) = (Rea
     (-(m : ℂ)) = ((tStarDeltaCoeff m 0 : ℝ) : ℂ) • deltaD m :=
   distUStar_one_sub_eq_pi_smul_distU c
 
-/-- **[Bra25, Proposition 5, p. 96]**: `DT*_λ ∋ (λ + m − 1)U*_{λ−1}` for all `λ`, and
+/-- **[Bra25, Proposition A2, p. 81]**: `DT*_λ ∋ (λ + m − 1)U*_{λ−1}` for all `λ`, and
 `DU*_λ ∋ −2πλ/(λ + m − 1) T*_{λ−1}` for `λ ≠ −m + 1` (`D` on distributions is a class). -/
 theorem proposition_5 {m : ℕ} (hm : 0 < m) (s : ℂ) : (s + m - 1) • distUStar m (s - 1) ∈
     signumDiracD (distTStar m s) ∧
@@ -3557,26 +3616,26 @@ theorem proposition_5 {m : ℕ} (hm : 0 < m) (s : ℂ) : (s + m - 1) • distUSt
     (distUStar m s)) :=
   signumDiracD_distTStar_distUStar hm s
 
-/-- **[Bra25, Lemma 6, p. 97]**: `(T*_λ)^∨ = ωT*_λ = ˢU*_λ` for all `λ`. -/
+/-- **[Bra25, Lemma A4, p. 82]**: `(T*_λ)^∨ = ωT*_λ = ˢU*_λ` for all `λ`. -/
 theorem lemma_6 {m : ℕ} (s : ℂ) : vee (distTStar m s) = signumUStar m s :=
   vee_distTStar s
 
-/-- **[Bra25, Lemma 6, p. 97]**: `(U*_λ)^∨ = ωU*_λ = −ˢT*_λ` for all `λ`. -/
+/-- **[Bra25, Lemma A4, p. 82]**: `(U*_λ)^∨ = ωU*_λ = −ˢT*_λ` for all `λ`. -/
 theorem lemma_6_U {m : ℕ} (s : ℂ) : vee (distUStar m s) = -signumTStar m s :=
   vee_distUStar s
 
-/-- **[Bra25, Proposition 6, p. 97]**: `xˢT*_λ = ˢU*_{λ+1}` and `xˢU*_λ = −(λ + m)/(2π) ˢT*_{λ+1}` for all
+/-- **[Bra25, Proposition A3, p. 82]**: `xˢT*_λ = ˢU*_{λ+1}` and `xˢU*_λ = −(λ + m)/(2π) ˢT*_{λ+1}` for all
 `λ`. -/
 theorem proposition_6 {m : ℕ} (hm : 0 < m) (s : ℂ) : sVecMul (signumTStar m s) = signumUStar m
     (s + 1) ∧ sVecMul (signumUStar m s) = -((s + m) / (2 * Real.pi) : ℂ) • signumTStar m (s + 1) :=
   sVecMul_signumTStar_signumUStar hm s
 
-/-- **[Bra25, Proposition 7, p. 97]**: `DˢT*_λ = 2πˢU*_{λ−1}` and `DˢU*_λ = −λˢT*_{λ−1}` for all `λ`. -/
+/-- **[Bra25, Proposition A4, p. 82]**: `DˢT*_λ = 2πˢU*_{λ−1}` and `DˢU*_λ = −λˢT*_{λ−1}` for all `λ`. -/
 theorem proposition_7 {m : ℕ} (hm : 0 < m) (s : ℂ) : sDirac (signumTStar m s) = (2 * Real.pi : ℂ) •
     signumUStar m (s - 1) ∧ sDirac (signumUStar m s) = -s • signumTStar m (s - 1) :=
   sDirac_signumTStar_signumUStar hm s
 
-/-- **[Bra25, Proposition 8, p. 98]**: for `λ ≠ −m + 1`, `x⁻¹ˢT*_λ ∋ −2π/(λ + m − 1) ˢU*_{λ−1}` and
+/-- **[Bra25, Proposition A5, p. 83]**: for `λ ≠ −m + 1`, `x⁻¹ˢT*_λ ∋ −2π/(λ + m − 1) ˢU*_{λ−1}` and
 `∂ˢT*_λ ∋ 2πλ/(λ + m − 1) ˢU*_{λ−1}`; for all `λ`, `x⁻¹ˢU*_λ ∋ ˢT*_{λ−1}` and
 `∂ˢU*_λ ∋ −(λ + m − 1)ˢT*_{λ−1}` (`x⁻¹` and `∂` on signumdistributions are classes). -/
 theorem proposition_8 {m : ℕ} (hm : 0 < m) (s : ℂ) :
@@ -3586,9 +3645,9 @@ theorem proposition_8 {m : ℕ} (hm : 0 < m) (s : ℂ) :
     signumTStar m (s - 1) ∈ sDiracClass (signumUStar m s) :=
   sDivX_sDiracClass_signumTStar_signumUStar hm s
 
-/-! ### Appendix 3: spherical means (pp. 98–99) -/
+/-! ### Appendix C: spherical means (pp. 83–84) -/
 
-/-- **[Bra25, Definition 17, p. 98]**: the spherical means
+/-- **[Bra25, Definition A2, p. 83]**: the spherical means
 `Σ⁰[φ](r) = (1/a_m)∫_{S^{m−1}} φ(rω) dS_ω` and `Σ¹[φ](r) = (1/a_m)∫_{S^{m−1}} ωφ(rω) dS_ω`, the
 latter coordinate by coordinate; they are defined for every real `r`. -/
 theorem definition_17 {m : ℕ} (φ : EuclideanPoint m → ℝ) (r : ℝ) :
@@ -3597,63 +3656,63 @@ theorem definition_17 {m : ℕ} (φ : EuclideanPoint m → ℝ) (r : ℝ) :
         ∫ w, (w : EuclideanSpace ℝ (Fin m)) j * φ (r • euclideanSpaceEquiv m w) ∂sphereMeasure m :=
   ⟨rfl, fun _ => rfl⟩
 
-/-- **[Bra25, Appendix 3, p. 98]**: `Σ⁰[φ](0) = φ(0)` and `Σ¹[φ](0) = 0`, `∫_{S^{m−1}} ω dS_ω`
+/-- **[Bra25, Appendix C, p. 83]**: `Σ⁰[φ](0) = φ(0)` and `Σ¹[φ](0) = 0`, `∫_{S^{m−1}} ω dS_ω`
 vanishing. -/
 theorem appendix_3_zero {m : ℕ} (hm : 0 < m) (φ : EuclideanPoint m → ℝ) :
     sphericalMean m φ 0 = φ 0 ∧ (∀ j, sphericalMeanCoord m j φ 0 = 0) ∧
       ∀ j : Fin m, ∫ w : unitSphere m, (w : EuclideanSpace ℝ (Fin m)) j ∂sphereMeasure m = 0 :=
   sphericalMean_zero hm φ
 
-/-- **[Bra25, Appendix 3, p. 98]**: for `r < 0` the spherical mean `Σ⁰[φ]` is the even extension,
+/-- **[Bra25, Appendix C, p. 83]**: for `r < 0` the spherical mean `Σ⁰[φ]` is the even extension,
 `a_mΣ⁰[φ](−r) = a_mΣ⁰[φ](r)`. -/
 theorem appendix_3_even {m : ℕ} (φ : EuclideanPoint m → ℝ) (r : ℝ) :
     sphereIntegralRadial m φ (-r) = sphereIntegralRadial m φ r :=
   sphereIntegralRadial_neg φ r
 
-/-- **[Bra25, Appendix 3, p. 98]**: for `r < 0` the spherical mean `Σ¹[φ]` is the odd extension,
+/-- **[Bra25, Appendix C, p. 83]**: for `r < 0` the spherical mean `Σ¹[φ]` is the odd extension,
 `a_mΣ¹[φ](−r) = −a_mΣ¹[φ](r)`, in coordinates. -/
 theorem appendix_3_odd {m : ℕ} (j : Fin m) (φ : EuclideanPoint m → ℝ) (r : ℝ) :
     sphereIntegralRadialCoord m j φ (-r) = -sphereIntegralRadialCoord m j φ r :=
   sphereIntegralRadialCoord_neg j φ r
 
-/-- **[Bra25, Lemma 7, p. 99]**: `Σ⁰[ωφ] = Σ¹[φ]`, in coordinates, `r > 0` ([Bra24c, Lemma 5]). -/
+/-- **[Bra25, Lemma A5, p. 83]**: `Σ⁰[ωφ] = Σ¹[φ]`, in coordinates, `r > 0` ([Bra24c, Lemma 5]). -/
 theorem lemma_7 {m : ℕ} (j : Fin m) (φ : EuclideanPoint m → ℝ) {r : ℝ} (hr : 0 < r) :
     sphericalMean m (fun x => x j / euclideanNorm x * φ x) r = sphericalMeanCoord m j φ r :=
   sphericalMean_omega_mul j φ hr
 
-/-- **[Bra25, Lemma 7, p. 99]**: `Σ¹[ωφ] = −Σ⁰[φ]`, its scalar part: `Σⱼ Σ¹ⱼ[ωⱼφ] = Σ⁰[φ]`, `r > 0`
+/-- **[Bra25, Lemma A5, p. 83]**: `Σ¹[ωφ] = −Σ⁰[φ]`, its scalar part: `Σⱼ Σ¹ⱼ[ωⱼφ] = Σ⁰[φ]`, `r > 0`
 ([Bra24c, Lemma 5]). -/
 theorem lemma_7_coord {m : ℕ} (φ : EuclideanPoint m → ℝ) {r : ℝ} (hr : 0 < r) (hφ : Continuous φ) :
     ∑ j, sphericalMeanCoord m j (fun x => x j / euclideanNorm x * φ x) r = sphericalMean m φ r :=
   sum_sphericalMeanCoord_omega_mul φ hr hφ
 
-/-- **[Bra25, Lemma 7, p. 99]**: `Σ¹[ωφ] = −Σ⁰[φ]` is scalar, its bivector part vanishing:
+/-- **[Bra25, Lemma A5, p. 83]**: `Σ¹[ωφ] = −Σ⁰[φ]` is scalar, its bivector part vanishing:
 `Σ¹ⱼ[ωₖφ] = Σ¹ₖ[ωⱼφ]`. -/
 theorem lemma_7_bivector {m : ℕ} (j k : Fin m) (φ : EuclideanPoint m → ℝ) (r : ℝ) :
     sphericalMeanCoord m j (fun x => x k / euclideanNorm x * φ x) r =
       sphericalMeanCoord m k (fun x => x j / euclideanNorm x * φ x) r :=
   sphericalMeanCoord_omega_mul_comm j k φ r
 
-/-- **[Bra25, Lemma 8, p. 99]**: `Σ⁰[∂_ωφ] = (m − 1)Σ¹[φ]`, in coordinates and times `a_m`, `r > 0`
+/-- **[Bra25, Lemma A6, p. 83]**: `Σ⁰[∂_ωφ] = (m − 1)Σ¹[φ]`, in coordinates and times `a_m`, `r > 0`
 ([Bra24c, Lemma 6], [BDS04, Proposition 3.1 (iii)]). -/
 theorem lemma_8 {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ) (j : Fin m)
     {r : ℝ} (hr : 0 < r) :
     sphereIntegralRadial m (angularDeriv m j φ) r = ((m : ℝ) - 1) * sphereIntegralRadialCoord m j φ r :=
   sphereIntegralRadial_angularDeriv hm hφ j hr
 
-/-- **[Bra25, Lemma 8, p. 99]**: `Σ¹[∂_ωφ] = 0`, its scalar part times `a_m`, `r > 0`. -/
+/-- **[Bra25, Lemma A6, p. 83]**: `Σ¹[∂_ωφ] = 0`, its scalar part times `a_m`, `r > 0`. -/
 theorem lemma_8_coord {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ) {r : ℝ}
     (hr : 0 < r) : ∑ j, sphereIntegralRadialCoord m j (angularDeriv m j φ) r = 0 :=
   sum_sphereIntegralRadialCoord_angularDeriv hφ hr
 
-/-- **[Bra25, Lemma 8, p. 99]**: `Σ¹[∂_ωφ] = 0`, its bivector part, `r > 0`. -/
+/-- **[Bra25, Lemma A6, p. 83]**: `Σ¹[∂_ωφ] = 0`, its bivector part, `r > 0`. -/
 theorem lemma_8_bivector {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ) (j k : Fin m)
     {r : ℝ} (hr : 0 < r) :
     sphereIntegralRadialCoord m j (angularDeriv m k φ) r =
       sphereIntegralRadialCoord m k (angularDeriv m j φ) r :=
   sphereIntegralRadialCoord_angularDeriv_comm hφ j k hr
 
-/-- **[Bra25, Lemma 9, p. 99]**: `Σ⁰[∂φ] = (∂_r + (m − 1)/r)Σ¹[φ]`, in coordinates, times `a_m` and
+/-- **[Bra25, Lemma A7, p. 83]**: `Σ⁰[∂φ] = (∂_r + (m − 1)/r)Σ¹[φ]`, in coordinates, times `a_m` and
 `r` ([Bra24c, Lemma 7], [BDS04, Proposition 3.1 (i)]). -/
 theorem lemma_9 {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ) (j : Fin m)
     {r : ℝ} (hr : 0 < r) :
@@ -3662,20 +3721,20 @@ theorem lemma_9 {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0 < m) (hφ : Co
         ((m : ℝ) - 1) * sphereIntegralRadialCoord m j φ r :=
   mul_sphereIntegralRadial_coordDeriv hm hφ j hr
 
-/-- **[Bra25, Lemma 9, p. 99]**: `Σ¹[∂φ] = −∂_rΣ⁰[φ]`, the scalar part times `a_m` and `r`. -/
+/-- **[Bra25, Lemma A7, p. 83]**: `Σ¹[∂φ] = −∂_rΣ⁰[φ]`, the scalar part times `a_m` and `r`. -/
 theorem lemma_9_coord {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ) (r : ℝ) :
     r * ∑ j, sphereIntegralRadialCoord m j (coordDeriv j φ) r =
       r * deriv (sphereIntegralRadial m φ) r :=
   mul_sum_sphereIntegralRadialCoord_coordDeriv hφ r
 
-/-- **[Bra25, Lemma 9, p. 99]**: `Σ¹[∂φ]` is scalar, its bivector part vanishing. -/
+/-- **[Bra25, Lemma A7, p. 83]**: `Σ¹[∂φ]` is scalar, its bivector part vanishing. -/
 theorem lemma_9_bivector {m : ℕ} {φ : EuclideanPoint m → ℝ} (hφ : ContDiff ℝ ∞ φ) (r : ℝ)
     (j k : Fin m) :
     sphereIntegralRadialCoord m j (coordDeriv k φ) r =
       sphereIntegralRadialCoord m k (coordDeriv j φ) r :=
   sphereIntegralRadialCoord_coordDeriv_comm hφ k j r
 
-/-- **[Bra25, Lemma 10, p. 99]**: `{∂_r^{2ℓ}Σ⁰[φ](r)}_{r=0} = (−1)^ℓ (2ℓ)!(m + 2ℓ)/C(m, ℓ)
+/-- **[Bra25, Lemma A8, p. 84]**: `{∂_r^{2ℓ}Σ⁰[φ](r)}_{r=0} = (−1)^ℓ (2ℓ)!(m + 2ℓ)/C(m, ℓ)
 {∂^{2ℓ}φ(x)}_{x=0}`, `{∂^{2ℓ}φ}(0) = (−1)^ℓΔ^ℓφ(0)`. -/
 theorem lemma_10 {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ) (l : ℕ) :
     iteratedDeriv (2 * l) (sphericalMean m φ) 0 =
@@ -3683,23 +3742,23 @@ theorem lemma_10 {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0 < m) (hφ : C
         ((-1) ^ l * (hessianTrace^[l] φ) 0) :=
   iteratedDeriv_two_mul_sphericalMean_zero hm hφ l
 
-/-- **[Bra25, Lemma 10, p. 99]**: `{∂_r^{2ℓ+1}Σ⁰[φ](r)}_{r=0} = 0`. -/
+/-- **[Bra25, Lemma A8, p. 84]**: `{∂_r^{2ℓ+1}Σ⁰[φ](r)}_{r=0} = 0`. -/
 theorem lemma_10_odd {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ)
     (hcs : HasCompactSupport φ) (l : ℕ) : iteratedDeriv (2 * l + 1) (sphericalMean m φ) 0 = 0 :=
   (sphericalMean_taylor hm hφ hcs).2.2.2.1 (2 * l + 1) (odd_two_mul_add_one l)
 
-/-- **[Bra25, Lemma 10, p. 99]**: `C(m, ℓ) = 2^ℓ ℓ! m(m + 2)⋯(m + 2ℓ)`. -/
+/-- **[Bra25, Lemma A8, p. 84]**: `C(m, ℓ) = 2^ℓ ℓ! m(m + 2)⋯(m + 2ℓ)`. -/
 theorem lemma_10_constant {m : ℕ} (hm : 0 < m) (l : ℕ) :
     cmlCoeff m l = 2 ^ l * l.factorial * ∏ i ∈ Finset.range (l + 1), ((m : ℝ) + 2 * i) :=
   cmlCoeff_eq_prod hm l
 
-/-- **[Bra25, Lemma 11, p. 99]**: `{∂_r^{2ℓ}Σ¹[φ](r)}_{r=0} = 0`, in coordinates. -/
+/-- **[Bra25, Lemma A9, p. 84]**: `{∂_r^{2ℓ}Σ¹[φ](r)}_{r=0} = 0`, in coordinates. -/
 theorem lemma_11_even {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ)
     (hcs : HasCompactSupport φ) (j : Fin m) (l : ℕ) :
     iteratedDeriv (2 * l) (sphericalMeanCoord m j φ) 0 = 0 :=
   (sphericalMeanCoord_taylor hm hφ hcs j).2.2.2.1 (2 * l) (even_two_mul l)
 
-/-- **[Bra25, Lemma 11, p. 99]**: `{∂_r^{2ℓ+1}Σ¹[φ](r)}_{r=0} = (−1)^ℓ (2ℓ + 1)!/C(m, ℓ)
+/-- **[Bra25, Lemma A9, p. 84]**: `{∂_r^{2ℓ+1}Σ¹[φ](r)}_{r=0} = (−1)^ℓ (2ℓ + 1)!/C(m, ℓ)
 {∂^{2ℓ+1}φ(x)}_{x=0}`, in coordinates, `{∂^{2ℓ+1}φ}ⱼ(0) = (−1)^ℓ∂ⱼΔ^ℓφ(0)`. -/
 theorem lemma_11 {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ)
     (j : Fin m) (l : ℕ) :
@@ -3708,19 +3767,19 @@ theorem lemma_11 {m : ℕ} {φ : EuclideanPoint m → ℝ} (hm : 0 < m) (hφ : C
         ((-1) ^ l * coordDeriv j (hessianTrace^[l] φ) 0) :=
   iteratedDeriv_two_mul_add_one_sphericalMeanCoord_zero hm hφ j l
 
-/-! ### Appendix 4: some specific distributions (pp. 99–107) -/
+/-! ### Appendix D: some specific distributions (pp. 84–88) -/
 
-/-- **[Bra25, Appendix 4]**: `⟨T₀, φ⟩ = ∫φ`, so `T₀ = 1`. -/
+/-- **[Bra25, Appendix D]**: `⟨T₀, φ⟩ = ∫φ`, so `T₀ = 1`. -/
 theorem appendix_4_T_zero {m : ℕ} (hm : 0 < m) (φ : 𝓓(euclideanOpens m, ℝ)) : radialFamilyT m 0 φ =
     ((∫ y, φ y : ℝ) : ℂ) :=
   distT_zero_apply_eq_integral hm φ
 
-/-- **[Bra25, Appendix 4]**: `⟨U₀, φ⟩ⱼ = ∫ωⱼφ`, so `U₀ = ω`. -/
+/-- **[Bra25, Appendix D]**: `⟨U₀, φ⟩ⱼ = ∫ωⱼφ`, so `U₀ = ω`. -/
 theorem appendix_4_U_zero_integral {m : ℕ} (hm : 0 < m) (φ : 𝓓(euclideanOpens m, ℝ)) (j : Fin m) :
     radialFamilyU m j 0 φ = ((∫ y, y j / euclideanNorm y * φ y : ℝ) : ℂ) :=
   distU_zero_apply_eq_integral hm φ j
 
-/-- **[Bra25, Appendix 4], `U₀ = ω`** (`m ≥ 2`): `xU₀ = −T₁`, `∂U₀ = −(m − 1)T_{−1}`,
+/-- **[Bra25, Appendix D], `U₀ = ω`** (`m ≥ 2`): `xU₀ = −T₁`, `∂U₀ = −(m − 1)T_{−1}`,
 `ΔU₀ = −(m − 1)U_{−2}`, `EU₀ = 0`, `ΓU₀ = (m − 1)U₀`, `Δ*U₀ = −(m − 1)U₀`. -/
 theorem appendix_4_U_zero {m : ℕ} (hm : 2 ≤ m) : vecMulD (distU m 0) = -distT m 1 ∧ diracD
     (distU m 0) = -((m : ℂ) - 1) • distT m (-1) ∧ lapD (distU m 0) = -((m : ℂ) - 1) • distU m (-2) ∧
@@ -3728,7 +3787,7 @@ theorem appendix_4_U_zero {m : ℕ} (hm : 2 ≤ m) : vecMulD (distU m 0) = -dist
     (distU m 0) = -((m : ℂ) - 1) • distU m 0 :=
   distU_zero_operators hm
 
-/-- **[Bra25, Appendix 4], `T_{−m+2} = 1/r^{m−2}`**: `xT_{−m+2} = U_{−m+3}`,
+/-- **[Bra25, Appendix D], `T_{−m+2} = 1/r^{m−2}`**: `xT_{−m+2} = U_{−m+3}`,
 `∂T_{−m+2} = −(m − 2)U_{−m+1}`, `ΔT_{−m+2} = −a_m(m − 2)δ`, `ET_{−m+2} = −(m − 2)T_{−m+2}`,
 `ΓT_{−m+2} = 0`, `Δ*T_{−m+2} = 0`. -/
 theorem appendix_4_T_two_sub {m : ℕ} : vecMulD (distT m (2 - m)) = distU m (3 - m) ∧ diracD
@@ -3737,7 +3796,7 @@ theorem appendix_4_T_two_sub {m : ℕ} : vecMulD (distT m (2 - m)) = distU m (3 
     distT m (2 - m) ∧ gammaD (distT m (2 - m)) = 0 ∧ lapBeltramiD (distT m (2 - m)) = 0 :=
   distT_two_sub_operators
 
-/-- **[Bra25, Appendix 4], `T_{−m+1} = 1/r^{m−1}`**: `xT_{−m+1} = U_{−m+2}`,
+/-- **[Bra25, Appendix D], `T_{−m+1} = 1/r^{m−1}`**: `xT_{−m+1} = U_{−m+2}`,
 `∂T_{−m+1} = −(m − 1)U_{−m}`, `ΔT_{−m+1} = (m − 1)T_{−m−1}`, `ET_{−m+1} = −(m − 1)T_{−m+1}`,
 `ΓT_{−m+1} = 0`, `Δ*T_{−m+1} = 0`. -/
 theorem appendix_4_T_one_sub {m : ℕ} : vecMulD (distT m (1 - m)) = distU m (2 - m) ∧ diracD
@@ -3746,7 +3805,7 @@ theorem appendix_4_T_one_sub {m : ℕ} : vecMulD (distT m (1 - m)) = distU m (2 
     (distT m (1 - m)) = 0 ∧ lapBeltramiD (distT m (1 - m)) = 0 :=
   distT_one_sub_operators
 
-/-- **[Bra25, Appendix 4], `U_{−m+1} = ω/r^{m−1}`**: `xU_{−m+1} = −T_{−m+2}`, `∂U_{−m+1} = −a_mδ`,
+/-- **[Bra25, Appendix D], `U_{−m+1} = ω/r^{m−1}`**: `xU_{−m+1} = −T_{−m+2}`, `∂U_{−m+1} = −a_mδ`,
 `ΔU_{−m+1} = a_m∂δ`, `EU_{−m+1} = −(m − 1)U_{−m+1}`, `ΓU_{−m+1} = (m − 1)U_{−m+1}`,
 `Δ*U_{−m+1} = −(m − 1)U_{−m+1}`. -/
 theorem appendix_4_U_one_sub {m : ℕ} (hm : 0 < m) : vecMulD (distU m (1 - m)) = -distT m (2 - m) ∧
@@ -3756,7 +3815,7 @@ theorem appendix_4_U_one_sub {m : ℕ} (hm : 0 < m) : vecMulD (distU m (1 - m)) 
     (distU m (1 - m)) = -((m : ℂ) - 1) • distU m (1 - m) :=
   distU_one_sub_operators hm
 
-/-- **[Bra25, Appendix 4], `T_{−m}`**: `xT_{−m} = U_{−m+1}`, `∂T_{−m} = −mU_{−m−1} − (1/m)a_m∂δ`,
+/-- **[Bra25, Appendix D], `T_{−m}`**: `xT_{−m} = U_{−m+1}`, `∂T_{−m} = −mU_{−m−1} − (1/m)a_m∂δ`,
 `ET_{−m} = −mT_{−m} + a_mδ`, `ΓT_{−m} = 0`, `Δ*T_{−m} = 0`. -/
 theorem appendix_4_T_neg {m : ℕ} (hm : 0 < m) : vecMulD (distT m (-(m : ℂ))) = distU m (1 - m) ∧
     diracD (distT m (-(m : ℂ))) = -(m : ℂ) • distU m (-(m : ℂ) - 1) - ((sphereArea m / m : ℝ) : ℂ) •
@@ -3765,7 +3824,7 @@ theorem appendix_4_T_neg {m : ℕ} (hm : 0 < m) : vecMulD (distT m (-(m : ℂ)))
     (distT m (-(m : ℂ))) = 0 :=
   distT_neg_operators hm
 
-/-- **[Bra25, Appendix 4], `U_{−m} = Pv ω/r^m`**: `xU_{−m} = −T_{−m+1}`, `∂U_{−m} = T_{−m−1}`,
+/-- **[Bra25, Appendix D], `U_{−m} = Pv ω/r^m`**: `xU_{−m} = −T_{−m+1}`, `∂U_{−m} = T_{−m−1}`,
 `ΔU_{−m} = (m + 1)U_{−m−2}`, `EU_{−m} = −mU_{−m}`, `ΓU_{−m} = (m − 1)U_{−m}`,
 `Δ*U_{−m} = −(m − 1)U_{−m}`. -/
 theorem appendix_4_U_neg {m : ℕ} : vecMulD (distU m (-(m : ℂ))) = -distT m (1 - m) ∧ diracD
@@ -3775,7 +3834,7 @@ theorem appendix_4_U_neg {m : ℕ} : vecMulD (distU m (-(m : ℂ))) = -distT m (
     -((m : ℂ) - 1) • distU m (-(m : ℂ)) :=
   distU_neg_operators
 
-/-- **[Bra25, Appendix 4], `T_{−m−1}`**: `xT_{−m−1} = U_{−m}`, `∂T_{−m−1} = −(m + 1)U_{−m−2}`,
+/-- **[Bra25, Appendix D], `T_{−m−1}`**: `xT_{−m−1} = U_{−m}`, `∂T_{−m−1} = −(m + 1)U_{−m−2}`,
 `ΔT_{−m−1} = 3(m + 1)T_{−m−3}`, `ET_{−m−1} = −(m + 1)T_{−m−1}`, `ΓT_{−m−1} = 0`, `Δ*T_{−m−1} = 0`.
 -/
 theorem appendix_4_T_neg_sub_one {m : ℕ} : vecMulD (distT m (-(m : ℂ) - 1)) = distU m (-(m : ℂ)) ∧
@@ -3785,7 +3844,7 @@ theorem appendix_4_T_neg_sub_one {m : ℕ} : vecMulD (distT m (-(m : ℂ) - 1)) 
     (distT m (-(m : ℂ) - 1)) = 0 ∧ lapBeltramiD (distT m (-(m : ℂ) - 1)) = 0 :=
   distT_neg_sub_one_operators
 
-/-- **[Bra25, Appendix 4], `U₀ = ω`, spherical part** (`m ≥ 2`): `(ω∂_r)U₀ = 0`,
+/-- **[Bra25, Appendix D], `U₀ = ω`, spherical part** (`m ≥ 2`): `(ω∂_r)U₀ = 0`,
 `(r⁻¹∂_ω)U₀ = −(m − 1)T_{−1}`, `∂_ωU₀ = −(m − 1)ˢT₀`, `r⁻²Δ*U₀ = −(m − 1)U_{−2}`, `∂_r²U₀ = 0`,
 `r⁻¹∂_rU₀ = 0`, `DU₀ = 0`, `ZU₀ = 0`, `r⁻²Z*U₀ = 0`. -/
 theorem appendix_4_U_zero_spherical {m : ℕ} (hm : 2 ≤ m) : (0 : CliffordDist m) ∈ radialDiracD
@@ -3797,7 +3856,7 @@ theorem appendix_4_U_zero_spherical {m : ℕ} (hm : 2 ≤ m) : (0 : CliffordDist
     (distU m 0) :=
   distU_zero_spherical_operators hm
 
-/-- **[Bra25, Appendix 4], `T_{−m+2} = 1/r^{m−2}`, spherical part**:
+/-- **[Bra25, Appendix D], `T_{−m+2} = 1/r^{m−2}`, spherical part**:
 `(ω∂_r)T_{−m+2} = −(m − 2)U_{−m+1}`, `(r⁻¹∂_ω)T_{−m+2} = 0`,
 `∂_r²T_{−m+2} = (m − 2)(m − 1)T_{−m} − a_m(m − 2)δ`, `r⁻¹∂_rT_{−m+2} = −(m − 2)T_{−m}`,
 `r⁻²Δ*T_{−m+2} = 0`, `DT_{−m+2} = U_{−m+1}`, `ZT_{−m+2} = −(m − 1)T_{−m} + a_mδ`,
@@ -3813,7 +3872,7 @@ theorem appendix_4_T_two_sub_spherical {m : ℕ} (hm : 0 < m) : -((m : ℂ) - 2)
     (distT m (2 - m)) :=
   distT_two_sub_spherical_operators hm
 
-/-- **[Bra25, Appendix 4], `T_{−m+1} = 1/r^{m−1}`, spherical part**:
+/-- **[Bra25, Appendix D], `T_{−m+1} = 1/r^{m−1}`, spherical part**:
 `(ω∂_r)T_{−m+1} = −(m − 1)U_{−m}`, `(r⁻¹∂_ω)T_{−m+1} = 0`, `∂_r²T_{−m+1} = (m − 1)mT_{−m−1}`,
 `r⁻¹∂_rT_{−m+1} = −(m − 1)T_{−m−1}`, `r⁻²Δ*T_{−m+1} = 0`, `DT_{−m+1} = 0`, `ZT_{−m+1} = 0`,
 `r⁻²Z*T_{−m+1} = −(m − 1)T_{−m−1}`. -/
@@ -3826,7 +3885,7 @@ theorem appendix_4_T_one_sub_spherical {m : ℕ} : -((m : ℂ) - 1) • distU m 
     (distT m (1 - m)) :=
   distT_one_sub_spherical_operators
 
-/-- **[Bra25, Appendix 4], `U_{−m+1} = ω/r^{m−1}`, spherical part**:
+/-- **[Bra25, Appendix D], `U_{−m+1} = ω/r^{m−1}`, spherical part**:
 `(ω∂_r)U_{−m+1} = (m − 1)T_{−m} − a_mδ`, `(r⁻¹∂_ω)U_{−m+1} = −(m − 1)T_{−m}`,
 `r⁻²Δ*U_{−m+1} = −(m − 1)U_{−m−1}`, `∂_r²U_{−m+1} = (m − 1)mU_{−m−1} + ((2m − 1)/m)a_m∂δ`,
 `r⁻¹∂_rU_{−m+1} = −(m − 1)U_{−m−1} − (1/m)a_m∂δ`, `DU_{−m+1} = (m − 1)T_{−m} − a_mδ`,
@@ -3843,7 +3902,7 @@ theorem appendix_4_U_one_sub_spherical {m : ℕ} (hm : 0 < m) : ((m : ℂ) - 1) 
     (0 : CliffordDist m) ∈ zStarOverR2D (distU m (1 - m)) :=
   distU_one_sub_spherical_operators hm
 
-/-- **[Bra25, Appendix 4], `T_{−m}`**: `ΔT_{−m} = 2mT_{−m−2} + ((m + 2)/2m)a_m∂²δ`, and the
+/-- **[Bra25, Appendix D], `T_{−m}`**: `ΔT_{−m} = 2mT_{−m−2} + ((m + 2)/2m)a_m∂²δ`, and the
 spherical part: `(ω∂_r)T_{−m} = −mU_{−m−1} − (1/m)a_m∂δ`, `(r⁻¹∂_ω)T_{−m} = 0`,
 `∂_r²T_{−m} = m(m + 1)T_{−m−2} + ((2m + 1)/2m)a_m∂²δ`, `r⁻¹∂_rT_{−m} = −mT_{−m−2} − (1/2m)a_m∂²δ`,
 `r⁻²Δ*T_{−m} = 0`, `DT_{−m} = −U_{−m−1} − (1/m)a_m∂δ`,
@@ -3862,7 +3921,7 @@ theorem appendix_4_T_neg_spherical {m : ℕ} (hm : 0 < m) : lapD (distT m (-(m :
     zStarOverR2D (distT m (-(m : ℂ))) :=
   distT_neg_spherical_operators hm
 
-/-- **[Bra25, Appendix 4], `T_{−m}`**: `⟨T_{−m}, φ⟩ = lim_{ε→0+} (∫_{|x|>ε} φ/r^m + C₀φ(0) ln ε)`,
+/-- **[Bra25, Appendix D], `T_{−m}`**: `⟨T_{−m}, φ⟩ = lim_{ε→0+} (∫_{|x|>ε} φ/r^m + C₀φ(0) ln ε)`,
 `C₀ = a_m` the residue constant of `T_λ` at `λ = −m` (`radialResidueCoeff m 0`). -/
 theorem appendix_4_T_neg_limit {m : ℕ} (hm : 0 < m) (φ : 𝓓(euclideanOpens m, ℝ)) : Tendsto
     (fun ε : ℝ =>
@@ -3870,7 +3929,7 @@ theorem appendix_4_T_neg_limit {m : ℕ} (hm : 0 < m) (φ : 𝓓(euclideanOpens 
     radialResidueCoeff m 0 * φ 0 * Real.log ε) (𝓝[>] 0) (𝓝 (radialFamilyT m (-(m : ℂ)) φ).re) :=
   tendsto_integral_distT_neg hm φ
 
-/-- **[Bra25, Appendix 4], `U_{−m} = Pv ω/r^m`, spherical part**: `(ω∂_r)U_{−m} = mT_{−m−1}`,
+/-- **[Bra25, Appendix D], `U_{−m} = Pv ω/r^m`, spherical part**: `(ω∂_r)U_{−m} = mT_{−m−1}`,
 `(r⁻¹∂_ω)U_{−m} = −(m − 1)T_{−m−1}`, `r⁻²Δ*U_{−m} = −(m − 1)U_{−m−2}`,
 `∂_r²U_{−m} = m(m + 1)U_{−m−2}`, `r⁻¹∂_rU_{−m} = −mU_{−m−2}`, `DU_{−m} = mT_{−m−1}`,
 `ZU_{−m} = 2mU_{−m−2}`, `r⁻²Z*U_{−m} = 0`. -/
@@ -3884,7 +3943,7 @@ theorem appendix_4_U_neg_spherical {m : ℕ} : (m : ℂ) • distT m (-(m : ℂ)
     ∈ zStarOverR2D (distU m (-(m : ℂ))) :=
   distU_neg_spherical_operators
 
-/-- **[Bra25, Appendix 4], `U_{−m} = Pv ω/r^m`**:
+/-- **[Bra25, Appendix D], `U_{−m} = Pv ω/r^m`**:
 `⟨U_{−m}, φ⟩ⱼ = lim_{R→∞} ∫_{|x|<R} (ωⱼ/r^m)(φ(x) − φ(0))`, the principal value of `ωⱼ/r^m` ([BDS04,
 §6.2]). -/
 theorem appendix_4_U_neg_pv {m : ℕ} (hm : 0 < m) (φ : 𝓓(euclideanOpens m, ℝ)) (j : Fin m) : Tendsto
@@ -3892,7 +3951,7 @@ theorem appendix_4_U_neg_pv {m : ℕ} (hm : 0 < m) (φ : 𝓓(euclideanOpens m, 
     (euclideanNorm y ^ (-(m : ℝ)) * (φ y - φ 0))) atTop (𝓝 (radialFamilyU m j (-(m : ℂ)) φ).re) :=
   tendsto_integral_distU_neg_pv hm φ j
 
-/-- **[Bra25, Appendix 4], `T_{−m−1} = Fp 1/r^{m+1}`, spherical part**:
+/-- **[Bra25, Appendix D], `T_{−m−1} = Fp 1/r^{m+1}`, spherical part**:
 `(ω∂_r)T_{−m−1} = −(m + 1)U_{−m−2}`, `(r⁻¹∂_ω)T_{−m−1} = 0`,
 `∂_r²T_{−m−1} = (m + 1)(m + 2)T_{−m−3}`, `r⁻¹∂_rT_{−m−1} = −(m + 1)T_{−m−3}`, `r⁻²Δ*T_{−m−1} = 0`,
 `DT_{−m−1} = −2U_{−m−2}`, `ZT_{−m−1} = 2(m + 2)T_{−m−3}`, `r⁻²Z*T_{−m−1} = −(m − 1)T_{−m−3}`. -/
@@ -3906,20 +3965,20 @@ theorem appendix_4_T_neg_sub_one_spherical {m : ℕ} : -((m : ℂ) + 1) • dist
     (-(m : ℂ) - 3) ∈ zStarOverR2D (distT m (-(m : ℂ) - 1)) :=
   distT_neg_sub_one_spherical_operators
 
-/-- **[Bra25, Appendix 4, p. 107]**: the kernel of the Hilbert–Dirac operator,
+/-- **[Bra25, Appendix D, p. 88]**: the kernel of the Hilbert–Dirac operator,
 `∂(−(2/a_{m+1})Pv ω/r^m) = −(2/a_{m+1})Fp 1/r^{m+1}`, and `∂𝓗 = 𝓗∂`. -/
 theorem appendix_4_p107 {m : ℕ} : diracD (-((2 / sphereArea (m + 1) : ℝ) : ℂ) • distU m (-(m : ℂ)))
     = -((2 / sphereArea (m + 1) : ℝ) : ℂ) • distT m (-(m : ℂ) - 1) ∧ rightDiracD
     (distU m (-(m : ℂ))) = diracD (distU m (-(m : ℂ))) :=
   diracD_hilbertDiracKernel
 
-/-- **[Bra25, Appendix 4, p. 101]**: `−(1/a_m)(1/(m − 2))(1/r^{m−2})` is the fundamental solution
+/-- **[Bra25, Appendix D, p. 85]**: `−(1/a_m)(1/(m − 2))(1/r^{m−2})` is the fundamental solution
 of the Laplace operator (`m ≥ 3`). -/
 theorem appendix_4_p101_fundamental {m : ℕ} (hm : 2 < m) : lapD
     (-((1 / (sphereArea m * (m - 2)) : ℝ) : ℂ) • distT m (2 - m)) = deltaD m :=
   lapD_fundamentalSolution_distT hm
 
-/-- **[Bra25, Appendix 4, p. 103]**: `−(1/a_m)ω/r^{m−1}` is the fundamental solution of the Dirac
+/-- **[Bra25, Appendix D, p. 86]**: `−(1/a_m)ω/r^{m−1}` is the fundamental solution of the Dirac
 operator. -/
 theorem appendix_4_p103_fundamental {m : ℕ} (hm : 0 < m) : diracD
     (-((1 / sphereArea m : ℝ) : ℂ) • distU m (1 - m)) = deltaD m :=
@@ -3936,7 +3995,7 @@ theorem lemma_1_printed {m : ℕ} (hm : 2 ≤ m) : ∃ S : CliffordDist m, vecMu
     ComplexClifford m, S ≠ rmulD c (deltaD m) :=
   exists_vecMulD_eq_zero_ne_deltaD hm
 
-/-- **[Bra25, §9, p. 52]**, as printed: `Σ_{j<k} eⱼeₖ(dⱼdₖ − dₖdⱼ) = −(1/r²)Γ`. It fails for
+/-- **[Bra25, §9, p. 42]**, as printed: `Σ_{j<k} eⱼeₖ(dⱼdₖ − dₖdⱼ) = −(1/r²)Γ`. It fails for
 `m ≥ 2`: `dⱼdₖ = dₖdⱼ` on signumdistributions, so the left side vanishes, and `0 ∈ [r⁻²(−ΓˢU)]`
 fails at `ˢU = ωδ`, `Γ(ωδ) = (m − 1)ωδ`. -/
 theorem section_9_p52_commutator_printed {m : ℕ} (hm : 2 ≤ m) : ¬ ∀ S : CliffordSignum m, ∑ p ∈
@@ -3946,14 +4005,14 @@ theorem section_9_p52_commutator_printed {m : ℕ} (hm : 2 ≤ m) : ¬ ∀ S : C
     (-sGamma S) :=
   commutator_identity_printed_false hm
 
-/-- **[Bra25, §9, p. 52]**, as printed: `Σⱼ dⱼ² = Δ − (m − 1)(1/r²)`, which with
+/-- **[Bra25, §9, p. 42]**, as printed: `Σⱼ dⱼ² = Δ − (m − 1)(1/r²)`, which with
 `Σⱼ dⱼ² = Z` (`section_9_sum_sq`) says `Z* − Δ* = −(m − 1)`. It fails for `m ≥ 2`:
 `Z* − Δ* = 2Γ − (m − 1)` (`section_9_zStarD_sub_lapBeltramiD`), which differs at `∂δ`. -/
 theorem section_9_p52_sum_sq_printed {m : ℕ} (hm : 2 ≤ m) : ¬ ∀ T : CliffordDist m, zStarD T -
     lapBeltramiD T = -((m : ℂ) - 1) • T :=
   sum_dCoord_sq_printed_false hm
 
-/-- **[Bra25, §10.3, p. 70]**, as printed: for odd `m`, "`(ix)^λ` is an entire function of
+/-- **[Bra25, §10.3, p. 58]**, as printed: for odd `m`, "`(ix)^λ` is an entire function of
 `λ ∈ ℂ` showing no singularities". It fails: the scalar coefficient `½(1 + e^{iπλ})⟨T_λ, φ⟩` of
 `(ix)^λ` is not continuous at `λ = −m − 2ℓ` (witness `ℓ = 0` and a bump `φ`, `φ(0) = 1`). -/
 theorem section_10_3_p70_entire_printed {m : ℕ} (hm : Odd m) : ¬ ∀ (l : ℕ)
@@ -3962,7 +4021,7 @@ theorem section_10_3_p70_entire_printed {m : ℕ} (hm : Odd m) : ¬ ∀ (l : ℕ
     (-(m : ℂ) - 2 * l) :=
   ixPow_continuousAt_printed hm
 
-/-- **[Bra25, §10.4, p. 75]**, as printed: for even `m`, "`ˢ(ix)^λ` is an entire function of
+/-- **[Bra25, §10.4, p. 62]**, as printed: for even `m`, "`ˢ(ix)^λ` is an entire function of
 `λ ∈ ℂ`". It fails: the coefficient `i½(1 − e^{iπλ})⟨T_λ, φ⟩` of `ˢ(ix)^λ` is not continuous at
 `λ = −m − 2ℓ` (witness `ℓ = 0` and a bump). -/
 theorem section_10_4_p75_entire_printed {m : ℕ} (hm : Even m) (hm0 : 0 < m) : ¬ ∀ (l : ℕ)
@@ -3971,7 +4030,7 @@ theorem section_10_4_p75_entire_printed {m : ℕ} (hm : Even m) (hm0 : 0 < m) : 
     (-(m : ℂ) - 2 * l) :=
   sIxPow_continuousAt_printed hm hm0
 
-/-- **[Bra25, §11.4, p. 84]**, as printed: the third line `∂E = ½a_mΣⱼpⱼxⱼΔδ` of the
+/-- **[Bra25, §11.4, p. 70]**, as printed: the third line `∂E = ½a_mΣⱼpⱼxⱼΔδ` of the
 computation of `∂E` for the dipole field `E = −∂φ`. It fails for every `p ≠ 0`: the sign is wrong
 (`section_11_4_p84`). -/
 theorem section_11_4_p84_printed {m : ℕ} (hm : 0 < m) : ¬ ∀ p : EuclideanPoint m, diracD

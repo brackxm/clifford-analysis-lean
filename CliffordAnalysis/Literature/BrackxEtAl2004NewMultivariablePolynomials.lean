@@ -12,7 +12,6 @@ public import CliffordAnalysis.Transform.CKGeneratedWavelet
 public import CliffordAnalysis.Transform.CliffordHermiteWaveletSignals
 public import CliffordAnalysis.Transform.CliffordLaguerreCWT
 public import CliffordAnalysis.Transform.HermiteWaveletLine
-public import CliffordAnalysis.Spherical.Spin.PinSurjective
 
 /-!
 # [BDeSS04c]: New multivariable polynomials and their associated continuous wavelet transform
@@ -84,7 +83,7 @@ monogenicity, the Dirac and Cauchy–Riemann operators, `x₀`-normal neighbourh
 monogenics, the Fourier transform, the transforms and inner products); "in view of the asymptotic behaviour of the
 Macdonald function" (pp. 13, 14), a reason, not a claim.
 
-The section *Errata* states the printed form that the library refutes (`decisions.md` D25): the Parseval formula on
+The section *Errata* states the printed form that the library refutes: the Parseval formula on
 the line with `C_ψ` (p. 3), where the integral over `a > 0` gives `C_ψ/2`, as in [BDeSS06d].  The constants with
 `A_{m−1}` (pp. 10, 11, 14) hold as printed here, the paper defining `A_m` as the area of `S^{m−1}`: the slip of
 [BDeSS04b] does not recur.

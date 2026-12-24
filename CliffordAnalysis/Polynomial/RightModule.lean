@@ -17,7 +17,7 @@ consequence is that monogenic polynomials form a **right** `Cl_{0,n}`-module —
 literature writes Fueter and spherical-monogenic expansions with Clifford coefficients on the
 *right*.
 
-The library previously had only the real vector-space structure: audit finding `R9`/`F10`
+The library previously had only the real vector-space structure: the review
 records that "the classical right-Clifford-module structure on monogenics is never defined".
 This file defines it.
 
@@ -40,7 +40,7 @@ This file defines it.
 `D` and the position operator `X` both act on the left, so the right action commutes with both.
 Nothing *here* gives a right Dirac operator: this file supplies only the right module structure
 on the left-monogenic spaces, and unqualified "monogenic" continues to mean left monogenic
-(`R9`, `F10`).  The operator itself came later and does exist — `polynomialRightDirac`,
+there.  The operator itself came later and does exist — `polynomialRightDirac`,
 `f Dᵣ = ∑ᵢ (∂ᵢ f) eᵢ`, in `Polynomial/RightDirac.lean`, together with the reversion duality and
 a right Fischer decomposition.
 -/

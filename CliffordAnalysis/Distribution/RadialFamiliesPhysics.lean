@@ -42,7 +42,7 @@ of the source's value.
 Appendix 1 (Lemmas 4–6, (116), the monomial pseudofunction) is in
 `ClassicalAnalysis/RadialDistribution/FinitePartRadialComplex.lean`.
 
-Misprint refuted (D25): p. 98, the third line of the computation of `∂E`, `½a_mΣⱼpⱼxⱼΔδ`, has
+Misprint refuted: p. 98, the third line of the computation of `∂E`, `½a_mΣⱼpⱼxⱼΔδ`, has
 the wrong sign (`diracD_dipoleField_printed`; the first, second and last lines are right).
 Misprint corrected: p. 106, the second bullet of Lemma 6 `⟨Fp x₊ⁿ, φ/x^k⟩ = ⟨Fp x₊^{μ−k}, φ⟩` for
 `⟨Fp x₊^{n−k}, φ⟩`.
@@ -321,7 +321,7 @@ theorem diracD_dipoleField_eq_sum (p : EuclideanPoint m) :
   push_cast
   module
 
-/-- **[Bra24a, §12.4, p. 98]** (misprint, D25): the printed third line `∂E = ½a_mΣⱼpⱼxⱼΔδ` has
+/-- **[Bra24a, §12.4, p. 98]** (misprint): the printed third line `∂E = ½a_mΣⱼpⱼxⱼΔδ` has
 the wrong sign; it fails for every nonzero `p` (witness `p = e₀`), see
 `diracD_dipoleField_eq_sum`. -/
 theorem diracD_dipoleField_printed (hm : 0 < m) :

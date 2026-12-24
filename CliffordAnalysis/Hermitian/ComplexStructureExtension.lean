@@ -184,7 +184,7 @@ theorem complexJ_complexJ (x : 𝔸) : complexJ n (complexJ n x) = complexInvolu
     rw [complexJ_tmul, complexJ_tmul, complexInvolute_tmul, ← AlgHom.comp_apply, h]
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
 
-private theorem complexJ_injective : Function.Injective (complexJ n) := fun x y h => by
+theorem complexJ_injective : Function.Injective (complexJ n) := fun x y h => by
   apply complexInvolute_injective
   rw [← complexJ_complexJ, ← complexJ_complexJ, h]
 
@@ -282,10 +282,10 @@ variable (n) in
 def complexConjCl : 𝔸 →ₐ[ℝ] 𝔸 :=
   Algebra.TensorProduct.map Complex.conjAe.toAlgHom (AlgHom.id ℝ _)
 
-private theorem complexConjCl_tmul (c : ℂ) (b : EuclideanCliffordAlgebra (n + n)) :
+theorem complexConjCl_tmul (c : ℂ) (b : EuclideanCliffordAlgebra (n + n)) :
     complexConjCl n (c ⊗ₜ b) = starRingEnd ℂ c ⊗ₜ b := rfl
 
-private theorem complexConjCl_smul (c : ℂ) (x : 𝔸) :
+theorem complexConjCl_smul (c : ℂ) (x : 𝔸) :
     complexConjCl n (c • x) = starRingEnd ℂ c • complexConjCl n x := by
   induction x using TensorProduct.inductionOn with
   | tmul d b =>
@@ -293,7 +293,7 @@ private theorem complexConjCl_smul (c : ℂ) (x : 𝔸) :
       TensorProduct.smul_tmul', smul_eq_mul]
   | add x y hx hy => rw [smul_add, map_add, hx, hy, map_add, smul_add]
 
-private theorem complexConjCl_G (a : Fin (n + n)) : complexConjCl n ((𝔈).G a) = (𝔈).G a := by
+theorem complexConjCl_G (a : Fin (n + n)) : complexConjCl n ((𝔈).G a) = (𝔈).G a := by
   simp [complexEucGens, complexConjCl_tmul]
 
 variable (n) in

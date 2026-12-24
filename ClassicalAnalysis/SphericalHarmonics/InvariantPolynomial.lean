@@ -22,7 +22,7 @@ The source states it as well known for `U(n) ⊂ O(2n)`, from which the case `O(
 The restriction of a polynomial to a coordinate line is a polynomial
 (`exists_polynomial_eval_single`), and a polynomial with `q(−t) = ±q(t)` has coefficients of one
 parity only (`coeff_eq_zero_of_eval_neg`).  Split out of
-`CliffordAnalysis/Spherical/InvariantPolynomial.lean` on 2026-12-02 (decision D26), where the
+`CliffordAnalysis/Spherical/InvariantPolynomial.lean` on 2026-12-02, where the
 Clifford tool `ι_pow_eq_parity` stays.
 -/
 

@@ -14,7 +14,7 @@ public import CliffordAnalysis.CK.ConjugatePotential
 A vector field `F = (F₀, F₁, …, Fₙ)` on `ℝ^{n+1}` solves the *Riesz system* [Del07, (1.2)],
 [BDS02, (1)] if `div F = 0` and `curl F = 0` (`RieszSystem`).  Riesz observed that this is
 monogenicity in disguise [Del07, (1.3)–(1.4)]; with the paravector `F₀ + e₀ ∑ⱼ ēⱼ Fⱼ` of the
-source read in the CK coordinates (`e₀` as `1`, `R9`/`F10`), the statement is
+source read in the CK coordinates (`e₀` as `1`), the statement is
 
 `D(f₀ + ∑ⱼ eⱼ fⱼ) = 0  ⟺  (f₀, −f₁, …, −fₙ) solves the Riesz system`
 

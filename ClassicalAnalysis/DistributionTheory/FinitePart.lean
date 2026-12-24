@@ -11,7 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 /-!
 # The finite part `Fp x₊^μ` on the real line
 
-[BDKS05, §1] (plan item 10, `F1`). For `−n − 1 < μ < −n` the function `x₊^μ` is not locally
+[BDKS05, §1]. For `−n − 1 < μ < −n` the function `x₊^μ` is not locally
 integrable, and the finite part subtracts from a test function its Taylor polynomial at `0`:
 `⟨Fp x₊^μ, φ⟩ = ∫₀^∞ x^μ (φ(x) − ∑_{j<n} φ^{(j)}(0) xʲ/j!) dx` [BDKS05, (1.1)]; for `n = 0`,
 `μ > −1`, it is the regular distribution `x₊^μ`. Here `μ` is real and `φ` smooth with compact

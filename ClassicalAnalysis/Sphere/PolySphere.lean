@@ -24,7 +24,7 @@ algebra homomorphism into `C(S, ℝ)`, dense (`denseRange_polySphereRestrictAlgH
 `blockRadiusSq S = ∑_{j ∈ S} x_j²`; and the two-block case `S^{a−1} × S^{b−1}` (`biSphereMeasure`,
 `appendMeasurableEquiv`, `firstBlock`, `secondBlock`, `blockScale`).  Split out of
 `CliffordAnalysis/Spherical/Polyaxial/PolyaxialHilbertSum.lean`, `PolyaxialOrthogonality.lean`,
-`PolySphereRadialProjection.lean` and `Polynomial/PolyaxialLaurent.lean` on 2026-12-02 (decision D26),
+`PolySphereRadialProjection.lean` and `Polynomial/PolyaxialLaurent.lean` on 2026-12-02,
 where the Clifford-valued `L₂(S; Cl_{0,m})` and its Hilbert sum stay.
 -/
 

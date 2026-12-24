@@ -19,6 +19,7 @@
 - `CliffordAnalysis/Smooth/SpinorForms/SpinorFormsLocal.lean` — forms on an open Ω: d² = 0, M^0(Ω) the monogenic functions, d M^k(Ω) ⊆ M^{k+1}(Ω) [DSS92, IV.2–IV.4]
 - `CliffordAnalysis/Smooth/SpinorForms/SpinorFormsDegreeZero.lean` — degree 0 of the monogenic complex on ℝ^m: the closed monogenic 0-forms are the constants [DSS92, IV.4]
 - `CliffordAnalysis/Smooth/PolynomialRealization.lean` — polynomial realization commutes with derivatives
+- `CliffordAnalysis/Smooth/ParametricIntegral.lean` — Clifford-valued parametric integrals over a compact parameter space (`cliffordParamIntegral`) of kernels smooth on an open set (`IsSmoothKernelOn`): smooth, with the coordinate derivatives, the iterated Laplacian and the Dirac operator passing under the integral; if every `Δᵏ F a` is monogenic, so is `Δᵏ` of the integral
 - `ClassicalAnalysis/Calculus/PolynomialRealization.lean` — the coordinate derivative `smoothScalarPartial` of a real function on ℝⁿ, multi-index words, and real polynomials as smooth functions, `∂ᵢ(p♯) = (∂p/∂xᵢ)♯`
 - `CliffordAnalysis/Smooth/CliffordGegenbauerHermiteLimit.lean` — Theorem 1 of III.1.2.4 as stated: (−1/√(2α))^s C^α_{s,n,k}(x/√(2α)) M(x) → H_s(M) locally uniformly on ℝⁿ as α → ∞, for M homogeneous monogenic [DSS92, III.1.2.4, Theorem 1]
 - `CliffordAnalysis/Smooth/RightDirac.lean` — smooth right Dirac operator

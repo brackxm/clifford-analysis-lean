@@ -19,7 +19,7 @@ public import ClassicalAnalysis.PolynomialFischer.HarmonicDimension
 `P_d = ⨁_{2j ≤ d} |x|^{2j} H_{d-2j}`
 
 as a decomposition of `P_d` into a family of **submodules**, which is what a reader expects
-from the phrase "direct sum" and what the audits record as the open half of `S5`.  This file
+from the phrase "direct sum" and what the review recorded as open.  This file
 proves it, in mathlib's spelling: the family
 
 `radialHarmonicPiece n d j := |x|^{2j} · H_{d-2j}`
@@ -179,8 +179,8 @@ theorem radialHarmonicPiece_iSupIndep {n : ℕ} (hn : 0 < n) (d : ℕ) :
 degree-`d` homogeneous polynomials are the internal direct sum of the radial-harmonic pieces
 `|x|^{2j} · H_{d-2j}`: the pieces are independent and they span.
 
-This is the classical statement `P_d = ⨁_j |x|^{2j} H_{d-2j}`, and it is the half of the audit
-finding `S5` that the dimension formula did not close. The same statement over `ℝ` or `ℂ`, for
+This is the classical statement `P_d = ⨁_j |x|^{2j} H_{d-2j}`, and it is the half of the gap the
+review found that the dimension formula did not close. The same statement over `ℝ` or `ℂ`, for
 every `n`, is `ClassicalAnalysis.harmonicLayer_degree`
 (`ClassicalAnalysis/PotentialTheory/HarmonicDirectSum.lean`). -/
 theorem scalarFischer_internal_directSum {n : ℕ} (hn : 0 < n) (d : ℕ) :

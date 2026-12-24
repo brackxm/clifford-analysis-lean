@@ -22,7 +22,7 @@ and that sentence could not even be *stated* in the library.  This file supplies
 layer and proves the theorem.  It reaches **rung 3** of the planned ladder: local
 definitions and their agreement with the global ones, the local Dirac square `D² = -Δ` on
 `Ω`, and monogenic on `Ω` implies harmonic on `Ω` in mathlib's sense
-(`InnerProductSpace.HarmonicOnNhd`).  This closes finding `F8` of `docs/audit-smooth.md`.
+(`InnerProductSpace.HarmonicOnNhd`).  This closes a gap an earlier review found.
 
 ## Why `Set` and not `Opens`
 
@@ -61,7 +61,7 @@ conjuncts have mismatched locality and the name conceals that.  On `Ω = {x}` th
 vacuous by `cliffordSmoothOn_singleton` and the second is a germ condition, so
 `SmoothMonogenicOn f {x}` reads "`f` is monogenic at `x`" while saying only "`D f` vanishes
 at `x`": two globally `C^∞` functions agreeing on `{x}` can differ in it, and the
-`CliffordSmooth` conjunct that finding `F4` installed to keep `SmoothMonogenic` honest buys
+`CliffordSmooth` conjunct installed to keep `SmoothMonogenic` honest buys
 nothing there.  The monotonicity lemma and the global-to-local lemma handed a reader exactly
 such an `Ω`, with no hypothesis.
 
@@ -100,7 +100,7 @@ regularity (`exists_contDiff_cliffordCoordinates_eventuallyEq`).
 ## Finite regularity
 
 `CliffordContDiffOn k f Ω` is `C^k` on `Ω`, and the classical theorems are also proved at their
-classical regularity, `C²` (finding `F5` of `docs/audit-smooth.md`):
+classical regularity, `C²` (a gap an earlier review found):
 `CliffordContDiffOn.smoothDirac_smoothDirac_eqOn` and `CliffordContDiffOn.harmonicOnNhd`.  The
 monogenicity predicates `SmoothMonogenicAt` and `SmoothMonogenicOnNhd` remain the `C^∞` notions;
 the `C²` theorems state their hypothesis, `D f = 0` on `Ω`, explicitly.
@@ -230,8 +230,8 @@ vacuously true.
 
 This is stated rather than merely remarked on because it is the reason local monogenicity is
 *not* defined as `CliffordSmoothOn f Ω ∧ Set.EqOn (smoothDirac f) 0 Ω`: on a singleton such a
-conjunction carries no smoothness whatever, and the `CliffordSmooth` conjunct that finding
-`F4` of `docs/audit-smooth.md` installed to keep `SmoothMonogenic` honest would buy
+conjunction carries no smoothness whatever, and the `CliffordSmooth` conjunct that an earlier review
+had installed to keep `SmoothMonogenic` honest would buy
 nothing. -/
 theorem cliffordSmoothOn_singleton (h : EuclideanPoint n → EuclideanCliffordAlgebra n)
     (z : EuclideanPoint n) : CliffordSmoothOn h {z} := by
@@ -293,7 +293,7 @@ germs, `SmoothMonogenicAt.congr_of_eventuallyEq`, and never depends on the singl
 `f x`.
 
 As in the global `SmoothMonogenic`, the smoothness conjunct is load-bearing: `smoothDirac`
-is a total operator (finding `F4` of `docs/audit-smooth.md`), so the equation alone is
+is a total operator (a gap an earlier review found), so the equation alone is
 satisfied vacuously by nowhere-differentiable functions.  Unlike a `CliffordSmoothOn`-based
 conjunction it stays load-bearing however small the set gets, `CliffordSmoothAt` being a real
 condition at every point whereas `CliffordSmoothOn` is vacuous on a singleton
@@ -640,8 +640,8 @@ theorem SmoothMonogenicOnNhd.harmonicAt (hf : SmoothMonogenicOnNhd f Ω) (hΩ : 
 
 /-- **If `f` is monogenic on an open set `Ω`, then `f` is harmonic on `Ω`.**
 
-This is the first theorem of Clifford analysis, and the statement finding `F8` of
-`docs/audit-smooth.md` records the library as having been unable to make.  Harmonicity is
+This is the first theorem of Clifford analysis, and the statement an earlier review
+recorded the library as having been unable to make.  Harmonicity is
 mathlib's `InnerProductSpace.HarmonicOnNhd`, applied to the finite real coordinate
 representation of `f` read on `EuclideanSpace ℝ (Fin n)`; the set is the copy of `Ω` in
 that model.
@@ -657,7 +657,7 @@ theorem SmoothMonogenicOnNhd.harmonicOnNhd (hf : SmoothMonogenicOnNhd f Ω) (hΩ
 
 /-- **If `f` is `C²` on an open set `Ω` and `D f = 0` there, then `f` is harmonic on `Ω`** —
 the first theorem of Clifford analysis at the regularity mathlib's `HarmonicOnNhd` itself
-requires, closing the local half of finding `F5` of `docs/audit-smooth.md`.  The hypothesis is
+requires, closing the local half of a gap an earlier review found.  The hypothesis is
 the classical one written out, not a new monogenicity predicate: `SmoothMonogenicOnNhd` stays
 the `C^∞` notion. -/
 theorem CliffordContDiffOn.harmonicOnNhd (hf : CliffordContDiffOn 2 f Ω) (hΩ : IsOpen Ω)

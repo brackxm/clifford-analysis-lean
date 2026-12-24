@@ -13,7 +13,7 @@ public import CliffordAnalysis.Polynomial.RightModule
 # The right Dirac operator, and left/right duality
 
 Every operator in this library so far multiplies by the Clifford generators on the **left**, and
-"monogenic" has meant left monogenic throughout.  Audit finding `R9`/`F10` records the
+"monogenic" has meant left monogenic throughout.  The review records the
 consequences: no right Dirac operator, no two-sided monogenicity, no left/right duality.
 `Polynomial/RightModule.lean` supplied the right *module* structure; this file supplies the
 missing operator and the duality that relates the two theories.

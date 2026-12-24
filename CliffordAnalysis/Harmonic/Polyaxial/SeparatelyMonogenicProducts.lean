@@ -7,6 +7,7 @@ module
 
 public import CliffordAnalysis.Harmonic.Polyaxial.SeparatelyMonogenicCauchy
 public import CliffordAnalysis.Spherical.JacobiFactorOrthogonality
+public import CliffordAnalysis.Spherical.HodgeTwoSided
 
 /-!
 # The products `P(x₁) Q(x₂)` of Theorem 4.5
@@ -18,10 +19,9 @@ Theorem 4.5 of [DSS92, II.4, pp. 262–263] builds its basis from the products
 proves that, and the orthogonality of the resulting `M^{(i,j)}_{k,ℓ}` for the same `(k, ℓ)` with
 the products themselves, for `ℝ^{a+b} = ℝ^a × ℝ^b`.
 
-* `coordExtendIsometry`, `polyEmbed` — for an embedding `e : Fin m ↪ Fin n` of coordinates, the
-  isometry `ℝ^m → ℝ^n` extending by zero and the algebra map `CliffordPolynomial m →
-  CliffordPolynomial n`, `e_i ↦ e_{e(i)}` on coefficients and `xᵢ ↦ x_{e(i)}` on variables; the two
-  blocks are `Fin.castAddEmb b` and `Fin.natAddEmb a`.
+* `coordExtendIsometry`, `polyEmbed` (`Polynomial/CoordinateEmbedding.lean`) — for an embedding
+  `e : Fin m ↪ Fin n` of coordinates, the algebra map `CliffordPolynomial m → CliffordPolynomial n`;
+  the two blocks are `Fin.castAddEmb b` and `Fin.natAddEmb a`.
 * `blockDirac_map_polyEmbed`, `blockEuler_map_polyEmbed`, `blockDirac_polyEmbed_of_disjoint`,
   `blockEuler_polyEmbed_of_disjoint` — the block operators of the image block act as the operators of
   `ℝ^m`, those of a disjoint block vanish.
@@ -58,120 +58,9 @@ open ClassicalAnalysis
 
 namespace CliffordAnalysis
 
-section Embedding
-
-variable {m n : ℕ} (e : Fin m ↪ Fin n)
-
-/-- Extension by zero along `e`, `v ↦ (v ∘ e⁻¹ on the range, 0 off it)`. -/
-def coordExtend : (Fin m → ℝ) →ₗ[ℝ] (Fin n → ℝ) :=
-  Function.ExtendByZero.linearMap ℝ ℝ e
-
-theorem coordExtend_apply_self (v : Fin m → ℝ) (i : Fin m) : coordExtend e v (e i) = v i :=
-  e.injective.extend_apply _ _ _
-
-theorem coordExtend_apply_of_notMem (v : Fin m → ℝ) {j : Fin n} (hj : j ∉ Set.range e) :
-    coordExtend e v j = 0 :=
-  Function.extend_apply' _ _ _ fun ⟨i, hi⟩ => hj ⟨i, hi⟩
-
-/-- The sum of a function vanishing off the range of `e` is its sum along `e`. -/
-theorem sum_eq_sum_embedding {f : Fin n → ℝ} (hf : ∀ j ∉ Set.range e, f j = 0) :
-    ∑ j, f j = ∑ i, f (e i) := by
-  classical
-  rw [← Finset.sum_map Finset.univ e f]
-  exact (Finset.sum_subset (Finset.subset_univ _) fun j _ hj =>
-    hf j fun ⟨i, hi⟩ => hj (by simp [← hi])).symm
-
-/-- Extension by zero is an isometry of the Euclidean quadratic forms. -/
-def coordExtendIsometry :
-    (euclideanQuadraticForm m).Isometry (euclideanQuadraticForm n) where
-  toLinearMap := coordExtend e
-  map_app' v := by
-    simp only [euclideanQuadraticForm, QuadraticMap.weightedSumSquares_apply]
-    rw [sum_eq_sum_embedding e fun j hj => by simp [coordExtend_apply_of_notMem e v hj]]
-    simp [coordExtend_apply_self]
-
-theorem coordExtend_standardBasisVector (i : Fin m) :
-    coordExtend e (standardBasisVector i) = standardBasisVector (e i) := by
-  funext j
-  by_cases hj : j ∈ Set.range e
-  · obtain ⟨i', rfl⟩ := hj
-    rw [coordExtend_apply_self]
-    simp [standardBasisVector, Pi.single_apply, e.injective.eq_iff]
-  · rw [coordExtend_apply_of_notMem e _ hj]
-    simp [standardBasisVector, show j ≠ e i from fun h => hj ⟨i, h.symm⟩]
-
-/-- The embedding of the generators: `e_i ↦ e_{e(i)}`. -/
-theorem cliffordMap_coordExtend_generator (i : Fin m) :
-    CliffordAlgebra.map (coordExtendIsometry e) (euclideanCliffordGenerator i) =
-      euclideanCliffordGenerator (e i) := by
-  rw [euclideanCliffordGenerator, CliffordAlgebra.map_apply_ι]
-  exact congrArg _ (coordExtend_standardBasisVector e i)
-
-/-- **The polynomial embedding** `CliffordPolynomial m → CliffordPolynomial n` along `e`: the
-Clifford coefficients through `e_i ↦ e_{e(i)}`, the variables through `xᵢ ↦ x_{e(i)}`. -/
-def polyEmbed : CliffordPolynomial m →ₐ[ℝ] CliffordPolynomial n :=
-  Algebra.TensorProduct.map (CliffordAlgebra.map (coordExtendIsometry e))
-    (MvPolynomial.rename e)
-
-theorem polyEmbed_tmul (c : EuclideanCliffordAlgebra m) (p : MvPolynomial (Fin m) ℝ) :
-    polyEmbed e (c ⊗ₜ[ℝ] p) =
-      CliffordAlgebra.map (coordExtendIsometry e) c ⊗ₜ[ℝ] MvPolynomial.rename e p :=
-  rfl
-
-/-- `polyEmbed` turns the Clifford action into the embedded one. -/
-theorem polyEmbed_smul (c : EuclideanCliffordAlgebra m) (F : CliffordPolynomial m) :
-    polyEmbed e (c • F) = CliffordAlgebra.map (coordExtendIsometry e) c • polyEmbed e F := by
-  induction F using TensorProduct.inductionOn with
-  | tmul a p =>
-      rw [TensorProduct.smul_tmul', polyEmbed_tmul, polyEmbed_tmul, smul_eq_mul, map_mul,
-        TensorProduct.smul_tmul', smul_eq_mul]
-  | add F G hF hG => rw [smul_add, map_add, hF, hG, map_add, smul_add]
-
-/-- `∂_{e(i)} (polyEmbed F) = polyEmbed (∂ᵢ F)`. -/
-theorem polynomialPartialDerivative_polyEmbed (i : Fin m) (F : CliffordPolynomial m) :
-    polynomialPartialDerivative (e i) (polyEmbed e F) =
-      polyEmbed e (polynomialPartialDerivative i F) := by
-  induction F using TensorProduct.inductionOn with
-  | tmul a p =>
-      rw [polyEmbed_tmul, show (CliffordAlgebra.map (coordExtendIsometry e) a ⊗ₜ[ℝ]
-          MvPolynomial.rename e p : CliffordPolynomial n) = CliffordPolynomial.tmul _ _ from rfl,
-        polynomialPartialDerivative_tmul,
-        show (a ⊗ₜ[ℝ] p : CliffordPolynomial m) = CliffordPolynomial.tmul a p from rfl,
-        polynomialPartialDerivative_tmul, MvPolynomial.pderiv_rename e.injective]
-      rfl
-  | add F G hF hG => rw [map_add, map_add, hF, hG, map_add, map_add]
-
-/-- `∂_j (polyEmbed F) = 0` for `j` outside the range of `e`. -/
-theorem polynomialPartialDerivative_polyEmbed_of_notMem {j : Fin n} (hj : j ∉ Set.range e)
-    (F : CliffordPolynomial m) : polynomialPartialDerivative j (polyEmbed e F) = 0 := by
-  induction F using TensorProduct.inductionOn with
-  | tmul a p =>
-      rw [polyEmbed_tmul, show (CliffordAlgebra.map (coordExtendIsometry e) a ⊗ₜ[ℝ]
-          MvPolynomial.rename e p : CliffordPolynomial n) = CliffordPolynomial.tmul _ _ from rfl,
-        polynomialPartialDerivative_tmul, MvPolynomial.pderiv_eq_zero_of_notMem_vars, CliffordPolynomial.tmul,
-        TensorProduct.tmul_zero]
-      intro hv
-      obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 (MvPolynomial.vars_rename e p hv)
-      exact hj ⟨i, rfl⟩
-  | add F G hF hG => rw [map_add, map_add, hF, hG, add_zero]
-
-end Embedding
-
 section Operators
 
 variable {m n : ℕ} (e : Fin m ↪ Fin n)
-
-theorem polyEmbed_coordinateMultiplication (i : Fin m) (F : CliffordPolynomial m) :
-    polyEmbed e (polynomialCoordinateMultiplication i F) =
-      polynomialCoordinateMultiplication (e i) (polyEmbed e F) := by
-  induction F using TensorProduct.inductionOn with
-  | tmul a p =>
-      rw [show (a ⊗ₜ[ℝ] p : CliffordPolynomial m) = CliffordPolynomial.tmul a p from rfl,
-        polynomialCoordinateMultiplication_tmul, polyEmbed_tmul, polyEmbed_tmul,
-        show (CliffordAlgebra.map (coordExtendIsometry e) a ⊗ₜ[ℝ]
-          MvPolynomial.rename e p : CliffordPolynomial n) = CliffordPolynomial.tmul _ _ from rfl,
-        polynomialCoordinateMultiplication_tmul, map_mul, MvPolynomial.rename_X]
-  | add F G hF hG => simp only [map_add, hF, hG]
 
 /-- **The block Dirac operator of the image block**: `∂_{e(·)} polyEmbed F = polyEmbed (∂ F)`. -/
 theorem blockDirac_map_polyEmbed (F : CliffordPolynomial m) :
@@ -226,11 +115,6 @@ theorem generator_mul_cliffordMap {j : Fin n} (hj : j ∉ Set.range e) (c : Eucl
   | mul x y hx hy =>
       rw [map_mul, ← mul_assoc, hx, mul_assoc, hy, ← mul_assoc, ← map_mul, ← map_mul]
   | add x y hx hy => rw [map_add, mul_add, hx, hy, map_add, map_add, add_mul]
-
-/-- The grade involution on the Clifford coefficients of a polynomial. -/
-def polyInvolute (m : ℕ) : CliffordPolynomial m →ₗ[ℝ] CliffordPolynomial m :=
-  TensorProduct.map (CliffordAlgebra.involute : EuclideanCliffordAlgebra m →ₐ[ℝ] _).toLinearMap
-    LinearMap.id
 
 /-- `e_j · (polyEmbed F · H) = polyEmbed F̂ · (e_j · H)` for `j` outside the range of `e`. -/
 theorem generator_smul_polyEmbed_mul {j : Fin n} (hj : j ∉ Set.range e) (F : CliffordPolynomial m)

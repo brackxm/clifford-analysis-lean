@@ -142,7 +142,7 @@ theorem kPoly_oddPoly (n p : ℕ) : kPoly (oddPoly n p) = kTildePoly n p := by
   ring
 
 /-- `4((n + 1)K̃ + X K̃′ − X K̃) = (−1)^{p+1}(−½)H̃_{2p+2}`. -/
-private theorem stepPoly_oddPoly (n p : ℕ) :
+theorem stepPoly_oddPoly (n p : ℕ) :
     C (4 : ℂ) * stepPoly n (oddPoly n p) = oddPoly n (p + 1) := by
   have h := lagC_ode (n : ℝ) p
   rw [stepPoly, kPoly_oddPoly, kTildePoly, derivative_C_mul]
@@ -286,37 +286,37 @@ theorem radOp_X_mul (a : ℂ[X]) : S.radOp (X * a) = S.halfNormSq * S.radOp a :=
 private theorem hNormSq_eq_two_smul : S.hNormSq = (2 : ℂ) • S.halfNormSq := by
   rw [halfNormSq, smul_smul]; norm_num
 
-private theorem hDiracDagger_mul_radOp (a : ℂ[X]) :
+theorem hDiracDagger_mul_radOp (a : ℂ[X]) :
     S.hDiracDagger * S.radOp a =
       S.radOp a * S.hDiracDagger + ((1 / 2 : ℂ) • S.hz) * S.radOp (derivative a) :=
   mul_aeval_of_comm (by simp only [halfNormSq, mul_smul_comm, smul_mul_assoc,
     S.hDiracDagger_mul_hNormSq, smul_add])
     (by simp only [halfNormSq, mul_smul_comm, smul_mul_assoc, S.hz_mul_hNormSq]) a
 
-private theorem hDirac_mul_radOp (a : ℂ[X]) :
+theorem hDirac_mul_radOp (a : ℂ[X]) :
     S.hDirac * S.radOp a =
       S.radOp a * S.hDirac + ((1 / 2 : ℂ) • S.hzDagger) * S.radOp (derivative a) :=
   mul_aeval_of_comm (by simp only [halfNormSq, mul_smul_comm, smul_mul_assoc,
     S.hDirac_mul_hNormSq, smul_add])
     (by simp only [halfNormSq, mul_smul_comm, smul_mul_assoc, S.hzDagger_mul_hNormSq]) a
 
-private theorem hEuler_mul_radOp (a : ℂ[X]) :
+theorem hEuler_mul_radOp (a : ℂ[X]) :
     S.hEuler * S.radOp a = S.radOp a * S.hEuler + S.radOp (X * derivative a) := by
   rw [radOp_X_mul]
   exact mul_aeval_of_comm (by simp only [halfNormSq, mul_smul_comm, smul_mul_assoc,
     S.hEuler_mul_hNormSq, smul_add]) rfl a
 
-private theorem hEulerDagger_mul_radOp (a : ℂ[X]) :
+theorem hEulerDagger_mul_radOp (a : ℂ[X]) :
     S.hEulerDagger * S.radOp a = S.radOp a * S.hEulerDagger + S.radOp (X * derivative a) := by
   rw [radOp_X_mul]
   exact mul_aeval_of_comm (by simp only [halfNormSq, mul_smul_comm, smul_mul_assoc,
     S.hEulerDagger_mul_hNormSq, smul_add]) rfl a
 
-private theorem hz_mul_radOp (a : ℂ[X]) : S.hz * S.radOp a = S.radOp a * S.hz :=
+theorem hz_mul_radOp (a : ℂ[X]) : S.hz * S.radOp a = S.radOp a * S.hz :=
   mul_aeval_of_commute (by simp only [halfNormSq, mul_smul_comm, smul_mul_assoc,
     S.hz_mul_hNormSq]) a
 
-private theorem hzDagger_mul_radOp (a : ℂ[X]) : S.hzDagger * S.radOp a = S.radOp a * S.hzDagger :=
+theorem hzDagger_mul_radOp (a : ℂ[X]) : S.hzDagger * S.radOp a = S.radOp a * S.hzDagger :=
   mul_aeval_of_commute (by simp only [halfNormSq, mul_smul_comm, smul_mul_assoc,
     S.hzDagger_mul_hNormSq]) a
 

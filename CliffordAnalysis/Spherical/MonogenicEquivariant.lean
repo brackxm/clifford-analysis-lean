@@ -17,7 +17,7 @@ public import CliffordAnalysis.CK.RieszSystem
 `H_k ↦ (1 + X∂/(m + 2k − 2)) H_k` of the Fischer splitting `H_k = M_k ⊕ X M_{k−1}`, which commutes
 with the action `L(s) P(X) = s P(ŝ⁻¹ X s)`; [DSS92, II.1.3, Corollary 1.3.3, p. 164] writes the
 same projection as `P(k) = (k + m − 1 − Γ)/(2k + m − 1)` on `ℝ^{m+1}`, and Remark (1) there notes
-that on a scalar harmonic its values are scalar plus bivector.  This file (plan item 17) proves:
+that on a scalar harmonic its values are scalar plus bivector.  This file proves:
 
 * `harmonicMonogenicProjection` — **the projection of the Clifford-valued `H_k` onto `M_k`**,
   `P_k = ((k + n − 2) − Γ)/(2k + n − 2)`, in the source's form `f + X D f/(2k + n − 2)`

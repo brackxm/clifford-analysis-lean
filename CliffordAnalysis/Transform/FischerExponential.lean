@@ -37,7 +37,7 @@ form `⟨f, g⟩ = ∑_α α! f̄_α g_α` of `Polynomial/FischerInner.lean`.
 
 ## The decomposition
 
-`D(x^{t+1}N) = γ_t x^t N` for `N ∈ M_j` with the explicit constants `positionDiracConstant`
+`D(x^{t+1}N) = γ_t x^t N` for `N ∈ M_j` with the explicit constants `positionPowerDiracConstant`
 (`−(2j + m + 2l)` at `t = 2l`, `−(2l + 2)` at `t = 2l + 1`), never zero for `m ≥ 1`, so
 `Dᵏ(xᵏN) = Γₖ N` with `Γₖ = ∏_{t<k} γ_t ≠ 0`.  With `⟨x f, g⟩ = −⟨f, D g⟩` and the orthogonality of
 the pieces `xᵏ M_{n−k}`, the polynomial `⟨u, x⟩ⁿ/n! − ∑ₖ xᵏ Q^{(n−k)}_u uᵏ/Γₖ` is orthogonal to
@@ -65,7 +65,7 @@ variable {m : ℕ}
 def innerPowerKernel (m d : ℕ) (t : Fin m → ℝ) : MvPolynomial (Fin m) ℝ :=
   ((d.factorial : ℝ)⁻¹) • (∑ i, t i • X i : MvPolynomial (Fin m) ℝ) ^ d
 
-private theorem innerPowerKernel_isHomogeneous (d : ℕ) (t : Fin m → ℝ) :
+theorem innerPowerKernel_isHomogeneous (d : ℕ) (t : Fin m → ℝ) :
     (innerPowerKernel m d t).IsHomogeneous d := by
   rw [innerPowerKernel, smul_eq_C_mul]
   simpa using (isHomogeneous_C (Fin m) ((d.factorial : ℝ)⁻¹)).mul

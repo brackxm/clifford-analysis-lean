@@ -5,7 +5,7 @@ Authors: Michael Brackx
 -/
 module
 
-public import CliffordAnalysis.Hermitian.DirichletTypeProblems
+public import CliffordAnalysis.Hermitian.BallMatrixHilbert
 
 /-!
 # [ABBDeSMS14]: Dirichlet type problems in Hermitian Clifford analysis
@@ -33,14 +33,28 @@ constant `(−1)^{n(n+1)/2}(2i)ⁿ` is `hermConst n`.
 
 Where the formal statement departs from the paper:
 
-* **the Sobolev setting is a hypothesis**: the spaces `W₂ᵏ(Ω)` and `W₂^{k−½}(Γ)` of circulant matrix
-  functions, the trace, the mapping properties of the Remark (§3) and the analytic Theorems 1–4,
-  which the paper quotes from Gürlebeck–Sprössig and Michlin–Prößdorf, are the fields of a
-  `ClassicalAnalysis.DirichletCalculus` (with the Dirichlet problem for the Laplacian, uniqueness in
-  `W₂¹` and existence in `W̊₂¹ ∩ W₂^{k+1}`, and Stokes' formula against a function with vanishing
-  trace), and Propositions 1–4, Theorems 5–7 and the problems (7)–(10) are proved from them;
-  `W k` is `W₂ᵏ(Ω)` and `Wb k` is `W₂^{k−½}(Γ)`; the identity `4𝒟² = σΔ` the hypotheses assume is
-  proved for the matrix Dirac operator on distributions (`section_2_dirac_sq`); the analytic
+* **the Sobolev setting: discharged on the unit ball, a hypothesis on general domains**. The paper
+  quotes the spaces `W₂ᵏ(Ω)` and `W₂^{k−½}(Γ)` of circulant matrix functions, the trace, the mapping
+  properties of the Remark (§3) and the analytic Theorems 1–4 from Gürlebeck–Sprössig and
+  Michlin–Prößdorf; they are the fields of a `ClassicalAnalysis.DirichletCalculus` (with the
+  Dirichlet problem for the Laplacian, uniqueness in `W₂¹` and existence in `W̊₂¹ ∩ W₂^{k+1}`, and
+  Stokes' formula against a function with vanishing trace), from which Propositions 1–4,
+  Theorems 5–7 and the problems (7)–(10) are proved; `W k` is `W₂ᵏ(Ω)` and `Wb k` is `W₂^{k−½}(Γ)`;
+  the identity `4𝒟² = σΔ` the fields assume is proved for the matrix Dirac operator on
+  distributions (`section_2_dirac_sq`). **On the unit ball every field is a theorem**, for the
+  circulant matrix distributions with the scales `W₂ᵏ(B)` and `W₂^{k−½}(∂B)`
+  (`ballSobolevDirichletCalculus`: `T_B`, `C_{∂B}` extended by density from the polynomial core,
+  the pairing `∫_B U†V` through the `L²(B)` coordinates, the Dirichlet problem for `Δ` in
+  `W̊₂¹(B)`), so Theorems 5–7 hold there for Sobolev data (`theorem_5_ball_sobolev`,
+  `theorem_6_ball_sobolev`, `theorem_7_ball_sobolev`), and on the polynomial core alone for
+  polynomial data (`ballDirichletCalculus`, `theorem_5_ball`, `theorem_6_ball`, `theorem_7_ball`),
+  `H_Γ` read through the Plemelj formula, `H = 2c⁻¹ tr C − I`, in both; on `W₂^{k+½}(∂B)` this `H` is
+  the matrix Hilbert transform `𝐇` of [BDKDeS08] on `L²(∂B)` and `tr C`, `trExt` are the interior and
+  exterior normal boundary values of Theorem 4 (`section_3_hilbert_ball_sobolev`,
+  `theorem_4_inner_ball_sobolev`, `theorem_4_outer_ball_sobolev`, through `matToSph`), and in `B`
+  the Cauchy integral of the calculus is that of §3 (i), almost everywhere in its `L²(B)`
+  coordinates (`remark_iv_ball_sobolev`). On a general bounded smooth
+  domain the Sobolev scales remain hypotheses. The analytic
   Theorems 1–4 and Corollary 1 are stated for the library's smooth function theory: `C¹` functions
   near `closure Ω⁺` ([BDKDeSPS09]), Theorem 3 for `C¹` integrable functions on an open set, and
   Theorem 4 on `L²(Γ)` with the boundary values of [BDKDeS08];
@@ -54,10 +68,10 @@ Where the formal statement departs from the paper:
   matrix distributions;
 * not stated: §1, the recalled §2 basics proved where they first appeared ([BDKDeS08],
   [BDKDeSPS09], [BDeSLES09]: `𝒟𝓔 = δ` is restated), the trace operator and the Slobodetzkij spaces
-  as objects (the paper recalls them from Wloka), the Remark's mapping properties (hypotheses), and
-  the remark that `ℙ` generalizes the Bergman projection.
+  as objects (the paper recalls them from Wloka), the Remark's mapping properties (hypotheses; (iv)
+  is stated on the unit ball, `remark_iv_ball_sobolev`), and the remark that `ℙ` generalizes the Bergman projection.
 
-The section *Errata* states the printed forms the library refutes (`decisions.md` D25): `P⁺_Γ + P⁻_Γ =
+The section *Errata* states the printed forms the library refutes: `P⁺_Γ + P⁻_Γ =
 I` and `[P^±_Γ]² = P^±_Γ` (p. 7; with Theorem 4 they are `(−1)^{n(n+1)/2}(2i)ⁿ I` and
 `(−1)^{n(n+1)/2}(2i)ⁿ P^±_Γ`), the representation `Ξ = C_Γ G + T_Ω F` of Theorem 5 (p. 10; it is
 `c⁻¹(C_Γ G + T_Ω F)`, `c = (−1)^{n(n+1)/2}(2i)ⁿ`), the solution `T_Ω ℚ T_Ω F` of (7)–(8) (p. 11;
@@ -433,6 +447,146 @@ theorem section_4_model (n : ℕ) :
   DirichletCalculus.model_solution_ne_printed _ (hermConst_ne_one n)
 
 end Abstract
+
+/-! ## Theorems 5–7 on the unit ball -/
+
+section Ball
+
+variable {n : ℕ}
+
+/-- **[ABBDeSMS14, Theorem 5], p. 10, on the unit ball `B` of `ℝ^{2n}`**, for circulant matrix
+functions with polynomial entries: `𝒟Ξ = F` in `B`, `Ξ = G` on `∂B` is solvable iff
+`P⁻_{∂B}[G] = c G − tr C_{∂B}[G] = tr T_B[F]`, and the solution is `c⁻¹(C_{∂B}G + T_B F)`. -/
+theorem theorem_5_ball (F : BallV n) (G : BallB n) :
+    ((∃ Ξ, ballD Ξ = F ∧ ballTr Ξ = G) ↔ hermConst n • G - ballTr (ballC G) = ballTr (ballT F)) ∧
+      ∀ Ξ, ballD Ξ = F → ballTr Ξ = G → Ξ = (hermConst n)⁻¹ • (ballC G + ballT F) :=
+  ball_theorem_5 F G
+
+/-- **[ABBDeSMS14, Theorem 6], p. 12, on the unit ball**: for `F` and an extension `H` of
+`G = tr H`, `Ξ = c⁻¹(C_{∂B}[G] + T_B ℙ[𝒟H]) + c⁻² T_B ℚ T_B[F]` solves `𝒟²Ξ = F` in `B`, `Ξ = G` on
+`∂B`, and the solution is unique. -/
+theorem theorem_6_ball (F H : BallV n) :
+    ballD (ballD ((hermConst n)⁻¹ • (ballC (ballTr H) +
+        ballT ((ballDirichletCalculus n).bergman (ballD H))) +
+        ((hermConst n)⁻¹) ^ 2 • ballT ((ballDirichletCalculus n).bergmanCompl (ballT F)))) = F ∧
+      ballTr ((hermConst n)⁻¹ • (ballC (ballTr H) +
+        ballT ((ballDirichletCalculus n).bergman (ballD H))) +
+        ((hermConst n)⁻¹) ^ 2 • ballT ((ballDirichletCalculus n).bergmanCompl (ballT F))) =
+          ballTr H ∧
+      ∀ Ξ Ξ', ballD (ballD Ξ) = F → ballD (ballD Ξ') = F → ballTr Ξ = ballTr H →
+        ballTr Ξ' = ballTr H → Ξ = Ξ' :=
+  ball_theorem_6 F H
+
+/-- **[ABBDeSMS14, Theorem 7], p. 13, on the unit ball**:
+`ℙ[Ξ] = C_{∂B}(tr T_B C_{∂B})⁻¹ tr T_B[Ξ]` and `ℚ[Ξ] = Ξ − C_{∂B}(tr T_B C_{∂B})⁻¹ tr T_B[Ξ]`. -/
+theorem theorem_7_ball (Ξ : BallV n) :
+    (ballDirichletCalculus n).bergman Ξ =
+        ballC ((ballDirichletCalculus n).trTCInv 0 (ballTr (ballT Ξ))) ∧
+      (ballDirichletCalculus n).bergmanCompl Ξ =
+        Ξ - ballC ((ballDirichletCalculus n).trTCInv 0 (ballTr (ballT Ξ))) :=
+  ball_theorem_7 Ξ
+
+/-- **[ABBDeSMS14, Theorem 5], p. 10, on the unit ball `B` of `ℝ^{2n}` for Sobolev data**: for
+`F ∈ W₂^{k+1}(B)` and `G ∈ W₂^{k+½}(∂B)` of circulant matrix distributions, `𝒟Ξ = F` in `B`,
+`Ξ = G` on `∂B` has a solution in `W₂¹(B)` iff `P⁻_{∂B}[G] = tr T_B[F]`, and every solution is
+`c⁻¹(C_{∂B}G + T_B F)` and lies in `W₂^{k+1}(B)`. -/
+theorem theorem_5_ball_sobolev {k : ℕ} {F : BallMatDist n} {G : SphereMatDist n}
+    (hF : F ∈ ballMatSobolev n (k + 1)) (hG : G ∈ sphereMatSobolev n (k + 1)) :
+    ((∃ Ξ ∈ ballMatSobolev n 1, ballMatD n Ξ = F ∧ ballMatTr n Ξ = G) ↔
+        (ballSobolevDirichletCalculus n).pMinus G = ballMatTr n (ballTV n F)) ∧
+      ∀ Ξ ∈ ballMatSobolev n 1, ballMatD n Ξ = F → ballMatTr n Ξ = G →
+        Ξ = (hermConst n)⁻¹ • (ballCV n G + ballTV n F) ∧ Ξ ∈ ballMatSobolev n (k + 1) :=
+  ⟨theorem_5 (ballSobolevDirichletCalculus n) hF hG, fun _ hΞ hD ht =>
+    ⟨(ballSobolevDirichletCalculus n).solution_eq hΞ hD ht,
+      (ballSobolevDirichletCalculus n).solution_mem hΞ hD ht hF hG⟩⟩
+
+/-- **[ABBDeSMS14, Theorem 6], p. 12, on the unit ball for Sobolev data**: for `F ∈ W₂ᵏ(B)` and
+`H ∈ W₂^{k+2}(B)` with trace `G`, `Ξ = c⁻¹(C_{∂B}[G] + T_B ℙ[𝒟H]) + c⁻² T_B ℚ T_B[F] ∈ W₂^{k+2}(B)`
+solves `𝒟²Ξ = F` in `B`, `Ξ = G` on `∂B`, and the solution is unique in `W₂¹(B)`. -/
+theorem theorem_6_ball_sobolev {k : ℕ} {F H : BallMatDist n} (hF : F ∈ ballMatSobolev n k)
+    (hH : H ∈ ballMatSobolev n (k + 2)) :
+    ((hermConst n)⁻¹ • (ballCV n (ballMatTr n H) +
+          ballTV n ((ballSobolevDirichletCalculus n).bergman (ballMatD n H))) +
+        ((hermConst n)⁻¹) ^ 2 • ballTV n ((ballSobolevDirichletCalculus n).bergmanCompl
+          (ballTV n F)) ∈ ballMatSobolev n (k + 2) ∧
+      ballMatTr n ((hermConst n)⁻¹ • (ballCV n (ballMatTr n H) +
+          ballTV n ((ballSobolevDirichletCalculus n).bergman (ballMatD n H))) +
+        ((hermConst n)⁻¹) ^ 2 • ballTV n ((ballSobolevDirichletCalculus n).bergmanCompl
+          (ballTV n F))) = ballMatTr n H ∧
+      ballMatD n (ballMatD n ((hermConst n)⁻¹ • (ballCV n (ballMatTr n H) +
+          ballTV n ((ballSobolevDirichletCalculus n).bergman (ballMatD n H))) +
+        ((hermConst n)⁻¹) ^ 2 • ballTV n ((ballSobolevDirichletCalculus n).bergmanCompl
+          (ballTV n F)))) = F) ∧
+    ∀ Ξ ∈ ballMatSobolev n 1, ∀ Ξ' ∈ ballMatSobolev n 1, ballMatD n (ballMatD n Ξ) = F →
+      ballMatD n (ballMatD n Ξ') = F → ballMatTr n Ξ = ballMatTr n H →
+        ballMatTr n Ξ' = ballMatTr n H → Ξ = Ξ' :=
+  theorem_6 (ballSobolevDirichletCalculus n) hF hH rfl
+
+/-- **[ABBDeSMS14, Theorem 7], p. 13, on the unit ball for Sobolev data**: for `Ξ ∈ W₂^{k+1}(B)`,
+`ℙ[Ξ] = C_{∂B}(tr T_B C_{∂B})⁻¹ tr T_B[Ξ] ∈ W₂^{k+1}(B)` and
+`ℚ[Ξ] = Ξ − C_{∂B}(tr T_B C_{∂B})⁻¹ tr T_B[Ξ]`. -/
+theorem theorem_7_ball_sobolev {k : ℕ} {Ξ : BallMatDist n} (hΞ : Ξ ∈ ballMatSobolev n (k + 1)) :
+    (ballSobolevDirichletCalculus n).bergman Ξ =
+        ballCV n ((ballSobolevDirichletCalculus n).trTCInv k (ballMatTr n (ballTV n Ξ))) ∧
+      (ballSobolevDirichletCalculus n).bergmanCompl Ξ =
+        Ξ - ballCV n ((ballSobolevDirichletCalculus n).trTCInv k (ballMatTr n (ballTV n Ξ))) ∧
+      ballCV n ((ballSobolevDirichletCalculus n).trTCInv k (ballMatTr n (ballTV n Ξ))) ∈
+        ballMatSobolev n (k + 1) :=
+  theorem_7 (ballSobolevDirichletCalculus n) hΞ
+
+/-- **[ABBDeSMS14, §3 (iii)], p. 5, on the unit ball for `W₂^{k+½}` data: the Hilbert transform**. For a
+circulant matrix `G` of `L²(∂B; ℂ_{2n})` whose matrix function on the sphere (`matToSph`) lies in
+`W₂^{k+½}(∂B)`, the Hilbert transform `H = 2c⁻¹ tr C − I` of the calculus of the ball is the
+matrix Hermitean Hilbert transform `𝐇` of [BDKDeS08] (principal values on the sphere), and maps
+`W₂^{k+½}(∂B)` into itself. -/
+theorem section_3_hilbert_ball_sobolev {k : ℕ} {G : HermMatL2 (unitBallDomain (n + 1 + n + 1))}
+    (hG : matToSph n G ∈ sphereMatSobolev n (k + 1)) :
+    ballHV n (matToSph n G) = matToSph n ((matrixHilbertData _).H G) ∧
+      ballHV n (matToSph n G) ∈ sphereMatSobolev n (k + 1) :=
+  ⟨(matToSph_matrixHilbert (sphereMatSobolev_mono' (Nat.le_add_left 1 k) hG)).symm, ballHV_mem hG⟩
+
+/-- **[ABBDeSMS14, Theorem 4], p. 6 (Plemelj–Sokhotski), the interior trace, on the unit ball for
+`W₂^{k+½}` data**: `P⁺G = c(½I + ½𝐇)G` is the interior normal boundary value of the Cauchy integral
+`C_{∂B}[G]`, it is the trace `tr C G` of the Cauchy integral of the calculus of the ball, and it
+lies in `W₂^{k+½}(∂B)`. -/
+theorem theorem_4_inner_ball_sobolev {k : ℕ} {G : HermMatL2 (unitBallDomain (n + 1 + n + 1))}
+    (hG : matToSph n G ∈ sphereMatSobolev n (k + 1)) :
+    (HasInnerBoundaryValueC (fun Y => (matrixCauchyL2 _ G Y).1) (pairOf (matPPlus _ G)).1 ∧
+      HasInnerBoundaryValueC (fun Y => (matrixCauchyL2 _ G Y).2) (pairOf (matPPlus _ G)).2) ∧
+    ballMatTr n (ballCV n (matToSph n G)) = matToSph n (matPPlus _ G) ∧
+      matToSph n (matPPlus _ G) ∈ sphereMatSobolev n (k + 1) := by
+  rw [← ballMatTr_ballCV_matToSph (sphereMatSobolev_mono' (Nat.le_add_left 1 k) hG)]
+  exact ⟨theorem_4_inner _ G, rfl, ballMatTr_mem (ballCV_mem hG)⟩
+
+/-- **[ABBDeSMS14, Theorem 4], p. 6 (Plemelj–Sokhotski), the exterior trace, on the unit ball for
+`W₂^{k+½}` data**: `−P⁻G = c(−½I + ½𝐇)G` is the exterior normal boundary value of the Cauchy
+integral `C_{∂B}[G]`, and it is the exterior trace `trExt G = c(−½ + ½H)G` of the calculus of the
+ball. -/
+theorem theorem_4_outer_ball_sobolev {k : ℕ} {G : HermMatL2 (unitBallDomain (n + 1 + n + 1))}
+    (hG : matToSph n G ∈ sphereMatSobolev n (k + 1)) :
+    ((HasOuterBoundaryValue _ (reF fun Y => (matrixCauchyL2 _ G Y).1)
+        (pairOf (-(pairOf (matPMinus _ G)).1)).1 ∧
+      HasOuterBoundaryValue _ (imF fun Y => (matrixCauchyL2 _ G Y).1)
+        (pairOf (-(pairOf (matPMinus _ G)).1)).2) ∧
+    (HasOuterBoundaryValue _ (reF fun Y => (matrixCauchyL2 _ G Y).2)
+        (pairOf (-(pairOf (matPMinus _ G)).2)).1 ∧
+      HasOuterBoundaryValue _ (imF fun Y => (matrixCauchyL2 _ G Y).2)
+        (pairOf (-(pairOf (matPMinus _ G)).2)).2)) ∧
+    ballTrExtV n (matToSph n G) = matToSph n (-matPMinus _ G) :=
+  ⟨theorem_4_outer _ G, ballTrExtV_matToSph (sphereMatSobolev_mono' (Nat.le_add_left 1 k) hG)⟩
+
+/-- **[ABBDeSMS14, Remark (iv)], p. 5, on the unit ball for `W₂^{k+½}` data**: `C_Γ` maps
+`W₂^{k+½}(∂B)` into `W₂^{k+1}(B)`. For a circulant matrix `G` of `L²(∂B; ℂ_{2n})` whose matrix
+function on the sphere lies in `W₂^{k+½}(∂B)`, the matrix distribution in `B` whose `L²(B)`
+coordinates are, almost everywhere, those of the Hermitian Cauchy integral `C_{∂B}G` of §3 (i)
+(`matCauchyCoord`) is the Cauchy integral of the calculus of the ball, and lies in `W₂^{k+1}(B)`. -/
+theorem remark_iv_ball_sobolev {k : ℕ} {G : HermMatL2 (unitBallDomain (n + 1 + n + 1))}
+    (hG : matToSph n G ∈ sphereMatSobolev n (k + 1)) :
+    (∀ ξ, matCoord (ballCV n (matToSph n G)) ξ =ᵐ[volume.restrict (Metric.ball 0 1)]
+      matCauchyCoord n G ξ) ∧ ballCV n (matToSph n G) ∈ ballMatSobolev n (k + 1) :=
+  ⟨matCoord_ballCV_matToSph (sphereMatSobolev_mono' (Nat.le_add_left 1 k) hG), ballCV_mem hG⟩
+
+end Ball
 
 /-! ## Errata -/
 

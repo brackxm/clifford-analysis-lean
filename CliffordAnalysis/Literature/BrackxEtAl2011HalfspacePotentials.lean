@@ -65,7 +65,7 @@ space has a conjugate `V = −∂Ĥ`, `F = D̄Ĥ`), stated in [BDS02]'s key (`th
 that the Cauchy kernel is the fundamental solution of `∂` (recalled, "as is well known").
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
+its failure, each proved by one declaration; the README's errors found in the
 sources lists them with the corrected forms.
 
 This file is [BDeBDeS11]'s reference key: `references.md` points here and records how the paper was

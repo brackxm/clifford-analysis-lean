@@ -29,7 +29,7 @@ space:
   (`lineDerivCLM_ofFun`): `∂_v g = (x ↦ Dg(x) v)` as distributions, by integration by parts
   ([Sch66, II §1, (II, 1; 4), p. 35]).
 
-Moved here on 2026-12-03 (decision D26) from
+Moved here on 2026-12-03 from
 `CliffordAnalysis/FunctionTheory/Polymonogenic/PolymonogenicADistribution.lean`, which uses them for
 the `A`-distributions of [DB79].
 

@@ -12,8 +12,8 @@ public import CliffordAnalysis.Polynomial.FischerRadialOrthogonal
 # The Clifford-valued harmonic grading as an internal direct sum
 
 `Polynomial/FischerRadialOrthogonal.lean` names the radial-harmonic pieces `|x|^{2j} H_{d-2j}` of
-the degree-`d` homogeneous Clifford polynomials and proves them pairwise orthogonal, and audit
-finding `W21` records that their independence and spanning were left in the linear-equivalence
+the degree-`d` homogeneous Clifford polynomials and proves them pairwise orthogonal, and the
+review records that their independence and spanning were left in the linear-equivalence
 spelling of `harmonicFischerAssemblyEquiv`.  This file restates them in mathlib's: the family
 is `iSupIndep`, its supremum is the degree-`d` homogeneous piece, and the two together are
 `DirectSum.IsInternal` inside that piece — the same packaging that

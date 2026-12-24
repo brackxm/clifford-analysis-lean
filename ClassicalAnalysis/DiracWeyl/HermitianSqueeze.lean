@@ -102,7 +102,7 @@ theorem fundForm_div_eq_wedge :
   herm_scalars
 
 /-- `β 𝔣ⱼ = 𝔣ⱼ β − 𝔣ⱼ`. -/
-private theorem spinElt_mul_witt (j : Fin n) : S.spinElt * S.witt j = S.witt j * S.spinElt - S.witt j := by
+theorem spinElt_mul_witt (j : Fin n) : S.spinElt * S.witt j = S.witt j * S.spinElt - S.witt j := by
   have h : ∀ k, S.wittDagger k * S.witt k * S.witt j =
       S.witt j * (S.wittDagger k * S.witt k) - if k = j then S.witt k else 0 := by
     intro k
@@ -233,7 +233,7 @@ theorem squeezeK_eq (x : R) :
   · rw [hn]; simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]; module
   · rw [hn]; simp only [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]; module
 
-private theorem spinEltC_mul_witt (j : Fin n) : S.spinEltC * S.witt j = S.witt j * S.spinEltC + S.witt j := by
+theorem spinEltC_mul_witt (j : Fin n) : S.spinEltC * S.witt j = S.witt j * S.spinEltC + S.witt j := by
   have := (S.witt_comm_spinEltC j).2
   rw [← sub_eq_zero] at this ⊢
   rw [← neg_eq_zero, ← this]; abel
@@ -247,7 +247,7 @@ private theorem wittDagger_mul_spinEltC (j : Fin n) :
 private theorem witt_mul_spinEltC (j : Fin n) : S.witt j * S.spinEltC = S.spinEltC * S.witt j - S.witt j := by
   rw [spinEltC_mul_witt]; abel
 
-private theorem spinEltC_mul_wittDagger (j : Fin n) :
+theorem spinEltC_mul_wittDagger (j : Fin n) :
     S.spinEltC * S.wittDagger j = S.wittDagger j * S.spinEltC - S.wittDagger j := by
   rw [wittDagger_mul_spinEltC]; abel
 

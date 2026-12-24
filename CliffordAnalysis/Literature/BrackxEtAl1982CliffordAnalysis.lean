@@ -64,7 +64,7 @@ Where the formal statement departs from the book:
   cite from the book.
 
 The section *Errata* states, for the book's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
+its failure, each proved by one declaration; the README's errors found in the
 sources lists them with the corrected forms.
 
 This file is the reference key for the results of [BDS82] it states: `references.md` points here

@@ -120,7 +120,7 @@ Not stated:
   multivector functions, from which §3 takes nothing beyond the definitions of `∂^±`.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form
-and its failure, each proved by one declaration (`decisions.md` D25).
+and its failure, each proved by one declaration.
 
 The paper also writes, in the proof of Proposition 9.3, `W_{−m−2k−t−1,2k}` for the
 `W_{−m−2k−t+1,2k}` its next lines use, and `(−1)^{t+1}` for the coefficient `−1` of

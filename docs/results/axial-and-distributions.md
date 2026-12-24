@@ -23,17 +23,21 @@
 - `ClassicalAnalysis/Seminormed/SeminormedConvergence.lean` — [Bra78s, §4]: continuity through convergence on neighbourhoods (Proposition 4.1), the remainder quotient `g_{x₀}` and differentiability as its continuity (Theorem 4.1), quasi-uniform convergence (Proposition 4.2), Theorem 4.2 with differentiability relative to `K`, and the witness against its printed form
 - `ClassicalAnalysis/Seminormed/SeminormedDifferentiabilityIncomplete.lean` — the finitely supported sequences in `ℓ²`, separable and not complete, and `f(x) = ∑ xₖ² sin(1/xₖ)` on them, differentiable everywhere with no point of uniform differentiability: the witness against [Bra78s, Lemma 3.3] without completeness
 - `ClassicalAnalysis/Operator/CirculantHilbertInvolution.lean` — circulant `2 × 2` matrices `½[[T + T', −T + T'], [−T + T', T + T']]` of two operators, diagonal in `(g₁ − g₂, g₁ + g₂)`: products, matrix-valued pairings and adjoints; the circulant of two Hilbert involutions and its Hardy space, conjugation by a unitary, and the orthogonal decomposition `X = H₂⁺ ⊕⊥ νH₂⁺` [BDKDeS08, §5]
+- `ClassicalAnalysis/Operator/CirculantQuaternionInvolution.lean` — circulant `4 × 4` operators over a unit `J` with `J² = −1` [ABBDeSS13, (11)]: the `J`-Fourier transform and its inverse diagonalize them, so the circulant operator of four involutions commuting with `J` is an involution; the printed column `¼(H₀₀ + H₁₁ + H₂₂ + H₃₃, …)` from the four Fourier operators; the projections `½(1 ± H)` of an involution and the complementary ranges
 - `ClassicalAnalysis/Operator/HilbertInvolutionAlgebra.lean` — the operator algebra of an involution `H` (`H² = 1`) on a real Hilbert space with a skew unitary `ν` (`ν² = −1`, `ν* = −ν`) and `H* = νHν` [BDeS08, §§5–8]: the projections `C^± = ½(1 ± H)`, the Kerzman–Stein operator `A = C⁺ − (C⁺)*`, the Szegő projections `P`, `P^⊥` and their formulas through `A`, `(1 + A)` invertible, and the second decomposition with `Q = νP^⊥ν⁻¹`
 - `ClassicalAnalysis/Operator/DirichletOperatorCalculus.lean` — the operator calculus of a Dirac operator `D` on a bounded domain [ABBDeSMS14, §§3–4] (`DirichletCalculus`): from a Sobolev scale, the Teodorescu transform `T`, the Cauchy integral `C`, the trace, the Borel–Pompeiu formula, `DT = c`, the Plemelj–Sokhotski formulae, `4D² = σΔ` and the Dirichlet problem for `Δ`, the operators `P^±` (`P⁺ + P⁻ = c`, `(P^±)² = cP^±`), the orthogonal decomposition `Wᵏ = (Wᵏ ∩ ker D) ⊕ D(W̊¹ ∩ W^{k+1})` with its projections `ℙ`, `ℚ`, `tr T F = 0 ⟺ F ∈ im ℚ`, the first-order problem `DΞ = F`, `tr Ξ = G` (solvable iff `P⁻G = tr T F`, `Ξ = c⁻¹(CG + TF)`), the second-order problem `D²Ξ = F`, `tr Ξ = G` (`Ξ = c⁻¹(CG + TℙDH) + c⁻²TℚTF`), `tr T C : W^{k+½} ∩ im P⁺ → W^{k+3/2} ∩ im P⁻` bijective, `ℙ = C(tr T C)⁻¹ tr T`; a model of the hypotheses with any `c ≠ 0`
 - `ClassicalAnalysis/Fractal/BoxDimension.lean` — box dimension and `d`-summable sets [ABBDeSS12, §2.3]: `N_E(τ)` the external covering number, antitone; the upper box dimension `limsup log N_E(τ)/(−log τ)`; `E` `d`-summable iff `∫₀¹ N_E(τ)τ^{d−1}dτ < ∞`; Lemma 1: `d`-summable implies box dimension `≤ d` (`d ≥ 0`), a compact set of box dimension `< d` is `d`-summable, `d`-summable implies `(d + ε)`-summable; lower Ahlfors–David regularity `c r^s ≤ μ(Γ ∩ B(u, r))`, the packing bound `N_Γ(τ) c (τ/2)^s ≤ μ(Γ)`, `|Γ| ≤ (μ(Γ)/c)^{1/s}`, and `(s + ε)`-summability
 - `ClassicalAnalysis/Fractal/WhitneyDecomposition.lean` — the dyadic Whitney decomposition of a bounded `Ω ⊂ ℝᵐ` [ABBDeSS12, §2.3]: interior and Whitney cubes, the `d`-sum `s(d) = ∑_{Q ∈ 𝒲}|Q|^d`; the Whitney cubes cover an open `Ω` and keep their side from `frontier Ω`; `diam Ω ≤ diam (frontier Ω)`; `#𝒲ⱼ ≤ N_Γ(2^{−j})K^m`; `∫_Ω f ≤ B(√m)^{−(m+e)}s(m + e)` for `f ≤ B dist(·, Γ)^e`, `e ≤ 0`; Lemma 2, `s(d) < ∞` for `d`-summable frontier; `s(m − 1 + ε) ≤ Cμ(Γ)/ε` for lower Ahlfors–David regular frontier, `0 < ε ≤ 1`, `C` depending on `m`, the regularity constant and a bound for `|Γ|`
 - `ClassicalAnalysis/Fractal/HolderHilbertCalculus.lean` — the Hölder norm of a fractal Hilbert transform [ABBDeSS12, §§3–4]: the Hölder seminorm and norm for a seminorm `ν`; `HolderTeodorescuCalculus`, a Whitney type extension with Stein's estimates and a Teodorescu transform with the `L_p`–Hölder estimates of Gürlebeck–Habetha–Sprössig, Proposition 8.1, as hypotheses; `𝓗*_Γ G = G − κT_Ω𝒟G̃`; the `L_p` estimate of `𝒟G̃` over the Whitney cubes; Theorem 1 (`T_Ω𝒟G̃` Hölder on `ℝᵐ`, `𝓗*_Γ G ∈ C^{0,β}`), Theorem 2 (`‖𝓗*_Γ‖ ≤ 1 + |Γ|^{α−β} + c₁s(𝐝)^{(1−β)/m} + c₂s(𝐝)^{(1−β)/m}|Γ|^β`) and Theorem 3 (its Ahlfors–David regular form)
-- `ClassicalAnalysis/Operator/RiemannOperatorCalculus.lean` — the operator calculus of a perturbed Dirac operator `𝒟^𝒦 = 𝒟 + 𝒦` and its Riemann boundary value problems [ABBDeSS12b, §§3–5] (`RiemannCalculus`): the constants `K = −¼(k − ik)`, `K† = K̄` with `8KK† = k²`, `K² + K†² = 0`, and the component systems of the Helmholtz (h-, H-)monogenic functions in any `ℂ`-module; from the Plemelj–Sokhotski formulae and the boundedness of `H`, a compact weakly singular part `W` continuous across `Γ`, the Borel–Pompeiu formula, `𝒟^𝒦 T = c` and the Cauchy formulae in `Ω^±`: the Plemelj–Sokhotski formulae of the perturbed Cauchy integral with `H^K = H + (2/c)W`, `(H^K)² = 1` and bounded, `P⁺ − P⁻ = c`, `(P^±)² = ±cP^±`, `P^±P^∓ = 0`; `(Δ + k²)(TG + F) = 0` iff `(𝒟^𝒦)†G = 0`; the transmission problem `[Φ]⁺ = G[Φ]⁻ + F` with the unique solution `c⁻¹XC[G⁻¹F]` for constant invertible `G`, its reduction to `cφ = (G − 1)P⁻φ + F` and, for `c_Γ‖G − 1‖ < 1`, existence and uniqueness by the contraction principle; the printed normalizations refuted; a model of the hypotheses
+- `ClassicalAnalysis/Operator/RiemannOperatorCalculus.lean` — the operator calculus of a perturbed Dirac operator `𝒟^𝒦 = 𝒟 + 𝒦` and its Riemann boundary value problems [ABBDeSS12b, §§3–5] (`RiemannCalculus`): the constants `K = −¼(k − ik)`, `K† = K̄` with `8KK† = k²`, `K² + K†² = 0`, and the component systems of the Helmholtz (h-, H-)monogenic functions in any `ℂ`-module; from the Plemelj–Sokhotski formulae and the boundedness of `H`, a compact weakly singular part `W` continuous across `Γ`, the Borel–Pompeiu formula and `𝒟^𝒦 T = c` on `C¹(Ω̄)` and the Cauchy formulae in `Ω^±` for null solutions continuous up to `Γ`: the Plemelj–Sokhotski formulae of the perturbed Cauchy integral with `H^K = H + (2/c)W`, `(H^K)² = 1` and bounded, `P⁺ − P⁻ = c`, `(P^±)² = ±cP^±`, `P^±P^∓ = 0`; `(Δ + k²)(TG + F) = 0` iff `(𝒟^𝒦)†G = 0`; the transmission problem `[Φ]⁺ = G[Φ]⁻ + F` with the unique solution `c⁻¹XC[G⁻¹F]` for constant invertible `G`, its reduction to `cφ = (G − 1)P⁻φ + F` and, for `c_Γ‖G − 1‖ < 1`, existence and uniqueness by the contraction principle; the printed normalizations refuted; a model of the hypotheses
 - `ClassicalAnalysis/Operator/SchurTest.lean` — the Schur test: an integral operator whose kernel has bounded row and column integrals is bounded on `L²` with norm at most the geometric mean of the bounds
 - `ClassicalAnalysis/SmoothDomain/DefiningFunction.lean` — bounded domains with a smooth global defining function `ρ` (`Ω = {ρ < 0}` bounded, `∇ρ ≠ 0` on `∂Ω`), the outward unit normal, a collar, curvature bounds and normal offsets
 - `ClassicalAnalysis/SmoothDomain/SurfaceMeasure.lean` — the surface measure of a smooth domain as the Riesz–Markov measure of the slab limits `lim (2ε)⁻¹ ∫_{|ρ| < ε} φ|∇ρ|`, the divergence theorem inside and outside, and `vol(∂Ω) = 0`
 - `ClassicalAnalysis/SmoothDomain/SurfaceBounds.lean` — Ahlfors-regular upper and lower bounds for the surface measure of balls, spheres null for almost every radius, the integrals of `|ζ − x|^{−α}`, `α < m − 1`, and the Schur test for weakly singular kernels on `∂Ω`
+- `ClassicalAnalysis/SmoothDomain/WeaklySingularContinuity.lean` — weakly singular integrals over the boundary of a smooth domain: for `F(x, ζ)` continuous off the diagonal with `‖F(x, ζ)‖ ≤ C\|x − ζ\|^{−α}`, `α < m − 1`, every `F(x, ·)` is integrable and `x ↦ ∫_{∂Ω} F(x, ζ) dσ(ζ)` is continuous on `ℝᵐ`, across `∂Ω`; for a kernel with `‖F(x, ζ)‖ ≤ A\|x − ζ\|^{2−m}` and the Lipschitz bound `A\|x − x'\|\|x − ζ\|^{1−m}` for `2\|x − x'\| ≤ \|x − ζ\|` on `∂Ω`, the integral is bounded by `KA` and `α`-Hölder on `∂Ω` with constant `KA` for every `0 < α < 1` (`exists_holder_integral_of_weaklySingular`)
 - `ClassicalAnalysis/SmoothDomain/ParallelDomain.lean` — images of smooth domains under diffeomorphisms, and the parallel domains `Φ_s(Ω)`, `Φ_s = id − sN`, with the change of variables for the surface measure
+- `ClassicalAnalysis/SmoothDomain/ParallelLimit.lean` — the passage to the limit over the parallel surfaces of a smooth domain: for `G(y, v)` continuous on `A × E` and bounded on `A ×` the unit ball, `∂Ω ⊆ A`, `Φ_s(∂Ω) ⊆ A`, `∫_{∂Ω_s} G(y, ν_s(y)) dσ_s → ∫_{∂Ω} G(ζ, ν(ζ)) dσ` (`tendsto_integral_parallelDomain`), by transport to `∂Ω` and dominated convergence.
+- `ClassicalAnalysis/SmoothDomain/ShellDomain.lean` — the ball `B(0, R)` as a smooth domain (`ballDomain`), its surface measure `R^{m−1}` times the image of the measure of the unit sphere (`surfaceMeasure_ballDomain`) and its normal `x/R`; for a smooth domain with `{ρ ≤ 1}` inside `B(0, R)`, the shell `Ω⁻ ∩ B(0, R)` as a smooth domain (`shellDomain`, `ρ(x)(|x|² − R²)`), its normal `−ν` on `∂Ω` and `x/R` on the sphere, and its surface measure the sum of those of `∂Ω` and of the sphere (`surfaceMeasure_shellDomain`), by the divergence theorem on the three domains (`integral_surfaceMeasure_eq_ballDiv`).
 - `ClassicalAnalysis/SmoothDomain/ParallelVolume.lean` — volume integrals over a collar band as integrals of traces on the parallel surfaces
 - `ClassicalAnalysis/SmoothDomain/DomainDivergence.lean` — the divergence theorem for operator fields `F : ℝᵐ → L(ℝᵐ, V)` on `Ω⁺`, on `Ω⁻` and between `∂Ω` and a large sphere; boundary integrals of bilinear products; the domains `Ω⁺`, `Ω⁻`, `∂Ω` in the coordinates `EuclideanPoint m` (`domainInner`, `domainOuter`, `domainBoundary`), their closures and compactness
 - `ClassicalAnalysis/SmoothDomain/NormalTube.lean` — normal neighbourhoods of a set `S` with a normal field `N` [BDS84, Definition 5]: every `x = p_x + n_x N(p_x)`, the normal segment in the neighbourhood, `p_x`, `n_x` `C^∞`, the pair unique among those whose segment lies in it (as printed, unique among all pairs); feet of points of `S`, of the segment; unique continuation of analytic functions along the normal segments; shrinking to the points whose segment lies in a cover of `S`; unions of chains; the tubular neighbourhood theorem from local normal charts and `‖N‖ ≤ 1`
@@ -43,6 +47,7 @@
 - `ClassicalAnalysis/Algebra/GrassmannClifford.lean` — [BDeSS06f, §2.2]: Grassmann dual pairs `𝔣ⱼ`, `𝔣⁺ᵏ` in a `ℂ`-algebra with (2.1)–(2.2), modelled in the Clifford algebra of `QuadraticForm.dualProd`; for `G` symmetric invertible the covariant and contravariant bases `𝔣ⱼ⁺ = gⱼₖ𝔣⁺ᵏ`, `𝔣ʲ = gʲᵏ𝔣ₖ`, `eⱼ = 𝔣ⱼ − 𝔣ⱼ⁺`, `e_{m+j} = i(𝔣ⱼ + 𝔣ⱼ⁺)` and their reciprocals, Propositions 2.9–2.17: `eⱼeₖ + eₖeⱼ = −2gⱼₖ`, `eʲeᵏ + eᵏeʲ = −2gʲᵏ`, `eⱼeᵏ + eᵏeⱼ = −2δ`, `∑eⱼeʲ = −m`, the transformation law of (2.2)
 - `ClassicalAnalysis/PotentialTheory/MetricPoisson.lean` — the metric Poisson kernels on the half space: their masses, the limit `P_g → δ/√det G̃` and the principal value over `G`-ellipsoids of the conjugate kernel [BDKD07b, §3]
 - `ClassicalAnalysis/Fourier/MetricRieszL2.lean` — the metric Riesz transforms on `L²(ℝᵐ)` as Fourier multipliers: bounded, skew-adjoint, commuting, `∑ g_{kl} R_k R_l = −(det G)⁻¹` [BDKD07b, §4]
+- `ClassicalAnalysis/Fourier/FourierMultiplierPlaneWave.lean` — a Fourier multiplier on `L²` with a bounded symbol smooth off the origin acts on the plane wave `e^{2πi⟨a, x⟩}` by the symbol at `a`, against Schwartz functions with Fourier transform of compact support off the origin; the metric Riesz transforms on the plane wave [BDKD07b, conference version, §4]
 - `ClassicalAnalysis/Grid/GridDifference.lean` — functions on the grid `ℤᵐ`: the forward and backward differences `Δⱼ^±`, Leibniz's rule `Δⱼ^±[fg] = Δⱼ^±[f]g + fΔⱼ^±[g] ± Δⱼ^±[f]Δⱼ^±[g]`, the star and cross Laplacians, summation by parts `∑ fΔⱼ^±[g] = −∑ Δⱼ^∓[f]g`, bounded sets of `ℤᵐ` finite, and the boundary points of a set [BDeSSV09, §§2–4]
 - `ClassicalAnalysis/Grid/GridFourier.lean` — the discrete-time Fourier transform on `ℤᵐ`: translations, differences `𝓕[Δⱼ^±f] = ∓(1 − e^{±iξⱼ})𝓕[f]`, `𝓕[δ] = 1`, periodic, continuous and bounded; `∫_{[−π,π]ᵐ} e^{i⟨ξ,x⟩}dξ = (2π)ᵐδₓ₀` and the Fourier coefficients on the torus; the denominator `D_g(ξ)` of (4.7) with its lower bound and its zeros [BDeSSV09, §4]
 - `ClassicalAnalysis/Grid/GridGraph.lean` — the graph Laplacian `Δ_G f(x) = ∑_{y ∼ x}(f(y) − f(x))` of a locally finite graph and the grid graph of `ℤᵐ`, each point with `2m` neighbours `x ± eⱼ`, whose graph Laplacian is the star Laplacian `Δ*` [BDeSSV09b, Definition 1, (2)]
@@ -64,7 +69,7 @@
 - `CliffordAnalysis/Distribution/RadialFamiliesSpherical.lean` — [Bra24a, §§8.6–8.9] `ωⱼ`, `ω∂_r`, `r⁻¹∂_ω`, `∂_r`, `D`, `Z`, `∂_r²`, `r⁻¹∂_r`, `r⁻²Δ*`, `r⁻²Z*` on `T_λ`, `U_λ`, `ˢT_λ`, `ˢU_λ` for every `λ` as members of their classes, (40)–(104), the entanglement conditions fixing the constants, Definition 12 and Remark 8
 - `CliffordAnalysis/Distribution/RadialFamiliesCartesian.lean` — [Bra24a, §9] `∂ⱼ`, `∂ₖ∂ⱼ` on `T_λ`, `U_λ` and `dⱼ`, `dₖdⱼ` on `ˢU_λ`, `ˢT_λ` (unique), `dⱼ`, `dₖdⱼ` on distributions and `∂ⱼ`, `∂ₖ∂ⱼ` on signumdistributions (classes), `Σⱼdⱼ² = Z`, the constants `c*`, `αⱼ`, right actions `U_λx = −T_{λ+1}`, `U_λ∂ = ∂U_λ`; Remark 6 for the partner pairs `[D, ∂]`, `[dⱼ, ∂ⱼ]`
 - `CliffordAnalysis/Distribution/CliffordPowers.lean` — [Bra24a, §10] `x^k` and `ˢx^k` as regular (signum)distributions, `Fp x^k`, `Fp ˢx^k` (Definition 13), `(ix)^λ`, `ˢ(ix)^λ` (Definitions 14–15) in odd and even dimension, (105)–(108), Remarks 10–11; [Bra25, §2] `xy + yx = −2⟨x, y⟩` and `ωω = −1` pointwise
-- `CliffordAnalysis/Distribution/NormalizedFamilies.lean` — [Bra24a, §11] `T*_λ`, `U*_λ`, `ˢT*_λ`, `ˢU*_λ` and their properties (i)–(iv), the Fourier transforms of `T*_λ`, `U*_λ` through the tempered `T*`, `U*`, Lemma 2, Propositions 4–8, Remark 12; [Bra25, Appendix 2, (iii)–(iv)] `ET*_λ = λT*_λ`, `EU*_λ = λU*_λ`, `ΓT*_λ = 0`, `ΓU*_λ = (m − 1)U*_λ` for every `λ`
+- `CliffordAnalysis/Distribution/NormalizedFamilies.lean` — [Bra24a, §11] `T*_λ`, `U*_λ`, `ˢT*_λ`, `ˢU*_λ` and their properties (i)–(iv), the Fourier transforms of `T*_λ`, `U*_λ` through the tempered `T*`, `U*`, Lemma 2, Propositions 4–8, Remark 12; [Bra25, Appendix B, (iii)–(iv)] `ET*_λ = λT*_λ`, `EU*_λ = λU*_λ`, `ΓT*_λ = 0`, `ΓU*_λ = (m − 1)U*_λ` for every `λ`
 - `CliffordAnalysis/Distribution/RadialFamiliesPhysics.lean` — [Bra24a, §12] `∂ ∧ U_λ = 0`, Lemma 3, (109)–(115) in `ℝ³`, the electric and magnetic dipole fields of §12.4 and §12.5, with the computations of pp. 97–99 (`(p·U_λ)x = (p·x)U_λ`, `∂E = Δφ`, `∇∘(x/r^m) = a_mδ`)
 - `CliffordAnalysis/Distribution/RadialFamiliesMeromorphic.lean` — [Bra24a, Appendix 2, §§8, 10.3–10.4] `λ ↦ ⟨T_λ, φ⟩`, `⟨U_λ, φ⟩ⱼ` meromorphic, holomorphic off the poles, removable points and residues; the coefficients of `(ix)^λ` (odd `m`) and `ˢ(ix)^λ` (even `m`) are not continuous at `λ = −m − 2ℓ`
 - `CliffordAnalysis/Distribution/RadialFamiliesSpecial.lean` — [Bra24a, Appendix 3] `T₀ = 1`, `U₀ = ω`, the cartesian and spherical properties of `T_{−m+2}`, `T_{−m+1}`, `U_{−m+1}`, `T_{−m}`, `U_{−m}`, `T_{−m−1}`, `ln r` with `∂ ln r = U_{−1}`, `T_{−m}` as the finite part `lim (∫_{r>ε} φ/r^m + a_mφ(0) ln ε)`, `U_{−m} = Pv ω/r^m`, the kernel of `H∂` and the fundamental solutions of `Δ` and `∂` (pp. 112, 114)
@@ -82,7 +87,7 @@
 - `CliffordAnalysis/Distribution/SignumContinuity.lean` — [Bra18, §2; Bra19, §3] signumdistributions as bounded functionals on Ω through W ≅ V (IsSignumDistribution): exactly those whose associated distribution is continuous; T^∨ is one iff T is continuous
 - `ClassicalAnalysis/DistributionTheory/RealLineDelta.lean` — [Bra24c, §3]: distributions on the line, `δ`, `δ^{(k)}`, of finite order `k` and pointly supported, `δ(−t) = δ(t)`, `δ(at) = |a|⁻¹δ(t)`, `t δ^{(k+1)} = −(k + 1)δ^{(k)}`, `t^jδ^{(k)}`, the classes `t⁻ʲT` with `t⁻ʲδ^{(k)} ∋ (−1)ʲk!/(k + j)! δ^{(k+j)}`, unique among the homogeneous members of the class `S + ∑_{i<j}cᵢδ^{(i)}`
 - `CliffordAnalysis/Distribution/DeltaMultiplication.lean` — [Bra24c, §§2, 4–7]: `x·∂`, `x∧∂`, `∂·x`, `∂∧x` and `x∂ = x·∂ + x∧∂`; `δ(Ax)` for linear automorphisms; `x∂^nδ` and `x^k∂^nδ` in closed form; `xⱼ` and `∂ₖ` on `δ` (Lemmas 2–4, Propositions 1–5, the step of Proposition 3, `x^α∂^βδ = (−1)^{|α|}∏ βⱼ!/(βⱼ − αⱼ)! ∂^{β−α}δ`); the classes `x⁻ᵏT` and `x⁻ᵏ∂ⁿδ` for all parities; Proposition 3's (3) as printed, through the injections `{1, …, p} → {1, …, q}` and their index set (the subsets of `s` indices and the bijections onto the complement), and its case `p = 2`, `q = 4`
-- `CliffordAnalysis/Distribution/DeltaRadialCalculus.lean` — [Bra24c, §§9–11]: `∂²ᵏδ` radial and homogeneous, uniqueness on the classes, `(ω∂_r)ⁿ∂ˢδ`, `∂_r^{2k}δ`, `ω∂_r^{2k+1}δ`, `(r⁻¹∂_r)ᵏδ` (Propositions 8–11, Corollaries 3–4), `r⁻¹∂_ω` and `Δ*` on `∂ⁿδ`, the spherical means of `∂ⁿδ` and Lemma 5; [Bra25, Lemmas 7, 10–11]: `Σ¹[ωφ]` scalar (`Σ¹ⱼ[ωₖφ] = Σ¹ₖ[ωⱼφ]`), `{∂_r^{2ℓ}Σ⁰[φ]}(0) = (−1)^ℓ(2ℓ)!(m + 2ℓ)/C(m, ℓ){∂^{2ℓ}φ}(0)` and `{∂_r^{2ℓ+1}Σ¹[φ]}(0) = (−1)^ℓ(2ℓ + 1)!/C(m, ℓ){∂^{2ℓ+1}φ}(0)`
+- `CliffordAnalysis/Distribution/DeltaRadialCalculus.lean` — [Bra24c, §§9–11]: `∂²ᵏδ` radial and homogeneous, uniqueness on the classes, `(ω∂_r)ⁿ∂ˢδ`, `∂_r^{2k}δ`, `ω∂_r^{2k+1}δ`, `(r⁻¹∂_r)ᵏδ` (Propositions 8–11, Corollaries 3–4), `r⁻¹∂_ω` and `Δ*` on `∂ⁿδ`, the spherical means of `∂ⁿδ` and Lemma 5; [Bra25, Lemmas A5, A8–A9]: `Σ¹[ωφ]` scalar (`Σ¹ⱼ[ωₖφ] = Σ¹ₖ[ωⱼφ]`), `{∂_r^{2ℓ}Σ⁰[φ]}(0) = (−1)^ℓ(2ℓ)!(m + 2ℓ)/C(m, ℓ){∂^{2ℓ}φ}(0)` and `{∂_r^{2ℓ+1}Σ¹[φ]}(0) = (−1)^ℓ(2ℓ + 1)!/C(m, ℓ){∂^{2ℓ+1}φ}(0)`
 - `CliffordAnalysis/Distribution/DeltaSignumCalculus.lean` — [Bra24c, §§16–20]: `rδ = 0`, `r∂^{2k+1}δ`, `r∂^{2k+2}δ`, `∂_r` and `ω∂_r^{2k+1}δ`, the signum-partners `ˢ(ω∂_r)`, `ˢr`, `ˢ∂_r`, `D` and `Z` on `ωδ`; the operator `F = x⁻¹(−E − (m − 1))` with `FT = DT` on radial and `FT ∋ ∂T` on signum-radial distributions; §14: `xΓ = (m − 1 − Γ)x`, `r²Z = E(E − 1) + (m − 1)E + Z*` on the class `ZT`, `Z = ∂_r² + (m − 1)r⁻¹∂_r + r⁻²Z*` on the classes of distributions and of signumdistributions, `(∂_r²)^∨ = ∂_r²`, `(r⁻¹∂_r)^∨ = r⁻¹∂_r`, `(r⁻²Δ*)^∨ = r⁻²Z*`
 - `CliffordAnalysis/Distribution/DeltaRadialQuotients.lean` — [Bra24c, §18]: the classes `r^{−2k}T`, `r^{−2k−1}T` and their signum-partners, Definitions 21–24, `r⁻ᵏ∂ⁿδ` and `r⁻ᵏ∂_rⁿδ` in all four parities
 - `CliffordAnalysis/Distribution/DeltaCoordinateQuotients.lean` — [Bra18, Examples 16, 25]: the components `(−xⱼ/r²)` of `x⁻¹ = −x/r²` on `∂^{2ℓ}δ`, `∂^{2ℓ+1}δ` and `∂ₖ∂^{2ℓ}δ`, `xⱼ∂^{2ℓ+3}δ = −∂^{2ℓ+2}δeⱼ + (2ℓ + 2)∂ⱼ∂^{2ℓ+1}δ`, `x⁻¹∂ₖ∂^{2ℓ}δ`, and a member of `dⱼ∂ₖΔˡδ`
@@ -94,6 +99,7 @@
 - `CliffordAnalysis/Axial/Domain.lean` — axial domains are the `O(n)`-invariant sets
 - `ClassicalAnalysis/Sphere/AxialDomain.lean` — axial domains `{(x₀, x) : (x₀, |x|²) ∈ U}`: the open `O(n)`-invariant sets
 - `CliffordAnalysis/Axial/FueterSceSlice.lean` — Fueter–Sce for holomorphic `α+iβ` off the axis
+- `CliffordAnalysis/Axial/RadialVariable.lean` — axial functions `(u(x₀, r) + ω v(x₀, r)) Q(x)` in the radial variable: `Δ` acts as `Δ_z + cD` on `u`, `Δ_z + cD̄` on `v`, and the Vekua-type system of weight `ν` gives monogenicity [PS10, (1)–(2)]; `∂₀` and `∂₀ + ∂ₓ` on `(u + ωv) Q` with no system [PS11, Lemma 3, proof]; the planar `sqPull` chain and `Δ` on `(u + ωv) Q` for `C²` coefficients [PS15, (5)–(6)]
 - `CliffordAnalysis/Axial/FueterSceHolomorphic.lean` — Fueter–Sce for intrinsic holomorphic `f`, axis included
 - `CliffordAnalysis/Axial/FueterSce.lean` — smooth Fueter–Sce theorem via radial Laplacians
 - `CliffordAnalysis/Axial/FueterSceLocal.lean` — Fueter–Sce and Sommen on axial domains
@@ -103,9 +109,12 @@
 - `CliffordAnalysis/Axial/RealizationIntertwining.lean` — realization intertwines CK operators; injective
 - `CliffordAnalysis/Axial/CKPlaneWaveIntegral.lean` — the CK extension as an integral of monogenic plane waves
 - `CliffordAnalysis/Axial/AppellPolynomial.lean` — the Appell polynomials Q_k, generalized CK extensions of x₀ᵏ
+- `CliffordAnalysis/Axial/ShiftedAppellSequence.lean` — [Pen13]: **shifted Appell sequences** (monogenic, `½∂̄Mⱼ = jMⱼ₋₁`, `M₀` any monogenic polynomial), a right `ℝ_{0,m}`-module; `½∂̄CK[g] = −∂ₓCK[g] = −CK[∂ₓg]`; the CK extension of polynomial data on `ℝ^{m+1}` with its series; **Lemma 1**: `λₙCK[x^{ν+n}P]`, `λₙ = n!/∏_{s=1}^{n}β(ν + s)`, is a shifted Appell sequence of homogeneous polynomials, with its explicit form; **Theorem 1**: every (homogeneous) monogenic polynomial starts a shifted Appell sequence (`m ≥ 1`); `P = 1`, `ν = 0` gives [DDG23]'s `Q_k`
 - `CliffordAnalysis/Axial/AppellPrinted.lean` — the printed Appell polynomials of [DDG23, (4.8)], ∑_j T_j^k x̄^{k−j} x^j, are not monogenic at k = 1; with the bars exchanged they give Q_1
 - `CliffordAnalysis/Axial/AppellPochhammer.lean` — the Appell polynomials of [DDG23, (4.8)] in Pochhammer form: ∑_j T_j^k(n) = 1 (Chu–Vandermonde), ∑_j T_j^k x^{k−j} x̄^j = Q_k for every k, and the printed ∑_j T_j^k x̄^{k−j} x^j = Q_k(x₀, −x) is not monogenic for any k ≥ 1, n ≥ 1
 - `CliffordAnalysis/Axial/AppellPlaneWave.lean` — Q_k as the mean of the plane waves (x₀ + ⟨x, ω⟩ω)ᵏ
+- `CliffordAnalysis/Axial/PlaneWaveMoments.lean` — the plane-wave moments `∫ ⟨x, ω⟩ʲ P_k(ω) dS_ω` (Funk–Hecke) for `k = 0, 1` and for every scalar harmonic `P_k`, `n ≥ 2`: `C(n, j, k)|x|^{j−k}P_k(x)` for `j − k` even, `0` for `j − k` odd; (4.1), (4.2) for the powers of the vector variable; Theorem 4.2 as printed refuted [DG26, Theorem 4.2, (4.1), (4.2), p. 13]
+- `CliffordAnalysis/Axial/HarmonicAppellPolynomial.lean` — the harmonic Appell polynomials `P_k = ∑_s T̃_s^k(n) x^{k−s} x̄ˢ`: Lemma 6.2, `(n − 1)P_k = (k + n − 1)Q_k − k x Q_{k−1}`, `ΔP_k = 0`, `P_k` axial and real, the Gegenbauer form `k!/(n − 1)_k |x|ᵏ C_k^{((n−1)/2)}(x₀/|x|)` (the printed argument `x/|x|` refuted), the Riesz potential `|1 − x|^{−(n−1)} = ∑_k (n − 1)_k/k! P_k(x)`, Lemma 6.7, Remark 6.11 [DG26, §6, Definition 6.1, Lemma 6.2, Proposition 6.3, Theorems 6.4–6.5, Proposition 6.6, Lemma 6.7]
 - `CliffordAnalysis/Axial/Sommen.lean` — Sommen's generalization for smooth axial data
 - `CliffordAnalysis/Axial/AxialExponential.lean` — the axially exponential functions, monogenic eigenfunctions of D
 - `CliffordAnalysis/Axial/VectorPowerEigen.lean` — powers x^α of a vector from the axioms (P.1)–(P.2); E_k(−λx)P_k(x) an eigenfunction of ∂ₓ with eigenvalue λ [DSS92, III.2.3–III.2.4]
@@ -254,7 +263,33 @@ across `s = 0`, and satisfy the axial Cauchy–Riemann equations there by contin
 `{x₀+x:x₀±i|x| ∈ D}` [DDG23, Theorems 3.2–3.3, pp. 8–9]
 (`CliffordAnalysis.smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_holomorphic`,
 `CliffordAnalysis.contDiffOn_holA_holB`, `CliffordAnalysis.holA_holB_cauchyRiemann`,
-`CliffordAnalysis/Axial/FueterSceHolomorphic.lean`). The same data give **Sommen's generalization**, `Δ^{k+m}[F Pₖ]` monogenic there for `Pₖ` homogeneous monogenic of degree `k` [Som00, Theorem 1, p. 900] (`CliffordAnalysis.smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_holomorphicMul_polynomial`). It is **a multiple of the generalized CK extension of `f^{(2m)}`**:
+`CliffordAnalysis/Axial/FueterSceHolomorphic.lean`). The same data give **Sommen's generalization**, `Δ^{k+m}[F Pₖ]` monogenic there for `Pₖ` homogeneous monogenic of degree `k` [Som00, Theorem 1, p. 900] (`CliffordAnalysis.smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_holomorphicMul_polynomial`). Off the axis, in the variables
+`(x₀, r)` and for `f = u + iv` on an open set `Ξ` of the upper half plane, `Δ` acts on `(u + ωv)Pₖ` as `Δ_z + (2k + n − 1)D` on `u`
+and `Δ_z + (2k + n − 1)D̄` on `v`, `D = (1/r)∂ᵣ`, `D̄ = ∂ᵣ(·/r)` [PS10, Lemma 2, (1)–(2), pp. 4–5]
+(`CliffordAnalysis.smoothCKLaplacian_iterate_radialAxialMul`, `CliffordAnalysis/Axial/RadialVariable.lean`); so **the higher-order
+Fueter theorem** holds: if `∂_z̄Δ_zᵖ f = 0`, then `Δ^{p+k+m}[(u + ωv)Pₖ]` is monogenic on `{x : (x₀, |x|) ∈ Ξ}` [PS10, Theorem 2, p. 6]
+(`CliffordAnalysis.smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_radialAxialMul`), and **Fueter's theorem with a monogenic factor
+`Pₖ(x₀, x)`** of `ℝ^{n+1}`: `Δ^{k+m}[(u + ωv)Pₖ(x₀, x)]` monogenic for `f` holomorphic [PS10, Theorem 5, p. 8]
+(`CliffordAnalysis.smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_holomorphic_mul_ckRealize`,
+`CliffordAnalysis/GeneralizedPower/FueterHigherOrder.lean`; the planar algebra in `ClassicalAnalysis/Calculus/PlanarVekua.lean` and
+`ClassicalAnalysis/Calculus/PlanarPolyanalytic.lean`). For **biregular functions** of two variables `x`, `y` of `ℝ^{n+1}`, `n` odd, and `u₁ + iv₁`,
+`u₂ + iv₂` holomorphic in `z₁`, `u₁ + iu₂`, `v₁ + iv₂` holomorphic in `z₂`,
+`Δₓ^{k+m}Δ_y^{l+m}(u₁Pₖ,ₗ + v₁ωPₖ,ₗ + u₂Pₖ,ₗν + v₂ωPₖ,ₗν)` is biregular for `Pₖ,ₗ` homogeneous biregular [PS11, Theorem 2, p. 9]
+(`CliffordAnalysis.isCKBiregular_biLaplacian_iterate_biRadialMul`, `CliffordAnalysis/GeneralizedPower/BiregularFueter.lean`). On `ℝᵖ ⊕ ℝ^q`, `p ≥ 3`, `q` odd, for `h = u + iv`
+holomorphic on an open set of the upper half plane invariant under `(r, ρ) ↦ (rt, ρ)`, `|t| ≤ 1`, and `Pₖ`, `Pℓ` homogeneous monogenic, `Pₖ` with even values,
+**the Fueter–Funk–Hecke function** `Ft_{p,q}[h, Pₖ, Pℓ] = (Δₓ + Δ_y)^{ℓ+(q−1)/2}[(A(r, ρ) − ων B(r, ρ)) Pₖ(x) Pℓ(y)]`, `A`, `B` the Funk–Hecke
+transforms (7), (8) of `u`, `v`, is monogenic on `{(x, y) : (|x|, |y|) ∈ Ξ}` [PS15, Theorem 4, p. 8] (`CliffordAnalysis.smoothMonogenicOnNhd_fueterFunkHecke`,
+`CliffordAnalysis/Polyaxial/FueterFunkHecke.lean`), of the form `(M + ωνN) Pₖ Pℓ` with a Vekua-type system [PS15, Remark 2, p. 10]
+(`CliffordAnalysis.exists_vekua_fueterFunkHecke`, `CliffordAnalysis/Polyaxial/BiaxialDirac.lean`); for `h = zⁿ` it is `H(x, y) Pₖ Pℓ`, `H` homogeneous of
+degree `n − (k + 2ℓ + q − 1)` [PS15, p. 11] (`CliffordAnalysis.fueterFunkHecke_pow_eqOn`, `CliffordAnalysis/Polyaxial/FueterFunkHeckePower.lean`). For `p`, `q` odd and `w = u + iv`
+of class `C^{2μ+1}` with `∂_zΔ^μ w = 0` on an open `Ξ` of the quadrant, **`Ft^{μ,±}_{p,q}[w, Pₖ, Pℓ] = Δ^{μ+k+ℓ+(m−2)/2}[(u + ωνv) Pₖ Pℓ]`**, resp. `[(ωu + νv) Pₖ Pℓ]`, is monogenic
+[PSS17, Theorem 3, p. 7] (`CliffordAnalysis.smoothMonogenicOnNhd_biaxialFueterPlus`, `CliffordAnalysis/Polyaxial/BiaxialFueter.lean`), and for `w` antiholomorphic the same holds with `Pₖ`, `Pℓ`
+homogeneous only [PSS17, Theorem 5, p. 8] (`CliffordAnalysis.smoothMonogenicOnNhd_biaxialFueter_homogeneous`, `CliffordAnalysis/Polyaxial/BiaxialFueterHomogeneous.lean`). For `Pₖ,ₗ` homogeneous two-sided monogenic of degree `k` with `l`-vector values and `A₁`, `A₂`, `A₃` of class `C¹` on an open `Ξ` of the half plane solving the
+overdetermined Vekua-type system (5), **`A₁Pₖ,ₗ + A₂xPₖ,ₗ + A₂Pₖ,ₗx + A₃xPₖ,ₗx` is two-sided monogenic** in `{(x₀, x) : (x₀, |x|) ∈ Ξ}` [PS12, Proposition 1, p. 5]
+(`CliffordAnalysis.isTwoSidedMonogenic_twoSidedAxialMul`, `CliffordAnalysis/GeneralizedPower/TwoSidedAxial.lean`), and so is `exp(x₀)(a₁Pₖ,ₗ + a₂xPₖ,ₗ + a₂Pₖ,ₗx + a₃xPₖ,ₗx)`
+off the axis for `a₂ = r^{−ν}Z_ν`, `a₃ = r^{−ν−1}Z_{ν+1}`, `ν = k + m/2`, `Z` any family with the Bessel recurrences, `C₁J + C₂Y` [PS12, Proposition 2, p. 6]
+(`CliffordAnalysis.isTwoSidedMonogenic_exp_cylinder`, `CliffordAnalysis.isTwoSidedMonogenic_exp_besselJ_besselY`; the systems in `ClassicalAnalysis/Calculus/TwoSidedVekua.lean`, the Bessel solution in
+`ClassicalAnalysis/SpecialFunctions/CylinderVekua.lean`). The Fueter–Sce function `Δᵐ F` is **a multiple of the generalized CK extension of `f^{(2m)}`**:
 `Δᵐ[f(x₀+x)] = γₘ GCK[f^{(2m)}]` near the axis, `γₘ = (−4)ᵐ(m!)²/(2m)! = (−1)ᵐ(2m)!!/(2m−1)!!`
 `= (−1)^{(1−n)/2}2^{n−1}Γ((n+1)/2)²/(n−1)!`
 [DDG23, Theorem 4.2, pp. 9–10; Remark 4.8, p. 13] (`CliffordAnalysis.eqOn_smoothCKLaplacian_iterate_holomorphic_generalizedCKAnalytic`,
@@ -416,6 +451,77 @@ monogenic functions, with the restriction as inverse. It has **the Appell proper
 real-analytic `f₀` (`CliffordAnalysis.smoothCKTimeDerivative_generalizedCKAnalytic`, `CliffordAnalysis.smoothCKConjugateDirac_generalizedCKAnalytic`,
 `CliffordAnalysis/GeneralizedPower/GeneralizedCKAppell.lean`): `∂₀ GCK[f₀]` is again axial with smooth coefficients and monogenic,
 with the values `f₀′` on the axis, so it is `GCK[f₀′]` by the surjectivity above.
+
+**The Clifford–Appell polynomials** `P_k = GCK[x₀ᵏ]` satisfy `|P_k(x)| ≤ |x|ᵏ` [DDG23b, (3.10), p. 11]
+(`CliffordAnalysis.cliffordAbs_ckAppellPolynomial_le`, `CliffordAnalysis/GeneralizedPower/AppellEstimate.lean`), so a Clifford–Appell series
+`∑ₖP_k(x)cₖ` is monogenic on the Euclidean ball where `∑ₖ|cₖ|rᵏ` converges, and for odd `n = 2m+1`
+**the Fueter–Sce map on a slice power series** is `Δᵐ∑ₖxᵏcₖ = γₙ∑ₖ((2m+k)!/k!)P_k c_{2m+k}` on that ball
+[DDG23b, Theorems 3.8, 4.3] (`CliffordAnalysis.smoothCKLaplacian_iterate_sliceSeries`,
+`CliffordAnalysis/GeneralizedPower/FueterSceAppellSeries.lean`); it vanishes exactly on the polynomials of degree at most `n−2`
+[DDG23b, Theorem 4.7] (`CliffordAnalysis.smoothCKLaplacian_iterate_eq_zero_iff`). On entire functions this gives the monogenic
+`EXP`, `SINH`, `COSH`, `SIN`, `COS` as Clifford–Appell series on `ℝ^{n+1}` (`CliffordAnalysis/GeneralizedPower/FueterSceElementary.lean`),
+with `COS⊙COS+SIN⊙SIN = γₙ²` for the generalized CK product `A⊙B = GCK[A(x₀,0)B(x₀,0)]`
+(`CliffordAnalysis/GeneralizedPower/GeneralizedCKProduct.lean`). With the weight `bₖ` of (4.5) the map is, up to `|γₙ|`, an isometry
+of the slice monogenic weighted space `HS(Ω_c)` onto the module `HM(Ω_b)` with reproducing kernel
+`∑ₖP_k(x)P̄_k(y)/bₖ` [DDG23b, Theorems 4.2–4.3, Corollary 4.5] (`CliffordAnalysis.appellNorm_fueterSceCoeff`,
+`CliffordAnalysis/GeneralizedPower/AppellHilbertModule.lean`); for the Fock weight `k!` and the Hardy weight `1`
+the Clifford–Appell–Fock and –Hardy spaces have `|f(x)| ≤ e^{|x|²/2}‖f‖`, resp. `(1−|x|²)^{−1/2}‖f‖`,
+`[∂̄/2, M_{P₁}] = I`, and the backward shift adjoint to `M_{P₁}` [DDG23b, Theorems 5.3, 6.3, 6.8, Proposition 5.9]
+(`CliffordAnalysis/GeneralizedPower/AppellFockHardy.lean`). A slice polyanalytic function of order `M+1` is
+`∑_{k≤M}x̄ᵏfₖ` with unique slice monogenic `fₖ` [DDG23b, Proposition 7.2] (`CliffordAnalysis.isSlicePolyanalyticOn_iff`,
+`CliffordAnalysis/GeneralizedPower/SlicePolyanalytic.lean`), and the polyanalytic Fueter–Sce maps
+`C_{M+1}(f) = ∑ₖx₀ᵏΔᵐfₖ`, `τ_{M+1}(f) = ΔᵐVᴹf` satisfy `∂ᴹC_{M+1} = 2^{−M}τ_{M+1}` off the axis
+[DDG23b, Theorem 7.8] (`CliffordAnalysis.smoothCKDirac_iterate_polyFueterSceC`,
+`CliffordAnalysis/GeneralizedPower/PolyanalyticFueterSce.lean`, with `CliffordAnalysis/CKSmooth/PolyanalyticMonogenic.lean` for the
+polyanalytic monogenic side and `CliffordAnalysis/GeneralizedPower/PolyanalyticAppellSeries.lean` for series).
+
+**The harmonic generalized CK extension** of two initial functions `A₀`, `A₁` on the axis,
+`HGCK[A₀, A₁] = Γ(m/2)(|x|∂₀/2)^{−m/2}[(|x|∂₀/2)J_{m/2−1}(|x|∂₀)A₀ + (mx/2)J_{m/2}(|x|∂₀)A₁]`
+[DG26, Theorem 3.1, (3.2), p. 9], is read off the generalized CK extension:
+`HGCK[A₀, A₁] = ½(GCK[A₀](x) + GCK[A₀](−x)) + (m/2)(GCK[𝒜₁](x) − GCK[𝒜₁](−x))` for a primitive `𝒜₁` of `A₁`
+(`CliffordAnalysis.harmonicGeneralizedCK_eq_half`, `CliffordAnalysis/GeneralizedPower/HarmonicGeneralizedCK.lean`), so it is harmonic near the
+axis (`CliffordAnalysis.exists_smoothCKHarmonicOnNhd_harmonicGeneralizedCK`), with `𝒟̄ HGCK[A₀, A₁] = GCK[A₀′] + m GCK[A₁]`
+(`CliffordAnalysis.smoothCKConjugateDirac_harmonicGeneralizedCK`). An axially harmonic function with both initial functions zero
+vanishes on a connected axially symmetric open set meeting the axis, and every axially harmonic function is the
+harmonic generalized CK extension of its initial functions (`CliffordAnalysis.eqOn_zero_of_sum_smoothAxial_harmonic`,
+`CliffordAnalysis.eqOn_harmonicGeneralizedCK_of_axial`, `CliffordAnalysis/GeneralizedPower/AxialHarmonicUniqueness.lean`). For odd
+`m = 2M + 3` and `f` intrinsic holomorphic, **the factorized Fueter–Sce map** is
+`Δ^{(m−3)/2}𝒟[f(x₀ + x)] = γ_m HGCK[f^{(m−2)}, 0]` near the axis [DG26, Theorem 5.6, p. 15]
+(`CliffordAnalysis.eqOn_smoothCKLaplacian_iterate_smoothCKDirac_harmonicGeneralizedCK`,
+`CliffordAnalysis/GeneralizedPower/HarmonicFueterSceCK.lean`; `γ₃ = −2` is the factor the printed (5.9) misses). The
+plane wave decomposition is `σ HGCK[A₀, A₁] = ∫[cosh(⟨x, ω⟩ω∂₀)[A₀] + m sinh(⟨x, ω⟩ω∂₀)[𝒜₁]] dσ`
+[DG26, Theorem 4.3, corrected] (`CliffordAnalysis.smul_harmonicGeneralizedCK_eq_integral_cosh_sinh_primitive`,
+`CliffordAnalysis/GeneralizedPower/HarmonicCKPlaneWave.lean`). The harmonic Appell polynomials `P_k` are harmonic and give the
+Riesz potential `|1 − x|^{−(m−1)} = ∑_k (m − 1)_k/k! P_k(x)` [DG26, Theorems 6.4–6.5]
+(`CliffordAnalysis.ckLaplacian_harmonicAppellPolynomial`, `CliffordAnalysis.hasSum_harmonicAppellPolynomial`,
+`CliffordAnalysis/Axial/HarmonicAppellPolynomial.lean`); `H⁰_k = HGCK[x₀ᵏ, 0] = [Q_k]₀` and `H¹_k = HGCK[0, x₀ᵏ] = (m/(k + 1))[Q_{k+1}]₁`
+generate the axially harmonic functions near the origin [DG26, Theorem 6.12, p. 24]
+(`CliffordAnalysis.harmonicAppellScalar_eq_gradeProj`, `CliffordAnalysis.harmonicAppellVector_eq_gradeProj`,
+`CliffordAnalysis.harmonicGeneralizedCK_eq_tsum_harmonicAppell`, `CliffordAnalysis/GeneralizedPower/HarmonicAppellBasis.lean`), and
+`H⁰_k = P_k` [DG26, Theorem 6.8, (6.13)] (`CliffordAnalysis.exists_eqOn_harmonicAppellScalar`).
+
+**The inverse Fueter mapping theorem** [CPSS14, Theorem 3, p. 7]: for odd `m`, `N = k + (m − 1)/2 ≥ 1` and
+`A`, `B` of class `C¹` near `[a, b] × [c, d]`, `c > 0`, solving the Vekua system of degree `k`, the axial
+monogenic `(A + ωB)Pₖ` is `Ft[h, Pₖ]` for `h = u + iv`,
+`u = K_N∫_c^r t(r² − t²)^{N−1}A(x₀, t)dt + ∑ⱼαⱼ(x₀)r^{2j}`, `v = K_N r∫_c^r(r² − t²)^{N−1}B(x₀, t)dt + ∑ⱼβⱼ(x₀)r^{2j+1}`,
+`K_N = 1/(2N((2N − 2)!!)²)`, exactly when the `αⱼ`, `βⱼ` solve the system (10)–(12), which always has
+solutions; and every Fueter primitive is of this form (`CliffordAnalysis.fueterMap_inverseFueter`,
+`CliffordAnalysis.exists_inverseFueterCoeff_of_fueterMap_eq`, `CliffordAnalysis/GeneralizedPower/InverseFueter.lean`, the plane part in
+`ClassicalAnalysis/Calculus/InverseVekua.lean`). The kernel of `Ft[·, Pₖ]`, `Pₖ ≠ 0`, on a connected open set is
+the real polynomials of degree at most `2k + m − 2` [CPSS14, Corollary 1, p. 9]
+(`CliffordAnalysis.fueterMap_eq_zero_iff`). Integrating from the axis `r = 0` instead gives **the inverse
+Fueter–Sce theorem** on axially symmetric slice domains `Ω_D`, `D` vertically convex towards the real
+axis: every axially monogenic function is `Δ^{(n−1)/2}` of a slice monogenic one, and the polyanalytic
+maps `τ_{M+1}`, `C_{M+1}` are onto [DDG23b, Remark 7.17, p. 31]
+(`CliffordAnalysis.exists_isSliceMonogenicOn_smoothCKLaplacian_iterate_eq`, `CliffordAnalysis/GeneralizedPower/FueterSceInverse.lean`).
+Gluing the local Fueter primitives, which differ by real polynomials of degree `≤ n − 2`, extends this to
+every `Ω_D` with `D ∩ {Im z > 0}` simply connected, annuli about a real point among them
+(`CliffordAnalysis.exists_isSliceMonogenicOn_smoothCKLaplacian_iterate_eq_of_isSimplyConnected`); the
+condition cannot be dropped: on `D = ℂ ∖ {±i}`, `n ≥ 3`, the two intrinsic branches of `arctan` differ by
+the constant `π`, so `τ(arctan) = Δ^{(n−1)/2} S_C[arctan]` is axially monogenic, but it is no
+`Δ^{(n−1)/2} f` with `f` slice monogenic, and Remark 7.17 as printed fails
+(`CliffordAnalysis.exists_not_smoothCKLaplacian_iterate_eq_of_ne_I`,
+`CliffordAnalysis/GeneralizedPower/FueterSceInverseGlobal.lean`).
 
 **The CK extension of a convergent multiple power series** [BDS82, 14.2, pp. 108–109; 14.4, p. 110; 14.6, p. 111]: for
 `n ≥ 1` and `∑_α|a_α|r^{|α|} < ∞` for every `r < R`, the series `∑_{α}V_α(x₀,x−c) a_α` of

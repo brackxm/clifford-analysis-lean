@@ -24,7 +24,7 @@ proves the statement for polynomials on `Ω = ℝ^{n+1}`, `x₀* = 0`, in the li
 ## In the CK coordinates
 
 The library has no `e₀`: `CKPolynomial n` is `Cl_{0,n}`-valued and `ckDirac = ∂₀ + D̲` is the
-source's `e₀ ∂_x = ∂₀ + e₀ ∂_x` with `e₀` read as `1` (`R9`/`F10`).  What survives the reading is
+source's `e₀ ∂_x = ∂₀ + e₀ ∂_x` with `e₀` read as `1`.  What survives the reading is
 the system [BDS02, (7), p. 1558] that defines conjugacy,
 
 `∂₀V + D̲U = 0`,   `D̲V + ∂₀U = 0`,

@@ -200,10 +200,10 @@ variable {U : Set (ℝ × ℝ)} {a b : ℝ × ℝ → ℝ} {lam : ℝ}
   {Q : EuclideanPoint n → EuclideanCliffordAlgebra n}
 
 /-- **`(∂₀ + D)(F Q) = ((∂₀a − (n + 2λ) b − 2s ∂_s b) + x (∂₀b + 2 ∂_s a)) Q` on
-`axialDomain n U`** for coefficients smooth on the open set `U`, with no Cauchy–Riemann
+`axialDomain n U`** for coefficients `C¹` on the open set `U`, with no Cauchy–Riemann
 hypothesis: `smoothCKDirac_smoothAxialMul`, localized. -/
-theorem smoothCKDirac_smoothAxialMul_of_contDiffOn (hU : IsOpen U) (ha : ContDiffOn ℝ ∞ a U)
-    (hb : ContDiffOn ℝ ∞ b U) (hQ : SmoothMonogenic Q) (hE : ∀ x, smoothEuler Q x = lam • Q x)
+theorem smoothCKDirac_smoothAxialMul_of_contDiffOn (hU : IsOpen U) (ha : ContDiffOn ℝ 1 a U)
+    (hb : ContDiffOn ℝ 1 b U) (hQ : SmoothMonogenic Q) (hE : ∀ x, smoothEuler Q x = lam • Q x)
     {p : ℝ × EuclideanPoint n} (hp : p ∈ axialDomain n U) :
     smoothCKDirac (smoothAxialMul n a b Q) p =
       smoothAxialMul n
@@ -212,7 +212,7 @@ theorem smoothCKDirac_smoothAxialMul_of_contDiffOn (hU : IsOpen U) (ha : ContDif
   obtain ⟨a', ha', haa'⟩ := exists_contDiff_eventuallyEq_of_contDiffOn ha hU hp
   obtain ⟨b', hb', hbb'⟩ := exists_contDiff_eventuallyEq_of_contDiffOn hb hU hp
   rw [smoothCKDirac_congr_of_eventuallyEq (smoothAxialMul_eventuallyEq_of_eventuallyEq haa' hbb'),
-    smoothCKDirac_smoothAxialMul (ha'.of_le (by simp)) (hb'.of_le (by simp)) hQ hE]
+    smoothCKDirac_smoothAxialMul ha' hb' hQ hE]
   refine smoothAxialMul_congr_apply Q ?_ ?_
   · rw [← (axialTimeDeriv_eventuallyEq haa').eq_of_nhds, ← hbb'.eq_of_nhds,
       ← (axialRadialDeriv_eventuallyEq hbb').eq_of_nhds]
@@ -287,7 +287,7 @@ theorem smoothCKDirac_axialPolarMul (hV : IsOpen V) (hVpos : ∀ q ∈ V, 0 < q.
   have hcA := contDiffOn_axialPolarCoeff k hA
   have hcB := contDiffOn_axialPolarCoeff (k + 1) hB
   rw [smoothCKDirac_congr_of_eventuallyEq hgerm,
-    smoothCKDirac_smoothAxialMul_of_contDiffOn hU hcA hcB
+    smoothCKDirac_smoothAxialMul_of_contDiffOn hU (hcA.of_le (by simp)) (hcB.of_le (by simp))
       (polynomialMonogenic_realize_smoothMonogenic hmono)
       (smoothEuler_cliffordPolynomialRealize_of_mem_homogeneous hP) hpU,
     axialPolarMul_eq_smoothAxialMul hP _ _ (snd_ne_zero_of_mem_axialDomain hpU)]

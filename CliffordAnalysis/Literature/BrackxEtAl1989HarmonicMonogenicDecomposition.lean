@@ -68,7 +68,7 @@ Where the formal statement departs from the paper:
   (p. 299), which are the library's definitions.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25), and the printed polyharmonicity
+its failure, each proved by one declaration, and the printed polyharmonicity
 of §2, true but weaker than its reason, as printed and proved; the README's errors found in the
 sources lists them with the corrected forms.
 

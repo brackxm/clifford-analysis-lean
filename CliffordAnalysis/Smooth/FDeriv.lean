@@ -34,7 +34,7 @@ Each of these facts is proved at the regularity it classically needs, through
 `∂ᵢ∂ⱼ f = ∂ⱼ∂ᵢ f` for `C²` functions (`smoothPartial_comm_of_cliffordContDiff`), which is what
 mathlib's `ContDiffAt.isSymmSndFDerivAt` needs.  The `CliffordSmooth` (`C^∞`) statements the
 rest of the library uses keep their names and are the special case.  This closes the
-derivative half of finding `F5` of `docs/audit-smooth.md`.
+derivative half of a gap an earlier review found.
 -/
 
 @[expose] public section

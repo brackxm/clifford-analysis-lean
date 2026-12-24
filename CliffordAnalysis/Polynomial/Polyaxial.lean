@@ -122,6 +122,12 @@ theorem blockEuler_apply {n : ℕ} (S : Finset (Fin n)) (f : CliffordPolynomial 
       ∑ i ∈ S, polynomialCoordinateMultiplication i (polynomialPartialDerivative i f) := by
   simp [blockEuler]
 
+/-- The block Euler operator commutes with constant Clifford coefficients. -/
+theorem blockEuler_clifford_smul {n : ℕ} (S : Finset (Fin n)) (c : EuclideanCliffordAlgebra n)
+    (P : CliffordPolynomial n) : blockEuler S (c • P) = c • blockEuler S P := by
+  rw [blockEuler_apply, blockEuler_apply, Finset.smul_sum]
+  simp only [map_smul]
+
 /-- `Γ_S f = −x_S ∂_{x_S} f − E_S f`, unfolding the definition. -/
 theorem blockAngular_apply {n : ℕ} (S : Finset (Fin n)) (f : CliffordPolynomial n) :
     blockAngular S f = -blockPosition S (blockDirac S f) - blockEuler S f := by

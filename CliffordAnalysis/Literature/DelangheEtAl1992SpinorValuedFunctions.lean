@@ -74,7 +74,7 @@ Where the formal statement departs from the book:
 * not restated: (2) of II.0.2.2 (analyticity); Theorem 1.3.2 (i)–(ii) and Corollary 1.3.3.
 
 The section *Errata* states, for the book's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
+its failure, each proved by one declaration; the README's errors found in the
 sources lists them with the corrected forms.
 
 This file is the reference key for the results of [DSS92] it states: `references.md` points here

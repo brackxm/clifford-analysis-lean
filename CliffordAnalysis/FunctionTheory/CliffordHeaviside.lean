@@ -28,7 +28,9 @@ Hence `ix = r P⁺ − r P⁻` and `(ix)ʲ = rʲ P⁺ + (−r)ʲ P⁻` (`iVec_po
 complex coefficients `p(ix) = p(r) P⁺ + p(−r) P⁻` (`aeval_iVec`); this holds at `x = 0` too, where
 `ω = 0` and `P^± = ½`. For a power series `W(r) = ∑ bⱼ rʲ` converging at `±r`, the series
 `W(ix) = ∑ bⱼ (ix)ʲ` (`iVecSeries`) converges to `W(r) P⁺ + W(−r) P⁻` (`hasSum_iVecSeries`), so
-that `W(ix) P^± = P^± W(ix) = W(±r) P^±`: [BDeSS05, Proposition, (ii)–(iv)]. The topology on `ℂ_m`
+that `W(ix) P^± = P^± W(ix) = W(±r) P^±`: [BDeSS05, Proposition, (ii)–(iv)]; and `W(ix)` is
+real-analytic in `B(0, ρ)` (`analyticOnNhd_iVecSeries`, Proposition (i)), its coordinates being
+`E(|x|²) + O(|x|²) ix` for the even and odd parts `E`, `O` of the series. The topology on `ℂ_m`
 is the one carried over from the coordinates in the basis `1 ⊗ e_A` (`complexCliffordBasis`), the
 only Hausdorff vector topology of a finite-dimensional space.
 
@@ -409,5 +411,115 @@ theorem iVecSeries_mul_cliffordHeavisideNeg {b : ℕ → ℂ} {W : ℝ → ℂ} 
   have e2 := cliffordHeaviside_mul hx0 0 1 (W (euclideanNorm x)) (W (-euclideanNorm x))
   simp only [one_smul, zero_smul, zero_add, mul_one, mul_zero, one_mul, zero_mul] at e1 e2
   exact ⟨e1.trans e2.symm, e2⟩
+
+/-! ### Proposition (i): `W(ix)` is real-analytic -/
+
+/-- A power series `∑ cₖ sᵏ` with `∑ cₖ t^{2k+e}` summable, `t > 0`, has radius at least `t²`. -/
+private theorem le_radius_ofScalars_of_summable {c : ℕ → ℂ} {t : ℝ} (ht : 0 < t) (e : ℕ)
+    (hc : Summable fun k => c k * (t : ℂ) ^ (2 * k + e)) :
+    ((t ^ 2).toNNReal : ENNReal) ≤ (FormalMultilinearSeries.ofScalars ℂ c).radius := by
+  refine FormalMultilinearSeries.le_radius_of_tendsto _ (l := 0) ?_
+  have h := (hc.tendsto_atTop_zero.norm).div_const (t ^ e)
+  rw [norm_zero, zero_div] at h
+  refine h.congr fun k => ?_
+  rw [FormalMultilinearSeries.ofScalars_norm, Real.coe_toNNReal _ (sq_nonneg t), norm_mul, norm_pow,
+    Complex.norm_real, Real.norm_of_nonneg ht.le, pow_add, pow_mul]
+  field_simp
+
+/-- `W(ix) = E(|x|²) + O(|x|²) ix` in `B(0, ρ)`, `E(s) = ∑ b_{2k} sᵏ`, `O(s) = ∑ b_{2k+1} sᵏ`. -/
+private theorem iVecSeries_eq_even_odd {b : ℕ → ℂ} {W : ℝ → ℂ} {ρ : ℝ}
+    (hW : ∀ r : ℝ, |r| < ρ → HasSum (fun j => b j * (r : ℂ) ^ j) (W r)) {y : EuclideanPoint n}
+    (hy : euclideanNorm y < ρ) :
+    iVecSeries b y = (∑' k, b (2 * k) * (euclideanNormSq y : ℂ) ^ k) • (1 : ℂₙ) +
+      (∑' k, b (2 * k + 1) * (euclideanNormSq y : ℂ) ^ k) • iVec y := by
+  have h0 : 0 ≤ euclideanNorm y := Real.sqrt_nonneg _
+  have hr : |euclideanNorm y| < ρ := by rwa [abs_of_nonneg h0]
+  have hsq : (euclideanNormSq y : ℂ) = (euclideanNorm y : ℂ) ^ 2 := by
+    rw [← sq_euclideanNorm]; push_cast; rfl
+  set r := euclideanNorm y
+  have hp := hW r hr
+  have hm := hasSum_neg_of_forall hW hr
+  set SE := ∑' k, b (2 * k) * (r : ℂ) ^ (2 * k)
+  set SO := ∑' k, b (2 * k + 1) * (r : ℂ) ^ (2 * k + 1)
+  have hE : HasSum (fun k => b (2 * k) * (r : ℂ) ^ (2 * k)) SE :=
+    (hp.summable.comp_injective (i := fun k => 2 * k)
+      (fun a b (h : 2 * a = 2 * b) => by omega)).hasSum
+  have hO : HasSum (fun k => b (2 * k + 1) * (r : ℂ) ^ (2 * k + 1)) SO :=
+    (hp.summable.comp_injective (i := fun k => 2 * k + 1)
+      (fun a b (h : 2 * a + 1 = 2 * b + 1) => by omega)).hasSum
+  have hW1 : W r = SE + SO := hp.unique (hE.even_add_odd hO)
+  have hW2 : W (-r) = SE - SO := by
+    refine hm.unique ?_
+    rw [sub_eq_add_neg]
+    refine HasSum.even_add_odd (f := fun j => b j * (-(r : ℂ)) ^ j) ?_ ?_
+    · have e : (fun k => b (2 * k) * (-(r : ℂ)) ^ (2 * k)) =
+          fun k => b (2 * k) * (r : ℂ) ^ (2 * k) :=
+        funext fun k => by rw [(even_two_mul k).neg_pow]
+      exact e ▸ hE
+    · have e : (fun k => b (2 * k + 1) * (-(r : ℂ)) ^ (2 * k + 1)) =
+          fun k => -(b (2 * k + 1) * (r : ℂ) ^ (2 * k + 1)) :=
+        funext fun k => by rw [(odd_two_mul_add_one k).neg_pow, mul_neg]
+      exact e ▸ hO.neg
+  have hP : ∀ a c : ℂ, a • cliffordHeavisidePos y + c • cliffordHeavisideNeg y =
+      ((a + c) / 2) • (1 : ℂₙ) + ((a - c) / 2) • iVec (unitDirection y) := fun a c => by
+    rw [cliffordHeavisidePos, cliffordHeavisideNeg]; module
+  rw [iVecSeries_eq_of_lt hW hy, hP, iVec_eq_smul_iVec_unitDirection y, smul_smul, hW1, hW2, hsq, ← tsum_mul_right,
+    show (∑' k, b (2 * k) * ((r : ℂ) ^ 2) ^ k) = SE from tsum_congr fun k => by rw [← pow_mul],
+    show (∑' k, b (2 * k + 1) * ((r : ℂ) ^ 2) ^ k * r) = SO from
+      tsum_congr fun k => by rw [← pow_mul, pow_succ, mul_assoc]]
+  congr 2 <;> ring
+
+/-- **[BDeSS05, Proposition (i)]**, also [BDeSS04d, Proposition (i)]: if `W(r) = ∑ bⱼ rʲ` on `]−ρ, ρ[`, then `W(ix)` is
+real-analytic in `(x₁, …, x_m)` on `B(0, ρ)`: its coordinates in the basis `1 ⊗ e_A`
+(`complexCliffordBasis`) are. By `W(ix) = E(|x|²) + O(|x|²) ix` with the even and odd parts
+`E(s) = ∑ b_{2k} sᵏ`, `O(s) = ∑ b_{2k+1} sᵏ`, power series of radius at least `ρ²`. -/
+theorem analyticOnNhd_iVecSeries {b : ℕ → ℂ} {W : ℝ → ℂ} {ρ : ℝ}
+    (hW : ∀ r : ℝ, |r| < ρ → HasSum (fun j => b j * (r : ℂ) ^ j) (W r)) :
+    AnalyticOnNhd ℝ (fun x => (complexCliffordBasis n).equivFun (iVecSeries b x))
+      {x : EuclideanPoint n | euclideanNorm x < ρ} := by
+  intro x hx
+  obtain ⟨t, hxt, htρ⟩ := exists_between (show euclideanNorm x < ρ from hx)
+  have ht0 : 0 < t := lt_of_le_of_lt (Real.sqrt_nonneg _) hxt
+  have hs := (hW t (by rwa [abs_of_pos ht0])).summable
+  have hsE : Summable fun k => b (2 * k) * (t : ℂ) ^ (2 * k + 0) :=
+    hs.comp_injective (i := fun k => 2 * k) (fun a b (h : 2 * a = 2 * b) => by omega)
+  have hsO : Summable fun k => b (2 * k + 1) * (t : ℂ) ^ (2 * k + 1) :=
+    hs.comp_injective (i := fun k => 2 * k + 1) fun a b (h : 2 * a + 1 = 2 * b + 1) => by omega
+  have hq : AnalyticAt ℝ (Complex.ofRealCLM ∘ euclideanNormSq (n := n)) x := by
+    have h : AnalyticAt ℝ (fun y : EuclideanPoint n => ∑ i, y i ^ 2) x :=
+      Finset.analyticAt_fun_sum _ fun i _ =>
+        ((ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n => ℝ) i).analyticAt x).pow 2
+    exact (Complex.ofRealCLM.analyticAt _).comp h
+  have hmem : ∀ e : ℕ, ((t ^ 2).toNNReal : ENNReal) ≤
+      (FormalMultilinearSeries.ofScalars ℂ fun k => b (2 * k + e)).radius →
+      AnalyticAt ℝ (fun y : EuclideanPoint n => FormalMultilinearSeries.ofScalarsSum
+        (E := ℂ) (fun k => b (2 * k + e)) (euclideanNormSq y : ℂ)) x := by
+    intro e he
+    have hz : ((euclideanNormSq x : ℂ)) ∈ Metric.eball (0 : ℂ)
+        (FormalMultilinearSeries.ofScalars ℂ fun k => b (2 * k + e)).radius := by
+      rw [Metric.mem_eball, edist_zero_right, eNorm_eq_nnNorm]
+      refine lt_of_lt_of_le (ENNReal.coe_lt_coe.2 ?_) he
+      rw [Real.lt_toNNReal_iff_coe_lt, coe_nnNorm, Complex.norm_real,
+        Real.norm_of_nonneg (euclideanNormSq_nonneg x), ← sq_euclideanNorm]
+      exact pow_lt_pow_left₀ hxt (Real.sqrt_nonneg _) two_ne_zero
+    have hpos : 0 < (FormalMultilinearSeries.ofScalars ℂ fun k => b (2 * k + e)).radius :=
+      lt_of_le_of_lt bot_le hz
+    have ha := ((FormalMultilinearSeries.ofScalars ℂ fun k => b (2 * k + e)).hasFPowerSeriesOnBall
+      hpos).analyticAt_of_mem hz
+    exact (ha.restrictScalars (𝕜 := ℝ)).comp_of_eq hq rfl
+  have hE := hmem 0 (le_radius_ofScalars_of_summable ht0 0 hsE)
+  have hO := hmem 1 (le_radius_ofScalars_of_summable ht0 1 hsO)
+  let L : EuclideanPoint n →ₗ[ℝ] (Finset (Fin n) → ℂ) :=
+    ((complexCliffordBasis n).equivFun.toLinearMap.restrictScalars ℝ) ∘ₗ
+      (TensorProduct.mk ℝ ℂ (EuclideanCliffordAlgebra n) Complex.I) ∘ₗ
+        CliffordAlgebra.ι (euclideanQuadraticForm n)
+  have hL : AnalyticAt ℝ (fun y => (complexCliffordBasis n).equivFun (iVec y)) x :=
+    (LinearMap.toContinuousLinearMap L).analyticAt x
+  refine ((hE.smul (analyticAt_const (v := (complexCliffordBasis n).equivFun 1))).add
+    (hO.smul hL)).congr ?_
+  filter_upwards [(isOpen_lt continuous_euclideanNorm continuous_const).mem_nhds hx] with y hy
+  rw [iVecSeries_eq_even_odd hW hy, map_add, map_smul, map_smul]
+  simp only [Pi.add_apply, FormalMultilinearSeries.ofScalars_sum_eq, smul_eq_mul, add_zero]
+  rfl
 
 end CliffordAnalysis

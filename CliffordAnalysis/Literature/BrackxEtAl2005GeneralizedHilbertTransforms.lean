@@ -111,7 +111,7 @@ definitions (3.5)–(3.6), (5.6)–(5.7), (5.30); §1's commentary and the closi
 properties each generalization keeps).
 
 The section *Errata* states, for the papers' errors that the library refutes, the printed form and its
-failure, each proved by one declaration (`decisions.md` D25).
+failure, each proved by one declaration.
 
 This file is [BDKD05b]'s reference key: `references.md` points here and records how the papers were
 read.

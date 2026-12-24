@@ -13,8 +13,8 @@ public import CliffordAnalysis.Transform.EvenCliffordFourierSchwartz
 F. Brackx, N. De Schepper and F. Sommen, "The Clifford–Fourier integral kernel in even
 dimensional Euclidean space," *Journal of Mathematical Analysis and Applications* 365 (2010),
 no. 2, 718–728, doi:10.1016/j.jmaa.2009.12.008 (Zbl 1208.42003); read in the published version
-(the authors' copy, printed pages 718–728, whose pages the docstrings give) and in the authors'
-LaTeX source of the preprint (11 pp.), which has the same text, formulas and numbering.  §1,
+(11 pp., printed pages 718–728, whose pages the docstrings give; Elsevier's author copy, 12 pp.,
+beside it) and in the authors' LaTeX source, which has the same text, formulas and numbering.  §1,
 pp. 718–719: introduction.  §2, pp. 719–720: the Clifford analysis toolkit, (1)–(4).  §3,
 pp. 720–721: the Clifford–Fourier transform, (5)–(6).  §4, pp. 721–722: the Fourier–Bessel
 transform, Propositions 1–2 and its spectrum on the Clifford–Hermite basis.  §5, pp. 722–726: the

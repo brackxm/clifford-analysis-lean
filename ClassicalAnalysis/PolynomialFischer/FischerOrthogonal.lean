@@ -12,8 +12,8 @@ public import ClassicalAnalysis.PolynomialFischer.FischerInner
 # Pairwise orthogonality of the radial-harmonic pieces
 
 `PolynomialFischer/FischerInner.lean` proves that the harmonic summand `H_d` of the scalar Fischer
-decomposition `P_d = ⨁_j |x|^{2j} H_{d-2j}` is Fischer-orthogonal to every other piece.  Audit
-finding `W13` records what it stops short of: two pieces `|x|^{2i} H_{d-2i}` and
+decomposition `P_d = ⨁_j |x|^{2j} H_{d-2j}` is Fischer-orthogonal to every other piece.  The
+review records what it stops short of: two pieces `|x|^{2i} H_{d-2i}` and
 `|x|^{2j} H_{d-2j}` with *distinct positive* indices were not shown orthogonal, so the direct
 sum of `PolynomialFischer/FischerDirectSum.lean` was orthogonal only against its first summand.  This file
 closes that gap.

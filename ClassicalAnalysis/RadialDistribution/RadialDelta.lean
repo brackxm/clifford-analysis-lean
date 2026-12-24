@@ -10,7 +10,7 @@ public import ClassicalAnalysis.RadialDistribution.HessianTraceCoordMul
 /-!
 # The radial actions on `δ`
 
-[BSV17, §3, Propositions 1–2, Corollaries 1–2] (plan item 10, `F4`). The operators `∂_r²`, `r⁻¹∂_r`
+[BSV17, §3, Propositions 1–2, Corollaries 1–2]. The operators `∂_r²`, `r⁻¹∂_r`
 and `ω∂_r` are not cartesian with smooth coefficients, and on a distribution they are defined
 through division problems [Bra18, Definition 1, Proposition 4]: `(ω∂_r)T` solves `x S = −E T`,
 `∂_r² T` solves `r² S = E(E − 1) T` and `r⁻¹∂_r T` solves `r² S = E T`, `E = ∑ₖ xₖ∂ₖ` the Euler

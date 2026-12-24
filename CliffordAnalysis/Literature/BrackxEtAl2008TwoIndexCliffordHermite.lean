@@ -60,7 +60,7 @@ Where the formal statement departs from the paper:
 Not stated: the remarks on applications in §1, the definitions of monogenicity, of spherical monogenics and of
 `x₀`-normal neighbourhoods, and "candidates for mother wavelets".
 
-The section *Errata* states the printed forms the library refutes (D25): the Parseval formula on the line with
+The section *Errata* states the printed forms the library refutes: the Parseval formula on the line with
 `C_ψ` (p. 3; the integral over `a > 0` gives `C_ψ/2`, as in [BDeSS06d]) and the example of §7.1 (p. 14),
 `∫ (H*_{0,2t})† H*_{2,2t} e^{−|x|²/2} = −2t(2t − 2 + m)`, which drops the factor `∫ |x|^{4t−2} e^{−|x|²/2} dV`.
 

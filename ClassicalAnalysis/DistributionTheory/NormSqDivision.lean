@@ -220,7 +220,7 @@ private theorem abs_apply_le_norm (x : EuclideanPoint m) (k : Fin m) : |x k| ≤
   rw [← Real.norm_eq_abs]
   exact norm_le_pi_norm x k
 
--- Used downstream by brackxm/clifford-division-by-x-work; keep public.
+-- Used downstream by brackxm/clifford-division-by-x-lean; keep public.
 theorem norm_sq_le_rSq (x : EuclideanPoint m) : ‖x‖ ^ 2 ≤ rSq x := by
   have h0 : 0 ≤ rSq x := Finset.sum_nonneg fun k _ => mul_self_nonneg _
   have : ‖x‖ ≤ √(rSq x) := by
@@ -568,7 +568,7 @@ variable (m) in
 def bumpMul : 𝓓(euclideanOpens m, ℝ) →L[ℝ] 𝓓(euclideanOpens m, ℝ) :=
   TestFunction.bilinLeftCLM (ContinuousLinearMap.mul ℝ ℝ) (originBump m).contDiff
 
--- Used downstream by brackxm/clifford-division-by-x-work; keep public.
+-- Used downstream by brackxm/clifford-division-by-x-lean; keep public.
 theorem coe_bumpMul (θ : 𝓓(euclideanOpens m, ℝ)) :
     ⇑(bumpMul m θ) = fun y => θ y * originBump m y := by
   funext y
@@ -639,7 +639,7 @@ private def iterDerivAt (k : ℕ) (y : EuclideanPoint m) :
 private theorem iterDerivAt_apply (k : ℕ) (y : EuclideanPoint m) (ψ : 𝓓(euclideanOpens m, ℝ)) :
     iterDerivAt k y ψ = iteratedFDeriv ℝ k ψ y := rfl
 
--- Used downstream by brackxm/clifford-division-by-x-work; keep public.
+-- Used downstream by brackxm/clifford-division-by-x-lean; keep public.
 theorem coe_testNormSqMul_eq (φ : 𝓓(euclideanOpens m, ℝ)) :
     ⇑(testNormSqMul m φ) = fun y => rSq y * φ y := by
   funext y

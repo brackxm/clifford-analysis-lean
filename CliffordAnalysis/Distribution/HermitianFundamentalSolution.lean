@@ -62,11 +62,13 @@ def complexJVec : (Fin (n + n) → ℂ) →ₗ[ℂ] (Fin (n + n) → ℂ) where
     · simp only [Fin.append_left, Pi.smul_apply, RingHom.id_apply]
     · simp only [Fin.append_right, Pi.smul_apply, smul_neg, RingHom.id_apply]
 
-private theorem complexJVec_castAdd (v : Fin (n + n) → ℂ) (j : Fin n) :
+/-- `(𝒥v)_{xⱼ} = v_{yⱼ}`. -/
+theorem complexJVec_castAdd (v : Fin (n + n) → ℂ) (j : Fin n) :
     complexJVec n v (Fin.castAdd n j) = v (Fin.natAdd n j) := by
   simp [complexJVec]
 
-private theorem complexJVec_natAdd (v : Fin (n + n) → ℂ) (j : Fin n) :
+/-- `(𝒥v)_{yⱼ} = −v_{xⱼ}`. -/
+theorem complexJVec_natAdd (v : Fin (n + n) → ℂ) (j : Fin n) :
     complexJVec n v (Fin.natAdd n j) = -v (Fin.castAdd n j) := by
   simp only [complexJVec, LinearMap.coe_mk, AddHom.coe_mk]
   exact Fin.append_right _ _ _
@@ -150,8 +152,9 @@ theorem twistedDiracD_mapD (T : CliffordDist (n + n)) :
   ext φ
   simp [twistedDiracD, diracD_apply, map_sum, map_mul]
 
-/-- `𝒥[δ] = δ`. -/
-private theorem mapD_deltaD : mapD (cliffordJD n) (deltaD (n + n)) = deltaD _ := by
+/-- `f[δ] = δ` for any algebra map `f`. -/
+theorem mapD_deltaD {m : ℕ} (f : ComplexClifford m →ₐ[ℂ] ComplexClifford m) :
+    mapD f (deltaD m) = deltaD m := by
   ext φ; simp only [mapD_apply, deltaD_apply, map_smul, map_one]
 
 variable (n) in
@@ -256,18 +259,21 @@ macro (name := iClose) "i_close" : tactic =>
 
 
 
-private theorem mapD_scalarD {m : ℕ} (g : ComplexClifford m →ₐ[ℂ] ComplexClifford m)
+/-- `f[S] = S` for a scalar distribution `S`. -/
+theorem mapD_scalarD {m : ℕ} (g : ComplexClifford m →ₐ[ℂ] ComplexClifford m)
     (f : 𝓓(euclideanOpens m, ℝ) →ₗ[ℝ] ℂ) : mapD g (scalarD f) = scalarD f := by
   ext φ; simp
 
-private theorem fundamentalSolutionCompD_scalar {m : ℕ} (j : Fin m) :
+/-- The components `Eⱼ` of `E` are scalar distributions. -/
+theorem fundamentalSolutionCompD_scalar {m : ℕ} (j : Fin m) :
     ∃ f, fundamentalSolutionCompD m j = scalarD f := by
   refine ⟨-((1 / sphereArea m : ℝ) : ℂ) • (tFunctional m (-(m : ℂ))).comp
     (testCoordMul m j).toLinearMap, ?_⟩
   ext φ
   simp [fundamentalSolutionCompD, distT, smul_smul]
 
-private theorem mapD_lmulD {m : ℕ} (g : ComplexClifford m →ₐ[ℂ] ComplexClifford m) (a : ComplexClifford m)
+/-- `f[aT] = f[a] f[T]`. -/
+theorem mapD_lmulD {m : ℕ} (g : ComplexClifford m →ₐ[ℂ] ComplexClifford m) (a : ComplexClifford m)
     (T : CliffordDist m) : mapD g (lmulD a T) = lmulD (g a) (mapD g T) := by
   ext φ; simp
 
@@ -434,7 +440,7 @@ private theorem wittD_mul_wittDaggerD (j : Fin n) :
   simp only [Complex.I_sq]; ring
 
 /-- `2β' − n = −(2β − n)` for the printed `β' = Σⱼ𝔣ⱼ𝔣ⱼ†`. -/
-private theorem two_spinEulerPrintedD_sub :
+theorem two_spinEulerPrintedD_sub :
     (2 : ℂ) • spinEulerPrintedD n - (n : ℂ) • (1 : ℂℓ) =
       -((2 : ℂ) • spinEulerD n - (n : ℂ) • (1 : ℂℓ)) := by
   rw [two_spinEulerD_sub, show (n : ℂ) • (1 : ℂℓ) = ∑ _j : Fin n, (1 : ℂℓ) by

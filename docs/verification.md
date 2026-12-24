@@ -21,28 +21,55 @@ for the sandbox requirements.
 lake comparator
 ```
 
-The full configuration is judged in batches. `comparator.json` names 8,937 theorems. The sandboxed exporter receives one command-line argument per name, plus about 90
-fixed ones, and bubblewrap accepts at most 9,000. Continuous integration therefore runs
-[scripts/comparator_batched.py](../scripts/comparator_batched.py), which judges the names in
-batches. Each batch is a separate `lake comparator --config <batch file>` run, and
-`comparator.json` itself is never modified:
+The full configuration is judged in batches. `comparator.json` names 12,308 theorems. The sandboxed
+exporter receives one command-line argument per name, plus about 90 fixed ones, and bubblewrap
+accepts at most 9,000. A batch is a copy of `comparator.json` whose list of theorem names keeps a slice of
+the names, judged by its own `lake comparator --config <batch file>` run; `comparator.json` itself
+is never modified. For example, batches of 500:
 
 ```bash
-python3 -B scripts/comparator_batched.py                       # every name, batches of 500
-python3 -B scripts/comparator_batched.py --batch-size 2000     # as continuous integration runs it
-python3 -B scripts/comparator_batched.py --start 0 --end 200   # names 0 to 199 only
+mkdir -p .lake/batches
+python3 -c '
+import json
+c = json.load(open("comparator.json")); names = c["theorem_names"]
+for k in range(0, len(names), 500):
+    json.dump(dict(c, theorem_names=names[k:k + 500]), open(f".lake/batches/{k // 500:03}.json", "w"))'
+for b in .lake/batches/*.json; do lake comparator --config "$b" || echo "REJECTED $b"; done
 ```
 
-The script watches the machine's available memory. If it falls below the threshold given by
-`--min-available-gb` (default 6 GB), the script kills that batch's processes and records the batch
-as OOM-KILLED. `<out-dir>/summary.txt` lists each batch with its verdict, time and peak memory.
-It also lists every name that was not accepted and the total time. The default `<out-dir>` is
-`.lake/comparator-batched/`. The exit status is 0 only if every batch is accepted. On NixOS,
-lake's sandbox hides `/run`, so the script puts the real directories of `git`, `env` and the shell
-utilities first on `PATH`. It also sets `COMPARATOR_BWRAP` to the Nix store's `bwrap`. On other
-Linux systems these steps change nothing. On a system without `bwrap`, pass `--no-sandbox`. This
-makes `lake` run unsandboxed, which is safe only for a solution you built yourself. Measured on
-7 December 2026, a batch of 1,000 names peaked at 6.5 GB and took six minutes.
+All batches must be accepted. [scripts/comparator_batched.py](../scripts/comparator_batched.py) does the
+same with a memory watchdog and writes a summary of the verdicts to
+`.lake/comparator-batched/summary.txt` (`python3 -B scripts/comparator_batched.py --batch-size 2000`).
+Measured on 7 December 2026, a batch of 1,000 names peaked at 6.5 GB
+of memory and took six minutes. On NixOS, lake's sandbox
+hides `/run`: put the real directories of `git`, `env` and the shell utilities first on `PATH`, and
+set `COMPARATOR_BWRAP` to the Nix store's `bwrap`.
+
+## Checks you can run
+
+The archive includes the checks behind the claims above, under [scripts/](../scripts/). Run them from the
+project root after `lake build`:
+
+| Command | What it checks |
+|---|---|
+| `lake build` | both libraries build; with `warningAsError`, a `sorry` fails the build |
+| `python3 scripts/find_sorry.py` | no `sorry` or `admit` in the code of `CliffordAnalysis` and `ClassicalAnalysis` (comments and strings are skipped) |
+| `lake env lean scripts/check_axioms.lean` | every theorem depends only on `propext`, `Classical.choice` and `Quot.sound` |
+| `python3 -B scripts/check_shake.py` | no import that `lake shake` would remove |
+| `python3 -B scripts/comparator_batched.py --batch-size 2000` | `lake comparator` accepts every name of `comparator.json`, in batches (sandboxed; see above) |
+| `bash scripts/lint_all.sh` | mathlib's environment linter passes on every module, in chunks of eight; it takes hours and needs a lot of memory (`LINT_JOBS=n` runs `n` chunks at a time) |
+
+## Results not yet proved
+
+A few numbered results of the sources are not yet proved. They are stated as the source states
+them, with `sorry`, in the separate library [Open/](../Open/), next to the
+[Literature](../CliffordAnalysis/Literature/) file of their source. That library is outside the
+default build target, nothing imports it, and `comparator.json` does not name it; when a result is
+proved, it moves to the Literature file. In this version it holds the kernel system of the
+Clifford–Fourier transform in odd dimension from [DBDS11]
+([Open/DeBieEtAl2011CliffordFourierClass.lean](../Open/DeBieEtAl2011CliffordFourierClass.lean)).
+
+## Project metadata
 
 `formalization.yaml` describes the project in the [formalization.yaml](https://github.com/mathlib-initiative/formalization.yaml) v0.4 format.
 

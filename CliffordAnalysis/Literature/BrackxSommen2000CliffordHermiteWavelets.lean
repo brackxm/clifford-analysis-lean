@@ -66,7 +66,7 @@ Not stated: the remarks on applications (data compression, image processing, DNA
 directional wavelets, pp. 1–3, 8, 11), which make no mathematical claim.
 
 The section *Errata* states the printed forms that the library refutes, each proved by one
-declaration (`decisions.md` D25): the second line of the Parseval chain (p. 9), with `da/a^{m+1}` for
+declaration: the second line of the Parseval chain (p. 9), with `da/a^{m+1}` for
 `da/a`, and the last line of the display of p. 13, with `2^{−(2m+n)/2}` for `2^{−(3m+2n)/4}`.
 
 This file is [BS00]'s reference key: `references.md` points here and records how the paper was read.

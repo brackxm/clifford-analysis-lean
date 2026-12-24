@@ -49,13 +49,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] [μ.IsAddHaarMeasure] in
-@[deprecated locallyIntegrable_clm_comp +typeChanged (since := "2026-12-07")]
-theorem LocallyIntegrable.clm_comp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {f : E → F} (hf : LocallyIntegrable f μ) (L : F →L[ℝ] G) :
-    LocallyIntegrable (fun x => L (f x)) μ :=
-  locallyIntegrable_clm_comp L hf
-
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [μ.IsAddHaarMeasure] in
 /-- `D^{i+1}φ(x)(w) = Dⁱ(y ↦ Dφ(y)(w₀))(x)(w₁, …, wᵢ)`. -/
 theorem iteratedFDeriv_succ_eq_fderiv_apply {φ : E → ℝ} (hφ : ContDiff ℝ ∞ φ) (i : ℕ) (x : E)

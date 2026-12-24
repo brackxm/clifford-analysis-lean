@@ -16,7 +16,7 @@ the scalar components `E_α(z) = −(1/a_m) z_α/|z|^m` (`fundamentalSolutionCom
 `fundamentalSolution_eq_sum`).  The components and the Teodorescu transform they define, its
 derivatives, principal values and finite parts, are
 `ClassicalAnalysis/PotentialTheory/TeodorescuComponents.lean`, split from this file on 2026-12-02
-(decision D26).
+(to the Clifford-free library).
 
 See the reference key in `references.md`.
 -/

@@ -366,6 +366,45 @@ theorem neg_integral_log_mul_deriv_line (φ : 𝓢(𝔼₁, ℂ)) :
   have : (π : ℝ) ^ (1 / 2 : ℝ) ≠ 0 := (Real.rpow_pos_of_pos pi_pos _).ne'
   field_simp
 
+/-- **`t Pv 1/t = 1`** on the line: `⟨Pv 1/x, x φ⟩ = ∫ φ`. -/
+theorem pvInvLine_coord_smul (φ : 𝓢(𝔼₁, ℂ)) :
+    pvInvLine (SchwartzMap.smulLeftCLM ℂ (fun x : 𝔼₁ => (x 0 : ℂ)) φ) = ∫ x, φ x := by
+  have hg : Function.HasTemperateGrowth (fun x : 𝔼₁ => (x 0 : ℂ)) :=
+    (Complex.ofRealCLM.comp (EuclideanSpace.proj (0 : Fin 1))).hasTemperateGrowth
+  set ψ := SchwartzMap.smulLeftCLM ℂ (fun x : 𝔼₁ => (x 0 : ℂ)) φ
+  have hψ : ∀ x, ψ x = (x 0 : ℂ) * φ x := fun x => by
+    simp only [ψ, SchwartzMap.smulLeftCLM_apply_apply hg, smul_eq_mul]
+  have h1 := tendsto_integral_inv_upperHalfPlane ψ
+  rw [hψ, show ((0 : 𝔼₁) 0 : ℂ) = 0 by simp, zero_mul, mul_zero, sub_zero] at h1
+  have hz : ∀ (x : 𝔼₁) {y : ℝ}, 0 < y → (x 0 : ℂ) + y * I ≠ 0 := fun x y hy h =>
+    hy.ne' (by simpa using congrArg Complex.im h)
+  have h2 : Tendsto (fun y : ℝ => ∫ x : 𝔼₁, ((x 0 : ℂ) + y * I)⁻¹ * ψ x) (𝓝[>] 0)
+      (𝓝 (∫ x, φ x)) := by
+    refine tendsto_integral_filter_of_dominated_convergence (fun x => ‖φ x‖) ?_ ?_
+      φ.integrable.norm ?_
+    · filter_upwards [self_mem_nhdsWithin] with y hy
+      exact (((continuous_ofReal.comp ((EuclideanSpace.proj (0 : Fin 1)).continuous)).add
+        continuous_const).inv₀ fun x => hz x hy).mul ψ.continuous |>.aestronglyMeasurable
+    · filter_upwards [self_mem_nhdsWithin] with y hy
+      refine Eventually.of_forall fun x => ?_
+      rw [hψ, ← mul_assoc, norm_mul]
+      refine mul_le_of_le_one_left (norm_nonneg _) ?_
+      rw [norm_mul, norm_inv, inv_mul_le_one₀ (norm_pos_iff.2 (hz x hy))]
+      have := Complex.abs_re_le_norm ((x 0 : ℂ) + y * I)
+      simpa using this
+    · filter_upwards [Measure.ae_ne volume (0 : 𝔼₁)] with x hx
+      have hx0 : (x 0 : ℂ) ≠ 0 := fun h => hx (by
+        have h2 := norm_sq_line x
+        rw [show x 0 = 0 by exact_mod_cast h] at h2
+        simpa using h2)
+      have hc : ContinuousAt (fun y : ℝ => ((x 0 : ℂ) + y * I)⁻¹ * ψ x) 0 :=
+        ((continuous_const.add (continuous_ofReal.mul continuous_const)).continuousAt.inv₀
+          (by simpa using hx0)).mul continuousAt_const
+      have h := hc.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi 0))
+      rwa [hψ x, ofReal_zero, zero_mul, add_zero, ← mul_assoc, inv_mul_cancel₀ hx0, one_mul,
+        ← hψ x] at h
+  exact tendsto_nhds_unique h1 h2
+
 /-! ## (v): the logarithm and the Heaviside function on the real line -/
 
 /-- A Schwartz function on the line tends to `0` at `−∞`. -/

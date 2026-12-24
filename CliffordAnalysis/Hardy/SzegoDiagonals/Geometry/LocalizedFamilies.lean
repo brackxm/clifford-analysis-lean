@@ -23,7 +23,7 @@ integral. Identifying this integral with the fourth derivative of the actual
 Szegő kernel is a separate assertion, not assumed in this module.
 
 The normalized cap profiles and the concrete cap-integral limit are
-`ClassicalAnalysis/SzegoDiagonals/Geometry/LocalizedFamilies.lean` (2026-12-02, decision D26).
+`ClassicalAnalysis/SzegoDiagonals/Geometry/LocalizedFamilies.lean` (2026-12-02).
 -/
 
 noncomputable section

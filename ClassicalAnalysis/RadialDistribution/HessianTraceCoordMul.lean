@@ -6,6 +6,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.RadialDistribution.RadialPowerResidueLaplacianIterate
+public import ClassicalAnalysis.Calculus.InverseCoordinateDerivative
 
 /-!
 # `Δ^j(y_k φ) = y_k Δ^jφ + 2j ∂_k Δ^{j−1}φ`
@@ -15,7 +16,8 @@ public import ClassicalAnalysis.RadialDistribution.RadialPowerResidueLaplacianIt
 this is the commutation of `Δ^j` with the multiplication by a coordinate:
 `⟨y_k Δ^jδ, φ⟩ = Δ^j(y_k φ)(0) = 2j ∂_k Δ^{j−1}φ(0)`.
 
-* `coordDeriv` — the partial derivative `∂_i ψ(y) = Dψ(y)(e_i)`.
+* `coordDeriv` — the partial derivative `∂_i ψ(y) = Dψ(y)(e_i)`
+  (`Calculus/InverseCoordinateDerivative.lean`).
 * `coordDeriv_comm` — `∂_a ∂_b ψ = ∂_b ∂_a ψ`, from the symmetry of `D²ψ`.
 * `hessianTrace_eq_sum_coordDeriv` — `Δψ = ∑_i ∂_i² ψ`.
 * `coordDeriv_hessianTrace` — `∂_k Δψ = Δ ∂_k ψ`.
@@ -44,10 +46,6 @@ open scoped ContDiff
 namespace ClassicalAnalysis
 
 variable {m : ℕ}
-
-/-- **The partial derivative** `∂_i ψ(y) = Dψ(y)(e_i)`. -/
-def coordDeriv (i : Fin m) (ψ : EuclideanPoint m → ℝ) (y : EuclideanPoint m) : ℝ :=
-  fderiv ℝ ψ y (Pi.single i 1)
 
 theorem contDiff_coordDeriv {ψ : EuclideanPoint m → ℝ} (hψ : ContDiff ℝ ∞ ψ) (i : Fin m) :
     ContDiff ℝ ∞ (coordDeriv i ψ) :=

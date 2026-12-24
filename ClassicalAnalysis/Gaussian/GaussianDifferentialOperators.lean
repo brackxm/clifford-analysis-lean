@@ -18,7 +18,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Pi
 and computes them on the functions `V · q`, `q` a real polynomial: every such operator is computed by
 substituting the commuting operators `∂ⱼ − xⱼ` into the polynomial.  The Clifford-valued operators
 built on them stay in `CliffordAnalysis/Smooth/GaussianDifferentialOperators.lean`, from which this
-part was split on 2026-12-02 (decision D26).
+part was split on 2026-12-02.
 
 ## Main results
 

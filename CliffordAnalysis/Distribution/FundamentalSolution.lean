@@ -70,7 +70,7 @@ same argument: reversion fixes `E_ε`, so `E_ε D = D E_ε`.
 ## What is not here
 
 No Cauchy integral formula and no Cauchy theorem on domains: those need a divergence theorem on
-domains (`docs/decisions.md`, D3), which this proof avoids.
+domains, which this proof avoids.
 -/
 
 @[expose] public section
@@ -205,7 +205,7 @@ theorem hasDerivAt_regularizedCauchyKernelCoeff_update {ε : ℝ} (hε : ε ≠ 
   exact h
 
 /-- The trace of the regularized Jacobian: `∑ᵢ ∂ᵢ φᵢ = n ε² ρ_ε^(a−1)`. -/
-private theorem regularized_jacobian_trace {ε : ℝ} (hε : ε ≠ 0) (x : EuclideanPoint n) :
+theorem regularized_jacobian_trace {ε : ℝ} (hε : ε ≠ 0) (x : EuclideanPoint n) :
     ∑ i, (standardBasisVector i i * (euclideanNormSq x + ε ^ 2) ^ (-(n : ℝ) / 2) +
         x i * (2 * x i * (-(n : ℝ) / 2) * (euclideanNormSq x + ε ^ 2) ^ (-(n : ℝ) / 2 - 1))) =
       n * ε ^ 2 * (euclideanNormSq x + ε ^ 2) ^ (-(n : ℝ) / 2 - 1) := by

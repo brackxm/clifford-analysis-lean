@@ -14,7 +14,7 @@ public import Mathlib.Analysis.Calculus.ParametricIntegral
 # The Poisson kernel is harmonic; differentiation under the integral
 
 Clifford-free statements behind `Harmonic/PoissonHarmonic.lean`, on a finite-dimensional real
-inner product space `E`, proved once and offered to mathlib as they stand (`plan.md` §4, M2).
+inner product space `E`, proved once and offered to mathlib as they stand.
 
 * **The Laplacian is the trace of the derivative of the gradient**
   (`laplacian_eq_sum_inner_of_hasFDerivAt`): if `∇f = v` near `x` and `v` has derivative `Dv` at

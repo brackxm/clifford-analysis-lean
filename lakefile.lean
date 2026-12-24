@@ -13,7 +13,7 @@ require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @
     "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
--- The Clifford-free analysis the library builds on (decision D26): mathlib only, never importing
+-- The Clifford-free analysis the library builds on: mathlib only, never importing
 -- `CliffordAnalysis`.  Its declarations live in the namespace `ClassicalAnalysis`.
 @[default_target]
 lean_lib ClassicalAnalysis where
@@ -34,8 +34,8 @@ lean_lib Comparator where
   globs := #[.submodules `Comparator]
 
 -- The sources' numbered results the library does not yet prove, stated as the sources state them
--- and proved by `sorry` (decision D24): `Open/F.lean` beside `CliffordAnalysis/Literature/F.lean`,
--- each named by the source's authors, year and topic (decision D23).  Not a default target and without `warningAsError`;
+-- and proved by `sorry`: `Open/F.lean` beside `CliffordAnalysis/Literature/F.lean`,
+-- each named by the source's authors, year and topic.  Not a default target and without `warningAsError`;
 -- CI builds it so that every statement keeps elaborating.
 lean_lib Open where
   globs := #[.andSubmodules `Open]

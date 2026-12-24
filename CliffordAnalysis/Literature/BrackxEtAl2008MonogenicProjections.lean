@@ -72,7 +72,7 @@ Where the formal statement departs from the paper:
   without a formula; "the fundamental solution" names `x/|x|^m`.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25).
+its failure, each proved by one declaration.
 
 This file is [BDeSES08]'s reference key.
 -/

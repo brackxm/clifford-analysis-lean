@@ -133,7 +133,7 @@ private theorem integral_sphere_eq_zero_of_odd {E : Type*} [NormedAddCommGroup E
   exact (smul_eq_zero.1 h2).resolve_left two_ne_zero
 
 /-- `zⱼ(−ξ) = −zⱼ(ξ)`. -/
-private theorem zAt_neg (ξ : 𝔼) : zAt (-ξ) = -zAt ξ := by
+theorem zAt_neg (ξ : 𝔼) : zAt (-ξ) = -zAt ξ := by
   funext j; simp [zAt]; ring
 
 /-- `coordOf` commutes with negation. -/

@@ -151,7 +151,7 @@ exhibit a concrete harmonic input and read the general theorem off at it.
 
 Earlier revisions of this file proved the two values below directly, from an
 explicit `harmonicFischerData`, under docstrings that stated the general
-proposition.  Audit part 8 recorded that as finding `P15`: the general statement
+proposition, although the general statement
 existed nowhere, so a reader who believed the docstring and went looking would
 not have found it.  It exists now, and these are instances of it. -/
 
@@ -187,7 +187,7 @@ theorem scalarHarmonicFischerComponent_X_mul_X_one :
 
 /-! ### A second point in the parameter space
 
-Every instantiation above is at `n = d = 2`, and audit part 8 recorded (`P14`)
+Every instantiation above is at `n = d = 2`, and the review found
 that this file was the only place in the library where
 `scalarHarmonicFischerComponent` is applied to concrete numerals at all.
 
@@ -331,8 +331,8 @@ theorem quarticFischerData_eq_component :
     quarticFischerData_spec quartic_eq_sum_quarticFischerData
 
 /-- **The degree-`2` Fischer component of `8x₀⁴` is `4(x₀² - x₁²)`** — harmonic,
-of positive degree, and at `j = 1`.  This is the component shape `P14` recorded
-as untested: at `d = 2` the only `j > 0` component is a constant. -/
+of positive degree, and at `j = 1`.  This is the component shape the review found
+untested: at `d = 2` the only `j > 0` component is a constant. -/
 theorem scalarHarmonicFischerComponent_quartic_one :
     scalarHarmonicFischerComponent 2 4 1 (C (8 : ℝ) * X (0 : Fin 2) ^ 4) =
       C (4 : ℝ) * (X 0 ^ 2 - X 1 ^ 2) :=

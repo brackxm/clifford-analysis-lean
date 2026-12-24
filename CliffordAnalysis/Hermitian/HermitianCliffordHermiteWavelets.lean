@@ -81,14 +81,14 @@ variable (n) in
 def hchWavelet₄ (p : ℕ) : CliffordSchwartz (n + n) :=
   ((𝔚).hDiracDagger * (𝔚).hDirac * (𝔚).laplacian ^ p) (gaussianC (n + n))
 
-private theorem intertwinesC_pow {M N : Type*} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
+theorem intertwinesC_pow {M N : Type*} [AddCommGroup M] [Module ℂ M] [AddCommGroup N] [Module ℂ N]
     {φ : M →ₗ[ℂ] N} {a : Module.End ℂ M} {b : Module.End ℂ N} (h : IntertwinesC φ a b) (p : ℕ) :
     IntertwinesC φ (a ^ p) (b ^ p) := by
   induction p with
   | zero => exact IntertwinesC.of_apply fun x => rfl
   | succ k ih => rw [pow_succ, pow_succ]; exact ih.mul h
 
-private theorem intertwinesC_toSmoothC_herm :
+theorem intertwinesC_toSmoothC_herm :
     IntertwinesC toSmoothC (𝔚).hz (𝒮).hz ∧ IntertwinesC toSmoothC (𝔚).hzDagger (𝒮).hzDagger ∧
       IntertwinesC toSmoothC (𝔚).hDirac (𝒮).hDirac ∧
         IntertwinesC toSmoothC (𝔚).hDiracDagger (𝒮).hDiracDagger :=
@@ -146,11 +146,11 @@ theorem hchWavelet_eq_four_pow (p : ℕ) :
 
 /-! ## The Fourier transforms -/
 
-private theorem normSq_smoothC_apply (g : cliffordSmoothFun (n + n)) (ξ : 𝔼) :
+theorem normSq_smoothC_apply (g : cliffordSmoothFun (n + n)) (ξ : 𝔼) :
     ((𝒮).normSq g) ξ = ((‖ξ‖ ^ 2 : ℝ) : ℂ) • g ξ := by
   rw [← hNormSq_eq_normSq, hNormSq_apply, sum_zAt_mul_conj]
 
-private theorem normSq_pow_smoothC_apply (p : ℕ) (g : cliffordSmoothFun (n + n)) (ξ : 𝔼) :
+theorem normSq_pow_smoothC_apply (p : ℕ) (g : cliffordSmoothFun (n + n)) (ξ : 𝔼) :
     (((𝒮).normSq ^ p) g) ξ = (((‖ξ‖ ^ 2) ^ p : ℝ) : ℂ) • g ξ := by
   induction p with
   | zero => simp
@@ -159,7 +159,7 @@ private theorem normSq_pow_smoothC_apply (p : ℕ) (g : cliffordSmoothFun (n + n
     push_cast
     ring_nf
 
-private theorem toSmoothC_normSq_pow (p : ℕ) (f : CliffordSchwartz (n + n)) :
+theorem toSmoothC_normSq_pow (p : ℕ) (f : CliffordSchwartz (n + n)) :
     toSmoothC (((𝔚).normSq ^ p) f) = ((𝒮).normSq ^ p) (toSmoothC f) :=
   (intertwinesC_pow (intertwinesC_toSmoothC (m := n + n)).2.2.2.2.2.1 p).apply f
 
@@ -259,7 +259,7 @@ theorem unitaryFourier_hchWavelet (hn : 0 < n) (p : ℕ) (ξ : 𝔼) :
 
 /-! ## Zero momentum and vanishing moments -/
 
-private theorem integral_dagger_mul_eq_gaussPair (f H : cliffordSmoothFun (n + n)) :
+theorem integral_dagger_mul_eq_gaussPair (f H : cliffordSmoothFun (n + n)) :
     ∫ x, cliffordCoordMul (cliffordDagger (n + n) (f x))
         (((Real.exp (-(‖x‖ ^ 2) / 2) : ℝ) : ℂ) • H x) = gaussPair f H := by
   rw [gaussPair]
@@ -396,13 +396,13 @@ private theorem smoothCliffordOpCC_smoothMulRightCC {m : ℕ} (a lam : ℂ ⊗[�
   simp only [smoothMulRightCC, smoothPointwiseCC_apply, coordEquiv_symm_coordOf,
     LinearMap.mulLeft_apply, LinearMap.mulRight_apply, mul_assoc]
 
-private theorem hDirac_smoothMulRightCC (lam : ℂ ⊗[ℝ] EuclideanCliffordAlgebra (n + n)) :
+theorem hDirac_smoothMulRightCC (lam : ℂ ⊗[ℝ] EuclideanCliffordAlgebra (n + n)) :
     (𝒮).hDirac * smoothMulRightCC lam = smoothMulRightCC lam * (𝒮).hDirac := by
   refine LinearMap.ext fun g => ?_
   simp only [hDirac, mul_apply_eq_comp, LinearMap.sum_apply, map_sum, dz_smoothMulRightCC,
     ← smoothCliffordOpCC_wittDagger, smoothCliffordOpCC_smoothMulRightCC]
 
-private theorem hDiracDagger_smoothMulRightCC (lam : ℂ ⊗[ℝ] EuclideanCliffordAlgebra (n + n)) :
+theorem hDiracDagger_smoothMulRightCC (lam : ℂ ⊗[ℝ] EuclideanCliffordAlgebra (n + n)) :
     (𝒮).hDiracDagger * smoothMulRightCC lam = smoothMulRightCC lam * (𝒮).hDiracDagger := by
   refine LinearMap.ext fun g => ?_
   simp only [hDiracDagger, mul_apply_eq_comp, LinearMap.sum_apply, map_sum, dzc_smoothMulRightCC,

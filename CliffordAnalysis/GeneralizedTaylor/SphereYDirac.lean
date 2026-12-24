@@ -83,11 +83,6 @@ theorem blockPosition_generator_smul {n : ℕ} {S : Finset (Fin n)} {j : Fin n} 
   rw [eq_neg_iff_add_eq_zero]
   exact h
 
-theorem blockEuler_clifford_smul {n : ℕ} (S : Finset (Fin n)) (c : EuclideanCliffordAlgebra n)
-    (P : CliffordPolynomial n) : blockEuler S (c • P) = c • blockEuler S P := by
-  rw [blockEuler_apply, blockEuler_apply, Finset.smul_sum]
-  simp only [map_smul]
-
 theorem polynomialScalarMul_clifford_smul {n : ℕ} (g : MvPolynomial (Fin n) ℝ)
     (c : EuclideanCliffordAlgebra n) (P : CliffordPolynomial n) :
     polynomialScalarMul g (c • P) = c • polynomialScalarMul g P :=

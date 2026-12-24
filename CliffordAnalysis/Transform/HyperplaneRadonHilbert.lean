@@ -503,6 +503,74 @@ theorem integral_planeWave_mul_temperedConvolve_hilbertFamily (hm : 0 < m) (a : 
   push_cast
   ring
 
+private theorem integrable_exp_inner_mul (a : 𝔼) {g : 𝔼 → ℂ} (hg : Integrable g) :
+    Integrable fun x => Complex.exp (↑(2 * π * ⟪a, x⟫_ℝ) * Complex.I) * g x :=
+  hg.bdd_mul (by fun_prop) (Eventually.of_forall fun x => by
+    rw [Complex.norm_exp_ofReal_mul_I])
+
+/-- **[BDKD10, (73), (74)]**: `H[cos⟨a, x⟩] = −(a/|a|) sin⟨a, x⟩` and
+`H[sin⟨a, x⟩] = (a/|a|) cos⟨a, x⟩`, read through `ℓ` as in
+`integral_planeWave_mul_temperedConvolve_hilbertFamily`, `⟨a, x⟩` standing for `2π⟨a, x⟩`. -/
+theorem integral_cos_sin_mul_temperedConvolve_hilbertFamily (hm : 0 < m) (a : 𝔼)
+    (ℓ : Module.Dual ℝ (EuclideanCliffordAlgebra m)) {φ : 𝓢(𝔼, ℂ)}
+    (hφc : HasCompactSupport ⇑(𝓕 φ : 𝓢(𝔼, ℂ))) (hφ0 : (0 : 𝔼) ∉ tsupport ⇑(𝓕 φ : 𝓢(𝔼, ℂ))) :
+    -∫ x, Complex.cos ↑(2 * π * ⟪a, x⟫_ℝ) * temperedConvolve (hilbertFamily m ℓ) φ x =
+        ∫ x, -(ℓ (vecAt m (‖a‖⁻¹ • a)) : ℂ) * Complex.sin ↑(2 * π * ⟪a, x⟫_ℝ) * φ x ∧
+      -∫ x, Complex.sin ↑(2 * π * ⟪a, x⟫_ℝ) * temperedConvolve (hilbertFamily m ℓ) φ x =
+        ∫ x, (ℓ (vecAt m (‖a‖⁻¹ • a)) : ℂ) * Complex.cos ↑(2 * π * ⟪a, x⟫_ℝ) * φ x := by
+  obtain ⟨g, hg, -⟩ := exists_schwartz_temperedConvolve
+    (isFunctionDist_fourier_hilbertFamily_smul hm ℓ)
+    (contDiffOn_const.mul (Complex.ofRealCLM.contDiff.comp_contDiffOn
+      (contDiffOn_dual_inv_norm_pow_smul contDiff_dual_vecAt 1 ℓ))) hφc hφ0
+  have h1 := integral_planeWave_mul_temperedConvolve_hilbertFamily hm a ℓ hφc hφ0
+  have h2 := integral_planeWave_mul_temperedConvolve_hilbertFamily hm (-a) ℓ hφc hφ0
+  set c : ℂ := (ℓ (vecAt m (‖a‖⁻¹ • a)) : ℂ)
+  have hc : (ℓ (vecAt m (‖-a‖⁻¹ • -a)) : ℂ) = -c := by
+    rw [norm_neg, smul_neg, show vecAt m (-(‖a‖⁻¹ • a)) = -vecAt m (‖a‖⁻¹ • a) by
+      rw [show -(‖a‖⁻¹ • a) = (-1 : ℝ) • (‖a‖⁻¹ • a) by simp, vecAt_smul, neg_one_smul],
+      map_neg, Complex.ofReal_neg]
+  set Ep : 𝔼 → ℂ := fun x => Complex.exp (↑(2 * π * ⟪a, x⟫_ℝ) * Complex.I)
+  set Em : 𝔼 → ℂ := fun x => Complex.exp (↑(2 * π * ⟪-a, x⟫_ℝ) * Complex.I)
+  have hK : temperedConvolve (hilbertFamily m ℓ) φ = ⇑g := hg.symm
+  simp only [hK, hc] at h1 h2 ⊢
+  have iEpg := integrable_exp_inner_mul a g.integrable
+  have iEmg := integrable_exp_inner_mul (-a) g.integrable
+  have iEpφ := integrable_exp_inner_mul a φ.integrable
+  have iEmφ := integrable_exp_inner_mul (-a) φ.integrable
+  have hcos : ∀ x : 𝔼, Complex.cos ↑(2 * π * ⟪a, x⟫_ℝ) = (Ep x + Em x) / 2 := fun x => by
+    simp only [Ep, Em, Complex.cos, inner_neg_left, mul_neg, Complex.ofReal_neg, neg_mul]
+  have hsin : ∀ x : 𝔼, Complex.sin ↑(2 * π * ⟪a, x⟫_ℝ) = (Em x - Ep x) * Complex.I / 2 :=
+    fun x => by
+      simp only [Ep, Em, Complex.sin, inner_neg_left, mul_neg, Complex.ofReal_neg, neg_mul]
+  have A : ∀ h : 𝔼 → ℂ, Integrable (fun x => Ep x * h x) → Integrable (fun x => Em x * h x) →
+      ∀ u v : ℂ, ∫ x, (u * Ep x + v * Em x) * h x =
+        u * (∫ x, Ep x * h x) + v * ∫ x, Em x * h x := fun h ip im u v => by
+    rw [← integral_const_mul, ← integral_const_mul, ← integral_add (ip.const_mul u)
+      (im.const_mul v)]
+    congr 1; funext x; ring
+  have h1' : -∫ x, Ep x * g x = Complex.I * c * ∫ x, Ep x * φ x := by
+    rw [← integral_const_mul]; refine h1.trans ?_; congr 1; funext x; ring
+  have h2' : -∫ x, Em x * g x = -(Complex.I * c) * ∫ x, Em x * φ x := by
+    rw [← integral_const_mul]; refine h2.trans ?_; congr 1; funext x; ring
+  constructor
+  · have l : ∫ x, Complex.cos ↑(2 * π * ⟪a, x⟫_ℝ) * g x =
+        ∫ x, ((1 / 2 : ℂ) * Ep x + (1 / 2 : ℂ) * Em x) * g x := by
+      congr 1; funext x; rw [hcos]; ring
+    have r : ∫ x, -c * Complex.sin ↑(2 * π * ⟪a, x⟫_ℝ) * φ x =
+        ∫ x, ((c * Complex.I / 2) * Ep x + (-(c * Complex.I) / 2) * Em x) * φ x := by
+      congr 1; funext x; rw [hsin]; ring
+    rw [l, r, A _ iEpg iEmg, A _ iEpφ iEmφ]
+    linear_combination (1 / 2 : ℂ) * h1' + (1 / 2 : ℂ) * h2'
+  · have l : ∫ x, Complex.sin ↑(2 * π * ⟪a, x⟫_ℝ) * g x =
+        ∫ x, ((-Complex.I / 2) * Ep x + (Complex.I / 2) * Em x) * g x := by
+      congr 1; funext x; rw [hsin]; ring
+    have r : ∫ x, c * Complex.cos ↑(2 * π * ⟪a, x⟫_ℝ) * φ x =
+        ∫ x, ((c / 2) * Ep x + (c / 2) * Em x) * φ x := by
+      congr 1; funext x; rw [hcos]; ring
+    rw [l, r, A _ iEpg iEmg, A _ iEpφ iEmφ]
+    linear_combination (-Complex.I / 2) * h1' + (Complex.I / 2) * h2' +
+      (-(c / 2) * ((∫ x, Ep x * φ x) + ∫ x, Em x * φ x)) * Complex.I_sq
+
 /-- **[BDKD07, Example 6.1, (6.5)]**: on the line `ℝn`, the symbol `iω` of `𝓗` is `i n sgn(v)`,
 read through `ℓ`. -/
 theorem hilbertSymbol_smul {n : 𝔼} (hn : ‖n‖ = 1) (v : ℝ)

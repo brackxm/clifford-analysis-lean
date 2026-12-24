@@ -82,7 +82,7 @@ Antoine et al. (p. 3), the definitions of the Clifford group, of `x₀`-normal n
 representations `L(s)`, `H(s)` (pp. 4–5), and the remark that the `H`-representation of the kernel is
 necessary for the `Spin(m)`-invariance (p. 12).
 
-The section *Errata* states the printed forms that the library refutes (`decisions.md` D25): the
+The section *Errata* states the printed forms that the library refutes: the
 Funk–Hecke theorem with the area `A_{m−1}` of `S^{m−1}` for that of `S^{m−2}` (p. 10), which carries the
 factor `√π Γ((m − 1)/2)/Γ(m/2) ≠ 1` into the vector sphere integral (p. 10), the second term of (7)
 (p. 11) and of `C_{l,m,α}` (p. 13), each refuted as printed.

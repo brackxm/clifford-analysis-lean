@@ -85,7 +85,7 @@ private theorem fockCreate_mul_annihilate_fockBasis (j : Fin n) (A : Finset (Fin
   split_ifs <;> simp
 
 /-- **`N w_A = |A| w_A`**. -/
-private theorem fockNumber_fockBasis (A : Finset (Fin n)) :
+theorem fockNumber_fockBasis (A : Finset (Fin n)) :
     fockNumber n (fockBasis n A) = (A.card : ℂ) • fockBasis n A := by
   rw [fockNumber, LinearMap.sum_apply]
   simp only [fockCreate_mul_annihilate_fockBasis]

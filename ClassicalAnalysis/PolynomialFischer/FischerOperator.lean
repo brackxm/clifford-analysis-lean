@@ -12,7 +12,7 @@ public import ClassicalAnalysis.PolynomialFischer.FischerInner
 # The Fischer inner product is `(p(∂)q)(0)`
 
 `PolynomialFischer/FischerInner.lean` *defines* the Fischer inner product by its coefficient expansion
-`⟨p, q⟩ = ∑_α α! (coeff α p)(coeff α q)` and audit finding `W10` records that the classical
+`⟨p, q⟩ = ∑_α α! (coeff α p)(coeff α q)` and the review records that the classical
 description `⟨p, q⟩ = (p(∂) q)(0)` — substitute the coordinate derivatives for the variables of
 `p` and evaluate at the origin — was assumed, not proved, because the operator `p(∂)` was never
 constructed.  This file constructs it and proves the identification.

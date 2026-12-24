@@ -40,7 +40,7 @@ statement is trivially true.  Completeness of the spherical harmonics in `L²(S^
 [BDS82, Notes to Chapter 4, p. 239] and [DSS92, II.1.3, p. 164].  Split out of
 `CliffordAnalysis/Spherical/Completeness.lean` (with the finiteness of `H_k` from
 `Spherical/Orthogonality.lean` and `S(k)` from `Spherical/HilbertSum.lean`) on 2026-12-02
-(decision D26); the Clifford-valued completeness, the spherical monogenics, stays there.
+(Clifford-free); the Clifford-valued completeness, the spherical monogenics, stays there.
 -/
 
 @[expose] public section

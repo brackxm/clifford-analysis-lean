@@ -19,7 +19,7 @@ commutation of the formal partial derivatives of real polynomials (`mvPolynomial
 any set of variables), and the realization `scalarPolynomialRealize n p = (x ↦ p(x))` of a real
 polynomial as a smooth function, whose coordinate derivatives are the realizations of the formal ones
 (`smoothScalarPartial_scalarPolynomialRealize`).  Split out of `CliffordAnalysis/Smooth/Derivative.lean`,
-`Smooth/PolynomialRealization.lean` and `Polynomial/Derivative.lean` on 2026-12-02 (decision D26).
+`Smooth/PolynomialRealization.lean` and `Polynomial/Derivative.lean` on 2026-12-02.
 -/
 
 @[expose] public section

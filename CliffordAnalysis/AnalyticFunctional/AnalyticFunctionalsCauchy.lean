@@ -6,6 +6,7 @@ Authors: Michael Brackx
 module
 
 public import CliffordAnalysis.AnalyticFunctional.AnalyticFunctionals
+public import CliffordAnalysis.CKSmooth.Leibniz
 
 /-!
 # Analytic functionals: the bound of `T_u`, its derivatives, the Cauchy-type integral
@@ -20,7 +21,8 @@ coordinate derivative of `u` is the indicatrix of the derivative of the function
 
 ## Main results
 
-* `smoothDirac_smul_apply` — the product rule `D(φ f) = (D φ) f + φ D f` for `φ` real.
+* `smoothDirac_smul_apply` (`CKSmooth/Leibniz.lean`) — the product rule
+  `D(φ f) = (D φ) f + φ D f` for `φ` real.
 * `fantappiePairing_eq_integral_mul_smoothDirac_mul` — **the domain of integration restricted
   to `supp φ ∖ ω_φ`** [BDS82, 22.8, p. 174]: for `f` monogenic in `Ω`,
   `∫ u D(φ f) = ∫ u (D φ) f`, and `D φ = 0` where `φ = 1`.
@@ -73,31 +75,6 @@ open ClassicalAnalysis
 namespace CliffordAnalysis
 
 variable {n : ℕ}
-
-/-- **The product rule for a real factor**: `D(φ f) = (D φ) f + φ D f` at a point where `φ`
-and `f` are differentiable, `D φ` being the Dirac operator of `φ 1`. -/
-theorem smoothDirac_smul_apply {φ : EuclideanPoint (n + 1) → ℝ}
-    {f : EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)} {x : EuclideanPoint (n + 1)}
-    (hφ : DifferentiableAt ℝ φ x) (hf : DifferentiableAt ℝ (cliffordCoordinates f) x) :
-    smoothDirac (fun z => φ z • f z) x =
-      smoothDirac (fun z => φ z • (1 : EuclideanCliffordAlgebra (n + 1))) x * f x +
-        φ x • smoothDirac f x := by
-  have hφ1 : DifferentiableAt ℝ
-      (cliffordCoordinates fun z => φ z • (1 : EuclideanCliffordAlgebra (n + 1))) x := by
-    have h : (cliffordCoordinates fun z => φ z • (1 : EuclideanCliffordAlgebra (n + 1))) =
-        fun z => φ z • euclideanCliffordCoordinateEquiv (n + 1) 1 := by
-      funext z; rw [cliffordCoordinates_apply, map_smul]
-    rw [h]
-    exact hφ.smul_const _
-  have hmul : (fun z => φ z • f z) =
-      fun z => (φ z • (1 : EuclideanCliffordAlgebra (n + 1))) * f z := by
-    funext z; rw [smul_mul_assoc, one_mul]
-  rw [hmul]
-  simp only [smoothDirac]
-  rw [Finset.sum_mul, Finset.smul_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [smoothPartial_mul_apply i hφ1 hf]
-  simp only [smul_eq_mul, smul_mul_assoc, one_mul, mul_smul_comm, mul_add, mul_assoc]
 
 /-- **`D(φ f) = (D φ) f` for `f` monogenic**: for `φ` smooth with support in `Ω` open and `f`
 of class `C¹` with `D f = 0` in `Ω` — off `Ω` both sides vanish. -/

@@ -251,7 +251,7 @@ theorem hLift_spinEuler (x : HPoly A (k + 1)) :
   simp only [DiracWeylSystem.spinEuler, LinearMap.sum_apply, map_sum, mul_apply_eq_comp,
     hLift_witt, hLift_wittDagger]
 
-private theorem dz_last_hLift (x : HPoly A (k + 1)) :
+theorem dz_last_hLift (x : HPoly A (k + 1)) :
     (hPolyDW 𝔊).dz (Fin.last (k + 1)) (hLift A (k + 1) x) = 0 := by
   rw [dz_hPolyDW]
   induction x using TensorProduct.inductionOn with
@@ -260,7 +260,7 @@ private theorem dz_last_hLift (x : HPoly A (k + 1)) :
     exact (congrArg (· ⊗ₜ[ℂ] a) (pderiv_zLast_liftZ p)).trans (zero_tmul _ _)
   | add u v hu hv => rw [map_add, map_add, hu, hv, add_zero]
 
-private theorem dzc_last_hLift (x : HPoly A (k + 1)) :
+theorem dzc_last_hLift (x : HPoly A (k + 1)) :
     (hPolyDW 𝔊).dzc (Fin.last (k + 1)) (hLift A (k + 1) x) = 0 := by
   rw [dzc_hPolyDW]
   induction x using TensorProduct.inductionOn with

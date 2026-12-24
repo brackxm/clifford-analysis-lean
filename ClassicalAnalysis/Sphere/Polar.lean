@@ -44,6 +44,9 @@ statement is for functions with values in an arbitrary real normed space.
   `e^{−|x|²/2}` (`gaussian`), where the radial factor is `2^{(n+k)/2−1} Γ((n+k)/2)`, the half-line
   moment `∫₀^∞ e^{−r²/2} r^N dr = 2^{(N+1)/2−1} Γ((N+1)/2)` (`integral_Ioi_pow_mul_exp_neg_sq_div_two`,
   `integral_exp_mul_pow`).
+* `integrable_gauss_homogeneous`, `integral_gauss_homogeneous` — for a continuous `F` homogeneous of
+  degree `k`, `|u|^q e^{−|u|²} F(u)/|u|^m` is integrable on `EuclideanSpace ℝ (Fin m)` and
+  `∫ |u|^q e^{−|u|²} F(u)/|u|^m du = Γ((q + k)/2)/2 ∫_{S^{m−1}} F dσ`, `q + k ≥ 1`.
 * `integral_gaussian_eq_sqrt_two_pi_pow` — the check on the normalization: the polar route gives
   `∫ e^{−|x|²/2} dx = (2π)^{n/2}`, the value `integral_gaussian_eq` computes independently as a
   product of one-variable integrals.
@@ -81,8 +84,8 @@ the ones the sources use.  That it coincides with the `(n−1)`-dimensional Haus
 No `L²(S^{n−1})` here (see `Spherical/SphereIntegral.lean`, `Spherical/Orthogonality.lean` of
 `CliffordAnalysis`), no
 completeness on the sphere, no `DE = δ`, no Gegenbauer orthogonality and no closed-form
-Clifford–Hermite norms: this module is the integration those items share (`docs/plan.md` §4,
-items 1–4).  The hypothesis `0 < n` of the integration formulas is genuine: for `n = 0`, `ℝ⁰` is
+Clifford–Hermite norms: this module is the integration those items
+share.  The hypothesis `0 < n` of the integration formulas is genuine: for `n = 0`, `ℝ⁰` is
 a point of mass `1` while the sphere `S^{−1}` is empty.
 -/
 
@@ -619,5 +622,102 @@ theorem isOpen_euclideanBall (c : EuclideanPoint n) (R : ℝ) : IsOpen (euclidea
 theorem isClosed_euclideanClosedBall (c : EuclideanPoint (n + 1)) (R : ℝ) :
     IsClosed (euclideanClosedBall c R) :=
   isClosed_le (continuous_euclideanNorm.comp (continuous_id.sub continuous_const)) continuous_const
+
+/-! ## Homogeneous functions against `|u|^q e^{−|u|²}/|u|^m` -/
+
+section Homogeneous
+
+variable {m : ℕ}
+
+local notation "E" => EuclideanSpace ℝ (Fin m)
+
+/-- A continuous `F` homogeneous of degree `k` is bounded by `M |u|^k`. -/
+private theorem exists_bound_homogeneous {F : E → ℝ} (hF : Continuous F) {k : ℕ}
+    (hhom : ∀ r : ℝ, 0 < r → ∀ x, F (r • x) = r ^ k * F x) :
+    ∃ M, 0 ≤ M ∧ ∀ u : E, u ≠ 0 → |F u| ≤ M * ‖u‖ ^ k := by
+  obtain ⟨M, hM⟩ := (isCompact_sphere (0 : E) 1).exists_bound_of_continuousOn hF.continuousOn
+  refine ⟨max M 0, le_max_right _ _, fun u hu => ?_⟩
+  have hn : 0 < ‖u‖ := norm_pos_iff.2 hu
+  have hω : ‖u‖⁻¹ • u ∈ Metric.sphere (0 : E) 1 := by
+    rw [mem_sphere_zero_iff_norm, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hn.ne']
+  have h1 := hM _ hω
+  have h2 : F u = ‖u‖ ^ k * F (‖u‖⁻¹ • u) := by
+    rw [← hhom _ hn, smul_smul, mul_inv_cancel₀ hn.ne', one_smul]
+  rw [h2, abs_mul, abs_of_nonneg (by positivity), mul_comm]
+  rw [Real.norm_eq_abs] at h1
+  exact mul_le_mul_of_nonneg_right (h1.trans (le_max_left _ _)) (by positivity)
+
+/-- **`|u|^q e^{−|u|²} F(u)/|u|^m` is integrable** for a continuous `F` homogeneous of degree `k`, `q + k ≥ 1`,
+`m ≥ 1`. -/
+theorem integrable_gauss_homogeneous (hm : 0 < m) {F : E → ℝ} (hF : Continuous F) {k : ℕ}
+    (hhom : ∀ r : ℝ, 0 < r → ∀ x, F (r • x) = r ^ k * F x) {q : ℕ} (hqk : 0 < q + k) :
+    Integrable fun u : E => ‖u‖ ^ q * Real.exp (-‖u‖ ^ 2) * F u / ‖u‖ ^ m := by
+  have : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  obtain ⟨M, hM0, hM⟩ := exists_bound_homogeneous hF hhom
+  set g : ℝ → ℝ := fun r => M * (r ^ q * Real.exp (-r ^ 2) * r ^ k / r ^ m)
+  have hg : Integrable (fun u : E => g ‖u‖) := by
+    rw [integrable_fun_norm_addHaar, finrank_euclideanSpace_fin]
+    have h := (integrableOn_rpow_mul_exp_neg_rpow (s := ((q + k - 1 : ℕ) : ℝ)) (p := 2)
+      (by have := (Nat.cast_nonneg (α := ℝ) (q + k - 1)); linarith) (by norm_num)).const_mul M
+    refine IntegrableOn.congr_fun h (fun r (hr : 0 < r) => ?_) measurableSet_Ioi
+    simp only [g, smul_eq_mul, Real.rpow_natCast, Real.rpow_two]
+    have hr0 : r ≠ 0 := hr.ne'
+    have h1 : r ^ (q + k - 1) * r = r ^ q * r ^ k := by rw [← pow_succ, ← pow_add]; congr 1; omega
+    have h2 : r ^ (m - 1) * r = r ^ m := by rw [← pow_succ]; congr 1; omega
+    field_simp
+    rw [← h2]
+    linear_combination (M * r ^ (m - 1)) * h1
+  refine hg.mono' ?_ (Filter.Eventually.of_forall fun u => ?_)
+  · exact (((continuous_norm.pow q).mul (Real.continuous_exp.comp (continuous_norm.pow 2).neg)).mul hF).measurable.div
+      (continuous_norm.pow m).measurable |>.aestronglyMeasurable
+  · rcases eq_or_ne u 0 with rfl | hu
+    · simp [g, zero_pow (show m ≠ 0 by omega)]
+    · have hn : 0 < ‖u‖ := norm_pos_iff.2 hu
+      rw [Real.norm_eq_abs, abs_div, abs_mul, abs_mul, abs_of_nonneg (by positivity : (0 : ℝ) ≤ ‖u‖ ^ q),
+        abs_of_pos (Real.exp_pos _), abs_of_pos (by positivity : (0 : ℝ) < ‖u‖ ^ m)]
+      simp only [g]
+      have := hM u hu
+      have hd : 0 < ‖u‖ ^ m := by positivity
+      rw [div_le_iff₀ hd, mul_div_assoc', div_mul_cancel₀ _ hd.ne']
+      calc ‖u‖ ^ q * Real.exp (-‖u‖ ^ 2) * |F u| ≤ ‖u‖ ^ q * Real.exp (-‖u‖ ^ 2) * (M * ‖u‖ ^ k) := by gcongr
+        _ = _ := by ring
+
+/-- **`∫ |u|^q e^{−|u|²} F(u)/|u|^m du = Γ((q + k)/2)/2 ∫_{S^{m−1}} F dσ`** for `F` homogeneous of degree `k`,
+`q + k ≥ 1`, `m ≥ 1`. -/
+theorem integral_gauss_homogeneous (hm : 0 < m) (F : E → ℝ) {k : ℕ}
+    (hhom : ∀ r : ℝ, 0 < r → ∀ x, F (r • x) = r ^ k * F x) {q : ℕ} (hqk : 0 < q + k) :
+    ∫ u : E, ‖u‖ ^ q * Real.exp (-‖u‖ ^ 2) * F u / ‖u‖ ^ m =
+      Real.Gamma (((q + k : ℕ) : ℝ) / 2) / 2 * ∫ ω, F ω ∂sphereMeasure m := by
+  set f : EuclideanPoint m → ℝ := fun x => F ((euclideanSpaceEquiv m).symm x)
+  set g : ℝ → ℝ := fun r => r ^ q * Real.exp (-r ^ 2) / r ^ m
+  have h1 := integral_euclideanSpaceEquiv (n := m) fun x => g (euclideanNorm x) • f x
+  have h2 : ∫ u : E, ‖u‖ ^ q * Real.exp (-‖u‖ ^ 2) * F u / ‖u‖ ^ m =
+      ∫ y : E, g (euclideanNorm (euclideanSpaceEquiv m y)) • f (euclideanSpaceEquiv m y) :=
+    integral_congr_ae (Filter.Eventually.of_forall fun u => by
+      simp only [g, f, euclideanNorm_euclideanSpaceEquiv, ContinuousLinearEquiv.symm_apply_apply, smul_eq_mul]
+      ring)
+  rw [h2, h1, integral_radial_smul_homogeneous hm g f k (fun ω r hr => by
+    simp only [f, map_smul, ContinuousLinearEquiv.symm_apply_apply, smul_eq_mul]; exact hhom r hr _)]
+  simp only [f, ContinuousLinearEquiv.symm_apply_apply, smul_eq_mul]
+  congr 1
+  have h3 : ∫ r in Ioi (0 : ℝ), r ^ (m - 1 + k) * g r =
+      ∫ r in Ioi (0 : ℝ), r ^ (((q + k - 1 : ℕ) : ℝ)) * Real.exp (-r ^ (2 : ℝ)) := by
+    refine setIntegral_congr_fun measurableSet_Ioi fun r (hr : 0 < r) => ?_
+    simp only [g, Real.rpow_natCast, Real.rpow_two]
+    have hr0 : r ≠ 0 := hr.ne'
+    have e1 : r ^ (q + k - 1) * r = r ^ q * r ^ k := by rw [← pow_succ, ← pow_add]; congr 1; omega
+    have e2 : r ^ (m - 1 + k) = r ^ (m - 1) * r ^ k := pow_add _ _ _
+    have e3 : r ^ (m - 1) * r = r ^ m := by rw [← pow_succ]; congr 1; omega
+    field_simp
+    rw [e2, ← e3]
+    linear_combination (-(r ^ (m - 1))) * e1
+  rw [h3, integral_rpow_mul_exp_neg_rpow (by norm_num)
+    (by have := (Nat.cast_nonneg (α := ℝ) (q + k - 1)); linarith)]
+  have h4 : (((q + k - 1 : ℕ) : ℝ) + 1) / 2 = (((q + k : ℕ) : ℝ)) / 2 := by
+    rw [Nat.cast_sub (by omega)]; push_cast; ring
+  rw [h4]
+  ring
+
+end Homogeneous
 
 end ClassicalAnalysis

@@ -144,30 +144,44 @@ theorem cliffordSpinKernel_nonneg (ψ : 𝓢(E, V)) (R : SpecialOrthogonal m) {a
     0 ≤ cliffordSpinKernel ψ R a ξ :=
   mul_nonneg (inv_nonneg.2 ha) (by positivity)
 
-/-- **The rotation average of the kernel**: `∫_{SO(m)} ∫₀^∞ k(R, a, ξ) da dR = C_ψ`, `ξ ≠ 0`, `m ≥ 2`. -/
-theorem lintegral_cliffordSpinKernel (hm : 2 ≤ m) {ψ : 𝓢(E, V)} (hψ : CliffordSpinAdmissible ψ) {ξ : E}
-    (hξ : ξ ≠ 0) :
-    ∫⁻ R, (∫⁻ a in Ioi (0 : ℝ), ENNReal.ofReal (cliffordSpinKernel ψ R a ξ)) ∂rotationHaar m =
+/-- **A rotation average**: a measure `μ` on `SO(m)` with `∫ ∫₀^∞ h(a R⁻¹ξ) da/a dμ(R) = ∫ h(u)/|u|ᵐ du` for every
+`ξ ≠ 0` and measurable `h ≥ 0` (the Haar measure of `SO(m)`, `isRotationAverage_rotationHaar`, or of a subgroup
+transitive on the sphere). -/
+def IsRotationAverage (μ : Measure (SpecialOrthogonal m)) : Prop :=
+  ∀ ⦃h : E → ℝ≥0∞⦄, Measurable h → ∀ ⦃ξ : E⦄, ξ ≠ 0 →
+    ∫⁻ R, (∫⁻ a in Ioi (0 : ℝ), ENNReal.ofReal a⁻¹ * h (a • (rotationAct R).symm ξ)) ∂μ =
+      ∫⁻ u, ENNReal.ofReal (‖u‖ ^ m)⁻¹ * h u
+
+theorem isRotationAverage_rotationHaar (hm : 2 ≤ m) : IsRotationAverage (rotationHaar m) :=
+  fun _ hh _ hξ => lintegral_rotationHaar_Ioi hm hh hξ
+
+/-- **The rotation average of the kernel** for a rotation average `μ`: `∫ ∫₀^∞ k(R, a, ξ) da dμ(R) = C_ψ`,
+`ξ ≠ 0`, when `|𝓕ψ(u)|²/|u|ᵐ` is integrable. -/
+theorem lintegral_cliffordSpinKernel_of {μ : Measure (SpecialOrthogonal m)} (hμ : IsRotationAverage μ)
+    {ψ : 𝓢(E, V)} (hψ : Integrable fun u : E => ‖𝓕 ψ u‖ ^ 2 / ‖u‖ ^ m) {ξ : E} (hξ : ξ ≠ 0) :
+    ∫⁻ R, (∫⁻ a in Ioi (0 : ℝ), ENNReal.ofReal (cliffordSpinKernel ψ R a ξ)) ∂μ =
       ENNReal.ofReal (cliffordSpinAdmissibility m ψ) := by
   have hmeas : Measurable fun u : E => ENNReal.ofReal (‖𝓕 ψ u‖ ^ 2) :=
     ENNReal.measurable_ofReal.comp ((𝓕 ψ).continuous.norm.pow 2).measurable
-  have h := lintegral_rotationHaar_Ioi hm hmeas hξ
+  have h := hμ hmeas hξ
   have hl : ∀ R : SpecialOrthogonal m, ∫⁻ a in Ioi (0 : ℝ), ENNReal.ofReal (cliffordSpinKernel ψ R a ξ) =
       ∫⁻ a in Ioi (0 : ℝ), ENNReal.ofReal a⁻¹ * ENNReal.ofReal (‖𝓕 ψ (a • (rotationAct R).symm ξ)‖ ^ 2) :=
     fun R => setLIntegral_congr_fun measurableSet_Ioi fun a ha =>
       ENNReal.ofReal_mul (inv_nonneg.2 (le_of_lt ha))
   simp_rw [hl]
-  rw [h, cliffordSpinAdmissibility, ofReal_integral_eq_lintegral_ofReal hψ.integrable
+  rw [h, cliffordSpinAdmissibility, ofReal_integral_eq_lintegral_ofReal hψ
     (Filter.Eventually.of_forall fun u => by positivity)]
   refine lintegral_congr fun u => ?_
   rw [← ENNReal.ofReal_mul (by positivity), div_eq_inv_mul]
 
-/-- **The weighted rotation average**: `∫_{SO(m)} ∫₀^∞ ∫ k(R, a, ξ) w(ξ) dξ da dR = C_ψ ∫ w`. -/
-theorem lintegral_cliffordSpinKernel_mul (hm : 2 ≤ m) {ψ : 𝓢(E, V)} (hψ : CliffordSpinAdmissible ψ)
+/-- **The weighted rotation average** for a rotation average `μ`:
+`∫ ∫₀^∞ ∫ k(R, a, ξ) w(ξ) dξ da dμ(R) = C_ψ ∫ w`, `m ≥ 1`. -/
+theorem lintegral_cliffordSpinKernel_mul_of (hm : 0 < m) {μ : Measure (SpecialOrthogonal m)} [SFinite μ]
+    (hμ : IsRotationAverage μ) {ψ : 𝓢(E, V)} (hψ : Integrable fun u : E => ‖𝓕 ψ u‖ ^ 2 / ‖u‖ ^ m)
     {w : E → ℝ≥0∞} (hw : Measurable w) :
-    ∫⁻ R, (∫⁻ a in Ioi (0 : ℝ), ∫⁻ ξ, ENNReal.ofReal (cliffordSpinKernel ψ R a ξ) * w ξ) ∂rotationHaar m =
+    ∫⁻ R, (∫⁻ a in Ioi (0 : ℝ), ∫⁻ ξ, ENNReal.ofReal (cliffordSpinKernel ψ R a ξ) * w ξ) ∂μ =
       ENNReal.ofReal (cliffordSpinAdmissibility m ψ) * ∫⁻ ξ, w ξ := by
-  have : Nonempty (Fin m) := ⟨⟨0, by omega⟩⟩
+  have : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
   have hk := measurable_cliffordSpinKernel ψ
   have hF : Measurable fun p : (SpecialOrthogonal m × ℝ) × E =>
       ENNReal.ofReal (cliffordSpinKernel ψ p.1.1 p.1.2 p.2) * w p.2 :=
@@ -193,7 +207,21 @@ theorem lintegral_cliffordSpinKernel_mul (hm : 2 ≤ m) {ψ : 𝓢(E, V)} (hψ :
     have h3 : Measurable fun q : SpecialOrthogonal m × ℝ => ENNReal.ofReal (cliffordSpinKernel ψ q.1 q.2 ξ) :=
       (ENNReal.measurable_ofReal.comp hk).comp ((measurable_fst.prodMk measurable_snd).prodMk measurable_const)
     exact h3.lintegral_prod_right'
-  rw [lintegral_mul_const _ hM, lintegral_cliffordSpinKernel hm hψ hξ]
+  rw [lintegral_mul_const _ hM, lintegral_cliffordSpinKernel_of hμ hψ hξ]
+
+/-- **The rotation average of the kernel**: `∫_{SO(m)} ∫₀^∞ k(R, a, ξ) da dR = C_ψ`, `ξ ≠ 0`, `m ≥ 2`. -/
+theorem lintegral_cliffordSpinKernel (hm : 2 ≤ m) {ψ : 𝓢(E, V)} (hψ : CliffordSpinAdmissible ψ) {ξ : E}
+    (hξ : ξ ≠ 0) :
+    ∫⁻ R, (∫⁻ a in Ioi (0 : ℝ), ENNReal.ofReal (cliffordSpinKernel ψ R a ξ)) ∂rotationHaar m =
+      ENNReal.ofReal (cliffordSpinAdmissibility m ψ) :=
+  lintegral_cliffordSpinKernel_of (isRotationAverage_rotationHaar hm) hψ.integrable hξ
+
+/-- **The weighted rotation average**: `∫_{SO(m)} ∫₀^∞ ∫ k(R, a, ξ) w(ξ) dξ da dR = C_ψ ∫ w`. -/
+theorem lintegral_cliffordSpinKernel_mul (hm : 2 ≤ m) {ψ : 𝓢(E, V)} (hψ : CliffordSpinAdmissible ψ)
+    {w : E → ℝ≥0∞} (hw : Measurable w) :
+    ∫⁻ R, (∫⁻ a in Ioi (0 : ℝ), ∫⁻ ξ, ENNReal.ofReal (cliffordSpinKernel ψ R a ξ) * w ξ) ∂rotationHaar m =
+      ENNReal.ofReal (cliffordSpinAdmissibility m ψ) * ∫⁻ ξ, w ξ :=
+  lintegral_cliffordSpinKernel_mul_of (by omega) (isRotationAverage_rotationHaar hm) hψ.integrable hw
 
 /-! ## Plancherel in `b` -/
 
@@ -261,61 +289,57 @@ theorem mul_integral_norm_sq_cliffordSpinWaveletTransform {ψ : 𝓢(E, V)} (hψ
 
 /-! ## The triple integral over `SO(m) × (0, ∞) × ℝᵐ` -/
 
-variable (m) in
-/-- The measure `dR da` on `SO(m) × (0, ∞)`. -/
-abbrev rotationScaleMeasure : Measure (SpecialOrthogonal m × ℝ) := (rotationHaar m).prod (volume.restrict (Ioi 0))
-
-theorem ae_rotationScaleMeasure_pos : ∀ᵐ q ∂rotationScaleMeasure m, 0 < q.2 := by
-  rw [rotationScaleMeasure, ← Measure.restrict_univ (μ := rotationHaar m), Measure.prod_restrict,
+theorem ae_prod_restrict_Ioi_pos (μ : Measure (SpecialOrthogonal m)) [SFinite μ] :
+    ∀ᵐ q ∂μ.prod (volume.restrict (Ioi (0 : ℝ))), 0 < q.2 := by
+  rw [← Measure.restrict_univ (μ := μ), Measure.prod_restrict,
     ae_restrict_iff' (MeasurableSet.univ.prod measurableSet_Ioi)]
   exact Filter.Eventually.of_forall fun q hq => hq.2
 
-/-- **`k (𝓕f)† 𝓕g` is integrable on `SO(m) × (0, ∞) × ℝᵐ`**, `m ≥ 2`. -/
-theorem integrable_cliffordSpinKernel_smul (hm : 2 ≤ m) {ψ : 𝓢(E, V)} (hψ : CliffordSpinAdmissible ψ)
-    (f g : 𝓢(E, V)) :
-    Integrable (fun p : (SpecialOrthogonal m × ℝ) × E =>
-      cliffordSpinKernel ψ p.1.1 p.1.2 p.2 • cliffordPairingC m (𝓕 f p.2) (𝓕 g p.2))
-      ((rotationScaleMeasure m).prod volume) := by
+/-- **`k w` is integrable on `SO(m) × (0, ∞) × ℝᵐ`** for a rotation average `μ` and a continuous integrable
+`w`, `m ≥ 1`. -/
+theorem integrable_cliffordSpinKernel_smul_of (hm : 0 < m) {μ : Measure (SpecialOrthogonal m)} [SFinite μ]
+    (hμ : IsRotationAverage μ) {ψ : 𝓢(E, V)} (hψ : Integrable fun u : E => ‖𝓕 ψ u‖ ^ 2 / ‖u‖ ^ m)
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [SecondCountableTopology F] {w : E → F}
+    (hwc : Continuous w) (hw : Integrable w) :
+    Integrable (fun p : (SpecialOrthogonal m × ℝ) × E => cliffordSpinKernel ψ p.1.1 p.1.2 p.2 • w p.2)
+      ((μ.prod (volume.restrict (Ioi 0))).prod volume) := by
   have hk := measurable_cliffordSpinKernel ψ
-  have hP : Continuous fun ξ : E => cliffordPairingC m (𝓕 f ξ) (𝓕 g ξ) :=
-    Continuous.comp (g := fun p : V × V => cliffordPairingC m p.1 p.2) (f := fun ξ => (𝓕 f ξ, 𝓕 g ξ))
-      continuous_cliffordPairingC ((𝓕 f).continuous.prodMk (𝓕 g).continuous)
   have h1 : StronglyMeasurable fun p : (SpecialOrthogonal m × ℝ) × E => cliffordSpinKernel ψ p.1.1 p.1.2 p.2 :=
     hk.stronglyMeasurable
-  have h2 : StronglyMeasurable fun p : (SpecialOrthogonal m × ℝ) × E => cliffordPairingC m (𝓕 f p.2) (𝓕 g p.2) :=
-    (hP.comp continuous_snd).stronglyMeasurable
+  have h2 : StronglyMeasurable fun p : (SpecialOrthogonal m × ℝ) × E => w p.2 :=
+    (hwc.comp continuous_snd).stronglyMeasurable
   have hF : Measurable fun p : (SpecialOrthogonal m × ℝ) × E =>
-      ENNReal.ofReal (cliffordSpinKernel ψ p.1.1 p.1.2 p.2) * ‖cliffordPairingC m (𝓕 f p.2) (𝓕 g p.2)‖ₑ :=
-    (ENNReal.measurable_ofReal.comp hk).mul (hP.comp continuous_snd).eNorm.measurable
-  have hpos : ∀ᵐ p ∂(rotationScaleMeasure m).prod (volume : Measure E), 0 < p.1.2 :=
-    QuasiMeasurePreserving.ae (Measure.quasiMeasurePreserving_fst (μ := rotationScaleMeasure m)
-      (ν := (volume : Measure E))) ae_rotationScaleMeasure_pos
-  have hae : ∀ᵐ p ∂(rotationScaleMeasure m).prod volume,
-      ‖cliffordSpinKernel ψ p.1.1 p.1.2 p.2 • cliffordPairingC m (𝓕 f p.2) (𝓕 g p.2)‖ₑ =
-        ENNReal.ofReal (cliffordSpinKernel ψ p.1.1 p.1.2 p.2) * ‖cliffordPairingC m (𝓕 f p.2) (𝓕 g p.2)‖ₑ := by
+      ENNReal.ofReal (cliffordSpinKernel ψ p.1.1 p.1.2 p.2) * ‖w p.2‖ₑ :=
+    (ENNReal.measurable_ofReal.comp hk).mul (hwc.comp continuous_snd).eNorm.measurable
+  have hpos : ∀ᵐ p ∂(μ.prod (volume.restrict (Ioi (0 : ℝ)))).prod (volume : Measure E), 0 < p.1.2 :=
+    QuasiMeasurePreserving.ae (Measure.quasiMeasurePreserving_fst (μ := μ.prod (volume.restrict (Ioi (0 : ℝ))))
+      (ν := (volume : Measure E))) (ae_prod_restrict_Ioi_pos μ)
+  have hae : ∀ᵐ p ∂(μ.prod (volume.restrict (Ioi (0 : ℝ)))).prod volume,
+      ‖cliffordSpinKernel ψ p.1.1 p.1.2 p.2 • w p.2‖ₑ =
+        ENNReal.ofReal (cliffordSpinKernel ψ p.1.1 p.1.2 p.2) * ‖w p.2‖ₑ := by
     filter_upwards [hpos] with p hp
     rw [eNorm_smul, Real.eNorm_eq_ofReal (cliffordSpinKernel_nonneg ψ _ hp.le _)]
-  have hfin : ∫⁻ p, ‖cliffordSpinKernel ψ p.1.1 p.1.2 p.2 • cliffordPairingC m (𝓕 f p.2) (𝓕 g p.2)‖ₑ
-      ∂(rotationScaleMeasure m).prod volume < ∞ := by
-    rw [lintegral_congr_ae hae, lintegral_prod _ hF.aemeasurable, rotationScaleMeasure,
+  have hfin : ∫⁻ p, ‖cliffordSpinKernel ψ p.1.1 p.1.2 p.2 • w p.2‖ₑ
+      ∂(μ.prod (volume.restrict (Ioi (0 : ℝ)))).prod volume < ∞ := by
+    rw [lintegral_congr_ae hae, lintegral_prod _ hF.aemeasurable,
       lintegral_prod _ hF.lintegral_prod_right'.aemeasurable,
-      lintegral_cliffordSpinKernel_mul hm hψ (hP.eNorm.measurable)]
-    exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top (integrable_cliffordPairingC_schwartz (𝓕 f) (𝓕 g)).2
+      lintegral_cliffordSpinKernel_mul_of hm hμ hψ (hwc.eNorm.measurable)]
+    exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top hw.2
   exact ⟨(h1.smul h2).aestronglyMeasurable, hfin⟩
 
-/-- **The triple integral**: `∫_{SO(m)} ∫₀^∞ ∫ k(R, a, ξ) (𝓕f)† 𝓕g dξ da dR = C_ψ ∫ f† g`, `m ≥ 2`. -/
-theorem integral_cliffordSpinKernel_smul (hm : 2 ≤ m) {ψ : 𝓢(E, V)} (hψ : CliffordSpinAdmissible ψ)
-    (f g : 𝓢(E, V)) :
-    ∫ R, (∫ a in Ioi (0 : ℝ), ∫ ξ, cliffordSpinKernel ψ R a ξ • cliffordPairingC m (𝓕 f ξ) (𝓕 g ξ)) ∂rotationHaar m =
-      cliffordSpinAdmissibility m ψ • ∫ x, cliffordPairingC m (f x) (g x) := by
-  have : Nonempty (Fin m) := ⟨⟨0, by omega⟩⟩
-  have hQ := integrable_cliffordSpinKernel_smul hm hψ f g
+/-- **The triple integral** for a rotation average `μ`: `∫ ∫₀^∞ ∫ k(R, a, ξ) w(ξ) dξ da dμ(R) = C_ψ ∫ w`, `m ≥ 1`. -/
+theorem integral_cliffordSpinKernel_smul_of (hm : 0 < m) {μ : Measure (SpecialOrthogonal m)} [SFinite μ]
+    (hμ : IsRotationAverage μ) {ψ : 𝓢(E, V)} (hψ : Integrable fun u : E => ‖𝓕 ψ u‖ ^ 2 / ‖u‖ ^ m)
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] [SecondCountableTopology F]
+    {w : E → F} (hwc : Continuous w)
+    (hw : Integrable w) :
+    ∫ R, (∫ a in Ioi (0 : ℝ), ∫ ξ, cliffordSpinKernel ψ R a ξ • w ξ) ∂μ =
+      cliffordSpinAdmissibility m ψ • ∫ ξ, w ξ := by
+  have : Nonempty (Fin m) := ⟨⟨0, hm⟩⟩
+  have hQ := integrable_cliffordSpinKernel_smul_of hm hμ hψ hwc hw
   have h1 := integral_prod (fun q : SpecialOrthogonal m × ℝ =>
-    ∫ ξ, cliffordSpinKernel ψ q.1 q.2 ξ • cliffordPairingC m (𝓕 f ξ) (𝓕 g ξ)) hQ.integral_prod_left
-  rw [← h1]
-  rw [show (rotationHaar m).prod (volume.restrict (Ioi (0 : ℝ))) = rotationScaleMeasure m from rfl,
-    integral_integral_swap hQ, ← integral_sesq_fourier_fourier f g (cliffordPairingC m),
-    ← integral_smul]
+    ∫ ξ, cliffordSpinKernel ψ q.1 q.2 ξ • w ξ) hQ.integral_prod_left
+  rw [← h1, integral_integral_swap hQ, ← integral_smul]
   refine integral_congr_ae ?_
   filter_upwards [(volume : Measure E).ae_ne 0] with ξ hξ
   rw [integral_smul_const]
@@ -323,12 +347,42 @@ theorem integral_cliffordSpinKernel_smul (hm : 2 ≤ m) {ψ : 𝓢(E, V)} (hψ :
   have hk := measurable_cliffordSpinKernel ψ
   have hkm : Measurable fun q : SpecialOrthogonal m × ℝ => cliffordSpinKernel ψ q.1 q.2 ξ :=
     hk.comp (measurable_id.prodMk measurable_const)
-  have hnn : ∀ᵐ q ∂rotationScaleMeasure m, 0 ≤ cliffordSpinKernel ψ q.1 q.2 ξ :=
-    ae_rotationScaleMeasure_pos.mono fun q hq => cliffordSpinKernel_nonneg ψ _ hq.le ξ
+  have hnn : ∀ᵐ q ∂μ.prod (volume.restrict (Ioi (0 : ℝ))), 0 ≤ cliffordSpinKernel ψ q.1 q.2 ξ :=
+    (ae_prod_restrict_Ioi_pos μ).mono fun q hq => cliffordSpinKernel_nonneg ψ _ hq.le ξ
   rw [integral_eq_lintegral_of_nonneg_ae hnn hkm.aestronglyMeasurable,
     lintegral_prod (fun q : SpecialOrthogonal m × ℝ => ENNReal.ofReal (cliffordSpinKernel ψ q.1 q.2 ξ))
-      (ENNReal.measurable_ofReal.comp hkm).aemeasurable, lintegral_cliffordSpinKernel hm hψ hξ,
+      (ENNReal.measurable_ofReal.comp hkm).aemeasurable, lintegral_cliffordSpinKernel_of hμ hψ hξ,
     ENNReal.toReal_ofReal (cliffordSpinAdmissibility_nonneg ψ)]
+
+variable (m) in
+/-- The measure `dR da` on `SO(m) × (0, ∞)`. -/
+abbrev rotationScaleMeasure : Measure (SpecialOrthogonal m × ℝ) := (rotationHaar m).prod (volume.restrict (Ioi 0))
+
+theorem ae_rotationScaleMeasure_pos : ∀ᵐ q ∂rotationScaleMeasure m, 0 < q.2 :=
+  ae_prod_restrict_Ioi_pos (rotationHaar m)
+
+private theorem continuous_cliffordPairingC_fourier (f g : 𝓢(E, V)) :
+    Continuous fun ξ : E => cliffordPairingC m (𝓕 f ξ) (𝓕 g ξ) :=
+  Continuous.comp (g := fun p : V × V => cliffordPairingC m p.1 p.2) (f := fun ξ => (𝓕 f ξ, 𝓕 g ξ))
+    continuous_cliffordPairingC ((𝓕 f).continuous.prodMk (𝓕 g).continuous)
+
+/-- **`k (𝓕f)† 𝓕g` is integrable on `SO(m) × (0, ∞) × ℝᵐ`**, `m ≥ 2`. -/
+theorem integrable_cliffordSpinKernel_smul (hm : 2 ≤ m) {ψ : 𝓢(E, V)} (hψ : CliffordSpinAdmissible ψ)
+    (f g : 𝓢(E, V)) :
+    Integrable (fun p : (SpecialOrthogonal m × ℝ) × E =>
+      cliffordSpinKernel ψ p.1.1 p.1.2 p.2 • cliffordPairingC m (𝓕 f p.2) (𝓕 g p.2))
+      ((rotationScaleMeasure m).prod volume) :=
+  integrable_cliffordSpinKernel_smul_of (by omega) (isRotationAverage_rotationHaar hm) hψ.integrable
+    (continuous_cliffordPairingC_fourier f g) (integrable_cliffordPairingC_schwartz (𝓕 f) (𝓕 g))
+
+/-- **The triple integral**: `∫_{SO(m)} ∫₀^∞ ∫ k(R, a, ξ) (𝓕f)† 𝓕g dξ da dR = C_ψ ∫ f† g`, `m ≥ 2`. -/
+theorem integral_cliffordSpinKernel_smul (hm : 2 ≤ m) {ψ : 𝓢(E, V)} (hψ : CliffordSpinAdmissible ψ)
+    (f g : 𝓢(E, V)) :
+    ∫ R, (∫ a in Ioi (0 : ℝ), ∫ ξ, cliffordSpinKernel ψ R a ξ • cliffordPairingC m (𝓕 f ξ) (𝓕 g ξ)) ∂rotationHaar m =
+      cliffordSpinAdmissibility m ψ • ∫ x, cliffordPairingC m (f x) (g x) := by
+  rw [integral_cliffordSpinKernel_smul_of (by omega) (isRotationAverage_rotationHaar hm) hψ.integrable
+    (continuous_cliffordPairingC_fourier f g) (integrable_cliffordPairingC_schwartz (𝓕 f) (𝓕 g)),
+    integral_sesq_fourier_fourier f g (cliffordPairingC m)]
 
 /-! ## The Parseval formula -/
 

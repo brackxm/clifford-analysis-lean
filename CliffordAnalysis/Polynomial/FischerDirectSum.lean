@@ -20,8 +20,8 @@ Neither is the graded direct-sum statement
 
 `P_d = ⨁_{s ≤ d} X^s · M_{d-s}`
 
-as a decomposition into **submodules**, which the audits record as the still-open remainder of
-`R7`: the one-step splitting `H_{k+1} = M_{k+1} ⊕ X M_k` is exposed, the fully graded sum is
+as a decomposition into **submodules**, which the review recorded as still open
+then: the one-step splitting `H_{k+1} = M_{k+1} ⊕ X M_k` is exposed, the fully graded sum is
 not.  This file proves it in mathlib's spelling — the family is `iSupIndep` and its supremum is
 the degree-`d` homogeneous piece — and is the Clifford counterpart of
 `ClassicalAnalysis.PolynomialFischer.FischerDirectSum`.
@@ -171,8 +171,8 @@ theorem positionMonogenicPiece_iSupIndep {n : ℕ} (hn : 0 < n) (d : ℕ) :
 the degree-`d` homogeneous Clifford polynomials are the internal direct sum of the pieces
 `X^s · M_{d-s}`: the pieces are independent and they span.
 
-This is the graded statement `P_d = ⨁_s X^s M_{d-s}` that the audits record as the open
-remainder of `R7`, the one-step splitting having been exposed earlier. -/
+This is the graded statement `P_d = ⨁_s X^s M_{d-s}` that the review recorded as
+still open, the one-step splitting having been exposed earlier. -/
 theorem cliffordFischer_internal_directSum {n : ℕ} (hn : 0 < n) (d : ℕ) :
     iSupIndep (positionMonogenicPiece n d) ∧
       ⨆ s, positionMonogenicPiece n d s =

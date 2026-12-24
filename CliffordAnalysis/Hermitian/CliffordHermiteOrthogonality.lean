@@ -59,7 +59,7 @@ private theorem hasTemperateGrowth_of_mem_clifPolyFun {d : ℕ} {g : E → V} (h
 /-- `g` is a polynomial. -/
 def IsPoly (g : cliffordSmoothFun m) : Prop := ∃ d, PolyLE g d
 
-private theorem PolyLE.isPoly {g : cliffordSmoothFun m} {d : ℕ} (h : PolyLE g d) : IsPoly g := ⟨d, h⟩
+theorem PolyLE.isPoly {g : cliffordSmoothFun m} {d : ℕ} (h : PolyLE g d) : IsPoly g := ⟨d, h⟩
 
 /-- A polynomial of degree `0` is killed by `∂ⱼ`. -/
 private theorem PolyLE.D_eq_zero {g : cliffordSmoothFun m} (hg : PolyLE g 0) (j : Fin m) : (𝔖).D j g = 0 :=
@@ -84,25 +84,25 @@ private theorem integrable_pair {f g : cliffordSmoothFun m} (hf : IsPoly f) (hg 
     Integrable fun ξ : E => Real.exp (-‖ξ‖ ^ 2 / 2) • cliffordCoordMul (cliffordDagger m (f ξ)) (g ξ) :=
   integrable_gaussian_smul (hasTemperateGrowth_pair hf hg)
 
-private theorem gaussPair_add_right {f g h : cliffordSmoothFun m} (hf : IsPoly f) (hg : IsPoly g)
+theorem gaussPair_add_right {f g h : cliffordSmoothFun m} (hf : IsPoly f) (hg : IsPoly g)
     (hh : IsPoly h) : gaussPair f (g + h) = gaussPair f g + gaussPair f h := by
   rw [gaussPair, gaussPair, gaussPair, ← integral_add (integrable_pair hf hg) (integrable_pair hf hh)]
   congr 1; funext ξ
   rw [cliffordSmoothFun.add_apply, cliffordCoordMul_add_right, smul_add]
 
-private theorem gaussPair_add_left {f g h : cliffordSmoothFun m} (hf : IsPoly f) (hg : IsPoly g)
+theorem gaussPair_add_left {f g h : cliffordSmoothFun m} (hf : IsPoly f) (hg : IsPoly g)
     (hh : IsPoly h) : gaussPair (f + g) h = gaussPair f h + gaussPair g h := by
   rw [gaussPair, gaussPair, gaussPair, ← integral_add (integrable_pair hf hh) (integrable_pair hg hh)]
   congr 1; funext ξ
   rw [cliffordSmoothFun.add_apply, map_add, cliffordCoordMul_add_left, smul_add]
 
-private theorem gaussPair_smul_right (c : ℂ) (f g : cliffordSmoothFun m) :
+theorem gaussPair_smul_right (c : ℂ) (f g : cliffordSmoothFun m) :
     gaussPair f (c • g) = c • gaussPair f g := by
   rw [gaussPair, gaussPair, ← integral_smul]
   congr 1; funext ξ
   rw [cliffordSmoothFun.smul_apply, cliffordCoordMul_smul_right, smul_comm]
 
-private theorem gaussPair_smul_left (c : ℂ) (f g : cliffordSmoothFun m) :
+theorem gaussPair_smul_left (c : ℂ) (f g : cliffordSmoothFun m) :
     gaussPair (c • f) g = starRingEnd ℂ c • gaussPair f g := by
   rw [gaussPair, gaussPair, ← integral_smul]
   congr 1; funext ξ
@@ -115,7 +115,7 @@ theorem gaussPair_zero_left (g : cliffordSmoothFun m) : gaussPair 0 g = 0 := by
   simpa using gaussPair_smul_left 0 0 g
 
 /-- **Hermitean symmetry** `⟨g, f⟩ = ⟨f, g⟩†`. -/
-private theorem gaussPair_swap {f g : cliffordSmoothFun m} (hf : IsPoly f) (hg : IsPoly g) :
+theorem gaussPair_swap {f g : cliffordSmoothFun m} (hf : IsPoly f) (hg : IsPoly g) :
     gaussPair g f = cliffordDagger m (gaussPair f g) := by
   rw [gaussPair, gaussPair, ← (cliffordDagger m).integral_comp_comm (integrable_pair hf hg)]
   congr 1; funext ξ
@@ -327,25 +327,25 @@ theorem gaussAdj_gaussShift_hDiracDagger :
       (𝒮).wittDagger_commute_dz]; module)
 
 /-- **`∂_z − ½z†` is adjoint to `−∂_z†`**. -/
-private theorem gaussAdj_gaussShift_hDirac :
+theorem gaussAdj_gaussShift_hDirac :
     GaussAdj (𝒮).gaussShift.hDirac (-(𝒮).hDiracDagger) :=
   (GaussAdj.sum Finset.univ fun j => (gaussAdj_wittDagger j).mul (gaussAdj_gaussShift_dz j)).congr_right
     (by simp only [DiracWeylSystem.hDiracDagger, smul_mul_assoc, ← Finset.smul_sum,
       (𝒮).witt_commute_dzc]; module)
 
 /-- **`z` is adjoint to `z†`**. -/
-private theorem gaussAdj_hz : GaussAdj (𝒮).hz (𝒮).hzDagger :=
+theorem gaussAdj_hz : GaussAdj (𝒮).hz (𝒮).hzDagger :=
   (GaussAdj.sum Finset.univ fun j => (gaussAdj_witt j).mul (gaussAdj_zCoord j)).congr_right
     (by simp only [DiracWeylSystem.hzDagger, (𝒮).wittDagger_commute_zcCoord])
 
-private theorem gaussAdj_hzDagger : GaussAdj (𝒮).hzDagger (𝒮).hz := gaussAdj_hz.symm
+theorem gaussAdj_hzDagger : GaussAdj (𝒮).hzDagger (𝒮).hz := gaussAdj_hz.symm
 
 /-- **`β` is self-adjoint**. -/
-private theorem gaussAdj_spinEuler : GaussAdj (𝒮).spinEuler (𝒮).spinEuler :=
+theorem gaussAdj_spinEuler : GaussAdj (𝒮).spinEuler (𝒮).spinEuler :=
   (GaussAdj.sum Finset.univ fun j => (gaussAdj_wittDagger j).mul (gaussAdj_witt j)).congr_right rfl
 
 /-- **`|z|²` is self-adjoint**. -/
-private theorem gaussAdj_hNormSq : GaussAdj (𝒮).hNormSq (𝒮).hNormSq :=
+theorem gaussAdj_hNormSq : GaussAdj (𝒮).hNormSq (𝒮).hNormSq :=
   (GaussAdj.sum Finset.univ fun j => (gaussAdj_zCoord j).mul (gaussAdj_zcCoord j)).congr_right
     (by simp only [DiracWeylSystem.hNormSq])
 
@@ -397,16 +397,16 @@ variable {n : ℕ}
 
 local notation "𝒮" => smoothDiracWeylC (n + n)
 
-private theorem PolyLE.hDirac_eq_zero {g : cliffordSmoothFun (n + n)} (hg : PolyLE g 0) : (𝒮).hDirac g = 0 := by
+theorem PolyLE.hDirac_eq_zero {g : cliffordSmoothFun (n + n)} (hg : PolyLE g 0) : (𝒮).hDirac g = 0 := by
   simp [DiracWeylSystem.hDirac, LinearMap.sum_apply, DiracWeylSystem.dz, hg.D_eq_zero]
 
-private theorem PolyLE.hDiracDagger_eq_zero {g : cliffordSmoothFun (n + n)} (hg : PolyLE g 0) :
+theorem PolyLE.hDiracDagger_eq_zero {g : cliffordSmoothFun (n + n)} (hg : PolyLE g 0) :
     (𝒮).hDiracDagger g = 0 := by
   simp [DiracWeylSystem.hDiracDagger, LinearMap.sum_apply, DiracWeylSystem.dzc, hg.D_eq_zero]
 
 /-- A first-order operator `T` lowering the degree and killing constants: `Δᵖ T` kills the
 polynomials of degree `< 2p + 1`. -/
-private theorem laplacian_pow_apply_eq_zero {T : Module.End ℂ (cliffordSmoothFun (n + n))}
+theorem laplacian_pow_apply_eq_zero {T : Module.End ℂ (cliffordSmoothFun (n + n))}
     (hT : ∀ {g : cliffordSmoothFun (n + n)} {d : ℕ}, PolyLE g d → PolyLE (T g) (d - 1))
     (hT0 : ∀ {g : cliffordSmoothFun (n + n)}, PolyLE g 0 → T g = 0)
     {g : cliffordSmoothFun (n + n)} {d q : ℕ} (hg : PolyLE g d) (h : d < 2 * q + 1) :
@@ -920,7 +920,7 @@ theorem cliffordDagger_coordOf_mul (a b : ℂ ⊗[ℝ] EuclideanCliffordAlgebra 
       cliffordCoordMul (cliffordDagger (n + n) (coordOf b)) (cliffordDagger (n + n) (coordOf a)) := by
   rw [coordOf_mul, cliffordDagger_mul]
 
-private theorem cliffordDagger_coordOf_spinElt :
+theorem cliffordDagger_coordOf_spinElt :
     cliffordDagger (n + n) (coordOf (𝔈).spinElt) = coordOf (𝔈).spinElt := by
   simp only [CliffordGens.spinElt]
   rw [show coordOf (∑ j, (𝔈).wittDagger j * (𝔈).witt j) =
@@ -930,12 +930,12 @@ private theorem cliffordDagger_coordOf_spinElt :
   rw [cliffordDagger_coordOf_mul, cliffordDagger_coordOf_witt, cliffordDagger_coordOf_wittDagger,
     coordOf_mul]
 
-private theorem cliffordDagger_coordOf_one : cliffordDagger m (coordOf 1) = coordOf 1 := by
+theorem cliffordDagger_coordOf_one : cliffordDagger m (coordOf 1) = coordOf 1 := by
   rw [show (1 : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m) = (1 : ℂ) ⊗ₜ 1 from rfl, coordOf_tmul, one_smul,
     cliffordDagger_cliffordC, cliffordConj_one]
 
 /-- The radial `a(½|z|²)` of a real polynomial is a real multiple of `1` at every point. -/
-private theorem radOp_real_apply (P : Polynomial ℝ) (ξ : EuclideanSpace ℝ (Fin (n + n))) :
+theorem radOp_real_apply (P : Polynomial ℝ) (ξ : EuclideanSpace ℝ (Fin (n + n))) :
     ∃ s : ℝ, (𝒮).radOp (P.map Complex.ofRealHom) (smoothOneC (n + n)) ξ = coordOf ((s : ℂ) • 1) := by
   induction P using Polynomial.induction_on with
   | C c =>
@@ -962,10 +962,10 @@ private theorem radOp_real_apply (P : Polynomial ℝ) (ξ : EuclideanSpace ℝ (
     simp only [Complex.mul_conj]
     ring
 
-private theorem map_hTildeReal (p : ℕ) : (hTildeReal n p).map Complex.ofRealHom = hTildePoly n p := by
+theorem map_hTildeReal (p : ℕ) : (hTildeReal n p).map Complex.ofRealHom = hTildePoly n p := by
   simp [hTildeReal, hTildePoly, lagC, Polynomial.map_mul]
 
-private theorem map_kTildeReal (p : ℕ) : (kTildeReal n p).map Complex.ofRealHom = kTildePoly n p := by
+theorem map_kTildeReal (p : ℕ) : (kTildeReal n p).map Complex.ofRealHom = kTildePoly n p := by
   simp [kTildeReal, kTildePoly, lagC, Polynomial.map_mul]
 
 theorem hz_apply_of_eq {g : cliffordSmoothFun (n + n)} {ξ : EuclideanSpace ℝ (Fin (n + n))}
@@ -985,7 +985,7 @@ theorem hzDagger_apply_of_eq {g : cliffordSmoothFun (n + n)} {ξ : EuclideanSpac
       zcCoord_apply, h, smoothConst_apply]
   rw [this, hzDagger_smoothConst_apply]
 
-private theorem spinEuler_apply_of_eq {g : cliffordSmoothFun (n + n)} {ξ : EuclideanSpace ℝ (Fin (n + n))}
+theorem spinEuler_apply_of_eq {g : cliffordSmoothFun (n + n)} {ξ : EuclideanSpace ℝ (Fin (n + n))}
     {mu : ℂ ⊗[ℝ] EuclideanCliffordAlgebra (n + n)} (h : g ξ = coordOf mu) :
     (𝒮).spinEuler g ξ = coordOf ((𝔈).spinElt * mu) := by
   rw [spinEuler_eq_smoothCliffordOpCC, smoothCliffordOpCC_apply, h, cliffordMulCC_coordOf]

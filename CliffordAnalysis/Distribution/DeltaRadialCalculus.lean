@@ -528,7 +528,7 @@ theorem sphericalMeanCoeff_succ_eq_cmlCoeff (hm : 0 < m) (l : ℕ) :
   ring
 
 /-- **`{∂_r^{2ℓ}Σ⁰[φ]}_{r=0} = (−1)ˡ(2ℓ)!(m + 2ℓ)/C(m, ℓ) {∂^{2ℓ}φ}_{x=0}`** [Bra24c, Lemma 8],
-[Bra25, Lemma 10], with `∂^{2ℓ}φ = (−1)ˡΔˡφ`. -/
+[Bra25, Lemma A8], with `∂^{2ℓ}φ = (−1)ˡΔˡφ`. -/
 theorem iteratedDeriv_two_mul_sphericalMean_zero {φ : EuclideanPoint m → ℝ} (hm : 0 < m)
     (hφ : ContDiff ℝ ∞ φ) (l : ℕ) :
     iteratedDeriv (2 * l) (sphericalMean m φ) 0 =
@@ -552,7 +552,7 @@ theorem iteratedDeriv_two_mul_sphericalMean_zero {φ : EuclideanPoint m → ℝ}
   field_simp
 
 /-- **`{∂_r^{2ℓ+1}Σ¹[φ]}_{r=0} = (−1)ˡ(2ℓ + 1)!/C(m, ℓ) {∂^{2ℓ+1}φ}_{x=0}`** in coordinates
-[Bra24c, Lemma 9], [Bra25, Lemma 11], with `(∂^{2ℓ+1}φ)ⱼ = (−1)ˡ∂ⱼΔˡφ`. -/
+[Bra24c, Lemma 9], [Bra25, Lemma A9], with `(∂^{2ℓ+1}φ)ⱼ = (−1)ˡ∂ⱼΔˡφ`. -/
 theorem iteratedDeriv_two_mul_add_one_sphericalMeanCoord_zero {φ : EuclideanPoint m → ℝ}
     (hm : 0 < m) (hφ : ContDiff ℝ ∞ φ) (j : Fin m) (l : ℕ) :
     iteratedDeriv (2 * l + 1) (sphericalMeanCoord m j φ) 0 =
@@ -654,7 +654,7 @@ theorem sphericalMean_omega_mul (j : Fin m) (φ : EuclideanPoint m → ℝ) {r :
   change (r * (w : EuclideanSpace ℝ (Fin m)) j) / r * _ = _
   rw [mul_div_cancel_left₀ _ hr.ne']
 
-/-- **`Σ¹[ωφ]` is scalar**: its bivector part vanishes, `Σ¹ⱼ[ωₖφ] = Σ¹ₖ[ωⱼφ]` [Bra25, Lemma 7]. -/
+/-- **`Σ¹[ωφ]` is scalar**: its bivector part vanishes, `Σ¹ⱼ[ωₖφ] = Σ¹ₖ[ωⱼφ]` [Bra25, Lemma A5]. -/
 theorem sphericalMeanCoord_omega_mul_comm (j k : Fin m) (φ : EuclideanPoint m → ℝ) (r : ℝ) :
     sphericalMeanCoord m j (fun x => x k / euclideanNorm x * φ x) r =
       sphericalMeanCoord m k (fun x => x j / euclideanNorm x * φ x) r := by

@@ -11,6 +11,7 @@ public import ClassicalAnalysis.SmoothDomain.SurfaceBounds
 public import CliffordAnalysis.Euclidean.InnerOuter
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
+public import Mathlib.Topology.MetricSpace.Holder
 
 /-!
 # Plemelj–Sokhotzki formulas and the double-layer potential on a smooth hypersurface
@@ -19,13 +20,17 @@ public import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
 with surface measure `σ`, outward normal `ν` and the Cauchy integral
 `C[u](x) = ∫_{∂Ω} E(ζ − x) ν(ζ) u(ζ) dσ(ζ)` of `CliffordAnalysis/Hardy/HypersurfaceCauchy.lean`
 (all limits are read in the coordinates `euclideanCliffordCoordinateEquiv`; densities `u` are
-defined on `EuclideanSpace ℝ (Fin (n + 1))` and Lipschitz on `∂Ω` in coordinates):
+defined on `EuclideanSpace ℝ (Fin (n + 1))` and `ν`-Hölder on `∂Ω` in coordinates, `0 < ν ≤ 1`,
+`HolderOnWith L ν`: the statements `…_of_holderOnWith`; the released Lipschitz statements are their
+case `ν = 1`, through `holderOnWith_one`; the double-layer section stays Lipschitz):
 
 * **kernels of Calderón type** (`IsBoundaryKernel`): `‖K(x, ζ)‖ ≤ A ‖ζ − x‖^{1−m}` and
-  `‖K(x, ζ) − K(y, ζ)‖ ≤ A ‖x − y‖ ‖ζ − y‖^{−m}` for `2‖x − y‖ ≤ ‖ζ − y‖`; for a Lipschitz density
-  the subtracted integral `G(x, η) = ∫ K(x, ζ)(u(ζ) − u(η)) dσ` is absolutely convergent at the
+  `‖K(x, ζ) − K(y, ζ)‖ ≤ A ‖x − y‖ ‖ζ − y‖^{−m}` for `2‖x − y‖ ≤ ‖ζ − y‖`; for a `ν`-Hölder
+  density the integrand is `O(‖ζ − η‖^{ν+1−m})` and the subtracted integral
+  `G(x, η) = ∫ K(x, ζ)(u(ζ) − u(η)) dσ` is absolutely convergent at the
   boundary pairs (`η ∈ ∂Ω` with `‖ζ − η‖ ≤ 2‖ζ − x‖` on `∂Ω`, e.g. `η` a nearest point of `x`),
-  bounded, and continuous at the diagonal (`tendsto_boundaryKernelDiff`); the Cauchy kernel
+  bounded, and continuous at the diagonal with modulus `O(t^ν(1 + log(1/t)))`
+  (`tendsto_boundaryKernelDiff_of_holderOnWith`); the Cauchy kernel
   `E(ζ − x) ν(ζ)` (`isBoundaryKernel_hypersurfaceCauchyKernel`, from the difference estimate for
   `z/|z|^m`, `norm_inv_norm_pow_smul_sub_le`) and the Gauss kernel
   `k(x, ζ) = ⟪ζ − x, ν(ζ)⟫/|ζ − x|^m` (`isBoundaryKernel_gaussKernel`) are of this type;
@@ -208,7 +213,7 @@ theorem mk_mem_boundaryPairs_of_infDist {x η : EuclideanSpace ℝ (Fin m)} (hη
   linarith
 
 variable {K : EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin m) → W} {A : ℝ}
-  {B : W →L[ℝ] V →L[ℝ] Y} {f : EuclideanSpace ℝ (Fin m) → V} {L : ℝ≥0}
+  {B : W →L[ℝ] V →L[ℝ] Y} {f : EuclideanSpace ℝ (Fin m) → V} {L ν : ℝ≥0}
 
 /-- `‖ζ − x‖^{1−m} ≤ 2^{m−1} ‖ζ − η‖^{1−m}` when `‖ζ − η‖ ≤ 2 ‖ζ − x‖`, `ζ ≠ η`. -/
 theorem rpow_one_sub_le_of_le_two_mul {m : ℕ} (hm : 1 ≤ m) {a b : ℝ} (ha : 0 < a)
@@ -220,14 +225,18 @@ theorem rpow_one_sub_le_of_le_two_mul {m : ℕ} (hm : 1 ≤ m) {a b : ℝ} (ha :
     neg_sub] at h1
   linarith [mul_comm (a ^ (1 - (m : ℝ))) (2 ^ ((m : ℝ) - 1))]
 
-/-- The pointwise bound of the subtracted integrand at a boundary pair:
-`‖B(K(x, ζ))(f(ζ) − f(η))‖ ≤ ‖B‖ A 2^{m−1} L ‖ζ − η‖^{2−m}`. -/
-theorem norm_kernel_apply_sub_le (hm : 1 ≤ m) (hK : IsBoundaryKernel D K A)
-    (hf : LipschitzOnWith L f D.boundary) {x η : EuclideanSpace ℝ (Fin m)}
+/-- The exponent of the Hölder estimates at `ν = 1`: `m − 1 − 1 = m − 2`. -/
+private theorem sub_one_sub_coe_one (m : ℕ) : (m : ℝ) - 1 - ((1 : ℝ≥0) : ℝ) = (m : ℝ) - 2 := by
+  push_cast; ring
+
+/-- The pointwise bound of the subtracted integrand at a boundary pair, for a `ν`-Hölder density:
+`‖B(K(x, ζ))(f(ζ) − f(η))‖ ≤ ‖B‖ A 2^{m−1} L ‖ζ − η‖^{ν+1−m}`. -/
+theorem norm_kernel_apply_sub_le_of_holderOnWith (hm : 1 ≤ m) (hK : IsBoundaryKernel D K A)
+    (hf : HolderOnWith L ν f D.boundary) {x η : EuclideanSpace ℝ (Fin m)}
     (hp : (x, η) ∈ boundaryPairs D)
     {ζ : EuclideanSpace ℝ (Fin m)} (hζ : ζ ∈ D.boundary) :
     ‖B (K x ζ) (f ζ - f η)‖ ≤
-      ‖B‖ * A * 2 ^ ((m : ℝ) - 1) * L * ‖ζ - η‖ ^ (-((m : ℝ) - 2)) := by
+      ‖B‖ * A * 2 ^ ((m : ℝ) - 1) * L * ‖ζ - η‖ ^ (-((m : ℝ) - 1 - ν)) := by
   have hA := hK.nonneg
   rcases eq_or_ne ζ η with rfl | hζη
   · simp only [sub_self, map_zero, norm_zero]; positivity
@@ -237,31 +246,76 @@ theorem norm_kernel_apply_sub_le (hm : 1 ≤ m) (hK : IsBoundaryKernel D K A)
     rintro rfl; simp only [sub_self, norm_zero, mul_zero] at h2; linarith
   have hK1 := hK.norm_le x ζ hζx
   have hr := rpow_one_sub_le_of_le_two_mul hm hpos h2
-  have hfl : ‖f ζ - f η‖ ≤ L * ‖ζ - η‖ := by
-    simpa [dist_eq_norm] using hf.dist_le_mul ζ hζ η hp.1
-  have hexp : ‖ζ - η‖ ^ (1 - (m : ℝ)) * ‖ζ - η‖ = ‖ζ - η‖ ^ (-((m : ℝ) - 2)) := by
-    rw [← Real.rpow_add_one hpos.ne']; ring_nf
+  have hfl : ‖f ζ - f η‖ ≤ L * ‖ζ - η‖ ^ (ν : ℝ) := by
+    simpa [dist_eq_norm] using hf.dist_le hζ hp.1
+  have hexp : ‖ζ - η‖ ^ (1 - (m : ℝ)) * ‖ζ - η‖ ^ (ν : ℝ) =
+      ‖ζ - η‖ ^ (-((m : ℝ) - 1 - ν)) := by
+    rw [← Real.rpow_add hpos]; ring_nf
   calc ‖B (K x ζ) (f ζ - f η)‖ ≤ ‖B‖ * ‖K x ζ‖ * ‖f ζ - f η‖ := B.le_opNorm₂ _ _
-    _ ≤ ‖B‖ * (A * (2 ^ ((m : ℝ) - 1) * ‖ζ - η‖ ^ (1 - (m : ℝ)))) * (L * ‖ζ - η‖) := by
+    _ ≤ ‖B‖ * (A * (2 ^ ((m : ℝ) - 1) * ‖ζ - η‖ ^ (1 - (m : ℝ)))) *
+          (L * ‖ζ - η‖ ^ (ν : ℝ)) := by
         gcongr
         exact hK1.trans (mul_le_mul_of_nonneg_left hr hA)
-    _ = ‖B‖ * A * 2 ^ ((m : ℝ) - 1) * L * (‖ζ - η‖ ^ (1 - (m : ℝ)) * ‖ζ - η‖) := by ring
+    _ = ‖B‖ * A * 2 ^ ((m : ℝ) - 1) * L * (‖ζ - η‖ ^ (1 - (m : ℝ)) * ‖ζ - η‖ ^ (ν : ℝ)) := by
+        ring
     _ = _ := by rw [hexp]
+
+/-- The pointwise bound of the subtracted integrand at a boundary pair:
+`‖B(K(x, ζ))(f(ζ) − f(η))‖ ≤ ‖B‖ A 2^{m−1} L ‖ζ − η‖^{2−m}`. -/
+theorem norm_kernel_apply_sub_le (hm : 1 ≤ m) (hK : IsBoundaryKernel D K A)
+    (hf : LipschitzOnWith L f D.boundary) {x η : EuclideanSpace ℝ (Fin m)}
+    (hp : (x, η) ∈ boundaryPairs D)
+    {ζ : EuclideanSpace ℝ (Fin m)} (hζ : ζ ∈ D.boundary) :
+    ‖B (K x ζ) (f ζ - f η)‖ ≤
+      ‖B‖ * A * 2 ^ ((m : ℝ) - 1) * L * ‖ζ - η‖ ^ (-((m : ℝ) - 2)) := by
+  simpa only [sub_one_sub_coe_one] using
+    norm_kernel_apply_sub_le_of_holderOnWith hm hK (holderOnWith_one.2 hf) (B := B) hp hζ
+
+/-- The subtracted integrand is integrable at a boundary pair, for a `ν`-Hölder density,
+`0 < ν ≤ 1`. -/
+theorem integrable_kernel_apply_sub_of_holderOnWith (hm : 2 ≤ m) (hν : 0 < ν) (hν1 : ν ≤ 1)
+    (hK : IsBoundaryKernel D K A) (hf : HolderOnWith L ν f D.boundary)
+    {x η : EuclideanSpace ℝ (Fin m)} (hp : (x, η) ∈ boundaryPairs D) :
+    Integrable (fun ζ => B (K x ζ) (f ζ - f η)) D.surfaceMeasure := by
+  have hν' : (0 : ℝ) < ν := hν
+  have hν1' : (ν : ℝ) ≤ 1 := hν1
+  have hm2 : (2 : ℝ) ≤ m := by exact_mod_cast hm
+  obtain ⟨C, -, hC⟩ := D.exists_integral_rpow_neg_le (by omega) (α := (m : ℝ) - 1 - ν)
+    (by linarith) (by linarith)
+  refine Integrable.mono' ((hC η).1.const_mul (‖B‖ * A * 2 ^ ((m : ℝ) - 1) * L)) ?_ ?_
+  · exact B.aestronglyMeasurable_comp₂ (hK.aestronglyMeasurable x)
+      (SmoothDomain.aestronglyMeasurable_of_continuousOn
+        ((hf.continuousOn hν).sub continuousOn_const))
+  · filter_upwards [D.ae_mem_boundary] with ζ hζ
+    exact norm_kernel_apply_sub_le_of_holderOnWith (by omega) hK hf hp hζ
 
 /-- The subtracted integrand is integrable at a boundary pair. -/
 theorem integrable_kernel_apply_sub (hm : 2 ≤ m) (hK : IsBoundaryKernel D K A)
     (hf : LipschitzOnWith L f D.boundary) {x η : EuclideanSpace ℝ (Fin m)}
     (hp : (x, η) ∈ boundaryPairs D) :
-    Integrable (fun ζ => B (K x ζ) (f ζ - f η)) D.surfaceMeasure := by
-  obtain ⟨C, -, hC⟩ := D.exists_integral_rpow_neg_le (by omega) (α := (m : ℝ) - 2)
-    (by have : (2 : ℝ) ≤ m := by exact_mod_cast hm
-        linarith) (by linarith)
-  refine Integrable.mono' ((hC η).1.const_mul (‖B‖ * A * 2 ^ ((m : ℝ) - 1) * L)) ?_ ?_
-  · exact B.aestronglyMeasurable_comp₂ (hK.aestronglyMeasurable x)
-      (SmoothDomain.aestronglyMeasurable_of_continuousOn
-        ((hf.continuousOn).sub continuousOn_const))
+    Integrable (fun ζ => B (K x ζ) (f ζ - f η)) D.surfaceMeasure :=
+  integrable_kernel_apply_sub_of_holderOnWith hm one_pos le_rfl hK (holderOnWith_one.2 hf) hp
+
+/-- **The subtracted integral is bounded** at boundary pairs, for a `ν`-Hölder density:
+`‖G(x, η)‖ ≤ ‖B‖ A 2^{m−1} L C`, `C` a bound for `∫ ‖ζ − x‖^{ν+1−m} dσ(ζ)`. -/
+theorem norm_boundaryKernelDiff_le_of_holderOnWith (hm : 2 ≤ m) (hν : 0 < ν) (hν1 : ν ≤ 1)
+    (hK : IsBoundaryKernel D K A) (hf : HolderOnWith L ν f D.boundary) {C : ℝ}
+    (hC : ∀ x, ∫ ζ, ‖ζ - x‖ ^ (-((m : ℝ) - 1 - ν)) ∂D.surfaceMeasure ≤ C)
+    {x η : EuclideanSpace ℝ (Fin m)} (hp : (x, η) ∈ boundaryPairs D) :
+    ‖boundaryKernelDiff D B K f x η‖ ≤ ‖B‖ * A * 2 ^ ((m : ℝ) - 1) * L * C := by
+  have hA := hK.nonneg
+  have hν' : (0 : ℝ) < ν := hν
+  have hν1' : (ν : ℝ) ≤ 1 := hν1
+  have hm2 : (2 : ℝ) ≤ m := by exact_mod_cast hm
+  obtain ⟨C', -, hC'⟩ := D.exists_integral_rpow_neg_le (by omega) (α := (m : ℝ) - 1 - ν)
+    (by linarith) (by linarith)
+  refine (norm_integral_le_of_norm_le ((hC' η).1.const_mul (‖B‖ * A * 2 ^ ((m : ℝ) - 1) * L))
+    ?_).trans ?_
   · filter_upwards [D.ae_mem_boundary] with ζ hζ
-    exact norm_kernel_apply_sub_le (by omega) hK hf hp hζ
+    exact norm_kernel_apply_sub_le_of_holderOnWith (by omega) hK hf hp hζ
+  · rw [integral_const_mul]
+    gcongr
+    exact hC η
 
 /-- **The subtracted integral is bounded** at boundary pairs:
 `‖G(x, η)‖ ≤ ‖B‖ A 2^{m−1} L C`, `C` a bound for `∫ ‖ζ − x‖^{2−m} dσ(ζ)`. -/
@@ -269,18 +323,9 @@ theorem norm_boundaryKernelDiff_le (hm : 2 ≤ m) (hK : IsBoundaryKernel D K A)
     (hf : LipschitzOnWith L f D.boundary) {C : ℝ}
     (hC : ∀ x, ∫ ζ, ‖ζ - x‖ ^ (-((m : ℝ) - 2)) ∂D.surfaceMeasure ≤ C)
     {x η : EuclideanSpace ℝ (Fin m)} (hp : (x, η) ∈ boundaryPairs D) :
-    ‖boundaryKernelDiff D B K f x η‖ ≤ ‖B‖ * A * 2 ^ ((m : ℝ) - 1) * L * C := by
-  have hA := hK.nonneg
-  obtain ⟨C', -, hC'⟩ := D.exists_integral_rpow_neg_le (by omega) (α := (m : ℝ) - 2)
-    (by have : (2 : ℝ) ≤ m := by exact_mod_cast hm
-        linarith) (by linarith)
-  refine (norm_integral_le_of_norm_le ((hC' η).1.const_mul (‖B‖ * A * 2 ^ ((m : ℝ) - 1) * L))
-    ?_).trans ?_
-  · filter_upwards [D.ae_mem_boundary] with ζ hζ
-    exact norm_kernel_apply_sub_le (by omega) hK hf hp hζ
-  · rw [integral_const_mul]
-    gcongr
-    exact hC η
+    ‖boundaryKernelDiff D B K f x η‖ ≤ ‖B‖ * A * 2 ^ ((m : ℝ) - 1) * L * C :=
+  norm_boundaryKernelDiff_le_of_holderOnWith hm one_pos le_rfl hK (holderOnWith_one.2 hf)
+    (by simpa only [sub_one_sub_coe_one] using hC) hp
 
 /-- `t (1 + log (1/(4t))) → 0` as `t → 0`. -/
 theorem tendsto_mul_one_add_log_one_div :
@@ -296,28 +341,53 @@ theorem tendsto_mul_one_add_log_one_div :
     (continuous_id.sub Real.continuous_mul_log).sub (continuous_id.mul continuous_const)
   simpa using hc.tendsto 0
 
-/-- **Continuity of the subtracted integral at the diagonal**: for `ξ ∈ ∂Ω`,
-`G(x, η) → G(ξ, ξ)` as `(x, η) → (ξ, ξ)` through boundary pairs.  The integral is split at the
-ball `B(ξ, 4t)`, `t = ‖x − ξ‖ + ‖η − ξ‖`: inside both integrands are `O(‖ζ − ·‖^{2−m})`, giving
-`O(t)`; outside the kernel estimate gives `O(t ‖ζ − ξ‖^{1−m})`, giving `O(t (1 + log (1/t)))`. -/
-theorem tendsto_boundaryKernelDiff (hm : 2 ≤ m) (hK : IsBoundaryKernel D K A)
-    (hf : LipschitzOnWith L f D.boundary) {ξ : EuclideanSpace ℝ (Fin m)}
-    (hξ : ξ ∈ D.boundary) :
+/-- `t^ν (1 + log (1/(4t))) → 0` as `t → 0`, `t ≥ 0`, `ν > 0`. -/
+theorem tendsto_rpow_mul_one_add_log_one_div {ν : ℝ} (hν : 0 < ν) :
+    Tendsto (fun t : ℝ => t ^ ν * (1 + Real.log (1 / (4 * t)))) (𝓝[≥] 0) (𝓝 0) := by
+  have hI : Ici (0 : ℝ) = Ioi 0 ∪ {0} := by
+    ext t; simp [le_iff_lt_or_eq, eq_comm]
+  rw [hI, nhdsWithin_union, nhdsWithin_singleton, tendsto_sup]
+  refine ⟨?_, ?_⟩
+  · have h1 := tendsto_log_mul_rpow_nhdsGT_zero hν
+    have h2 : Tendsto (fun t : ℝ => t ^ ν) (𝓝[>] 0) (𝓝 0) := by
+      simpa [Real.zero_rpow hν.ne'] using
+        ((Real.continuous_rpow_const hν.le).tendsto 0).mono_left nhdsWithin_le_nhds
+    have h3 := (h2.mul_const (1 - Real.log 4)).sub h1
+    rw [zero_mul, sub_zero] at h3
+    refine h3.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with t ht
+    have ht' : t ≠ 0 := ne_of_gt ht
+    rw [one_div, Real.log_inv, Real.log_mul (by norm_num) ht']; ring
+  · rw [tendsto_pure_left]
+    intro s hs
+    simpa [Real.zero_rpow hν.ne'] using mem_of_mem_nhds hs
+
+/-- **Continuity of the subtracted integral at the diagonal**, for a `ν`-Hölder density,
+`0 < ν ≤ 1`: for `ξ ∈ ∂Ω`, `G(x, η) → G(ξ, ξ)` as `(x, η) → (ξ, ξ)` through boundary pairs.  The
+integral is split at the ball `B(ξ, 4t)`, `t = ‖x − ξ‖ + ‖η − ξ‖`: inside both integrands are
+`O(‖ζ − ·‖^{ν+1−m})`, giving `O(t^ν)`; outside the kernel estimate gives
+`O(t^ν ‖ζ − ξ‖^{1−m})` (through `t ‖ζ − ξ‖^{ν−1} ≤ t^ν`), giving `O(t^ν (1 + log (1/t)))`. -/
+theorem tendsto_boundaryKernelDiff_of_holderOnWith (hm : 2 ≤ m) (hν : 0 < ν) (hν1 : ν ≤ 1)
+    (hK : IsBoundaryKernel D K A) (hf : HolderOnWith L ν f D.boundary)
+    {ξ : EuclideanSpace ℝ (Fin m)} (hξ : ξ ∈ D.boundary) :
     Tendsto (fun p : EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin m) =>
       boundaryKernelDiff D B K f p.1 p.2) (𝓝[boundaryPairs D] (ξ, ξ))
       (𝓝 (boundaryKernelDiff D B K f ξ ξ)) := by
   have hA := hK.nonneg
   have hm0 : 0 < m := by omega
   have hm2 : (2 : ℝ) ≤ m := by exact_mod_cast hm
-  obtain ⟨C₁, hC₁0, hC₁⟩ := D.exists_setIntegral_ball_rpow_neg_le hm0 (α := (m : ℝ) - 2)
+  have hν' : (0 : ℝ) < ν := hν
+  have hν1' : (ν : ℝ) ≤ 1 := hν1
+  obtain ⟨C₁, hC₁0, hC₁⟩ := D.exists_setIntegral_ball_rpow_neg_le hm0 (α := (m : ℝ) - 1 - ν)
     (by linarith) (by linarith)
   obtain ⟨C₂, hC₂0, hC₂⟩ := D.exists_setIntegral_compl_ball_rpow_one_sub_le hm0
   set c₁ := ‖B‖ * A * 2 ^ ((m : ℝ) - 1) * L
   set c₂ := ‖B‖ * A * L * (1 + 2 ^ ((m : ℝ) - 1))
   have hc₁ : 0 ≤ c₁ := by positivity
   have hc₂ : 0 ≤ c₂ := by positivity
-  set φ : ℝ → ℝ := fun t => c₁ * C₁ * (9 * t) + c₂ * C₂ * (t * (1 + Real.log (1 / (4 * t))))
-  have hexp1 : (m : ℝ) - 1 - ((m : ℝ) - 2) = 1 := by ring
+  set φ : ℝ → ℝ := fun t => c₁ * C₁ * ((5 * t) ^ (ν : ℝ) + (4 * t) ^ (ν : ℝ)) +
+    c₂ * C₂ * (t ^ (ν : ℝ) * (1 + Real.log (1 / (4 * t))))
+  have hexp1 : (m : ℝ) - 1 - ((m : ℝ) - 1 - ν) = ν := by ring
   -- the main estimate
   have hmain : ∀ x η, (x, η) ∈ boundaryPairs D → 0 < ‖x - ξ‖ + ‖η - ξ‖ →
       ‖x - ξ‖ + ‖η - ξ‖ ≤ 1 / 4 →
@@ -332,9 +402,10 @@ theorem tendsto_boundaryKernelDiff (hm : 2 ≤ m) (hK : IsBoundaryKernel D K A)
     have hR1 : R ≤ 1 := by linarith
     set F₁ := fun ζ => B (K x ζ) (f ζ - f η)
     set F₀ := fun ζ => B (K ξ ζ) (f ζ - f ξ)
-    have hF₁ : Integrable F₁ D.surfaceMeasure := integrable_kernel_apply_sub hm hK hf hp
+    have hF₁ : Integrable F₁ D.surfaceMeasure :=
+      integrable_kernel_apply_sub_of_holderOnWith hm hν hν1 hK hf hp
     have hF₀ : Integrable F₀ D.surfaceMeasure :=
-      integrable_kernel_apply_sub hm hK hf (mk_self_mem_boundaryPairs hξ)
+      integrable_kernel_apply_sub_of_holderOnWith hm hν hν1 hK hf (mk_self_mem_boundaryPairs hξ)
     have hsplit : boundaryKernelDiff D B K f x η - boundaryKernelDiff D B K f ξ ξ =
         (∫ ζ in ball ξ R, (F₁ ζ - F₀ ζ) ∂D.surfaceMeasure) +
           ∫ ζ in (ball ξ R)ᶜ, (F₁ ζ - F₀ ζ) ∂D.surfaceMeasure := by
@@ -343,8 +414,8 @@ theorem tendsto_boundaryKernelDiff (hm : 2 ≤ m) (hK : IsBoundaryKernel D K A)
       rfl
     rw [hsplit]
     -- inside the ball
-    set g₁ := fun ζ : EuclideanSpace ℝ (Fin m) => c₁ * ‖ζ - η‖ ^ (-((m : ℝ) - 2))
-    set g₂ := fun ζ : EuclideanSpace ℝ (Fin m) => c₁ * ‖ζ - ξ‖ ^ (-((m : ℝ) - 2))
+    set g₁ := fun ζ : EuclideanSpace ℝ (Fin m) => c₁ * ‖ζ - η‖ ^ (-((m : ℝ) - 1 - ν))
+    set g₂ := fun ζ : EuclideanSpace ℝ (Fin m) => c₁ * ‖ζ - ξ‖ ^ (-((m : ℝ) - 1 - ν))
     have hsub : ball ξ R ⊆ ball η (5 * t) := by
       intro ζ hζ
       rw [mem_ball, dist_eq_norm] at hζ ⊢
@@ -355,33 +426,35 @@ theorem tendsto_boundaryKernelDiff (hm : 2 ≤ m) (hK : IsBoundaryKernel D K A)
       ((hC₁ η (5 * t) (by positivity)).1.mono_set hsub).const_mul c₁
     have hg₂ : IntegrableOn g₂ (ball ξ R) D.surfaceMeasure :=
       (hC₁ ξ R hR).1.const_mul c₁
-    have hin : ‖∫ ζ in ball ξ R, (F₁ ζ - F₀ ζ) ∂D.surfaceMeasure‖ ≤ c₁ * C₁ * (9 * t) := by
+    have hin : ‖∫ ζ in ball ξ R, (F₁ ζ - F₀ ζ) ∂D.surfaceMeasure‖ ≤
+        c₁ * C₁ * ((5 * t) ^ (ν : ℝ) + (4 * t) ^ (ν : ℝ)) := by
       refine (norm_integral_le_of_norm_le (hg₁.add hg₂) ?_).trans ?_
       · refine (ae_restrict_of_ae D.ae_mem_boundary).mono fun ζ hζ => ?_
         exact (norm_sub_le _ _).trans (add_le_add
-          (norm_kernel_apply_sub_le (by omega) hK hf hp hζ)
-          (norm_kernel_apply_sub_le (by omega) hK hf (mk_self_mem_boundaryPairs hξ) hζ))
+          (norm_kernel_apply_sub_le_of_holderOnWith (by omega) hK hf hp hζ)
+          (norm_kernel_apply_sub_le_of_holderOnWith (by omega) hK hf
+            (mk_self_mem_boundaryPairs hξ) hζ))
       · simp only [Pi.add_apply]
         rw [integral_add hg₁ hg₂, integral_const_mul, integral_const_mul]
-        have h1 : ∫ ζ in ball ξ R, ‖ζ - η‖ ^ (-((m : ℝ) - 2)) ∂D.surfaceMeasure ≤
-            C₁ * (5 * t) := by
+        have h1 : ∫ ζ in ball ξ R, ‖ζ - η‖ ^ (-((m : ℝ) - 1 - ν)) ∂D.surfaceMeasure ≤
+            C₁ * (5 * t) ^ (ν : ℝ) := by
           refine (setIntegral_mono_set (hC₁ η (5 * t) (by positivity)).1
             (Eventually.of_forall fun ζ => by positivity) (Eventually.of_forall hsub)).trans ?_
           have := (hC₁ η (5 * t) (by positivity)).2
-          rwa [hexp1, Real.rpow_one] at this
-        have h2 : ∫ ζ in ball ξ R, ‖ζ - ξ‖ ^ (-((m : ℝ) - 2)) ∂D.surfaceMeasure ≤
-            C₁ * (4 * t) := by
+          rwa [hexp1] at this
+        have h2 : ∫ ζ in ball ξ R, ‖ζ - ξ‖ ^ (-((m : ℝ) - 1 - ν)) ∂D.surfaceMeasure ≤
+            C₁ * (4 * t) ^ (ν : ℝ) := by
           have := (hC₁ ξ R hR).2
-          rwa [hexp1, Real.rpow_one] at this
-        calc c₁ * ∫ ζ in ball ξ R, ‖ζ - η‖ ^ (-((m : ℝ) - 2)) ∂D.surfaceMeasure +
-              c₁ * ∫ ζ in ball ξ R, ‖ζ - ξ‖ ^ (-((m : ℝ) - 2)) ∂D.surfaceMeasure
-            ≤ c₁ * (C₁ * (5 * t)) + c₁ * (C₁ * (4 * t)) := by gcongr
-          _ = c₁ * C₁ * (9 * t) := by ring
+          rwa [hexp1] at this
+        calc c₁ * ∫ ζ in ball ξ R, ‖ζ - η‖ ^ (-((m : ℝ) - 1 - ν)) ∂D.surfaceMeasure +
+              c₁ * ∫ ζ in ball ξ R, ‖ζ - ξ‖ ^ (-((m : ℝ) - 1 - ν)) ∂D.surfaceMeasure
+            ≤ c₁ * (C₁ * (5 * t) ^ (ν : ℝ)) + c₁ * (C₁ * (4 * t) ^ (ν : ℝ)) := by gcongr
+          _ = c₁ * C₁ * ((5 * t) ^ (ν : ℝ) + (4 * t) ^ (ν : ℝ)) := by ring
     -- outside the ball
     have hout : ‖∫ ζ in (ball ξ R)ᶜ, (F₁ ζ - F₀ ζ) ∂D.surfaceMeasure‖ ≤
-        c₂ * C₂ * (t * (1 + Real.log (1 / (4 * t)))) := by
+        c₂ * C₂ * (t ^ (ν : ℝ) * (1 + Real.log (1 / (4 * t)))) := by
       have hI := hC₂ ξ R hR hR1
-      refine (norm_integral_le_of_norm_le (hI.1.const_mul (c₂ * t)) ?_).trans ?_
+      refine (norm_integral_le_of_norm_le (hI.1.const_mul (c₂ * t ^ (ν : ℝ))) ?_).trans ?_
       · refine ((ae_restrict_mem measurableSet_ball.compl).and
           (ae_restrict_of_ae D.ae_mem_boundary)).mono fun ζ ⟨hζR, hζ⟩ => ?_
         have hζR' : R ≤ ‖ζ - ξ‖ := by simpa [mem_ball, dist_eq_norm] using hζR
@@ -390,10 +463,10 @@ theorem tendsto_boundaryKernelDiff (hm : 2 ≤ m) (hK : IsBoundaryKernel D K A)
             B (K x ζ - K ξ ζ) (f ζ - f ξ) + B (K x ζ) (f ξ - f η) := by
           simp only [F₁, F₀, map_sub, sub_apply]; abel
         rw [hdecomp]
-        have hfl1 : ‖f ζ - f ξ‖ ≤ L * ‖ζ - ξ‖ := by
-          simpa [dist_eq_norm] using hf.dist_le_mul ζ hζ ξ hξ
-        have hfl2 : ‖f ξ - f η‖ ≤ L * t := by
-          have := hf.dist_le_mul ξ hξ η hp.1
+        have hfl1 : ‖f ζ - f ξ‖ ≤ L * ‖ζ - ξ‖ ^ (ν : ℝ) := by
+          simpa [dist_eq_norm] using hf.dist_le hζ hξ
+        have hfl2 : ‖f ξ - f η‖ ≤ L * t ^ (ν : ℝ) := by
+          have := hf.dist_le hξ hp.1
           rw [dist_eq_norm, dist_eq_norm, norm_sub_rev ξ η] at this
           exact this.trans (by gcongr)
         have hK2 := hK.norm_sub_le x ξ ζ (by linarith)
@@ -405,42 +478,65 @@ theorem tendsto_boundaryKernelDiff (hm : 2 ≤ m) (hK : IsBoundaryKernel D K A)
           rintro rfl; simp only [sub_self, norm_zero, mul_zero] at hζx2; linarith
         have hK1 := hK.norm_le x ζ hζx
         have hr := rpow_one_sub_le_of_le_two_mul (m := m) (by omega) hpos hζx2
-        have hexp : ‖ζ - ξ‖ ^ (-(m : ℝ)) * ‖ζ - ξ‖ = ‖ζ - ξ‖ ^ (1 - (m : ℝ)) := by
-          rw [← Real.rpow_add_one hpos.ne']; ring_nf
+        have hexp : ‖ζ - ξ‖ ^ (-(m : ℝ)) * ‖ζ - ξ‖ ^ (ν : ℝ) =
+            ‖ζ - ξ‖ ^ ((ν : ℝ) - 1) * ‖ζ - ξ‖ ^ (1 - (m : ℝ)) := by
+          rw [← Real.rpow_add hpos, ← Real.rpow_add hpos]; ring_nf
+        have htν : t * ‖ζ - ξ‖ ^ ((ν : ℝ) - 1) ≤ t ^ (ν : ℝ) := by
+          have h1 : ‖ζ - ξ‖ ^ ((ν : ℝ) - 1) ≤ t ^ ((ν : ℝ) - 1) :=
+            Real.rpow_le_rpow_of_nonpos ht (by linarith) (by linarith)
+          have h2 : t * t ^ ((ν : ℝ) - 1) = t ^ (ν : ℝ) := by
+            rw [← Real.rpow_one_add' ht.le (by linarith)]; ring_nf
+          calc t * ‖ζ - ξ‖ ^ ((ν : ℝ) - 1) ≤ t * t ^ ((ν : ℝ) - 1) := by gcongr
+            _ = _ := h2
         calc ‖B (K x ζ - K ξ ζ) (f ζ - f ξ) + B (K x ζ) (f ξ - f η)‖
             ≤ ‖B‖ * ‖K x ζ - K ξ ζ‖ * ‖f ζ - f ξ‖ + ‖B‖ * ‖K x ζ‖ * ‖f ξ - f η‖ :=
               (norm_add_le _ _).trans (add_le_add (B.le_opNorm₂ _ _) (B.le_opNorm₂ _ _))
-          _ ≤ ‖B‖ * (A * t * ‖ζ - ξ‖ ^ (-(m : ℝ))) * (L * ‖ζ - ξ‖) +
-                ‖B‖ * (A * (2 ^ ((m : ℝ) - 1) * ‖ζ - ξ‖ ^ (1 - (m : ℝ)))) * (L * t) := by
+          _ ≤ ‖B‖ * (A * t * ‖ζ - ξ‖ ^ (-(m : ℝ))) * (L * ‖ζ - ξ‖ ^ (ν : ℝ)) +
+                ‖B‖ * (A * (2 ^ ((m : ℝ) - 1) * ‖ζ - ξ‖ ^ (1 - (m : ℝ)))) *
+                  (L * t ^ (ν : ℝ)) := by
               gcongr
               · exact hK2.trans (by gcongr)
               · exact hK1.trans (mul_le_mul_of_nonneg_left hr hA)
-          _ = ‖B‖ * A * L * t * (‖ζ - ξ‖ ^ (-(m : ℝ)) * ‖ζ - ξ‖) +
-                ‖B‖ * A * L * t * 2 ^ ((m : ℝ) - 1) * ‖ζ - ξ‖ ^ (1 - (m : ℝ)) := by ring
-          _ = c₂ * t * ‖ζ - ξ‖ ^ (1 - (m : ℝ)) := by rw [hexp]; ring
+          _ = ‖B‖ * A * L * (t * (‖ζ - ξ‖ ^ (-(m : ℝ)) * ‖ζ - ξ‖ ^ (ν : ℝ))) +
+                ‖B‖ * A * L * t ^ (ν : ℝ) * 2 ^ ((m : ℝ) - 1) * ‖ζ - ξ‖ ^ (1 - (m : ℝ)) := by
+              ring
+          _ = ‖B‖ * A * L * (t * ‖ζ - ξ‖ ^ ((ν : ℝ) - 1)) * ‖ζ - ξ‖ ^ (1 - (m : ℝ)) +
+                ‖B‖ * A * L * t ^ (ν : ℝ) * 2 ^ ((m : ℝ) - 1) * ‖ζ - ξ‖ ^ (1 - (m : ℝ)) := by
+              rw [hexp]; ring
+          _ ≤ ‖B‖ * A * L * t ^ (ν : ℝ) * ‖ζ - ξ‖ ^ (1 - (m : ℝ)) +
+                ‖B‖ * A * L * t ^ (ν : ℝ) * 2 ^ ((m : ℝ) - 1) * ‖ζ - ξ‖ ^ (1 - (m : ℝ)) := by
+              gcongr
+          _ = c₂ * t ^ (ν : ℝ) * ‖ζ - ξ‖ ^ (1 - (m : ℝ)) := by ring
       · rw [integral_const_mul]
-        calc c₂ * t * ∫ ζ in (ball ξ R)ᶜ, ‖ζ - ξ‖ ^ (1 - (m : ℝ)) ∂D.surfaceMeasure
-            ≤ c₂ * t * (C₂ * (1 + Real.log (1 / R))) := by gcongr; exact hI.2
-          _ = c₂ * C₂ * (t * (1 + Real.log (1 / (4 * t)))) := by ring
+        calc c₂ * t ^ (ν : ℝ) * ∫ ζ in (ball ξ R)ᶜ, ‖ζ - ξ‖ ^ (1 - (m : ℝ)) ∂D.surfaceMeasure
+            ≤ c₂ * t ^ (ν : ℝ) * (C₂ * (1 + Real.log (1 / R))) := by gcongr; exact hI.2
+          _ = c₂ * C₂ * (t ^ (ν : ℝ) * (1 + Real.log (1 / (4 * t)))) := by ring
     calc _ ≤ ‖∫ ζ in ball ξ R, (F₁ ζ - F₀ ζ) ∂D.surfaceMeasure‖ +
           ‖∫ ζ in (ball ξ R)ᶜ, (F₁ ζ - F₀ ζ) ∂D.surfaceMeasure‖ := norm_add_le _ _
       _ ≤ _ := add_le_add hin hout
   -- the squeeze
-  have hφ0 : φ 0 = 0 := by simp [φ]
-  have hφc : Tendsto φ (𝓝 0) (𝓝 0) := by
-    have := ((tendsto_const_nhds (x := c₁ * C₁ * 9)).mul tendsto_id).add
-      ((tendsto_const_nhds (x := c₂ * C₂)).mul tendsto_mul_one_add_log_one_div)
-    simp only [mul_zero, add_zero] at this
-    refine this.congr fun t => ?_
-    simp only [φ, id]; ring
+  have hz : (0 : ℝ) ^ (ν : ℝ) = 0 := Real.zero_rpow hν'.ne'
+  have hφ0 : φ 0 = 0 := by simp [φ, hz]
+  have hφc : Tendsto φ (𝓝[≥] 0) (𝓝 0) := by
+    have hp1 : Tendsto (fun t : ℝ => (5 * t) ^ (ν : ℝ) + (4 * t) ^ (ν : ℝ)) (𝓝 0) (𝓝 0) := by
+      have hc : Continuous fun t : ℝ => (5 * t) ^ (ν : ℝ) + (4 * t) ^ (ν : ℝ) :=
+        ((Real.continuous_rpow_const hν'.le).comp (continuous_const.mul continuous_id)).add
+          ((Real.continuous_rpow_const hν'.le).comp (continuous_const.mul continuous_id))
+      simpa [hz] using hc.tendsto 0
+    have := ((tendsto_const_nhds (x := c₁ * C₁)).mul (hp1.mono_left nhdsWithin_le_nhds)).add
+      ((tendsto_const_nhds (x := c₂ * C₂)).mul (tendsto_rpow_mul_one_add_log_one_div hν'))
+    simpa only [mul_zero, add_zero] using this
   set τ := fun p : EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin m) =>
     ‖p.1 - ξ‖ + ‖p.2 - ξ‖
   have hτ : Continuous τ := by fun_prop
   have hτ0 : τ (ξ, ξ) = 0 := by simp [τ]
   have hτlim : Tendsto τ (𝓝 (ξ, ξ)) (𝓝 0) := hτ0 ▸ hτ.tendsto _
+  have hτlim' : Tendsto τ (𝓝 (ξ, ξ)) (𝓝[≥] 0) :=
+    tendsto_nhdsWithin_iff.2 ⟨hτlim, Eventually.of_forall fun p =>
+      add_nonneg (norm_nonneg _) (norm_nonneg _)⟩
   rw [tendsto_iff_norm_sub_tendsto_zero]
   refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _) ?_
-    (tendsto_nhdsWithin_of_tendsto_nhds (hφc.comp hτlim))
+    (tendsto_nhdsWithin_of_tendsto_nhds (hφc.comp hτlim'))
   filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds
     (hτlim.eventually (gt_mem_nhds (show (0 : ℝ) < 1 / 4 by norm_num)))] with p hp hpτ
   rcases (add_nonneg (norm_nonneg (p.1 - ξ)) (norm_nonneg (p.2 - ξ))).eq_or_lt with h0 | h0
@@ -449,6 +545,17 @@ theorem tendsto_boundaryKernelDiff (hm : 2 ≤ m) (hK : IsBoundaryKernel D K A)
     have h2 : p.2 = ξ := sub_eq_zero.1 (norm_eq_zero.1 h12.2)
     simp only [Function.comp_apply, τ, h1, h2, sub_self, norm_zero, add_zero, hφ0, le_refl]
   · exact hmain p.1 p.2 hp h0 hpτ.le
+
+/-- **Continuity of the subtracted integral at the diagonal**: for `ξ ∈ ∂Ω`,
+`G(x, η) → G(ξ, ξ)` as `(x, η) → (ξ, ξ)` through boundary pairs (the Lipschitz case `ν = 1` of
+`tendsto_boundaryKernelDiff_of_holderOnWith`). -/
+theorem tendsto_boundaryKernelDiff (hm : 2 ≤ m) (hK : IsBoundaryKernel D K A)
+    (hf : LipschitzOnWith L f D.boundary) {ξ : EuclideanSpace ℝ (Fin m)}
+    (hξ : ξ ∈ D.boundary) :
+    Tendsto (fun p : EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin m) =>
+      boundaryKernelDiff D B K f p.1 p.2) (𝓝[boundaryPairs D] (ξ, ξ))
+      (𝓝 (boundaryKernelDiff D B K f ξ ξ)) :=
+  tendsto_boundaryKernelDiff_of_holderOnWith hm one_pos le_rfl hK (holderOnWith_one.2 hf) hξ
 
 /-- The set `{ζ : ε < ‖ζ − ξ‖}` is measurable. -/
 theorem measurableSet_lt_norm_sub (ξ : EuclideanSpace ℝ (Fin m)) (ε : ℝ) :
@@ -475,6 +582,17 @@ theorem tendsto_setIntegral_lt_norm_sub (hm : 2 ≤ m) {g : EuclideanSpace ℝ (
     with ε hε
   exact (indicator_of_mem (s := {ζ | ε < ‖ζ - ξ‖}) hε g).symm
 
+/-- **The truncated subtracted integrals converge**, for a `ν`-Hölder density, `0 < ν ≤ 1`: for
+`ξ ∈ ∂Ω`, `∫_{‖ζ − ξ‖ > ε} B(K(ξ, ζ))(f(ζ) − f(ξ)) dσ → G(ξ, ξ)` as `ε → 0+`. -/
+theorem tendsto_setIntegral_kernel_apply_sub_of_holderOnWith (hm : 2 ≤ m) (hν : 0 < ν)
+    (hν1 : ν ≤ 1) (hK : IsBoundaryKernel D K A) (hf : HolderOnWith L ν f D.boundary)
+    {ξ : EuclideanSpace ℝ (Fin m)} (hξ : ξ ∈ D.boundary) :
+    Tendsto (fun ε => ∫ ζ in {ζ | ε < ‖ζ - ξ‖}, B (K ξ ζ) (f ζ - f ξ) ∂D.surfaceMeasure)
+      (𝓝[>] 0) (𝓝 (boundaryKernelDiff D B K f ξ ξ)) :=
+  tendsto_setIntegral_lt_norm_sub hm
+    (integrable_kernel_apply_sub_of_holderOnWith hm hν hν1 hK hf (B := B)
+      (mk_self_mem_boundaryPairs hξ)) ξ
+
 /-- **The truncated subtracted integrals converge**: for `ξ ∈ ∂Ω`,
 `∫_{‖ζ − ξ‖ > ε} B(K(ξ, ζ))(f(ζ) − f(ξ)) dσ → G(ξ, ξ)` as `ε → 0+`. -/
 theorem tendsto_setIntegral_kernel_apply_sub (hm : 2 ≤ m) (hK : IsBoundaryKernel D K A)
@@ -482,8 +600,8 @@ theorem tendsto_setIntegral_kernel_apply_sub (hm : 2 ≤ m) (hK : IsBoundaryKern
     (hξ : ξ ∈ D.boundary) :
     Tendsto (fun ε => ∫ ζ in {ζ | ε < ‖ζ - ξ‖}, B (K ξ ζ) (f ζ - f ξ) ∂D.surfaceMeasure)
       (𝓝[>] 0) (𝓝 (boundaryKernelDiff D B K f ξ ξ)) :=
-  tendsto_setIntegral_lt_norm_sub hm
-    (integrable_kernel_apply_sub hm hK hf (B := B) (mk_self_mem_boundaryPairs hξ)) ξ
+  tendsto_setIntegral_kernel_apply_sub_of_holderOnWith hm one_pos le_rfl hK
+    (holderOnWith_one.2 hf) hξ
 
 omit [NormedSpace ℝ W] in
 /-- A kernel of Calderón type is integrable on `{‖ζ − ξ‖ > ε}`, `ε > 0`. -/
@@ -499,16 +617,16 @@ theorem integrableOn_lt_norm_sub (hm : 1 ≤ m) (hK : IsBoundaryKernel D K A)
   have hm' : (1 : ℝ) ≤ m := by exact_mod_cast hm
   exact Real.rpow_le_rpow_of_nonpos hε hζ'.le (by linarith)
 
-/-- **Splitting off the constant**: `∫_{‖ζ − ξ‖ > ε} B(K)(f) = ∫_{‖ζ − ξ‖ > ε} B(K)(f − f(ξ)) +
-B(∫_{‖ζ − ξ‖ > ε} K)(f(ξ))`. -/
-theorem setIntegral_kernel_apply_eq [CompleteSpace W] [CompleteSpace Y] (hm : 2 ≤ m)
-    (hK : IsBoundaryKernel D K A)
-    (hf : LipschitzOnWith L f D.boundary) {ξ : EuclideanSpace ℝ (Fin m)}
+/-- **Splitting off the constant**, for a `ν`-Hölder density, `0 < ν ≤ 1`:
+`∫_{‖ζ − ξ‖ > ε} B(K)(f) = ∫_{‖ζ − ξ‖ > ε} B(K)(f − f(ξ)) + B(∫_{‖ζ − ξ‖ > ε} K)(f(ξ))`. -/
+theorem setIntegral_kernel_apply_eq_of_holderOnWith [CompleteSpace W] [CompleteSpace Y]
+    (hm : 2 ≤ m) (hν : 0 < ν) (hν1 : ν ≤ 1) (hK : IsBoundaryKernel D K A)
+    (hf : HolderOnWith L ν f D.boundary) {ξ : EuclideanSpace ℝ (Fin m)}
     (hξ : ξ ∈ D.boundary) {ε : ℝ} (hε : 0 < ε) :
     ∫ ζ in {ζ | ε < ‖ζ - ξ‖}, B (K ξ ζ) (f ζ) ∂D.surfaceMeasure =
       (∫ ζ in {ζ | ε < ‖ζ - ξ‖}, B (K ξ ζ) (f ζ - f ξ) ∂D.surfaceMeasure) +
         B (∫ ζ in {ζ | ε < ‖ζ - ξ‖}, K ξ ζ ∂D.surfaceMeasure) (f ξ) := by
-  have h1 := (integrable_kernel_apply_sub hm hK hf (B := B)
+  have h1 := (integrable_kernel_apply_sub_of_holderOnWith hm hν hν1 hK hf (B := B)
     (mk_self_mem_boundaryPairs hξ)).integrableOn (s := {ζ | ε < ‖ζ - ξ‖})
   have h2 : IntegrableOn (fun ζ => B (K ξ ζ) (f ξ)) {ζ | ε < ‖ζ - ξ‖} D.surfaceMeasure :=
     (B.flip (f ξ)).integrable_comp (integrableOn_lt_norm_sub (by omega) hK ξ hε)
@@ -518,6 +636,17 @@ theorem setIntegral_kernel_apply_eq [CompleteSpace W] [CompleteSpace Y] (hm : 2 
   rw [h3, ← integral_add h1 h2]
   refine setIntegral_congr_fun (measurableSet_lt_norm_sub ξ ε) fun ζ _ => ?_
   simp [map_sub]
+
+/-- **Splitting off the constant**: `∫_{‖ζ − ξ‖ > ε} B(K)(f) = ∫_{‖ζ − ξ‖ > ε} B(K)(f − f(ξ)) +
+B(∫_{‖ζ − ξ‖ > ε} K)(f(ξ))`. -/
+theorem setIntegral_kernel_apply_eq [CompleteSpace W] [CompleteSpace Y] (hm : 2 ≤ m)
+    (hK : IsBoundaryKernel D K A)
+    (hf : LipschitzOnWith L f D.boundary) {ξ : EuclideanSpace ℝ (Fin m)}
+    (hξ : ξ ∈ D.boundary) {ε : ℝ} (hε : 0 < ε) :
+    ∫ ζ in {ζ | ε < ‖ζ - ξ‖}, B (K ξ ζ) (f ζ) ∂D.surfaceMeasure =
+      (∫ ζ in {ζ | ε < ‖ζ - ξ‖}, B (K ξ ζ) (f ζ - f ξ) ∂D.surfaceMeasure) +
+        B (∫ ζ in {ζ | ε < ‖ζ - ξ‖}, K ξ ζ ∂D.surfaceMeasure) (f ξ) :=
+  setIntegral_kernel_apply_eq_of_holderOnWith hm one_pos le_rfl hK (holderOnWith_one.2 hf) hξ hε
 
 end BoundaryKernel
 
@@ -1556,9 +1685,9 @@ end PrincipalValueOneClifford
 section Plemelj
 
 /-- **The Hilbert transform on `∂Ω`**, by its absolutely convergent form:
-`H[u](ξ) = u(ξ) + 2 ∫_{∂Ω} E(ζ − ξ) ν(ζ) (u(ζ) − u(ξ)) dσ(ζ)`; for `u` Lipschitz on `∂Ω` it is the
+`H[u](ξ) = u(ξ) + 2 ∫_{∂Ω} E(ζ − ξ) ν(ζ) (u(ζ) − u(ξ)) dσ(ζ)`; for `u` Hölder on `∂Ω` it is the
 principal value `2 lim_{ε→0+} ∫_{‖ζ − ξ‖ > ε} E(ζ − ξ) ν(ζ) u(ζ) dσ(ζ)`
-(`tendsto_two_smul_hypersurfaceCauchyTrunc`). -/
+(`tendsto_two_smul_hypersurfaceCauchyTrunc_of_holderOnWith`). -/
 def hypersurfaceHilbert {m : ℕ} (D : SmoothDomain m)
     (u : EuclideanSpace ℝ (Fin m) → EuclideanCliffordAlgebra m) (ξ : EuclideanSpace ℝ (Fin m)) :
     EuclideanCliffordAlgebra m :=
@@ -1620,7 +1749,7 @@ theorem tendsto_nearest_boundaryPairs {P : EuclideanSpace ℝ (Fin (n + 1)) →
         rw [← sub_add_sub_cancel (P x) x ξ]; exact norm_add_le _ _
     _ ≤ 2 * ‖x - ξ‖ := by rw [norm_sub_rev]; linarith
 
-variable {u : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanCliffordAlgebra (n + 1)} {L : ℝ≥0}
+variable {u : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanCliffordAlgebra (n + 1)} {L ν : ℝ≥0}
 
 /-- The kernel `E(ζ − x) ν(ζ)` is `σ`-integrable for `x` off the boundary. -/
 theorem integrable_hypersurfaceCauchyKernel {x : EuclideanSpace ℝ (Fin (n + 1))}
@@ -1634,8 +1763,10 @@ theorem integrable_hypersurfaceCauchyKernel {x : EuclideanSpace ℝ (Fin (n + 1)
     (g := hypersurfaceCauchyKernel D (euclideanSpaceEquiv (n + 1) x)) h
 
 /-- **The Cauchy integral off the boundary, with the constant split off**: for `x ∉ ∂Ω` and
-`(x, η)` a boundary pair, `C[u](x) = G(x, η) + C[1](x) u(η)` in coordinates. -/
-theorem coord_hypersurfaceCauchy_eq_add (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+`(x, η)` a boundary pair, `C[u](x) = G(x, η) + C[1](x) u(η)` in coordinates.
+For `u` `ν`-Hölder on `∂Ω` in coordinates, `0 < ν ≤ 1`. -/
+theorem coord_hypersurfaceCauchy_eq_add_of_holderOnWith (hn : 2 ≤ n + 1) (hν : 0 < ν) (hν1 : ν ≤ 1)
+    (hu : HolderOnWith L ν
       (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary)
     {x η : EuclideanSpace ℝ (Fin (n + 1))} (hx : x ∉ D.boundary) (hp : (x, η) ∈ boundaryPairs D) :
     cliffordCoordinates (hypersurfaceCauchy D u) (euclideanSpaceEquiv (n + 1) x) =
@@ -1649,7 +1780,8 @@ theorem coord_hypersurfaceCauchy_eq_add (hn : 2 ≤ n + 1) (hu : LipschitzOnWith
       (hypersurfaceCauchyKernel D (euclideanSpaceEquiv (n + 1) x) ζ)
       (euclideanCliffordCoordinateEquiv (n + 1) (u ζ) -
         euclideanCliffordCoordinateEquiv (n + 1) (u η))) D.surfaceMeasure :=
-    integrable_kernel_apply_sub hn (isBoundaryKernel_hypersurfaceCauchyKernel D)
+    integrable_kernel_apply_sub_of_holderOnWith hn hν hν1
+      (isBoundaryKernel_hypersurfaceCauchyKernel D)
       hu (B := cliffordMulCoord (n + 1)) hp
   have h2 : Integrable (fun ζ => cliffordMulCoord (n + 1)
       (hypersurfaceCauchyKernel D (euclideanSpaceEquiv (n + 1) x) ζ)
@@ -1672,6 +1804,20 @@ theorem coord_hypersurfaceCauchy_eq_add (hn : 2 ≤ n + 1) (hu : LipschitzOnWith
   dsimp only
   rw [← map_add, sub_add_cancel]
 
+/-- **The Cauchy integral off the boundary, with the constant split off**: for `x ∉ ∂Ω` and
+`(x, η)` a boundary pair, `C[u](x) = G(x, η) + C[1](x) u(η)` in coordinates.
+The case `ν = 1` of `coord_hypersurfaceCauchy_eq_add_of_holderOnWith`. -/
+theorem coord_hypersurfaceCauchy_eq_add (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+      (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary)
+    {x η : EuclideanSpace ℝ (Fin (n + 1))} (hx : x ∉ D.boundary) (hp : (x, η) ∈ boundaryPairs D) :
+    cliffordCoordinates (hypersurfaceCauchy D u) (euclideanSpaceEquiv (n + 1) x) =
+      boundaryKernelDiff D (cliffordMulCoord (n + 1))
+        (fun x ζ => hypersurfaceCauchyKernel D (euclideanSpaceEquiv (n + 1) x) ζ)
+        (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) x η +
+      cliffordMulCoord (n + 1) (cliffordCoordinates (hypersurfaceCauchy D fun _ => 1)
+        (euclideanSpaceEquiv (n + 1) x)) (euclideanCliffordCoordinateEquiv (n + 1) (u η)) :=
+  coord_hypersurfaceCauchy_eq_add_of_holderOnWith D hn one_pos le_rfl (holderOnWith_one.2 hu) hx hp
+
 /-- `C[1] = 1` on `Ω⁺` in coordinates. -/
 theorem coord_hypersurfaceCauchy_one_of_mem_inner {x : EuclideanSpace ℝ (Fin (n + 1))}
     (hx : x ∈ D.inner) :
@@ -1687,9 +1833,12 @@ theorem coord_hypersurfaceCauchy_one_of_mem_outer {x : EuclideanSpace ℝ (Fin (
   rw [cliffordCoordinates_apply, hypersurfaceCauchy_one_of_mem_domainOuter D
     (by simpa [domainOuter] using hx), map_zero]
 
-/-- **The principal value of the Hilbert transform exists**: for `u` Lipschitz on `∂Ω` (in
+/-- **The principal value of the Hilbert transform exists**: for `u` `ν`-Hölder on `∂Ω` (`0 < ν ≤
+1`) (in
 coordinates) and `ξ ∈ ∂Ω`, `2 ∫_{‖ζ − ξ‖ > ε} E(ζ − ξ) ν(ζ) u(ζ) dσ(ζ) → H[u](ξ)` as `ε → 0+`. -/
-theorem tendsto_two_smul_hypersurfaceCauchyTrunc (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+theorem tendsto_two_smul_hypersurfaceCauchyTrunc_of_holderOnWith (hn : 2 ≤ n + 1)
+    (hν : 0 < ν) (hν1 : ν ≤ 1)
+    (hu : HolderOnWith L ν
       (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary)
     {ξ : EuclideanSpace ℝ (Fin (n + 1))} (hξ : ξ ∈ D.boundary) :
     Tendsto (fun ε => (2 : ℝ) • euclideanCliffordCoordinateEquiv (n + 1)
@@ -1706,10 +1855,11 @@ theorem tendsto_two_smul_hypersurfaceCauchyTrunc (hn : 2 ≤ n + 1) (hu : Lipsch
           (euclideanCliffordCoordinateEquiv (n + 1) (u ξ))) := by
     filter_upwards [self_mem_nhdsWithin] with ε hε
     rw [coord_hypersurfaceCauchyTrunc_eq, coord_hypersurfaceCauchyTrunc_eq,
-      setIntegral_kernel_apply_eq hn hK hu hξ hε]
+      setIntegral_kernel_apply_eq_of_holderOnWith hn hν hν1 hK hu hξ hε]
     simp only [cliffordMulCoord_one_right]
   refine Tendsto.congr' (EventuallyEq.symm heq) ?_
-  have h1 := tendsto_setIntegral_kernel_apply_sub hn hK hu hξ (B := cliffordMulCoord (n + 1))
+  have h1 := tendsto_setIntegral_kernel_apply_sub_of_holderOnWith hn hν hν1 hK hu hξ
+    (B := cliffordMulCoord (n + 1))
   have h2 := (((cliffordMulCoord (n + 1)).flip (euclideanCliffordCoordinateEquiv (n + 1) (u ξ))
     ).continuous.tendsto _).comp (tendsto_hypersurfaceCauchyTrunc_one D hξ)
   have h3 := (h1.add h2).const_smul (2 : ℝ)
@@ -1727,20 +1877,36 @@ theorem tendsto_two_smul_hypersurfaceCauchyTrunc (hn : 2 ≤ n + 1) (hu : Lipsch
   rw [hval]
   exact h3
 
+/-- **The principal value of the Hilbert transform exists**: for `u` Lipschitz on `∂Ω` (in
+coordinates) and `ξ ∈ ∂Ω`, `2 ∫_{‖ζ − ξ‖ > ε} E(ζ − ξ) ν(ζ) u(ζ) dσ(ζ) → H[u](ξ)` as `ε → 0+`.
+The case `ν = 1` of `tendsto_two_smul_hypersurfaceCauchyTrunc_of_holderOnWith`. -/
+theorem tendsto_two_smul_hypersurfaceCauchyTrunc (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+      (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary)
+    {ξ : EuclideanSpace ℝ (Fin (n + 1))} (hξ : ξ ∈ D.boundary) :
+    Tendsto (fun ε => (2 : ℝ) • euclideanCliffordCoordinateEquiv (n + 1)
+      (hypersurfaceCauchyTrunc D u ξ ε)) (𝓝[>] 0)
+      (𝓝 (euclideanCliffordCoordinateEquiv (n + 1) (hypersurfaceHilbert D u ξ))) :=
+  tendsto_two_smul_hypersurfaceCauchyTrunc_of_holderOnWith D hn one_pos le_rfl
+    (holderOnWith_one.2 hu) hξ
+
 /-- **The truncated Cauchy integrals are uniformly bounded**: there is `C` depending only on the
 domain with `‖∫_{‖ζ − ξ‖ > ε} E(ζ − ξ) ν(ζ) u(ζ) dσ(ζ)‖ ≤ C (M + L)` for every `ξ ∈ ∂Ω`, `ε > 0`
-and every `u` with `‖u‖ ≤ M` and Lipschitz constant `L` on `∂Ω` (in coordinates). -/
-theorem exists_norm_hypersurfaceCauchyTrunc_le (hn : 2 ≤ n + 1) : ∃ C, 0 ≤ C ∧
+and every `u` with `‖u‖ ≤ M` and `ν`-Hölder constant `L` on `∂Ω` (in coordinates). -/
+theorem exists_norm_hypersurfaceCauchyTrunc_le_of_holderOnWith (hn : 2 ≤ n + 1)
+    (hν : 0 < ν) (hν1 : ν ≤ 1) :
+    ∃ C, 0 ≤ C ∧
     ∀ (u : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanCliffordAlgebra (n + 1)) (L : ℝ≥0) (M : ℝ),
-      LipschitzOnWith L (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary →
+      HolderOnWith L ν (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary →
       (∀ ζ ∈ D.boundary, ‖euclideanCliffordCoordinateEquiv (n + 1) (u ζ)‖ ≤ M) →
       ∀ ξ ∈ D.boundary, ∀ ε, 0 < ε →
         ‖euclideanCliffordCoordinateEquiv (n + 1) (hypersurfaceCauchyTrunc D u ξ ε)‖ ≤
           C * (M + L) := by
   have hK := isBoundaryKernel_hypersurfaceCauchyKernel D
   have hn' : (2 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by exact_mod_cast hn
+  have hν' : (0 : ℝ) < ν := hν
+  have hν1' : (ν : ℝ) ≤ 1 := hν1
   obtain ⟨Ci, hCi0, hCi⟩ := D.exists_integral_rpow_neg_le (Nat.succ_pos n)
-    (α := ((n + 1 : ℕ) : ℝ) - 2) (by linarith) (by linarith)
+    (α := ((n + 1 : ℕ) : ℝ) - 1 - ν) (by linarith) (by linarith)
   set M₀ := ‖cliffordMulCoord (n + 1)‖
   set c₁ := M₀ * cauchyKernelConst n * 2 ^ (((n + 1 : ℕ) : ℝ) - 1) * Ci
   set c₂ := M₀ * ‖euclideanCliffordCoordinateEquiv (n + 1) 1‖
@@ -1753,8 +1919,10 @@ theorem exists_norm_hypersurfaceCauchyTrunc_le (hn : 2 ≤ n + 1) : ∃ C, 0 ≤
         ∂D.surfaceMeasure := by
     rw [coord_hypersurfaceCauchyTrunc_eq]
     simp only [cliffordMulCoord_one_right]
-  rw [coord_hypersurfaceCauchyTrunc_eq, setIntegral_kernel_apply_eq hn hK hu hξ hε, ← hT1]
-  have hint := integrable_kernel_apply_sub hn hK hu (B := cliffordMulCoord (n + 1))
+  rw [coord_hypersurfaceCauchyTrunc_eq,
+    setIntegral_kernel_apply_eq_of_holderOnWith hn hν hν1 hK hu hξ hε, ← hT1]
+  have hint := integrable_kernel_apply_sub_of_holderOnWith hn hν hν1 hK hu
+    (B := cliffordMulCoord (n + 1))
     (mk_self_mem_boundaryPairs hξ)
   have hA : ‖∫ ζ in {ζ | ε < ‖ζ - ξ‖}, cliffordMulCoord (n + 1)
       (hypersurfaceCauchyKernel D (euclideanSpaceEquiv (n + 1) ξ) ζ)
@@ -1768,13 +1936,14 @@ theorem exists_norm_hypersurfaceCauchyTrunc_le (hn : 2 ≤ n + 1) : ∃ C, 0 ≤
         (euclideanCliffordCoordinateEquiv (n + 1) (u ζ) -
           euclideanCliffordCoordinateEquiv (n + 1) (u ξ))‖ ≤
         M₀ * cauchyKernelConst n * 2 ^ (((n + 1 : ℕ) : ℝ) - 1) * L *
-          ‖ζ - ξ‖ ^ (-(((n + 1 : ℕ) : ℝ) - 2)) := by
+          ‖ζ - ξ‖ ^ (-(((n + 1 : ℕ) : ℝ) - 1 - ν)) := by
       filter_upwards [D.ae_mem_boundary] with ζ hζ
-      exact norm_kernel_apply_sub_le (by omega) hK hu (mk_self_mem_boundaryPairs hξ) hζ
+      exact norm_kernel_apply_sub_le_of_holderOnWith (by omega) hK hu
+        (mk_self_mem_boundaryPairs hξ) hζ
     refine (integral_mono_ae hint.norm ((hCi ξ).1.const_mul _) hb).trans ?_
     rw [integral_const_mul]
     calc M₀ * cauchyKernelConst n * 2 ^ (((n + 1 : ℕ) : ℝ) - 1) * L *
-          ∫ ζ, ‖ζ - ξ‖ ^ (-(((n + 1 : ℕ) : ℝ) - 2)) ∂D.surfaceMeasure
+          ∫ ζ, ‖ζ - ξ‖ ^ (-(((n + 1 : ℕ) : ℝ) - 1 - ν)) ∂D.surfaceMeasure
         ≤ M₀ * cauchyKernelConst n * 2 ^ (((n + 1 : ℕ) : ℝ) - 1) * L * Ci := by
           have := cauchyKernelConst_nonneg n
           gcongr; exact (hCi ξ).2
@@ -1797,6 +1966,20 @@ theorem exists_norm_hypersurfaceCauchyTrunc_le (hn : 2 ≤ n + 1) : ∃ C, 0 ≤
         · exact le_max_left _ _
         · exact le_max_right _ _
     _ = max c₁ c₂ * (M + L) := by ring
+
+/-- **The truncated Cauchy integrals are uniformly bounded**: there is `C` depending only on the
+domain with `‖∫_{‖ζ − ξ‖ > ε} E(ζ − ξ) ν(ζ) u(ζ) dσ(ζ)‖ ≤ C (M + L)` for every `ξ ∈ ∂Ω`, `ε > 0`
+and every `u` with `‖u‖ ≤ M` and Lipschitz constant `L` on `∂Ω` (in coordinates).
+The case `ν = 1` of `exists_norm_hypersurfaceCauchyTrunc_le_of_holderOnWith`. -/
+theorem exists_norm_hypersurfaceCauchyTrunc_le (hn : 2 ≤ n + 1) : ∃ C, 0 ≤ C ∧
+    ∀ (u : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanCliffordAlgebra (n + 1)) (L : ℝ≥0) (M : ℝ),
+      LipschitzOnWith L (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary →
+      (∀ ζ ∈ D.boundary, ‖euclideanCliffordCoordinateEquiv (n + 1) (u ζ)‖ ≤ M) →
+      ∀ ξ ∈ D.boundary, ∀ ε, 0 < ε →
+        ‖euclideanCliffordCoordinateEquiv (n + 1) (hypersurfaceCauchyTrunc D u ξ ε)‖ ≤
+          C * (M + L) := by
+  obtain ⟨C, hC0, hC⟩ := exists_norm_hypersurfaceCauchyTrunc_le_of_holderOnWith D hn one_pos le_rfl
+  exact ⟨C, hC0, fun u L M hu => hC u L M (holderOnWith_one.2 hu)⟩
 
 /-- `C⁺[u](ξ) = ½u(ξ) + ½H[u](ξ) = u(ξ) + G(ξ, ξ)` in coordinates. -/
 theorem coord_half_add_half_hypersurfaceHilbert (ξ : EuclideanSpace ℝ (Fin (n + 1))) :
@@ -1822,8 +2005,10 @@ theorem coord_neg_half_add_half_hypersurfaceHilbert (ξ : EuclideanSpace ℝ (Fi
   norm_num
 
 /-- The nearest-point decomposition near a boundary point: `x ↦ u(x*) + G(x, x*)` tends to
-`u(ξ) + G(ξ, ξ)` and `x ↦ G(x, x*)` to `G(ξ, ξ)` as `x → ξ`. -/
-theorem tendsto_nearest_decomposition (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+`u(ξ) + G(ξ, ξ)` and `x ↦ G(x, x*)` to `G(ξ, ξ)` as `x → ξ`.
+For `u` `ν`-Hölder on `∂Ω` in coordinates, `0 < ν ≤ 1`. -/
+theorem tendsto_nearest_decomposition_of_holderOnWith (hn : 2 ≤ n + 1) (hν : 0 < ν) (hν1 : ν ≤ 1)
+    (hu : HolderOnWith L ν
       (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary)
     {P : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
     (hP : ∀ x, P x ∈ D.boundary) (hPmin : ∀ x, ∀ ζ ∈ D.boundary, ‖x - P x‖ ≤ ‖x - ζ‖)
@@ -1837,14 +2022,33 @@ theorem tendsto_nearest_decomposition (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
     Tendsto (fun x => euclideanCliffordCoordinateEquiv (n + 1) (u (P x))) (𝓝 ξ)
       (𝓝 (euclideanCliffordCoordinateEquiv (n + 1) (u ξ))) := by
   have hQ := tendsto_nearest_boundaryPairs D hP hPmin hξ
-  have h1 := (tendsto_boundaryKernelDiff (B := cliffordMulCoord (n + 1)) hn
+  have h1 := (tendsto_boundaryKernelDiff_of_holderOnWith (B := cliffordMulCoord (n + 1)) hn hν hν1
     (isBoundaryKernel_hypersurfaceCauchyKernel D) hu hξ)
   have h2 := h1.comp hQ
   have hP' : Tendsto P (𝓝 ξ) (𝓝[D.boundary] ξ) := by
     refine tendsto_nhdsWithin_iff.2 ⟨?_, Eventually.of_forall hP⟩
     have h3 := (continuous_snd.tendsto (ξ, ξ)).comp (hQ.mono_right nhdsWithin_le_nhds)
     exact h3
-  exact ⟨h2, (hu.continuousOn ξ hξ).tendsto.comp hP'⟩
+  exact ⟨h2, ((hu.continuousOn hν) ξ hξ).tendsto.comp hP'⟩
+
+/-- The nearest-point decomposition near a boundary point: `x ↦ u(x*) + G(x, x*)` tends to
+`u(ξ) + G(ξ, ξ)` and `x ↦ G(x, x*)` to `G(ξ, ξ)` as `x → ξ`.
+The case `ν = 1` of `tendsto_nearest_decomposition_of_holderOnWith`. -/
+theorem tendsto_nearest_decomposition (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+      (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary)
+    {P : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
+    (hP : ∀ x, P x ∈ D.boundary) (hPmin : ∀ x, ∀ ζ ∈ D.boundary, ‖x - P x‖ ≤ ‖x - ζ‖)
+    {ξ : EuclideanSpace ℝ (Fin (n + 1))} (hξ : ξ ∈ D.boundary) :
+    Tendsto (fun x => boundaryKernelDiff D (cliffordMulCoord (n + 1))
+        (fun x ζ => hypersurfaceCauchyKernel D (euclideanSpaceEquiv (n + 1) x) ζ)
+        (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) x (P x)) (𝓝 ξ)
+      (𝓝 (boundaryKernelDiff D (cliffordMulCoord (n + 1))
+        (fun x ζ => hypersurfaceCauchyKernel D (euclideanSpaceEquiv (n + 1) x) ζ)
+        (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) ξ ξ)) ∧
+    Tendsto (fun x => euclideanCliffordCoordinateEquiv (n + 1) (u (P x))) (𝓝 ξ)
+      (𝓝 (euclideanCliffordCoordinateEquiv (n + 1) (u ξ))) :=
+  tendsto_nearest_decomposition_of_holderOnWith D hn one_pos le_rfl
+    (holderOnWith_one.2 hu) hP hPmin hξ
 
 /-- `𝔢⁻¹ y → ξ` as `y → 𝔢 ξ` within any set. -/
 theorem tendsto_euclideanSpaceEquiv_symm_nhdsWithin (s : Set (EuclideanPoint (n + 1)))
@@ -1854,10 +2058,13 @@ theorem tendsto_euclideanSpaceEquiv_symm_nhdsWithin (s : Set (EuclideanPoint (n 
     (euclideanSpaceEquiv (n + 1) ξ)).mono_left (nhdsWithin_le_nhds (s := s))
   rwa [ContinuousLinearEquiv.symm_apply_apply] at this
 
-/-- **The Plemelj–Sokhotzki formula from inside** (3.1): for `u` Lipschitz on `∂Ω` (coordinates)
+/-- **The Plemelj–Sokhotzki formula from inside** (3.1): for `u` `ν`-Hölder on `∂Ω` (`0 < ν ≤ 1`)
+(coordinates)
 and `ξ ∈ ∂Ω`, `C[u](x) → ½u(ξ) + ½H[u](ξ)` as `x → ξ` in `Ω⁺` (unrestricted approach;
 in coordinates). -/
-theorem tendsto_hypersurfaceCauchy_domainInner (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+theorem tendsto_hypersurfaceCauchy_domainInner_of_holderOnWith (hn : 2 ≤ n + 1)
+    (hν : 0 < ν) (hν1 : ν ≤ 1)
+    (hu : HolderOnWith L ν
       (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary)
     {ξ : EuclideanSpace ℝ (Fin (n + 1))} (hξ : ξ ∈ D.boundary) :
     Tendsto (cliffordCoordinates (hypersurfaceCauchy D u))
@@ -1865,7 +2072,7 @@ theorem tendsto_hypersurfaceCauchy_domainInner (hn : 2 ≤ n + 1) (hu : Lipschit
       (𝓝 (euclideanCliffordCoordinateEquiv (n + 1)
         ((2 : ℝ)⁻¹ • u ξ + (2 : ℝ)⁻¹ • hypersurfaceHilbert D u ξ))) := by
   choose P hP hPmin using exists_nearest_mem_boundary D
-  obtain ⟨hG, hf⟩ := tendsto_nearest_decomposition D hn hu hP hPmin hξ
+  obtain ⟨hG, hf⟩ := tendsto_nearest_decomposition_of_holderOnWith D hn hν hν1 hu hP hPmin hξ
   rw [coord_half_add_half_hypersurfaceHilbert]
   refine ((hf.add hG).comp (tendsto_euclideanSpaceEquiv_symm_nhdsWithin _ ξ)).congr' ?_
   filter_upwards [self_mem_nhdsWithin] with y hy
@@ -1875,16 +2082,33 @@ theorem tendsto_hypersurfaceCauchy_domainInner (hn : 2 ≤ n + 1) (hu : Lipschit
     have h1 : D.ρ x < 0 := hx
     have h2 : D.ρ x = 0 := h
     linarith
-  have h := coord_hypersurfaceCauchy_eq_add D hn hu hxb
+  have h := coord_hypersurfaceCauchy_eq_add_of_holderOnWith D hn hν hν1 hu hxb
     (mk_mem_boundaryPairs_of_infDist (hP x) (hPmin x))
   rw [coord_hypersurfaceCauchy_one_of_mem_inner D hx, cliffordMulCoord_one_left,
     ContinuousLinearEquiv.apply_symm_apply] at h
   rw [Function.comp_apply, h]
   exact add_comm _ _
 
+/-- **The Plemelj–Sokhotzki formula from inside** (3.1): for `u` Lipschitz on `∂Ω` (coordinates)
+and `ξ ∈ ∂Ω`, `C[u](x) → ½u(ξ) + ½H[u](ξ)` as `x → ξ` in `Ω⁺` (unrestricted approach;
+in coordinates).
+The case `ν = 1` of `tendsto_hypersurfaceCauchy_domainInner_of_holderOnWith`. -/
+theorem tendsto_hypersurfaceCauchy_domainInner (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+      (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary)
+    {ξ : EuclideanSpace ℝ (Fin (n + 1))} (hξ : ξ ∈ D.boundary) :
+    Tendsto (cliffordCoordinates (hypersurfaceCauchy D u))
+      (𝓝[domainInner D] (euclideanSpaceEquiv (n + 1) ξ))
+      (𝓝 (euclideanCliffordCoordinateEquiv (n + 1)
+        ((2 : ℝ)⁻¹ • u ξ + (2 : ℝ)⁻¹ • hypersurfaceHilbert D u ξ))) :=
+  tendsto_hypersurfaceCauchy_domainInner_of_holderOnWith D hn one_pos le_rfl
+    (holderOnWith_one.2 hu) hξ
+
 /-- **The Plemelj–Sokhotzki formula from outside** (3.2): `C[u](x) → −½u(ξ) + ½H[u](ξ)` as
-`x → ξ` in `Ω⁻`. -/
-theorem tendsto_hypersurfaceCauchy_domainOuter (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+`x → ξ` in `Ω⁻`.
+For `u` `ν`-Hölder on `∂Ω` in coordinates, `0 < ν ≤ 1`. -/
+theorem tendsto_hypersurfaceCauchy_domainOuter_of_holderOnWith (hn : 2 ≤ n + 1)
+    (hν : 0 < ν) (hν1 : ν ≤ 1)
+    (hu : HolderOnWith L ν
       (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary)
     {ξ : EuclideanSpace ℝ (Fin (n + 1))} (hξ : ξ ∈ D.boundary) :
     Tendsto (cliffordCoordinates (hypersurfaceCauchy D u))
@@ -1892,7 +2116,7 @@ theorem tendsto_hypersurfaceCauchy_domainOuter (hn : 2 ≤ n + 1) (hu : Lipschit
       (𝓝 (euclideanCliffordCoordinateEquiv (n + 1)
         (-((2 : ℝ)⁻¹ • u ξ) + (2 : ℝ)⁻¹ • hypersurfaceHilbert D u ξ))) := by
   choose P hP hPmin using exists_nearest_mem_boundary D
-  obtain ⟨hG, -⟩ := tendsto_nearest_decomposition D hn hu hP hPmin hξ
+  obtain ⟨hG, -⟩ := tendsto_nearest_decomposition_of_holderOnWith D hn hν hν1 hu hP hPmin hξ
   rw [coord_neg_half_add_half_hypersurfaceHilbert]
   refine (hG.comp (tendsto_euclideanSpaceEquiv_symm_nhdsWithin _ ξ)).congr' ?_
   filter_upwards [self_mem_nhdsWithin] with y hy
@@ -1902,14 +2126,30 @@ theorem tendsto_hypersurfaceCauchy_domainOuter (hn : 2 ≤ n + 1) (hu : Lipschit
     have h1 : 0 < D.ρ x := hx
     have h2 : D.ρ x = 0 := h
     linarith
-  have h := coord_hypersurfaceCauchy_eq_add D hn hu hxb
+  have h := coord_hypersurfaceCauchy_eq_add_of_holderOnWith D hn hν hν1 hu hxb
     (mk_mem_boundaryPairs_of_infDist (hP x) (hPmin x))
   rw [coord_hypersurfaceCauchy_one_of_mem_outer D hx, map_zero,
     zero_apply, add_zero, ContinuousLinearEquiv.apply_symm_apply] at h
   rw [Function.comp_apply, h]
 
-/-- **The Hilbert transform of a Lipschitz density is continuous on `∂Ω`** (in coordinates). -/
-theorem continuousOn_coord_hypersurfaceHilbert (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+/-- **The Plemelj–Sokhotzki formula from outside** (3.2): `C[u](x) → −½u(ξ) + ½H[u](ξ)` as
+`x → ξ` in `Ω⁻`.
+The case `ν = 1` of `tendsto_hypersurfaceCauchy_domainOuter_of_holderOnWith`. -/
+theorem tendsto_hypersurfaceCauchy_domainOuter (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+      (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary)
+    {ξ : EuclideanSpace ℝ (Fin (n + 1))} (hξ : ξ ∈ D.boundary) :
+    Tendsto (cliffordCoordinates (hypersurfaceCauchy D u))
+      (𝓝[domainOuter D] (euclideanSpaceEquiv (n + 1) ξ))
+      (𝓝 (euclideanCliffordCoordinateEquiv (n + 1)
+        (-((2 : ℝ)⁻¹ • u ξ) + (2 : ℝ)⁻¹ • hypersurfaceHilbert D u ξ))) :=
+  tendsto_hypersurfaceCauchy_domainOuter_of_holderOnWith D hn one_pos le_rfl
+    (holderOnWith_one.2 hu) hξ
+
+/-- **The Hilbert transform of a `ν`-Hölder density (`0 < ν ≤ 1`) is continuous on `∂Ω`** (in
+coordinates). -/
+theorem continuousOn_coord_hypersurfaceHilbert_of_holderOnWith (hn : 2 ≤ n + 1)
+    (hν : 0 < ν) (hν1 : ν ≤ 1)
+    (hu : HolderOnWith L ν
       (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary) :
     ContinuousOn (fun ξ => euclideanCliffordCoordinateEquiv (n + 1) (hypersurfaceHilbert D u ξ))
       D.boundary := by
@@ -1920,18 +2160,35 @@ theorem continuousOn_coord_hypersurfaceHilbert (hn : 2 ≤ n + 1) (hu : Lipschit
     tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
       (((continuous_id.prodMk continuous_id).tendsto ξ).mono_left nhdsWithin_le_nhds)
       (eventually_nhdsWithin_of_forall fun η hη => mk_self_mem_boundaryPairs hη)
-  exact (hu.continuousOn ξ hξ).tendsto.add (((tendsto_boundaryKernelDiff
-    (B := cliffordMulCoord (n + 1)) hn (isBoundaryKernel_hypersurfaceCauchyKernel D) hu
+  exact ((hu.continuousOn hν) ξ hξ).tendsto.add (((tendsto_boundaryKernelDiff_of_holderOnWith
+    (B := cliffordMulCoord (n + 1)) hn hν hν1 (isBoundaryKernel_hypersurfaceCauchyKernel D) hu
     hξ).comp hdiag).const_smul (2 : ℝ))
 
-/-- The Cauchy integral of a Lipschitz density is continuous off the boundary (coordinates). -/
-theorem continuousOn_coord_hypersurfaceCauchy (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+/-- **The Hilbert transform of a Lipschitz density is continuous on `∂Ω`** (in coordinates).
+The case `ν = 1` of `continuousOn_coord_hypersurfaceHilbert_of_holderOnWith`. -/
+theorem continuousOn_coord_hypersurfaceHilbert (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+      (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary) :
+    ContinuousOn (fun ξ => euclideanCliffordCoordinateEquiv (n + 1) (hypersurfaceHilbert D u ξ))
+      D.boundary :=
+  continuousOn_coord_hypersurfaceHilbert_of_holderOnWith D hn one_pos le_rfl (holderOnWith_one.2 hu)
+
+/-- The Cauchy integral of a `ν`-Hölder density (`0 < ν ≤ 1`) is continuous off the boundary
+(coordinates). -/
+theorem continuousOn_coord_hypersurfaceCauchy_of_holderOnWith (hn : 2 ≤ n + 1) (hν : 0 < ν)
+    (hu : HolderOnWith L ν
       (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary) :
     ContinuousOn (cliffordCoordinates (hypersurfaceCauchy D u)) (domainBoundary D)ᶜ := by
   have h := smoothMonogenicOnNhd_hypersurfaceCauchy D hn
-    (D.integrable_of_continuousOn hu.continuousOn)
+    (D.integrable_of_continuousOn (hu.continuousOn hν))
   exact ((smoothMonogenicOnNhd_iff_of_isOpen (isClosed_domainBoundary D).isOpen_compl).1
     h).1.continuousOn
+
+/-- The Cauchy integral of a Lipschitz density is continuous off the boundary (coordinates).
+The case `ν = 1` of `continuousOn_coord_hypersurfaceCauchy_of_holderOnWith`. -/
+theorem continuousOn_coord_hypersurfaceCauchy (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+      (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary) :
+    ContinuousOn (cliffordCoordinates (hypersurfaceCauchy D u)) (domainBoundary D)ᶜ :=
+  continuousOn_coord_hypersurfaceCauchy_of_holderOnWith D hn one_pos (holderOnWith_one.2 hu)
 
 /-- `closure Ω⁺ = Ω⁺ ∪ ∂Ω`. -/
 theorem closure_domainInner_eq_union :
@@ -1978,14 +2235,17 @@ def hypersurfaceCauchyOuterExt {m : ℕ} (D : SmoothDomain m)
   else hypersurfaceCauchy D u y
 
 variable {n : ℕ} (D : SmoothDomain (n + 1))
-variable {u : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanCliffordAlgebra (n + 1)} {L : ℝ≥0}
+variable {u : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanCliffordAlgebra (n + 1)} {L ν : ℝ≥0}
 
-/-- **`C⁺[u]` is continuous on `closure Ω⁺`** (in coordinates), for `u` Lipschitz on `∂Ω`. -/
-theorem continuousOn_hypersurfaceCauchyInnerExt (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+/-- **`C⁺[u]` is continuous on `closure Ω⁺`** (in coordinates), for `u` `ν`-Hölder on `∂Ω` (`0 < ν
+≤ 1`). -/
+theorem continuousOn_hypersurfaceCauchyInnerExt_of_holderOnWith (hn : 2 ≤ n + 1)
+    (hν : 0 < ν) (hν1 : ν ≤ 1)
+    (hu : HolderOnWith L ν
       (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary) :
     ContinuousOn (cliffordCoordinates (hypersurfaceCauchyInnerExt D u))
       (closure (domainInner D)) := by
-  have hC := continuousOn_coord_hypersurfaceCauchy D hn hu
+  have hC := continuousOn_coord_hypersurfaceCauchy_of_holderOnWith D hn hν hu
   have hoff : ∀ y, y ∉ domainBoundary D →
       cliffordCoordinates (hypersurfaceCauchyInnerExt D u) y =
         cliffordCoordinates (hypersurfaceCauchy D u) y := fun y hy => by
@@ -2016,14 +2276,14 @@ theorem continuousOn_hypersurfaceCauchyInnerExt (hn : 2 ≤ n + 1) (hu : Lipschi
       (ContinuousLinearEquiv.apply_symm_apply _ _).symm
     refine ContinuousWithinAt.union ?_ ?_
     · rw [ContinuousWithinAt, hon y hy, hyξ]
-      refine (tendsto_hypersurfaceCauchy_domainInner D hn hu hξ).congr' ?_
+      refine (tendsto_hypersurfaceCauchy_domainInner_of_holderOnWith D hn hν hν1 hu hξ).congr' ?_
       filter_upwards [self_mem_nhdsWithin] with z hz
       refine (hoff z fun h => ?_).symm
       have h1 : D.ρ _ < 0 := hz
       have h2 : D.ρ _ = 0 := h
       linarith
-    · have hH := continuousOn_coord_hypersurfaceHilbert D hn hu
-      have hf := hu.continuousOn
+    · have hH := continuousOn_coord_hypersurfaceHilbert_of_holderOnWith D hn hν hν1 hu
+      have hf := (hu.continuousOn hν)
       have hmaps : MapsTo (euclideanSpaceEquiv (n + 1)).symm (domainBoundary D) D.boundary :=
         fun z hz => hz
       have hcont : ContinuousOn (fun z => euclideanCliffordCoordinateEquiv (n + 1)
@@ -2036,12 +2296,24 @@ theorem continuousOn_hypersurfaceCauchyInnerExt (hn : 2 ≤ n + 1) (hu : Lipschi
             hmaps).const_smul (2 : ℝ)⁻¹)
       exact (hcont y hy).congr (fun z hz => hon z hz) (hon y hy)
 
-/-- **`C⁻[u]` is continuous on `closure Ω⁻`** (in coordinates), for `u` Lipschitz on `∂Ω`. -/
-theorem continuousOn_hypersurfaceCauchyOuterExt (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+/-- **`C⁺[u]` is continuous on `closure Ω⁺`** (in coordinates), for `u` Lipschitz on `∂Ω`.
+The case `ν = 1` of `continuousOn_hypersurfaceCauchyInnerExt_of_holderOnWith`. -/
+theorem continuousOn_hypersurfaceCauchyInnerExt (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+      (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary) :
+    ContinuousOn (cliffordCoordinates (hypersurfaceCauchyInnerExt D u))
+      (closure (domainInner D)) :=
+  continuousOn_hypersurfaceCauchyInnerExt_of_holderOnWith D hn one_pos le_rfl
+    (holderOnWith_one.2 hu)
+
+/-- **`C⁻[u]` is continuous on `closure Ω⁻`** (in coordinates), for `u` `ν`-Hölder on `∂Ω` (`0 < ν
+≤ 1`). -/
+theorem continuousOn_hypersurfaceCauchyOuterExt_of_holderOnWith (hn : 2 ≤ n + 1)
+    (hν : 0 < ν) (hν1 : ν ≤ 1)
+    (hu : HolderOnWith L ν
       (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary) :
     ContinuousOn (cliffordCoordinates (hypersurfaceCauchyOuterExt D u))
       (closure (domainOuter D)) := by
-  have hC := continuousOn_coord_hypersurfaceCauchy D hn hu
+  have hC := continuousOn_coord_hypersurfaceCauchy_of_holderOnWith D hn hν hu
   have hoff : ∀ y, y ∉ domainBoundary D →
       cliffordCoordinates (hypersurfaceCauchyOuterExt D u) y =
         cliffordCoordinates (hypersurfaceCauchy D u) y := fun y hy => by
@@ -2072,14 +2344,14 @@ theorem continuousOn_hypersurfaceCauchyOuterExt (hn : 2 ≤ n + 1) (hu : Lipschi
       (ContinuousLinearEquiv.apply_symm_apply _ _).symm
     refine ContinuousWithinAt.union ?_ ?_
     · rw [ContinuousWithinAt, hon y hy, hyξ]
-      refine (tendsto_hypersurfaceCauchy_domainOuter D hn hu hξ).congr' ?_
+      refine (tendsto_hypersurfaceCauchy_domainOuter_of_holderOnWith D hn hν hν1 hu hξ).congr' ?_
       filter_upwards [self_mem_nhdsWithin] with z hz
       refine (hoff z fun h => ?_).symm
       have h1 : 0 < D.ρ _ := hz
       have h2 : D.ρ _ = 0 := h
       linarith
-    · have hH := continuousOn_coord_hypersurfaceHilbert D hn hu
-      have hf := hu.continuousOn
+    · have hH := continuousOn_coord_hypersurfaceHilbert_of_holderOnWith D hn hν hν1 hu
+      have hf := (hu.continuousOn hν)
       have hmaps : MapsTo (euclideanSpaceEquiv (n + 1)).symm (domainBoundary D) D.boundary :=
         fun z hz => hz
       have hcont : ContinuousOn (fun z => euclideanCliffordCoordinateEquiv (n + 1)
@@ -2092,19 +2364,32 @@ theorem continuousOn_hypersurfaceCauchyOuterExt (hn : 2 ≤ n + 1) (hu : Lipschi
             (euclideanSpaceEquiv (n + 1)).symm.continuous.continuousOn hmaps).const_smul (2 : ℝ)⁻¹)
       exact (hcont y hy).congr (fun z hz => hon z hz) (hon y hy)
 
+/-- **`C⁻[u]` is continuous on `closure Ω⁻`** (in coordinates), for `u` Lipschitz on `∂Ω`.
+The case `ν = 1` of `continuousOn_hypersurfaceCauchyOuterExt_of_holderOnWith`. -/
+theorem continuousOn_hypersurfaceCauchyOuterExt (hn : 2 ≤ n + 1) (hu : LipschitzOnWith L
+      (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary) :
+    ContinuousOn (cliffordCoordinates (hypersurfaceCauchyOuterExt D u))
+      (closure (domainOuter D)) :=
+  continuousOn_hypersurfaceCauchyOuterExt_of_holderOnWith D hn one_pos le_rfl
+    (holderOnWith_one.2 hu)
+
 /-- **The Cauchy integral is uniformly bounded off the boundary**: there is `C` depending only on
 the domain with `‖C[u](x)‖ ≤ C (M + L)` for every `x ∉ ∂Ω` and every `u` with `‖u‖ ≤ M` and
-Lipschitz constant `L` on `∂Ω` (in coordinates). -/
-theorem exists_norm_coord_hypersurfaceCauchy_le (hn : 2 ≤ n + 1) : ∃ C, 0 ≤ C ∧
+`ν`-Hölder constant `L` on `∂Ω` (in coordinates). -/
+theorem exists_norm_coord_hypersurfaceCauchy_le_of_holderOnWith (hn : 2 ≤ n + 1)
+    (hν : 0 < ν) (hν1 : ν ≤ 1) :
+    ∃ C, 0 ≤ C ∧
     ∀ (u : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanCliffordAlgebra (n + 1)) (L : ℝ≥0) (M : ℝ),
-      LipschitzOnWith L (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary →
+      HolderOnWith L ν (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary →
       (∀ ζ ∈ D.boundary, ‖euclideanCliffordCoordinateEquiv (n + 1) (u ζ)‖ ≤ M) →
       ∀ y, y ∉ domainBoundary D →
         ‖cliffordCoordinates (hypersurfaceCauchy D u) y‖ ≤ C * (M + L) := by
   have hK := isBoundaryKernel_hypersurfaceCauchyKernel D
   have hn' : (2 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by exact_mod_cast hn
+  have hν' : (0 : ℝ) < ν := hν
+  have hν1' : (ν : ℝ) ≤ 1 := hν1
   obtain ⟨Ci, hCi0, hCi⟩ := D.exists_integral_rpow_neg_le (Nat.succ_pos n)
-    (α := ((n + 1 : ℕ) : ℝ) - 2) (by linarith) (by linarith)
+    (α := ((n + 1 : ℕ) : ℝ) - 1 - ν) (by linarith) (by linarith)
   set M₀ := ‖cliffordMulCoord (n + 1)‖
   set c₁ := M₀ * cauchyKernelConst n * 2 ^ (((n + 1 : ℕ) : ℝ) - 1) * Ci
   set c₂ := M₀ * ‖euclideanCliffordCoordinateEquiv (n + 1) 1‖
@@ -2115,10 +2400,11 @@ theorem exists_norm_coord_hypersurfaceCauchy_le (hn : 2 ≤ n + 1) : ∃ C, 0 �
   set x := (euclideanSpaceEquiv (n + 1)).symm y
   have hxb : x ∉ D.boundary := hy
   have hp := mk_mem_boundaryPairs_of_infDist (hP x) (hPmin x)
-  have h := coord_hypersurfaceCauchy_eq_add D hn hu hxb hp
+  have h := coord_hypersurfaceCauchy_eq_add_of_holderOnWith D hn hν hν1 hu hxb hp
   rw [ContinuousLinearEquiv.apply_symm_apply] at h
   rw [h]
-  have hA := norm_boundaryKernelDiff_le hn hK hu (B := cliffordMulCoord (n + 1))
+  have hA := norm_boundaryKernelDiff_le_of_holderOnWith hn hν hν1 hK hu
+    (B := cliffordMulCoord (n + 1))
     (fun x => (hCi x).2) hp
   have hC1 : ‖cliffordCoordinates (hypersurfaceCauchy D fun _ => 1)
       (euclideanSpaceEquiv (n + 1) x)‖ ≤ ‖euclideanCliffordCoordinateEquiv (n + 1) 1‖ := by
@@ -2145,6 +2431,19 @@ theorem exists_norm_coord_hypersurfaceCauchy_le (hn : 2 ≤ n + 1) : ∃ C, 0 �
         add_le_add (mul_le_mul_of_nonneg_right (le_max_left _ _) L.2)
           (mul_le_mul_of_nonneg_right (le_max_right _ _) hM0)
     _ = max c₁ c₂ * (M + L) := by ring
+
+/-- **The Cauchy integral is uniformly bounded off the boundary**: there is `C` depending only on
+the domain with `‖C[u](x)‖ ≤ C (M + L)` for every `x ∉ ∂Ω` and every `u` with `‖u‖ ≤ M` and
+Lipschitz constant `L` on `∂Ω` (in coordinates).
+The case `ν = 1` of `exists_norm_coord_hypersurfaceCauchy_le_of_holderOnWith`. -/
+theorem exists_norm_coord_hypersurfaceCauchy_le (hn : 2 ≤ n + 1) : ∃ C, 0 ≤ C ∧
+    ∀ (u : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanCliffordAlgebra (n + 1)) (L : ℝ≥0) (M : ℝ),
+      LipschitzOnWith L (fun ζ => euclideanCliffordCoordinateEquiv (n + 1) (u ζ)) D.boundary →
+      (∀ ζ ∈ D.boundary, ‖euclideanCliffordCoordinateEquiv (n + 1) (u ζ)‖ ≤ M) →
+      ∀ y, y ∉ domainBoundary D →
+        ‖cliffordCoordinates (hypersurfaceCauchy D u) y‖ ≤ C * (M + L) := by
+  obtain ⟨C, hC0, hC⟩ := exists_norm_coord_hypersurfaceCauchy_le_of_holderOnWith D hn one_pos le_rfl
+  exact ⟨C, hC0, fun u L M hu => hC u L M (holderOnWith_one.2 hu)⟩
 
 end CauchyExtension
 

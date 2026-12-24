@@ -64,7 +64,7 @@ theorem polynomialCliffordConj_smul (c : EuclideanCliffordAlgebra m) (f : Cliffo
   | add f g hf hg => rw [smul_add, map_add, hf, hg, map_add, map_add]
 
 /-- `(f D_r)‾ = −D f̄`. -/
-private theorem polynomialCliffordConj_polynomialRightDirac (f : CliffordPolynomial m) :
+theorem polynomialCliffordConj_polynomialRightDirac (f : CliffordPolynomial m) :
     polynomialCliffordConj (polynomialRightDirac f) =
       -polynomialDirac (polynomialCliffordConj f) := by
   have h := polynomialRightDirac_polynomialCliffordConj (polynomialCliffordConj f)
@@ -72,7 +72,7 @@ private theorem polynomialCliffordConj_polynomialRightDirac (f : CliffordPolynom
   rw [h, map_neg, polynomialCliffordConj_polynomialCliffordConj]
 
 /-- `(f x)‾ = −x f̄`. -/
-private theorem polynomialCliffordConj_polynomialRightPosition (f : CliffordPolynomial m) :
+theorem polynomialCliffordConj_polynomialRightPosition (f : CliffordPolynomial m) :
     polynomialCliffordConj (polynomialRightPosition f) =
       -polynomialPosition (polynomialCliffordConj f) := by
   have h := congrArg polynomialCliffordConj
@@ -197,7 +197,7 @@ private theorem polynomialPosition_eq_zero_of_monogenic (hm : 0 < m) {d : ℕ} {
 def degreeIndices (m d : ℕ) : Finset (Fin m →₀ ℕ) :=
   (piAntidiag univ d).map Finsupp.equivFunOnFinite.symm.toEmbedding
 
-private theorem mem_degreeIndices {d : ℕ} {α : Fin m →₀ ℕ} : α ∈ degreeIndices m d ↔ α.degree = d := by
+theorem mem_degreeIndices {d : ℕ} {α : Fin m →₀ ℕ} : α ∈ degreeIndices m d ↔ α.degree = d := by
   rw [degreeIndices, Finset.mem_map_equiv, Equiv.symm_symm, mem_piAntidiag,
     Finsupp.degree_eq_sum]
   simp
@@ -215,7 +215,8 @@ def fourierBorelPolynomial
   ∑ α ∈ degreeIndices m d, CliffordPolynomial.tmul
     ((fischerWeight α)⁻¹ • G (CliffordPolynomial.ofMvPolynomial (monomial α 1))) (monomial α 1)
 
-private theorem fourierBorelPolynomial_mem
+/-- `F_d(G)` is homogeneous of degree `d`. -/
+theorem fourierBorelPolynomial_mem
     (G : CliffordPolynomial m →ₗ[EuclideanCliffordAlgebra m] EuclideanCliffordAlgebra m)
     (d : ℕ) : fourierBorelPolynomial G d ∈ homogeneousCliffordSubmodule m d :=
   Submodule.sum_mem _ fun _ hα => CliffordPolynomial.tmul_mem_homogeneous _
@@ -385,7 +386,8 @@ def fischerComponents (m d : ℕ) (A : CliffordPolynomial m) : ℕ → CliffordP
     (exists_fischerComponents h.1 h.2).choose
   else 0
 
-private theorem fischerComponents_spec (hm : 0 < m) {d : ℕ} {A : CliffordPolynomial m}
+/-- The chosen Fischer components are components: `A = ∑_{k ≤ d} xᵏ Nₖ`, `Nₖ ∈ M_{d−k}`. -/
+theorem fischerComponents_spec (hm : 0 < m) {d : ℕ} {A : CliffordPolynomial m}
     (hA : A ∈ homogeneousCliffordSubmodule m d) :
     (∀ k, fischerComponents m d A k ∈ homogeneousMonogenicSubmodule m (d - k)) ∧
       A = ∑ k ∈ range (d + 1), polynomialPositionPower k (fischerComponents m d A k) := by

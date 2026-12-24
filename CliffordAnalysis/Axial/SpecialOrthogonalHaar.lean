@@ -326,10 +326,14 @@ theorem lintegral_Ioi_ofReal_inv_mul_comp_mul (g : ℝ → ℝ≥0∞) {c : ℝ}
   rw [hm, lintegral_smul_measure, smul_eq_mul, ← mul_assoc, abs_of_pos (inv_pos.2 hc),
     ← ENNReal.ofReal_mul hc.le, mul_inv_cancel₀ hc.ne', ENNReal.ofReal_one, one_mul]
 
-/-- **The rotation average on `ℝᵐ ∖ {0}`**: for `m ≥ 2`, `ξ ≠ 0` and measurable `h ≥ 0`,
-`∫_{SO(m)} ∫₀^∞ h(a R⁻¹ ξ) da/a dR = ∫_{ℝᵐ} h(u)/|u|ᵐ du`. -/
-theorem lintegral_rotationHaar_Ioi (hm : 2 ≤ m) {h : E → ℝ≥0∞} (hh : Measurable h) {ξ : E} (hξ : ξ ≠ 0) :
-    ∫⁻ R, (∫⁻ a in Ioi (0 : ℝ), ENNReal.ofReal a⁻¹ * h (a • (rotationAct R).symm ξ)) ∂rotationHaar m =
+/-- **The rotation average on `ℝᵐ ∖ {0}` from the one on the sphere**: for `m ≥ 1`, a measure `μ` on `SO(m)`
+with `∫ H(R⁻¹ ω₀) dμ(R) = ∫_{S^{m−1}} H dσ` for every `ω₀` and measurable `H ≥ 0`, `ξ ≠ 0` and measurable
+`h ≥ 0`, `∫ ∫₀^∞ h(a R⁻¹ ξ) da/a dμ(R) = ∫_{ℝᵐ} h(u)/|u|ᵐ du`. -/
+theorem lintegral_Ioi_of_lintegral_sphere (hm : 0 < m) {μ : Measure (SpecialOrthogonal m)}
+    (hμ : ∀ {H : unitSphere m → ℝ≥0∞}, Measurable H → ∀ ω₀ : unitSphere m,
+      ∫⁻ R, H (rotationSphereSymm R ω₀) ∂μ = ∫⁻ ω, H ω ∂sphereMeasure m)
+    {h : E → ℝ≥0∞} (hh : Measurable h) {ξ : E} (hξ : ξ ≠ 0) :
+    ∫⁻ R, (∫⁻ a in Ioi (0 : ℝ), ENNReal.ofReal a⁻¹ * h (a • (rotationAct R).symm ξ)) ∂μ =
       ∫⁻ u, ENNReal.ofReal (‖u‖ ^ m)⁻¹ * h u := by
   have hn : 0 < ‖ξ‖ := norm_pos_iff.2 hξ
   set ω₀ : unitSphere m := ⟨‖ξ‖⁻¹ • ξ, by
@@ -348,7 +352,7 @@ theorem lintegral_rotationHaar_Ioi (hm : 2 ≤ m) {h : E → ℝ≥0∞} (hh : M
     exact (lintegral_congr fun a => by rw [mul_comm a]).trans
       (lintegral_Ioi_ofReal_inv_mul_comp_mul (fun a => h (a • (rotationSphereSymm R ω₀ : E))) hn)
   simp_rw [step]
-  rw [lintegral_rotationHaar_sphere hm hH ω₀,
+  rw [hμ hH ω₀,
     lintegral_eq_lintegral_unitSphere_Ioi (F := fun u => ENNReal.ofReal (‖u‖ ^ m)⁻¹ * h u) (by omega)
       ((ENNReal.measurable_ofReal.comp ((measurable_norm.pow_const m).inv)).mul hh)]
   refine lintegral_congr fun ω => setLIntegral_congr_fun measurableSet_Ioi fun r hr => ?_
@@ -358,6 +362,13 @@ theorem lintegral_rotationHaar_Ioi (hm : 2 ≤ m) {h : E → ℝ≥0∞} (hh : M
   congr 2
   rw [show r ^ m = r ^ (m - 1) * r by rw [← pow_succ, Nat.sub_add_cancel (by omega : 1 ≤ m)]]
   field_simp
+
+/-- **The rotation average on `ℝᵐ ∖ {0}`**: for `m ≥ 2`, `ξ ≠ 0` and measurable `h ≥ 0`,
+`∫_{SO(m)} ∫₀^∞ h(a R⁻¹ ξ) da/a dR = ∫_{ℝᵐ} h(u)/|u|ᵐ du`. -/
+theorem lintegral_rotationHaar_Ioi (hm : 2 ≤ m) {h : E → ℝ≥0∞} (hh : Measurable h) {ξ : E} (hξ : ξ ≠ 0) :
+    ∫⁻ R, (∫⁻ a in Ioi (0 : ℝ), ENNReal.ofReal a⁻¹ * h (a • (rotationAct R).symm ξ)) ∂rotationHaar m =
+      ∫⁻ u, ENNReal.ofReal (‖u‖ ^ m)⁻¹ * h u :=
+  lintegral_Ioi_of_lintegral_sphere (by omega) (fun hH ω₀ => lintegral_rotationHaar_sphere hm hH ω₀) hh hξ
 
 /-! ## The Haar measure of `Spin(m)` -/
 

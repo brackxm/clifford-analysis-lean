@@ -140,7 +140,7 @@ private theorem isVanishingOn_sum {ι : Type*} (s : Finset ι) {T : ι → Cliff
   rw [LinearMap.sum_apply]
   exact Finset.sum_eq_zero fun i hi => hT i hi φ hφ
 
--- Used downstream by brackxm/clifford-division-by-x-work; keep public.
+-- Used downstream by brackxm/clifford-division-by-x-lean; keep public.
 theorem isVanishingOn_vecMulD {T : CliffordDist m} (hT : Distribution.IsVanishingOn T {0}ᶜ) :
     Distribution.IsVanishingOn (vecMulD T) {0}ᶜ := by
   rw [vecMulD_apply]
@@ -183,7 +183,7 @@ private theorem commute_coordDerivD_coordDerivPowD (a : Fin m) (β : Fin m → �
 private theorem commute_coordMulD (i j : Fin m) : Commute (coordMulD (m := m) i) (coordMulD j) :=
   LinearMap.ext fun T => coordMulD_comm i j T
 
--- Used downstream by brackxm/clifford-division-by-x-work; keep public.
+-- Used downstream by brackxm/clifford-division-by-x-lean; keep public.
 theorem commute_coordMulD_coordMulPowD (a : Fin m) (γ : Fin m → ℕ) :
     Commute (coordMulD a) (coordMulPowD γ) :=
   Commute.list_prod_right _ _ fun _ h => by
@@ -353,7 +353,7 @@ def momentD (γ : Fin m → ℕ) (S : CliffordDist m) : ComplexClifford m :=
 /-- `(−1)^{|γ|}γ!`, `γ! = ∏ⱼ γⱼ!`. -/
 def momentCoeff (γ : Fin m → ℕ) : ℂ := (-1) ^ (∑ j, γ j) * ∏ j, ((γ j).factorial : ℂ)
 
--- Used downstream by brackxm/clifford-division-by-x-work; keep public.
+-- Used downstream by brackxm/clifford-division-by-x-lean; keep public.
 theorem momentCoeff_ne_zero (γ : Fin m → ℕ) : momentCoeff γ ≠ 0 :=
   mul_ne_zero (pow_ne_zero _ (by norm_num))
     (Finset.prod_ne_zero_iff.2 fun j _ => by exact_mod_cast Nat.factorial_ne_zero _)
@@ -374,7 +374,7 @@ private theorem momentCoeff_add_single (γ : Fin m → ℕ) (j : Fin m) :
   simp only [Finset.mem_univ, ite_true, pow_succ]
   ring
 
--- Used downstream by brackxm/clifford-division-by-x-work; keep public.
+-- Used downstream by brackxm/clifford-division-by-x-lean; keep public.
 theorem momentD_add (γ : Fin m → ℕ) (A B : CliffordDist m) :
     momentD γ (A + B) = momentD γ A + momentD γ B := by
   simp [momentD]
@@ -408,7 +408,7 @@ theorem momentD_rmulD_coordDerivPowD_deltaD (γ β : Fin m → ℕ) (a : Complex
 def pointD (s : Finset (Fin m → ℕ)) (c : (Fin m → ℕ) → ComplexClifford m) : CliffordDist m :=
   ∑ β ∈ s, rmulD (c β) (coordDerivPowD β (deltaD m))
 
--- Used downstream by brackxm/clifford-division-by-x-work; keep public.
+-- Used downstream by brackxm/clifford-division-by-x-lean; keep public.
 theorem momentD_pointD {s : Finset (Fin m → ℕ)} {c : (Fin m → ℕ) → ComplexClifford m}
     (hc : ∀ β ∉ s, c β = 0) (γ : Fin m → ℕ) : momentD γ (pointD s c) = momentCoeff γ • c γ := by
   classical
@@ -419,12 +419,12 @@ theorem momentD_pointD {s : Finset (Fin m → ℕ)} {c : (Fin m → ℕ) → Com
   · rfl
   · rw [hc γ h, smul_zero]
 
--- Used downstream by brackxm/clifford-division-by-x-work; keep public.
+-- Used downstream by brackxm/clifford-division-by-x-lean; keep public.
 theorem isContinuousD_pointD (s : Finset (Fin m → ℕ)) (c : (Fin m → ℕ) → ComplexClifford m) :
     IsContinuousD (pointD s c) :=
   IsContinuousD.sum s fun β _ => (isContinuousD_deltaD.coordDerivPowD β).rmulD (c β)
 
--- Used downstream by brackxm/clifford-division-by-x-work; keep public.
+-- Used downstream by brackxm/clifford-division-by-x-lean; keep public.
 theorem isVanishingOn_pointD (s : Finset (Fin m → ℕ)) (c : (Fin m → ℕ) → ComplexClifford m) :
     Distribution.IsVanishingOn (pointD s c) {0}ᶜ :=
   isVanishingOn_sum s fun β _ =>
@@ -473,7 +473,7 @@ theorem IsContinuousD.vecMulD {A : CliffordDist m} (hA : IsContinuousD A) :
   rw [vecMulD_apply]
   exact IsContinuousD.sum _ fun j _ => (hA.coordMulD j).lmulD _
 
--- Used downstream by brackxm/clifford-division-by-x-work; keep public.
+-- Used downstream by brackxm/clifford-division-by-x-lean; keep public.
 theorem normSqMulD_eq_zero_of_vecMulD_eq_zero {S : CliffordDist m} (hx : vecMulD S = 0) :
     normSqMulD S = 0 := by
   have := vecMulD_vecMulD S
@@ -491,7 +491,7 @@ def IsHarmonicCoeff (c : (Fin m → ℕ) → ComplexClifford m) : Prop :=
   ∀ γ : Fin m → ℕ,
     ∑ j, (((γ j : ℂ) + 1) * ((γ j : ℂ) + 2)) • c (γ + Pi.single j 1 + Pi.single j 1) = 0
 
--- Used downstream by brackxm/clifford-division-by-x-work; keep public.
+-- Used downstream by brackxm/clifford-division-by-x-lean; keep public.
 theorem momentD_vecMulD_pointD {s : Finset (Fin m → ℕ)} {c : (Fin m → ℕ) → ComplexClifford m}
     (hc : ∀ β ∉ s, c β = 0) (γ : Fin m → ℕ) :
     momentD γ (vecMulD (pointD s c)) =
@@ -502,7 +502,7 @@ theorem momentD_vecMulD_pointD {s : Finset (Fin m → ℕ)} {c : (Fin m → ℕ)
   congr 1
   ring
 
--- Used downstream by brackxm/clifford-division-by-x-work; keep public.
+-- Used downstream by brackxm/clifford-division-by-x-lean; keep public.
 theorem momentD_normSqMulD_pointD {s : Finset (Fin m → ℕ)} {c : (Fin m → ℕ) → ComplexClifford m}
     (hc : ∀ β ∉ s, c β = 0) (γ : Fin m → ℕ) :
     momentD γ (normSqMulD (pointD s c)) = momentCoeff γ •
@@ -669,7 +669,7 @@ theorem eulerD_fueterStepD_pow_deltaD (n : ℕ) :
     push_cast
     module
 
--- Used downstream by brackxm/clifford-division-by-x-work; keep public.
+-- Used downstream by brackxm/clifford-division-by-x-lean; keep public.
 theorem IsContinuousD.fueterStepD_pow {T : CliffordDist m} (hT : IsContinuousD T) (n : ℕ) :
     IsContinuousD ((fueterStepD i₀ i₁ ^ n) T) := by
   induction n with
@@ -686,7 +686,7 @@ private theorem coordMulD_fueterStepD (h : i₀ ≠ i₁) (T : CliffordDist m) :
   simp [h]
   abel
 
--- Used downstream by brackxm/clifford-division-by-x-work; keep public.
+-- Used downstream by brackxm/clifford-division-by-x-lean; keep public.
 theorem coordMulD_fueterStepD_pow_succ_deltaD (h : i₀ ≠ i₁) (n : ℕ) :
     coordMulD i₀ ((fueterStepD i₀ i₁ ^ (n + 1)) (deltaD m)) =
       -((n : ℂ) + 1) • (fueterStepD i₀ i₁ ^ n) (deltaD m) := by

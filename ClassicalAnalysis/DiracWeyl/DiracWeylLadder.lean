@@ -372,12 +372,6 @@ theorem isAntiLadder_pos_sub_dirac :
 /-! ## `xⱼ` and `∂ⱼ` -/
 
 omit [Algebra ℂ R] in
-theorem G_mul_G_add (i k : Fin m) : S.G i * S.G k + S.G k * S.G i = if i = k then -2 else 0 := by
-  split_ifs with h
-  · subst h; rw [S.G_sq]; norm_num
-  · rw [S.G_anticomm i k h]; abel
-
-omit [Algebra ℂ R] in
 /-- `x eⱼ + eⱼ x = −2xⱼ`. -/
 theorem pos_mul_G_add_G_mul_pos (k : Fin m) :
     S.pos * S.G k + S.G k * S.pos = -(2 * S.X k) := by

@@ -624,19 +624,19 @@ theorem wittDagger_hzMulOp_apply (j : Fin (k + 1 + 1)) (F : HZPoly (k + 1 + 1))
     (hPolyDW 𝔊).wittDagger j (hzMulOp A F x) = hzMulOp A F ((hPolyDW 𝔊).wittDagger j x) := by
   rw [hPolyDW_wittDagger, coefOp_hzMulOp_apply]
 
-private theorem restrictLast_hz_hzMulOp (F : HZPoly (k + 1 + 1)) (x : HPoly A (k + 1 + 1)) :
+theorem restrictLast_hz_hzMulOp (F : HZPoly (k + 1 + 1)) (x : HPoly A (k + 1 + 1)) :
     (T𝔊).hz (hzMulOp A F x) = hzMulOp A F ((T𝔊).hz x) := by
   simp only [hz, LinearMap.sum_apply, map_sum, mul_apply_eq_comp, restrictLast_zCoord_hPolyDW,
     restrictLast_witt_hPolyDW, hzMulOp_apply_apply, coefOp_hzMulOp_apply, mul_comm]
 
-private theorem restrictLast_hzDagger_hzMulOp (F : HZPoly (k + 1 + 1)) (x : HPoly A (k + 1 + 1)) :
+theorem restrictLast_hzDagger_hzMulOp (F : HZPoly (k + 1 + 1)) (x : HPoly A (k + 1 + 1)) :
     (T𝔊).hzDagger (hzMulOp A F x) = hzMulOp A F ((T𝔊).hzDagger x) := by
   simp only [hzDagger, LinearMap.sum_apply, map_sum, mul_apply_eq_comp,
     restrictLast_zcCoord_hPolyDW, restrictLast_wittDagger_hPolyDW, hzMulOp_apply_apply,
     coefOp_hzMulOp_apply, mul_comm]
 
 /-- `∂̃_z (F x) = F ∂̃_z x + ∑ⱼ 𝔣ⱼ† (∂_{zⱼ} F) x`. -/
-private theorem restrictLast_hDirac_hzMulOp (F : HZPoly (k + 1 + 1)) (x : HPoly A (k + 1 + 1)) :
+theorem restrictLast_hDirac_hzMulOp (F : HZPoly (k + 1 + 1)) (x : HPoly A (k + 1 + 1)) :
     (T𝔊).hDirac (hzMulOp A F x) = hzMulOp A F ((T𝔊).hDirac x) +
       ∑ j, (T𝔊).wittDagger j (hzMulOp A (pderiv (zlVar (k + 1) j) F) x) := by
   simp only [hDirac, LinearMap.sum_apply, map_sum, mul_apply_eq_comp, restrictLast_dz_hPolyDW,
@@ -645,7 +645,7 @@ private theorem restrictLast_hDirac_hzMulOp (F : HZPoly (k + 1 + 1)) (x : HPoly 
   exact Finset.sum_congr rfl fun j _ => add_comm _ _
 
 /-- `∂̃_z† (F x) = F ∂̃_z† x + ∑ⱼ 𝔣ⱼ (∂_{zⱼᶜ} F) x`. -/
-private theorem restrictLast_hDiracDagger_hzMulOp (F : HZPoly (k + 1 + 1)) (x : HPoly A (k + 1 + 1)) :
+theorem restrictLast_hDiracDagger_hzMulOp (F : HZPoly (k + 1 + 1)) (x : HPoly A (k + 1 + 1)) :
     (T𝔊).hDiracDagger (hzMulOp A F x) = hzMulOp A F ((T𝔊).hDiracDagger x) +
       ∑ j, (T𝔊).witt j (hzMulOp A (pderiv (zlcVar (k + 1) j) F) x) := by
   simp only [hDiracDagger, LinearMap.sum_apply, map_sum, mul_apply_eq_comp,

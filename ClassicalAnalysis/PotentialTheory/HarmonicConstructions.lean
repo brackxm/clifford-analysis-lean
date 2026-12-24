@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 # Constructions of harmonic functions
 
 Clifford-free, on a finite-dimensional real inner product space `E`, offered to mathlib as they
-stand (`plan.md` §4, M2):
+stand:
 
 * **translations and dilations**: `Δ[u(c + r ·)](y) = r² Δu(c + r y)` (`laplacian_comp_add_smul`), so
   `u(c + r ·)` is harmonic wherever `u` is harmonic at the image point (`harmonicAt_comp_add_smul`);

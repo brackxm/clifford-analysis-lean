@@ -265,14 +265,35 @@ abstract: >-
   yet proved are stated with sorry in a separate library outside the build
   target, and the Clifford-free analysis is a library of its own,
   ClassicalAnalysis.
+  Later versions extend the sources stated in their own terms to 174,
+  among them Hermitean Clifford analysis on R^(2n) (the Witt basis, the
+  Hermitean Dirac operators, the Hermitean Fischer decompositions and the
+  Howe dual pair, Cauchy, Martinelli-Bochner and Koppelman formulae,
+  Hilbert transforms, the Cauchy-Kovalevskaya extension and generalized
+  Taylor series, Hermitean Clifford-Hermite polynomials and wavelets, and
+  the Dirichlet type problems on the unit ball with Sobolev data);
+  quaternionic Hermitean Clifford analysis on R^(4n) and
+  osp(4|2)-monogenicity with the Fischer decompositions for the
+  symplectic group; the dbar-problem for smooth (0,q)-forms on polydiscs
+  and on C^n with Hartogs' extension theorem; the divergence theorem,
+  Cauchy's integral formula and Green's formulae on piecewise-smooth and
+  Lipschitz domains; Hardy spaces H^p of the half-space; Clifford
+  distributions and the Clifford-Fourier, Fourier-Bessel and wavelet
+  transforms; and the Fueter-Sce mapping with its biaxial, two-sided and
+  inframonogenic relatives. Errors found in the sources are recorded with
+  the corrected statements proved, most of them also stated as printed and
+  refuted.
   The build is machine-checked, warning-free, free of sorry and admit, and
   passes mathlib's environment linter with no findings. What is not
   claimed: the surface measure is mathlib's cone measure, not identified
   with Hausdorff measure; the operators on L^2 of the sphere are defined
-  spectrally, without a Sobolev description of their domains; the
-  irreducibility of the Spin action on the spherical monogenics is not
-  formalized, and the Fueter-Sce theorem in even dimension is formalized
-  through its values on powers, not as a Fourier multiplier.
+  spectrally, without a Sobolev description of their domains; the Spin
+  action on the Clifford-valued spherical monogenics M_k is irreducible
+  only for m = 1, 2 (mod 4) (for m = 0, 3 (mod 4) the invariant right
+  submodules are 0, M_k and the two pieces (1 +- e_N)/2 M_k, all
+  classified for m >= 3), and the Fueter-Sce map in even dimension is
+  formalized on powers, the negative ones through the Fourier multiplier
+  (2 pi |xi|)^(m-1), not as a Fourier multiplier on general functions.
   A theorem/reference audit records, statement by statement, which
   theorems carry mathematical content, which hold by definition, and which
   classical statements are absent, and covers every module. Every
@@ -291,14 +312,18 @@ keywords:
   - spherical monogenics
   - spherical harmonics
   - distributions
+  - Hermitean Clifford analysis
+  - quaternionic Clifford analysis
+  - several complex variables
   - Lean 4
   - mathlib
   - formalized mathematics
   - interactive theorem proving
-version: 0.5.0
-date-released: 2026-12-11
+version: 0.6.0
+date-released: 2026-12-24
 doi: "10.5281/zenodo.22814355"
 license: Apache-2.0
+repository-code: "https://github.com/brackxm/clifford-analysis-lean"
 references:
   - type: software
     title: "Lean 4"
@@ -312,7 +337,7 @@ references:
     notes: >-
       Pinned by lake-manifest.json and lakefile.lean at revision
       fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (the v4.36.0 tag). This library builds against that
-      revision only; the audit's mathlib citations are to it.
+      revision only; the library's mathlib citations are to it.
     repository-code: "https://github.com/leanprover-community/mathlib4"
     authors:
       - name: "The mathlib Community"

@@ -458,10 +458,6 @@ theorem measureIndicatrix_eq_neg_cliffordMeasureIntegralRight (K : Set 𝕏)
   rw [← cliffordMeasureIntegralRight_neg, measureIndicatrix]
   simp_rw [fundamentalSolution_sub_comm _ t]
 
-@[deprecated ClassicalAnalysis.exists_bound_of_continuousOn_compl_zero (since := "2026-12-10")]
-alias exists_bound_of_continuousOn_compl_zero :=
-  ClassicalAnalysis.exists_bound_of_continuousOn_compl_zero
-
 /-- Points near `t₀ ∉ K` stay away from the closed `K`: `δ ≤ |x − t|` for `x ∈ K`,
 `|t − t₀| < δ`. -/
 theorem exists_forall_le_norm_sub {K : Set 𝕏} (hK : IsClosed K) {t₀ : 𝕏} (ht₀ : t₀ ∉ K) :

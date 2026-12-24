@@ -59,7 +59,7 @@ local notation "𝕊" => spinGroup (euclideanQuadraticForm (n + 1 + n + 1))
 /-! ## Products of `ℂ_{2n}`-valued functions on their parts -/
 
 /-- `(a + ib)(c + id) = (ac − bd) + i(ad + bc)`. -/
-private theorem cplx_mul (a b c d : ℛ) : cplx a b * cplx c d = cplx (a * c - b * d) (a * d + b * c) := by
+theorem cplx_mul (a b c d : ℛ) : cplx a b * cplx c d = cplx (a * c - b * d) (a * d + b * c) := by
   simp only [cplx, add_mul, mul_add, smul_mul_assoc, mul_smul_comm,
     Algebra.TensorProduct.tmul_mul_tmul, mul_one, smul_smul, Complex.I_mul_I,
     TensorProduct.tmul_sub, TensorProduct.tmul_add, smul_add, neg_smul, one_smul]
@@ -164,6 +164,11 @@ theorem CInt.smul (z : ℂ) {F : α → 𝔸} (hF : CInt μ F) : CInt μ (fun a 
 
 theorem CInt.congr {F G : α → 𝔸} (hF : CInt μ F) (h : ∀ a, F a = G a) : CInt μ G := by
   rwa [← funext h]
+
+/-- Integrability of both parts on a set passes to its subsets. -/
+theorem CInt.mono_set {F : α → 𝔸} {s t : Set α} (hF : CInt (μ.restrict t) F) (h : s ⊆ t) :
+    CInt (μ.restrict s) F :=
+  ⟨IntegrableOn.mono_set hF.1 h, IntegrableOn.mono_set hF.2 h⟩
 
 theorem cInt_eq_zero_of_ae {F : α → 𝔸} (h : ∀ᵐ a ∂μ, F a = 0) : cInt μ F = 0 := by
   have h1 : ∫ a, 𝔈 (reF F a) ∂μ = 0 := integral_eq_zero_of_ae (h.mono fun a ha => by simp [reF, ha])
@@ -276,7 +281,7 @@ theorem continuousOn_coord_spinAd (s : 𝕊) {α : Type*} [TopologicalSpace α] 
     ContinuousOn (fun x => 𝔈 (spinAd s (a x))) S :=
   ((spinAdCoord s).continuous.comp_continuousOn ha).congr fun _ _ => (spinAdCoord_apply s _).symm
 
-private theorem continuousOn_coord_smoothRightDirac {f : 𝔼 → ℛ} {U : Set 𝔼} (hU : IsOpen U)
+theorem continuousOn_coord_smoothRightDirac {f : 𝔼 → ℛ} {U : Set 𝔼} (hU : IsOpen U)
     (hf : CliffordContDiffOn 1 f U) : ContinuousOn (fun x => 𝔈 (smoothRightDirac f x)) U := by
   have hg : ContDiffOn ℝ 1 (cliffordCoordinates f) U := hf
   have hd := hg.continuousOn_fderiv_of_isOpen hU le_rfl
@@ -298,7 +303,7 @@ theorem continuousOn_coord_rotDirac (s : 𝕊) {f : 𝔼 → ℛ} {U : Set 𝔼}
     (hf : CliffordContDiffOn 1 f U) : ContinuousOn (fun x => 𝔈 (rotDirac s f x)) U :=
   continuousOn_coord_spinAd s (continuousOn_coord_smoothDirac hU (cliffordContDiffOn_spinAd _ hf))
 
-private theorem continuousOn_coord_rotRightDirac (s : 𝕊) {f : 𝔼 → ℛ} {U : Set 𝔼} (hU : IsOpen U)
+theorem continuousOn_coord_rotRightDirac (s : 𝕊) {f : 𝔼 → ℛ} {U : Set 𝔼} (hU : IsOpen U)
     (hf : CliffordContDiffOn 1 f U) : ContinuousOn (fun x => 𝔈 (rotRightDirac s f x)) U :=
   continuousOn_coord_spinAd s
     (continuousOn_coord_smoothRightDirac hU (cliffordContDiffOn_spinAd _ hf))
@@ -373,11 +378,12 @@ private theorem integrable_flux (hsub : closure (domainInner D) ⊆ U) {g f : �
     (continuousOn_coord_trace hsub hg) (continuousOn_coord_cliffordNormal D))
       (continuousOn_coord_trace hsub hf))
 
-private theorem integrableOn_stokes (hU : IsOpen U) (hsub : closure (domainInner D) ⊆ U) {g f : 𝔼 → ℛ}
-    (hg : CliffordContDiffOn 1 g U) (hf : CliffordContDiffOn 1 f U) :
-    IntegrableOn (fun x => 𝔈 (smoothRightDirac g x * f x + g x * smoothDirac f x))
-      (domainInner D) := by
-  refine integrableOn_domainInner_of_continuousOn hsub ?_
+/-- The Clifford–Stokes integrand `(g∂)f + g(∂f)` of functions of class `C¹` on an open `U` is
+integrable on every compact `K ⊆ U`. -/
+theorem integrableOn_stokes_of_isCompact {K : Set 𝔼} (hKc : IsCompact K) (hU : IsOpen U)
+    (hK : K ⊆ U) {g f : 𝔼 → ℛ} (hg : CliffordContDiffOn 1 g U) (hf : CliffordContDiffOn 1 f U) :
+    IntegrableOn (fun x => 𝔈 (smoothRightDirac g x * f x + g x * smoothDirac f x)) K := by
+  refine ContinuousOn.integrableOn_compact hKc (ContinuousOn.mono ?_ hK)
   simp only [map_add]
   exact (continuousOn_coord_mul (continuousOn_coord_smoothRightDirac hU hg) hf.continuousOn).add
     (continuousOn_coord_mul hg.continuousOn (continuousOn_coord_smoothDirac hU hf))
@@ -389,11 +395,13 @@ private theorem integrable_rotFlux (s : 𝕊) (hsub : closure (domainInner D) �
     (continuousOn_coord_trace hsub hg) (continuousOn_coord_spinAd s
       (continuousOn_coord_cliffordNormal D))) (continuousOn_coord_trace hsub hf))
 
-private theorem integrableOn_rotStokes (s : 𝕊) (hU : IsOpen U) (hsub : closure (domainInner D) ⊆ U)
-    {g f : 𝔼 → ℛ} (hg : CliffordContDiffOn 1 g U) (hf : CliffordContDiffOn 1 f U) :
-    IntegrableOn (fun x => 𝔈 (rotRightDirac s g x * f x + g x * rotDirac s f x))
-      (domainInner D) := by
-  refine integrableOn_domainInner_of_continuousOn hsub ?_
+/-- The rotated Clifford–Stokes integrand `(g∂_s)f + g(∂_s f)` of functions of class `C¹` on an
+open `U` is integrable on every compact `K ⊆ U`. -/
+theorem integrableOn_rotStokes_of_isCompact (s : 𝕊) {K : Set 𝔼} (hKc : IsCompact K)
+    (hU : IsOpen U) (hK : K ⊆ U) {g f : 𝔼 → ℛ} (hg : CliffordContDiffOn 1 g U)
+    (hf : CliffordContDiffOn 1 f U) :
+    IntegrableOn (fun x => 𝔈 (rotRightDirac s g x * f x + g x * rotDirac s f x)) K := by
+  refine ContinuousOn.integrableOn_compact hKc (ContinuousOn.mono ?_ hK)
   simp only [map_add]
   exact (continuousOn_coord_mul (continuousOn_coord_rotRightDirac s hU hg) hf.continuousOn).add
     (continuousOn_coord_mul hg.continuousOn (continuousOn_coord_rotDirac s hU hf))
@@ -407,7 +415,8 @@ theorem cStokes (hU : IsOpen U) (hsub : closure (domainInner D) ⊆ U) {f g : �
   cStokes_of_real (N := cliffordNormal D) (L := smoothRightDirac) (R := smoothDirac)
     (P := fun u => CliffordContDiffOn 1 u U)
     (fun _ _ hg hf => boundaryFlux_eq_integral_inner D hU hsub hg hf)
-    (fun _ _ hg hf => integrable_flux hsub hg hf) (fun _ _ hg hf => integrableOn_stokes hU hsub hg hf)
+    (fun _ _ hg hf => integrable_flux hsub hg hf) (fun _ _ hg hf => (integrableOn_stokes_of_isCompact (isCompact_closure_domainInner D) hU
+      hsub hg hf).mono_set subset_closure)
     hf.re hf.im hg.re hg.im
 
 /-- **[BDKDeSPS09, Corollary 3.1]**: `∫_{∂Γ} f dσ_{X|} g = ∫_Γ ((f∂_{X|})g + f(∂_{X|} g)) dV`,
@@ -420,7 +429,8 @@ theorem cStokesJ (hU : IsOpen U) (hsub : closure (domainInner D) ⊆ U) {f g : �
     (R := rotDirac (sJSpin n)) (P := fun u => CliffordContDiffOn 1 u U)
     (fun _ _ hg hf => rotStokes _ hU hsub hg hf)
     (fun _ _ hg hf => integrable_rotFlux _ hsub hg hf)
-    (fun _ _ hg hf => integrableOn_rotStokes _ hU hsub hg hf) hf.re hf.im hg.re hg.im
+    (fun _ _ hg hf => (integrableOn_rotStokes_of_isCompact _ (isCompact_closure_domainInner D) hU
+      hsub hg hf).mono_set subset_closure) hf.re hf.im hg.re hg.im
 
 /-! ### Continuity and integrability of the integrands -/
 
@@ -433,12 +443,12 @@ theorem PartsContDiffOn.cCont_trace (hsub : closure (domainInner D) ⊆ U) {F : 
   have h2 := continuousOn_coord_trace hsub hF.im
   exact ⟨h1, h2⟩
 
-private theorem cCont_cRightDirac (hU : IsOpen U) {F : 𝔼 → 𝔸} (hF : PartsContDiffOn F U) :
+theorem cCont_cRightDirac (hU : IsOpen U) {F : 𝔼 → 𝔸} (hF : PartsContDiffOn F U) :
     CCont U (cRightDirac F) :=
   CCont.of_cplx (continuousOn_coord_smoothRightDirac hU hF.re)
     (continuousOn_coord_smoothRightDirac hU hF.im)
 
-private theorem cCont_cRightDiracJ (hU : IsOpen U) {F : 𝔼 → 𝔸} (hF : PartsContDiffOn F U) :
+theorem cCont_cRightDiracJ (hU : IsOpen U) {F : 𝔼 → 𝔸} (hF : PartsContDiffOn F U) :
     CCont U (cRightDiracJ F) :=
   CCont.of_cplx (continuousOn_coord_rotRightDirac _ hU hF.re)
     (continuousOn_coord_rotRightDirac _ hU hF.im)
@@ -483,11 +493,11 @@ theorem partsContDiffOn_const (a : 𝔸) : PartsContDiffOn (fun _ => a) U :=
 private theorem smoothRightDirac_const (a : ℛ) (x : 𝔼) : smoothRightDirac (fun _ : 𝔼 => a) x = 0 := by
   simp [smoothRightDirac, smoothPartial_const]
 
-private theorem cRightDirac_const (a : 𝔸) (x : 𝔼) : cRightDirac (fun _ => a) x = 0 := by
+theorem cRightDirac_const (a : 𝔸) (x : 𝔼) : cRightDirac (fun _ => a) x = 0 := by
   rw [cRightDirac, cplx_eq_zero_iff]
   exact ⟨smoothRightDirac_const _ x, smoothRightDirac_const _ x⟩
 
-private theorem cRightDiracJ_const (a : 𝔸) (x : 𝔼) : cRightDiracJ (fun _ => a) x = 0 := by
+theorem cRightDiracJ_const (a : 𝔸) (x : 𝔼) : cRightDiracJ (fun _ => a) x = 0 := by
   have h : ∀ b : ℛ, rotRightDirac (sJSpin n) (fun _ => b) x = 0 := fun b => by
     simp only [rotRightDirac, smoothRightDirac_const, map_zero]
   rw [cRightDiracJ, cplx_eq_zero_iff]
@@ -515,10 +525,12 @@ theorem cCauchyJ (hU : IsOpen U) (hsub : closure (domainInner D) ⊆ U) {g : �
 
 /-! ### The Hermitean Clifford–Stokes and Clifford–Cauchy theorems -/
 
-private theorem cCont_hermSurface : CCont D.boundary (hermSurface D) :=
+/-- Both parts of `dσ_Z` are continuous on `∂Γ`. -/
+theorem cCont_hermSurface : CCont D.boundary (hermSurface D) :=
   (CCont.smul _ (cCont_normal.sub (CCont.smul Complex.I cCont_rotNormal))).congr fun _ _ => rfl
 
-private theorem cCont_hermSurfaceDagger : CCont D.boundary (hermSurfaceDagger D) :=
+/-- Both parts of `dσ_{Z†}` are continuous on `∂Γ`. -/
+theorem cCont_hermSurfaceDagger : CCont D.boundary (hermSurfaceDagger D) :=
   (CCont.smul _ (cCont_normal.add (CCont.smul Complex.I cCont_rotNormal))).congr fun _ _ => rfl
 
 private theorem cCont_hRightDiracZ (hU : IsOpen U) {F : 𝔼 → 𝔸} (hF : PartsContDiffOn F U) :
@@ -857,43 +869,66 @@ theorem cInt_kernelJ_surface {Y : 𝔼} (hY : Y ∉ domainBoundary D)
       (continuousOn_coord_spinAd _ (continuousOn_coord_cliffordNormal D)))).mul
         (hg.cCont_trace hsub))
 
+/-- The Cauchy kernel times a function continuous on `U` is integrable on every compact `K ⊆ U`. -/
+theorem integrableOn_kernel_mul_of_isCompact {K : Set 𝔼} (hKc : IsCompact K) (hK : K ⊆ U) {Y : 𝔼}
+    {f : 𝔼 → ℛ} (hf : ContinuousOn (fun x => 𝔈 (f x)) U) :
+    IntegrableOn (fun x => 𝔈 (fundamentalSolution (n + 1 + n + 1) (x - Y) * f x)) K :=
+  integrableOn_fundamentalSolution_sub_mul (x := Y) hKc (hf.mono hK)
+
 theorem integrableOn_kernel_mul {Y : 𝔼} (hsub : closure (domainInner D) ⊆ U) {f : 𝔼 → ℛ}
     (hf : ContinuousOn (fun x => 𝔈 (f x)) U) :
     IntegrableOn (fun x => 𝔈 (fundamentalSolution (n + 1 + n + 1) (x - Y) * f x))
       (domainInner D) :=
-  (integrableOn_fundamentalSolution_sub_mul (x := Y) (isCompact_closure_domainInner D)
-    (hf.mono hsub)).mono_set subset_closure
+  (integrableOn_kernel_mul_of_isCompact (isCompact_closure_domainInner D) hsub hf).mono_set
+    subset_closure
 
 theorem cInt_cplx_of {α : Type*} [MeasurableSpace α] {μ : Measure α} {A B : α → ℛ}
     (hA : Integrable (fun a => 𝔈 (A a)) μ) (hB : Integrable (fun a => 𝔈 (B a)) μ) :
     CInt μ (fun a => cplx (A a) (B a)) := by
   simpa [CInt, reF, imF] using ⟨hA, hB⟩
 
+/-- `∫_K E(X − Y) ∂_X g dV` exists for `g` of class `C¹` on an open `U ⊇ K`, `K` compact. -/
+theorem cInt_kernel_vol_of_isCompact {K : Set 𝔼} (hKc : IsCompact K) (hU : IsOpen U) (hK : K ⊆ U)
+    {Y : 𝔼} {g : 𝔼 → 𝔸} (hg : PartsContDiffOn g U) :
+    CInt (volume.restrict K) (fun x => (1 : ℂ) ⊗ₜ fundamentalSolution _ (x - Y) * cDirac g x) :=
+  (cInt_cplx_of (integrableOn_kernel_mul_of_isCompact hKc hK (continuousOn_coord_smoothDirac hU hg.re))
+    (integrableOn_kernel_mul_of_isCompact hKc hK (continuousOn_coord_smoothDirac hU hg.im))).congr
+      fun x => by rw [one_tmul_mul_eq_cplx, cDirac, complexifyRe_cplx, complexifyIm_cplx]
+
+/-- The rotated Cauchy kernel times `∂_{X|} f` is integrable on every compact `K ⊆ U` for `f` of
+class `C¹` on an open `U`. -/
+theorem integrableOn_kernelJ_mul_of_isCompact {K : Set 𝔼} (hKc : IsCompact K) (hU : IsOpen U)
+    (hK : K ⊆ U) {Y : 𝔼} {f : 𝔼 → ℛ} (hf : CliffordContDiffOn 1 f U) :
+    IntegrableOn
+      (fun x => 𝔈 (rotFundamentalSolution (sJSpin n) (x - Y) * rotDirac (sJSpin n) f x)) K := by
+  refine ((spinAdCoord (sJSpin n)).toContinuousLinearMap.integrable_comp
+    (integrableOn_kernel_mul_of_isCompact (Y := Y) hKc hK (continuousOn_coord_smoothDirac hU
+      (cliffordContDiffOn_spinAd (star (sJSpin n)) hf)))).congr (Eventually.of_forall fun x => ?_)
+  simp only [ContinuousLinearEquiv.coe_coe, spinAdCoord_apply, spinAd_mul]
+  rfl
+
+/-- `∫_K E|(X − Y) ∂_{X|} g dV` exists for `g` of class `C¹` on an open `U ⊇ K`, `K` compact. -/
+theorem cInt_kernelJ_vol_of_isCompact {K : Set 𝔼} (hKc : IsCompact K) (hU : IsOpen U) (hK : K ⊆ U)
+    {Y : 𝔼} {g : 𝔼 → 𝔸} (hg : PartsContDiffOn g U) :
+    CInt (volume.restrict K)
+      (fun x => (1 : ℂ) ⊗ₜ rotFundamentalSolution (sJSpin n) (x - Y) * cDiracJ g x) :=
+  (cInt_cplx_of (integrableOn_kernelJ_mul_of_isCompact hKc hU hK hg.re)
+    (integrableOn_kernelJ_mul_of_isCompact hKc hU hK hg.im)).congr fun x => by
+      rw [one_tmul_mul_eq_cplx, cDiracJ, complexifyRe_cplx, complexifyIm_cplx]
+
 private theorem cInt_kernel_vol {Y : 𝔼} (hU : IsOpen U) (hsub : closure (domainInner D) ⊆ U)
     {g : 𝔼 → 𝔸} (hg : PartsContDiffOn g U) :
     CInt (volume.restrict (domainInner D))
       (fun x => (1 : ℂ) ⊗ₜ fundamentalSolution _ (x - Y) * cDirac g x) :=
-  (cInt_cplx_of (integrableOn_kernel_mul hsub (continuousOn_coord_smoothDirac hU hg.re))
-    (integrableOn_kernel_mul hsub (continuousOn_coord_smoothDirac hU hg.im))).congr fun x => by
-      rw [one_tmul_mul_eq_cplx, cDirac, complexifyRe_cplx, complexifyIm_cplx]
-
-private theorem integrableOn_kernelJ_mul {Y : 𝔼} (hU : IsOpen U) (hsub : closure (domainInner D) ⊆ U)
-    {f : 𝔼 → ℛ} (hf : CliffordContDiffOn 1 f U) :
-    IntegrableOn (fun x => 𝔈 (rotFundamentalSolution (sJSpin n) (x - Y) * rotDirac (sJSpin n) f x))
-      (domainInner D) := by
-  refine ((spinAdCoord (sJSpin n)).toContinuousLinearMap.integrable_comp
-    (integrableOn_kernel_mul (Y := Y) hsub (continuousOn_coord_smoothDirac hU
-      (cliffordContDiffOn_spinAd (star (sJSpin n)) hf)))).congr (Eventually.of_forall fun x => ?_)
-  simp only [ContinuousLinearEquiv.coe_coe, spinAdCoord_apply, spinAd_mul]
-  rfl
+  (cInt_kernel_vol_of_isCompact (isCompact_closure_domainInner D) hU hsub hg).mono_set
+    subset_closure
 
 private theorem cInt_kernelJ_vol {Y : 𝔼} (hU : IsOpen U) (hsub : closure (domainInner D) ⊆ U)
     {g : 𝔼 → 𝔸} (hg : PartsContDiffOn g U) :
     CInt (volume.restrict (domainInner D))
       (fun x => (1 : ℂ) ⊗ₜ rotFundamentalSolution (sJSpin n) (x - Y) * cDiracJ g x) :=
-  (cInt_cplx_of (integrableOn_kernelJ_mul hU hsub hg.re)
-    (integrableOn_kernelJ_mul hU hsub hg.im)).congr fun x => by
-      rw [one_tmul_mul_eq_cplx, cDiracJ, complexifyRe_cplx, complexifyIm_cplx]
+  (cInt_kernelJ_vol_of_isCompact (isCompact_closure_domainInner D) hU hsub hg).mono_set
+    subset_closure
 
 /-! ### The kernel identities -/
 
@@ -929,7 +964,7 @@ theorem hermKernel_vol_entry {R : Type*} [Ring R] [Algebra ℂ R] (e j D₁ J₁
     mul_smul_comm, neg_mul, smul_add, smul_sub, smul_neg, smul_smul, neg_add, neg_sub]
   constructor <;> match_scalars <;> ring_nf <;> simp only [Complex.I_sq] <;> ring
 
-private theorem hermVolIntegrand_eq (Y : 𝔼) (g₁ g₂ : 𝔼 → 𝔸) (x : 𝔼) :
+theorem hermVolIntegrand_eq (Y : 𝔼) (g₁ g₂ : 𝔼 → 𝔸) (x : 𝔼) :
     circMul (hermKernel (x - Y), hermKernelDagger (x - Y))
       (hDiracZ g₁ x + hDiracZDagger g₂ x, hDiracZDagger g₁ x + hDiracZ g₂ x) =
       ((1 / 2 : ℂ) • (((1 : ℂ) ⊗ₜ fundamentalSolution _ (x - Y) * cDirac g₁ x -

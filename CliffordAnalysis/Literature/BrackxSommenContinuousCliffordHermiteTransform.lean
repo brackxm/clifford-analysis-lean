@@ -69,7 +69,7 @@ the definitions of the windowed Fourier transform in higher dimension ("can be d
 manner", p. 11), of monogenicity and of the CK product.
 
 The section *Errata* states the printed forms that the library refutes, each proved by one
-declaration (`decisions.md` D25).
+declaration.
 
 This file is [BSch]'s reference key: `references.md` points here and records how the paper was read.
 -/

@@ -11,7 +11,7 @@ public import ClassicalAnalysis.SeveralComplex.PolydiscRunge
 /-!
 # The `∂̄`-problem on a polydisc and on `ℂⁿ`
 
-Stage S2b of the `∂̄`-problem (plan item 82), its third part: Hörmander's exhaustion argument
+The third step of the `∂̄`-problem, its third part: Hörmander's exhaustion argument
 (*An Introduction to Complex Analysis in Several Variables*, proof of Theorem 2.3.3), in every
 degree `q ≥ 1`. For an increasing sequence of polydiscs `D_m = ∏ⱼ B(cⱼ, ρ_m,ⱼ)`,
 `ρ_m < ρ_{m+1}`, with union `Ω`, a smooth `∂̄`-closed form on `Ω` with no component of degree `0`

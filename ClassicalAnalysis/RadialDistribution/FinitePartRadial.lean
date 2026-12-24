@@ -11,7 +11,7 @@ public import ClassicalAnalysis.Sphere.SphereIntegralRadialTaylor
 /-!
 # The distributions `T_λ = Fp r^λ` and `U_λ = ω Fp r^λ` through the spherical means
 
-[BDKS05, §§3–4] (plan item 10, `F2`), at `p = 0`: for a test function `φ` on `ℝ^m`,
+[BDKS05, §§3–4], at `p = 0`: for a test function `φ` on `ℝ^m`,
 
 `⟨T_λ, φ⟩ = a_m ⟨Fp r₊^{λ+m−1}, Σ⁰[φ]⟩`,  `⟨U_λ, φ⟩ = a_m ⟨Fp r₊^{λ+m−1}, Σ¹[φ]⟩`,
 

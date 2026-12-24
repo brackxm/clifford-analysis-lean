@@ -354,6 +354,39 @@ private theorem spinorProj_of_mem (hI : I * I = I) {v : ℤ} (hv0 : 0 ≤ v) (hv
   rw [e] at this
   exact this
 
+/-- **The spinor parts are independent**: `S^{(v)}`, `v = 0, …, n`, lie in the distinct eigenspaces
+of `x ↦ β x` ([BDeSL12, (6), p. 306]). -/
+theorem iSupIndep_spinorPart : iSupIndep fun v : Fin (n + 1) => spinorPart 𝔊 I v := by
+  have hinj : Function.Injective fun v : Fin (n + 1) => (n : ℂ) - ((v : ℕ) : ℤ) := by
+    intro v w h
+    simp only [Int.cast_natCast, sub_right_inj, Nat.cast_inj] at h
+    exact Fin.ext h
+  exact iSupIndep.mono (iSupIndep.comp
+    (Module.End.eigenspaces_iSupIndep (LinearMap.mulLeft ℂ 𝔊.spinElt)) hinj) fun v => inf_le_right
+
+/-- **`S = ⊕_{v=0}^n S^{(v)}`**: for an idempotent `I`, the spinor space `S = A I` is the sum of its
+parts `S^{(v)}` ([BDeSL12, (6), p. 306]), through the Lagrange projections `spinorProj`. -/
+theorem iSup_spinorPart (hI : I * I = I) :
+    ⨆ v : Fin (n + 1), spinorPart 𝔊 I v = LinearMap.range (LinearMap.mulRight ℂ I) := by
+  classical
+  refine le_antisymm (iSup_le fun v => inf_le_left) ?_
+  rintro x ⟨y, rfl⟩
+  have hsum : ∑ v : Fin (n + 1), spinLagrange n v = 1 := by
+    have h1 := Lagrange.sum_basis (s := Finset.range (n + 1)) (v := fun i : ℕ => (i : ℂ))
+      (fun i _ j _ h => by simpa using h) ⟨0, by simp⟩
+    rw [← h1, ← Fin.sum_univ_eq_sum_range (fun i => Lagrange.basis (Finset.range (n + 1))
+      (fun i : ℕ => (i : ℂ)) i), ← Equiv.sum_comp Fin.revPerm]
+    refine Finset.sum_congr rfl fun v _ => ?_
+    simp only [spinLagrange, Fin.revPerm_apply, Fin.val_rev]
+    congr 1
+    omega
+  have hx : ∑ v : Fin (n + 1), spinorProj 𝔊 I v (y * I) = y * I := by
+    simp only [spinorProj_apply, ← Finset.sum_mul, ← map_sum, hsum, map_one, one_mul, mul_assoc,
+      hI]
+  rw [LinearMap.mulRight_apply, ← hx]
+  exact Submodule.sum_mem _ fun v _ => Submodule.mem_iSup_of_mem v
+    (spinorProj_mem (by omega) (by have := v.isLt; omega) _)
+
 end Spinor2
 
 /-! ## The `S`-valued polynomials -/

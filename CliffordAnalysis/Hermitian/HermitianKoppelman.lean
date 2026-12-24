@@ -483,14 +483,6 @@ private theorem reF_cTeodJ_eq (u : 𝔼 → 𝔸) :
     simp only [reF, imF, cTeodJ, cInt_one_tmul_mul, neg_cplx, complexifyRe_cplx, complexifyIm_cplx,
       euclidTeodorescuJ, map_neg]
 
-private theorem reF_cDirac (F : 𝔼 → 𝔸) : reF (cDirac F) = smoothDirac (reF F) ∧
-    imF (cDirac F) = smoothDirac (imF F) := by
-  constructor <;> funext x <;> simp [reF, imF, cDirac]
-
-private theorem reF_cDiracJ (F : 𝔼 → 𝔸) : reF (cDiracJ F) = rotDirac (sJSpin n) (reF F) ∧
-    imF (cDiracJ F) = rotDirac (sJSpin n) (imF F) := by
-  constructor <;> funext x <;> simp [reF, imF, cDiracJ]
-
 /-- The mixed boundary operators `∫_{∂Ω} E|(W − Z) dσ_W g` and `∫_{∂Ω} E(W − Z) dσ_{W|} g`. -/
 def mixedCauchyB₁ (D : SmoothDomain (n + 1 + n + 1)) (g : 𝔼 → 𝔸) (Y : 𝔼) : 𝔸 :=
   hIntegral D (fun ζ => (1 : ℂ) ⊗ₜ (rotFundamentalSolution (sJSpin n) (𝔢 ζ - Y) *
@@ -547,7 +539,7 @@ theorem mixedKoppelman_complex (hU : IsOpen U) (hsub : closure (domainInner D) �
     simp only [map_sub, map_add, (complexifyRe_mixedCauchyB₁ _ _).1, (complexifyRe_mixedCauchyB₂ _
         _).1,
       (complexify_cTeod _ _ _).1, (complexify_cTeodJ _ _).1, cDirac, cDiracJ, complexifyRe_cplx,
-      (reF_cDirac _).1, (reF_cDiracJ _).1, (reF_cTeod _ _).1, (reF_cTeodJ_eq _).1,
+      reF_cDirac _, reF_cDiracJ _, (reF_cTeod _ _).1, (reF_cTeodJ_eq _).1,
       LinearEquiv.apply_symm_apply]
   · apply (𝔈).injective
     simp only [map_zero]
@@ -555,7 +547,7 @@ theorem mixedKoppelman_complex (hU : IsOpen U) (hsub : closure (domainInner D) �
     simp only [map_sub, map_add, (complexifyRe_mixedCauchyB₁ _ _).2, (complexifyRe_mixedCauchyB₂ _
         _).2,
       (complexify_cTeod _ _ _).2, (complexify_cTeodJ _ _).2, cDirac, cDiracJ, complexifyIm_cplx,
-      (reF_cDirac _).2, (reF_cDiracJ _).2, (reF_cTeod _ _).2, (reF_cTeodJ_eq _).2,
+      imF_cDirac _, imF_cDiracJ _, (reF_cTeod _ _).2, (reF_cTeodJ_eq _).2,
       LinearEquiv.apply_symm_apply]
 
 

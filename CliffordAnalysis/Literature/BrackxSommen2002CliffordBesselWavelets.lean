@@ -68,7 +68,7 @@ Clifford group, the even subalgebra and monogenicity (p. 4).  The remark that `�
 stated for `φ` in `ℂ_m`.
 
 The section *Errata* states the printed forms that the library refutes, each proved by one
-declaration (`decisions.md` D25).
+declaration.
 
 This file is [BS02]'s reference key: `references.md` points here and records how the paper was read.
 -/

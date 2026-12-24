@@ -486,17 +486,21 @@ theorem eval_inner_eq_sum_funkHeckeCoefficient_mul_zonalKernel (F : Polynomial �
 `λ_k(F) = ∫ F(⟨ω, η⟩) C_k^μ(⟨ω, η⟩) dσ(ω) / C_k^μ(1)` for every `η`, the Funk–Hecke formula
 for `Y = C_k^μ(⟨·, η⟩)`. -/
 theorem funkHeckeCoefficient_eq_integral_gegenbauerPolynomial (hn : 3 ≤ n) {F : ℝ → ℝ}
-    (hF : Continuous F) (k : ℕ) (η : unitSphere n) :
+    (k : ℕ) (η : unitSphere n) :
     funkHeckeCoefficient n k F =
       (∫ ω, F (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) *
           (gegenbauerPolynomial (((n : ℝ) - 2) / 2) k).eval
             (inner ℝ (ω : EuclideanSpace ℝ (Fin n)) η) ∂sphereMeasure n) /
         (gegenbauerPolynomial (((n : ℝ) - 2) / 2) k).eval 1 := by
-  have h := integral_comp_inner_mul_sphericalHarmonic hF
-    (gegenbauerPolynomial_inner_mem_sphericalHarmonicSubmodule hn k η) η
-  beta_reduce at h
-  rw [real_inner_self_eq_norm_sq, mem_unitSphere_iff.1 η.2, one_pow] at h
-  rw [h, mul_div_cancel_right₀ _ (gegenbauerPolynomial_eval_one_pos hn k).ne']
+  have hn' : (3 : ℝ) ≤ n := by exact_mod_cast hn
+  have hk : (0 : ℝ) ≤ k := k.cast_nonneg
+  have ha : 0 < (2 * k + n - 2) / ((n - 2) * (sphereMeasure n).real Set.univ) :=
+    div_pos (by linarith) (mul_pos (by linarith) (sphereMeasure_real_univ_pos (by omega)))
+  rw [funkHeckeCoefficient_eq k F η]
+  simp_rw [zonalKernel_eq_gegenbauerPolynomial hn k]
+  rw [real_inner_self_eq_norm_sq, mem_unitSphere_iff.1 η.2, one_pow]
+  simp_rw [mul_left_comm (F _)]
+  rw [integral_const_mul, mul_div_mul_left _ _ ha.ne']
 
 /-- **The Funk–Hecke formula in Gegenbauer form**, `n ≥ 3`: for `Y ∈ H_k`,
 `∫ F(⟨ω, η⟩) Y(ω) dσ(ω) = (∫ F(⟨ζ, η⟩) C_k^μ(⟨ζ, η⟩) dσ(ζ) / C_k^μ(1)) Y(η)`. -/
@@ -509,7 +513,7 @@ theorem integral_comp_inner_mul_sphericalHarmonic_eq_gegenbauer (hn : 3 ≤ n) {
             (inner ℝ (ζ : EuclideanSpace ℝ (Fin n)) η) ∂sphereMeasure n) /
         (gegenbauerPolynomial (((n : ℝ) - 2) / 2) k).eval 1 * Y η := by
   rw [integral_comp_inner_mul_sphericalHarmonic hF hY η,
-    funkHeckeCoefficient_eq_integral_gegenbauerPolynomial hn hF k η]
+    funkHeckeCoefficient_eq_integral_gegenbauerPolynomial hn k η]
 
 /-- **The expansion in Gegenbauer polynomials**, `n ≥ 3`: for a real polynomial `F`,
 `F(⟨ω, η⟩) = ∑_{k ≤ deg F} λ_k(F) (2k + n − 2)/((n − 2) σ(S^{n−1})) C_k^μ(⟨ω, η⟩)`. -/
@@ -607,7 +611,7 @@ theorem funkHeckeCoefficient_eq_intervalIntegral (hn : 3 ≤ n) (F : Polynomial 
             (1 - t ^ 2) ^ (((n : ℝ) - 3) / 2) := by
   obtain ⟨u, hu⟩ := unitSphere_nonempty (by omega : 0 < n)
   set η : unitSphere n := ⟨u, hu⟩
-  rw [funkHeckeCoefficient_eq_integral_gegenbauerPolynomial hn F.continuous k η]
+  rw [funkHeckeCoefficient_eq_integral_gegenbauerPolynomial hn k η]
   simp_rw [← Polynomial.eval_mul]
   rw [integral_eval_inner_eq_gegenbauerIntegral hn _ η, gegenbauerIntegral,
     show ((n : ℝ) - 2) / 2 - 1 / 2 = ((n : ℝ) - 3) / 2 by ring, mul_div_assoc,

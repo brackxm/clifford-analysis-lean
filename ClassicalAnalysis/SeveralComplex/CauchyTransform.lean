@@ -12,7 +12,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 /-!
 # The Cauchy transform: the one-variable `∂̄`-problem, with parameters
 
-Stage S1 of the `∂̄`-problem (plan item 82): the classical solution of `∂u/∂z̄ = g` (Hörmander,
+The first step of the `∂̄`-problem: the classical solution of `∂u/∂z̄ = g` (Hörmander,
 *An Introduction to Complex Analysis in Several Variables*, Theorem 1.2.2; the Pompeiu lemma that
 [BDeSLS13, Lemma 3, p. 7] quotes). For `g` compactly supported on `ℂ`, the Cauchy transform
 

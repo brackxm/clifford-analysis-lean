@@ -31,7 +31,6 @@ different centres therefore agree where both are defined, and glue:
   `|x₀ − t₀| + ‖𝕄‖ |x| < r`, `∑_j φ⁽ʲ⁾(x₀)/Π_j xʲ Pₖ(x)` converges to `GCK_k[φ Pₖ]`, by exchanging
   the double series; `generalizedCKOrderSeries_eq_generalizedCKOrderAnalytic`,
   `generalizedCKOrderSeriesRight_eventuallyEq`.
-* `smoothCKRightDirac_congr_of_eventuallyEq` — `∂₀ + D_r` only sees the germ.
 * `contDiffOn_ckCoordinates_generalizedCKOrderSeriesRight`,
   `smoothCKRightDirac_generalizedCKOrderSeriesRight` — **`ψ = T_k⁻¹(φ)` for `φ` analytic about
   several centres**: `∑_j φ⁽ʲ⁾/Π_j P̃ₖ xʲ` is smooth and right monogenic on the union of the regions
@@ -344,18 +343,6 @@ variable {n : ℕ}
 
 local notation "𝔈" => euclideanCliffordCoordinateEquiv (n + 1)
 local notation "ι₁" => CliffordAlgebra.ι (euclideanQuadraticForm (n + 1))
-
-/-- `∂₀ + D_r` only sees the germ of its argument. -/
-theorem smoothCKRightDirac_congr_of_eventuallyEq
-    {F G : ℝ × EuclideanPoint (n + 1) → EuclideanCliffordAlgebra (n + 1)}
-    {p : ℝ × EuclideanPoint (n + 1)} (h : F =ᶠ[𝓝 p] G) :
-    smoothCKRightDirac F p = smoothCKRightDirac G p := by
-  obtain ⟨t, x⟩ := p
-  have ht : Tendsto (fun y : EuclideanPoint (n + 1) => (t, y)) (𝓝 x) (𝓝 (t, x)) :=
-    (continuous_const.prodMk continuous_id).tendsto x
-  have hx : (fun y => F (t, y)) =ᶠ[𝓝 x] fun y => G (t, y) := ht.eventually h
-  simp only [smoothCKRightDirac]
-  rw [smoothCKTimeDerivative_congr_of_eventuallyEq h, smoothRightDirac_congr_of_eventuallyEq hx]
 
 variable {k : ℕ} {P : CliffordPolynomial (n + 1)} {φ : ℝ → ℝ} {ι : Type*} {t₀ r : ι → ℝ}
   {a : ι → ℕ → ℝ}

@@ -5,7 +5,6 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.Forms.Coordinate
 public import CliffordAnalysis.Hardy.MetricDirac
 
 /-!

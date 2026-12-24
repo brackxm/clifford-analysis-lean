@@ -18,7 +18,7 @@ A real matrix `A : Fin n → Fin n → ℝ` acts on real polynomials by the subs
 points by `linearSubstMap A x = A x`, with `idMatrix`, the reflections
 `reflectionMatrix w = 1 − 2wwᵀ` (symmetric, involutive on points for `|w| = 1`).  Split out of
 `CliffordAnalysis/Polynomial/LinearSubstitution.lean`, `Polynomial/SpinAction.lean` and
-`Smooth/LinearSubstitution.lean` on 2026-12-02 (decision D26): the Clifford substitutions and the
+`Smooth/LinearSubstitution.lean` on 2026-12-02: the Clifford substitutions and the
 spin action are built on them there.
 -/
 

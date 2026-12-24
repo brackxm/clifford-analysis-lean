@@ -6,12 +6,13 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.SeveralComplex.Hartogs
+public import ClassicalAnalysis.Algebra.FiniteSums
 
 /-!
 # `(0, q)`-forms on `ℂⁿ` and the operator `∂̄`
 
-Stage S2b of the `∂̄`-problem (plan item 82), its first part. Following the convention of the
-design note (`dbar-design.md` §3), a `(0, q)`-form `f = ∑_K f_K dz̄_K` on `ℂⁿ = Fin n → ℂ` is the
+The third step of the `∂̄`-problem, its first part. Following the convention of the
+design note, a `(0, q)`-form `f = ∑_K f_K dz̄_K` on `ℂⁿ = Fin n → ℂ` is the
 family of its coefficients `f_K`, indexed by the subsets `K ⊆ {0, …, n − 1}`, all degrees at once
 (the degree of `f_K dz̄_K` is `#K`); `dz̄_K = dz̄_{k₁} ∧ ⋯ ∧ dz̄_{k_q}` for `K = {k₁ < ⋯ < k_q}`.
 Then `dz̄ₖ ∧ dz̄_{K ∖ k} = ε(k, K) dz̄_K` with the Koszul sign `ε(k, K) = (−1)^{#{i ∈ K, i < k}}`, and
@@ -122,15 +123,8 @@ theorem dbarForm_add {f g : DbarForm n} {z : Fin n → ℂ} (hf : ∀ K, Differe
 
 /-- A finite double sum of an antisymmetric family vanishes. -/
 theorem sum_sum_eq_zero_of_antisymm {ι : Type*} (s : Finset ι) (b : ι → ι → ℂ)
-    (h : ∀ i ∈ s, ∀ j ∈ s, b i j = -b j i) : ∑ i ∈ s, ∑ j ∈ s, b i j = 0 := by
-  have h2 : ∑ i ∈ s, ∑ j ∈ s, b i j = -∑ i ∈ s, ∑ j ∈ s, b i j := by
-    calc ∑ i ∈ s, ∑ j ∈ s, b i j = ∑ i ∈ s, ∑ j ∈ s, -b j i :=
-          Finset.sum_congr rfl fun i hi => Finset.sum_congr rfl fun j hj => h i hi j hj
-      _ = -∑ i ∈ s, ∑ j ∈ s, b i j := by
-          rw [Finset.sum_comm]
-          simp only [Finset.sum_neg_distrib]
-  have : (2 : ℂ) * ∑ i ∈ s, ∑ j ∈ s, b i j = 0 := by linear_combination h2
-  simpa using this
+    (h : ∀ i ∈ s, ∀ j ∈ s, b i j = -b j i) : ∑ i ∈ s, ∑ j ∈ s, b i j = 0 :=
+  sum_sum_eq_zero_of_antisymm_on ℂ s b h
 
 /-- **`∂̄² = 0`** on forms of class `C²`. -/
 theorem dbarForm_dbarForm {f : DbarForm n} (hf : ∀ K, ContDiff ℝ 2 (f K)) (K : Finset (Fin n))

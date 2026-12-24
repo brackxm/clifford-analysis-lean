@@ -57,7 +57,7 @@ is `Spherical/Polyaxial/PolyaxialOrthogonality.lean`. The `L²` decomposition on
 the origin is `Polyaxial/PolyaxialExpansion.lean`.
 
 The block radius `blockRadiusSq S = ∑_{j ∈ S} x_j²` is `ClassicalAnalysis/Sphere/PolySphere.lean`
-(2026-12-02, decision D26).
+(2026-12-02).
 
 See the reference key in `references.md`.
 -/

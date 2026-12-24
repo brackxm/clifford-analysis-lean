@@ -87,7 +87,7 @@ restated from [3] = [BDS04] (`Literature/BrackxEtAl2004SphericalMeans.lean`); th
 anymore" (commentary; `F` permuting `{T*_λ}` is Proposition 4.1).
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25).
+its failure, each proved by one declaration.
 
 This file is [BDeS04b]'s reference key: `references.md` points here and records how the paper was
 read.

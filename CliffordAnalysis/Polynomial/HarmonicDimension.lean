@@ -32,7 +32,7 @@ subtracted binomial has nothing to subtract from, and the answers are `2^n` (the
 
 ## Non-triviality
 
-The audits record that non-triviality was proved only for the *scalar* harmonic submodules, so
+The review recorded that non-triviality was proved only for the *scalar* harmonic submodules, so
 that nothing ruled out the Clifford-valued Fischer decomposition being a statement about zero
 modules.  Two theorems here close that, and neither needs the scalar layer:
 

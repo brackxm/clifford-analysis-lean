@@ -12,8 +12,12 @@ public import CliffordAnalysis.Hermitian.HalfSpaceHilbertKernel
 # [BDKDeSDeSS07]: A new Hilbert transform in Hermitean Clifford analysis
 
 F. Brackx, B. De Knock, H. De Schepper, N. De Schepper and F. Sommen, "A new Hilbert transform in
-Hermitean Clifford analysis," preprint, Clifford Research Group, Ghent University, January 2007
-(no publication record in Crossref). Read on the corpus' latest version, the five-author TeX
+Hermitean Clifford analysis," preprint, Clifford Research Group, Ghent University, January 2007;
+published in *Function Spaces in Complex and Clifford Analysis* (Proceedings of the 14th
+International Conference on Finite or Infinite Dimensional Complex Analysis and Applications, Hue,
+2006), National University Publishers, Hanoi, 2008, zbMATH 1158.30034, which lists four authors,
+without N. De Schepper (no record in Crossref; the published pages are not in the corpus, so the
+pins below are the preprint's). Read on the corpus' latest version, the five-author TeX
 source and its PDF of 26 January 2007 (16 pp., unnumbered; the PDF's pages are cited); an earlier
 four-author PDF of 24 January 2007 has the same text. §3, pp. 5–6: Propositions 3.1–3.2. §4,
 pp. 6–7: Proposition 4.1. §5, pp. 7–12: Lemma 5.1, (5.1), the kernel `K(X̲)` of p. 8,

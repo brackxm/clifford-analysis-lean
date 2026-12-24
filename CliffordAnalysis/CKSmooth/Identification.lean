@@ -587,8 +587,8 @@ theorem ckIdentificationPolynomial_injective : Function.Injective (ckIdentificat
     (MvPolynomial.rename_injective _ ckVariableEmbedding_injective)
 
 /-- **CK-monogenic is monogenic on `ℝ^{n+1}`, algebraically**: `(∂₀ + D) F = 0` exactly when the
-identified polynomial `Φ(F)` on `ℝ^{n+1}` is monogenic, `D_{n+1} Φ(F) = 0`. This is `R9` item 4 at
-the polynomial level. -/
+identified polynomial `Φ(F)` on `ℝ^{n+1}` is monogenic, `D_{n+1} Φ(F) = 0`. This is the
+identification at the polynomial level. -/
 theorem ckDirac_eq_zero_iff_polynomialDirac_ckIdentificationPolynomial (F : CKPolynomial n) :
     ckDirac F = 0 ↔ polynomialDirac (ckIdentificationPolynomial n F) = 0 := by
   rw [polynomialDirac_ckIdentificationPolynomial]

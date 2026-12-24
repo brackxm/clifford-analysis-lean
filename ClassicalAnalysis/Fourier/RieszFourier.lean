@@ -13,7 +13,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 /-!
 # The Fourier transform of `|x|^{−a}`
 
-Towards [DDG23, Theorem 4.4] for even `n` (plan item 6), which rests on the Fourier transforms of
+Towards [DDG23, Theorem 4.4] for even `n`, which rests on the Fourier transforms of
 the powers `x^{−k}` of the paravector. mathlib's Fourier multipliers need symbols of temperate
 growth, so the transform of the homogeneous function `|x|^{−a}` is computed directly, on a
 finite-dimensional real inner product space `V` of dimension `d`, with mathlib's normalization

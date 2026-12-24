@@ -1,8 +1,8 @@
-# Mathematical references: what was read, and the level of each pin
+# Source reading notes and reference key
 
 The [source reading notes](#source-reading-notes) identify the versions and sections consulted.
 The [reference key](#reference-key) records statement-level attributions and their verification
-status. See also the [literature overview](literature.md) and [errata](errata.md).
+status. See also the [bibliography](bibliography.md) and [errata](errata.md).
 
 ## Source reading notes
 
@@ -211,12 +211,13 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   forms refuted: (6) and (10) (pp. 7, 8, 14) and the extrema of the finite rod (p. 17), as in
   [BDeSS03]; in (9) (p. 14) the norm in the Gaussian is not squared.
 
-- **[BDeSS10] — read in full (the authors' LaTeX source with its preprint PDF, 11 pp., and the
-  journal version, 12 pp.).** F. Brackx, N. De Schepper and F. Sommen, "The Clifford–Fourier
-  integral kernel in even dimensional Euclidean space," *Journal of Mathematical Analysis and
-  Applications* 365 (2010), no. 2, 718–728, doi:10.1016/j.jmaa.2009.12.008 (Zbl 1208.42003). Cited
-  by the journal's pages; the two versions agree section by section. §2, pp. 719–720: the Clifford
-  setting and the Clifford–Hermite basis, (1)–(4). §3, pp. 720–721: the Clifford–Fourier transform,
+- **[BDeSS10] — read in full (the journal version, 11 pp., pp. 718–728, with the authors' LaTeX
+  source and Elsevier's author copy of the article, 12 pp.; no preprint PDF in the corpus).** F.
+  Brackx, N. De Schepper and F. Sommen, "The Clifford–Fourier integral kernel in even dimensional
+  Euclidean space," *Journal of Mathematical Analysis and Applications* 365 (2010), no. 2, 718–728,
+  doi:10.1016/j.jmaa.2009.12.008 (Zbl 1208.42003). Cited by the journal's pages; the LaTeX source
+  and the journal version agree section by section. §2, pp. 719–720: the Clifford setting and the
+  Clifford–Hermite basis, (1)–(4). §3, pp. 720–721: the Clifford–Fourier transform,
   (5)–(6). §4, pp. 721–722: the Fourier–Bessel transform, Propositions 1–2, its spectra. §5,
   pp. 722–726: the eigenvalues, (7), the operators `Q(−Γ)`, Remark 1, (8)–(9). §6, pp. 726–727:
   Theorem 1, (10)–(12), the kernels for `m = 2, 4, 6`. The formulas were checked on the source and
@@ -277,8 +278,40 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   anisotropic Fourier transform, (P1)–(P6) with (4). §5, pp. 451–452: the mother metric. Printed
   forms refuted: `∂_g E_g = δ`, `Δ_g F_g = δ` and `D_g C_g = ē₀e⁰δ`, each missing `1/√det G̃`
   (p. 448); the limits of `Q_g` and `𝒬_g[f]`, missing the term `wδ` for `g₀ₖ ≠ 0` (p. 449); and the
-  Plemelj–Sokhotski formulae (3), `±½ē₀e⁰f` for `±½f` (pp. 449–450).
+  Plemelj–Sokhotski formulae (3), `±½ē₀e⁰f` for `±½f` (pp. 449–450). The conference version, "A
+  multidimensional Hilbert transform in anisotropic Clifford analysis," in K. Gürlebeck and C. Könke
+  (eds.), *17th International Conference on the Application of Computer Science and Mathematics in
+  Architecture and Civil Engineering* (IKM 2006), Weimar, 12–14 July 2006 (bibliographic data from
+  the PDF's header), was read in full as a version of the same paper (15 pp., cited by its PDF pages,
+  the page images of pp. 3–15 checked): the same sections and main statements, numbered Lemma 2.1,
+  Remark 2.2, Lemmas 3.1–3.2, Proposition 3.3, (3.1)–(3.7), Proposition 3.4; besides the journal
+  version's statements it has Lemma 2.1 with (2.1)–(2.7), Remark 2.2, `xy = −⟨x, y⟩_g + x ∧ y`, the
+  second forms of `C_g`, `P_g`, `Q_g` through `x⁰ + e⁰x̲`, the proofs of Lemmas 3.1–3.2 and
+  Proposition 3.3 with (3.2), and §4, the Hilbert transform of `exp(2πi⟨a, x̲⟩)` in the isotropic and
+  the anisotropic setting; all stated in the key file. It prints the journal version's errata of the
+  fundamental solutions and of the limits of `Q_g` and `𝒬_g[f]`, but (3.3) correctly as `±½f` (its
+  split of `C_g` and its limit of `Q_g` miss `ē₀e⁰` and `wδ`, and the two errors cancel). Printed
+  forms of the conference version refuted: `D_g = ∂ₓ₀ + ē₀∂̲_g` and `∂_g = e⁰D_g` (p. 6); the second
+  forms of `C_g`, `P_g`, `Q_g`, true only for `g₀₁ = ⋯ = g₀ₘ = 0` (pp. 6–7); the splits of `C_g` and
+  `𝒞_g[f]` without `ē₀e⁰` (pp. 6–7); `√(det G̃/(det G)³)` in the example for `√(det G̃/det G)`
+  (p. 13); and `g₀₀ − uᵀG⁻¹u = c/det G` for `c²/det G` (p. 15).
 
+- **[BDKD10] — read in full (2026-12-13; the authors' preprint, AGACSE 2008, LaTeX source and PDF, 26 pp.,
+  cited by its pages and equation numbers; page images of pp. 8, 9, 10, 17, 18, 20, 21, 22, 23 checked).**
+  F. Brackx,
+  B. De Knock and H. De Schepper, "Hilbert transforms in Clifford analysis," in E. Bayro-Corrochano and
+  G. Scheuermann (eds.), *Geometric Algebra Computing in Engineering and Computer Science*, Springer, London,
+  2010, 163–187, doi:10.1007/978-1-84996-108-0_9 (the data from Crossref). A survey. §1, pp. 1–4: the Hilbert
+  transform on the line, Proposition 1. §2, pp. 4–14: the Clifford–Hilbert transform, Proposition 2, Lemmas
+  1–2, the projections `C^±`, analytic signals and `ψ±`, monogenic extensions, Examples 1–2. §3, pp. 14–20: the
+  normalized distributions `T*`, `U*`, `V*`, `W*`, the first generalization (the kernels `T_{−m−p,p}`, …,
+  their symbols and `T ∗ T`) and the second (`E_p`, Propositions 3–5, Lemma 3, Corollary 1). §4, pp. 20–23:
+  the anisotropic Hilbert transform, (P1)–(P6), the mother metrics, the example. §5, pp. 23–24: conclusion.
+  It repeats errata of the originals: §3.1's "no analogue of P(4)", Proposition 3 (i) and Lemma 3 of
+  [BDKD05b], §3.1's "not unitary" of [BDKD05bb], and (107), (120), (126) of [BDKD07b]'s conference version;
+  new: (30) (v) prints `ie₀ω` for `iē₀ω` (p. 8), (48) drops the sign of the Cauchy integral in `ℝ^{m+1}_−`
+  (p. 10), (108) calls `E_G̃` the fundamental solution of `D_G̃` without the factor `ē₀e⁰/√det G̃` (p. 20),
+  (116) prints `⟨x, x⟩_G` for `|x|_G` and (117) drops `g⁰⁰` (p. 21); see the [errata](errata.md).
 - **[BDeSSV09] — read in full (the authors' preprint, 18 pp., printed pages 1–17 equal to the
   PDF pages; the five errata checked on the page images).** F. Brackx, H. De Schepper, F. Sommen
   and L. Van de Voorde, "Discrete Clifford analysis: a germ of function theory," in I. Sabadini,
@@ -292,6 +325,17 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   Printed forms refuted: the range `]−1/4, 1/4]` of the umbrella (p. 5); `Δⱼ^±[f]` for `Δⱼ^∓[f]` in
   Lemma 4.2 (p. 9); the order `(ψ_B∂̌)E(x − y)` in Theorems 4.6 and 4.7 (pp. 11–12); and (4.6)
   "wherever `G(ξ) ≠ 0`" (p. 13).
+
+- **[BDeSL12] — read in full (2026-12-14; the printed version in the corpus, PDF, 4 pp., pdfTeX of 2012-06-29,
+  cited by its pages 304–307 and equation numbers (1)–(8), with the authors' TeX source of a draft; page images of
+  pp. 304–307 checked).** F. Brackx, H. De Schepper and R. Lávička, "Branching of monogenic polynomials," in
+  *Numerical Analysis and Applied Mathematics (ICNAAM 2012)*, AIP Conf. Proc. **1479** (2012), 304–307,
+  doi:10.1063/1.4756123 (the data from Crossref). An overview of orthogonal Appell bases built by branching:
+  the introduction, p. 304 (holomorphic functions on the disc); spherical harmonics, p. 305 ((1)–(3), the
+  display); spherical monogenics, p. 305 (Theorem 1, (4)–(5)); Hermitian monogenics, p. 306 ((6), Theorem 2,
+  (7), read off [BDeSL15]); Hodge–de Rham systems, pp. 306–307 (Theorem 3, (8)). Errata: the `H`-invariant
+  subspaces of `𝒞ℓ_m` and the inequivalence of the `𝒞ℓ^s_m` fail for odd `m`, and Theorem 3 fails for
+  `s = 0` and `s = m` (p. 307); see the [errata](errata.md).
 
 - **[BDeSSV09b] — read in full (the published version, 17 pp., PDF pages 1–17 the printed pages
   55–71; the three errata checked on the page images).** F. Brackx, H. De Schepper, F. Sommen and
@@ -397,6 +441,21 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   eigenvalues of `∂⌋`, `∂ᶜ⌋`, `∂*⌉`, `∂*ᶜ⌉` through Table 3, the Hodge star in its Clifford form
   with Definition 6.1 through [BDS05], `m = 2n` (departures). Statement key:
   `Literature/BrackxEtAl2011DifferentialFormsMultivector.lean`.
+- **[BDeSS11b] — read in full (the authors' preprint PDF of 2010-03-04 in the corpus, 17 pp., its
+  pages cited; the LaTeX source beside it, misnamed "Angebra", is the same text; the erratum checked on
+  the page image of p. 14).** F. Brackx, H. De Schepper and V. Souček, "On the structure of complex
+  Clifford algebra," *Advances in Applied Clifford Algebras* **21**(3) (2011), 477–492,
+  https://doi.org/10.1007/s00006-010-0270-4 (bibliographic data from Crossref). §1, pp. 1–3:
+  introduction. §2, pp. 3–7: `ℂ_{2n}`, the Witt basis, the Grassmann splitting `⋀^{p,q}_{2n}`, Figure 1.
+  §3, pp. 7–11: Lemma 3.1, the spinor spaces `𝕊`, the dual spinor spaces `𝕋`, `β`, `βᶜ`, `ω`, Lemma 3.2,
+  Corollary 3.3, Lemma 3.4, Corollary 3.5, the homogeneous parts and their exact sequences, the cells
+  `𝕌^{(s,v)}`, Figure 2. §4, pp. 11–13: Definition 4.1, Lemmas 4.2–4.3, Proposition 4.4, `ℂ^{(j)}_{2n}`,
+  `𝔸^{(j)}_{2n}`. §5, pp. 13–14: Definition 5.1, Propositions 5.2–5.3, `𝔹^{(k)}_{2n}`. §6, pp. 14–15:
+  `ℂ^{(j,k)}_{2n}`. Printed form refuted: `μω = ½(j − k)μ` on `ℂ^{(j,k)}_{2n}` (p. 14). The Grassmann
+  vectors as ordered products by index, the exact sequences read as kernel-equals-image statements
+  (those of §2 with `x ∧ λ = ½(xλ + λ̃x)`, `x • λ = ½(xλ − λ̃x)`), the four-fold wedge of p. 13 as a product,
+  `𝕌^{(s,v)} = 𝕊^{(v)} ∩ 𝕋^{(s)}` on p. 12 read through the definition (departures). Statement key:
+  `Literature/BrackxEtAl2011ComplexCliffordStructure.lean`.
 - **[BDKDeS09] — read in full (the authors' preprint in the corpus, 14 pp., its pages cited; pp. 4–5
   and 7–12 checked on the page images).** F. Brackx, B. De Knock and H. De Schepper, "The Hermitean
   Hilbert–Dirac connection," *Advances in Applied Clifford Algebras* **19**(2) (2009), 211–224,
@@ -429,8 +488,9 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   and Corollary 1 in the smooth function theory and on `L²(Γ)`. Printed forms refuted: `P⁺_Γ + P⁻_Γ =
   I` and `[P^±_Γ]² = P^±_Γ` (p. 7), the representations of Theorem 5 (p. 10), of (7)–(10) (p. 11)
   and of Theorem 6 (p. 12), each missing a power of `c = (−1)^{n(n+1)/2}(2i)ⁿ`. The solution of
-  Theorem 5 in `W₂ᵏ(Ω)`, "`W₂^{k+1}`" holding iff `G ∈ W₂^{k+½}(Γ)` (departure). Statement key:
-  `Literature/AbreuBlayaEtAl2014DirichletTypeProblems.lean`.
+  Theorem 5 in `W₂ᵏ(Ω)`, "`W₂^{k+1}`" holding iff `G ∈ W₂^{k+½}(Γ)` (departure). On the unit ball
+  the Remark's (iv) holds for the Cauchy integral of §3 (i), read through its `L²(B)` coordinates.
+  Statement key: `Literature/AbreuBlayaEtAl2014DirichletTypeProblems.lean`.
 - **[ABBDeSS12] — read in full (the authors' version in the corpus, TeX source and its PDF,
   10 pp., its pages cited; the submitted version of 2011, 11 pp., agrees; pp. 4–7 checked on the page
   images).** R. Abreu Blaya, J. Bory Reyes, F. Brackx, H. De Schepper and F. Sommen, "Hölder norm
@@ -467,18 +527,289 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   are proved for smooth functions with `θ_k = −g(|X|)/σ`, `g` the singular solution of the radial
   Helmholtz equation on `(0, ∞)`, in place of the Hankel function: the Borel–Pompeiu formula of
   `∂_X + k` by Stokes' theorem off a small ball with the small-sphere limit, the Teodorescu inversion
-  of `∂_X + k`, both rotated by `s_J` and assembled. The Hölder theory, the weakly singular part and
+  of `∂_X + k`, both rotated by `s_J` and assembled. The outgoing radial profile of `θ_k` is built from
+  the Poisson-type integral of the Hankel function, `∫₀^∞ e^{−r(t − ik)}(t² − 2ikt)^{n−3/2} dt` in
+  `ℝ^{2n}`: the radial equation, the normalization of a fundamental solution at the origin, the decay
+  `O(|X|^{−(2n−1)/2})` of p. 10 and the Sommerfeld radiation condition. On the unit sphere the space
+  `C^{0,ν}(Γ)` of circulant matrix functions with `ν`-Hölder entries is built as a complete normed
+  algebra, the product of circulant matrices pointwise, `‖GΦ‖ ≤ ‖G‖‖Φ‖` as the proof of Theorem 9 uses
+  it. Propositions 1–3 hold for every radial profile with the singular specification, and so for the
+  paper's outgoing kernel `𝓔_K = −(E_k + iE|_k)`, `E_k = 1 ⊗ E_re + i ⊗ E_im`, by linearity in the
+  profile: the real part of the outgoing profile has that specification, the imaginary part is regular.
+  Near the origin `𝓔_K − 𝓔 = O(|X|^{2−2n})` for `n ≥ 2`, the consequence the paper draws from (7)–(8);
+  `ℝ²` (`n = 1`), where `θ`, `θ_k` and `𝓔_K − 𝓔` are logarithmic at the origin, is not covered. On
+  p. 9 (checked on the page image) `θ_k = θ + O(|X|^{−2n+4})` fails for `n = 1` (`θ_k − θ` tends to
+  a nonzero constant) and `n = 2` (a `k² log|X|` term), a departure, as the library has no expansion
+  of Bessel `Y` at the origin.
+  "Vanishes at infinity" in §5 is read as the radiation condition of the parts `g₁ ∓ g₂`
+  (`O(|X|^{−(2n−1)/2})` with `(1 + iX̂)(g₁ − g₂)`, `(1 + iX̂|)(g₁ + g₂)` of order `o(|X|^{−(2n−1)/2})`);
+  the exterior Cauchy integrals satisfy it, and the Cauchy formula in `Ω⁻` for radiating null
+  solutions continuous up to `Γ` is proved by Sommerfeld's argument on any smooth domain.
+  The Hölder theory, the weakly singular part and
   the operator forms of Propositions 1 and 3 on `C^{0,ν}(Γ)` are the hypotheses of `RiemannCalculus`,
-  from which Propositions 2 and 5, Theorems 5 and 7–9 and Corollary 2 are proved, Theorem 6 for any
-  normed space, Proposition 4 from Rellich's lemma as a hypothesis. Printed forms refuted: Proposition 1
-  with `𝒟` for `𝒟^𝒦` (p. 11), the sign of `𝓔_K − 𝓔` in the proof of Proposition 5 (p. 12), the
+  each on the class of functions on which the paper uses it, from which Propositions 2 and 5, Theorems 5 and 7–9 and Corollary 2 are proved, Theorem 6 for any
+  normed space. Remark 2, Rellich's lemma, is proved in the form of the lemma the paper cites (McIntosh–Mitrea,
+  Lemma 8.1): a `C²` solution of (2) outside a ball, with values in a real normed space and
+  `∫_{|X|=R}|g|² dσ → 0`, vanishes there, by spherical harmonics and an energy argument for the radial
+  equation; with it Proposition 4 for smooth `G₁₂` with entries `o(|X|^{−(2n−1)/2})`, and on matrix
+  distributions from Rellich's lemma as a hypothesis. Printed forms refuted: `θ = O(|X|^{−2n+2})`
+  at the origin for `n = 1` (p. 9; `θ = ln|X|/(2π)` in `ℝ²`), Proposition 1 with `𝒟` for `𝒟^𝒦` (p. 11), the sign of `𝓔_K − 𝓔` in the proof of Proposition 5 (p. 12), the
   solution (12) of Theorem 8 (p. 14) and the jump with (15) (p. 15), the last two missing
   `c = (−1)^{n(n+1)/2}(2i)ⁿ`. The normalization of `H^K_Γ` (the factor of `N` is left unspecified),
-  the decay class of Rellich's lemma and Proposition 4 (the printed `O(|X|^{−(2n−1)/2})` admits
-  `|X|^{1−n}J_{n−1}(k|X|)`), Theorem 8 for constant matrices commuting with the operators, and the
+  the decay `O(|X|^{−(2n−1)/2})` of Remark 2 and Proposition 4 read as `o(|X|^{−(2n−1)/2})` (pp. 10 and
+  12, checked on the page images; the printed form admits `|X|^{1−n}J_{n−1}(k|X|)`), Theorem 8 for constant matrices commuting with the operators, and the
   kernel of `C^K_Γ`, `T^K_Ω` read as `−𝓔_K(V − Z)` (the printed `𝓔_K(Z − V)` agrees at `k = 0`; for
   `k ≠ 0` it gives the statements for `𝒟^{−𝒦}`) are departures. Statement key:
   `Literature/AbreuBlayaEtAl2012HermitianHelmholtz.lean`.
+- **[ABBDeSS12c] — read in full (the authors' revision in the corpus, PDF of 2011-06-16, 15 pp.,
+  its pages cited, and its TeX source; pp. 5–6 and 10–13 checked on the PDF's pages).** R. Abreu
+  Blaya, J. Bory Reyes, F. Brackx, H. De Schepper and F. Sommen, "Cauchy integral formulae in
+  quaternionic Hermitean Clifford analysis," *Complex Analysis and Operator Theory* **6**(5) (2012),
+  971–985, https://doi.org/10.1007/s11785-011-0168-8. §1, pp. 1–2: introduction, the
+  Martinelli–Bochner formula. §2, pp. 2–5: `ℍ ≅ ℝ_{0,2}`, the involutions `α, β, γ`, `ℍ_m`, `λ†`, the
+  norm, Definition 1 (the quaternionic Witt basis), `X_r`, (1)–(2), `∂_{X_r}`, (3)–(4), `Z_s`,
+  `∑Z_sZ_s† = 16|X|²`, `∂_{Z_s}`, the factorization of `Δ`, Definition 2. §3, pp. 5–8: `E_r`,
+  `∂_{X_r}E_r = δ`, (5), (6), `𝓔_s`, Proposition 1 with its proof, (7), Definition 3, (8), (9),
+  `16𝒟ᵀ𝒟† = diag Δ`. §4, pp. 8–11: Theorems 1–4 with their proofs. §5, pp. 11–13: (10), the `3/4`
+  limit, the `1/4` formula, Remark 1. §6, p. 13: conclusions. No printed statement refuted.
+  Departures: `Γ` the closure of a smooth domain, `Γ⁻` its exterior; `ℍ_{4n}`-valued functions read
+  on their four parts; distributions as pairings with `C¹` test functions; `𝒟†` the matrix of the
+  `∂_{Z_s}†`. Not stated: the translation to [PSS]'s Theorem 4.3 (not in the corpus). Statement
+  key: `CliffordAnalysis/Literature/AbreuBlayaEtAl2012QuaternionicCauchy.lean`.
+- **[ABBDeSS13] — read in full (the authors' version in the corpus, PDF of 2011-09-15, 15 pp.,
+  its pages cited, read alongside the journal submission R1 of the same day, 17 pp., whose text is
+  the same; the journal version, *Complex Var. Elliptic Equ.* **58** (2013), is not in the corpus;
+  pp. 9–13 checked on the PDF's pages).** R. Abreu Blaya, J. Bory Reyes, F. Brackx, H. De Schepper
+  and F. Sommen, "Matrix Cauchy and Hilbert transforms in Hermitian quaternionic Clifford
+  analysis," *Complex Variables and Elliptic Equations* **58** (2013), 1057–1069,
+  https://doi.org/10.1080/17476933.2011.626034. §1, pp. 1–2: introduction. §2, pp. 2–7: the
+  involutions of `ℍ`, `ℍ_m`, `λ†`, the norm, Definition 1, `X_r`, (1), `∂_{X_r}`, `Z_s`,
+  `∂_{Z_s}`, the factorization of `Δ`, Definition 2, `E_r`, `𝓔_s`, Theorem 1, (2), the function
+  classes, Definition 3, (3), (4) (recalled from [ABBDeSS12c]). §3, pp. 7–10: Theorem 2 (recalled),
+  the Q-Hermitean Cauchy transform (5), the claim that `C[G]` is Q-Hermitean monogenic and vanishes
+  at infinity, the Cauchy integrals (6), Lemma 1, the circulant expression of `C[G]` and `C[G₀]`,
+  (7)–(10) and the q-Hermitean monogenicity of `C₀,₀g`. §4, pp. 10–13: Lemmas 2–3, Remark 1,
+  Corollary 1, the Hilbert transform (11), Theorem 3, Corollary 2, Theorem 4, the projections `P`,
+  `Q` and the decomposition of `C^{0,α}(Γ)`. No printed statement refuted. Departures: `Γ` a smooth
+  domain's boundary in place of a Liapunov surface, `Ω⁻` the whole exterior (the paper's
+  `Ω ∖ Γ` read as `ℝ^{4n} ∖ Γ` on p. 10); `ℍ_{4n}`-valued densities read on their four parts;
+  `|λ|` in the function classes read as a norm; "bounded linear on `C^{0,α}`" as additivity with
+  Privalov's estimate; the principal values in the subtracted form, with their convergence proved.
+  Statement key: `CliffordAnalysis/Literature/AbreuBlayaEtAl2013QuaternionicMatrixHilbert.lean`.
+- **[ABBDeSS12d] — read in full (the authors' preprint in the corpus, PDF of 2012-01-05, 15 pp.,
+  its pages cited; the journal version, *Bound. Value Probl.* 2012, article 74, is not in the corpus; p. 7
+  checked on the page image).** R. Abreu Blaya, J. Bory Reyes, F. Brackx, H. De Schepper and
+  F. Sommen, "Boundary value problems for the quaternionic Hermitian system in `R^{4n}`,"
+  *Boundary Value Problems* **2012** (2012), article 74, https://doi.org/10.1186/1687-2770-2012-74. §1,
+  pp. 1–2: introduction. §2, pp. 2–7: preliminaries recalled from [ABBDeSS12c] and [ABBDeSS13]:
+  the involutions of `ℍ`, Definition 1, `X_r`, `Z_s`, `∂_{Z_s}`, Definition 2, `E_r`, `𝓔_s`,
+  Theorem 1, (1), the function classes, Definition 3, `G₀`, the normals, Theorems 2–3, the
+  Q-Hermitean Cauchy transform (2), `C_{r,s}`, the circulant forms of `C[G]` and `C[G₀]`, (3),
+  Theorem 4, `H[G]`, `H_{r,s}`, Theorem 5, and the right-hand transforms `[G]C`, `[G]H`,
+  `g H_{r,s}`. §3, pp. 7–13: the jump problem (4), its uniqueness and solution `C[G]`, Theorem 6
+  with (5), Theorem 7 with (6), Theorem 8 with (7), Theorems 9–10 with (8)–(10), Theorems 11–12.
+  No printed statement refuted. Departures: `Γ` a smooth domain's boundary; `C^{0,α}(Γ)` and
+  `C^{0,α}(Ω ∪ Γ)` through the parts; solutions of the jump and Dirichlet problems `C¹` with
+  boundary values as limits; the printed right column of `[G]H` (p. 7), whose unit `j` acts on the
+  right with the signs of `j(H₁₃ + H₃₁)` exchanged, replaced by the column computed from
+  `[G]C = ∫ G𝒩ᵀ𝓔`; Theorem 6 (i) → (ii), the uniqueness of the jump problem and Theorem 12 by other
+  routes (the Fourier modes of `𝒟ᵀ`; Theorems 9–10 and harmonic uniqueness in place of [2,
+  Theorem 3.2] and Theorem 11). Statement key:
+  `CliffordAnalysis/Literature/AbreuBlayaEtAl2012QuaternionicBoundaryValue.lean`.
+- **[BDeSELS14] — read in full (the long preprint of 2014-10-31, 41 pp., its pages cited; the
+  journal version is not in the corpus; pp. 3, 27 and 31–34 checked on the page images).** F. Brackx,
+  H. De Schepper, D. Eelbode, R. Lávička and V. Souček, "Fundaments of quaternionic Clifford analysis
+  I: quaternionic structure," *Adv. Appl. Clifford Algebras* **24** (2014), 955–980. §2, p. 2:
+  Clifford algebra, (1). §3, pp. 3–11: complex and quaternionic linear matrices, Definition 1 (twice),
+  Propositions 1–6, Remarks 1–2, (2)–(4), `Spin_I(4p)`, `Spin_Q(4p)`, `spin_Q(4p)`. §4, pp. 12–36:
+  the spinor space (5), `𝔰𝔩_{2p}(ℂ) ⊃ 𝔰𝔭_{2p}(ℂ) ⊃ 𝔰𝔩_p(ℂ)`, the symplectic cells (Lemmas 1–6,
+  Corollaries 1–2, Propositions 7–9, (9), Theorems 1–2, Remark 3), the projections (10)–(12), the
+  Witt basis on the cells (Lemma 7, Proposition 10, Lemmas 8–11, Proposition 11, Corollary 3), the
+  alternative proof of Theorem 1 (Lemmas 12–18). §5, pp. 36–39: (13)–(15), Proposition 12,
+  Definition 2, Propositions 13–14. Three printed statements refuted: Lemma 7 (ii)
+  (`[Q², 𝔣ⱼ] ≠ 0` for `p ≥ 2`), the last index `f†_{2(p−b)+1}` of Lemmas 14–16 (read
+  `f†_{2(p−b)−1}`), `γ_p`'s `q₃ik` (p. 3, read `q₃k`). Departures: the basis reordered
+  (`(2j − 1, 2j) ↦ (Fin.castAdd p j, Fin.natAdd p j)`), the library's Witt basis `−𝔣`, `exp` of a
+  bivector read as the rotor, `sp(p)` over all matrices, Corollary 2's range read `k ≤ p − r`, the
+  spinor space read as its Fock model, Lemma 14 (i)'s even indices, `ΛᵃV ⊗ ΛᵇV̄` realized as the
+  product `ΛᵃV · ΛᵇV̄` in the spinor space; the theorem of the highest weight and Weyl's dimension
+  formula for `𝔰𝔭_{2p}(ℂ)` ([17], Fulton–Harris) enter as the explicit hypothesis
+  `SpHighestWeightTheory p` of Theorems 1–2, (9), Remark 3 and Lemmas 17–18, the theorem of the
+  highest weight for `𝔰𝔩_p(ℂ)` as the explicit hypothesis `SlHighestWeightTheory p` of the
+  irreducibility in Lemmas 13–15; Theorem 1 by the route of §4.6; Lemma 12's
+  `S^{2p−r} ≅ Λʳℂ^{2p}` by the complement map `ξ ↦ ξ ⌋ Ω`. Statement key:
+  `CliffordAnalysis/Literature/BrackxEtAl2014QuaternionicFundamentsI.lean`.
+- **[BDeSELS14b] — read in full (the preprint in the corpus, PDF, 22 pp., pdfTeX of 2014-04-14,
+  its pages cited; pp. 13, 16 and 19–20 checked on the page images).** F. Brackx, H. De Schepper,
+  D. Eelbode, R. Lávička and V. Souček, "Fischer decomposition in symplectic harmonic analysis"
+  ("Fundaments of quaternionic Clifford analysis III"), *Ann. Global Anal. Geom.* **46** (2014). §1,
+  pp. 1–5: the Fischer decompositions (1), (3) under `SO(m)` and (6), (7) under `U(n)`, Proposition 1,
+  the `𝔰𝔩(2)` and `𝔤𝔩(2)` actions. §2, pp. 5–7: `Sp(p)`, Proposition 2, (11), the branching (12).
+  §3, pp. 7–10: Lemmas 1–2, Definitions 1–2, Remarks 1–2, `𝓔`, `𝓔†`, Lemmas 3–4, Corollary 1. §4,
+  pp. 10–14: the symplectic harmonics `H^S_{a,b}`, `H^{S†}_{a,b}`, Remark 3, Lemma 5, Propositions 3–4,
+  Corollaries 2–5, Lemma 6, the transformation `T`, Lemma 7, Corollary 6, Remark 4, Lemmas 8–9,
+  Corollary 7. §5, pp. 14–18: Theorems 1–2, Corollary 8, Weyl's dimension, the example `p = 2`,
+  Corollaries 9–10. §6, pp. 18–20: (18)–(21), Theorem 3. Printed statements refuted: Weyl's
+  dimension of `(a, b)_s` on p. 16 (the factor `(2p − 1)!` of the denominator is missing), `T² = −1`
+  in the proof of Lemma 7 (`T²` is `(−1)^{a+b}` on `P_{a,b}`) and the highest weight
+  `(a, b)_s = (a + b, 0, …, 0)_s` of `H_{a,b}` on p. 20 and in Theorem 3 (Theorem 1's
+  `(a, b, 0, …, 0)`; for `p = 2`, `a = b = 1`, `dim H^S_{1,1} = 5` against Weyl's `10` at `(2, 0)`).
+  Departures: the polynomials in the
+  independent variables `z`, `z̄` with integer bidegrees, `{0}` off the quadrant; `𝔰𝔭_{2p}(ℂ)` acting
+  through its basis of [BDeSELS14] realized by the vector fields `z_a∂_{z_b} − z̄_b∂_{z̄_a}`, Lemma 3
+  read infinitesimally; the theorem of the highest weight and Weyl's dimension formula for
+  `𝔰𝔭_{2p}(ℂ)` ([16], Fulton–Harris) as the explicit hypothesis `PolySpHighestWeightTheory p` of
+  Theorems 1–2, Corollary 8 and the irreducibility in Theorem 3; Theorems 1–2 proved through explicit
+  highest weight vectors and Corollary 5's dimension, so the branching rule (12) of [20] is derived,
+  not assumed; Theorems 1–2 for `p ≥ 2`; Lemmas 8–9 proved by the Casimir of
+  `(E_{z̄} − E_z, 𝓔†, 𝓔)`; `I`'s substitution in Remark 4 read as `z ↦ iz`, `z̄ ↦ −iz̄`; (19)–(21)
+  and Corollary 10 as families over `ℕ⁴` whose members off the paper's ranges are `0`, the diagrams
+  as the degree-`k` statement with `P_2` written out; Theorem 3's `(I∞_{a,b} ⊗ I_{a,b}) ⊗ H_{a,b}`
+  realized as `M_{a,b} = ⨁_{t, s ≤ a−b} |z|^{2t} 𝓔†^s H^S_{a,b}`, irreducible under `|z|²`, `Δ`, `E_z`,
+  `E_{z̄}`, `𝓔`, `𝓔†` and `𝔰𝔭_{2p}(ℂ)` (`p ≥ 2`, under the hypothesis), multiplicity freeness as the
+  vanishing of the intertwiners `M_{a,b} → M_{a',b'}`, and the range `a ≥ b` of the sum where the
+  text before the theorem says `a > b`. Statement key:
+  `CliffordAnalysis/Literature/BrackxEtAl2014SymplecticFischer.lean`.
+- **[BDeSELS15] — read in full (the corpus print of the proceedings pages, PDF, 4 pp., printed
+  from Firefox on 2015-07-22, each page keeping only its upper part; its pages cited; p. 4 checked
+  on the page image).** F. Brackx, H. De Schepper, D. Eelbode, R. Lávička and V. Souček,
+  "`osp(4|2)`-monogenicity in Clifford analysis," *Proceedings of the 15th International Conference
+  on Computational and Mathematical Methods in Science and Engineering (CMMSE 2015)* I, 240–243.
+  §1, p. 1: introduction. §2, pp. 2–3: the Dirac operator, `𝕀_{2n}`, `X_𝕀`, `∂_𝕀`, (1), the Witt
+  basis and `z`, `z†`; `𝕁_{4p}`, `𝕂_{4p}`, Definition 1, (3), the Hermitean Dirac operators in
+  dimension `4p` and their `𝕁`-images. §3, p. 4: the symplectic cells, `P`, `Q = P†`, the spaces
+  `Q^{r,s}_{a,b}`, the anticommutators, `𝓔`, `𝓔†`, Definition 2. The print omits the lower part of
+  every page, among it the display (2). Printed statement refuted: `𝓔† = ∑ₖ z̄_{2k−1}∂_{z_{2k}} −
+  z̄_{2k}∂_{z_{2k−1}}` is the negative of the Fischer adjoint of `𝓔` ([BDeSELS14b, p. 9] prints the
+  overall minus sign). Departures: the coordinates, the Witt basis (the negative of the paper's) and
+  the Fock spinor space of [BDeSELS14]; functions as elements of a module of a Dirac–Weyl system,
+  bihomogeneity and the values in a cell as eigenvalue conditions; `Sp(p)`-invariance read
+  infinitesimally, the irreducibility of the cells under [BDeSELS14]'s hypothesis
+  `SpHighestWeightTheory p`; "all anti-commutators" as the twelve mixed ones and four squares not in
+  [BDeSELS14b]; the repeated `∂_z^{†J}`, `z^{†J}` in the list of odd operators read as
+  `∂_z^J, ∂_z^{†J}`, `z^J, z^{†J}`. Not stated: the reducibility of `Q^{r,s}_{a,b}` under `Sp(p)` and
+  the identification of the Howe dual partner as `osp(4|2)`, announced from [BDeSELS16] without
+  proof. Statement key: `CliffordAnalysis/Literature/BrackxEtAl2015OspMonogenicity.lean`.
+- **[BDeSELS16] — read in full (the preprint in the corpus, PDF of 2016-02-18 (old file name
+  `paper45_160218`), 23 pp., its pages cited; pp. 14–16 and 18–21 checked on the page images).**
+  F. Brackx, H. De Schepper, D. Eelbode, R. Lávička and V. Souček, "Fischer decomposition for
+  `osp(4|2)`-monogenics in quaternionic Clifford analysis," *Math. Methods Appl. Sci.* **39**
+  (2016), no. 16, 4874–4891, DOI 10.1002/mma.3910 (bibliographic data from the corpus index).
+  §1, pp. 1–2: introduction. §2, pp. 2–3: Clifford algebra, (1). §3, pp. 3–8: Euclidean and
+  Hermitean Clifford analysis recalled, Propositions 1–2, Theorems 1–2, Remarks 1–4, (2)–(6).
+  §4, pp. 9–11: the hypercomplex structure, (7), Definition 1, (8), Propositions 3–4. §5,
+  pp. 11–12: the symplectic cells, Lemmas 1–3, Proposition 5. §6, pp. 13–16: `Q^{r,s}_{a,b}`,
+  `𝓔`, `𝓔†`, Lemmas 4–6, the 17 generators of `osp(4|2)` and the table of their brackets,
+  Proposition 6, Definitions 2–3, Remark 5. §7, pp. 16–22: Definition 4, Theorem 3, Lemmas 7–8,
+  Propositions 7–9, Corollary 1, the decomposition of `P(ℝ^{4p}; 𝕊)`, the example (9)–(10), the
+  projections on `ker Δ`, `ker P`, `ker 𝓔`, the components `S^{r,α}_{a,b}`, Theorem 4.
+  Printed statements refuted (pp. 21, checked on the page image): `S^{r,8}_{a,b}` has one
+  term too many, `𝓔†Q²z^Jz/((p − r + 3)(p − r + 2)(a − b + 2))`; the numerator of `ω` in
+  `S^{r,15}_{a,b}` has `+2r`, not `−2r`; the printed (10) drops an `I`, and the printed reason for
+  `A = −½` (that `P_{1,0} ∈ ker P`) holds for every `A` in the model, `A = −½` being what puts the
+  `z`-component in `ker P`. The bracket table of pp. 14–15 holds as printed. Departures: the coordinates, the Witt basis (the
+  negative of the paper's) and the Fock spinor space of [BDeSELS14]; functions as elements of a
+  module of a Dirac–Weyl system, or (§§6–7) `A`-valued polynomials `ℂ[z, z̄] ⊗ A` for a
+  finite-dimensional algebra `A` with anticommuting square roots of `−1`, bihomogeneity and the
+  values in a cell as eigenvalue and kernel conditions; `Sp(p)`-invariance read infinitesimally,
+  the irreducibility of the cells and of `H^S_{a,b}` under the hypotheses `SpHighestWeightTheory p`,
+  `PolySpHighestWeightTheory p` of [BDeSELS14], [BDeSELS14b]; Propositions 7–8 and Corollary 1 as
+  the sums over `t ≤ a` with `a ≤ b + t`, the terms with a negative power omitted, and Lemma 8 as an
+  equality of subspaces; Definition 3's `T^r_{a,b} = Q^{2p−r,r}_{a,b} ∩ ker(𝓔, Q)`, `r = p, …, 2p`,
+  read as the values in the right-edge cell `ker Q ∩ 𝕊^r` (the printed indices name no cell for
+  `r > p`); Proposition 1 with the `L`-action of `Pin(m)`; the decomposition on p. 18 as the tensor
+  product of [BDeSELS14b]'s decomposition of `P(ℝ^{4p}; ℂ)` with the cells, as a family whose
+  members off the paper's ranges are `0`. Not stated (the module `Open/BrackxEtAl2016OspFischer.lean`
+  states them as open): Proposition 9 and Theorem 4 (the completeness of the fifteen components and
+  their `Sp(p)`-irreducibility, which the paper supports only by an argument deferred to its [6],
+  in preparation), and the `Sp(p)`-irreducibility of the summands of Proposition 8 and Corollary 1
+  and the reducibility of `Q^{r,s}_{a,b}` (claimed, not proved). Statement key:
+  `CliffordAnalysis/Literature/BrackxEtAl2016OspFischer.lean`.
+- **[BDeSLS20] — read in full (arXiv:1911.10233v1, 27 pp., its pages cited; the journal version is
+  not in the corpus; pp. 4–5, 19–21 and 26 checked on the page images).** F. Brackx, H. De Schepper,
+  R. Lávička and V. Souček, "The Cauchy integral formula in Hermitian, quaternionic and `osp(4|2)`
+  Clifford analysis," *Comput. Methods Funct. Theory* **20** (2020), 431–464, DOI
+  10.1007/s40315-020-00322-z (bibliographic data from the corpus index). §1, pp. 1–3: (1)–(5). §2,
+  pp. 4–6: the Witt basis, the Hermitean variables and kernels, (6)–(8), the circulant matrices. §3,
+  pp. 6–10: (9)–(16), Remarks 1–2, Proposition 1, the kernel `K`. §4, pp. 10–17: (17)–(25),
+  Propositions 2–5, Remark 3, Lemmas 1–3, Example 1. §5, pp. 17–20: `J_{4p}`, Definition 1, the
+  quaternionic kernels and operators, (26)–(27). §6, pp. 20–23: Lemma 4, Definition 2,
+  Proposition 6, Corollary 1, (28)–(31). §7, pp. 23–26: Definition 3, Theorem 1, (32)–(37),
+  Remark 4, Example 2. Printed statement refuted (p. 26, checked on the page image): Example 2's
+  `V f`, `V ∈ Ker 𝓔`, `f ∈ 𝕊¹₁`, is not quaternionic monogenic in general (`V = z₂`, `f = 𝔣₁†I`,
+  `p = 1`). Departures: the library's sign and normalization conventions (the Witt basis the negative
+  of the paper's, `𝒥 = −I`, the Cauchy constant `hermConst`, the paper's `dσ_{z†}` the library's
+  `−dσ_{Z†}`, `∂_Z` with the opposite overall sign of the paper's `∂_z`, the kernels at `X − Y`);
+  the sign of the `iE_I` term of `E(z) = −E(X) + iE_I(X)` (p. 5) and of `E^J = −E_J + iE_K` (p. 19)
+  is the opposite of the one the paper's own definitions give, and which side is misprinted is not
+  decidable from the text; p. 24's "trivially `∂_{z†} f^r_r = 0`" holds for `osp(4|2)`-monogenic
+  `f`, not for every `Ker P`-valued `f` with `∂_z f = 0 = ∂_z^J f`; Example 2's "`g₂ = g₄ = 0`
+  trivially" rests on its refuted premise; the conditional claims (i)–(iii) of p. 25 are not stated,
+  the degree argument given not yielding `∂_{z†} g₁ = 0`; Lemmas 2–3, Proposition 4 and Example 1's
+  `H[hⁿ] = hⁿ` for Hölder densities, the principal values as limits of truncated integrals; (7)–(8)
+  printed with `2p`, `a_{4p}`, read in the dimension `2n`; p. 21's `2^{p−1}` read as `2^{2p−1}`;
+  p. 23's `⊕_{r=1}` read as `⊕_{r=0}`. Not stated: §1's narrative, Remarks 1 and 3. Statement key:
+  `CliffordAnalysis/Literature/BrackxEtAl2020OspCauchy.lean`.
+- **[BDeSELS17] — read in full (the preprint in the corpus, PDF of 2016-04-06, 24 pp., its pages
+  cited; pp. 12–13 checked on the page images).** F. Brackx, H. De Schepper, D. Eelbode,
+  R. Lávička and V. Souček, "Fundaments of quaternionic Clifford analysis II: splitting of
+  equations," *Complex Var. Elliptic Equ.* **62** (2017), 616–641, DOI
+  10.1080/17476933.2016.1234463 (bibliographic data from the corpus index). §1, pp. 1–3:
+  introduction. §2, p. 3: Clifford algebra, (1), the quaternions. §3, pp. 4–6: Euclidean and
+  Hermitean Clifford analysis recalled, (2)–(6), Proposition 1. §4, pp. 7–9: the hypercomplex
+  structure, (7), Definition 1, (8), Remark 1, Propositions 2–4. §5, pp. 10–13: the symplectic
+  cells, Lemma 1, Proposition 5, the components of a function, Lemma 2, (9), Propositions 6–7,
+  Corollary 1, Remarks 2–3. §6, pp. 14–16: Proposition 8, Lemmas 3–4, Remark 4, Lemma 5,
+  Definition 2, (10), Lemma 6, Theorem 1, (11). §7, pp. 16–22: the cases A–F for `p = 2`. Printed
+  statements refuted (pp. 12–13, checked on the page images): Proposition 7's equivalences "as long
+  as `0 ≤ s < r`" and Corollary 1's equivalence of (i)–(iii) for `0 ≤ s < r` fail on the right edge
+  `s = 2p − r`, `r > p`, which Proposition 7 itself treats as one-sided. Departures: the coordinates,
+  the Witt basis (the negative of the paper's) and the Fock spinor space of [BDeSELS14]; functions as
+  elements of a module of a Dirac–Weyl system with spinor degrees `0, …, 2p` (the Fock realization of
+  every function space has them), the values in a cell `S^{s+2k}_s` as `F = QᵏG`, `PG = 0`,
+  `βG = sG`; the components `(·)_{s∓}` of Remark 2 as the parts in the rows `s ± 1`, cut out by the
+  Casimir operator; Proposition 6 for a function given as the sum of its cell components; the "but
+  not conversely" of Proposition 7 by polynomials at the vertices `S⁰₀`, `S^{2p}_0`, every `p ≥ 1`;
+  `V = ℝ^{4p}` with matrices `I`, `J`, Lemma 3 by a quaternionic Gram–Schmidt; Lemma 4 for the Lie
+  algebra `𝔰𝔭_{2p}(ℂ)` acting by commutators, the identification with `(1)_s` under [BDeSELS14]'s
+  hypothesis `SpHighestWeightTheory p`; the Stein–Weiss gradients of Definition 2 read through their
+  Clifford realizations in `Uₛ = S^r_s` (the multiplication of the gradient part in `Wᵢ ⊗ Uₛ` by the
+  Witt vectors of `Wᵢ` or of `𝕁Wᵢ`, followed by the part in the row `s ± 1`); Theorem 1 for every
+  choice of faithful realizations, which also covers the row `s = p − 1` without an inner cell, where
+  the paper's transfer to an inner cell does not apply, and its step "a faithful realization is a
+  nonzero multiple of `τπ_{i,±}`" pointwise, at a value of the gradient part in `Wᵢ ⊗ Uₛ`, with
+  Schur's lemma for these modules; Lemma 5 in `End(S) ⊗ S` (`W = [P, W†]`, `Uₛ = S^{s+2k}_s`), the
+  highest weight vectors of its three summands explicit, the direct sum and the Weyl dimensions under
+  two cited facts taken as hypotheses, highest weight theory on `End(S) ⊗ S` and the Pieri rule for
+  the defining representation (Klimyk's formula, [24, §5.9], read in the realization as the spanning
+  half of Lemma 5), `U_{i,s±1} ≅ U_{s±1}` read as
+  irreducible with highest weight `(1^{s±1}, 0, …)`; Lemma 6 as the linear algebra of its proof;
+  §7's conclusions in every dimension (cases A, C, F: constants on the upper edge; B, D, E:
+  Proposition 7 and Remark 3 at `p = 2`). Not stated: §1, Remark 1, the triangular diagram, the
+  coordinate displays of §7. Statement key:
+  `CliffordAnalysis/Literature/BrackxEtAl2017QuaternionicFundamentsII.lean`.
+- **[BDeSELS18] — read in full (the preprint in the corpus, PDF of 2017-06-14, 18 pp., its pages
+  cited, pp. 11 and 17 checked on the page images; the early draft of 2016-05-31, "On symplectic
+  irreducibility in Clifford analysis", 24 pp., read alongside).** F. Brackx, H. De Schepper,
+  D. Eelbode, R. Lávička and V. Souček, "Fischer decomposition for the symplectic group,"
+  *J. Math. Anal. Appl.* **458** (2018), 831–848, DOI 10.1016/j.jmaa.2017.09.041 (bibliographic
+  data from the corpus index). §1, pp. 1–2: introduction. §2, pp. 2–8: generalised symmetries,
+  Definition 1, Lemma 1, the conformal algebra, Remarks 1–4, Proposition 1, the symplectic cells,
+  `osp(4|2)`, Definitions 2–3, Remark 5. §3, pp. 8–11: Proposition 2, the Howe harmonics,
+  Definition 4, Theorems 1–2, Lemmas 2–3. §4, pp. 12–14: Notation 1, Remark 6, Lemma 4,
+  Proposition 3, Lemma 5, Corollary 1, Remark 7. §5, pp. 14–17: Theorem 3, Remarks 8–10, Lemma 6,
+  Proposition 4, (9)–(12). §6, p. 17: Theorem 4. Departures: the polynomial model `ℂ[z, z̄] ⊗ A`
+  of [BDeSELS16] with a basis of `A` for which the generators are skew; §2 in a Dirac–Weyl system
+  over an `ℝ`-algebra, the grading element of `𝔰𝔬(1, m + 1)` taken as `E`; the words of Theorem 3
+  in [BDeSELS16]'s order with its explicit projections; the directness of Theorem 3 also without
+  `S^{1,6}_{a,1}`; Lemma 3 and Theorem 2 without `z^{†J} K¹_{a,b−1}` at `r = 0`, `a ≥ 1`; Lemma 6
+  and Proposition 4 as one statement; §4 through the diagonal `𝔰𝔭_{2p}(ℂ)` for `p ≥ 2`, with
+  a consequence of Howe's Theorem 9 [11] as the hypothesis `HoweCellDuality` (each spinor cell `0`
+  or irreducible, which contains Corollary 1's irreducibility),
+  under which (6), Lemma 5 and Remark 7's equalities are derived, the isotypic components taken in
+  the spinor-valued polynomials and the Cartan products of Remark 7 as isotypic components; for
+  `p = 1` the vanishing of the cells. Two errata: the printed sum (8) is not direct at `r = b = 1` for `p ≥ 2`; Lemma 3's sum is not
+  direct at `r = 0`.
 - **[BDeSL15] — read in full (the authors' version in the corpus, TeX source and PDF, 16 pp.,
   pdfTeX of 2014-04-22, its pages cited; pp. 7–8 and 13 checked on the page images).** F. Brackx,
   H. De Schepper and R. Lávička, "Generalized Taylor series in hermitian Clifford analysis,"
@@ -505,9 +836,32 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   sentence before the `n = 2` lists of §4 (`M^{2,0}_{2,1}` for the listed `M^{2,1}_{2,0}`), the
   coefficients `t^{r,ν̲}_μ[G] = ∂_μG_{r,ν̲}(0)/μ!` of Theorem 2 (at `n = 3`). Statement key:
   `Literature/BrackxEtAl2015GeneralizedTaylorHermitean.lean`.
+- **[BDeSLS15] — read in full (the authors' version in the corpus, PDF, 20 pp., pdfTeX of 2012-10-03, its
+  pages cited; pp. 14–17 checked on the page images).** F. Brackx, H. De Schepper, R. Lávička and
+  V. Souček, "Embedding factors for branching in Hermitian Clifford analysis," *Complex Anal. Oper.
+  Theory* **9** (2015), no. 2, 355–378, DOI 10.1007/s11785-014-0365-3 (bibliographic data from
+  Crossref). Corpus files: `2015_fb_hds_rl_vs_Embedding Factors for Branching in Hermitian Clifford
+  Analysis_preprint.pdf` (the version read) and `2015_fb_hds_rl_vs_Embedding Factors for Branching in
+  Hermitian Clifford Analysis_draft.pdf` with its `.tex` (an earlier, shorter version of the same paper, the same title page,
+  without §§4.2–4.3). §1, pp. 1–2: introduction. §2, pp. 2–4: the Witt basis, `z`, `z†`, `∂_z`, `∂_z†`,
+  `S_n = S_{n−1} ⊕ 𝔣_n† S_{n−1}`, `M^r_{a,b}(n)`. §3, pp. 4–10: Theorem 1 (the Fischer decomposition
+  (2)), Lemma 4.4 of [DSS92] recalled and corrected, Theorem 2 with the factors (4)–(5) and its lists for
+  `k = 0, 1, 2`, (6), (7), the four cases of the embedding factors with their constants, Theorem 3 (8),
+  the lists for `(a, b) = (0, 0), (1, 0), (0, 1)`, Remarks 1–2. §4, pp. 10–17: the branching (9) for
+  `n = 2` with its explicit forms, the orthogonal bases, the polynomials `Q^{α,β}_l`, Proposition 1,
+  Corollaries 1–2, Proposition 2 (the Appell property). Every numbered statement is stated and proved:
+  Theorem 1 (as [BDeSL15]'s Proposition 4), Lemma 4.4 (from [DSS92]'s factors; the paper's correction of
+  (ii) is the one the library made), Theorem 2 with the factors (4)–(5) (the monogenicity of its summands
+  by the two-block form of Lemma 4.4, spanning and directness by the top terms in `z_n`, `z_nᶜ`), its
+  lists for `k = 0, 1, 2`, (6)–(7), Theorem 3 (i)–(iv) and (8) for `0 < r < n` (each factor a nonzero
+  multiple of [BDeSL15]'s `X^{n,r,s}_{a,b,c,d}` on `M^{n−1,s}_{c,d}`), the lists of p. 9, Remark 2, (9)
+  with the bases of §4.2 (nonzero multiples of [BDeSL15]'s `g^ν_μ`), Propositions 1–2 and Corollaries
+  1–2; three bullets of Proposition 2 are printed without a minus sign. Statement key:
+  `Literature/BrackxEtAl2015EmbeddingFactorsBranching.lean`.
+
 
 - **[BDeSLS13] — read in full (the authors' version, TeX source and PDF, 21 pp., 2011-09-14, the
-  PDF's pages cited; the five errata checked on the page images of pp. 2, 3, 9, 14 and 19).** F. Brackx,
+  PDF's pages cited; the eight errata checked on the page images of pp. 2, 3, 8, 9, 14, 18 and 19).** F. Brackx,
   H. De Schepper, R. Lávička and V. Souček, "On primitives and conjugate harmonic pairs in
   Hermitean Clifford analysis," *Complex Analysis and Operator Theory* **7** (2013), no. 5,
   1583–1607, https://doi.org/10.1007/s11785-012-0278-y (Crossref; online 2012). Introduction,
@@ -518,10 +872,17 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   pp. 17–19: (6.1)–(6.2), Proposition 1, Theorems 9–9'. Printed forms refuted: Theorem 4 for an
   arbitrary solution `G⁰`, the sign of the equation for `V` in Theorem 9', the kernels of Lemma 1
   (`1/(w − z̄)` for `1/(w̄ − z̄)`) and Lemma 2 (`E(Y − X)` for `E(X − Y)`), and the factor `−2` of
-  `(∂_z F)~ = (−2)∂F̃` on p. 14 (`−½`). Stated: §§1, 3, 5, 6, Lemma 3, Property 1, the forms
-  dictionary of pp. 12–14 and the algebra of §4, Theorem 1 and Remark 1 through [BDS02]; the
-  statements resting on the `∂̄`-problem on pseudoconvex domains are recorded as not stated.
-  Statement key:
+  `(∂_z F)~ = (−2)∂F̃` on p. 14 (`−½`), and the existence parts of Theorems 3, 9 and 9' for
+  every `g⁰` (resp. `g¹`) with values in `⋀†(𝔣₁†, …, 𝔣ₙ₋₁†) I` (`g⁰ = zₙI`, resp.
+  `g¹ = z̄ₙ𝔣₁† ⋯ 𝔣ₙ₋₁†I`, has none). Stated: §§1, 3, 5, 6, Lemma 3, Property 1, the forms
+  dictionary of pp. 12–14 and the algebra of §4, Theorem 1 and Remark 1 through [BDS02];
+  Theorems 4', 5 (pp. 10–11), 5', 6, 6', 7, 7' and Corollaries 1–3 with `Ω` an open polydisc or
+  `ℂⁿ`, through the `∂̄`-problem on polydiscs (Hörmander, Theorem 2.3.3); the existence parts of
+  Theorems 3, 9 and 9' on a polydisc and every concentric smaller one, `g⁰` (resp. `g¹`)
+  `𝕊^{(r)}`-valued with `r ≥ 1` (resp. `r < n`), through the `∂`-problem and Poisson's equation in
+  `z̃` with a holomorphic parameter `zₙ`. Every numbered statement is stated but Lemmas 2', 3
+  (p. 11) and 4, which name the Koppelman–Leray transform of a strictly pseudoconvex set. Statement
+  key:
   `Literature/BrackxEtAl2013PrimitivesConjugateHarmonic.lean`.
 
 - **[BDeSS09] — read in full (2026-11-25; the authors' preprint of 2009-04-08, 17 pp., pages 1–17;
@@ -672,9 +1033,9 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   N. De Schepper and F. Sommen, "The Clifford–Gegenbauer polynomials and the associated continuous wavelet
   transform," *Integral Transforms Spec. Funct.* **15** (2004), no. 5, 387–404,
   doi:10.1080/10652460410001727536, Zbl 1062.30057. Cited by the preprint's pages (the journal's pages were
-  not seen). Corpus files: `fb_nds_fs_The Clifford-Gegenbauer Polynomials and the Associated Continuous
-  Wavelet Transform.{tex,pdf}` (the version read) and `fb_nds_fs_The Clifford-Gegenbauer Continuous Wavelet
-  Transform.{tex,pdf}` (22 pp.), an earlier version of the same paper: its §§3–4 are the text of the version
+  not seen). Corpus files: `2004_fb_nds_fs_The Clifford-Gegenbauer polynomials and the associated continuous
+  wavelet transform_preprint.{tex,pdf}` (the version read) and `2004_fb_nds_fs_The Clifford-Gegenbauer polynomials and
+  the associated continuous wavelet transform_draft.{tex,pdf}` (22 pp.), an earlier version of the same paper: its §§3–4 are the text of the version
   read, its introduction cites only [BS00] and [BS01b], and no separate publication of it was found on
   zbMATH or Crossref; it was compared with the version read and adds nothing. §1, p. 2: introduction.
   §2, pp. 3–7: the continuous wavelet transform. §3, pp. 7–12: Clifford analysis, the CK extension and the
@@ -699,8 +1060,8 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   N. De Schepper and F. Sommen, "Clifford–Jacobi polynomials and the associated continuous wavelet transform in
   Euclidean space," in T. Qian, M. I. Vai and Y. Xu (eds.), *Wavelet Analysis and Applications*, Applied and
   Numerical Harmonic Analysis, Birkhäuser, Basel, 2007 (© 2006), pp. 185–198, doi:10.1007/978-3-7643-7778-6_16,
-  Zbl 1110.42008. Corpus files: `fb_nds_fs_Clifford-Jacobi polynomials ands the associated continuous wavelet
-  transform.pdf` (B) and `fb_nds_fs_Clifford-Jacobi polynomials and the associated CWT in Euclidean space.pdf`
+  Zbl 1110.42008. Corpus files: `2007_fb_nds_fs_Clifford-Jacobi Polynomials and the Associated Continuous Wavelet
+  Transform in Euclidean Space_journal.pdf` (B) and `2007_fb_nds_fs_Clifford-Jacobi Polynomials and the Associated Continuous Wavelet Transform in Euclidean Space_preprint.pdf`
   (A), the longer version of the same text. B: §1, pp. 185–186, the one-dimensional CWT; §2, pp. 187–190, the
   Clifford toolbox (`Spin(m)`, the CK extension (2.1), the Cauchy integral and the Hardy spaces, the projections
   `P^±`, the Hilbert transform, the Clifford–Heaviside functions (2.2)–(2.3)); §3, pp. 190–191, the general
@@ -731,7 +1092,7 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   cited by its pages; every claim-making display checked).** F. Brackx, H. De Schepper, N. De Schepper and
   F. Sommen, "Two-index Clifford–Hermite polynomials with applications in wavelet analysis," *J. Math. Anal.
   Appl.* 341 (2008), no. 1, 120–130, doi:10.1016/j.jmaa.2007.10.009, Zbl 1143.30021. Corpus files:
-  `fb_nds_fs_Two-index Clifford-Hermite polynomials with applications in wavelet analysis.{tex,pdf}`. §1, pp. 2–4,
+  `2008_fb_hds_nds_fs_Two-index Clifford-Hermite polynomials with applications in wavelet analysis.{tex,pdf}`. §1, pp. 2–4,
   the one-dimensional CWT, the Mexican hat, Marr and Gabor wavelets; §2, pp. 5–7, the Clifford toolbox (`Spin(m)`,
   the CK extension (2), the fundamental formulae `∂[xˢP_k]`, the Fourier transform); §3, pp. 7–9, the Gabor
   weight `exp((x − it)²/2)e^{−|t|²/2}`, (3), the double CK extension and the Rodrigues formulas (4); §4,
@@ -751,7 +1112,7 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   its pages; every claim-making display checked).** F. Brackx, N. De Schepper and F. Sommen, "The bi-axial
   Clifford–Hermite continuous wavelet transform," *Journal of Natural Geometry* 24 (2003), no. 1–2, 81–100,
   Zbl 1044.65096; the journal's pages were not seen. Corpus files:
-  `fb_nds_fs_The Bi-axial Clifford-Hermite Continuous Wavelet Transform.{tex,pdf}`. §1, pp. 1–3, the
+  `2003_fb_nds_fs_The bi-axial Clifford-Hermite continuous wavelet transform.{tex,pdf}`. §1, pp. 1–3, the
   one-dimensional CWT; §2, pp. 4–6, the Clifford toolbox (`Spin(m)`, the CK extension, the Fourier transform);
   §3.1, pp. 6–8, the bi-axial Clifford–Hermite polynomials on `ℝ^{p+q}` for the weight `e^{−a|x|²/2}e^{−b|y|²/2}`
   (CK generation, recurrence, Rodrigues formula, `H_1`–`H_3`, degree, the decomposition formulae through the one-block
@@ -772,7 +1133,7 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   N. De Schepper and F. Sommen, "Metric dependent Clifford analysis with applications to wavelet analysis," in
   D. Alpay (ed.), *Wavelets, Multiscale Systems and Hypercomplex Analysis*, Operator Theory: Advances and
   Applications **167**, Birkhäuser, Basel, 2006, 17–67, doi:10.1007/3-7643-7588-4_2, Zbl 1152.30051. Corpus files:
-  `fb_nds_fs_Metric dependent clifford analysis with applications to wavelet analysis.tex` and `.pdf`. §1, pp. 1–5,
+  `2006_fb_nds_fs_Metric Dependent Clifford Analysis with Applications to Wavelet Analysis.tex` and `.pdf`. §1, pp. 1–5,
   introduction, (1.1)–(1.2); §2.1, pp. 5–8, tensors; §2.2, pp. 8–15, from Grassmann to Clifford, (2.1)–(2.2),
   Propositions 2.9–2.17; §2.3, pp. 15–17, embeddings, the eigenbasis and the orthonormal frame; §2.4, pp. 17–22, Fischer
   duality, (2.3)–(2.4), Propositions 2.19–2.20, Lemma 2.21, Theorems 2.24–2.25; §2.5, pp. 22–32, the Euler and angular
@@ -793,8 +1154,8 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   *Methods of Complex and Clifford Analysis* (Proceedings of ICAM, Hanoi, August 2004), SAS International Publications,
   Delhi, 2004, 275–294, Zbl 1101.42017 (zbMATH dates the volume 2004, the year of the key; [BDeSS06c] and [BDKD06b] of
   the same volume carry 2006 from later reference lists); no DOI found; the published pages were not seen, nor any CMFT
-  publication. Corpus files: `fb_nds_fs_New Multivariable Polynomials and Their Associated Continuous Wavelet Transform
-  in the Framework of Clifford Analysis.{tex,pdf}`. §1, pp. 1–2, introduction; §2, pp. 2–3, the one-dimensional CWT;
+  publication. Corpus files: `2004_fb_nds_fs_New multivariable polynomials and their associated continuous wavelet transform
+  in the framework of Clifford analysis.{tex,pdf}`. §1, pp. 1–2, introduction; §2, pp. 2–3, the one-dimensional CWT;
   §3, pp. 3–5, Clifford analysis, `Spin(m)`, the CK extension (1), the Clifford–Heaviside functions; §4.1, pp. 5–6, the
   general construction of polynomials from the CK extension of a real-analytic weight, with a recurrence, a Rodrigues
   formula and an orthogonality relation stated in words; §4.2, pp. 6–7, the associated CWT, (2)–(4), the general and
@@ -805,14 +1166,35 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   (i) "radial symmetric" is read with the real-valuedness of §4.2.1 (i). Printed form refuted: the Parseval formula on
   the line with `C_ψ = ∫|ψ̂|²/|u|` (§2, p. 3; `C_ψ/2`, as in [BDeSS06d]).
 
+- **[BDeSS04d] — read in full (2026-12-11; the authors' preprint, PDF and LaTeX source in the corpus,
+  `2004_fb_nds_fs_Clifford algebra-valued orthogonal polynomials in the open unit ball of Euclidean
+  space`).** F. Brackx, N. De Schepper and F. Sommen, "Clifford algebra-valued orthogonal polynomials in
+  the open unit ball of Euclidean space," *International Journal of Mathematics and Mathematical
+  Sciences* **2004** (2004), no. 52, 2761–2772, DOI 10.1155/S0161171204401045 (bibliographic data from
+  Crossref). A separate paper from [BDeSS05], its companion on `ℝᵐ`: the same Clifford–Heaviside method,
+  here on the open unit ball `B(1)` with weights on `[−1, 1]` and `[0, 1]`. §1: introduction. §2:
+  Clifford algebra, `P^±`, `iωP^± = ±P^±`, `∫_{S^{m−1}} ω dS = 0`. §3: the Definition of `W(ix)`, the
+  Proposition (i)–(iv), Type 1 ((vglin), `[−1, 1]`, `W(r)|r|^{m−1}`, the odd-`m` remark) and Type 2
+  (`W(ix)P⁺`, `[0, 1]`; `P⁻`, `[−1, 0]`). §4: the generalized Clifford–Jacobi polynomials for
+  `(1 + ix)^α(1 − ix)^β`: Vanlessen's weight (Jacobiweight), Gram–Schmidt, (hyp1), (hyp2), `N(n)`,
+  `p₀`–`p₂`, `J₀`–`J₂`. §5: `β = α + 1`, Atia's recurrence (recAtia), its form at `μ = 1 − m`
+  (recAtia2), `J̃_n` and the Maple list `J̃₀`–`J̃₅`. §6: Belmehdi's generalized Gegenbauer polynomials,
+  their Jacobi forms, (exprJac), (uitdr1), (uitdr2), the generalized Clifford–Gegenbauer polynomials
+  `G_n(ix)` (recurrence, Jacobi forms, explicit forms, the Maple list `G₀`–`G₅`), Cnops' `C^α_{n,m}`
+  (GegCnops) and the relation with `G_n`. §7: the shifted Clifford–Jacobi polynomials `Q_n(ix)`
+  (orthogonality with the norm, explicit forms, recurrence, `Q₀`–`Q₂`). The background theorems the
+  paper quotes (Euler's integral at `−1`, Atia's and Belmehdi's orthogonality, the Jacobi expansion in
+  `(x − 1)/2`) are proved; the printed lists `J̃₀`–`J̃₅`, `G₀`–`G₅` agree with the recurrences (proved
+  coefficient by coefficient); no misprint found. Statement key:
+  `Literature/BrackxEtAl2004CliffordOrthogonalPolynomialsBall.lean`.
 - **[BHS13] — read in full (2026-12-02; the authors' 17-page preprint, its cross-references to the volume still
   printed "Chapter ??", cited by its pages; every formula checked on the page images).** F. Brackx, E. Hitzer and
   S. J. Sangwine, "History of quaternion and Clifford–Fourier transforms and wavelets," in E. Hitzer and S. J.
   Sangwine (eds.), *Quaternion and Clifford Fourier Transforms and Wavelets*, Trends in Mathematics, Birkhäuser,
   Basel, 2013, xi–xxvii, Zbl 1273.42007 (the volume from a session of ICCA9, Weimar, July 2011); no chapter DOI found,
-  the volume's is doi:10.1007/978-3-0348-0603-9; the published pages were not seen. Corpus files:
-  `fb_eh_ss_History of quaternion and Clifford Fourier transforms and wavelets.pdf` and an identical copy with
-  underscores for the spaces. §1, pp. 1–4,
+  the volume's is doi:10.1007/978-3-0348-0603-9; the published pages were not seen. Corpus file:
+  `2013_fb_eh_ss_History of quaternion and Clifford-Fourier transforms and wavelets.pdf` (an identical copy with
+  underscores for the spaces was removed). §1, pp. 1–4,
   quaternion Fourier transforms: the forms of Ernst and Delsuc (1.1), Ell (1.2) and Sangwine and Ell (1.3), (1.4),
   Hitzer's split (1.5); §2.1, pp. 4–6, square roots of `−1` and the transforms of Jancewicz (2.1), Felsberg (2.2),
   (2.3), Ebling and Scheuermann (2.4)–(2.6), Mawardi and Hitzer (2.7), (2.8); §2.2, pp. 6–10, Bülow and Sommer (2.9)–(2.12),
@@ -831,7 +1213,7 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   F. Sommen, "The Fourier transform in Clifford analysis," *Advances in Imaging and Electron Physics* 156, Elsevier,
   2009, 55–201, doi:10.1016/S1076-5670(08)01402-X (Crossref; ISBN 978-0-12-374762-4); no zbMATH record found (searched
   by author and year, title and series); the published pages were not seen. Corpus file:
-  `fb_nds_fs_The Fourier Transform in Clifford Analysis.pdf`; no LaTeX source. Chapter 1, pp. 3–4, introduction;
+  `2009_fb_nds_fs_The Fourier Transform in Clifford Analysis.pdf`; no LaTeX source. Chapter 1, pp. 3–4, introduction;
   Chapter 2, pp. 5–22, the toolkit (§2.1 Clifford algebra, §2.2 Clifford analysis and the Clifford–Stokes theorem,
   §2.3 the Fourier transform, Funk–Hecke, Propositions 2.1–2.4, §2.4 the generalized Clifford–Hermite polynomials,
   Propositions 2.5–2.7, §2.5 multidimensional analytic signals); Chapter 3, pp. 23–28, the fractional Fourier
@@ -859,8 +1241,8 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   cited by its pages, and the authors' LaTeX source; every claim-making display checked).** F. Brackx, N. De Schepper,
   K. I. Kou and F. Sommen, "The Mehler formula for the generalized Clifford–Hermite polynomials," *Acta Mathematica
   Sinica, English Series* **23** (2007), no. 4, 697–704, doi:10.1007/s10114-005-0754-7, Zbl 1125.30042 (received
-  2004-04-15, accepted 2005-01-04, published online 2006). Corpus files: `fb_nds_kik_fs_The Mehler Formula for the
-  Generalized Clifford-Hermite Polynomials_pdf.pdf` and `.tex`. §1, p. 1, introduction; §2, p. 2, Clifford analysis,
+  2004-04-15, accepted 2005-01-04, published online 2006). Corpus files: `2007_fb_nds_kik_fs_The Mehler Formula for the
+  Generalized Clifford-Hermite Polynomials.pdf` and `.tex`. §1, p. 1, introduction; §2, p. 2, Clifford analysis,
   `L₂(ℝᵐ, h)`, the Fourier transform, (1); §3, pp. 2–4, the classical fractional Fourier transform: `φₙ`, the
   eigenvalue equation, (2), `𝓕⁰`, `𝓕¹`, `exp(−iα𝓗)`, (3), (4), Mehler's formula, (5), the chirp form, `𝓕^{±π}`,
   `𝓕^{a₁,…,aₘ}`; §4.1, pp. 4–5, the generalized Clifford–Hermite polynomials, (6), the Rodrigues formula, the
@@ -877,7 +1259,7 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   "Clifford–Hermite and two-dimensional Clifford–Gabor filters for early vision," in K. Gürlebeck and C. Könke (eds.),
   *17th International Conference on the Application of Computer Science and Mathematics in Architecture and Civil
   Engineering* (IKM 2006, Weimar, 12–14 July 2006), digital proceedings; no DOI and no zbMATH record found. Corpus
-  file: `fb_nds_fs_Clifford-Hermite and two-dimensional Clifford-Gabor filters for early vision.pdf`. §1, pp. 2–3,
+  file: `2006_fb_nds_fs_Clifford-Hermite and two-dimensional Clifford-Gabor filters for early vision.pdf`. §1, pp. 2–3,
   introduction; §2, pp. 3–5, Clifford algebra and analysis, (1)–(4); §3.1, pp. 5–7, the one-dimensional Hermite
   filters, (5)–(7), Remark 3.1; §3.2, pp. 7–8, the Clifford–Hermite filters, (8)–(11), Remark 3.2; §4.1, pp. 8–10,
   complex Gaussian derivative filters, (12); §4.2, pp. 10–12, their Clifford analysis version, (13), (14), `k_{L²}`;
@@ -1027,6 +1409,31 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   `βΨ` (a departure); the relations printed for `Ψ_{2p}^{(3)}`, `Ψ_{2p}^{(4)}` need `p ≥ 1` and are
   stated with `p + 1`. Statement key: `Literature/BrackxEtAl2007HermiteanCliffordHermitePolynomials.lean`.
 
+- **[BDeSDeSS06] — read in full (the authors' PDF of 2006-05-14 in the proceedings' format, 13 pp.,
+  cited by its pages; every claim-making display checked).** F. Brackx, H. De Schepper, N. De Schepper
+  and F. Sommen, "Hermitian Clifford–Hermite wavelets," in K. Gürlebeck and C. Könke (eds.), *17th
+  International Conference on the Application of Computer Science and Mathematics in Architecture and
+  Civil Engineering* (IKM 2006, Weimar, 12–14 July 2006), digital proceedings; no DOI and no zbMATH
+  record found. Corpus file: `2006_fb_hds_nds_fs_Hermitian Clifford-Hermite wavelets.pdf`. §1, pp. 2–3, the
+  one-dimensional CWT and the orthogonal Clifford–Hermite wavelets, recalled. §2, pp. 3–5, the
+  Hermitean setting: the Witt basis, `X = z − z†`, `∂_X = 2(∂_z† − ∂_z)`, `X|`, `∂_{X|}`, Hermitean
+  monogenicity, `Ũ(n)` (2.1), the idempotents `Iⱼ`, `I`, the invariance of `∂_z`, `∂_z†`. §3, pp. 5–7,
+  the Hermitean Clifford–Hermite polynomials of [BDeSDeSS07]: the Rodrigues formula (3.1), the four
+  types in Laguerre form, their conjugates, the orthogonality. §4, pp. 7–9, the mother wavelets (4.1),
+  (4.2), zero momentum, the vanishing moments, the Fourier transform in the Hermitean variables, (4.3),
+  the kernels with rotation (4.4). §5, pp. 10–11, the CWT (5.1), (5.2), the Parseval formula and the
+  admissibility constant `C = (2π)^{2n}(2p)!/8 a_{2n}`. §6, p. 12, concluding remarks. Checked on the page
+  images: p. 6 defines `β = ∑ⱼ 𝔣ⱼ𝔣ⱼ†`, with which the Laguerre forms of `H^{(3)}`, `H^{(4)}` fail (they
+  hold for `β = ∑ⱼ 𝔣ⱼ†𝔣ⱼ`, an erratum); p. 6's orthogonality display claims the types of different index
+  orthogonal in every degree, false for the even types `n ≥ 2` in degree `2` (an erratum, as in
+  [BDeSDeSS07, Proposition 4.6]); pp. 10–11 claim the Parseval formula `⟨G₁, G₂⟩ = ⟨g₁, g₂⟩` on all of
+  `L²(ℝ^{2n})`, false for every constant, the transform vanishing on `ℋ⁺` (an erratum; the last step of
+  p. 10 takes the scalar part of the Clifford-valued kernel `F[ψ]F[ψ]†` out of the integrand;
+  [BDeSDeSS08b] restricts the isometry to `ℋ⁻`). The norm `|λ| = [λ†λ]₀^{1/2}` of §2 against `|z| = r`
+  from §3 on, the expressions of `(z†z)ˢ`, … "as a combination of" polynomials of one type (p. 8), the
+  reading of `db ∧ db†` as `dV`, and the integral over `Ũ(n)`, constant by the invariance of the kernels,
+  are departures. Statement key: `Literature/BrackxEtAl2006HermitianCliffordHermiteWavelets.lean`.
+
 - **[BDeSDeSS08b] — read in full (the journal scan in the corpus, printed pages 87–107, cited by
   those pages; and the authors' preprint "Hermitean Clifford–Hermite wavelets: an alternative
   approach", 20 pp., the same text).** F. Brackx, H. De Schepper, N. De Schepper and F. Sommen,
@@ -1048,8 +1455,75 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   `n ≥ 2` in degree `2` (an erratum, as in [BDeSDeSS07, Proposition 4.6]). The invariance "for any
   `s ∈ Spin(2n)`" of types one and two (pp. 97, 100) is read for `s ∈ Ũ(n)`, as the paper uses it, and
   "`P_h^+`" on p. 104 as `Ψ_h^+` (departures). Its reference [3], "Hermitian Clifford–Hermite wavelets"
-  (Weimar 2006, 13 pp.), is a separate paper. Statement key:
+  (Weimar 2006, 13 pp.), is [BDeSDeSS06]. Statement key:
   `Literature/BrackxEtAl2008HermitianCliffordHermiteWavelets.lean`.
+
+- **[BDeSDeSS09] — read in full (the authors' preprint in the corpus, 26 pp., the published text,
+  cited by its pages; every numbered statement and claim-making display checked).** F. Brackx,
+  H. De Schepper, N. De Schepper and F. Sommen, "Generalized Hermitean Clifford–Hermite polynomials and
+  the associated wavelet transform," *Math. Methods Appl. Sci.* 32 (2009), no. 5, 606–630, DOI
+  10.1002/mma.1057. Corpus file: `2009_fb_hds_nds_fs_Generalized Hermitean Clifford-Hermite polynomials and
+  the associated wavelet transform.pdf`. §1, pp. 1–4, the one-dimensional CWT. §2, pp. 4–5, the generalized
+  Clifford–Hermite polynomials `H_{s,k}` of Sommen, recalled: (1)–(7), the eigenvalue and differential
+  equations, `H_{2p} = H̃_{2p} − 2pH̃_{2p−2}`, the orthogonality. §3, pp. 5–8, the Hermitean setting, (8)–(11).
+  §4, pp. 9–16, the generalized Hermitean Clifford–Hermite polynomials `H_{s,k,ℓ}` built on a Hermitean
+  inner spherical monogenic `P_{k,ℓ}`: the Rodrigues formula (12), Propositions 1–9 with (13), Remarks 1–3.
+  §5, pp. 16–18, the mother wavelets of the first type: zero momentum, (14), the vanishing moments, the
+  kernels with rotation (15). §6, pp. 19–21, the CWT of the first type, (16), the admissibility constant
+  `C_{(1)}`, the Parseval and reconstruction formulae. §7, pp. 21–24, types two to four, (17), `C_{(3)}`.
+  §8, pp. 24–25, the refinement of the generalized Clifford–Hermite CWT of [BS01b]. The page images of
+  p. 7 (`∂_{X|} = (2/i)(∂_z† + ∂_z)`), p. 15 (Remark 3, "this difference is not purely imaginary"), p. 19
+  ("for any `s ∈ Ũ(n)`: `H(s)[ψ] ≠ ψ`"), p. 21 (`C_{(1)}`) and p. 23 (`C_{(3)}`, both with `∫ |P_{k,ℓ}(Ξ, Ξ†)|² dS(Ω)`)
+  were checked; those of p. 15, p. 21 and p. 23 are errata, and p. 19 is read as "not for every `s`". Related files in the corpus: "…Generalized
+  Hermitean Clifford-Hermite polynomials overview results.pdf" (working notes of 2007-07-20, 18 pp.,
+  unnumbered) is an earlier version of §§2 and 4 of this paper together with the orthogonality of the
+  companion paper, read as such (its §§2.1.8, 2.2.10 on the action of `∂_z`, `∂_z†` are not in the
+  published text); "fb_hds_nds_de_fs_Orthogonality of the generalized hermitean Clifford-Hermite
+  polynomials.pdf" is the separate companion paper (with D. Eelbode), *Integral Transforms Spec. Funct.*
+  19 (2008), no. 10, 687–707, DOI 10.1080/10652460802166799, [BDeSDeSES08]; "…The generalized Hermitean
+  Clifford-hermite continuous wavelet transform.pdf" (a 6-page scan) and its "--" variant with `.tex` (the
+  4-page abstract) are the separate conference paper in *Numerical Analysis and Applied Mathematics*
+  (ICNAAM 2007), AIP Conf. Proc. 936 (2007), 721–725, DOI 10.1063/1.2790253, [BDeSDeSS07b]. Statement key:
+  `Literature/BrackxEtAl2009GeneralizedHermiteanCliffordHermite.lean`.
+
+- **[BDeSDeSS07b] — read in full (the published pages in the corpus scan, pp. 721–725; every claim-making
+  display checked).** F. Brackx, H. De Schepper, N. De Schepper and F. Sommen, "The generalized Hermitean
+  Clifford–Hermite continuous wavelet transform," in T. E. Simos, G. Psihoyios and Ch. Tsitouras (eds.),
+  *Numerical Analysis and Applied Mathematics* (ICNAAM 2007), AIP Conference Proceedings 936 (2007),
+  721–725, DOI 10.1063/1.2790253. Corpus files: `2007_fb_hds_nds_fs_The generalized Hermitean Clifford-Hermite
+  continuous wavelet transform_journal.pdf` (the 6-page scan of the published pages, the last one blank) and
+  `…continuous wavelet transform_preprint.pdf` with its `.tex` (the 4-page camera-ready abstract, the
+  same text). A short announcement of results proved in [BDeSDeSS09]; its displays are unnumbered except
+  the wavelet kernels (1). P. 721–722, the Hermitean setting: the Witt basis, `Z`, `Z†`, `∂_Z`, `∂_Z†`,
+  `h`-monogenicity, the `U(n)`-invariance and `U(n) ≅ SO_J(2n; ℝ)`. P. 722, the generalized Hermitean
+  Clifford–Hermite polynomials: the Rodrigues formula, the four types in Laguerre form, their adjointness.
+  P. 723, the refinement of the odd generalized Clifford–Hermite polynomials and the orthogonality of the
+  odd types; the mother wavelets `ψ^{(1)}`, `ψ^{(2)}`, integrability, zero momentum, the building blocks
+  `B^{(i)}_{s,k′,ℓ′}` of the polynomials and the vanishing moments. P. 724, the Fourier transform in the
+  Hermitean variables, the mother wavelet in frequency space, the kernels (1) with their Fourier transform,
+  the CWT of the first type in both spaces and the isometry. The printed formulae agree with
+  [BDeSDeSS09]'s corrected ones; the paper prints neither the admissibility constants nor the
+  non-invariance claim that are errata there. The orthogonality of p. 723, not in [BDeSDeSS09], is proved
+  in polar coordinates through the orthogonality of the Laguerre polynomials. Statement key:
+  `Literature/BrackxEtAl2007GeneralizedHermiteanCliffordHermiteCWT.lean`.
+
+- **[BDeSDeSES08] — read in full (the authors' preprint of 2007-12-27 in the corpus, 21 pp., cited by its
+  pages; every numbered statement and display checked).** F. Brackx, H. De Schepper, N. De Schepper,
+  D. Eelbode and F. Sommen, "Orthogonality of the generalized Hermitean Clifford–Hermite polynomials,"
+  *Integral Transforms Spec. Funct.* **19** (2008), 687–707, DOI 10.1080/10652460802166799. Corpus
+  file: `2008_fb_hds_nds_de_fs_Orthogonality of the generalized Hermitean Clifford-Hermite polynomials.pdf`. §1,
+  pp. 1–2, introduction. §2, pp. 2–5, the Hermitean setting: the Witt basis, `Z`, `Z†`, `∂_Z`, `∂_Z†`, the
+  spinor space `𝕊 = ⊕𝕊ⱼ`, the spin Euler operator `β`, `Ũ(n)`. §3, pp. 5–6, the generalized Clifford–Hermite
+  polynomials of `ℝ^{2n}` and their orthogonality, the Rodrigues formula (1) and the four types of
+  [BDeSDeSS09] with (2), (3) and their adjointness. §4, pp. 7–20: the Laguerre orthogonality (4), Lemma 4.1,
+  Proposition 4.2 (the odd types); Lemma 4.3, Corollaries 4.4–4.5, (5), Lemma 4.6 with (6)–(15) in its proof,
+  Proposition 4.7 with (16), (17) (the even types of different degree); Proposition 4.8 (the odd against the
+  even types). The page images of pp. 13–14 ((9), (10), (13)) and p. 18 ((16), (17)) were checked; the printed formulae hold, Proposition 4.7
+  asking `p ≠ q` as [BDeSDeSS07]'s erratum requires. The library proves Lemma 4.6 from Gaussian integration
+  by parts, `⟨F, z†zQ⟩ = 2⟨F, (β + k′)Q⟩` for `∂_z†F = 0`, and polar coordinates, so Lemma 4.6 and
+  Propositions 4.7–4.8 hold for `ℂ_{2n}`-valued monogenic polynomials; (9), (10), (13) let the extension `𝒥` of
+  `J` act on the coefficient vectors of the sphere integrals. Statement key:
+  `Literature/BrackxEtAl2008OrthogonalityGeneralizedHermitean.lean`.
 
 - **[BDKDeS08] — read in full (the authors' preprint in the corpus, 17 pp., cited by its pages; the
   journal's pages are 1068–1078).** F. Brackx, B. De Knock and H. De Schepper, "A matrix Hilbert
@@ -1080,9 +1554,13 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
 
 - **[BDKDeSDeSS07] — read in full (the authors' preprint, the five-author TeX source and its PDF of
   26 January 2007, 16 pp. without page numbers, the PDF's pages cited; the corpus' four-author PDF
-  of 24 January 2007 has the same text; no publication record in Crossref).** F. Brackx, B. De
-  Knock, H. De Schepper, N. De Schepper and F. Sommen, "A new Hilbert transform in Hermitean
-  Clifford analysis," preprint, Ghent University, 2007. §3, pp. 5–6: Propositions 3.1–3.2. §4,
+  of 24 January 2007 has the same text; the published pages are not in the corpus, so the pins stay
+  the preprint's).** F. Brackx, B. De Knock, H. De Schepper, N. De Schepper and F. Sommen, "A new
+  Hilbert transform in Hermitean Clifford analysis," in *Function Spaces in Complex and Clifford
+  Analysis* (Proceedings of the 14th International Conference on Finite or Infinite Dimensional
+  Complex Analysis and Applications, Hue, 2006), National University Publishers, Hanoi, 2008
+  (zbMATH 1158.30034, which lists four authors, without N. De Schepper; no record in Crossref);
+  preprint, Ghent University, 2007. §3, pp. 5–6: Propositions 3.1–3.2. §4,
   pp. 6–7: Proposition 4.1. §5, pp. 7–12: Lemma 5.1, (5.1), Propositions 5.1–5.4, Corollaries
   5.1–5.3, Theorem 5.1, (5.2)–(5.9). §6, pp. 13–14: analytic signals. §7, pp. 14–15: (7.1)–(7.2),
   Propositions 7.1–7.2. Proposition 4.1 (iii) holds for the paper's complex-bilinear `∫ f ḡ` and is
@@ -1141,8 +1619,11 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   signs; one erratum, Remark 5).** F. Brackx, R. Delanghe and H. De Schepper, "Hardy spaces of
   solutions of generalized Riesz and Moisil–Teodorescu systems," *Complex Variables and Elliptic
   Equations* **57** (2012), no. 7–8, 771–785, https://doi.org/10.1080/17476933.2011.609930
-  (Zbl 1251.30053); read in the authors' version "… and associated analytic signals", cited by
-  its pages. §1, pp. 1–2: introduction. §2, pp. 2–4: `ℝ_{0,m+1}`, (1)–(4), the generalized Riesz
+  (Zbl 1251.30053); read in the authors' version "… and associated analytic signals" (its PDF of
+  2011-03-30, which matches the LaTeX source), cited by its pages. The authors' revision of
+  2011-08-09, also in the corpus, was compared: besides the formatting of the reference list it
+  changes only `L²(ℝ; ℝ_{0,m+1})` to `L²(ℝᵐ; ℝ_{0,m+1})` on p. 6, so the pages and the Remark 5
+  erratum stand. §1, pp. 1–2: introduction. §2, pp. 2–4: `ℝ_{0,m+1}`, (1)–(4), the generalized Riesz
   system and the Hodge–de Rham system. §3, pp. 4–7: Properties 1–9, Remarks 1–2 (the kernel cited
   from [BDeS05]), (5)–(10), Corollary 1. §4, pp. 7–9: Definitions 1–2, Property 10, Propositions
   1–3, Corollary 2, Remarks 3–5 (Remark 3 cites Gilbert–Hogan–Lakey, not at hand). §5,
@@ -1359,6 +1840,614 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   polynomials, and Theorem 1 for `f` given through smooth `a`, `b`, on `R^{m+1}` and on axially
   symmetric open sets (`Axial/Sommen.lean`, `Axial/FueterSceLocal.lean`); the degree-`k`
   Vekua system of p. 900 is the weight-`m + 2k` Cauchy–Riemann system there.
+- **[PS10] — read in full** (2026-12-15; seven pages, read in the preprint arXiv:0912.1635v1, cited by
+  its pages). Its setting: `ℝ_{0,m}`-valued functions of `(x₀, x)`, `∂ₓ₀ + ∂ₓ`, `r = |x|`, `ω = x/r`,
+  `f = u + iv` on an open `Ξ` of the upper half plane and `Ω̃ = {x : (x₀, r) ∈ Ξ}`. Theorem 1, p. 3, is
+  [Som00]'s theorem off the axis; Lemma 1, p. 4, the identities (i)–(iv) of `D(n) = ((1/t)∂ₜ)ⁿ` and
+  `D̄(n)`; Lemma 2, p. 4, with (1)–(2), p. 5, `Δ` on `g(x₀, r)Pₖ` and `g ω Pₖ`; Proposition 1 and
+  Theorem 2, p. 6 (the higher-order Fueter theorem, `∂_z̄Δ_zᵖ f = 0`), with the closed form and the
+  Vekua-type system of its proof, pp. 6–7; Theorems 3–4, p. 8 (the CK extension and the
+  Almansi–Fischer decomposition, recalled); Theorem 5, p. 8, Fueter's theorem with a factor
+  `Pₖ(x₀, x)` monogenic in `ℝ^{m+1}`, and the displays of its proof, pp. 8–9. All stated as the paper
+  states them in `Literature/PenaPenaSommen2010FueterSaga.lean` and proved; the proofs are the paper's,
+  in the plane (`ClassicalAnalysis/Calculus/InverseCoordinateDerivative.lean`, `PlanarVekua.lean`,
+  `PlanarPolyanalytic.lean`) and through the dictionary `u(x₀, r) = a(x₀, r²)`, `v = r b(x₀, r²)` to
+  the axial calculus (`Axial/RadialVariable.lean`, `GeneralizedPower/FueterHigherOrder.lean`). No
+  misprint found; departures in the key file's docstring.
+- **[PS11] — read in full** (2026-12-21; twelve pages, read in the preprint arXiv:1112.3746v1, cited by
+  its pages; no journal version found). Its setting: `ℝ_{0,m}`-valued functions `F(x, y)` of two
+  variables `x = (x₀, x)`, `y = (y₀, y)` of `ℝ^{m+1}`, biregular (Definition 1, p. 2) when
+  `∂ₓF = F∂_y = 0`, [BP84]'s notion; `r = |x|`, `ρ = |y|`, `ω = x/r`, `ν = y/ρ`, and `Pₖ,ₗ(x, y)`
+  homogeneous biregular on `ℝᵐ × ℝᵐ`. Theorem 1, p. 3, is [Som00]'s theorem as [PS10] states it; the
+  Leibniz rules (1)–(4), p. 3; Lemma 1, pp. 4–5, the identities (i)–(v) of `Dₜⱼ(n)` and `D^{tⱼ}(n)`
+  ((i), (iii)–(v) are [PS10]'s, (ii) `∂ₜⱼDₜⱼ(n − 1){f/tⱼ} = D^{tⱼ}(n){f}` is new); Lemma 2, pp. 5–6,
+  `Δₓⁿ`, `Δ_yⁿ` on `hPₖ,ₗ`, `hωPₖ,ₗ`, `hPₖ,ₗ`, `hPₖ,ₗν` for `h` harmonic in both planes, with the four
+  `n = 1` displays of its proof, p. 6; Lemma 3, pp. 7–8, biregularity from eight Vekua-type
+  equations, with `∂ₓ⃗F`, `∂ₓF` and `F∂_y` of its proof, p. 8; §3, pp. 8–9, the Cauchy–Riemann systems
+  in `z₁ = x₁ + iy₁`, `z₂ = x₂ + iy₂`, the Remark (holomorphic functions of two variables), Theorem 2,
+  Fueter's theorem for biregular functions (`m` odd), with the closed form
+  `(2k + m − 1)!!(2l + m − 1)!!(APₖ,ₗ + BωPₖ,ₗ + CPₖ,ₗν + DωPₖ,ₗν)` of its proof, p. 9, and the
+  Vekua systems of `A, …, D`, p. 10. All stated as the paper states them in
+  `Literature/PenaPenaSommen2011BiregularFueter.lean` and proved; the proofs are the paper's, slice by
+  slice: for fixed `y`, `F(·, y)` is `(A + ωB)Pₖ,ₗ(·, y) + (C + ωD)Pₖ,ₗ(·, y)ν`, [PS10]'s axial function
+  in the radial variable, and for fixed `x`, `F(x, ·)` is the reversion of such a function in `y`
+  (`GeneralizedPower/BiregularFueter.lean`), with the planar operators in four variables and their
+  commutation (`ClassicalAnalysis/Calculus/BiplanarVekua.lean`,
+  `ClassicalAnalysis/Calculus/InverseCoordinateDerivative.lean`) and the Leibniz rules in
+  `CKSmooth/Leibniz.lean`; biregularity is read in `IsCKBiregular` through the splitting
+  `ℝ^{m+1} ≅ ℝ × ℝᵐ`. No error changing a statement; typos: `(Δₓg)Pₖ` for `(Δₓg)Pₖ,ₗ` in the proof of
+  Lemma 2 (p. 6), and a `+` missing before the third term of `∂ₓF` in the proof of Lemma 3 (p. 8),
+  both checked on the page images. The data of §3 are `C¹` as in the paper and shown smooth
+  (`BiCauchyRiemannOn.contDiffOn`: `(u₁ − v₂) + i(v₁ + u₂)` is holomorphic in `(z₁, z₂)` and
+  `(u₁ + v₂) + i(v₁ − u₂)` in `(z₁, z̄₂)`, and a holomorphic function of several variables is smooth,
+  `SeveralComplex.contDiffOn_real_of_differentiableOn`). Lemma 3 and the displays of its proof take
+  `C¹` coefficients, as in the paper (the axial Dirac formula holds at order 1). Departures in the
+  key file's docstring: `h` of Lemma 2 smooth on an open set off
+  `r = 0`, `ρ = 0` (the paper says `C^∞` on `ℝ⁴`), `Pₖ,ₗ` smooth and homogeneous for all real
+  scalings.
+- **[PS15] — read in full** (2026-12-21; twelve pages, Math. Nachr. 288(14–15) (2015), 1718–1726,
+  doi:10.1002/mana.201400209, read in the preprint arXiv:1405.2955v1 and cited by its pages; the
+  examples of pp. 10–11 checked on the page images). Its setting: `ℝ_{0,m}`-valued functions on
+  `ℝ^{m+1}` for §1, and on `ℝ^{p+q} = ℝᵖ ⊕ ℝ^q`, `X = x + y`, `∂_X = ∂ₓ + ∂_y`, `r = |x|`, `ρ = |y|`,
+  `ω = x/r`, `ν = y/ρ` for §2–§3; a unit vector `t ∈ S^{p−1}`, `θ = ⟨x, t⟩` and the operators
+  `⟨t, ∂ₓ⟩ − t∂_y`, `⟨t, ∂ₓ⟩² + Δ_y`. §1, pp. 2–3: `Δ = (∂ₓ₀ + ∂_X)(∂ₓ₀ − ∂_X)`, Theorem 1
+  ([Som00]'s theorem as [PS10] states it) and the Vekua-type system of axial monogenics; §2, pp. 3–7:
+  Lemma 1, p. 4 (`(M − tνN)Pℓ` is a null solution of `⟨t, ∂ₓ⟩ − t∂_y` iff the Vekua-type system (3)),
+  Remark 1 and (4), p. 5, Lemma 2 (i)–(iv) ([PS10]'s Lemma 1) and Lemma 3, p. 5, (5)–(6), p. 6,
+  Theorem 2, p. 7 (Fueter's theorem along `t`, `q` odd) with the closed form and the Vekua system of
+  its proof; §3, pp. 8–11: the Gegenbauer recurrence and orthogonality, Theorem 3 (Funk–Hecke's formula
+  for `F` integrable against `(1 − t²)^{(p−3)/2}`), Theorem 4, p. 8 (the Fueter–Funk–Hecke theorem:
+  `Ft_{p,q}[h, Pₖ, Pℓ] = (Δₓ + Δ_y)^{ℓ+(q−1)/2}[(A(r, ρ) − ων B(r, ρ)) Pₖ(x) Pℓ(y)]` monogenic, `A`, `B`
+  of (7), (8)) with the displays of its proof, p. 9, Remark 2, p. 10 (the form
+  `(M(r, ρ) + ων N(r, ρ)) Pₖ Pℓ` and its Vekua-type system) with three examples, and the action on
+  `zⁿ`, pp. 10–11 (`Ft[zⁿ, Pₖ, Pℓ] = H(x, y) Pₖ Pℓ`, `H` homogeneous of degree `n − (k + 2ℓ + q − 1)`)
+  with two examples. All stated as the paper states them in
+  `Literature/PenaPenaSommen2015BiaxialFunkHecke.lean` and proved; the proofs are the paper's: the
+  axis lift `e_j ↦ e_{p+j} t` intertwines the CK operators of `ℝ × ℝ^q` with `⟨t, ∂ₓ⟩ − t∂_y` and
+  `⟨t, ∂ₓ⟩² + Δ_y` (`Polyaxial/AxisLift.lean`), so [PS10]'s axial calculus gives Lemmas 1, 3, (5),
+  (6) and Theorem 2 (`Polyaxial/AxisFueter.lean`); the Laplacian and the Dirac operator pass under the
+  integral over `S^{p−1}` (`Smooth/ParametricIntegral.lean`), and Funk–Hecke's formula
+  (`Spherical/FunkHeckeIntegrable.lean`) turns the integral into `(A − ωνB) PₖPℓ`
+  (`Polyaxial/FueterFunkHecke.lean`); Remark 2 through the Dirac operator on `(M + ωνN) PₖPℓ`
+  (`Polyaxial/BiaxialDirac.lean`), the powers of `z` in `Polyaxial/FueterFunkHeckePower.lean` and
+  the examples in `Polyaxial/FueterFunkHeckeExamples.lean`. (5) and (6) keep the paper's `C²`
+  coefficients, through `contDiffOn_of_planarLaplacian_eq_zero` (a `C²` function with vanishing planar
+  Laplacian is smooth). Errors: the five examples of pp. 10–11 are off by constant factors (`−4`,
+  `−π/2`, `2`, `16`, `−8`; [errata](errata.md)), checked on the page images and recomputed
+  symbolically; Remark 2's Vekua-type system is right as printed; no other misprint changing a
+  statement found. Departures in the key file's docstring: Lemma 1 with `q ≥ 1` and `Pℓ ≠ 0`; the
+  products of Lemma 3 and `(2ℓ + q − 1)!!` as `lemmaTwoCoeff`; Lemma 2 on an open set off `xⱼ = 0`;
+  Theorem 4 for `p ≥ 3` (for `p = 2` the formula divides by `C_k^0(1) = 0`), the evenness of `Pℓ`
+  unused; the operator identities of Remark 1 and the proof of Theorem 4 on functions of `(θ, y)`;
+  for `zⁿ`, `Pₖ` with even values, as the paper assumes before Theorem 4.
+- **[PSS17] — read in full** (2026-12-22; eleven pages, Results Math. 72 (2017), 1747–1758,
+  doi:10.1007/s00025-017-0732-2, read in the preprint arXiv:1611.01324v1 and cited by its pages; the
+  examples of p. 9 checked on the page image). Its setting: `ℝ_{0,m}`-valued functions on `ℝ^{m+1}`
+  for Theorem 1, and on `ℝ^{p+q} = ℝᵖ ⊕ ℝ^q`, `X = x + y`, `∂_X = ∂ₓ + ∂_y`, `r = |x|`, `ρ = |y|`,
+  `ω = x/r`, `ν = y/ρ`, `Ω = {(x, y) : (r, ρ) ∈ Ξ}` for `Ξ` open in the quadrant. §1, pp. 1–3:
+  `X² = −|X|²`, `∂_X² = −Δ`, Theorem 1 ([PS10]'s higher-order Fueter theorem) and Theorem 2 (the
+  biaxial Fueter theorem for antiholomorphic `w`, `p`, `q` odd); §2, pp. 3–7: equation (2)
+  `∂_z Δ^μ w = 0`, the closed form of Theorem 1, Lemma 1 (i)–(iv) ([PS10]'s Lemma 1), `∂_X = ∂ₓ + ∂_y`,
+  Remark 1 (the even/odd split of `Pₖ`), Lemma 2 with (4) and its proof — (5), the step from Lemma 1
+  (i), (6) and the regrouping of `T₁ + T₂ + T₃` — Remark 2 (the Vekua-type systems of
+  `(A + ωνB) Pₖ Pℓ` and `(ωC + νD) Pₖ Pℓ`), Theorem 3 (`Ft^{μ,±}_{p,q}[w, Pₖ, Pℓ]` monogenic for a
+  solution `w` of (2)) with the closed forms and Vekua systems of its proof; §3, pp. 7–9: Theorem 4
+  (the Fischer decomposition), Theorem 5 (Theorem 2 for `Pₖ`, `Pℓ` homogeneous only) with the
+  displays of its proof, and six examples for `p = q = 3`. All stated as the paper states them in
+  `Literature/PenaPenaEtAl2017BiaxialFueter.lean` and proved. The proofs are the paper's, with
+  Lemma 2 read off an operator expansion: `Δ` on the even and odd forms through `Δ = −∂_X²` and the
+  Dirac operator on both (`Polyaxial/BiaxialDirac.lean`, `Polyaxial/BiaxialFueter.lean`), the
+  biradial operators `Δ₂ + aEᵣ + bE_ρ` expanded in the ring of operators, the collapse when
+  `Δ₂^{μ+1}w = 0` and both Vekua systems (`ClassicalAnalysis/Calculus/QuadrantVekua.lean`); the
+  paper's own induction for Lemma 2 (the step from (5) and Lemma 1 (i), (6), and Pascal's rule for the
+  regrouping) is proved beside it. Theorem 5 through the Fischer decomposition, `x^{n₁}y^{n₂}` read as
+  a complex structure `a + ωνb ↦ a + ib` and Theorem 3 with `μ = n₁ + n₂`
+  (`Polyaxial/BiaxialFueterHomogeneous.lean`); the examples by their Fischer data and a normal form of
+  the Clifford words in `x, t, y, s` (`Polyaxial/BiaxialFueterExamples.lean`), the planar functions by
+  Laurent polynomials in `r`, `ρ` (`ClassicalAnalysis/Calculus/QuadrantLaurent.lean`,
+  `Polyaxial/BiaxialFueterExamplesRadial.lean`). Theorem 3 keeps the paper's hypothesis: `u`, `v` of
+  class `C^{2μ+1}`, in which (2) is defined, are then smooth
+  (`contDiffOn_of_antiCauchyRiemann_planarLaplacian_iterate`: `Δ₂^μ w̄` is holomorphic, and planar
+  Poisson regularity descends). Errors: the six examples of p. 9 are off by constant factors (`−1536`,
+  `172032`, `110592`, `−9216`, `1548288`, `12165120`; [errata](errata.md)), checked on the page image
+  and recomputed symbolically; no other misprint changing a statement found. Departures in the key
+  file's docstring: (2) written as the real system of `u`, `v`; Lemma 1 on an open set off `xⱼ = 0`;
+  the first steps of the proof of Lemma 2 for the block operators not stated separately, (5) proved
+  through `Δ = −∂_X²`, and the paper's induction stated for `s₁ = s₂ = 0`; the Vekua systems for
+  `2K₁ = 2k + p − 1`, `2K₂ = 2ℓ + q − 1`; Theorem 4 for `m ≥ 1`; in Theorem 5 the odd factor
+  `P̂^{n₂}_{k−n₁}` and `h^±` through `biaxialPowCoeff`.
+- **[PS12] — read in full** (2026-12-23; eight pages, Complex Anal. Oper. Theory 6(2) (2012),
+  397–405, doi:10.1007/s11785-010-0127-9, read in the preprint arXiv:1002.2452v1 and cited by its
+  pages; the systems (3)–(6) and the recurrences checked on the page images and recomputed
+  symbolically). Its setting: `ℝ_{0,m}`-valued functions on `ℝ^{m+1}`, `r = |x|`, `Ξ` open in the
+  half plane `ℝ²₊`, `Ξ* = {x : (x₀, r) ∈ Ξ}`, and `Pₖ,ₗ` a homogeneous two-sided monogenic polynomial
+  of degree `k` with values in the `l`-vectors. §1, pp. 1–2: the axial monogenic functions
+  `(A + (x/r)B) Pₖ` (1) and their Vekua-type system; §2, pp. 3–7: the Leibniz rules (2), the Bessel
+  recurrences and `(t^{−α}Z_α)′ = −t^{−α}Z_{α+1}`, `∂ₓA = (∂ᵣA/r)x`, the four displays of `∂ₓ` on
+  `F = A Pₖ,ₗ + B x Pₖ,ₗ + C Pₖ,ₗ x + D x Pₖ,ₗ x`, `∑ⱼ eⱼ Pₖ,ₗ eⱼ = (−1)ˡ(2l − m)Pₖ,ₗ`,
+  `∂ₓ(Pₖ,ₗ x) = (−1)ˡ(2l − m)Pₖ,ₗ`, the system (3), the four displays on the right and (4), the
+  conclusion `B = C`, Proposition 1 with the system (5), the exponential solutions (6), the Bessel
+  equation for `a₂`, its solution in `J`, `Y`, `a₃`, `a₁`, Proposition 2, and the power series
+  method with its recurrences, initial conditions and the integers `c_{n,j}`. All stated as the paper
+  states them in `CliffordAnalysis/Literature/PenaPenaSommen2012TwoSidedVekua.lean` and proved. The
+  Bessel function `Y_ν` of the second kind is its definition (the paper's [6]),
+  `lim_{μ→ν}(J_μ cos μπ − J_{−μ})/sin μπ`: at non-integer `ν` the value of the quotient, at integer `n`
+  the limit `(∂_μJ_μ|_n + (−1)ⁿ∂_μJ_μ|_{−n})/π`, `μ ↦ J_μ` being differentiable in the order (the
+  coefficients `1/Γ(j + μ + 1)` are entire in `μ`, bounded on discs, and Cauchy's estimate bounds
+  their derivatives); its recurrences at integer orders are those of `J_μ` differentiated in `μ`; the
+  Wronskian `J_{ν+1}Y_ν − J_νY_{ν+1} = 2/(πt)` comes from
+  `J_{ν+1}J_{−ν} + J_νJ_{−ν−1} = 2/(tΓ(ν + 1)Γ(−ν))` and, at integers, by continuity in the order;
+  with Abel's identity it gives the general solution (`ClassicalAnalysis/SpecialFunctions/BesselSecondKind.lean`,
+  `ClassicalAnalysis/SpecialFunctions/BesselIntegerOrder.lean`). The proofs are the
+  paper's: `A Pₖ,ₗ + B x Pₖ,ₗ` and `C Pₖ,ₗ + D x Pₖ,ₗ` are axial functions of [PS10]
+  (`Axial/RadialVariable.lean`), the second times `x` on the right, and the right operator is the left
+  one through the reversion (`GeneralizedPower/TwoSidedAxial.lean`); the systems, the exponential
+  ansatz, the elimination and the power series method in `ClassicalAnalysis/Calculus/TwoSidedVekua.lean`,
+  the Bessel solution from the recurrences alone in `ClassicalAnalysis/SpecialFunctions/CylinderVekua.lean`.
+  New: those three modules, `ClassicalAnalysis/SpecialFunctions/BesselSecondKind.lean` (`Λ_ν`, `J_ν`
+  and their recurrences at every order, `Y` at non-integer orders) and
+  `ClassicalAnalysis/SpecialFunctions/BesselIntegerOrder.lean` (the derivative in the order, `Y` at
+  every order). Erratum (with a `_printed` refutation): the conclusion `B = C` of p. 5
+  needs `(2k + m) + (−1)ˡ(2l − m) ≠ 0`; it fails for `k = 0`, `l ∈ {0, m}` (`Pₖ,ₗ = 1`: `x₀ + x` is
+  two-sided monogenic, `A = x₀`, `B = 1`, `C = D = 0`); no other misprint changing a statement found.
+  Departures in the key file's docstring: `Pₖ,ₗ` smooth and homogeneous (so polynomial); `Pₖ ≠ 0`
+  and `m ≥ 1` in (1); `C¹` coefficients for the displays; `B − C` constant on a connected `Ξ`;
+  Proposition 2 also for every family with the recurrences, and for `C₁J`; the power series method through the coefficient system and the
+  `x₀`-Taylor coefficients of a smooth solution. No hypothesis is stronger than the paper's otherwise.
+- **[DDG23b] — read in full** (2026-12-22; 33 pages, Proc. Edinburgh Math. Soc. 66(3) (2023), 642–688,
+  doi:10.1017/s0013091523000329, read in the preprint arXiv:2305.06998v1 and cited by its pages; the
+  printed forms of the errata checked on the page images). Its setting is [DDG23]'s: `R_n`-valued
+  functions of `x = x₀ + x` on `ℝ^{n+1}`, `n` odd for the Fueter–Sce map `Δ^{(n−1)/2}`, the
+  generalized CK extension `GCK`, and the Clifford–Appell polynomials `P_k^n = GCK[x₀ᵏ]`. §1, p. 2:
+  (1.1); §2, pp. 3–7: Theorem 2.4 with Remark 2.5, Theorems 2.6, 2.8 with (2.2), 2.11, 2.12, 2.13,
+  Remark 2.14, Theorem 2.15 with (2.4) and the diagram (2.5), Remark 2.16; §3.1, pp. 7–9: (3.1)–(3.5),
+  Theorem 3.1, Remark 3.2, Corollary 3.3, Theorems 3.4–3.5; §3.2, pp. 9–13: Definitions 3.6–3.7,
+  (3.8)–(3.9), Theorem 3.8 with the table on p. 12, Propositions 3.9, 3.11, 3.12, Remark 3.10, (3.10),
+  Definitions 3.13–3.14 and Lemma 3.15; §4, pp. 13–21: (4.1), Theorem 4.2 with (4.3)–(4.4), Theorem
+  4.3, Proposition 4.4, Corollary 4.5, Examples 1–4 (the Hardy, Bergman, Dirichlet and Fock weights)
+  and Theorem 4.7; §5, pp. 21–24: Remark 5.1, Theorem 5.3, Remark 5.4, Lemma 5.5, Definitions 5.6–5.7,
+  the domains of `M_{P₁}` and `∂̄/2`, Propositions 5.8–5.9; §6, pp. 25–26: Remark 6.1, Theorem 6.3,
+  Remark 6.4, Definition 6.6 with (6.6), Proposition 6.7, Theorem 6.8; §7, pp. 26–31: Proposition 7.2,
+  Proposition 7.4 with (7.1), Definitions 7.5–7.6 with (7.2), Remark 7.7, Theorems 7.8–7.9, Remark
+  7.10, Proposition 7.11, Theorem 7.12, Theorem 7.13 with the displays of its proof, Remark 7.14,
+  Proposition 7.15, Theorem 7.16 and Remark 7.17. All stated as the paper states them in
+  `Literature/DeMartinoEtAl2023CliffordAppell.lean` and proved, Remark 7.17 (cited from the paper's
+  [29]) on balls about the origin and (with [CPSS14], 2026-12-22) on axially symmetric slice domains
+  `Ω_D` with `D ∩ {Im z > 0}` simply connected (vertically convex `D`, annuli about a real point);
+  as printed, on every axially symmetric slice domain, it is refuted for `n ≥ 3` on `D = ℂ ∖ {±i}`
+  by `τ(arctan)` (errata; cf. [CPSS14, Example 2], where `arctan z/(2π)` is a Fueter primitive of
+  the sphere means of the Cauchy kernel). Read for the question (2026-12-22), not cited elsewhere:
+  B. Dong and T. Qian, "Further aspects of the Fueter mapping theorem," arXiv:1805.02966v1 (2018),
+  Theorem 3.6, p. 9, whose surjectivity is on a region `V` bounded in each half plane `ℂ⁺_ω` by one
+  regular curve, so simply connected, consistent with the condition here. New: the Euclidean norm `|a|` of `Cl_{0,n}` and (3.10)
+  `|P_k(x)| ≤ |x|ᵏ` (`GeneralizedPower/AppellEstimate.lean`); the Fueter–Sce map on slice power series,
+  `Δᵐ ∑ₖ xᵏ cₖ = γₙ ∑ₖ (2m + k)!/k! P_k c_{2m+k}`, on the ball (`GeneralizedPower/FueterSceAppellSeries.lean`)
+  and on entire slice functions, with the monogenic `EXP`, `SINH`, `COSH`, `SIN`, `COS`
+  (`GeneralizedPower/FueterSceElementary.lean`); the generalized CK product and inverse
+  (`GeneralizedPower/GeneralizedCKProduct.lean`); the modules `HM(Ω_b)` with their reproducing kernels
+  (`GeneralizedPower/AppellHilbertModule.lean`) and the Clifford–Appell–Fock and –Hardy spaces with
+  creation, annihilation and backward shift (`GeneralizedPower/AppellFockHardy.lean`); slice
+  polyanalytic functions and the global operator `V` (`GeneralizedPower/SlicePolyanalytic.lean`),
+  polyanalytic monogenic functions (`CKSmooth/PolyanalyticMonogenic.lean`), the polyanalytic
+  Fueter–Sce maps `C_{M+1}`, `τ_{M+1}` (`GeneralizedPower/PolyanalyticFueterSce.lean`) and their action
+  on series (`GeneralizedPower/PolyanalyticAppellSeries.lean`). The proofs are the paper's, except that
+  no series is differentiated termwise: both sides are monogenic and agree near the axis, where `GCK`
+  intertwines `d/dx₀` with `½∂̄`. Errors (seven, [errata](errata.md), each with a `_printed`
+  refutation): in Theorem 3.8 the series of `SINH` printed from `k = 1` (p. 10; its proof and the table
+  on p. 12 sum from `k = 0`), and `COS`, `SIN` without the factor `(−1)^{(n−1)/2}` of (3.9) (p. 11 and
+  the table on p. 12); Corollary 4.5, p. 18, `‖Δ^{(n−1)/2}f‖ = γₙ‖f‖` for `|γₙ|` (`γ₃ = −2`); Proposition
+  5.9, p. 24, `[M_{P₁}, ∂̄/2] = I`, whose proof shows `[∂̄/2, M_{P₁}] = I`; (6.6), p. 25, missing the term
+  `α₀ GCK[1/x₀]` (`S(1) = GCK[x₀⁻¹] ≠ 0`); (7.2), p. 27, whose double sum collapses to `Δ^{(n−1)/2}f`
+  (`n = 3`, `M = 1`, `f = x̄x²`: `−4` against `12` at `x = 1`). Slips without a false statement: in
+  the proof of Corollary 3.3 an intermediate display drops a factor `(n − 1)/2` (the result
+  `γₙ(n − 1)!` is right); `C_{n+1}` for `C_{m+1}` in Theorem 7.9; `τ_{m+1}(f) = Δ V^m(f)(q)` in
+  Definition 7.6; Theorems 7.12 and 7.16 written for `g = ∑ xˢαₛ` with double-indexed `α` and
+  `SP_{n+1}`, read as `f = ∑_k x̄ᵏ ∑ⱼ xʲ α_{k,j}`, and `γ_{k,s+n−1}` in Theorem 7.16 read as `γ_{M,s}`;
+  Theorem 6.3 cites Theorem 4.2 but drops its factor `2^{n/2}` (the bound without it is true, and
+  proved); Theorem 3.5 writes `f⁽ᵏ⁾(0)/k!` on the left, the library on the right, `AM` being a right
+  module; the Bergman and Dirichlet weights of Examples 2–3 are not non-decreasing with `c₀ = 1` as
+  Theorem 4.3 assumes (the identities hold anyway); the Dirichlet closed form needs `n ≥ 3`.
+  Departures in the key file's docstring, besides these: `n ≥ 1` in Theorem 2.6, Proposition 7.2 and
+  Proposition 7.11; Proposition 6.7 for `k = 1` off `x₀ = 0`; `τ_{M+1}` off the axis; the Hardy shift
+  identities on `|x₀| + |x| < 1`; Theorem 4.3 on the interior of `Ω_c`. No hypothesis is stronger than
+  the paper's otherwise.
+- **[CPSS14] — read in full** (2026-12-22; 13 pages, J. Math. Anal. Appl. 417(1) (2014), 112–122,
+  doi:10.1016/j.jmaa.2014.03.016, read in the preprint arXiv:1302.0685v1 and cited by its pages). Its
+  setting is [PS10]'s: odd `m`, `Pₖ` homogeneous monogenic, `h = u + iv` holomorphic in the upper
+  half plane, the Fueter map `Ft[h, Pₖ] = Δ^{k+(m−1)/2}[(u + ωv)Pₖ]`, `N = k + (m − 1)/2`. §1,
+  pp. 1–4: Theorem 1 ([Som00]), Remark 1, (1)–(2); §2, pp. 4–6: Remark 2 (the Bessel-coefficient
+  expansions of `(x⁻¹d/dx)ⁿ` and `(d/dx x⁻¹)ⁿ` and the Bessel polynomial), the repeated primitives
+  `φₙ`, `ψₙ` with (4), Lemma 1 with (5)–(6), Theorem 2; §3, pp. 6–9: (7), Theorem 3 with (8)–(12),
+  the integrals (13)–(14) and the four displays of its proof, Corollary 1 and the sentence before it,
+  Remark 3, Example 1 (`Ft[1/z, Pₖ]` and the case `k = 0`, `m = 5`) and Example 2 (`N^±`, their closed
+  forms and axial forms, the integrals with `N = 1`, the Fueter primitives `arctan z/(2π)`,
+  `z arctan z/(2π)`). All stated as the paper states them in
+  `Literature/ColomboEtAl2014InverseFueter.lean` and proved. New: the operators `x⁻¹d/dx`, `d/dx x⁻¹`,
+  their Bessel expansions, the repeated primitives and the general solutions
+  (`ClassicalAnalysis/Calculus/RepeatedIntegration.lean`); `C¹` and the Leibniz rule for
+  `∫_c^{t₁} K(t, s) ds` on the plane (`ClassicalAnalysis/Calculus/VariableLimitIntegral.lean`); the
+  plane part of Theorem 3 — `I₁`, `I₂`, the Cauchy–Riemann defects of (8), (9), their equivalence with
+  (10)–(12), the solution of (10)–(12), `(r⁻¹∂ᵣ)ᴺ u = A/(2N)!!` on the slices, and holomorphy from the
+  Cauchy–Riemann equations (`ClassicalAnalysis/Calculus/InverseVekua.lean`); the Fueter map, (7),
+  Remark 1 and Theorem 3 with its converse (`GeneralizedPower/InverseFueter.lean`), Corollary 1 and
+  Remark 3 (`GeneralizedPower/InverseFueterKernel.lean`), Example 1
+  (`GeneralizedPower/InverseFueterCauchyKernel.lean`) and Example 2, the sphere means of the Cauchy
+  kernel by Funk–Hecke on `S²` (`GeneralizedPower/InverseFueterSphere.lean`). No misprint changes a
+  statement; checked: `K_N = 1/(2N((2N − 2)!!)²)` (`2N` is twice `N`, from Theorem 2), the constants of
+  Example 1 (`A`, `B` are `(1/64) Ft[1/z, 1]`, "up to a multiplicative constant"), and every closed form
+  and antiderivative of Example 2 (symbolically and in Lean). The `G` of p. 4 carries a conjugation bar
+  in the printed version (lost in text extraction). Slips without a false statement: "It easily seen"
+  (Remark 1). Departures in the key file's docstring: `n ≥ 1` in the first identity of Remark 2;
+  Theorem 2 on the open interval, `0 ∉ (a, b)`; in Theorem 3 `N ≥ 1`, `A`, `B` of class `C¹` near the
+  closed rectangle (the paper: in `ℝ²`), the primitives on its interior, `Pₖ ≠ 0` for the converse;
+  Corollary 1 and Remark 3 on a connected open set; the integrals of Example 2 with arctan need
+  `x₀² + r² < 1`, which the paper omits (beyond the unit disc `arctan(2x₀/(1 − x₀² − t²))` jumps by
+  `π`). No hypothesis is stronger than the paper's otherwise. The method, integrating from the axis
+  `r = 0` instead of `r = c`, also proves [DDG23b, Remark 7.17] on axially symmetric slice domains
+  vertically convex towards the real axis (`GeneralizedPower/FueterSceInverse.lean`), and, the local
+  primitives glued by Corollary 1, on those with simply connected upper half
+  (`GeneralizedPower/FueterSceInverseGlobal.lean`).
+- **[DG26] — read in full** (2026-12-22; 27 pages, Trans. Amer. Math. Soc. 379 (2026), 5391–5428,
+  doi:10.1090/tran/9614, read in the preprint arXiv:2501.12265v2 and cited by its pages; the printed
+  forms of the errata checked on the page images). Its setting is [DDG23]'s: `R_m`-valued functions of
+  `x = x₀ + x` on `ℝ^{m+1}`, `𝒟 = ∂₀ + ∂ₓ`, the generalized CK extension `GCK`, the Clifford–Appell
+  polynomials `Q_k^m`, and now the harmonic generalized CK extension `HGCK[A₀, A₁]` of two initial
+  functions on the axis. §2, pp. 3–9: Definitions 2.1, 2.2, Theorem 2.3, Definition 2.4, Theorem 2.5,
+  Definition 2.6, Remark 2.7, Lemma 2.8 with (2.4)–(2.5), Definition 2.9, Theorem 2.10 with (2.7),
+  Remark 2.11, Lemma 2.12 with (2.8)–(2.9), Theorem 2.13 with (2.10), Theorems 2.14–2.16 with (2.11)
+  and the diagram (2.12), Remark 2.17, Definition 2.18, Corollary 2.19 and the diagram (2.13); §3,
+  pp. 9–12: Theorem 3.1 with (3.1)–(3.8), Remark 3.2, Proposition 3.3 with (3.9)–(3.14), the three
+  Examples with (3.15)–(3.16); §4, pp. 12–13: Theorems 4.1–4.3 with (4.1)–(4.4); §5, pp. 14–18:
+  Lemmas 5.1, 5.2, Remark 5.3, Lemma 5.4 with (5.1)–(5.4), Remark 5.5, Theorem 5.6 with (5.5)–(5.8) and
+  the diagram (5.6), Corollary 5.7 with (5.9), Propositions 5.8 with (5.10)–(5.11) and 5.9 with
+  (5.12)–(5.13), the diagrams (5.14) and the unified diagram, Proposition 5.10; §6, pp. 18–26:
+  (6.1)–(6.3), Definition 6.1, Lemma 6.2 with (6.4)–(6.6), Proposition 6.3 with (6.7), Theorem 6.4,
+  (6.8), Theorem 6.5 with (6.9), the Gegenbauer polynomials, Proposition 6.6 with (6.10), Lemma 6.7
+  with (6.11), Theorem 6.8 with (6.12)–(6.17), Propositions 6.9, 6.10, Remark 6.11, Theorem 6.12 with
+  (6.18), Proposition 6.13 with (6.19)–(6.21), Proposition 6.14, Theorem 6.15 with (6.22)–(6.29); §7,
+  p. 26, concluding remarks without claims. All stated as the paper states them in
+  `Literature/DeMartinoGuzmanAdan2026HarmonicCK.lean` and proved; the quoted Theorems 2.3, 2.5, 2.13,
+  2.14, 2.15, 2.16, Remark 2.17 and Theorem 4.1 by [DDG23]'s statements (Theorems 2.4, 2.6, 2.10,
+  (1.2), Theorems 3.2, 4.2, 4.7, 5.2 there). New: harmonic functions in the CK model, their analyticity
+  and closure under sums, right multiplication and `x ↦ −x`, monogenic implies harmonic
+  (`GeneralizedPower/AxialHarmonic.lean`); Lemmas 2.8, 2.12 and Theorem 2.10
+  (`GeneralizedPower/HarmonicCKPreliminaries.lean`); `HGCK` by (3.2), its axis values (3.3), its
+  even–odd split through `GCK`, local harmonicity and Remark 3.2
+  (`GeneralizedPower/HarmonicGeneralizedCK.lean`), the series (3.1), (3.5), (3.6)
+  (`GeneralizedPower/HarmonicGeneralizedCKSeries.lean`), the uniqueness of axially harmonic functions
+  from two initial functions and the bijection after Theorem 3.1
+  (`GeneralizedPower/AxialHarmonicUniqueness.lean`); (3.15) and (3.16) by Hermite polynomials on all of
+  `ℝ^{m+1}` (`CKSmooth/GeneralizedCKGaussian.lean`) and the three Examples
+  (`GeneralizedPower/HarmonicCKExamples.lean`); the Funk–Hecke moments of Theorem 4.2 for every
+  harmonic `P_k`, (4.1), (4.2) (`Axial/PlaneWaveMoments.lean`) and the plane wave decompositions of
+  Theorem 4.3, Propositions 6.9 and 6.14 (`GeneralizedPower/HarmonicCKPlaneWave.lean`); Lemmas 5.1,
+  5.2, 5.4, Corollary 2.19 and Proposition 5.8 (`GeneralizedPower/HarmonicFueterSce.lean`), **the
+  factorized Fueter–Sce map** `Δ^{(m−3)/2}𝒟[f(x₀ + x)] = γ_m HGCK[f^{(m−2)}, 0]` (Theorem 5.6) with
+  Corollary 5.7 and Propositions 5.9, 5.10 (`GeneralizedPower/HarmonicFueterSceCK.lean`); the harmonic
+  Appell polynomials `P_k^m` with Lemmas 6.2, 6.7, Proposition 6.3, Theorems 6.4, 6.5 and Proposition
+  6.6 (`Axial/HarmonicAppellPolynomial.lean`), and `H_k^0`, `H_k^1` with (3.9), Theorems 6.8, 6.12,
+  6.15 and Proposition 6.13 (`GeneralizedPower/HarmonicAppellBasis.lean`). The proofs are the paper's,
+  except that `HGCK` is read off `GCK` (`HGCK[A₀, A₁] = ½(GCK[A₀](x) + GCK[A₀](−x)) +
+  (m/2)(GCK[𝒜₁](x) − GCK[𝒜₁](−x))`, `𝒜₁′ = A₁`), so that every identity reduces to one for monogenic
+  functions, and that Theorem 5.6 and (6.13) follow from the uniqueness of the harmonic extension.
+  Errors (eleven, [errata](errata.md); all but Proposition 6.13's with a `_printed` refutation): (2.9),
+  p. 7, with `2/r ∂_rα` for `(m − 1)/r ∂_rα` and `∂₀²β` without `ω` (true only for `m = 3`); Example 2,
+  p. 12, whose display is the extension for `A₁ = −x₀e^{−x₀²/2}`, (3.16) being the `GCK` of
+  `e^{−x₀²/2}` and not of the primitive `e^{−x₀²}`; Example 3, p. 12, computed for `e^{−x₀²/2}` and
+  without the factor `2^{m/2−1}` of its vector part; Theorem 4.2, p. 13, for `P_k` only homogeneous and
+  every `j` (it needs `P_k` harmonic, `k ≤ j`, `j − k` even); Theorem 4.3 and (4.4), p. 13, with
+  `sinh(⟨x, ω⟩ω∂₀)[A₁]` for `[𝒜₁]`, `𝒜₁′ = A₁` (`HGCK[0, 1] = x`); the lower squares of (5.6), p. 15,
+  and (5.14), p. 17, which commute only on couples `(A₀, 0)`, resp. `(0, A₁)`, since
+  `𝒟̄ HGCK[A₀, A₁] = GCK[A₀′] + m GCK[A₁]`; (5.9), p. 16, missing the factor `γ₃ = −2` that its proof
+  has; Proposition 6.6, p. 21, with the paravector `x/|x|` for `x₀/|x|` in the Gegenbauer polynomial;
+  Proposition 6.13, p. 25, with `x^{k−s}` for `x^{k+1−s}` ((6.20) has it right; with a negative
+  exponent at `s = k + 1` the printed form cannot be stated); Proposition 6.14, p. 25, with
+  `Γ(m + 1)` for `Γ(m/2 + 1)` and `x₀ᵏ` for `x₀^{k+1}/(k + 1)` (refuted at `k = 0`); Theorem 6.15,
+  p. 26, `∂₀H_k^0 = −⟨∂ₓ, H_{k−1}^1⟩` for `(k/m)⟨∂ₓ, H_{k−1}^1⟩` and `∂ₓH_k^0 = (k/m)∂₀H_{k−1}^1` for
+  `−(k/m)∂₀H_{k−1}^1` (its proof has (6.25) `⟨∂ₓ, H_{k−1}^1⟩ = kH_{k−1}^0` for `mH_{k−1}^0` and
+  `∂₀Q_k = −kQ_{k−1}` in (6.27)–(6.29)). Typos and slips without a false statement: `A(Ω₁) ⊗ R_n` for
+  `R_m` in (2.12); `AH(Ω₁)` for `AH(Ω)` in Proposition 5.8; in the unified diagram, p. 18, the exponent
+  `(m−1/2)` for `(m − 1)/2` and `(m − 3)/2`, and "the factorization `Δ^{(m−1)/2}𝒟`" for
+  `Δ^{(m−3)/2}𝒟`; `HCGK` in Examples 2 and 3; in (3.8) of the proof of Theorem 3.1 the denominator
+  `Γ(m/2 + 1)` for `Γ(m/2 + j)`; in Proposition 5.10 the bracket `[cosh(⟨x, ω⟩)ω∂₀]` for
+  `cosh(⟨x, ω⟩ω∂₀)`, and "for all `m` odd" including `m = 1`, where `(m − 3)/2 < 0`; (5.2) of Lemma 5.4
+  at `ℓ = 0` has `(−1)!` (stated here for `ℓ ≥ 1`, `ℓ = 0` separately); (6.6) writes `aℓ` for `(a)_ℓ`,
+  its quotients are undefined where `(a − 1)_ℓ = 0`, and it is stated for `a ∈ ℕ` but used for
+  half-integers; the Gegenbauer definition, p. 21, prints `(−k choose ℓ)` for `(−µ choose ℓ)`; Lemma
+  6.7's Gamma identity is printed for `ℓ ≥ 1` and used at `ℓ = 0` and half-integers; in the proof of
+  Theorem 6.8 `∂^{m−2}x₀ᵏ = (k − m + 2)!/k! x₀^{k−m+2}` is inverted, and `c(ℓ, m) = −2ℓ, −(2ℓ + m)` for
+  `−ℓ, −(ℓ − 1 + m)`, `c(1, m) = −(m + 2)` for `−m`; the last line of (6.21) drops `1/(m + k)`; the
+  proof of Proposition 6.10 cites (5.1) for the Cauchy–Riemann system (2.2); the proof of Proposition
+  6.13 writes `[Q_k^m(q)]₁`. Departures in the key file's docstring, besides these: the identities of
+  §§3–6 for functions given by series near every point of the axis, not on all of `Ω`; Theorem 3.1's
+  uniqueness on a connected axially symmetric open set meeting the axis; real-analytic data near each
+  point of `Ω₁`, slice data from intrinsic holomorphic functions; Lemma 2.12 off the axis for `α`, `β`
+  of class `C¹` (`C²` for `Δ`); Theorem 2.10 with `𝒟f = 0` at the point only; Lemma 2.8 also for
+  `p = 0`; Lemma 5.1 for `h` smooth on an open set of `r > 0`; Theorem 4.2 for scalar harmonic `P_k`,
+  `k ≤ j`, both parities, `m ≥ 2`; cosh and sinh through their series, sinh acting on a primitive;
+  Proposition 5.8 for odd `m`; (6.6) multiplied out and for real `a`; Lemma 6.2 for `m ≥ 1`, Lemma 6.7
+  2) for `m ≥ 2`; Theorem 6.5 with `|x|` the paravector norm; Proposition 6.6 without `|x| < 1`;
+  Theorem 6.4 and Proposition 6.10 for every `k`, `m`; Theorem 6.12's basis statement for data given by
+  power series about `0`; the examples of §3 for `|x| > 0`. Not restated: the diagrams beyond the
+  identities they encode, and Remark 2.11, a restatement of Theorem 2.13's series. No hypothesis is
+  stronger than the paper's otherwise.
+- **[DBDS11] — read in full** (2026-12-22; 30 pages, J. Fourier Anal. Appl. 17(6) (2011), 1198–1231,
+  doi:10.1007/s00041-011-9177-2, read in the preprint arXiv:1101.1793v1 and cited by its pages; the
+  printed series and eigenvalues checked numerically with mpmath). The paper solves the system (1.1)
+  that the Clifford–Fourier kernel satisfies and finds `m − 1` independent solutions `K^i_{+,m}`,
+  finite Bessel sums in `s = ⟨x, y⟩`, `t = |x ∧ y|`, with their Gegenbauer–Bessel series, spectra
+  and transforms. §1, pp. 1–4: F1–F4, (1.1); §2, pp. 4–7: the basis (2.1), (2.2)–(2.4), the
+  Clifford–Fourier transform (2.5)–(2.10), the Fourier–Bessel transform (2.11)–(2.13); §3, pp. 7–10:
+  series kernels (3.1)–(3.2), the bounds of p. 8, Proposition 3.1, Theorems 3.2, 3.3, (3.4); §4,
+  pp. 10–21: (4.1)–(4.6), Proposition 4.1, Theorem 4.2, (4.12), Theorem 4.3, Remark 4.4; §5,
+  pp. 21–26: (5.1)–(5.3), Remark 5.1, Proposition 5.2, Theorems 5.3, 5.4, Remark 5.5; §6, pp. 26–28:
+  Lemma 6.1, Theorems 6.2–6.4, (6.1), Proposition 6.5. All stated as the paper states them in
+  `CliffordAnalysis/Literature/DeBieEtAl2011CliffordFourierClass.lean` and proved, except (1.1),
+  (2.6) and (2.9) in odd dimension, recalled from De Bie–Xu, which need the integral kernel of the
+  Clifford–Fourier transform in odd dimension (`Open/DeBieEtAl2011CliffordFourierClass.lean`). New:
+  `ClassicalAnalysis/SpecialFunctions/BesselRatioProfile.lean`, `ClassicalAnalysis/SpecialFunctions/BesselRatioProfileCalculus.lean`, `ClassicalAnalysis/SpecialFunctions/BesselRatioCalculus.lean`, `ClassicalAnalysis/SpecialFunctions/CliffordFourierClassProfiles.lean`, `ClassicalAnalysis/SpecialFunctions/GegenbauerPlaneWaveExpansion.lean`, `ClassicalAnalysis/SpecialFunctions/GegenbauerMomentUniqueness.lean`, `ClassicalAnalysis/SpecialFunctions/BesselGegenbauerSeries.lean`, `ClassicalAnalysis/SpecialFunctions/BesselGegenbauerExpansion.lean`, `ClassicalAnalysis/SpecialFunctions/ChebyshevBesselExpansion.lean`, `ClassicalAnalysis/SpecialFunctions/CliffordFourierClassExpansions.lean`, `ClassicalAnalysis/SpecialFunctions/BesselGegenbauerSeriesBounds.lean`, `ClassicalAnalysis/SpecialFunctions/DoubleFactorialRatio.lean`, `ClassicalAnalysis/Gegenbauer/HalfIntegerSupBound.lean`, `ClassicalAnalysis/Fourier/PlaneWaveKernelUniqueness.lean`, `ClassicalAnalysis/ODE/BesselRegularSolution.lean`, `ClassicalAnalysis/ODE/BesselRatioSystem.lean`, `ClassicalAnalysis/DistributionTheory/TemperateKernelDecay.lean`, `CliffordAnalysis/Transform/CliffordFourierClassKernel.lean`, `CliffordAnalysis/Transform/CliffordFourierClassSystem.lean`, `CliffordAnalysis/Transform/CliffordFourierClassBounds.lean`, `CliffordAnalysis/Transform/CliffordKernelSchwartz.lean`, `CliffordAnalysis/Transform/CliffordFourierClassOperators.lean`, `CliffordAnalysis/Transform/BesselGegenbauerKernel.lean`, `CliffordAnalysis/Transform/BesselGegenbauerKernelSpectrum.lean`, `CliffordAnalysis/Transform/CliffordFourierClassSpectrum.lean`, `CliffordAnalysis/Transform/CliffordFourierClassInverse.lean`, `CliffordAnalysis/Transform/CliffordFourierClassL2.lean`. Erratum (with a `_printed` refutation): Theorem 6.4's "but not for
+  `i > (m − 2)/2`" fails for odd `m` and `e_i = 0`. Departures, in the key file's docstring: the
+  eigenvalue theorems on `φ_{s,P}` (the `ψ` up to constants); Theorem 4.2 at `m = 2` (the printed
+  `(m/2 − 2)! = (−1)!`) for `g^0_2` and in Chebyshev form; the sup bound of p. 8 for `k ≥ 1`;
+  §4.1's completeness for degree `< N ≤ m − 1`; Proposition 3.1 with the integrability it
+  presupposes, Theorem 3.3 with `N_k ≠ 0`; (2.7)–(2.8) through (4.6) and (6.1); Remark 4.4 for
+  `m ≥ 4`. No hypothesis is stronger than the paper's otherwise.
+- **[ADW21] — read in full** (2026-12-22; 28 pages, J. Math. Anal. Appl. 495 (2021), 124764,
+  doi:10.1016/j.jmaa.2020.124764, read in the preprint arXiv:1903.08914v2 and cited by its pages; the
+  printed forms of the errata checked on the page images and symbolically). The paper builds the
+  zonal harmonics `Z_k^λ(x, y) = (k + λ)/λ C_k^λ(w)(|x||y|)ᵏ`, `w = ⟨x, y⟩/(|x||y|)`, of every
+  dimension from those of `ℝ²` and `ℝ³` by the Fueter principle. §1, pp. 2–7: the paravector algebra
+  of `ℝ_n`, the quadratic cone, slice regular functions (Definition 1.1), the fractional Laplacian
+  and (1.1)–(1.3), the Clifford and Kelvin inversions (1.4)–(1.5), Theorem 1.2 (Qian), the Gegenbauer
+  facts (1.6)–(1.15), the planar case (1.16)–(1.17); §2, pp. 8–11: the ladder `K⟨y, ∇ₓ⟩K`, (2.1),
+  Lemma 2.1, Theorem 2.2, Remark 2.3, Corollaries 2.4, 2.5 with (2.2)–(2.3) and the Poisson kernel;
+  §3, pp. 12–14: Lemma 3.1, Corollary 3.2, Lemma 3.3, Theorem 3.4, Corollaries 3.5, 3.6 with (3.2),
+  Remarks 3.7, 3.8; §4, pp. 14–18: Definition 4.1, Remark 4.2, the splitting property, Lemma 4.3,
+  (4.1)–(4.3), Lemma 4.4, Perotti's facts, (4.4), Theorem 4.5, Remark 4.6; §5, pp. 18–21: the
+  computation of p. 19 with (5.1), Theorem 5.1, Remark 5.2, Theorem 5.3, Remarks 5.4, 5.5; Appendix A,
+  pp. 21–23: (A.1), (A.2), the derivatives of `C_k^λ(w)|x|^ℓ`, its Laplacian, Proposition A.1, the
+  case `N = 6`; Appendix B, pp. 23–26: (B.1), Lemmas B.1–B.3 with (B.2) and the Gauss sum. All
+  stated as the paper states them in `CliffordAnalysis/Literature/AltavillaEtAl2021ZonalFueter.lean` and proved, the fractional-Laplacian statements for even
+  `n` excepted ((1.1)–(1.3) for non-integer powers, Theorem 1.2 (1)–(2), Lemma 4.4 and Theorem 5.1
+  for even `n`: they need `Δ^{(n−1)/2}` on tempered distributions, the multiplier `|ξ|^{n−1}`, which
+  the library has only as Fourier pairings for `x^{−k}`; the key file's docstring says so). New:
+  `ClassicalAnalysis/SphericalHarmonics/SolidGegenbauer.lean`, `ClassicalAnalysis/Gegenbauer/ParameterRaising.lean`, `ClassicalAnalysis/SphericalHarmonics/SolidGegenbauerHarmonic.lean`, `ClassicalAnalysis/SphericalHarmonics/SolidZonalLaplacian.lean`, `ClassicalAnalysis/SphericalHarmonics/SolidZonalKernel.lean`, `ClassicalAnalysis/SphericalHarmonics/ZonalLadder.lean`, `ClassicalAnalysis/SphericalHarmonics/ZonalLadderChebyshev.lean`, `ClassicalAnalysis/SphericalHarmonics/ZonalLaplacianExplicit.lean`, `ClassicalAnalysis/SphericalHarmonics/ZonalDoubleLaplacianExplicit.lean`, `GeneralizedPower/QuadraticCone.lean`, `GeneralizedPower/ParavectorProductPowers.lean`, `GeneralizedPower/ParavectorSphericalDerivative.lean`, `GeneralizedPower/SliceSphericalValue.lean`, `GeneralizedPower/SliceHarmonicity.lean`, `GeneralizedPower/FueterSceQianKelvin.lean`, `GeneralizedPower/LaplacianVectorCommutator.lean`, `GeneralizedPower/ZonalFueter.lean`. Errata (README errata, each with a `_printed` refutation): the splitting property with
+  `J_ℓ ∈ Q` (false for `n ≥ 4`); "`x ∧ y = 0` iff linearly independent" (dependent); Theorem 3.4
+  (`Γ(m + 1)²` for `Γ(m − 1)²`); Corollary 3.5 (a factor `2(k + 2m)(2k + 4m + 1)²`); the middle
+  member of (4.4); the last member of Perotti's (2) (`·k` for `/k`); (5.1), Theorem 5.1, Theorem 5.3
+  and Remark 5.5 (`λ_n = 2^{n−1}Γ((n + 1)/2)²` for `(n − 1)!`, the ratio `γ_{1,n}/γ_{1,2}` of p. 19
+  computed from (1.3), which omits Stein's factor `2^{a−(n+1)/2}`); (A.1) and the second derivative on
+  p. 21 (`−2xᵢyᵢ`); the first line of the Laplacian display of p. 22 and of Proposition A.1 (a power
+  of `|x|`); the harmonicity criterion of p. 22 (`k ≥ 2`, `λ ≠ 0`). Typos without a false claim: (4.5)
+  names `β̃` for `β̂`; "(2λ + 2 − n)" for `N` and "(1.8)" for (1.11) on p. 22; the reproducing property
+  of p. 5 with the conjugate on the wrong factor (immaterial for the real zonal kernel); the sign and
+  the start `h = 1` of the sums in the proof of Lemma B.1; "for any `n > 1`" for `n ≥ 1` on p. 3.
+  Remark 3.8 states no formula.
+- **[Del10] — read in full** (2026-12-15; 23 pages, CUBO 12(2) (2010), 145–167,
+  doi:10.4067/s0719-06462010000200010, read in the published version and on its page images, cited by
+  the journal's pages). Its setting: `ℝ_{0,m+1}` with `e₀, …, e_m`, `ℝ_{0,m} = span{e_A : 0 ∉ A}`,
+  `∂ₓ = ∂ₓ^+ + ∂ₓ^−`, the generalized Moisil–Théodoresco system of type `(r, p, q)`,
+  `F = U + ē₀V`, `Dₓ = ē₀∂ₓ`, `D̄ₓ = ∂ₓ₀ − ē₀∂_x̲`. §1, pp. 146–150: (1.8)–(1.13); §2, pp. 151–153:
+  (2.1)–(2.6), the pseudoscalars `e_M`, `e_{M°}`, the types `(s*, 0, q*)`, the subspaces of `ℝ³`, `ℝ⁴`;
+  §3, pp. 153–156: (3.1)–(3.2), Lemmas 3.1–3.4; §4, pp. 156–162: (4.1)–(4.11), Theorem 4.1, Remarks,
+  Proposition 4.2, Lemma 4.3, Theorem 4.4, Proposition 4.5, Theorem 4.6; §5, pp. 162–166: (5.1)–(5.5),
+  Theorems 5.1–5.3 and the remarks. All claim-making displays stated as the paper states them in
+  `Literature/Delanghe2010MoisilTheodoresco.lean` and proved
+  (`Spherical/HodgeDeRhamPoincare.lean`, `Spherical/GeneralizedMoisilTheodoresco.lean`,
+  `Spherical/MoisilTheodorescoPotentials.lean`, `FunctionTheory/MoisilTheodorescoLowDimensions.lean`),
+  except the differential-form systems (1.1)–(1.7) and (1.12) and the classical Fueter basis of the
+  right `ℝ⁺_{0,4}`-module recalled in Remark (1) of §5.2.1 (plan §4). One misprint in a display:
+  (4.10) prints `∂ₓ^−W^{r+2q} = 0` for `∂ₓ^−W^{r+2p} = 0` (a typo, (1.13) and (2.6) having the latter);
+  slips in proofs: "Theorem 4.2" for Theorem 4.4 (pp. 162, 165), "`W_{k+1}` is harmonic" for `H_{k+1}`
+  and "(ii) → (i)" twice (p. 160), `ℝ^{(r−1,p,q)}_{0,m+1}` for `ℝ^{(r−1,p,q)}_{0,m}` (p. 161).
+- **[DLS11] — read in full** (2026-12-15; 11 pages, Adv. Appl. Clifford Algebras 21(3) (2011),
+  521–530, doi:10.1007/s00006-010-0262-4, read in the arXiv version arXiv:0908.0842v2 and cited by its
+  pages). Its setting: polynomial forms on `ℝ^m`, `d` and `d*` (the library's `∂^+`, `∂^−`), the GMT
+  system of type `(r, p, q)`, `MT^{(r,p,q)}_k`, the Hodge–de Rham spaces `H^s_k`, and [Hom01]'s
+  decomposition of the harmonic forms. §1, pp. 1–3: Definition 1, (1)–(3); §2, pp. 3–5: Lemma 1, the
+  remark `H^s_0 = P^s_0`, Theorem 1 with (4), Lemma 2 with (5); §3, pp. 6–7: Theorem 2 (a1)–(a4) with
+  (6), Corollary 1, Lemma 3; §4, pp. 8–9: Theorem 3, the Fischer decomposition and (7), Lemma 4, the
+  proof of Theorem 3. All claim-making displays stated as the paper states them in
+  `Literature/DelangheEtAl2011MoisilTheodorescoHodgeDeRham.lean` and proved
+  (`Spherical/HodgeHarmonicForms.lean`, `Spherical/HodgeDeRhamDimension.lean`,
+  `Spherical/MoisilTheodorescoHodgeDeRham.lean`, `Spherical/HodgeFischerDecomposition.lean`,
+  `FunctionTheory/MoisilTheodorescoLowDimensions.lean`, and for §3 the `Spherical/HodgeDeRham*` modules:
+  irreducibility, mutual inequivalence, the highest weight vector with its weights), except the
+  uniqueness half of the identification of the `H^s_k` with the modules `V(λ, ε)` (the Cartan–Weyl
+  theorem). One error in a statement: Lemma 4 (a),
+  `X^s_{k,j} ≅ H^s_{k−2−2j}`, fails for `s = 0` (`X^0_{2,0} = 0`, `H^0_0 = ℝ`; symmetrically `Y^m_{2,0} = 0`),
+  the proof calling the case `s = 0` obvious (errata row). Typos in proofs: in the proof of Theorem 1,
+  steps (i)–(ii) (p. 4), the hypotheses `dP^{r+2p+1}_k = 0`, `d*P^{r+2p+1}_k = 0`, `dP^{r+2p+3}_k = 0`,
+  `d*P^{r+2p+3}_k = 0` carry the subscript `k` for `k − 1`.
+- **[DLS12] — read in full** (2026-12-21; 12 pages, Math. Methods Appl. Sci. 35(1) (2012), 10–16,
+  doi:10.1002/mma.1527, read in the arXiv version arXiv:1012.4994v1 and cited by its pages). Its
+  setting is [DLS11]'s: polynomial forms on `ℝ^m`, `d`, `d*`, `x = −∑ xⱼdxⱼ ∧`, `x* = ∑ xⱼdxⱼ ⌋`,
+  the `H`-action of `Pin(m)` read as `O(m)` acting on forms, the Hodge–de Rham spaces `H^s_k`. §1,
+  pp. 1–5: (1)–(6), Theorem 1 with (7), `D = d + d*`, `−x̲ = x + x*`, `Ker_k Δ = M_k ⊕ (x + x*)M_{k−1}`,
+  (8), Theorem 2, the finer irreducible decomposition and the remark on real forms; §2, pp. 5–8: (9)–(12),
+  Lemma 1 ([Hom01]), the proof of Theorem 1 with (13) and `Z^s_k = xx*H ⊕ x*xH`, Lemma 2,
+  Proposition 1 and its proof; §3, pp. 8–9: Lemmas 3, 4 and the proof of Theorem 2. All claim-making
+  displays stated as the paper states them in `Literature/DelangheEtAl2012HodgeDeRhamFischer.lean` and
+  proved (`Spherical/HodgeDeRhamFischer.lean`, `Spherical/HodgeMonogenicRefinement.lean`,
+  `ClassicalAnalysis/Algebra/IsotypicComponent.lean`, with [DLS11]'s modules), for real forms, which
+  the paper states suffice; the complexified statements and the real type of the `Λ^s(ℂ^m)`, which
+  the paper cites from Gilbert and Murray (its [24]), are not restated. No error found; the signs of (12) and Lemma 2 check against the library's
+  conventions (`x = −(x ∧)`, `x* = −(x ·)`).
+- **[Lav10] — read in full** (2026-12-21; 11 pages, in *Hypercomplex Analysis and Applications*,
+  Trends in Mathematics, Birkhäuser 2010, 139–148, doi:10.1007/978-3-0346-0246-4_10, read in the arXiv
+  version arXiv:1002.0527v1 and cited by its pages). Its setting is [DLS12]'s: `Cl_{0,m}`-valued
+  polynomials, `∂^± = d, d*`, `x ∧`, `x •`, the `H`-action (5) of `Pin(m)` read as `O(m)` acting on
+  forms. §2, pp. 2–5: the scalar and spinor Fischer decompositions (2)–(4), `uv = u • v + u ∧ v`, (5)–(7),
+  Theorem 1 with (8), Remark 1, (9), Theorem 2 ([Hom01]); §3, pp. 5–7: invariant `V = Cl^S`,
+  `H = M ∩ M̃`, `P∂ = (−1)^s ∂̃P`, `H_k = ⨁ H^s_k`, Examples 1–3, Theorem 3, Remark 2 with (10)–(12),
+  Corollary 1; §4, pp. 7–9: `∂P∂ = (−1)^s Δ̃P`, `xPx = (−1)^s (x • x ∧ − x ∧ x •)P`, (13), Theorem 4 and
+  its proof with Lemma 1 and (14). All claim-making displays stated as the paper states them in
+  `Literature/Lavicka2010HActionFischer.lean` and proved (`Spherical/HodgeHActionPieces.lean`,
+  `Spherical/HodgeTwoSided.lean`, `Spherical/HodgeInframonogenic.lean`, with [DLS11]'s and [DLS12]'s
+  modules); (13), which the paper cites from Malonek, Peña Peña and Sommen ([MPS10, Theorem 1,
+  Corollary 1], stated and proved in its own setting in its key file), is proved, by the Fischer
+  form (`S = x • x ∧ − x ∧ x •` is the adjoint of `Δ̃`). Read literally, the action (5) for odd `m`
+  does not separate `s` from `m − s`: `e_N` is central, so `H^0_0 ≅ H^m_0` and `ℝ(1 + e_N)` is invariant
+  (`pinGroup_mul_euclideanPseudoscalar_mul_star`); Remark 1 (i)'s inequivalence, Theorem 3's and
+  Corollary 1's, and the claim `V = Cl^S` of §3 hold through the `O(m)` reading, which [DLS12]'s file
+  uses too (a departure, not an erratum). In Remark 1 (ii) "the word begins with the letter" means the
+  letter applied first (departure). The signs of (11), (12), Theorem 3, `W̃`, Lemma 1 and the proof of
+  Theorem 4 (b) check against the library's conventions. Typo: "if nad only if" (p. 9).
+- **[MPS09] — read in full** (2026-12-23; 7 pages, arXiv:0911.0716v1, marked "accepted for
+  publication in Mathematical Journal of Okayama University", no journal version found in Crossref;
+  cited by its arXiv pages). Setting: `Cl_{0,m}`-valued functions of the paravector `x = x₀ + x` in
+  `ℝ^{m+1}`, the generalized Cauchy–Riemann operator `∂ = ∂₀ + ∂ₓ`, inframonogenic `∂F∂ = 0` (the
+  library's CK model `ℝ × ℝᵐ`). §1, p. 2: the definition, monogenic functions are inframonogenic,
+  inframonogenic `C⁴` functions are biharmonic, the Cauchy problem (1)–(2) for data analytic in an
+  open connected `Ω ⊆ ℝᵐ`; §2, pp. 3–5: the series (3), the two displays of p. 3, the recurrence and
+  its solution (4), the estimates and the normal convergence of pp. 3–4, `Ω̃` `x₀`-normal,
+  Theorem 1 with (5), the left and right monogenic extensions as `CK[A₀, −∂ₓA₀]`, `CK[A₀, −A₀∂ₓ]`,
+  the homogeneous polynomials the homogeneous polynomials of pp. 4–5 (`CK[Pₖ, Pₖ₋₁]` a finite sum and a homogeneous inframonogenic polynomial of degree `k`, the converse, the bijection `P(k) × P(k − 1) → I(k)`, `Pₖ(x) = Pₖ(∂ᵤ)⟨x, u⟩ᵏ/k!`, the plane waves spanning `P(k)`, the two displays of p. 5). All stated as the paper states them in
+  `Literature/MalonekEtAl2009InframonogenicCK.lean` and proved
+  (`FunctionTheory/CK/CKInframonogenic.lean`, `CKInframonogenicCoefficients.lean`,
+  `CKInframonogenicExtension.lean`, `CKInframonogenicSandwich.lean`, `CKInframonogenicMonogenic.lean`,
+  `CKInframonogenicEstimate.lean`, `CKInframonogenicBiharmonic.lean`,
+  `CKInframonogenicPolynomial.lean`, `ClassicalAnalysis/PDE/DirectionalTaylor.lean`, and
+  `cauchyKowalevski_linear_add` in `ClassicalAnalysis/PDE/CauchyKowalevskiLinear.lean`) (the biharmonic claim with the
+  paper's `C⁴`, by the coordinate calculus at finite regularity). Theorem 1 is not proved by the
+  paper's majorants: the Cauchy problem is solved by the library's Cauchy–Kowalevski theorem as the
+  first-order system `∂₀F = G − F∂ₓ`, `∂₀G = −∂ₓG`, and the time-Taylor coefficients of any analytic
+  inframonogenic function are shown to satisfy the recurrence, so the series (5) is the solution's
+  Taylor series in `x₀`; the paper's estimates are proved separately. The formulas (4), (5), the
+  estimate `|Aₙ| ≤ M(n + R − 1)/Rⁿ` and the displays of p. 5 check symbolically. No errors found.
+  Departures in the key file: smooth `Aₙ` for the displays of p. 3, finite sums for the second;
+  "normally" as a summable bound on `[−ρ, ρ] × B(y, R(y))`, `ρ < R(y)`; the neighbourhood of
+  Theorem 1 not claimed to be `Ω̃`; the sup norm of the coordinates for `|·|`.
+- **[PSS17b] — read in full** (2026-12-23; 17 pages, *Moscow Math. J.* 17(1) (2017), 129–143,
+  doi:10.17323/1609-4514-2017-17-1-129-143, read in the preprint arXiv:1609.07794v1 and cited by its
+  pages; every formula of §§1–4 recomputed symbolically and numerically, the constants of pp. 13–14
+  checked on the page images). Setting: `ℝ_{0,m}`-valued functions on `ℝ^{m+1}`, `∂ₓ₀ + ∂ₓ` from the
+  left and the right, `μₗ = (−1)ˡ(2l − m)`, `Pₖ,ₗ` a homogeneous left monogenic `l`-vector valued
+  polynomial, and the axial two-sided functions `A Pₖ,ₗ + B x Pₖ,ₗ + C Pₖ,ₗ x + D x Pₖ,ₗ x` of [PS12].
+  §1, pp. 1–4: (1), the factorization of `Δ`, Theorem 1 (the CK series), (3)–(5), Definitions 1–2,
+  Proposition 1; §2, pp. 5–10: (8), Proposition 2, Remark 1, (11)–(14), Lemma 1, Theorem 2 (both Fischer
+  decompositions), Remark 2, Theorem 3, Corollary 1; §3, pp. 10–14: the monogenic plane waves
+  `(1 − it)h(x₀, ⟨x, t⟩)`, Theorem 4 (Funk–Hecke), the harmonicity displays and (18), Theorem 5, Examples
+  1–2, Remark 3; §4, pp. 14–15: (19) and Theorem 6 with the displays of its proof. All stated as the paper
+  states them in `CliffordAnalysis/Literature/PenaPenaEtAl2017TwoSidedAxial.lean` and proved
+  (`Smooth/TwoSidedGrade.lean`, `GeneralizedPower/TwoSidedAxialBasic.lean`, `TwoSidedAxialConverse.lean`,
+  `TwoSidedAxialPolynomial.lean`, `TwoSidedAxialCK.lean`, `TwoSidedAxialRealization.lean`,
+  `TwoSidedCKExtension.lean`, `TwoSidedPlaneWave.lean`, `TwoSidedPlaneWaveFunkHecke.lean`,
+  `TwoSidedPlaneWaveExamples.lean`, `TwoSidedPlaneWaveSpan.lean`, `TwoSidedAxialDerivative.lean`,
+  `ClassicalAnalysis/Calculus/TwoSidedVekuaPrimitive.lean`,
+  `ClassicalAnalysis/SpecialFunctions/GegenbauerPowerMoment.lean`). Lemma 1 and Theorem 3 are proved
+  through the Hodge–Fischer decomposition of [DLS12] (pieces `w H^s_d`, `∂P − P∂ = (1 − (−1)ᵗ)dP +
+  (1 + (−1)ᵗ)d*P` on `Cl^t`-valued `P`), not by the paper's induction; Remark 2 by the uniqueness of the
+  CK extension on `x₀`-normal neighbourhoods; Theorem 5 by differentiating the sphere integral on
+  `ℝ × ℝᵐ` and the Funk–Hecke formula. **Errors:** the display `Γ(n/2) = √π(n − 2)!!/2^{(n−1)/2}` of
+  p. 13 holds for odd `n` only, so the constant `√(2π)(m − 3)!!` of Example 1 holds for odd `m`; for every
+  `m` it is `√π 2^{(m−2)/2}Γ((m − 1)/2)` (`π(m − 3)!!` for even `m`); both constants of Example 2 are
+  wrong for every `m` (`√(2π)` must be `2` for odd and `π` for even `m`; `D_h(0, 1) = 4/15` for `m = 3`,
+  `k = 0`, `n = 1`, printed `2√(2π)/15`); Remark 3 fails for the constant pseudoscalar in even dimension
+  (`I_1 = 0` for `Pₖ,ₗ = e_M`; refuted for `m = 4`). Departures in the key file: `ℂ ⊗ ℝ_{0,m}` through
+  real and imaginary parts; `h` holomorphic on an open `Ξ` invariant under `y ↦ sy`, `|s| ≤ 1`; `m ≥ 3`
+  in §3 (the Gegenbauer form, as in [PS15]); `Pₖ,ₗ ≠ 0` in the "only if" of Proposition 1; `M`, `N` of
+  class `C²` for the two-sidedness of (19); `m ≥ 1` in §2 (Lemma 1 fails for `m = 0`); the first family of
+  Corollary 1 at `n = 0` read as `Pₖ,ₗ` itself (the printed `αₙ,ₗ` divides by `2n`).
+- **[PS09] — read in full** (2026-12-23; 15 pages, *Complex Var. Elliptic Equ.* 54(5) (2009),
+  429–440, doi:10.1080/17476930802669744, read in the preprint arXiv:0912.1373v1 and cited by its
+  pages). Setting: `ℝ_{0,m}`-valued functions of `x = x₀ + x` in `ℝ^{m+1}`, `∂ₓ̄ = ∂ₓ₀ + ∂ₓ`, odd `m`,
+  `Ft[f(z), Pₖ(x)] = Δₓ^{k+(m−1)/2}[(u(x₀, r) + ω v(x₀, r)) Pₖ(x)]` (the library's CK model
+  `ℝ × ℝᵐ`, `fueterTransform`). §2, pp. 2–4: recollections (not restated); §3, pp. 4–8: Sommen's
+  Fueter theorem, the outline of [Som00]'s proof (not restated), the axial form and the
+  Vekua-type system (3), [PQS06]'s `A = (2k + m − 1)!! D_r(K){u}`, `B = (2k + m − 1)!! D^r(K){v}`, the
+  properties (i)–(iv) and the Vekua computation, linearity, `Ft[if] ≠ iFt[f]`, two-sidedness for
+  `k = 0`, Examples 1–3 with (4)–(6), the CK extension, Proposition 1; §4, pp. 9–11: the CK
+  extension of the Gaussian with `Hₙ` and their closed forms, the axis series and its closed form,
+  (7)–(10) with the coefficients `a_ν^{(n)}`, the Leibniz displays, `Ft[exp(z²/2), Pₖ]`, its
+  restriction, Proposition 2 and the case `m = 3`; §5, pp. 12–13: `exp(z²/2)/z = 1/z + H(z)`, the
+  explicit formula, `α`, `β` and their bound, Proposition 3. All stated as the paper states them in
+  `Literature/PenaPenaSommen2009MonogenicGaussian.lean` and proved
+  (`GeneralizedPower/FueterTransform.lean`, `FueterTransformExamples.lean`,
+  `FueterTransformEntire.lean`, `FueterGaussian.lean`, `GaussianFundamentalSolution.lean`,
+  `ClassicalAnalysis/Calculus/InverseCoordinateExpansion.lean`, `InverseCoordinateExamples.lean`,
+  `EntirePowerSeriesDeriv.lean`, `ClassicalAnalysis/SpecialFunctions/OddDoubleFactorialSeries.lean`,
+  `ExpHalfSquareDivBound.lean`). The formulas (4)–(10), the coefficient recursion, the Leibniz
+  displays, Examples 1–2, the closed forms of `H_{2n}`, `H_{2n+1}`, the Taylor identity of p. 9 (for
+  `m = 1, …, 9`) and the case `m = 3` check symbolically and on the page images. Proposition 1 is
+  proved by differentiating the entire series termwise in the closed form through `f⁽ᵛ⁾(x₀ + ir)`,
+  Example 3 giving `Ft[zⁿ, Pₖ]`; Proposition 2 by the identity theorem on `ℝ × B(x, |x|)`; the bound
+  of Proposition 3 through Cauchy estimates of `exp(z²/2)/z`, not through (4)–(10). Typo: the domain
+  of Example 2, "`ℝ^{m+1} ∖ {x ≠ 0}`" (p. 8), for `x ≠ 0` (errata). Departures in the key file: `Ft`
+  defined on `Ω̃`, Proposition 1 off the axis with an explicit `Cₙ`; the CK extension for polynomials;
+  Example 1 for `2k + m ≥ 3`; `Ft[if] ≠ iFt[f]` read as `Ft[z, 1] = 0 ≠ Ft[iz, 1]` for `m = 3`; the
+  degree of Example 3 for `n ≥ 2k + m − 1`; `r ≠ 0` in (8)–(10).
+- **[Pen13] — read in full** (2026-12-23; 8 pages, *Results Math.* 63(3–4) (2013), 1145–1157,
+  doi:10.1007/s00025-012-0259-5, read in the preprint arXiv:1102.4373v1 and cited by its pages; the
+  formulas of pp. 4–6 recomputed symbolically and checked on the page images). Setting:
+  `ℝ_{0,m}`-valued polynomials on `ℝ^{m+1}`, `∂ₓ = ∂ₓ₀ + ∂ₓ`, the hypercomplex derivative `½∂̄ₓ`, and
+  shifted Appell sequences (1), whose first term is an arbitrary monogenic polynomial. §1, pp. 1–3: the
+  Clifford relations, `Δ = ∂∂̄ = ∂̄∂`, `½∂̄f = ∂ₓ₀f = −∂ₓf`, Appell sequences in one variable (`tⁿ`,
+  Bernoulli, Euler, Hermite), the right module, `P_κ = ∑P_k`, Theorem 1; §2, pp. 4–5: (2)–(4), Theorem 2
+  with the Remark and (5), Theorem 3; §3, pp. 5–6: `M^{k,ν}₀` and `μ^{k,ν}_j`, Lemma 1 with the explicit
+  form of `M^{k,ν}_n` and the step `β(ν + n)λₙ = nλₙ₋₁`, the Remark comparing with [18] (arXiv:1102.1833v1,
+  formula (8), read in its HTML rendering), the proof of Theorem 1. All stated as the paper states them in
+  `CliffordAnalysis/Literature/PenaPena2013ShiftedAppell.lean` and proved by the paper's proofs
+  (`Axial/ShiftedAppellSequence.lean`, `CK/HomogeneousComponent.lean`,
+  `GeneralizedTaylor/AnalyticCKExtensionGlobal.lean`, `ClassicalAnalysis/SpecialFunctions/AppellSequence.lean`);
+  the sequence for `P = 1`, `ν = 0` is [DDG23]'s `Q_k`. **Errors:** Theorem 2 as printed (every function
+  analytic in `ℝᵐ` has a unique monogenic extension to `ℝ^{m+1}`) is false: `g(x₁) = (1 + x₁²)⁻¹`, `m = 1`,
+  has the extension `(1 − z²)⁻¹`, `z = x₀ + e₁x₁`, with poles at `(±1, 0)`; it holds on a neighbourhood of
+  `ℝᵐ`, and on `ℝ^{m+1}` for the polynomials the paper uses. Departures in the key file: `m ≥ 1` (for
+  `m = 0` the monogenic polynomials are constants and Theorem 1 fails); Theorem 2 for analytic `g` on an
+  `x₀`-normal neighbourhood, for polynomial `g` on `ℝ^{m+1}`; the Remark of p. 4 and (5) for polynomials;
+  "degree `κ`" through homogeneous components; the Euler polynomials by their recursion, the Hermite
+  polynomials the probabilists'.
+- **[DBPS14] — read in full** (2026-12-23; 14 pages, *J. Approx. Theory* 178 (2014), 30–40,
+  doi:10.1016/j.jat.2013.11.003, read in the preprint arXiv:1304.3493v1 and cited by its pages; the
+  formulas recomputed symbolically and checked on the page images). Setting: `ℝ_{0,m}`-valued functions
+  on `ℝ^{m+1}`, odd `m`, `Ft[h(z), Pₖ(x)] = Δ^{k+(m−1)/2}[(u + ωv)Pₖ]` (`fueterTransform`), the weights
+  `exp(−|x|²)` and `(1 − |x|²)^α` with `D₊ = 2x − ∂ₓ`, `D_α = 2(α + 1)x − (1 − |x|²)∂ₓ`. §1, pp. 1–4:
+  the CK extension (1), Sommen's Fueter theorem, `H_{n,m}(Pₖ)`, `C^{(α)}_{n,m}(Pₖ)` with (2)–(3), the
+  generating functions (4)–(5); §2, pp. 4–6: (6)–(10) with `a_{j,n}`, `b_{j,n}` in closed form and the
+  Bessel polynomials, linearity, Lemma 1; §3, pp. 7–9: `Ft[exp(z²), Pₖ]`, Theorem 1, `m = 3`, Corollary 1;
+  §4, pp. 9–12: Theorem 2 with the binomial identity of its proof, `∂_yⁿu`, `∂_yⁿv`, `Q_n^{(β)}`, Remark 2,
+  Theorem 3, `m = 3`, Corollary 2. All stated as the paper states them in
+  `CliffordAnalysis/Literature/DeBieEtAl2014GeneratingFunctions.lean` and proved
+  (`Transform/CliffordHermiteGaussianSquare.lean`, `Transform/CliffordGegenbauerBallWeight.lean`,
+  `GeneralizedPower/FueterPowerRestriction.lean`, `FueterHermiteGenerating.lean`,
+  `FueterGegenbauerGenerating.lean`, `ClassicalAnalysis/Calculus/InverseCoordinateClosedForm.lean`,
+  `InverseCoordinateGaussianSquare.lean`, `ClassicalAnalysis/SpecialFunctions/OnePlusSquarePower.lean`).
+  Lemma 1 and Theorems 1–2 are proved by restricting `Ft` to `x₀ = 0`, where it only sees `h` on the
+  imaginary axis, and the uniqueness of the CK extension; Theorem 2 thus without applying `Ft` termwise to
+  the binomial series. **Errors:** Remark 2 read literally fails when `C_n^{(β−n+1/2)} = 0`
+  (`β = 3/2`, `n = 2`); the exact identity is `(2β − 2n + 1)_n Q_n^{(β)}(z) = (−2)ⁿ n! (β − n + 1)_n iⁿ
+  C_n^{(β−n+1/2)}(iz)`; Theorem 3 (and Corollary 2 (i)) fail for `m = 1`, where the scalar sum is empty.
+  Departures in the key file: "`CK[g]`" read as a CK extension on an `x₀`-normal neighbourhood
+  (`IsNormalCKExtension`); Lemma 1 and Theorems 1–3 off the axis, the `z⁻ⁿ` part for `n ≥ 1` (`c_{3,0}`
+  divides by `(−2)!!`); Theorem 3 and Corollary 2 for `2k + m ≥ 3`, Corollary 2 for small `|x₀|`;
+  Corollary 1 for every `x₀`, `r > 0`; Remark 1, the binomial theorem and the classical generating
+  functions not restated.
+- **[MPS10] — read in full** (2026-12-23; 10 pages, *Cubo* 12(2) (2010), 189–197,
+  doi:10.4067/s0719-06462010000200012, read in the arXiv version arXiv:0911.0070v1 and cited by its
+  pages). Setting: `Cl_{0,m}`-valued `C²` functions on an open `Ω ⊆ ℝᵐ`, `∂ₓ` from the left and the
+  right; §3 on `Cl_{0,m}`-valued homogeneous polynomials with the scalar part of the Fischer form.
+  §1, pp. 1–3: Definition 1 (inframonogenic, `∂ₓf∂ₓ = 0`) and its four motivations; §2, pp. 3–7: the
+  remark on products, Proposition 1 with (1), the `k`-vector system and its case `m = 2`, `k = 1`,
+  the separated solutions (2)–(3) with their `cosh`/`sinh` form and the harmonicity claim,
+  Proposition 2 and its proof's displays, (4), (5), the remarks on `h(x)eⱼ` and on the Almansi
+  decomposition `h = f₁ + xf₂` with its polynomial case, Proposition 3 with `eⱼe_Aeⱼ` and the three
+  displays of its proof, the two closing remarks; §3, pp. 7–8: the scalar identities, the two
+  adjunctions, (6), Theorem 1 and its proof's `I(k) = (xP(k − 2)x)^⊥`, Corollary 1. All stated as the
+  paper states them in `Literature/MalonekEtAl2010InframonogenicFischer.lean` and proved
+  (`Smooth/Inframonogenic.lean`, `Harmonic/InframonogenicBasic.lean`, `Harmonic/InframonogenicGrade.lean`,
+  `Harmonic/InframonogenicMultivector.lean`, `Harmonic/InframonogenicPlane.lean`,
+  `Spherical/InframonogenicFischer.lean`, `ClassicalAnalysis/ODE/ConstantCoefficientPair.lean`,
+  `ClassicalAnalysis/Operator/LayerRecursion.lean`). Theorem 1 is the Clifford-valued form of [Lav10]'s
+  (13), which [Lav10] cites from this paper and the library had proved grade by grade
+  (`inframonogenic_sup_hodgeSandwichOp`); here it is proved by the paper's route, `P ↦ xPx` adjoint to
+  `Q ↦ ∂ₓQ∂ₓ` (6), and both complete decompositions share the recursion `layerRecursionPiece_spec`.
+  Inframonogenic functions are smooth (`InframonogenicOn.cliffordSmoothOn`), so the paper's `C⁴` in
+  item 4 is not needed. Two errors: Proposition 1 needs `Ω` connected, the paper's Definition 1 allowing
+  any open set (refuted on `{x₁ ≠ 0}`); the claim that (2), (3) are harmonic only for `c₂ = c₄ = 0`
+  needs `n ≠ 0`. Departures in the key file: Proposition 1's `resp.` case read as `f = xc + M`; the
+  witness `x₁x₂` for the "in general" claims; `k`-vector valued at every point for the system of p. 4;
+  §3's `⊕` as independence and spanning, Corollary 1 for `m ≥ 1`.
 - **[Som08] — read in full** (2026-12-09; two pages, AIP Conf. Proc. 1048, 695–696,
   doi:10.1063/1.2991023, read on the page images). An extended abstract without numbered
   statements. Its setting: `ℝ_m`, `x = ∑ xⱼeⱼ`, `u = ∑ uⱼeⱼ`, the right Dirac operator `f ∂ᵤ`,
@@ -1367,8 +2456,23 @@ status. See also the [literature overview](literature.md) and [errata](errata.md
   `exp(⟨x, u⟩) = ∑ xᵏEₖuᵏ`, `∂ₓEₖ = Eₖ∂ᵤ = 0`, p. 695; the Fourier–Borel transform `G_u[E(x, u)]`
   and its monogenicity, pp. 695–696; `M'_r(K) = 𝒜'(K)/∂ᵤ𝒜'(K)`, the right Fischer decomposition
   under a functional, the monogenic part, the dual Fischer decomposition `G = ∑ ∂ᵤᵏMₖ(G)` and
-  `𝓕[M(G)] = G_u[E]`, p. 696. The representations 1.–5. are quoted from [DB80]. All stated and
-  proved on the polynomials, degree by degree (`Literature/Sommen2008FourierBorelDualFischer.lean`).
+  `𝓕[M(G)] = G_u[E]`, p. 696. All stated and proved on the polynomials, degree by degree
+  (`Literature/Sommen2008FourierBorelDualFischer.lean`). The representations 1.–5. are quoted
+  from [DB80]: 1. (smooth functions with compact support) and 2. (measures with compact support)
+  are stated in [DB80]'s setting and read off it; 3.–5. contain them. The series in the degree
+  (`Eₖ = ∑ₙ E_{n,k}`, `exp⟨x, u⟩ = ∑ₖ xᵏEₖuᵏ`, `𝓕(G)`, `G_u[E(x, u)]`, `G = ∑ₖ ∂ᵤᵏMₖ(G)`) are summed
+  for functionals of exponential type, through Fischer-norm estimates of the Fischer components,
+  and `∂ᵤ𝒜'(K)` is closed for pointwise convergence on the polynomials
+  (`AnalyticFunctional/DualFischerSeries.lean`). The sums are monogenic functions for `m ≥ 2`, a
+  functional on the right monogenics of exponential type extends to a monogenic functional of
+  exponential type, and `G ↦ G_u[E(x, u)]` maps the monogenic functionals of exponential type onto
+  the left monogenic series with Fischer-norm bounds, one-to-one modulo `∂ᵤ𝒜'`, the topology and
+  the isomorphism being read in the scale of the exponential-type norms
+  (`AnalyticFunctional/DualFischerMonogenic.lean`). Functions holomorphic on a polydisc of radius
+  `ρ > R` are Fischer-summable, so the dual Fischer decomposition converges on them, and a
+  functional carried by a compact `K` is of exponential type for `K` in a ball
+  (`AnalyticFunctional/DualFischerHolomorphic.lean`).
+
 - **[Som88] — read in full** (2026-09-24; fourteen pages, from a scan without a text layer; pdf
   page = printed page − 100). Its setting: the complex `C_m` with `eᵢeⱼ + eⱼeᵢ = −2δᵢⱼ`,
   `x = x₀ + x⃗` on `R^{m+1}`, left monogenic meaning `(∂_{x₀} + D)f = 0` (p. 102) — this library's
@@ -1546,8 +2650,8 @@ file gives none, are taken from the reference list of [Bra24b], which cites them
   printed formula holds.
 
 - **[BDKDE06] — read in full (the authors' preprint "Dancing Clifford distributions", 18 pp., and its
-  LaTeX source; the 26-page double-spaced print of 2005-02-26 under the same title, filed as "A
-  calculus scheme for Clifford distributions", numbers its results differently; every erratum
+  LaTeX source; the 26-page double-spaced print of 2005-02-26 under the same title, filed as
+  `2006_fb_bdk_hds_de_A Calculus Scheme for Clifford Distributions_draft.pdf`, numbers its results differently; every erratum
   checked on the source).** F. Brackx, B. De Knock, H. De Schepper and D. Eelbode, "A calculus scheme
   for Clifford distributions," *Tokyo Journal of Mathematics* 29(2), 2006, 495–513,
   doi:10.3836/tjm/1170348181 (Zbl 1126.46027); cited by the 18-page preprint's pages. It is the third
@@ -1644,9 +2748,10 @@ file gives none, are taken from the reference list of [Bra24b], which cites them
   families of Clifford distributions revisited," arXiv:2402.03825 [math.CA], 2024 (the arXiv v1 of
   2024-02-06, 120 pp., beside it; no journal version under this title; its revision is the author's
   "Clifford distributions revisited," *Axioms* **14** (2025), 533,
-  https://doi.org/10.3390/axioms14070533, read as [Bra25] and matched against it statement by
-  statement). §1: `T_λ`, `U_λ` for all `λ ∈ ℂ` (Definition 1). §2: signumdistributions,
-  `T^∨ = ωT` (1). §3: cartesian operators, Lemma 1 (false for `m ≥ 2` as printed), Definition 2,
+  https://doi.org/10.3390/axioms14070533, read as [Bra25] on its published version; its author's
+  version of 2025-06-14 was matched against [Bra24a] statement by statement). §1:
+  `T_λ`, `U_λ` for all `λ ∈ ℂ` (Definition 1). §2: signumdistributions, `T^∨ = ωT` (1). §3:
+  cartesian operators, Lemma 1 (false for `m ≥ 2` as printed), Definition 2,
   Propositions 1–3, Remark 1. §4: signum-pairs and cross-pairs, Remark 2. §5: the spherical
   operators, Definitions 3–9, Remarks 3–5, Example 1. §6: radial distributions (Definition 10) and
   the uniqueness conditions (i)–(v) recalled from [Bra18], (ii) and (iii) false on the full classes
@@ -1658,29 +2763,45 @@ file gives none, are taken from the reference list of [Bra24b], which cites them
   (109)–(115); a sign on p. 98. Appendices 1–3: `Fp x₊^μ`, Lemmas 4–6, (116), Definition 16,
   meromorphy and residues, special distributions. Ill-typed index misprints (pp. 23, 42, 44, 55,
   57, 58, 61, 62, 65, 66, 86, 90, 91, 106) are corrected in the modules' docstrings.
-- **[Bra25] — read in full (the author's version of 2025-06-14, 109 pp., pages as printed; formulas
-  from the rendered pages; matched word by word against [Bra24a], with which it shares about 31,100
-  of its about 33,800 words; eight errata rows, the eight of [Bra24a], each checked again on the
-  rendered page).** F. Brackx, "Clifford distributions revisited," *Axioms* **14** (2025), 533,
-  https://doi.org/10.3390/axioms14070533 (the published version was not read). It keeps [Bra24a]'s
+- **[Bra25] — read in full on the published version, *Axioms* **14** (2025), 533, 90 pp. (pages as
+  printed, "n of 90"; formulas from the rendered pages; eight errata rows, the eight of [Bra24a],
+  each checked again on the rendered page); the author's version of 2025-06-14 (109 pp.), from which
+  the key was first written, compared statement by statement and display by display.** F. Brackx,
+  "Clifford distributions revisited," *Axioms* **14** (2025), 533,
+  https://doi.org/10.3390/axioms14070533. The author's version was matched word by word against
+  [Bra24a], with which it shares about 31,100 of its about 33,800 words, and keeps [Bra24a]'s
   displays (1)–(116), Definitions 1–16, Propositions 1–8, Remarks 1–12 and Example 1 under their
-  numbers. §1, pp. 1–3: introduction. §2, pp. 3–4: signumdistributions, the product rules
-  `eⱼ² = −1`, `eᵢeⱼ = −eⱼeᵢ`, `xy = x·y + x∧y`, `xx = −|x|²`. §3, pp. 4–8: Lemma 1 (now with "`c`
-  being an arbitrary vector constant", still false for `m ≥ 2` as printed), Definition 2,
-  Propositions 1–2, Remark 1. §4, pp. 8–11: Proposition 3, Remark 2. §5, pp. 11–14: Definitions
-  3–9, Remarks 3–5, Example 1. §6, pp. 15–16: Definition 10 and (i)–(v) "recalled" from [Bra18],
-  (ii) and (iii) false on the full classes for `m ≥ 2`. §7, pp. 16–17: Definition 11, Remark 6. §8,
-  pp. 17–51: (6)–(104), Remarks 7–8, Definition 12. §9, pp. 52–65: the two identities on `dⱼ` of
-  p. 52 false as printed. §10, pp. 65–79: Definitions 13–15, Remarks 9–11, (105)–(108); "entire" of
-  pp. 70 and 75 false. §11, pp. 79–89: physics in `ℝ³` ([Bra24a]'s §12), Lemma 2, (109)–(115); a
-  sign on p. 84. §12, p. 90: conclusion. Appendix 1, pp. 90–91: `Fp x₊^μ`, (116), Lemmas 3–5.
-  Appendix 2, pp. 92–98: Definition 16 with the spherical means, meromorphy and residues, then
-  [Bra24a]'s §11: `T*_λ`, `U*_λ` with the properties (i)–(vi), (iii)–(iv) new (the Fourier
-  transform is called "property (iv)" though it is (vi)), Propositions 4–8, Remark 12, Lemma 6.
-  Appendix 3, pp. 98–99 (new): Definition 17 and Lemmas 7–11, the spherical means of [BDS04, §3]
-  and [Bra24c, Lemmas 5–9]. Appendix 4, pp. 99–107: [Bra24a]'s Appendix 3. The ill-typed index
-  misprints of [Bra24a] are kept (pp. 36, 38, 48, 50, 51, 54, 55, 57, 58, 77, 91, 95, 96) and
-  corrected in the key's docstring. Key:
+  numbers. The published version against the author's version: the same sections in the same
+  order, the text copy-edited and the pages shifted; the appendices lettered, Appendices 1–4 now
+  Appendices A–D, with a new Appendix E; Definitions 16–17 now Definitions A1–A2, Lemmas 3–11 now
+  Lemmas A1–A9, Propositions 4–8 now Propositions A1–A5, Remark 12 now Remark A1, the other
+  statements under their numbers; displays (1)–(21) and (32)–(104) unchanged, (22) and the empty
+  label (23) merged into (22), (24)–(30) now (23)–(29), (31) split into (30) (`EU`) and (31) (`ΓU`),
+  two formulas of §9.3 newly numbered (105)–(106), (105)–(115) now (107)–(117), (116) now (A1). The
+  pins below and in the key are the published version's; the key's declaration names keep the
+  author's version's numbering, mapped to the published one in its docstring. §1, pp. 1–3:
+  introduction. §2, pp. 3–4: signumdistributions, the product rules `eⱼ² = −1`, `eᵢeⱼ = −eⱼeᵢ`,
+  `xy = x·y + x∧y`, `xx = −|x|²`. §3, pp. 4–9: Lemma 1 (now with "`c` being an arbitrary vector
+  constant", still false for `m ≥ 2` as printed), Definition 2, Propositions 1–2, Remark 1. §4, pp.
+  9–12: Proposition 3, Remark 2. §5, pp. 12–15: Definitions 3–9, Remarks 3–5, Example 1. §6, pp.
+  15–16: Definition 10 and (i)–(v) "recalled" from [Bra18], (ii) and (iii) false on the full classes
+  for `m ≥ 2`. §7, pp. 16–17: Definition 11, Remark 6. §8, pp. 17–42: (6)–(104), Remarks 7–8,
+  Definition 12. §9, pp. 42–55: the two identities on `dⱼ` of p. 42 false as printed; (105)–(106).
+  §10, pp. 55–65: Definitions 13–15, Remarks 9–11, (107)–(110); "entire" of pp. 58 and 62 false.
+  §11, pp. 65–75: physics in `ℝ³` ([Bra24a]'s §12), Lemma 2, (111)–(117); a sign on p. 70. §12, p.
+  75: conclusions. Appendix A, pp. 75–77: `Fp x₊^μ`, (A1), Lemmas A1–A3. Appendix B, pp. 77–83:
+  Definition A1 with the spherical means, meromorphy and residues, then [Bra24a]'s §11: `T*_λ`,
+  `U*_λ` with the properties (i)–(vi), (iii)–(iv) new (the Fourier transform is called "property
+  (iv)" on p. 80 though it is (vi)), Propositions A1–A5, Remark A1, Lemma A4. Appendix C, pp. 83–84
+  (new in the revision): Definition A2 and Lemmas A5–A9, the spherical means of [BDS04, §3] and
+  [Bra24c, Lemmas 5–9]. Appendix D, pp. 84–88: [Bra24a]'s Appendix 3. Appendix E, pp. 88–89 (new in
+  the published version): the basics of Clifford algebra and Clifford analysis, Definition A3. The
+  ill-typed index misprints of [Bra24a] are kept in both versions (published pp. 31, 32, 41, 43,
+  45, 46, 47, 64, 77, 81; author's version pp. 36, 38, 50, 51, 54, 55, 57, 58, 77, 91, 95, 96)
+  and corrected in the key's docstring. On p. 40 (author's version pp. 48–49), checked on the
+  rendered page, `r⁻²Z*U_{−m+2} = 0` and `r⁻²Z*U_{−m} = 0` stand in the lists for `ˢU_{−m+2}` and
+  `ˢU_{−m}` without the `ˢ`; as printed they are true (`r⁻²Z*U_λ ∋ 0`), so the key records a reading
+  on `ˢU`, not an erratum. Key:
   `CliffordAnalysis/Literature/Brackx2025CliffordDistributionsRevisited.lean`.
 - **[Bra10] — read in full (2026-11-23; the author's LaTeX source and its PDF, 5 pages, unnumbered:
   the pages below are those of the PDF, p. 1 being p. 3 of the proceedings; formulas checked on the
@@ -1704,7 +2825,7 @@ file gives none, are taken from the reference list of [Bra24b], which cites them
   unnumbered: p. 1 the title page, pp. 6–7 the bibliography; diffed against [Bra10]'s source;
   formulas checked on the rendered pages 2–5; three errata rows, each checked on the rendered
   page).** F. Brackx, "Two powerful theorems in Clifford analysis," unpublished manuscript dated
-  April 17, 2020 (the PDF's creation date), filed as "Two powerful theorems in The Plane"; no
+  April 17, 2020 (the PDF's creation date), filed as `2020_fb_Two powerful theorems in Clifford analysis.pdf`; no
   publication found in Crossref or zbMATH under its title other than [Bra10]. A reworking of
   [Bra10]: the introduction and the basics are dropped, the text from Fischer's theorem on is
   [Bra10]'s. p. 2: Fischer's theorem, the decomposition of `P(ℝ^m; ℂ)` with the `O(m)`
@@ -1916,6 +3037,30 @@ of reading for that source. Publication venues come from the scans or citing pap
   right Fréchet) and the Remark `M̃_k(ℝ^{m+1}; A) = {0}`. §4, pp. 26–29: Theorems 4.1–4.2
   (representation on and off a compact set) with their Corollaries (Cauchy's formula on `∂K_η`),
   the left and right Cauchy transforms of a measure with compact support and Theorem 4.3.
+- **[DB80] — read in full (the OCR of the scan, pp. 164–181; Proposition 3.2, its Remark and
+  (3.2) from the page images).** R. Delanghe and F. Brackx, "Duality in hypercomplex function
+  theory," *J. Funct. Anal.* 37(2), 164–181, 1980 (received October 1978),
+  doi:10.1016/0022-1236(80)90039-7 (`brackx_fred/1980_rd_fb_Duality in hypercomplex function
+  theory.pdf`, pdf page = printed page − 163). The setting is [DB79]'s: `A` the Clifford algebra
+  over `ℝⁿ`, functions on `ℝ^{m+1}`, `m ≤ n`, `D = ∑_{i=0}^m eᵢ∂ᵢ`. §1, pp. 164–165: introduction
+  (Köthe, Grothendieck, Tillmann). §2, pp. 165–166: `M_k(Ω; A)` a right Fréchet module,
+  `M̃^{(k)}(co K; A)` from [DB79], and the Runge theorems (i)–(iii) quoted from [DB80b]. §3,
+  pp. 166–172: the indicatrix of Fantappiè `t_μ = ∫ dμ(x) E_k(x − ·)`, Proposition 3.1, (3.1),
+  the display `⟨U D^k, fφ⟩ = (−1)ᵏ T(f)`, Proposition 3.2 with its Remark and (3.2)–(3.3),
+  Definition 3.1 and Proposition 3.3. §4, pp. 172–177: `L_j` closed, the Fréchet modules
+  `M̃^{(k)}(co K_j; A)/L_j` and their embeddings, Definition 4.1 (the inductive limit),
+  Theorem 4.1, the Schwartz property of `M_k(Ω; A)`, Proposition 4.1 and Theorem 4.2. §5,
+  pp. 177–180: (5.1), Theorem 5.1 and (5.2).
+- **[DB80b] — read in full (the text layer of the scan, pp. 200–211; the displays and Remarks 1–3 from the page
+  images).** R. Delanghe and F. Brackx, "Runge's theorem in hypercomplex function theory," *J. Approx. Theory*
+  29(3), 200–211, 1980 (received November 1978), doi:10.1016/0021-9045(80)90124-0
+  (`brackx_fred/1980_rd_fb_Runge's theorem in hypercomplex function theory.pdf`, pdf page = printed page − 199).
+  The setting is [DB80]'s: `A` the Clifford algebra over `ℝⁿ`, functions on `ℝ^{m+1}`, `m ≤ n`,
+  `D = ∑_{i=0}^m eᵢ∂ᵢ`. §1, pp. 200–201: introduction (Wermer, Zalcman; Chauveheid, du Plessis). §2, pp. 201–202:
+  Proposition 2.1 (the system of `Dᵏ` strongly elliptic) and the right Cauchy transform `μ ∗ E_k`. §3,
+  pp. 202–207: Definition 3.1, Lemmas 3.1–3.3, Remarks 1–3 (Taylor and Laurent developments, the `(k)`-poles
+  `𝓡(a)` and the display of p. 206), Theorems 3.1 (Runge) and 3.2 (Hartogs–Rosenthal) with their Remarks. §4,
+  pp. 208–210: Lemma 4.1 and Theorem 4.1 for the solutions regular at infinity.
 - **[BP82] — read in full (the OCR of the scan, pp. 219–245; formulas from the page images).**
   F. Brackx and W. Pincket, "The Newtonian potential for a generalized Cauchy–Riemann operator in
   Euclidean space," *Contemporary Mathematics* 11, 219–245, 1982. `A` is the Clifford algebra over
@@ -2111,8 +3256,7 @@ of reading for that source. Publication venues come from the scans or citing pap
   `Ray/Misc/Topology.lean`, `Ray/Misc/Max.lean`, `Ray/Misc/Circle.lean` and `Ray/Misc/Annuli.lean`
   that they use. Those declarations are copied into `ClassicalAnalysis/Subharmonic/` (five modules)
   with their proofs, which Lean checks, so no pin into ray needs to be read against a page; each
-  module docstring names the ray files it comes from, and audit part 1709 gives the ray line of
-  each ported result. Not ported: ray's Osgood lemma (`Ray/Hartogs/Osgood.lean`) and its Hartogs
+  module docstring names the ray files it comes from. Not ported: ray's Osgood lemma (`Ray/Hartogs/Osgood.lean`) and its Hartogs
   theorem in `ℂ²` (`Ray/Hartogs/Hartogs.lean`). ray cites, for Hartogs' lemma, P. Garrett's note
   <https://www-users.cse.umn.edu/~garrett/m/complex/hartogs.pdf>, which was not read.
 - **[Bom17] — read in full for the feasibility study of [BP84, Theorem 2.4] (2026-11-04), not
@@ -2248,7 +3392,7 @@ the individual source locations.
 | `X² = −\|x\|²` (stated there as `−(z − z†)² = ‖X‖²` with `X = z − z†`) | [BDS10, §2] | verified |
 | Towards the irreducibility of the spherical monogenics: for `n ≥ 3`, `H_k` is irreducible under `SO(n)`; a right `Cl_{0,n}`-submodule `V ⊆ M_k` invariant under `L(s) f(x) = s f(s̄ x s)`, `s ∈ Spin(n)`, with `((k + n − 2) − Γ) h ∈ V` for one nonzero `h ∈ H_k` (or with the zonal kernel `K_k(·, η)` in `V`) is `M_k`; for `n ≡ 3 (mod 4)` and every `k`, `{f ∈ M_k : f (1 − e_N)/2 = 0}` is a proper nonzero invariant right submodule (`eq_top_of_specialOrthogonal_invariant`, `eq_homogeneousMonogenicRightSubmodule_of_spin_invariant`, `eq_homogeneousMonogenicSubmodule_of_spin_invariant_of_kernel`, `exists_spin_invariant_rightSubmodule_ne_of_mod_four_eq_three`) | [BDS10, §4]; [DSS92, II.1.11.1, p. 208; II.1.3, Corollary 1.3.3, p. 164; I.1.9, pp. 67–68] | verified — the source's "each of the spaces `X^p M_k(ℝ^m; S)` … is an irreducible invariant subspace of `P(ℝ^m; S)` under the action of `Pin(m)`", stated without proof, is for spinor-valued `M_k(S)`: for `Cl_{0,n}`-valued `M_k` and right submodules it fails when `n ≡ 3 (mod 4)`; here `Spin(n)`, not `Pin(m)`, and only the generation half — that a nonzero invariant right submodule contains such an element is not formalized; DSS92 identifies `M⁺(k)` as an eigenspace of the Casimir operators but does not state irreducibility |
 | Invariant right submodules of the spherical monogenics: for `n ≡ 0 (mod 4)`, `n ≠ 0`, and every `k`, `p₊ M_k`, `p± = (1 ± e_N)/2`, is a proper nonzero `Spin(n)`-invariant right submodule; for `n ≥ 3` the scalar parts `[f]₀`, `f ∈ V`, of a nonzero invariant right submodule `V ⊆ M_k` are all of `H_k`; a linear map of `H_k` commuting with `SO(n)` is scalar; for `k = 0` the invariant right submodules of `M₀` are `0`, `M₀` for `n ≡ 1 (mod 4)`, and these and the two central pieces for `n ≡ 3 (mod 4)` (`exists_spin_invariant_rightSubmodule_ne_of_mod_four_eq_zero`, `exists_mem_cliffordPolynomialCoordinate_empty_eq`, `exists_eq_smul_of_specialOrthogonal_commute`, `eq_bot_or_eq_homogeneousMonogenicRightSubmodule_zero_of_mod_four_eq_one`, `homogeneousMonogenicRightSubmodule_zero_cases_of_mod_four_eq_three`) | [BDS10, §4]; [DSS92, I.1.9, p. 68] | verified — towards the source's irreducibility of spinor-valued `M_k(S)` under `Pin(m)`: for `Cl_{0,n}`-valued `M_k` under `Spin(n)` the splitting for `n ≡ 0 (mod 4)` is not `Pin`-invariant (`ω p₊ = p₋ ω`) and so does not contradict the source; the general step for `k ≥ 1`, the commutant of the action, is not formalized (its scalar and `e_N` coordinates in the next row) |
-| Spin-equivariant maps `H_k → M_k`, `Cl_{0,n}`-valued polynomials on `ℝⁿ`, `Ψp = ((k+n−2) − Γ)p`: `P_k f = f + (2k+n−2)⁻¹XDf` on degree `k`, mapping `H_k` onto `M_k`, fixing `M_k`, with `P_{k+1}f = 0` iff `f = XB`, `B ∈ M_k` (`n ≥ 1`); `P_k` commutes with `L(s)` and right multiplication; `spinConj s(Ψp·c) = Ψ(p∘A_s⁻¹)·c` for `c = a + be_N`, and `Ψp = (k+n−2)p + ∑_{i<j} eᵢeⱼL_{ij}p`; for `n ≥ 3`, `Ψ_{a+be_N}p = 0` forces `p = 0` or `a = b = 0`, Schur's lemma on the polynomials `H_k`, every equivariant linear `T : H_k → H_k(Cl)` agreeing with some `Ψ_{a+be_N}` in the scalar and `e_N` coordinates, and likewise every `C` in the commutant of `L(s)` and right multiplication on `M_k` (`harmonicMonogenicProjection_eq_add`, `harmonicMonogenicProjection_eq_zero_iff`, `harmonicMonogenicProjection_spinActionLinear`, `spinConj_scalarMonogenicPartMul`, `scalarMonogenicPart_eq_sum`, `eq_zero_of_scalarMonogenicPartMul_eq_zero`, `exists_eq_smul_of_scalarOrthogonal_commute`, `exists_coordinate_eq_of_spin_equivariant`, `add_smul_euclideanPseudoscalar_smul_mem`, `eq_of_eq_on_scalarMonogenicPart`, `exists_coordinate_eq_of_commute_spinActionLinear`) | [DSS92, II.1.3, p. 163; Corollary 1.3.3 and Remark (1), p. 164; II.1.11.1, p. 208]; [BDS10, §4, (7)] | verified — `Cl_{0,n}`-valued polynomials and `Spin(n)` for the sources' spinor-valued `M_k(S)` and `Pin(m)`; the conjugation action against the rotation of the real harmonics; the coordinate results for `n ≥ 3`; that the `Ψ_{a+be_N}` exhaust the equivariant maps, hence the commutant, not formalized (plan item 17) |
+| Spin-equivariant maps `H_k → M_k`, `Cl_{0,n}`-valued polynomials on `ℝⁿ`, `Ψp = ((k+n−2) − Γ)p`: `P_k f = f + (2k+n−2)⁻¹XDf` on degree `k`, mapping `H_k` onto `M_k`, fixing `M_k`, with `P_{k+1}f = 0` iff `f = XB`, `B ∈ M_k` (`n ≥ 1`); `P_k` commutes with `L(s)` and right multiplication; `spinConj s(Ψp·c) = Ψ(p∘A_s⁻¹)·c` for `c = a + be_N`, and `Ψp = (k+n−2)p + ∑_{i<j} eᵢeⱼL_{ij}p`; for `n ≥ 3`, `Ψ_{a+be_N}p = 0` forces `p = 0` or `a = b = 0`, Schur's lemma on the polynomials `H_k`, every equivariant linear `T : H_k → H_k(Cl)` agreeing with some `Ψ_{a+be_N}` in the scalar and `e_N` coordinates, and likewise every `C` in the commutant of `L(s)` and right multiplication on `M_k` (`harmonicMonogenicProjection_eq_add`, `harmonicMonogenicProjection_eq_zero_iff`, `harmonicMonogenicProjection_spinActionLinear`, `spinConj_scalarMonogenicPartMul`, `scalarMonogenicPart_eq_sum`, `eq_zero_of_scalarMonogenicPartMul_eq_zero`, `exists_eq_smul_of_scalarOrthogonal_commute`, `exists_coordinate_eq_of_spin_equivariant`, `add_smul_euclideanPseudoscalar_smul_mem`, `eq_of_eq_on_scalarMonogenicPart`, `exists_coordinate_eq_of_commute_spinActionLinear`) | [DSS92, II.1.3, p. 163; Corollary 1.3.3 and Remark (1), p. 164; II.1.11.1, p. 208]; [BDS10, §4, (7)] | verified — `Cl_{0,n}`-valued polynomials and `Spin(n)` for the sources' spinor-valued `M_k(S)` and `Pin(m)`; the conjugation action against the rotation of the real harmonics; the coordinate results for `n ≥ 3`; that the `Ψ_{a+be_N}` exhaust the equivariant maps, hence the commutant, is the next row |
 | The commutant of `Spin(n)` on `M_k`, `n ≥ 3`: every real-linear `T : H_k → M_k` with `s T(p)(s̄ x s) s̄ = T(p ∘ A_s)` is `Ψ_{a+be_N}` on `H_k`, and every real-linear `C` of `M_k` commuting with `L(s)` and right multiplication is `f ↦ (a + b e_N) f` (`exists_eq_scalarMonogenicPartMul_of_spin_equivariant`, `exists_eq_smul_of_commute_spinActionLinear`, `eq_zero_of_spinConj_stabilizer`, `polynomialAngularMomentum_eq_of_spinConj_spinRotor`, `planeCoeff_succ_eq_zero`, `axisZonal`, `mem_of_spin_invariant`) | [BDS10, §4] (the irreducibility of `M_k(S)` under `Spin(m)`, by highest weights) | verified in the `Cl_{0,n}`-valued form, without highest weights: the difference `D` of `T` and the `Ψ_{a+be_N}` with its scalar and `e_N` coordinates kills the zonal harmonic `Z` with pole `e_a`, `D Z` being fixed by the stabilizer of `e_a`, of parity `(−1)^k` under the half-turn in the `(e_a, e_b)`-plane, with zero scalar and `e_N` coordinates; its plane coefficients `G_m` of `x_a^{k−m} x_b^m` vanish by `L_{ij} F = ½[eᵢeⱼ, F]` and `DF = 0`, `G₀` commuting with every bivector; so `D` kills `H_k` by irreducibility under `SO(n)`; the spinor-valued `M_k(S)` and `Pin(m)` remain the source's |
 | The invariant right submodules of `M_k`, `n ≥ 3`: an invariant right submodule `V` has `V ∩ M_k = {f : c f = f}` for an idempotent `c = a + b e_N`; so `V ⊆ M_k` is `0`, `M_k` or, when `e_N² = 1`, `p± M_k`, and `M_k` is irreducible for `n ≡ 1, 2 (mod 4)` (`exists_idempotent_of_spin_invariant`, `idempotent_add_smul_euclideanPseudoscalar`, `eq_bot_or_eq_top_of_spin_invariant`, `eq_bot_or_eq_top_or_eq_piece_of_spin_invariant`, `monogenicSphereForm`, `isCompl_orthogonal_of_definite`) | [BDS10, §4] (irreducibility of `M_k(S)`) | verified in the `Cl_{0,n}`-valued form: the projection onto `V ∩ M_k` along its orthogonal complement for `∫ [f̄ g]₀ dσ` commutes with `L(s)`, unitary for the pairing, and with right multiplication, whose adjoint is right multiplication by the conjugate (`[xy]₀ = [yx]₀`); by the commutant it is `a + b e_N`, idempotent, tested on `Ψ Z`; for `n ≡ 0, 3 (mod 4)` the pieces are proper and nonzero (`Spherical/MonogenicInvariantSubmodule.lean`), so the source's irreducibility holds there only for the pieces |
 | The `O(n)`-invariant real polynomials are the polynomials in `\|x\|²`, `n ≥ 1` (`orthogonalInvariantPolynomial_iff`) | [BDS10, §3] ("the space of `U(n)`-invariant polynomials … is the space with basis `1, r², r⁴, …`") | verified — the source states it as well known for `U(n) ⊂ O(2n)`, whence for `O(2n)`; here for `O(n)`, every `n ≥ 1`. Its §4 analogue for `Pin(m)` acting by `s f(ŝ⁻¹Xs) ŝ⁻¹` with basis `1, X, X², …` is refuted as printed, `s = ω ∈ S^{m−1}` sending `1` to `ω² = −1` (`BDS10.section_4_invariants_printed`), and proved for the action graded by the parity of the values (`pinGradedInvariantFun_iff`, `Spherical/Spin/PinInvariantPolynomial.lean`) |
@@ -2259,10 +3403,14 @@ the individual source locations.
 | [BBDeSESS07]'s results the library proves, stated as the paper states them: Propositions 1.1, 1.3, Definition 1.2 and Theorem 1.4 (`SO_J(2n) ≅ U(n)`), Definitions 2.1–2.2 with `s_J`, Propositions 2.3–2.4 (`Spin_J(2n) = Ũ(n)`), Propositions 3.1–3.2, Definitions 4.1–4.2, Theorem 4.3 and Corollary 4.4 (harmonic polynomials through `h`-monogenic ones), Definition 5.1, Proposition 5.2, Theorem 5.3 and Proposition 6.1 (`CliffordAnalysis/Literature/BrackxEtAl2007HermiteanComplexStructure.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Algebra/UnitaryComplexStructure.lean`, `ClassicalAnalysis/Algebra/WittVacuum.lean`, `ClassicalAnalysis/DiracWeyl/HermitianHarmonic.lean`, `Hermitian/ComplexStructureExtension.lean`, `Hermitian/ComplexStructureSpin.lean`, `Hermitian/GeneralizedGradient.lean`) cite the same results in their docstrings | [BBDeSESS07, §§1–6, pp. 344–363] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2007HermiteanComplexStructure.lean` is its statement-by-statement key |
 | [BBDeSESS07b]'s results the library proves, stated as the paper states them: Proposition 5.1 (the `h`-monogenic system splits by spinor degree), (5.2)–(5.3), the degree-`0` (anti-holomorphic) and degree-`n` (holomorphic) solutions of §5 and the degree-`1` characterization of §6, for `n = 2` the full characterization (`CliffordAnalysis/Literature/BrackxEtAl2007HermiteanSplitting.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/DiracWeyl/HermitianSplitting.lean`) cite the same results in their docstrings | [BBDeSESS07b, §§5–6, pp. 10–12] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2007HermiteanSplitting.lean` is its statement-by-statement key |
 | [BDeSDeSS07]'s results the library proves, stated as the paper states them: the recalled radial Clifford–Hermite polynomials of §2 with `C_ℓ`, `α_ℓ`, the differential equation, (2.1)–(2.3) and `γ_ℓ`; the recalled Witt relations, `∂_X = 2(∂_z† − ∂_z)`, `I`, `Ũ(n)` and the invariance of §3; the Rodrigues formula (4.1), `(H^{(1)})† = H^{(2)}`, `(H^{(3)})† = H^{(3)}`, (4.2)–(4.7), Lemmas 4.1–4.2, Corollaries 4.3–4.4, Propositions 4.5–4.7 of §4; the Hermitean Clifford–Hermite functions of §5 with their Rodrigues formulae, creation, annihilation and matrix relations; and the mother wavelets of §6 (`CliffordAnalysis/Literature/BrackxEtAl2007HermiteanCliffordHermitePolynomials.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/DiracWeyl/HermitianCliffordHermiteLaguerre.lean`, `ClassicalAnalysis/DiracWeyl/HermitianCliffordHermiteRecurrence.lean`, `Hermitian/CliffordHermite.lean`, `Hermitian/CliffordHermiteOrthogonality.lean`, `ClassicalAnalysis/DiracWeyl/HermitianCliffordHermiteAnnihilation.lean`, `Hermitian/CliffordHermiteFunctions.lean`, `Polynomial/CliffordHermite.lean`) cite the same results in their docstrings | [BDeSDeSS07, §§2–6, pp. 3–19] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2007HermiteanCliffordHermitePolynomials.lean` is its statement-by-statement key; Proposition 4.6 refuted for `n ≥ 2` |
+| [BDeSDeSS06]'s results the library proves, stated as the paper states them: the Witt basis, `X = z − z†`, `∂_X`, `X\|`, `∂_{X\|}`, Hermitean monogenicity, (2.1), the idempotents `Iⱼ`, `I` and the invariance of `∂_z`, `∂_z†` (§2); (3.1), the Laguerre forms, the conjugates, the Gaussian weight and the orthogonality (§3); (4.1)–(4.2), zero momentum, the orthogonality to `1` for any radial weight, the vanishing moments, the Fourier transform in the Hermitean variables, (4.3), the `h`-transformation and the kernels with rotation (4.4) (§4); (5.1), (5.2), the admissibility kernel and constant, the isometry on `ℋ⁻` (§5); with three printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2006HermitianCliffordHermiteWavelets.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Hermitian/HermitianWaveletKernels.lean`, with those of [BDeSDeSS07] and [BDeSDeSS08b]) cite the paper in their docstrings | [BDeSDeSS06, §§2–5, pp. 3–11] | verified — read in full, on the authors' PDF; one row for the source, since `Literature/BrackxEtAl2006HermitianCliffordHermiteWavelets.lean` is its statement-by-statement key; the definition of `β` (p. 6), the orthogonality of §3 (p. 6) and the Parseval formula on `L²` (pp. 10–11) refuted as printed |
+| [BDeSDeSS09]'s results the library proves, stated as the paper states them: the recalled generalized Clifford–Hermite polynomials of §2 with (1)–(7), the eigenvalue and differential equations and the orthogonality; the Hermitean setting (8)–(11) of §3; the Rodrigues formula (12), Propositions 1–9, Remarks 1–3, the adjointness and the Euclidean relations of §4; the mother wavelets, zero momentum, (14), (15), (17) and the vanishing moments of §§5, 7; (16), the Haar measure of `Ũ(n)`, the admissibility constants, the Parseval formula, isometries and reconstruction for scalar signals of §§6–7; §8's relations of the wavelets, the refinement of the transforms and `C_{r,t}`; the corrected non-invariance of p. 19; the errata of Remark 3, of p. 19 and of the printed `C_{(1)}`, `C_{(3)}` (`CliffordAnalysis/Literature/BrackxEtAl2009GeneralizedHermiteanCliffordHermite.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/DiracWeyl/HermitianGeneralizedCliffordHermite.lean`, `Hermitian/GeneralizedCliffordHermite.lean`, `Hermitian/GeneralizedHermitianCliffordHermiteWavelets.lean`, `Hermitian/GeneralizedHermitianCliffordHermiteCWT.lean`) cite the paper in their docstrings | [BDeSDeSS09, §§2–5, 7–8, pp. 4–25] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2009GeneralizedHermiteanCliffordHermite.lean` is its statement-by-statement key |
+| [BDeSDeSS07b]'s results the library proves, stated as the paper states them: the Witt basis, `Z`, `Z†`, `∂_Z`, `∂_Z†`, `h`-monogenicity, the `Ũ(n)`-invariance and `U(n) ≅ SO_J(2n)`; the Rodrigues formula, the four types in Laguerre form and their adjointness; the refinement and the orthogonality of the odd types; the mother wavelets, integrability, zero momentum, the building blocks of the polynomials, their moments and the vanishing moments; the Fourier transform in the Hermitean variables, the mother wavelet in frequency space, (1), the CWT and the isometry for scalar signals (`CliffordAnalysis/Literature/BrackxEtAl2007GeneralizedHermiteanCliffordHermiteCWT.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (those of [BDeSDeSS09] and `Hermitian/GeneralizedHermitianWaveletMoments.lean`) cite the paper in their docstrings | [BDeSDeSS07b, pp. 721–724] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2007GeneralizedHermiteanCliffordHermiteCWT.lean` is its statement-by-statement key |
+| [BDeSDeSES08]'s results the library proves, stated as the paper states them: the recalled setting, the Rodrigues formula (1), the four types (2), (3) and their adjointness (§§2–3); (4), Lemma 4.1 and Proposition 4.2 (§4.1); Lemma 4.3, Corollaries 4.4–4.5, (5), Lemma 4.6 with (6)–(15) and the vanishing of the products of spinor components of different degree, Proposition 4.7 with (16), (17) (§4.2); Proposition 4.8 (§4.3) (`CliffordAnalysis/Literature/BrackxEtAl2008OrthogonalityGeneralizedHermitean.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Hermitian/GeneralizedCliffordHermiteOrthogonality.lean`, `ClassicalAnalysis/DiracWeyl/HermitianGeneralizedCliffordHermiteRadial.lean`) cite the paper in their docstrings | [BDeSDeSES08, §§2–4, pp. 2–20] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2008OrthogonalityGeneralizedHermitean.lean` is its statement-by-statement key |
 | [BDeSDeSS08b]'s results the library proves, stated as the paper states them: the Hermitean decompositions of `X`, `X\|`, `∂_X`, `∂_{X\|}`, (2.2)–(2.4), `Ũ(n)` and the invariance of `∂_z`, `∂_z†`, the Fourier transform in the Hermitean variables, (2.5), the multiplication rules and (2.6); `H_X`, `H_X\|`, `H̃`, Lemma 2.1, (2.7), the spectra `Ψ_h^±` and Lemma 2.2 (§2); (3.1) and the orthogonality (§3); the mother wavelets, (4.1)–(4.3), the vanishing moments, the `h`-transformation and the `Ũ(n)`-invariance (§4); (5.2), the kernels, (5.4), (5.5)–(5.6) and (6.1) (§§5–6); the sphere integrals, the radial forms, the radial identity, Lemma 6.1 and the type-three kernel (§6); the relations, admissibility constants and refinement of §7; with two printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2008HermitianCliffordHermiteWavelets.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/DiracWeyl/HermitianDiracWeylFourier.lean`, `Hermitian/HermitianHeaviside.lean`, `Hermitian/HermitianCliffordHermiteWavelets.lean`, `Hermitian/HermitianCliffordHermiteCWT.lean`, `Hermitian/HermitianWaveletSphere.lean`, `ClassicalAnalysis/Fourier/MetricRieszPrincipalValue.lean`) cite the paper in their docstrings | [BDeSDeSS08b, §§2–7, pp. 89–106] | verified — read in full, on the journal scan; one row for the source, since `Literature/BrackxEtAl2008HermitianCliffordHermiteWavelets.lean` is its statement-by-statement key; the spectra of `H_X`, `H_X\|` (p. 93) and the orthogonality of §3 (p. 95) refuted as printed |
 | [BDKDeS08]'s results the library proves, stated as the paper states them: the twisted kernel `𝒥[E]`, (3.1)–(3.3), the principal value of the associated Hilbert transform and Proposition 3.1 of §3; the kernels and their closed forms, (4.1), `D_{(Z,Z†)}𝓔 = δ`, Definition 4.1, the remarks on `H[g] = H\|[g]` and `g₂ = g†`, Theorem 4.1, Corollary 4.1, `dσ_Z = Σ𝔣ⱼ†dẑⱼ`, the H-monogenicity of `𝓔` and `C[G₁₂]`, (4.4)–(4.5) of §4; the matrix Hilbert transform, Proposition 5.1, Corollary 5.1, Lemma 5.1, Theorem 5.1, (5.2), (5.4) and Proposition 5.2 of §5 (`CliffordAnalysis/Literature/BrackxEtAl2008MatrixHilbertTransform.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Operator/CirculantHilbertInvolution.lean`, `Hardy/HypersurfaceRotated.lean`, `Hermitian/MatrixHilbertTransform.lean`, `Hermitian/MatrixCauchy.lean`, `Hermitian/MatrixCauchyMonogenic.lean`, `Hermitian/SurfaceForms.lean`, `Distribution/HermitianFundamentalSolution.lean`) cite the same results in their docstrings | [BDKDeS08, §§2–5, pp. 3–16] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2008MatrixHilbertTransform.lean` is its statement-by-statement key |
 | [BDKDeSPS09]'s results the library proves, stated as the paper states them: the Clifford–Stokes and Clifford–Cauchy theorems for `ℂ_{2n}`-valued functions and their rotations by `s_J` (Theorems 3.1–3.2, Corollary 3.1), (3.2)–(3.4), the Hermitean Clifford–Stokes and Clifford–Cauchy theorems (Theorems 3.3–3.4); (4.3)–(4.4), Lemma 4.1 with `β = Σⱼ𝔣ⱼ†𝔣ⱼ` and the printed `β` refuted, (4.7)–(4.8), Lemma 4.2, Theorem 4.1, `4D(D)† = diag(Δ, Δ)`, Definition 4.1, the matrix Stokes theorem, the Hermitean Cauchy–Pompeiu formula and the Hermitean Cauchy integral formulae (Theorems 4.2–4.5, (4.11)); (5.2), the holomorphy of `gₙ` as h-monogenicity of `gₙ𝔣₁†⋯𝔣ₙ†I`, the entries of `𝓔 dΣ G₀`, the Martinelli–Bochner formula and its companion identity of §5; the library modules (`Hermitian/HermitianStokes.lean`, `Hermitian/MartinelliBochner.lean`, `Distribution/HermitianFundamentalSolution.lean`) cite the same results in their docstrings | [BDKDeSPS09, §§3–5, pp. 401–414] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2009CauchyMartinelliBochner.lean` is its statement-by-statement key |
-| [BDKDeSDeSS07]'s results the library proves, stated as the paper states them: the pair `H_X`, `H_X\|` (Propositions 3.1–3.2), the Hermitean Hilbert transforms (Proposition 4.1), their anticommutation, `K = iH_XH_X\|` and its properties with its Fourier symbol and its convolution kernel, corrected (Lemma 5.1, (5.1), p. 8, Proposition 5.1), `H\|²(ℝ^{2n})` as the boundary values of `H\|²(ℝ^{2n+1}_+)`, `H²(ℝ^{2n}) ∩ H\|²(ℝ^{2n}) = {0}`, the projections `½(1 ± K)` and the spaces `K²`, `(K²)^⊥` (Corollaries 5.1–5.3, Propositions 5.2–5.4, Theorem 5.1), the matchings (5.2)–(5.9), the analytic signals of §6, (7.2), the Cauchy integral `𝒞\|`, the Hardy projections `𝒞^±`, `𝒞\|^±` as Szegő projections and Propositions 7.1–7.2 | [BDKDeSDeSS07, §§3–7, pp. 5–15] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2007NewHilbertTransform.lean` is its statement key |
+| [BDKDeSDeSS07]'s results the library proves, stated as the paper states them: the pair `H_X`, `H_X\|` (Propositions 3.1–3.2), the Hermitean Hilbert transforms (Proposition 4.1), their anticommutation, `K = iH_XH_X\|` and its properties with its Fourier symbol and its convolution kernel, corrected (Lemma 5.1, (5.1), p. 8, Proposition 5.1), `H\|²(ℝ^{2n})` as the boundary values of `H\|²(ℝ^{2n+1}_+)`, `H²(ℝ^{2n}) ∩ H\|²(ℝ^{2n}) = {0}`, the projections `½(1 ± K)` and the spaces `K²`, `(K²)^⊥` (Corollaries 5.1–5.3, Propositions 5.2–5.4, Theorem 5.1), the matchings (5.2)–(5.9), the analytic signals of §6, (7.2), the Cauchy integral `𝒞\|`, the Hardy projections `𝒞^±`, `𝒞\|^±` as Szegő projections and Propositions 7.1–7.2 | [BDKDeSDeSS07, §§3–7, pp. 5–15 of the preprint] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2007NewHilbertTransform.lean` is its statement key |
 | [BDeSES10]'s results the library proves, stated as the paper states them: the Hermitean relations of §2; the `𝔰𝔩(2)` relations, Lemma 1 with the corrected sign and the printed one refuted, Lemma 2 (irreducibility of `span{Xˡw}`, equal lowest weights of isomorphic modules), Theorem 1 through (1); the `𝔤𝔩(2)` of §4 (Theorem 2) and the decomposition (4); Definition 1 for the supercommutator, the `𝔬𝔰𝔭(1\|2)` relations of §5 and Theorem 3 through (7); the anticommutators and the `𝔰𝔩(1\|2)` relations of §6, Proposition 1 and (10) with the `S^{(k)}`-splitting, Lemmas 4–5 with Lemma 4's labels refuted, (11) with `c₂ = n + b − k` and the printed `c₂` refuted, (12) direct, (13)–(14), Proposition 2 (the irreducibility of `𝕍`), Theorem 4 through its concrete parts | [BDeSES10, §§2–6, pp. 3–24] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2010HoweDualPair.lean` is its statement key |
 | [BDeSLS10]'s results the library proves, stated as the paper states them: (1), the recalled Witt basis and Hermitean relations, `A p = (a + r) p`, `B p = (b + n − r) p`, (3); Lemma 1 (the six commutators with `\|z\|^{2j}`, `(z†z)^{j+1}`, `(z z†)^{j+1}`), Lemma 2 with the projections `∂_z z A⁻¹`, `∂_z† z† B⁻¹`, Remark 1; the Fischer decomposition (2) and Theorem 1 (i)–(ii), the kernels of `∂_z`, `∂_z†` on `P^r_{a,b}`, as direct sums, with the displays of the proof | [BDeSLS10, pp. 1–4] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2010KernelsHermiteanDirac.lean` is its statement key |
 | [BBDeSESS07c]'s results the library proves, stated as the paper states them: the Witt relations, `∂_X = 2(∂_z† − ∂_z)`, `I` self-adjoint idempotent with `ℂ_{2n} I = ℂ_n I`, and the `h`-monogenic `F K`, `G I` of §1; the even dimension, the projections `½(1 ± iJ)` onto `W^±`, the invariance of `W^±`, the blocks of `SO_J(2n)` and `SO_J(2n) ≅ U(n)`, `s_J`, `Spin_J(2n)` doubly covering `SO_J(2n)` and its characterization by `I` of §2; `V₁ ⊕ V₂`, `π₁`, `φ`, `π^±`, `V₁^±` and their invariance, the Dirac operators as generalized gradients and their invariance of §3 (`CliffordAnalysis/Literature/BrackxEtAlOrthogonalToHermitean.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Algebra/UnitaryComplexStructure.lean`, `ClassicalAnalysis/Algebra/WittIdempotent.lean`, `ClassicalAnalysis/DiracWeyl/HermitianGradient.lean`, `Hermitian/ComplexStructureSpin.lean`, `Hermitian/ComplexStructureCover.lean`, `Hermitian/GeneralizedGradient.lean`, `Hermitian/HolomorphicSpinor.lean`, `Hermitian/UnitaryAction.lean`) cite the same results in their docstrings | [BBDeSESS07c, §§1–3, pp. 1–5] | verified — read in full; one row for the source, since `Literature/BrackxEtAlOrthogonalToHermitean.lean` is its statement-by-statement key; the printed `½(1 ± J)` of p. 2 refuted (`BBDeSESS07c.section_1_projection_printed`) |
@@ -2272,7 +3420,7 @@ the individual source locations.
 | Lemma 4.4 for every codegree: `realChoose x r` the binomial with real `x`; `P_N^{(a,b)}(t) = ∑_{i+j=N} (N+a choose i)(N+b choose j)((t+1)/2)^i((t−1)/2)^j`, and `(u+v)^N P_N^{(a,b)}((u−v)/(u+v)) = ∑ (N+a choose i)(N+b choose j)(−1)^j u^i v^j`; for `s = k + ℓ + 2n`, `(r₁²+r₂²)^{n−1}[(r₁²+r₂²)P_n^{(ℓ+m₂/2−1, k+m₁/2−1)}(t) − x₁x₂ P_{n−1}^{(ℓ+m₂/2, k+m₁/2)}(t)] f ∈ M⁺(m; s)`; for `s = k + ℓ + 2n + 1`, `(r₁²+r₂²)^n[(ℓ−k−m₁+1−s) x₂ P_n^{(ℓ+m₂/2, k+m₁/2−1)}(t) − (k−ℓ−m₂+1−s) x₁ P_n^{(ℓ+m₂/2−1, k+m₁/2)}(t)] f ∈ M⁺(m; s)`; so `S_{s,k,ℓ} f ∈ M⁺(m; s)` for every `s ≥ k + ℓ` (`realChoose`, `realChoose_natCast`, `jacobiPolynomial`, `add_pow_mul_jacobiPolynomial_eval`, `jacobiHomogeneousMul`, `jacobiFactorEven`, `jacobiFactorEven_mem`, `jacobiFactorOdd`, `jacobiFactorOdd_mem`, `jacobiFactor`, `jacobiFactor_mem`) | [DSS92, II.4, Lemma 4.4, p. 260; proof, pp. 260–262; Theorem 4.5, pp. 262–263] | verified — the Jacobi polynomials by the classical explicit sum, the source giving no formula; an algebraic proof through the action of the Dirac operator on `r₁^{2i}r₂^{2j}f`, `x₁ r₁^{2i}r₂^{2j}f`, … and three binomial identities, not the polar reduction to the Jacobi equation; for every `f ∈ M⁺_{(k,ℓ)}`; (i) as printed, (ii) with the parameter pairs interchanged ([Errors found in the sources](errata.md)), also in `c(t)`, `b(t)`; the orthogonality and basis property of Theorem 4.5 in the next row |
 | DSS92 Theorem 4.5 for `ℝ^{a+b} = ℝ^a × ℝ^b`, `a, b ≥ 1`, `S_{s,k,ℓ}` the Jacobi factors: for `k + ℓ ≤ s`, `k' + ℓ' ≤ s`, `(k, ℓ) ≠ (k', ℓ')`, `f ∈ M⁺_{(k,ℓ)}`, `g ∈ M⁺_{(k',ℓ')}`, `⟨S_{s,k,ℓ}f, S_{s,k',ℓ'}g⟩ = 0` for the Gaussian pairing and `∫_{S^{a+b−1}} (S_{s,k,ℓ}f)‾ S_{s,k',ℓ'}g dσ = 0`; a monogenic element of the span of `x₁^{ε₁}x₂^{ε₂}r₁^{2i}r₂^{2j}f`, `f ∈ M⁺_{(k,ℓ)}`, of codegree `c` is `S_{k+ℓ+c,k,ℓ}f` (Lemma 4.3); `⨆_{k+ℓ≤s} S_{s,k,ℓ}(M⁺_{(k,ℓ)}) = M⁺(a+b; s)`, the summands independent, each `S_{s,k,ℓ}` injective (`hermiteInner_jacobiFactor_eq_zero`, `sphereInner_jacobiFactor_eq_zero`, `exists_jacobiFactorEven`, `exists_jacobiFactorOdd`, `exists_jacobiFactor_of_mem_sepSpan`, `mem_iSup_jacobiFactor`, `iSup_jacobiFactor_eq`, `iSupIndep_jacobiFactor`, `eq_zero_of_jacobiFactor_eq_zero`) | [DSS92, II.4, Lemma 4.3, pp. 256–258; (4.3)–(4.4), p. 259; Lemma 4.4, pp. 260–262; Theorem 4.5, pp. 262–263] | verified — spanning from the block Fischer decomposition and the recurrence of Lemma 4.3 rather than the dimension count of Lemma 4.2; orthogonality through the Gaussian pairing and the product-of-spheres bridge; the basis claim as spanning, independence and injectivity, no `Basis` object; for every `f ∈ M⁺_{(k,ℓ)}`; with the corrected Lemma 4.4 (ii); orthogonality within one `(k, ℓ)` and the `Γ(0, m)`-valuedness, as `∫ P̄P` real, in `Spherical/JacobiFactorOrthogonality.lean` (a later row); the reduction on p. 263 not formalized |
 | "Spherical monogenics": `M⁺(k;V)` = homogeneous monogenic polynomials of degree `k` (*inner* spherical monogenics), their restrictions to `S^m` the spherical monogenics (`sphericalMonogenicSubmodule`) | [BDS82, 11.2.1–11.2.2, p. 67] (a left inner spherical monogenic of order `k` is a homogeneous polynomial of degree `k` with `DP_k = 0` on `R^{m+1}`, its restriction to `S^m` a surface inner spherical monogenic; they form the right `A`-module `P^k_{(r)}`); [DSS92, II.1.1, Definitions (1)–(3), p. 157]; [BDS10, §4] | verified — the library's definitions are the books' |
-| The CK isomorphism `P(m;k;V) ≅ M⁺(k;V)`, `P ↦ P* = ∑_j (1/j!)(−x₀)^j(ē₀∂)^j P`, inverse the restriction to `x₀ = 0`, and `dim M⁺(k;V) = dim V · K(m;k)`, `K(m;k) = C(m+k−1,k)` (`homogeneousCKExtensionLinearEquiv`, `finrank_homogeneousCKMonogenic_closedForm`; this counts the CK space, and only reads like the spherical-monogenic count on `ℝⁿ`) | [DSS92, II.1.2, Remarks (3)–(5), pp. 158–159]; [BDS82, 11.2.7 (i), p. 70] (`dim P^k_{(r)} = 2ⁿ M(m,k)`, `M(m,k)` the number of coefficients of a homogeneous polynomial of degree `k` in `m` variables, by the basis 11.2.6) | verified — the dimension is obtained in [DSS92] by exactly the transport `F1` describes, and in [BDS82] by counting the basis |
+| The CK isomorphism `P(m;k;V) ≅ M⁺(k;V)`, `P ↦ P* = ∑_j (1/j!)(−x₀)^j(ē₀∂)^j P`, inverse the restriction to `x₀ = 0`, and `dim M⁺(k;V) = dim V · K(m;k)`, `K(m;k) = C(m+k−1,k)` (`homogeneousCKExtensionLinearEquiv`, `finrank_homogeneousCKMonogenic_closedForm`; this counts the CK space, and only reads like the spherical-monogenic count on `ℝⁿ`) | [DSS92, II.1.2, Remarks (3)–(5), pp. 158–159]; [BDS82, 11.2.7 (i), p. 70] (`dim P^k_{(r)} = 2ⁿ M(m,k)`, `M(m,k)` the number of coefficients of a homogeneous polynomial of degree `k` in `m` variables, by the basis 11.2.6) | verified — the dimension is obtained in [DSS92] by exactly this transport, and in [BDS82] by counting the basis |
 | The CK extension of real data is paravector-valued: `CK(p) = F₀ + ∑ⱼ eⱼ Fⱼ` for a real polynomial `p`, so in particular for the Fueter polynomials `V_α = CK(x^α)` (`exists_ckExtension_ofMvPolynomial_eq_ckParavectorField`, `exists_ckFueterMonomial_one_eq_ckParavectorField`) | [BDS82, 14.9, p. 112] ("takes values in `sp{e₀, e₁, …, e_m}`"); [BDS82, 11.2.7 (ii), p. 70] | verified — the source states it for real-analytic `f`; here for polynomials |
 | Completeness on the sphere: the span of the spherical harmonics is dense in `C(S^{n−1})` and `L²(σ)` (`iSup_sphericalHarmonicContinuous_topologicalClosure`, `iSup_sphericalHarmonicLp_topologicalClosure`), and the span of the spherical monogenics `M_k` and their position images `ω M_k` in the Clifford-valued spaces (`iSup_sphericalMonogenicContinuous_topologicalClosure`, `iSup_sphericalMonogenicLp_topologicalClosure`) | [BDS82, Notes to Chapter 4, p. 239] (the surface spherical harmonics form a complete orthonormal system of `L²(S^m)`, recalled with a citation); [DSS92, II.1.3, p. 164] (the expansion of `L²(S^m)` into spherical harmonics, taken from the literature) and Theorem 1.3.4, p. 165 (`f = ∑ₖ (P(k)f + Q(k)f)` with Parseval) | verified — completeness is recalled, not proved, in both books; the library proves it as density of the span, which with the orthogonality below makes the real `L²(σ)` the Hilbert sum `⨁̂ H_k` (`sphericalHarmonicLp_isHilbertSum`), and with the position images `ω M_{k−1}` where [DSS92] has outer spherical monogenics `M⁻(k−1)` (identified for `n ≥ 2`, row after next) |
 | `dim H(k;V) = dim V · (K(m;k) + K(m;k−1))` and `H(k;V) = M⁺(k;V) ⊕ M⁻(k−1;V)` with the projection `P_k = (k+m−1−Γ)/(2k+m−1)` | [DSS92, II.1.3, Theorem 1.3.2 (iv) and Corollary 1.3.3, pp. 161–164] | verified — on the sphere, with the outer part `M⁻` in place of `X·M`; the projection formula, and `Q_{k−1} = (k+Γ)/(2k+m−1)`, as `(2k+m−1) P_k S_k = (k+m−1−Γ) S_k` on restricted harmonic polynomials (`smul_sphericalMonogenicProjection_sphereRestrictL2_of_mem`, `smul_sphericalMonogenicPositionProjection_sphereRestrictL2_of_mem`); undefined as printed at `k = 0`, `m = 1` ([Errors found in the sources](errata.md)) |
@@ -2724,7 +3872,7 @@ the individual source locations.
 | `D(xP_k) = −(2k+m+1)P_k` for `P_k ∈ M⁺(k;V)` | [DSS92, II.1.12.1, Corollary 1 (i), p. 219] | verified — `n = m + 1` |
 | `[E, X] = X`, `[E, D] = −D` | — | elementary consequences of homogeneity; [DSS92, p. 220] uses Euler's formula `E(x^s P_k) = (k+s) x^s P_k` but displays no commutator; kept unattributed |
 | The constants `D(x^{2j+1}M) = −(2k+n+2j)x^{2j}M`, `D(x^{2j+2}M) = −(2j+2)x^{2j+1}M` for `M` monogenic of degree `k` (`polynomialDirac_polynomialPositionPower_odd_even`) | [DSS92, II.1.12.1, Proposition 3 (ii), pp. 218–219] (`∂ₓ(x^s P_k) = −s x^{s−1}P_k` for `s` even, `−(s+2k+m) x^{s−1}P_k` for `s` odd) | verified — same constants with `n = m + 1` |
-| The Fischer form on Clifford-valued polynomials `⟨R¹,R²⟩_k = [R̄¹(∂)R²]₀`, `⟨xR_{k−1}, R_k⟩ = −⟨R_{k−1}, ∂R_k⟩`, `P(k) = M⁺(k) ⊕ xP(k−1)` orthogonal, and `P(k;V) = ⨁_s x^s M⁺(k−s;V)` uniquely (`cliffordFischerInner_polynomialPosition`, `homogeneousCliffordFischer_reconstruction_classical`) | [DSS92, II.1.10, Theorem 1.10.1, Lemma 1.10.2, Corollary 1.10.3, Theorem 1.10.4, Corollary 1.10.5, pp. 204–207] | verified — on `R^{m+1}` with `∂ₓ` there, on `R^n` with `D̲` here; the scalar part `[·]₀` is taken there (`W14`) |
+| The Fischer form on Clifford-valued polynomials `⟨R¹,R²⟩_k = [R̄¹(∂)R²]₀`, `⟨xR_{k−1}, R_k⟩ = −⟨R_{k−1}, ∂R_k⟩`, `P(k) = M⁺(k) ⊕ xP(k−1)` orthogonal, and `P(k;V) = ⨁_s x^s M⁺(k−s;V)` uniquely (`cliffordFischerInner_polynomialPosition`, `homogeneousCliffordFischer_reconstruction_classical`) | [DSS92, II.1.10, Theorem 1.10.1, Lemma 1.10.2, Corollary 1.10.3, Theorem 1.10.4, Corollary 1.10.5, pp. 204–207] | verified — on `R^{m+1}` with `∂ₓ` there, on `R^n` with `D̲` here; the scalar part `[·]₀` is taken there |
 | Right monogenicity `fD = 0` and the left/right duality | [DSS92, II.0.1.3, Remark (3), p. 138]; [BDS82, 8.3, Definition, p. 46] (`fD = 0`, the right action of `D` spelled out on p. 46) | verified |
 | Clifford-valued distributions and `Df = g` for distributions | [BDS82, 4.3–4.4, p. 26; 5.5, p. 33; 6.2, p. 34] (the left `A`-distributions `V*_{(l)}(Ω;A)`, `S*_{(l)}`, `E*_{(l)}` as duals of the left `A`-modules of test functions, with `⟨∂^α T, φ⟩ = (−1)^{\|α\|}⟨T, ∂^α φ⟩`); [BDS82, 17.3 (ii) and 17.4.1–17.4.2, pp. 144–145] (`T ∈ V*_{(l)}(Ω;A)` is a solution of `D` iff `DT = 0`; for smooth `f`, `⟨Df, φ⟩ = −⟨f, φD⟩`, so the distributional and the classical `D` agree; distributional solutions are smooth); [BDS82, 19.2–19.4, pp. 161–162] (`Df = g` solvable in each of the three spaces) | verified — on `Ω ⊂ R^{m+1}` there, on `R^n` here; the distributional Dirac operator of this library is pinned at the definition level (17.3 (ii) with 4.4) and its agreement with the smooth operator to 17.4.1 |
 | 19.3 and 19.5 for distributions `T = ∂^α g`: line derivatives of test functions commute; distributional line derivatives commute with each other, with the coefficient maps and with `D`, so `D∂^α = ∂^αD`; for `g` smooth on `ℝ^{n+1}`, `n + 1 ≥ 2`, some smooth `f` has `D(∂^αf) = ∂^αg` (19.3), and for `\|g(x)\| ≤ c(1 + \|x\|)^l` it can be taken with `\|f(x)\| ≤ C(1 + \|x\|)^{2l+4}`, `S = ∂^αf` tempered (19.5) (`testLineDeriv_comm`, `distributionalLineDeriv_comm`, `distributionalDirac_distributionalLineDeriv`, `distributionalDirac_distributionalPartialWord`, `exists_distributionalDirac_eq_distributionalPartialWord`, `exists_distributionalDirac_eq_distributionalPartialWord_of_norm_le`) | [BDS82, 19.3, p. 161; 19.5, p. 163] | verified — `T` assumed of the form `∂^αg` with `g` smooth, the structure theorem 5.4 not formalized; 19.3 on the whole space, the source's partition of unity and Runge approximation (18.9) for distributions on `Ω` not formalized |
@@ -2752,7 +3900,7 @@ the individual source locations.
 | `zᵢ = CK(xᵢ) = xᵢ − x₀eᵢ`, `CK(xᵢxⱼ) = ½(zᵢzⱼ + zⱼzᵢ)`, `CK(xᵢ²) = zᵢ²` (`ckFueterVariable_eq_ckExtension_coordinate`, `ckExtension_coordinate_eq_spatial_sub_time_generator`, `ckFueterPolynomial_pair_eq_ckFueterMonomial`) | [BDS82, 14.13.2, p. 113] (`zᵢ = xᵢe₀ − x₀eᵢ`, and the two products); [DSS92, II.0.2.4, Example (2), p. 153] (`CK(xᵢ^k) = zᵢ^k`) | verified — with `e₀` the identity |
 | Two-sided monogenicity of `zᵢ` and of the symmetrized `V` (`Polynomial/TwoSided.lean`, `Examples/TwoSided.lean`) | [BDS82, 11.2.2–11.2.3, p. 68]; [DSS92, II.1.5, Remark 1.5.2 (2), pp. 173–174] | verified for the examples — neither book names a two-sided space |
 | The angular operator `Γ = −XD − E`, `2Γ = n − (XD − DX)`, its eigenvalues `−k` and `k + n − 1` on `X^{2j}M_k` and `X^{2j+1}M_k`, and the converse: a joint eigenvector of `E` and `Γ` is a single piece `X^s M` (`polynomialAngular`, `polynomialAngular_two_smul`, `polynomialAngular_polynomialPositionPower`, `exists_eq_polynomialPositionPower_of_eigen`) | [DSS92, II.1.12.1, eq. (1.39)(iv), p. 215; Corollary, p. 217; Proposition 3 (i), p. 218; Proposition 4, p. 220] | verified — on `R^n` with `D̲` here, `R^{m+1}` with `∂ₓ` there |
-| The Laplace–Beltrami operator on polynomials, `\|x\|² Δ = E(E + n − 2) + Δ_S`, and `Δ_S = ((n − 2) − Γ) Γ` on all Clifford-valued polynomials; `Δ_S h = −k(k + n − 2) h` for `h` homogeneous harmonic of degree `k`, on `\|x\|^{2j} h`, and after restriction to `S^{n−1}` (`polynomialRadiusSq_polynomialLaplacian`, `polynomialLaplaceBeltrami_eq_angular`, `polynomialLaplaceBeltrami_of_mem_homogeneousHarmonicSubmodule`, `scalarLaplaceBeltrami_scalarFischerAssembly`, `scalarSphereRestrict_scalarLaplaceBeltrami_of_harmonic`) | [DSS92, II.0.1.4, (0.15)–(0.16), pp. 139–140; II.1.11.4, p. 213]; [BDS82, 11.1.3 and 11.2.1, p. 67]; [BDS82, 8.7, (8.2), p. 50] | verified — on `R^n` here, `R^{m+1}` and `S^m` there, `n = m + 1`; `r∂_r` read as `E`, so (0.15) times `r²` is the definition; two misprints in the sources, neither affecting a stated result, recorded in the audit |
+| The Laplace–Beltrami operator on polynomials, `\|x\|² Δ = E(E + n − 2) + Δ_S`, and `Δ_S = ((n − 2) − Γ) Γ` on all Clifford-valued polynomials; `Δ_S h = −k(k + n − 2) h` for `h` homogeneous harmonic of degree `k`, on `\|x\|^{2j} h`, and after restriction to `S^{n−1}` (`polynomialRadiusSq_polynomialLaplacian`, `polynomialLaplaceBeltrami_eq_angular`, `polynomialLaplaceBeltrami_of_mem_homogeneousHarmonicSubmodule`, `scalarLaplaceBeltrami_scalarFischerAssembly`, `scalarSphereRestrict_scalarLaplaceBeltrami_of_harmonic`) | [DSS92, II.0.1.4, (0.15)–(0.16), pp. 139–140; II.1.11.4, p. 213]; [BDS82, 11.1.3 and 11.2.1, p. 67]; [BDS82, 8.7, (8.2), p. 50] | verified — on `R^n` here, `R^{m+1}` and `S^m` there, `n = m + 1`; `r∂_r` read as `E`, so (0.15) times `r²` is the definition; two misprints in the sources, neither affecting a stated result |
 | `Δ_S` on the sphere: `(Δ_S p)\|_S` depends only on `p\|_S`, so `Δ_S` acts on the restrictions of polynomials, with `Δ_S Y = −k(k + n − 2) Y` on the restricted harmonics of degree `k` (`sphereRestrict_polynomialLaplaceBeltrami_eq_of_sphereRestrict_eq`, `sphereLaplaceBeltrami`, `sphereLaplaceBeltrami_rangeRestrict_of_mem_homogeneousHarmonicSubmodule`, `scalarSphereLaplaceBeltrami_rangeRestrict_of_mem_scalarHarmonicSubmodule`) | [BDS82, 11.1.3 and 11.2.1, p. 67] (`Δ*_{m+1} S_k(ω) = (−k)(k + m − 1) S_k(ω)` for the surface spherical harmonics and the surface inner spherical monogenics) | verified — on `S^{n−1}`, `n = m + 1`; the source's `Δ*_{m+1}` acts on functions on the sphere, here on restrictions of polynomials, on which it is shown to be well defined |
 | `D D̄ = D̄ D = Δ_{n+1}` for the CK operator, so CK-monogenic polynomials are harmonic in `n + 1` variables (`ckDirac_ckConjugateDirac`, `ckConjugateDirac_ckDirac`) | [BDS82, 8.4, p. 47]; [DSS92, II.0.1.4, p. 139] | verified |
 | Every harmonic polynomial on `R^{n+1}`, `n ≥ 1`, is the scalar part of a CK-monogenic polynomial, by the source's radial-integral formula (`exists_ckDirac_eq_zero_ckScalarPart_eq`, `ckHarmonicLift`) | [BDS82, 8.6, Proposition, p. 48] | verified — on polynomials, where the integral is `1/(k + m − 1)` on degree `k`; the source's `m ≥ 1` is shown necessary; the analogue for `D = ∑ eᵢ∂ᵢ` on `R^n`, `n ≠ 1` (`exists_polynomialDirac_eq_zero_polynomialScalarPart_eq`), is not in the source |
@@ -2926,7 +4074,27 @@ the individual source locations.
 | Fueter–Sce closed form: `Δ^m(x₀ + x)^{s+2m} = c(m, s) · CK(x^s)`, `m ≥ 1` (`ckLaplacian_iterate_ckPosition_pow_eq_smul_ckExtension`) | — (not stated in this form in the read sources; [DDG23, Theorem 4.2, p. 9] gives the same polynomial through the generalized CK extension) | — |
 | The Bessel forms of generalized Taylor functions and axially exponential functions, `N = n + 2k`, `ν = k + n/2`: for `A₀ = ∑ cₛ(t − t₀)ˢ` and `Pₖ` homogeneous monogenic, the generalized CK extension is `∑ₗ (A₀⁽ˡ⁾(x₀)/P_N(l)) xˡ Pₖ(x)` on `\|x₀ − t₀\| + \|x\| < R`, and in coordinates `EvenOp(\|x\|)A₀ · Pₖ + OddOp(\|x\|)A₀' · xPₖ`, the Bessel operators `Γ(ν)(\|x\|∂₀/2)^{−ν}[(\|x\|∂₀/2)J_{ν−1} + (x∂₀/2)J_ν]`; for `A₀ = e^{sx₀}`, `s > 0`, literally with `J` at `\|x\|s`; `Eₖ Q = e^{x₀}(Γ(ν)(ρ/2)^{1−ν}J_{ν−1}(ρ)Q + Γ(ν)(ρ/2)^{−ν}J_ν(ρ)/2 · xQ) = 2^{ν−1}Γ(ν)e^{x₀}ρ^{1−ν}(J_{ν−1}(ρ)Q + J_ν(ρ)ωQ)`, `ρ = \|x\| > 0` (`summable_generalizedTaylorFunctionDouble_and_eq`, `summable_generalizedTaylorFunctionAxisTerm_and_eq`, `generalizedTaylorFunctionBesselEvenOp`, `generalizedTaylorFunctionBesselOddOp`, `generalizedTaylorFunctionSeries_eq_bessel`, `generalizedTaylorFunctionSeries_exp_eq_bessel`, `axialExpCoeff_eq_generalizedCKEvenCoeff`, `entirePowerSeries_axialExpCoeff_sq`, `neg_two_mul_entirePowerSeries_derivCoeffs_sq`, `axialExponential_eq_bessel`, `axialExponential_eq_besselJ`) | [DSS92, II.5.1, Theorem 5.1.1, pp. 265–267; III.2.4, p. 326] | verified — `q = 1` in the `(x₀, x)` model, `cₛ` real; the operators through their power series, the Bessel functions at positive arguments, literally for exponentials only; the uniqueness of `(Aₗ)` for polynomials only (`sum_eq_generalizedCKExtension`) and the Stirling convergence argument not formalized, Abel's lemma on the diamond instead; `Eₖ` through its series, not the Vekua system; the expansion on p. 267 lacks `(−1)ˡ` and carries a spurious `Γ(p/2)` ([Errors found in the sources](errata.md)) |
 | [Som00]'s Theorem 1, stated as the paper states it: for odd `m`, `f` holomorphic with `f(z̄) = f(z)‾` and `Pₖ` spherical monogenic of degree `k`, `Δ^{k+(m−1)/2}[f(x₀ + x)Pₖ]` left monogenic (`CliffordAnalysis/Literature/Sommen2000FueterTheorem.lean`: the declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the polynomial and smooth axial cases it is read off (`CK/Sommen.lean`, `Axial/Sommen.lean`, `Axial/FueterSceLocal.lean`) cite it in their docstrings | [Som00, Theorem 1, p. 900; proof §3, p. 901] | verified — read in full; one row for the source, since `Literature/Sommen2000FueterTheorem.lean` is its key |
-| [Som08]'s claim-making displays, stated as the paper states them: the Bessel-exponential (i) and its monogenicity, the Fischer-exponential (ii) `⟨x, u⟩ⁿ/n! = ∑ₖ xᵏE_{n,k}uᵏ` with `E_{n,k}` left monogenic in `x` and right monogenic in `u`, the Fourier–Borel transform and the monogenicity of `G_u[E(x, u)]`, a functional vanishing on the monogenics iff it is `∂ᵤG`, `G[f] = ∑ G[fₖuᵏ]`, the monogenic part `G − ∂ᵤG₁` with `G₁` unique, the dual Fischer decomposition `G = ∑ ∂ᵤᵏMₖ(G)` with the `Mₖ(G)` unique, `𝓕[M(G)] = M(G)_u[exp] = M(G)_u[E] = G_u[E]` (`CliffordAnalysis/Literature/Sommen2008FourierBorelDualFischer.lean`: each declaration's docstring gives the claim and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Transform/FischerExponential.lean`, `AnalyticFunctional/DualFischer.lean`, `Transform/FourierBesselKernelCalculus.lean`) | [Som08, pp. 695–696] | verified — read in full; one row for the source, since `Literature/Sommen2008FourierBorelDualFischer.lean` is its key |
+| [PS10]'s numbered results and claim-making displays, stated as the paper states them: Theorem 1 ([Som00] off the axis), Lemma 1 (i)–(iv), Lemma 2 (i)–(ii) with (1)–(2), Proposition 1, Theorem 2 with its closed form and Vekua-type system, Theorems 3–4 (the CK extension of polynomials, the Almansi–Fischer decomposition), Theorem 5 and the displays of its proof (`CK[xⁿP_{k−n}]` as a sum and as `(U + ωV)P_{k−n}`, `U`, `V` homogeneous, `∂ₓ(xⁿP_{k−n})`, `∂_z̄Δ_zⁿ(fg) = 0`) (`CliffordAnalysis/Literature/PenaPenaSommen2010FueterSaga.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Calculus/InverseCoordinateDerivative.lean`, `ClassicalAnalysis/Calculus/PlanarVekua.lean`, `ClassicalAnalysis/Calculus/PlanarPolyanalytic.lean`, `Axial/RadialVariable.lean`, `GeneralizedPower/FueterHigherOrder.lean`) cite them in their docstrings | [PS10, Theorem 1, p. 3; Lemmas 1–2, p. 4; (1)–(2), p. 5; Proposition 1 and Theorem 2, pp. 6–7; Theorems 3–5, pp. 8–9] | verified — read in full; one row for the source, since `Literature/PenaPenaSommen2010FueterSaga.lean` is its key |
+| [PS11]'s numbered results and claim-making displays, stated as the paper states them: Theorem 1 ([Som00], as in [PS10]), the Leibniz rules (1)–(4), Lemma 1 (i)–(v), Lemma 2 with the four displays of its proof, Lemma 3 with `∂ₓ⃗F`, `∂ₓF` and `F∂_y` of its proof, the Remark of §3, Theorem 2 (Fueter's theorem for biregular functions) with the closed form and the Vekua systems of its proof (`CliffordAnalysis/Literature/PenaPenaSommen2011BiregularFueter.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Calculus/InverseCoordinateDerivative.lean`, `ClassicalAnalysis/Calculus/PlanarVekua.lean`, `ClassicalAnalysis/Calculus/BiplanarVekua.lean`, `CKSmooth/Leibniz.lean`, `Axial/RadialVariable.lean`, `GeneralizedPower/BiregularFueter.lean`) cite them in their docstrings | [PS11, Theorem 1, (1)–(4), p. 3; Lemma 1, pp. 4–5; Lemma 2, pp. 5–6; Lemma 3, pp. 7–8; §3 and Theorem 2, pp. 8–10] | verified — read in full; one row for the source, since `Literature/PenaPenaSommen2011BiregularFueter.lean` is its key |
+| [PS15]'s numbered results and claim-making displays, stated as the paper states them: the factorization of `Δ` and the Vekua-type system of §1, Theorem 1 ([Som00], as in [PS10]), `∂_X = ∂ₓ + ∂_y`, Lemma 1 with the display of its proof, Remark 1, (4), Lemma 2 (i)–(iv), Lemma 3, (5)–(6), Theorem 2 with its closed form and Vekua system, the Gegenbauer recurrence and orthogonality, Theorem 3 (Funk–Hecke's formula), Theorem 4 (the Fueter–Funk–Hecke theorem) with the displays of its proof, Remark 2 with its form, Vekua-type system and three examples, the action on `zⁿ` with its two examples (`CliffordAnalysis/Literature/PenaPenaSommen2015BiaxialFunkHecke.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Spherical/FunkHeckeIntegrable.lean`, `Polyaxial/AxisLift.lean`, `Polyaxial/AxisFueter.lean`, `Polyaxial/FueterFunkHecke.lean`, `Polyaxial/BiaxialDirac.lean`, `Polyaxial/FueterFunkHeckePower.lean`, `Polyaxial/FueterFunkHeckeExamples.lean`) cite them in their docstrings | [PS15, pp. 2–11] | verified — read in full; one row for the source, since `Literature/PenaPenaSommen2015BiaxialFunkHecke.lean` is its key; the five examples of pp. 10–11 corrected ([errata](errata.md)) |
+| [PSS17]'s numbered results and claim-making displays, stated as the paper states them: `X² = −\|X\|²`, `∂_X² = −Δ`, Theorems 1–2, (2), the closed form of Theorem 1, Lemma 1 (i)–(iv), `∂_X = ∂ₓ + ∂_y`, Remark 1, Lemma 2 with (4), (5), (6) and the steps of its proof, Remark 2 (both Vekua-type systems), Theorem 3 with the closed forms and Vekua systems of its proof, Theorem 4 (the Fischer decomposition), Theorem 5 with the displays of its proof, the six examples (`CliffordAnalysis/Literature/PenaPenaEtAl2017BiaxialFueter.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Calculus/QuadrantVekua.lean`, `Polyaxial/BiaxialDirac.lean`, `Polyaxial/BiaxialFueter.lean`, `Polyaxial/BiaxialFueterHomogeneous.lean`, `Polyaxial/BiaxialFueterExamples.lean`) cite them in their docstrings | [PSS17, pp. 1–9] | verified — read in full; one row for the source, since `Literature/PenaPenaEtAl2017BiaxialFueter.lean` is its key; the six examples of p. 9 corrected ([errata](errata.md)) |
+| [PS12]'s claim-making displays and Propositions 1–2, stated as the paper states them: the Vekua-type system of the axial monogenic functions (1), the Leibniz rules (2), the Bessel recurrences and `(t^{−α}Z_α)′`, `∂ₓA = (∂ᵣA/r)x`, the displays of `∂ₓ` and `·∂ₓ` on the four terms of `F`, `∑ⱼ eⱼ Pₖ,ₗ eⱼ = (−1)ˡ(2l − m)Pₖ,ₗ`, `∂ₓ(Pₖ,ₗ x)`, (3), (4), `∂ₓ₀(B − C) = ∂ᵣ(B − C) = 0`, `B − C` constant, `B = C`, Proposition 1 with (5), (6), the Bessel equation of `a₂` and its solution, `a₃`, `a₁`, Proposition 2, the recurrences, initial conditions and closed form of the power series method (`CliffordAnalysis/Literature/PenaPenaSommen2012TwoSidedVekua.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Calculus/TwoSidedVekua.lean`, `ClassicalAnalysis/SpecialFunctions/CylinderVekua.lean`, `ClassicalAnalysis/SpecialFunctions/BesselSecondKind.lean`, `ClassicalAnalysis/SpecialFunctions/BesselIntegerOrder.lean`, `GeneralizedPower/TwoSidedAxial.lean`) cite them in their docstrings | [PS12, pp. 2–7] | verified — read in full; one row for the source, since `Literature/PenaPenaSommen2012TwoSidedVekua.lean` is its key; the conclusion `B = C` of p. 5 corrected ([errata](errata.md)); the general solution of the Bessel equation and Proposition 2 with `C₂ ≠ 0` proved |
+| [DDG23b]'s numbered results and claim-making displays, stated as the paper states them: (1.1), Theorems 2.4, 2.6, 2.8 with (2.2), 2.11–2.13, 2.15 with (2.4)–(2.5), Remarks 2.5, 2.14, 2.16, (3.1)–(3.5), Theorems 3.1, 3.4, 3.5, Corollary 3.3, Definition 3.6, (3.8)–(3.10), Theorem 3.8, Propositions 3.9, 3.11, 3.12, Lemma 3.15, (4.1), Theorems 4.2, 4.3, 4.7, Proposition 4.4, Corollary 4.5, Examples 1–4, Remark 5.1, Theorem 5.3, Remark 5.4, Lemma 5.5, Definitions 5.6–5.7, Propositions 5.8–5.9, Remark 6.1, Theorem 6.3, Remark 6.4, (6.6), Proposition 6.7, Theorem 6.8, Propositions 7.2, 7.4, 7.11, 7.15, (7.1), (7.2), Definitions 7.5–7.6, Remarks 7.7, 7.10, 7.14, Theorems 7.8, 7.9, 7.12, 7.13, 7.16, and Remark 7.17 (`CliffordAnalysis/Literature/DeMartinoEtAl2023CliffordAppell.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`GeneralizedPower/AppellEstimate.lean`, `GeneralizedPower/FueterSceAppellSeries.lean`, `GeneralizedPower/FueterSceElementary.lean`, `GeneralizedPower/GeneralizedCKProduct.lean`, `GeneralizedPower/AppellHilbertModule.lean`, `GeneralizedPower/AppellFockHardy.lean`, `GeneralizedPower/SlicePolyanalytic.lean`, `GeneralizedPower/PolyanalyticFueterSce.lean`, `GeneralizedPower/PolyanalyticAppellSeries.lean`, `CKSmooth/PolyanalyticMonogenic.lean`, `GeneralizedPower/FueterSceInverse.lean`, `GeneralizedPower/FueterSceInverseGlobal.lean`) cite them in their docstrings | [DDG23b, pp. 2–31] | verified — read in full; one row for the source, since `Literature/DeMartinoEtAl2023CliffordAppell.lean` is its key; eight printed statements corrected ([errata](errata.md)), Remark 7.17 among them: proved on balls and on domains with simply connected upper half (by [CPSS14]'s method and gluing), refuted as printed |
+| [CPSS14]'s numbered results and claim-making displays, stated as the paper states them: Theorem 1 ([Som00]), Remark 1, (1)–(2), Remark 2 (the Bessel expansions of `(x⁻¹d/dx)ⁿ`, `(d/dx x⁻¹)ⁿ` and the Bessel polynomial), (4), Lemma 1 with (5)–(6), Theorem 2, (7), Theorem 3 with (8)–(14), its existence part, its converse and the displays of its proof, Corollary 1 with the sentence before it, Remark 3, Example 1 (`Ft[1/z, Pₖ]` and `k = 0`, `m = 5`) and Example 2 (the sphere means `N^±` of the Cauchy kernel, their closed and axial forms, the integrals, the Fueter primitives `arctan z/(2π)`, `z arctan z/(2π)`) (`CliffordAnalysis/Literature/ColomboEtAl2014InverseFueter.lean`: the declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper) | [CPSS14, pp. 2–12] | verified — read in full; one row for the source, since `Literature/ColomboEtAl2014InverseFueter.lean` is its key; no erratum; the method also proves [DDG23b, Remark 7.17] on vertically convex slice domains (`GeneralizedPower/FueterSceInverse.lean`) and, with Corollary 1 gluing the local primitives, on slice domains with simply connected upper half (`GeneralizedPower/FueterSceInverseGlobal.lean`) |
+| [DG26]'s numbered results and claim-making displays, stated as the paper states them: Theorems 2.3, 2.5, 2.10, 2.13–2.16, Lemmas 2.8, 2.12, Remark 2.17, Corollary 2.19, Theorem 3.1 with (3.1)–(3.8) and the bijection after it, Remark 3.2, Proposition 3.3 with (3.9)–(3.10), (3.15)–(3.16) and the three Examples of §3, Theorems 4.1–4.3 with (4.1)–(4.2), Lemmas 5.1, 5.2, 5.4, Theorem 5.6 with the lower squares of (5.6), Corollary 5.7, Propositions 5.8–5.10, Lemma 6.2, (6.6), Proposition 6.3, Theorems 6.4, 6.5, Proposition 6.6, Lemma 6.7, Theorem 6.8, Proposition 6.9, Remark 6.11, Theorem 6.12, Propositions 6.13, 6.14, Theorem 6.15 with (6.22), (6.25), (6.28) (`CliffordAnalysis/Literature/DeMartinoGuzmanAdan2026HarmonicCK.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`GeneralizedPower/AxialHarmonic.lean`, `GeneralizedPower/HarmonicCKPreliminaries.lean`, `GeneralizedPower/HarmonicGeneralizedCK.lean`, `GeneralizedPower/HarmonicGeneralizedCKSeries.lean`, `GeneralizedPower/AxialHarmonicUniqueness.lean`, `CKSmooth/GeneralizedCKGaussian.lean`, `GeneralizedPower/HarmonicCKExamples.lean`, `Axial/PlaneWaveMoments.lean`, `GeneralizedPower/HarmonicCKPlaneWave.lean`, `GeneralizedPower/HarmonicFueterSce.lean`, `GeneralizedPower/HarmonicFueterSceCK.lean`, `Axial/HarmonicAppellPolynomial.lean`, `GeneralizedPower/HarmonicAppellBasis.lean`) cite them in their docstrings | [DG26, pp. 4–26] | verified — read in full; one row for the source, since `Literature/DeMartinoGuzmanAdan2026HarmonicCK.lean` is its key; eleven printed statements corrected ([errata](errata.md)) |
+| [ADW21]'s numbered results and claim-making displays, stated as the paper states them: the paravector displays of §1.1, the quadratic cone, Definition 1.1, (1.4)–(1.17), Theorem 1.2 for odd `n`, (2.1)–(2.3), Lemma 2.1, Theorem 2.2, Corollaries 2.4, 2.5, Lemmas 3.1, 3.3, Corollary 3.2, Theorem 3.4, Corollaries 3.5, 3.6, Remark 3.7, Definition 4.1, Remark 4.2, the splitting property, Lemma 4.3, (4.1)–(4.4), Lemma 4.4 for odd `n`, Perotti's facts, Theorem 4.5, Remark 4.6, the computation of p. 19 with (5.1), Theorems 5.1 (odd `n`), 5.3, Remarks 5.2, 5.4, 5.5, Appendix A with (A.1), (A.2), Proposition A.1, Appendix B with (B.1), (B.2), Lemmas B.1–B.3 (`CliffordAnalysis/Literature/AltavillaEtAl2021ZonalFueter.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/SphericalHarmonics/SolidGegenbauer.lean`, `ClassicalAnalysis/Gegenbauer/ParameterRaising.lean`, `ClassicalAnalysis/SphericalHarmonics/SolidGegenbauerHarmonic.lean`, `ClassicalAnalysis/SphericalHarmonics/SolidZonalLaplacian.lean`, `ClassicalAnalysis/SphericalHarmonics/SolidZonalKernel.lean`, `ClassicalAnalysis/SphericalHarmonics/ZonalLadder.lean`, `ClassicalAnalysis/SphericalHarmonics/ZonalLadderChebyshev.lean`, `ClassicalAnalysis/SphericalHarmonics/ZonalLaplacianExplicit.lean`, `ClassicalAnalysis/SphericalHarmonics/ZonalDoubleLaplacianExplicit.lean`, `GeneralizedPower/QuadraticCone.lean`, `GeneralizedPower/ParavectorProductPowers.lean`, `GeneralizedPower/ParavectorSphericalDerivative.lean`, `GeneralizedPower/SliceSphericalValue.lean`, `GeneralizedPower/SliceHarmonicity.lean`, `GeneralizedPower/FueterSceQianKelvin.lean`, `GeneralizedPower/LaplacianVectorCommutator.lean`, `GeneralizedPower/ZonalFueter.lean`) cite them in their docstrings | [ADW21, pp. 2–26] | verified — read in full; one row for the source, since `CliffordAnalysis/Literature/AltavillaEtAl2021ZonalFueter.lean` is its key; sixteen printed statements corrected ([errata](errata.md)) |
+| [DBDS11]'s numbered results and claim-making displays, stated as the paper states them: F1–F4 of §1, (1.1), (2.1)–(2.4), (2.6)–(2.10) in even dimension, the bounds of §3, Proposition 3.1, Theorems 3.2, 3.3, (3.4), the displays of §4.1, (4.1)–(4.6), Proposition 4.1, Theorem 4.2, (4.12), Theorem 4.3, Remark 4.4, (5.1)–(5.3), Proposition 5.2, Theorems 5.3, 5.4, Remark 5.5, Lemma 6.1, Theorems 6.2–6.4, (6.1), Proposition 6.5 (`CliffordAnalysis/Literature/DeBieEtAl2011CliffordFourierClass.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/SpecialFunctions/BesselRatioProfile.lean`, `ClassicalAnalysis/SpecialFunctions/BesselRatioProfileCalculus.lean`, `ClassicalAnalysis/SpecialFunctions/BesselRatioCalculus.lean`, `ClassicalAnalysis/SpecialFunctions/CliffordFourierClassProfiles.lean`, `ClassicalAnalysis/SpecialFunctions/GegenbauerPlaneWaveExpansion.lean`, `ClassicalAnalysis/SpecialFunctions/GegenbauerMomentUniqueness.lean`, `ClassicalAnalysis/SpecialFunctions/BesselGegenbauerSeries.lean`, `ClassicalAnalysis/SpecialFunctions/BesselGegenbauerExpansion.lean`, `ClassicalAnalysis/SpecialFunctions/ChebyshevBesselExpansion.lean`, `ClassicalAnalysis/SpecialFunctions/CliffordFourierClassExpansions.lean`, `ClassicalAnalysis/SpecialFunctions/BesselGegenbauerSeriesBounds.lean`, `ClassicalAnalysis/SpecialFunctions/DoubleFactorialRatio.lean`, `ClassicalAnalysis/Gegenbauer/HalfIntegerSupBound.lean`, `ClassicalAnalysis/Fourier/PlaneWaveKernelUniqueness.lean`, `ClassicalAnalysis/ODE/BesselRegularSolution.lean`, `ClassicalAnalysis/ODE/BesselRatioSystem.lean`, `ClassicalAnalysis/DistributionTheory/TemperateKernelDecay.lean`, `CliffordAnalysis/Transform/CliffordFourierClassKernel.lean`, `CliffordAnalysis/Transform/CliffordFourierClassSystem.lean`, `CliffordAnalysis/Transform/CliffordFourierClassBounds.lean`, `CliffordAnalysis/Transform/CliffordKernelSchwartz.lean`, `CliffordAnalysis/Transform/CliffordFourierClassOperators.lean`, `CliffordAnalysis/Transform/BesselGegenbauerKernel.lean`, `CliffordAnalysis/Transform/BesselGegenbauerKernelSpectrum.lean`, `CliffordAnalysis/Transform/CliffordFourierClassSpectrum.lean`, `CliffordAnalysis/Transform/CliffordFourierClassInverse.lean`, `CliffordAnalysis/Transform/CliffordFourierClassL2.lean`) cite them in their docstrings | [DBDS11, pp. 2–28] | verified — read in full; one row for the source, since `CliffordAnalysis/Literature/DeBieEtAl2011CliffordFourierClass.lean` is its key; one printed statement corrected ([errata](errata.md)); (1.1), (2.6), (2.9) in odd dimension open (`Open/DeBieEtAl2011CliffordFourierClass.lean`) |
+| [Del10]'s numbered results and claim-making displays, stated as the paper states them: (1.8)–(1.11), (1.13), (2.3)–(2.5), the pseudoscalar facts of §2, (3.1)–(3.2), Lemmas 3.1–3.4, (4.2), (4.6)–(4.9), Theorem 4.1, Proposition 4.2, Lemma 4.3, Theorem 4.4, Proposition 4.5, Theorem 4.6, §5.1, (5.2)–(5.3), Theorems 5.1–5.3 and the remarks of §5.2 (`CliffordAnalysis/Literature/Delanghe2010MoisilTheodoresco.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Spherical/HodgeDeRhamPoincare.lean`, `Spherical/GeneralizedMoisilTheodoresco.lean`, `Spherical/MoisilTheodorescoPotentials.lean`, `FunctionTheory/MoisilTheodorescoLowDimensions.lean`) cite them in their docstrings | [Del10, pp. 146–166] | verified — read in full; one row for the source, since `Literature/Delanghe2010MoisilTheodoresco.lean` is its key |
+| [DLS11]'s numbered results and claim-making displays, stated as the paper states them: Definition 1 and (1), the special cases of §1, (3), Lemma 1, the remark `H^s_0 = P^s_0`, Theorem 1, Lemma 2 with (5), Theorem 2 (a1), (a4) with (6), the irreducibility and mutual inequivalence of the `H^s_k`, the highest weight vector of Theorem 2 (a2), (a3), Corollary 1, Lemma 3, Theorem 3, the Fischer decomposition of forms and (7), Lemma 4 and the displays of the proof of Theorem 3 (`CliffordAnalysis/Literature/DelangheEtAl2011MoisilTheodorescoHodgeDeRham.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Spherical/HodgeHarmonicForms.lean`, `Spherical/HodgeDeRhamDimension.lean`, `Spherical/MoisilTheodorescoHodgeDeRham.lean`, `Spherical/HodgeFischerDecomposition.lean`, `FunctionTheory/MoisilTheodorescoLowDimensions.lean`) cite them in their docstrings | [DLS11, pp. 2–9] | verified — read in full; one row for the source, since `Literature/DelangheEtAl2011MoisilTheodorescoHodgeDeRham.lean` is its key |
+| [DLS12]'s numbered results and claim-making displays, stated as the paper states them: (5), (6), Theorem 1 with (7) (the decomposition, nontriviality, irreducibility, inequivalence and the isotypic components), `D = d + d*`, `M_k = Ker(d + d*)`, `Ker_k Δ = M_k ⊕ (x + x*)M_{k−1}`, (8), Theorem 2 (a), (b) with `M_{s,k} ≅ H^s_{k−1}`, the finer irreducible decomposition, (9), the invariance of `d`, `d*`, `x`, `x*`, Lemma 1 (a1)–(d), the displays of the proof of Theorem 1 and (13), Lemma 2, Proposition 1 and its proof, Lemmas 3, 4 and the displays of the proof of Theorem 2 (`CliffordAnalysis/Literature/DelangheEtAl2012HodgeDeRhamFischer.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Spherical/HodgeDeRhamFischer.lean`, `Spherical/HodgeMonogenicRefinement.lean`) cite them in their docstrings | [DLS12, pp. 3–9] | verified — read in full; one row for the source, since `Literature/DelangheEtAl2012HodgeDeRhamFischer.lean` is its key |
+| [Lav10]'s numbered results and claim-making displays, stated as the paper states them: (2)–(4), `uv = u • v + u ∧ v`, the invariance of `∂`, `x`, `∂^±`, `x ∧`, `x •` and their splitting, (6), `(∂^±)² = 0`, `(x ∧)² = (x •)² = 0`, (7), Theorem 1 with (8), Remark 1 (i), (ii), (9), `Δ = −{∂^+, ∂^−}`, `\|x\|² = −{x ∧, x •}`, Theorem 2 with irreducibility and inequivalence, the invariant subspaces `Cl^S`, `H = M ∩ M̃`, `P∂ = (−1)^s ∂̃P`, `M̃ = Ker ∂̃`, `H_k = ⨁ H^s_k`, Examples 1–3, Theorem 3, (10)–(12), Corollary 1, `∂P∂ = (−1)^s Δ̃P`, `xPx = (−1)^s (x • x ∧ − x ∧ x •)P`, (13), Theorem 4 (i), (ii), Lemma 1, the displays of the proof of Theorem 4 and (14) (`CliffordAnalysis/Literature/Lavicka2010HActionFischer.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Spherical/HodgeHActionPieces.lean`, `Spherical/HodgeTwoSided.lean`, `Spherical/HodgeInframonogenic.lean`) cite them in their docstrings | [Lav10, pp. 3–9] | verified — read in full; one row for the source, since `Literature/Lavicka2010HActionFischer.lean` is its key |
+| [PSS17b]'s numbered results and claim-making displays, stated as the paper states them: (1), the factorization of `Δ`, Theorem 1 with the CK series, (4), (5), Proposition 1 with its converse and (7), (8), Proposition 2, Remark 1, (11)–(14) and their right forms, Lemma 1, Theorem 2, Remark 2, Theorem 3, Corollary 1, the plane waves of p. 10, Theorem 4, the displays of p. 11 and (18), Theorem 5, Examples 1–2 and their constants, Remark 3, (19), Theorem 6 with the displays of its proof (`CliffordAnalysis/Literature/PenaPenaEtAl2017TwoSidedAxial.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Smooth/TwoSidedGrade.lean`, `GeneralizedPower/TwoSidedAxial*.lean`, `GeneralizedPower/TwoSidedCKExtension.lean`, `GeneralizedPower/TwoSidedPlaneWave*.lean`, `ClassicalAnalysis/Calculus/TwoSidedVekuaPrimitive.lean`, `ClassicalAnalysis/SpecialFunctions/GegenbauerPowerMoment.lean`) cite them in their docstrings | [PSS17b, pp. 2–15] | verified — read in full; one row for the source, since `Literature/PenaPenaEtAl2017TwoSidedAxial.lean` is its key; the `Γ` display and Example 1's constant (even `m`), both constants of Example 2 and Remark 3 corrected ([errata](errata.md)) |
+| [Pen13]'s numbered results and claim-making displays, stated as the paper states them: the Clifford relations and `dim ℝ_{0,m} = 2ᵐ`, `Δ = ∂∂̄ = ∂̄∂`, monogenic functions harmonic, the hypercomplex derivative, the Appell examples `tⁿ`, Bernoulli, Euler, Hermite, the first term of a polynomial sequence constant, the right module of shifted Appell sequences, `P_κ = ∑P_k`, Theorem 1 and the abstract, (2)–(4), Theorem 2 (refuted as printed; on a neighbourhood, unique, its series, for polynomials on `ℝ^{m+1}`), the Remark of p. 4, (5), Theorem 3, `M^{k,ν}₀` with `μ^{k,ν}_j`, Lemma 1 with its homogeneity, explicit form and step, the Remark of p. 6, the uniqueness in the proof of Theorem 1 (`CliffordAnalysis/Literature/PenaPena2013ShiftedAppell.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Axial/ShiftedAppellSequence.lean`, `CK/HomogeneousComponent.lean`, `GeneralizedTaylor/AnalyticCKExtensionGlobal.lean`, `ClassicalAnalysis/SpecialFunctions/AppellSequence.lean`) cite them in their docstrings | [Pen13, pp. 1–6] | verified — read in full; one row for the source, since `Literature/PenaPena2013ShiftedAppell.lean` is its key; Theorem 2 corrected ([errata](errata.md)) |
+| [DBPS14]'s numbered results and claim-making displays, stated as the paper states them: the CK extension (1) and its uniqueness, Fueter's theorem, `D₊`, `D_α`, `H_{n,m}(Pₖ) = H_{n,m,k}(x)Pₖ`, `C^{(α)}_{n,m}(Pₖ) = C^{(α)}_{n,m,k}(x)Pₖ`, (2)–(5), (6)–(10) with the recursion and closed forms of `a_{j,n}`, `b_{j,n}` and the Bessel polynomials, linearity, Lemma 1 with the parts of `zⁿ` and the restriction to `x₀ = 0`, `Ft[exp(z²), Pₖ]` with the displays of pp. 7–8, Theorem 1, `m = 3`, Corollary 1, Theorem 2 with its restriction and binomial identity, `∂_yⁿu`, `∂_yⁿv`, `∂_zⁿ(1 + z²)^β` and `Q_n^{(β)}`, Remark 2 (refuted as printed), Theorem 3 (refuted as printed for `m = 1`), `m = 3`, Corollary 2 (`CliffordAnalysis/Literature/DeBieEtAl2014GeneratingFunctions.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Transform/CliffordHermiteGaussianSquare.lean`, `Transform/CliffordGegenbauerBallWeight.lean`, `GeneralizedPower/FueterPowerRestriction.lean`, `GeneralizedPower/FueterHermiteGenerating.lean`, `GeneralizedPower/FueterGegenbauerGenerating.lean`, `ClassicalAnalysis/Calculus/InverseCoordinateClosedForm.lean`, `ClassicalAnalysis/Calculus/InverseCoordinateGaussianSquare.lean`, `ClassicalAnalysis/SpecialFunctions/OnePlusSquarePower.lean`) cite them in their docstrings | [DBPS14, pp. 2–12] | verified — read in full; one row for the source, since `Literature/DeBieEtAl2014GeneratingFunctions.lean` is its key; Remark 2 and Theorem 3 corrected ([errata](errata.md)) |
+| [MPS09]'s claim-making statements, stated as the paper states them: monogenic functions are inframonogenic, the biharmonic equation for `C⁴` functions, the two displays of p. 3, the recurrence in both directions, (4), the estimates of pp. 3–4, the normal convergence, `Ω̃` `x₀`-normal, Theorem 1 with (5), the left and right monogenic extensions, the homogeneous polynomials of pp. 4–5 (`CK[Pₖ, Pₖ₋₁]` a finite sum and a homogeneous inframonogenic polynomial of degree `k`, the converse, the bijection `P(k) × P(k − 1) → I(k)`, `Pₖ(x) = Pₖ(∂ᵤ)⟨x, u⟩ᵏ/k!`, the plane waves spanning `P(k)`, the two displays of p. 5) (`CliffordAnalysis/Literature/MalonekEtAl2009InframonogenicCK.lean`); the theorems they are read off (`FunctionTheory/CK/CKInframonogenic*.lean`) cite them in their docstrings | [MPS09, pp. 2–5] | verified — read in full; one row for the source, since `Literature/MalonekEtAl2009InframonogenicCK.lean` is its key |
+| [PS09]'s claim-making statements, stated as the paper states them: Fueter's theorem, (3) as an equivalence, the closed form, (i)–(iv), the Vekua computation, linearity, `Ft[if] ≠ iFt[f]`, two-sidedness for `k = 0`, (4)–(6), Examples 1–3, the CK extension, Proposition 1, the CK extension of the Gaussian, the recurrence and closed forms of `Hₙ`, the axis series, the Taylor identity and the axis formula, (7)–(10) with the coefficients, the Leibniz displays, `Ft[exp(z²/2), Pₖ]` and its restriction, Proposition 2 and the case `m = 3`, the real and imaginary parts and the decomposition of `exp(z²/2)/z`, the explicit formula, `α`, `β` and their bound, Proposition 3 (`CliffordAnalysis/Literature/PenaPenaSommen2009MonogenicGaussian.lean`); the theorems they are read off (`GeneralizedPower/FueterTransform*.lean`, `FueterGaussian.lean`, `GaussianFundamentalSolution.lean`) cite them in their docstrings | [PS09, pp. 4–13] | verified — read in full; one row for the source, since `Literature/PenaPenaSommen2009MonogenicGaussian.lean` is its key |
+| [MPS10]'s numbered results and claim-making displays, stated as the paper states them: Definition 1 and the four motivations, the remark on products, (1), Proposition 1 (on a connected `Ω`; as printed refuted), the `k`-vector system and its plane case, the system for `α`, `β`, (2)–(3) and their `cosh`/`sinh` form, the harmonicity claim (as printed refuted at `n = 0`), Proposition 2 with the displays of its proof, (4), (5), the remarks on `h(x)eⱼ` and on the Almansi decomposition with its polynomial case, Proposition 3 with `eⱼe_Aeⱼ` and the displays of p. 7, the remarks for `m = 2k` and for odd `m`, the scalar identities and adjunctions of p. 7, (6), Theorem 1 with `I(k) = (xP(k − 2)x)^⊥`, Corollary 1 (`CliffordAnalysis/Literature/MalonekEtAl2010InframonogenicFischer.lean`); the theorems they are read off (`Harmonic/InframonogenicBasic.lean`, `Harmonic/InframonogenicGrade.lean`, `Harmonic/InframonogenicMultivector.lean`, `Harmonic/InframonogenicPlane.lean`, `Spherical/InframonogenicFischer.lean`) cite them in their docstrings | [MPS10, pp. 2–8] | verified — read in full; one row for the source, since `Literature/MalonekEtAl2010InframonogenicFischer.lean` is its key |
+| [Som08]'s claim-making displays, stated as the paper states them: the Bessel-exponential (i) and its monogenicity, the Fischer-exponential (ii) `⟨x, u⟩ⁿ/n! = ∑ₖ xᵏE_{n,k}uᵏ` with `E_{n,k}` left monogenic in `x` and right monogenic in `u`, the Fourier–Borel transform and the monogenicity of `G_u[E(x, u)]`, a functional vanishing on the monogenics iff it is `∂ᵤG`, `G[f] = ∑ G[fₖuᵏ]`, the monogenic part `G − ∂ᵤG₁` with `G₁` unique, the dual Fischer decomposition `G = ∑ ∂ᵤᵏMₖ(G)` with the `Mₖ(G)` unique, `𝓕[M(G)] = M(G)_u[exp] = M(G)_u[E] = G_u[E]`, the series in the degree summed for functionals of exponential type (`exp⟨x, u⟩ = ∑ₖ xᵏEₖuᵏ`, `\|𝓕(G)(x)\| ≤ C e^{R\|x\|}`, `G[f] = ∑ₖ (∂ᵤᵏMₖ(G))[f]`), `∂ᵤ𝒜'(K)` closed, the sums `Eₖ` and `G_u[E(x, u)]` monogenic, the monogenic extension of a functional on the right monogenics, the transform onto the left monogenic series with Fischer-norm bounds and one-to-one modulo `∂ᵤ𝒜'`, the dual Fischer decomposition on functions holomorphic near a polydisc, compact carriers (`CliffordAnalysis/Literature/Sommen2008FourierBorelDualFischer.lean`: each declaration's docstring gives the claim and its page, the module docstring where the formal statement departs from the paper); the representations 1.–2. of the functionals on the entire monogenic functions, read off [DB80]; the theorems they are read off (`Transform/FischerExponential.lean`, `AnalyticFunctional/DualFischer.lean`, `AnalyticFunctional/DualFischerSeries.lean`, `AnalyticFunctional/DualFischerMonogenic.lean`, `AnalyticFunctional/DualFischerHolomorphic.lean`, `Transform/FourierBesselKernelCalculus.lean`, `AnalyticFunctional/PolymonogenicAnalyticFunctionalsRepresentation.lean`) | [Som08, pp. 695–696] | verified — read in full; one row for the source, since `Literature/Sommen2008FourierBorelDualFischer.lean` is its key |
 | The Fueter–Sce–Qian map for every `n`, from its values on powers: `λₙ = 2^{n−1} Γ((n + 1)/2)²`, `P^{(−(j+1))} = ((−1)ʲ λₙ/j!) ∂₀ʲ(x̄/\|x\|^{n+1})`, `P^{(j)}` its Kelvin inversion; `P^{(−(j+1))} = λₙ (n+j−1)!/(j!(n−1)!) sgn(x₀)^{n−1} GCK[x₀^{−n−j}] = λₙ/(n−1)! sgn(−x₀)^{n−1} GCK[∂₀^{n−1} x₀^{−(j+1)}]` (4.3), (4.5), `P^{(j)} = λₙ (n+j−1)!/(j!(n−1)!) GCK[x₀ʲ] = λₙ/(n−1)! GCK[∂₀^{n−1} x₀^{n+j−1}]` (4.4), (4.6); with `τₙ[xˡ]` the right-hand side of Theorem 4.4, `τₙ[xˡ] = λₙ/(n−1)! GCK[∂₀^{n−1} x₀ˡ]` for every `ℓ ∈ ℤ` and on Laurent polynomials; for `n = 2m + 1`, `Δᵐ[(x₀ + x)ˡ] = (−1)ᵐ τₙ[xˡ]` and `λₙ/(n−1)! = (−1)ᵐ γ_m` (`qianLambda`, `monogenicMonomialNeg`, `monogenicMonomialPos`, `fueterSceQianPow`, `eqOn_monogenicMonomialNeg_generalizedCKAnalytic`, `eqOn_monogenicMonomialNeg_generalizedCKAnalytic_iterate_deriv`, `eqOn_monogenicMonomialPos_generalizedCKAnalytic`, `eqOn_monogenicMonomialPos_generalizedCKAnalytic_iterate_deriv`, `eqOn_fueterSceQianPow_generalizedCKAnalytic`, `eqOn_generalizedCKAnalytic_add`, `eqOn_sum_fueterSceQianPow_generalizedCKAnalytic`, `qianLambda_div_factorial_odd`, `eqOn_smoothCKLaplacian_iterate_zpow_fueterSceQianPow`) | [DDG23, (3.1)–(3.3), p. 8; Definition 4.3, pp. 10–11; Theorem 4.4, p. 11; Proposition 4.6, Theorem 4.7, p. 12; Remark 4.8, p. 13] | verified — the Fourier-multiplier definition (3.3) and Theorem 4.4, which rests on the Fourier transform of `x^{−k}`, formalized for `ℓ = −k`, `1 ≤ k ≤ n`, coordinatewise and as tempered distributions, in every dimension (`integral_fourierMultiplier_inner_norm_sq_inv`, `integral_fourierMultiplier_innerNormSqInvDeriv`, `ClassicalAnalysis/Fourier/RieszFourier.lean`), through `x^{−k} = ((−1)^{k−1}/(k−1)!) ∂₀^{k−1} x^{−1}` coordinatewise (`innerNormSqInvDeriv_ckCoordVec`), and off the origin as the function `P^{(−k)}` (`integral_fourierMultiplier_innerNormSqInvDeriv_of_eq_zero_near`), for the slice powers `(x₀ + x)^{−k}` (`fueterSceQian_zpow_neg_coordinate`, `fueterSceQian_zpow_neg_coordinate_of_eq_zero_near`, `GeneralizedPower/FueterSceQianFourier.lean`), and otherwise not: the right-hand side of Theorem 4.4 is the definition of `τₙ[xˡ]`; the factor `(−1)^{(1−n)/2}`, not real for even `n`, left out of both sides; near every axis point `t₀ ≠ 0`; Laurent polynomials here, Laurent series on an annulus about `0` in `GeneralizedPower/FueterSceQianLaurent.lean`, the source's translation step in `GeneralizedPower/FueterSceQianHolomorphic.lean`; Remark 4.8 cites `γ_m` from "Theorem 4.1", which is Theorem 4.2 |
 | Riesz's formula for `\|x\|^{−a}`, `0 < a < d`, towards [DDG23, Theorem 4.4] for even `n`: Gaussian subordination from the Gamma integral (`integral_rpow_mul_exp_neg_mul_rpow`), the self-adjointness of `𝓕` (`VectorFourier.integral_fourierIntegral_smul_eq_flip`) with the Fourier transform of the Gaussian (`fourier_gaussian_innerProductSpace`), Fubini twice (`MeasureTheory.integrable_prod_iff`, `MeasureTheory.integral_integral_swap`), `t ↦ 1/t` (`MeasureTheory.integral_comp_rpow_Ioi`) and the local integrability of `\|x\|^{−α}`, `α < d` (`MeasureTheory.integrableOn_ball_of_norm_le_rpow`); with a linear weight through `𝓕[∂_m φ] = 2πi⟨·, m⟩ 𝓕φ` (`SchwartzMap.fourier_lineDerivOp_eq`) and an integration by parts against the Gaussian (`integral_smul_fderiv_eq_neg_fderiv_smul_of_integrable`); against a singular weight through the cut-offs `1 − b((N+1)x)`, `b` a `ContDiffBump`, `(N+1) < 1/‖x‖` on the support of their derivative, and dominated convergence (`MeasureTheory.tendsto_integral_of_dominated_convergence`) | — (classical) | — |
 | The dual Radon transform `Ř[f](x₀ + x) = ∫_{S^{n−1}} f(x₀ + ⟨x, ω⟩ω) dσ(ω)` of slice monogenic functions: slice monogenic functions on `Ω_D` are smooth; each plane wave `x ↦ f(x₀ + ⟨x, ω⟩ω)` of a slice monogenic `f` is monogenic wherever the plane-wave point lies in the domain; `Ř[f]` is monogenic on every open `U` whose plane-wave points lie in `Ω_D`, in particular on the ball `(x₀ − c)² + \|x\|² < R²` over the disc `\|z − c\| < R`; for `F` intrinsic holomorphic on that disc, `Ř[S_C[F]] = σ(S^{n−1}) GCK[F\|_ℝ]` on `\|x₀ − c\| + \|x\| < R`, `n ≥ 1` (`sliceRadon`, `contDiffOn_ckCoordinates_of_isSliceMonogenicOn`, `smoothCKDirac_planeWave_of_isSliceMonogenicOn`, `smoothCKMonogenicOnNhd_sliceRadon`, `smoothCKMonogenicOnNhd_sliceRadon_ball`, `sliceRadon_sliceExtension_eq_generalizedCKAnalytic`) | [DDG23, Definition 5.1, p. 14; Theorem 5.2 and (5.1), pp. 14–15] | verified — `Ř` without the normalization `σ⁻¹`; the source cites its [5] for `Ř : SM(Ω) → AM(Ω)`, here monogenicity is proved, the axial form not stated; `GCK = Ř ∘ S` for `F` given on a disc, on the diamond where the GCK series converges; in coordinates |
@@ -3093,6 +4261,8 @@ the individual source locations.
 | [Bra79]'s numbered results, stated as the paper states them: `f : ℝ⁴ → ℍ`, `D` on the left and on the right, Theorems 1–2 (recalled), 3 and 4, Definitions 3–4, Properties 1–4, the Remark after Definition 4, the relations with `div` and `rot`, the "supplementary result" and the right `d/dx`-derivative of a left-`(1)`-monogenic function, with one printed display refuted (`CliffordAnalysis/Literature/Brackx1979QuaternionExponential.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`FunctionTheory/Quaternion/QuaternionExponential.lean`) cite the same results in their docstrings | [Bra79, Theorems 3–4, Properties 1–4, §4, pp. 267–275] | verified — read in full; one row for the source, since `Literature/Brackx1979QuaternionExponential.lean` is its statement-by-statement key |
 | [BraMor]'s numbered results, stated as the paper states them: `f : ℝ⁴ → ℍ`, `D` on the left and on the right, Propositions 1.1–1.2, 2.1–2.6, 3.1–3.2 and 4.1–4.2, Definition 4.1, Lemma 2.1, Definitions 2.1 and 4.2, Theorems 3.1–3.2 (3.1 also with `f ∈ C_{k−1}`) and 4.1, the Corollary of §3 and §4 Remark 1) (`CliffordAnalysis/Literature/BrackxIntegralForms.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`FunctionTheory/Quaternion/QuaternionBoxFlux.lean`, `FunctionTheory/Quaternion/QuaternionMorera.lean`, `FunctionTheory/Quaternion/QuaternionExtendedMonogenic.lean`, `FunctionTheory/Quaternion/QuaternionVolumePotential.lean`, `FunctionTheory/Quaternion/QuaternionVolumePotentialHolder.lean`, `FunctionTheory/Quaternion/QuaternionAreolarMollification.lean`, `FunctionTheory/Quaternion/QuaternionPainleve.lean`, `FunctionTheory/Quaternion/QuaternionPolyharmonicFlux.lean`, `FunctionTheory/Quaternion/QuaternionKernelMorera.lean`) cite the same results in their docstrings | [BraMor, Propositions 1.1–4.1, Theorems 3.1–4.1, pp. 3–24] | verified — read in full; one row for the source, since `Literature/BrackxIntegralForms.lean` is its statement-by-statement key |
 | [DB79]'s numbered results the library proves, stated as the paper states them: `A = Cl_{0,n}`, `D = ∂₀ + ∑ eᵢ∂ᵢ` on `ℝ^{n+1}`, Proposition 1.1, §2 (Propositions 2.1–2.2, Definitions 2.1–2.2, the supports, functions and measures as `A`-distributions, `∂^α`, Remarks 1–4), §3 (i)–(iii), Definition 3.1 with its Remark 2, (3.1)–(3.2), Definition 3.2 (ii)–(iii), Propositions 3.3–3.4, Propositions 3.1–3.2 on balls, Definitions 3.2 (i) and 3.3 in `A`-distribution form (with their reading on the smooth extensions `ψf`), the right submodule `M̃_k(Ω; A)`, the Remark of §3, Theorems 3.1 and 4.1–4.3, the Corollaries of §4 on smooth domains and the Cauchy transforms of a measure — in `L₁^{loc}`, Definition 2.2's convolutions, regular at infinity, left (right) `(k)`-monogenic off `[μ]` (`CliffordAnalysis/Literature/DelangheBrackx1979RegularAtInfinity.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Polynomial/CliffordFunctionals.lean`, `Polynomial/CliffordFamily.lean`, `ClassicalAnalysis/DistributionTheory/CompactConvolution.lean`, `FunctionTheory/Polymonogenic/PolymonogenicADistribution.lean`, `FunctionTheory/Polymonogenic/PolymonogenicRegularExtension.lean`, `FunctionTheory/Polymonogenic/PolymonogenicDomainCauchy.lean`, `FunctionTheory/Polymonogenic/PolymonogenicRepresentation.lean`, `FunctionTheory/CK/CKCauchyTransformMeasure.lean`, `FunctionTheory/CK/CKCauchyTransformMonogenic.lean`, `ClassicalAnalysis/DistributionTheory/MeasureConvolution.lean`, `FunctionTheory/CK/CKRegularAtInfinityLimit.lean`) cite the same results in their docstrings | [DB79, Propositions 1.1, 2.1–2.2, 3.3–3.4, (3.1), Definitions 3.2–3.3, Theorems 3.1, 4.1–4.3 and Corollaries, pp. 15–29] | verified — read in full; one row for the source, since `Literature/DelangheBrackx1979RegularAtInfinity.lean` is its statement-by-statement key |
+| [DB80]'s numbered results the library proves, stated as the paper states them: `A = Cl_{0,n}`, `D = ∂₀ + ∑ eᵢ∂ᵢ` on `ℝ^{n+1}`, `M_k(Ω; A)` a right `A`-module, the instance of the Runge theorems of §2 used in §3, the indicatrix of Fantappiè of a measure in `M̃^{(k)}(co K; A)` and `t_μ = (−1)ᵏ μ ∗ E_k`, Proposition 3.1, (3.1), `⟨U Dᵏ, fφ⟩ = (−1)ᵏ T(f)`, Proposition 3.2 with its Remark, (3.2)–(3.3) on a ball, Definition 3.1 with `L_j` a submodule, Proposition 3.3, `T_u = T_v` iff `u − v ∈ L_j`, `L_j` closed, the embeddings `ι_j`, Theorem 4.1, Proposition 4.1 and Theorem 4.2 as estimates, (5.1), Theorem 5.1 (`I` injective and onto, `f(a) = T([E_k(a − x)])` smooth and `(k)`-monogenic, the point evaluations a bounded family) (`CliffordAnalysis/Literature/DelangheBrackx1980Duality.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`AnalyticFunctional/PolymonogenicAnalyticFunctionals.lean`, `AnalyticFunctional/PolymonogenicAnalyticFunctionalsDual.lean`, `AnalyticFunctional/PolymonogenicAnalyticFunctionalsZero.lean`, `AnalyticFunctional/PolymonogenicAnalyticFunctionalsMeasure.lean`, `AnalyticFunctional/PolymonogenicAnalyticFunctionalsSurjective.lean`, `AnalyticFunctional/PolymonogenicAnalyticFunctionalsRepresentation.lean`, `FunctionTheory/CK/CKRunge.lean`) cite the same results in their docstrings | [DB80, Propositions 3.1–3.3, 4.1, Definition 3.1, Theorems 4.1–4.2, 5.1, (3.1)–(3.3), (5.1)–(5.2), pp. 165–180] | verified — read in full; one row for the source, since `Literature/DelangheBrackx1980Duality.lean` is its statement-by-statement key |
+| [DB80b]'s numbered results the library proves, stated as the paper states them: `A = Cl_{0,n}`, `D = ∂₀ + ∑ eᵢ∂ᵢ` on `ℝ^{n+1}`, Proposition 2.1 (the left regular representation, `Θ(D)ᵀΘ(D) = ΔI`, `(det Θ(D))² = Δ^{2ⁿ}`), `μ ∗ E_k` smooth, right `(k)`-monogenic and analytic off its support, Definition 3.1 with `M_k(K; A)` a right module, Lemma 3.1, the Hahn–Banach and Riesz step, Lemma 3.2, the elements of `𝓡(a)` `(k)`-monogenic off `a`, the display of p. 206, `M_k(ℝ^{m+1}; A) ⊕ 𝓡*(a)` singular in `a` only, Lemma 3.3 and its annihilator form, Theorem 3.1 with its particular case and its remark, Theorem 3.2 with its remark, Remarks 1–3 (the Taylor development in Fueter's `V`, in all of `ℝ^{m+1}` for entire functions, the polynomials `(*)` in `M_k(ℝ^{m+1}; A)`, `𝒫` uniformly dense, the Laurent development in an annulus, each function of `𝓡(0)` a derivative of `E_k`), Lemma 4.1, `𝓡*(α) ⊆ M̃_k(co K; A)`, Theorem 4.1 (`CliffordAnalysis/Literature/DelangheBrackx1980Runge.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`AnalyticFunctional/PolymonogenicRungeAnnihilator.lean`, `AnalyticFunctional/PolymonogenicRunge.lean`, `AnalyticFunctional/PolymonogenicRungeInfinity.lean`, `AnalyticFunctional/PolymonogenicRungePoles.lean`, `AnalyticFunctional/PolymonogenicRungeTaylor.lean`, `AnalyticFunctional/PolymonogenicRungeLaurent.lean`) cite the same results in their docstrings | [DB80b, Proposition 2.1, Definition 3.1, Lemmas 3.1–3.3, 4.1, Theorems 3.1–3.2, 4.1, Remarks 1–3, pp. 201–210] | verified — read in full; one row for the source, since `Literature/DelangheBrackx1980Runge.lean` is its statement-by-statement key |
 | [BraHM]'s numbered results the library proves, stated as the paper states them: `f : ℝ⁴ → ℍ`, §3 (i)–(iii), Theorem 4.1, Corollary 4.2, Theorem 4.2, `A_k(Ω, ℍ)`, Lemmas 5.1–5.2, Definition 5.1, Theorems 5.1–5.2, Corollary 5.1, the reproducing kernel and Lemma 6.4 and the complete orthonormal system of §6 (`CliffordAnalysis/Literature/BrackxQuaternionHilbertModule.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`FunctionTheory/Quaternion/QuaternionMonogenicSpace.lean`, `FunctionTheory/Quaternion/QuaternionBergmanSpace.lean`, `FunctionTheory/Quaternion/QuaternionBergmanKernel.lean`, `FunctionTheory/Quaternion/QuaternionBergmanBasis.lean`, `FunctionTheory/Quaternion/QuaternionFantappie.lean`, `FunctionTheory/Quaternion/QuaternionIteratedDerivConvergence.lean`) cite the same results in their docstrings | [BraHM, Theorems 4.1, 5.1–5.2, Lemma 5.2, pp. 6–15] | verified — read in full; one row for the source, since `Literature/BrackxQuaternionHilbertModule.lean` is its statement-by-statement key |
 | [Bra74]'s numbered results the library proves, stated as the paper states them: `f : ℝ⁴ → ℍ`, `A_k(Ω, ℍ)` with reproducing kernel `K_k`, Lemmas 2.1–2.2, the inner product of §3, Lemma 3.1, Corollary 3.1, the completion of §4, Lemmas 4.1–4.5, Corollary 4.3, Definitions 4.1–4.3 and Theorems 4.1–4.4, every numbered result but the seminorms of Definition 2.1 (`CliffordAnalysis/Literature/Brackx1974QuaternionHilbertSpaces.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`FunctionTheory/Quaternion/QuaternionBergmanKernel.lean`, `FunctionTheory/Quaternion/QuaternionBergmanInductiveLimit.lean`, `FunctionTheory/Quaternion/QuaternionBergmanSeparable.lean`, `FunctionTheory/Quaternion/QuaternionBergmanFunctionalCompletion.lean`) cite the same results in their docstrings | [Bra74, Lemmas 3.1, 4.1–4.5, Theorems 4.1–4.4, pp. 569–574] | verified — read in full; one row for the source, since `Literature/Brackx1974QuaternionHilbertSpaces.lean` is its statement-by-statement key |
 | [DB78]'s numbered results the library proves, stated as the paper states them: `A = Cl_{0,n}`, `D = ∂₀ + ∑ eᵢ∂ᵢ` on `ℝ^{n+1}`, Propositions 1.1–1.6, Theorems 1.1–1.3 and §1.2.2 for left Hilbert `A`-modules, Propositions 2.1–2.2, Theorem 2.1 and their Corollaries on balls, the properties of `g_k`, Propositions 2.3–2.4 with the Corollary to Proposition 2.3, Theorem 2.2, Theorem 3.1, `ML²_k(Ω; A)`, Theorems 3.2–3.4, the Corollary to Theorem 3.2, Proposition 3.1, the Remark to Definition 3.1, Lemmas 3.1–3.4 with the Corollary, Theorems 3.5–3.7 with the Corollary, and for `ML²(∂B_R; A)` Lemma 4.1, Theorems 4.1–4.3 and the Corollary to Theorem 4.2 (`CliffordAnalysis/Literature/DelangheBrackx1978HilbertModules.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Polynomial/CliffordRightFunctionals.lean`, `Polynomial/CliffordReproducingKernel.lean`, `FunctionTheory/Polymonogenic/PolymonogenicCKConvergence.lean`, `FunctionTheory/Polymonogenic/PolymonogenicBergmanModule.lean`, `FunctionTheory/CK/CKBergmanMinimal.lean`, `FunctionTheory/CK/CKBergmanNonempty.lean`, `FunctionTheory/CK/CKFueterPolynomial.lean`, `FunctionTheory/CK/CKFueterMonogenic.lean`, `FunctionTheory/CK/CKTaylorFueter.lean`, `FunctionTheory/CK/CKBallSphereMonotone.lean`, `FunctionTheory/CK/CKSzegoModule.lean`) cite the same results in their docstrings | [DB78, Theorems 1.3, 3.1–3.4, 4.1–4.3, pp. 554–575] | verified — read in full; one row for the source, since `Literature/DelangheBrackx1978HilbertModules.lean` is its statement-by-statement key |
@@ -3128,7 +4298,7 @@ the individual source locations.
 | [BDS03]'s results the library proves, stated as the paper states them: the facts of §§1–3 recalled from [BDS04], with Lemma 3.1 and Proposition 3.2; Propositions 4.1–4.2 on `Σ_p^{(2)}`; Propositions 5.1–5.3 and Example 1 on `W_{λ,p}`; the kernels, convolution operators, harmonic distributions and principal values of §6; with two printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2003ConvolutionOperators.lean`: each declaration's docstring gives the result and its preprint page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Spherical/SphericalMonogenicDistributionW.lean`, `Spherical/SphericalHarmonicPrincipalValue.lean`, and the [BDS04] modules) cite the paper in their docstrings | [BDS03, §§1–6, preprint pp. 1–18] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2003ConvolutionOperators.lean` is its statement-by-statement key |
 | [BDS04]'s results the library proves, stated as the paper states them: the finite parts and pseudofunctions with their holomorphy and Lemma 1.1 (§1), the facts recalled in §2, Propositions 3.1–3.3, 4.1, 5.1–5.2 and the distributions of §6 (Part I); Lemmas 7.1–7.2 and the §7 calculus, Propositions 8.1, 8.4, 8.7, 8.8 and Remarks 8.3, 8.6, the distributions `T_{λ,p}`, `U_{λ,p}`, `V_{λ,p}` with Example 9.1 and their continuation, Propositions 10.1, 10.3, 10.5, 11.1, 11.4, 11.5, Examples 10.2, 11.2, 11.3 and Remark 10.4 (Part II); with five printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2004SphericalMeans.lean`: each declaration's docstring gives the result and its preprint page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/DistributionTheory/MonomialPseudofunction.lean`, `ClassicalAnalysis/DistributionTheory/FinitePartHolomorphic.lean`, `ClassicalAnalysis/RadialDistribution/FinitePartRadialPseudofunction.lean`, `Spherical/SphericalMonogenicCalculus.lean`, `Spherical/SphericalMonogenicDistributions.lean`, `Spherical/SphericalMonogenicPrincipalValue.lean`) cite the paper in their docstrings | [BDS04, §§1–11, preprint pp. 2–33] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2004SphericalMeans.lean` is its statement-by-statement key |
 | [BDeS04]'s results the library proves, stated as the paper states them: Lemma 1 (`r²Δ = (E + Γ)(m − 2 + E − Γ) = (m − 2 + E − Γ)(E + Γ)`), the commutation of `E` and `Γ` and `∂ₓE − E∂ₓ = ∂ₓ` (§3), Theorem 3 and Corollary 4 on radially normal domains with `c > 0`, Example 3's inner and outer spherical monogenics `(1/(m + k − 2))(m + k − 2 − Γ)[u]` and `u + Γ[u]/k`, and Examples 1, 2 and 4 (`x₁` with `c = 0`, `x₁/rᵐ` with `c = +∞`, the Poisson kernel with `c = 0` and [BVA93]'s `Q`), with three printed forms refuted (`CliffordAnalysis/Literature/BrackxDeSchepper2004ConjugateHarmonicSpherical.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`FunctionTheory/SphericalConjugateHarmonic.lean`, `FunctionTheory/SphericalConjugatePotential.lean`, `Hardy/SphericalConjugateExamples.lean`) cite the same results in their docstrings | [BDeS04, Lemma 1, §3, Theorem 3, Corollary 4, Examples 1–4, pp. 5–15] | verified — read in full; one row for the source, since `Literature/BrackxDeSchepper2004ConjugateHarmonicSpherical.lean` is its statement-by-statement key |
-| [BDeSS05]'s results the library proves, stated as the paper states them: the relations of `P^±` and `iωP^± = ±P^±` (§2), the Proposition (ii)–(iv), Types 1 and 2 (§§3.1–3.2), the generalized Hermite polynomials (recK), their Laguerre form and orthogonality, (expr_Lag), the generalized Clifford–Hermite polynomials (recurrence, Laguerre form, explicit expressions, `K_0`–`K_5`, relation to `H_{n,m}`, orthogonality) (§4), `(ix)^αP⁺ = r^αP⁺`, the weight `e^{−ix}(ix)^αP⁺`, the Laguerre orthogonality and recurrence and the Clifford–Laguerre polynomials (§5), `φ_1`, `φ_2`, `β₁`, `α₁` and the half-range Clifford–Hermite polynomials (§6), and the printed `β₁` with its failure (`CliffordAnalysis/Literature/BrackxEtAl2005CliffordOrthogonalPolynomials.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the existence of the half-range family and Ball's relations (rec1), (rec2) included; the theorems they are read off (`FunctionTheory/CliffordHeaviside.lean`, `FunctionTheory/CliffordHeavisideIntegral.lean`, `ClassicalAnalysis/SpecialFunctions/OrthogonalPolynomials.lean`, `ClassicalAnalysis/SpecialFunctions/HalfRangeRecurrence.lean`, `ClassicalAnalysis/SpecialFunctions/LaguerreOrthogonality.lean`, `ClassicalAnalysis/SpecialFunctions/GeneralizedHermite.lean`, `ClassicalAnalysis/SpecialFunctions/HalfRangeHermite.lean`, `FunctionTheory/CliffordOrthogonalPolynomials.lean`) cite the same results in their docstrings | [BDeSS05, §§2–6, pp. 5–18] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2005CliffordOrthogonalPolynomials.lean` is its statement-by-statement key |
+| [BDeSS05]'s results the library proves, stated as the paper states them: the relations of `P^±` and `iωP^± = ±P^±` (§2), the Proposition (i)–(iv), Types 1 and 2 (§§3.1–3.2), the generalized Hermite polynomials (recK), their Laguerre form and orthogonality, (expr_Lag), the generalized Clifford–Hermite polynomials (recurrence, Laguerre form, explicit expressions, `K_0`–`K_5`, relation to `H_{n,m}`, orthogonality) (§4), `(ix)^αP⁺ = r^αP⁺`, the weight `e^{−ix}(ix)^αP⁺`, the Laguerre orthogonality and recurrence and the Clifford–Laguerre polynomials (§5), `φ_1`, `φ_2`, `β₁`, `α₁` and the half-range Clifford–Hermite polynomials (§6), and the printed `β₁` with its failure (`CliffordAnalysis/Literature/BrackxEtAl2005CliffordOrthogonalPolynomials.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the existence of the half-range family and Ball's relations (rec1), (rec2) included; the theorems they are read off (`FunctionTheory/CliffordHeaviside.lean`, `FunctionTheory/CliffordHeavisideIntegral.lean`, `ClassicalAnalysis/SpecialFunctions/OrthogonalPolynomials.lean`, `ClassicalAnalysis/SpecialFunctions/HalfRangeRecurrence.lean`, `ClassicalAnalysis/SpecialFunctions/LaguerreOrthogonality.lean`, `ClassicalAnalysis/SpecialFunctions/GeneralizedHermite.lean`, `ClassicalAnalysis/SpecialFunctions/HalfRangeHermite.lean`, `FunctionTheory/CliffordOrthogonalPolynomials.lean`) cite the same results in their docstrings | [BDeSS05, §§2–6, pp. 5–18] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2005CliffordOrthogonalPolynomials.lean` is its statement-by-statement key |
 | [BDeSS05c]'s results the library proves, stated as the paper states them: the restatement of the Toolbox in §§2–5 (Proposition 2.1, Definition 3.1, Propositions 3.2–3.3, Lemma 3.4, Corollary 3.5, Lemmas 3.6–3.8, Proposition 3.9, Definitions 4.1, 4.3, 4.7, Lemmas 4.2, 4.4–4.6, 4.8, 4.11, Theorems 4.9–4.10, Propositions 5.1–5.4, Theorems 5.5–5.7, with Theorem 5.7's first sentence: `D(p, k, l, j)` in general an eigenvector of neither `Γ_z` nor `Γ_{z†}`, its numbers not determined by the eigenvalues of the other operators) with the unnumbered identities of §§2–4, the orthogonal zonal functions recalled in §6 and the Hermitian reproducing property `{z, ∂_u}ᵏ{z†, ∂_u†}ˡR_{k,l} = k! l! R_{k,l}(z, z†)`, the plane waves of Hermitean type of §7 (`∂_z g(α, β) = u†∂_α g`, the `h`-monogenic `u† v h(α, β)` and exponential, `τ`, `τ\|`, `τ τ\| = 2i u† ∧ v`, the null solutions `τ τ\| h(⟨X, τ⟩, ⟨X, τ\|⟩)`), the `h`-Clifford–Hermite polynomials of Definition 8.1 by their Rodrigues formulae, with their degrees and leading terms, the low degree examples `H₁`–`H₃` and their conjugation, `Δᵖ e^{−\|z\|²/2} = (−1)ᵖ H_{2p}(z − z†) e^{−\|z\|²/2}` and the Laguerre expressions of §8, and the six printed statements with their failure (`CliffordAnalysis/Literature/BrackxEtAl2005HermitianWaveletBasics.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Hermitian/CliffordHermite.lean`, `Hermitian/CliffordHermiteRadial.lean`, `Hermitian/HermitianPlaneWave.lean`, `ClassicalAnalysis/DiracWeyl/HermitianGaussShift.lean`, `ClassicalAnalysis/DiracWeyl/HermitianRadialLaguerre.lean`, `ClassicalAnalysis/DiracWeyl/HermitianPolynomialReproducing.lean`, `ClassicalAnalysis/DiracWeyl/HermitianSphericalMonogenic.lean`, `Hermitian/SmoothConstants.lean`, and the Toolbox's modules) cite the same results in their docstrings | [BDeSS05c, §§2–8, pp. 2–13] | verified — read in full, with its journal version; one row for the source, since `Literature/BrackxEtAl2005HermitianWaveletBasics.lean` is its statement-by-statement key |
 | [BDeSS05b]'s results the library proves, stated as the paper states them: the Clifford setting and the Clifford–Hermite basis with (1)–(3) (§2), the Fourier transform with (4)–(5) (§3), Proposition 1 (§4.1), Definition 1, Proposition 2, Corollary 1, (6), the integral representation, the inverses and the diagram (§4.2), Propositions 3 and 4 (§5) (`CliffordAnalysis/Literature/BrackxEtAl2005CliffordFourierTransform.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Fourier/UnitaryFourier.lean`, `ClassicalAnalysis/DiracWeyl/DiracWeylAlgebra.lean`, `CliffordAnalysis/Spherical/CliffordHermiteFunctions.lean`, `CliffordAnalysis/Spherical/CliffordHermiteL2.lean`, `CliffordAnalysis/Spherical/CliffordFourierTransform.lean`) cite the paper in their docstrings | [BDeSS05b, §§2–5, pp. 3–15] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2005CliffordFourierTransform.lean` is its statement-by-statement key |
 | [BDS05]'s results the library proves, stated as the paper states them: multi-vector functions (§2), differential forms (§3), the identification with its two tables, Lemmas 4.1–4.2 and Corollaries 4.3–4.9 (§4), Propositions 5.1–5.2, Lemmas 5.3–5.6, Corollary 5.7, Theorems 5.8–5.9, Remark 5.10 (§5), §6 with Remark 6.1, §7; with nine printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2005DifferentialForms.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Forms/Calculus.lean`, `ClassicalAnalysis/Forms/Coordinate.lean`, `ClassicalAnalysis/Forms/CoordinateSmooth.lean`, `ClassicalAnalysis/Forms/PolynomialEuler.lean`, `ClassicalAnalysis/Forms/ContractiblePoincare.lean`, `ClassicalAnalysis/Forms/HomogeneousExpansion.lean`, `CliffordAnalysis/Smooth/MultivectorDirac.lean`, `CliffordAnalysis/FunctionTheory/MultivectorPoincare.lean`) cite the paper in their docstrings | [BDS05, §§1–7, pp. 1–30] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2005DifferentialForms.lean` is its statement-by-statement key |
@@ -3141,7 +4311,9 @@ the individual source locations.
 | [BDeS09]'s results the library proves, stated as the paper states them: Theorem 4.1 (`C[f]` monogenic in `B^±` with radial `L₂` boundary values `C^±[f] = ±½f + ½H[f]`, `m ≥ 3`; `C^±` into `H₂^±`; `H` onto, `H² = 1`; `H₂^±` the eigenspaces for `±1`), `H* = H` and `H` unitary, Lemmas 4.2–4.3, Proposition 4.4, `C⁺ = P` and `C⁻ = −P^⊥`, the Szegő kernel `S = C` with its Hermitean symmetry and `S(x, x)`, the Plemelj–Sokhotzki formulae (3.2)–(3.4) for smooth densities, `m ≥ 3`, the consequences (i)–(v) of §4, the decomposition `f = P[f] − ζP[ζf]`, the kernels `P = S − Lx`, `S + Lx = Q̄`, `½P + ½Q̄ = C` and the harmonic extensions `f^± = ±⟨P, f⟩`, `H[f]^± = ⟨Q̄, f⟩` of §5, (6.5), Definitions 7.1 and 7.3, Propositions 7.2 and 7.4 and the alternative analytic signals (`CliffordAnalysis/Literature/BrackxDeSchepper2009HilbertTransformSphere.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Hardy/SphereHilbertTransform.lean`, `Hardy/SphereHilbertExtension.lean`, `Hardy/SphereSmoothBoundary.lean`, `Hardy/SpherePlemelj.lean`) cite the same results in their docstrings | [BDeS09, §§3–7, Theorem 4.1, Lemmas 4.2–4.3, Proposition 4.4, (6.5), Definitions 7.1, 7.3, Propositions 7.2, 7.4, pp. 3–22] | verified — read in full; one row for the source, since `Literature/BrackxDeSchepper2009HilbertTransformSphere.lean` is its statement-by-statement key |
 | [BDeSE06]'s results the library proves, stated as the paper states them: the half plane (§1), the Clifford setting, the spherical form of `Δ`, the outer spherical monogenics and (2) (§2), Definition 1, Theorem 1 and the steps (A)–(C) (§3), the expansions, the potential and the harmonic complement, the Gegenbauer forms of `P_k`, `Q_k`, Definition 2 and Theorem 2 with its proof (§4), Definition 3, Theorem 3 and remarks (i)–(ii) (§5), with six printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2006NewHilbertTransformSphere.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Hardy/SphereDTransformScheme.lean`, `Spherical/ProjectionKernelPlane.lean`) cite the paper in their docstrings | [BDeSE06, §§1–5, pp. 1–9] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2006NewHilbertTransformSphere.lean` is its statement-by-statement key |
 | [BDeS08]'s results the library proves, stated as the paper states them: the Clifford setting (§2), the Cauchy integral, the Plemelj–Sokhotzki formulae and the Hilbert transform (§3), the double-layer potential (§4), the Hardy spaces and Theorem 5.1 (§5), the Szegő kernel, Propositions 6.1–6.5 and Corollary 6.6 (§6), the Kerzman–Stein operator (§7), the second orthogonal decomposition (§8), the extension of the normal, Lemma 9.1, Proposition 9.3 and Remark 9.4 (§9), with six printed forms refuted (`CliffordAnalysis/Literature/BrackxDeSchepper2008HilbertTransformHypersurface.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/SmoothDomain/`, `ClassicalAnalysis/Operator/HilbertInvolutionAlgebra.lean`, `Smooth/NormalConjugatedDirac.lean`, `Hardy/Hypersurface*.lean`) cite the paper in their docstrings | [BDeS08, §§2–9, pp. 2–20] | verified — read in full; one row for the source, since `Literature/BrackxDeSchepper2008HilbertTransformHypersurface.lean` is its statement-by-statement key |
-| [BDKD07b]'s results the library proves, stated as the paper states them: the metric dependent Clifford toolbox (§2), the anisotropic Plemelj–Sokhotski formulae (§3), the anisotropic Hilbert transform, (3), the anisotropic Fourier transform and (P1)–(P6) with (4) (§4), the mother metric (§5), with six printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2007MetricHilbertTransform.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Algebra/MetricTensor.lean`, `ClassicalAnalysis/PotentialTheory/MetricPoisson.lean`, `ClassicalAnalysis/Fourier/MetricRieszL2.lean`, `Euclidean/MetricClifford.lean`, `Hardy/Metric*.lean`) cite the paper in their docstrings | [BDKD07b, §§2–5, pp. 447–452] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2007MetricHilbertTransform.lean` is its statement-by-statement key |
+| [BDKD10]'s statements, stated as the survey states them: Proposition 1 on the line, the Clifford–Hilbert transform with Proposition 2, Lemmas 1–2 and the projections `C^±` (§2.1), `ψ±` and causality (§2.2), (34)–(38), the monogenic extensions (40)–(48) (§2.3), Examples 1–2 (the Hilbert kernel, the Cauchy–Kowalewski extensions of `C^±[δ]`, the plane wave formula of the Cauchy kernel, the plane wave and its analytic signals), the normalized distributions and their definitions (79)–(86), the first generalization with the `L₂` boundedness (94) and the second with Propositions 3–5, Lemma 3 and Corollary 1 (§3), the anisotropic Hilbert transform (§4) (`CliffordAnalysis/Literature/BrackxEtAl2010HilbertTransformsSurvey.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the survey); the theorems they are read off (`Hardy/MultivectorCauchyL2.lean`, `Hardy/CliffordHeavisideRotator.lean`, `Hardy/CauchyLaplaceRepresentation.lean`, `Hardy/GeneralizedCauchyDecay.lean`, `Spherical/PrincipalValueL2.lean` and the originals' modules) cite the same results in their docstrings | [BDKD10, §§1–4] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2010HilbertTransformsSurvey.lean` is its statement-by-statement key |
+| [BDeSL12]'s statements, stated as the paper states them: the introduction's Taylor series, `(zᵏ)′ = kz^{k−1}` and the orthogonality and completeness of `zᵏ` in `L²(𝔹₂)` (p. 304); (1) with its summands, spanning, directness and orthogonality in `L²(𝔹_m)`, (2), the display, (3) with the basis `(x₁ ∓ ix₂)^k` of `H_k(ℝ²)`, its product form, basis property and orthogonality (p. 305); Theorem 1 with (5) and its orthogonality (p. 305); (6), `∂ = 2(∂_z† − ∂_z)`, Theorem 2 with its orthogonality (p. 306); `x = (x∧) + (x•)`, `∂ = (∂∧) + (∂•)`, `𝓗^s_k(ℝ^m)` as the solutions of the Hodge–de Rham system, Theorem 3 with `X^{s,t,m}_{k,j}`, `α`, `β` and four printed claims refuted (pp. 306–307) (`CliffordAnalysis/Literature/BrackxEtAl2012BranchingMonogenicPolynomials.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper and which survey passages are not stated); the theorems they are read off (`ClassicalAnalysis/SphericalHarmonics/EmbeddingFactor.lean`, `ClassicalAnalysis/SphericalHarmonics/Branching.lean`, `ClassicalAnalysis/SphericalHarmonics/GelfandTsetlin.lean`, `Spherical/SphericalHarmonicBranchingL2.lean`, `Polynomial/MonogenicEmbeddingFactor.lean`, `Ball/MonogenicBranchingOrthogonality.lean`, `Spherical/HodgeDeRham.lean`, `Ball/HodgeDeRhamBranching.lean`, `Euclidean/PinInvariantSubspace.lean`, `Hermitian/HolomorphicBergmanDisc.lean`) cite the paper in their docstrings | [BDeSL12, pp. 304–307] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2012BranchingMonogenicPolynomials.lean` is its statement-by-statement key |
+| [BDKD07b]'s results the library proves, stated as the paper states them: the metric dependent Clifford toolbox (§2), the anisotropic Plemelj–Sokhotski formulae (§3), the anisotropic Hilbert transform, (3), the anisotropic Fourier transform and (P1)–(P6) with (4) (§4), the mother metric (§5), with six printed forms refuted; its conference version's Lemma 2.1, Remark 2.2, the second forms of `C_g`, `P_g`, `Q_g`, the proofs of Lemmas 3.1–3.2 and Proposition 3.3, (3.2) and the example of §4, with nine printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2007MetricHilbertTransform.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Algebra/MetricTensor.lean`, `ClassicalAnalysis/PotentialTheory/MetricPoisson.lean`, `ClassicalAnalysis/Fourier/MetricRieszL2.lean`, `ClassicalAnalysis/Fourier/FourierMultiplierPlaneWave.lean`, `Euclidean/MetricClifford.lean`, `Hardy/Metric*.lean`) cite the paper in their docstrings | [BDKD07b, §§2–5, pp. 447–452; conference version, pp. 3–15] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2007MetricHilbertTransform.lean` is its statement-by-statement key |
 | [BDeSSV09]'s results the library proves, stated as the paper states them: the forward and backward Clifford bases, (2.1) and the umbrella (§2), the oriented boundary, Definition 3.1 and Example 3.2 (§3), Lemmas 4.1–4.3, Theorem 4.4, Corollary 4.5, Theorems 4.6–4.7, Lemma 4.8, (4.1)–(4.7) and Proposition 4.9 (§4), with five printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2009DiscreteFunctionTheory.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Grid/GridDifference.lean`, `ClassicalAnalysis/Grid/GridFourier.lean`, `ClassicalAnalysis/Grid/UmbrellaVectors.lean`, `Discrete/*.lean`) cite the paper in their docstrings | [BDeSSV09, §§1–4, pp. 1–16] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2009DiscreteFunctionTheory.lean` is its statement-by-statement key |
 | [BDeSSV09b]'s results the library proves, stated as the paper states them: the setting (§1), Definitions 1–2, (2)–(3) and the metric tensor (§2), the complex structure and the Witt basis (§3), Definition 3 (§4), Lemmas 1–4, Theorems 1–3, Corollary 1 and (4)–(9) (§5), Lemma 5, Corollaries 2–5, Propositions 1–2, Theorem 4 and Definition 4 (§6), (10)–(11), the umbrella and Remark 1 (§7), with three printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2009DiscreteOverview.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/{GridGraph,PolynomialDifference,DiracPositionInverse,AlgebraValuedPolynomial,MetricMatrix,UmbrellaVectors}.lean`, `Discrete/*.lean`) cite the paper in their docstrings | [BDeSSV09b, §§1–7, pp. 55–71] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2009DiscreteOverview.lean` is its statement-by-statement key |
 | [BDeSES08]'s results the library proves, stated as the paper states them: the Fischer decomposition, the monogenic projection and its constants, the other and the harmonic projections (Introduction), the Fischer diagram, the `𝔬𝔰𝔭(1\|2)` relations, (1), Theorems 1 and 1A (pp. 2–3), the inversion, the dual diagram, Theorem 2, the Lemma and (3)–(4) (pp. 3–4), with six printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2008MonogenicProjections.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/DiracWeyl/DiracWeylCasimir.lean`, `Polynomial/MonogenicProjectionExpansion.lean`, `Spherical/{OrthosymplecticCasimir,InversionProjection}.lean`, `Spherical/PositionMonogenicIrreducibility.lean`) cite the paper in their docstrings | [BDeSES08, pp. 1–4] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2008MonogenicProjections.lean` is its statement-by-statement key |
@@ -3150,12 +4322,24 @@ the individual source locations.
 | [BDeSES08c]'s results the library proves, stated as the paper states them: the Witt identities and the identification of the Witt dot and wedge operators and of the four Hermitean Dirac dot and wedge operators with `∂`, `∂ᶜ`, `∂*`, `∂*ᶜ` (pp. 1–2); `Ω`, its potential with the printed `U = ½\|z\|²` refuted, `Ω̃ ∧`, `ω̃ ∧ = n/2 − β = βᶜ − n/2` (p. 2); the actions on `𝓔^{p,q}` and Proposition 1 (p. 3); `𝒥`, Lemma 1, the squeeze operators, Lemma 2, `[𝒦, ℒ] = 2ℒ`, `[𝒦, ℒᶜ] = −2ℒᶜ` (pp. 3–4); the actions of `∂_z`, `∂_z†` on `ℂ_{2n}^{(j,k)}`-valued polynomials and the diagonal schemes, the printed ones refuted (p. 4) (`CliffordAnalysis/Literature/BrackxEtAl2008DifferentialFormsHermitean.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/DiracWeyl/HermitianMultivectorForms.lean`, `ClassicalAnalysis/DiracWeyl/HermitianSqueeze.lean`, `ClassicalAnalysis/DiracWeyl/HermitianFormsVacuum.lean`) cite the paper in their docstrings | [BDeSES08c, pp. 1–4] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2008DifferentialFormsHermitean.lean` is its statement key |
 | [BDeSLES09]'s results the library proves, stated as the paper states them: (1)–(4) and the Witt identities (§§1–2); the fundamental solutions, `∂_X E\|`, `∂_{X\|} E` with the printed `β` refuted, `𝓔`, `𝓔†`, `∂_Z𝓔`, `∂_Z · 𝓔 = ½δ = ∂_{Z†} · 𝓔†`, `D_{(Z,Z†)}𝓔 = δ`, `4DD† = diag(Δ, Δ)`, H-monogenicity (§3); Theorems 1–10, (5)–(11), the Clifford–Koppelman formula (8), `𝒯^{(1)}`, `𝒯^{(2)}` with their matrix and blade-level forms, `𝒞^{(1)}`, `𝒞^{(2)}` with the printed factor and `dσ_W†` refuted (§4); (12), the Bochner–Martinelli formulae and the second identity, the second special case, three printed forms refuted (§5) (`CliffordAnalysis/Literature/BrackxEtAl2009IntegralRepresentation.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Hermitian/IntegralRepresentation.lean`, `Hermitian/HermitianKoppelman.lean`, `ClassicalAnalysis/PotentialTheory/HermitianTeodorescuComponents.lean`, `Distribution/HermitianKernelBlade.lean`) cite the paper in their docstrings | [BDeSLES09, pp. 2–12] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2009IntegralRepresentation.lean` is its statement key |
 | [BDeSL15]'s results the library proves, stated as the paper states them: the embedding factors `F^n_{a,b,c,d}` with their printed and Jacobi forms, `F^n_{a,b,a,b} = 1`, `dim H_{a,b}(ℂⁿ)`, (3) with its summands, directness and spanning, Lemma 1 ((4)–(7)) and Lemma 2 ((8)–(10)) (pp. 5–7); the basis `h_μ` of Proposition 1 and its orthogonality in `L²` of the sphere and of the ball, Proposition 2 with (ii) as printed refuted, the `n = 2` list with `h_{2,0,1,0}` as printed refuted, the harmonic Bergman space and Theorem 1 with the coefficients `⟨G, h_μ⟩/‖h_μ‖²`, its printed coefficients refuted (pp. 5–8); Propositions 3–4 and Remark 2 (pp. 9–10); Propositions 5–6, Remarks 1 and 3, Proposition 8 (i)–(ii) on the embedding factors and the `n = 2` lists with their heading as printed refuted (pp. 10–12); the bases of Proposition 7 and their orthogonality in `L²` of the sphere for the `h`-inner product, Proposition 8 for `g^ν_μ`, Remark 4 with the `h`-orthogonality of the `𝔣†_ν I`, the Bergman space `𝓐²(B_{2n}; S^r_n)` and Theorem 2 with the coefficients `⟨G, g^ν_μ⟩/‖g^ν_μ‖²`, its printed coefficients refuted (pp. 11–13) (`CliffordAnalysis/Literature/BrackxEtAl2015GeneralizedTaylorHermitean.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/DiracWeyl/HermitianEmbeddingFactor.lean`, `ClassicalAnalysis/DiracWeyl/HermitianHarmonicBranching.lean`, `ClassicalAnalysis/DiracWeyl/HermitianGelfandTsetlin.lean`, `ClassicalAnalysis/DiracWeyl/HermitianMonogenicBranching.lean`, `ClassicalAnalysis/DiracWeyl/HermitianSpinorRestrict.lean`, `ClassicalAnalysis/DiracWeyl/HermitianSpinorBranching.lean`, `ClassicalAnalysis/DiracWeyl/HermitianSpinorLift.lean`, `ClassicalAnalysis/DiracWeyl/HermitianSpinorGelfandTsetlin.lean`, `ClassicalAnalysis/DiracWeyl/HermitianSpinorAppell.lean`, `ClassicalAnalysis/DiracWeyl/HermitianSpinorMonomialBases.lean`, `ClassicalAnalysis/DiracWeyl/HermitianRealCoordinates.lean`, `CliffordAnalysis/Hermitian/SpinorGelfandTsetlinModel.lean`, `ClassicalAnalysis/DiracWeyl/HermitianSphereL2.lean`, `CliffordAnalysis/Hermitian/HarmonicL2Orthogonality.lean`, `CliffordAnalysis/Hermitian/HarmonicBergman.lean`, `ClassicalAnalysis/DiracWeyl/HermitianGaussianPairing.lean`, `CliffordAnalysis/Hermitian/SpinorL2Orthogonality.lean`, `CliffordAnalysis/Hermitian/SpinorCoordinates.lean`, `CliffordAnalysis/Hermitian/MonogenicBergman.lean`, `CliffordAnalysis/Hermitian/MonogenicBergmanDensity.lean`) cite the paper in their docstrings | [BDeSL15, pp. 5–13] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2015GeneralizedTaylorHermitean.lean` is its statement key |
+| [BDeSLS15]'s results the library proves, stated as the paper states them: Theorem 1 (2) and Lemma 4.4 of [DSS92] (pp. 4–5); Theorem 2 with the factors (4)–(5), its lists for `k = 0, 1, 2` and (7) (pp. 5–7); Theorem 3 (i)–(iv) and (8) with (6), the lists for `(a, b) = (0, 0), (1, 0), (0, 1)` and Remark 2 (pp. 7–10); (9) with its explicit forms, the bases of §4.2, Proposition 1, Corollaries 1–2 and Proposition 2, three of its printed bullets refuted (pp. 10–17) (`CliffordAnalysis/Literature/BrackxEtAl2015EmbeddingFactorsBranching.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/DiracWeyl/HermitianJacobiEmbedding.lean`, `ClassicalAnalysis/DiracWeyl/HermitianStepTwoBranching.lean`, `ClassicalAnalysis/DiracWeyl/HermitianJacobiBasisTwo.lean`) cite the paper in their docstrings | [BDeSLS15, pp. 4–17] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2015EmbeddingFactorsBranching.lean` is its statement key |
 | [BDeSS11]'s results the library proves, stated as the paper states them: Lemma 2.1, the Witt and Hermitean relations, Properties 2.2–2.7, Proposition 2.8 (§2); the contractions `dzⱼ • = −2∂_{z̄ⱼ}⌋`, Properties 3.1–3.4 (§3); Tables 1–3, Propositions 4.1–4.6, the Hermitean Euler operators, the fermionic Euler operators and their recovery (§4); the flat Kähler metric with the printed `U = ½\|z\|²` refuted, `β`, `βᶜ`, `ω`, Proposition 5.1, Definitions 5.2, 5.4, Propositions 5.3, 5.5–5.7 with `IsSl2Triple H Λ (−L)` (§5); the Hodge star `∗ = e_M κ`, `∗² = (−1)^{r(2n−r)}`, `d* = ∗d∗`, Propositions 6.2–6.3 with their printed second halves and the printed `d = ∗d*∗` refuted, `e_M` in the Witt basis, the example `m = 4` with the printed `∗𝔣₂†` refuted (§6): `Literature/BrackxEtAl2011DifferentialFormsMultivector.lean` (the statements; the proofs in `ClassicalAnalysis/DiracWeyl/HermitianKaehlerOperators.lean`, `ClassicalAnalysis/DiracWeyl/HermitianHodgeStar.lean`, `ClassicalAnalysis/Algebra/WittPseudoscalar.lean` and the modules of [BDeSES08c]) cite the paper in their docstrings | [BDeSS11, pp. 85–117] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2011DifferentialFormsMultivector.lean` is its statement key |
+| [BDeSS11b]'s results the library proves, stated as the paper states them: the Grassmann structure `ℂ_{2n} = ⊕ ⋀^{p,q}_{2n}`, its mirror symmetry and the exact sequences of the dot and wedge operators (§2); Lemma 3.1, the spinor and dual spinor decompositions with the dimension `2ⁿ` of each summand, Lemma 3.2, Corollary 3.3, Lemma 3.4, Corollary 3.5, the exact sequences on the homogeneous parts and the cells `𝕌^{(s,v)}` (§3); Definition 4.1, Lemmas 4.2–4.3, Proposition 4.4, `ℂ^{(j)}_{2n} = 𝔸^{(j)}_{2n}` and the `n = 2` example (§4); Definition 5.1, Propositions 5.2–5.3 and `𝔹^{(k)}_{2n}` (§5); `ℂ^{(j,k)}_{2n}` and its decompositions, with the printed `ω`-form refuted (§6) (`CliffordAnalysis/Literature/BrackxEtAl2011ComplexCliffordStructure.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/DiracWeyl/HermitianCliffordSplitting.lean` and `Hermitian/ComplexCliffordSplitting.lean`) cite the paper in their docstrings | [BDeSS11b, pp. 3–15] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2011ComplexCliffordStructure.lean` is its statement key |
 | [BDKDeS09]'s results the library proves, stated as the paper states them: the properties of `𝓗_X`, the Plemelj–Sokhotski formulae, the Hardy space and `𝓗_X∂_X = (−Δ)^{1/2}` (§2); `𝓗_X`, `𝓗_X\|` anticommuting self-adjoint involutions, the properties of `𝓗_Z`, `𝓗_{Z†}`, `𝓗_X\|∂_X\| = 𝓗_X∂_X`, (3.1) (§3); `𝔣₀`, (4.1)–(4.4), the reduction of `D_Z𝔼 + D_{Z†}𝔼̃` and (4.5), `4𝐃𝐃† = diag(Δ, Δ)`, Definition 4.1, the H-monogenicity of `𝓔` and of `C[G₀]`, (4.6)–(4.9) and the four Plemelj–Sokhotski formulae, the matrix Hilbert transform and Hilbert–Dirac operator (§4); five printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2009HermiteanHilbertDirac.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Operator/MatrixHilbertDirac.lean`, `Hermitian/HilbertDiracConnection.lean`, `Distribution/IntermediateFundamentalSolution.lean`) cite the same results in their docstrings | [BDKDeS09, §§2–4, pp. 3–12] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2009HermiteanHilbertDirac.lean` is its statement-by-statement key |
-| [ABBDeSMS14]'s results the library proves, stated as the paper states them: Definitions 1–2, `G₀ = diag(g)`, the circulant algebra `CM²ˣ²` with its conjugation, `𝒟_{(Z,Z†)}` and `(𝒟_{(Z,Z†)})† = σ𝒟`, `𝒟𝓔 = δ`, `4𝒟𝒟† = 4𝒟†𝒟 = Δ`, `4𝒟² = σΔ`, the right module `H_l` and the harmonicity of H-monogenic matrix functions (§2); the Teodorescu transform, Theorems 1–3, Corollary 1, Theorem 4 on `L²(Γ)`, `P^±_Γ` with their printed algebra refuted (§3.1); Propositions 1–3 with `ℙ`, `ℚ` (§3.2); Theorem 5 with (6), (7)–(10), Theorem 6, Proposition 4 and Theorem 7, with the printed representations refuted (§4), from the quoted Sobolev theory as hypotheses: `Literature/AbreuBlayaEtAl2014DirichletTypeProblems.lean` (the statements; the proofs in `ClassicalAnalysis/Operator/DirichletOperatorCalculus.lean` and `CliffordAnalysis/Hermitian/DirichletTypeProblems.lean`) cite the paper in their docstrings | [ABBDeSMS14, pp. 2–13] | verified — read in full; one row for the source, since `Literature/AbreuBlayaEtAl2014DirichletTypeProblems.lean` is its statement key |
+| [ABBDeSMS14]'s results the library proves, stated as the paper states them: Definitions 1–2, `G₀ = diag(g)`, the circulant algebra `CM²ˣ²` with its conjugation, `𝒟_{(Z,Z†)}` and `(𝒟_{(Z,Z†)})† = σ𝒟`, `𝒟𝓔 = δ`, `4𝒟𝒟† = 4𝒟†𝒟 = Δ`, `4𝒟² = σΔ`, the right module `H_l` and the harmonicity of H-monogenic matrix functions (§2); the Teodorescu transform, Theorems 1–3, Corollary 1, Theorem 4 on `L²(Γ)`, `P^±_Γ` with their printed algebra refuted (§3.1); Propositions 1–3 with `ℙ`, `ℚ` (§3.2); Theorem 5 with (6), (7)–(10), Theorem 6, Proposition 4 and Theorem 7, with the printed representations refuted (§4), from the quoted Sobolev theory as hypotheses, and Theorems 5–7 on the unit ball without hypotheses, for the circulant matrix functions with polynomial entries and for Sobolev data (every hypothesis holds on the circulant matrix distributions of the ball with the scales `W₂ᵏ(B)`, `W₂^{k−½}(∂B)`), with the trace theorem on the unit ball behind its Sobolev theory (`W₂ᵏ(B)` and `W₂^{k−½}(S)` as subspaces of `L²`, the trace onto with a harmonic right inverse, `CliffordAnalysis/Spherical/BallSobolevCompletion.lean`; `W₂⁰(B) = L²(B)` and the weak derivatives, `CliffordAnalysis/Spherical/BallSobolevWeak.lean`; the matrix scales inside the circulant matrix distributions on the ball with `4𝒟² = σΔ`, `𝒟` lowering the order by one and the matrix trace onto, `CliffordAnalysis/Hermitian/BallMatrixSobolev.lean`; the Dirichlet problem for `Δ` with regularity up to the boundary, `S_{k+2}w ≤ R_k S_k(Δw)` on polynomials vanishing on the sphere and `Δz = f`, `tr z = 0` solvable in `W₂^{k+2}(B)` for `f ∈ W₂ᵏ(B)`, `CliffordAnalysis/Spherical/BallDirichletRegularity.lean`, `CliffordAnalysis/Spherical/BallDirichletSobolev.lean`; on the polynomial core the matrix Cauchy integral bounded `W₂^{k−½}(S) → W₂ᵏ(B)` and the matrix Teodorescu transform gaining one derivative up to the boundary, through the inner monogenic parts `H + x∂H/(N + 2j − 2)` of the spherical harmonics, `CliffordAnalysis/Hardy/BallCauchySobolev.lean`, `CliffordAnalysis/Hermitian/BallCoreSobolev.lean`; the polynomial core embedded in the circulant matrix distributions, intertwining `𝒟` and the trace, and the Teodorescu transform and the Cauchy integral extended by density to the completed scales, `T_B : W₂ᵏ(B) → W₂^{k+1}(B)` and `C_{∂B} : W₂^{k+½}(S) → W₂^{k+1}(B)`, with `𝒟T = c` on `W₂⁰(B)`, `𝒟C = 0`, Borel–Pompeiu on `W₂¹(B)`, Plemelj–Sokhotski and `H² = I` for `H = 2c⁻¹ tr C − I`, `CliffordAnalysis/Hermitian/BallCoreEmbedding.lean`, `CliffordAnalysis/Hermitian/BallCompletedCalculus.lean`; the test functions dense in the trace-zero part of `W₂¹(B)`, Stokes' formula against it, the Poincaré inequality and the Dirichlet problem `Δz = div G` in `W̊₂¹(B)`, `CliffordAnalysis/Spherical/BallSobolevZeroTrace.lean`; the pairing `∫_B U†V` with Green's formula and definiteness and the calculus on the Sobolev scales of the ball, `CliffordAnalysis/Hermitian/BallSobolevCalculus.lean`): `Literature/AbreuBlayaEtAl2014DirichletTypeProblems.lean` (the statements; the proofs in `ClassicalAnalysis/Operator/DirichletOperatorCalculus.lean`, `CliffordAnalysis/Hermitian/DirichletTypeProblems.lean` and, on the ball, `CliffordAnalysis/Hermitian/BallDirichletCalculus.lean` and `CliffordAnalysis/Hermitian/BallSobolevCalculus.lean`) cite the paper in their docstrings | [ABBDeSMS14, pp. 2–13] | verified — read in full; one row for the source, since `Literature/AbreuBlayaEtAl2014DirichletTypeProblems.lean` is its statement key |
 | [ABBDeSS12]'s results the library proves, stated as the paper states them: Definitions 1–2, the norms of circulant matrix functions (§2.2); Definition 3, Lemma 1, the covering of `Ω` by its Whitney cubes, Lemma 2, Lemma 3 with the packing bound of its proof (§2.3); Definition 4 with (2), (3), Theorem 1 with its proof, Remark 1 (§3); Theorem 2 with the `L_p` estimate of its proof, Remark 2, Theorem 3 with observation (i) of its proof (§4), from the quoted Whitney extension and Teodorescu estimates as hypotheses: `Literature/AbreuBlayaEtAl2012HolderNormEstimate.lean` (the statements; the proofs in `ClassicalAnalysis/Fractal/BoxDimension.lean`, `ClassicalAnalysis/Fractal/WhitneyDecomposition.lean`, `ClassicalAnalysis/Fractal/HolderHilbertCalculus.lean` and `CliffordAnalysis/Hermitian/HolderHilbertTransform.lean`) cite the paper in their docstrings | [ABBDeSS12, pp. 3–7] | verified — read in full; one row for the source, since `Literature/AbreuBlayaEtAl2012HolderNormEstimate.lean` is its statement key |
-| [ABBDeSS12b]'s results the library proves, stated as the paper states them: Definitions 1–2, `G₀ = diag(g)`, `𝒟𝓔 = δ`, Theorems 1–3 and Corollary 1 in the smooth function theory and on `L²(Γ)`, Theorem 4 on `L²(Γ)` (§2); the Helmholtz operator (2), the constants (3), the factorizations of `Δ + k²`, `4𝒟𝒟† = Δ`, `𝒦`, `𝒦†` (6) and the matrix factorization (4)–(5) (§3); `E_k`, `E\|_k`, `𝓔_K`, `𝓔*_K` and (9), Definitions 3–4 with their component systems, Propositions 1–5 (Propositions 1–3 for smooth functions, their operator forms in the calculus), `P^±_K`, Theorem 5, Corollary 2, Theorems 6–7 (§4); the Riemann problem (11), Theorem 8, (13)–(15) and Theorem 9 (§5), from the quoted Hölder theory as hypotheses, with four printed forms refuted: `Literature/AbreuBlayaEtAl2012HermitianHelmholtz.lean` (the statements; the proofs in `ClassicalAnalysis/Operator/RiemannOperatorCalculus.lean`, `CliffordAnalysis/Hermitian/HelmholtzRiemann.lean` and `CliffordAnalysis/Hermitian/HelmholtzPompeiu.lean`) cite the paper in their docstrings | [ABBDeSS12b, pp. 4–16] | verified — read in full; one row for the source, since `Literature/AbreuBlayaEtAl2012HermitianHelmholtz.lean` is its statement key |
-| [BDeSLS13]'s results the library proves, stated as the paper states them: Definition 1, Theorem 1 and Remark 1 through [BDS02]'s potential, Lemma 1 (the conjugate Pompeiu transform), Theorem 2 (the monogenic primitive), Lemma 2 (the conjugate Teodorescu transform), Lemmas 1 and 2 as printed refuted (pp. 2–3); Lemma 3 (the Pompeiu transform, p. 7); §3's splitting, Definition 2 with (3.1)–(3.4), (a)–(c), (3.5)–(3.7), the Problem, the display after (3.9), Theorems 3 and 4 from the solutions of their systems, Theorem 4 as printed refuted (pp. 5–9); Property 1, the Kähler identities, `∂ + ∂̄ = d`, `∂* + ∂̄* = d*` and the dictionary `(∂_z F)~ = −½∂F̃`, `(∂_z† F)~ = ∂*F̃`, the printed factor `−2` refuted (pp. 10–14); Corollaries 1–3 from the chains of primitives (pp. 14–16); Theorems 8 and 8' with their uniqueness (pp. 16–17); (6.1)–(6.2), Proposition 1, Theorems 9 and 9', Theorem 9' as printed refuted (pp. 17–19) (`CliffordAnalysis/Literature/BrackxEtAl2013PrimitivesConjugateHarmonic.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper and what is not yet stated); the theorems they are read off (`ClassicalAnalysis/DiracWeyl/HermitianConjugatePair.lean`, `ClassicalAnalysis/DiracWeyl/HermitianPolynomialPrimitive.lean`, `ClassicalAnalysis/DiracWeyl/HermitianComplexForms.lean`, `ClassicalAnalysis/PotentialTheory/TeodorescuSmooth.lean`, `FunctionTheory/ConjugatePrimitive.lean`, `Hermitian/ConjugatePair.lean`) cite the paper in their docstrings | [BDeSLS13, pp. 1–19] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2013PrimitivesConjugateHarmonic.lean` is its statement key |
+| [ABBDeSS12b]'s results the library proves, stated as the paper states them: Definitions 1–2, `G₀ = diag(g)`, `𝒟𝓔 = δ`, Theorems 1–3 and Corollary 1 in the smooth function theory and on `L²(Γ)`, Theorem 3 also for `ν`-Hölder data on any smooth domain and for `C^{0,ν}(S)` on the unit sphere, Theorem 4 on `L²(Γ)` and, as Privalov's estimate for `P^±`, on `C^{0,ν}(Γ)` and `C^{0,ν}(S)`, `0 < ν < 1`, with `P^±` and `H_Γ` continuous linear operators on `C^{0,ν}(S)` (§2); the weakly singular part `W` a compact operator on `C^{0,ν}(S)` for `n ≥ 2`, as the proof of Theorem 5 uses; the Helmholtz operator (2), the constants (3), the factorizations of `Δ + k²`, `4𝒟𝒟† = Δ`, `𝒦`, `𝒦†` (6) and the matrix factorization (4)–(5) (§3); `E_k`, `E\|_k`, `𝓔_K`, `𝓔*_K` and (9), Definitions 3–4 with their component systems, Propositions 1–5 (Propositions 1–3 for smooth functions, also for the outgoing kernel, their operator forms in the calculus; Proposition 5 for `ν`-Hölder data on any smooth domain and for `C^{0,ν}(S)` on the unit sphere, with the null solutions `C^K_Γ[G₁₂]` and the weakly singular part continuous across `Γ`), `P^±_K`, Theorem 5, Corollary 2, Theorems 6–7, the outgoing radial profile of `θ_k` with its decay and the radiation condition (§4); the Riemann problem (11), Theorem 8, (13)–(15) and Theorem 9 (§5), from the quoted Hölder theory as hypotheses, with five printed forms refuted: `Literature/AbreuBlayaEtAl2012HermitianHelmholtz.lean` (the statements; the proofs in `ClassicalAnalysis/Operator/RiemannOperatorCalculus.lean`, `ClassicalAnalysis/SpecialFunctions/HelmholtzOutgoing.lean`, `CliffordAnalysis/Hermitian/HelmholtzRiemann.lean`, `CliffordAnalysis/Hermitian/HelmholtzPompeiu.lean`, `CliffordAnalysis/Hermitian/HelmholtzOutgoingPompeiu.lean`, `CliffordAnalysis/Hermitian/HelmholtzWeakSingularity.lean`, `CliffordAnalysis/Hermitian/HolderMatrixCauchy.lean`, `CliffordAnalysis/Hermitian/HelmholtzHolderCauchy.lean`, `CliffordAnalysis/Hardy/HypersurfacePrivalov.lean` and `CliffordAnalysis/Hermitian/HolderMatrixPrivalov.lean`) cite the paper in their docstrings | [ABBDeSS12b, pp. 4–16] | verified — read in full; one row for the source, since `Literature/AbreuBlayaEtAl2012HermitianHelmholtz.lean` is its statement key |
+| [ABBDeSS12c]'s results the library proves, stated as the paper states them: the involutions of `ℍ` through `ℝ_{0,2}`, `[λλ†]₀ = ∑_A\|λ_A\|²`, Definition 1, (1)–(4), `∑Z_sZ_s† = 16\|X\|²`, the factorization of `Δ`, Definition 2 (§2); `∂_{X_r}E_r = δ`, (5), (6), `𝓔_s = Z_s†/(a_{4n}\|Z\|^{4n})`, Proposition 1, Definition 3, `G₀`, `16𝒟ᵀ𝒟† = diag Δ` (§3); Theorems 1–4 and `𝒟ᵀ𝓔 = 𝓔𝒟ᵀ = O` off the pole (§4); (10), the `3/4` limit, the `1/4` formula, Remark 1 (§5) (`CliffordAnalysis/Literature/AbreuBlayaEtAl2012QuaternionicCauchy.lean`; the modules `ClassicalAnalysis/DiracWeyl/QuaternionicDiracWeyl.lean`, `CliffordAnalysis/Quaternionic/TwistedStokes.lean` and `CliffordAnalysis/Quaternionic/QuaternionicCauchy.lean` cite the paper in their docstrings) | [ABBDeSS12c, pp. 2–13] | verified — read in full; one row for the source, since `CliffordAnalysis/Literature/AbreuBlayaEtAl2012QuaternionicCauchy.lean` is its statement key |
+| [ABBDeSS13]'s results the library proves, stated as the paper states them: `[λλ†]₀ = ∑\|λ_A\|²`, Definitions 1–3, (1)–(4), the factorization of `Δ`, `∂_{X_r}E_r = δ`, `𝓔_s`, Theorem 1 (`𝒟ᵀ𝓔 = 𝓔𝒟ᵀ = δ`) (§2); Theorem 2, (5) with the `Q`-Hermitean monogenicity and decay of `C[G]`, (6), Lemma 1, the circulant forms of `C[G]` and `C[G₀]`, (7)–(10) and the q-Hermitean monogenicity of `C₀,₀g` (§3); Lemmas 2–3 with the principal values, Corollary 1, (11), Theorem 3, Corollary 2, Theorem 4 and the projections `P`, `Q` with `C^{0,α}(Γ) = P C^{0,α} ⊕ Q C^{0,α}` (§4) (`CliffordAnalysis/Literature/AbreuBlayaEtAl2013QuaternionicMatrixHilbert.lean`; the modules `CliffordAnalysis/Hardy/HypersurfaceHolderInvolution.lean`, `CliffordAnalysis/Quaternionic/TwistedCauchy.lean`, `ClassicalAnalysis/Operator/CirculantQuaternionInvolution.lean`, `CliffordAnalysis/Quaternionic/QuaternionicTransforms.lean`, `CliffordAnalysis/Quaternionic/QuaternionicMatrixCauchy.lean` and `CliffordAnalysis/Quaternionic/QuaternionicMatrixHilbert.lean` cite the paper in their docstrings) | [ABBDeSS13, pp. 3–13] | verified — read in full; one row for the source, since `CliffordAnalysis/Literature/AbreuBlayaEtAl2013QuaternionicMatrixHilbert.lean` is its statement key |
+| [ABBDeSS12d]'s results the library proves, stated as the paper states them: the involutions of `ℍ`, Definitions 1–3, Theorem 1, (1)–(3), the factorization of `Δ`, `∂_{X_r}E_r = δ`, `𝓔_s`, `G₀` left and right, Theorems 2–5 recalled, `C_{r,s}`, `H_{r,s}` and the circulant forms of `C[G]`, `C[G₀]`, `H[G]`, the right-hand transforms `[G]C = ∫ G𝒩ᵀ𝓔`, `[G]H`, `g H_{r,s}` with their columns, boundary values and the involution `[G]H` (§2); the jump problem (4) with its unique solution `C[G]`, Theorems 6–12 with (5)–(10) (§3) (`CliffordAnalysis/Literature/AbreuBlayaEtAl2012QuaternionicBoundaryValue.lean`; the modules `ClassicalAnalysis/DiracWeyl/QuaternionicCirculantModes.lean`, `CliffordAnalysis/Quaternionic/QuaternionicRightTransforms.lean` and `CliffordAnalysis/Quaternionic/QuaternionicBoundaryValue.lean` cite the paper in their docstrings) | [ABBDeSS12d, pp. 2–13] | verified — read in full; one row for the source, since `CliffordAnalysis/Literature/AbreuBlayaEtAl2012QuaternionicBoundaryValue.lean` is its statement key |
+| [BDeSELS14]'s results the library proves, stated as the paper states them: (1); `γ_p`, `φ_{2p}`, `ψ_p`, `I_{4p}`, `J_{4p}`, `K_{4p}`, Definition 1, Propositions 1–6, Remarks 1–2, (2)–(4), `Spin_I(4p)`, `Spin_Q(4p)`, `spin_Q(4p)` (§3); (5), Lemmas 1–18, Corollaries 1–3, Propositions 7–11, (9)–(12), Theorems 1–2, Remark 3, the cell dimensions for `p = 1, 2, 3`, the module identifications of Lemmas 12–15 (§4, Theorems 1–2, (9), Remark 3, Lemmas 17–18 given the highest weight theory of `𝔰𝔭_{2p}(ℂ)`, the irreducibility in Lemmas 13–15 given that of `𝔰𝔩_p(ℂ)`); (13)–(15), Definition 2, Propositions 12–14 (§5) (`CliffordAnalysis/Literature/BrackxEtAl2014QuaternionicFundamentsI.lean`; the modules `ClassicalAnalysis/Algebra/QuaternionicLinear.lean`, `ClassicalAnalysis/Algebra/SymplecticWitt.lean`, `ClassicalAnalysis/Algebra/SymplecticWeylDimension.lean`, `ClassicalAnalysis/DiracWeyl/SymplecticCells.lean`, `ClassicalAnalysis/DiracWeyl/SymplecticCellProjections.lean`, `ClassicalAnalysis/DiracWeyl/QuaternionicHermitianDirac.lean`, `CliffordAnalysis/Quaternionic/QuaternionicSpin.lean`, `CliffordAnalysis/Quaternionic/SymplecticSpinorCells.lean`, `CliffordAnalysis/Quaternionic/SymplecticSpinorModules.lean` and `CliffordAnalysis/Quaternionic/QuaternionicDiracInvariance.lean` cite the paper in their docstrings) | [BDeSELS14, pp. 2–39] | verified — read in full; one row for the source, since `CliffordAnalysis/Literature/BrackxEtAl2014QuaternionicFundamentsI.lean` is its statement key |
+| [BDeSELS14b]'s results the library proves, stated as the paper states them: (1), (3), Proposition 1, (6), (7), the `𝔰𝔩(2)` actions (§1); Proposition 2, (11) (§2); Lemmas 1–4, Definitions 1–2, Remark 2, `𝓔`, `𝓔†`, Corollary 1 (§3); Remark 3, Lemma 5, Propositions 3–4, Corollaries 2–7, Lemmas 6–9, `T`, Remark 4 (§4); Theorems 1–2, Corollary 8, Weyl's dimension, Corollaries 9–10 (§5); (18)–(21), Theorem 3 (§6) (Theorems 1–2, Corollary 8 and the irreducibility in Theorem 3 given the highest weight theory of `𝔰𝔭_{2p}(ℂ)`) (`CliffordAnalysis/Literature/BrackxEtAl2014SymplecticFischer.lean`; the modules `ClassicalAnalysis/Algebra/SymplecticWeylTwoRow.lean`, `ClassicalAnalysis/DiracWeyl/SymplecticHarmonic.lean`, `ClassicalAnalysis/DiracWeyl/SymplecticFischer.lean`, `ClassicalAnalysis/DiracWeyl/SymplecticTwist.lean`, `ClassicalAnalysis/DiracWeyl/SymplecticHighestWeight.lean`, `ClassicalAnalysis/DiracWeyl/SymplecticIrreducible.lean`, `ClassicalAnalysis/DiracWeyl/SymplecticHowe.lean` and `ClassicalAnalysis/DiracWeyl/QuaternionicTwistedVariables.lean` cite the paper in their docstrings) | [BDeSELS14b, pp. 1–20] | verified — read in full; one row for the source, since `CliffordAnalysis/Literature/BrackxEtAl2014SymplecticFischer.lean` is its statement key |
+| [BDeSELS15]'s results the library proves, stated as the paper states them: `Δ = −∂²`, `𝕀_{2n}`, `X_𝕀`, `∂_𝕀`, (1), the Witt basis, `z`, `z†`, `𝕁_{4p}`, `𝕂_{4p}`, Definition 1, (3), the Hermitean Dirac operators and their `𝕁`-images, `∂`, `∂_𝕀`, `∂_𝕁`, `∂_𝕂` through them (§2); the symplectic cells, `P`, `Q = P†` invariant, `PQ`, `QP` constant on each cell, the cells irreducible (given the highest weight theory of `𝔰𝔭_{2p}(ℂ)`), `Q^{r,s}_{a,b}`, the anticommutators, `𝓔`, `𝓔†`, Definition 2 (§3) (`CliffordAnalysis/Literature/BrackxEtAl2015OspMonogenicity.lean`; the modules `ClassicalAnalysis/DiracWeyl/QuaternionicOsp.lean` and `ClassicalAnalysis/DiracWeyl/QuaternionicTwistedVariables.lean` cite the paper in their docstrings) | [BDeSELS15, pp. 2–4] | verified — read in full; one row for the source, since `CliffordAnalysis/Literature/BrackxEtAl2015OspMonogenicity.lean` is its statement key |
+| [BDeSELS16]'s results the library proves, stated as the paper states them: (1) (§2); Propositions 1–2, Theorems 1–2, Remark 3, (3)–(6) (§3); `𝕁`, `𝕂`, (7), Definition 1, (8), the Hermitean operators and their `𝕁`-images, Propositions 3–4 (§4); `P`, `Q`, Lemmas 1–3, Proposition 5 (§5); `Q^{r,s}_{a,b}`, `𝓔`, `𝓔†`, Lemmas 4–6, the bracket table of the 17 generators of `osp(4\|2)`, Proposition 6, Definitions 2–3, Remark 5 (§6); Definition 4, Theorem 3, Lemmas 7–8, Propositions 7–8, Corollary 1, the decomposition of `P(ℝ^{4p}; 𝕊)`, the projections of pp. 19–20, the example (9)–(10), the fifteen components `S^{r,α}_{a,b}` (§7) (`CliffordAnalysis/Literature/BrackxEtAl2016OspFischer.lean`; the modules `ClassicalAnalysis/DiracWeyl/QuaternionicOspRelations.lean`, `ClassicalAnalysis/DiracWeyl/QuaternionicOspFischer.lean` and `ClassicalAnalysis/DiracWeyl/QuaternionicOspWords.lean` cite the paper in their docstrings) | [BDeSELS16, pp. 2–21] | verified — read in full; one row for the source, since `CliffordAnalysis/Literature/BrackxEtAl2016OspFischer.lean` is its statement key |
+| [BDeSELS17]'s results the library proves, stated as the paper states them: (1) (§2); (2)–(4), (6), Proposition 1 (§3); Definition 1, (7), (8), the Hermitean operators and their `𝕁`-images, Propositions 2–4 (§4); `P`, `Q`, Lemmas 1–2, Proposition 5, the components of a function, (9), Propositions 6–7 with their converses refuted, Corollary 1, Remarks 2–3, Proposition 7 and Corollary 1 as printed refuted (§5); Proposition 8, Lemmas 3–6, Remark 4, Definition 2, Theorem 1 (§6); the cases A, C, F in every dimension (§7) (`CliffordAnalysis/Literature/BrackxEtAl2017QuaternionicFundamentsII.lean`; the modules `ClassicalAnalysis/DiracWeyl/QuaternionicSplitting.lean`, `ClassicalAnalysis/DiracWeyl/QuaternionicSplittingModel.lean`, `ClassicalAnalysis/Algebra/QuaternionicStructureBasis.lean`, `CliffordAnalysis/Quaternionic/SymplecticVectorModules.lean`) | [BDeSELS17, pp. 3–16] | verified — read in full; one row for the source, since `CliffordAnalysis/Literature/BrackxEtAl2017QuaternionicFundamentsII.lean` is its statement key |
+| [BDeSLS20]'s results the library proves, stated as the paper states them: (1)–(5) (§1); the Witt basis, the Hermitean variables and kernels, (6)–(8), the circulant matrices (§2); (9)–(16), Remark 2, the spinor degrees, Proposition 1, the kernel `K` in closed form with its identities (§3); the Hermitean Cauchy transform, (17)–(18), Propositions 2–3 with (15)–(16), Lemmas 1–3, Proposition 4, (21), Proposition 5 with (22), Example 1 with (23)–(25) and `H[hⁿ] = hⁿ` (§4); `J_{4p}`, the quaternionic kernels and operators, (26)–(27), Definition 1 (§5); Lemma 4, Definition 2, Proposition 6, Corollary 1 with (28)–(31) (§6); Definition 3, Theorem 1 with (32)–(37), Remark 4, Example 2 with its printed claim refuted (§7) (`CliffordAnalysis/Literature/BrackxEtAl2020OspCauchy.lean`; the modules `CliffordAnalysis/Hermitian/HermitianCauchySplitting.lean`, `CliffordAnalysis/Hermitian/HermitianCauchyKernelK.lean`, `CliffordAnalysis/Hermitian/HermitianBoundaryDerivative.lean`, `CliffordAnalysis/Hermitian/HermitianHardyCauchy.lean`, `CliffordAnalysis/Hermitian/HermitianHilbertSplitting.lean`, `CliffordAnalysis/Quaternionic/QuaternionicFundamentalSolution.lean`, `CliffordAnalysis/Quaternionic/QuaternionicHermitianCauchy.lean`) | [BDeSLS20, pp. 2–26] | verified — read in full; one row for the source, since `CliffordAnalysis/Literature/BrackxEtAl2020OspCauchy.lean` is its statement key |
+| [BDeSELS18]'s results the library proves, stated as the paper states them: Definition 1, Lemma 1, the conformal algebra `𝔰𝔬(1, m + 1)`, Remarks 1–4, Proposition 1 (§2); Proposition 2, Definition 4, Theorems 1–2, Lemmas 2–3, corrected at `r = 0`, Lemma 3 as printed refuted (§3); Lemma 4, Proposition 3 with (6) and the weights in `Λ`, Lemma 5 and Corollary 1 (under Howe's Theorem 9 as a hypothesis), Remark 6, Remark 7 (the inclusions; the equalities under the hypothesis), the vanishing for `p = 1` (§4); Theorem 3 (components, spanning and directness, corrected), Lemma 6 with Proposition 4, (11) for `r = p` and for `a = b`, Remarks 8–10, the case `r = b = 1` and the printed (8) refuted there (§5); (7) and Theorem 4, corrected (§6) (`CliffordAnalysis/Literature/BrackxEtAl2018SymplecticFischer.lean`; the modules `ClassicalAnalysis/DiracWeyl/DiracConformalSymmetry.lean`, `ClassicalAnalysis/DiracWeyl/SymplecticSpinorFischer.lean`, `ClassicalAnalysis/DiracWeyl/SymplecticSpinorSpanning.lean`, `ClassicalAnalysis/DiracWeyl/SymplecticSpinorDecomposition.lean`, `ClassicalAnalysis/DiracWeyl/SymplecticSpinorHighestWeight.lean`, `ClassicalAnalysis/DiracWeyl/SymplecticSpinorIsotypic.lean`, `ClassicalAnalysis/DiracWeyl/SymplecticSpinorHoweHarmonics.lean`, `ClassicalAnalysis/DiracWeyl/SymplecticSpinorIrreducible.lean`, `CliffordAnalysis/Quaternionic/SymplecticSpinorModelIrreducible.lean`, `CliffordAnalysis/Quaternionic/SymplecticFischerCounterexample.lean`, `ClassicalAnalysis/DiracWeyl/QuaternionicOspLowestWeight.lean`, `ClassicalAnalysis/Algebra/LowestWeightSpan.lean` and `ClassicalAnalysis/DiracWeyl/QuaternionicOspWords.lean` cite the paper in their docstrings) | [BDeSELS18, pp. 2–17] | verified — read in full; one row for the source, since `CliffordAnalysis/Literature/BrackxEtAl2018SymplecticFischer.lean` is its statement key |
+| [BDeSLS13]'s results the library proves, stated as the paper states them: Definition 1, Theorem 1 and Remark 1 through [BDS02]'s potential, Lemma 1 (the conjugate Pompeiu transform), Theorem 2 (the monogenic primitive), Lemma 2 (the conjugate Teodorescu transform), Lemmas 1 and 2 as printed refuted (pp. 2–3); Lemma 3 (the Pompeiu transform, p. 7); §3's splitting, Definition 2 with (3.1)–(3.4), (a)–(c), (3.5)–(3.7), the Problem, the display after (3.9), Theorems 3 and 4 from the solutions of their systems, Theorem 4 as printed refuted (pp. 5–9); Property 1, the Kähler identities, `∂ + ∂̄ = d`, `∂* + ∂̄* = d*` and the dictionary `(∂_z F)~ = −½∂F̃`, `(∂_z† F)~ = ∂*F̃`, the printed factor `−2` refuted (pp. 10–14); Theorems 4', 5 (pp. 10–11), 5', 6, 6', 7, 7' and the existence parts of Corollaries 1–3 on `ℂⁿ` and open polydiscs, the `(p, q)`-forms as coefficient families and the spinor-valued functions in the Fock realization (pp. 10–15); the existence parts of Theorems 3, 9 and 9' on polydiscs, `𝕊^{(r)}`-valued data with `r ≥ 1` (resp. `r < n`), the three printed existence statements refuted (pp. 8, 18, 19); Corollaries 1–3 from the chains of primitives (pp. 14–16); Theorems 8 and 8' with their uniqueness (pp. 16–17); (6.1)–(6.2), Proposition 1, Theorems 9 and 9', Theorem 9' as printed refuted (pp. 17–19) (`CliffordAnalysis/Literature/BrackxEtAl2013PrimitivesConjugateHarmonic.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/DiracWeyl/ConjugatePairExistence.lean`, `ClassicalAnalysis/SeveralComplex/ParametricDolbeault.lean`, `ClassicalAnalysis/SeveralComplex/ParametricPoisson.lean`, `ClassicalAnalysis/SeveralComplex/BigradedForms.lean`, `ClassicalAnalysis/DiracWeyl/FockFamilies.lean`, `Hermitian/DbarPoincare.lean`, `ClassicalAnalysis/DiracWeyl/HermitianConjugatePair.lean`, `ClassicalAnalysis/DiracWeyl/HermitianPolynomialPrimitive.lean`, `ClassicalAnalysis/DiracWeyl/HermitianComplexForms.lean`, `ClassicalAnalysis/PotentialTheory/TeodorescuSmooth.lean`, `FunctionTheory/ConjugatePrimitive.lean`, `Hermitian/ConjugatePair.lean`) cite the paper in their docstrings | [BDeSLS13, pp. 1–19] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2013PrimitivesConjugateHarmonic.lean` is its statement key |
 | [BDeSS09]'s results the library proves, stated as the paper states them: the transforms and spectra of the introduction (§1), the Clifford toolkit, `Spin(m)`, the basis (2), Theorem 1 and Corollary 1 (§2), the axial and Bessel-exponential functions with (3)–(7), the Bessel recurrences and Definition 1 (§3), Properties 1–5 and Remark 1 (§4.1), Propositions 1–2 and the displays of their proofs (§4.2), the spectrum with (9)–(13), the vanishing integrals of (9), [GR, 7.333.1], [MOS, p. 244] and the four eigenvalues (§5) (`CliffordAnalysis/Literature/BrackxEtAl2009FourierBesselTransform.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Transform/{FourierBesselKernelCalculus,FourierBesselOperational,FourierBesselLaguerreSpectrum}.lean`, `ClassicalAnalysis/SpecialFunctions/{BesselFunction,BesselGegenbauerIntegral,HankelLaguerre}.lean`, and [BDeSS10]'s, [BDeSS10b]'s and [BDeSS08]'s) cite the paper in their docstrings | [BDeSS09, pp. 1–16] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2009FourierBesselTransform.lean` is its statement-by-statement key |
 | [BS00]'s results the library proves, stated as the paper states them: the one-dimensional CWT (§1), Clifford analysis and the CK extension (§2.1), radial wavelets and their Fourier transforms (§2.2), the radial Hermite polynomials (§2.3), the Clifford–Hermite wavelets (§2.4), the Clifford–Hermite CWT with the Parseval formula, the isometry into `L²(ℝ₊ × ℝᵐ, C_n^{−1}a^{−(m+1)})`, the reconstruction and the reproducing kernel (§2.5), vector signals (§2.6), the heat equation and the windowed Fourier transform (§3.1), the wavelet equation (§3.2) and the combined CWT (§3.3), with two printed forms refuted (`CliffordAnalysis/Literature/BrackxSommen2000CliffordHermiteWavelets.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Transform/{CliffordWaveletTransform,CliffordWaveletL2,CliffordHermiteWaveletTransform,CliffordHermiteWaveletProperties,CliffordHermiteWaveletEquation,CliffordHermiteHeat,CliffordHermiteWaveletSignals,CliffordHermiteCombinedCWT,CliffordWaveletSpin}.lean`, `ClassicalAnalysis/Fourier/{HeatKernel,SimilitudeGroup,RadialTypeFourier,PolynomialMoments}.lean`) cite the paper in their docstrings | [BS00, pp. 1–16] | verified — read in full; one row for the source, since `Literature/BrackxSommen2000CliffordHermiteWavelets.lean` is its statement-by-statement key |
 | [BS01]'s results the library proves, stated as the paper states them: the one-dimensional CWT with its frequency and convolution forms, the Parseval formula, the reconstruction, the closed image and the reproducing property with the corrected constant (§1), the (generalized) Clifford–Hermite wavelets (§2), Clifford analysis, the covering `Spin(m) → SO(m)`, the fundamental formulae and the splitting of spherical harmonics (§3), the wavelets with rotations, Properties 1–5, the Fourier forms, the Parseval formula over `Spin(m)` with its Haar measure, the isometry, the THEOREM, zero momentum, non-surjectivity and the reconstruction (§4), the two-sided Hermite wavelets (§5), the generalized Marr wavelets (§6) and the wavelet differential equation (§7), with the printed forms refuted (`CliffordAnalysis/Literature/BrackxSommen2001ContinuousWaveletTransform.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Axial/SpecialOrthogonalHaar.lean`, `Smooth/HarmonicGradient.lean`, `Transform/{CliffordWaveletRotation,CliffordWaveletRotationParseval,CliffordWaveletNormalization,TwoSidedHermiteWavelet,TwoSidedHermiteHeat}.lean`) cite the paper in their docstrings | [BS01, pp. 1–16] | verified — read in full; one row for the source, since `Literature/BrackxSommen2001ContinuousWaveletTransform.lean` is its statement-by-statement key |
@@ -3172,8 +4356,9 @@ the individual source locations.
 | [BDeKS07]'s results the library proves, stated as the paper states them: the Clifford toolbox, `L₂(ℝᵐ, h)` and (1) (§2), the classical fractional Fourier transform, the `φₙ`, (2)–(5), `𝓕⁰`, `𝓕¹`, `𝓕^{±π}`, `exp(−iα𝓗)`, Mehler's formula, the chirp form and the tensorial transform (§3), the generalized Clifford–Hermite polynomials, (6), the Rodrigues formula, the orthogonality, `γ_{ℓ,k}`, Proposition 1 and the recurrences (§4.1), Propositions 2 and 3 (§4.2), `𝓕^a_C` and Proposition 4 with its proof (§4.3), (7)–(9) and Theorem 1, the Mehler formula for the generalized Clifford–Hermite polynomials (§5) (`CliffordAnalysis/Literature/BrackxEtAl2007MehlerFormula.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Gaussian/{ComplexMehlerKernel,ComplexMehlerTransform,FractionalFourier}.lean`, `Polynomial/CliffordHermitePositionDirac.lean`, `Spherical/CliffordFractionalFourier.lean`, `Transform/CliffordMehlerFormula.lean`) cite the paper in their docstrings | [BDeKS07, pp. 1–8] | verified — read in full, in the galley proof and the authors' LaTeX source; one row for the source, since `Literature/BrackxEtAl2007MehlerFormula.lean` is its statement-by-statement key |
 | [BDeSS06f]'s results the library proves, stated as the paper states them: the introduction's claims and (1.1)–(1.2) (§1), tensors (§2.1), Grassmann to Clifford and Propositions 2.9–2.17 (§2.2), the eigenframe (§2.3), the Fischer inner product, Propositions 2.19–2.20, Lemma 2.21, Theorems 2.24–2.25 (§2.4), the Euler and angular Dirac operators, Propositions 2.27–2.43 (§2.5), Proposition 2.45, Theorem 2.46 and `Δ*_g` (§2.6), the `g`-Fourier transform, Propositions 2.47–2.48, Theorem 2.49, Remark 2.50 (§2.7), Clifford forms, Stokes, Proposition 3.2–Corollary 3.8 (§3.1), Theorem 3.9, Corollary 3.10, Theorem 3.12 (§3.2), the radial `g`-Clifford–Hermite polynomials, Proposition 4.1, Theorem 4.2, Lemma 4.3, the CWT and (4.3)–(4.5) (§4) (`CliffordAnalysis/Literature/BrackxEtAl2006MetricDependentClifford.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/Algebra/TensorTransformation.lean`, `ClassicalAnalysis/Algebra/GrassmannClifford.lean`, `Euclidean/MetricEigenframe.lean`, `Euclidean/MetricCliffordToolbox.lean`, `Polynomial/MetricComplexClifford.lean`, `Polynomial/MetricPolynomial.lean`, `Polynomial/MetricFischer.lean`, `Polynomial/MetricFischerBasis.lean`, `FunctionTheory/MetricAngularDirac.lean`, `FunctionTheory/MetricCliffordForms.lean`, `FunctionTheory/MetricSigmaIntegral.lean`, `FunctionTheory/MetricSphericalOrthogonality.lean`, `FunctionTheory/MetricDomainStokes.lean`, `ClassicalAnalysis/Forms/SimplexStokes.lean`, `ClassicalAnalysis/Forms/SingularChain.lean`, `FunctionTheory/MetricFormBridge.lean`, `FunctionTheory/MetricChainStokes.lean`, `Transform/MetricCliffordFourier.lean`, `Transform/MetricCliffordHermite.lean`, `Transform/MetricCliffordHermiteWavelet.lean`) cite the paper in their docstrings | [BDeSS06f, pp. 1–58] | verified — read in full, in the authors' LaTeX source and 59-page preprint; one row for the source, since `Literature/BrackxEtAl2006MetricDependentClifford.lean` is its statement-by-statement key |
 | [BDeSS04c]'s results the library proves, stated as the paper states them: the one-dimensional CWT (§2), the Clifford toolbox, `Spin(m)`, the CK extension (1) and the Clifford–Heaviside functions (§3), the general construction of the polynomials from the CK extension of a real-analytic weight with its Rodrigues formula, recurrence and orthogonality relation (§4.1), the associated CWT with (2)–(4), the Parseval formula, the isometry and the `Spin(m)`-invariant case (§4.2), and the Clifford–Hermite, Clifford–Gegenbauer and Clifford–Laguerre polynomials, wavelets and CWTs, each generated by its weight (§5), with the printed Parseval formula on the line refuted (`CliffordAnalysis/Literature/BrackxEtAl2004NewMultivariablePolynomials.lean`; the general construction in `CliffordAnalysis/Transform/CKGeneratedPolynomial.lean` and `CliffordAnalysis/Transform/CKGeneratedWavelet.lean`) | [BDeSS04c, pp. 2–16] | verified — read in full, in the authors' preprint and LaTeX source; one row for the source, since `Literature/BrackxEtAl2004NewMultivariablePolynomials.lean` is its statement-by-statement key |
+| [BDeSS04d]'s results the library proves, stated as the paper states them: the relations of `P^±` (§2); the Proposition (i)–(iv), `∫_{S^{m−1}} ω dS = 0`, Types 1 and 2 on the open unit ball with the odd-`m` remark and `P⁻` (§3); Vanlessen's weight, the existence by Gram–Schmidt, (hyp1), (hyp2), the moments `N(n)`, `p₀`–`p₂`, `J₀`–`J₂` and the orthogonality of the generalized Clifford–Jacobi polynomials (§4); Atia's orthogonality, the coefficients at `μ = 1 − m`, the recurrence, the list `J̃₀`–`J̃₅`, orthogonality and coincidence of `J̃_n` (§5); Belmehdi's orthogonality, the Jacobi forms, (exprJac), (uitdr1), (uitdr2), `κ̃`, the recurrence, the list `G₀`–`G₅`, orthogonality, Jacobi forms and explicit forms of `G_n`, their coincidence with `J_n^{(α,α)}`, (GegCnops) and the relation with Cnops' polynomials (§6); the shifted Clifford–Jacobi polynomials with their norm, explicit forms, recurrence and `Q₀`–`Q₂` (§7) (`CliffordAnalysis/Literature/BrackxEtAl2004CliffordOrthogonalPolynomialsBall.lean`: each declaration's docstring gives its section, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/SpecialFunctions/GeneralizedGegenbauer.lean`, `ClassicalAnalysis/SpecialFunctions/GeneralizedJacobiWeight.lean`, `ClassicalAnalysis/SpecialFunctions/JacobiMomentHypergeometric.lean`, `FunctionTheory/CliffordHeaviside.lean`, `FunctionTheory/CliffordBallOrthogonalPolynomials.lean`) cite the same results in their docstrings | [BDeSS04d, §§2–7] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2004CliffordOrthogonalPolynomialsBall.lean` is its statement-by-statement key |
 | [BHS13]'s definitions and facts the library has, stated as the survey states them: the quaternion Fourier transforms (1.1)–(1.4), the noncommuting exponentials, the agreement of Ernst's and Ell's forms on complex signals, Ell's form as Bülow's, roots of `−1`, Hitzer's split (1.5) (§1), the pseudoscalars of `Cℓ_{n,0}` as square roots of `−1`, central for `n ≡ 3` and not for `n ≡ 2 (mod 4)`, (2.1), (2.2), (2.4), (2.7), (2.8) (§2.1), the kernel (2.12) with its reductions for `m = 1, 2` (2.10), `∂² = −Δ`, (2.13)–(2.15), the harmonic average, (2.16), (2.18), the integral kernel in even dimension, the fractional Clifford–Fourier transform (2.19) with its group law and special values (§2.2), the double cover `Spin(m) → SO(m)` (§3.1) (`CliffordAnalysis/Literature/BrackxEtAl2013HistoryFourierWavelets.lean`; the new pieces in `ClassicalAnalysis/Fourier/QuaternionFourierForms.lean`, `CliffordAnalysis/Euclidean/SignatureSplit.lean`, `CliffordAnalysis/Transform/CliffordProductKernel.lean` and `CliffordAnalysis/Transform/FractionalCliffordFourier.lean`) | [BHS13, pp. 2–10] | verified — read in full, in the authors' preprint; one row for the source, since `Literature/BrackxEtAl2013HistoryFourierWavelets.lean` is its statement-by-statement key; a survey, the history and the results of the papers it cites not stated |
-| [BDeSS09b]'s statements, stated as the survey states them: the introduction (Ch. 1), the toolkit with (2.1)–(2.5) and Theorem 2.1 (§§2.1–2.2), (2.6)–(2.8), Propositions 2.1–2.4, Theorems 2.2–2.4, Corollary 2.1 (§2.3), (2.9)–(2.15), Propositions 2.5–2.7 with the induction steps of the proof of Proposition 2.5 (ii)–(iii) (§2.4), the analytic signals (§2.5), (3.1)–(3.11), Proposition 3.1, Theorem 3.1 (Ch. 3), (4.1)–(4.21), Definitions 4.1–4.2, Propositions 4.1–4.11, Lemmas 4.1–4.8, Theorems 4.1–4.5, Corollaries 4.1–4.2, the box function (Ch. 4), (5.1)–(5.14), Definition 5.1, Proposition 5.1 (Ch. 5), Definition 6.1, Lemmas 6.1–6.2, Propositions 6.1–6.5, Theorem 6.1, Conclusions 6.1–6.3, (6.1)–(6.14) (Ch. 6); with six printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2009FourierTransformCliffordAnalysis.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the survey); the new pieces in 26 modules (see audit §1898) | [BDeSS09b, pp. 3–95] | verified — read in full, in the authors' preprint; one row for the source, since `Literature/BrackxEtAl2009FourierTransformCliffordAnalysis.lean` is its statement-by-statement key |
+| [BDeSS09b]'s statements, stated as the survey states them: the introduction (Ch. 1), the toolkit with (2.1)–(2.5) and Theorem 2.1 (§§2.1–2.2), (2.6)–(2.8), Propositions 2.1–2.4, Theorems 2.2–2.4, Corollary 2.1 (§2.3), (2.9)–(2.15), Propositions 2.5–2.7 with the induction steps of the proof of Proposition 2.5 (ii)–(iii) (§2.4), the analytic signals (§2.5), (3.1)–(3.11), Proposition 3.1, Theorem 3.1 (Ch. 3), (4.1)–(4.21), Definitions 4.1–4.2, Propositions 4.1–4.11, Lemmas 4.1–4.8, Theorems 4.1–4.5, Corollaries 4.1–4.2, the box function (Ch. 4), (5.1)–(5.14), Definition 5.1, Proposition 5.1 (Ch. 5), Definition 6.1, Lemmas 6.1–6.2, Propositions 6.1–6.5, Theorem 6.1, Conclusions 6.1–6.3, (6.1)–(6.14) (Ch. 6); with six printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2009FourierTransformCliffordAnalysis.lean`: each declaration's docstring gives the result and its printed page, the module docstring where the formal statement departs from the survey); the new pieces in 26 modules | [BDeSS09b, pp. 3–95] | verified — read in full, in the authors' preprint; one row for the source, since `Literature/BrackxEtAl2009FourierTransformCliffordAnalysis.lean` is its statement-by-statement key |
 | [BDeSS03b]'s results the library proves, stated as the paper states them: the one-dimensional CWT (§I), Clifford analysis and the CK extension (§II), the associated CWT with rotations, (1), (2), the admissibility (3)–(4), the Parseval formula and the isometry (§III.B), with the printed constant of §I refuted (`CliffordAnalysis/Literature/BrackxEtAl2003ContinuousWaveletTransform.lean`) | [BDeSS03b, pp. 1–3] | verified — read in full; one row for the source |
 | [BDeSS10b]'s results the library proves, stated as the paper states them: the Clifford toolkit, the basis (1), Theorem 1 and Corollary 1 (§2), the Clifford–Fourier transform (§3), Definition 1, Propositions 1–2, Theorem 2, the spectrum with (2)–(4), [GR, 7.311.3], Watson's theorem and the closed forms (§4), distributions on the sphere (§5) (`CliffordAnalysis/Literature/BrackxEtAl2010CylindricalFourier.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Transform/{CylindricalFourierKernel,CylindricalFourier,CylindricalFourierSpectrum,CylindricalFourierSphere}.lean`, `Spherical/FunkHeckeSpace.lean`, `ClassicalAnalysis/{WatsonSummation,KummerFunction,PochhammerVandermonde,CylindricalRiemannLebesgue,CylindricalSpectrumSeries,SphericalCoordinatesThree}.lean`, `ClassicalAnalysis/Gegenbauer/WeightedIntegral.lean`) cite the paper in their docstrings | [BDeSS10b, pp. 1–12] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2010CylindricalFourier.lean` is its statement-by-statement key |
 | [BDeSS08]'s results the library proves, stated as the paper states them: the toolkit, the basis (1) and (2), Theorem 1 and Corollary 1, Definition 1, the spectrum with (3)–(5), [MOS], Remark 1 with [GR], B) and the odd-degree basis elements (`CliffordAnalysis/Literature/BrackxEtAl2008CylindricalFourierSpectrum.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Transform/CylindricalFourierHermite.lean`, `ClassicalAnalysis/SpecialFunctions/HypergeometricIntegrals.lean`) cite the paper in their docstrings | [BDeSS08, pp. 1–4] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2008CylindricalFourierSpectrum.lean` is its statement-by-statement key |
@@ -3187,7 +4372,7 @@ the individual source locations.
 | [BDeBDeS13]'s results the library proves, stated as the paper states them: (2.1)–(2.2) and Proposition 2.1 (§2), (3.1), Lemmas 3.1–3.5, Remark 3.1 and the boundary values of the chain (§3), (4.1)–(4.2), Proposition 4.1, Corollary 4.1 and Proposition 4.2 (§4), (5.1), Propositions 5.1–5.3 and Corollary 5.1 (§5), (6.1)–(6.3), Proposition 6.1 and Corollary 6.1 (§6), (7.1), Propositions 7.1–7.2 and Corollary 7.1 (§7) and the relations of §8, with seven printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2013BoundaryValuesConvolution.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`Hardy/HarmonicPotentialOperators.lean`, `ClassicalAnalysis/PotentialTheory/DiracPowerFundamental.lean`) cite the paper in their docstrings, Propositions 4.2 and 5.3 being read off `ClassicalAnalysis/PotentialTheory/LogFundamental.lean` and `ClassicalAnalysis/PotentialTheory/HilbertDiracLogFundamental.lean`, which cite [BDKDE04] and [BDeBDeS15] for them | [BDeBDeS13, §§2–8, pp. 2–20] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2013BoundaryValuesConvolution.lean` is its statement-by-statement key; the convolutions genuine where the symbols are locally integrable, the operators at the exceptional parameters through Propositions 4.2 and 5.3 |
 | [BDeBDeS11]'s results the library proves, stated as the paper states them: §2's `∂² = −Δ`, `DD̄ = D̄D = Δ`, `∂F = e₀DF`; Green's function `K` and `Δ_{m+1}K = δ`, the conjugate `L` in both closed forms and at `x̲ = 0`, `F_m`, `F̃_m` as `₂F₁`, the limits `k`, `l` and their Hilbert pair (§3); `C`, `P`, `Q`, `δ`, `H`, the downstream potentials `C_{−k−1} = D̄ᵏC = (2∂_{x₀})ᵏC = (−2ē₀∂)ᵏC`, `a_{−2}`, `b_{−2}`, the Hilbert–Dirac operator and (i)–(iv) with their Hilbert pairs (§4); `C₀`, `∂k = −½H`, `∂l = −½δ`, `A₁ = K ∗ k = L ∗ l`, `B₁ = K ∗ l = L ∗ k` with (i)–(iv), `C₁`, `a₁`, `b₁` and the closed forms of `A₁`, `B₁` (§5), with seven printed forms refuted (`CliffordAnalysis/Literature/BrackxEtAl2011HalfspacePotentials.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper); the theorems they are read off (`ClassicalAnalysis/HalfSpace/PotentialGreen.lean`, `Hardy/HarmonicPotentialGreen.lean`) cite the paper in their docstrings | [BDeBDeS11, §§2–5, pp. 1–4] | verified — read in full; one row for the source, since `Literature/BrackxEtAl2011HalfspacePotentials.lean` is its statement-by-statement key; the potentials are the chain's members with scaled coefficients; §3's recall of [BDS02] not restated |
 | [Bra24a]'s results the library proves, stated as the paper states them: Definitions 1–16, Propositions 1–8, Lemmas 1–6 (of Lemma 1 the true half, `S + δc ∈ [x⁻¹T]`), Remarks 1, 2, 4, 6, 8, 10–12, Example 1, §6 (i)–(v) and the displays (1)–(116): `T_λ`, `U_λ`, `ˢT_λ`, `ˢU_λ` for every `λ ∈ ℂ` and the actions of `x`, `r`, `r²`, `∂`, `D`, `Δ`, `Z`, `E`, `Γ`, `∂_ω`, `ω∂_r`, `r⁻¹∂_ω`, `∂_r`, `ωⱼ`, `∂_r²`, `r⁻¹∂_r`, `r⁻²Δ*`, `r⁻²Z*`, `∂ⱼ`, `dⱼ` and the quotients by `x`, `r`, `r²` on them, a class-valued action as membership; `Fp x^k`, `(ix)^λ`, `T*_λ`, `U*_λ`, the dipole fields, meromorphy and residues | [Bra24a, §§1–12, Appendices 1–3, pp. 1–121] | verified — read in full; one row for the source, since `Literature/Brackx2024CliffordDistributionsRevisited.lean` is its statement-by-statement key; Remarks 3, 5, 7, 9 (definitions and comments) not stated; Remark 6 read on the classes, §6 (i)–(v) on the classes that Lemma 1 and Proposition 2 parametrize; eight printed forms refuted |
-| [Bra25]'s numbered results, stated as the paper states them: every numbered statement — Definitions 1–17, Lemmas 1–11, Propositions 1–8, Remarks 1, 2, 4, 6, 8, 10–12, Example 1, §6 (i)–(v), the displays (1)–(116) — and §2's product rules, the properties (i)–(vi) of `T*_λ`, `U*_λ` and the spherical means of Appendix 3, eight printed forms refuted, the eight of [Bra24a] (`CliffordAnalysis/Literature/Brackx2025CliffordDistributionsRevisited.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper and how [Bra25] renumbers [Bra24a]); the theorems they are read off ([Bra24a]'s `Distribution/` modules, `Distribution/CliffordPowers.lean`, `Distribution/DeltaRadialCalculus.lean`, `Distribution/NormalizedFamilies.lean`, and [BDS04]'s and [Bra24c]'s modules for Appendix 3) cite their sources in their docstrings | [Bra25, pp. 1–107] | verified — read in full; one row for the source, since `Literature/Brackx2025CliffordDistributionsRevisited.lean` is its statement-by-statement key; Remarks 3, 5, 7, 9 (definitions and comments) not stated; none left open |
+| [Bra25]'s numbered results, stated as the paper states them: every numbered statement of the published version — Definitions 1–15 and A1–A2, Lemmas 1–2 and A1–A9, Propositions 1–3 and A1–A5, Remarks 1, 2, 4, 6, 8, 10, 11 and A1, Example 1, §6 (i)–(v), the displays (1)–(117) and (A1) — and §2's product rules, the properties (i)–(vi) of `T*_λ`, `U*_λ` and the spherical means of Appendix C, eight printed forms refuted, the eight of [Bra24a] (`CliffordAnalysis/Literature/Brackx2025CliffordDistributionsRevisited.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper, how [Bra25] renumbers [Bra24a] and how the declaration names, given on the author's version of 2025-06-14, map to the published numbering); the theorems they are read off ([Bra24a]'s `Distribution/` modules, `Distribution/CliffordPowers.lean`, `Distribution/DeltaRadialCalculus.lean`, `Distribution/NormalizedFamilies.lean`, and [BDS04]'s and [Bra24c]'s modules for Appendix C) cite their sources in their docstrings | [Bra25, pp. 1–88] | verified — read in full; one row for the source, since `Literature/Brackx2025CliffordDistributionsRevisited.lean` is its statement-by-statement key; Remarks 3, 5, 7, 9 (definitions and comments) and Appendix E (the basics of Clifford analysis, Definition A3) not stated; none left open |
 | [Bra10]'s Euclidean results the library proves, stated as the paper states them: the basics of p. 1 (`e_αe_β + e_βe_α = −2δ_{αβ}`, the basis `e_A` of `ℝ_m` and `ℂ_m`, the Dirac operator, monogenicity), Fischer's theorem for real `q` (p. 2), (1) with the `O(m)`-irreducibility of its terms, (2) with the `Pin(m)`-irreducibility of its terms, `H_k = M_k + X M_{k−1}` for real, complex and spinor values and `∂² = −Δ` (p. 2), Proposition 1 (scalar and for systems, with the uniqueness of the germ) and Proposition 2 (holomorphic and harmonic) (p. 3), Theorem 1 (the extension, its uniqueness on a normal neighbourhood and the series near the origin) (p. 4), with three printed forms refuted in two errata rows (`CliffordAnalysis/Literature/Brackx2010TwoPowerfulTheorems.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the paper and which Hermitean statements are not stated); the theorems they are read off (`ClassicalAnalysis/PDE/CauchyKowalevski.lean`, `ClassicalAnalysis/Calculus/PlaneCauchyKowalevski.lean`, `ClassicalAnalysis/PotentialTheory/PlaneHarmonicCauchyKowalevski.lean`, `ClassicalAnalysis/PotentialTheory/HermitianFischer.lean`, `ClassicalAnalysis/PotentialTheory/HarmonicDirectSum.lean`, `Spherical/HarmonicPolynomialComplexIrreducibility.lean`, `Polynomial/SpinorFischer.lean`, `Spherical/SpinorMonogenicIrreducibility.lean`, `Spherical/SpinorMonogenicLowDimension.lean`, `Polynomial/FischerMonogenic.lean`, `Polynomial/Dirac.lean`, `Euclidean/Basis.lean`, `Smooth/Local.lean`, `FunctionTheory/DiracHyperplaneCK.lean`) | [Bra10, pp. 1–4 of the PDF, pp. 3–6 of the proceedings] | verified — read in full; one row, since `Literature/Brackx2010TwoPowerfulTheorems.lean` is its key |
 | [Bra20]'s Euclidean results the library proves, stated as the manuscript states them: Fischer's theorem for real `q`, the decomposition of `P(ℝ^m; ℂ)` with the `O(m)`-irreducibility of its terms, (1) and (2) in the plane with the irreducibility of their terms, `𝔣𝔣†` a primitive idempotent, the example `X₁² 𝔣𝔣† = M₂ + X M₁ + X² M₀` with `M₂`, `M₁`, `M₀` spinor-valued spherical monogenics (p. 2), `H_k = M_k + X M_{k−1}` and `∂² = −Δ` (p. 3), Propositions 1–2 and Theorem 1 (p. 4), with four printed forms refuted in three errata rows, two kept from [Bra10] (`CliffordAnalysis/Literature/Brackx2020TwoPowerfulTheoremsPlane.lean`: each declaration's docstring gives the result and its page, the module docstring where the formal statement departs from the manuscript and which Hermitean statements are not stated); the theorems they are read off, [Bra10]'s and `Polynomial/PlaneWittFischer.lean` | [Bra20, pp. 2–5 of the PDF] | verified — read in full; one row, since `Literature/Brackx2020TwoPowerfulTheoremsPlane.lean` is its key |
 

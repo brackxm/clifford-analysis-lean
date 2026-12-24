@@ -41,6 +41,9 @@ metric Poisson kernel `P_g` and of the conjugate Poisson kernel `Q_g`. With `G`,
   the term `−x⁰wₖ(…)` is a Poisson kernel carrying mass to the origin. For `u ≠ 0` (the direction
   `e₀` not `G̃`-orthogonal to `ℝᵐ`) the limit is not the principal value alone.
 
+`tendsto_integral_dilate_mul` is the approximate identity `(x⁰)^{−m}h(x̲/x⁰) → δ` for `∫ h = 1`,
+(3.2) of [BDKD07b]'s conference version.
+
 Clifford-free. See the reference key in `references.md`.
 -/
 
@@ -213,6 +216,26 @@ theorem exists_abs_le_of_hasCompactSupport {φ : (Fin m → ℝ) → ℝ} (hφ :
     (hc : HasCompactSupport φ) : ∃ M, ∀ x, |φ x| ≤ M := by
   obtain ⟨M, hM⟩ := hφ.norm.bddAbove_range_of_hasCompactSupport hc.norm
   exact ⟨M, fun x => hM ⟨x, rfl⟩⟩
+
+/-- **The approximate identity** [BDKD07b, conference version, (3.2)]: for `h` integrable with
+`∫ h = 1` and `φ` continuous with compact support, `∫ t^{−m} h(y/t) φ(y) dy → φ(0)` as `t → 0+`. -/
+theorem tendsto_integral_dilate_mul {h : (Fin m → ℝ) → ℝ} (hh : Integrable h) (h1 : ∫ v, h v = 1)
+    {φ : (Fin m → ℝ) → ℝ} (hφ : Continuous φ) (hc : HasCompactSupport φ) :
+    Tendsto (fun t : ℝ => ∫ y, (t ^ m)⁻¹ * h (t⁻¹ • y) * φ y) (𝓝[>] 0) (𝓝 (φ 0)) := by
+  obtain ⟨M, hM⟩ := exists_abs_le_of_hasCompactSupport hφ hc
+  have hl := tendsto_integral_mul_comp_smul_sub hh hφ hM 0 (nhdsWithin_le_nhds (s := Ioi 0))
+  rw [h1, one_mul] at hl
+  simp only [sub_zero] at hl
+  refine hl.congr' (eventually_nhdsWithin_of_forall fun t (ht : 0 < t) => ?_)
+  have e := MeasureTheory.Measure.integral_comp_smul (volume : Measure (Fin m → ℝ))
+    (fun y => (t ^ m)⁻¹ * h (t⁻¹ • y) * φ y) t
+  rw [Module.finrank_fin_fun] at e
+  simp only [smul_smul, inv_mul_cancel₀ ht.ne', one_smul, abs_inv, abs_pow, abs_of_pos ht] at e
+  have e2 : ∫ v, (t ^ m)⁻¹ * h v * φ (t • v) = (t ^ m)⁻¹ * ∫ v, h v * φ (t • v) := by
+    rw [← integral_const_mul]
+    exact integral_congr_ae (Eventually.of_forall fun v => by simp only; ring)
+  rw [e2, smul_eq_mul] at e
+  exact mul_left_cancel₀ (by positivity) e
 
 /-- **The homogeneity of the metric Poisson kernel**:
 `∫ p(t, y) φ(y) dy = ∫ |(1, v)|_g^{−(m+1)} φ(tv) dv` for `t > 0`. -/

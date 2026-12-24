@@ -245,11 +245,11 @@ section Coefficients
 
 variable {U : Set (ℝ × ℝ)} {f g : ℝ × ℝ → ℝ} {q : ℝ × ℝ}
 
-/-- **A coefficient smooth on an open set agrees near each of its points with a globally smooth
-one**: the bump-function cut-off of `exists_contDiff_cliffordCoordinates_eventuallyEq`, on the
-coefficient plane. -/
-theorem exists_contDiff_eventuallyEq_of_contDiffOn (hg : ContDiffOn ℝ ∞ g U) (hU : IsOpen U)
-    (hq : q ∈ U) : ∃ g' : ℝ × ℝ → ℝ, ContDiff ℝ ∞ g' ∧ g =ᶠ[𝓝 q] g' := by
+/-- **A coefficient `C^k` on an open set agrees near each of its points with a global `C^k`
+one**, every order `k`: the bump-function cut-off of
+`exists_contDiff_cliffordCoordinates_eventuallyEq`, on the coefficient plane. -/
+theorem exists_contDiff_eventuallyEq_of_contDiffOn {k : ℕ∞} (hg : ContDiffOn ℝ k g U)
+    (hU : IsOpen U) (hq : q ∈ U) : ∃ g' : ℝ × ℝ → ℝ, ContDiff ℝ k g' ∧ g =ᶠ[𝓝 q] g' := by
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.1 hU q hq
   set φ : ContDiffBump q :=
     { rIn := r / 4
@@ -257,7 +257,7 @@ theorem exists_contDiff_eventuallyEq_of_contDiffOn (hg : ContDiffOn ℝ ∞ g U)
       rIn_pos := by linarith
       rIn_lt_rOut := by linarith } with hφ
   set G : ℝ × ℝ → ℝ := Set.indicator U (fun y => φ y * g y) with hG
-  have hGsmooth : ContDiff ℝ ∞ G := by
+  have hGsmooth : ContDiff ℝ k G := by
     rw [contDiff_iff_contDiffAt]
     intro y
     by_cases hy : y ∈ U
@@ -588,14 +588,15 @@ section Formulas
 variable {U : Set (ℝ × ℝ)} {a b : ℝ × ℝ → ℝ} {lam : ℝ}
   {Q : EuclideanPoint n → EuclideanCliffordAlgebra n}
 
-/-- `(a + x b) Q` is smooth on `axialDomain n U` when `a`, `b` are smooth on `U`. -/
-theorem contDiffOn_ckCoordinates_smoothAxialMul (ha : ContDiffOn ℝ ∞ a U)
-    (hb : ContDiffOn ℝ ∞ b U) (hQ : CliffordSmooth Q) :
-    ContDiffOn ℝ ∞ (ckCoordinates (smoothAxialMul n a b Q)) (axialDomain n U) := by
+/-- `(a + x b) Q` is `C^k` on `axialDomain n U` when `a`, `b` are `C^k` on `U`. -/
+theorem contDiffOn_ckCoordinates_smoothAxialMul {k : ℕ∞} (ha : ContDiffOn ℝ k a U)
+    (hb : ContDiffOn ℝ k b U) (hQ : CliffordSmooth Q) :
+    ContDiffOn ℝ k (ckCoordinates (smoothAxialMul n a b Q)) (axialDomain n U) := by
   have hmaps : Set.MapsTo (fun p : ℝ × EuclideanPoint n => (p.1, euclideanNormSq p.2))
       (axialDomain n U) U := fun _ hp => hp
-  have hπ := (contDiff_axialPoint (n := n)).contDiffOn (s := axialDomain n U)
-  have hu : ContDiffOn ℝ ∞ (fun p : ℝ × EuclideanPoint n =>
+  have hπ := ((contDiff_axialPoint (n := n)).contDiffOn (s := axialDomain n U)).of_le
+    (WithTop.coe_le_coe.2 (le_top : k ≤ ⊤))
+  have hu : ContDiffOn ℝ k (fun p : ℝ × EuclideanPoint n =>
       euclideanCliffordCoordinateEquiv n (smoothAxial n a b p)) (axialDomain n U) := by
     have hfun : (fun p : ℝ × EuclideanPoint n =>
         euclideanCliffordCoordinateEquiv n (smoothAxial n a b p)) = fun p =>
@@ -604,11 +605,15 @@ theorem contDiffOn_ckCoordinates_smoothAxialMul (ha : ContDiffOn ℝ ∞ a U)
             cliffordCoordinates (fun y => CliffordAlgebra.ι (euclideanQuadraticForm n) y) p.2 := by
       funext p
       simp [smoothAxial, map_add, map_smul]
-    rw [hfun]
-    exact ((ha.comp hπ hmaps).smul contDiffOn_const).add ((hb.comp hπ hmaps).smul
+    have hι : ContDiff ℝ k fun p : ℝ × EuclideanPoint n =>
+        cliffordCoordinates (fun y => CliffordAlgebra.ι (euclideanQuadraticForm n) y) p.2 :=
       ((contDiff_cliffordCoordinates_linearMap
-        (CliffordAlgebra.ι (euclideanQuadraticForm n))).comp contDiff_snd).contDiffOn)
-  exact contDiffOn_euclideanCliffordCoordinateEquiv_mul hu (hQ.comp contDiff_snd).contDiffOn
+        (CliffordAlgebra.ι (euclideanQuadraticForm n))).comp contDiff_snd).of_le
+          (WithTop.coe_le_coe.2 (le_top : k ≤ ⊤))
+    rw [hfun]
+    exact ((ha.comp hπ hmaps).smul contDiffOn_const).add ((hb.comp hπ hmaps).smul hι.contDiffOn)
+  exact contDiffOn_euclideanCliffordCoordinateEquiv_mul hu
+    (((hQ.comp contDiff_snd).of_le (WithTop.coe_le_coe.2 (le_top : k ≤ ⊤))).contDiffOn)
 
 /-- Coefficients agreeing near `(x₀, |x|²)` give germ-equal functions `(a + x b) Q` near
 `(x₀, x)`. -/

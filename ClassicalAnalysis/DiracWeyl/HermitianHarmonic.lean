@@ -172,6 +172,17 @@ theorem eq_zero_of_sum_eigen {V : Type*} [AddCommGroup V] [Module ℂ V] (T : Mo
     · rwa [Finset.sum_eq_zero hrest, add_zero] at h
     · exact hrest i hi
 
+/-- **Eigenvectors of distinct eigenvalues whose sum lies in an invariant subspace lie in it.** -/
+theorem mem_of_sum_eigen {V : Type*} [AddCommGroup V] [Module ℂ V] (K : Submodule ℂ V)
+    (T : Module.End ℂ V) (hT : ∀ x ∈ K, T x ∈ K) {ι : Type*} [DecidableEq ι] (s : Finset ι)
+    (μ : ι → ℂ) (hμ : Set.InjOn μ s) (v : ι → V) (hv : ∀ i ∈ s, T (v i) = μ i • v i)
+    (h : ∑ i ∈ s, v i ∈ K) : ∀ i ∈ s, v i ∈ K := by
+  have := eq_zero_of_sum_eigen (K.mapQ K T fun x hx => hT x hx) s μ hμ (fun i => K.mkQ (v i))
+    (fun i hi => by simp only [Submodule.mkQ_apply, Submodule.mapQ_apply, hv i hi,
+      Submodule.Quotient.mk_smul])
+    (by rw [← map_sum]; exact (Submodule.Quotient.mk_eq_zero K).2 h)
+  exact fun i hi => (Submodule.Quotient.mk_eq_zero K).1 (this i hi)
+
 /-! ## Polynomials -/
 
 section Fischer

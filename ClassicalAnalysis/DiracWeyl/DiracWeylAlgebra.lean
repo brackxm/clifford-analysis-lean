@@ -88,6 +88,12 @@ theorem sum_sum_G_mul_G (T : Fin m → Fin m → R) :
     rw [S.G_anticomm j i (ne_of_gt (mem_Ioi.1 hj))]
     noncomm_ring
 
+/-- `eᵢ eₖ + eₖ eᵢ = −2δᵢₖ`. -/
+theorem G_mul_G_add (i k : Fin m) : S.G i * S.G k + S.G k * S.G i = if i = k then -2 else 0 := by
+  split_ifs with h
+  · subst h; rw [S.G_sq]; norm_num
+  · rw [S.G_anticomm i k h]; abel
+
 theorem G_commute_euler (k : Fin m) : S.G k * S.euler = S.euler * S.G k := by
   simp only [WeylSystem.euler, mul_sum, sum_mul]
   refine sum_congr rfl fun i _ => ?_

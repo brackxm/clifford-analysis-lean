@@ -101,18 +101,19 @@ theorem lintegral_posPartMeasure_le (hpq : p.HolderConjugate q) {g : X → ℝ} 
   refine (le_of_eq (lintegral_congr fun x => ?_)).trans (lintegral_mul_ofReal_le hpq hg ψ)
   simp [mul_comm]
 
-/-- **Weak limits in `Lᵖ`, `1 < p < ∞`, against continuous functions**: on a compact metric space
-with a finite Borel measure, a family `g_i` of `κ`-indexed real functions bounded in `Lᵖ` has, along
-an ultrafilter finer than any given filter, a limit `h` in `Lᵖ`:
-`∫ ψ g_{i,k} → ∫ ψ h_k` for every bounded continuous `ψ`. The measures `g_{i,k}^± μ` have a cluster
-point by compactness; its components satisfy `∫ ψ dν ≤ M ‖ψ‖_q` for `ψ ≥ 0` (Hölder), so have
-densities in `Lᵖ` (`absolutelyContinuous_and_lintegral_rnDeriv_rpow_le`). -/
-theorem exists_ultrafilter_tendsto_integral_mul [CompactSpace X] [T2Space X]
+/-- **Weak limits in `Lᵖ`, `1 < p < ∞`, against continuous functions, with the bound**: on a compact
+metric space with a finite Borel measure, a family `g_i` of `κ`-indexed real functions with
+`‖g_{i,k}‖_p ≤ M` has, along an ultrafilter finer than any given filter, a limit `h` with
+`‖h_k‖_p ≤ 2M`: `∫ ψ g_{i,k} → ∫ ψ h_k` for every bounded continuous `ψ`. The measures `g_{i,k}^± μ`
+have a cluster point by compactness; its components satisfy `∫ ψ dν ≤ M ‖ψ‖_q` for `ψ ≥ 0` (Hölder),
+so have densities of `Lᵖ` norm at most `M`
+(`absolutelyContinuous_and_lintegral_rnDeriv_rpow_le`). -/
+theorem exists_ultrafilter_tendsto_integral_mul_eLpNorm_le [CompactSpace X] [T2Space X]
     (hpq : p.HolderConjugate q) {ι : Type*} (l : Filter ι) [l.NeBot] {κ : Type*}
     (g : ι → κ → X → ℝ) (hg : ∀ i k, Measurable (g i k)) {M : ℝ≥0∞} (hM : M ≠ ∞)
     (hb : ∀ i k, eLpNorm (g i k) (ENNReal.ofReal p) μ ≤ M) :
     ∃ U : Ultrafilter ι, (U : Filter ι) ≤ l ∧ ∃ h : κ → X → ℝ,
-      (∀ k, Measurable (h k) ∧ MemLp (h k) (ENNReal.ofReal p) μ) ∧
+      (∀ k, Measurable (h k) ∧ eLpNorm (h k) (ENNReal.ofReal p) μ ≤ 2 * M) ∧
       ∀ k (ψ : X →ᵇ ℝ), Tendsto (fun i => ∫ x, ψ x * g i k x ∂μ) U (𝓝 (∫ x, ψ x * h k x ∂μ)) := by
   classical
   have hp0 : 0 < p := hpq.pos
@@ -164,14 +165,16 @@ theorem exists_ultrafilter_tendsto_integral_mul [CompactSpace X] [T2Space X]
   set H : κ × Bool → X → ℝ := fun kb x => ((ν kb : Measure X).rnDeriv μ x).toReal
   have hHm : ∀ kb, Measurable (H kb) := fun kb =>
     (Measure.measurable_rnDeriv _ μ).ennreal_toReal
-  have hHp : ∀ kb, MemLp (H kb) (ENNReal.ofReal p) μ := fun kb => by
-    refine lt_top_iff_ne_top.2 ?_
+  have hHb : ∀ kb, eLpNorm (H kb) (ENNReal.ofReal p) μ ≤ M := fun kb => by
     rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by simpa using hp0) ENNReal.ofReal_ne_top
       (hHm kb).aestronglyMeasurable, ENNReal.toReal_ofReal hp0.le]
-    refine ENNReal.rpow_ne_top_of_nonneg (by positivity) (ne_top_of_le_ne_top
-      (ENNReal.rpow_ne_top_of_nonneg hp0.le hM) ((lintegral_mono fun x => ?_).trans (hdens kb).2))
-    rw [Real.eNorm_eq_ofReal ENNReal.toReal_nonneg]
-    exact ENNReal.rpow_le_rpow ENNReal.ofReal_toReal_le hp0.le
+    calc (∫⁻ x, ‖H kb x‖ₑ ^ p ∂μ) ^ (1 / p) ≤ (M ^ p) ^ (1 / p) := by
+          refine ENNReal.rpow_le_rpow ((lintegral_mono fun x => ?_).trans (hdens kb).2)
+            (by positivity)
+          rw [Real.eNorm_eq_ofReal ENNReal.toReal_nonneg]
+          exact ENNReal.rpow_le_rpow ENNReal.ofReal_toReal_le hp0.le
+      _ = M := by rw [← ENNReal.rpow_mul, mul_one_div_cancel hp0.ne', ENNReal.rpow_one]
+  have hHp : ∀ kb, MemLp (H kb) (ENNReal.ofReal p) μ := fun kb => (hHb kb).trans_lt hM.lt_top
   have hint : ∀ kb (ψ : X →ᵇ ℝ), ∫ x, ψ x ∂(ν kb : Measure X) = ∫ x, H kb x * ψ x ∂μ :=
     fun kb ψ => by
       conv_lhs => rw [← Measure.withDensity_rnDeriv_eq _ μ (hdens kb).1]
@@ -179,7 +182,8 @@ theorem exists_ultrafilter_tendsto_integral_mul [CompactSpace X] [T2Space X]
         (Measure.measurable_rnDeriv _ μ).aemeasurable (Measure.rnDeriv_lt_top _ μ)]
       rfl
   refine ⟨U, hUl, fun k x => H (k, true) x - H (k, false) x, fun k =>
-    ⟨(hHm _).sub (hHm _), (hHp _).sub (hHp _)⟩, fun k ψ => ?_⟩
+    ⟨(hHm _).sub (hHm _), (eLpNorm_sub_le hp1).trans (by rw [two_mul]; gcongr <;> exact hHb _)⟩,
+    fun k ψ => ?_⟩
   have hψm : AEStronglyMeasurable (fun x => ψ x) μ := ψ.continuous.aestronglyMeasurable
   have hψb : ∀ᵐ x ∂μ, ‖ψ x‖ ≤ ‖ψ‖ := Eventually.of_forall fun x => ψ.norm_coe_le_norm x
   have hGi : ∀ i kb, Integrable (fun x => max (G i kb x) 0) μ := fun i kb =>
@@ -203,5 +207,22 @@ theorem exists_ultrafilter_tendsto_integral_mul [CompactSpace X] [T2Space X]
   rw [hint, hint, ← integral_sub (hHi _) (hHi _)] at hlim
   refine (hlim.congr hsplit).congr' (Eventually.of_forall fun _ => rfl) |>.trans ?_
   exact le_of_eq (congrArg 𝓝 (integral_congr_ae (Eventually.of_forall fun x => by ring)))
+
+/-- **Weak limits in `Lᵖ`, `1 < p < ∞`, against continuous functions**: on a compact metric space
+with a finite Borel measure, a family `g_i` of `κ`-indexed real functions bounded in `Lᵖ` has, along
+an ultrafilter finer than any given filter, a limit `h` in `Lᵖ`:
+`∫ ψ g_{i,k} → ∫ ψ h_k` for every bounded continuous `ψ`
+(`exists_ultrafilter_tendsto_integral_mul_eLpNorm_le`, without the bound `‖h_k‖_p ≤ 2M`). -/
+theorem exists_ultrafilter_tendsto_integral_mul [CompactSpace X] [T2Space X]
+    (hpq : p.HolderConjugate q) {ι : Type*} (l : Filter ι) [l.NeBot] {κ : Type*}
+    (g : ι → κ → X → ℝ) (hg : ∀ i k, Measurable (g i k)) {M : ℝ≥0∞} (hM : M ≠ ∞)
+    (hb : ∀ i k, eLpNorm (g i k) (ENNReal.ofReal p) μ ≤ M) :
+    ∃ U : Ultrafilter ι, (U : Filter ι) ≤ l ∧ ∃ h : κ → X → ℝ,
+      (∀ k, Measurable (h k) ∧ MemLp (h k) (ENNReal.ofReal p) μ) ∧
+      ∀ k (ψ : X →ᵇ ℝ), Tendsto (fun i => ∫ x, ψ x * g i k x ∂μ) U (𝓝 (∫ x, ψ x * h k x ∂μ)) := by
+  obtain ⟨U, hUl, h, hh, hlim⟩ :=
+    exists_ultrafilter_tendsto_integral_mul_eLpNorm_le hpq l g hg hM hb
+  exact ⟨U, hUl, h, fun k => ⟨(hh k).1, (hh k).2.trans_lt
+    (ENNReal.mul_lt_top ENNReal.ofNat_lt_top hM.lt_top)⟩, hlim⟩
 
 end ClassicalAnalysis

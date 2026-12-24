@@ -21,7 +21,7 @@ so the standard coordinate vectors have square `-1` and are pairwise orthogonal;
 `euclideanCliffordGenerator i` in `Cl_{0,n}` are the standard generators.
 
 The standard coordinate vectors `standardBasisVector i = Pi.single i 1` are defined in
-`ClassicalAnalysis/Sphere/EuclideanPoint.lean` (moved there on 2026-12-02, decision D26).
+`ClassicalAnalysis/Sphere/EuclideanPoint.lean` (moved there on 2026-12-02).
 -/
 
 @[expose] public section

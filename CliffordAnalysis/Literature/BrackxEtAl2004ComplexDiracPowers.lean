@@ -107,7 +107,7 @@ Not stated:
   `J^γ`, `N⃗_α`, [BDKDE04b] comment B ("not `L₁^loc` anymore"), §6's closing summary, §8's history.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25).
+its failure, each proved by one declaration.
 
 This file is [BDKDE04]'s reference key.
 -/

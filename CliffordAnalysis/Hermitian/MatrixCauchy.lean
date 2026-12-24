@@ -59,6 +59,10 @@ def circMul {R : Type*} [Ring R] (a b : R × R) : R × R := (a.1 * b.1 + a.2 * b
 being `n + 1`. -/
 def hermConst (n : ℕ) : ℂ := (-1) ^ ((n + 1) * (n + 2) / 2) * (2 * Complex.I) ^ (n + 1)
 
+theorem hermConst_ne_zero {n : ℕ} : hermConst n ≠ 0 := by
+  rw [hermConst]
+  exact mul_ne_zero (pow_ne_zero _ (by norm_num)) (pow_ne_zero _ (by simp))
+
 /-- **The pointwise identity behind (4.4)**: in any complex algebra, with `𝓔 = −(e + ij)`,
 `𝓔† = e − ij`, `dσ = c(ν − iν')`, `dσ† = c(ν + iν')`, the first row of
 `[[𝓔, 𝓔†], [𝓔†, 𝓔]] [[dσ, −dσ†], [−dσ†, dσ]] [[x, y], [y, x]]` is
@@ -81,6 +85,13 @@ variable (D : SmoothDomain (n + 1 + n + 1))
 def hIntegral (F : EuclideanSpace ℝ (Fin (n + 1 + n + 1)) → 𝔸) : 𝔸 :=
   cplx ((𝔈).symm (∫ ζ, 𝔈 (reF F ζ) ∂D.surfaceMeasure))
     ((𝔈).symm (∫ ζ, 𝔈 (imF F ζ) ∂D.surfaceMeasure))
+
+variable {D} in
+/-- **The `ℂ_{2n}`-valued boundary integral only sees a.e. values.** -/
+theorem hIntegral_congr_ae {F G : EuclideanSpace ℝ (Fin (n + 1 + n + 1)) → 𝔸}
+    (h : F =ᵐ[D.surfaceMeasure] G) : hIntegral D F = hIntegral D G := by
+  unfold hIntegral
+  congr 2 <;> refine integral_congr_ae (h.mono fun ζ hζ => ?_) <;> simp only [reF, imF, hζ]
 
 /-- **The Hermitean Cauchy kernel** `𝓔(X) = −(E(X) + i E|(X))`. -/
 def hermKernel (x : 𝔼) : 𝔸 :=
@@ -607,7 +618,7 @@ theorem cliffordContDiffOn_spinAd (s : spinGroup (euclideanQuadraticForm (n + 1 
   rw [cliffordCoordinates_spinAd]
   exact (spinAdCoord s).contDiff.comp_contDiffOn hf
 
-private theorem rotCauchyL2_boundaryL2 {u : EuclideanSpace ℝ (Fin (n + 1 + n + 1)) → ℛ}
+theorem rotCauchyL2_boundaryL2 {u : EuclideanSpace ℝ (Fin (n + 1 + n + 1)) → ℛ}
     (hu : MemLp (fun ζ => κ (u ζ)) 2 D.surfaceMeasure) (Y : 𝔼) :
     rotCauchyL2 D (sJSpin n) (boundaryL2 D u) Y = rotCauchy D (sJSpin n) u Y := by
   unfold rotCauchyL2 rotCauchy

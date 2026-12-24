@@ -85,7 +85,7 @@ Gabor filters (p. 13), "we have not succeeded yet in obtaining such a closed for
 Michaelis's numerical fit errors `10%` for `D₂` and `6%` for `D₃` (p. 21, numerical experiments without a stated fit
 criterion), and the closing outlook (p. 21).
 
-The section *Errata* states the printed forms that the library refutes (D25): the Fourier transform of the Hermite
+The section *Errata* states the printed forms that the library refutes: the Fourier transform of the Hermite
 filters without `(2π)^{−1/2}` (p. 6); (10) (p. 7) and the expansion of the complete signal (p. 8) "under very general
 conditions"; the transfer function of the sine Gabor filter without `i` (p. 14); `(Δy₁)² = 1/(2σ²)` for the
 Clifford–Gabor filters (p. 20).

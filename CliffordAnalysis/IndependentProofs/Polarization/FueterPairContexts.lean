@@ -85,7 +85,7 @@ theorem ckFueterPairContextSwap_involutive
 
 Stated here rather than inlined at the two `List.Nodup.map` and
 `List.count_map_of_injective` call sites that need it: both had reproduced the
-same four-line `congrArg` argument, which audit part 8 recorded as `P18`. -/
+same four-line `congrArg` argument. -/
 theorem ckFueterPairContextSwap_injective {n : ℕ} :
     Function.Injective (@ckFueterPairContextSwap n) := by
   intro q r hqr

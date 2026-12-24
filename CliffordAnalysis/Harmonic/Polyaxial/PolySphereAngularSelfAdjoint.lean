@@ -7,7 +7,6 @@ module
 
 public import ClassicalAnalysis.Sphere.PolySphereAngularSymmetry
 public import CliffordAnalysis.Spherical.Polyaxial.PolyaxialSignLaurent
-public import CliffordAnalysis.Polynomial.HarmonicScalarPart
 public import CliffordAnalysis.Harmonic.Polyaxial.PolySphereKernelL2
 
 /-!

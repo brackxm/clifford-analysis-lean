@@ -71,7 +71,7 @@ coefficients are the real `Cl_{0,n}`, with the same `eⱼ² = -1` and operator `
 
 That the real powers `⟨t, x⟩ᵏ` span the homogeneous polynomials, with Fischer duality, is
 `ClassicalAnalysis/PolynomialFischer/PlaneWaveSpan.lean`, split from this file on 2026-12-02
-(decision D26).
+(to the Clifford-free library).
 -/
 
 @[expose] public section

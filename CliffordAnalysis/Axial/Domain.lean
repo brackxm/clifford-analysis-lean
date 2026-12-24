@@ -16,7 +16,7 @@ public import CliffordAnalysis.Spherical.Spin.Rotation
 `axialDomain n U = {(x₀, x) : (x₀, |x|²) ∈ U}` for an open set `U` of the coefficient plane
 `(x₀, s)`.  These are exactly the open sets of `ℝ^{n+1} = ℝ × ℝⁿ` invariant under the orthogonal
 group acting on `x` (`exists_isOpen_axialDomain_eq_iff`, with `Ω = axialDomain n (axialProfile n Ω)`,
-in `ClassicalAnalysis/Sphere/AxialDomain.lean`, split from this file on 2026-12-02, decision D26).
+in `ClassicalAnalysis/Sphere/AxialDomain.lean`, split from this file on 2026-12-02).
 This file restates both theorems for such sets:
 
 * `smoothCKMonogenicOnNhd_smoothCKLaplacian_iterate_smoothAxial_of_invariant`,

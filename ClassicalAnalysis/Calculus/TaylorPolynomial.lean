@@ -13,7 +13,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 /-!
 # Functions of one variable with a vanishing derivative of order `k + 1`
 
-Clifford-free, offered to mathlib as it stands (`plan.md` §4, M2): a smooth `g : ℝ → ℝ` with
+Clifford-free, offered to mathlib as it stands: a smooth `g : ℝ → ℝ` with
 `g^{(k+1)} ≡ 0` is its Taylor polynomial of degree `k` at `0`
 (`eq_sum_iteratedDeriv_of_iteratedDeriv_succ_eq_zero`), by induction on `k`: the difference with
 the Taylor polynomial has zero derivative and vanishes at `0`.  The same induction, with mathlib's

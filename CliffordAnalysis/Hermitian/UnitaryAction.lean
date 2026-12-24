@@ -100,7 +100,7 @@ theorem D_smoothSubstOp_apply (a : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m) (A :
 
 /-- **A constant-coefficient first-order operator and `g ↦ a · g(A ·)`**: if
 `∑ₖ A_{ck} λₖ a = b μ_c` for every `c`, then `(∑ₖ λₖ ∂ₖ)(a · g(A ·)) = b · ((∑_c μ_c ∂_c) g)(A ·)`. -/
-private theorem sum_mul_D_mul_smoothSubstOp (lam mu : Fin m → ℂ ⊗[ℝ] EuclideanCliffordAlgebra m)
+theorem sum_mul_D_mul_smoothSubstOp (lam mu : Fin m → ℂ ⊗[ℝ] EuclideanCliffordAlgebra m)
     (a b : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m) (A : Fin m → Fin m → ℝ)
     (h : ∀ c, ∑ k, (A c k : ℂ) • (lam k * a) = b * mu c) :
     (∑ k, smoothCliffordOpCC (lam k) * (smoothDiracWeylC m).D k) * smoothSubstOp a A =
@@ -277,7 +277,7 @@ theorem ι_matPt_spinMatrix (s : spinGroup (euclideanQuadraticForm m))
   rw [equiv_matPt, ι_linearSubstMap_spinMatrix]
 
 /-- The rows of the conjugation matrix: `s eₐ s̄ = ∑ₖ (A_s)ₐₖ eₖ` in `ℂ_m`. -/
-private theorem oneTmul_conj_G (s : spinGroup (euclideanQuadraticForm m)) (a : Fin m) :
+theorem oneTmul_conj_G (s : spinGroup (euclideanQuadraticForm m)) (a : Fin m) :
     oneTmul (s : EuclideanCliffordAlgebra m) * (complexEucGens m).G a *
         oneTmul (star (s : EuclideanCliffordAlgebra m)) =
       ∑ k, (spinMatrix s a k : ℂ) • (complexEucGens m).G k := by

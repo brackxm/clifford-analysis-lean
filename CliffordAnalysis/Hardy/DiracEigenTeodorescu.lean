@@ -424,7 +424,7 @@ private theorem diracOfCoordDeriv_add (L₁ L₂ : 𝕏 →L[ℝ] 𝔠) :
   simp only [diracOfCoordDeriv, add_apply, map_add, mul_add,
     Finset.sum_add_distrib]
 
-private theorem locallyIntegrable_eigenKernel
+theorem locallyIntegrable_eigenKernel
     (hd : ∀ r ∈ Ioi 0, HasDerivAt g (g' r) r ∧ HasDerivAt g' (-(n / r) * g' r - ν ^ 2 * g r) r)
     (hlim' : Tendsto (fun r => r ^ n * g' r) (𝓝[>] 0) (𝓝 (-1)))
     (hlim : Tendsto (fun r => r ^ n * g r) (𝓝[>] 0) (𝓝 0)) :
@@ -798,6 +798,50 @@ theorem eigenTeodorescu_spec
     rw [this]; exact hD
   rw [smoothDirac_eq_sum_of_hasFDerivAt hD']
   exact hdir
+
+/-- **The kernel is linear in the profile**: `K` of `(g₁ − g₂, g₁' − g₂')` is `K₁ − K₂`. -/
+theorem eigenKernel_sub_profile (μ : ℝ) (g₁ g₁' g₂ g₂' : ℝ → ℝ) (z : 𝕏) :
+    eigenKernel μ (fun r => g₁ r - g₂ r) (fun r => g₁' r - g₂' r) z =
+      eigenKernel μ g₁ g₁' z - eigenKernel μ g₂ g₂' z := by
+  rw [eigenKernel_eq, eigenKernel_eq, eigenKernel_eq, sub_div, mul_sub, sub_smul, sub_smul]
+  abel
+
+/-- **The transform is linear in the profile**: for two profiles with the singular specification
+and `u` continuous and bounded on a bounded open `Ω`, the transform of `𝟏_Ω u` for the difference
+of the profiles is the difference of the transforms. -/
+theorem eigenTransform_sub_profile {g₁ g₁' g₂ g₂' : ℝ → ℝ}
+    (hd₁ : ∀ r ∈ Ioi 0, HasDerivAt g₁ (g₁' r) r ∧
+      HasDerivAt g₁' (-(n / r) * g₁' r - ν ^ 2 * g₁ r) r)
+    (hl₁' : Tendsto (fun r => r ^ n * g₁' r) (𝓝[>] 0) (𝓝 (-1)))
+    (hl₁ : Tendsto (fun r => r ^ n * g₁ r) (𝓝[>] 0) (𝓝 0))
+    (hd₂ : ∀ r ∈ Ioi 0, HasDerivAt g₂ (g₂' r) r ∧
+      HasDerivAt g₂' (-(n / r) * g₂' r - ν ^ 2 * g₂ r) r)
+    (hl₂' : Tendsto (fun r => r ^ n * g₂' r) (𝓝[>] 0) (𝓝 (-1)))
+    (hl₂ : Tendsto (fun r => r ^ n * g₂ r) (𝓝[>] 0) (𝓝 0)) {Ω : Set 𝕏} (hΩ : IsOpen Ω) {L : ℝ}
+    (hΩL : ∀ y ∈ Ω, euclideanNorm y ≤ L) {u : 𝕏 → ℜ}
+    (hu : ContinuousOn (cliffordCoordinates u) Ω) {M : ℝ} (huM : ∀ y ∈ Ω, ‖𝔈 (u y)‖ ≤ M)
+    (x : 𝕏) :
+    eigenTransform ν (fun r => g₁ r - g₂ r) (fun r => g₁' r - g₂' r) (Ω.indicator u) x =
+      eigenTransform ν g₁ g₁' (Ω.indicator u) x - eigenTransform ν g₂ g₂' (Ω.indicator u) x := by
+  have hM0 : ∀ y, ‖𝔈 (Ω.indicator u y)‖ ≤ max M 0 := fun y => by
+    by_cases hy : y ∈ Ω
+    · rw [indicator_of_mem hy]; exact (huM y hy).trans (le_max_left _ _)
+    · rw [indicator_of_notMem hy, map_zero, norm_zero]; exact le_max_right _ _
+  have hL : ∀ y, L < euclideanNorm y → Ω.indicator u y = 0 := fun y hy =>
+    indicator_of_notMem (fun h => by linarith [hΩL y h]) u
+  have hcoord : cliffordCoordinates (Ω.indicator u) = Ω.indicator (cliffordCoordinates u) := by
+    funext y; by_cases hy : y ∈ Ω <;> simp [hy, cliffordCoordinates_apply]
+  have hm : AEStronglyMeasurable (cliffordCoordinates (Ω.indicator u)) volume := by
+    rw [hcoord]
+    exact (aestronglyMeasurable_indicator_iff hΩ.measurableSet).2
+      (hu.aestronglyMeasurable hΩ.measurableSet)
+  have i₁ := integrable_eigenKernel_const_sub_mul hd₁ hl₁' hl₁ x hm hL hM0 1
+  have i₂ := integrable_eigenKernel_const_sub_mul hd₂ hl₂' hl₂ x hm hL hM0 1
+  simp only [one_mul] at i₁ i₂
+  rw [eigenTransform, eigenTransform, eigenTransform, ← integral_sub i₁ i₂]
+  congr 1
+  funext y
+  rw [eigenKernel_sub_profile, sub_mul, map_sub]
 
 end Transform
 

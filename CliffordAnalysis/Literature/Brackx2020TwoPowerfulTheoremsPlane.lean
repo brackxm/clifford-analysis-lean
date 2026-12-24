@@ -63,7 +63,7 @@ Where the formal statement departs from the manuscript:
   `Ω ⊇ (−a, a)` and the rhombus `|Re z| + |Im z| < a` for "`|z| < a`"; `ℝ_{0,m}`-valued functions,
   `m ≥ 2`, a normal neighbourhood for the last coordinate).
 
-Not stated (`decisions.md` D1, Hermitean Clifford analysis): the claim that in dimension 2
+Not stated (Hermitean Clifford analysis): the claim that in dimension 2
 monogenicity and Hermitean monogenicity coincide, and the unfinished sentence after it ("With
 respect to the homogeneous parts of spinor space, the space `M_k`", p. 3), which is commentary;
 the kernels `Ker^r_{a,b}(∂_z)`, `Ker^r_{a,b}(∂_z^†)` and their `U(n)` decompositions (i) and (ii)
@@ -72,7 +72,7 @@ not stated: the two illustrations after Proposition 1 (the Cauchy–Riemann and 
 instances of it, p. 4), which are Proposition 2's subject.
 
 The section *Errata* states the manuscript's printed forms that the library refutes, each proved by
-one declaration (`decisions.md` D25); the README's errors found in the sources lists them with the
+one declaration; the README's errors found in the sources lists them with the
 corrected forms.
 
 This file is [Bra20]'s reference key: `references.md` points here and records how the manuscript

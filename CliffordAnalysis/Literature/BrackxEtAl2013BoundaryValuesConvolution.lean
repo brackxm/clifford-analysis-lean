@@ -72,7 +72,7 @@ the Poisson kernels, the boundary values `a_{−1} = δ`, `b_{−1} = H`, `a_{�
 on [Aronszajn et al.] and the scalar and vector factorizations of `−Δ` (commentary).
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
+its failure, each proved by one declaration; the README's errors found in the
 sources lists them with the corrected forms.
 
 This file is [BDeBDeS13]'s reference key: `references.md` points here and records how the paper was

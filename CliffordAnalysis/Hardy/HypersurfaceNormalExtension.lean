@@ -57,8 +57,8 @@ Errata and departures:
   `F = C[f]` (`szegoExtension_of_mem_hardyPlusBoundary`).
 
 The collar `normalCollar` and the unit ball `unitBallDomain`, Clifford-free, are
-`ClassicalAnalysis/SmoothDomain/UnitBallDomain.lean`, split from this file on 2026-12-02 (decision
-D26).
+`ClassicalAnalysis/SmoothDomain/UnitBallDomain.lean`, split from this file on 2026-12-02 (to the
+Clifford-free library).
 
 See the reference key in `references.md`.
 -/

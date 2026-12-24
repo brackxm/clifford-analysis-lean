@@ -57,7 +57,7 @@ Not restated: the statements of §2 that fix notation (the Clifford product `xy 
 of §1 on the Gauss decomposition and Fischer pairs ([Fis18]'s file).
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
+its failure, each proved by one declaration; the README's errors found in the
 sources lists them with the corrected forms.
 
 This file is [BDDeSS12]'s reference key: `references.md` points here and records how the paper was

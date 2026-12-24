@@ -58,7 +58,7 @@ Where the formal statement departs from the paper:
   `𝔣₁ ∧ 𝔣₁† ∧ ⋯ ∧ 𝔣ₙ ∧ 𝔣ₙ†` the product of the bivectors `𝔣ⱼ ∧ 𝔣ⱼ†`; "bidegree `(n, n)`" is read off
   that product; Remark 2.9 restates [BBDeSESS07b] and makes no claim of its own.
 
-The section *Errata* states the printed forms the library refutes (`decisions.md` D25): the potential
+The section *Errata* states the printed forms the library refutes: the potential
 `U = ½|z|²` of `Ω ∧ = (i/2)∂∂ᶜU` (p. 110; the potential is `|z|²`, as the paper's own `Ω ∧` uses);
 `d = ∗d*∗`, `d| = ∗d*|∗` (p. 113) and the second halves of Propositions 6.2 and 6.3 (each is minus
 the printed right-hand side, since `∗² = (−1)ʳ` and `d* = ∗d∗`); `∗𝔣₂† = 2𝔣₁ ∧ 𝔣₂ ∧ 𝔣₂†` (p. 115;

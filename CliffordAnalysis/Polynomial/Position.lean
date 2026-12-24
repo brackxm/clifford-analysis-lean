@@ -63,6 +63,12 @@ theorem euclideanCliffordGenerator_anticommute
       euclideanCliffordGenerator j * euclideanCliffordGenerator i = 0 := by
   exact (standardCliffordFrame n).gen_anticommute hij
 
+/-- Distinct standard Euclidean Clifford generators anticommute: `eᵢ e_j = −e_j eᵢ`. -/
+theorem euclideanCliffordGenerator_mul_anticomm {n : ℕ} {i j : Fin n} (hij : i ≠ j) :
+    euclideanCliffordGenerator i * euclideanCliffordGenerator j =
+      -(euclideanCliffordGenerator j * euclideanCliffordGenerator i : EuclideanCliffordAlgebra n) :=
+  eq_neg_of_add_eq_zero_left (euclideanCliffordGenerator_anticommute hij)
+
 /-- `(e_{i₀} e_{i₁})² = −1` for distinct generators. -/
 theorem planeVar_bivector_sq {m : ℕ} {i₀ i₁ : Fin m} (h01 : i₀ ≠ i₁) :
     euclideanCliffordGenerator i₀ * euclideanCliffordGenerator i₁ *

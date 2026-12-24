@@ -197,7 +197,7 @@ theorem ae_radonTransform_radialMulSolidHarmonic {m p : ℕ} (hm : 3 ≤ m) {g :
         ring
       simp_rw [e1]
       rw [integral_const_mul, integral_comp_inner_mul_sphericalHarmonic hcont hY η,
-        funkHeckeCoefficient_eq_integral_gegenbauerPolynomial hm hcont p η,
+        funkHeckeCoefficient_eq_integral_gegenbauerPolynomial hm p η,
         integral_comp_inner_eq_intervalIntegral (by omega) (G := fun t => ψ (r * t) * C.eval t)
           (hcont.mul C.continuous).continuousOn η, hYe]
       rw [← mul_assoc r, mul_inv_cancel₀ hr.ne', one_mul]

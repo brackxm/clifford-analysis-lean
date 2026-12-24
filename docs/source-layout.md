@@ -5,13 +5,15 @@ library, which depends on mathlib. [`CliffordAnalysis.lean`](../CliffordAnalysis
 entry point for the Clifford analysis library, which builds on it. In this project, use
 `import CliffordAnalysis` or `import ClassicalAnalysis` to load the corresponding library.
 
-The [main results catalogue](results/README.md) lists the modules by mathematical topic and
+The [main results catalogue](results/index.md) lists the modules by mathematical topic and
 gives a brief description of each. [Worked examples](../CliffordAnalysis/Examples/) exercise
 the public API and serve as regression cases.
 
 [Comparator](../Comparator/) contains the standalone statements and the proof wrappers
 checked against them. [Literature](../CliffordAnalysis/Literature/) records numbered results
-in the terms of their sources.
+in the terms of their sources. [Open](../Open/) states the numbered results not yet proved, with
+`sorry`, outside the default build target. [scripts](../scripts/) holds the checks described in
+the [verification guide](verification.md#checks-you-can-run).
 
 ## Design principles
 

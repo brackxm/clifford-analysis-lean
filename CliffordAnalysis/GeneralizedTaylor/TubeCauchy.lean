@@ -7,7 +7,6 @@ module
 
 public import ClassicalAnalysis.Sphere.TubeDivergence
 public import CliffordAnalysis.FunctionTheory.CK.CKPrimitive
-public import CliffordAnalysis.CKSmooth.Exponential
 public import CliffordAnalysis.GeneralizedTaylor.LaurentSeriesCK
 
 /-!

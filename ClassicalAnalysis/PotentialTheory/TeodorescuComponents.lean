@@ -47,7 +47,7 @@ turns `∫ E_α ∂_β g` into the principal value of `∂_βE_α g` plus the fl
 differentiated under the integral.  The finite parts follow from the principal value, the flux of
 `E_α e_β` being the same through every sphere (`integral_annulus_fundamentalSolutionCompDeriv`), and
 from the Lipschitz bound of `u` near `x`.  Split out of
-`CliffordAnalysis/Harmonic/TeodorescuComponents.lean` on 2026-12-02 (decision D26), where
+`CliffordAnalysis/Harmonic/TeodorescuComponents.lean` on 2026-12-02, where
 `E = ∑_α E_α e_α` (`fundamentalSolution_eq_sum`) stays.
 
 See the reference key in `references.md`.

@@ -6,6 +6,7 @@ Authors: Michael Brackx
 module
 
 public import ClassicalAnalysis.DiracWeyl.HermitianHoweDual
+public import ClassicalAnalysis.Algebra.IsotypicComponent
 public import Mathlib.LinearAlgebra.Lagrange
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
@@ -15,11 +16,12 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 [BDeSES10, (4), (10), (12) and Proposition 2]: the multiplicity-free decompositions behind the
 Howe dual pair `(U(n), 𝔰𝔩(1|2))`, read through weight vectors of distinct eigenvalues.
 
-* Linear algebra: independence through the fibres of a map (`iSupIndep_of_fiber`); an
-  endomorphism with `∏ᵢ (f − μᵢ) = 0`, `μᵢ` distinct, splits every `f`-stable subspace into its
-  eigenspace parts (`eq_iSup_inf_eigenspace`); commuting idempotents `pⱼ` have
-  `∏_{i=0}^{|t|} (∑ⱼ pⱼ − i) = 0` (`aeval_sum_idem_nodal`), so **the spin-Euler operator
-  `β = ∑ⱼ 𝔣ⱼ†𝔣ⱼ` has the eigenvalues `0, …, n`** (`DiracWeylSystem.aeval_spinEuler_nodal`).
+* Linear algebra (independence through the fibres of a map, `iSupIndep_of_fiber`, is in
+  `ClassicalAnalysis/Algebra/IsotypicComponent.lean`): an endomorphism with `∏ᵢ (f − μᵢ) = 0`, `μᵢ`
+  distinct, splits every `f`-stable subspace into its eigenspace parts (`eq_iSup_inf_eigenspace`);
+  commuting idempotents `pⱼ` have `∏_{i=0}^{|t|} (∑ⱼ pⱼ − i) = 0` (`aeval_sum_idem_nodal`), so **the
+  spin-Euler operator `β = ∑ⱼ 𝔣ⱼ†𝔣ⱼ` has the eigenvalues `0, …, n`**
+  (`DiracWeylSystem.aeval_spinEuler_nodal`).
 * **(4), the bidegree decomposition of the scalar polynomials**: `r² = ∑ zⱼzⱼᶜ` is adjoint to
   `Δ/4 = ∑ ∂_{zⱼ}∂_{zⱼᶜ}` for the Fischer form, so `P_{k,l} = H_{k,l} ⊕⊥ r² P_{k−1,l−1}`
   (`hPolyHarm_little`), `P_{k,l} = ⨁ₚ r^{2p} H_{k−p,l−p}` (`iSup_hPolyRadial`,
@@ -52,26 +54,6 @@ See the reference key in `references.md`.
 noncomputable section
 
 namespace ClassicalAnalysis
-
-/-- **Independence by fibres**: `pᵢ ≤ Q (g i)` with `Q` independent and `p` independent on each
-fibre of `g` gives `p` independent. -/
-theorem iSupIndep_of_fiber {ι κ R N : Type*} [Ring R] [AddCommGroup N] [Module R N]
-    {p : ι → Submodule R N} (g : ι → κ) {Q : κ → Submodule R N} (hQ : iSupIndep Q)
-    (hpQ : ∀ i, p i ≤ Q (g i)) (hfib : ∀ c, iSupIndep fun i : {i // g i = c} => p i) :
-    iSupIndep p := by
-  classical
-  rw [iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero] at hQ ⊢
-  intro s v hv h0 i hi
-  have hc := hQ (s.image g) (fun c => ∑ j ∈ s with g j = c, v j)
-    (fun c _ => Submodule.sum_mem _ fun j hj => by
-      obtain ⟨hj', hg⟩ := Finset.mem_filter.1 hj; rw [← hg]; exact hpQ j (hv j hj'))
-    (by rw [Finset.sum_fiberwise_of_maps_to (fun x hx => Finset.mem_image_of_mem g hx), h0])
-    (g i) (Finset.mem_image_of_mem g hi)
-  have hf := hfib (g i)
-  rw [iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero] at hf
-  exact hf (s.subtype fun j => g j = g i) (fun x => v x)
-    (fun x hx => hv x (Finset.mem_subtype.1 hx))
-    (by rw [Finset.sum_subtype_eq_sum_filter]; exact hc) ⟨i, rfl⟩ (Finset.mem_subtype.2 hi)
 
 /-- A polynomial in `f` keeps an `f`-stable submodule. -/
 private theorem aeval_mem_of_stable {V : Type*} [AddCommGroup V] [Module ℂ V] {f : Module.End ℂ V}

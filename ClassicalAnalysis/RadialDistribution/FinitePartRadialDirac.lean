@@ -13,7 +13,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.Normed
 /-!
 # The Dirac operator on `T_λ` and `U_λ`, and the fundamental solutions
 
-[BDKS05, Proposition 4.2 at `p = 0`, and the examples after it] (plan item 10, `F3`). With
+[BDKS05, Proposition 4.2 at `p = 0`, and the examples after it]. With
 `∂ = ∑ⱼ eⱼ ∂ⱼ` acting on distributions by `⟨∂ⱼT, φ⟩ = −⟨T, ∂ⱼφ⟩`, the source's
 
 `∂ T_λ = λ U_{λ−1}`,  `∂ U_λ = −(λ + m − 1) T_{λ−1}`

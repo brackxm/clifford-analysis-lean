@@ -8,6 +8,7 @@ module
 public import CliffordAnalysis.FunctionTheory.DiracSolvabilityOpen
 public import CliffordAnalysis.Harmonic.PolymonogenicRegularity
 public import ClassicalAnalysis.PotentialTheory.PolyharmonicOperators
+public import ClassicalAnalysis.Calculus.PlanarHarmonic
 
 /-!
 # Real polyharmonic functions on open sets
@@ -27,6 +28,10 @@ For real functions on `ℝⁿ = EuclideanSpace ℝ (Fin n)`, `n ≥ 2`, read in 
 * `exists_almansi_real` — **Almansi's decomposition** [BDDeSS12, Theorem 1, p. 6], for real
   functions on an open set star-like about `0`: `h = ∑_{i<p} ρ^{2i}hᵢ` with `hᵢ` harmonic and unique,
   read off the Clifford form `exists_eq_almansiSum`, `eqOn_zero_of_almansiSum`.
+* `contDiffOn_of_planarLaplacian`, `contDiffOn_of_antiCauchyRiemann_planarLaplacian_iterate` — in
+  the plane: a `C²` function with `Δ_z u` smooth is smooth, and **a solution of
+  `∂_z Δ_zᵘ w = 0` of class `C^{2μ+1}` is smooth** ([PSS17, (2)]): `Δ_zᵘ w̄` is holomorphic, and
+  `Δ_z^{μ−j} w` is smooth by downward induction on `j`.
 
 See the reference key in `references.md`.
 -/
@@ -304,5 +309,60 @@ theorem exists_almansi_real (hn : 2 ≤ n) {Ω : Set (EuclideanSpace ℝ (Fin n)
   rw [ContinuousLinearEquiv.symm_apply_apply, map_eq_zero_iff _ (algebraMap ℝ _).injective, hD,
     mul_eq_zero, sub_eq_zero] at hz
   exact hz.resolve_left (pow_ne_zero _ (by norm_num))
+
+/-! ### The plane -/
+
+/-- **Planar Poisson regularity**: a `C²` function `u` on an open `Ξ ⊆ ℝ²` whose `Δ_z u`
+(`planarLaplacian`) is smooth there is smooth there (`contDiffOn_of_laplacian_eqOn`, `n = 2`). -/
+theorem contDiffOn_of_planarLaplacian {Ξ : Set (Fin 2 → ℝ)} (hΞ : IsOpen Ξ)
+    {u : (Fin 2 → ℝ) → ℝ} (hu : ContDiffOn ℝ 2 u Ξ) (hΔ : ContDiffOn ℝ ∞ (planarLaplacian u) Ξ) :
+    ContDiffOn ℝ ∞ u Ξ := by
+  set e := euclideanSpaceEquiv 2
+  have hΩ : IsOpen (e ⁻¹' Ξ) := hΞ.preimage e.continuous
+  have h := contDiffOn_of_laplacian_eqOn le_rfl hΩ (u := u ∘ e) (v := planarLaplacian u ∘ e)
+    (hu.comp e.contDiff.contDiffOn fun _ h => h) (hΔ.comp e.contDiff.contDiffOn fun _ h => h)
+    fun y hy => by
+      have h2 : ContDiffAt ℝ 2 u (e y) := hu.contDiffAt (hΞ.mem_nhds hy)
+      rw [laplacian_eq_iteratedFDeriv_orthonormalBasis _ (EuclideanSpace.basisFun (Fin 2) ℝ),
+        Function.comp_apply, planarLaplacian_eq_sum_iteratedFDeriv h2]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      have key := e.iteratedFDerivWithin_comp_right u uniqueDiffOn_univ (mem_univ (e y)) 2
+      simp only [iteratedFDerivWithin_univ, preimage_univ] at key
+      rw [key, ContinuousMultilinearMap.compContinuousLinearMap_apply]
+      congr 1
+      funext j
+      fin_cases j <;> exact euclideanSpaceEquiv_basisFun i
+  exact (h.comp e.symm.contDiff.contDiffOn fun x hx => by simpa using hx).congr
+    fun x _ => by simp
+
+/-- **A solution of `∂_z Δ_zᵘ w = 0` of class `C^{2μ+1}` is smooth**: for `u`, `v` of class
+`C^{2μ+1}` on an open `Ξ ⊆ ℝ²` with `∂ₜ₁Δ_zᵘu + ∂ₜ₂Δ_zᵘv = 0`, `∂ₜ₁Δ_zᵘv − ∂ₜ₂Δ_zᵘu = 0` there,
+`u` and `v` are `C^∞` there: `Δ_zᵘu − iΔ_zᵘv` is holomorphic (`contDiffOn_of_antiCauchyRiemann`),
+and `Δ_z^{μ−j}u` is smooth by downward induction on `μ − j` (`contDiffOn_of_planarLaplacian`). -/
+theorem contDiffOn_of_antiCauchyRiemann_planarLaplacian_iterate {Ξ : Set (Fin 2 → ℝ)}
+    (hΞ : IsOpen Ξ) {μ : ℕ} {u v : (Fin 2 → ℝ) → ℝ} (hu : ContDiffOn ℝ (2 * μ + 1 : ℕ) u Ξ)
+    (hv : ContDiffOn ℝ (2 * μ + 1 : ℕ) v Ξ)
+    (h₁ : ∀ s ∈ Ξ, coordDeriv 0 (planarLaplacian^[μ] u) s +
+      coordDeriv 1 (planarLaplacian^[μ] v) s = 0)
+    (h₂ : ∀ s ∈ Ξ, coordDeriv 0 (planarLaplacian^[μ] v) s -
+      coordDeriv 1 (planarLaplacian^[μ] u) s = 0) :
+    ContDiffOn ℝ ∞ u Ξ ∧ ContDiffOn ℝ ∞ v Ξ := by
+  obtain ⟨hU, hV⟩ := contDiffOn_of_antiCauchyRiemann hΞ
+    (contDiffOn_planarLaplacian_iterate hΞ μ 1 hu) (contDiffOn_planarLaplacian_iterate hΞ μ 1 hv)
+    h₁ h₂
+  -- `Δ_z^{μ−j}` of a function of class `C^{2μ+1}` with `Δ_zᵘ` of it smooth is smooth
+  have step : ∀ {g : (Fin 2 → ℝ) → ℝ}, ContDiffOn ℝ (2 * μ + 1 : ℕ) g Ξ →
+      ContDiffOn ℝ ∞ (planarLaplacian^[μ] g) Ξ → ∀ j ≤ μ,
+        ContDiffOn ℝ ∞ (planarLaplacian^[μ - j] g) Ξ := by
+    intro g hg hgμ j hj
+    induction j with
+    | zero => simpa using hgμ
+    | succ j ih =>
+      refine contDiffOn_of_planarLaplacian hΞ
+        (contDiffOn_planarLaplacian_iterate hΞ (μ - (j + 1)) 2 (hg.of_le (by norm_cast; omega))) ?_
+      rw [← Function.iterate_succ_apply' planarLaplacian,
+        show (μ - (j + 1)).succ = μ - j by omega]
+      exact ih (by omega)
+  exact ⟨by simpa using step hu hU μ le_rfl, by simpa using step hv hV μ le_rfl⟩
 
 end CliffordAnalysis

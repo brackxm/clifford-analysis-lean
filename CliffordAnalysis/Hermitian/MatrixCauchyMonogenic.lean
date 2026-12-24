@@ -192,7 +192,7 @@ private theorem imF_smul_cplx (c : ℂ) (U₁ U₂ : 𝔼 → ℛ) :
     rw [imF, complexifyIm_smul, complexifyIm_cplx, complexifyRe_cplx]; exact add_comm _ _
 
 /-- **`∂_X F = 0`** for `F = c (U₁ + i U₂)` near `x` with `U₁`, `U₂` `∂_X`-monogenic at `x`. -/
-private theorem cDirac_eq_zero_of_eventuallyEq {F : 𝔼 → 𝔸} {U₁ U₂ : 𝔼 → ℛ} {x : 𝔼} {c : ℂ}
+theorem cDirac_eq_zero_of_eventuallyEq {F : 𝔼 → 𝔸} {U₁ U₂ : 𝔼 → ℛ} {x : 𝔼} {c : ℂ}
     (hF : F =ᶠ[𝓝 x] fun y => c • cplx (U₁ y) (U₂ y))
     (h₁ : DifferentiableAt ℝ (cliffordCoordinates U₁) x)
     (h₂ : DifferentiableAt ℝ (cliffordCoordinates U₂) x) (e₁ : smoothDirac U₁ x = 0)
@@ -206,7 +206,7 @@ private theorem cDirac_eq_zero_of_eventuallyEq {F : 𝔼 → 𝔸} {U₁ U₂ : 
   exact ⟨rfl, rfl⟩
 
 /-- **`∂_{X|} F = 0`** for `F = c (U₁ + i U₂)` near `x` with `s̄_J Uᵢ s_J` `∂_X`-monogenic at `x`. -/
-private theorem cDiracJ_eq_zero_of_eventuallyEq {F : 𝔼 → 𝔸} {U₁ U₂ : 𝔼 → ℛ} {x : 𝔼} {c : ℂ}
+theorem cDiracJ_eq_zero_of_eventuallyEq {F : 𝔼 → 𝔸} {U₁ U₂ : 𝔼 → ℛ} {x : 𝔼} {c : ℂ}
     (hF : F =ᶠ[𝓝 x] fun y => c • cplx (U₁ y) (U₂ y))
     (h₁ : DifferentiableAt ℝ (cliffordCoordinates fun y => spinAd (star (sJSpin n)) (U₁ y)) x)
     (h₂ : DifferentiableAt ℝ (cliffordCoordinates fun y => spinAd (star (sJSpin n)) (U₂ y)) x)
@@ -251,7 +251,7 @@ private theorem partsDifferentiableAt_of_eventuallyEq {F : 𝔼 → 𝔸} {U₁ 
 variable {D : SmoothDomain (n + 1 + n + 1)}
 
 /-- `C[f]` is differentiable and `∂_X`-monogenic off `∂Γ`. -/
-private theorem hypersurfaceCauchyL2_monogenicAt (f : HypersurfaceL2 D) {Y : 𝔼}
+theorem hypersurfaceCauchyL2_monogenicAt (f : HypersurfaceL2 D) {Y : 𝔼}
     (hY : Y ∉ domainBoundary D) :
     DifferentiableAt ℝ (cliffordCoordinates (hypersurfaceCauchyL2 D f)) Y ∧
       smoothDirac (hypersurfaceCauchyL2 D f) Y = 0 :=
@@ -259,7 +259,7 @@ private theorem hypersurfaceCauchyL2_monogenicAt (f : HypersurfaceL2 D) {Y : �
   ⟨h.1.differentiableAt (by simp), h.2⟩
 
 /-- `s̄_J C|[f] s_J = C[s̄_J f s_J]`. -/
-private theorem spinAd_star_rotCauchyL2 (f : HypersurfaceL2 D) :
+theorem spinAd_star_rotCauchyL2 (f : HypersurfaceL2 D) :
     (fun y => spinAd (star (sJSpin n)) (rotCauchyL2 D (sJSpin n) f y)) =
       hypersurfaceCauchyL2 D (spinAdL2 D (star (sJSpin n)) f) :=
   funext fun y => by rw [rotCauchyL2_eq, spinAd_star_spinAd]
@@ -506,7 +506,7 @@ private theorem cliffordJ_ι_natAdd (j : Fin (n + 1)) :
   exact this
 
 /-- `(a + ib)† = ā − i b̄`. -/
-private theorem complexCliffordConj_cplx (a b : ℛ) :
+theorem complexCliffordConj_cplx (a b : ℛ) :
     complexCliffordConj _ (cplx a b) = cplx (cliffordConj a) (-cliffordConj b) := by
   rw [cplx, cplx, map_add, complexCliffordConj_complex_smul, complexCliffordConj_tmul,
     complexCliffordConj_tmul, map_one, Complex.conj_I, TensorProduct.tmul_neg, smul_neg, neg_smul]

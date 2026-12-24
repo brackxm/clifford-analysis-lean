@@ -5,12 +5,13 @@ Authors: Michael Brackx
 -/
 module
 
-public import ClassicalAnalysis.DiracWeyl.HermitianComplexForms
 public import ClassicalAnalysis.DiracWeyl.HermitianPolynomialPrimitive
 public import ClassicalAnalysis.PotentialTheory.TeodorescuSmooth
 public import CliffordAnalysis.FunctionTheory.ConjugatePrimitive
 public import CliffordAnalysis.FunctionTheory.HarmonicPotentialField
 public import CliffordAnalysis.Hermitian.ConjugatePair
+public import ClassicalAnalysis.DiracWeyl.ConjugatePairExistence
+public import CliffordAnalysis.Hermitian.DbarPoincare
 
 /-!
 # [BDeSLS13]: On primitives and conjugate harmonic pairs in Hermitean Clifford analysis
@@ -74,13 +75,37 @@ Where the formal statement departs from the paper:
   `−½`. In the line computing `∂*F̃` the coefficient `∂_{zⱼ}φ` is `∂_{z̄ⱼ}φ`, as the definition of
   `∂*` gives; the result `(∂_z† F)~ = ∂*F̃` stands.
 
-Not stated: the statements resting on the `∂̄`-problem on (strictly) pseudoconvex domains —
-Theorems 4', 5 (both), 5', 6, 6', Lemmas 2', 3 (p. 11) and 4, Theorems 7, 7', the existence parts
-of Theorems 3, 9, 9' and Corollaries 1–3 —, since the library has neither pseudoconvexity nor the
-`∂̄`-problem (Hörmander's `L²` estimates or the Henkin–Leiterer integral formulae). The algebra of
-the proof of Theorem 5' is `exists_primitive_of_laplacian`, for any two operators of square zero.
+* Theorems 4', 5 (both), 5', 6, 6', 7, 7' and the existence parts of Corollaries 1–3 are stated
+  with "`Ω` pseudoconvex" read as "`Ω` an open polydisc of positive radii or `ℂⁿ`"
+  (`PolydiscOrUniv`), where the `∂̄`-problem is solved by Hörmander's Theorem 2.3.3
+  (`ClassicalAnalysis/SeveralComplex/PolydiscExhaustion.lean`) and Poisson's equation by
+  `lapSurj`; a `(p, q)`-form is the family of its coefficients `ω_{J,K}` of `dz_J ∧ dz̄_K`, smooth
+  on `Ω` and set to `0` off it (`BiForm`, `ClassicalAnalysis/SeveralComplex/BigradedForms.lean`),
+  with `∂`, `∂̄`, `∂*`, `∂̄*` by their coordinate formulas; a smooth `𝕊ₙ`-valued function is an
+  element of `smoothOn Ω ⊗ ⋀ℂⁿ` with the Hermitean Dirac–Weyl system of `fockDiracWeyl`
+  (`smoothFockDW`), `𝕊ₙ^{(r)}`-valued meaning `∑ 𝔣ⱼ†𝔣ⱼ F = r F`; Theorems 6, 6' are stated with
+  `q − 1`, `p − 1` read as `q`, `p`, and with `q < n`, `p < n` (for `q = n`, resp. `p = n`, the
+  solution would be `0`); Theorem 7 for `r ≥ 1` and Theorem 7' for `r < n`, Corollaries 1 and 2 for
+  `1 ≤ r ≤ n`, resp. `r < n`, and Corollary 3 for `1 ≤ r < n`, as Theorems 8, 8' above (the spaces
+  `𝕊ₙ^{(r−1)}`, `𝕊ₙ^{(r+1)}` being `{0}` otherwise).
 
-The section *Errata* states the printed forms that fail (`decisions.md` D25); the reader guide's
+* The existence parts of Theorems 3, 9 and 9' are stated on a polydisc `D = ∏ⱼ B(cⱼ, Rⱼ)` of
+  `ℂⁿ` (here `ℂ^{n+1}`, `n ≥ 1`) and on every concentric `Ω₀ = ∏ⱼ B(cⱼ, R'ⱼ)`, `0 < R'ⱼ < Rⱼ`:
+  Theorem 3's `Ω₀ = Ωₙ × Ω̃` with `Ω̄₀ ⊂ Ω` is read with `Ωₙ` a disc and `Ω̃` a polydisc
+  (pseudoconvex, not strictly), and Theorems 9 and 9', stated on an `Ω` with simply connected
+  `zₙ`-slices and pseudoconvex `z̃`-slices, are read on such an `Ω₀` (the potential exists on `Ω₀`);
+  `g⁰` restricted to `Ω₀` is `fockRestrict`. They are stated for `g⁰` (resp. `g¹`)
+  `𝕊^{(r)}`-valued with `r ≥ 1` (resp. `r < n`): as printed, for every `g⁰` (resp. `g¹`) with
+  values in `⋀†(𝔣₁†, …, 𝔣ₙ₋₁†) I`, they fail for `g⁰ = zₙI` (resp. `g¹ = z̄ₙ𝔣₁† ⋯ 𝔣ₙ₋₁†I`)
+  (`theorem_3_existence_printed`, `theorem_9_existence_printed`,
+  `theorem_9_prime_existence_printed`).
+
+Not stated: Lemmas 2', 3 (p. 11) and 4, which name the Koppelman–Leray transform of a strictly
+pseudoconvex set and its bounded solutions (Henkin–Leiterer; not formalized). The general
+pseudoconvex `Ω` of Theorems 4'–7', Corollaries 1–3 and the existence parts of Theorems 3, 9 and 9'
+is not formalized either.
+
+The section *Errata* states the printed forms that fail; the reader guide's
 errata list them with the corrected forms.
 
 This file is [BDeSLS13]'s reference key: `references.md` points here and records how the paper was
@@ -480,6 +505,194 @@ theorem section_4_dictionary_printed (F : ExtForms N n) :
 
 end Dictionary
 
+/-! ## §4: the Poincaré lemmata of `∂̄`, `∂`, `∂̄*`, `∂*` (pp. 10–11) -/
+
+section Poincare
+
+open TopologicalSpace SeveralComplex
+
+/-- **[BDeSLS13, Theorem 5], p. 10** ("well known"), `Ω` an open polydisc or `ℂⁿ`: a smooth
+`∂̄`-closed `(p, q + 1)`-form `φ` is `∂̄ψ` for a smooth `(p, q)`-form `ψ`. -/
+theorem theorem_5_p10 {n : ℕ} {U : Opens (Fin n → ℂ)} (hU : PolydiscOrUniv U) {p q : ℕ}
+    {φ : BiForm U} (hφ : IsBideg p (q + 1) φ) (hcl : biDbar U φ = 0) :
+    ∃ ψ, IsBideg p q ψ ∧ biDbar U ψ = φ :=
+  exists_biDbar_eq hU.dbarSolvable hφ hcl
+
+/-- **[BDeSLS13, Theorem 4'], p. 10**, `Ω` an open polydisc or `ℂⁿ`: a smooth `∂`-closed
+`(p + 1, q)`-form `φ` is `∂ψ` for a smooth `(p, q)`-form `ψ`. -/
+theorem theorem_4_prime {n : ℕ} {U : Opens (Fin n → ℂ)} (hU : PolydiscOrUniv U) {p q : ℕ}
+    {φ : BiForm U} (hφ : IsBideg (p + 1) q φ) (hcl : biDel U φ = 0) :
+    ∃ ψ, IsBideg p q ψ ∧ biDel U ψ = φ :=
+  exists_biDel_eq hU.dbarSolvable hφ hcl
+
+/-- **[BDeSLS13, Theorem 5], p. 11**, `Ω` an open polydisc or `ℂⁿ`: a smooth `∂̄`-closed
+`(p, q + 1)`-form `φ` is `∂̄ψ` for a smooth `(p, q)`-form `ψ` with `∂̄*ψ = 0`. -/
+theorem theorem_5_p11 {n : ℕ} (hn : 1 ≤ n) {U : Opens (Fin n → ℂ)} (hU : PolydiscOrUniv U)
+    {p q : ℕ} {φ : BiForm U} (hφ : IsBideg p (q + 1) φ) (hcl : biDbar U φ = 0) :
+    ∃ ψ, IsBideg p q ψ ∧ biDbar U ψ = φ ∧ biDbarStar U ψ = 0 :=
+  exists_biDbar_eq_biDbarStar_eq_zero hU.dbarSolvable (lapSurj hn U) hφ hcl
+
+/-- **[BDeSLS13, Theorem 5'], p. 11**, `Ω` an open polydisc or `ℂⁿ`: a smooth `∂`-closed
+`(p + 1, q)`-form `φ` is `∂ψ` for a smooth `(p, q)`-form `ψ` with `∂*ψ = 0`. -/
+theorem theorem_5_prime {n : ℕ} (hn : 1 ≤ n) {U : Opens (Fin n → ℂ)} (hU : PolydiscOrUniv U)
+    {p q : ℕ} {φ : BiForm U} (hφ : IsBideg (p + 1) q φ) (hcl : biDel U φ = 0) :
+    ∃ ψ, IsBideg p q ψ ∧ biDel U ψ = φ ∧ biDelStar U ψ = 0 :=
+  exists_biDel_eq_biDelStar_eq_zero hU.dbarSolvable (lapSurj hn U) hφ hcl
+
+/-- **[BDeSLS13, Theorem 6], p. 11**, `Ω` an open polydisc or `ℂⁿ`, the paper's `q − 1` read as
+`q`, `q < n`: a smooth `∂̄*`-closed `(p, q)`-form `φ` is `∂̄*ψ` for a smooth `(p, q + 1)`-form
+`ψ` with `∂̄ψ = 0`. -/
+theorem theorem_6 {n : ℕ} (hn : 1 ≤ n) {U : Opens (Fin n → ℂ)} (hU : PolydiscOrUniv U)
+    {p q : ℕ} (hq : q + 1 ≤ n) {φ : BiForm U} (hφ : IsBideg p q φ) (hcl : biDbarStar U φ = 0) :
+    ∃ ψ, IsBideg p (q + 1) ψ ∧ biDbarStar U ψ = φ ∧ biDbar U ψ = 0 :=
+  exists_biDbarStar_eq_biDbar_eq_zero hU.dbarSolvable (lapSurj hn U) hq hφ hcl
+
+/-- **[BDeSLS13, Theorem 6'], p. 11**, `Ω` an open polydisc or `ℂⁿ`, the paper's `p − 1` read as
+`p`, `p < n`: a smooth `∂*`-closed `(p, q)`-form `φ` is `∂*ψ` for a smooth `(p + 1, q)`-form `ψ`
+with `∂ψ = 0`. -/
+theorem theorem_6_prime {n : ℕ} (hn : 1 ≤ n) {U : Opens (Fin n → ℂ)} (hU : PolydiscOrUniv U)
+    {p q : ℕ} (hp : p + 1 ≤ n) {φ : BiForm U} (hφ : IsBideg p q φ) (hcl : biDelStar U φ = 0) :
+    ∃ ψ, IsBideg (p + 1) q ψ ∧ biDelStar U ψ = φ ∧ biDel U ψ = 0 :=
+  exists_biDelStar_eq_biDel_eq_zero hU.dbarSolvable (lapSurj hn U) hp hφ hcl
+
+/-- **[BDeSLS13, Theorem 7], p. 14**, `Ω` an open polydisc or `ℂⁿ`: a smooth `𝕊ₙ^{(r+1)}`-valued
+`F` with `∂_z F = 0` is `∂_z G` for a smooth `𝕊ₙ^{(r)}`-valued `G` with `∂_z† G = 0`. -/
+theorem theorem_7 {n : ℕ} (hn : 1 ≤ n) {U : Opens (Fin n → ℂ)} (hU : PolydiscOrUniv U) {r : ℕ}
+    {F : ExtForms (SmoothOn U) n}
+    (hF : (smoothFockDW U).spinEuler F = ((r + 1 : ℕ) : ℂ) • F)
+    (hD : (smoothFockDW U).hDirac F = 0) :
+    ∃ G, (smoothFockDW U).spinEuler G = (r : ℂ) • G ∧ (smoothFockDW U).hDirac G = F ∧
+      (smoothFockDW U).hDiracDagger G = 0 :=
+  exists_hDirac_eq_hDiracDagger_eq_zero hU.dbarSolvable (lapSurj hn U) hF hD
+
+/-- **[BDeSLS13, Theorem 7'], p. 14**, `Ω` an open polydisc or `ℂⁿ`, `r < n`: a smooth
+`𝕊ₙ^{(r)}`-valued `F` with `∂_z† F = 0` is `∂_z† G` for a smooth `𝕊ₙ^{(r+1)}`-valued `G` with
+`∂_z G = 0`. -/
+theorem theorem_7_prime {n : ℕ} (hn : 1 ≤ n) {U : Opens (Fin n → ℂ)} (hU : PolydiscOrUniv U)
+    {r : ℕ} (hr : r + 1 ≤ n) {F : ExtForms (SmoothOn U) n}
+    (hF : (smoothFockDW U).spinEuler F = (r : ℂ) • F)
+    (hD : (smoothFockDW U).hDiracDagger F = 0) :
+    ∃ G, (smoothFockDW U).spinEuler G = ((r + 1 : ℕ) : ℂ) • G ∧
+      (smoothFockDW U).hDiracDagger G = F ∧ (smoothFockDW U).hDirac G = 0 :=
+  exists_hDiracDagger_eq_hDirac_eq_zero hU.dbarSolvable (lapSurj hn U) hr hF hD
+
+/-- **[BDeSLS13, Corollary 1 (i)–(iv)], p. 14**, `Ω` an open polydisc or `ℂⁿ`: for a smooth
+`𝕊ₙ^{(r+1)}`-valued `F₀` with `∂_z F₀ = 0`, `r < n`, a sequence of smooth functions with
+(i) `∂_z F₂ₖ₊₁ = F₂ₖ`, (ii) `∂_z† F₂ₖ₊₁ = 0`, (iii) `∂_z F₂ₖ₊₂ = 0`, (iv) `∂_z† F₂ₖ₊₂ = F₂ₖ₊₁`, the
+odd terms `𝕊ₙ^{(r)}`-valued, the even ones `𝕊ₙ^{(r+1)}`-valued; (v)–(vi) are `corollary_1`. -/
+theorem corollary_1_existence {n : ℕ} (hn : 1 ≤ n) {U : Opens (Fin n → ℂ)}
+    (hU : PolydiscOrUniv U) {r : ℕ} (hr : r + 1 ≤ n) {F₀ : ExtForms (SmoothOn U) n}
+    (hF₀ : (smoothFockDW U).spinEuler F₀ = ((r + 1 : ℕ) : ℂ) • F₀)
+    (hD : (smoothFockDW U).hDirac F₀ = 0) :
+    ∃ F : ℕ → ExtForms (SmoothOn U) n, F 0 = F₀ ∧ ∀ k,
+      ((smoothFockDW U).spinEuler (F (2 * k + 1)) = (r : ℂ) • F (2 * k + 1) ∧
+        (smoothFockDW U).hDirac (F (2 * k + 1)) = F (2 * k) ∧
+        (smoothFockDW U).hDiracDagger (F (2 * k + 1)) = 0) ∧
+      ((smoothFockDW U).spinEuler (F (2 * k + 2)) = ((r + 1 : ℕ) : ℂ) • F (2 * k + 2) ∧
+        (smoothFockDW U).hDirac (F (2 * k + 2)) = 0 ∧
+        (smoothFockDW U).hDiracDagger (F (2 * k + 2)) = F (2 * k + 1)) :=
+  exists_hDirac_chain hU.dbarSolvable (lapSurj hn U) hr hF₀ hD
+
+/-- **[BDeSLS13, Corollary 2 (i)–(iv)], p. 15**, `Ω` an open polydisc or `ℂⁿ`: for a smooth
+`𝕊ₙ^{(r)}`-valued `G₀` with `∂_z† G₀ = 0`, `r < n`, a sequence of smooth functions with
+(i) `∂_z† G₂ₖ₊₁ = G₂ₖ`, (ii) `∂_z G₂ₖ₊₁ = 0`, (iii) `∂_z† G₂ₖ₊₂ = 0`, (iv) `∂_z G₂ₖ₊₂ = G₂ₖ₊₁`,
+the odd terms `𝕊ₙ^{(r+1)}`-valued, the even ones `𝕊ₙ^{(r)}`-valued; (v)–(vi) are
+`corollary_2`. -/
+theorem corollary_2_existence {n : ℕ} (hn : 1 ≤ n) {U : Opens (Fin n → ℂ)}
+    (hU : PolydiscOrUniv U) {r : ℕ} (hr : r + 1 ≤ n) {G₀ : ExtForms (SmoothOn U) n}
+    (hG₀ : (smoothFockDW U).spinEuler G₀ = (r : ℂ) • G₀)
+    (hD : (smoothFockDW U).hDiracDagger G₀ = 0) :
+    ∃ G : ℕ → ExtForms (SmoothOn U) n, G 0 = G₀ ∧ ∀ k,
+      ((smoothFockDW U).spinEuler (G (2 * k + 1)) = ((r + 1 : ℕ) : ℂ) • G (2 * k + 1) ∧
+        (smoothFockDW U).hDiracDagger (G (2 * k + 1)) = G (2 * k) ∧
+        (smoothFockDW U).hDirac (G (2 * k + 1)) = 0) ∧
+      ((smoothFockDW U).spinEuler (G (2 * k + 2)) = (r : ℂ) • G (2 * k + 2) ∧
+        (smoothFockDW U).hDiracDagger (G (2 * k + 2)) = 0 ∧
+        (smoothFockDW U).hDirac (G (2 * k + 2)) = G (2 * k + 1)) :=
+  exists_hDiracDagger_chain hU.dbarSolvable (lapSurj hn U) hr hG₀ hD
+
+/-- **[BDeSLS13, Corollary 3], p. 15**, `Ω` an open polydisc or `ℂⁿ`: for `M₀` smooth,
+`𝕊ₙ^{(r+1)}`-valued, `r + 2 ≤ n`, and Hermitean monogenic, and every `k ≥ 1`, a smooth `H` with
+`(∂_z∂_z†)^k H = M₀`, `(∂_z†∂_z)^k H = −M₀` and `(∂_z∂_z† + ∂_z†∂_z)^k H = 0`, i.e. `Δ^k H = 0`. -/
+theorem corollary_3_existence {n : ℕ} (hn : 1 ≤ n) {U : Opens (Fin n → ℂ)}
+    (hU : PolydiscOrUniv U) {r : ℕ} (hr : r + 2 ≤ n) {M₀ : ExtForms (SmoothOn U) n}
+    (hM₀ : (smoothFockDW U).spinEuler M₀ = ((r + 1 : ℕ) : ℂ) • M₀)
+    (hD : (smoothFockDW U).hDirac M₀ = 0) (hD' : (smoothFockDW U).hDiracDagger M₀ = 0) {k : ℕ}
+    (hk : 1 ≤ k) : ∃ H : ExtForms (SmoothOn U) n,
+      (((smoothFockDW U).hDirac * (smoothFockDW U).hDiracDagger) ^ k) H = M₀ ∧
+      (((smoothFockDW U).hDiracDagger * (smoothFockDW U).hDirac) ^ k) H = -M₀ ∧
+      (((smoothFockDW U).hDirac * (smoothFockDW U).hDiracDagger +
+        (smoothFockDW U).hDiracDagger * (smoothFockDW U).hDirac) ^ k) H = 0 :=
+  exists_polyharmonic_primitive hU.dbarSolvable (lapSurj hn U) hr hM₀ hD hD' hk
+
+/-- **[BDeSLS13, Theorem 3], p. 8**, existence, on a polydisc, `g⁰` `𝕊^{(r)}`-valued with `r ≥ 1`
+(`theorem_3_existence_printed`): for `g⁰` smooth on `D = ∏ⱼ B(cⱼ, Rⱼ) ⊆ ℂ^{n+1}` with values in
+`⋀†(𝔣₁†, …, 𝔣ₙ₋₁†) I`, harmonic and in `Ker ∂̃_z`, there is on `Ω₀ = ∏ⱼ B(cⱼ, R'ⱼ)`,
+`0 < R'ⱼ < Rⱼ`, a harmonic `g¹` with the same value space, in `Ker ∂̃_z†`, with `(g⁰, g¹)` a
+Hermitean conjugate pair. -/
+theorem theorem_3_existence {n : ℕ} (hn : 1 ≤ n) {c : Fin (n + 1) → ℂ} {R R' : Fin (n + 1) → ℝ}
+    (hR' : ∀ i, 0 < R' i) (hRR : ∀ i, R' i < R i) {r : ℕ} (hr : 1 ≤ r)
+    {g₀ : ExtForms (SmoothOn (openPolydiscOpens c R)) (n + 1)}
+    (hdeg : (smoothFockDW _).spinEuler g₀ = (r : ℂ) • g₀)
+    (h₀ : (smoothFockDW _).witt (Fin.last n) g₀ = 0)
+    (h31 : (smoothFockDW _).hDiracTilde g₀ = 0) (hΔ : (smoothFockDW _).laplacian g₀ = 0) :
+    ∃ g₁ : ExtForms (SmoothOn (openPolydiscOpens c R')) (n + 1),
+      (smoothFockDW _).witt (Fin.last n) g₁ = 0 ∧ (smoothFockDW _).hDiracDaggerTilde g₁ = 0 ∧
+      (smoothFockDW _).laplacian g₁ = 0 ∧
+      ((smoothFockDW _).hDirac (fockRestrict (openPolydiscOpens_le fun i => (hRR i).le) g₀ +
+          (smoothFockDW _).wittDagger (Fin.last n) g₁) = 0 ∧
+        (smoothFockDW _).hDiracDagger (fockRestrict (openPolydiscOpens_le fun i => (hRR i).le) g₀ +
+          (smoothFockDW _).wittDagger (Fin.last n) g₁) = 0) :=
+  exists_conjugatePair_polydisc hn hR' hRR hr hdeg h₀ h31 hΔ
+
+/-- **[BDeSLS13, Theorem 9], p. 18**, existence, on a polydisc, `g⁰` `𝕊^{(r)}`-valued with
+`r ≥ 1` (`theorem_9_existence_printed`): for `g⁰` as in Theorem 3 there is on `Ω₀` a potential of
+the first kind `H¹` with values in `⋀†(𝔣₁†, …, 𝔣ₙ₋₁†) I`: (i) harmonic and in `Ker ∂̃_z`, (ii)
+`g¹ = ∂̃_z† H¹` conjugate to `g⁰`, (iii) `g⁰ + 𝔣ₙ†g¹ = −∂_z†(𝔣ₙ†H¹)` `h`-monogenic. -/
+theorem theorem_9_existence {n : ℕ} (hn : 1 ≤ n) {c : Fin (n + 1) → ℂ} {R R' : Fin (n + 1) → ℝ}
+    (hR' : ∀ i, 0 < R' i) (hRR : ∀ i, R' i < R i) {r : ℕ} (hr : 1 ≤ r)
+    {g₀ : ExtForms (SmoothOn (openPolydiscOpens c R)) (n + 1)}
+    (hdeg : (smoothFockDW _).spinEuler g₀ = (r : ℂ) • g₀)
+    (h₀ : (smoothFockDW _).witt (Fin.last n) g₀ = 0)
+    (h31 : (smoothFockDW _).hDiracTilde g₀ = 0) (hΔ : (smoothFockDW _).laplacian g₀ = 0) :
+    ∃ H : ExtForms (SmoothOn (openPolydiscOpens c R')) (n + 1),
+      (smoothFockDW _).witt (Fin.last n) H = 0 ∧
+      ((smoothFockDW _).laplacian H = 0 ∧ (smoothFockDW _).hDiracTilde H = 0) ∧
+      ((smoothFockDW _).hDirac (fockRestrict (openPolydiscOpens_le fun i => (hRR i).le) g₀ +
+          (smoothFockDW _).wittDagger (Fin.last n) ((smoothFockDW _).hDiracDaggerTilde H)) = 0 ∧
+        (smoothFockDW _).hDiracDagger (fockRestrict (openPolydiscOpens_le fun i => (hRR i).le) g₀ +
+          (smoothFockDW _).wittDagger (Fin.last n) ((smoothFockDW _).hDiracDaggerTilde H)) = 0) ∧
+      fockRestrict (openPolydiscOpens_le fun i => (hRR i).le) g₀ +
+          (smoothFockDW _).wittDagger (Fin.last n) ((smoothFockDW _).hDiracDaggerTilde H) =
+        -(smoothFockDW _).hDiracDagger ((smoothFockDW _).wittDagger (Fin.last n) H) :=
+  exists_potential_first_kind_polydisc hn hR' hRR hr hdeg h₀ h31 hΔ
+
+/-- **[BDeSLS13, Theorem 9'], p. 19**, existence, on a polydisc, `g¹` `𝕊^{(r)}`-valued with
+`r < n` (`theorem_9_prime_existence_printed`): for `g¹` smooth on `D` with values in
+`⋀†(𝔣₁†, …, 𝔣ₙ₋₁†) I`, harmonic and in `Ker ∂̃_z†`, there is on `Ω₀` a potential of the second
+kind `H⁰` with the same value space: (i) harmonic and in `Ker ∂̃_z†`, (ii) `g⁰ = ∂̃_z H⁰`
+conjugate to `g¹`, (iii) `g⁰ + 𝔣ₙ†g¹ = ∂_z H⁰` `h`-monogenic. -/
+theorem theorem_9_prime_existence {n : ℕ} (hn : 1 ≤ n) {c : Fin (n + 1) → ℂ}
+    {R R' : Fin (n + 1) → ℝ} (hR' : ∀ i, 0 < R' i) (hRR : ∀ i, R' i < R i) {r : ℕ}
+    (hr : r + 1 ≤ n) {g₁ : ExtForms (SmoothOn (openPolydiscOpens c R)) (n + 1)}
+    (hdeg : (smoothFockDW _).spinEuler g₁ = (r : ℂ) • g₁)
+    (h₁ : (smoothFockDW _).witt (Fin.last n) g₁ = 0)
+    (h34 : (smoothFockDW _).hDiracDaggerTilde g₁ = 0) (hΔ : (smoothFockDW _).laplacian g₁ = 0) :
+    ∃ H : ExtForms (SmoothOn (openPolydiscOpens c R')) (n + 1),
+      ((smoothFockDW _).witt (Fin.last n) H = 0 ∧ (smoothFockDW _).laplacian H = 0 ∧
+        (smoothFockDW _).hDiracDaggerTilde H = 0) ∧
+      ((smoothFockDW _).hDirac ((smoothFockDW _).hDiracTilde H + (smoothFockDW _).wittDagger
+          (Fin.last n) (fockRestrict (openPolydiscOpens_le fun i => (hRR i).le) g₁)) = 0 ∧
+        (smoothFockDW _).hDiracDagger ((smoothFockDW _).hDiracTilde H +
+          (smoothFockDW _).wittDagger (Fin.last n)
+            (fockRestrict (openPolydiscOpens_le fun i => (hRR i).le) g₁)) = 0) ∧
+      (smoothFockDW _).hDiracTilde H + (smoothFockDW _).wittDagger (Fin.last n)
+          (fockRestrict (openPolydiscOpens_le fun i => (hRR i).le) g₁) =
+        (smoothFockDW _).hDirac H :=
+  exists_potential_second_kind_polydisc hn hR' hRR hr hdeg h₁ h34 hΔ
+
+end Poincare
+
 /-! ## §4: chains of primitives (pp. 14–16) -/
 
 section Chains
@@ -608,6 +821,56 @@ theorem theorem_9_prime_printed {n : ℕ} (hn : 0 < n) :
       (smoothDiracWeylC (n + 1 + (n + 1))).hDiracDagger
         ((smoothDiracWeylC (n + 1 + (n + 1))).hDirac (F₀ + V)) = 0 :=
   smoothDiracWeylC_not_potential_second_kind_printed hn
+
+section PrintedExistence
+
+open TopologicalSpace SeveralComplex
+
+/-- **[BDeSLS13, Theorem 3], p. 8**, as printed, existence for every `g⁰` with values in
+`⋀†(𝔣₁†, …, 𝔣ₙ₋₁†) I`, harmonic and in `Ker ∂̃_z`: it fails for `g⁰ = zₙI` (on the polydisc of
+radii `2`, `Ω₀` that of radii `1`), since `∂̃_z g¹` has no scalar part while `∂_{zₙ} g⁰ = I`; the
+degree condition of `theorem_3_existence` excludes it. -/
+theorem theorem_3_existence_printed {n : ℕ} :
+    ¬ ∀ (c : Fin (n + 1) → ℂ) (R R' : Fin (n + 1) → ℝ), (∀ i, 0 < R' i) →
+      ∀ (hRR : ∀ i, R' i < R i) (g₀ : ExtForms (SmoothOn (openPolydiscOpens c R)) (n + 1)),
+      (smoothFockDW _).witt (Fin.last n) g₀ = 0 → (smoothFockDW _).hDiracTilde g₀ = 0 →
+      (smoothFockDW _).laplacian g₀ = 0 →
+      ∃ g₁ : ExtForms (SmoothOn (openPolydiscOpens c R')) (n + 1),
+        (smoothFockDW _).witt (Fin.last n) g₁ = 0 ∧
+        (smoothFockDW _).hDirac (fockRestrict (openPolydiscOpens_le fun i => (hRR i).le) g₀ +
+          (smoothFockDW _).wittDagger (Fin.last n) g₁) = 0 :=
+  not_forall_exists_conjugatePair_polydisc
+
+/-- **[BDeSLS13, Theorem 9], p. 18**, as printed, existence for every `g⁰` as in Theorem 3: it
+fails for `g⁰ = zₙI`, which has no conjugate `g¹ = ∂̃_z† H¹`. -/
+theorem theorem_9_existence_printed {n : ℕ} :
+    ¬ ∀ (c : Fin (n + 1) → ℂ) (R R' : Fin (n + 1) → ℝ), (∀ i, 0 < R' i) →
+      ∀ (hRR : ∀ i, R' i < R i) (g₀ : ExtForms (SmoothOn (openPolydiscOpens c R)) (n + 1)),
+      (smoothFockDW _).witt (Fin.last n) g₀ = 0 → (smoothFockDW _).hDiracTilde g₀ = 0 →
+      (smoothFockDW _).laplacian g₀ = 0 →
+      ∃ H : ExtForms (SmoothOn (openPolydiscOpens c R')) (n + 1),
+        (smoothFockDW _).witt (Fin.last n) H = 0 ∧
+        (smoothFockDW _).hDirac (fockRestrict (openPolydiscOpens_le fun i => (hRR i).le) g₀ +
+          (smoothFockDW _).wittDagger (Fin.last n) ((smoothFockDW _).hDiracDaggerTilde H)) = 0 :=
+  not_forall_exists_potential_first_kind_polydisc
+
+/-- **[BDeSLS13, Theorem 9'], p. 19**, as printed, existence for every `g¹` with values in
+`⋀†(𝔣₁†, …, 𝔣ₙ₋₁†) I`, harmonic and in `Ker ∂̃_z†`: it fails for
+`g¹ = z̄ₙ𝔣₁† ⋯ 𝔣ₙ₋₁†I`, since `∂̃_z†(∂̃_z H⁰)` has no component of top degree while
+`∂_{z̄ₙ} g¹ = 𝔣₁† ⋯ 𝔣ₙ₋₁†I`; the degree condition of `theorem_9_prime_existence` excludes it. -/
+theorem theorem_9_prime_existence_printed {n : ℕ} :
+    ¬ ∀ (c : Fin (n + 1) → ℂ) (R R' : Fin (n + 1) → ℝ), (∀ i, 0 < R' i) →
+      ∀ (hRR : ∀ i, R' i < R i) (g₁ : ExtForms (SmoothOn (openPolydiscOpens c R)) (n + 1)),
+      (smoothFockDW _).witt (Fin.last n) g₁ = 0 → (smoothFockDW _).hDiracDaggerTilde g₁ = 0 →
+      (smoothFockDW _).laplacian g₁ = 0 →
+      ∃ H : ExtForms (SmoothOn (openPolydiscOpens c R')) (n + 1),
+        (smoothFockDW _).witt (Fin.last n) H = 0 ∧
+        (smoothFockDW _).hDiracDagger ((smoothFockDW _).hDiracTilde H +
+          (smoothFockDW _).wittDagger (Fin.last n)
+            (fockRestrict (openPolydiscOpens_le fun i => (hRR i).le) g₁)) = 0 :=
+  not_forall_exists_potential_second_kind_polydisc
+
+end PrintedExistence
 
 /-- **[BDeSLS13, Lemma 1], p. 2**, as printed, with the kernel `1/(w − z̄)`: `F̃(z) = T[f](z̄)`, so
 `∂_z F̃(z) = f(z̄)`; for `f(w) = w`, `Ω = ℂ`, `Ω₀` the unit square and `z = i/2`, `∂_z F̃ = −i/2`. -/

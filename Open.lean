@@ -10,7 +10,7 @@ module
 
 The sources' numbered results the library does not yet prove are stated, as the sources state
 them and proved by `sorry`, in `Open/F.lean` next to its source file
-`CliffordAnalysis/Literature/F.lean` (decision D24), both named by authors, year and topic (D23);
+`CliffordAnalysis/Literature/F.lean`, both named by authors, year and topic;
 when a result is proved it moves to the `Literature` file. Nothing imports these files; this root module keeps the `Open` library
 buildable when none is left.
 -/

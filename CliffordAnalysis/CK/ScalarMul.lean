@@ -18,8 +18,8 @@ polynomial tensor factor, so the spatial Clifford algebra remains fixed.
 The distinguished time coordinate enters the series through the scalar
 polynomials `ckSeriesScalar` built in `CliffordAnalysis.CK.Series`, which are
 multiplied in with `ckScalarPolynomialMul`.  No time power is formed *here*:
-this file was named `TimePower.lean` until 2026-09-22, which audit part 8
-recorded as `P16`, because the name described the consumer rather than the
+this file was named `TimePower.lean` until 2026-09-22, a name the review
+found misleading, because the name described the consumer rather than the
 contents.
 -/
 

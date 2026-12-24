@@ -78,7 +78,7 @@ Where the formal statement departs from the paper:
   (p. 11), which has `E(x − y)(ψ_B∂̌)`: the theorems are stated in the derived order.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25).
+its failure, each proved by one declaration.
 
 This file is [BDeSSV09]'s reference key: `references.md` points here and records how the paper
 was read.

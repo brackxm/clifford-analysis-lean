@@ -51,7 +51,7 @@ In Remark 5, (1) is stated for the paravector `U + ∑ⱼ eⱼVⱼ` at a point, 
 [BD03, Remarks 2.1 and 2.3] states the same field.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
+its failure, each proved by one declaration; the README's errors found in the
 sources lists them with the corrected forms.
 
 This file is [BDS02]'s reference key: `references.md` points here and records how the paper was read.

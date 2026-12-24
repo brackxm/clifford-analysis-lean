@@ -159,18 +159,18 @@ private theorem restrictLast_hzDagger_hz_apply (y : HPoly A (k + 1 + 1)) :
     (T𝔊).hzDagger ((T𝔊).hz y) = hzMulOp A (zlNormSq (k + 1)) y - (T𝔊).hz ((T𝔊).hzDagger y) := by
   rw [restrictLast_hz_hzDagger_apply]; abel
 
-private theorem restrictLast_hz_hz_apply (y : HPoly A (k + 1 + 1)) : (T𝔊).hz ((T𝔊).hz y) = 0 := by
+theorem restrictLast_hz_hz_apply (y : HPoly A (k + 1 + 1)) : (T𝔊).hz ((T𝔊).hz y) = 0 := by
   simpa [mul_apply_eq_comp] using LinearMap.congr_fun (T𝔊).hz_mul_hz y
 
-private theorem restrictLast_hzDagger_hzDagger_apply (y : HPoly A (k + 1 + 1)) :
+theorem restrictLast_hzDagger_hzDagger_apply (y : HPoly A (k + 1 + 1)) :
     (T𝔊).hzDagger ((T𝔊).hzDagger y) = 0 := by
   simpa [mul_apply_eq_comp] using LinearMap.congr_fun (T𝔊).hzDagger_mul_hzDagger y
 
-private theorem wittDagger_last_wittDagger_last_apply (y : HPoly A (k + 1 + 1)) :
+theorem wittDagger_last_wittDagger_last_apply (y : HPoly A (k + 1 + 1)) :
     (hPolyDW 𝔊).wittDagger (Fin.last (k + 1)) ((hPolyDW 𝔊).wittDagger (Fin.last (k + 1)) y) = 0 := by
   simpa [mul_apply_eq_comp] using LinearMap.congr_fun ((hPolyDW 𝔊).wittDagger_mul_self _) y
 
-private theorem witt_last_witt_last_apply (y : HPoly A (k + 1 + 1)) :
+theorem witt_last_witt_last_apply (y : HPoly A (k + 1 + 1)) :
     (hPolyDW 𝔊).witt (Fin.last (k + 1)) ((hPolyDW 𝔊).witt (Fin.last (k + 1)) y) = 0 := by
   simpa [mul_apply_eq_comp] using LinearMap.congr_fun ((hPolyDW 𝔊).witt_mul_self _) y
 
@@ -530,7 +530,8 @@ theorem brX_mem_hPolyHom (r a b c d : ℕ) {M : HPoly A (k + 1 + 1)}
     (hzMulOp_embFactor_mem ?_))) (Submodule.smul_mem _ _ (sub_mem (hzMulOp_embFactor_mem ?_)
       (Submodule.smul_mem _ _ (hzMulOp_embFactor_mem ?_)))) <;> push_cast <;> assumption
 
-private theorem brXd_mem_hPolyHom (r a b c d : ℕ) {M : HPoly A (k + 1 + 1)}
+/-- `X^{n,r,r−1}_{a,b,c,d}` maps bidegree `(c, d)` to bidegree `(a, b)`. -/
+theorem brXd_mem_hPolyHom (r a b c d : ℕ) {M : HPoly A (k + 1 + 1)}
     (hM : M ∈ hPolyHom A (k + 1 + 1) c d) : brXd 𝔊 r a b c d M ∈ hPolyHom A (k + 1 + 1) a b := by
   rw [brXd_apply]
   have hf := wittDagger_mem_hPolyHom (𝔊 := 𝔊) (Fin.last (k + 1)) hM
@@ -1367,7 +1368,7 @@ private theorem embFactor_two_1_1_0_1 : embFactor (0 + 1) 1 1 0 1 = (z₂ : HZPo
     z₁c, z₂c, zlVar, zcLastVar, zlcVar, zLastVar, show (C 2 : HZPoly 2) = 2 from map_ofNat C 2]
 
 
-private theorem tmul_add_tmul_eq {P Q P' Q' : HZPoly (0 + 1 + 1)} {x y : A} (h1 : P = P') (h2 : Q = Q') :
+theorem tmul_add_tmul_eq {P Q P' Q' : HZPoly (0 + 1 + 1)} {x y : A} (h1 : P = P') (h2 : Q = Q') :
     P ⊗ₜ[ℂ] x + Q ⊗ₜ[ℂ] y = P' ⊗ₜ[ℂ] x + Q' ⊗ₜ[ℂ] y := by
   rw [h1, h2]
 

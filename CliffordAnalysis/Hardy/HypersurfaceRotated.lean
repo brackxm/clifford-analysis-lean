@@ -26,8 +26,9 @@ the kernel `E|` and the twisted normal `ν|` of Hermitean Clifford analysis.
   `rotCauchy_of_mem_domainOuter`);
 * the **rotated Hilbert transform** `H_s[u] = s H[s̄ u s] s̄` (`rotHilbert`) is the principal value
   `2 lim ∫_{|ζ − ξ| > ε} E_s(ζ − ξ) ν_s(ζ) u(ζ) dS(ζ)` (`tendsto_two_smul_rotCauchyTrunc`), and the
-  **Plemelj–Sokhotzki formulae** `C_s[u] → ±½ u + ½ H_s[u]` hold
-  (`tendsto_rotCauchy_domainInner`, `tendsto_rotCauchy_domainOuter`);
+  **Plemelj–Sokhotzki formulae** `C_s[u] → ±½ u + ½ H_s[u]` hold, for `ν`-Hölder densities
+  (`tendsto_rotCauchy_domainInner_of_holderOnWith`, `tendsto_rotCauchy_domainOuter_of_holderOnWith`;
+  the Lipschitz statements their case `ν = 1`);
 * on `L²(∂Ω)`: `s (·) s̄` is a unitary `spinAdL2` and `H_s = s H s̄ (·) s s̄` with `ν_s` gives the
   Hilbert involution `rotHilbertData` (bounded, `H_s² = 1`, `H_s* = ν_s H_s ν_s`), agreeing with the
   principal value on Lipschitz densities (`rotHilbertData_H_boundaryL2`), with the boundary values
@@ -174,31 +175,63 @@ theorem tendsto_two_smul_rotCauchyTrunc {D : SmoothDomain (n + 1)} (s : 𝕊) (h
   refine (h.congr fun ε => ?_).trans (by rw [rotHilbert, spinAdCoord_apply])
   simp only [Function.comp_apply, map_smul, spinAdCoord_apply, rotCauchyTrunc_eq]
 
-/-- **The Plemelj–Sokhotzki formula from inside** (3.3): `C_s[u](x) → ½u(ξ) + ½H_s[u](ξ)`. -/
-theorem tendsto_rotCauchy_domainInner {D : SmoothDomain (n + 1)} (s : 𝕊) (hn : 2 ≤ n + 1) {L : NNReal}
-    {u : EuclideanSpace ℝ (Fin (n + 1)) → 𝔸} (hu : LipschitzOnWith L (fun ζ => 𝔈 (u ζ)) D.boundary)
+/-- `𝔈 ∘ s̄ u s` is `ν`-Hölder when `𝔈 ∘ u` is. -/
+theorem holderOnWith_spinAd (s : 𝕊) {L ν : NNReal} {u : EuclideanSpace ℝ (Fin (n + 1)) → 𝔸}
+    {S : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hu : HolderOnWith L ν (fun ζ => 𝔈 (u ζ)) S) :
+    HolderOnWith (‖(spinAdCoord s).toContinuousLinearMap‖₊ * L ^ (1 : ℝ)) ν
+      (fun ζ => 𝔈 (spinAd s (u ζ))) S := by
+  have := (holderWith_one.2 (spinAdCoord s).toContinuousLinearMap.lipschitzWith).comp_holderOnWith hu
+  simpa [Function.comp_def, spinAdCoord_apply] using this
+
+/-- **The Plemelj–Sokhotzki formula from inside** (3.3) for a `ν`-Hölder density, `0 < ν ≤ 1`:
+`C_s[u](x) → ½u(ξ) + ½H_s[u](ξ)`. -/
+theorem tendsto_rotCauchy_domainInner_of_holderOnWith {D : SmoothDomain (n + 1)} (s : 𝕊)
+    (hn : 2 ≤ n + 1) {L ν : NNReal} (hν : 0 < ν) (hν1 : ν ≤ 1)
+    {u : EuclideanSpace ℝ (Fin (n + 1)) → 𝔸} (hu : HolderOnWith L ν (fun ζ => 𝔈 (u ζ)) D.boundary)
     {ξ : EuclideanSpace ℝ (Fin (n + 1))} (hξ : ξ ∈ D.boundary) :
     Tendsto (cliffordCoordinates (rotCauchy D s u)) (𝓝[domainInner D] (𝔢 ξ))
       (𝓝 (𝔈 ((2 : ℝ)⁻¹ • u ξ + (2 : ℝ)⁻¹ • rotHilbert D s u ξ))) := by
   have h := ((spinAdCoord s).continuous.tendsto _).comp
-    (tendsto_hypersurfaceCauchy_domainInner D hn (lipschitzOnWith_spinAd (star s) hu) hξ)
+    (tendsto_hypersurfaceCauchy_domainInner_of_holderOnWith D hn hν hν1
+      (holderOnWith_spinAd (star s) hu) hξ)
   convert h using 1
   · funext x
     simp [cliffordCoordinates_apply, rotCauchy_eq, spinAdCoord_apply]
   · simp only [spinAdCoord_apply, map_add, map_smul, spinAd_spinAd_star, rotHilbert]
 
-/-- **The Plemelj–Sokhotzki formula from outside** (3.3): `C_s[u](x) → −½u(ξ) + ½H_s[u](ξ)`. -/
-theorem tendsto_rotCauchy_domainOuter {D : SmoothDomain (n + 1)} (s : 𝕊) (hn : 2 ≤ n + 1) {L : NNReal}
+/-- **The Plemelj–Sokhotzki formula from inside** (3.3): `C_s[u](x) → ½u(ξ) + ½H_s[u](ξ)`
+(the case `ν = 1` of `tendsto_rotCauchy_domainInner_of_holderOnWith`). -/
+theorem tendsto_rotCauchy_domainInner {D : SmoothDomain (n + 1)} (s : 𝕊) (hn : 2 ≤ n + 1) {L : NNReal}
     {u : EuclideanSpace ℝ (Fin (n + 1)) → 𝔸} (hu : LipschitzOnWith L (fun ζ => 𝔈 (u ζ)) D.boundary)
+    {ξ : EuclideanSpace ℝ (Fin (n + 1))} (hξ : ξ ∈ D.boundary) :
+    Tendsto (cliffordCoordinates (rotCauchy D s u)) (𝓝[domainInner D] (𝔢 ξ))
+      (𝓝 (𝔈 ((2 : ℝ)⁻¹ • u ξ + (2 : ℝ)⁻¹ • rotHilbert D s u ξ))) :=
+  tendsto_rotCauchy_domainInner_of_holderOnWith s hn one_pos le_rfl (holderOnWith_one.2 hu) hξ
+
+/-- **The Plemelj–Sokhotzki formula from outside** (3.3) for a `ν`-Hölder density, `0 < ν ≤ 1`:
+`C_s[u](x) → −½u(ξ) + ½H_s[u](ξ)`. -/
+theorem tendsto_rotCauchy_domainOuter_of_holderOnWith {D : SmoothDomain (n + 1)} (s : 𝕊)
+    (hn : 2 ≤ n + 1) {L ν : NNReal} (hν : 0 < ν) (hν1 : ν ≤ 1)
+    {u : EuclideanSpace ℝ (Fin (n + 1)) → 𝔸} (hu : HolderOnWith L ν (fun ζ => 𝔈 (u ζ)) D.boundary)
     {ξ : EuclideanSpace ℝ (Fin (n + 1))} (hξ : ξ ∈ D.boundary) :
     Tendsto (cliffordCoordinates (rotCauchy D s u)) (𝓝[domainOuter D] (𝔢 ξ))
       (𝓝 (𝔈 (-((2 : ℝ)⁻¹ • u ξ) + (2 : ℝ)⁻¹ • rotHilbert D s u ξ))) := by
   have h := ((spinAdCoord s).continuous.tendsto _).comp
-    (tendsto_hypersurfaceCauchy_domainOuter D hn (lipschitzOnWith_spinAd (star s) hu) hξ)
+    (tendsto_hypersurfaceCauchy_domainOuter_of_holderOnWith D hn hν hν1
+      (holderOnWith_spinAd (star s) hu) hξ)
   convert h using 1
   · funext x
     simp [cliffordCoordinates_apply, rotCauchy_eq, spinAdCoord_apply]
   · simp only [spinAdCoord_apply, map_add, map_neg, map_smul, spinAd_spinAd_star, rotHilbert]
+
+/-- **The Plemelj–Sokhotzki formula from outside** (3.3): `C_s[u](x) → −½u(ξ) + ½H_s[u](ξ)`
+(the case `ν = 1` of `tendsto_rotCauchy_domainOuter_of_holderOnWith`). -/
+theorem tendsto_rotCauchy_domainOuter {D : SmoothDomain (n + 1)} (s : 𝕊) (hn : 2 ≤ n + 1) {L : NNReal}
+    {u : EuclideanSpace ℝ (Fin (n + 1)) → 𝔸} (hu : LipschitzOnWith L (fun ζ => 𝔈 (u ζ)) D.boundary)
+    {ξ : EuclideanSpace ℝ (Fin (n + 1))} (hξ : ξ ∈ D.boundary) :
+    Tendsto (cliffordCoordinates (rotCauchy D s u)) (𝓝[domainOuter D] (𝔢 ξ))
+      (𝓝 (𝔈 (-((2 : ℝ)⁻¹ • u ξ) + (2 : ℝ)⁻¹ • rotHilbert D s u ξ))) :=
+  tendsto_rotCauchy_domainOuter_of_holderOnWith s hn one_pos le_rfl (holderOnWith_one.2 hu) hξ
 
 /-- **The rotated Cauchy formula**: `C_s[f|∂Ω] = f` in `Ω⁺` for `f` of class `C¹` near
 `closure Ω⁺` and `∂_s`-monogenic in `Ω⁺` (that is, `s̄ f s` monogenic). -/

@@ -77,7 +77,7 @@ polynomials, and Theorem 2.3.3 (pp. 237–238) on a ball about the origin is
 
 The two-block sphere `S^{a−1} × S^{b−1}` with its measure `biSphereMeasure`, the blocks
 `firstBlock`, `secondBlock`, the scaling `blockScale` and `appendMeasurableEquiv` are
-`ClassicalAnalysis/Sphere/PolySphere.lean`, split from this file on 2026-12-02 (decision D26).
+`ClassicalAnalysis/Sphere/PolySphere.lean`, split from this file on 2026-12-02.
 
 See the reference key in `references.md`.
 -/

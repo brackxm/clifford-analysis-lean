@@ -58,8 +58,8 @@ Gaussian inner product `gaussianInner` on `ℝⁿ`, and the bridge between the t
 No orthogonality theorem on the sphere is stated: that spherical monogenics (or harmonics) of
 different degrees are `σ`-orthogonal follows from `hermiteInner_eq_zero_of_ne` and the bridge,
 and is left to the modules that need it.  No completeness, no `L²(σ)` as a Hilbert space
-(the pairings are on functions, not on `Lp` classes), and no closed-form norms (`docs/plan.md`
-§4, items 1 and 4).  Definiteness is proved for continuous functions only, which is all the
+(the pairings are on functions, not on `Lp` classes), and no closed-form
+norms.  Definiteness is proved for continuous functions only, which is all the
 polynomial theory needs.  The hypothesis `0 < n` of the bridge is genuine: for `n = 0` the sphere
 is empty while `ℝ⁰` is a point.
 -/

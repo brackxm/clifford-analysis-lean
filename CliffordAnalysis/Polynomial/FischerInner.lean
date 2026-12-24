@@ -16,7 +16,7 @@ public import CliffordAnalysis.Polynomial.HarmonicDimension
 # The Clifford-valued Fischer form
 
 `ClassicalAnalysis/PolynomialFischer/FischerInner.lean` supplies the real Fischer inner product `⟨p, q⟩ = ∑_α α!(coeff α p)
-(coeff α q)` on `MvPolynomial (Fin n) ℝ`.  Audit finding `W12` records what it leaves out: the
+(coeff α q)` on `MvPolynomial (Fin n) ℝ`.  The review records what it leaves out: the
 Fischer form of the Clifford-analysis literature is **`Cl_{0,n}`-valued**, built from the
 Clifford conjugation `a ↦ ā`, and it is the form for which the *monogenic* Fischer decomposition
 `P_d = M_d ⊕ x·P_{d-1}` is orthogonal.  This file constructs it.

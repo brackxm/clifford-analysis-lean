@@ -94,7 +94,7 @@ Where the formal statement departs from the overview:
   `U_{λ,0} = Fp r^λ ω` for `λ > −m`, none of which the library builds.
 
 The section *Errata* states, for the overview's errors that the library refutes, the printed form
-and its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in
+and its failure, each proved by one declaration; the README's errors found in
 the sources lists them with the corrected forms.
 
 This file is [BDKS05]'s reference key: `references.md` points here and records how the paper was

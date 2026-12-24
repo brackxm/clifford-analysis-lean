@@ -89,7 +89,7 @@ the `L²` boundedness of the four convolutions of §4.2 beyond the bounded symbo
 that `𝓗_p` fulfills `P(1)` and the generalizations not `P(4)`–`P(6)`; §1's commentary.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25).
+its failure, each proved by one declaration.
 
 This file is [BDKD07]'s reference key: `references.md` points here and records how the paper was
 read.

@@ -98,7 +98,7 @@ Where the formal statement departs from the paper:
   `P + P̃ = 0 ⇒ z†P = 0`); Lemmas 24–25 hold for all smooth `P`, `P̃`, and are stated so.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
+its failure, each proved by one declaration; the README's errors found in the
 sources lists them with the corrected forms.
 
 This file is [BDeSS08b]'s reference key: `references.md` points here and records how the paper was

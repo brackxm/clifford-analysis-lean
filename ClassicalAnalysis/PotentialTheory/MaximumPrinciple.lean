@@ -13,7 +13,7 @@ public import ClassicalAnalysis.PotentialTheory.PoissonKernel
 # The weak maximum principle
 
 Clifford-free statements on a finite-dimensional real inner product space `E`, offered to mathlib
-as they stand (`plan.md` §4, M2).
+as they stand.
 
 * **Second-order necessary condition at a maximum** (`deriv_deriv_nonpos_of_isLocalMax`,
   `fderiv_fderiv_apply_self_nonpos_of_isLocalMax`, `laplacian_nonpos_of_isLocalMax`): mathlib's

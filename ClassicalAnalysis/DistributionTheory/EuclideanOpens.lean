@@ -15,7 +15,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 The ambient open set of the distributions on `ℝⁿ`, `euclideanOpens n = ⊤` (with `Ω = ⊤` no
 `tsupport ⊆ Ω` bookkeeping is needed), and a smooth bump `originBump n`, `1` on the unit ball, as a
 test function `originBumpTest n`.  Split out of `CliffordAnalysis/Distribution/Basic.lean` on
-2026-12-02 (decision D26): the scalar and Clifford-valued distributions are both defined on it.
+2026-12-02: the scalar and Clifford-valued distributions are both defined on it.
 -/
 
 @[expose] public section

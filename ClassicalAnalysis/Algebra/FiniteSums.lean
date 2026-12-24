@@ -14,7 +14,7 @@ public import ClassicalAnalysis.Grid.GridDifference
 /-!
 # Finite sums and products, and small algebraic facts
 
-* `ClassicalAnalysis.sum_sum_eq_diag_add_lt`, `sum_sum_eq_two_smul_sum_Ioi`, `sum_sum_eq_zero_of_antisymm` —
+* `ClassicalAnalysis.sum_sum_eq_diag_add_lt`, `sum_sum_eq_two_smul_sum_Ioi`, `sum_sum_eq_zero_of_antisymm`, `sum_sum_eq_zero_of_antisymm_on` —
   a double sum over `Fin n` as the diagonal plus the pairs `i < j`.
 * `natCast_two_mul_div_two_add_mod_two` — `p = p_e + e` in any additive monoid with one;
   `sum_range_eq_sum_range_half`, `sum_range_eq_sum_range_two_mul` — a sum whose odd terms vanish
@@ -86,6 +86,18 @@ theorem sum_sum_eq_zero_of_antisymm {n : ℕ} {M : Type*} [AddCommGroup M] (T : 
   simp only [hd, Finset.sum_const_zero, zero_add]
   refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j hj => ?_
   rw [ha i j (ne_of_lt (Finset.mem_Ioi.1 hj)), neg_add_cancel]
+
+/-- **An antisymmetric double sum vanishes**: `∑_{i,j ∈ s} f i j = 0` when `f i j = −f j i` on `s`, in a
+module over a division ring of characteristic `0`. -/
+theorem sum_sum_eq_zero_of_antisymm_on (R : Type*) {ι M : Type*} [DivisionRing R] [CharZero R] [AddCommGroup M]
+    [Module R M] (s : Finset ι) (f : ι → ι → M) (h : ∀ i ∈ s, ∀ j ∈ s, f i j = -f j i) :
+    ∑ i ∈ s, ∑ j ∈ s, f i j = 0 := by
+  have h2 : ∑ i ∈ s, ∑ j ∈ s, f i j = -∑ i ∈ s, ∑ j ∈ s, f i j := by
+    calc ∑ i ∈ s, ∑ j ∈ s, f i j = ∑ i ∈ s, ∑ j ∈ s, -f j i :=
+          Finset.sum_congr rfl fun i hi => Finset.sum_congr rfl fun j hj => h i hi j hj
+      _ = -∑ i ∈ s, ∑ j ∈ s, f i j := by rw [Finset.sum_comm]; simp only [Finset.sum_neg_distrib]
+  have : (2 : R) • ∑ i ∈ s, ∑ j ∈ s, f i j = 0 := by rw [two_smul]; nth_rw 1 [h2]; simp
+  exact (smul_eq_zero.1 this).resolve_left two_ne_zero
 
 /-- **The powers of `−f`**: `(−f)ⁿ x = (−1)ⁿ fⁿ x` for `f` commuting with the scalars, as the
 Laplacian does; it turns `(−Δ)ⁿ` into `Δⁿ`. -/

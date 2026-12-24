@@ -48,11 +48,6 @@ open Finset
 
 namespace ClassicalAnalysis
 
-/-- `[ab, x] = a{b, x} − {a, x}b`. -/
-theorem mul_mul_sub_eq_anticomm {R : Type*} [Ring R] (a b x : R) :
-    a * b * x - x * (a * b) = a * (b * x + x * b) - (a * x + x * a) * b := by
-  noncomm_ring
-
 namespace FormCalculus
 
 /-! ## The left Clifford multiplication `eᵢ = eᵢ • + eᵢ ∧` -/

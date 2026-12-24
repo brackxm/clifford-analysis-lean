@@ -56,7 +56,8 @@ Where the formal statement departs from the paper:
 * the odd-`m` remark of §3.1 is stated as the equivalence of the orthogonalities for `W(ix)` and
   for `W(r)r^{m−1}`; `β̃₁`, `α̃₁` are stated through the recurrence at `n = 1`, §6's `β₁`, `α₁` at
   `γ = m − 1`;
-* not stated: Proposition (i), the real-analyticity of `W(ix)`, which needs a norm on `ℂ_m`.
+* Proposition (i), "`W(ix)` is real-analytic in `(x₁, …, x_m)`", is the analyticity of the
+  coordinates of `W(ix)` in the basis `1 ⊗ e_A` (`complexCliffordBasis`), `ℂ_m ≅ ℂ^{2^m}`.
 
 The paper prints `β₁ = (γ + 1)/2 − Γ(γ/2 + 1)/Γ((γ + 1)/2)`, without the square of `α₀`
 (`section_6_beta_1_printed`).
@@ -97,6 +98,14 @@ theorem section_2_eigen {x : EuclideanPoint m} (hx : x ≠ 0) :
   cliffordHeaviside_eigen hx
 
 /-! ### §3: the general construction -/
+
+/-- **[BDeSS05, Proposition (i)], p. 7**: if `W(r) = ∑ bⱼ rʲ` on `]−ρ, ρ[`, then in `B(0, ρ)`, `W(ix)`
+is real-analytic in the variables `(x₁, …, x_m)`. -/
+theorem proposition_i {b : ℕ → ℂ} {W : ℝ → ℂ} {ρ : ℝ}
+    (hW : ∀ r : ℝ, |r| < ρ → HasSum (fun j => b j * (r : ℂ) ^ j) (W r)) :
+    AnalyticOnNhd ℝ (fun x : EuclideanPoint m => (complexCliffordBasis m).equivFun (iVecSeries b x))
+      {x : EuclideanPoint m | euclideanNorm x < ρ} :=
+  analyticOnNhd_iVecSeries hW
 
 /-- **[BDeSS05, Proposition (ii)], p. 7**: if `W(r) = ∑ bⱼ rʲ` on `]−ρ, ρ[`, then in `B(0, ρ)`,
 `W(ix) P⁺ = P⁺ W(ix) = W(r) P⁺`. -/

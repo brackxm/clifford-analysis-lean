@@ -60,7 +60,7 @@ Where the formal statement departs from the paper:
 * the two identities of §5 are stated with `dV`: the paper's `dW = (−1)^{n(n+1)/2}(2i)ⁿ dV(Y)` (§4)
   multiplies both sides by the same constant.
 
-Not stated (`decisions.md` D1, Hermitean Clifford analysis): the complex structure `J`, the Witt basis,
+Not stated (Hermitean Clifford analysis): the complex structure `J`, the Witt basis,
 the Hermitean conjugation, the twisted vector `X|` and Lemma 1 (i)–(iv), the Hermitean variables and
 Dirac operators and their relations, the group `Ũ(n)` (§2); the twisted operator `T|`, `E|` and the
 twisted halves of (4)–(6) (§3); all of §4 (`𝓔`, `𝓔^†`, Lemma 3, Proposition 3, (11), the matrix
@@ -69,7 +69,7 @@ the Corollary and the Remark of §4) and the `𝒯^{(j)}`-forms of the identitie
 restated: the definitions of §2 (`e_A`, `[a]_k`, monogenicity, `Δ = −∂²`) and the closing interpretation
 of §5 (the kernels are those of the Martinelli–Bochner formula, [BDeSLES12, (2)]).
 
-The section *Errata* states the printed forms the library refutes (`decisions.md` D25); the README's
+The section *Errata* states the printed forms the library refutes; the README's
 errors found in the sources lists them with the corrected forms.
 
 This file is [BDeSLES12b]'s reference key: `references.md` points here and records how the paper was

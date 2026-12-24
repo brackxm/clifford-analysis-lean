@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Distribution.FourierMultiplier
 /-!
 # The signumFourier transform
 
-[Bra24b, §§2–3, 6] (plan item 10, `F6`). For tempered distributions the Fourier transform is
+[Bra24b, §§2–3, 6]. For tempered distributions the Fourier transform is
 `⟨F[T], φ⟩ = ⟨T, F⁻¹[φ]⟩` [Bra24b, §2]; a tempered signumdistribution is one whose associated
 distribution is tempered [Bra24b, Definition 4], and its **signumFourier transform** is defined by
 transport [Bra24b, Definition 3],

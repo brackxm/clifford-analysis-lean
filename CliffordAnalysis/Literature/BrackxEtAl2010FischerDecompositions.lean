@@ -112,7 +112,7 @@ Not stated: the introduction's account of Fischer's theorem, which is [Fis18] an
 `W^±`, `SO_J(E)`, `O_J(2n) ≅ U(n)` and the Hermitean conjugation, recalled from [BDeSS08b] and
 stated in `Literature/BrackxEtAl2007HermiteanComplexStructure.lean`.
 
-The section *Errata* states the printed forms the library refutes (`decisions.md` D25); the README's
+The section *Errata* states the printed forms the library refutes; the README's
 errors found in the sources lists them with the corrected forms.
 
 This file is [BDS10]'s reference key: `references.md` points here and records how the paper was read.

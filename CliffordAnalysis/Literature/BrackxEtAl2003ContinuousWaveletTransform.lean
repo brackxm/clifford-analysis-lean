@@ -41,7 +41,7 @@ them have zero momentum: no formula is given; the specific families are the subj
 cited in §IV); the remarks on applications; the definitions (Dirac and Cauchy–Riemann operators,
 `x₀`-normal neighbourhoods, the inner products).
 
-The section *Errata* states the printed form that the library refutes (`decisions.md` D25).
+The section *Errata* states the printed form that the library refutes.
 
 This file is [BDeSS03b]'s reference key: `references.md` points here and records how the paper was read.
 -/

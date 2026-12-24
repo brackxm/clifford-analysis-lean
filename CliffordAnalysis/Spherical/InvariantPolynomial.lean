@@ -15,7 +15,7 @@ public import ClassicalAnalysis.SphericalHarmonics.InvariantPolynomial
 tool of the invariant polynomials of [BDS10, §§3–4], used by `Spherical/Spin/SpinInvariantPolynomial.lean`
 and `Axial/AppellPolynomial.lean`.  The `O(n)`-invariant real polynomials themselves, the polynomials
 in `|x|²`, are `ClassicalAnalysis/SphericalHarmonics/InvariantPolynomial.lean`, split from this file on
-2026-12-02 (decision D26).
+2026-12-02.
 -/
 
 @[expose] public section

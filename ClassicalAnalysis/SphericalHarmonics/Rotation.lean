@@ -43,7 +43,7 @@ The library's matrices are functions `Fin n → Fin n → ℝ` acting by `(A x)�
 back.  `A` acts on points by `ω ↦ A ω` and on functions by `f ↦ f ∘ A⁻¹`, so that both are left
 actions.  The invariance of `σ` is the step of [DSS92, II.1.11.1, pp. 208–209] that makes the
 representations there unitary.  Split out of `CliffordAnalysis/Spherical/Spin/Rotation.lean` on
-2026-12-02 (decision D26); the Clifford-valued actions, the `Spin` action and its unitarity stay
+2026-12-02; the Clifford-valued actions, the `Spin` action and its unitarity stay
 there.
 -/
 
@@ -128,6 +128,21 @@ theorem orthogonalMatrix_mul (A B : Matrix.orthogonalGroup (Fin n) ℝ) :
 theorem orthogonalMatrix_one : orthogonalMatrix (1 : Matrix.orthogonalGroup (Fin n) ℝ) =
     idMatrix n :=
   Matrix.of.injective (by rw [of_idMatrix]; rfl)
+
+/-- The entries of `A⁻¹ = Aᵀ`. -/
+theorem orthogonalMatrix_inv_apply (A : Matrix.orthogonalGroup (Fin n) ℝ) (j k : Fin n) :
+    orthogonalMatrix A⁻¹ j k = orthogonalMatrix A k j := by
+  change ((A⁻¹ : Matrix.orthogonalGroup (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ) j k = _
+  rw [Matrix.UnitaryGroup.inv_apply]
+  simp [orthogonalMatrix, Matrix.star_apply]
+
+/-- A vector fixed by `A` is fixed by `A⁻¹`. -/
+theorem linearSubstMap_inv_of_fix {A : Matrix.orthogonalGroup (Fin n) ℝ} {v : Fin n → ℝ}
+    (h : linearSubstMap (orthogonalMatrix A) v = v) :
+    linearSubstMap (orthogonalMatrix A⁻¹) v = v := by
+  conv_lhs => rw [← h]
+  rw [← linearSubstMap_matrixMul, ← orthogonalMatrix_mul, inv_mul_cancel, orthogonalMatrix_one,
+    linearSubstMap_idMatrix]
 
 /-- The reflection in `w^⊥`, for a unit `w`, as an element of `O(n)`. -/
 def reflectionOrthogonal {w : Fin n → ℝ} (hw : ∑ k, w k ^ 2 = 1) :

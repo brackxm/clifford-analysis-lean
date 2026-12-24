@@ -14,7 +14,7 @@ public import ClassicalAnalysis.PolynomialFischer.PlaneWaveSpan
 
 `CK/Symmetrized.lean` proves that for every real direction `t` and every degree `d` the ambient
 power `z_t^d = (⟨t,x⟩ - x₀ e_t)^d` is CK-monogenic and equals `CK(⟨t,x⟩^d)`
-(`ckDirectionalFueterVariable_pow_eq_ckExtension`), and audit finding `N1`/`W20` records that
+(`ckDirectionalFueterVariable_pow_eq_ckExtension`), and the review records that
 the multinomial expansion
 
 `z_t^d = ∑_{|α| = d} (d!/α!) t^α V_α`
@@ -34,7 +34,7 @@ for `k : Fin n → ℕ` with `∑ k = d`, i.e. `d!/∏ kᵢ!`.
 
 The multinomial theorem for `⟨t,x⟩^d` itself (`sum_smul_X_pow_eq_sum_monomial`) is
 `ClassicalAnalysis/PolynomialFischer/PlaneWaveSpan.lean`, split from this file on 2026-12-02
-(decision D26).
+(to the Clifford-free library).
 -/
 
 @[expose] public section

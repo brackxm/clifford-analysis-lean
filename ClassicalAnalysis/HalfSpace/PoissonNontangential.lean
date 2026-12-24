@@ -12,7 +12,7 @@ public import Mathlib.MeasureTheory.Covering.DensityTheorem
 /-!
 # Non-tangential limits of the half-space Poisson integral
 
-For `f ∈ L²(ℝⁿ)` with values in a real Banach space, the Poisson integral
+For `f ∈ Lᵖ(ℝⁿ)`, `1 ≤ p < ∞`, with values in a real Banach space, the Poisson integral
 `u(x, z) = ∫ P_z(x − y) f(y) dy` tends to `f(x₀)` as `(x, z) → (x₀, 0)` inside every cone
 `|x − x₀| < αz`, for almost every `x₀`
 (`ae_tendsto_integral_halfSpacePoisson_nontangential`). The normalization `∫ P_z = 1` enters as
@@ -27,9 +27,9 @@ a hypothesis.
 * **Integrability**: `z/(z + d)^{n+1} ≤ z min(z, 1)^{−n−1}(1 + d)^{−n−1}`
   (`div_add_pow_le_mul_inv_one_add_pow`) and `(1 + |·|)^{−n−1}` is integrable
   (`integrable_inv_one_add_norm_pow`);
-  a bounded integrable function times an `L²` function is integrable, from `t ≤ 1 + t²`
-  (`Integrable.smul_of_memLp_two`); `P_z(x − ·) f` is integrable by Hölder
-  (`integrable_halfSpacePoisson_smul`, `ClassicalAnalysis/HalfSpace/PoissonKernel.lean`).
+  a bounded integrable function times an `Lᵖ` function is integrable, from `t ≤ 1 + tᵖ`
+  (`Integrable.smul_of_memLp`; at `p = 2` `Integrable.smul_of_memLp_two`), which applies to the
+  weight `(1 + |y − x₀|)^{−n−1}` and to `P_z(x − ·)`.
 * **Dyadic balls**: `z/(z + d)^{k+1} ≤ 2^{k+1} ∑ⱼ 2^{−j} (2^j z)^{−k} 1_{d < 2^j z}`
   (`div_add_pow_le_tsum`), so for `g ≥ 0` integrable whose averages over `B(x₀, r)` tend to `0`,
   `∫ z/(z + |y − x₀|)^{n+1} g(y) dy → 0` as `z → 0⁺` (`tendsto_integral_div_add_pow_mul`).
@@ -145,28 +145,42 @@ theorem integrable_inv_one_add_norm_pow (a : EuclideanSpace ℝ (Fin n)) :
   simp only
   rw [Real.rpow_neg (by positivity), Real.rpow_natCast]
 
+/-- **A bounded integrable function times an `Lᵖ` function is integrable**, `1 ≤ p < ∞`: if
+`|φ| ≤ C` and `φ ∈ L¹`, `f ∈ Lᵖ`, then `φ f ∈ L¹`, since `|φ| |f| ≤ |φ| + C |f|ᵖ`. -/
+theorem Integrable.smul_of_memLp {α : Type*} [MeasurableSpace α] {μ : Measure α}
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {φ : α → ℝ} {f : α → F}
+    (hφ : Integrable φ μ) {C : ℝ} (hC : ∀ y, |φ y| ≤ C) {p : ENNReal} (hp : 1 ≤ p) (hpt : p ≠ ⊤)
+    (hf : MemLp f p μ) : Integrable (fun y => φ y • f y) μ := by
+  have hp0 : p ≠ 0 := (lt_of_lt_of_le one_pos hp).ne'
+  have hpr : 1 ≤ p.toReal := by simpa using ENNReal.toReal_mono hpt hp
+  have hfp : Integrable (fun y => ‖f y‖ ^ p.toReal) μ := hf.integrable_norm_rpow hp0 hpt
+  refine Integrable.mono' (hφ.abs.add (hfp.const_mul C)) (hφ.1.smul hf.aestronglyMeasurable)
+    (Eventually.of_forall fun y => ?_)
+  rw [norm_smul, Real.norm_eq_abs]
+  show |φ y| * ‖f y‖ ≤ |φ y| + C * ‖f y‖ ^ p.toReal
+  have hC0 : 0 ≤ C := (abs_nonneg _).trans (hC y)
+  rcases le_total ‖f y‖ 1 with h | h
+  · have h1 : |φ y| * ‖f y‖ ≤ |φ y| := mul_le_of_le_one_right (abs_nonneg _) h
+    have h2 : 0 ≤ C * ‖f y‖ ^ p.toReal := mul_nonneg hC0 (Real.rpow_nonneg (norm_nonneg _) _)
+    linarith
+  · have h1 : ‖f y‖ ≤ ‖f y‖ ^ p.toReal := by
+      simpa using Real.rpow_le_rpow_of_exponent_le h hpr
+    have h2 : |φ y| * ‖f y‖ ≤ C * ‖f y‖ ^ p.toReal :=
+      mul_le_mul (hC y) h1 (norm_nonneg _) hC0
+    linarith [abs_nonneg (φ y)]
+
 /-- **A bounded integrable function times an `L²` function is integrable**: if `|φ| ≤ C` and
 `φ ∈ L¹`, `f ∈ L²`, then `φ f ∈ L¹`, since `|φ| |f| ≤ |φ| + C |f|²`. -/
 theorem Integrable.smul_of_memLp_two {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {φ : α → ℝ} {f : α → F}
     (hφ : Integrable φ μ) {C : ℝ} (hC : ∀ y, |φ y| ≤ C) (hf : MemLp f 2 μ) :
-    Integrable (fun y => φ y • f y) μ := by
-  have hf2 : Integrable (fun y => ‖f y‖ ^ 2) μ :=
-    (memLp_two_iff_integrable_sq_norm hf.aestronglyMeasurable).1 hf
-  refine Integrable.mono' (hφ.abs.add (hf2.const_mul C)) (hφ.1.smul hf.aestronglyMeasurable)
-    (Eventually.of_forall fun y => ?_)
-  rw [norm_smul, Real.norm_eq_abs]
-  have h0 := abs_nonneg (φ y)
-  have h1 := norm_nonneg (f y)
-  have h2 := hC y
-  show |φ y| * ‖f y‖ ≤ |φ y| + C * ‖f y‖ ^ 2
-  nlinarith [sq_nonneg (‖f y‖ - 1), mul_nonneg h0 (sq_nonneg (‖f y‖ - 1)),
-    mul_le_mul_of_nonneg_right h2 (sq_nonneg ‖f y‖)]
+    Integrable (fun y => φ y • f y) μ :=
+  Integrable.smul_of_memLp hφ hC one_le_two ENNReal.ofNat_ne_top hf
 
 /-- **The weighted distance to a value is integrable**: `(1 + |y − a|)^{−n−1} |f(y) − c|` is
-integrable for `f ∈ L²`. -/
+integrable for `f ∈ Lᵖ`, `1 ≤ p < ∞`. -/
 theorem integrable_inv_one_add_norm_pow_mul_norm_sub {F : Type*} [NormedAddCommGroup F]
-    {f : EuclideanSpace ℝ (Fin n) → F} (hf : MemLp f 2)
+    {f : EuclideanSpace ℝ (Fin n) → F} {p : ENNReal} (hp : 1 ≤ p) (hpt : p ≠ ⊤) (hf : MemLp f p)
     (a : EuclideanSpace ℝ (Fin n)) (c : F) :
     Integrable fun y => ((1 + ‖y - a‖) ^ (n + 1))⁻¹ * ‖f y - c‖ := by
   have hφ := integrable_inv_one_add_norm_pow (n := n) a
@@ -174,7 +188,7 @@ theorem integrable_inv_one_add_norm_pow_mul_norm_sub {F : Type*} [NormedAddCommG
     rw [abs_of_nonneg (by positivity)]
     exact inv_le_one_of_one_le₀ (one_le_pow₀ (by linarith [norm_nonneg (y - a)]))
   have h1 : Integrable fun y => ((1 + ‖y - a‖) ^ (n + 1))⁻¹ * ‖f y‖ :=
-    Integrable.smul_of_memLp_two hφ hbd hf.norm
+    Integrable.smul_of_memLp hφ hbd hp hpt hf.norm
   refine Integrable.mono' (h1.add (hφ.mul_const ‖c‖))
     (hφ.1.mul (hf.aestronglyMeasurable.sub aestronglyMeasurable_const).norm)
     (Eventually.of_forall fun y => ?_)
@@ -185,12 +199,13 @@ theorem integrable_inv_one_add_norm_pow_mul_norm_sub {F : Type*} [NormedAddCommG
     _ = _ := by simp only [Pi.add_apply]; ring
 
 /-- **The radial kernel against a distance is integrable**: `z/(z + |y − x₀|)^{n+1} |f(y) − c|`
-is integrable for `f ∈ L²`, `z > 0`. -/
+is integrable for `f ∈ Lᵖ`, `1 ≤ p < ∞`, `z > 0`. -/
 theorem integrable_div_add_pow_mul_norm_sub {F : Type*} [NormedAddCommGroup F]
-    {f : EuclideanSpace ℝ (Fin n) → F} (hf : MemLp f 2) {z : ℝ} (hz : 0 < z)
+    {f : EuclideanSpace ℝ (Fin n) → F} {p : ENNReal} (hp : 1 ≤ p) (hpt : p ≠ ⊤) (hf : MemLp f p)
+    {z : ℝ} (hz : 0 < z)
     (x₀ : EuclideanSpace ℝ (Fin n)) (c : F) :
     Integrable fun y => z / (z + ‖y - x₀‖) ^ (n + 1) * ‖f y - c‖ := by
-  refine Integrable.mono' ((integrable_inv_one_add_norm_pow_mul_norm_sub hf x₀ c).const_mul
+  refine Integrable.mono' ((integrable_inv_one_add_norm_pow_mul_norm_sub hp hpt hf x₀ c).const_mul
     (z * ((min z 1) ^ (n + 1))⁻¹))
     ((by fun_prop : Measurable fun y : EuclideanSpace ℝ (Fin n) =>
       z / (z + ‖y - x₀‖) ^ (n + 1)).aestronglyMeasurable.mul
@@ -399,18 +414,19 @@ theorem tendsto_integral_div_add_pow_mul {g : EuclideanSpace ℝ (Fin n) → ℝ
     (eventually_nhdsWithin_of_forall fun ρ hρ => hbound ρ hρ) ?_
   simpa using hser.const_mul (2 ^ (n + 1))
 
-/-- **The radial kernel at a Lebesgue point of an `L²` function**: for `f ∈ L²(ℝⁿ)` and `x₀` with
+/-- **The radial kernel at a Lebesgue point of an `Lᵖ` function**: for `f ∈ Lᵖ(ℝⁿ)`,
+`1 ≤ p < ∞`, and `x₀` with
 `⨍_{B(x₀, r)} |f − f(x₀)| → 0` as `r → 0⁺`, `∫ z/(z + |y − x₀|)^{n+1} |f(y) − f(x₀)| dy → 0` as
 `z → 0⁺`. -/
 theorem tendsto_integral_div_add_pow_mul_norm_sub {F : Type*} [NormedAddCommGroup F]
-    {f : EuclideanSpace ℝ (Fin n) → F} (hf : MemLp f 2)
+    {f : EuclideanSpace ℝ (Fin n) → F} {p : ENNReal} (hp : 1 ≤ p) (hpt : p ≠ ⊤) (hf : MemLp f p)
     {x₀ : EuclideanSpace ℝ (Fin n)}
     (hA : Tendsto (fun r : ℝ => ⨍ y in closedBall x₀ r, ‖f y - f x₀‖) (𝓝[>] 0) (𝓝 0)) :
     Tendsto (fun z : ℝ => ∫ y, z / (z + ‖y - x₀‖) ^ (n + 1) * ‖f y - f x₀‖) (𝓝[>] 0)
       (𝓝 0) := by
   have hgm : AEStronglyMeasurable fun y => ‖f y - f x₀‖ :=
     (hf.aestronglyMeasurable.sub aestronglyMeasurable_const).norm
-  have hw := integrable_inv_one_add_norm_pow_mul_norm_sub hf x₀ (f x₀)
+  have hw := integrable_inv_one_add_norm_pow_mul_norm_sub hp hpt hf x₀ (f x₀)
   set I := ∫ y, ((1 + ‖y - x₀‖) ^ (n + 1))⁻¹ * ‖f y - f x₀‖
   set g₁ := (ball x₀ 1).indicator fun y => ‖f y - f x₀‖
   have hg₁0 : ∀ y, 0 ≤ g₁ y := fun y => indicator_nonneg (fun y _ => norm_nonneg _) y
@@ -479,20 +495,21 @@ theorem tendsto_integral_div_add_pow_mul_norm_sub {F : Type*} [NormedAddCommGrou
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **Non-tangential limits of the Poisson integral**: for `f ∈ L²(ℝⁿ)` and a Poisson kernel of
+/-- **Non-tangential limits of the Poisson integral**: for `f ∈ Lᵖ(ℝⁿ)`, `1 ≤ p < ∞`, and a
+Poisson kernel of
 integral `1`, for almost every `x₀` and every aperture `α > 0`,
 `∫ P_z(x − y) f(y) dy → f(x₀)` as `(x, z) → (x₀, 0)` inside the cone `|x − x₀| < αz`, `z > 0`. -/
 theorem ae_tendsto_integral_halfSpacePoisson_nontangential {f : EuclideanSpace ℝ (Fin n) → F}
-    (hf : MemLp f 2) :
+    {p : ENNReal} (hf : MemLp f p) (hp : 1 ≤ p := by norm_num) (hpt : p ≠ ⊤ := by norm_num) :
     ∀ᵐ x₀, ∀ α, 0 < α → Tendsto (fun p : EuclideanSpace ℝ (Fin n) × ℝ =>
         ∫ y, halfSpacePoisson n p.2 (p.1 - y) • f y)
       (𝓝[{p | 0 < p.2 ∧ ‖p.1 - x₀‖ < α * p.2}] (x₀, 0)) (𝓝 (f x₀)) := by
   filter_upwards [IsUnifLocDoublingMeasure.ae_tendsto_average_norm_sub (μ := volume)
-    (hf.locallyIntegrable one_le_two) 1] with x₀ hx₀ α hα
+    (hf.locallyIntegrable hp) 1] with x₀ hx₀ α hα
   have hA : Tendsto (fun r : ℝ => ⨍ y in closedBall x₀ r, ‖f y - f x₀‖) (𝓝[>] 0) (𝓝 0) :=
     hx₀ (fun _ => x₀) id tendsto_id (eventually_nhdsWithin_of_forall fun r (hr : 0 < r) => by
       simp [hr.le])
-  have hB := tendsto_integral_div_add_pow_mul_norm_sub hf hA
+  have hB := tendsto_integral_div_add_pow_mul_norm_sub hp hpt hf hA
   set K : ℝ := Real.Gamma (((n : ℝ) + 1) / 2) / Real.pi ^ (((n : ℝ) + 1) / 2) *
     2 ^ (((n : ℝ) + 1) / 2) * (1 + α) ^ (n + 1)
   have hsnd : Tendsto Prod.snd (𝓝[{p : EuclideanSpace ℝ (Fin n) × ℝ |
@@ -507,7 +524,14 @@ theorem ae_tendsto_integral_halfSpacePoisson_nontangential {f : EuclideanSpace �
   simp only at hz hx ⊢
   have hPi : Integrable fun y => halfSpacePoisson n z (x - y) :=
     (integrable_halfSpacePoisson hz).comp_sub_left x
-  have hPf := integrable_halfSpacePoisson_smul hf hz x
+  have hPf : Integrable fun y => halfSpacePoisson n z (x - y) • f y := by
+    refine Integrable.smul_of_memLp hPi (C := Real.Gamma (((n : ℝ) + 1) / 2) /
+      Real.pi ^ (((n : ℝ) + 1) / 2) * 2 ^ (((n : ℝ) + 1) / 2) * (z ^ n)⁻¹) (fun y => ?_) hp hpt hf
+    rw [abs_of_nonneg (halfSpacePoisson_nonneg hz.le _)]
+    refine (halfSpacePoisson_le hz _).trans ?_
+    have : 0 < Real.Gamma (((n : ℝ) + 1) / 2) := Real.Gamma_pos_of_pos (by positivity)
+    gcongr
+    exact div_add_pow_le_inv_pow hz (norm_nonneg _)
   have h1' : ∫ y, halfSpacePoisson n z (x - y) = 1 := by
     rw [integral_sub_left_eq_self (halfSpacePoisson n z) volume x]
     exact integral_halfSpacePoisson hz
@@ -518,10 +542,128 @@ theorem ae_tendsto_integral_halfSpacePoisson_nontangential {f : EuclideanSpace �
   rw [hdiff, ← integral_const_mul]
   refine (norm_integral_le_integral_norm _).trans (integral_mono_of_nonneg
     (Eventually.of_forall fun y => norm_nonneg _)
-    ((integrable_div_add_pow_mul_norm_sub hf hz x₀ (f x₀)).const_mul K)
+    ((integrable_div_add_pow_mul_norm_sub hp hpt hf hz x₀ (f x₀)).const_mul K)
     (Eventually.of_forall fun y => ?_))
   simp only
   rw [norm_smul, Real.norm_of_nonneg (halfSpacePoisson_nonneg hz.le _), ← mul_assoc]
   exact mul_le_mul_of_nonneg_right (halfSpacePoisson_le_cone hz hα.le hx.le y) (norm_nonneg _)
+
+/-- **The Poisson integral of a bounded function tends to its value at a point of continuity**,
+from every direction: for `f` bounded and measurable, continuous at `x₀`,
+`∫ P_z(x − y) f(y) dy → f(x₀)` as `(x, z) → (x₀, 0)`, `z > 0`. Near `x₀` the continuity, away from
+it `P_z(x − y) ≤ C z (1 + |y − x₀|)^{−n−1}` for `|x − x₀|` small. -/
+theorem tendsto_integral_halfSpacePoisson_of_continuousAt {f : EuclideanSpace ℝ (Fin n) → F}
+    (hfm : AEStronglyMeasurable f) {M : ℝ} (hM : ∀ y, ‖f y‖ ≤ M)
+    {x₀ : EuclideanSpace ℝ (Fin n)} (hc : ContinuousAt f x₀) :
+    Tendsto (fun p : EuclideanSpace ℝ (Fin n) × ℝ => ∫ y, halfSpacePoisson n p.2 (p.1 - y) • f y)
+      (𝓝[{p | 0 < p.2}] (x₀, 0)) (𝓝 (f x₀)) := by
+  rw [Metric.tendsto_nhds]
+  intro ε hε
+  obtain ⟨δ, hδ, hδf⟩ := Metric.continuousAt_iff.1 hc (ε / 2) (half_pos hε)
+  have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM x₀)
+  set c : ℝ := Real.Gamma (((n : ℝ) + 1) / 2) / Real.pi ^ (((n : ℝ) + 1) / 2) *
+    2 ^ (((n : ℝ) + 1) / 2)
+  have hc0 : 0 ≤ c := by
+    have : 0 < Real.Gamma (((n : ℝ) + 1) / 2) := Real.Gamma_pos_of_pos (by positivity)
+    positivity
+  set K : ℝ := c * 2 ^ (n + 1) * ((1 + δ) / δ) ^ (n + 1) * (2 * M)
+  have hK : 0 ≤ K := by positivity
+  set I : ℝ := ∫ y, ((1 + ‖y - x₀‖) ^ (n + 1))⁻¹
+  have hI : 0 ≤ I := integral_nonneg fun y => by positivity
+  set A : ℝ := K * I + 1
+  have hA : 0 < A := by positivity
+  have hr : 0 < min (δ / 2) (ε / (2 * A)) := lt_min (half_pos hδ) (by positivity)
+  filter_upwards [inter_mem_nhdsWithin {p : EuclideanSpace ℝ (Fin n) × ℝ | 0 < p.2}
+    (Metric.ball_mem_nhds ((x₀, 0) : EuclideanSpace ℝ (Fin n) × ℝ) hr), self_mem_nhdsWithin]
+    with p hp hp0
+  obtain ⟨x, z⟩ := p
+  have hz : 0 < z := hp0
+  have hd := hp.2
+  rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, dist_eq_norm, Real.dist_eq, sub_zero,
+    abs_of_pos hz] at hd
+  obtain ⟨hx, hzr⟩ := hd
+  have hx2 : ‖x - x₀‖ < δ / 2 := hx.trans_le (min_le_left _ _)
+  have hzA : z < ε / (2 * A) := hzr.trans_le (min_le_right _ _)
+  simp only
+  have hPi : Integrable fun y => halfSpacePoisson n z (x - y) :=
+    (integrable_halfSpacePoisson hz).comp_sub_left x
+  have hPf : Integrable fun y => halfSpacePoisson n z (x - y) • f y :=
+    hPi.smul_of_top_left (memLp_top_of_bound hfm M (Eventually.of_forall hM))
+  have h1' : ∫ y, halfSpacePoisson n z (x - y) = 1 := by
+    rw [integral_sub_left_eq_self (halfSpacePoisson n z) volume x]
+    exact integral_halfSpacePoisson hz
+  have hdiff : (∫ y, halfSpacePoisson n z (x - y) • f y) - f x₀ =
+      ∫ y, halfSpacePoisson n z (x - y) • (f y - f x₀) := by
+    simp_rw [smul_sub]
+    rw [integral_sub hPf (hPi.smul_const _), integral_smul_const, h1', one_smul]
+  have hw := integrable_inv_one_add_norm_pow (n := n) x₀
+  -- the pointwise bound
+  have hpt : ∀ y, ‖halfSpacePoisson n z (x - y) • (f y - f x₀)‖ ≤
+      ε / 2 * halfSpacePoisson n z (x - y) + z * K * ((1 + ‖y - x₀‖) ^ (n + 1))⁻¹ := by
+    intro y
+    have hP0 := halfSpacePoisson_nonneg hz.le (x - y)
+    rw [norm_smul, Real.norm_of_nonneg hP0]
+    have hfy : ‖f y - f x₀‖ ≤ 2 * M := (norm_sub_le _ _).trans (by linarith [hM y, hM x₀])
+    by_cases hy : ‖y - x₀‖ < δ
+    · have h1 : ‖f y - f x₀‖ ≤ ε / 2 := by
+        have := hδf (by rwa [dist_eq_norm]); rw [dist_eq_norm] at this; exact this.le
+      have h2 : 0 ≤ z * K * ((1 + ‖y - x₀‖) ^ (n + 1))⁻¹ := by positivity
+      nlinarith [mul_le_mul_of_nonneg_left h1 hP0]
+    · push Not at hy
+      set d := ‖y - x₀‖
+      have hd0 : 0 < d := lt_of_lt_of_le hδ hy
+      have hxy : d / 2 ≤ ‖x - y‖ := by
+        have := norm_sub_norm_le (y - x₀) (x - x₀)
+        rw [show y - x₀ - (x - x₀) = -(x - y) by abel, norm_neg] at this
+        linarith
+      have hP : halfSpacePoisson n z (x - y) ≤ c * (z / (d / 2) ^ (n + 1)) := by
+        refine (halfSpacePoisson_le hz (x - y)).trans ?_
+        gcongr
+        linarith
+      have hratio : (d / 2) ^ (n + 1) * (2 ^ (n + 1) * ((1 + δ) / δ) ^ (n + 1)) ≥
+          (1 + d) ^ (n + 1) := by
+        rw [← mul_pow, ← mul_pow]
+        gcongr
+        rw [div_mul_eq_mul_div, mul_div_assoc]
+        have : (1 + d) ≤ d * ((1 + δ) / δ) := by
+          rw [mul_div_assoc', le_div_iff₀ hδ]; nlinarith
+        nlinarith
+      have hpos : 0 < (1 + d) ^ (n + 1) := by positivity
+      have hk : z / (d / 2) ^ (n + 1) ≤
+          z * (2 ^ (n + 1) * ((1 + δ) / δ) ^ (n + 1)) * ((1 + d) ^ (n + 1))⁻¹ := by
+        have hD : 0 < (d / 2) ^ (n + 1) := by positivity
+        have h1 : 1 ≤ (d / 2) ^ (n + 1) * (2 ^ (n + 1) * ((1 + δ) / δ) ^ (n + 1)) *
+            ((1 + d) ^ (n + 1))⁻¹ := by
+          rw [le_mul_inv_iff₀ hpos, one_mul]; exact hratio
+        rw [div_le_iff₀ hD]
+        calc z = z * 1 := (mul_one z).symm
+          _ ≤ z * ((d / 2) ^ (n + 1) * (2 ^ (n + 1) * ((1 + δ) / δ) ^ (n + 1)) *
+              ((1 + d) ^ (n + 1))⁻¹) := mul_le_mul_of_nonneg_left h1 hz.le
+          _ = _ := by ring
+      have h3 : halfSpacePoisson n z (x - y) * ‖f y - f x₀‖ ≤
+          c * (z * (2 ^ (n + 1) * ((1 + δ) / δ) ^ (n + 1)) * ((1 + d) ^ (n + 1))⁻¹) * (2 * M) :=
+        mul_le_mul (hP.trans (mul_le_mul_of_nonneg_left hk hc0)) hfy (norm_nonneg _)
+          (by positivity)
+      have h4 : 0 ≤ ε / 2 * halfSpacePoisson n z (x - y) := by positivity
+      calc _ ≤ _ := h3
+        _ = z * K * ((1 + d) ^ (n + 1))⁻¹ := by simp only [K]; ring
+        _ ≤ _ := le_add_of_nonneg_left h4
+  rw [dist_eq_norm, hdiff]
+  calc ‖∫ y, halfSpacePoisson n z (x - y) • (f y - f x₀)‖
+      ≤ ∫ y, (ε / 2 * halfSpacePoisson n z (x - y) + z * K * ((1 + ‖y - x₀‖) ^ (n + 1))⁻¹) :=
+        (norm_integral_le_integral_norm _).trans (integral_mono_of_nonneg
+          (Eventually.of_forall fun y => norm_nonneg _)
+          ((hPi.const_mul _).add (hw.const_mul _)) (Eventually.of_forall hpt))
+    _ = ε / 2 + z * K * I := by
+        rw [integral_add (hPi.const_mul _) (hw.const_mul _), integral_const_mul,
+          integral_const_mul, h1', mul_one]
+    _ < ε := by
+        have : z * K * I ≤ z * A := by
+          rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (by linarith) hz.le
+        have h5 : z * A < ε / 2 := by
+          rw [lt_div_iff₀ (by norm_num : (0 : ℝ) < 2)]
+          have := (lt_div_iff₀ (by positivity : 0 < 2 * A)).1 hzA
+          linarith
+        linarith
 
 end ClassicalAnalysis

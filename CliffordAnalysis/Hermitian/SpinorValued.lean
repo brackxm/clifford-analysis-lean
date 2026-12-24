@@ -81,7 +81,7 @@ theorem complexInvolute_G (a : Fin m) :
     complexInvolute m ((complexEucGens m).G a) = -(complexEucGens m).G a := by
   simp [complexEucGens, complexInvolute_tmul, euclideanCliffordGenerator, tmul_neg]
 
-private theorem complexInvolute_complexInvolute (x : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m) :
+theorem complexInvolute_complexInvolute (x : ℂ ⊗[ℝ] EuclideanCliffordAlgebra m) :
     complexInvolute m (complexInvolute m x) = x := by
   induction x using TensorProduct.inductionOn with
   | tmul c b => simp [complexInvolute_tmul]

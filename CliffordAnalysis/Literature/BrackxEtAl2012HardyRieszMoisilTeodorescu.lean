@@ -15,7 +15,9 @@ Moisil–Teodorescu systems," *Complex Variables and Elliptic Equations* **57** 
 771–785, doi:10.1080/17476933.2011.609930, Zbl 1251.30053.  Read in the authors' LaTeX source
 "Hardy spaces of solutions of generalized Riesz and Moisil-Teodorescu systems and associated
 analytic signals" and its PDF (15 pages, numbered 1–15, dated 2011), whose pages the docstrings
-give.  §1, pp. 1–2: introduction.  §2, pp. 2–4: Clifford analysis, (1)–(4).  §3, pp. 4–7: the
+give.  The authors' revision of 2011-08-09 was compared: besides the formatting of the reference
+list it changes only `L²(ℝ; ℝ_{0,m+1})` to `L²(ℝᵐ; ℝ_{0,m+1})` on p. 6, so the pages and the
+Remark 5 erratum stand.  §1, pp. 1–2: introduction.  §2, pp. 2–4: Clifford analysis, (1)–(4).  §3, pp. 4–7: the
 Hardy spaces `H²(ℝᵐ)`, `H²(ℝ₊^{m+1})`, Properties 1–9, Remarks 1–2, Corollary 1, (5)–(10).
 §4, pp. 7–9: `H²_{(r)}`, Definitions 1–2, Property 10, Propositions 1–3, Corollary 2, Remarks
 3–5.  §5, pp. 9–12: `H²_{(r,p,q)}`, Definition 3, Property 11, (11)–(16), Propositions 4–5,
@@ -65,7 +67,7 @@ Proposition 1 with [27, Theorem 13.3.5] of Gilbert, Hogan and Lakey, not at hand
 remarks of §6 on `m + 1 = 3` and `m + 1 = 2`.
 
 The section *Errata* states, for the paper's errors that the library refutes, the printed form and
-its failure, each proved by one declaration (`decisions.md` D25); the README's errors found in the
+its failure, each proved by one declaration; the README's errors found in the
 sources lists them with the corrected forms.
 
 This file is [BDDeS12]'s reference key: `references.md` points here and records how the paper was

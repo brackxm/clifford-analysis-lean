@@ -85,7 +85,7 @@ given by its block radii.
 The product of spheres itself — `polyBlock`, `polyDim`, `polyFlattenEquiv`, `PolySphere`,
 `polySphereMeasure`, `polySpherePoint`, the real restriction `polySphereRestrictAlgHom` and its
 density — is `ClassicalAnalysis/Sphere/PolySphere.lean`, split from this file on 2026-12-02
-(decision D26).
+(to the Clifford-free library).
 
 See the reference key in `references.md`.
 -/

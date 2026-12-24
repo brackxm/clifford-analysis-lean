@@ -80,6 +80,12 @@ theorem smoothAxial_holA_holB_pow (ℓ : ℕ) (p : ℝ × EuclideanPoint n) :
       simp [z₀, hr.ne', Algebra.algebraMap_eq_smul_one]
     rw [hx, ← hL₀, ← map_pow]
 
+/-- `xᵏ` is the slice function of `zᵏ`. -/
+theorem ckParavector_pow_eq_smoothAxial (k : ℕ) :
+    (fun p : ℝ × EuclideanPoint n => ckParavector p ^ k) =
+      smoothAxial n (holA fun z => z ^ k) (holB fun z => z ^ k) :=
+  funext fun p => (smoothAxial_holA_holB_pow k p).symm
+
 /-- **The generalized CK extension of `x₀ᵏ` is the CK–Appell polynomial** `Q_k`
 [DDG23, p. 14, after (4.8)], `n ≥ 1`. -/
 theorem generalizedCKAnalytic_pow_smul_one (hn : n ≠ 0) (k : ℕ) (p : ℝ × EuclideanPoint n) :

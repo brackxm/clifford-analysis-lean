@@ -51,7 +51,7 @@ Where the formal statement departs from the paper:
   here); the `U(n)`-representations `S^{(k)}` and the "representation theoretic considerations"
   behind (3) are not formalized.
 
-The section *Errata* states the printed forms the library refutes (`decisions.md` D25): the
+The section *Errata* states the printed forms the library refutes: the
 factors `1/c₁`, `1/c₂` of `M_{a−l−1,b−l,k+1}`, `M_{a−l,b−l−1,k−1}` (for `1/(1 + c₁)`,
 `1/(1 + c₂)`) and the first factor `1 − (1/c₁) Z Z† − (1/c₂) ∂_Z∂_Z†` of (4) (for
 `1 − Z∂_Z/(1 + c₁) − Z†∂_Z†/(1 + c₂)`), all on p. 3.

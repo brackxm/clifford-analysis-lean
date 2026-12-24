@@ -19,7 +19,10 @@ algebra is `Cl_{0,n}` (`metricCliffordEquiv`), and the library works there:
 * `metricVector G̃ x = ι(Lx)` — **the vector `x = ∑ₖ eₖxᵏ`**, with the covariant basis
   `eₖ = metricBasis G̃ k` and the contravariant basis `eᵏ = ∑ₗ gᵏˡ eₗ = metricDualBasis G̃ k`;
 * `metricVector_mul_add` — **`xy + yx = −2⟨x, y⟩_g`**, so `eⱼeₖ + eₖeⱼ = −2gⱼₖ`,
-  `eʲeᵏ + eᵏeʲ = −2gʲᵏ`, `eⱼeᵏ + eᵏeⱼ = −2δⱼᵏ`;
+  `eʲeᵏ + eᵏeʲ = −2gʲᵏ`, `eⱼeᵏ + eᵏeⱼ = −2δⱼᵏ`; `metricVector_mul_eq_wedge` — `xy = −⟨x, y⟩_g +
+  x ∧ y`; `mixedRow_eq_zero_iff_metricBasis`, `mixedRow_eq_zero_iff_metricDualBasis` — `e₀` is
+  orthogonal to `e₁, …, eₘ` (and `e⁰` to `e¹, …, eᵐ`) exactly when `u = 0` (the conference
+  version's Remark 2.2);
 * `metricMonomial G̃ A = e_{i₁} ⋯ e_{i_h}` and `metricCliffordBasis` — **the monomials `e_A` are a
   basis**, by spanning (`span_metricMonomial`, the reordering `eⱼe_A ∈ span{e_B : B ⊆ A ∪ {j}}`)
   and the dimension `2ⁿ`; this holds for any family of vectors whose anticommutators are scalars
@@ -212,6 +215,58 @@ theorem metricBasis_mul_dualBasis_add {Gt : Matrix (Fin n) (Fin n) ℝ} (hG : Gt
     metricBasis Gt j * metricDualBasis Gt k + metricDualBasis Gt k * metricBasis Gt j =
       algebraMap ℝ _ (-2 * if j = k then 1 else 0) := by
   rw [metricBasis, metricDualBasis, metricVector_mul_add hG, metricInner_single_dual hG]
+
+/-- **`xy = −⟨x, y⟩_g + x ∧ y`** with `x ∧ y = ½ ∑ₖₗ xᵏyˡ(eₖeₗ − eₗeₖ)` [BDKD07b, conference
+version, §2]. -/
+theorem metricVector_mul_eq_wedge {Gt : Matrix (Fin n) (Fin n) ℝ} (hG : Gt.PosDef)
+    (x y : Fin n → ℝ) :
+    metricVector Gt x * metricVector Gt y = algebraMap ℝ _ (-metricInner Gt x y) +
+      (1 / 2 : ℝ) • ∑ k, ∑ l, (x k * y l) • (metricBasis Gt k * metricBasis Gt l -
+        metricBasis Gt l * metricBasis Gt k) := by
+  have h := metricVector_mul_add hG x y
+  have hw : ∑ k, ∑ l, (x k * y l) • (metricBasis Gt k * metricBasis Gt l -
+      metricBasis Gt l * metricBasis Gt k) =
+        metricVector Gt x * metricVector Gt y - metricVector Gt y * metricVector Gt x := by
+    rw [metricVector_eq_sum Gt x, metricVector_eq_sum Gt y, Finset.sum_mul_sum,
+      Finset.sum_mul_sum, Finset.sum_comm (f := fun i j => y i • metricBasis Gt i *
+        (x j • metricBasis Gt j)), ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun l _ => ?_
+    simp only [smul_mul_smul, smul_sub]
+    rw [mul_comm (y l) (x k)]
+  rw [hw, Algebra.algebraMap_eq_smul_one] at *
+  rw [show -metricInner Gt x y = (1 / 2 : ℝ) * (-2 * metricInner Gt x y) by ring, mul_smul, ← h]
+  module
+
+/-- **`e₀` is orthogonal to `e₁, …, eₘ` exactly when `g₀₁ = ⋯ = g₀ₘ = 0`** [BDKD07b, conference
+version, Remark 2.2]: `e₀eₖ + eₖe₀ = 0` for `k ≥ 1`. -/
+theorem mixedRow_eq_zero_iff_metricBasis {m : ℕ} {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ}
+    (hG : Gt.PosDef) :
+    mixedRow Gt = 0 ↔ ∀ k : Fin m,
+      metricBasis Gt 0 * metricBasis Gt k.succ + metricBasis Gt k.succ * metricBasis Gt 0 = 0 := by
+  simp only [metricBasis_mul_add hG, Algebra.algebraMap_eq_smul_one, smul_eq_zero,
+    euclideanClifford_one_ne_zero, or_false, mul_eq_zero, OfNat.ofNat_ne_zero, false_or,
+    funext_iff, Pi.zero_apply, mixedRow, neg_eq_zero]
+
+/-- **`e⁰` is orthogonal to `e¹, …, eᵐ` exactly when `g₀₁ = ⋯ = g₀ₘ = 0`** [BDKD07b, conference
+version, Remark 2.2]: `e⁰eᵏ + eᵏe⁰ = 0` for `k ≥ 1`. -/
+theorem mixedRow_eq_zero_iff_metricDualBasis {m : ℕ} {Gt : Matrix (Fin (m + 1)) (Fin (m + 1)) ℝ}
+    (hG : Gt.PosDef) :
+    mixedRow Gt = 0 ↔ ∀ k : Fin m, metricDualBasis Gt 0 * metricDualBasis Gt k.succ +
+      metricDualBasis Gt k.succ * metricDualBasis Gt 0 = 0 := by
+  have hGs := posDef_spatialBlock hG
+  have hUs : IsUnit (spatialBlock Gt).det := hGs.isUnit.map Matrix.detMonoidHom
+  have h00 : 0 < Gt⁻¹ 0 0 := hG.inv.diag_pos
+  simp only [metricDualBasis_mul_add hG, Algebra.algebraMap_eq_smul_one, smul_eq_zero,
+    euclideanClifford_one_ne_zero, or_false, mul_eq_zero, OfNat.ofNat_ne_zero, false_or,
+    neg_eq_zero, inv_zero_succ hG, h00.ne']
+  constructor
+  · intro hu k
+    simp [metricShift, hu]
+  · intro hw
+    have hw' : metricShift Gt = 0 := funext hw
+    rw [← spatialBlock_mulVec_metricShift hGs, hw', mulVec_zero]
 
 /-! ## The monomial basis `e_A` -/
 

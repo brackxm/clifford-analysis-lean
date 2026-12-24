@@ -19,7 +19,7 @@ The scalar coefficients `φⱼ(x) = xⱼ |x|⁻ⁿ` of the Cauchy kernel `E(x) =
 `a = −n/2` for `φⱼ` (`hasDerivAt_cauchyKernelCoeff_update`); the coordinate line through `x` in
 direction `i` has velocity `eᵢ` (`hasDerivAt_update_apply`).  `EuclideanPoint n` carries the sup
 norm, so `|x|` is written through `euclideanNormSq x`.  Split out of
-`CliffordAnalysis/Smooth/CauchyKernel.lean` on 2026-12-02 (decision D26), where the kernel and its
+`CliffordAnalysis/Smooth/CauchyKernel.lean` on 2026-12-02, where the kernel and its
 monogenicity stay.
 -/
 

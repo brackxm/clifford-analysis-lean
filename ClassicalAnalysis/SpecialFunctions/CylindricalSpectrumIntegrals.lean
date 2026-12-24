@@ -37,7 +37,7 @@ Clifford-free.  The radial and angular integrals that the cylindrical Fourier sp
   series of [BDeSS09b, §6.3.3] with their integrals evaluated (`even_gamma_term`, `odd_gamma_term`).
 
 Moved from `Transform/CylindricalFourierHermite.lean`, `CylindricalFourierOddRadial.lean`,
-`CylindricalFourierKummer.lean` and `CylindricalFourierSeries.lean` (decision D26).
+`CylindricalFourierKummer.lean` and `CylindricalFourierSeries.lean`.
 
 See the reference key in `references.md`.
 -/

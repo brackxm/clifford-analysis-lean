@@ -591,10 +591,6 @@ theorem hermBorelPompeiu (hU : IsOpen U) (hsub : closure (domainInner D) ⊆ U) 
   rw [eq_sub_of_add_eq hBP, eq_sub_of_add_eq hBPJ]
   constructor <;> match_scalars <;> ring_nf <;> simp only [Complex.I_sq] <;> ring
 
-theorem hermConst_ne_zero : hermConst n ≠ 0 := by
-  rw [hermConst]
-  exact mul_ne_zero (pow_ne_zero _ (by norm_num)) (pow_ne_zero _ (by simp))
-
 /-- **[BDeSLES09, §4, p. 10], the printed `dσ_W†`, is false**: printed as
 `dσ_W† = −¼(−1)^{n(n+1)/2}(2i)ⁿ(dσ_Y − i dσ_{Y|}) = Σⱼ 𝔣ⱼ† dŵⱼ`, the line of `dσ_W` repeated, whereas
 `dσ_W† = −¼(−1)^{n(n+1)/2}(2i)ⁿ(dσ_Y + i dσ_{Y|}) = Σⱼ 𝔣ⱼ dŵⱼᶜ` ([BDKDeSPS09, (3.3)]); the two differ at
@@ -693,7 +689,8 @@ private theorem addNat_ne_castAdd (j k : Fin (n + 1)) :
     (k.addNat (n + 1) : Fin (n + 1 + (n + 1))) ≠ Fin.castAdd (n + 1) j :=
   (castAdd_ne_addNat j k).symm
 
-private theorem dzbar_zC (j : Fin (n + 1)) (x : 𝔼) (k : Fin (n + 1)) : dzbar n (zC n j) x k = 0 := by
+/-- `zⱼ` is holomorphic: `∂_{z̄ₖ} zⱼ = 0`. -/
+theorem dzbar_zC (j : Fin (n + 1)) (x : 𝔼) (k : Fin (n + 1)) : dzbar n (zC n j) x k = 0 := by
   simp only [dzbar, (hasFDerivAt_zC j x).fderiv, add_apply,
     FunLike.coe_smul, ContinuousLinearMap.coe_comp, Function.comp_apply,
     ContinuousLinearMap.proj_apply, Complex.ofRealCLM_apply, Pi.smul_apply, smul_eq_mul,
@@ -1260,7 +1257,9 @@ variable {n : ℕ}
 local notation "𝔸" => ℂ ⊗[ℝ] EuclideanCliffordAlgebra (n + 1 + n + 1)
 local notation "𝔼" => EuclideanPoint (n + 1 + n + 1)
 
-private theorem cDirac_const' (a : 𝔸) (x : 𝔼) : cDirac (fun _ => a) x = 0 ∧ cDiracJ (fun _ => a) x = 0 := by
+/-- **A constant is h-monogenic**: `∂_X a = 0 = ∂_{X|} a`. -/
+theorem hMonogenic_const (a : 𝔸) (x : 𝔼) :
+    cDirac (fun _ : 𝔼 => a) x = 0 ∧ cDiracJ (fun _ : 𝔼 => a) x = 0 := by
   constructor
   · rw [cDirac, cplx_eq_zero_iff]
     exact ⟨congrFun (smoothDirac_const _) x, congrFun (smoothDirac_const _) x⟩
@@ -1283,8 +1282,8 @@ theorem hermBorelPompeiu_printed :
   have h1 := h D _ hg Y hY
   have h2 := (hermBorelPompeiu isOpen_univ hsub hg hY).1
   rw [(hermCauchyB_eq hsub hg (notMem_domainBoundary_of_mem_domainInner D hY)).1] at h2
-  rw [cCauchyB_eq isOpen_univ hsub hg (fun x _ => (cDirac_const' 1 x).1) hY,
-    cCauchyBJ_eq isOpen_univ hsub hg (fun x _ => (cDirac_const' 1 x).2) hY] at h1 h2
+  rw [cCauchyB_eq isOpen_univ hsub hg (fun x _ => (hMonogenic_const 1 x).1) hY,
+    cCauchyBJ_eq isOpen_univ hsub hg (fun x _ => (hMonogenic_const 1 x).2) hY] at h1 h2
   have h3 : (hermConst n / 2) • ((1 : 𝔸) + 1) = 0 := by
     have := add_right_cancel (add_right_cancel (h1.trans h2.symm))
     rw [← sub_eq_zero, ← sub_smul] at this

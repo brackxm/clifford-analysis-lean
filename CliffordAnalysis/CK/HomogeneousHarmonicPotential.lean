@@ -693,9 +693,6 @@ theorem sum_pderiv_pderiv_timePrimitive (U : MvPolynomial (Option (Fin n)) ℝ) 
     pderiv_some_timePrimitive]
   abel
 
-@[deprecated ClassicalAnalysis.pderiv_ofNat (since := "2026-12-08")]
-alias mvPolynomial_pderiv_ofNat := ClassicalAnalysis.pderiv_ofNat
-
 /-- The solid harmonic `x₀x₁` of degree `2` on `ℝ²`. -/
 theorem mem_solidHarmonicSubmodule_X_none_mul_X :
     (X none * X (some 0) : MvPolynomial (Option (Fin 1)) ℝ) ∈ solidHarmonicSubmodule 1 2 := by

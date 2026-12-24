@@ -166,7 +166,7 @@ theorem hPolyFischerForm_polyOp {T T' : Module.End ℂ (HZPoly n)}
   simp only [hPolyFischerForm_apply, polyCoord_polyOp, hT]
 
 /-- Left multiplication by `c` adjoint to `c'` for `(·, ·)_b` stays so. -/
-private theorem hPolyFischerForm_coefOp {c c' : A} (hc : ∀ x y, basisInner b (c * x) y = basisInner b x (c' * y))
+theorem hPolyFischerForm_coefOp {c c' : A} (hc : ∀ x y, basisInner b (c * x) y = basisInner b x (c' * y))
     (v w : HPoly A n) :
     hPolyFischerForm b (coefOp c v) w = hPolyFischerForm b v (coefOp c' w) := by
   induction v using TensorProduct.inductionOn with

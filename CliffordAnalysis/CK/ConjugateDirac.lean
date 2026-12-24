@@ -28,7 +28,7 @@ because it commutes with every `∂ᵢ` and with left multiplication by `eᵢ`, 
 `CliffordPolynomial`.  The consequence is `ckLaplacian_eq_zero_of_ckDirac_eq_zero`:
 CK-monogenic polynomials are harmonic in `n + 1` variables.
 
-This does not identify `ckDirac` with the Dirac operator of `Cl_{0,n+1}` (`R9`/`F10`): `D̄` here
+This does not identify `ckDirac` with the Dirac operator of `Cl_{0,n+1}`: `D̄` here
 is defined in the CK coordinates, with coefficients in the spatial algebra `Cl_{0,n}`.
 
 See the reference key in `references.md`.

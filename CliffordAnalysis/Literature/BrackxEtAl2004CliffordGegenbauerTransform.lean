@@ -71,7 +71,7 @@ two-dimensional CWT of Antoine et al. (pp. 2–3), the definitions of the Cliffo
 monogenicity and of the sets `M^±_{ℓ,r}(k)`, `𝓗(k)`, the remark that "radial" refers to the `SO(m)`-invariance
 of the weight (p. 12), and "good candidates for mother wavelets".
 
-The section *Errata* states the printed forms that the library refutes (`decisions.md` D25): the Parseval
+The section *Errata* states the printed forms that the library refutes: the Parseval
 formula on the line with `C_g` (p. 3; the integral over `a > 0` gives `C_g/2` for a real wavelet, as in [BSch]),
 and the Funk–Hecke constant `A_{m−1}` for that of `S^{m−2}`, which carries the factor
 `√π Γ((m − 1)/2)/Γ(m/2) ≠ 1` into Proposition 3 (p. 24) and the last display of its proof (p. 25), into (7)

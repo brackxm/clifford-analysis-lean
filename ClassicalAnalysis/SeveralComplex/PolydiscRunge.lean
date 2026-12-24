@@ -12,7 +12,7 @@ public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 /-!
 # Holomorphic functions of several variables: smoothness, limits, Runge on polydiscs
 
-Stage S2b of the `∂̄`-problem (plan item 82), the analytic facts that the exhaustion in degree
+The third step of the `∂̄`-problem, the analytic facts that the exhaustion in degree
 `q = 1` needs (Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.2
 and the polynomial approximation of the proof of Theorem 2.3.3). Holomorphic
 means `DifferentiableOn ℂ`; mathlib proves the first two facts for functions of one variable only.
